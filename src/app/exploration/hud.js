@@ -1,11 +1,11 @@
 /** The dashboard of the explorer. */
 import { color } from '../../renderer.js';
-import { palette, caseLabel, theme } from '../../ui/toolkit.js';
+import { caseLabel, palette, theme } from '../../ui/toolkit.js';
 import { pointOf } from '../../worlds/compass.js';
 import { jumpOf, METRE, PACK } from '../../worlds/explorer.js';
 import { strengthWord, WEATHER_KINDS } from '../../worlds/weather.js';
 import { atlas, moduleShelf, renderer, ui, world } from '../core/context.js';
-import { input, signatures } from '../core/input.js';
+import { signatures } from '../core/input.js';
 import { state, WORLD_SCENES } from '../core/state.js';
 import { wrapClipText } from '../core/text.js';
 import { selected } from '../core/units.js';
@@ -16,7 +16,7 @@ import { followGround, goBase, roverToggle } from './explorer.js';
 import { baseOf, exploreEntries, exploreRecord, explorerTotals } from './record.js';
 import { impulse, scan } from './scanner.js';
 import { MODULE_TINT } from './signals.js';
-import { PLANCIA_H, stickZone } from './stick.js';
+import { drawStick, PLANCIA_H } from './stick.js';
 import { openZoneMap } from './zone-map.js';
 
 /** Lines of the explorer: how it moves, its jump against the Earth's, the scanner and the walk to a goal. */
@@ -153,6 +153,156 @@ function diaryLines() {
     ];
 }
 
+/** Wide screens: the dashboard with its three tabs and the instruments (1.93.0). */
+function drawDashboard({ w, h, tint, L, rover, G, jumpHint, fuel, tools, ship }) {
+    const x = 35,
+        hw = Math.min(700, w - 35 - 353 - 24),
+        y = h - 126 - PLANCIA_H,
+        tab = state.plancia || 'stato';
+    ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
+    ui.tag(L.tag, x + 18, y + 14, palette.lime);
+    [
+        ['stato', 'STATO'],
+        ['tasti', 'TASTI'],
+        ['diario', 'DIARIO']
+    ].forEach(([k, label], i) => {
+        ui.button(
+            'plancia-' + k,
+            label,
+            x + 16 + i * 90,
+            y + 34,
+            84,
+            26,
+            () => {
+                state.plancia = k;
+                signatures.buttons = '';
+            },
+            { active: tab === k, aria: 'Plancia: ' + caseLabel(label) }
+        );
+    });
+    const lines =
+        tab === 'tasti'
+            ? rover
+                ? ROVER_LINES
+                : KEY_LINES
+            : tab === 'diario'
+              ? diaryLines()
+              : [L.motion, L.goal || L.jump, L.scanner];
+    lines.forEach((s, i) =>
+        wrapClipText(
+            s,
+            x + 18,
+            y + 70 + i * 18,
+            hw - 36,
+            'micro',
+            tab === 'stato' && i === 2 ? (state.scanInfo?.name ? palette.lime : palette.muted) : palette.pale,
+            1
+        )
+    );
+    // Six buttons a row since 1.96.0, for PILOTA.
+    const bw = (hw - 32 - 5 * 6) / 6,
+        bh = 34,
+        r1 = y + 130,
+        r2 = y + 170,
+        at = i => x + 16 + i * (bw + 6);
+    dockButton(
+        'explore-jump',
+        'SALTA',
+        'salta',
+        at(0),
+        r1,
+        bw,
+        bh,
+        () => {
+            state.jumpAsk = true;
+        },
+        { tint: G.moto, active: !rover, disabled: rover, hint: jumpHint }
+    );
+    fuel(at(0), r1, bw, bh);
+    dockButton('explore-rover', rover ? 'SCENDI' : 'ROVER', 'rover', at(1), r1, bw, bh, roverToggle, {
+        tint: G.moto,
+        hint: rover ? 'Scendi dal rover' : 'Sali sul rover'
+    });
+    dockButton('explore-scan', 'SCANNER', 'scanner', at(2), r1, bw, bh, scan, {
+        tint: G.strumenti,
+        hint: 'Scanner: registra nel diario la specie o il luogo più vicino'
+    });
+    tools.forEach(([id, label, kind, act, group, hint], i) => {
+        const k = i + 3;
+        dockButton(id, label, kind, at(k % 6), k < 6 ? r1 : r2, bw, bh, act, {
+            tint: G[group],
+            hint,
+            active: id === 'explore-ship' && ship === 'TAKE OFF'
+        });
+    });
+}
+
+/** Phones: the numbers at the top, jump, rover and scanner under the right thumb. */
+function drawPhoneControls({ w, tint, L, tools, h, G, ship, rover, jumpHint, fuel }) {
+    const y = 196;
+    ui.panel(18, y, w - 36, 74, tint, 0.84);
+    ui.tag(L.tag, 36, y + 14, palette.lime);
+    wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', palette.pale, 1);
+    wrapClipText(
+        state.scanInfo || !L.goal ? L.scanner : L.goal,
+        36,
+        y + 51,
+        w - 72,
+        'micro',
+        state.scanInfo?.name ? palette.lime : palette.muted,
+        1
+    );
+    // The other instruments in two rows of icons below the panel, the card of the entry first.
+    // On short phones the icons share one row, without their words.
+    const items = [
+            [
+                'explore-card',
+                'SCHEDA',
+                'scheda',
+                () => {
+                    state.exploreCard = true;
+                },
+                'studio',
+                'Apri la scheda della voce scelta'
+            ],
+            ...tools
+        ],
+        per = h < 700 ? items.length : Math.ceil(items.length / 2),
+        sw = (w - 36 - (per - 1) * 4) / per;
+    items.forEach(([id, label, kind, act, group, hint], i) =>
+        dockButton(id, label, kind, 18 + (i % per) * (sw + 4), y + 80 + Math.floor(i / per) * 38, sw, 34, act, {
+            tint: G[group],
+            hint,
+            active: id === 'explore-ship' && ship === 'TAKE OFF'
+        })
+    );
+    // The jump, the rover and the scanner at the right, under the thumb, above the buttons at the bottom.
+    const bx = w - 134,
+        jh = h < 700 ? 40 : 48,
+        sy = h - 130,
+        ry = sy - 42,
+        jy = ry - 6 - jh;
+    ui.button(
+        'explore-jump',
+        'SALTA',
+        bx,
+        jy,
+        116,
+        jh,
+        () => {
+            state.jumpAsk = true;
+        },
+        { active: !rover, disabled: rover, aria: jumpHint }
+    );
+    fuel(bx, jy, 116, jh);
+    ui.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, ry, 116, 36, roverToggle, {
+        aria: rover ? 'Scendi dal rover' : 'Sali sul rover'
+    });
+    ui.button('explore-scan', 'SCANNER', bx, sy, 116, 36, scan, {
+        aria: 'Scanner: registra nel diario la specie o il luogo più vicino'
+    });
+}
+
 /** The explorer on the ground (1.68.0), as a dashboard since 1.93.0 («plancia di bordo»). On wide screens a panel
  * with three tabs, STATO (motion, jump, scanner), TASTI and DIARIO, and ten instruments in two rows, each with an
  * icon coloured by group: moving (green), instruments (blue), travel (violet) and study (gold). On phones the jump,
@@ -227,164 +377,9 @@ export function explorerHUD(mobile, card, tint) {
             : [])
     ];
     if (!mobile) {
-        const x = 35,
-            hw = Math.min(700, w - 35 - 353 - 24),
-            y = h - 126 - PLANCIA_H,
-            tab = state.plancia || 'stato';
-        ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
-        ui.tag(L.tag, x + 18, y + 14, palette.lime);
-        [
-            ['stato', 'STATO'],
-            ['tasti', 'TASTI'],
-            ['diario', 'DIARIO']
-        ].forEach(([k, label], i) => {
-            ui.button(
-                'plancia-' + k,
-                label,
-                x + 16 + i * 90,
-                y + 34,
-                84,
-                26,
-                () => {
-                    state.plancia = k;
-                    signatures.buttons = '';
-                },
-                { active: tab === k, aria: 'Plancia: ' + caseLabel(label) }
-            );
-        });
-        const lines =
-            tab === 'tasti'
-                ? rover
-                    ? ROVER_LINES
-                    : KEY_LINES
-                : tab === 'diario'
-                  ? diaryLines()
-                  : [L.motion, L.goal || L.jump, L.scanner];
-        lines.forEach((s, i) =>
-            wrapClipText(
-                s,
-                x + 18,
-                y + 70 + i * 18,
-                hw - 36,
-                'micro',
-                tab === 'stato' && i === 2 ? (state.scanInfo?.name ? palette.lime : palette.muted) : palette.pale,
-                1
-            )
-        );
-        // Six buttons a row since 1.96.0, for PILOTA.
-        const bw = (hw - 32 - 5 * 6) / 6,
-            bh = 34,
-            r1 = y + 130,
-            r2 = y + 170,
-            at = i => x + 16 + i * (bw + 6);
-        dockButton(
-            'explore-jump',
-            'SALTA',
-            'salta',
-            at(0),
-            r1,
-            bw,
-            bh,
-            () => {
-                state.jumpAsk = true;
-            },
-            { tint: G.moto, active: !rover, disabled: rover, hint: jumpHint }
-        );
-        fuel(at(0), r1, bw, bh);
-        dockButton('explore-rover', rover ? 'SCENDI' : 'ROVER', 'rover', at(1), r1, bw, bh, roverToggle, {
-            tint: G.moto,
-            hint: rover ? 'Scendi dal rover' : 'Sali sul rover'
-        });
-        dockButton('explore-scan', 'SCANNER', 'scanner', at(2), r1, bw, bh, scan, {
-            tint: G.strumenti,
-            hint: 'Scanner: registra nel diario la specie o il luogo più vicino'
-        });
-        tools.forEach(([id, label, kind, act, group, hint], i) => {
-            const k = i + 3;
-            dockButton(id, label, kind, at(k % 6), k < 6 ? r1 : r2, bw, bh, act, {
-                tint: G[group],
-                hint,
-                active: id === 'explore-ship' && ship === 'TAKE OFF'
-            });
-        });
+        drawDashboard({ w, h, tint, L, rover, G, jumpHint, fuel, tools, ship });
     } else if (!card) {
-        const y = 196;
-        ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(L.tag, 36, y + 14, palette.lime);
-        wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', palette.pale, 1);
-        wrapClipText(
-            state.scanInfo || !L.goal ? L.scanner : L.goal,
-            36,
-            y + 51,
-            w - 72,
-            'micro',
-            state.scanInfo?.name ? palette.lime : palette.muted,
-            1
-        );
-        // The other instruments in two rows of icons below the panel, the card of the entry first.
-        // On short phones the icons share one row, without their words.
-        const items = [
-                [
-                    'explore-card',
-                    'SCHEDA',
-                    'scheda',
-                    () => {
-                        state.exploreCard = true;
-                    },
-                    'studio',
-                    'Apri la scheda della voce scelta'
-                ],
-                ...tools
-            ],
-            per = h < 700 ? items.length : Math.ceil(items.length / 2),
-            sw = (w - 36 - (per - 1) * 4) / per;
-        items.forEach(([id, label, kind, act, group, hint], i) =>
-            dockButton(id, label, kind, 18 + (i % per) * (sw + 4), y + 80 + Math.floor(i / per) * 38, sw, 34, act, {
-                tint: G[group],
-                hint,
-                active: id === 'explore-ship' && ship === 'TAKE OFF'
-            })
-        );
-        // The jump, the rover and the scanner at the right, under the thumb, above the buttons at the bottom.
-        const bx = w - 134,
-            jh = h < 700 ? 40 : 48,
-            sy = h - 130,
-            ry = sy - 42,
-            jy = ry - 6 - jh;
-        ui.button(
-            'explore-jump',
-            'SALTA',
-            bx,
-            jy,
-            116,
-            jh,
-            () => {
-                state.jumpAsk = true;
-            },
-            { active: !rover, disabled: rover, aria: jumpHint }
-        );
-        fuel(bx, jy, 116, jh);
-        ui.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, ry, 116, 36, roverToggle, {
-            aria: rover ? 'Scendi dal rover' : 'Sali sul rover'
-        });
-        ui.button('explore-scan', 'SCANNER', bx, sy, 116, 36, scan, {
-            aria: 'Scanner: registra nel diario la specie o il luogo più vicino'
-        });
+        drawPhoneControls({ w, tint, L, tools, h, G, ship, rover, jumpHint, fuel });
     }
-    const z = stickZone();
-    if (z) {
-        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
-        const v = input.stick?.v || [0, 0],
-            kx = z.x + v[0] * z.r * 0.6,
-            ky = z.y + v[1] * z.r * 0.6;
-        renderer.roundRect(
-            kx - 24,
-            ky - 24,
-            48,
-            48,
-            24,
-            input.stick ? palette.cyan : color(theme.raised, 0.95),
-            color(theme.line, 1)
-        );
-    }
+    drawStick();
 }

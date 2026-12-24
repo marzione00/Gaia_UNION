@@ -7,12 +7,11 @@ import { FLY, heightOver } from '../../worlds/flight.js';
 import { SHIP_NAME } from '../../worlds/lander.js';
 import { regionName } from '../../worlds/regioni.js';
 import { renderer, ui, world } from '../core/context.js';
-import { input } from '../core/input.js';
 import { num } from '../core/numbers.js';
 import { state } from '../core/state.js';
 import { wrapClipText } from '../core/text.js';
 import { baseOf } from '../exploration/record.js';
-import { PLANCIA_H, stickZone } from '../exploration/stick.js';
+import { drawStick, PLANCIA_H } from '../exploration/stick.js';
 import { toggleChart } from './chart.js';
 import { flightEnv, leaveFlight, requestLanding } from './flight.js';
 import { flightScan } from './regions.js';
@@ -88,6 +87,152 @@ function attitude(cx, cy, F, scale = 1) {
     renderer.line([cx, cy - 3], [cx, cy + 3], palette.pale, 2);
 }
 
+/** What is wrong with the flight, at the middle of the view. */
+function drawWarning({ L, w, mobile, warn, tint }) {
+    if (L.warn) {
+        const tw = renderer.textWidth(L.warn, 'mini') + 28,
+            x = w / 2 - tw / 2,
+            y = mobile ? 150 : 118;
+        ui.panel(x, y, tw, 34, warn ? palette.amber : tint, 0.9);
+        ui.text(L.warn, x + 14, y + 9, 'mini', warn ? palette.amber : palette.pale);
+    }
+}
+
+/** Wide screens: one panel with the numbers and the commands. */
+function drawWidePanel({ w, h, tint, L, F, B, FL, tune }) {
+    const x = 35,
+        hw = Math.min(560, w - 35 - 24),
+        y = h - 126 - PLANCIA_H;
+    ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
+    ui.tag(L.tag, x + 18, y + 14, palette.lime);
+    [
+        L.speed,
+        L.state,
+        'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
+    ].forEach((t, i) =>
+        wrapClipText(
+            t,
+            x + 18,
+            y + 40 + i * 20,
+            hw - 36,
+            i === 2 ? 'micro' : 'mini',
+            i === 2 ? palette.muted : palette.pale,
+            1
+        )
+    );
+    // The throttle as a bar, with the afterburner in amber.
+    const bx = x + 18,
+        by = y + 106,
+        bw = hw - 36;
+    renderer.rect(bx, by, bw, 5, color(theme.ink, 0.25));
+    renderer.rect(bx, by, bw * F.throttle, 5, F.boost ? palette.amber : palette.lime);
+    const c4 = (hw - 32 - 18) / 4,
+        at = i => x + 16 + i * (c4 + 6),
+        r1 = y + 122,
+        r2 = y + 162;
+    B('fly-land', 'LAND', at(0), r1, c4, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', {
+        active: true
+    });
+    B('fly-orbit', 'ORBIT', at(1), r1, c4, 34, leaveFlight, 'Sali con l’afterburner e lascia il pianeta per l’orbita', {
+        active: FL.leaving
+    });
+    B('fly-scan', 'SCANNER', at(2), r1, c4, 34, flightScan, 'Scanner di bordo: siti e luoghi rari fino all’orizzonte');
+    B('fly-chart', 'MAP', at(3), r1, c4, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', {
+        active: !!state.chart
+    });
+    B(
+        'fly-camera',
+        state.chaseFar ? 'NEAR CAMERA' : 'FAR CAMERA',
+        x + hw - 16 - 132,
+        y + 10,
+        132,
+        26,
+        () => {
+            state.chaseFar = !state.chaseFar;
+        },
+        'Camera più vicina o più lontana dalla nave'
+    );
+    B('fly-slow', 'MOTORE −', at(0), r2, c4, 34, tune(-0.25), 'Riduci il motore di un quarto');
+    B('fly-fast', 'MOTORE +', at(1), r2, c4, 34, tune(0.25), 'Aumenta il motore di un quarto');
+    B('fly-boost', 'AFTERBURNER', at(2), r2, c4, 34, () => {}, 'Tieni premuto per l’afterburner', {
+        active: state.boostHeld != null || F.boost
+    });
+    B('fly-brake', 'BRAKE', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare fino al volo stazionario', {
+        active: state.brakeHeld != null
+    });
+}
+
+/** Phones: the numbers at the top, the commands under the thumbs. */
+function drawPhonePanel({ w, tint, L, B, FL, h, tune, F }) {
+    const y = 196;
+    ui.panel(18, y, w - 36, 74, tint, 0.84);
+    ui.tag(L.tag, 36, y + 14, palette.lime);
+    wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', palette.pale, 1);
+    wrapClipText(L.state, 36, y + 51, w - 72, 'micro', palette.muted, 1);
+    const sw = (w - 36 - 12) / 4;
+    B('fly-land', 'LAND', 18, y + 80, sw, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', {
+        active: true
+    });
+    B(
+        'fly-orbit',
+        'ORBIT',
+        22 + sw,
+        y + 80,
+        sw,
+        34,
+        leaveFlight,
+        'Sali con l’afterburner e lascia il pianeta per l’orbita',
+        { active: FL.leaving }
+    );
+    B(
+        'fly-scan',
+        'SCANNER',
+        26 + 2 * sw,
+        y + 80,
+        sw,
+        34,
+        flightScan,
+        'Scanner di bordo: siti e luoghi rari fino all’orizzonte'
+    );
+    B(
+        'fly-chart',
+        'MAP',
+        30 + 3 * sw,
+        y + 80,
+        sw,
+        34,
+        toggleChart,
+        'Carta del pianeta: regioni sorvolate e viaggio rapido',
+        { active: !!state.chart }
+    );
+    B(
+        'fly-camera',
+        state.chaseFar ? 'NEAR' : 'FAR',
+        w - 18 - 16 - 84,
+        y + 8,
+        84,
+        26,
+        () => {
+            state.chaseFar = !state.chaseFar;
+        },
+        'Camera più vicina o più lontana dalla nave'
+    );
+    const bx = w - 134,
+        sy = h - 130,
+        ry = sy - 50,
+        ty = ry - 44;
+    B('fly-slow', '−', bx, ty, 56, 36, tune(-0.25), 'Riduci il motore di un quarto');
+    B('fly-fast', '+', bx + 60, ty, 56, 36, tune(0.25), 'Aumenta il motore di un quarto');
+    B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', {
+        active: state.boostHeld != null || F.boost
+    });
+    B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare fino al volo stazionario', {
+        active: state.brakeHeld != null
+    });
+    renderer.rect(bx, ty - 12, 116, 5, color(theme.ink, 0.25));
+    renderer.rect(bx, ty - 12, 116 * F.throttle, 5, F.boost ? palette.amber : palette.lime);
+}
+
 /** The panel and the buttons of the flight (1.96.0). */
 export function pilotHUD(mobile, tint) {
     const FL = state.flight;
@@ -98,13 +243,7 @@ export function pilotHUD(mobile, tint) {
         L = pilotLines(mobile),
         warn = !!L.warn && (F.warn || F.high);
     attitude(w / 2, h * (mobile ? 0.38 : 0.45), F, mobile ? 0.8 : 1);
-    if (L.warn) {
-        const tw = renderer.textWidth(L.warn, 'mini') + 28,
-            x = w / 2 - tw / 2,
-            y = mobile ? 150 : 118;
-        ui.panel(x, y, tw, 34, warn ? palette.amber : tint, 0.9);
-        ui.text(L.warn, x + 14, y + 9, 'mini', warn ? palette.amber : palette.pale);
-    }
+    drawWarning({ L, w, mobile, warn, tint });
     const tune = d => () => {
         F.throttle = Math.max(0, Math.min(1, Math.round((F.throttle + d) * 4) / 4));
     };
@@ -112,180 +251,9 @@ export function pilotHUD(mobile, tint) {
         ui.button(id, label, x, y, bw, bh, act, { ...o, aria: hint });
     };
     if (!mobile) {
-        const x = 35,
-            hw = Math.min(560, w - 35 - 24),
-            y = h - 126 - PLANCIA_H;
-        ui.panel(x, y, hw, PLANCIA_H, tint, 0.86);
-        ui.tag(L.tag, x + 18, y + 14, palette.lime);
-        [
-            L.speed,
-            L.state,
-            'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'
-        ].forEach((t, i) =>
-            wrapClipText(
-                t,
-                x + 18,
-                y + 40 + i * 20,
-                hw - 36,
-                i === 2 ? 'micro' : 'mini',
-                i === 2 ? palette.muted : palette.pale,
-                1
-            )
-        );
-        // The throttle as a bar, with the afterburner in amber.
-        const bx = x + 18,
-            by = y + 106,
-            bw = hw - 36;
-        renderer.rect(bx, by, bw, 5, color(theme.ink, 0.25));
-        renderer.rect(bx, by, bw * F.throttle, 5, F.boost ? palette.amber : palette.lime);
-        const c4 = (hw - 32 - 18) / 4,
-            at = i => x + 16 + i * (c4 + 6),
-            r1 = y + 122,
-            r2 = y + 162;
-        B(
-            'fly-land',
-            'LAND',
-            at(0),
-            r1,
-            c4,
-            34,
-            requestLanding,
-            'Atterra nel punto adatto più vicino davanti alla nave',
-            { active: true }
-        );
-        B(
-            'fly-orbit',
-            'ORBIT',
-            at(1),
-            r1,
-            c4,
-            34,
-            leaveFlight,
-            'Sali con l’afterburner e lascia il pianeta per l’orbita',
-            { active: FL.leaving }
-        );
-        B(
-            'fly-scan',
-            'SCANNER',
-            at(2),
-            r1,
-            c4,
-            34,
-            flightScan,
-            'Scanner di bordo: siti e luoghi rari fino all’orizzonte'
-        );
-        B('fly-chart', 'MAP', at(3), r1, c4, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', {
-            active: !!state.chart
-        });
-        B(
-            'fly-camera',
-            state.chaseFar ? 'NEAR CAMERA' : 'FAR CAMERA',
-            x + hw - 16 - 132,
-            y + 10,
-            132,
-            26,
-            () => {
-                state.chaseFar = !state.chaseFar;
-            },
-            'Camera più vicina o più lontana dalla nave'
-        );
-        B('fly-slow', 'MOTORE −', at(0), r2, c4, 34, tune(-0.25), 'Riduci il motore di un quarto');
-        B('fly-fast', 'MOTORE +', at(1), r2, c4, 34, tune(0.25), 'Aumenta il motore di un quarto');
-        B('fly-boost', 'AFTERBURNER', at(2), r2, c4, 34, () => {}, 'Tieni premuto per l’afterburner', {
-            active: state.boostHeld != null || F.boost
-        });
-        B('fly-brake', 'BRAKE', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare fino al volo stazionario', {
-            active: state.brakeHeld != null
-        });
+        drawWidePanel({ w, h, tint, L, F, B, FL, tune });
     } else {
-        const y = 196;
-        ui.panel(18, y, w - 36, 74, tint, 0.84);
-        ui.tag(L.tag, 36, y + 14, palette.lime);
-        wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', palette.pale, 1);
-        wrapClipText(L.state, 36, y + 51, w - 72, 'micro', palette.muted, 1);
-        const sw = (w - 36 - 12) / 4;
-        B(
-            'fly-land',
-            'LAND',
-            18,
-            y + 80,
-            sw,
-            34,
-            requestLanding,
-            'Atterra nel punto adatto più vicino davanti alla nave',
-            { active: true }
-        );
-        B(
-            'fly-orbit',
-            'ORBIT',
-            22 + sw,
-            y + 80,
-            sw,
-            34,
-            leaveFlight,
-            'Sali con l’afterburner e lascia il pianeta per l’orbita',
-            { active: FL.leaving }
-        );
-        B(
-            'fly-scan',
-            'SCANNER',
-            26 + 2 * sw,
-            y + 80,
-            sw,
-            34,
-            flightScan,
-            'Scanner di bordo: siti e luoghi rari fino all’orizzonte'
-        );
-        B(
-            'fly-chart',
-            'MAP',
-            30 + 3 * sw,
-            y + 80,
-            sw,
-            34,
-            toggleChart,
-            'Carta del pianeta: regioni sorvolate e viaggio rapido',
-            { active: !!state.chart }
-        );
-        B(
-            'fly-camera',
-            state.chaseFar ? 'NEAR' : 'FAR',
-            w - 18 - 16 - 84,
-            y + 8,
-            84,
-            26,
-            () => {
-                state.chaseFar = !state.chaseFar;
-            },
-            'Camera più vicina o più lontana dalla nave'
-        );
-        const bx = w - 134,
-            sy = h - 130,
-            ry = sy - 50,
-            ty = ry - 44;
-        B('fly-slow', '−', bx, ty, 56, 36, tune(-0.25), 'Riduci il motore di un quarto');
-        B('fly-fast', '+', bx + 60, ty, 56, 36, tune(0.25), 'Aumenta il motore di un quarto');
-        B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', {
-            active: state.boostHeld != null || F.boost
-        });
-        B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare fino al volo stazionario', {
-            active: state.brakeHeld != null
-        });
-        renderer.rect(bx, ty - 12, 116, 5, color(theme.ink, 0.25));
-        renderer.rect(bx, ty - 12, 116 * F.throttle, 5, F.boost ? palette.amber : palette.lime);
+        drawPhonePanel({ w, tint, L, B, FL, h, tune, F });
     }
-    const z = stickZone();
-    if (z) {
-        renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
-        const v = input.stick?.v || [0, 0];
-        renderer.roundRect(
-            z.x + v[0] * z.r * 0.6 - 24,
-            z.y + v[1] * z.r * 0.6 - 24,
-            48,
-            48,
-            24,
-            input.stick ? palette.cyan : color(theme.raised, 0.95),
-            color(theme.line, 1)
-        );
-    }
+    drawStick();
 }

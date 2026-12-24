@@ -1,4 +1,6 @@
 /** The joystick of touch screens. */
+import { color } from '../../renderer.js';
+import { palette, theme } from '../../ui/toolkit.js';
 import { renderer } from '../core/context.js';
 import { input } from '../core/input.js';
 import { CRUISE_PH } from '../core/names.js';
@@ -44,3 +46,20 @@ export function moveStick(x, y) {
 
 /** Height of the dashboard of the explorer on wide screens (1.93.0). */
 export const PLANCIA_H = 214;
+
+/** The joystick on screen: its base and the knob under the finger. */
+export function drawStick() {
+    const z = stickZone();
+    if (!z) return;
+    const [x, y] = input.stick?.v || [0, 0];
+    renderer.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(theme.bg, 0.55), color(theme.line, 1));
+    renderer.roundRect(
+        z.x + x * z.r * 0.6 - 24,
+        z.y + y * z.r * 0.6 - 24,
+        48,
+        48,
+        24,
+        input.stick ? palette.cyan : color(theme.raised, 0.95),
+        color(theme.line, 1)
+    );
+}

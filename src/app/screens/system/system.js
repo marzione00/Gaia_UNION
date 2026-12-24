@@ -25,126 +25,73 @@ function systemPanel(system) {
     return mobile ? null : { x: 32, y: 300, w: 268, h: 64 + system.planets.length * 44 };
 }
 
-export function systemUI() {
-    const w = renderer.w,
-        h = renderer.h,
-        mobile = w < 850,
-        system = world.systems[state.system],
-        m = selected(),
-        observed = state.observedBody === null ? null : system.bodies[state.observedBody],
-        place = unitPlace(state.selected),
-        tint = sectorColors[system.sector];
-    // The cruiser (1.100.0) takes the whole view: its marks and its panel, nothing else.
-    if (state.cruise) {
-        cruiseUI(mobile, system, tint);
-        return;
-    }
-    if (world.cameraProgress === 1) {
-        planetBadges(system);
-        craftMarkers();
-    }
-    if (!(mobile && h < 700 && state.follow)) titleFade();
-    // Short phones drop the subtitle and the description, and the unit panel stays above the bottom buttons.
-    const short = mobile && h < 700;
-    if (!(short && state.follow))
-        title(
-            levelTrail(m, [], false),
-            system.name,
-            short || (mobile && state.follow)
-                ? ''
-                : mobile
-                  ? system.planets.length + (w < 360 ? ' unità.' : ' unità · orbite alle distanze fisiche.')
-                  : system.planets.length +
-                    ' unità di ' +
-                    system.discipline.toLowerCase() +
-                    ', numerate in ordine di studio. Le orbite seguono la distanza fisica dalla stella; gli altri pianeti sono di contorno.'
-        );
-    // «Che cosa succede» (1.58.0) takes the place of the unit card while the camera follows an object.
-    const F = state.follow ? world.followed : null;
-    if (state.follow && !F) {
-        stopFollow();
-        say('L’oggetto seguito ha lasciato la scena.');
-    }
-    if (F) followPanel(F, tint);
-    else {
-        const px = mobile ? 18 : w - 337,
-            pw = mobile ? w - 36 : 304,
-            ph = mobile ? (short ? 176 : 222) : 365,
-            py = mobile ? h - ph - 100 : 245;
-        ui.panel(px, py, pw, ph, tint, 0.8);
-        ui.tag(
-            observed ? 'PIANETA DI CONTORNO' : 'UNITÀ ' + place.position + ' DI ' + place.count,
-            px + 18,
-            py + 19,
-            tint
-        );
-        wrapClipText(observed ? observed.profile.name : m.title, px + 18, py + 50, pw - 36, 'sub', palette.pale, 2);
+/** The card of the chosen unit, or of a planet without units. */
+function drawUnitCard({ mobile, w, short, h, tint, observed, place, m, system }) {
+    const px = mobile ? 18 : w - 337,
+        pw = mobile ? w - 36 : 304,
+        ph = mobile ? (short ? 176 : 222) : 365,
+        py = mobile ? h - ph - 100 : 245;
+    ui.panel(px, py, pw, ph, tint, 0.8);
+    ui.tag(observed ? 'PIANETA DI CONTORNO' : 'UNITÀ ' + place.position + ' DI ' + place.count, px + 18, py + 19, tint);
+    wrapClipText(observed ? observed.profile.name : m.title, px + 18, py + 50, pw - 36, 'sub', palette.pale, 2);
+    wrapClipText(
+        observed ? 'NESSUNA UNITÀ' : planetProfile(state.selected).name + ' · ' + coverage(m),
+        px + 18,
+        py + 100,
+        pw - 36,
+        'micro',
+        palette.lime,
+        1
+    );
+    if (!mobile)
         wrapClipText(
-            observed ? 'NESSUNA UNITÀ' : planetProfile(state.selected).name + ' · ' + coverage(m),
+            observed ? 'Un pianeta del sistema senza unità di studio.' : m.description,
             px + 18,
-            py + 100,
+            py + 130,
             pw - 36,
-            'micro',
-            palette.lime,
-            1
+            'body',
+            palette.muted,
+            5
         );
-        if (!mobile)
-            wrapClipText(
-                observed ? 'Un pianeta del sistema senza unità di studio.' : m.description,
-                px + 18,
-                py + 130,
-                pw - 36,
-                'body',
-                palette.muted,
-                5
-            );
-        else if (!short)
-            wrapClipText(
-                observed ? 'Pianeta senza unità di studio.' : m.description,
-                px + 18,
-                py + 124,
-                pw - 36,
-                'mini',
-                palette.muted,
-                2
-            );
-        const bw = (pw - 38) / 2;
-        ui.button('orbit-unit', 'PIANETA 3D', px + 16, py + ph - 56, bw, 40, () => enterPlanet(), {
-            disabled: !!observed || world.cameraProgress < 1
-        });
-        ui.button('system-open-unit', 'APRI L’UNITÀ', px + 22 + bw, py + ph - 56, bw, 40, () => openCourse(m.id), {
-            active: !observed,
-            disabled: !!observed
-        });
-        // The planet of the unit can be followed too (1.58.0).
-        const body = system.bodies.find(b => b.index === state.selected);
-        if (body && !observed) {
-            ui.button(
-                'system-follow-planet',
-                'SEGUI',
-                px + pw - 16 - 70,
-                py + 12,
-                70,
-                28,
-                () => startFollow({ kind: 'planet', slot: body.slot }),
-                {
-                    disabled: world.cameraProgress < 1,
-                    aria: 'Segui il pianeta da vicino, con i numeri della sua orbita'
-                }
-            );
-        }
+    else if (!short)
+        wrapClipText(
+            observed ? 'Pianeta senza unità di studio.' : m.description,
+            px + 18,
+            py + 124,
+            pw - 36,
+            'mini',
+            palette.muted,
+            2
+        );
+    const bw = (pw - 38) / 2;
+    ui.button('orbit-unit', 'PIANETA 3D', px + 16, py + ph - 56, bw, 40, () => enterPlanet(), {
+        disabled: !!observed || world.cameraProgress < 1
+    });
+    ui.button('system-open-unit', 'APRI L’UNITÀ', px + 22 + bw, py + ph - 56, bw, 40, () => openCourse(m.id), {
+        active: !observed,
+        disabled: !!observed
+    });
+    // The planet of the unit can be followed too (1.58.0).
+    const body = system.bodies.find(b => b.index === state.selected);
+    if (body && !observed) {
+        ui.button(
+            'system-follow-planet',
+            'SEGUI',
+            px + pw - 16 - 70,
+            py + 12,
+            70,
+            28,
+            () => startFollow({ kind: 'planet', slot: body.slot }),
+            {
+                disabled: world.cameraProgress < 1,
+                aria: 'Segui il pianeta da vicino, con i numeri della sua orbita'
+            }
+        );
     }
-    const list = systemPanel(system);
-    // The research outpost of the area: built with its first completed expedition (src/navigation/outposts.js).
-    const built = outpostOf(state.system).built,
-        outpost = (x, y, bw3, label) => {
-            ui.button('system-outpost', label, x, y, bw3, mobile ? 32 : 38, () => route('outpost'), {
-                active: built,
-                aria: built
-                    ? 'Entra nell’avamposto di ricerca dell’area'
-                    : 'Apri il cantiere dell’avamposto: si costruisce con la prima spedizione completata nell’area'
-            });
-        };
+}
+
+/** The units of the area on wide screens; on phones the outpost and the catalogue only. */
+function drawUnitList({ list, tint, system, outpost, built, w }) {
     if (list) {
         ui.panel(list.x, list.y, list.w, list.h, tint, 0.48);
         ui.tag('UNITÀ DELL’AREA', list.x + 18, list.y + 19, tint);
@@ -189,6 +136,64 @@ export function systemUI() {
             )
         );
     }
+}
+
+export function systemUI() {
+    const w = renderer.w,
+        h = renderer.h,
+        mobile = w < 850,
+        system = world.systems[state.system],
+        m = selected(),
+        observed = state.observedBody === null ? null : system.bodies[state.observedBody],
+        place = unitPlace(state.selected),
+        tint = sectorColors[system.sector];
+    // The cruiser (1.100.0) takes the whole view: its marks and its panel, nothing else.
+    if (state.cruise) {
+        cruiseUI(mobile, system, tint);
+        return;
+    }
+    if (world.cameraProgress === 1) {
+        planetBadges(system);
+        craftMarkers();
+    }
+    if (!(mobile && h < 700 && state.follow)) titleFade();
+    // Short phones drop the subtitle and the description, and the unit panel stays above the bottom buttons.
+    const short = mobile && h < 700;
+    if (!(short && state.follow))
+        title(
+            levelTrail(m, [], false),
+            system.name,
+            short || (mobile && state.follow)
+                ? ''
+                : mobile
+                  ? system.planets.length + (w < 360 ? ' unità.' : ' unità · orbite alle distanze fisiche.')
+                  : system.planets.length +
+                    ' unità di ' +
+                    system.discipline.toLowerCase() +
+                    ', numerate in ordine di studio. Le orbite seguono la distanza fisica dalla stella; gli altri pianeti sono di contorno.'
+        );
+    // «Che cosa succede» (1.58.0) takes the place of the unit card while the camera follows an object.
+    const F = state.follow ? world.followed : null;
+    if (state.follow && !F) {
+        stopFollow();
+        say('L’oggetto seguito ha lasciato la scena.');
+    }
+    if (F) followPanel(F, tint);
+    else {
+        drawUnitCard({ mobile, w, short, h, tint, observed, place, m, system });
+    }
+    const list = systemPanel(system);
+    // The research outpost of the area: built with its first completed expedition (src/navigation/outposts.js).
+    const built = outpostOf(state.system).built,
+        outpost = (x, y, bw3, label) => {
+            ui.button('system-outpost', label, x, y, bw3, mobile ? 32 : 38, () => route('outpost'), {
+                active: built,
+                aria: built
+                    ? 'Entra nell’avamposto di ricerca dell’area'
+                    : 'Apri il cantiere dell’avamposto: si costruisce con la prima spedizione completata nell’area'
+            });
+        };
+    drawUnitList({ list, tint, system, outpost, built, w });
     ui.button(
         'back-galaxy',
         mobile && w < 360 ? 'MAPPA' : 'TORNA ALLA MAPPA',

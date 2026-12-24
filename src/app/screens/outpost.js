@@ -31,6 +31,56 @@ function outpostIntro(r) {
     );
 }
 
+/** One block for each unit: what has been read and done, and the way to it. */
+function unitBlocks({ r, tw, blocks, tx }) {
+    r.units.forEach((u, k) => {
+        const head = fittedRows(renderer, [k + 1 + '. ' + u.title], tw, 'micro')
+                .filter(Boolean)
+                .slice(0, 2),
+            bw = Math.min(150, (tw - 16) / 3);
+        blocks.push({
+            h: head.length * 18 + 36 + 46,
+            draw: y => {
+                head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.pale));
+                const yy = y + head.length * 18;
+                ui.text(
+                    chapterLine(u),
+                    tx,
+                    yy,
+                    'micro',
+                    u.chapter && u.chapter.read === u.chapter.total ? palette.lime : palette.muted
+                );
+                ui.text(pathLine(u), tx, yy + 18, 'micro', u.path.completed ? palette.lime : palette.muted);
+                if (u.chapter) {
+                    ui.button('outpost-book-' + u.index, 'LIBRO', tx, yy + 40, bw, 34, () => openChapter(u.unit), {
+                        aria: 'Leggi il capitolo «' + u.title + '»'
+                    });
+                }
+                ui.button(
+                    'outpost-lab-' + u.index,
+                    'LABORATORIO',
+                    tx + bw + 8,
+                    yy + 40,
+                    bw,
+                    34,
+                    () => openCourse(u.unit, LAB_STAGE),
+                    { aria: 'Apri il laboratorio del percorso «' + u.title + '»' }
+                );
+                ui.button(
+                    'outpost-planet-' + u.index,
+                    'PIANETA',
+                    tx + 2 * (bw + 8),
+                    yy + 40,
+                    bw,
+                    34,
+                    () => enterPlanet(u.index),
+                    { aria: 'Vai in orbita al pianeta «' + u.title + '»' }
+                );
+            }
+        });
+    });
+}
+
 function outpostBlocks(r, tab, x, ww, mobile) {
     // The status of the outpost opens the first tab; the other tabs start with their own totals.
     const tx = x + 16,
@@ -46,52 +96,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
                 tw
             )
         );
-        r.units.forEach((u, k) => {
-            const head = fittedRows(renderer, [k + 1 + '. ' + u.title], tw, 'micro')
-                    .filter(Boolean)
-                    .slice(0, 2),
-                bw = Math.min(150, (tw - 16) / 3);
-            blocks.push({
-                h: head.length * 18 + 36 + 46,
-                draw: y => {
-                    head.forEach((row, i) => ui.text(row, tx, y + i * 18, 'micro', palette.pale));
-                    const yy = y + head.length * 18;
-                    ui.text(
-                        chapterLine(u),
-                        tx,
-                        yy,
-                        'micro',
-                        u.chapter && u.chapter.read === u.chapter.total ? palette.lime : palette.muted
-                    );
-                    ui.text(pathLine(u), tx, yy + 18, 'micro', u.path.completed ? palette.lime : palette.muted);
-                    if (u.chapter) {
-                        ui.button('outpost-book-' + u.index, 'LIBRO', tx, yy + 40, bw, 34, () => openChapter(u.unit), {
-                            aria: 'Leggi il capitolo «' + u.title + '»'
-                        });
-                    }
-                    ui.button(
-                        'outpost-lab-' + u.index,
-                        'LABORATORIO',
-                        tx + bw + 8,
-                        yy + 40,
-                        bw,
-                        34,
-                        () => openCourse(u.unit, LAB_STAGE),
-                        { aria: 'Apri il laboratorio del percorso «' + u.title + '»' }
-                    );
-                    ui.button(
-                        'outpost-planet-' + u.index,
-                        'PIANETA',
-                        tx + 2 * (bw + 8),
-                        yy + 40,
-                        bw,
-                        34,
-                        () => enterPlanet(u.index),
-                        { aria: 'Vai in orbita al pianeta «' + u.title + '»' }
-                    );
-                }
-            });
-        });
+        unitBlocks({ r, tw, blocks, tx });
     } else if (tab === 'spedizioni') {
         blocks.push(
             ...textBlocks(

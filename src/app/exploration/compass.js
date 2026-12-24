@@ -18,24 +18,8 @@ import { baseOf, exploreEntries, exploreRecord } from './record.js';
 import { MODULE_DONE, MODULE_TINT } from './signals.js';
 import { PLANCIA_H } from './stick.js';
 
-/** The compass of the explorer (1.74.0): a strip with the points of the compass within half of COMPASS_FIELD on
- * either side of the view, the base, the entry chosen and the sites, rare places and minor places detected or registered; above
- * it (below on phones) the heading and the distance and direction of the entry chosen. */
-export function compassHUD(mobile, card) {
-    const A = state.avatar,
-        e = world.eye,
-        t = world.target,
-        s = world.surface;
-    if (!A || !e || !t || !s?.genome) return;
-    const fx = t[0] - e[0],
-        fz = t[2] - e[2],
-        fl = Math.hypot(fx, fz);
-    if (fl < 1e-6) return;
-    const f = [fx / fl, fz / fl],
-        axes =
-            state.compassAxes?.key === s.key
-                ? state.compassAxes.axes
-                : (state.compassAxes = { key: s.key, axes: axesOf(s) }).axes;
+/** What the strip can show: base, ship, known places, chosen entry, modules. */
+function compassPoints(s, A) {
     const rec = exploreRecord(state.selected),
         known = new Set([...(rec.k || []), ...(rec.r || []), ...(rec.n || []), ...(rec.f || [])]),
         b = baseOf(),
@@ -62,6 +46,29 @@ export function compassHUD(mobile, card) {
     // The places of the teaching modules (1.91.0), always, as a small column above the strip.
     for (const g of state.moduleSignals || [])
         if (g.type !== 'base') points.push({ x: g.x, z: g.z, kind: 'module', done: g.done });
+
+    return { points, chosen };
+}
+
+/** The compass of the explorer (1.74.0): a strip with the points of the compass within half of COMPASS_FIELD on
+ * either side of the view, the base, the entry chosen and the sites, rare places and minor places detected or registered; above
+ * it (below on phones) the heading and the distance and direction of the entry chosen. */
+export function compassHUD(mobile, card) {
+    const A = state.avatar,
+        e = world.eye,
+        t = world.target,
+        s = world.surface;
+    if (!A || !e || !t || !s?.genome) return;
+    const fx = t[0] - e[0],
+        fz = t[2] - e[2],
+        fl = Math.hypot(fx, fz);
+    if (fl < 1e-6) return;
+    const f = [fx / fl, fz / fl],
+        axes =
+            state.compassAxes?.key === s.key
+                ? state.compassAxes.axes
+                : (state.compassAxes = { key: s.key, axes: axesOf(s) }).axes;
+    const { points, chosen } = compassPoints(s, A);
     let x0 = 480,
         x1 = Math.min(renderer.w - 372, 1000),
         y = renderer.h - 86;

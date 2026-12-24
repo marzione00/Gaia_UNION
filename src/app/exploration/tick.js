@@ -15,6 +15,84 @@ import { discover, selectEntry, startAvatar, visitBiome, weatherSeen } from './e
 import { exploreEntries, saveExplorer } from './record.js';
 import { bearing } from './scanner.js';
 
+/** A site of the zone within 60 m (1.73.0), a rare place (1.74.0) and a minor place (1.78.0) are announced once a visit. */
+function meetPlaces(A) {
+    // A site of the zone within 60 m (1.73.0) is announced once a visit.
+    const site = (world.surface?.sites || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < 38);
+    if (site && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + site.id)) {
+        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + site.id);
+        discover(site.id);
+        say(`${site.name}, ${SITE_KINDS[site.kind].label}. Lo scanner ne registra la storia nel diario.`);
+    }
+    // So is a rare place (1.74.0), at the edge of its ground.
+    const rare = (world.surface?.rares || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < Math.min(60, x.r * 0.9));
+    if (rare && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + rare.id)) {
+        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + rare.id);
+        discover(rare.id);
+        say(
+            `Luogo raro: ${rare.name}, ${RARE_KINDS[rare.kind].label}. Lo scanner ne registra la descrizione nel diario.`
+        );
+    }
+    // And a minor place (1.78.0), a few metres from its ground.
+    const find = (world.surface?.finds || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < x.r + 12);
+    if (find && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + find.id)) {
+        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + find.id);
+        discover(find.id);
+        say(
+            `Luogo minore: ${find.name}, ${FIND_KINDS[find.kind].label}. Lo scanner ne registra la descrizione nel diario.`
+        );
+    }
+}
+
+/** At a place of a teaching module (1.91.0) the explorer is told, once, and the place becomes the open entry. */
+function meetSignal(A) {
+    // A place of the teaching modules (1.91.0): announced once a visit, with the titles, and chosen in the card so
+    // that its button MODULO is at hand, unless the explorer is walking somewhere else.
+    const sig = signalHere(state.moduleSignals || [], A.x, A.z);
+    if (sig && !(state.signalsMet ||= new Set()).has(A.planet + ':' + sig.id)) {
+        state.signalsMet.add(A.planet + ':' + sig.id);
+        const titles = sig.modules.map(m => '«' + m.titolo + '»').join(' e '),
+            one = sig.modules.length === 1;
+        sayMore(
+            sig.type === 'base'
+                ? `Alla base ${one ? 'si legge il modulo' : 'si leggono i moduli'} ${titles}: ${one ? 'aprilo' : 'aprili'} da MODULI.`
+                : `Qui ${one ? 'si legge il modulo' : 'si leggono i moduli'} ${titles}: apri MODULO nella scheda.`
+        );
+        if (sig.type !== 'base' && !state.exploreGoal) {
+            const k = exploreEntries().findIndex(e => e.type === sig.type && e.index === sig.index);
+            if (k >= 0) {
+                state.exploreEntry = k;
+                state.exploreTrait = 0;
+            }
+        }
+    }
+}
+
+function meetWeather(A) {
+    // The weather (1.79.0): each episode is announced once, when it gathers strength, with a number of its physics,
+    // and its kind goes into the diary of the planet (e).
+    const M = world.weatherNow;
+    if (M && M.kind !== 'sereno' && M.strength > 0.3 && state.weatherSaid !== A.planet + ':' + M.episode) {
+        state.weatherSaid = A.planet + ':' + M.episode;
+        weatherSeen(A.planet, M);
+    }
+}
+
+/** The camera goes after the explorer and turns behind it while it moves, unless the view is being dragged. */
+function followExplorer(A, k, dt) {
+    // The camera follows the explorer closely and glides after a quick travel; it turns back behind it while
+    // it moves, unless the view is being dragged.
+    const far = Math.hypot(state.exploreFocus[0] - A.x, state.exploreFocus[1] - A.z) > 6,
+        kf = far ? k : Math.min(1, dt / 0.08);
+    state.exploreFocus = [
+        state.exploreFocus[0] + (A.x - state.exploreFocus[0]) * kf,
+        state.exploreFocus[1] + (A.z - state.exploreFocus[1]) * kf
+    ];
+    if (Math.abs(A.speed) > 0.05 && !input.pointer?.moved)
+        state.yaw += (state.chaseYaw - state.yaw) * Math.min(1, dt * 1.2);
+    state.chaseOrbit = state.yaw - state.chaseYaw;
+}
+
 export function exploreTick() {
     if (state.scene !== 'surface') {
         state.exploreTarget = null;
@@ -108,58 +186,9 @@ export function exploreTick() {
         sayMore(state.pendingSay);
         state.pendingSay = null;
     }
-    // A site of the zone within 60 m (1.73.0) is announced once a visit.
-    const site = (world.surface?.sites || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < 38);
-    if (site && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + site.id)) {
-        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + site.id);
-        discover(site.id);
-        say(`${site.name}, ${SITE_KINDS[site.kind].label}. Lo scanner ne registra la storia nel diario.`);
-    }
-    // So is a rare place (1.74.0), at the edge of its ground.
-    const rare = (world.surface?.rares || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < Math.min(60, x.r * 0.9));
-    if (rare && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + rare.id)) {
-        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + rare.id);
-        discover(rare.id);
-        say(
-            `Luogo raro: ${rare.name}, ${RARE_KINDS[rare.kind].label}. Lo scanner ne registra la descrizione nel diario.`
-        );
-    }
-    // And a minor place (1.78.0), a few metres from its ground.
-    const find = (world.surface?.finds || []).find(x => Math.hypot(x.x - A.x, x.z - A.z) < x.r + 12);
-    if (find && !(state.sitesMet ||= new Set()).has(A.planet + ':' + (state.region || 'base') + ':' + find.id)) {
-        state.sitesMet.add(A.planet + ':' + (state.region || 'base') + ':' + find.id);
-        discover(find.id);
-        say(
-            `Luogo minore: ${find.name}, ${FIND_KINDS[find.kind].label}. Lo scanner ne registra la descrizione nel diario.`
-        );
-    }
-    // A place of the teaching modules (1.91.0): announced once a visit, with the titles, and chosen in the card so
-    // that its button MODULO is at hand, unless the explorer is walking somewhere else.
-    const sig = signalHere(state.moduleSignals || [], A.x, A.z);
-    if (sig && !(state.signalsMet ||= new Set()).has(A.planet + ':' + sig.id)) {
-        state.signalsMet.add(A.planet + ':' + sig.id);
-        const titles = sig.modules.map(m => '«' + m.titolo + '»').join(' e '),
-            one = sig.modules.length === 1;
-        sayMore(
-            sig.type === 'base'
-                ? `Alla base ${one ? 'si legge il modulo' : 'si leggono i moduli'} ${titles}: ${one ? 'aprilo' : 'aprili'} da MODULI.`
-                : `Qui ${one ? 'si legge il modulo' : 'si leggono i moduli'} ${titles}: apri MODULO nella scheda.`
-        );
-        if (sig.type !== 'base' && !state.exploreGoal) {
-            const k = exploreEntries().findIndex(e => e.type === sig.type && e.index === sig.index);
-            if (k >= 0) {
-                state.exploreEntry = k;
-                state.exploreTrait = 0;
-            }
-        }
-    }
-    // The weather (1.79.0): each episode is announced once, when it gathers strength, with a number of its physics,
-    // and its kind goes into the diary of the planet (e).
-    const M = world.weatherNow;
-    if (M && M.kind !== 'sereno' && M.strength > 0.3 && state.weatherSaid !== A.planet + ':' + M.episode) {
-        state.weatherSaid = A.planet + ':' + M.episode;
-        weatherSeen(A.planet, M);
-    }
+    meetPlaces(A);
+    meetSignal(A);
+    meetWeather(A);
     if (ev.includes('arrivato') && !state.groundFollow) state.exploreGoal = null;
     if (ev.includes('fermo') && state.exploreGoal && !state.groundFollow) {
         state.exploreGoal = null;
@@ -178,17 +207,7 @@ export function exploreTick() {
                 : `Confine della regione della base, a ${distanceText(world.surface.edge ?? EDGE)} dalla base: torna indietro o usa BASE.`
         );
     }
-    // The camera follows the explorer closely and glides after a quick travel; it turns back behind it while
-    // it moves, unless the view is being dragged.
-    const far = Math.hypot(state.exploreFocus[0] - A.x, state.exploreFocus[1] - A.z) > 6,
-        kf = far ? k : Math.min(1, dt / 0.08);
-    state.exploreFocus = [
-        state.exploreFocus[0] + (A.x - state.exploreFocus[0]) * kf,
-        state.exploreFocus[1] + (A.z - state.exploreFocus[1]) * kf
-    ];
-    if (Math.abs(A.speed) > 0.05 && !input.pointer?.moved)
-        state.yaw += (state.chaseYaw - state.yaw) * Math.min(1, dt * 1.2);
-    state.chaseOrbit = state.yaw - state.chaseYaw;
+    followExplorer(A, k, dt);
     if (state.scanInfo) state.scanInfo = { ...state.scanInfo, ...bearing(A, state.scanTarget) };
     if (Date.now() - (A.savedAt || 0) > 8000) saveExplorer();
     const e = exploreEntries()[state.exploreEntry];

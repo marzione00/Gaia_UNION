@@ -7,74 +7,64 @@ import { state } from '../../core/state.js';
 import { openTheory } from '../../navigation/routes.js';
 import { computeLab } from './model.js';
 
-export function daisyUI() {
-    const w = renderer.w,
-        h = renderer.h,
-        d = state.sim.final,
-        mobile = w < 1050;
-    const right = mobile ? w - 285 : w - 305,
-        top = 297;
-    if (mobile) {
-        ui.panel(18, top, w - 36, 165, palette.cyan, 0.89);
-        ui.slider(
-            'lum',
-            'LUMINOSITÀ L',
-            37,
-            top + 15,
-            w - 74,
-            state.lum,
-            0.6,
-            1.6,
-            0.01,
-            v => {
-                state.lum = v;
-                computeLab();
-            },
-            v => dec(v, 2)
-        );
-        ui.slider(
-            'death',
-            'MORTALITÀ γ',
-            37,
-            top + 75,
-            w - 74,
-            state.death,
-            0.1,
-            0.6,
-            0.01,
-            v => {
-                state.death = v;
-                computeLab();
-            },
-            v => dec(v, 2)
-        );
-        const gy = top + 210,
-            gh = Math.max(95, h - gy - 185);
-        ui.graph(
-            59,
-            gy,
-            w - 95,
-            gh,
-            [
-                { points: state.sweep.map(t => [t.luminosity, t.temperatureC]), color: palette.amber },
-                { points: state.sweep.map(t => [t.luminosity, t.bareC]), color: palette.muted }
-            ],
-            { xmin: 0.6, xmax: 1.6, ymin: -20, ymax: 80, xLabel: 'L (adimensionale)', yLabel: 'Temperatura (°C)' }
-        );
-        ui.text(
-            dec(d.temperatureC, 1) +
-                ' °C · scure ' +
-                dec(d.black * 100, 0) +
-                '% · chiare ' +
-                dec(d.white * 100, 0) +
-                '%',
-            34,
-            h - 135,
-            'mini',
-            palette.lime
-        );
-        return;
-    }
+function drawPhonePage({ top, w, h, d }) {
+    ui.panel(18, top, w - 36, 165, palette.cyan, 0.89);
+    ui.slider(
+        'lum',
+        'LUMINOSITÀ L',
+        37,
+        top + 15,
+        w - 74,
+        state.lum,
+        0.6,
+        1.6,
+        0.01,
+        v => {
+            state.lum = v;
+            computeLab();
+        },
+        v => dec(v, 2)
+    );
+    ui.slider(
+        'death',
+        'MORTALITÀ γ',
+        37,
+        top + 75,
+        w - 74,
+        state.death,
+        0.1,
+        0.6,
+        0.01,
+        v => {
+            state.death = v;
+            computeLab();
+        },
+        v => dec(v, 2)
+    );
+    const gy = top + 210,
+        gh = Math.max(95, h - gy - 185);
+    ui.graph(
+        59,
+        gy,
+        w - 95,
+        gh,
+        [
+            { points: state.sweep.map(t => [t.luminosity, t.temperatureC]), color: palette.amber },
+            { points: state.sweep.map(t => [t.luminosity, t.bareC]), color: palette.muted }
+        ],
+        { xmin: 0.6, xmax: 1.6, ymin: -20, ymax: 80, xLabel: 'L (adimensionale)', yLabel: 'Temperatura (°C)' }
+    );
+    ui.text(
+        dec(d.temperatureC, 1) + ' °C · scure ' + dec(d.black * 100, 0) + '% · chiare ' + dec(d.white * 100, 0) + '%',
+        34,
+        h - 135,
+        'mini',
+        palette.lime
+    );
+}
+
+/** The two graphs: temperature and cover against the luminosity. */
+function drawResponse({ w, right, h, top }) {
     // Both graphs, their axis labels and legends fit inside the panel above the footer buttons.
     const gx = Math.max(470, w * 0.35),
         gw = right - gx - 28,
@@ -112,6 +102,12 @@ export function daisyUI() {
     );
     ui.text('● Margherite scure', gx, py + ph + 52, 'micro', palette.cyan);
     ui.text('● Margherite chiare', gx + 150, py + ph + 52, 'micro', palette.lime);
+
+    return gx;
+}
+
+/** The current experiment: its numbers and its two parameters. */
+function drawExperiment({ right, top, h, d }) {
     ui.panel(right, top, 270, h - top - 117, palette.lime, 0.84);
     ui.tag('ESPERIMENTO CORRENTE', right + 18, top + 18, palette.lime);
     // 1.105.0: the rows stay inside the panel and above the button, without the numbers meant for developers.
@@ -172,6 +168,21 @@ export function daisyUI() {
     ui.button('gaia-model', 'EQUAZIONI E LIMITI', right + 16, Math.max(h - 173, top + 348), 238, 37, () =>
         openTheory('gaia', 3)
     );
+}
+
+export function daisyUI() {
+    const w = renderer.w,
+        h = renderer.h,
+        d = state.sim.final,
+        mobile = w < 1050;
+    const right = mobile ? w - 285 : w - 305,
+        top = 297;
+    if (mobile) {
+        drawPhonePage({ top, w, h, d });
+        return;
+    }
+    const gx = drawResponse({ w, right, h, top });
+    drawExperiment({ right, top, h, d });
     ui.tag('DAISYWORLD', 35, top + 20, palette.lime);
     ui.wrap(
         'Le tessere sulla sfera rappresentano coperture simulate. Il terreno esagonale è una visualizzazione separata.',

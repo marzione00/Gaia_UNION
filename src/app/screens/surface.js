@@ -18,16 +18,192 @@ import { openCourse, openTheory, route } from '../navigation/routes.js';
 import { markLanded } from './orbit/physics.js';
 import { worldPanel } from './world-panel.js';
 
+/** The four stations of the landing site, one for each activity of the unit: the stage of the course each one opens. */
+const STATIONS = [
+    {
+        name: 'Stazione della lezione',
+        short: 'Lezione',
+        about: 'La spiegazione su tre livelli: Base, Applica, Approfondisci.',
+        stage: 0
+    },
+    {
+        name: 'Laboratorio',
+        short: 'Laboratorio',
+        about: 'Prevedi, cambia i parametri e confronta due esperimenti.',
+        stage: 2
+    },
+    {
+        name: 'Stazione di verifica',
+        short: 'Verifica',
+        about: 'Quattro domande con la spiegazione di ogni risposta.',
+        stage: 4
+    },
+    {
+        name: 'Stazione dei collegamenti',
+        short: 'Collegamenti',
+        about: 'Le unità collegate e le fonti per approfondire.',
+        stage: 5
+    }
+];
+
+/** A station counts as done once the unit has moved past its stage, or the unit is complete. */
+function stationDone(m, i) {
+    const record = store.data.courses?.[m.id];
+    return !!(record?.completedAt || (record?.stage ?? 0) > STATIONS[i].stage);
+}
+
+/** The card of the chosen station, at the right or at the bottom of phones. */
+function drawStationCard(m, tint, { x, y, w, h }) {
+    const station = STATIONS[state.station],
+        done = stationDone(m, state.station) ? ' · fatta' : '';
+    ui.panel(x, y, w, h, tint, 0.78);
+    ui.tag('Stazione ' + (state.station + 1) + ' di 4' + done, x + 18, y + 20, tint);
+    wrapClipText(station.name, x + 18, y + 52, w - 36, 'sub', palette.pale, 2);
+    wrapClipText(station.about, x + 18, y + 112, w - 36, 'body', palette.muted, 3);
+    ui.button(
+        'enter-station',
+        'APRI QUESTA ATTIVITÀ',
+        x + 16,
+        y + h - 55,
+        w - 32,
+        40,
+        () => {
+            if (m.curriculum) openCourse(m.id, station.stage);
+            else openTheory(m.id);
+        },
+        { active: true }
+    );
+}
+
+/** The numbers of the stations over the scene, on wide screens; the chosen one with its name. */
+function drawStationNames(m, tint) {
+    for (const p of world.projections) {
+        if (p.type !== 'station' || !Number.isFinite(p.x)) continue;
+        const label = (stationDone(m, p.index) ? '✓ ' : '') + STATIONS[p.index].short,
+            on = p.index === state.station || ui.hover === 'station-' + p.index,
+            tw = on ? renderer.textWidth(label, 'mini') + 44 : 30,
+            x = p.x + 16,
+            y = p.y - 16;
+        renderer.roundRect(x, y, tw, 30, 15, color(theme.bg, 0.9), on ? tint : color(theme.line, 1));
+        renderer.roundRect(x + 4, y + 4, 22, 22, 11, on ? tint : color(theme.raised, 1));
+        ui.text(String(p.index + 1), x + 15, y + 8, 'micro', on ? color(theme.ink) : palette.pale, { align: 'center' });
+        if (on) ui.text(label, x + 32, y + 7, 'mini', palette.pale);
+    }
+}
+
+/** The width of the four stations in the row at the bottom. On narrow phones (1.93.0) they get narrower, so that ORBITA
+ * stays inside the screen. */
+const stationWidth = mobile => (mobile ? Math.min(55, (renderer.w - 35 - 18 - 65 - 4 * 8) / 4) : 124);
+
+function drawStationRow(mobile) {
+    const w = stationWidth(mobile);
+    STATIONS.forEach(({ short }, i) =>
+        ui.button(
+            'station-' + i,
+            mobile ? String(i + 1) : i + 1 + ' · ' + short,
+            35 + i * (w + 8),
+            renderer.h - 86,
+            w,
+            36,
+            () => (state.station = i),
+            { active: state.station === i }
+        )
+    );
+}
+
+/** The way back to the orbit, after the stations. */
+function drawBackButton(mobile) {
+    const x = 35 + 4 * (stationWidth(mobile) + 8),
+        [label, ...place] = mobile
+            ? ['ORBITA', x, renderer.h - 86, Math.max(65, renderer.w - 18 - x), 36]
+            : ['TORNA AL PIANETA', x + 12, renderer.h - 86, 190, 36];
+    ui.button('back-planet', label, ...place, () => route('orbit'));
+}
+
+/** Where the exploration and the map of the zone go: beside the card on phones; between 850 and 1000 pixels (1.93.0) side
+ * by side under it, where they cover neither the card nor the row of the stations; in that row on wider screens. */
+function exploreButtons(card, mobile) {
+    const w = renderer.w,
+        h = renderer.h,
+        right = card.x + card.w;
+    if (mobile)
+        return {
+            explore: ['ESPLORA', right - 104, card.y + 10, 90, 28],
+            map: ['MAPPA', right - 90, card.y - 40, 90, 30]
+        };
+    const below = card.y + card.h + 8,
+        half = (card.w - 8) / 2,
+        x = Math.min(773, w - 220);
+    if (w < 1000 && h >= below + 44 + 86)
+        return {
+            explore: ['ESPLORA', card.x, below, half, 36],
+            map: ['MAPPA', card.x + half + 8, below, half, 36]
+        };
+    return {
+        explore: ['ESPLORA IL PIANETA', x, w < 1000 ? h - 132 : h - 86, 200, 36],
+        map:
+            w >= 1201
+                ? ['MAPPA DELLA ZONA', 981, h - 86, 200, 36]
+                : ['MAPPA DELLA ZONA', x, w < 1000 ? h - 178 : h - 132, 200, 36]
+    };
+}
+
+/** The teaching modules of the planet (1.82.0): inside the card of the station, above it on phones. */
+function drawModulesButton(m, card, mobile) {
+    const shelf = moduleShelf?.planet(m.id);
+    if (!shelf) return;
+    const count = shelf.moduli.length,
+        [label, ...place] = mobile
+            ? ['MODULI', card.x + card.w - 186, card.y - 40, 90, 30]
+            : [`MODULI DEL PIANETA · ${count}`, card.x + 16, card.y + card.h - 101, card.w - 32, 38];
+    ui.button('modules', label, ...place, () => moduleShelf.showList(m.id), {
+        aria: `Apri l’elenco dei ${count} moduli didattici del pianeta`
+    });
+}
+
+/** The signals of the teaching modules (1.91.0): how many places of the zone hold modules, and the way to follow them. */
+function drawSignals(card, mobile) {
+    const places = (state.moduleSignals || []).filter(g => g.type !== 'base'),
+        left = places.filter(g => !g.done).length;
+    if (!places.length) return;
+    if (mobile) {
+        // On phones a single button, marked in gold, beside MODULI.
+        if (!left) return;
+        const y = card.y - 40;
+        ui.button('follow-signals', `SEGNALI · ${left}`, card.x, y, Math.min(168, card.w - 196), 30, followSignals, {
+            aria: `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplora la zona rivolto verso il più vicino`
+        });
+        renderer.roundRect(card.x + 7, y + 8, 4, 14, 2, MODULE_TINT);
+        return;
+    }
+    // Between the title and the card of the station; on narrow screens the words take a third line.
+    const x = 35,
+        y = 228,
+        w = Math.min(520, renderer.w - 35 - 353 - 24),
+        words = left
+            ? `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplorando, li segnano colonne di luce dorata.`
+            : `I moduli dei ${places.length} luoghi della zona sono letti: colonne chiare ne segnano i luoghi.`,
+        lines = Math.min(3, Math.max(2, renderer.multilineCount(words, w - 190, 'micro')));
+    ui.panel(x, y, w, 60 + 18 * (lines - 1), MODULE_TINT, 0.88);
+    ui.tag('Segnali dei moduli', x + 16, y + 14, MODULE_TINT);
+    wrapClipText(words, x + 16, y + 36, w - 190, 'micro', palette.pale, lines);
+    ui.button('follow-signals', left ? 'SEGUI I SEGNALI' : 'ESPLORA', x + w - 164, y + 22, 148, 36, followSignals, {
+        active: !!left,
+        aria: left ? 'Esplora la zona rivolto verso il luogo più vicino con un modulo da leggere' : 'Esplora la zona'
+    });
+}
+
 export function surfaceUI() {
     const w = renderer.w,
         h = renderer.h,
         mobile = w < 850,
         m = selected(),
-        tint = sectorColors[m.sector];
+        tint = sectorColors[m.sector],
+        ready = exploreReady();
     markLanded(state.selected);
     titleFade();
     titleShade();
-    if (state.explore && exploreReady()) {
+    if (state.explore && ready) {
         exploreUI(m, mobile);
         return;
     }
@@ -37,163 +213,22 @@ export function surfaceUI() {
         m.title,
         mobile && pilotWorld(m.id) ? '' : 'Quattro stazioni, una per ogni attività dell’unità.'
     );
-    const names = ['Stazione della lezione', 'Laboratorio', 'Stazione di verifica', 'Stazione dei collegamenti'],
-        short = ['Lezione', 'Laboratorio', 'Verifica', 'Collegamenti'];
-    const desc = [
-        'La spiegazione su tre livelli: Base, Applica, Approfondisci.',
-        'Prevedi, cambia i parametri e confronta due esperimenti.',
-        'Quattro domande con la spiegazione di ogni risposta.',
-        'Le unità collegate e le fonti per approfondire.'
-    ];
-    const stages = [0, 2, 4, 5];
-    const px = mobile ? 18 : w - 353,
-        pw = mobile ? w - 36 : 320,
-        py = mobile ? h - 304 : 258,
-        ph = mobile ? 220 : 300;
-    ui.panel(px, py, pw, ph, tint, 0.78);
-    // A station counts as done once the unit has moved past its phase, or the unit is complete.
-    const record = store.data.courses?.[m.id],
-        done = i => !!(record?.completedAt || (record?.stage ?? 0) > stages[i]);
-    ui.tag(
-        'Stazione ' + (state.station + 1) + ' di 4' + (done(state.station) ? ' · fatta' : ''),
-        px + 18,
-        py + 20,
-        tint
-    );
-    wrapClipText(names[state.station], px + 18, py + 52, pw - 36, 'sub', palette.pale, 2);
-    wrapClipText(desc[state.station], px + 18, py + 112, pw - 36, 'body', palette.muted, 3);
-    ui.button(
-        'enter-station',
-        'APRI QUESTA ATTIVITÀ',
-        px + 16,
-        py + ph - 55,
-        pw - 32,
-        40,
-        () => {
-            if (m.curriculum) openCourse(m.id, stages[state.station]);
-            else openTheory(m.id);
-        },
-        { active: true }
-    );
-    if (!mobile)
-        for (const p of world.projections) {
-            if (p.type !== 'station' || !Number.isFinite(p.x)) continue;
-            const label = (done(p.index) ? '✓ ' : '') + short[p.index],
-                on = p.index === state.station || ui.hover === 'station-' + p.index,
-                tw = on ? renderer.textWidth(label, 'mini') + 44 : 30,
-                x = p.x + 16,
-                y = p.y - 16;
-            renderer.roundRect(x, y, tw, 30, 15, color(theme.bg, 0.9), on ? tint : color(theme.line, 1));
-            renderer.roundRect(x + 4, y + 4, 22, 22, 11, on ? tint : color(theme.raised, 1));
-            ui.text(String(p.index + 1), x + 15, y + 8, 'micro', on ? color(theme.ink) : palette.pale, {
-                align: 'center'
+    const card = mobile ? { x: 18, y: h - 304, w: w - 36, h: 220 } : { x: w - 353, y: 258, w: 320, h: 300 };
+    drawStationCard(m, tint, card);
+    if (!mobile) drawStationNames(m, tint);
+    // The order of the buttons is the one of the Tab key.
+    drawBackButton(mobile);
+    const { explore, map } = exploreButtons(card, mobile);
+    if (ready) ui.button('explore-start', ...explore, startExplore);
+    drawModulesButton(m, card, mobile);
+    if (ready) {
+        drawSignals(card, mobile);
+        // The map of the zone (1.75.0): the explorer boards the ship and lands where it is chosen.
+        if (state.lander)
+            ui.button('zone-map', ...map, openZoneMap, {
+                aria: 'Apri la mappa della zona e scegli dove atterrare con la nave'
             });
-            if (on) ui.text(label, x + 32, y + 7, 'mini', palette.pale);
-        }
-    // On narrow phones (1.93.0) the four stations get narrower, so that ORBITA stays inside the screen.
-    const sw = mobile ? Math.min(55, (w - 35 - 18 - 65 - 4 * 8) / 4) : 124,
-        bxo = 35 + 4 * (sw + 8);
-    ui.button(
-        'back-planet',
-        mobile ? 'ORBITA' : 'TORNA AL PIANETA',
-        mobile ? bxo : 35 + 4 * (sw + 8) + 12,
-        h - 86,
-        mobile ? Math.max(65, w - 18 - bxo) : 190,
-        36,
-        () => route('orbit')
-    );
-    // Between 850 and 1000 pixels (1.93.0) the exploration and the map of the zone sit side by side under the panel
-    // of the station, where they cover neither the panel nor the row of the stations.
-    const under = !mobile && w < 1000 && h >= py + ph + 52 + 86,
-        uw = (pw - 8) / 2;
-    if (exploreReady())
-        ui.button(
-            'explore-start',
-            mobile ? 'ESPLORA' : under ? 'ESPLORA' : 'ESPLORA IL PIANETA',
-            mobile ? px + pw - 104 : under ? px : Math.min(773, w - 220),
-            mobile ? py + 10 : under ? py + ph + 8 : w < 1000 ? h - 132 : h - 86,
-            mobile ? 90 : under ? uw : 200,
-            mobile ? 28 : 36,
-            startExplore
-        );
-    // The map of the zone (1.75.0): the explorer boards the ship and lands where it is chosen.
-    // The teaching modules of the planet (1.82.0): inside the panel of the stations, above the phone panel.
-    const shelf = moduleShelf?.planet(m.id);
-    if (shelf) {
-        ui.button(
-            'modules',
-            mobile ? 'MODULI' : `MODULI DEL PIANETA · ${shelf.moduli.length}`,
-            mobile ? px + pw - 186 : px + 16,
-            mobile ? py - 40 : py + ph - 101,
-            mobile ? 90 : pw - 32,
-            mobile ? 30 : 38,
-            () => moduleShelf.showList(m.id),
-            { aria: `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta` }
-        );
     }
-    // The signals of the teaching modules (1.91.0): how many places of the zone hold modules, and the way to follow them.
-    const sigs = (state.moduleSignals || []).filter(g => g.type !== 'base'),
-        left = sigs.filter(g => !g.done).length;
-    if (!mobile && sigs.length && exploreReady()) {
-        // Between the title and the panel of the station; on narrow screens the words take a third line.
-        const bx = 35,
-            by = 228,
-            bw = Math.min(520, w - 35 - 353 - 24),
-            words = left
-                ? `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplorando, li segnano colonne di luce dorata.`
-                : `I moduli dei ${sigs.length} luoghi della zona sono letti: colonne chiare ne segnano i luoghi.`,
-            lines = Math.min(3, Math.max(2, renderer.multilineCount(words, bw - 190, 'micro')));
-        ui.panel(bx, by, bw, 60 + 18 * (lines - 1), MODULE_TINT, 0.88);
-        ui.tag('Segnali dei moduli', bx + 16, by + 14, MODULE_TINT);
-        wrapClipText(words, bx + 16, by + 36, bw - 190, 'micro', palette.pale, lines);
-        ui.button(
-            'follow-signals',
-            left ? 'SEGUI I SEGNALI' : 'ESPLORA',
-            bx + bw - 164,
-            by + 22,
-            148,
-            36,
-            followSignals,
-            {
-                active: !!left,
-                aria: left
-                    ? 'Esplora la zona rivolto verso il luogo più vicino con un modulo da leggere'
-                    : 'Esplora la zona'
-            }
-        );
-    } else if (sigs.length && exploreReady() && left) {
-        // On phones a single button, marked in gold, beside MODULI.
-        const bx = px,
-            by = py - 40,
-            bw = Math.min(168, pw - 196),
-            bh = 30;
-        ui.button('follow-signals', `SEGNALI · ${left}`, bx, by, bw, bh, followSignals, {
-            aria: `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplora la zona rivolto verso il più vicino`
-        });
-        renderer.roundRect(bx + 7, by + bh / 2 - 7, 4, 14, 2, MODULE_TINT);
-    }
-    if (exploreReady() && state.lander) {
-        ui.button(
-            'zone-map',
-            mobile ? 'MAPPA' : under ? 'MAPPA' : 'MAPPA DELLA ZONA',
-            mobile ? px + pw - 90 : under ? px + uw + 8 : w >= 1201 ? 981 : Math.min(773, w - 220),
-            mobile ? py - 40 : under ? py + ph + 8 : w < 1000 ? h - 178 : w >= 1201 ? h - 86 : h - 132,
-            mobile ? 90 : under ? uw : 200,
-            mobile ? 30 : 36,
-            openZoneMap,
-            { aria: 'Apri la mappa della zona e scegli dove atterrare con la nave' }
-        );
-    }
-    for (let i = 0; i < 4; i++)
-        ui.button(
-            'station-' + i,
-            mobile ? String(i + 1) : i + 1 + ' · ' + short[i],
-            35 + i * (sw + 8),
-            h - 86,
-            sw,
-            36,
-            () => (state.station = i),
-            { active: state.station === i }
-        );
+    drawStationRow(mobile);
     zoneMapUI(mobile);
 }

@@ -25,32 +25,8 @@ import { exploreLog } from './log.js';
 import { notebookUI } from './notebook.js';
 import { planetsState } from './progress.js';
 
-export function journalUI() {
-    const w = renderer.w,
-        h = renderer.h,
-        mobile = w < 850;
-    // 1.106.0: one eyebrow for every tab and a heading that names the tab, with the full title of the unit.
-    title(
-        'DIARIO',
-        state.journalTab.startsWith('course:')
-            ? 'Unità: ' + (moduleById(state.journalTab.slice(7))?.title || 'unità')
-            : state.journalTab === 'mission:echo08-signal'
-              ? 'Missione Echo-08'
-              : state.journalTab === 'studio'
-                ? 'Il tuo studio'
-                : state.journalTab === 'explore'
-                  ? 'Esplorazione'
-                  : state.journalTab === 'taccuino'
-                    ? 'Taccuino dell’esploratore'
-                    : 'Diario generale',
-        store.persistent
-            ? mobile
-                ? 'Salvataggio attivo in questo browser.'
-                : 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.'
-            : 'Persistenza non disponibile: esporta il diario prima di chiudere.'
-    );
-    const x = mobile ? 20 : 40,
-        ww = mobile ? w - 40 : w - 80;
+/** The five tabs. The board of the study comes first since 3.1.0. */
+function drawTabs(mobile, ww, x) {
     // Four tabs since 1.94.0: the notebook of the explorer joins the general diary, the unit and the exploration.
     // Five since 3.1.0: the board of the study comes first.
     const quote = mobile ? [1, 0.8, 0.78, 1, 1.24] : [1, 1, 1, 1, 1],
@@ -131,51 +107,10 @@ export function journalUI() {
             aria: 'Taccuino dell’esploratore: traguardi, passaporto dei pianeti e tavole delle specie'
         }
     );
-    const by = 298,
-        study = state.journalTab === 'studio',
-        hh = h - by - (study ? 52 : 180),
-        log = state.journalTab === 'explore',
-        book = state.journalTab === 'taccuino';
-    if (study && fogli?.attivi) {
-        studySheet({ x, y: by - 6, w: ww, h: hh + 6 });
-        return;
-    }
-    ui.panel(x, by, ww, hh, palette.cyan, 0.85);
-    if (book) notebookUI(x, by, ww, hh);
-    else {
-        const text = log
-            ? exploreLog()
-            : state.editing === 'notes'
-              ? editor.value
-              : store.data.notes[state.journalTab] ||
-                'Domanda → Ipotesi → Parametri → Osservazioni → Conclusioni → Limiti.\n\nSeleziona «Scrivi» per iniziare.';
-        const rows = [];
-        for (const paragraph of text.split('\n')) {
-            let line = '';
-            for (const word of paragraph.split(/\s+/)) {
-                const next = line ? line + ' ' + word : word;
-                if (renderer.textWidth(next, 'body') > ww - 44 && line) {
-                    rows.push(line);
-                    line = word;
-                } else line = next;
-            }
-            rows.push(line || ' ');
-            rows.push(' ');
-        }
-        state.maxScroll = Math.max(0, rows.length * 27 - hh + 46);
-        state.scroll = clamp(state.scroll, 0, state.maxScroll);
-        if (state.journalAutoEnd) {
-            state.scroll = state.maxScroll;
-            state.journalAutoEnd = false;
-        }
-        let yy = by + 23 - state.scroll;
-        for (const line of rows) {
-            if (yy >= by + 12 && yy < by + hh - 23) ui.text(line, x + 22, yy, 'body', palette.pale);
-            yy += 27;
-        }
-        if (state.editing === 'notes' && Math.floor(performance.now() / 600) % 2 === 0)
-            renderer.rect(x + 24, Math.min(yy, by + hh - 25), 2, 19, palette.lime);
-    }
+}
+
+/** Import, export and the way to what each tab keeps. */
+function drawJournalButtons({ h, mobile, ww, book, x, log, w }) {
     const bottom = h - 156,
         bw = mobile ? (ww - 16) / 3 : 170;
     if (book) {
@@ -239,6 +174,81 @@ export function journalUI() {
             }
         });
     }
+}
+
+export function journalUI() {
+    const w = renderer.w,
+        h = renderer.h,
+        mobile = w < 850;
+    // 1.106.0: one eyebrow for every tab and a heading that names the tab, with the full title of the unit.
+    title(
+        'DIARIO',
+        state.journalTab.startsWith('course:')
+            ? 'Unità: ' + (moduleById(state.journalTab.slice(7))?.title || 'unità')
+            : state.journalTab === 'mission:echo08-signal'
+              ? 'Missione Echo-08'
+              : state.journalTab === 'studio'
+                ? 'Il tuo studio'
+                : state.journalTab === 'explore'
+                  ? 'Esplorazione'
+                  : state.journalTab === 'taccuino'
+                    ? 'Taccuino dell’esploratore'
+                    : 'Diario generale',
+        store.persistent
+            ? mobile
+                ? 'Salvataggio attivo in questo browser.'
+                : 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.'
+            : 'Persistenza non disponibile: esporta il diario prima di chiudere.'
+    );
+    const x = mobile ? 20 : 40,
+        ww = mobile ? w - 40 : w - 80;
+    drawTabs(mobile, ww, x);
+    const by = 298,
+        study = state.journalTab === 'studio',
+        hh = h - by - (study ? 52 : 180),
+        log = state.journalTab === 'explore',
+        book = state.journalTab === 'taccuino';
+    if (study && fogli?.attivi) {
+        studySheet({ x, y: by - 6, w: ww, h: hh + 6 });
+        return;
+    }
+    ui.panel(x, by, ww, hh, palette.cyan, 0.85);
+    if (book) notebookUI(x, by, ww, hh);
+    else {
+        const text = log
+            ? exploreLog()
+            : state.editing === 'notes'
+              ? editor.value
+              : store.data.notes[state.journalTab] ||
+                'Domanda → Ipotesi → Parametri → Osservazioni → Conclusioni → Limiti.\n\nSeleziona «Scrivi» per iniziare.';
+        const rows = [];
+        for (const paragraph of text.split('\n')) {
+            let line = '';
+            for (const word of paragraph.split(/\s+/)) {
+                const next = line ? line + ' ' + word : word;
+                if (renderer.textWidth(next, 'body') > ww - 44 && line) {
+                    rows.push(line);
+                    line = word;
+                } else line = next;
+            }
+            rows.push(line || ' ');
+            rows.push(' ');
+        }
+        state.maxScroll = Math.max(0, rows.length * 27 - hh + 46);
+        state.scroll = clamp(state.scroll, 0, state.maxScroll);
+        if (state.journalAutoEnd) {
+            state.scroll = state.maxScroll;
+            state.journalAutoEnd = false;
+        }
+        let yy = by + 23 - state.scroll;
+        for (const line of rows) {
+            if (yy >= by + 12 && yy < by + hh - 23) ui.text(line, x + 22, yy, 'body', palette.pale);
+            yy += 27;
+        }
+        if (state.editing === 'notes' && Math.floor(performance.now() / 600) % 2 === 0)
+            renderer.rect(x + 24, Math.min(yy, by + hh - 25), 2, 19, palette.lime);
+    }
+    drawJournalButtons({ h, mobile, ww, book, x, log, w });
 }
 
 /** The board of the study (3.1.0, src/navigation/studio.js), from what the diary already records. */

@@ -21,15 +21,8 @@ import { openChapter, openCourse, openPDF, openTheory, route } from '../navigati
 import { banche, openSimulation } from './console/bank.js';
 import { planetsState } from './journal/progress.js';
 
-export function catalogueUI() {
-    const w = renderer.w,
-        h = renderer.h,
-        mobile = w < 850;
-    // 3.1.0: con i fogli l'elenco scorre intero, per aree, e sul telefono i comandi salgono sotto il titolo.
-    const list = !!fogli?.attivi,
-        x = mobile ? 16 : 34,
-        ww = w - 2 * x,
-        top = list && mobile ? 176 : 245;
+/** Search, paths and console of the simulations on one row. */
+function drawSearchRow({ mobile, ww, x, top }) {
     // The console of the simulations sits beside the search, where a student looks for what to do next (2.1.0).
     const pathsW = mobile ? 96 : 150,
         simW = mobile ? 110 : 170,
@@ -59,53 +52,10 @@ export function catalogueUI() {
         () => route('terminale'),
         { aria: 'Apri la console delle simulazioni' }
     );
-    let bw = (ww - 20) / 5;
-    ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) =>
-        ui.button(
-            'filter-' + i,
-            mobile ? ['TUTTE', 'MAT', 'FIS', 'CHI', 'BIO'][i] : t,
-            x + i * (bw + 5),
-            top + 53,
-            bw,
-            32,
-            () => {
-                state.sector = i - 1;
-                state.catalogPage = 0;
-            },
-            { active: state.sector === i - 1 }
-        )
-    );
-    const items = catalogue.modules.filter(
-        m =>
-            (state.sector < 0 || m.sector === state.sector) &&
-            (m.title + ' ' + m.code + ' ' + sectors[m.sector] + ' ' + m.description)
-                .toLocaleLowerCase('it')
-                .includes(state.query.toLocaleLowerCase('it'))
-    );
-    // 1.106.0: the title says what the filter and the search show.
-    title(
-        'ARGOMENTI',
-        state.sector < 0 && !state.query
-            ? 'Tutte le ' + UNIT_COUNT + ' unità'
-            : `${state.sector < 0 ? 'Tutte le discipline' : sectors[state.sector]}: ${items.length} unità${state.query ? ' per «' + state.query + '»' : ''}`,
-        state.sector === 3 && !(list && mobile)
-            ? 'Il settore di biologia è un percorso di astrobiologia: completa il programma di scienze naturali e ne tratta soltanto una parte.'
-            : list
-              ? mobile
-                  ? ''
-                  : 'Le unità per area, nell’ordine di studio; la barra dice quanto ne hai fatto.'
-              : 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.'
-    );
-    if (list) {
-        topicsSheet(items, { x, y: top + 96, w: ww, h: h - 44 - top - 96 });
-        return;
-    }
-    const cols = mobile ? 1 : w > 1400 ? 3 : 2,
-        rows = Math.max(1, Math.floor((h - 449) / 94)),
-        per = cols * rows,
-        pages = Math.max(1, Math.ceil(items.length / per));
-    state.catalogPage = clamp(state.catalogPage, 0, pages - 1);
-    const tileW = (ww - (cols - 1) * 12) / cols;
+}
+
+/** One tile for each unit. */
+function drawTiles({ items, per, x, cols, tileW, mobile }) {
     items.slice(state.catalogPage * per, (state.catalogPage + 1) * per).forEach((m, i) => {
         const xx = x + (i % cols) * (tileW + 12),
             yy = 348 + Math.floor(i / cols) * 94;
@@ -156,6 +106,66 @@ export function catalogueUI() {
             action: go
         });
     });
+}
+
+export function catalogueUI() {
+    const w = renderer.w,
+        h = renderer.h,
+        mobile = w < 850;
+    // 3.1.0: con i fogli l'elenco scorre intero, per aree, e sul telefono i comandi salgono sotto il titolo.
+    const list = !!fogli?.attivi,
+        x = mobile ? 16 : 34,
+        ww = w - 2 * x,
+        top = list && mobile ? 176 : 245;
+    drawSearchRow({ mobile, ww, x, top });
+    let bw = (ww - 20) / 5;
+    ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) =>
+        ui.button(
+            'filter-' + i,
+            mobile ? ['TUTTE', 'MAT', 'FIS', 'CHI', 'BIO'][i] : t,
+            x + i * (bw + 5),
+            top + 53,
+            bw,
+            32,
+            () => {
+                state.sector = i - 1;
+                state.catalogPage = 0;
+            },
+            { active: state.sector === i - 1 }
+        )
+    );
+    const items = catalogue.modules.filter(
+        m =>
+            (state.sector < 0 || m.sector === state.sector) &&
+            (m.title + ' ' + m.code + ' ' + sectors[m.sector] + ' ' + m.description)
+                .toLocaleLowerCase('it')
+                .includes(state.query.toLocaleLowerCase('it'))
+    );
+    // 1.106.0: the title says what the filter and the search show.
+    title(
+        'ARGOMENTI',
+        state.sector < 0 && !state.query
+            ? 'Tutte le ' + UNIT_COUNT + ' unità'
+            : `${state.sector < 0 ? 'Tutte le discipline' : sectors[state.sector]}: ${items.length} unità${state.query ? ' per «' + state.query + '»' : ''}`,
+        state.sector === 3 && !(list && mobile)
+            ? 'Il settore di biologia è un percorso di astrobiologia: completa il programma di scienze naturali e ne tratta soltanto una parte.'
+            : list
+              ? mobile
+                  ? ''
+                  : 'Le unità per area, nell’ordine di studio; la barra dice quanto ne hai fatto.'
+              : 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.'
+    );
+    if (list) {
+        topicsSheet(items, { x, y: top + 96, w: ww, h: h - 44 - top - 96 });
+        return;
+    }
+    const cols = mobile ? 1 : w > 1400 ? 3 : 2,
+        rows = Math.max(1, Math.floor((h - 449) / 94)),
+        per = cols * rows,
+        pages = Math.max(1, Math.ceil(items.length / per));
+    state.catalogPage = clamp(state.catalogPage, 0, pages - 1);
+    const tileW = (ww - (cols - 1) * 12) / cols;
+    drawTiles({ items, per, x, cols, tileW, mobile });
     ui.button('catalog-prev', 'PRECEDENTI', x, h - 85, 126, 36, () => state.catalogPage--, {
         disabled: state.catalogPage === 0
     });

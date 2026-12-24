@@ -35,60 +35,8 @@ function instrumentStatus(i, short = false) {
     };
 }
 
-/** The exploration ship: instruments on board and to obtain, and the explorer mode. */
-export function shipUI() {
-    const w = renderer.w,
-        h = renderer.h,
-        mobile = w < 850,
-        board = onBoard(store.data, instrumentSections),
-        explorer = explorerMode(store.data);
-    title(
-        'DIARIO ▸ NAVE',
-        'La nave da esplorazione',
-        mobile
-            ? `Strumenti a bordo: ${board.size} di ${INSTRUMENTS.length}.`
-            : `Strumenti a bordo: ${board.size} di ${INSTRUMENTS.length}. Ogni strumento si ottiene studiando un’unità e mostra una parte dei dati fisici dei pianeti.`
-    );
-    const x = mobile ? 18 : 40,
-        ww = mobile ? w - 36 : w - 80,
-        top = 238;
-    ui.button(
-        'ship-explorer',
-        explorer ? 'MODALITÀ ESPLORATORE: SÌ' : 'MODALITÀ ESPLORATORE: NO',
-        x,
-        top,
-        mobile ? ww : 320,
-        38,
-        () => {
-            store.data.preferences.explorer = !explorer;
-            store.save();
-        },
-        {
-            active: explorer,
-            aria: explorer
-                ? 'Modalità esploratore attiva: i dati fisici compaiono con gli strumenti. Premi per mostrarli tutti.'
-                : 'Modalità esploratore disattivata: i dati fisici sono tutti visibili. Premi per farli comparire con gli strumenti.'
-        }
-    );
-    if (!mobile)
-        wrapClipText(
-            explorer
-                ? 'I dati fisici compaiono quando lo strumento che li misura è a bordo.'
-                : 'Tutti i dati fisici sono visibili, come in un archivio.',
-            x + 340,
-            top + 9,
-            ww - 340,
-            'micro',
-            palette.muted,
-            2
-        );
-    const y0 = top + 54,
-        cols = w >= 1100 ? 2 : 1,
-        cw = (ww - (cols - 1) * 16) / cols,
-        ch = mobile ? Math.min(172, Math.max(112, h - y0 - 162)) : 128;
-    const per = cols * Math.max(1, Math.floor((h - y0 - 150) / (ch + 12))),
-        pages = Math.ceil(INSTRUMENTS.length / per),
-        page = (state.shipPage = clamp(state.shipPage || 0, 0, pages - 1));
+/** The instruments, two in a row on wide screens, in pages. */
+function drawInstruments({ page, per, x, cols, cw, y0, ch, mobile }) {
     INSTRUMENTS.slice(page * per, (page + 1) * per).forEach((ins, k) => {
         const cx = x + (k % cols) * (cw + 16),
             cy = y0 + Math.floor(k / cols) * (ch + 12),
@@ -143,20 +91,81 @@ export function shipUI() {
             );
         }
     });
+}
+
+function drawPages({ mobile, w, h, bw, page }) {
+    ui.button(
+        'ship-prev',
+        'INDIETRO',
+        mobile ? 18 : w - 2 * 130 - 40,
+        h - 134,
+        mobile ? bw : 120,
+        36,
+        () => {
+            state.shipPage = page - 1;
+        },
+        { disabled: page === 0 }
+    );
+}
+
+/** The exploration ship: instruments on board and to obtain, and the explorer mode. */
+export function shipUI() {
+    const w = renderer.w,
+        h = renderer.h,
+        mobile = w < 850,
+        board = onBoard(store.data, instrumentSections),
+        explorer = explorerMode(store.data);
+    title(
+        'DIARIO ▸ NAVE',
+        'La nave da esplorazione',
+        mobile
+            ? `Strumenti a bordo: ${board.size} di ${INSTRUMENTS.length}.`
+            : `Strumenti a bordo: ${board.size} di ${INSTRUMENTS.length}. Ogni strumento si ottiene studiando un’unità e mostra una parte dei dati fisici dei pianeti.`
+    );
+    const x = mobile ? 18 : 40,
+        ww = mobile ? w - 36 : w - 80,
+        top = 238;
+    ui.button(
+        'ship-explorer',
+        explorer ? 'MODALITÀ ESPLORATORE: SÌ' : 'MODALITÀ ESPLORATORE: NO',
+        x,
+        top,
+        mobile ? ww : 320,
+        38,
+        () => {
+            store.data.preferences.explorer = !explorer;
+            store.save();
+        },
+        {
+            active: explorer,
+            aria: explorer
+                ? 'Modalità esploratore attiva: i dati fisici compaiono con gli strumenti. Premi per mostrarli tutti.'
+                : 'Modalità esploratore disattivata: i dati fisici sono tutti visibili. Premi per farli comparire con gli strumenti.'
+        }
+    );
+    if (!mobile)
+        wrapClipText(
+            explorer
+                ? 'I dati fisici compaiono quando lo strumento che li misura è a bordo.'
+                : 'Tutti i dati fisici sono visibili, come in un archivio.',
+            x + 340,
+            top + 9,
+            ww - 340,
+            'micro',
+            palette.muted,
+            2
+        );
+    const y0 = top + 54,
+        cols = w >= 1100 ? 2 : 1,
+        cw = (ww - (cols - 1) * 16) / cols,
+        ch = mobile ? Math.min(172, Math.max(112, h - y0 - 162)) : 128;
+    const per = cols * Math.max(1, Math.floor((h - y0 - 150) / (ch + 12))),
+        pages = Math.ceil(INSTRUMENTS.length / per),
+        page = (state.shipPage = clamp(state.shipPage || 0, 0, pages - 1));
+    drawInstruments({ page, per, x, cols, cw, y0, ch, mobile });
     const bw = mobile ? (w - 48) / 2 : 220;
     if (pages > 1) {
-        ui.button(
-            'ship-prev',
-            'INDIETRO',
-            mobile ? 18 : w - 2 * 130 - 40,
-            h - 134,
-            mobile ? bw : 120,
-            36,
-            () => {
-                state.shipPage = page - 1;
-            },
-            { disabled: page === 0 }
-        );
+        drawPages({ mobile, w, h, bw, page });
         ui.button(
             'ship-next',
             'AVANTI',

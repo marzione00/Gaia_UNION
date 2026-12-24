@@ -25,6 +25,56 @@ import { sourcesText } from './screens/sources.js';
 import { followText } from './screens/system/follow.js';
 import { sceneActions } from './screens/system/system.js';
 
+/** One HTML element for each button of the canvas, with the same name and the same action. */
+function writeButtons(accessibleButtons, signature) {
+    const focused = document.activeElement?.dataset?.id;
+    semantic.replaceChildren();
+    const heading = document.createElement('h1');
+    heading.textContent = 'GAIA — ' + (nav.find(n => n[0] === state.scene)?.[1] || state.scene);
+    semantic.append(heading);
+    const content = document.createElement('article');
+    content.id = 'semantic-text';
+    semantic.append(content);
+    for (const b of accessibleButtons) {
+        let el = document.createElement(b.slider ? 'input' : 'button');
+        el.dataset.id = b.id;
+        if (b.slider) {
+            el.type = 'range';
+            el.min = b.min;
+            el.max = b.max;
+            el.step = b.step;
+            el.value = b.value;
+            el.setAttribute('aria-label', b.label);
+            el.oninput = () => ui.buttons.find(x => x.id === b.id)?.action(Number(el.value));
+        } else {
+            el.textContent = b.label;
+            el.disabled = Boolean(b.disabled);
+            if (b.key)
+                el.setAttribute(
+                    'aria-keyshortcuts',
+                    b.key
+                        .split(' ')
+                        .map(k => ({ '⇧': 'Shift', '↵': 'Enter', Spazio: 'Space', Esc: 'Escape', '−': '-' })[k] || k)
+                        .join(' ')
+                );
+            el.onclick = () => [...ui.buttons, ...sceneActions()].find(x => x.id === b.id)?.action?.();
+        }
+        el.onfocus = () => {
+            ui.focus = b.id;
+            const match = /^scene-system-(\d+)$/.exec(b.id);
+            if (state.scene === 'galaxy' && match) atlas?.focusKey(Number(match[1]));
+        };
+        el.onblur = () => {
+            if (ui.focus === b.id) ui.focus = null;
+        };
+        semantic.append(el);
+    }
+    signatures.buttons = signature;
+    signatures.text = '';
+    const restore = semantic.querySelector(`[data-id="${focused}"]`);
+    if (restore) restore.focus();
+}
+
 export function syncSemantic() {
     const accessibleButtons = atlas?.sheet ? [...ui.buttons] : [...ui.buttons, ...sceneActions()];
     const signature =
@@ -34,54 +84,7 @@ export function syncSemantic() {
         '|' +
         accessibleButtons.map(b => b.id + ':' + b.label + ':' + Boolean(b.disabled)).join('|');
     if (signature !== signatures.buttons) {
-        const focused = document.activeElement?.dataset?.id;
-        semantic.replaceChildren();
-        const heading = document.createElement('h1');
-        heading.textContent = 'GAIA — ' + (nav.find(n => n[0] === state.scene)?.[1] || state.scene);
-        semantic.append(heading);
-        const content = document.createElement('article');
-        content.id = 'semantic-text';
-        semantic.append(content);
-        for (const b of accessibleButtons) {
-            let el = document.createElement(b.slider ? 'input' : 'button');
-            el.dataset.id = b.id;
-            if (b.slider) {
-                el.type = 'range';
-                el.min = b.min;
-                el.max = b.max;
-                el.step = b.step;
-                el.value = b.value;
-                el.setAttribute('aria-label', b.label);
-                el.oninput = () => ui.buttons.find(x => x.id === b.id)?.action(Number(el.value));
-            } else {
-                el.textContent = b.label;
-                el.disabled = Boolean(b.disabled);
-                if (b.key)
-                    el.setAttribute(
-                        'aria-keyshortcuts',
-                        b.key
-                            .split(' ')
-                            .map(
-                                k => ({ '⇧': 'Shift', '↵': 'Enter', Spazio: 'Space', Esc: 'Escape', '−': '-' })[k] || k
-                            )
-                            .join(' ')
-                    );
-                el.onclick = () => [...ui.buttons, ...sceneActions()].find(x => x.id === b.id)?.action?.();
-            }
-            el.onfocus = () => {
-                ui.focus = b.id;
-                const match = /^scene-system-(\d+)$/.exec(b.id);
-                if (state.scene === 'galaxy' && match) atlas?.focusKey(Number(match[1]));
-            };
-            el.onblur = () => {
-                if (ui.focus === b.id) ui.focus = null;
-            };
-            semantic.append(el);
-        }
-        signatures.buttons = signature;
-        signatures.text = '';
-        const restore = semantic.querySelector(`[data-id="${focused}"]`);
-        if (restore) restore.focus();
+        writeButtons(accessibleButtons, signature);
     }
     for (const b of ui.buttons.filter(b => b.slider)) {
         const e = semantic.querySelector(`[data-id="${b.id}"]`);
