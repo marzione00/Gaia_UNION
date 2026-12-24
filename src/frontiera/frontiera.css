@@ -1016,7 +1016,9 @@
 .lab-successioni .lab-formula,
 .lab-fourier .lab-formula,
 .lab-pendenze .lab-formula,
-.lab-livelli .lab-formula {
+.lab-livelli .lab-formula,
+.lab-doppi .lab-formula,
+.lab-campi .lab-formula {
     margin: 10px 0 0;
     font-size: 16px;
     overflow-x: auto;
@@ -2600,4 +2602,84 @@
     .libro .fr-svolgimento > li {
         break-inside: avoid;
     }
+}
+.lab-piano .tetto {
+    fill: #7fa9ee;
+    stroke: #0b1424;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+}
+.lab-piano .tetto.sotto-zero {
+    fill: #ff9c8a;
+}
+.lab-piano .fianco {
+    fill: #46679f;
+    stroke: #0b1424;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+}
+.lab-piano .fianco.buio {
+    fill: #2c4676;
+}
+.lab-piano .pianta {
+    fill: #14233c;
+    stroke: #6d83a8;
+    stroke-width: 1.2;
+}
+.lab-piano .rete {
+    fill: none;
+    stroke: var(--av);
+    stroke-width: 1.1;
+    opacity: 0.8;
+}
+.lab-piano text.nome-asse {
+    font:
+        italic 600 16px Georgia,
+        serif;
+    fill: #c9d8ef;
+    text-anchor: middle;
+}
+.lab-piano .regione {
+    fill: #f0b45c26;
+    stroke: var(--av);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+.lab-piano .fetta {
+    stroke: #eef2f8;
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0.9;
+}
+.lab-piano .maglia {
+    fill: none;
+    stroke: #8ba6d4;
+    stroke-width: 1;
+    opacity: 0.7;
+}
+.lab-piano .cella {
+    fill: #f0b45c66;
+    stroke: var(--av);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+.lab-piano g.campo line {
+    stroke: #8ba6d4;
+    stroke-width: 1.4;
+}
+.lab-piano g.campo path {
+    fill: #8ba6d4;
+}
+.lab-piano .giro {
+    fill: #f0b45c22;
+    stroke: var(--av);
+    stroke-width: 2.6;
+}
+.lab-piano .foglio {
+    stroke: #0b1424;
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+}
+.lab-piano .foglio.scelto {
+    fill: var(--av);
 }

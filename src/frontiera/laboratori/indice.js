@@ -36,6 +36,20 @@ export const LABORATORI = {
         testo: 'Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.',
         apri: () => import('./livelli.js')
     },
+    doppi: {
+        nome: 'Volumi e regioni',
+        galassia: 'matematica',
+        stazione: 'integrali-multipli',
+        testo: 'Riempi un volume di colonne, affettalo in due direzioni e guarda come un cambio di coordinate allarga le celle.',
+        apri: () => import('./doppi.js')
+    },
+    campi: {
+        nome: 'Curve e campi',
+        galassia: 'matematica',
+        stazione: 'curve-superfici-e-campi',
+        testo: 'Percorri una curva, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.',
+        apri: () => import('./campi.js')
+    },
     gauss: {
         nome: 'Eliminazione di Gauss',
         galassia: 'matematica',

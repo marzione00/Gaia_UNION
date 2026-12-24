@@ -1,0 +1,14 @@
+{
+ "Affettare una regione": "Slicing a region",
+ "posizione della fetta": "position of the slice",
+ "Prima si integra in": "Integrate first in",
+ "la fetta va da": "the slice goes from",
+ "fino a": "to",
+ "area della sezione": "area of the section",
+ "volume fin qui": "volume so far",
+ "integrale doppio": "double integral",
+ "punto forte": null,
+ "Passate tutte le fette il volume è {0}, lo stesso nei due ordini.": "After all the slices the volume is {0}, the same in both orders.",
+ "In x = {0} la fetta verticale ha area {1}; quelle già passate sommano {2}.": "At x = {0} the vertical slice has area {1}; those already passed add up to {2}.",
+ "In y = {0} la fetta orizzontale ha area {1}; quelle già passate sommano {2}.": "At y = {0} the horizontal slice has area {1}; those already passed add up to {2}."
+}

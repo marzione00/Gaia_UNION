@@ -38,5 +38,9 @@
  "Campi di pendenze": "Slope fields",
  "Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.": "Choose a starting point and follow the solution among the slopes, then damp or push an oscillator.",
  "Mappe di livello": "Level maps",
- "Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.": "A terrain seen from above: follow the gradient, go down into a valley, look for the highest point along a road."
+ "Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.": "A terrain seen from above: follow the gradient, go down into a valley, look for the highest point along a road.",
+ "Volumi e regioni": "Volumes and regions",
+ "Riempi un volume di colonne, affettalo in due direzioni e guarda come un cambio di coordinate allarga le celle.": "Fill a volume with columns, slice it in two directions and see how a change of coordinates stretches the cells.",
+ "Curve e campi": "Curves and fields",
+ "Percorri una curva, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.": "Travel along a curve, measure the work of a field, look for vortices and sources, bend a sheet in space."
 }
