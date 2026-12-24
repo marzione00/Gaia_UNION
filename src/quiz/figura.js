@@ -97,161 +97,150 @@ export function tratti(spec) {
         );
         out.push(punta(x1, y1, x2, y2, s, it.c || 'ax'));
     };
-    const uno = it => {
-        const w = it.w || (forza(it.c) ? 3 : 1.6);
-        switch (it.t) {
-            case 'line': {
-                const [a, b, c, d] = it.p;
+    const FORME = {
+        line(it, w) {
+            const [a, b, c, d] = it.p;
+            linea(
+                [
+                    [a, b],
+                    [c, d]
+                ],
+                it.c,
+                w,
+                it.dash
+            );
+        },
+        arrow(it) {
+            freccia(it);
+            if (!it.s) return;
+            const [x1, y1, x2, y2] = it.p,
+                l = Math.hypot(x2 - x1, y2 - y1) || 1,
+                ux = (x2 - x1) / l,
+                uy = (y2 - y1) / l,
+                at = it.at === 'mid' ? [(x1 + x2) / 2, (y1 + y2) / 2] : [x2, y2],
+                off = it.off || [ux * 16 + (it.dx || 0), uy * 16 + 5 + (it.dy || 0)];
+            testo(at[0] + off[0], at[1] + off[1], it, it.a || 'middle');
+        },
+        rect(it) {
+            const [x, y, a, h] = it.p,
+                [cx, cy] = it.rc || [x + a / 2, y + h / 2],
+                g = ((it.rot || 0) * Math.PI) / 180;
+            const pts = [
+                [x, y],
+                [x + a, y],
+                [x + a, y + h],
+                [x, y + h],
+                [x, y]
+            ].map(([p, q]) => [
+                cx + (p - cx) * Math.cos(g) - (q - cy) * Math.sin(g),
+                cy + (p - cx) * Math.sin(g) + (q - cy) * Math.cos(g)
+            ]);
+            out.push({ t: 'area', pts: pts.slice(0, 4), c: 'corpo' });
+            linea(pts, it.c || 'body');
+            testo(cx, cy + 5, { ...it, c: 'ax' });
+        },
+        circle(it) {
+            const [x, y, r] = it.p,
+                pts = cerchio(x, y, r);
+            out.push({ t: 'area', pts: pts.slice(0, -1), c: r <= 10 && !it.s ? it.c || 'body' : 'corpo' });
+            linea(pts, it.c || 'body');
+            testo(x, y + 5, { ...it, c: 'ax' });
+        },
+        poly(it, w) {
+            const pts = it.close ? [...it.pts, it.pts[0]] : it.pts;
+            if (it.fill) out.push({ t: 'area', pts: it.pts, c: 'corpo' });
+            linea(pts, it.c, w, it.dash);
+        },
+        text(it) {
+            testo(it.p[0], it.p[1], it, it.a || 'middle');
+        },
+        spring(it) {
+            const [x1, y1, x2, y2] = it.p,
+                k = it.n || 8,
+                amp = it.amp || 9,
+                l = Math.hypot(x2 - x1, y2 - y1),
+                ux = (x2 - x1) / l,
+                uy = (y2 - y1) / l,
+                lead = Math.min(14, l * 0.12),
+                pts = [
+                    [x1, y1],
+                    [x1 + ux * lead, y1 + uy * lead]
+                ];
+            for (let j = 0; j < k * 2; j++) {
+                const t = lead + ((l - 2 * lead) * (j + 0.5)) / (k * 2),
+                    s = j % 2 ? -1 : 1;
+                pts.push([x1 + ux * t - uy * amp * s, y1 + uy * t + ux * amp * s]);
+            }
+            linea([...pts, [x2 - ux * lead, y2 - uy * lead], [x2, y2]], it.c, 2);
+        },
+        ground(it) {
+            const [a, y, b] = it.p;
+            linea(
+                [
+                    [a, y],
+                    [b, y]
+                ],
+                'ax',
+                1.6
+            );
+            for (let x = a + 6; x < b; x += 12)
                 linea(
                     [
-                        [a, b],
-                        [c, d]
+                        [x, y],
+                        [x - 8, y + 9]
                     ],
-                    it.c,
-                    w,
-                    it.dash
+                    'muted',
+                    1.2
                 );
-                break;
-            }
-            case 'arrow': {
-                freccia(it);
-                if (!it.s) break;
-                const [x1, y1, x2, y2] = it.p,
-                    l = Math.hypot(x2 - x1, y2 - y1) || 1,
-                    ux = (x2 - x1) / l,
-                    uy = (y2 - y1) / l,
-                    at = it.at === 'mid' ? [(x1 + x2) / 2, (y1 + y2) / 2] : [x2, y2],
-                    off = it.off || [ux * 16 + (it.dx || 0), uy * 16 + 5 + (it.dy || 0)];
-                testo(at[0] + off[0], at[1] + off[1], it, it.a || 'middle');
-                break;
-            }
-            case 'rect': {
-                const [x, y, a, h] = it.p,
-                    [cx, cy] = it.rc || [x + a / 2, y + h / 2],
-                    g = ((it.rot || 0) * Math.PI) / 180;
-                const pts = [
-                    [x, y],
-                    [x + a, y],
-                    [x + a, y + h],
-                    [x, y + h],
-                    [x, y]
-                ].map(([p, q]) => [
-                    cx + (p - cx) * Math.cos(g) - (q - cy) * Math.sin(g),
-                    cy + (p - cx) * Math.sin(g) + (q - cy) * Math.cos(g)
-                ]);
-                out.push({ t: 'area', pts: pts.slice(0, 4), c: 'corpo' });
-                linea(pts, it.c || 'body');
-                testo(cx, cy + 5, { ...it, c: 'ax' });
-                break;
-            }
-            case 'circle': {
-                const [x, y, r] = it.p,
-                    pts = cerchio(x, y, r);
-                out.push({ t: 'area', pts: pts.slice(0, -1), c: r <= 10 && !it.s ? it.c || 'body' : 'corpo' });
-                linea(pts, it.c || 'body');
-                testo(x, y + 5, { ...it, c: 'ax' });
-                break;
-            }
-            case 'poly': {
-                const pts = it.close ? [...it.pts, it.pts[0]] : it.pts;
-                if (it.fill) out.push({ t: 'area', pts: it.pts, c: 'corpo' });
-                linea(pts, it.c, w, it.dash);
-                break;
-            }
-            case 'text':
-                testo(it.p[0], it.p[1], it, it.a || 'middle');
-                break;
-            case 'spring': {
-                const [x1, y1, x2, y2] = it.p,
-                    k = it.n || 8,
-                    amp = it.amp || 9,
-                    l = Math.hypot(x2 - x1, y2 - y1),
-                    ux = (x2 - x1) / l,
-                    uy = (y2 - y1) / l,
-                    lead = Math.min(14, l * 0.12),
-                    pts = [
-                        [x1, y1],
-                        [x1 + ux * lead, y1 + uy * lead]
-                    ];
-                for (let j = 0; j < k * 2; j++) {
-                    const t = lead + ((l - 2 * lead) * (j + 0.5)) / (k * 2),
-                        s = j % 2 ? -1 : 1;
-                    pts.push([x1 + ux * t - uy * amp * s, y1 + uy * t + ux * amp * s]);
-                }
-                linea([...pts, [x2 - ux * lead, y2 - uy * lead], [x2, y2]], it.c, 2);
-                break;
-            }
-            case 'ground': {
-                const [a, y, b] = it.p;
+        },
+        arc(it) {
+            const [x, y] = it.p,
+                r = it.r || 30,
+                m = (((it.a[0] + it.a[1]) / 2) * Math.PI) / 180;
+            linea(cerchio(x, y, r, it.a[0], it.a[1], 18), it.c);
+            testo(x + (r + 14) * Math.cos(m), y - (r + 14) * Math.sin(m) + 5, it);
+        },
+        axes(it) {
+            const [x, y] = it.o,
+                lx = it.x[0],
+                ly = it.y[0];
+            freccia({ p: [x, y, x + lx, y], c: 'ax', head: 9 });
+            freccia({ p: [x, y, x, y - ly], c: 'ax', head: 9 });
+            testo(x + lx - 2, y + 22, { s: it.x[1] }, 'end');
+            testo(x + 8, y - ly + 4, { s: it.y[1] }, 'start');
+            for (const [v, s] of it.xt || []) {
                 linea(
                     [
-                        [a, y],
-                        [b, y]
+                        [x + v * it.sx, y],
+                        [x + v * it.sx, y + 5]
                     ],
                     'ax',
-                    1.6
+                    1.2
                 );
-                for (let x = a + 6; x < b; x += 12)
-                    linea(
-                        [
-                            [x, y],
-                            [x - 8, y + 9]
-                        ],
-                        'muted',
-                        1.2
-                    );
-                break;
+                testo(x + v * it.sx, y + 20, { s, c: 'muted' });
             }
-            case 'arc': {
-                const [x, y] = it.p,
-                    r = it.r || 30,
-                    m = (((it.a[0] + it.a[1]) / 2) * Math.PI) / 180;
-                linea(cerchio(x, y, r, it.a[0], it.a[1], 18), it.c);
-                testo(x + (r + 14) * Math.cos(m), y - (r + 14) * Math.sin(m) + 5, it);
-                break;
+            for (const [v, s] of it.yt || []) {
+                linea(
+                    [
+                        [x - 5, y - v * it.sy],
+                        [x, y - v * it.sy]
+                    ],
+                    'ax',
+                    1.2
+                );
+                testo(x - 9, y - v * it.sy + 4, { s, c: 'muted' }, 'end');
             }
-            case 'axes': {
-                const [x, y] = it.o,
-                    lx = it.x[0],
-                    ly = it.y[0];
-                freccia({ p: [x, y, x + lx, y], c: 'ax', head: 9 });
-                freccia({ p: [x, y, x, y - ly], c: 'ax', head: 9 });
-                testo(x + lx - 2, y + 22, { s: it.x[1] }, 'end');
-                testo(x + 8, y - ly + 4, { s: it.y[1] }, 'start');
-                for (const [v, s] of it.xt || []) {
-                    linea(
-                        [
-                            [x + v * it.sx, y],
-                            [x + v * it.sx, y + 5]
-                        ],
-                        'ax',
-                        1.2
-                    );
-                    testo(x + v * it.sx, y + 20, { s, c: 'muted' });
-                }
-                for (const [v, s] of it.yt || []) {
-                    linea(
-                        [
-                            [x - 5, y - v * it.sy],
-                            [x, y - v * it.sy]
-                        ],
-                        'ax',
-                        1.2
-                    );
-                    testo(x - 9, y - v * it.sy + 4, { s, c: 'muted' }, 'end');
-                }
-                break;
-            }
-            case 'plot': {
-                const [x, y] = it.o,
-                    pts = it.pts.map(([a, b]) => [x + a * it.sx, y - b * it.sy]);
-                linea(pts, it.c, it.w || 2.4, it.dash);
-                if (it.s) testo(pts.at(-1)[0] + (it.dx ?? 8), pts.at(-1)[1] + (it.dy ?? 4), it, it.a || 'start');
-                break;
-            }
-            default:
-                throw Error('Elemento di figura sconosciuto: ' + it.t);
+        },
+        plot(it) {
+            const [x, y] = it.o,
+                pts = it.pts.map(([a, b]) => [x + a * it.sx, y - b * it.sy]);
+            linea(pts, it.c, it.w || 2.4, it.dash);
+            if (it.s) testo(pts.at(-1)[0] + (it.dx ?? 8), pts.at(-1)[1] + (it.dy ?? 4), it, it.a || 'start');
         }
+    };
+    const uno = it => {
+        const w = it.w || (forza(it.c) ? 3 : 1.6);
+        FORME[it.t]?.(it, w);
     };
     spec.items.forEach(uno);
     return out;
