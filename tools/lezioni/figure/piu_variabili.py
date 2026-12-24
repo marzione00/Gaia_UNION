@@ -2,7 +2,7 @@
 
 import math
 
-from .base import Piano, T, fig
+from .base import Piano, T, cerchio, fig
 
 
 def _livello(f, valore, x, y, nx=60, ny=44):
@@ -298,5 +298,145 @@ def canalone(en):
             P.punto(0, 0, c='accent', r=5),
             P.testo(-1.5, -1.35, T(en, 'semplice', 'plain'), c='force', size=16, dy=14, parte='g'),
             P.testo(0.9, -1.35, T(en, 'con inerzia', 'with momentum'), c='force2', size=16, dy=14, parte='i'),
+        ],
+    )
+
+
+@fig
+def colonnina(en):
+    """Un tetto sopra una base quadrettata: una colonna e, più in là, una fetta intera."""
+    f = lambda x, y: 1.55 + 0.35 * math.sin(1.1 * x + 0.4) + 0.3 * math.cos(1.3 * y)
+
+    def P(x, y, z):
+        return [round(66 + 74 * x + 38 * y, 1), round(216 - 27 * y - 66 * z + 13 * x, 1)]
+
+    X, Y = 3.0, 2.0
+    it = [dict(t='poly', pts=[P(0, 0, 0), P(X, 0, 0), P(X, Y, 0), P(0, Y, 0)], close=True, c='muted', w=1.6)]
+    for k in range(1, 6):
+        it.append(dict(t='line', p=[*P(k / 2, 0, 0), *P(k / 2, Y, 0)], c='muted', w=1))
+    for k in range(1, 4):
+        it.append(dict(t='line', p=[*P(0, k / 2, 0), *P(X, k / 2, 0)], c='muted', w=1))
+    # la fetta a x = 2,25
+    s = 2.25
+    orlo = [P(s, Y * k / 24, f(s, Y * k / 24)) for k in range(25)]
+    it.append(dict(t='poly', pts=[P(s, 0, 0), *orlo, P(s, Y, 0)], close=True, c='force2', w=2.8, parte='s'))
+    for k in range(1, 8):
+        y = Y * k / 8
+        it.append(dict(t='line', p=[*P(s, y, 0), *P(s, y, f(s, y))], c='force2', w=1, parte='s'))
+    # la colonna sopra la cella [0,5; 1] × [0,5; 1]
+    a, b, h = 0.5, 1.0, f(0.75, 0.75)
+    base = [(a, a), (b, a), (b, b), (a, b)]
+    it.append(dict(t='poly', pts=[P(x, y, 0) for x, y in base], close=True, c='force3', w=2.8, parte='b'))
+    it.append(dict(t='poly', pts=[P(x, y, h) for x, y in base], close=True, c='force', w=2.8, parte='h'))
+    for x, y in base:
+        it.append(dict(t='line', p=[*P(x, y, 0), *P(x, y, h)], c='force', w=2.4, parte='h'))
+    # il tetto, soltanto il bordo e poche linee
+    for k in range(5):
+        y = Y * k / 4
+        it.append(dict(t='poly', pts=[P(X * j / 30, y, f(X * j / 30, y)) for j in range(31)], c='muted', w=1.3))
+    for k in range(5):
+        x = X * k / 4
+        it.append(dict(t='poly', pts=[P(x, Y * j / 20, f(x, Y * j / 20)) for j in range(21)], c='muted', w=1.3))
+    it += [
+        dict(t='text', p=[116, 236], s='Δx Δy', c='force3', size=16, parte='b'),
+        dict(t='text', p=[84, 128], s='f', c='force', size=19, i=True, parte='h'),
+        dict(t='text', p=[330, 176], s='A(x)', c='force2', size=17, parte='s'),
+        dict(t='text', p=[300, 272], s='x', c='muted', size=17, i=True),
+        dict(t='text', p=[380, 214], s='y', c='muted', size=17, i=True),
+    ]
+    return dict(w=412, h=282, items=it)
+
+
+@fig
+def dominio(en):
+    """La regione fra una parabola e una retta, attraversata in verticale e in orizzontale."""
+    P = Piano(96, 206, 210, 176)
+    su = [k / 40 for k in range(41)]
+    a, b = 0.62, 0.3
+    return dict(
+        w=412,
+        h=240,
+        items=[
+            *P.assi(-0.12, 1.32, -0.08, 1.12),
+            P.curva(lambda x: x * x, 0, 1.06, c='ax', w=3),
+            P.linea(0, 0, 1.08, 1.08, c='ax', w=3),
+            P.freccia(a, a * a - 0.2, a, a + 0.2, c='force', w=3, parte='v'),
+            P.linea(a, a * a, a, a, c='force', w=6, parte='v'),
+            P.freccia(b - 0.24, b, b**0.5 + 0.26, b, c='force2', w=3, parte='o'),
+            P.linea(b, b, b**0.5, b, c='force2', w=6, parte='o'),
+            *[P.punto(*q, c='force', r=5, parte='v') for q in ((a, a * a), (a, a))],
+            *[P.punto(*q, c='force2', r=5, parte='o') for q in ((b, b), (b**0.5, b))],
+            P.punto(1, 1, c='accent', r=5),
+            P.testo(su[36], su[36] ** 2, 'y = x²', c='ax', size=15, dx=48, dy=16),
+            P.testo(0.92, 0.92, 'y = x', c='ax', size=15, dx=-46, dy=-8),
+            P.testo(a, 0, 'x', c='force', size=17, dy=20, i=True, parte='v'),
+            P.testo(0, b, 'y', c='force2', size=17, dx=-16, dy=6, i=True, parte='o'),
+        ],
+    )
+
+
+@fig
+def settore(en):
+    """Una cella polare: due archi e due raggi."""
+    ox, oy, r, dr, t, dt = 46, 214, 176, 66, 0.42, 0.44
+    punto = lambda q, a: [round(ox + q * math.cos(a), 1), round(oy - q * math.sin(a), 1)]
+    bordo = [*cerchio(ox, oy, r, t, t + dt, 20), *reversed(cerchio(ox, oy, r + dr, t, t + dt, 20))]
+    it = [dict(t='line', p=[ox, oy, 388, oy], c='muted', w=1.4)]
+    for q in (88, r, r + dr):
+        it.append(dict(t='poly', pts=cerchio(ox, oy, q, 0, 0.98, 40), c='muted', w=1.3))
+    for a in (t, t + dt):
+        it.append(dict(t='line', p=[ox, oy, *punto(r + dr + 34, a)], c='muted', w=1.3))
+    it += [
+        dict(t='poly', pts=bordo, close=True, c='force3', w=2),
+        dict(t='poly', pts=cerchio(ox, oy, r, t, t + dt, 20), c='force', w=4.5, parte='a'),
+        dict(t='line', p=[*punto(r, t), *punto(r + dr, t)], c='force2', w=4.5, parte='r'),
+        dict(t='poly', pts=cerchio(ox, oy, 52, t, t + dt, 16), c='accent', w=2.4),
+        dict(t='text', p=[*punto(74, t + dt / 2)], s='dθ', c='accent', size=16),
+        dict(t='text', p=[*punto(r - 30, t + dt / 2)], s='r dθ', c='force', size=17, parte='a'),
+        dict(
+            t='text',
+            p=[punto(r + dr / 2, t)[0] + 14, punto(r + dr / 2, t)[1] + 22],
+            s='dr',
+            c='force2',
+            size=17,
+            parte='r',
+        ),
+        dict(t='text', p=[*punto(r + dr / 2, t + dt / 2)], s='dA', c='force3', size=17),
+        dict(t='text', p=[ox + 100, oy + 20], s='r', c='muted', size=17, i=True),
+    ]
+    return dict(w=412, h=242, items=it)
+
+
+@fig
+def vassoio(en):
+    """Mezzo disco, una striscia ad altezza y e il punto di equilibrio."""
+    P = Piano(206, 190, 158)
+    y, spesso, G = 0.62, 0.07, 4 / (3 * math.pi)
+    lungo = (1 - y * y) ** 0.5
+    return dict(
+        w=412,
+        h=226,
+        items=[
+            dict(t='poly', pts=cerchio(206, 190, 158, 0, math.pi, 60), close=True, c='ax', w=3),
+            P.linea(0, 0, 0, 1, c='muted', w=1.3, dash=True),
+            dict(
+                t='poly',
+                pts=[
+                    P.p(-lungo, y - spesso / 2),
+                    P.p(lungo, y - spesso / 2),
+                    P.p(lungo, y + spesso / 2),
+                    P.p(-lungo, y + spesso / 2),
+                ],
+                close=True,
+                c='force2',
+                w=2.8,
+                parte='s',
+            ),
+            P.freccia(0.42, 0, 0.42, y - spesso / 2, c='force', w=2.8, parte='h'),
+            P.testo(0.42, y / 2, 'y', c='force', size=18, dx=14, dy=6, i=True, parte='h'),
+            P.punto(0, G, c='accent', r=7, parte='g'),
+            P.testo(0, G, 'G', c='accent', size=19, dx=-20, dy=6, i=True, parte='g'),
+            P.testo(0, 0, 'R', c='muted', size=17, dx=-80, dy=22, i=True),
+            P.testo(-0.36, y, '2√(R² − y²)', c='force2', size=15, dy=-14, parte='s'),
         ],
     )

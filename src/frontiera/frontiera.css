@@ -2621,6 +2621,12 @@
 .lab-piano .fianco.buio {
     fill: #2c4676;
 }
+.lab-piano .fianco.sotto-zero {
+    fill: #a34f43;
+}
+.lab-piano .fianco.buio.sotto-zero {
+    fill: #74362f;
+}
 .lab-piano .pianta {
     fill: #14233c;
     stroke: #6d83a8;

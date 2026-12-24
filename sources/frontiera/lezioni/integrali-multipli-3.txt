@@ -1,0 +1,288 @@
+unit: integrali-multipli-3
+titolo: Coordinate su misura ¦ Made-to-measure coordinates
+sottotitolo: Quanto vale una cella quando la griglia si piega, e l'area della campana ¦ What a cell is worth when the grid bends, and the area under the bell
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un irrigatore al centro del campo ¦ A sprinkler in the middle of the field
+Un irrigatore bagna un campo in modo uguale in ogni direzione: a distanza $r$ cadono $e^{-r^2}$ centimetri d'acqua. Quanta ne esce in tutto? In $x$ e $y$ serve integrare $e^{-x^2-y^2}$, e nessuna primitiva aiuta. Eppure il disegno è fatto di cerchi: possibile che la griglia di quadretti sia la scelta giusta?
+@ A sprinkler wets a field equally in every direction: at distance $r$ it gives $e^{-r^2}$ centimetres of water. How much comes out in all? In $x$ and $y$ we have to integrate $e^{-x^2-y^2}$, and no antiderivative helps. And yet the drawing is made of circles: can a grid of squares really be the right choice?
+:::
+Descrivere un disco con ascisse e ordinate obbliga a radici quadrate negli estremi. Con distanza e angolo lo stesso disco è un rettangolo: $0\le r\le R$, $0\le\theta\le2\pi$. Il prezzo da pagare è uno solo. Le celle della nuova griglia hanno aree diverse, e bisogna sapere quanto valgono.
+@ Describing a disc with $x$ and $y$ forces square roots into the limits. With distance and angle the same disc is a rectangle: $0\le r\le R$, $0\le\theta\le2\pi$. There is a single price to pay. The cells of the new grid have different areas, and we need to know what they are worth.
+
+# idea
+::: idea Un foglio di gomma quadrettato ¦ A squared rubber sheet
+Si prenda un foglio di gomma quadrettato con coordinate $u$ e $v$, e lo si stenda sul piano tirandolo e piegandolo. Ogni quadratino arriva con un'area diversa. Per sommare correttamente una quantità sparsa sul piano, il contributo di ogni quadratino va moltiplicato per quanto si è **allargato** proprio lì.
+@ Take a squared rubber sheet with coordinates $u$ and $v$, and lay it on the plane pulling and bending it. Every small square arrives with a different area. To add up correctly a quantity spread over the plane, the contribution of every small square must be multiplied by how much it has been **stretched** right there.
+:::
+Quanto si è allargato lo dice un determinante. Da vicino ogni mappa liscia somiglia a un'applicazione lineare, quella delle derivate parziali, e un'applicazione lineare moltiplica tutte le aree per il valore assoluto del suo determinante. La novità è che qui il determinante cambia da punto a punto.
+@ How much it has been stretched is told by a determinant. Close up every smooth map resembles a linear map, that of the partial derivatives, and a linear map multiplies all areas by the absolute value of its determinant. The novelty is that here the determinant changes from point to point.
+Per le coordinate polari si vede anche a occhio. Una cella larga $dr$ e di apertura $d\theta$ è quasi un rettangolo: un lato è $dr$, l'altro è l'arco $r\,d\theta$, che cresce con la distanza dal centro. L'area è $r\,dr\,d\theta$.
+@ For polar coordinates it can be seen even by eye. A cell of width $dr$ and opening $d\theta$ is almost a rectangle: one side is $dr$, the other is the arc $r\,d\theta$, which grows with the distance from the centre. The area is $r\,dr\,d\theta$.
+L'analogia della gomma ha due limiti.
+@ The analogy of the rubber sheet has two limits.
+- Il foglio deve coprire la regione una volta sola. Facendo girare $\theta$ da $0$ a $4\pi$ il disco viene coperto due volte, e il risultato raddoppia.
+@ The sheet must cover the region just once. If $\theta$ runs from $0$ to $4\pi$ the disc is covered twice, and the result doubles.
+- In qualche punto la gomma può strapparsi o schiacciarsi. Nelle polari tutto il lato $r=0$ finisce nell'origine: è un punto solo, senza area, e l'integrale non se ne accorge.
+@ At some points the rubber may tear or collapse. In polar coordinates the whole side $r=0$ ends up at the origin: it is a single point, without area, and the integral does not notice.
+
+# esperimento
+::: previsione Vicino e lontano dal centro ¦ Near and far from the centre
+Due celle polari hanno gli stessi $dr=0{,}4$ e $d\theta=30°$. Una è centrata a distanza $0{,}2$, l'altra a distanza $1{,}8$. La seconda è più grande di:
+@ Two polar cells have the same $dr=0.4$ and $d\theta=30°$. One is centred at distance $0.2$, the other at distance $1.8$. The second is larger by a factor of:
+( ) $3$
+@ $3$
+(x) $9$
+@ $9$
+( ) $81$
+@ $81$
+>>> esito
+L'area è $r\,dr\,d\theta$: cresce in proporzione a $r$, e $\tfrac{1{,}8}{0{,}2}=9$. Un fattore $81$ si avrebbe ingrandendo la cella in tutte e due le direzioni; qui la larghezza $dr$ resta ferma.
+@ The area is $r\,dr\,d\theta$: it grows in proportion to $r$, and $\tfrac{1.8}{0.2}=9$. A factor of $81$ would come from enlarging the cell in both directions; here the width $dr$ stays the same.
+:::
+::: laboratorio doppi
+{"vista":"cambio","scelte":[{"nome":"⟦polari¦polar⟧","mappa":["u*cos(v)","u*sin(v)"],"nomi":["r","θ"],"u":[0,2],"v":[0,6.283185307],"x":[-2.2,2.2],"cy":0,"nu":5,"nv":12,"cella":[3,1],"tex":"x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad |\\det J|=r"},{"nome":"⟦una spinta di lato¦a sideways push⟧","mappa":["u+v/2","v"],"nomi":["u","v"],"u":[0,2],"v":[0,2],"x":[-0.4,3.4],"cy":1,"nu":5,"nv":5,"cella":[2,2],"tex":"x=u+\\tfrac v2,\\quad y=v,\\quad |\\det J|=1"},{"nome":"⟦un'ellisse¦an ellipse⟧","mappa":["2*u*cos(v)","u*sin(v)"],"nomi":["r","θ"],"u":[0,1],"v":[0,6.283185307],"x":[-2.2,2.2],"cy":0,"nu":4,"nv":12,"cella":[2,1],"tex":"x=2r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad |\\det J|=2r"},{"nome":"⟦una griglia di parabole¦a grid of parabolas⟧","mappa":["u^2-v^2","2*u*v"],"nomi":["u","v"],"u":[0,1.2],"v":[0,1.2],"x":[-1.6,1.6],"cy":1.4,"nu":6,"nv":6,"cella":[4,2],"tex":"x=u^2-v^2,\\quad y=2uv,\\quad |\\det J|=4(u^2+v^2)"}]}
+---
+Sposta la cella verso il centro del disco e lontano: come cambia il rapporto fra le aree? Nella spinta di lato la forma cambia, l'area no. Con le parabole rimpicciolisci la cella e guarda i due numeri in fondo avvicinarsi.
+@ Move the cell towards the centre of the disc and away from it: how does the ratio of the areas change? In the sideways push the shape changes, the area does not. With the parabolas shrink the cell and watch the two last numbers come together.
+:::
+Nelle polari e nell'ellisse il rapporto coincide sempre con il determinante preso al centro della cella. Con le parabole una cella grande dà un numero un po' diverso, perché al suo interno il determinante cambia: la formula parla di celle piccolissime.
+@ In the polar case and in the ellipse the ratio always coincides with the determinant taken at the centre of the cell. With the parabolas a large cell gives a slightly different number, because the determinant changes inside it: the formula speaks of very tiny cells.
+
+# formalismo
+::: legge Cambio di variabili ¦ Change of variables
+Sia $x=X(u,v)$, $y=Y(u,v)$ una mappa liscia che porta $S$ su $D$ una volta sola. Posto
+@ Let $x=X(u,v)$, $y=Y(u,v)$ be a smooth map carrying $S$ onto $D$ just once. With
+$$J=\begin{pmatrix}X_u&X_v\\Y_u&Y_v\end{pmatrix},\qquad\iint_Df(x,y)\,dx\,dy=\iint_Sf\big(X(u,v),Y(u,v)\big)\,|\det J|\,du\,dv.$$
+La mappa può schiacciarsi o sovrapporsi in un insieme di area zero, come un bordo.
+@ The map may collapse or overlap on a set of zero area, such as a border.
+:::
+::: lettura La cella polare ¦ The polar cell
+{{fig:settore}}
+---
+$$dA=\parte{a}{r\,d\theta}\cdot\parte{r}{dr}\qquad\iint_Df\,dA=\iint_Sf(r\cos\theta,r\sin\theta)\;\parte{a}{r}\,dr\,d\theta$$
+[r] $dr$ : lo spessore della cella, uguale a ogni distanza
+@ the thickness of the cell, the same at every distance
+[a] $r\,d\theta$ : l'arco: a parità di angolo cresce con $r$
+@ the arc: for the same angle it grows with $r$
+:::
+È la versione a due dimensioni della sostituzione. In una variabile $dx=g'(u)\,du$, e la derivata dice quanto si allunga un segmentino; qui il determinante dice quanto si allarga un quadratino. Il valore assoluto serve perché le aree restano positive anche quando la mappa rovescia il foglio.
+@ It is the two-dimensional version of substitution. In one variable $dx=g'(u)\,du$, and the derivative says how much a tiny segment is lengthened; here the determinant says how much a tiny square is enlarged. The absolute value is needed because areas stay positive even when the map turns the sheet over.
+| Coordinate | Mappa | Elemento di area o di volume |
+@ | Coordinates | Map | Area or volume element |
+|---|---|---|
+| polari | $x=r\cos\theta$, $y=r\sin\theta$ | $r\,dr\,d\theta$ |
+@ | polar | $x=r\cos\theta$, $y=r\sin\theta$ | $r\,dr\,d\theta$ |
+| ellittiche | $x=ar\cos\theta$, $y=br\sin\theta$ | $ab\,r\,dr\,d\theta$ |
+@ | elliptical | $x=ar\cos\theta$, $y=br\sin\theta$ | $ab\,r\,dr\,d\theta$ |
+| cilindriche | polari, con $z$ libera | $r\,dr\,d\theta\,dz$ |
+@ | cylindrical | polar, with $z$ free | $r\,dr\,d\theta\,dz$ |
+| sferiche | $z=\rho\cos\varphi$, $r=\rho\sin\varphi$ | $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ |
+@ | spherical | $z=\rho\cos\varphi$, $r=\rho\sin\varphi$ | $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ |
+Due segnali suggeriscono di cambiare. Uno viene dalla regione: dischi, corone, spicchi chiamano le polari; un parallelogramma chiama le combinazioni che danno i suoi lati. L'altro viene dall'integrando: $x^2+y^2$ diventa $r^2$, una funzione di $x+y$ e $x-y$ chiede quelle due come variabili.
+@ Two signs suggest a change. One comes from the region: discs, rings, wedges call for polar coordinates; a parallelogram calls for the combinations giving its sides. The other comes from the integrand: $x^2+y^2$ becomes $r^2$, a function of $x+y$ and $x-y$ asks for those two as variables.
+**Un controllo sempre disponibile.** Con $f=1$ la formula deve dare l'area della regione. Per il disco di raggio $R$ in polari $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=\pi R^2$; per l'ellisse di semiassi $a$ e $b$, che è l'immagine del disco di raggio uno, il fattore $ab\,r$ dà $\pi ab$. Un determinante sbagliato si scopre in una riga. Vale anche una regola di composizione: facendo due cambi uno dopo l'altro i fattori si moltiplicano, e tornando indietro il fattore è l'inverso, come accade per i determinanti di matrici.
+@ **A check always at hand.** With $f=1$ the formula must give the area of the region. For the disc of radius $R$ in polar coordinates $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=\pi R^2$; for the ellipse with semi-axes $a$ and $b$, which is the image of the disc of radius one, the factor $ab\,r$ gives $\pi ab$. A wrong determinant is found out in one line. A composition rule holds too: making two changes one after the other the factors multiply, and going back the factor is the inverse, as happens with the determinants of matrices.
+::: approfondimento Perché proprio la campana ¦ Why precisely the bell
+Il trucco dell'irrigatore, reso popolare da Poisson, sembra un colpo di fortuna: il prodotto di due campane uguali, $e^{-x^2}e^{-y^2}$, dipende soltanto dalla distanza. John Herschel nel 1850 e James Clerk Maxwell nel 1860 capirono che il discorso si può rovesciare. Se gli errori di un tiro al bersaglio in orizzontale e in verticale sono indipendenti, e se nessuna direzione è privilegiata, allora la loro legge **deve** essere una campana. Maxwell applicò il ragionamento alle velocità delle molecole di un gas, ottenendo la distribuzione che porta il suo nome senza seguire un solo urto. La funzione che rende facile l'integrale è la stessa che la simmetria impone, e l'integrale è facile per colpa della simmetria.
+@ The sprinkler trick, made popular by Poisson, looks like a stroke of luck: the product of two equal bells, $e^{-x^2}e^{-y^2}$, depends only on the distance. John Herschel in 1850 and James Clerk Maxwell in 1860 realised that the argument can be turned round. If the horizontal and vertical errors of shots at a target are independent, and if no direction is privileged, then their law **must** be a bell. Maxwell applied the reasoning to the velocities of the molecules of a gas, obtaining the distribution that bears his name without following a single collision. The function that makes the integral easy is the same one that symmetry imposes, and it is symmetry that makes the integral easy.
+:::
+
+# dimostrazione
+**Una cella piccola è quasi un parallelogramma.** Sia $Q$ un quadratino di lato $h$ con un vertice in $(u_0,v_0)$. Per la definizione di differenziale, l'immagine dei suoi punti è
+@ **A small cell is almost a parallelogram.** Let $Q$ be a small square of side $h$ with a vertex at $(u_0,v_0)$. By the definition of differential, the image of its points is
+$$P_0+J\begin{pmatrix}u-u_0\\v-v_0\end{pmatrix}+\text{⟦errore¦error⟧},$$
+con un errore che diviso per $h$ tende a zero. L'immagine di $Q$ sta quindi fra due parallelogrammi concentrici di lati quasi uguali a $h\,(X_u,Y_u)$ e $h\,(X_v,Y_v)$, e la sua area è $|\det J|\,h^2$ più un resto trascurabile rispetto a $h^2$.
+@ with an error that divided by $h$ tends to zero. The image of $Q$ thus lies between two concentric parallelograms with sides almost equal to $h\,(X_u,Y_u)$ and $h\,(X_v,Y_v)$, and its area is $|\det J|\,h^2$ plus a remainder negligible with respect to $h^2$.
+**La somma.** Sommando $f$ per l'area su tutte le celle si ottiene una somma di Riemann di $f\,|\det J|$ su $S$, più un resto totale pari al numero di celle, circa $\tfrac{|S|}{h^2}$, per una quantità trascurabile rispetto a $h^2$: tende a zero. $\square$
+@ **The sum.** Adding $f$ times the area over all the cells we obtain a Riemann sum of $f\,|\det J|$ on $S$, plus a total remainder equal to the number of cells, about $\tfrac{|S|}{h^2}$, times a quantity negligible with respect to $h^2$: it tends to zero. $\square$
+**L'area della campana.** Sia $I=\int_{-\infty}^\infty e^{-x^2}dx$. Allora
+@ **The area under the bell.** Let $I=\int_{-\infty}^\infty e^{-x^2}dx$. Then
+$$I^2=\iint_{\mathbb R^2}e^{-x^2-y^2}\,dA=\int_0^{2\pi}\!\int_0^\infty e^{-r^2}\,r\,dr\,d\theta=2\pi\cdot\tfrac12=\pi.$$
+Il fattore $r$, portato in dono dalla cella, è ciò che mancava per avere una primitiva: $-\tfrac12e^{-r^2}$. Quindi $I=\sqrt\pi$. $\square$
+@ The factor $r$, a gift of the cell, is what was missing to have an antiderivative: $-\tfrac12e^{-r^2}$. Hence $I=\sqrt\pi$. $\square$
+
+# esempi
+::: esempio L'acqua dell'irrigatore ¦ The water of the sprinkler
+Con $r$ in metri e $e^{-r^2}$ in centimetri, quanta acqua cade nel primo metro, e quanta in tutto?
+@ With $r$ in metres and $e^{-r^2}$ in centimetres, how much water falls within the first metre, and how much in all?
+**Entro R.** $2\pi\int_0^Re^{-r^2}r\,dr=\pi\left(1-e^{-R^2}\right)$.
+@ **Within R.** $2\pi\int_0^Re^{-r^2}r\,dr=\pi\left(1-e^{-R^2}\right)$.
+**I numeri.** In tutto $\pi$ centimetri per metro quadrato, cioè $31{,}4$ litri. Nel primo metro il $63\%$, $19{,}9$ litri.
+@ **The numbers.** In all $\pi$ centimetres times square metres, that is $31.4$ litres. Within the first metre $63\%$, $19.9$ litres.
+:::
+::: esempio Una cupola di paraboloide ¦ A paraboloid dome
+Trovare il volume fra $z=4-x^2-y^2$ e il piano $z=0$.
+@ Find the volume between $z=4-x^2-y^2$ and the plane $z=0$.
+**La regione.** Il tetto tocca terra su $x^2+y^2=4$: un disco di raggio $2$.
+@ **The region.** The roof touches the ground on $x^2+y^2=4$: a disc of radius $2$.
+**Il conto.** $\int_0^{2\pi}\int_0^2(4-r^2)\,r\,dr\,d\theta=2\pi\left(8-4\right)=8\pi=25{,}1$.
+@ **The calculation.** $\int_0^{2\pi}\int_0^2(4-r^2)\,r\,dr\,d\theta=2\pi\left(8-4\right)=8\pi=25.1$.
+**Il controllo.** Il cilindro che la contiene ha volume $16\pi$: la cupola ne occupa la metà, come sapeva già Archimede.
+@ **The check.** The cylinder containing it has volume $16\pi$: the dome fills half of it, as Archimedes already knew.
+:::
+::: esempio Un parallelogramma ¦ A parallelogram
+$D$ è dato da $0\le x+y\le2$, $0\le x-y\le1$. Calcolare $\iint_D(x+y)^2e^{x-y}\,dA$.
+@ $D$ is given by $0\le x+y\le2$, $0\le x-y\le1$. Calculate $\iint_D(x+y)^2e^{x-y}\,dA$.
+**Le variabili.** $u=x+y$, $v=x-y$, quindi $x=\tfrac{u+v}2$, $y=\tfrac{u-v}2$.
+@ **The variables.** $u=x+y$, $v=x-y$, hence $x=\tfrac{u+v}2$, $y=\tfrac{u-v}2$.
+**Il determinante.** $J=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $\det J=-\tfrac12$: il fattore è $\tfrac12$.
+@ **The determinant.** $J=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $\det J=-\tfrac12$: the factor is $\tfrac12$.
+**Il conto.** $\tfrac12\int_0^2u^2\,du\int_0^1e^v\,dv=\tfrac12\cdot\tfrac83\,(e-1)=2{,}29$.
+@ **The calculation.** $\tfrac12\int_0^2u^2\,du\int_0^1e^v\,dv=\tfrac12\cdot\tfrac83\,(e-1)=2.29$.
+:::
+Il programma calcola $\iint(x^2+y^2)\,dA$ sul disco di raggio $2$, che vale anch'esso $8\pi$, con celle quadrate e con celle polari, a parità di numero.
+@ The program calculates $\iint(x^2+y^2)\,dA$ over the disc of radius $2$, which is also $8\pi$, with square cells and with polar cells, equal in number.
+```python Quadretti e spicchi ¦ Squares and wedges
+from math import pi
+
+f = lambda r2: r2
+
+def ⟦quadrate¦squares⟧(n):
+    h = 4 / n
+    c = [-2 + (k + 0.5) * h for k in range(n)]
+    return sum(f(x * x + y * y) for x in c for y in c if x * x + y * y < 4) * h * h
+
+def ⟦polari¦polar⟧(n):
+    dr, dt = 2 / n, 2 * pi / n
+    ⟦raggi¦radii⟧ = [(k + 0.5) * dr for k in range(n)]
+    return sum(f(r * r) * r * dr * dt for r in ⟦raggi¦radii⟧ for _ in range(n))
+
+for n in (5, 10, 20, 40):
+    q, p = ⟦quadrate¦squares⟧(n), ⟦polari¦polar⟧(n)
+    print(f"{n * n:5} ⟦celle   quadrate¦cells   square⟧ {q - 8 * pi:+.4f}   ⟦polari¦polar⟧ {p - 8 * pi:+.4f}")
+>>> uscita
+⟦   25 celle   quadrate +2.7201   polari -0.5027¦   25 cells   square +2.7201   polar -0.5027⟧
+⟦  100 celle   quadrate +0.8769   polari -0.1257¦  100 cells   square +0.8769   polar -0.1257⟧
+⟦  400 celle   quadrate +0.2849   polari -0.0314¦  400 cells   square +0.2849   polar -0.0314⟧
+⟦ 1600 celle   quadrate +0.2937   polari -0.0079¦ 1600 cells   square +0.2937   polar -0.0079⟧
+```
+I numeri sono gli errori. Nelle celle polari l'errore si divide per quattro a ogni raddoppio, con regolarità. In quelle quadrate dipende da come i quadretti tagliano il bordo: cala a scatti, e da $400$ a $1600$ celle resta fermo.
+@ The numbers are the errors. In polar cells the error is divided by four at every doubling, regularly. In the square ones it depends on how the squares cut the border: it falls in jerks, and from $400$ to $1600$ cells it stays put.
+
+# errori
+::: errore Dimenticare la r ¦ Forgetting the r
+$\int_0^{2\pi}\int_0^2dr\,d\theta=4\pi$ sembra l'area di un disco di raggio $2$, per caso. Con raggio $3$ darebbe $6\pi$ al posto di $9\pi$. L'elemento di area è $r\,dr\,d\theta$.
+@ $\int_0^{2\pi}\int_0^2dr\,d\theta=4\pi$ looks like the area of a disc of radius $2$, by chance. With radius $3$ it would give $6\pi$ instead of $9\pi$. The area element is $r\,dr\,d\theta$.
+:::
+::: errore Usare il determinante della mappa inversa ¦ Using the determinant of the inverse map
+Con $u=x+y$, $v=x-y$ il determinante di $(u,v)$ rispetto a $(x,y)$ è $-2$; quello che serve, di $(x,y)$ rispetto a $(u,v)$, è l'inverso. Un controllo rapido: il quadrato unitario in $u,v$ corrisponde a un'area più piccola.
+@ With $u=x+y$, $v=x-y$ the determinant of $(u,v)$ with respect to $(x,y)$ is $-2$; the one needed, of $(x,y)$ with respect to $(u,v)$, is its inverse. A quick check: the unit square in $u,v$ corresponds to a smaller area.
+:::
+::: errore Trasformare la funzione e lasciare la regione ¦ Transforming the function and leaving the region
+Gli estremi vanno riscritti nelle variabili nuove. Il quadrato $[0,1]\times[0,1]$ in polari ha un bordo scomodo, $r=\tfrac1{\cos\theta}$: a volte è il segno che conveniva restare in $x$ e $y$.
+@ The limits must be rewritten in the new variables. The square $[0,1]\times[0,1]$ in polar coordinates has an awkward border, $r=\tfrac1{\cos\theta}$: sometimes it is a sign that it was better to stay in $x$ and $y$.
+:::
+
+# esercizi
+::: esercizio Un integrale su un disco ¦ An integral over a disc [base]
+Calcola $\iint_D(x^2+y^2)\,dA$ sul disco di raggio $3$.
+@ Calculate $\iint_D(x^2+y^2)\,dA$ over the disc of radius $3$.
+>>> soluzione
+**In polari.** $\int_0^{2\pi}\int_0^3r^2\cdot r\,dr\,d\theta$.
+@ **In polar coordinates.** $\int_0^{2\pi}\int_0^3r^2\cdot r\,dr\,d\theta$.
+---
+**Il conto.** $2\pi\cdot\tfrac{81}4=\tfrac{81\pi}2=127{,}2$.
+@ **The calculation.** $2\pi\cdot\tfrac{81}4=\tfrac{81\pi}2=127.2$.
+:::
+::: esercizio Uno spicchio di corona ¦ A wedge of a ring [base]
+Trova l'area della regione $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
+@ Find the area of the region $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
+>>> soluzione
+**Il conto.** $\tfrac\pi3\int_1^2r\,dr=\tfrac\pi3\cdot\tfrac32=\tfrac\pi2$.
+@ **The calculation.** $\tfrac\pi3\int_1^2r\,dr=\tfrac\pi3\cdot\tfrac32=\tfrac\pi2$.
+---
+**Il controllo.** La corona intera ha area $4\pi-\pi=3\pi$, e lo spicchio ne è un sesto, perché $\tfrac\pi3$ è un sesto di giro.
+@ **The check.** The whole ring has area $4\pi-\pi=3\pi$, and the wedge is a sixth of it, because $\tfrac\pi3$ is a sixth of a turn.
+:::
+::: esercizio Tiro al bersaglio ¦ Target shooting [medio]
+Gli errori orizzontale e verticale di un tiro sono indipendenti, con densità $\tfrac1{\sqrt{2\pi}}e^{-x^2/2}$ ciascuno, in centimetri. Con quale probabilità si colpisce entro $1$ cm dal centro? Quale cerchio raccoglie la metà dei tiri?
+@ The horizontal and vertical errors of a shot are independent, each with density $\tfrac1{\sqrt{2\pi}}e^{-x^2/2}$, in centimetres. With what probability do we hit within $1$ cm of the centre? Which circle collects half of the shots?
+>>> soluzione
+**La densità congiunta.** $\tfrac1{2\pi}e^{-r^2/2}$.
+@ **The joint density.** $\tfrac1{2\pi}e^{-r^2/2}$.
+---
+**Entro R.** $\int_0^Re^{-r^2/2}\,r\,dr=1-e^{-R^2/2}$. Per $R=1$ è $0{,}393$, meno della probabilità $0{,}683$ di stare entro $1$ su un asse solo.
+@ **Within R.** $\int_0^Re^{-r^2/2}\,r\,dr=1-e^{-R^2/2}$. For $R=1$ it is $0.393$, less than the probability $0.683$ of staying within $1$ on a single axis.
+---
+**La metà.** $e^{-R^2/2}=\tfrac12$: $R=\sqrt{2\ln2}=1{,}18$ cm.
+@ **Half.** $e^{-R^2/2}=\tfrac12$: $R=\sqrt{2\ln2}=1.18$ cm.
+:::
+::: esercizio Il volume della sfera ¦ The volume of the ball [medio]
+In polari la mezza sfera di raggio $R$ è il volume sotto $z=\sqrt{R^2-r^2}$. Trova il volume della sfera. Poi ritrovalo con le coordinate sferiche.
+@ In polar coordinates the half ball of radius $R$ is the volume under $z=\sqrt{R^2-r^2}$. Find the volume of the ball. Then find it again with spherical coordinates.
+>>> soluzione
+**Con le polari.** $2\cdot2\pi\int_0^R\sqrt{R^2-r^2}\,r\,dr=4\pi\Big[-\tfrac13(R^2-r^2)^{3/2}\Big]_0^R=\tfrac43\pi R^3$.
+@ **With polar coordinates.** $2\cdot2\pi\int_0^R\sqrt{R^2-r^2}\,r\,dr=4\pi\Big[-\tfrac13(R^2-r^2)^{3/2}\Big]_0^R=\tfrac43\pi R^3$.
+---
+**Con le sferiche.** $\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^R\rho^2\,d\rho=2\pi\cdot2\cdot\tfrac{R^3}3$.
+@ **With spherical coordinates.** $\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^R\rho^2\,d\rho=2\pi\cdot2\cdot\tfrac{R^3}3$.
+---
+**Da guardare.** In sferiche la palla è una scatola, e l'integrale si spezza in tre fattori: il giro, l'altezza, la distanza dal centro.
+@ **Worth noticing.** In spherical coordinates the ball is a box, and the integral splits into three factors: the turn, the height, the distance from the centre.
+:::
+::: esercizio Quanto può esplodere una funzione ¦ How much a function can blow up [avanzato]
+Per quali $\alpha$ converge $\iint_{r\le1}\dfrac{dA}{r^\alpha}$? Confronta con $\int_0^1\tfrac{dx}{x^\alpha}$, e prevedi che cosa accade in tre dimensioni.
+@ For which $\alpha$ does $\iint_{r\le1}\dfrac{dA}{r^\alpha}$ converge? Compare with $\int_0^1\tfrac{dx}{x^\alpha}$, and predict what happens in three dimensions.
+>>> soluzione
+**In polari.** $2\pi\int_0^1r^{1-\alpha}\,dr$, che converge per $1-\alpha>-1$, cioè $\alpha<2$.
+@ **In polar coordinates.** $2\pi\int_0^1r^{1-\alpha}\,dr$, which converges for $1-\alpha>-1$, that is $\alpha<2$.
+---
+**Il confronto.** In una dimensione serve $\alpha<1$. In tre l'elemento è $\rho^2d\rho$, e basta $\alpha<3$: più dimensioni ci sono, meno spazio c'è vicino a un punto.
+@ **The comparison.** In one dimension we need $\alpha<1$. In three the element is $\rho^2d\rho$, and $\alpha<3$ is enough: the more dimensions there are, the less room there is near a point.
+---
+**La conseguenza.** Il campo gravitazionale di una massa puntiforme cresce come $\tfrac1{\rho^2}$, e resta integrabile: per questo l'attrazione dentro la Terra è finita.
+@ **The consequence.** The gravitational field of a point mass grows like $\tfrac1{\rho^2}$, and remains integrable: this is why the attraction inside the Earth is finite.
+:::
+
+# domande
+::: domanda Raddoppiare la distanza ¦ Doubling the distance
+Una cella polare con $dr$ e $d\theta$ fissati viene spostata a distanza doppia dal centro. La sua area:
+@ A polar cell with fixed $dr$ and $d\theta$ is moved to twice the distance from the centre. Its area:
+( ) Resta la stessa. | Resta la stessa la sua immagine nel piano $(r,\theta)$.
+@ Stays the same. | What stays the same is its picture in the $(r,\theta)$ plane.
+(x) Raddoppia. | L'arco $r\,d\theta$ raddoppia, lo spessore $dr$ resta.
+@ Doubles. | The arc $r\,d\theta$ doubles, the thickness $dr$ stays.
+( ) Quadruplica. | Accadrebbe se raddoppiasse anche lo spessore.
+@ Becomes four times larger. | That would happen if the thickness doubled too.
+:::
+::: domanda Un determinante negativo ¦ A negative determinant
+In un cambio di variabili $\det J=-3$ ovunque. Nell'integrale doppio va messo il fattore:
+@ In a change of variables $\det J=-3$ everywhere. In the double integral we must put the factor:
+( ) $-3$ | Darebbe un'area negativa.
+@ $-3$ | It would give a negative area.
+(x) $3$ | Il segno dice che la mappa rovescia il foglio; le aree si moltiplicano per tre.
+@ $3$ | The sign says that the map turns the sheet over; areas are multiplied by three.
+( ) $\tfrac13$ | È il fattore della trasformazione inversa.
+@ $\tfrac13$ | It is the factor of the inverse transformation.
+:::
+::: domanda Dalla campana doppia a quella semplice ¦ From the double bell to the single one
+Il volume sotto $e^{-x^2-y^2}$ su tutto il piano è $\pi$. L'area sotto $e^{-x^2}$ su tutta la retta è:
+@ The volume under $e^{-x^2-y^2}$ over the whole plane is $\pi$. The area under $e^{-x^2}$ over the whole line is:
+( ) $\tfrac\pi2$ | Dividere per due supporrebbe che il volume sia una somma.
+@ $\tfrac\pi2$ | Dividing by two would suppose that the volume is a sum.
+( ) $\pi$ | È il quadrato di ciò che si cerca.
+@ $\pi$ | It is the square of what we are looking for.
+(x) $\sqrt\pi$ | Il volume è il prodotto di due aree uguali.
+@ $\sqrt\pi$ | The volume is the product of two equal areas.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Cambiando variabili ogni cella va pesata con $|\det J|$, quanto la mappa allarga le aree in quel punto.
+@ On changing variables every cell must be weighted by $|\det J|$, how much the map enlarges areas at that point.
+- In polari $dA=r\,dr\,d\theta$.
+@ In polar coordinates $dA=r\,dr\,d\theta$.
+- Si cambia per semplificare la regione, l'integrando, o tutti e due; gli estremi vanno riscritti.
+@ We change in order to simplify the region, the integrand, or both; the limits must be rewritten.
+- $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, passando per il piano.
+@ $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, going through the plane.
+:::
+**Prima di questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
+@ **Before this lesson**: [Any region](unit:integrali-multipli-2).
+**Dopo questa lezione**: [Masse, baricentri, probabilità](unit:integrali-multipli-4).
+@ **After this lesson**: [Masses, centroids, probabilities](unit:integrali-multipli-4).
+**Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*; J. C. Maxwell, *Illustrations of the Dynamical Theory of Gases*, 1860.
+@ **Further reading**: M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*; J. C. Maxwell, *Illustrations of the Dynamical Theory of Gases*, 1860.

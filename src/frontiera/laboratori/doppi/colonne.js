@@ -30,12 +30,13 @@ const n4 = x => numero(x, 4),
 function colonna(S, c) {
     const angolo = ([i, j], z) => [c.x + (i * c.dx) / 2, c.y + (j * c.dy) / 2, z],
         basso = Math.min(0, c.z),
-        alto = Math.max(0, c.z);
+        alto = Math.max(0, c.z),
+        segno = c.z < 0 ? ' sotto-zero' : '';
     return [
         ...PARETI.filter(([nx, ny]) => S.davanti(nx, ny)).map(([nx, , p, r]) =>
             S.faccia(
                 [angolo(p, basso), angolo(r, basso), angolo(r, alto), angolo(p, alto)],
-                nx ? 'fianco' : 'fianco buio'
+                (nx ? 'fianco' : 'fianco buio') + segno
             )
         ),
         S.faccia(
@@ -45,7 +46,7 @@ function colonna(S, c) {
                 [1, 1],
                 [-1, 1]
             ].map(p => angolo(p, alto)),
-            c.z < 0 ? 'tetto sotto-zero' : 'tetto'
+            'tetto' + segno
         )
     ];
 }
@@ -118,9 +119,12 @@ export function apri(q) {
         return {
             figura: [S.base({ x: conf.x, y: conf.y, z: quote }), lontane.map(c => colonna(S, c)), rete && maglia(S)],
             bene: vicino,
-            frase: vicino
-                ? `La griglia ${n} × ${n} dà ${n4(somma)}: dista dal volume esatto meno di mezzo centesimo della sua misura.`
-                : `La griglia ${n} × ${n} dà ${n4(somma)}, il volume esatto è ${n4(esatto)}.`
+            frase:
+                Math.abs(scarto) < 1e-9
+                    ? `La griglia ${n} × ${n} dà ${n4(somma)}, esattamente il volume.`
+                    : vicino
+                      ? `La griglia ${n} × ${n} dà ${n4(somma)}: dista dal volume esatto meno di mezzo centesimo della sua misura.`
+                      : `La griglia ${n} × ${n} dà ${n4(somma)}, il volume esatto è ${n4(esatto)}.`
         };
     }
 

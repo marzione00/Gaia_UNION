@@ -1,9 +1,7 @@
 {
  "Un volume fatto di colonne": "A volume made of columns",
  "fianco buio": null,
- "tetto sotto-zero": null,
  "fianco": null,
- "tetto": null,
  "colonne per lato": "columns per side",
  "gira la vista": "turn the view",
  "Superficie": "Surface",
@@ -13,5 +11,6 @@
  "somma dei volumi": "sum of the volumes",
  "volume esatto": "exact volume",
  "La griglia {0} × {1} dà {2}: dista dal volume esatto meno di mezzo centesimo della sua misura.": "The {0} × {1} grid gives {2}: it differs from the exact volume by less than half a hundredth of its size.",
- "La griglia {0} × {1} dà {2}, il volume esatto è {3}.": "The {0} × {1} grid gives {2}, the exact volume is {3}."
+ "La griglia {0} × {1} dà {2}, il volume esatto è {3}.": "The {0} × {1} grid gives {2}, the exact volume is {3}.",
+ "La griglia {0} × {1} dà {2}, esattamente il volume.": "The {0} × {1} grid gives {2}, exactly the volume."
 }
