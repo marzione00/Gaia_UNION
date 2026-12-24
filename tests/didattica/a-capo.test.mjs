@@ -38,6 +38,7 @@ test('parentesi, graffe, ambienti e delimitatori che crescono restano interi', (
 
 test('le formule affiancate si separano, e una somma lunga continua con il suo segno', () => {
     assert.deepEqual(pezzi(String.raw`a=1\qquad b_{x\qquad y}`, AFFIANCATE), ['a=1', String.raw`b_{x\qquad y}`]);
+    assert.deepEqual(pezzi(String.raw`u=1,\quad v=2`, AFFIANCATE), ['u=1,', 'v=2']);
     assert.deepEqual(pezzi('=I_G-2a+M(a-b)', SOMME), ['=I_G', '{}-2a', '{}+M(a-b)']);
     assert.deepEqual(pezzi('-1+x', SOMME), ['-1', '{}+x'], 'un segno meno iniziale appartiene al numero');
 });

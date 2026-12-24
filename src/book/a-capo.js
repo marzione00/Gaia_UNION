@@ -4,7 +4,7 @@
 
 /** Dove si può andare a capo, dal taglio più naturale al meno naturale. `tieni` dice se il segno apre il pezzo seguente. */
 const TAGLI = [
-    { segni: new Set(['\\qquad']), tieni: false },
+    { segni: new Set(['\\qquad', '\\quad']), tieni: false },
     {
         segni: new Set(
             '= < > \\approx \\simeq \\sim \\equiv \\ne \\neq \\le \\leq \\ge \\geq \\to \\gets \\leftarrow \\rightarrow \\mapsto \\Rightarrow \\Longrightarrow \\implies \\iff'.split(
