@@ -81,6 +81,8 @@ In practice we proceed like this.
 | exponentials $c^n$, factorials | the ratio |
 | alternating signs | absolute values first, then Leibniz |
 
+Limit comparison deserves precedence, because it only asks us to see which term is in command. In $\tfrac{5n+\ln n}{n^3-2n}$ above it is $5n$ and below $n^3$: the series behaves like $\sum\tfrac5{n^2}$, and the $5$ is irrelevant. If there is a function inside that approaches zero, we replace it with its approximation: $\sin\tfrac1n$ is about $\tfrac1n$ and $1-\cos\tfrac1n$ about $\tfrac1{2n^2}$, hence the first series diverges and the second converges. Taylor's formula will give a general rule for these replacements.
+
 To find our bearings a scale of speeds is enough. For large $n$, $\ln n\ll n^p\ll c^n\ll n!\ll n^n$, with $p>0$ and $c>1$: every quantity, divided by the next, tends to zero.
 
 For powers too the remainder can be estimated in one line. For $\sum\tfrac1{n^p}$ with $p>1$, what is missing after term $n$ is about $\dfrac1{(p-1)\,n^{p-1}}$. With $p=2$ we find $\tfrac1n$: one more digit requires ten times more terms. With $p=4$ we find $\tfrac1{3n^3}$, and ten times more terms give three digits. The difference from a geometric series, where every digit costs a fixed number of terms, is enormous, and explains why for computing we look for series with exponentials or factorials.

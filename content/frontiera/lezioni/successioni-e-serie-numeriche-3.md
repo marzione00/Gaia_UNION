@@ -81,6 +81,8 @@ In pratica si procede così.
 | esponenziali $c^n$, fattoriali | il rapporto |
 | segni alterni | prima i valori assoluti, poi Leibniz |
 
+Il confronto asintotico merita la precedenza, perché chiede soltanto di guardare chi comanda. In $\tfrac{5n+\ln n}{n^3-2n}$ sopra comanda $5n$ e sotto $n^3$: la serie si comporta come $\sum\tfrac5{n^2}$, e il $5$ è irrilevante. Se dentro c'è una funzione che si avvicina a zero, la si sostituisce con la sua approssimazione: $\sin\tfrac1n$ vale circa $\tfrac1n$ e $1-\cos\tfrac1n$ circa $\tfrac1{2n^2}$, quindi la prima serie diverge e la seconda converge. La formula di Taylor darà una regola generale per queste sostituzioni.
+
 Per orientarsi basta una scala di velocità. Per $n$ grande, $\ln n\ll n^p\ll c^n\ll n!\ll n^n$, con $p>0$ e $c>1$: ogni quantità, divisa per la successiva, tende a zero.
 
 Anche per le potenze il resto si stima in una riga. Per $\sum\tfrac1{n^p}$ con $p>1$, ciò che manca dopo il termine $n$ è circa $\dfrac1{(p-1)\,n^{p-1}}$. Con $p=2$ si trova $\tfrac1n$: per una cifra in più servono dieci volte più termini. Con $p=4$ si trova $\tfrac1{3n^3}$, e dieci volte più termini danno tre cifre. La differenza con una serie geometrica, dove ogni cifra costa un numero fisso di termini, è enorme, e spiega perché per calcolare si cercano serie con esponenziali o fattoriali.
