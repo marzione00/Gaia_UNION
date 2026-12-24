@@ -72,6 +72,8 @@ $$\parte{r}{R_n}\;\le\;\parte{a}{a_{n+1}}\,\parte{g}{\big(1+q+q^2+\dots\big)}=\f
 $\sum a_n$ converges **absolutely** if $\sum|a_n|$ converges; in that case $\sum a_n$ converges too, and the order of the terms is irrelevant. If only $\sum a_n$ converges, the convergence is **conditional**.
 :::
 
+The distinction matters in calculations: with absolute convergence the terms can be added in any order, even by several computers in parallel.
+
 In practice we proceed like this.
 
 | If you see | Try |

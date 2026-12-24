@@ -72,6 +72,8 @@ $$\parte{r}{R_n}\;\le\;\parte{a}{a_{n+1}}\,\parte{g}{\big(1+q+q^2+\dots\big)}=\f
 $\sum a_n$ converge **assolutamente** se converge $\sum|a_n|$; in tal caso converge anche $\sum a_n$, e l'ordine degli addendi è indifferente. Se converge soltanto $\sum a_n$, la convergenza è **semplice**.
 :::
 
+La distinzione conta nei calcoli: con la convergenza assoluta si possono sommare gli addendi in qualunque ordine, anche da più calcolatori in parallelo.
+
 In pratica si procede così.
 
 | Se vedi | Prova con |
