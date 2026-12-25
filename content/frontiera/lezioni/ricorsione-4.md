@@ -322,6 +322,6 @@ Nel problema delle regine, perché il programma apre soltanto $2057$ chiamate in
 
 **Altrove nell'ammasso**: un analizzatore costruisce l'albero di un'espressione a partire dal testo, e la stazione *Grammatiche e analizzatori* spiega come. Il primo passo di quel lavoro, riconoscere numeri e simboli, si affida agli [automi finiti](unit:automi-1).
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: R. Sedgewick e K. Wayne, *Algorithms*; B. Mandelbrot, *Gli oggetti frattali*, per la curva di Koch e le figure che si ripetono.

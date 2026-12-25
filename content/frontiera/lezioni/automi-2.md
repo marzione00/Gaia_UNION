@@ -283,6 +283,6 @@ Un automa non deterministico ha $10$ stati. Che cosa si può dire dell'automa de
 
 **Dopo questa lezione**: [Progettare e conoscere i limiti](unit:automi-3), con le espressioni regolari e i linguaggi che nessun automa finito riconosce.
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: J. Hopcroft, R. Motwani e J. Ullman, *Automi, linguaggi e calcolabilità*, i capitoli sugli automi finiti; M. Rabin e D. Scott, *Finite Automata and Their Decision Problems* (1959), l'articolo che introdusse il non determinismo.

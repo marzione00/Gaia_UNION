@@ -298,6 +298,6 @@ L'automa della parità legge $0000$. Qual è la risposta?
 
 **Dopo questa lezione**: [Cinque ingredienti](unit:automi-2), con la definizione completa e gli automi che esplorano più strade insieme.
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/R_Lab/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, il primo capitolo.
