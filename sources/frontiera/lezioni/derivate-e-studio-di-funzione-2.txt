@@ -1,0 +1,302 @@
+unit: derivate-e-studio-di-funzione-2
+titolo: Regole di calcolo e valor medio ¦ Rules of calculation and the mean value theorem
+sottotitolo: Derivare qualunque formula con quattro regole, e dedurre il comportamento intero da quello locale ¦ Differentiating any formula with four rules, and deducing overall behaviour from local behaviour
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il tutor in autostrada ¦ Average speed cameras
+Due portali fotografano la stessa auto a $10$ km di distanza, a quattro minuti l'una dall'altra. Il limite è $130$ km/h. Nessuno ha misurato la velocità in un istante. Si può affermare con certezza che il limite è stato superato?
+@ Two gantries photograph the same car $10$ km apart, four minutes from each other. The limit is $130$ km/h. Nobody has measured the speed at an instant. Can we state with certainty that the limit was exceeded?
+:::
+La media è $150$ km/h. Se il tachimetro fosse rimasto sempre sotto $150$, la media sarebbe minore. Quindi in almeno un istante segnava $150$ esatti. È il teorema del valor medio, il ponte fra ciò che accade in un punto e ciò che accade in un intervallo: senza di esso, sapere che $f'>0$ ovunque sarebbe poco per concludere che $f$ cresce. La prima parte della lezione costruisce le regole per derivare qualunque formula, la seconda questo ponte.
+@ The mean is $150$ km/h. If the speedometer had always stayed below $150$, the mean would be lower. Hence at least at one instant it showed exactly $150$. This is the mean value theorem, the bridge between what happens at a point and what happens over an interval: without it, knowing that $f'>0$ everywhere would be too little to conclude that $f$ increases. The first part of the lesson builds the rules for differentiating any formula, the second this bridge.
+
+# idea
+::: idea Ingranaggi in fila ¦ Gears in a row
+Se girando la prima ruota di un giro la seconda ne fa tre, e per ogni giro della seconda la terza ne fa due, un giro della prima ne produce sei della terza. Le rapidità si **moltiplicano** lungo la catena. È la regola per derivare una funzione dentro un'altra, e da sola regge l'addestramento delle reti neurali.
+@ If turning the first wheel once makes the second turn three times, and for every turn of the second the third makes two, one turn of the first produces six of the third. Rates **multiply** along the chain. This is the rule for differentiating one function inside another, and by itself it supports the training of neural networks.
+:::
+Per un prodotto l'immagine è un rettangolo che cresce. Se la base aumenta un poco si aggiunge una striscia alta quanto l'altezza; se aumenta l'altezza, una striscia lunga quanto la base. Le due strisce sono i due termini della regola del prodotto. L'angolino fra le due è trascurabile.
+@ For a product the picture is a growing rectangle. If the base increases a little a strip as tall as the height is added; if the height increases, a strip as long as the base. The two strips are the two terms of the product rule. The small corner between them is negligible.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Gli ingranaggi hanno rapporti fissi. Nelle funzioni il rapporto cambia da punto a punto, e va calcolato dove si trova la ruota interna in quel momento.
+@ Gears have fixed ratios. In functions the ratio changes from point to point, and must be calculated where the inner wheel is at that moment.
+- Il rettangolo può anche ridursi. Le strisce hanno un segno, e se un lato cresce mentre l'altro cala i due contributi si oppongono.
+@ The rectangle can also shrink. The strips have a sign, and if one side grows while the other falls the two contributions oppose each other.
+
+# esperimento
+::: previsione Derivare un prodotto ¦ Differentiating a product
+$x\cdot x=x^2$ ha derivata $2x$. Se si moltiplicassero le derivate dei due fattori, che cosa si otterrebbe?
+@ $x\cdot x=x^2$ has derivative $2x$. If we multiplied the derivatives of the two factors, what would we get?
+( ) $2x$, come deve essere.
+@ $2x$, as it should be.
+(x) $1$, quindi la derivata di un prodotto segue un'altra regola.
+@ $1$, hence the derivative of a product follows another rule.
+( ) $x$
+@ $x$
+( ) $0$
+@ $0$
+>>> esito
+$1\cdot1=1$. La regola giusta è $f'g+fg'$, che qui dà $1\cdot x+x\cdot1=2x$. Per somme e multipli le derivate si comportano come ci si aspetta, per prodotti e quozienti no. Leibniz stesso, nei suoi appunti, provò all'inizio la versione sbagliata.
+@ $1\cdot1=1$. The right rule is $f'g+fg'$, which here gives $1\cdot x+x\cdot1=2x$. For sums and multiples derivatives behave as we expect, for products and quotients they do not. Leibniz himself, in his notes, at first tried the wrong version.
+:::
+::: laboratorio funzioni
+{"vista":"studio","f":"x^3-3*x","x":[-2.5,2.5],"c":-1.5,"scelte":[{"nome":"x³ − 3x","f":"x^3-3*x","x":[-2.5,2.5],"c":-1.5},{"nome":"sin(x²)","f":"sin(x^2)","x":[-3,3],"c":0.5},{"nome":"x·e⁻ˣ","f":"x*exp(-x)","x":[-0.6,5],"c":0.5}]}
+---
+Sotto ogni curva c'è la sua derivata. Verifica che la curva sale dove la derivata è sopra l'asse. In $\sin(x^2)$ le oscillazioni sono tutte alte uguali: perché la derivata cresce allontanandosi da zero? In quale punto $x\,e^{-x}$ smette di crescere?
+@ Below every curve there is its derivative. Check that the curve rises where the derivative is above the axis. In $\sin(x^2)$ the oscillations are all equally high: why does the derivative grow moving away from zero? At which point does $x\,e^{-x}$ stop increasing?
+:::
+In $\sin(x^2)$ la ruota interna $x^2$ gira sempre più in fretta, con rapidità $2x$, e la derivata è $2x\cos(x^2)$: le onde si infittiscono e diventano ripide. In $x\,e^{-x}$ un fattore cresce e l'altro cala: la derivata $(1-x)e^{-x}$ si annulla in $x=1$, dove i due effetti si equilibrano. È la forma di molti fenomeni che salgono e poi si spengono, per esempio la concentrazione di un farmaco nel sangue.
+@ In $\sin(x^2)$ the inner wheel $x^2$ turns ever faster, at rate $2x$, and the derivative is $2x\cos(x^2)$: the waves become dense and steep. In $x\,e^{-x}$ one factor grows and the other falls: the derivative $(1-x)e^{-x}$ vanishes at $x=1$, where the two effects balance. It is the shape of many phenomena that rise and then die out, for example the concentration of a medicine in the blood.
+
+# formalismo
+::: legge Quattro regole ¦ Four rules
+$(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
+@ $(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
+:::
+::: lettura Dall'esterno verso l'interno ¦ From the outside inwards
+{{fig:catena}}
+---
+$$\frac{d}{dx}\,\parte{f}{\sin}\big(\parte{g}{x^2}\big)=\parte{f}{\cos(x^2)}\cdot\parte{g}{2x}$$
+[f] $\sin\to\cos$ : la funzione esterna, derivata e calcolata nel punto interno
+@ the outer function, differentiated and evaluated at the inner point
+[g] $x^2\to2x$ : la rapidità dell'ingranaggio interno
+@ the rate of the inner gear
+:::
+Dalle quattro regole seguono le altre derivate di uso comune.
+@ From the four rules follow the other derivatives in common use.
+| Funzione | Derivata | Da quale regola |
+@ | Function | Derivative | From which rule |
+|---|---|---|
+| $\tan x$ | $\tfrac1{\cos^2x}$ | quoziente |
+@ | $\tan x$ | $\tfrac1{\cos^2x}$ | quotient |
+| $\ln x$ | $\tfrac1x$ | catena, da $e^{\ln x}=x$ |
+@ | $\ln x$ | $\tfrac1x$ | chain, from $e^{\ln x}=x$ |
+| $\arctan x$ | $\tfrac1{1+x^2}$ | catena, da $\tan(\arctan x)=x$ |
+@ | $\arctan x$ | $\tfrac1{1+x^2}$ | chain, from $\tan(\arctan x)=x$ |
+| $x^p$, $p$ reale | $p\,x^{p-1}$ | catena, da $x^p=e^{p\ln x}$ |
+@ | $x^p$, $p$ real | $p\,x^{p-1}$ | chain, from $x^p=e^{p\ln x}$ |
+| $a^x$ | $a^x\ln a$ | catena, da $a^x=e^{x\ln a}$ |
+@ | $a^x$ | $a^x\ln a$ | chain, from $a^x=e^{x\ln a}$ |
+Quando le regole si combinano conviene procedere dall'esterno. In $x^2\,e^{\sin x}$ l'ultima operazione è un prodotto, quindi si comincia da quella regola; dentro il secondo fattore c'è una catena. L'ordine in cui si **deriva** è l'opposto di quello in cui si **calcola**. Chi si perde può dare un nome ai pezzi, $u=\sin x$ e $v=e^u$, derivare ciascuno e moltiplicare alla fine. È lo stesso schema che segue un programma.
+@ When the rules are combined it is best to proceed from the outside. In $x^2\,e^{\sin x}$ the last operation is a product, so we start from that rule; inside the second factor there is a chain. The order in which we **differentiate** is the opposite of that in which we **calculate**. Whoever gets lost can name the pieces, $u=\sin x$ and $v=e^u$, differentiate each and multiply at the end. It is the same scheme that a program follows.
+Per prodotti e potenze con molti fattori esiste una scorciatoia: derivare il logaritmo. Da $\ln f=\ln u+\ln v$ segue $\tfrac{f'}f=\tfrac{u'}u+\tfrac{v'}v$, cioè le variazioni **relative** si sommano. Se una popolazione cresce del $2\%$ e i consumi a testa del $3\%$, il consumo totale cresce di circa il $5\%$.
+@ For products and powers with many factors there is a shortcut: differentiating the logarithm. From $\ln f=\ln u+\ln v$ follows $\tfrac{f'}f=\tfrac{u'}u+\tfrac{v'}v$, that is **relative** variations add up. If a population grows by $2\%$ and consumption per head by $3\%$, total consumption grows by about $5\%$.
+::: legge Teorema del valor medio ¦ Mean value theorem
+Se $f$ è continua su $[a,b]$ e derivabile in $(a,b)$, esiste $c$ fra $a$ e $b$ con $f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+@ If $f$ is continuous on $[a,b]$ and differentiable in $(a,b)$, there is $c$ between $a$ and $b$ with $f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+:::
+Tre conseguenze su un intervallo: se $f'>0$ la funzione cresce; se $f'=0$ ovunque è costante; se $|f'|\le K$ allora $|f(x)-f(y)|\le K|x-y|$, e la costante di Lipschitz si legge dalla derivata.
+@ Three consequences on an interval: if $f'>0$ the function increases; if $f'=0$ everywhere it is constant; if $|f'|\le K$ then $|f(x)-f(y)|\le K|x-y|$, and the Lipschitz constant can be read from the derivative.
+L'ultima conseguenza è quella che più spesso si usa nei programmi. Se si sa che la derivata resta fra $-K$ e $K$, si conosce in anticipo quanto un errore sull'ingresso può crescere passando attraverso la funzione, senza provarla su nessun dato. È anche il modo rapido di verificare che una funzione sia una contrazione: basta che la derivata resti, in valore assoluto, sotto un numero minore di $1$. Per il coseno vicino al suo punto fisso il numero è $0{,}84$, e il calcolo ripetuto converge.
+@ The last consequence is the one most often used in programs. If we know that the derivative stays between $-K$ and $K$, we know in advance how much an error on the input can grow in passing through the function, without trying it on any data. It is also the quick way of checking that a function is a contraction: it is enough that the derivative stay, in absolute value, below a number less than $1$. For the cosine near its fixed point the number is $0.84$, and the repeated calculation converges.
+::: approfondimento Una macchina che deriva da sola ¦ A machine that differentiates by itself
+Un programma può calcolare derivate esatte senza formule e senza $h$ piccoli. Basta sostituire ogni numero con una coppia: il valore e la derivata. Sommare due coppie somma entrambe le parti; moltiplicarle applica la regola del prodotto; passare dentro un seno applica la catena. Facendo scorrere le coppie nel programma, alla fine escono insieme il risultato e la sua derivata, con la stessa precisione. Si chiama **differenziazione automatica**, e il laboratorio qui sopra funziona così. Le reti neurali usano la versione che percorre la catena all'indietro, dal risultato verso gli ingressi: con un solo passaggio ottiene le derivate rispetto a milioni di parametri, a un costo pari a pochi calcoli della funzione. È la **retropropagazione**, cioè la regola della catena applicata con ordine.
+@ A program can calculate exact derivatives without formulas and without small $h$. It is enough to replace every number with a pair: the value and the derivative. Adding two pairs adds both parts; multiplying them applies the product rule; going inside a sine applies the chain. Letting the pairs flow through the program, at the end the result and its derivative come out together, with the same precision. This is called **automatic differentiation**, and the laboratory above works in this way. Neural networks use the version that goes through the chain backwards, from the result to the inputs: with a single pass it obtains the derivatives with respect to millions of parameters, at the cost of a few evaluations of the function. This is **backpropagation**, that is the chain rule applied in an orderly way.
+:::
+
+# dimostrazione
+**Il prodotto.** $\dfrac{f(x+h)g(x+h)-f(x)g(x)}h=\dfrac{f(x+h)-f(x)}h\,g(x+h)+f(x)\,\dfrac{g(x+h)-g(x)}h\to f'g+fg'$. Serve che $g$ sia continua, e lo è perché derivabile. $\square$
+@ **The product.** $\dfrac{f(x+h)g(x+h)-f(x)g(x)}h=\dfrac{f(x+h)-f(x)}h\,g(x+h)+f(x)\,\dfrac{g(x+h)-g(x)}h\to f'g+fg'$. We need $g$ to be continuous, and it is, being differentiable. $\square$
+**La catena.** Si scrive $f(u+k)=f(u)+f'(u)k+r(k)k$ con $r(k)\to0$ e $r(0)=0$. Con $u=g(x)$ e $k=g(x+h)-g(x)$, dividendo per $h$: $\big(f'(u)+r(k)\big)\tfrac kh\to f'(g(x))\,g'(x)$. $\square$
+@ **The chain.** We write $f(u+k)=f(u)+f'(u)k+r(k)k$ with $r(k)\to0$ and $r(0)=0$. With $u=g(x)$ and $k=g(x+h)-g(x)$, dividing by $h$: $\big(f'(u)+r(k)\big)\tfrac kh\to f'(g(x))\,g'(x)$. $\square$
+**Dove il massimo è interno la derivata è zero.** Se $f$ ha in $c$ un massimo e $c$ è interno, i rapporti da destra sono negativi o nulli e quelli da sinistra positivi o nulli. Il limite comune può essere soltanto $0$. $\square$
+@ **Where the maximum is interior the derivative is zero.** If $f$ has a maximum at $c$ and $c$ is interior, the quotients from the right are negative or zero and those from the left positive or zero. The common limit can only be $0$. $\square$
+**Il valor medio.** Sia $g(x)=f(x)-\dfrac{f(b)-f(a)}{b-a}(x-a)$, la funzione a cui si è tolta la pendenza media. Vale $g(a)=g(b)$. Per Weierstrass $g$ ha massimo e minimo. Se uno dei due è interno, lì $g'=0$. Se stanno entrambi agli estremi $g$ è costante, e $g'=0$ ovunque. In ogni caso $f'(c)$ è la pendenza media. $\square$
+@ **The mean value.** Let $g(x)=f(x)-\dfrac{f(b)-f(a)}{b-a}(x-a)$, the function with the mean slope removed. We have $g(a)=g(b)$. By Weierstrass $g$ has a maximum and a minimum. If one of the two is interior, there $g'=0$. If both are at the ends $g$ is constant, and $g'=0$ everywhere. In any case $f'(c)$ is the mean slope. $\square$
+
+# esempi
+::: esempio Quattro derivate ¦ Four derivatives
+Derivare $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ e $\ln(\cos x)$.
+@ Differentiate $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ and $\ln(\cos x)$.
+**Prodotto.** $2x\,e^x+x^2e^x=x(x+2)e^x$.
+@ **Product.** $2x\,e^x+x^2e^x=x(x+2)e^x$.
+**Quoziente.** $\dfrac{(x^2+1)-x\cdot2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$.
+@ **Quotient.** $\dfrac{(x^2+1)-x\cdot2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$.
+**Catena, due volte.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
+@ **Chain, twice.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
+:::
+::: esempio Una scala che scivola ¦ A sliding ladder
+Una scala lunga $5$ m è appoggiata al muro. Il piede si allontana a $0{,}5$ m/s. A che velocità scende la cima quando il piede è a $3$ m dal muro?
+@ A ladder $5$ m long leans against a wall. Its foot moves away at $0.5$ m/s. At what speed does the top descend when the foot is $3$ m from the wall?
+**Il legame.** $x^2+y^2=25$, con $x$ e $y$ che dipendono dal tempo. In quell'istante $y=4$.
+@ **The link.** $x^2+y^2=25$, with $x$ and $y$ depending on time. At that instant $y=4$.
+**Derivare rispetto al tempo.** $2x\,x'+2y\,y'=0$, quindi $y'=-\tfrac xy\,x'$.
+@ **Differentiate with respect to time.** $2x\,x'+2y\,y'=0$, hence $y'=-\tfrac xy\,x'$.
+**Il valore.** $-\tfrac34\cdot0{,}5=-0{,}375$ m/s. Avvicinandosi a terra il rapporto $\tfrac xy$ cresce, e la cima accelera.
+@ **The value.** $-\tfrac34\cdot0.5=-0.375$ m/s. Approaching the ground the ratio $\tfrac xy$ grows, and the top speeds up.
+:::
+::: esempio Derivare con il logaritmo ¦ Differentiating with the logarithm
+Derivare $f(x)=x^x$ per $x>0$, e trovare dove è minima.
+@ Differentiate $f(x)=x^x$ for $x>0$, and find where it is smallest.
+**Il logaritmo.** $\ln f=x\ln x$, quindi $\tfrac{f'}f=\ln x+1$.
+@ **The logarithm.** $\ln f=x\ln x$, hence $\tfrac{f'}f=\ln x+1$.
+**La derivata.** $f'=x^x(\ln x+1)$. Né la regola della potenza né quella dell'esponenziale da sole sarebbero bastate: variano sia la base sia l'esponente.
+@ **The derivative.** $f'=x^x(\ln x+1)$. Neither the power rule nor the exponential rule alone would have been enough: both the base and the exponent vary.
+**Il minimo.** $\ln x=-1$, cioè $x=\tfrac1e\approx0{,}368$, dove $f\approx0{,}692$. Prima decresce, dopo cresce.
+@ **The minimum.** $\ln x=-1$, that is $x=\tfrac1e\approx0.368$, where $f\approx0.692$. Before it decreases, after it increases.
+:::
+::: esempio Una disuguaglianza gratuita ¦ A free inequality
+Dimostrare che $\ln(1+x)\le x$ per ogni $x>-1$.
+@ Prove that $\ln(1+x)\le x$ for every $x>-1$.
+**La funzione differenza.** $g(x)=x-\ln(1+x)$, con $g(0)=0$ e $g'(x)=1-\tfrac1{1+x}=\tfrac x{1+x}$.
+@ **The difference function.** $g(x)=x-\ln(1+x)$, with $g(0)=0$ and $g'(x)=1-\tfrac1{1+x}=\tfrac x{1+x}$.
+**Il segno.** $g'<0$ per $x<0$ e $g'>0$ per $x>0$: la funzione scende fino a $0$ e poi sale.
+@ **The sign.** $g'<0$ for $x<0$ and $g'>0$ for $x>0$: the function goes down to $0$ and then up.
+**La conclusione.** $g(x)\ge g(0)=0$. È la disuguaglianza da cui dipende quella di Gibbs sull'entropia.
+@ **The conclusion.** $g(x)\ge g(0)=0$. It is the inequality on which Gibbs' inequality on entropy depends.
+:::
+Il programma realizza la differenziazione automatica con coppie valore-derivata.
+@ The program implements automatic differentiation with value-derivative pairs.
+```python Numeri che portano la derivata ¦ Numbers that carry the derivative
+from math import cos, exp, sin
+
+class ⟦Coppia¦Pair⟧:
+    def __init__(self, v, d=0.0):
+        self.v, self.d = v, d
+    def __add__(self, b):
+        return ⟦Coppia¦Pair⟧(self.v + b.v, self.d + b.d)
+    def __mul__(self, b):
+        return ⟦Coppia¦Pair⟧(self.v * b.v, self.d * b.v + self.v * b.d)
+
+def ⟦seno¦sine⟧(a):
+    return ⟦Coppia¦Pair⟧(sin(a.v), cos(a.v) * a.d)
+
+def ⟦espo¦expo⟧(a):
+    return ⟦Coppia¦Pair⟧(exp(a.v), exp(a.v) * a.d)
+
+x = ⟦Coppia¦Pair⟧(1.5, 1.0)
+f = ⟦seno¦sine⟧(x * x) + x * ⟦espo¦expo⟧(x)
+⟦formula¦formula⟧ = 2 * 1.5 * cos(1.5 ** 2) + (1 + 1.5) * exp(1.5)
+print("f(1.5)  =", round(f.v, 10))
+print("f'(1.5) =", round(f.d, 10))
+print("⟦formula¦formula⟧ =", round(⟦formula¦formula⟧, 10))
+>>> uscita
+f(1.5)  = 7.5006068024
+f'(1.5) = 9.3197018077
+formula = 9.3197018077
+```
+
+# errori
+::: errore Dimenticare la derivata interna ¦ Forgetting the inner derivative
+La derivata di $e^{-x^2}$ è $-2x\,e^{-x^2}$. Senza il fattore $-2x$ la curva a campana crescerebbe per sempre.
+@ The derivative of $e^{-x^2}$ is $-2x\,e^{-x^2}$. Without the factor $-2x$ the bell curve would increase forever.
+:::
+::: errore Dedurre la crescita su un dominio spezzato ¦ Deducing growth on a broken domain
+$-\tfrac1x$ ha derivata $\tfrac1{x^2}>0$ ovunque sia definita, e $f(-1)=1>f(1)=-1$. Il teorema vale su un intervallo, e qui ce ne sono due.
+@ $-\tfrac1x$ has derivative $\tfrac1{x^2}>0$ wherever it is defined, and $f(-1)=1>f(1)=-1$. The theorem holds on an interval, and here there are two.
+:::
+::: errore Invertire i termini del quoziente ¦ Swapping the terms of the quotient
+$f'g-fg'$, in quest'ordine. Un controllo rapido: per $\tfrac1x$ deve uscire una quantità negativa.
+@ $f'g-fg'$, in this order. A quick check: for $\tfrac1x$ a negative quantity must come out.
+:::
+
+# esercizi
+::: esercizio Allenamento ¦ Practice [base]
+Deriva $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ e $\arctan(2x)$.
+@ Differentiate $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ and $\arctan(2x)$.
+>>> soluzione
+**Le prime due.** $15(3x+1)^4$; $\ln x+1-1=\ln x$.
+@ **The first two.** $15(3x+1)^4$; $\ln x+1-1=\ln x$.
+---
+**Le altre.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
+@ **The others.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
+:::
+::: esercizio Dove cresce ¦ Where it increases [base]
+Trova gli intervalli in cui $f(x)=x^3-6x^2+9x$ cresce.
+@ Find the intervals in which $f(x)=x^3-6x^2+9x$ increases.
+>>> soluzione
+**La derivata.** $3x^2-12x+9=3(x-1)(x-3)$.
+@ **The derivative.** $3x^2-12x+9=3(x-1)(x-3)$.
+---
+**Il segno.** Positiva per $x<1$ e per $x>3$: lì cresce. Fra $1$ e $3$ decresce.
+@ **The sign.** Positive for $x<1$ and for $x>3$: there it increases. Between $1$ and $3$ it decreases.
+:::
+::: esercizio Un palloncino ¦ A balloon [medio]
+Un palloncino sferico si gonfia a $100$ cm³ al secondo. A che velocità cresce il raggio quando è di $5$ cm? E di $10$ cm?
+@ A spherical balloon is inflated at $100$ cm³ per second. At what rate does the radius grow when it is $5$ cm? And $10$ cm?
+>>> soluzione
+**Il legame.** $V=\tfrac43\pi r^3$, quindi $V'=4\pi r^2\,r'$.
+@ **The link.** $V=\tfrac43\pi r^3$, hence $V'=4\pi r^2\,r'$.
+---
+**I valori.** $r'=\dfrac{100}{4\pi\cdot25}\approx0{,}318$ cm/s; con il raggio doppio un quarto, $0{,}080$ cm/s.
+@ **The values.** $r'=\dfrac{100}{4\pi\cdot25}\approx0.318$ cm/s; with twice the radius a quarter, $0.080$ cm/s.
+:::
+::: esercizio Derivare un'inversa ¦ Differentiating an inverse [medio]
+$f(x)=x^3+x$ è invertibile. Quanto vale la derivata dell'inversa in $y=2$?
+@ $f(x)=x^3+x$ is invertible. What is the derivative of the inverse at $y=2$?
+>>> soluzione
+**La regola.** Da $g(f(x))=x$ la catena dà $g'(f(x))=\dfrac1{f'(x)}$.
+@ **The rule.** From $g(f(x))=x$ the chain gives $g'(f(x))=\dfrac1{f'(x)}$.
+---
+**Il punto.** $f(1)=2$ e $f'(1)=4$, quindi $g'(2)=\tfrac14$. Il conto è finito senza scrivere la formula dell'inversa.
+@ **The point.** $f(1)=2$ and $f'(1)=4$, hence $g'(2)=\tfrac14$. The calculation is done without writing the formula of the inverse.
+:::
+::: esercizio La regola di de L'Hôpital ¦ L'Hôpital's rule [avanzato]
+Siano $f(c)=g(c)=0$, con $f$ e $g$ derivabili vicino a $c$ e $g'\neq0$ per $x\neq c$. Dimostra che se $\tfrac{f'}{g'}\to L$ allora $\tfrac fg\to L$. Applicala a $\lim_{x\to0}\tfrac{x-\sin x}{x^3}$.
+@ Let $f(c)=g(c)=0$, with $f$ and $g$ differentiable near $c$ and $g'\neq0$ for $x\neq c$. Prove that if $\tfrac{f'}{g'}\to L$ then $\tfrac fg\to L$. Apply it to $\lim_{x\to0}\tfrac{x-\sin x}{x^3}$.
+>>> soluzione
+**Una funzione ausiliaria.** Per $x$ fissato, $\phi(t)=f(t)g(x)-g(t)f(x)$ vale $0$ in $t=c$ e in $t=x$.
+@ **An auxiliary function.** For fixed $x$, $\phi(t)=f(t)g(x)-g(t)f(x)$ is $0$ at $t=c$ and at $t=x$.
+---
+**Il valor medio.** Esiste $\xi$ fra $c$ e $x$ con $\phi'(\xi)=0$: $\dfrac{f(x)}{g(x)}=\dfrac{f'(\xi)}{g'(\xi)}$. Per $x\to c$ anche $\xi\to c$.
+@ **The mean value.** There is $\xi$ between $c$ and $x$ with $\phi'(\xi)=0$: $\dfrac{f(x)}{g(x)}=\dfrac{f'(\xi)}{g'(\xi)}$. For $x\to c$, $\xi\to c$ too.
+---
+**L'applicazione.** $\dfrac{1-\cos x}{3x^2}\to\dfrac16$.
+@ **The application.** $\dfrac{1-\cos x}{3x^2}\to\dfrac16$.
+---
+**Un avvertimento.** Se $\tfrac{f'}{g'}$ è priva di limite la regola tace, e $\tfrac fg$ può averlo lo stesso.
+@ **A warning.** If $\tfrac{f'}{g'}$ has no limit the rule is silent, and $\tfrac fg$ may have one all the same.
+:::
+
+# domande
+::: domanda La catena giusta ¦ The right chain
+La derivata di $\sin^2x$ è:
+@ The derivative of $\sin^2x$ is:
+(x) $2\sin x\cos x$ | La funzione esterna è il quadrato, quella interna il seno.
+@ $2\sin x\cos x$ | The outer function is the square, the inner one the sine.
+( ) $\cos^2x$ | Manca la derivata del quadrato.
+@ $\cos^2x$ | The derivative of the square is missing.
+( ) $2x\cos(x^2)$ | È la derivata di $\sin(x^2)$, con i ruoli scambiati.
+@ $2x\cos(x^2)$ | That is the derivative of $\sin(x^2)$, with the roles swapped.
+:::
+::: domanda Che cosa dice il valor medio ¦ What the mean value theorem says
+Un'escursionista sale di $600$ m in due ore. Che cosa si può affermare?
+@ A hiker climbs $600$ m in two hours. What can we state?
+( ) In ogni istante saliva a $300$ m/h. | Potrebbe avere corso e poi riposato.
+@ At every instant she was climbing at $300$ m/h. | She might have run and then rested.
+( ) A metà tempo saliva a $300$ m/h. | L'istante esiste, e il teorema tace su dove sia.
+@ Half way through she was climbing at $300$ m/h. | The instant exists, and the theorem is silent about where it is.
+(x) In almeno un istante saliva esattamente a $300$ m/h. | La derivata raggiunge la pendenza media.
+@ At least at one instant she was climbing at exactly $300$ m/h. | The derivative reaches the mean slope.
+:::
+::: domanda Due funzioni con la stessa derivata ¦ Two functions with the same derivative
+$f'=g'$ su un intervallo. Allora:
+@ $f'=g'$ on an interval. Then:
+( ) $f=g$ | $x^2$ e $x^2+7$ hanno la stessa derivata.
+@ $f=g$ | $x^2$ and $x^2+7$ have the same derivative.
+(x) $f-g$ è costante. | La differenza ha derivata zero ovunque, e il valor medio conclude.
+@ $f-g$ is constant. | The difference has zero derivative everywhere, and the mean value theorem concludes.
+( ) $f$ e $g$ sono rette parallele. | Possono essere curve qualunque, spostate in verticale.
+@ $f$ and $g$ are parallel lines. | They can be any curves, shifted vertically.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Prodotto: $f'g+fg'$. Quoziente: $\tfrac{f'g-fg'}{g^2}$. Catena: esterna per interna.
+@ Product: $f'g+fg'$. Quotient: $\tfrac{f'g-fg'}{g^2}$. Chain: outer times inner.
+- Un legame fra grandezze si deriva rispetto al tempo, e lega le loro velocità.
+@ A link between quantities is differentiated with respect to time, and links their speeds.
+- Valor medio: da qualche parte la pendenza istantanea è quella media.
+@ Mean value: somewhere the instantaneous slope is the mean one.
+- Su un intervallo, il segno di $f'$ decide se $f$ sale o scende.
+@ On an interval, the sign of $f'$ decides whether $f$ goes up or down.
+:::
+**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Dopo questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
+@ **After this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
+**Per approfondire**: M. Spivak, *Calculus*, i capitoli 10 e 11; A. Griewank e A. Walther, *Evaluating Derivatives*.
+@ **Further reading**: M. Spivak, *Calculus*, chapters 10 and 11; A. Griewank and A. Walther, *Evaluating Derivatives*.

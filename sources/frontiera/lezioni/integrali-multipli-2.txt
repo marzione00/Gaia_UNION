@@ -1,0 +1,304 @@
+unit: integrali-multipli-2
+titolo: Regioni qualunque ¦ Any region
+sottotitolo: Fette che cambiano lunghezza, e l'ordine giusto per non restare bloccati ¦ Slices that change length, and the right order to avoid getting stuck
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un prato fra il sentiero e il fiume ¦ A meadow between the path and the river
+Un prato è chiuso fra un sentiero dritto e un'ansa del fiume. La semina è più fitta verso est. Quanti semi servono? Le fette nord-sud hanno lunghezze tutte diverse, e gli estremi dell'integrale interno cambiano da una all'altra. E se si affettasse in direzione est-ovest?
+@ A meadow is enclosed between a straight path and a bend of the river. The sowing is denser towards the east. How many seeds are needed? The north-south slices all have different lengths, and the limits of the inner integral change from one to the next. What if we sliced in the east-west direction?
+:::
+Su un rettangolo i due ordini si scambiano senza pensarci. Su una regione qualunque scambiarli significa **descrivere di nuovo** la regione, e il conto può passare da impossibile a immediato. La parte difficile di quasi tutti gli integrali doppi è qui, in un disegno: gli integrali veri e propri vengono dopo, e sono quelli di sempre.
+@ On a rectangle the two orders can be exchanged without thinking. On any region exchanging them means **describing the region again**, and the calculation can go from impossible to immediate. The hard part of almost every double integral is here, in a drawing: the integrals themselves come afterwards, and are the usual ones.
+
+# idea
+::: idea Una freccia che attraversa la regione ¦ An arrow crossing the region
+Fissata $x$, si traccia una freccia verticale che attraversa la regione. Entra da una curva ed esce da un'altra: quelle due curve sono gli estremi dell'integrale interno. Poi si fa scorrere la freccia da sinistra a destra: la prima e l'ultima posizione utile sono gli estremi di quello esterno.
+@ With $x$ fixed, we draw a vertical arrow crossing the region. It enters through one curve and leaves through another: those two curves are the limits of the inner integral. Then we slide the arrow from left to right: the first and the last useful positions are the limits of the outer one.
+:::
+Con una freccia orizzontale si fa lo stesso discorso a parti scambiate: entra da una curva a sinistra, esce da una a destra, e scorre dal basso in alto. Le curve sono le stesse, scritte in un'altra forma: dove prima si leggeva $y=x^2$ ora serve $x=\sqrt y$.
+@ With a horizontal arrow the same reasoning holds with the roles exchanged: it enters through a curve on the left, leaves through one on the right, and slides from bottom to top. The curves are the same, written in another form: where before we read $y=x^2$ now we need $x=\sqrt y$.
+Da qui una regola che evita quasi tutti gli errori. Gli estremi **interni** possono dipendere dalla variabile esterna. Quelli **esterni** sono sempre numeri, perché alla fine deve restare un numero.
+@ From here comes a rule that avoids almost all mistakes. The **inner** limits may depend on the outer variable. The **outer** ones are always numbers, because in the end a number must remain.
+L'immagine della freccia ha due limiti.
+@ The image of the arrow has two limits.
+- A metà strada la freccia può incontrare una curva diversa da quella di prima. Allora la regione va divisa in due pezzi, e gli integrali si sommano.
+@ Halfway the arrow may meet a different curve from before. Then the region must be divided into two pieces, and the integrals added.
+- Se la regione ha un buco o una rientranza, la freccia entra ed esce più volte. Anche qui si taglia in parti semplici.
+@ If the region has a hole or a dent, the arrow enters and leaves several times. Here too we cut it into simple parts.
+
+# esperimento
+::: previsione Girare la freccia ¦ Turning the arrow
+La regione sta fra $y=x^2$ e $y=x$, con $x$ da $0$ a $1$. Affettando in orizzontale, all'altezza $y$ la fetta va:
+@ The region lies between $y=x^2$ and $y=x$, with $x$ from $0$ to $1$. Slicing horizontally, at height $y$ the slice goes:
+( ) da $x=y^2$ a $x=y$
+@ from $x=y^2$ to $x=y$
+(x) da $x=y$ a $x=\sqrt y$
+@ from $x=y$ to $x=\sqrt y$
+( ) da $x=\sqrt y$ a $x=y$
+@ from $x=\sqrt y$ to $x=y$
+>>> esito
+Muovendosi verso destra si incontra prima la retta $x=y$, poi la parabola, che risolta in $x$ è $x=\sqrt y$. Per $y$ fra $0$ e $1$ vale proprio $y\le\sqrt y$.
+@ Moving to the right we first meet the line $x=y$, then the parabola, which solved for $x$ is $x=\sqrt y$. For $y$ between $0$ and $1$ indeed $y\le\sqrt y$.
+:::
+::: laboratorio doppi
+{"vista":"fette","f":"x*y","x":[0,1],"sotto":"x^2","sopra":"x","altra":{"y":[0,1],"sinistra":"y","destra":"sqrt(y)"},"finestra":[-0.35,1.35],"cy":0.5,"da":0.5,"scelte":[{"nome":"⟦fra parabola e retta¦between parabola and line⟧","f":"x*y","x":[0,1],"sotto":"x^2","sopra":"x","altra":{"y":[0,1],"sinistra":"y","destra":"sqrt(y)"},"finestra":[-0.35,1.35],"cy":0.5,"da":0.5},{"nome":"⟦un triangolo¦a triangle⟧","f":"exp(x^2)","x":[0,1],"sotto":"0","sopra":"x","altra":{"y":[0,1],"sinistra":"y","destra":"1"},"finestra":[-0.35,1.35],"cy":0.5,"da":0.6},{"nome":"⟦mezzo disco¦half a disc⟧","f":"y","x":[-1,1],"sotto":"0","sopra":"sqrt(1-x^2)","altra":{"y":[0,1],"sinistra":"-sqrt(1-y^2)","destra":"sqrt(1-y^2)"},"finestra":[-1.35,1.35],"cy":0.5,"da":0.3}]}
+---
+Fai scorrere la fetta e leggi da dove a dove va. Poi cambia ordine: la curva in basso cambia forma, l'area totale no. Nel triangolo leggi la formula sotto il disegno nei due ordini: quale dei due integrali interni sapresti fare a mano?
+@ Slide the slice and read from where to where it goes. Then change the order: the curve below changes shape, the total area does not. In the triangle read the formula under the drawing in both orders: which of the two inner integrals could you do by hand?
+:::
+Il triangolo è l'esempio più istruttivo. Integrando prima in $x$ ci si trova davanti a $\int e^{x^2}dx$, che non ha una primitiva scrivibile. Integrando prima in $y$ quell'esponenziale è una costante, e la strada si apre.
+@ The triangle is the most instructive example. Integrating first in $x$ we find ourselves facing $\int e^{x^2}dx$, which has no antiderivative that can be written down. Integrating first in $y$ that exponential is a constant, and the road opens.
+
+# formalismo
+::: definizione Regione semplice ¦ Simple region
+$D$ è **semplice in $y$** se è fatta dei punti con $a\le x\le b$ e $g(x)\le y\le h(x)$, con $g$ e $h$ continue. È **semplice in $x$** se si descrive con $c\le y\le d$ e $p(y)\le x\le q(y)$.
+@ $D$ is **simple in $y$** if it consists of the points with $a\le x\le b$ and $g(x)\le y\le h(x)$, with $g$ and $h$ continuous. It is **simple in $x$** if it is described by $c\le y\le d$ and $p(y)\le x\le q(y)$.
+:::
+::: lettura La stessa regione, due letture ¦ The same region, two readings
+{{fig:dominio}}
+---
+$$\iint_Df\,dA=\int_0^1\!\int_{\parte{v}{x^2}}^{\parte{v}{x}}f\,dy\,dx=\int_0^1\!\int_{\parte{o}{y}}^{\parte{o}{\sqrt y}}f\,dx\,dy$$
+[v] da $x^2$ a $x$ : la freccia verticale: entra dalla parabola, esce dalla retta
+@ the vertical arrow: it enters through the parabola, leaves through the line
+[o] da $y$ a $\sqrt y$ : la freccia orizzontale: entra dalla retta, esce dalla parabola
+@ the horizontal arrow: it enters through the line, leaves through the parabola
+:::
+::: legge Teorema di Fubini, su una regione semplice ¦ Fubini's theorem, on a simple region
+Se $f$ è continua su $D$, chiusa e semplice in $y$,
+@ If $f$ is continuous on $D$, closed and simple in $y$,
+$$\iint_Df\,dA=\int_a^b\int_{g(x)}^{h(x)}f(x,y)\,dy\,dx,$$
+e se $D$ è semplice anche in $x$ si può usare l'altra descrizione, con lo stesso risultato.
+@ and if $D$ is simple in $x$ too the other description can be used, with the same result.
+:::
+Con $f=1$ l'integrale doppio dà l'**area** di $D$, e si ritrova la formula dell'area fra due curve, $\int_a^b(h-g)\,dx$. Se $D$ si divide in due parti che hanno in comune soltanto un bordo, gli integrali si sommano.
+@ With $f=1$ the double integral gives the **area** of $D$, and we recover the formula for the area between two curves, $\int_a^b(h-g)\,dx$. If $D$ is divided into two parts that share only a border, the integrals add up.
+Per invertire l'ordine si procede così.
+@ To reverse the order we proceed as follows.
+1. Dagli estremi scritti si ricavano le disuguaglianze: $g(x)\le y\le h(x)$, $a\le x\le b$.
+@ From the written limits we obtain the inequalities: $g(x)\le y\le h(x)$, $a\le x\le b$.
+2. Si **disegna** la regione che descrivono, con i punti in cui le curve si incontrano.
+@ We **draw** the region they describe, with the points where the curves meet.
+3. Si traccia una freccia nell'altra direzione e si leggono le curve da cui entra ed esce, risolte rispetto all'altra variabile.
+@ We draw an arrow in the other direction and read the curves through which it enters and leaves, solved for the other variable.
+4. Se le curve cambiano lungo la strada, si divide la regione.
+@ If the curves change along the way, we divide the region.
+**La simmetria prima di tutto.** Se $D$ è uguale alla propria immagine allo specchio rispetto all'asse $y$ e $f(-x,y)=-f(x,y)$, l'integrale è zero senza alcun conto: ogni colonna ha la sua opposta. Se invece $f(-x,y)=f(x,y)$ basta mezza regione, e si raddoppia. Sul disco, $\iint(3+x+y^3)\,dA$ si riduce così a tre volte l'area.
+@ **Symmetry first of all.** If $D$ is equal to its own mirror image across the $y$ axis and $f(-x,y)=-f(x,y)$, the integral is zero without any calculation: every column has its opposite. If instead $f(-x,y)=f(x,y)$ half the region is enough, and we double. On the disc, $\iint(3+x+y^3)\,dA$ is thus reduced to three times the area.
+| Conviene affettare | Quando |
+@ | It pays to slice | When |
+|---|---|
+| nella direzione in cui la regione si scrive in un pezzo solo | l'altra direzione ne chiede due o tre |
+@ | in the direction in which the region is written in a single piece | the other direction needs two or three |
+| lungo la variabile che nell'integrando manca o è semplice | l'altra dà primitive introvabili |
+@ | along the variable that is missing or simple in the integrand | the other gives antiderivatives that cannot be found |
+::: approfondimento Il teorema di un esule ¦ An exile's theorem
+Per le funzioni continue lo scambio dell'ordine era noto dal Settecento. Guido Fubini, veneziano, professore a Torino, nel 1907 lo dimostrò per una classe enormemente più vasta di funzioni, usando l'integrale che Lebesgue aveva appena inventato. L'ipotesi essenziale riguarda la grandezza: il volume di $|f|$ deve essere finito. Due anni dopo Leonida Tonelli aggiunse che per le funzioni positive si può sempre scambiare, e che se un ordine dà un numero finito lo dà anche l'altro. Insieme i due risultati sono il lasciapassare che i matematici usano ogni giorno, spesso senza nominarlo. Nel 1938 le leggi razziali tolsero a Fubini la cattedra. Emigrò negli Stati Uniti, all'Institute for Advanced Study di Princeton, e morì a New York nel 1943.
+@ For continuous functions the exchange of the order had been known since the eighteenth century. Guido Fubini, a Venetian, professor in Turin, proved it in 1907 for an enormously wider class of functions, using the integral that Lebesgue had just invented. The essential hypothesis concerns size: the volume of $|f|$ must be finite. Two years later Leonida Tonelli added that for positive functions the exchange is always allowed, and that if one order gives a finite number so does the other. Together the two results are the pass that mathematicians use every day, often without naming it. In 1938 the racial laws took Fubini's chair away from him. He emigrated to the United States, to the Institute for Advanced Study in Princeton, and died in New York in 1943.
+:::
+
+# dimostrazione
+**Dal rettangolo alla regione.** Si chiude $D$ in un rettangolo $R$ e si prolunga $f$ con il valore zero fuori da $D$. Chiamiamo $\tilde f$ la nuova funzione. Aggiungere volume zero non cambia nulla, quindi basta mostrare che $\tilde f$ si integra come sul rettangolo. L'ostacolo è che sul bordo di $D$ può saltare.
+@ **From the rectangle to the region.** Enclose $D$ in a rectangle $R$ and extend $f$ with the value zero outside $D$. Call the new function $\tilde f$. Adding zero volume changes nothing, so it is enough to show that $\tilde f$ integrates as on the rectangle. The obstacle is that on the border of $D$ it may jump.
+**Le celle di bordo pesano poco.** Con celle di lato $\delta$, un grafico continuo $y=h(x)$ attraversa un numero di celle la cui area totale tende a zero con $\delta$: per la continuità uniforme, sopra ogni striscia di larghezza $\delta$ la curva varia al più di $\varepsilon$, e tocca celle per un'area al più $\delta(\varepsilon+2\delta)$. Le strisce sono $\tfrac{b-a}\delta$, e l'area complessiva è al più $(b-a)(\varepsilon+2\delta)$.
+@ **The border cells weigh little.** With cells of side $\delta$, a continuous graph $y=h(x)$ crosses a number of cells whose total area tends to zero with $\delta$: by uniform continuity, above each strip of width $\delta$ the curve varies by at most $\varepsilon$, and touches cells for an area of at most $\delta(\varepsilon+2\delta)$. The strips are $\tfrac{b-a}\delta$, and the overall area is at most $(b-a)(\varepsilon+2\delta)$.
+Se $|f|\le M$, quelle celle spostano la somma al più di $2M$ volte la loro area: un contributo che svanisce. Per le altre celle vale il ragionamento fatto sul rettangolo, e
+@ If $|f|\le M$, those cells shift the sum by at most $2M$ times their area: a contribution that vanishes. For the other cells the argument made on the rectangle holds, and
+$$\iint_R\tilde f\,dA=\int_a^b\int_c^d\tilde f\,dy\,dx=\int_a^b\int_{g(x)}^{h(x)}f\,dy\,dx,$$
+perché fuori da $[g(x),h(x)]$ l'integrando è zero. $\square$
+@ because outside $[g(x),h(x)]$ the integrand is zero. $\square$
+
+# esempi
+::: esempio Fra parabola e retta ¦ Between parabola and line
+Calcolare $\iint_Dxy\,dA$ con $D$ fra $y=x^2$ e $y=x$.
+@ Calculate $\iint_Dxy\,dA$ with $D$ between $y=x^2$ and $y=x$.
+**Prima in $y$.** $\int_{x^2}^xxy\,dy=\tfrac x2(x^2-x^4)=\tfrac{x^3-x^5}2$.
+@ **First in $y$.** $\int_{x^2}^xxy\,dy=\tfrac x2(x^2-x^4)=\tfrac{x^3-x^5}2$.
+**Poi in $x$.** $\tfrac12\left(\tfrac14-\tfrac16\right)=\tfrac1{24}$.
+@ **Then in $x$.** $\tfrac12\left(\tfrac14-\tfrac16\right)=\tfrac1{24}$.
+**L'altro ordine.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, e $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
+@ **The other order.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, and $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
+:::
+::: esempio L'integrale impossibile ¦ The impossible integral
+Calcolare $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
+@ Calculate $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
+**Le disuguaglianze.** $y\le x\le1$, $0\le y\le1$: il triangolo sotto la retta $y=x$, chiuso da $x=1$.
+@ **The inequalities.** $y\le x\le1$, $0\le y\le1$: the triangle under the line $y=x$, closed by $x=1$.
+**La freccia verticale.** Entra da $y=0$, esce da $y=x$: $\int_0^1\int_0^xe^{x^2}\,dy\,dx=\int_0^1x\,e^{x^2}\,dx$.
+@ **The vertical arrow.** It enters through $y=0$, leaves through $y=x$: $\int_0^1\int_0^xe^{x^2}\,dy\,dx=\int_0^1x\,e^{x^2}\,dx$.
+**Il conto.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0{,}859$. Il fattore $x$, la lunghezza della fetta, è esattamente ciò che mancava alla sostituzione.
+@ **The calculation.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0.859$. The factor $x$, the length of the slice, is exactly what the substitution was missing.
+:::
+::: esempio Due pezzi o uno ¦ Two pieces or one
+$D$ è il triangolo di vertici $(0,0)$, $(2,0)$, $(1,1)$. Calcolare $\iint_Dx\,dA$.
+@ $D$ is the triangle with vertices $(0,0)$, $(2,0)$, $(1,1)$. Calculate $\iint_Dx\,dA$.
+**In verticale.** Il bordo superiore è $y=x$ fino a $1$, poi $y=2-x$: due integrali, $\int_0^1x^2\,dx+\int_1^2x(2-x)\,dx=\tfrac13+\tfrac23=1$.
+@ **Vertically.** The upper border is $y=x$ up to $1$, then $y=2-x$: two integrals, $\int_0^1x^2\,dx+\int_1^2x(2-x)\,dx=\tfrac13+\tfrac23=1$.
+**In orizzontale.** Da $x=y$ a $x=2-y$, uno solo: $\int_0^1\tfrac{(2-y)^2-y^2}2\,dy=\int_0^1(2-2y)\,dy=1$.
+@ **Horizontally.** From $x=y$ to $x=2-y$, just one: $\int_0^1\tfrac{(2-y)^2-y^2}2\,dy=\int_0^1(2-2y)\,dy=1$.
+**Il controllo.** L'area è $1$, quindi la media di $x$ è $1$: la simmetria lo diceva già.
+@ **The check.** The area is $1$, so the average of $x$ is $1$: symmetry already said so.
+:::
+::: esempio Una piramide tagliata dagli assi ¦ A pyramid cut off by the axes
+Trovare il volume sotto il piano $\tfrac x2+\tfrac y3+\tfrac z4=1$ dove $x$, $y$ e $z$ sono tutte positive.
+@ Find the volume under the plane $\tfrac x2+\tfrac y3+\tfrac z4=1$ where $x$, $y$ and $z$ are all positive.
+**Il tetto e la base.** $z=4-2x-\tfrac43y$. Il tetto tocca terra sulla retta $\tfrac x2+\tfrac y3=1$, che chiude la base: $0\le y\le3-\tfrac32x$, $0\le x\le2$.
+@ **The roof and the base.** $z=4-2x-\tfrac43y$. The roof touches the ground on the line $\tfrac x2+\tfrac y3=1$, which closes the base: $0\le y\le3-\tfrac32x$, $0\le x\le2$.
+**La fetta.** È un triangolo di base $3-\tfrac32x$ e altezza $4-2x$: area $\tfrac12\left(3-\tfrac32x\right)(4-2x)=\tfrac32(2-x)^2$.
+@ **The slice.** It is a triangle with base $3-\tfrac32x$ and height $4-2x$: area $\tfrac12\left(3-\tfrac32x\right)(4-2x)=\tfrac32(2-x)^2$.
+**Il volume.** $\int_0^2\tfrac32(2-x)^2\,dx=4$, cioè $\tfrac{2\cdot3\cdot4}6$: un terzo della base per l'altezza.
+@ **The volume.** $\int_0^2\tfrac32(2-x)^2\,dx=4$, that is $\tfrac{2\cdot3\cdot4}6$: a third of the base times the height.
+:::
+Il programma integra su una regione semplice nei due ordini, con estremi che cambiano da fetta a fetta.
+@ The program integrates over a simple region in both orders, with limits that change from slice to slice.
+```python Due ordini a confronto ¦ Two orders compared
+from math import exp, sqrt
+
+def ⟦doppio¦double⟧(f, a, b, ⟦da¦start⟧, ⟦fino¦end⟧, n=400):
+    h, ⟦totale¦total⟧ = (b - a) / n, 0.0
+    for i in range(n):
+        u = a + (i + 0.5) * h
+        k = (⟦fino¦end⟧(u) - ⟦da¦start⟧(u)) / n
+        ⟦totale¦total⟧ += h * k * sum(f(u, ⟦da¦start⟧(u) + (j + 0.5) * k) for j in range(n))
+    return ⟦totale¦total⟧
+
+⟦casi¦cases⟧ = [
+    ("x*y", lambda x, y: x * y, lambda x: x * x, lambda x: x, lambda y: y, sqrt),
+    ("exp(x²)", lambda x, y: exp(x * x), lambda x: 0, lambda x: x, lambda y: y, lambda y: 1),
+]
+for ⟦nome¦name⟧, f, g, h, p, q in ⟦casi¦cases⟧:
+    dydx = ⟦doppio¦double⟧(f, 0, 1, g, h)
+    dxdy = ⟦doppio¦double⟧(lambda y, x: f(x, y), 0, 1, p, q)
+    print(f"{⟦nome¦name⟧:8} dy dx: {dydx:.5f}   dx dy: {dxdy:.5f}")
+>>> uscita
+x*y      dy dx: 0.04167   dx dy: 0.04167
+exp(x²)  dy dx: 0.85914   dx dy: 0.85914
+```
+I due ordini danno lo stesso numero, come promette il teorema. Il calcolatore somma senza bisogno di primitive, e per lui un ordine vale l'altro. A mano la scelta decide se si arriva in fondo.
+@ The two orders give the same number, as the theorem promises. The computer adds up without needing antiderivatives, and to it one order is as good as the other. By hand the choice decides whether we get to the end.
+
+# errori
+::: errore Una variabile negli estremi esterni ¦ A variable in the outer limits
+$\int_0^x\int_0^1f\,dy\,dx$ è privo di senso: il risultato conterrebbe $x$, che è già stata sommata. Gli estremi esterni sono numeri.
+@ $\int_0^x\int_0^1f\,dy\,dx$ is meaningless: the result would contain $x$, which has already been summed over. The outer limits are numbers.
+:::
+::: errore Scambiare gli estremi come su un rettangolo ¦ Exchanging the limits as on a rectangle
+Da $\int_0^1\int_{x^2}^x$ passare a $\int_{x^2}^x\int_0^1$ è un errore di forma e di sostanza. Si torna al disegno e si descrive la regione da capo.
+@ Going from $\int_0^1\int_{x^2}^x$ to $\int_{x^2}^x\int_0^1$ is a mistake of form and of substance. We go back to the drawing and describe the region from scratch.
+:::
+::: errore Curve scritte nell'ordine sbagliato ¦ Curves written in the wrong order
+Fra $0$ e $1$ è $x^2\le x$: la retta sta sopra. Scambiandole l'integrale cambia segno. Un'area negativa è il segnale più comodo.
+@ Between $0$ and $1$ we have $x^2\le x$: the line lies above. Exchanging them the integral changes sign. A negative area is the handiest signal.
+:::
+
+# esercizi
+::: esercizio Un triangolo ¦ A triangle [base]
+Calcola $\iint_Dx\,dA$ sul triangolo di vertici $(0,0)$, $(2,0)$, $(2,4)$.
+@ Calculate $\iint_Dx\,dA$ over the triangle with vertices $(0,0)$, $(2,0)$, $(2,4)$.
+>>> soluzione
+**La regione.** $0\le x\le2$, $0\le y\le2x$.
+@ **The region.** $0\le x\le2$, $0\le y\le2x$.
+---
+**Il conto.** $\int_0^2x\cdot2x\,dx=\tfrac{16}3$.
+@ **The calculation.** $\int_0^2x\cdot2x\,dx=\tfrac{16}3$.
+---
+**Il controllo.** L'area è $4$ e la media di $x$ è $\tfrac43$: due terzi della base, spostata verso il lato alto.
+@ **The check.** The area is $4$ and the average of $x$ is $\tfrac43$: two thirds of the base, shifted towards the tall side.
+:::
+::: esercizio Girare gli estremi ¦ Turning the limits round [base]
+Scrivi nell'altro ordine $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
+@ Write in the other order $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
+>>> soluzione
+**Le disuguaglianze.** $\sqrt y\le x\le2$ con $0\le y\le4$, cioè $y\le x^2$.
+@ **The inequalities.** $\sqrt y\le x\le2$ with $0\le y\le4$, that is $y\le x^2$.
+---
+**L'altra descrizione.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
+@ **The other description.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
+:::
+::: esercizio Un denominatore ostile ¦ A hostile denominator [medio]
+Usa l'esercizio precedente per calcolare $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
+@ Use the previous exercise to calculate $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
+>>> soluzione
+**L'ordine nuovo.** $\int_0^2\int_0^{x^2}\tfrac{dy\,dx}{1+x^3}=\int_0^2\tfrac{x^2}{1+x^3}\,dx$.
+@ **The new order.** $\int_0^2\int_0^{x^2}\tfrac{dy\,dx}{1+x^3}=\int_0^2\tfrac{x^2}{1+x^3}\,dx$.
+---
+**La sostituzione.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0{,}732$.
+@ **The substitution.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0.732$.
+:::
+::: esercizio La distanza media fra due numeri ¦ The average distance between two numbers [medio]
+Si scelgono a caso due numeri fra $0$ e $1$. Quanto distano in media? Calcola $\iint_{[0,1]^2}|x-y|\,dA$.
+@ Two numbers between $0$ and $1$ are chosen at random. How far apart are they on average? Calculate $\iint_{[0,1]^2}|x-y|\,dA$.
+>>> soluzione
+**La simmetria.** I triangoli sopra e sotto la diagonale contribuiscono in parti uguali: $2\int_0^1\int_0^x(x-y)\,dy\,dx$.
+@ **The symmetry.** The triangles above and below the diagonal contribute equally: $2\int_0^1\int_0^x(x-y)\,dy\,dx$.
+---
+**Il conto.** $\int_0^x(x-y)\,dy=\tfrac{x^2}2$, quindi $2\cdot\tfrac16=\tfrac13$.
+@ **The calculation.** $\int_0^x(x-y)\,dy=\tfrac{x^2}2$, hence $2\cdot\tfrac16=\tfrac13$.
+---
+**L'osservazione.** Il valore assoluto si toglie dividendo la regione dove l'espressione cambia segno.
+@ **The remark.** The absolute value is removed by dividing the region where the expression changes sign.
+:::
+::: esercizio Un integrale ordinario che ne nasconde uno doppio ¦ An ordinary integral hiding a double one [avanzato]
+Calcola $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Suggerimento: l'integrando è $\int_1^3e^{-xy}\,dy$.
+@ Calculate $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Hint: the integrand is $\int_1^3e^{-xy}\,dy$.
+>>> soluzione
+**Il doppio.** $\int_0^\infty\int_1^3e^{-xy}\,dy\,dx$, con un integrando positivo: per Tonelli l'ordine si può scambiare.
+@ **The double one.** $\int_0^\infty\int_1^3e^{-xy}\,dy\,dx$, with a positive integrand: by Tonelli the order can be exchanged.
+---
+**Prima in $x$.** $\int_0^\infty e^{-xy}\,dx=\tfrac1y$.
+@ **First in $x$.** $\int_0^\infty e^{-xy}\,dx=\tfrac1y$.
+---
+**Il risultato.** $\int_1^3\tfrac{dy}y=\ln3=1{,}099$. Aggiungere una dimensione ha reso facile un integrale che nessuna primitiva elementare risolve.
+@ **The result.** $\int_1^3\tfrac{dy}y=\ln3=1.099$. Adding a dimension has made easy an integral that no elementary antiderivative solves.
+:::
+
+# domande
+::: domanda Il pezzo mancante ¦ The missing piece
+$\int_0^2\int_0^{4-2x}f\,dy\,dx$ si riscrive $\int_0^4\int_0^{?}f\,dx\,dy$. Al posto del punto interrogativo va:
+@ $\int_0^2\int_0^{4-2x}f\,dy\,dx$ is rewritten as $\int_0^4\int_0^{?}f\,dx\,dy$. In place of the question mark goes:
+( ) $4-2y$ | È l'espressione di prima con la lettera cambiata, e descrive un'altra retta.
+@ $4-2y$ | It is the previous expression with the letter changed, and describes another line.
+(x) $2-\tfrac y2$ | Si risolve $y=4-2x$ rispetto a $x$.
+@ $2-\tfrac y2$ | We solve $y=4-2x$ for $x$.
+( ) $2$ | Così si coprirebbe tutto il rettangolo, il doppio del triangolo.
+@ $2$ | That would cover the whole rectangle, twice the triangle.
+:::
+::: domanda Che cosa può contenere una variabile ¦ What may contain a variable
+In $\iint_Df\,dA$ scritto come $\int\!\int f\,dx\,dy$, gli estremi dell'integrale interno possono contenere:
+@ In $\iint_Df\,dA$ written as $\int\!\int f\,dx\,dy$, the limits of the inner integral may contain:
+( ) $x$ | È la variabile che si sta sommando: ai suoi estremi non può comparire.
+@ $x$ | It is the variable being summed over: it cannot appear in its own limits.
+(x) $y$ | La fetta orizzontale cambia lunghezza salendo.
+@ $y$ | The horizontal slice changes length as it goes up.
+( ) Soltanto numeri. | Accade quando la regione è un rettangolo.
+@ Only numbers. | That happens when the region is a rectangle.
+:::
+::: domanda Che cosa misura uno ¦ What one measures
+$\iint_D1\,dA$ con $D$ il disco di raggio $3$ vale:
+@ $\iint_D1\,dA$ with $D$ the disc of radius $3$ is:
+( ) $1$ | Sarebbe la media della funzione.
+@ $1$ | That would be the average of the function.
+( ) $6\pi$ | È la lunghezza del bordo.
+@ $6\pi$ | It is the length of the border.
+(x) $9\pi$ | Un volume alto $1$ ha lo stesso numero dell'area di base.
+@ $9\pi$ | A volume of height $1$ has the same number as the area of the base.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Prima il disegno: le curve da cui entra ed esce la freccia sono gli estremi interni.
+@ First the drawing: the curves through which the arrow enters and leaves are the inner limits.
+- Gli estremi esterni sono numeri, quelli interni possono dipendere dalla variabile esterna.
+@ The outer limits are numbers, the inner ones may depend on the outer variable.
+- Invertire l'ordine vuol dire descrivere di nuovo la stessa regione.
+@ Reversing the order means describing the same region again.
+- La scelta dell'ordine può trasformare un integrale impossibile in uno facile.
+@ The choice of the order can turn an impossible integral into an easy one.
+:::
+**Prima di questa lezione**: [Volumi a fette](unit:integrali-multipli-1).
+@ **Before this lesson**: [Volumes in slices](unit:integrali-multipli-1).
+**Dopo questa lezione**: [Coordinate su misura](unit:integrali-multipli-3).
+@ **After this lesson**: [Made-to-measure coordinates](unit:integrali-multipli-3).
+**Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*, il capitolo sugli integrali multipli; W. Rudin, *Real and Complex Analysis*, il capitolo 8.
+@ **Further reading**: M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*, the chapter on multiple integrals; W. Rudin, *Real and Complex Analysis*, chapter 8.

@@ -1,0 +1,16 @@
+{
+ "Un oscillatore, dalla corda alla risonanza": "An oscillator, from the string to resonance",
+ "Senza smorzamento l’oscillazione dura per sempre, sempre ampia uguale.": "Without damping the oscillation lasts for ever, always equally wide.",
+ "Smorzamento critico: torna all’equilibrio nel minor tempo, senza oscillare.": "Critical damping: it returns to equilibrium in the shortest time, without oscillating.",
+ "Smorzamento forte: torna all’equilibrio piano, senza oscillare.": "Strong damping: it returns to equilibrium slowly, without oscillating.",
+ "Oscilla con periodo {0}, e a ogni periodo l’ampiezza si riduce al {1}%.": "It oscillates with period {0}, and at every period the amplitude is reduced to {1}%.",
+ "smorzamento γ": "damping γ",
+ "frequenza della spinta Ω": "frequency of the push Ω",
+ "posizione alla fine": "position at the end",
+ "massima distanza raggiunta": "greatest distance reached",
+ "ampiezza a regime": "steady amplitude",
+ "cresce sempre": "always growing",
+ "rispetto a una spinta ferma": "compared with a steady push",
+ "Spinta con frequenza {0}, a regime l’oscillazione è ampia {1}.": "Pushed with frequency {0}, the steady oscillation has amplitude {1}.",
+ "La spinta ha la stessa frequenza dell’oscillatore e nulla la smorza: l’ampiezza cresce sempre.": "The push has the same frequency as the oscillator and nothing damps it: the amplitude always grows."
+}

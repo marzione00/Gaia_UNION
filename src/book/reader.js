@@ -7,6 +7,7 @@
  * start of the exercises. */
 import { avviso, risorsa } from '../lingua.js';
 import { html } from '../ui/html.js';
+import { aCapo } from './a-capo.js';
 import { escapeHtml, parseChapter } from './markdown.js';
 
 let mathjax = null;
@@ -408,13 +409,16 @@ export class BookReader {
                 rest = parts.slice(first.length);
             if (first.length) {
                 await MJ.typesetPromise(first);
-                this.wideFormulas(first);
+                this.legaPunteggiatura(first);
+                await this.wideFormulas(first);
             }
             if (section && this.unit === unit) this.scrollTo(section);
             // Long chapters: typeset the remaining sections a few at a time, keeping the page responsive.
             for (let i = 0; i < rest.length && this.unit === unit; i += 3) {
-                await MJ.typesetPromise(rest.slice(i, i + 3));
-                this.wideFormulas(rest.slice(i, i + 3));
+                const parti = rest.slice(i, i + 3);
+                await MJ.typesetPromise(parti);
+                this.legaPunteggiatura(parti);
+                await this.wideFormulas(parti);
                 await new Promise(r => setTimeout(r, 0));
             }
             if (this.unit === unit) this.root.dataset.formule = 'pronte';
@@ -423,17 +427,35 @@ export class BookReader {
             console.warn('GAIA libro:', e.message);
         }
     }
-    /** Inline formulas wider than the column (on phones) become a line of their own that scrolls sideways. */
-    wideFormulas(parts) {
-        const width = this.root.querySelector('.libro-capitolo')?.clientWidth || 0;
-        if (!width) return;
+    /** Lega a ogni formula il segno di interpunzione che la segue, perché non cada da solo all'inizio della riga dopo. */
+    legaPunteggiatura(parts) {
         for (const p of parts)
             for (const c of p.querySelectorAll?.('mjx-container:not([display="true"])') || []) {
-                // Dentro un elenco o un passo la riga è più stretta della colonna: vale la larghezza del paragrafo che la contiene.
-                const riga = c.closest('p, li, dd'),
-                    largo = c.closest('table') ? width : Math.min(width, riga?.clientWidth || width);
-                if (c.getBoundingClientRect().width > largo + 1) c.classList.add('libro-formula-lunga');
+                const dopo = c.nextSibling,
+                    segni = dopo?.nodeType === 3 && /^[.,;:!?)»”…]+/.exec(dopo.data)?.[0];
+                if (!segni) continue;
+                const unita = document.createElement('span');
+                unita.className = 'libro-unita';
+                c.replaceWith(unita);
+                dopo.data = dopo.data.slice(segni.length);
+                unita.append(c, segni);
             }
+    }
+    /** Formulas wider than their line (on phones) are broken before a relation; what is still too wide scrolls sideways. */
+    async wideFormulas(parts) {
+        const width = this.root.querySelector('.libro-capitolo')?.clientWidth || 0,
+            MJ = globalThis.MathJax;
+        if (!width || !MJ?.typesetPromise) return;
+        const wide = [];
+        for (const p of parts)
+            for (const c of p.querySelectorAll?.('mjx-container') || []) {
+                if (c.closest('.libro-a-capo')) continue;
+                // Dentro un elenco o un passo la riga è più stretta della colonna: vale la larghezza del paragrafo che la contiene.
+                const riga = c.closest('p, li, dd, .libro-formula'),
+                    largo = c.closest('table') ? width : Math.min(width, riga?.clientWidth || width);
+                if ((c.querySelector('svg')?.getBoundingClientRect().width || 0) > largo + 1) wide.push([c, largo]);
+            }
+        await aCapo(MJ, wide);
     }
     /** Loads the SVG figures of the chapter when they come near the screen (all of them before printing). */
     figures(base) {

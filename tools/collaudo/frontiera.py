@@ -6,7 +6,7 @@
     ammasso   l'ammasso e le mappe in 3D
 
 GAIA_PARTI sceglie quali eseguire (GAIA_PARTI=giri,sito), GAIA_STAZIONI limita le stazioni lette
-(GAIA_STAZIONI=sistemi-lineari,qubit). Con webkit e firefox si saltano le due parti in 3D."""
+(GAIA_STAZIONI=sistemi-lineari,qubit), GAIA_LABORATORI i laboratori dei giri (GAIA_LABORATORI=doppi,campi). Con webkit e firefox si saltano le due parti in 3D."""
 
 import asyncio
 import os

@@ -1,0 +1,277 @@
+unit: curve-superfici-e-campi-4
+titolo: Vortici e sorgenti ¦ Vortices and sources
+sottotitolo: Due numeri in ogni punto di un campo, e le leggi della fisica che si scrivono con loro ¦ Two numbers at every point of a field, and the laws of physics written with them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un mulinello posato nell'acqua ¦ A paddle wheel laid in the water
+Un fiume scorre dritto, veloce al centro e lento vicino alle rive. Posiamo sull'acqua un piccolo mulinello con quattro pale, libero di girare. Nessun gorgo in vista. Girerà? E se versassimo un colorante, la macchia si allargherebbe o si stringerebbe?
+@ A river flows straight, fast in the middle and slow near the banks. We lay on the water a small paddle wheel with four blades, free to turn. No whirlpool in sight. Will it turn? And if we poured in a dye, would the stain spread or shrink?
+:::
+Le due domande chiedono al campo due cose diverse, in un punto solo. Il **rotore** dice quanto il campo fa girare ciò che vi è immerso. La **divergenza** dice quanto il campo si allontana da quel punto, come da una sorgente. Con questi due numeri, e con due teoremi che li legano a ciò che si misura su un bordo, si scrivono il moto dei fluidi, il calore, la gravità e tutto l'elettromagnetismo.
+@ The two questions ask the field two different things, at a single point. The **curl** says how much the field makes whatever is immersed in it turn. The **divergence** says how much the field moves away from that point, as from a source. With these two numbers, and with two theorems linking them to what is measured on a border, we write the motion of fluids, heat, gravity and the whole of electromagnetism.
+
+# idea
+::: idea Contare alle porte ¦ Counting at the doors
+Per sapere se dentro un palazzo la gente aumenta basta contare chi entra e chi esce **alle porte**. Se escono più persone di quante ne entrano, dentro c'è una sorgente, oppure il palazzo si sta svuotando. Rimpicciolendo il palazzo fino a un punto, il conto per unità di volume è la divergenza.
+@ To know whether the number of people inside a building is growing it is enough to count who enters and who leaves **at the doors**. If more people leave than enter, there is a source inside, or the building is emptying. Shrinking the building to a point, the count per unit of volume is the divergence.
+:::
+Per il rotore si cammina lungo il bordo e si tiene il conto di quanto il campo spinge nel verso del giro. Diviso per l'area, su un cerchio sempre più piccolo, quel conto diventa un numero attaccato al punto: il doppio della velocità con cui girerebbe il mulinello.
+@ For the curl we walk along the border and keep count of how much the field pushes in the direction of the turn. Divided by the area, on an ever smaller circle, that count becomes a number attached to the point: twice the speed at which the paddle wheel would turn.
+In tutti e due i casi ciò che accade **dentro** si legge **sul bordo**. È l'idea del teorema fondamentale del calcolo, che somma una derivata su un intervallo guardando soltanto i due estremi.
+@ In both cases what happens **inside** is read **on the border**. It is the idea of the fundamental theorem of calculus, which adds up a derivative over an interval by looking only at its two ends.
+Le immagini di palazzi e mulinelli hanno due limiti.
+@ The images of buildings and paddle wheels have two limits.
+- Rotore e curve sono cose diverse. Un campo con linee diritte può avere rotore, e un campo con linee circolari può averlo nullo: conta come la velocità cambia da una linea a quella vicina.
+@ Curl and curved lines are different things. A field with straight lines can have a curl, and a field with circular lines can have none: what counts is how the velocity changes from one line to the next.
+- Una persona è indivisibile, un fluido ideale no. La divergenza descrive quantità distribuite con continuità, e a scala atomica smette di avere senso.
+@ A person is indivisible, an ideal fluid is not. The divergence describes quantities spread continuously, and on the atomic scale it ceases to make sense.
+
+# esperimento
+::: previsione Il mulinello nel fiume dritto ¦ The paddle wheel in the straight river
+Il campo $\mathbf F=(y,0)$ scorre in orizzontale, tanto più veloce quanto più $y$ è grande. Un mulinello posato in $(0,1)$:
+@ The field $\mathbf F=(y,0)$ flows horizontally, the faster the larger $y$ is. A paddle wheel laid at $(0,1)$:
+( ) viene trascinato senza girare
+@ is carried along without turning
+(x) viene trascinato e gira in senso orario
+@ is carried along and turns clockwise
+( ) resta fermo e gira
+@ stays still and turns
+>>> esito
+La pala in alto è spinta a destra più di quella in basso: il mulinello gira in senso orario. Il rotore è $Q_x-P_y=-1$ in ogni punto, e il segno meno dice proprio questo verso. Le linee di corrente sono tutte diritte.
+@ The top blade is pushed to the right more than the bottom one: the wheel turns clockwise. The curl is $Q_x-P_y=-1$ at every point, and the minus sign says precisely this direction. The stream lines are all straight.
+:::
+::: laboratorio campi
+{"vista":"vortici","scelte":[{"nome":"⟦fiume dritto¦straight river⟧","campo":["y","0"],"x":[-3,3],"cy":0,"x0":0,"y0":1,"r":0.8},{"nome":"⟦giostra¦merry-go-round⟧","campo":["-y","x"],"x":[-3,3],"cy":0,"x0":1,"y0":0.5,"r":0.8},{"nome":"⟦sorgente diffusa¦spread-out source⟧","campo":["x","y"],"x":[-3,3],"cy":0,"x0":1,"y0":0.5,"r":0.8},{"nome":"⟦gorgo con un foro al centro¦whirlpool with a hole at the centre⟧","campo":["-y/(x^2+y^2)","x/(x^2+y^2)"],"x":[-3,3],"cy":0,"x0":1.6,"y0":0,"r":0.8},{"nome":"⟦correnti incrociate¦crossed currents⟧","campo":["sin(2*y)","cos(2*x)"],"x":[-3,3],"cy":0,"x0":0.8,"y0":0.8,"r":0.6}]}
+---
+Per ogni campo guarda i due rapporti e i due numeri al centro. Nel «gorgo con un foro al centro» le frecce girano, eppure il cerchio di partenza ha circolazione zero: spostalo finché racchiude il foro. Nelle correnti incrociate stringi il raggio: i rapporti si avvicinano ai valori al centro?
+@ For every field look at the two ratios and the two numbers at the centre. In the “whirlpool with a hole at the centre” the arrows go round, and yet the starting circle has zero circulation: move it until it encloses the hole. In the crossed currents shrink the radius: do the ratios approach the values at the centre?
+:::
+Nel gorgo con il foro la circolazione vale $0$ oppure $2\pi$, e nessun valore intermedio: conta soltanto se il centro è dentro. È il modello di un tornado: attorno, l'aria corre in cerchio senza far girare ciò che trasporta; tutta la rotazione è concentrata nell'occhio.
+@ In the whirlpool with the hole the circulation is $0$ or $2\pi$, with no value in between: all that counts is whether the centre is inside. It is the model of a tornado: around it, the air runs in circles without spinning what it carries; all the rotation is concentrated in the eye.
+
+# formalismo
+::: definizione Divergenza e rotore ¦ Divergence and curl
+Per $\mathbf F=(P,Q,R)$ con derivate continue
+@ For $\mathbf F=(P,Q,R)$ with continuous derivatives
+$$\operatorname{div}\mathbf F=P_x+Q_y+R_z,\qquad\operatorname{⟦rot¦curl⟧}\mathbf F=(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y).$$
+Nel piano la divergenza è $P_x+Q_y$ e del rotore resta la terza componente. In inglese il rotore si scrive $\operatorname{curl}$.
+@ In the plane the divergence is $P_x+Q_y$ and of the curl only the third component remains. In many European books the curl is written $\operatorname{rot}$.
+:::
+::: legge Teorema della divergenza e teorema di Stokes ¦ Divergence theorem and Stokes's theorem
+Per un corpo $V$ con superficie $S$ orientata verso l'esterno, e per una superficie $\Sigma$ con bordo $C$,
+@ For a body $V$ with surface $S$ oriented outwards, and for a surface $\Sigma$ with border $C$,
+$$\iint_S\mathbf F\cdot d\mathbf S=\iiint_V\operatorname{div}\mathbf F\,dV,\qquad\oint_C\mathbf F\cdot d\mathbf r=\iint_\Sigma\operatorname{⟦rot¦curl⟧}\mathbf F\cdot d\mathbf S.$$
+:::
+::: lettura Che cosa si misura attorno a un punto ¦ What is measured around a point
+{{fig:sorgente}}
+---
+$$\parte{d}{\operatorname{div}\mathbf F}=\lim_{r\to0}\frac{\text{⟦flusso uscente¦outward flux⟧}}{\pi r^2}\qquad\parte{r}{\operatorname{⟦rot¦curl⟧}\mathbf F}=\lim_{r\to0}\frac{\text{⟦circolazione¦circulation⟧}}{\pi r^2}$$
+[d] divergenza : quanto esce attraverso il bordo: positiva in una sorgente, negativa in uno scarico
+@ how much leaves through the border: positive in a source, negative in a drain
+[r] rotore : quanto il campo accompagna un giro: positivo in senso antiorario
+@ how much the field accompanies a turn: positive anticlockwise
+:::
+Il filo che unisce tutto il settore si vede mettendo in colonna i teoremi.
+@ The thread running through the whole sector is seen by putting the theorems in a column.
+| Dentro | Sul bordo |
+@ | Inside | On the border |
+|---|---|
+| $\int_a^bf'\,dx$ | $f(b)-f(a)$ |
+@ | $\int_a^bf'\,dx$ | $f(b)-f(a)$ |
+| $\int_C\nabla U\cdot d\mathbf r$ | $U(B)-U(A)$ |
+@ | $\int_C\nabla U\cdot d\mathbf r$ | $U(B)-U(A)$ |
+| $\iint_\Sigma\operatorname{rot}\mathbf F\cdot d\mathbf S$ | $\oint_C\mathbf F\cdot d\mathbf r$ |
+@ | $\iint_\Sigma\operatorname{curl}\mathbf F\cdot d\mathbf S$ | $\oint_C\mathbf F\cdot d\mathbf r$ |
+| $\iiint_V\operatorname{div}\mathbf F\,dV$ | $\iint_S\mathbf F\cdot d\mathbf S$ |
+@ | $\iiint_V\operatorname{div}\mathbf F\,dV$ | $\iint_S\mathbf F\cdot d\mathbf S$ |
+Due identità vengono dall'uguaglianza delle derivate miste: $\operatorname{rot}\nabla U=\mathbf0$, un gradiente non gira mai, e $\operatorname{div}\operatorname{rot}\mathbf F=0$, un rotore non ha sorgenti.
+@ Two identities come from the equality of mixed derivatives: $\operatorname{curl}\nabla U=\mathbf0$, a gradient never turns, and $\operatorname{div}\operatorname{curl}\mathbf F=0$, a curl has no sources.
+**Le leggi di bilancio.** Se una quantità di densità $\rho$ si muove con flusso $\mathbf q$ e nessuno ne crea, ciò che esce da un volume è ciò che dentro viene a mancare: $\rho_t+\operatorname{div}\mathbf q=0$. Per il calore, che scorre dal caldo al freddo con $\mathbf q=-k\nabla T$, il bilancio diventa l'**equazione del calore**
+@ **Balance laws.** If a quantity of density $\rho$ moves with flow $\mathbf q$ and nobody creates it, what leaves a volume is what goes missing inside: $\rho_t+\operatorname{div}\mathbf q=0$. For heat, which flows from hot to cold with $\mathbf q=-k\nabla T$, the balance becomes the **heat equation**
+$$T_t=\alpha\,(T_{xx}+T_{yy}+T_{zz}).$$
+::: approfondimento Venti equazioni che diventarono quattro ¦ Twenty equations that became four
+Nel 1865 James Clerk Maxwell pubblicò la teoria dell'elettromagnetismo in venti equazioni con venti incognite, componente per componente. Vent'anni dopo Oliver Heaviside, un ex telegrafista quasi sordo e senza laurea, le riscrisse con divergenza e rotore. Diventarono quattro: le cariche sono sorgenti del campo elettrico; il campo magnetico è senza sorgenti; un campo magnetico che cambia fa girare quello elettrico; correnti e campi elettrici che cambiano fanno girare quello magnetico. Nel vuoto, applicando il rotore due volte, ne esce un'onda che viaggia a $\tfrac1{\sqrt{\mu_0\varepsilon_0}}=299\,792$ chilometri al secondo. I due numeri sotto la radice si misurano in laboratorio con bobine e condensatori, e il risultato è la velocità della luce. Maxwell ne concluse che la luce è un'onda di quei campi. Una buona notazione, in questo caso, ha mostrato a tutti ciò che era già scritto.
+@ In 1865 James Clerk Maxwell published the theory of electromagnetism in twenty equations with twenty unknowns, component by component. Twenty years later Oliver Heaviside, a former telegraph operator, almost deaf and without a degree, rewrote them with divergence and curl. They became four: charges are sources of the electric field; the magnetic field has no sources; a changing magnetic field makes the electric one turn; currents and changing electric fields make the magnetic one turn. In empty space, applying the curl twice, out comes a wave travelling at $\tfrac1{\sqrt{\mu_0\varepsilon_0}}=299\,792$ kilometres per second. The two numbers under the root are measured in the laboratory with coils and capacitors, and the result is the speed of light. Maxwell concluded that light is a wave of those fields. A good notation, in this case, showed everybody what was already written.
+:::
+
+# dimostrazione
+**Il teorema della divergenza su una scatola.** Per la terza componente, sulla scatola $[a,b]\times[c,d]\times[e,f]$, il teorema fondamentale in $z$ dà
+@ **The divergence theorem on a box.** For the third component, on the box $[a,b]\times[c,d]\times[e,f]$, the fundamental theorem in $z$ gives
+$$\iiint R_z\,dV=\iint\big(R(x,y,f)-R(x,y,e)\big)\,dx\,dy,$$
+cioè il flusso di $(0,0,R)$ attraverso la faccia superiore, con normale verso l'alto, più quello attraverso l'inferiore, con normale verso il basso. Le altre facce sono parallele all'asse $z$ e danno zero. Lo stesso per $P$ e $Q$, e si somma.
+@ that is the flux of $(0,0,R)$ through the upper face, with normal upwards, plus that through the lower one, with normal downwards. The other faces are parallel to the $z$ axis and give zero. The same for $P$ and $Q$, and we add up.
+**Incollare le scatole.** Due scatole affiancate hanno una faccia in comune: ciò che esce da una entra nell'altra, e i due contributi si cancellano. Resta il bordo esterno. Un corpo qualunque si approssima con scatole sempre più piccole. $\square$
+@ **Gluing the boxes.** Two boxes side by side have a face in common: what leaves one enters the other, and the two contributions cancel. The outer border remains. Any body is approximated by ever smaller boxes. $\square$
+**Da globale a locale.** Applicando il teorema a una pallina di raggio $r$ e dividendo per il volume, a destra resta la media della divergenza, che per continuità tende al suo valore al centro: è il limite della figura. $\square$
+@ **From global to local.** Applying the theorem to a small ball of radius $r$ and dividing by the volume, on the right remains the average of the divergence, which by continuity tends to its value at the centre: it is the limit of the figure. $\square$
+
+# esempi
+::: esempio Quanto si pesa sottoterra ¦ How much we weigh underground
+Per la gravità $\operatorname{div}\mathbf g=-4\pi G\delta$, con $\delta$ la densità. Trovare $g$ dentro un pianeta uniforme di raggio $R$.
+@ For gravity $\operatorname{div}\mathbf g=-4\pi G\delta$, with $\delta$ the density. Find $g$ inside a uniform planet of radius $R$.
+**La simmetria.** Su una sfera di raggio $\rho$ il campo è radiale e ha lo stesso modulo ovunque: il flusso è $-4\pi\rho^2g(\rho)$.
+@ **The symmetry.** On a sphere of radius $\rho$ the field is radial and has the same strength everywhere: the flux is $-4\pi\rho^2g(\rho)$.
+**Il teorema.** Dentro c'è la massa $\tfrac43\pi\rho^3\delta$, quindi $g(\rho)=\tfrac43\pi G\delta\,\rho=g(R)\,\tfrac\rho R$.
+@ **The theorem.** Inside there is the mass $\tfrac43\pi\rho^3\delta$, hence $g(\rho)=\tfrac43\pi G\delta\,\rho=g(R)\,\tfrac\rho R$.
+**Il senso.** A metà strada verso il centro si pesa la metà, al centro nulla. I gusci esterni sono ininfluenti, qualunque sia il loro spessore: le loro attrazioni si compensano.
+@ **The meaning.** Half way to the centre we weigh half as much, at the centre nothing. The outer shells do not count, whatever their thickness: their attractions cancel.
+:::
+::: esempio Un uragano e la rotazione terrestre ¦ A hurricane and the Earth's rotation
+In un uragano a $20°$ di latitudine il vento soffia a $50$ m/s lungo un cerchio di raggio $30$ km. Quanto vale il rotore medio dell'aria all'interno?
+@ In a hurricane at latitude $20°$ the wind blows at $50$ m/s along a circle of radius $30$ km. What is the average curl of the air inside?
+**La circolazione.** $2\pi r\,v$, divisa per $\pi r^2$: $\tfrac{2v}r=\tfrac{100}{30\,000}=3{,}3\cdot10^{-3}$ al secondo.
+@ **The circulation.** $2\pi r\,v$, divided by $\pi r^2$: $\tfrac{2v}r=\tfrac{100}{30\,000}=3.3\cdot10^{-3}$ per second.
+**Il confronto.** La Terra che gira dà all'aria ferma un rotore $2\Omega\sin20°=5\cdot10^{-5}$: l'uragano lo ha moltiplicato per quasi settanta, richiamando aria verso il centro come una pattinatrice che chiude le braccia.
+@ **The comparison.** The spinning Earth gives still air a curl $2\Omega\sin20°=5\cdot10^{-5}$: the hurricane has multiplied it by almost seventy, drawing air towards the centre like a skater closing her arms.
+:::
+Il programma segue il calore in una sbarra isolata, metà bollente e metà ghiacciata, contando in ogni cella ciò che entra e ciò che esce.
+@ The program follows the heat in an insulated bar, half boiling and half icy, counting in every cell what enters and what leaves.
+```python Un bilancio cella per cella ¦ A cell by cell balance
+n = 20
+T = [100.0] * (n // 2) + [0.0] * (n // 2)
+⟦quota¦share⟧ = 0.25
+
+for ⟦istante¦time⟧ in range(1, 1601):
+    ⟦flusso¦flow⟧ = [0.0] + [⟦quota¦share⟧ * (T[i] - T[i + 1]) for i in range(n - 1)] + [0.0]
+    T = [T[i] + ⟦flusso¦flow⟧[i] - ⟦flusso¦flow⟧[i + 1] for i in range(n)]
+    if ⟦istante¦time⟧ in (1, 25, 100, 400, 1600):
+        print(f"{⟦istante¦time⟧:5} ⟦passi¦steps⟧: {T[0]:6.2f} ... {T[9]:5.2f} | {T[10]:5.2f} ... {T[-1]:5.2f}   ⟦media¦mean⟧ {sum(T) / n:.2f}")
+>>> uscita
+⟦    1 passi: 100.00 ... 75.00 | 25.00 ...  0.00   media 50.00¦    1 steps: 100.00 ... 75.00 | 25.00 ...  0.00   mean 50.00⟧
+⟦   25 passi:  99.54 ... 55.61 | 44.39 ...  0.46   media 50.00¦   25 steps:  99.54 ... 55.61 | 44.39 ...  0.46   mean 50.00⟧
+⟦  100 passi:  84.19 ... 52.71 | 47.29 ... 15.81   media 50.00¦  100 steps:  84.19 ... 52.71 | 47.29 ... 15.81   mean 50.00⟧
+⟦  400 passi:  55.37 ... 50.42 | 49.58 ... 44.63   media 50.00¦  400 steps:  55.37 ... 50.42 | 49.58 ... 44.63   mean 50.00⟧
+⟦ 1600 passi:  50.00 ... 50.00 | 50.00 ... 50.00   media 50.00¦ 1600 steps:  50.00 ... 50.00 | 50.00 ... 50.00   mean 50.00⟧
+```
+La media resta $50$: ciò che esce da una cella entra in quella accanto, ed è il teorema della divergenza scritto in due righe di codice. Le differenze si spengono, e nessuna temperatura esce mai dall'intervallo di partenza.
+@ The mean stays at $50$: what leaves one cell enters the next, and it is the divergence theorem written in two lines of code. The differences die out, and no temperature ever leaves the starting interval.
+
+# errori
+::: errore Cercare il rotore nelle linee curve ¦ Looking for the curl in curved lines
+La corrente dritta $(y,0)$ ha rotore $-1$, il gorgo con il foro ha rotore zero. Decide il mulinello, che sente le differenze fra una pala e l'altra.
+@ The straight current $(y,0)$ has curl $-1$, the whirlpool with the hole has zero curl. The paddle wheel decides, because it feels the differences between one blade and another.
+:::
+::: errore Applicare il teorema dove il campo esplode ¦ Applying the theorem where the field blows up
+$\tfrac{\mathbf r}{|\mathbf r|^3}$ ha divergenza zero in ogni punto in cui esiste, e flusso $4\pi$ attraverso ogni sfera attorno all'origine. La sorgente è concentrata proprio nel punto escluso.
+@ $\tfrac{\mathbf r}{|\mathbf r|^3}$ has zero divergence at every point where it exists, and flux $4\pi$ through every sphere around the origin. The source is concentrated precisely at the excluded point.
+:::
+::: errore Trattare la divergenza come un vettore ¦ Treating the divergence as a vector
+La divergenza è un numero, il rotore nello spazio è un vettore. Un'espressione come «il rotore della divergenza» è senza significato.
+@ The divergence is a number, the curl in space is a vector. An expression such as “the curl of the divergence” is meaningless.
+:::
+
+# esercizi
+::: esercizio Due conti nel piano ¦ Two calculations in the plane [base]
+Per $\mathbf F=(x^2y,\;xy^2)$ trova divergenza e rotore. Dove il campo è senza rotazione?
+@ For $\mathbf F=(x^2y,\;xy^2)$ find divergence and curl. Where is the field without rotation?
+>>> soluzione
+**La divergenza.** $2xy+2xy=4xy$.
+@ **The divergence.** $2xy+2xy=4xy$.
+---
+**Il rotore.** $y^2-x^2$, nullo sulle due rette $y=\pm x$.
+@ **The curl.** $y^2-x^2$, zero on the two lines $y=\pm x$.
+:::
+::: esercizio Un flusso senza integrare ¦ A flux without integrating [base]
+Trova il flusso uscente di $\mathbf F=(x,2y,3z)$ attraverso la sfera di raggio $2$.
+@ Find the outward flux of $\mathbf F=(x,2y,3z)$ through the sphere of radius $2$.
+>>> soluzione
+**La divergenza.** $1+2+3=6$, costante.
+@ **The divergence.** $1+2+3=6$, constant.
+---
+**Il flusso.** $6\cdot\tfrac43\pi\cdot8=64\pi=201$.
+@ **The flux.** $6\cdot\tfrac43\pi\cdot8=64\pi=201$.
+---
+**Un ricordo.** Con $(0,0,z)$ la divergenza è $1$, e il flusso è il volume: è la coincidenza trovata studiando le superfici.
+@ **A memory.** With $(0,0,z)$ the divergence is $1$, and the flux is the volume: it is the coincidence found while studying surfaces.
+:::
+::: esercizio Un campo senza sorgenti e senza vortici ¦ A field without sources and without vortices [medio]
+Mostra che $\mathbf F=\nabla(x^2-y^2)$ ha divergenza e rotore nulli. Quale equazione soddisfa un potenziale il cui gradiente ha divergenza zero?
+@ Show that $\mathbf F=\nabla(x^2-y^2)$ has zero divergence and zero curl. Which equation is satisfied by a potential whose gradient has zero divergence?
+>>> soluzione
+**Il campo.** $\mathbf F=(2x,-2y)$: divergenza $2-2=0$, rotore $0$.
+@ **The field.** $\mathbf F=(2x,-2y)$: divergence $2-2=0$, curl $0$.
+---
+**L'equazione.** $U_{xx}+U_{yy}=0$, l'equazione di Laplace. La soddisfano la temperatura di una piastra a regime, il potenziale elettrico nel vuoto, la velocità di un fluido che scorre senza vortici.
+@ **The equation.** $U_{xx}+U_{yy}=0$, Laplace's equation. It is satisfied by the temperature of a plate in the steady state, the electric potential in empty space, the potential of the velocity of a fluid flowing without vortices.
+---
+**La sella.** $x^2-y^2$ è una sella, e dev'essere così: le due curvature hanno somma zero, quindi un massimo o un minimo interno è escluso.
+@ **The saddle.** $x^2-y^2$ is a saddle, and it has to be: the two curvatures add up to zero, so an interior maximum or minimum is ruled out.
+:::
+::: esercizio Il peso in un pianeta vero ¦ Weight in a real planet [medio]
+Con la densità $\delta=13-10\tfrac\rho R$ dell'esercizio sulla Terra a gusci, trova $g$ a metà strada verso il centro, sapendo che in superficie è $9{,}81$ m/s².
+@ With the density $\delta=13-10\tfrac\rho R$ of the exercise on the Earth in shells, find $g$ half way to the centre, knowing that at the surface it is $9.81$ m/s².
+>>> soluzione
+**La massa interna.** $4\pi R^3\left(\tfrac{13}3x^3-\tfrac{10}4x^4\right)$ con $x=\tfrac\rho R$: per $x=\tfrac12$ è $4\pi R^3\cdot0{,}385$, per $x=1$ è $4\pi R^3\cdot1{,}833$.
+@ **The mass inside.** $4\pi R^3\left(\tfrac{13}3x^3-\tfrac{10}4x^4\right)$ with $x=\tfrac\rho R$: for $x=\tfrac12$ it is $4\pi R^3\cdot0.385$, for $x=1$ it is $4\pi R^3\cdot1.833$.
+---
+**Il campo.** $g\propto\tfrac M{x^2}$, cioè massa diviso distanza al quadrato: $9{,}81\cdot\tfrac{0{,}385}{1{,}833}\cdot4=8{,}25$ m/s².
+@ **The field.** $g\propto\tfrac M{x^2}$, that is mass divided by distance squared: $9.81\cdot\tfrac{0.385}{1.833}\cdot4=8.25$ m/s².
+---
+**Il confronto.** Un pianeta uniforme darebbe $4{,}9$. Il nucleo denso tiene alta la gravità ben oltre la superficie.
+@ **The comparison.** A uniform planet would give $4.9$. The dense core keeps gravity high well below the surface.
+:::
+::: esercizio Il calore che si allarga ¦ Heat spreading [avanzato]
+Verifica che $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ risolve $T_t=\alpha T_{xx}$ e che il calore totale è $1$ a ogni istante. Quanto tempo serve perché la macchia raddoppi la larghezza?
+@ Check that $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ solves $T_t=\alpha T_{xx}$ and that the total heat is $1$ at every instant. How long does it take for the stain to double its width?
+>>> soluzione
+**Le derivate.** $T_x=-\tfrac x{2\alpha t}T$ e $T_{xx}=\left(\tfrac{x^2}{4\alpha^2t^2}-\tfrac1{2\alpha t}\right)T$. In $t$: $T_t=\left(\tfrac{x^2}{4\alpha t^2}-\tfrac1{2t}\right)T=\alpha T_{xx}$.
+@ **The derivatives.** $T_x=-\tfrac x{2\alpha t}T$ and $T_{xx}=\left(\tfrac{x^2}{4\alpha^2t^2}-\tfrac1{2\alpha t}\right)T$. In $t$: $T_t=\left(\tfrac{x^2}{4\alpha t^2}-\tfrac1{2t}\right)T=\alpha T_{xx}$.
+---
+**Il totale.** Con $u=\tfrac x{\sqrt{4\alpha t}}$ diventa $\tfrac1{\sqrt\pi}\int e^{-u^2}du=1$: è l'area della campana, calcolata con le polari.
+@ **The total.** With $u=\tfrac x{\sqrt{4\alpha t}}$ it becomes $\tfrac1{\sqrt\pi}\int e^{-u^2}du=1$: it is the area under the bell, calculated with polar coordinates.
+---
+**La larghezza.** La varianza è $2\alpha t$, la larghezza cresce come $\sqrt t$: per raddoppiarla serve un tempo **quadruplo**. È la stessa legge con cui un granello di polline si allontana dal punto di partenza nel moto browniano.
+@ **The width.** The variance is $2\alpha t$, the width grows like $\sqrt t$: to double it we need **four times** as long. It is the same law with which a grain of pollen moves away from its starting point in Brownian motion.
+:::
+
+# domande
+::: domanda Una scatola nel vento ¦ A box in the wind
+Un campo ha divergenza zero in tutta una scatola chiusa. Il flusso totale attraverso le sei facce:
+@ A field has zero divergence throughout a closed box. The total flux through the six faces:
+( ) È zero faccia per faccia. | Un vento uniforme entra da una faccia ed esce da quella opposta.
+@ Is zero face by face. | A uniform wind enters through one face and leaves through the opposite one.
+(x) È zero in totale. | Tutto ciò che entra esce.
+@ Is zero in total. | Everything that enters leaves.
+( ) Dipende dalla forma della scatola. | Il teorema vale per ogni forma chiusa.
+@ Depends on the shape of the box. | The theorem holds for every closed shape.
+:::
+::: domanda Il segno del rotore ¦ The sign of the curl
+In un punto del mare il rotore della corrente è $-0{,}2$ al secondo. Una boa con le pale, lì:
+@ At a point of the sea the curl of the current is $-0.2$ per second. A buoy with blades, there:
+( ) Viene spinta all'indietro. | Il rotore parla di rotazione, la spinta viene dal campo stesso.
+@ Is pushed backwards. | The curl speaks of rotation, the push comes from the field itself.
+(x) Gira in senso orario. | Il segno meno indica il verso orario, a metà di quella rapidità in radianti.
+@ Turns clockwise. | The minus sign indicates clockwise, at half that rate in radians.
+( ) Affonda, perché l'acqua converge. | È la divergenza a dire se l'acqua converge.
+@ Sinks, because the water converges. | It is the divergence that says whether the water converges.
+:::
+::: domanda Un gradiente che gira ¦ A gradient that turns
+Qualcuno afferma di avere un campo $\mathbf F=\nabla U$, con $U$ liscia, e circolazione $3$ su un cerchio. Che cosa si conclude?
+@ Somebody claims to have a field $\mathbf F=\nabla U$, with $U$ smooth, and circulation $3$ on a circle. What do we conclude?
+( ) È possibile se il cerchio è grande. | La dimensione è irrilevante: su ogni curva chiusa si torna alla stessa quota.
+@ It is possible if the circle is large. | The size is irrelevant: on every closed curve we return to the same altitude.
+( ) È possibile se $U$ ha una sella nel cerchio. | Anche attorno a una sella il giro completo dà zero.
+@ It is possible if $U$ has a saddle in the circle. | Around a saddle too the complete turn gives zero.
+(x) C'è un errore. | Il rotore di un gradiente è zero, e per Stokes la circolazione è zero.
+@ There is a mistake. | The curl of a gradient is zero, and by Stokes the circulation is zero.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La divergenza misura quanto un campo esce da un punto, il rotore quanto vi gira attorno.
+@ The divergence measures how much a field leaves a point, the curl how much it turns around it.
+- Teorema della divergenza: il flusso attraverso una superficie chiusa è la somma delle sorgenti interne.
+@ Divergence theorem: the flux through a closed surface is the sum of the sources inside.
+- Teorema di Stokes: la circolazione sul bordo è il flusso del rotore attraverso la superficie.
+@ Stokes's theorem: the circulation on the border is the flux of the curl through the surface.
+- Bilanci di massa, calore e carica diventano equazioni in ogni punto.
+@ Balances of mass, heat and charge become equations at every point.
+:::
+**Prima di questa lezione**: [Il lavoro lungo una strada](unit:curve-superfici-e-campi-3).
+@ **Before this lesson**: [Work along a road](unit:curve-superfici-e-campi-3).
+**Dopo questa lezione**: il settore di analisi è completo. Un buon passo successivo è [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4), dove l'equazione del calore spegne le armoniche una per una.
+@ **After this lesson**: the sector on analysis is complete. A good next step is [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4), where the heat equation puts out the harmonics one by one.
+**Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton e M. Sands, *La fisica di Feynman*, volume 2, i capitoli 2 e 3.
+@ **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, volume 2, chapters 2 and 3.

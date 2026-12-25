@@ -171,15 +171,26 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
             for (const [, c] of x.html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g))
                 assert.equal((c.match(/\$/g) || []).length % 2, 0, `${l.id}: formula spezzata in tabella, ${c}`);
             assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
+            assert.equal(/[⟦¦⟧]/.test(x.html), false, `${l.id}, ${dove}: segno di traduzione rimasto`);
         }
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);
-        uguali(h => [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m => m[1]), 'laboratori');
+        uguali(
+            h =>
+                [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m =>
+                    m[1].replace(/&quot;nome&quot;:&quot;.*?&quot;/g, '').replaceAll('{,}', '.')
+                ),
+            'laboratori'
+        );
         uguali(h => [...h.matchAll(/data-giusta="(\d)"/g)].map(m => m[1]).join(''), 'alternative');
         uguali(
             h =>
                 [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m =>
-                    m[1].replaceAll('{,}', '.').replace(/\\text\{[^}]*\}/g, '')
+                    m[1]
+                        .replaceAll('{,}', '.')
+                        .replace(/\\text\{[^}]*\}/g, '')
+                        // il rotore ha un altro nome in inglese
+                        .replaceAll('operatorname{curl}', 'operatorname{rot}')
                 ),
             'formule'
         );

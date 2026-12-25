@@ -1,0 +1,288 @@
+unit: funzioni-di-piu-variabili-4
+titolo: Errori, reti, temperature ¦ Errors, networks, temperatures
+sottotitolo: Il gradiente nei laboratori di misura, nelle reti neurali e nelle equazioni della fisica ¦ The gradient in measurement laboratories, in neural networks and in the equations of physics
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un milione di manopole ¦ A million knobs
+Una rete neurale che riconosce immagini ha milioni di numeri regolabili, i pesi. Mostra un errore, e bisogna sapere in quale verso girare ciascuna manopola per ridurlo. Provarle una alla volta richiederebbe un milione di calcoli completi per un solo aggiustamento. Le reti si addestrano perché esiste un modo di conoscere tutte le derivate parziali al prezzo di due calcoli. Qual è?
+@ A neural network that recognises images has millions of adjustable numbers, the weights. It shows an error, and we need to know in which direction to turn each knob to reduce it. Trying them one at a time would require a million complete calculations for a single adjustment. Networks can be trained because there is a way of knowing all the partial derivatives for the price of two calculations. What is it?
+:::
+È la regola della catena, percorsa al contrario. Lo stesso gradiente che guida un escursionista fa da motore all'intelligenza artificiale, dice a un fisico quale strumento migliorare, trova i contorni in una fotografia e spinge il calore dal caldo al freddo. In questa lezione vediamo quattro mestieri di un solo oggetto, e per ciascuno il punto in cui bisogna stare attenti.
+@ It is the chain rule, travelled backwards. The same gradient that guides a hiker is the engine of artificial intelligence, tells a physicist which instrument to improve, finds the edges in a photograph and pushes heat from hot to cold. In this lesson we see four trades of a single object, and for each the point at which care is needed.
+
+# idea
+::: idea Chiedere al risultato di chi è la colpa ¦ Asking the result whose fault it is
+Per conoscere l'effetto di ogni ingresso su un risultato si può partire dagli ingressi, uno per volta. Oppure si parte dal risultato e si risale: quanto dipende dal passaggio precedente, quanto quello dipende dal precedente ancora. In un'unica risalita si incontrano tutti gli ingressi.
+@ To know the effect of every input on a result we can start from the inputs, one at a time. Or we start from the result and go back: how much it depends on the previous step, how much that one depends on the one before. In a single journey back we meet all the inputs.
+:::
+Si pensi a una ditta con mille reparti e un bilancio in perdita. Cambiare un reparto alla volta e rifare il bilancio richiede mille prove. Un revisore parte dalla perdita e la distribuisce all'indietro: tanto alla vendita, tanto alla produzione; e la quota della produzione, a sua volta, tanto a ogni linea. Con un solo giro ogni reparto sa quanto pesa.
+@ Think of a company with a thousand departments and a balance in the red. Changing one department at a time and redoing the balance takes a thousand trials. An auditor starts from the loss and distributes it backwards: so much to sales, so much to production; and production's share, in turn, so much to each line. In a single round every department knows how much it weighs.
+Il risparmio dipende dalla forma del problema: molti ingressi e un solo risultato. È il caso di quasi ogni addestramento, dove il risultato è un errore da ridurre.
+@ The saving depends on the shape of the problem: many inputs and a single result. It is the case of almost every training, where the result is an error to be reduced.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In una ditta la colpa è un'opinione. Qui è una derivata, un numero esatto, che vale per variazioni piccole attorno alla situazione presente.
+@ In a company blame is an opinion. Here it is a derivative, an exact number, valid for small changes around the present situation.
+- Ripartire una perdita lascia la somma uguale. Con le derivate nessuna torta va divisa, e possono essere tutte grandi, o tutte quasi nulle.
+@ Sharing out a loss keeps the sum the same. Derivatives do not share a cake: they can all be large, or all almost zero.
+
+# esperimento
+::: previsione Da che parte va il calore ¦ Which way the heat goes
+Una piastra è calda al centro e fredda ai bordi. In un punto il gradiente della temperatura è $\nabla T$. Il calore scorre:
+@ A plate is hot at the centre and cold at the edges. At a point the gradient of the temperature is $\nabla T$. The heat flows:
+( ) nella direzione di $\nabla T$
+@ in the direction of $\nabla T$
+(x) nella direzione opposta
+@ in the opposite direction
+( ) lungo la curva di livello
+@ along the level curve
+>>> esito
+$\nabla T$ punta verso il più caldo. Il calore va dal caldo al freddo per la via più ripida: $\mathbf q=-k\nabla T$, la legge di Fourier. Lungo una linea di uguale temperatura il flusso è zero.
+@ $\nabla T$ points towards the hotter side. Heat goes from hot to cold by the steepest way: $\mathbf q=-k\nabla T$, Fourier's law. Along a line of equal temperature the flow is zero.
+:::
+::: laboratorio livelli
+{"vista":"gradiente","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false,"scelte":[{"nome":"⟦macchia calda¦hot spot⟧","f":"100*exp(-(x^2+y^2)/2)","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦piastra a regime¦steady plate⟧","f":"50+5*x*y","x":[-3,3],"x0":1,"y0":0.7,"libera":false},{"nome":"⟦bordo in una foto¦edge in a photo⟧","f":"arctan(6*(y-x/2))","x":[-3,3],"x0":0,"y0":0.6,"libera":false}]}
+---
+Nella macchia calda cerca il punto in cui il gradiente è più lungo: è al centro? Nella piastra a regime cerca un massimo all'interno della figura. Nella fotografia, dove $f$ è la luminosità, segui la lunghezza del gradiente attraversando il bordo.
+@ In the hot spot look for the point where the gradient is longest: is it at the centre? In the steady plate look for a maximum inside the figure. In the photograph, where $f$ is the brightness, follow the length of the gradient while crossing the edge.
+:::
+Al centro della macchia il gradiente è zero, e il flusso è massimo a distanza $1$, dove il profilo ha il flesso. La piastra a regime è priva di massimi interni: il punto più caldo sta sempre sul bordo. Nella fotografia il gradiente è lungo soltanto in una striscia sottile, e punta di traverso al contorno: cercare i gradienti lunghi è il modo in cui un programma trova i bordi.
+@ At the centre of the spot the gradient is zero, and the flow is greatest at distance $1$, where the profile has its inflection. The steady plate has no internal maxima: the hottest point is always on the border. In the photograph the gradient is long only in a thin strip, and points across the outline: looking for long gradients is the way a program finds edges.
+
+# formalismo
+::: legge Propagazione delle incertezze ¦ Propagation of uncertainties
+Se $z=f(x,y)$ e le misure di $x$ e $y$ hanno incertezze casuali indipendenti $\sigma_x$ e $\sigma_y$, piccole,
+@ If $z=f(x,y)$ and the measurements of $x$ and $y$ have small independent random uncertainties $\sigma_x$ and $\sigma_y$,
+$$\sigma_z^2\approx\left(f_x\,\sigma_x\right)^2+\left(f_y\,\sigma_y\right)^2.$$
+:::
+Nella lezione precedente si sommavano i casi peggiori. Quando gli errori sono casuali e indipendenti è improbabile che si alleino, e si sommano i **quadrati**, come i cateti di un triangolo. La conseguenza pratica: il contributo più grande domina, e migliorare gli altri è quasi inutile.
+@ In an earlier lesson the worst cases were added. When errors are random and independent it is unlikely that they join forces, and the **squares** are added, like the legs of a triangle. The practical consequence: the largest contribution dominates, and improving the others is almost useless.
+**La retropropagazione.** Un calcolo complesso è una catena di operazioni elementari. Si percorre una prima volta in avanti, annotando i valori. Poi si torna indietro: per ogni quantità intermedia $u$ si calcola $\bar u=\tfrac{\partial E}{\partial u}$, la derivata del risultato finale, a partire da quelle dei nodi che la usano.
+@ **Backpropagation.** A complex calculation is a chain of elementary operations. We travel it a first time forwards, noting the values. Then we go back: for every intermediate quantity $u$ we calculate $\bar u=\tfrac{\partial E}{\partial u}$, the derivative of the final result, starting from those of the nodes that use it.
+::: lettura Un neurone, andata e ritorno ¦ One neuron, there and back
+{{fig:ritroso}}
+---
+$$\parte{a}{z=wx+b,\;\;a=\sigma(z),\;\;E=(a-t)^2}\qquad\parte{r}{\bar a=2(a-t),\;\;\bar z=\bar a\,\sigma'(z),\;\;\bar w=\bar z\,x}$$
+[a] $z,a,E$ : in avanti si calcolano i valori e si conservano
+@ forwards the values are calculated and kept
+[r] $\bar a,\bar z,\bar w$ : all'indietro ogni derivata è quella del nodo dopo, per il rapporto locale
+@ backwards every derivative is that of the next node, times the local ratio
+:::
+Ogni operazione conosce soltanto la propria derivata: una somma passa il valore uguale a entrambi gli ingressi, un prodotto lo scambia con il peso dell'altro fattore. Il costo totale è di poche volte quello del calcolo in avanti, qualunque sia il numero dei pesi.
+@ Every operation knows only its own derivative: a sum passes the value equally to both inputs, a product swaps it with the weight of the other factor. The total cost is a few times that of the forward calculation, whatever the number of weights.
+**Equazioni alle derivate parziali.** Quando una legge lega le derivate di una funzione di più variabili, descrive un campo. Le tre più famose si distinguono per una sola derivata, e raccontano mondi diversi. Con $\Delta u=u_{xx}+u_{yy}$, il **laplaciano**:
+@ **Partial differential equations.** When a law links the derivatives of a function of several variables, it describes a field. The three most famous differ by a single derivative, and tell of different worlds. With $\Delta u=u_{xx}+u_{yy}$, the **Laplacian**:
+| Equazione | Nome | Che cosa fa |
+@ | Equation | Name | What it does |
+|---|---|---|
+| $u_t=k\,\Delta u$ | del calore | liscia, dimentica i dettagli |
+@ | $u_t=k\,\Delta u$ | heat | smooths, forgets the details |
+| $u_{tt}=c^2\Delta u$ | delle onde | trasporta, conserva la forma |
+@ | $u_{tt}=c^2\Delta u$ | wave | transports, preserves the shape |
+| $\Delta u=0$ | di Laplace | equilibrio: ogni punto è la media dei vicini |
+@ | $\Delta u=0$ | Laplace | equilibrium: every point is the mean of its neighbours |
+Il laplaciano misura quanto un punto differisce dalla media di chi gli sta attorno. Se è più freddo dei vicini, $\Delta u>0$ e si scalda. All'equilibrio la differenza è zero ovunque, e per questo la piastra a regime è priva di massimi interni: un massimo supererebbe la media dei vicini.
+@ The Laplacian measures how much a point differs from the mean of those around it. If it is colder than its neighbours, $\Delta u>0$ and it warms up. At equilibrium the difference is zero everywhere, and this is why the steady plate has no internal maxima: a maximum would exceed the mean of its neighbours.
+::: approfondimento Una regola riscoperta molte volte ¦ A rule rediscovered many times
+Percorrere la catena all'indietro è un'idea che molti hanno avuto. Seppo Linnainmaa la descrisse nel 1970 nella sua tesi a Helsinki, per stimare come si accumulano gli errori di arrotondamento. Paul Werbos propose nel 1974 di usarla per addestrare modelli. Nel 1986 David Rumelhart, Geoffrey Hinton e Ronald Williams mostrarono in un breve articolo che con essa una rete a più strati impara rappresentazioni utili, e il metodo divenne popolare con il nome di retropropagazione. Restava lento per i calcolatori di allora. Venticinque anni più tardi le schede grafiche, nate per i videogiochi, fecero il resto. Oggi ogni libreria di apprendimento automatico contiene un derivatore che costruisce da solo il percorso di ritorno, qualunque programma gli si dia.
+@ Travelling the chain backwards is an idea many have had. Seppo Linnainmaa described it in 1970 in his thesis in Helsinki, to estimate how rounding errors accumulate. Paul Werbos proposed in 1974 to use it to train models. In 1986 David Rumelhart, Geoffrey Hinton and Ronald Williams showed in a short article that with it a network with several layers learns useful representations, and the method became popular under the name of backpropagation. It remained slow for the computers of the time. Twenty-five years later graphics cards, born for video games, did the rest. Today every machine learning library contains a differentiator that builds the return path by itself, whatever program it is given.
+:::
+
+# dimostrazione
+**La somma dei quadrati.** Al primo ordine $z-f(\mu_x,\mu_y)\approx f_x\,(x-\mu_x)+f_y\,(y-\mu_y)$. La varianza di una somma di variabili indipendenti è la somma delle varianze, e un fattore costante esce al quadrato: $\sigma_z^2\approx f_x^2\sigma_x^2+f_y^2\sigma_y^2$. Se le misure sono correlate si aggiunge il termine $2f_xf_y\,\mathrm{Cov}(x,y)$. $\square$
+@ **The sum of squares.** At first order $z-f(\mu_x,\mu_y)\approx f_x\,(x-\mu_x)+f_y\,(y-\mu_y)$. The variance of a sum of independent variables is the sum of the variances, and a constant factor comes out squared: $\sigma_z^2\approx f_x^2\sigma_x^2+f_y^2\sigma_y^2$. If the measurements are correlated the term $2f_xf_y\,\mathrm{Cov}(x,y)$ is added. $\square$
+**Il laplaciano e la media.** Con lo sviluppo di Taylor al secondo ordine nei quattro punti a distanza $h$, i termini di primo grado si cancellano a coppie:
+@ **The Laplacian and the mean.** With the second order Taylor expansion at the four points at distance $h$, the first degree terms cancel in pairs:
+$$\frac{u(x+h,y)+u(x-h,y)+u(x,y+h)+u(x,y-h)}4-u(x,y)=\frac{h^2}4\,\Delta u+o(h^2).\qquad\square$$
+
+# esempi
+::: esempio Quale strumento comprare ¦ Which instrument to buy
+Si misura $g$ con un pendolo: $\ell=1{,}000\pm0{,}002$ m, $T=2{,}007\pm0{,}005$ s, $g=\tfrac{4\pi^2\ell}{T^2}$.
+@ We measure $g$ with a pendulum: $\ell=1.000\pm0.002$ m, $T=2.007\pm0.005$ s, $g=\tfrac{4\pi^2\ell}{T^2}$.
+**Il valore.** $g=9{,}80$ m/s².
+@ **The value.** $g=9.80$ m/s².
+**I contributi relativi.** Da $\ell$ lo $0{,}20\%$. Da $T$ il doppio di $\tfrac{0{,}005}{2{,}007}$, cioè lo $0{,}50\%$, per via dell'esponente.
+@ **The relative contributions.** From $\ell$, $0.20\%$. From $T$, twice $\tfrac{0.005}{2.007}$, that is $0.50\%$, because of the exponent.
+**Il totale.** $\sqrt{0{,}20^2+0{,}50^2}=0{,}54\%$, quindi $\pm0{,}05$. Un righello perfetto porterebbe a $0{,}50\%$, un guadagno minimo. Conviene cronometrare dieci oscillazioni: l'errore su $T$ si divide per dieci.
+@ **The total.** $\sqrt{0.20^2+0.50^2}=0.54\%$, hence $\pm0.05$. A perfect ruler would lead to $0.50\%$, a minimal gain. It pays to time ten oscillations: the error on $T$ is divided by ten.
+:::
+::: esempio Due neuroni, a mano ¦ Two neurons, by hand
+$a=\sigma(w_1x+b_1)$, $y=\sigma(w_2a+b_2)$, $E=(y-t)^2$, con $\sigma(z)=\tfrac1{1+e^{-z}}$ e $\sigma'=\sigma(1-\sigma)$. Valori: $x=2$, $t=1$, $w_1=0{,}5$, $b_1=0{,}1$, $w_2=-1{,}2$, $b_2=0{,}3$.
+@ $a=\sigma(w_1x+b_1)$, $y=\sigma(w_2a+b_2)$, $E=(y-t)^2$, with $\sigma(z)=\tfrac1{1+e^{-z}}$ and $\sigma'=\sigma(1-\sigma)$. Values: $x=2$, $t=1$, $w_1=0.5$, $b_1=0.1$, $w_2=-1.2$, $b_2=0.3$.
+**Avanti.** $z_1=1{,}1$, $a=0{,}750$; $z_2=-0{,}600$, $y=0{,}354$; $E=0{,}417$.
+@ **Forwards.** $z_1=1.1$, $a=0.750$; $z_2=-0.600$, $y=0.354$; $E=0.417$.
+**Indietro.** $\bar z_2=2(y-t)\,y(1-y)=-0{,}295$. Quindi $\bar b_2=-0{,}295$ e $\bar w_2=\bar z_2\,a=-0{,}222$. Poi $\bar z_1=\bar z_2\,w_2\,a(1-a)=0{,}066$, $\bar b_1=0{,}066$, $\bar w_1=\bar z_1x=0{,}133$.
+@ **Backwards.** $\bar z_2=2(y-t)\,y(1-y)=-0.295$. Hence $\bar b_2=-0.295$ and $\bar w_2=\bar z_2\,a=-0.222$. Then $\bar z_1=\bar z_2\,w_2\,a(1-a)=0.066$, $\bar b_1=0.066$, $\bar w_1=\bar z_1x=0.133$.
+**L'uso.** Per ridurre $E$ ogni peso si muove contro la sua derivata: $w_2$ e $b_2$ aumentano, $w_1$ e $b_1$ diminuiscono.
+@ **The use.** To reduce $E$ every weight moves against its derivative: $w_2$ and $b_2$ increase, $w_1$ and $b_1$ decrease.
+:::
+Il programma ripete il conto e lo confronta con le differenze finite, che è il controllo da fare sempre su un gradiente scritto a mano.
+@ The program repeats the calculation and compares it with finite differences, which is the check always to be made on a gradient written by hand.
+```python Controllare un gradiente ¦ Checking a gradient
+from math import exp
+
+s = lambda z: 1 / (1 + exp(-z))
+x, t = 2.0, 1.0
+
+def ⟦errore¦error⟧(p):
+    w1, b1, w2, b2 = p
+    return (s(w2 * s(w1 * x + b1) + b2) - t) ** 2
+
+def ⟦gradiente¦gradient⟧(p):
+    w1, b1, w2, b2 = p
+    a = s(w1 * x + b1)
+    y = s(w2 * a + b2)
+    z2 = 2 * (y - t) * y * (1 - y)
+    z1 = z2 * w2 * a * (1 - a)
+    return [z1 * x, z1, z2 * a, z2]
+
+p = [0.5, 0.1, -1.2, 0.3]
+for k, ⟦nome¦name⟧ in enumerate(("w1", "b1", "w2", "b2")):
+    ⟦su¦up⟧, ⟦giu¦down⟧ = p[:], p[:]
+    ⟦su¦up⟧[k] += 1e-5
+    ⟦giu¦down⟧[k] -= 1e-5
+    ⟦prova¦trial⟧ = (⟦errore¦error⟧(⟦su¦up⟧) - ⟦errore¦error⟧(⟦giu¦down⟧)) / 2e-5
+    print(f"{⟦nome¦name⟧}: {⟦gradiente¦gradient⟧(p)[k]:+.6f}  {⟦prova¦trial⟧:+.6f}")
+
+for ⟦giro¦round_⟧ in range(2000):
+    p = [v - 0.5 * g for v, g in zip(p, ⟦gradiente¦gradient⟧(p))]
+print(f"⟦errore dopo 2000 passi¦error after 2000 steps⟧: {⟦errore¦error⟧(p):.5f}")
+>>> uscita
+w1: +0.132855  +0.132855
+b1: +0.066427  +0.066427
+w2: -0.221655  -0.221655
+b2: -0.295438  -0.295438
+⟦errore dopo 2000 passi: 0.00020¦error after 2000 steps: 0.00020⟧
+```
+Le due colonne coincidono: la prima è costata un'andata e un ritorno, la seconda otto calcoli completi per quattro pesi.
+@ The two columns coincide: the first cost one trip there and back, the second eight complete calculations for four weights.
+
+# errori
+::: errore Sommare gli errori casuali come se si alleassero ¦ Adding random errors as if they joined forces
+Per errori indipendenti $\sigma_z=\sqrt{(f_x\sigma_x)^2+(f_y\sigma_y)^2}$. La somma semplice è il caso peggiore, e serve quando si vuole una garanzia.
+@ For independent errors $\sigma_z=\sqrt{(f_x\sigma_x)^2+(f_y\sigma_y)^2}$. The simple sum is the worst case, and is used when a guarantee is wanted.
+:::
+::: errore Dimenticare che una quantità è usata due volte ¦ Forgetting that a quantity is used twice
+Se un peso entra in due punti della rete, la sua derivata è la **somma** dei contributi dei due percorsi. Sovrascrivere il primo con il secondo è l'errore più frequente nei programmi scritti a mano.
+@ If a weight enters at two points of the network, its derivative is the **sum** of the contributions of the two paths. Overwriting the first with the second is the most frequent mistake in programs written by hand.
+:::
+::: errore Credere che un gradiente piccolo significhi un buon risultato ¦ Believing that a small gradient means a good result
+Con $\sigma$ molto vicina a $0$ o a $1$ la sua derivata è quasi zero, e il segnale si spegne risalendo gli strati. La rete smette di imparare anche se sbaglia molto.
+@ With $\sigma$ very close to $0$ or to $1$ its derivative is almost zero, and the signal dies out going back through the layers. The network stops learning even if it is very wrong.
+:::
+
+# esercizi
+::: esercizio La densità di un cubo ¦ The density of a cube [base]
+Un cubo ha massa $m=540\pm2$ g e lato $\ell=5{,}00\pm0{,}05$ cm. Trova la densità e la sua incertezza. Quale misura conviene migliorare?
+@ A cube has mass $m=540\pm2$ g and side $\ell=5.00\pm0.05$ cm. Find the density and its uncertainty. Which measurement is it better to improve?
+>>> soluzione
+**Il valore.** $\rho=\tfrac{540}{125}=4{,}32$ g/cm³.
+@ **The value.** $\rho=\tfrac{540}{125}=4.32$ g/cm³.
+---
+**I contributi.** Massa: $0{,}37\%$. Lato: $3\cdot1\%=3\%$, per l'esponente $3$.
+@ **The contributions.** Mass: $0.37\%$. Side: $3\cdot1\%=3\%$, because of the exponent $3$.
+---
+**Il totale.** $3{,}0\%$, cioè $\pm0{,}13$ g/cm³. La bilancia è già ottima: serve un calibro migliore.
+@ **The total.** $3.0\%$, that is $\pm0.13$ g/cm³. The scale is already excellent: a better calliper is needed.
+:::
+::: esercizio Il flusso di calore ¦ The heat flow [base]
+$T=100-x^2-4y^2$ in gradi, con $x,y$ in centimetri. In quale direzione scorre il calore in $(3,1)$, e dove è più intenso il flusso fra $(3,1)$ e $(1,2)$?
+@ $T=100-x^2-4y^2$ in degrees, with $x,y$ in centimetres. In which direction does heat flow at $(3,1)$, and where is the flow more intense between $(3,1)$ and $(1,2)$?
+>>> soluzione
+**Il gradiente.** $(-2x,-8y)$: in $(3,1)$ vale $(-6,-8)$. Il calore va verso $(6,8)$, cioè $(0{,}6;\,0{,}8)$.
+@ **The gradient.** $(-2x,-8y)$: at $(3,1)$ it is $(-6,-8)$. Heat goes towards $(6,8)$, that is $(0.6;\,0.8)$.
+---
+**Il confronto.** In $(3,1)$ la lunghezza è $10$ gradi al centimetro, in $(1,2)$ è $\sqrt{4+256}=16{,}1$: lì il flusso è più intenso, benché il punto sia più vicino al centro.
+@ **The comparison.** At $(3,1)$ the length is $10$ degrees per centimetre, at $(1,2)$ it is $\sqrt{4+256}=16.1$: there the flow is more intense, although the point is closer to the centre.
+:::
+::: esercizio Una griglia di temperature ¦ A grid of temperatures [medio]
+Quattro punti interni di una piastra quadrata, disposti a quadrato, hanno ciascuno due vicini interni e due sul bordo. Il bordo superiore è a $100$ gradi, gli altri a $0$. Trova le temperature all'equilibrio.
+@ Four internal points of a square plate, arranged in a square, each have two internal neighbours and two on the border. The upper border is at $100$ degrees, the others at $0$. Find the temperatures at equilibrium.
+>>> soluzione
+**La simmetria.** I due punti alti hanno la stessa temperatura $a$, i due bassi $b$.
+@ **The symmetry.** The two upper points have the same temperature $a$, the two lower ones $b$.
+---
+**Le medie.** $4a=100+0+a+b$ e $4b=0+0+a+b$.
+@ **The means.** $4a=100+0+a+b$ and $4b=0+0+a+b$.
+---
+**La soluzione.** Dalla seconda $a=3b$; nella prima $9b=100+b$, quindi $b=12{,}5$ e $a=37{,}5$. Con molti punti si ottiene un grande sistema lineare: così si calcola il calore in un pezzo di motore.
+@ **The solution.** From the second $a=3b$; in the first $9b=100+b$, hence $b=12.5$ and $a=37.5$. With many points we get a large linear system: this is how heat in an engine part is calculated.
+:::
+::: esercizio Il calore che si allarga ¦ Heat that spreads [medio]
+Verifica che $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ risolve $u_t=u_{xx}$ per $t>0$.
+@ Check that $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ solves $u_t=u_{xx}$ for $t>0$.
+>>> soluzione
+**In t.** $u_t=u\left(-\tfrac1{2t}+\tfrac{x^2}{4t^2}\right)$.
+@ **In t.** $u_t=u\left(-\tfrac1{2t}+\tfrac{x^2}{4t^2}\right)$.
+---
+**In x.** $u_x=-\tfrac x{2t}u$, $u_{xx}=-\tfrac1{2t}u+\tfrac{x^2}{4t^2}u$. Uguali.
+@ **In x.** $u_x=-\tfrac x{2t}u$, $u_{xx}=-\tfrac1{2t}u+\tfrac{x^2}{4t^2}u$. Equal.
+---
+**La lettura.** È una campana la cui larghezza cresce come $\sqrt t$: per diffondersi due volte più lontano il calore impiega quattro volte tanto.
+@ **The reading.** It is a bell curve whose width grows like $\sqrt t$: to spread twice as far heat takes four times as long.
+:::
+::: esercizio Quanto costa un gradiente ¦ The cost of a gradient [avanzato]
+Un calcolo ha $n$ ingressi, un'uscita e $m$ operazioni, ciascuna con al massimo due operandi. Stima il costo del gradiente con le differenze finite, con la catena percorsa in avanti e con quella all'indietro.
+@ A calculation has $n$ inputs, one output and $m$ operations, each with at most two operands. Estimate the cost of the gradient with finite differences, with the chain travelled forwards and backwards.
+>>> soluzione
+**Differenze finite.** Un calcolo per ingresso, più quello di partenza: circa $(n+1)m$, con un errore di troncamento.
+@ **Finite differences.** One calculation per input, plus the starting one: about $(n+1)m$, with a truncation error.
+---
+**In avanti.** Per ogni ingresso si trascinano le derivate di tutte le quantità intermedie: ancora proporzionale a $n\,m$, senza errore di troncamento.
+@ **Forwards.** For every input we drag along the derivatives of all the intermediate quantities: still proportional to $n\,m$, without truncation error.
+---
+**All'indietro.** Una passata in avanti, $m$, e una indietro in cui ogni operazione distribuisce al massimo due contributi, circa $2m$ moltiplicazioni e altrettante somme. Il totale è un piccolo multiplo di $m$, qualunque sia $n$. Il prezzo è la memoria: tutti i valori intermedi vanno conservati.
+@ **Backwards.** One pass forwards, $m$, and one backwards in which every operation distributes at most two contributions, about $2m$ multiplications and as many sums. The total is a small multiple of $m$, whatever $n$. The price is memory: all the intermediate values must be kept.
+:::
+
+# domande
+::: domanda Due incertezze ¦ Two uncertainties
+In una misura i due contributi all'incertezza sono $3\%$ e $4\%$, indipendenti. Il totale è:
+@ In a measurement the two contributions to the uncertainty are $3\%$ and $4\%$, independent. The total is:
+( ) $7\%$ | È il caso peggiore, che errori indipendenti raggiungono di rado.
+@ $7\%$ | That is the worst case, which independent errors rarely reach.
+(x) $5\%$ | $\sqrt{3^2+4^2}$.
+@ $5\%$ | $\sqrt{3^2+4^2}$.
+( ) $4\%$ | Il più grande domina, e l'altro pesa ancora.
+@ $4\%$ | The larger dominates, and the other still weighs.
+:::
+::: domanda Il punto più caldo ¦ The hottest point
+Una lastra senza sorgenti interne è in equilibrio termico. Il punto più caldo:
+@ A plate without internal sources is in thermal equilibrium. The hottest point:
+( ) È al centro, lontano dai bordi freddi. | Al centro la temperatura è la media dei vicini: superarli tutti è impossibile.
+@ Is at the centre, far from the cold borders. | At the centre the temperature is the mean of the neighbours: exceeding them all is impossible.
+(x) È sul bordo. | Ogni punto interno è la media di quelli attorno.
+@ Is on the border. | Every internal point is the mean of those around it.
+( ) Può essere ovunque. | Lo sarebbe con una sorgente interna.
+@ Can be anywhere. | It would be so with an internal source.
+:::
+::: domanda Perché all'indietro ¦ Why backwards
+La retropropagazione conviene rispetto alla catena in avanti quando:
+@ Backpropagation is better than the forward chain when:
+(x) Gli ingressi sono molti e i risultati pochi. | Una sola risalita serve per tutti gli ingressi.
+@ The inputs are many and the results few. | A single journey back serves all the inputs.
+( ) Gli ingressi sono pochi e i risultati molti. | In quel caso conviene partire dagli ingressi.
+@ The inputs are few and the results many. | In that case it is better to start from the inputs.
+( ) Le funzioni sono lineari. | La linearità è irrilevante: conta la forma della rete di calcolo.
+@ The functions are linear. | Linearity is irrelevant: what counts is the shape of the network of calculation.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le incertezze indipendenti si sommano in quadrato, pesate dalle derivate parziali.
+@ Independent uncertainties add in squares, weighted by the partial derivatives.
+- La catena all'indietro dà tutte le derivate di un risultato al prezzo di un'andata e un ritorno.
+@ The chain backwards gives all the derivatives of a result for the price of one trip there and back.
+- Il calore scorre contro il gradiente, e il laplaciano confronta un punto con la media dei vicini.
+@ Heat flows against the gradient, and the Laplacian compares a point with the mean of its neighbours.
+- Un gradiente scritto a mano si controlla sempre con le differenze finite.
+@ A gradient written by hand is always checked with finite differences.
+:::
+**Prima di questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3). Per le incertezze: [Covarianza e indipendenza](unit:variabili-congiunte-2).
+@ **Before this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3). For uncertainties: [Covariance and independence](unit:variabili-congiunte-2).
+**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
+@ **After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
+**Per approfondire**: J. R. Taylor, *Introduzione all'analisi degli errori*; D. E. Rumelhart, G. E. Hinton e R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.
+@ **Further reading**: J. R. Taylor, *An Introduction to Error Analysis*; D. E. Rumelhart, G. E. Hinton and R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.

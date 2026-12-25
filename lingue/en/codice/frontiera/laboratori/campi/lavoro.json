@@ -1,0 +1,13 @@
+{
+ "Il lavoro di un campo": "The work of a field",
+ "strada fatta": "path covered",
+ "campo nel punto": "field at the point",
+ "F · r′ nel punto": "F · r′ at the point",
+ "lavoro fin qui": "work so far",
+ "lavoro lungo tutta la curva": "work along the whole curve",
+ "punto forte": null,
+ "Percorsa tutta la curva, il campo ha fatto un lavoro {0}.": "Along the whole curve the field has done work {0}.",
+ "Qui il campo è di traverso al percorso e il lavoro resta fermo a {0}.": "Here the field is perpendicular to the path and the work stays at {0}.",
+ "Qui il campo spinge nel verso del moto: il lavoro cresce, ed è arrivato a {0}.": "Here the field pushes in the direction of motion: the work grows, and has reached {0}.",
+ "Qui il campo frena il moto: il lavoro cala, ed è arrivato a {0}.": "Here the field slows the motion: the work falls, and has reached {0}."
+}

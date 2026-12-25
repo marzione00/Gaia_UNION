@@ -185,6 +185,8 @@
     border-radius: 0 9px 9px 0;
     background: #0b1528;
     min-height: 44px;
+    -webkit-hyphens: manual;
+    hyphens: manual;
 }
 .lab-esito.si {
     border-color: var(--ok);
@@ -1011,6 +1013,136 @@
 }
 .lab-tabella .parola {
     font-family: ui-monospace, Menlo, monospace;
+}
+.lab-funzioni .lab-formula,
+.lab-successioni .lab-formula,
+.lab-fourier .lab-formula,
+.lab-pendenze .lab-formula,
+.lab-livelli .lab-formula,
+.lab-doppi .lab-formula,
+.lab-campi .lab-formula {
+    margin: 10px 0 0;
+    font-size: 16px;
+    overflow-x: auto;
+}
+/* analisi (3.7.0) */
+.lab-funzioni .lab-comandi input[type='number'],
+.lab-successioni .lab-comandi input[type='number'] {
+    width: 80px;
+}
+.lab-piano.da-toccare {
+    cursor: crosshair;
+}
+.lab-piano .pendenza {
+    stroke: #6d83a8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+.lab-piano .curva.passata {
+    opacity: 0.55;
+}
+.lab-piano .eulero {
+    fill: none;
+    stroke: var(--v);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.lab-piano .isolinea {
+    fill: none;
+    stroke: #c9d8ef;
+    stroke-width: 1;
+    opacity: 0.55;
+}
+.lab-piano .isolinea.viva {
+    stroke: var(--ok);
+    stroke-width: 2.4;
+    opacity: 1;
+}
+.lab-piano .eulero.chiara {
+    stroke: #eef2f8;
+    stroke-width: 1.6;
+}
+.lab-piano .passo.chiaro {
+    fill: #eef2f8;
+}
+.lab-piano .fascia-y {
+    fill: #8ab8ff24;
+}
+.lab-piano .fascia-x {
+    fill: #f0b45c22;
+}
+.lab-piano .buco {
+    fill: #0b1424;
+    stroke: var(--ok);
+    stroke-width: 2.2;
+}
+.lab-piano .secante {
+    fill: none;
+    stroke: var(--v);
+    stroke-width: 2.2;
+}
+.lab-piano .secante.spessa {
+    stroke-width: 2.8;
+    stroke-linejoin: round;
+}
+.lab-legge .migliore {
+    stroke: var(--ok);
+    stroke-width: 2.6;
+}
+.lab-piano .cateto {
+    stroke: #d7a6ff;
+    stroke-width: 1.8;
+    stroke-dasharray: 4 3;
+}
+.lab-piano .punto.forte {
+    fill: #eef2f8;
+}
+.lab-piano .passo {
+    fill: var(--v);
+}
+.lab-piano .guida {
+    fill: none;
+    stroke: #aeb9cb;
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+}
+.lab-piano .curva.sale {
+    stroke: var(--av);
+}
+.lab-piano .curva.scende {
+    stroke: #ff9c8a;
+}
+.lab-piano .curva.seconda {
+    stroke: var(--v);
+}
+.lab-piano .curva.pallida {
+    stroke-width: 1.8;
+    opacity: 0.8;
+}
+.lab-piano .armonica {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-width: 1.2;
+    opacity: 0.8;
+}
+.lab-piano .striscia {
+    fill: #8ab8ff3a;
+    stroke: var(--v);
+    stroke-width: 1;
+}
+.lab-piano .striscia.sotto-zero {
+    fill: #ff9c8a33;
+    stroke: #ff9c8a;
+}
+.lab-piano .granello {
+    fill: var(--av);
+}
+.lab-piano .granello.lontano {
+    fill: #ff9c8a;
+}
+.lab-piano .fuscello {
+    stroke: #6d83a8;
+    stroke-width: 1.6;
 }
 /* automi e Turing */
 .lab-grafo {
@@ -2445,7 +2577,7 @@
         border-color: #999 !important;
         color: #000 !important;
     }
-    .libro mjx-container.libro-formula-lunga {
+    .libro .libro-formula-lunga {
         display: inline-block !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -2472,4 +2604,90 @@
     .libro .fr-svolgimento > li {
         break-inside: avoid;
     }
+}
+.lab-piano .tetto {
+    fill: #7fa9ee;
+    stroke: #0b1424;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+}
+.lab-piano .tetto.sotto-zero {
+    fill: #ff9c8a;
+}
+.lab-piano .fianco {
+    fill: #46679f;
+    stroke: #0b1424;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+}
+.lab-piano .fianco.buio {
+    fill: #2c4676;
+}
+.lab-piano .fianco.sotto-zero {
+    fill: #a34f43;
+}
+.lab-piano .fianco.buio.sotto-zero {
+    fill: #74362f;
+}
+.lab-piano .pianta {
+    fill: #14233c;
+    stroke: #6d83a8;
+    stroke-width: 1.2;
+}
+.lab-piano .rete {
+    fill: none;
+    stroke: var(--av);
+    stroke-width: 1.1;
+    opacity: 0.8;
+}
+.lab-piano text.nome-asse {
+    font:
+        italic 600 16px Georgia,
+        serif;
+    fill: #c9d8ef;
+    text-anchor: middle;
+}
+.lab-piano .regione {
+    fill: #f0b45c26;
+    stroke: var(--av);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+.lab-piano .fetta {
+    stroke: #eef2f8;
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0.9;
+}
+.lab-piano .maglia {
+    fill: none;
+    stroke: #8ba6d4;
+    stroke-width: 1;
+    opacity: 0.7;
+}
+.lab-piano .cella {
+    fill: #f0b45c66;
+    stroke: var(--av);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+.lab-piano g.campo line {
+    stroke: #8ba6d4;
+    stroke-width: 1.4;
+}
+.lab-piano g.campo path {
+    fill: #8ba6d4;
+}
+.lab-piano .giro {
+    fill: #f0b45c22;
+    stroke: var(--av);
+    stroke-width: 2.6;
+}
+.lab-piano .foglio {
+    stroke: #0b1424;
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+}
+.lab-piano .foglio.scelto {
+    fill: var(--av);
 }

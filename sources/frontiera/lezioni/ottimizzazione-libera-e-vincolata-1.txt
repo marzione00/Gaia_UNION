@@ -1,0 +1,278 @@
+unit: ottimizzazione-libera-e-vincolata-1
+titolo: Il punto più basso ¦ The lowest point
+sottotitolo: Conche, selle e valli strette: come cercare un minimo quando le variabili sono molte ¦ Bowls, saddles and narrow valleys: how to look for a minimum when the variables are many
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una scatola con il minor cartone ¦ A box with the least cardboard
+Serve una scatola senza coperchio che contenga $32$ litri. Lunghezza, larghezza e altezza si possono scegliere liberamente, e il volume ne lega una alle altre due. Quale forma usa meno cartone? Con una variabile si annullerebbe la derivata. Con due la superficie da minimizzare è un paesaggio, e bisogna trovarne il punto più basso.
+@ We need a box without a lid holding $32$ litres. Length, width and height can be chosen freely, and the volume ties one to the other two. Which shape uses the least cardboard? With one variable we would set the derivative to zero. With two the surface to be minimised is a landscape, and we must find its lowest point.
+:::
+Progettare, investire, addestrare un modello, pianificare un viaggio: quasi ogni decisione quantitativa consiste nel rendere una grandezza più piccola o più grande possibile. In questa lezione cerchiamo i minimi senza limitazioni, prima guardando la mappa, poi con un'equazione, infine camminando. Scopriremo che con due variabili compare una forma nuova, la sella, e che con molte variabili le selle sono la norma.
+@ Designing, investing, training a model, planning a journey: almost every quantitative decision consists in making a quantity as small or as large as possible. In this lesson we look for minima without limitations, first by looking at the map, then with an equation, finally by walking. We shall discover that with two variables a new shape appears, the saddle, and that with many variables saddles are the norm.
+
+# idea
+::: idea In fondo il terreno è piatto ¦ At the bottom the ground is flat
+In un minimo liscio ogni direzione è in piano: se una scendesse, ci sarebbe un punto più basso accanto. Quindi il gradiente è zero. Il contrario è falso: il gradiente è zero anche in cima e in mezzo a una sella. Prima si cercano i punti piatti, poi si guarda come piega il terreno attorno.
+@ At a smooth minimum every direction is level: if one went down, there would be a lower point next to it. Hence the gradient is zero. The converse is false: the gradient is zero also at the top and in the middle of a saddle. First we look for the flat points, then we see how the terrain bends around them.
+:::
+L'acqua conosce il metodo. Una goccia scende per la via più ripida finché può, e si ferma in una pozza. La stessa strategia, scritta in formula, è la **discesa lungo il gradiente**: da un punto si fa un piccolo passo contro $\nabla f$, si rilegge la pendenza, si ripete. Funziona con due variabili e con due miliardi.
+@ Water knows the method. A drop goes down by the steepest way as long as it can, and stops in a puddle. The same strategy, written as a formula, is **gradient descent**: from a point we take a small step against $\nabla f$, read the slope again, repeat. It works with two variables and with two billion.
+Una sella è il passo fra due montagne: per chi arriva dalla valle è il punto più alto della strada, per chi cammina sul crinale è il più basso. Una goccia posata esattamente lì resterebbe in bilico, e la minima scossa la farebbe scendere.
+@ A saddle is the pass between two mountains: for whoever arrives from the valley it is the highest point of the road, for whoever walks along the ridge it is the lowest. A drop placed exactly there would stay balanced, and the slightest jolt would send it down.
+L'analogia della goccia ha due limiti.
+@ The analogy of the drop has two limits.
+- L'acqua scorre con continuità. Un algoritmo salta, e con un passo troppo lungo può scavalcare la valle e finire più in alto.
+@ Water flows continuously. An algorithm jumps, and with too long a step it can leap over the valley and end up higher.
+- Una goccia si ferma nella prima conca. Anche l'algoritmo, e la conca trovata può essere molto più alta della più profonda.
+@ A drop stops in the first hollow. So does the algorithm, and the hollow found may be much higher than the deepest one.
+
+# esperimento
+::: previsione Allungare il passo ¦ Lengthening the step
+Si scende su $x^2+4y^2$ con passo $\eta=0{,}1$ e ci si avvicina al fondo. Triplicando il passo, $\eta=0{,}3$:
+@ We go down on $x^2+4y^2$ with step $\eta=0.1$ and approach the bottom. Tripling the step, $\eta=0.3$:
+( ) si arriva tre volte prima
+@ we arrive three times sooner
+( ) si arriva nello stesso punto con meno precisione
+@ we arrive at the same point with less precision
+(x) ci si allontana sempre di più
+@ we move farther and farther away
+>>> esito
+Nella direzione $y$ ogni passo moltiplica la distanza per $1-8\eta$. Con $\eta=0{,}1$ è $0{,}2$, con $\eta=0{,}3$ è $-1{,}4$: si salta dall'altra parte, più lontano di prima. Il limite è $\eta=0{,}25$, e lo fissa la direzione più ripida.
+@ In the $y$ direction every step multiplies the distance by $1-8\eta$. With $\eta=0.1$ it is $0.2$, with $\eta=0.3$ it is $-1.4$: we jump to the other side, farther than before. The limit is $\eta=0.25$, and the steepest direction sets it.
+:::
+::: laboratorio livelli
+{"vista":"discesa","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20,"scelte":[{"nome":"⟦conca¦bowl⟧","f":"x^2+4*y^2","x":[-3,3],"x0":-2.5,"y0":1.5,"eta":0.1,"passi":20},{"nome":"⟦due valli¦two valleys⟧","f":"x^4/4-x^2/2+y^2/2+x/8","x":[-2.2,2.2],"x0":0.4,"y0":1.2,"eta":0.1,"passi":40},{"nome":"⟦sella¦saddle⟧","f":"x^2/2+y^4/4-y^2/2","x":[-2.4,2.4],"x0":-2,"y0":0,"eta":0.1,"passi":60}]}
+---
+Nella conca alza $\eta$ fino a trovare il valore oltre il quale la discesa scappa. Nelle due valli tocca la mappa per partire da punti diversi: da dove si finisce nella valle più profonda? Nella sella parti da $y=0$, poi da un punto appena sopra.
+@ In the bowl raise $\eta$ until you find the value beyond which the descent runs away. In the two valleys touch the map to start from different points: from where do we end in the deepest valley? In the saddle start from $y=0$, then from a point just above.
+:::
+Le due valli hanno profondità diverse, e il punto di partenza decide quale si raggiunge. Nella sella, partendo esattamente dal crinale, la discesa si ferma nel punto di mezzo con gradiente zero, che è un minimo soltanto per chi guarda lungo $x$; da un millimetro più in là se ne allontana e trova una vera valle.
+@ The two valleys have different depths, and the starting point decides which is reached. In the saddle, starting exactly from the ridge, the descent stops at the middle point with zero gradient, which is a minimum only for whoever looks along $x$; from a millimetre further on it moves away and finds a real valley.
+
+# formalismo
+::: definizione Minimi e punti critici ¦ Minima and critical points
+$P$ è un **minimo locale** di $f$ se $f(P)\le f(Q)$ per tutti i $Q$ abbastanza vicini, **globale** se vale per tutti i $Q$ del dominio. $P$ è un **punto critico** se $\nabla f(P)=\mathbf0$. È una **sella** se è critico e in ogni intorno $f$ prende valori maggiori e minori di $f(P)$.
+@ $P$ is a **local minimum** of $f$ if $f(P)\le f(Q)$ for all $Q$ close enough, **global** if it holds for all $Q$ in the domain. $P$ is a **critical point** if $\nabla f(P)=\mathbf0$. It is a **saddle** if it is critical and in every neighbourhood $f$ takes values greater and smaller than $f(P)$.
+:::
+::: legge Fermat in più variabili ¦ Fermat in several variables
+Se $P$ è un minimo o un massimo locale interno al dominio e $f$ è differenziabile in $P$, allora $\nabla f(P)=\mathbf0$.
+@ If $P$ is a local minimum or maximum inside the domain and $f$ is differentiable at $P$, then $\nabla f(P)=\mathbf0$.
+:::
+::: lettura Tre punti piatti ¦ Three flat points
+{{fig:trepunti}}
+---
+$$\nabla f=\mathbf0\qquad\parte{m}{x^2+y^2}\qquad\parte{s}{x^2-y^2}\qquad\parte{v}{x^2}$$
+[m] $x^2+y^2$ : minimo: le curve di livello sono ovali che si chiudono attorno al punto
+@ minimum: the level curves are ovals closing around the point
+[s] $x^2-y^2$ : sella: le curve si incrociano nel punto e se ne allontanano
+@ saddle: the curves cross at the point and move away from it
+[v] $x^2$ : valle piatta: un'intera retta di punti critici, tutti minimi
+@ flat valley: a whole line of critical points, all minima
+:::
+Per trovare i candidati si risolve un sistema: tante equazioni quante variabili. Se $f$ è di secondo grado il sistema è lineare, e torna utile tutta l'algebra dei sistemi. Se è di grado più alto le soluzioni possono essere molte, e spesso si fattorizza.
+@ To find the candidates we solve a system: as many equations as variables. If $f$ is of second degree the system is linear, and all the algebra of systems becomes useful. If it is of higher degree the solutions can be many, and often we factorise.
+Quando il sistema è intrattabile si cammina:
+@ When the system is intractable we walk:
+$$\mathbf x_{k+1}=\mathbf x_k-\eta\,\nabla f(\mathbf x_k).$$
+$\eta$ si chiama passo, o tasso di apprendimento. La scelta è un compromesso: corto e sicuro, oppure lungo e rapido, fino al limite oltre il quale si diverge. L'ultima lezione della stazione dice quanto vale quel limite.
+@ $\eta$ is called the step, or learning rate. The choice is a compromise: short and safe, or long and fast, up to the limit beyond which we diverge. The last lesson of the station says what that limit is.
+I candidati a minimo globale sono tre famiglie: i punti critici interni, i punti dove $f$ perde la derivabilità, il bordo del dominio. Dimenticarne una è l'errore classico.
+@ The candidates for a global minimum are three families: the internal critical points, the points where $f$ loses differentiability, the border of the domain. Forgetting one is the classic mistake.
+| Forma attorno al punto critico | Curve di livello | Una goccia posata lì vicino |
+@ | Shape around the critical point | Level curves | A drop placed nearby |
+|---|---|---|
+| minimo | ovali chiuse | torna al punto |
+@ | minimum | closed ovals | returns to the point |
+| massimo | ovali chiuse | se ne va, in ogni direzione |
+@ | maximum | closed ovals | leaves, in every direction |
+| sella | si incrociano a X | si avvicina, poi scappa di lato |
+@ | saddle | cross like an X | comes closer, then escapes sideways |
+::: approfondimento Perché con mille variabili ci sono quasi solo selle ¦ Why with a thousand variables there are almost only saddles
+In un punto critico di una funzione di $n$ variabili la superficie può piegarsi in su o in giù in ognuna delle $n$ direzioni principali. Un minimo chiede che si pieghi in su in tutte. Se ogni segno fosse deciso da una moneta, la probabilità sarebbe $\tfrac1{2^n}$: con due variabili una su quattro, con venti una su un milione. Le funzioni vere hanno una struttura e le monete sono un'immagine rozza, ma il messaggio regge. Nelle reti neurali, dove $n$ si conta a milioni, chi temeva di restare intrappolato in minimi scadenti ha scoperto che gli ostacoli più comuni sono selle e lunghi altopiani quasi piatti. La buona notizia è che da una sella si esce: basta un po' di rumore, e i metodi che usano dati scelti a caso ne hanno in abbondanza.
+@ At a critical point of a function of $n$ variables the surface can bend upwards or downwards in each of the $n$ principal directions. A minimum asks it to bend upwards in all of them. If every sign were decided by a coin, the probability would be $\tfrac1{2^n}$: with two variables one in four, with twenty one in a million. Real functions have a structure and coins are a rough image, yet the message holds. In neural networks, where $n$ is counted in millions, those who feared being trapped in poor minima discovered that the most common obstacles are saddles and long, almost flat plateaus. The good news is that one can leave a saddle: a little noise is enough, and methods that use randomly chosen data have plenty of it.
+:::
+
+# dimostrazione
+**Nel minimo il gradiente è zero.** Sia $P$ un minimo locale interno e $\mathbf u$ una direzione qualunque. La funzione di una variabile $\varphi(t)=f(P+t\mathbf u)$ ha un minimo in $t=0$, quindi $\varphi'(0)=0$ per il teorema di Fermat. Ma $\varphi'(0)=\nabla f(P)\cdot\mathbf u$. Un vettore perpendicolare a ogni direzione è nullo. $\square$
+@ **At the minimum the gradient is zero.** Let $P$ be an internal local minimum and $\mathbf u$ any direction. The function of one variable $\varphi(t)=f(P+t\mathbf u)$ has a minimum at $t=0$, hence $\varphi'(0)=0$ by Fermat's theorem. Now $\varphi'(0)=\nabla f(P)\cdot\mathbf u$. A vector perpendicular to every direction is zero. $\square$
+**Un piccolo passo contro il gradiente scende.** Per la differenziabilità $f(\mathbf x-\eta\nabla f)=f(\mathbf x)-\eta|\nabla f|^2+o(\eta)$. Se $\nabla f\neq\mathbf0$, per $\eta$ abbastanza piccolo il termine $-\eta|\nabla f|^2$ comanda e il valore cala. Quanto piccolo dipende dalla curvatura. $\square$
+@ **A small step against the gradient goes down.** By differentiability $f(\mathbf x-\eta\nabla f)=f(\mathbf x)-\eta|\nabla f|^2+o(\eta)$. If $\nabla f\neq\mathbf0$, for $\eta$ small enough the term $-\eta|\nabla f|^2$ is in command and the value falls. How small depends on the curvature. $\square$
+
+# esempi
+::: esempio La scatola ¦ The box
+Volume $32$ dm³, base $x\times y$, altezza $z=\tfrac{32}{xy}$. Il cartone è $S=xy+2xz+2yz$.
+@ Volume $32$ dm³, base $x\times y$, height $z=\tfrac{32}{xy}$. The cardboard is $S=xy+2xz+2yz$.
+**La funzione.** Sostituendo $z$: $S(x,y)=xy+\tfrac{64}y+\tfrac{64}x$.
+@ **The function.** Substituting $z$: $S(x,y)=xy+\tfrac{64}y+\tfrac{64}x$.
+**Il sistema.** $S_x=y-\tfrac{64}{x^2}=0$ e $S_y=x-\tfrac{64}{y^2}=0$. Dalla prima $y=\tfrac{64}{x^2}$; nella seconda $x=\tfrac{x^4}{64}$, quindi $x^3=64$.
+@ **The system.** $S_x=y-\tfrac{64}{x^2}=0$ and $S_y=x-\tfrac{64}{y^2}=0$. From the first $y=\tfrac{64}{x^2}$; in the second $x=\tfrac{x^4}{64}$, hence $x^3=64$.
+**La forma.** $x=y=4$, $z=2$, $S=48$ dm². Base quadrata e altezza metà del lato: è mezzo cubo, perché il coperchio manca.
+@ **The shape.** $x=y=4$, $z=2$, $S=48$ dm². Square base and height half the side: it is half a cube, because the lid is missing.
+**È un minimo?** Per $x$ o $y$ vicini a zero o molto grandi $S$ esplode, e il punto critico è unico: il valore più basso sta lì.
+@ **Is it a minimum?** For $x$ or $y$ close to zero or very large $S$ blows up, and the critical point is unique: the lowest value is there.
+:::
+::: esempio Il punto che accontenta tutti ¦ The point that satisfies everyone
+Dove mettere un magazzino che serve i negozi in $(0,0)$, $(6,0)$, $(0,9)$, rendendo minima la somma dei quadrati delle distanze?
+@ Where to put a warehouse serving the shops at $(0,0)$, $(6,0)$, $(0,9)$, making the sum of the squares of the distances as small as possible?
+**La funzione.** $f=\sum\big((x-x_i)^2+(y-y_i)^2\big)$.
+@ **The function.** $f=\sum\big((x-x_i)^2+(y-y_i)^2\big)$.
+**Il gradiente.** $f_x=2\sum(x-x_i)=0$ dà $x=\tfrac{0+6+0}3=2$; allo stesso modo $y=3$.
+@ **The gradient.** $f_x=2\sum(x-x_i)=0$ gives $x=\tfrac{0+6+0}3=2$; in the same way $y=3$.
+**La lettura.** È la media dei punti, il baricentro. Con le distanze semplici al posto dei quadrati il risultato cambia e una formula manca: si cammina con la discesa.
+@ **The reading.** It is the mean of the points, the centroid. With plain distances in place of squares the result changes and there is no formula: we walk with the descent.
+:::
+Il programma cerca proprio quel punto, con la somma delle distanze, scendendo da due posizioni.
+@ The program looks for exactly that point, with the sum of the distances, descending from two positions.
+```python Il magazzino migliore ¦ The best warehouse
+from math import hypot
+
+⟦negozi¦shops⟧ = [(0, 0), (6, 0), (0, 9)]
+
+def ⟦somma¦total⟧(x, y):
+    return sum(hypot(x - a, y - b) for a, b in ⟦negozi¦shops⟧)
+
+for x, y in ((2.0, 3.0), (5.0, 8.0)):
+    print(f"⟦da¦from⟧ ({x:.0f}, {y:.0f}): {⟦somma¦total⟧(x, y):.4f}", end="")
+    for ⟦passo¦step⟧ in range(5000):
+        gx = sum((x - a) / hypot(x - a, y - b) for a, b in ⟦negozi¦shops⟧)
+        gy = sum((y - b) / hypot(x - a, y - b) for a, b in ⟦negozi¦shops⟧)
+        x, y = x - 0.05 * gx, y - 0.05 * gy
+        if hypot(gx, gy) < 1e-9:
+            break
+    print(f"  ->  ({x:.4f}, {y:.4f}), ⟦somma¦total⟧ {⟦somma¦total⟧(x, y):.4f}, {⟦passo¦step⟧} ⟦passi¦steps⟧")
+>>> uscita
+⟦da (2, 3): 14.9301  ->  (1.5985, 1.4359), somma 14.5097, 1519 passi¦from (2, 3): 14.9301  ->  (1.5985, 1.4359), total 14.5097, 1519 steps⟧
+⟦da (5, 8): 22.5953  ->  (1.5985, 1.4359), somma 14.5097, 1628 passi¦from (5, 8): 22.5953  ->  (1.5985, 1.4359), total 14.5097, 1628 steps⟧
+```
+Dalle due partenze si arriva allo stesso punto, da cui i negozi si vedono sotto angoli di $120°$: lo aveva trovato Torricelli con riga e compasso.
+@ From the two starts we reach the same point, from which the shops are seen at angles of $120°$: Torricelli had found it with ruler and compasses.
+
+# errori
+::: errore Fermarsi al gradiente zero ¦ Stopping at zero gradient
+$\nabla f=\mathbf0$ produce candidati. Per $x^2-y^2$ l'unico candidato è una sella, e un minimo manca del tutto.
+@ $\nabla f=\mathbf0$ produces candidates. For $x^2-y^2$ the only candidate is a saddle, and there is no minimum at all.
+:::
+::: errore Dimenticare il bordo ¦ Forgetting the border
+Su un dominio chiuso il minimo può stare sul bordo, con gradiente diverso da zero. La temperatura più bassa di una stanza è spesso alla finestra.
+@ On a closed domain the minimum can be on the border, with non-zero gradient. The lowest temperature of a room is often at the window.
+:::
+::: errore Dividere e perdere soluzioni ¦ Dividing and losing solutions
+In $2xy=0$, $x^2+y^2=1$, semplificare la prima per $x$ fa sparire i punti con $x=0$. Si fattorizza e si trattano i casi uno per uno.
+@ In $2xy=0$, $x^2+y^2=1$, simplifying the first by $x$ makes the points with $x=0$ disappear. We factorise and treat the cases one by one.
+:::
+
+# esercizi
+::: esercizio Trovare i candidati ¦ Finding the candidates [base]
+Trova i punti critici di $f=x^2+y^2-4x+6y$ e di $g=x^2+xy+y^2-3x$.
+@ Find the critical points of $f=x^2+y^2-4x+6y$ and of $g=x^2+xy+y^2-3x$.
+>>> soluzione
+**La prima.** $2x-4=0$, $2y+6=0$: $(2,-3)$. Completando i quadrati, $f=(x-2)^2+(y+3)^2-13$: è un minimo.
+@ **The first.** $2x-4=0$, $2y+6=0$: $(2,-3)$. Completing the squares, $f=(x-2)^2+(y+3)^2-13$: it is a minimum.
+---
+**La seconda.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
+@ **The second.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
+:::
+::: esercizio Un passo di discesa ¦ One step of descent [base]
+Per $f=x^2+4y^2$ parti da $(2,1)$ e fai due passi con $\eta=0{,}1$. Quanto vale $f$ ogni volta?
+@ For $f=x^2+4y^2$ start from $(2,1)$ and take two steps with $\eta=0.1$. What is $f$ each time?
+>>> soluzione
+**La partenza.** $f=8$, $\nabla f=(4,8)$.
+@ **The start.** $f=8$, $\nabla f=(4,8)$.
+---
+**Il primo passo.** $(1{,}6;\,0{,}2)$, $f=2{,}72$. Il gradiente è $(3{,}2;\,1{,}6)$.
+@ **The first step.** $(1.6;\,0.2)$, $f=2.72$. The gradient is $(3.2;\,1.6)$.
+---
+**Il secondo.** $(1{,}28;\,0{,}04)$, $f=1{,}64$. La direzione ripida si è già esaurita, quella dolce avanza piano.
+@ **The second.** $(1.28;\,0.04)$, $f=1.64$. The steep direction is already exhausted, the gentle one advances slowly.
+:::
+::: esercizio Due prodotti in concorrenza ¦ Two competing products [medio]
+Un'azienda vende due prodotti ai prezzi $p$ e $q$, con vendite $40-2p+q$ e $30+p-2q$. Quali prezzi rendono massimo il ricavo?
+@ A company sells two products at prices $p$ and $q$, with sales $40-2p+q$ and $30+p-2q$. Which prices make the revenue largest?
+>>> soluzione
+**Il ricavo.** $R=p(40-2p+q)+q(30+p-2q)=40p+30q-2p^2-2q^2+2pq$.
+@ **The revenue.** $R=p(40-2p+q)+q(30+p-2q)=40p+30q-2p^2-2q^2+2pq$.
+---
+**Il sistema.** $40-4p+2q=0$, $30-4q+2p=0$. Quindi $q=2p-20$, e $30-8p+80+2p=0$ dà $p=\tfrac{55}3\approx18{,}3$, $q=\tfrac{50}3\approx16{,}7$.
+@ **The system.** $40-4p+2q=0$, $30-4q+2p=0$. Hence $q=2p-20$, and $30-8p+80+2p=0$ gives $p=\tfrac{55}3\approx18.3$, $q=\tfrac{50}3\approx16.7$.
+---
+**Il massimo.** I termini quadratici tirano verso il basso in ogni direzione, e $R\approx617$.
+@ **The maximum.** The quadratic terms pull downwards in every direction, and $R\approx617$.
+:::
+::: esercizio Candidati a coppie ¦ Candidates in pairs [medio]
+Trova i punti critici di $f=x^3-3x+y^3-12y$. Senza altri strumenti, quale può essere un minimo?
+@ Find the critical points of $f=x^3-3x+y^3-12y$. Without other tools, which can be a minimum?
+>>> soluzione
+**Il sistema.** $3x^2=3$ e $3y^2=12$: $x=\pm1$, $y=\pm2$, quattro punti.
+@ **The system.** $3x^2=3$ and $3y^2=12$: $x=\pm1$, $y=\pm2$, four points.
+---
+**La separazione.** $f$ è somma di una funzione di $x$ e una di $y$. $x^3-3x$ ha minimo in $1$ e massimo in $-1$; $y^3-12y$ minimo in $2$, massimo in $-2$.
+@ **The separation.** $f$ is the sum of a function of $x$ and one of $y$. $x^3-3x$ has a minimum at $1$ and a maximum at $-1$; $y^3-12y$ a minimum at $2$, a maximum at $-2$.
+---
+**La risposta.** Minimo locale in $(1,2)$, massimo locale in $(-1,-2)$, due selle negli altri. Un minimo globale manca: per $x\to-\infty$ $f$ scende senza fine.
+@ **The answer.** Local minimum at $(1,2)$, local maximum at $(-1,-2)$, two saddles at the others. There is no global minimum: for $x\to-\infty$ $f$ goes down without end.
+:::
+::: esercizio Un solo candidato, e il massimo altrove ¦ A single candidate, and the maximum elsewhere [avanzato]
+Mostra che $f=3xe^y-x^3-e^{3y}$ ha un solo punto critico, che è un massimo locale, e che $f$ è illimitata verso l'alto. Con una variabile potrebbe succedere?
+@ Show that $f=3xe^y-x^3-e^{3y}$ has a single critical point, which is a local maximum, and that $f$ is unbounded above. Could this happen with one variable?
+>>> soluzione
+**Il sistema.** $f_x=3e^y-3x^2=0$, $f_y=3xe^y-3e^{3y}=0$. Dalla prima $e^y=x^2$; nella seconda $x\cdot x^2=x^6$, quindi $x=1$ (con $x=0$ escluso), $y=0$.
+@ **The system.** $f_x=3e^y-3x^2=0$, $f_y=3xe^y-3e^{3y}=0$. From the first $e^y=x^2$; in the second $x\cdot x^2=x^6$, hence $x=1$ (with $x=0$ excluded), $y=0$.
+---
+**La forma.** Con $x=1+h$, $y=k$ e il secondo ordine: $f\approx1-3h^2+3hk-3k^2$, che cala in ogni direzione. È un massimo locale con $f=1$.
+@ **The shape.** With $x=1+h$, $y=k$ and second order: $f\approx1-3h^2+3hk-3k^2$, which falls in every direction. It is a local maximum with $f=1$.
+---
+**La sorpresa.** Per $x\to-\infty$ con $y=0$ si ha $f\approx-x^3\to\infty$. In una variabile, fra un massimo locale e un punto più alto deve esserci un minimo, cioè un altro punto critico. In due il terreno può scendere e risalire senza mai essere piatto.
+@ **The surprise.** For $x\to-\infty$ with $y=0$ we have $f\approx-x^3\to\infty$. In one variable, between a local maximum and a higher point there must be a minimum, that is another critical point. In two the terrain can go down and up again without ever being flat.
+:::
+
+# domande
+::: domanda Che cosa dice il gradiente nullo ¦ What a zero gradient says
+In $P$ si ha $\nabla f=\mathbf0$. Si può affermare che:
+@ At $P$ we have $\nabla f=\mathbf0$. We can state that:
+( ) $P$ è un minimo o un massimo. | Potrebbe essere una sella.
+@ $P$ is a minimum or a maximum. | It could be a saddle.
+(x) Muovendosi di poco da $P$, il cambiamento di $f$ è di secondo ordine. | Il termine lineare manca, e comanda il quadratico.
+@ Moving a little from $P$, the change of $f$ is of second order. | The linear term is missing, and the quadratic one is in command.
+( ) $f$ è costante attorno a $P$. | È costante soltanto al primo ordine.
+@ $f$ is constant around $P$. | It is constant only at first order.
+:::
+::: domanda La discesa che oscilla ¦ The descent that oscillates
+Durante una discesa il valore di $f$ sale e scende da un passo all'altro, e in media cresce. Che cosa provare?
+@ During a descent the value of $f$ goes up and down from one step to the next, and on average grows. What should we try?
+(x) Ridurre $\eta$. | I passi scavalcano la valle: più corti, scendono.
+@ Reducing $\eta$. | The steps leap over the valley: shorter ones go down.
+( ) Aumentare $\eta$ per arrivare prima. | Salterebbero ancora più lontano.
+@ Increasing $\eta$ to arrive sooner. | They would jump even farther.
+( ) Partire da un altro punto. | In questa conca il problema si ripeterebbe ovunque.
+@ Starting from another point. | In this bowl the problem would recur everywhere.
+:::
+::: domanda Dove cercare il minimo globale ¦ Where to look for the global minimum
+$f$ è liscia su un disco chiuso. I candidati al minimo globale sono:
+@ $f$ is smooth on a closed disc. The candidates for the global minimum are:
+( ) I punti critici interni. | Manca il bordo, dove il gradiente può essere diverso da zero.
+@ The internal critical points. | The border is missing, where the gradient can be non-zero.
+( ) I punti del bordo. | Mancano quelli interni.
+@ The points of the border. | The internal ones are missing.
+(x) I punti critici interni e i punti del bordo. | Si confrontano i valori, e vince il più piccolo.
+@ The internal critical points and the points of the border. | The values are compared, and the smallest wins.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In un minimo interno il gradiente è zero; un gradiente zero può nascondere un massimo o una sella.
+@ At an internal minimum the gradient is zero; a zero gradient can hide a maximum or a saddle.
+- I candidati si trovano risolvendo un sistema, e si aggiungono i punti del bordo.
+@ The candidates are found by solving a system, and the points of the border are added.
+- La discesa lungo il gradiente cammina verso una valle; il passo va scelto con cura.
+@ Gradient descent walks towards a valley; the step must be chosen with care.
+- La valle raggiunta dipende dalla partenza.
+@ The valley reached depends on the start.
+:::
+**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Riconoscere un minimo](unit:ottimizzazione-libera-e-vincolata-2).
+@ **After this lesson**: [Recognising a minimum](unit:ottimizzazione-libera-e-vincolata-2).
+**Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, il capitolo 9; I. Goodfellow, Y. Bengio e A. Courville, *Deep Learning*, il capitolo 4.
+@ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapter 9; I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, chapter 4.

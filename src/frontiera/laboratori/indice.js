@@ -1,7 +1,89 @@
-/** L'indice dei laboratori di frontiera (3.2.0): il nome, la galassia, la stazione che lo
- * ospita, che cosa si impara e il modulo che lo apre. Un
- * laboratorio si carica quando serve. */
+/** L'indice dei laboratori di frontiera (3.2.0): il nome, la galassia, la stazione che lo ospita, che cosa si impara e il
+ * modulo che lo apre. `banco` elenca gli strumenti che la pagina del laboratorio offre, ciascuno con la lezione da cui
+ * prende gli esempi (banco.js). Un laboratorio si carica quando serve. */
 export const LABORATORI = {
+    successioni: {
+        nome: 'Successioni e somme',
+        galassia: 'matematica',
+        stazione: 'successioni-e-serie-numeriche',
+        testo: 'Stringi una fascia attorno a un limite e trova l’indice da cui nessun termine ne esce più.',
+        banco: [
+            ['Termini di una successione', 'successioni-e-serie-numeriche-2'],
+            ['Somme di una serie', 'successioni-e-serie-numeriche-1']
+        ],
+        apri: () => import('./successioni.js')
+    },
+    funzioni: {
+        nome: 'Funzioni da vicino',
+        galassia: 'matematica',
+        stazione: 'limiti-e-continuita',
+        testo: 'La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.',
+        banco: [
+            ['Limite', 'limiti-e-continuita-1'],
+            ['Secante e tangente', 'derivate-e-studio-di-funzione-1'],
+            ['Studio con la derivata', 'derivate-e-studio-di-funzione-3'],
+            ['Polinomi di Taylor', 'formula-di-taylor-1'],
+            ['Area a strisce', 'integrali-propri-e-impropri-1'],
+            ['Area senza fine', 'integrali-propri-e-impropri-4']
+        ],
+        apri: () => import('./funzioni.js')
+    },
+    fourier: {
+        nome: 'Armoniche',
+        galassia: 'matematica',
+        stazione: 'serie-di-potenze-e-di-fourier',
+        testo: 'Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.',
+        apri: () => import('./fourier.js')
+    },
+    pendenze: {
+        nome: 'Campi di pendenze',
+        galassia: 'matematica',
+        stazione: 'equazioni-differenziali',
+        testo: 'Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.',
+        banco: [
+            ['Campo di pendenze', 'equazioni-differenziali-1'],
+            ['Oscillatore smorzato', 'equazioni-differenziali-3'],
+            ['Oscillatore spinto', 'equazioni-differenziali-4']
+        ],
+        apri: () => import('./pendenze.js')
+    },
+    livelli: {
+        nome: 'Mappe di livello',
+        galassia: 'matematica',
+        stazione: 'funzioni-di-piu-variabili',
+        testo: 'Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.',
+        banco: [
+            ['Gradiente e profilo', 'funzioni-di-piu-variabili-1'],
+            ['Discesa a passi', 'ottimizzazione-libera-e-vincolata-1'],
+            ['Massimi su un vincolo', 'ottimizzazione-libera-e-vincolata-3']
+        ],
+        apri: () => import('./livelli.js')
+    },
+    doppi: {
+        nome: 'Volumi e regioni',
+        galassia: 'matematica',
+        stazione: 'integrali-multipli',
+        testo: 'Riempi un volume di colonne, affettalo in due direzioni e guarda come un cambio di coordinate allarga le celle.',
+        banco: [
+            ['Colonne', 'integrali-multipli-1'],
+            ['Fette', 'integrali-multipli-2'],
+            ['Cambio di coordinate', 'integrali-multipli-3']
+        ],
+        apri: () => import('./doppi.js')
+    },
+    campi: {
+        nome: 'Curve e campi',
+        galassia: 'matematica',
+        stazione: 'curve-superfici-e-campi',
+        testo: 'Percorri una curva, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.',
+        banco: [
+            ['Moto su una curva', 'curve-superfici-e-campi-1'],
+            ['Superfici', 'curve-superfici-e-campi-2'],
+            ['Lavoro', 'curve-superfici-e-campi-3'],
+            ['Vortici e sorgenti', 'curve-superfici-e-campi-4']
+        ],
+        apri: () => import('./campi.js')
+    },
     gauss: {
         nome: 'Eliminazione di Gauss',
         galassia: 'matematica',

@@ -1,0 +1,17 @@
+{
+ "Il campo delle pendenze": "The slope field",
+ "punto di partenza x₀": "starting point x₀",
+ "valore di partenza y₀": "starting value y₀",
+ "passo h di Eulero": "Euler step h",
+ "Passi di Eulero": "Euler steps",
+ "pendenza nel punto di partenza": "slope at the starting point",
+ "valore in fondo al disegno": "value at the end of the drawing",
+ "valore stimato da Eulero": "value estimated by Euler",
+ "errore di Eulero": "Euler's error",
+ "curva passata": null,
+ "punto forte": null,
+ "Da ({0}; {1}) la soluzione arriva a {2} in x = {3}.": "From ({0}; {1}) the solution reaches {2} at x = {3}.",
+ "Da ({0}; {1}) la soluzione supera ogni limite prima di x = {2}.": "From ({0}; {1}) the solution exceeds every bound before x = {2}.",
+ "assente": "none",
+ "!assente": "none"
+}

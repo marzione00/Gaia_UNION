@@ -6,7 +6,8 @@ import { escapeHtml } from '../book/markdown.js';
 import { html } from '../ui/html.js';
 import { indirizzo, luogo, PASSI_LEZIONE } from './ammasso.js';
 import { mappa } from './forme.js';
-import { apriLaboratorio, LABORATORI } from './laboratori/indice.js';
+import { apriBanco } from './laboratori/banco.js';
+import { LABORATORI } from './laboratori/indice.js';
 import { LettoreLezioni } from './lezione.js';
 
 /** Quante stazioni sono pronte, detto in poche parole: serve al pannello, alla mappa e ai nomi dell'ammasso. */
@@ -206,7 +207,8 @@ export class Frontiera {
         if (d.lab) {
             const posto = this.root.querySelector('.fr-lab');
             this.lab = { chiudi() {} };
-            apriLaboratorio(posto, d.lab).then(L => {
+            const leggi = id => this.lettore.fetchText(this.ammasso.lezione(id).file);
+            apriBanco(posto, d.lab, leggi).then(L => {
                 if (this.stato === stato && posto.isConnected) this.lab = L;
                 else L.chiudi();
             });

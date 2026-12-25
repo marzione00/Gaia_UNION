@@ -1,0 +1,299 @@
+unit: serie-di-potenze-e-di-fourier-1
+titolo: Funzioni fatte di potenze ¦ Functions made of powers
+sottotitolo: Un polinomio che continua senza fine, e la zona in cui ha senso ¦ A polynomial that goes on without end, and the zone in which it makes sense
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Cinquanta cifre a mano ¦ Fifty digits by hand
+Nel 1665 Cambridge chiuse per la peste e Isaac Newton, ventiduenne, tornò in campagna. Fra le carte di quei mesi c'è un calcolo di $\ln1{,}1$ con più di cinquanta cifre decimali, fatto sommando $0{,}1-\tfrac{0{,}1^2}2+\tfrac{0{,}1^3}3-\dots$ Ogni termine aggiunge circa una cifra. Con lo stesso metodo $\ln2$ richiederebbe un migliaio di termini per averne tre, e $\ln3$ sfuggirebbe del tutto. Che cosa distingue questi tre casi?
+@ In 1665 Cambridge closed because of the plague and Isaac Newton, twenty-two years old, went back to the country. Among the papers of those months there is a calculation of $\ln1.1$ with more than fifty decimal digits, done by adding $0.1-\tfrac{0.1^2}2+\tfrac{0.1^3}3-\dots$ Every term adds about one digit. With the same method $\ln2$ would need a thousand terms to have three of them, and $\ln3$ would escape altogether. What distinguishes these three cases?
+:::
+Un polinomio di Taylor si ferma a un grado e sbaglia un poco. Se si lascia crescere il grado senza fine si ottiene una **serie di potenze**: per ogni $x$ è una serie numerica, e quindi può convergere oppure no. Dove converge definisce una funzione, che si deriva, si integra e si calcola come un polinomio. Questa lezione cerca il confine della zona buona e mostra quanto si può fare standoci dentro.
+@ A Taylor polynomial stops at a degree and is slightly wrong. If we let the degree grow without end we obtain a **power series**: for every $x$ it is a numerical series, and so it may or may not converge. Where it converges it defines a function, which can be differentiated, integrated and calculated like a polynomial. This lesson looks for the border of the good zone and shows how much can be done by staying inside it.
+
+# idea
+::: idea La serie geometrica, con pesi variabili ¦ The geometric series, with variable weights
+$1+x+x^2+x^3+\dots$ converge a $\tfrac1{1-x}$ quando $|x|<1$, perché ogni termine è una frazione fissa del precedente. In una serie di potenze qualunque i coefficienti cambiano, e resta vero lo stesso fatto: vicino al centro le potenze schiacciano i coefficienti, lontano vengono travolte da loro.
+@ $1+x+x^2+x^3+\dots$ converges to $\tfrac1{1-x}$ when $|x|<1$, because every term is a fixed fraction of the previous one. In any other power series the coefficients change, and the same fact remains true: near the centre the powers crush the coefficients, far away they are overwhelmed by them.
+:::
+Si pensi a una stazione radio. Attorno al trasmettitore il segnale è nitido; allontanandosi si arriva a un cerchio oltre il quale si riceve soltanto rumore. Il centro della serie è il trasmettitore e il raggio della zona buona si chiama **raggio di convergenza**. Ci sono emittenti che coprono tutto il mondo, come l'esponenziale, e altre che si sentono soltanto in un quartiere.
+@ Think of a radio station. Around the transmitter the signal is clear; moving away we reach a circle beyond which only noise is received. The centre of the series is the transmitter and the radius of the good zone is called the **radius of convergence**. There are stations that cover the whole world, like the exponential, and others heard only in one neighbourhood.
+Il raggio è una proprietà della funzione oltre che della formula. $\tfrac1{1-x}$ esplode in $1$, e nessuna serie con centro in $0$ può superare quel punto: il raggio è la distanza dal primo guasto. Spostando il centro in $-2$ il guasto dista $3$, e il raggio diventa $3$.
+@ The radius is a property of the function as well as of the formula. $\tfrac1{1-x}$ blows up at $1$, and no series with centre at $0$ can get past that point: the radius is the distance to the first breakdown. Moving the centre to $-2$ the breakdown is $3$ away, and the radius becomes $3$.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una radio si affievolisce a poco a poco. Una serie di potenze ha un confine netto: dentro converge, fuori diverge.
+@ A radio fades little by little. A power series has a sharp border: inside it converges, outside it diverges.
+- Sul confine esatto, nei due punti a distanza uguale al raggio, può succedere qualunque cosa, e va controllato caso per caso.
+@ Exactly on the border, at the two points whose distance equals the radius, anything can happen, and it must be checked case by case.
+
+# esperimento
+::: previsione Più termini, meglio? ¦ More terms, better?
+Si approssima $\ln3=1{,}0986$ mettendo $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ Che cosa succede aggiungendo termini?
+@ We approximate $\ln3=1.0986$ by putting $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ What happens as terms are added?
+( ) la stima migliora sempre, anche se lentamente
+@ the estimate always improves, although slowly
+( ) si ferma vicino a un valore sbagliato
+@ it stops near a wrong value
+(x) oscilla sempre più lontano
+@ it swings farther and farther away
+>>> esito
+I termini sono $\tfrac{2^n}n$ con segno alterno: $2$, $2$, $2{,}7$, $4$, $6{,}4$, $10{,}7$… Crescono, e le somme rimbalzano sempre più in alto e più in basso: $2$; $0$; $2{,}7$; $-1{,}3$; $5{,}1$; $-5{,}6$. Oltre il raggio ogni termine in più peggiora le cose.
+@ The terms are $\tfrac{2^n}n$ with alternating sign: $2$, $2$, $2.7$, $4$, $6.4$, $10.7$… They grow, and the sums bounce higher and lower: $2$; $0$; $2.7$; $-1.3$; $5.1$; $-5.6$. Beyond the radius every extra term makes things worse.
+:::
+::: laboratorio funzioni
+{"vista":"taylor","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5,"scelte":[{"nome":"ln(1 + x)","f":"ln(1+x)","x":[-0.95,2.5],"y":[-3,3],"c":0,"grado":4,"punto":0.5},{"nome":"1/(1 − x)","f":"1/(1-x)","x":[-2.5,0.9],"y":[-2,6],"c":0,"grado":4,"punto":-0.5},{"nome":"⟦1/(1 − x), centro −1¦1/(1 − x), centre −1⟧","f":"1/(1-x)","x":[-3.5,0.9],"y":[-2,6],"c":-1,"grado":4,"punto":-2},{"nome":"eˣ","f":"exp(x)","x":[-4,3],"y":[-3,12],"c":0,"grado":4,"punto":-2}]}
+---
+Aumenta il grado e guarda dove il polinomio si stacca dalla curva. Per il logaritmo il distacco si ferma attorno a $x=1$. Poi confronta $\tfrac1{1-x}$ con i due centri: di quanto si allarga la zona buona spostandosi in $-1$?
+@ Raise the degree and watch where the polynomial leaves the curve. For the logarithm the parting stops around $x=1$. Then compare $\tfrac1{1-x}$ with the two centres: by how much does the good zone widen on moving to $-1$?
+:::
+Con centro $0$ la zona buona di $\tfrac1{1-x}$ è $(-1,1)$, con centro $-1$ è $(-3,1)$: il bordo destro resta fermo sul guasto, quello sinistro si allontana. L'esponenziale non ha guasti e i polinomi continuano a inseguirla, un grado dopo l'altro, a qualunque distanza.
+@ With centre $0$ the good zone of $\tfrac1{1-x}$ is $(-1,1)$, with centre $-1$ it is $(-3,1)$: the right edge stays still at the breakdown, the left one moves away. The exponential has no breakdowns and the polynomials keep chasing it, one degree after another, at any distance.
+
+# formalismo
+::: definizione Serie di potenze ¦ Power series
+Una **serie di potenze** di centro $c$ è $\sum_{n=0}^\infty a_n(x-c)^n$. Il suo **raggio di convergenza** $R$ è il numero, eventualmente $0$ o infinito, per cui la serie converge quando $|x-c|<R$ e diverge quando $|x-c|>R$.
+@ A **power series** with centre $c$ is $\sum_{n=0}^\infty a_n(x-c)^n$. Its **radius of convergence** $R$ is the number, possibly $0$ or infinite, for which the series converges when $|x-c|<R$ and diverges when $|x-c|>R$.
+:::
+::: lettura Dentro e fuori dal raggio ¦ Inside and outside the radius
+{{fig:raggio}}
+---
+$$\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}n\,(x-\parte{c}{0})^n\qquad\parte{r}{|x|<1}\qquad\parte{o}{|x|>1}$$
+[c] $0$ : il centro: lì tutti i polinomi coincidono con la funzione
+@ the centre: there all the polynomials coincide with the function
+[r] $|x|<1$ : la zona buona: ogni grado in più avvicina
+@ the good zone: every extra degree brings them closer
+[o] $|x|>1$ : fuori: ogni grado in più allontana
+@ outside: every extra degree drives them away
+:::
+Quasi tutte le serie utili discendono da tre.
+@ Almost all useful series descend from three.
+| Funzione | Serie | Raggio |
+@ | Function | Series | Radius |
+|---|---|---|
+| $\tfrac1{1-x}$ | $1+x+x^2+x^3+\dots$ | $1$ |
+@ | $\tfrac1{1-x}$ | $1+x+x^2+x^3+\dots$ | $1$ |
+| $e^x$ | $1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!}+\dots$ | infinito |
+@ | $e^x$ | $1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!}+\dots$ | infinite |
+| $(1+x)^\alpha$ | $1+\alpha x+\tfrac{\alpha(\alpha-1)}{2!}x^2+\dots$ | $1$, se $\alpha$ non è intero positivo |
+@ | $(1+x)^\alpha$ | $1+\alpha x+\tfrac{\alpha(\alpha-1)}{2!}x^2+\dots$ | $1$, if $\alpha$ is not a positive integer |
+Dalle tre si ottengono le altre con operazioni permesse dentro il raggio.
+@ From the three we obtain the others with operations allowed inside the radius.
+::: legge Derivare e integrare termine per termine ¦ Differentiating and integrating term by term
+Se $f(x)=\sum a_nx^n$ ha raggio $R$, dentro il raggio $f$ è derivabile e
+@ If $f(x)=\sum a_nx^n$ has radius $R$, inside the radius $f$ is differentiable and
+$$f'(x)=\sum_{n\ge1}n\,a_nx^{n-1},\qquad\int_0^xf(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}.$$
+Le due nuove serie hanno lo stesso raggio $R$.
+@ The two new series have the same radius $R$.
+:::
+Esempi di discendenza. Mettendo $-x$ al posto di $x$ nella prima e integrando si ha $\ln(1+x)$. Mettendo $-x^2$ e integrando si ha
+@ Examples of descent. Putting $-x$ in place of $x$ in the first and integrating we have $\ln(1+x)$. Putting $-x^2$ and integrating we have
+$$\arctan x=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7+\dots$$
+Derivando $\tfrac1{1-x}$ si ha $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ Nessuna derivata successiva è stata calcolata nel centro: le serie si costruiscono a pezzi, come i polinomi della stazione precedente.
+@ Differentiating $\tfrac1{1-x}$ we have $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ No successive derivative was calculated at the centre: series are built from pieces, like the polynomials of the earlier station.
+La serie si può leggere anche come una definizione. Per una funzione senza nome, come l'area sotto $e^{-x^2}$, la serie $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ è la sua scheda completa: con quella si calcola il valore in ogni punto, si derivano le proprietà, si scrive il programma. Molte funzioni della fisica matematica sono nate così, come soluzioni di un'equazione scritte in potenze.
+@ The series can also be read as a definition. For a function without a name, such as the area under $e^{-x^2}$, the series $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ is its complete record: with it we calculate the value at every point, derive the properties, write the program. Many functions of mathematical physics were born this way, as solutions of an equation written in powers.
+::: approfondimento Una fila di conigli dentro una frazione ¦ A row of rabbits inside a fraction
+Una serie di potenze può anche servire da armadio: i coefficienti sono i cassetti e $x$ è soltanto un'etichetta che li tiene in ordine. Si mettano i numeri di Fibonacci, $0,1,1,2,3,5,8,\dots$, come coefficienti di $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ La regola «ognuno è la somma dei due precedenti» diventa $F(x)=x+xF(x)+x^2F(x)$, e quindi $F(x)=\tfrac x{1-x-x^2}$. L'infinità dei conigli sta in una frazione. Mettendo $x=\tfrac1{10}$ si legge $\tfrac{10}{89}=0{,}1123595\dots$: le prime cifre sono $1,1,2,3,5$, poi i riporti confondono la fila. Il raggio di questa serie è $0{,}618$, l'inverso del rapporto aureo, perché il rapporto fra un numero e il precedente tende a $1{,}618$. Queste serie, dette funzioni generatrici, contano alberi, parole e strade nelle lezioni di matematica discreta.
+@ A power series can also serve as a cupboard: the coefficients are the drawers and $x$ is only a label that keeps them in order. Put the Fibonacci numbers, $0,1,1,2,3,5,8,\dots$, as coefficients of $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ The rule “each is the sum of the two before it” becomes $F(x)=x+xF(x)+x^2F(x)$, and hence $F(x)=\tfrac x{1-x-x^2}$. The infinity of rabbits fits in a fraction. Putting $x=\tfrac1{10}$ we read $\tfrac{10}{89}=0.1123595\dots$: the first digits are $1,1,2,3,5$, then the carries scramble the row. The radius of this series is $0.618$, the inverse of the golden ratio, because the ratio between a number and the previous one tends to $1.618$. These series, called generating functions, count trees, words and roads in the lessons on discrete mathematics.
+:::
+
+# dimostrazione
+**Il logaritmo, compreso il bordo.** La somma geometrica finita dà, per ogni $t\neq-1$,
+@ **The logarithm, border included.** The finite geometric sum gives, for every $t\neq-1$,
+$$\frac1{1+t}=1-t+t^2-\dots+(-1)^{n-1}t^{n-1}+\frac{(-1)^nt^n}{1+t}.$$
+Integrando fra $0$ e $x$, con $0\le x\le1$, si ottiene $\ln(1+x)=x-\tfrac{x^2}2+\dots+(-1)^{n-1}\tfrac{x^n}n+r_n$, dove
+@ Integrating between $0$ and $x$, with $0\le x\le1$, we obtain $\ln(1+x)=x-\tfrac{x^2}2+\dots+(-1)^{n-1}\tfrac{x^n}n+r_n$, where
+$$|r_n|=\int_0^x\frac{t^n}{1+t}\,dt\le\int_0^xt^n\,dt=\frac{x^{n+1}}{n+1}.$$
+Il resto tende a zero per ogni $x$ fra $0$ e $1$, estremi inclusi. In particolare $\ln2=1-\tfrac12+\tfrac13-\tfrac14+\dots$, con un errore dell'ordine di $\tfrac1n$: per questo è così lenta. Per $x=0{,}1$ l'errore è sotto $\tfrac{10^{-n-1}}{n+1}$, e si guadagna più di una cifra a ogni passo. $\square$
+@ The remainder tends to zero for every $x$ between $0$ and $1$, ends included. In particular $\ln2=1-\tfrac12+\tfrac13-\tfrac14+\dots$, with an error of the order of $\tfrac1n$: this is why it is so slow. For $x=0.1$ the error is below $\tfrac{10^{-n-1}}{n+1}$, and we gain more than one digit at every step. $\square$
+
+# esempi
+::: esempio Pi greco con cinque termini ¦ Pi with five terms
+La serie dell'arcotangente in $x=1$ dà $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, lentissima. John Machin nel 1706 usò $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. Quanto rende?
+@ The arctangent series at $x=1$ gives $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, extremely slow. John Machin in 1706 used $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. How well does it pay?
+**I due pezzi.** Cinque termini per $\tfrac15$, due per $\tfrac1{239}$: gli argomenti sono piccoli e le potenze crollano.
+@ **The two pieces.** Five terms for $\tfrac15$, two for $\tfrac1{239}$: the arguments are small and the powers collapse.
+**Il risultato.** $3{,}14159268$, con errore $3\cdot10^{-8}$. La serie in $x=1$ con sette termini sbaglia già alla prima decimale.
+@ **The result.** $3.14159268$, with error $3\cdot10^{-8}$. The series at $x=1$ with seven terms is wrong already at the first decimal.
+**La lezione.** La stessa funzione, calcolata più vicino al centro, costa milioni di volte meno. Machin ottenne cento decimali con la penna.
+@ **The lesson.** The same function, calculated closer to the centre, costs millions of times less. Machin obtained a hundred decimals with a pen.
+:::
+::: esempio Un'area senza primitiva ¦ An area without an antiderivative
+Calcolare $\int_0^1\tfrac{\sin x}x\,dx$.
+@ Calculate $\int_0^1\tfrac{\sin x}x\,dx$.
+**La serie.** $\tfrac{\sin x}x=1-\tfrac{x^2}{3!}+\tfrac{x^4}{5!}-\tfrac{x^6}{7!}+\dots$, valida ovunque.
+@ **The series.** $\tfrac{\sin x}x=1-\tfrac{x^2}{3!}+\tfrac{x^4}{5!}-\tfrac{x^6}{7!}+\dots$, valid everywhere.
+**L'integrale.** $1-\tfrac1{3\cdot3!}+\tfrac1{5\cdot5!}-\tfrac1{7\cdot7!}=1-\tfrac1{18}+\tfrac1{600}-\tfrac1{35280}=0{,}946083$.
+@ **The integral.** $1-\tfrac1{3\cdot3!}+\tfrac1{5\cdot5!}-\tfrac1{7\cdot7!}=1-\tfrac1{18}+\tfrac1{600}-\tfrac1{35280}=0.946083$.
+**L'errore.** La serie ha segni alterni e termini che calano: l'errore è più piccolo del primo termine omesso, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
+@ **The error.** The series has alternating signs and decreasing terms: the error is smaller than the first omitted term, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
+:::
+::: esempio L'energia di un corpo veloce ¦ The energy of a fast body
+In relatività l'energia di una massa $m$ con velocità $v$ è $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. Che cosa resta a velocità ordinarie?
+@ In relativity the energy of a mass $m$ with speed $v$ is $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. What remains at ordinary speeds?
+**La serie.** Il binomio con $\alpha=-\tfrac12$ dà $(1-u)^{-1/2}=1+\tfrac u2+\tfrac38u^2+\dots$, per $|u|<1$. Qui $u=\tfrac{v^2}{c^2}$, e il raggio $1$ dice che la formula vale per ogni velocità sotto quella della luce.
+@ **The series.** The binomial with $\alpha=-\tfrac12$ gives $(1-u)^{-1/2}=1+\tfrac u2+\tfrac38u^2+\dots$, for $|u|<1$. Here $u=\tfrac{v^2}{c^2}$, and the radius $1$ says that the formula holds for every speed below that of light.
+**I termini.** $E=mc^2+\tfrac12mv^2+\tfrac38\tfrac{mv^4}{c^2}+\dots$ Il primo è l'energia a riposo, il secondo l'energia cinetica della fisica classica, il terzo la prima correzione.
+@ **The terms.** $E=mc^2+\tfrac12mv^2+\tfrac38\tfrac{mv^4}{c^2}+\dots$ The first is the rest energy, the second the kinetic energy of classical physics, the third the first correction.
+**Quanto pesa.** Il terzo diviso il secondo è $\tfrac34\tfrac{v^2}{c^2}$. Per un satellite a $7{,}7$ km/s vale $5\cdot10^{-10}$; per un elettrone a un decimo della velocità della luce, lo $0{,}75\%$, ed è già misurabile.
+@ **How much it weighs.** The third divided by the second is $\tfrac34\tfrac{v^2}{c^2}$. For a satellite at $7.7$ km/s it is $5\cdot10^{-10}$; for an electron at one tenth of the speed of light, $0.75\%$, and it is already measurable.
+:::
+Il programma rifà il conto di Newton con cinquanta cifre, contando i termini, e poi prova con $x=0{,}9$.
+@ The program redoes Newton's calculation with fifty digits, counting the terms, and then tries with $x=0.9$.
+```python Il logaritmo di Newton ¦ Newton's logarithm
+from decimal import Decimal as D, getcontext
+
+getcontext().prec = 60
+
+def ⟦logaritmo¦logarithm⟧(x):
+    ⟦somma¦total⟧, ⟦potenza¦power⟧, n = D(0), D(1), 0
+    while True:
+        n += 1
+        ⟦potenza¦power⟧ *= x
+        ⟦termine¦term⟧ = ⟦potenza¦power⟧ / n
+        if ⟦termine¦term⟧ < D(10) ** -51:
+            return ⟦somma¦total⟧, n - 1
+        ⟦somma¦total⟧ += ⟦termine¦term⟧ if n % 2 else -⟦termine¦term⟧
+
+for x in ("0.1", "0.9"):
+    ⟦valore¦value⟧, ⟦quanti¦count⟧ = ⟦logaritmo¦logarithm⟧(D(x))
+    print(f"ln(1 + {x}) ⟦con¦with⟧ {⟦quanti¦count⟧} ⟦termini¦terms⟧:")
+    print(" ", str(⟦valore¦value⟧)[:52])
+>>> uscita
+⟦ln(1 + 0.1) con 49 termini:¦ln(1 + 0.1) with 49 terms:⟧
+  0.09531017980432486004395212328076509222060536530864
+⟦ln(1 + 0.9) con 1048 termini:¦ln(1 + 0.9) with 1048 terms:⟧
+  0.64185388617239477599103597720348932963627777267035
+```
+Una cinquantina di termini vicino al centro, più di mille vicino al bordo, per le stesse cinquanta cifre.
+@ About fifty terms near the centre, more than a thousand near the border, for the same fifty digits.
+
+# errori
+::: errore Usare la serie fuori dal raggio ¦ Using the series outside the radius
+Con $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ si leggerebbe $1+2+4+8+\dots=-1$. La frazione ha senso in $2$, la serie no: l'uguaglianza vale dove vale la serie.
+@ With $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ we would read $1+2+4+8+\dots=-1$. The fraction makes sense at $2$, the series does not: the equality holds where the series holds.
+:::
+::: errore Dimenticare di cambiare il raggio ¦ Forgetting to change the radius
+In $\tfrac1{1-3x}=\sum3^nx^n$ la condizione è $|3x|<1$, quindi il raggio è $\tfrac13$. Sostituendo si trasforma anche la disuguaglianza.
+@ In $\tfrac1{1-3x}=\sum3^nx^n$ the condition is $|3x|<1$, so the radius is $\tfrac13$. When substituting, the inequality is transformed too.
+:::
+::: errore Credere che un raggio finito renda la serie inutile ¦ Believing that a finite radius makes the series useless
+Si può quasi sempre riportare il punto dentro. Per $\ln3$ si scrive $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, oppure si usa $\ln\tfrac{1+y}{1-y}$ con $y=\tfrac12$, che converge bene.
+@ The point can almost always be brought back inside. For $\ln3$ we write $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, or use $\ln\tfrac{1+y}{1-y}$ with $y=\tfrac12$, which converges well.
+:::
+
+# esercizi
+::: esercizio Tre serie per sostituzione ¦ Three series by substitution [base]
+Scrivi i primi quattro termini e il raggio di $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
+@ Write the first four terms and the radius of $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
+>>> soluzione
+**La prima.** $1-3x+9x^2-27x^3$, con $R=\tfrac13$.
+@ **The first.** $1-3x+9x^2-27x^3$, with $R=\tfrac13$.
+---
+**La seconda.** $1-2x+2x^2-\tfrac43x^3$, con raggio infinito.
+@ **The second.** $1-2x+2x^2-\tfrac43x^3$, with infinite radius.
+---
+**La terza.** $x+x^3+x^5+x^7$, con $R=1$.
+@ **The third.** $x+x^3+x^5+x^7$, with $R=1$.
+:::
+::: esercizio Quanti termini ¦ How many terms [base]
+Quanti termini di $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ bastano per $\ln1{,}2$ con errore sotto $10^{-5}$?
+@ How many terms of $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ are enough for $\ln1.2$ with error below $10^{-5}$?
+>>> soluzione
+**Il tetto.** $\tfrac{0{,}2^{n+1}}{n+1}$: per $n=5$ vale $1{,}1\cdot10^{-5}$, per $n=6$ vale $1{,}8\cdot10^{-6}$.
+@ **The ceiling.** $\tfrac{0.2^{n+1}}{n+1}$: for $n=5$ it is $1.1\cdot10^{-5}$, for $n=6$ it is $1.8\cdot10^{-6}$.
+---
+**Il risultato.** Sei termini garantiscono la precisione: $0{,}182320$, contro $0{,}182322$.
+@ **The result.** Six terms guarantee the precision: $0.182320$, against $0.182322$.
+:::
+::: esercizio Una somma con il fattore n ¦ A sum with the factor n [medio]
+Deriva la serie geometrica per trovare $\sum_{n\ge1}n\,x^n$, poi calcola $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
+@ Differentiate the geometric series to find $\sum_{n\ge1}n\,x^n$, then calculate $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
+>>> soluzione
+**La derivata.** $\sum n\,x^{n-1}=\tfrac1{(1-x)^2}$.
+@ **The derivative.** $\sum n\,x^{n-1}=\tfrac1{(1-x)^2}$.
+---
+**La serie cercata.** Si moltiplica per $x$: $\sum n\,x^n=\tfrac x{(1-x)^2}$, per $|x|<1$.
+@ **The required series.** Multiply by $x$: $\sum n\,x^n=\tfrac x{(1-x)^2}$, for $|x|<1$.
+---
+**Il valore.** In $\tfrac12$: $\tfrac{1/2}{1/4}=2$. È il numero medio di lanci per vedere la prima testa.
+@ **The value.** At $\tfrac12$: $\tfrac{1/2}{1/4}=2$. It is the mean number of tosses to see the first head.
+:::
+::: esercizio Una serie più veloce per i logaritmi ¦ A faster series for logarithms [medio]
+Sottrai le serie di $\ln(1+y)$ e $\ln(1-y)$ e usa il risultato per stimare $\ln2$ con tre termini.
+@ Subtract the series of $\ln(1+y)$ and $\ln(1-y)$ and use the result to estimate $\ln2$ with three terms.
+>>> soluzione
+**La sottrazione.** $\ln\tfrac{1+y}{1-y}=2\left(y+\tfrac{y^3}3+\tfrac{y^5}5+\dots\right)$: le potenze pari spariscono.
+@ **The subtraction.** $\ln\tfrac{1+y}{1-y}=2\left(y+\tfrac{y^3}3+\tfrac{y^5}5+\dots\right)$: the even powers vanish.
+---
+**Il punto.** $\tfrac{1+y}{1-y}=2$ per $y=\tfrac13$, ben dentro il raggio.
+@ **The point.** $\tfrac{1+y}{1-y}=2$ for $y=\tfrac13$, well inside the radius.
+---
+**La stima.** $2\left(\tfrac13+\tfrac1{81}+\tfrac1{1215}\right)=0{,}69300$, contro $0{,}69315$. La serie originale con tre termini dava $0{,}833$.
+@ **The estimate.** $2\left(\tfrac13+\tfrac1{81}+\tfrac1{1215}\right)=0.69300$, against $0.69315$. The original series with three terms gave $0.833$.
+:::
+::: esercizio La formula di Binet ¦ Binet's formula [avanzato]
+Parti da $F(x)=\tfrac x{1-x-x^2}$ e, con i fratti semplici, trova una formula diretta per il numero di Fibonacci $F_n$.
+@ Start from $F(x)=\tfrac x{1-x-x^2}$ and, with partial fractions, find a direct formula for the Fibonacci number $F_n$.
+>>> soluzione
+**I fattori.** $1-x-x^2=(1-\varphi x)(1-\psi x)$ con $\varphi=\tfrac{1+\sqrt5}2$ e $\psi=\tfrac{1-\sqrt5}2$.
+@ **The factors.** $1-x-x^2=(1-\varphi x)(1-\psi x)$ with $\varphi=\tfrac{1+\sqrt5}2$ and $\psi=\tfrac{1-\sqrt5}2$.
+---
+**I fratti.** $F(x)=\tfrac1{\sqrt5}\left(\tfrac1{1-\varphi x}-\tfrac1{1-\psi x}\right)$: a denominatore comune il numeratore è $\tfrac{(\varphi-\psi)x}{\sqrt5}=x$.
+@ **The fractions.** $F(x)=\tfrac1{\sqrt5}\left(\tfrac1{1-\varphi x}-\tfrac1{1-\psi x}\right)$: over a common denominator the numerator is $\tfrac{(\varphi-\psi)x}{\sqrt5}=x$.
+---
+**I coefficienti.** Due serie geometriche: $F_n=\tfrac{\varphi^n-\psi^n}{\sqrt5}$. Per $n=10$ dà $55$. Poiché $|\psi|<1$, $F_n$ è l'intero più vicino a $\tfrac{\varphi^n}{\sqrt5}$.
+@ **The coefficients.** Two geometric series: $F_n=\tfrac{\varphi^n-\psi^n}{\sqrt5}$. For $n=10$ it gives $55$. Since $|\psi|<1$, $F_n$ is the integer closest to $\tfrac{\varphi^n}{\sqrt5}$.
+:::
+
+# domande
+::: domanda Leggere un raggio ¦ Reading a radius
+Una serie di potenze di centro $2$ converge in $x=5$. Che cosa si sa di $x=0$?
+@ A power series with centre $2$ converges at $x=5$. What do we know about $x=0$?
+(x) Converge anche lì. | $5$ dista $3$ dal centro, quindi $R\ge3$, e $0$ dista $2$.
+@ It converges there too. | $5$ is $3$ away from the centre, so $R\ge3$, and $0$ is $2$ away.
+( ) Diverge, perché $0$ sta dall'altra parte. | Conta la distanza dal centro, uguale nei due versi.
+@ It diverges, because $0$ is on the other side. | What counts is the distance from the centre, the same in both directions.
+( ) Niente di sicuro. | Sarebbe vero per $x=-1$, che sta esattamente a distanza $3$.
+@ Nothing certain. | That would be true for $x=-1$, which is exactly at distance $3$.
+:::
+::: domanda Da dove viene il limite ¦ Where the limit comes from
+Con centro in $0$, la serie di $\tfrac1{5-x}$ ha raggio:
+@ With centre at $0$, the series of $\tfrac1{5-x}$ has radius:
+( ) $1$ | È il raggio della geometrica in $x$; qui la quantità piccola è $\tfrac x5$.
+@ $1$ | That is the radius of the geometric series in $x$; here the small quantity is $\tfrac x5$.
+(x) $5$ | $\tfrac1{5-x}=\tfrac15\cdot\tfrac1{1-x/5}$, e il guasto sta in $5$.
+@ $5$ | $\tfrac1{5-x}=\tfrac15\cdot\tfrac1{1-x/5}$, and the breakdown is at $5$.
+( ) infinito | La funzione esplode in $5$, e una serie convergente lì sarebbe finita.
+@ infinite | The function blows up at $5$, and a series converging there would be finite.
+:::
+::: domanda Operazioni lecite ¦ Permitted operations
+Dentro il raggio di convergenza una serie di potenze si può derivare termine per termine. Il raggio della serie derivata:
+@ Inside the radius of convergence a power series can be differentiated term by term. The radius of the differentiated series:
+( ) Si riduce, perché compaiono i fattori $n$. | $n$ cresce troppo piano per contrastare una potenza.
+@ Shrinks, because the factors $n$ appear. | $n$ grows too slowly to counter a power.
+(x) Resta lo stesso. | La serie si può derivare quante volte si vuole.
+@ Stays the same. | The series can be differentiated as many times as we like.
+( ) Raddoppia. | Il guasto della funzione resta dov'era, e con lui il confine.
+@ Doubles. | The breakdown of the function stays where it was, and the border with it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una serie di potenze converge entro un raggio attorno al centro e diverge oltre.
+@ A power series converges within a radius around the centre and diverges beyond it.
+- Il raggio arriva fino al primo guasto della funzione.
+@ The radius reaches up to the first breakdown of the function.
+- Dentro il raggio si deriva e si integra come un polinomio.
+@ Inside the radius we differentiate and integrate as with a polynomial.
+- Più il punto è vicino al centro, meno termini servono.
+@ The closer the point is to the centre, the fewer terms are needed.
+:::
+**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
+@ **Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Dopo questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2).
+@ **After this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2).
+**Per approfondire**: E. Hairer e G. Wanner, *Analysis by Its History*, il capitolo I; H. S. Wilf, *generatingfunctionology*.
+@ **Further reading**: E. Hairer and G. Wanner, *Analysis by Its History*, chapter I; H. S. Wilf, *generatingfunctionology*.

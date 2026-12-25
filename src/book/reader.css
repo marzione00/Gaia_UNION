@@ -247,7 +247,27 @@
 .libro mjx-container {
     color: #eef2f8;
 }
-.libro mjx-container.libro-formula-lunga {
+.libro-unita {
+    white-space: nowrap;
+}
+.libro-pezzo {
+    white-space: nowrap;
+}
+.libro-a-capo.in-evidenza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 2.4em;
+    margin: 0.4em 0;
+}
+.in-evidenza .libro-parte {
+    max-width: 100%;
+    text-align: center;
+}
+.in-evidenza mjx-container > svg {
+    margin: 0.32em 0;
+}
+.libro .libro-formula-lunga {
     display: block;
     max-width: 100%;
     overflow-x: auto;

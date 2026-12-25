@@ -1,0 +1,276 @@
+unit: curve-superfici-e-campi-3
+titolo: Il lavoro lungo una strada ¦ Work along a road
+sottotitolo: Quando il percorso conta, quando contano soltanto gli estremi, e che cosa sa un bordo del suo interno ¦ When the path counts, when only the end points count, and what a border knows about its interior
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due strade per la stessa cima ¦ Two roads to the same summit
+Dal rifugio alla cima si sale per la cresta o per il bosco. Il peso dello zaino compie lo stesso lavoro nei due casi. Il vento, che gira attorno alla montagna, aiuta su una strada e ostacola sull'altra. Che cosa distingue i due campi? Si può capirlo **prima** di partire, guardando soltanto le formule?
+@ From the refuge to the summit we can climb along the ridge or through the woods. The weight of the rucksack does the same work in both cases. The wind, which circles round the mountain, helps on one road and hinders on the other. What distinguishes the two fields? Can we tell **before** setting out, looking only at the formulas?
+:::
+Il lavoro di una forza che cambia lungo un cammino che curva è un integrale di tipo nuovo: si somma lungo una linea. Per una famiglia speciale di campi quell'integrale si riduce a una sottrazione, come nel teorema fondamentale del calcolo. Per gli altri il cammino conta, e la differenza fra due cammini si può leggere **dentro** la regione che racchiudono.
+@ The work of a force that changes along a path that bends is a new kind of integral: we add up along a line. For a special family of fields that integral reduces to a subtraction, as in the fundamental theorem of calculus. For the others the path counts, and the difference between two paths can be read **inside** the region they enclose.
+
+# idea
+::: idea Remare in un fiume ¦ Rowing in a river
+A ogni passo del viaggio si guarda la corrente: spinge, frena o arriva di fianco. Conta soltanto la parte **lungo** la rotta. Sommando i contributi di tutto il percorso si ottiene il lavoro del fiume sulla barca.
+@ At every step of the journey we look at the current: it pushes, slows down or comes from the side. Only the part **along** the route counts. Adding up the contributions of the whole path we get the work of the river on the boat.
+:::
+La gravità è un fiume particolare: è la pendenza di un'altitudine. Chi sale e poi torna al punto di partenza ha compensato ogni metro di salita con uno di discesa, qualunque giro abbia fatto. Un campo così si chiama **conservativo**, e la quota da cui nasce si chiama **potenziale**.
+@ Gravity is a peculiar river: it is the slope of an altitude. Whoever climbs and then returns to the starting point has offset every metre of ascent with one of descent, whatever route was taken. A field like this is called **conservative**, and the altitude it comes from is called a **potential**.
+Un gorgo è l'opposto. Seguendo la corrente in cerchio si viene spinti per tutto il giro, e si torna al punto di partenza con un guadagno. Nessuna altitudine può produrre un campo del genere: servirebbe una scala su cui si scende sempre e che torna dove è cominciata, come nelle incisioni di Escher.
+@ A whirlpool is the opposite. Following the current in a circle we are pushed all the way round, and return to the starting point with a gain. No altitude can produce such a field: it would take a staircase that always goes down and comes back to where it began, as in Escher's engravings.
+L'immagine del fiume ha due limiti.
+@ The image of the river has two limits.
+- Il lavoro ignora il tempo. Percorrendo la stessa rotta più in fretta il numero resta uguale; percorrendola al contrario cambia segno.
+@ Work ignores time. Travelling the same route faster the number stays the same; travelling it backwards it changes sign.
+- Un campo può sembrare tranquillo in ogni punto e avere un gorgo nascosto in un buco della regione. L'ultimo esercizio ne mostra uno.
+@ A field may look calm at every point and have a whirlpool hidden in a hole of the region. The last exercise shows one.
+
+# esperimento
+::: previsione Due strade nel gorgo ¦ Two roads in the whirlpool
+Nel campo $\mathbf F=(-y,x)$ si va da $(0,0)$ a $(1,1)$ prima sulla retta $y=x$, poi sulla parabola $y=x^2$. Il lavoro è:
+@ In the field $\mathbf F=(-y,x)$ we go from $(0,0)$ to $(1,1)$ first along the line $y=x$, then along the parabola $y=x^2$. The work is:
+( ) lo stesso, perché gli estremi sono gli stessi
+@ the same, because the end points are the same
+(x) zero sulla retta, $\tfrac13$ sulla parabola
+@ zero on the line, $\tfrac13$ on the parabola
+( ) maggiore sulla retta, che è più corta
+@ greater on the line, which is shorter
+>>> esito
+Sulla retta il campo è sempre perpendicolare al cammino. Sulla parabola lo spinge un poco. La differenza, $\tfrac13$, è il doppio dell'area racchiusa fra le due strade, $\tfrac16$: il fattore $2$ è la forza del gorgo.
+@ On the line the field is always perpendicular to the path. On the parabola it pushes a little. The difference, $\tfrac13$, is twice the area enclosed between the two roads, $\tfrac16$: the factor $2$ is the strength of the whirlpool.
+:::
+::: laboratorio campi
+{"vista":"lavoro","scelte":[{"nome":"⟦gorgo, in cerchio¦whirlpool, in a circle⟧","campo":["-y","x"],"curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"cy":0,"da":1.2},{"nome":"⟦gorgo, lungo la retta¦whirlpool, along the line⟧","campo":["-y","x"],"curva":["t","t"],"t":[0,1],"x":[-0.4,1.5],"cy":0.5,"da":0.5},{"nome":"⟦gorgo, lungo la parabola¦whirlpool, along the parabola⟧","campo":["-y","x"],"curva":["t","t^2"],"t":[0,1],"x":[-0.4,1.5],"cy":0.5,"da":0.5},{"nome":"⟦collina, lungo la retta¦hill, along the line⟧","campo":["2*x*y","x^2"],"curva":["t","t"],"t":[0,1],"x":[-0.4,1.5],"cy":0.5,"da":0.5},{"nome":"⟦collina, lungo la parabola¦hill, along the parabola⟧","campo":["2*x*y","x^2"],"curva":["t","t^2"],"t":[0,1],"x":[-0.4,1.5],"cy":0.5,"da":0.5}]}
+---
+Percorri le cinque strade fino in fondo e annota il lavoro totale. Per quale campo retta e parabola danno lo stesso numero? Quella «collina» è il gradiente di $x^2y$: quanto vale in $(1,1)$ e in $(0,0)$?
+@ Travel the five roads to the end and note the total work. For which field do line and parabola give the same number? That “hill” is the gradient of $x^2y$: what is its value at $(1,1)$ and at $(0,0)$?
+:::
+Nella collina le due strade danno $1$, cioè la quota di arrivo meno quella di partenza. Le curve in basso sono diverse, l'area sotto è la stessa. Nel giro completo del gorgo il lavoro è $2\pi$: il doppio dell'area del cerchio, di nuovo.
+@ In the hill the two roads give $1$, that is the altitude of arrival minus that of departure. The curves below are different, the area under them is the same. In the complete turn of the whirlpool the work is $2\pi$: twice the area of the circle, again.
+
+# formalismo
+::: definizione Lavoro lungo una curva ¦ Work along a curve
+Il **lavoro** di $\mathbf F=(P,Q)$ lungo $C$, percorsa da $\mathbf r(t)$ con $a\le t\le b$, è
+@ The **work** of $\mathbf F=(P,Q)$ along $C$, travelled by $\mathbf r(t)$ with $a\le t\le b$, is
+$$\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt=\int_CP\,dx+Q\,dy.$$
+Su una curva chiusa si scrive $\oint$ e si chiama **circolazione**; per convenzione si gira in senso antiorario, con l'interno a sinistra.
+@ On a closed curve we write $\oint$ and call it **circulation**; by convention we go anticlockwise, with the interior on the left.
+:::
+::: legge Campi conservativi ¦ Conservative fields
+Se $\mathbf F=\nabla U$, il lavoro da $A$ a $B$ è $U(B)-U(A)$, qualunque sia la strada. Sono equivalenti:
+@ If $\mathbf F=\nabla U$, the work from $A$ to $B$ is $U(B)-U(A)$, whatever the road. These are equivalent:
+- $\mathbf F$ ha un potenziale;
+@ $\mathbf F$ has a potential;
+- il lavoro dipende soltanto dagli estremi;
+@ the work depends only on the end points;
+- la circolazione su ogni curva chiusa è zero.
+@ the circulation along every closed curve is zero.
+In una regione senza buchi basta un controllo sulle derivate: $Q_x=P_y$ in ogni punto.
+@ In a region without holes a check on the derivatives is enough: $Q_x=P_y$ at every point.
+:::
+Il controllo nasce dal teorema di Schwarz: se $P=U_x$ e $Q=U_y$, allora $P_y=U_{xy}=U_{yx}=Q_x$. Quando è superato, il potenziale si costruisce integrando: $U=\int P\,dx+g(y)$, e la funzione $g$ si trova confrontando $U_y$ con $Q$.
+@ The check comes from Schwarz's theorem: if $P=U_x$ and $Q=U_y$, then $P_y=U_{xy}=U_{yx}=Q_x$. When it is passed, the potential is built by integrating: $U=\int P\,dx+g(y)$, and the function $g$ is found by comparing $U_y$ with $Q$.
+::: legge Teorema di Green ¦ Green's theorem
+Se $D$ è una regione con bordo $C$ percorso in senso antiorario e $P$, $Q$ hanno derivate continue su $D$,
+@ If $D$ is a region with border $C$ travelled anticlockwise and $P$, $Q$ have continuous derivatives on $D$,
+$$\oint_CP\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA.$$
+:::
+::: lettura Il bordo sa che cosa accade dentro ¦ The border knows what happens inside
+{{fig:mulinelli}}
+---
+$$\parte{b}{\oint_C\mathbf F\cdot d\mathbf r}=\sum\parte{m}{\text{⟦piccoli giri¦small turns⟧}}=\iint_D(Q_x-P_y)\,dA$$
+[m] un giro in ogni cella : misura quanto il campo gira lì
+@ measures how much the field turns there
+[c] lati in comune : percorsi due volte in versi opposti: i contributi si cancellano
+@ travelled twice in opposite directions: the contributions cancel
+[b] bordo esterno : è tutto ciò che resta
+@ it is all that remains
+:::
+La quantità $Q_x-P_y$ si chiama **rotore** del campo piano: è la circolazione per unità di area, il tema della prossima lezione. Per $\mathbf F=(-y,x)$ vale $2$ ovunque, e la circolazione è il doppio dell'area. Ne segue una formula inattesa: si può misurare un'area camminando sul suo bordo,
+@ The quantity $Q_x-P_y$ is called the **curl** of the plane field: it is the circulation per unit of area, the subject of the next lesson. For $\mathbf F=(-y,x)$ it equals $2$ everywhere, and the circulation is twice the area. An unexpected formula follows: an area can be measured by walking along its border,
+$$|D|=\frac12\oint_Cx\,dy-y\,dx.$$
+::: approfondimento Un mugnaio di Nottingham ¦ A miller from Nottingham
+George Green lasciò la scuola a nove anni per lavorare nel mulino del padre. Studiò da solo, di notte, all'ultimo piano del mulino a vento. Nel 1828 pubblicò a proprie spese un saggio sull'applicazione della matematica all'elettricità, venduto per sottoscrizione a cinquantadue persone, molte delle quali con ogni probabilità non ne capirono una pagina. Vi si trovano la parola «potenziale» e le idee da cui viene il teorema che porta il suo nome. Morì nel 1841 quasi sconosciuto. Quattro anni dopo il giovane William Thomson, il futuro lord Kelvin, trovò una copia del saggio e la portò a Parigi, dove i matematici ne furono sbalorditi. Intanto a Sciaffusa Jakob Amsler nel 1854 trasformava lo stesso principio in uno strumento, il **planimetro**: un braccio articolato con una rotella, che seguendo il contorno di una mappa ne segnava l'area.
+@ George Green left school at nine to work in his father's mill. He studied alone, at night, on the top floor of the windmill. In 1828 he published at his own expense an essay on the application of mathematics to electricity, sold by subscription to fifty-two people, many of whom in all probability did not understand a page of it. In it are found the word “potential” and the ideas from which comes the theorem bearing his name. He died in 1841 almost unknown. Four years later the young William Thomson, the future Lord Kelvin, found a copy of the essay and took it to Paris, where the mathematicians were astonished. Meanwhile in Schaffhausen Jakob Amsler in 1854 turned the same principle into an instrument, the **planimeter**: a jointed arm with a small wheel, which by following the outline on a map recorded its area.
+:::
+
+# dimostrazione
+**Il caso conservativo.** Se $\mathbf F=\nabla U$, per la regola della catena $\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)=\tfrac d{dt}U(\mathbf r(t))$, e il teorema fondamentale del calcolo dà $U(B)-U(A)$. $\square$
+@ **The conservative case.** If $\mathbf F=\nabla U$, by the chain rule $\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)=\tfrac d{dt}U(\mathbf r(t))$, and the fundamental theorem of calculus gives $U(B)-U(A)$. $\square$
+**Green su un rettangolo.** Sia $D=[a,b]\times[c,d]$. Con Fubini e il teorema fondamentale
+@ **Green on a rectangle.** Let $D=[a,b]\times[c,d]$. With Fubini and the fundamental theorem
+$$\iint_DQ_x\,dA=\int_c^d\big(Q(b,y)-Q(a,y)\big)\,dy.$$
+È il contributo di $Q\,dy$ sul lato destro, percorso in salita, e sul sinistro, percorso in discesa; sui lati orizzontali $dy=0$. Allo stesso modo $-\iint P_y\,dA$ è il contributo di $P\,dx$ sui lati orizzontali. Sommando si ha la tesi.
+@ It is the contribution of $Q\,dy$ on the right side, travelled upwards, and on the left side, travelled downwards; on the horizontal sides $dy=0$. In the same way $-\iint P_y\,dA$ is the contribution of $P\,dx$ on the horizontal sides. Adding up we have the claim.
+**Da un rettangolo a una regione.** Affiancando due rettangoli il lato in comune viene percorso due volte in versi opposti, e sparisce: la formula vale per ogni unione di rettangoli. Una regione con bordo regolare a tratti si approssima con unioni sempre più fini, e il limite conserva l'uguaglianza. $\square$
+@ **From a rectangle to a region.** Placing two rectangles side by side the common side is travelled twice in opposite directions, and disappears: the formula holds for every union of rectangles. A region with piecewise regular border is approximated by ever finer unions, and the limit preserves the equality. $\square$
+
+# esempi
+::: esempio Costruire un potenziale ¦ Building a potential
+Il campo $\mathbf F=(2xy+3,\;x^2-2y)$ è conservativo? Quanto lavoro fa da $(0,0)$ a $(2,1)$?
+@ Is the field $\mathbf F=(2xy+3,\;x^2-2y)$ conservative? How much work does it do from $(0,0)$ to $(2,1)$?
+**Il controllo.** $P_y=2x$, $Q_x=2x$: uguali, su tutto il piano.
+@ **The check.** $P_y=2x$, $Q_x=2x$: equal, on the whole plane.
+**Il potenziale.** $\int(2xy+3)\,dx=x^2y+3x+g(y)$. Derivando in $y$: $x^2+g'=x^2-2y$, quindi $g=-y^2$ e $U=x^2y+3x-y^2$.
+@ **The potential.** $\int(2xy+3)\,dx=x^2y+3x+g(y)$. Differentiating in $y$: $x^2+g'=x^2-2y$, hence $g=-y^2$ and $U=x^2y+3x-y^2$.
+**Il lavoro.** $U(2,1)-U(0,0)=4+6-1=9$, per qualunque strada.
+@ **The work.** $U(2,1)-U(0,0)=4+6-1=9$, along any road.
+:::
+::: esempio Un'ellisse misurata dal bordo ¦ An ellipse measured from its border
+Trovare l'area dell'ellisse $\mathbf r=(a\cos t,b\sin t)$.
+@ Find the area of the ellipse $\mathbf r=(a\cos t,b\sin t)$.
+**La formula.** $\tfrac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t+b\sin t\cdot a\sin t\big)dt=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$.
+@ **The formula.** $\tfrac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t+b\sin t\cdot a\sin t\big)dt=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$.
+**Il confronto.** Per la lunghezza dello stesso bordo mancava una formula elementare; per l'area interna il bordo basta e avanza.
+@ **The comparison.** For the length of the same border an elementary formula was missing; for the area inside the border is more than enough.
+:::
+Il programma misura un campo dai sei punti rilevati camminando lungo il suo confine, e verifica l'area contando i punti di una griglia fitta che cadono all'interno.
+@ The program measures a field from the six points recorded while walking along its boundary, and checks the area by counting the points of a fine grid that fall inside.
+```python Un campo misurato a passi ¦ A field measured on foot
+⟦confine¦boundary⟧ = [(0, 0), (60, 10), (90, 50), (70, 90), (20, 80), (-10, 40)]
+⟦lati¦sides⟧ = list(zip(⟦confine¦boundary⟧, ⟦confine¦boundary⟧[1:] + ⟦confine¦boundary⟧[:1]))
+
+⟦dal_bordo¦from_border⟧ = sum(x * q - y * p for (x, y), (p, q) in ⟦lati¦sides⟧) / 2
+
+def ⟦dentro¦inside⟧(u, v):
+    """⟦A sinistra di ogni lato, percorrendo il confine in senso antiorario.¦To the left of every side, going anticlockwise round the boundary.⟧"""
+    return all((p - x) * (v - y) - (q - y) * (u - x) > 0 for (x, y), (p, q) in ⟦lati¦sides⟧)
+
+⟦passo¦step⟧ = 0.5
+⟦contati¦counted⟧ = sum(⟦dentro¦inside⟧(-10 + (i + 0.5) * ⟦passo¦step⟧, (j + 0.5) * ⟦passo¦step⟧) for i in range(200) for j in range(180))
+print(f"⟦dal confine ¦from the border⟧ {⟦dal_bordo¦from_border⟧:.1f} m²")
+print(f"⟦dalla griglia¦from the grid  ⟧ {⟦contati¦counted⟧ * ⟦passo¦step⟧**2:.1f} m²")
+>>> uscita
+⟦dal confine  6050.0 m²¦from the border 6050.0 m²⟧
+⟦dalla griglia 6047.5 m²¦from the grid   6047.5 m²⟧
+```
+Pochi prodotti contro trentaseimila controlli, che danno lo stesso valore a meno di uno per mille. È il conto che fa un navigatore quando dice l'area di un terreno dopo che gli si è camminato attorno.
+@ A few products against thirty-six thousand checks, which give the same value to within one part in a thousand. It is the calculation a satellite navigator makes when it gives the area of a plot after we have walked round it.
+
+# errori
+::: errore Controllare le derivate e dimenticare il buco ¦ Checking the derivatives and forgetting the hole
+$Q_x=P_y$ garantisce un potenziale se la regione è senza buchi. Attorno a un punto in cui il campo manca, la circolazione può essere diversa da zero.
+@ $Q_x=P_y$ guarantees a potential if the region has no holes. Around a point where the field is missing, the circulation can be non-zero.
+:::
+::: errore Usare Green su una curva aperta ¦ Using Green on an open curve
+Il teorema parla del bordo **chiuso** di una regione. Una curva aperta si può chiudere con un tratto comodo, a patto di togliere poi il suo contributo.
+@ The theorem is about the **closed** border of a region. An open curve can be closed with a convenient stretch, provided its contribution is then removed.
+:::
+::: errore Dimenticare il verso ¦ Forgetting the direction
+Percorrendo la curva al contrario il lavoro cambia segno. Un'area negativa dalla formula del bordo dice che si è girato in senso orario.
+@ Travelling the curve backwards the work changes sign. A negative area from the border formula says that we went clockwise.
+:::
+
+# esercizi
+::: esercizio Un lavoro diretto ¦ A direct work [base]
+Calcola il lavoro di $\mathbf F=(y,2x)$ lungo il segmento da $(0,0)$ a $(1,3)$. Il campo è conservativo?
+@ Calculate the work of $\mathbf F=(y,2x)$ along the segment from $(0,0)$ to $(1,3)$. Is the field conservative?
+>>> soluzione
+**La curva.** $\mathbf r=(t,3t)$, $\mathbf r'=(1,3)$, $\mathbf F=(3t,2t)$.
+@ **The curve.** $\mathbf r=(t,3t)$, $\mathbf r'=(1,3)$, $\mathbf F=(3t,2t)$.
+---
+**L'integrale.** $\int_0^1(3t+6t)\,dt=4{,}5$.
+@ **The integral.** $\int_0^1(3t+6t)\,dt=4.5$.
+---
+**Il controllo.** $Q_x=2$ e $P_y=1$: diversi. Un'altra strada darebbe un altro numero.
+@ **The check.** $Q_x=2$ and $P_y=1$: different. Another road would give another number.
+:::
+::: esercizio Lo zaino ¦ The rucksack [base]
+Il peso di un'escursionista è $\mathbf F=(0,-mg)$, con $m=70$ kg. Trova un potenziale e il lavoro del peso in una salita di $800$ m di dislivello, comunque sia il sentiero.
+@ The weight of a hiker is $\mathbf F=(0,-mg)$, with $m=70$ kg. Find a potential and the work of the weight in a climb of $800$ m of altitude, whatever the path.
+>>> soluzione
+**Il potenziale.** $U=-mgy$.
+@ **The potential.** $U=-mgy$.
+---
+**Il lavoro.** $-70\cdot9{,}81\cdot800=-549\,000$ J: circa $131$ chilocalorie, che i muscoli devono fornire almeno quattro volte, vista la loro efficienza.
+@ **The work.** $-70\cdot9.81\cdot800=-549\,000$ J: about $131$ kilocalories, which the muscles must supply at least four times over, given their efficiency.
+:::
+::: esercizio Un potenziale con un esponenziale ¦ A potential with an exponential [medio]
+Mostra che $\mathbf F=(e^y,\;xe^y+1)$ è conservativo e calcola il lavoro da $(0,0)$ a $(1,1)$.
+@ Show that $\mathbf F=(e^y,\;xe^y+1)$ is conservative and calculate the work from $(0,0)$ to $(1,1)$.
+>>> soluzione
+**Il controllo.** $P_y=e^y=Q_x$.
+@ **The check.** $P_y=e^y=Q_x$.
+---
+**Il potenziale.** $\int e^y\,dx=xe^y+g(y)$, e $xe^y+g'=xe^y+1$: $U=xe^y+y$.
+@ **The potential.** $\int e^y\,dx=xe^y+g(y)$, and $xe^y+g'=xe^y+1$: $U=xe^y+y$.
+---
+**Il lavoro.** $U(1,1)-U(0,0)=e+1=3{,}72$.
+@ **The work.** $U(1,1)-U(0,0)=e+1=3.72$.
+:::
+::: esercizio Un giro evitato ¦ A turn avoided [medio]
+Calcola $\oint(x^2-y)\,dx+(x+y^2)\,dy$ sul cerchio di raggio $2$, in senso antiorario.
+@ Calculate $\oint(x^2-y)\,dx+(x+y^2)\,dy$ on the circle of radius $2$, anticlockwise.
+>>> soluzione
+**Con Green.** $Q_x-P_y=1-(-1)=2$.
+@ **With Green.** $Q_x-P_y=1-(-1)=2$.
+---
+**Il risultato.** $2\cdot4\pi=8\pi=25{,}1$. I termini $x^2$ e $y^2$ sono spariti: sono la parte conservativa del campo, e su un giro completo contano zero.
+@ **The result.** $2\cdot4\pi=8\pi=25.1$. The terms $x^2$ and $y^2$ have disappeared: they are the conservative part of the field, and over a complete turn they count zero.
+:::
+::: esercizio Il gorgo nascosto ¦ The hidden whirlpool [avanzato]
+Per $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ verifica che $Q_x=P_y$ fuori dall'origine. Poi calcola la circolazione sul cerchio unitario. Come si conciliano i due fatti?
+@ For $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ check that $Q_x=P_y$ away from the origin. Then calculate the circulation on the unit circle. How are the two facts reconciled?
+>>> soluzione
+**Le derivate.** $Q_x=\tfrac{y^2-x^2}{(x^2+y^2)^2}$, e per simmetria $P_y$ è lo stesso.
+@ **The derivatives.** $Q_x=\tfrac{y^2-x^2}{(x^2+y^2)^2}$, and by symmetry $P_y$ is the same.
+---
+**Il giro.** Sul cerchio $\mathbf F=(-\sin t,\cos t)=\mathbf r'$, e il lavoro è $2\pi$.
+@ **The turn.** On the circle $\mathbf F=(-\sin t,\cos t)=\mathbf r'$, and the work is $2\pi$.
+---
+**La spiegazione.** Il campo manca nell'origine, e la regione ha un buco: Green vale su una corona attorno all'origine, e sul disco intero la sua ipotesi cade. Localmente un potenziale esiste, ed è l'angolo $\theta$; dopo un giro completo l'angolo è cresciuto di $2\pi$, e torna allo stesso punto con un altro valore.
+@ **The explanation.** The field is missing at the origin, and the region has a hole: Green holds on a ring around the origin, and on the whole disc its hypothesis fails. Locally a potential exists, and it is the angle $\theta$; after a complete turn the angle has grown by $2\pi$, and comes back to the same point with another value.
+:::
+
+# domande
+::: domanda Andata e ritorno ¦ There and back
+In un campo **qualunque** si va da $A$ a $B$ e si torna per la stessa strada. Il lavoro totale:
+@ In **any** field we go from $A$ to $B$ and come back along the same road. The total work:
+(x) È zero. | Al ritorno ogni tratto è percorso al contrario, con segno opposto.
+@ Is zero. | On the way back every stretch is travelled backwards, with the opposite sign.
+( ) È zero soltanto se il campo è conservativo. | Quella condizione serve quando il ritorno avviene per un'altra strada.
+@ Is zero only if the field is conservative. | That condition is needed when the return is along another road.
+( ) È il doppio di quello di andata. | Accadrebbe con una quantità che ignora il verso, come la strada percorsa.
+@ Is twice that of the outward journey. | That would happen with a quantity that ignores the direction, such as the distance travelled.
+:::
+::: domanda Un controllo fallito ¦ A failed check
+Per un certo campo $Q_x\neq P_y$ in un punto. Allora:
+@ For a certain field $Q_x\neq P_y$ at a point. Then:
+( ) Potrebbe esistere un potenziale complicato. | Se esistesse, le derivate miste coinciderebbero.
+@ A complicated potential might exist. | If it existed, the mixed derivatives would coincide.
+(x) Esiste un piccolo giro con circolazione diversa da zero. | Vicino a quel punto $Q_x-P_y$ ha segno costante, e Green dà un numero non nullo.
+@ There is a small turn with non-zero circulation. | Near that point $Q_x-P_y$ has a constant sign, and Green gives a non-zero number.
+( ) Il lavoro è diverso da zero su ogni curva chiusa. | Su alcune curve i contributi possono compensarsi.
+@ The work is non-zero on every closed curve. | On some curves the contributions may cancel.
+:::
+::: domanda Un'area dal bordo ¦ An area from the border
+Percorrendo un confine in senso antiorario si trova $\oint x\,dy-y\,dx=600$ m². L'area del terreno è:
+@ Going anticlockwise round a boundary we find $\oint x\,dy-y\,dx=600$ m². The area of the plot is:
+( ) $1200$ m² | Il campo ha rotore $2$, quindi la circolazione è già il doppio dell'area.
+@ $1200$ m² | The field has curl $2$, so the circulation is already twice the area.
+( ) $600$ m² | Manca il fattore $\tfrac12$.
+@ $600$ m² | The factor $\tfrac12$ is missing.
+(x) $300$ m² | La circolazione di $(-y,x)$ è il doppio dell'area racchiusa.
+@ $300$ m² | The circulation of $(-y,x)$ is twice the enclosed area.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il lavoro somma la parte del campo lungo la strada.
+@ Work adds up the part of the field along the road.
+- Un gradiente fa un lavoro che dipende soltanto dagli estremi: differenza di potenziale.
+@ A gradient does work that depends only on the end points: a difference of potential.
+- Senza buchi, $Q_x=P_y$ basta per riconoscere un campo conservativo.
+@ Without holes, $Q_x=P_y$ is enough to recognise a conservative field.
+- Il giro lungo il bordo è la somma di ciò che gira dentro: teorema di Green.
+@ The turn along the border is the sum of what turns inside: Green's theorem.
+:::
+**Prima di questa lezione**: [Superfici e frecce](unit:curve-superfici-e-campi-2). Per il gradiente: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
+@ **Before this lesson**: [Surfaces and arrows](unit:curve-superfici-e-campi-2). For the gradient: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**Dopo questa lezione**: [Vortici e sorgenti](unit:curve-superfici-e-campi-4).
+@ **After this lesson**: [Vortices and sources](unit:curve-superfici-e-campi-4).
+**Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*; D. M. Cannell, *George Green, Mathematician and Physicist*.
+@ **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*; D. M. Cannell, *George Green, Mathematician and Physicist*.

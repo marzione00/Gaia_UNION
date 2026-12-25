@@ -1,0 +1,12 @@
+{
+ "Celle che si allargano": "Stretching cells",
+ "cella in orizzontale": "cell, horizontally",
+ "cella in verticale": "cell, vertically",
+ "rimpicciolisci la cella": "shrink the cell",
+ "area della cella a sinistra": "area of the cell on the left",
+ "area della sua immagine": "area of its image",
+ "rapporto fra le aree": "ratio of the areas",
+ "|det J| al centro della cella": "|det J| at the centre of the cell",
+ "L’immagine è {0} volte la cella: il determinante al centro dice lo stesso numero.": "The image is {0} times the cell: the determinant at the centre gives the same number.",
+ "L’immagine è {0} volte la cella, il determinante al centro vale {1}.": "The image is {0} times the cell, the determinant at the centre is {1}."
+}

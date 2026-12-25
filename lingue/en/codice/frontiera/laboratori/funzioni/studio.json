@@ -1,0 +1,19 @@
+{
+ "Una curva e la sua derivata": "A curve and its derivative",
+ "punto x": "point x",
+ "punto forte": "punto forte",
+ "valore f(x)": "value f(x)",
+ "derivata prima": "first derivative",
+ "derivata seconda": "second derivative",
+ "curva sale": "curva sale",
+ "curva scende": "curva scende",
+ "curva seconda": "curva seconda",
+ "la derivata manca": "there is no derivative",
+ "la tangente è quasi orizzontale": "the tangent is almost horizontal",
+ "la funzione cresce": "the function increases",
+ "la funzione decresce": "the function decreases",
+ " e la curvatura è zero": " and the curvature is zero",
+ " e la curva piega verso l’alto": " and the curve bends upwards",
+ " e la curva piega verso il basso": " and the curve bends downwards",
+ "In x = {0} {1}.": "At x = {0} {1}."
+}

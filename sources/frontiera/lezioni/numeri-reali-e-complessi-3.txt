@@ -1,0 +1,300 @@
+unit: numeri-reali-e-complessi-3
+titolo: Potenze, radici, esponenziali complessi ¦ Powers, roots, complex exponentials
+sottotitolo: Un numero per estrarre ogni radice, e una formula che contiene la trigonometria ¦ A number for extracting every root, and a formula that contains trigonometry
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre radici per un numero solo ¦ Three roots for a single number
+L'equazione $x^3=-8$ ha una soluzione evidente, $-2$. Un polinomio di terzo grado dovrebbe averne tre. Dove sono le altre due, e perché cadono tutte alla stessa distanza dallo zero?
+@ The equation $x^3=-8$ has an evident solution, $-2$. A polynomial of degree three should have three. Where are the other two, and why do they all fall at the same distance from zero?
+:::
+I numeri complessi nacquero per dare un nome a soluzioni che la retta reale rifiuta. Si scoprì poi che il loro pregio maggiore è un altro: moltiplicare diventa ruotare e allungare. Una potenza è una rotazione ripetuta, una radice è una rotazione divisa in parti uguali, e le formule di trigonometria imparate a memoria a scuola si ricavano in una riga. La stazione sugli spazi complessi dell'algebra lineare usa questi numeri come coordinate; qui si impara a calcolarci.
+@ Complex numbers were born to name solutions that the real line refuses. It was then discovered that their greatest merit is another: multiplying becomes turning and stretching. A power is a repeated rotation, a root is a rotation divided into equal parts, and the formulas of trigonometry learnt by heart at school are obtained in one line. The station on complex spaces in linear algebra uses these numbers as coordinates; here we learn to calculate with them.
+
+# idea
+::: idea Moltiplicare è girare ¦ Multiplying is turning
+Ogni numero complesso è una freccia con una lunghezza e un angolo. Nel prodotto le lunghezze si moltiplicano e gli angoli si sommano. Elevare al cubo significa quindi triplicare l'angolo. Cercare una radice cubica significa trovare gli angoli che, triplicati, portano al punto voluto: sono tre, perché un giro completo in più lascia la freccia dov'è.
+@ Every complex number is an arrow with a length and an angle. In a product the lengths multiply and the angles add. Cubing therefore means tripling the angle. Looking for a cube root means finding the angles that, tripled, lead to the desired point: there are three, because one more full turn leaves the arrow where it is.
+:::
+Una giostra che gira a passi uguali dà l'immagine giusta. Con dodici passi da trenta gradi si torna alla partenza, e i dodici posti toccati formano un poligono regolare. Le radici dell'unità sono quei posti.
+@ A merry-go-round turning in equal steps gives the right picture. With twelve steps of thirty degrees we are back at the start, and the twelve places touched form a regular polygon. The roots of unity are those places.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La giostra mantiene il raggio. Moltiplicando per un numero di modulo diverso da $1$ ci si allontana o ci si avvicina, e il percorso è una spirale.
+@ The merry-go-round keeps its radius. Multiplying by a number whose modulus differs from $1$ we move away or draw near, and the path is a spiral.
+- Sulla giostra i posti sono fissati prima. Con un angolo che è una frazione irrazionale di giro si continua per sempre senza ripassare da nessun posto.
+@ On the merry-go-round the places are fixed beforehand. With an angle that is an irrational fraction of a turn we go on forever without passing through any place twice.
+
+# esperimento
+::: previsione Una potenza alta ¦ A high power
+Quanto vale $(1+i)^8$? Prima di calcolare, pensa alla freccia: lunghezza $\sqrt2$, angolo $45°$.
+@ What is $(1+i)^8$? Before calculating, think of the arrow: length $\sqrt2$, angle $45°$.
+( ) $1+i^8=2$
+@ $1+i^8=2$
+( ) $8+8i$
+@ $8+8i$
+(x) $16$
+@ $16$
+( ) $-16$
+@ $-16$
+>>> esito
+La lunghezza diventa $(\sqrt2)^8=16$, l'angolo $8\cdot 45°=360°$, un giro completo. Si torna sulla retta reale, dalla parte dei positivi. Sviluppare la potenza del binomio porterebbe allo stesso numero in una decina di passaggi.
+@ The length becomes $(\sqrt2)^8=16$, the angle $8\cdot 45°=360°$, a full turn. We are back on the real line, on the positive side. Expanding the power of the binomial would lead to the same number in about ten steps.
+:::
+::: laboratorio trasformazioni
+{"matrice":[[1,-1],[1,1]]}
+---
+Moltiplicare per $a+ib$ è la trasformazione del piano con matrice $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. Qui il numero è $1+i$: la griglia ruota di $45°$ e si allarga. Di quanto cresce l'area? Prova $i$, cioè $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, poi una matrice che un numero complesso non può produrre.
+@ Multiplying by $a+ib$ is the transformation of the plane with matrix $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. Here the number is $1+i$: the grid turns by $45°$ and widens. By how much does the area grow? Try $i$, that is $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, then a matrix that a complex number cannot produce.
+:::
+L'area si moltiplica per $a^2+b^2$, il quadrato del modulo: $2$ per $1+i$. Le matrici di questa forma ruotano e ingrandiscono senza deformare: i quadrati restano quadrati. Una matrice qualsiasi di solito schiaccia o inclina la griglia, e nessun numero complesso la rappresenta. Moltiplicare per un numero complesso è quindi un caso speciale, molto rigido, di trasformazione lineare.
+@ The area is multiplied by $a^2+b^2$, the square of the modulus: $2$ for $1+i$. Matrices of this form turn and enlarge without distorting: squares stay squares. Any other matrix usually squashes or slants the grid, and no complex number represents it. Multiplying by a complex number is therefore a special, very rigid case of linear transformation.
+
+# formalismo
+::: definizione Forma algebrica e forma esponenziale ¦ Algebraic form and exponential form
+$z=x+iy=r\,e^{i\theta}$, con $r=\sqrt{x^2+y^2}$, $x=r\cos\theta$, $y=r\sin\theta$ e $e^{i\theta}=\cos\theta+i\sin\theta$. L'angolo $\theta$, l'**argomento**, è definito a meno di giri completi.
+@ $z=x+iy=r\,e^{i\theta}$, with $r=\sqrt{x^2+y^2}$, $x=r\cos\theta$, $y=r\sin\theta$ and $e^{i\theta}=\cos\theta+i\sin\theta$. The angle $\theta$, the **argument**, is defined up to full turns.
+:::
+La forma algebrica è comoda per sommare, quella esponenziale per moltiplicare, dividere, elevare ed estrarre radici.
+@ The algebraic form is convenient for adding, the exponential one for multiplying, dividing, raising to powers and extracting roots.
+| Operazione | Forma algebrica | Forma esponenziale |
+@ | Operation | Algebraic form | Exponential form |
+|---|---|---|
+| somma | si sommano le parti | va convertita |
+@ | sum | the parts are added | must be converted |
+| prodotto | $(ac-bd)+i(ad+bc)$ | $r_1r_2\,e^{i(\theta_1+\theta_2)}$ |
+@ | product | $(ac-bd)+i(ad+bc)$ | $r_1r_2\,e^{i(\theta_1+\theta_2)}$ |
+| quoziente | si moltiplica per il coniugato | $\tfrac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}$ |
+@ | quotient | multiply by the conjugate | $\tfrac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}$ |
+| potenza | sviluppo lungo | $r^n\,e^{in\theta}$ |
+@ | power | long expansion | $r^n\,e^{in\theta}$ |
+Passare da una forma all'altra ha un costo, quindi conviene decidere prima. Per una somma di prodotti si resta in forma algebrica. Per una potenza alta o una radice si converte, si opera in un passaggio e si torna indietro. Due controlli rapidi scoprono quasi tutti gli errori: il modulo di un prodotto è il prodotto dei moduli, e la posizione nel quadrante deve accordarsi con l'angolo.
+@ Going from one form to the other has a cost, so it is best to decide beforehand. For a sum of products we stay in algebraic form. For a high power or a root we convert, operate in one step and come back. Two quick checks uncover almost all errors: the modulus of a product is the product of the moduli, and the position in the quadrant must agree with the angle.
+::: legge Radici $n$-esime ¦ $n$-th roots
+Un numero $re^{i\theta}$ diverso da zero ha esattamente $n$ radici $n$-esime: $\sqrt[n]r\;e^{i(\theta+2\pi k)/n}$ per $k=0,1,\dots,n-1$. Sono i vertici di un poligono regolare.
+@ A number $re^{i\theta}$ different from zero has exactly $n$ $n$-th roots: $\sqrt[n]r\;e^{i(\theta+2\pi k)/n}$ for $k=0,1,\dots,n-1$. They are the vertices of a regular polygon.
+:::
+::: lettura Le tre radici cubiche di meno otto ¦ The three cube roots of minus eight
+{{fig:radicicubiche}}
+---
+$$z_k=\parte{r}{\sqrt[3]{8}}\;e^{i\left(\parte{a}{\frac\pi3}+\parte{g}{\frac{2\pi}3k}\right)}$$
+[r] $\sqrt[3]8$ : la distanza dallo zero, $2$ per tutte e tre
+@ the distance from zero, $2$ for all three
+[a] $\tfrac\pi3$ : un terzo dell'angolo di $-8$, che è $\pi$
+@ one third of the angle of $-8$, which is $\pi$
+[g] $\tfrac{2\pi}3k$ : i giri completi, divisi per tre
+@ the full turns, divided by three
+:::
+::: legge Teorema fondamentale dell'algebra ¦ Fundamental theorem of algebra
+Ogni polinomio di grado $n\ge 1$ a coefficienti complessi ha $n$ radici complesse, contate con la loro molteplicità. Se i coefficienti sono reali, le radici che non sono reali vengono a coppie coniugate.
+@ Every polynomial of degree $n\ge 1$ with complex coefficients has $n$ complex roots, counted with their multiplicity. If the coefficients are real, the roots that are not real come in conjugate pairs.
+:::
+Anche la geometria del piano si scrive in fretta. $|z-w|$ è la distanza fra i punti $z$ e $w$, quindi $|z-w|=r$ è una circonferenza. $z+w$ è lo spostamento composto, e $\tfrac{z+w}2$ il punto medio. Moltiplicare $z-w$ per $e^{i\theta}$ e aggiungere $w$ ruota la figura attorno a $w$: così i programmi di disegno girano un'immagine attorno a un punto qualunque, con due operazioni.
+@ The geometry of the plane too is quickly written. $|z-w|$ is the distance between the points $z$ and $w$, hence $|z-w|=r$ is a circle. $z+w$ is the combined displacement, and $\tfrac{z+w}2$ the midpoint. Multiplying $z-w$ by $e^{i\theta}$ and adding $w$ turns the figure around $w$: this is how drawing programs turn an image around any point, with two operations.
+Con i complessi la ricerca finisce: per risolvere equazioni polinomiali nessun altro allargamento è necessario. Si paga un prezzo: fra numeri complessi la relazione «minore di» si perde, perché con un ordine compatibile con le operazioni ogni quadrato sarebbe positivo o nullo, e $i^2=-1$.
+@ With the complex numbers the search ends: to solve polynomial equations no further enlargement is needed. A price is paid: among complex numbers the relation “less than” is lost, because with an order compatible with the operations every square would be positive or zero, and $i^2=-1$.
+::: approfondimento Numeri immaginari per risposte reali ¦ Imaginary numbers for real answers
+Nel Cinquecento gli algebristi italiani trovarono una formula per le equazioni di terzo grado. Applicata a $x^3=15x+4$, che ha la soluzione $x=4$, la formula di Cardano dà $\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}$. Rafael Bombelli, un ingegnere che prosciugava paludi, ebbe il coraggio di trattare $\sqrt{-1}$ come un numero e verificò che $(2+i)^3=2+11i$. La somma diventa $(2+i)+(2-i)=4$. Il risultato è reale, la strada passa per i complessi, e nessuno trovò un modo di evitarla. Secoli dopo si capì perché: quando le tre soluzioni sono tutte reali, una formula con sole radici di numeri reali è impossibile.
+@ In the sixteenth century the Italian algebraists found a formula for equations of degree three. Applied to $x^3=15x+4$, which has the solution $x=4$, Cardano's formula gives $\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}$. Rafael Bombelli, an engineer who drained marshes, had the courage to treat $\sqrt{-1}$ as a number and checked that $(2+i)^3=2+11i$. The sum becomes $(2+i)+(2-i)=4$. The result is real, the road goes through the complex numbers, and nobody found a way to avoid it. Centuries later it was understood why: when the three solutions are all real, a formula with roots of real numbers alone is impossible.
+:::
+
+# dimostrazione
+**Gli angoli si sommano.** $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$, e le due parentesi sono $\cos(\alpha+\beta)$ e $\sin(\alpha+\beta)$. Per questo la scrittura $e^{i\theta}$ rispetta la regola delle potenze. La ragione per cui proprio il numero $e$ compare arriverà con la formula di Taylor. $\square$
+@ **Angles add.** $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$, and the two brackets are $\cos(\alpha+\beta)$ and $\sin(\alpha+\beta)$. This is why the notation $e^{i\theta}$ respects the rule of powers. The reason why the number $e$ appears will come with Taylor's formula. $\square$
+**Le radici sono $n$.** Si cerca $z=\rho e^{i\varphi}$ con $\rho^ne^{in\varphi}=re^{i\theta}$. I moduli danno $\rho=\sqrt[n]r$, gli angoli $n\varphi=\theta+2\pi k$. Aumentando $k$ di $n$ l'angolo $\varphi$ cresce di un giro intero, e si ritrova la stessa radice: le radici diverse sono $n$. $\square$
+@ **The roots are $n$.** We look for $z=\rho e^{i\varphi}$ with $\rho^ne^{in\varphi}=re^{i\theta}$. The moduli give $\rho=\sqrt[n]r$, the angles $n\varphi=\theta+2\pi k$. Increasing $k$ by $n$ the angle $\varphi$ grows by a whole turn, and we find the same root again: the different roots are $n$. $\square$
+**Coppie coniugate.** Il coniugato di una somma è la somma dei coniugati, e lo stesso vale per i prodotti. Se i coefficienti sono reali, $\overline{P(z)}=P(\bar z)$. Da $P(z)=0$ segue $P(\bar z)=0$. $\square$
+@ **Conjugate pairs.** The conjugate of a sum is the sum of the conjugates, and the same holds for products. If the coefficients are real, $\overline{P(z)}=P(\bar z)$. From $P(z)=0$ follows $P(\bar z)=0$. $\square$
+
+# esempi
+::: esempio Risolvere fino in fondo ¦ Solving all the way
+Trovare tutte le soluzioni di $x^3=-8$.
+@ Find all the solutions of $x^3=-8$.
+**La forma esponenziale.** $-8=8e^{i\pi}$.
+@ **The exponential form.** $-8=8e^{i\pi}$.
+**Gli angoli.** $\tfrac\pi3$, $\pi$, $\tfrac{5\pi}3$, tutti con modulo $2$.
+@ **The angles.** $\tfrac\pi3$, $\pi$, $\tfrac{5\pi}3$, all with modulus $2$.
+**In forma algebrica.** $1+i\sqrt3$, $-2$, $1-i\sqrt3$. La loro somma è zero, come deve essere: manca il termine in $x^2$.
+@ **In algebraic form.** $1+i\sqrt3$, $-2$, $1-i\sqrt3$. Their sum is zero, as it must be: the term in $x^2$ is missing.
+:::
+::: esempio Un'equazione con discriminante negativo ¦ An equation with negative discriminant
+Risolvere $x^2-4x+13=0$ e scomporre $x^3-3x^2+4x-2$.
+@ Solve $x^2-4x+13=0$ and factor $x^3-3x^2+4x-2$.
+**La prima.** $x=2\pm\sqrt{4-13}=2\pm3i$. Verifica: somma $4$, prodotto $4+9=13$.
+@ **The first.** $x=2\pm\sqrt{4-13}=2\pm3i$. Check: sum $4$, product $4+9=13$.
+**La seconda.** $x=1$ è una radice. Dividendo resta $x^2-2x+2$, con radici $1\pm i$.
+@ **The second.** $x=1$ is a root. Dividing leaves $x^2-2x+2$, with roots $1\pm i$.
+**La scomposizione.** $(x-1)(x-1-i)(x-1+i)$; con soli numeri reali ci si ferma a $(x-1)(x^2-2x+2)$.
+@ **The factorisation.** $(x-1)(x-1-i)(x-1+i)$; with real numbers alone we stop at $(x-1)(x^2-2x+2)$.
+:::
+::: esempio Una conchiglia ¦ A shell
+Un punto parte da $1$ e a ogni passo viene moltiplicato per $q=0{,}9\,e^{i\pi/6}$. Dove si trova dopo dodici passi? Quanto è lungo in tutto il percorso, se continua per sempre?
+@ A point starts from $1$ and at every step is multiplied by $q=0.9\,e^{i\pi/6}$. Where is it after twelve steps? How long is the whole path, if it goes on forever?
+**Dopo dodici passi.** L'angolo è $12\cdot 30°=360°$: di nuovo sulla semiretta di partenza, a distanza $0{,}9^{12}\approx 0{,}282$ da zero.
+@ **After twelve steps.** The angle is $12\cdot 30°=360°$: back on the starting half-line, at distance $0.9^{12}\approx 0.282$ from zero.
+**Un passo.** Lo spostamento da $q^n$ a $q^{n+1}$ è $q^n(q-1)$, lungo $0{,}9^n\,|q-1|$. Si trova $|q-1|\approx 0{,}501$.
+@ **One step.** The displacement from $q^n$ to $q^{n+1}$ is $q^n(q-1)$, of length $0.9^n\,|q-1|$. We find $|q-1|\approx 0.501$.
+**Il percorso.** Ogni passo è nove decimi del precedente: in tutto $\tfrac{0{,}501}{1-0{,}9}\approx 5{,}01$. Infiniti passi, una strada finita, e una spirale attorno allo zero.
+@ **The path.** Every step is nine tenths of the previous one: in all $\tfrac{0.501}{1-0.9}\approx 5.01$. Infinitely many steps, a finite road, and a spiral around zero.
+:::
+::: esempio Formule da non ricordare ¦ Formulas you need not remember
+Ricavare $\cos3\theta$ in funzione di $\cos\theta$.
+@ Obtain $\cos3\theta$ in terms of $\cos\theta$.
+**L'idea.** $(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$: la parte reale di sinistra è ciò che si cerca.
+@ **The idea.** $(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$: the real part of the left side is what we want.
+**Lo sviluppo.** Con $c=\cos\theta$ e $s=\sin\theta$ la parte reale è $c^3-3cs^2$.
+@ **The expansion.** With $c=\cos\theta$ and $s=\sin\theta$ the real part is $c^3-3cs^2$.
+**Il risultato.** Sostituendo $s^2=1-c^2$: $\cos3\theta=4\cos^3\theta-3\cos\theta$.
+@ **The result.** Substituting $s^2=1-c^2$: $\cos3\theta=4\cos^3\theta-3\cos\theta$.
+:::
+Il programma trova le radici di un numero qualsiasi e controlla la loro somma.
+@ The program finds the roots of any number and checks their sum.
+```python Radici n-esime ¦ n-th roots
+from cmath import exp, phase, pi
+
+def ⟦radici¦roots⟧(z, n):
+    r, a = abs(z), phase(z)
+    return [r ** (1 / n) * exp(1j * (a + 2 * pi * k) / n) for k in range(n)]
+
+for z, n in [(-8, 3), (1, 5), (16j, 4)]:
+    R = ⟦radici¦roots⟧(z, n)
+    print(f"z = {z}, n = {n}")
+    print("  ", "  ".join(f"{w.real:.3f}{w.imag:+.3f}i" for w in R))
+    print("   ⟦somma¦sum⟧", round(abs(sum(R)), 12), " ⟦errore massimo¦largest error⟧ < 1e-13:", max(abs(w ** n - z) for w in R) < 1e-13)
+>>> uscita
+z = -8, n = 3
+   1.000+1.732i  -2.000+0.000i  1.000-1.732i
+⟦   somma 0.0  errore massimo < 1e-13: True¦   sum 0.0  largest error < 1e-13: True⟧
+z = 1, n = 5
+   1.000+0.000i  0.309+0.951i  -0.809+0.588i  -0.809-0.588i  0.309-0.951i
+⟦   somma 0.0  errore massimo < 1e-13: True¦   sum 0.0  largest error < 1e-13: True⟧
+z = 16j, n = 4
+   1.848+0.765i  -0.765+1.848i  -1.848-0.765i  0.765-1.848i
+⟦   somma 0.0  errore massimo < 1e-13: True¦   sum 0.0  largest error < 1e-13: True⟧
+```
+
+# errori
+::: errore Leggere l'angolo soltanto con l'arcotangente ¦ Reading the angle only with the arctangent
+$\arctan\tfrac yx$ dà lo stesso valore per $1+i$ e per $-1-i$, che puntano in direzioni opposte. Bisogna guardare il quadrante; nei programmi si usa `atan2(y, x)`.
+@ $\arctan\tfrac yx$ gives the same value for $1+i$ and for $-1-i$, which point in opposite directions. We must look at the quadrant; in programs we use `atan2(y, x)`.
+:::
+::: errore Usare le regole delle radici con i numeri negativi ¦ Using the rules of roots with negative numbers
+$\sqrt{-1}\cdot\sqrt{-1}=i\cdot i=-1$, mentre $\sqrt{(-1)(-1)}=1$. La regola $\sqrt a\sqrt b=\sqrt{ab}$ vale per numeri positivi o nulli.
+@ $\sqrt{-1}\cdot\sqrt{-1}=i\cdot i=-1$, while $\sqrt{(-1)(-1)}=1$. The rule $\sqrt a\sqrt b=\sqrt{ab}$ holds for positive or zero numbers.
+:::
+::: errore Fermarsi alla prima radice ¦ Stopping at the first root
+Il calcolatore restituisce una sola radice cubica di $-8$, e spesso sceglie $1+1{,}732i$ al posto di $-2$. Le altre si ottengono ruotando di $120°$.
+@ A computer returns a single cube root of $-8$, and often chooses $1+1.732i$ instead of $-2$. The others are obtained by turning by $120°$.
+:::
+
+# esercizi
+::: esercizio Da una forma all'altra ¦ From one form to the other [base]
+Scrivi $3+4i$ e $-1+i$ in forma esponenziale, e $2e^{i\pi/6}$ in forma algebrica.
+@ Write $3+4i$ and $-1+i$ in exponential form, and $2e^{i\pi/6}$ in algebraic form.
+>>> soluzione
+**Le prime due.** $3+4i=5e^{i\theta}$ con $\theta\approx 53{,}1°$, cioè $0{,}927$ radianti. $-1+i=\sqrt2\,e^{i3\pi/4}$: secondo quadrante, $135°$.
+@ **The first two.** $3+4i=5e^{i\theta}$ with $\theta\approx 53.1°$, that is $0.927$ radians. $-1+i=\sqrt2\,e^{i3\pi/4}$: second quadrant, $135°$.
+---
+**L'ultima.** $2\cos30°+2i\sin30°=\sqrt3+i$.
+@ **The last.** $2\cos30°+2i\sin30°=\sqrt3+i$.
+:::
+::: esercizio Dividere ¦ Dividing [base]
+Calcola $\dfrac{3+i}{1-2i}$ e controlla il risultato con i moduli.
+@ Calculate $\dfrac{3+i}{1-2i}$ and check the result with the moduli.
+>>> soluzione
+**Il coniugato.** $\dfrac{(3+i)(1+2i)}{1+4}=\dfrac{3+6i+i-2}5=\dfrac{1+7i}5$.
+@ **The conjugate.** $\dfrac{(3+i)(1+2i)}{1+4}=\dfrac{3+6i+i-2}5=\dfrac{1+7i}5$.
+---
+**Il controllo.** $\dfrac{\sqrt{10}}{\sqrt5}=\sqrt2$ e $\dfrac{\sqrt{50}}5=\sqrt2$.
+@ **The check.** $\dfrac{\sqrt{10}}{\sqrt5}=\sqrt2$ and $\dfrac{\sqrt{50}}5=\sqrt2$.
+:::
+::: esercizio Quattro vertici ¦ Four vertices [medio]
+Trova le quattro soluzioni di $x^4=-4$ e scomponi $x^4+4$ in due polinomi di secondo grado a coefficienti interi.
+@ Find the four solutions of $x^4=-4$ and factor $x^4+4$ into two polynomials of degree two with integer coefficients.
+>>> soluzione
+**Le radici.** Modulo $\sqrt[4]4=\sqrt2$, angoli $45°$, $135°$, $225°$, $315°$: $\pm1\pm i$.
+@ **The roots.** Modulus $\sqrt[4]4=\sqrt2$, angles $45°$, $135°$, $225°$, $315°$: $\pm1\pm i$.
+---
+**Le coppie.** $1\pm i$ danno $x^2-2x+2$; $-1\pm i$ danno $x^2+2x+2$.
+@ **The pairs.** $1\pm i$ give $x^2-2x+2$; $-1\pm i$ give $x^2+2x+2$.
+---
+**La verifica.** $(x^2+2)^2-(2x)^2=x^4+4$.
+@ **The check.** $(x^2+2)^2-(2x)^2=x^4+4$.
+:::
+::: esercizio Il seno e il coseno dagli esponenziali ¦ Sine and cosine from exponentials [medio]
+Dimostra che $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ e usalo per scrivere $\cos^2\theta$ senza quadrati.
+@ Prove that $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ and use it to write $\cos^2\theta$ without squares.
+>>> soluzione
+**La prima.** $e^{-i\theta}$ è il coniugato di $e^{i\theta}$: sommando, le parti immaginarie si cancellano e resta $2\cos\theta$.
+@ **The first.** $e^{-i\theta}$ is the conjugate of $e^{i\theta}$: adding, the imaginary parts cancel and $2\cos\theta$ remains.
+---
+**Il quadrato.** $\dfrac{e^{2i\theta}+2+e^{-2i\theta}}4=\dfrac{1+\cos2\theta}2$.
+@ **The square.** $\dfrac{e^{2i\theta}+2+e^{-2i\theta}}4=\dfrac{1+\cos2\theta}2$.
+---
+**L'uso.** Questa forma si integra subito, e tornerà nelle serie di Fourier.
+@ **The use.** This form can be integrated at once, and will return in Fourier series.
+:::
+::: esercizio Le radici dell'unità si annullano ¦ The roots of unity cancel [avanzato]
+Sia $\omega=e^{2\pi i/n}$. Dimostra che $1+\omega^k+\omega^{2k}+\dots+\omega^{(n-1)k}$ vale $n$ se $k$ è multiplo di $n$ e zero negli altri casi. Perché è utile?
+@ Let $\omega=e^{2\pi i/n}$. Prove that $1+\omega^k+\omega^{2k}+\dots+\omega^{(n-1)k}$ is $n$ if $k$ is a multiple of $n$ and zero in the other cases. Why is it useful?
+>>> soluzione
+**Il caso semplice.** Se $k$ è multiplo di $n$, $\omega^k=1$ e si sommano $n$ uni.
+@ **The simple case.** If $k$ is a multiple of $n$, $\omega^k=1$ and we add $n$ ones.
+---
+**Gli altri.** Sia $q=\omega^k\neq 1$. La somma $S$ soddisfa $qS=S$, perché moltiplicare per $q$ sposta ogni termine sul seguente e l'ultimo torna al primo, dato che $q^n=1$. Quindi $(q-1)S=0$ e $S=0$.
+@ **The others.** Let $q=\omega^k\neq 1$. The sum $S$ satisfies $qS=S$, because multiplying by $q$ moves every term to the next and the last returns to the first, since $q^n=1$. Hence $(q-1)S=0$ and $S=0$.
+---
+**A che cosa serve.** Frecce disposte in modo regolare si cancellano, a meno che puntino tutte dalla stessa parte. È il filtro su cui si reggono la trasformata di Fourier discreta e l'algoritmo quantistico di Shor.
+@ **What it is for.** Arrows placed regularly cancel, unless they all point the same way. It is the filter on which the discrete Fourier transform and Shor's quantum algorithm rest.
+:::
+
+# domande
+::: domanda Il verso di una moltiplicazione ¦ The direction of a multiplication
+Moltiplicare per $-i$ ruota ogni freccia di:
+@ Multiplying by $-i$ turns every arrow by:
+( ) $90°$ in senso antiorario. | È l'effetto di $i$.
+@ $90°$ anticlockwise. | That is the effect of $i$.
+(x) $90°$ in senso orario. | $-i=e^{-i\pi/2}$: angolo negativo, modulo $1$.
+@ $90°$ clockwise. | $-i=e^{-i\pi/2}$: negative angle, modulus $1$.
+( ) $180°$. | È l'effetto di $-1$.
+@ $180°$. | That is the effect of $-1$.
+:::
+::: domanda Radici di un polinomio reale ¦ Roots of a real polynomial
+Un polinomio di terzo grado a coefficienti reali ha la radice $2+i$. Quali sono le altre?
+@ A polynomial of degree three with real coefficients has the root $2+i$. What are the others?
+(x) $2-i$ e un numero reale. | Le radici fuori dalla retta reale vanno a coppie, quindi la terza sta sulla retta.
+@ $2-i$ and a real number. | Roots off the real line come in pairs, so the third lies on the line.
+( ) $-2-i$ e un numero reale. | La coppia è formata dal coniugato, che cambia segno alla sola parte immaginaria.
+@ $-2-i$ and a real number. | The pair is formed by the conjugate, which changes the sign of the imaginary part alone.
+( ) Altri due numeri complessi qualunque. | I coefficienti reali legano le radici fra loro.
+@ Any two other complex numbers. | The real coefficients tie the roots to one another.
+:::
+::: domanda Una potenza grande ¦ A large power
+Quanto vale $i^{2026}$?
+@ What is $i^{2026}$?
+( ) $1$ | Servirebbe un esponente multiplo di $4$, e $2026=4\cdot506+2$.
+@ $1$ | The exponent would have to be a multiple of $4$, and $2026=4\cdot506+2$.
+( ) $i$ | È il caso di resto $1$.
+@ $i$ | That is the case of remainder $1$.
+(x) $-1$ | Le potenze di $i$ si ripetono ogni quattro, e il resto è $2$.
+@ $-1$ | The powers of $i$ repeat every four, and the remainder is $2$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Nel prodotto i moduli si moltiplicano e gli angoli si sommano.
+@ In a product the moduli multiply and the angles add.
+- Le radici $n$-esime sono $n$, ai vertici di un poligono regolare.
+@ The $n$-th roots are $n$, at the vertices of a regular polygon.
+- Ogni polinomio di grado $n$ ha $n$ radici complesse; con coefficienti reali vengono a coppie coniugate.
+@ Every polynomial of degree $n$ has $n$ complex roots; with real coefficients they come in conjugate pairs.
+- La trigonometria sta tutta in $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
+@ The whole of trigonometry lies in $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
+:::
+**Prima di questa lezione**: [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
+@ **Before this lesson**: [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**Dopo questa lezione**: [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4); [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1).
+@ **After this lesson**: [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4); [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**Per approfondire**: T. Needham, *Visual Complex Analysis*, il capitolo 1; R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 2.
+@ **Further reading**: T. Needham, *Visual Complex Analysis*, chapter 1; R. Courant and H. Robbins, *What Is Mathematics?*, chapter 2.

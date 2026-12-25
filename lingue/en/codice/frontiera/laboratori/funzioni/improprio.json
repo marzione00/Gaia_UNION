@@ -1,0 +1,11 @@
+{
+ "Un’area senza fine": "An endless area",
+ "fine b": "end b",
+ "area fra a e b": "area between a and b",
+ "altezza in b": "height at b",
+ "valore limite": "limiting value",
+ "quanto manca": "what is missing",
+ "Fino a b = {0} l’area vale {1}": "Up to b = {0} the area is {1}",
+ "{0}: mancano {1} al valore {2}.": "{0}: {1} short of the value {2}.",
+ "{0}, e continua a crescere: spostando b cresce oltre ogni valore.": "{0}, and it keeps growing: moving b makes it grow beyond any value."
+}

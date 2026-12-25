@@ -120,16 +120,34 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | raggio di convergenza | radius of convergence |
 | problema di Cauchy | initial value problem |
 | variabili separabili, fattore integrante | separable, integrating factor |
+| campo di pendenze | slope field |
+| smorzamento, risonanza, a regime | damping, resonance, steady state |
+| armonica, onda quadra, dente di sega | harmonic, square wave, sawtooth wave |
 | derivata parziale, direzionale | partial, directional derivative |
+| piano tangente, differenziabile | tangent plane, differentiable |
+| regola della catena, funzione implicita | chain rule, implicit function |
+| retropropagazione | backpropagation |
 | gradiente, matrice hessiana, matrice jacobiana | gradient, Hessian matrix, Jacobian matrix |
 | curva di livello | level curve |
 | moltiplicatore di Lagrange | Lagrange multiplier |
-| punto di sella | saddle point |
+| punto critico, punto di sella | critical point, saddle point |
+| discesa lungo il gradiente, passo | gradient descent, step |
+| vincolo attivo, inattivo | active, inactive constraint |
+| inerzia (nella discesa) | momentum |
+| integrale doppio, regione semplice | double integral, simple region |
+| ordine di integrazione | order of integration |
 | cambio di variabili | change of variables |
-| ascissa curvilinea | arc length parameter |
-| integrale di linea, flusso | line integral, flux |
+| elemento di area | area element |
+| baricentro, momento d'inerzia | centre of mass, moment of inertia |
+| curva parametrica, rapidità | parametric curve, speed |
+| curvatura, cerchio osculatore | curvature, osculating circle |
+| parametro naturale | natural parameter |
+| superficie parametrica, vettore normale | parametric surface, normal vector |
+| lavoro lungo una curva, circolazione, flusso | work along a curve, circulation, flux |
 | campo conservativo, potenziale | conservative field, potential |
 | rotore, divergenza | curl, divergence |
+| teorema della divergenza, di Stokes, di Green | divergence theorem, Stokes's theorem, Green's theorem |
+| equazione del calore | heat equation |
 
 ## Informatica
 

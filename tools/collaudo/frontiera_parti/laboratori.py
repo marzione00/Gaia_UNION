@@ -386,6 +386,131 @@ async def entropia(v):
     await v.scatto('entropia')
 
 
+async def _corsa(v, quale, valore):
+    """Porta un cursore a un valore, come farebbe il dito."""
+    await (
+        v.pg.locator('.lab-dose input[type=range]')
+        .nth(quale)
+        .evaluate(
+            """(x, valore) => {
+            x.value = valore;
+            x.dispatchEvent(new Event('input', { bubbles: true }));
+        }""",
+            str(valore),
+        )
+    )
+    await v.pg.wait_for_timeout(60)
+
+
+# Un numero che manca, o un disegno rimasto vuoto.
+GUASTI = """() => {
+    const lab = document.querySelector('.lab'), difetti = [];
+    if (/NaN|undefined|null/.test(lab.textContent)) difetti.push(lab.textContent.match(/.{0,40}(NaN|undefined|null)/)[0]);
+    if (lab.querySelector('.lab-piano').childElementCount < 4) difetti.push('disegno vuoto');
+    for (const p of lab.querySelectorAll('.lab-piano path'))
+        if (/NaN|undefined/.test(p.getAttribute('d'))) difetti.push('tracciato: ' + p.getAttribute('d').slice(0, 40));
+    return difetti.slice(0, 4);
+}"""
+
+
+async def _banco(v, laboratorio, prove):
+    """Un laboratorio di analisi con tutti i suoi strumenti: ogni scelta si disegna, e ogni strumento passa la sua prova."""
+    pg = v.pg
+    await v.apri(laboratorio)
+    await v.comune(laboratorio)
+    strumenti = pg.locator('.lab-strumento select')
+    quanti = await strumenti.locator('option').count() if await strumenti.count() else 1
+    v.check(f'{laboratorio}, gli strumenti sono {len(prove)}', quanti == len(prove), quanti)
+    for k, prova in enumerate(prove):
+        if quanti > 1:
+            await strumenti.select_option(str(k))
+            await pg.wait_for_timeout(400)
+        guasti = await pg.evaluate(GUASTI)
+        esempi = pg.locator('.lab-comandi .lab-campo:not(.lab-strumento) select').first
+        if await esempi.count():
+            for voce in await esempi.locator('option').evaluate_all('x => x.map(o => o.value)'):
+                await esempi.select_option(voce)
+                await pg.wait_for_timeout(60)
+                guasti += await pg.evaluate(GUASTI)
+                v.testi.append(await pg.evaluate(TESTO))
+            await esempi.select_option(index=0)
+        v.check(f'{laboratorio}, strumento {k + 1}, ogni esempio si disegna', not guasti, guasti)
+        await prova(v, f'{laboratorio}, strumento {k + 1}')
+        v.testi.append(await pg.evaluate(TESTO))
+        await v.scatto(f'{laboratorio}-{k + 1}')
+
+
+def _dopo(gesti, atteso, dove='conti'):
+    """Una prova: qualche cursore spostato, poi un testo che deve comparire fra i conti o nella frase."""
+
+    async def prova(v, nome):
+        for quale, valore in gesti:
+            await _corsa(v, quale, valore)
+        trovato = punto(await (v.conti() if dove == 'conti' else v.esito())).replace('−', '-')
+        v.check(f'{nome}, si legge {atteso}', atteso in trovato, trovato)
+
+    return prova
+
+
+async def successioni(v):
+    """Una fascia stretta attorno al limite, poi le somme parziali."""
+    await _banco(v, 'successioni', [_dopo([(0, -1)], 'N = 11', 'esito'), _dopo([], '40', 'esito')])
+
+
+async def funzioni(v):
+    """I sei strumenti: limite, secante, studio, Taylor, area, area senza fine."""
+    prove = [
+        _dopo([], '0.3', 'esito'),
+        _dopo([], '3.5'),
+        _dopo([], '-0.4'),
+        _dopo([], '1.5'),
+        _dopo([], '0.3281'),
+        _dopo([], '0.6667'),
+    ]
+    await _banco(v, 'funzioni', prove)
+
+
+async def fourier(v):
+    """Con una sola armonica si vede la fondamentale."""
+    await _banco(v, 'fourier', [_dopo([], '%')])
+
+
+async def pendenze(v):
+    """La logistica arriva vicino a uno; i due oscillatori si smorzano o vanno a regime."""
+    await _banco(v, 'pendenze', [_dopo([], '0.997'), _dopo([], '0.016'), _dopo([], '1.322')])
+
+
+async def livelli(v):
+    """Il gradiente della conca, la discesa che arriva, il massimo sul cerchio."""
+    prove = [
+        _dopo([], '1.5|2|2.5'),
+        _dopo([(1, 60)], '15.25|0|(0; 0)|0'),
+        _dopo([(0, 0.1762)], '2.236'),
+    ]
+    await _banco(v, 'livelli', prove)
+
+
+async def doppi(v):
+    """Una colonna sola, tutte le fette, una cella polare."""
+    prove = [
+        _dopo([(0, 1)], '3.5|3.3333'),
+        _dopo([(0, 1)], '0.0417|0.0417'),
+        _dopo([(0, 1)], '1.8|1.8'),
+    ]
+    await _banco(v, 'doppi', prove)
+
+
+async def campi(v):
+    """La punta dell'ellisse, la sfera, il giro nel gorgo, il fiume che fa girare un mulinello."""
+    prove = [
+        _dopo([(0, 0)], '|2|0.5'),
+        _dopo([], '12.5664'),
+        _dopo([(0, 1)], '6.283|6.283'),
+        _dopo([], '-1|-1'),
+    ]
+    await _banco(v, 'campi', prove)
+
+
 TUTTI = [
     autovettori,
     ricorsione,
@@ -401,4 +526,11 @@ TUTTI = [
     congiunte,
     campioni,
     entropia,
+    successioni,
+    funzioni,
+    fourier,
+    pendenze,
+    livelli,
+    doppi,
+    campi,
 ]

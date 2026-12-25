@@ -1,0 +1,292 @@
+unit: limiti-e-continuita-4
+titolo: Soluzioni garantite e salti pericolosi ¦ Guaranteed solutions and dangerous jumps
+sottotitolo: Che cosa la continuità assicura prima di fare un solo conto, e che cosa succede dove manca ¦ What continuity ensures before a single calculation, and what happens where it is missing
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un tavolo che traballa ¦ A wobbly table
+Un tavolo quadrato con quattro gambe uguali traballa su un pavimento irregolare. Prima di cercare un cartoncino, prova a ruotarlo. Entro un quarto di giro c'è sempre una posizione in cui tutte le gambe toccano terra. Come si può esserne certi senza conoscere il pavimento?
+@ A square table with four equal legs wobbles on an uneven floor. Before looking for a piece of card, try turning it. Within a quarter of a turn there is always a position in which all the legs touch the ground. How can we be certain without knowing the floor?
+:::
+La risposta sta in un teorema che si riassume così: una grandezza che varia con continuità e passa da negativa a positiva si annulla lungo la strada. Il pavimento può avere qualunque forma, purché privo di gradini. I teoremi di questa lezione hanno tutti questo carattere: garantiscono che qualcosa **esiste**. Per chi progetta algoritmi sono preziosi, perché cercare una soluzione ha senso soltanto se c'è. E per ciascuno si vedrà che cosa si rompe quando la continuità manca.
+@ The answer lies in a theorem that can be summed up like this: a quantity that varies continuously and goes from negative to positive vanishes along the way. The floor can have any shape, provided it has no steps. The theorems of this lesson all have this character: they guarantee that something **exists**. For those who design algorithms they are precious, because looking for a solution makes sense only if there is one. And for each we shall see what breaks when continuity is missing.
+
+# idea
+::: idea Per cambiare riva bisogna attraversare il fiume ¦ To change bank you must cross the river
+Chi parte dalla riva sinistra, arriva sulla destra e cammina senza salti, prima o poi è in mezzo all'acqua. Sapere quando richiede un calcolo; sapere che accade, soltanto la continuità del cammino.
+@ Whoever starts from the left bank, arrives on the right one and walks without jumps, sooner or later is in the middle of the water. Knowing when requires a calculation; knowing that it happens, only the continuity of the walk.
+:::
+Chi sale in montagna un giorno e scende il giorno dopo per lo stesso sentiero, partendo alla stessa ora, passa in un certo punto alla stessa ora nei due giorni. Basta immaginare le due camminate nello stesso giorno, con due persone: devono incontrarsi.
+@ Whoever climbs a mountain one day and descends the next along the same path, starting at the same time, passes a certain point at the same time on both days. It is enough to imagine the two walks on the same day, with two people: they must meet.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Si parla di una quantità sola che cambia segno. Per due quantità insieme il ragionamento va rifatto in un altro modo: nel piano si può passare da un lato all'altro di un punto girandogli attorno.
+@ We are speaking of a single quantity that changes sign. For two quantities together the argument must be redone in another way: in the plane we can go from one side of a point to the other by walking around it.
+- Il cammino avviene sulla retta reale. Fra le sole frazioni si passa da $x^2<2$ a $x^2>2$ senza mai toccare $x^2=2$: serve la completezza.
+@ The walk takes place on the real line. Among fractions alone we go from $x^2<2$ to $x^2>2$ without ever touching $x^2=2$: completeness is needed.
+
+# esperimento
+::: previsione Due temperature uguali ¦ Two equal temperatures
+Lungo l'equatore, in questo istante, esistono due punti diametralmente opposti con la stessa temperatura?
+@ Along the equator, at this instant, are there two diametrically opposite points with the same temperature?
+( ) È possibile, per coincidenza.
+@ It is possible, by coincidence.
+(x) Sì, sempre.
+@ Yes, always.
+( ) Soltanto agli equinozi.
+@ Only at the equinoxes.
+( ) No: da una parte è giorno e dall'altra notte.
+@ No: on one side it is day and on the other night.
+>>> esito
+Sia $d$ la differenza fra la temperatura in un punto e quella nel punto opposto. Facendo mezzo giro i due punti si scambiano, e $d$ cambia segno. Variando con continuità, $d$ passa per zero. L'argomento vale per qualunque grandezza continua: pressione, umidità, altitudine.
+@ Let $d$ be the difference between the temperature at a point and that at the opposite point. Going half way round the two points swap, and $d$ changes sign. Varying continuously, $d$ passes through zero. The argument holds for any continuous quantity: pressure, humidity, altitude.
+:::
+::: laboratorio funzioni
+{"vista":"studio","f":"x^3-x-1","x":[-2,2],"c":1,"scelte":[{"nome":"x³ − x − 1","f":"x^3-x-1","x":[-2,2],"c":1},{"nome":"cos x − x","f":"cos(x)-x","x":[-2,2],"c":0},{"nome":"eˣ − 3x","f":"exp(x)-3*x","x":[-1,2.2],"c":0}]}
+---
+Sposta il punto e leggi il valore di $f$. Fra quali due valori di $x$ vicini il segno cambia? Per la terza funzione conta quante volte attraversa lo zero, e trova intervalli che isolano ogni soluzione.
+@ Move the point and read the value of $f$. Between which two nearby values of $x$ does the sign change? For the third function count how many times it crosses zero, and find intervals that isolate each solution.
+:::
+La prima cambia segno una volta, fra $1{,}3$ e $1{,}35$. La seconda una volta, vicino a $0{,}74$. La terza vale $1$ in $0$, è negativa in $1$ e di nuovo positiva in $2$: due cambi di segno, due soluzioni, $0{,}62$ e $1{,}51$. Guardando soltanto gli estremi, $0$ e $2$, entrambi positivi, le due soluzioni passerebbero inosservate. Il teorema garantisce una soluzione dove il segno cambia, e tace dove resta uguale.
+@ The first changes sign once, between $1.3$ and $1.35$. The second once, near $0.74$. The third is $1$ at $0$, is negative at $1$ and positive again at $2$: two changes of sign, two solutions, $0.62$ and $1.51$. Looking only at the ends, $0$ and $2$, both positive, the two solutions would go unnoticed. The theorem guarantees a solution where the sign changes, and is silent where it stays the same.
+
+# formalismo
+::: legge Teorema degli zeri ¦ Zero theorem
+Se $f$ è continua su $[a,b]$ e $f(a)$, $f(b)$ hanno segni opposti, esiste $c$ fra $a$ e $b$ con $f(c)=0$. Più in generale $f$ assume tutti i valori compresi fra $f(a)$ e $f(b)$.
+@ If $f$ is continuous on $[a,b]$ and $f(a)$, $f(b)$ have opposite signs, there is $c$ between $a$ and $b$ with $f(c)=0$. More generally $f$ takes all the values between $f(a)$ and $f(b)$.
+:::
+::: legge Teorema di Weierstrass ¦ Weierstrass's theorem
+Una funzione continua su un intervallo chiuso e limitato ha un massimo e un minimo.
+@ A function continuous on a closed and bounded interval has a maximum and a minimum.
+:::
+::: lettura Un segno che cambia ¦ A changing sign
+{{fig:zeri}}
+---
+$$\parte{a}{f(a)<0}\;,\quad\parte{b}{f(b)>0}\;\;\Longrightarrow\;\;\text{⟦esiste ¦there is ⟧}\parte{c}{c}\;:\;f(c)=0$$
+[a] $f(a)<0$ : si parte sotto l'asse
+@ we start below the axis
+[b] $f(b)>0$ : si arriva sopra, senza staccare la matita
+@ we arrive above, without lifting the pencil
+[c] $c$ : almeno un attraversamento: potrebbero essere tre, o cinque
+@ at least one crossing: there might be three, or five
+:::
+Ogni ipotesi è necessaria, e la tabella mostra che cosa si perde.
+@ Every assumption is necessary, and the table shows what is lost.
+| Ipotesi tolta | Esempio | Che cosa succede |
+@ | Assumption removed | Example | What happens |
+|---|---|---|
+| continuità, per gli zeri | $\operatorname{sgn}x+\tfrac12$ su $[-1,1]$ | cambia segno senza annullarsi |
+@ | continuity, for zeros | $\operatorname{sgn}x+\tfrac12$ on $[-1,1]$ | it changes sign without vanishing |
+| intervallo chiuso | $x$ su $(0,1)$ | massimo e minimo mancano |
+@ | closed interval | $x$ on $(0,1)$ | maximum and minimum are missing |
+| intervallo limitato | $\arctan x$ su $\mathbb R$ | estremo superiore $\tfrac\pi2$, mai raggiunto |
+@ | bounded interval | $\arctan x$ on $\mathbb R$ | supremum $\tfrac\pi2$, never reached |
+| continuità, per il massimo | $x-\lfloor x\rfloor$ su $[0,1]$ | si avvicina a $1$ e ricade a $0$ |
+@ | continuity, for the maximum | $x-\lfloor x\rfloor$ on $[0,1]$ | it approaches $1$ and drops back to $0$ |
+Dal teorema degli zeri discende un risultato sui punti fissi: una funzione continua da $[a,b]$ in $[a,b]$ ne ha almeno uno. Basta applicare il teorema a $g(x)=f(x)-x$, che è positiva o nulla in $a$ e negativa o nulla in $b$. Le contrazioni ne avevano uno solo e un metodo per trovarlo; qui si sa soltanto che c'è.
+@ From the zero theorem follows a result on fixed points: a continuous function from $[a,b]$ to $[a,b]$ has at least one. It is enough to apply the theorem to $g(x)=f(x)-x$, which is positive or zero at $a$ and negative or zero at $b$. Contractions had a single one and a method for finding it; here we know only that it is there.
+::: approfondimento L'asino indeciso ¦ The undecided donkey
+La continuità ha anche un risvolto scomodo. Un dispositivo deve decidere fra due uscite, $0$ e $1$, in base a un ingresso che varia con continuità, e deve farlo entro un tempo fissato. Se il suo stato dopo quel tempo dipende in modo continuo dall'ingresso, e per ingressi bassi vale $0$, per ingressi alti $1$, allora esiste un ingresso per cui vale $\tfrac12$: il dispositivo è ancora indeciso. Gli ingegneri elettronici conoscono il fenomeno con il nome di metastabilità, e lo incontrano ogni volta che un segnale arriva nell'istante in cui un circuito lo sta leggendo. Eliminarlo è impossibile. Si può renderlo raro, aspettando un po' di più: la probabilità di restare indecisi si dimezza a ogni breve attesa. È la versione moderna dell'asino di Buridano, fermo fra due mucchi di fieno identici.
+@ Continuity also has an awkward side. A device must decide between two outputs, $0$ and $1$, on the basis of an input that varies continuously, and must do so within a fixed time. If its state after that time depends continuously on the input, and for low inputs it is $0$, for high inputs $1$, then there is an input for which it is $\tfrac12$: the device is still undecided. Electronic engineers know the phenomenon by the name of metastability, and meet it every time a signal arrives at the instant when a circuit is reading it. Eliminating it is impossible. It can be made rare, by waiting a little longer: the probability of remaining undecided halves with every short wait. It is the modern version of Buridan's donkey, standing still between two identical heaps of hay.
+:::
+
+# dimostrazione
+**Il teorema degli zeri.** Si divide $[a,b]$ a metà e si tiene la metà in cui i segni agli estremi sono opposti; se nel punto medio $f$ vale zero si è finito. Si ottengono intervalli incastrati $[a_n,b_n]$, che stringono un punto $c$, con $f(a_n)\le0\le f(b_n)$. Per continuità $f(a_n)\to f(c)$ e $f(b_n)\to f(c)$, quindi $f(c)\le0\le f(c)$. $\square$
+@ **The zero theorem.** We divide $[a,b]$ in half and keep the half in which the signs at the ends are opposite; if at the midpoint $f$ is zero we are done. We obtain nested intervals $[a_n,b_n]$, tightening on a point $c$, with $f(a_n)\le0\le f(b_n)$. By continuity $f(a_n)\to f(c)$ and $f(b_n)\to f(c)$, hence $f(c)\le0\le f(c)$. $\square$
+**Weierstrass.** Sia $M=\sup f$, per ora anche infinito, e si scelgano punti $x_n$ con $f(x_n)\to M$. Per Bolzano-Weierstrass una sottosuccessione tende a un punto $c$, che sta in $[a,b]$ perché l'intervallo è chiuso. Per continuità i valori tendono a $f(c)$. Quindi $M=f(c)$: è finito ed è raggiunto. $\square$
+@ **Weierstrass.** Let $M=\sup f$, for now possibly infinite, and choose points $x_n$ with $f(x_n)\to M$. By Bolzano-Weierstrass a subsequence tends to a point $c$, which lies in $[a,b]$ because the interval is closed. By continuity the values tend to $f(c)$. Hence $M=f(c)$: it is finite and it is reached. $\square$
+**Il tavolo.** Si tengano a terra due gambe opposte, e sia $h(\theta)$ l'altezza delle altre due sul pavimento, contata con segno, quando il tavolo è ruotato di $\theta$. Dopo un quarto di giro le coppie si scambiano i ruoli e il segno si inverte. Se il pavimento è continuo e poco ripido, $h$ varia con continuità, e da qualche parte è zero. $\square$
+@ **The table.** Keep two opposite legs on the ground, and let $h(\theta)$ be the height of the other two above the floor, counted with sign, when the table is turned by $\theta$. After a quarter of a turn the pairs swap roles and the sign is reversed. If the floor is continuous and not too steep, $h$ varies continuously, and somewhere it is zero. $\square$
+
+# esempi
+::: esempio Isolare le soluzioni ¦ Isolating the solutions
+Quante soluzioni ha $e^x=3x$, e dove stanno?
+@ How many solutions does $e^x=3x$ have, and where are they?
+**I segni.** $f(x)=e^x-3x$: $f(0)=1$, $f(1)\approx-0{,}28$, $f(2)\approx1{,}39$.
+@ **The signs.** $f(x)=e^x-3x$: $f(0)=1$, $f(1)\approx-0.28$, $f(2)\approx1.39$.
+**Almeno due.** Una fra $0$ e $1$, una fra $1$ e $2$.
+@ **At least two.** One between $0$ and $1$, one between $1$ and $2$.
+**Al più due.** $e^x$ è una curva che piega sempre verso l'alto, e una retta la taglia al massimo in due punti. La bisezione dà $0{,}6191$ e $1{,}5121$.
+@ **At most two.** $e^x$ is a curve that always bends upwards, and a line cuts it in at most two points. Bisection gives $0.6191$ and $1.5121$.
+:::
+::: esempio Dividere una torta storta ¦ Dividing a crooked cake
+Una torta ha forma irregolare. Esiste sempre un taglio diritto verticale che la divide in due parti di area uguale? E in una direzione qualsiasi?
+@ A cake has an irregular shape. Is there always a straight vertical cut that divides it into two parts of equal area? And in any direction?
+**La grandezza che varia.** $A(x)$, l'area a sinistra del taglio in $x$: passa da $0$ all'area totale $T$.
+@ **The varying quantity.** $A(x)$, the area to the left of the cut at $x$: it goes from $0$ to the total area $T$.
+**La continuità.** Spostando il taglio di $\delta$, l'area cambia al più di $\delta$ per l'altezza della torta.
+@ **Continuity.** Moving the cut by $\delta$, the area changes by at most $\delta$ times the height of the cake.
+**La conclusione.** Per qualche $x$ vale $\tfrac T2$. Lo stesso in ogni direzione, e con un ragionamento in più si possono dividere a metà due torte con un taglio solo.
+@ **The conclusion.** For some $x$ it is $\tfrac T2$. The same in every direction, and with one more argument two cakes can be halved with a single cut.
+:::
+::: esempio Una soglia che crea ingiustizie ¦ A threshold that creates unfairness
+Un'agevolazione da $1000$ euro spetta a chi guadagna fino a $20\,000$ euro. Che cosa accade vicino alla soglia, e come si corregge?
+@ A benefit of $1000$ euros is due to those who earn up to $20\,000$ euros. What happens near the threshold, and how is it corrected?
+**Il salto.** Chi guadagna $20\,001$ euro ne ha $999$ in meno di chi ne guadagna $20\,000$: il reddito finale è discontinuo e, attraversando la soglia, scende.
+@ **The jump.** Whoever earns $20\,001$ euros has $999$ less than someone who earns $20\,000$: the final income is discontinuous and, crossing the threshold, it drops.
+**La correzione.** Si riduce l'agevolazione con gradualità, per esempio $0{,}25$ euro per ogni euro oltre la soglia: sparisce a $24\,000$.
+@ **The correction.** The benefit is reduced gradually, for example $0.25$ euros for every euro beyond the threshold: it vanishes at $24\,000$.
+**Il risultato.** Il reddito finale diventa continuo e crescente: guadagnare di più conviene sempre.
+@ **The result.** The final income becomes continuous and increasing: earning more always pays.
+:::
+Il programma cerca tutti i cambi di segno su una griglia e affina ciascuno con la bisezione.
+@ The program looks for all the changes of sign on a grid and refines each with bisection.
+```python Trovare gli zeri con una griglia ¦ Finding zeros with a grid
+from math import exp, sin
+
+def ⟦zeri¦zeros⟧(f, a, b, n):
+    ⟦trovati¦found⟧ = []
+    h = (b - a) / n
+    for k in range(n):
+        s, d = a + k * h, a + (k + 1) * h
+        if f(s) * f(d) < 0:
+            for _ in range(60):
+                m = (s + d) / 2
+                if f(s) * f(m) <= 0:
+                    d = m
+                else:
+                    s = m
+            ⟦trovati¦found⟧.append(round((s + d) / 2, 4))
+    return ⟦trovati¦found⟧
+
+print("e^x = 3x:", ⟦zeri¦zeros⟧(lambda x: exp(x) - 3 * x, -1, 3, 10))
+g = lambda x: sin(x) - x / 10
+for n in (3, 10, 40):
+    print(f"sin x = x/10, n = {n:2}:", ⟦zeri¦zeros⟧(g, 0.5, 10, n))
+>>> uscita
+e^x = 3x: [0.6191, 1.5121]
+sin x = x/10, n =  3: [2.8523]
+sin x = x/10, n = 10: [2.8523, 7.0682, 8.4232]
+sin x = x/10, n = 40: [2.8523, 7.0682, 8.4232]
+```
+Con una griglia troppo larga due soluzioni vicine si nascondono a vicenda. Nessuna griglia garantisce di averle trovate tutte: per questo serve uno studio della funzione, con le derivate della prossima stazione.
+@ With a grid that is too coarse two nearby solutions hide each other. No grid guarantees that all of them have been found: for that a study of the function is needed, with the derivatives of the next station.
+
+# errori
+::: errore Dedurre che mancano zeri da due segni uguali ¦ Deducing that there are no zeros from two equal signs
+$x^2-1$ è positiva in $-2$ e in $2$, e si annulla due volte. Il teorema funziona in un verso solo.
+@ $x^2-1$ is positive at $-2$ and at $2$, and vanishes twice. The theorem works in one direction only.
+:::
+::: errore Applicare il teorema a una funzione che esplode ¦ Applying the theorem to a function that blows up
+$\tfrac1x$ è negativa in $-1$ e positiva in $1$, senza alcuno zero. La bisezione si fermerebbe vicino a $0$ annunciando una soluzione falsa: conviene controllare che $|f|$ sia piccolo.
+@ $\tfrac1x$ is negative at $-1$ and positive at $1$, and has no zeros. Bisection would stop near $0$ announcing a false solution: it is best to check that $|f|$ is small.
+:::
+::: errore Cercare il massimo dove può mancare ¦ Looking for the maximum where it may be missing
+Su un intervallo aperto o illimitato l'esistenza va verificata. Un programma di ottimizzazione che insegue $\arctan x$ corre verso destra per sempre.
+@ On an open or unbounded interval existence must be checked. An optimisation program chasing $\arctan x$ runs to the right forever.
+:::
+
+# esercizi
+::: esercizio Dove cambia segno ¦ Where the sign changes [base]
+Dimostra che $x^5+x-3$ ha uno zero fra $1$ e $2$. Quanti passi di bisezione servono per tre decimali?
+@ Prove that $x^5+x-3$ has a zero between $1$ and $2$. How many bisection steps are needed for three decimals?
+>>> soluzione
+**I segni.** $1+1-3=-1$ e $32+2-3=31$; il polinomio è continuo.
+@ **The signs.** $1+1-3=-1$ and $32+2-3=31$; the polynomial is continuous.
+---
+**I passi.** $2^{-n}<0{,}0005$ dà $n=11$.
+@ **The steps.** $2^{-n}<0.0005$ gives $n=11$.
+:::
+::: esercizio Massimo e minimo ¦ Maximum and minimum [base]
+Quali funzioni hanno massimo sull'intervallo indicato? $x^2$ su $[-1,2]$; $\tfrac1x$ su $(0,1]$; $x^2$ su $(-1,2)$; $\sin x$ su $\mathbb R$.
+@ Which functions have a maximum on the given interval? $x^2$ on $[-1,2]$; $\tfrac1x$ on $(0,1]$; $x^2$ on $(-1,2)$; $\sin x$ on $\mathbb R$.
+>>> soluzione
+**Sì.** La prima, $4$ in $x=2$. L'ultima, $1$, infinite volte: le ipotesi mancano e il massimo c'è lo stesso.
+@ **Yes.** The first, $4$ at $x=2$. The last, $1$, infinitely often: the assumptions are missing and the maximum is there all the same.
+---
+**No.** $\tfrac1x$ è illimitata. $x^2$ su $(-1,2)$ si avvicina a $4$ senza raggiungerlo.
+@ **No.** $\tfrac1x$ is unbounded. $x^2$ on $(-1,2)$ approaches $4$ without reaching it.
+:::
+::: esercizio Grado dispari ¦ Odd degree [medio]
+Dimostra che ogni polinomio reale di grado dispari ha almeno uno zero reale. Perché per il grado pari è falso?
+@ Prove that every real polynomial of odd degree has at least one real zero. Why is it false for even degree?
+>>> soluzione
+**Gli estremi.** Comanda $a_nx^n$ con $n$ dispari: i limiti a $+\infty$ e a $-\infty$ sono infiniti di segno opposto.
+@ **The ends.** $a_nx^n$ with $n$ odd is in command: the limits at $+\infty$ and at $-\infty$ are infinities of opposite sign.
+---
+**Il teorema.** Esistono quindi $a$ e $b$ con segni opposti, e fra i due uno zero.
+@ **The theorem.** Hence there are $a$ and $b$ with opposite signs, and between them a zero.
+---
+**Il grado pari.** I due infiniti hanno lo stesso segno: $x^2+1$ resta sopra l'asse.
+@ **Even degree.** The two infinities have the same sign: $x^2+1$ stays above the axis.
+:::
+::: esercizio Un tratto lungo un'ora ¦ A stretch lasting one hour [medio]
+Un corridore percorre $24$ km in due ore. Dimostra che esiste un'ora esatta di corsa in cui ha percorso esattamente $12$ km.
+@ A runner covers $24$ km in two hours. Prove that there is an exact hour of running in which exactly $12$ km were covered.
+>>> soluzione
+**La funzione.** $g(t)=s(t+1)-s(t)$, per $t$ fra $0$ e $1$: la strada fatta nell'ora che comincia in $t$.
+@ **The function.** $g(t)=s(t+1)-s(t)$, for $t$ between $0$ and $1$: the distance covered in the hour starting at $t$.
+---
+**Gli estremi.** $g(0)+g(1)=s(2)-s(0)=24$. Se $g(0)$ è diverso da $12$, uno dei due valori sta sotto $12$ e l'altro sopra.
+@ **The ends.** $g(0)+g(1)=s(2)-s(0)=24$. If $g(0)$ is different from $12$, one of the two values is below $12$ and the other above.
+---
+**La conclusione.** $g$ è continua, quindi vale $12$ in qualche istante.
+@ **The conclusion.** $g$ is continuous, hence it is $12$ at some instant.
+:::
+::: esercizio Invertire una funzione ¦ Inverting a function [avanzato]
+$f$ è continua e iniettiva su $[a,b]$. Dimostra che è strettamente monotona, e che l'inversa è continua.
+@ $f$ is continuous and injective on $[a,b]$. Prove that it is strictly monotonic, and that the inverse is continuous.
+>>> soluzione
+**Monotona.** Sia $f(a)<f(b)$. Se per qualche $x<y$ fosse $f(x)>f(y)$, si troverebbero tre punti con il valore di mezzo più alto o più basso degli altri due. Un'altezza intermedia verrebbe allora assunta due volte, contro l'iniettività.
+@ **Monotonic.** Let $f(a)<f(b)$. If for some $x<y$ we had $f(x)>f(y)$, we would find three points with the middle value higher or lower than the other two. An intermediate height would then be taken twice, against injectivity.
+---
+**Inversa.** Sia $y_n\to y$ con $y_n=f(x_n)$, $y=f(x)$. Se $x_n$ restasse lontana da $x$, una sottosuccessione tenderebbe a un $z\neq x$.
+@ **Inverse.** Let $y_n\to y$ with $y_n=f(x_n)$, $y=f(x)$. If $x_n$ stayed away from $x$, a subsequence would tend to some $z\neq x$.
+---
+**L'assurdo.** Per continuità $f(z)=\lim y_n=y=f(x)$, contro l'iniettività. Quindi $x_n\to x$.
+@ **The contradiction.** By continuity $f(z)=\lim y_n=y=f(x)$, against injectivity. Hence $x_n\to x$.
+---
+**L'uso.** Così si sa che radici, logaritmi e arcotangente sono continue, essendo inverse di funzioni continue.
+@ **The use.** In this way we know that roots, logarithms and the arctangent are continuous, being inverses of continuous functions.
+:::
+
+# domande
+::: domanda Leggere due segni ¦ Reading two signs
+$f$ è continua, $f(0)=3$ e $f(5)=-1$. Quale affermazione è certa?
+@ $f$ is continuous, $f(0)=3$ and $f(5)=-1$. Which statement is certain?
+( ) $f$ ha un solo zero fra $0$ e $5$. | Ne ha almeno uno; possono essere tre, o infiniti.
+@ $f$ has a single zero between $0$ and $5$. | It has at least one; there can be three, or infinitely many.
+( ) $f$ è decrescente. | Può salire e scendere molte volte.
+@ $f$ is decreasing. | It can go up and down many times.
+(x) $f$ assume il valore $2$ da qualche parte. | $2$ sta fra $-1$ e $3$.
+@ $f$ takes the value $2$ somewhere. | $2$ lies between $-1$ and $3$.
+:::
+::: domanda Un massimo che manca ¦ A missing maximum
+Perché $f(x)=x$ su $(0,1)$ è priva di massimo?
+@ Why does $f(x)=x$ on $(0,1)$ have no maximum?
+(x) L'estremo $1$ è escluso dall'intervallo. | I valori si avvicinano a $1$ e nessun punto lo realizza.
+@ The end $1$ is excluded from the interval. | The values approach $1$ and no point achieves it.
+( ) È illimitata. | Sta tutta fra $0$ e $1$.
+@ It is unbounded. | It lies entirely between $0$ and $1$.
+( ) È discontinua. | È continua: a mancare è l'ipotesi sull'intervallo.
+@ It is discontinuous. | It is continuous: what is missing is the assumption on the interval.
+:::
+::: domanda Il risultato di un programma ¦ The result of a program
+La bisezione restituisce $x=1{,}5708$ per la funzione $\tan x$ fra $1$ e $2$. È uno zero?
+@ Bisection returns $x=1.5708$ for the function $\tan x$ between $1$ and $2$. Is it a zero?
+( ) Sì, perché il segno cambia. | Cambia attraverso un asintoto: la continuità manca.
+@ Yes, because the sign changes. | It changes through an asymptote: continuity is missing.
+(x) No: in $\tfrac\pi2$ la funzione esplode. | Il segno cambia passando per l'infinito, e $|\tan x|$ vicino a quel punto è enorme.
+@ No: at $\tfrac\pi2$ the function blows up. | The sign changes by passing through infinity, and $|\tan x|$ near that point is enormous.
+( ) Sì, a meno di arrotondamenti. | Avvicinandosi a quel punto $|\tan x|$ cresce invece di ridursi.
+@ Yes, up to rounding. | Approaching that point $|\tan x|$ grows instead of shrinking.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Continua e con segni opposti agli estremi: almeno uno zero, e la bisezione lo trova.
+@ Continuous and with opposite signs at the ends: at least one zero, and bisection finds it.
+- Continua su un intervallo chiuso e limitato: massimo e minimo esistono.
+@ Continuous on a closed and bounded interval: maximum and minimum exist.
+- Tolta un'ipotesi, la garanzia cade.
+@ With one assumption removed, the guarantee falls.
+- Vicino a un salto un errore minuscolo cambia la decisione.
+@ Near a jump a tiny error changes the decision.
+:::
+**Prima di questa lezione**: [Calcolare i limiti](unit:limiti-e-continuita-3).
+@ **Before this lesson**: [Calculating limits](unit:limiti-e-continuita-3).
+**Dopo questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **After this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; M. Spivak, *Calculus*, i capitoli 7 e 8.
+@ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; M. Spivak, *Calculus*, chapters 7 and 8.

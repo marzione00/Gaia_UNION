@@ -1,0 +1,273 @@
+unit: integrali-propri-e-impropri-1
+titolo: Sommare strisce sottili ¦ Adding thin strips
+sottotitolo: Un'area con il bordo curvo come limite di somme di rettangoli ¦ An area with a curved edge as the limit of sums of rectangles
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'acqua di una piena ¦ The water of a flood
+Durante una piena una stazione misura ogni ora la portata di un fiume, in metri cubi al secondo: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. Quanta acqua è passata in otto ore? La portata cambia di continuo, e la moltiplicazione «portata per tempo» vale soltanto quando la portata resta ferma.
+@ During a flood a station measures the flow of a river every hour, in cubic metres per second: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. How much water has passed in eight hours? The flow changes continuously, and the multiplication “flow times time” holds only when the flow stays still.
+:::
+Se la portata fosse costante, il volume sarebbe l'area di un rettangolo: base il tempo, altezza la portata. Qui il bordo superiore è una curva. La strada è dividere le otto ore in tratti così brevi da poter trattare la portata come ferma, sommare tanti rettangoli sottili e chiedersi che cosa succede quando i tratti si accorciano. Il numero a cui le somme si avvicinano è l'**integrale**.
+@ If the flow were constant, the volume would be the area of a rectangle: the time as base, the flow as height. Here the upper edge is a curve. The way forward is to divide the eight hours into stretches so short that the flow can be treated as still, add up many thin rectangles and ask what happens when the stretches shorten. The number the sums approach is the **integral**.
+
+# idea
+::: idea Costante a tratti, poi tratti sempre più corti ¦ Constant in pieces, then shorter and shorter pieces
+Su un tratto brevissimo quasi ogni grandezza è quasi costante, e per le grandezze costanti basta una moltiplicazione. L'integrale è la somma di tutte queste moltiplicazioni, portata al limite.
+@ On a very short stretch almost every quantity is almost constant, and for constant quantities a multiplication is enough. The integral is the sum of all these multiplications, taken to the limit.
+:::
+È il modo in cui un grafico su uno schermo riempie un'area con pixel quadrati. Con pochi pixel il bordo curvo è una scala grossolana; raddoppiandoli i gradini si dimezzano. L'area dei pixel accesi è una somma, e quando i pixel diventano piccoli la differenza dall'area vera scompare.
+@ It is the way a graph on a screen fills an area with square pixels. With few pixels the curved edge is a coarse staircase; doubling them halves the steps. The area of the lit pixels is a sum, and when the pixels become small the difference from the true area vanishes.
+La stessa idea risponde a domande che di geometrico hanno poco: lo spazio percorso a velocità variabile, l'energia consumata da una casa durante un giorno, la probabilità di un intervallo, il lavoro di una forza che cambia. In ogni caso si moltiplicano due grandezze delle quali una varia mentre l'altra scorre.
+@ The same idea answers questions with little geometry in them: the distance covered at variable speed, the energy used by a house during a day, the probability of an interval, the work of a force that changes. In every case we multiply two quantities, one of which varies while the other flows.
+L'analogia dei pixel ha due limiti.
+@ The analogy of the pixels has two limits.
+- Un pixel ha una dimensione minima. Le strisce possono assottigliarsi senza fine, e l'integrale è un limite esatto.
+@ A pixel has a minimum size. The strips can get thinner without end, and the integral is an exact limit.
+- I pixel accesi contano sempre come positivi. Le strisce sotto l'asse entrano con il segno meno: un'altezza negativa toglie.
+@ Lit pixels always count as positive. The strips below the axis enter with a minus sign: a negative height takes away.
+
+# esperimento
+::: previsione Il doppio delle strisce ¦ Twice the strips
+L'area sotto $x^2$ fra $0$ e $1$ è $\tfrac13$. Con quattro strisce, alte quanto la curva nel loro punto medio, la somma sbaglia di $0{,}0052$. Con otto strisce sbaglia circa di:
+@ The area under $x^2$ between $0$ and $1$ is $\tfrac13$. With four strips, as high as the curve at their midpoint, the sum is wrong by $0.0052$. With eight strips it is wrong by about:
+( ) $0{,}0052$, lo stesso
+@ $0.0052$, the same
+( ) $0{,}0026$, la metà
+@ $0.0026$, half
+(x) $0{,}0013$, un quarto
+@ $0.0013$, a quarter
+( ) $0{,}0007$, un ottavo
+@ $0.0007$, an eighth
+>>> esito
+Con l'altezza presa a un'estremità l'errore si dimezza ogni volta. Con quella al centro si divide per quattro: dentro ogni striscia la parte di curva che sporge da un lato compensa quasi del tutto quella che manca dall'altro, e resta soltanto l'effetto della curvatura.
+@ With the height taken at one end the error halves each time. With that at the centre it is divided by four: inside every strip the part of the curve that sticks out on one side almost completely compensates for the part that is missing on the other, and only the effect of the curvature remains.
+:::
+::: laboratorio funzioni
+{"vista":"area","f":"x^2","x":[0,1],"n":4,"regola":"centro","scelte":[{"nome":"x²","f":"x^2","x":[0,1],"n":4,"regola":"centro"},{"nome":"sin x","f":"sin(x)","x":[0,6.283185307],"n":8,"regola":"sinistra"},{"nome":"1/x","f":"1/x","x":[1,4],"n":4,"regola":"sinistra"}]}
+---
+Per $x^2$ prova le quattro regole con lo stesso numero di strisce e leggi l'ultima riga: quale raddoppio rende di più? Poi scegli $\sin x$ su un giro intero: che cosa succede alla somma, e perché?
+@ For $x^2$ try the four rules with the same number of strips and read the last line: which doubling pays more? Then choose $\sin x$ over a full turn: what happens to the sum, and why?
+:::
+Le strisce a sinistra stanno tutte sotto la parabola, quelle a destra tutte sopra: l'area è imprigionata fra le due. Per il seno la somma è zero con qualunque numero pari di strisce, perché ogni striscia sopra l'asse ha una gemella sotto. L'integrale misura un bilancio, e quel bilancio è in pari.
+@ The strips on the left all lie below the parabola, those on the right all above: the area is trapped between the two. For the sine the sum is zero with any even number of strips, because every strip above the axis has a twin below. The integral measures a balance, and that balance is even.
+
+# formalismo
+::: definizione Integrale definito ¦ Definite integral
+Si divida $[a,b]$ in $n$ parti uguali di ampiezza $\Delta x=\tfrac{b-a}n$ e si scelga un punto $x_k$ in ciascuna. Se le **somme di Riemann** $\sum f(x_k)\,\Delta x$ tendono a uno stesso numero per $n\to\infty$, comunque si scelgano i punti, quel numero è l'integrale di $f$ fra $a$ e $b$.
+@ Divide $[a,b]$ into $n$ equal parts of width $\Delta x=\tfrac{b-a}n$ and choose a point $x_k$ in each. If the **Riemann sums** $\sum f(x_k)\,\Delta x$ tend to one and the same number for $n\to\infty$, however the points are chosen, that number is the integral of $f$ between $a$ and $b$.
+:::
+::: lettura Una striscia fra tante ¦ One strip among many
+{{fig:strisce}}
+---
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\parte{s}{\sum_{k=1}^n}\parte{f}{f(x_k)}\,\parte{d}{\Delta x}$$
+[f] $f(x_k)$ : l'altezza della striscia, letta in un suo punto
+@ the height of the strip, read at one of its points
+[d] $\Delta x$ : la base, uguale per tutte: diventerà $dx$
+@ the base, the same for all: it will become $dx$
+[s] $\sum$ : si sommano tutte: la lettera S allungata $\int$ è un ricordo di questa somma
+@ all are added: the elongated letter S, $\int$, is a memory of this sum
+:::
+::: legge Quali funzioni si integrano ¦ Which functions can be integrated
+Ogni funzione continua su $[a,b]$ è integrabile. Lo è anche ogni funzione monotona, e ogni funzione limitata con un numero finito di salti.
+@ Every continuous function on $[a,b]$ is integrable. So is every monotonic function, and every bounded function with a finite number of jumps.
+:::
+Dalla definizione come somma discendono le regole, senza altri conti.
+@ From the definition as a sum the rules follow, without further calculation.
+| Regola | Formula |
+@ | Rule | Formula |
+|---|---|
+| linearità | $\int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg$ |
+@ | linearity | $\int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg$ |
+| tratti consecutivi | $\int_a^bf+\int_b^cf=\int_a^cf$ |
+@ | consecutive stretches | $\int_a^bf+\int_b^cf=\int_a^cf$ |
+| confronto | se $f\le g$, allora $\int_a^bf\le\int_a^bg$ |
+@ | comparison | if $f\le g$, then $\int_a^bf\le\int_a^bg$ |
+| verso | $\int_b^af=-\int_a^bf$ |
+@ | direction | $\int_b^af=-\int_a^bf$ |
+Il **valore medio** di $f$ su $[a,b]$ è $\tfrac1{b-a}\int_a^bf(x)\,dx$: l'altezza del rettangolo con la stessa base e la stessa area. Le unità di misura seguono la moltiplicazione: metri al secondo per secondi fanno metri, watt per ore fanno wattora.
+@ The **mean value** of $f$ on $[a,b]$ is $\tfrac1{b-a}\int_a^bf(x)\,dx$: the height of the rectangle with the same base and the same area. The units of measurement follow the multiplication: metres per second times seconds make metres, watts times hours make watt-hours.
+Quanto si sbaglia fermandosi a $n$ strisce? Se $|f'|\le M_1$, con l'altezza a sinistra o a destra l'errore è al massimo $\tfrac{M_1(b-a)^2}{2n}$. Se $|f''|\le M_2$, con i trapezi è al massimo $\tfrac{M_2(b-a)^3}{12n^2}$, e con l'altezza al centro la metà. È la stessa differenza di ordine incontrata con le derivate numeriche.
+@ How wrong are we if we stop at $n$ strips? If $|f'|\le M_1$, with the height on the left or on the right the error is at most $\tfrac{M_1(b-a)^2}{2n}$. If $|f''|\le M_2$, with trapezoids it is at most $\tfrac{M_2(b-a)^3}{12n^2}$, and with the height at the centre half of that. It is the same difference of order met with numerical derivatives.
+::: approfondimento Il Metodo ritrovato ¦ The Method found again
+Archimede sapeva che il segmento di parabola è quattro terzi del triangolo inscritto, e lo dimostrò con una costruzione rigorosa che non svela da dove venga l'idea. L'idea stava in un'altra opera, il *Metodo*, dove confessa di tagliare le figure in fette sottilissime e di pesarle idealmente su una bilancia. Quel testo si credeva perduto. Nel 1906 il filologo danese Johan Ludvig Heiberg lo riconobbe a Costantinopoli, sotto le righe di un libro di preghiere: nel tredicesimo secolo un copista aveva raschiato la pergamena per riusarla. Il codice scomparve di nuovo, riapparve a un'asta nel 1998 e fu studiato con luce ultravioletta e raggi X. Diciannove secoli prima di Newton qualcuno sommava già strisce.
+@ Archimedes knew that the parabolic segment is four thirds of the inscribed triangle, and proved it with a rigorous construction that does not reveal where the idea comes from. The idea was in another work, the *Method*, where he confesses to cutting figures into very thin slices and weighing them ideally on a balance. That text was believed lost. In 1906 the Danish philologist Johan Ludvig Heiberg recognised it in Constantinople, under the lines of a prayer book: in the thirteenth century a copyist had scraped the parchment to reuse it. The codex disappeared again, reappeared at an auction in 1998 and was studied with ultraviolet light and X-rays. Nineteen centuries before Newton someone was already adding strips.
+:::
+
+# dimostrazione
+**Una funzione crescente è integrabile.** Sia $f$ crescente su $[a,b]$. In ogni striscia l'altezza minima è a sinistra, la massima a destra, e qualunque somma di Riemann sta fra la somma inferiore $s_n$ e la superiore $S_n$. Le due differiscono così:
+@ **An increasing function is integrable.** Let $f$ be increasing on $[a,b]$. In every strip the minimum height is on the left, the maximum on the right, and any Riemann sum lies between the lower sum $s_n$ and the upper sum $S_n$. The two differ as follows:
+$$S_n-s_n=\sum_{k=1}^n\big(f(x_k)-f(x_{k-1})\big)\Delta x=\big(f(b)-f(a)\big)\frac{b-a}n,$$
+perché nella somma tutti i valori intermedi si cancellano. Ogni somma inferiore è minore o uguale di ogni somma superiore: le prime hanno un estremo superiore, le seconde un estremo inferiore, e poiché la differenza tende a zero i due coincidono. Tutte le somme di Riemann sono strette verso quel valore. $\square$
+@ because in the sum all the intermediate values cancel. Every lower sum is less than or equal to every upper sum: the former have a supremum, the latter an infimum, and since the difference tends to zero the two coincide. All the Riemann sums are squeezed towards that value. $\square$
+**L'area sotto la parabola.** Con le altezze a destra $S_n=\sum_{k=1}^n\left(\tfrac kn\right)^2\tfrac1n=\tfrac1{n^3}\cdot\tfrac{n(n+1)(2n+1)}6=\tfrac13+\tfrac1{2n}+\tfrac1{6n^2}$, che tende a $\tfrac13$. $\square$
+@ **The area under the parabola.** With the heights on the right $S_n=\sum_{k=1}^n\left(\tfrac kn\right)^2\tfrac1n=\tfrac1{n^3}\cdot\tfrac{n(n+1)(2n+1)}6=\tfrac13+\tfrac1{2n}+\tfrac1{6n^2}$, which tends to $\tfrac13$. $\square$
+
+# esempi
+::: esempio Il volume della piena ¦ The volume of the flood
+Stimare l'acqua passata in otto ore con le misure del problema iniziale.
+@ Estimate the water that passed in eight hours with the measurements of the opening problem.
+**Le strisce.** Otto strisce larghe un'ora, cioè $3600$ secondi. Con l'altezza a sinistra la somma delle portate è $1205$, a destra $1235$.
+@ **The strips.** Eight strips one hour wide, that is $3600$ seconds. With the height on the left the sum of the flows is $1205$, on the right $1235$.
+**I volumi.** $1205\cdot3600=4{,}34$ milioni di metri cubi; $1235\cdot3600=4{,}45$. I trapezi danno la media, $4{,}39$ milioni.
+@ **The volumes.** $1205\cdot3600=4.34$ million cubic metres; $1235\cdot3600=4.45$. The trapezoids give the average, $4.39$ million.
+**La portata media.** $\tfrac{1220}8=152{,}5$ metri cubi al secondo. L'errore vero resta ignoto: fra due misure il fiume può avere fatto qualunque cosa, e per saperlo servono misure più fitte.
+@ **The mean flow.** $\tfrac{1220}8=152.5$ cubic metres per second. The true error remains unknown: between two measurements the river may have done anything, and to know it we need closer measurements.
+:::
+::: esempio Quante strisce per quattro decimali ¦ How many strips for four decimals
+Quante strisce a trapezio garantiscono $\int_0^1e^{-x^2}\,dx$ con errore sotto $10^{-4}$?
+@ How many trapezoidal strips guarantee $\int_0^1e^{-x^2}\,dx$ with error below $10^{-4}$?
+**Il tetto.** $f''(x)=(4x^2-2)e^{-x^2}$, che su $[0,1]$ in valore assoluto è al massimo $2$.
+@ **The ceiling.** $f''(x)=(4x^2-2)e^{-x^2}$, which on $[0,1]$ is at most $2$ in absolute value.
+**La condizione.** $\tfrac2{12n^2}<10^{-4}$ dà $n>40{,}8$: ne bastano $41$.
+@ **The condition.** $\tfrac2{12n^2}<10^{-4}$ gives $n>40.8$: $41$ are enough.
+**Il controllo.** Con $41$ strisce l'errore vero è $3{,}6\cdot10^{-5}$. Con l'altezza a sinistra la stessa garanzia ne chiederebbe più di quattromila.
+@ **The check.** With $41$ strips the true error is $3.6\cdot10^{-5}$. With the height on the left the same guarantee would ask for more than four thousand.
+:::
+Il programma confronta le regole su un'area conosciuta, $\int_0^\pi\sin x\,dx=2$. L'ultima colonna combina due stime a trapezi: è la **regola di Simpson**.
+@ The program compares the rules on a known area, $\int_0^\pi\sin x\,dx=2$. The last column combines two trapezoidal estimates: it is **Simpson's rule**.
+```python Tre modi di sommare ¦ Three ways of adding
+from math import pi, sin
+
+def ⟦trapezi¦trapezoids⟧(f, a, b, n):
+    h = (b - a) / n
+    return h * (f(a) / 2 + sum(f(a + k * h) for k in range(1, n)) + f(b) / 2)
+
+def ⟦centro¦midpoint⟧(f, a, b, n):
+    h = (b - a) / n
+    return h * sum(f(a + (k + 0.5) * h) for k in range(n))
+
+print(" n  ⟦trapezi     centro      Simpson¦trapezoids  midpoint    Simpson⟧")
+for n in (4, 8, 16, 32):
+    t, c = ⟦trapezi¦trapezoids⟧(sin, 0, pi, n), ⟦centro¦midpoint⟧(sin, 0, pi, n)
+    s = (4 * t - ⟦trapezi¦trapezoids⟧(sin, 0, pi, n // 2)) / 3
+    print(f"{n:2}  {t - 2:+.1e}    {c - 2:+.1e}    {s - 2:+.1e}")
+>>> uscita
+⟦ n  trapezi     centro      Simpson¦ n  trapezoids  midpoint    Simpson⟧
+ 4  -1.0e-01    +5.2e-02    +4.6e-03
+ 8  -2.6e-02    +1.3e-02    +2.7e-04
+16  -6.4e-03    +3.2e-03    +1.7e-05
+32  -1.6e-03    +8.0e-04    +1.0e-06
+```
+A ogni raddoppio trapezi e centro dividono l'errore per quattro, con segni opposti; Simpson lo divide per sedici, con le stesse valutazioni della funzione.
+@ At every doubling trapezoids and midpoint divide the error by four, with opposite signs; Simpson divides it by sixteen, with the same evaluations of the function.
+
+# errori
+::: errore Dire «area» quando la funzione cambia segno ¦ Saying “area” when the function changes sign
+$\int_0^{2\pi}\sin x\,dx=0$, e la figura fra la curva e l'asse ha area $4$. Per avere l'area geometrica si integra $|f|$, dividendo dove la funzione si annulla.
+@ $\int_0^{2\pi}\sin x\,dx=0$, and the figure between the curve and the axis has area $4$. To have the geometric area we integrate $|f|$, dividing where the function vanishes.
+:::
+::: errore Trattare dx come un ornamento ¦ Treating dx as an ornament
+$dx$ ricorda la base delle strisce e dice quale variabile scorre. In $\int_0^1xt^2\,dt$ scorre $t$, e $x$ è un numero fermo: il risultato è $\tfrac x3$.
+@ $dx$ recalls the base of the strips and says which variable flows. In $\int_0^1xt^2\,dt$ it is $t$ that flows, and $x$ is a fixed number: the result is $\tfrac x3$.
+:::
+::: errore Fidarsi di poche strisce su una funzione che oscilla ¦ Trusting few strips on an oscillating function
+Con quattro strisce $\sin^2(4\pi x)$ su $[0,1]$ risulta zero, perché tutte le misure cadono dove la funzione si annulla. Il valore vero è $\tfrac12$. Le strisce devono essere più sottili dei dettagli.
+@ With four strips $\sin^2(4\pi x)$ on $[0,1]$ comes out zero, because all the measurements fall where the function vanishes. The true value is $\tfrac12$. The strips must be thinner than the details.
+:::
+
+# esercizi
+::: esercizio Il logaritmo di due ¦ The logarithm of two [base]
+Stima $\int_1^2\tfrac1x\,dx$ con quattro strisce e l'altezza al centro. Il valore vero è $\ln2=0{,}69315$.
+@ Estimate $\int_1^2\tfrac1x\,dx$ with four strips and the height at the centre. The true value is $\ln2=0.69315$.
+>>> soluzione
+**I centri.** $1{,}125$, $1{,}375$, $1{,}625$, $1{,}875$, con altezze $0{,}8889$, $0{,}7273$, $0{,}6154$, $0{,}5333$.
+@ **The centres.** $1.125$, $1.375$, $1.625$, $1.875$, with heights $0.8889$, $0.7273$, $0.6154$, $0.5333$.
+---
+**La somma.** $0{,}25\cdot2{,}7649=0{,}6912$: manca $0{,}0019$.
+@ **The sum.** $0.25\cdot2.7649=0.6912$: $0.0019$ is missing.
+:::
+::: esercizio Lo scatto ¦ The sprint [base]
+Un ciclista parte da fermo; ogni $10$ secondi la sua velocità in m/s è $0$, $6$, $11$, $15$, $18$, $20$. Fra quali valori sta lo spazio percorso in $50$ secondi? Qual è la stima migliore?
+@ A cyclist starts from rest; every $10$ seconds the speed in m/s is $0$, $6$, $11$, $15$, $18$, $20$. Between which values does the distance covered in $50$ seconds lie? Which is the best estimate?
+>>> soluzione
+**I due estremi.** La velocità cresce: a sinistra $10\cdot50=500$ m, a destra $10\cdot70=700$ m.
+@ **The two extremes.** The speed increases: on the left $10\cdot50=500$ m, on the right $10\cdot70=700$ m.
+---
+**La stima.** I trapezi danno $600$ m, cioè una velocità media di $12$ m/s.
+@ **The estimate.** The trapezoids give $600$ m, that is a mean speed of $12$ m/s.
+:::
+::: esercizio Il volume di una sfera ¦ The volume of a sphere [medio]
+Taglia una sfera di raggio $R$ in dischi sottili e trova il volume, sapendo che $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
+@ Cut a sphere of radius $R$ into thin discs and find the volume, knowing that $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
+>>> soluzione
+**Un disco.** A distanza $x$ dal centro il raggio è $\sqrt{R^2-x^2}$, e il volume è $\pi(R^2-x^2)\,\Delta x$.
+@ **One disc.** At distance $x$ from the centre the radius is $\sqrt{R^2-x^2}$, and the volume is $\pi(R^2-x^2)\,\Delta x$.
+---
+**La somma.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. È lo stesso ragionamento a fette di Archimede.
+@ **The sum.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. It is the same slicing argument as Archimedes'.
+:::
+::: esercizio Una somma che è un integrale ¦ A sum that is an integral [medio]
+Riconosci un integrale in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ e scrivi il limite.
+@ Recognise an integral in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ and write the limit.
+>>> soluzione
+**La lettura.** $\tfrac1n$ è la base, $x_k=\tfrac kn$ i punti a destra, $f(x)=\tfrac1{1+x}$ l'altezza su $[0,1]$.
+@ **The reading.** $\tfrac1n$ is the base, $x_k=\tfrac kn$ the points on the right, $f(x)=\tfrac1{1+x}$ the height on $[0,1]$.
+---
+**Il limite.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Semplificando, la somma è $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, che con $n=3$ vale già $0{,}617$.
+@ **The limit.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Simplifying, the sum is $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, which with $n=3$ is already $0.617$.
+:::
+::: esercizio Una funzione che sfugge alle strisce ¦ A function that escapes the strips [avanzato]
+$D(x)$ vale $1$ se $x$ è razionale e $0$ se è irrazionale. Mostra che su $[0,1]$ è priva di integrale nel senso di Riemann.
+@ $D(x)$ is $1$ if $x$ is rational and $0$ if it is irrational. Show that on $[0,1]$ it has no integral in Riemann's sense.
+>>> soluzione
+**Punti razionali.** Ogni striscia, per quanto sottile, contiene un razionale. Scegliendo quelli, ogni somma vale $\sum1\cdot\Delta x=1$.
+@ **Rational points.** Every strip, however thin, contains a rational. Choosing those, every sum is $\sum1\cdot\Delta x=1$.
+---
+**Punti irrazionali.** Ogni striscia contiene anche un irrazionale. Scegliendo quelli, ogni somma vale $0$.
+@ **Irrational points.** Every strip also contains an irrational. Choosing those, every sum is $0$.
+---
+**La conclusione.** Il limite dipende dalla scelta dei punti, e la definizione lo vieta. L'integrale di Lebesgue, del 1902, raggruppa i punti secondo il valore della funzione e assegna a $D$ l'integrale $0$.
+@ **The conclusion.** The limit depends on the choice of the points, and the definition forbids it. Lebesgue's integral, from 1902, groups the points according to the value of the function and assigns to $D$ the integral $0$.
+:::
+
+# domande
+::: domanda Quale unità di misura ¦ Which unit of measurement
+La potenza assorbita da una casa, in kilowatt, è riportata in funzione del tempo in ore. L'area sotto la curva in un giorno è:
+@ The power drawn by a house, in kilowatts, is plotted as a function of time in hours. The area under the curve in a day is:
+( ) La potenza media, in kilowatt. | Per quella si divide l'area per $24$ ore.
+@ The mean power, in kilowatts. | For that we divide the area by $24$ hours.
+(x) L'energia consumata, in kilowattora. | L'altezza si moltiplica per la base, e con essa le unità.
+@ The energy used, in kilowatt-hours. | The height is multiplied by the base, and with it the units.
+( ) Un numero senza unità. | Le somme di Riemann sono prodotti di grandezze con le loro unità.
+@ A number without units. | Riemann sums are products of quantities with their units.
+:::
+::: domanda Stima per difetto ¦ An underestimate
+$f$ è positiva e decrescente su $[a,b]$. Quale regola dà sicuramente una somma più piccola dell'integrale?
+@ $f$ is positive and decreasing on $[a,b]$. Which rule certainly gives a sum smaller than the integral?
+( ) L'altezza a sinistra. | A sinistra c'è il valore più grande di ogni striscia: la somma è per eccesso.
+@ The height on the left. | On the left is the largest value of each strip: the sum is an overestimate.
+(x) L'altezza a destra. | Se la funzione scende, a destra c'è il valore più piccolo di ogni striscia.
+@ The height on the right. | If the function goes down, on the right is the smallest value of each strip.
+( ) I trapezi. | Dipende dalla concavità: per una curva concava verso l'alto stimano per eccesso.
+@ The trapezoids. | It depends on the concavity: for a curve concave upwards they overestimate.
+:::
+::: domanda Un integrale nullo ¦ A zero integral
+$\int_{-1}^1f(x)\,dx=0$. Che cosa si può concludere con certezza?
+@ $\int_{-1}^1f(x)\,dx=0$. What can be concluded with certainty?
+( ) $f$ è zero ovunque. | $f(x)=x$ ha integrale zero e si annulla in un solo punto.
+@ $f$ is zero everywhere. | $f(x)=x$ has zero integral and vanishes at a single point.
+( ) $f$ è dispari. | Anche $f(x)=3x^2-1$ ha integrale zero, ed è pari.
+@ $f$ is odd. | $f(x)=3x^2-1$ has zero integral too, and it is even.
+(x) Il valore medio di $f$ sull'intervallo è zero. | È l'integrale diviso per la lunghezza: ciò che sta sopra l'asse pareggia ciò che sta sotto.
+@ The mean value of $f$ on the interval is zero. | It is the integral divided by the length: what lies above the axis balances what lies below.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'integrale è il limite delle somme altezza per base, con basi sempre più sottili.
+@ The integral is the limit of the sums height times base, with thinner and thinner bases.
+- Misura un bilancio con segno, e porta l'unità del prodotto.
+@ It measures a signed balance, and carries the unit of the product.
+- Le funzioni continue e quelle monotone sono integrabili.
+@ Continuous functions and monotonic ones are integrable.
+- La regola conta: altezza a sinistra ordine $1$, centro e trapezi ordine $2$, Simpson ordine $4$.
+@ The rule matters: height on the left order $1$, midpoint and trapezoids order $2$, Simpson order $4$.
+:::
+**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Dopo questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+@ **After this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 8; R. Netz e W. Noel, *Il codice perduto di Archimede*.
+@ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 8; R. Netz and W. Noel, *The Archimedes Codex*.

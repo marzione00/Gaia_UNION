@@ -1,0 +1,269 @@
+unit: integrali-multipli-4
+titolo: Masse, baricentri, probabilità ¦ Masses, centroids, probabilities
+sottotitolo: Lo stesso integrale pesa un pianeta, fa ruotare un volano e prevede un incontro ¦ The same integral weighs a planet, spins a flywheel and predicts a meeting
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Su un dito solo ¦ On a single finger
+Un cameriere tiene in equilibrio su un dito un vassoio a forma di mezzo disco. Dove deve appoggiarlo? Una regista deve sapere con quale probabilità due attori, che arrivano a caso nell'ora, si incrociano sul set. Un geofisico conosce la densità della Terra strato per strato e ne vuole la massa. Sono tre domande diverse?
+@ A waiter balances on one finger a tray shaped like half a disc. Where must he place the finger? A director wants to know with what probability two actors, arriving at random within the hour, will cross each other on the set. A geophysicist knows the density of the Earth layer by layer and wants its mass. Are these three different questions?
+:::
+Ogni volta c'è qualcosa sparso su una regione, materia o probabilità, con una densità che dice quanta ce n'è per unità di area. L'integrale raccoglie. Cambia soltanto **che cosa** si raccoglie: la densità stessa, la densità per una coordinata, la densità per il quadrato di una distanza. Da questi pochi integrali escono la massa, il punto di equilibrio, la fatica di far girare un oggetto, la probabilità di un evento.
+@ Each time there is something spread over a region, matter or probability, with a density saying how much there is per unit of area. The integral gathers it. What changes is only **what** is gathered: the density itself, the density times a coordinate, the density times the square of a distance. From these few integrals come the mass, the balance point, the effort of setting an object spinning, the probability of an event.
+
+# idea
+::: idea Un'altalena con infiniti bambini ¦ A seesaw with infinitely many children
+Un'altalena sta in equilibrio attorno al punto in cui i momenti si compensano: ogni bambino conta per il suo peso moltiplicato per la distanza dal perno. Il **baricentro** è la media delle posizioni, pesata con le masse. Se la massa è sparsa con continuità la media diventa un quoziente di due integrali.
+@ A seesaw balances about the point where the moments cancel: every child counts for his weight multiplied by the distance from the pivot. The **centre of mass** is the average of the positions, weighted by the masses. If the mass is spread continuously the average becomes a quotient of two integrals.
+:::
+Una densità di probabilità si comporta come una massa complessiva uguale a uno, versata sul piano dei casi possibili. La probabilità di un evento è la massa caduta sulla regione che lo descrive. Il valore medio è il baricentro. La varianza misura quanto la massa sta lontana dal baricentro, e in meccanica la stessa quantità si chiama momento d'inerzia. È uno dei casi in cui un solo calcolo serve due scienze.
+@ A probability density behaves like a total mass equal to one, poured over the plane of possible cases. The probability of an event is the mass fallen on the region describing it. The mean value is the centre of mass. The variance measures how far the mass lies from the centre of mass, and in mechanics the same quantity is called moment of inertia. It is one of the cases in which a single calculation serves two sciences.
+L'analogia fra massa e probabilità ha due limiti.
+@ The analogy between mass and probability has two limits.
+- La massa occupa un luogo, la probabilità descrive ciò che sappiamo. Un'informazione nuova la sposta all'istante, cosa che nessuna massa può fare.
+@ Mass occupies a place, probability describes what we know. New information moves it instantly, something no mass can do.
+- Una densità di probabilità può valere più di uno in un punto. Soltanto gli integrali sono probabilità, e quelli stanno fra zero e uno.
+@ A probability density can be greater than one at a point. Only the integrals are probabilities, and those lie between zero and one.
+
+# esperimento
+::: previsione Il dito sotto il vassoio ¦ The finger under the tray
+Il vassoio è mezzo disco di raggio $30$ cm, uniforme. A quale distanza dal lato dritto sta il punto di equilibrio?
+@ The tray is half a disc of radius $30$ cm, uniform. How far from the straight side is the balance point?
+( ) $15$ cm, a metà altezza
+@ $15$ cm, half way up
+(x) circa $12{,}7$ cm
+@ about $12.7$ cm
+( ) $10$ cm, a un terzo
+@ $10$ cm, one third of the way
+>>> esito
+Le strisce vicine al lato dritto sono più lunghe e pesano di più: il punto scende sotto la metà. Un terzo è la risposta del triangolo, che si stringe più in fretta. Per il mezzo disco è $\tfrac{4R}{3\pi}=0{,}424\,R$.
+@ The strips near the straight side are longer and weigh more: the point drops below the middle. One third is the answer for the triangle, which narrows more quickly. For half a disc it is $\tfrac{4R}{3\pi}=0.424\,R$.
+:::
+::: laboratorio doppi
+{"vista":"fette","f":"y","x":[-1,1],"sotto":"0","sopra":"sqrt(1-x^2)","altra":{"y":[0,1],"sinistra":"-sqrt(1-y^2)","destra":"sqrt(1-y^2)"},"finestra":[-1.35,1.35],"cy":0.5,"da":0.6,"scelte":[{"nome":"⟦il vassoio¦the tray⟧","f":"y","x":[-1,1],"sotto":"0","sopra":"sqrt(1-x^2)","altra":{"y":[0,1],"sinistra":"-sqrt(1-y^2)","destra":"sqrt(1-y^2)"},"finestra":[-1.35,1.35],"cy":0.5,"da":0.6},{"nome":"⟦due attese¦two waits⟧","f":"exp(-x-y)","x":[0,2],"sotto":"0","sopra":"2-x","altra":{"y":[0,2],"sinistra":"0","destra":"2-y"},"finestra":[-0.4,2.9],"cy":0.9,"da":0.5},{"nome":"⟦una mensola triangolare¦a triangular shelf⟧","f":"x","x":[0,3],"sotto":"0","sopra":"3-x","altra":{"y":[0,3],"sinistra":"0","destra":"3-y"},"finestra":[-0.6,4.2],"cy":1.3,"da":0.5}]}
+---
+Per il vassoio di raggio $1$ porta la fetta fino in fondo e leggi $\iint y\,dA$; dividilo per l'area, $\tfrac\pi2$. Nelle «due attese» l'integrale è una probabilità: quale? Per la mensola dividi per l'area, $4{,}5$: dove sta il baricentro?
+@ For the tray of radius $1$ take the slice to the end and read $\iint y\,dA$; divide it by the area, $\tfrac\pi2$. In the “two waits” the integral is a probability: which one? For the shelf divide by the area, $4.5$: where is the centre of mass?
+:::
+Il vassoio dà $\tfrac23$ diviso $\tfrac\pi2$, cioè $0{,}424$. Le due attese hanno entrambe media un minuto: la regione $x+y\le2$ contiene i casi in cui la somma resta entro due minuti, e la probabilità è $0{,}594$. La mensola ha il baricentro in $(1,1)$, a un terzo da ogni lato.
+@ The tray gives $\tfrac23$ divided by $\tfrac\pi2$, that is $0.424$. The two waits both have mean one minute: the region $x+y\le2$ contains the cases in which the sum stays within two minutes, and the probability is $0.594$. The shelf has its centre of mass at $(1,1)$, one third of the way from each side.
+
+# formalismo
+Sia $\delta(x,y)$ la densità, in chilogrammi per metro quadrato.
+@ Let $\delta(x,y)$ be the density, in kilograms per square metre.
+| Che cosa si raccoglie | Integrale | Significato |
+@ | What is gathered | Integral | Meaning |
+|---|---|---|
+| la densità | $M=\iint_D\delta\,dA$ | la massa |
+@ | the density | $M=\iint_D\delta\,dA$ | the mass |
+| densità per posizione | $\bar x=\tfrac1M\iint_Dx\,\delta\,dA$, e così $\bar y$ | il baricentro |
+@ | density times position | $\bar x=\tfrac1M\iint_Dx\,\delta\,dA$, and likewise $\bar y$ | the centre of mass |
+| densità per distanza al quadrato | $I=\iint_Dd^2\,\delta\,dA$ | il momento d'inerzia attorno all'asse da cui si misura $d$ |
+@ | density times squared distance | $I=\iint_Dd^2\,\delta\,dA$ | the moment of inertia about the axis from which $d$ is measured |
+::: lettura Il punto di equilibrio ¦ The balance point
+{{fig:vassoio}}
+---
+$$\bar y=\frac1{|D|}\iint_Dy\,dA=\frac1{|D|}\int_0^R\parte{h}{y}\cdot\parte{s}{2\sqrt{R^2-y^2}}\;dy=\parte{g}{\frac{4R}{3\pi}}$$
+[s] $2\sqrt{R^2-y^2}$ : la lunghezza della striscia ad altezza $y$: quanto pesa
+@ the length of the strip at height $y$: how much it weighs
+[h] $y$ : il braccio: a quale altezza sta
+@ the arm: at what height it lies
+[g] $G$ : il baricentro, sotto la metà perché le strisce lunghe stanno in basso
+@ the centre of mass, below the middle because the long strips are at the bottom
+:::
+**Tre dimensioni.** Si aggiunge un integrale: $\iiint f\,dV$ si calcola con tre passaggi, dall'interno verso l'esterno, e vale lo stesso cambio di variabili con un determinante tre per tre. Un corpo con simmetria sferica si pesa a gusci: un guscio di raggio $\rho$ e spessore $d\rho$ ha volume $4\pi\rho^2\,d\rho$.
+@ **Three dimensions.** We add one integral: $\iiint f\,dV$ is calculated in three passes, from the inside outwards, and the same change of variables holds with a three by three determinant. A body with spherical symmetry is weighed in shells: a shell of radius $\rho$ and thickness $d\rho$ has volume $4\pi\rho^2\,d\rho$.
+**Probabilità.** Se due grandezze hanno densità congiunta $p(x,y)$, allora $P\big((X,Y)\in D\big)=\iint_Dp\,dA$ e la media di una funzione è $E[g(X,Y)]=\iint g\,p\,dA$.
+@ **Probability.** If two quantities have joint density $p(x,y)$, then $P\big((X,Y)\in D\big)=\iint_Dp\,dA$ and the mean of a function is $E[g(X,Y)]=\iint g\,p\,dA$.
+**Molte dimensioni.** Con $n$ divisioni per lato una griglia in $d$ dimensioni ha $n^d$ celle: con $d=10$ e $n=10$ sono dieci miliardi. Il metodo **Monte Carlo** lascia la griglia e sceglie $N$ punti a caso. La media dei valori di $f$, per il volume della regione, stima l'integrale con un errore che cala come $\tfrac1{\sqrt N}$ **in qualunque dimensione**. In due dimensioni è lento, in venti è spesso l'unica strada.
+@ **Many dimensions.** With $n$ divisions per side a grid in $d$ dimensions has $n^d$ cells: with $d=10$ and $n=10$ they are ten billion. The **Monte Carlo** method abandons the grid and chooses $N$ points at random. The mean of the values of $f$, times the volume of the region, estimates the integral with an error that falls like $\tfrac1{\sqrt N}$ **in any dimension**. In two dimensions it is slow, in twenty it is often the only way.
+::: approfondimento Una convalescenza e un solitario ¦ A convalescence and a game of patience
+Nel 1946 Stanisław Ulam, costretto a letto da una malattia, giocava a carte da solo e si chiese quale fosse la probabilità di riuscita di un solitario. Il conto delle combinazioni era disperato. Pensò allora di giocarne cento e contare. A Los Alamos lavorava su neutroni che attraversano la materia, un problema con molte variabili e integrali fuori portata: propose a John von Neumann di giocare a caso anche con i neutroni, sui primi calcolatori elettronici. Nicholas Metropolis suggerì il nome, pensando a uno zio di Ulam che chiedeva denaro in prestito perché «doveva proprio andare a Monte Carlo». Oggi lo stesso metodo dà il prezzo di prodotti finanziari, le dosi in radioterapia, la luce nei film d'animazione, dove ogni punto dell'immagine è un integrale su tutti i percorsi che un raggio può fare.
+@ In 1946 Stanisław Ulam, confined to bed by an illness, was playing patience and wondered what the probability of a game coming out was. Counting the combinations was hopeless. He then thought of playing a hundred games and counting. At Los Alamos he worked on neutrons crossing matter, a problem with many variables and integrals out of reach: he proposed to John von Neumann to play at random with neutrons too, on the first electronic computers. Nicholas Metropolis suggested the name, thinking of an uncle of Ulam's who borrowed money because he “just had to go to Monte Carlo”. Today the same method gives the price of financial products, the doses in radiotherapy, the light in animated films, where every point of the picture is an integral over all the paths a ray can take.
+:::
+
+# dimostrazione
+**Il teorema degli assi paralleli.** Sia $I_G$ il momento d'inerzia attorno a un asse perpendicolare al piano per il baricentro, e $I_P$ quello attorno all'asse parallelo per $P$, a distanza $d$. Con l'origine in $G$ e $P=(a,b)$,
+@ **The parallel axis theorem.** Let $I_G$ be the moment of inertia about an axis perpendicular to the plane through the centre of mass, and $I_P$ that about the parallel axis through $P$, at distance $d$. With the origin at $G$ and $P=(a,b)$,
+$$I_P=\iint\big((x-a)^2+(y-b)^2\big)\delta\,dA=I_G-2a\iint x\,\delta\,dA-2b\iint y\,\delta\,dA+(a^2+b^2)M.$$
+I due integrali centrali sono $M\bar x$ e $M\bar y$, che valgono zero perché l'origine è il baricentro. Resta $I_P=I_G+Md^2$. In probabilità la stessa riga dice che lo scarto quadratico medio attorno a un numero $c$ è la varianza più $(c-\mu)^2$: è minimo quando $c$ è la media. $\square$
+@ The two central integrals are $M\bar x$ and $M\bar y$, which are zero because the origin is the centre of mass. What remains is $I_P=I_G+Md^2$. In probability the same line says that the mean squared deviation about a number $c$ is the variance plus $(c-\mu)^2$: it is smallest when $c$ is the mean. $\square$
+**Il teorema di Guldino.** Una regione di area $A$ che sta da una parte dell'asse $x$ gira attorno all'asse. Ogni elemento $dA$ ad altezza $y$ percorre un cerchio lungo $2\pi y$ e genera un volume $2\pi y\,dA$. Sommando, $V=2\pi\iint y\,dA=2\pi\bar y\cdot A$: l'area per la strada fatta dal baricentro. $\square$
+@ **Pappus's theorem.** A region of area $A$ lying on one side of the $x$ axis turns about the axis. Every element $dA$ at height $y$ travels a circle of length $2\pi y$ and generates a volume $2\pi y\,dA$. Adding up, $V=2\pi\iint y\,dA=2\pi\bar y\cdot A$: the area times the road travelled by the centre of mass. $\square$
+
+# esempi
+::: esempio Chi arriva prima in fondo ¦ Which reaches the bottom first
+Un anello, un disco pieno e una sfera, con uguale massa e raggio, rotolano giù da una rampa. Chi vince?
+@ A ring, a solid disc and a ball, of equal mass and radius, roll down a ramp. Which wins?
+**L'anello.** Tutta la massa sta a distanza $R$: $I=MR^2$.
+@ **The ring.** All the mass is at distance $R$: $I=MR^2$.
+**Il disco.** $\delta=\tfrac M{\pi R^2}$, quindi $I=\delta\int_0^{2\pi}\int_0^Rr^2\cdot r\,dr\,d\theta=\tfrac M{\pi R^2}\cdot\tfrac{\pi R^4}2=\tfrac12MR^2$.
+@ **The disc.** $\delta=\tfrac M{\pi R^2}$, hence $I=\delta\int_0^{2\pi}\int_0^Rr^2\cdot r\,dr\,d\theta=\tfrac M{\pi R^2}\cdot\tfrac{\pi R^4}2=\tfrac12MR^2$.
+**La sfera.** Con le coordinate sferiche $I=\tfrac25MR^2$.
+@ **The ball.** With spherical coordinates $I=\tfrac25MR^2$.
+**La gara.** L'accelerazione è $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: la sfera ha $0{,}71\,g\sin\alpha$, il disco $0{,}67$, l'anello $0{,}5$. Massa e raggio si semplificano: conta soltanto come la massa è distribuita.
+@ **The race.** The acceleration is $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: the ball has $0.71\,g\sin\alpha$, the disc $0.67$, the ring $0.5$. Mass and radius cancel: only the way the mass is distributed counts.
+:::
+::: esempio Incrociarsi sul set ¦ Crossing on the set
+Due attori arrivano in istanti casuali e indipendenti fra le $9$ e le $10$, e ciascuno si ferma un quarto d'ora. Con quale probabilità si vedono?
+@ Two actors arrive at random and independent times between $9$ and $10$, and each stays a quarter of an hour. With what probability do they meet?
+**Il piano dei casi.** I due arrivi $x$, $y$ in ore sono un punto del quadrato $[0,1]^2$, con densità $1$.
+@ **The plane of cases.** The two arrivals $x$, $y$ in hours are a point of the square $[0,1]^2$, with density $1$.
+**L'evento.** $|x-y|\le\tfrac14$: una fascia attorno alla diagonale. Fuori restano due triangoli di cateto $\tfrac34$.
+@ **The event.** $|x-y|\le\tfrac14$: a band around the diagonal. Outside remain two triangles with legs $\tfrac34$.
+**La probabilità.** $1-\left(\tfrac34\right)^2=\tfrac7{16}=0{,}44$. La densità è costante, e l'integrale è un'area.
+@ **The probability.** $1-\left(\tfrac34\right)^2=\tfrac7{16}=0.44$. The density is constant, and the integral is an area.
+:::
+Il programma cerca la distanza media fra due punti scelti a caso in un quadrato di lato uno: un integrale in quattro dimensioni, con valore esatto $0{,}521405$.
+@ The program looks for the average distance between two points chosen at random in a square of side one: a four-dimensional integral, with exact value $0.521405$.
+```python Quattro dimensioni a caso ¦ Four dimensions at random
+from math import dist, sqrt
+from random import random, seed
+
+seed(7)
+⟦esatto¦exact⟧ = 0.521405
+for n in (100, 10_000, 1_000_000):
+    ⟦somma¦total⟧ = ⟦quadrati¦squares⟧ = 0.0
+    for _ in range(n):
+        d = dist((random(), random()), (random(), random()))
+        ⟦somma¦total⟧ += d
+        ⟦quadrati¦squares⟧ += d * d
+    ⟦media¦mean⟧ = ⟦somma¦total⟧ / n
+    ⟦incertezza¦uncertainty⟧ = sqrt((⟦quadrati¦squares⟧ / n - ⟦media¦mean⟧**2) / n)
+    print(f"{n:8} ⟦punti¦points⟧: {⟦media¦mean⟧:.4f} ± {⟦incertezza¦uncertainty⟧:.4f}   ⟦scarto¦deviation⟧ {⟦media¦mean⟧ - ⟦esatto¦exact⟧:+.4f}")
+>>> uscita
+⟦     100 punti: 0.5431 ± 0.0222   scarto +0.0217¦     100 points: 0.5431 ± 0.0222   deviation +0.0217⟧
+⟦   10000 punti: 0.5202 ± 0.0025   scarto -0.0012¦   10000 points: 0.5202 ± 0.0025   deviation -0.0012⟧
+⟦ 1000000 punti: 0.5210 ± 0.0002   scarto -0.0004¦ 1000000 points: 0.5210 ± 0.0002   deviation -0.0004⟧
+```
+Cento volte più punti, dieci volte più precisione. Il metodo dichiara da sé la propria incertezza, ed è parte del suo valore.
+@ A hundred times more points, ten times more precision. The method states its own uncertainty, and this is part of its worth.
+
+# errori
+::: errore Dividere per l'area quando la densità varia ¦ Dividing by the area when the density varies
+Il baricentro ha al denominatore la **massa**. Area e massa si scambiano soltanto se il corpo è uniforme.
+@ The centre of mass has the **mass** in the denominator. Area and mass are interchangeable only if the body is uniform.
+:::
+::: errore Cercare il baricentro dentro il corpo ¦ Looking for the centre of mass inside the body
+In un anello o in un boomerang sta nel vuoto. È una media di posizioni, e una media può cadere dove manca ogni dato.
+@ In a ring or a boomerang it lies in empty space. It is an average of positions, and an average can fall where there are no data.
+:::
+::: errore Sommare momenti d'inerzia attorno ad assi diversi ¦ Adding moments of inertia about different axes
+I momenti si sommano se l'asse è lo stesso. Prima si portano tutti all'asse comune con il teorema degli assi paralleli.
+@ Moments add up if the axis is the same. First they are all brought to the common axis with the parallel axis theorem.
+:::
+
+# esercizi
+::: esercizio Il baricentro di un triangolo ¦ The centre of mass of a triangle [base]
+Trova il baricentro della mensola uniforme di vertici $(0,0)$, $(3,0)$, $(0,3)$.
+@ Find the centre of mass of the uniform shelf with vertices $(0,0)$, $(3,0)$, $(0,3)$.
+>>> soluzione
+**L'area.** $\tfrac92$.
+@ **The area.** $\tfrac92$.
+---
+**L'integrale.** $\int_0^3x(3-x)\,dx=\tfrac{27}2-9=\tfrac92$.
+@ **The integral.** $\int_0^3x(3-x)\,dx=\tfrac{27}2-9=\tfrac92$.
+---
+**Il punto.** $\bar x=1$, e per simmetria $\bar y=1$: è la media dei tre vertici.
+@ **The point.** $\bar x=1$, and by symmetry $\bar y=1$: it is the average of the three vertices.
+:::
+::: esercizio Un appuntamento più stretto ¦ A tighter appointment [base]
+Rifai il conto dei due attori se ciascuno aspetta dieci minuti.
+@ Redo the calculation of the two actors if each waits ten minutes.
+>>> soluzione
+**L'evento.** $|x-y|\le\tfrac16$.
+@ **The event.** $|x-y|\le\tfrac16$.
+---
+**La probabilità.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0{,}31$. Dieci minuti sono un sesto dell'ora, e la probabilità è quasi un terzo: si può arrivare prima o dopo.
+@ **The probability.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0.31$. Ten minutes are a sixth of the hour, and the probability is almost a third: one can arrive before or after.
+:::
+::: esercizio Una porta che gira ¦ A turning door [medio]
+Una porta uniforme è larga $a$ e ha massa $M$. Trova il momento d'inerzia attorno ai cardini. Verificalo con il teorema degli assi paralleli, sapendo che attorno all'asse centrale è $\tfrac{Ma^2}{12}$.
+@ A uniform door has width $a$ and mass $M$. Find the moment of inertia about the hinges. Check it with the parallel axis theorem, knowing that about the central axis it is $\tfrac{Ma^2}{12}$.
+>>> soluzione
+**L'integrale.** Con altezza $h$, $\delta=\tfrac M{ah}$: $I=\int_0^h\int_0^ax^2\,\delta\,dx\,dy=\tfrac M{ah}\cdot\tfrac{a^3h}3=\tfrac{Ma^2}3$.
+@ **The integral.** With height $h$, $\delta=\tfrac M{ah}$: $I=\int_0^h\int_0^ax^2\,\delta\,dx\,dy=\tfrac M{ah}\cdot\tfrac{a^3h}3=\tfrac{Ma^2}3$.
+---
+**La verifica.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
+@ **The check.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
+:::
+::: esercizio Pesare la Terra a gusci ¦ Weighing the Earth in shells [medio]
+Un modello grossolano dà alla Terra una densità che cala dal centro alla superficie: $\delta=13-10\,\tfrac\rho R$, in tonnellate al metro cubo. Trova la densità media.
+@ A rough model gives the Earth a density falling from the centre to the surface: $\delta=13-10\,\tfrac\rho R$, in tonnes per cubic metre. Find the average density.
+>>> soluzione
+**La massa.** $\int_0^R\left(13-10\tfrac\rho R\right)4\pi\rho^2\,d\rho=4\pi R^3\left(\tfrac{13}3-\tfrac{10}4\right)=4\pi R^3\cdot\tfrac{11}6$.
+@ **The mass.** $\int_0^R\left(13-10\tfrac\rho R\right)4\pi\rho^2\,d\rho=4\pi R^3\left(\tfrac{13}3-\tfrac{10}4\right)=4\pi R^3\cdot\tfrac{11}6$.
+---
+**La media.** Si divide per $\tfrac43\pi R^3$: $3\cdot\tfrac{11}6=5{,}5$ tonnellate al metro cubo, molto vicino al valore misurato.
+@ **The average.** Divide by $\tfrac43\pi R^3$: $3\cdot\tfrac{11}6=5.5$ tonnes per cubic metre, very close to the measured value.
+---
+**Il confronto.** A metà raggio la densità è $8$. La media è più bassa perché i gusci esterni hanno molto più volume.
+@ **The comparison.** Half way out the density is $8$. The average is lower because the outer shells have much more volume.
+:::
+::: esercizio Una palla in dimensione qualunque ¦ A ball in any dimension [avanzato]
+Sia $V_d$ il volume della palla di raggio $1$ in $d$ dimensioni. Calcola in due modi $\int e^{-|\mathbf x|^2}$ su tutto lo spazio e ricava $V_5$. Quale parte del cubo di lato $2$ occupa quella palla?
+@ Let $V_d$ be the volume of the ball of radius $1$ in $d$ dimensions. Calculate in two ways $\int e^{-|\mathbf x|^2}$ over all space and obtain $V_5$. What part of the cube of side $2$ does that ball fill?
+>>> soluzione
+**Coordinata per coordinata.** È un prodotto di $d$ campane: $\pi^{d/2}$.
+@ **Coordinate by coordinate.** It is a product of $d$ bells: $\pi^{d/2}$.
+---
+**A gusci.** Un guscio ha volume $d\,V_d\,\rho^{d-1}d\rho$. Integrando per parti e ponendo $t=\rho^2$: $V_d\int_0^\infty t^{d/2}e^{-t}\,dt$.
+@ **In shells.** A shell has volume $d\,V_d\,\rho^{d-1}d\rho$. Integrating by parts and setting $t=\rho^2$: $V_d\int_0^\infty t^{d/2}e^{-t}\,dt$.
+---
+**Per $d=5$.** L'ultimo integrale vale $\tfrac52\cdot\tfrac32\cdot\tfrac12\sqrt\pi=\tfrac{15\sqrt\pi}8$, quindi $V_5=\tfrac{8\pi^2}{15}=5{,}26$.
+@ **For $d=5$.** The last integral is $\tfrac52\cdot\tfrac32\cdot\tfrac12\sqrt\pi=\tfrac{15\sqrt\pi}8$, hence $V_5=\tfrac{8\pi^2}{15}=5.26$.
+---
+**Il cubo.** $\tfrac{5{,}26}{32}=16\%$, contro il $79\%$ nel piano. Al crescere delle dimensioni quasi tutto il volume di un cubo sta negli angoli, ed è una delle ragioni per cui i dati con molte variabili ingannano l'intuizione.
+@ **The cube.** $\tfrac{5.26}{32}=16\%$, against $79\%$ in the plane. As the dimensions grow almost all the volume of a cube lies in its corners, and this is one of the reasons why data with many variables mislead intuition.
+:::
+
+# domande
+::: domanda Il quoziente giusto ¦ The right quotient
+Una lamina ha densità $\delta(x,y)$ variabile. L'ascissa del baricentro è:
+@ A plate has variable density $\delta(x,y)$. The $x$ coordinate of its centre of mass is:
+( ) $\iint x\,dA$ diviso l'area | Vale se la densità è costante.
+@ $\iint x\,dA$ divided by the area | It holds if the density is constant.
+(x) $\iint x\,\delta\,dA$ diviso $\iint\delta\,dA$ | Media delle posizioni, pesata con la massa.
+@ $\iint x\,\delta\,dA$ divided by $\iint\delta\,dA$ | Average of the positions, weighted by the mass.
+( ) $\iint x\,\delta\,dA$ diviso l'area | Al denominatore serve la massa totale.
+@ $\iint x\,\delta\,dA$ divided by the area | The denominator needs the total mass.
+:::
+::: domanda Una pattinatrice ¦ A skater
+Una pattinatrice in rotazione stringe le braccia al corpo. Il suo momento d'inerzia:
+@ A spinning skater pulls her arms in. Her moment of inertia:
+( ) Resta uguale, perché la massa è la stessa. | Conta anche dove sta la massa.
+@ Stays the same, because the mass is the same. | Where the mass lies counts too.
+( ) Cresce, perché gira più in fretta. | La velocità cresce proprio come conseguenza.
+@ Grows, because she spins faster. | The speed grows precisely as a consequence.
+(x) Cala, perché la massa si avvicina all'asse. | Ogni elemento pesa con il quadrato della distanza.
+@ Falls, because the mass moves closer to the axis. | Every element weighs with the square of the distance.
+:::
+::: domanda Quando conviene il caso ¦ When chance pays
+Per un integrale in $12$ variabili si preferisce Monte Carlo a una griglia perché:
+@ For an integral in $12$ variables we prefer Monte Carlo to a grid because:
+( ) Dà il valore esatto. | Dà una stima con la sua incertezza.
+@ It gives the exact value. | It gives an estimate with its uncertainty.
+(x) L'errore cala allo stesso ritmo in ogni dimensione. | Una griglia con dieci punti per lato ne avrebbe mille miliardi.
+@ The error falls at the same rate in every dimension. | A grid with ten points per side would have a million million of them.
+( ) Con pochi punti è sempre più preciso. | In una o due dimensioni una griglia vince facilmente.
+@ With few points it is always more accurate. | In one or two dimensions a grid wins easily.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'integrale di una densità è una massa, o una probabilità.
+@ The integral of a density is a mass, or a probability.
+- Il baricentro è la media delle posizioni pesata con la massa: lo stesso conto del valore medio.
+@ The centre of mass is the average of the positions weighted by the mass: the same calculation as the mean value.
+- Il momento d'inerzia pesa ogni elemento con il quadrato della distanza dall'asse, come la varianza dalla media.
+@ The moment of inertia weighs every element by the square of its distance from the axis, as the variance does from the mean.
+- In molte dimensioni si sceglie a caso, e l'errore cala come $\tfrac1{\sqrt N}$.
+@ In many dimensions we choose at random, and the error falls like $\tfrac1{\sqrt N}$.
+:::
+**Prima di questa lezione**: [Coordinate su misura](unit:integrali-multipli-3). Per le densità: [La probabilità come area](unit:variabili-continue-1).
+@ **Before this lesson**: [Made-to-measure coordinates](unit:integrali-multipli-3). For densities: [Probability as area](unit:variabili-continue-1).
+**Dopo questa lezione**: [Il moto lungo una curva](unit:curve-superfici-e-campi-1).
+@ **After this lesson**: [Motion along a curve](unit:curve-superfici-e-campi-1).
+**Per approfondire**: N. Metropolis e S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.
+@ **Further reading**: N. Metropolis and S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.

@@ -9,10 +9,10 @@ poi una riga vuota e il testo:
     = $x=1$, ⟦quindi¦so⟧ $x>0$       una riga uguale nelle due lingue, con le parole diverse fra parentesi
     ::: idea Titolo ¦ Title          un blocco, chiuso da «:::»
     ```python Titolo ¦ Title         un programma, con le parole diverse scritte ⟦it¦en⟧
-    {{fig:nome}}                     una figura di figure.py
+    {{fig:nome}}                     una figura di figure/
 
-Formule, tabelle di soli numeri, righe JSON e separatori valgono per entrambe le lingue; in inglese la virgola
-decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/didattica/FRONTIERA.md."""
+Formule, tabelle di soli numeri, righe JSON e separatori valgono per entrambe le lingue, con ⟦it¦en⟧ dove cambia una
+parola; in inglese la virgola decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/didattica/FRONTIERA.md."""
 
 import re
 
@@ -137,8 +137,10 @@ def pezzi(righe, da, avvisi):
             yield t, *(f'## {titolo} {{#{nome}}}' for titolo in SEZIONI[nome])
         elif t == 'apre':
             yield t, *apertura(riga, i, avvisi)
-        elif t in ('chiude', 'separa', 'esito', 'json'):
+        elif t in ('chiude', 'separa', 'esito'):
             yield t, riga, riga
+        elif t == 'json':
+            yield t, lato(riga, 0), lato(riga, 1)
         elif t == 'formula':
             yield t, lato(riga, 0), punto(lato(riga, 1))
         elif riga.startswith('= '):
@@ -177,4 +179,5 @@ def componi(nome, testo):
             uscita += ('\n' if attaccati(prima, parte[0]) else '\n\n') + parte[lingua]
             prima = parte[0]
         versioni.append(uscita + '\n')
+        avvisi += [f'resta un segno di traduzione: {r[:80]}' for r in uscita.split('\n') if re.search('[⟦¦⟧]', r)]
     return *versioni, avvisi

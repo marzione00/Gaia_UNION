@@ -1,0 +1,283 @@
+unit: limiti-e-continuita-1
+titolo: Guardare vicino a un punto ¦ Looking near a point
+sottotitolo: Che cosa fa una funzione dove smette di essere calcolabile, e perché la risposta a volte è un numero ¦ What a function does where it can no longer be calculated, and why the answer is sometimes a number
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La velocità in un istante ¦ The speed at one instant
+Un sasso cade, e dopo $t$ secondi ha percorso $4{,}9\,t^2$ metri. A che velocità va nell'istante $t=1$? Per misurare una velocità serve uno spazio diviso per un tempo, e in un istante lo spazio è zero e il tempo è zero.
+@ A stone falls, and after $t$ seconds it has covered $4.9\,t^2$ metres. What is its speed at the instant $t=1$? To measure a speed we need a distance divided by a time, and in one instant the distance is zero and the time is zero.
+:::
+La via d'uscita è chiedere altro. Fra $1$ e $1+h$ secondi la velocità media è $9{,}8+4{,}9\,h$ metri al secondo. Con $h=0{,}1$ vale $10{,}29$, con $h=0{,}001$ vale $9{,}8049$. In $h=0$ la frazione di partenza è $\tfrac00$ e tace; vicino a zero parla chiaramente, e indica $9{,}8$. Il limite è lo strumento che ascolta una funzione **vicino** a un punto, senza interrogarla **nel** punto. Su di esso poggiano derivate e integrali.
+@ The way out is to ask something else. Between $1$ and $1+h$ seconds the mean speed is $9.8+4.9\,h$ metres per second. With $h=0.1$ it is $10.29$, with $h=0.001$ it is $9.8049$. At $h=0$ the starting fraction is $\tfrac00$ and says nothing; near zero it speaks clearly, and points to $9.8$. The limit is the tool that listens to a function **near** a point, without questioning it **at** the point. Derivatives and integrals rest on it.
+
+# idea
+::: idea Il valore che tutti si aspettano ¦ The value everybody expects
+Copri con un dito un punto del grafico. Se la curva a sinistra e quella a destra puntano alla stessa altezza, chiunque indovina che cosa c'è sotto il dito. Quell'altezza è il **limite**. Alzando il dito possono succedere tre cose: il punto è dove ci si aspettava, e la funzione è **continua**; il punto è altrove; il punto manca. Il limite è lo stesso nei tre casi.
+@ Cover a point of the graph with a finger. If the curve on the left and that on the right aim at the same height, anyone can guess what lies under the finger. That height is the **limit**. Lifting the finger three things may happen: the point is where we expected, and the function is **continuous**; the point is elsewhere; the point is missing. The limit is the same in all three cases.
+:::
+In un filmato manca un fotogramma. Guardando quello prima e quello dopo si capisce dove si trovava la palla. Se fra i due la palla ha cambiato di colpo posizione, il fotogramma mancante resta un mistero.
+@ A frame is missing from a film. Looking at the one before and the one after we understand where the ball was. If between the two the ball has suddenly changed position, the missing frame remains a mystery.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un filmato ha un fotogramma prima e uno dopo. In una funzione fra il punto e qualunque vicino ce ne sono altri infiniti, e contano tutti quelli abbastanza vicini.
+@ A film has one frame before and one after. In a function between the point and any neighbour there are infinitely many others, and all those close enough count.
+- La palla ha una traiettoria regolare. Una funzione può oscillare sempre più in fretta avvicinandosi al punto, senza mai decidersi.
+@ The ball has a smooth trajectory. A function can oscillate faster and faster as it approaches the point, without ever making up its mind.
+
+# esperimento
+::: previsione Zero diviso zero ¦ Zero divided by zero
+La funzione $\tfrac{\sin x}{x}$ in $x=0$ è priva di valore. Con $x$ in radianti, che cosa fa quando $x$ si avvicina a $0$?
+@ The function $\tfrac{\sin x}{x}$ has no value at $x=0$. With $x$ in radians, what does it do when $x$ approaches $0$?
+( ) Tende a $0$, perché $\sin0=0$.
+@ It tends to $0$, because $\sin0=0$.
+( ) Cresce senza limite, perché si divide per numeri minuscoli.
+@ It grows without bound, because we divide by tiny numbers.
+(x) Tende a $1$.
+@ It tends to $1$.
+( ) Oscilla fra $-1$ e $1$.
+@ It oscillates between $-1$ and $1$.
+>>> esito
+Numeratore e denominatore vanno a zero insieme e alla stessa velocità: per $x=0{,}1$ il quoziente è $0{,}9983$. Il seno di un angolo piccolo è quasi uguale all'angolo. È il motivo per cui un pendolo che oscilla poco ha un periodo quasi indipendente dall'ampiezza.
+@ Numerator and denominator go to zero together and at the same speed: for $x=0.1$ the quotient is $0.9983$. The sine of a small angle is almost equal to the angle. This is why a pendulum with small swings has a period almost independent of the amplitude.
+:::
+::: laboratorio funzioni
+{"vista":"limite","f":"sin(x)/x","x":[-6,6],"y":[-0.5,1.5],"c":0,"L":1,"eps":0.3,"scelte":[{"nome":"sin x / x","f":"sin(x)/x","x":[-6,6],"y":[-0.5,1.5],"c":0,"L":1,"eps":0.3},{"nome":"(x² − 1)/(x − 1)","f":"(x^2-1)/(x-1)","x":[-2,4],"y":[-1.5,5.5],"c":1,"L":2,"eps":0.5},{"nome":"sgn x","f":"sgn(x)","x":[-3,3],"y":[-2,2],"c":0,"L":0,"eps":0.5},{"nome":"sin(1/x)","f":"sin(1/x)","x":[-1,1],"y":[-1.5,1.5],"c":0,"L":0,"eps":0.5}]}
+---
+La fascia azzurra è l'altezza permessa, quella ambrata la zona in cui la curva la rispetta. Stringi $\varepsilon$ nelle prime due funzioni: la zona ambrata sopravvive sempre? Passa alla terza e alla quarta e cerca un'altezza $L$ che funzioni.
+@ The blue band is the allowed height, the amber one the zone in which the curve respects it. Tighten $\varepsilon$ in the first two functions: does the amber zone always survive? Go to the third and the fourth and look for a height $L$ that works.
+:::
+Nelle prime due il punto manca e il limite c'è: a ogni fascia, anche sottilissima, corrisponde una zona attorno al punto. Nella terza la curva arriva a $-1$ da sinistra e a $1$ da destra, e nessuna altezza accontenta entrambe. Nella quarta la curva attraversa tutta la striscia fra $-1$ e $1$ infinite volte in ogni vicinanza dello zero. Sono due modi diversi di mancare un limite: il salto e l'oscillazione.
+@ In the first two the point is missing and the limit is there: to every band, even an extremely thin one, there corresponds a zone around the point. In the third the curve arrives at $-1$ from the left and at $1$ from the right, and no height satisfies both. In the fourth the curve crosses the whole strip between $-1$ and $1$ infinitely many times in every neighbourhood of zero. These are two different ways of missing a limit: the jump and the oscillation.
+
+# formalismo
+Si scrive $\lim_{x\to c}f(x)=L$ quando i valori $f(x)$ si avvicinano a $L$ quanto si vuole, purché $x$ sia abbastanza vicino a $c$ e diverso da $c$. La prossima lezione darà a queste parole una forma precisa.
+@ We write $\lim_{x\to c}f(x)=L$ when the values $f(x)$ come as close to $L$ as we like, provided $x$ is close enough to $c$ and different from $c$. The next lesson will give these words a precise form.
+::: definizione Limite da un lato, limite all'infinito ¦ One-sided limit, limit at infinity
+$\lim_{x\to c^-}f(x)$ considera soltanto gli $x<c$, $\lim_{x\to c^+}f(x)$ soltanto gli $x>c$. Il limite in $c$ esiste se e soltanto se i due esistono e coincidono. $\lim_{x\to+\infty}f(x)=L$ descrive i valori per $x$ sempre più grande, e $\lim_{x\to c}f(x)=+\infty$ dice che vicino a $c$ i valori superano ogni numero.
+@ $\lim_{x\to c^-}f(x)$ considers only $x<c$, $\lim_{x\to c^+}f(x)$ only $x>c$. The limit at $c$ exists if and only if the two exist and coincide. $\lim_{x\to+\infty}f(x)=L$ describes the values for ever larger $x$, and $\lim_{x\to c}f(x)=+\infty$ says that near $c$ the values exceed every number.
+:::
+::: definizione Funzione continua ¦ Continuous function
+$f$ è **continua** in $c$ se $\lim_{x\to c}f(x)=f(c)$. Sono tre richieste in una: il limite esiste, il valore esiste, e sono uguali.
+@ $f$ is **continuous** at $c$ if $\lim_{x\to c}f(x)=f(c)$. They are three requests in one: the limit exists, the value exists, and they are equal.
+:::
+::: lettura Tre modi di rompere una curva ¦ Three ways of breaking a curve
+{{fig:rotture}}
+---
+$$\parte{a}{\lim_{x\to1}f(x)=2\neq f(1)}\qquad\parte{b}{\lim_{x\to1^-}f\neq\lim_{x\to1^+}f}\qquad\parte{c}{\lim_{x\to1}f(x)=+\infty}$$
+[a] $\lim=2\neq f(1)$ : discontinuità **eliminabile**: basta spostare un punto
+@ **removable** discontinuity: moving one point is enough
+[b] $\lim_{x\to1^-}f\neq\lim_{x\to1^+}f$ : **salto**: i due lati vogliono altezze diverse
+@ **jump**: the two sides want different heights
+[c] $\lim=+\infty$ : **asintoto verticale**: la curva scappa
+@ **vertical asymptote**: the curve runs away
+:::
+| Funzione | Vicino a $0$ | In $0$ | Continua? |
+@ | Function | Near $0$ | At $0$ | Continuous? |
+|---|---|---|---|
+| $\tfrac{\sin x}x$ | tende a $1$ | manca | si può completare con $1$ |
+@ | $\tfrac{\sin x}x$ | tends to $1$ | missing | can be completed with $1$ |
+| $\operatorname{sgn}x$ | $-1$ e $1$ | $0$ | no, c'è un salto |
+@ | $\operatorname{sgn}x$ | $-1$ and $1$ | $0$ | no, there is a jump |
+| $\tfrac1{x^2}$ | $+\infty$ | manca | no |
+@ | $\tfrac1{x^2}$ | $+\infty$ | missing | no |
+| $\sin\tfrac1x$ | oscilla | manca | no, qualunque valore si scelga |
+@ | $\sin\tfrac1x$ | oscillates | missing | no, whatever value is chosen |
+| $x\sin\tfrac1x$ | tende a $0$ | manca | si può completare con $0$ |
+@ | $x\sin\tfrac1x$ | tends to $0$ | missing | can be completed with $0$ |
+Polinomi, esponenziali, logaritmi, seni e coseni sono continui dove sono definiti, e lo restano sommandoli, moltiplicandoli, componendoli e dividendoli dove il denominatore è diverso da zero. Per queste funzioni calcolare un limite in un punto del dominio è sostituire.
+@ Polynomials, exponentials, logarithms, sines and cosines are continuous where they are defined, and remain so when added, multiplied, composed and divided where the denominator is different from zero. For these functions calculating a limit at a point of the domain is substituting.
+Anche i limiti all'infinito si leggono sul grafico. $\tfrac{3x+1}{x}=3+\tfrac1x$ tende a $3$ per $x\to+\infty$ e per $x\to-\infty$: allontanandosi, la curva si appoggia alla retta $y=3$. L'arcotangente ha due comportamenti diversi, $\tfrac\pi2$ da una parte e $-\tfrac\pi2$ dall'altra. Il seno continua a oscillare, e all'infinito è privo di limite. In questo caso «vicino al punto» significa «per tutti gli $x$ oltre una certa soglia», come per gli indici di una successione.
+@ Limits at infinity too can be read on the graph. $\tfrac{3x+1}{x}=3+\tfrac1x$ tends to $3$ for $x\to+\infty$ and for $x\to-\infty$: moving away, the curve leans on the line $y=3$. The arctangent has two different behaviours, $\tfrac\pi2$ on one side and $-\tfrac\pi2$ on the other. The sine keeps oscillating, and at infinity has no limit. In this case “near the point” means “for all $x$ beyond a certain threshold”, as for the indices of a sequence.
+::: approfondimento Una curva continua che fa paura ¦ A continuous curve that frightens
+L'idea scolastica di funzione continua è «si disegna senza staccare la matita». Funziona bene, e nasconde sorprese. Nel 1872 Karl Weierstrass costruì una funzione continua in ogni punto e così frastagliata da restare ovunque priva di tangente. Ingrandendola, compaiono sempre nuovi spigoli. Charles Hermite scrisse di distogliersi «con spavento e orrore» da simili oggetti. Oggi si incontrano ovunque: il prezzo di un titolo in borsa, il cammino di un granello di polline nell'acqua e il profilo di una costa somigliano molto più a quella funzione che a una parabola. La continuità è una richiesta più debole di quanto suggerisca il disegno.
+@ The school idea of a continuous function is “it can be drawn without lifting the pencil”. It works well, and hides surprises. In 1872 Karl Weierstrass built a function that is continuous at every point and so jagged that it has a tangent at none: magnifying it, new corners always appear. Charles Hermite wrote that he turned away “in fright and horror” from such objects. Today we meet them everywhere: the price of a stock, the path of a grain of pollen in water and the outline of a coast resemble that function much more than a parabola. Continuity is a weaker request than the drawing suggests.
+:::
+
+# dimostrazione
+**Il seno di un angolo piccolo.** In un cerchio di raggio $1$ si prenda un angolo $x$ fra $0$ e $\tfrac\pi2$. Il triangolo inscritto ha area $\tfrac12\sin x$, il settore $\tfrac12x$, il triangolo che tocca il cerchio $\tfrac12\tan x$. Sono uno dentro l'altro: $\sin x<x<\tan x$. Dividendo per $\sin x$ e rovesciando, $\cos x<\tfrac{\sin x}x<1$. Per $x\to0$ i due estremi tendono a $1$, e il termine in mezzo è costretto a seguirli. $\square$
+@ **The sine of a small angle.** In a circle of radius $1$ take an angle $x$ between $0$ and $\tfrac\pi2$. The inscribed triangle has area $\tfrac12\sin x$, the sector $\tfrac12x$, the triangle touching the circle $\tfrac12\tan x$. They lie one inside the other: $\sin x<x<\tan x$. Dividing by $\sin x$ and inverting, $\cos x<\tfrac{\sin x}x<1$. For $x\to0$ the two ends tend to $1$, and the term in the middle is forced to follow them. $\square$
+
+# esempi
+::: esempio La velocità del sasso ¦ The speed of the stone
+Calcolare la velocità in $t=1$ per $s(t)=4{,}9\,t^2$.
+@ Calculate the speed at $t=1$ for $s(t)=4.9\,t^2$.
+**La velocità media.** $\dfrac{4{,}9(1+h)^2-4{,}9}h=\dfrac{9{,}8h+4{,}9h^2}h$.
+@ **The mean speed.** $\dfrac{4.9(1+h)^2-4.9}h=\dfrac{9.8h+4.9h^2}h$.
+**La semplificazione.** Per $h\neq0$ è lecito dividere: $9{,}8+4{,}9h$.
+@ **The simplification.** For $h\neq0$ dividing is allowed: $9.8+4.9h$.
+**Il limite.** Per $h\to0$: $9{,}8$ m/s. La divisione per $h$ è avvenuta quando $h$ era diverso da zero, e il limite ha fatto il resto.
+@ **The limit.** For $h\to0$: $9.8$ m/s. The division by $h$ took place when $h$ was different from zero, and the limit did the rest.
+:::
+::: esempio Una tariffa a scatti ¦ A stepped tariff
+Un parcheggio costa $2$ euro per ogni ora iniziata. Che cosa accade al costo attorno alle tre ore?
+@ A car park costs $2$ euros for every hour begun. What happens to the cost around three hours?
+**Da sinistra.** Poco prima delle tre ore si pagano $6$ euro.
+@ **From the left.** Just before three hours we pay $6$ euros.
+**Da destra.** Poco dopo, $8$.
+@ **From the right.** Just after, $8$.
+**La lettura.** Limiti diversi, quindi un salto di $2$ euro. Un secondo di ritardo cambia il conto: vicino a una discontinuità un errore minuscolo nei dati produce un effetto grande.
+@ **The reading.** Different limits, hence a jump of $2$ euros. One second of delay changes the bill: near a discontinuity a tiny error in the data produces a large effect.
+:::
+::: esempio Una resistenza che si scalda ¦ A heating resistor
+La temperatura di un componente dopo $t$ minuti è $T(t)=80-60\,e^{-t/5}$ gradi. A che temperatura parte? Dove arriva? Quando è a meno di un grado dal valore finale?
+@ The temperature of a component after $t$ minutes is $T(t)=80-60\,e^{-t/5}$ degrees. At what temperature does it start? Where does it arrive? When is it within one degree of the final value?
+**Gli estremi.** $T(0)=20$; per $t\to+\infty$ l'esponenziale si annulla e $T\to80$.
+@ **The ends.** $T(0)=20$; for $t\to+\infty$ the exponential vanishes and $T\to80$.
+**La soglia.** $60\,e^{-t/5}<1$ dà $t>5\ln60\approx20{,}5$ minuti. Esattamente a $80$ gradi il componente non arriva mai; per ogni strumento di misura ci arriva presto.
+@ **The threshold.** $60\,e^{-t/5}<1$ gives $t>5\ln60\approx20.5$ minutes. Exactly $80$ degrees is never reached; for any measuring instrument it is reached soon.
+:::
+::: esempio Completare una funzione ¦ Completing a function
+Per quale valore di $k$ la funzione $f(x)=\tfrac{x^2-9}{x-3}$ per $x\neq3$, $f(3)=k$, è continua?
+@ For which value of $k$ is the function $f(x)=\tfrac{x^2-9}{x-3}$ for $x\neq3$, $f(3)=k$, continuous?
+**La semplificazione.** $\tfrac{(x-3)(x+3)}{x-3}=x+3$ per $x\neq3$.
+@ **The simplification.** $\tfrac{(x-3)(x+3)}{x-3}=x+3$ for $x\neq3$.
+**Il limite.** $6$, quindi $k=6$. Con qualunque altro valore la curva avrebbe un punto fuori posto.
+@ **The limit.** $6$, hence $k=6$. With any other value the curve would have one point out of place.
+:::
+Il programma si avvicina a un punto da entrambi i lati e stampa i valori.
+@ The program approaches a point from both sides and prints the values.
+```python Avvicinarsi dai due lati ¦ Approaching from both sides
+from math import sin
+
+⟦funzioni¦functions⟧ = {
+    "sin(x)/x": lambda x: sin(x) / x,
+    "|x|/x": lambda x: abs(x) / x,
+    "sin(1/x)": lambda x: sin(1 / x),
+    "x sin(1/x)": lambda x: x * sin(1 / x),
+}
+for ⟦nome¦name⟧, f in ⟦funzioni¦functions⟧.items():
+    s = [f(-10.0 ** -k) for k in (1, 3, 5)]
+    d = [f(10.0 ** -k) for k in (1, 3, 5)]
+    print(f"{⟦nome¦name⟧:11}", " ".join(f"{v:7.4f}" for v in s), " | ", " ".join(f"{v:7.4f}" for v in d))
+>>> uscita
+sin(x)/x     0.9983  1.0000  1.0000  |   0.9983  1.0000  1.0000
+|x|/x       -1.0000 -1.0000 -1.0000  |   1.0000  1.0000  1.0000
+sin(1/x)     0.5440 -0.8269 -0.0357  |  -0.5440  0.8269  0.0357
+x sin(1/x)  -0.0544  0.0008  0.0000  |  -0.0544  0.0008  0.0000
+```
+La prima e l'ultima concordano dai due lati. La seconda vuole due valori. La terza salta da un numero all'altro, e provare altri punti darebbe altri numeri.
+@ The first and the last agree from both sides. The second wants two values. The third jumps from one number to another, and trying other points would give other numbers.
+
+# errori
+::: errore Pensare che il limite dipenda dal valore nel punto ¦ Thinking that the limit depends on the value at the point
+Il valore in $c$ può mancare o essere assurdo: il limite lo ignora. Serve soltanto dopo, per decidere se la funzione è continua.
+@ The value at $c$ may be missing or absurd: the limit ignores it. It is needed only afterwards, to decide whether the function is continuous.
+:::
+::: errore Controllare pochi punti ¦ Checking a few points
+$\sin\tfrac\pi x$ vale zero in $0{,}1$, in $0{,}01$, in $0{,}001$, e una tabella suggerirebbe limite zero. In $\tfrac2{2001}$ vale $1$. Le tabelle propongono, i ragionamenti decidono.
+@ $\sin\tfrac\pi x$ is zero at $0.1$, at $0.01$, at $0.001$, and a table would suggest a zero limit. At $\tfrac2{2001}$ it is $1$. Tables propose, arguments decide.
+:::
+::: errore Usare i gradi nel limite del seno ¦ Using degrees in the limit of the sine
+Se $x$ è in gradi, $\tfrac{\sin x}x\to\tfrac\pi{180}\approx0{,}0175$. Il valore $1$ richiede i radianti, ed è la ragione per cui l'analisi li usa.
+@ If $x$ is in degrees, $\tfrac{\sin x}x\to\tfrac\pi{180}\approx0.0175$. The value $1$ requires radians, and it is the reason why analysis uses them.
+:::
+
+# esercizi
+::: esercizio Semplificare e sostituire ¦ Simplify and substitute [base]
+Calcola $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ e $\lim_{x\to1}\tfrac{x^2+1}{x+1}$.
+@ Calculate $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ and $\lim_{x\to1}\tfrac{x^2+1}{x+1}$.
+>>> soluzione
+**I primi due.** $x+2\to4$; $x+3\to3$.
+@ **The first two.** $x+2\to4$; $x+3\to3$.
+---
+**Il terzo.** Il denominatore vale $2$: si sostituisce, e il risultato è $1$.
+@ **The third.** The denominator is $2$: we substitute, and the result is $1$.
+:::
+::: esercizio Limiti da un lato ¦ One-sided limits [base]
+Per $f(x)=\tfrac{|x-2|}{x-2}$ e $g(x)=\tfrac1{x-2}$ trova i limiti da sinistra e da destra in $2$.
+@ For $f(x)=\tfrac{|x-2|}{x-2}$ and $g(x)=\tfrac1{x-2}$ find the limits from the left and from the right at $2$.
+>>> soluzione
+**La prima.** $-1$ da sinistra, $1$ da destra: un salto.
+@ **The first.** $-1$ from the left, $1$ from the right: a jump.
+---
+**La seconda.** $-\infty$ da sinistra, $+\infty$ da destra.
+@ **The second.** $-\infty$ from the left, $+\infty$ from the right.
+:::
+::: esercizio Con il seno ¦ With the sine [medio]
+Usando $\tfrac{\sin u}u\to1$ calcola $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\to0}\tfrac{\sin3x}{\sin5x}$ e $\lim_{x\to0}\tfrac{\tan x}x$.
+@ Using $\tfrac{\sin u}u\to1$ calculate $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\to0}\tfrac{\sin3x}{\sin5x}$ and $\lim_{x\to0}\tfrac{\tan x}x$.
+>>> soluzione
+**Il primo.** $3\cdot\tfrac{\sin3x}{3x}\to3$.
+@ **The first.** $3\cdot\tfrac{\sin3x}{3x}\to3$.
+---
+**Il secondo.** Dividendo sopra e sotto per $x$: $\tfrac35$.
+@ **The second.** Dividing above and below by $x$: $\tfrac35$.
+---
+**Il terzo.** $\tfrac{\sin x}x\cdot\tfrac1{\cos x}\to1$.
+@ **The third.** $\tfrac{\sin x}x\cdot\tfrac1{\cos x}\to1$.
+:::
+::: esercizio Incollare due pezzi ¦ Gluing two pieces [medio]
+$f(x)=x^2+a$ per $x<1$ e $f(x)=3x-1$ per $x\ge1$. Per quale $a$ è continua? Per quel valore la curva ha uno spigolo?
+@ $f(x)=x^2+a$ for $x<1$ and $f(x)=3x-1$ for $x\ge1$. For which $a$ is it continuous? For that value does the curve have a corner?
+>>> soluzione
+**I due lati.** Da sinistra $1+a$, da destra $2$: $a=1$.
+@ **The two sides.** From the left $1+a$, from the right $2$: $a=1$.
+---
+**Lo spigolo.** A sinistra la curva arriva con pendenza $2$, a destra parte con pendenza $3$: continua, con uno spigolo.
+@ **The corner.** On the left the curve arrives with slope $2$, on the right it leaves with slope $3$: continuous, with a corner.
+:::
+::: esercizio Continua in un punto solo ¦ Continuous at a single point [avanzato]
+$f(x)=x$ se $x$ è razionale, $f(x)=0$ se è irrazionale. In quali punti è continua?
+@ $f(x)=x$ if $x$ is rational, $f(x)=0$ if it is irrational. At which points is it continuous?
+>>> soluzione
+**In zero.** $|f(x)|\le|x|$: per $x\to0$ il limite è $0=f(0)$. Continua.
+@ **At zero.** $|f(x)|\le|x|$: for $x\to0$ the limit is $0=f(0)$. Continuous.
+---
+**Altrove.** Vicino a $c\neq0$ ci sono razionali, dove $f$ è vicina a $c$, e irrazionali, dove vale $0$. Le due altezze sono diverse, e il limite manca.
+@ **Elsewhere.** Near $c\neq0$ there are rationals, where $f$ is close to $c$, and irrationals, where it is $0$. The two heights are different, and the limit is missing.
+---
+**La lettura.** La continuità è una proprietà di ciascun punto. Il disegno senza staccare la matita richiede che valga in tutti.
+@ **The reading.** Continuity is a property of each point. Drawing without lifting the pencil requires it to hold at all of them.
+:::
+
+# domande
+::: domanda Un punto spostato ¦ A moved point
+Si cambia il valore di una funzione continua in un solo punto. Il limite in quel punto:
+@ The value of a continuous function is changed at a single point. The limit at that point:
+( ) Cambia insieme al valore. | Il limite guarda soltanto i punti vicini.
+@ Changes with the value. | The limit looks only at nearby points.
+(x) Resta uguale, e la funzione smette di essere continua lì. | Il valore e il limite ora sono diversi.
+@ Stays the same, and the function ceases to be continuous there. | The value and the limit are now different.
+( ) Smette di esistere. | I punti vicini puntano ancora alla stessa altezza.
+@ Ceases to exist. | The nearby points still aim at the same height.
+:::
+::: domanda Quale rottura ¦ Which break
+La temperatura di un termostato passa da $18$ a $21$ gradi nell'istante in cui si programma il cambio. Il grafico del valore impostato ha:
+@ The setting of a thermostat goes from $18$ to $21$ degrees at the instant when the change is programmed. The graph of the set value has:
+(x) Un salto. | I limiti dai due lati esistono e sono diversi.
+@ A jump. | The limits from the two sides exist and are different.
+( ) Una discontinuità eliminabile. | Servirebbe che i due lati fossero d'accordo.
+@ A removable discontinuity. | The two sides would have to agree.
+( ) Nessuna rottura. | Quella della stanza varia in modo continuo; quella impostata scatta.
+@ No break. | That of the room varies continuously; the set one jumps.
+:::
+::: domanda Una funzione che si schiaccia ¦ A function that flattens
+Perché $x\sin\tfrac1x$ ha limite in zero, mentre $\sin\tfrac1x$ no?
+@ Why does $x\sin\tfrac1x$ have a limit at zero, while $\sin\tfrac1x$ does not?
+( ) Perché moltiplicando per $x$ le oscillazioni spariscono. | Le oscillazioni restano infinite; diventano piccole.
+@ Because multiplying by $x$ the oscillations disappear. | The oscillations remain infinitely many; they become small.
+( ) Perché in zero vale zero. | In zero è priva di valore come l'altra.
+@ Because at zero it is zero. | At zero it has no value, like the other.
+(x) Perché sta sempre fra $-|x|$ e $|x|$. | Le due guide tendono a zero e la costringono.
+@ Because it always lies between $-|x|$ and $|x|$. | The two guides tend to zero and force it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il limite descrive i valori vicino al punto e ignora quello nel punto.
+@ The limit describes the values near the point and ignores the one at the point.
+- Esiste se i due lati concordano. Può mancare per un salto, per un'oscillazione, per una fuga all'infinito.
+@ It exists if the two sides agree. It can be missing because of a jump, an oscillation, an escape to infinity.
+- Continua: limite e valore coincidono.
+@ Continuous: limit and value coincide.
+- $\tfrac{\sin x}x\to1$ con $x$ in radianti.
+@ $\tfrac{\sin x}x\to1$ with $x$ in radians.
+:::
+**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1).
+@ **Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1).
+**Dopo questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
+@ **After this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
+**Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; S. Strogatz, *Infinite Powers*.
+@ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; S. Strogatz, *Infinite Powers*.

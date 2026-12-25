@@ -1,0 +1,288 @@
+unit: integrali-multipli-1
+titolo: Volumi a fette ¦ Volumes in slices
+sottotitolo: Dalle strisce alle colonne, e dalle colonne alle sezioni ¦ From strips to columns, and from columns to sections
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanta acqua è caduta? ¦ How much water has fallen?
+Un temporale passa su una valle larga tre chilometri e profonda due. I pluviometri dicono che a ovest sono caduti trenta millimetri, a est quaranta, e che verso nord la pioggia cala. Il lago a fondovalle deve ricevere tutta quell'acqua. Quanti metri cubi?
+@ A storm passes over a valley three kilometres wide and two deep. The rain gauges say that thirty millimetres fell in the west, forty in the east, and that towards the north the rain decreases. The lake at the bottom of the valley must receive all that water. How many cubic metres?
+:::
+Con una pioggia uniforme basterebbe una moltiplicazione: altezza per area. Qui l'altezza cambia da punto a punto, in due direzioni. Il problema è quello dell'area sotto una curva, salito di una dimensione: sopra una regione del piano c'è un tetto irregolare, e serve il volume che sta sotto. La sorpresa è che per trovarlo non occorre una teoria nuova. Basta saper integrare una variabile alla volta.
+@ With uniform rain a multiplication would do: height times area. Here the height changes from point to point, in two directions. The problem is that of the area under a curve, raised by one dimension: above a region of the plane there is an irregular roof, and we need the volume beneath it. The surprise is that finding it requires no new theory. It is enough to know how to integrate one variable at a time.
+
+# idea
+::: idea Una pagnotta si misura in due modi ¦ A loaf can be measured in two ways
+Si può tagliare la pagnotta a cubetti e sommare i volumi delle colonnine. Oppure tagliarla a fette, misurare l'area di ogni fetta e sommare le fette. Il pane è lo stesso, e i due conti danno lo stesso numero. Il primo modo **definisce** il volume, il secondo lo **calcola**.
+@ We can cut the loaf into small cubes and add up the volumes of the little columns. Or cut it into slices, measure the area of every slice and add up the slices. The bread is the same, and the two calculations give the same number. The first way **defines** the volume, the second **calculates** it.
+:::
+Le colonne sono l'erede naturale delle strisce di Riemann. Si copre la base con una scacchiera di quadratini, su ognuno si alza una colonna con l'altezza che il tetto ha in quel punto, e si sommano i volumi. Rimpicciolendo i quadratini gli scalini si confondono con il tetto.
+@ The columns are the natural heirs of Riemann's strips. We cover the base with a chessboard of small squares, on each we raise a column with the height the roof has at that point, and we add up the volumes. As the squares shrink the steps merge into the roof.
+Le fette sono il trucco. Fissata una posizione $x$, la sezione è una figura piana, e la sua area è un integrale ordinario in $y$. Quell'area dipende da $x$: è una funzione di una variabile sola, e sommarla lungo $x$ è un altro integrale ordinario. Un problema a due dimensioni è diventato due problemi a una.
+@ The slices are the trick. Once a position $x$ is fixed, the section is a plane figure, and its area is an ordinary integral in $y$. That area depends on $x$: it is a function of a single variable, and adding it up along $x$ is another ordinary integral. A two-dimensional problem has become two one-dimensional ones.
+L'analogia della pagnotta ha due limiti.
+@ The analogy of the loaf has two limits.
+- Il tetto può scendere sotto la base. In quel caso le colonne contano come volumi negativi, e l'integrale dà la differenza fra ciò che sta sopra e ciò che sta sotto.
+@ The roof can go below the base. In that case the columns count as negative volumes, and the integral gives the difference between what lies above and what lies below.
+- L'altezza può essere tutt'altro che una lunghezza: una densità, una temperatura, una probabilità. Allora l'integrale è una massa, una media, la probabilità di un evento.
+@ The height can be anything other than a length: a density, a temperature, a probability. Then the integral is a mass, an average, the probability of an event.
+
+# esperimento
+::: previsione Colonne grosse ¦ Thick columns
+Il tetto $4-x^2-y^2$ copre un quadrato di lato $1$. Il volume esatto è $3{,}333$. Usando **una** sola colonna, con l'altezza presa al centro, si ottiene:
+@ The roof $4-x^2-y^2$ covers a square of side $1$. The exact volume is $3.333$. Using **a single** column, with the height taken at the centre, we get:
+( ) circa $2{,}5$
+@ about $2.5$
+(x) $3{,}5$
+@ $3.5$
+( ) circa $5$
+@ about $5$
+>>> esito
+Al centro, in $(0{,}5;\,0{,}5)$, il tetto è alto $3{,}5$. L'errore è del $5\%$ con una colonna, e si divide per quattro ogni volta che si dimezza il lato: $3{,}375$ con quattro colonne, $3{,}344$ con sedici. Il centro della cella compensa quasi tutto ciò che sporge con ciò che manca.
+@ At the centre, at $(0.5;\,0.5)$, the roof is $3.5$ high. The error is $5\%$ with one column, and is divided by four every time the side is halved: $3.375$ with four columns, $3.344$ with sixteen. The centre of the cell almost balances what sticks out with what is missing.
+:::
+::: laboratorio doppi
+{"f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2,"scelte":[{"nome":"⟦un tetto a cupola¦a domed roof⟧","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":2},{"nome":"⟦la pioggia nella valle¦the rain in the valley⟧","f":"30+4*x-2*y","x":[0,3],"y":[0,2],"n":3},{"nome":"⟦colline¦hills⟧","f":"2+sin(3*x)*cos(2*y)","x":[-1.5,1.5],"y":[-1.5,1.5],"n":6},{"nome":"⟦sopra e sotto¦above and below⟧","f":"x*y","x":[-1,1],"y":[-1,1],"n":8}]}
+---
+Aumenta le colonne e guarda gli scalini fondersi nella rete arancione. Con la pioggia, quante colonne servono per avere il volume esatto? Perché? Nell'ultima scelta gira la vista: dove sono le colonne rosse, e perché la somma è zero?
+@ Increase the columns and watch the steps merge into the orange net. With the rain, how many columns are needed for the exact volume? Why? In the last choice turn the view: where are the red columns, and why is the sum zero?
+:::
+Per la pioggia ne basta una: su un tetto piano l'altezza al centro è la media esatta. In «sopra e sotto» i quattro angoli si compensano due a due. Il volume di pane, senza segno, sarebbe $1$; l'integrale è $0$.
+@ For the rain one is enough: on a flat sloping roof the height at the centre is the exact average. In “above and below” the four corners cancel in pairs. The volume of bread, without a sign, would be $1$; the integral is $0$.
+
+# formalismo
+::: definizione Integrale doppio ¦ Double integral
+Si divide il rettangolo $R=[a,b]\times[c,d]$ in celle di lati $\Delta x$, $\Delta y$, e in ciascuna si sceglie un punto. Se le somme
+@ Divide the rectangle $R=[a,b]\times[c,d]$ into cells of sides $\Delta x$, $\Delta y$, and choose a point in each. If the sums
+$$\sum_{i,j}f(x_i,y_j)\,\Delta x\,\Delta y$$
+si avvicinano a un numero quando le celle rimpiccioliscono, comunque si scelgano i punti, quel numero è $\iint_Rf\,dA$. Per una $f$ continua accade sempre.
+@ approach a number as the cells shrink, however the points are chosen, that number is $\iint_Rf\,dA$. For a continuous $f$ this always happens.
+:::
+::: lettura Una colonna, una fetta ¦ A column, a slice
+{{fig:colonnina}}
+---
+$$\iint_Rf\,dA\approx\sum\parte{h}{f(x_i,y_j)}\,\parte{b}{\Delta x\,\Delta y}\qquad\parte{s}{A(x)=\int_c^df(x,y)\,dy}$$
+[b] $\Delta x\,\Delta y$ : l'area della base di una colonna, che nel limite si scrive $dA$
+@ the area of the base of a column, which in the limit is written $dA$
+[h] $f(x_i,y_j)$ : l'altezza del tetto sopra la cella
+@ the height of the roof above the cell
+[s] $A(x)$ : l'area di una fetta: $x$ è ferma, si integra in $y$
+@ the area of a slice: $x$ is held still, we integrate in $y$
+:::
+::: legge Teorema di Fubini, sul rettangolo ¦ Fubini's theorem, on the rectangle
+Se $f$ è continua su $[a,b]\times[c,d]$,
+@ If $f$ is continuous on $[a,b]\times[c,d]$,
+$$\iint_Rf\,dA=\int_a^b\!\left(\int_c^df(x,y)\,dy\right)\!dx=\int_c^d\!\left(\int_a^bf(x,y)\,dx\right)\!dy.$$
+:::
+Si calcola dall'interno. Nell'integrale interno l'altra variabile è un numero fermo, come nelle derivate parziali. Il risultato contiene soltanto la variabile esterna, e l'integrale esterno dà un numero.
+@ We calculate from the inside. In the inner integral the other variable is a fixed number, as in partial derivatives. The result contains only the outer variable, and the outer integral gives a number.
+Valgono le regole di sempre: l'integrale di una somma è la somma degli integrali, le costanti escono, una funzione più grande ha integrale più grande. Una scorciatoia si usa spesso: se $f(x,y)=g(x)\,h(y)$ su un rettangolo, l'integrale si spezza in un prodotto,
+@ The usual rules hold: the integral of a sum is the sum of the integrals, constants come out, a larger function has a larger integral. One shortcut is often used: if $f(x,y)=g(x)\,h(y)$ on a rectangle, the integral splits into a product,
+$$\iint_Rg(x)\,h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy.$$
+**La media.** L'altezza uniforme che darebbe lo stesso volume è $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, dove $|R|$ è l'area della base. È il modo giusto di dire «la pioggia media nella valle».
+@ **The average.** The uniform height that would give the same volume is $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, where $|R|$ is the area of the base. It is the right way of saying “the average rain in the valley”.
+::: approfondimento Botti, sfere e indivisibili ¦ Barrels, spheres and indivisibles
+Calcolare un volume affettandolo è un'idea antica. Archimede confrontò le fette di una sfera con quelle di un cono e di un cilindro, appese idealmente a una bilancia, e trovò che la sfera occupa due terzi del cilindro che la contiene: ne fu tanto fiero da volere la figura sulla propria tomba. In Cina, nel quinto secolo, Zu Geng formulò il principio in modo generale: due solidi con sezioni di area uguale a ogni altezza hanno volume uguale. Nel 1615 Keplero, insospettito dal modo in cui un mercante misurava il vino delle sue nozze infilando un'asta nella botte, scrisse un libro sui volumi delle botti. Vent'anni dopo Bonaventura Cavalieri diede al principio il nome con cui lo si studia a scuola. A tutti mancava una regola per sommare le fette senza inventare un trucco diverso ogni volta. La regola è l'integrale.
+@ Calculating a volume by slicing it is an ancient idea. Archimedes compared the slices of a sphere with those of a cone and a cylinder, ideally hung on a balance, and found that the sphere fills two thirds of the cylinder containing it: he was so proud of it that he wanted the figure on his own tomb. In China, in the fifth century, Zu Geng formulated the principle in general: two solids with sections of equal area at every height have equal volume. In 1615 Kepler, made suspicious by the way a merchant measured the wine for his wedding by dipping a rod into the barrel, wrote a book on the volumes of barrels. Twenty years later Bonaventura Cavalieri gave the principle the name with which it is studied at school. What everybody lacked was a rule for adding up the slices without inventing a different trick each time. The rule is the integral.
+:::
+
+# dimostrazione
+**Perché le due strade portano allo stesso numero.** Le somme sono finite, e si possono raggruppare per colonne o per righe:
+@ **Why the two roads lead to the same number.** The sums are finite, and can be grouped by columns or by rows:
+$$\sum_{i,j}f(x_i,y_j)\,\Delta x\,\Delta y=\sum_i\Big(\sum_jf(x_i,y_j)\,\Delta y\Big)\Delta x=\sum_j\Big(\sum_if(x_i,y_j)\,\Delta x\Big)\Delta y.$$
+Fissato $i$, la somma fra parentesi approssima l'area della fetta $A(x_i)$. Una funzione continua su un rettangolo chiuso è continua in modo **uniforme**: scelto un errore $\varepsilon$, esiste una misura delle celle per cui $f$ varia meno di $\varepsilon$ dentro ognuna di esse, dovunque si trovi.
+@ With $i$ fixed, the sum in brackets approximates the area of the slice $A(x_i)$. A function continuous on a closed rectangle is continuous in a **uniform** way: chosen an error $\varepsilon$, there is a cell size for which $f$ varies by less than $\varepsilon$ inside each of them, wherever it lies.
+Quindi l'errore su ogni fetta è al più $\varepsilon(d-c)$, lo stesso per tutte. Sommando le fette, l'errore totale è al più $\varepsilon(d-c)(b-a)$: tende a zero insieme a $\varepsilon$, e il doppio limite dà $\int_a^bA(x)\,dx$. Scambiando i ruoli si ottiene l'altro ordine. $\square$
+@ Hence the error on each slice is at most $\varepsilon(d-c)$, the same for all. Adding up the slices, the total error is at most $\varepsilon(d-c)(b-a)$: it tends to zero with $\varepsilon$, and the double limit gives $\int_a^bA(x)\,dx$. Exchanging the roles we get the other order. $\square$
+L'uniformità è il punto delicato. Se gli errori delle fette fossero diversi e senza un limite comune, sommarli potrebbe dare qualunque cosa.
+@ Uniformity is the delicate point. If the errors of the slices were different and without a common bound, adding them up could give anything.
+
+# esempi
+::: esempio La pioggia nella valle ¦ The rain in the valley
+Con $x$ verso est e $y$ verso nord, in chilometri, sono caduti $p=30+4x-2y$ millimetri. La valle è $[0,3]\times[0,2]$.
+@ With $x$ eastwards and $y$ northwards, in kilometres, $p=30+4x-2y$ millimetres fell. The valley is $[0,3]\times[0,2]$.
+**L'interno, in $y$.** $\int_0^2(30+4x-2y)\,dy=60+8x-4=56+8x$.
+@ **The inner one, in $y$.** $\int_0^2(30+4x-2y)\,dy=60+8x-4=56+8x$.
+**L'esterno, in $x$.** $\int_0^3(56+8x)\,dx=168+36=204$.
+@ **The outer one, in $x$.** $\int_0^3(56+8x)\,dx=168+36=204$.
+**Le unità.** Millimetri per chilometri quadrati: un millimetro su un chilometro quadrato sono mille metri cubi. Sono caduti $204\,000$ m³ d'acqua, in media $\tfrac{204}6=34$ millimetri.
+@ **The units.** Millimetres times square kilometres: one millimetre over one square kilometre is a thousand cubic metres. $204\,000$ m³ of water fell, on average $\tfrac{204}6=34$ millimetres.
+:::
+::: esempio Un prodotto che si spezza ¦ A product that splits
+Calcolare $\iint_Rx\,e^{-y}\,dA$ su $[0,2]\times[0,1]$.
+@ Calculate $\iint_Rx\,e^{-y}\,dA$ on $[0,2]\times[0,1]$.
+**La separazione.** $\int_0^2x\,dx\cdot\int_0^1e^{-y}\,dy=2\left(1-\tfrac1e\right)=1{,}264$.
+@ **The separation.** $\int_0^2x\,dx\cdot\int_0^1e^{-y}\,dy=2\left(1-\tfrac1e\right)=1.264$.
+**Dove si incontra.** Nelle probabilità: se la densità di due grandezze è un prodotto, le due sono indipendenti, e la probabilità di un rettangolo è il prodotto delle probabilità dei lati.
+@ **Where we meet it.** In probability: if the density of two quantities is a product, the two are independent, and the probability of a rectangle is the product of the probabilities of its sides.
+:::
+::: esempio Quale ordine conviene ¦ Which order is better
+Calcolare $\iint_Ry\cos(xy)\,dA$ su $[0,1]\times[0,\pi]$.
+@ Calculate $\iint_Ry\cos(xy)\,dA$ on $[0,1]\times[0,\pi]$.
+**Prima in $y$.** Serve un'integrazione per parti, con $x$ al denominatore: sgradevole.
+@ **First in $y$.** An integration by parts is needed, with $x$ in the denominator: unpleasant.
+**Prima in $x$.** $\int_0^1y\cos(xy)\,dx=\big[\sin(xy)\big]_0^1=\sin y$, e $\int_0^\pi\sin y\,dy=2$.
+@ **First in $x$.** $\int_0^1y\cos(xy)\,dx=\big[\sin(xy)\big]_0^1=\sin y$, and $\int_0^\pi\sin y\,dy=2$.
+**La lezione.** Il risultato è lo stesso, la fatica no. Prima di cominciare vale la pena di guardare i due ordini.
+@ **The lesson.** The result is the same, the effort is quite different. Before starting it is worth looking at both orders.
+:::
+Il programma confronta le colonne con le fette per il tetto a cupola, e misura come cala l'errore.
+@ The program compares columns with slices for the domed roof, and measures how the error falls.
+```python Colonne sempre più sottili ¦ Ever thinner columns
+def f(x, y):
+    return 4 - x * x - y * y
+
+def ⟦colonne¦columns⟧(n):
+    h = 1 / n
+    ⟦centri¦centres⟧ = [(k + 0.5) * h for k in range(n)]
+    return sum(f(x, y) for x in ⟦centri¦centres⟧ for y in ⟦centri¦centres⟧) * h * h
+
+⟦esatto¦exact⟧ = 10 / 3
+⟦prima¦before⟧ = None
+for n in (1, 2, 4, 8, 16, 32):
+    ⟦errore¦error⟧ = ⟦colonne¦columns⟧(n) - ⟦esatto¦exact⟧
+    ⟦rapporto¦ratio⟧ = "" if ⟦prima¦before⟧ is None else f"⟦diviso per¦divided by⟧ {⟦prima¦before⟧ / ⟦errore¦error⟧:.2f}"
+    print(f"{n * n:5} ⟦colonne¦columns⟧  {⟦colonne¦columns⟧(n):.6f}  {⟦errore¦error⟧:.6f}  {⟦rapporto¦ratio⟧}")
+    ⟦prima¦before⟧ = ⟦errore¦error⟧
+>>> uscita
+⟦    1 colonne  3.500000  0.166667  ¦    1 columns  3.500000  0.166667  ⟧
+⟦    4 colonne  3.375000  0.041667  diviso per 4.00¦    4 columns  3.375000  0.041667  divided by 4.00⟧
+⟦   16 colonne  3.343750  0.010417  diviso per 4.00¦   16 columns  3.343750  0.010417  divided by 4.00⟧
+⟦   64 colonne  3.335938  0.002604  diviso per 4.00¦   64 columns  3.335938  0.002604  divided by 4.00⟧
+⟦  256 colonne  3.333984  0.000651  diviso per 4.00¦  256 columns  3.333984  0.000651  divided by 4.00⟧
+⟦ 1024 colonne  3.333496  0.000163  diviso per 4.00¦ 1024 columns  3.333496  0.000163  divided by 4.00⟧
+```
+Raddoppiando le divisioni per lato l'errore si divide per quattro, come in una dimensione. Le colonne, però, quadruplicano: in dieci dimensioni la stessa precisione ne chiederebbe un numero proibitivo.
+@ Doubling the divisions per side the error is divided by four, as in one dimension. The columns, though, become four times as many: in ten dimensions the same precision would require a prohibitive number.
+
+# errori
+::: errore Dimenticare quale variabile è ferma ¦ Forgetting which variable is held still
+In $\int_0^2(30+4x-2y)\,dy$ il termine $4x$ è una costante, e dà $8x$. Integrarlo come $2x^2$ mescola le due variabili.
+@ In $\int_0^2(30+4x-2y)\,dy$ the term $4x$ is a constant, and gives $8x$. Integrating it as $2x^2$ mixes up the two variables.
+:::
+::: errore Scambiare gli estremi insieme ai differenziali ¦ Exchanging the limits together with the differentials
+In $\int_0^3\int_0^2f\,dy\,dx$ gli estremi interni, $0$ e $2$, sono quelli di $y$, il differenziale interno. Cambiando ordine viaggiano insieme alla loro variabile: $\int_0^2\int_0^3f\,dx\,dy$.
+@ In $\int_0^3\int_0^2f\,dy\,dx$ the inner limits, $0$ and $2$, are those of $y$, the inner differential. Changing the order they travel together with their variable: $\int_0^2\int_0^3f\,dx\,dy$.
+:::
+::: errore Spezzare una somma in un prodotto ¦ Splitting a sum into a product
+$\iint(x+y)\,dA$ è una somma di due integrali. La scorciatoia del prodotto vale per $g(x)\,h(y)$ su un rettangolo, e soltanto lì.
+@ $\iint(x+y)\,dA$ is a sum of two integrals. The product shortcut holds for $g(x)\,h(y)$ on a rectangle, and only there.
+:::
+
+# esercizi
+::: esercizio Un soffitto inclinato ¦ A sloping ceiling [base]
+Trova il volume sotto $z=6-x-2y$ sopra $[0,2]\times[0,1]$, nei due ordini.
+@ Find the volume under $z=6-x-2y$ above $[0,2]\times[0,1]$, in both orders.
+>>> soluzione
+**Prima $y$.** $\int_0^1(6-x-2y)\,dy=5-x$, poi $\int_0^2(5-x)\,dx=8$.
+@ **First $y$.** $\int_0^1(6-x-2y)\,dy=5-x$, then $\int_0^2(5-x)\,dx=8$.
+---
+**Prima $x$.** $\int_0^2(6-x-2y)\,dx=10-4y$, poi $\int_0^1(10-4y)\,dy=8$.
+@ **First $x$.** $\int_0^2(6-x-2y)\,dx=10-4y$, then $\int_0^1(10-4y)\,dy=8$.
+---
+**Il controllo.** Al centro, in $(1;\,0{,}5)$, l'altezza è $4$ e l'area $2$: su un tetto piano il prodotto è esatto.
+@ **The check.** At the centre, at $(1;\,0.5)$, the height is $4$ and the area $2$: on a flat roof the product is exact.
+:::
+::: esercizio Quattro colonne a mano ¦ Four columns by hand [base]
+Stima $\iint_R(x^2+y)\,dA$ su $[0,2]\times[0,2]$ con quattro colonne, altezza al centro. Confronta con il valore esatto.
+@ Estimate $\iint_R(x^2+y)\,dA$ on $[0,2]\times[0,2]$ with four columns, height at the centre. Compare with the exact value.
+>>> soluzione
+**I centri.** $x,y\in\{0{,}5;\,1{,}5\}$, basi di area $1$.
+@ **The centres.** $x,y\in\{0.5;\,1.5\}$, bases of area $1$.
+---
+**La somma.** $0{,}75+1{,}75+2{,}75+3{,}75=9$.
+@ **The sum.** $0.75+1.75+2.75+3.75=9$.
+---
+**L'esatto.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9{,}33$. L'errore viene tutto da $x^2$: la parte lineare in $y$ è già giusta.
+@ **The exact value.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9.33$. The whole error comes from $x^2$: the part linear in $y$ is already right.
+:::
+::: esercizio La temperatura media di una piastra ¦ The average temperature of a plate [medio]
+Una piastra $[0,1]\times[0,1]$ ha temperatura $T=20+60\sin(\pi x)\,y$ gradi. Trova la temperatura media. In quale punto del lato $x=\tfrac12$ si legge esattamente quel valore?
+@ A plate $[0,1]\times[0,1]$ has temperature $T=20+60\sin(\pi x)\,y$ degrees. Find the average temperature. At which point of the side $x=\tfrac12$ do we read exactly that value?
+>>> soluzione
+**La parte costante.** Dà $20$.
+@ **The constant part.** It gives $20$.
+---
+**Il prodotto.** $60\int_0^1\sin(\pi x)\,dx\cdot\int_0^1y\,dy=60\cdot\tfrac2\pi\cdot\tfrac12=\tfrac{60}\pi=19{,}1$.
+@ **The product.** $60\int_0^1\sin(\pi x)\,dx\cdot\int_0^1y\,dy=60\cdot\tfrac2\pi\cdot\tfrac12=\tfrac{60}\pi=19.1$.
+---
+**La media.** $39{,}1$ gradi. Per $x=\tfrac12$, $20+60y=39{,}1$ in $y=\tfrac1\pi=0{,}318$.
+@ **The average.** $39.1$ degrees. For $x=\tfrac12$, $20+60y=39.1$ at $y=\tfrac1\pi=0.318$.
+:::
+::: esercizio Il quadrato di un integrale ¦ The square of an integral [medio]
+Mostra che $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Usalo con $f(x)=e^{-x^2}$: che cosa diventa l'integrando?
+@ Show that $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Use it with $f(x)=e^{-x^2}$: what does the integrand become?
+>>> soluzione
+**Il nome della variabile.** $\int_0^1f(x)\,dx=\int_0^1f(y)\,dy$: la lettera dentro un integrale è muta.
+@ **The name of the variable.** $\int_0^1f(x)\,dx=\int_0^1f(y)\,dy$: the letter inside an integral is a dummy.
+---
+**Il prodotto.** Letta da destra a sinistra, la scorciatoia dei prodotti dà la tesi.
+@ **The product.** Read from right to left, the shortcut for products gives the claim.
+---
+**La gaussiana.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: dipende soltanto dalla distanza dall'origine. È l'indizio con cui, due lezioni più avanti, si calcolerà l'area della campana.
+@ **The Gaussian.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: it depends only on the distance from the origin. It is the clue with which, two lessons on, the area under the bell will be calculated.
+:::
+::: esercizio Due ordini, due risposte ¦ Two orders, two answers [avanzato]
+Sia $f(x,y)=\dfrac{x-y}{(x+y)^3}$ su $[0,1]\times[0,1]$. Sapendo che una primitiva in $y$ è $\dfrac y{(x+y)^2}$, calcola i due integrali iterati. Che cosa è andato storto?
+@ Let $f(x,y)=\dfrac{x-y}{(x+y)^3}$ on $[0,1]\times[0,1]$. Knowing that an antiderivative in $y$ is $\dfrac y{(x+y)^2}$, calculate the two iterated integrals. What went wrong?
+>>> soluzione
+**Prima in $y$.** $\Big[\tfrac y{(x+y)^2}\Big]_0^1=\tfrac1{(1+x)^2}$, e $\int_0^1\tfrac{dx}{(1+x)^2}=\tfrac12$.
+@ **First in $y$.** $\Big[\tfrac y{(x+y)^2}\Big]_0^1=\tfrac1{(1+x)^2}$, and $\int_0^1\tfrac{dx}{(1+x)^2}=\tfrac12$.
+---
+**Prima in $x$.** Scambiando le lettere $f$ cambia segno: l'altro ordine dà $-\tfrac12$.
+@ **First in $x$.** Exchanging the letters $f$ changes sign: the other order gives $-\tfrac12$.
+---
+**La colpa.** Vicino all'origine $f$ è illimitata, e l'ipotesi di continuità manca. La parte positiva e quella negativa hanno volume infinito: il risultato dipende dal modo in cui le si compensa, come in una serie che converge soltanto grazie ai segni.
+@ **The fault.** Near the origin $f$ is unbounded, and the hypothesis of continuity is missing. The positive part and the negative part have infinite volume: the result depends on how they are made to cancel, as in a series that converges only thanks to its signs.
+:::
+
+# domande
+::: domanda Che cosa resta dopo il primo integrale ¦ What remains after the first integral
+Di $\int_0^1\int_0^2f(x,y)\,dy\,dx$ si è calcolata la parte interna. Il risultato è:
+@ In $\int_0^1\int_0^2f(x,y)\,dy\,dx$ the inner part has been calculated. The result is:
+( ) Un numero. | Il numero arriva dopo il secondo integrale.
+@ A number. | The number comes after the second integral.
+(x) Una funzione di $x$. | È l'area della sezione, che cambia spostando la fetta.
+@ A function of $x$. | It is the area of the section, which changes as the slice moves.
+( ) Una funzione di $y$. | $y$ è stata sommata, e nel risultato è sparita.
+@ A function of $y$. | $y$ has been summed over, and has disappeared from the result.
+:::
+::: domanda Un integrale nullo ¦ A zero integral
+$\iint_Rf\,dA=0$. Che cosa si può concludere?
+@ $\iint_Rf\,dA=0$. What can we conclude?
+( ) $f$ è zero ovunque. | Accadrebbe sapendo anche che $f\ge0$ ed è continua.
+@ $f$ is zero everywhere. | That would follow knowing also that $f\ge0$ and is continuous.
+( ) La regione ha area zero. | Una regione grande può dare zero per compensazione.
+@ The region has zero area. | A large region can give zero by cancellation.
+(x) La media di $f$ su $R$ è zero. | La media è l'integrale diviso l'area: il volume sopra pareggia quello sotto.
+@ The average of $f$ on $R$ is zero. | The average is the integral divided by the area: the volume above balances the one below.
+:::
+::: domanda Il doppio in ogni direzione ¦ Twice in each direction
+Se $f=5$ è costante e si raddoppiano entrambi i lati del rettangolo, l'integrale:
+@ If $f=5$ is constant and both sides of the rectangle are doubled, the integral:
+( ) Raddoppia. | Raddoppia per ciascuno dei due lati.
+@ Doubles. | It doubles for each of the two sides.
+(x) Si moltiplica per quattro. | L'area della base si moltiplica per quattro, l'altezza resta.
+@ Is multiplied by four. | The area of the base is multiplied by four, the height stays.
+( ) Si moltiplica per otto. | Servirebbe raddoppiare anche l'altezza.
+@ Is multiplied by eight. | We would have to double the height too.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'integrale doppio è il limite di una somma di colonne: altezza per area della base.
+@ The double integral is the limit of a sum of columns: height times area of the base.
+- Per calcolarlo si affetta: un integrale interno con una variabile ferma, poi uno esterno.
+@ To calculate it we slice: an inner integral with one variable held still, then an outer one.
+- Su un rettangolo, per una funzione continua, i due ordini danno lo stesso numero.
+@ On a rectangle, for a continuous function, the two orders give the same number.
+- Diviso per l'area della base, l'integrale è la media.
+@ Divided by the area of the base, the integral is the average.
+:::
+**Prima di questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1), [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1), [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
+@ **After this lesson**: [Any region](unit:integrali-multipli-2).
+**Per approfondire**: Archimede, *Il metodo*; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*, il capitolo sugli integrali multipli.
+@ **Further reading**: Archimedes, *The Method*; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*, the chapter on multiple integrals.

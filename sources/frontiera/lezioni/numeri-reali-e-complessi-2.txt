@@ -1,0 +1,294 @@
+unit: numeri-reali-e-complessi-2
+titolo: Il più piccolo dei maggioranti ¦ The smallest of the upper bounds
+sottotitolo: L'assioma di completezza, e quattro conseguenze che si usano ogni giorno ¦ The axiom of completeness, and four consequences used every day
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il record che nessuno raggiunge ¦ The record nobody reaches
+Un'auto accelera e a ogni secondo la sua velocità è $\tfrac{n}{n+1}$ della velocità massima dichiarata. Qual è la velocità più alta che raggiunge? Se la risposta «nessuna» sembra scomoda, come si può descrivere il tetto che la frena?
+@ A car accelerates and at every second its speed is $\tfrac{n}{n+1}$ of the declared top speed. What is the highest speed it reaches? If the answer “none” seems awkward, how can we describe the ceiling that holds it back?
+:::
+I valori $\tfrac12,\tfrac23,\tfrac34,\dots$ hanno tutti un successore più grande: il massimo manca. Eppure un tetto c'è, ed è $1$. Serve una parola per il tetto che si sfiora senza toccarlo. Quella parola, estremo superiore, permette di dire con precisione che cosa distingue i reali dalle frazioni, e da lì si ricavano gli strumenti di tutta l'analisi.
+@ The values $\tfrac12,\tfrac23,\tfrac34,\dots$ all have a larger successor: the maximum is missing. And yet there is a ceiling, and it is $1$. We need a word for the ceiling that is grazed without being touched. That word, supremum, lets us say precisely what distinguishes the reals from the fractions, and from there we derive the tools of the whole of analysis.
+
+# idea
+::: idea Abbassare il soffitto finché tocca ¦ Lowering the ceiling until it touches
+Un **maggiorante** è un soffitto sotto cui sta tutto l'insieme. Di soffitti ce ne sono infiniti: se va bene $5$, va bene anche $6$. L'**estremo superiore** è il soffitto più basso possibile. Abbassandolo anche di poco, qualcuno sporge.
+@ An **upper bound** is a ceiling under which the whole set lies. There are infinitely many ceilings: if $5$ will do, so will $6$. The **supremum** is the lowest possible ceiling. Lower it even slightly, and someone sticks out.
+:::
+In un ascensore pieno di persone, il soffitto più basso possibile sta all'altezza della più alta. Se le persone sono infinite, può succedere che ognuna abbia qualcuno più alto accanto, e che tutte stiano sotto i due metri. Il soffitto si può mettere a due metri, senza che nessuno lo sfiori con i capelli.
+@ In a lift full of people, the lowest possible ceiling is at the height of the tallest. If the people are infinitely many, it may happen that each has someone taller beside them, and that all are below two metres. The ceiling can be placed at two metres, without anyone's hair brushing it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le persone sono sempre un numero finito, e fra un numero finito c'è sempre la più alta. La distinzione fra massimo ed estremo superiore nasce con gli insiemi infiniti.
+@ People are always finite in number, and among finitely many there is always a tallest. The distinction between maximum and supremum arises with infinite sets.
+- Un soffitto vero si ferma quando tocca. Quello matematico esiste per assioma, e con le sole frazioni può mancare.
+@ A real ceiling stops when it touches. The mathematical one exists by axiom, and with fractions alone it can be missing.
+
+# esperimento
+::: previsione Il soffitto dei quadrati piccoli ¦ The ceiling of small squares
+Si considerano tutte le frazioni positive il cui quadrato è minore di $2$. Qual è il loro soffitto più basso, cercandolo fra le frazioni?
+@ Consider all the positive fractions whose square is less than $2$. What is their lowest ceiling, looking for it among the fractions?
+( ) $1{,}41$
+@ $1.41$
+( ) $1{,}5$
+@ $1.5$
+( ) $\tfrac{17}{12}$
+@ $\tfrac{17}{12}$
+(x) Manca: ogni soffitto razionale si può abbassare.
+@ It is missing: every rational ceiling can be lowered.
+>>> esito
+$1{,}41$ è troppo basso, perché $1{,}414$ ha ancora il quadrato minore di $2$. $1{,}5$ e $\tfrac{17}{12}$ sono soffitti, e sotto ciascuno ce n'è un altro, per esempio $\tfrac{577}{408}$. Il soffitto più basso è $\sqrt2$, che fra le frazioni è assente. Nei reali il problema sparisce.
+@ $1.41$ is too low, because $1.414$ still has a square less than $2$. $1.5$ and $\tfrac{17}{12}$ are ceilings, and below each there is another, for example $\tfrac{577}{408}$. The lowest ceiling is $\sqrt2$, which is absent among the fractions. In the reals the problem disappears.
+:::
+::: laboratorio successioni
+{"termine":"n/(n+1)","limite":1,"eps":0.1,"quanti":40}
+---
+La linea verde è il soffitto. Prova ad abbassarlo a $0{,}9$: da quale termine in poi i punti sporgono? Rimettilo a $1$ e stringi $\varepsilon$: c'è sempre un punto a distanza minore di $\varepsilon$ dal soffitto?
+@ The green line is the ceiling. Try lowering it to $0.9$: from which term onwards do the points stick out? Put it back to $1$ and tighten $\varepsilon$: is there always a point closer than $\varepsilon$ to the ceiling?
+:::
+Con il soffitto a $0{,}9$ sporgono tutti i termini dal decimo in poi. Con il soffitto a $1$ nessuno sporge, e a ogni distanza $\varepsilon$, per quanto piccola, qualche termine arriva più vicino. Queste due osservazioni insieme sono la definizione che segue.
+@ With the ceiling at $0.9$ all the terms from the tenth onwards stick out. With the ceiling at $1$ nobody does, and at every distance $\varepsilon$, however small, some term comes closer. These two observations together are the definition that follows.
+
+# formalismo
+::: definizione Estremo superiore ¦ Supremum
+Un insieme $A$ è **limitato superiormente** se ha un maggiorante. L'**estremo superiore** $s=\sup A$ è il più piccolo dei maggioranti: nessun elemento di $A$ supera $s$, e per ogni $\varepsilon>0$ esiste $a\in A$ con $a>s-\varepsilon$. Se $s$ appartiene ad $A$ è il **massimo**. L'**estremo inferiore** $\inf A$ è il più grande dei minoranti.
+@ A set $A$ is **bounded above** if it has an upper bound. The **supremum** $s=\sup A$ is the smallest of the upper bounds: no element of $A$ exceeds $s$, and for every $\varepsilon>0$ there is $a\in A$ with $a>s-\varepsilon$. If $s$ belongs to $A$ it is the **maximum**. The **infimum** $\inf A$ is the greatest of the lower bounds.
+:::
+::: legge Assioma di completezza ¦ Axiom of completeness
+Ogni insieme di numeri reali non vuoto e limitato superiormente ha un estremo superiore reale.
+@ Every non-empty set of real numbers that is bounded above has a real supremum.
+:::
+::: lettura Le due metà della definizione ¦ The two halves of the definition
+{{fig:soffitto}}
+---
+$$\parte{m}{a\le s}\;\text{⟦per ogni ¦for every ⟧}a\in A,\qquad \parte{e}{s-\varepsilon<a}\;\text{⟦per qualche ¦for some ⟧}a\in A$$
+[m] $a\le s$ : nessuno sporge: $s$ è un soffitto
+@ nobody sticks out: $s$ is a ceiling
+[e] $s-\varepsilon<a$ : abbassando il soffitto di $\varepsilon$, qualcuno sporge
+@ lowering the ceiling by $\varepsilon$, someone sticks out
+:::
+Se un insieme è illimitato si scrive $\sup A=+\infty$. È un modo di dire «nessun numero fa da soffitto»: $+\infty$ indica un comportamento e resta fuori dai numeri.
+@ If a set is unbounded we write $\sup A=+\infty$. It is a way of saying “no number acts as a ceiling”: $+\infty$ denotes a behaviour and stays outside the numbers.
+| Insieme | Estremo superiore | Massimo | Estremo inferiore | Minimo |
+@ | Set | Supremum | Maximum | Infimum | Minimum |
+|---|---|---|---|---|
+| $[0,1)$ | $1$ | manca | $0$ | $0$ |
+@ | $[0,1)$ | $1$ | missing | $0$ | $0$ |
+| $\left\{\tfrac1n\right\}$ | $1$ | $1$ | $0$ | manca |
+@ | $\left\{\tfrac1n\right\}$ | $1$ | $1$ | $0$ | missing |
+| $\{x: x^2<2\}$ | $\sqrt2$ | manca | $-\sqrt2$ | manca |
+@ | $\{x: x^2<2\}$ | $\sqrt2$ | missing | $-\sqrt2$ | missing |
+| $\mathbb N$ | $+\infty$ | manca | $0$ | $0$ |
+@ | $\mathbb N$ | $+\infty$ | missing | $0$ | $0$ |
+Dall'assioma discendono quattro fatti di uso continuo.
+@ From the axiom follow four facts in constant use.
+1. **Archimede.** Per ogni reale $x$ esiste un intero più grande. Quindi $\tfrac1n$ scende sotto qualunque $\varepsilon>0$.
+@ 1. **Archimedes.** For every real $x$ there is a larger integer. Hence $\tfrac1n$ drops below any $\varepsilon>0$.
+2. **Densità.** Fra due reali diversi c'è un razionale, e anche un irrazionale.
+@ 2. **Density.** Between two different reals there is a rational, and also an irrational.
+3. **Radici.** Ogni reale positivo ha una radice $n$-esima.
+@ 3. **Roots.** Every positive real has an $n$-th root.
+4. **Intervalli incastrati.** Intervalli chiusi, ciascuno dentro il precedente, hanno un punto in comune.
+@ 4. **Nested intervals.** Closed intervals, each inside the previous one, have a point in common.
+::: approfondimento Costruire i reali con le forbici ¦ Building the reals with scissors
+L'assioma si può anche dimostrare, a patto di costruire i numeri reali partendo dalle frazioni. Richard Dedekind lo fece nel 1872 con un'idea semplice: tagliare la retta delle frazioni in due parti, una tutta a sinistra dell'altra. Se il taglio cade su una frazione, indica quella frazione. Se cade in un buco, il taglio stesso viene promosso a numero. $\sqrt2$ diventa la coppia di insiemi «frazioni negative o con quadrato minore di $2$» e «tutte le altre». Le operazioni si definiscono sui tagli, e l'estremo superiore di un insieme di numeri è l'unione delle loro parti sinistre. Dedekind scrisse che ciò che lo aveva spinto era il disagio di insegnare il calcolo differenziale appoggiandosi, nei punti decisivi, su un disegno.
+@ The axiom can also be proved, provided we build the real numbers starting from the fractions. Richard Dedekind did it in 1872 with a simple idea: cutting the line of the fractions into two parts, one entirely to the left of the other. If the cut falls on a fraction, it denotes that fraction. If it falls in a hole, the cut itself is promoted to a number. $\sqrt2$ becomes the pair of sets “fractions that are negative or whose square is less than $2$” and “all the others”. Operations are defined on the cuts, and the supremum of a set of numbers is the union of their left parts. Dedekind wrote that what had driven him was the discomfort of teaching differential calculus while leaning, at the decisive points, on a drawing.
+:::
+
+# dimostrazione
+**Archimede.** Supponiamo che $\mathbb N$ sia limitato superiormente, e sia $s=\sup\mathbb N$. Allora $s-1$ è troppo basso, quindi esiste un intero $n>s-1$. Segue $n+1>s$, e $n+1$ è un intero sopra il soffitto: assurdo. $\square$
+@ **Archimedes.** Suppose $\mathbb N$ is bounded above, and let $s=\sup\mathbb N$. Then $s-1$ is too low, hence there is an integer $n>s-1$. It follows that $n+1>s$, and $n+1$ is an integer above the ceiling: a contradiction. $\square$
+**Densità dei razionali.** Siano $a<b$. Per Archimede esiste $n$ con $\tfrac1n<b-a$. I multipli di $\tfrac1n$ avanzano a passi più corti dell'intervallo $(a,b)$, quindi il primo che supera $a$ cade prima di $b$. $\square$
+@ **Density of the rationals.** Let $a<b$. By Archimedes there is $n$ with $\tfrac1n<b-a$. The multiples of $\tfrac1n$ advance in steps shorter than the interval $(a,b)$, hence the first one to exceed $a$ falls before $b$. $\square$
+**Intervalli incastrati.** Siano $[a_n,b_n]$ gli intervalli. Ogni $b_m$ è un maggiorante di tutti gli $a_n$. Sia $s=\sup\{a_n\}$: allora $a_n\le s$ per ogni $n$, e $s\le b_m$ per ogni $m$, perché $s$ è il più piccolo dei maggioranti. Dunque $s$ sta in tutti gli intervalli. $\square$
+@ **Nested intervals.** Let $[a_n,b_n]$ be the intervals. Every $b_m$ is an upper bound of all the $a_n$. Let $s=\sup\{a_n\}$: then $a_n\le s$ for every $n$, and $s\le b_m$ for every $m$, because $s$ is the smallest of the upper bounds. Hence $s$ lies in all the intervals. $\square$
+**La radice di due esiste.** Sia $s=\sup\{x:x^2<2\}$. Se fosse $s^2<2$, un piccolo aumento $h<1$ con $h<\tfrac{2-s^2}{2s+1}$ darebbe $(s+h)^2=s^2+h(2s+h)<2$, e $s$ smetterebbe di essere un soffitto. Se fosse $s^2>2$, una piccola diminuzione darebbe un soffitto più basso. Resta $s^2=2$. $\square$
+@ **The root of two exists.** Let $s=\sup\{x:x^2<2\}$. If $s^2<2$, a small increase $h<1$ with $h<\tfrac{2-s^2}{2s+1}$ would give $(s+h)^2=s^2+h(2s+h)<2$, and $s$ would cease to be a ceiling. If $s^2>2$, a small decrease would give a lower ceiling. There remains $s^2=2$. $\square$
+
+# esempi
+::: esempio Trovare e dimostrare un estremo ¦ Finding and proving a supremum
+Trovare $\sup$ e $\inf$ di $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
+@ Find $\sup$ and $\inf$ of $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
+**Riscrivere.** $\tfrac{3n+1}{n+2}=3-\tfrac5{n+2}$: cresce con $n$, e resta sotto $3$.
+@ **Rewrite.** $\tfrac{3n+1}{n+2}=3-\tfrac5{n+2}$: it increases with $n$, and stays below $3$.
+**L'estremo inferiore.** Il primo termine, $\tfrac43$, è il minimo.
+@ **The infimum.** The first term, $\tfrac43$, is the minimum.
+**L'estremo superiore.** $3$ è un maggiorante. Dato $\varepsilon$, serve $\tfrac5{n+2}<\varepsilon$, cioè $n>\tfrac5\varepsilon-2$, e un tale $n$ esiste per Archimede. Quindi $\sup A=3$, e il massimo manca.
+@ **The supremum.** $3$ is an upper bound. Given $\varepsilon$, we need $\tfrac5{n+2}<\varepsilon$, that is $n>\tfrac5\varepsilon-2$, and such an $n$ exists by Archimedes. Hence $\sup A=3$, and the maximum is missing.
+:::
+::: esempio La bisezione ¦ Bisection
+Trovare una soluzione di $x^3=x+1$ con tre decimali.
+@ Find a solution of $x^3=x+1$ to three decimals.
+**L'intervallo di partenza.** $f(x)=x^3-x-1$: $f(1)=-1$, $f(2)=5$. La curva passa da sotto a sopra lo zero.
+@ **The starting interval.** $f(x)=x^3-x-1$: $f(1)=-1$, $f(2)=5$. The curve goes from below to above zero.
+**Il passo.** Si guarda il punto medio e si tiene la metà in cui il segno cambia: $[1;\,1{,}5]$, $[1{,}25;\,1{,}5]$, $[1{,}25;\,1{,}375]$ e così via.
+@ **The step.** We look at the midpoint and keep the half in which the sign changes: $[1,\,1.5]$, $[1.25,\,1.5]$, $[1.25,\,1.375]$ and so on.
+**Quanti passi.** Dopo $n$ passi l'intervallo è lungo $2^{-n}$. Con $n=11$ è minore di $0{,}0005$, e si trova $1{,}325$.
+@ **How many steps.** After $n$ steps the interval has length $2^{-n}$. With $n=11$ it is less than $0.0005$, and we find $1.325$.
+**Che cosa garantisce il risultato.** Gli intervalli sono incastrati: la completezza assicura che stringono un numero vero.
+@ **What guarantees the result.** The intervals are nested: completeness ensures that they tighten on a true number.
+:::
+::: esempio Prestazioni garantite ¦ Guaranteed performance
+Un algoritmo su $n$ dati impiega $T(n)=5n+20\sqrt n$ operazioni. Qual è la costante più piccola $C$ per cui $T(n)\le C\,n$ per ogni $n\ge 1$? E per $n\ge 100$?
+@ An algorithm on $n$ data takes $T(n)=5n+20\sqrt n$ operations. What is the smallest constant $C$ for which $T(n)\le C\,n$ for every $n\ge 1$? And for $n\ge 100$?
+**Un estremo superiore.** La costante migliore è $\sup\tfrac{T(n)}n=\sup\left(5+\tfrac{20}{\sqrt n}\right)$.
+@ **A supremum.** The best constant is $\sup\tfrac{T(n)}n=\sup\left(5+\tfrac{20}{\sqrt n}\right)$.
+**I valori.** La quantità decresce: il massimo si ha al primo valore. $C=25$ da $n=1$, $C=7$ da $n=100$.
+@ **The values.** The quantity decreases: the maximum is at the first value. $C=25$ from $n=1$, $C=7$ from $n=100$.
+**L'altro lato.** L'estremo inferiore è $5$, mai raggiunto: nessuna costante minore di $5$, e nemmeno $5$, può bastare.
+@ **The other side.** The infimum is $5$, never reached: no constant below $5$, and not even $5$, can be enough.
+:::
+Il programma esegue la bisezione con numeri decimali e conta i passi.
+@ The program runs bisection with decimal numbers and counts the steps.
+```python Bisezione ¦ Bisection
+def ⟦bisezione¦bisection⟧(f, a, b, ⟦tolleranza¦tolerance⟧):
+    ⟦passi¦steps⟧ = 0
+    while b - a > ⟦tolleranza¦tolerance⟧:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+        ⟦passi¦steps⟧ += 1
+    return (a + b) / 2, ⟦passi¦steps⟧
+
+for ⟦tolleranza¦tolerance⟧ in (1e-3, 1e-6, 1e-12):
+    x, n = ⟦bisezione¦bisection⟧(lambda x: x ** 3 - x - 1, 1, 2, ⟦tolleranza¦tolerance⟧)
+    print(f"{⟦tolleranza¦tolerance⟧:.0e}  {n:2} ⟦passi¦steps⟧  {x:.12f}")
+>>> uscita
+⟦1e-03  10 passi  1.324707031250¦1e-03  10 steps  1.324707031250⟧
+⟦1e-06  20 passi  1.324717998505¦1e-06  20 steps  1.324717998505⟧
+⟦1e-12  40 passi  1.324717957245¦1e-12  40 steps  1.324717957245⟧
+```
+Dieci passi per ogni tre cifre: è lento e sicuro. Il metodo antico della lezione precedente è molto più rapido e chiede di partire vicino.
+@ Ten steps for every three digits: it is slow and safe. The ancient method of the previous lesson is much faster and asks to start close by.
+
+# errori
+::: errore Chiamare massimo ogni estremo superiore ¦ Calling every supremum a maximum
+$[0,1)$ ha estremo superiore $1$ e nessun massimo. In un problema di ottimo la differenza conta: può darsi che il valore migliore si avvicini senza che nessuna scelta lo realizzi.
+@ $[0,1)$ has supremum $1$ and no maximum. In an optimisation problem the difference matters: the best value may be approached without any choice achieving it.
+:::
+::: errore Verificare soltanto metà della definizione ¦ Checking only half of the definition
+«$3$ è un maggiorante» lo rende un soffitto, uno fra infiniti. Per dire che è il più basso bisogna mostrare che sotto, a distanza $\varepsilon$, qualcuno sporge.
+@ “$3$ is an upper bound” makes it a ceiling, one among infinitely many. To say that it is the lowest we must show that below it, at distance $\varepsilon$, someone sticks out.
+:::
+::: errore Usare intervalli aperti al posto di quelli chiusi ¦ Using open intervals instead of closed ones
+Gli intervalli $\left(0,\tfrac1n\right)$ sono incastrati e sempre più corti, e nessun numero sta in tutti. Il punto che manca è proprio l'estremo, $0$, che gli intervalli aperti escludono.
+@ The intervals $\left(0,\tfrac1n\right)$ are nested and ever shorter, and no number lies in all of them. The missing point is precisely the end, $0$, which open intervals exclude.
+:::
+
+# esercizi
+::: esercizio Quattro insiemi ¦ Four sets [base]
+Trova estremo superiore, estremo inferiore, massimo e minimo di $(2,5]$, $\left\{(-1)^n\right\}$, $\left\{1-\tfrac1n\right\}$ e $\{x:|x-1|<3\}$.
+@ Find supremum, infimum, maximum and minimum of $(2,5]$, $\left\{(-1)^n\right\}$, $\left\{1-\tfrac1n\right\}$ and $\{x:|x-1|<3\}$.
+>>> soluzione
+**I primi due.** $(2,5]$: $\sup=\max=5$, $\inf=2$, minimo assente. $\{(-1)^n\}$: massimo $1$, minimo $-1$.
+@ **The first two.** $(2,5]$: $\sup=\max=5$, $\inf=2$, no minimum. $\{(-1)^n\}$: maximum $1$, minimum $-1$.
+---
+**Gli altri.** $\left\{1-\tfrac1n\right\}$: minimo $0$, $\sup=1$, massimo assente. L'ultimo è $(-2,4)$: $\sup=4$, $\inf=-2$, niente massimo né minimo.
+@ **The others.** $\left\{1-\tfrac1n\right\}$: minimum $0$, $\sup=1$, no maximum. The last is $(-2,4)$: $\sup=4$, $\inf=-2$, neither maximum nor minimum.
+:::
+::: esercizio Quanto avanti bisogna andare ¦ How far ahead we must go [base]
+Per $\tfrac n{n+1}$ trova il primo $n$ che arriva a meno di $0{,}001$ da $1$.
+@ For $\tfrac n{n+1}$ find the first $n$ that comes within less than $0.001$ of $1$.
+>>> soluzione
+**La distanza.** $1-\tfrac n{n+1}=\tfrac1{n+1}$.
+@ **The distance.** $1-\tfrac n{n+1}=\tfrac1{n+1}$.
+---
+**La condizione.** $\tfrac1{n+1}<0{,}001$ dà $n>999$, quindi $n=1000$.
+@ **The condition.** $\tfrac1{n+1}<0.001$ gives $n>999$, hence $n=1000$.
+:::
+::: esercizio Somma di insiemi ¦ Sum of sets [medio]
+Dimostra che $\sup(A+B)=\sup A+\sup B$, dove $A+B$ contiene tutte le somme $a+b$. Vale la stessa cosa per $\sup(f+g)$ di due funzioni?
+@ Prove that $\sup(A+B)=\sup A+\sup B$, where $A+B$ contains all the sums $a+b$. Does the same hold for $\sup(f+g)$ of two functions?
+>>> soluzione
+**È un soffitto.** $a\le\sup A$ e $b\le\sup B$ danno $a+b\le\sup A+\sup B$.
+@ **It is a ceiling.** $a\le\sup A$ and $b\le\sup B$ give $a+b\le\sup A+\sup B$.
+---
+**È il più basso.** Dato $\varepsilon$, si scelgono $a>\sup A-\tfrac\varepsilon2$ e $b>\sup B-\tfrac\varepsilon2$: la somma supera $\sup A+\sup B-\varepsilon$.
+@ **It is the lowest.** Given $\varepsilon$, choose $a>\sup A-\tfrac\varepsilon2$ and $b>\sup B-\tfrac\varepsilon2$: the sum exceeds $\sup A+\sup B-\varepsilon$.
+---
+**Per le funzioni.** Vale soltanto $\sup(f+g)\le\sup f+\sup g$, perché $x$ è lo stesso per entrambe. Con $f=\sin x$ e $g=-\sin x$: $0$ contro $2$.
+@ **For functions.** Only $\sup(f+g)\le\sup f+\sup g$ holds, because $x$ is the same for both. With $f=\sin x$ and $g=-\sin x$: $0$ against $2$.
+:::
+::: esercizio Bisezione a tempo ¦ Timed bisection [medio]
+Un sensore sa dire soltanto se la temperatura supera una soglia che scegli tu. La temperatura è fra $0$ e $100$ gradi. Quante misure servono per conoscerla entro $0{,}1$ gradi? E entro $0{,}01$?
+@ A sensor can only say whether the temperature exceeds a threshold that you choose. The temperature is between $0$ and $100$ degrees. How many measurements are needed to know it within an interval of $0.1$ degrees? And of $0.01$?
+>>> soluzione
+**La lunghezza.** Dopo $n$ misure l'intervallo è lungo $\tfrac{100}{2^n}$.
+@ **The length.** After $n$ measurements the interval has length $\tfrac{100}{2^n}$.
+---
+**I numeri.** $2^n\ge 1000$ dà $n=10$; $2^n\ge 10\,000$ dà $n=14$.
+@ **The numbers.** $2^n\ge 1000$ gives $n=10$; $2^n\ge 10\,000$ gives $n=14$.
+---
+**Un legame.** Ogni misura porta un bit: è lo stesso conto delle domande da sì o no nella stazione sull'entropia.
+@ **A link.** Every measurement carries one bit: it is the same calculation as the yes-or-no questions in the station on entropy.
+:::
+::: esercizio Un punto fisso senza calcoli ¦ A fixed point without calculations [avanzato]
+Una funzione $f$ da $[0,1]$ in $[0,1]$ è crescente, anche con salti: $x\le y$ implica $f(x)\le f(y)$. Dimostra che esiste $c$ con $f(c)=c$.
+@ A function $f$ from $[0,1]$ to $[0,1]$ is increasing, possibly with jumps: $x\le y$ implies $f(x)\le f(y)$. Prove that there is $c$ with $f(c)=c$.
+>>> soluzione
+**L'insieme giusto.** Sia $A=\{x:x\le f(x)\}$. Contiene $0$ ed è limitato da $1$: esiste $c=\sup A$.
+@ **The right set.** Let $A=\{x:x\le f(x)\}$. It contains $0$ and is bounded by $1$: there is $c=\sup A$.
+---
+**Prima metà.** Per ogni $x\in A$ si ha $x\le c$, quindi $x\le f(x)\le f(c)$. Allora $f(c)$ è un maggiorante di $A$, e $c\le f(c)$.
+@ **First half.** For every $x\in A$ we have $x\le c$, hence $x\le f(x)\le f(c)$. So $f(c)$ is an upper bound of $A$, and $c\le f(c)$.
+---
+**Seconda metà.** Da $c\le f(c)$ segue $f(c)\le f(f(c))$, quindi $f(c)\in A$ e $f(c)\le c$. Le due insieme danno $f(c)=c$.
+@ **Second half.** From $c\le f(c)$ it follows that $f(c)\le f(f(c))$, hence $f(c)\in A$ and $f(c)\le c$. The two together give $f(c)=c$.
+---
+**Dove torna.** La stessa idea dà significato ai programmi ricorsivi e ai cicli, come il più piccolo punto fisso di una trasformazione.
+@ **Where it returns.** The same idea gives meaning to recursive programs and loops, as the least fixed point of a transformation.
+:::
+
+# domande
+::: domanda Che cosa manca alle frazioni ¦ What the fractions lack
+Perché l'insieme delle frazioni con quadrato minore di $2$ è l'esempio tipico?
+@ Why is the set of fractions with square less than $2$ the typical example?
+( ) È illimitato. | Sta tutto sotto $1{,}5$.
+@ It is unbounded. | It lies entirely below $1.5$.
+(x) È limitato, e fra le frazioni il più piccolo maggiorante manca. | Il suo estremo superiore è $\sqrt2$.
+@ It is bounded, and among the fractions the smallest upper bound is missing. | Its supremum is $\sqrt2$.
+( ) È vuoto. | Contiene $1$, $1{,}4$ e infinite altre frazioni.
+@ It is empty. | It contains $1$, $1.4$ and infinitely many other fractions.
+:::
+::: domanda Riconoscere un estremo superiore ¦ Recognising a supremum
+Nessun elemento di $A$ supera $7$. Che cosa serve ancora per dire $\sup A=7$?
+@ No element of $A$ exceeds $7$. What else is needed to say $\sup A=7$?
+( ) Che $7$ appartenga ad $A$. | Basterebbe, e chiede troppo: allora $7$ sarebbe il massimo.
+@ That $7$ belongs to $A$. | It would be enough, and it asks too much: then $7$ would be the maximum.
+( ) Che $A$ sia infinito. | $\{7\}$ è finito e ha estremo superiore $7$.
+@ That $A$ is infinite. | $\{7\}$ is finite and has supremum $7$.
+(x) Che per ogni $\varepsilon>0$ ci sia un elemento di $A$ maggiore di $7-\varepsilon$. | Così ogni soffitto più basso fallisce.
+@ That for every $\varepsilon>0$ there is an element of $A$ greater than $7-\varepsilon$. | In this way every lower ceiling fails.
+:::
+::: domanda Un passo più piccolo di tutto ¦ A step smaller than everything
+Esiste un numero reale positivo minore di $\tfrac1n$ per ogni intero $n$?
+@ Is there a positive real number smaller than $\tfrac1n$ for every integer $n$?
+(x) No. | Se $x>0$, per Archimede un intero supera $\tfrac1x$, e allora $\tfrac1n<x$.
+@ No. | If $x>0$, by Archimedes an integer exceeds $\tfrac1x$, and then $\tfrac1n<x$.
+( ) Sì, $0{,}000\dots1$ con infiniti zeri. | Una cifra dopo infiniti zeri è priva di posto: nella scrittura decimale ogni cifra ha una posizione finita.
+@ Yes, $0.000\dots1$ with infinitely many zeros. | A digit after infinitely many zeros has no place: in the decimal expansion every digit has a finite position.
+( ) Sì, l'estremo inferiore di quei numeri. | L'estremo inferiore è $0$, e zero è fuori dai positivi.
+@ Yes, the infimum of those numbers. | The infimum is $0$, and zero lies outside the positive numbers.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'estremo superiore è il soffitto più basso: nessuno lo supera, e ogni $\varepsilon$ sotto di lui qualcuno sporge.
+@ The supremum is the lowest ceiling: nobody exceeds it, and any $\varepsilon$ below it someone sticks out.
+- Il massimo è un estremo superiore che appartiene all'insieme.
+@ The maximum is a supremum that belongs to the set.
+- Completezza: insieme non vuoto e limitato, estremo superiore reale.
+@ Completeness: non-empty bounded set, real supremum.
+- Da qui vengono Archimede, le radici, la bisezione.
+@ From here come Archimedes, roots, bisection.
+:::
+**Prima di questa lezione**: [Una retta senza buchi](unit:numeri-reali-e-complessi-1).
+@ **Before this lesson**: [A line without holes](unit:numeri-reali-e-complessi-1).
+**Dopo questa lezione**: [Potenze, radici, esponenziali complessi](unit:numeri-reali-e-complessi-3).
+@ **After this lesson**: [Powers, roots, complex exponentials](unit:numeri-reali-e-complessi-3).
+**Per approfondire**: W. Rudin, *Principi di analisi matematica*, il capitolo 1; M. Spivak, *Calculus*, il capitolo 8.
+@ **Further reading**: W. Rudin, *Principles of Mathematical Analysis*, chapter 1; M. Spivak, *Calculus*, chapter 8.

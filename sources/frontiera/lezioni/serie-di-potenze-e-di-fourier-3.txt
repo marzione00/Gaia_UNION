@@ -1,0 +1,291 @@
+unit: serie-di-potenze-e-di-fourier-3
+titolo: Scomporre un'onda ¦ Taking a wave apart
+sottotitolo: Quanto c'è di ogni frequenza in un segnale, e come lo si misura con un integrale ¦ How much of each frequency there is in a signal, and how an integral measures it
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Lo stesso la, due strumenti ¦ The same A, two instruments
+Un flauto e un violino suonano la stessa nota, $440$ vibrazioni al secondo. L'orecchio li distingue in un istante. Le due onde si ripetono con lo stesso periodo e hanno forma diversa: morbida la prima, spigolosa la seconda. Come si descrive una forma con dei numeri, in modo da poterla misurare, trasmettere e ricostruire?
+@ A flute and a violin play the same note, $440$ vibrations per second. The ear tells them apart in an instant. The two waves repeat with the same period and have different shapes: soft the first, angular the second. How do we describe a shape with numbers, so as to be able to measure it, transmit it and rebuild it?
+:::
+Le potenze sono un cattivo alfabeto per le onde: $x^n$ cresce senza fine, un'onda si ripete. L'alfabeto giusto è fatto di funzioni che si ripetono a loro volta, seni e coseni le cui frequenze sono multipli interi di quella di base: le **armoniche**. La forma del violino è una ricetta: tanto della prima armonica, tanto della seconda, tanto della terza. In questa lezione troviamo la regola che legge gli ingredienti da un'onda già pronta.
+@ Powers are a poor alphabet for waves: $x^n$ grows without end, a wave repeats. The right alphabet is made of functions that repeat too, sines and cosines whose frequencies are whole multiples of the basic one: the **harmonics**. The shape of the violin is a recipe: so much of the first harmonic, so much of the second, so much of the third. In this lesson we find the rule that reads the ingredients from a wave already made.
+
+# idea
+::: idea Un setaccio per ogni frequenza ¦ A sieve for each frequency
+Per sapere quanto c'è di $\sin3x$ in un'onda, si moltiplica l'onda per $\sin3x$ e si fa la media su un periodo. Ogni altra armonica, moltiplicata per $\sin3x$, è positiva quanto è negativa e in media sparisce. Resta soltanto la parte cercata.
+@ To know how much $\sin3x$ there is in a wave, multiply the wave by $\sin3x$ and take the mean over a period. Every other harmonic, multiplied by $\sin3x$, is positive as much as it is negative and on average vanishes. Only the part we are looking for remains.
+:::
+Chi ha spinto un'altalena conosce il meccanismo. Spinte al ritmo dell'altalena si sommano una dopo l'altra. Spinte a un ritmo diverso a volte aiutano e a volte frenano, e dopo un po' il loro effetto è nullo. L'integrale è l'altalena, $\sin3x$ è il suo ritmo, l'onda è la mano che spinge.
+@ Whoever has pushed a swing knows the mechanism. Pushes at the rhythm of the swing add up one after the other. Pushes at a different rhythm sometimes help and sometimes brake, and after a while their effect is nil. The integral is the swing, $\sin3x$ is its rhythm, the wave is the hand that pushes.
+Chi ha seguito il settore di algebra lineare riconosce una proiezione. Le armoniche sono direzioni perpendicolari in uno spazio di funzioni, l'integrale del prodotto è il prodotto scalare, e l'ingrediente è la componente lungo quella direzione. La somma delle prime armoniche è il punto più vicino all'onda fra tutti quelli raggiungibili con quegli ingredienti.
+@ Whoever has followed the linear algebra sector recognises a projection. The harmonics are perpendicular directions in a space of functions, the integral of the product is the dot product, and the ingredient is the component along that direction. The sum of the first harmonics is the point closest to the wave among all those reachable with those ingredients.
+L'analogia dell'altalena ha due limiti.
+@ The analogy of the swing has two limits.
+- Un'altalena risponde un poco anche ai ritmi vicini al suo. Su un periodo esatto l'integrale è un setaccio perfetto: le altre armoniche danno zero preciso.
+@ A swing also responds a little to rhythms close to its own. Over an exact period the integral is a perfect sieve: the other harmonics give exactly zero.
+- L'altalena ha una spinta alla volta. Per ogni frequenza qui servono due prove, con il seno e con il coseno, perché l'onda può essere in anticipo o in ritardo.
+@ A swing receives one push at a time. For each frequency two trials are needed here, with the sine and with the cosine, because the wave may be early or late.
+
+# esperimento
+::: previsione Fabbricare uno spigolo ¦ Manufacturing a corner
+L'onda quadra vale $1$ per mezzo periodo e $-1$ per l'altro mezzo. Ha angoli retti, i seni sono lisci. Quali armoniche servono?
+@ The square wave is $1$ for half a period and $-1$ for the other half. It has right angles, sines are smooth. Which harmonics are needed?
+( ) soltanto la prima
+@ only the first
+( ) tutte, con lo stesso peso
+@ all of them, with the same weight
+(x) quelle dispari, con peso che cala come $\tfrac1n$
+@ the odd ones, with a weight that falls like $\tfrac1n$
+( ) è impossibile ottenerla da funzioni lisce
+@ it is impossible to obtain it from smooth functions
+>>> esito
+$\tfrac4\pi\left(\sin x+\tfrac{\sin3x}3+\tfrac{\sin5x}5+\dots\right)$. Le pari mancano, perché la seconda metà del periodo è la prima capovolta. Il calo lento, come $\tfrac1n$, è il prezzo del salto: per gli spigoli netti servono molte frequenze alte.
+@ $\tfrac4\pi\left(\sin x+\tfrac{\sin3x}3+\tfrac{\sin5x}5+\dots\right)$. The even ones are missing, because the second half of the period is the first turned upside down. The slow fall, like $\tfrac1n$, is the price of the jump: sharp corners need many high frequencies.
+:::
+::: laboratorio fourier
+{"onda":"quadra","n":1,"singole":true,"scelte":["quadra","dente","triangolo"]}
+---
+Aggiungi le armoniche una alla volta. Osserva le barre: quali restano a zero? Confronta poi l'onda quadra con quella triangolare, a parità di armoniche: quale si lascia copiare più in fretta? Che cosa hanno di diverso le due forme?
+@ Add the harmonics one at a time. Watch the bars: which stay at zero? Then compare the square wave with the triangular one, for the same number of harmonics: which can be copied faster? What is different in the two shapes?
+:::
+Con cinque armoniche la triangolare è già quasi perfetta, la quadra ondeggia ancora. La triangolare è continua e ha soltanto degli angoli: i suoi ingredienti calano come $\tfrac1{n^2}$. Nella quadra c'è un salto, e calano come $\tfrac1n$. La velocità con cui la ricetta si esaurisce misura la regolarità dell'onda.
+@ With five harmonics the triangular wave is already almost perfect, the square one still ripples. The triangular one is continuous and has only corners: its ingredients fall like $\tfrac1{n^2}$. In the square one there is a jump, and they fall like $\tfrac1n$. The speed at which the recipe runs out measures the smoothness of the wave.
+
+# formalismo
+::: legge Le armoniche sono perpendicolari ¦ The harmonics are perpendicular
+Per $m,n$ interi positivi, su un periodo:
+@ For positive integers $m,n$, over a period:
+$$\int_{-\pi}^\pi\sin mx\,\sin nx\,dx=\int_{-\pi}^\pi\cos mx\,\cos nx\,dx=\begin{cases}\pi&m=n\\0&m\neq n\end{cases}\qquad\int_{-\pi}^\pi\sin mx\,\cos nx\,dx=0.$$
+:::
+::: definizione Serie e coefficienti di Fourier ¦ Fourier series and coefficients
+A una funzione $f$ di periodo $2\pi$ si associa la serie $\dfrac{a_0}2+\sum_{n\ge1}\big(a_n\cos nx+b_n\sin nx\big)$, con
+@ To a function $f$ of period $2\pi$ we associate the series $\dfrac{a_0}2+\sum_{n\ge1}\big(a_n\cos nx+b_n\sin nx\big)$, with
+$$a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\,dx.$$
+:::
+::: lettura Tre armoniche e la loro somma ¦ Three harmonics and their sum
+{{fig:armoniche}}
+---
+$$\parte{s}{f(x)}\approx\parte{a}{\frac4\pi\sin x}+\parte{b}{\frac4{3\pi}\sin3x}+\parte{c}{\frac4{5\pi}\sin5x}$$
+[a] $\tfrac4\pi\sin x$ : la prima armonica ha il periodo dell'onda
+@ the first harmonic has the period of the wave
+[b] $\tfrac4{3\pi}\sin3x$ : tre volte più fitta e tre volte più bassa
+@ three times as dense and three times as low
+[c] $\tfrac4{5\pi}\sin5x$ : corregge i dettagli che le prime due lasciano
+@ corrects the details that the first two leave
+[s] $f(x)$ : la somma, che comincia a somigliare all'onda quadra
+@ the sum, which begins to resemble the square wave
+:::
+Tre osservazioni risparmiano molti integrali.
+@ Three observations save many integrals.
+- $\tfrac{a_0}2$ è la **media** dell'onda.
+@ $\tfrac{a_0}2$ is the **mean** of the wave.
+- Se $f$ è pari, tutti i $b_n$ sono zero; se è dispari, sono zero tutti gli $a_n$.
+@ If $f$ is even, all the $b_n$ are zero; if it is odd, all the $a_n$ are zero.
+- Se il periodo è $T$, si sostituisce $x$ con $\omega t$, dove $\omega=\tfrac{2\pi}T$: le frequenze sono $\tfrac1T,\tfrac2T,\tfrac3T,\dots$
+@ If the period is $T$, replace $x$ with $\omega t$, where $\omega=\tfrac{2\pi}T$: the frequencies are $\tfrac1T,\tfrac2T,\tfrac3T,\dots$
+Le due prove, seno e coseno, si riassumono in un'ampiezza $A_n=\sqrt{a_n^2+b_n^2}$ e in una fase. Con l'esponenziale complesso diventano una sola: $f(x)=\sum c_ne^{inx}$, dove $n$ corre fra gli interi di entrambi i segni e $c_n=\tfrac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}\,dx$. È la forma usata dagli ingegneri e nel calcolo quantistico.
+@ The two trials, sine and cosine, are summed up in an amplitude $A_n=\sqrt{a_n^2+b_n^2}$ and a phase. With the complex exponential they become one: $f(x)=\sum c_ne^{inx}$, where $n$ runs over the integers of both signs and $c_n=\tfrac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}\,dx$. It is the form used by engineers and in quantum computing.
+La serie converge a $f$? Il **teorema di Dirichlet** dà una risposta comoda: se in un periodo $f$ ha un numero finito di salti e di oscillazioni, la serie converge a $f(x)$ dove $f$ è continua, e nei salti converge a metà strada, $\tfrac{f(x^-)+f(x^+)}2$.
+@ Does the series converge to $f$? **Dirichlet's theorem** gives a convenient answer: if in a period $f$ has a finite number of jumps and oscillations, the series converges to $f(x)$ where $f$ is continuous, and at the jumps converges to the halfway point, $\tfrac{f(x^-)+f(x^+)}2$.
+| Onda di periodo $2\pi$ | Serie |
+@ | Wave of period $2\pi$ | Series |
+|---|---|
+| quadra: $\pm1$ | $\tfrac4\pi\left(\sin x+\tfrac{\sin3x}3+\tfrac{\sin5x}5+\dots\right)$ |
+@ | square: $\pm1$ | $\tfrac4\pi\left(\sin x+\tfrac{\sin3x}3+\tfrac{\sin5x}5+\dots\right)$ |
+| dente di sega: $x$ su $(-\pi,\pi)$ | $2\left(\sin x-\tfrac{\sin2x}2+\tfrac{\sin3x}3-\dots\right)$ |
+@ | sawtooth: $x$ on $(-\pi,\pi)$ | $2\left(\sin x-\tfrac{\sin2x}2+\tfrac{\sin3x}3-\dots\right)$ |
+| triangolare: $\lvert x\rvert$ su $[-\pi,\pi]$ | $\tfrac\pi2-\tfrac4\pi\left(\cos x+\tfrac{\cos3x}9+\tfrac{\cos5x}{25}+\dots\right)$ |
+@ | triangular: $\lvert x\rvert$ on $[-\pi,\pi]$ | $\tfrac\pi2-\tfrac4\pi\left(\cos x+\tfrac{\cos3x}9+\tfrac{\cos5x}{25}+\dots\right)$ |
+::: approfondimento Il prefetto che scaldava anelli ¦ The prefect who heated rings
+Joseph Fourier studiava come si raffredda un anello di metallo scaldato in un punto. Nel 1807 presentò all'Accademia di Parigi un'idea scandalosa: qualunque distribuzione di temperatura, anche con salti, è una somma di seni e coseni. Lagrange si oppose con forza, perché una somma di funzioni lisce gli sembrava incapace di fare uno spigolo. Fourier intanto era prefetto dell'Isère, faceva bonificare paludi e curava l'edizione dei materiali raccolti in Egitto con Napoleone. Il suo trattato uscì soltanto nel 1822. Aveva ragione nella sostanza e torto nelle dimostrazioni, e per rimediare Dirichlet, Riemann, Cantor e Lebesgue dovettero chiarire che cosa sono una funzione, un integrale e un insieme infinito. Poche idee pratiche hanno prodotto tanta teoria.
+@ Joseph Fourier was studying how a metal ring heated at one point cools. In 1807 he presented to the Academy in Paris a scandalous idea: any distribution of temperature, even with jumps, is a sum of sines and cosines. Lagrange opposed it strongly, because a sum of smooth functions seemed to him unable to make a corner. Meanwhile Fourier was prefect of the Isère, had marshes drained and edited the materials collected in Egypt with Napoleon. His treatise came out only in 1822. He was right in substance and wrong in the proofs, and to put things right Dirichlet, Riemann, Cantor and Lebesgue had to clarify what a function, an integral and an infinite set are. Few practical ideas have produced so much theory.
+:::
+
+# dimostrazione
+**La perpendicolarità.** $\sin mx\sin nx=\tfrac12\big(\cos(m-n)x-\cos(m+n)x\big)$. Il coseno di un multiplo intero di $x$, su un periodo, ha integrale zero. Resta soltanto il caso $m=n$, in cui il primo termine è $\tfrac12$ e l'integrale vale $\tfrac12\cdot2\pi=\pi$. Le altre due formule sono analoghe. $\square$
+@ **Perpendicularity.** $\sin mx\sin nx=\tfrac12\big(\cos(m-n)x-\cos(m+n)x\big)$. The cosine of a whole multiple of $x$, over a period, has zero integral. Only the case $m=n$ remains, in which the first term is $\tfrac12$ and the integral is $\tfrac12\cdot2\pi=\pi$. The other two formulas are similar. $\square$
+**La formula dei coefficienti.** Sia $f$ una somma finita di armoniche. Si moltiplichi per $\sin kx$ e si integri: per la perpendicolarità spariscono tutti i termini tranne $b_k\int\sin^2kx\,dx=\pi b_k$. Dividendo per $\pi$ si legge $b_k$. Per somme infinite il passaggio è lecito se la convergenza è uniforme; negli altri casi la formula si prende come definizione. $\square$
+@ **The formula for the coefficients.** Let $f$ be a finite sum of harmonics. Multiply by $\sin kx$ and integrate: by perpendicularity all the terms vanish except $b_k\int\sin^2kx\,dx=\pi b_k$. Dividing by $\pi$ we read $b_k$. For infinite sums the step is allowed if the convergence is uniform; in the other cases the formula is taken as the definition. $\square$
+
+# esempi
+::: esempio L'onda quadra ¦ The square wave
+$f(x)=1$ su $(0,\pi)$, $-1$ su $(-\pi,0)$.
+@ $f(x)=1$ on $(0,\pi)$, $-1$ on $(-\pi,0)$.
+**La parità.** È dispari: $a_n=0$ per ogni $n$. Per $b_n$ il prodotto di due dispari è pari, e basta il doppio di mezza area.
+@ **Parity.** It is odd: $a_n=0$ for every $n$. For $b_n$ the product of two odd functions is even, and twice half the area is enough.
+**L'integrale.** $b_n=\tfrac2\pi\int_0^\pi\sin nx\,dx=\tfrac2{\pi n}(1-\cos n\pi)$.
+@ **The integral.** $b_n=\tfrac2\pi\int_0^\pi\sin nx\,dx=\tfrac2{\pi n}(1-\cos n\pi)$.
+**I valori.** $\cos n\pi=(-1)^n$: per $n$ pari $b_n=0$, per $n$ dispari $b_n=\tfrac4{\pi n}$.
+@ **The values.** $\cos n\pi=(-1)^n$: for even $n$ we have $b_n=0$, for odd $n$ we have $b_n=\tfrac4{\pi n}$.
+**Un controllo gratuito.** In $x=\tfrac\pi2$ la serie dà $1=\tfrac4\pi\left(1-\tfrac13+\tfrac15-\dots\right)$, che è la formula di Leibniz per $\tfrac\pi4$.
+@ **A free check.** At $x=\tfrac\pi2$ the series gives $1=\tfrac4\pi\left(1-\tfrac13+\tfrac15-\dots\right)$, which is Leibniz's formula for $\tfrac\pi4$.
+:::
+::: esempio Il dente di sega di un violino ¦ The sawtooth of a violin
+La corda di un violino, trascinata dall'archetto, segue quasi un dente di sega: $f(x)=x$ su $(-\pi,\pi)$. Quali sono i coefficienti?
+@ The string of a violin, dragged by the bow, almost follows a sawtooth: $f(x)=x$ on $(-\pi,\pi)$. What are the coefficients?
+**La parità.** Ancora dispari: soltanto seni.
+@ **Parity.** Odd again: only sines.
+**Per parti.** $b_n=\tfrac2\pi\int_0^\pi x\sin nx\,dx=\tfrac2\pi\left(\left[-\tfrac{x\cos nx}n\right]_0^\pi+\tfrac1n\int_0^\pi\cos nx\,dx\right)=-\tfrac2n(-1)^n$.
+@ **By parts.** $b_n=\tfrac2\pi\int_0^\pi x\sin nx\,dx=\tfrac2\pi\left(\left[-\tfrac{x\cos nx}n\right]_0^\pi+\tfrac1n\int_0^\pi\cos nx\,dx\right)=-\tfrac2n(-1)^n$.
+**La ricetta.** $2$, $-1$, $\tfrac23$, $-\tfrac12$, … Ci sono tutte le armoniche, pari comprese: per questo il violino ha un suono più ricco e più tagliente di un'onda quadra o di un flauto, che è dominato dalla prima.
+@ **The recipe.** $2$, $-1$, $\tfrac23$, $-\tfrac12$, … All the harmonics are there, even ones included: this is why the violin has a richer and sharper sound than a square wave or a flute, which is dominated by the first.
+:::
+Il programma misura i coefficienti senza conoscere la formula: prende cento valori dell'onda in un periodo e fa le medie.
+@ The program measures the coefficients without knowing the formula: it takes a hundred values of the wave in a period and does the averages.
+```python Leggere la ricetta di un'onda ¦ Reading the recipe of a wave
+from math import cos, pi, sin
+
+N = 100
+⟦punti¦points⟧ = [-pi + 2 * pi * (k + 0.5) / N for k in range(N)]
+⟦onde¦waves⟧ = {
+    "⟦quadra¦square⟧": lambda x: 1 if x > 0 else -1,
+    "⟦sega¦saw⟧": lambda x: x,
+    "⟦mista¦mixed⟧": lambda x: 2 + 3 * cos(x) - 0.5 * sin(4 * x),
+}
+for ⟦nome¦name⟧, f in ⟦onde¦waves⟧.items():
+    ⟦media¦mean⟧ = sum(f(x) for x in ⟦punti¦points⟧) / N
+    a = [2 / N * sum(f(x) * cos(n * x) for x in ⟦punti¦points⟧) for n in range(1, 5)]
+    b = [2 / N * sum(f(x) * sin(n * x) for x in ⟦punti¦points⟧) for n in range(1, 5)]
+    print(f"{⟦nome¦name⟧:7} ⟦media¦mean⟧ {abs(⟦media¦mean⟧):.2f}")
+    print("   cos", *[f"{v + 0.0:6.3f}".replace("-0.000", " 0.000") for v in a])
+    print("   sin", *[f"{v + 0.0:6.3f}".replace("-0.000", " 0.000") for v in b])
+>>> uscita
+⟦quadra  media 0.00¦square  mean 0.00⟧
+   cos  0.000  0.000  0.000  0.000
+   sin  1.273  0.000  0.425  0.000
+⟦sega    media 0.00¦saw     mean 0.00⟧
+   cos  0.000  0.000  0.000  0.000
+   sin  2.000 -1.001  0.668 -0.501
+⟦mista   media 2.00¦mixed   mean 2.00⟧
+   cos  3.000  0.000  0.000  0.000
+   sin  0.000  0.000  0.000 -0.500
+```
+Per l'onda mista gli ingredienti escono esatti. Per le altre due cento campioni danno già i coefficienti giusti a meno di qualche millesimo.
+@ For the mixed wave the ingredients come out exactly. For the other two a hundred samples already give the right coefficients to within a few thousandths.
+
+# errori
+::: errore Dimenticare la metà di a₀ ¦ Forgetting the half of a₀
+$a_0=\tfrac1\pi\int f$ è il doppio della media. Nella serie compare $\tfrac{a_0}2$, così che la formula degli $a_n$ valga anche per $n=0$.
+@ $a_0=\tfrac1\pi\int f$ is twice the mean. In the series $\tfrac{a_0}2$ appears, so that the formula for the $a_n$ holds for $n=0$ too.
+:::
+::: errore Integrare su un tratto che non è un periodo ¦ Integrating over a stretch that is not a period
+Su $[0,\pi]$ il seno e il coseno hanno prodotto con integrale diverso da zero in molti casi. Il setaccio funziona su un periodo intero.
+@ On $[0,\pi]$ the product of sine and cosine has a non-zero integral in many cases. The sieve works over a whole period.
+:::
+::: errore Aspettarsi il valore della funzione in un salto ¦ Expecting the value of the function at a jump
+In $x=0$ la serie dell'onda quadra vale $0$, qualunque valore si sia assegnato a $f(0)$. Nei salti la serie sceglie sempre il punto a metà.
+@ At $x=0$ the series of the square wave is $0$, whatever value was assigned to $f(0)$. At jumps the series always chooses the halfway point.
+:::
+
+# esercizi
+::: esercizio Leggere senza integrare ¦ Reading without integrating [base]
+Trova i coefficienti di Fourier di $f(x)=3+2\sin x-\cos4x$ e di $g(x)=\sin^2x$.
+@ Find the Fourier coefficients of $f(x)=3+2\sin x-\cos4x$ and of $g(x)=\sin^2x$.
+>>> soluzione
+**La prima.** È già scritta come serie: $a_0=6$, $b_1=2$, $a_4=-1$, gli altri zero.
+@ **The first.** It is already written as a series: $a_0=6$, $b_1=2$, $a_4=-1$, the others zero.
+---
+**La seconda.** $\sin^2x=\tfrac12-\tfrac12\cos2x$: $a_0=1$, $a_2=-\tfrac12$. Un'identità vale quanto un integrale.
+@ **The second.** $\sin^2x=\tfrac12-\tfrac12\cos2x$: $a_0=1$, $a_2=-\tfrac12$. An identity is worth as much as an integral.
+:::
+::: esercizio Che cosa manca ¦ What is missing [base]
+Senza calcolare, di' quali coefficienti sono nulli per $x^3$ su $(-\pi,\pi)$, per $|\sin x|$ e per $x\cos x$ su $(-\pi,\pi)$.
+@ Without calculating, say which coefficients are zero for $x^3$ on $(-\pi,\pi)$, for $|\sin x|$ and for $x\cos x$ on $(-\pi,\pi)$.
+>>> soluzione
+**La prima e la terza.** Sono dispari: tutti gli $a_n$ sono zero, media compresa.
+@ **The first and the third.** They are odd: all the $a_n$ are zero, mean included.
+---
+**La seconda.** È pari: $b_n=0$. Inoltre si ripete ogni $\pi$, quindi mancano le armoniche dispari: restano $\cos2x,\cos4x,\dots$ e la media $\tfrac2\pi$.
+@ **The second.** It is even: $b_n=0$. Moreover it repeats every $\pi$, so the odd harmonics are missing: there remain $\cos2x,\cos4x,\dots$ and the mean $\tfrac2\pi$.
+:::
+::: esercizio Un impulso ripetuto ¦ A repeated pulse [medio]
+$f$ vale $1$ per $|x|<\tfrac\pi6$ e $0$ nel resto del periodo. Trova i coefficienti. Quale armonica sparisce per prima?
+@ $f$ is $1$ for $|x|<\tfrac\pi6$ and $0$ in the rest of the period. Find the coefficients. Which harmonic vanishes first?
+>>> soluzione
+**La media.** $\tfrac1{2\pi}\cdot\tfrac\pi3=\tfrac16$.
+@ **The mean.** $\tfrac1{2\pi}\cdot\tfrac\pi3=\tfrac16$.
+---
+**I coseni.** $f$ è pari: $a_n=\tfrac1\pi\int_{-\pi/6}^{\pi/6}\cos nx\,dx=\tfrac2{n\pi}\sin\tfrac{n\pi}6$.
+@ **The cosines.** $f$ is even: $a_n=\tfrac1\pi\int_{-\pi/6}^{\pi/6}\cos nx\,dx=\tfrac2{n\pi}\sin\tfrac{n\pi}6$.
+---
+**Lo zero.** $\sin\tfrac{n\pi}6=0$ la prima volta per $n=6$: in un impulso largo un sesto di periodo sta esattamente un'oscillazione intera di $\cos6x$, che si annulla da sola. Un impulso più stretto sposta lo zero più in alto: segnali brevi occupano molte frequenze.
+@ **The zero.** $\sin\tfrac{n\pi}6=0$ for the first time at $n=6$: in a pulse one sixth of a period wide fits exactly one full oscillation of $\cos6x$, which cancels out. A narrower pulse shifts the zero higher: short signals occupy many frequencies.
+:::
+::: esercizio Cambiare periodo ¦ Changing the period [medio]
+Un'onda quadra tra $-5$ V e $5$ V ha frequenza $1$ kHz. Quali frequenze contiene, e con quali ampiezze le prime tre?
+@ A square wave between $-5$ V and $5$ V has frequency $1$ kHz. Which frequencies does it contain, and with what amplitudes the first three?
+>>> soluzione
+**Le frequenze.** I multipli dispari: $1$, $3$, $5$ kHz e così via.
+@ **The frequencies.** The odd multiples: $1$, $3$, $5$ kHz and so on.
+---
+**Le ampiezze.** $5\cdot\tfrac4{\pi n}$: $6{,}37$ V, $2{,}12$ V, $1{,}27$ V. La prima armonica è più alta dell'onda stessa, e le altre la correggono.
+@ **The amplitudes.** $5\cdot\tfrac4{\pi n}$: $6.37$ V, $2.12$ V, $1.27$ V. The first harmonic is higher than the wave itself, and the others correct it.
+:::
+::: esercizio La somma di Eulero ¦ Euler's sum [avanzato]
+Calcola la serie di Fourier di $f(x)=x^2$ su $[-\pi,\pi]$ e, scegliendo un punto, trova $\sum_{n\ge1}\tfrac1{n^2}$.
+@ Calculate the Fourier series of $f(x)=x^2$ on $[-\pi,\pi]$ and, choosing a point, find $\sum_{n\ge1}\tfrac1{n^2}$.
+>>> soluzione
+**La media.** $\tfrac1{2\pi}\int_{-\pi}^\pi x^2dx=\tfrac{\pi^2}3$.
+@ **The mean.** $\tfrac1{2\pi}\int_{-\pi}^\pi x^2dx=\tfrac{\pi^2}3$.
+---
+**I coseni.** Per parti due volte, $a_n=\tfrac{4(-1)^n}{n^2}$. I seni mancano.
+@ **The cosines.** By parts twice, $a_n=\tfrac{4(-1)^n}{n^2}$. The sines are missing.
+---
+**Il punto.** In $x=\pi$ la funzione prolungata è continua e $\cos n\pi=(-1)^n$: $\pi^2=\tfrac{\pi^2}3+4\sum\tfrac1{n^2}$.
+@ **The point.** At $x=\pi$ the extended function is continuous and $\cos n\pi=(-1)^n$: $\pi^2=\tfrac{\pi^2}3+4\sum\tfrac1{n^2}$.
+---
+**La somma.** $\sum\tfrac1{n^2}=\tfrac{\pi^2}6\approx1{,}645$. Eulero la trovò nel 1735 per un'altra strada.
+@ **The sum.** $\sum\tfrac1{n^2}=\tfrac{\pi^2}6\approx1.645$. Euler found it in 1735 by another road.
+:::
+
+# domande
+::: domanda Che cosa misura un coefficiente ¦ What a coefficient measures
+$b_7=0$ per una certa onda. Che cosa significa?
+@ $b_7=0$ for a certain wave. What does it mean?
+( ) L'onda si annulla sette volte in un periodo. | Il coefficiente è una media, e tace sugli zeri.
+@ The wave vanishes seven times in a period. | The coefficient is a mean, and is silent about the zeros.
+(x) L'onda è perpendicolare a $\sin7x$. | Il prodotto delle due ha media zero su un periodo.
+@ The wave is perpendicular to $\sin7x$. | The product of the two has zero mean over a period.
+( ) La frequenza $7$ è assente del tutto. | Potrebbe esserci $\cos7x$: serve anche $a_7=0$.
+@ Frequency $7$ is completely absent. | $\cos7x$ could be there: $a_7=0$ is needed too.
+:::
+::: domanda Regolarità e velocità ¦ Smoothness and speed
+Di due onde, una ha coefficienti che calano come $\tfrac1n$, l'altra come $\tfrac1{n^3}$. Quale ha un salto?
+@ Of two waves, one has coefficients falling like $\tfrac1n$, the other like $\tfrac1{n^3}$. Which has a jump?
+(x) La prima. | Un salto lascia nella ricetta un calo lento come $\tfrac1n$.
+@ The first. | A jump leaves in the recipe a slow fall like $\tfrac1n$.
+( ) La seconda. | Coefficienti che calano in fretta indicano un'onda molto liscia.
+@ The second. | Coefficients that fall fast indicate a very smooth wave.
+( ) Impossibile dirlo. | La velocità del calo è proprio l'impronta della regolarità.
+@ It is impossible to say. | The speed of the fall is precisely the fingerprint of smoothness.
+:::
+::: domanda La somma parziale ¦ The partial sum
+Si vuole approssimare $f$ con $\alpha+\beta\sin x$ rendendo minimo lo scarto quadratico medio. Quali valori scegliere?
+@ We want to approximate $f$ with $\alpha+\beta\sin x$ making the mean squared error smallest. Which values should we choose?
+( ) Quelli che fanno passare la curva per due punti di $f$. | La curva passerebbe per i due punti e potrebbe sbagliare molto altrove.
+@ Those that make the curve pass through two points of $f$. | The curve would pass through the two points and could be very wrong elsewhere.
+(x) La media di $f$ e $b_1$. | I coefficienti di Fourier sono la proiezione, e la proiezione è il punto più vicino.
+@ The mean of $f$ and $b_1$. | The Fourier coefficients are the projection, and the projection is the closest point.
+( ) Dipendono da quante altre armoniche si aggiungeranno. | Per la perpendicolarità ogni coefficiente resta lo stesso, comunque si prosegua.
+@ They depend on how many other harmonics will be added. | By perpendicularity every coefficient stays the same, however we continue.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un'onda periodica è una somma di seni e coseni con frequenze multiple.
+@ A periodic wave is a sum of sines and cosines with multiple frequencies.
+- Ogni ingrediente si legge moltiplicando per quell'armonica e facendo la media.
+@ Every ingredient is read by multiplying by that harmonic and taking the mean.
+- I salti chiedono coefficienti come $\tfrac1n$, gli angoli come $\tfrac1{n^2}$.
+@ Jumps ask for coefficients like $\tfrac1n$, corners like $\tfrac1{n^2}$.
+- Nei salti la serie converge al punto a metà.
+@ At jumps the series converges to the halfway point.
+:::
+**Prima di questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2). Per le proiezioni: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
+@ **Before this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2). For projections: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
+**Dopo questa lezione**: [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
+@ **After this lesson**: [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**Per approfondire**: T. W. Körner, *Fourier Analysis*; E. M. Stein e R. Shakarchi, *Fourier Analysis: An Introduction*, i capitoli 1 e 2.
+@ **Further reading**: T. W. Körner, *Fourier Analysis*; E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*, chapters 1 and 2.

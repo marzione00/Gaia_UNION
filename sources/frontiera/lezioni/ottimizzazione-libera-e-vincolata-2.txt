@@ -1,0 +1,301 @@
+unit: ottimizzazione-libera-e-vincolata-2
+titolo: Riconoscere un minimo ¦ Recognising a minimum
+sottotitolo: La prova delle derivate seconde, i casi in cui un minimo esiste di sicuro, le funzioni che ne hanno uno solo ¦ The second derivative test, the cases in which a minimum surely exists, the functions that have only one
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre punti piatti, tre risposte ¦ Three flat points, three answers
+$f=x^3-3xy+y^3$ ha gradiente zero in $(0,0)$ e in $(1,1)$. Sugli assi l'origine sembra un punto qualunque, e in $(1,1)$ il disegno suggerisce una conca. Disegnare non è una prova, e con dieci variabili disegnare è impossibile. Serve un calcolo che, dato un punto critico, dica che cos'è.
+@ $f=x^3-3xy+y^3$ has zero gradient at $(0,0)$ and at $(1,1)$. On the axes the origin looks like any other point, and at $(1,1)$ the drawing suggests a bowl. Drawing is not a proof, and with ten variables drawing is impossible. We need a calculation that, given a critical point, says what it is.
+:::
+Con una variabile basta il segno della derivata seconda. Con due ce ne sono quattro, raccolte nell'hessiana, e il loro «segno» è una nozione più ricca: conta come la matrice agisce in ogni direzione. In questa lezione costruiamo la prova, poi affrontiamo due domande che restano aperte anche quando la prova riesce. Un minimo globale esiste davvero? E se ne trovo uno locale, come faccio a sapere che altrove manca qualcosa di meglio?
+@ With one variable the sign of the second derivative is enough. With two there are four of them, gathered in the Hessian, and their “sign” is a richer notion: what counts is how the matrix acts in every direction. In this lesson we build the test, then face two questions that stay open even when the test succeeds. Does a global minimum really exist? And if I find a local one, how can I know that there is nothing better elsewhere?
+
+# idea
+::: idea Guardare la curvatura in ogni direzione ¦ Looking at the curvature in every direction
+In un punto critico il primo ordine tace e parla il secondo. Se la superficie si piega in su in **tutte** le direzioni è un minimo, se si piega in giù in tutte è un massimo, se in alcune su e in altre giù è una sella. Bastano due direzioni ben scelte per sapere tutto: quelle degli autovettori dell'hessiana.
+@ At a critical point the first order is silent and the second speaks. If the surface bends upwards in **all** directions it is a minimum, if it bends downwards in all it is a maximum, if upwards in some and downwards in others it is a saddle. Two well-chosen directions are enough to know everything: those of the eigenvectors of the Hessian.
+:::
+Per la domanda globale serve un'altra idea. Si pensi a una ciotola: comunque si unisca con un filo teso due punti della sua superficie, il filo resta sopra la ceramica. Una superficie fatta così si dice **convessa**, e ha una proprietà preziosa: un punto basso rispetto ai vicini è basso rispetto a tutti. Se altrove ci fosse un punto più in basso, il filo che li unisce scenderebbe subito, e già accanto si troverebbe qualcosa di meglio.
+@ For the global question another idea is needed. Think of a bowl: however we join two points of its surface with a taut thread, the thread stays above the ceramic. A surface made like this is called **convex**, and has a precious property: a point low compared with its neighbours is low compared with all. If there were a lower point elsewhere, the thread joining them would go down at once, and something better would already be found next door.
+La ciotola ha due limiti come immagine.
+@ The bowl has two limits as an image.
+- Ha un bordo e un fondo. Una funzione convessa può scendere per sempre senza toccare mai il suo valore più basso, come $e^x$ verso sinistra.
+@ It has a rim and a bottom. A convex function can go down for ever without ever touching its lowest value, like $e^x$ towards the left.
+- Il fondo di una ciotola è un punto. Una funzione convessa può avere un fondo piatto, con molti minimi tutti alla stessa quota.
+@ The bottom of a bowl is a point. A convex function can have a flat bottom, with many minima all at the same height.
+
+# esperimento
+::: previsione Il determinante negativo ¦ The negative determinant
+In un punto critico $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. Che cos'è?
+@ At a critical point $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. What is it?
+( ) un minimo, perché le due derivate pure sono positive
+@ a minimum, because the two pure derivatives are positive
+(x) una sella
+@ a saddle
+( ) impossibile dirlo
+@ impossible to say
+>>> esito
+$2\cdot3-4^2=-10<0$. Lungo $(1,-1)$ la curvatura è $2-8+3=-3$: si scende, mentre lungo gli assi si sale. Un termine misto grande vince sempre.
+@ $2\cdot3-4^2=-10<0$. Along $(1,-1)$ the curvature is $2-8+3=-3$: it goes down, while along the axes it goes up. A large mixed term always wins.
+:::
+::: laboratorio livelli
+{"vista":"gradiente","f":"x^3-3*x*y+y^3","x":[-1.6,2.4],"cy":0.5,"x0":1,"y0":1,"angolo":45,"scelte":[{"nome":"x³ − 3xy + y³","f":"x^3-3*x*y+y^3","x":[-1.6,2.4],"cy":0.5,"x0":1,"y0":1,"angolo":45},{"nome":"x⁴ + y⁴ − 4xy","f":"x^4+y^4-4*x*y","x":[-2,2],"x0":0,"y0":0,"angolo":45},{"nome":"x⁴ + y⁴","f":"x^4+y^4","x":[-2,2],"x0":0,"y0":0,"angolo":0},{"nome":"x³ + y²","f":"x^3+y^2","x":[-2,2],"x0":0,"y0":0,"angolo":0}]}
+---
+Porta il punto sui punti critici: per la prima funzione sono $(1,1)$ e $(0,0)$, per la seconda $(0,0)$, $(1,1)$ e $(-1,-1)$. Leggi la frase e gira la direzione per verificarla nel profilo. Nelle ultime due il laboratorio dice che il criterio tace: che cosa vedi tu?
+@ Bring the point onto the critical points: for the first function they are $(1,1)$ and $(0,0)$, for the second $(0,0)$, $(1,1)$ and $(-1,-1)$. Read the sentence and turn the direction to check it in the profile. In the last two the laboratory says that the test is silent: what do you see?
+:::
+In $x^4+y^4$ l'origine è un minimo evidente, e tutte le derivate seconde sono zero. In $x^3+y^2$ è una specie di sella, e il determinante è zero anche lì. Quando il determinante si annulla il secondo ordine è insufficiente, e si guarda la funzione direttamente.
+@ In $x^4+y^4$ the origin is an evident minimum, and all the second derivatives are zero. In $x^3+y^2$ it is a kind of saddle, and the determinant is zero there too. When the determinant vanishes the second order is insufficient, and we look at the function directly.
+
+# formalismo
+::: legge Prova delle derivate seconde ¦ Second derivative test
+Sia $P$ un punto critico di $f$ con derivate seconde continue, e $D=f_{xx}f_{yy}-f_{xy}^2$ in $P$.
+@ Let $P$ be a critical point of $f$ with continuous second derivatives, and $D=f_{xx}f_{yy}-f_{xy}^2$ at $P$.
+- $D>0$ e $f_{xx}>0$: minimo locale. $D>0$ e $f_{xx}<0$: massimo locale.
+@ $D>0$ and $f_{xx}>0$: local minimum. $D>0$ and $f_{xx}<0$: local maximum.
+- $D<0$: sella.
+@ $D<0$: saddle.
+- $D=0$: la prova tace.
+@ $D=0$: the test is silent.
+:::
+In più variabili si guardano gli autovalori dell'hessiana: tutti positivi, minimo; tutti negativi, massimo; di segni diversi, sella. Con due variabili è la stessa regola, perché $D$ è il prodotto dei due autovalori.
+@ In more variables we look at the eigenvalues of the Hessian: all positive, minimum; all negative, maximum; of different signs, saddle. With two variables it is the same rule, because $D$ is the product of the two eigenvalues.
+::: legge Teorema di Weierstrass ¦ Weierstrass's theorem
+Una funzione continua su un insieme chiuso e limitato ha un minimo e un massimo globali. Se $f$ è continua su tutto il piano e $f\to+\infty$ quando ci si allontana in ogni direzione, ha un minimo globale.
+@ A continuous function on a closed and bounded set has a global minimum and maximum. If $f$ is continuous on the whole plane and $f\to+\infty$ when we move away in every direction, it has a global minimum.
+:::
+Il teorema rende rigoroso il confronto dei candidati: se si sa che il minimo esiste, e che deve stare fra pochi punti, il più basso di quelli è la risposta.
+@ The theorem makes the comparison of candidates rigorous: if we know that the minimum exists, and that it must be among a few points, the lowest of them is the answer.
+::: definizione Funzione convessa ¦ Convex function
+$f$ è **convessa** se per ogni coppia di punti e ogni $t$ fra $0$ e $1$
+@ $f$ is **convex** if for every pair of points and every $t$ between $0$ and $1$
+$$f\big((1-t)\,\mathbf p+t\,\mathbf q\big)\le(1-t)\,f(\mathbf p)+t\,f(\mathbf q).$$
+:::
+::: lettura La corda sopra, la tangente sotto ¦ The chord above, the tangent below
+{{fig:convessa}}
+---
+$$\parte{t}{f(\mathbf p)+\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)}\;\le\;\parte{f}{f(\mathbf q)}\;\le\;\parte{c}{\text{⟦corda¦chord⟧}}$$
+[c] corda : il segmento fra due punti del grafico: sta sempre sopra
+@ the segment between two points of the graph: it always stays above
+[f] $f$ : la funzione, prigioniera fra le due
+@ the function, prisoner between the two
+[t] tangente : in ogni punto è un pavimento per tutta la funzione
+@ at every point it is a floor for the whole function
+:::
+::: legge Perché la convessità è preziosa ¦ Why convexity is precious
+Se $f$ è convessa e differenziabile, ogni punto critico è un minimo globale. Se ha derivate seconde, è convessa quando l'hessiana ha autovalori maggiori o uguali a zero in **ogni** punto.
+@ If $f$ is convex and differentiable, every critical point is a global minimum. If it has second derivatives, it is convex when the Hessian has eigenvalues greater than or equal to zero at **every** point.
+:::
+Somme di funzioni convesse, multipli positivi, il massimo fra due di esse e la composizione con una funzione lineare restano convessi. Per questo i minimi quadrati, $\sum(\mathbf a_i\cdot\mathbf x-b_i)^2$, hanno sempre una risposta trovabile: sono somme di parabole.
+@ Sums of convex functions, positive multiples, the maximum of two of them and composition with a linear function remain convex. This is why least squares, $\sum(\mathbf a_i\cdot\mathbf x-b_i)^2$, always have an answer that can be found: they are sums of parabolas.
+| Funzione | Hessiana | Convessa |
+@ | Function | Hessian | Convex |
+|---|---|---|
+| $x^2+xy+y^2$ | $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, autovalori $1$ e $3$ | sì |
+@ | $x^2+xy+y^2$ | $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, eigenvalues $1$ and $3$ | yes |
+| $x^2+3xy+y^2$ | $\begin{pmatrix}2&3\\3&2\end{pmatrix}$, autovalori $-1$ e $5$ | no |
+@ | $x^2+3xy+y^2$ | $\begin{pmatrix}2&3\\3&2\end{pmatrix}$, eigenvalues $-1$ and $5$ | no |
+| $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, autovalori $0$ e $2e^{x+y}$ | sì, senza minimo |
+@ | $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, eigenvalues $0$ and $2e^{x+y}$ | yes, without a minimum |
+::: approfondimento Le bolle di sapone cercano minimi ¦ Soap bubbles look for minima
+Una pellicola di sapone tende a ridurre la propria area, perché ogni centimetro quadrato costa energia. Immergendo un telaio di filo e tirandolo fuori si vede apparire una superficie minima, senza alcun calcolo. Joseph Plateau, fisico belga, passò decenni a studiarle e ne descrisse le leggi nel 1873, dettando le osservazioni ad altri: aveva perso la vista molti anni prima. Fra due lastre di vetro con quattro perni la pellicola disegna la rete di strade più corta che collega quattro città, con incroci a $120$ gradi. C'è un dettaglio istruttivo: a volte la pellicola si ferma in una rete più lunga di quella migliore, e per passare all'altra serve una scossa. La natura trova minimi locali. Dimostrare che sotto un telaio qualunque esiste davvero una superficie di area minima impegnò i matematici fino al 1931.
+@ A soap film tends to reduce its own area, because every square centimetre costs energy. Dipping a wire frame and pulling it out we see a minimal surface appear, without any calculation. Joseph Plateau, a Belgian physicist, spent decades studying them and described their laws in 1873, dictating the observations to others: he had lost his sight many years before. Between two sheets of glass with four pegs the film draws the shortest road network connecting four cities, with junctions at $120$ degrees. There is an instructive detail: sometimes the film stops in a network longer than the best one, and a jolt is needed to pass to the other. Nature finds local minima. Proving that under any frame a surface of least area really exists kept mathematicians busy until 1931.
+:::
+
+# dimostrazione
+**La prova delle derivate seconde.** In un punto critico Taylor dà $f(P+\mathbf h)-f(P)=\tfrac12\mathbf h^TH\mathbf h+o(|\mathbf h|^2)$. Se $f_{xx}\neq0$ si completa il quadrato:
+@ **The second derivative test.** At a critical point Taylor gives $f(P+\mathbf h)-f(P)=\tfrac12\mathbf h^TH\mathbf h+o(|\mathbf h|^2)$. If $f_{xx}\neq0$ we complete the square:
+$$f_{xx}h^2+2f_{xy}hk+f_{yy}k^2=f_{xx}\left(h+\frac{f_{xy}}{f_{xx}}k\right)^2+\frac D{f_{xx}}\,k^2.$$
+Se $D>0$ i due coefficienti hanno lo stesso segno, quello di $f_{xx}$: la forma ha segno costante, e domina il resto vicino a $P$. Se $D<0$ i segni sono opposti: scegliendo $k=0$ oppure $h=-\tfrac{f_{xy}}{f_{xx}}k$ si trovano direzioni che salgono e altre che scendono. $\square$
+@ If $D>0$ the two coefficients have the same sign, that of $f_{xx}$: the form has constant sign, and dominates the remainder near $P$. If $D<0$ the signs are opposite: choosing $k=0$ or $h=-\tfrac{f_{xy}}{f_{xx}}k$ we find directions that go up and others that go down. $\square$
+**Nelle convesse locale vuol dire globale.** Sia $\nabla f(\mathbf p)=\mathbf0$. Dalla definizione, per $t>0$, $\tfrac{f(\mathbf p+t(\mathbf q-\mathbf p))-f(\mathbf p)}t\le f(\mathbf q)-f(\mathbf p)$. Per $t\to0$ il primo membro tende a $\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)=0$. Quindi $f(\mathbf q)\ge f(\mathbf p)$ per ogni $\mathbf q$. $\square$
+@ **In convex functions local means global.** Let $\nabla f(\mathbf p)=\mathbf0$. From the definition, for $t>0$, $\tfrac{f(\mathbf p+t(\mathbf q-\mathbf p))-f(\mathbf p)}t\le f(\mathbf q)-f(\mathbf p)$. For $t\to0$ the left-hand side tends to $\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)=0$. Hence $f(\mathbf q)\ge f(\mathbf p)$ for every $\mathbf q$. $\square$
+
+# esempi
+::: esempio I due punti del problema ¦ The two points of the problem
+$f=x^3-3xy+y^3$.
+@ $f=x^3-3xy+y^3$.
+**I candidati.** $3x^2-3y=0$ e $3y^2-3x=0$: $y=x^2$, $x=y^2=x^4$, quindi $x=0$ oppure $x=1$.
+@ **The candidates.** $3x^2-3y=0$ and $3y^2-3x=0$: $y=x^2$, $x=y^2=x^4$, hence $x=0$ or $x=1$.
+**L'hessiana.** $\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$, $D=36xy-9$.
+@ **The Hessian.** $\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$, $D=36xy-9$.
+**Le risposte.** In $(0,0)$ $D=-9$: sella. In $(1,1)$ $D=27$, $f_{xx}=6$: minimo locale, con $f=-1$. Un minimo globale manca, perché $f\to-\infty$ lungo $x\to-\infty$.
+@ **The answers.** At $(0,0)$ $D=-9$: saddle. At $(1,1)$ $D=27$, $f_{xx}=6$: local minimum, with $f=-1$. There is no global minimum, because $f\to-\infty$ along $x\to-\infty$.
+:::
+::: esempio Un minimo globale garantito ¦ A guaranteed global minimum
+$f=x^4+y^4-4xy$.
+@ $f=x^4+y^4-4xy$.
+**Esiste.** I termini di quarto grado vincono lontano, $f\to+\infty$ in ogni direzione: il minimo c'è.
+@ **It exists.** The fourth degree terms win far away, $f\to+\infty$ in every direction: the minimum is there.
+**I candidati.** $4x^3=4y$, $4y^3=4x$: $x^9=x$, quindi $(0,0)$, $(1,1)$, $(-1,-1)$.
+@ **The candidates.** $4x^3=4y$, $4y^3=4x$: $x^9=x$, hence $(0,0)$, $(1,1)$, $(-1,-1)$.
+**Il confronto.** $f(0,0)=0$, $f(\pm(1,1))=-2$. I due ultimi sono entrambi minimi globali, e l'hessiana è servita soltanto per curiosità: in essi $D=128$, nell'origine $-16$.
+@ **The comparison.** $f(0,0)=0$, $f(\pm(1,1))=-2$. The last two are both global minima, and the Hessian served only out of curiosity: at them $D=128$, at the origin $-16$.
+:::
+::: esempio Una retta fra i punti ¦ A line among the points
+Trovare $m,q$ che rendono minima $E=\sum(mx_i+q-y_i)^2$ per i punti $(0,1)$, $(1,3)$, $(2,4)$.
+@ Find $m,q$ making $E=\sum(mx_i+q-y_i)^2$ smallest for the points $(0,1)$, $(1,3)$, $(2,4)$.
+**La convessità.** Somma di quadrati di funzioni lineari in $m$ e $q$: convessa, quindi il punto critico è il minimo globale.
+@ **Convexity.** A sum of squares of functions linear in $m$ and $q$: convex, hence the critical point is the global minimum.
+**Il sistema.** $E_m=0$: $5m+3q=11$. $E_q=0$: $3m+3q=8$.
+@ **The system.** $E_m=0$: $5m+3q=11$. $E_q=0$: $3m+3q=8$.
+**La retta.** $m=1{,}5$, $q=\tfrac76\approx1{,}17$. Sono le equazioni normali incontrate con le proiezioni.
+@ **The line.** $m=1.5$, $q=\tfrac76\approx1.17$. They are the normal equations met with projections.
+:::
+Il programma classifica i punti critici da solo, con le derivate seconde stimate per differenze finite.
+@ The program classifies the critical points by itself, with the second derivatives estimated by finite differences.
+```python Un classificatore di punti critici ¦ A classifier of critical points
+def ⟦natura¦nature⟧(f, x, y, h=1e-3):
+    xx = (f(x + h, y) - 2 * f(x, y) + f(x - h, y)) / h**2
+    yy = (f(x, y + h) - 2 * f(x, y) + f(x, y - h)) / h**2
+    xy = (f(x + h, y + h) - f(x + h, y - h) - f(x - h, y + h) + f(x - h, y - h)) / (4 * h**2)
+    D = xx * yy - xy * xy
+    if abs(D) < 1e-3:
+        return "⟦la prova tace¦the test is silent⟧"
+    return "⟦sella¦saddle⟧" if D < 0 else "⟦minimo¦minimum⟧" if xx > 0 else "⟦massimo¦maximum⟧"
+
+⟦casi¦cases⟧ = [
+    ("x³ - 3xy + y³", lambda x, y: x**3 - 3 * x * y + y**3, [(0, 0), (1, 1)]),
+    ("x⁴ + y⁴ - 4xy", lambda x, y: x**4 + y**4 - 4 * x * y, [(0, 0), (1, 1), (-1, -1)]),
+    ("x⁴ + y⁴", lambda x, y: x**4 + y**4, [(0, 0)]),
+    ("4xy - x² - 5y²", lambda x, y: 4 * x * y - x**2 - 5 * y**2, [(0, 0)]),
+]
+for ⟦nome¦name⟧, f, ⟦punti¦points⟧ in ⟦casi¦cases⟧:
+    for p in ⟦punti¦points⟧:
+        print(f"{⟦nome¦name⟧:15} {str(p):9} {⟦natura¦nature⟧(f, *p)}")
+>>> uscita
+⟦x³ - 3xy + y³   (0, 0)    sella¦x³ - 3xy + y³   (0, 0)    saddle⟧
+⟦x³ - 3xy + y³   (1, 1)    minimo¦x³ - 3xy + y³   (1, 1)    minimum⟧
+⟦x⁴ + y⁴ - 4xy   (0, 0)    sella¦x⁴ + y⁴ - 4xy   (0, 0)    saddle⟧
+⟦x⁴ + y⁴ - 4xy   (1, 1)    minimo¦x⁴ + y⁴ - 4xy   (1, 1)    minimum⟧
+⟦x⁴ + y⁴ - 4xy   (-1, -1)  minimo¦x⁴ + y⁴ - 4xy   (-1, -1)  minimum⟧
+⟦x⁴ + y⁴         (0, 0)    la prova tace¦x⁴ + y⁴         (0, 0)    the test is silent⟧
+⟦4xy - x² - 5y²  (0, 0)    massimo¦4xy - x² - 5y²  (0, 0)    maximum⟧
+```
+
+# errori
+::: errore Guardare soltanto f_xx e f_yy ¦ Looking only at f_xx and f_yy
+Entrambe positive lasciano la porta aperta a una sella. È $f_{xy}$ a decidere, attraverso $D$.
+@ Both positive leave the door open to a saddle. It is $f_{xy}$ that decides, through $D$.
+:::
+::: errore Leggere D = 0 come «niente» ¦ Reading D = 0 as “nothing”
+$D=0$ sospende il giudizio. $x^4+y^4$ ha un minimo, $-x^4-y^4$ un massimo, $x^3+y^2$ nessuno dei due, e tutte hanno $D=0$ nell'origine.
+@ $D=0$ suspends judgement. $x^4+y^4$ has a minimum, $-x^4-y^4$ a maximum, $x^3+y^2$ neither, and all have $D=0$ at the origin.
+:::
+::: errore Dedurre la convessità da un punto solo ¦ Deducing convexity from a single point
+Un'hessiana positiva in $P$ dice che lì vicino c'è una conca. Per la convessità gli autovalori devono essere maggiori o uguali a zero in tutti i punti.
+@ A positive Hessian at $P$ says that there is a bowl nearby. For convexity the eigenvalues must be greater than or equal to zero at all points.
+:::
+
+# esercizi
+::: esercizio Classificare ¦ Classifying [base]
+Trova e classifica i punti critici di $f=x^2-xy+y^2+3x$ e di $g=x^2-4xy+y^2$.
+@ Find and classify the critical points of $f=x^2-xy+y^2+3x$ and of $g=x^2-4xy+y^2$.
+>>> soluzione
+**La prima.** $2x-y+3=0$, $2y-x=0$: $(-2,-1)$. $D=4-1=3$, $f_{xx}=2$: minimo, $f=-3$.
+@ **The first.** $2x-y+3=0$, $2y-x=0$: $(-2,-1)$. $D=4-1=3$, $f_{xx}=2$: minimum, $f=-3$.
+---
+**La seconda.** Soltanto $(0,0)$, con $D=4-16=-12$: sella.
+@ **The second.** Only $(0,0)$, with $D=4-16=-12$: saddle.
+:::
+::: esercizio Quattro punti e una tabella ¦ Four points and a table [base]
+Classifica con la prova delle derivate seconde i quattro punti critici di $f=x^3-3x+y^3-12y$.
+@ Classify with the second derivative test the four critical points of $f=x^3-3x+y^3-12y$.
+>>> soluzione
+**L'hessiana.** $f_{xx}=6x$, $f_{yy}=6y$, $f_{xy}=0$: $D=36xy$.
+@ **The Hessian.** $f_{xx}=6x$, $f_{yy}=6y$, $f_{xy}=0$: $D=36xy$.
+---
+**I punti.** $(1,2)$: $D>0$, $f_{xx}>0$, minimo. $(-1,-2)$: $D>0$, $f_{xx}<0$, massimo. $(1,-2)$ e $(-1,2)$: $D<0$, selle. Coincide con l'analisi fatta separando le variabili.
+@ **The points.** $(1,2)$: $D>0$, $f_{xx}>0$, minimum. $(-1,-2)$: $D>0$, $f_{xx}<0$, maximum. $(1,-2)$ and $(-1,2)$: $D<0$, saddles. It agrees with the analysis made by separating the variables.
+:::
+::: esercizio Il minimo su un quadrato ¦ The minimum on a square [medio]
+Trova minimo e massimo globali di $f=x^2+y^2-2x$ sul quadrato $0\le x\le3$, $0\le y\le2$.
+@ Find the global minimum and maximum of $f=x^2+y^2-2x$ on the square $0\le x\le3$, $0\le y\le2$.
+>>> soluzione
+**Dentro.** $2x-2=0$, $2y=0$: $(1,0)$, che sta sul bordo; punti critici interni mancano.
+@ **Inside.** $2x-2=0$, $2y=0$: $(1,0)$, which lies on the border; there are no internal critical points.
+---
+**Sul bordo.** $f=(x-1)^2+y^2-1$: è il quadrato della distanza da $(1,0)$, meno $1$.
+@ **On the border.** $f=(x-1)^2+y^2-1$: it is the square of the distance from $(1,0)$, minus $1$.
+---
+**I valori.** Minimo $-1$ in $(1,0)$. Massimo nel vertice più lontano, $(3,2)$: $f=4+4-1=7$. Weierstrass garantisce che entrambi esistono.
+@ **The values.** Minimum $-1$ at $(1,0)$. Maximum at the farthest vertex, $(3,2)$: $f=4+4-1=7$. Weierstrass guarantees that both exist.
+:::
+::: esercizio Quando un parametro cambia la forma ¦ When a parameter changes the shape [medio]
+Per quali $a$ la funzione $f=x^2+a\,xy+y^2$ è convessa? Che cosa succede nell'origine per $a=2$ e per $a=3$?
+@ For which $a$ is the function $f=x^2+a\,xy+y^2$ convex? What happens at the origin for $a=2$ and for $a=3$?
+>>> soluzione
+**L'hessiana.** $\begin{pmatrix}2&a\\a&2\end{pmatrix}$, autovalori $2\pm a$. Entrambi maggiori o uguali a zero per $-2\le a\le2$.
+@ **The Hessian.** $\begin{pmatrix}2&a\\a&2\end{pmatrix}$, eigenvalues $2\pm a$. Both greater than or equal to zero for $-2\le a\le2$.
+---
+**$a=2$.** $f=(x+y)^2$: una valle piatta, con minimi su tutta la retta $x+y=0$.
+@ **$a=2$.** $f=(x+y)^2$: a flat valley, with minima along the whole line $x+y=0$.
+---
+**$a=3$.** Autovalori $5$ e $-1$: sella. È l'esempio del laboratorio nella stazione precedente.
+@ **$a=3$.** Eigenvalues $5$ and $-1$: saddle. It is the example of the laboratory in the previous station.
+:::
+::: esercizio Media contro media ¦ Mean against mean [avanzato]
+Usando la convessità di $-\ln x$ dimostra che per $a,b>0$ vale $\sqrt{ab}\le\tfrac{a+b}2$. Come si estende a $n$ numeri?
+@ Using the convexity of $-\ln x$ prove that for $a,b>0$ we have $\sqrt{ab}\le\tfrac{a+b}2$. How does it extend to $n$ numbers?
+>>> soluzione
+**La convessità.** $(-\ln x)''=\tfrac1{x^2}>0$. Con $t=\tfrac12$: $-\ln\tfrac{a+b}2\le-\tfrac{\ln a+\ln b}2$.
+@ **Convexity.** $(-\ln x)''=\tfrac1{x^2}>0$. With $t=\tfrac12$: $-\ln\tfrac{a+b}2\le-\tfrac{\ln a+\ln b}2$.
+---
+**La conclusione.** Cambiando segno, $\ln\sqrt{ab}\le\ln\tfrac{a+b}2$, e il logaritmo è crescente.
+@ **The conclusion.** Changing sign, $\ln\sqrt{ab}\le\ln\tfrac{a+b}2$, and the logarithm is increasing.
+---
+**In generale.** La disuguaglianza della corda vale per medie di molti punti (disuguaglianza di Jensen): $\sqrt[n]{a_1\cdots a_n}\le\tfrac{a_1+\dots+a_n}n$. La stessa idea dà la non negatività della divergenza fra distribuzioni, vista nel settore di probabilità.
+@ **In general.** The chord inequality holds for means of many points (Jensen's inequality): $\sqrt[n]{a_1\cdots a_n}\le\tfrac{a_1+\dots+a_n}n$. The same idea gives the non-negativity of the divergence between distributions, seen in the probability sector.
+:::
+
+# domande
+::: domanda Leggere l'hessiana ¦ Reading the Hessian
+In un punto critico gli autovalori dell'hessiana sono $-2$ e $-7$. È:
+@ At a critical point the eigenvalues of the Hessian are $-2$ and $-7$. It is:
+( ) Un minimo, perché il prodotto è positivo. | Il prodotto positivo esclude la sella; il segno comune dice quale estremo.
+@ A minimum, because the product is positive. | The positive product rules out a saddle; the common sign says which extremum.
+(x) Un massimo. | La superficie si piega in giù in ogni direzione.
+@ A maximum. | The surface bends downwards in every direction.
+( ) Una sella. | Servirebbero segni opposti.
+@ A saddle. | Opposite signs would be needed.
+:::
+::: domanda Che cosa assicura la convessità ¦ What convexity ensures
+$f$ è convessa e la discesa si è fermata in un punto con gradiente zero. Allora:
+@ $f$ is convex and the descent has stopped at a point with zero gradient. Then:
+(x) Quel punto è un minimo globale. | Per una funzione convessa la tangente orizzontale è un pavimento per tutto il grafico.
+@ That point is a global minimum. | For a convex function the horizontal tangent is a floor for the whole graph.
+( ) Conviene ripartire da altri punti per sicurezza. | Il valore trovato sarebbe lo stesso.
+@ It is better to restart from other points to be safe. | The value found would be the same.
+( ) Il minimo è sicuramente uno solo. | Il valore è unico; i punti che lo raggiungono possono essere molti.
+@ There is certainly only one minimum. | The value is unique; the points reaching it can be many.
+:::
+::: domanda Quando esiste un minimo ¦ When a minimum exists
+Quale funzione continua ha di sicuro un minimo globale?
+@ Which continuous function certainly has a global minimum?
+( ) Una qualunque, definita su tutto il piano. | $x$ scende senza fine.
+@ Any, defined on the whole plane. | $x$ goes down without end.
+( ) Una positiva su tutto il piano. | $e^x$ è positiva e il suo estremo inferiore, zero, resta irraggiunto.
+@ One that is positive on the whole plane. | $e^x$ is positive and its infimum, zero, is never reached.
+(x) Una qualunque, su un disco con il suo bordo. | È il teorema di Weierstrass: insieme chiuso e limitato.
+@ Any, on a disc with its border. | It is Weierstrass's theorem: a closed and bounded set.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $D=f_{xx}f_{yy}-f_{xy}^2$: positivo, un estremo; negativo, una sella; zero, si guarda altrove.
+@ $D=f_{xx}f_{yy}-f_{xy}^2$: positive, an extremum; negative, a saddle; zero, look elsewhere.
+- In più variabili decidono i segni degli autovalori dell'hessiana.
+@ In more variables the signs of the eigenvalues of the Hessian decide.
+- Su un insieme chiuso e limitato minimo e massimo esistono sempre.
+@ On a closed and bounded set minimum and maximum always exist.
+- In una funzione convessa ogni minimo locale è globale.
+@ In a convex function every local minimum is global.
+:::
+**Prima di questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1). Per gli autovalori di una forma: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+@ **Before this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1). For the eigenvalues of a form: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Dopo questa lezione**: [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3).
+@ **After this lesson**: [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3).
+**Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 2 e 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.
+@ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 2 and 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.

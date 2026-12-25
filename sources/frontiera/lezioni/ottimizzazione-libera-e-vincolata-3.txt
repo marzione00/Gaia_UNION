@@ -1,0 +1,296 @@
+unit: ottimizzazione-libera-e-vincolata-3
+titolo: Il meglio, con un vincolo ¦ The best, with a constraint
+sottotitolo: Cercare il punto più alto restando su una strada, e il significato del moltiplicatore ¦ Looking for the highest point while staying on a road, and the meaning of the multiplier
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Sessanta euro da spendere ¦ Sixty euros to spend
+Avete $60$ euro per due beni, a $3$ e a $2$ euro l'uno. Il piacere che ne ricavate cresce con entrambi, e senza un limite di spesa vorreste comprarne all'infinito. Il gradiente non si annulla mai. Eppure la scelta migliore esiste, e sta dove il denaro finisce. Come la si trova, e quanto varrebbe un euro in più?
+@ You have $60$ euros for two goods, at $3$ and $2$ euros each. The pleasure you get from them grows with both, and without a spending limit you would like to buy endlessly. The gradient never vanishes. And yet the best choice exists, and lies where the money runs out. How do we find it, and what would one more euro be worth?
+:::
+La maggior parte dei problemi reali ha dei limiti: un bilancio, un peso massimo, una lunghezza di recinto, una somma di probabilità che deve fare uno. Il punto migliore sta spesso proprio sul limite, dove la condizione $\nabla f=\mathbf0$ è inutile. Joseph-Louis Lagrange trovò un modo di trattare questi casi quasi come quelli liberi, aggiungendo un'incognita per ogni vincolo. Quell'incognita ha un significato concreto: è il prezzo del vincolo.
+@ Most real problems have limits: a budget, a maximum weight, a length of fence, a sum of probabilities that must be one. The best point often lies exactly on the limit, where the condition $\nabla f=\mathbf0$ is useless. Joseph-Louis Lagrange found a way of treating these cases almost like the free ones, adding one unknown for every constraint. That unknown has a concrete meaning: it is the price of the constraint.
+
+# idea
+::: idea Dove la strada è in piano ¦ Where the road is level
+Si cammini su un sentiero che attraversa una collina senza passare per la cima. Finché il sentiero taglia le curve di livello si sale o si scende. Nel punto più alto del percorso il sentiero **sfiora** una curva di livello e per un attimo va in piano. Lì il gradiente è perpendicolare al sentiero.
+@ Walk along a path crossing a hill without passing over the summit. As long as the path cuts the level curves we go up or down. At the highest point of the route the path **grazes** a level curve and for an instant is level. There the gradient is perpendicular to the path.
+:::
+Se il sentiero è descritto da $g(x,y)=0$, anche $\nabla g$ gli è perpendicolare, perché il sentiero è una curva di livello di $g$. Due vettori perpendicolari alla stessa direzione, nel piano, stanno sulla stessa retta: $\nabla f=\lambda\,\nabla g$. È tutto qui.
+@ If the path is described by $g(x,y)=0$, then $\nabla g$ is perpendicular to it too, because the path is a level curve of $g$. Two vectors perpendicular to the same direction, in the plane, lie on the same line: $\nabla f=\lambda\,\nabla g$. That is all there is to it.
+Un'immagine meccanica aiuta con il segno e con $\lambda$. Una pallina scivola in una conca, trattenuta da una rotaia. Si ferma dove la spinta del pendio è bilanciata dalla rotaia, che può premere soltanto di traverso. La forza della rotaia è $\lambda\nabla g$: quanto più il vincolo contrasta la discesa, tanto più $\lambda$ è grande.
+@ A mechanical image helps with the sign and with $\lambda$. A ball slides in a bowl, held by a rail. It stops where the push of the slope is balanced by the rail, which can only press sideways. The force of the rail is $\lambda\nabla g$: the more the constraint opposes the descent, the larger $\lambda$ is.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La pallina si ferma nei minimi. I gradienti sono allineati anche nei massimi e in certi punti di passaggio: la condizione produce candidati.
+@ The ball stops at the minima. The gradients are aligned also at the maxima and at certain passing points: the condition produces candidates.
+- Una rotaia trattiene da entrambi i lati. Molti vincoli reali, come «spendere al massimo $60$», trattengono da una parte sola, e possono restare senza effetto.
+@ A rail holds from both sides. Many real constraints, such as “spend at most $60$”, hold from one side only, and may have no effect.
+
+# esperimento
+::: previsione Il punto più alto sul cerchio ¦ The highest point on the circle
+$f=x+2y$ è un piano inclinato. Fra i punti del cerchio di raggio $1$, dove $f$ è più grande?
+@ $f=x+2y$ is an inclined plane. Among the points of the circle of radius $1$, where is $f$ largest?
+( ) in $(0,1)$, perché $y$ conta di più
+@ at $(0,1)$, because $y$ counts more
+( ) a $45°$, in $(0{,}71;\,0{,}71)$
+@ at $45°$, at $(0.71;\,0.71)$
+(x) nella direzione $(1,2)$
+@ in the direction $(1,2)$
+>>> esito
+Il gradiente del cerchio è radiale, quello di $f$ è $(1,2)$ ovunque. Sono allineati quando il raggio punta come $(1,2)$: $(0{,}447;\,0{,}894)$, con $f=\sqrt5=2{,}24$. In $(0,1)$ si avrebbe $2$, a $45°$ $2{,}12$.
+@ The gradient of the circle is radial, that of $f$ is $(1,2)$ everywhere. They are aligned when the radius points like $(1,2)$: $(0.447;\,0.894)$, with $f=\sqrt5=2.24$. At $(0,1)$ we would have $2$, at $45°$ $2.12$.
+:::
+::: laboratorio livelli
+{"vista":"vincolo","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3,"scelte":[{"nome":"⟦piano e cerchio¦plane and circle⟧","f":"x+2*y","g":"x^2+y^2-1","curva":["cos(t)","sin(t)"],"t":[0,6.283185307],"x":[-1.9,1.9],"da":0.3},{"nome":"⟦rettangolo in un'ellisse¦rectangle in an ellipse⟧","f":"4*x*y","g":"x^2/4+y^2-1","curva":["2*cos(t)","sin(t)"],"t":[0,1.5707963],"x":[-0.3,2.5],"cy":0.7,"da":0.3},{"nome":"⟦conca e retta¦bowl and line⟧","f":"x^2+y^2","g":"x+2*y-3","curva":["t","(3-t)/2"],"t":[-1.5,3],"x":[-2,3.4],"cy":0.9,"da":2.6}]}
+---
+La curva arancione è il vincolo, quella verde il livello di $f$ che passa per il punto. Muoviti lungo il vincolo: che cosa fanno le due curve nel punto più alto? Quanto vale l'angolo fra le frecce lì? Nel cerchio i punti con gradienti allineati sono due: quale altro è?
+@ The orange curve is the constraint, the green one the level of $f$ through the point. Move along the constraint: what do the two curves do at the highest point? What is the angle between the arrows there? On the circle there are two points with aligned gradients: which is the other?
+:::
+Nel massimo le due curve si toccano senza attraversarsi e l'angolo fra le frecce è zero. Il secondo punto del cerchio è quello opposto, il minimo, con $\lambda$ negativo. Nell'ellisse il rettangolo migliore ha il vertice in $(1{,}41;\,0{,}71)$; sulla retta il punto più vicino all'origine è $(0{,}6;\,1{,}2)$.
+@ At the maximum the two curves touch without crossing and the angle between the arrows is zero. The second point of the circle is the opposite one, the minimum, with negative $\lambda$. In the ellipse the best rectangle has its vertex at $(1.41;\,0.71)$; on the line the point closest to the origin is $(0.6;\,1.2)$.
+
+# formalismo
+::: legge Moltiplicatori di Lagrange ¦ Lagrange multipliers
+Siano $f$ e $g$ lisce. Se $P$ è un massimo o un minimo di $f$ sull'insieme $g=0$ e $\nabla g(P)\neq\mathbf0$, esiste un numero $\lambda$ con
+@ Let $f$ and $g$ be smooth. If $P$ is a maximum or a minimum of $f$ on the set $g=0$ and $\nabla g(P)\neq\mathbf0$, there is a number $\lambda$ with
+$$\nabla f(P)=\lambda\,\nabla g(P),\qquad g(P)=0.$$
+:::
+::: lettura Due gradienti sulla stessa retta ¦ Two gradients on the same line
+{{fig:vincolata}}
+---
+$$\parte{f}{\nabla f}=\lambda\,\parte{g}{\nabla g}\qquad\parte{v}{g(x,y)=0}\qquad\parte{l}{f(x,y)=c}$$
+[v] $g(x,y)=0$ : il vincolo: la strada su cui si può stare
+@ the constraint: the road on which we may stay
+[l] $f(x,y)=c$ : il livello più alto che la strada riesce a toccare
+@ the highest level the road manages to touch
+[f] $\nabla f$ : dove $f$ vorrebbe andare
+@ where $f$ would like to go
+[g] $\nabla g$ : perpendicolare alla strada: allineato con $\nabla f$ soltanto nei punti candidati
+@ perpendicular to the road: aligned with $\nabla f$ only at the candidate points
+:::
+Con due variabili sono tre equazioni in tre incognite, $x$, $y$, $\lambda$. Un modo compatto di ricordarle: si costruisce la **lagrangiana** $\mathcal L(x,y,\lambda)=f-\lambda g$ e se ne cercano i punti critici liberi. Con più vincoli si aggiunge un moltiplicatore per ciascuno: $\nabla f=\lambda_1\nabla g_1+\lambda_2\nabla g_2$.
+@ With two variables they are three equations in three unknowns, $x$, $y$, $\lambda$. A compact way of remembering them: build the **Lagrangian** $\mathcal L(x,y,\lambda)=f-\lambda g$ and look for its free critical points. With more constraints we add one multiplier for each: $\nabla f=\lambda_1\nabla g_1+\lambda_2\nabla g_2$.
+La procedura è breve.
+@ The procedure is short.
+1. Scrivere il vincolo come $g=0$ e calcolare i due gradienti.
+@ Write the constraint as $g=0$ and calculate the two gradients.
+2. Eliminare $\lambda$, di solito dividendo o uguagliando le due espressioni che lo danno.
+@ Eliminate $\lambda$, usually by dividing or equating the two expressions that give it.
+3. Risolvere insieme al vincolo. Aggiungere i punti con $\nabla g=\mathbf0$ e gli eventuali estremi della curva.
+@ Solve together with the constraint. Add the points with $\nabla g=\mathbf0$ and any end points of the curve.
+4. Confrontare i valori di $f$. Se l'insieme $g=0$ è chiuso e limitato, Weierstrass garantisce che il più grande è il massimo.
+@ Compare the values of $f$. If the set $g=0$ is closed and bounded, Weierstrass guarantees that the largest is the maximum.
+::: legge Il prezzo di un vincolo ¦ The price of a constraint
+Se il vincolo è $g(x,y)=c$ e $V(c)$ è il valore ottimo, allora $V'(c)=\lambda$: allentando il vincolo di un'unità il risultato migliora di circa $\lambda$.
+@ If the constraint is $g(x,y)=c$ and $V(c)$ is the optimal value, then $V'(c)=\lambda$: relaxing the constraint by one unit improves the result by about $\lambda$.
+:::
+**Vincoli con la disuguaglianza.** Per $g\le c$ i casi sono due. Il minimo libero cade nella zona permessa: il vincolo è inattivo, $\lambda=0$, e si procede come se mancasse. Oppure cade fuori: il minimo vincolato sta sul bordo, e si usa Lagrange. Si riassume con $\lambda\,(g-c)=0$: o il vincolo è attivo, o il suo prezzo è zero.
+@ **Constraints with an inequality.** For $g\le c$ there are two cases. The free minimum falls in the allowed zone: the constraint is inactive, $\lambda=0$, and we proceed as if it were missing. Or it falls outside: the constrained minimum lies on the border, and we use Lagrange. This is summed up by $\lambda\,(g-c)=0$: either the constraint is active, or its price is zero.
+| Situazione | $\lambda$ | Che cosa fare |
+@ | Situation | $\lambda$ | What to do |
+|---|---|---|
+| vincolo attivo | diverso da zero | allentarlo migliora il risultato |
+@ | active constraint | non-zero | relaxing it improves the result |
+| vincolo inattivo | zero | allentarlo è inutile |
+@ | inactive constraint | zero | relaxing it is useless |
+::: approfondimento La tensione dentro l'equazione ¦ The tension inside the equation
+Lagrange introdusse i moltiplicatori nella *Meccanica analitica* del 1788, un libro che si vantava di essere senza figure: la meccanica ridotta ad algebra. Il problema era un corpo costretto a muoversi su una superficie o legato a un filo. Le equazioni del moto libero vanno corrette con una forza che nessuno conosce in anticipo, la reazione del vincolo. Lagrange la inserì come incognita moltiplicata per il gradiente del vincolo, e risolvendo trovò insieme il moto e la forza. Il moltiplicatore di un pendolo è la tensione del filo. Un secolo e mezzo dopo, negli anni della seconda guerra mondiale, Leonid Kantorovič in Unione Sovietica e Tjalling Koopmans negli Stati Uniti ritrovarono gli stessi numeri organizzando fabbriche di compensato e carichi di navi: dicevano quanto vale un'ora di macchina o una stiva in più. Nel 1975 ebbero insieme il premio Nobel per l'economia.
+@ Lagrange introduced the multipliers in the *Analytical Mechanics* of 1788, a book that boasted of having no figures: mechanics reduced to algebra. The problem was a body forced to move on a surface or tied to a string. The equations of free motion must be corrected with a force nobody knows in advance, the reaction of the constraint. Lagrange inserted it as an unknown multiplied by the gradient of the constraint, and by solving found both the motion and the force. The multiplier of a pendulum is the tension of the string. A century and a half later, in the years of the Second World War, Leonid Kantorovich in the Soviet Union and Tjalling Koopmans in the United States met the same numbers again while organising plywood factories and ship cargoes: they said how much one more hour of machine or one more hold is worth. In 1975 they received together the Nobel prize in economics.
+:::
+
+# dimostrazione
+**La condizione di Lagrange.** Poiché $\nabla g(P)\neq\mathbf0$, il teorema della funzione implicita dice che vicino a $P$ l'insieme $g=0$ è una curva liscia $\mathbf r(t)$ con $\mathbf r(0)=P$ e $\mathbf r'(0)\neq\mathbf0$. La funzione $f(\mathbf r(t))$ ha un estremo in $t=0$, quindi
+@ **Lagrange's condition.** Since $\nabla g(P)\neq\mathbf0$, the implicit function theorem says that near $P$ the set $g=0$ is a smooth curve $\mathbf r(t)$ with $\mathbf r(0)=P$ and $\mathbf r'(0)\neq\mathbf0$. The function $f(\mathbf r(t))$ has an extremum at $t=0$, hence
+$$0=\frac d{dt}f(\mathbf r(t))\Big|_{t=0}=\nabla f(P)\cdot\mathbf r'(0).$$
+Anche $g(\mathbf r(t))=0$ per ogni $t$, quindi $\nabla g(P)\cdot\mathbf r'(0)=0$. Nel piano i vettori perpendicolari a $\mathbf r'(0)$ formano una retta, e $\nabla g(P)$ la genera. $\square$
+@ Also $g(\mathbf r(t))=0$ for every $t$, hence $\nabla g(P)\cdot\mathbf r'(0)=0$. In the plane the vectors perpendicular to $\mathbf r'(0)$ form a line, and $\nabla g(P)$ spans it. $\square$
+**Il significato di λ.** Sia $\mathbf p(c)$ il punto ottimo con vincolo $g=c$, e $V(c)=f(\mathbf p(c))$. Per la catena $V'=\nabla f\cdot\mathbf p'=\lambda\,\nabla g\cdot\mathbf p'$. Derivando $g(\mathbf p(c))=c$ si ha $\nabla g\cdot\mathbf p'=1$, quindi $V'(c)=\lambda$. $\square$
+@ **The meaning of λ.** Let $\mathbf p(c)$ be the optimal point with constraint $g=c$, and $V(c)=f(\mathbf p(c))$. By the chain rule $V'=\nabla f\cdot\mathbf p'=\lambda\,\nabla g\cdot\mathbf p'$. Differentiating $g(\mathbf p(c))=c$ we have $\nabla g\cdot\mathbf p'=1$, hence $V'(c)=\lambda$. $\square$
+
+# esempi
+::: esempio I sessanta euro ¦ The sixty euros
+Rendere massimo $U=x^{0{,}6}y^{0{,}4}$ con $3x+2y=60$.
+@ Make $U=x^{0.6}y^{0.4}$ largest with $3x+2y=60$.
+**I gradienti.** $U_x=0{,}6\,\tfrac Ux=3\lambda$, $U_y=0{,}4\,\tfrac Uy=2\lambda$.
+@ **The gradients.** $U_x=0.6\,\tfrac Ux=3\lambda$, $U_y=0.4\,\tfrac Uy=2\lambda$.
+**Eliminare λ.** $3x=0{,}6\,\tfrac U\lambda$ e $2y=0{,}4\,\tfrac U\lambda$: la spesa per i due beni sta come $0{,}6$ a $0{,}4$. Quindi $36$ euro per il primo e $24$ per il secondo: $x=12$, $y=12$.
+@ **Eliminating λ.** $3x=0.6\,\tfrac U\lambda$ and $2y=0.4\,\tfrac U\lambda$: the spending on the two goods is as $0.6$ to $0.4$. Hence $36$ euros for the first and $24$ for the second: $x=12$, $y=12$.
+**L'euro in più.** $\lambda=\tfrac U{60}=\tfrac{12}{60}=0{,}2$. Rifacendo il conto con $61$ euro $U$ passa da $12$ a $12{,}2$: è esattamente ciò che $\lambda$ prometteva.
+@ **One more euro.** $\lambda=\tfrac U{60}=\tfrac{12}{60}=0.2$. Redoing the calculation with $61$ euros $U$ goes from $12$ to $12.2$: exactly what $\lambda$ promised.
+:::
+::: esempio Dividere un investimento ¦ Dividing an investment
+Due titoli indipendenti hanno varianza $0{,}04$ e $0{,}01$. Come dividere un capitale, $x+y=1$, per avere il rischio minimo?
+@ Two independent securities have variance $0.04$ and $0.01$. How should a capital be divided, $x+y=1$, to have the least risk?
+**La funzione.** $V=0{,}04x^2+0{,}01y^2$.
+@ **The function.** $V=0.04x^2+0.01y^2$.
+**Lagrange.** $0{,}08x=\lambda$, $0{,}02y=\lambda$: $y=4x$, quindi $x=0{,}2$, $y=0{,}8$.
+@ **Lagrange.** $0.08x=\lambda$, $0.02y=\lambda$: $y=4x$, hence $x=0.2$, $y=0.8$.
+**Il risultato.** $V=0{,}008$, meno del titolo più tranquillo da solo. Le quote sono inversamente proporzionali alle varianze, la stessa regola con cui si combinano due misure di precisione diversa.
+@ **The result.** $V=0.008$, less than the calmer security alone. The shares are inversely proportional to the variances, the same rule with which two measurements of different precision are combined.
+:::
+::: esempio Un limite che a volte tace ¦ A limit that is sometimes silent
+Minimizzare $f=(x-3)^2+(y-2)^2$ con $x+y\le c$, per $c=6$ e per $c=3$.
+@ Minimise $f=(x-3)^2+(y-2)^2$ with $x+y\le c$, for $c=6$ and for $c=3$.
+**$c=6$.** Il minimo libero è $(3,2)$, con somma $5\le6$: permesso. Il vincolo è inattivo.
+@ **$c=6$.** The free minimum is $(3,2)$, with sum $5\le6$: allowed. The constraint is inactive.
+**$c=3$.** $(3,2)$ è vietato. Sul bordo $2(x-3)=\lambda$, $2(y-2)=\lambda$: $x-3=y-2$, e con $x+y=3$ si ha $(2,1)$, $f=2$, $\lambda=-2$.
+@ **$c=3$.** $(3,2)$ is forbidden. On the border $2(x-3)=\lambda$, $2(y-2)=\lambda$: $x-3=y-2$, and with $x+y=3$ we have $(2,1)$, $f=2$, $\lambda=-2$.
+**Il segno.** Alzando $c$ di poco il minimo cala di $2$ per unità: allentare un limite può soltanto aiutare.
+@ **The sign.** Raising $c$ a little the minimum falls by $2$ per unit: relaxing a limit can only help.
+:::
+Il programma verifica il prezzo del vincolo per la prima domanda, risolvendo il problema con bilanci diversi senza usare $\lambda$.
+@ The program checks the price of the constraint for the first question, solving the problem with different budgets without using $\lambda$.
+```python Il valore di un euro ¦ The value of one euro
+def ⟦ottimo¦best⟧(⟦bilancio¦budget⟧):
+    U = lambda x: x**0.6 * ((⟦bilancio¦budget⟧ - 3 * x) / 2) ** 0.4
+    a, b = 0.0, ⟦bilancio¦budget⟧ / 3
+    while b - a > 1e-10:
+        m, n = a + (b - a) / 3, b - (b - a) / 3
+        a, b = (m, b) if U(m) < U(n) else (a, n)
+    x = (a + b) / 2
+    return x, (⟦bilancio¦budget⟧ - 3 * x) / 2, U(x)
+
+for ⟦bilancio¦budget⟧ in (30, 60, 90):
+    x, y, u = ⟦ottimo¦best⟧(⟦bilancio¦budget⟧)
+    ⟦prezzo¦price⟧ = (⟦ottimo¦best⟧(⟦bilancio¦budget⟧ + 0.01)[2] - u) / 0.01
+    print(f"{⟦bilancio¦budget⟧} €: x = {x:.3f}, y = {y:.3f}, U = {u:.3f}, ⟦un euro in più vale¦one more euro is worth⟧ {⟦prezzo¦price⟧:.4f}")
+>>> uscita
+⟦30 €: x = 6.000, y = 6.000, U = 6.000, un euro in più vale 0.2000¦30 €: x = 6.000, y = 6.000, U = 6.000, one more euro is worth 0.2000⟧
+⟦60 €: x = 12.000, y = 12.000, U = 12.000, un euro in più vale 0.2000¦60 €: x = 12.000, y = 12.000, U = 12.000, one more euro is worth 0.2000⟧
+⟦90 €: x = 18.000, y = 18.000, U = 18.000, un euro in più vale 0.2000¦90 €: x = 18.000, y = 18.000, U = 18.000, one more euro is worth 0.2000⟧
+```
+Con questa funzione il valore dell'euro in più è lo stesso a ogni bilancio, perché raddoppiando tutto raddoppia anche $U$.
+@ With this function the value of one more euro is the same at every budget, because doubling everything doubles $U$ too.
+
+# errori
+::: errore Dimenticare il vincolo nel sistema ¦ Forgetting the constraint in the system
+$\nabla f=\lambda\nabla g$ da sola dà una curva di punti. L'equazione $g=0$ ne sceglie alcuni, e fa parte del sistema.
+@ $\nabla f=\lambda\nabla g$ alone gives a curve of points. The equation $g=0$ chooses some of them, and is part of the system.
+:::
+::: errore Dividere per una quantità che può essere zero ¦ Dividing by a quantity that can be zero
+Da $2x=2\lambda x$ si ricava $\lambda=1$ **oppure** $x=0$. Cancellare $x$ elimina metà dei candidati, spesso quella giusta.
+@ From $2x=2\lambda x$ we get $\lambda=1$ **or** $x=0$. Cancelling $x$ eliminates half of the candidates, often the right half.
+:::
+::: errore Usare le derivate seconde libere sul vincolo ¦ Using the free second derivatives on the constraint
+L'hessiana di $f$ guarda tutte le direzioni, e sul vincolo ne sono permesse alcune soltanto. $xy$ ha una sella nell'origine, e su $x+y=10$ ha un massimo in $(5,5)$. Per decidere si confrontano i valori.
+@ The Hessian of $f$ looks at all directions, and on the constraint only some are allowed. $xy$ has a saddle at the origin, and on $x+y=10$ has a maximum at $(5,5)$. To decide we compare the values.
+:::
+
+# esercizi
+::: esercizio Il recinto accanto al fiume ¦ The fence by the river [base]
+Con $40$ metri di rete si recinta un rettangolo su tre lati, il quarto è il fiume: $x+2y=40$. Trova l'area massima e il valore di un metro di rete in più.
+@ With $40$ metres of netting we fence a rectangle on three sides, the fourth is the river: $x+2y=40$. Find the largest area and the value of one more metre of netting.
+>>> soluzione
+**Lagrange.** $A=xy$: $y=\lambda$, $x=2\lambda$.
+@ **Lagrange.** $A=xy$: $y=\lambda$, $x=2\lambda$.
+---
+**Il vincolo.** $2\lambda+2\lambda=40$, $\lambda=10$: $x=20$, $y=10$, area $200$.
+@ **The constraint.** $2\lambda+2\lambda=40$, $\lambda=10$: $x=20$, $y=10$, area $200$.
+---
+**Il metro in più.** Vale circa $10$ m². Con $41$ metri l'area è $\tfrac{41^2}8=210{,}1$.
+@ **One more metre.** It is worth about $10$ m². With $41$ metres the area is $\tfrac{41^2}8=210.1$.
+:::
+::: esercizio La distanza da un piano ¦ The distance from a plane [base]
+Trova il punto del piano $x+2y+2z=9$ più vicino all'origine.
+@ Find the point of the plane $x+2y+2z=9$ closest to the origin.
+>>> soluzione
+**La funzione.** Conviene minimizzare $f=x^2+y^2+z^2$, il quadrato della distanza.
+@ **The function.** It pays to minimise $f=x^2+y^2+z^2$, the square of the distance.
+---
+**Lagrange.** $2x=\lambda$, $2y=2\lambda$, $2z=2\lambda$: $(x,y,z)=\tfrac\lambda2(1,2,2)$.
+@ **Lagrange.** $2x=\lambda$, $2y=2\lambda$, $2z=2\lambda$: $(x,y,z)=\tfrac\lambda2(1,2,2)$.
+---
+**Il punto.** $\tfrac\lambda2\cdot9=9$: $(1,2,2)$, a distanza $3$. La direzione è quella della normale, come ci si aspetta.
+@ **The point.** $\tfrac\lambda2\cdot9=9$: $(1,2,2)$, at distance $3$. The direction is that of the normal, as expected.
+:::
+::: esercizio Il più grande e il più piccolo sul cerchio ¦ The largest and the smallest on the circle [medio]
+Trova massimo e minimo di $f=x^2+4xy+y^2$ sul cerchio $x^2+y^2=1$. Che cosa sono i valori di $\lambda$?
+@ Find maximum and minimum of $f=x^2+4xy+y^2$ on the circle $x^2+y^2=1$. What are the values of $\lambda$?
+>>> soluzione
+**Il sistema.** $2x+4y=2\lambda x$, $4x+2y=2\lambda y$, cioè $\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\lambda\begin{pmatrix}x\\y\end{pmatrix}$.
+@ **The system.** $2x+4y=2\lambda x$, $4x+2y=2\lambda y$, that is $\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\lambda\begin{pmatrix}x\\y\end{pmatrix}$.
+---
+**La sorpresa.** È l'equazione degli autovettori: $\lambda=3$ con $(1,1)/\sqrt2$, $\lambda=-1$ con $(1,-1)/\sqrt2$.
+@ **The surprise.** It is the eigenvector equation: $\lambda=3$ with $(1,1)/\sqrt2$, $\lambda=-1$ with $(1,-1)/\sqrt2$.
+---
+**I valori.** Lì $f=\lambda$: massimo $3$, minimo $-1$. Gli autovalori di una matrice simmetrica sono i valori estremi della sua forma sul cerchio, e così si dimostra che esistono.
+@ **The values.** There $f=\lambda$: maximum $3$, minimum $-1$. The eigenvalues of a symmetric matrix are the extreme values of its form on the circle, and this is how one proves that they exist.
+:::
+::: esercizio Il pacco postale ¦ The postal parcel [medio]
+Un corriere accetta pacchi in cui lunghezza più contorno, $x+2y+2z$, è al massimo $300$ cm. Quale scatola ha il volume maggiore?
+@ A courier accepts parcels in which length plus girth, $x+2y+2z$, is at most $300$ cm. Which box has the largest volume?
+>>> soluzione
+**Il vincolo è attivo.** Una scatola più grande contiene di più, quindi $x+2y+2z=300$.
+@ **The constraint is active.** A larger box holds more, hence $x+2y+2z=300$.
+---
+**Lagrange su $xyz$.** $yz=\lambda$, $xz=2\lambda$, $xy=2\lambda$: $x=2y=2z$.
+@ **Lagrange on $xyz$.** $yz=\lambda$, $xz=2\lambda$, $xy=2\lambda$: $x=2y=2z$.
+---
+**La forma.** $x=100$, $y=z=50$: $250$ litri. I tre termini del vincolo risultano uguali, come accade sempre quando si massimizza un prodotto con somma fissata.
+@ **The shape.** $x=100$, $y=z=50$: $250$ litres. The three terms of the constraint come out equal, as always happens when a product is maximised with a fixed sum.
+:::
+::: esercizio La distribuzione meno impegnativa ¦ The least committal distribution [avanzato]
+Fra le probabilità $p_1,\dots,p_n$ con $\sum p_i=1$ trova quella con entropia $H=-\sum p_i\ln p_i$ massima. Che forma prende se si fissa anche la media $\sum p_ix_i=\mu$?
+@ Among the probabilities $p_1,\dots,p_n$ with $\sum p_i=1$ find the one with the largest entropy $H=-\sum p_i\ln p_i$. What form does it take if the mean $\sum p_ix_i=\mu$ is fixed too?
+>>> soluzione
+**Un vincolo.** $-\ln p_i-1=\lambda$ per ogni $i$: tutti i $p_i$ sono uguali, $p_i=\tfrac1n$. Senza altre informazioni si distribuisce in parti uguali.
+@ **One constraint.** $-\ln p_i-1=\lambda$ for every $i$: all the $p_i$ are equal, $p_i=\tfrac1n$. Without other information we distribute in equal parts.
+---
+**Due vincoli.** $-\ln p_i-1=\lambda+\beta x_i$, quindi $p_i=\tfrac1Ze^{-\beta x_i}$, con $Z$ che normalizza.
+@ **Two constraints.** $-\ln p_i-1=\lambda+\beta x_i$, hence $p_i=\tfrac1Ze^{-\beta x_i}$, with $Z$ normalising.
+---
+**Dove si incontra.** Se $x_i$ sono energie è la distribuzione di Boltzmann, e il moltiplicatore $\beta$ è l'inverso della temperatura. La stessa formula è l'ultimo strato di un classificatore, dove si chiama softmax.
+@ **Where we meet it.** If the $x_i$ are energies it is Boltzmann's distribution, and the multiplier $\beta$ is the inverse of the temperature. The same formula is the last layer of a classifier, where it is called softmax.
+:::
+
+# domande
+::: domanda La curva che attraversa ¦ The curve that crosses
+In un punto del vincolo la curva di livello di $f$ lo attraversa con un angolo di $30°$. Quel punto:
+@ At a point of the constraint the level curve of $f$ crosses it at an angle of $30°$. That point:
+( ) È un massimo vincolato. | Attraversando, da una parte $f$ cresce e dall'altra cala.
+@ Is a constrained maximum. | By crossing, on one side $f$ grows and on the other it falls.
+(x) Può essere scartato. | In un estremo vincolato le due curve sono tangenti.
+@ Can be discarded. | At a constrained extremum the two curves are tangent.
+( ) È un estremo se $\nabla f$ è grande. | Conta la direzione del gradiente rispetto al vincolo.
+@ Is an extremum if $\nabla f$ is large. | What counts is the direction of the gradient relative to the constraint.
+:::
+::: domanda Il prezzo zero ¦ The zero price
+In un piano di produzione il moltiplicatore del vincolo sulle ore di tornio è zero. Che cosa conviene fare?
+@ In a production plan the multiplier of the constraint on lathe hours is zero. What is it best to do?
+( ) Comprare altre ore di tornio. | Il loro valore, sul momento, è nullo.
+@ Buy more lathe hours. | Their value, for the moment, is nil.
+( ) Smettere di usare il tornio. | Serve quanto serve: è la parte in più a essere superflua.
+@ Stop using the lathe. | It is needed as much as it is needed: it is the surplus that is superfluous.
+(x) Cercare un altro collo di bottiglia. | Il tornio avanza già, e a frenare è un vincolo con moltiplicatore diverso da zero.
+@ Look for another bottleneck. | The lathe is already in surplus, and what holds back is a constraint with a non-zero multiplier.
+:::
+::: domanda Quante equazioni ¦ How many equations
+Si cerca il minimo di una funzione di $5$ variabili con $2$ vincoli di uguaglianza. Il sistema di Lagrange ha:
+@ We look for the minimum of a function of $5$ variables with $2$ equality constraints. Lagrange's system has:
+( ) $5$ equazioni in $5$ incognite. | Mancano i moltiplicatori e i vincoli.
+@ $5$ equations in $5$ unknowns. | The multipliers and the constraints are missing.
+(x) $7$ equazioni in $7$ incognite. | Cinque dal gradiente, due dai vincoli; cinque variabili e due moltiplicatori.
+@ $7$ equations in $7$ unknowns. | Five from the gradient, two from the constraints; five variables and two multipliers.
+( ) $3$ equazioni in $3$ incognite. | Accadrebbe ricavando due variabili dai vincoli, quando è possibile.
+@ $3$ equations in $3$ unknowns. | That would happen by solving the constraints for two variables, when possible.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In un estremo vincolato i gradienti di $f$ e $g$ sono paralleli: $\nabla f=\lambda\nabla g$.
+@ At a constrained extremum the gradients of $f$ and $g$ are parallel: $\nabla f=\lambda\nabla g$.
+- Il sistema comprende il vincolo; poi si confrontano i valori.
+@ The system includes the constraint; then the values are compared.
+- $\lambda$ è quanto migliora il risultato allentando il vincolo di un'unità.
+@ $\lambda$ is how much the result improves on relaxing the constraint by one unit.
+- Un vincolo di disuguaglianza è attivo, oppure ha prezzo zero.
+@ An inequality constraint is active, or has zero price.
+:::
+**Prima di questa lezione**: [Riconoscere un minimo](unit:ottimizzazione-libera-e-vincolata-2).
+@ **Before this lesson**: [Recognising a minimum](unit:ottimizzazione-libera-e-vincolata-2).
+**Dopo questa lezione**: [Addestrare, dosare, progettare](unit:ottimizzazione-libera-e-vincolata-4).
+@ **After this lesson**: [Training, dosing, designing](unit:ottimizzazione-libera-e-vincolata-4).
+**Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, il capitolo 5; E. T. Jaynes, *Information Theory and Statistical Mechanics*, 1957.
+@ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapter 5; E. T. Jaynes, *Information Theory and Statistical Mechanics*, 1957.

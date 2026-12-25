@@ -89,6 +89,49 @@ export function numerico(nome, valore, { min = -9, max = 9, passo = 1, al }) {
         }
     };
 }
+/** Un cursore con il suo nome e il valore scritto accanto. `da` e `a` traducono fra la posizione e la grandezza, per le scale
+ * a potenze; `al(valore)` risponde al movimento. */
+export function corsa(nome, valore, { min, max, passo = 1, da = x => x, a = x => x, scritto = String, al }) {
+    const conto = el('output', { class: 'lab-conto' }, scritto(valore)),
+        cursore = el('input', {
+            type: 'range',
+            min,
+            max,
+            step: passo,
+            value: a(valore),
+            'aria-label': nome,
+            oninput: () => {
+                const v = da(Number(cursore.value));
+                conto.textContent = scritto(v);
+                al(v);
+            }
+        });
+    return {
+        nodo: el('label', { class: 'lab-dose' }, el('span', {}, nome), cursore, conto),
+        scrivi: v => {
+            cursore.value = a(v);
+            conto.textContent = scritto(v);
+        }
+    };
+}
+/** La scala di un cursore che si muove per potenze di dieci. */
+export const PER_POTENZE = { da: x => 10 ** x, a: x => Math.log10(x) };
+/** La scala di un cursore che va da un estremo all'altro di un intervallo che può cambiare: `estremi()` lo dice ogni volta. */
+export const fraEstremi = (estremi, passo = 0.01) => ({
+    min: 0,
+    max: 1,
+    passo,
+    da: k => estremi()[0] + k * (estremi()[1] - estremi()[0]),
+    a: v => (v - estremi()[0]) / (estremi()[1] - estremi()[0])
+});
+/** Un elenco di grandezze con il loro valore: si riscrive con coppie [nome, valore]. */
+export function elenco() {
+    const nodo = el('dl', { class: 'lab-somme' });
+    return {
+        nodo,
+        scrivi: voci => nodo.replaceChildren(...voci.flatMap(([nome, v]) => [el('dt', {}, nome), el('dd', {}, v)]))
+    };
+}
 /**
  * I comandi di un'esecuzione a passi: inizio, indietro, avvio, avanti, fine e il cursore. `mostra(i)` disegna il passo i.
  * Le frecce della tastiera valgono quando il fuoco è sui comandi.

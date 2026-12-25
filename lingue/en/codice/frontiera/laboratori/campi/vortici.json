@@ -1,0 +1,17 @@
+{
+ "Vortici e sorgenti": "Vortices and sources",
+ "centro x": "centre x",
+ "centro y": "centre y",
+ "!raggio": "radius",
+ "circolazione lungo il bordo": "circulation along the border",
+ "circolazione diviso area": "circulation divided by area",
+ "rotore al centro": "curl at the centre",
+ "flusso attraverso il bordo": "flux through the border",
+ "flusso diviso area": "flux divided by area",
+ "divergenza al centro": "divergence at the centre",
+ "punto forte": null,
+ "Divisi per l’area del cerchio, giro e uscita danno rotore {0} e divergenza {1}.": "Divided by the area of the circle, circulation and outflow give curl {0} and divergence {1}.",
+ "Il cerchio è largo e il campo cambia al suo interno: stringendolo, i due rapporti si avvicinano a rotore e divergenza.": "The circle is wide and the field changes inside it: as it shrinks, the two ratios approach curl and divergence.",
+ "!assente": "none",
+ "Al centro il campo manca, e lì rotore e divergenza sono senza valore. La circolazione attorno vale {0}.": "At the centre the field is missing, and there curl and divergence have no value. The circulation around it is {0}."
+}

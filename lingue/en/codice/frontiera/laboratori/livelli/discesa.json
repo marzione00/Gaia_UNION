@@ -1,0 +1,15 @@
+{
+ "Scendere lungo il gradiente": "Going down along the gradient",
+ "passo η": "step η",
+ "numero di passi": "number of steps",
+ "valore alla partenza": "value at the start",
+ "valore all’arrivo": "value at the end",
+ "lunghezza del gradiente": "length of the gradient",
+ "eulero chiara": null,
+ "passo chiaro": null,
+ "punto forte": null,
+ "Con η = {0} ogni passo scavalca la valle e finisce più in alto: la discesa si allontana.": "With η = {0} every step jumps over the valley and ends higher up: the descent moves away.",
+ "Dopo {0} passi il gradiente è quasi zero: la discesa è arrivata, con valore {1}.": "After {0} steps the gradient is almost zero: the descent has arrived, with value {1}.",
+ "Dopo {0} passi il valore è {1}, e c’è ancora da scendere.": "After {0} steps the value is {1}, and there is still some way down.",
+ "!posizione": "position"
+}

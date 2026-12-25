@@ -40,7 +40,7 @@ Con due equazioni si trova a occhio la combinazione che elimina un'incognita, pe
 - La riga che comincia con `@` è l'inglese di quella che la precede.
 - La riga che comincia con `=` vale per entrambe; le parole diverse stanno fra `⟦italiano¦inglese⟧`.
 - Formule, tabelle di soli numeri e righe JSON valgono da sole per le due lingue. Nelle formule la virgola decimale diventa un punto in inglese.
-- `{{fig:nome}}` richiama una funzione di `figure.py`.
+- `{{fig:nome}}` richiama una funzione di `figure/`, un modulo per settore; `figure/base.py` offre un piano cartesiano con curve, punti e scritte.
 
 `bilingue.py` spiega in testa il formato per intero.
 

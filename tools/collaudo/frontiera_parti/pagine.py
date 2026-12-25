@@ -1,5 +1,7 @@
 """Le pagine della frontiera nella versione leggera: l'elenco, le mappe disegnate, una lezione con i suoi comandi."""
 
+import os
+
 from . import laboratori
 from .visita import LEZIONI, STAZIONI, Visita
 
@@ -161,11 +163,16 @@ async def ritorno(v):
 
 
 async def giro(browser, nome, lingua, vista):
-    """Tutto ciò che la versione leggera mostra della frontiera, laboratori compresi."""
+    """Tutto ciò che la versione leggera mostra della frontiera, laboratori compresi. Con GAIA_LABORATORI si aprono
+    soltanto quelli nominati."""
     v = await Visita.apre(browser, nome, lingua, vista)
-    await elenco(v)
+    scelti = [x for x in os.environ.get('GAIA_LABORATORI', '').split(',') if x]
+    if not scelti:
+        await elenco(v)
     for prova in laboratori.TUTTI:
-        await prova(v)
-    await lezione(v)
-    await ritorno(v)
+        if not scelti or prova.__name__ in scelti:
+            await prova(v)
+    if not scelti:
+        await lezione(v)
+        await ritorno(v)
     await v.chiudi()

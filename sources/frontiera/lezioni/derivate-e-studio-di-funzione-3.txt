@@ -1,0 +1,293 @@
+unit: derivate-e-studio-di-funzione-3
+titolo: Studiare una funzione ¦ Studying a function
+sottotitolo: Ricostruire l'intero grafico da pochi segni: crescita, punti stazionari, curvatura, comportamento lontano ¦ Rebuilding the whole graph from a few signs: growth, stationary points, curvature, behaviour far away
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Disegnare senza calcolatrice ¦ Drawing without a calculator
+Un programma disegna un grafico calcolando mille punti. Una persona può fare di meglio con cinque. Quali cinque informazioni bastano per disegnare a mano $f(x)=\tfrac x{x^2+1}$, e per essere certi che niente di importante sia rimasto fuori dallo schermo?
+@ A program draws a graph by calculating a thousand points. A person can do better with five. Which five pieces of information are enough to draw $f(x)=\tfrac x{x^2+1}$ by hand, and to be certain that nothing important has been left off the screen?
+:::
+I mille punti dicono dove passa la curva nella finestra scelta. Uno studio di funzione dice **perché** ha quella forma, e che cosa fa dove nessuno ha guardato. Il segno della derivata prima racconta dove si sale e dove si scende, quello della seconda come si piega la strada, i limiti che cosa accade agli estremi. L'obiettivo è una lettura: dalla formula alla storia che racconta.
+@ The thousand points say where the curve passes in the chosen window. A study of the function says **why** it has that shape, and what it does where nobody has looked. The sign of the first derivative tells where we go up and where we go down, that of the second how the road bends, the limits what happens at the ends. The goal is a reading: from the formula to the story it tells.
+
+# idea
+::: idea Un viaggio raccontato con tre parole ¦ A journey told in three words
+In ogni tratto una curva sale oppure scende, e piega verso l'alto oppure verso il basso. Le combinazioni sono quattro, e ogni grafico è una sequenza di questi pezzi. I punti in cui si passa da un tipo all'altro sono pochi: basta trovarli e unirli.
+@ On every stretch a curve goes up or down, and bends upwards or downwards. The combinations are four, and every graph is a sequence of these pieces. The points where we pass from one type to another are few: it is enough to find them and join them.
+:::
+Si pensi a guidare lungo il grafico visto dall'alto, come su una mappa. La derivata prima dice se si va verso nord o verso sud. La derivata seconda dice da che parte è girato il volante. Il punto in cui il volante passa per la posizione diritta, per girare dall'altra parte, è un **flesso**.
+@ Think of driving along the graph seen from above, as on a map. The first derivative says whether we are heading north or south. The second derivative says which way the steering wheel is turned. The point where the wheel passes through the straight position, to turn the other way, is an **inflection point**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un'auto può fare inversione. Il grafico di una funzione avanza sempre verso destra, e a ogni $x$ corrisponde un punto solo.
+@ A car can make a U-turn. The graph of a function always moves to the right, and to every $x$ there corresponds a single point.
+- Il volante diritto per un istante può tornare dalla stessa parte. $f''(c)=0$ indica un candidato; serve il cambio di segno.
+@ A wheel that is straight for an instant can go back to the same side. $f''(c)=0$ indicates a candidate; the change of sign is needed.
+
+# esperimento
+::: previsione Derivata nulla ¦ Zero derivative
+In un punto interno la derivata vale zero. Che cosa si può concludere?
+@ At an interior point the derivative is zero. What can we conclude?
+( ) C'è un massimo.
+@ There is a maximum.
+( ) C'è un massimo oppure un minimo.
+@ There is a maximum or a minimum.
+(x) La tangente è orizzontale; può anche essere un flesso.
+@ The tangent is horizontal; it can also be an inflection point.
+( ) La funzione è costante lì vicino.
+@ The function is constant nearby.
+>>> esito
+$x^3$ in zero ha tangente orizzontale e continua a salire. I punti con derivata nulla si chiamano **stazionari** e sono candidati: tutti i massimi e i minimi interni di una funzione derivabile stanno fra loro, e per sapere chi è chi si guarda il segno della derivata prima e dopo.
+@ $x^3$ at zero has a horizontal tangent and keeps going up. The points with zero derivative are called **stationary** and are candidates: all the interior maxima and minima of a differentiable function are among them, and to know which is which we look at the sign of the derivative before and after.
+:::
+::: laboratorio funzioni
+{"vista":"studio","f":"x/(x^2+1)","x":[-5,5],"c":-2,"scelte":[{"nome":"x/(x² + 1)","f":"x/(x^2+1)","x":[-5,5],"c":-2},{"nome":"x⁴ − 2x²","f":"x^4-2*x^2","x":[-1.8,1.8],"c":-1.2},{"nome":"x³","f":"x^3","x":[-1.5,1.5],"c":-0.5},{"nome":"e^(−x²)","f":"exp(-x^2)","x":[-2.5,2.5],"c":-1}]}
+---
+Percorri ogni curva da sinistra a destra e fermati dove la derivata si annulla. Dopo ciascuna fermata la curva cambia verso? Trova i flessi guardando quando la derivata, sotto, raggiunge un massimo o un minimo.
+@ Travel along every curve from left to right and stop where the derivative vanishes. After each stop does the curve change direction? Find the inflection points by looking at when the derivative, below, reaches a maximum or a minimum.
+:::
+La prima ha un minimo in $-1$ e un massimo in $1$. La seconda ha due minimi e un massimo in mezzo: la forma di una W. In $x^3$ la derivata tocca lo zero e risale: nessun cambio di verso, un flesso orizzontale. Nella campana i flessi stanno in $\pm\tfrac1{\sqrt2}$, dove la salita è più ripida. Un flesso della funzione è un estremo della derivata.
+@ The first has a minimum at $-1$ and a maximum at $1$. The second has two minima and a maximum in the middle: the shape of a W. In $x^3$ the derivative touches zero and climbs back: no change of direction, a horizontal inflection. In the bell the inflection points are at $\pm\tfrac1{\sqrt2}$, where the climb is steepest. An inflection point of the function is an extremum of the derivative.
+
+# formalismo
+::: definizione Estremi, convessità, flessi ¦ Extrema, convexity, inflection points
+$c$ è un **massimo locale** se $f(c)\ge f(x)$ per tutti gli $x$ abbastanza vicini. $f$ è **convessa** su un intervallo se il segmento fra due punti del grafico sta sempre sopra la curva, **concava** se sta sotto. Un **flesso** è un punto in cui si passa dall'una all'altra.
+@ $c$ is a **local maximum** if $f(c)\ge f(x)$ for all $x$ close enough. $f$ is **convex** on an interval if the segment between two points of the graph always lies above the curve, **concave** if it lies below. An **inflection point** is a point where we pass from one to the other.
+:::
+::: legge I segni che contano ¦ The signs that matter
+Su un intervallo: $f'>0$, cresce; $f'<0$, decresce; $f''>0$, convessa; $f''<0$, concava. In un punto stazionario $c$: se $f''(c)>0$ è un minimo locale, se $f''(c)<0$ un massimo locale, se $f''(c)=0$ il criterio tace.
+@ On an interval: $f'>0$, it increases; $f'<0$, it decreases; $f''>0$, convex; $f''<0$, concave. At a stationary point $c$: if $f''(c)>0$ it is a local minimum, if $f''(c)<0$ a local maximum, if $f''(c)=0$ the test is silent.
+:::
+::: lettura Quattro forme per ogni strada ¦ Four shapes for every road
+{{fig:quattroforme}}
+---
+$$\parte{a}{f'>0,\,f''>0}\qquad\parte{b}{f'>0,\,f''<0}\qquad\parte{c}{f'<0,\,f''<0}\qquad\parte{d}{f'<0,\,f''>0}$$
+[a] $f'>0,\,f''>0$ : sale sempre più in fretta: un contagio all'inizio
+@ it goes up ever faster: an epidemic at its start
+[b] $f'>0,\,f''<0$ : sale e rallenta: un contagio che si esaurisce
+@ it goes up and slows down: an epidemic running out
+[c] $f'<0,\,f''<0$ : scende sempre più in fretta: un sasso che cade
+@ it goes down ever faster: a falling stone
+[d] $f'<0,\,f''>0$ : scende e rallenta: un caffè che si raffredda
+@ it goes down and slows down: a coffee cooling
+:::
+Uno studio ordinato segue questa traccia.
+@ An orderly study follows this track.
+| Passo | Domanda |
+@ | Step | Question |
+|---|---|
+| dominio e simmetrie | dove esiste? è pari, dispari, periodica? |
+@ | domain and symmetries | where does it exist? is it even, odd, periodic? |
+| limiti agli estremi | asintoti, fughe |
+@ | limits at the ends | asymptotes, escapes |
+| zeri e segno | dove taglia l'asse, dove sta sopra |
+@ | zeros and sign | where it cuts the axis, where it lies above |
+| segno di $f'$ | dove sale, punti stazionari |
+@ | sign of $f'$ | where it goes up, stationary points |
+| segno di $f''$ | come piega, flessi |
+@ | sign of $f''$ | how it bends, inflection points |
+Per il massimo assoluto su un intervallo chiuso si confrontano pochi valori: quelli nei punti stazionari, quelli dove la derivata manca, quelli agli estremi. Il più grande vince.
+@ For the absolute maximum on a closed interval we compare a few values: those at the stationary points, those where the derivative is missing, those at the ends. The largest wins.
+La derivata seconda serve anche per stimare quanto conta un errore attorno a un minimo: vicino a $c$ si ha $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. Un minimo con $f''$ grande è una valle stretta, dove sbagliare costa; con $f''$ piccola è un fondo largo, dove molte scelte sono quasi equivalenti.
+@ The second derivative also serves to estimate how much an error around a minimum matters: near $c$ we have $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. A minimum with large $f''$ is a narrow valley, where mistakes are costly; with small $f''$ it is a wide bottom, where many choices are almost equivalent.
+::: approfondimento Leggere una curva sul giornale ¦ Reading a curve in the newspaper
+«L'aumento dei prezzi rallenta» è una frase sulla derivata seconda, e viene spesso letta come se i prezzi calassero. Se $P(t)$ è il livello dei prezzi, l'inflazione è legata a $P'$. Un'inflazione che scende dal $5\%$ al $3\%$ significa $P''<0$ con $P'>0$: i prezzi salgono ancora, meno in fretta. Lo stesso equivoco accompagna le notizie su debiti, contagi e consumi di energia. Durante un'epidemia il flesso della curva dei casi totali è il momento in cui i nuovi casi giornalieri raggiungono il massimo: chi guarda il totale vede ancora una salita ripida, chi guarda la pendenza sa che il peggio, in termini di velocità, è lì. Distinguere una grandezza dalla sua variazione, e la variazione dalla sua variazione, è uno degli usi più quotidiani di questa lezione.
+@ “The rise in prices is slowing” is a sentence about the second derivative, and is often read as if prices were falling. If $P(t)$ is the level of prices, inflation is linked to $P'$. Inflation dropping from $5\%$ to $3\%$ means $P''<0$ with $P'>0$: prices still rise, less quickly. The same misunderstanding accompanies news about debts, epidemics and energy consumption. During an epidemic the inflection point of the curve of total cases is the moment when new daily cases reach their maximum: whoever looks at the total still sees a steep climb, whoever looks at the slope knows that the worst, in terms of speed, is there. Distinguishing a quantity from its variation, and the variation from its variation, is one of the most everyday uses of this lesson.
+:::
+
+# dimostrazione
+**Il criterio della derivata seconda.** Sia $f'(c)=0$ e $f''(c)>0$. Allora $\tfrac{f'(x)}{x-c}\to f''(c)>0$: vicino a $c$ la derivata ha lo stesso segno di $x-c$, cioè è negativa prima e positiva dopo. La funzione scende e poi sale: un minimo. $\square$
+@ **The second derivative test.** Let $f'(c)=0$ and $f''(c)>0$. Then $\tfrac{f'(x)}{x-c}\to f''(c)>0$: near $c$ the derivative has the same sign as $x-c$, that is negative before and positive after. The function goes down and then up: a minimum. $\square$
+**Convessa e sopra le tangenti.** Se $f''>0$ su un intervallo, sia $g(x)=f(x)-f(c)-f'(c)(x-c)$. $g(c)=0$ e $g'(x)=f'(x)-f'(c)$, negativa a sinistra di $c$ e positiva a destra, perché $f'$ cresce. Quindi $g\ge0$: la curva sta sopra ogni sua tangente. $\square$
+@ **Convex and above its tangents.** If $f''>0$ on an interval, let $g(x)=f(x)-f(c)-f'(c)(x-c)$. $g(c)=0$ and $g'(x)=f'(x)-f'(c)$, negative to the left of $c$ and positive to the right, because $f'$ increases. Hence $g\ge0$: the curve lies above each of its tangents. $\square$
+**Un punto stazionario di una funzione convessa è il minimo assoluto.** La tangente in quel punto è orizzontale, e la curva le sta sopra ovunque. $\square$
+@ **A stationary point of a convex function is the absolute minimum.** The tangent at that point is horizontal, and the curve lies above it everywhere. $\square$
+
+# esempi
+::: esempio Uno studio completo ¦ A complete study
+Studiare $f(x)=\dfrac x{x^2+1}$.
+@ Study $f(x)=\dfrac x{x^2+1}$.
+**Dominio, simmetria, limiti.** Esiste ovunque, è dispari, $f\to0$ per $x\to\pm\infty$: l'asse orizzontale è un asintoto.
+@ **Domain, symmetry, limits.** It exists everywhere, is odd, $f\to0$ for $x\to\pm\infty$: the horizontal axis is an asymptote.
+**Derivata prima.** $\dfrac{1-x^2}{(x^2+1)^2}$: positiva fra $-1$ e $1$. Minimo $-\tfrac12$ in $-1$, massimo $\tfrac12$ in $1$.
+@ **First derivative.** $\dfrac{1-x^2}{(x^2+1)^2}$: positive between $-1$ and $1$. Minimum $-\tfrac12$ at $-1$, maximum $\tfrac12$ at $1$.
+**Derivata seconda.** $\dfrac{2x(x^2-3)}{(x^2+1)^3}$: tre cambi di segno, flessi in $0$ e $\pm\sqrt3$, dove $f=\pm\tfrac{\sqrt3}4\approx\pm0{,}433$.
+@ **Second derivative.** $\dfrac{2x(x^2-3)}{(x^2+1)^3}$: three changes of sign, inflection points at $0$ and $\pm\sqrt3$, where $f=\pm\tfrac{\sqrt3}4\approx\pm0.433$.
+**Il disegno.** Arriva da sotto l'asse, scende a $-\tfrac12$, attraversa l'origine con pendenza $1$, sale a $\tfrac12$ e si riavvicina all'asse. Cinque punti, nessuna sorpresa fuori dallo schermo.
+@ **The drawing.** It arrives from below the axis, goes down to $-\tfrac12$, crosses the origin with slope $1$, climbs to $\tfrac12$ and approaches the axis again. Five points, no surprise off the screen.
+:::
+::: esempio Contare le soluzioni ¦ Counting the solutions
+Quante soluzioni ha $x\,e^{-x}=k$, al variare di $k$?
+@ How many solutions does $x\,e^{-x}=k$ have, as $k$ varies?
+**Lo studio.** $f'=(1-x)e^{-x}$: sale fino a $f(1)=\tfrac1e\approx0{,}368$ e poi scende. $f\to-\infty$ a sinistra e $f\to0^+$ a destra.
+@ **The study.** $f'=(1-x)e^{-x}$: it climbs up to $f(1)=\tfrac1e\approx0.368$ and then goes down. $f\to-\infty$ on the left and $f\to0^+$ on the right.
+**Tagliare con una retta orizzontale.** Per $k>\tfrac1e$ nessuna soluzione; per $k=\tfrac1e$ una; per $0<k<\tfrac1e$ due; per $k\le0$ una.
+@ **Cutting with a horizontal line.** For $k>\tfrac1e$ no solution; for $k=\tfrac1e$ one; for $0<k<\tfrac1e$ two; for $k\le0$ one.
+**La lettura.** Il numero di soluzioni si legge sul grafico, anche quando risolvere l'equazione con una formula è impossibile.
+@ **The reading.** The number of solutions is read on the graph, even when solving the equation with a formula is impossible.
+:::
+::: esempio Massimo assoluto ¦ Absolute maximum
+Trovare massimo e minimo di $f(x)=x^4-2x^2$ su $[-1,2]$.
+@ Find the maximum and minimum of $f(x)=x^4-2x^2$ on $[-1,2]$.
+**I punti stazionari.** $4x^3-4x=4x(x-1)(x+1)$: $-1$, $0$, $1$.
+@ **The stationary points.** $4x^3-4x=4x(x-1)(x+1)$: $-1$, $0$, $1$.
+**I valori.** $f(-1)=-1$, $f(0)=0$, $f(1)=-1$, e all'estremo $f(2)=8$.
+@ **The values.** $f(-1)=-1$, $f(0)=0$, $f(1)=-1$, and at the end $f(2)=8$.
+**Il risultato.** Minimo $-1$, raggiunto due volte. Massimo $8$, all'estremo, dove la derivata vale $24$ ed è lontana da zero.
+@ **The result.** Minimum $-1$, reached twice. Maximum $8$, at the end, where the derivative is $24$ and far from zero.
+:::
+Il programma ricava la storia di una curva dai segni delle differenze, senza formule per le derivate.
+@ The program obtains the story of a curve from the signs of the differences, without formulas for the derivatives.
+```python Raccontare una curva ¦ Telling the story of a curve
+def ⟦racconta¦tell⟧(f, a, b, n=4000):
+    h = (b - a) / n
+    y = [f(a + k * h) for k in range(n + 1)]
+    for k in range(1, n):
+        ⟦prima¦before⟧, ⟦dopo¦after⟧ = y[k] - y[k - 1], y[k + 1] - y[k]
+        if ⟦prima¦before⟧ > 0 >= ⟦dopo¦after⟧ or ⟦prima¦before⟧ < 0 <= ⟦dopo¦after⟧:
+            ⟦tipo¦kind⟧ = "⟦massimo¦maximum⟧" if ⟦prima¦before⟧ > 0 else "⟦minimo¦minimum⟧"
+            print(f"  {⟦tipo¦kind⟧:8} x = {a + k * h:6.3f}  y = {y[k]:7.4f}")
+
+print("x / (x^2 + 1)")
+⟦racconta¦tell⟧(lambda x: x / (x * x + 1), -5, 5)
+print("x^4 - 2 x^2")
+⟦racconta¦tell⟧(lambda x: x ** 4 - 2 * x * x, -1.8, 1.8)
+>>> uscita
+x / (x^2 + 1)
+⟦  minimo   x = -1.000  y = -0.5000¦  minimum  x = -1.000  y = -0.5000⟧
+⟦  massimo  x =  1.000  y =  0.5000¦  maximum  x =  1.000  y =  0.5000⟧
+x^4 - 2 x^2
+⟦  minimo   x = -1.000  y = -1.0000¦  minimum  x = -1.000  y = -1.0000⟧
+⟦  massimo  x =  0.000  y =  0.0000¦  maximum  x =  0.000  y =  0.0000⟧
+⟦  minimo   x =  1.000  y = -1.0000¦  minimum  x =  1.000  y = -1.0000⟧
+```
+
+# errori
+::: errore Chiamare estremo ogni punto stazionario ¦ Calling every stationary point an extremum
+In $x^3$ la derivata si annulla e la funzione continua a salire. Decide il cambio di segno di $f'$.
+@ In $x^3$ the derivative vanishes and the function keeps going up. What decides is the change of sign of $f'$.
+:::
+::: errore Trascurare spigoli ed estremi ¦ Overlooking corners and ends
+Il minimo di $|x|$ è in $0$, dove la derivata manca. Il massimo di $x$ su $[0,1]$ è in $1$, dove vale $1$. Entrambi sfuggono a chi risolve soltanto $f'=0$.
+@ The minimum of $|x|$ is at $0$, where there is no derivative. The maximum of $x$ on $[0,1]$ is at $1$, where the derivative is $1$. Both escape those who only solve $f'=0$.
+:::
+::: errore Fidarsi della finestra ¦ Trusting the window
+Il grafico di $x+\tfrac{\sin(50x)}{100}$ su $[-10,10]$ sembra una retta. Ingrandito mostra oscillazioni con pendenza che va da $0{,}5$ a $1{,}5$. La derivata le vede subito.
+@ The graph of $x+\tfrac{\sin(50x)}{100}$ on $[-10,10]$ looks like a line. Magnified it shows oscillations with slope going from $0.5$ to $1.5$. The derivative sees them at once.
+:::
+
+# esercizi
+::: esercizio Leggere le derivate ¦ Reading the derivatives [base]
+Studia crescita e curvatura di $f(x)=x^3-3x^2+2$: estremi locali, flesso, disegno.
+@ Study growth and curvature of $f(x)=x^3-3x^2+2$: local extrema, inflection point, drawing.
+>>> soluzione
+**Prima.** $3x(x-2)$: massimo locale in $0$, $f=2$; minimo locale in $2$, $f=-2$.
+@ **First.** $3x(x-2)$: local maximum at $0$, $f=2$; local minimum at $2$, $f=-2$.
+---
+**Seconda.** $6x-6$: concava prima di $1$, convessa dopo. Flesso in $(1,0)$, che è anche uno zero.
+@ **Second.** $6x-6$: concave before $1$, convex after. Inflection point at $(1,0)$, which is also a zero.
+:::
+::: esercizio Massimo e minimo su un intervallo ¦ Maximum and minimum on an interval [base]
+Trova massimo e minimo di $f(x)=x+\tfrac4x$ su $[1,5]$.
+@ Find the maximum and minimum of $f(x)=x+\tfrac4x$ on $[1,5]$.
+>>> soluzione
+**Il punto stazionario.** $1-\tfrac4{x^2}=0$ dà $x=2$, $f=4$.
+@ **The stationary point.** $1-\tfrac4{x^2}=0$ gives $x=2$, $f=4$.
+---
+**Gli estremi.** $f(1)=5$, $f(5)=5{,}8$. Minimo $4$, massimo $5{,}8$.
+@ **The ends.** $f(1)=5$, $f(5)=5.8$. Minimum $4$, maximum $5.8$.
+:::
+::: esercizio Una crescita con un tetto ¦ A growth with a ceiling [medio]
+La diffusione di un prodotto segue $f(t)=\dfrac{1000}{1+9e^{-t}}$, con $t$ in mesi. Quanti utenti all'inizio e alla fine? Quando si cresce più in fretta?
+@ The spread of a product follows $f(t)=\dfrac{1000}{1+9e^{-t}}$, with $t$ in months. How many users at the start and at the end? When is growth fastest?
+>>> soluzione
+**Gli estremi.** $f(0)=100$; $f\to1000$.
+@ **The ends.** $f(0)=100$; $f\to1000$.
+---
+**La derivata.** Si verifica che $f'=f\left(1-\tfrac f{1000}\right)$. È una parabola in $f$, massima quando $f=500$.
+@ **The derivative.** We can check that $f'=f\left(1-\tfrac f{1000}\right)$. It is a parabola in $f$, greatest when $f=500$.
+---
+**L'istante.** $9e^{-t}=1$, $t=\ln9\approx2{,}2$ mesi, con $250$ utenti in più al mese. È il flesso.
+@ **The instant.** $9e^{-t}=1$, $t=\ln9\approx2.2$ months, with $250$ more users a month. It is the inflection point.
+:::
+::: esercizio Funzioni e parametri ¦ Functions and parameters [medio]
+Per quali $a$ la funzione $f(x)=x^3+ax$ è invertibile su tutta la retta? Che cosa accade ai due estremi quando $a$ sale verso $0$?
+@ For which $a$ is the function $f(x)=x^3+ax$ invertible on the whole line? What happens to the two extrema when $a$ rises towards $0$?
+>>> soluzione
+**La derivata.** $3x^2+a$: positiva o nulla ovunque se $a\ge0$, e la funzione cresce.
+@ **The derivative.** $3x^2+a$: positive or zero everywhere if $a\ge0$, and the function increases.
+---
+**Per $a<0$.** Due estremi in $\pm\sqrt{-a/3}$: un'altezza intermedia viene presa tre volte.
+@ **For $a<0$.** Two extrema at $\pm\sqrt{-a/3}$: an intermediate height is taken three times.
+---
+**Il passaggio.** Per $a\to0^-$ massimo e minimo si avvicinano e si annullano a vicenda nell'origine. Questo incontro si chiama biforcazione, e descrive come un sistema perde due stati di equilibrio in un colpo.
+@ **The transition.** For $a\to0^-$ maximum and minimum approach and annihilate each other at the origin. This meeting is called a bifurcation, and describes how a system loses two states of equilibrium at a stroke.
+:::
+::: esercizio Medie e convessità ¦ Means and convexity [avanzato]
+Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Usalo con $f=-\ln x$ per confrontare media aritmetica e geometrica.
+@ Prove that if $f$ is convex then $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Use it with $f=-\ln x$ to compare the arithmetic and geometric means.
+>>> soluzione
+**Il punto medio.** Sia $m=\tfrac{a+b}2$. La curva sta sopra la tangente in $m$: $f(a)\ge f(m)+f'(m)(a-m)$, e lo stesso per $b$.
+@ **The midpoint.** Let $m=\tfrac{a+b}2$. The curve lies above the tangent at $m$: $f(a)\ge f(m)+f'(m)(a-m)$, and the same for $b$.
+---
+**Sommare.** $(a-m)+(b-m)=0$, quindi $f(a)+f(b)\ge2f(m)$.
+@ **Add.** $(a-m)+(b-m)=0$, hence $f(a)+f(b)\ge2f(m)$.
+---
+**Il logaritmo.** $-\ln x$ ha derivata seconda $\tfrac1{x^2}>0$: $\ln\tfrac{a+b}2\ge\tfrac{\ln a+\ln b}2=\ln\sqrt{ab}$, cioè $\tfrac{a+b}2\ge\sqrt{ab}$.
+@ **The logarithm.** $-\ln x$ has second derivative $\tfrac1{x^2}>0$: $\ln\tfrac{a+b}2\ge\tfrac{\ln a+\ln b}2=\ln\sqrt{ab}$, that is $\tfrac{a+b}2\ge\sqrt{ab}$.
+---
+**Il caso generale.** Con pesi qualsiasi diventa la disuguaglianza di Jensen, usata in tutta la statistica.
+@ **The general case.** With any weights it becomes Jensen's inequality, used throughout statistics.
+:::
+
+# domande
+::: domanda Una notizia da tradurre ¦ A piece of news to translate
+«Il debito cresce ancora, sempre più lentamente.» In simboli:
+@ “The debt is still growing, more and more slowly.” In symbols:
+( ) $D'<0$ | Il debito cala: la frase dice il contrario.
+@ $D'<0$ | The debt falls: the sentence says the opposite.
+(x) $D'>0$ e $D''<0$ | Cresce, con pendenza che diminuisce.
+@ $D'>0$ and $D''<0$ | It grows, with decreasing slope.
+( ) $D'>0$ e $D''>0$ | Crescerebbe sempre più in fretta.
+@ $D'>0$ and $D''>0$ | It would grow ever faster.
+:::
+::: domanda Il criterio che tace ¦ The silent test
+In $c$ si ha $f'(c)=0$ e $f''(c)=0$. Allora $c$:
+@ At $c$ we have $f'(c)=0$ and $f''(c)=0$. Then $c$:
+( ) È un flesso. | $x^4$ in zero ha entrambe nulle, e un minimo.
+@ Is an inflection point. | $x^4$ at zero has both zero, and a minimum.
+( ) È un minimo. | $x^3$ in zero ha entrambe nulle, e un flesso.
+@ Is a minimum. | $x^3$ at zero has both zero, and an inflection point.
+(x) Va studiato guardando il segno di $f'$ attorno. | Le due derivate in quel punto lasciano aperte tutte le possibilità.
+@ Must be studied by looking at the sign of $f'$ around it. | The two derivatives at that point leave all possibilities open.
+:::
+::: domanda Il vantaggio della convessità ¦ The advantage of convexity
+Perché in ottimizzazione si cercano funzioni convesse?
+@ Why are convex functions sought in optimisation?
+(x) Un punto stazionario trovato vicino è anche il minimo di tutta la funzione. | La curva sta sopra la tangente orizzontale ovunque.
+@ A stationary point found nearby is also the minimum of the whole function. | The curve lies above the horizontal tangent everywhere.
+( ) Hanno sempre un minimo. | $e^x$ è convessa e si avvicina a zero senza raggiungerlo.
+@ They always have a minimum. | $e^x$ is convex and approaches zero without reaching it.
+( ) La loro derivata è semplice da calcolare. | La forma della formula è un'altra questione.
+@ Their derivative is simple to calculate. | The shape of the formula is another matter.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $f'$ dice se si sale, $f''$ da che parte si piega.
+@ $f'$ says whether we go up, $f''$ which way we bend.
+- I punti stazionari sono candidati; decide il cambio di segno.
+@ Stationary points are candidates; the change of sign decides.
+- Massimo assoluto su un intervallo chiuso: confrontare punti stazionari, spigoli, estremi.
+@ Absolute maximum on a closed interval: compare stationary points, corners, ends.
+- Convessa: un minimo locale è assoluto.
+@ Convex: a local minimum is absolute.
+:::
+**Prima di questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
+@ **Before this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Dopo questa lezione**: [Scegliere il meglio](unit:derivate-e-studio-di-funzione-4).
+@ **After this lesson**: [Choosing the best](unit:derivate-e-studio-di-funzione-4).
+**Per approfondire**: M. Spivak, *Calculus*, il capitolo 11 e la sua appendice; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.
+@ **Further reading**: M. Spivak, *Calculus*, chapter 11 and its appendix; J. Stewart, *Calculus*, chapter 4.

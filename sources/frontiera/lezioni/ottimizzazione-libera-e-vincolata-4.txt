@@ -1,0 +1,273 @@
+unit: ottimizzazione-libera-e-vincolata-4
+titolo: Addestrare, dosare, progettare ¦ Training, dosing, designing
+sottotitolo: Perché le valli strette rallentano, come si accelera, che cosa si sta davvero ottimizzando ¦ Why narrow valleys slow us down, how to speed up, what is really being optimised
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un addestramento che striscia ¦ A training that crawls
+Un modello con due soli parametri viene addestrato con la discesa lungo il gradiente. Nei primi dieci passi l'errore crolla, poi per settecento passi si riduce appena. I due parametri hanno unità diverse: uno misura l'età in anni, l'altro il reddito in euro. Riscalando i dati lo stesso programma finisce in venti passi. Che cosa è cambiato nel paesaggio?
+@ A model with only two parameters is trained with gradient descent. In the first ten steps the error collapses, then for seven hundred steps it hardly falls. The two parameters have different units: one measures age in years, the other income in euros. After rescaling the data the same program finishes in twenty steps. What has changed in the landscape?
+:::
+Trovare un minimo sulla carta e trovarlo in un tempo ragionevole sono due problemi diversi. Il secondo dipende dalla forma della valle. In questa lezione misuriamo quella forma con un numero, vediamo come i metodi più usati la aggirano, e poi facciamo un passo indietro: ogni ottimizzazione comincia da una scelta su che cosa rendere piccolo, e una scelta frettolosa produce ottimi di cui nessuno ha bisogno.
+@ Finding a minimum on paper and finding it in a reasonable time are two different problems. The second depends on the shape of the valley. In this lesson we measure that shape with a number, see how the most used methods get around it, and then take a step back: every optimisation begins with a choice about what to make small, and a hasty choice produces optima that nobody needs.
+
+# idea
+::: idea In un canalone la via più ripida va di traverso ¦ In a gully the steepest way goes sideways
+In una conca rotonda il gradiente punta al fondo. In una valle lunga e stretta punta quasi soltanto verso la parete opposta. La discesa rimbalza da un fianco all'altro, e il cammino utile, quello lungo l'asse, procede a passettini.
+@ In a round bowl the gradient points to the bottom. In a long narrow valley it points almost only towards the opposite wall. The descent bounces from one side to the other, and the useful journey, the one along the axis, proceeds by tiny steps.
+:::
+Il passo è il punto debole. Per non sbattere contro le pareti deve essere corto quanto vuole la direzione più ripida; ma la direzione dolce, con un passo così corto, impiega un'eternità. Il rapporto fra le due curvature decide tutto.
+@ The step is the weak point. To avoid crashing against the walls it must be as short as the steepest direction demands; and the gentle direction, with so short a step, takes for ever. The ratio between the two curvatures decides everything.
+Due rimedi vengono dalla fisica e dalla geometria. Una pallina pesante, a differenza di un escursionista, ha memoria del moto: i rimbalzi laterali si annullano fra loro, la velocità lungo la valle si accumula. È l'idea dell'**inerzia**. L'altro rimedio è cambiare unità di misura finché la valle diventa rotonda: è ciò che fanno, in modi diversi, la normalizzazione dei dati e il metodo di Newton.
+@ Two remedies come from physics and from geometry. A heavy ball, unlike a hiker, remembers its motion: the sideways bounces cancel each other, the speed along the valley accumulates. It is the idea of **momentum**. The other remedy is to change the units of measurement until the valley becomes round: this is what, in different ways, data normalisation and Newton's method do.
+L'analogia della pallina ha due limiti.
+@ The analogy of the ball has two limits.
+- Una pallina vera perde energia per attrito e si ferma. Qui l'attrito va dosato: troppo poco e si oscilla a lungo attorno al fondo, troppo e l'inerzia svanisce.
+@ A real ball loses energy to friction and stops. Here the friction must be dosed: too little and we oscillate for a long time around the bottom, too much and the momentum vanishes.
+- Sentire il terreno costa. Con un miliardo di dati calcolare il gradiente esatto a ogni passo è uno spreco, e si usa una stima fatta su pochi esempi scelti a caso.
+@ Feeling the ground costs. With a billion data points calculating the exact gradient at every step is a waste, and we use an estimate made on a few randomly chosen examples.
+
+# esperimento
+::: previsione Una valle dieci volte più stretta ¦ A valley ten times narrower
+Su una conca con curvature $1$ e $10$ la discesa ben regolata impiega circa $70$ passi per una certa precisione. Con curvature $1$ e $100$ ne impiega circa:
+@ On a bowl with curvatures $1$ and $10$ a well-tuned descent takes about $70$ steps for a certain precision. With curvatures $1$ and $100$ it takes about:
+( ) $70$, perché il passo si adatta
+@ $70$, because the step adapts
+( ) $140$
+@ $140$
+(x) $700$
+@ $700$
+>>> esito
+Il numero di passi cresce come il rapporto fra le curvature. Con l'inerzia ben dosata cresce come la sua **radice**: da circa $27$ a circa $95$ passi. Con mille il confronto diventa $7000$ contro $320$ circa.
+@ The number of steps grows like the ratio of the curvatures. With well-dosed momentum it grows like its **square root**: from about $27$ to about $95$ steps. With a thousand the comparison becomes $7000$ against about $320$.
+:::
+::: laboratorio livelli
+{"vista":"discesa","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25,"scelte":[{"nome":"⟦valle stretta¦narrow valley⟧","f":"x^2/2+10*y^2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.09,"passi":25},{"nome":"⟦la stessa, riscalata¦the same, rescaled⟧","f":"x^2/2+y^2/2","x":[-3,3],"x0":-2.6,"y0":0.8,"eta":0.9,"passi":4},{"nome":"⟦valle curva¦curved valley⟧","f":"(1-x)^2/4+5*(y-x^2/2)^2","x":[-2.4,2.6],"cy":0.8,"x0":-1.8,"y0":1.6,"eta":0.03,"passi":60}]}
+---
+Nella valle stretta porta $\eta$ appena sotto $0{,}1$ e guarda i rimbalzi; poi dimezzalo: spariscono, e quanto manca al fondo dopo $25$ passi? Nella versione riscalata bastano pochi passi lunghi. Nella valle curva bastano cento passi per arrivare al minimo in $(1;\,0{,}5)$?
+@ In the narrow valley bring $\eta$ just below $0.1$ and watch the bounces; then halve it: they disappear, and how far is the bottom after $25$ steps? In the rescaled version a few long steps are enough. In the curved valley, are a hundred steps enough to reach the minimum at $(1;\,0.5)$?
+:::
+Nella valle stretta nessun passo soddisfa entrambe le direzioni. Riscalando $y$ le curve diventano cerchi e il gradiente punta dritto al centro. La valle curva è una versione gentile di un caso di prova famoso, proposto da Howard Rosenbrock nel 1960: si scende in fretta sul fondo del canalone, e poi si procede lentamente lungo la curva. Con $\eta=0{,}03$ ci vogliono circa cinquecento passi.
+@ In the narrow valley no step satisfies both directions. Rescaling $y$ the curves become circles and the gradient points straight at the centre. The curved valley is a gentle version of a famous test case, proposed by Howard Rosenbrock in 1960: we go down quickly to the floor of the gully, and then proceed slowly along the bend. With $\eta=0.03$ it takes about five hundred steps.
+
+# formalismo
+::: definizione Numero di condizionamento ¦ Condition number
+Per una funzione con hessiana $H$ ad autovalori fra $m>0$ e $M$, il **numero di condizionamento** è $\kappa=\tfrac Mm$: quante volte la direzione più ripida è più curva di quella più dolce.
+@ For a function with Hessian $H$ whose eigenvalues lie between $m>0$ and $M$, the **condition number** is $\kappa=\tfrac Mm$: how many times the steepest direction is more curved than the gentlest.
+:::
+::: legge Quanto corre la discesa ¦ How fast the descent runs
+Su una funzione quadratica la discesa converge se e solo se $0<\eta<\tfrac2M$. Il passo migliore è $\eta=\tfrac2{m+M}$, e ogni passo moltiplica l'errore per al massimo $\dfrac{\kappa-1}{\kappa+1}$.
+@ On a quadratic function the descent converges if and only if $0<\eta<\tfrac2M$. The best step is $\eta=\tfrac2{m+M}$, and every step multiplies the error by at most $\dfrac{\kappa-1}{\kappa+1}$.
+:::
+::: lettura Due modi di percorrere una valle ¦ Two ways of travelling a valley
+{{fig:canalone}}
+---
+$$\parte{g}{\mathbf x\leftarrow\mathbf x-\eta\nabla f}\qquad\parte{i}{\mathbf v\leftarrow\beta\mathbf v-\eta\nabla f,\;\;\mathbf x\leftarrow\mathbf x+\mathbf v}$$
+[g] $-\eta\nabla f$ : la discesa semplice rimbalza fra le pareti
+@ the plain descent bounces between the walls
+[i] $\beta\mathbf v$ : con l'inerzia ogni passo ricorda una parte $\beta$ del precedente
+@ with momentum every step remembers a part $\beta$ of the previous one
+:::
+Il quadro dei metodi si ordina secondo quante informazioni usano.
+@ The picture of the methods is ordered by how much information they use.
+| Metodo | Usa | Adatto a |
+@ | Method | Uses | Suited to |
+|---|---|---|
+| discesa stocastica | il gradiente stimato su pochi dati | milioni di parametri, dati a fiumi |
+@ | stochastic descent | the gradient estimated on few data | millions of parameters, floods of data |
+| con inerzia, o con passo per ogni parametro | anche la storia dei gradienti | reti neurali |
+@ | with momentum, or with a step for each parameter | the history of the gradients too | neural networks |
+| Newton: $\mathbf x\leftarrow\mathbf x-H^{-1}\nabla f$ | la curvatura | poche variabili, grande precisione |
+@ | Newton: $\mathbf x\leftarrow\mathbf x-H^{-1}\nabla f$ | the curvature | few variables, great precision |
+Newton rende rotonda qualunque valle quadratica e arriva in un passo. Il prezzo è un sistema lineare a ogni giro, proibitivo con un milione di variabili. Attorno a una sella, inoltre, punta alla sella: va usato vicino a un minimo.
+@ Newton makes any quadratic valley round and arrives in one step. The price is a linear system at every round, prohibitive with a million variables. Around a saddle, moreover, it points at the saddle: it should be used near a minimum.
+**Che cosa rendere piccolo.** La funzione da minimizzare è una dichiarazione di intenti. Nei modelli che imparano dai dati si aggiunge spesso un termine che penalizza i parametri grandi, $E+\alpha\sum w_i^2$: si rinuncia a un po' di precisione sui dati conosciuti in cambio di risposte più stabili su quelli nuovi. Il termine migliora anche il condizionamento, perché aggiunge $2\alpha$ a ogni autovalore dell'hessiana.
+@ **What to make small.** The function to be minimised is a declaration of intent. In models that learn from data a term penalising large parameters is often added, $E+\alpha\sum w_i^2$: we give up some precision on the known data in exchange for more stable answers on new ones. The term also improves the conditioning, because it adds $2\alpha$ to every eigenvalue of the Hessian.
+::: approfondimento Quando un indicatore diventa un obiettivo ¦ When a measure becomes a target
+Una celebre fabbrica di chiodi delle vignette sovietiche, premiata per il numero di pezzi, produceva spilli minuscoli; premiata per il peso, un solo chiodo enorme. L'economista Charles Goodhart formulò nel 1975 l'osservazione che porta il suo nome: una regolarità statistica tende a crollare quando la si usa per controllare. Chi ottimizza sa perché. Il minimo di una funzione si trova sfruttando tutto ciò che la funzione ha dimenticato di dire. Un algoritmo che massimizza i minuti passati su un'applicazione trova i minuti, e tace sul resto. Prima di scegliere il metodo conviene quindi chiedersi: se questa grandezza diventasse perfetta, sarei contento? Che cosa peggiorerebbe intanto? Le risposte diventano vincoli, e i vincoli hanno un moltiplicatore che dice quanto costano.
+@ A celebrated nail factory of Soviet cartoons, rewarded for the number of pieces, produced tiny pins; rewarded for weight, a single enormous nail. The economist Charles Goodhart formulated in 1975 the observation that bears his name: a statistical regularity tends to collapse when it is used for control. Whoever optimises knows why. The minimum of a function is found by exploiting everything the function forgot to say. An algorithm that maximises the minutes spent on an application finds the minutes, and is silent about the rest. Before choosing the method, then, it pays to ask: if this quantity became perfect, would I be happy? What would get worse meanwhile? The answers become constraints, and the constraints have a multiplier that says how much they cost.
+:::
+
+# dimostrazione
+**Il limite sul passo.** Nelle direzioni degli autovettori di $H$ una quadratica è $\tfrac12\sum\mu_iz_i^2$, e la discesa le tratta separatamente: $z_i\leftarrow(1-\eta\mu_i)\,z_i$. Si converge se $|1-\eta\mu_i|<1$ per ogni $i$, cioè $\eta<\tfrac2{\mu_i}$; la condizione più severa è quella di $M$. $\square$
+@ **The limit on the step.** In the directions of the eigenvectors of $H$ a quadratic is $\tfrac12\sum\mu_iz_i^2$, and the descent treats them separately: $z_i\leftarrow(1-\eta\mu_i)\,z_i$. We converge if $|1-\eta\mu_i|<1$ for every $i$, that is $\eta<\tfrac2{\mu_i}$; the most severe condition is that of $M$. $\square$
+**Il passo migliore.** Il fattore peggiore è $\max(|1-\eta m|,|1-\eta M|)$. Crescendo $\eta$ il primo cala e il secondo, oltre $\tfrac1M$, cresce: il massimo è più piccolo quando sono uguali, $1-\eta m=\eta M-1$, cioè $\eta=\tfrac2{m+M}$. Il fattore diventa $\tfrac{M-m}{M+m}=\tfrac{\kappa-1}{\kappa+1}$. $\square$
+@ **The best step.** The worst factor is $\max(|1-\eta m|,|1-\eta M|)$. As $\eta$ grows the first falls and the second, beyond $\tfrac1M$, grows: the maximum is smallest when they are equal, $1-\eta m=\eta M-1$, that is $\eta=\tfrac2{m+M}$. The factor becomes $\tfrac{M-m}{M+m}=\tfrac{\kappa-1}{\kappa+1}$. $\square$
+
+# esempi
+::: esempio Quanti passi servono ¦ How many steps are needed
+Con $\kappa=100$, quanti passi di discesa ben regolata riducono l'errore di un milione di volte?
+@ With $\kappa=100$, how many steps of well-tuned descent reduce the error a million times?
+**Il fattore.** $\tfrac{99}{101}=0{,}9802$ per passo.
+@ **The factor.** $\tfrac{99}{101}=0.9802$ per step.
+**I passi.** $\tfrac{\ln10^6}{-\ln0{,}9802}=\tfrac{13{,}8}{0{,}0200}\approx691$.
+@ **The steps.** $\tfrac{\ln10^6}{-\ln0.9802}=\tfrac{13.8}{0.0200}\approx691$.
+**La regola.** Per $\kappa$ grande il numero di passi è circa $\tfrac\kappa2\ln\tfrac1\varepsilon$. Riscalare i dati, che può portare $\kappa$ da $100$ a $2$, vale più di un calcolatore cinquanta volte più veloce.
+@ **The rule.** For large $\kappa$ the number of steps is about $\tfrac\kappa2\ln\tfrac1\varepsilon$. Rescaling the data, which can take $\kappa$ from $100$ to $2$, is worth more than a computer fifty times faster.
+:::
+::: esempio Dosare un concime ¦ Dosing a fertiliser
+Un campo rende $R=40+0{,}8x-0{,}004x^2$ quintali con $x$ chili di concime. Il grano vale $25$ euro al quintale, il concime $2$ euro al chilo, e oltre $80$ chili l'acqua di falda ne risente. Quanto metterne?
+@ A field yields $R=40+0.8x-0.004x^2$ quintals with $x$ kilos of fertiliser. Wheat is worth $25$ euros per quintal, fertiliser $2$ euros per kilo, and beyond $80$ kilos the ground water suffers. How much should be used?
+**Massimizzare la resa.** $0{,}8-0{,}008x=0$: $100$ chili. È la risposta alla domanda sbagliata.
+@ **Maximising the yield.** $0.8-0.008x=0$: $100$ kilos. It is the answer to the wrong question.
+**Massimizzare il guadagno.** $25(0{,}8-0{,}008x)=2$: $x=90$.
+@ **Maximising the profit.** $25(0.8-0.008x)=2$: $x=90$.
+**Con il vincolo.** $x\le80$ è attivo: si mettono $80$ chili, e $\lambda=25(0{,}8-0{,}64)-2=2$ euro al chilo è ciò a cui si rinuncia per proteggere la falda. Con quel numero si può discutere: è il prezzo implicito della tutela.
+@ **With the constraint.** $x\le80$ is active: we use $80$ kilos, and $\lambda=25(0.8-0.64)-2=2$ euros per kilo is what we give up to protect the ground water. With that number we can have a discussion: it is the implicit price of protection.
+:::
+Il programma conta i passi della discesa semplice e di quella con inerzia, entrambe con i parametri migliori, al crescere di $\kappa$.
+@ The program counts the steps of the plain descent and of the one with momentum, both with the best parameters, as $\kappa$ grows.
+```python La radice che fa risparmiare ¦ The square root that saves
+from math import hypot, sqrt
+
+def ⟦passi¦steps⟧(k, eta, beta):
+    x, y, vx, vy, n = 1.0, 1.0, 0.0, 0.0, 0
+    while hypot(x, y) > 1e-6:
+        vx, vy = beta * vx - eta * x, beta * vy - eta * k * y
+        x, y, n = x + vx, y + vy, n + 1
+    return n
+
+print("kappa  ⟦semplice  inerzia¦   plain  momentum⟧")
+for k in (10, 100, 1000, 10000):
+    r = sqrt(k)
+    ⟦semplice¦plain⟧ = ⟦passi¦steps⟧(k, 2 / (1 + k), 0)
+    ⟦inerzia¦momentum⟧ = ⟦passi¦steps⟧(k, (2 / (1 + r)) ** 2, ((r - 1) / (r + 1)) ** 2)
+    print(f"{k:5}  {⟦semplice¦plain⟧:8}  {⟦inerzia¦momentum⟧:7}")
+>>> uscita
+⟦kappa  semplice  inerzia¦kappa     plain  momentum⟧
+   10        71       27
+  100       709       95
+ 1000      7082      321
+10000     70811     1074
+```
+Moltiplicando $\kappa$ per dieci la prima colonna si moltiplica per dieci, la seconda per circa tre.
+@ Multiplying $\kappa$ by ten the first column is multiplied by ten, the second by about three.
+
+# errori
+::: errore Accusare il modello quando è colpa delle unità ¦ Blaming the model when the units are at fault
+Se una variabile va da $0$ a $1$ e un'altra da $0$ a $100\,000$, la valle è strettissima. Prima di cambiare algoritmo si portano le variabili alla stessa scala.
+@ If one variable goes from $0$ to $1$ and another from $0$ to $100\,000$, the valley is extremely narrow. Before changing algorithm we bring the variables to the same scale.
+:::
+::: errore Fermarsi quando il valore smette di calare ¦ Stopping when the value stops falling
+Un altopiano somiglia a un arrivo. Si controlla la lunghezza del gradiente, e quando si può si riparte da altri punti.
+@ A plateau looks like an arrival. We check the length of the gradient, and when possible restart from other points.
+:::
+::: errore Ottimizzare fino all'ultimo decimale una funzione incerta ¦ Optimising an uncertain function to the last decimal
+Se i dati hanno un errore del $5\%$, trovare il minimo con sei cifre è fatica sprecata. Vicino al fondo la funzione è piatta: soluzioni un po' diverse valgono quasi lo stesso, e si può scegliere fra loro con altri criteri.
+@ If the data have an error of $5\%$, finding the minimum to six digits is wasted effort. Near the bottom the function is flat: slightly different solutions are worth almost the same, and we can choose among them with other criteria.
+:::
+
+# esercizi
+::: esercizio Il passo ammesso ¦ The allowed step [base]
+Per $f=3x^2+\tfrac12y^2$ trova l'hessiana, $\kappa$, il passo massimo e quello migliore.
+@ For $f=3x^2+\tfrac12y^2$ find the Hessian, $\kappa$, the largest step and the best one.
+>>> soluzione
+**L'hessiana.** Diagonale, con $6$ e $1$: $\kappa=6$.
+@ **The Hessian.** Diagonal, with $6$ and $1$: $\kappa=6$.
+---
+**I passi.** Convergenza per $\eta<\tfrac13$. Il migliore è $\tfrac27=0{,}286$, con fattore $\tfrac57$ a ogni passo.
+@ **The steps.** Convergence for $\eta<\tfrac13$. The best is $\tfrac27=0.286$, with factor $\tfrac57$ at every step.
+:::
+::: esercizio Un passo di Newton ¦ One step of Newton [base]
+Per $f=x^2+xy+2y^2-7y$ fai un passo di Newton da $(0,0)$. Perché è l'ultimo?
+@ For $f=x^2+xy+2y^2-7y$ take a Newton step from $(0,0)$. Why is it the last one?
+>>> soluzione
+**I dati.** $\nabla f(0,0)=(0,-7)$, $H=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $\det H=7$.
+@ **The data.** $\nabla f(0,0)=(0,-7)$, $H=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $\det H=7$.
+---
+**Il passo.** Si risolve $H\mathbf d=(0,7)$: $\mathbf d=\tfrac17(-7,14)=(-1,2)$.
+@ **The step.** Solve $H\mathbf d=(0,7)$: $\mathbf d=\tfrac17(-7,14)=(-1,2)$.
+---
+**L'arrivo.** In $(-1,2)$: $f_x=-2+2=0$, $f_y=-1+8-7=0$. $f$ è quadratica, e il suo sviluppo al secondo ordine è lei stessa.
+@ **The arrival.** At $(-1,2)$: $f_x=-2+2=0$, $f_y=-1+8-7=0$. $f$ is quadratic, and its second order expansion is itself.
+:::
+::: esercizio Riscalare ¦ Rescaling [medio]
+$f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Quale cambio di variabile la rende rotonda? Quanti passi si risparmiano, circa, per ridurre l'errore di mille volte?
+@ $f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Which change of variable makes it round? How many steps are saved, roughly, to reduce the error a thousand times?
+>>> soluzione
+**Il cambio.** $u=100y$: $f=\tfrac12(x^2+u^2)$, con $\kappa=1$.
+@ **The change.** $u=100y$: $f=\tfrac12(x^2+u^2)$, with $\kappa=1$.
+---
+**I passi prima.** Circa $\tfrac{10\,000}2\ln1000\approx34\,500$.
+@ **The steps before.** About $\tfrac{10\,000}2\ln1000\approx34\,500$.
+---
+**I passi dopo.** Con $\eta=1$ uno solo. In pratica le direzioni strette raramente coincidono con gli assi, e serve una rotazione: è l'analisi delle componenti principali.
+@ **The steps after.** With $\eta=1$ just one. In practice the narrow directions rarely coincide with the axes, and a rotation is needed: it is principal component analysis.
+:::
+::: esercizio Penalizzare i parametri ¦ Penalising the parameters [medio]
+Per due dati quasi uguali l'errore è $E=(w_1+w_2-2)^2+(w_1+1{,}01w_2-2{,}02)^2$. Trova il minimo senza penalità, e spiega perché $E+0{,}1(w_1^2+w_2^2)$ dà una risposta più affidabile.
+@ For two almost equal data points the error is $E=(w_1+w_2-2)^2+(w_1+1.01w_2-2.02)^2$. Find the minimum without a penalty, and explain why $E+0.1(w_1^2+w_2^2)$ gives a more reliable answer.
+>>> soluzione
+**Senza penalità.** I due quadrati si annullano insieme: $0{,}01w_2=0{,}02$, $w_2=2$, $w_1=0$. Se il secondo dato fosse $2{,}00$ si avrebbe $w_2=0$, $w_1=2$: un errore dell'$1\%$ capovolge la soluzione.
+@ **Without a penalty.** The two squares vanish together: $0.01w_2=0.02$, $w_2=2$, $w_1=0$. If the second datum were $2.00$ we would have $w_2=0$, $w_1=2$: an error of $1\%$ turns the solution upside down.
+---
+**Il motivo.** Lungo $w_1=-w_2$ la funzione è quasi piatta: un autovalore dell'hessiana è circa $8$, l'altro circa $5\cdot10^{-5}$, e $\kappa$ supera centomila.
+@ **The reason.** Along $w_1=-w_2$ the function is almost flat: one eigenvalue of the Hessian is about $8$, the other about $5\cdot10^{-5}$, and $\kappa$ exceeds a hundred thousand.
+---
+**Con la penalità.** Gli autovalori diventano circa $8{,}2$ e $0{,}2$, $\kappa\approx41$. La soluzione è vicina a $w_1\approx w_2\approx0{,}98$, e cambia di poco se i dati cambiano di poco.
+@ **With the penalty.** The eigenvalues become about $8.2$ and $0.2$, $\kappa\approx41$. The solution is close to $w_1\approx w_2\approx0.98$, and changes little if the data change little.
+:::
+::: esercizio Un gradiente fatto di campioni ¦ A gradient made of samples [avanzato]
+$f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. A ogni passo si sceglie un $a_i$ a caso e si fa $x\leftarrow x-\eta(x-a_i)$. Mostra che in media il passo è quello giusto e trova quanto oscilla $x$ a regime, se gli $a_i$ hanno varianza $\sigma^2$.
+@ $f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. At every step we choose an $a_i$ at random and do $x\leftarrow x-\eta(x-a_i)$. Show that on average the step is the right one and find how much $x$ fluctuates in the long run, if the $a_i$ have variance $\sigma^2$.
+>>> soluzione
+**La media.** La media di $x-a_i$ è $x-\bar a=f'(x)$: la stima è priva di distorsione.
+@ **The mean.** The mean of $x-a_i$ is $x-\bar a=f'(x)$: the estimate is unbiased.
+---
+**La varianza.** Posto $x'=(1-\eta)x+\eta a_i$, con $a_i$ indipendente da $x$: $V'=(1-\eta)^2V+\eta^2\sigma^2$.
+@ **The variance.** With $x'=(1-\eta)x+\eta a_i$, and $a_i$ independent of $x$: $V'=(1-\eta)^2V+\eta^2\sigma^2$.
+---
+**A regime.** $V=\tfrac{\eta}{2-\eta}\sigma^2\approx\tfrac\eta2\sigma^2$. Il punto continua a tremare attorno al minimo, tanto meno quanto più il passo è corto. Per questo il passo si riduce man mano che l'addestramento procede.
+@ **In the long run.** $V=\tfrac{\eta}{2-\eta}\sigma^2\approx\tfrac\eta2\sigma^2$. The point keeps trembling around the minimum, the less so the shorter the step. This is why the step is reduced as the training proceeds.
+:::
+
+# domande
+::: domanda Che cosa dice kappa ¦ What kappa says
+Due problemi hanno $\kappa=2$ e $\kappa=2000$. Che cosa si prevede?
+@ Two problems have $\kappa=2$ and $\kappa=2000$. What do we predict?
+( ) Il secondo ha molti minimi locali. | $\kappa$ descrive la forma della conca, che qui è una sola.
+@ The second has many local minima. | $\kappa$ describes the shape of the bowl, and here there is only one.
+(x) La discesa semplice sul secondo è circa mille volte più lenta. | Il numero di passi cresce in proporzione a $\kappa$.
+@ Plain descent on the second is about a thousand times slower. | The number of steps grows in proportion to $\kappa$.
+( ) Il secondo ha più variabili. | Con due variabili sole $\kappa$ può essere grande quanto si vuole.
+@ The second has more variables. | With only two variables $\kappa$ can be as large as we like.
+:::
+::: domanda A che serve l'inerzia ¦ What momentum is for
+In una valle stretta l'inerzia aiuta perché:
+@ In a narrow valley momentum helps because:
+( ) Trova la direzione dell'autovettore. | Usa soltanto i gradienti passati, senza calcolare autovettori.
+@ It finds the direction of the eigenvector. | It calculates no eigenvector: it uses only past gradients.
+( ) Rende più corti i passi. | Lungo l'asse li allunga.
+@ It makes the steps shorter. | Along the axis it lengthens them.
+(x) I rimbalzi laterali si compensano e l'avanzamento si accumula. | Sommando i passi recenti resta ciò che hanno in comune.
+@ The sideways bounces offset each other and the progress accumulates. | Adding the recent steps leaves what they have in common.
+:::
+::: domanda Il minimo raggiunto ¦ The minimum reached
+Un algoritmo di consegne minimizza i chilometri e trova un piano in cui un autista lavora quattordici ore. Che cosa è andato storto?
+@ A delivery algorithm minimises kilometres and finds a plan in which one driver works fourteen hours. What went wrong?
+( ) L'algoritmo si è fermato in un minimo locale. | Potrebbe avere trovato il migliore in assoluto, secondo ciò che gli è stato chiesto.
+@ The algorithm stopped in a local minimum. | It may have found the best of all, according to what it was asked.
+(x) Mancava un vincolo sulle ore. | La funzione taceva su ciò che conta, e l'ottimo ne ha approfittato.
+@ A constraint on the hours was missing. | The function was silent about what matters, and the optimum took advantage of it.
+( ) Il passo era troppo lungo. | Riguarda come si cerca, e qui è sbagliato che cosa si cerca.
+@ The step was too long. | That concerns how we search, and here what is wrong is what we search for.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il numero di condizionamento misura quanto è stretta la valle e quanti passi serviranno.
+@ The condition number measures how narrow the valley is and how many steps will be needed.
+- Il passo deve stare sotto $\tfrac2M$; riscalare le variabili vale più che scegliere un metodo raffinato.
+@ The step must be below $\tfrac2M$; rescaling the variables is worth more than choosing a refined method.
+- L'inerzia riduce i passi da $\kappa$ a $\sqrt\kappa$.
+@ Momentum reduces the steps from $\kappa$ to $\sqrt\kappa$.
+- La funzione da minimizzare è una scelta: ciò che dimentica viene sacrificato.
+@ The function to minimise is a choice: what it forgets is sacrificed.
+:::
+**Prima di questa lezione**: [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3). Per la retropropagazione: [Errori, reti, temperature](unit:funzioni-di-piu-variabili-4).
+@ **Before this lesson**: [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3). For backpropagation: [Errors, networks, temperatures](unit:funzioni-di-piu-variabili-4).
+**Dopo questa lezione**: [Volumi a fette](unit:integrali-multipli-1).
+@ **After this lesson**: [Volumes in slices](unit:integrali-multipli-1).
+**Per approfondire**: I. Goodfellow, Y. Bengio e A. Courville, *Deep Learning*, il capitolo 8; G. Goh, *Why Momentum Really Works*, Distill, 2017.
+@ **Further reading**: I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, chapter 8; G. Goh, *Why Momentum Really Works*, Distill, 2017.
