@@ -74,9 +74,7 @@ To go from base ten to base two divide by two repeatedly and keep the remainders
 
 | Name | How many bytes | Nearby power |
 |---|---|---|
-
 | kilobyte, kB | $10^3$ | $1\,\text{KiB}=2^{10}=1024$ |
-
 | megabyte, MB | $10^6$ | $1\,\text{MiB}=2^{20}\approx1.05\cdot10^6$ |
 | gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1.07\cdot10^9$ |
 | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1.10\cdot10^{12}$ |

@@ -187,6 +187,8 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
             it.toc.map(t => t.id)
         );
         assert.deepEqual(en.livello, it.livello);
+        for (const f of [l.file, inglese(l.file)])
+            assert.equal(/^\|.*\n\n\|/m.test(leggi(f)), false, `${f}: una tabella spezzata da una riga vuota`);
         const formule = (leggi(l.file).match(/\$[^$\n]+\$/g) || []).length;
         assert.ok(
             Math.min(it.words, en.words) >= 1450 && it.words + formule >= 1800,
