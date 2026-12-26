@@ -14,5 +14,6 @@
  "la destinazione è un numero": "the destination is a number",
  "misura mancante, scrivi QWORD PTR o BYTE PTR davanti a [ ]": "missing size, write QWORD PTR or BYTE PTR before [ ]",
  "divisione per zero": "division by zero",
- "servizio sconosciuto, rax vale {0}": "unknown service, rax is {0}"
+ "servizio sconosciuto, rax vale {0}": "unknown service, rax is {0}",
+ "un nome da solo, scrivi [nome] per il valore e lea per l’indirizzo": "a name on its own, write [name] for the value and lea for the address"
 }

@@ -238,3 +238,122 @@ def anello(en):
         scritta(210, 240, T(en, 'orologio', 'clock'), 'ax', 15, parte='k'),
     ]
     return dict(w=420, h=250, items=it)
+
+
+@fig
+def anatomia(en):
+    it = [
+        scritta(120, 40, 'add', 'force', 26, parte='o'),
+        scritta(192, 40, 'rax', 'force2', 26, parte='d'),
+        scritta(220, 40, ',', 'muted', 26),
+        scritta(258, 40, 'rsi', 'force3', 26, parte='s'),
+        scritta(120, 64, T(en, 'che cosa', 'what'), 'force', 13, parte='o'),
+        scritta(192, 64, T(en, 'dove', 'where'), 'force2', 13, parte='d'),
+        scritta(258, 64, T(en, 'con che cosa', 'with what'), 'force3', 13, parte='s'),
+        freccia(192, 72, 330, 134, 'force2', 1.8, parte='d'),
+        freccia(258, 72, 282, 134, 'force3', 1.8, parte='s'),
+        freccia(120, 72, 150, 134, 'force', 1.8, parte='o'),
+    ]
+    it += caselle(40, 138, 26, ['4', '8'], 'muted', 17, 34)
+    it += caselle(122, 138, 26, ['0', '1'], 'force', 17, 34, parte='o')
+    it += caselle(212, 138, 22, '11', 'muted', 15, 34)
+    it += caselle(256, 138, 22, '110', 'force3', 15, 34, parte='s')
+    it += caselle(322, 138, 22, '000', 'force2', 15, 34, parte='d')
+    it.append(scritta(66, 194, T(en, '64 bit', '64 bits'), 'muted', 13))
+    it.append(scritta(148, 194, T(en, 'somma', 'add'), 'force', 13, parte='o'))
+    it.append(scritta(289, 194, 'rsi = 6', 'force3', 13, parte='s'))
+    it.append(scritta(355, 194, 'rax = 0', 'force2', 13, parte='d'))
+    it.append(scritta(300, 218, '1111 0000 = F0', 'muted', 14))
+    return dict(w=420, h=230, items=it)
+
+
+@fig
+def vettore(en):
+    v, x, lato = ['7', '4', '9', '6'], 62, 72
+    it = []
+    for k, s in sorted(enumerate(v), key=lambda q: q[0] == 2):
+        c, parte = ('force2', 'e') if k == 2 else ('muted', 'v')
+        it += caselle(x + k * lato, 74, lato, [s], c, 20, 42, parte=parte)
+        it.append(scritta(x + (k + 0.5) * lato, 136, f'{4096 + 8 * k}', 'muted', 14))
+    it.append(freccia(x, 34, x, 70, 'force', 2.4, parte='b'))
+    it.append(scritta(x, 26, 'rdi = 4096', 'force', 16, parte='b'))
+    it.append(freccia(x + 4, 160, x + 2 * lato - 4, 160, 'force3', 2.4, parte='i'))
+    it.append(scritta(x + lato, 182, 'rcx = 2,  2 · 8 = 16', 'force3', 15, parte='i'))
+    it.append(freccia(x + 2.5 * lato, 34, x + 2.5 * lato, 70, 'force2', 2.4, parte='e'))
+    it.append(scritta(x + 2.5 * lato + 6, 26, '[rdi + 8*rcx] = 9', 'force2', 16, parte='e'))
+    return dict(w=420, h=196, items=it)
+
+
+@fig
+def cornici(en):
+    it = []
+    colonne = [
+        (T(en, 'prima', 'before'), []),
+        (
+            T(en, 'dopo call', 'after call'),
+            [(T(en, 'ritorno', 'return'), 'force', 'r')],
+        ),
+        (
+            T(en, 'al lavoro', 'working'),
+            [
+                (T(en, 'ritorno', 'return'), 'force', 'r'),
+                (T(en, 'rbx salvo', 'saved rbx'), 'force3', 's'),
+                (T(en, 'locale', 'local'), 'force2', 'l'),
+            ],
+        ),
+        (T(en, 'dopo ret', 'after ret'), []),
+    ]
+    for k, (titolo, celle) in enumerate(colonne):
+        x = 12 + k * 102
+        it.append(scritta(x + 45, 24, titolo, 'ax', 15))
+        it.append(dict(t='rect', p=[x, 40, 90, 34], c='muted', o=0.18))
+        it.append(riquadro(x, 40, 90, 34, 'muted', 1.4))
+        it.append(scritta(x + 45, 62, T(en, 'chi chiama', 'the caller'), 'ax', 13))
+        for j, (s, c, parte) in enumerate(celle):
+            y = 74 + j * 34
+            it.append(riquadro(x, y, 90, 34, c, 2, parte=parte))
+            it.append(scritta(x + 45, y + 22, s, c, 14, parte=parte))
+        y = 74 + 34 * len(celle)
+        it.append(freccia(x + 45, y + 30, x + 45, y + 3, 'force4', 2, parte='p'))
+        it.append(scritta(x + 45, y + 46, 'rsp', 'force4', 14, parte='p'))
+    return dict(w=420, h=232, items=it)
+
+
+@fig
+def condotta(en):
+    fasi = [T(en, 'leggi', 'fetch'), T(en, 'decifra', 'decode'), T(en, 'esegui', 'execute'), T(en, 'scrivi', 'write')]
+    x0, y0, W, H = 118, 40, 33, 30
+    it = []
+    nomi = ['cmp', 'jl', '?', '?', T(en, 'giusta', 'right')]
+    for t in range(9):
+        it.append(scritta(x0 + (t + 0.5) * W, 28, str(t + 1), 'muted', 14))
+    for r, nome in enumerate(nomi):
+        sbagliata = nome == '?'
+        c = 'force4' if sbagliata else 'force'
+        parte = 'x' if sbagliata else 'g' if r == 4 else 'c'
+        it.append(
+            scritta(
+                14,
+                y0 + r * H + 21,
+                nome if not sbagliata else T(en, 'indovinata', 'guessed'),
+                c,
+                15,
+                a='start',
+                parte=parte,
+            )
+        )
+        for f in range(4):
+            t = r + f
+            if sbagliata and t > 3:
+                continue
+            it.append(riquadro(x0 + t * W + 1, y0 + r * H + 3, W - 2, H - 6, c, 2, parte=parte))
+            it.append(
+                scritta(x0 + (t + 0.5) * W, y0 + r * H + 20, 'LDES'[f] if not en else 'FDEW'[f], c, 14, parte=parte)
+            )
+    it.append(linea(x0 + 4 * W, 34, x0 + 4 * W, 196, c='force3', w=2, dash=True, parte='s'))
+    it.append(
+        scritta(x0 + 4 * W + 6, 208, T(en, 'qui si sa dove andare', 'here the way is known'), 'force3', 14, parte='s')
+    )
+    iniziali = '  '.join(f'{i} = {f}' for i, f in zip('LDES' if not en else 'FDEW', fasi, strict=True))
+    it.append(scritta(210, 236, iniziali, 'muted', 14))
+    return dict(w=420, h=248, items=it)

@@ -1,0 +1,293 @@
+unit: istruzioni-e-assembly-3
+titolo: Chiamare una funzione ¦ Calling a function
+sottotitolo: La pila ricorda dove tornare, e un accordo dice a chi appartengono i registri ¦ The stack remembers where to return, and an agreement says to whom the registers belong
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La strada del ritorno ¦ The way back
+Una funzione che calcola il massimo fra due numeri viene chiamata da cento punti diversi di un programma. Ogni volta, finito il lavoro, deve tornare proprio al punto da cui è stata chiamata. Come fa a saperlo? E se la funzione ne chiama un'altra, che ne chiama un'altra ancora, o se chiama se stessa?
+@ A function that calculates the maximum of two numbers is called from a hundred different points of a program. Every time, once its work is done, it must return exactly to the point from which it was called. How does it know? And if the function calls another, which calls yet another, or if it calls itself?
+:::
+Un salto normale dimentica da dove è partito. Serve lasciare un biglietto con la via del ritorno, e i biglietti in attesa possono essere molti. Per fortuna si leggono sempre nello stesso ordine: per primo l'ultimo lasciato.
+@ An ordinary jump forgets where it started. We need to leave a note with the way back, and there can be many notes waiting. Fortunately they are always read in the same order: the last one left is the first.
+
+# idea
+::: idea Un vassoio di piatti ¦ A stack of plates
+Chi cucina due cose insieme mette in pausa la prima, comincia la seconda, la finisce e riprende la prima da dove l'aveva lasciata. Se durante la seconda ne arriva una terza, si fa lo stesso. I lavori in sospeso si impilano: l'ultimo messo in pausa è il primo ripreso. In un processore il vassoio è una zona di memoria chiamata **pila**, e un registro, `rsp`, indica il piatto in cima.
+@ Someone cooking two things at once pauses the first, starts the second, finishes it and resumes the first from where they had left it. If during the second a third arrives, the same is done. The pending jobs pile up: the last one paused is the first resumed. In a processor the pile is an area of memory called the **stack**, and a register, `rsp`, points to the plate on top.
+:::
+Due mosse bastano per tutto: `push` posa un valore in cima, `pop` lo riprende. Chiamare una funzione vuol dire posare l'indirizzo del ritorno e saltare. Tornare vuol dire riprendere quell'indirizzo e saltarci.
+@ Two moves are enough for everything: `push` places a value on top, `pop` takes it back. Calling a function means placing the return address and jumping. Returning means taking that address back and jumping to it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una pila di piatti cresce verso l'alto. Questa cresce verso gli indirizzi **bassi**: a ogni `push` il registro `rsp` diminuisce di $8$.
+@ A stack of plates grows upwards. This one grows towards the **low** addresses: at every `push` register `rsp` decreases by $8$.
+- I piatti in mezzo sono irraggiungibili. Qui la pila è memoria come l'altra, e una funzione legge e scrive dove vuole, per esempio a `[rsp + 16]`.
+@ The plates in the middle are out of reach. Here the stack is memory like the rest, and a function reads and writes where it likes, for example at `[rsp + 16]`.
+
+# esperimento
+::: previsione Quanti piatti ¦ How many plates
+Una funzione calcola $n!$ chiamando se stessa con $n-1$, fino a $1$. Prima di ogni chiamata posa anche il proprio $n$. Partendo da $n=4$, quanti valori ci sono sulla pila nel momento più alto?
+@ A function calculates $n!$ by calling itself with $n-1$, down to $1$. Before every call it also places its own $n$. Starting from $n=4$, how many values are on the stack at the highest moment?
+( ) $1$, perché la funzione è una sola.
+@ $1$, because the function is only one.
+( ) $4$
+@ $4$
+(x) $7$
+@ $7$
+( ) $24$, come il risultato.
+@ $24$, like the result.
+>>> esito
+Le chiamate aperte insieme sono quattro, per $n=4,3,2,1$, e ognuna ha il suo indirizzo di ritorno. Le prime tre hanno posato anche il loro $n$: $4+3=7$. Poi la pila si svuota in ordine inverso, e il prodotto si forma al ritorno.
+@ The calls open together are four, for $n=4,3,2,1$, and each has its return address. The first three have also placed their $n$: $4+3=7$. Then the stack empties in reverse order, and the product is formed on the way back.
+:::
+::: laboratorio processore
+{"scelte":[{"nome":"⟦una chiamata¦one call⟧","codice":["mov rdi, 6","call ⟦quadrato¦square⟧","mov rbx, rax","jmp ⟦fine¦done⟧","⟦quadrato¦square⟧:","mov rax, rdi","imul rax, rdi","ret","⟦fine¦done⟧:","nop"],"registri":{}},{"nome":"⟦il fattoriale di quattro¦the factorial of four⟧","codice":["mov rdi, 4","call ⟦fatt¦fact⟧","jmp ⟦fine¦done⟧","⟦fatt¦fact⟧:","cmp rdi, 1","jg ⟦altro¦more⟧","mov rax, 1","ret","⟦altro¦more⟧:","push rdi","dec rdi","call ⟦fatt¦fact⟧","pop rdi","imul rax, rdi","ret","⟦fine¦done⟧:","nop"],"registri":{}}]}
+---
+Guarda la pila mentre avanzi. Nel primo esempio, che cosa vi compare al momento di `call`? E che cosa succede a `ret`? Nel secondo conta le celle nel punto più alto, poi segui `rax` durante la discesa. Togli `push rdi` e `pop rdi`: quale risultato esce, e perché?
+@ Watch the stack as you go on. In the first example, what appears there at the moment of `call`? And what happens at `ret`? In the second count the cells at the highest point, then follow `rax` during the descent. Remove `push rdi` and `pop rdi`: which result comes out, and why?
+:::
+Togliendo il salvataggio il risultato è $1$. Ogni chiamata usa lo stesso registro `rdi`, e quando le funzioni ritornano vi trovano l'$1$ lasciato dall'ultima. La pila serve anche a questo: dare a ogni chiamata una copia **sua** dei valori.
+@ Removing the saving the result is $1$. Every call uses the same register `rdi`, and when the functions return they find in it the $1$ left by the last one. The stack serves this purpose too: giving every call **its own** copy of the values.
+
+# formalismo
+::: definizione Pila, chiamata, ritorno ¦ Stack, call, return
+- `push a`: `rsp` $\leftarrow$ `rsp` $-8$, poi $a$ si scrive a `[rsp]`.
+@ `push a`: `rsp` $\leftarrow$ `rsp` $-8$, then $a$ is written at `[rsp]`.
+- `pop a`: $a$ riceve `[rsp]`, poi `rsp` $\leftarrow$ `rsp` $+8$.
+@ `pop a`: $a$ receives `[rsp]`, then `rsp` $\leftarrow$ `rsp` $+8$.
+- `call f`: posa sulla pila l'indirizzo dell'istruzione **seguente** e salta a $f$.
+@ `call f`: places on the stack the address of the **following** instruction and jumps to $f$.
+- `ret`: toglie dalla pila un indirizzo e ci salta.
+@ `ret`: takes an address off the stack and jumps to it.
+:::
+Lo spazio che una chiamata occupa sulla pila è la sua **cornice**: l'indirizzo di ritorno, i registri salvati, le variabili locali. Per averne posto in più si abbassa `rsp`, con `sub rsp, 32`, e prima di tornare lo si rialza della stessa quantità.
+@ The space that a call occupies on the stack is its **frame**: the return address, the saved registers, the local variables. To get more room `rsp` is lowered, with `sub rsp, 32`, and before returning it is raised by the same amount.
+::: lettura Una cornice che nasce e sparisce ¦ A frame that is born and disappears
+{{fig:cornici}}
+---
+$$\parte{p}{\texttt{rsp}}\qquad\parte{r}{\texttt{call}\leftrightarrow\texttt{ret}}\qquad\parte{s}{\texttt{push rbx}\leftrightarrow\texttt{pop rbx}}\qquad\parte{l}{\texttt{sub}\leftrightarrow\texttt{add}}$$
+[p] $\texttt{rsp}$ : la cima della pila, che qui è disegnata in basso perché gli indirizzi calano scendendo
+@ the top of the stack, drawn here at the bottom because addresses decrease going down
+[r] $\texttt{call}\leftrightarrow\texttt{ret}$ : l'indirizzo di ritorno: `call` lo posa, `ret` lo riprende
+@ the return address: `call` places it, `ret` takes it back
+[s] $\texttt{rbx}$ : il valore che apparteneva a chi chiama, messo al sicuro
+@ the value that belonged to the caller, put in a safe place
+[l] $\texttt{sub}\leftrightarrow\texttt{add}$ : posto per le variabili locali, restituito prima di uscire
+@ room for the local variables, given back before leaving
+:::
+Resta da dividersi i registri. Una funzione scritta in un linguaggio deve poterne chiamare una scritta in un altro, e quindi l'accordo è lo stesso per tutti. Su Linux e macOS, per x86-64, dice così.
+@ It remains to share out the registers. A function written in one language must be able to call one written in another, and hence the agreement is the same for everybody. On Linux and macOS, for x86-64, it says this.
+| Ruolo | Registri |
+@ | Role | Registers |
+|---|---|
+| i primi sei argomenti | `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` |
+@ | the first six arguments | `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` |
+| il risultato | `rax` |
+@ | the result | `rax` |
+| da restituire come si sono trovati | `rbx`, `rbp`, `r12`, `r13`, `r14`, `r15`, `rsp` |
+@ | to be returned as they were found | `rbx`, `rbp`, `r12`, `r13`, `r14`, `r15`, `rsp` |
+| liberi: la funzione chiamata può rovinarli | tutti gli altri |
+@ | free: the called function may ruin them | all the others |
+C'è anche una regola di allineamento: al momento di ogni `call` il numero in `rsp` dev'essere multiplo di $16$. Nei nostri esempi la trascuriamo, perché nessuna delle funzioni usa istruzioni che la richiedono; in un programma vero va rispettata.
+@ There is also an alignment rule: at the moment of every `call` the number in `rsp` must be a multiple of $16$. In our examples we neglect it, because none of the functions uses instructions that require it; in a real program it must be respected.
+::: legge Come si scrive una funzione ¦ How a function is written
+- **Entrata.** Si posano con `push` i registri da restituire che si vogliono usare, e si fa posto alle variabili locali.
+@ **Entry.** `push` the registers to be returned that you want to use, and make room for the local variables.
+- **Corpo.** Prima di chiamare un'altra funzione si mettono al sicuro i valori che servono dopo: in un registro da restituire, oppure sulla pila.
+@ **Body.** Before calling another function put in a safe place the values needed afterwards: in a register to be returned, or on the stack.
+- **Uscita.** Il risultato va in `rax`, si toglie il posto locale, si riprendono i registri in ordine **inverso**, poi `ret`.
+@ **Exit.** The result goes into `rax`, the local room is removed, the registers are taken back in **reverse** order, then `ret`.
+:::
+::: approfondimento Quando il biglietto viene riscritto ¦ When the note is rewritten
+L'indirizzo di ritorno sta nella stessa memoria delle variabili locali. Se una funzione copia un testo in uno spazio locale di $64$ byte senza controllarne la lunghezza, un testo più lungo prosegue oltre e **riscrive il biglietto**: al momento di `ret` il programma salta dove dice il testo. Nel novembre del 1988 il primo programma che si diffuse da solo su migliaia di computer in rete sfruttava, fra gli altri, un errore di questo tipo. Le difese di oggi sono parecchie: un valore segreto posato accanto all'indirizzo e controllato prima di tornare; la pila segnata come zona da cui è vietato eseguire istruzioni; una seconda pila, custodita dal processore, con le sole vie del ritorno. La prima difesa resta controllare la lunghezza, e i linguaggi più recenti lo fanno da soli.
+@ The return address is in the same memory as the local variables. If a function copies a text into a local space of $64$ bytes without checking its length, a longer text goes on past the end and **rewrites the note**: at the moment of `ret` the program jumps where the text says. In November 1988 the first program that spread by itself over thousands of networked computers exploited, among others, a mistake of this kind. Today's defences are several: a secret value placed next to the address and checked before returning; the stack marked as an area from which executing instructions is forbidden; a second stack, kept by the processor, with the ways back alone. The first defence remains checking the length, and the more recent languages do it by themselves.
+:::
+
+# dimostrazione
+**Il ritorno è quello giusto.** Diciamo che una funzione è **educata** se a `ret` il registro `rsp` ha lo stesso valore dell'entrata e la cella che indica è rimasta intatta. Si dimostra che, se tutte sono educate, ogni `ret` torna subito dopo la `call` corrispondente.
+@ **The return is the right one.** Let us say that a function is **polite** if at `ret` register `rsp` has the same value as at entry and the cell it points to is untouched. We prove that, if all are polite, every `ret` returns right after the corresponding `call`.
+Per induzione sulla profondità delle chiamate annidate. Una funzione che non chiama nessuno trova a `[rsp]` ciò che la sua `call` ha posato, l'indirizzo dell'istruzione seguente, e lì salta. Se una funzione ne chiama altre, ciascuna di loro, per l'ipotesi, torna al posto giusto e lascia `rsp` com'era prima della sua `call`. Le celle più in alto, compreso l'indirizzo di ritorno della prima, restano intatte, perché ogni cornice sta più in basso. Alla fine la prima funzione si trova nel caso semplice. $\square$
+@ By induction on the depth of the nested calls. A function that calls nobody finds at `[rsp]` what its `call` placed, the address of the following instruction, and jumps there. If a function calls others, each of them, by hypothesis, returns to the right place and leaves `rsp` as it was before its `call`. The cells higher up, including the return address of the first, stay untouched, because every frame lies further down. At the end the first function is in the simple case. $\square$
+**La ricorsione non è speciale.** L'argomento non chiede che le funzioni siano diverse. Una chiamata a se stessa crea una cornice nuova come ogni altra, e basta che la profondità sia finita. $\square$
+@ **Recursion is nothing special.** The argument does not ask the functions to be different. A call to itself creates a new frame like any other, and it is enough that the depth be finite. $\square$
+
+# esempi
+::: esempio Una somma di quadrati ¦ A sum of squares
+Scrivi una funzione che riceve $a$ in `rdi` e $b$ in `rsi` e restituisce $a^2+b^2$, chiamando due volte `quadrato`.
+@ Write a function that receives $a$ in `rdi` and $b$ in `rsi` and returns $a^2+b^2$, calling `square` twice.
+**Che cosa va messo al sicuro.** Dopo la prima chiamata servono ancora $b$ e il primo risultato. `quadrato` può rovinare `rsi` e `rax`. Usiamo `rbx`, dopo averlo salvato.
+@ **What must be put in a safe place.** After the first call $b$ and the first result are still needed. `square` may ruin `rsi` and `rax`. We use `rbx`, after saving it.
+**Il percorso.** $b$ in `rbx`; prima chiamata; il risultato si posa sulla pila; $b$ torna in `rdi`; seconda chiamata; si riprende il primo e si somma; si restituisce `rbx`.
+@ **The path.** $b$ into `rbx`; first call; the result is placed on the stack; $b$ goes back into `rdi`; second call; the first is taken back and added; `rbx` is returned.
+:::
+```asm Una funzione che ne chiama un'altra ¦ A function that calls another
+# rdi = 3, rsi = 4, rbx = 99
+call ⟦somma¦sum⟧
+sub rbx, 99              # ⟦zero se rbx è tornato com'era¦zero if rbx is back as it was⟧
+add rax, rbx
+jmp ⟦fine¦done⟧
+
+⟦somma¦sum⟧:
+push rbx                 # ⟦appartiene a chi chiama¦it belongs to the caller⟧
+mov rbx, rsi
+call ⟦quadrato¦square⟧
+push rax                 # ⟦il primo quadrato¦the first square⟧
+mov rdi, rbx
+call ⟦quadrato¦square⟧
+pop rcx
+add rax, rcx
+pop rbx
+ret
+
+⟦quadrato¦square⟧:
+mov rax, rdi
+imul rax, rdi
+ret
+
+⟦fine¦done⟧:
+nop
+>>> uscita
+rax = 25
+```
+Il risultato è $25$, e la seconda riga controlla l'educazione: se `rbx` fosse stato rovinato la somma sarebbe un'altra.
+@ The result is $25$, and the second line checks the politeness: if `rbx` had been ruined the sum would be another.
+::: esempio Quanto scende la pila ¦ How far the stack goes down
+Una funzione ricorsiva occupa $48$ byte per chiamata, ritorno compreso. Lo spazio tipico per la pila di un programma è $8$ MiB. Fino a che profondità può arrivare?
+@ A recursive function occupies $48$ bytes per call, return included. The typical room for the stack of a program is $8$ MiB. How deep can it go?
+**Il conto.** $8\cdot2^{20}/48\approx174\,000$ chiamate annidate.
+@ **The count.** $8\cdot2^{20}/48\approx174\,000$ nested calls.
+**Che cosa succede oltre.** `rsp` esce dalla zona permessa, il processore segnala un accesso proibito e il sistema chiude il programma: è il famoso traboccamento della pila.
+@ **What happens beyond.** `rsp` leaves the permitted area, the processor reports a forbidden access and the system closes the program: it is the famous stack overflow.
+**Il rimedio.** Se la chiamata ricorsiva è l'ultima cosa che la funzione fa, la sua cornice ormai è inutile, e `call` seguita da `ret` si può sostituire con un `jmp`. La ricorsione diventa un ciclo e la pila resta ferma.
+@ **The remedy.** If the recursive call is the last thing the function does, its frame is useless by now, and `call` followed by `ret` can be replaced by a `jmp`. The recursion becomes a loop and the stack stays still.
+:::
+
+# errori
+::: errore Riprendere i registri nell'ordine sbagliato ¦ Taking the registers back in the wrong order
+Dopo `push rbx`, `push r12` bisogna scrivere `pop r12`, `pop rbx`. Con l'ordine uguale i due valori si scambiano, la funzione dà il risultato giusto, e a sbagliare più tardi è chi l'ha chiamata.
+@ After `push rbx`, `push r12` we must write `pop r12`, `pop rbx`. With the same order the two values are exchanged, the function gives the right result, and it is the caller who goes wrong later.
+:::
+::: errore Lasciare un piatto di troppo ¦ Leaving one plate too many
+Un `push` senza il suo `pop` fa trovare a `ret` un dato al posto dell'indirizzo, e il programma salta in un punto qualunque. L'errore si manifesta lontano dalla sua causa: contare le entrate e le uscite è la prima verifica.
+@ A `push` without its `pop` makes `ret` find a datum in place of the address, and the program jumps to an arbitrary point. The mistake shows up far from its cause: counting the entries and the exits is the first check.
+:::
+::: errore Fidarsi di un registro libero dopo una chiamata ¦ Trusting a free register after a call
+Un contatore tenuto in `rcx` sopravvive a `quadrato`, che lo lascia stare. Sostituendo `quadrato` con un'altra funzione il ciclo impazzisce. L'accordo vale più di ciò che si osserva: se il registro è nella lista dei liberi, dopo una chiamata va considerato perso.
+@ A counter kept in `rcx` survives `square`, which leaves it alone. Replacing `square` with another function the loop goes mad. The agreement counts more than what is observed: if the register is in the list of the free ones, after a call it is to be considered lost.
+:::
+
+# esercizi
+::: esercizio Posare e riprendere ¦ Placing and taking back [base]
+Con `rax` $=1$ e `rbx` $=2$ si eseguono `push rax`, `push rbx`, `pop rax`, `pop rbx`. Che cosa contengono i registri? E di quanto è cambiato `rsp`?
+@ With `rax` $=1$ and `rbx` $=2$ we execute `push rax`, `push rbx`, `pop rax`, `pop rbx`. What do the registers contain? And by how much has `rsp` changed?
+>>> soluzione
+**I registri.** Il primo `pop` riprende l'ultimo posato, $2$, e lo mette in `rax`. Il secondo mette $1$ in `rbx`: uno scambio.
+@ **The registers.** The first `pop` takes back the last one placed, $2$, and puts it into `rax`. The second puts $1$ into `rbx`: an exchange.
+---
+**La pila.** Due discese e due risalite di $8$: `rsp` è tornato com'era.
+@ **The stack.** Two descents and two ascents of $8$: `rsp` is back as it was.
+:::
+::: esercizio Chi salva che cosa ¦ Who saves what [base]
+Una funzione usa `rax`, `rcx`, `r12` e `r13` e non chiama nessuno. Quali registri deve salvare? In quali trova i suoi due argomenti?
+@ A function uses `rax`, `rcx`, `r12` and `r13` and calls nobody. Which registers must it save? In which does it find its two arguments?
+>>> soluzione
+**Da salvare.** `r12` e `r13`, che vanno restituiti come si sono trovati. `rax` e `rcx` sono liberi.
+@ **To be saved.** `r12` and `r13`, which must be returned as they were found. `rax` and `rcx` are free.
+---
+**Gli argomenti.** In `rdi` e `rsi`.
+@ **The arguments.** In `rdi` and `rsi`.
+:::
+::: esercizio Il massimo di tre ¦ The maximum of three [medio]
+La funzione `max` restituisce il più grande fra `rdi` e `rsi`. Scrivi `max3`, che riceve tre numeri in `rdi`, `rsi`, `rdx` e la chiama due volte.
+@ The function `max` returns the larger of `rdi` and `rsi`. Write `max3`, which receives three numbers in `rdi`, `rsi`, `rdx` and calls it twice.
+>>> soluzione
+**Che cosa serve dopo.** Il terzo numero: `rdx` è un registro libero e va messo al sicuro.
+@ **What is needed afterwards.** The third number: `rdx` is a free register and must be put in a safe place.
+---
+**Il codice.** `push rdx`, `call max`, `mov rdi, rax`, `pop rsi`, `call max`, `ret`. Il risultato è già in `rax`.
+@ **The code.** `push rdx`, `call max`, `mov rdi, rax`, `pop rsi`, `call max`, `ret`. The result is already in `rax`.
+---
+**Un risparmio.** Le ultime due righe si riducono a `jmp max`: tornerà lei a chi ha chiamato.
+@ **A saving.** The last two lines reduce to `jmp max`: it will return to the caller itself.
+:::
+::: esercizio Il costo di Fibonacci ¦ The cost of Fibonacci [medio]
+La funzione $F(n)$ restituisce $n$ se $n<2$, altrimenti chiama $F(n-1)$ e $F(n-2)$ e somma. Quante chiamate servono in tutto per $F(5)$? Quante cornici sono aperte insieme, al massimo? Perché i due numeri sono così diversi?
+@ The function $F(n)$ returns $n$ if $n<2$, otherwise it calls $F(n-1)$ and $F(n-2)$ and adds. How many calls are needed in all for $F(5)$? How many frames are open together, at most? Why are the two numbers so different?
+>>> soluzione
+**Le chiamate.** $C(0)=C(1)=1$ e $C(n)=1+C(n-1)+C(n-2)$: $3,5,9,15$. Quindi $15$.
+@ **The calls.** $C(0)=C(1)=1$ and $C(n)=1+C(n-1)+C(n-2)$: $3,5,9,15$. Hence $15$.
+---
+**Le cornici.** Il ramo più lungo è $5,4,3,2,1$: cinque.
+@ **The frames.** The longest branch is $5,4,3,2,1$: five.
+---
+**Il motivo.** La pila tiene un cammino dell'albero delle chiamate, il tempo li percorre tutti. Il primo cresce come $n$, il secondo come $1{,}618^n$.
+@ **The reason.** The stack holds one path of the tree of calls, time travels them all. The first grows like $n$, the second like $1.618^n$.
+:::
+::: esercizio Togliere la ricorsione ¦ Removing recursion [avanzato]
+La funzione $p(n,r)$ restituisce $r$ se $n=0$, altrimenti $p(n-1,\,n\cdot r)$. Dimostra che $p(n,1)=n!$, spiega perché la sua chiamata ricorsiva si può trasformare in un salto, e scrivi il ciclo con $n$ in `rdi` e $r$ in `rax`. Perché la versione $n!=n\cdot(n-1)!$ non si presta?
+@ The function $p(n,r)$ returns $r$ if $n=0$, otherwise $p(n-1,\,n\cdot r)$. Prove that $p(n,1)=n!$, explain why its recursive call can be turned into a jump, and write the loop with $n$ in `rdi` and $r$ in `rax`. Why does the version $n!=n\cdot(n-1)!$ not lend itself?
+>>> soluzione
+**Il valore.** Si dimostra $p(n,r)=n!\cdot r$ per induzione: $p(0,r)=r$, e $p(n,r)=p(n-1,nr)=(n-1)!\cdot nr=n!\,r$. Con $r=1$ si ha $n!$.
+@ **The value.** We prove $p(n,r)=n!\cdot r$ by induction: $p(0,r)=r$, and $p(n,r)=p(n-1,nr)=(n-1)!\cdot nr=n!\,r$. With $r=1$ we have $n!$.
+---
+**Il salto.** Il risultato della chiamata interna è già quello finale: al ritorno resta soltanto un altro ritorno. La cornice si può riusare, cambiando $n$ e $r$ e tornando all'inizio.
+@ **The jump.** The result of the inner call is already the final one: on return only another return remains. The frame can be reused, changing $n$ and $r$ and going back to the beginning.
+---
+**Il ciclo.** `ciclo: test rdi, rdi`, `je fine`, `imul rax, rdi`, `dec rdi`, `jmp ciclo`, `fine: ret`.
+@ **The loop.** `again: test rdi, rdi`, `je done`, `imul rax, rdi`, `dec rdi`, `jmp again`, `done: ret`.
+---
+**L'altra versione.** Dopo la chiamata deve ancora moltiplicare per $n$, e quindi conservarlo: la cornice serve ancora. L'argomento $r$ in più porta avanti il lavoro che l'altra lascia al ritorno. $\square$
+@ **The other version.** After the call it still has to multiply by $n$, and hence keep it: the frame is still needed. The extra argument $r$ carries forward the work that the other leaves for the way back. $\square$
+:::
+
+# domande
+::: domanda Che cosa posa `call` ¦ What `call` places
+Quale indirizzo finisce sulla pila eseguendo `call f`?
+@ Which address ends up on the stack when `call f` is executed?
+( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
+@ That of the function $f$. | That one is needed for jumping, and is in the instruction.
+(x) Quello dell'istruzione che segue `call`. | È il punto da cui riprendere.
+@ That of the instruction that follows `call`. | It is the point from which to resume.
+( ) Quello di `call` stessa. | Tornando lì la funzione verrebbe chiamata per sempre.
+@ That of `call` itself. | Returning there the function would be called for ever.
+:::
+::: domanda Perché una pila ¦ Why a stack
+Perché gli indirizzi di ritorno si tengono in una pila, e una coda sarebbe inadatta?
+@ Why are return addresses kept in a stack, while a queue would be unsuitable?
+( ) Perché la pila è più veloce da leggere. | Sono la stessa memoria, con la stessa velocità.
+@ Because the stack is faster to read. | They are the same memory, with the same speed.
+( ) Perché le funzioni si chiamano in ordine alfabetico. | L'ordine lo decide il programma mentre gira.
+@ Because the functions are called in alphabetical order. | The order is decided by the program while it runs.
+(x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
+@ Because the last function called is the first to finish. | The caller always waits for the called.
+:::
+::: domanda Un registro da restituire ¦ A register to be returned
+Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne accorge?
+@ A function uses `rbx` without saving it, and its results are right. Who notices?
+(x) Chi l'ha chiamata, se teneva qualcosa in `rbx`. | L'accordo gli garantiva di ritrovarlo intatto.
+@ The caller, if it was keeping something in `rbx`. | The agreement guaranteed it would find it intact.
+( ) La funzione stessa, alla chiamata seguente. | Ricomincia da capo, e `rbx` le serve soltanto durante il lavoro.
+@ The function itself, at the next call. | It starts from scratch, and it needs `rbx` only while working.
+( ) Il processore, che ferma il programma. | Il processore ignora l'accordo: vale fra chi scrive programmi.
+@ The processor, which stops the program. | The processor ignores the agreement: it holds among those who write programs.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- `call` posa la via del ritorno, `ret` la riprende: una pila, perché l'ultimo chiamato finisce per primo.
+@ `call` places the way back, `ret` takes it back: a stack, because the last called finishes first.
+- Ogni chiamata ha la sua cornice, e per questo la ricorsione funziona.
+@ Every call has its own frame, and this is why recursion works.
+- Argomenti in `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`; risultato in `rax`; `rbx`, `rbp`, `r12`–`r15` da restituire.
+@ Arguments in `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`; result in `rax`; `rbx`, `rbp`, `r12`–`r15` to be returned.
+- Una chiamata in fondo alla funzione può diventare un salto.
+@ A call at the bottom of the function can become a jump.
+:::
+**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
+@ **Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2), [A function that calls itself](unit:ricorsione-1).
+**Dopo questa lezione**: [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
+@ **After this lesson**: [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3.

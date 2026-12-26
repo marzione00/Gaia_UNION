@@ -151,6 +151,10 @@ function controlla({ nome, testo }, op) {
     if (quanti === null || (atteso && !cc)) throw new Sbaglio(`istruzione sconosciuta, ${nome}`);
     if (op.length !== quanti && !(nome === 'imul' && op.length === 1))
         throw new Sbaglio(`operandi da rivedere, ${testo}`);
+    if (nome === 'lea' && op[1].tipo === 'etichetta')
+        op[1] = { tipo: 'memoria', base: null, indice: null, scala: 1, scarto: op[1].valore, simbolo: op[1].nome };
+    if (!salto && nome !== 'call' && op.some(o => o.tipo === 'etichetta'))
+        throw new Sbaglio('un nome da solo, scrivi [nome] per il valore e lea per l’indirizzo');
     if (op.filter(o => o.tipo === 'memoria').length > 1) throw new Sbaglio('due indirizzi di memoria insieme');
     if (quanti && op[0].tipo === 'numero' && nome !== 'push') throw new Sbaglio('la destinazione è un numero');
     const misura = op.find(o => o.tipo === 'registro')?.byte ?? op.find(o => o.byte)?.byte;

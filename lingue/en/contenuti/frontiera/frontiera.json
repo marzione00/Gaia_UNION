@@ -324,5 +324,9 @@
  "Interruttori che decidono": "Switches that decide",
  "Dalle tavole ai circuiti": "From tables to circuits",
  "Circuiti che ricordano": "Circuits that remember",
- "Costruire una macchina": "Building a machine"
+ "Costruire una macchina": "Building a machine",
+ "Dal programma alle istruzioni": "From the program to the instructions",
+ "Memoria, confronti, cicli": "Memory, comparisons, loops",
+ "Chiamare una funzione": "Calling a function",
+ "Leggere il lavoro di un compilatore": "Reading the work of a compiler"
 }

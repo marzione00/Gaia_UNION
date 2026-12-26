@@ -8,7 +8,7 @@ import path from 'node:path';
 const REGISTRI = 'rax rbx rcx rdx rsi rdi rbp r8 r9 r10 r11 r12 r13 r14 r15'.split(' '),
     SALVATI = ['rbx', 'rbp', 'r12', 'r13', 'r14', 'r15'];
 export const haNativo =
-    process.arch === 'x64' && process.platform === 'linux' && spawnSync('gcc', ['--version']).status === 0;
+    process.arch === 'x64' && process.platform === 'linux' && spawnSync('gcc', ['-no-pie', '--version']).status === 0;
 
 const AVVIO = `
 .intel_syntax noprefix
@@ -60,7 +60,7 @@ export function nativo(testo, registri = {}) {
         const file = n => path.join(d, n);
         fs.writeFileSync(file('p.s'), `${AVVIO}\ngaia_prova:\n${testo.replaceAll(/;.*$/gm, '')}\nret\n`);
         fs.writeFileSync(file('m.c'), PRINCIPALE);
-        const k = spawnSync('gcc', ['-O0', '-o', file('p'), file('m.c'), file('p.s')], { encoding: 'utf8' });
+        const k = spawnSync('gcc', ['-no-pie', '-O0', '-o', file('p'), file('m.c'), file('p.s')], { encoding: 'utf8' });
         if (k.status) throw new Error(k.stderr);
         const x = spawnSync(
             file('p'),
