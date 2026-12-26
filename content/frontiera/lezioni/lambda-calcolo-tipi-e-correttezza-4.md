@@ -71,11 +71,11 @@ $$\parte{f}{y>6}\;\;\longrightarrow\;\;\parte{m}{2x>6}\;\;\longrightarrow\;\;\pa
 
 | Obbligo | Formula |
 |---|---|
-| all'inizio | $P\Rightarrow\text{wp}(\text{ciò che precede},\,I)$ |
+| all'inizio | $P\Rightarrow\text{wp}(\text{le righe prima},\,I)$ |
 | un giro | $I\land c\;\Rightarrow\;\text{wp}(S,\,I)$ |
 | all'uscita | $I\land\lnot c\;\Rightarrow\;Q$ |
 
-Un verificatore moderno li passa a un programma per [SAT](unit:p-np-e-np-completezza-4) che conosce anche l'aritmetica: cerca un controesempio, e se dimostra che manca l'obbligo è soddisfatto.
+Un verificatore moderno li passa a un programma per [SAT](unit:p-np-e-np-completezza-4) che conosce anche l'aritmetica: cerca un controesempio, e se dimostra che manca, l'obbligo è soddisfatto.
 
 ::: approfondimento Il compilatore dimostrato
 Xavier Leroy e i suoi colleghi hanno scritto CompCert, un compilatore per il linguaggio C accompagnato da una dimostrazione, controllata da una macchina, che il programma tradotto si comporta come l'originale. Nel $2011$ un gruppo dell'università dello Utah costruì un generatore di programmi C a caso, Csmith, e con quello mise alla prova i compilatori più usati per tre anni. Trovò oltre $325$ errori fino ad allora ignoti. Anche in CompCert ne trovò alcuni, e stavano tutti nelle parti **senza dimostrazione**: nelle parti dimostrate, nessuno. È forse la prova sperimentale più convincente a favore delle prove.

@@ -71,11 +71,11 @@ It is the [substitution](unit:lambda-calcolo-tipi-e-correttezza-2) of the lambda
 
 | Obligation | Formula |
 |---|---|
-| at the start | $P\Rightarrow\text{wp}(\text{what comes before},\,I)$ |
+| at the start | $P\Rightarrow\text{wp}(\text{the lines before},\,I)$ |
 | one round | $I\land c\;\Rightarrow\;\text{wp}(S,\,I)$ |
 | on exit | $I\land\lnot c\;\Rightarrow\;Q$ |
 
-A modern verifier passes them to a program for [SAT](unit:p-np-e-np-completezza-4) that also knows arithmetic: it looks for a counterexample, and if it proves there is none the obligation is met.
+A modern verifier passes them to a program for [SAT](unit:p-np-e-np-completezza-4) that also knows arithmetic: it looks for a counterexample, and if it proves there is none, the obligation is met.
 
 ::: approfondimento The proved compiler
 Xavier Leroy and his colleagues wrote CompCert, a compiler for the C language accompanied by a machine-checked proof that the translated program behaves like the original. In $2011$ a group at the University of Utah built a generator of random C programs, Csmith, and with it tested the most widely used compilers for three years. It found over $325$ previously unknown bugs. In CompCert too it found some, and they were all in the parts **without a proof**: in the proved parts, none. It is perhaps the most convincing experimental evidence in favour of proofs.

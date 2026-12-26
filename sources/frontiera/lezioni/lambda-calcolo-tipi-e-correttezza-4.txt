@@ -73,14 +73,14 @@ $$\parte{f}{y>6}\;\;\longrightarrow\;\;\parte{m}{2x>6}\;\;\longrightarrow\;\;\pa
 | Obbligo | Formula |
 @ | Obligation | Formula |
 |---|---|
-| all'inizio | $P\Rightarrow\text{wp}(\text{ciò che precede},\,I)$ |
-@ | at the start | $P\Rightarrow\text{wp}(\text{what comes before},\,I)$ |
+| all'inizio | $P\Rightarrow\text{wp}(\text{le righe prima},\,I)$ |
+@ | at the start | $P\Rightarrow\text{wp}(\text{the lines before},\,I)$ |
 | un giro | $I\land c\;\Rightarrow\;\text{wp}(S,\,I)$ |
 @ | one round | $I\land c\;\Rightarrow\;\text{wp}(S,\,I)$ |
 | all'uscita | $I\land\lnot c\;\Rightarrow\;Q$ |
 @ | on exit | $I\land\lnot c\;\Rightarrow\;Q$ |
-Un verificatore moderno li passa a un programma per [SAT](unit:p-np-e-np-completezza-4) che conosce anche l'aritmetica: cerca un controesempio, e se dimostra che manca l'obbligo è soddisfatto.
-@ A modern verifier passes them to a program for [SAT](unit:p-np-e-np-completezza-4) that also knows arithmetic: it looks for a counterexample, and if it proves there is none the obligation is met.
+Un verificatore moderno li passa a un programma per [SAT](unit:p-np-e-np-completezza-4) che conosce anche l'aritmetica: cerca un controesempio, e se dimostra che manca, l'obbligo è soddisfatto.
+@ A modern verifier passes them to a program for [SAT](unit:p-np-e-np-completezza-4) that also knows arithmetic: it looks for a counterexample, and if it proves there is none, the obligation is met.
 ::: approfondimento Il compilatore dimostrato ¦ The proved compiler
 Xavier Leroy e i suoi colleghi hanno scritto CompCert, un compilatore per il linguaggio C accompagnato da una dimostrazione, controllata da una macchina, che il programma tradotto si comporta come l'originale. Nel $2011$ un gruppo dell'università dello Utah costruì un generatore di programmi C a caso, Csmith, e con quello mise alla prova i compilatori più usati per tre anni. Trovò oltre $325$ errori fino ad allora ignoti. Anche in CompCert ne trovò alcuni, e stavano tutti nelle parti **senza dimostrazione**: nelle parti dimostrate, nessuno. È forse la prova sperimentale più convincente a favore delle prove.
 @ Xavier Leroy and his colleagues wrote CompCert, a compiler for the C language accompanied by a machine-checked proof that the translated program behaves like the original. In $2011$ a group at the University of Utah built a generator of random C programs, Csmith, and with it tested the most widely used compilers for three years. It found over $325$ previously unknown bugs. In CompCert too it found some, and they were all in the parts **without a proof**: in the proved parts, none. It is perhaps the most convincing experimental evidence in favour of proofs.
