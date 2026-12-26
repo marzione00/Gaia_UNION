@@ -14,6 +14,5 @@
  "pezzi × grandezza": "pieces × size",
  "lavoro del livello": "work of the level",
  "livello {0}": null,
- "massimo": null,
- "T(n)={0}\\,T\\!\\left(\\tfrac n{1}\\right)+{2}\\;\\Rightarrow\\;T(n)=\\Theta({3})": null
+ "massimo": null
 }
