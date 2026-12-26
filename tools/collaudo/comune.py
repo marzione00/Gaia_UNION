@@ -14,9 +14,6 @@ import sys
 import time
 from pathlib import Path
 
-from playwright.async_api import Error as ErroreAsincrono
-from playwright.sync_api import Error as ErroreSincrono
-
 RADICE = Path(__file__).resolve().parents[2]
 URL = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137').rstrip('/')
 MOTORE = os.environ.get('GAIA_BROWSER', 'chromium')
@@ -68,13 +65,16 @@ async def attendi(pagina, condizione, arg=None, timeout=30000):
     Prende il posto di `wait_for_function`, che ripete la condizione con `eval` dentro la pagina: la politica di sicurezza
     del sito lo vieta, e i collaudi devono girare con la politica accesa. Mentre la pagina cambia si riprova.
     """
+    # Playwright si carica qui: il collaudo di WebKit usa questo modulo e lavora con Selenium.
+    from playwright.async_api import Error
+
     scadenza = time.monotonic() + timeout / 1000
     while True:
         try:
             if await pagina.evaluate(condizione, arg):
                 return
             guasto = ''
-        except ErroreAsincrono as errore:
+        except Error as errore:
             guasto = f': {errore}'
         if time.monotonic() > scadenza:
             raise TimeoutError(f'{condizione}{guasto}')
@@ -83,13 +83,15 @@ async def attendi(pagina, condizione, arg=None, timeout=30000):
 
 def attendi_ora(pagina, condizione, arg=None, timeout=30000):
     """La stessa attesa, per i collaudi scritti con la versione sincrona di Playwright."""
+    from playwright.sync_api import Error
+
     scadenza = time.monotonic() + timeout / 1000
     while True:
         try:
             if pagina.evaluate(condizione, arg):
                 return
             guasto = ''
-        except ErroreSincrono as errore:
+        except Error as errore:
             guasto = f': {errore}'
         if time.monotonic() > scadenza:
             raise TimeoutError(f'{condizione}{guasto}')
