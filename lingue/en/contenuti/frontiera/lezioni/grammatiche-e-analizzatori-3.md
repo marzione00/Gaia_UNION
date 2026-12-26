@@ -38,7 +38,7 @@ Every call opens another identical one at the same point of the text: nothing ha
 :::
 
 ::: laboratorio grammatiche
-{"vista":"analizza","scelte":[{"nome":"an expression","parola":"n+n*n"},{"nome":"with parentheses","parola":"(n+n)*n"},{"nome":"a mistake","parola":"n+)n"},{"nome":"a list","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}],"regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]}
+{"vista":"analizza","scelte":[{"nome":"an expression","parola":"n+n*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"with parentheses","parola":"(n+n)*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"a mistake","parola":"n+)n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"a list","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}]}
 ---
 At the top of the stack lies what the parser expects. Go forward and look at which cell of the table decides. In the third example, at what point does it notice the mistake? Then write words of your own.
 :::

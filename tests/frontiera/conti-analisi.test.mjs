@@ -32,6 +32,7 @@ import { DI_ANALISI, REGOLE } from './aiuti-analisi.mjs';
 import { REGOLE as ALGORITMI } from './aiuti-algoritmi.mjs';
 import { REGOLE as DISCRETE } from './aiuti-discreta.mjs';
 import { REGOLE as SISTEMI } from './aiuti-sistemi.mjs';
+import { REGOLE as TEORICHE } from './aiuti-teorica.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
     lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')),
@@ -211,16 +212,17 @@ test('curve, superfici e campi: lunghezze, aree, lavori e flussi detti nelle lez
 });
 
 test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno strumento', () => {
+    const TUTTE = { ...REGOLE, ...DISCRETE, ...SISTEMI, ...ALGORITMI, ...TEORICHE };
     let quanti = 0;
     for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
         const viste = banco.map(([nome, lezione, vista]) => {
             const configurazione = configurazioneDi(testo(`${lezione}.md`), id, vista);
             assert.ok(Object.keys(configurazione).length, `${id}, ${nome}: ${lezione} è senza questo laboratorio`);
-            for (const c of varianti(configurazione)) ({ ...REGOLE, ...DISCRETE, ...SISTEMI, ...ALGORITMI })[id](c);
+            for (const c of varianti(configurazione)) TUTTE[id](c);
             quanti++;
             return configurazione.vista || nome;
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 75);
+    assert.equal(quanti, 94);
 });

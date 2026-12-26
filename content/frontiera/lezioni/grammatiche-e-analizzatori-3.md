@@ -38,7 +38,7 @@ Ogni chiamata ne apre un'altra uguale nello stesso punto del testo: nulla è cam
 :::
 
 ::: laboratorio grammatiche
-{"vista":"analizza","scelte":[{"nome":"un'espressione","parola":"n+n*n"},{"nome":"con le parentesi","parola":"(n+n)*n"},{"nome":"un errore","parola":"n+)n"},{"nome":"una lista","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}],"regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]}
+{"vista":"analizza","scelte":[{"nome":"un'espressione","parola":"n+n*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"con le parentesi","parola":"(n+n)*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"un errore","parola":"n+)n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"una lista","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}]}
 ---
 In cima alla pila sta ciò che l'analizzatore si aspetta. Vai avanti e guarda quale casella della tabella decide. Nel terzo esempio, a che punto si accorge dell'errore? Poi scrivi parole tue.
 :::

@@ -41,7 +41,7 @@ Ogni chiamata ne apre un'altra uguale nello stesso punto del testo: nulla è cam
 @ Every call opens another identical one at the same point of the text: nothing has changed, and nothing will. It is **left recursion**. The grammar is right, and for this method it must be rewritten.
 :::
 ::: laboratorio grammatiche
-{"vista":"analizza","scelte":[{"nome":"⟦un'espressione¦an expression⟧","parola":"n+n*n"},{"nome":"⟦con le parentesi¦with parentheses⟧","parola":"(n+n)*n"},{"nome":"⟦un errore¦a mistake⟧","parola":"n+)n"},{"nome":"⟦una lista¦a list⟧","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}],"regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]}
+{"vista":"analizza","scelte":[{"nome":"⟦un'espressione¦an expression⟧","parola":"n+n*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"⟦con le parentesi¦with parentheses⟧","parola":"(n+n)*n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"⟦un errore¦a mistake⟧","parola":"n+)n","regole":["E -> T R","R -> + T R | ε","T -> F S","S -> * F S | ε","F -> ( E ) | n"]},{"nome":"⟦una lista¦a list⟧","regole":["L -> [ C ]","C -> V R | ε","R -> , V R | ε","V -> n | L"],"parola":"[n,[n],n]"}]}
 ---
 In cima alla pila sta ciò che l'analizzatore si aspetta. Vai avanti e guarda quale casella della tabella decide. Nel terzo esempio, a che punto si accorge dell'errore? Poi scrivi parole tue.
 @ At the top of the stack lies what the parser expects. Go forward and look at which cell of the table decides. In the third example, at what point does it notice the mistake? Then write words of your own.
