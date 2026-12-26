@@ -43,24 +43,24 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.10.0
+## Risultati della 3.11.0
 
 Eseguiti il 26 dicembre 2026 con Node.js 22, prima della pubblicazione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 613 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1161 test |
-| `npm run check` | 5484 controlli, nessun errore |
+| `npm run lint` | 648 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1187 test |
+| `npm run check` | 5554 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6464 indirizzi su 9806 file |
+| `npm run test:http` | 6530 indirizzi su 9872 file |
 | `npm run collaudo`, leggera | 83 verifiche |
 | … ingresso | 55 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera | 2083 verifiche |
+| … frontiera | 2371 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
-| Domande di comprensione nuove, risolte una seconda volta alla cieca | 60 su 60 |
-| Formule che escono dal loro spazio a 390 pixel, nelle 20 lezioni nuove | nessuna |
+| Domande di comprensione nuove, risolte una seconda volta alla cieca | 72 su 72 |
+| Formule che escono dal loro spazio a 390 pixel, nelle 24 lezioni nuove | nessuna |
