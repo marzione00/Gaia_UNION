@@ -222,23 +222,23 @@ Con una cache da $Z$ elementi, scegli $q$ per rendere minima la stima $\tfrac{3n
 
 ::: domanda Che cosa cambia lo scambio
 Scambiando due cicli di un prodotto di matrici, quale di queste quantità cambia?
-( ) Il numero di moltiplicazioni. | Resta $n^3$ in ogni ordine.
-(x) Il numero di blocchi caricati dalla memoria. | Dipende da come si muovono gli indirizzi.
 ( ) Il valore di $c_{ij}$ con numeri interi. | Una somma di interi è indifferente all'ordine.
+(x) Il numero di blocchi caricati dalla memoria. | Dipende da come si muovono gli indirizzi.
+( ) Il numero di moltiplicazioni. | Resta $n^3$ in ogni ordine.
 :::
 
 ::: domanda Un quadretto troppo grande
 Raddoppiando il lato del quadretto, tre quadretti escono dalla cache. Che cosa ci si aspetta?
-( ) I mancati si dimezzano, come dice la formula. | La formula vale soltanto se i tre quadretti ci stanno.
 ( ) Nulla cambia. | Il vantaggio viene proprio dal riuso dentro la cache.
+( ) I mancati si dimezzano, come dice la formula. | La formula vale soltanto se i tre quadretti ci stanno.
 (x) I mancati aumentano molto. | I blocchi escono prima di essere riusati.
 :::
 
 ::: domanda Come disporre un elenco di clienti
 Un programma apre un cliente alla volta, scelto dall'utente, e ne mostra tutti i dati. Quale disposizione conviene?
-(x) Tutti i campi di un cliente vicini. | I dati usati insieme stanno negli stessi blocchi.
 ( ) Un elenco per ogni campo. | Aiuta quando un calcolo usa un campo solo di tutti i clienti.
 ( ) È indifferente. | Cambia il numero di blocchi da caricare a ogni richiesta.
+(x) Tutti i campi di un cliente vicini. | I dati usati insieme stanno negli stessi blocchi.
 :::
 
 ## Sintesi e legami {#sintesi}

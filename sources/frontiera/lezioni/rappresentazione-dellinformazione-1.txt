@@ -228,10 +228,10 @@ Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i ca
 ::: domanda Una casella in più ¦ One more box
 A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori che può assumere?
 @ One bit is added to a row of bits. What happens to the number of values it can take?
-( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
-@ It increases by one. | It is the number of boxes that increases by one.
 (x) Raddoppia. | Ogni fila di prima si presenta in due versioni, con il bit nuovo spento o acceso.
 @ It doubles. | Every previous row appears in two versions, with the new bit off or on.
+( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
+@ It increases by one. | It is the number of boxes that increases by one.
 ( ) Aumenta di due. | Sarebbe vero soltanto partendo da un bit, dove $2$ diventa $4$.
 @ It increases by two. | It would be true only starting from one bit, where $2$ becomes $4$.
 :::
@@ -248,12 +248,12 @@ Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del
 ::: domanda Due programmi, due risposte ¦ Two programs, two answers
 Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi senza segnalare errori. Che cosa si può concludere?
 @ Two programs read the same bytes and show different results, neither reporting an error. What can be concluded?
-(x) Usano due convenzioni diverse. | I byte sono gli stessi: è cambiato il modo di leggerli.
-@ They use two different conventions. | The bytes are the same: the way of reading them has changed.
 ( ) Uno dei due ha rovinato il disco. | Leggere lascia i byte come sono.
 @ One of the two has damaged the disk. | Reading leaves the bytes as they are.
 ( ) I byte contengono due informazioni sovrapposte. | Contengono una fila sola, a cui si danno due significati.
 @ The bytes contain two overlapping pieces of information. | They contain a single row, which is given two meanings.
+(x) Usano due convenzioni diverse. | I byte sono gli stessi: è cambiato il modo di leggerli.
+@ They use two different conventions. | The bytes are the same: the way of reading them has changed.
 :::
 
 # sintesi

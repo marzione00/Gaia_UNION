@@ -209,22 +209,22 @@ A compiler replaces the loop that adds $1^2+2^2+\dots+n^2$ with a formula. Expla
 
 ::: domanda What must be kept
 Can a compiler change the order of the instructions of a program?
-( ) No, the order written by the programmer is binding. | What is observed from outside is binding.
 (x) Yes, if whoever looks at the results cannot notice. | It is the freedom on which optimisations rest.
+( ) No, the order written by the programmer is binding. | What is observed from outside is binding.
 ( ) Yes, provided the instructions stay the same in number. | Usually the number falls a lot.
 :::
 
 ::: domanda A predictable jump
 Which jump costs almost nothing to a modern processor?
+(x) The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
 ( ) The one that depends on a number drawn at random. | It is the worst case: the guess is wrong half of the time.
 ( ) The one that leads far away in the program. | The distance matters little compared with predictability.
-(x) The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
 :::
 
 ::: domanda What `syscall` is for
 Why does a program not write on the screen by itself, with a series of `mov`?
-(x) Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.
 ( ) Because too many instructions would be needed. | The number of instructions would be acceptable: the permission is missing.
+(x) Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.
 ( ) Because `mov` works only between registers. | `mov` also writes to memory, that of the program.
 :::
 

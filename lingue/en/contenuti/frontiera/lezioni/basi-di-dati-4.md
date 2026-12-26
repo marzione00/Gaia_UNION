@@ -244,23 +244,23 @@ A hospital always wants at least one doctor on call. Ada and Bruno are, and ask 
 
 ::: domanda What isolation promises
 Two transactions start together, with full isolation. Which result is guaranteed?
-( ) That of the first followed by the second. | It could also be the opposite order.
 (x) That of one of the two orders in a row, without knowing which. | If the order matters, the program must decide it.
 ( ) The average of the two possible results. | One of the two happens in full.
+( ) That of the first followed by the second. | It could also be the opposite order.
 :::
 
 ::: domanda Two reads
 Why can two reads of the same datum be exchanged?
 (x) Because neither changes it, and each finds the same value. | A conflict requires at least one write.
-( ) Because reads are faster. | The effect counts, whatever the duration.
 ( ) Because they happen in different transactions. | Two writes can be in different transactions too.
+( ) Because reads are faster. | The effect counts, whatever the duration.
 :::
 
 ::: domanda A rollback
 A transaction has modified three rows and at the fourth meets an error. What does whoever reads after `ROLLBACK` see?
-( ) The first three changes. | Atomicity does not admit half results.
-( ) The modified rows, marked as provisional. | The undone changes disappear.
 (x) The rows as they were before it began. | All or nothing.
+( ) The modified rows, marked as provisional. | The undone changes disappear.
+( ) The first three changes. | Atomicity does not admit half results.
 :::
 
 ## Summary and links {#sintesi}

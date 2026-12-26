@@ -209,22 +209,22 @@ Un compilatore sostituisce il ciclo che somma $1^2+2^2+\dots+n^2$ con una formul
 
 ::: domanda Che cosa va conservato
 Un compilatore può cambiare l'ordine delle istruzioni di un programma?
-( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
 (x) Sì, se chi guarda i risultati non può accorgersene. | È la libertà su cui si fondano le ottimizzazioni.
+( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
 ( ) Sì, purché le istruzioni restino nello stesso numero. | Di solito il numero cala molto.
 :::
 
 ::: domanda Un salto prevedibile
 Quale salto costa quasi nulla a un processore moderno?
+(x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
 ( ) Quello che dipende da un numero estratto a caso. | È il caso peggiore: si sbaglia metà delle volte.
 ( ) Quello che porta lontano nel programma. | La distanza conta poco rispetto alla prevedibilità.
-(x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
 :::
 
 ::: domanda A che cosa serve `syscall`
 Perché un programma non scrive a video da solo, con una serie di `mov`?
-(x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.
 ( ) Perché servirebbero troppe istruzioni. | Il numero di istruzioni sarebbe accettabile: manca il permesso.
+(x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.
 ( ) Perché `mov` lavora soltanto fra registri. | `mov` scrive anche in memoria, quella del programma.
 :::
 

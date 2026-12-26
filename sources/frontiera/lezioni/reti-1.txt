@@ -253,22 +253,22 @@ Sullo stesso computer girano un server web e uno di posta. Chi decide a quale de
 ::: domanda Una linea più veloce ¦ A faster line
 Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta uguale?
 @ The rate of a line between two distant cities is doubled. What stays the same?
+( ) Il numero di pacchetti al secondo. | Raddoppia.
+@ The number of packets per second. | It doubles.
 ( ) Il tempo per spedire un film. | È quasi tutto trasmissione, e si dimezza.
 @ The time to send a film. | It is almost all transmission, and it is halved.
 (x) Il tempo impiegato dal primo bit ad arrivare. | Dipende dalla distanza e dalla velocità del segnale.
 @ The time taken by the first bit to arrive. | It depends on the distance and on the speed of the signal.
-( ) Il numero di pacchetti al secondo. | Raddoppia.
-@ The number of packets per second. | It doubles.
 :::
 ::: domanda A che servono gli strati ¦ What layers are for
 Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 @ A network replaces its cables with a radio. Which programs must be rewritten?
 ( ) Tutti, perché i dati viaggiano in modo diverso. | Il viaggio è nascosto dagli strati inferiori.
 @ All of them, because the data travel in a different way. | The journey is hidden by the lower layers.
-( ) Soltanto quelli che usano molta banda. | Anche loro vedono lo stesso strato di trasporto.
-@ Only those that use a lot of bandwidth. | They too see the same transport layer.
 (x) Nessuno: cambia lo strato di collegamento. | Quelli di sopra continuano a chiedergli lo stesso servizio.
 @ None: the link layer changes. | Those above go on asking it for the same service.
+( ) Soltanto quelli che usano molta banda. | Anche loro vedono lo stesso strato di trasporto.
+@ Only those that use a lot of bandwidth. | They too see the same transport layer.
 :::
 
 # sintesi

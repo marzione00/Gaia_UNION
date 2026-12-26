@@ -221,16 +221,16 @@ Un programma difettoso scrive a un indirizzo a caso. Perché gli altri programmi
 
 ::: domanda Le ultime cifre
 Con pagine da $4096$ byte, quale coppia può essere un indirizzo virtuale e la sua traduzione?
-( ) `0x12345` e `0x98346` | Il posto nella pagina è cambiato, da `345` a `346`.
-( ) `0x12345` e `0x12000` | Il posto nella pagina è andato perduto.
 (x) `0x12345` e `0x98345` | Cambia la pagina, le ultime tre cifre restano.
+( ) `0x12345` e `0x12000` | Il posto nella pagina è andato perduto.
+( ) `0x12345` e `0x98346` | Il posto nella pagina è cambiato, da `345` a `346`.
 :::
 
 ::: domanda A che cosa servono i livelli
 Perché la tabella delle pagine è divisa in livelli?
 (x) Per evitare di costruire le parti che descrivono memoria mai usata. | Una riga vuota in alto risparmia intere tabelle in basso.
-( ) Per tradurre più in fretta. | Ogni livello aggiunge un accesso: a dare velocità è il TLB.
 ( ) Per dare a ogni processo un livello. | Ogni processo ha una tabella completa, con tutti i livelli.
+( ) Per tradurre più in fretta. | Ogni livello aggiunge un accesso: a dare velocità è il TLB.
 :::
 
 ## Sintesi e legami {#sintesi}

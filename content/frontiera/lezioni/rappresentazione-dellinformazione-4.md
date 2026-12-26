@@ -216,23 +216,23 @@ La barra «/» è il numero $47$, cioè $101111_2$. Scrivila nella forma a due b
 
 ::: domanda Due segni al posto di uno
 Al posto di ogni lettera accentata compaiono due segni strani. Che cosa è successo?
+( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
 ( ) Il file si è corrotto durante la copia. | Un danno colpirebbe a caso, anche le lettere senza accento.
 (x) Un testo in UTF-8 è letto come se ogni byte fosse un carattere. | I due byte della lettera accentata vengono mostrati separati.
-( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
 :::
 
 ::: domanda Un byte che comincia con $10$
 Leggendo un testo UTF-8 da un punto qualsiasi si trova un byte che comincia con $10$. Che cosa se ne deduce?
+(x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
 ( ) È una lettera dell'alfabeto latino. | Quelle hanno il primo bit spento.
 ( ) Comincia un carattere di due byte. | L'inizio di un carattere di due byte è $110$.
-(x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
 :::
 
 ::: domanda Ridurre un'immagine
 Un'immagine senza compressione viene ridotta alla metà in larghezza e alla metà in altezza. Come cambiano i byte?
-(x) Diventano un quarto. | I pixel sono il prodotto dei due lati.
 ( ) Diventano la metà. | Succederebbe riducendo un lato solo.
 ( ) Restano uguali, perché i colori sono gli stessi. | I byte per pixel restano tre, e i pixel calano.
+(x) Diventano un quarto. | I pixel sono il prodotto dei due lati.
 :::
 
 ## Sintesi e legami {#sintesi}

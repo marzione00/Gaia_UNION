@@ -214,15 +214,15 @@ Perché il processore ha una sola istruzione di somma per interi con e senza seg
 
 ::: domanda Riconoscere l'errore
 Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un riporto a sinistra. Il risultato è giusto?
-( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
 ( ) Dipende da quale dei due è più grande. | Il confronto decide il segno del risultato, e la correttezza è assicurata in ogni caso.
 (x) Sì, sempre. | Con segni diversi la somma vera sta fra i due addendi, quindi nell'intervallo.
+( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
 :::
 
 ::: domanda Da otto a sedici bit
 Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra, perché in sedici bit valga ancora $-3$?
-(x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.
 ( ) Otto caselle spente. | Diventerebbe $253$.
+(x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.
 ( ) Una accesa e sette spente. | Darebbe $-2^{15}+253$, un numero molto negativo.
 :::
 

@@ -220,23 +220,23 @@ A chain of $N$ elements is randomly scattered. We want to rewrite it so that con
 
 ::: domanda What is counted
 In the two-level model, two algorithms make respectively $10^9$ comparisons with $10^3$ blocks read and $10^6$ comparisons with $10^6$ blocks read. Which costs less?
+( ) They are equal. | They differ a thousandfold in the quantity that the model measures.
 ( ) The second, with a thousand times fewer comparisons. | Comparisons in internal memory are free in the model.
 (x) The first. | The blocks count. On a disk they are $0.1$ seconds against $100$, and the billion comparisons add a few seconds.
-( ) They are equal. | They differ a thousandfold in the quantity that the model measures.
 :::
 
 ::: domanda Why an index with many branches
 Why does every node of an index on disk have hundreds of branches, when two would be enough?
-( ) To make fewer comparisons. | The comparisons remain about $\log_2N$.
 ( ) To take less room. | The space is similar; the height changes.
 (x) Because a block is paid for whole, and it pays to fill it with signs. | In this way every journey excludes a much larger fraction of the data.
+( ) To make fewer comparisons. | The comparisons remain about $\log_2N$.
 :::
 
 ::: domanda Merging with little memory
 To merge $50$ sorted runs, how much memory is needed at least?
 (x) One block per run, plus one for the output. | It is enough to know the head of each.
-( ) Enough for all the whole runs. | Then we could sort directly in memory.
 ( ) Enough for the longest run. | The length of the runs is irrelevant: they are loaded in pieces.
+( ) Enough for all the whole runs. | Then we could sort directly in memory.
 :::
 
 ## Summary and links {#sintesi}

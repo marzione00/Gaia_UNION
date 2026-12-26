@@ -237,32 +237,32 @@ La barra «/» è il numero $47$, cioè $101111_2$. Scrivila nella forma a due b
 ::: domanda Due segni al posto di uno ¦ Two signs in place of one
 Al posto di ogni lettera accentata compaiono due segni strani. Che cosa è successo?
 @ In place of every accented letter two strange signs appear. What has happened?
+( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
+@ The font lacks accented letters. | In that case one small box per letter would be seen.
 ( ) Il file si è corrotto durante la copia. | Un danno colpirebbe a caso, anche le lettere senza accento.
 @ The file was corrupted while being copied. | Damage would strike at random, letters without accents included.
 (x) Un testo in UTF-8 è letto come se ogni byte fosse un carattere. | I due byte della lettera accentata vengono mostrati separati.
 @ A UTF-8 text is read as if every byte were a character. | The two bytes of the accented letter are shown separately.
-( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
-@ The font lacks accented letters. | In that case one small box per letter would be seen.
 :::
 ::: domanda Un byte che comincia con $10$ ¦ A byte that begins with $10$
 Leggendo un testo UTF-8 da un punto qualsiasi si trova un byte che comincia con $10$. Che cosa se ne deduce?
 @ Reading a UTF-8 text from an arbitrary point we find a byte that begins with $10$. What do we deduce?
+(x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
+@ We are in the middle of a character. | The bytes that continue always begin this way.
 ( ) È una lettera dell'alfabeto latino. | Quelle hanno il primo bit spento.
 @ It is a letter of the Latin alphabet. | Those have the first bit off.
 ( ) Comincia un carattere di due byte. | L'inizio di un carattere di due byte è $110$.
 @ A two-byte character begins. | The beginning of a two-byte character is $110$.
-(x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
-@ We are in the middle of a character. | The bytes that continue always begin this way.
 :::
 ::: domanda Ridurre un'immagine ¦ Reducing an image
 Un'immagine senza compressione viene ridotta alla metà in larghezza e alla metà in altezza. Come cambiano i byte?
 @ An uncompressed image is reduced to half its width and half its height. How do the bytes change?
-(x) Diventano un quarto. | I pixel sono il prodotto dei due lati.
-@ They become a quarter. | The pixels are the product of the two sides.
 ( ) Diventano la metà. | Succederebbe riducendo un lato solo.
 @ They become half. | It would happen reducing one side only.
 ( ) Restano uguali, perché i colori sono gli stessi. | I byte per pixel restano tre, e i pixel calano.
 @ They stay the same, because the colours are the same. | The bytes per pixel stay three, and the pixels decrease.
+(x) Diventano un quarto. | I pixel sono il prodotto dei due lati.
+@ They become a quarter. | The pixels are the product of the two sides.
 :::
 
 # sintesi

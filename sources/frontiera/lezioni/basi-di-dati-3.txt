@@ -261,22 +261,22 @@ Dimostra che in un albero B+ con al più $m$ chiavi per nodo, costruito con $N$ 
 ::: domanda Perché le foglie sono in fila ¦ Why the leaves are in a row
 A che cosa servono i collegamenti da una foglia alla successiva?
 @ What are the links from one leaf to the next for?
+( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
+@ To keep the tree balanced. | The balance comes from the divisions.
 ( ) A trovare più in fretta una chiave sola. | Per una chiave basta la discesa dalla radice.
 @ To find a single key faster. | For one key the descent from the root is enough.
 (x) A leggere un intervallo di chiavi senza risalire. | Si scende una volta e si prosegue di lato.
 @ To read an interval of keys without climbing back. | We go down once and go on sideways.
-( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
-@ To keep the tree balanced. | The balance comes from the divisions.
 :::
 ::: domanda Un indice ignorato ¦ An ignored index
 C'è un indice sulla colonna `sesso`, e la macchina legge tutta la tabella lo stesso. Perché?
 @ There is an index on the column `sex`, and the machine reads the whole table all the same. Why?
+( ) Perché l'indice è rotto. | La scelta è ragionevole.
+@ Because the index is broken. | The choice is reasonable.
 (x) Perché ogni valore riguarda circa metà delle righe. | Andarle a prendere una per una costerebbe più che leggere tutto.
 @ Because every value concerns about half of the rows. | Fetching them one by one would cost more than reading everything.
 ( ) Perché gli indici funzionano soltanto sui numeri. | Funzionano su qualunque valore che si possa ordinare.
 @ Because indexes work only on numbers. | They work on any value that can be sorted.
-( ) Perché l'indice è rotto. | La scelta è ragionevole.
-@ Because the index is broken. | The choice is reasonable.
 :::
 ::: domanda Stessa risposta, tempi diversi ¦ Same answer, different times
 Due domande equivalenti impiegano tempi molto diversi. Che cosa conviene guardare per primo?

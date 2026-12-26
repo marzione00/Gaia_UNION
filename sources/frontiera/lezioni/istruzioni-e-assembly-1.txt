@@ -215,28 +215,28 @@ Dopo `mov rcx, rdx`, che cosa contiene `rdx`?
 @ After `mov rcx, rdx`, what does `rdx` contain?
 ( ) Zero. | Spostare un valore, qui, vuol dire copiarlo.
 @ Zero. | Moving a value, here, means copying it.
-(x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
-@ What it contained before. | Only the destination, `rcx`, changes.
 ( ) Il vecchio valore di `rcx`. | Sarebbe uno scambio, che richiede altre istruzioni.
 @ The old value of `rcx`. | It would be an exchange, which requires other instructions.
+(x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
+@ What it contained before. | Only the destination, `rcx`, changes.
 :::
 ::: domanda Il contratto ¦ The contract
 Un programma compilato dieci anni fa per x86-64 gira su un processore uscito oggi della stessa famiglia. Perché?
 @ A program compiled ten years ago for x86-64 runs on a processor of the same family released today. Why?
 ( ) Perché i circuiti interni sono rimasti gli stessi. | Sono cambiati molte volte.
 @ Because the internal circuits have stayed the same. | They have changed many times.
-( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
-@ Because the operating system translates it again. | Its bytes are executed as they are.
 (x) Perché l'elenco delle istruzioni e il loro effetto sono rimasti validi. | È ciò che si chiama architettura.
 @ Because the list of instructions and their effect have remained valid. | It is what is called an architecture.
+( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
+@ Because the operating system translates it again. | Its bytes are executed as they are.
 :::
 ::: domanda Il lavoro di `lea` ¦ The work of `lea`
 Che cosa fa `lea rax, [rbx + 4*rcx]`?
 @ What does `lea rax, [rbx + 4*rcx]` do?
-(x) Mette in `rax` il numero $b+4c$. | Calcola l'indirizzo e si ferma lì, senza aprire la memoria.
-@ It puts the number $b+4c$ into `rax`. | It calculates the address and stops there, without opening memory.
 ( ) Copia in `rax` ciò che si trova in memoria all'indirizzo $b+4c$. | Lo farebbe `mov` con le stesse parentesi.
 @ It copies into `rax` what is in memory at address $b+4c$. | `mov` with the same brackets would do that.
+(x) Mette in `rax` il numero $b+4c$. | Calcola l'indirizzo e si ferma lì, senza aprire la memoria.
+@ It puts the number $b+4c$ into `rax`. | It calculates the address and stops there, without opening memory.
 ( ) Somma `rbx` a `rax` quattro volte. | Il valore vecchio di `rax` viene ignorato.
 @ It adds `rbx` to `rax` four times. | The old value of `rax` is ignored.
 :::

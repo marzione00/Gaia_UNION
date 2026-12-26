@@ -244,32 +244,32 @@ Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che 
 ::: domanda Che cosa si conta ¦ What is counted
 Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti con $10^3$ blocchi letti e $10^6$ confronti con $10^6$ blocchi letti. Quale costa meno?
 @ In the two-level model, two algorithms make respectively $10^9$ comparisons with $10^3$ blocks read and $10^6$ comparisons with $10^6$ blocks read. Which costs less?
+( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
+@ They are equal. | They differ a thousandfold in the quantity that the model measures.
 ( ) Il secondo, con mille volte meno confronti. | I confronti in memoria interna sono gratuiti nel modello.
 @ The second, with a thousand times fewer comparisons. | Comparisons in internal memory are free in the model.
 (x) Il primo. | Contano i blocchi. Su un disco sono $0{,}1$ secondi contro $100$, e il miliardo di confronti aggiunge qualche secondo.
 @ The first. | The blocks count. On a disk they are $0.1$ seconds against $100$, and the billion comparisons add a few seconds.
-( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
-@ They are equal. | They differ a thousandfold in the quantity that the model measures.
 :::
 ::: domanda Perché un indice con tanti rami ¦ Why an index with many branches
 Perché ogni nodo di un indice su disco ha centinaia di rami, quando due basterebbero?
 @ Why does every node of an index on disk have hundreds of branches, when two would be enough?
-( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
-@ To make fewer comparisons. | The comparisons remain about $\log_2N$.
 ( ) Per occupare meno posto. | Lo spazio è simile; cambia l'altezza.
 @ To take less room. | The space is similar; the height changes.
 (x) Perché un blocco si paga intero, e conviene riempirlo di cartelli. | Ogni viaggio esclude così una frazione molto più grande dei dati.
 @ Because a block is paid for whole, and it pays to fill it with signs. | In this way every journey excludes a much larger fraction of the data.
+( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
+@ To make fewer comparisons. | The comparisons remain about $\log_2N$.
 :::
 ::: domanda Fondere con poca memoria ¦ Merging with little memory
 Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 @ To merge $50$ sorted runs, how much memory is needed at least?
 (x) Un blocco per corsa, più uno per l'uscita. | Basta conoscere la testa di ciascuna.
 @ One block per run, plus one for the output. | It is enough to know the head of each.
-( ) Abbastanza per tutte le corse intere. | Allora si potrebbe ordinare direttamente in memoria.
-@ Enough for all the whole runs. | Then we could sort directly in memory.
 ( ) Abbastanza per la corsa più lunga. | La lunghezza delle corse è irrilevante: si caricano a pezzi.
 @ Enough for the longest run. | The length of the runs is irrelevant: they are loaded in pieces.
+( ) Abbastanza per tutte le corse intere. | Allora si potrebbe ordinare direttamente in memoria.
+@ Enough for all the whole runs. | Then we could sort directly in memory.
 :::
 
 # sintesi

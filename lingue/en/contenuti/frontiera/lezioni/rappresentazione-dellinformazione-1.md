@@ -209,8 +209,8 @@ An $n$-bit counter starts from zero and moves on up to $2^n-1$. Prove that the b
 
 ::: domanda One more box
 One bit is added to a row of bits. What happens to the number of values it can take?
-( ) It increases by one. | It is the number of boxes that increases by one.
 (x) It doubles. | Every previous row appears in two versions, with the new bit off or on.
+( ) It increases by one. | It is the number of boxes that increases by one.
 ( ) It increases by two. | It would be true only starting from one bit, where $2$ becomes $4$.
 :::
 
@@ -223,9 +223,9 @@ A memory address ends with the hexadecimal digit $0$. What is known about the nu
 
 ::: domanda Two programs, two answers
 Two programs read the same bytes and show different results, neither reporting an error. What can be concluded?
-(x) They use two different conventions. | The bytes are the same: the way of reading them has changed.
 ( ) One of the two has damaged the disk. | Reading leaves the bytes as they are.
 ( ) The bytes contain two overlapping pieces of information. | They contain a single row, which is given two meanings.
+(x) They use two different conventions. | The bytes are the same: the way of reading them has changed.
 :::
 
 ## Summary and links {#sintesi}

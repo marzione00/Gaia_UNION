@@ -215,9 +215,9 @@ Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che
 
 ::: domanda Un doppione
 Un pacchetto arriva, la sua conferma si perde, la scadenza passa. Che cosa succede subito dopo?
-(x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
 ( ) Nulla: chi manda sa che il pacchetto è arrivato. | Dal suo punto di vista le due perdite sono identiche.
 ( ) Chi riceve rispedisce la conferma da solo. | Risponde soltanto quando arriva qualcosa.
+(x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
 :::
 
 ::: domanda Una finestra troppo piccola
@@ -229,9 +229,9 @@ Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita
 
 ::: domanda Una linea ottima
 Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si rimanda il mancante»?
-( ) Il secondo, molto più veloce. | Senza perdite le due regole spediscono gli stessi pacchetti.
 (x) Sono quasi equivalenti, e il primo è più semplice. | Chi riceve può fare a meno di conservare i pezzi fuori posto.
 ( ) Il primo, perché usa finestre più grandi. | La grandezza della finestra si sceglie a parte.
+( ) Il secondo, molto più veloce. | Senza perdite le due regole spediscono gli stessi pacchetti.
 :::
 
 ## Sintesi e legami {#sintesi}

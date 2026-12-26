@@ -229,21 +229,21 @@ In a ripple-carry adder for signed numbers, let $r_{n-1}$ be the carry that **en
 ::: domanda How many rows
 A circuit has five inputs and one output. How many rows does its table have?
 ( ) $10$ | It would be two per input, counting every input on its own.
-(x) $32$ | Every input doubles the combinations: $2^5$.
 ( ) $25$ | It is the square, which counts the pairs.
+(x) $32$ | Every input doubles the combinations: $2^5$.
 :::
 
 ::: domanda The critical path
 A circuit has two parts side by side: one with ten gates in a row, one with three. How is it made faster?
+(x) By shortening the row of ten. | The time of the circuit is that of the longest path.
 ( ) By removing gates from the part with three. | That part has already finished and waits for the other.
 ( ) By reducing the total number of gates. | It saves area, and the time depends on the longest row.
-(x) By shortening the row of ten. | The time of the circuit is that of the longest path.
 :::
 
 ::: domanda The same machine to subtract
 To calculate $a-b$ with an adder the bits of $b$ are flipped and the first carry is set to $1$. Why?
-(x) Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.
 ( ) Because this way the carries go from left to right. | The direction of the carries stays the same.
+(x) Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.
 ( ) Because the carry signals that the result is negative. | The sign is read in the first digit of the result.
 :::
 

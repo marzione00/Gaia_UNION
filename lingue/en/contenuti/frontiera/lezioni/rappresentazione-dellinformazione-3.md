@@ -219,23 +219,23 @@ Prove that with $m$ fraction boxes, and a wide enough exponent, all the integers
 
 ::: domanda One more box
 One box can be added to a format. If we want to halve the error in proportion, where should it go?
+( ) Anywhere will do. | The two groups of boxes do two different jobs.
 ( ) In the exponent. | It would add larger and smaller bands, with the same fineness.
 (x) In the fraction. | It doubles the points of every band, and the step is halved.
-( ) Anywhere will do. | The two groups of boxes do two different jobs.
 :::
 
 ::: domanda Numbers without error
 Which of these numbers can be written exactly in floating point, with enough boxes?
+(x) $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
 ( ) $\tfrac15$ | The denominator $5$ is not a power of two.
 ( ) $0.3$ | It is $\tfrac3{10}$, and ten contains the factor $5$.
-(x) $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
 :::
 
 ::: domanda The step between neighbours
 In single precision, near $10$ million two consecutive numbers are $1$ apart. How far apart are they near $40$ million?
 (x) $4$ | Two bands higher the step has doubled twice.
-( ) $1$ | It would hold if the steps were equal everywhere, as among the integers.
 ( ) $0.25$ | The step grows together with the numbers.
+( ) $1$ | It would hold if the steps were equal everywhere, as among the integers.
 :::
 
 ## Summary and links {#sintesi}

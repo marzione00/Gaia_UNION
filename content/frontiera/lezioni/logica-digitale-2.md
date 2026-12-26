@@ -229,21 +229,21 @@ In un sommatore a catena per numeri con il segno, sia $r_{n-1}$ il riporto che *
 ::: domanda Quante righe
 Un circuito ha cinque ingressi e un'uscita. Quante righe ha la sua tavola?
 ( ) $10$ | Sarebbero due per ingresso, contando ogni ingresso da solo.
-(x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
 ( ) $25$ | È il quadrato, che conta le coppie.
+(x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
 :::
 
 ::: domanda Il cammino critico
 Un circuito ha due parti affiancate: una con dieci porte in fila, una con tre. Come si accelera?
+(x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
 ( ) Togliendo porte dalla parte con tre. | Quella parte ha già finito e aspetta l'altra.
 ( ) Riducendo il numero totale di porte. | Risparmia superficie, e il tempo dipende dalla fila più lunga.
-(x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
 :::
 
 ::: domanda La stessa macchina per sottrarre
 Per calcolare $a-b$ con un sommatore si ribaltano i bit di $b$ e si mette a $1$ il primo riporto. Perché?
-(x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.
 ( ) Perché così i riporti vanno da sinistra a destra. | Il verso dei riporti resta lo stesso.
+(x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.
 ( ) Perché il riporto segnala che il risultato è negativo. | Il segno si legge nella prima cifra del risultato.
 :::
 

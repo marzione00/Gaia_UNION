@@ -216,23 +216,23 @@ $A$, $B$, $C$ are in a line, with lines of cost $1$. $D_B(A)=1$ and $D_C(A)=2$. 
 
 ::: domanda What a router knows
 What does the row of the table contain that a router uses to send a packet?
-( ) The list of the routers up to the destination. | Nobody writes that route: each decides one step.
 (x) A prefix and the line on which to leave. | The rest will be decided by the next router.
+( ) The list of the routers up to the destination. | Nobody writes that route: each decides one step.
 ( ) The exact address of every reachable computer. | They would be billions; the zones are enough.
 :::
 
 ::: domanda Two suitable rows
 An address is contained in a `/8` and in a `/24`. Which row is used?
 (x) The `/24`. | It fixes more bits, hence describes a smaller zone.
-( ) The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
 ( ) The one added last. | The order is irrelevant.
+( ) The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
 :::
 
 ::: domanda What the counter is for
 Every router takes one from a counter in the envelope, and at zero throws the packet away. What is to be avoided?
 ( ) That packets take routes that are too expensive. | Costs are managed in the tables.
-( ) That somebody reads them along the way. | Encryption is needed for that.
 (x) That a packet goes round a loop for ever. | During a fault two tables can send it back and forth.
+( ) That somebody reads them along the way. | Encryption is needed for that.
 :::
 
 ## Summary and links {#sintesi}

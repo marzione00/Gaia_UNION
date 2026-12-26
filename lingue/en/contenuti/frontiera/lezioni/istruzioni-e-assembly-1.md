@@ -196,21 +196,21 @@ A formula is a tree: the leaves are values to be loaded into a register, the nod
 ::: domanda After a copy
 After `mov rcx, rdx`, what does `rdx` contain?
 ( ) Zero. | Moving a value, here, means copying it.
-(x) What it contained before. | Only the destination, `rcx`, changes.
 ( ) The old value of `rcx`. | It would be an exchange, which requires other instructions.
+(x) What it contained before. | Only the destination, `rcx`, changes.
 :::
 
 ::: domanda The contract
 A program compiled ten years ago for x86-64 runs on a processor of the same family released today. Why?
 ( ) Because the internal circuits have stayed the same. | They have changed many times.
-( ) Because the operating system translates it again. | Its bytes are executed as they are.
 (x) Because the list of instructions and their effect have remained valid. | It is what is called an architecture.
+( ) Because the operating system translates it again. | Its bytes are executed as they are.
 :::
 
 ::: domanda The work of `lea`
 What does `lea rax, [rbx + 4*rcx]` do?
-(x) It puts the number $b+4c$ into `rax`. | It calculates the address and stops there, without opening memory.
 ( ) It copies into `rax` what is in memory at address $b+4c$. | `mov` with the same brackets would do that.
+(x) It puts the number $b+4c$ into `rax`. | It calculates the address and stops there, without opening memory.
 ( ) It adds `rbx` to `rax` four times. | The old value of `rax` is ignored.
 :::
 

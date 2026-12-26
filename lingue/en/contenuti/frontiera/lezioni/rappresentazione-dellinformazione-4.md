@@ -216,23 +216,23 @@ The slash "/" is number $47$, that is $101111_2$. Write it in the two-byte form.
 
 ::: domanda Two signs in place of one
 In place of every accented letter two strange signs appear. What has happened?
+( ) The font lacks accented letters. | In that case one small box per letter would be seen.
 ( ) The file was corrupted while being copied. | Damage would strike at random, letters without accents included.
 (x) A UTF-8 text is read as if every byte were a character. | The two bytes of the accented letter are shown separately.
-( ) The font lacks accented letters. | In that case one small box per letter would be seen.
 :::
 
 ::: domanda A byte that begins with $10$
 Reading a UTF-8 text from an arbitrary point we find a byte that begins with $10$. What do we deduce?
+(x) We are in the middle of a character. | The bytes that continue always begin this way.
 ( ) It is a letter of the Latin alphabet. | Those have the first bit off.
 ( ) A two-byte character begins. | The beginning of a two-byte character is $110$.
-(x) We are in the middle of a character. | The bytes that continue always begin this way.
 :::
 
 ::: domanda Reducing an image
 An uncompressed image is reduced to half its width and half its height. How do the bytes change?
-(x) They become a quarter. | The pixels are the product of the two sides.
 ( ) They become half. | It would happen reducing one side only.
 ( ) They stay the same, because the colours are the same. | The bytes per pixel stay three, and the pixels decrease.
+(x) They become a quarter. | The pixels are the product of the two sides.
 :::
 
 ## Summary and links {#sintesi}

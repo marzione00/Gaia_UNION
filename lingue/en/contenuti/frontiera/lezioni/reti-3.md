@@ -215,9 +215,9 @@ With "resend the missing one" and sequence numbers from $0$ to $N-1$, prove that
 
 ::: domanda A duplicate
 A packet arrives, its acknowledgement is lost, the timeout passes. What happens right after?
-(x) The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 ( ) Nothing: the sender knows that the packet arrived. | From its point of view the two losses are identical.
 ( ) The receiver resends the acknowledgement on its own. | It answers only when something arrives.
+(x) The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 :::
 
 ::: domanda A window too small
@@ -229,9 +229,9 @@ A line has $10$ MB of data in flight and the window is of $1$ MB. What limits th
 
 ::: domanda An excellent line
 On a line almost free of losses does "resend everything from there" or "resend the missing one" pay?
-( ) The second, much faster. | Without losses the two rules send the same packets.
 (x) They are almost equivalent, and the first is simpler. | The receiver can do without keeping the pieces out of place.
 ( ) The first, because it uses larger windows. | The size of the window is chosen separately.
+( ) The second, much faster. | Without losses the two rules send the same packets.
 :::
 
 ## Summary and links {#sintesi}

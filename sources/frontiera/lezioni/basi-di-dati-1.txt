@@ -249,10 +249,10 @@ Trova chi ha osservato **tutte** le stelle di Orione. SQL non ha un «per ogni»
 ::: domanda L'ordine delle clausole ¦ The order of the clauses
 Perché in molti sistemi una colonna calcolata in `SELECT` è inutilizzabile in `WHERE`?
 @ Why in many systems is a column calculated in `SELECT` unusable in `WHERE`?
-(x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
-@ Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
 ( ) Per evitare confusione fra nomi uguali. | Il motivo è l'ordine in cui le clausole agiscono.
 @ To avoid confusion between equal names. | The reason is the order in which the clauses act.
+(x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
+@ Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
 ( ) Perché `WHERE` accetta soltanto numeri. | Accetta ogni condizione sulle righe che riceve.
 @ Because `WHERE` accepts only numbers. | It accepts any condition on the rows it receives.
 :::

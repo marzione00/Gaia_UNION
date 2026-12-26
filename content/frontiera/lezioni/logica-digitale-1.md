@@ -216,23 +216,23 @@ Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni 
 
 ::: domanda Un comando di sicurezza
 Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per mano. Quale porta li unisce?
-( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
 (x) AND | Serve che siano premuti il primo e il secondo.
+( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
 ( ) XOR | Partirebbe proprio quando ne è premuto uno solo.
 :::
 
 ::: domanda Un ingresso fisso
 In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all'altro?
-(x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
-( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
 ( ) L'uscita resta accesa. | Sarebbe il comportamento di una OR.
+( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
+(x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
 :::
 
 ::: domanda Un pezzo universale
 Che cosa vuol dire che la NAND è universale?
-( ) Che ogni circuito fatto di NAND è il più piccolo possibile. | Con altre porte spesso ne servono meno.
-( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.
 (x) Che con abbastanza copie si ottiene ogni tavola di verità. | Da lei nascono negazione, «e» e «o».
+( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.
+( ) Che ogni circuito fatto di NAND è il più piccolo possibile. | Con altre porte spesso ne servono meno.
 :::
 
 ## Sintesi e legami {#sintesi}

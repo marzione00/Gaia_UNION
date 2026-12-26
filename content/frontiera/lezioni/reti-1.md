@@ -227,16 +227,16 @@ Sullo stesso computer girano un server web e uno di posta. Chi decide a quale de
 
 ::: domanda Una linea più veloce
 Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta uguale?
+( ) Il numero di pacchetti al secondo. | Raddoppia.
 ( ) Il tempo per spedire un film. | È quasi tutto trasmissione, e si dimezza.
 (x) Il tempo impiegato dal primo bit ad arrivare. | Dipende dalla distanza e dalla velocità del segnale.
-( ) Il numero di pacchetti al secondo. | Raddoppia.
 :::
 
 ::: domanda A che servono gli strati
 Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 ( ) Tutti, perché i dati viaggiano in modo diverso. | Il viaggio è nascosto dagli strati inferiori.
-( ) Soltanto quelli che usano molta banda. | Anche loro vedono lo stesso strato di trasporto.
 (x) Nessuno: cambia lo strato di collegamento. | Quelli di sopra continuano a chiedergli lo stesso servizio.
+( ) Soltanto quelli che usano molta banda. | Anche loro vedono lo stesso strato di trasporto.
 :::
 
 ## Sintesi e legami {#sintesi}

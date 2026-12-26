@@ -240,22 +240,22 @@ Perché la memoria consegna $64$ byte anche quando ne è stato chiesto uno?
 ::: domanda Il dato riusato ¦ The reused datum
 Un programma rilegge lo stesso valore dopo un miliardo di altre letture, sparse in tutta la memoria. Lo trova in cache?
 @ A program rereads the same value after a billion other reads, scattered all over memory. Does it find it in the cache?
+(x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
+@ Almost certainly not. | Its block left a long time ago.
 ( ) Sì, perché è già stato letto una volta. | Una cache conserva ciò che è recente, e nel frattempo si è riempita di altro.
 @ Yes, because it has already been read once. | A cache keeps what is recent, and in the meantime it has filled with other things.
 ( ) Dipende dal valore. | Il contenuto è irrilevante: conta l'indirizzo.
 @ It depends on the value. | The content is irrelevant: the address counts.
-(x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
-@ Almost certainly not. | Its block left a long time ago.
 :::
 ::: domanda Dove si guadagna di più ¦ Where the gain is greatest
-Un programma ha $99$ letture su $100$ a segno, a $1$ ns, e una mancata, a $100$ ns. Che cosa conviene migliorare?
-@ A program has $99$ reads out of $100$ that hit, at $1$ ns, and one that misses, at $100$ ns. What should be improved?
-(x) Il mancato. | Costa quanto tutte le altre insieme.
-@ The miss. | It costs as much as all the others together.
-( ) Le letture a segno, che sono quasi tutte. | Dimezzarne il tempo farebbe guadagnare un quarto del totale; togliere i mancati, metà.
-@ The hits, which are almost all of them. | Halving their time would gain a quarter of the total; removing the misses, half.
-( ) È indifferente. | I due pesi sono uguali, e il mancato si può spesso evitare cambiando l'ordine.
-@ It makes no difference. | The two weights are equal, and the miss can often be avoided by changing the order.
+Un programma ha $98$ letture su $100$ a segno, a $1$ ns, e due mancate, a $100$ ns. Che cosa conviene migliorare?
+@ A program has $98$ reads out of $100$ that hit, at $1$ ns, and two that miss, at $100$ ns. What should be improved?
+( ) È indifferente. | I due pesi sono diversi: $98$ ns contro $200$ ogni cento letture.
+@ It makes no difference. | The two weights are different: $98$ ns against $200$ every hundred reads.
+(x) I mancati. | Due letture costano il doppio di tutte le altre insieme.
+@ The misses. | Two reads cost twice as much as all the others together.
+( ) Le letture a segno, che sono quasi tutte. | Dimezzarne il tempo farebbe guadagnare un sesto del totale; togliere i mancati, due terzi.
+@ The hits, which are almost all of them. | Halving their time would gain a sixth of the total; removing the misses, two thirds.
 :::
 
 # sintesi

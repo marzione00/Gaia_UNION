@@ -220,23 +220,23 @@ Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che 
 
 ::: domanda Che cosa si conta
 Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti con $10^3$ blocchi letti e $10^6$ confronti con $10^6$ blocchi letti. Quale costa meno?
+( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
 ( ) Il secondo, con mille volte meno confronti. | I confronti in memoria interna sono gratuiti nel modello.
 (x) Il primo. | Contano i blocchi. Su un disco sono $0{,}1$ secondi contro $100$, e il miliardo di confronti aggiunge qualche secondo.
-( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
 :::
 
 ::: domanda Perché un indice con tanti rami
 Perché ogni nodo di un indice su disco ha centinaia di rami, quando due basterebbero?
-( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
 ( ) Per occupare meno posto. | Lo spazio è simile; cambia l'altezza.
 (x) Perché un blocco si paga intero, e conviene riempirlo di cartelli. | Ogni viaggio esclude così una frazione molto più grande dei dati.
+( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
 :::
 
 ::: domanda Fondere con poca memoria
 Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 (x) Un blocco per corsa, più uno per l'uscita. | Basta conoscere la testa di ciascuna.
-( ) Abbastanza per tutte le corse intere. | Allora si potrebbe ordinare direttamente in memoria.
 ( ) Abbastanza per la corsa più lunga. | La lunghezza delle corse è irrilevante: si caricano a pezzi.
+( ) Abbastanza per tutte le corse intere. | Allora si potrebbe ordinare direttamente in memoria.
 :::
 
 ## Sintesi e legami {#sintesi}

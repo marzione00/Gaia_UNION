@@ -142,6 +142,7 @@ export function apri(q) {
                     )
                 )
             );
+            sinistra.hidden = !prima;
             sinistra.replaceChildren(prima ? tabella(prima, `dopo ${prima.clausola}`) : '');
             destra.replaceChildren(tabella(p, `dopo ${p.clausola}`));
             q.conti([]);

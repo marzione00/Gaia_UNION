@@ -227,18 +227,18 @@ Dopo `cmp rax, rbx`, dove si trova la differenza fra i due registri?
 @ After `cmp rax, rbx`, where is the difference between the two registers?
 ( ) In `rax`. | È l'effetto di `sub`.
 @ In `rax`. | That is the effect of `sub`.
-( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
-@ In memory, on top of the stack. | `cmp` writes only the flags.
 (x) Da nessuna parte: ne restano soltanto i segnalatori. | Bastano per ogni confronto.
 @ Nowhere: only the flags of it remain. | They are enough for every comparison.
+( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
+@ In memory, on top of the stack. | `cmp` writes only the flags.
 :::
 ::: domanda Con le parentesi o senza ¦ With brackets or without
 `rbx` contiene $5000$. Che differenza c'è fra `mov rax, rbx` e `mov rax, [rbx]`?
 @ `rbx` contains $5000$. What is the difference between `mov rax, rbx` and `mov rax, [rbx]`?
-(x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
-@ The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
 ( ) Nessuna, le parentesi servono a chi legge. | Cambiano l'istruzione e i suoi byte.
 @ None, the brackets are for the reader. | They change the instruction and its bytes.
+(x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
+@ The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
 ( ) La seconda scrive in memoria il valore di `rax`. | Per scrivere la memoria va a sinistra: `mov [rbx], rax`.
 @ The second writes the value of `rax` into memory. | To write, memory goes on the left: `mov [rbx], rax`.
 :::
@@ -247,10 +247,10 @@ Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qual
 @ A program checks `cmp rdi, 18` and then `jb` to reject minors. Somebody passes $-5$. What happens?
 ( ) Viene respinto, perché $-5<18$. | Lo farebbe `jl`, che legge con il segno.
 @ They are rejected, because $-5<18$. | `jl` would do that, which reads with the sign.
-(x) Passa, perché senza segno $-5$ è un numero enorme. | Vale $2^{64}-5$, ben sopra $18$.
-@ They get through, because unsigned $-5$ is an enormous number. | It is worth $2^{64}-5$, well above $18$.
 ( ) Il processore segnala un errore. | Per lui è una fila di bit come le altre.
 @ The processor reports an error. | To it, it is a row of bits like any other.
+(x) Passa, perché senza segno $-5$ è un numero enorme. | Vale $2^{64}-5$, ben sopra $18$.
+@ They get through, because unsigned $-5$ is an enormous number. | It is worth $2^{64}-5$, well above $18$.
 :::
 
 # sintesi

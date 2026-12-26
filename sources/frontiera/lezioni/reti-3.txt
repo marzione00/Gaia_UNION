@@ -235,12 +235,12 @@ Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che
 ::: domanda Un doppione ¦ A duplicate
 Un pacchetto arriva, la sua conferma si perde, la scadenza passa. Che cosa succede subito dopo?
 @ A packet arrives, its acknowledgement is lost, the timeout passes. What happens right after?
-(x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
-@ The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 ( ) Nulla: chi manda sa che il pacchetto è arrivato. | Dal suo punto di vista le due perdite sono identiche.
 @ Nothing: the sender knows that the packet arrived. | From its point of view the two losses are identical.
 ( ) Chi riceve rispedisce la conferma da solo. | Risponde soltanto quando arriva qualcosa.
 @ The receiver resends the acknowledgement on its own. | It answers only when something arrives.
+(x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
+@ The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 :::
 ::: domanda Una finestra troppo piccola ¦ A window too small
 Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita la velocità?
@@ -255,12 +255,12 @@ Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita
 ::: domanda Una linea ottima ¦ An excellent line
 Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si rimanda il mancante»?
 @ On a line almost free of losses does "resend everything from there" or "resend the missing one" pay?
-( ) Il secondo, molto più veloce. | Senza perdite le due regole spediscono gli stessi pacchetti.
-@ The second, much faster. | Without losses the two rules send the same packets.
 (x) Sono quasi equivalenti, e il primo è più semplice. | Chi riceve può fare a meno di conservare i pezzi fuori posto.
 @ They are almost equivalent, and the first is simpler. | The receiver can do without keeping the pieces out of place.
 ( ) Il primo, perché usa finestre più grandi. | La grandezza della finestra si sceglie a parte.
 @ The first, because it uses larger windows. | The size of the window is chosen separately.
+( ) Il secondo, molto più veloce. | Senza perdite le due regole spediscono gli stessi pacchetti.
+@ The second, much faster. | Without losses the two rules send the same packets.
 :::
 
 # sintesi

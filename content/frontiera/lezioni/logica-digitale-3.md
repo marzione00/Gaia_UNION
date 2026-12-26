@@ -214,23 +214,23 @@ Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_
 
 ::: domanda Il segno della memoria
 Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in modo prevedibile. Che cosa si può dire?
-( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
 (x) Contiene un anello, e conserva qualcosa del passato. | Senza anelli l'uscita dipende dai soli ingressi presenti.
+( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
 ( ) Ha più di un'uscita. | Il numero di uscite lascia aperta la questione.
 :::
 
 ::: domanda Il ruolo dell'orologio
 Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
+(x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
 ( ) Per consumare meno energia. | L'orologio è fra le voci di consumo più grandi.
 ( ) Perché i transistor sanno cambiare soltanto a orario. | Cambiano appena cambia il loro comando.
-(x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
 :::
 
 ::: domanda Accorciare un cammino
 Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo. Di quanto può salire la frequenza dell'orologio?
-(x) Di niente. | Il periodo è fissato dal cammino più lungo, rimasto uguale.
-( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.
 ( ) Della metà del guadagno. | Le migliorie fuori dal cammino critico lasciano il periodo com'è.
+( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.
+(x) Di niente. | Il periodo è fissato dal cammino più lungo, rimasto uguale.
 :::
 
 ## Sintesi e legami {#sintesi}

@@ -268,18 +268,18 @@ Si vuole che ogni programma reagisca in fretta ai tocchi, anche mentre un calcol
 @ We want every program to react quickly to touches, even while a long calculation is under way. Which measure should be kept small?
 ( ) Il tempo in tutto del calcolo. | Allungarlo un po' è il prezzo accettabile.
 @ The total time of the calculation. | Lengthening it a little is the acceptable price.
-( ) Il numero di cambi di contesto. | Ridurli allungherebbe proprio l'attesa davanti allo schermo.
-@ The number of context switches. | Reducing them would lengthen precisely the wait in front of the screen.
 (x) Il tempo di risposta. | È quanto passa fra il tocco e la prima reazione.
 @ The response time. | It is what passes between the touch and the first reaction.
+( ) Il numero di cambi di contesto. | Ridurli allungherebbe proprio l'attesa davanti allo schermo.
+@ The number of context switches. | Reducing them would lengthen precisely the wait in front of the screen.
 :::
 ::: domanda Pronto o in attesa ¦ Ready or waiting
 Un processo ha chiesto un file dal disco, che arriverà fra un millisecondo. In che stato si trova?
 @ A process has asked for a file from the disk, which will arrive in a millisecond. In which state is it?
-(x) In attesa: anche con il processore libero sarebbe fermo. | Tornerà pronto quando arriva il dato.
-@ Waiting: even with the processor free it would be stopped. | It will be ready again when the datum arrives.
 ( ) Pronto: gli manca soltanto il processore. | Gli manca un dato.
 @ Ready: it lacks only the processor. | It lacks a datum.
+(x) In attesa: anche con il processore libero sarebbe fermo. | Tornerà pronto quando arriva il dato.
+@ Waiting: even with the processor free it would be stopped. | It will be ready again when the datum arrives.
 ( ) In esecuzione: sta leggendo il file. | A leggere è il disco, da solo.
 @ Running: it is reading the file. | It is the disk that reads, on its own.
 :::

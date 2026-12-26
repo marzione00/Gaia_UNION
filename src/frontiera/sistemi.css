@@ -551,6 +551,15 @@ table.lab-righe.stretta :is(th, td) {
     margin: 0;
     min-width: 0;
 }
+/* due tabelle affiancate se ci stanno intere, altrimenti una sotto l'altra */
+.lab-tabelle .lab-esecuzione {
+    display: flex;
+    flex-wrap: wrap;
+}
+.lab-tabelle .lab-esecuzione > * {
+    flex: 1 1 auto;
+    max-width: 100%;
+}
 .lab-tabelle .lab-altro .lab-esecuzione {
     margin-top: 10px;
 }

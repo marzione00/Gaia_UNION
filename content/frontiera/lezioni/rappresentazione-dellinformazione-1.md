@@ -209,8 +209,8 @@ Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i ca
 
 ::: domanda Una casella in più
 A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori che può assumere?
-( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
 (x) Raddoppia. | Ogni fila di prima si presenta in due versioni, con il bit nuovo spento o acceso.
+( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
 ( ) Aumenta di due. | Sarebbe vero soltanto partendo da un bit, dove $2$ diventa $4$.
 :::
 
@@ -223,9 +223,9 @@ Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del
 
 ::: domanda Due programmi, due risposte
 Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi senza segnalare errori. Che cosa si può concludere?
-(x) Usano due convenzioni diverse. | I byte sono gli stessi: è cambiato il modo di leggerli.
 ( ) Uno dei due ha rovinato il disco. | Leggere lascia i byte come sono.
 ( ) I byte contengono due informazioni sovrapposte. | Contengono una fila sola, a cui si danno due significati.
+(x) Usano due convenzioni diverse. | I byte sono gli stessi: è cambiato il modo di leggerli.
 :::
 
 ## Sintesi e legami {#sintesi}

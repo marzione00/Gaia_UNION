@@ -225,8 +225,8 @@ Find who has observed **all** the stars of Orion. SQL has no "for every". Use a 
 
 ::: domanda The order of the clauses
 Why in many systems is a column calculated in `SELECT` unusable in `WHERE`?
-(x) Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
 ( ) To avoid confusion between equal names. | The reason is the order in which the clauses act.
+(x) Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
 ( ) Because `WHERE` accepts only numbers. | It accepts any condition on the rows it receives.
 :::
 

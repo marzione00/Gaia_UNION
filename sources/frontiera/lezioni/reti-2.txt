@@ -234,10 +234,10 @@ $A$, $B$, $C$ stanno in fila, con linee di costo $1$. $D_B(A)=1$ e $D_C(A)=2$. L
 ::: domanda Che cosa sa un router ¦ What a router knows
 Che cosa contiene la riga della tabella che un router usa per spedire un pacchetto?
 @ What does the row of the table contain that a router uses to send a packet?
-( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
-@ The list of the routers up to the destination. | Nobody writes that route: each decides one step.
 (x) Un prefisso e la linea su cui uscire. | Il resto lo deciderà il router seguente.
 @ A prefix and the line on which to leave. | The rest will be decided by the next router.
+( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
+@ The list of the routers up to the destination. | Nobody writes that route: each decides one step.
 ( ) L'indirizzo esatto di ogni computer raggiungibile. | Sarebbero miliardi; bastano le zone.
 @ The exact address of every reachable computer. | They would be billions; the zones are enough.
 :::
@@ -246,20 +246,20 @@ Un indirizzo è contenuto in un `/8` e in un `/24`. Quale riga si usa?
 @ An address is contained in a `/8` and in a `/24`. Which row is used?
 (x) Il `/24`. | Fissa più bit, quindi descrive una zona più piccola.
 @ The `/24`. | It fixes more bits, hence describes a smaller zone.
-( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
-@ The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
 ( ) Quella aggiunta per ultima. | L'ordine è indifferente.
 @ The one added last. | The order is irrelevant.
+( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
+@ The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
 :::
 ::: domanda A che serve il contatore ¦ What the counter is for
 Ogni router toglie uno a un contatore nella busta, e a zero butta il pacchetto. Che cosa si vuole evitare?
 @ Every router takes one from a counter in the envelope, and at zero throws the packet away. What is to be avoided?
 ( ) Che i pacchetti facciano strade troppo costose. | I costi si gestiscono nelle tabelle.
 @ That packets take routes that are too expensive. | Costs are managed in the tables.
-( ) Che qualcuno li legga lungo la strada. | Per questo serve la cifratura.
-@ That somebody reads them along the way. | Encryption is needed for that.
 (x) Che un pacchetto giri per sempre in un anello. | Durante un guasto due tabelle possono rimandarselo.
 @ That a packet goes round a loop for ever. | During a fault two tables can send it back and forth.
+( ) Che qualcuno li legga lungo la strada. | Per questo serve la cifratura.
+@ That somebody reads them along the way. | Encryption is needed for that.
 :::
 
 # sintesi

@@ -232,30 +232,30 @@ Un compilatore sostituisce il ciclo che somma $1^2+2^2+\dots+n^2$ con una formul
 ::: domanda Che cosa va conservato ¦ What must be kept
 Un compilatore può cambiare l'ordine delle istruzioni di un programma?
 @ Can a compiler change the order of the instructions of a program?
-( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
-@ No, the order written by the programmer is binding. | What is observed from outside is binding.
 (x) Sì, se chi guarda i risultati non può accorgersene. | È la libertà su cui si fondano le ottimizzazioni.
 @ Yes, if whoever looks at the results cannot notice. | It is the freedom on which optimisations rest.
+( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
+@ No, the order written by the programmer is binding. | What is observed from outside is binding.
 ( ) Sì, purché le istruzioni restino nello stesso numero. | Di solito il numero cala molto.
 @ Yes, provided the instructions stay the same in number. | Usually the number falls a lot.
 :::
 ::: domanda Un salto prevedibile ¦ A predictable jump
 Quale salto costa quasi nulla a un processore moderno?
 @ Which jump costs almost nothing to a modern processor?
+(x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
+@ The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
 ( ) Quello che dipende da un numero estratto a caso. | È il caso peggiore: si sbaglia metà delle volte.
 @ The one that depends on a number drawn at random. | It is the worst case: the guess is wrong half of the time.
 ( ) Quello che porta lontano nel programma. | La distanza conta poco rispetto alla prevedibilità.
 @ The one that leads far away in the program. | The distance matters little compared with predictability.
-(x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
-@ The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
 :::
 ::: domanda A che cosa serve `syscall` ¦ What `syscall` is for
 Perché un programma non scrive a video da solo, con una serie di `mov`?
 @ Why does a program not write on the screen by itself, with a series of `mov`?
-(x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.
-@ Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.
 ( ) Perché servirebbero troppe istruzioni. | Il numero di istruzioni sarebbe accettabile: manca il permesso.
 @ Because too many instructions would be needed. | The number of instructions would be acceptable: the permission is missing.
+(x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.
+@ Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.
 ( ) Perché `mov` lavora soltanto fra registri. | `mov` scrive anche in memoria, quella del programma.
 @ Because `mov` works only between registers. | `mov` also writes to memory, that of the program.
 :::

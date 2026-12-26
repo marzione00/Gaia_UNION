@@ -244,23 +244,23 @@ Un ospedale vuole sempre almeno un medico di guardia. Ada e Bruno lo sono, e chi
 
 ::: domanda Che cosa promette l'isolamento
 Due transazioni partono insieme, con isolamento completo. Quale risultato è garantito?
-( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
 (x) Quello di uno dei due ordini in fila, senza sapere quale. | Se l'ordine conta, deve deciderlo il programma.
 ( ) La media dei due risultati possibili. | Uno dei due accade per intero.
+( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
 :::
 
 ::: domanda Due letture
 Perché due letture dello stesso dato si possono scambiare?
 (x) Perché nessuna delle due lo cambia, e ciascuna trova lo stesso valore. | Il conflitto richiede almeno una scrittura.
-( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
 ( ) Perché avvengono in transazioni diverse. | Anche due scritture possono stare in transazioni diverse.
+( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
 :::
 
 ::: domanda Un annullamento
 Una transazione ha modificato tre righe e alla quarta incontra un errore. Che cosa vede chi legge dopo `ROLLBACK`?
-( ) Le prime tre modifiche. | L'atomicità non ammette risultati a metà.
-( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.
 (x) Le righe com'erano prima che cominciasse. | Tutto o niente.
+( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.
+( ) Le prime tre modifiche. | L'atomicità non ammette risultati a metà.
 :::
 
 ## Sintesi e legami {#sintesi}

@@ -226,23 +226,23 @@ With $k$ frames, divide the requests into stretches: a stretch ends just before 
 
 ::: domanda The unattainable rule
 What is the optimal rule for, which nobody can carry out?
+( ) To run very important programs. | For them too the future is unknown.
 (x) To know how much margin is left for the real rules. | If LRU is close to it, looking for better is wasted effort.
 ( ) Nothing, it is a curiosity. | A certain minimum is a precious yardstick.
-( ) To run very important programs. | For them too the future is unknown.
 :::
 
 ::: domanda One more frame
 With which rule can adding one frame increase the faults?
-( ) LRU | What it keeps in $k$ frames is contained in what it keeps in $k+1$.
 ( ) Optimal | It is the minimum for every number of frames, and with more frames it can always behave as with fewer.
+( ) LRU | What it keeps in $k$ frames is contained in what it keeps in $k+1$.
 (x) The oldest | It is Bélády's anomaly.
 :::
 
 ::: domanda Disk at work, processor idle
 The processor is $5\%$ used, the disk works without pause and everything is very slow. What should be done?
-( ) Start more programs, since the processor is free. | They would take more frames from those who already have few.
 (x) Close some programs, or add memory. | The working sets exceed the available frames.
 ( ) Buy a faster processor. | It would wait for the disk even longer, in proportion.
+( ) Start more programs, since the processor is free. | They would take more frames from those who already have few.
 :::
 
 ## Summary and links {#sintesi}

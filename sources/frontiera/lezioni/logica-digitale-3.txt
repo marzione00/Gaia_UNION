@@ -231,32 +231,32 @@ Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_
 ::: domanda Il segno della memoria ¦ The mark of memory
 Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in modo prevedibile. Che cosa si può dire?
 @ With the same inputs a circuit gives sometimes $0$ and sometimes $1$, always in a predictable way. What can be said?
-( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
-@ A gate is broken. | A fault would be less predictable, and memory explains everything.
 (x) Contiene un anello, e conserva qualcosa del passato. | Senza anelli l'uscita dipende dai soli ingressi presenti.
 @ It contains a loop, and keeps something of the past. | Without loops the output depends on the present inputs alone.
+( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
+@ A gate is broken. | A fault would be less predictable, and memory explains everything.
 ( ) Ha più di un'uscita. | Il numero di uscite lascia aperta la questione.
 @ It has more than one output. | The number of outputs leaves the question open.
 :::
 ::: domanda Il ruolo dell'orologio ¦ The role of the clock
 Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
 @ Why do almost all the memories in a processor change on the same edge?
+(x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
+@ Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
 ( ) Per consumare meno energia. | L'orologio è fra le voci di consumo più grandi.
 @ To use less energy. | The clock is among the largest items of consumption.
 ( ) Perché i transistor sanno cambiare soltanto a orario. | Cambiano appena cambia il loro comando.
 @ Because transistors can change only on schedule. | They change as soon as their control changes.
-(x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
-@ Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
 :::
 ::: domanda Accorciare un cammino ¦ Shortening a path
 Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo. Di quanto può salire la frequenza dell'orologio?
 @ The speed of an adder that is **not** on the longest path is doubled. By how much can the clock frequency rise?
-(x) Di niente. | Il periodo è fissato dal cammino più lungo, rimasto uguale.
-@ By nothing. | The period is fixed by the longest path, which has stayed the same.
-( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.
-@ By a factor of two. | It would happen if the whole circuit were that adder.
 ( ) Della metà del guadagno. | Le migliorie fuori dal cammino critico lasciano il periodo com'è.
 @ By half the gain. | Improvements off the critical path leave the period as it is.
+( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.
+@ By a factor of two. | It would happen if the whole circuit were that adder.
+(x) Di niente. | Il periodo è fissato dal cammino più lungo, rimasto uguale.
+@ By nothing. | The period is fixed by the longest path, which has stayed the same.
 :::
 
 # sintesi

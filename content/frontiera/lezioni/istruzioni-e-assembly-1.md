@@ -196,21 +196,21 @@ Una formula è un albero: le foglie sono valori da caricare in un registro, i no
 ::: domanda Dopo una copia
 Dopo `mov rcx, rdx`, che cosa contiene `rdx`?
 ( ) Zero. | Spostare un valore, qui, vuol dire copiarlo.
-(x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
 ( ) Il vecchio valore di `rcx`. | Sarebbe uno scambio, che richiede altre istruzioni.
+(x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
 :::
 
 ::: domanda Il contratto
 Un programma compilato dieci anni fa per x86-64 gira su un processore uscito oggi della stessa famiglia. Perché?
 ( ) Perché i circuiti interni sono rimasti gli stessi. | Sono cambiati molte volte.
-( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
 (x) Perché l'elenco delle istruzioni e il loro effetto sono rimasti validi. | È ciò che si chiama architettura.
+( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
 :::
 
 ::: domanda Il lavoro di `lea`
 Che cosa fa `lea rax, [rbx + 4*rcx]`?
-(x) Mette in `rax` il numero $b+4c$. | Calcola l'indirizzo e si ferma lì, senza aprire la memoria.
 ( ) Copia in `rax` ciò che si trova in memoria all'indirizzo $b+4c$. | Lo farebbe `mov` con le stesse parentesi.
+(x) Mette in `rax` il numero $b+4c$. | Calcola l'indirizzo e si ferma lì, senza aprire la memoria.
 ( ) Somma `rbx` a `rax` quattro volte. | Il valore vecchio di `rax` viene ignorato.
 :::
 

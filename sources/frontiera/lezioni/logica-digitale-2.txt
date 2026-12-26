@@ -248,28 +248,28 @@ Un circuito ha cinque ingressi e un'uscita. Quante righe ha la sua tavola?
 @ A circuit has five inputs and one output. How many rows does its table have?
 ( ) $10$ | Sarebbero due per ingresso, contando ogni ingresso da solo.
 @ $10$ | It would be two per input, counting every input on its own.
-(x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
-@ $32$ | Every input doubles the combinations: $2^5$.
 ( ) $25$ | È il quadrato, che conta le coppie.
 @ $25$ | It is the square, which counts the pairs.
+(x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
+@ $32$ | Every input doubles the combinations: $2^5$.
 :::
 ::: domanda Il cammino critico ¦ The critical path
 Un circuito ha due parti affiancate: una con dieci porte in fila, una con tre. Come si accelera?
 @ A circuit has two parts side by side: one with ten gates in a row, one with three. How is it made faster?
+(x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
+@ By shortening the row of ten. | The time of the circuit is that of the longest path.
 ( ) Togliendo porte dalla parte con tre. | Quella parte ha già finito e aspetta l'altra.
 @ By removing gates from the part with three. | That part has already finished and waits for the other.
 ( ) Riducendo il numero totale di porte. | Risparmia superficie, e il tempo dipende dalla fila più lunga.
 @ By reducing the total number of gates. | It saves area, and the time depends on the longest row.
-(x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
-@ By shortening the row of ten. | The time of the circuit is that of the longest path.
 :::
 ::: domanda La stessa macchina per sottrarre ¦ The same machine to subtract
 Per calcolare $a-b$ con un sommatore si ribaltano i bit di $b$ e si mette a $1$ il primo riporto. Perché?
 @ To calculate $a-b$ with an adder the bits of $b$ are flipped and the first carry is set to $1$. Why?
-(x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.
-@ Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.
 ( ) Perché così i riporti vanno da sinistra a destra. | Il verso dei riporti resta lo stesso.
 @ Because this way the carries go from left to right. | The direction of the carries stays the same.
+(x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.
+@ Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.
 ( ) Perché il riporto segnala che il risultato è negativo. | Il segno si legge nella prima cifra del risultato.
 @ Because the carry signals that the result is negative. | The sign is read in the first digit of the result.
 :::

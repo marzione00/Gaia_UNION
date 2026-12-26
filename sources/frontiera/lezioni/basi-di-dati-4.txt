@@ -263,32 +263,32 @@ Un ospedale vuole sempre almeno un medico di guardia. Ada e Bruno lo sono, e chi
 ::: domanda Che cosa promette l'isolamento ¦ What isolation promises
 Due transazioni partono insieme, con isolamento completo. Quale risultato è garantito?
 @ Two transactions start together, with full isolation. Which result is guaranteed?
-( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
-@ That of the first followed by the second. | It could also be the opposite order.
 (x) Quello di uno dei due ordini in fila, senza sapere quale. | Se l'ordine conta, deve deciderlo il programma.
 @ That of one of the two orders in a row, without knowing which. | If the order matters, the program must decide it.
 ( ) La media dei due risultati possibili. | Uno dei due accade per intero.
 @ The average of the two possible results. | One of the two happens in full.
+( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
+@ That of the first followed by the second. | It could also be the opposite order.
 :::
 ::: domanda Due letture ¦ Two reads
 Perché due letture dello stesso dato si possono scambiare?
 @ Why can two reads of the same datum be exchanged?
 (x) Perché nessuna delle due lo cambia, e ciascuna trova lo stesso valore. | Il conflitto richiede almeno una scrittura.
 @ Because neither changes it, and each finds the same value. | A conflict requires at least one write.
-( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
-@ Because reads are faster. | The effect counts, whatever the duration.
 ( ) Perché avvengono in transazioni diverse. | Anche due scritture possono stare in transazioni diverse.
 @ Because they happen in different transactions. | Two writes can be in different transactions too.
+( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
+@ Because reads are faster. | The effect counts, whatever the duration.
 :::
 ::: domanda Un annullamento ¦ A rollback
 Una transazione ha modificato tre righe e alla quarta incontra un errore. Che cosa vede chi legge dopo `ROLLBACK`?
 @ A transaction has modified three rows and at the fourth meets an error. What does whoever reads after `ROLLBACK` see?
-( ) Le prime tre modifiche. | L'atomicità non ammette risultati a metà.
-@ The first three changes. | Atomicity does not admit half results.
-( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.
-@ The modified rows, marked as provisional. | The undone changes disappear.
 (x) Le righe com'erano prima che cominciasse. | Tutto o niente.
 @ The rows as they were before it began. | All or nothing.
+( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.
+@ The modified rows, marked as provisional. | The undone changes disappear.
+( ) Le prime tre modifiche. | L'atomicità non ammette risultati a metà.
+@ The first three changes. | Atomicity does not admit half results.
 :::
 
 # sintesi

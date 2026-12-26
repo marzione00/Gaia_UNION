@@ -234,20 +234,20 @@ Perché il processore ha una sola istruzione di somma per interi con e senza seg
 ::: domanda Riconoscere l'errore ¦ Recognising the error
 Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un riporto a sinistra. Il risultato è giusto?
 @ Adding two signed integers, one positive and one negative, a carry is seen leaving on the left. Is the result right?
-( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
-@ No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 ( ) Dipende da quale dei due è più grande. | Il confronto decide il segno del risultato, e la correttezza è assicurata in ogni caso.
 @ It depends on which of the two is larger. | The comparison decides the sign of the result, and correctness is assured in any case.
 (x) Sì, sempre. | Con segni diversi la somma vera sta fra i due addendi, quindi nell'intervallo.
 @ Yes, always. | With different signs the true sum lies between the two addends, hence in the range.
+( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
+@ No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 :::
 ::: domanda Da otto a sedici bit ¦ From eight to sixteen bits
 Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra, perché in sedici bit valga ancora $-3$?
 @ A signed byte is worth $-3$. With which eight boxes must it be lengthened, on the left, so that in sixteen bits it is still worth $-3$?
-(x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.
-@ Eight boxes on. | The first bit is copied, and here it is $1$.
 ( ) Otto caselle spente. | Diventerebbe $253$.
 @ Eight boxes off. | It would become $253$.
+(x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.
+@ Eight boxes on. | The first bit is copied, and here it is $1$.
 ( ) Una accesa e sette spente. | Darebbe $-2^{15}+253$, un numero molto negativo.
 @ One on and seven off. | It would give $-2^{15}+253$, a very negative number.
 :::

@@ -243,14 +243,14 @@ Un programma entra in un ciclo infinito. Perché il computer continua a risponde
 ::: domanda La regola per uno schermo
 Si vuole che ogni programma reagisca in fretta ai tocchi, anche mentre un calcolo lungo è in corso. Quale misura va tenuta piccola?
 ( ) Il tempo in tutto del calcolo. | Allungarlo un po' è il prezzo accettabile.
-( ) Il numero di cambi di contesto. | Ridurli allungherebbe proprio l'attesa davanti allo schermo.
 (x) Il tempo di risposta. | È quanto passa fra il tocco e la prima reazione.
+( ) Il numero di cambi di contesto. | Ridurli allungherebbe proprio l'attesa davanti allo schermo.
 :::
 
 ::: domanda Pronto o in attesa
 Un processo ha chiesto un file dal disco, che arriverà fra un millisecondo. In che stato si trova?
-(x) In attesa: anche con il processore libero sarebbe fermo. | Tornerà pronto quando arriva il dato.
 ( ) Pronto: gli manca soltanto il processore. | Gli manca un dato.
+(x) In attesa: anche con il processore libero sarebbe fermo. | Tornerà pronto quando arriva il dato.
 ( ) In esecuzione: sta leggendo il file. | A leggere è il disco, da solo.
 :::
 

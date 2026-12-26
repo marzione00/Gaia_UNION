@@ -218,23 +218,23 @@ La funzione $p(n,r)$ restituisce $r$ se $n=0$, altrimenti $p(n-1,\,n\cdot r)$. D
 
 ::: domanda Che cosa posa `call`
 Quale indirizzo finisce sulla pila eseguendo `call f`?
-( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
 (x) Quello dell'istruzione che segue `call`. | È il punto da cui riprendere.
+( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
 ( ) Quello di `call` stessa. | Tornando lì la funzione verrebbe chiamata per sempre.
 :::
 
 ::: domanda Perché una pila
 Perché gli indirizzi di ritorno si tengono in una pila, e una coda sarebbe inadatta?
+(x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
 ( ) Perché la pila è più veloce da leggere. | Sono la stessa memoria, con la stessa velocità.
 ( ) Perché le funzioni si chiamano in ordine alfabetico. | L'ordine lo decide il programma mentre gira.
-(x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
 :::
 
 ::: domanda Un registro da restituire
 Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne accorge?
-(x) Chi l'ha chiamata, se teneva qualcosa in `rbx`. | L'accordo gli garantiva di ritrovarlo intatto.
 ( ) La funzione stessa, alla chiamata seguente. | Ricomincia da capo, e `rbx` le serve soltanto durante il lavoro.
 ( ) Il processore, che ferma il programma. | Il processore ignora l'accordo: vale fra chi scrive programmi.
+(x) Chi l'ha chiamata, se teneva qualcosa in `rbx`. | L'accordo gli garantiva di ritrovarlo intatto.
 :::
 
 ## Sintesi e legami {#sintesi}

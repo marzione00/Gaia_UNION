@@ -220,23 +220,23 @@ Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insie
 
 ::: domanda Che cosa dice una perdita
 Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola classica?
-( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
 (x) Che da qualche parte un nodo è pieno, e conviene rallentare. | Dimezza la finestra e riprende a salire.
+( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
 ( ) Che bisogna rispedire più in fretta per recuperare. | È ciò che fece crollare la rete nel 1986.
 :::
 
 ::: domanda Perché le parti si pareggiano
 Quale delle due fasi avvicina le finestre di due trasferimenti?
+( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
 (x) Il dimezzamento. | Chi ha di più perde di più.
 ( ) La crescita. | Aggiunge uno a entrambi, e la differenza resta.
-( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
 :::
 
 ::: domanda Una pagina lenta
 Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che cosa aiuta di più?
-( ) Una linea di casa dieci volte più veloce. | La pagina è piccola, e il tempo passa in viaggio.
-( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.
 (x) Una copia della pagina in una città vicina. | Accorcia ogni andata e ritorno.
+( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.
+( ) Una linea di casa dieci volte più veloce. | La pagina è piccola, e il tempo passa in viaggio.
 :::
 
 ## Sintesi e legami {#sintesi}

@@ -240,16 +240,16 @@ Dimostra che in un albero B+ con al più $m$ chiavi per nodo, costruito con $N$ 
 
 ::: domanda Perché le foglie sono in fila
 A che cosa servono i collegamenti da una foglia alla successiva?
+( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
 ( ) A trovare più in fretta una chiave sola. | Per una chiave basta la discesa dalla radice.
 (x) A leggere un intervallo di chiavi senza risalire. | Si scende una volta e si prosegue di lato.
-( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
 :::
 
 ::: domanda Un indice ignorato
 C'è un indice sulla colonna `sesso`, e la macchina legge tutta la tabella lo stesso. Perché?
+( ) Perché l'indice è rotto. | La scelta è ragionevole.
 (x) Perché ogni valore riguarda circa metà delle righe. | Andarle a prendere una per una costerebbe più che leggere tutto.
 ( ) Perché gli indici funzionano soltanto sui numeri. | Funzionano su qualunque valore che si possa ordinare.
-( ) Perché l'indice è rotto. | La scelta è ragionevole.
 :::
 
 ::: domanda Stessa risposta, tempi diversi

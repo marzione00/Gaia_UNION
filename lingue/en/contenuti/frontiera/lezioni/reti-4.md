@@ -220,23 +220,23 @@ The first transfer adds $1$ at every round, the second $a$; they halve together 
 
 ::: domanda What a loss says
 A transfer well under way loses a packet. What does the classic rule deduce?
-( ) That the line is broken. | It would wait for the timeout several times before thinking so.
 (x) That somewhere a node is full, and it pays to slow down. | It halves the window and starts climbing again.
+( ) That the line is broken. | It would wait for the timeout several times before thinking so.
 ( ) That it must resend faster to catch up. | It is what made the network collapse in 1986.
 :::
 
 ::: domanda Why the shares even out
 Which of the two phases brings the windows of two transfers closer?
+( ) Neither: the network decides. | The network merely throws packets away.
 (x) The halving. | Whoever has more loses more.
 ( ) The growth. | It adds one to both, and the difference stays.
-( ) Neither: the network decides. | The network merely throws packets away.
 :::
 
 ::: domanda A slow page
 A light site, with a distant server, takes half a second to open. What helps most?
-( ) A home line ten times faster. | The page is small, and the time is spent travelling.
-( ) A more powerful computer. | It is waiting, and the other would wait too.
 (x) A copy of the page in a nearby city. | It shortens every round trip.
+( ) A more powerful computer. | It is waiting, and the other would wait too.
+( ) A home line ten times faster. | The page is small, and the time is spent travelling.
 :::
 
 ## Summary and links {#sintesi}

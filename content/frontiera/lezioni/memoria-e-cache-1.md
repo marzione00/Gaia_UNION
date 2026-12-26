@@ -219,16 +219,16 @@ Perché la memoria consegna $64$ byte anche quando ne è stato chiesto uno?
 
 ::: domanda Il dato riusato
 Un programma rilegge lo stesso valore dopo un miliardo di altre letture, sparse in tutta la memoria. Lo trova in cache?
+(x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
 ( ) Sì, perché è già stato letto una volta. | Una cache conserva ciò che è recente, e nel frattempo si è riempita di altro.
 ( ) Dipende dal valore. | Il contenuto è irrilevante: conta l'indirizzo.
-(x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
 :::
 
 ::: domanda Dove si guadagna di più
-Un programma ha $99$ letture su $100$ a segno, a $1$ ns, e una mancata, a $100$ ns. Che cosa conviene migliorare?
-(x) Il mancato. | Costa quanto tutte le altre insieme.
-( ) Le letture a segno, che sono quasi tutte. | Dimezzarne il tempo farebbe guadagnare un quarto del totale; togliere i mancati, metà.
-( ) È indifferente. | I due pesi sono uguali, e il mancato si può spesso evitare cambiando l'ordine.
+Un programma ha $98$ letture su $100$ a segno, a $1$ ns, e due mancate, a $100$ ns. Che cosa conviene migliorare?
+( ) È indifferente. | I due pesi sono diversi: $98$ ns contro $200$ ogni cento letture.
+(x) I mancati. | Due letture costano il doppio di tutte le altre insieme.
+( ) Le letture a segno, che sono quasi tutte. | Dimezzarne il tempo farebbe guadagnare un sesto del totale; togliere i mancati, due terzi.
 :::
 
 ## Sintesi e legami {#sintesi}

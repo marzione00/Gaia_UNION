@@ -219,23 +219,23 @@ Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti
 
 ::: domanda Una casella in più
 A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in proporzione, dove va messa?
+( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
 ( ) Nell'esponente. | Aggiungerebbe fasce più grandi e più piccole, con la stessa finezza.
 (x) Nella frazione. | Raddoppia i punti di ogni fascia, e il passo si dimezza.
-( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
 :::
 
 ::: domanda Numeri senza errore
 Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza caselle?
+(x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
 ( ) $\tfrac15$ | Il denominatore $5$ non è una potenza di due.
 ( ) $0{,}3$ | È $\tfrac3{10}$, e dieci contiene il fattore $5$.
-(x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
 :::
 
 ::: domanda Il passo fra i vicini
 In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$. Quanto distano vicino a $40$ milioni?
 (x) $4$ | Due fasce più su il passo è raddoppiato due volte.
-( ) $1$ | Varrebbe se i passi fossero uguali ovunque, come fra gli interi.
 ( ) $0{,}25$ | Il passo cresce insieme ai numeri.
+( ) $1$ | Varrebbe se i passi fossero uguali ovunque, come fra gli interi.
 :::
 
 ## Sintesi e legami {#sintesi}

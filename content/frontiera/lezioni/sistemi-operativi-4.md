@@ -222,16 +222,16 @@ Un processo chiama `exec` con successo. Che cosa resta del programma che ha fatt
 
 ::: domanda Chi apre i file
 Un programma scritto male prova a leggere un file riservato. Dove viene fermato?
-( ) Nel disco, che riconosce l'utente. | Il disco obbedisce al nucleo e ignora gli utenti.
 ( ) Nella libreria del linguaggio. | Una libreria si può aggirare: gira con gli stessi poteri del programma.
+( ) Nel disco, che riconosce l'utente. | Il disco obbedisce al nucleo e ignora gli utenti.
 (x) Nel nucleo, che confronta la richiesta con i permessi sulla scheda. | È l'unica strada verso il disco.
 :::
 
 ::: domanda Il momento peggiore
 Con il salvataggio per rinomina la corrente manca mentre si scrive il file provvisorio. Che cosa trova l'utente?
-( ) Un file mescolato, metà vecchio e metà nuovo. | I due contenuti stanno in blocchi diversi.
 (x) La versione precedente, intera. | Il nome definitivo porta ancora alla vecchia scheda.
 ( ) Nessun file con quel nome. | Il nome si sposta soltanto alla fine, in un colpo.
+( ) Un file mescolato, metà vecchio e metà nuovo. | I due contenuti stanno in blocchi diversi.
 :::
 
 ## Sintesi e legami {#sintesi}

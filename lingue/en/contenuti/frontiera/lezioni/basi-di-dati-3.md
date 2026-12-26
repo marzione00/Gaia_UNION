@@ -240,16 +240,16 @@ Prove that in a B+ tree with at most $m$ keys per node, built with $N$ insertion
 
 ::: domanda Why the leaves are in a row
 What are the links from one leaf to the next for?
+( ) To keep the tree balanced. | The balance comes from the divisions.
 ( ) To find a single key faster. | For one key the descent from the root is enough.
 (x) To read an interval of keys without climbing back. | We go down once and go on sideways.
-( ) To keep the tree balanced. | The balance comes from the divisions.
 :::
 
 ::: domanda An ignored index
 There is an index on the column `sex`, and the machine reads the whole table all the same. Why?
+( ) Because the index is broken. | The choice is reasonable.
 (x) Because every value concerns about half of the rows. | Fetching them one by one would cost more than reading everything.
 ( ) Because indexes work only on numbers. | They work on any value that can be sorted.
-( ) Because the index is broken. | The choice is reasonable.
 :::
 
 ::: domanda Same answer, different times

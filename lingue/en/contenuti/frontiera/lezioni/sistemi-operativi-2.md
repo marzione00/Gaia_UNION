@@ -221,16 +221,16 @@ A faulty program writes at a random address. Why do the other programs stay inta
 
 ::: domanda The last digits
 With pages of $4096$ bytes, which pair can be a virtual address and its translation?
-( ) `0x12345` and `0x98346` | The place in the page has changed, from `345` to `346`.
-( ) `0x12345` and `0x12000` | The place in the page has been lost.
 (x) `0x12345` and `0x98345` | The page changes, the last three digits stay.
+( ) `0x12345` and `0x12000` | The place in the page has been lost.
+( ) `0x12345` and `0x98346` | The place in the page has changed, from `345` to `346`.
 :::
 
 ::: domanda What the levels are for
 Why is the page table divided into levels?
 (x) To avoid building the parts that describe memory never used. | An empty row at the top saves whole tables at the bottom.
-( ) To translate faster. | Every level adds an access: it is the TLB that gives speed.
 ( ) To give every process one level. | Every process has a complete table, with all the levels.
+( ) To translate faster. | Every level adds an access: it is the TLB that gives speed.
 :::
 
 ## Summary and links {#sintesi}

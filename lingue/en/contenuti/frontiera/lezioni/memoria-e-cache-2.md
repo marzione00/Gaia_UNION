@@ -231,23 +231,23 @@ A program reads many times in a circle $n$ addresses $d$ bytes apart and measure
 
 ::: domanda What the tag is for
 In a set the place is occupied. What does the tag say?
+(x) Which of the many blocks that can be there is present. | Together with the set number it identifies the block.
 ( ) Whether the block has been modified. | Another bit says so, kept alongside.
 ( ) Which byte of the block is needed. | The last bits of the address say so.
-(x) Which of the many blocks that can be there is present. | Together with the set number it identifies the block.
 :::
 
 ::: domanda A wrong cure
 In a program almost all the misses are first visits. We move to a cache four times larger. What changes?
-(x) Almost nothing. | A block never seen misses in any cache.
 ( ) The misses become a quarter. | It happens when the reason is space.
+(x) Almost nothing. | A block never seen misses in any cache.
 ( ) The misses increase, because there are more sets. | The extra sets leave the first visits as they are.
 :::
 
 ::: domanda Where a block goes
 A cache has $128$ sets. Which one does block number $1000$ go to?
+( ) $7$ | It is the quotient, that is the tag.
 ( ) $1000$ | The sets are numbered from $0$ to $127$.
 (x) $104$ | $1000=7\cdot128+104$; the $7$ is the tag.
-( ) $7$ | It is the quotient, that is the tag.
 :::
 
 ## Summary and links {#sintesi}

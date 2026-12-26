@@ -243,22 +243,22 @@ Prove that every table with only two columns is in Boyce–Codd normal form, wha
 
 ::: domanda What a dependency is
 In a table course $\to$ room holds. What can be said?
-( ) Every room hosts one course only. | It would be the opposite arrow.
-(x) Two rows with the same course have the same room. | It is the definition, read on the rows.
 ( ) The course is a key of the table. | It is so only if it determines all the columns.
+(x) Two rows with the same course have the same room. | It is the definition, read on the rows.
+( ) Every room hosts one course only. | It would be the opposite arrow.
 :::
 
 ::: domanda The symptom
 Which signal indicates that a table should be split?
+(x) To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
 ( ) It has many columns. | A hundred columns that all depend on the key are fine together.
 ( ) It has millions of rows. | Quantity concerns indexes and disks.
-(x) To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
 :::
 
 ::: domanda Many to many
 An actor plays in many films, a film has many actors. Where is the name of the character written?
-(x) In a table with actor and film as references. | The character depends on the pair.
 ( ) In the table of actors. | An actor has a different character for every film.
+(x) In a table with actor and film as references. | The character depends on the pair.
 ( ) In the table of films. | A film has as many characters as actors.
 :::
 

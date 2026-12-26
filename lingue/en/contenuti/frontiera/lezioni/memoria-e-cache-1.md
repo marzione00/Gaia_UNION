@@ -219,16 +219,16 @@ Why does memory deliver $64$ bytes even when one has been asked for?
 
 ::: domanda The reused datum
 A program rereads the same value after a billion other reads, scattered all over memory. Does it find it in the cache?
+(x) Almost certainly not. | Its block left a long time ago.
 ( ) Yes, because it has already been read once. | A cache keeps what is recent, and in the meantime it has filled with other things.
 ( ) It depends on the value. | The content is irrelevant: the address counts.
-(x) Almost certainly not. | Its block left a long time ago.
 :::
 
 ::: domanda Where the gain is greatest
-A program has $99$ reads out of $100$ that hit, at $1$ ns, and one that misses, at $100$ ns. What should be improved?
-(x) The miss. | It costs as much as all the others together.
-( ) The hits, which are almost all of them. | Halving their time would gain a quarter of the total; removing the misses, half.
-( ) It makes no difference. | The two weights are equal, and the miss can often be avoided by changing the order.
+A program has $98$ reads out of $100$ that hit, at $1$ ns, and two that miss, at $100$ ns. What should be improved?
+( ) It makes no difference. | The two weights are different: $98$ ns against $200$ every hundred reads.
+(x) The misses. | Two reads cost twice as much as all the others together.
+( ) The hits, which are almost all of them. | Halving their time would gain a sixth of the total; removing the misses, two thirds.
 :::
 
 ## Summary and links {#sintesi}

@@ -244,32 +244,32 @@ Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti
 ::: domanda Una casella in più ¦ One more box
 A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in proporzione, dove va messa?
 @ One box can be added to a format. If we want to halve the error in proportion, where should it go?
+( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
+@ Anywhere will do. | The two groups of boxes do two different jobs.
 ( ) Nell'esponente. | Aggiungerebbe fasce più grandi e più piccole, con la stessa finezza.
 @ In the exponent. | It would add larger and smaller bands, with the same fineness.
 (x) Nella frazione. | Raddoppia i punti di ogni fascia, e il passo si dimezza.
 @ In the fraction. | It doubles the points of every band, and the step is halved.
-( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
-@ Anywhere will do. | The two groups of boxes do two different jobs.
 :::
 ::: domanda Numeri senza errore ¦ Numbers without error
 Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza caselle?
 @ Which of these numbers can be written exactly in floating point, with enough boxes?
+(x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
+@ $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
 ( ) $\tfrac15$ | Il denominatore $5$ non è una potenza di due.
 @ $\tfrac15$ | The denominator $5$ is not a power of two.
 ( ) $0{,}3$ | È $\tfrac3{10}$, e dieci contiene il fattore $5$.
 @ $0.3$ | It is $\tfrac3{10}$, and ten contains the factor $5$.
-(x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
-@ $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
 :::
 ::: domanda Il passo fra i vicini ¦ The step between neighbours
 In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$. Quanto distano vicino a $40$ milioni?
 @ In single precision, near $10$ million two consecutive numbers are $1$ apart. How far apart are they near $40$ million?
 (x) $4$ | Due fasce più su il passo è raddoppiato due volte.
 @ $4$ | Two bands higher the step has doubled twice.
-( ) $1$ | Varrebbe se i passi fossero uguali ovunque, come fra gli interi.
-@ $1$ | It would hold if the steps were equal everywhere, as among the integers.
 ( ) $0{,}25$ | Il passo cresce insieme ai numeri.
 @ $0.25$ | The step grows together with the numbers.
+( ) $1$ | Varrebbe se i passi fossero uguali ovunque, come fra gli interi.
+@ $1$ | It would hold if the steps were equal everywhere, as among the integers.
 :::
 
 # sintesi

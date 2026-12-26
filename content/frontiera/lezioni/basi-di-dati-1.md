@@ -225,8 +225,8 @@ Trova chi ha osservato **tutte** le stelle di Orione. SQL non ha un «per ogni»
 
 ::: domanda L'ordine delle clausole
 Perché in molti sistemi una colonna calcolata in `SELECT` è inutilizzabile in `WHERE`?
-(x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
 ( ) Per evitare confusione fra nomi uguali. | Il motivo è l'ordine in cui le clausole agiscono.
+(x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
 ( ) Perché `WHERE` accetta soltanto numeri. | Accetta ogni condizione sulle righe che riceve.
 :::
 

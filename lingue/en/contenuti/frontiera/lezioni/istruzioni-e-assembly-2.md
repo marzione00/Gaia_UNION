@@ -204,22 +204,22 @@ The program starts with $a$ in `rax` and $b$ in `rbx`, $a,b>0$. It repeats: `cqo
 ::: domanda What `cmp` keeps
 After `cmp rax, rbx`, where is the difference between the two registers?
 ( ) In `rax`. | That is the effect of `sub`.
-( ) In memory, on top of the stack. | `cmp` writes only the flags.
 (x) Nowhere: only the flags of it remain. | They are enough for every comparison.
+( ) In memory, on top of the stack. | `cmp` writes only the flags.
 :::
 
 ::: domanda With brackets or without
 `rbx` contains $5000$. What is the difference between `mov rax, rbx` and `mov rax, [rbx]`?
-(x) The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
 ( ) None, the brackets are for the reader. | They change the instruction and its bytes.
+(x) The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
 ( ) The second writes the value of `rax` into memory. | To write, memory goes on the left: `mov [rbx], rax`.
 :::
 
 ::: domanda An age misread
 A program checks `cmp rdi, 18` and then `jb` to reject minors. Somebody passes $-5$. What happens?
 ( ) They are rejected, because $-5<18$. | `jl` would do that, which reads with the sign.
-(x) They get through, because unsigned $-5$ is an enormous number. | It is worth $2^{64}-5$, well above $18$.
 ( ) The processor reports an error. | To it, it is a row of bits like any other.
+(x) They get through, because unsigned $-5$ is an enormous number. | It is worth $2^{64}-5$, well above $18$.
 :::
 
 ## Summary and links {#sintesi}

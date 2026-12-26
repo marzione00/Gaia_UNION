@@ -220,23 +220,23 @@ A machine with $n$ flip-flops reads open and closed brackets, one per tick, and 
 
 ::: domanda What a state is
 A vending machine sells drinks for one euro and accepts $20$ and $50$ cent coins. What must its state contain?
+( ) The number of coins. | Two of $20$ and two of $50$ would be confused.
 ( ) The list of the coins in the order they entered. | It works, and remembers more than necessary.
 (x) The amount inserted so far. | It is enough to decide what follows, however it was reached.
-( ) The number of coins. | Two of $20$ and two of $50$ would be confused.
 :::
 
 ::: domanda What the code is for
 In an arithmetic unit the operation code goes to a selector. What does the selector do?
-( ) It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
-( ) It puts the operations in order one after the other. | The order is decided by the program, line by line.
 (x) It lets one of the results already calculated through. | The bits of the code are its controls.
+( ) It puts the operations in order one after the other. | The order is decided by the program, line by line.
+( ) It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
 :::
 
 ::: domanda A larger memory
 One address wire is added to a memory. What changes?
-(x) The reachable cells double. | With $k+1$ bits the addresses are $2^{k+1}$.
-( ) Every cell contains one more bit. | The width of a row depends on the data wires.
 ( ) One row is added. | Every previous address generates two.
+( ) Every cell contains one more bit. | The width of a row depends on the data wires.
+(x) The reachable cells double. | With $k+1$ bits the addresses are $2^{k+1}$.
 :::
 
 ## Summary and links {#sintesi}

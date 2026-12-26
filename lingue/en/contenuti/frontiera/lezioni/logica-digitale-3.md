@@ -214,23 +214,23 @@ Three flip-flops in a line $q_2,q_1,q_0$ move on at every tick: $q_0$ takes $q_1
 
 ::: domanda The mark of memory
 With the same inputs a circuit gives sometimes $0$ and sometimes $1$, always in a predictable way. What can be said?
-( ) A gate is broken. | A fault would be less predictable, and memory explains everything.
 (x) It contains a loop, and keeps something of the past. | Without loops the output depends on the present inputs alone.
+( ) A gate is broken. | A fault would be less predictable, and memory explains everything.
 ( ) It has more than one output. | The number of outputs leaves the question open.
 :::
 
 ::: domanda The role of the clock
 Why do almost all the memories in a processor change on the same edge?
+(x) Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
 ( ) To use less energy. | The clock is among the largest items of consumption.
 ( ) Because transistors can change only on schedule. | They change as soon as their control changes.
-(x) Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
 :::
 
 ::: domanda Shortening a path
 The speed of an adder that is **not** on the longest path is doubled. By how much can the clock frequency rise?
-(x) By nothing. | The period is fixed by the longest path, which has stayed the same.
-( ) By a factor of two. | It would happen if the whole circuit were that adder.
 ( ) By half the gain. | Improvements off the critical path leave the period as it is.
+( ) By a factor of two. | It would happen if the whole circuit were that adder.
+(x) By nothing. | The period is fixed by the longest path, which has stayed the same.
 :::
 
 ## Summary and links {#sintesi}

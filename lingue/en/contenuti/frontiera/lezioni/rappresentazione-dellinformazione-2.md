@@ -214,15 +214,15 @@ Why does the processor have a single addition instruction for signed and unsigne
 
 ::: domanda Recognising the error
 Adding two signed integers, one positive and one negative, a carry is seen leaving on the left. Is the result right?
-( ) No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 ( ) It depends on which of the two is larger. | The comparison decides the sign of the result, and correctness is assured in any case.
 (x) Yes, always. | With different signs the true sum lies between the two addends, hence in the range.
+( ) No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 :::
 
 ::: domanda From eight to sixteen bits
 A signed byte is worth $-3$. With which eight boxes must it be lengthened, on the left, so that in sixteen bits it is still worth $-3$?
-(x) Eight boxes on. | The first bit is copied, and here it is $1$.
 ( ) Eight boxes off. | It would become $253$.
+(x) Eight boxes on. | The first bit is copied, and here it is $1$.
 ( ) One on and seven off. | It would give $-2^{15}+253$, a very negative number.
 :::
 

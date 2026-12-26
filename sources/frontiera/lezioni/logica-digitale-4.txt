@@ -241,32 +241,32 @@ Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e a
 ::: domanda Che cos'è uno stato ¦ What a state is
 Un distributore vende bibite da un euro e accetta monete da $20$ e $50$ centesimi. Che cosa deve contenere il suo stato?
 @ A vending machine sells drinks for one euro and accepts $20$ and $50$ cent coins. What must its state contain?
+( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
+@ The number of coins. | Two of $20$ and two of $50$ would be confused.
 ( ) L'elenco delle monete nell'ordine in cui sono entrate. | Funziona, e ricorda più del necessario.
 @ The list of the coins in the order they entered. | It works, and remembers more than necessary.
 (x) La somma inserita finora. | Basta a decidere il seguito, comunque ci si sia arrivati.
 @ The amount inserted so far. | It is enough to decide what follows, however it was reached.
-( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
-@ The number of coins. | Two of $20$ and two of $50$ would be confused.
 :::
 ::: domanda A che cosa serve il codice ¦ What the code is for
 In un'unità di calcolo il codice dell'operazione arriva a una scelta. Che cosa fa la scelta?
 @ In an arithmetic unit the operation code goes to a selector. What does the selector do?
-( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
-@ It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
-( ) Ordina le operazioni una dopo l'altra. | L'ordine lo decide il programma, riga per riga.
-@ It puts the operations in order one after the other. | The order is decided by the program, line by line.
 (x) Lascia passare uno dei risultati già calcolati. | I bit del codice sono i suoi comandi.
 @ It lets one of the results already calculated through. | The bits of the code are its controls.
+( ) Ordina le operazioni una dopo l'altra. | L'ordine lo decide il programma, riga per riga.
+@ It puts the operations in order one after the other. | The order is decided by the program, line by line.
+( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
+@ It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
 :::
 ::: domanda Una memoria più grande ¦ A larger memory
 A una memoria si aggiunge un filo di indirizzo. Che cosa cambia?
 @ One address wire is added to a memory. What changes?
-(x) Le celle raggiungibili raddoppiano. | Con $k+1$ bit gli indirizzi sono $2^{k+1}$.
-@ The reachable cells double. | With $k+1$ bits the addresses are $2^{k+1}$.
-( ) Ogni cella contiene un bit in più. | La larghezza di una riga dipende dai fili dei dati.
-@ Every cell contains one more bit. | The width of a row depends on the data wires.
 ( ) Si aggiunge una riga. | Ogni indirizzo di prima ne genera due.
 @ One row is added. | Every previous address generates two.
+( ) Ogni cella contiene un bit in più. | La larghezza di una riga dipende dai fili dei dati.
+@ Every cell contains one more bit. | The width of a row depends on the data wires.
+(x) Le celle raggiungibili raddoppiano. | Con $k+1$ bit gli indirizzi sono $2^{k+1}$.
+@ The reachable cells double. | With $k+1$ bits the addresses are $2^{k+1}$.
 :::
 
 # sintesi

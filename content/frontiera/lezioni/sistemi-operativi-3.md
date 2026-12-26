@@ -226,23 +226,23 @@ Con $k$ quadri, si dividano le richieste in tratti: un tratto finisce appena pri
 
 ::: domanda La regola irraggiungibile
 A che cosa serve la regola ottima, che nessuno può realizzare?
+( ) A far girare i programmi molto importanti. | Anche per loro il futuro è ignoto.
 (x) A sapere quanto margine resta alle regole vere. | Se LRU ne è vicina, cercare di meglio è fatica sprecata.
 ( ) A nulla, è una curiosità. | Un minimo sicuro è un metro prezioso.
-( ) A far girare i programmi molto importanti. | Anche per loro il futuro è ignoto.
 :::
 
 ::: domanda Un quadro in più
 Con quale regola aggiungere un quadro può aumentare le mancate?
-( ) LRU | Ciò che tiene in $k$ quadri è contenuto in ciò che tiene in $k+1$.
 ( ) Ottima | È il minimo per ogni numero di quadri, e con più quadri può sempre comportarsi come con meno.
+( ) LRU | Ciò che tiene in $k$ quadri è contenuto in ciò che tiene in $k+1$.
 (x) La più vecchia | È l'anomalia di Bélády.
 :::
 
 ::: domanda Disco che lavora, processore fermo
 Il processore è usato al $5\%$, il disco lavora senza sosta e tutto è lentissimo. Che cosa conviene fare?
-( ) Avviare altri programmi, visto che il processore è libero. | Toglierebbero altri quadri a chi ne ha già pochi.
 (x) Chiudere qualche programma, o aggiungere memoria. | Gli insiemi di lavoro superano i quadri disponibili.
 ( ) Comprare un processore più veloce. | Aspetterebbe il disco ancora più a lungo, in proporzione.
+( ) Avviare altri programmi, visto che il processore è libero. | Toglierebbero altri quadri a chi ne ha già pochi.
 :::
 
 ## Sintesi e legami {#sintesi}

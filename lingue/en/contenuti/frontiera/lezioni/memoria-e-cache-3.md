@@ -222,23 +222,23 @@ With a cache of $Z$ elements, choose $q$ to minimise the estimate $\tfrac{3n^3}{
 
 ::: domanda What the exchange changes
 Exchanging two loops of a matrix product, which of these quantities changes?
-( ) The number of multiplications. | It stays $n^3$ in every order.
-(x) The number of blocks loaded from memory. | It depends on how the addresses move.
 ( ) The value of $c_{ij}$ with integers. | A sum of integers does not care about the order.
+(x) The number of blocks loaded from memory. | It depends on how the addresses move.
+( ) The number of multiplications. | It stays $n^3$ in every order.
 :::
 
 ::: domanda A tile too large
 Doubling the side of the tile, three tiles no longer fit in the cache. What is to be expected?
-( ) The misses are halved, as the formula says. | The formula holds only if the three tiles fit.
 ( ) Nothing changes. | The advantage comes precisely from the reuse within the cache.
+( ) The misses are halved, as the formula says. | The formula holds only if the three tiles fit.
 (x) The misses increase a lot. | The blocks leave before being reused.
 :::
 
 ::: domanda How to arrange a list of customers
 A program opens one customer at a time, chosen by the user, and shows all their data. Which arrangement pays?
-(x) All the fields of a customer close together. | The data used together are in the same blocks.
 ( ) One list for every field. | It helps when a calculation uses one field only of all the customers.
 ( ) It makes no difference. | The number of blocks to be loaded at every request changes.
+(x) All the fields of a customer close together. | The data used together are in the same blocks.
 :::
 
 ## Summary and links {#sintesi}

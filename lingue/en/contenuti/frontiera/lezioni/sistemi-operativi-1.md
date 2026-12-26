@@ -243,14 +243,14 @@ A program enters an infinite loop. Why does the computer go on responding?
 ::: domanda The rule for a screen
 We want every program to react quickly to touches, even while a long calculation is under way. Which measure should be kept small?
 ( ) The total time of the calculation. | Lengthening it a little is the acceptable price.
-( ) The number of context switches. | Reducing them would lengthen precisely the wait in front of the screen.
 (x) The response time. | It is what passes between the touch and the first reaction.
+( ) The number of context switches. | Reducing them would lengthen precisely the wait in front of the screen.
 :::
 
 ::: domanda Ready or waiting
 A process has asked for a file from the disk, which will arrive in a millisecond. In which state is it?
-(x) Waiting: even with the processor free it would be stopped. | It will be ready again when the datum arrives.
 ( ) Ready: it lacks only the processor. | It lacks a datum.
+(x) Waiting: even with the processor free it would be stopped. | It will be ready again when the datum arrives.
 ( ) Running: it is reading the file. | It is the disk that reads, on its own.
 :::
 

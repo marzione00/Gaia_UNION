@@ -218,23 +218,23 @@ The function $p(n,r)$ returns $r$ if $n=0$, otherwise $p(n-1,\,n\cdot r)$. Prove
 
 ::: domanda What `call` places
 Which address ends up on the stack when `call f` is executed?
-( ) That of the function $f$. | That one is needed for jumping, and is in the instruction.
 (x) That of the instruction that follows `call`. | It is the point from which to resume.
+( ) That of the function $f$. | That one is needed for jumping, and is in the instruction.
 ( ) That of `call` itself. | Returning there the function would be called for ever.
 :::
 
 ::: domanda Why a stack
 Why are return addresses kept in a stack, while a queue would be unsuitable?
+(x) Because the last function called is the first to finish. | The caller always waits for the called.
 ( ) Because the stack is faster to read. | They are the same memory, with the same speed.
 ( ) Because the functions are called in alphabetical order. | The order is decided by the program while it runs.
-(x) Because the last function called is the first to finish. | The caller always waits for the called.
 :::
 
 ::: domanda A register to be returned
 A function uses `rbx` without saving it, and its results are right. Who notices?
-(x) The caller, if it was keeping something in `rbx`. | The agreement guaranteed it would find it intact.
 ( ) The function itself, at the next call. | It starts from scratch, and it needs `rbx` only while working.
 ( ) The processor, which stops the program. | The processor ignores the agreement: it holds among those who write programs.
+(x) The caller, if it was keeping something in `rbx`. | The agreement guaranteed it would find it intact.
 :::
 
 ## Summary and links {#sintesi}

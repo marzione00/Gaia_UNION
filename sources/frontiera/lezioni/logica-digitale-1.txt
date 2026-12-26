@@ -230,32 +230,32 @@ Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni 
 ::: domanda Un comando di sicurezza ¦ A safety control
 Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per mano. Quale porta li unisce?
 @ A press moves only if the worker presses two buttons far apart, one per hand. Which gate joins them?
-( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
-@ OR | With one button only the press would start, and the other hand would be in danger.
 (x) AND | Serve che siano premuti il primo e il secondo.
 @ AND | Both the first and the second must be pressed.
+( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
+@ OR | With one button only the press would start, and the other hand would be in danger.
 ( ) XOR | Partirebbe proprio quando ne è premuto uno solo.
 @ XOR | It would start precisely when only one is pressed.
 :::
 ::: domanda Un ingresso fisso ¦ A fixed input
 In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all'altro?
 @ In an XOR gate one input is always connected to $1$. What does the gate do to the other?
-(x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
-@ It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
-( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
-@ It leaves it as it is. | It happens with the fixed input at $0$.
 ( ) L'uscita resta accesa. | Sarebbe il comportamento di una OR.
 @ The output stays on. | It would be the behaviour of an OR.
+( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
+@ It leaves it as it is. | It happens with the fixed input at $0$.
+(x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
+@ It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
 :::
 ::: domanda Un pezzo universale ¦ A universal piece
 Che cosa vuol dire che la NAND è universale?
 @ What does it mean that NAND is universal?
-( ) Che ogni circuito fatto di NAND è il più piccolo possibile. | Con altre porte spesso ne servono meno.
-@ That every circuit made of NANDs is the smallest possible. | With other gates fewer are often needed.
-( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.
-@ That a single NAND realises every function. | A single one realises one; the others need more copies.
 (x) Che con abbastanza copie si ottiene ogni tavola di verità. | Da lei nascono negazione, «e» e «o».
 @ That with enough copies every truth table is obtained. | Negation, "and" and "or" are born from it.
+( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.
+@ That a single NAND realises every function. | A single one realises one; the others need more copies.
+( ) Che ogni circuito fatto di NAND è il più piccolo possibile. | Con altre porte spesso ne servono meno.
+@ That every circuit made of NANDs is the smallest possible. | With other gates fewer are often needed.
 :::
 
 # sintesi

@@ -260,30 +260,30 @@ Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Co
 ::: domanda Che cos'è una dipendenza ¦ What a dependency is
 In una tabella vale corso $\to$ aula. Che cosa si può dire?
 @ In a table course $\to$ room holds. What can be said?
-( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
-@ Every room hosts one course only. | It would be the opposite arrow.
-(x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
-@ Two rows with the same course have the same room. | It is the definition, read on the rows.
 ( ) Il corso è una chiave della tabella. | Lo è soltanto se determina tutte le colonne.
 @ The course is a key of the table. | It is so only if it determines all the columns.
+(x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
+@ Two rows with the same course have the same room. | It is the definition, read on the rows.
+( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
+@ Every room hosts one course only. | It would be the opposite arrow.
 :::
 ::: domanda Il sintomo ¦ The symptom
 Quale segnale indica che una tabella andrebbe divisa?
 @ Which signal indicates that a table should be split?
+(x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
+@ To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
 ( ) Ha molte colonne. | Cento colonne che dipendono tutte dalla chiave vanno bene insieme.
 @ It has many columns. | A hundred columns that all depend on the key are fine together.
 ( ) Ha milioni di righe. | La quantità riguarda gli indici e i dischi.
 @ It has millions of rows. | Quantity concerns indexes and disks.
-(x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
-@ To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
 :::
 ::: domanda Molti a molti ¦ Many to many
 Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome del personaggio?
 @ An actor plays in many films, a film has many actors. Where is the name of the character written?
-(x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.
-@ In a table with actor and film as references. | The character depends on the pair.
 ( ) Nella tabella degli attori. | Un attore ha un personaggio diverso per ogni film.
 @ In the table of actors. | An actor has a different character for every film.
+(x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.
+@ In a table with actor and film as references. | The character depends on the pair.
 ( ) Nella tabella dei film. | Un film ha tanti personaggi quanti attori.
 @ In the table of films. | A film has as many characters as actors.
 :::

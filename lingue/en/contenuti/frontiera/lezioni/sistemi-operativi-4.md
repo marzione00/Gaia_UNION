@@ -222,16 +222,16 @@ A process calls `exec` successfully. What is left of the program that made the c
 
 ::: domanda Who opens the files
 A badly written program tries to read a confidential file. Where is it stopped?
-( ) In the disk, which recognises the user. | The disk obeys the kernel and ignores users.
 ( ) In the library of the language. | A library can be bypassed: it runs with the same powers as the program.
+( ) In the disk, which recognises the user. | The disk obeys the kernel and ignores users.
 (x) In the kernel, which compares the request with the permissions on the card. | It is the only road to the disk.
 :::
 
 ::: domanda The worst moment
 With saving by renaming the power fails while the temporary file is being written. What does the user find?
-( ) A mixed file, half old and half new. | The two contents are in different blocks.
 (x) The previous version, whole. | The final name still leads to the old card.
 ( ) No file with that name. | The name moves only at the end, in one stroke.
+( ) A mixed file, half old and half new. | The two contents are in different blocks.
 :::
 
 ## Summary and links {#sintesi}

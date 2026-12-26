@@ -227,16 +227,16 @@ On the same computer a web server and a mail server are running. Who decides whi
 
 ::: domanda A faster line
 The rate of a line between two distant cities is doubled. What stays the same?
+( ) The number of packets per second. | It doubles.
 ( ) The time to send a film. | It is almost all transmission, and it is halved.
 (x) The time taken by the first bit to arrive. | It depends on the distance and on the speed of the signal.
-( ) The number of packets per second. | It doubles.
 :::
 
 ::: domanda What layers are for
 A network replaces its cables with a radio. Which programs must be rewritten?
 ( ) All of them, because the data travel in a different way. | The journey is hidden by the lower layers.
-( ) Only those that use a lot of bandwidth. | They too see the same transport layer.
 (x) None: the link layer changes. | Those above go on asking it for the same service.
+( ) Only those that use a lot of bandwidth. | They too see the same transport layer.
 :::
 
 ## Summary and links {#sintesi}

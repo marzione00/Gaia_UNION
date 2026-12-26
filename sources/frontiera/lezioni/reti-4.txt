@@ -242,32 +242,32 @@ Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insie
 ::: domanda Che cosa dice una perdita ¦ What a loss says
 Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola classica?
 @ A transfer well under way loses a packet. What does the classic rule deduce?
-( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
-@ That the line is broken. | It would wait for the timeout several times before thinking so.
 (x) Che da qualche parte un nodo è pieno, e conviene rallentare. | Dimezza la finestra e riprende a salire.
 @ That somewhere a node is full, and it pays to slow down. | It halves the window and starts climbing again.
+( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
+@ That the line is broken. | It would wait for the timeout several times before thinking so.
 ( ) Che bisogna rispedire più in fretta per recuperare. | È ciò che fece crollare la rete nel 1986.
 @ That it must resend faster to catch up. | It is what made the network collapse in 1986.
 :::
 ::: domanda Perché le parti si pareggiano ¦ Why the shares even out
 Quale delle due fasi avvicina le finestre di due trasferimenti?
 @ Which of the two phases brings the windows of two transfers closer?
+( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
+@ Neither: the network decides. | The network merely throws packets away.
 (x) Il dimezzamento. | Chi ha di più perde di più.
 @ The halving. | Whoever has more loses more.
 ( ) La crescita. | Aggiunge uno a entrambi, e la differenza resta.
 @ The growth. | It adds one to both, and the difference stays.
-( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
-@ Neither: the network decides. | The network merely throws packets away.
 :::
 ::: domanda Una pagina lenta ¦ A slow page
 Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che cosa aiuta di più?
 @ A light site, with a distant server, takes half a second to open. What helps most?
-( ) Una linea di casa dieci volte più veloce. | La pagina è piccola, e il tempo passa in viaggio.
-@ A home line ten times faster. | The page is small, and the time is spent travelling.
-( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.
-@ A more powerful computer. | It is waiting, and the other would wait too.
 (x) Una copia della pagina in una città vicina. | Accorcia ogni andata e ritorno.
 @ A copy of the page in a nearby city. | It shortens every round trip.
+( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.
+@ A more powerful computer. | It is waiting, and the other would wait too.
+( ) Una linea di casa dieci volte più veloce. | La pagina è piccola, e il tempo passa in viaggio.
+@ A home line ten times faster. | The page is small, and the time is spent travelling.
 :::
 
 # sintesi

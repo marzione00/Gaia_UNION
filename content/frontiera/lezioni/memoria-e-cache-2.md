@@ -231,23 +231,23 @@ Un programma legge molte volte in cerchio $n$ indirizzi distanti $d$ byte e misu
 
 ::: domanda A che cosa serve l'etichetta
 In un insieme il posto è occupato. Che cosa dice l'etichetta?
+(x) Quale dei tanti blocchi che possono stare lì è presente. | Insieme al numero dell'insieme individua il blocco.
 ( ) Se il blocco è stato modificato. | Lo dice un altro bit, conservato accanto.
 ( ) Quale byte del blocco serve. | Lo dicono gli ultimi bit dell'indirizzo.
-(x) Quale dei tanti blocchi che possono stare lì è presente. | Insieme al numero dell'insieme individua il blocco.
 :::
 
 ::: domanda Una cura sbagliata
 In un programma quasi tutti i mancati sono prime visite. Si passa a una cache quattro volte più grande. Che cosa cambia?
-(x) Quasi niente. | Un blocco mai visto manca in qualunque cache.
 ( ) I mancati diventano un quarto. | Succede quando la ragione è lo spazio.
+(x) Quasi niente. | Un blocco mai visto manca in qualunque cache.
 ( ) I mancati aumentano, perché ci sono più insiemi. | Gli insiemi in più lasciano le prime visite come sono.
 :::
 
 ::: domanda Dove va un blocco
 Una cache ha $128$ insiemi. In quale va il blocco numero $1000$?
+( ) $7$ | È il quoziente, cioè l'etichetta.
 ( ) $1000$ | Gli insiemi sono numerati da $0$ a $127$.
 (x) $104$ | $1000=7\cdot128+104$; il $7$ è l'etichetta.
-( ) $7$ | È il quoziente, cioè l'etichetta.
 :::
 
 ## Sintesi e legami {#sintesi}

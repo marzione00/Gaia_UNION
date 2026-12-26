@@ -246,32 +246,32 @@ La funzione $p(n,r)$ restituisce $r$ se $n=0$, altrimenti $p(n-1,\,n\cdot r)$. D
 ::: domanda Che cosa posa `call` ¦ What `call` places
 Quale indirizzo finisce sulla pila eseguendo `call f`?
 @ Which address ends up on the stack when `call f` is executed?
-( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
-@ That of the function $f$. | That one is needed for jumping, and is in the instruction.
 (x) Quello dell'istruzione che segue `call`. | È il punto da cui riprendere.
 @ That of the instruction that follows `call`. | It is the point from which to resume.
+( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
+@ That of the function $f$. | That one is needed for jumping, and is in the instruction.
 ( ) Quello di `call` stessa. | Tornando lì la funzione verrebbe chiamata per sempre.
 @ That of `call` itself. | Returning there the function would be called for ever.
 :::
 ::: domanda Perché una pila ¦ Why a stack
 Perché gli indirizzi di ritorno si tengono in una pila, e una coda sarebbe inadatta?
 @ Why are return addresses kept in a stack, while a queue would be unsuitable?
+(x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
+@ Because the last function called is the first to finish. | The caller always waits for the called.
 ( ) Perché la pila è più veloce da leggere. | Sono la stessa memoria, con la stessa velocità.
 @ Because the stack is faster to read. | They are the same memory, with the same speed.
 ( ) Perché le funzioni si chiamano in ordine alfabetico. | L'ordine lo decide il programma mentre gira.
 @ Because the functions are called in alphabetical order. | The order is decided by the program while it runs.
-(x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
-@ Because the last function called is the first to finish. | The caller always waits for the called.
 :::
 ::: domanda Un registro da restituire ¦ A register to be returned
 Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne accorge?
 @ A function uses `rbx` without saving it, and its results are right. Who notices?
-(x) Chi l'ha chiamata, se teneva qualcosa in `rbx`. | L'accordo gli garantiva di ritrovarlo intatto.
-@ The caller, if it was keeping something in `rbx`. | The agreement guaranteed it would find it intact.
 ( ) La funzione stessa, alla chiamata seguente. | Ricomincia da capo, e `rbx` le serve soltanto durante il lavoro.
 @ The function itself, at the next call. | It starts from scratch, and it needs `rbx` only while working.
 ( ) Il processore, che ferma il programma. | Il processore ignora l'accordo: vale fra chi scrive programmi.
 @ The processor, which stops the program. | The processor ignores the agreement: it holds among those who write programs.
+(x) Chi l'ha chiamata, se teneva qualcosa in `rbx`. | L'accordo gli garantiva di ritrovarlo intatto.
+@ The caller, if it was keeping something in `rbx`. | The agreement guaranteed it would find it intact.
 :::
 
 # sintesi

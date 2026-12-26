@@ -216,23 +216,23 @@ Prove that the NOR gate, $\overline{a\lor b}$, is enough on its own to build eve
 
 ::: domanda A safety control
 A press moves only if the worker presses two buttons far apart, one per hand. Which gate joins them?
-( ) OR | With one button only the press would start, and the other hand would be in danger.
 (x) AND | Both the first and the second must be pressed.
+( ) OR | With one button only the press would start, and the other hand would be in danger.
 ( ) XOR | It would start precisely when only one is pressed.
 :::
 
 ::: domanda A fixed input
 In an XOR gate one input is always connected to $1$. What does the gate do to the other?
-(x) It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
-( ) It leaves it as it is. | It happens with the fixed input at $0$.
 ( ) The output stays on. | It would be the behaviour of an OR.
+( ) It leaves it as it is. | It happens with the fixed input at $0$.
+(x) It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
 :::
 
 ::: domanda A universal piece
 What does it mean that NAND is universal?
-( ) That every circuit made of NANDs is the smallest possible. | With other gates fewer are often needed.
-( ) That a single NAND realises every function. | A single one realises one; the others need more copies.
 (x) That with enough copies every truth table is obtained. | Negation, "and" and "or" are born from it.
+( ) That a single NAND realises every function. | A single one realises one; the others need more copies.
+( ) That every circuit made of NANDs is the smallest possible. | With other gates fewer are often needed.
 :::
 
 ## Summary and links {#sintesi}

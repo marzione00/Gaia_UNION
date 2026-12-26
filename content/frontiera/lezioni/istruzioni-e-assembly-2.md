@@ -204,22 +204,22 @@ Il programma parte con $a$ in `rax` e $b$ in `rbx`, $a,b>0$. Ripete: `cqo`, `idi
 ::: domanda Che cosa tiene `cmp`
 Dopo `cmp rax, rbx`, dove si trova la differenza fra i due registri?
 ( ) In `rax`. | È l'effetto di `sub`.
-( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
 (x) Da nessuna parte: ne restano soltanto i segnalatori. | Bastano per ogni confronto.
+( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
 :::
 
 ::: domanda Con le parentesi o senza
 `rbx` contiene $5000$. Che differenza c'è fra `mov rax, rbx` e `mov rax, [rbx]`?
-(x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
 ( ) Nessuna, le parentesi servono a chi legge. | Cambiano l'istruzione e i suoi byte.
+(x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
 ( ) La seconda scrive in memoria il valore di `rax`. | Per scrivere la memoria va a sinistra: `mov [rbx], rax`.
 :::
 
 ::: domanda Un'età letta male
 Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qualcuno passa $-5$. Che cosa succede?
 ( ) Viene respinto, perché $-5<18$. | Lo farebbe `jl`, che legge con il segno.
-(x) Passa, perché senza segno $-5$ è un numero enorme. | Vale $2^{64}-5$, ben sopra $18$.
 ( ) Il processore segnala un errore. | Per lui è una fila di bit come le altre.
+(x) Passa, perché senza segno $-5$ è un numero enorme. | Vale $2^{64}-5$, ben sopra $18$.
 :::
 
 ## Sintesi e legami {#sintesi}

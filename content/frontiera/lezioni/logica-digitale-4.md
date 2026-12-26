@@ -220,23 +220,23 @@ Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e a
 
 ::: domanda Che cos'è uno stato
 Un distributore vende bibite da un euro e accetta monete da $20$ e $50$ centesimi. Che cosa deve contenere il suo stato?
+( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
 ( ) L'elenco delle monete nell'ordine in cui sono entrate. | Funziona, e ricorda più del necessario.
 (x) La somma inserita finora. | Basta a decidere il seguito, comunque ci si sia arrivati.
-( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
 :::
 
 ::: domanda A che cosa serve il codice
 In un'unità di calcolo il codice dell'operazione arriva a una scelta. Che cosa fa la scelta?
-( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
-( ) Ordina le operazioni una dopo l'altra. | L'ordine lo decide il programma, riga per riga.
 (x) Lascia passare uno dei risultati già calcolati. | I bit del codice sono i suoi comandi.
+( ) Ordina le operazioni una dopo l'altra. | L'ordine lo decide il programma, riga per riga.
+( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
 :::
 
 ::: domanda Una memoria più grande
 A una memoria si aggiunge un filo di indirizzo. Che cosa cambia?
-(x) Le celle raggiungibili raddoppiano. | Con $k+1$ bit gli indirizzi sono $2^{k+1}$.
-( ) Ogni cella contiene un bit in più. | La larghezza di una riga dipende dai fili dei dati.
 ( ) Si aggiunge una riga. | Ogni indirizzo di prima ne genera due.
+( ) Ogni cella contiene un bit in più. | La larghezza di una riga dipende dai fili dei dati.
+(x) Le celle raggiungibili raddoppiano. | Con $k+1$ bit gli indirizzi sono $2^{k+1}$.
 :::
 
 ## Sintesi e legami {#sintesi}

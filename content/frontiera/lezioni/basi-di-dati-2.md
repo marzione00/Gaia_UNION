@@ -243,22 +243,22 @@ Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Co
 
 ::: domanda Che cos'è una dipendenza
 In una tabella vale corso $\to$ aula. Che cosa si può dire?
-( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
-(x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
 ( ) Il corso è una chiave della tabella. | Lo è soltanto se determina tutte le colonne.
+(x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
+( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
 :::
 
 ::: domanda Il sintomo
 Quale segnale indica che una tabella andrebbe divisa?
+(x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
 ( ) Ha molte colonne. | Cento colonne che dipendono tutte dalla chiave vanno bene insieme.
 ( ) Ha milioni di righe. | La quantità riguarda gli indici e i dischi.
-(x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
 :::
 
 ::: domanda Molti a molti
 Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome del personaggio?
-(x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.
 ( ) Nella tabella degli attori. | Un attore ha un personaggio diverso per ogni film.
+(x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.
 ( ) Nella tabella dei film. | Un film ha tanti personaggi quanti attori.
 :::
 

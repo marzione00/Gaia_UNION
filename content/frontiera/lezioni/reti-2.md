@@ -216,23 +216,23 @@ $A$, $B$, $C$ stanno in fila, con linee di costo $1$. $D_B(A)=1$ e $D_C(A)=2$. L
 
 ::: domanda Che cosa sa un router
 Che cosa contiene la riga della tabella che un router usa per spedire un pacchetto?
-( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
 (x) Un prefisso e la linea su cui uscire. | Il resto lo deciderà il router seguente.
+( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
 ( ) L'indirizzo esatto di ogni computer raggiungibile. | Sarebbero miliardi; bastano le zone.
 :::
 
 ::: domanda Due righe adatte
 Un indirizzo è contenuto in un `/8` e in un `/24`. Quale riga si usa?
 (x) Il `/24`. | Fissa più bit, quindi descrive una zona più piccola.
-( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
 ( ) Quella aggiunta per ultima. | L'ordine è indifferente.
+( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
 :::
 
 ::: domanda A che serve il contatore
 Ogni router toglie uno a un contatore nella busta, e a zero butta il pacchetto. Che cosa si vuole evitare?
 ( ) Che i pacchetti facciano strade troppo costose. | I costi si gestiscono nelle tabelle.
-( ) Che qualcuno li legga lungo la strada. | Per questo serve la cifratura.
 (x) Che un pacchetto giri per sempre in un anello. | Durante un guasto due tabelle possono rimandarselo.
+( ) Che qualcuno li legga lungo la strada. | Per questo serve la cifratura.
 :::
 
 ## Sintesi e legami {#sintesi}
