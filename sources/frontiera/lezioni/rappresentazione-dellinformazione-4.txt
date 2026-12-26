@@ -1,0 +1,284 @@
+unit: rappresentazione-dellinformazione-4
+titolo: Testi, immagini, suoni ¦ Texts, images, sounds
+sottotitolo: Come un carattere, una fotografia e una canzone diventano file di byte, e perché a volte tornano indietro storpiati ¦ How a character, a photograph and a song become rows of bytes, and why at times they come back mangled
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema «perchÃ©» ¦ "cafÃ©"
+Arriva un messaggio in cui ogni «perché» è scritto «perchÃ©». Le lettere senza accento sono a posto, quelle con l'accento sono diventate due segni strani. Il messaggio si è rovinato lungo il viaggio? Si può riparare?
+@ A message arrives in which every "café" is written "cafÃ©". The letters without accents are fine, those with an accent have become two strange signs. Was the message damaged on the way? Can it be repaired?
+:::
+I byte sono arrivati intatti. Chi scriveva usava una convenzione, chi legge ne usa un'altra, e l'incidente è lo stesso della prima lezione: una fila, due letture. Le due convenzioni coincidono sulle lettere più comuni, e così la differenza si nota soltanto sugli accenti.
+@ The bytes arrived intact. The writer used one convention, the reader uses another, and the accident is the same as in the first lesson: one row, two readings. The two conventions agree on the most common letters, and so the difference is noticed only on the accents.
+
+# idea
+::: idea Un elenco numerato e un modo di spedirlo ¦ A numbered list and a way of sending it
+Per scrivere testi servono due accordi separati. Il primo è un **elenco**: ogni carattere di ogni lingua riceve un numero, come le schede di una biblioteca. Il secondo dice **in quali byte** si scrive quel numero. L'elenco ha più di un milione di posti, e quasi tutti i testi usano i primi: conviene spendere pochi byte per i numeri piccoli e di più per quelli grandi.
+@ To write texts two separate agreements are needed. The first is a **list**: every character of every language receives a number, like the cards of a library. The second says **in which bytes** that number is written. The list has more than a million places, and almost all texts use the first ones: it pays to spend few bytes on small numbers and more on large ones.
+:::
+Con le immagini e i suoni l'idea è diversa e altrettanto semplice: si misura. Una fotografia è una griglia di misure di luce, un suono è una fila di misure di pressione prese a intervalli regolari. Ogni misura è un numero, e i numeri sappiamo già scriverli.
+@ With images and sounds the idea is different and just as simple: we measure. A photograph is a grid of light measurements, a sound is a row of pressure measurements taken at regular intervals. Every measurement is a number, and numbers we already know how to write.
+Il paragone con le schede di biblioteca ha due limiti.
+@ The comparison with library cards has two limits.
+- Un libro ha una scheda sola. Certi caratteri si ottengono in due modi: «è» è il numero $232$, oppure una «e» seguita dal numero che vuol dire «accento grave sulla lettera precedente». A video sono uguali, e i byte sono diversi.
+@ A book has a single card. Certain characters are obtained in two ways: "è" is number $232$, or an "e" followed by the number that means "grave accent on the previous letter". On the screen they look the same, and the bytes are different.
+- Una scheda dice dove sta il libro. Il numero di un carattere tace sul disegno: la forma la decide il tipo di caratteri scelto da chi legge.
+@ A card says where the book is. The number of a character is silent about the drawing: the shape is decided by the font chosen by the reader.
+
+# esperimento
+::: previsione Sette caratteri, quanti byte ¦ Seven characters, how many bytes
+Il testo «caffè ☕» ha sette caratteri, contando lo spazio. Quanti byte occupa in UTF-8, la scrittura usata da quasi tutto il web?
+@ The text "caffè ☕" has seven characters, counting the space. How many bytes does it take in UTF-8, the encoding used by almost all the web?
+( ) $7$, uno per carattere.
+@ $7$, one per character.
+( ) $14$, due per carattere.
+@ $14$, two per character.
+(x) $10$
+@ $10$
+( ) $28$, quattro per carattere.
+@ $28$, four per character.
+>>> esito
+«c», «a», «f», «f» e lo spazio prendono un byte ciascuno, «è» ne prende due, la tazzina tre: $5+2+3=10$. La lunghezza in byte dipende da **quali** caratteri ci sono, e per saperla bisogna guardarli tutti.
+@ "c", "a", "f", "f" and the space take one byte each, "è" takes two, the cup three: $5+2+3=10$. The length in bytes depends on **which** characters there are, and to know it we must look at them all.
+:::
+::: laboratorio bit
+{"vista":"testo","scelte":[{"nome":"⟦una lettera accentata¦an accented letter⟧","testo":"caffè","scelto":4},{"nome":"⟦una parola greca¦a Greek word⟧","testo":"λόγος","scelto":0},{"nome":"⟦una faccina¦a smiley⟧","testo":"ok 😀","scelto":3}]}
+---
+Tocca un carattere e guarda dove finiscono le cifre del suo numero: quelle colorate portano il numero, quelle grigie sono segnaletica. Come comincia il primo byte quando i byte sono due? E tre? E quattro? Poi scrivi il tuo nome: quanti byte prende?
+@ Touch a character and see where the digits of its number end up: the coloured ones carry the number, the grey ones are signposts. How does the first byte begin when the bytes are two? And three? And four? Then write your name: how many bytes does it take?
+:::
+Il primo byte annuncia quanti ne seguono: $110$ per due, $1110$ per tre, $11110$ per quattro. Quelli che seguono cominciano tutti con $10$. Nessun byte può essere scambiato per un altro ruolo, e per questo un programma che si aggancia a metà di un testo ritrova da solo l'inizio del carattere successivo.
+@ The first byte announces how many follow: $110$ for two, $1110$ for three, $11110$ for four. Those that follow all begin with $10$. No byte can be mistaken for another role, and for this reason a program that starts reading in the middle of a text finds by itself the beginning of the next character.
+
+# formalismo
+**I testi.** L'elenco si chiama **Unicode**, e il numero di un carattere è il suo **punto di codice**, scritto in esadecimale dopo `U+`. La «A» è `U+0041`, la «è» `U+00E8`, la tazzina `U+2615`.
+@ **Texts.** The list is called **Unicode**, and the number of a character is its **code point**, written in hexadecimal after `U+`. "A" is `U+0041`, "è" is `U+00E8`, the cup `U+2615`.
+::: definizione La scrittura UTF-8 ¦ The UTF-8 encoding
+Il punto di codice si scrive in base due e le sue cifre riempiono i posti $x$, da destra, nella prima forma abbastanza lunga.
+@ The code point is written in base two and its digits fill the places $x$, from the right, in the first form that is long enough.
+| Numeri | Byte | Cifre utili |
+@ | Numbers | Bytes | Useful digits |
+|---|---|---|
+| da $0$ a $127$ | $0xxxxxxx$ | $7$ |
+@ | from $0$ to $127$ | $0xxxxxxx$ | $7$ |
+| da $128$ a $2047$ | $110xxxxx\;\;10xxxxxx$ | $11$ |
+@ | from $128$ to $2047$ | $110xxxxx\;\;10xxxxxx$ | $11$ |
+| da $2048$ a $65\,535$ | $1110xxxx\;\;10xxxxxx\;\;10xxxxxx$ | $16$ |
+@ | from $2048$ to $65\,535$ | $1110xxxx\;\;10xxxxxx\;\;10xxxxxx$ | $16$ |
+| da $65\,536$ a $1\,114\,111$ | $11110xxx\;\;10xxxxxx\;\;10xxxxxx\;\;10xxxxxx$ | $21$ |
+@ | from $65\,536$ to $1\,114\,111$ | $11110xxx\;\;10xxxxxx\;\;10xxxxxx\;\;10xxxxxx$ | $21$ |
+:::
+La prima riga è identica al vecchio codice ASCII degli anni Sessanta: ogni testo inglese di allora è già un testo UTF-8 valido. È una delle ragioni della sua diffusione.
+@ The first row is identical to the old ASCII code of the Sixties: every English text of that time is already a valid UTF-8 text. It is one of the reasons for its spread.
+::: lettura Le undici cifre di «è» ¦ The eleven digits of "è"
+{{fig:utfotto}}
+---
+$$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{00011}\;\;\parte{g}{10}\,\parte{b}{101000}=\parte{x}{\text{C3 A8}}$$
+[a] $00011$ : le cinque cifre di sinistra vanno nel primo byte
+@ the five digits on the left go into the first byte
+[b] $101000$ : le sei cifre di destra vanno nel secondo
+@ the six digits on the right go into the second
+[g] $110,\,10$ : la segnaletica: «qui comincia un carattere di due byte», «qui prosegue»
+@ the signposts: "a two-byte character begins here", "here it continues"
+[x] $\text{C3 A8}$ : i due byte in esadecimale; letti uno per volta con la vecchia convenzione europea diventano «Ã» e «¨»
+@ the two bytes in hexadecimal; read one at a time with the old European convention they become "Ã" and "¨"
+:::
+**I numeri lunghi.** Un intero di quattro byte va messo in quattro posti consecutivi, e l'ordine è un'altra convenzione. Con l'ordine detto **big-endian** il byte più significativo viene per primo, come quando scriviamo a mano. Con **little-endian** viene per ultimo. I processori più diffusi usano il secondo, i protocolli di rete il primo.
+@ **Long numbers.** A four-byte integer goes into four consecutive places, and the order is another convention. With the order called **big-endian** the most significant byte comes first, as when we write by hand. With **little-endian** it comes last. The most widespread processors use the second, network protocols the first.
+**Le immagini e i suoni.** Una fotografia è una griglia di $L\times A$ punti, i **pixel**. Di solito ognuno ha tre byte, uno per il rosso, uno per il verde e uno per il blu, da $0$ a $255$. Un suono si misura $f$ volte al secondo, la **frequenza di campionamento**, e ogni misura si arrotonda a $b$ bit.
+@ **Images and sounds.** A photograph is a grid of $W\times H$ points, the **pixels**. Usually each has three bytes, one for red, one for green and one for blue, from $0$ to $255$. A sound is measured $f$ times per second, the **sampling rate**, and every measurement is rounded to $b$ bits.
+::: legge Quanto occupano senza compressione ¦ How much they take without compression
+$$⟦\text{immagine}=L\cdot A\cdot3\ \text{byte}¦\text{image}=W\cdot H\cdot3\ \text{bytes}⟧\qquad⟦\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}¦\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}⟧$$
+:::
+Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4) e di [Scrivere con meno bit](unit:entropia-e-informazione-3).
+@ How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4) and of [Writing with fewer bits](unit:entropia-e-informazione-3).
+::: approfondimento Una tovaglietta di carta ¦ A paper placemat
+All'inizio degli anni Novanta Unicode esisteva già, e il modo proposto per scriverlo creava problemi: usava byte che nei sistemi Unix avevano un significato speciale, come lo zero e la barra. Nel settembre del 1992 Ken Thompson e Rob Pike ne discussero a cena in una tavola calda del New Jersey. Thompson disegnò lo schema dei byte su una tovaglietta di carta, e in pochi giorni l'intero loro sistema operativo lo usava. L'idea decisiva è che nei caratteri lunghi ogni byte ha il primo bit acceso: un programma vecchio che cerca una barra o uno spazio è al riparo dal trovarne di falsi in mezzo a un ideogramma. Una convenzione nuova ha avuto successo perché rispettava quelle precedenti.
+@ At the beginning of the Nineties Unicode already existed, and the proposed way of writing it created problems: it used bytes that in Unix systems had a special meaning, such as zero and the slash. In September 1992 Ken Thompson and Rob Pike discussed it over dinner in a New Jersey diner. Thompson drew the scheme of the bytes on a paper placemat, and within a few days their whole operating system was using it. The decisive idea is that in long characters every byte has the first bit on: an old program, looking for a slash or a space, runs no risk of finding a false one inside an ideogram. A new convention succeeded because it respected the previous ones.
+:::
+
+# dimostrazione
+**La lettura è una sola.** I primi bit dividono i byte in cinque famiglie: $0$, $10$, $110$, $1110$, $11110$. Nessuno di questi inizi è l'inizio di un altro, quindi ogni byte appartiene a una famiglia soltanto. Chi legge dall'inizio trova un capofila, sa quanti byte seguono, li raccoglie e si trova davanti al capofila successivo. Per induzione, il testo si divide in caratteri in un modo solo. $\square$
+@ **The reading is unique.** The first bits divide the bytes into five families: $0$, $10$, $110$, $1110$, $11110$. None of these beginnings is the beginning of another, hence every byte belongs to one family only. Whoever reads from the start finds a leader, knows how many bytes follow, collects them and stands before the next leader. By induction, the text divides into characters in one way only. $\square$
+**Ci si riaggancia presto.** Se si comincia da un punto qualsiasi, si scartano i byte che iniziano con $10$. Sono al più tre di seguito, poi arriva un capofila. Un byte perso rovina un carattere e lascia intatti gli altri. $\square$
+@ **We catch up quickly.** If we begin from any point, we discard the bytes that begin with $10$. There are at most three in a row, then a leader arrives. A lost byte ruins one character and leaves the others intact. $\square$
+**Cercare un testo dentro un altro.** Se la fila di byte di una parola compare in un testo valido, il suo primo byte è un capofila, e quindi sta all'inizio di un carattere del testo. Dunque la parola compare davvero, carattere per carattere: la ricerca si può fare sui byte senza decifrarli. $\square$
+@ **Searching for a text inside another.** If the row of bytes of a word appears in a valid text, its first byte is a leader, and hence is at the beginning of a character of the text. So the word really appears, character by character: the search can be made on the bytes without deciphering them. $\square$
+
+# esempi
+::: esempio Una fotografia e un disco ¦ A photograph and a disc
+Quanto occupa senza compressione una fotografia di $4000\times3000$ pixel? E un disco di $74$ minuti, con due canali, $44\,100$ misure al secondo e $16$ bit per misura?
+@ How much does a photograph of $4000\times3000$ pixels take without compression? And a disc of $74$ minutes, with two channels, $44\,100$ measurements per second and $16$ bits per measurement?
+**La fotografia.** $12$ milioni di pixel per tre byte: $36$ MB. Il telefono ne salva circa quattro: il resto è lavoro della compressione.
+@ **The photograph.** $12$ million pixels times three bytes: $36$ MB. The phone saves about four: the rest is the work of compression.
+**Il disco.** $44\,100\cdot16\cdot2=1\,411\,200$ bit al secondo. Per $4440$ secondi, diviso otto: $783$ milioni di byte.
+@ **The disc.** $44\,100\cdot16\cdot2=1\,411\,200$ bits per second. For $4440$ seconds, divided by eight: $783$ million bytes.
+:::
+::: esempio Un numero letto a rovescio ¦ A number read backwards
+Un file contiene i byte `2A 01 00 00`. Quale intero sono nei due ordini?
+@ A file contains the bytes `2A 01 00 00`. Which integer are they in the two orders?
+**Little-endian.** Il primo byte pesa di meno: $42+1\cdot256=298$.
+@ **Little-endian.** The first byte weighs least: $42+1\cdot256=298$.
+**Big-endian.** Il primo pesa di più: $42\cdot2^{24}+1\cdot2^{16}=704\,708\,608$.
+@ **Big-endian.** The first weighs most: $42\cdot2^{24}+1\cdot2^{16}=704\,708\,608$.
+**Come accorgersene.** Un file che dice di contenere settecento milioni di righe, e pesa pochi chilobyte, è quasi certamente letto nell'ordine sbagliato.
+@ **How to notice.** A file that claims to contain seven hundred million rows, and weighs a few kilobytes, is almost certainly being read in the wrong order.
+:::
+Il programma ripara il messaggio del problema, mostra le due «è» che sembrano uguali e decifra UTF-8 da zero.
+@ The program repairs the message of the problem, shows the two "è" that look the same and deciphers UTF-8 from scratch.
+```python Riparare, confrontare, decifrare ¦ Repairing, comparing, deciphering
+import unicodedata
+
+⟦rotto¦broken⟧ = "⟦perché¦café⟧".encode("utf-8").decode("latin-1")
+print(⟦rotto¦broken⟧, "->", ⟦rotto¦broken⟧.encode("latin-1").decode("utf-8"))
+
+⟦una¦one⟧, ⟦due¦two⟧ = "\u00e8", "e\u0300"
+print(⟦una¦one⟧ == ⟦due¦two⟧, len(⟦una¦one⟧), len(⟦due¦two⟧), unicodedata.normalize("NFC", ⟦due¦two⟧) == ⟦una¦one⟧)
+
+def ⟦decifra¦decipher⟧(⟦dati¦data⟧):
+    ⟦punti¦points⟧, i = [], 0
+    while i < len(⟦dati¦data⟧):
+        b = ⟦dati¦data⟧[i]
+        ⟦altri¦more⟧ = 0 if b < 128 else 1 if b < 224 else 2 if b < 240 else 3
+        n = b if ⟦altri¦more⟧ == 0 else b & (63 >> ⟦altri¦more⟧)
+        for c in ⟦dati¦data⟧[i + 1 : i + 1 + ⟦altri¦more⟧]:
+            n = n * 64 + (c & 63)
+        ⟦punti¦points⟧.append(n)
+        i += 1 + ⟦altri¦more⟧
+    return ⟦punti¦points⟧
+
+⟦dati¦data⟧ = "è€😀".encode("utf-8")
+print(⟦dati¦data⟧.hex(" "), ⟦decifra¦decipher⟧(⟦dati¦data⟧), [ord(c) for c in "è€😀"])
+>>> uscita
+⟦perchÃ© -> perché¦cafÃ© -> café⟧
+False 1 2 True
+c3 a8 e2 82 ac f0 9f 98 80 [232, 8364, 128512] [232, 8364, 128512]
+```
+La riparazione funziona perché l'errore era reversibile: si rimettono i byte com'erano e li si legge con la convenzione giusta. Se il messaggio fosse stato salvato sostituendo i segni ignoti con dei punti interrogativi, l'informazione sarebbe andata persa.
+@ The repair works because the error was reversible: we put the bytes back as they were and read them with the right convention. If the message had been saved replacing the unknown signs with question marks, the information would have been lost.
+
+# errori
+::: errore Credere che lunghezza e byte coincidano ¦ Believing that length and bytes coincide
+Tagliare un testo al centesimo byte può spezzare un carattere a metà. Contare i caratteri, contare i byte e misurare la larghezza sullo schermo sono tre domande diverse, e certe faccine sono fatte di più punti di codice uniti insieme.
+@ Cutting a text at the hundredth byte may break a character in half. Counting the characters, counting the bytes and measuring the width on the screen are three different questions, and certain smileys are made of several code points joined together.
+:::
+::: errore Scrivere un file senza dichiarare la convenzione ¦ Writing a file without declaring the convention
+Un programma che apre un testo «con la codifica del sistema» funziona sul computer di chi lo ha scritto e sbaglia su un altro. Conviene nominare UTF-8 in ogni apertura, e dichiararlo nelle pagine web.
+@ A program that opens a text "with the encoding of the system" works on the computer of whoever wrote it and goes wrong on another. It pays to name UTF-8 at every opening, and to declare it in web pages.
+:::
+::: errore Aggiungere dettaglio ingrandendo ¦ Adding detail by enlarging
+Raddoppiare i pixel di una fotografia già scattata quadruplica i byte e lascia la stessa informazione. Lo stesso vale per una registrazione convertita a più bit per misura: le misure fini mancavano in partenza.
+@ Doubling the pixels of a photograph already taken multiplies the bytes by four and leaves the same information. The same holds for a recording converted to more bits per measurement: the fine measurements were missing from the start.
+:::
+
+# esercizi
+::: esercizio Decifrare quattro byte ¦ Deciphering four bytes [base]
+Che testo è `43 69 C3 B2`? Le lettere maiuscole cominciano da «A» $=65$, le minuscole da «a» $=97$; «ò» è `U+00F2`.
+@ Which text is `43 69 C3 B2`? Capital letters start from "A" $=65$, small ones from "a" $=97$; "ò" is `U+00F2`.
+>>> soluzione
+**I primi due.** `43` $=67$, «C». `69` $=105$, «i».
+@ **The first two.** `43` $=67$, "C". `69` $=105$, "i".
+---
+**Gli ultimi due.** $110\,00011$ e $10\,110010$: le cifre utili sono $00011\,110010=11110010_2=242=$ `F2`, «ò». Il testo è «Ciò».
+@ **The last two.** $110\,00011$ and $10\,110010$: the useful digits are $00011\,110010=11110010_2=242=$ `F2`, "ò". The text is "Ciò", Italian for "that".
+:::
+::: esercizio Uno schermo senza compressione ¦ A screen without compression [base]
+Quanti byte servono per una schermata di $1920\times1080$ pixel? E per un secondo di video a $60$ immagini?
+@ How many bytes are needed for a screen of $1920\times1080$ pixels? And for one second of video at $60$ images?
+>>> soluzione
+**Una schermata.** $1920\cdot1080\cdot3=6\,220\,800$ byte, circa $6{,}2$ MB.
+@ **One screen.** $1920\cdot1080\cdot3=6\,220\,800$ bytes, about $6.2$ MB.
+---
+**Un secondo.** $60$ volte tanto: circa $373$ MB. Un film di due ore passerebbe i $2{,}6$ TB, e per questo ogni video che vediamo è compresso.
+@ **One second.** $60$ times as much: about $373$ MB. A two-hour film would exceed $2.6$ TB, and for this reason every video we see is compressed.
+:::
+::: esercizio Il simbolo dell'euro ¦ The euro sign [medio]
+Il simbolo «€» è `U+20AC`. Scrivi i suoi byte in UTF-8.
+@ The symbol "€" is `U+20AC`. Write its bytes in UTF-8.
+>>> soluzione
+**La forma.** `20AC` $=8364$, fra $2048$ e $65\,535$: tre byte, sedici cifre utili.
+@ **The form.** `20AC` $=8364$, between $2048$ and $65\,535$: three bytes, sixteen useful digits.
+---
+**Le cifre.** $0010\,0000\,1010\,1100$, divise in $4+6+6$: $0010$, $000010$, $101100$.
+@ **The digits.** $0010\,0000\,1010\,1100$, divided into $4+6+6$: $0010$, $000010$, $101100$.
+---
+**I byte.** $1110\,0010$, $10\,000010$, $10\,101100$: `E2 82 AC`.
+@ **The bytes.** $1110\,0010$, $10\,000010$, $10\,101100$: `E2 82 AC`.
+:::
+::: esercizio Quanti caratteri in un messaggio ¦ How many characters in a message [medio]
+Un servizio accetta messaggi di $140$ byte. Quanti caratteri ci stanno se il testo è in inglese senza accenti? E se è in greco, con lettere tutte fra `U+0370` e `U+03FF`? E se sono soltanto faccine da `U+1F600` in su?
+@ A service accepts messages of $140$ bytes. How many characters fit if the text is in English without accents? And if it is in Greek, with letters all between `U+0370` and `U+03FF`? And if they are only smileys from `U+1F600` up?
+>>> soluzione
+**In inglese.** Un byte ciascuno: $140$.
+@ **In English.** One byte each: $140$.
+---
+**In greco.** `0370` $=880$ e `03FF` $=1023$, entrambi sotto $2048$: due byte, $70$ caratteri.
+@ **In Greek.** `0370` $=880$ and `03FF` $=1023$, both below $2048$: two bytes, $70$ characters.
+---
+**Faccine.** `1F600` $=128\,512$, sopra $65\,535$: quattro byte, $35$ faccine.
+@ **Smileys.** `1F600` $=128\,512$, above $65\,535$: four bytes, $35$ smileys.
+:::
+::: esercizio La scrittura più lunga del dovuto ¦ The writing longer than necessary [avanzato]
+La barra «/» è il numero $47$, cioè $101111_2$. Scrivila nella forma a due byte. Lo standard vieta questa scrittura: quali guai creerebbe a un controllo che respinge i nomi di file contenenti una barra?
+@ The slash "/" is number $47$, that is $101111_2$. Write it in the two-byte form. The standard forbids this writing: what trouble would it create for a check that rejects file names containing a slash?
+>>> soluzione
+**I due byte.** Undici cifre utili, $00000\,101111$: $110\,00000$ e $10\,101111$, cioè `C0 AF`.
+@ **The two bytes.** Eleven useful digits, $00000\,101111$: $110\,00000$ and $10\,101111$, that is `C0 AF`.
+---
+**Il guaio.** Il controllo cerca il byte `2F`: manca, e il nome passa. Più avanti un altro programma decifra `C0 AF` e ottiene una barra. Il nome apre una cartella che doveva restare chiusa.
+@ **The trouble.** The check looks for byte `2F`, does not find it and lets the name through. Further on another program deciphers `C0 AF` and gets a slash. The name opens a folder that was meant to stay closed.
+---
+**La regola.** Vale soltanto la forma più corta, così ogni carattere ha **una** scrittura e il controllo sui byte equivale a quello sui caratteri. In pratica: prima si decifra, poi si controlla. $\square$
+@ **The rule.** Only the shortest form is valid, so that every character has **one** writing and the check on the bytes is equivalent to the one on the characters. In practice: first decipher, then check. $\square$
+:::
+
+# domande
+::: domanda Due segni al posto di uno ¦ Two signs in place of one
+Al posto di ogni lettera accentata compaiono due segni strani. Che cosa è successo?
+@ In place of every accented letter two strange signs appear. What has happened?
+( ) Il file si è corrotto durante la copia. | Un danno colpirebbe a caso, anche le lettere senza accento.
+@ The file was corrupted while being copied. | Damage would strike at random, letters without accents included.
+(x) Un testo in UTF-8 è letto come se ogni byte fosse un carattere. | I due byte della lettera accentata vengono mostrati separati.
+@ A UTF-8 text is read as if every byte were a character. | The two bytes of the accented letter are shown separately.
+( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
+@ The font lacks accented letters. | In that case one small box per letter would be seen.
+:::
+::: domanda Un byte che comincia con $10$ ¦ A byte that begins with $10$
+Leggendo un testo UTF-8 da un punto qualsiasi si trova un byte che comincia con $10$. Che cosa se ne deduce?
+@ Reading a UTF-8 text from an arbitrary point we find a byte that begins with $10$. What do we deduce?
+( ) È una lettera dell'alfabeto latino. | Quelle hanno il primo bit spento.
+@ It is a letter of the Latin alphabet. | Those have the first bit off.
+( ) Comincia un carattere di due byte. | L'inizio di un carattere di due byte è $110$.
+@ A two-byte character begins. | The beginning of a two-byte character is $110$.
+(x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
+@ We are in the middle of a character. | The bytes that continue always begin this way.
+:::
+::: domanda Ridurre un'immagine ¦ Reducing an image
+Un'immagine senza compressione viene ridotta alla metà in larghezza e alla metà in altezza. Come cambiano i byte?
+@ An uncompressed image is reduced to half its width and half its height. How do the bytes change?
+(x) Diventano un quarto. | I pixel sono il prodotto dei due lati.
+@ They become a quarter. | The pixels are the product of the two sides.
+( ) Diventano la metà. | Succederebbe riducendo un lato solo.
+@ They become half. | It would happen reducing one side only.
+( ) Restano uguali, perché i colori sono gli stessi. | I byte per pixel restano tre, e i pixel calano.
+@ They stay the same, because the colours are the same. | The bytes per pixel stay three, and the pixels decrease.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Unicode dà un numero a ogni carattere, UTF-8 dice in quali byte scriverlo.
+@ Unicode gives every character a number, UTF-8 says in which bytes to write it.
+- In UTF-8 il primo byte annuncia la lunghezza e gli altri cominciano con $10$.
+@ In UTF-8 the first byte announces the length and the others begin with $10$.
+- Per gli interi lunghi va dichiarato l'ordine dei byte.
+@ For long integers the order of the bytes must be declared.
+- Immagini e suoni sono misure: la dimensione è quante misure per quanti bit.
+@ Images and sounds are measurements: the size is how many measurements times how many bits.
+:::
+**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [La virgola che si sposta](unit:rappresentazione-dellinformazione-3).
+@ **Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [The point that moves](unit:rappresentazione-dellinformazione-3).
+**Dopo questa lezione**: [Interruttori che decidono](unit:logica-digitale-1), [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
+@ **After this lesson**: [Switches that decide](unit:logica-digitale-1), [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**Per approfondire**: The Unicode Consortium, *The Unicode Standard*, capitolo 2; C. Petzold, *Code*.
+@ **Further reading**: The Unicode Consortium, *The Unicode Standard*, chapter 2; C. Petzold, *Code*.

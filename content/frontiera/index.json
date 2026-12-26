@@ -47,7 +47,7 @@
   {"id":"metodi-monte-carlo","titolo":"Metodi Monte Carlo","lezioni":[]}]}]},
 {"id":"informatica","nome":"Logimachina","materia":"Informatica","origine":"da logica e machina, macchina","forma":"spirale-barrata","figura":"spirale barrata","colore":"#7fd0ff","testo":"Come si rappresenta e si trasforma l’informazione, quanto costa farlo e che cosa nessun programma potrà mai decidere.","settori":[
  {"nome":"Sistemi","stazioni":[
-  {"id":"rappresentazione-dellinformazione","titolo":"Rappresentazione dell’informazione","lezioni":[]},
+  {"id":"rappresentazione-dellinformazione","titolo":"Rappresentazione dell’informazione","lezioni":[{"id":"rappresentazione-dellinformazione-1","passo":1,"titolo":"Una fila di zeri e uno","file":"content/frontiera/lezioni/rappresentazione-dellinformazione-1.md"},{"id":"rappresentazione-dellinformazione-2","passo":2,"titolo":"Interi con il segno","file":"content/frontiera/lezioni/rappresentazione-dellinformazione-2.md"},{"id":"rappresentazione-dellinformazione-3","passo":3,"titolo":"La virgola che si sposta","file":"content/frontiera/lezioni/rappresentazione-dellinformazione-3.md"},{"id":"rappresentazione-dellinformazione-4","passo":4,"titolo":"Testi, immagini, suoni","file":"content/frontiera/lezioni/rappresentazione-dellinformazione-4.md"}]},
   {"id":"logica-digitale","titolo":"Logica digitale","lezioni":[]},
   {"id":"istruzioni-e-assembly","titolo":"Istruzioni e assembly","lezioni":[]},
   {"id":"memoria-e-cache","titolo":"Memoria e cache","lezioni":[]},

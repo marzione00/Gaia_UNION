@@ -1,0 +1,271 @@
+unit: rappresentazione-dellinformazione-2
+titolo: Interi con il segno ¦ Integers with a sign
+sottotitolo: Il complemento a due, una somma che va bene per tutti, e il momento in cui il contatore salta ¦ Two's complement, one addition that suits everybody, and the moment when the counter jumps
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il secondo che riporta al 1901 ¦ The second that leads back to 1901
+Molti sistemi segnano l'ora contando i secondi passati dal primo gennaio 1970. Alcuni, più vecchi, tengono il conto in trentadue bit con il segno. Alle $03{:}14{:}07$ del 19 gennaio 2038, ora di Greenwich, il conto varrà $2\,147\,483\,647$. Un secondo dopo quegli orologi segneranno il 13 dicembre 1901. Perché proprio quella data, e perché un salto all'indietro?
+@ Many systems keep time by counting the seconds elapsed since the first of January 1970. Some older ones keep the count in thirty-two bits with a sign. At $03{:}14{:}07$ on 19 January 2038, Greenwich time, the count will be $2\,147\,483\,647$. One second later those clocks will show 13 December 1901. Why that very date, and why a jump backwards?
+:::
+Nessuna casella si rompe e nessun circuito sbaglia. L'addizione fa esattamente ciò per cui è stata costruita. A cambiare è il significato della fila che ne esce, e per capirlo serve sapere come una macchina scrive i numeri negativi.
+@ No box breaks and no circuit makes a mistake. The addition does exactly what it was built for. What changes is the meaning of the row that comes out, and to understand it we need to know how a machine writes negative numbers.
+
+# idea
+::: idea Girare la manovella all'indietro ¦ Turning the crank backwards
+Un contachilometri a tre cifre segna $000$. Si torna indietro di un chilometro e segna $999$. Ancora uno, $998$. Se tutti si mettono d'accordo, $999$ può voler dire «meno uno» e $998$ «meno due». Il bello è che le somme tornano: $999+3=1002$, la quarta cifra non ha posto, e resta $002$, proprio $-1+3$.
+@ A three-digit odometer reads $000$. We go back one kilometre and it reads $999$. One more, $998$. If everybody agrees, $999$ can mean "minus one" and $998$ "minus two". The nice thing is that the sums work out: $999+3=1002$, the fourth digit has no room, and $002$ remains, exactly $-1+3$.
+:::
+Con le caselle dei bit succede lo stesso. Quattro bit spenti, meno uno, danno $1111$. Da lì in giù si trovano gli altri negativi. Metà delle file resta ai numeri da zero in su, l'altra metà passa ai negativi, e per distinguerle basta guardare la prima casella.
+@ With the boxes of bits the same happens. Four bits off, minus one, give $1111$. Going down from there we find the other negatives. Half of the rows stay with the numbers from zero up, the other half goes to the negatives, and to tell them apart it is enough to look at the first box.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sul contachilometri il confine fra positivi e negativi va scelto da noi. Con i bit la scelta è fatta in modo che lo dica la casella più a sinistra.
+@ On the odometer the border between positives and negatives must be chosen by us. With bits the choice is made so that the leftmost box tells it.
+- Un'automobile gira a $1000$ chilometri senza conseguenze. Un programma che fa lo stesso giro prosegue con un numero sbagliato, e di solito nessuno viene avvertito.
+@ A car goes past $1000$ kilometres without consequences. A program that goes round in the same way carries on with a wrong number, and usually nobody is warned.
+
+# esperimento
+::: previsione Cento più cinquanta ¦ One hundred plus fifty
+Una macchina somma $100$ e $50$ in otto bit e legge il risultato con il segno. Che cosa trova?
+@ A machine adds $100$ and $50$ in eight bits and reads the result with the sign. What does it find?
+( ) $150$
+@ $150$
+(x) $-106$
+@ $-106$
+( ) $22$, quello che resta togliendo $128$.
+@ $22$, what remains after removing $128$.
+( ) Un messaggio di errore.
+@ An error message.
+>>> esito
+La fila che esce è $10010110$, che letta senza segno vale $150$. Con il segno la prima casella pesa $-128$, e $-128+16+4+2=-106$. Il risultato giusto, $150$, sta oltre $127$, il massimo che otto bit con il segno sanno dire. La differenza fra le due letture è $256$, un giro intero.
+@ The row that comes out is $10010110$, which read without a sign is worth $150$. With the sign the first box weighs $-128$, and $-128+16+4+2=-106$. The right result, $150$, lies beyond $127$, the maximum that eight signed bits can express. The difference between the two readings is $256$, one whole turn.
+:::
+::: laboratorio bit
+{"vista":"somma","scelte":[{"nome":"$100+50$","a":"01100100","b":"00110010"},{"nome":"$-37+50$","a":"11011011","b":"00110010"},{"nome":"$-100-50$","a":"10011100","b":"11001110"}]}
+---
+Per ogni esempio decidi prima se il risultato sarà giusto letto senza segno, con il segno, in tutti e due i modi o in nessuno. Poi cambia le caselle. Trova una somma in cui esce un riporto a sinistra e il risultato con il segno è giusto, e una in cui il riporto manca e il risultato con il segno è sbagliato.
+@ For every example decide first whether the result will be right read without the sign, with the sign, in both ways or in neither. Then change the boxes. Find an addition where a carry leaves on the left and the signed result is right, and one where the carry is missing and the signed result is wrong.
+:::
+Il riporto che esce e il risultato sbagliato sono due fatti distinti. Il primo dice che è finito il posto per la lettura **senza** segno. Il secondo, chiamato traboccamento, riguarda la lettura **con** il segno, e si riconosce guardando le tre prime caselle: due addendi dello stesso segno e una somma di segno opposto.
+@ The outgoing carry and the wrong result are two distinct facts. The first says that room has run out for the **unsigned** reading. The second, called overflow, concerns the **signed** reading, and is recognised by looking at the three first boxes: two addends of the same sign and a sum of the opposite sign.
+
+# formalismo
+::: definizione Complemento a due ¦ Two's complement
+Con $n$ bit, la fila $b_{n-1}\dots b_0$ letta **con il segno** vale $-b_{n-1}2^{n-1}+\sum_{i=0}^{n-2}b_i2^i$. I valori vanno da $-2^{n-1}$ a $2^{n-1}-1$. La stessa fila letta senza segno vale $2^n$ in più quando il primo bit è acceso, e lo stesso numero quando è spento.
+@ With $n$ bits, the row $b_{n-1}\dots b_0$ read **with the sign** is worth $-b_{n-1}2^{n-1}+\sum_{i=0}^{n-2}b_i2^i$. The values go from $-2^{n-1}$ to $2^{n-1}-1$. The same row read without the sign is worth $2^n$ more when the first bit is on, and the same number when it is off.
+:::
+I negativi sono uno in più dei positivi, perché lo zero prende posto fra le file che cominciano con $0$. Con otto bit si va da $-128$ a $127$, con trentadue da $-2\,147\,483\,648$ a $2\,147\,483\,647$.
+@ The negatives are one more than the positives, because zero takes a place among the rows that begin with $0$. With eight bits we go from $-128$ to $127$, with thirty-two from $-2\,147\,483\,648$ to $2\,147\,483\,647$.
+::: lettura Sedici file in cerchio ¦ Sixteen rows in a circle
+{{fig:ruota}}
+---
+$$\parte{p}{0,\dots,7}\qquad\parte{n}{-8,\dots,-1}\qquad\parte{u}{x\mapsto x+1}\qquad\parte{s}{7+1\to-8}$$
+[p] $0,\dots,7$ : primo bit spento: le due letture coincidono
+@ first bit off: the two readings agree
+[n] $-8,\dots,-1$ : primo bit acceso: il valore è quello senza segno meno $16$
+@ first bit on: the value is the unsigned one minus $16$
+[u] $x\mapsto x+1$ : sommare uno è un passo in senso orario, uguale in ogni punto
+@ adding one is a step clockwise, the same at every point
+[s] $7+1\to-8$ : il confine fra i due mondi: chi lo attraversa trabocca
+@ the border between the two worlds: whoever crosses it overflows
+:::
+::: legge Cambiare segno ¦ Changing sign
+L'opposto di $x$ si ottiene ribaltando tutte le caselle e aggiungendo uno: $-x=\bar x+1$, dove $\bar x$ è la fila con zeri e uno scambiati.
+@ The opposite of $x$ is obtained by flipping all the boxes and adding one: $-x=\bar x+1$, where $\bar x$ is the row with zeros and ones exchanged.
+:::
+::: legge Una somma per due letture ¦ One addition for two readings
+Sommando due file di $n$ bit e buttando il riporto che esce, il risultato è giusto a meno di multipli di $2^n$, sia senza segno sia con il segno. La lettura con il segno è sbagliata esattamente quando i due addendi hanno lo stesso primo bit e la somma ha l'altro: è il **traboccamento**.
+@ Adding two rows of $n$ bits and discarding the outgoing carry, the result is right up to multiples of $2^n$, both without the sign and with it. The signed reading is wrong exactly when the two addends have the same first bit and the sum has the other: this is **overflow**.
+:::
+Ecco il motivo del successo di questa scrittura. Un solo circuito addiziona numeri con e senza segno, e sottrarre $b$ significa sommare $\bar b+1$. Il processore esegue l'operazione una volta e accende due segnalatori, uno per il riporto e uno per il traboccamento. Tocca al programma sapere quale guardare.
+@ Here is the reason for the success of this way of writing. A single circuit adds numbers with and without a sign, and subtracting $b$ means adding $\bar b+1$. The processor performs the operation once and sets two flags, one for the carry and one for the overflow. It is up to the program to know which to look at.
+Per passare a una fila più lunga si copia il primo bit nelle caselle nuove. $1011$ con il segno vale $-5$, e $11111011$ anche. Riempire con zeri darebbe $11$: va bene per chi legge senza segno, e per gli altri è un errore. Lo stesso vale per lo spostamento a destra, che dimezza: con il segno, a sinistra entra una copia del primo bit.
+@ To go to a longer row copy the first bit into the new boxes. $1011$ with the sign is worth $-5$, and so is $11111011$. Filling with zeros would give $11$: fine for those who read without a sign, and for the others a mistake. The same holds for the right shift, which halves: with the sign, a copy of the first bit enters on the left.
+::: approfondimento Il razzo e i sedici bit ¦ The rocket and the sixteen bits
+Il 4 giugno 1996 il primo Ariane 5 deviò e fu distrutto circa quaranta secondi dopo l'accensione. Il rapporto della commissione d'inchiesta racconta la catena. Il programma del sistema di navigazione veniva dall'Ariane 4. Una grandezza legata alla velocità orizzontale, calcolata in virgola mobile a sessantaquattro bit, veniva convertita in un intero con il segno a sedici bit. Sull'Ariane 4 quel valore era sempre rimasto sotto $32\,767$. Il nuovo razzo prendeva velocità più in fretta, il valore traboccò, e il calcolatore si fermò, insieme alla sua riserva che eseguiva lo stesso programma. La conversione era stata lasciata senza controllo di proposito, perché si riteneva impossibile che servisse.
+@ On 4 June 1996 the first Ariane 5 veered off and was destroyed about forty seconds after ignition. The report of the inquiry board tells the chain. The program of the navigation system came from Ariane 4. A quantity related to horizontal velocity, calculated in sixty-four-bit floating point, was converted into a sixteen-bit signed integer. On Ariane 4 that value had always stayed below $32\,767$. The new rocket gained speed more quickly, the value overflowed, and the computer stopped, together with its backup which was running the same program. The conversion had been left unprotected on purpose, because it was thought impossible that protection would be needed.
+:::
+
+# dimostrazione
+**Ribaltare e aggiungere uno.** Una fila e la sua ribaltata, sommate, danno tutte le caselle accese, che con il segno vale $-1$: infatti $-2^{n-1}+(2^{n-1}-1)=-1$. Dunque $x+\bar x=-1$, cioè $\bar x+1=-x$. L'unico caso da guardare a parte è $x=-2^{n-1}$, il cui opposto è fuori dall'intervallo: la regola restituisce $x$ stesso. $\square$
+@ **Flipping and adding one.** A row and its flipped version, added, give all the boxes on, which with the sign is worth $-1$: indeed $-2^{n-1}+(2^{n-1}-1)=-1$. Hence $x+\bar x=-1$, that is $\bar x+1=-x$. The only case to be looked at separately is $x=-2^{n-1}$, whose opposite is outside the range: the rule returns $x$ itself. $\square$
+**Una somma sola.** Le due letture di una fila differiscono di $0$ o di $2^n$, quindi sono congrue modulo $2^n$. Il circuito calcola la somma senza segno e butta un eventuale $2^n$: il risultato è congruo alla somma vera, comunque si leggano gli addendi. In un intervallo di $2^n$ interi consecutivi ogni classe ha un solo rappresentante. Se la somma vera sta nell'intervallo, la fila ottenuta la rappresenta. $\square$
+@ **One addition only.** The two readings of a row differ by $0$ or by $2^n$, hence they are congruent modulo $2^n$. The circuit calculates the unsigned sum and discards a possible $2^n$: the result is congruent to the true sum, however the addends are read. In a range of $2^n$ consecutive integers every class has a single representative. If the true sum lies in the range, the row obtained represents it. $\square$
+**Quando si trabocca.** Con segni diversi la somma vera sta fra i due addendi, o su uno di essi, e quindi nell'intervallo. Con due positivi la somma vera è al più $2^n-2$. Se supera $2^{n-1}-1$ si legge come se stessa meno $2^n$, un numero negativo. Con due negativi il discorso è speculare: la somma troppo piccola guadagna $2^n$ e torna positiva o nulla. In entrambi i casi il primo bit tradisce l'errore. $\square$
+@ **When it overflows.** With different signs the true sum lies between the two addends, or on one of them, and hence in the range. With two positives the true sum is at most $2^n-2$. If it exceeds $2^{n-1}-1$ it is read as itself minus $2^n$, a negative number. With two negatives the argument is mirrored: the sum that is too small gains $2^n$ and becomes positive or zero. In both cases the first bit betrays the error. $\square$
+
+# esempi
+::: esempio Meno trentasette in otto bit ¦ Minus thirty-seven in eight bits
+Scrivi $-37$ in otto bit, poi calcola $-37+50$.
+@ Write $-37$ in eight bits, then calculate $-37+50$.
+**Il positivo.** $37=32+4+1$: $00100101$.
+@ **The positive.** $37=32+4+1$: $00100101$.
+**Ribaltare e aggiungere uno.** $11011010$, poi $11011011$. La prova: $-128+64+16+8+2+1=-37$.
+@ **Flip and add one.** $11011010$, then $11011011$. The check: $-128+64+16+8+2+1=-37$.
+**La somma.** $11011011+00110010=1\,00001101$. Il riporto si butta e resta $00001101=13$. I segni erano diversi, quindi il traboccamento era escluso in partenza.
+@ **The sum.** $11011011+00110010=1\,00001101$. The carry is discarded and $00001101=13$ remains. The signs were different, hence overflow was excluded from the start.
+:::
+::: esempio Il punto di mezzo di un elenco lunghissimo ¦ The midpoint of a very long list
+Una ricerca su un elenco ordinato calcola a ogni passo la posizione centrale fra $a$ e $b$ con $(a+b)/2$. Con interi a trentadue bit che cosa succede se $a=1\,500\,000\,000$ e $b=1\,600\,000\,000$?
+@ A search on a sorted list calculates at every step the central position between $a$ and $b$ with $(a+b)/2$. With thirty-two-bit integers what happens if $a=1\,500\,000\,000$ and $b=1\,600\,000\,000$?
+**La somma trabocca.** $3\,100\,000\,000$ supera $2^{31}-1$ e diventa $3\,100\,000\,000-2^{32}=-1\,194\,967\,296$. La metà è $-597\,483\,648$, una posizione che non esiste.
+@ **The sum overflows.** $3\,100\,000\,000$ exceeds $2^{31}-1$ and becomes $3\,100\,000\,000-2^{32}=-1\,194\,967\,296$. Half of it is $-597\,483\,648$, a position that does not exist.
+**Il rimedio.** $a+(b-a)/2$ passa soltanto per numeri compresi fra zero e $b$. Dà $1\,550\,000\,000$. L'errore è rimasto per anni in librerie molto usate, perché elenchi così lunghi erano rari.
+@ **The remedy.** $a+(b-a)/2$ goes only through numbers between zero and $b$. It gives $1\,550\,000\,000$. The bug stayed for years in widely used libraries, because lists that long were rare.
+:::
+Il programma imita una macchina a $n$ bit, confronta riporto e traboccamento, e porta il contatore dei secondi oltre il limite.
+@ The program imitates an $n$-bit machine, compares carry and overflow, and takes the counter of seconds past the limit.
+```python Riporto, traboccamento, orologi ¦ Carry, overflow, clocks
+from datetime import datetime, timedelta
+
+def ⟦con_segno¦signed⟧(x, n):
+    x %= 2**n
+    return x - 2**n if x >= 2 ** (n - 1) else x
+
+def ⟦somma¦add⟧(a, b, n=8):
+    ⟦piena¦full⟧ = a % 2**n + b % 2**n
+    r = ⟦con_segno¦signed⟧(⟦piena¦full⟧, n)
+    ⟦riporto¦carry⟧ = ⟦piena¦full⟧ >= 2**n
+    ⟦trabocca¦overflow⟧ = r != ⟦con_segno¦signed⟧(a, n) + ⟦con_segno¦signed⟧(b, n)
+    return format(r % 2**n, "08b"), r, ⟦riporto¦carry⟧, ⟦trabocca¦overflow⟧
+
+for a, b in ((100, 50), (-37, 50), (-100, -50), (-1, 1)):
+    print(a, b, *⟦somma¦add⟧(a, b))
+
+⟦inizio¦start⟧ = datetime(1970, 1, 1)
+for ⟦secondi¦seconds⟧ in (2**31 - 1, ⟦con_segno¦signed⟧(2**31, 32)):
+    print(⟦secondi¦seconds⟧, ⟦inizio¦start⟧ + timedelta(seconds=⟦secondi¦seconds⟧))
+>>> uscita
+100 50 10010110 -106 False True
+-37 50 00001101 13 True False
+-100 -50 01101010 106 True True
+-1 1 00000000 0 True False
+2147483647 2038-01-19 03:14:07
+-2147483648 1901-12-13 20:45:52
+```
+La seconda e la quarta riga hanno il riporto e un risultato giusto. La prima è sbagliata senza riporto, la terza è sbagliata con il riporto: le due spie sono indipendenti. In fondo c'è la risposta al problema: $-2^{31}$ secondi dal 1970 portano al 1901. Il rimedio è contare in sessantaquattro bit, e i sistemi più diffusi lo fanno già.
+@ The second and fourth lines have the carry and a right result. The first is wrong without a carry, the third is wrong with it: the two flags are independent. At the bottom is the answer to the problem: $-2^{31}$ seconds from 1970 lead to 1901. The remedy is to count in sixty-four bits, and the most widespread systems already do.
+
+# errori
+::: errore Leggere il primo bit come un semplice «meno» ¦ Reading the first bit as a simple "minus"
+$10000101$ sembra «meno cinque», e vale $-128+5=-123$. Una scrittura con segno e valore separati è possibile, e i numeri in virgola mobile la usano. Per gli interi avrebbe due zeri e chiederebbe un circuito diverso per ogni combinazione di segni.
+@ $10000101$ looks like "minus five", and is worth $-128+5=-123$. A way of writing with separate sign and value is possible, and floating-point numbers use it. For integers it would have two zeros and would require a different circuit for every combination of signs.
+:::
+::: errore Allungare una fila con gli zeri ¦ Lengthening a row with zeros
+Il byte $11111110$ con il segno vale $-2$. Portato a sedici bit con otto zeri davanti diventa $254$. Quando si passa da un tipo corto a uno lungo bisogna dire se il numero ha il segno. I linguaggi lo fanno guardando il tipo della variabile, e l'assembly ha due istruzioni diverse.
+@ The byte $11111110$ with the sign is worth $-2$. Taken to sixteen bits with eight zeros in front it becomes $254$. When going from a short type to a long one we must say whether the number has a sign. Languages do it by looking at the type of the variable, and assembly has two different instructions.
+:::
+::: errore Contare su un avviso ¦ Relying on a warning
+In molti linguaggi il traboccamento passa in silenzio. In C e in C++ quello con il segno è addirittura fuori dalle regole del linguaggio: il compilatore può supporre che non accada mai e togliere il controllo scritto dal programmatore. Il controllo va fatto **prima** della somma, per esempio chiedendo se $a>2^{31}-1-b$.
+@ In many languages overflow goes by in silence. In C and C++ the signed one is even outside the rules of the language: the compiler may suppose it never happens and remove the check written by the programmer. The check must be made **before** the addition, for example by asking whether $a>2^{31}-1-b$.
+:::
+
+# esercizi
+::: esercizio Leggere una fila in due modi ¦ Reading a row in two ways [base]
+Quanto vale $11110000$ senza segno e con il segno? Come si scrive $-1$ in otto, sedici e trentadue bit, in esadecimale?
+@ What is $11110000$ worth without the sign and with it? How is $-1$ written in eight, sixteen and thirty-two bits, in hexadecimal?
+>>> soluzione
+**Le due letture.** $128+64+32+16=240$, e con il segno $240-256=-16$.
+@ **The two readings.** $128+64+32+16=240$, and with the sign $240-256=-16$.
+---
+**Meno uno.** Tutte le caselle accese: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
+@ **Minus one.** All the boxes on: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
+:::
+::: esercizio Scrivere un negativo ¦ Writing a negative [base]
+Scrivi $-100$ in otto bit. Quale intervallo coprono dodici bit con il segno, come quelli di molti convertitori che misurano una tensione?
+@ Write $-100$ in eight bits. What range do twelve signed bits cover, like those of many converters that measure a voltage?
+>>> soluzione
+**Meno cento.** $100=01100100$, ribaltato $10011011$, più uno $10011100$. Prova: $-128+16+8+4=-100$.
+@ **Minus one hundred.** $100=01100100$, flipped $10011011$, plus one $10011100$. Check: $-128+16+8+4=-100$.
+---
+**Dodici bit.** Da $-2^{11}=-2048$ a $2^{11}-1=2047$.
+@ **Twelve bits.** From $-2^{11}=-2048$ to $2^{11}-1=2047$.
+:::
+::: esercizio Due spie ¦ Two flags [medio]
+In otto bit calcola $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. Per ciascuna di' se esce un riporto e se c'è traboccamento.
+@ In eight bits calculate $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. For each say whether a carry leaves and whether there is overflow.
+>>> soluzione
+**La prima.** $10000000$: nessun riporto, traboccamento, perché $127+1$ si legge $-128$.
+@ **The first.** $10000000$: no carry, overflow, because $127+1$ is read as $-128$.
+---
+**La seconda.** $00000000$ con riporto, senza traboccamento: $-1+1=0$.
+@ **The second.** $00000000$ with a carry, without overflow: $-1+1=0$.
+---
+**La terza.** $00000000$ con riporto e traboccamento: $-128-128=-256$ si legge $0$.
+@ **The third.** $00000000$ with carry and overflow: $-128-128=-256$ is read as $0$.
+:::
+::: esercizio Il valore assoluto che resta negativo ¦ The absolute value that stays negative [medio]
+Una funzione restituisce $x$ se $x\ge0$ e $-x$ altrimenti, in trentadue bit con il segno. Per quale ingresso il risultato è negativo? Perché ce n'è uno solo?
+@ A function returns $x$ if $x\ge0$ and $-x$ otherwise, in thirty-two bits with the sign. For which input is the result negative? Why is there only one?
+>>> soluzione
+**L'ingresso.** $x=-2^{31}$. Ribaltando $1000\dots0$ si ottiene $0111\dots1$, e aggiungendo uno si torna a $1000\dots0$.
+@ **The input.** $x=-2^{31}$. Flipping $1000\dots0$ gives $0111\dots1$, and adding one brings us back to $1000\dots0$.
+---
+**Perché è solo.** Il risultato è negativo se l'opposto è fuori dall'intervallo. Per $-2^{31}<x<0$ l'opposto è al più $2^{31}-1$, che ci sta. Manca posto soltanto per $2^{31}$. $\square$
+@ **Why it is alone.** The result is negative if the opposite is outside the range. For $-2^{31}<x<0$ the opposite is at most $2^{31}-1$, which fits. Room is lacking only for $2^{31}$. $\square$
+:::
+::: esercizio Confrontare con una sottrazione ¦ Comparing with a subtraction [avanzato]
+Per sapere se $a<b$ con il segno, un processore calcola $a-b$ e guarda due spie: $S$, il primo bit del risultato, e $O$, il traboccamento. Dimostra che $a<b$ esattamente quando $S\neq O$.
+@ To know whether $a<b$ with the sign, a processor calculates $a-b$ and looks at two flags: $S$, the first bit of the result, and $O$, the overflow. Prove that $a<b$ exactly when $S\neq O$.
+>>> soluzione
+**Senza traboccamento.** $O=0$ e il risultato letto è la differenza vera. È negativa esattamente quando $S=1$, e allora $S\neq O$ equivale a $a<b$.
+@ **Without overflow.** $O=0$ and the result read is the true difference. It is negative exactly when $S=1$, and then $S\neq O$ is equivalent to $a<b$.
+---
+**Con traboccamento.** $O=1$ e il risultato ha il segno opposto a quello vero. Se $a<b$ la differenza vera è negativa, si legge positiva o nulla, e $S=0\neq O$. Se $a>b$ si legge negativa, e $S=1=O$.
+@ **With overflow.** $O=1$ and the result has the opposite sign to the true one. If $a<b$ the true difference is negative, it is read as positive or zero, and $S=0\neq O$. If $a>b$ it is read as negative, and $S=1=O$.
+---
+**Il caso uguale.** $a=b$ dà zero: $S=0$, $O=0$, uguali, e infatti $a<b$ è falso. $\square$
+@ **The equal case.** $a=b$ gives zero: $S=0$, $O=0$, equal, and indeed $a<b$ is false. $\square$
+:::
+
+# domande
+::: domanda Un circuito per due letture ¦ One circuit for two readings
+Perché il processore ha una sola istruzione di somma per interi con e senza segno?
+@ Why does the processor have a single addition instruction for signed and unsigned integers?
+( ) Perché prima controlla se i numeri sono negativi. | Il circuito vede soltanto bit, e li tratta tutti allo stesso modo.
+@ Because it first checks whether the numbers are negative. | The circuit sees only bits, and treats them all in the same way.
+(x) Perché le due letture differiscono di un multiplo di $2^n$, che la somma butta via. | I bit del risultato sono gli stessi in entrambi i casi.
+@ Because the two readings differ by a multiple of $2^n$, which the addition discards. | The bits of the result are the same in both cases.
+( ) Perché i numeri senza segno si convertono prima in numeri con il segno. | Una conversione lascerebbe comunque i bit come sono.
+@ Because unsigned numbers are first converted into signed numbers. | A conversion would leave the bits as they are anyway.
+:::
+::: domanda Riconoscere l'errore ¦ Recognising the error
+Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un riporto a sinistra. Il risultato è giusto?
+@ Adding two signed integers, one positive and one negative, a carry is seen leaving on the left. Is the result right?
+( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
+@ No, the carry signals that room was lacking. | It signals so for the unsigned reading.
+( ) Dipende da quale dei due è più grande. | Il confronto decide il segno del risultato, e la correttezza è assicurata in ogni caso.
+@ It depends on which of the two is larger. | The comparison decides the sign of the result, and correctness is assured in any case.
+(x) Sì, sempre. | Con segni diversi la somma vera sta fra i due addendi, quindi nell'intervallo.
+@ Yes, always. | With different signs the true sum lies between the two addends, hence in the range.
+:::
+::: domanda Da otto a sedici bit ¦ From eight to sixteen bits
+Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra, perché in sedici bit valga ancora $-3$?
+@ A signed byte is worth $-3$. With which eight boxes must it be lengthened, on the left, so that in sixteen bits it is still worth $-3$?
+(x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.
+@ Eight boxes on. | The first bit is copied, and here it is $1$.
+( ) Otto caselle spente. | Diventerebbe $253$.
+@ Eight boxes off. | It would become $253$.
+( ) Una accesa e sette spente. | Darebbe $-2^{15}+253$, un numero molto negativo.
+@ One on and seven off. | It would give $-2^{15}+253$, a very negative number.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In complemento a due il primo bit pesa $-2^{n-1}$, e l'intervallo va da $-2^{n-1}$ a $2^{n-1}-1$.
+@ In two's complement the first bit weighs $-2^{n-1}$, and the range goes from $-2^{n-1}$ to $2^{n-1}-1$.
+- $-x$ si ottiene ribaltando e aggiungendo uno.
+@ $-x$ is obtained by flipping and adding one.
+- La somma è una sola; riporto e traboccamento avvertono due lettori diversi.
+@ The addition is one; carry and overflow warn two different readers.
+- Si trabocca quando due addendi dello stesso segno danno il segno opposto.
+@ Overflow happens when two addends of the same sign give the opposite sign.
+:::
+**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
+@ **Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [Clock arithmetic](unit:aritmetica-modulare-1).
+**Dopo questa lezione**: [La virgola che si sposta](unit:rappresentazione-dellinformazione-3); il circuito che somma è in [Dalle tavole ai circuiti](unit:logica-digitale-2).
+@ **After this lesson**: [The point that moves](unit:rappresentazione-dellinformazione-3); the circuit that adds is in [From tables to circuits](unit:logica-digitale-2).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 2; il rapporto della commissione d'inchiesta sul volo Ariane 501, 1996.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 2; the report of the inquiry board on flight Ariane 501, 1996.

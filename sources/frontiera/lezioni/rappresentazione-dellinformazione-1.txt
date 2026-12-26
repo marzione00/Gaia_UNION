@@ -1,0 +1,275 @@
+unit: rappresentazione-dellinformazione-1
+titolo: Una fila di zeri e uno ¦ A row of zeros and ones
+sottotitolo: Quattro caselle accese o spente possono essere un numero, una parola, un colore: tutto dipende da come si leggono ¦ Four boxes on or off can be a number, a word, a colour: everything depends on how they are read
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quattro byte senza etichetta ¦ Four bytes without a label
+Da un vecchio disco si recuperano trentadue cifre, `01000111 01000001 01001001 01000001`. Nessuno ricorda che cosa fossero. Un programma dice che sono il numero $1\,195\,460\,929$. Un altro che sono un colore grigio. Un terzo legge la parola «GAIA». Chi ha ragione?
+@ From an old disk thirty-two digits are recovered, `01000111 01000001 01001001 01000001`. Nobody remembers what they were. One program says they are the number $1\,195\,460\,929$. Another that they are a shade of grey. A third reads the word "GAIA". Who is right?
+:::
+Hanno ragione tutti e tre, e questo è il punto di partenza dell'informatica. Un computer conserva soltanto file di zeri e uno. Che cosa vogliano dire è un accordo fra chi scrive e chi legge, e l'accordo sta fuori dalle cifre. Per capirlo bisogna cominciare dalla lettura più semplice, quella dei numeri interi.
+@ All three are right, and this is the starting point of computer science. A computer keeps only rows of zeros and ones. What they mean is an agreement between who writes and who reads, and the agreement lies outside the digits. To understand it we must begin with the simplest reading, that of whole numbers.
+
+# idea
+::: idea Un contachilometri con due cifre ¦ An odometer with two digits
+Un **bit** è una casella che può stare in due modi, spenta o accesa, $0$ o $1$. Un contachilometri che conosce soltanto queste due cifre funziona come quello dell'automobile: quando una rotella finisce le cifre torna a zero e fa scattare quella alla sua sinistra. Con dieci cifre ogni rotella vale dieci volte la precedente. Con due cifre vale **il doppio**.
+@ A **bit** is a box that can be in two states, off or on, $0$ or $1$. An odometer that knows only these two digits works like the one in a car: when a wheel runs out of digits it goes back to zero and makes the one on its left click. With ten digits every wheel is worth ten times the previous one. With two digits it is worth **twice** as much.
+:::
+Così la fila $1011$ dice: un otto, nessun quattro, un due, un uno. In tutto undici. La stessa fila potrebbe elencare quali finestre di una casa sono aperte, oppure quali giorni della settimana si lavora. La fila è una, e le letture sono tante quante le convenzioni.
+@ So the row $1011$ says: one eight, no four, one two, one one. Eleven in all. The same row could list which windows of a house are open, or on which days of the week one works. The row is one, and the readings are as many as the conventions.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un contachilometri conta sempre qualcosa. Una fila di bit può descrivere una lettera, una nota, un'istruzione, senza che ci sia nulla da contare.
+@ An odometer always counts something. A row of bits can describe a letter, a note, an instruction, with nothing to be counted.
+- Su un contachilometri le rotelle si aggiungono quando servono. In una macchina il numero di caselle è fissato in anticipo: otto, sedici, trentadue, sessantaquattro.
+@ On an odometer wheels can be added when needed. In a machine the number of boxes is fixed in advance: eight, sixteen, thirty-two, sixty-four.
+
+# esperimento
+::: previsione Quanti interruttori per mille cose ¦ How many switches for a thousand things
+Con $8$ interruttori si formano $256$ combinazioni diverse. Quanti ne servono per dare una combinazione diversa a ciascuno di $1000$ oggetti?
+@ With $8$ switches $256$ different combinations can be formed. How many are needed to give a different combination to each of $1000$ objects?
+( ) $32$, il quadruplo.
+@ $32$, four times as many.
+( ) $1000$, uno per oggetto.
+@ $1000$, one per object.
+(x) $10$
+@ $10$
+( ) $500$, uno ogni due oggetti.
+@ $500$, one for every two objects.
+>>> esito
+Ogni interruttore in più raddoppia le combinazioni: con $9$ sono $512$, con $10$ sono $1024$. Due interruttori in più bastano per quadruplicare gli oggetti distinguibili. È la crescita esponenziale vista dal lato comodo: con poche caselle in più si descrive un mondo molto più grande.
+@ Every extra switch doubles the combinations: with $9$ they are $512$, with $10$ they are $1024$. Two more switches are enough to quadruple the objects that can be told apart. It is exponential growth seen from the convenient side: with a few more boxes a much larger world can be described.
+:::
+::: laboratorio bit
+{"vista":"interi","scelte":[{"nome":"⟦otto caselle¦eight boxes⟧","bit":"10110110","segno":false},{"nome":"⟦sedici caselle¦sixteen boxes⟧","bit":"0000011111101010","segno":false}]}
+---
+Tocca le caselle e leggi la somma dei pesi. Prima prova a formare $100$ senza usare i pulsanti: conviene partire dal peso più grande che ci sta. Poi parti da $01111111$ e premi «+ 1». Quante caselle cambiano? Infine sposta tutta la fila di un posto a sinistra: che cosa succede al numero?
+@ Touch the boxes and read the sum of the weights. First try to form $100$ without using the buttons: it pays to start from the largest weight that fits. Then start from $01111111$ and press "+ 1". How many boxes change? Finally move the whole row one place to the left: what happens to the number?
+:::
+Da $01111111$ a $10000000$ cambiano tutte e otto: la somma di sette pesi, $64+32+\dots+1=127$, è sempre uno in meno del peso successivo. Spostare la fila di un posto a sinistra raddoppia il numero, come aggiungere uno zero lo decuplica quando si scrive in base dieci.
+@ From $01111111$ to $10000000$ all eight change: the sum of seven weights, $64+32+\dots+1=127$, is always one less than the next weight. Moving the row one place to the left doubles the number, as adding a zero multiplies it by ten when we write in base ten.
+
+# formalismo
+::: definizione Scrittura in base due ¦ Writing in base two
+La fila $b_{n-1}\dots b_1b_0$, con ogni $b_i$ uguale a $0$ o a $1$, rappresenta il numero $\sum_{i=0}^{n-1}b_i\,2^i$. Il bit $b_{n-1}$, il più a sinistra, è il **più significativo**; $b_0$ è il **meno significativo**. Otto bit formano un **byte**.
+@ The row $b_{n-1}\dots b_1b_0$, with every $b_i$ equal to $0$ or $1$, represents the number $\sum_{i=0}^{n-1}b_i\,2^i$. The bit $b_{n-1}$, the leftmost, is the **most significant**; $b_0$ is the **least significant**. Eight bits form a **byte**.
+:::
+Scrivere trentadue cifre a mano è faticoso, e contarle lo è di più. Per questo i bit si raccolgono a quattro a quattro e ogni gruppo prende una cifra sola, da $0$ a $9$ e poi $A,B,C,D,E,F$ per i valori da $10$ a $15$. È la **base sedici**, o esadecimale, e un numero scritto così si annuncia con `0x` davanti. Un byte occupa sempre due cifre.
+@ Writing thirty-two digits by hand is tiring, and counting them more so. For this reason bits are gathered four by four and every group takes a single digit, from $0$ to $9$ and then $A,B,C,D,E,F$ for the values from $10$ to $15$. It is **base sixteen**, or hexadecimal, and a number written this way is announced by `0x` in front. A byte always takes two digits.
+::: lettura Una fila, tre scritture ¦ One row, three ways of writing
+{{fig:filapesata}}
+---
+$$\parte{b}{10110110_2}=\parte{v}{182}=\parte{h}{\text{B6}_{16}}\qquad\parte{p}{2^7,\dots,2^0}$$
+[p] $2^7,\dots,2^0$ : i pesi, ciascuno doppio di quello alla sua destra
+@ the weights, each twice the one on its right
+[b] $10110110_2$ : le caselle accese scelgono quali pesi sommare
+@ the boxes that are on choose which weights to add
+[v] $182$ : la somma dei pesi scelti
+@ the sum of the chosen weights
+[h] $\text{B6}_{16}$ : quattro bit per cifra: il primo gruppo vale $11$, il secondo $6$, e $11\cdot16+6=182$
+@ four bits per digit: the first group is worth $11$, the second $6$, and $11\cdot16+6=182$
+:::
+::: legge Quante cose distinguono $n$ bit ¦ How many things $n$ bits tell apart
+Con $n$ bit si formano $2^n$ file diverse. Letti come numeri interi, danno tutti i valori da $0$ a $2^n-1$, ciascuno una volta sola. Per distinguere $N$ oggetti servono almeno $\lceil\log_2N\rceil$ bit.
+@ With $n$ bits $2^n$ different rows can be formed. Read as whole numbers, they give all the values from $0$ to $2^n-1$, each exactly once. To tell $N$ objects apart at least $\lceil\log_2N\rceil$ bits are needed.
+:::
+Per passare dalla base dieci alla base due si divide per due più volte e si tengono i resti: l'ultimo resto trovato è la cifra più a sinistra. Nel verso opposto si parte da sinistra, e a ogni cifra si raddoppia ciò che si ha e si aggiunge la cifra nuova. Con $1011$: $1$, poi $2$, poi $5$, poi $11$.
+@ To go from base ten to base two divide by two repeatedly and keep the remainders: the last remainder found is the leftmost digit. In the opposite direction start from the left, and at every digit double what you have and add the new digit. With $1011$: $1$, then $2$, then $5$, then $11$.
+| Nome | Quanti byte | Potenza vicina |
+@ | Name | How many bytes | Nearby power |
+|---|---|---|
+= | ⟦chilobyte¦kilobyte⟧, kB | $10^3$ | $1\,\text{KiB}=2^{10}=1024$ |
+| megabyte, MB | $10^6$ | $1\,\text{MiB}=2^{20}\approx1{,}05\cdot10^6$ |
+@ | megabyte, MB | $10^6$ | $1\,\text{MiB}=2^{20}\approx1.05\cdot10^6$ |
+| gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1{,}07\cdot10^9$ |
+@ | gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1.07\cdot10^9$ |
+| terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1{,}10\cdot10^{12}$ |
+@ | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1.10\cdot10^{12}$ |
+::: approfondimento Contare cambiando una casella alla volta ¦ Counting while changing one box at a time
+Passando da $7$ a $8$ cambiano quattro bit, $0111$ e $1000$. Se un sensore legge le caselle un istante troppo presto può trovarne alcune già cambiate e altre no, e credere di essere a $15$ o a $0$. Frank Gray, ai laboratori Bell, brevettò un altro ordine in cui due file vicine differiscono in **una sola** casella: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. Si ottiene da $n$ con un'operazione sola, l'«o» esclusivo fra $n$ e $n$ spostato di un posto a destra. I dischi che misurano l'angolo di un albero motore portano questo codice inciso a settori, e una lettura presa sul confine sbaglia al più di un passo.
+@ Going from $7$ to $8$ four bits change, $0111$ and $1000$. If a sensor reads the boxes an instant too early it may find some already changed and others not yet, and believe it is at $15$ or at $0$. Frank Gray, at Bell Laboratories, patented another order in which two neighbouring rows differ in **a single** box: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. It is obtained from $n$ with a single operation, the exclusive "or" between $n$ and $n$ moved one place to the right. The disks that measure the angle of a motor shaft carry this code engraved in sectors, and a reading taken on the border is wrong by at most one step.
+:::
+
+# dimostrazione
+**La somma dei pesi.** Sia $S=1+2+4+\dots+2^{n-1}$. Raddoppiando, $2S=2+4+\dots+2^n$. Sottraendo membro a membro restano due termini soli: $S=2^n-1$. Dunque la fila tutta accesa vale $2^n-1$, ed è il numero più grande. $\square$
+@ **The sum of the weights.** Let $S=1+2+4+\dots+2^{n-1}$. Doubling, $2S=2+4+\dots+2^n$. Subtracting side by side only two terms remain: $S=2^n-1$. So the row with all boxes on is worth $2^n-1$, and it is the largest number. $\square$
+**Due file diverse danno numeri diversi.** Si guardi la prima casella, da sinistra, in cui differiscono, di peso $2^k$. La fila che lì ha $1$ guadagna $2^k$. L'altra, da quel punto in poi, può guadagnare al più $2^{k-1}+\dots+1=2^k-1$. Il distacco resta almeno $1$. $\square$
+@ **Two different rows give different numbers.** Look at the first box, from the left, where they differ, of weight $2^k$. The row that has $1$ there gains $2^k$. The other, from that point on, can gain at most $2^{k-1}+\dots+1=2^k-1$. The gap remains at least $1$. $\square$
+**Ogni numero ha la sua fila.** Le file sono $2^n$, danno numeri tutti diversi, e i numeri da $0$ a $2^n-1$ sono anch'essi $2^n$. Quindi nessuno resta scoperto. $\square$
+@ **Every number has its row.** The rows are $2^n$, they give numbers all different, and the numbers from $0$ to $2^n-1$ are also $2^n$. Hence none is left out. $\square$
+**Perché le divisioni funzionano.** Il numero $x=\sum b_i2^i$ è $b_0+2(b_1+2b_2+\dots)$. Il resto della divisione per due è $b_0$, e il quoziente è il numero scritto con le cifre rimanenti. Ripetendo si ottengono le cifre da destra a sinistra, e ci si ferma perché il quoziente cala a ogni passo. $\square$
+@ **Why the divisions work.** The number $x=\sum b_i2^i$ is $b_0+2(b_1+2b_2+\dots)$. The remainder of the division by two is $b_0$, and the quotient is the number written with the remaining digits. Repeating, the digits come out from right to left, and we stop because the quotient decreases at every step. $\square$
+
+# esempi
+::: esempio L'anno 2026 in tre scritture ¦ The year 2026 in three ways of writing
+Scrivi $2026$ in base due e in base sedici.
+@ Write $2026$ in base two and in base sixteen.
+**I pesi che ci stanno.** $2026=1024+1002$, poi $1002=512+490$, $490=256+234$, $234=128+106$, $106=64+42$, $42=32+8+2$.
+@ **The weights that fit.** $2026=1024+1002$, then $1002=512+490$, $490=256+234$, $234=128+106$, $106=64+42$, $42=32+8+2$.
+**La fila.** I pesi da $1024$ a $1$ sono undici: $11111101010$.
+@ **The row.** The weights from $1024$ to $1$ are eleven: $11111101010$.
+**In base sedici.** Si raccoglie a quattro partendo da destra: $0111\;1110\;1010$, cioè `0x7EA`. La prova: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
+@ **In base sixteen.** Gather in fours starting from the right: $0111\;1110\;1010$, that is `0x7EA`. The check: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
+:::
+::: esempio Il disco che si restringe ¦ The shrinking disk
+Un disco è venduto per $1$ TB. Collegato al computer, mostra $931$ GB. Dove sono finiti gli altri?
+@ A disk is sold as $1$ TB. Connected to the computer, it shows $931$ GB. Where have the others gone?
+**Due unità con lo stesso nome.** Il produttore conta $10^{12}$ byte. Alcuni sistemi operativi dividono per $2^{30}$ e scrivono «GB», dove andrebbe scritto GiB.
+@ **Two units with the same name.** The manufacturer counts $10^{12}$ bytes. Some operating systems divide by $2^{30}$ and write "GB", where GiB should be written.
+**Il conto.** $10^{12}/2^{30}\approx931{,}3$. I byte ci sono tutti: è cambiato il metro. Lo scarto cresce con la grandezza, dal $2{,}4\%$ fra kB e KiB al $10\%$ fra TB e TiB.
+@ **The count.** $10^{12}/2^{30}\approx931.3$. The bytes are all there: the measure has changed. The gap grows with size, from $2.4\%$ between kB and KiB to $10\%$ between TB and TiB.
+:::
+Il programma prende i quattro byte del problema e li legge in quattro modi, poi conta quanti bit cambiano in media quando un contatore avanza.
+@ The program takes the four bytes of the problem and reads them in four ways, then counts how many bits change on average when a counter moves on.
+```python Quattro letture degli stessi byte ¦ Four readings of the same bytes
+import struct
+
+⟦dati¦data⟧ = bytes([0b01000111, 0b01000001, 0b01001001, 0b01000001])
+print("⟦esadecimale¦hexadecimal⟧:", ⟦dati¦data⟧.hex(" "))
+print("⟦intero¦integer⟧:", int.from_bytes(⟦dati¦data⟧, "big"))
+print("⟦testo¦text⟧:", ⟦dati¦data⟧.decode("ascii"))
+print("⟦colore¦colour⟧:", list(⟦dati¦data⟧[:3]))
+print("⟦virgola mobile¦floating point⟧:", struct.unpack(">f", ⟦dati¦data⟧)[0])
+
+for n in (3, 8, 16):
+    ⟦cambi¦changes⟧ = sum((k ^ (k - 1)).bit_count() for k in range(1, 2**n))
+    print(n, ⟦cambi¦changes⟧, round(⟦cambi¦changes⟧ / (2**n - 1), 4))
+>>> uscita
+⟦esadecimale: 47 41 49 41¦hexadecimal: 47 41 49 41⟧
+⟦intero: 1195460929¦integer: 1195460929⟧
+⟦testo: GAIA¦text: GAIA⟧
+⟦colore: [71, 65, 73]¦colour: [71, 65, 73]⟧
+⟦virgola mobile: 49481.25390625¦floating point: 49481.25390625⟧
+3 11 1.5714
+8 502 1.9686
+16 131054 1.9998
+```
+Le ultime righe riservano una sorpresa. Un contatore a sedici bit fa scattare a volte sedici caselle insieme, eppure in media ne cambiano meno di due per passo: la prima cambia sempre, la seconda una volta su due, la terza una su quattro, e $1+\tfrac12+\tfrac14+\dots$ resta sotto il due.
+@ The last lines hold a surprise. A sixteen-bit counter sometimes makes sixteen boxes click together, and yet on average fewer than two change per step: the first always changes, the second one time in two, the third one in four, and $1+\tfrac12+\tfrac14+\dots$ stays below two.
+
+# errori
+::: errore Chiedere ai bit che cosa sono ¦ Asking the bits what they are
+La fila $01000001$ è $65$, è la lettera «A», è un grigio scuro. Guardandola da sola la domanda «che cosa significa?» è priva di risposta. Il tipo di una variabile, l'estensione di un file, i primi byte di un'immagine servono a trasmettere la convenzione insieme ai dati.
+@ The row $01000001$ is $65$, is the letter "A", is a dark grey. Looking at it alone the question "what does it mean?" has no answer. The type of a variable, the extension of a file, the first bytes of an image serve to pass on the convention together with the data.
+:::
+::: errore Confondere il numero con la sua scrittura ¦ Confusing the number with its writing
+$10$ in base due vale due, in base dieci vale dieci, in base sedici vale sedici. Il numero è uno solo e le scritture sono molte: $182$, $10110110_2$ e $\text{B6}_{16}$ sono la stessa quantità di sassi. Un numero in base due è pari o dispari, primo o composto, esattamente come prima.
+@ $10$ in base two is worth two, in base ten it is worth ten, in base sixteen it is worth sixteen. The number is one and the writings are many: $182$, $10110110_2$ and $\text{B6}_{16}$ are the same quantity of pebbles. A number in base two is even or odd, prime or composite, exactly as before.
+:::
+::: errore Scambiare bit e byte ¦ Mixing up bits and bytes
+Le linee di trasmissione si misurano in bit al secondo, i file in byte. Una connessione da $100$ Mbit/s porta al massimo $12{,}5$ MB al secondo, otto volte meno di quanto suggerisce il numero. La lettera piccola «b» indica i bit, la grande «B» i byte.
+@ Transmission lines are measured in bits per second, files in bytes. A connection of $100$ Mbit/s carries at most $12.5$ MB per second, eight times less than the number suggests. The small letter "b" stands for bits, the capital "B" for bytes.
+:::
+
+# esercizi
+::: esercizio Avanti e indietro ¦ There and back [base]
+Scrivi $01011001$ in base dieci e in base sedici. Poi scrivi $200$ in base due e in base sedici.
+@ Write $01011001$ in base ten and in base sixteen. Then write $200$ in base two and in base sixteen.
+>>> soluzione
+**La prima fila.** $64+16+8+1=89$. In gruppi, $0101$ e $1001$: `0x59`.
+@ **The first row.** $64+16+8+1=89$. In groups, $0101$ and $1001$: `0x59`.
+---
+**Il secondo numero.** $200=128+64+8$, quindi $11001000$, `0xC8`.
+@ **The second number.** $200=128+64+8$, hence $11001000$, `0xC8`.
+:::
+::: esercizio Quanti bit bastano ¦ How many bits are enough [base]
+Quanti bit servono per distinguere le $21$ lettere dell'alfabeto italiano? E i $366$ giorni di un anno bisestile? E gli $8$ miliardi di abitanti della Terra?
+@ How many bits are needed to tell apart the $21$ letters of the Italian alphabet? And the $366$ days of a leap year? And the $8$ billion inhabitants of the Earth?
+>>> soluzione
+**Le lettere.** $2^4=16<21\le32=2^5$: cinque bit.
+@ **The letters.** $2^4=16<21\le32=2^5$: five bits.
+---
+**I giorni.** $2^8=256<366\le512=2^9$: nove bit.
+@ **The days.** $2^8=256<366\le512=2^9$: nine bits.
+---
+**Gli abitanti.** $2^{32}\approx4{,}29$ miliardi è poco, $2^{33}\approx8{,}59$ miliardi basta: trentatré bit.
+@ **The inhabitants.** $2^{32}\approx4.29$ billion is too few, $2^{33}\approx8.59$ billion is enough: thirty-three bits.
+:::
+::: esercizio Permessi in tre cifre ¦ Permissions in three digits [medio]
+Nei sistemi Unix ogni file porta nove bit: leggere, scrivere, eseguire, per il proprietario, per il gruppo e per tutti gli altri. I tre gruppi di tre bit si scrivono con una cifra ciascuno, da $0$ a $7$. Che cosa concede il permesso $754$? Quale numero lascia leggere tutti e scrivere soltanto il proprietario?
+@ In Unix systems every file carries nine bits: read, write, execute, for the owner, for the group and for everybody else. The three groups of three bits are written with one digit each, from $0$ to $7$. What does permission $754$ allow? Which number lets everyone read and only the owner write?
+>>> soluzione
+**Le cifre.** $7=111$, $5=101$, $4=100$.
+@ **The digits.** $7=111$, $5=101$, $4=100$.
+---
+**La lettura.** Il proprietario può fare tutto, il gruppo legge ed esegue, gli altri leggono.
+@ **The reading.** The owner can do everything, the group reads and executes, the others read.
+---
+**Il secondo.** Proprietario $110=6$, gruppo $100=4$, altri $100=4$: $644$.
+@ **The second.** Owner $110=6$, group $100=4$, others $100=4$: $644$.
+:::
+::: esercizio Cinque pesi per trentuno chili ¦ Five weights for thirty-one kilos [medio]
+Una bilancia a due piatti ha cinque pesi, tutti da mettere sullo stesso piatto. Quali conviene scegliere per pesare ogni numero intero di chili da $1$ fino al massimo possibile? Perché quattro pesi non basterebbero per arrivare a $31$?
+@ A two-pan balance has five weights, all to be placed on the same pan. Which should be chosen to weigh every whole number of kilos from $1$ up to the largest possible? Why would four weights not be enough to reach $31$?
+>>> soluzione
+**La scelta.** $1,2,4,8,16$: ogni peso si mette o si lascia, come un bit acceso o spento. Si arriva a $31$, e ogni valore ha la sua fila.
+@ **The choice.** $1,2,4,8,16$: every weight is put on or left out, like a bit on or off. We reach $31$, and every value has its row.
+---
+**Con quattro.** I modi di scegliere sono $2^4=16$, compreso quello vuoto: al più $15$ valori diversi da zero, qualunque siano i pesi.
+@ **With four.** The ways of choosing are $2^4=16$, including the empty one: at most $15$ values different from zero, whatever the weights.
+:::
+::: esercizio Il costo di un contatore ¦ The cost of a counter [avanzato]
+Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i cambi di casella sono in tutto $2^{n+1}-n-2$, e deduci che la media per passo è minore di $2$.
+@ An $n$-bit counter starts from zero and moves on up to $2^n-1$. Prove that the box changes are $2^{n+1}-n-2$ in all, and deduce that the average per step is less than $2$.
+>>> soluzione
+**Una casella alla volta.** La casella $i$ cambia quando si raggiunge un multiplo di $2^i$. Fra $1$ e $2^n-1$ i multipli di $2^i$ sono $2^{n-i}-1$.
+@ **One box at a time.** Box $i$ changes when a multiple of $2^i$ is reached. Between $1$ and $2^n-1$ the multiples of $2^i$ are $2^{n-i}-1$.
+---
+**La somma.** $\sum_{i=0}^{n-1}(2^{n-i}-1)=(2+4+\dots+2^n)-n=2^{n+1}-2-n$. Con $n=3$ fa $11$, come nel programma.
+@ **The sum.** $\sum_{i=0}^{n-1}(2^{n-i}-1)=(2+4+\dots+2^n)-n=2^{n+1}-2-n$. With $n=3$ it makes $11$, as in the program.
+---
+**La media.** I passi sono $2^n-1$, e $2(2^n-1)=2^{n+1}-2$. Il totale è minore di questo per $n\ge1$, quindi la media sta sotto $2$. $\square$
+@ **The average.** The steps are $2^n-1$, and $2(2^n-1)=2^{n+1}-2$. The total is less than this for $n\ge1$, hence the average is below $2$. $\square$
+:::
+
+# domande
+::: domanda Una casella in più ¦ One more box
+A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori che può assumere?
+@ One bit is added to a row of bits. What happens to the number of values it can take?
+( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
+@ It increases by one. | It is the number of boxes that increases by one.
+(x) Raddoppia. | Ogni fila di prima si presenta in due versioni, con il bit nuovo spento o acceso.
+@ It doubles. | Every previous row appears in two versions, with the new bit off or on.
+( ) Aumenta di due. | Sarebbe vero soltanto partendo da un bit, dove $2$ diventa $4$.
+@ It increases by two. | It would be true only starting from one bit, where $2$ becomes $4$.
+:::
+::: domanda Leggere l'esadecimale ¦ Reading hexadecimal
+Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del numero?
+@ A memory address ends with the hexadecimal digit $0$. What is known about the number?
+( ) È pari, e nient'altro. | Essere pari richiede soltanto che l'ultimo dei quattro bit sia zero.
+@ It is even, and nothing else. | Being even requires only that the last of the four bits be zero.
+( ) È multiplo di $10$. | Il dieci è la base dell'altra scrittura.
+@ It is a multiple of $10$. | Ten is the base of the other way of writing.
+(x) È multiplo di $16$. | Gli ultimi quattro bit sono spenti, e tutti gli altri pesi sono multipli di $16$.
+@ It is a multiple of $16$. | The last four bits are off, and all the other weights are multiples of $16$.
+:::
+::: domanda Due programmi, due risposte ¦ Two programs, two answers
+Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi senza segnalare errori. Che cosa si può concludere?
+@ Two programs read the same bytes and show different results, neither reporting an error. What can be concluded?
+(x) Usano due convenzioni diverse. | I byte sono gli stessi: è cambiato il modo di leggerli.
+@ They use two different conventions. | The bytes are the same: the way of reading them has changed.
+( ) Uno dei due ha rovinato il disco. | Leggere lascia i byte come sono.
+@ One of the two has damaged the disk. | Reading leaves the bytes as they are.
+( ) I byte contengono due informazioni sovrapposte. | Contengono una fila sola, a cui si danno due significati.
+@ The bytes contain two overlapping pieces of information. | They contain a single row, which is given two meanings.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In base due ogni posto pesa il doppio di quello alla sua destra: $\sum b_i2^i$.
+@ In base two every place weighs twice the one on its right: $\sum b_i2^i$.
+- $n$ bit distinguono $2^n$ cose, e i numeri vanno da $0$ a $2^n-1$.
+@ $n$ bits tell $2^n$ things apart, and the numbers go from $0$ to $2^n-1$.
+- Quattro bit fanno una cifra esadecimale, otto bit un byte.
+@ Four bits make one hexadecimal digit, eight bits a byte.
+- Il significato di una fila di bit sta nella convenzione con cui la si legge.
+@ The meaning of a row of bits lies in the convention by which it is read.
+:::
+**Prima di questa lezione**: potenze di due, logaritmi, e il modo di sommarle con [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
+@ **Before this lesson**: powers of two, logarithms, and the way of adding them with [One layer at a time](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2). Quanto si può accorciare un messaggio lo spiega [Quante domande servono](unit:entropia-e-informazione-1).
+@ **After this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2). How much a message can be shortened is explained by [How many questions are needed](unit:entropia-e-informazione-1).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 2.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 2.

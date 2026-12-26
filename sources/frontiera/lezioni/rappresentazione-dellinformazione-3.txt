@@ -1,0 +1,291 @@
+unit: rappresentazione-dellinformazione-3
+titolo: La virgola che si sposta ¦ The point that moves
+sottotitolo: Come si scrive un numero con la virgola in poche caselle, e quali numeri restano fuori ¦ How to write a number with a fractional part in a few boxes, and which numbers are left out
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Otto caselle per la candela e per il sole ¦ Eight boxes for the candle and for the sun
+Un sensore di luce deve spedire ogni misura in un byte solo. Le misure vanno da $0{,}01$, quasi buio, a $200$, pieno sole. Con passi da $1$ i valori piccoli diventano tutti zero. Con passi da $0{,}01$ un byte arriva a $2{,}55$, e il sole è fuori scala. Si può scrivere tutto in otto caselle con un errore ragionevole **per ogni** misura?
+@ A light sensor must send every measurement in a single byte. The measurements go from $0.01$, almost dark, to $200$, full sun. With steps of $1$ the small values all become zero. With steps of $0.01$ a byte reaches $2.55$, and the sun is off the scale. Can everything be written in eight boxes with a reasonable error **for every** measurement?
+:::
+La domanda giusta è che cosa vuol dire «ragionevole». Sbagliare di $1$ su $200$ è un'inezia, sbagliare di $1$ su $0{,}01$ è un disastro. Conta l'errore in proporzione. Chi misura lo sa da secoli, e scrive $6{,}02\cdot10^{23}$ e $9{,}11\cdot10^{-31}$ con le stesse tre cifre.
+@ The right question is what "reasonable" means. An error of $1$ on $200$ is a trifle, an error of $1$ on $0.01$ is a disaster. What counts is the error in proportion. Those who measure have known it for centuries, and write $6.02\cdot10^{23}$ and $9.11\cdot10^{-31}$ with the same three digits.
+
+# idea
+::: idea Poche cifre e un indirizzo ¦ A few digits and an address
+Le caselle si dividono in due gruppi. Uno dice **dove** sta la virgola, cioè in quale fascia cade il numero: fra $1$ e $2$, fra $2$ e $4$, fra $4$ e $8$. L'altro dice **quale punto** della fascia, dividendola in parti uguali. Le fasce raddoppiano, le parti sono sempre nello stesso numero, e così l'errore in proporzione resta costante.
+@ The boxes are divided into two groups. One says **where** the point is, that is in which band the number falls: between $1$ and $2$, between $2$ and $4$, between $4$ and $8$. The other says **which point** of the band, dividing it into equal parts. The bands double, the parts are always the same in number, and so the error in proportion stays constant.
+:::
+Sulla tastiera di un pianoforte succede qualcosa di simile. Ogni ottava raddoppia la frequenza e contiene lo stesso numero di tasti. Un tasto grave e uno acuto distano dal vicino quantità diverse, in hertz, e la stessa quantità in proporzione.
+@ On a piano keyboard something similar happens. Every octave doubles the frequency and contains the same number of keys. A low key and a high one differ from their neighbour by different amounts, in hertz, and by the same amount in proportion.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I tasti del pianoforte dividono l'ottava in rapporti uguali. Qui la fascia si divide in passi uguali, e il rapporto fra un numero e il seguente cala un poco lungo la fascia.
+@ The piano keys divide the octave into equal ratios. Here the band is divided into equal steps, and the ratio between a number and the next decreases a little along the band.
+- Una tastiera finisce a sinistra con un tasto qualunque. La fila di bit deve arrivare fino allo zero, e per farlo l'ultima fascia segue una regola diversa.
+@ A keyboard ends on the left with an ordinary key. The row of bits must reach down to zero, and to do so the last band follows a different rule.
+
+# esperimento
+::: previsione Due fasce a confronto ¦ Two bands compared
+In un formato a otto bit, con tre caselle per dire il punto della fascia, quanti numeri ci sono fra $1$ e $2$ e quanti fra $64$ e $128$, estremo destro escluso?
+@ In an eight-bit format, with three boxes to say the point of the band, how many numbers are there between $1$ and $2$ and how many between $64$ and $128$, right end excluded?
+( ) $8$ e $512$, perché la seconda fascia è più larga.
+@ $8$ and $512$, because the second band is wider.
+(x) $8$ e $8$
+@ $8$ and $8$
+( ) $1$ e $64$
+@ $1$ and $64$
+( ) $128$ e $2$, perché i numeri grandi sono più rari.
+@ $128$ and $2$, because large numbers are rarer.
+>>> esito
+Tre caselle danno $2^3=8$ punti in ogni fascia. Fra $1$ e $2$ distano $\tfrac18$, fra $64$ e $128$ distano $8$. Passando da una fascia alla successiva il passo raddoppia, e il rapporto fra passo e numero resta fra $\tfrac1{16}$ e $\tfrac18$.
+@ Three boxes give $2^3=8$ points in every band. Between $1$ and $2$ they are $\tfrac18$ apart, between $64$ and $128$ they are $8$ apart. Going from one band to the next the step doubles, and the ratio between step and number stays between $\tfrac1{16}$ and $\tfrac18$.
+:::
+::: laboratorio bit
+{"vista":"virgola","scelte":[{"nome":"⟦otto bit¦eight bits⟧","formato":"mini","numero":6.5,"fino":16},{"nome":"⟦sedici bit¦sixteen bits⟧","formato":"mezza","numero":0.1,"fino":4},{"nome":"⟦trentadue bit¦thirty-two bits⟧","formato":"singola","numero":0.1,"fino":4}]}
+---
+Nel formato a otto bit accendi l'ultima casella e guarda di quanto si sposta il punto sulla retta. Poi cambia l'esponente e rifai la prova. Spegni tutto l'esponente: che cosa succede ai numeri vicino allo zero? Accendilo tutto: che cosa dice il laboratorio?
+@ In the eight-bit format switch on the last box and see how far the point moves on the line. Then change the exponent and repeat the test. Switch the whole exponent off: what happens to the numbers near zero? Switch it all on: what does the laboratory say?
+:::
+La stessa casella vale di più o di meno secondo la fascia. Ai due estremi la regola cambia: con l'esponente tutto spento i numeri scendono verso lo zero a passi uguali, con l'esponente tutto acceso si trovano l'infinito e un segnale per i risultati impossibili.
+@ The same box is worth more or less depending on the band. At the two ends the rule changes: with the exponent all off the numbers go down towards zero in equal steps, with the exponent all on we find infinity and a signal for impossible results.
+
+# formalismo
+Un numero in **virgola mobile** ha tre gruppi di caselle: un bit di segno $s$, un esponente di $k$ bit, che letto senza segno vale $e$, e una frazione di $m$ bit, che letta senza segno vale $f$. Il **centro** è $c=2^{k-1}-1$, e serve ad avere esponenti negativi senza un altro segno.
+@ A **floating-point** number has three groups of boxes: a sign bit $s$, an exponent of $k$ bits, which read without a sign is worth $e$, and a fraction of $m$ bits, which read without a sign is worth $f$. The **bias** is $c=2^{k-1}-1$, and serves to have negative exponents without another sign.
+::: definizione Il valore, in tre casi ¦ The value, in three cases
+- Esponente misto, $0<e<2^k-1$: il numero è $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. L'uno davanti alla virgola è sottinteso.
+@ Mixed exponent, $0<e<2^k-1$: the number is $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. The one before the point is implied.
+- Esponente tutto spento, $e=0$: il numero è $(-1)^s\,\dfrac f{2^m}\,2^{1-c}$. Sono i **subnormali**, e fra loro c'è lo zero.
+@ Exponent all off, $e=0$: the number is $(-1)^s\,\dfrac f{2^m}\,2^{1-c}$. They are the **subnormals**, and zero is among them.
+- Esponente tutto acceso, $e=2^k-1$: con $f=0$ è $\pm\infty$; con $f\neq0$ è **NaN**, «nessun numero», il risultato di operazioni come $0/0$.
+@ Exponent all on, $e=2^k-1$: with $f=0$ it is $\pm\infty$; with $f\neq0$ it is **NaN**, "not a number", the result of operations such as $0/0$.
+:::
+In base due la prima cifra diversa da zero può essere soltanto $1$. Scriverla sarebbe uno spreco, e il formato la sottintende: una casella guadagnata.
+@ In base two the first digit different from zero can only be $1$. Writing it would be a waste, and the format implies it: one box gained.
+::: lettura Sei e mezzo in otto bit ¦ Six and a half in eight bits
+{{fig:seiemezzo}}
+---
+$$\parte{s}{+}\;\parte{f}{1{,}101_2}\cdot2^{\parte{e}{9-7}}=110{,}1_2=6{,}5$$
+[s] $+$ : segno: casella spenta, numero positivo
+@ sign: box off, positive number
+[e] $9-7$ : l'esponente letto senza segno vale $9$; tolto il centro, $7$, resta $2$
+@ the exponent read without a sign is worth $9$; removing the bias, $7$, leaves $2$
+[f] $1{,}101_2$ : la frazione dopo l'uno sottinteso: $1+\tfrac12+\tfrac18=1{,}625$, e $1{,}625\cdot4=6{,}5$
+@ the fraction after the implied one: $1+\tfrac12+\tfrac18=1.625$, and $1.625\cdot4=6.5$
+:::
+I formati di uso comune seguono lo standard IEEE 754, del 1985.
+@ The formats in common use follow the IEEE 754 standard, of 1985.
+| Formato | Segno, esponente, frazione | Centro | Il più grande | Cifre decimali |
+@ | Format | Sign, exponent, fraction | Bias | The largest | Decimal digits |
+|---|---|---|---|---|
+| otto bit di questa lezione | $1,4,3$ | $7$ | $240$ | circa $1$ |
+@ | eight bits of this lesson | $1,4,3$ | $7$ | $240$ | about $1$ |
+| mezza precisione | $1,5,10$ | $15$ | $65\,504$ | circa $3$ |
+@ | half precision | $1,5,10$ | $15$ | $65\,504$ | about $3$ |
+| singola precisione | $1,8,23$ | $127$ | $3{,}4\cdot10^{38}$ | circa $7$ |
+@ | single precision | $1,8,23$ | $127$ | $3.4\cdot10^{38}$ | about $7$ |
+| doppia precisione | $1,11,52$ | $1023$ | $1{,}8\cdot10^{308}$ | circa $16$ |
+@ | double precision | $1,11,52$ | $1023$ | $1.8\cdot10^{308}$ | about $16$ |
+::: legge Da numero a caselle, in quattro mosse ¦ From number to boxes, in four moves
+- **Segno.** Si annota e si lavora con $|x|$.
+@ **Sign.** Note it down and work with $|x|$.
+- **Fascia.** Si divide o si moltiplica per due finché il numero sta fra $1$ e $2$, contando i passi: è l'esponente vero $E$, e si scrive $e=E+c$.
+@ **Band.** Divide or multiply by two until the number is between $1$ and $2$, counting the steps: it is the true exponent $E$, and $e=E+c$ is written.
+- **Punto.** Si toglie l'uno, si moltiplica per $2^m$ e si arrotonda all'intero più vicino; in caso di parità, all'intero pari. È $f$.
+@ **Point.** Remove the one, multiply by $2^m$ and round to the nearest integer; in case of a tie, to the even integer. It is $f$.
+- **Ritocco.** Se $f$ è arrivato a $2^m$, si mette $f=0$ e l'esponente sale di uno.
+@ **Touch-up.** If $f$ has reached $2^m$, set $f=0$ and the exponent goes up by one.
+:::
+L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
+@ Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
+::: approfondimento Sedici bit per imparare ¦ Sixteen bits for learning
+Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Con la mezza precisione la memoria si dimezza rispetto a trentadue bit, e i valori sopra $65\,504$ diventano infiniti: durante l'apprendimento capita. Un formato alternativo, chiamato bfloat16, taglia semplicemente a metà la singola precisione: tiene il segno, tutti gli otto bit di esponente e sette di frazione. Ha lo stesso intervallo della singola precisione, fino a $10^{38}$, e meno di tre cifre decimali. La scelta è fra ampiezza e finezza, e chi progetta un formato sposta il confine fra i due gruppi di caselle. Oggi si usano anche formati a otto bit, molto simili a quello di questa lezione.
+@ Neural networks do billions of multiplications and tolerate small errors. With half precision the memory is halved with respect to thirty-two bits, and the values above $65\,504$ become infinite: during training it happens. An alternative format, called bfloat16, simply cuts single precision in half: it keeps the sign, all eight exponent bits and seven of fraction. It has the same range as single precision, up to $10^{38}$, and fewer than three decimal digits. The choice is between width and fineness, and whoever designs a format moves the border between the two groups of boxes. Today eight-bit formats are used as well, very similar to the one of this lesson.
+:::
+
+# dimostrazione
+**Chi si scrive esattamente.** Un numero in virgola mobile è un intero per una potenza di due. Una frazione ridotta ai minimi termini, $\tfrac ab$, è di questa forma soltanto se $b$ è una potenza di due: da $\tfrac ab=\tfrac j{2^r}$ segue $a\,2^r=j\,b$, quindi $b$ divide $a\,2^r$, ed essendo primo con $a$ divide $2^r$. Ecco perché $\tfrac38$ entra senza errore e $\tfrac1{10}$ resta sempre fuori, quante che siano le caselle. $\square$
+@ **Who is written exactly.** A floating-point number is an integer times a power of two. A fraction in lowest terms, $\tfrac ab$, has this form only if $b$ is a power of two: from $\tfrac ab=\tfrac j{2^r}$ it follows that $a\,2^r=j\,b$, hence $b$ divides $a\,2^r$, and being coprime with $a$ it divides $2^r$. This is why $\tfrac38$ enters without error and $\tfrac1{10}$ always stays out, however many the boxes. $\square$
+**L'ordine si conserva.** Fra due positivi con lo stesso $e$, il valore cresce con $f$. Se $e<e'$, il primo numero è minore di $2^{e+1-c}$, e il secondo vale almeno $2^{e'-c}\ge2^{e+1-c}$. Leggendo esponente e frazione di seguito come un intero, $e\,2^m+f$, si ottiene lo stesso ordine, perché $f<2^m$. Per i subnormali il passaggio è continuo: il più grande vale $(1-2^{-m})2^{1-c}$, un passo sotto il primo numero normale. $\square$
+@ **The order is preserved.** Among positives with the same $e$, the value grows with $f$. If $e<e'$, the first number is less than $2^{e+1-c}$, and the second is at least $2^{e'-c}\ge2^{e+1-c}$. Reading exponent and fraction one after the other as an integer, $e\,2^m+f$, the same order is obtained, because $f<2^m$. For the subnormals the passage is seamless: the largest is $(1-2^{-m})2^{1-c}$, one step below the first normal number. $\square$
+
+# esempi
+::: esempio Un decimo in otto bit ¦ One tenth in eight bits
+Scrivi $0{,}1$ nel formato a otto bit, con $k=4$, $m=3$, $c=7$.
+@ Write $0.1$ in the eight-bit format, with $k=4$, $m=3$, $c=7$.
+**La fascia.** Raddoppiando: $0{,}2$, $0{,}4$, $0{,}8$, $1{,}6$. Quattro passi, quindi $E=-4$ ed $e=-4+7=3$, cioè $0011$.
+@ **The band.** Doubling: $0.2$, $0.4$, $0.8$, $1.6$. Four steps, hence $E=-4$ and $e=-4+7=3$, that is $0011$.
+**Il punto.** $0{,}6\cdot8=4{,}8$, arrotondato a $5$, cioè $101$.
+@ **The point.** $0.6\cdot8=4.8$, rounded to $5$, that is $101$.
+**La fila.** $0\;0011\;101$, che vale $1{,}625\cdot2^{-4}=0{,}1015625$. L'errore è dell'$1{,}6\%$, e con otto caselle sole è un buon risultato.
+@ **The row.** $0\;0011\;101$, which is worth $1.625\cdot2^{-4}=0.1015625$. The error is $1.6\%$, and with only eight boxes it is a good result.
+:::
+::: esempio Decifrare trentadue bit ¦ Deciphering thirty-two bits
+Una scheda manda la misura `0xC2C80000` in singola precisione. Quale numero è?
+@ A board sends the measurement `0xC2C80000` in single precision. Which number is it?
+**I gruppi.** $1100\;0010\;1100\;1000\dots$: segno $1$, esponente $10000101$, frazione $1001000\dots$
+@ **The groups.** $1100\;0010\;1100\;1000\dots$: sign $1$, exponent $10000101$, fraction $1001000\dots$
+**L'esponente.** $128+4+1=133$, e $133-127=6$.
+@ **The exponent.** $128+4+1=133$, and $133-127=6$.
+**Il valore.** $1+\tfrac12+\tfrac1{16}=1{,}5625$, e $-1{,}5625\cdot64=-100$.
+@ **The value.** $1+\tfrac12+\tfrac1{16}=1.5625$, and $-1.5625\cdot64=-100$.
+:::
+Il programma smonta un numero in singola precisione, ne mostra il valore esatto e il vicino, e risponde al problema del sensore con il formato a otto bit.
+@ The program takes apart a number in single precision, shows its exact value and its neighbour, and answers the problem of the sensor with the eight-bit format.
+```python Smontare un numero, costruire un formato ¦ Taking a number apart, building a format
+import struct
+from decimal import Decimal
+from math import floor, log2
+
+def ⟦smonta¦take_apart⟧(x):
+    n = int.from_bytes(struct.pack(">f", x), "big")
+    return n >> 31, (n >> 23 & 255) - 127, format(n & (2**23 - 1), "023b")
+
+print(⟦smonta¦take_apart⟧(0.1), ⟦smonta¦take_apart⟧(-100.0))
+print(Decimal(struct.unpack(">f", struct.pack(">f", 0.1))[0]))
+print(Decimal(0.1))
+
+def ⟦otto_bit¦eight_bits⟧(x):
+    E = max(floor(log2(x)), -6)
+    ⟦passo¦step⟧ = 2.0 ** (E - 3)
+    return round(x / ⟦passo¦step⟧) * ⟦passo¦step⟧
+
+for ⟦luce¦light⟧ in (0.01, 0.1, 3.7, 55, 200):
+    v = ⟦otto_bit¦eight_bits⟧(⟦luce¦light⟧)
+    print(⟦luce¦light⟧, v, f"{abs(v - ⟦luce¦light⟧) / ⟦luce¦light⟧:.1%}")
+>>> uscita
+(0, -4, '10011001100110011001101') (1, 6, '10010000000000000000000')
+0.100000001490116119384765625
+0.1000000000000000055511151231257827021181583404541015625
+0.01 0.009765625 2.3%
+0.1 0.1015625 1.6%
+3.7 3.75 1.4%
+55 56.0 1.8%
+200 192.0 4.0%
+```
+Nessuno dei due formati contiene un decimo: la seconda e la terza riga scrivono per intero i numeri che ne prendono il posto. Nelle ultime righe si vede la promessa mantenuta: da un centesimo a duecento l'errore resta sotto il $5\%$, con un byte solo.
+@ Neither format contains one tenth: the second and third lines write out in full the numbers that take its place. In the last lines the promise is kept: from one hundredth to two hundred the error stays below $5\%$, with a single byte.
+
+# errori
+::: errore Chiedere l'uguaglianza esatta ¦ Asking for exact equality
+Due calcoli che sulla carta danno lo stesso numero possono finire su due file vicine. In doppia precisione $0{,}1+0{,}2$ e $0{,}3$ sono diversi. Si confronta la distanza con una tolleranza adatta alla grandezza dei numeri.
+@ Two calculations that on paper give the same number may end up on two neighbouring rows. In double precision $0.1+0.2$ and $0.3$ are different. We compare the distance with a tolerance suited to the size of the numbers.
+:::
+::: errore Fidarsi degli interi in singola precisione ¦ Trusting integers in single precision
+Con $23$ caselle di frazione si scrivono tutti gli interi fino a $2^{24}=16\,777\,216$. Il successivo, $16\,777\,217$, cade in una fascia dove il passo è $2$, e viene spostato. Un contatore tenuto in singola precisione si ferma lì: aggiungere $1$ lo lascia com'è.
+@ With $23$ fraction boxes all the integers up to $2^{24}=16\,777\,216$ can be written. The next one, $16\,777\,217$, falls in a band where the step is $2$, and is moved. A counter kept in single precision stops there: adding $1$ leaves it as it is.
+:::
+::: errore Allargare l'esponente per avere più precisione ¦ Widening the exponent to have more precision
+Le caselle dell'esponente aggiungono fasce, cioè numeri più grandi e più piccoli. Le cifre buone vengono soltanto dalla frazione. A parità di bit, più intervallo significa meno finezza.
+@ The boxes of the exponent add bands, that is larger and smaller numbers. The good digits come only from the fraction. With the same number of bits, more range means less fineness.
+:::
+
+# esercizi
+::: esercizio Leggere due file ¦ Reading two rows [base]
+Nel formato a otto bit quanto valgono $0\;1000\;010$ e $1\;0111\;000$?
+@ In the eight-bit format what are $0\;1000\;010$ and $1\;0111\;000$ worth?
+>>> soluzione
+**La prima.** $e=8$, $E=1$, frazione $\tfrac28$: $1{,}25\cdot2=2{,}5$.
+@ **The first.** $e=8$, $E=1$, fraction $\tfrac28$: $1.25\cdot2=2.5$.
+---
+**La seconda.** Segno meno, $e=7$, $E=0$, frazione nulla: $-1$.
+@ **The second.** Minus sign, $e=7$, $E=0$, zero fraction: $-1$.
+:::
+::: esercizio Scrivere una frazione ¦ Writing a fraction [base]
+Scrivi $-0{,}375$ nel formato a otto bit. L'errore è nullo?
+@ Write $-0.375$ in the eight-bit format. Is the error zero?
+>>> soluzione
+**La fascia.** $0{,}375\cdot4=1{,}5$: $E=-2$, $e=5$, cioè $0101$.
+@ **The band.** $0.375\cdot4=1.5$: $E=-2$, $e=5$, that is $0101$.
+---
+**La fila.** $0{,}5\cdot8=4$, cioè $100$: $1\;0101\;100$. L'errore è nullo, perché $0{,}375=\tfrac38$ e otto è una potenza di due.
+@ **The row.** $0.5\cdot8=4$, that is $100$: $1\;0101\;100$. The error is zero, because $0.375=\tfrac38$ and eight is a power of two.
+:::
+::: esercizio I vicini ¦ The neighbours [medio]
+Nel formato a otto bit, quali numeri precedono e seguono $13$? E dove finiscono $14{,}4$ e $16{,}9$?
+@ In the eight-bit format, which numbers precede and follow $13$? And where do $14.4$ and $16.9$ end up?
+>>> soluzione
+**La fascia da $8$ a $16$.** Il passo è $8/8=1$: i vicini sono $12$ e $14$, e $14{,}4$ va a $14$.
+@ **The band from $8$ to $16$.** The step is $8/8=1$: the neighbours are $12$ and $14$, and $14.4$ goes to $14$.
+---
+**La fascia da $16$ a $32$.** Il passo è $2$: $16{,}9$ dista $0{,}9$ da $16$ e $1{,}1$ da $18$, quindi va a $16$.
+@ **The band from $16$ to $32$.** The step is $2$: $16.9$ is $0.9$ away from $16$ and $1.1$ from $18$, hence it goes to $16$.
+:::
+::: esercizio Quanti numeri in un byte ¦ How many numbers in a byte [medio]
+Nel formato a otto bit trova il più grande numero finito, il più piccolo positivo, e quanti numeri diversi si scrivono in tutto, lasciando da parte infiniti e NaN.
+@ In the eight-bit format find the largest finite number, the smallest positive one, and how many different numbers can be written in all, leaving infinities and NaN aside.
+>>> soluzione
+**Il più grande.** $e=14$, $f=7$: $\tfrac{15}8\cdot2^7=240$.
+@ **The largest.** $e=14$, $f=7$: $\tfrac{15}8\cdot2^7=240$.
+---
+**Il più piccolo.** $e=0$, $f=1$: $\tfrac18\cdot2^{-6}=2^{-9}\approx0{,}00195$.
+@ **The smallest.** $e=0$, $f=1$: $\tfrac18\cdot2^{-6}=2^{-9}\approx0.00195$.
+---
+**Quanti.** Gli esponenti finiti sono $15$, le frazioni $8$, i segni $2$: $240$ file. Lo zero ne occupa due, $+0$ e $-0$, quindi i numeri diversi sono $239$.
+@ **How many.** The finite exponents are $15$, the fractions $8$, the signs $2$: $240$ rows. Zero takes two of them, $+0$ and $-0$, hence the different numbers are $239$.
+:::
+::: esercizio Il primo intero che manca ¦ The first missing integer [avanzato]
+Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti gli interi da $0$ a $2^{m+1}$ si scrivono esattamente, e che $2^{m+1}+1$ è il primo escluso. Quale numero è in doppia precisione?
+@ Prove that with $m$ fraction boxes, and a wide enough exponent, all the integers from $0$ to $2^{m+1}$ can be written exactly, and that $2^{m+1}+1$ is the first left out. Which number is it in double precision?
+>>> soluzione
+**Quelli che ci stanno.** Un intero $x$ con $2^E\le x<2^{E+1}$ sta in una fascia di passo $2^{E-m}$. Se $E\le m$ il passo divide $1$, e $x$ è un multiplo del passo. Così si arriva a $2^{m+1}-1$; e $2^{m+1}$ è una potenza di due, che si scrive con frazione nulla.
+@ **Those that fit.** An integer $x$ with $2^E\le x<2^{E+1}$ is in a band of step $2^{E-m}$. If $E\le m$ the step divides $1$, and $x$ is a multiple of the step. So we reach $2^{m+1}-1$; and $2^{m+1}$ is a power of two, written with zero fraction.
+---
+**Il primo escluso.** Per $2^{m+1}+1$ si ha $E=m+1$, passo $2$. La fascia contiene soltanto numeri pari, e questo è dispari. $\square$
+@ **The first left out.** For $2^{m+1}+1$ we have $E=m+1$, step $2$. The band contains only even numbers, and this one is odd. $\square$
+---
+**In doppia precisione.** $2^{53}+1=9\,007\,199\,254\,740\,993$. Alcuni linguaggi che usano soltanto numeri in virgola mobile, come JavaScript, trattano gli identificativi più lunghi come testo proprio per questo.
+@ **In double precision.** $2^{53}+1=9\,007\,199\,254\,740\,993$. In languages that use mostly floating-point numbers, such as JavaScript, longer identifiers are treated as text for this very reason.
+:::
+
+# domande
+::: domanda Una casella in più ¦ One more box
+A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in proporzione, dove va messa?
+@ One box can be added to a format. If we want to halve the error in proportion, where should it go?
+( ) Nell'esponente. | Aggiungerebbe fasce più grandi e più piccole, con la stessa finezza.
+@ In the exponent. | It would add larger and smaller bands, with the same fineness.
+(x) Nella frazione. | Raddoppia i punti di ogni fascia, e il passo si dimezza.
+@ In the fraction. | It doubles the points of every band, and the step is halved.
+( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
+@ Anywhere will do. | The two groups of boxes do two different jobs.
+:::
+::: domanda Numeri senza errore ¦ Numbers without error
+Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza caselle?
+@ Which of these numbers can be written exactly in floating point, with enough boxes?
+( ) $\tfrac15$ | Il denominatore $5$ non è una potenza di due.
+@ $\tfrac15$ | The denominator $5$ is not a power of two.
+( ) $0{,}3$ | È $\tfrac3{10}$, e dieci contiene il fattore $5$.
+@ $0.3$ | It is $\tfrac3{10}$, and ten contains the factor $5$.
+(x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
+@ $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
+:::
+::: domanda Il passo fra i vicini ¦ The step between neighbours
+In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$. Quanto distano vicino a $40$ milioni?
+@ In single precision, near $10$ million two consecutive numbers are $1$ apart. How far apart are they near $40$ million?
+(x) $4$ | Due fasce più su il passo è raddoppiato due volte.
+@ $4$ | Two bands higher the step has doubled twice.
+( ) $1$ | Varrebbe se i passi fossero uguali ovunque, come fra gli interi.
+@ $1$ | It would hold if the steps were equal everywhere, as among the integers.
+( ) $0{,}25$ | Il passo cresce insieme ai numeri.
+@ $0.25$ | The step grows together with the numbers.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Segno, esponente, frazione: $(-1)^s(1+f/2^m)\,2^{e-c}$, con l'uno sottinteso.
+@ Sign, exponent, fraction: $(-1)^s(1+f/2^m)\,2^{e-c}$, with the implied one.
+- Ogni fascia fra due potenze di due ha $2^m$ numeri: il passo raddoppia, l'errore in proporzione resta.
+@ Every band between two powers of two has $2^m$ numbers: the step doubles, the error in proportion stays.
+- Sono esatte soltanto le frazioni con una potenza di due al denominatore.
+@ Only the fractions with a power of two in the denominator are exact.
+- Esponente tutto spento: subnormali e zero. Tutto acceso: infinito e NaN.
+@ Exponent all off: subnormals and zero. All on: infinity and NaN.
+:::
+**Prima di questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2).
+@ **Before this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2).
+**Dopo questa lezione**: [Testi, immagini, suoni](unit:rappresentazione-dellinformazione-4), [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4).
+@ **After this lesson**: [Texts, images, sounds](unit:rappresentazione-dellinformazione-4), [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4).
+**Per approfondire**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.
+@ **Further reading**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.
