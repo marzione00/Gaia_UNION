@@ -502,8 +502,8 @@ def taglio(en):
         dx, dy = {
             'SA': (-16, -8),
             'SB': (-16, 18),
-            'AD': (24, -8),
-            'AC': (0, -9),
+            'AD': (-22, 14),
+            'AC': (-16, -9),
             'BD': (0, 20),
             'CT': (18, -8),
             'DT': (20, 16),
@@ -512,6 +512,37 @@ def taglio(en):
     for n, (x, y) in dove.items():
         it += nodo(x, y, n, 'force3' if n in 'SABD' else 'ax')
     # la linea del taglio passa fra A e C, poi fra D e T
-    it.append(spezzata([(190, 12), (206, 74), (262, 132), (316, 176), (334, 216)], 'force4', 2, dash=True, parte='t'))
+    it.append(spezzata([(214, 12), (216, 74), (262, 128), (316, 172), (336, 214)], 'force4', 2, dash=True, parte='t'))
     it.append(scritta(330, 232, T(en, 'il taglio: 4 + 6', 'the cut: 4 + 6'), 'force4', 14, parte='t'))
     return dict(w=400, h=244, items=it)
+
+
+@fig
+def alberogiro(en):
+    punti = [(36, 110), (90, 88), (100, 150), (118, 34), (172, 96)]
+    rami = [(0, 1), (0, 2), (1, 3), (1, 4)]
+    giro = [0, 1, 3, 4, 2]
+    it = []
+    for ox, nome, c, parte in (
+        (-16, T(en, "l'albero", 'the tree'), 'force3', 'a'),
+        (208, T(en, 'il giro', 'the tour'), 'force', 'g'),
+    ):
+        P = [(x + ox, y) for x, y in punti]
+        for a, b in rami:
+            tratto = dict(c=c, w=3) if parte == 'a' else dict(c='muted', w=1.6, dash=True)
+            it.append(linea(*fra(*P[a], *P[b], 9), **tratto, parte='a'))
+        if parte == 'g':
+            for a, b in zip(giro, giro[1:] + giro[:1]):
+                if (a, b) in rami:
+                    # il tratto del giro corre accanto al ramo
+                    x1, y1, x2, y2 = fra(*P[a], *P[b], 10)
+                    d = math.hypot(x2 - x1, y2 - y1)
+                    sx, sy = (y2 - y1) / d * 5, -(x2 - x1) / d * 5
+                    it.append(freccia(x1 + sx, y1 + sy, x2 + sx, y2 + sy, c, 2.4, parte='g'))
+                else:
+                    it.append(freccia(*fra(*P[a], *P[b], 11), c, 2.4, parte='g'))
+        for x, y in P:
+            it.append(dict(t='circle', p=[x, y, 6], c='ax', w=2, vuoto=True, fill='none'))
+        it.append(scritta(ox + 104, 182, nome, c, 15, parte=parte))
+    it.append(freccia(178, 100, 226, 100, 'muted', 2.2, parte='d'))
+    return dict(w=400, h=196, items=it)
