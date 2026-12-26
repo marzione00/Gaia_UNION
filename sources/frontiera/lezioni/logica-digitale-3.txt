@@ -1,0 +1,278 @@
+unit: logica-digitale-3
+titolo: Circuiti che ricordano ¦ Circuits that remember
+sottotitolo: Un filo che torna indietro trattiene un bit, e un orologio decide quando può cambiare ¦ A wire that goes back holds a bit, and a clock decides when it may change
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il pulsante dell'ascensore ¦ The lift button
+Premi il pulsante dell'ascensore e lo lasci. La spia resta accesa finché la cabina arriva. Il pulsante è tornato come prima, eppure il circuito si comporta diversamente da un minuto fa. Come può un insieme di interruttori ricordare che qualcuno è passato?
+@ You press the lift button and let go. The light stays on until the cabin arrives. The button is back as before, and yet the circuit behaves differently from a minute ago. How can a set of switches remember that somebody has been there?
+:::
+Le reti viste finora ne sono incapaci: a ingressi uguali danno uscite uguali, qualunque cosa sia accaduta prima. Serve una forma nuova. La forma è un anello: un'uscita che torna a fare da ingresso.
+@ The networks seen so far are not capable of it: with equal inputs they give equal outputs, whatever happened before. A new shape is needed. The shape is a loop: an output that goes back to act as an input.
+
+# idea
+::: idea Due che si danno ragione a vicenda ¦ Two who agree with each other
+Due porte si guardano. La prima dice «io sono accesa perché tu sei spenta». La seconda dice «io sono spenta perché tu sei accesa». Finché nessuno le disturba continuano così, per ore. Anche la situazione scambiata sta in piedi da sola. Due situazioni stabili sono un bit, e per cambiarlo basta una spinta breve.
+@ Two gates look at each other. The first says "I am on because you are off". The second says "I am off because you are on". As long as nobody disturbs them they go on like this, for hours. The exchanged situation stands by itself as well. Two stable situations are one bit, and a brief push is enough to change it.
+:::
+Un interruttore a bilico, di quelli che scattano, funziona nello stesso modo. Ha due posizioni di riposo, resta dove lo si lascia, e a metà corsa cade da una parte.
+@ A rocker switch, the kind that clicks, works in the same way. It has two rest positions, stays where it is left, and halfway falls to one side.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'interruttore conserva la posizione anche a casa vuota. Le due porte hanno bisogno di corrente: spento il computer, il bit è perso.
+@ The switch keeps its position even in an empty house. The two gates need current: once the computer is off, the bit is lost.
+- Una mano sposta un interruttore alla volta. In un processore cambiano milioni di bit nello stesso istante, ciascuno guardando i valori degli altri, e serve qualcuno che batta il tempo.
+@ A hand moves one switch at a time. In a processor millions of bits change at the same instant, each looking at the values of the others, and somebody is needed to beat time.
+
+# esperimento
+::: previsione Una fila che si passa la voce ¦ A line passing the word along
+Quattro memorie sono in fila. A ogni colpo di orologio ciascuna prende il valore che aveva quella alla sua sinistra; la prima prende l'ingresso. Partono tutte da $0$ e l'ingresso è $1$ per un colpo solo. Che cosa si vede dopo tre colpi?
+@ Four memories are in a line. At every clock tick each takes the value that the one on its left had; the first takes the input. They all start from $0$ and the input is $1$ for a single tick. What is seen after three ticks?
+( ) $1111$
+@ $1111$
+( ) $1000$
+@ $1000$
+(x) $0010$
+@ $0010$
+( ) $1110$
+@ $1110$
+>>> esito
+Dopo il primo colpo $1000$, dopo il secondo $0100$, dopo il terzo $0010$. L'uno cammina di un posto per volta. È importante che ognuna copi il valore **di prima**: se copiassero in fretta quello appena arrivato, l'uno attraverserebbe tutta la fila in un colpo solo.
+@ After the first tick $1000$, after the second $0100$, after the third $0010$. The one walks one place at a time. It is important that each copies the **previous** value: if they hurriedly copied the one just arrived, the one would run through the whole line in a single tick.
+:::
+::: laboratorio porte
+{"vista":"onda","rete":"scorrimento","segnali":{"d":"1011000000"}}
+---
+Premi «avanti» e segui la forma del segnale $d$: dove la ritrovi? Tocca la prima riga per disegnare un ingresso tuo. Quanti colpi servono perché un valore esca dall'ultima memoria? Quanti valori passati ricorda la fila in ogni momento?
+@ Press "forward" and follow the shape of signal $d$: where do you find it again? Touch the first row to draw an input of your own. How many ticks are needed for a value to come out of the last memory? How many past values does the line remember at every moment?
+:::
+La stessa forma ricompare in ogni riga, un colpo più tardi. Quattro memorie conservano gli ultimi quattro valori: è un **registro a scorrimento**, e serve a trasformare otto fili paralleli in un filo solo che spedisce un bit per volta.
+@ The same shape reappears in every row, one tick later. Four memories keep the last four values: it is a **shift register**, and serves to turn eight parallel wires into a single wire that sends one bit at a time.
+
+# formalismo
+**Il primo anello.** Due porte NOR si passano le uscite: $q=\overline{r\lor q'}$ e $q'=\overline{s\lor q}$. Con $s=1$, $r=0$ si ottiene $q=1$. Con $s=0$, $r=1$ si ottiene $q=0$. Con $s=r=0$ le equazioni diventano $q=\bar q'$ e $q'=\bar q$, e hanno **due** soluzioni: resta quella che c'era. Con $s=r=1$ le uscite si spengono entrambe, e lasciando i due comandi insieme resta incerto quale vincerà: è una combinazione da evitare.
+@ **The first loop.** Two NOR gates pass each other their outputs: $q=\overline{r\lor q'}$ and $q'=\overline{s\lor q}$. With $s=1$, $r=0$ we get $q=1$. With $s=0$, $r=1$ we get $q=0$. With $s=r=0$ the equations become $q=\bar q'$ and $q'=\bar q$, and have **two** solutions: the one that was there remains. With $s=r=1$ both outputs go off, and releasing the commands together it is unknown which will win: it is a combination to be avoided.
+::: laboratorio porte
+{"vista":"rete","scelte":[{"nome":"⟦accendi e spegni¦switch on and off⟧","rete":"ricorda","valori":[0,0]},{"nome":"⟦con un cancello¦with a gate⟧","rete":"chiavistello","valori":[1,0]}]}
+---
+Nel primo circuito accendi $s$ e rispegnilo: che cosa è rimasto? Fai lo stesso con $r$. Nel secondo $d$ è il valore da ricordare e $k$ il cancello: cambia $d$ con $k$ spento, poi con $k$ acceso.
+@ In the first circuit switch $s$ on and off again: what is left? Do the same with $r$. In the second $d$ is the value to be remembered and $k$ the gate: change $d$ with $k$ off, then with $k$ on.
+:::
+Il secondo circuito è il **chiavistello**: con $k=1$ l'uscita segue $d$, con $k=0$ la tiene ferma. Ha un difetto: finché il cancello è aperto il valore attraversa, e in una catena di chiavistelli passerebbe da tutti.
+@ The second circuit is the **latch**: with $k=1$ the output follows $d$, with $k=0$ it holds it still. It has a flaw: as long as the gate is open the value goes through, and in a chain of latches it would pass through them all.
+::: definizione Memoria sincrona ¦ Flip-flop
+Una **memoria sincrona**, in inglese *flip-flop*, guarda il suo ingresso $d$ soltanto nell'istante in cui l'orologio passa da $0$ a $1$. L'uscita $q$ assume quel valore e lo conserva fino al fronte successivo. Un **registro** di $n$ bit è un gruppo di $n$ memorie con lo stesso orologio.
+@ A **flip-flop** looks at its input $d$ only at the instant when the clock goes from $0$ to $1$. The output $q$ takes that value and keeps it until the next edge. An $n$-bit **register** is a group of $n$ flip-flops with the same clock.
+:::
+Si costruisce con due chiavistelli in fila e cancelli opposti, come una chiusa: quando si apre il secondo il primo è già chiuso, e il valore avanza di un passo soltanto.
+@ It is built with two latches in a row and opposite gates, like a canal lock: when the second opens the first is already closed, and the value moves on by one step only.
+::: lettura Un istante per guardare ¦ One instant for looking
+{{fig:fronte}}
+---
+$$\parte{q}{q_{\text{⟦dopo¦after⟧}}}=\parte{d}{d_{\text{⟦sul fronte¦at the edge⟧}}}\qquad\parte{t}{t_{\text{⟦prima¦before⟧}}+t_{\text{⟦dopo¦after⟧}}}\qquad\parte{k}{T=\tfrac1f}$$
+[k] $T=\tfrac1f$ : l'orologio: un'onda quadra, con i fronti di salita alle linee tratteggiate
+@ the clock: a square wave, with the rising edges at the dashed lines
+[d] $d$ : l'ingresso può cambiare quanto vuole fra un fronte e l'altro
+@ the input can change as much as it likes between one edge and the next
+[t] $t$ : la finestra attorno al fronte in cui $d$ deve stare fermo
+@ the window around the edge in which $d$ must stay still
+[q] $q$ : l'uscita copia ciò che $d$ valeva sul fronte, e ignora il buco fra il primo e il secondo
+@ the output copies what $d$ was at the edge, and ignores the gap between the first and the second
+:::
+::: legge Quanto veloce può battere l'orologio ¦ How fast the clock can tick
+Fra due fronti il segnale deve uscire da un registro, attraversare le porte e arrivare al registro seguente in tempo. Se $t_q$ è il ritardo del registro, $t_p$ quello del cammino più lungo fra le porte e $t_s$ l'anticipo richiesto, il periodo deve soddisfare $T\ge t_q+t_p+t_s$.
+@ Between two edges the signal must leave a register, cross the gates and arrive at the next register in time. If $t_q$ is the delay of the register, $t_p$ that of the longest path through the gates and $t_s$ the required advance, the period must satisfy $T\ge t_q+t_p+t_s$.
+:::
+Un processore da $4$ GHz batte ogni $0{,}25$ nanosecondi. In quel tempo la luce percorre sette centimetri e mezzo, e un segnale in un filo sottile molto meno. Per andare più veloce si accorciano i cammini, anche spezzandone uno lungo con un registro a metà strada.
+@ A $4$ GHz processor ticks every $0.25$ nanoseconds. In that time light travels seven and a half centimetres, and a signal in a thin wire much less. To go faster the paths are shortened, also by splitting a long one with a register halfway.
+::: approfondimento In bilico ¦ In the balance
+Che cosa accade se $d$ cambia proprio sul fronte? L'anello può fermarsi per qualche istante in una posizione di mezzo, né acceso né spento, come una matita in piedi sulla punta. Prima o poi cade da una parte, e quando lo farà è incerto: la probabilità di trovarlo ancora in bilico dopo un tempo $t$ cala come $e^{-t/\tau}$, con $\tau$ di qualche picosecondo. Dentro un circuito con un solo orologio il problema si evita rispettando la finestra. Quando arriva un segnale da fuori, un tasto o un altro chip, l'incontro sfortunato è inevitabile. Il rimedio è far passare il segnale per due memorie di seguito: la prima ha un periodo intero per decidersi, e la seconda vede quasi sempre un valore già fermo. «Quasi sempre» si può rendere lungo come l'età dell'universo, e resta un quasi.
+@ What happens if $d$ changes right at the edge? The loop may stop for a few instants in a middle position, neither on nor off, like a pencil standing on its tip. Sooner or later it falls to one side, and when it will do so is uncertain: the probability of finding it still in the balance after a time $t$ falls like $e^{-t/\tau}$, with $\tau$ of a few picoseconds. Inside a circuit with a single clock the problem is avoided by respecting the window. When a signal arrives from outside, a key or another chip, the unlucky encounter is inevitable. The remedy is to pass the signal through two flip-flops in a row: the first has a whole period to make up its mind, and the second almost always sees a value already still. "Almost always" can be made as long as the age of the universe, and it remains an almost.
+:::
+
+# dimostrazione
+**Senza anelli non c'è memoria.** In una rete senza anelli le porte si possono numerare in modo che ognuna riceva soltanto da ingressi e da porte precedenti. Per induzione su questo ordine, il valore di ogni porta è determinato dagli ingressi presenti. A ingressi uguali corrispondono uscite uguali, e la storia passata è irrilevante. Per ricordare un anello è necessario. $\square$
+@ **Without loops there is no memory.** In a network without loops the gates can be numbered so that each receives only from inputs and from earlier gates. By induction on this order, the value of every gate is determined by the present inputs. Equal inputs correspond to equal outputs, and past history is irrelevant. To remember a loop is necessary. $\square$
+**Un anello con una negazione sola gira a vuoto.** Un'uscita collegata al proprio ingresso attraverso una negazione dovrebbe soddisfare $q=\bar q$, impossibile. In pratica il valore oscilla, con un periodo doppio del ritardo della porta. Con due negazioni l'equazione è $q=\bar{\bar q}$, vera per $0$ e per $1$: due punti di riposo. In generale conta la parità: un numero pari di negazioni ricorda, un numero dispari fa da orologio. $\square$
+@ **A loop with a single negation spins idly.** An output connected to its own input through a negation should satisfy $q=\bar q$, impossible. In practice the value oscillates, with a period twice the delay of the gate. With two negations the equation is $q=\bar{\bar q}$, true for $0$ and for $1$: two points of rest. In general parity counts: an even number of negations remembers, an odd number acts as a clock. $\square$
+**La fila avanza di un posto.** Sul fronte tutte le memorie leggono i valori presenti **prima** del fronte, perché le uscite cambiano dopo un ritardo $t_q$ più lungo del tempo in cui l'ingresso va tenuto fermo. Quindi $q_i$ nuovo è uguale a $q_{i-1}$ vecchio. Dopo $k$ colpi $q_i$ contiene ciò che $d$ valeva $i+1$ colpi fa. $\square$
+@ **The line moves by one place.** At the edge all the flip-flops read the values present **before** the edge, because the outputs change after a delay $t_q$ longer than the time during which the input must be held still. Hence the new $q_i$ equals the old $q_{i-1}$. After $k$ ticks $q_i$ contains what $d$ was $i+1$ ticks ago. $\square$
+
+# esempi
+::: esempio La spia dell'ascensore ¦ The lift light
+Come si collega un anello di due NOR alla spia del problema?
+@ How is a loop of two NORs connected to the light of the problem?
+**I comandi.** Il pulsante fa da $s$: una pressione breve porta $q$ a $1$. Il sensore del piano fa da $r$: quando la cabina arriva $q$ torna a $0$. La spia è $q$.
+@ **The commands.** The button acts as $s$: a brief press takes $q$ to $1$. The floor sensor acts as $r$: when the cabin arrives $q$ returns to $0$. The light is $q$.
+**Il caso scomodo.** Se qualcuno preme mentre la cabina è al piano, $s=r=1$. Conviene decidere chi vince, per esempio usando $s\land\bar r$ al posto di $s$: con la cabina presente il pulsante è ignorato.
+@ **The awkward case.** If somebody presses while the cabin is at the floor, $s=r=1$. It pays to decide who wins, for example using $s\land\bar r$ in place of $s$: with the cabin present the button is ignored.
+:::
+::: esempio La frequenza di un piccolo circuito ¦ The frequency of a small circuit
+Un registro risponde in $30$ ps e vuole l'ingresso pronto $20$ ps prima del fronte. Fra due registri c'è un sommatore a catena da $32$ bit, con porte da $10$ ps. A quale frequenza può lavorare? E con un sommatore a torneo?
+@ A register answers in $30$ ps and wants the input ready $20$ ps before the edge. Between two registers is a $32$-bit ripple adder, with $10$ ps gates. At what frequency can it work? And with a tournament adder?
+**A catena.** La profondità è $2\cdot32+1=65$ porte, cioè $650$ ps. $T\ge30+650+20=700$ ps, e $f\le1{,}43$ GHz.
+@ **As a chain.** The depth is $2\cdot32+1=65$ gates, that is $650$ ps. $T\ge30+650+20=700$ ps, and $f\le1.43$ GHz.
+**A torneo.** Con $1+2\cdot5=11$ porte bastano $110$ ps: $T\ge160$ ps, $f\le6{,}25$ GHz. Il cammino più lungo di **tutto** il circuito decide per tutti.
+@ **As a tournament.** With $1+2\cdot5=11$ gates $110$ ps are enough: $T\ge160$ ps, $f\le6.25$ GHz. The longest path of the **whole** circuit decides for everybody.
+:::
+Il programma simula l'anello di NOR porta per porta, poi una fila di memorie con e senza la regola del «valore di prima».
+@ The program simulates the loop of NORs gate by gate, then a line of flip-flops with and without the rule of the "previous value".
+```python Un bit che resta, una fila che avanza ¦ A bit that stays, a line that moves
+def ⟦anello¦loop⟧(s, r, q, ⟦nq¦nq⟧):
+    for _ in range(10):
+        ⟦nuovo¦new⟧ = (int(not (r or ⟦nq¦nq⟧)), int(not (s or q)))
+        if ⟦nuovo¦new⟧ == (q, ⟦nq¦nq⟧):
+            return q, ⟦nq¦nq⟧
+        q, ⟦nq¦nq⟧ = ⟦nuovo¦new⟧
+    return "⟦oscilla¦oscillates⟧"
+
+q, ⟦nq¦nq⟧ = 0, 1
+for s, r in ((1, 0), (0, 0), (0, 1), (0, 0), (1, 1)):
+    q, ⟦nq¦nq⟧ = ⟦anello¦loop⟧(s, r, q, ⟦nq¦nq⟧)
+    print("s", s, "r", r, "->", q, ⟦nq¦nq⟧)
+print("⟦rilascio insieme¦released together⟧:", ⟦anello¦loop⟧(0, 0, 0, 0))
+
+⟦giusta, sbagliata¦right, wrong⟧ = [0, 0, 0, 0], [0, 0, 0, 0]
+for d in (1, 0, 0):
+    ⟦giusta¦right⟧ = [d] + ⟦giusta¦right⟧[:3]
+    ⟦sbagliata¦wrong⟧[0] = d
+    for i in range(1, 4):
+        ⟦sbagliata¦wrong⟧[i] = ⟦sbagliata¦wrong⟧[i - 1]
+    print(⟦giusta¦right⟧, ⟦sbagliata¦wrong⟧)
+>>> uscita
+s 1 r 0 -> 1 0
+s 0 r 0 -> 1 0
+s 0 r 1 -> 0 1
+s 0 r 0 -> 0 1
+s 1 r 1 -> 0 0
+⟦rilascio insieme: oscilla¦released together: oscillates⟧
+[1, 0, 0, 0] [1, 1, 1, 1]
+[0, 1, 0, 0] [0, 0, 0, 0]
+[0, 0, 1, 0] [0, 0, 0, 0]
+```
+Con $s=r=0$ l'uscita dipende da ciò che è successo prima: $1$ dopo l'accensione, $0$ dopo lo spegnimento. Rilasciando insieme i due comandi, due porte perfettamente uguali oscillano; in un circuito vero una è appena più rapida, e vince. Nelle ultime righe la colonna di destra mostra una fila di chiavistelli lasciati aperti: l'uno passa da tutti in un colpo e sparisce al successivo.
+@ With $s=r=0$ the output depends on what happened before: $1$ after switching on, $0$ after switching off. Releasing the two commands together, two perfectly equal gates oscillate; in a real circuit one is slightly quicker, and wins. In the last lines the column on the right shows a line of latches left open: the one passes through them all in one tick and disappears at the next.
+
+# errori
+::: errore Credere che l'uscita cambi quando cambia l'ingresso ¦ Believing that the output changes when the input changes
+In una memoria sincrona l'ingresso può fare qualunque cosa fra due fronti, e l'uscita resta ferma. Chi legge un programma per circuiti come una lista di istruzioni eseguite in fila sbaglia quasi sempre su questo punto: gli aggiornamenti avvengono tutti insieme.
+@ In a flip-flop the input can do anything between two edges, and the output stays still. Whoever reads a program for circuits as a list of instructions executed in order almost always goes wrong on this point: the updates happen all together.
+:::
+::: errore Alzare la frequenza per andare più veloci ¦ Raising the frequency to go faster
+Se il periodo scende sotto $t_q+t_p+t_s$ alcuni registri leggono valori provvisori, e i risultati diventano sbagliati in modo imprevedibile. Con il caldo le porte rallentano, e un circuito al limite funziona al mattino e sbaglia al pomeriggio.
+@ If the period goes below $t_q+t_p+t_s$ some registers read provisional values, and the results become wrong in an unpredictable way. With heat the gates slow down, and a circuit at the limit works in the morning and goes wrong in the afternoon.
+:::
+::: errore Dimenticare lo stato iniziale ¦ Forgetting the initial state
+All'accensione ogni anello cade da una parte a caso. Un circuito con memoria ha bisogno di un segnale che lo porti a uno stato noto, e senza quel segnale una prova riuscita dice poco.
+@ When power comes on every loop falls to a random side. A circuit with memory needs a signal that takes it to a known state, and without that signal a successful test says little.
+:::
+
+# esercizi
+::: esercizio Seguire i comandi ¦ Following the commands [base]
+Un anello di NOR parte con $q=0$. I comandi $(s,r)$ sono in ordine $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Scrivi $q$ dopo ciascuno.
+@ A loop of NORs starts with $q=0$. The commands $(s,r)$ are in order $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Write $q$ after each.
+>>> soluzione
+**La regola.** $(1,0)$ accende, $(0,1)$ spegne, $(0,0)$ conserva.
+@ **The rule.** $(1,0)$ switches on, $(0,1)$ switches off, $(0,0)$ keeps.
+---
+**I valori.** $0,1,1,0,1,1$.
+@ **The values.** $0,1,1,0,1,1$.
+:::
+::: esercizio Otto fili, un filo ¦ Eight wires, one wire [base]
+Un registro a scorrimento di $8$ memorie spedisce un byte su un filo solo. L'orologio va a $1$ MHz. Quanto dura la spedizione? Quanti byte al secondo passano?
+@ A shift register of $8$ flip-flops sends a byte on a single wire. The clock runs at $1$ MHz. How long does sending take? How many bytes per second pass?
+>>> soluzione
+**La durata.** Un bit per colpo, un colpo ogni microsecondo: $8$ microsecondi.
+@ **The duration.** One bit per tick, one tick every microsecond: $8$ microseconds.
+---
+**Il ritmo.** $10^6/8=125\,000$ byte al secondo.
+@ **The rate.** $10^6/8=125\,000$ bytes per second.
+:::
+::: esercizio Dimezzare l'orologio ¦ Halving the clock [medio]
+Una memoria sincrona ha l'ingresso collegato alla propria uscita negata, $d=\bar q$. Che cosa fa $q$ nel tempo? Che cosa si ottiene mettendone tre in cascata, ognuna con l'orologio preso dall'uscita della precedente?
+@ A flip-flop has its input connected to its own negated output, $d=\bar q$. What does $q$ do over time? What do we get by putting three in cascade, each with its clock taken from the output of the previous one?
+>>> soluzione
+**Una.** A ogni fronte $q$ si ribalta: $0,1,0,1,\dots$ Il periodo di $q$ è il doppio di quello dell'orologio, quindi la frequenza è la metà.
+@ **One.** At every edge $q$ flips: $0,1,0,1,\dots$ The period of $q$ is twice that of the clock, hence the frequency is half.
+---
+**Tre.** Ognuna dimezza di nuovo: $f/2$, $f/4$, $f/8$. Un quarzo da $32\,768$ Hz seguito da quindici di queste memorie dà un colpo al secondo, perché $2^{15}=32\,768$: è il cuore di un orologio da polso.
+@ **Three.** Each halves again: $f/2$, $f/4$, $f/8$. A $32\,768$ Hz quartz followed by fifteen of these flip-flops gives one tick per second, because $2^{15}=32\,768$: it is the heart of a wristwatch.
+:::
+::: esercizio Spezzare un cammino ¦ Splitting a path [medio]
+Fra due registri ci sono $800$ ps di porte. Il registro costa in tutto $50$ ps fra ritardo e anticipo. Qual è la frequenza massima? E inserendo registri in modo da dividere le porte in quattro tratti da $200$ ps? Quanto impiega un dato ad arrivare in fondo nei due casi?
+@ Between two registers there are $800$ ps of gates. The register costs $50$ ps in all between delay and advance. What is the maximum frequency? And inserting registers so as to divide the gates into four stretches of $200$ ps? How long does a datum take to reach the end in the two cases?
+>>> soluzione
+**Un tratto.** $T=850$ ps, $f\approx1{,}18$ GHz.
+@ **One stretch.** $T=850$ ps, $f\approx1.18$ GHz.
+---
+**Quattro.** $T=250$ ps, $f=4$ GHz: esce un risultato ogni $250$ ps, $3{,}4$ volte più spesso.
+@ **Four.** $T=250$ ps, $f=4$ GHz: a result comes out every $250$ ps, $3.4$ times more often.
+---
+**Il singolo dato.** Impiega $850$ ps nel primo caso e $4\cdot250=1000$ ps nel secondo. Aumentano i risultati al secondo, e ciascuno viaggia un po' più a lungo.
+@ **The single datum.** It takes $850$ ps in the first case and $4\cdot250=1000$ ps in the second. The results per second increase, and each travels a little longer.
+:::
+::: esercizio Una fila che si morde la coda ¦ A line that bites its own tail [avanzato]
+Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_1$ prende $q_2$, e $q_2$ prende $q_1\oplus q_0$. Parti da $001$ e scrivi gli stati successivi. Quanti colpi passano prima di tornare all'inizio? Quale stato è escluso, e perché?
+@ Three flip-flops in a line $q_2,q_1,q_0$ move on at every tick: $q_0$ takes $q_1$, $q_1$ takes $q_2$, and $q_2$ takes $q_1\oplus q_0$. Start from $001$ and write the following states. How many ticks pass before returning to the beginning? Which state is excluded, and why?
+>>> soluzione
+**I passi.** $001\to100\to010\to101\to110\to111\to011\to001$.
+@ **The steps.** $001\to100\to010\to101\to110\to111\to011\to001$.
+---
+**Quanti.** Sette, tutti gli stati tranne $000$.
+@ **How many.** Seven, all the states except $000$.
+---
+**L'escluso.** Da $000$ si resta in $000$, perché $0\oplus0=0$. Inoltre il passo è invertibile: $q_1$, $q_2$ si leggono dallo stato nuovo, e $q_0$ si ricava dal terzo. Quindi in $000$ si arriva soltanto da $000$. Con più memorie questi circuiti generano file che sembrano casuali, usate per controllare i dati trasmessi. $\square$
+@ **The excluded one.** From $000$ we stay in $000$, because $0\oplus0=0$. Moreover the step is invertible: $q_1$, $q_2$ are read from the new state, and $q_0$ is derived from the third. Hence $000$ is reached only from $000$. With more flip-flops these circuits generate rows that look random, used to check transmitted data. $\square$
+:::
+
+# domande
+::: domanda Il segno della memoria ¦ The mark of memory
+Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in modo prevedibile. Che cosa si può dire?
+@ With the same inputs a circuit gives sometimes $0$ and sometimes $1$, always in a predictable way. What can be said?
+( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
+@ A gate is broken. | A fault would be less predictable, and memory explains everything.
+(x) Contiene un anello, e conserva qualcosa del passato. | Senza anelli l'uscita dipende dai soli ingressi presenti.
+@ It contains a loop, and keeps something of the past. | Without loops the output depends on the present inputs alone.
+( ) Ha più di un'uscita. | Il numero di uscite lascia aperta la questione.
+@ It has more than one output. | The number of outputs leaves the question open.
+:::
+::: domanda Il ruolo dell'orologio ¦ The role of the clock
+Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
+@ Why do almost all the memories in a processor change on the same edge?
+( ) Per consumare meno energia. | L'orologio è fra le voci di consumo più grandi.
+@ To use less energy. | The clock is among the largest items of consumption.
+( ) Perché i transistor sanno cambiare soltanto a orario. | Cambiano appena cambia il loro comando.
+@ Because transistors can change only on schedule. | They change as soon as their control changes.
+(x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
+@ Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
+:::
+::: domanda Accorciare un cammino ¦ Shortening a path
+Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo. Di quanto può salire la frequenza dell'orologio?
+@ The speed of an adder that is **not** on the longest path is doubled. By how much can the clock frequency rise?
+(x) Di niente. | Il periodo è fissato dal cammino più lungo, rimasto uguale.
+@ By nothing. | The period is fixed by the longest path, which has stayed the same.
+( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.
+@ By a factor of two. | It would happen if the whole circuit were that adder.
+( ) Della metà del guadagno. | Le migliorie fuori dal cammino critico lasciano il periodo com'è.
+@ By half the gain. | Improvements off the critical path leave the period as it is.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per ricordare serve un anello; con due negazioni ha due stati stabili.
+@ To remember a loop is needed; with two negations it has two stable states.
+- La memoria sincrona guarda l'ingresso soltanto sul fronte dell'orologio.
+@ The flip-flop looks at its input only at the clock edge.
+- Il periodo deve coprire il cammino più lungo: $T\ge t_q+t_p+t_s$.
+@ The period must cover the longest path: $T\ge t_q+t_p+t_s$.
+- Un registro è un gruppo di memorie con lo stesso orologio.
+@ A register is a group of flip-flops with the same clock.
+:::
+**Prima di questa lezione**: [Dalle tavole ai circuiti](unit:logica-digitale-2).
+@ **Before this lesson**: [From tables to circuits](unit:logica-digitale-2).
+**Dopo questa lezione**: [Costruire una macchina](unit:logica-digitale-4).
+@ **After this lesson**: [Building a machine](unit:logica-digitale-4).
+**Per approfondire**: D. Harris e S. Harris, *Digital Design and Computer Architecture*, capitolo 3.
+@ **Further reading**: D. Harris and S. Harris, *Digital Design and Computer Architecture*, chapter 3.

@@ -105,3 +105,136 @@ def utfotto(en):
     it.append(scritta(30 + 4 * lato, y + 52, 'C3', 'ax', 18, parte='x'))
     it.append(scritta(230 + 4 * lato, y + 52, 'A8', 'ax', 18, parte='x'))
     return dict(w=420, h=166, items=it)
+
+
+def interruttore(x, y, acceso, nome, c, **altro):
+    """Un interruttore largo 44 su un filo orizzontale, con il suo nome sopra."""
+    leva = [x + 8, y, x + 36, y] if acceso else [x + 8, y, x + 33, y - 16]
+    return [
+        dict(t='circle', p=[x + 8, y, 3.5], c=c, **altro),
+        dict(t='circle', p=[x + 36, y, 3.5], c=c, **altro),
+        dict(t='line', p=leva, c=c, w=3, **altro),
+        linea(x, y, x + 8, y, c=c, w=2, **altro),
+        linea(x + 36, y, x + 44, y, c=c, w=2, **altro),
+        scritta(x + 22, y - 22, nome, c, 16, **altro),
+    ]
+
+
+def lampada(x, y, accesa, c, **altro):
+    r = 13
+    it = [dict(t='circle', p=[x, y, r], c=c if accesa else 'body', **altro)]
+    it.append(dict(t='poly', pts=cerchio(x, y, r), close=True, c=c, w=2, **altro))
+    d = r * 0.7
+    croce = 'body' if accesa else c
+    it.append(linea(x - d, y - d, x + d, y + d, c=croce, w=1.8, **altro))
+    it.append(linea(x - d, y + d, x + d, y - d, c=croce, w=1.8, **altro))
+    return it
+
+
+@fig
+def interruttori(en):
+    it = []
+    y = 62
+    it.append(scritta(20, 24, T(en, 'in fila: «e»', 'in a row: "and"'), 'force', 15, a='start', parte='e'))
+    it.append(linea(24, y, 80, y, c='force', w=2, parte='e'))
+    it += interruttore(80, y, True, 'a', 'force', parte='e')
+    it.append(linea(124, y, 180, y, c='force', w=2, parte='e'))
+    it += interruttore(180, y, False, 'b', 'force', parte='e')
+    it.append(linea(224, y, 317, y, c='force', w=2, parte='e'))
+    it += lampada(330, y, False, 'force', parte='e')
+    it.append(scritta(382, y + 6, 'a ∧ b', 'force', 17, parte='e'))
+    y = 170
+    it.append(scritta(20, 116, T(en, 'affiancati: «o»', 'side by side: "or"'), 'force2', 15, a='start', parte='o'))
+    it.append(linea(24, y, 90, y, c='force2', w=2, parte='o'))
+    for dy, acceso, nome in ((-26, True, 'a'), (26, False, 'b')):
+        it.append(dict(t='poly', pts=[[90, y], [90, y + dy], [130, y + dy]], c='force2', w=2, parte='o'))
+        it += interruttore(130, y + dy, acceso, nome, 'force2', parte='o')
+        it.append(dict(t='poly', pts=[[174, y + dy], [230, y + dy], [230, y]], c='force2', w=2, parte='o'))
+    it.append(linea(230, y, 317, y, c='force2', w=2, parte='o'))
+    it += lampada(330, y, True, 'force2', parte='o')
+    it.append(scritta(382, y + 6, 'a ∨ b', 'force2', 17, parte='o'))
+    return dict(w=420, h=212, items=it)
+
+
+@fig
+def riporti(en):
+    a, b, r, s = '1011', '0110', '1110', '0001'
+    it = []
+    for k in range(4):
+        x = 84 + k * 84
+        it.append(riquadro(x, 70, 54, 48, 'ax', 2))
+        it.append(scritta(x + 27, 101, '+', 'ax', 24))
+        for dx, bit in ((14, a[k]), (40, b[k])):
+            it.append(scritta(x + dx, 30, bit, 'force', 20, parte='a'))
+            it.append(freccia(x + dx, 38, x + dx, 68, 'force', 2, parte='a'))
+        it.append(freccia(x + 27, 120, x + 27, 150, 'force2', 2, parte='s'))
+        it.append(scritta(x + 27, 172, s[k], 'force2', 20, parte='s'))
+        it.append(freccia(x - 2, 94, x - 29, 94, 'force4', 2.4, parte='c'))
+        it.append(scritta(x - 15, 84, r[k], 'force4', 17, parte='c'))
+    it.append(freccia(417, 94, 392, 94, 'force4', 2.4, parte='c'))
+    it.append(scritta(404, 84, '0', 'force4', 17, parte='c'))
+    it.append(scritta(40, 101, '1', 'force2', 20, parte='s'))
+    it.append(scritta(26, 30, '11', 'muted', 15))
+    it.append(scritta(26, 50, '+ 6', 'muted', 15))
+    it.append(scritta(30, 172, '= 17', 'muted', 15))
+    return dict(w=420, h=186, items=it)
+
+
+@fig
+def fronte(en):
+    it = []
+    ore = [90, 170, 250, 330]
+    pts, y1, y0 = [[40, 64]], 34, 64
+    for x in ore:
+        pts += [[x, y0], [x, y1], [x + 40, y1], [x + 40, y0]]
+    pts.append([410, y0])
+    it.append(dict(t='poly', pts=pts, c='force3', w=2.4, parte='k'))
+    it.append(scritta(20, 56, 'k', 'force3', 17, parte='k'))
+    for x in ore:
+        it.append(linea(x, 20, x, 204, c='muted', w=1, dash=True))
+    d = [
+        [40, 124],
+        [70, 124],
+        [70, 94],
+        [120, 94],
+        [120, 124],
+        [142, 124],
+        [142, 94],
+        [200, 94],
+        [200, 124],
+        [410, 124],
+    ]
+    it.append(dict(t='poly', pts=d, c='force', w=2.4, parte='d'))
+    it.append(scritta(20, 116, 'd', 'force', 17, parte='d'))
+    q = [[40, 184], [96, 184], [96, 154], [256, 154], [256, 184], [410, 184]]
+    it.append(dict(t='poly', pts=q, c='force2', w=2.8, parte='q'))
+    it.append(scritta(20, 176, 'q', 'force2', 17, parte='q'))
+    for x in ore:
+        it.append(riquadro(x - 14, 84, 18, 48, 'force4', 2, parte='t'))
+    it.append(scritta(225, 224, T(en, 'd si guarda soltanto qui', 'd is looked at only here'), 'force4', 14, parte='t'))
+    return dict(w=420, h=236, items=it)
+
+
+@fig
+def anello(en):
+    it = [
+        riquadro(120, 26, 180, 72, 'force', 2.4, parte='l'),
+        scritta(210, 58, T(en, 'porte', 'gates'), 'force', 18, parte='l'),
+        scritta(210, 80, T(en, 'che cosa viene dopo', 'what comes next'), 'force', 13, parte='l'),
+        riquadro(150, 146, 120, 46, 'force2', 2.4, parte='m'),
+        scritta(210, 175, T(en, 'memoria', 'memory'), 'force2', 18, parte='m'),
+        freccia(22, 46, 118, 46, 'force3', 2.4, parte='i'),
+        scritta(66, 36, T(en, 'ingressi', 'inputs'), 'force3', 15, parte='i'),
+        freccia(302, 46, 400, 46, 'force4', 2.4, parte='u'),
+        scritta(352, 36, T(en, 'uscite', 'outputs'), 'force4', 15, parte='u'),
+        dict(t='poly', pts=[[300, 80], [350, 80], [350, 169], [276, 169]], c='force2', w=2.4, parte='m'),
+        freccia(290, 169, 272, 169, 'force2', 2.4, parte='m'),
+        scritta(384, 130, T(en, 'futuro', 'next'), 'force2', 15, parte='m'),
+        dict(t='poly', pts=[[148, 169], [70, 169], [70, 80], [112, 80]], c='force2', w=2.4, parte='m'),
+        freccia(104, 80, 118, 80, 'force2', 2.4, parte='m'),
+        scritta(36, 130, T(en, 'presente', 'present'), 'force2', 15, parte='m'),
+        dict(t='poly', pts=[[196, 192], [210, 178], [224, 192]], c='ax', w=0.1),
+        freccia(210, 222, 210, 194, 'ax', 2, parte='k'),
+        scritta(210, 240, T(en, 'orologio', 'clock'), 'ax', 15, parte='k'),
+    ]
+    return dict(w=420, h=250, items=it)
