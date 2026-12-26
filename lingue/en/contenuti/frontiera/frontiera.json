@@ -344,5 +344,9 @@
  "Interrogare una tabella": "Querying a table",
  "Progettare le tabelle": "Designing the tables",
  "Indici e piani di esecuzione": "Indexes and query plans",
- "Transazioni": "Transactions"
+ "Transazioni": "Transactions",
+ "Una riga alla volta": "One line at a time",
+ "Che cosa promette un programma": "What a program promises",
+ "Spezzare un problema": "Breaking up a problem",
+ "Programmi che leggono il mondo": "Programs that read the world"
 }
