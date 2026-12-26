@@ -4,7 +4,7 @@ import { HoverTarget, MIN_STARS, systemForPlanet } from '../../scene/systems.js'
 import { openStore } from '../../store.js';
 import { startGraphics } from '../../ui/adaptive.js';
 
-export const VERSION = '3.8.0-avvio';
+export const VERSION = '3.9.0-avvio';
 
 /** The address the page was opened with. */
 export const initialHash = globalThis.location?.hash ?? '';

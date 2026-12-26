@@ -1,3 +1,12 @@
+# 3.9.0: dal bit alla base di dati
+
+- Logimachina, la galassia dell'informatica, apre il suo primo settore, «Sistemi»: sette stazioni, dai bit alle basi di dati, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.
+- Sette laboratori nuovi. «Bit» legge la stessa fila di zeri e uno come intero, come numero con il segno, come numero con la virgola, come carattere. «Porte logiche» accende circuiti che scelgono, sommano, ricordano, contano, e ne disegna i segnali nel tempo.
+- «Processore» esegue assembly x86-64 un'istruzione alla volta e mostra registri, segnalatori, pila e memoria; il programma si riscrive a mano. «Memoria cache» colora le letture trovate e quelle mancate, e fa vedere quanto cambia l'ordine di una visita.
+- «Processi e pagine» distribuisce i turni, traduce indirizzi e sceglie quale pagina mandare via. «Pacchetti» imbusta un messaggio, cerca la riga più precisa di una tabella, perde pacchetti e li rispedisce, divide un canale. «Tabelle» esegue un'interrogazione SQL clausola per clausola, trova le chiavi, fa crescere un indice, incrocia due transazioni.
+- Nelle lezioni i programmi sono in Python, C++, assembly e SQL, e ciò che stampano è stato eseguito davvero; quelli in assembly, anche sul processore. Python, C++ e assembly si provano anche su Ars Programmandi.
+- Per chi scrive: una parola che il codice mostra e insieme confronta ferma la costruzione dell'edizione inglese, perché tradurla in un punto solo guasterebbe il programma. `tools/lezioni/domande.py --mescola` cambia posto alle risposte giuste.
+
 # 3.8.0: logica e matematica discreta
 
 - Il settore «Discreta e logica» di Numerantia è completo: sette stazioni, dalla logica ai grafi, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta. Con l'algebra lineare, la probabilità e l'analisi, a Numerantia manca soltanto il calcolo numerico.

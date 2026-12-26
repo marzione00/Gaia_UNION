@@ -201,7 +201,7 @@ Un processo usa $1$ GiB in pagine da $4$ KiB e crea una copia di sé con la copi
 :::
 
 ::: esercizio Quanti livelli [avanzato]
-Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve occupare esattamente una pagina. Quanti livelli servono? Calcola per $n=48$ e $n=57$ con $p=12$, e per $n=48$ con $p=14$. Che cosa si guadagna e che cosa si perde con pagine più grandi?
+Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve stare in una pagina sola. Quanti livelli servono? Calcola per $n=48$ e $n=57$ con $p=12$, e per $n=48$ con $p=14$. Che cosa si guadagna e che cosa si perde con pagine più grandi?
 >>> soluzione
 **In generale.** Una pagina contiene $2^{p-3}$ righe, cioè $p-3$ bit per livello. I bit da tradurre sono $n-p$: servono $\Big\lceil\dfrac{n-p}{p-3}\Big\rceil$ livelli.
 ---

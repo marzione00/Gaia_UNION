@@ -201,7 +201,7 @@ A process uses $1$ GiB in pages of $4$ KiB and creates a copy of itself with pos
 :::
 
 ::: esercizio How many levels [avanzato]
-Pages of $2^p$ bytes, rows of $8$ bytes, addresses of $n$ bits. Every table must take exactly one page. How many levels are needed? Calculate for $n=48$ and $n=57$ with $p=12$, and for $n=48$ with $p=14$. What is gained and what is lost with larger pages?
+Pages of $2^p$ bytes, rows of $8$ bytes, addresses of $n$ bits. Every table must fit in a single page. How many levels are needed? Calculate for $n=48$ and $n=57$ with $p=12$, and for $n=48$ with $p=14$. What is gained and what is lost with larger pages?
 >>> soluzione
 **In general.** A page contains $2^{p-3}$ rows, that is $p-3$ bits per level. The bits to be translated are $n-p$: $\Big\lceil\dfrac{n-p}{p-3}\Big\rceil$ levels are needed.
 ---

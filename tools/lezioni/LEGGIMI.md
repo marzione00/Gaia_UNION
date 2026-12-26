@@ -49,6 +49,6 @@ Le lezioni di quattro stazioni nate prima di questo formato (automi, autovalori,
 ## Le verifiche
 
 1. I numeri di esempi, esercizi e domande si calcolano due volte, con strumenti diversi.
-2. I programmi si eseguono davvero: `tests/frontiera/codice.test.mjs` ne confronta l'uscita.
-3. Le domande si risolvono una seconda volta senza vedere le risposte: `python3 tools/lezioni/domande.py <nome>` le elenca, con `--chiavi` dà le soluzioni nello stesso ordine.
+2. I programmi in Python, C++, assembly e SQL si eseguono davvero: `tests/frontiera/codice.test.mjs` ne confronta l'uscita.
+3. Le domande si risolvono una seconda volta senza vedere le risposte: `python3 tools/lezioni/domande.py <nome>` le elenca, con `--chiavi` dà le soluzioni nello stesso ordine. Su lezioni appena scritte si passa prima `--mescola`, che cambia posto alle risposte giuste.
 4. `tests/frontiera/lezioni.test.mjs` controlla sezioni, lunghezza, formule e rimandi nelle due lingue.
