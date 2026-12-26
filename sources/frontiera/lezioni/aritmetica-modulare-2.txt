@@ -1,0 +1,295 @@
+unit: aritmetica-modulare-2
+titolo: Congruenze e inversi ¦ Congruences and inverses
+sottotitolo: L'algoritmo di Euclide dice quando si può dividere su un orologio, e come farlo ¦ Euclid's algorithm says when division is possible on a clock, and how to do it
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un litro con due recipienti ¦ One litre with two containers
+Si hanno un recipiente da $7$ litri e uno da $5$, senza tacche, e una fontana. Si può ottenere esattamente $1$ litro? E con recipienti da $6$ e da $4$?
+@ We have a $7$-litre container and a $5$-litre one, without marks, and a fountain. Can we obtain exactly $1$ litre? And with containers of $6$ and $4$?
+:::
+Riempiendo e svuotando si ottengono somme e differenze di $7$ e di $5$. La domanda diventa: esistono interi $x,y$ con $7x+5y=1$? Tre volte $5$ meno due volte $7$ fa $1$, e il litro c'è. Con $6$ e $4$ ogni combinazione è pari, quindi mai $1$. La stessa equazione, letta su un orologio di $7$ ore, dice che $5\cdot3\equiv1$: moltiplicare per $3$ annulla la moltiplicazione per $5$. Dividere, nell'aritmetica modulare, vuol dire questo.
+@ Filling and emptying gives sums and differences of $7$ and $5$. The question becomes: are there integers $x,y$ with $7x+5y=1$? Three times $5$ minus twice $7$ makes $1$, and the litre is there. With $6$ and $4$ every combination is even, hence never $1$. The same equation, read on a clock of $7$ hours, says that $5\cdot3\equiv1$: multiplying by $3$ undoes multiplication by $5$. Dividing, in modular arithmetic, means this.
+
+# idea
+::: idea Togliere il più piccolo finché si può ¦ Take away the smaller as long as possible
+I divisori comuni di $a$ e $b$ sono anche i divisori comuni di $b$ e $a-b$: se un numero divide entrambi, divide la differenza. Si possono dunque sostituire numeri grandi con numeri piccoli, senza perdere informazione. Ripetendo si arriva a un numero solo, il **massimo comune divisore**. Tornando indietro sui propri passi lo si scrive come combinazione dei due numeri di partenza.
+@ The common divisors of $a$ and $b$ are also the common divisors of $b$ and $a-b$: if a number divides both, it divides the difference. So large numbers can be replaced by small ones, without losing information. By repeating we arrive at a single number, the **greatest common divisor**. Retracing our steps, we write it as a combination of the two starting numbers.
+:::
+Per piastrellare un pavimento rettangolare con mattonelle quadrate tutte uguali, le più grandi possibile, si posa il quadrato più grande che ci sta, poi si ripete sul rettangolo che avanza. L'ultimo quadrato è la mattonella giusta per tutto il pavimento.
+@ To tile a rectangular floor with equal square tiles, as large as possible, lay the largest square that fits, then repeat on the rectangle left over. The last square is the right tile for the whole floor.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il pavimento mostra il divisore comune e nasconde la combinazione, che si ricava dai conti fatti lungo la strada.
+@ The floor shows the common divisor and hides the combination, which is obtained from the calculations made along the way.
+- Con lati qualsiasi, per esempio $1$ e $\sqrt2$, la posa continuerebbe per sempre. L'algoritmo termina perché lavora con numeri interi.
+@ With arbitrary sides, for example $1$ and $\sqrt2$, the laying would go on forever. The algorithm terminates because it works with integers.
+
+# esperimento
+::: previsione Quanti passi ¦ How many steps
+Due numeri di $20$ cifre. Quante divisioni servono, al massimo, per trovare il massimo comune divisore con il metodo di Euclide?
+@ Two numbers of $20$ digits. How many divisions are needed, at most, to find the greatest common divisor by Euclid's method?
+( ) Circa $10^{10}$.
+@ About $10^{10}$.
+( ) Circa un milione.
+@ About a million.
+( ) $20$
+@ $20$
+(x) Meno di $100$.
+@ Fewer than $100$.
+>>> esito
+Ogni due divisioni il numero più grande si riduce a meno della metà. Un teorema di Gabriel Lamé dice che le divisioni sono al più cinque volte le cifre del numero minore: qui $100$. Scomporre in fattori numeri simili è molto più lento, e per numeri di centinaia di cifre è fuori portata.
+@ Every two divisions the larger number shrinks to less than half. A theorem of Gabriel Lamé says that the divisions are at most five times the digits of the smaller number: here $100$. Factoring similar numbers is much slower, and for numbers of hundreds of digits it is out of reach.
+:::
+::: laboratorio orologio
+{"vista":"euclide","a":30,"b":21,"scelte":[{"nome":"30 × 21","a":30,"b":21},{"nome":"7 × 5","a":7,"b":5},{"nome":"55 × 34","a":55,"b":34},{"nome":"60 × 12","a":60,"b":12}]}
+---
+Leggi le divisioni accanto al disegno e ritrovale nei quadrati: il quoziente dice quanti quadrati uguali, il resto il lato dei successivi. Perché $55\times34$ richiede tanti passi, e $60\times12$ uno soltanto?
+@ Read the divisions beside the drawing and find them again in the squares: the quotient says how many equal squares, the remainder the side of the next ones. Why does $55\times34$ require so many steps, and $60\times12$ only one?
+:::
+$55$ e $34$ sono numeri di Fibonacci vicini: ogni quoziente è $1$, e i resti calano il più lentamente possibile. È il caso peggiore dell'algoritmo. Quando un lato è multiplo dell'altro, invece, il primo quadrato finisce il lavoro.
+@ $55$ and $34$ are neighbouring Fibonacci numbers: every quotient is $1$, and the remainders fall as slowly as possible. It is the worst case of the algorithm. When one side is a multiple of the other, on the contrary, the first square finishes the job.
+Il secondo laboratorio mostra che cosa fa la moltiplicazione alle ore di un orologio.
+@ The second laboratory shows what multiplication does to the hours of a clock.
+::: laboratorio orologio
+{"vista":"giri","n":7,"a":5,"operazione":"per","scelte":[{"nome":"5, ⟦modulo¦modulo⟧ 7","n":7,"a":5,"operazione":"per"},{"nome":"3, ⟦modulo¦modulo⟧ 7","n":7,"a":3,"operazione":"per"},{"nome":"4, ⟦modulo¦modulo⟧ 10","n":10,"a":4,"operazione":"per"},{"nome":"3, ⟦modulo¦modulo⟧ 10","n":10,"a":3,"operazione":"per"}]}
+---
+Confronta le frecce per $5$ e per $3$ modulo $7$: che relazione c'è fra i due disegni? Modulo $10$, quali moltiplicatori hanno un inverso? Fai l'elenco provandoli tutti.
+@ Compare the arrows for $5$ and for $3$ modulo $7$: what is the relation between the two drawings? Modulo $10$, which multipliers have an inverse? Make the list by trying them all.
+:::
+Le frecce di $3$ sono quelle di $5$ percorse al contrario, perché $5\cdot3\equiv1$. Modulo $10$ gli invertibili sono $1,3,7,9$, i numeri senza divisori comuni con $10$. Per gli altri due ore diverse finiscono nello stesso posto.
+@ The arrows of $3$ are those of $5$ travelled backwards, because $5\cdot3\equiv1$. Modulo $10$ the invertible ones are $1,3,7,9$, the numbers without common divisors with $10$. For the others two different hours end up in the same place.
+
+# formalismo
+::: legge Algoritmo di Euclide e identità di Bézout ¦ Euclid's algorithm and Bézout's identity
+Se $a=qb+r$, allora $\operatorname{MCD}(a,b)=\operatorname{MCD}(b,r)$. Ripetendo fino al resto $0$, l'ultimo resto non nullo è $d=\operatorname{MCD}(a,b)$. Esistono interi $x,y$ con $ax+by=d$.
+@ If $a=qb+r$, then $\gcd(a,b)=\gcd(b,r)$. Repeating until remainder $0$, the last non-zero remainder is $d=\gcd(a,b)$. There are integers $x,y$ with $ax+by=d$.
+:::
+La sigla MCD sta per massimo comune divisore. Due numeri con $\operatorname{MCD}=1$ si dicono **primi fra loro**, o coprimi. Per trovare $x$ e $y$ si aggiungono due colonne alla tabella delle divisioni, che dicono come ogni resto si scrive con $a$ e $b$.
+@ The symbol $\gcd$ stands for the greatest common divisor. Two numbers with $\gcd=1$ are called **coprime**. To find $x$ and $y$ add two columns to the table of divisions, which say how every remainder is written with $a$ and $b$.
+::: lettura Euclide andata e ritorno, per 43 e 17 ¦ Euclid there and back, for 43 and 17
+{{fig:bezout}}
+---
+$$\parte{r}{1}=\parte{x}{2}\cdot43\;\parte{y}{-\,5}\cdot17\qquad\Longrightarrow\qquad 17\cdot\parte{y}{(-5)}\equiv1\pmod{43}$$
+[r] $43,17,9,8,1$ : i resti: ciascuno è quello di due righe sopra meno $q$ volte quello di una riga sopra
+@ the remainders: each is the one two rows above minus $q$ times the one a row above
+[x] $x$ : quante volte entra $43$: la stessa regola, applicata alla colonna
+@ how many times $43$ enters: the same rule, applied to the column
+[y] $y$ : quante volte entra $17$: nell'ultima riga si legge l'inverso, $-5\equiv38$
+@ how many times $17$ enters: the last row gives the inverse, $-5\equiv38$
+:::
+::: definizione Inverso modulo $n$ ¦ Inverse modulo $n$
+Un **inverso** di $a$ modulo $n$ è un numero $x$ con $ax\equiv1\pmod n$. Si scrive $a^{-1}$.
+@ An **inverse** of $a$ modulo $n$ is a number $x$ with $ax\equiv1\pmod n$. It is written $a^{-1}$.
+:::
+::: legge Quando si può dividere ¦ When division is possible
+$a$ ha un inverso modulo $n$ se e solo se $\operatorname{MCD}(a,n)=1$, e l'inverso è unico modulo $n$. In quel caso da $ax\equiv ay$ segue $x\equiv y$, e $ax\equiv b$ ha la sola soluzione $x\equiv a^{-1}b$.
+@ $a$ has an inverse modulo $n$ if and only if $\gcd(a,n)=1$, and the inverse is unique modulo $n$. In that case from $ax\equiv ay$ follows $x\equiv y$, and $ax\equiv b$ has the single solution $x\equiv a^{-1}b$.
+:::
+Quando $\operatorname{MCD}(a,n)=d>1$ l'equazione $ax\equiv b\pmod n$ ha due destini. Se $d$ manca di dividere $b$ le soluzioni sono zero. Se $d$ divide $b$, si divide tutto per $d$, modulo compreso, e si trovano $d$ soluzioni modulo $n$. Per esempio $6x\equiv4\pmod{10}$ diventa $3x\equiv2\pmod5$, con soluzione $x\equiv4$: modulo $10$ sono $4$ e $9$.
+@ When $\gcd(a,n)=d>1$ the equation $ax\equiv b\pmod n$ has two destinies. If $d$ does not divide $b$ there are zero solutions. If $d$ divides $b$, divide everything by $d$, modulus included, and find $d$ solutions modulo $n$. For example $6x\equiv4\pmod{10}$ becomes $3x\equiv2\pmod5$, with solution $x\equiv4$: modulo $10$ they are $4$ and $9$.
+Se $n=p$ è primo, tutti i numeri da $1$ a $p-1$ sono invertibili. In $\mathbb Z_p$ si divide per qualunque elemento diverso da zero, come fra le frazioni. È un **campo**, e su di esso valgono i metodi dell'algebra lineare. In $\mathbb Z_{12}$ si dividono soltanto $1,5,7,11$.
+@ If $n=p$ is prime, all the numbers from $1$ to $p-1$ are invertible. In $\mathbb Z_p$ we can divide by any element other than zero, as among fractions. It is a **field**, and on it the methods of linear algebra hold. In $\mathbb Z_{12}$ we can divide only by $1,5,7,11$.
+::: approfondimento L'unicità della scomposizione ¦ The uniqueness of factorisation
+Che $60=2^2\cdot3\cdot5$ si possa scrivere in un modo soltanto sembra evidente, perché lo si è imparato presto. È invece un teorema, e la sua dimostrazione passa per l'identità di Bézout. Il punto è questo: se un primo $p$ divide un prodotto $ab$, divide $a$ oppure $b$. Per capire che serve una ragione basta un mondo in cui è falso. Si prendano soltanto i numeri pari, $2,4,6,8,\dots$, e si chiamino «primi» quelli che sono fuori dalla portata di un prodotto di due pari: $2,6,10,14,18,30,\dots$ Allora $180=6\cdot30=10\cdot18$, due scomposizioni in «primi» diversi. Fra i pari manca il numero $1$, manca Bézout, e con essi l'unicità. Nell'Ottocento la scoperta che l'unicità fallisce in certi sistemi di numeri fermò alcuni tentativi di dimostrare l'ultimo teorema di Fermat, e portò alla nascita dell'algebra moderna.
+@ That $60=2^2\cdot3\cdot5$ can be written in one way only seems evident, because we learnt it early. It is instead a theorem, and its proof passes through Bézout's identity. The point is this: if a prime $p$ divides a product $ab$, it divides $a$ or $b$. To understand that a reason is needed, a world where it is false is enough. Take only the even numbers, $2,4,6,8,\dots$, and call "prime" those out of reach of a product of two even numbers: $2,6,10,14,18,30,\dots$ Then $180=6\cdot30=10\cdot18$, two factorisations into different "primes". Among the even numbers $1$ is missing, Bézout is missing, and with them uniqueness. In the nineteenth century the discovery that uniqueness fails in certain number systems stopped some attempts to prove Fermat's last theorem, and led to the birth of modern algebra.
+:::
+
+# dimostrazione
+**L'algoritmo è corretto.** Se $a=qb+r$, chi divide $b$ e $r$ divide $a$; chi divide $a$ e $b$ divide $r=a-qb$. Le due coppie hanno gli stessi divisori comuni, quindi lo stesso massimo. I resti sono interi, decrescono e sono $\ge0$: si arriva a $0$, e $\operatorname{MCD}(d,0)=d$. $\square$
+@ **The algorithm is correct.** If $a=qb+r$, whoever divides $b$ and $r$ divides $a$; whoever divides $a$ and $b$ divides $r=a-qb$. The two pairs have the same common divisors, hence the same maximum. The remainders are integers, decrease and are $\ge0$: we reach $0$, and $\gcd(d,0)=d$. $\square$
+**Bézout.** Per induzione forte sulle righe: le prime due sono $a=1a+0b$ e $b=0a+1b$. Se due resti consecutivi sono combinazioni di $a$ e $b$, lo è anche il successivo, che è il primo meno $q$ volte il secondo. $\square$
+@ **Bézout.** By strong induction on the rows: the first two are $a=1a+0b$ and $b=0a+1b$. If two consecutive remainders are combinations of $a$ and $b$, so is the next, which is the first minus $q$ times the second. $\square$
+**L'inverso.** Se $\operatorname{MCD}(a,n)=1$, da $ax+ny=1$ segue $ax\equiv1$. Viceversa, se $ax\equiv1$ allora $ax-kn=1$, e un divisore comune di $a$ e $n$ divide $1$. $\square$
+@ **The inverse.** If $\gcd(a,n)=1$, from $ax+ny=1$ follows $ax\equiv1$. Conversely, if $ax\equiv1$ then $ax-kn=1$, and a common divisor of $a$ and $n$ divides $1$. $\square$
+**Un primo che divide un prodotto.** Sia $p\mid ab$ e $p$ non divida $a$. Allora $\operatorname{MCD}(a,p)=1$, e $ax+py=1$. Moltiplicando per $b$: $abx+pby=b$, e $p$ divide entrambi gli addendi, quindi $b$. $\square$
+@ **A prime dividing a product.** Let $p\mid ab$ and suppose $p$ does not divide $a$. Then $\gcd(a,p)=1$, and $ax+py=1$. Multiplying by $b$: $abx+pby=b$, and $p$ divides both terms, hence $b$. $\square$
+
+# esempi
+::: esempio Tutti i passi, per 240 e 46 ¦ All the steps, for 240 and 46
+Trovare $d=\operatorname{MCD}(240,46)$ e scriverlo come combinazione.
+@ Find $d=\gcd(240,46)$ and write it as a combination.
+**Le divisioni.** $240=5\cdot46+10$; $46=4\cdot10+6$; $10=1\cdot6+4$; $6=1\cdot4+2$; $4=2\cdot2+0$. Quindi $d=2$.
+@ **The divisions.** $240=5\cdot46+10$; $46=4\cdot10+6$; $10=1\cdot6+4$; $6=1\cdot4+2$; $4=2\cdot2+0$. Hence $d=2$.
+**Il ritorno.** $2=6-4=6-(10-6)=2\cdot6-10=2(46-4\cdot10)-10=2\cdot46-9\cdot10$.
+@ **The way back.** $2=6-4=6-(10-6)=2\cdot6-10=2(46-4\cdot10)-10=2\cdot46-9\cdot10$.
+**Si finisce.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Controllo: $2162-2160=2$.
+@ **The end.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Check: $2162-2160=2$.
+:::
+::: esempio Una congruenza da risolvere ¦ A congruence to solve
+$17x\equiv10\pmod{43}$.
+@ $17x\equiv10\pmod{43}$.
+**L'inverso.** Dalla lettura, $17^{-1}\equiv38$. Controllo: $17\cdot38=646=15\cdot43+1$.
+@ **The inverse.** From the reading, $17^{-1}\equiv38$. Check: $17\cdot38=646=15\cdot43+1$.
+**La soluzione.** $x\equiv38\cdot10=380\equiv36$.
+@ **The solution.** $x\equiv38\cdot10=380\equiv36$.
+**La verifica.** $17\cdot36=612=14\cdot43+10$.
+@ **The check.** $17\cdot36=612=14\cdot43+10$.
+:::
+::: esempio Monete da combinare ¦ Coins to combine
+Un distributore accetta soltanto gettoni da $15$ e da $21$, e dà il resto con gli stessi gettoni. Quali importi si possono pagare esattamente?
+@ A machine accepts only tokens of $15$ and $21$, and gives change with the same tokens. Which amounts can be paid exactly?
+**Il divisore.** $\operatorname{MCD}(15,21)=3$: ogni importo è un multiplo di $3$.
+@ **The divisor.** $\gcd(15,21)=3$: every amount is a multiple of $3$.
+**Tutti i multipli.** $3=3\cdot15-2\cdot21$: con tre gettoni da $15$ e due di resto da $21$ si paga $3$. Ripetendo, ogni multiplo.
+@ **All the multiples.** $3=3\cdot15-2\cdot21$: with three $15$ tokens and two $21$ tokens as change we pay $3$. By repeating, every multiple.
+**Senza resto** la domanda cambia, ed è quella dei francobolli: gli importi piccoli possono mancare.
+@ **Without change** the question is different, and is that of the stamps: small amounts may be missing.
+:::
+Il programma è l'algoritmo esteso, con la tabella della lettura, e risolve qualunque congruenza lineare.
+@ The program is the extended algorithm, with the table of the reading, and solves any linear congruence.
+```python Euclide esteso ¦ Extended Euclid
+def ⟦euclide¦euclid⟧(a, b):
+    r, x, y = (a, b), (1, 0), (0, 1)
+    while r[1]:
+        q = r[0] // r[1]
+        r, x, y = ((s[1], s[0] - q * s[1]) for s in (r, x, y))
+    return r[0], x[0], y[0]
+
+def ⟦risolvi¦solve⟧(a, b, n):
+    """⟦Le soluzioni di¦The solutions of⟧ a x = b (mod n)."""
+    d, x, _ = ⟦euclide¦euclid⟧(a, n)
+    if b % d:
+        return []
+    ⟦prima¦first⟧ = x * (b // d) % (n // d)
+    return [⟦prima¦first⟧ + k * (n // d) for k in range(d)]
+
+print(⟦euclide¦euclid⟧(240, 46), ⟦euclide¦euclid⟧(43, 17))
+print(⟦risolvi¦solve⟧(17, 10, 43), ⟦risolvi¦solve⟧(6, 4, 10), ⟦risolvi¦solve⟧(6, 3, 10))
+print([(a, pow(a, -1, 12)) for a in range(12) if ⟦euclide¦euclid⟧(a, 12)[0] == 1])
+>>> uscita
+(2, -9, 47) (1, 2, -5)
+[36] [4, 9] []
+[(1, 1), (5, 5), (7, 7), (11, 11)]
+```
+Da Python $3.8$ in poi `pow(a, -1, n)` dà l'inverso, e solleva un errore quando manca. Modulo $12$ ogni invertibile è inverso di se stesso.
+@ From Python $3.8$ on `pow(a, -1, n)` gives the inverse, and raises an error when it does not exist. Modulo $12$ every invertible element is its own inverse.
+
+# errori
+::: errore Dividere il numero e dimenticare il modulo ¦ Dividing the number and forgetting the modulus
+Da $6x\equiv4\pmod{10}$ si passa a $3x\equiv2\pmod5$. Scrivere $3x\equiv2\pmod{10}$ perde la soluzione $x=9$.
+@ From $6x\equiv4\pmod{10}$ we pass to $3x\equiv2\pmod5$. Writing $3x\equiv2\pmod{10}$ loses the solution $x=9$.
+:::
+::: errore Cercare l'inverso scomponendo in fattori ¦ Looking for the inverse by factoring
+Il massimo comune divisore si trova anche dalle scomposizioni, e per numeri grandi è una strada chiusa: scomporre è difficile, Euclide è rapido. La crittografia vive di questa differenza.
+@ The greatest common divisor can also be found from the factorisations, and for large numbers it is a closed road: factoring is hard, Euclid is fast. Cryptography lives on this difference.
+:::
+::: errore Credere che la combinazione sia unica ¦ Believing that the combination is unique
+$1=3\cdot5-2\cdot7$ e anche $1=-4\cdot5+3\cdot7$. Si può sempre aggiungere $7$ al primo coefficiente e togliere $5$ dal secondo. Unico è l'inverso modulo $7$: $3\equiv-4$.
+@ $1=3\cdot5-2\cdot7$ and also $1=-4\cdot5+3\cdot7$. We can always add $7$ to the first coefficient and take $5$ from the second. What is unique is the inverse modulo $7$: $3\equiv-4$.
+:::
+
+# esercizi
+::: esercizio Divisori comuni ¦ Common divisors [base]
+Con l'algoritmo di Euclide trova $\operatorname{MCD}(1071,462)$ e $\operatorname{MCD}(97,35)$.
+@ With Euclid's algorithm find $\gcd(1071,462)$ and $\gcd(97,35)$.
+>>> soluzione
+**Il primo.** $1071=2\cdot462+147$; $462=3\cdot147+21$; $147=7\cdot21$: $21$.
+@ **The first.** $1071=2\cdot462+147$; $462=3\cdot147+21$; $147=7\cdot21$: $21$.
+---
+**Il secondo.** Resti $27,8,3,2,1$: sono primi fra loro.
+@ **The second.** Remainders $27,8,3,2,1$: they are coprime.
+:::
+::: esercizio Tabella degli inversi ¦ Table of inverses [base]
+Trova l'inverso di ogni elemento diverso da zero modulo $7$. Poi risolvi $3x\equiv5\pmod7$.
+@ Find the inverse of every non-zero element modulo $7$. Then solve $3x\equiv5\pmod7$.
+>>> soluzione
+**La tabella.** $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
+@ **The table.** $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
+---
+**L'equazione.** $x\equiv5\cdot5=25\equiv4$. Controllo: $3\cdot4=12\equiv5$.
+@ **The equation.** $x\equiv5\cdot5=25\equiv4$. Check: $3\cdot4=12\equiv5$.
+:::
+::: esercizio Con e senza soluzioni ¦ With and without solutions [medio]
+Quante soluzioni hanno, modulo il numero indicato: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
+@ How many solutions do these have, modulo the number indicated: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
+>>> soluzione
+**La prima.** $d=2$ divide $6$: $2x\equiv3\pmod7$, $x\equiv5$. Due soluzioni, $5$ e $12$.
+@ **The first.** $d=2$ divides $6$: $2x\equiv3\pmod7$, $x\equiv5$. Two solutions, $5$ and $12$.
+---
+**La seconda.** Il primo membro è pari e così il modulo: nessuna.
+@ **The second.** The left-hand side is even and so is the modulus: none.
+---
+**La terza.** $d=3$: $5x\equiv3\pmod8$, inverso di $5$ è $5$, $x\equiv15\equiv7$. Tre soluzioni: $7,15,23$.
+@ **The third.** $d=3$: $5x\equiv3\pmod8$, the inverse of $5$ is $5$, $x\equiv15\equiv7$. Three solutions: $7,15,23$.
+:::
+::: esercizio Una cassa di arance ¦ A crate of oranges [medio]
+Si vendono arance in sacchi da $12$ e da $17$. Un negozio ne ha ordinate $200$ in tutto. Quanti sacchi di ciascun tipo?
+@ Oranges are sold in bags of $12$ and of $17$. A shop has ordered $200$ in all. How many bags of each type?
+>>> soluzione
+**L'equazione.** $12x+17y=200$. Modulo $12$: $5y\equiv200\equiv8$.
+@ **The equation.** $12x+17y=200$. Modulo $12$: $5y\equiv200\equiv8$.
+---
+**L'inverso.** $5\cdot5=25\equiv1$, quindi $y\equiv40\equiv4\pmod{12}$.
+@ **The inverse.** $5\cdot5=25\equiv1$, hence $y\equiv40\equiv4\pmod{12}$.
+---
+**I sacchi.** $y=4$ dà $12x=132$, $x=11$. Con $y=16$ le arance sarebbero già $272$: soluzione unica.
+@ **The bags.** $y=4$ gives $12x=132$, $x=11$. With $y=16$ the oranges would already be $272$: unique solution.
+:::
+::: esercizio Il caso peggiore ¦ The worst case [avanzato]
+Dimostra che se Euclide, partendo da $a>b$, fa $k$ divisioni, allora $b\ge F_{k+1}$, dove $F_1=F_2=1$ sono i numeri di Fibonacci. Che cosa ne segue per il numero di passi?
+@ Prove that if Euclid, starting from $a>b$, makes $k$ divisions, then $b\ge F_{k+1}$, where $F_1=F_2=1$ are the Fibonacci numbers. What follows for the number of steps?
+>>> soluzione
+**Si leggono i resti dal fondo.** L'ultimo resto non nullo è almeno $1=F_2$. Quello prima, che ne è un multiplo più grande, almeno $2=F_3$.
+@ **Read the remainders from the bottom.** The last non-zero remainder is at least $1=F_2$. The one before it, which is a larger multiple of it, at least $2=F_3$.
+---
+**Il passo.** Ogni termine è $q$ volte il seguente più quello dopo ancora, con $q\ge1$: è almeno la somma dei due.
+@ **The step.** Every term is $q$ times the next one plus the one after that, with $q\ge1$: it is at least the sum of the two.
+---
+**L'induzione.** Risalendo di riga in riga si trova $b\ge F_{k+1}$. $\square$
+@ **The induction.** Climbing row by row we find $b\ge F_{k+1}$. $\square$
+---
+**La conseguenza.** $F_{k+1}\ge\varphi^{k-1}$, quindi $k\le1+\log_\varphi b$: circa $4{,}8$ volte le cifre di $b$. È il teorema di Lamé, del 1844.
+@ **The consequence.** $F_{k+1}\ge\varphi^{k-1}$, hence $k\le1+\log_\varphi b$: about $4.8$ times the digits of $b$. It is Lamé's theorem, from 1844.
+:::
+
+# domande
+::: domanda Chi ha un inverso ¦ Who has an inverse
+Quale di questi numeri ha un inverso modulo $30$?
+@ Which of these numbers has an inverse modulo $30$?
+( ) $9$ | Ha in comune con $30$ il fattore $3$.
+@ $9$ | It shares the factor $3$ with $30$.
+(x) $7$ | $7\cdot13=91=3\cdot30+1$.
+@ $7$ | $7\cdot13=91=3\cdot30+1$.
+( ) $25$ | Ha in comune il fattore $5$.
+@ $25$ | It shares the factor $5$.
+:::
+::: domanda Leggere Bézout ¦ Reading Bézout
+Si sa che $4\cdot25-9\cdot11=1$. Qual è l'inverso di $11$ modulo $25$?
+@ We know that $4\cdot25-9\cdot11=1$. What is the inverse of $11$ modulo $25$?
+( ) $9$ | Il segno conta: $11\cdot9=99\equiv-1$.
+@ $9$ | The sign matters: $11\cdot9=99\equiv-1$.
+( ) $4$ | È il coefficiente di $25$, che modulo $25$ sparisce.
+@ $4$ | It is the coefficient of $25$, which vanishes modulo $25$.
+(x) $16$ | $-9\equiv16$, e $11\cdot16=176=7\cdot25+1$.
+@ $16$ | $-9\equiv16$, and $11\cdot16=176=7\cdot25+1$.
+:::
+::: domanda Semplificare ¦ Cancelling
+Da $5x\equiv5y\pmod{12}$ si può concludere $x\equiv y\pmod{12}$?
+@ From $5x\equiv5y\pmod{12}$ can we conclude $x\equiv y\pmod{12}$?
+(x) Sì, perché $5$ e $12$ sono primi fra loro. | Si moltiplica per l'inverso di $5$, che è $5$.
+@ Yes, because $5$ and $12$ are coprime. | Multiply by the inverse of $5$, which is $5$.
+( ) Sì, perché $5$ è un numero primo. | Con $n=10$ il $5$ resta primo e la semplificazione fallisce.
+@ Yes, because $5$ is a prime number. | With $n=10$ the $5$ is still prime and cancelling fails.
+( ) No, mai con le congruenze. | Dipende dal divisore comune fra $5$ e il modulo.
+@ No, never with congruences. | It depends on the common divisor of $5$ and the modulus.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Euclide: si divide, si tiene il resto, si ripete. L'ultimo resto non nullo è il massimo comune divisore.
+@ Euclid: divide, keep the remainder, repeat. The last non-zero remainder is the greatest common divisor.
+- Tornando indietro: $ax+by=\operatorname{MCD}(a,b)$.
+@ Going back: $ax+by=\gcd(a,b)$.
+- $a$ si inverte modulo $n$ se e solo se $a$ e $n$ sono primi fra loro.
+@ $a$ can be inverted modulo $n$ if and only if $a$ and $n$ are coprime.
+- $ax\equiv b\pmod n$ ha $d$ soluzioni se $d=\operatorname{MCD}(a,n)$ divide $b$, altrimenti nessuna.
+@ $ax\equiv b\pmod n$ has $d$ solutions if $d=\gcd(a,n)$ divides $b$, otherwise none.
+:::
+**Prima di questa lezione**: [L'aritmetica dell'orologio](unit:aritmetica-modulare-1); per l'algoritmo come programma, [Ricorsione e induzione](unit:ricorsione-2).
+@ **Before this lesson**: [Clock arithmetic](unit:aritmetica-modulare-1); for the algorithm as a program, [Recursion and induction](unit:ricorsione-2).
+**Dopo questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+@ **After this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Per approfondire**: H. Davenport, *Aritmetica superiore*, i capitoli 1 e 2; D. Knuth, *The Art of Computer Programming*, volume 2.
+@ **Further reading**: H. Davenport, *The Higher Arithmetic*, chapters 1 and 2; D. Knuth, *The Art of Computer Programming*, volume 2.

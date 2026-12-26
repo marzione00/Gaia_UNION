@@ -414,3 +414,110 @@ def collaudi(en):
                 it.append(riquadro(x + 2, y + 2, lato - 4, lato - 4, 'muted', 1.2))
     it.append(riquadro(ox - 2, oy - 2, 2 * lato + 4, 6 * lato + 4, 'force4', 2.2, parte='u'))
     return dict(w=380, h=210, items=it)
+
+
+@fig
+def spirale(en):
+    cx, cy, n = 206, 138, 5
+    raggio = lambda k: 28 + k * 6.8
+    angolo = lambda k: math.pi / 2 - 2 * math.pi * k / n
+    posto = lambda k: (round(cx + raggio(k) * math.cos(angolo(k)), 1), round(cy - raggio(k) * math.sin(angolo(k)), 1))
+    it = []
+    for r in range(n):
+        t = angolo(r)
+        it.append(
+            dict(
+                t='line',
+                p=[
+                    round(v, 1)
+                    for v in (
+                        cx + 16 * math.cos(t),
+                        cy - 16 * math.sin(t),
+                        cx + 124 * math.cos(t),
+                        cy - 124 * math.sin(t),
+                    )
+                ],
+                c='force3',
+                w=1.2,
+                dash=True,
+                parte='n',
+            )
+        )
+    it.append(dict(t='poly', pts=[list(posto(k / 6)) for k in range(6 * 15 - 5)], c='muted', w=2))
+    for k in range(15):
+        x, y = posto(k)
+        if k % n == 2:
+            colore, parte = ('force', 'b') if k == 2 else ('force2', 'a') if k == 12 else ('force4', 'c')
+        else:
+            colore, parte = 'ax', None
+        altro = {'parte': parte} if parte else {}
+        it += nodo(x, y, str(k), colore, 11.5, size=13, **altro)
+    x, y = cx + 150 * math.cos(angolo(2)), cy - 150 * math.sin(angolo(2))
+    it.append(scritta(round(x + 26), round(y), '2, 7, 12', 'force4', 15, parte='c'))
+    return dict(w=420, h=274, items=it)
+
+
+@fig
+def bezout(en):
+    righe = [
+        ('43', '', '1', '0'),
+        ('17', '2', '0', '1'),
+        ('9', '1', '1', '−2'),
+        ('8', '1', '−1', '3'),
+        ('1', '8', '2', '−5'),
+    ]
+    colonne = [
+        (92, T(en, 'resto', 'remainder'), 'force', 'r', 0),
+        (178, 'q', 'muted', None, 1),
+        (258, 'x · 43', 'force2', 'x', 2),
+        (344, 'y · 17', 'force3', 'y', 3),
+    ]
+    it = [dict(t='line', p=[40, 44, 392, 44], c='muted', w=1.4)]
+    for x, nome, c, k, i in colonne:
+        altro = {'parte': k} if k else {}
+        it.append(scritta(x, 30, nome, c, 16, **altro))
+        for j, r in enumerate(righe):
+            it.append(scritta(x, 72 + j * 34, r[i], c, 19, **altro))
+    it.append(riquadro(44, 184, 344, 34, 'force4', 2.2))
+    return dict(w=420, h=228, items=it)
+
+
+@fig
+def quadrati(en):
+    dati = [('3¹', '3', 1), ('3²', '9', 0), ('3⁴', '31', 1), ('3⁸', '11', 1)]
+    it = []
+    for k, (nome, valore, acceso) in enumerate(dati):
+        x = 62 + k * 98
+        c = 'force2' if acceso else 'muted'
+        it.append(riquadro(x - 32, 54, 64, 48, c, 2.6 if acceso else 1.4, parte='q'))
+        it.append(scritta(x, 86, valore, c, 22, parte='q'))
+        it.append(scritta(x, 40, nome, c, 18, parte='q'))
+        it.append(scritta(x, 134, str(acceso), 'force' if acceso else 'muted', 22, parte='b'))
+        if k < 3:
+            it.append(dict(t='arrow', p=[x + 35, 78, x + 63, 78], c='ax', w=2, parte='q'))
+            it.append(scritta(x + 48, 68, '( )²', 'ax', 13, parte='q'))
+        if acceso:
+            it.append(dict(t='arrow', p=[x, 144, round(209 + (x - 209) * 0.3, 1), 178], c='force3', w=1.8, parte='r'))
+    it.append(scritta(209, 204, '3 · 31 · 11  →  23', 'force3', 20, parte='r'))
+    return dict(w=420, h=218, items=it)
+
+
+@fig
+def chiavi(en):
+    it = []
+    for x, s, c, k in ((70, '42', 'force', 'm'), (210, '189', 'force4', 'c'), (350, '42', 'force', 'm')):
+        it.append(riquadro(x - 42, 74, 84, 56, c, 2.8, parte=k))
+        it.append(scritta(x, 110, s, c, 24, parte=k))
+    it += [
+        dict(t='arrow', p=[116, 102, 164, 102], c='force3', w=3.4, parte='e'),
+        dict(t='arrow', p=[256, 102, 304, 102], c='force2', w=3.4, parte='d'),
+        scritta(140, 60, 'e = 3', 'force3', 18, parte='e'),
+        scritta(280, 60, 'd = 235', 'force2', 18, parte='d'),
+        scritta(140, 38, T(en, 'pubblica', 'public'), 'force3', 15, parte='e'),
+        scritta(280, 38, T(en, 'segreta', 'secret'), 'force2', 15, parte='d'),
+        scritta(70, 154, T(en, 'messaggio', 'message'), 'force', 14, parte='m'),
+        scritta(210, 154, T(en, 'in viaggio', 'in transit'), 'force4', 14, parte='c'),
+        scritta(350, 154, T(en, 'messaggio', 'message'), 'force', 14, parte='m'),
+        scritta(210, 188, 'n = 17 · 23 = 391', 'muted', 16),
+    ]
+    return dict(w=420, h=204, items=it)
