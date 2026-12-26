@@ -317,3 +317,102 @@ def indice(en):
     for p in (5, 12, 19):
         it.append(linea(posti['a', p], 78, posti['b', p], 126, c='force', w=2.2, dash=True, parte='x'))
     return dict(w=384, h=186, items=it)
+
+
+def griglia(x, y, righe, colonne, lato, c, w=1.6, **altro):
+    """Quadretti disegnati con le sole linee, per contare a occhio."""
+    larga, alta = colonne * lato, righe * lato
+    it = [linea(x, y + r * lato, x + larga, y + r * lato, c=c, w=w, **altro) for r in range(righe + 1)]
+    return it + [linea(x + k * lato, y, x + k * lato, y + alta, c=c, w=w, **altro) for k in range(colonne + 1)]
+
+
+@fig
+def raddoppio(en):
+    it = [scritta(74, 22, 'n = 3', 'muted', 15), scritta(272, 22, 'n = 6', 'muted', 15)]
+    righe = [
+        ('a', 'n', 'force2', 40, (1, 3), (1, 6), '3', '6'),
+        ('q', 'n²', 'force', 80, (3, 3), (6, 6), '9', '36'),
+        ('e', '2ⁿ', 'force4', 192, (2, 4), (4, 16), '8', '64'),
+    ]
+    lato = 16
+    for parte, nome, c, y, prima, dopo, quanti, poi in righe:
+        it.append(scritta(16, y + 14, nome, c, 17, a='start', parte=parte))
+        it += griglia(52, y, *prima, lato, c, parte=parte)
+        it.append(scritta(52 + prima[1] * lato + 10, y + 13, quanti, c, 15, a='start', parte=parte))
+        passo = lato if dopo[1] < 10 else 10
+        it += griglia(212, y, *dopo, passo if dopo[1] < 10 else 10, c, parte=parte)
+        it.append(scritta(212 + dopo[1] * passo + 10, y + 13, poi, c, 15, a='start', parte=parte))
+        it.append(freccia(150, y + 8, 200, y + 8, 'muted', 2))
+    return dict(w=424, h=248, items=it)
+
+
+@fig
+def fasciacosto(en):
+    x0, y0, w, h = 40, 190, 300, 158
+
+    def P(n, y):
+        return x0 + n / 10 * w, y0 - y / 100 * h
+
+    def costo(n):
+        # un costo con una partenza alta e qualche irregolarità, poi fra 0,45 e 0,9 volte n al quadrato
+        return 24 * math.exp(-n / 1.4) + 0.62 * n * n + 6 * math.sin(2.1 * n) * min(1, n / 5)
+
+    n0 = 5.6
+    tratti = [k / 10 for k in range(0, 101)]
+    it = [linea(x0, y0, x0 + w + 8, y0), linea(x0, y0, x0, y0 - h - 6)]
+    it.append(spezzata([P(n, 0.9 * n * n) for n in tratti], 'force4', 2.2, parte='a'))
+    it.append(spezzata([P(n, 0.45 * n * n) for n in tratti], 'force3', 2.2, parte='b'))
+    it.append(spezzata([P(n, costo(n)) for n in tratti], 'force2', 3, parte='f'))
+    it.append(linea(P(n0, 0)[0], y0, P(n0, 0)[0], y0 - h * 0.62, c='muted', w=1.6, dash=True, parte='n'))
+    it.append(scritta(P(n0, 0)[0], y0 + 19, 'n₀', 'force', 15, parte='n'))
+    it.append(scritta(x0 + w + 4, y0 + 19, 'n', 'muted', 15))
+    it.append(scritta(x0 + w + 8, P(10, 90)[1] + 4, 'c₂ g', 'force4', 15, a='start', parte='a'))
+    it.append(scritta(x0 + w + 8, P(10, costo(10))[1] + 4, 'f', 'force2', 17, a='start', parte='f'))
+    it.append(scritta(x0 + w + 8, P(10, 45)[1] + 8, 'c₁ g', 'force3', 15, a='start', parte='b'))
+    return dict(w=400, h=220, items=it)
+
+
+@fig
+def livelliricorrenza(en):
+    casi = [
+        (64, 0.5, 'force2', T(en, 'vince la radice', 'the root wins'), 'a < bᵖ'),
+        (200, 1, 'force', T(en, 'pareggio', 'a tie'), 'a = bᵖ'),
+        (336, 2, 'force4', T(en, 'vincono le foglie', 'the leaves win'), 'a > bᵖ'),
+    ]
+    it = []
+    for x, r, c, nome, confronto in casi:
+        massimo = max(1, r**3)
+        for k in range(4):
+            lung = 108 * r**k / massimo
+            it.append(dict(t='rect', p=[round(x - lung / 2, 1), 44 + 26 * k, round(lung, 1), 18], c=c, r=3, parte='k'))
+        it.append(scritta(x, 168, nome, c, 14, parte='r'))
+        it.append(scritta(x, 190, confronto, 'ax', 15, parte='r'))
+    it.append(scritta(8, 22, T(en, 'il lavoro di ogni piano', 'the work of every level'), 'muted', 14, a='start'))
+    return dict(w=400, h=204, items=it)
+
+
+@fig
+def rettalog(en):
+    x0, y0, px, py = 58, 196, 58, 20
+    it = [linea(x0, y0, x0 + 5 * px, y0), linea(x0, y0, x0, y0 - 8.6 * py)]
+    for k in range(1, 5):
+        it.append(linea(x0 + k * px, y0, x0 + k * px, y0 + 5))
+        it.append(scritta(x0 + k * px, y0 + 20, T(en, f'{2 ** (k - 1)} mila', f'{2 ** (k - 1)}k'), 'muted', 13))
+    for k in range(0, 5):
+        it.append(linea(x0, y0 - (1 + k * 1.75) * py, x0 - 5, y0 - (1 + k * 1.75) * py))
+    # tempi quasi quadratici, un poco fuori dalla retta
+    misure = [(1, 1.15), (2, 3.3), (3, 5.2), (4, 7.3)]
+    inizio, pendenza = -0.85, 2.03
+    it.append(
+        spezzata([(x0 + x * px, y0 - (inizio + pendenza * x) * py) for x in (0.5, 4.5)], 'force2', 2.6, parte='y')
+    )
+    for x, y in misure:
+        it.append(dict(t='circle', p=[x0 + x * px, round(y0 - y * py, 1), 5], c='ax', parte='y'))
+    ax, ay = x0 + 2 * px, y0 - (inizio + pendenza * 2) * py
+    it.append(linea(ax, ay, ax + px, ay, c='force', w=2.4, parte='p'))
+    it.append(linea(ax + px, ay, ax + px, ay - pendenza * py, c='force', w=2.4, parte='p'))
+    it.append(scritta(ax + px / 2, ay + 18, '1', 'force', 15, parte='p'))
+    it.append(scritta(ax + px + 9, ay - 14, 'p = 2', 'force', 15, a='start', parte='p'))
+    it.append(scritta(x0 + 8, 22, 'log T', 'muted', 14, a='start'))
+    it.append(scritta(x0 + 5 * px + 4, y0 + 5, 'log n', 'muted', 14, a='start'))
+    return dict(w=400, h=224, items=it)

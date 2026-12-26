@@ -1,0 +1,315 @@
+unit: costo-degli-algoritmi-3
+titolo: Ricorrenze e teorema principale ¦ Recurrences and the master theorem
+sottotitolo: Dividere conviene? Dipende da chi lavora di più, la cima dell'albero o le sue foglie ¦ Does dividing pay? It depends on who works more, the top of the tree or its leaves
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Sette invece di otto ¦ Seven instead of eight
+Per moltiplicare due matrici $2\times2$ servono, seguendo la definizione, $8$ prodotti di numeri. Nel $1969$ Volker Strassen mostrò come farlo con $7$, aggiungendo diverse somme. Sembra una curiosità: un prodotto in meno e più lavoro di contorno. Eppure usato **ricorsivamente** batte il metodo della scuola di quanto si vuole, con matrici abbastanza grandi. Da dove viene un guadagno così grande da un risparmio così piccolo?
+@ To multiply two $2\times2$ matrices, following the definition, $8$ products of numbers are needed. In $1969$ Volker Strassen showed how to do it with $7$, adding several sums. It looks like a curiosity: one product fewer and more work around it. And yet used **recursively** it beats the school method by as much as one likes, with matrices large enough. Where does such a large gain come from, out of such a small saving?
+:::
+Un algoritmo che divide apre un albero di problemi più piccoli. Il costo totale è la somma su tutti i piani, e basta capire **quale piano pesa di più**.
+@ An algorithm that divides opens a tree of smaller problems. The total cost is the sum over all the levels, and it is enough to understand **which level weighs most**.
+
+# idea
+::: idea Il direttore, i capi, gli operai ¦ The director, the managers, the workers
+Un'azienda riceve un lavoro. Il direttore fa una parte e divide il resto fra $a$ capi; ogni capo fa la sua parte e divide fra $a$ assistenti; e così via fino agli operai. Chi lavora di più in totale? Se i pezzi si rimpiccioliscono in fretta e i sottoposti sono pochi, quasi tutto il lavoro è del **direttore**. Se i sottoposti si moltiplicano più in fretta di quanto i pezzi calino, quasi tutto è degli **operai**. Nel caso di pareggio ogni piano lavora uguale.
+@ A company receives a job. The director does a part and divides the rest among $a$ managers; every manager does his part and divides among $a$ assistants; and so on down to the workers. Who works most in total? If the pieces shrink fast and the subordinates are few, almost all the work is the **director's**. If the subordinates multiply faster than the pieces shrink, almost all of it is the **workers'**. In the case of a tie every level works equally.
+:::
+Il teorema di questa lezione dice soltanto questo, con una formula per decidere in quale dei tre casi ci si trova.
+@ The theorem of this lesson says only this, with a formula to decide in which of the three cases we are.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In azienda i piani lavorano insieme. Qui il conto è il lavoro **totale**, fatto da una macchina sola.
+@ In a company the levels work together. Here the count is the **total** work, done by a single machine.
+- I capi veri ricevono incarichi diversi. Il teorema chiede pezzi tutti uguali, una frazione $\tfrac1b$ del problema.
+@ Real managers receive different tasks. The theorem asks for pieces all equal, a fraction $\tfrac1b$ of the problem.
+
+# esperimento
+::: previsione Quattro metà ¦ Four halves
+Un algoritmo su $n$ dati fa $n$ passi e poi risolve **quattro** problemi di dimensione $\tfrac n2$. Come cresce il costo?
+@ An algorithm on $n$ data makes $n$ steps and then solves **four** problems of size $\tfrac n2$. How does the cost grow?
+( ) Come $n$.
+@ Like $n$.
+( ) Come $n\log n$.
+@ Like $n\log n$.
+(x) Come $n^2$.
+@ Like $n^2$.
+( ) Come $4^n$.
+@ Like $4^n$.
+>>> esito
+Al piano $k$ ci sono $4^k$ problemi da $\tfrac n{2^k}$: lavoro $4^k\cdot\tfrac n{2^k}=2^kn$, il doppio a ogni piano. Vince l'ultimo, quello delle foglie, con $k=\log_2n$: $4^{\log_2n}=n^2$ foglie. Con **due** metà sarebbe stato $n\log n$, con una sola $n$.
+@ At level $k$ there are $4^k$ problems of $\tfrac n{2^k}$: work $4^k\cdot\tfrac n{2^k}=2^kn$, twice as much at every level. The last wins, that of the leaves, with $k=\log_2n$: $4^{\log_2n}=n^2$ leaves. With **two** halves it would have been $n\log n$, with only one $n$.
+:::
+::: laboratorio crescita
+{"vista":"livelli","n":64,"scelte":[{"nome":"⟦fusione¦merging⟧","a":2,"b":2,"p":1},{"nome":"⟦vincono le foglie¦the leaves win⟧","a":4,"b":2,"p":1},{"nome":"⟦vince la radice¦the root wins⟧","a":2,"b":2,"p":2},{"nome":"⟦matrici, scuola¦matrices, school⟧","a":8,"b":2,"p":2},{"nome":"Strassen","a":7,"b":2,"p":2}]}
+---
+Confronta le due righe sulle matrici: di quanto cresce il lavoro da un piano al seguente? Cambia $a$ da $8$ a $4$ con $p=2$: che cosa succede alle barre?
+@ Compare the two lines about matrices: by how much does the work grow from one level to the next? Change $a$ from $8$ to $4$ with $p=2$: what happens to the bars?
+:::
+Per le matrici ogni piano lavora $\tfrac84=2$ volte il precedente; con Strassen $\tfrac74=1{,}75$. Una differenza piccola, elevata al numero dei piani. Con $a=4$ il rapporto è $1$ e tutte le barre sono uguali.
+@ For matrices every level works $\tfrac84=2$ times the previous one; with Strassen $\tfrac74=1.75$. A small difference, raised to the number of levels. With $a=4$ the ratio is $1$ and all the bars are equal.
+
+# formalismo
+::: definizione Ricorrenza di divisione ¦ Division recurrence
+Un algoritmo che su un problema di dimensione $n$ ne risolve $a\ge1$ di dimensione $\tfrac nb$, con $b>1$, e lavora $n^p$ per dividere e combinare, ha costo
+@ An algorithm that on a problem of size $n$ solves $a\ge1$ of size $\tfrac nb$, with $b>1$, and works $n^p$ to divide and combine, has cost
+$$T(n)=a\,T\!\left(\tfrac nb\right)+n^p,\qquad T(1)=1.$$
+:::
+::: lettura Chi pesa di più ¦ Who weighs most
+{{fig:livelliricorrenza}}
+---
+$$\parte{k}{a^k\Bigl(\frac n{b^k}\Bigr)^p}=n^p\,\parte{r}{\Bigl(\frac a{b^p}\Bigr)^k}\qquad\qquad\parte{c}{c=\log_ba}$$
+[k] $k$ : il lavoro del piano $k$: $a^k$ problemi, ciascuno grande $\tfrac n{b^k}$
+@ the work of level $k$: $a^k$ problems, each of size $\tfrac n{b^k}$
+[r] $\tfrac a{b^p}$ : il rapporto fra un piano e il precedente: minore, uguale o maggiore di $1$
+@ the ratio between one level and the previous one: less than, equal to or greater than $1$
+[c] $\log_ba$ : l'esponente delle foglie: ce ne sono $a^{\log_bn}=n^{\log_ba}$
+@ the exponent of the leaves: there are $a^{\log_bn}=n^{\log_ba}$ of them
+:::
+::: legge Teorema principale ¦ Master theorem
+Con $c=\log_ba$, la ricorrenza $T(n)=a\,T(\tfrac nb)+n^p$ ha soluzione
+@ With $c=\log_ba$, the recurrence $T(n)=a\,T(\tfrac nb)+n^p$ has solution
+$$T(n)=\begin{cases}\Theta(n^p)&c<p\\\Theta(n^p\log n)&c=p\\\Theta(n^c)&c>p.\end{cases}$$
+:::
+Si confrontano due esponenti: $p$, il lavoro della cima, e $c$, il numero delle foglie. Vince il maggiore; a pari merito tutti i piani contano, e compare il logaritmo.
+@ Two exponents are compared: $p$, the work of the top, and $c$, the number of leaves. The larger wins; on a tie all the levels count, and the logarithm appears.
+| Algoritmo | $a$ | $b$ | $p$ | $c$ | Costo |
+@ | Algorithm | $a$ | $b$ | $p$ | $c$ | Cost |
+|---|---|---|---|---|---|
+| ricerca per metà | $1$ | $2$ | $0$ | $0$ | $\log n$ |
+@ | search by halves | $1$ | $2$ | $0$ | $0$ | $\log n$ |
+| fusione | $2$ | $2$ | $1$ | $1$ | $n\log n$ |
+@ | merging | $2$ | $2$ | $1$ | $1$ | $n\log n$ |
+| prodotto di Karatsuba | $3$ | $2$ | $1$ | $1{,}585$ | $n^{1{,}585}$ |
+@ | Karatsuba's product | $3$ | $2$ | $1$ | $1.585$ | $n^{1.585}$ |
+| matrici, scuola | $8$ | $2$ | $2$ | $3$ | $n^3$ |
+@ | matrices, school | $8$ | $2$ | $2$ | $3$ | $n^3$ |
+| matrici, Strassen | $7$ | $2$ | $2$ | $2{,}807$ | $n^{2{,}807}$ |
+@ | matrices, Strassen | $7$ | $2$ | $2$ | $2.807$ | $n^{2.807}$ |
+**Un controllo rapido.** Quando vincono le foglie, moltiplicare $n$ per $b$ moltiplica il costo per $a$: con le sette chiamate di Strassen ogni raddoppio del lato costa sette volte tanto. Quando vince la radice il costo si moltiplica per $b^p$. È l'impronta del raddoppio, letta sulla ricorrenza prima ancora di scrivere il programma.
+@ **A quick check.** When the leaves win, multiplying $n$ by $b$ multiplies the cost by $a$: with Strassen's seven calls every doubling of the side costs seven times as much. When the root wins the cost is multiplied by $b^p$. It is the fingerprint of doubling, read on the recurrence even before writing the program.
+**Che cosa resta fuori.** Pezzi di grandezze diverse, come nell'ordinamento rapido, e lavori che stanno fra una potenza e l'altra, come $n\log n$. In quei casi si torna all'albero e si sommano i piani a mano: il teorema è una scorciatoia di quel conto.
+@ **What stays out.** Pieces of different sizes, as in quicksort, and works that lie between one power and another, like $n\log n$. In those cases we go back to the tree and add the levels by hand: the theorem is a shortcut for that calculation.
+::: approfondimento Voleva dimostrare il contrario ¦ He wanted to prove the opposite
+Strassen, che si occupava di probabilità, cercava di dimostrare che otto prodotti sono necessari. Per capire il problema lo ridusse al caso più povero, numeri che valgono soltanto $0$ e $1$, e cercò a mano tutte le combinazioni. Ne trovò una con sette. L'articolo che pubblicò è di tre pagine. Da allora l'esponente è sceso più volte: sotto $2{,}5$ nel $1981$, sotto $2{,}38$ nel $1990$, e poi di qualche millesimo per volta, con metodi che diventano convenienti per matrici più grandi di qualunque matrice esistente. Il limite dal basso conosciuto è $2$, perché almeno si deve leggere tutto. Fra $2$ e $2{,}37$ nessuno sa dove stia la verità. Nel $2022$ un programma che impara giocando ha trovato ricette nuove per matrici piccole, e ha rimesso in moto la ricerca.
+@ Strassen, who worked on probability, was trying to prove that eight products are necessary. To understand the problem he reduced it to the poorest case, numbers worth only $0$ and $1$, and looked by hand for all the combinations. He found one with seven. The article he published is three pages long. Since then the exponent has gone down several times: under $2.5$ in $1981$, under $2.38$ in $1990$, and then by a few thousandths at a time, with methods that become convenient for matrices larger than any existing matrix. The known limit from below is $2$, because at least everything must be read. Between $2$ and $2.37$ nobody knows where the truth lies. In $2022$ a program that learns by playing found new recipes for small matrices, and set the research in motion again.
+:::
+
+# dimostrazione
+Sia $n=b^m$: i piani vanno da $0$ a $m=\log_bn$. Il piano $k$ costa $n^pr^k$, con $r=\tfrac a{b^p}$. Quindi
+@ Let $n=b^m$: the levels go from $0$ to $m=\log_bn$. Level $k$ costs $n^pr^k$, with $r=\tfrac a{b^p}$. Hence
+$$T(n)=n^p\,(1+r+r^2+\dots+r^m).$$
+**Caso $r<1$**, cioè $a<b^p$, $c<p$. La somma sta fra $1$ e $\tfrac1{1-r}$, che è una costante: $T(n)=\Theta(n^p)$.
+@ **Case $r<1$**, that is $a<b^p$, $c<p$. The sum lies between $1$ and $\tfrac1{1-r}$, which is a constant: $T(n)=\Theta(n^p)$.
+**Caso $r=1$**, cioè $c=p$. La somma vale $m+1=\log_bn+1$: $T(n)=\Theta(n^p\log n)$.
+@ **Case $r=1$**, that is $c=p$. The sum is worth $m+1=\log_bn+1$: $T(n)=\Theta(n^p\log n)$.
+**Caso $r>1$**, cioè $c>p$. La somma è $\tfrac{r^{m+1}-1}{r-1}$, compresa fra $r^m$ e $r^m\tfrac r{r-1}$. E $n^pr^m=n^p\tfrac{a^m}{b^{pm}}=a^m=n^{\log_ba}$: $T(n)=\Theta(n^c)$. $\square$
+@ **Case $r>1$**, that is $c>p$. The sum is $\tfrac{r^{m+1}-1}{r-1}$, between $r^m$ and $r^m\tfrac r{r-1}$. And $n^pr^m=n^p\tfrac{a^m}{b^{pm}}=a^m=n^{\log_ba}$: $T(n)=\Theta(n^c)$. $\square$
+Se $n$ cade fra due potenze di $b$, $T(n)$ sta fra i valori alle due potenze, che differiscono di un fattore fisso: la crescita è la stessa.
+@ If $n$ falls between two powers of $b$, $T(n)$ lies between the values at the two powers, which differ by a fixed factor: the growth is the same.
+
+# esempi
+::: esempio Quanto si guadagna con sette ¦ How much is gained with seven
+Due matrici $1024\times1024$. Quanti prodotti di numeri con il metodo della scuola? E con Strassen fino in fondo? E se ci si ferma a blocchi da $64$?
+@ Two $1024\times1024$ matrices. How many products of numbers with the school method? And with Strassen all the way down? And if we stop at blocks of $64$?
+**Scuola.** $1024^3=2^{30}\approx1{,}07\cdot10^9$, cioè $8^{10}$.
+@ **School.** $1024^3=2^{30}\approx1.07\cdot10^9$, that is $8^{10}$.
+**Strassen.** $7^{10}\approx2{,}82\cdot10^8$: quasi quattro volte meno.
+@ **Strassen.** $7^{10}\approx2.82\cdot10^8$: almost four times fewer.
+**A metà strada.** Quattro divisioni portano a $7^4=2401$ blocchi da $64$, ciascuno $64^3=262\,144$ prodotti: $6{,}3\cdot10^8$. In pratica si fa così: sotto una certa misura le diciotto somme di Strassen costano più del prodotto risparmiato.
+@ **Half-way.** Four divisions lead to $7^4=2401$ blocks of $64$, each $64^3=262\,144$ products: $6.3\cdot10^8$. In practice it is done this way: below a certain size Strassen's eighteen sums cost more than the product saved.
+:::
+::: esempio Scegliere fra tre progetti ¦ Choosing between three designs
+Tre modi di risolvere lo stesso problema. $A$: cinque problemi grandi metà, lavoro $n$. $B$: due problemi grandi $n-1$, lavoro costante. $C$: nove problemi grandi un terzo, lavoro $n^2$. Quale scegli?
+@ Three ways of solving the same problem. $A$: five problems half as large, work $n$. $B$: two problems of size $n-1$, constant work. $C$: nine problems a third as large, work $n^2$. Which do you choose?
+**A.** $c=\log_25\approx2{,}32>1$: $\Theta(n^{2{,}32})$.
+@ **A.** $c=\log_25\approx2.32>1$: $\Theta(n^{2.32})$.
+**B.** I pezzi calano di uno: il teorema tace, e l'albero ha $n$ piani che raddoppiano, $\Theta(2^n)$.
+@ **B.** The pieces shrink by one: the theorem is silent, and the tree has $n$ levels that double, $\Theta(2^n)$.
+**C.** $c=\log_39=2=p$: $\Theta(n^2\log n)$. Vince $C$, che a prima vista sembrava quello con più lavoro.
+@ **C.** $c=\log_39=2=p$: $\Theta(n^2\log n)$. $C$ wins, which at first sight looked like the one with most work.
+:::
+Il programma moltiplica due matrici con le sette ricette di Strassen, controlla il risultato e conta i prodotti. Poi somma i piani di alcune ricorrenze e li confronta con il teorema.
+@ The program multiplies two matrices with Strassen's seven recipes, checks the result and counts the products. Then it adds the levels of some recurrences and compares them with the theorem.
+```python Sette prodotti ¦ Seven products
+import random
+from math import log
+
+⟦prodotti¦products⟧ = 0
+
+def ⟦somma¦add⟧(A, B, s=1):
+    return [[x + s * y for x, y in zip(r, t)] for r, t in zip(A, B)]
+
+def strassen(A, B):
+    global ⟦prodotti¦products⟧
+    n = len(A)
+    if n == 1:
+        ⟦prodotti¦products⟧ += 1
+        return [[A[0][0] * B[0][0]]]
+    h = n // 2
+    a, b, c, d = ([r[j : j + h] for r in A[i : i + h]] for i in (0, h) for j in (0, h))
+    e, f, g, k = ([r[j : j + h] for r in B[i : i + h]] for i in (0, h) for j in (0, h))
+    p1 = strassen(⟦somma¦add⟧(a, d), ⟦somma¦add⟧(e, k))
+    p2 = strassen(⟦somma¦add⟧(c, d), e)
+    p3 = strassen(a, ⟦somma¦add⟧(f, k, -1))
+    p4 = strassen(d, ⟦somma¦add⟧(g, e, -1))
+    p5 = strassen(⟦somma¦add⟧(a, b), k)
+    p6 = strassen(⟦somma¦add⟧(c, a, -1), ⟦somma¦add⟧(e, f))
+    p7 = strassen(⟦somma¦add⟧(b, d, -1), ⟦somma¦add⟧(g, k))
+    ⟦alto_s¦top_l⟧ = ⟦somma¦add⟧(⟦somma¦add⟧(p1, p4), ⟦somma¦add⟧(p7, p5, -1))
+    ⟦basso_d¦bottom_r⟧ = ⟦somma¦add⟧(⟦somma¦add⟧(p1, p2, -1), ⟦somma¦add⟧(p3, p6))
+    ⟦sopra¦top⟧ = [x + y for x, y in zip(⟦alto_s¦top_l⟧, ⟦somma¦add⟧(p3, p5))]
+    return ⟦sopra¦top⟧ + [x + y for x, y in zip(⟦somma¦add⟧(p2, p4), ⟦basso_d¦bottom_r⟧)]
+
+random.seed(1969)
+n = 32
+A, B = ([[random.randrange(-9, 10) for _ in range(n)] for _ in range(n)] for _ in range(2))
+⟦scuola¦school⟧ = [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+print(strassen(A, B) == ⟦scuola¦school⟧, ⟦prodotti¦products⟧, n**3)
+
+def T(a, b, p, n):
+    return 1 if n <= 1 else a * T(a, b, p, n // b) + n**p
+
+for a, b, p in ((2, 2, 1), (4, 2, 1), (7, 2, 2), (2, 2, 2)):
+    c = log(a) / log(b)
+    ⟦teorema¦theorem⟧ = lambda n: n**p * log(n, b) if abs(c - p) < 1e-9 else n ** max(c, p)
+    print((a, b, p), *(round(T(a, b, p, 2**k) / ⟦teorema¦theorem⟧(2**k), 3) for k in (4, 8, 16, 32)))
+>>> uscita
+True 16807 32768
+(2, 2, 1) 1.25 1.125 1.062 1.031
+(4, 2, 1) 1.938 1.996 2.0 2.0
+(7, 2, 2) 2.191 2.318 2.333 2.333
+(2, 2, 2) 1.938 1.996 2.0 2.0
+```
+Ogni riga si avvicina a un numero fisso: è il fattore che $\Theta$ nasconde, e la crescita prevista è giusta.
+@ Every line approaches a fixed number: it is the factor that $\Theta$ hides, and the predicted growth is right.
+
+# errori
+::: errore Credere che dividere basti ¦ Believing that dividing is enough
+Dividere un problema in quattro metà con lavoro lineare dà $n^2$, come il metodo ingenuo. Si guadagna quando i pezzi sono **meno** di quelli che servirebbero, o quando combinare costa poco.
+@ Dividing a problem into four halves with linear work gives $n^2$, like the naive method. We gain when the pieces are **fewer** than those that would be needed, or when combining costs little.
+:::
+::: errore Applicare il teorema a pezzi che calano di uno ¦ Applying the theorem to pieces that shrink by one
+$T(n)=2T(n-1)+1$ ha $n$ piani, contro i $\log n$ di una divisione. Il teorema chiede $\tfrac nb$ con $b>1$ fisso.
+@ $T(n)=2T(n-1)+1$ has $n$ levels, against the $\log n$ of a division. The theorem asks for $\tfrac nb$ with fixed $b>1$.
+:::
+::: errore Dimenticare il lavoro nascosto ¦ Forgetting the hidden work
+Copiare i pezzi a ogni chiamata aggiunge $n$ al lavoro: una ricerca per metà che copia mezzo elenco diventa $T(\tfrac n2)+n=\Theta(n)$, e il logaritmo è perso.
+@ Copying the pieces at every call adds $n$ to the work: a search by halves that copies half the list becomes $T(\tfrac n2)+n=\Theta(n)$, and the logarithm is lost.
+:::
+
+# esercizi
+::: esercizio Tre ricorrenze ¦ Three recurrences [base]
+Applica il teorema a $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
+@ Apply the theorem to $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
+>>> soluzione
+**La prima.** $c=2=p$: $\Theta(n^2\log n)$.
+@ **The first.** $c=2=p$: $\Theta(n^2\log n)$.
+---
+**La seconda.** $c=0<1$: $\Theta(n)$. Infatti $n+\tfrac n2+\tfrac n4+\dots<2n$.
+@ **The second.** $c=0<1$: $\Theta(n)$. Indeed $n+\tfrac n2+\tfrac n4+\dots<2n$.
+---
+**La terza.** $c=1>0$: $\Theta(n)$. Contano le $n$ foglie.
+@ **The third.** $c=1>0$: $\Theta(n)$. The $n$ leaves count.
+:::
+::: esercizio Sommare i piani ¦ Adding the levels [base]
+Per $T(n)=3T(\tfrac n2)+n$ con $T(1)=1$ scrivi il lavoro di ogni piano con $n=8$ e il totale. Quale frazione è delle foglie?
+@ For $T(n)=3T(\tfrac n2)+n$ with $T(1)=1$ write the work of every level with $n=8$ and the total. What fraction belongs to the leaves?
+>>> soluzione
+**I piani.** $8$; $3\cdot4=12$; $9\cdot2=18$; $27\cdot1=27$. Totale $65$.
+@ **The levels.** $8$; $3\cdot4=12$; $9\cdot2=18$; $27\cdot1=27$. Total $65$.
+---
+**La frazione.** $\tfrac{27}{65}\approx42\%$, e tende a $1-\tfrac1r=\tfrac13$ quando $n$ cresce, con $r=\tfrac32$. Il resto sta nei piani appena sopra: per la crescita contano lo stesso.
+@ **The fraction.** $\tfrac{27}{65}\approx42\%$, and tends to $1-\tfrac1r=\tfrac13$ as $n$ grows, with $r=\tfrac32$. The rest lies in the levels just above: for the growth they count the same.
+:::
+::: esercizio Un caso fuori dal teorema ¦ A case outside the theorem [medio]
+$T(n)=2T(\tfrac n2)+n\log_2n$, con $T(1)=1$. Perché il teorema non si applica? Somma i piani per $n=2^m$ e trova la crescita.
+@ $T(n)=2T(\tfrac n2)+n\log_2n$, with $T(1)=1$. Why does the theorem not apply? Add the levels for $n=2^m$ and find the growth.
+>>> soluzione
+**Perché.** $n\log_2n$ è diverso da ogni potenza $n^p$: cresce più di $n$ e meno di $n^{1+\varepsilon}$.
+@ **Why.** $n\log_2n$ is different from every power $n^p$: it grows more than $n$ and less than $n^{1+\varepsilon}$.
+---
+**I piani.** Al piano $k$ ci sono $2^k$ pezzi da $2^{m-k}$, ciascuno con lavoro $2^{m-k}(m-k)$: in tutto $n(m-k)$.
+@ **The levels.** At level $k$ there are $2^k$ pieces of $2^{m-k}$, each with work $2^{m-k}(m-k)$: $n(m-k)$ in all.
+---
+**La somma.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, quindi $\Theta(n\log^2n)$.
+@ **The sum.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, hence $\Theta(n\log^2n)$.
+:::
+::: esercizio Un record da battere ¦ A record to beat [medio]
+Si cerca un metodo per matrici che divida in blocchi $3\times3$ con lavoro extra $n^2$. Con quanti prodotti di blocchi, al più, batterebbe Strassen? Il metodo ingenuo quanti ne usa?
+@ We look for a method for matrices that divides into $3\times3$ blocks with extra work $n^2$. With how many block products, at most, would it beat Strassen? How many does the naive method use?
+>>> soluzione
+**La condizione.** $\log_3a<\log_27\approx2{,}807$, cioè $a<3^{2{,}807}\approx21{,}85$.
+@ **The condition.** $\log_3a<\log_27\approx2.807$, that is $a<3^{2.807}\approx21.85$.
+---
+**La risposta.** Al più $21$. L'ingenuo ne usa $27$.
+@ **The answer.** At most $21$. The naive one uses $27$.
+---
+**Una curiosità.** Il migliore conosciuto ne usa $23$, dal $1976$. Nessuno sa se si possa scendere, e $19$ è il limite dimostrato dal basso.
+@ **A curiosity.** The best known uses $23$, since $1976$. Nobody knows whether one can go lower, and $19$ is the proved limit from below.
+:::
+::: esercizio Una mediana senza fortuna ¦ A median without luck [avanzato]
+Per scegliere un perno sicuro si divide la fila in gruppi di $5$, si trova la mediana di ciascuno, e si prende la mediana di quelle mediane, chiamando lo stesso metodo. Mostra che almeno $\tfrac3{10}$ degli elementi, circa, stanno da ogni parte del perno. Deduci $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ e dimostra che $T(n)=O(n)$. Che cosa succede con gruppi di $3$?
+@ To choose a safe pivot we divide the row into groups of $5$, find the median of each, and take the median of those medians, calling the same method. Show that at least about $\tfrac3{10}$ of the elements lie on each side of the pivot. Deduce $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ and prove that $T(n)=O(n)$. What happens with groups of $3$?
+>>> soluzione
+**Quanti da ogni parte.** Metà dei $\tfrac n5$ gruppi ha la mediana minore o uguale al perno, e in ognuno di quei gruppi tre elementi sono minori o uguali alla mediana: $3\cdot\tfrac n{10}$. Lo stesso dall'altra parte. Il tratto rimasto ha quindi al più $\tfrac{7n}{10}$ elementi, trascurando gli arrotondamenti.
+@ **How many on each side.** Half of the $\tfrac n5$ groups have the median less than or equal to the pivot, and in each of those groups three elements are less than or equal to the median: $3\cdot\tfrac n{10}$. The same on the other side. The remaining stretch thus has at most $\tfrac{7n}{10}$ elements, neglecting rounding.
+---
+**La somma dei piani.** Il teorema vuole pezzi uguali, quindi si torna all'albero. A ogni piano la dimensione totale si moltiplica al più per $\tfrac15+\tfrac7{10}=\tfrac9{10}$. Il lavoro è al più $dn\,(1+\tfrac9{10}+\tfrac{81}{100}+\dots)=10\,dn$. $\square$
+@ **The sum of the levels.** The theorem wants equal pieces, so we go back to the tree. At every level the total size is multiplied by at most $\tfrac15+\tfrac7{10}=\tfrac9{10}$. The work is at most $dn\,(1+\tfrac9{10}+\tfrac{81}{100}+\dots)=10\,dn$. $\square$
+---
+**Con gruppi di tre.** Restano al più $\tfrac{2n}3$ elementi, e $\tfrac13+\tfrac23=1$: la somma dei piani smette di calare e il limite diventa $n\log n$. Cinque è il più piccolo gruppo dispari per cui il ragionamento funziona. Il metodo è del $1973$, e fra i cinque autori c'è di nuovo Robert Floyd.
+@ **With groups of three.** At most $\tfrac{2n}3$ elements remain, and $\tfrac13+\tfrac23=1$: the sum of the levels stops decreasing and the limit becomes $n\log n$. Five is the smallest odd group for which the argument works. The method dates from $1973$, and among the five authors there is Robert Floyd again.
+:::
+
+# domande
+::: domanda Chi vince ¦ Who wins
+In $T(n)=5T(\tfrac n2)+n^2$, quale parte dell'albero decide la crescita?
+@ In $T(n)=5T(\tfrac n2)+n^2$, which part of the tree decides the growth?
+( ) Tutti i piani allo stesso modo. | Succederebbe con $a=4$.
+@ All the levels in the same way. | It would happen with $a=4$.
+(x) Le foglie: $\log_25\approx2{,}32>2$. | Ogni piano lavora $\tfrac54$ del precedente.
+@ The leaves: $\log_25\approx2.32>2$. | Every level works $\tfrac54$ of the previous one.
+( ) La radice: $n^2$ è il lavoro più grande di un singolo nodo. | I nodi in basso sono piccoli e moltissimi.
+@ The root: $n^2$ is the largest work of a single node. | The nodes at the bottom are small and very many.
+:::
+::: domanda Un prodotto in meno ¦ One product fewer
+Perché passare da $8$ a $7$ prodotti cambia l'esponente?
+@ Why does going from $8$ to $7$ products change the exponent?
+( ) Perché le somme di Strassen sono gratis. | Costano $n^2$ per piano, e restano sotto le foglie.
+@ Because Strassen's sums are free. | They cost $n^2$ per level, and stay below the leaves.
+(x) Perché il risparmio si ripete a ogni piano. | $(\tfrac78)^{\log_2n}=n^{\log_27-3}$, una potenza di $n$.
+@ Because the saving is repeated at every level. | $(\tfrac78)^{\log_2n}=n^{\log_27-3}$, a power of $n$.
+( ) Perché il lavoro cala di un ottavo. | Un ottavo in meno una volta sola lascerebbe $n^3$.
+@ Because the work decreases by an eighth. | An eighth less once only would leave $n^3$.
+:::
+::: domanda Il pareggio ¦ The tie
+Quando compare un logaritmo nella soluzione?
+@ When does a logarithm appear in the solution?
+( ) Ogni volta che si divide in due. | $T(\tfrac n2)+n$ dà $\Theta(n)$, senza logaritmo.
+@ Every time we divide in two. | $T(\tfrac n2)+n$ gives $\Theta(n)$, without logarithm.
+(x) Quando ogni piano costa uguale. | Allora il totale è il costo di un piano per il loro numero.
+@ When every level costs the same. | Then the total is the cost of a level times their number.
+( ) Quando le foglie sono più della radice. | Allora resta soltanto $n^{\log_ba}$.
+@ When the leaves are more than the root. | Then only $n^{\log_ba}$ remains.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una divisione apre un albero, e il costo è la somma dei suoi piani.
+@ A division opens a tree, and the cost is the sum of its levels.
+- Si confrontano $p$, il lavoro in cima, e $\log_ba$, l'esponente delle foglie.
+@ We compare $p$, the work at the top, and $\log_ba$, the exponent of the leaves.
+- A pari merito compare un logaritmo.
+@ On a tie a logarithm appears.
+- Un piccolo risparmio ripetuto a ogni piano cambia l'esponente.
+@ A small saving repeated at every level changes the exponent.
+:::
+**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Progettare con la ricorsione](unit:ricorsione-3).
+@ **Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Designing with recursion](unit:ricorsione-3).
+**Dopo questa lezione**: [Misurare davvero](unit:costo-degli-algoritmi-4). Le ricorrenze in cui si scende di uno sono in [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
+@ **After this lesson**: [Measuring for real](unit:costo-degli-algoritmi-4). Recurrences that go down by one are in [Solving a recurrence](unit:induzione-e-ricorrenze-3).
+**Per approfondire**: V. Strassen, *Gaussian Elimination is not Optimal*, 1969; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo su divide et impera.
+@ **Further reading**: V. Strassen, *Gaussian Elimination is not Optimal*, 1969; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on divide and conquer.
