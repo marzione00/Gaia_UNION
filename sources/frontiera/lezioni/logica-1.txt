@@ -1,0 +1,288 @@
+unit: logica-1
+titolo: Che cosa segue da che cosa ¦ What follows from what
+sottotitolo: Quattro carte da voltare, e la differenza fra una frase vera e un ragionamento valido ¦ Four cards to turn over, and the difference between a true sentence and a valid argument
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quattro carte sul tavolo ¦ Four cards on the table
+Ogni carta ha una lettera su una faccia e un numero sull'altra. Si vedono $\mathsf E$, $\mathsf K$, $4$, $7$. Qualcuno afferma: «se su una faccia c'è una vocale, sull'altra c'è un numero pari». Quali carte bisogna voltare per scoprire se ha ragione?
+@ Every card has a letter on one side and a number on the other. We see $\mathsf E$, $\mathsf K$, $4$, $7$. Someone claims: "if there is a vowel on one side, there is an even number on the other". Which cards must be turned over to find out whether the claim is right?
+:::
+Lo psicologo Peter Wason propose questo gioco negli anni Sessanta a persone istruite, e meno di una su dieci rispose bene. Quasi tutti voltano la $\mathsf E$ e il $4$. La $\mathsf E$ è giusta. Il $4$ è inutile: qualunque lettera nasconda, la regola resta intatta. Serve invece il $7$, perché una vocale sul retro smentirebbe tutto. Il gioco mostra che la parola più comune del ragionamento, «se», è anche quella che si usa peggio. Matematica, informatica e diritto si reggono su di essa.
+@ The psychologist Peter Wason proposed this game in the 1960s to educated people, and fewer than one in ten answered correctly. Almost everyone turns over $\mathsf E$ and $4$. The $\mathsf E$ is right. The $4$ is useless: whatever letter it hides, the rule remains intact. The $7$ is needed instead, because a vowel on its back would refute everything. The game shows that the most common word of reasoning, "if", is also the one we use worst. Mathematics, computer science and law rest on it.
+
+# idea
+::: idea Cercare un mondo che dica di no ¦ Looking for a world that says no
+Una conclusione segue dalle premesse quando è impossibile immaginare una situazione in cui le premesse siano vere e la conclusione falsa. Per controllare un ragionamento si cerca dunque una situazione del genere, un **controesempio**. Se se ne trova una sola, il ragionamento cade. Se è impossibile trovarne, il ragionamento è **valido**, qualunque sia l'argomento di cui parla.
+@ A conclusion follows from the premises when it is impossible to imagine a situation in which the premises are true and the conclusion false. To check an argument we therefore look for such a situation, a **counterexample**. If a single one is found, the argument falls. If finding one is impossible, the argument is **valid**, whatever subject it is about.
+:::
+Un ragionamento valido somiglia a un tubo senza perdite: se all'ingresso entra acqua pulita, all'uscita esce acqua pulita. Dell'acqua che entra il tubo non risponde. Premesse false possono portare a una conclusione falsa, anche attraverso un ragionamento perfetto.
+@ A valid argument resembles a pipe without leaks: if clean water goes in, clean water comes out. The pipe does not answer for the water that goes in. False premises can lead to a false conclusion, even through a perfect argument.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Dell'acqua sporca esce sporca. Da premesse false, invece, può uscire una conclusione vera per caso: «tutti i pesci volano, le rondini sono pesci, quindi le rondini volano».
+@ Dirty water comes out dirty. From false premises, on the other hand, a conclusion can come out true by chance: "all fish fly, swallows are fish, therefore swallows fly".
+- Un tubo si prova con molta acqua. Per la validità contano tutte le situazioni possibili: milioni di casi favorevoli la lasciano incerta, e uno solo contrario la nega.
+@ A pipe is tested with a lot of water. For validity all possible situations count: millions of favourable cases leave it uncertain, and a single contrary one denies it.
+
+# esperimento
+::: previsione La strada bagnata ¦ The wet road
+«Se piove, la strada è bagnata. La strada è bagnata. Quindi piove.» Il ragionamento è valido?
+@ "If it rains, the road is wet. The road is wet. Therefore it rains." Is the argument valid?
+( ) Sì, perché la pioggia bagna la strada.
+@ Yes, because rain wets the road.
+(x) No, perché la strada può essere bagnata per un altro motivo.
+@ No, because the road may be wet for another reason.
+( ) Sì, se la prima frase è vera.
+@ Yes, if the first sentence is true.
+( ) Dipende dal tempo che fa.
+@ It depends on the weather.
+>>> esito
+Basta un'autobotte che lava la via: le due premesse sono vere e la conclusione falsa. Il «se» va in una sola direzione, dalla pioggia all'acqua per terra. L'errore è così frequente da avere un nome, **affermare il conseguente**, ed è lo stesso che spinge a voltare il $4$.
+@ A water truck washing the street is enough: the two premises are true and the conclusion false. The "if" goes in one direction only, from the rain to the water on the ground. The error is so frequent that it has a name, **affirming the consequent**, and it is the same one that prompts us to turn over the $4$.
+:::
+::: laboratorio verita
+{"vista":"segue","scelte":[{"nome":"⟦da p a q¦from p to q⟧","formule":["p -> q","p","q"]},{"nome":"⟦da q a p¦from q to p⟧","formule":["p -> q","q","p"]},{"nome":"⟦da ¬q a ¬p¦from ¬q to ¬p⟧","formule":["p -> q","!q","!p"]},{"nome":"⟦da ¬p a ¬q¦from ¬p to ¬q⟧","formule":["p -> q","!p","!q"]}]}
+---
+Leggi $p$ come «piove» e $q$ come «la strada è bagnata». La freccia è il «se… allora». Ogni riga della tabella è un mondo possibile. Passa fra i quattro ragionamenti: in quali compare una riga con tutte le premesse vere e la conclusione in rosso? Che mondo descrive?
+@ Read $p$ as "it rains" and $q$ as "the road is wet". The arrow is "if… then". Every row of the table is a possible world. Go through the four arguments: in which does a row appear with all the premises true and the conclusion in red? What world does it describe?
+:::
+Due ragionamenti reggono e due cadono, sempre per colpa dello stesso mondo: strada bagnata senza pioggia. Tornando alle carte, la regola «vocale, allora pari» si smentisce in un modo soltanto, con una vocale accanto a un dispari. Si voltano perciò le carte che potrebbero nascondere quella coppia, la $\mathsf E$ e il $7$.
+@ Two arguments hold and two fall, always because of the same world: wet road without rain. Going back to the cards, the rule "vowel, then even" is refuted in one way only, by a vowel next to an odd number. We therefore turn over the cards that could hide that pair, $\mathsf E$ and $7$.
+
+# formalismo
+Una **proposizione** è una frase che è vera oppure falsa: «$7$ è primo», «$7$ è pari». Una domanda, un ordine, un gusto restano fuori. Le proposizioni si indicano con lettere, $p,q,r$. Dalla frase $p\to q$, che si legge «se $p$, allora $q$», se ne ricavano altre tre.
+@ A **proposition** is a sentence that is either true or false: "$7$ is prime", "$7$ is even". A question, an order, a matter of taste stay out. Propositions are denoted by letters, $p,q,r$. From the sentence $p\to q$, read "if $p$, then $q$", three others are obtained.
+::: definizione Le quattro forme di un «se» ¦ The four forms of an "if"
+Data la **diretta** $p\to q$, la **conversa** è $q\to p$, l'**inversa** è $\lnot p\to\lnot q$, la **contronominale** è $\lnot q\to\lnot p$. Il segno $\lnot$ si legge «non».
+@ Given the **direct** form $p\to q$, the **converse** is $q\to p$, the **inverse** is $\lnot p\to\lnot q$, the **contrapositive** is $\lnot q\to\lnot p$. The sign $\lnot$ is read "not".
+:::
+::: legge Chi dice la stessa cosa ¦ Which ones say the same thing
+La diretta e la contronominale sono vere negli stessi mondi. La conversa e l'inversa sono vere negli stessi mondi fra loro, che in generale sono altri.
+@ The direct form and the contrapositive are true in the same worlds. The converse and the inverse are true in the same worlds as each other, which in general are different ones.
+:::
+::: lettura Un «se» disegnato con due cerchi ¦ An "if" drawn with two circles
+{{fig:dentro}}
+---
+$$\parte{p}{p}\;\to\;\parte{q}{q}\qquad\Longleftrightarrow\qquad\parte{f}{\lnot q}\;\to\;\lnot p$$
+[p] $p$ : i giorni in cui piove, tutti dentro il cerchio più grande
+@ the days on which it rains, all inside the larger circle
+[q] $q$ : i giorni di strada bagnata: la corona contiene quelli senza pioggia
+@ the days with a wet road: the ring contains those without rain
+[f] $\lnot q$ : i giorni asciutti: chi sta fuori dal cerchio grande sta fuori anche dal piccolo
+@ the dry days: whoever is outside the large circle is outside the small one too
+:::
+Il disegno contiene tutto. Essere nel cerchio piccolo garantisce di essere nel grande: è la diretta. Essere fuori dal grande garantisce di essere fuori dal piccolo: è la contronominale. Di chi sta nel grande, o fuori dal piccolo, si sa troppo poco, perché c'è la corona.
+@ The drawing contains everything. Being in the small circle guarantees being in the large one: this is the direct form. Being outside the large one guarantees being outside the small one: this is the contrapositive. Of whoever is in the large one, or outside the small one, too little is known, because there is the ring.
+| Passaggio | Nome | Valido? |
+@ | Step | Name | Valid? |
+|---|---|---|
+| da $p\to q$ e $p$ a $q$ | *modus ponens* | sì |
+@ | from $p\to q$ and $p$ to $q$ | *modus ponens* | yes |
+| da $p\to q$ e $\lnot q$ a $\lnot p$ | *modus tollens* | sì |
+@ | from $p\to q$ and $\lnot q$ to $\lnot p$ | *modus tollens* | yes |
+| da $p\to q$ e $q$ a $p$ | affermare il conseguente | no |
+@ | from $p\to q$ and $q$ to $p$ | affirming the consequent | no |
+| da $p\to q$ e $\lnot p$ a $\lnot q$ | negare l'antecedente | no |
+@ | from $p\to q$ and $\lnot p$ to $\lnot q$ | denying the antecedent | no |
+In $p\to q$ si dice che $p$ è **sufficiente** per $q$, e che $q$ è **necessaria** per $p$. Avere vent'anni è sufficiente per essere maggiorenni; essere maggiorenni è necessario per averne venti. Quando valgono sia $p\to q$ sia $q\to p$ si scrive $p\leftrightarrow q$, «$p$ se e solo se $q$», e ciascuna è necessaria e sufficiente per l'altra: i due cerchi coincidono.
+@ In $p\to q$ we say that $p$ is **sufficient** for $q$, and that $q$ is **necessary** for $p$. Being twenty years old is sufficient for being of age; being of age is necessary for being twenty. When both $p\to q$ and $q\to p$ hold we write $p\leftrightarrow q$, "$p$ if and only if $q$", and each is necessary and sufficient for the other: the two circles coincide.
+::: approfondimento La regola del bar ¦ The rule of the bar
+Lo stesso gioco cambia volto se le carte rappresentano clienti: su una faccia la bevanda, sull'altra l'età. La regola è «se uno beve birra, ha almeno diciotto anni». Si vedono birra, aranciata, $25$, $16$. Quasi tutti controllano chi beve birra e chi ha sedici anni, cioè le carte giuste. La struttura è identica a quella di Wason, eppure la percentuale di risposte corrette sale da meno del dieci a oltre il settanta. Gli psicologi discutono ancora il motivo: abitudine a certe regole, oppure una capacità speciale di scoprire chi imbroglia. Per chi studia logica la lezione pratica è un'altra. Quando un «se» astratto confonde, conviene tradurlo in una regola con un trasgressore, e chiedersi dove il trasgressore potrebbe nascondersi.
+@ The same game changes its face if the cards represent customers: the drink on one side, the age on the other. The rule is "if someone drinks beer, they are at least eighteen". We see beer, orange juice, $25$, $16$. Almost everyone checks the one drinking beer and the one who is sixteen, that is the right cards. The structure is identical to Wason's, and yet the percentage of correct answers rises from below ten to above seventy. Psychologists still discuss the reason: familiarity with certain rules, or a special ability to spot cheats. For those who study logic the practical lesson is another. When an abstract "if" confuses, it is worth translating it into a rule with an offender, and asking where the offender could be hiding.
+:::
+
+# dimostrazione
+**La contronominale dice la stessa cosa.** Sia vera $p\to q$ e supponiamo $\lnot q$. Se valesse $p$, dalla diretta seguirebbe $q$, contro l'ipotesi. Quindi $p$ è falsa, cioè vale $\lnot p$: la contronominale è vera. Partendo dalla contronominale $\lnot q\to\lnot p$ e ripetendo il ragionamento si ottiene $\lnot\lnot p\to\lnot\lnot q$, che è $p\to q$. Ciascuna segue dall'altra. $\square$
+@ **The contrapositive says the same thing.** Let $p\to q$ be true and suppose $\lnot q$. If $p$ held, $q$ would follow from the direct form, against the hypothesis. Hence $p$ is false, that is $\lnot p$ holds: the contrapositive is true. Starting from the contrapositive $\lnot q\to\lnot p$ and repeating the argument we obtain $\lnot\lnot p\to\lnot\lnot q$, which is $p\to q$. Each follows from the other. $\square$
+**La conversa può dire altro.** Basta un mondo in cui la diretta sia vera e la conversa falsa. Si prenda $q$ vera e $p$ falsa. La regola «se $p$ allora $q$» parla soltanto dei casi in cui $p$ vale, qui è rispettata. La regola «se $q$ allora $p$» è violata. $\square$
+@ **The converse can say something else.** A world in which the direct form is true and the converse false is enough. Take $q$ true and $p$ false. The rule "if $p$ then $q$" speaks only of the cases in which $p$ holds, and here it is respected. The rule "if $q$ then $p$" is violated. $\square$
+
+# esempi
+::: esempio Un bando da leggere bene ¦ A call for applications to be read well
+«Chi ottiene la borsa ha una media di almeno $27$.» Anna ha $29$, Bruno ha $25$, Carla ha ottenuto la borsa. Che cosa si può concludere?
+@ "Whoever obtains the scholarship has an average of at least $27$." Anna has $29$, Bruno has $25$, Carla obtained the scholarship. What can be concluded?
+**La forma.** $p$: ottiene la borsa; $q$: media almeno $27$. La frase è $p\to q$.
+@ **The form.** $p$: obtains the scholarship; $q$: average at least $27$. The sentence is $p\to q$.
+**Carla.** Vale $p$: la sua media è almeno $27$, per *modus ponens*.
+@ **Carla.** $p$ holds: her average is at least $27$, by *modus ponens*.
+**Bruno.** Vale $\lnot q$: resta senza borsa, per *modus tollens*.
+@ **Bruno.** $\lnot q$ holds: he does not get the scholarship, by *modus tollens*.
+**Anna.** Vale $q$, e niente ne segue. La media è una condizione necessaria; il bando può chiedere altro.
+@ **Anna.** $q$ holds, and nothing follows. The average is a necessary condition; the call may ask for more.
+:::
+::: esempio Una diagnosi troppo rapida ¦ A diagnosis made too fast
+«Se il disco è guasto, il computer non parte. Il computer non parte. Quindi il disco è guasto.»
+@ "If the disk is broken, the computer does not start. The computer does not start. Therefore the disk is broken."
+**La forma.** Da $p\to q$ e $q$ si passa a $p$: si afferma il conseguente.
+@ **The form.** From $p\to q$ and $q$ we pass to $p$: the consequent is affirmed.
+**Il controesempio.** Un cavo staccato: disco sano, computer fermo.
+@ **The counterexample.** An unplugged cable: healthy disk, computer still.
+**Che cosa resta.** Il sintomo rende il guasto più probabile di prima, e il teorema di Bayes misura di quanto. La logica certifica soltanto le certezze.
+@ **What remains.** The symptom makes the fault more probable than before, and Bayes' theorem measures by how much. Logic certifies only certainties.
+:::
+::: esempio Due regole in fila ¦ Two rules in a row
+«Se il server è spento, la pagina non si apre. Se la pagina non si apre, arriva un avviso.» Oggi nessun avviso. Il server è acceso?
+@ "If the server is off, the page does not open. If the page does not open, a warning arrives." Today no warning. Is the server on?
+**La catena.** Da $p\to q$ e $q\to r$ segue $p\to r$: server spento, allora avviso.
+@ **The chain.** From $p\to q$ and $q\to r$ follows $p\to r$: server off, then warning.
+**La contronominale.** Nessun avviso, allora server acceso. La conclusione è valida; che sia anche vera dipende dalle due regole, per esempio dal fatto che la posta degli avvisi funzioni.
+@ **The contrapositive.** No warning, then server on. The conclusion is valid; whether it is also true depends on the two rules, for example on the warning mail working.
+:::
+Il programma controlla le quattro forme come fa il laboratorio: percorre tutti i mondi, tiene quelli in cui le premesse sono vere, e cerca una conclusione falsa.
+@ The program checks the four forms as the laboratory does: it goes through all the worlds, keeps those in which the premises are true, and looks for a false conclusion.
+```python Un controllore di ragionamenti ¦ An argument checker
+from itertools import product
+
+⟦implica¦implies⟧ = lambda a, b: (not a) or b
+⟦forme¦forms⟧ = {
+    "modus ponens":  ([lambda p, q: ⟦implica¦implies⟧(p, q), lambda p, q: p], lambda p, q: q),
+    "modus tollens": ([lambda p, q: ⟦implica¦implies⟧(p, q), lambda p, q: not q], lambda p, q: not p),
+    "⟦conseguente ¦consequent   ⟧": ([lambda p, q: ⟦implica¦implies⟧(p, q), lambda p, q: q], lambda p, q: p),
+    "⟦antecedente ¦antecedent   ⟧": ([lambda p, q: ⟦implica¦implies⟧(p, q), lambda p, q: not p], lambda p, q: not q),
+}
+for ⟦nome, (premesse, conclusione)¦name, (premises, conclusion)⟧ in ⟦forme¦forms⟧.items():
+    ⟦contro¦counter⟧ = [(p, q) for p, q in product([True, False], repeat=2)
+              if all(f(p, q) for f in ⟦premesse¦premises⟧) and not ⟦conclusione¦conclusion⟧(p, q)]
+    print(f"{⟦nome¦name⟧:14}", "⟦valido¦valid⟧" if not ⟦contro¦counter⟧ else f"⟦cade con¦fails with⟧ (p, q) = {⟦contro¦counter⟧[0]}")
+>>> uscita
+⟦modus ponens   valido¦modus ponens   valid⟧
+⟦modus tollens  valido¦modus tollens  valid⟧
+⟦conseguente    cade con (p, q) = (False, True)¦consequent     fails with (p, q) = (False, True)⟧
+⟦antecedente    cade con (p, q) = (False, True)¦antecedent     fails with (p, q) = (False, True)⟧
+```
+Il controllo è completo perché i mondi sono quattro. Con frasi che parlano di infiniti numeri l'elenco è impossibile, e al suo posto serve una dimostrazione: è il tema della terza lezione.
+@ The check is complete because the worlds are four. With sentences that speak of infinitely many numbers the list is impossible, and in its place a proof is needed: it is the theme of the third lesson.
+
+# errori
+::: errore Confondere una frase con la sua conversa ¦ Confusing a sentence with its converse
+«Tutti i quadrati sono rettangoli» e «tutti i rettangoli sono quadrati» hanno le stesse parole e significati diversi. Prima di usare un teorema conviene chiedersi quale delle due direzioni sia stata dimostrata.
+@ "All squares are rectangles" and "all rectangles are squares" have the same words and different meanings. Before using a theorem it is worth asking which of the two directions has been proved.
+:::
+::: errore Scambiare valido per vero ¦ Taking valid for true
+«Tutti i numeri primi sono dispari, $2$ è primo, quindi $2$ è dispari» è un ragionamento valido con una premessa falsa. La validità riguarda il passaggio; la verità della conclusione richiede anche premesse vere.
+@ "All prime numbers are odd, $2$ is prime, therefore $2$ is odd" is a valid argument with a false premise. Validity concerns the step; the truth of the conclusion also requires true premises.
+:::
+::: errore Leggere un nesso di causa dentro la freccia ¦ Reading a causal link into the arrow
+$p\to q$ dice in quali mondi ci si può trovare, e tace sul perché. «Se il barometro scende, arriva il brutto tempo» può essere una regola affidabile; premere la lancetta con un dito lascia il cielo com'era.
+@ $p\to q$ says in which worlds we may find ourselves, and is silent about why. "If the barometer falls, bad weather comes" can be a reliable rule; pushing the needle with a finger leaves the sky as it was.
+:::
+
+# esercizi
+::: esercizio Tradurre in frecce ¦ Translating into arrows [base]
+Scrivi nella forma $p\to q$: «si entra solo con il biglietto»; «basta la tessera per avere lo sconto»; «per superare l'esame è necessario consegnare il progetto».
+@ Write in the form $p\to q$: "entry only with a ticket"; "the card is enough to get the discount"; "to pass the exam it is necessary to hand in the project".
+>>> soluzione
+**La prima.** Se uno entra, allora ha il biglietto. «Solo con» introduce la condizione necessaria, che va dopo la freccia.
+@ **The first.** If someone enters, then they have the ticket. "Only with" introduces the necessary condition, which goes after the arrow.
+---
+**La seconda.** Se uno ha la tessera, allora ha lo sconto: la tessera è sufficiente.
+@ **The second.** If someone has the card, then they get the discount: the card is sufficient.
+---
+**La terza.** Se uno supera l'esame, allora ha consegnato il progetto.
+@ **The third.** If someone passes the exam, then they have handed in the project.
+:::
+::: esercizio Quattro forme di una frase ¦ Four forms of a sentence [base]
+Scrivi conversa, inversa e contronominale di «se un numero termina per $0$, è divisibile per $5$», e di' quali sono vere.
+@ Write the converse, inverse and contrapositive of "if a number ends in $0$, it is divisible by $5$", and say which are true.
+>>> soluzione
+**Conversa.** Se è divisibile per $5$, termina per $0$: falsa, per esempio $15$.
+@ **Converse.** If it is divisible by $5$, it ends in $0$: false, for example $15$.
+---
+**Inversa.** Se l'ultima cifra è diversa da $0$, è impossibile dividerlo per $5$: falsa, con lo stesso $15$.
+@ **Inverse.** If the last digit is different from $0$, dividing it by $5$ is impossible: false, with the same $15$.
+---
+**Contronominale.** Se è impossibile dividerlo per $5$, l'ultima cifra è diversa da $0$: vera, come la diretta.
+@ **Contrapositive.** If dividing it by $5$ is impossible, the last digit is different from $0$: true, like the direct form.
+:::
+::: esercizio Le carte del corriere ¦ The courier's cards [medio]
+Regola: «se un pacco è fragile, porta l'etichetta rossa». Si vedono quattro schede, ciascuna con il contenuto su una faccia e l'etichetta sull'altra: vetro (fragile), libri (robusti), etichetta rossa, etichetta blu. Quali si voltano?
+@ Rule: "if a parcel is fragile, it carries the red label". We see four cards, each with the content on one side and the label on the other: glass (fragile), books (sturdy), red label, blue label. Which ones are turned over?
+>>> soluzione
+**Il trasgressore.** È un pacco fragile con un'etichetta diversa dalla rossa.
+@ **The offender.** It is a fragile parcel with a label different from the red one.
+---
+**Dove può nascondersi.** Dietro il vetro e dietro l'etichetta blu: si voltano quelle due.
+@ **Where it can hide.** Behind the glass and behind the blue label: those two are turned over.
+---
+**Le altre.** I libri possono avere qualunque etichetta, e un'etichetta rossa su un pacco robusto rispetta la regola.
+@ **The others.** The books may have any label, and a red label on a sturdy parcel respects the rule.
+:::
+::: esercizio Necessario, sufficiente ¦ Necessary, sufficient [medio]
+Per un numero intero $n$ di' se la condizione è necessaria, sufficiente, entrambe o nessuna delle due perché $n$ sia divisibile per $6$: $n$ è pari; $n$ è divisibile per $12$; $n$ è pari e divisibile per $3$; $n$ è maggiore di $6$.
+@ For an integer $n$ say whether the condition is necessary, sufficient, both or neither for $n$ to be divisible by $6$: $n$ is even; $n$ is divisible by $12$; $n$ is even and divisible by $3$; $n$ is greater than $6$.
+>>> soluzione
+**Pari.** Necessaria, perché i multipli di $6$ sono pari; insufficiente, per esempio $4$.
+@ **Even.** Necessary, because the multiples of $6$ are even; insufficient, for example $4$.
+---
+**Divisibile per $12$.** Sufficiente; superflua per $6$ stesso, quindi manca la necessità.
+@ **Divisible by $12$.** Sufficient; not required by $6$ itself, so necessity is missing.
+---
+**Pari e divisibile per $3$.** Entrambe: $2$ e $3$ sono primi fra loro.
+@ **Even and divisible by $3$.** Both: $2$ and $3$ are coprime.
+---
+**Maggiore di $6$.** Nessuna delle due: $7$ è maggiore e resta escluso, $6$ è multiplo di se stesso.
+@ **Greater than $6$.** Neither: $7$ is greater and is excluded, $6$ is a multiple of itself.
+:::
+::: esercizio Le tre scatole ¦ The three boxes [avanzato]
+Una scatola contiene l'oro, le altre due sono vuote. Sulla prima è scritto «l'oro è qui», sulla seconda «l'oro non è qui», sulla terza «l'oro non è nella prima». Una sola scritta è vera. Dov'è l'oro?
+@ One box contains the gold, the other two are empty. On the first is written "the gold is here", on the second "the gold is not here", on the third "the gold is not in the first". Only one inscription is true. Where is the gold?
+>>> soluzione
+**L'osservazione chiave.** La prima e la terza scritta si negano a vicenda: una delle due è vera, e una falsa, in ogni mondo.
+@ **The key observation.** The first and third inscriptions deny each other: one of the two is true, and one false, in every world.
+---
+**La conseguenza.** L'unica scritta vera è già fra quelle due, quindi la seconda è falsa: l'oro è nella seconda scatola.
+@ **The consequence.** The only true inscription is already among those two, so the second is false: the gold is in the second box.
+---
+**La verifica.** Con l'oro nella seconda: prima falsa, seconda falsa, terza vera. Una sola vera, come richiesto.
+@ **The check.** With the gold in the second: first false, second false, third true. Only one true, as required.
+:::
+
+# domande
+::: domanda La frase equivalente ¦ The equivalent sentence
+«Se una funzione è derivabile, è continua.» Quale frase dice la stessa cosa?
+@ "If a function is differentiable, it is continuous." Which sentence says the same thing?
+( ) Se è continua, è derivabile. | È la conversa, e il valore assoluto nello zero la smentisce.
+@ If it is continuous, it is differentiable. | It is the converse, and the absolute value at zero refutes it.
+(x) Se è discontinua, è priva di derivata. | È la contronominale.
+@ If it is discontinuous, it has no derivative. | It is the contrapositive.
+( ) Se è priva di derivata, è discontinua. | È l'inversa, equivalente alla conversa.
+@ If it has no derivative, it is discontinuous. | It is the inverse, equivalent to the converse.
+:::
+::: domanda Che cosa smentisce una regola ¦ What refutes a rule
+Un regolamento dice: «se l'allarme suona, si evacua». Quale fatto lo viola?
+@ A regulation says: "if the alarm sounds, we evacuate". Which fact violates it?
+( ) Si evacua senza che l'allarme suoni. | La regola tace sui casi senza allarme.
+@ We evacuate without the alarm sounding. | The rule is silent about the cases without alarm.
+(x) L'allarme suona e tutti restano. | Premessa vera e conclusione falsa: l'unico modo di violare un «se».
+@ The alarm sounds and everyone stays. | True premise and false conclusion: the only way to violate an "if".
+( ) L'allarme tace e tutti restano. | Qui la regola è rispettata.
+@ The alarm is silent and everyone stays. | Here the rule is respected.
+:::
+::: domanda Valido e vero ¦ Valid and true
+Un ragionamento valido porta a una conclusione falsa. Che cosa se ne ricava?
+@ A valid argument leads to a false conclusion. What do we gather from it?
+(x) Almeno una premessa è falsa. | È la contronominale di «premesse tutte vere, allora conclusione vera».
+@ At least one premise is false. | It is the contrapositive of "all premises true, then conclusion true".
+( ) Tutte le premesse sono false. | Ne basta una.
+@ All the premises are false. | One is enough.
+( ) Il ragionamento era in realtà sbagliato. | La validità è data; la colpa sta in ciò che è entrato.
+@ The argument was actually wrong. | Validity is given; the fault lies in what went in.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un ragionamento è valido se nessun mondo rende vere le premesse e falsa la conclusione.
+@ An argument is valid if no world makes the premises true and the conclusion false.
+- $p\to q$ si viola in un modo solo: $p$ vera e $q$ falsa.
+@ $p\to q$ is violated in one way only: $p$ true and $q$ false.
+- $p\to q$ equivale a $\lnot q\to\lnot p$; la conversa $q\to p$ è un'altra frase.
+@ $p\to q$ is equivalent to $\lnot q\to\lnot p$; the converse $q\to p$ is another sentence.
+- Sufficiente sta prima della freccia, necessaria sta dopo.
+@ Sufficient comes before the arrow, necessary comes after.
+:::
+**Dopo questa lezione**: [Connettivi e quantificatori](unit:logica-2).
+@ **After this lesson**: [Connectives and quantifiers](unit:logica-2).
+**Per approfondire**: R. Smullyan, *Qual è il titolo di questo libro?*; D. Velleman, *How to Prove It*, il primo capitolo.
+@ **Further reading**: R. Smullyan, *What Is the Name of This Book?*; D. Velleman, *How to Prove It*, chapter 1.

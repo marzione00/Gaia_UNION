@@ -1,0 +1,215 @@
+"""Le figure di logica e matematica discreta (3.8.0)."""
+
+import math
+
+from .base import T, cerchio, fig
+
+
+def riquadro(x, y, w, h, c='ax', spesso=2, **altro):
+    """Il contorno di un rettangolo dato da un vertice e dai lati."""
+    return dict(t='poly', pts=[[x, y], [x + w, y], [x + w, y + h], [x, y + h]], close=True, c=c, w=spesso, **altro)
+
+
+def scritta(x, y, s, c='ax', size=16, **altro):
+    return dict(t='text', p=[x, y], s=s, c=c, size=size, **altro)
+
+
+def nodo(x, y, s, c='ax', r=17, pieno='body', size=16, **altro):
+    """Un cerchio con il suo nome."""
+    return [
+        dict(t='circle', p=[x, y, r], c=pieno, **altro),
+        dict(t='poly', pts=cerchio(x, y, r), close=True, c=c, w=2.2, **altro),
+        scritta(x, y + 5.5, s, c, size, **altro),
+    ]
+
+
+def ramo(x1, y1, x2, y2, c='muted', w=2, r=17, **altro):
+    """Il tratto fra due nodi, da bordo a bordo."""
+    d = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / d, (y2 - y1) / d
+    p = [x1 + ux * r, y1 + uy * r, x2 - ux * r, y2 - uy * r]
+    return dict(t='line', p=[round(v, 1) for v in p], c=c, w=w, **altro)
+
+
+@fig
+def dentro(en):
+    q, p = cerchio(196, 122, 104), cerchio(172, 136, 54)
+    goccia = lambda x, y, c, k: dict(t='circle', p=[x, y, 4.5], c=c, parte=k)
+    it = [
+        riquadro(12, 10, 396, 224, 'force3', 2, parte='f'),
+        dict(t='poly', pts=q, close=True, c='force2', w=3, parte='q'),
+        dict(t='poly', pts=p, close=True, c='force', w=3, parte='p'),
+        scritta(172, 129, T(en, 'piove', 'rain'), 'force', 17, parte='p'),
+        scritta(196, 44, T(en, 'bagnata', 'wet'), 'force2', 17, parte='q'),
+        scritta(356, 38, T(en, 'asciutta', 'dry'), 'force3', 17, parte='f'),
+        goccia(158, 156, 'force', 'p'),
+        goccia(190, 152, 'force', 'p'),
+        goccia(262, 98, 'force2', 'q'),
+        goccia(258, 160, 'force2', 'q'),
+        goccia(346, 128, 'force3', 'f'),
+        goccia(62, 206, 'force3', 'f'),
+        scritta(322, 212, T(en, 'autobotte', 'water truck'), 'force2', 14, parte='q'),
+        dict(t='line', p=[290, 200, 264, 168], c='force2', w=1.4, dash=True, parte='q'),
+    ]
+    return dict(w=420, h=244, items=it)
+
+
+@fig
+def righeecolonne(en):
+    it = []
+    for ox, piene, c, k, titolo in (
+        (54, [(0, 1), (1, 3), (2, 0), (3, 1)], 'force', 'r', '∀x ∃y'),
+        (258, [(0, 2), (1, 2), (2, 2), (3, 2)], 'force2', 'c', '∃y ∀x'),
+    ):
+        lato, oy = 34, 56
+        it.append(scritta(ox + 2 * lato, 20, titolo, c, 18, parte=k))
+        for i in range(4):
+            it.append(scritta(ox - 16, oy + i * lato + 23, 'x' + '₁₂₃₄'[i], 'muted', 15))
+            it.append(scritta(ox + i * lato + 17, oy - 9, 'y' + '₁₂₃₄'[i], 'muted', 15))
+            for j in range(4):
+                it.append(riquadro(ox + j * lato, oy + i * lato, lato, lato, 'muted', 1.2))
+        for i, j in piene:
+            it.append(dict(t='rect', p=[ox + j * lato + 5, oy + i * lato + 5, lato - 10, lato - 10], c=c, parte=k))
+        if k == 'c':
+            it.append(riquadro(ox + 2 * lato - 3, oy - 3, lato + 6, 4 * lato + 6, c, 2.6, parte=k))
+    return dict(w=420, h=208, items=it)
+
+
+@fig
+def trestrade(en):
+    casella = lambda x, y, s, c, k, w=76: [
+        riquadro(x - w / 2, y - 20, w, 40, c, 2.2, parte=k),
+        scritta(x, y + 6, s, c, 18, i=True, parte=k),
+    ]
+    freccia = lambda x1, y1, x2, y2, c, k: dict(t='arrow', p=[x1, y1, x2, y2], c=c, w=3, parte=k)
+    it = [
+        *casella(150, 40, 'p', 'force', 'd'),
+        *casella(330, 40, 'q', 'force', 'd'),
+        freccia(192, 40, 286, 40, 'force', 'd'),
+        scritta(16, 45, T(en, 'diretta', 'direct'), 'force', 15, a='start', parte='d'),
+        *casella(150, 110, '¬p', 'force2', 'c'),
+        *casella(330, 110, '¬q', 'force2', 'c'),
+        freccia(288, 110, 194, 110, 'force2', 'c'),
+        scritta(16, 106, T(en, 'contro-', 'contra-'), 'force2', 15, a='start', parte='c'),
+        scritta(16, 124, T(en, 'nominale', 'positive'), 'force2', 15, a='start', parte='c'),
+        *casella(150, 180, 'p', 'force3', 'a'),
+        *casella(330, 180, '¬q', 'force3', 'a'),
+        freccia(192, 184, 224, 206, 'force3', 'a'),
+        freccia(288, 184, 256, 206, 'force3', 'a'),
+        dict(t='line', p=[228, 208, 252, 232], c='force4', w=4, parte='a'),
+        dict(t='line', p=[252, 208, 228, 232], c='force4', w=4, parte='a'),
+        scritta(16, 176, T(en, 'per', 'contra-'), 'force3', 15, a='start', parte='a'),
+        scritta(16, 194, T(en, 'assurdo', 'diction'), 'force3', 15, a='start', parte='a'),
+    ]
+    return dict(w=420, h=244, items=it)
+
+
+@fig
+def alberoricerca(en):
+    v, f = T(en, 'V', 'T'), 'F'
+    it = [
+        ramo(210, 32, 104, 108, 'force', 3, parte='v'),
+        ramo(210, 32, 300, 122, 'force2', 3, parte='f'),
+        *nodo(210, 32, 'a'),
+        scritta(140, 62, v, 'force', 18, parte='v'),
+        scritta(274, 62, f, 'force2', 18, parte='f'),
+        scritta(104, 114, 'c  ∧  ¬c', 'force4', 18, parte='x'),
+        dict(t='line', p=[90, 128, 118, 156], c='force4', w=4, parte='x'),
+        dict(t='line', p=[118, 128, 90, 156], c='force4', w=4, parte='x'),
+        scritta(104, 182, T(en, 'si torna indietro', 'go back'), 'force4', 14, parte='x'),
+        *nodo(300, 122, 'b', 'force2', parte='f'),
+        ramo(300, 122, 300, 188, 'force3', 3, parte='s'),
+        scritta(318, 160, v, 'force3', 18, parte='s'),
+        *nodo(300, 202, 'c', 'force3', parte='s'),
+        scritta(330, 207, v, 'force3', 18, parte='s'),
+        scritta(300, 242, T(en, 'soluzione', 'solution'), 'force3', 15, parte='s'),
+        dict(t='arrow', p=[148, 150, 226, 60], c='muted', w=1.6, dash=True, parte='x'),
+    ]
+    return dict(w=420, h=252, items=it)
+
+
+@fig
+def ottozone(en):
+    centri = {'A': (170, 100, 'force', 'a'), 'B': (250, 100, 'force2', 'b'), 'C': (210, 166, 'force3', 'c')}
+    zone = {
+        '100': (128, 84),
+        '010': (292, 84),
+        '001': (210, 212),
+        '110': (210, 70),
+        '101': (158, 146),
+        '011': (262, 146),
+        '111': (210, 122),
+        '000': (356, 226),
+    }
+    it = [dict(t='poly', pts=cerchio(x, y, 78), close=True, c=c, w=3, parte=k) for x, y, c, k in centri.values()]
+    it += [
+        scritta(84, 40, 'A', 'force', 22, i=True, parte='a'),
+        scritta(336, 40, 'B', 'force2', 22, i=True, parte='b'),
+        scritta(116, 228, 'C', 'force3', 22, i=True, parte='c'),
+    ]
+    it += [scritta(x, y + 6, z, 'ax' if z in ('110', '101', '111') else 'muted', 17) for z, (x, y) in zone.items()]
+    return dict(w=420, h=252, items=it)
+
+
+@fig
+def caselle(en):
+    colori = ['force', 'force2', 'force3']
+    x = lambda n: 34 + n * 44
+    cx = lambda r: 80 + r * 130
+    it = []
+    for n in range(9):
+        c = colori[n % 3]
+        it.append(dict(t='arrow', p=[x(n), 58, round(cx(n % 3) + (n // 3 - 1) * 26, 1), 142], c=c, w=2, parte='f'))
+        it += nodo(x(n), 40, str(n), c, parte='a')
+    for r in range(3):
+        it.append(riquadro(cx(r) - 52, 146, 104, 46, colori[r], 2.6, parte='q'))
+        it.append(scritta(cx(r), 175, '  '.join(str(r + 3 * k) for k in range(3)), colori[r], 18, parte='q'))
+        it.append(scritta(cx(r), 216, T(en, 'resto ', 'remainder ') + str(r), colori[r], 15, parte='q'))
+    return dict(w=420, h=230, items=it)
+
+
+@fig
+def diagonale(en):
+    righe = ['0110100', '1101001', '0001110', '1011010', '0100101', '1110011']
+    lato, ox, oy = 38, 84, 14
+    it = []
+    for i, r in enumerate(righe):
+        y = oy + i * 30
+        it.append(scritta(50, y + 20, 's' + '₀₁₂₃₄₅'[i], 'force2', 18, i=True, parte='r'))
+        for j, z in enumerate(r):
+            diag = i == j
+            x = ox + j * lato
+            if diag:
+                it.append(dict(t='poly', pts=cerchio(x + 19, y + 14, 14), close=True, c='force', w=2.6, parte='d'))
+            it.append(scritta(x + 19, y + 20, z, 'force' if diag else 'force2', 18, parte='d' if diag else 'r'))
+        it.append(scritta(ox + 7 * lato + 20, y + 18, '…', 'muted', 18))
+    y = oy + 6 * 30 + 14
+    it.append(dict(t='line', p=[36, y - 6, 384, y - 6], c='muted', w=1.4))
+    it.append(scritta(50, y + 20, 't', 'force3', 20, i=True, parte='t'))
+    for i, r in enumerate(righe):
+        it.append(scritta(ox + i * lato + 19, y + 20, '10'[int(r[i])], 'force3', 20, parte='t'))
+    it.append(scritta(ox + 6 * lato + 19, y + 18, '…', 'force3', 18, parte='t'))
+    return dict(w=420, h=240, items=it)
+
+
+@fig
+def divisori(en):
+    posti = {1: (210, 224), 2: (150, 164), 3: (270, 164), 4: (90, 100), 6: (210, 100), 12: (150, 36)}
+    parti = {
+        1: ('force', 'm'),
+        2: ('ax', 'i'),
+        3: ('ax', 'i'),
+        4: ('force4', 'n'),
+        6: ('force4', 'n'),
+        12: ('force2', 'x'),
+    }
+    tratti = [(1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)]
+    it = [ramo(*posti[a], *posti[b], 'force3', 2.6, 19, parte='i') for a, b in tratti]
+    it.append(dict(t='line', p=[112, 100, 188, 100], c='force4', w=1.8, dash=True, parte='n'))
+    for d, (x, y) in posti.items():
+        it += nodo(x, y, str(d), parti[d][0], 19, size=18, parte=parti[d][1])
+    it += [
+        scritta(182, 42, T(en, 'massimo', 'maximum'), 'force2', 15, a='start', parte='x'),
+        scritta(246, 230, T(en, 'minimo', 'minimum'), 'force', 15, a='start', parte='m'),
+    ]
+    return dict(w=420, h=256, items=it)

@@ -1,0 +1,297 @@
+unit: insiemi-e-relazioni-2
+titolo: Relazioni, funzioni, classi ¦ Relations, functions, classes
+sottotitolo: Dire chi è legato a chi, e riconoscere quando un legame divide tutti in gruppi ¦ Saying who is linked to whom, and recognising when a link splits everyone into groups
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Schede doppie in un archivio ¦ Duplicate cards in an archive
+Un ospedale ha cinque schede. La $1$ e la $2$ hanno lo stesso indirizzo di posta, la $2$ e la $3$ lo stesso telefono, la $4$ e la $5$ lo stesso codice cliente. Quante persone ci sono?
+@ A hospital has five cards. $1$ and $2$ have the same email address, $2$ and $3$ the same telephone, $4$ and $5$ the same customer code. How many people are there?
+:::
+Se condividere un dato vuol dire essere la stessa persona, le schede $1$ e $3$ vanno unite, anche se di comune hanno soltanto un'intermediaria. Il legame «hanno un dato in comune» unisce due schede alla volta. «Sono la stessa persona» divide tutte le schede in gruppi. Il primo è facile da controllare, il secondo è quello che serve, e passare dall'uno all'altro è un'operazione matematica precisa. Relazioni di questi due tipi compaiono ovunque: frazioni uguali scritte in modo diverso, ore che si ripetono, triangoli simili.
+@ If sharing a piece of data means being the same person, cards $1$ and $3$ must be merged, even though all they have in common is an intermediary. The link "they have a piece of data in common" joins two cards at a time. "They are the same person" splits all the cards into groups. The first is easy to check, the second is the one we need, and passing from one to the other is a precise mathematical operation. Relations of these two types appear everywhere: equal fractions written in different ways, hours that repeat, similar triangles.
+
+# idea
+::: idea Una relazione è una tabella di sì e no ¦ A relation is a table of yes and no
+Dare una relazione significa dire, per ogni coppia, se il legame c'è. Tutto ciò che si può chiedere sta nella tabella: se ognuno è legato a se stesso, se il legame è reciproco, se passa attraverso gli intermediari. Quando valgono tutte e tre le cose, l'insieme si divide in **classi**. Una **funzione** è un altro caso speciale: ogni elemento ha una freccia, e una sola.
+@ Giving a relation means saying, for every pair, whether the link is there. Everything that can be asked is in the table: whether each is linked to itself, whether the link is mutual, whether it passes through intermediaries. When all three things hold, the set splits into **classes**. A **function** is another special case: every element has one arrow, and only one.
+:::
+Smistare la posta è costruire una funzione: ogni lettera va in una casella, e una sola. Le lettere finite nella stessa casella formano una classe. Funzione e classi sono le due facce dello stesso gesto.
+@ Sorting the mail is building a function: every letter goes into one pigeonhole, and only one. The letters that end up in the same pigeonhole form a class. Function and classes are the two faces of the same gesture.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Lo smistamento parte da caselle già etichettate. Spesso si conosce soltanto il legame fra le lettere, e le caselle vanno scoperte.
+@ Sorting starts from pigeonholes that are already labelled. Often only the link between the letters is known, and the pigeonholes have to be discovered.
+- Un postino può sbagliare o esitare. Una funzione assegna la stessa casella ogni volta che la si interroga.
+@ A postman can make mistakes or hesitate. A function assigns the same pigeonhole every time it is asked.
+
+# esperimento
+::: previsione L'amico dell'amico ¦ The friend of a friend
+Quale di queste relazioni fra persone divide tutti in gruppi separati, senza sovrapposizioni?
+@ Which of these relations between people splits everyone into separate groups, without overlaps?
+( ) «È amico di»
+@ "Is a friend of"
+( ) «È più alto di»
+@ "Is taller than"
+(x) «È nato nello stesso anno di»
+@ "Was born in the same year as"
+( ) «Abita a meno di un chilometro da»
+@ "Lives less than one kilometre from"
+>>> esito
+Con lo stesso anno di nascita i gruppi sono le annate. L'amicizia e la vicinanza sono reciproche, e si perdono passando per un intermediario: l'amico del mio amico può essermi sconosciuto, e in fila lungo una strada ciascuno è vicino al prossimo, mentre il primo e l'ultimo sono lontani. «Più alto» passa per gli intermediari, e manca di reciprocità: invece di dividere, mette in fila.
+@ With the same year of birth the groups are the years. Friendship and closeness are mutual, and are lost through an intermediary: my friend's friend may be unknown to me, and in a line along a street each is close to the next, while the first and the last are far apart. "Taller" passes through intermediaries, and lacks reciprocity: instead of splitting, it lines people up.
+:::
+::: laboratorio relazioni
+{"vista":"proprieta","scelte":[{"nome":"⟦le cinque schede¦the five cards⟧","righe":["11000","11100","01100","00011","00011"],"nomi":["1","2","3","4","5"]},{"nome":"⟦stesso resto per 3¦same remainder by 3⟧","righe":["100100","010010","001001","100100","010010","001001"],"nomi":["1","2","3","4","5","6"]},{"nome":"⟦minore o uguale¦less than or equal⟧","righe":["1111","0111","0011","0001"],"nomi":["1","2","3","4"]}]}
+---
+Una casella accesa in riga $a$ e colonna $b$ è una freccia da $a$ a $b$. Nel primo esempio la relazione è riflessiva e simmetrica: che cosa le manca? Premi «transitiva» e guarda i colori. Poi prendi il secondo esempio e spegni una casella sola: quante proprietà si rompono?
+@ A lit box in row $a$ and column $b$ is an arrow from $a$ to $b$. In the first example the relation is reflexive and symmetric: what is it missing? Press "transitive" and look at the colours. Then take the second example and switch off a single box: how many properties break?
+:::
+Aggiungendo le frecce mancanti, le cinque schede si dividono in $\{1,2,3\}$ e $\{4,5\}$: due persone. L'operazione si chiama **chiusura transitiva**, e aggiunge soltanto ciò che è obbligatorio. Il secondo esempio ha già i suoi tre gruppi, i numeri con lo stesso resto. Il terzo è di un'altra specie, un ordine.
+@ By adding the missing arrows, the five cards split into $\{1,2,3\}$ and $\{4,5\}$: two people. The operation is called **transitive closure**, and it adds only what is compulsory. The second example already has its three groups, the numbers with the same remainder. The third is of another species, an order.
+
+# formalismo
+Una **relazione** fra $A$ e $B$ è un sottoinsieme $R$ di $A\times B$. Si scrive $a\,R\,b$ quando $(a,b)\in R$. Se $A=B$ si parla di relazione **su** $A$, e le proprietà da controllare sono quattro.
+@ A **relation** between $A$ and $B$ is a subset $R$ of $A\times B$. We write $a\,R\,b$ when $(a,b)\in R$. If $A=B$ we speak of a relation **on** $A$, and the properties to check are four.
+| Proprietà | Richiesta | Nella tabella |
+@ | Property | Requirement | In the table |
+|---|---|---|
+| riflessiva | $\forall a\;\;a\,R\,a$ | la diagonale è tutta accesa |
+@ | reflexive | $\forall a\;\;a\,R\,a$ | the diagonal is all lit |
+| simmetrica | $a\,R\,b\to b\,R\,a$ | la tabella è uguale alla sua specchiata |
+@ | symmetric | $a\,R\,b\to b\,R\,a$ | the table equals its mirror image |
+| antisimmetrica | $a\,R\,b\land b\,R\,a\to a=b$ | fuori dalla diagonale, mai una casella e la sua specchiata |
+@ | antisymmetric | $a\,R\,b\land b\,R\,a\to a=b$ | off the diagonal, never a box and its mirror image |
+| transitiva | $a\,R\,b\land b\,R\,c\to a\,R\,c$ | ogni percorso di due frecce ha la sua scorciatoia |
+@ | transitive | $a\,R\,b\land b\,R\,c\to a\,R\,c$ | every path of two arrows has its shortcut |
+::: definizione Equivalenza e classi ¦ Equivalence and classes
+Una relazione riflessiva, simmetrica e transitiva è una **relazione di equivalenza**, e si scrive $a\sim b$. La **classe** di $a$ è $[a]=\{x\in A : x\sim a\}$. L'insieme delle classi è il **quoziente** $A/{\sim}$.
+@ A reflexive, symmetric and transitive relation is an **equivalence relation**, written $a\sim b$. The **class** of $a$ is $[a]=\{x\in A : x\sim a\}$. The set of classes is the **quotient** $A/{\sim}$.
+:::
+::: legge Equivalenze e partizioni ¦ Equivalences and partitions
+Le classi di un'equivalenza coprono $A$, e due classi diverse sono prive di elementi in comune: formano una **partizione**. Viceversa, da ogni partizione nasce un'equivalenza, «stare nella stessa parte».
+@ The classes of an equivalence cover $A$, and two different classes have no elements in common: they form a **partition**. Conversely, from every partition an equivalence is born, "being in the same part".
+:::
+::: lettura Dai numeri ai resti ¦ From numbers to remainders
+{{fig:caselle}}
+---
+$$\parte{a}{A}\;\xrightarrow{\;\parte{f}{f}\;}\;\parte{q}{A/{\sim}}\qquad a\sim b\iff f(a)=f(b)$$
+[a] $A$ : i numeri da $0$ a $8$, ciascuno con la sua freccia
+@ the numbers from $0$ to $8$, each with its arrow
+[f] $f$ : la funzione che prende il resto nella divisione per $3$
+@ the function that takes the remainder on division by $3$
+[q] $A/{\sim}$ : le tre classi: chi finisce nella stessa casella è equivalente
+@ the three classes: whoever ends up in the same pigeonhole is equivalent
+:::
+Una **funzione** $f:A\to B$ è una relazione in cui ogni $a\in A$ ha **un solo** $b\in B$, che si scrive $f(a)$. Conviene guardare la stessa cosa dal lato dell'arrivo.
+@ A **function** $f:A\to B$ is a relation in which every $a\in A$ has **exactly one** $b\in B$, written $f(a)$. It is worth looking at the same thing from the arrival side.
+::: definizione Iniettiva, suriettiva, biunivoca ¦ Injective, surjective, bijective
+$f$ è **iniettiva** se su ogni $b$ arriva al più una freccia: $f(a)=f(a')\to a=a'$. È **suriettiva** se su ogni $b$ ne arriva almeno una. È **biunivoca** se ne arriva esattamente una; allora esiste l'**inversa** $f^{-1}:B\to A$, che percorre le frecce al contrario.
+@ $f$ is **injective** if at most one arrow arrives at every $b$: $f(a)=f(a')\to a=a'$. It is **surjective** if at least one arrives at every $b$. It is **bijective** if exactly one arrives; then the **inverse** $f^{-1}:B\to A$ exists, which travels the arrows backwards.
+:::
+::: laboratorio relazioni
+{"vista":"funzione","scelte":[{"nome":"⟦due frecce si incontrano¦two arrows meet⟧","righe":["100","001","001"],"x":["a","b","c"],"y":["1","2","3"]},{"nome":"⟦biunivoca¦bijective⟧","righe":["010","001","100"],"x":["a","b","c"],"y":["1","2","3"]},{"nome":"⟦quattro in tre caselle¦four into three⟧","righe":["100","010","001","010"],"x":["a","b","c","d"],"y":["1","2","3"]},{"nome":"⟦tre in quattro caselle¦three into four⟧","righe":["1000","0100","0001"],"x":["a","b","c"],"y":["1","2","3","4"]}]}
+---
+Nel terzo esempio prova a rendere la funzione iniettiva; nel quarto prova a renderla suriettiva. Perché è impossibile? Nel primo, sposta una freccia sola per ottenere una corrispondenza biunivoca.
+@ In the third example try to make the function injective; in the fourth try to make it surjective. Why is it impossible? In the first, move a single arrow to obtain a one-to-one correspondence.
+:::
+Fra insiemi finiti le frecce contano gli elementi. Una funzione iniettiva da $A$ a $B$ esiste soltanto se $|A|\le|B|$; una suriettiva, con $A$ non vuoto, soltanto se $|A|\ge|B|$. La prima osservazione, letta al contrario, è il **principio dei cassetti**: se gli oggetti sono più dei cassetti, in uno ce ne sono almeno due. Se $|A|=|B|$, iniettiva e suriettiva sono la stessa cosa. Nel mondo infinito questa coincidenza si rompe, ed è il tema della prossima lezione.
+@ Between finite sets the arrows count the elements. An injective function from $A$ to $B$ exists only if $|A|\le|B|$; a surjective one, with $A$ non-empty, only if $|A|\ge|B|$. The first observation, read backwards, is the **pigeonhole principle**: if there are more objects than drawers, in one there are at least two. If $|A|=|B|$, injective and surjective are the same thing. In the infinite world this coincidence breaks, and that is the theme of the next lesson.
+::: approfondimento Le frazioni sono classi ¦ Fractions are classes
+Che cos'è un mezzo? $\tfrac12$, $\tfrac24$ e $\tfrac{50}{100}$ sono scritture diverse, e nessuna ha diritto al titolo più delle altre. La matematica risponde così: si prendono tutte le coppie $(a,b)$ di interi con $b\neq0$, si dichiara $(a,b)\sim(c,d)$ quando $ad=bc$, e si chiama **numero razionale** una classe intera. Un mezzo è l'insieme di tutte le sue scritture. Per sommare due classi si sceglie una scrittura di ciascuna, si fa il conto, e si prende la classe del risultato. A questo punto c'è un controllo da fare, il più importante: cambiando le scritture scelte, il risultato deve cadere nella stessa classe. Si dice che l'operazione è **ben definita**. Un esempio che fallisce: «sommare sopra e sotto», cioè $\tfrac ab\star\tfrac cd=\tfrac{a+c}{b+d}$, dà $\tfrac12\star\tfrac13=\tfrac25$ e $\tfrac24\star\tfrac13=\tfrac37$. Stessi numeri in entrata, uscite diverse: è un'operazione sulle scritture, e i numeri le sfuggono.
+@ What is one half? $\tfrac12$, $\tfrac24$ and $\tfrac{50}{100}$ are different notations, and none has more right to the title than the others. Mathematics answers as follows: take all the pairs $(a,b)$ of integers with $b\neq0$, declare $(a,b)\sim(c,d)$ when $ad=bc$, and call a whole class a **rational number**. One half is the set of all its notations. To add two classes choose a notation of each, do the sum, and take the class of the result. At this point there is a check to be made, the most important one: if the chosen notations change, the result must fall in the same class. We say that the operation is **well defined**. An example that fails: "adding above and below", that is $\tfrac ab\star\tfrac cd=\tfrac{a+c}{b+d}$, gives $\tfrac12\star\tfrac13=\tfrac25$ and $\tfrac24\star\tfrac13=\tfrac37$. Same numbers in, different ones out: it is an operation on notations, and numbers escape it.
+:::
+
+# dimostrazione
+**Le classi formano una partizione.** Per la riflessività $a\in[a]$, quindi le classi coprono $A$. Supponiamo che $[a]$ e $[b]$ abbiano un elemento comune $x$: $x\sim a$ e $x\sim b$. Per simmetria $a\sim x$, e per transitività $a\sim b$. Allora ogni $y\sim a$ soddisfa anche $y\sim b$, e viceversa: $[a]=[b]$. Due classi o sono disgiunte o coincidono. $\square$
+@ **The classes form a partition.** By reflexivity $a\in[a]$, so the classes cover $A$. Suppose that $[a]$ and $[b]$ have a common element $x$: $x\sim a$ and $x\sim b$. By symmetry $a\sim x$, and by transitivity $a\sim b$. Then every $y\sim a$ also satisfies $y\sim b$, and vice versa: $[a]=[b]$. Two classes are either disjoint or equal. $\square$
+**Il ritorno.** Data una partizione, sia $a\sim b$ quando stanno nella stessa parte. Ogni elemento sta con se stesso; se $a$ sta con $b$, $b$ sta con $a$; se $a$ sta con $b$ e $b$ con $c$, i tre sono nella stessa parte, perché $b$ ne ha una sola. $\square$
+@ **The way back.** Given a partition, let $a\sim b$ when they are in the same part. Every element is with itself; if $a$ is with $b$, $b$ is with $a$; if $a$ is with $b$ and $b$ with $c$, the three are in the same part, because $b$ has only one. $\square$
+**Finiti e con lo stesso numero.** Sia $|A|=|B|=n$ e $f$ iniettiva. Le immagini sono $n$ elementi distinti di $B$, che ne ha $n$: sono tutti, e $f$ è suriettiva. Viceversa, se $f$ è suriettiva e due elementi avessero la stessa immagine, le immagini sarebbero al più $n-1$. Assurdo. $\square$
+@ **Finite and equally many.** Let $|A|=|B|=n$ and $f$ injective. The images are $n$ distinct elements of $B$, which has $n$: they are all of them, and $f$ is surjective. Conversely, if $f$ is surjective and two elements had the same image, the images would be at most $n-1$. Absurd. $\square$
+
+# esempi
+::: esempio Quattro relazioni sotto esame ¦ Four relations under examination
+Sugli interi: $a\le b$; $a-b$ è pari; $a\cdot b>0$; $|a-b|\le1$.
+@ On the integers: $a\le b$; $a-b$ is even; $a\cdot b>0$; $|a-b|\le1$.
+**$a\le b$.** Riflessiva, transitiva, antisimmetrica: un ordine.
+@ **$a\le b$.** Reflexive, transitive, antisymmetric: an order.
+**$a-b$ pari.** Equivalenza con due classi, pari e dispari. Transitiva perché $(a-b)+(b-c)=a-c$.
+@ **$a-b$ even.** An equivalence with two classes, even and odd. Transitive because $(a-b)+(b-c)=a-c$.
+**$a\cdot b>0$.** Simmetrica e transitiva; cade la riflessività, per colpa dello $0$ soltanto. Tolto lo $0$, è un'equivalenza: positivi e negativi.
+@ **$a\cdot b>0$.** Symmetric and transitive; reflexivity fails, because of $0$ only. With $0$ removed, it is an equivalence: positive and negative.
+**$|a-b|\le1$.** Riflessiva e simmetrica. $1$ è legato a $2$, $2$ a $3$, e $1$ dista $2$ da $3$: manca la transitività.
+@ **$|a-b|\le1$.** Reflexive and symmetric. $1$ is linked to $2$, $2$ to $3$, and $1$ is at distance $2$ from $3$: transitivity is missing.
+:::
+::: esempio Una funzione che dimentica ¦ A function that forgets
+$f(x)=x^2$, considerata su insiemi diversi.
+@ $f(x)=x^2$, considered on different sets.
+**Da $\mathbb R$ a $\mathbb R$.** Né iniettiva, $f(2)=f(-2)$, né suriettiva: i negativi restano scoperti.
+@ **From $\mathbb R$ to $\mathbb R$.** Neither injective, $f(2)=f(-2)$, nor surjective: the negatives are left out.
+**Da $[0,\infty)$ a $[0,\infty)$.** Biunivoca, con inversa $\sqrt y$.
+@ **From $[0,\infty)$ to $[0,\infty)$.** Bijective, with inverse $\sqrt y$.
+**La morale.** Partenza e arrivo fanno parte della funzione. Cambiarli cambia le risposte, con la stessa formula.
+@ **The moral.** Domain and codomain are part of the function. Changing them changes the answers, with the same formula.
+:::
+::: esempio Impronte di file ¦ File fingerprints
+Un programma calcola per ogni file un'impronta di $256$ bit. Può essere iniettiva?
+@ A program computes a fingerprint of $256$ bits for every file. Can it be injective?
+**Contare.** Le impronte sono $2^{256}$, i file possibili senza limite. Per il principio dei cassetti esistono file diversi con la stessa impronta.
+@ **Counting.** The fingerprints are $2^{256}$, the possible files unlimited. By the pigeonhole principle there are different files with the same fingerprint.
+**Perché funziona lo stesso.** Trovarne due richiede, per una buona funzione, un numero di tentativi dell'ordine di $2^{128}$: nessuno ci è mai riuscito.
+@ **Why it works all the same.** Finding two of them requires, for a good function, a number of attempts of the order of $2^{128}$: nobody has ever succeeded.
+**La lezione.** La logica dice che la collisione esiste. La sicurezza sta nel costo di trovarla, che è un'altra questione.
+@ **The lesson.** Logic says that the collision exists. Security lies in the cost of finding it, which is another matter.
+:::
+Il programma prende i legami fra le schede e unisce i gruppi un legame alla volta, invece di calcolare tutta la chiusura.
+@ The program takes the links between the cards and merges the groups one link at a time, instead of computing the whole closure.
+```python Dai legami alle classi ¦ From links to classes
+def ⟦classi(elementi, legami¦classes(elements, links⟧):
+    ⟦capo¦head⟧ = {x: x for x in ⟦elementi¦elements⟧}
+
+    def ⟦trova¦find⟧(x):
+        while ⟦capo¦head⟧[x] != x:
+            x = ⟦capo¦head⟧[x]
+        return x
+
+    for a, b in ⟦legami¦links⟧:
+        ⟦capo[trova(a)] = trova¦head[find(a)] = find⟧(b)
+    ⟦gruppi¦groups⟧ = {}
+    for x in ⟦elementi¦elements⟧:
+        ⟦gruppi¦groups⟧.setdefault(⟦trova¦find⟧(x), []).append(x)
+    return sorted(⟦gruppi¦groups⟧.values())
+
+print(⟦classi¦classes⟧(range(1, 6), [(1, 2), (2, 3), (4, 5)]))
+print(⟦classi¦classes⟧(range(12), [(n, (n + 4) % 12) for n in range(12)]))
+>>> uscita
+[[1, 2, 3], [4, 5]]
+[[0, 4, 8], [1, 5, 9], [2, 6, 10], [3, 7, 11]]
+```
+Ogni gruppo ha un capo, e unire due gruppi significa far puntare un capo all'altro. Nella seconda riga ogni ora è legata a quella che viene quattro ore dopo: le dodici ore si dividono in quattro classi da tre.
+@ Every group has a head, and merging two groups means making one head point to the other. In the second line every hour is linked to the one four hours later: the twelve hours split into four classes of three.
+
+# errori
+::: errore Dedurre la riflessività dalle altre due ¦ Deducing reflexivity from the other two
+«Se $a\,R\,b$, per simmetria $b\,R\,a$, per transitività $a\,R\,a$.» Il passaggio richiede che un $b$ legato ad $a$ esista. Un elemento isolato può restare fuori anche da se stesso, come lo $0$ in $a\cdot b>0$.
+@ "If $a\,R\,b$, by symmetry $b\,R\,a$, by transitivity $a\,R\,a$." The step requires that some $b$ linked to $a$ exists. An isolated element may be unrelated even to itself, like $0$ in $a\cdot b>0$.
+:::
+::: errore Prendere antisimmetrica per il contrario di simmetrica ¦ Taking antisymmetric for the opposite of symmetric
+L'uguaglianza ha tutte e due le proprietà. Una relazione con una coppia reciproca e una a senso unico le ha perse entrambe.
+@ Equality has both properties. A relation with one mutual pair and one one-way pair has lost both.
+:::
+::: errore Scambiare le due condizioni ¦ Swapping the two conditions
+«Ogni $x$ ha un solo $y$» è la definizione di funzione; «ogni $y$ ha al più un $x$» è l'iniettività. L'inversa esiste quando la relazione rovesciata è a sua volta una funzione.
+@ "Every $x$ has exactly one $y$" is the definition of function; "every $y$ has at most one $x$" is injectivity. The inverse exists when the reversed relation is itself a function.
+:::
+
+# esercizi
+::: esercizio Controllare una tabella ¦ Checking a table [base]
+Su $\{1,2,3\}$ sia $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Quali proprietà ha? Quali coppie aggiungere per farne un'equivalenza?
+@ On $\{1,2,3\}$ let $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Which properties does it have? Which pairs must be added to make it an equivalence?
+>>> soluzione
+**Le proprietà.** Riflessiva. Per la simmetria manca $(3,2)$. Per la transitività, da $(1,2)$ e $(2,3)$, manca $(1,3)$. L'antisimmetria cade su $(1,2)$ e $(2,1)$.
+@ **The properties.** Reflexive. For symmetry $(3,2)$ is missing. For transitivity, from $(1,2)$ and $(2,3)$, $(1,3)$ is missing. Antisymmetry fails on $(1,2)$ and $(2,1)$.
+---
+**La chiusura.** Si aggiungono $(3,2)$, $(1,3)$ e $(3,1)$: sono tutte le coppie, e la classe è una sola.
+@ **The closure.** Add $(3,2)$, $(1,3)$ and $(3,1)$: they are all the pairs, and there is a single class.
+:::
+::: esercizio Che tipo di funzione ¦ What type of function [base]
+Di' se sono iniettive, suriettive o biunivoche da $\mathbb Z$ a $\mathbb Z$: $n\mapsto n+3$; $n\mapsto 2n$; $n\mapsto\lfloor n/2\rfloor$ (la parte intera).
+@ Say whether they are injective, surjective or bijective from $\mathbb Z$ to $\mathbb Z$: $n\mapsto n+3$; $n\mapsto 2n$; $n\mapsto\lfloor n/2\rfloor$ (the integer part).
+>>> soluzione
+**$n+3$.** Biunivoca, con inversa $n-3$.
+@ **$n+3$.** Bijective, with inverse $n-3$.
+---
+**$2n$.** Iniettiva; i dispari restano scoperti.
+@ **$2n$.** Injective; the odd numbers are left out.
+---
+**$\lfloor n/2\rfloor$.** Suriettiva, perché $k$ è raggiunto da $2k$; anche $2k+1$ ci arriva, quindi l'iniettività manca.
+@ **$\lfloor n/2\rfloor$.** Surjective, because $k$ is reached from $2k$; $2k+1$ gets there too, so injectivity is missing.
+:::
+::: esercizio Rette parallele ¦ Parallel lines [medio]
+Fra le rette del piano, «avere la stessa direzione» è un'equivalenza? E «essere perpendicolari»? Descrivi le classi.
+@ Among the lines of the plane, is "having the same direction" an equivalence? And "being perpendicular"? Describe the classes.
+>>> soluzione
+**La stessa direzione.** Sì. Una classe è un fascio di rette parallele, e corrisponde a un angolo in $[0,\pi)$: il quoziente si può pensare come l'insieme delle direzioni.
+@ **The same direction.** Yes. A class is a bundle of parallel lines, and corresponds to an angle in $[0,\pi)$: the quotient can be thought of as the set of directions.
+---
+**Perpendicolari.** Soltanto simmetrica. Nessuna retta è perpendicolare a se stessa, e due perpendicolari a una terza sono parallele.
+@ **Perpendicular.** Only symmetric. No line is perpendicular to itself, and two perpendiculars to a third are parallel.
+:::
+::: esercizio Contare le equivalenze ¦ Counting equivalences [medio]
+Quante relazioni di equivalenza esistono su un insieme di $3$ elementi? E su uno di $4$?
+@ How many equivalence relations are there on a set of $3$ elements? And on one of $4$?
+>>> soluzione
+**Si contano le partizioni.** Con $3$: una parte sola, $1$ modo; una coppia e un singolo, $3$ modi; tre singoli, $1$. In tutto $5$.
+@ **Count the partitions.** With $3$: a single part, $1$ way; a pair and a single, $3$ ways; three singles, $1$. In all $5$.
+---
+**Con $4$.** Tutti insieme $1$; tre e uno $4$; due coppie $3$; una coppia e due singoli $6$; quattro singoli $1$. In tutto $15$.
+@ **With $4$.** All together $1$; three and one $4$; two pairs $3$; a pair and two singles $6$; four singles $1$. In all $15$.
+---
+**Il confronto.** Le relazioni su $4$ elementi sono $2^{16}=65\,536$: le equivalenze sono rarissime.
+@ **The comparison.** The relations on $4$ elements are $2^{16}=65\,536$: equivalences are extremely rare.
+:::
+::: esercizio Cassetti nascosti ¦ Hidden drawers [avanzato]
+Dimostra che fra $n+1$ numeri interi qualsiasi ce ne sono sempre due la cui differenza è divisibile per $n$.
+@ Prove that among any $n+1$ integers there are always two whose difference is divisible by $n$.
+>>> soluzione
+**I cassetti.** La funzione $f(a)=$ resto di $a$ diviso $n$ ha $n$ valori possibili, da $0$ a $n-1$.
+@ **The drawers.** The function $f(a)=$ remainder of $a$ divided by $n$ has $n$ possible values, from $0$ to $n-1$.
+---
+**Gli oggetti.** I numeri sono $n+1$, più dei cassetti: $f$ manca di iniettività su di essi, e due numeri $a,b$ hanno lo stesso resto $r$.
+@ **The objects.** The numbers are $n+1$, more than the drawers: $f$ fails to be injective on them, and two numbers $a,b$ have the same remainder $r$.
+---
+**La conclusione.** $a=nh+r$ e $b=nk+r$, quindi $a-b=n(h-k)$. $\square$
+@ **The conclusion.** $a=nh+r$ and $b=nk+r$, hence $a-b=n(h-k)$. $\square$
+:::
+
+# domande
+::: domanda Che cosa manca ¦ What is missing
+«$x$ e $y$ hanno almeno un genitore in comune.» Fra le persone, perché manca di essere un'equivalenza?
+@ "$x$ and $y$ have at least one parent in common." Among people, why does it fail to be an equivalence?
+( ) Manca la riflessività. | Ognuno ha i propri genitori in comune con se stesso.
+@ Reflexivity is missing. | Everyone has their own parents in common with themselves.
+( ) Manca la simmetria. | Avere qualcosa in comune è reciproco.
+@ Symmetry is missing. | Having something in common is mutual.
+(x) Manca la transitività. | Un fratellastro per parte di madre e uno per parte di padre possono essere estranei fra loro.
+@ Transitivity is missing. | A half-sibling on the mother's side and one on the father's side may be unrelated.
+:::
+::: domanda Leggere le frecce ¦ Reading the arrows
+Una funzione da un insieme di $5$ elementi a uno di $5$ è suriettiva. Allora:
+@ A function from a set of $5$ elements to one of $5$ is surjective. Then:
+(x) È anche iniettiva. | Con lo stesso numero finito di elementi le due cose coincidono.
+@ It is also injective. | With the same finite number of elements the two things coincide.
+( ) Può raggiungere uno stesso elemento due volte. | Le frecce sono cinque: una sprecata lascerebbe scoperto qualcuno.
+@ It may reach the same element twice. | The arrows are five: one wasted would leave someone out.
+( ) Serve la formula per saperlo. | Basta contare.
+@ We need the formula to know. | Counting is enough.
+:::
+::: domanda Dove finiscono le classi ¦ Where the classes end up
+Su un insieme con $12$ elementi c'è un'equivalenza, e una classe ha $5$ elementi. Che cosa è certo?
+@ On a set with $12$ elements there is an equivalence, and one class has $5$ elements. What is certain?
+( ) Tutte le classi hanno $5$ elementi. | Le classi possono avere grandezze diverse, e $12$ è privo del fattore $5$.
+@ All classes have $5$ elements. | The classes may have different sizes, and $12$ has no factor $5$.
+( ) Le classi sono almeno tre. | Potrebbero essere due, da $5$ e da $7$.
+@ There are at least three classes. | They could be two, of $5$ and of $7$.
+(x) Le altre classi contengono in tutto $7$ elementi. | Le classi sono disgiunte e coprono l'insieme.
+@ The other classes contain $7$ elements in all. | The classes are disjoint and cover the set.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una relazione è un insieme di coppie, cioè una tabella di sì e no.
+@ A relation is a set of pairs, that is a table of yes and no.
+- Riflessiva, simmetrica, transitiva: è un'equivalenza, e divide in classi.
+@ Reflexive, symmetric, transitive: it is an equivalence, and splits into classes.
+- Funzione: una freccia per ciascuno. Iniettiva, suriettiva, biunivoca si leggono all'arrivo.
+@ Function: one arrow each. Injective, surjective, bijective are read at the arrival.
+- Più oggetti che cassetti: in uno ce ne sono almeno due.
+@ More objects than drawers: in one there are at least two.
+:::
+**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1).
+@ **Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1).
+**Dopo questa lezione**: [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
+@ **After this lesson**: [How many infinities](unit:insiemi-e-relazioni-3), [Clock arithmetic](unit:aritmetica-modulare-1).
+**Per approfondire**: P. Halmos, *Teoria elementare degli insiemi*, i capitoli da 6 a 8; K. Rosen, *Discrete Mathematics and Its Applications*.
+@ **Further reading**: P. Halmos, *Naive Set Theory*, sections 6 to 8; K. Rosen, *Discrete Mathematics and Its Applications*.

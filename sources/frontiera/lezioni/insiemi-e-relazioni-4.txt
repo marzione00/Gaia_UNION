@@ -1,0 +1,303 @@
+unit: insiemi-e-relazioni-4
+titolo: Basi di dati, ordini, paradossi ¦ Databases, orders, paradoxes
+sottotitolo: Le relazioni al lavoro: interrogare tabelle, mettere in fila compiti, scoprire i limiti della parola «insieme» ¦ Relations at work: querying tables, lining up tasks, discovering the limits of the word "set"
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema In quale ordine si installa ¦ In what order to install
+Un programma ha bisogno di sei componenti. La grafica richiede la libreria matematica e il sistema a finestre; il sistema a finestre richiede il nucleo; anche la matematica richiede il nucleo; l'applicazione richiede la grafica e la rete; la rete richiede il nucleo. In quale ordine installarli?
+@ A program needs six components. Graphics requires the mathematics library and the window system; the window system requires the core; mathematics too requires the core; the application requires graphics and the network; the network requires the core. In what order should they be installed?
+:::
+Il nucleo va per primo e l'applicazione per ultima. Fra matematica e finestre, invece, l'ordine è indifferente: nessuna delle due ha bisogno dell'altra. Le precedenze formano una relazione che mette in fila alcune coppie e lascia libere altre. Relazioni come questa governano compilazioni, cantieri, piani di studio. Altre relazioni, fatte di righe e colonne, sono ciò che una base di dati custodisce. Le proprietà studiate nelle lezioni precedenti dicono che cosa si può chiedere loro.
+@ The core goes first and the application last. Between mathematics and windows, on the other hand, the order is irrelevant: neither needs the other. The precedences form a relation that lines up some pairs and leaves others free. Relations like this govern compilations, building sites, study plans. Other relations, made of rows and columns, are what a database keeps. The properties studied in the previous lessons say what can be asked of them.
+
+# idea
+::: idea Prima si scrive la relazione, poi la si interroga ¦ First write the relation, then question it
+Una tabella è un insieme di righe, e ogni riga è una frase vera: «Ada ha preso $28$ in fisica». Le domande sono operazioni fra insiemi: scegliere righe, tenere colonne, unire tabelle che hanno una colonna in comune. Un ordine è una tabella con due colonne, «viene prima» e «viene dopo», e la domanda è come disporre tutti senza violarla.
+@ A table is a set of rows, and every row is a true sentence: "Ada got $28$ in physics". Questions are operations between sets: choosing rows, keeping columns, joining tables that have a column in common. An order is a table with two columns, "comes before" and "comes after", and the question is how to arrange everyone without violating it.
+:::
+Vestirsi al mattino è un ordine parziale. Le calze vengono prima delle scarpe, la camicia prima della giacca, e fra calze e camicia ciascuno fa come vuole. Le mattine corrette sono molte, e quelle sbagliate si riconoscono subito.
+@ Getting dressed in the morning is a partial order. Socks come before shoes, the shirt before the jacket, and between socks and shirt everyone does as they please. The correct mornings are many, and the wrong ones are recognised at once.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I vestiti si vedono, e un ordine impossibile salta all'occhio. Fra migliaia di componenti un ciclo di richieste, $A$ chiede $B$ che chiede $C$ che chiede $A$, si nasconde bene, e va cercato con un algoritmo.
+@ Clothes are visible, and an impossible order is obvious. Among thousands of components a cycle of requests, $A$ asks for $B$ which asks for $C$ which asks for $A$, hides well, and must be looked for with an algorithm.
+- Ogni guardaroba è un insieme senza sorprese. Lasciando formare insiemi con qualunque descrizione, invece, si arriva a una contraddizione, e la fine della lezione la mostra.
+@ Every wardrobe is a set without surprises. If sets may be formed with any description whatsoever, however, we reach a contradiction, and the end of the lesson shows it.
+
+# esperimento
+::: previsione Quante file possibili ¦ How many possible lines
+I sei componenti del problema si possono installare in molti ordini corretti. Quanti?
+@ The six components of the problem can be installed in many correct orders. How many?
+( ) $1$
+@ $1$
+( ) $2$
+@ $2$
+(x) $8$
+@ $8$
+( ) $720$
+@ $720$
+>>> esito
+Nucleo al primo posto e applicazione all'ultimo. In mezzo ci sono matematica, finestre, grafica e rete, con la grafica dopo matematica e finestre. Senza la rete gli ordini sono due; la rete si può inserire in ciascuno dei quattro posti: $2\cdot 4=8$. Senza vincoli sarebbero $6!=720$.
+@ The core in first place and the application in last. In between are mathematics, windows, graphics and network, with graphics after mathematics and windows. Without the network the orders are two; the network can be inserted in each of the four places: $2\cdot 4=8$. Without constraints they would be $6!=720$.
+:::
+::: laboratorio relazioni
+{"vista":"proprieta","scelte":[{"nome":"⟦le richieste dirette¦the direct requests⟧","righe":["011100","000010","000010","000001","000001","000000"],"nomi":["N","M","F","R","G","A"]},{"nome":"⟦divide¦divides⟧","righe":["111111","010111","001011","000101","000011","000001"],"nomi":["1","2","3","4","6","12"]},{"nome":"⟦un ciclo¦a cycle⟧","righe":["1100","0110","1010","0001"],"nomi":["A","B","C","D"]}]}
+---
+Una freccia da $a$ a $b$ dice che $a$ viene prima di $b$. Nel primo esempio $N$ è il nucleo, $M$ la matematica, $F$ le finestre, $R$ la rete, $G$ la grafica, $A$ l'applicazione. Aggiungi ciò che manca per la riflessività e per la transitività: compare una fila possibile. Fai lo stesso con il ciclo: perché l'antisimmetria si rompe?
+@ An arrow from $a$ to $b$ says that $a$ comes before $b$. In the first example $N$ is the core, $M$ mathematics, $F$ windows, $R$ the network, $G$ graphics, $A$ the application. Add what is missing for reflexivity and transitivity: a possible line appears. Do the same with the cycle: why does antisymmetry break?
+:::
+La chiusura trasforma le richieste dirette in quelle complete: l'applicazione ha bisogno del nucleo anche se nessuno l'ha scritto. Nel ciclo la chiusura aggiunge le frecce di ritorno, e $A$ verrebbe prima e dopo $B$. Un ciclo di precedenze è un ordine impossibile, e il laboratorio lo segnala con una coppia reciproca.
+@ The closure turns the direct requests into the complete ones: the application needs the core even though nobody wrote it down. In the cycle the closure adds the return arrows, and $A$ would come both before and after $B$. A cycle of precedences is an impossible order, and the laboratory signals it with a mutual pair.
+
+# formalismo
+**Le tabelle.** Una relazione può avere più di due colonne: un insieme di terne, di quaterne. Edgar Codd propose nel 1970 di vedere così le basi di dati, e di interrogarle con poche operazioni.
+@ **Tables.** A relation can have more than two columns: a set of triples, of quadruples. Edgar Codd proposed in 1970 to see databases this way, and to query them with a few operations.
+| Operazione | Simbolo | Che cosa fa | In SQL |
+@ | Operation | Symbol | What it does | In SQL |
+|---|---|---|---|
+| selezione | $\sigma_{c}(R)$ | tiene le righe che soddisfano $c$ | `WHERE` |
+@ | selection | $\sigma_{c}(R)$ | keeps the rows that satisfy $c$ | `WHERE` |
+| proiezione | $\pi_{X}(R)$ | tiene le colonne in $X$, senza doppioni | `SELECT DISTINCT` |
+@ | projection | $\pi_{X}(R)$ | keeps the columns in $X$, without duplicates | `SELECT DISTINCT` |
+| giunzione | $R\bowtie S$ | unisce le righe che coincidono nelle colonne comuni | `JOIN` |
+@ | join | $R\bowtie S$ | merges the rows that agree on the common columns | `JOIN` |
+| unione, differenza | $\cup$, $\setminus$ | fra tabelle con le stesse colonne | `UNION`, `EXCEPT` |
+@ | union, difference | $\cup$, $\setminus$ | between tables with the same columns | `UNION`, `EXCEPT` |
+Ogni operazione prende tabelle e restituisce una tabella, quindi le domande si compongono come formule. «I nomi di chi ha superato fisica» è $\pi_{\text{nome}}\big(\sigma_{\text{corso}=\text{fisica}}(\text{Studenti}\bowtie\text{Esami})\big)$.
+@ Every operation takes tables and returns a table, so questions are composed like formulas. "The names of those who passed physics" is $\pi_{\text{name}}\big(\sigma_{\text{course}=\text{physics}}(\text{Students}\bowtie\text{Exams})\big)$.
+**Gli ordini.** Il confronto fra due elementi può mancare, e la definizione ne tiene conto.
+@ **Orders.** The comparison between two elements may be missing, and the definition takes this into account.
+::: definizione Ordine parziale e totale ¦ Partial and total order
+Una relazione riflessiva, antisimmetrica e transitiva su $A$ è un **ordine parziale**, e si scrive $a\preceq b$. Se inoltre due elementi qualsiasi sono confrontabili, $a\preceq b$ oppure $b\preceq a$, l'ordine è **totale**.
+@ A reflexive, antisymmetric and transitive relation on $A$ is a **partial order**, written $a\preceq b$. If moreover any two elements are comparable, $a\preceq b$ or $b\preceq a$, the order is **total**.
+:::
+I numeri con $\le$ hanno un ordine totale. L'inclusione $\subseteq$ fra insiemi e la divisibilità fra numeri sono ordini parziali: $\{1\}$ e $\{2\}$ sono inconfrontabili, e così $4$ e $6$.
+@ The numbers with $\le$ have a total order. Inclusion $\subseteq$ between sets and divisibility between numbers are partial orders: $\{1\}$ and $\{2\}$ are incomparable, and so are $4$ and $6$.
+::: lettura I divisori di dodici ¦ The divisors of twelve
+{{fig:divisori}}
+---
+$$\parte{m}{1}\;\mid\;\parte{i}{2}\;\mid\;\parte{i}{6}\;\mid\;\parte{x}{12}\qquad\parte{n}{4\nmid 6,\;\;6\nmid 4}$$
+[m] $1$ : il **minimo**: divide tutti
+@ the **minimum**: it divides them all
+[x] $12$ : il **massimo**: è multiplo di tutti
+@ the **maximum**: it is a multiple of them all
+[i] $2\mid6$ : un tratto unisce due elementi se il primo precede il secondo e nessuno sta in mezzo; il resto si ottiene salendo
+@ a stroke joins two elements if the first precedes the second and none lies in between; the rest is obtained by climbing
+[n] $4,6$ : nessuna salita li collega: sono inconfrontabili
+@ no climb connects them: they are incomparable
+:::
+Un elemento è **minimale** se nessun altro lo precede. Di minimali ce ne possono essere molti, mentre il minimo, che precede tutti, è al più uno. Fra i divisori di $12$ diversi da $1$, i minimali sono $2$ e $3$, e il minimo manca.
+@ An element is **minimal** if no other precedes it. There can be many minimal elements, while the minimum, which precedes all, is at most one. Among the divisors of $12$ other than $1$, the minimal ones are $2$ and $3$, and the minimum is missing.
+::: legge Ordinamento topologico ¦ Topological sorting
+Ogni ordine parziale su un insieme finito si può estendere a un ordine totale: si sceglie un elemento minimale, lo si mette in fila, lo si toglie, e si ripete.
+@ Every partial order on a finite set can be extended to a total order: choose a minimal element, put it in the line, remove it, and repeat.
+:::
+::: approfondimento L'insieme che non può esistere ¦ The set that cannot exist
+Per Cantor un insieme era una raccolta qualsiasi di oggetti descritti da una proprietà. Nel 1901 Bertrand Russell provò la proprietà «non appartenere a se stesso». Sia $R=\{x : x\notin x\}$. $R$ appartiene a $R$? Se sì, deve soddisfare la proprietà, e quindi $R\notin R$. Se no, la soddisfa, e quindi $R\in R$. In breve $R\in R\leftrightarrow R\notin R$, una contraddizione. È il ragionamento della diagonale rivolto contro l'insieme di tutti gli insiemi. Il rimedio, costruito da Zermelo e da altri nei primi decenni del Novecento, è limitare le regole di formazione: una proprietà può **ritagliare** un insieme da uno già dato, $\{x\in A : P(x)\}$, e da sola è insufficiente a crearne uno. Con questa cautela il ragionamento di Russell cambia natura: dimostra che $\{x\in A : x\notin x\}$ sta fuori da $A$, quindi che nessun insieme contiene tutto. Una contraddizione è diventata un teorema.
+@ For Cantor a set was any collection of objects described by a property. In 1901 Bertrand Russell tried the property "not belonging to itself". Let $R=\{x : x\notin x\}$. Does $R$ belong to $R$? If yes, it must satisfy the property, and hence $R\notin R$. If no, it satisfies it, and hence $R\in R$. In short $R\in R\leftrightarrow R\notin R$, a contradiction. It is the diagonal argument turned against the set of all sets. The remedy, built by Zermelo and others in the first decades of the twentieth century, is to limit the rules of formation: a property can **carve out** a set from one already given, $\{x\in A : P(x)\}$, and by itself is insufficient to create one. With this caution Russell's argument changes nature: it proves that $\{x\in A : x\notin x\}$ is outside $A$, hence that no set contains everything. A contradiction has become a theorem.
+:::
+
+# dimostrazione
+**Un minimale esiste sempre.** Sia $A$ un insieme finito con almeno un elemento, dotato di un ordine parziale. Si parte da $a_0$ qualsiasi. Se ha un predecessore diverso da sé, si passa a quello, e così via: $a_0\succ a_1\succ a_2\succ\dots$ Gli elementi incontrati sono tutti diversi: se uno tornasse, per transitività precederebbe e seguirebbe il vicino, contro l'antisimmetria. $A$ è finito, quindi il cammino si ferma, e si ferma in un minimale. $\square$
+@ **A minimal element always exists.** Let $A$ be a finite set with at least one element, equipped with a partial order. Start from any $a_0$. If it has a predecessor other than itself, move to that one, and so on: $a_0\succ a_1\succ a_2\succ\dots$ The elements met are all different: if one came back, by transitivity it would precede and follow its neighbour, against antisymmetry. $A$ is finite, so the walk stops, and it stops at a minimal element. $\square$
+**L'ordinamento è corretto.** Ogni elemento entra in fila quando è minimale fra i rimasti, cioè quando tutti i suoi predecessori sono già entrati. Quindi $a\preceq b$ con $a\neq b$ implica che $a$ sta prima di $b$. $\square$
+@ **The sorting is correct.** Every element enters the line when it is minimal among those left, that is when all its predecessors have already entered. Hence $a\preceq b$ with $a\neq b$ implies that $a$ comes before $b$. $\square$
+
+# esempi
+::: esempio Interrogare due tabelle ¦ Querying two tables
+Studenti $=\{(1,\text{Ada}),(2,\text{Bo}),(3,\text{Cy})\}$, Esami $=\{(1,\text{F},28),(1,\text{M},30),(2,\text{M},24)\}$. Chi ha dato matematica e mai fisica?
+@ Students $=\{(1,\text{Ada}),(2,\text{Bo}),(3,\text{Cy})\}$, Exams $=\{(1,\text{F},28),(1,\text{M},30),(2,\text{M},24)\}$. Who has taken mathematics and never physics?
+**Due selezioni.** Codici con M: $\{1,2\}$. Codici con F: $\{1\}$.
+@ **Two selections.** Codes with M: $\{1,2\}$. Codes with F: $\{1\}$.
+**La differenza.** $\{1,2\}\setminus\{1\}=\{2\}$, e la giunzione con gli studenti dà Bo.
+@ **The difference.** $\{1,2\}\setminus\{1\}=\{2\}$, and the join with the students gives Bo.
+**La scorciatoia sbagliata.** Selezionare le righe con corso diverso da F terrebbe $(1,\text{M},30)$, quindi anche Ada. «Mai» riguarda tutte le righe di uno studente, e una riga alla volta è impossibile vederlo.
+@ **The wrong shortcut.** Selecting the rows with course other than F would keep $(1,\text{M},30)$, hence Ada too. "Never" concerns all the rows of a student, and one row at a time it is impossible to see.
+:::
+::: esempio Quanto è lunga una giunzione ¦ How long a join is
+Una tabella di $1000$ clienti e una di $50\,000$ ordini, ciascuno con il codice del suo cliente.
+@ A table of $1000$ customers and one of $50\,000$ orders, each with the code of its customer.
+**Prodotto e giunzione.** $1000\times50\,000$ coppie, cinquanta milioni. Quelle che coincidono nel codice sono $50\,000$: ogni ordine trova un solo cliente, perché da ordine a cliente c'è una **funzione**.
+@ **Product and join.** $1000\times50\,000$ pairs, fifty million. Those that agree on the code are $50\,000$: every order finds a single customer, because from order to customer there is a **function**.
+**La chiave.** Una colonna che identifica le righe si chiama chiave: su di essa la proiezione è iniettiva.
+@ **The key.** A column that identifies the rows is called a key: on it the projection is injective.
+**Se la chiave manca.** Due clienti con lo stesso codice raddoppierebbero le righe dei loro ordini, e i totali sarebbero sbagliati in silenzio.
+@ **If the key is missing.** Two customers with the same code would double the rows of their orders, and the totals would be silently wrong.
+:::
+::: esempio Le mattine corrette ¦ The correct mornings
+Calze prima di scarpe, camicia prima di giacca: in quanti ordini ci si può vestire?
+@ Socks before shoes, shirt before jacket: in how many orders can one get dressed?
+**Tutti gli ordini.** $4!=24$.
+@ **All the orders.** $4!=24$.
+**Le simmetrie.** In metà degli ordini le calze precedono le scarpe, e in metà di questi la camicia precede la giacca. Restano $24:4=6$.
+@ **The symmetries.** In half of the orders socks precede shoes, and in half of these the shirt precedes the jacket. $24:4=6$ remain.
+**Un vincolo in più.** Se le scarpe vanno anche dopo la camicia, il conto per simmetria si ferma, e conviene elencare: gli ordini sono $5$.
+@ **One more constraint.** If the shoes must also go after the shirt, counting by symmetry stops working, and it is better to list: the orders are $5$.
+:::
+Il programma esegue una giunzione con una riga di Python, poi mette in fila i componenti e riconosce un ciclo.
+@ The program performs a join with one line of Python, then lines up the components and recognises a cycle.
+```python Una giunzione e una fila ¦ A join and a line
+⟦studenti¦students⟧ = {(1, "Ada"), (2, "Bo"), (3, "Cy")}
+⟦esami¦exams⟧ = {(1, "F", 28), (1, "M", 30), (2, "M", 24)}
+⟦giunzione¦join⟧ = {(n, c, v) for i, n in ⟦studenti¦students⟧ for j, c, v in ⟦esami¦exams⟧ if i == j}
+print(sorted(⟦giunzione¦join⟧))
+
+def ⟦fila(richiede¦line_up(needs⟧):
+    ⟦richiede, uscita¦needs, out⟧ = {k: set(v) for k, v in ⟦richiede¦needs⟧.items()}, []
+    while ⟦richiede¦needs⟧:
+        ⟦liberi¦free⟧ = sorted(k for k, v in ⟦richiede¦needs⟧.items() if not v)
+        if not ⟦liberi¦free⟧:
+            return ⟦uscita¦out⟧, "⟦ciclo fra¦cycle among⟧ " + " ".join(sorted(⟦richiede¦needs⟧))
+        k = ⟦liberi¦free⟧[0]
+        ⟦uscita¦out⟧.append(k)
+        del ⟦richiede¦needs⟧[k]
+        for v in ⟦richiede¦needs⟧.values():
+            v.discard(k)
+    return ⟦uscita¦out⟧, "⟦completa¦complete⟧"
+
+⟦componenti¦components⟧ = {"N": "", "M": "N", "F": "N", "R": "N", "G": "MF", "A": "GR"}
+print(*⟦fila(componenti¦line_up(components⟧))
+print(*⟦fila(componenti¦line_up(components⟧ | {"M": "NG"}))
+>>> uscita
+[('Ada', 'F', 28), ('Ada', 'M', 30), ('Bo', 'M', 24)]
+⟦['N', 'F', 'M', 'G', 'R', 'A'] completa¦['N', 'F', 'M', 'G', 'R', 'A'] complete⟧
+⟦['N', 'F', 'R'] ciclo fra A G M¦['N', 'F', 'R'] cycle among A G M⟧
+```
+Nel secondo caso la matematica chiede la grafica, che chiede la matematica. Il programma installa ciò che può e si ferma, indicando i componenti ancora bloccati: nel gruppo c'è il ciclo, insieme a chi lo aspetta.
+@ In the second case mathematics asks for graphics, which asks for mathematics. The program installs what it can and stops, naming the components still blocked: the group contains the cycle, together with whoever is waiting for it.
+
+# errori
+::: errore Cercare il massimo dove ci sono soltanto massimali ¦ Looking for the maximum where there are only maximal elements
+«Il miglior telefono» è un massimo che di solito manca. Se si confrontano prezzo e batteria, un telefono è superato quando un altro è migliore in entrambi; quelli mai superati sono molti, e la scelta fra loro richiede un criterio in più.
+@ "The best phone" is a maximum that usually does not exist. If we compare price and battery, a phone is beaten when another is better in both; those never beaten are many, and choosing among them requires a further criterion.
+:::
+::: errore Trattare inconfrontabili come uguali ¦ Treating incomparable as equal
+$4$ e $6$ sono inconfrontabili per divisibilità, e così $4$ e $3$; ma $3$ divide $6$. L'inconfrontabilità manca di transitività, quindi raggruppare gli elementi inconfrontabili in classi è impossibile.
+@ $4$ and $6$ are incomparable by divisibility, and so are $4$ and $3$; but $3$ divides $6$. Incomparability lacks transitivity, so grouping incomparable elements into classes is impossible.
+:::
+::: errore Dimenticare che una tabella SQL può avere doppioni ¦ Forgetting that an SQL table can have duplicates
+Nella teoria una relazione è un insieme. I sistemi reali conservano le righe ripetute finché non si scrive `DISTINCT`, e contare righe o contare persone dà numeri diversi.
+@ In theory a relation is a set. Real systems keep repeated rows until `DISTINCT` is written, and counting rows or counting people gives different numbers.
+:::
+
+# esercizi
+::: esercizio Riconoscere gli ordini ¦ Recognising orders [base]
+Quali sono ordini parziali, e quali totali? Fra parole, l'ordine alfabetico; fra persone, «è antenato di, o è la stessa persona»; fra persone, «è alto almeno quanto»; fra insiemi, $\subseteq$.
+@ Which are partial orders, and which total? Among words, alphabetical order; among people, "is an ancestor of, or is the same person"; among people, "is at least as tall as"; among sets, $\subseteq$.
+>>> soluzione
+**Alfabetico.** Totale: due parole diverse si confrontano sempre.
+@ **Alphabetical.** Total: two different words can always be compared.
+---
+**Antenati.** Parziale: due cugini sono inconfrontabili.
+@ **Ancestors.** Partial: two cousins are incomparable.
+---
+**Altezza.** Manca l'antisimmetria: due persone diverse possono essere alte uguali.
+@ **Height.** Antisymmetry is missing: two different people can be equally tall.
+---
+**Inclusione.** Parziale, appena l'insieme di partenza ha due elementi.
+@ **Inclusion.** Partial, as soon as the starting set has two elements.
+:::
+::: esercizio Tre domande a una tabella ¦ Three questions to a table [base]
+Dalle due tabelle dell'esempio ricava con selezioni, proiezioni e giunzioni: i nomi di chi ha un voto da $28$ in su; i corsi sostenuti da Ada; gli studenti senza esami.
+@ From the two tables of the example obtain with selections, projections and joins: the names of those with a mark of $28$ or more; the courses taken by Ada; the students without exams.
+>>> soluzione
+**La prima.** Righe con voto $\ge28$: entrambe di codice $1$. Giunzione e proiezione sul nome: Ada, una volta sola.
+@ **The first.** Rows with mark $\ge28$: both with code $1$. Join and projection on the name: Ada, once only.
+---
+**La seconda.** Selezione sul nome dopo la giunzione, proiezione sul corso: F e M.
+@ **The second.** Selection on the name after the join, projection on the course: F and M.
+---
+**La terza.** Tutti i codici meno quelli presenti negli esami: $\{1,2,3\}\setminus\{1,2\}=\{3\}$, Cy.
+@ **The third.** All the codes minus those present in the exams: $\{1,2,3\}\setminus\{1,2\}=\{3\}$, Cy.
+:::
+::: esercizio Il diagramma dei divisori ¦ The diagram of divisors [medio]
+Disegna l'ordine di divisibilità sui divisori di $30$ e confrontalo con l'inclusione fra i sottoinsiemi di $\{2,3,5\}$.
+@ Draw the divisibility order on the divisors of $30$ and compare it with inclusion among the subsets of $\{2,3,5\}$.
+>>> soluzione
+**I divisori.** $1$; $2,3,5$; $6,10,15$; $30$. Otto in quattro piani, e ogni tratto moltiplica per un primo.
+@ **The divisors.** $1$; $2,3,5$; $6,10,15$; $30$. Eight on four floors, and every stroke multiplies by a prime.
+---
+**Il confronto.** A ogni divisore si associa l'insieme dei suoi fattori primi: $6\mapsto\{2,3\}$, $1\mapsto\varnothing$. È biunivoca.
+@ **The comparison.** To every divisor associate the set of its prime factors: $6\mapsto\{2,3\}$, $1\mapsto\varnothing$. It is bijective.
+---
+**L'ordine si conserva.** $a\mid b$ se e solo se i fattori di $a$ sono fra quelli di $b$. I due diagrammi sono lo stesso cubo. Con $12=2^2\cdot 3$ il trucco fallisce, perché il $2$ compare due volte.
+@ **The order is preserved.** $a\mid b$ if and only if the factors of $a$ are among those of $b$. The two diagrams are the same cube. With $12=2^2\cdot 3$ the trick fails, because $2$ appears twice.
+:::
+::: esercizio Contare le file ¦ Counting the lines [medio]
+In quanti modi si possono mettere in fila i divisori di $12$ in modo che ciascuno venga dopo tutti i suoi divisori?
+@ In how many ways can the divisors of $12$ be lined up so that each comes after all its divisors?
+>>> soluzione
+**Gli estremi.** $1$ per primo, $12$ per ultimo. Restano $2,3,4,6$ con $2$ prima di $4$ e di $6$, $3$ prima di $6$.
+@ **The ends.** $1$ first, $12$ last. What remains is $2,3,4,6$ with $2$ before $4$ and $6$, $3$ before $6$.
+---
+**Si elenca secondo l'ultimo.** Se chiude $6$: $2,3,4$ con $2$ prima di $4$, tre modi. Se chiude $4$: $2,3,6$ con $6$ dopo entrambi, due modi.
+@ **List according to the last one.** If $6$ closes: $2,3,4$ with $2$ before $4$, three ways. If $4$ closes: $2,3,6$ with $6$ after both, two ways.
+---
+**Il totale.** $5$ file.
+@ **The total.** $5$ lines.
+:::
+::: esercizio Il barbiere e il catalogo ¦ The barber and the catalogue [avanzato]
+Un barbiere rade tutti e soli gli abitanti del villaggio che rinunciano a radersi da soli. Mostra che un tale barbiere, abitante del villaggio, è impossibile. Un bibliotecario vuole poi compilare il catalogo di tutti i cataloghi che non citano se stessi. Ci riesce?
+@ A barber shaves all and only the inhabitants of the village who do not shave themselves. Show that such a barber, an inhabitant of the village, is impossible. A librarian then wants to compile the catalogue of all catalogues that do not list themselves: does it work?
+>>> soluzione
+**In formula.** Con $S(x,y)$ «$x$ rade $y$»: $\exists b\,\forall x\,\big(S(b,x)\leftrightarrow\lnot S(x,x)\big)$.
+@ **As a formula.** With $S(x,y)$ "$x$ shaves $y$": $\exists b\,\forall x\,\big(S(b,x)\leftrightarrow\lnot S(x,x)\big)$.
+---
+**Il caso fatale.** Per $x=b$ si legge $S(b,b)\leftrightarrow\lnot S(b,b)$, una contraddizione. Il barbiere manca, e niente di strano: la descrizione era incoerente.
+@ **The fatal case.** For $x=b$ it reads $S(b,b)\leftrightarrow\lnot S(b,b)$, a contradiction. The barber does not exist, and nothing strange: the description was inconsistent.
+---
+**Il catalogo.** È lo stesso schema: arrivati alla riga del catalogo stesso, scriverla e ometterla sono entrambi errori. Per gli insiemi la conclusione è identica, e per questo l'esistenza va garantita da un assioma.
+@ **The catalogue.** It is the same scheme: on reaching the line of the catalogue itself, writing it and omitting it are both mistakes. For sets the conclusion is identical, and this is why existence must be guaranteed by an axiom.
+:::
+
+# domande
+::: domanda Un ordine e un ciclo ¦ An order and a cycle
+Un piano di lavoro contiene: $A$ prima di $B$, $B$ prima di $C$, $C$ prima di $A$. Che cosa si può fare?
+@ A work plan contains: $A$ before $B$, $B$ before $C$, $C$ before $A$. What can be done?
+( ) Partire da $A$, che è scritto per primo. | $A$ aspetta $C$.
+@ Start from $A$, which is written first. | $A$ is waiting for $C$.
+(x) Togliere almeno una richiesta. | Nel ciclo manca un elemento minimale da cui cominciare.
+@ Remove at least one request. | In the cycle there is no minimal element to start from.
+( ) Cercare con pazienza un ordine corretto. | L'antisimmetria è violata: ordini corretti sono assenti.
+@ Look patiently for a correct order. | Antisymmetry is violated: there are no correct orders.
+:::
+::: domanda Che cosa restituisce la giunzione ¦ What the join returns
+Tabella $R$ con le righe $(1,a)$, $(2,b)$ e tabella $S$ con $(1,x)$, $(1,y)$, $(3,z)$. La giunzione sulla prima colonna ha:
+@ Table $R$ with rows $(1,a)$, $(2,b)$ and table $S$ with $(1,x)$, $(1,y)$, $(3,z)$. The join on the first column has:
+(x) $2$ righe. | $(1,a,x)$ e $(1,a,y)$; $2$ e $3$ sono senza compagno.
+@ $2$ rows. | $(1,a,x)$ and $(1,a,y)$; $2$ and $3$ have no partner.
+( ) $6$ righe. | È il prodotto cartesiano, prima di confrontare i codici.
+@ $6$ rows. | It is the Cartesian product, before comparing the codes.
+( ) $3$ righe. | La riga $(3,z)$ resta fuori: in $R$ manca il $3$.
+@ $3$ rows. | The row $(3,z)$ stays out: in $R$ there is no $3$.
+:::
+::: domanda La lezione di Russell ¦ Russell's lesson
+Che cosa insegna il paradosso di Russell sulla parola «insieme»?
+@ What does Russell's paradox teach about the word "set"?
+( ) Che gli insiemi infiniti sono contraddittori. | L'infinito è estraneo al ragionamento.
+@ That infinite sets are contradictory. | Infinity plays no role in the argument.
+( ) Che la logica ha un errore. | Il ragionamento è valido: cade l'ipotesi da cui parte.
+@ That logic has an error. | The argument is valid: what falls is the hypothesis it starts from.
+(x) Che una descrizione da sola può mancare di un insieme corrispondente. | Una proprietà ritaglia da un insieme già dato.
+@ That a description by itself may have no corresponding set. | A property carves out of a set already given.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una tabella è una relazione; selezione, proiezione e giunzione la interrogano.
+@ A table is a relation; selection, projection and join query it.
+- Ordine parziale: riflessivo, antisimmetrico, transitivo. Alcune coppie possono essere inconfrontabili.
+@ Partial order: reflexive, antisymmetric, transitive. Some pairs may be incomparable.
+- Un insieme finito ordinato ha sempre un minimale: togliendoli uno alla volta si ottiene una fila corretta.
+@ A finite ordered set always has a minimal element: removing them one at a time gives a correct line.
+- Una proprietà ritaglia un insieme da un altro. Usata senza limiti porta al paradosso di Russell.
+@ A property carves a set out of another. Used without limits it leads to Russell's paradox.
+:::
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
+@ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [How many infinities](unit:insiemi-e-relazioni-3).
+**Dopo questa lezione**: [Una fila di tessere](unit:induzione-e-ricorrenze-1), [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+@ **After this lesson**: [A row of dominoes](unit:induzione-e-ricorrenze-1), [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Per approfondire**: B. Russell, *Introduzione alla filosofia matematica*; R. Ramakrishnan e J. Gehrke, *Sistemi di basi di dati*.
+@ **Further reading**: B. Russell, *Introduction to Mathematical Philosophy*; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

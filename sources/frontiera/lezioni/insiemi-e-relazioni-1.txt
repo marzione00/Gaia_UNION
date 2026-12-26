@@ -1,0 +1,289 @@
+unit: insiemi-e-relazioni-1
+titolo: Raccogliere e confrontare ¦ Gathering and comparing
+sottotitolo: Insiemi, sottoinsiemi e operazioni: il vocabolario con cui è scritta tutta la matematica ¦ Sets, subsets and operations: the vocabulary in which all of mathematics is written
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due elenchi da confrontare ¦ Two lists to compare
+Un'associazione ha due file: $40\,000$ indirizzi di chi riceve la rivista, $25\,000$ di chi ha pagato la quota. Entrambi contengono ripetizioni e sono in ordine casuale. Chi riceve la rivista senza aver pagato?
+@ An association has two files: $40\,000$ addresses of those who receive the magazine, $25\,000$ of those who have paid the fee. Both contain repetitions and are in random order. Who receives the magazine without having paid?
+:::
+Confrontando ogni indirizzo del primo file con tutti quelli del secondo si fanno un miliardo di confronti. Eppure la domanda è semplice, e la complicazione viene da due informazioni inutili: in che ordine sono scritti i nomi, e quante volte compaiono. Conta soltanto **chi c'è**. Un insieme è proprio questo, un elenco da cui ordine e ripetizioni sono stati tolti. Restano l'appartenenza e poche operazioni, che un calcolatore esegue in un attimo.
+@ Comparing every address of the first file with all those of the second takes a billion comparisons. And yet the question is simple, and the complication comes from two useless pieces of information: in which order the names are written, and how many times they appear. What counts is only **who is there**. A set is exactly this, a list from which order and repetitions have been removed. Membership remains, with a few operations that a computer carries out in an instant.
+
+# idea
+::: idea Conta solo chi è dentro ¦ Only who is inside counts
+Un insieme è determinato dai suoi elementi: due insiemi con gli stessi elementi sono lo stesso insieme. Ogni operazione fra insiemi traduce una parola della logica. Unire è dire «o», intersecare è dire «e», togliere è dire «non».
+@ A set is determined by its elements: two sets with the same elements are the same set. Every operation between sets translates a word of logic. Uniting is saying "or", intersecting is saying "and", removing is saying "not".
+:::
+Un insieme somiglia alla lista degli invitati tenuta da chi sta alla porta. A ogni persona risponde sì o no. Se un nome è scritto due volte la persona entra una volta sola, e l'ordine della lista è indifferente.
+@ A set resembles the guest list held by whoever stands at the door. To every person it answers yes or no. If a name is written twice the person enters only once, and the order of the list is irrelevant.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una lista è finita e scritta per intero. L'insieme dei numeri pari è infinito, e si dà con una regola che risponde sì o no.
+@ A list is finite and written out in full. The set of even numbers is infinite, and is given by a rule that answers yes or no.
+- Un invitato è una persona. Gli elementi di un insieme possono essere altri insiemi, e una scatola che contiene una scatola vuota è diversa da una scatola vuota.
+@ A guest is a person. The elements of a set can be other sets, and a box that contains an empty box is different from an empty box.
+
+# esperimento
+::: previsione Quanti sottoinsiemi ¦ How many subsets
+Una pizzeria offre $10$ ingredienti, e ciascuno si può mettere o no. Quante pizze diverse si possono ordinare, compresa quella senza nulla?
+@ A pizzeria offers $10$ toppings, and each may be added or not. How many different pizzas can be ordered, including the plain one?
+( ) $20$
+@ $20$
+( ) $100$
+@ $100$
+(x) $1024$
+@ $1024$
+( ) $3\,628\,800$
+@ $3\,628\,800$
+>>> esito
+Per ogni ingrediente ci sono due scelte, indipendenti dalle altre: $2\cdot 2\cdots 2=2^{10}=1024$. Una pizza è un **sottoinsieme** degli ingredienti. Con $20$ ingredienti le pizze superano il milione: ogni elemento in più raddoppia i sottoinsiemi.
+@ For every topping there are two choices, independent of the others: $2\cdot 2\cdots 2=2^{10}=1024$. A pizza is a **subset** of the toppings. With $20$ toppings the pizzas exceed one million: every extra element doubles the subsets.
+:::
+::: laboratorio verita
+{"vista":"confronto","scelte":[{"nome":"A∩(B∪C), (A∩B)∪(A∩C)","formule":["a & (b | c)","(a & b) | (a & c)"]},{"nome":"(A∪B)ᶜ, Aᶜ∩Bᶜ","formule":["!(a | b)","!a & !b"]},{"nome":"A∖B, B∖A","formule":["a & !b","b & !a"]},{"nome":"(A∖B)∪(B∖A), (A∪B)∖(A∩B)","formule":["(a & !b) | (b & !a)","(a | b) & !(a & b)"]}]}
+---
+La lettera $a$ vuol dire «l'elemento sta in $A$». Ogni riga della tabella è un tipo di elemento, cioè una zona del disegno con i cerchi che trovi più avanti. Quali coppie di insiemi coincidono sempre? Per quella che differisce, dove vivono gli elementi che fanno la differenza?
+@ The letter $a$ means "the element is in $A$". Every row of the table is a type of element, that is a zone of the drawing with circles that you will find further on. Which pairs of sets always coincide? For the one that differs, where do the elements that make the difference live?
+:::
+Due insiemi sono uguali quando ogni elemento sta in entrambi o in nessuno, e questo si controlla zona per zona. Le otto combinazioni di $a,b,c$ sono le otto zone di tre cerchi che si intersecano. Un'uguaglianza fra insiemi e un'equivalenza fra formule sono la stessa cosa, vista da due parti.
+@ Two sets are equal when every element is in both or in neither, and this is checked zone by zone. The eight combinations of $a,b,c$ are the eight zones of three intersecting circles. An equality between sets and an equivalence between formulas are the same thing, seen from two sides.
+
+# formalismo
+Si scrive $x\in A$ per «$x$ è un elemento di $A$», $x\notin A$ per il contrario. Un insieme si dà elencando gli elementi, $\{1,2,3\}$, oppure con una proprietà: $\{n\in\mathbb N : n>5\}$.
+@ We write $x\in A$ for "$x$ is an element of $A$", $x\notin A$ for the contrary. A set is given by listing its elements, $\{1,2,3\}$, or by a property: $\{n\in\mathbb N : n>5\}$.
+::: definizione Uguaglianza, inclusione, insieme vuoto ¦ Equality, inclusion, empty set
+$A=B$ se hanno gli stessi elementi. $A\subseteq B$, «$A$ è **sottoinsieme** di $B$», se ogni elemento di $A$ sta in $B$. L'insieme **vuoto** $\varnothing$ è privo di elementi, ed è sottoinsieme di ogni insieme.
+@ $A=B$ if they have the same elements. $A\subseteq B$, "$A$ is a **subset** of $B$", if every element of $A$ is in $B$. The **empty** set $\varnothing$ has no elements, and is a subset of every set.
+:::
+| Operazione | Scrittura | $x$ vi appartiene se |
+@ | Operation | Notation | $x$ belongs to it if |
+|---|---|---|
+| unione | $A\cup B$ | $x\in A$ o $x\in B$ |
+@ | union | $A\cup B$ | $x\in A$ or $x\in B$ |
+| intersezione | $A\cap B$ | $x\in A$ e $x\in B$ |
+@ | intersection | $A\cap B$ | $x\in A$ and $x\in B$ |
+| differenza | $A\setminus B$ | $x\in A$ e $x\notin B$ |
+@ | difference | $A\setminus B$ | $x\in A$ and $x\notin B$ |
+| complementare in $U$ | $A^c$ | $x\in U$ e $x\notin A$ |
+@ | complement in $U$ | $A^c$ | $x\in U$ and $x\notin A$ |
+Il problema iniziale si scrive in tre simboli: rivista $\setminus$ quota.
+@ The initial problem is written in three symbols: magazine $\setminus$ fee.
+::: lettura Tre cerchi, otto zone ¦ Three circles, eight zones
+{{fig:ottozone}}
+---
+$$\parte{a}{A}\cap\big(\parte{b}{B}\cup\parte{c}{C}\big)=(A\cap B)\cup(A\cap C)$$
+[a] $A$ : il cerchio in alto a sinistra; ogni zona porta tre cifre, e la prima vale $1$ dentro $A$
+@ the top left circle; every zone carries three digits, and the first is $1$ inside $A$
+[b] $B$ : il cerchio in alto a destra: seconda cifra
+@ the top right circle: second digit
+[c] $C$ : il cerchio in basso: terza cifra. L'uguaglianza dice che i due membri coprono le zone $110$, $101$ e $111$
+@ the bottom circle: third digit. The equality says that the two sides cover zones $110$, $101$ and $111$
+:::
+::: legge Regole di calcolo ¦ Rules of calculation
+Unione e intersezione si comportano come $\lor$ e $\land$: sono commutative e associative, ciascuna si distribuisce sull'altra, e valgono le leggi di De Morgan, $(A\cup B)^c=A^c\cap B^c$ e $(A\cap B)^c=A^c\cup B^c$.
+@ Union and intersection behave like $\lor$ and $\land$: they are commutative and associative, each distributes over the other, and De Morgan's laws hold, $(A\cup B)^c=A^c\cap B^c$ and $(A\cap B)^c=A^c\cup B^c$.
+:::
+Da insiemi dati se ne costruiscono di più grandi in due modi. L'**insieme delle parti** $\mathcal P(A)$ raccoglie tutti i sottoinsiemi di $A$: per $A=\{1,2\}$ è $\{\varnothing,\{1\},\{2\},\{1,2\}\}$. Il **prodotto cartesiano** $A\times B$ raccoglie tutte le coppie ordinate $(a,b)$ con $a\in A$ e $b\in B$. In una coppia l'ordine conta: $(1,2)\neq(2,1)$, mentre $\{1,2\}=\{2,1\}$. Il piano cartesiano è $\mathbb R\times\mathbb R$, e da qui viene il nome.
+@ From given sets larger ones are built in two ways. The **power set** $\mathcal P(A)$ gathers all the subsets of $A$: for $A=\{1,2\}$ it is $\{\varnothing,\{1\},\{2\},\{1,2\}\}$. The **Cartesian product** $A\times B$ gathers all the ordered pairs $(a,b)$ with $a\in A$ and $b\in B$. In a pair the order counts: $(1,2)\neq(2,1)$, whereas $\{1,2\}=\{2,1\}$. The Cartesian plane is $\mathbb R\times\mathbb R$, and this is where the name comes from.
+::: legge Quanti elementi ¦ How many elements
+Se $A$ ha $m$ elementi e $B$ ne ha $n$, allora $|A\times B|=m\cdot n$ e $|\mathcal P(A)|=2^m$. Se $A$ e $B$ sono **disgiunti**, cioè $A\cap B=\varnothing$, vale $|A\cup B|=m+n$.
+@ If $A$ has $m$ elements and $B$ has $n$, then $|A\times B|=m\cdot n$ and $|\mathcal P(A)|=2^m$. If $A$ and $B$ are **disjoint**, that is $A\cap B=\varnothing$, then $|A\cup B|=m+n$.
+:::
+I simboli $\in$ e $\subseteq$ si confondono spesso, e conviene fermarsi. $\in$ lega un elemento al suo insieme, $\subseteq$ due insiemi. Per $A=\{1,2\}$ è vero che $1\in A$ e $\{1\}\subseteq A$; sono frasi sbagliate $1\subseteq A$ e $\{1\}\in A$. Per $B=\{1,\{1\}\}$, invece, sono vere tutte e due: $\{1\}\in B$ perché $\{1\}$ è uno dei due elementi, e $\{1\}\subseteq B$ perché $1$ è l'altro.
+@ The symbols $\in$ and $\subseteq$ are often confused, and it is worth pausing. $\in$ links an element to its set, $\subseteq$ two sets. For $A=\{1,2\}$ it is true that $1\in A$ and $\{1\}\subseteq A$; $1\subseteq A$ and $\{1\}\in A$ are wrong sentences. For $B=\{1,\{1\}\}$, on the other hand, both are true: $\{1\}\in B$ because $\{1\}$ is one of the two elements, and $\{1\}\subseteq B$ because $1$ is the other.
+::: approfondimento Costruire i numeri con il vuoto ¦ Building numbers out of the empty set
+Si può fare matematica con insiemi soltanto? Sì, e i numeri naturali sono il primo passo. John von Neumann propose di chiamare $0$ l'insieme vuoto, e ogni numero l'insieme di quelli che lo precedono: $1=\{0\}=\{\varnothing\}$, $2=\{0,1\}$, $3=\{0,1,2\}$. Il numero $n$ ha così esattamente $n$ elementi, e $m<n$ significa $m\in n$. Anche la coppia ordinata si ottiene da insiemi: $(a,b)=\{\{a\},\{a,b\}\}$, un trucco di Kuratowski, permette di riconoscere chi viene prima. Poi arrivano gli interi, le frazioni, i reali, le funzioni. Nessuno pensa a $7$ come a un insieme di insiemi mentre fa la spesa. La costruzione serve ad altro: mostra che, se la teoria degli insiemi è priva di contraddizioni, lo è anche tutto ciò che ci si costruisce sopra.
+@ Can mathematics be done with sets alone? Yes, and the natural numbers are the first step. John von Neumann proposed calling the empty set $0$, and every number the set of those that precede it: $1=\{0\}=\{\varnothing\}$, $2=\{0,1\}$, $3=\{0,1,2\}$. The number $n$ thus has exactly $n$ elements, and $m<n$ means $m\in n$. The ordered pair too is obtained from sets: $(a,b)=\{\{a\},\{a,b\}\}$, a trick of Kuratowski's, lets us recognise who comes first. Then come the integers, the fractions, the reals, the functions. Nobody thinks of $7$ as a set of sets while shopping. The construction serves another purpose: it shows that, if set theory is free of contradictions, so is everything that is built on top of it.
+:::
+
+# dimostrazione
+**Una legge di De Morgan.** Sia $x\in U$. $x\in(A\cup B)^c$ significa $\lnot(x\in A\lor x\in B)$, che per la logica equivale a $x\notin A\land x\notin B$, cioè $x\in A^c\cap B^c$. Ogni passaggio vale nei due versi, quindi gli elementi sono gli stessi. $\square$
+@ **One of De Morgan's laws.** Let $x\in U$. $x\in(A\cup B)^c$ means $\lnot(x\in A\lor x\in B)$, which by logic is equivalent to $x\notin A\land x\notin B$, that is $x\in A^c\cap B^c$. Every step holds in both directions, so the elements are the same. $\square$
+**I sottoinsiemi sono $2^m$.** Si mettono in fila gli elementi di $A$. A ogni sottoinsieme corrisponde una parola di $m$ cifre binarie: $1$ dove l'elemento c'è, $0$ dove manca. Parole diverse danno sottoinsiemi diversi, e ogni parola ne dà uno. Le parole sono $2^m$. $\square$
+@ **The subsets are $2^m$.** Line up the elements of $A$. To every subset corresponds a word of $m$ binary digits: $1$ where the element is present, $0$ where it is missing. Different words give different subsets, and every word gives one. The words are $2^m$. $\square$
+**Il vuoto è unico.** Se $\varnothing$ e $\varnothing'$ sono entrambi privi di elementi, hanno gli stessi elementi, nessuno. Quindi sono uguali. $\square$
+@ **The empty set is unique.** If $\varnothing$ and $\varnothing'$ both have no elements, they have the same elements, none. Hence they are equal. $\square$
+
+# esempi
+::: esempio I due file ¦ The two files
+Rivista: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Quota: $Q=\{\text{bo},\text{dan},\text{eva}\}$.
+@ Magazine: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Fee: $Q=\{\text{bo},\text{dan},\text{eva}\}$.
+**Chi riceve senza pagare.** $R\setminus Q=\{\text{ada},\text{cy}\}$.
+@ **Who receives without paying.** $R\setminus Q=\{\text{ada},\text{cy}\}$.
+**Chi paga senza ricevere.** $Q\setminus R=\{\text{eva}\}$: un errore dell'associazione, da correggere.
+@ **Who pays without receiving.** $Q\setminus R=\{\text{eva}\}$: a mistake of the association, to be corrected.
+**Il controllo.** $|R\setminus Q|+|Q\setminus R|+|R\cap Q|=2+1+2=5=|R\cup Q|$: le tre zone sono disgiunte e insieme fanno l'unione.
+@ **The check.** $|R\setminus Q|+|Q\setminus R|+|R\cap Q|=2+1+2=5=|R\cup Q|$: the three zones are disjoint and together make up the union.
+:::
+::: esempio Soluzioni di un sistema ¦ Solutions of a system
+Risolvere $x^2>4$ e $x<5$ fra i numeri reali.
+@ Solve $x^2>4$ and $x<5$ among the real numbers.
+**Due insiemi.** $A=(-\infty,-2)\cup(2,+\infty)$, $B=(-\infty,5)$.
+@ **Two sets.** $A=(-\infty,-2)\cup(2,+\infty)$, $B=(-\infty,5)$.
+**«E» vuol dire intersezione.** $A\cap B=(-\infty,-2)\cup(2,5)$, distribuendo.
+@ **"And" means intersection.** $A\cap B=(-\infty,-2)\cup(2,5)$, by distributing.
+**Con «o».** L'insieme sarebbe $A\cup B=\mathbb R$: ogni numero soddisfa almeno una delle due.
+@ **With "or".** The set would be $A\cup B=\mathbb R$: every number satisfies at least one of the two.
+:::
+::: esempio Permessi in un sistema ¦ Permissions in a system
+Un file si può leggere, scrivere, eseguire. Quanti profili di permessi esistono, e come si scrivono?
+@ A file can be read, written, executed. How many permission profiles exist, and how are they written?
+**I sottoinsiemi.** Di $\{r,w,x\}$ ce ne sono $2^3=8$.
+@ **The subsets.** Of $\{r,w,x\}$ there are $2^3=8$.
+**Le parole binarie.** $r$ vale $4$, $w$ vale $2$, $x$ vale $1$. Il profilo $\{r,x\}$ è $101$, cioè $5$.
+@ **The binary words.** $r$ is worth $4$, $w$ is worth $2$, $x$ is worth $1$. The profile $\{r,x\}$ is $101$, that is $5$.
+**Nel sistema.** Il comando `chmod 750` assegna $\{r,w,x\}$ al proprietario, $\{r,x\}$ al gruppo e $\varnothing$ agli altri. L'intersezione di due profili è l'operazione «e» fra le cifre.
+@ **In the system.** The command `chmod 750` assigns $\{r,w,x\}$ to the owner, $\{r,x\}$ to the group and $\varnothing$ to the others. The intersection of two profiles is the "and" operation between the digits.
+:::
+In Python gli insiemi sono un tipo di dato, con le operazioni già pronte. Il programma confronta i due file, controlla una legge su tutti i sottoinsiemi, ed elenca le parti di un insieme.
+@ In Python sets are a data type, with the operations ready to use. The program compares the two files, checks a law on all subsets, and lists the power set.
+```python Insiemi in pratica ¦ Sets in practice
+from itertools import combinations
+
+⟦rivista¦magazine⟧ = ["ada", "bo", "cy", "bo", "dan", "ada"]
+⟦quota¦fee⟧ = ["eva", "dan", "bo", "dan"]
+R, Q = set(⟦rivista¦magazine⟧), set(⟦quota¦fee⟧)
+print(sorted(R - Q), sorted(Q - R), sorted(R & Q), len(R | Q))
+
+def ⟦parti¦power_set⟧(A):
+    return [set(c) for k in range(len(A) + 1) for c in combinations(sorted(A), k)]
+
+U = {1, 2, 3, 4}
+P = ⟦parti¦power_set⟧(U)
+print(len(P), all(U - (A | B) == (U - A) & (U - B) for A in P for B in P))
+print([⟦sum(x) for x in parti¦sum(x) for x in power_set⟧({1, 2, 4})])
+>>> uscita
+['ada', 'cy'] ['eva'] ['bo', 'dan'] 5
+16 True
+[0, 1, 2, 4, 3, 5, 6, 7]
+```
+La seconda riga ha controllato $16\cdot 16=256$ coppie di insiemi. La terza mostra le otto somme possibili con $1,2,4$: sono i numeri da $0$ a $7$, ciascuno una volta sola, ed è il motivo per cui la scrittura binaria funziona.
+@ The second line has checked $16\cdot 16=256$ pairs of sets. The third shows the eight possible sums with $1,2,4$: they are the numbers from $0$ to $7$, each once only, and this is why binary notation works.
+
+# errori
+::: errore Confondere $\in$ con $\subseteq$ ¦ Confusing $\in$ with $\subseteq$
+$\varnothing\subseteq\{1,2\}$ è vera, $\varnothing\in\{1,2\}$ è falsa: gli elementi sono $1$ e $2$. In $\mathcal P(\{1,2\})$, invece, $\varnothing$ è un elemento.
+@ $\varnothing\subseteq\{1,2\}$ is true, $\varnothing\in\{1,2\}$ is false: the elements are $1$ and $2$. In $\mathcal P(\{1,2\})$, on the other hand, $\varnothing$ is an element.
+:::
+::: errore Contare due volte l'intersezione ¦ Counting the intersection twice
+Se $30$ studenti seguono il corso di Python e $25$ quello di Java, gli iscritti ad almeno uno dei due sono $55$ soltanto se nessuno li segue entrambi. La formula corretta toglie i doppi, e la stazione sulla combinatoria la estende a molti insiemi.
+@ If $30$ students take the Python course and $25$ the Java one, those enrolled in at least one of the two are $55$ only if nobody takes both. The correct formula removes the duplicates, and the station on combinatorics extends it to many sets.
+:::
+::: errore Dimenticare l'insieme ambiente ¦ Forgetting the ambient set
+«Il complementare dei pari» sono i dispari se si parla di interi, e una folla di altri numeri se si parla di reali. $A^c$ ha senso dopo aver dichiarato $U$.
+@ "The complement of the even numbers" is the odd numbers if we speak of integers, and a crowd of other numbers if we speak of reals. $A^c$ makes sense after declaring $U$.
+:::
+
+# esercizi
+::: esercizio Operazioni ¦ Operations [base]
+Con $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, scrivi $A\cap B$, $A\cup B$, $A\setminus B$ e $(A\cup B)^c$.
+@ With $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, write $A\cap B$, $A\cup B$, $A\setminus B$ and $(A\cup B)^c$.
+>>> soluzione
+**Le prime due.** $\{6\}$ e $\{2,3,4,6,8,9,10\}$.
+@ **The first two.** $\{6\}$ and $\{2,3,4,6,8,9,10\}$.
+---
+**Le altre.** $\{2,4,8,10\}$ e $\{1,5,7\}$, i numeri primi con $6$.
+@ **The others.** $\{2,4,8,10\}$ and $\{1,5,7\}$, the numbers coprime to $6$.
+:::
+::: esercizio Vero o falso ¦ True or false [base]
+Per $S=\{\varnothing,1,\{1,2\}\}$ di' se sono vere: $\varnothing\in S$; $\varnothing\subseteq S$; $\{1\}\in S$; $\{1\}\subseteq S$; $2\in S$.
+@ For $S=\{\varnothing,1,\{1,2\}\}$ say whether these are true: $\varnothing\in S$; $\varnothing\subseteq S$; $\{1\}\in S$; $\{1\}\subseteq S$; $2\in S$.
+>>> soluzione
+**Vere.** $\varnothing\in S$, perché è elencato; $\varnothing\subseteq S$, sempre; $\{1\}\subseteq S$, perché $1\in S$.
+@ **True.** $\varnothing\in S$, because it is listed; $\varnothing\subseteq S$, always; $\{1\}\subseteq S$, because $1\in S$.
+---
+**False.** $\{1\}\in S$: gli elementi sono $\varnothing$, $1$ e $\{1,2\}$. $2\in S$: il $2$ sta dentro un elemento, un livello più sotto.
+@ **False.** $\{1\}\in S$: the elements are $\varnothing$, $1$ and $\{1,2\}$. $2\in S$: the $2$ is inside an element, one level further down.
+:::
+::: esercizio Una differenza da riscrivere ¦ A difference to rewrite [medio]
+Dimostra che $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Poi trova la formula per $A\setminus(B\cap C)$.
+@ Prove that $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Then find the formula for $A\setminus(B\cap C)$.
+>>> soluzione
+**Si traduce.** $x\in A\land\lnot(x\in B\lor x\in C)$.
+@ **Translate.** $x\in A\land\lnot(x\in B\lor x\in C)$.
+---
+**De Morgan.** $x\in A\land x\notin B\land x\notin C$, che si può leggere $(x\in A\land x\notin B)\land(x\in A\land x\notin C)$. $\square$
+@ **De Morgan.** $x\in A\land x\notin B\land x\notin C$, which can be read as $(x\in A\land x\notin B)\land(x\in A\land x\notin C)$. $\square$
+---
+**L'altra.** Allo stesso modo $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$: sottraendo, le operazioni si scambiano.
+@ **The other.** In the same way $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$: under subtraction, the operations are swapped.
+:::
+::: esercizio Contare prodotti e parti ¦ Counting products and power sets [medio]
+$A$ ha $3$ elementi e $B$ ne ha $4$. Quanti elementi hanno $A\times B$, $\mathcal P(A\times B)$, $\mathcal P(A)\times\mathcal P(B)$? Quanti sottoinsiemi di $B$ contengono un elemento fissato $b$?
+@ $A$ has $3$ elements and $B$ has $4$. How many elements do $A\times B$, $\mathcal P(A\times B)$, $\mathcal P(A)\times\mathcal P(B)$ have? How many subsets of $B$ contain a fixed element $b$?
+>>> soluzione
+**I conteggi.** $12$; $2^{12}=4096$; $8\cdot 16=128$.
+@ **The counts.** $12$; $2^{12}=4096$; $8\cdot 16=128$.
+---
+**Con $b$ fissato.** Restano da decidere gli altri tre: $2^3=8$, la metà di $16$. Ogni sottoinsieme senza $b$ ha il suo gemello con $b$.
+@ **With $b$ fixed.** The other three remain to be decided: $2^3=8$, half of $16$. Every subset without $b$ has its twin with $b$.
+:::
+::: esercizio La differenza simmetrica ¦ The symmetric difference [avanzato]
+Poni $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Dimostra che $A\,\triangle\,B=\varnothing$ se e solo se $A=B$, e risolvi $A\,\triangle\,X=B$ nell'incognita $X$.
+@ Set $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Prove that $A\,\triangle\,B=\varnothing$ if and only if $A=B$, and solve $A\,\triangle\,X=B$ for the unknown $X$.
+>>> soluzione
+**In logica.** $x\in A\,\triangle\,B$ equivale a $(x\in A)\oplus(x\in B)$: vero quando i due valori sono diversi.
+@ **In logic.** $x\in A\,\triangle\,B$ is equivalent to $(x\in A)\oplus(x\in B)$: true when the two values are different.
+---
+**Il vuoto.** È vuota se e solo se per ogni $x$ i due valori coincidono, cioè $A=B$. $\square$
+@ **The empty set.** It is empty if and only if for every $x$ the two values coincide, that is $A=B$. $\square$
+---
+**L'equazione.** $\oplus$ è associativa e $A\,\triangle\,A=\varnothing$. Applicando $A\,\triangle$ ai due membri: $X=A\,\triangle\,B$, soluzione unica.
+@ **The equation.** $\oplus$ is associative and $A\,\triangle\,A=\varnothing$. Applying $A\,\triangle$ to both sides: $X=A\,\triangle\,B$, a unique solution.
+---
+**Che cosa si è scoperto.** I sottoinsiemi di $U$ con $\triangle$ formano una struttura in cui ogni equazione di questo tipo si risolve: è un gruppo, e se ne riparlerà.
+@ **What has been discovered.** The subsets of $U$ with $\triangle$ form a structure in which every equation of this type can be solved: it is a group, and we shall speak of it again.
+:::
+
+# domande
+::: domanda Insiemi uguali ¦ Equal sets
+Quale insieme è uguale a $\{1,2,3\}$?
+@ Which set is equal to $\{1,2,3\}$?
+(x) $\{3,1,2,1\}$ | Ordine e ripetizioni sono irrilevanti.
+@ $\{3,1,2,1\}$ | Order and repetitions are irrelevant.
+( ) $\{\{1\},\{2\},\{3\}\}$ | I suoi elementi sono tre insiemi, ciascuno con un numero.
+@ $\{\{1\},\{2\},\{3\}\}$ | Its elements are three sets, each with one number.
+( ) $\{1,2,3,\varnothing\}$ | Ha un elemento in più, l'insieme vuoto.
+@ $\{1,2,3,\varnothing\}$ | It has one more element, the empty set.
+:::
+::: domanda Tradurre una richiesta ¦ Translating a request
+Quale insieme raccoglie «i libri di fisica che non sono né in prestito né in restauro»?
+@ Which set gathers "the physics books that are neither on loan nor being restored"?
+( ) $F\setminus(P\cap R)$ | Toglierebbe soltanto quelli in prestito **e** in restauro insieme.
+@ $F\setminus(P\cap R)$ | It would remove only those on loan **and** being restored at once.
+(x) $F\setminus(P\cup R)$ | «Né l'uno né l'altro» è fuori dall'unione.
+@ $F\setminus(P\cup R)$ | "Neither one nor the other" is outside the union.
+( ) $(F\setminus P)\cup(F\setminus R)$ | Contiene i libri in prestito e sani, che sono fuori posto.
+@ $(F\setminus P)\cup(F\setminus R)$ | It contains the books on loan and in good condition, which are out of place.
+:::
+::: domanda Un elemento in più ¦ One more element
+Aggiungendo un elemento a un insieme finito, il numero dei suoi sottoinsiemi:
+@ By adding one element to a finite set, the number of its subsets:
+( ) Aumenta di uno. | Il nuovo elemento si può unire a ognuno dei vecchi sottoinsiemi.
+@ Increases by one. | The new element can be joined to each of the old subsets.
+( ) Si eleva al quadrato. | Accadrebbe raddoppiando il numero degli elementi.
+@ Is squared. | That would happen by doubling the number of elements.
+(x) Raddoppia. | Ogni vecchio sottoinsieme ne genera due, con e senza il nuovo elemento.
+@ Doubles. | Every old subset generates two, with and without the new element.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un insieme è determinato da chi gli appartiene: niente ordine, niente ripetizioni.
+@ A set is determined by what belongs to it: no order, no repetitions.
+- $\cup$, $\cap$, complementare sono «o», «e», «non», con le stesse leggi.
+@ $\cup$, $\cap$, complement are "or", "and", "not", with the same laws.
+- $\in$ lega un elemento a un insieme, $\subseteq$ due insiemi.
+@ $\in$ links an element to a set, $\subseteq$ two sets.
+- $|A\times B|=m\cdot n$ e $|\mathcal P(A)|=2^m$.
+@ $|A\times B|=m\cdot n$ and $|\mathcal P(A)|=2^m$.
+:::
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Contare senza elencare](unit:combinatoria-1).
+@ **After this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Counting without listing](unit:combinatoria-1).
+**Per approfondire**: P. Halmos, *Teoria elementare degli insiemi*; G. Lolli, *Guida alla teoria degli insiemi*.
+@ **Further reading**: P. Halmos, *Naive Set Theory*; H. Enderton, *Elements of Set Theory*.
