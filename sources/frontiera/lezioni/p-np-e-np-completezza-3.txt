@@ -1,0 +1,291 @@
+unit: p-np-e-np-completezza-3
+titolo: Dal 3-SAT ai grafi ¦ From 3-SAT to graphs
+sottotitolo: Un disegno di triangoli che pensa come una formula, e il primo problema a cui si riducono tutti gli altri ¦ A drawing made of triangles that thinks like a formula, and the first problem to which all the others reduce
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre desideri a testa ¦ Three wishes each
+Si organizza una festa. Ogni invitato esprime tre desideri, del tipo «ci sia la musica», «niente fuochi», «si mangi all'aperto», ed è contento se **almeno uno** è rispettato. Con quattro invitati si trova un accordo a occhio. Con duecento invitati e sessanta decisioni da prendere, si può accontentare tutti? E che cosa c'entra questa festa con un gruppo di persone senza litigi, cioè con un disegno di punti e linee?
+@ A party is being organised. Every guest expresses three wishes, such as "let there be music", "no fireworks", "let us eat outdoors", and is happy if **at least one** is respected. With four guests an agreement is found by eye. With two hundred guests and sixty decisions to take, can everybody be made happy? And what does this party have to do with a group of people without quarrels, that is with a drawing of points and lines?
+:::
+Nella [lezione precedente](unit:p-np-e-np-completezza-2) una sola riduzione bastava, partendo da un problema già NP-completo. Qui vediamo la riduzione più famosa e poi il punto di partenza di tutta la catena.
+@ In the [previous lesson](unit:p-np-e-np-completezza-2) a single reduction was enough, starting from a problem already NP-complete. Here we see the most famous reduction and then the starting point of the whole chain.
+
+# idea
+::: idea Un testimone per invitato ¦ One witness per guest
+Per dimostrare che tutti sono contenti basta indicare, per **ogni** invitato, **un** desiderio rispettato: un testimone a testa. I testimoni devono andare d'accordo fra loro, perché la musica o c'è o manca. Allora si disegna un triangolo per ogni invitato, con i tre desideri ai vertici, e si tira una linea fra ogni desiderio e il suo contrario. Scegliere un vertice per triangolo senza toccare due capi di una stessa linea **è** organizzare la festa.
+@ To prove that everybody is happy it is enough to point out, for **every** guest, **one** respected wish: one witness each. The witnesses must agree with one another, because the music is either there or missing. So we draw a triangle for every guest, with the three wishes at the vertices, and draw a line between every wish and its opposite. Choosing one vertex per triangle without touching two ends of the same line **is** organising the party.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una festa vera ammette mezze misure, come la musica a volume basso. Una variabile logica ha due valori.
+@ A real party allows half measures, such as music at low volume. A logical variable has two values.
+- Chi organizza conosce gli invitati e può barattare. La riduzione traduce **ogni** formula, anche le più contorte, senza capirne il senso.
+@ The organiser knows the guests and can bargain. The reduction translates **every** formula, even the most twisted, without understanding its meaning.
+
+# esperimento
+::: previsione Accontentare quattro clausole ¦ Pleasing four clauses
+Le quattro richieste sono $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. Nel disegno ci sono quattro gruppi da due nodi. Quanti nodi si riescono a scegliere senza due collegati?
+@ The four requests are $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. In the drawing there are four groups of two nodes. How many nodes can be chosen with no two connected?
+( ) Due.
+@ Two.
+(x) Tre.
+@ Three.
+( ) Quattro.
+@ Four.
+( ) Dipende da dove si comincia.
+@ It depends on where we start.
+>>> esito
+Con $x$ e $y$ vere si accontentano le prime tre, e si scelgono tre nodi. Il quarto manca sempre: qualunque coppia di valori viola esattamente una delle quattro richieste. Il disegno lo mostra senza parlare di logica: nessun insieme di quattro nodi è senza archi.
+@ With $x$ and $y$ true the first three are pleased, and three nodes are chosen. The fourth is always missing: any pair of values violates exactly one of the four requests. The drawing shows it without mentioning logic: no set of four nodes is free of edges.
+:::
+::: laboratorio certificati
+{"vista":"riduzione","scelte":[{"nome":"⟦tre clausole¦three clauses⟧","clausole":[["x","y","z"],["!x","!y","z"],["!x","y","!z"]]},{"nome":"⟦quattro clausole¦four clauses⟧","clausole":[["x","y","!z"],["!x","!y","z"],["x","!y","!z"],["!x","y","z"]]},{"nome":"⟦una festa impossibile¦an impossible party⟧","clausole":[["x","y"],["x","!y"],["!x","y"],["!x","!y"]]}],"scelti":[]}
+---
+Scegli un nodo per gruppo e leggi i valori che la scelta impone. Nel terzo caso, che cosa ti blocca ogni volta?
+@ Choose one node per group and read the values that the choice imposes. In the third case, what blocks you every time?
+:::
+
+# formalismo
+Dalla [logica](unit:logica-4) riprendiamo i **letterali**, le **clausole** e la forma normale congiuntiva. Una formula è un «e» di clausole, ogni clausola è un «oppure» di letterali, e il problema **SAT** chiede se esistono valori che la rendono vera.
+@ From [logic](unit:logica-4) we take up the **literals**, the **clauses** and the conjunctive normal form. A formula is an "and" of clauses, every clause is an "or" of literals, and the **SAT** problem asks whether there are values that make it true.
+::: definizione 3-SAT ¦ 3-SAT
+È il problema SAT limitato alle formule in cui ogni clausola ha al più **tre** letterali.
+@ It is the SAT problem restricted to the formulas in which every clause has at most **three** literals.
+:::
+::: legge Cook e Levin ¦ Cook and Levin
+SAT è NP-completo, e lo è anche 3-SAT.
+@ SAT is NP-complete, and so is 3-SAT.
+:::
+::: legge Da 3-SAT a insieme indipendente ¦ From 3-SAT to independent set
+Alla formula $\varphi$ con $m$ clausole si associa il grafo $G_\varphi$ con un nodo per ogni letterale di ogni clausola, un arco fra i nodi di una stessa clausola e un arco fra ogni letterale e il suo contrario. Allora
+@ To the formula $\varphi$ with $m$ clauses we associate the graph $G_\varphi$ with one node for every literal of every clause, an edge between the nodes of the same clause and an edge between every literal and its opposite. Then
+$$\varphi\text{⟦ si soddisfa¦ is satisfiable⟧}\iff G_\varphi\text{⟦ ha un insieme indipendente di¦ has an independent set of⟧ }m\text{⟦ nodi¦ nodes⟧}.$$
+:::
+::: lettura Un calcolo scritto come formula ¦ A computation written as a formula
+{{fig:tabellone}}
+---
+$$\varphi=\parte{i}{\varphi_{\text{⟦inizio¦start⟧}}}\land\parte{f}{\varphi_{\text{⟦finestre¦windows⟧}}}\land\parte{s}{\varphi_{\text{⟦sì¦yes⟧}}}\land\varphi_{\text{⟦caselle¦cells⟧}}$$
+[i] $\varphi_{\text{⟦inizio¦start⟧}}$ : la prima riga contiene l'ingresso e un certificato libero
+@ the first row contains the input and a free certificate
+[f] $\varphi_{\text{⟦finestre¦windows⟧}}$ : ogni finestra di due righe e tre colonne è permessa dalle regole della macchina
+@ every window of two rows and three columns is allowed by the rules of the machine
+[s] $\varphi_{\text{⟦sì¦yes⟧}}$ : da qualche parte compare lo stato che accetta
+@ somewhere the accepting state appears
+:::
+È l'idea del teorema: la storia di un calcolo è una **tabella**, e le regole di una [macchina di Turing](unit:macchine-di-turing-1) sono locali. Per sapere se la tabella è onesta basta guardarla a pezzetti, e ogni pezzetto è una piccola formula.
+@ It is the idea of the theorem: the history of a computation is a **table**, and the rules of a [Turing machine](unit:macchine-di-turing-1) are local. To know whether the table is honest it is enough to look at it in small pieces, and every piece is a small formula.
+::: approfondimento Due scoperte lontane ¦ Two distant discoveries
+Stephen Cook presentò il teorema a un convegno nel maggio $1971$, a Shaker Heights, in Ohio. Leonid Levin ci arrivò a Mosca in quegli stessi anni e pubblicò due pagine nel $1973$, con sei problemi al posto di uno; in Occidente se ne seppe con molto ritardo. L'anno dopo l'articolo di Cook, Karp mostrò quanto fosse contagioso. Oggi il teorema si usa ogni giorno **nel verso opposto** a quello per cui era nato: invece di dire «questo problema è difficile come SAT», si traduce il proprio problema in SAT e lo si affida a un programma specializzato. È l'argomento della [prossima lezione](unit:p-np-e-np-completezza-4).
+@ Stephen Cook presented the theorem at a conference in May $1971$, in Shaker Heights, Ohio. Leonid Levin arrived at it in Moscow in those same years and published two pages in $1973$, with six problems in place of one; in the West the news arrived very late. The year after Cook's paper, Karp showed how contagious it was. Today the theorem is used every day **in the opposite direction** to the one it was born for: instead of saying "this problem is as hard as SAT", people translate their own problem into SAT and hand it to a specialised program. It is the subject of the [next lesson](unit:p-np-e-np-completezza-4).
+:::
+
+# dimostrazione
+**Dalla formula al grafo.** Supponi che certi valori rendano vera $\varphi$. In ogni clausola c'è almeno un letterale vero: se ne sceglie uno. Sono $m$ nodi, uno per gruppo, quindi senza archi interni ai gruppi. Due letterali contrari non sono mai veri insieme, quindi mancano anche gli archi fra gruppi.
+@ **From the formula to the graph.** Suppose that certain values make $\varphi$ true. In every clause there is at least one true literal: choose one. They are $m$ nodes, one per group, hence with no edges inside the groups. Two opposite literals are never true together, so there are no edges between groups either.
+**Dal grafo alla formula.** Supponi che ci siano $m$ nodi indipendenti. Ogni gruppo ne contiene al più uno, perché i suoi nodi sono tutti collegati, e i gruppi sono $m$: ne contiene **esattamente** uno. Rendi veri quei letterali. È possibile, perché fra loro mancano due contrari. Le variabili rimaste libere prendono un valore qualunque. Ogni clausola ha un letterale vero. $\square$
+@ **From the graph to the formula.** Suppose there are $m$ independent nodes. Every group contains at most one, because its nodes are all connected, and the groups are $m$: it contains **exactly** one. Make those literals true. It is possible, because there are no two opposites among them. The variables left free take any value. Every clause has a true literal. $\square$
+**SAT è NP-completo, l'idea.** Sia $V$ il verificatore di un problema di NP, che impiega al più $p(n)$ passi. In $p(n)$ passi la testina visita al più $p(n)$ caselle per parte: la storia sta in una tabella con circa $2\,p(n)^2$ caselle. Per ogni casella e ogni simbolo possibile (il contenuto, oppure lo stato con il contenuto) c'è una variabile: «al tempo $t$ la casella $c$ contiene $s$». Si scrivono quattro gruppi di clausole.
+@ **SAT is NP-complete, the idea.** Let $V$ be the verifier of a problem of NP, which takes at most $p(n)$ steps. In $p(n)$ steps the head visits at most $p(n)$ cells on each side: the history fits in a table with about $2\,p(n)^2$ cells. For every cell and every possible symbol (the content, or the state with the content) there is a variable: "at time $t$ cell $c$ contains $s$". We write four groups of clauses.
+- **Caselle**: ognuna contiene un simbolo, e uno solo.
+@ **Cells**: each contains one symbol, and one only.
+- **Inizio**: la prima riga ha l'ingresso $x$; le caselle del certificato restano libere.
+@ **Start**: the first row has the input $x$; the cells of the certificate stay free.
+- **Finestre**: ogni blocco di $2\times3$ caselle è fra quelli compatibili con la tabella di $V$. I blocchi possibili sono un numero fisso, che dipende da $V$ e resta lo stesso per ogni $x$.
+@ **Windows**: every block of $2\times3$ cells is among those compatible with the table of $V$. The possible blocks are a fixed number, which depends on $V$ and stays the same for every $x$.
+- **Sì**: in una delle caselle compare lo stato che accetta.
+@ **Yes**: in one of the cells the accepting state appears.
+La formula si scrive in tempo polinomiale. Se si soddisfa, le caselle libere contengono un certificato accettato, e il resto della tabella è il calcolo che lo accetta. Se un certificato esiste, il calcolo di $V$ fornisce i valori. Quindi il problema di partenza si riduce a SAT. $\square$
+@ The formula is written in polynomial time. If it is satisfiable, the free cells contain an accepted certificate, and the rest of the table is the computation that accepts it. If a certificate exists, the computation of $V$ provides the values. So the starting problem reduces to SAT. $\square$
+**Da SAT a 3-SAT.** Una clausola lunga $a_1\lor a_2\lor\dots\lor a_k$ si spezza con variabili nuove:
+@ **From SAT to 3-SAT.** A long clause $a_1\lor a_2\lor\dots\lor a_k$ is split with new variables:
+$$(a_1\lor a_2\lor u_1)\land(\neg u_1\lor a_3\lor u_2)\land(\neg u_2\lor a_4\lor u_3)\land\dots\land(\neg u_{k-3}\lor a_{k-1}\lor a_k).$$
+Se un $a_i$ è vero, si rendono vere le $u$ prima di lui e false quelle dopo. Se tutti gli $a_i$ sono falsi, la prima clausola impone $u_1$, la seconda $u_2$, e così via fino all'ultima, che resta falsa. $\square$
+@ If some $a_i$ is true, we make the $u$ before it true and those after it false. If all the $a_i$ are false, the first clause imposes $u_1$, the second $u_2$, and so on up to the last, which stays false. $\square$
+
+# esempi
+::: esempio Tradurre a mano ¦ Translating by hand
+$\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
+@ $\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
+**I nodi.** Sei: $x_1,y_1,z_1$ e $\bar x_2,\bar y_2,z_2$.
+@ **The nodes.** Six: $x_1,y_1,z_1$ and $\bar x_2,\bar y_2,z_2$.
+**Gli archi.** Tre per triangolo, più $x_1\bar x_2$ e $y_1\bar y_2$: otto. Fra $z_1$ e $z_2$ manca l'arco, perché lo stesso letterale può testimoniare due volte.
+@ **The edges.** Three per triangle, plus $x_1\bar x_2$ and $y_1\bar y_2$: eight. Between $z_1$ and $z_2$ there is no edge, because the same literal can testify twice.
+**Una scelta.** $\{z_1,z_2\}$ dà $z$ vera, e $x$, $y$ libere. $\{x_1,\bar y_2\}$ dà $x$ vera, $y$ falsa.
+@ **A choice.** $\{z_1,z_2\}$ gives $z$ true, and $x$, $y$ free. $\{x_1,\bar y_2\}$ gives $x$ true, $y$ false.
+:::
+Il programma prende formule a caso, le trasforma in grafi e chiede al metodo della lezione precedente il più grande insieme indipendente. Accanto prova tutti i valori delle variabili.
+@ The program takes random formulas, turns them into graphs and asks the method of the previous lesson for the largest independent set. Alongside it tries all the values of the variables.
+```python Una formula risolta da un grafo ¦ A formula solved by a graph
+import random
+from itertools import combinations, product
+
+def ⟦grafo¦graph⟧(⟦formula¦formula⟧):
+    ⟦nodi¦nodes⟧ = [(k, s) for k, ⟦clausola¦clause⟧ in enumerate(⟦formula¦formula⟧) for s in ⟦clausola¦clause⟧]
+    A = [set() for _ in ⟦nodi¦nodes⟧]
+    for a, b in combinations(range(len(⟦nodi¦nodes⟧)), 2):
+        if ⟦nodi¦nodes⟧[a][0] == ⟦nodi¦nodes⟧[b][0] or ⟦nodi¦nodes⟧[a][1] == -⟦nodi¦nodes⟧[b][1]:
+            A[a].add(b)
+            A[b].add(a)
+    return A
+
+def ⟦indipendente¦independent⟧(A):
+    def ⟦cerca¦search⟧(⟦liberi¦free⟧):
+        ⟦scelto¦picked⟧ = max(⟦liberi¦free⟧, key=lambda v: len(A[v] & ⟦liberi¦free⟧), default=None)
+        if ⟦scelto¦picked⟧ is None or not A[⟦scelto¦picked⟧] & ⟦liberi¦free⟧:
+            return len(⟦liberi¦free⟧)
+        ⟦resto¦rest⟧ = ⟦liberi¦free⟧ - {⟦scelto¦picked⟧}
+        return max(⟦cerca¦search⟧(⟦resto¦rest⟧), 1 + ⟦cerca¦search⟧(⟦resto¦rest⟧ - A[⟦scelto¦picked⟧]))
+    return ⟦cerca¦search⟧(set(range(len(A))))
+
+def ⟦si_soddisfa¦satisfiable⟧(⟦formula¦formula⟧, n):
+    return any(all(any(v[abs(s) - 1] == (s > 0) for s in c) for c in ⟦formula¦formula⟧)
+               for v in product((False, True), repeat=n))
+
+random.seed(1971)
+n = 3
+for m in (4, 8, 12, 16):
+    ⟦accordi¦agree⟧ = ⟦vere¦true_ones⟧ = 0
+    for _ in range(25):
+        ⟦formula¦formula⟧ = [tuple(random.choice((v, -v)) for v in random.sample(range(1, n + 1), 3)) for _ in range(m)]
+        ⟦dal_grafo¦from_graph⟧ = ⟦indipendente¦independent⟧(⟦grafo¦graph⟧(⟦formula¦formula⟧)) == m
+        ⟦accordi¦agree⟧ += ⟦dal_grafo¦from_graph⟧ == ⟦si_soddisfa¦satisfiable⟧(⟦formula¦formula⟧, n)
+        ⟦vere¦true_ones⟧ += ⟦dal_grafo¦from_graph⟧
+    print(f"{m:2} ⟦clausole¦clauses⟧, {3 * m:2} ⟦nodi¦nodes⟧: {⟦vere¦true_ones⟧:2} ⟦formule vere su¦true formulas out of⟧ 25, {⟦accordi¦agree⟧} ⟦accordi¦agreements⟧")
+>>> uscita
+⟦ 4 clausole, 12 nodi: 25 formule vere su 25, 25 accordi¦ 4 clauses, 12 nodes: 25 true formulas out of 25, 25 agreements⟧
+⟦ 8 clausole, 24 nodi: 25 formule vere su 25, 25 accordi¦ 8 clauses, 24 nodes: 25 true formulas out of 25, 25 agreements⟧
+⟦12 clausole, 36 nodi: 23 formule vere su 25, 25 accordi¦12 clauses, 36 nodes: 23 true formulas out of 25, 25 agreements⟧
+⟦16 clausole, 48 nodi: 16 formule vere su 25, 25 accordi¦16 clauses, 48 nodes: 16 true formulas out of 25, 25 agreements⟧
+```
+I due metodi vanno d'accordo ogni volta. Con poche clausole le formule si soddisfano sempre, e aggiungendone accade sempre meno spesso. Con molte variabili il passaggio diventa brusco, e lo misureremo nella prossima lezione.
+@ The two methods agree every time. With few clauses the formulas are always satisfiable, and as clauses are added this happens less and less often. With many variables the passage becomes abrupt, and we shall measure it in the next lesson.
+
+# errori
+::: errore Collegare anche i letterali uguali ¦ Connecting equal literals too
+Due nodi con la stessa etichetta $z$ in gruppi diversi vanno lasciati **senza** arco: possono testimoniare insieme. Gli archi fra gruppi uniscono soltanto un letterale al suo contrario.
+@ Two nodes with the same label $z$ in different groups must be left **without** an edge: they can testify together. The edges between groups join only a literal to its opposite.
+:::
+::: errore Trattare 2-SAT come 3-SAT ¦ Treating 2-SAT like 3-SAT
+Con due letterali per clausola il problema sta in P. $a\lor b$ vuol dire «se $a$ è falso allora $b$», cioè due frecce, e la formula si soddisfa quando nessuna variabile raggiunge il suo contrario e torna indietro: una visita del grafo. Il terzo letterale cambia tutto.
+@ With two literals per clause the problem is in P. $a\lor b$ means "if $a$ is false then $b$", that is two arrows, and the formula is satisfiable when no variable reaches its opposite and comes back: a visit of the graph. The third literal changes everything.
+:::
+::: errore Spezzare una clausola senza variabili nuove ¦ Splitting a clause without new variables
+$(a\lor b\lor c\lor d)$ è diversa da $(a\lor b)\land(c\lor d)$: con $a$ vera e il resto falso la prima è vera e la seconda è falsa. Serve la variabile $u$ che porta la promessa da un pezzo all'altro.
+@ $(a\lor b\lor c\lor d)$ differs from $(a\lor b)\land(c\lor d)$: with $a$ true and the rest false the first is true and the second is false. We need the variable $u$ that carries the promise from one piece to the other.
+:::
+
+# esercizi
+::: esercizio Contare nodi e archi ¦ Counting nodes and edges [base]
+Per $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ quanti nodi e quanti archi ha il grafo? Trova tre nodi indipendenti.
+@ For $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ how many nodes and how many edges does the graph have? Find three independent nodes.
+>>> soluzione
+**I nodi.** $3\cdot3=9$.
+@ **The nodes.** $3\cdot3=9$.
+---
+**Gli archi.** Nei triangoli $9$. Fra gruppi: $x$ compare due volte positiva e una negata, quindi $2$; lo stesso per $y$ e per $z$. In tutto $9+6=15$.
+@ **The edges.** In the triangles $9$. Between groups: $x$ appears twice positive and once negated, so $2$; the same for $y$ and for $z$. In all $9+6=15$.
+---
+**Tre nodi.** $x$ nella prima, $y$ nella seconda, $x$ nella terza: con $x$ e $y$ vere le clausole sono soddisfatte.
+@ **Three nodes.** $x$ in the first, $y$ in the second, $x$ in the third: with $x$ and $y$ true the clauses are satisfied.
+:::
+::: esercizio Spezzare una clausola ¦ Splitting a clause [base]
+Riscrivi $(a\lor b\lor c\lor d\lor e)$ come clausole da tre letterali. Verifica il caso in cui soltanto $d$ è vera.
+@ Rewrite $(a\lor b\lor c\lor d\lor e)$ as clauses with three literals. Check the case in which only $d$ is true.
+>>> soluzione
+**Le clausole.** $(a\lor b\lor u)\land(\neg u\lor c\lor v)\land(\neg v\lor d\lor e)$.
+@ **The clauses.** $(a\lor b\lor u)\land(\neg u\lor c\lor v)\land(\neg v\lor d\lor e)$.
+---
+**Soltanto $d$ vera.** $u$ vera soddisfa la prima, $v$ vera la seconda, $d$ la terza.
+@ **Only $d$ true.** $u$ true satisfies the first, $v$ true the second, $d$ the third.
+:::
+::: esercizio Una colorazione come formula ¦ A colouring as a formula [medio]
+Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quante clausole servono per $n$ nodi e $m$ archi?
+@ Reduce "can this graph be coloured with three colours?" to SAT. How many variables and how many clauses are needed for $n$ nodes and $m$ edges?
+>>> soluzione
+**Le variabili.** $c_{v,k}$: il nodo $v$ ha il colore $k$. Sono $3n$.
+@ **The variables.** $c_{v,k}$: node $v$ has colour $k$. They are $3n$.
+---
+**Un colore per nodo.** $(c_{v,1}\lor c_{v,2}\lor c_{v,3})$: $n$ clausole. Se un nodo ne ha due, se ne tiene uno qualunque.
+@ **One colour per node.** $(c_{v,1}\lor c_{v,2}\lor c_{v,3})$: $n$ clauses. If a node has two, we keep either one.
+---
+**Vicini diversi.** Per ogni arco $vw$ e colore $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. Sono $3m$, in tutto $n+3m$ clausole.
+@ **Different neighbours.** For every edge $vw$ and colour $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. They are $3m$, in all $n+3m$ clauses.
+:::
+::: esercizio Disequazioni a numeri interi ¦ Inequalities with integers [medio]
+**Programmazione intera**: esistono numeri interi che soddisfano un sistema di disequazioni lineari? Riduci 3-SAT a questo problema.
+@ **Integer programming**: are there integers that satisfy a system of linear inequalities? Reduce 3-SAT to this problem.
+>>> soluzione
+**Le incognite.** Per ogni variabile un intero con $0\le x\le1$: $1$ vuol dire vera.
+@ **The unknowns.** For every variable an integer with $0\le x\le1$: $1$ means true.
+---
+**Le clausole.** $\neg x$ diventa $1-x$, e ogni clausola chiede somma almeno $1$. Per esempio $x\lor\neg y\lor z$ diventa $x+(1-y)+z\ge1$.
+@ **The clauses.** $\neg x$ becomes $1-x$, and every clause asks for a sum of at least $1$. For example $x\lor\neg y\lor z$ becomes $x+(1-y)+z\ge1$.
+---
+**La doppia freccia.** La somma è almeno $1$ quando almeno un addendo vale $1$, cioè quando un letterale è vero. Con numeri reali al posto degli interi il sistema si risolve in fretta: è l'obbligo di essere interi a renderlo difficile.
+@ **The double arrow.** The sum is at least $1$ when at least one term equals $1$, that is when a literal is true. With real numbers in place of integers the system is solved quickly: it is the obligation to be integers that makes it hard.
+:::
+::: esercizio Tre colori che fanno un «oppure» ¦ Three colours that make an "or" [avanzato]
+Un grafo ha un triangolo di base con i colori V (vero), F (falso), N. Il pezzo «oppure» per $a$, $b$ ha tre nodi nuovi $p,q,r$ collegati fra loro, con gli archi $ap$ e $bq$. I nodi $a$, $b$ sono V o F. Dimostra che $r$ può essere colorato V quando almeno uno fra $a$ e $b$ è V, ed è costretto a F quando sono tutti e due F.
+@ A graph has a base triangle with the colours T (true), F (false), N. The "or" piece for $a$, $b$ has three new nodes $p,q,r$ connected to one another, with the edges $ap$ and $bq$. The nodes $a$, $b$ are T or F. Prove that $r$ can be coloured T when at least one of $a$ and $b$ is T, and is forced to F when both are F.
+>>> soluzione
+**Entrambi F.** $p$ e $q$ sono diversi da F, e diversi fra loro: occupano V e N. A $r$ resta F.
+@ **Both F.** $p$ and $q$ differ from F, and from each other: they take T and N. F is left for $r$.
+---
+**Almeno uno V.** Se $a$ è V, si colora $p$ con F e $q$ con N, permesso qualunque sia $b$. A $r$ resta V.
+@ **At least one T.** If $a$ is T, we colour $p$ with F and $q$ with N, allowed whatever $b$ is. T is left for $r$.
+---
+**A che serve.** Mettendo in fila due pezzi si ottiene l'«oppure» di tre letterali. Collegando l'uscita a F e a N la si obbliga a essere V. Così 3-SAT si riduce alla colorazione con tre colori, che è NP-completa. $\square$
+@ **What it is for.** Putting two pieces in a row we obtain the "or" of three literals. Connecting the output to F and to N we force it to be T. So 3-SAT reduces to colouring with three colours, which is NP-complete. $\square$
+:::
+
+# domande
+::: domanda Perché i triangoli ¦ Why triangles
+A che cosa serve l'arco fra due letterali della stessa clausola?
+@ What is the edge between two literals of the same clause for?
+( ) A impedire che siano veri entrambi. | Possono esserlo; il grafo ne sceglie uno come testimone.
+@ To prevent both from being true. | They may be; the graph chooses one as witness.
+( ) A ricordare l'ordine dei letterali. | L'ordine è indifferente.
+@ To remember the order of the literals. | The order makes no difference.
+(x) A fare in modo che ogni clausola dia al più un nodo. | Così $m$ nodi obbligano a coprire tutte le clausole.
+@ To make every clause give at most one node. | So $m$ nodes force all the clauses to be covered.
+:::
+::: domanda Il certificato nella tabella ¦ The certificate in the table
+Nella dimostrazione di Cook e Levin, dove si nasconde la ricerca del certificato?
+@ In the proof of Cook and Levin, where does the search for the certificate hide?
+( ) Nel numero di passi $p(n)$. | È una misura fissata prima.
+@ In the number of steps $p(n)$. | It is a measure fixed beforehand.
+( ) Nelle finestre $2\times3$. | Quelle controllano che ogni passo segua le regole.
+@ In the $2\times3$ windows. | Those check that every step follows the rules.
+(x) Nelle caselle della prima riga lasciate libere. | Soddisfare la formula vuol dire riempirle bene.
+@ In the cells of the first row left free. | Satisfying the formula means filling them in well.
+:::
+::: domanda Una riduzione in più ¦ One more reduction
+Un collega riduce il suo problema di orari a SAT in tempo polinomiale. Che cosa ha dimostrato?
+@ A colleague reduces her timetable problem to SAT in polynomial time. What has she proved?
+(x) Che gli orari si possono affidare a un programma per SAT. | È l'uso pratico più comune.
+@ That timetables can be handed to a program for SAT. | It is the most common practical use.
+( ) Che SAT è facile. | Dagli orari su SAT non si impara nulla.
+@ That SAT is easy. | From timetables nothing is learned about SAT.
+( ) Che il problema degli orari è NP-arduo. | La freccia va nel verso sbagliato.
+@ That the timetable problem is NP-hard. | The arrow goes the wrong way.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- 3-SAT chiede se si possono accontentare tutte le clausole, ognuna con uno dei suoi tre letterali.
+@ 3-SAT asks whether all the clauses can be pleased, each with one of its three literals.
+- Un gruppo di nodi per clausola e un arco fra ogni letterale e il suo contrario trasformano la formula in un grafo.
+@ One group of nodes per clause and an edge between every literal and its opposite turn the formula into a graph.
+- Ogni calcolo polinomiale si scrive come una tabella, e la tabella come una formula: per questo SAT è il primo problema NP-completo.
+@ Every polynomial computation is written as a table, and the table as a formula: this is why SAT is the first NP-complete problem.
+- Con due letterali per clausola il problema è facile, con tre è difficile quanto tutto NP.
+@ With two literals per clause the problem is easy, with three it is as hard as all of NP.
+:::
+**Prima di questa lezione**: [Riduzioni veloci](unit:p-np-e-np-completezza-2), [Circuiti, programmi, rompicapi](unit:logica-4), [Un nastro e una tabella](unit:macchine-di-turing-1).
+@ **Before this lesson**: [Fast reductions](unit:p-np-e-np-completezza-2), [Circuits, programs, puzzles](unit:logica-4), [A tape and a table](unit:macchine-di-turing-1).
+**Dopo questa lezione**: [Vivere con i problemi difficili](unit:p-np-e-np-completezza-4).
+@ **After this lesson**: [Living with hard problems](unit:p-np-e-np-completezza-4).
+**Per approfondire**: S. A. Cook, *The Complexity of Theorem-Proving Procedures*, 1971; L. A. Levin, *Universal Search Problems*, 1973.
+@ **Further reading**: S. A. Cook, *The Complexity of Theorem-Proving Procedures*, 1971; L. A. Levin, *Universal Search Problems*, 1973.

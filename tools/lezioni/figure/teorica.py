@@ -1,5 +1,7 @@
 """Le figure dell'informatica teorica: grammatiche, macchine di Turing, limiti, classi, lambda calcolo e prove (3.11.0)."""
 
+import math
+
 from .algoritmi import fra, nodo
 from .base import T, fig
 from .discreta import riquadro, scritta
@@ -233,3 +235,98 @@ def calcoloaintervalli(en):
         it += [scritta(8, y + 5, nome, c, 15, a='start', parte=p)]
     it += [linea(x(4), 142, x(6), 142, c='body', w=3), scritta(x(5), 132, '?', 'force4', 15, parte='u')]
     return dict(w=460, h=204, items=it)
+
+
+@fig
+def verificatore(en):
+    it = [riquadro(14, 18, 156, 44, 'force2', 2.2, parte='x')]
+    it += [
+        scritta(92, 37, '14 23 31 45', 'force2', 14, parte='x'),
+        scritta(92, 54, '52 68 77 90 → 150', 'force2', 14, parte='x'),
+    ]
+    it += [
+        riquadro(14, 98, 156, 44, 'force', 2.2, parte='c'),
+        scritta(92, 126, '14, 23, 45, 68', 'force', 16, parte='c'),
+    ]
+    it += [scritta(92, 86, T(en, 'certificato', 'certificate'), 'force', 13, parte='c')]
+    it += [freccia(174, 44, 232, 68, 'force2', 2.4, parte='x'), freccia(174, 116, 232, 92, 'force', 2.4, parte='c')]
+    it += [riquadro(238, 48, 132, 64, 'ax', 2.4), scritta(304, 76, 'V', 'ax', 20)]
+    it += [scritta(304, 98, T(en, 'somma e confronta', 'adds and compares'), 'muted', 12)]
+    it += [freccia(374, 80, 420, 80, 'force3', 2.6, parte='s')]
+    it += [scritta(430, 87, T(en, 'sì', 'yes'), 'force3', 20, a='start', parte='s')]
+    return dict(w=474, h=156, items=it)
+
+
+def ovale(cx, cy, rx, ry, c, w=2.2, **altro):
+    """Il contorno di un ovale."""
+    punti = [[cx + rx * math.cos(k * math.pi / 36), cy + ry * math.sin(k * math.pi / 36)] for k in range(72)]
+    return dict(t='poly', pts=[[round(x, 1), round(y, 1)] for x, y in punti], close=True, c=c, w=w, **altro)
+
+
+@fig
+def geografianp(en):
+    it = [ovale(226, 118, 208, 104, 'force2', parte='n'), scritta(226, 42, 'NP', 'force2', 20, parte='n')]
+    it += [ovale(110, 130, 72, 52, 'force3', parte='p'), scritta(110, 122, 'P', 'force3', 20, parte='p')]
+    it += [scritta(110, 146, T(en, 'ordinare, cammini', 'sorting, paths'), 'force3', 12, parte='p')]
+    it += [ovale(332, 130, 84, 52, 'force4', parte='c')]
+    it += [scritta(332, 116, T(en, 'NP-completi', 'NP-complete'), 'force4', 16, parte='c')]
+    it += [scritta(332, 138, T(en, 'copertura, cricca,', 'cover, clique,'), 'force4', 12, parte='c')]
+    it += [scritta(332, 154, T(en, 'giri, formule', 'tours, formulas'), 'force4', 12, parte='c')]
+    it += [scritta(222, 194, 'A', 'ax', 17), dict(t='circle', p=[222, 170, 4], c='ax')]
+    it += [freccia(228, 164, 256, 150, 'ax', 2)]
+    return dict(w=452, h=236, items=it)
+
+
+@fig
+def tabellone(en):
+    # la storia di un calcolo: una riga per istante, lo stato scritto nella casella della testina
+    righe = (
+        ('A1', '0', '1', '_'),
+        ('1', 'A0', '1', '_'),
+        ('1', '0', 'A1', '_'),
+        ('1', '0', '1', 'A_'),
+        ('1', '0', '1', T(en, 'sì', 'yes')),
+    )
+    it = []
+    for k, riga in enumerate(righe):
+        y = 14 + 36 * k
+        colore, parte = ('force', 'i') if k == 0 else ('ax', None)
+        it += [scritta(34, y + 23, f't = {k}', 'muted', 14)]
+        it += caselle(74, y, 36, riga, colore, 15, **(dict(parte=parte) if parte else {}))
+    it += [riquadro(74, 50, 108, 72, 'force2', 3.4, parte='f'), riquadro(182, 158, 36, 36, 'force3', 3.4, parte='s')]
+    it += [
+        scritta(
+            236,
+            38,
+            T(en, "l'ingresso e il certificato", 'the input and the certificate'),
+            'force',
+            14,
+            a='start',
+            parte='i',
+        )
+    ]
+    it += [scritta(236, 82, T(en, 'una finestra 2 × 3:', 'a 2 × 3 window:'), 'force2', 14, a='start', parte='f')]
+    it += [scritta(236, 102, T(en, 'un passo permesso', 'an allowed step'), 'force2', 14, a='start', parte='f')]
+    it += [scritta(236, 182, T(en, 'lo stato che accetta', 'the accepting state'), 'force3', 14, a='start', parte='s')]
+    return dict(w=440, h=206, items=it)
+
+
+@fig
+def ramidicopertura(en):
+    # l'albero delle prove: a ogni bivio si prende un capo dell'arco scoperto
+    it = []
+    livelli = [[(226, 34)], [(122, 92), (330, 92)], [(68, 150), (176, 150), (276, 150), (384, 150)]]
+    for su, giu in zip(livelli, livelli[1:]):
+        for k, p in enumerate(giu):
+            it += [linea(*fra(*su[k // 2], *p, 14), c='force2', w=2.4, parte='r')]
+    for k, (x, y) in enumerate([p for riga in livelli for p in riga]):
+        colore = 'force' if k in (0, 1, 2) else 'force3' if k == 4 else 'muted'
+        it += [dict(t='circle', p=[x, y, 9], c=colore, fill=colore, parte='m')]
+    for (x, y, a), s in zip([(158, 58, 'end'), (296, 58, 'start')], ('a', 'b')):
+        it += [scritta(x, y, T(en, f'prendo {s}', f'take {s}'), 'force2', 15, a=a, parte='r')]
+    for x, s, a in ((82, 'c', 'end'), (164, 'd', 'start'), (290, 'c', 'end'), (374, 'd', 'start')):
+        it += [scritta(x, 122, s, 'force2', 15, a=a, parte='r')]
+    it += [scritta(226, 18, T(en, 'arco ab scoperto', 'edge ab uncovered'), 'force', 14, parte='m')]
+    it += [scritta(176, 178, T(en, 'tutti coperti', 'all covered'), 'force3', 14)]
+    it += [freccia(430, 34, 430, 150, 'force4', 2.4, parte='k'), scritta(446, 98, 'k', 'force4', 18, parte='k')]
+    return dict(w=464, h=190, items=it)
