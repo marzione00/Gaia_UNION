@@ -234,13 +234,13 @@ Si cerca la frase esatta «mare calmo». Perché gli elenchi di pagine sono insu
 :::
 
 ::: esercizio Quando conviene camminare [avanzato]
-Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2inom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
+Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2\binom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
 >>> soluzione
-**L'equilibrio.** $m+10^6=19{,}93\,m$, $mpprox52\,800$: circa un ventesimo di $n$.
+**L'equilibrio.** $m+10^6=19{,}93\,m$, $m\approx52\,800$: circa un ventesimo di $n$.
 ---
-**Il limite.** Se i due elenchi sono senza elementi comuni, il metodo deve averlo stabilito, e per farlo deve conoscere come si intercalano: due intercalazioni diverse con le stesse risposte lascerebbero due elementi vicini mai confrontati, che potrebbero essere uguali. Le intercalazioni sono $inom{m+n}m$, e $p$ domande ne distinguono al più $2^p$. (Un confronto con tre esiti cambierebbe la base: con elenchi disgiunti l'esito «uguali» non capita mai.)
+**Il limite.** Se i due elenchi sono senza elementi comuni, il metodo deve averlo stabilito, e per farlo deve conoscere come si intercalano: due intercalazioni diverse con le stesse risposte lascerebbero due elementi vicini mai confrontati, che potrebbero essere uguali. Le intercalazioni sono $\binom{m+n}m$, e $p$ domande ne distinguono al più $2^p$. (Un confronto con tre esiti cambierebbe la base: con elenchi disgiunti l'esito «uguali» non capita mai.)
 ---
-**Il confronto.** $\log_2inom{1\,001\,000}{1000}pprox11\,400$. A salti: $2\cdot1000\cdot(\log_21000+1)pprox21\,900$. Meno del doppio del minimo assoluto, contro il milione delle due dita.
+**Il confronto.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. A salti: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Meno del doppio del minimo assoluto, contro il milione delle due dita.
 :::
 
 ## Hai capito? {#domande}
@@ -255,7 +255,7 @@ Che cosa si guadagna tenendo in ordine le pagine di ogni parola?
 ::: domanda La parola che pesa di più
 In una domanda con «di», «gatto», «ornitorinco», quale parola pesa di più nel punteggio?
 ( ) «di», perché compare più spesso. | Compare quasi ovunque, quindi distingue pochissimo.
-(x) «ornitorinco», perché è la più rara. | $\log_2	frac N{n_w}$ cresce quando $n_w$ cala.
+(x) «ornitorinco», perché è la più rara. | $\log_2\tfrac N{n_w}$ cresce quando $n_w$ cala.
 ( ) «gatto», perché è nel mezzo. | La posizione nella domanda è indifferente.
 :::
 
@@ -271,7 +271,7 @@ Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si pu�
 ::: sintesi Che cosa portare con sé
 - L'indice inverso porta da ogni parola alle sue pagine, in ordine.
 - Due elenchi ordinati si intersecano in una passata, o a salti se hanno lunghezze molto diverse.
-- Una parola pesa $\log_2	frac N{n_w}$ bit: le rare contano di più.
+- Una parola pesa $\log_2\tfrac N{n_w}$ bit: le rare contano di più.
 - Per i migliori $k$ basta un mucchio di $k$ posti.
 :::
 

@@ -250,17 +250,17 @@ Si cerca la frase esatta «mare calmo». Perché gli elenchi di pagine sono insu
 @ **The search.** We intersect the first list, shifted by one, with the second: $4,19,41$ and $12,19,33$ have $19$ in common. The phrase starts at word $18$. It is the same algorithm, one level further down.
 :::
 ::: esercizio Quando conviene camminare ¦ When walking pays [avanzato]
-Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2inom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
-@ Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2inom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
+Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2\binom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
+@ Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2\binom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
 >>> soluzione
-**L'equilibrio.** $m+10^6=19{,}93\,m$, $mpprox52\,800$: circa un ventesimo di $n$.
-@ **The balance.** $m+10^6=19.93\,m$, $mpprox52\,800$: about a twentieth of $n$.
+**L'equilibrio.** $m+10^6=19{,}93\,m$, $m\approx52\,800$: circa un ventesimo di $n$.
+@ **The balance.** $m+10^6=19.93\,m$, $m\approx52\,800$: about a twentieth of $n$.
 ---
-**Il limite.** Se i due elenchi sono senza elementi comuni, il metodo deve averlo stabilito, e per farlo deve conoscere come si intercalano: due intercalazioni diverse con le stesse risposte lascerebbero due elementi vicini mai confrontati, che potrebbero essere uguali. Le intercalazioni sono $inom{m+n}m$, e $p$ domande ne distinguono al più $2^p$. (Un confronto con tre esiti cambierebbe la base: con elenchi disgiunti l'esito «uguali» non capita mai.)
-@ **The limit.** If the two lists have no common elements, the method must have established it, and to do so it must know how they interleave: two different interleavings with the same answers would leave two neighbouring elements never compared, which could be equal. The interleavings are $inom{m+n}m$, and $p$ questions tell apart at most $2^p$. (A comparison with three outcomes would change the base: with disjoint lists the outcome "equal" never happens.)
+**Il limite.** Se i due elenchi sono senza elementi comuni, il metodo deve averlo stabilito, e per farlo deve conoscere come si intercalano: due intercalazioni diverse con le stesse risposte lascerebbero due elementi vicini mai confrontati, che potrebbero essere uguali. Le intercalazioni sono $\binom{m+n}m$, e $p$ domande ne distinguono al più $2^p$. (Un confronto con tre esiti cambierebbe la base: con elenchi disgiunti l'esito «uguali» non capita mai.)
+@ **The limit.** If the two lists have no common elements, the method must have established it, and to do so it must know how they interleave: two different interleavings with the same answers would leave two neighbouring elements never compared, which could be equal. The interleavings are $\binom{m+n}m$, and $p$ questions tell apart at most $2^p$. (A comparison with three outcomes would change the base: with disjoint lists the outcome "equal" never happens.)
 ---
-**Il confronto.** $\log_2inom{1\,001\,000}{1000}pprox11\,400$. A salti: $2\cdot1000\cdot(\log_21000+1)pprox21\,900$. Meno del doppio del minimo assoluto, contro il milione delle due dita.
-@ **The comparison.** $\log_2inom{1\,001\,000}{1000}pprox11\,400$. By jumps: $2\cdot1000\cdot(\log_21000+1)pprox21\,900$. Less than twice the absolute minimum, against the million of the two fingers.
+**Il confronto.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. A salti: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Meno del doppio del minimo assoluto, contro il milione delle due dita.
+@ **The comparison.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. By jumps: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Less than twice the absolute minimum, against the million of the two fingers.
 :::
 
 # domande
@@ -279,8 +279,8 @@ In una domanda con «di», «gatto», «ornitorinco», quale parola pesa di più
 @ In a question with "of", "cat", "platypus", which word weighs most in the score?
 ( ) «di», perché compare più spesso. | Compare quasi ovunque, quindi distingue pochissimo.
 @ "of", because it appears most often. | It appears almost everywhere, so it distinguishes very little.
-(x) «ornitorinco», perché è la più rara. | $\log_2	frac N{n_w}$ cresce quando $n_w$ cala.
-@ "platypus", because it is the rarest. | $\log_2	frac N{n_w}$ grows when $n_w$ decreases.
+(x) «ornitorinco», perché è la più rara. | $\log_2\tfrac N{n_w}$ cresce quando $n_w$ cala.
+@ "platypus", because it is the rarest. | $\log_2\tfrac N{n_w}$ grows when $n_w$ decreases.
 ( ) «gatto», perché è nel mezzo. | La posizione nella domanda è indifferente.
 @ "cat", because it is in the middle. | The position in the question makes no difference.
 :::
@@ -301,8 +301,8 @@ Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si pu�
 @ The inverted index leads from every word to its pages, in order.
 - Due elenchi ordinati si intersecano in una passata, o a salti se hanno lunghezze molto diverse.
 @ Two sorted lists are intersected in one pass, or by jumps if they have very different lengths.
-- Una parola pesa $\log_2	frac N{n_w}$ bit: le rare contano di più.
-@ A word weighs $\log_2	frac N{n_w}$ bits: the rare ones count more.
+- Una parola pesa $\log_2\tfrac N{n_w}$ bit: le rare contano di più.
+@ A word weighs $\log_2\tfrac N{n_w}$ bits: the rare ones count more.
 - Per i migliori $k$ basta un mucchio di $k$ posti.
 @ For the best $k$ a heap of $k$ places is enough.
 :::

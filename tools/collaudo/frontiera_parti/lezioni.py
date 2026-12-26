@@ -10,7 +10,8 @@ TELEFONO = {'width': 390, 'height': 844}
 # Sceglie il livello più alto, apre ogni svolgimento fino in fondo e preme ogni alternativa.
 APRI_TUTTO = """() => {
     const tutti = (s, r = document) => [...r.querySelectorAll(s)];
-    document.querySelector('[data-livello=approfondisci]').click();
+    // una lezione senza dimostrazioni si ferma al secondo livello
+    tutti('[data-livello]').at(-1).click();
     for (const d of tutti('.libro-capitolo details')) {
         d.open = true;
         const avanti = d.querySelector('[data-azione=passo]');

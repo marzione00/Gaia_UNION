@@ -234,13 +234,13 @@ We look for the exact phrase "calm sea". Why are the lists of pages insufficient
 :::
 
 ::: esercizio When walking pays [avanzato]
-Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2inom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
+Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2\binom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
 >>> soluzione
-**The balance.** $m+10^6=19.93\,m$, $mpprox52\,800$: about a twentieth of $n$.
+**The balance.** $m+10^6=19.93\,m$, $m\approx52\,800$: about a twentieth of $n$.
 ---
-**The limit.** If the two lists have no common elements, the method must have established it, and to do so it must know how they interleave: two different interleavings with the same answers would leave two neighbouring elements never compared, which could be equal. The interleavings are $inom{m+n}m$, and $p$ questions tell apart at most $2^p$. (A comparison with three outcomes would change the base: with disjoint lists the outcome "equal" never happens.)
+**The limit.** If the two lists have no common elements, the method must have established it, and to do so it must know how they interleave: two different interleavings with the same answers would leave two neighbouring elements never compared, which could be equal. The interleavings are $\binom{m+n}m$, and $p$ questions tell apart at most $2^p$. (A comparison with three outcomes would change the base: with disjoint lists the outcome "equal" never happens.)
 ---
-**The comparison.** $\log_2inom{1\,001\,000}{1000}pprox11\,400$. By jumps: $2\cdot1000\cdot(\log_21000+1)pprox21\,900$. Less than twice the absolute minimum, against the million of the two fingers.
+**The comparison.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. By jumps: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Less than twice the absolute minimum, against the million of the two fingers.
 :::
 
 ## Did you get it? {#domande}
@@ -255,7 +255,7 @@ What is gained by keeping the pages of every word in order?
 ::: domanda The word that weighs most
 In a question with "of", "cat", "platypus", which word weighs most in the score?
 ( ) "of", because it appears most often. | It appears almost everywhere, so it distinguishes very little.
-(x) "platypus", because it is the rarest. | $\log_2	frac N{n_w}$ grows when $n_w$ decreases.
+(x) "platypus", because it is the rarest. | $\log_2\tfrac N{n_w}$ grows when $n_w$ decreases.
 ( ) "cat", because it is in the middle. | The position in the question makes no difference.
 :::
 
@@ -271,7 +271,7 @@ The two fingers are on $30$ in the first list and on $45$ in the second. What ca
 ::: sintesi What to take away
 - The inverted index leads from every word to its pages, in order.
 - Two sorted lists are intersected in one pass, or by jumps if they have very different lengths.
-- A word weighs $\log_2	frac N{n_w}$ bits: the rare ones count more.
+- A word weighs $\log_2\tfrac N{n_w}$ bits: the rare ones count more.
 - For the best $k$ a heap of $k$ places is enough.
 :::
 
