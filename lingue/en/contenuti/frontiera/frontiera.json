@@ -364,5 +364,9 @@
  "Scegliere il meglio, un passo alla volta": "Choosing the best, one step at a time",
  "Ricordare i sottoproblemi": "Remembering the subproblems",
  "Cammini, ordini, flussi": "Paths, orders, flows",
- "Quando l’ottimo costa troppo": "When the optimum costs too much"
+ "Quando l’ottimo costa troppo": "When the optimum costs too much",
+ "Regole che generano frasi": "Rules that generate sentences",
+ "Due alberi, due significati": "Two trees, two meanings",
+ "Scrivere un analizzatore": "Writing a parser",
+ "Una pila, e i suoi confini": "A stack, and its boundaries"
 }

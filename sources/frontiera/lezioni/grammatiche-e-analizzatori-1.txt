@@ -1,0 +1,290 @@
+unit: grammatiche-e-analizzatori-1
+titolo: Regole che generano frasi ¦ Rules that generate sentences
+sottotitolo: Poche righe bastano a descrivere infinite parole annidate, quelle che un automa finito lascia sfuggire ¦ A few lines are enough to describe infinitely many nested words, the ones a finite automaton lets slip
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dentro, e ancora dentro ¦ Inside, and inside again
+Una lista può contenere numeri, e può contenere altre liste: `[1,[2,3],[[4]]]`. Una pagina web ha elementi dentro elementi. Una frase può ospitarne un'altra: «il libro **che mi ha prestato l'amica che abita qui** è finito». Quanto si può scendere? Quanto si vuole. Un [automa finito](unit:automi-3) si perde già con $a^nb^n$, perché dovrebbe contare. Eppure chi scrive un linguaggio di programmazione deve dire con precisione, in poche righe, quali testi sono ben formati. Come si descrive un insieme infinito di parole annidate?
+@ A list can contain numbers, and it can contain other lists: `[1,[2,3],[[4]]]`. A web page has elements inside elements. A sentence can host another: "the book **that the friend who lives here lent me** is finished". How deep can we go? As deep as we like. A [finite automaton](unit:automi-3) already gets lost with $a^nb^n$, because it would have to count. And yet whoever designs a programming language must say precisely, in a few lines, which texts are well formed. How do we describe an infinite set of nested words?
+:::
+La risposta è la stessa della [ricorsione](unit:ricorsione-1): una regola che richiama sé stessa.
+@ The answer is the same as that of [recursion](unit:ricorsione-1): a rule that calls itself.
+
+# idea
+::: idea Una ricetta con altre ricette dentro ¦ A recipe with other recipes inside
+In un ricettario la torta della nonna chiede «una dose di crema», e la crema è un'altra ricetta, qualche pagina più in là. Ogni riga dice con che cosa si può sostituire un nome: crema con latte, uova e zucchero. Si continua a sostituire finché sul foglio restano soltanto ingredienti da comprare. Una **grammatica** è un ricettario di questo tipo, in cui una ricetta può chiedere anche una dose di sé stessa.
+@ In a recipe book grandmother's cake asks for "a portion of custard", and custard is another recipe, a few pages further on. Every line says what a name can be replaced with: custard with milk, eggs and sugar. We go on replacing until only ingredients to buy are left on the sheet. A **grammar** is a recipe book of this kind, in which a recipe can also ask for a portion of itself.
+:::
+I nomi da sostituire sono le **variabili**, gli ingredienti sono i simboli **terminali**, quelli che restano scritti nella parola.
+@ The names to replace are the **variables**, the ingredients are the **terminal** symbols, those that stay written in the word.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una ricetta che chiede sé stessa sembra senza fine. Qui funziona perché ogni nome ha almeno un'alternativa che non lo ripete, e prima o poi la si sceglie.
+@ A recipe that asks for itself seems endless. Here it works because every name has at least one alternative that does not repeat it, and sooner or later we choose it.
+- In cucina gli ingredienti si mescolano. In una parola l'**ordine** conta: ciò che nasce da un nome occupa esattamente il posto di quel nome.
+@ In the kitchen ingredients get mixed. In a word the **order** matters: what is born from a name takes exactly the place of that name.
+
+# esperimento
+Prendiamo un nome solo, $S$, e due regole: $S\to(\,S\,)\,S$ oppure $S\to\varepsilon$, la parola vuota.
+@ Let us take a single name, $S$, and two rules: $S\to(\,S\,)\,S$ or $S\to\varepsilon$, the empty word.
+::: previsione Quante parole con sei parentesi ¦ How many words with six parentheses
+Partendo da $S$ e applicando le due regole quante volte vuoi, quante parole diverse di **sei** parentesi puoi ottenere?
+@ Starting from $S$ and applying the two rules as many times as you like, how many different words of **six** parentheses can you obtain?
+( ) Una sola, `((()))`.
+@ Only one, `((()))`.
+( ) Tre.
+@ Three.
+(x) Cinque.
+@ Five.
+( ) Sessantaquattro, tutte le file di sei parentesi.
+@ Sixty-four, all the rows of six parentheses.
+>>> esito
+Sono `((()))`, `(()())`, `(())()`, `()(())`, `()()()`. Ogni volta che si usa la prima regola nascono insieme una parentesi aperta e la sua compagna, più a destra: una fila come `())(` è fuori portata. Fra le $2^6=64$ file di sei parentesi, soltanto cinque sono in pari.
+@ They are `((()))`, `(()())`, `(())()`, `()(())`, `()()()`. Every time we use the first rule an open parenthesis and its companion, further to the right, are born together: a row such as `())(` is out of reach. Among the $2^6=64$ rows of six parentheses, only five are balanced.
+:::
+::: laboratorio grammatiche
+{"vista":"deriva","scelte":[{"nome":"⟦parentesi in pari¦balanced parentheses⟧","regole":["S -> ( S ) S | ε"],"meta":"(())()"},{"nome":"⟦tante a quante b¦as many a as b⟧","regole":["S -> a S b | ε"],"meta":"aaabbb"},{"nome":"⟦parole che si leggono anche al contrario¦words that also read backwards⟧","regole":["S -> a S a | b S b | a | b | ε"],"meta":"abbba"},{"nome":"⟦liste dentro liste¦lists inside lists⟧","regole":["L -> [ ] | [ E ]","E -> V | V , E","V -> n | L"],"meta":"[n,[n]]"}]}
+---
+Ottieni la parola richiesta scegliendo una regola alla volta. Poi ricomincia e sviluppa i simboli in un altro ordine, toccandoli: l'albero finale cambia?
+@ Obtain the requested word by choosing one rule at a time. Then start again and expand the symbols in another order, tapping them: does the final tree change?
+:::
+L'albero finale resta lo stesso. L'ordine delle sostituzioni è una scelta di chi scrive, mentre l'albero racconta che cosa è nato da che cosa.
+@ The final tree stays the same. The order of the replacements is a choice of the writer, while the tree tells what was born from what.
+
+# formalismo
+::: definizione Grammatica libera dal contesto ¦ Context-free grammar
+È una quadrupla $G=(V,\Sigma,R,S)$: un insieme finito $V$ di **variabili**, un alfabeto $\Sigma$ di **terminali**, un insieme finito $R$ di **regole** $A\to\alpha$, con $A\in V$ e $\alpha$ una fila qualunque di variabili e terminali, e una variabile iniziale $S$.
+@ It is a quadruple $G=(V,\Sigma,R,S)$: a finite set $V$ of **variables**, an alphabet $\Sigma$ of **terminals**, a finite set $R$ of **rules** $A\to\alpha$, with $A\in V$ and $\alpha$ any row of variables and terminals, and a starting variable $S$.
+:::
+«Libera dal contesto» vuol dire che a sinistra della freccia c'è una variabile **sola**: $A$ si può sostituire dovunque compaia, senza guardare che cosa ha intorno.
+@ "Context-free" means that to the left of the arrow there is a **single** variable: $A$ can be replaced wherever it appears, without looking at what surrounds it.
+::: definizione Derivazione e linguaggio ¦ Derivation and language
+Se $A\to\alpha$ è una regola, da $uAv$ si passa a $u\alpha v$, e si scrive $uAv\Rightarrow u\alpha v$. Con $\Rightarrow^*$ si indicano zero o più passi. Il **linguaggio** di $G$ è l'insieme delle parole di soli terminali che si ricavano da $S$: $L(G)=\{w\in\Sigma^*: S\Rightarrow^* w\}$.
+@ If $A\to\alpha$ is a rule, from $uAv$ we pass to $u\alpha v$, and we write $uAv\Rightarrow u\alpha v$. With $\Rightarrow^*$ we denote zero or more steps. The **language** of $G$ is the set of the words of terminals only that are derived from $S$: $L(G)=\{w\in\Sigma^*: S\Rightarrow^* w\}$.
+:::
+::: lettura Un passo di derivazione ¦ One derivation step
+{{fig:passoderiva}}
+---
+$$\parte{u}{(}\;\parte{a}{S}\;\parte{v}{)\,S}\;\Rightarrow\;\parte{u}{(}\;\parte{r}{(\,S\,)\,S}\;\parte{v}{)\,S}$$
+[u] $u=(\,$ : ciò che sta prima resta fermo
+@ what comes before stays still
+[a] $A=S$ : la variabile scelta
+@ the chosen variable
+[r] $\alpha=(S)S$ : la parte destra della regola, che prende il suo posto
+@ the right side of the rule, which takes its place
+[v] $v=\,)\,S$ : ciò che sta dopo resta fermo
+@ what comes after stays still
+:::
+L'**albero di derivazione** ha la variabile iniziale in cima; sotto ogni variabile, in ordine, i simboli della regola usata. Le foglie, lette da sinistra, danno la parola.
+@ The **parse tree** has the starting variable at the top; below every variable, in order, the symbols of the rule used. The leaves, read from the left, give the word.
+| Linguaggio | Regole |
+@ | Language | Rules |
+|---|---|
+| $\{a^nb^n:n\ge0\}$ | $S\to aSb\mid\varepsilon$ |
+@ | $\{a^nb^n:n\ge0\}$ | $S\to aSb\mid\varepsilon$ |
+| parentesi in pari | $S\to(S)S\mid\varepsilon$ |
+@ | balanced parentheses | $S\to(S)S\mid\varepsilon$ |
+| palindromi di $a$ e $b$ | $S\to aSa\mid bSb\mid a\mid b\mid\varepsilon$ |
+@ | palindromes of $a$ and $b$ | $S\to aSa\mid bSb\mid a\mid b\mid\varepsilon$ |
+| parole che finiscono con $01$ | $S\to0S\mid1S\mid01$ |
+@ | words ending with $01$ | $S\to0S\mid1S\mid01$ |
+::: legge Più dei linguaggi regolari ¦ More than the regular languages
+Ogni linguaggio regolare ha una grammatica libera dal contesto. Il contrario è falso: $\{a^nb^n\}$ ha una grammatica e nessun automa finito.
+@ Every regular language has a context-free grammar. The converse is false: $\{a^nb^n\}$ has a grammar and no finite automaton.
+:::
+Per il primo verso si prende un automa deterministico: una variabile per stato, una regola $q\to a\,q'$ per ogni freccia, e $q\to\varepsilon$ per ogni stato finale. Una derivazione ripercorre la lettura dell'automa.
+@ For the first direction we take a deterministic automaton: one variable per state, a rule $q\to a\,q'$ for every arrow, and $q\to\varepsilon$ for every final state. A derivation retraces the reading of the automaton.
+::: approfondimento Quasi quattromila regole, a memoria ¦ Almost four thousand rules, by heart
+Verso il quarto secolo avanti Cristo, in India, Pāṇini descrisse il sanscrito con quasi quattromila regole brevissime, da imparare a memoria. Usano sostituzioni, simboli ausiliari, regole che richiamano altre regole. Nel $1956$ Noam Chomsky, studiando le lingue, diede alle grammatiche la forma matematica usata qui e le ordinò per potenza. Nel $1959$ John Backus dovette descrivere un nuovo linguaggio di programmazione e inventò una notazione quasi uguale, che Peter Naur rese più agile l'anno dopo nel rapporto su ALGOL $60$. Da allora quasi ogni linguaggio di programmazione è definito da una grammatica. Nel $1967$ qualcuno propose di chiamarla «forma di Pāṇini e Backus».
+@ Around the fourth century BC, in India, Pāṇini described Sanskrit with almost four thousand very short rules, to be learnt by heart. They use replacements, auxiliary symbols, rules that call other rules. In $1956$ Noam Chomsky, studying languages, gave grammars the mathematical form used here and ordered them by power. In $1959$ John Backus had to describe a new programming language and invented an almost identical notation, which Peter Naur made nimbler the following year in the report on ALGOL $60$. Since then almost every programming language is defined by a grammar. In $1967$ someone proposed calling it "Pāṇini Backus form".
+:::
+
+# dimostrazione
+Una fila di parentesi è **in pari** se le aperte sono tante quante le chiuse, e in ogni inizio della fila le aperte sono almeno quante le chiuse.
+@ A row of parentheses is **balanced** if there are as many open as closed ones, and in every initial part of the row there are at least as many open as closed ones.
+::: legge La grammatica dice il vero, tutto il vero ¦ The grammar tells the truth, the whole truth
+Le parole generate da $S\to(S)S\mid\varepsilon$ sono esattamente le file in pari.
+@ The words generated by $S\to(S)S\mid\varepsilon$ are exactly the balanced rows.
+:::
+**Ogni parola generata è in pari.** Induzione sul numero di passi. $\varepsilon$ è in pari. Altrimenti $w=(x)y$, con $x$ e $y$ ricavate in meno passi, quindi in pari. In $w$ le quantità si bilanciano; un inizio di $w$ contiene la prima aperta, che copre un'eventuale chiusa finale, più un inizio di $x$ o di $y$, dove le aperte non scarseggiano mai.
+@ **Every generated word is balanced.** Induction on the number of steps. $\varepsilon$ is balanced. Otherwise $w=(x)y$, with $x$ and $y$ derived in fewer steps, hence balanced. In $w$ the quantities even out; an initial part of $w$ contains the first open one, which covers a possible final closed one, plus an initial part of $x$ or $y$, where open ones never run short.
+**Ogni fila in pari è generata.** Induzione sulla lunghezza. La fila vuota viene da $\varepsilon$. Se $w$ è in pari e piena, comincia con un'aperta. Sia $w=(x)y$, dove la chiusa mostrata è la **prima** che riporta il conto a zero. Prima di quel punto il conto è rimasto almeno a uno: togliendo l'aperta iniziale, $x$ è in pari. Il conto riparte da zero, e $y$ è in pari. Sono più corte di $w$: si ricavano da $S$, quindi $S\Rightarrow(S)S\Rightarrow^*(x)y$. $\square$
+@ **Every balanced row is generated.** Induction on the length. The empty row comes from $\varepsilon$. If $w$ is balanced and non-empty, it starts with an open one. Let $w=(x)y$, where the closed one shown is the **first** that brings the count back to zero. Before that point the count stayed at least at one: removing the initial open one, $x$ is balanced. The count starts again from zero, and $y$ is balanced. They are shorter than $w$: they are derived from $S$, so $S\Rightarrow(S)S\Rightarrow^*(x)y$. $\square$
+
+# esempi
+::: esempio Le liste di un file JSON ¦ The lists of a JSON file
+Scrivere una grammatica per liste come `[]`, `[n]`, `[n,[n,n]]`, dove $n$ sta per un numero.
+@ Write a grammar for lists such as `[]`, `[n]`, `[n,[n,n]]`, where $n$ stands for a number.
+**I pezzi.** Una lista $L$, il suo contenuto $E$ (almeno un valore), un valore $V$.
+@ **The pieces.** A list $L$, its contents $E$ (at least one value), a value $V$.
+**Le regole.** $L\to[\,]\mid[E]$, poi $E\to V\mid V,E$, infine $V\to n\mid L$.
+@ **The rules.** $L\to[\,]\mid[E]$, then $E\to V\mid V,E$, finally $V\to n\mid L$.
+**Il controllo.** $L\Rightarrow[E]\Rightarrow[V,E]\Rightarrow[n,E]\Rightarrow[n,V]\Rightarrow[n,L]\Rightarrow[n,[E]]\Rightarrow^*[n,[n]]$. La fila `[n,]` è esclusa: dopo la virgola serve $E$, che contiene almeno un valore.
+@ **The check.** $L\Rightarrow[E]\Rightarrow[V,E]\Rightarrow[n,E]\Rightarrow[n,V]\Rightarrow[n,L]\Rightarrow[n,[E]]\Rightarrow^*[n,[n]]$. The row `[n,]` is excluded: after the comma $E$ is needed, which contains at least one value.
+:::
+::: esempio Contare le parole generate ¦ Counting the generated words
+Sia $c_n$ il numero di file in pari con $n$ coppie. La regola $S\to(S)S$ divide le altre $n-1$ coppie fra il primo $S$ e il secondo:
+@ Let $c_n$ be the number of balanced rows with $n$ pairs. The rule $S\to(S)S$ divides the other $n-1$ pairs between the first $S$ and the second:
+$$c_0=1,\qquad c_n=\sum_{k=0}^{n-1}c_k\,c_{n-1-k}.$$
+Quindi $c_1=1$, $c_2=1\cdot1+1\cdot1=2$, $c_3=1\cdot2+1\cdot1+2\cdot1=5$, $c_4=14$. Sono i **numeri di Catalan**. La grammatica ha dato la ricorrenza.
+@ So $c_1=1$, $c_2=1\cdot1+1\cdot1=2$, $c_3=1\cdot2+1\cdot1+2\cdot1=5$, $c_4=14$. They are the **Catalan numbers**. The grammar has given the recurrence.
+:::
+Il programma genera davvero tutte le parole di una grammatica fino a una certa lunghezza, sostituendo ogni volta la prima variabile.
+@ The program really generates all the words of a grammar up to a certain length, replacing the first variable every time.
+```python Tutte le parole di una grammatica ¦ All the words of a grammar
+⟦regole¦rules⟧ = {
+    "⟦parentesi¦parentheses⟧": {"S": ["(S)S", ""]},
+    "⟦palindromi¦palindromes⟧": {"S": ["aSa", "bSb", "a", "b", ""]},
+    "⟦liste¦lists⟧": {"L": ["[]", "[E]"], "E": ["V", "V,E"], "V": ["n", "L"]},
+}
+
+def ⟦parole¦words⟧(R, ⟦massimo¦longest⟧):
+    ⟦inizio¦start⟧ = next(iter(R))
+    ⟦viste¦seen⟧, ⟦coda¦queue⟧, ⟦trovate¦found⟧ = {⟦inizio¦start⟧}, [⟦inizio¦start⟧], set()
+    for ⟦fila¦row⟧ in ⟦coda¦queue⟧:
+        k = next((i for i, c in enumerate(⟦fila¦row⟧) if c in R), None)
+        if k is None:
+            ⟦trovate¦found⟧.add(⟦fila¦row⟧)
+            continue
+        for ⟦destra¦right⟧ in R[⟦fila¦row⟧[k]]:
+            ⟦nuova¦new⟧ = ⟦fila¦row⟧[:k] + ⟦destra¦right⟧ + ⟦fila¦row⟧[k + 1 :]
+            ⟦fermi¦fixed⟧ = sum(c not in R for c in ⟦nuova¦new⟧)
+            if ⟦fermi¦fixed⟧ <= ⟦massimo¦longest⟧ and len(⟦nuova¦new⟧) <= 2 * ⟦massimo¦longest⟧ + 1 and ⟦nuova¦new⟧ not in ⟦viste¦seen⟧:
+                ⟦viste¦seen⟧.add(⟦nuova¦new⟧)
+                ⟦coda¦queue⟧.append(⟦nuova¦new⟧)
+    return sorted(⟦trovate¦found⟧, key=lambda w: (len(w), w))
+
+for ⟦nome¦name⟧, R in ⟦regole¦rules⟧.items():
+    W = ⟦parole¦words⟧(R, 8)
+    print(⟦nome¦name⟧, [sum(len(w) == n for w in W) for n in range(9)], W[1:5])
+>>> uscita
+⟦parentesi [1, 0, 1, 0, 2, 0, 5, 0, 14] ['()', '(())', '()()', '((()))']¦parentheses [1, 0, 1, 0, 2, 0, 5, 0, 14] ['()', '(())', '()()', '((()))']⟧
+⟦palindromi [1, 2, 2, 4, 4, 8, 8, 16, 16] ['a', 'b', 'aa', 'bb']¦palindromes [1, 2, 2, 4, 4, 8, 8, 16, 16] ['a', 'b', 'aa', 'bb']⟧
+⟦liste [0, 0, 1, 1, 1, 2, 3, 6, 10] ['[n]', '[[]]', '[[n]]', '[n,n]']¦lists [0, 0, 1, 1, 1, 2, 3, 6, 10] ['[n]', '[[]]', '[[n]]', '[n,n]']⟧
+```
+Le file di otto parentesi sono $14$, e i palindromi lunghi $7$ e $8$ sono $2^4=16$: metà parola decide tutto.
+@ The rows of eight parentheses are $14$, and the palindromes of length $7$ and $8$ are $2^4=16$: half the word decides everything.
+
+# errori
+::: errore Dimenticare l'uscita ¦ Forgetting the way out
+Con la sola regola $S\to(S)$ nessuna derivazione finisce, e il linguaggio è vuoto. Ogni variabile ha bisogno di una strada che porti a soli terminali.
+@ With the single rule $S\to(S)$ no derivation ends, and the language is empty. Every variable needs a road that leads to terminals only.
+:::
+::: errore Confondere la grammatica con il linguaggio ¦ Confusing the grammar with the language
+$S\to(S)S\mid\varepsilon$ e $S\to SS\mid(S)\mid\varepsilon$ generano le stesse parole con alberi diversi. Il linguaggio è un insieme, la grammatica è un modo di costruirlo, e ce ne sono infiniti.
+@ $S\to(S)S\mid\varepsilon$ and $S\to SS\mid(S)\mid\varepsilon$ generate the same words with different trees. The language is a set, the grammar is a way of building it, and there are infinitely many.
+:::
+::: errore Sostituire due variabili uguali allo stesso modo ¦ Replacing two equal variables in the same way
+In $(S)S$ le due $S$ sono indipendenti: la prima può diventare `()` e la seconda $\varepsilon$. Il nome dice quali regole si possono usare, e la scelta si rifà ogni volta.
+@ In $(S)S$ the two $S$ are independent: the first can become `()` and the second $\varepsilon$. The name says which rules can be used, and the choice is made anew each time.
+:::
+
+# esercizi
+::: esercizio Una derivazione completa ¦ A complete derivation [base]
+Ricava `(()())` da $S\to(S)S\mid\varepsilon$, sviluppando sempre la variabile più a sinistra. Quanti passi servono?
+@ Derive `(()())` from $S\to(S)S\mid\varepsilon$, always expanding the leftmost variable. How many steps are needed?
+>>> soluzione
+**I passi.** $S\Rightarrow(S)S\Rightarrow((S)S)S\Rightarrow(()S)S\Rightarrow(()(S)S)S\Rightarrow(()()S)S\Rightarrow(()())S\Rightarrow(()())$.
+@ **The steps.** $S\Rightarrow(S)S\Rightarrow((S)S)S\Rightarrow(()S)S\Rightarrow(()(S)S)S\Rightarrow(()()S)S\Rightarrow(()())S\Rightarrow(()())$.
+---
+**Il conto.** Sette. In generale $n$ usi della prima regola, uno per coppia, e $n+1$ della seconda: ogni uso della prima aggiunge una $S$ in più. In tutto $2n+1$.
+@ **The count.** Seven. In general $n$ uses of the first rule, one per pair, and $n+1$ of the second: every use of the first adds one more $S$. In all $2n+1$.
+:::
+::: esercizio Piccole varianti ¦ Small variants [base]
+Scrivi una grammatica per $\{a^nb^n:n\ge1\}$, una per $\{a^nb^{2n}:n\ge0\}$ e una per $\{a^nb^m:n\ge m\}$.
+@ Write a grammar for $\{a^nb^n:n\ge1\}$, one for $\{a^nb^{2n}:n\ge0\}$ and one for $\{a^nb^m:n\ge m\}$.
+>>> soluzione
+**Almeno una.** $S\to aSb\mid ab$.
+@ **At least one.** $S\to aSb\mid ab$.
+---
+**Il doppio.** $S\to aSbb\mid\varepsilon$.
+@ **The double.** $S\to aSbb\mid\varepsilon$.
+---
+**Più a che b.** $S\to aS\mid T$, $T\to aTb\mid\varepsilon$: prima le $a$ in più, poi le coppie.
+@ **More a than b.** $S\to aS\mid T$, $T\to aTb\mid\varepsilon$: first the extra $a$, then the pairs.
+:::
+::: esercizio Due tipi di parentesi ¦ Two kinds of parentheses [medio]
+Estendi la grammatica alle parentesi tonde e quadre, in modo che `([])[]` vada bene e `([)]` no. Quante parole di quattro simboli genera?
+@ Extend the grammar to round and square brackets, so that `([])[]` is fine and `([)]` is not. How many words of four symbols does it generate?
+>>> soluzione
+**Le regole.** $S\to(S)S\mid[S]S\mid\varepsilon$. Aperta e chiusa nascono insieme, dello stesso tipo, e ciò che sta in mezzo si chiude prima.
+@ **The rules.** $S\to(S)S\mid[S]S\mid\varepsilon$. Open and closed are born together, of the same kind, and what lies in between closes first.
+---
+**Il conto.** Le forme con due coppie sono $c_2=2$, e ogni coppia ha due tipi possibili: $2\cdot2^2=8$.
+@ **The count.** The shapes with two pairs are $c_2=2$, and every pair has two possible kinds: $2\cdot2^2=8$.
+:::
+::: esercizio Dall'automa alla grammatica ¦ From the automaton to the grammar [medio]
+Un automa sulle cifre $0$ e $1$ ha gli stati $P$, iniziale e finale, e $D$; leggendo $1$ passa dall'uno all'altro, leggendo $0$ resta. Scrivi la grammatica e ricava $1001$.
+@ An automaton on the digits $0$ and $1$ has the states $P$, initial and final, and $D$; reading $1$ it passes from one to the other, reading $0$ it stays. Write the grammar and derive $1001$.
+>>> soluzione
+**Le regole.** $P\to0P\mid1D\mid\varepsilon$, $D\to0D\mid1P$.
+@ **The rules.** $P\to0P\mid1D\mid\varepsilon$, $D\to0D\mid1P$.
+---
+**La derivazione.** $P\Rightarrow1D\Rightarrow10D\Rightarrow100D\Rightarrow1001P\Rightarrow1001$. Sono le parole con un numero pari di $1$, e in ogni riga c'è una sola variabile, in fondo: è lo stato dell'automa.
+@ **The derivation.** $P\Rightarrow1D\Rightarrow10D\Rightarrow100D\Rightarrow1001P\Rightarrow1001$. They are the words with an even number of $1$, and in every line there is a single variable, at the end: it is the state of the automaton.
+:::
+::: esercizio Tante a quante b, in qualunque ordine ¦ As many a as b, in any order [avanzato]
+Dimostra che $S\to aSbS\mid bSaS\mid\varepsilon$ genera tutte le parole con tante $a$ quante $b$.
+@ Prove that $S\to aSbS\mid bSaS\mid\varepsilon$ generates all the words with as many $a$ as $b$.
+>>> soluzione
+**Nessuna in più.** Ogni regola aggiunge una $a$ e una $b$, oppure niente: le quantità restano uguali.
+@ **None too many.** Every rule adds one $a$ and one $b$, or nothing: the quantities stay equal.
+---
+**Il conto che cammina.** Sia $w$ piena, con tante $a$ quante $b$, e cominci per $a$. Conta $+1$ per ogni $a$ e $-1$ per ogni $b$: si parte da $0$, si passa a $1$, si finisce a $0$. Il primo ritorno a zero avviene leggendo una $b$.
+@ **The walking count.** Let $w$ be non-empty, with as many $a$ as $b$, and let it start with $a$. Count $+1$ for every $a$ and $-1$ for every $b$: we start from $0$, pass to $1$, finish at $0$. The first return to zero happens when reading a $b$.
+---
+**La divisione.** Quindi $w=a\,x\,b\,y$, con $x$ e $y$ di conto zero e più corte. Per induzione si ricavano da $S$, e $S\Rightarrow aSbS\Rightarrow^*axby$. Se comincia per $b$ si usa l'altra regola. $\square$
+@ **The division.** So $w=a\,x\,b\,y$, with $x$ and $y$ of zero count and shorter. By induction they are derived from $S$, and $S\Rightarrow aSbS\Rightarrow^*axby$. If it starts with $b$ we use the other rule. $\square$
+:::
+
+# domande
+::: domanda Che cosa vuol dire libera dal contesto ¦ What context-free means
+Perché queste grammatiche si chiamano libere dal contesto?
+@ Why are these grammars called context-free?
+(x) Perché una variabile si sostituisce senza guardare i simboli vicini. | A sinistra della freccia c'è una variabile sola.
+@ Because a variable is replaced without looking at the neighbouring symbols. | To the left of the arrow there is a single variable.
+( ) Perché le parole generate non hanno significato. | Il significato si costruisce proprio sugli alberi.
+@ Because the generated words have no meaning. | Meaning is built precisely on the trees.
+( ) Perché le regole si applicano in un ordine fisso. | L'ordine è libero, e l'albero resta lo stesso.
+@ Because the rules are applied in a fixed order. | The order is free, and the tree stays the same.
+:::
+::: domanda Le regole del doppio cappio ¦ The rules of the double loop
+$S\to aS\mid Sb\mid\varepsilon$ quale linguaggio genera?
+@ $S\to aS\mid Sb\mid\varepsilon$ generates which language?
+(x) Le parole $a^nb^m$, con $n$ e $m$ qualunque. | Le due regole si usano quante volte si vuole, in modo indipendente.
+@ The words $a^nb^m$, with any $n$ and $m$. | The two rules are used as many times as we like, independently.
+( ) Le parole $a^nb^n$. | Servirebbe una regola che aggiunge insieme una $a$ e una $b$.
+@ The words $a^nb^n$. | A rule adding one $a$ and one $b$ together would be needed.
+( ) Tutte le parole di $a$ e $b$. | Una $b$ si aggiunge soltanto a destra di tutto: $ba$ è irraggiungibile.
+@ All the words of $a$ and $b$. | A $b$ is added only to the right of everything: $ba$ is unreachable.
+:::
+::: domanda A chi serve la pila ¦ Who needs the stack
+Quale di questi controlli chiede una grammatica, perché un automa finito fallisce?
+@ Which of these checks requires a grammar, because a finite automaton fails?
+(x) Un testo in cui ogni parentesi aperta è chiusa, a qualunque profondità. | Il numero di parentesi aperte può superare qualunque numero di stati.
+@ A text in which every open parenthesis is closed, at any depth. | The number of open parentheses can exceed any number of states.
+( ) Una targa fatta di due lettere, tre cifre, due lettere. | La lunghezza è fissa: bastano pochi stati.
+@ A number plate made of two letters, three digits, two letters. | The length is fixed: a few states are enough.
+( ) Un numero con al più una virgola. | Basta ricordare se la virgola è già passata.
+@ A number with at most one decimal point. | It is enough to remember whether the point has already gone by.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una grammatica sostituisce variabili con file di simboli, finché restano soltanto terminali.
+@ A grammar replaces variables with rows of symbols, until only terminals are left.
+- Una regola che richiama sé stessa descrive annidamenti di qualunque profondità.
+@ A rule that calls itself describes nesting of any depth.
+- L'albero dice che cosa è nato da che cosa; l'ordine delle sostituzioni è indifferente.
+@ The tree says what was born from what; the order of the replacements makes no difference.
+- I linguaggi regolari sono un caso particolare; $a^nb^n$ e le parentesi stanno fuori da quelli e dentro questi.
+@ Regular languages are a special case; $a^nb^n$ and parentheses lie outside those and inside these.
+:::
+**Prima di questa lezione**: [Progettare e conoscere i limiti](unit:automi-3), [Ricorsione e induzione](unit:ricorsione-2).
+@ **Before this lesson**: [Designing and knowing the limits](unit:automi-3), [Recursion and induction](unit:ricorsione-2).
+**Dopo questa lezione**: [Due alberi, due significati](unit:grammatiche-e-analizzatori-2).
+@ **After this lesson**: [Two trees, two meanings](unit:grammatiche-e-analizzatori-2).
+**Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, capitolo 2; N. Chomsky, *Three Models for the Description of Language*, 1956.
+@ **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, chapter 2; N. Chomsky, *Three Models for the Description of Language*, 1956.
