@@ -1,0 +1,294 @@
+unit: ordinamento-e-ricerca-2
+titolo: Il minimo dei confronti ¦ The minimum of comparisons
+sottotitolo: Perché nessuno, mai, ordinerà un elenco qualunque con meno di log₂ n! domande ¦ Why nobody will ever sort an arbitrary list with fewer than log₂ n! questions
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Si può fare meglio? ¦ Can one do better?
+Ordinare un milione di elementi per inserimento costa in media $250$ miliardi di confronti. Per fusione ne bastano meno di venti milioni. Viene da sperare che un'idea ancora migliore ne chieda dieci, o due. Quanto si può scendere? E come si dimostra qualcosa su **tutti** gli algoritmi, compresi quelli che nessuno ha ancora inventato?
+@ Sorting a million elements by insertion costs on average $250$ billion comparisons. By merging fewer than twenty million are enough. One hopes that an even better idea will ask for ten, or two. How far down can we go? And how does one prove something about **all** algorithms, including those nobody has invented yet?
+:::
+Sembra impossibile ragionare su programmi sconosciuti. Eppure basta guardare che cosa hanno in comune: fanno domande con due risposte, e alla fine devono distinguere un caso dall'altro.
+@ It seems impossible to reason about unknown programs. And yet it is enough to look at what they have in common: they ask questions with two answers, and at the end they must tell one case from another.
+
+# idea
+::: idea Il gioco delle venti domande ¦ The game of twenty questions
+Un amico pensa a un oggetto e tu puoi fare domande da sì o no. Con una domanda distingui due oggetti, con due al più quattro, con venti al più $2^{20}$, circa un milione. Se gli oggetti possibili sono due milioni, venti domande sono **troppo poche**, per quanto tu sia abile. Due oggetti avranno ricevuto le stesse venti risposte.
+@ A friend thinks of an object and you may ask yes or no questions. With one question you tell two objects apart, with two at most four, with twenty at most $2^{20}$, about a million. If the possible objects are two million, twenty questions are **too few**, however skilful you are. Two objects will have received the same twenty answers.
+:::
+Ordinare è questo gioco. L'oggetto misterioso è l'**ordine** in cui sono arrivati gli elementi, e di ordini possibili ce ne sono $n!$. Ogni confronto è una domanda.
+@ Sorting is this game. The mysterious object is the **order** in which the elements arrived, and there are $n!$ possible orders. Every comparison is a question.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nel gioco puoi inventare qualunque domanda. Un ordinamento per confronti può chiedere soltanto «chi è più piccolo fra questi due?», e a volte questo costringe a fare una domanda in più.
+@ In the game you can invent any question. A sort by comparisons can only ask "which of these two is smaller?", and at times this forces one more question.
+- L'amico ha scelto un oggetto. Qui il limite riguarda il caso **peggiore**: con fortuna si può finire prima.
+@ The friend has chosen one object. Here the limit concerns the **worst** case: with luck one can finish earlier.
+
+# esperimento
+::: previsione Tre elementi, due domande? ¦ Three elements, two questions?
+Tre numeri diversi in ordine sconosciuto. Bastano sempre due confronti per ordinarli?
+@ Three different numbers in unknown order. Are two comparisons always enough to sort them?
+( ) Sì, scegliendo bene quali.
+@ Yes, choosing well which ones.
+(x) No, a volte ne servono tre.
+@ No, at times three are needed.
+( ) No, ne servono sempre tre.
+@ No, three are always needed.
+( ) Ne servono sei, uno per ordine possibile.
+@ Six are needed, one for each possible order.
+>>> esito
+Due confronti hanno al più quattro esiti, e gli ordini possibili sono sei: qualcuno resterebbe indistinto. Con fortuna due bastano: se $a<b$ e $b<c$ è finita. Nel caso peggiore ne servono tre, e tre bastano.
+@ Two comparisons have at most four outcomes, and the possible orders are six: some would stay undistinguished. With luck two are enough: if $a<b$ and $b<c$ it is over. In the worst case three are needed, and three are enough.
+:::
+::: laboratorio ordina
+{"vista":"decisioni","scelte":[{"nome":"20, 10, 30","valori":[20,10,30]},{"nome":"30, 20, 10","valori":[30,20,10]},{"nome":"10, 20, 30","valori":[10,20,30]}]}
+---
+Segui la strada accesa dall'alto. Quante domande fa ciascuna fila? Conta le foglie dell'albero: perché sono proprio sei?
+@ Follow the lit road from the top. How many questions does each row ask? Count the leaves of the tree: why are there exactly six?
+:::
+Ogni algoritmo che ordina tre elementi si può disegnare così: un nodo per confronto, due rami per le risposte, una foglia per ogni ordine. Le foglie devono essere almeno sei, una per ordine, e un albero con sei foglie ha almeno tre piani di domande.
+@ Every algorithm that sorts three elements can be drawn this way: a node per comparison, two branches for the answers, a leaf for every order. The leaves must be at least six, one per order, and a tree with six leaves has at least three levels of questions.
+
+# formalismo
+::: definizione Albero di decisione ¦ Decision tree
+L'**albero di decisione** di un ordinamento per confronti su $n$ elementi ha in ogni nodo interno un confronto $a_i<a_j$, con un ramo per ogni risposta, e in ogni foglia un ordine finale. I confronti fatti su un certo ingresso sono i nodi interni lungo la sua strada; nel caso peggiore sono l'altezza dell'albero.
+@ The **decision tree** of a sort by comparisons on $n$ elements has at every internal node a comparison $a_i<a_j$, with a branch for every answer, and at every leaf a final order. The comparisons made on a certain input are the internal nodes along its road; in the worst case they are the height of the tree.
+:::
+::: lettura Perché log₂ n! ¦ Why log₂ n!
+{{fig:decisioni}}
+---
+$$\parte{p}{2^{\,p}}\;\ge\;\text{⟦foglie¦leaves⟧}\;\ge\;\parte{f}{n!}\qquad\Longrightarrow\qquad\parte{r}{p\ge\log_2n!}$$
+[p] $2^p$ : con $p$ domande una dopo l'altra si distinguono al più $2^p$ casi
+@ with $p$ questions one after the other at most $2^p$ cases are told apart
+[f] $n!$ : i casi da distinguere: se due ordini finissero nella stessa foglia, uno dei due uscirebbe sbagliato
+@ the cases to tell apart: if two orders ended up in the same leaf, one of the two would come out wrong
+[r] $\log_2n!$ : quindi nel caso peggiore servono almeno tante domande
+@ hence in the worst case at least so many questions are needed
+:::
+::: legge Limite inferiore dell'ordinamento ¦ Lower bound for sorting
+Ogni algoritmo che ordina $n$ elementi usando soltanto confronti ne fa, nel caso peggiore, almeno
+@ Every algorithm that sorts $n$ elements using only comparisons makes, in the worst case, at least
+$$\lceil\log_2n!\rceil\;\ge\;n\log_2n-1{,}443\,n.$$
+:::
+| $n$ | $\lceil\log_2n!\rceil$ | fusione, caso peggiore | inserimento |
+@ | $n$ | $\lceil\log_2n!\rceil$ | merging, worst case | insertion |
+|---|---|---|---|
+= | $3$ | $3$ | $3$ | $3$ |
+= | $5$ | $7$ | $8$ | $10$ |
+= | $10$ | $22$ | $25$ | $45$ |
+= | $1000$ | $8530$ | $8977$ | $499\,500$ |
+L'ordinamento per fusione sta a pochi punti percentuali dal limite: l'idea «ancora migliore» non può esistere, finché si fanno confronti.
+@ Merge sort stays within a few percentage points of the limit: the "even better" idea cannot exist, as long as comparisons are made.
+**Ordinare senza confronti.** Il teorema ha un'ipotesi, e chi la rompe passa sotto. Se le chiavi sono numeri fra $0$ e $99$ si contano quante volte compare ciascuno: nessun confronto, una passata. La prossima lezione lo mette alla prova.
+@ **Sorting without comparisons.** The theorem has a hypothesis, and whoever breaks it goes below. If the keys are numbers between $0$ and $99$ we count how many times each appears: no comparison, one pass. The next lesson puts it to the test.
+::: definizione Ordinamento stabile ¦ Stable sort
+Un ordinamento è **stabile** se due elementi con la stessa chiave escono nell'ordine in cui sono entrati.
+@ A sort is **stable** if two elements with the same key come out in the order in which they went in.
+:::
+La stabilità permette di ordinare per più criteri: prima per nome, poi per città con un metodo stabile, e dentro ogni città i nomi restano in ordine. Fusione e inserimento sono stabili; la selezione, che scambia elementi lontani, può rovesciare due uguali.
+@ Stability allows sorting by several criteria: first by name, then by city with a stable method, and inside every city the names stay in order. Merging and insertion are stable; selection, which exchanges distant elements, can reverse two equal ones.
+::: approfondimento Il torneo di Steinhaus ¦ Steinhaus's tournament
+Nel suo libro di giochi matematici il polacco Hugo Steinhaus chiedeva come ordinare dei giocatori di tennis con meno partite possibile, e congetturava la risposta. Nel $1959$ Lester Ford e Selmer Johnson trovarono un metodo che faceva meglio: accoppiare tutti, ordinare i vincitori, e infilare gli altri scegliendo ogni volta gruppi di grandezza giusta. Con $12$ giocatori usa $30$ partite, mentre $\lceil\log_212!\rceil$ è $29$. Chi aveva ragione, il limite o il metodo? Nel $1965$ Mark Wells fece esplorare tutti gli alberi a un calcolatore, e la risposta fu $30$: il limite dice quante domande servono **almeno**, e a volte nessun albero lo raggiunge. Per numeri più grandi di giocatori la risposta esatta è arrivata soltanto da enormi ricerche al calcolatore, e oltre una certa soglia è ancora ignota.
+@ In his book of mathematical games the Pole Hugo Steinhaus asked how to rank tennis players with as few matches as possible, and conjectured the answer. In $1959$ Lester Ford and Selmer Johnson found a method that did better: pair everybody, sort the winners, and slip in the others choosing each time groups of the right size. With $12$ players it uses $30$ matches, while $\lceil\log_212!\rceil$ is $29$. Who was right, the limit or the method? In $1965$ Mark Wells had a computer explore all the trees, and the answer was $30$: the limit says how many questions are needed **at least**, and at times no tree reaches it. For larger numbers of players the exact answer has been known only thanks to enormous computer searches, and beyond a certain point it is still unknown.
+:::
+
+# dimostrazione
+**Le foglie.** Un albero in cui ogni nodo ha al più due rami e la strada più lunga ha $p$ nodi interni ha al più $2^p$ foglie: vero per $p=0$, e aggiungendo una domanda in cima si uniscono due alberi con al più $2^{p-1}$ foglie ciascuno.
+@ **The leaves.** A tree in which every node has at most two branches and the longest road has $p$ internal nodes has at most $2^p$ leaves: true for $p=0$, and adding a question on top joins two trees with at most $2^{p-1}$ leaves each.
+**Una foglia per ordine.** Supponiamo che due ordini di arrivo diversi degli stessi $n$ valori seguano la stessa strada fino alla stessa foglia. L'algoritmo ha ricevuto le stesse risposte, quindi muove gli elementi nello stesso modo. Gli stessi spostamenti applicati a due file diverse danno due file diverse, e una sola può essere ordinata. L'algoritmo sbaglia sull'altra. Perciò $2^p\ge n!$. $\square$
+@ **One leaf per order.** Suppose that two different arrival orders of the same $n$ values follow the same road to the same leaf. The algorithm has received the same answers, so it moves the elements in the same way. The same moves applied to two different rows give two different rows, and only one can be sorted. The algorithm is wrong on the other. Therefore $2^p\ge n!$. $\square$
+**Quanto vale il logaritmo.** Dalla serie dell'esponenziale $e^n>\tfrac{n^n}{n!}$, cioè $n!>\bigl(\tfrac ne\bigr)^n$. Quindi $\log_2n!>n\log_2n-n\log_2e$, e $\log_2e\approx1{,}4427$. $\square$
+@ **What the logarithm is worth.** From the series of the exponential $e^n>\tfrac{n^n}{n!}$, that is $n!>\bigl(\tfrac ne\bigr)^n$. Hence $\log_2n!>n\log_2n-n\log_2e$, and $\log_2e\approx1.4427$. $\square$
+
+# esempi
+::: esempio Cinque elementi in sette confronti ¦ Five elements in seven comparisons
+$\log_2120\approx6{,}9$: servono almeno $7$ confronti. La fusione nel caso peggiore ne usa $8$. Trova un metodo con $7$.
+@ $\log_2120\approx6.9$: at least $7$ comparisons are needed. Merging in the worst case uses $8$. Find a method with $7$.
+**Primi tre.** Confronta $a$ con $b$ e $c$ con $d$: sia $a<b$, $c<d$. Confronta $b$ con $d$: sia $b<d$. Ora $a<b<d$ e $c<d$.
+@ **First three.** Compare $a$ with $b$ and $c$ with $d$: let $a<b$, $c<d$. Compare $b$ with $d$: let $b<d$. Now $a<b<d$ and $c<d$.
+**Il quinto.** Infila $e$ nella catena $a<b<d$ cominciando da $b$: due confronti. Ora quattro elementi sono in fila.
+@ **The fifth.** Slip $e$ into the chain $a<b<d$ starting from $b$: two comparisons. Now four elements are in line.
+**L'ultimo.** $c$ sta prima di $d$, e davanti a $d$ ci sono al più tre elementi, $a$, $b$ e forse $e$: altri due confronti. In tutto $3+2+2=7$. Il trucco è infilare fra $3$ elementi, che sfrutta due domande fino in fondo.
+@ **The last.** $c$ comes before $d$, and in front of $d$ there are at most three elements, $a$, $b$ and perhaps $e$: two more comparisons. $3+2+2=7$ in all. The trick is to slip in among $3$ elements, which exploits two questions to the full.
+:::
+::: esempio Il massimo e il secondo ¦ The maximum and the second
+Per trovare il massimo di $n$ elementi servono $n-1$ confronti: ognuno degli altri deve perdere almeno una volta. Quanti per avere anche il **secondo**?
+@ To find the maximum of $n$ elements $n-1$ comparisons are needed: each of the others must lose at least once. How many to have also the **second**?
+**A torneo.** Con $n=8$ si gioca a eliminazione: $4+2+1=7$ partite.
+@ **As a tournament.** With $n=8$ we play a knockout: $4+2+1=7$ matches.
+**Chi può essere secondo.** Soltanto chi ha perso contro il campione, cioè i suoi $3$ avversari. Altre $2$ partite: $9$ in tutto.
+@ **Who can be second.** Only those who lost to the champion, that is his $3$ opponents. Another $2$ matches: $9$ in all.
+**In generale.** $n-1+\lceil\log_2n\rceil-1$, e si dimostra che meno è impossibile. Il metodo ingenuo ne usa $2n-3=13$.
+@ **In general.** $n-1+\lceil\log_2n\rceil-1$, and it is proved that fewer is impossible. The naive method uses $2n-3=13$.
+:::
+Il programma costruisce per piccoli $n$ il miglior albero possibile, provando tutte le strategie, e lo confronta con $\log_2n!$ e con la fusione.
+@ The program builds for small $n$ the best possible tree, trying all the strategies, and compares it with $\log_2n!$ and with merging.
+```python Il miglior albero possibile ¦ The best possible tree
+from functools import cache
+from itertools import combinations, permutations
+from math import ceil, factorial, log2
+
+@cache
+def ⟦minimo¦minimum⟧(⟦casi¦cases⟧):
+    """⟦Domande necessarie, nel caso peggiore, per distinguere questi ordini.¦Questions needed, in the worst case, to tell these orders apart.⟧"""
+    if len(⟦casi¦cases⟧) <= 1:
+        return 0
+    n, ⟦meglio¦best⟧ = len(next(iter(⟦casi¦cases⟧))), 99
+    ⟦soglia¦threshold⟧ = ceil(log2(len(⟦casi¦cases⟧)))
+    ⟦tagli¦cuts⟧ = []
+    for i, j in combinations(range(n), 2):
+        ⟦si¦yes⟧ = frozenset(p for p in ⟦casi¦cases⟧ if p[i] < p[j])
+        ⟦tagli¦cuts⟧.append((max(len(⟦si¦yes⟧), len(⟦casi¦cases⟧) - len(⟦si¦yes⟧)), i, j, ⟦si¦yes⟧))
+    for ⟦grande¦largest⟧, _, _, ⟦si¦yes⟧ in sorted(⟦tagli¦cuts⟧, key=lambda t: t[:3]):
+        if ⟦grande¦largest⟧ == len(⟦casi¦cases⟧) or 1 + ceil(log2(⟦grande¦largest⟧)) >= ⟦meglio¦best⟧:
+            continue
+        ⟦meglio¦best⟧ = min(⟦meglio¦best⟧, 1 + max(⟦minimo¦minimum⟧(⟦si¦yes⟧), ⟦minimo¦minimum⟧(⟦casi¦cases⟧ - ⟦si¦yes⟧)))
+        if ⟦meglio¦best⟧ == ⟦soglia¦threshold⟧:
+            break
+    return ⟦meglio¦best⟧
+
+def ⟦fusione¦merging⟧(n):
+    return 0 if n < 2 else ⟦fusione¦merging⟧(n // 2) + ⟦fusione¦merging⟧(n - n // 2) + n - 1
+
+print("⟦n  log2 n!  albero  fusione¦n  log2 n!  tree    merging⟧")
+for n in range(2, 7):
+    print(f"{n}{log2(factorial(n)):9.2f}{⟦minimo¦minimum⟧(frozenset(permutations(range(n)))):8}{⟦fusione¦merging⟧(n):9}")
+print([ceil(sum(log2(k) for k in range(1, n + 1))) for n in (10, 100, 1000)], [⟦fusione¦merging⟧(n) for n in (10, 100, 1000)])
+>>> uscita
+⟦n  log2 n!  albero  fusione¦n  log2 n!  tree    merging⟧
+2     1.00       1        1
+3     2.58       3        3
+4     4.58       5        5
+5     6.91       7        8
+6     9.49      10       11
+[22, 525, 8530] [25, 573, 8977]
+```
+Fino a sei elementi il miglior albero raggiunge il limite arrotondato. La fusione paga qualcosa in più da cinque in poi.
+@ Up to six elements the best tree reaches the rounded limit. Merging pays something more from five on.
+
+# errori
+::: errore Leggere il limite come una promessa ¦ Reading the limit as a promise
+$\log_2n!$ dice che sotto quel numero è impossibile scendere nel caso peggiore. Che lo si possa raggiungere va dimostrato a parte, mostrando un algoritmo; per dodici elementi è falso.
+@ $\log_2n!$ says that below that number it is impossible to go in the worst case. That it can be reached must be proved separately, by showing an algorithm; for twelve elements it is false.
+:::
+::: errore Dimenticare l'ipotesi ¦ Forgetting the hypothesis
+«Ordinare costa almeno $n\log_2n$» vale per chi usa **soltanto confronti**. Un conteggio su chiavi piccole è più veloce, e il teorema resta vero.
+@ "Sorting costs at least $n\log_2n$" holds for those who use **only comparisons**. A count on small keys is faster, and the theorem stays true.
+:::
+::: errore Confondere caso peggiore e ogni caso ¦ Confusing the worst case with every case
+Su dati già in ordine l'inserimento fa $n-1$ confronti, meno di $\log_2n!$. Nessuna contraddizione: la strada più lunga dell'albero è un'altra.
+@ On data already in order insertion makes $n-1$ comparisons, fewer than $\log_2n!$. No contradiction: the longest road of the tree is another one.
+:::
+
+# esercizi
+::: esercizio Quattro elementi ¦ Four elements [base]
+Quanti confronti servono almeno per ordinare quattro elementi nel caso peggiore? La fusione quanti ne usa? È ottima?
+@ How many comparisons are needed at least to sort four elements in the worst case? How many does merging use? Is it optimal?
+>>> soluzione
+**Il limite.** $4!=24$ e $2^4=16<24\le32=2^5$: almeno $5$.
+@ **The limit.** $4!=24$ and $2^4=16<24\le32=2^5$: at least $5$.
+---
+**La fusione.** Due coppie, un confronto ciascuna; fondere due file da due ne costa al più $3$. Totale $5$: ottima.
+@ **Merging.** Two pairs, one comparison each; merging two rows of two costs at most $3$. Total $5$: optimal.
+:::
+::: esercizio Stabile o no ¦ Stable or not [base]
+Ordina per selezione le coppie $(2,a),(2,b),(1,c)$ guardando soltanto il numero. In che ordine escono $a$ e $b$? E per inserimento?
+@ Sort by selection the pairs $(2,a),(2,b),(1,c)$ looking only at the number. In what order do $a$ and $b$ come out? And by insertion?
+>>> soluzione
+**Selezione.** Il minimo $(1,c)$ si scambia con il primo: $(1,c),(2,b),(2,a)$. I due uguali si sono rovesciati.
+@ **Selection.** The minimum $(1,c)$ is exchanged with the first: $(1,c),(2,b),(2,a)$. The two equal ones have been reversed.
+---
+**Inserimento.** $(2,b)$ si ferma dopo $(2,a)$, perché $2$ non è maggiore di $2$. Poi $(1,c)$ passa davanti a entrambi: $(1,c),(2,a),(2,b)$. Stabile.
+@ **Insertion.** $(2,b)$ stops after $(2,a)$, because $2$ is not greater than $2$. Then $(1,c)$ passes in front of both: $(1,c),(2,a),(2,b)$. Stable.
+:::
+::: esercizio La moneta falsa ¦ The counterfeit coin [medio]
+Fra $9$ monete una è più leggera. Con una bilancia a due piatti, che ha **tre** esiti, quante pesate servono almeno? Trova un metodo che le raggiunge. E se la falsa è una fra $13$, più leggera **o** più pesante: tre pesate possono dire sempre qual è e com'è?
+@ Among $9$ coins one is lighter. With a two-pan balance, which has **three** outcomes, how many weighings are needed at least? Find a method that reaches them. And if the counterfeit is one among $13$, lighter **or** heavier: can three weighings always say which it is and how it differs?
+>>> soluzione
+**Il limite.** $p$ pesate distinguono al più $3^p$ casi: $3^2=9$, almeno due.
+@ **The limit.** $p$ weighings tell apart at most $3^p$ cases: $3^2=9$, at least two.
+---
+**Il metodo.** Tre contro tre: si sa in quale terzina è la falsa. Poi una contro una dentro la terzina.
+@ **The method.** Three against three: we know in which triplet the counterfeit is. Then one against one inside the triplet.
+---
+**Tredici.** I casi sono $26$ e $3^3=27$: il conteggio lascia aperta la porta. Guardiamo la prima pesata, $k$ contro $k$. Se pende restano $2k$ casi, e due pesate ne distinguono $9$: $k\le4$. Se resta pari ne avanzano almeno $5$, cioè $10$ casi: troppi. Tre pesate sono poche. Il limite del conteggio è necessario, e qui è insufficiente.
+@ **Thirteen.** The cases are $26$ and $3^3=27$: the count leaves the door open. Let us look at the first weighing, $k$ against $k$. If it tilts $2k$ cases remain, and two weighings tell apart $9$: $k\le4$. If it stays level at least $5$ are left over, that is $10$ cases: too many. Three weighings are too few. The limit of the count is necessary, and here it is insufficient.
+:::
+::: esercizio Minimo e massimo insieme ¦ Minimum and maximum together [medio]
+Trova minimo e massimo di $8$ numeri con $10$ confronti. Quanti ne servono in generale con lo stesso metodo, per $n$ pari? Quanto si risparmia rispetto a due ricerche separate?
+@ Find the minimum and maximum of $8$ numbers with $10$ comparisons. How many are needed in general with the same method, for $n$ even? How much is saved compared with two separate searches?
+>>> soluzione
+**Il metodo.** Si confrontano a coppie: $4$ confronti. Il massimo sta fra i $4$ vincitori, $3$ confronti; il minimo fra i $4$ perdenti, altri $3$. Totale $10$.
+@ **The method.** We compare in pairs: $4$ comparisons. The maximum is among the $4$ winners, $3$ comparisons; the minimum among the $4$ losers, another $3$. Total $10$.
+---
+**In generale.** $\tfrac n2+2(\tfrac n2-1)=\tfrac{3n}2-2$.
+@ **In general.** $\tfrac n2+2(\tfrac n2-1)=\tfrac{3n}2-2$.
+---
+**Il risparmio.** Due ricerche costano $2n-2$: circa un terzo in più del necessario. Il primo confronto di ogni coppia lavora per tutte e due le domande.
+@ **The saving.** Two searches cost $2n-2$: about a third more than needed. The first comparison of every pair works for both questions.
+:::
+::: esercizio Il limite vale anche in media ¦ The limit also holds on average [avanzato]
+Un algoritmo può essere lento nel caso peggiore e veloce quasi sempre? Dimostra che, su ordini tutti ugualmente probabili, il numero medio di confronti è almeno $\log_2n!$. Suggerimento: per le profondità $p_1,\dots,p_m$ delle foglie vale $\sum2^{-p_i}\le1$.
+@ Can an algorithm be slow in the worst case and fast almost always? Prove that, on equally likely orders, the average number of comparisons is at least $\log_2n!$. Hint: for the depths $p_1,\dots,p_m$ of the leaves $\sum2^{-p_i}\le1$ holds.
+>>> soluzione
+**La disuguaglianza.** Scendendo a caso, con una moneta a ogni nodo, si arriva alla foglia $i$ con probabilità $2^{-p_i}$. Le probabilità sommano al più $1$.
+@ **The inequality.** Going down at random, with a coin at every node, we get to leaf $i$ with probability $2^{-p_i}$. The probabilities add up to at most $1$.
+---
+**La media.** Siano $m=n!$ le foglie raggiunte, ciascuna con peso $\tfrac1m$. La funzione $2^{-x}$ è convessa, quindi $2^{-\bar p}\le\tfrac1m\sum2^{-p_i}\le\tfrac1m$, dove $\bar p$ è la profondità media.
+@ **The average.** Let $m=n!$ be the leaves reached, each with weight $\tfrac1m$. The function $2^{-x}$ is convex, hence $2^{-\bar p}\le\tfrac1m\sum2^{-p_i}\le\tfrac1m$, where $\bar p$ is the average depth.
+---
+**La conclusione.** $2^{\bar p}\ge m$, cioè $\bar p\ge\log_2n!$. Il caso peggiore e quello medio hanno lo stesso limite: nessun metodo a confronti è molto veloce «quasi sempre». È lo stesso conto che dà l'entropia di $n!$ casi equiprobabili. $\square$
+@ **The conclusion.** $2^{\bar p}\ge m$, that is $\bar p\ge\log_2n!$. The worst case and the average one have the same limit: no method by comparisons is very fast "almost always". It is the same calculation that gives the entropy of $n!$ equally likely cases. $\square$
+:::
+
+# domande
+::: domanda Che cosa contano le foglie ¦ What the leaves count
+Perché un albero che ordina $n$ elementi deve avere almeno $n!$ foglie?
+@ Why must a tree that sorts $n$ elements have at least $n!$ leaves?
+( ) Perché fa $n!$ confronti. | I confronti sono i nodi interni di una strada, molti meno.
+@ Because it makes $n!$ comparisons. | The comparisons are the internal nodes of a road, far fewer.
+(x) Perché ordini di arrivo diversi richiedono spostamenti diversi. | Nella stessa foglia riceverebbero lo stesso trattamento.
+@ Because different arrival orders require different moves. | In the same leaf they would receive the same treatment.
+( ) Perché ogni elemento può finire in $n$ posti. | Darebbe $n^n$, che conta anche posti doppi.
+@ Because every element can end up in $n$ places. | It would give $n^n$, which also counts repeated places.
+:::
+::: domanda Un annuncio sospetto ¦ A suspicious announcement
+Un'azienda annuncia un metodo che ordina qualunque elenco di un milione di elementi con dieci milioni di confronti. Che cosa rispondi?
+@ A company announces a method that sorts any list of a million elements with ten million comparisons. What do you answer?
+( ) Bisogna provarlo su molti elenchi. | Nessuna prova può smentire un teorema.
+@ It must be tried on many lists. | No test can refute a theorem.
+(x) È impossibile: ne servono almeno $18{,}5$ milioni nel caso peggiore. | $\log_2(10^6!)\approx18{,}49$ milioni.
+@ It is impossible: at least $18.5$ million are needed in the worst case. | $\log_2(10^6!)\approx18.49$ million.
+( ) È plausibile con calcolatori abbastanza veloci. | Il limite riguarda il numero di domande, e la velocità è estranea.
+@ It is plausible with fast enough computers. | The limit concerns the number of questions, and speed has nothing to do with it.
+:::
+::: domanda A che serve la stabilità ¦ What stability is for
+Un elenco è ordinato per data. Lo si riordina per cliente con un metodo stabile. Che cosa si ottiene?
+@ A list is sorted by date. It is sorted again by customer with a stable method. What is obtained?
+( ) Le date in ordine in tutto l'elenco. | Il secondo ordinamento ha la precedenza.
+@ The dates in order throughout the list. | The second sort takes precedence.
+( ) I clienti in ordine, e le date di ciascuno alla rinfusa. | Accadrebbe con un metodo instabile.
+@ The customers in order, and the dates of each jumbled. | It would happen with an unstable method.
+(x) I clienti in ordine, e per ciascuno le date in ordine. | A parità di cliente resta l'ordine precedente.
+@ The customers in order, and for each the dates in order. | For equal customers the previous order remains.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con $p$ domande da sì o no si distinguono al più $2^p$ casi.
+@ With $p$ yes or no questions at most $2^p$ cases are told apart.
+- Ordinare per confronti richiede almeno $\log_2n!\approx n\log_2n-1{,}44\,n$ domande.
+@ Sorting by comparisons requires at least $\log_2n!\approx n\log_2n-1.44\,n$ questions.
+- Un limite inferiore parla di tutti gli algoritmi, sotto un'ipotesi precisa.
+@ A lower bound speaks of all algorithms, under a precise hypothesis.
+- Un ordinamento stabile conserva l'ordine degli uguali.
+@ A stable sort preserves the order of equal elements.
+:::
+**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Quante domande servono](unit:entropia-e-informazione-1).
+@ **Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [How many questions are needed](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3).
+@ **After this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3).
+**Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, la sezione sull'ordinamento con il minimo numero di confronti; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sull'ordinamento in tempo lineare.
+@ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the section on minimum-comparison sorting; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on sorting in linear time.

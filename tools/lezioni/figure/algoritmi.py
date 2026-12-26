@@ -218,3 +218,102 @@ def mucchiofila(en):
     it.append(scritta(306, 195, T(en, 'i valori', 'the values'), 'muted', 13, a='start'))
     it.append(scritta(306, 226, T(en, 'i posti', 'the places'), 'muted', 13, a='start'))
     return dict(w=384, h=240, items=it)
+
+
+@fig
+def incroci(en):
+    v, passo = [3, 1, 4, 2], 70
+    it = [
+        scritta(20, 58, T(en, "com'è", 'as it is'), 'muted', 14, a='start'),
+        scritta(20, 178, T(en, 'in ordine', 'in order'), 'muted', 14, a='start'),
+    ]
+    alto = {x: (128 + k * passo, 52) for k, x in enumerate(v)}
+    basso = {x: (128 + (x - 1) * passo, 172) for x in v}
+    for x in v:
+        parte = {'parte': 'p'} if x in (3, 2) else {}
+        it.append(linea(*fra(*alto[x], *basso[x], 20), c='force2' if x in (3, 2) else 'muted', w=2.2, **parte))
+        for posti in (alto, basso):
+            it += nodo(*posti[x], str(x), 'force2' if x in (3, 2) else 'ax', r=18, size=17, **parte)
+    # gli incroci: due fili si toccano dove la stessa frazione di strada li porta allo stesso punto
+    for a in range(4):
+        for b in range(a + 1, 4):
+            if v[a] > v[b]:
+                t = (b - a) / ((b - a) + (v[a] - v[b]))
+                x = 128 + (a + t * (v[a] - 1 - a)) * passo
+                p = 'x' if (v[a], v[b]) == (3, 2) else 'i'
+                it.append(
+                    dict(
+                        t='circle',
+                        p=[round(x, 1), round(52 + 120 * t, 1), 7],
+                        c='force',
+                        w=2.4,
+                        vuoto=True,
+                        fill='none',
+                        parte=p,
+                    )
+                )
+    it.append(scritta(368, 118, T(en, '3 incroci', '3 crossings'), 'force', 15, a='start', parte='i'))
+    return dict(w=456, h=206, items=it)
+
+
+@fig
+def decisioni(en):
+    # l'albero che ordina a, b, c: a sinistra chi risponde sì
+    it = []
+    nodi = {'1': (220, 26, 'a < b'), '2': (120, 82, 'b < c'), '3': (320, 82, 'a < c')}
+    nodi |= {'4': (166, 138, 'a < c'), '5': (366, 138, 'b < c')}
+    foglie = [('2', 44, 138, 'abc'), ('4', 120, 194, 'acb'), ('4', 196, 194, 'cab')]
+    foglie += [('3', 274, 138, 'bac'), ('5', 328, 194, 'bca'), ('5', 404, 194, 'cba')]
+    for a, b in ('12', '13', '24', '35'):
+        it.append(linea(nodi[a][0], nodi[a][1] + 15, nodi[b][0], nodi[b][1] - 15, c='force2', w=2, parte='p'))
+    for a, x, y, _ in foglie:
+        it.append(linea(nodi[a][0], nodi[a][1] + 15, x, y - 15, w=1.8, parte='f'))
+    for x, y, s in nodi.values():
+        it.append(riquadro(x - 34, y - 15, 68, 30, 'force2', 2, parte='p'))
+        it.append(scritta(x, y + 5, s, 'force2', 15, parte='p'))
+    for _, x, y, s in foglie:
+        it.append(riquadro(x - 24, y - 14, 48, 28, 'force', 2, parte='f'))
+        it.append(scritta(x, y + 5, s, 'force', 15, parte='f'))
+    it.append(scritta(158, 46, T(en, 'sì', 'yes'), 'muted', 13))
+    it.append(scritta(284, 46, T(en, 'no', 'no'), 'muted', 13))
+    it.append(scritta(14, 178, T(en, '3 domande', '3 questions'), 'force3', 14, a='start', parte='r'))
+    return dict(w=440, h=218, items=it)
+
+
+@fig
+def perno(en):
+    it = [scritta(20, 26, T(en, 'prima', 'before'), 'muted', 14, a='start')]
+    it += caselle(20, 36, 46, '5', 'force', 18, parte='q')
+    it += caselle(66, 36, 46, '274613', 'ax', 18)
+    it.append(scritta(43, 104, T(en, 'il perno', 'the pivot'), 'force', 14, parte='q'))
+    it.append(freccia(204, 92, 204, 134, 'muted', 2.2))
+    it.append(scritta(216, 118, T(en, '6 confronti', '6 comparisons'), 'force4', 14, a='start', parte='c'))
+    it.append(scritta(20, 142, T(en, 'dopo', 'after'), 'muted', 14, a='start'))
+    it += caselle(20, 152, 46, '2413', 'force2', 18)
+    it += caselle(204, 152, 46, '5', 'force', 18, parte='q')
+    it += caselle(250, 152, 46, '76', 'force3', 18)
+    it.append(scritta(112, 222, T(en, 'minori', 'smaller'), 'force2', 14))
+    it.append(scritta(228, 222, T(en, 'a posto', 'in place'), 'force', 14, parte='q'))
+    it.append(scritta(304, 222, T(en, 'maggiori', 'larger'), 'force3', 14))
+    return dict(w=364, h=236, items=it)
+
+
+@fig
+def indice(en):
+    liste = [
+        ('a', T(en, 'mare', 'sea'), [2, 5, 8, 12, 19], 'force2', 40),
+        ('b', T(en, 'vento', 'wind'), [3, 5, 12, 13, 19, 20], 'force4', 130),
+    ]
+    it, posti = [], {}
+    for parte, parola, pagine, c, y in liste:
+        it.append(riquadro(16, y, 74, 34, c, 2, parte=parte))
+        it.append(scritta(53, y + 22, parola, c, 16, parte=parte))
+        it.append(freccia(94, y + 17, 122, y + 17, c, 2.2, parte=parte))
+        for k, p in enumerate(pagine):
+            comune = p in (5, 12, 19)
+            x = 128 + k * 40
+            posti[parte, p] = x + 20
+            it += caselle(x, y, 40, [str(p)], 'force' if comune else c, 16, alto=34, parte='x' if comune else parte)
+    for p in (5, 12, 19):
+        it.append(linea(posti['a', p], 78, posti['b', p], 126, c='force', w=2.2, dash=True, parte='x'))
+    return dict(w=384, h=186, items=it)
