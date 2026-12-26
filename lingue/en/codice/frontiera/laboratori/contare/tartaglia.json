@@ -1,0 +1,19 @@
+{
+ "Percorsi in un triangolo": "Routes in a triangle",
+ "riga n": "row n",
+ "posto k": "place k",
+ "colora secondo il resto nella divisione per": "colour by the remainder on division by",
+ "percorsi dalla cima": "routes from the top",
+ "somma delle due caselle sopra": "sum of the two boxes above",
+ "è sul bordo": "it is on the edge",
+ "somma di tutta la riga": "sum of the whole row",
+ "resto nella divisione per {0}": "remainder on division by {0}",
+ "casella scelta": null,
+ "casella resto-{0}": null,
+ "casella sopra": null,
+ "Le caselle spente sono i multipli di {0}: nel triangolo compaiono altri triangoli.": "The dark boxes are the multiples of {0}: more triangles appear inside the triangle.",
+ "Per arrivare qui servono {0} passi, di cui {1} a destra: si può fare in {2} modi.": "Getting here takes {0} steps, {1} of them to the right: this can be done in {2} ways.",
+ "!spento": "off",
+ "!posizione": "position",
+ "casella": null
+}

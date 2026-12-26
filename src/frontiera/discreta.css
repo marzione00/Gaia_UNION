@@ -1,0 +1,500 @@
+/* I laboratori di matematica discreta (3.8.0): sei tinte ben distinte per classi, cicli, colori; nodi e archi; caselle,
+ * tavole, quadretti. Il resto viene da frontiera.css. */
+.lab-verita,
+.lab-relazioni,
+.lab-ricorrenze,
+.lab-contare,
+.lab-orologio,
+.lab-gruppi,
+.lab-grafi {
+    --t0: #8ab8ff;
+    --t1: #f0b45c;
+    --t2: #9fe0bf;
+    --t3: #d7a6ff;
+    --t4: #ff9c8a;
+    --t5: #7fd6e8;
+}
+.lab .tinta-0 {
+    --t: var(--t0);
+}
+.lab .tinta-1 {
+    --t: var(--t1);
+}
+.lab .tinta-2 {
+    --t: var(--t2);
+}
+.lab .tinta-3 {
+    --t: var(--t3);
+}
+.lab .tinta-4 {
+    --t: var(--t4);
+}
+.lab .tinta-5 {
+    --t: var(--t5);
+}
+.lab-largo:empty,
+.lab-somme:empty {
+    display: none;
+}
+.lab-verita .lab-formula,
+.lab-relazioni .lab-formula,
+.lab-ricorrenze .lab-formula,
+.lab-contare .lab-formula,
+.lab-orologio .lab-formula,
+.lab-gruppi .lab-formula,
+.lab-grafi .lab-formula {
+    margin: 10px 0 0;
+    font-size: 16px;
+}
+.lab-formula:empty {
+    display: none;
+}
+.lab-orologio .lab-piano,
+.lab-gruppi .lab-piano,
+.lab-verita .lab-piano,
+.lab-grafi .lab-piano:not(.da-toccare) {
+    cursor: default;
+}
+/* nodi */
+.lab-piano .elemento circle {
+    fill: #121f38;
+    stroke: #8197bd;
+    stroke-width: 1.8;
+}
+.lab-piano .elemento text:not(.tacca) {
+    font:
+        600 15px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .elemento text.piccolo {
+    font-size: 11.5px;
+}
+.lab-piano .elemento text.tacca {
+    font-size: 15px;
+    fill: #eef2f8;
+}
+.lab-piano .elemento[class*='tinta-'] circle {
+    fill: color-mix(in srgb, var(--t) 26%, #0b1424);
+    stroke: var(--t);
+}
+.lab-piano .elemento.solo circle {
+    fill: #0b1424;
+    stroke: var(--no);
+    stroke-dasharray: 3 3;
+}
+.lab-piano .elemento.solo text.tacca {
+    fill: var(--no);
+}
+.lab-piano .elemento.coda circle {
+    stroke: #56698c;
+}
+.lab-piano .elemento.coda text:not(.tacca) {
+    fill: #aeb9cb;
+}
+/* legami: linee e frecce */
+.lab-piano .legame line {
+    stroke: var(--t, #7f93b8);
+    stroke-width: 1.8;
+}
+.lab-piano .legame path {
+    fill: var(--t, #7f93b8);
+}
+.lab-piano .cappio {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-width: 1.8;
+}
+.lab-piano .legame.vivo line,
+.lab-piano .cappio.vivo {
+    stroke: var(--av);
+    stroke-width: 2.8;
+}
+.lab-piano .legame.vivo path {
+    fill: var(--av);
+}
+.lab-piano .legame.manca line,
+.lab-piano .cappio.manca {
+    stroke: var(--no);
+    stroke-width: 2.4;
+    stroke-dasharray: 5 5;
+}
+.lab-piano .legame.manca path {
+    fill: var(--no);
+}
+.lab-piano .legame.coda line {
+    stroke: #56698c;
+    stroke-dasharray: 4 4;
+}
+.lab-piano .legame.coda path {
+    fill: #56698c;
+}
+.lab-piano .insieme {
+    fill: #101c33;
+    stroke: #33476b;
+    stroke-width: 1.4;
+}
+/* verita */
+.lab-piano .filo {
+    stroke: #3b4d6e;
+    stroke-width: 2.2;
+}
+.lab-piano .filo.vero {
+    stroke: var(--ok);
+    stroke-width: 3;
+}
+.lab-piano .nodo circle {
+    fill: #121f38;
+    stroke: #56698c;
+    stroke-width: 1.8;
+}
+.lab-piano .nodo text {
+    font:
+        600 17px Inter,
+        system-ui,
+        sans-serif;
+    fill: #aeb9cb;
+    text-anchor: middle;
+}
+.lab-piano .nodo.vero circle {
+    fill: var(--ok);
+    stroke: var(--ok);
+}
+.lab-piano .nodo.vero text {
+    fill: #08111f;
+}
+.lab-piano .nodo.lettera text {
+    font-style: italic;
+}
+.lab-formule {
+    justify-content: stretch;
+    margin-top: 12px;
+}
+.lab-formule .lab-campo > span {
+    flex: 0 0 92px;
+}
+.lab-verita .lab-spiega {
+    font-variant-ligatures: none;
+    color: #aeb9cb;
+    margin-top: 8px;
+}
+.lab .lab-formule input[type='text'] {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+}
+.libro table.lab-righe,
+table.lab-righe {
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: auto;
+    font-variant-numeric: tabular-nums;
+}
+.libro table.lab-righe :is(th, td),
+table.lab-righe :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid #1c2a45;
+    padding: 5px 13px;
+    text-align: center;
+    background: none;
+    white-space: nowrap;
+}
+.libro table.lab-righe th,
+table.lab-righe th {
+    font:
+        600 14px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #c6d0e0;
+}
+table.lab-righe th.forte {
+    color: var(--ok) !important;
+}
+table.lab-righe tbody tr {
+    cursor: pointer;
+}
+table.lab-righe tbody tr:hover {
+    background: #13203a;
+}
+table.lab-righe td.v {
+    color: var(--ok);
+}
+table.lab-righe td.f {
+    color: #8c9ab2;
+}
+table.lab-righe td.forte {
+    font-weight: 700;
+}
+table.lab-righe tr.qui {
+    background: #1a3355;
+}
+table.lab-righe tr.spenta:not(.qui) {
+    opacity: 0.45;
+}
+table.lab-righe tr.contro td.forte {
+    color: var(--no);
+}
+/* relazioni */
+.libro table.lab-caselle,
+table.lab-caselle {
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: auto;
+}
+.libro table.lab-caselle :is(th, td),
+table.lab-caselle :is(th, td) {
+    border: 0;
+    background: none;
+    padding: 3px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 15px;
+    color: #c6d0e0;
+    min-width: 26px;
+}
+.libro .lab table.lab-caselle button,
+.lab table.lab-caselle button {
+    display: block;
+    width: 38px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 7px;
+}
+.lab table.lab-caselle button.scelta,
+.libro .lab table.lab-caselle button.scelta {
+    box-shadow:
+        0 0 0 2px #0b1424,
+        0 0 0 4px var(--av);
+}
+/* ricorrenze */
+.lab-piano .mattone {
+    fill: #35507f;
+}
+.lab-piano .mattone.pari {
+    fill: #4d6fa9;
+}
+.lab-piano .mattone.nuovo {
+    fill: var(--av);
+}
+.lab-piano .mattone.copia {
+    fill: #121f38;
+    stroke: #33476b;
+    stroke-width: 1;
+}
+.lab-piano .gambo {
+    stroke: #56698c;
+    stroke-width: 1.6;
+}
+/* contare */
+.lab-piano .casella {
+    fill: #17253f;
+}
+.lab-piano .casella.sopra {
+    fill: #2f4b7c;
+}
+.lab-piano .casella.scelta {
+    fill: var(--av);
+}
+.lab-piano text.dentro {
+    font:
+        600 13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-piano .casella.scelta + text.dentro {
+    fill: #08111f;
+}
+.lab-piano text.dentro.grande {
+    font-size: 17px;
+}
+.lab-piano .casella.resto-0 {
+    fill: #111d34;
+}
+.lab-piano .casella.resto-1 {
+    fill: var(--t0);
+}
+.lab-piano .casella.resto-2 {
+    fill: var(--t1);
+}
+.lab-piano .casella.resto-3 {
+    fill: var(--t2);
+}
+.lab-piano .casella.resto-4 {
+    fill: var(--t3);
+}
+.lab-piano .casella.resto-5 {
+    fill: var(--t4);
+}
+.lab-piano .casella.resto-6 {
+    fill: var(--t5);
+}
+.lab-piano .casella.scelta:not(.sopra) {
+    stroke: #fff;
+    stroke-width: 1.6;
+}
+.lab-piano .gruppo {
+    stroke-width: 2;
+}
+.lab-piano .gruppo.A {
+    fill: #8ab8ff2b;
+    stroke: var(--t0);
+}
+.lab-piano .gruppo.B {
+    fill: #f0b45c2b;
+    stroke: var(--t1);
+}
+.lab-piano .gruppo.C {
+    fill: #9fe0bf2b;
+    stroke: var(--t2);
+}
+.lab-piano text.nome {
+    font:
+        600 13.5px Inter,
+        system-ui,
+        sans-serif;
+    text-anchor: middle;
+}
+.lab-piano text.nome.A {
+    fill: var(--t0);
+}
+.lab-piano text.nome.B {
+    fill: var(--t1);
+}
+.lab-piano text.nome.C {
+    fill: var(--t2);
+}
+/* orologio */
+.lab-piano .quadrante {
+    fill: none;
+    stroke: #22314e;
+    stroke-width: 1.4;
+}
+.lab-piano .quadro {
+    fill: color-mix(in srgb, var(--t) 24%, #0b1424);
+    stroke: var(--t);
+    stroke-width: 1.4;
+}
+.lab-piano .quadro.ultimo {
+    fill: var(--t);
+}
+.lab-piano .soglia {
+    stroke: var(--ok);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+}
+/* gruppi */
+.lab-piano .cella-op {
+    fill: color-mix(in srgb, var(--t) 62%, #0b1424);
+}
+.lab-piano .cella-op.pallida {
+    fill: color-mix(in srgb, var(--t) 18%, #0b1424);
+}
+.lab-piano text.capo {
+    font-style: normal;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 600;
+    fill: #aeb9cb;
+    text-anchor: middle;
+}
+.lab-piano text.capo.scelto {
+    fill: var(--av);
+}
+.lab-piano .poligono {
+    fill: #13203a;
+    stroke: #8197bd;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.lab-piano .poligono.fermo {
+    fill: none;
+    stroke: #3b4d6e;
+}
+/* grafi */
+.lab-piano .arco {
+    fill: none;
+    stroke: #56698c;
+    stroke-width: 2;
+}
+.lab-piano g.arco line {
+    stroke: #56698c;
+    stroke-width: 2;
+}
+.lab-piano g.arco path {
+    fill: #56698c;
+    stroke: none;
+}
+.lab-piano .arco.preso,
+.lab-piano g.arco.preso line {
+    stroke: var(--v);
+    stroke-width: 3.4;
+}
+.lab-piano g.arco.preso path {
+    fill: var(--v);
+}
+.lab-piano .arco.scelto,
+.lab-piano g.arco.scelto line {
+    stroke: var(--av);
+    stroke-width: 4.4;
+}
+.lab-piano g.arco.scelto path {
+    fill: var(--av);
+}
+.lab-piano .arco.scartato {
+    stroke: #7a4a44;
+    stroke-dasharray: 5 5;
+}
+.lab-piano .peso rect {
+    fill: #0b1424;
+}
+.lab-piano .peso text {
+    font:
+        600 13.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #c6d0e0;
+    text-anchor: middle;
+}
+.lab-piano .peso.preso text {
+    fill: var(--v);
+}
+.lab-piano .peso.scelto text {
+    fill: var(--av);
+}
+.lab-piano .elemento.attesa circle {
+    fill: #2b2213;
+    stroke: var(--av);
+}
+.lab-piano .elemento.fatto circle {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+.lab-piano .elemento.qui circle {
+    fill: var(--av);
+    stroke: var(--av);
+}
+.lab-piano .elemento.qui text:not(.tacca) {
+    fill: #08111f;
+}
+.lab-piano .elemento.appena circle {
+    stroke-width: 4;
+}
+.lab-piano text.nota {
+    font:
+        600 13.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #9fe0bf;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #0b1424;
+    stroke-width: 4px;
+}
+.lab-relazioni .lab-riga .lab-nome {
+    flex-basis: 100%;
+}

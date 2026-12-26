@@ -3,7 +3,8 @@
  * - `titolo` e `predefiniti`, la configurazione di partenza;
  * - `apri(q)`, che riceve il quadro e restituisce `disegna()`, `riparti()` quando cambia la scelta in alto, `stato()` per
  *   il collaudo e, se servono, `scritta()` con la formula da mostrare e `tocca([x, y])` per rispondere a un tocco sul
- *   piano. `disegna()` restituisce la figura, la frase, `bene` se la frase è un traguardo e il piano da toccare. */
+ *   piano. `disegna()` restituisce la figura, la frase, `bene` se la frase è un traguardo e il piano da toccare, cioè
+ *   un oggetto con `valori(disegno, evento)`. */
 import { cornice, corsa, el, elenco, formula, scelta, sv } from './comune.js';
 import { LARGO } from './piano.js';
 
@@ -19,7 +20,9 @@ export function quadro(
         scritta = el('div', { class: 'lab-formula' }),
         esito = el('p', { class: 'lab-esito' }),
         conti = elenco(),
-        corse = el('div', { class: 'lab-corse' });
+        corse = el('div', { class: 'lab-corse' }),
+        lato = el('div', { class: 'lab-lato' }, corse, esito, conti.nodo),
+        sotto = el('div', { class: 'lab-largo' });
     let piano = null;
 
     const q = {
@@ -28,6 +31,11 @@ export function quadro(
         comandi: L.comandi,
         conti: conti.scrivi,
         mostra,
+        /** Mette un elemento sotto i numeri (`lato`), a tutta larghezza (`sotto`) o nella guida in fondo (`guida`). */
+        aggiungi(nodo, dove = 'lato') {
+            (dove === 'guida' ? L.guida : dove === 'sotto' ? sotto : lato).append(nodo);
+            return nodo;
+        },
         /** Un cursore che ridisegna a ogni movimento. */
         corsa(nome, valore, opzioni) {
             const c = corsa(nome, valore, {
@@ -84,10 +92,7 @@ export function quadro(
             mostra();
         });
     }
-    L.corpo.append(
-        el('div', { class: 'lab-figura' }, disegno, scritta),
-        el('div', { class: 'lab-lato' }, corse, esito, conti.nodo)
-    );
+    L.corpo.append(el('div', { class: 'lab-figura' }, disegno, scritta), lato, sotto);
     mostra();
     return { chiudi: L.chiudi, stato: () => aperto.stato() };
 }
