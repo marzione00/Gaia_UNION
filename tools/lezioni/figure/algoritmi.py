@@ -416,3 +416,102 @@ def rettalog(en):
     it.append(scritta(x0 + 8, 22, 'log T', 'muted', 14, a='start'))
     it.append(scritta(x0 + 5 * px + 4, y0 + 5, 'log n', 'muted', 14, a='start'))
     return dict(w=400, h=224, items=it)
+
+
+@fig
+def scambio(en):
+    def barra(x, w, y, s, c, **altro):
+        return [riquadro(x, y, w, 30, c, 2.2, **altro), scritta(x + w / 2, y + 21, s, c, 16, **altro)]
+
+    it = [scritta(16, 30, T(en, 'un ottimo', 'an optimum'), 'muted', 14, a='start')]
+    it += barra(66, 92, 42, 'o₁', 'force2', parte='o')
+    it += barra(176, 80, 42, 'o₂', 'force3', parte='r') + barra(276, 96, 42, 'o₃', 'force3', parte='r')
+    it.append(scritta(16, 104, T(en, 'il goloso', 'the greedy one'), 'muted', 14, a='start'))
+    it += barra(44, 74, 116, 'g₁', 'force', parte='g')
+    it.append(linea(118, 148, 118, 164, c='force', w=1.6, dash=True, parte='g'))
+    it.append(linea(158, 74, 158, 190, c='force2', w=1.6, dash=True, parte='o'))
+    it.append(scritta(16, 180, T(en, 'dopo lo scambio', 'after the exchange'), 'muted', 14, a='start'))
+    it += barra(44, 74, 192, 'g₁', 'force', parte='g')
+    it += barra(176, 80, 192, 'o₂', 'force3', parte='r') + barra(276, 96, 192, 'o₃', 'force3', parte='r')
+    it.append(freccia(24, 240, 384, 240, 'muted', 1.8))
+    it.append(scritta(384, 258, T(en, 'tempo', 'time'), 'muted', 13, a='end'))
+    return dict(w=400, h=266, items=it)
+
+
+@fig
+def trevicine(en):
+    lato = 62
+    x0, y0 = 118, 40
+    it = [
+        scritta(x0 + lato * 0.5, 28, 'j − 1', 'muted', 14),
+        scritta(x0 + lato * 1.9, 28, 'j', 'muted', 14),
+        scritta(x0 - 16, y0 + lato * 0.58, 'i − 1', 'muted', 14, a='end'),
+        scritta(x0 - 16, y0 + lato * 1.98, 'i', 'muted', 14, a='end'),
+    ]
+    passo = 88
+    quadri = [(0, 0, 'c', 'force3', '2'), (1, 0, 't', 'force4', '3'), (0, 1, 'm', 'force', '2')]
+    for a, b, parte, c, valore in quadri:
+        it.append(riquadro(x0 + a * passo, y0 + b * passo, lato, lato, c, 2.4, parte=parte))
+        it.append(scritta(x0 + a * passo + lato / 2, y0 + b * passo + 38, valore, c, 20, parte=parte))
+    it.append(riquadro(x0 + passo, y0 + passo, lato, lato, 'force2', 3))
+    it.append(scritta(x0 + passo + lato / 2, y0 + passo + 38, '2', 'force2', 22))
+    X, Y = x0 + passo, y0 + passo
+    it.append(freccia(x0 + lato + 3, y0 + lato + 3, X - 3, Y - 3, 'force3', 2.6, parte='c'))
+    it.append(freccia(X + lato / 2, y0 + lato + 3, X + lato / 2, Y - 3, 'force4', 2.4, parte='t'))
+    it.append(freccia(x0 + lato + 3, Y + lato / 2, X - 3, Y + lato / 2, 'force', 2.4, parte='m'))
+    it.append(
+        scritta(
+            X + lato + 12, y0 + lato / 2 + 5, T(en, 'togli: 3 + 1', 'remove: 3 + 1'), 'force4', 14, a='start', parte='t'
+        )
+    )
+    it.append(scritta(x0 + lato / 2 - 18, Y + lato + 22, T(en, 'metti: 2 + 1', 'add: 2 + 1'), 'force', 14, parte='m'))
+    it.append(
+        scritta(
+            X + lato + 12,
+            Y + lato / 2 - 6,
+            T(en, 'lettere uguali:', 'equal letters:'),
+            'force3',
+            14,
+            a='start',
+            parte='c',
+        )
+    )
+    it.append(scritta(X + lato + 12, Y + lato / 2 + 14, '2 + 0', 'force3', 14, a='start', parte='c'))
+    return dict(w=400, h=226, items=it)
+
+
+@fig
+def taglio(en):
+    dove = {'S': (30, 112), 'A': (138, 44), 'B': (138, 180), 'C': (262, 44), 'D': (262, 180), 'T': (370, 112)}
+    archi = [
+        ('S', 'A', '8', '8'),
+        ('S', 'B', '2', '6'),
+        ('A', 'D', '4', '5'),
+        ('A', 'C', '4', '4'),
+        ('B', 'D', '2', '4'),
+    ]
+    archi += [('C', 'T', '4', '4'), ('D', 'T', '6', '6')]
+    it = []
+    for a, b, passa, tiene in archi:
+        x1, y1, x2, y2 = fra(*dove[a], *dove[b], 19)
+        tagliato = (a, b) in (('A', 'C'), ('D', 'T'))
+        c, p = ('force4', 't') if tagliato else ('force2', 'f')
+        it.append(freccia(x1, y1, x2, y2, c, 3 if tagliato else 2.2, parte=p))
+        # la scritta sta accanto al tratto, dalla parte libera
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        dx, dy = {
+            'SA': (-16, -8),
+            'SB': (-16, 18),
+            'AD': (24, -8),
+            'AC': (0, -9),
+            'BD': (0, 20),
+            'CT': (18, -8),
+            'DT': (20, 16),
+        }[a + b]
+        it.append(scritta(mx + dx, my + dy, f'{passa}/{tiene}', c, 15, parte=p))
+    for n, (x, y) in dove.items():
+        it += nodo(x, y, n, 'force3' if n in 'SABD' else 'ax')
+    # la linea del taglio passa fra A e C, poi fra D e T
+    it.append(spezzata([(190, 12), (206, 74), (262, 132), (316, 176), (334, 216)], 'force4', 2, dash=True, parte='t'))
+    it.append(scritta(330, 232, T(en, 'il taglio: 4 + 6', 'the cut: 4 + 6'), 'force4', 14, parte='t'))
+    return dict(w=400, h=244, items=it)
