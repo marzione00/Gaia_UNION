@@ -2,6 +2,7 @@
 codice, passaggio da una lezione all'altra."""
 
 import os
+import re
 
 from .visita import LARGO, NOMI, PRONTE, TESTO, Visita, parole_italiane
 
@@ -52,13 +53,14 @@ async def prova(v, lezione):
         )
     await pg.wait_for_timeout(700)
     testo = await pg.evaluate(TESTO)
-    dollaro = testo.find('$')
+    # un dollaro da solo è il segno di fine parola degli analizzatori; attaccato a qualcosa è una formula sfuggita
+    sfuggita = re.search(r'\$(?=\S)|(?<=\S)\$', testo)
     problemi = {
         'errori': await pg.locator('mjx-merror,[data-mjx-error],.lab-guasto').count(),
         'formule fuori': await pg.evaluate(FORMULE_FUORI),
         'senza nome': await pg.evaluate(NOMI),
         'scorre di lato': not await pg.evaluate(LARGO),
-        'formula nel testo': testo[max(0, dollaro - 60) : dollaro + 60] if dollaro >= 0 else '',
+        'formula nel testo': testo[max(0, sfuggita.start() - 60) : sfuggita.start() + 60] if sfuggita else '',
     }
     v.check(f'{lezione}: formule, larghezza, nomi e {laboratori} laboratori', not any(problemi.values()), problemi)
     if v.inglese:
