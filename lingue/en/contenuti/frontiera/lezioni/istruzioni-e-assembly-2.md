@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-2
 titolo: Memory, comparisons, loops
 sottotitolo: How the third element of a list is reached, and how a jump backwards becomes a repetition
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

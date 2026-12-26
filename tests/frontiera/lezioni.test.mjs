@@ -173,6 +173,8 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         const it = leggiLezione(leggi(l.file)),
             en = leggiLezione(leggi(inglese(l.file)));
         assert.equal(it.meta.unit, l.id);
+        const { nome } = A.galassie.find(g => g.settori.some(s => s.stazioni.some(x => x.id === l.id.slice(0, -2))));
+        for (const x of [it, en]) assert.ok(x.meta.volume.startsWith(nome + ', '), `${l.id}: ${x.meta.volume}`);
         assert.equal(apice(it.meta.titolo), l.titolo);
         assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(

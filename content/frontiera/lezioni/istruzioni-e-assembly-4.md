@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-4
 titolo: Leggere il lavoro di un compilatore
 sottotitolo: Divisioni che spariscono, cicli che diventano formule, scelte senza salti: che cosa accade fra il programma e il processore
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

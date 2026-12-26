@@ -2,7 +2,7 @@
 unit: reti-4
 titolo: Dividersi un canale
 sottotitolo: Milioni di programmi rallentano da soli quando la rete è piena, senza un capo che lo ordini, e una pagina arriva sullo schermo
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: sistemi-operativi-1
 titolo: One processor, many processes
 sottotitolo: How a machine that does one thing at a time gives the impression of doing a hundred, and who decides whose turn it is
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

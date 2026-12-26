@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-1
 titolo: A row of zeros and ones
 sottotitolo: Four boxes on or off can be a number, a word, a colour: everything depends on how they are read
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

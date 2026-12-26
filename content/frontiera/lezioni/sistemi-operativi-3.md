@@ -2,7 +2,7 @@
 unit: sistemi-operativi-3
 titolo: Memoria a pagine
 sottotitolo: Quando la memoria è piena qualche pagina deve uscire, e scegliere bene è un esercizio di previsione
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

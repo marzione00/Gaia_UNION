@@ -2,7 +2,7 @@
 unit: sistemi-operativi-3
 titolo: Memory in pages
 sottotitolo: When memory is full some page must leave, and choosing well is an exercise in forecasting
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

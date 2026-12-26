@@ -2,7 +2,7 @@
 unit: sistemi-operativi-2
 titolo: Every program in its own home
 sottotitolo: The addresses a program uses are fictitious, and a table turns them into the real ones: so nobody can enter somebody else's home
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

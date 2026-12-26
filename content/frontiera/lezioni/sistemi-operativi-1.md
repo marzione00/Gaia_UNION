@@ -2,7 +2,7 @@
 unit: sistemi-operativi-1
 titolo: Un processore, molti processi
 sottotitolo: Come una macchina che fa una cosa alla volta dà l'impressione di farne cento, e chi decide a chi tocca
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

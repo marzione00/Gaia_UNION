@@ -2,7 +2,7 @@
 unit: memoria-e-cache-3
 titolo: Programmi amici della cache
 sottotitolo: Cambiare l'ordine dei cicli, lavorare a quadretti, disporre i dati: tre mosse che lasciano uguale il risultato e cambiano il tempo
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

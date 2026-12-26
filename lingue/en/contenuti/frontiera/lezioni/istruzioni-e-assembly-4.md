@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-4
 titolo: Reading the work of a compiler
 sottotitolo: Divisions that disappear, loops that become formulas, choices without jumps: what happens between the program and the processor
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

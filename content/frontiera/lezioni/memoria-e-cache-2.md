@@ -2,7 +2,7 @@
 unit: memoria-e-cache-2
 titolo: Blocchi, insiemi, etichette
 sottotitolo: Come una cache trova un dato in un miliardesimo di secondo senza cercarlo, e perché a volte lo butta via troppo presto
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

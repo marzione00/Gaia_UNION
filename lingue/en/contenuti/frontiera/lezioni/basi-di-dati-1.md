@@ -2,7 +2,7 @@
 unit: basi-di-dati-1
 titolo: Querying a table
 sottotitolo: We describe what we want, and the machine finds how to get it: the language of questions to data
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

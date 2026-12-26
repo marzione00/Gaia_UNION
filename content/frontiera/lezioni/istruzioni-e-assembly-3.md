@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-3
 titolo: Chiamare una funzione
 sottotitolo: La pila ricorda dove tornare, e un accordo dice a chi appartengono i registri
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: reti-3
 titolo: Consegna garantita
 sottotitolo: Costruire un canale sicuro sopra uno che perde, con conferme, numeri e un po' di pazienza
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: sistemi-operativi-4
 titolo: Dal comando al programma
 sottotitolo: Che cosa succede fra il tasto invio e il primo risultato, e come un file sopravvive a un'interruzione di corrente
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: basi-di-dati-4
 titolo: Transactions
 sottotitolo: A thousand interleaved operations must be worth the same as those operations one after the other, even if the power fails halfway
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

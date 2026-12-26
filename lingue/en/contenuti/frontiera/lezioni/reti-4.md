@@ -2,7 +2,7 @@
 unit: reti-4
 titolo: Sharing a channel
 sottotitolo: Millions of programs slow down by themselves when the network is full, with no chief to order it, and a page reaches the screen
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

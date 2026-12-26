@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-3
 titolo: Calling a function
 sottotitolo: The stack remembers where to return, and an agreement says to whom the registers belong
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

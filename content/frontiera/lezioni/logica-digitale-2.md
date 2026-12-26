@@ -2,7 +2,7 @@
 unit: logica-digitale-2
 titolo: Dalle tavole ai circuiti
 sottotitolo: Un metodo per passare da ciò che si vuole a un disegno di porte, e un circuito che sa sommare
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

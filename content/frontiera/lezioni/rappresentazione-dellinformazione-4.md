@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-4
 titolo: Testi, immagini, suoni
 sottotitolo: Come un carattere, una fotografia e una canzone diventano file di byte, e perché a volte tornano indietro storpiati
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: reti-3
 titolo: Guaranteed delivery
 sottotitolo: Building a reliable channel on top of one that loses, with acknowledgements, numbers and a little patience
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

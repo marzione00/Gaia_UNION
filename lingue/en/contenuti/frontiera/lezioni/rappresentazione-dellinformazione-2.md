@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-2
 titolo: Integers with a sign
 sottotitolo: Two's complement, one addition that suits everybody, and the moment when the counter jumps
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

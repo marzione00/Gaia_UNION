@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-3
 titolo: The point that moves
 sottotitolo: How to write a number with a fractional part in a few boxes, and which numbers are left out
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

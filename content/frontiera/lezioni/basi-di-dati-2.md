@@ -2,7 +2,7 @@
 unit: basi-di-dati-2
 titolo: Progettare le tabelle
 sottotitolo: Ogni fatto scritto una volta sola: come si scopre una ripetizione, e come si divide una tabella senza perdere nulla
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

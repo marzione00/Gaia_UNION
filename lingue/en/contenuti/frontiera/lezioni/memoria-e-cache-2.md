@@ -2,7 +2,7 @@
 unit: memoria-e-cache-2
 titolo: Blocks, sets, tags
 sottotitolo: How a cache finds a datum in a billionth of a second without searching for it, and why at times it throws it away too soon
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

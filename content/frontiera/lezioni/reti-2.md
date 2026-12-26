@@ -2,7 +2,7 @@
 unit: reti-2
 titolo: La strada di un pacchetto
 sottotitolo: Nessuno conosce il percorso intero: ogni nodo sceglie soltanto il passo successivo, con una tabella di poche righe
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

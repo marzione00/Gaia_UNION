@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-2
 titolo: Memoria, confronti, cicli
 sottotitolo: Come si raggiunge il terzo elemento di una lista, e come un salto all'indietro diventa una ripetizione
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

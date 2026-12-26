@@ -2,7 +2,7 @@
 unit: logica-digitale-1
 titolo: Switches that decide
 sottotitolo: With a few switches controlled by other switches any decision can be built
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

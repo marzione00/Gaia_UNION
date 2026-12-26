@@ -2,7 +2,7 @@
 unit: sistemi-operativi-2
 titolo: Ogni programma a casa sua
 sottotitolo: Gli indirizzi che un programma usa sono finti, e una tabella li trasforma in quelli veri: così nessuno può entrare in casa d'altri
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

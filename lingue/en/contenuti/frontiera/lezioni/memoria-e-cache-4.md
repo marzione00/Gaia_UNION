@@ -2,7 +2,7 @@
 unit: memoria-e-cache-4
 titolo: When memory sets the pace
 sottotitolo: Lists, searches and sorts measured in journeys, from the cache to disks with trillions of bytes
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

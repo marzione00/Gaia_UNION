@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-1
 titolo: From the program to the instructions
 sottotitolo: A processor knows a few hundred simple moves and carries them out one after the other, billions of times per second
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

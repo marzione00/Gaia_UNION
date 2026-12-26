@@ -2,7 +2,7 @@
 unit: basi-di-dati-3
 titolo: Indexes and query plans
 sottotitolo: How a row is found among a billion with four reads, and how the machine chooses among roads that give the same answer
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

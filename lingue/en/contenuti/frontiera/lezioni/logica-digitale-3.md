@@ -2,7 +2,7 @@
 unit: logica-digitale-3
 titolo: Circuits that remember
 sottotitolo: A wire that goes back holds a bit, and a clock decides when it may change
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

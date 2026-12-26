@@ -2,7 +2,7 @@
 unit: memoria-e-cache-3
 titolo: Cache-friendly programs
 sottotitolo: Changing the order of the loops, working by tiles, arranging the data: three moves that leave the result the same and change the time
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: istruzioni-e-assembly-1
 titolo: Dal programma alle istruzioni
 sottotitolo: Un processore conosce qualche centinaio di mosse semplici e le esegue una dopo l'altra, miliardi di volte al secondo
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

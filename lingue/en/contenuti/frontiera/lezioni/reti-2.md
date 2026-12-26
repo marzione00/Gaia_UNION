@@ -2,7 +2,7 @@
 unit: reti-2
 titolo: The route of a packet
 sottotitolo: Nobody knows the whole route: every node chooses only the next step, with a table of a few rows
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

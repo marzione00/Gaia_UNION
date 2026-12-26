@@ -2,7 +2,7 @@
 unit: basi-di-dati-3
 titolo: Indici e piani di esecuzione
 sottotitolo: Come si trova una riga fra un miliardo con quattro letture, e come la macchina sceglie fra strade che danno la stessa risposta
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

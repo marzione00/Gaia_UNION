@@ -2,7 +2,7 @@
 unit: reti-1
 titolo: Buste dentro buste
 sottotitolo: Un messaggio si spezza, si avvolge quattro volte e viaggia insieme a quelli di milioni di sconosciuti
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

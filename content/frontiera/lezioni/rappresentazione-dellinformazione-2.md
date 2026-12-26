@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-2
 titolo: Interi con il segno
 sottotitolo: Il complemento a due, una somma che va bene per tutti, e il momento in cui il contatore salta
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

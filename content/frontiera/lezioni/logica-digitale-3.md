@@ -2,7 +2,7 @@
 unit: logica-digitale-3
 titolo: Circuiti che ricordano
 sottotitolo: Un filo che torna indietro trattiene un bit, e un orologio decide quando può cambiare
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

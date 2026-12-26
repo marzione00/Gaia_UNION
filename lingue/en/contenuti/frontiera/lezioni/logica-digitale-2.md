@@ -2,7 +2,7 @@
 unit: logica-digitale-2
 titolo: From tables to circuits
 sottotitolo: A method for going from what we want to a drawing of gates, and a circuit that can add
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

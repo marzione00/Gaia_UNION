@@ -2,7 +2,7 @@
 unit: logica-digitale-4
 titolo: Costruire una macchina
 sottotitolo: Porte e registri insieme fanno un semaforo, un contatore, una memoria, e il cuore di un processore
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: logica-digitale-1
 titolo: Interruttori che decidono
 sottotitolo: Con pochi interruttori comandati da altri interruttori si costruisce qualunque decisione
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

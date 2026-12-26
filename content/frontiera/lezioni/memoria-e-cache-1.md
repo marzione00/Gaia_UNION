@@ -2,7 +2,7 @@
 unit: memoria-e-cache-1
 titolo: Vicino e lontano
 sottotitolo: Un processore passa buona parte del tempo ad aspettare la memoria, e tenere vicino ciò che servirà è metà del suo mestiere
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

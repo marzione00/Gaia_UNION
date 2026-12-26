@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-4
 titolo: Texts, images, sounds
 sottotitolo: How a character, a photograph and a song become rows of bytes, and why at times they come back mangled
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

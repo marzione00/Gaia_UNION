@@ -2,7 +2,7 @@
 unit: memoria-e-cache-1
 titolo: Near and far
 sottotitolo: A processor spends much of its time waiting for memory, and keeping close what will be needed is half of its job
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

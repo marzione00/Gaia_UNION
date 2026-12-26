@@ -2,7 +2,7 @@
 unit: basi-di-dati-1
 titolo: Interrogare una tabella
 sottotitolo: Si descrive ciò che si vuole, e la macchina trova come ottenerlo: il linguaggio delle domande ai dati
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

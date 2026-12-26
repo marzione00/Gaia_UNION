@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-1
 titolo: Una fila di zeri e uno
 sottotitolo: Quattro caselle accese o spente possono essere un numero, una parola, un colore: tutto dipende da come si leggono
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

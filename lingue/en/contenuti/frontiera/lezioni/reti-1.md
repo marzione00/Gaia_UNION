@@ -2,7 +2,7 @@
 unit: reti-1
 titolo: Envelopes inside envelopes
 sottotitolo: A message is broken up, wrapped four times and travels together with those of millions of strangers
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

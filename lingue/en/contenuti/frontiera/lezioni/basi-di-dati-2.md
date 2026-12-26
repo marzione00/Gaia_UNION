@@ -2,7 +2,7 @@
 unit: basi-di-dati-2
 titolo: Designing the tables
 sottotitolo: Every fact written once only: how a repetition is discovered, and how a table is split without losing anything
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: sistemi-operativi-4
 titolo: From the command to the program
 sottotitolo: What happens between the enter key and the first result, and how a file survives a power cut
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

@@ -2,7 +2,7 @@
 unit: rappresentazione-dellinformazione-3
 titolo: La virgola che si sposta
 sottotitolo: Come si scrive un numero con la virgola in poche caselle, e quali numeri restano fuori
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

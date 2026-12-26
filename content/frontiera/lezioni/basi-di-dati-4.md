@@ -2,7 +2,7 @@
 unit: basi-di-dati-4
 titolo: Transazioni
 sottotitolo: Mille operazioni che si incrociano devono valere quanto le stesse operazioni una dopo l'altra, anche se la corrente manca a metà
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

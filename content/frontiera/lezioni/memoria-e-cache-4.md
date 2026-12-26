@@ -2,7 +2,7 @@
 unit: memoria-e-cache-4
 titolo: Quando la memoria decide il tempo
 sottotitolo: Elenchi, ricerche e ordinamenti misurati in viaggi, dalla cache fino ai dischi con migliaia di miliardi di byte
-volume: Numerantia, galassia della matematica
+volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---

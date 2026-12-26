@@ -2,7 +2,7 @@
 unit: logica-digitale-4
 titolo: Building a machine
 sottotitolo: Gates and registers together make a traffic light, a counter, a memory, and the heart of a processor
-volume: Numerantia, galaxy of mathematics
+volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 ---
