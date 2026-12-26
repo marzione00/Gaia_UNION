@@ -90,7 +90,7 @@ where $EXP$ gathers the problems decided in time $2^{p(n)}$, with $p$ a polynomi
 :::
 
 ::: approfondimento A letter found again
-On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, ill in hospital, a letter of good wishes with a question. Suppose that a machine looks for a proof at most $n$ lines long: how much can blind search be improved? If $n$, or $n^2$ steps were enough, he wrote, the mental work of a mathematician faced with a yes or no question could be completely replaced by a machine. It is the P and NP problem, fifteen years early. The letter stayed among the papers and was rediscovered at the end of the nineteen-eighties. In the meantime Stephen Cook, in $1971$, and Leonid Levin, in Moscow, had asked the same question. Since $2000$ the Clay foundation has offered a million dollars to whoever answers, one way or the other.
+On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, gravely ill, a letter of good wishes with a question. Suppose that a machine looks for a proof at most $n$ lines long: how much can blind search be improved? If $n$, or $n^2$ steps were enough, he wrote, the mental work of a mathematician faced with a yes or no question could be completely replaced by a machine. It is the P and NP problem, fifteen years early. The letter stayed among the papers and was rediscovered at the end of the nineteen-eighties. In the meantime Stephen Cook, in $1971$, and Leonid Levin, in Moscow, had asked the same question. Since $2000$ the Clay foundation has offered a million dollars to whoever answers, one way or the other.
 :::
 
 ## The proofs {#dimostrazione}

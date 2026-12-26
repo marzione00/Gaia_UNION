@@ -52,7 +52,9 @@ $$P\;\Rightarrow\;\text{wp}(S,Q).$$
 :::
 
 ::: legge Risalire
-$$\begin{aligned}\text{wp}(x=e,\;Q)&=Q[x:=e]\\\text{wp}(S;T,\;Q)&=\text{wp}(S,\;\text{wp}(T,Q))\\\text{wp}(\texttt{if}\;c:S\;\texttt{else}:T,\;Q)&=(c\land\text{wp}(S,Q))\lor(\lnot c\land\text{wp}(T,Q))\end{aligned}$$
+$$\begin{aligned}\text{wp}(x=e,\;Q)&=Q[x:=e]\\\text{wp}(S;T,\;Q)&=\text{wp}(S,\;\text{wp}(T,Q))\end{aligned}$$
+
+$$\begin{gathered}\text{wp}(\texttt{if}\;c:S\;\texttt{else}:T,\;Q)=\\(c\land\text{wp}(S,Q))\lor(\lnot c\land\text{wp}(T,Q))\end{gathered}$$
 :::
 
 ::: lettura Dal basso verso l'alto

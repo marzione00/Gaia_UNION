@@ -93,7 +93,7 @@ Emil Post trovò le idee principali di questa teoria negli anni Venti, prima di 
 
 **Il teorema di Rice.** Sia $V$ il programma che gira per sempre su ogni ingresso. Supponiamo che $V$ sia **senza** la proprietà $\mathcal P$ (altrimenti si ragiona con la proprietà contraria), e sia $S$ un programma che la possiede. Riduciamo $H$ a $\mathcal P$. Data una coppia $\langle P,x\rangle$ scriviamo il programma $Q$:
 
-$$Q(y):\quad\text{esegui }P\text{ su }x\text{, senza mostrare nulla; poi rispondi come }S(y).$$
+$$\begin{gathered}Q(y):\;\text{esegui }P\text{ su }x\text{, senza mostrare nulla;}\\\text{poi rispondi come }S(y).\end{gathered}$$
 
 - Se $P$ si ferma su $x$, $Q$ supera la prima parte e calcola esattamente ciò che calcola $S$: ha la proprietà.
 - Se $P$ gira per sempre su $x$, $Q$ resta muto, come $V$, ed è senza la proprietà.

@@ -60,7 +60,7 @@ $\text{⟦Primi¦First⟧}(\alpha)$ è l'insieme dei terminali con cui può comi
 ::: lettura Quando si sceglie una regola ¦ When a rule is chosen
 {{fig:cellatabella}}
 ---
-$$A\to\alpha\;\text{⟦ se il prossimo simbolo ¦ if the next symbol ⟧}a\in\parte{p}{\text{⟦Primi¦First⟧}(\alpha)}\;\text{⟦ oppure ¦ or ⟧}\;\parte{e}{\alpha\Rightarrow^*\varepsilon\text{⟦ e ¦ and ⟧}a\in\text{⟦Seguenti¦Follow⟧}(A)}$$
+$$\begin{gathered}A\to\alpha\;\text{⟦ se il prossimo simbolo ¦ if the next symbol ⟧}a\in\parte{p}{\text{⟦Primi¦First⟧}(\alpha)}\\\text{⟦oppure ¦or ⟧}\;\parte{e}{\alpha\Rightarrow^*\varepsilon\text{⟦ e ¦ and ⟧}a\in\text{⟦Seguenti¦Follow⟧}(A)}\end{gathered}$$
 [p] $a\in\text{⟦Primi¦First⟧}(\alpha)$ : la regola può produrre proprio il simbolo che arriva
 @ the rule can produce exactly the symbol that arrives
 [e] $\alpha\Rightarrow^*\varepsilon$ : la regola può sparire, e il simbolo appartiene a ciò che viene dopo

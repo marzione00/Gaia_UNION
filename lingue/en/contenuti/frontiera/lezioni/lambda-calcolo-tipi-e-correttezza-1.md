@@ -98,7 +98,7 @@ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces
 
 **The successor.** $\text{SUCC}\;\bar n\longrightarrow\lambda f\,x.\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f\,(f^{\,n}(x))=\lambda f\,x.\,f^{\,n+1}(x)$. $\square$
 
-**The sum.** $\text{PLUS}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
+**The sum.** $\text{PLUS}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)$ $\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
 
 **The product.** $\bar n\,f$ is the function "repeat $f$ for $n$ times": $\bar n\,f\,y\longrightarrow f^{\,n}(y)$. Repeating it $m$ times takes $y$ to $f^{\,n}(f^{\,n}(\cdots f^{\,n}(y)))$, with $m$ groups, that is $f^{\,mn}(y)$. $\square$
 

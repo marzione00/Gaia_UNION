@@ -93,7 +93,7 @@ Emil Post found the main ideas of this theory in the nineteen-twenties, before e
 
 **Rice's theorem.** Let $V$ be the program that runs for ever on every input. Suppose that $V$ is **without** the property $\mathcal P$ (otherwise we argue with the opposite property), and let $S$ be a program that has it. Let us reduce $H$ to $\mathcal P$. Given a pair $\langle P,x\rangle$ we write the program $Q$:
 
-$$Q(y):\quad\text{ run }P\text{ on }x\text{, showing nothing; then answer like }S(y).$$
+$$\begin{gathered}Q(y):\;\text{run }P\text{ on }x\text{, showing nothing;}\\\text{then answer like }S(y).\end{gathered}$$
 
 - If $P$ halts on $x$, $Q$ gets past the first part and computes exactly what $S$ computes: it has the property.
 - If $P$ runs for ever on $x$, $Q$ stays silent, like $V$, and is without the property.

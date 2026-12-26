@@ -286,6 +286,40 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | approssimazione, euristica | approximation, heuristic |
 | potatura | pruning |
 
+### Informatica teorica
+
+| Italiano | Inglese |
+|---|---|
+| grammatica libera dal contesto, regola | context-free grammar, rule |
+| sviluppare (una variabile), derivazione | to expand, derivation |
+| albero di derivazione, ambiguità | derivation tree, ambiguity |
+| analizzatore, primi e seguenti | parser, First and Follow |
+| macchina con la pila | pushdown machine |
+| nastro, testina, casella vuota | tape, head, blank cell |
+| decidere, riconoscere | to decide, to recognise |
+| macchina universale, codifica | universal machine, encoding |
+| castoro operoso | busy beaver |
+| arresto, indecidibile | halting, undecidable |
+| diagonale, riga contraria | diagonal, opposite row |
+| riduzione | reduction |
+| tessere di Post | Post's tiles |
+| analisi corretta, completa | sound, complete analysis |
+| certificato, verificatore | certificate, verifier |
+| NP-arduo, NP-completo | NP-hard, NP-complete |
+| insieme indipendente, copertura, cricca | independent set, vertex cover, clique |
+| letterale, clausola | literal, clause |
+| trattabile a parametro fissato | fixed-parameter tractable |
+| memoria, casella | memory, cell |
+| testimone (di un numero composto) | witness |
+| impronta (di un archivio) | fingerprint |
+| maggioranza (di più prove) | majority |
+| gerarchia (di tempo, di spazio) | hierarchy |
+| cammino, peso, ampiezza | path, weight, amplitude |
+| termine, riduzione, forma normale | term, reduction, normal form |
+| variabile legata, libera | bound, free variable |
+| tipo, dedurre un tipo | type, to deduce a type |
+| condizione più debole, obbligo | weakest condition, obligation |
+
 ## Quantum
 
 | Italiano | Inglese |

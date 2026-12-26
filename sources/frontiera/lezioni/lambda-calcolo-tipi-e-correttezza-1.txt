@@ -98,8 +98,8 @@ Sia $\bar n$ il termine del numero $n$. Per definizione $\bar n\;f\;y$ si riduce
 @ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces to $f^{\,n}(y)$, for any $f$ and $y$: in two steps the names $f$ and $x$ receive their values.
 **Il successivo.** $\text{SUCC}\;\bar n\longrightarrow\lambda f\,x.\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f\,(f^{\,n}(x))=\lambda f\,x.\,f^{\,n+1}(x)$. $\square$
 @ **The successor.** $\text{SUCC}\;\bar n\longrightarrow\lambda f\,x.\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f\,(f^{\,n}(x))=\lambda f\,x.\,f^{\,n+1}(x)$. $\square$
-**La somma.** $\text{PIU}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
-@ **The sum.** $\text{PLUS}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
+**La somma.** $\text{PIU}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)$ $\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
+@ **The sum.** $\text{PLUS}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)$ $\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
 **Il prodotto.** $\bar n\,f$ è la funzione «ripeti $f$ per $n$ volte»: $\bar n\,f\,y\longrightarrow f^{\,n}(y)$. Ripeterla $m$ volte porta $y$ in $f^{\,n}(f^{\,n}(\cdots f^{\,n}(y)))$, con $m$ gruppi, cioè $f^{\,mn}(y)$. $\square$
 @ **The product.** $\bar n\,f$ is the function "repeat $f$ for $n$ times": $\bar n\,f\,y\longrightarrow f^{\,n}(y)$. Repeating it $m$ times takes $y$ to $f^{\,n}(f^{\,n}(\cdots f^{\,n}(y)))$, with $m$ groups, that is $f^{\,mn}(y)$. $\square$
 

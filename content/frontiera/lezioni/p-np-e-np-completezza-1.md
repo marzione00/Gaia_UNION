@@ -90,7 +90,7 @@ dove $EXP$ raccoglie i problemi che si decidono in tempo $2^{p(n)}$, con $p$ un 
 :::
 
 ::: approfondimento Una lettera ritrovata
-Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, malato in ospedale, una lettera di auguri con una domanda. Supponiamo che una macchina cerchi una dimostrazione lunga al più $n$ righe: di quanto si può migliorare la ricerca alla cieca? Se bastassero $n$, o $n^2$ passi, scriveva, il lavoro mentale di un matematico davanti a una domanda da sì o no potrebbe essere sostituito del tutto da una macchina. È il problema P e NP, con quindici anni di anticipo. La lettera restò fra le carte e fu riscoperta alla fine degli anni Ottanta. Nel frattempo Stephen Cook, nel $1971$, e Leonid Levin, a Mosca, avevano posto la stessa domanda. Dal $2000$ la fondazione Clay offre un milione di dollari a chi risponde, in un senso o nell'altro.
+Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, una lettera di auguri con una domanda. Supponiamo che una macchina cerchi una dimostrazione lunga al più $n$ righe: di quanto si può migliorare la ricerca alla cieca? Se bastassero $n$, o $n^2$ passi, scriveva, il lavoro mentale di un matematico davanti a una domanda da sì o no potrebbe essere sostituito del tutto da una macchina. È il problema P e NP, con quindici anni di anticipo. La lettera restò fra le carte e fu riscoperta alla fine degli anni Ottanta. Nel frattempo Stephen Cook, nel $1971$, e Leonid Levin, a Mosca, avevano posto la stessa domanda. Dal $2000$ la fondazione Clay offre un milione di dollari a chi risponde, in un senso o nell'altro.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

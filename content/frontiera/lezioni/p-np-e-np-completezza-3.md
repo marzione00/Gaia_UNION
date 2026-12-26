@@ -94,7 +94,7 @@ La formula si scrive in tempo polinomiale. Se si soddisfa, le caselle libere con
 
 **Da SAT a 3-SAT.** Una clausola lunga $a_1\lor a_2\lor\dots\lor a_k$ si spezza con variabili nuove:
 
-$$(a_1\lor a_2\lor u_1)\land(\neg u_1\lor a_3\lor u_2)\land(\neg u_2\lor a_4\lor u_3)\land\dots\land(\neg u_{k-3}\lor a_{k-1}\lor a_k).$$
+$$\begin{gathered}(a_1\lor a_2\lor u_1)\land(\neg u_1\lor a_3\lor u_2)\\{}\land(\neg u_2\lor a_4\lor u_3)\land\dots\\{}\land(\neg u_{k-3}\lor a_{k-1}\lor a_k).\end{gathered}$$
 
 Se un $a_i$ è vero, si rendono vere le $u$ prima di lui e false quelle dopo. Se tutti gli $a_i$ sono falsi, la prima clausola impone $u_1$, la seconda $u_2$, e così via fino all'ultima, che resta falsa. $\square$
 

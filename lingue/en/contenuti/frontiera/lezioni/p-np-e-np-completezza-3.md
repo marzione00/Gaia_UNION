@@ -94,7 +94,7 @@ The formula is written in polynomial time. If it is satisfiable, the free cells 
 
 **From SAT to 3-SAT.** A long clause $a_1\lor a_2\lor\dots\lor a_k$ is split with new variables:
 
-$$(a_1\lor a_2\lor u_1)\land(\neg u_1\lor a_3\lor u_2)\land(\neg u_2\lor a_4\lor u_3)\land\dots\land(\neg u_{k-3}\lor a_{k-1}\lor a_k).$$
+$$\begin{gathered}(a_1\lor a_2\lor u_1)\land(\neg u_1\lor a_3\lor u_2)\\{}\land(\neg u_2\lor a_4\lor u_3)\land\dots\\{}\land(\neg u_{k-3}\lor a_{k-1}\lor a_k).\end{gathered}$$
 
 If some $a_i$ is true, we make the $u$ before it true and those after it false. If all the $a_i$ are false, the first clause imposes $u_1$, the second $u_2$, and so on up to the last, which stays false. $\square$
 

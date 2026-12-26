@@ -101,7 +101,7 @@ Emil Post trovò le idee principali di questa teoria negli anni Venti, prima di 
 @ **How impossibility travels.** If $G$ decides $B$ and $f$ reduces $A$ to $B$, the program "compute $f(w)$, then answer like $G$" decides $A$: it halts, because both parts halt, and the answer is the right one by the definition of reduction. $\square$
 **Il teorema di Rice.** Sia $V$ il programma che gira per sempre su ogni ingresso. Supponiamo che $V$ sia **senza** la proprietà $\mathcal P$ (altrimenti si ragiona con la proprietà contraria), e sia $S$ un programma che la possiede. Riduciamo $H$ a $\mathcal P$. Data una coppia $\langle P,x\rangle$ scriviamo il programma $Q$:
 @ **Rice's theorem.** Let $V$ be the program that runs for ever on every input. Suppose that $V$ is **without** the property $\mathcal P$ (otherwise we argue with the opposite property), and let $S$ be a program that has it. Let us reduce $H$ to $\mathcal P$. Given a pair $\langle P,x\rangle$ we write the program $Q$:
-$$Q(y):\quad\text{⟦esegui ¦ run ⟧}P\text{⟦ su ¦ on ⟧}x\text{⟦, senza mostrare nulla; poi rispondi come ¦, showing nothing; then answer like ⟧}S(y).$$
+$$\begin{gathered}Q(y):\;\text{⟦esegui ¦run ⟧}P\text{⟦ su ¦ on ⟧}x\text{⟦, senza mostrare nulla;¦, showing nothing;⟧}\\\text{⟦poi rispondi come ¦then answer like ⟧}S(y).\end{gathered}$$
 - Se $P$ si ferma su $x$, $Q$ supera la prima parte e calcola esattamente ciò che calcola $S$: ha la proprietà.
 @ If $P$ halts on $x$, $Q$ gets past the first part and computes exactly what $S$ computes: it has the property.
 - Se $P$ gira per sempre su $x$, $Q$ resta muto, come $V$, ed è senza la proprietà.
