@@ -162,3 +162,74 @@ def regolacentodieci(en):
             it += [dict(t='circle', p=[x + 23.5, 67.5, 4], c=c, parte=parte)]
         it += [scritta(x + 23.5, 98, str(vale), c, 17, parte=parte)]
     return dict(w=470, h=110, items=it)
+
+
+@fig
+def dispettoso(en):
+    it = [scritta(14, 86, 'x', 'ax', 20, a='start'), freccia(32, 80, 66, 80, 'muted', 2.4)]
+    it += [riquadro(56, 14, 382, 134, 'ax', 2.2, parte='d'), scritta(74, 38, 'D', 'ax', 20, parte='d')]
+    it += [riquadro(72, 54, 100, 52, 'force', 2.4, parte='g'), scritta(122, 86, 'G(x, x)', 'force', 17, parte='g')]
+    for y, risposta, fa, c, p in (
+        (46, T(en, 'ferma', 'halts'), T(en, 'gira per sempre', 'run for ever'), 'force4', 'c'),
+        (114, T(en, 'gira', 'runs'), T(en, 'si ferma', 'halt'), 'force3', 'f'),
+    ):
+        it += [freccia(176, 80, 282, y, c, 2.4, parte=p)]
+        it += [scritta(222, y + (4 if y < 80 else 8), risposta, c, 15, parte=p)]
+        it += [riquadro(288, y - 18, 138, 36, c, 2.2, parte=p), scritta(357, y + 6, fa, c, 15, parte=p)]
+    return dict(w=452, h=160, items=it)
+
+
+@fig
+def tabellaprogrammi(en):
+    # righe: programmi; colonne: testi; la diagonale e la riga contraria
+    righe = ('1011', '0101', '1110', '0001')
+    it = [scritta(150 + k * 52, 24, f'⟨P{"₁₂₃₄"[k]}⟩', 'muted', 16) for k in range(4)]
+    for i, r in enumerate(righe):
+        it += [scritta(84, 62 + i * 38, f'P{"₁₂₃₄"[i]}', 'force2', 18, parte='r')]
+        for k, v in enumerate(r):
+            c, altro = ('force', dict(parte='g')) if i == k else ('muted', {})
+            it += [riquadro(126 + k * 52, 38 + i * 38, 48, 34, c, 2.6 if i == k else 1.2, **altro)]
+            it += [scritta(150 + k * 52, 61 + i * 38, v, c if i == k else 'ax', 17, **altro)]
+    it += [scritta(84, 226, 'D', 'force3', 20, parte='c')]
+    for k in range(4):
+        v = '10'[int(righe[k][k])]
+        it += [riquadro(126 + k * 52, 202, 48, 34, 'force3', 2.4, parte='c')]
+        it += [scritta(150 + k * 52, 225, v, 'force3', 17, parte='c')]
+    it += [scritta(352, 62, T(en, '1: si ferma', '1: halts'), 'muted', 14, a='start')]
+    it += [scritta(352, 84, T(en, '0: gira', '0: runs'), 'muted', 14, a='start')]
+    return dict(w=440, h=250, items=it)
+
+
+@fig
+def giudiceprestato(en):
+    it = [riquadro(58, 14, 338, 118, 'ax', 2.2)]
+    it += [scritta(227, 126, T(en, 'giudice di A', 'judge of A'), 'ax', 15)]
+    it += [scritta(16, 72, 'w', 'force2', 20, a='start', parte='w'), freccia(36, 66, 82, 66, 'force2', 2.4, parte='w')]
+    it += [riquadro(88, 40, 84, 52, 'force', 2.4, parte='f'), scritta(130, 73, 'f', 'force', 22, parte='f')]
+    it += [freccia(176, 66, 240, 66, 'force', 2.4, parte='f'), scritta(208, 54, 'f(w)', 'force', 16, parte='f')]
+    it += [riquadro(246, 40, 130, 52, 'force3', 2.4, parte='b')]
+    it += [scritta(311, 73, T(en, 'giudice di B', 'judge of B'), 'force3', 16, parte='b')]
+    it += [freccia(380, 66, 430, 66, 'force3', 2.4, parte='b')]
+    it += [scritta(438, 72, T(en, 'sì/no', 'yes/no'), 'force3', 16, a='start', parte='b')]
+    return dict(w=500, h=144, items=it)
+
+
+@fig
+def calcoloaintervalli(en):
+    def x(v):
+        return 60 + v * 30
+
+    it = [freccia(40, 176, 448, 176, 'muted', 1.6)]
+    it += [scritta(x(k), 194, str(k), 'muted', 13) for k in range(0, 13, 2)]
+    righe = (
+        (34, 1, 4, 'x', 'force2', 'x'),
+        (70, 6, 8, 'y', 'force', 'y'),
+        (106, 7, 12, 'x + y', 'force3', 's'),
+        (142, 1, 8, 'x ∪ y', 'force4', 'u'),
+    )
+    for y, a, b, nome, c, p in righe:
+        it += [linea(x(a), y, x(b), y, c=c, w=7, parte=p)]
+        it += [linea(x(v), y - 9, x(v), y + 9, c=c, w=2.4, parte=p) for v in (a, b)]
+        it += [scritta(8, y + 5, nome, c, 15, a='start', parte=p)]
+    it += [linea(x(4), 142, x(6), 142, c='body', w=3), scritta(x(5), 132, '?', 'force4', 15, parte='u')]
+    return dict(w=460, h=204, items=it)

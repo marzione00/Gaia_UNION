@@ -1,0 +1,276 @@
+unit: indecidibilita-e-riduzioni-1
+titolo: Un programma che giudica gli altri ¦ A program that judges the others
+sottotitolo: Dire se un programma si fermerà: la domanda più utile che nessun programma sa risolvere sempre ¦ Saying whether a program will halt: the most useful question that no program can always settle
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il cerchietto che gira ¦ The spinning wheel
+Un programma lavora da dieci minuti e sullo schermo gira un cerchietto. È lento, oppure è bloccato in un ciclo senza fine? Sarebbe comodo un altro programma, un **giudice**, che legga il testo del primo e i suoi dati e risponda in un tempo finito: «si fermerà» oppure «girerà per sempre». Nessuno lo ha mai scritto. Mancano le idee, o manca la possibilità?
+@ A program has been working for ten minutes and a little wheel spins on the screen. Is it slow, or is it stuck in an endless loop? Another program would be handy, a **judge**, which reads the text of the first and its data and answers in a finite time: "it will halt" or "it will run for ever". Nobody has ever written it. Are the ideas missing, or is the possibility missing?
+:::
+Eseguire il programma e aspettare è troppo poco: se si ferma lo si scopre, se gira per sempre si aspetta per sempre. È il lavoro di una [sentinella](unit:macchine-di-turing-2), e qui serve un giudice.
+@ Running the program and waiting is not enough: if it halts we find out, if it runs for ever we wait for ever. It is the work of a [sentry](unit:macchine-di-turing-2), and here a judge is needed.
+
+# idea
+::: idea Il veggente e il dispettoso ¦ The seer and the contrarian
+Un veggente dice di sapere sempre che cosa farai. Tu gli chiedi: «fra un minuto alzerò la mano?». Lui scrive la risposta e te la mostra. Se ha scritto sì, la tieni giù; se ha scritto no, la alzi. Il veggente ha sbagliato, e avrebbe sbagliato anche scrivendo il contrario. Ti è bastato poter **ascoltare la previsione** e fare l'opposto, senza essere più intelligente di lui.
+@ A seer claims always to know what you will do. You ask: "in a minute will I raise my hand?". The seer writes the answer and shows it to you. If it says yes, you keep it down; if it says no, you raise it. The seer was wrong, and would have been wrong writing the opposite too. You need no superior intelligence: it is enough to be able to **hear the prediction** and do the opposite.
+:::
+Un programma può fare lo stesso con un giudice, perché un giudice è un programma, e un programma può chiamarne un altro.
+@ A program can do the same with a judge, because a judge is a program, and a program can call another.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una persona potrebbe cambiare idea, o distrarsi. Il programma dispettoso segue tre righe di testo, e il suo comportamento è fissato in anticipo.
+@ A person might change their mind, or get distracted. The contrarian program follows three lines of text, and its behaviour is fixed in advance.
+- Il veggente può rifiutarsi di mostrare la risposta. Il giudice è una funzione: chiunque abbia il suo testo può chiamarla, anche di nascosto.
+@ The seer may refuse to show the answer. The judge is a function: whoever has its text can call it, even in secret.
+
+# esperimento
+::: previsione Il giudice prudente ¦ The cautious judge
+Un programmatore propone questo giudice: esegui il programma per un miliardo di passi; se si è fermato rispondi «si ferma», altrimenti «gira per sempre». Che cosa non va?
+@ A programmer proposes this judge: run the program for a billion steps; if it has halted answer "it halts", otherwise "it runs for ever". What is wrong?
+( ) Nulla: un miliardo di passi basta sempre.
+@ Nothing: a billion steps are always enough.
+( ) Può sbagliare quando risponde «si ferma».
+@ It can be wrong when it answers "it halts".
+(x) Può sbagliare quando risponde «gira per sempre».
+@ It can be wrong when it answers "it runs for ever".
+( ) È troppo lento per essere utile.
+@ It is too slow to be useful.
+>>> esito
+Un conto lunghissimo, per esempio un miliardo e uno di passi, verrebbe dichiarato infinito. Alzare la soglia sposta il problema: i [castori operosi](unit:macchine-di-turing-4) mostrano che programmi cortissimi possono lavorare più di qualunque limite fissato. Quando risponde «si ferma» invece ha ragione, perché l'ha visto.
+@ A very long calculation, for example a billion and one steps, would be declared infinite. Raising the threshold moves the problem: [busy beavers](unit:macchine-di-turing-4) show that very short programs can work longer than any fixed limit. When it answers "it halts", on the other hand, it is right, because it has seen it.
+:::
+Mettiamo i programmi in fila: $P_1,P_2,P_3,\dots$. Alla riga $i$, colonna $j$, segniamo se $P_i$ si ferma quando riceve come dato il **testo** di $P_j$. Poi costruiamo un programma $D$ che sulla colonna $j$ fa il contrario di $P_j$.
+@ Let us put the programs in a row: $P_1,P_2,P_3,\dots$. At row $i$, column $j$, we mark whether $P_i$ halts when it receives as datum the **text** of $P_j$. Then we build a program $D$ that on column $j$ does the opposite of $P_j$.
+::: laboratorio limiti
+{"vista":"diagonale","righe":["10110010","01011100","11101010","00010111","10010110","01110001","11001101","00101011"],"accesa":"⟦si ferma¦it halts⟧","spenta":"⟦gira per sempre¦it runs for ever⟧","nome":"P"}
+---
+Cambia le caselle come vuoi e prova a rendere $D$ uguale a una riga della tabella. In quale colonna fallisci ogni volta? Dove dovrebbe stare $D$, se la tabella contiene tutti i programmi?
+@ Change the cells as you like and try to make $D$ equal to a row of the table. In which column do you fail every time? Where should $D$ be, if the table contains all the programs?
+:::
+$D$ è diversa da ogni riga, eppure l'elenco conteneva **tutti** i programmi. L'unica via d'uscita è che $D$ manchi dall'elenco perché non è un programma. Qualcosa, nella sua costruzione, è impossibile, e quel qualcosa è il giudice.
+@ $D$ differs from every row, and yet the list contained **all** the programs. The only way out is that $D$ is missing from the list because it is not a program. Something, in its construction, is impossible, and that something is the judge.
+
+# formalismo
+::: definizione Il problema dell'arresto ¦ The halting problem
+Dati un programma $P$ e un ingresso $x$, dire se $P$ si ferma su $x$. Come linguaggio: $H=\{\langle P,x\rangle: P\text{ si ferma su }x\}$.
+@ Given a program $P$ and an input $x$, say whether $P$ halts on $x$. As a language: $H=\{\langle P,x\rangle: P\text{ halts on }x\}$.
+:::
+«Programma» vuol dire [macchina di Turing](unit:macchine-di-turing-1), oppure un testo in un linguaggio di programmazione con memoria senza limite: è lo stesso.
+@ "Program" means [Turing machine](unit:macchine-di-turing-1), or a text in a programming language with unlimited memory: it is the same.
+::: legge Il giudice è impossibile (Turing, 1936) ¦ The judge is impossible (Turing, 1936)
+Nessun programma decide $H$: ogni presunto giudice, su almeno un caso, sbaglia oppure non risponde.
+@ No program decides $H$: every alleged judge, on at least one case, is wrong or does not answer.
+:::
+::: lettura Il programma dispettoso ¦ The contrarian program
+{{fig:dispettoso}}
+---
+$$\parte{d}{D(x)}:\quad \text{⟦se¦if⟧ }\parte{g}{G(x,x)}=\text{⟦ferma¦halts⟧}\;\Rightarrow\;\parte{c}{\text{⟦gira per sempre¦run for ever⟧}};\qquad\text{⟦altrimenti¦otherwise⟧}\;\Rightarrow\;\parte{f}{\text{⟦fermati¦halt⟧}}$$
+[d] $D$ : riceve il testo $x$ di un programma
+@ receives the text $x$ of a program
+[g] $G(x,x)$ : chiede al giudice: il programma $x$ si ferma, se gli do il suo stesso testo?
+@ asks the judge: does the program $x$ halt, if I give it its own text?
+[c] $\text{⟦gira¦run⟧}$ : il giudice ha detto che si ferma: $D$ fa l'opposto
+@ the judge said it halts: $D$ does the opposite
+[f] $\text{⟦fermati¦halt⟧}$ : il giudice ha detto che gira: $D$ si ferma
+@ the judge said it runs: $D$ halts
+:::
+Dare a un programma il proprio testo non ha nulla di strano. Un compilatore può compilare sé stesso, un programma che conta le righe può contare le proprie.
+@ There is nothing strange about giving a program its own text. A compiler can compile itself, a program that counts lines can count its own.
+**Che cosa il teorema lascia possibile.** Per moltissimi programmi si può dimostrare che si fermano, o che girano. Il teorema esclude un metodo **unico e automatico** che riesca con tutti. Anche $H$ ha una sentinella: la [macchina universale](unit:macchine-di-turing-3), che esegue e aspetta.
+@ **What the theorem leaves possible.** For very many programs we can prove that they halt, or that they run. The theorem excludes a **single and automatic** method that succeeds with all of them. $H$ too has a sentry: the [universal machine](unit:macchine-di-turing-3), which runs and waits.
+::: approfondimento Una lettera al dottor Turing ¦ A letter to Doctor Turing
+Nel $1965$ Christopher Strachey, un pioniere dei linguaggi di programmazione, mandò a una rivista una lettera di mezza pagina. Raccontava che nel $1953$ Turing gli aveva spiegato a voce, in una carrozza ferroviaria, perché il giudice è impossibile, più o meno con le tre righe del programma $D$. Strachey, che scriveva già programmi per giocare a dama, le aveva ricostruite a memoria. L'espressione «problema dell'arresto» invece manca negli scritti di Turing, che nel $1936$ parlava di macchine che stampano per sempre: entrò nell'uso negli anni Cinquanta.
+@ In $1965$ Christopher Strachey, a pioneer of programming languages, sent a journal a letter half a page long. He told how, in $1953$, Turing had explained to him in person, in a railway carriage, why the judge is impossible, more or less with the three lines of the program $D$. Strachey, who was already writing programs to play draughts, had reconstructed them from memory. The expression "halting problem" is instead absent from Turing's writings, which in $1936$ spoke of machines that print for ever: it came into use in the nineteen-fifties.
+:::
+
+# dimostrazione
+**Il giudice è impossibile.** Supponiamo che un giudice $G$ esista: riceve due testi, un programma $p$ e un ingresso $x$, si ferma sempre, e risponde «ferma» se e solo se $p$ si ferma su $x$. Scriviamo allora $D$, che riceve un testo $x$:
+@ **The judge is impossible.** Suppose that a judge $G$ exists: it receives two texts, a program $p$ and an input $x$, always halts, and answers "halts" if and only if $p$ halts on $x$. Let us then write $D$, which receives a text $x$:
+1. chiama $G(x,x)$ e aspetta la risposta, che arriva di sicuro;
+@ call $G(x,x)$ and wait for the answer, which certainly arrives;
+2. se la risposta è «ferma», entra in un ciclo senza fine;
+@ if the answer is "halts", enter an endless loop;
+3. se è «gira», si ferma.
+@ if it is "runs", halt.
+$D$ è un programma vero: usa $G$, che esiste per ipotesi, e un ciclo. Ha un testo $d$. Che cosa fa $D$ sul proprio testo $d$?
+@ $D$ is a real program: it uses $G$, which exists by hypothesis, and a loop. It has a text $d$. What does $D$ do on its own text $d$?
+- Se si ferma, è passato dalla riga $3$: $G(d,d)$ ha detto «gira». Ma $D$ su $d$ si è fermato, e $G$ ha sbagliato.
+@ If it halts, it went through line $3$: $G(d,d)$ said "runs". But $D$ on $d$ halted, and $G$ was wrong.
+- Se gira per sempre, è passato dalla riga $2$: $G(d,d)$ ha detto «ferma». Di nuovo $G$ ha sbagliato.
+@ If it runs for ever, it went through line $2$: $G(d,d)$ said "halts". Again $G$ was wrong.
+Nei due casi $G$ sbaglia su $(d,d)$, contro l'ipotesi. $\square$
+@ In both cases $G$ is wrong on $(d,d)$, against the hypothesis. $\square$
+La dimostrazione è **costruttiva**: chi ti porta un giudice ti dà anche, in tre righe, il caso su cui sbaglia.
+@ The proof is **constructive**: whoever brings you a judge also gives you, in three lines, the case on which it is wrong.
+
+# esempi
+::: esempio Un arresto che vale un teorema ¦ A halt that is worth a theorem
+Il programma cerca, fra i numeri pari $4,6,8,\dots$, uno che **non** sia somma di due primi, e si ferma quando lo trova.
+@ The program looks, among the even numbers $4,6,8,\dots$, for one that is **not** the sum of two primes, and halts when it finds it.
+**Che cosa vuol dire se si ferma.** Ha trovato un controesempio alla congettura di Goldbach, proposta nel $1742$.
+@ **What it means if it halts.** It has found a counterexample to the Goldbach conjecture, proposed in $1742$.
+**E se gira per sempre.** La congettura è vera. Finora ha superato quattro miliardi di miliardi senza fermarsi, e quale dei due casi sia resta aperto.
+@ **And if it runs for ever.** The conjecture is true. So far it has passed four billion billion without halting, and which of the two cases it is stays open.
+**La morale.** Un giudice risolverebbe in un colpo gran parte delle domande aperte dell'aritmetica. Che sia impossibile stupisce un po' meno.
+@ **The moral.** A judge would settle at a stroke a large part of the open questions of arithmetic. That it is impossible is a little less surprising.
+:::
+Il programma prende tre presunti giudici e per ognuno costruisce il suo dispettoso, poi controlla che cosa succede davvero. Il ciclo senza fine è sostituito da un avviso, così si può guardare.
+@ The program takes three alleged judges and for each builds its contrarian, then checks what really happens. The endless loop is replaced by a notice, so that we can watch.
+```python Ogni giudice ha il suo dispettoso ¦ Every judge has its contrarian
+def ⟦ottimista¦optimist⟧(p, x):
+    return True                                      # ⟦secondo lui tutti si fermano¦according to it everyone halts⟧
+
+def ⟦pessimista¦pessimist⟧(p, x):
+    return False
+
+def ⟦ispettore¦inspector⟧(p, x):
+    return "while" not in p                          # ⟦senza cicli ci si ferma¦without loops one halts⟧
+
+def ⟦dispettoso¦contrarian⟧(⟦giudice¦judge⟧):
+    ⟦testo¦text⟧ = f"⟦se {giudice}(x, x) dice che x si ferma, gira per sempre¦if {judge}(x, x) says that x halts, run for ever⟧"
+    def D(x):
+        return "⟦gira per sempre¦runs for ever⟧" if ⟦giudice¦judge⟧(x, x) else "⟦si ferma¦halts⟧"
+    return D, ⟦testo¦text⟧
+
+for ⟦giudice¦judge⟧ in (⟦ottimista¦optimist⟧, ⟦pessimista¦pessimist⟧, ⟦ispettore¦inspector⟧):
+    D, d = ⟦dispettoso¦contrarian⟧(⟦giudice¦judge⟧)
+    ⟦previsto¦predicted⟧ = "⟦si ferma¦halts⟧" if ⟦giudice¦judge⟧(d, d) else "⟦gira per sempre¦runs for ever⟧"
+    print(f"{⟦giudice¦judge⟧.__name__:11}⟦prevede¦predicts⟧: {⟦previsto¦predicted⟧:16}⟦succede¦happens⟧: {D(d)}")
+>>> uscita
+⟦ottimista  prevede: si ferma        succede: gira per sempre¦optimist   predicts: halts           happens: runs for ever⟧
+⟦pessimista prevede: gira per sempre succede: si ferma¦pessimist  predicts: runs for ever   happens: halts⟧
+⟦ispettore  prevede: si ferma        succede: gira per sempre¦inspector  predicts: halts           happens: runs for ever⟧
+```
+Lo schema funziona con qualunque giudice, anche con uno lungo un milione di righe scritto domani: `dispettoso` lo riceve come argomento e gli sopravvive.
+@ The scheme works with any judge, even with one a million lines long written tomorrow: `contrarian` receives it as an argument and survives it.
+
+# errori
+::: errore «Nessuno sa se un programma si ferma» ¦ "Nobody knows whether a program halts"
+Per `print(1)` lo sappiamo tutti. Il teorema parla di **un** metodo per **tutti** i programmi. Per un programma dato può esserci una dimostrazione, e spesso c'è.
+@ For `print(1)` we all know. The theorem speaks of **one** method for **all** programs. For a given program there may be a proof, and often there is.
+:::
+::: errore Dare la colpa alla memoria finita ¦ Blaming finite memory
+Un calcolatore vero ha una quantità finita di stati, e in linea di principio si potrebbe vedere se ne ripete uno. Con $8$ miliardi di byte gli stati sono $2^{64\,000\,000\,000}$: un metodo che ne aspetti la ripetizione è inutile quanto uno impossibile.
+@ A real computer has a finite quantity of states, and in principle one could see whether it repeats one. With $8$ billion bytes the states are $2^{64\,000\,000\,000}$: a method that waits for their repetition is as useless as an impossible one.
+:::
+::: errore Correggere il giudice sul caso sbagliato ¦ Correcting the judge on the wrong case
+Si può aggiungere al giudice «se ti danno $d$, rispondi il contrario». Ora è un **altro** giudice, con un altro dispettoso, costruito con lo stesso schema.
+@ We can add to the judge "if they give you $d$, answer the opposite". Now it is **another** judge, with another contrarian, built with the same scheme.
+:::
+
+# esercizi
+::: esercizio Giudicare tre programmi ¦ Judging three programs [base]
+Per quali interi $n\ge0$ si fermano: (a) `while n != 0: n = n - 2`; (b) `while n > 0: n = n - 2`; (c) `while n > 0: n = n + 1`? E per $n$ negativo?
+@ For which integers $n\ge0$ do these halt: (a) `while n != 0: n = n - 2`; (b) `while n > 0: n = n - 2`; (c) `while n > 0: n = n + 1`? And for negative $n$?
+>>> soluzione
+**(a)** Con $n$ pari arriva a zero e si ferma. Con $n$ dispari passa da $1$ a $-1$ e scende per sempre. Con $n$ negativo gira sempre.
+@ **(a)** With even $n$ it reaches zero and halts. With odd $n$ it passes from $1$ to $-1$ and goes down for ever. With negative $n$ it always runs.
+---
+**(b)** Si ferma sempre: $n$ diminuisce, e appena è $\le0$ il ciclo finisce.
+@ **(b)** It always halts: $n$ decreases, and as soon as it is $\le0$ the loop ends.
+---
+**(c)** Si ferma soltanto se all'inizio $n\le0$.
+@ **(c)** It halts only if at the start $n\le0$.
+:::
+::: esercizio Il giudice con la soglia ¦ The judge with the threshold [base]
+Per il giudice che esegue mille passi e poi si arrende, scrivi un programma di poche righe su cui sbaglia. Quale delle due risposte è affidabile?
+@ For the judge that runs a thousand steps and then gives up, write a program of a few lines on which it is wrong. Which of the two answers is reliable?
+>>> soluzione
+**Il programma.** Conta fino a duemila e si ferma: `i = 0`, poi `while i < 2000: i = i + 1`.
+@ **The program.** It counts up to two thousand and halts: `i = 0`, then `while i < 2000: i = i + 1`.
+---
+**La risposta affidabile.** «Si ferma», perché l'ha visto accadere. L'altra vuol dire soltanto «non ancora».
+@ **The reliable answer.** "It halts", because it has seen it happen. The other only means "not yet".
+:::
+::: esercizio Un ingresso solo ¦ A single input [medio]
+Forse il guaio nasce dal poter scegliere l'ingresso. Dimostra che anche decidere se un programma **senza dati** si ferma è impossibile, mostrando che un giudice per questo caso darebbe un giudice per $H$.
+@ Perhaps the trouble comes from being able to choose the input. Prove that even deciding whether a program **without data** halts is impossible, by showing that a judge for this case would give a judge for $H$.
+>>> soluzione
+**La trasformazione.** Dati $P$ e $x$, si scrive il programma $P_x$: «metti $x$ in una variabile, poi fai ciò che farebbe $P$ su quella variabile». È un testo che si costruisce subito, senza eseguire nulla.
+@ **The transformation.** Given $P$ and $x$, we write the program $P_x$: "put $x$ in a variable, then do what $P$ would do on that variable". It is a text that is built at once, without running anything.
+---
+**L'equivalenza.** $P_x$, senza dati, si ferma se e solo se $P$ si ferma su $x$.
+@ **The equivalence.** $P_x$, without data, halts if and only if $P$ halts on $x$.
+---
+**La conclusione.** Un giudice per i programmi senza dati, applicato a $P_x$, deciderebbe $H$. Impossibile. Il trasporto di un'impossibilità da un problema all'altro si chiama [riduzione](unit:indecidibilita-e-riduzioni-3).
+@ **The conclusion.** A judge for programs without data, applied to $P_x$, would decide $H$. Impossible. The transport of an impossibility from one problem to another is called [reduction](unit:indecidibilita-e-riduzioni-3).
+:::
+::: esercizio Un linguaggio che si ferma sempre ¦ A language that always halts [medio]
+In un linguaggio L i cicli hanno la forma «ripeti $n$ volte», con $n$ calcolato prima di entrare e intoccabile dentro, e la ricorsione è vietata. Dimostra che ogni programma si ferma. Che cosa si perde?
+@ In a language L the loops have the form "repeat $n$ times", with $n$ calculated before entering and untouchable inside, and recursion is forbidden. Prove that every program halts. What is lost?
+>>> soluzione
+**Si fermano.** Induzione su quanti cicli stanno uno dentro l'altro. Senza cicli un programma è una fila finita di istruzioni. Un ciclo ripete un numero finito di volte un corpo che, per induzione, si ferma.
+@ **They halt.** Induction on how many loops lie one inside another. Without loops a program is a finite row of instructions. A loop repeats a finite number of times a body that, by induction, halts.
+---
+**Il giudice.** Per L il giudice è banale: risponde sempre «si ferma».
+@ **The judge.** For L the judge is trivial: it always answers "it halts".
+---
+**Il prezzo.** Alcune funzioni calcolabili restano fuori. Per esempio «esegui il programma numero $n$ di L sull'ingresso $n$ e aggiungi $1$»: se fosse un programma di L, il numero $k$, sul proprio numero darebbe $L_k(k)+1=L_k(k)$. Un linguaggio in cui tutto si ferma non può contenere il proprio interprete.
+@ **The price.** Some computable functions stay out. For example "run program number $n$ of L on the input $n$ and add $1$": if it were a program of L, number $k$, on its own number it would give $L_k(k)+1=L_k(k)$. A language in which everything halts cannot contain its own interpreter.
+:::
+::: esercizio Il giudice che può dire «non lo so» ¦ The judge that can say "I don't know" [avanzato]
+Un giudice prudente $G'$ si ferma sempre e risponde «ferma», «gira» o «non lo so», e quando dice «ferma» o «gira» ha ragione. Dimostra che un programma su cui risponde «non lo so» si può **costruire**, e che quel programma in realtà gira o si ferma, a tua scelta.
+@ A cautious judge $G'$ always halts and answers "halts", "runs" or "I don't know", and when it says "halts" or "runs" it is right. Prove that a program on which it answers "I don't know" can be **built**, and that this program in reality runs or halts, as you choose.
+>>> soluzione
+**Il dispettoso.** $D(x)$: se $G'(x,x)$ dice «ferma» gira per sempre; se dice «gira» si ferma; se dice «non lo so» fa ciò che vogliamo, per esempio si ferma.
+@ **The contrarian.** $D(x)$: if $G'(x,x)$ says "halts" run for ever; if it says "runs" halt; if it says "I don't know" do what we want, for example halt.
+---
+**Sul proprio testo.** Se $G'(d,d)$ dicesse «ferma» o «gira» avrebbe torto, contro l'ipotesi. Resta «non lo so».
+@ **On its own text.** If $G'(d,d)$ said "halts" or "runs" it would be wrong, against the hypothesis. "I don't know" is left.
+---
+**La morale.** $D$ su $d$ allora si ferma, e **noi** lo sappiamo con certezza, mentre $G'$ è costretto a tacere. Ogni metodo corretto è incompleto, e chi lo guarda da fuori vede un caso che gli sfugge. $\square$
+@ **The moral.** $D$ on $d$ then halts, and **we** know it with certainty, while $G'$ is forced to stay silent. Every correct method is incomplete, and whoever watches it from outside sees a case that escapes it. $\square$
+:::
+
+# domande
+::: domanda Che cosa dice il teorema ¦ What the theorem says
+Quale frase riassume il teorema di Turing sull'arresto?
+@ Which sentence sums up Turing's theorem on halting?
+( ) Per ogni programma è impossibile sapere se si ferma. | Per moltissimi si dimostra facilmente.
+@ For every program it is impossible to know whether it halts. | For very many it is easily proved.
+(x) Nessun programma risponde sempre, e sempre bene, alla domanda «P si ferma su x?». | Su qualche caso ogni programma sbaglia o tace.
+@ No program answers always, and always correctly, the question "does P halt on x?". | On some case every program is wrong or silent.
+( ) I calcolatori di oggi sono troppo lenti per rispondere. | La velocità è estranea alla dimostrazione.
+@ Today's computers are too slow to answer. | Speed has nothing to do with the proof.
+:::
+::: domanda Il ruolo del proprio testo ¦ The role of its own text
+Perché nella dimostrazione $D$ riceve il proprio testo?
+@ Why does $D$ receive its own text in the proof?
+( ) Perché un programma può leggere soltanto sé stesso. | Può ricevere qualunque dato.
+@ Because a program can read only itself. | It can receive any datum.
+( ) Perché altrimenti $D$ non si fermerebbe. | $D$ si può eseguire su qualunque testo.
+@ Because otherwise $D$ would not halt. | $D$ can be run on any text.
+(x) Perché così la previsione del giudice riguarda proprio il programma che la contraddice. | $G(d,d)$ parla di $D$ su $d$, e $D$ su $d$ fa l'opposto.
+@ Because in this way the judge's prediction concerns precisely the program that contradicts it. | $G(d,d)$ speaks of $D$ on $d$, and $D$ on $d$ does the opposite.
+:::
+::: domanda Il giudice che esegue ¦ The judge that runs
+Un giudice esegue $P$ e risponde «si ferma» appena $P$ si ferma. Perché è soltanto una sentinella?
+@ A judge runs $P$ and answers "it halts" as soon as $P$ halts. Why is it only a sentry?
+(x) Perché quando $P$ gira per sempre aspetta per sempre anche lui. | Il «no» non arriva mai.
+@ Because when $P$ runs for ever it waits for ever too. | The "no" never arrives.
+( ) Perché può rispondere «si ferma» per sbaglio. | Quando risponde ha visto l'arresto.
+@ Because it may answer "it halts" by mistake. | When it answers it has seen the halt.
+( ) Perché è troppo lento. | Conta che manchi una delle due risposte.
+@ Because it is too slow. | What counts is that one of the two answers is missing.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il problema dell'arresto chiede se un programma si fermerà su un ingresso.
+@ The halting problem asks whether a program will halt on an input.
+- Un giudice sempre corretto è impossibile: un programma può interrogarlo su sé stesso e fare il contrario.
+@ An always correct judge is impossible: a program can question it about itself and do the opposite.
+- Eseguire e aspettare riconosce i «sì»; il «no» resta senza segnale.
+@ Running and waiting recognises the "yes"; the "no" stays without a signal.
+- Per singoli programmi una dimostrazione si può cercare, e spesso trovare.
+@ For individual programs a proof can be sought, and often found.
+:::
+**Prima di questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
+@ **Before this lesson**: [The machine that runs them all](unit:macchine-di-turing-3), [How many infinities there are](unit:insiemi-e-relazioni-3).
+**Dopo questa lezione**: [La diagonale](unit:indecidibilita-e-riduzioni-2).
+@ **After this lesson**: [The diagonal](unit:indecidibilita-e-riduzioni-2).
+**Per approfondire**: C. Strachey, *An Impossible Program*, 1965; D. Harel, *Computers Ltd.: What They Really Can't Do*, 2000.
+@ **Further reading**: C. Strachey, *An Impossible Program*, 1965; D. Harel, *Computers Ltd.: What They Really Can't Do*, 2000.
