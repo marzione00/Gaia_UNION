@@ -1,0 +1,16 @@
+{
+ "Ogni tratto, una volta sola": "Every stretch, only once",
+ "Tratti esaminati": "Stretches examined",
+ "Parola": "Word",
+ "{0} si ricava da {1}.": "{0} is derived from {1}.",
+ "Nessun simbolo ricava {0} da solo.": "No symbol derives {0} on its own.",
+ "{0}: nessuno dei {1} modi di tagliarlo in due dà due simboli che stanno insieme in una regola.": "{0}: none of the {1} ways of cutting it in two gives two symbols that stand together in a rule.",
+ "{0} si ricava da {1}: {2} viene da {3}, {4} da {5}.": "{0} is derived from {1}: {2} comes from {3}, {4} from {5}.",
+ "In cima c’è {0}: tutta la parola si ricava, ed è del linguaggio. Tocca una casella per vedere come.": "At the top there is {0}: the whole word is derived, and it is in the language. Tap a cell to see how.",
+ "In cima manca {0}: la parola è fuori dal linguaggio.": "At the top {0} is missing: the word is outside the language.",
+ "La riga in basso guarda un pezzo alla volta, quelle sopra tratti sempre più lunghi.": "The bottom row looks at one piece at a time, those above at longer and longer stretches.",
+ "vuota": null,
+ "ora": null,
+ "fonte": null,
+ "via": null
+}

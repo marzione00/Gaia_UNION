@@ -28,6 +28,23 @@ export const NOTI = {
     OMEGA: '(\\x. x x) (\\x. x x)',
     Y: '\\f. (\\x. f (x x)) (\\x. f (x x))'
 };
+/** Le stesse abbreviazioni con il nome inglese. */
+const INGLESI = {
+    TRUE: 'VERO',
+    FALSE: 'FALSO',
+    NOT: 'NON',
+    AND: 'E',
+    OR: 'O',
+    PLUS: 'PIU',
+    TIMES: 'PER',
+    POWER: 'ALLA',
+    ISZERO: 'EZERO',
+    PAIR: 'COPPIA',
+    FIRST: 'PRIMO',
+    SECOND: 'SECONDO'
+};
+/** Il testo di un'abbreviazione, in una delle due lingue; vuoto se la parola è un nome qualunque. */
+export const abbreviazione = x => NOTI[x] ?? NOTI[INGLESI[x]];
 /** Il numero n di Church: la funzione che ripete n volte quella ricevuta. */
 export function numerale(n) {
     let corpo = { x: 'x' };
@@ -47,9 +64,9 @@ export function numeroDi(t) {
     return eNome(dentro) && dentro.x === corpo.x ? n : null;
 }
 
-/** Legge un termine: `\x y. t` vale `\x. \y. t`, le applicazioni si raggruppano a sinistra, i numeri e le parole di NOTI si
+/** Legge un termine: `\x y. t` vale `\x. \y. t`, le applicazioni si raggruppano a sinistra, i numeri e le abbreviazioni si
  * sostituiscono, a meno che una funzione più esterna usi lo stesso nome. */
-export function leggiTermine(testo, noti = NOTI) {
+export function leggiTermine(testo, noti = abbreviazione) {
     const s = [];
     PASSI.lastIndex = 0;
     while (PASSI.lastIndex < testo.trimEnd().length) {
@@ -85,7 +102,7 @@ export function leggiTermine(testo, noti = NOTI) {
         }
         if (x === '.') throw new Error('punto fuori posto');
         if (/^\d/.test(x)) return numerale(Number(x));
-        return noti[x] && !legati.includes(x) ? leggiTermine(noti[x], noti) : { x };
+        return noti(x) && !legati.includes(x) ? leggiTermine(noti(x), noti) : { x };
     }
     const t = termine([]);
     if (k < s.length) throw new Error(`di troppo: ${s[k]}`);

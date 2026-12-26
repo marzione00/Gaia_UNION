@@ -1,0 +1,21 @@
+{
+ "Il tipo si scopre da solo": "The type finds itself",
+ "Equazioni risolte": "Equations solved",
+ "Termine": "Term",
+ "lab-righe stretta tabella-tipi": null,
+ "Equazioni ancora da risolvere": "Equations still to solve",
+ "Nomi con il tipo già deciso: {0}.": "Names whose type is already decided: {0}.",
+ "zero, succ, pari, somma, vero": "zero, succ, even, add, true",
+ "Da rivedere: {0}.": "To revise: {0}.",
+ "{0}: un tipo dovrebbe contenere sé stesso. Questo termine non ha tipo.": "{0}: a type would have to contain itself. This term has no type.",
+ "{0}: sono tipi diversi, e nessuna sostituzione li rende uguali. Il programma viene rifiutato.": "{0}: these are different types, and no substitution makes them equal. The program is rejected.",
+ "Nessuna equazione resta: il tipo è {0}.": "No equation is left: the type is {0}.",
+ "Ogni nome legato ha un’incognita, ogni applicazione dà un’equazione: la funzione deve accettare proprio quell’argomento.": "Every bound name has an unknown, every application gives an equation: the function must accept exactly that argument.",
+ "Da {0} si ricava {1}, e si sostituisce dappertutto.": "From {0} we obtain {1}, and substitute it everywhere.",
+ "{0}: due frecce uguali hanno uguali le partenze e gli arrivi.": "{0}: two equal arrows have equal starts and equal ends.",
+ "{0} è già vera.": "{0} is already true.",
+ "qui": null,
+ "!parte": "part",
+ "!tipo": "type",
+ "!nessuna": "none"
+}

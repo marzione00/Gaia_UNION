@@ -1,0 +1,15 @@
+{
+ "La riga che manca": "The missing row",
+ "si ferma": "halts",
+ "gira per sempre": "runs for ever",
+ "testata destra {0}": null,
+ "D risponde al contrario della diagonale: è diversa da {0}1 al posto 1, da {1}2 al posto 2, e così via. Cambia qualche casella e controlla.": "D answers the opposite of the diagonal: it differs from {0}1 at place 1, from {1}2 at place 2, and so on. Change some cells and check.",
+ "{0}{1} e D danno risposte diverse al posto {2}{3}: D non è {4}{5}.": "{0}{1} and D give different answers at place {2}{3}: D is not {4}{5}.",
+ ", e già al posto {0}": ", and already at place {0}",
+ "forte": null,
+ "si": null,
+ "no": null,
+ "contro": null,
+ "diagonale": null,
+ "qui": null
+}

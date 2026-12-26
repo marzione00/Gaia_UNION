@@ -301,7 +301,7 @@ test('lambda: nomi legati, catture evitate, scrittura che si rilegge', () => {
 });
 test('tipi: quelli noti, gli errori, e chi ha un tipo si ferma', () => {
     const tipo = s => {
-        const { tipo } = T.deduci(T.leggiTermine(s, {}));
+        const { tipo } = T.deduci(T.leggiTermine(s, () => null));
         return tipo && T.tipoPulito(tipo);
     };
     for (const [s, t] of [

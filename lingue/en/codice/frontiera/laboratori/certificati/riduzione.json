@@ -1,0 +1,19 @@
+{
+ "Dalla formula al grafo": "From the formula to the graph",
+ "Svuota": "Clear",
+ "nodi scelti": "chosen nodes",
+ "{0} su {1}": "{0} of {1}",
+ "valori imposti": "forced values",
+ "{0} e {1} sono contrari: un arco li collega, e insieme non possono essere veri.": "{0} and {1} are opposites: an edge connects them, and they cannot be true together.",
+ "Due nodi dello stesso gruppo: ne basta uno per clausola.": "Two nodes of the same group: one per clause is enough.",
+ "Un nodo per clausola, nessun arco fra loro: {0}{1}. La formula è vera.": "One node per clause, no edge between them: {0}{1}. The formula is true.",
+ ", {0} come vuoi": ", {0} as you like",
+ "Tocca un nodo in ogni gruppo, senza mai sceglierne due collegati.": "Tap a node in every group, without ever choosing two connected ones.",
+ "vera": "true",
+ "falsa": "false",
+ "guasto": null,
+ "girato": null,
+ "trovato": null,
+ "soddisfatta": null,
+ "!nessuno": "none"
+}

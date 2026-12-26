@@ -63,14 +63,17 @@ export function clausoleACaso(variabili, quante, seme) {
         return [...v].map(x => (a(2) ? x : -x));
     });
 }
-/** La ricerca di Davis, Putnam, Logemann e Loveland su clausole di interi, contando le scelte: prima le mosse obbligate, poi
- * si prova la variabile che compare di più. */
+/** La ricerca di Davis, Putnam, Logemann e Loveland su clausole di interi, contando i vicoli ciechi: prima le mosse
+ * obbligate, poi si prova la variabile che compare di più, e se il ramo fallisce si torna indietro. */
 export function decidi(clausole) {
-    let scelte = 0;
+    let vicoli = 0;
     const metti = (C, x) => C.filter(c => !c.includes(x)).map(c => c.filter(y => y !== -x));
     function cerca(C) {
         for (;;) {
-            if (C.some(c => !c.length)) return false;
+            if (C.some(c => !c.length)) {
+                vicoli++;
+                return false;
+            }
             const sola = C.find(c => c.length === 1);
             if (!sola) break;
             C = metti(C, sola[0]);
@@ -79,12 +82,11 @@ export function decidi(clausole) {
         const conta = new Map();
         for (const x of C.flat()) conta.set(x, (conta.get(x) ?? 0) + 1);
         const [x] = [...conta].reduce((a, b) => (b[1] > a[1] ? b : a));
-        scelte++;
         return cerca(metti(C, x)) || cerca(metti(C, -x));
     }
-    return { vero: cerca(clausole), scelte };
+    return { vero: cerca(clausole), vicoli };
 }
-/** Per ogni rapporto fra clausole e variabili, la quota di problemi a caso con soluzione e le scelte fatte in media. */
+/** Per ogni rapporto fra clausole e variabili, la quota di problemi a caso con soluzione e i vicoli ciechi incontrati in media. */
 export const soglia = ({ variabili, rapporti, prove, seme = 1 }) =>
     rapporti.map((r, k) => {
         const esiti = Array.from({ length: prove }, (_, p) =>
@@ -93,6 +95,6 @@ export const soglia = ({ variabili, rapporti, prove, seme = 1 }) =>
         return {
             r,
             quota: esiti.filter(e => e.vero).length / prove,
-            scelte: esiti.reduce((s, e) => s + e.scelte, 0) / prove
+            vicoli: esiti.reduce((s, e) => s + e.vicoli, 0) / prove
         };
     });

@@ -1,0 +1,579 @@
+/* I laboratori di informatica teorica (3.11.0): grammatiche, limiti del calcolo, problemi difficili, classi, funzioni, tipi e
+ * prove. Nodi, caselle e rami sono quelli di algoritmi.css. */
+.lab-grammatiche,
+.lab-limiti,
+.lab-certificati,
+.lab-classi,
+.lab-lambda {
+    --t0: #8ab8ff;
+    --t1: #f0b45c;
+    --t2: #9fe0bf;
+    --t3: #d7a6ff;
+    --t4: #ff9c8a;
+}
+:is(.lab-grammatiche, .lab-limiti, .lab-certificati, .lab-classi, .lab-lambda) .lab-piano:not(.da-toccare) {
+    cursor: default;
+}
+.lab-bottoni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+.lab-bottoni button,
+.libro .lab .lab-bottoni button {
+    font:
+        600 15px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+}
+/* grammatiche */
+.libro .lab-regole {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+.libro .lab-regole li {
+    margin: 0;
+    font:
+        14.5px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #c6d0e0;
+}
+.lab-piano .nodo-albero.foglia-gr rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+    stroke-width: 1.4;
+}
+.lab-piano .nodo-albero.attesa :is(circle, rect) {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-dasharray: 4 3;
+}
+.lab-piano .segno-vuoto {
+    font:
+        14px Georgia,
+        serif;
+    fill: #8c9ab2;
+    text-anchor: middle;
+}
+.lab-piano text.didascalia {
+    font:
+        12.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #8c9ab2;
+    text-anchor: start;
+}
+.lab .tabella-ll :is(th, td) {
+    text-align: center;
+    padding: 6px 9px;
+    font-family: ui-monospace, Menlo, 'DejaVu Sans Mono', monospace;
+    white-space: nowrap;
+}
+.lab .tabella-ll td.qui {
+    background: #4a3718;
+    box-shadow: inset 0 0 0 1.5px var(--av);
+}
+/* macchina di Turing */
+.lab-storia-nastro:empty {
+    display: none;
+}
+.lab-storia {
+    max-width: 560px;
+    margin: 12px auto 0;
+    cursor: default;
+}
+.lab-storia .simbolo-0 {
+    fill: #6f9ae0;
+}
+.lab-storia .simbolo-1 {
+    fill: #9fe0bf;
+}
+.lab-storia .simbolo-2 {
+    fill: #d7a6ff;
+}
+.lab-storia .simbolo-3 {
+    fill: #e6d96a;
+}
+.lab-storia .simbolo-4 {
+    fill: #ff9c8a;
+}
+.lab-storia .testine {
+    fill: var(--av);
+}
+.lab-storia .riga-ora {
+    fill: rgb(238 242 248 / 0.16);
+}
+/* limiti */
+.lab-piano .cella-si rect {
+    fill: #121f38;
+    stroke: #33466a;
+}
+.lab-piano .cella-si circle {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-width: 1.6;
+}
+.lab-piano .cella-si.si circle {
+    fill: var(--v);
+    stroke: var(--v);
+}
+.lab-piano .cella-si.diagonale rect {
+    fill: #35290f;
+    stroke: var(--av);
+    stroke-width: 1.8;
+}
+.lab-piano .cella-si.contro rect {
+    fill: #1c3a30;
+    stroke: var(--ok);
+}
+.lab-piano .cella-si.qui rect {
+    stroke-width: 3.4;
+}
+.lab-piano .testata.forte {
+    fill: var(--ok);
+}
+.lab-tessere {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.lab .lab-tessera,
+.libro .lab .lab-tessera {
+    display: grid;
+    gap: 0;
+    min-width: 58px;
+    padding: 0;
+    overflow: hidden;
+    border: 1.5px solid #5b78ad;
+    border-radius: 9px;
+    background: #121f38;
+}
+.lab-tessera span {
+    padding: 7px 12px;
+    font:
+        600 17px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #eef2f8;
+}
+.lab-tessera span + span {
+    border-top: 1.5px solid #5b78ad;
+    background: #1b2c4d;
+}
+.lab-piano .lettera-post rect {
+    fill: #16294a;
+    stroke: #35507f;
+}
+.lab-piano .lettera-post.tinta-1 rect {
+    fill: #24406f;
+}
+.lab-piano .lettera-post.stacca rect {
+    fill: #4a3718;
+    stroke: var(--av);
+}
+.lab-piano .lettera-post text {
+    font:
+        600 13px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .partenza rect {
+    fill: #1c4433;
+    stroke: #396e58;
+}
+.lab-piano .partenza.corre rect {
+    fill: #35211d;
+    stroke: #8a4a3d;
+}
+.lab-piano .partenza.qui rect {
+    stroke: #eef2f8;
+    stroke-width: 2.4;
+}
+.lab-piano :is(.partenza, .base-test) text {
+    font:
+        11px Inter,
+        system-ui,
+        sans-serif;
+    fill: #dfe7f5;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-terne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+.lab .lab-terna,
+.libro .lab .lab-terna {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 7px 6px;
+    min-height: 44px;
+}
+.lab-terna span {
+    display: flex;
+    gap: 2px;
+}
+.lab-terna i {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #7f93b8;
+    border-radius: 2px;
+}
+.lab-terna i.su {
+    background: var(--v);
+    border-color: var(--v);
+}
+.lab-piano .fondo-cellule {
+    fill: #0b1424;
+    stroke: #33466a;
+}
+.lab-piano .cellula {
+    fill: #8ab8ff;
+}
+/* problemi difficili */
+.lab-piano .numero-somma rect {
+    fill: #16294a;
+    stroke: #5b78ad;
+    stroke-width: 1.4;
+}
+.lab-piano .numero-somma text {
+    font:
+        600 18px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .numero-somma.preso rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+    stroke-width: 2.4;
+}
+.lab-piano .pezzo-somma {
+    fill: #5fae8d;
+}
+.lab-piano .pezzo-somma.troppo {
+    fill: #c0705f;
+}
+.lab-piano .meta-somma {
+    stroke: var(--av);
+    stroke-width: 3;
+}
+.lab-piano .arco-insieme {
+    stroke: #5b78ad;
+    stroke-width: 2;
+}
+.lab-piano .arco-insieme.contrari {
+    stroke: #a78445;
+    stroke-width: 1.6;
+}
+.lab-piano .arco-insieme.rovescio {
+    stroke-dasharray: 5 4;
+}
+.lab-piano .arco-insieme.buono {
+    stroke: #5fae8d;
+    stroke-width: 2.6;
+}
+.lab-piano .arco-insieme.guasto {
+    stroke: var(--no);
+    stroke-width: 4;
+}
+.libro .lab-clausole,
+.lab-clausole {
+    font:
+        16px/1.7 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #dfe7f5;
+}
+.lab-clausole span {
+    white-space: nowrap;
+}
+.lab-clausole .soddisfatta {
+    color: var(--ok);
+}
+.lab-piano .colonna-soglia {
+    fill: #35507f;
+}
+.lab-piano .colonna-soglia.qui {
+    fill: #6f9ae0;
+}
+.lab-piano .curva-soglia {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2.8;
+}
+.lab-piano .punto-soglia {
+    fill: var(--ok);
+}
+/* classi */
+.lab-piano .nodo-albero rect {
+    fill: #16294a;
+    stroke: #7f93b8;
+    stroke-width: 1.6;
+}
+.lab-piano .nodo-albero.trovato rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+}
+.lab-piano .nodo-albero.girato rect {
+    fill: #4a241d;
+    stroke: var(--no);
+}
+.lab-piano .nodo-albero.ultimo :is(circle, rect) {
+    stroke: var(--av);
+    stroke-width: 3.4;
+}
+.lab-piano .base-test rect {
+    fill: #35211d;
+    stroke: #8a4a3d;
+}
+.lab-piano .base-test.si rect {
+    fill: #1c4433;
+    stroke: #396e58;
+}
+.lab-piano .base-test.qui rect {
+    stroke: #eef2f8;
+    stroke-width: 2.6;
+}
+.lab-piano .classe-mappa {
+    fill: rgb(138 184 255 / 0.07);
+    stroke: #5b78ad;
+    stroke-width: 1.6;
+}
+.lab-piano .classe-mappa.qui {
+    fill: rgb(159 224 191 / 0.2);
+    stroke: var(--ok);
+    stroke-width: 2.8;
+}
+.lab-piano .mossa-nome {
+    fill: #121f38;
+    stroke: #33466a;
+}
+.lab-piano .mossa-nome.fatta {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+.lab-piano .cammino-peso {
+    fill: none;
+    stroke: #6fb497;
+    stroke-width: 2.2;
+}
+.lab-piano .cammino-peso.meno {
+    stroke: var(--no);
+    stroke-dasharray: 6 4;
+}
+.lab-piano .conto-livello.forte {
+    font-weight: 700;
+    fill: var(--ok);
+}
+.lab-piano .conto-livello.nulla {
+    fill: var(--no);
+}
+/* funzioni, tipi, prove */
+.lab .lab-termine-scritto,
+.libro .lab .lab-termine-scritto {
+    width: 100%;
+    min-width: 0;
+    font:
+        16px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+}
+.lab-lambda .lab-colonna .lab-campo {
+    display: grid;
+    gap: 5px;
+    justify-content: stretch;
+    margin-bottom: 10px;
+}
+.libro .lab-termine,
+.lab-termine {
+    padding: 12px 14px;
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    background: var(--fondo);
+    font:
+        17px/1.7 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #dfe7f5;
+    overflow-wrap: anywhere;
+}
+.lab-termine mark {
+    padding: 2px 3px;
+    border-radius: 5px;
+    color: inherit;
+}
+.lab-termine mark.funzione {
+    background: #1d3a68;
+}
+.lab-termine mark.argomento {
+    background: #4a3718;
+}
+.lab-piano .nodo-termine rect {
+    fill: #121f38;
+    stroke: #5b78ad;
+    stroke-width: 1.4;
+}
+.lab-piano .nodo-termine circle {
+    fill: #7f93b8;
+}
+.lab-piano .nodo-termine text {
+    font:
+        14.5px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .nodo-termine.funzione rect {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+.lab-piano .nodo-termine.argomento rect {
+    fill: #4a3718;
+    stroke: var(--av);
+}
+.lab-piano .nodo-termine.taglio circle {
+    fill: var(--ok);
+}
+.libro .lab-note-lambda {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    columns: 2 260px;
+}
+.libro .lab-note-lambda li {
+    margin: 0 0 5px;
+    font:
+        13.5px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #c6d0e0;
+    break-inside: avoid;
+}
+.lab-due-colonne {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px 22px;
+    margin-top: 6px;
+}
+.libro .lab-equazioni,
+.libro .lab-obblighi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.libro .lab-equazioni li {
+    margin: 0 0 6px;
+    padding: 5px 10px;
+    border-left: 3px solid #4a6590;
+    font:
+        15px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #dfe7f5;
+}
+.libro .lab-equazioni li.qui {
+    border-color: var(--av);
+    background: #2b2213;
+}
+.lab-due-colonne + .lab-spiega {
+    margin-top: 14px;
+}
+.lab .tabella-tipi td {
+    text-align: left;
+    white-space: nowrap;
+}
+.libro .lab-prova-righe {
+    list-style: none;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    background: var(--fondo);
+}
+.libro .lab-prova-righe li {
+    margin: 0;
+}
+.lab-prova-righe .nota {
+    display: block;
+    min-height: 26px;
+    padding: 3px 0 3px 12px;
+    border-left: 3px solid transparent;
+    font:
+        14px/1.45 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: var(--ok);
+    opacity: 0;
+    overflow-wrap: anywhere;
+}
+.lab-prova-righe :is(li.nota-vista, li.fine) .nota {
+    opacity: 1;
+}
+.lab-prova-righe li.giro .nota {
+    margin-left: 4ch;
+}
+.lab-prova-righe li.qui .nota {
+    border-color: var(--av);
+    background: #2b2213;
+    color: #ffe2ad;
+}
+.libro .lab-prova-righe code {
+    display: block;
+    padding: 2px 0;
+    background: none;
+    white-space: pre;
+    overflow-x: auto;
+    font:
+        15px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #eef2f8;
+}
+.libro .lab-obblighi li {
+    margin: 10px 0 0;
+    padding: 9px 13px;
+    border-left: 3px solid var(--ok);
+    background: #0d2620;
+    border-radius: 0 9px 9px 0;
+}
+.libro .lab-obblighi li.no {
+    border-color: var(--no);
+    background: #271719;
+}
+.libro .lab-obblighi code {
+    background: none;
+    padding: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+@media (max-width: 560px) {
+    .libro .lab-termine,
+    .lab-termine {
+        font-size: 15px;
+    }
+}

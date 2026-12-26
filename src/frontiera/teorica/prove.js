@@ -145,11 +145,15 @@ export function riordina(e) {
     }, null);
 }
 
+/** L'ultima riga di un'istruzione, compreso ciò che contiene. */
+const ultimaRiga = s => Math.max(s.riga, ...[...(s.corpo ?? []), ...(s.altrimenti ?? [])].map(ultimaRiga));
+
 /** Risale il programma dalla proprietà finale. Restituisce una nota per ogni riga (che cosa deve valere prima di eseguirla),
- * la condizione iniziale e, se c'è un ciclo, i tre obblighi `prima → dopo` da controllare. */
+ * la condizione iniziale e, se c'è un ciclo, gli obblighi `prima → dopo` da controllare e la riga in cui il giro finisce. */
 export function risaliProgramma(codice, fine, invariante = null) {
     const note = {},
         obblighi = [],
+        giri = [],
         promessa = invariante && leggiEspressione(invariante);
     const blocco = (B, dopo) => B.toReversed().reduce((d, s) => (note[s.riga] = riga(s, d)), dopo);
     function riga(s, dopo) {
@@ -162,6 +166,7 @@ export function risaliProgramma(codice, fine, invariante = null) {
         if (s.fa === 'finche') {
             if (!promessa) throw new Error('per un ciclo serve una proprietà che resta vera');
             const giro = blocco(s.corpo, promessa);
+            giri.push(ultimaRiga(s));
             obblighi.push(
                 { nome: 'giro', prima: e2(promessa, s.se), dopo: giro },
                 { nome: 'uscita', prima: e2(promessa, non(s.se)), dopo }
@@ -171,7 +176,7 @@ export function risaliProgramma(codice, fine, invariante = null) {
         throw new Error(`riga ${s.riga}: una prova accetta assegnazioni, if e while`);
     }
     const inizio = blocco(leggiProgramma([].concat(codice).join('\n')), leggiEspressione(fine));
-    return { note, inizio, obblighi };
+    return { note, inizio, obblighi, giri, promessa };
 }
 /** I nomi che compaiono in un'espressione. */
 export function nomiIn(e, via = new Set()) {

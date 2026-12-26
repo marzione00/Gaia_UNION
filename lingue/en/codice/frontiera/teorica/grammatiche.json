@@ -1,0 +1,7 @@
+{
+ "regola da rivedere: {0}": "rule to revise: {0}",
+ "manca una strada in: {0}": "an alternative is missing in: {0}",
+ "la grammatica è vuota": "the grammar is empty",
+ "un simbolo in avanti non basta per scegliere la regola": "one symbol ahead is not enough to choose the rule",
+ "servono regole con due simboli, oppure con un terminale solo": "rules with two symbols, or with a single terminal, are needed"
+}

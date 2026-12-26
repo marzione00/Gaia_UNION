@@ -3,13 +3,18 @@
 import { eFunzione, eNome, scriviTermine } from './lambda.js';
 
 const freccia = (da, a) => ({ da, a });
-/** I nomi con un tipo già deciso che gli esempi possono usare. */
+const PARI = freccia({ n: 'Num' }, { n: 'Bool' }),
+    SOMMA = freccia({ n: 'Num' }, freccia({ n: 'Num' }, { n: 'Num' }));
+/** I nomi con un tipo già deciso che gli esempi possono usare, in italiano e in inglese. */
 export const CON_TIPO = {
     zero: { n: 'Num' },
     succ: freccia({ n: 'Num' }, { n: 'Num' }),
-    pari: freccia({ n: 'Num' }, { n: 'Bool' }),
-    somma: freccia({ n: 'Num' }, freccia({ n: 'Num' }, { n: 'Num' })),
-    vero: { n: 'Bool' }
+    pari: PARI,
+    even: PARI,
+    somma: SOMMA,
+    add: SOMMA,
+    vero: { n: 'Bool' },
+    true: { n: 'Bool' }
 };
 /** Il tipo scritto, con le parentesi soltanto a sinistra delle frecce. `nomi` traduce le incognite. */
 export function scriviTipo(t, nomi = x => x) {
