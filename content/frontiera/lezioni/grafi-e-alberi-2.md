@@ -40,7 +40,7 @@ All'inizio ci sono venti gruppi separati, uno per paese. Una strada nuova unisce
 :::
 
 ::: laboratorio grafi
-{"vista":"albero","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]],"scelte":[{"nome":"Sei paesi","archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]]},{"nome":"Altri costi","archi":[["A","B",1],["A","D",3],["B","D",2],["B","C",6],["D","E",5],["B","E",4],["C","E",7],["C","F",9],["E","F",8]]}]}
+{"vista":"albero","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"scelte":[{"nome":"Sei paesi","archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]]},{"nome":"Altri costi","archi":[["A","B",1],["A","D",3],["B","D",2],["B","C",6],["D","E",5],["B","E",4],["C","E",7],["C","F",9],["E","F",8]]}]}
 ---
 Le strade si offrono dalla meno cara. Prima di ogni passo prevedi: verrà presa o scartata? Conta i gruppi separati, cioè i colori, a ogni strada presa e a ogni strada scartata. Poi cambia i costi: quante strade restano alla fine?
 :::

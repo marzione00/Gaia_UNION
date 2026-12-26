@@ -1,6 +1,7 @@
 /** Lo scheletro degli strumenti sui grafi: i comandi per andare avanti e indietro fra i passi di un algoritmo. Ogni
  * strumento esporta `titolo`, `predefiniti`, `calcola(G, conf)` con i passi e `mostra(G, passi, i, conf)` con il disegno;
- * `comandi(q, rifai)` aggiunge le scelte sue, `parte` dice che un tocco cambia il nodo di partenza. */
+ * `comandi(q, rifai)` aggiunge le scelte sue e restituisce come riportarle alla configurazione, `parte` dice che un tocco
+ * cambia il nodo di partenza. */
 import { passi } from '../comune.js';
 import { daToccare, disegno, nodoToccato } from './disegno.js';
 
@@ -18,7 +19,7 @@ export const esecuzione = strumento => ({
             pronto = true;
         };
         q.aggiungi(P.nodo, 'guida');
-        strumento.comandi?.(q, () => {
+        const allinea = strumento.comandi?.(q, () => {
             rifai();
             q.mostra();
         });
@@ -28,7 +29,10 @@ export const esecuzione = strumento => ({
                 const { segni, ...resto } = strumento.mostra(q.grafo, tutti, P.i, q.conf, q);
                 return { ...resto, figura: disegno(q.grafo, segni), toccato: daToccare };
             },
-            riparti: () => rifai(q.conf.passo ?? 0),
+            riparti() {
+                allinea?.();
+                rifai(q.conf.passo ?? 0);
+            },
             tocca: strumento.parte
                 ? punto => {
                       const k = nodoToccato(q.grafo, punto);

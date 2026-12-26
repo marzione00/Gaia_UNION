@@ -10,6 +10,11 @@ const R = 84,
     CY = 158,
     LETTERE = 'ABCDEFGH';
 
+/** L'elemento del gruppo che vale quanto le mosse fatte, dalla prima all'ultima. */
+export const elemento = (n, mosse) => mosse.reduce((x, m) => struttura('D' + n).op(m === 'r' ? 1 : n, x), 0);
+/** Dove finisce il vertice v dopo le mosse: il gruppo agisce sui posti, s ribalta attorno alla verticale. */
+export const posto = (n, mosse, v) => mosse.reduce((p, m) => (m === 'r' ? (p + 1) % n : (n - p) % n), v);
+
 export function apri(q) {
     const { conf } = q;
     let mosse = [...conf.mosse];
@@ -31,15 +36,9 @@ export function apri(q) {
             })
         )
     );
-    /** L'elemento del gruppo che corrisponde alle mosse fatte, dalla prima all'ultima. */
-    const risultato = () => mosse.reduce((x, m) => G().op(m === 'r' ? 1 : conf.lati, x), 0);
-
-    /** Dove finisce il vertice v: il gruppo agisce sui posti, s ribalta attorno alla verticale. */
-    function posto(v) {
-        const n = conf.lati;
-        return mosse.reduce((p, m) => (m === 'r' ? (p + 1) % n : (n - p) % n), v);
-    }
-    function poligono(cx, dove, classe) {
+    const dove = v => posto(conf.lati, mosse, v),
+        posti = () => Array.from({ length: conf.lati }, (_, v) => dove(v));
+    function poligono(cx, arrivo, classe) {
         const n = conf.lati,
             angolo = k => -Math.PI / 2 + (2 * Math.PI * k) / n,
             punto = (k, r) => [cx + r * Math.cos(angolo(k)), CY + r * Math.sin(angolo(k))];
@@ -53,7 +52,7 @@ export function apri(q) {
                 class: 'poligono ' + classe
             }),
             ...Array.from({ length: n }, (_, v) => {
-                const [x, y] = punto(dove(v), R);
+                const [x, y] = punto(arrivo(v), R);
                 return sv(
                     'g',
                     { class: `elemento pieno tinta-${v % 6}` },
@@ -65,8 +64,8 @@ export function apri(q) {
     }
     function disegna() {
         const g = G(),
-            x = risultato(),
-            fermi = Array.from({ length: conf.lati }, (_, v) => v).filter(v => posto(v) === v).length;
+            x = elemento(conf.lati, mosse),
+            fermi = posti().filter((p, v) => p === v).length;
         q.conti([
             ['mosse fatte', mosse.length ? mosse.join(', ') : 'nessuna'],
             ['equivalgono a', x === 0 ? 'nessuna mossa' : g.nomi[x]],
@@ -77,7 +76,7 @@ export function apri(q) {
             figura: [
                 ...poligono(104, v => v, 'fermo'),
                 freccia(LARGO / 2 - 17, CY, LARGO / 2 + 17, CY, { classe: 'legame', testa: 12 }),
-                ...poligono(356, posto, ''),
+                ...poligono(356, dove, ''),
                 sv('line', { x1: 356, y1: 34, x2: 356, y2: 282, class: 'propria' })
             ],
             bene: mosse.length > 0 && x === 0,
@@ -93,6 +92,6 @@ export function apri(q) {
         riparti() {
             mosse = [...conf.mosse];
         },
-        stato: () => ({ mosse, risultato: risultato(), posti: Array.from({ length: conf.lati }, (_, v) => posto(v)) })
+        stato: () => ({ mosse, risultato: elemento(conf.lati, mosse), posti: posti() })
     };
 }

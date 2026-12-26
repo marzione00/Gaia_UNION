@@ -40,7 +40,7 @@ Si fissano gli esami uno dopo l'altro, in qualunque ordine. Quando tocca a un es
 :::
 
 ::: laboratorio grafi
-{"vista":"visita","da":"A","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["C","F"],["B","E"],["D","E"],["D","G"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]],"scelte":[{"nome":"La città","da":"A"},{"nome":"Due isole","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["E","F"],["E","G"],["F","H"],["G","H"]]}]}
+{"vista":"visita","da":"A","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"scelte":[{"nome":"La città","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["C","F"],["B","E"],["D","E"],["D","G"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]]},{"nome":"Due isole","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["E","F"],["E","G"],["F","H"],["G","H"]]}]}
 ---
 Fai la visita in ampiezza e scrivi l'ordine dei nodi, poi quella in profondità. Quali archi vengono usati nei due casi, e quanti sono? Tocca $H$ per partire da lì: i numeri accanto ai nodi sono le distanze. Poi passa alle due isole.
 :::
@@ -48,7 +48,7 @@ Fai la visita in ampiezza e scrivi l'ordine dei nodi, poi quella in profondità.
 Le due visite toccano gli stessi nodi e usano entrambe sette archi, un albero di copertura ciascuna. L'albero dell'ampiezza è basso e largo, quello della profondità lungo e sottile. Con due isole la visita si ferma quando ha esaurito la propria: è il modo più semplice per sapere se una rete è connessa.
 
 ::: laboratorio grafi
-{"vista":"colori","ordine":"nome","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B"],["A","D"],["B","D"],["B","C"],["D","E"],["B","E"],["C","E"],["C","F"],["E","F"]],"scelte":[{"nome":"Sei esami","ordine":"nome"},{"nome":"Tre coppie","ordine":"nome","nodi":{"A":[14,2],"B":[86,2],"C":[14,50],"D":[86,50],"E":[14,98],"F":[86,98]},"archi":[["A","D"],["A","F"],["C","B"],["C","F"],["E","B"],["E","D"]]}]}
+{"vista":"colori","scelte":[{"nome":"Sei esami","ordine":"nome","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B"],["A","D"],["B","D"],["B","C"],["D","E"],["B","E"],["C","E"],["C","F"],["E","F"]]},{"nome":"Tre coppie","ordine":"nome","nodi":{"A":[14,2],"B":[86,2],"C":[14,50],"D":[86,50],"E":[14,98],"F":[86,98]},"archi":[["A","D"],["A","F"],["C","B"],["C","F"],["E","B"],["E","D"]]}]}
 ---
 Ogni colore è una fascia oraria. Procedi per nome e conta i colori, poi ricomincia dal nodo più collegato. Nel secondo disegno i nodi a sinistra sono in conflitto soltanto con quelli a destra: quanti colori servirebbero, e quanti ne usa il procedimento?
 :::

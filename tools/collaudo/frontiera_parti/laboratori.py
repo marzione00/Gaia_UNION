@@ -414,7 +414,7 @@ GUASTI = """() => {
 
 
 async def _banco(v, laboratorio, prove):
-    """Un laboratorio di analisi con tutti i suoi strumenti: ogni scelta si disegna, e ogni strumento passa la sua prova."""
+    """Un laboratorio con tutti i suoi strumenti: ogni scelta si disegna, e ogni strumento passa la sua prova."""
     pg = v.pg
     await v.apri(laboratorio)
     await v.comune(laboratorio)
@@ -511,6 +511,122 @@ async def campi(v):
     await _banco(v, 'campi', prove)
 
 
+def _fine(atteso, dove='conti', esempio=0):
+    """Una prova sui laboratori a passi: scelto un esempio, all'ultimo passo si legge un testo."""
+
+    async def prova(v, nome):
+        esempi = v.pg.locator('.lab-comandi .lab-campo:not(.lab-strumento) select').first
+        await esempi.select_option(index=esempio)
+        await v.ultimo()
+        trovato = punto(await (v.conti() if dove == 'conti' else v.esito()))
+        v.check(f'{nome}, alla fine si legge {atteso}', atteso in trovato, trovato)
+
+    return prova
+
+
+async def verita(v):
+    """Una riga vera su quattro, due formule uguali, una formula riscritta a mano, una scritta male."""
+
+    async def riscrive(v, nome):
+        campo = v.pg.locator('.lab-formule input').last
+        await campo.fill('p <-> (q | !q)')
+        await campo.press('Enter')
+        e = await v.esito()
+        v.check(f'{nome}, la conclusione riscritta segue ancora', '1' in e and v.T('segue', 'follows') in e, e)
+        await campo.fill('p -> (q')
+        await campo.press('Enter')
+        avviso = await v.pg.locator('.lab-avviso').text_content()
+        v.check(f'{nome}, una formula scritta male lascia un avviso', len(avviso) > 10, avviso)
+        v.testi.append(await v.pg.evaluate(TESTO))
+
+    prove = [_dopo([], '1 ', 'esito'), _dopo([], v.T('equivalenti', 'equivalent'), 'esito'), riscrive]
+    await _banco(v, 'verita', prove)
+
+
+async def relazioni(v):
+    """Una casella spenta toglie una chiave, i pulsanti chiudono la relazione, due frecce sullo stesso arrivo."""
+    casella = lambda k: v.pg.locator('.lab-caselle button').nth(k)
+
+    async def chiave(v, nome):
+        await casella(0).click()
+        e = await v.esito()
+        v.check(
+            f'{nome}, senza la chiave la prima frase cade', await casella(0).get_attribute('aria-pressed') == 'false', e
+        )
+        v.testi.append(e)
+
+    async def chiude(v, nome):
+        for k in range(3):
+            await v.pg.locator('.lab-riga button').nth(k).click()
+        e = await v.esito()
+        v.check(
+            f'{nome}, chiudendo la relazione nasce un’equivalenza', await v.pg.locator('.lab-esito.si').count() == 1, e
+        )
+        v.testi.append(e)
+
+    async def scontro(v, nome):
+        await casella(1).click()
+        await casella(0).click()
+        e = await v.esito()
+        v.check(
+            f'{nome}, spostata una freccia la corrispondenza cambia',
+            await v.pg.locator('.lab-esito.si').count() == 0,
+            e,
+        )
+        v.testi.append(e)
+
+    await _banco(v, 'relazioni', [chiave, chiude, scontro])
+
+
+async def ricorrenze(v):
+    """Dieci strati di numeri dispari fanno cento; Fibonacci cresce del rapporto aureo."""
+    await _banco(v, 'ricorrenze', [_dopo([(0, 10)], '100', 'esito'), _dopo([], '1.618', 'esito')])
+
+
+async def contare(v):
+    """I percorsi verso il centro della riga otto, e i multipli di 2, 3, 5 fino a cento."""
+    await _banco(v, 'contare', [_dopo([(0, 8), (1, 4)], '70', 'esito'), _dopo([], '= 74', 'esito')])
+
+
+async def orologio(v):
+    """Passi di quattro ore, il rettangolo 30 × 18, le potenze di 2 modulo 7."""
+    prove = [_dopo([(1, 4)], '3'), _dopo([(1, 18)], '6'), _dopo([(1, 2)], '1')]
+    await _banco(v, 'orologio', prove)
+
+
+async def gruppi(v):
+    """Sei mosse che riportano il quadrato com'era, e un generatore dell'orologio di sei ore."""
+
+    async def mosse(v, nome):
+        tasto = lambda k: v.pg.locator('.lab-riga button').nth(k)
+        await tasto(2).click()
+        for k in (0, 1, 0, 0, 1, 0):
+            await tasto(k).click()
+        c = punto(await v.conti())
+        v.check(
+            f'{nome}, sei mosse tornano all’inizio', '8|4 ' in c and await v.pg.locator('.lab-esito.si').count() == 1, c
+        )
+
+    await _banco(v, 'gruppi', [mosse, _dopo([(0, 5)], '6', 'esito')])
+
+
+async def grafi(v):
+    """La passeggiata con un ponte in più, l'albero da 13, la visita che finisce, i colori, 23 minuti di strada."""
+    prove = [
+        _fine('8 ', esempio=1),
+        _fine('13'),
+        _fine('A. B. C. D. E. F. G. H'),
+        _fine('4|3|4 '),
+        _fine('23'),
+    ]
+    await _banco(v, 'grafi', prove)
+    # un tocco su un nodo cambia la partenza
+    q = await v.pg.locator('.lab-piano').bounding_box()
+    await v.pg.mouse.click(q['x'] + q['width'] * 0.93, q['y'] + q['height'] * 0.75)
+    c = punto(await v.conti())
+    v.check('grafi, toccando H si parte da lì', c.endswith('|0'), c)
+
+
 TUTTI = [
     autovettori,
     ricorsione,
@@ -533,4 +649,11 @@ TUTTI = [
     livelli,
     doppi,
     campi,
+    verita,
+    relazioni,
+    ricorrenze,
+    contare,
+    orologio,
+    gruppi,
+    grafi,
 ]

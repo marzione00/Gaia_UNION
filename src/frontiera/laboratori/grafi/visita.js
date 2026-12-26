@@ -9,20 +9,20 @@ export const parte = true;
 
 export function comandi(q, rifai) {
     if (q.conf.scelte?.some(s => s.modo)) return;
-    q.comandi.append(
-        scelta(
-            'Visita',
-            [
-                ['ampiezza', 'in ampiezza'],
-                ['profondita', 'in profondità']
-            ],
-            q.conf.modo,
-            v => {
-                q.conf.modo = v;
-                rifai();
-            }
-        )
+    const campo = scelta(
+        'Visita',
+        [
+            ['ampiezza', 'in ampiezza'],
+            ['profondita', 'in profondità']
+        ],
+        q.conf.modo,
+        v => {
+            q.conf.modo = v;
+            rifai();
+        }
     );
+    q.comandi.append(campo);
+    return () => (campo.querySelector('select').value = q.conf.modo);
 }
 export const calcola = (G, conf) => visita(G, partenza(G, conf), conf.modo);
 

@@ -23,11 +23,15 @@ export function quadro(
         corse = el('div', { class: 'lab-corse' }),
         lato = el('div', { class: 'lab-lato' }, corse, esito, conti.nodo),
         sotto = el('div', { class: 'lab-largo' });
+    /** Ciò che vale per tutte le scelte: le voci che almeno una scelta decide per sé restano fuori. */
+    const proprie = new Set((configurazione.scelte || []).flatMap(Object.keys)),
+        comune = Object.fromEntries(Object.entries(configurazione).filter(([voce]) => !proprie.has(voce))),
+        conScelta = nuova => ({ ...diSolito, ...strumento.predefiniti, ...comune, ...nuova });
     let piano = null;
 
     const q = {
         /** Si parte dalla prima scelta: la configurazione può limitarsi a elencarle. */
-        conf: { ...diSolito, ...strumento.predefiniti, ...configurazione, ...configurazione.scelte?.[0] },
+        conf: conScelta(configurazione.scelte?.[0]),
         comandi: L.comandi,
         conti: conti.scrivi,
         mostra,
@@ -64,10 +68,10 @@ export function quadro(
         if (tex) formula(scritta, tex);
     }
 
-    /** Passa a un'altra scelta: ciò che la nuova non dice torna com'è di solito, senza eredità dalla precedente. */
+    /** Passa a un'altra scelta, senza eredità dalla precedente. L'oggetto resta lo stesso: gli strumenti lo tengono. */
     function cambia(nuova) {
-        for (const voce of new Set(q.conf.scelte.flatMap(Object.keys))) delete q.conf[voce];
-        Object.assign(q.conf, { ...diSolito, ...strumento.predefiniti, ...nuova });
+        for (const voce of Object.keys(q.conf)) delete q.conf[voce];
+        Object.assign(q.conf, conScelta(nuova));
         prepara?.(q);
         aperto.riparti();
         mostra();

@@ -40,7 +40,7 @@ The exams are fixed one after the other, in any order. When an exam's turn comes
 :::
 
 ::: laboratorio grafi
-{"vista":"visita","da":"A","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["C","F"],["B","E"],["D","E"],["D","G"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]],"scelte":[{"nome":"The town","da":"A"},{"nome":"Two islands","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["E","F"],["E","G"],["F","H"],["G","H"]]}]}
+{"vista":"visita","da":"A","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"scelte":[{"nome":"The town","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["C","F"],["B","E"],["D","E"],["D","G"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]]},{"nome":"Two islands","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["E","F"],["E","G"],["F","H"],["G","H"]]}]}
 ---
 Do the breadth-first visit and write down the order of the nodes, then the depth-first one. Which edges are used in the two cases, and how many are they? Touch $H$ to start from there: the numbers beside the nodes are the distances. Then move to the two islands.
 :::
@@ -48,7 +48,7 @@ Do the breadth-first visit and write down the order of the nodes, then the depth
 The two visits touch the same nodes and both use seven edges, a spanning tree each. The breadth-first tree is low and wide, the depth-first one long and thin. With two islands the visit stops when it has exhausted its own: it is the simplest way of knowing whether a network is connected.
 
 ::: laboratorio grafi
-{"vista":"colori","ordine":"nome","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B"],["A","D"],["B","D"],["B","C"],["D","E"],["B","E"],["C","E"],["C","F"],["E","F"]],"scelte":[{"nome":"Six exams","ordine":"nome"},{"nome":"Three pairs","ordine":"nome","nodi":{"A":[14,2],"B":[86,2],"C":[14,50],"D":[86,50],"E":[14,98],"F":[86,98]},"archi":[["A","D"],["A","F"],["C","B"],["C","F"],["E","B"],["E","D"]]}]}
+{"vista":"colori","scelte":[{"nome":"Six exams","ordine":"nome","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B"],["A","D"],["B","D"],["B","C"],["D","E"],["B","E"],["C","E"],["C","F"],["E","F"]]},{"nome":"Three pairs","ordine":"nome","nodi":{"A":[14,2],"B":[86,2],"C":[14,50],"D":[86,50],"E":[14,98],"F":[86,98]},"archi":[["A","D"],["A","F"],["C","B"],["C","F"],["E","B"],["E","D"]]}]}
 ---
 Every colour is a time slot. Proceed by name and count the colours, then start again from the most connected node. In the second drawing the nodes on the left are in conflict only with those on the right: how many colours would be needed, and how many does the procedure use?
 :::

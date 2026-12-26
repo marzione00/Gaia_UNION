@@ -40,7 +40,7 @@ At the beginning there are twenty separate groups, one per town. A new road join
 :::
 
 ::: laboratorio grafi
-{"vista":"albero","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]],"scelte":[{"nome":"Six towns","archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]]},{"nome":"Other costs","archi":[["A","B",1],["A","D",3],["B","D",2],["B","C",6],["D","E",5],["B","E",4],["C","E",7],["C","F",9],["E","F",8]]}]}
+{"vista":"albero","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"scelte":[{"nome":"Six towns","archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]]},{"nome":"Other costs","archi":[["A","B",1],["A","D",3],["B","D",2],["B","C",6],["D","E",5],["B","E",4],["C","E",7],["C","F",9],["E","F",8]]}]}
 ---
 The roads are offered from the cheapest. Before every step predict: will it be taken or discarded? Count the separate groups, that is the colours, at every road taken and at every road discarded. Then change the costs: how many roads remain at the end?
 :::

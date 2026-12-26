@@ -6,20 +6,20 @@ export const titolo = 'Vicini di colore diverso';
 export const predefiniti = { ordine: 'nome' };
 
 export function comandi(q, rifai) {
-    q.comandi.append(
-        scelta(
-            'Ordine',
-            [
-                ['nome', 'per nome'],
-                ['grado', 'dal più collegato']
-            ],
-            q.conf.ordine,
-            v => {
-                q.conf.ordine = v;
-                rifai();
-            }
-        )
+    const campo = scelta(
+        'Ordine',
+        [
+            ['nome', 'per nome'],
+            ['grado', 'dal più collegato']
+        ],
+        q.conf.ordine,
+        v => {
+            q.conf.ordine = v;
+            rifai();
+        }
     );
+    q.comandi.append(campo);
+    return () => (campo.querySelector('select').value = q.conf.ordine);
 }
 export function calcola(G, { ordine }) {
     const g = gradi(G),
