@@ -77,10 +77,10 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 
 **Long numbers.** A four-byte integer goes into four consecutive places, and the order is another convention. With the order called **big-endian** the most significant byte comes first, as when we write by hand. With **little-endian** it comes last. The most widespread processors use the second, network protocols the first.
 
-**Images and sounds.** A photograph is a grid of $W\times H$ points, the **pixels**. Usually each has three bytes, one for red, one for green and one for blue, from $0$ to $255$. A sound is measured $f$ times per second, the **sampling rate**, and every measurement is rounded to $b$ bits.
+**Images and sounds.** A photograph is a grid of $m\times n$ points, the **pixels**. Usually each has three bytes, one for red, one for green and one for blue, from $0$ to $255$. A sound is measured $f$ times per second, the **sampling rate**, and every measurement is rounded to $b$ bits.
 
 ::: legge How much they take without compression
-$$\text{image}=W\cdot H\cdot3\ \text{bytes}\qquad\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}$$
+$$\text{image}=m\cdot n\cdot3\ \text{bytes}\qquad\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}$$
 :::
 
 How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4) and of [Writing with fewer bits](unit:entropia-e-informazione-3).

@@ -40,7 +40,7 @@ After `fork` there are two processes, each with its own home: same address for `
 :::
 
 ::: laboratorio processore
-{"codice":[".data","greeting: .ascii \"Hello\\n\"",".text","mov rax, 1            # service 1: write","mov rdi, 1            # on which channel","lea rsi, greeting","mov rdx, 6            # how many bytes","syscall","mov rax, 60           # service 60: end","mov rdi, 0            # code: all well","syscall"],"registri":{}}
+{"codice":[".data","greeting: .ascii \"Hey!\\n\"",".text","mov rax, 1            # service 1: write","mov rdi, 1            # on which channel","lea rsi, greeting","mov rdx, 5            # how many bytes","syscall","mov rax, 60           # service 60: end","mov rdi, 0            # code: all well","syscall"],"registri":{}}
 ---
 It is the smallest program that says something. Move forward to the first `syscall`: before that line the registers fill and nothing happens outside. What does `rax` contain right after? Reduce the number of bytes: what is seen? Remove the last three lines: how does the program end?
 :::

@@ -213,8 +213,11 @@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ elenca i conflitti e di' se l'intreccio è l
 Per ciascun guaio di' quale delle quattro proprietà è violata: dopo un blackout un ordine confermato è scomparso; un totale è stato calcolato mentre un bonifico era a metà; una prenotazione ha occupato il posto senza registrare il pagamento; un voto fuori scala è entrato.
 @ For each trouble say which of the four properties is violated: after a blackout a confirmed order has disappeared; a total was calculated while a transfer was halfway; a booking took the seat without recording the payment; a grade off the scale got in.
 >>> soluzione
-**In ordine.** Durata. Isolamento. Atomicità. Coerenza.
-@ **In order.** Durability. Isolation. Atomicity. Consistency.
+**Le prime due.** L'ordine scomparso viola la durata, il totale a metà l'isolamento.
+@ **The first two.** The vanished order violates durability, the half-way total isolation.
+---
+**Le altre.** La prenotazione monca viola l'atomicità, il voto fuori scala la coerenza.
+@ **The others.** The incomplete booking violates atomicity, the grade off the scale consistency.
 :::
 ::: esercizio Due lucchetti ¦ Two locks [medio]
 La prima transazione sposta denaro da $x$ a $y$, la seconda da $y$ a $x$, entrambe con lucchetti in due fasi. Descrivi un intreccio in cui si bloccano. Proponi una regola che lo renda impossibile, e spiega perché funziona.

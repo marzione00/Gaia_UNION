@@ -30,6 +30,7 @@ import { configurazioneDi } from '../../src/frontiera/laboratori/banco.js';
 import { LABORATORI } from '../../src/frontiera/laboratori/indice.js';
 import { DI_ANALISI, REGOLE } from './aiuti-analisi.mjs';
 import { REGOLE as DISCRETE } from './aiuti-discreta.mjs';
+import { REGOLE as SISTEMI } from './aiuti-sistemi.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
     lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')),
@@ -214,11 +215,11 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         const viste = banco.map(([nome, lezione, vista]) => {
             const configurazione = configurazioneDi(testo(`${lezione}.md`), id, vista);
             assert.ok(Object.keys(configurazione).length, `${id}, ${nome}: ${lezione} è senza questo laboratorio`);
-            for (const c of varianti(configurazione)) ({ ...REGOLE, ...DISCRETE })[id](c);
+            for (const c of varianti(configurazione)) ({ ...REGOLE, ...DISCRETE, ...SISTEMI })[id](c);
             quanti++;
             return configurazione.vista || nome;
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 41);
+    assert.equal(quanti, 60);
 });

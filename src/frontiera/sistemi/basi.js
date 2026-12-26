@@ -2,11 +2,11 @@
 
 // ── Dipendenze ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** Una dipendenza scritta `AB -> C` o, con nomi lunghi, `matricola, corso -> voto`. */
+/** Una dipendenza scritta `AB -> C`, con una maiuscola per colonna, oppure con i nomi per esteso: `matricola, corso -> voto`. */
 export function leggiDipendenza(s) {
     const [a, b] = s.split('->').map(x => {
         const y = x.trim();
-        return y.includes(',') || y.length > 3 ? y.split(',').map(z => z.trim()) : [...y];
+        return /^[A-Z]+$/.test(y) ? [...y] : y.split(',').map(z => z.trim());
     });
     return { da: a, a: b };
 }

@@ -123,19 +123,40 @@ test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di
     assert.equal('lettura' in cleanState(JSON.parse(JSON.stringify(d))).preferences, false);
 });
 const apice = t => t.replaceAll("'", '’');
-/** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi e quelli di righe e colonne. */
-const senzaParole = riga =>
-    JSON.stringify(
+/** Un programma, una tabella o un'interrogazione con un numero d'ordine al posto di ogni parola: due versioni con la stessa
+ * struttura diventano uguali. */
+function anonimo(valore, nomi, aParole) {
+    const numero = p => nomi.get(p) ?? nomi.set(p, `p${nomi.size}`).get(p),
+        testo = s =>
+            aParole
+                ? s.replace(/\s*#.*$/, '').replace(/'[^']*'|"[^"]*"|[\p{L}_][\p{L}\p{N}_]*/gu, numero)
+                : /\p{L}/u.test(s)
+                  ? numero(s)
+                  : s;
+    if (typeof valore === 'string') return testo(valore);
+    if (Array.isArray(valore)) return valore.map(v => anonimo(v, nomi, aParole));
+    if (!valore || typeof valore !== 'object') return valore;
+    return Object.fromEntries(Object.entries(valore).map(([k, v]) => [testo(k), anonimo(v, nomi, aParole)]));
+}
+const A_PAROLE = ['codice', 'sql', 'dipendenze'],
+    INTERE = ['base', 'colonne', 'partenza', 'tabella'];
+/** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi, quelli di righe e colonne, i
+ * commenti e le etichette dei programmi. */
+function senzaParole(riga) {
+    const nomi = new Map();
+    return JSON.stringify(
         JSON.parse(
             riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
             (voce, v) => {
                 if (voce === 'nome') return undefined;
+                if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
                 const parole =
                     ['x', 'y', 'nomi'].includes(voce) && Array.isArray(v) && v.some(s => typeof s === 'string');
                 return parole ? v.length : v;
             }
         )
     );
+}
 const PERCORSO = [
     'problema',
     'idea',

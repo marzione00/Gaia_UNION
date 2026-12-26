@@ -205,7 +205,9 @@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ elenca i conflitti e di' se l'intreccio è l
 ::: esercizio Quale proprietà manca [base]
 Per ciascun guaio di' quale delle quattro proprietà è violata: dopo un blackout un ordine confermato è scomparso; un totale è stato calcolato mentre un bonifico era a metà; una prenotazione ha occupato il posto senza registrare il pagamento; un voto fuori scala è entrato.
 >>> soluzione
-**In ordine.** Durata. Isolamento. Atomicità. Coerenza.
+**Le prime due.** L'ordine scomparso viola la durata, il totale a metà l'isolamento.
+---
+**Le altre.** La prenotazione monca viola l'atomicità, il voto fuori scala la coerenza.
 :::
 
 ::: esercizio Due lucchetti [medio]

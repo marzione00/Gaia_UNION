@@ -205,7 +205,9 @@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ list the conflicts and say whether the inter
 ::: esercizio Which property is missing [base]
 For each trouble say which of the four properties is violated: after a blackout a confirmed order has disappeared; a total was calculated while a transfer was halfway; a booking took the seat without recording the payment; a grade off the scale got in.
 >>> soluzione
-**In order.** Durability. Isolation. Atomicity. Consistency.
+**The first two.** The vanished order violates durability, the half-way total isolation.
+---
+**The others.** The incomplete booking violates atomicity, the grade off the scale consistency.
 :::
 
 ::: esercizio Two locks [medio]

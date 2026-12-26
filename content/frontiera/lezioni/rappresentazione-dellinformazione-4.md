@@ -77,10 +77,10 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 
 **I numeri lunghi.** Un intero di quattro byte va messo in quattro posti consecutivi, e l'ordine è un'altra convenzione. Con l'ordine detto **big-endian** il byte più significativo viene per primo, come quando scriviamo a mano. Con **little-endian** viene per ultimo. I processori più diffusi usano il secondo, i protocolli di rete il primo.
 
-**Le immagini e i suoni.** Una fotografia è una griglia di $L\times A$ punti, i **pixel**. Di solito ognuno ha tre byte, uno per il rosso, uno per il verde e uno per il blu, da $0$ a $255$. Un suono si misura $f$ volte al secondo, la **frequenza di campionamento**, e ogni misura si arrotonda a $b$ bit.
+**Le immagini e i suoni.** Una fotografia è una griglia di $m\times n$ punti, i **pixel**. Di solito ognuno ha tre byte, uno per il rosso, uno per il verde e uno per il blu, da $0$ a $255$. Un suono si misura $f$ volte al secondo, la **frequenza di campionamento**, e ogni misura si arrotonda a $b$ bit.
 
 ::: legge Quanto occupano senza compressione
-$$\text{immagine}=L\cdot A\cdot3\ \text{byte}\qquad\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}$$
+$$\text{immagine}=m\cdot n\cdot3\ \text{byte}\qquad\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}$$
 :::
 
 Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4) e di [Scrivere con meno bit](unit:entropia-e-informazione-3).
