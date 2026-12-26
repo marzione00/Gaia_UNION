@@ -40,7 +40,7 @@ Su una macchina di prova si passa da $3{,}8$ a $0{,}26$ miliardesimi di secondo 
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"dividere per dieci moltiplicando","codice":["mov rax, 0xCCCCCCCCCCCCCCCD","mul rdi          # 128 bit in rdx e rax","mov rax, rdx","shr rax, 3"],"registri":{"rdi":2026}},{"nome":"il massimo senza salti","codice":["mov rax, rdi","cmp rdi, rsi","cmovl rax, rsi"],"registri":{"rdi":7,"rsi":12}},{"nome":"la somma da 1 a n, senza ciclo","codice":["lea rax, [rdi - 1]","lea rcx, [rdi - 2]","imul rax, rcx","shr rax, 1","lea rax, [rax + 2*rdi - 1]"],"registri":{"rdi":100}}]}
+{"scelte":[{"nome":"dividere per dieci moltiplicando","codice":["mov rax, 0xCCCCCCCCCCCCCCCD","mul rdi  # 128 bit in rdx e rax","mov rax, rdx","shr rax, 3"],"registri":{"rdi":2026}},{"nome":"il massimo senza salti","codice":["mov rax, rdi","cmp rdi, rsi","cmovl rax, rsi"],"registri":{"rdi":7,"rsi":12}},{"nome":"la somma da 1 a n, senza ciclo","codice":["lea rax, [rdi - 1]","lea rcx, [rdi - 2]","imul rax, rcx","shr rax, 1","lea rax, [rax + 2*rdi - 1]"],"registri":{"rdi":100}}]}
 ---
 Nel primo programma guarda `rdx` dopo `mul`: quanto manca al risultato? Prova con altri valori di `rdi` cambiando i registri con una riga `mov rdi, …` in testa. Nel terzo riconosci la formula: che cosa calcola con $n=100$?
 :::

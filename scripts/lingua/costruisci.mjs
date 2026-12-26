@@ -39,7 +39,11 @@ export function codiceInglese(file, segnala = () => {}, conta = null) {
             confronto =
                 /([=!]=|\bcase|[\w$)\]]\s*\[)\s*$/.test(s.slice(Math.max(0, p.da - 12), p.da)) ||
                 /^\s*[=!]=/.test(s.slice(p.a, p.a + 6));
-        if ('!' + t in d && !confronto) return d['!' + t];
+        if ('!' + t in d) {
+            if (!confronto) return d['!' + t];
+            // la stessa parola, tradotta dove si scrive e ferma dove si confronta, non si riconoscerebbe più
+            if (d['!' + t] !== t) throw Error(`${file}: «${t}» si legge e si confronta: servono due nomi`);
+        }
         if (t in d && (parola || mostrabile(t))) return d[t] === null ? null : d[t];
         if (mostrabile(t) || parola) segnala(t);
         return /[«»]/.test(t) && !/[A-Za-zÀ-ÿ]/.test(t) && !TABELLE.has(file) ? virgolette(t) : null;

@@ -38,6 +38,6 @@
  "WHERE guarda una riga alla volta: per i gruppi c’è HAVING": "WHERE looks at one row at a time: for groups there is HAVING",
  "GROUP BY": null,
  "ORDER BY": null,
- "!nome": "name",
- "!valore": "value"
+ "un nome": "a name",
+ "un valore": "a value"
 }

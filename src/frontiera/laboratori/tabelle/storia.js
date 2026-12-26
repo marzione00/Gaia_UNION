@@ -89,7 +89,9 @@ export function apri(q) {
                 ? 'Le linee uniscono due azioni sullo stesso dato quando almeno una scrive: il loro ordine conta.'
                 : ordine
                   ? `Vale quanto un’esecuzione una alla volta, nell’ordine ${ordine.map(t => `T${t}`).join(', ')}.`
-                  : 'Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega, e una scrittura si è persa.'
+                  : scritto(ora) === scritto(atteso)
+                    ? 'Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega. I valori tornano per caso, perché le somme si possono scambiare.'
+                    : 'Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega, e una scrittura si è persa.'
         };
     }
     return {

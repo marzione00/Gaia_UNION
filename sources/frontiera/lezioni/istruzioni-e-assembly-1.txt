@@ -43,7 +43,7 @@ La prima riga copia $3$ in `rax`, e il $10$ è perso. La seconda aggiunge `rax` 
 @ The first line copies $3$ into `rax`, and the $10$ is lost. The second adds `rax` to `rbx`: $3+3=6$. The third takes $1$ from `rax`: $2$. Every line sees the registers as the previous one left them.
 :::
 ::: laboratorio processore
-{"scelte":[{"nome":"$3x+z$","codice":["lea rax, [rdi + 2*rdi]   # ⟦tre volte x¦three times x⟧","add rax, rsi             # ⟦più z¦plus z⟧"],"registri":{"rdi":4,"rsi":5}},{"nome":"⟦scambiare due valori¦exchanging two values⟧","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"⟦da Celsius a Fahrenheit¦from Celsius to Fahrenheit⟧","codice":["lea rax, [rdi + 8*rdi]   # 9 c","cqo","mov rcx, 5","idiv rcx                 # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
+{"scelte":[{"nome":"3x + z","codice":["lea rax, [rdi + 2*rdi]  # ⟦tre volte x¦three times x⟧","add rax, rsi  # ⟦più z¦plus z⟧"],"registri":{"rdi":4,"rsi":5}},{"nome":"⟦scambiare due valori¦exchanging two values⟧","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"⟦da Celsius a Fahrenheit¦from Celsius to Fahrenheit⟧","codice":["lea rax, [rdi + 8*rdi]  # 9 c","cqo","mov rcx, 5","idiv rcx  # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
 ---
 Prima di ogni passo di' quale registro cambierà e quanto varrà. Nel secondo esempio togli la prima riga e aggiusta le altre: si riesce ancora a scambiare i valori? Poi scrivi un programma che calcoli $5x-z$.
 @ Before every step say which register will change and what it will be worth. In the second example remove the first line and adjust the others: is it still possible to exchange the values? Then write a program that calculates $5x-z$.

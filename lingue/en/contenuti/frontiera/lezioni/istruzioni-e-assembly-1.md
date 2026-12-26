@@ -40,7 +40,7 @@ The first line copies $3$ into `rax`, and the $10$ is lost. The second adds `rax
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"$3x+z$","codice":["lea rax, [rdi + 2*rdi]   # three times x","add rax, rsi             # plus z"],"registri":{"rdi":4,"rsi":5}},{"nome":"exchanging two values","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"from Celsius to Fahrenheit","codice":["lea rax, [rdi + 8*rdi]   # 9 c","cqo","mov rcx, 5","idiv rcx                 # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
+{"scelte":[{"nome":"3x + z","codice":["lea rax, [rdi + 2*rdi]  # three times x","add rax, rsi  # plus z"],"registri":{"rdi":4,"rsi":5}},{"nome":"exchanging two values","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"from Celsius to Fahrenheit","codice":["lea rax, [rdi + 8*rdi]  # 9 c","cqo","mov rcx, 5","idiv rcx  # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
 ---
 Before every step say which register will change and what it will be worth. In the second example remove the first line and adjust the others: is it still possible to exchange the values? Then write a program that calculates $5x-z$.
 :::

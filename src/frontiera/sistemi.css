@@ -212,6 +212,16 @@ table.lab-righe.stretta :is(th, td) {
 .libro table.lab-righe.stretta :is(th, td) {
     padding: 4px 9px;
 }
+@media (max-width: 480px) {
+    .libro table.lab-righe.stretta :is(th, td),
+    table.lab-righe.stretta :is(th, td) {
+        padding: 4px 6px;
+    }
+    .libro table.lab-righe.stretta th,
+    table.lab-righe.stretta th {
+        font-size: 13px;
+    }
+}
 /* processore */
 .lab-processore .registro rect,
 .lab-processore .cella-dati rect {

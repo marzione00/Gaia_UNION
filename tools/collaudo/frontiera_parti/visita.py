@@ -118,8 +118,10 @@ class Visita:
         return await self.pg.evaluate(CONTI)
 
     async def ultimo(self):
-        """Porta il laboratorio al suo ultimo passo."""
-        await self.pg.locator('.lab-freccia').nth(4).click()
+        """Porta il laboratorio al suo ultimo passo, se ha dei passi e non ci sta già."""
+        freccia = self.pg.locator('.lab-freccia').nth(4)
+        if await freccia.count() and await freccia.is_enabled():
+            await freccia.click()
         await self.pg.wait_for_timeout(60)
 
     def tasto(self, italiano, inglese):

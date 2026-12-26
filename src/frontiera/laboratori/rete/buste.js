@@ -61,7 +61,7 @@ export function apri(q) {
                 sv(
                     'text',
                     { x: (14 + 3 * T + fine) / 2, y: y + 20, class: 'dentro' },
-                    r === 0 ? `${byte} byte` : pezzi.length > 1 ? `${primo} di ${byte} byte` : `${primo} byte`
+                    pezzi.length > 1 && r > 0 ? `${primo} di ${byte} byte` : byte === 1 ? '1 byte' : `${byte} byte`
                 ),
                 coda > 0 && [
                     sv('rect', { x: fine + 1, y, width: coda - 2, height: 30, rx: 5, class: 'tinta-3' }),

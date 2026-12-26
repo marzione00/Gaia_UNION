@@ -21,7 +21,8 @@ export function fila(bit, y, { tinta = () => '', sopra, sotto, classe = '' } = {
                 { x: X(k) + lato / 2, y: y + Math.max(28, Math.min(44, lato)) / 2 + 6, class: `cifra ${corpo}` },
                 b
             ),
-            sopra && sv('text', { x: X(k) + lato / 2, y: y - 8, class: 'sopra' }, sopra(k)),
+            // le scritte più larghe delle caselle si alternano su due righe
+            sopra && sv('text', { x: X(k) + lato / 2, y: y - (lato < 34 && k % 2 ? 24 : 8), class: 'sopra' }, sopra(k)),
             sotto &&
                 sv(
                     'text',

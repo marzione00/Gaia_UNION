@@ -40,7 +40,7 @@ The work is done with `rcx` equal to $0,1,2,3$. After the fourth round `rcx` bec
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"adding up a list","codice":[".data","marks: .quad 7, 4, 9, 6",".text","lea rdi, marks","xor eax, eax            # the sum","xor ecx, ecx            # the place","again:","add rax, [rdi + 8*rcx]","inc rcx","cmp rcx, 4","jl again"],"registri":{}},{"nome":"finding the largest","codice":[".data","marks: .quad 7, 4, 9, 6",".text","lea rdi, marks","mov rax, [rdi]","mov rcx, 1","again:","mov rdx, [rdi + 8*rcx]","cmp rdx, rax","jle next","mov rax, rdx","next:","inc rcx","cmp rcx, 4","jl again"],"registri":{}}]}
+{"scelte":[{"nome":"adding up a list","codice":[".data","marks: .quad 7, 4, 9, 6",".text","lea rdi, marks","xor eax, eax  # the sum","xor ecx, ecx  # the place","again:","add rax, [rdi + 8*rcx]","inc rcx","cmp rcx, 4","jl again"],"registri":{}},{"nome":"finding the largest","codice":[".data","marks: .quad 7, 4, 9, 6",".text","lea rdi, marks","mov rax, [rdi]","mov rcx, 1","again:","mov rdx, [rdi + 8*rcx]","cmp rdx, rax","jle next","mov rax, rdx","next:","inc rcx","cmp rcx, 4","jl again"],"registri":{}}]}
 ---
 Follow `rcx` and say each time which element will be read. In the first program change the $4$ into a $5$: what is read after the end of the list? In the second, how many times is `mov rax, rdx` executed? Change the data so that it happens at every round.
 :::

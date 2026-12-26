@@ -1,6 +1,6 @@
 /** Una spedizione affidabile disegnata nel tempo: chi manda a sinistra, chi riceve a destra, il tempo che scende. Toccando una
  * partenza la si fa perdere. */
-import { spedisci } from '../../sistemi.js';
+import { resa, spedisci } from '../../sistemi.js';
 import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
@@ -40,7 +40,7 @@ export function apri(q) {
         q.conti([
             ['tempo in tutto', String(x.fine)],
             ['spedizioni', `${x.spediti} per ${conf.pacchetti} pacchetti`],
-            ['canale usato', `${numero(100 * x.resa, 0)}%`],
+            ['canale usato senza perdite, a lungo andare', `${numero(100 * resa(finestra, ritardo), 0)}%`],
             ['andata e ritorno', String(2 * ritardo)]
         ]);
         const linea = e => {
@@ -78,11 +78,11 @@ export function apri(q) {
                 })
             ],
             alto: Y(x.fine) + 20,
-            bene: x.sprecati === 0 && x.resa > 0.5,
+            bene: x.sprecati === 0 && resa(finestra, ritardo) === 1,
             frase: perde.length
                 ? modo === 'indietro'
-                    ? `Dopo la perdita chi riceve scarta ciò che arriva fuori posto, e si rimanda tutto da lì: ${x.sprecati} spedizioni in più.`
-                    : `Chi riceve tiene ciò che arriva fuori posto, e si rimanda soltanto ciò che manca: ${x.sprecati} spedizioni in più.`
+                    ? `Dopo la perdita chi riceve scarta ciò che arriva fuori posto, e si rimanda tutto da lì. Spedizioni in più: ${x.sprecati}.`
+                    : `Chi riceve tiene ciò che arriva fuori posto, e si rimanda soltanto ciò che manca. Spedizioni in più: ${x.sprecati}.`
                 : finestra === 1
                   ? 'Un pacchetto alla volta: quasi tutto il tempo si passa ad aspettare la conferma.'
                   : finestra >= 1 + 2 * ritardo

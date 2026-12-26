@@ -40,7 +40,7 @@ La prima riga copia $3$ in `rax`, e il $10$ è perso. La seconda aggiunge `rax` 
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"$3x+z$","codice":["lea rax, [rdi + 2*rdi]   # tre volte x","add rax, rsi             # più z"],"registri":{"rdi":4,"rsi":5}},{"nome":"scambiare due valori","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"da Celsius a Fahrenheit","codice":["lea rax, [rdi + 8*rdi]   # 9 c","cqo","mov rcx, 5","idiv rcx                 # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
+{"scelte":[{"nome":"3x + z","codice":["lea rax, [rdi + 2*rdi]  # tre volte x","add rax, rsi  # più z"],"registri":{"rdi":4,"rsi":5}},{"nome":"scambiare due valori","codice":["mov rax, rdi","mov rdi, rsi","mov rsi, rax"],"registri":{"rdi":7,"rsi":12}},{"nome":"da Celsius a Fahrenheit","codice":["lea rax, [rdi + 8*rdi]  # 9 c","cqo","mov rcx, 5","idiv rcx  # 9 c / 5","add rax, 32"],"registri":{"rdi":25}}]}
 ---
 Prima di ogni passo di' quale registro cambierà e quanto varrà. Nel secondo esempio togli la prima riga e aggiusta le altre: si riesce ancora a scambiare i valori? Poi scrivi un programma che calcoli $5x-z$.
 :::

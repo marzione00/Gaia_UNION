@@ -170,7 +170,7 @@ export function apri(q) {
         const L = livelli(rete);
         q.conti([
             ['porte', String(rete.porte.length)],
-            ...(ricorda() ? [] : [['ritardo massimo', `${Math.max(...rete.uscite.map(u => L[u]))} porte in fila`]])
+            ...(ricorda() ? [] : [['porte in fila, al massimo', String(Math.max(...rete.uscite.map(u => L[u])))]])
         ]);
         return {
             figura: disegno(),

@@ -24,7 +24,7 @@ export function apri(q) {
             media = k => G.slice(-20).reduce((s, g) => s + g.finestre[k], 0) / 20,
             usato = G.slice(-20).reduce((s, g) => s + Math.min(capienza, g.finestre[0] + g.finestre[1]), 0) / 20;
         q.conti([
-            ['negli ultimi giri, in media', `${numero(media(0), 1)} e ${numero(media(1), 1)}`],
+            ['negli ultimi giri, in media', `${numero(media(0), 1)} contro ${numero(media(1), 1)}`],
             ['canale usato', `${numero((100 * usato) / capienza, 0)}%`],
             ['perdite', String(G.filter(g => g.pieno).length)]
         ]);

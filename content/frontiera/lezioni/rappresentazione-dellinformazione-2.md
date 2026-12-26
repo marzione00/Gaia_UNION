@@ -40,7 +40,7 @@ La fila che esce è $10010110$, che letta senza segno vale $150$. Con il segno l
 :::
 
 ::: laboratorio bit
-{"vista":"somma","scelte":[{"nome":"$100+50$","a":"01100100","b":"00110010"},{"nome":"$-37+50$","a":"11011011","b":"00110010"},{"nome":"$-100-50$","a":"10011100","b":"11001110"}]}
+{"vista":"somma","scelte":[{"nome":"100 + 50","a":"01100100","b":"00110010"},{"nome":"−37 + 50","a":"11011011","b":"00110010"},{"nome":"−100 − 50","a":"10011100","b":"11001110"}]}
 ---
 Per ogni esempio decidi prima se il risultato sarà giusto letto senza segno, con il segno, in tutti e due i modi o in nessuno. Poi cambia le caselle. Trova una somma in cui esce un riporto a sinistra e il risultato con il segno è giusto, e una in cui il riporto manca e il risultato con il segno è sbagliato.
 :::

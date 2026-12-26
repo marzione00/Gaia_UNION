@@ -56,6 +56,8 @@ export function apri(q) {
                 ]
             ],
             bene: false,
+            // la riga dei numeri si disegna soltanto per il formato piccolo
+            alto: piccolo ? 258 : 98,
             frase: !finito
                 ? v.tipo === 'nan'
                     ? 'Esponente tutto acceso e frazione diversa da zero: è il segnale «nessun numero».'

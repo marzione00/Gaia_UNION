@@ -40,7 +40,7 @@ Il lavoro si fa con `rcx` uguale a $0,1,2,3$. Dopo il quarto giro `rcx` diventa 
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"sommare una lista","codice":[".data","voti: .quad 7, 4, 9, 6",".text","lea rdi, voti","xor eax, eax            # la somma","xor ecx, ecx            # il posto","ciclo:","add rax, [rdi + 8*rcx]","inc rcx","cmp rcx, 4","jl ciclo"],"registri":{}},{"nome":"trovare il più grande","codice":[".data","voti: .quad 7, 4, 9, 6",".text","lea rdi, voti","mov rax, [rdi]","mov rcx, 1","ciclo:","mov rdx, [rdi + 8*rcx]","cmp rdx, rax","jle avanti","mov rax, rdx","avanti:","inc rcx","cmp rcx, 4","jl ciclo"],"registri":{}}]}
+{"scelte":[{"nome":"sommare una lista","codice":[".data","voti: .quad 7, 4, 9, 6",".text","lea rdi, voti","xor eax, eax  # la somma","xor ecx, ecx  # il posto","ciclo:","add rax, [rdi + 8*rcx]","inc rcx","cmp rcx, 4","jl ciclo"],"registri":{}},{"nome":"trovare il più grande","codice":[".data","voti: .quad 7, 4, 9, 6",".text","lea rdi, voti","mov rax, [rdi]","mov rcx, 1","ciclo:","mov rdx, [rdi + 8*rcx]","cmp rdx, rax","jle avanti","mov rax, rdx","avanti:","inc rcx","cmp rcx, 4","jl ciclo"],"registri":{}}]}
 ---
 Segui `rcx` e di' ogni volta quale elemento verrà letto. Nel primo programma cambia il $4$ in un $5$: che cosa si legge dopo la fine della lista? Nel secondo, quante volte si esegue `mov rax, rdx`? Cambia i dati in modo che succeda a ogni giro.
 :::

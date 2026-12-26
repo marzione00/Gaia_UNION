@@ -43,7 +43,7 @@ Dopo `fork` ci sono due processi, ciascuno con la propria casa: stesso indirizzo
 @ After `fork` there are two processes, each with its own home: same address for `x`, two different frames as soon as one of the two writes. The copy's change stays its own. To communicate the two must ask the system for a channel.
 :::
 ::: laboratorio processore
-{"codice":[".data","⟦saluto¦greeting⟧: .ascii \"⟦Ciao¦Hey!⟧\\n\"",".text","mov rax, 1            # ⟦servizio 1: scrivere¦service 1: write⟧","mov rdi, 1            # ⟦su quale canale¦on which channel⟧","lea rsi, ⟦saluto¦greeting⟧","mov rdx, 5            # ⟦quanti byte¦how many bytes⟧","syscall","mov rax, 60           # ⟦servizio 60: finire¦service 60: end⟧","mov rdi, 0            # ⟦codice: tutto bene¦code: all well⟧","syscall"],"registri":{}}
+{"codice":[".data","⟦saluto¦greeting⟧: .ascii \"⟦Ciao¦Hey!⟧\\n\"",".text","mov rax, 1  # ⟦servizio 1: scrivere¦service 1: write⟧","mov rdi, 1  # ⟦su quale canale¦on which channel⟧","lea rsi, ⟦saluto¦greeting⟧","mov rdx, 5  # ⟦quanti byte¦how many bytes⟧","syscall","mov rax, 60  # ⟦servizio 60: finire¦service 60: end⟧","mov rdi, 0  # ⟦codice: tutto bene¦code: all well⟧","syscall"],"registri":{}}
 ---
 È il più piccolo programma che dica qualcosa. Avanza fino al primo `syscall`: prima di quella riga i registri si riempiono e fuori non accade nulla. Che cosa contiene `rax` subito dopo? Riduci il numero di byte: che cosa si vede? Togli le ultime tre righe: come finisce il programma?
 @ It is the smallest program that says something. Move forward to the first `syscall`: before that line the registers fill and nothing happens outside. What does `rax` contain right after? Reduce the number of bytes: what is seen? Remove the last three lines: how does the program end?

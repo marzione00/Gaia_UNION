@@ -15,12 +15,13 @@ export function apri(q) {
         const s = somma(a, b),
             { X, lato } = misure(a.length),
             meno = v => String(v).replace('-', '−'),
+            secondo = v => (v < 0 ? `(${meno(v)})` : v),
             [p, r] = [senzaSegno(a) + senzaSegno(b), conSegno(a) + conSegno(b)];
         q.conti([
             ['senza segno', `${senzaSegno(a)} + ${senzaSegno(b)} = ${p}, si legge ${senzaSegno(s.bit)}`],
             [
                 'con il segno',
-                `${meno(conSegno(a))} + ${meno(conSegno(b))} = ${meno(r)}, si legge ${meno(conSegno(s.bit))}`
+                `${meno(conSegno(a))} + ${secondo(conSegno(b))} = ${meno(r)}, si legge ${meno(conSegno(s.bit))}`
             ]
         ]);
         return {

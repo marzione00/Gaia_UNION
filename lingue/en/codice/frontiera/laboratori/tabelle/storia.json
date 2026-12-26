@@ -15,5 +15,6 @@
  "ora": null,
  "legge": "reads",
  "scrive": "writes",
- "!dati": "data"
+ "!dati": "data",
+ "Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega. I valori tornano per caso, perché le somme si possono scambiare.": "Each should come before the other: no order explains them. The values come right by chance, because additions can be exchanged."
 }

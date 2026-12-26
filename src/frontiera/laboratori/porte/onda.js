@@ -71,7 +71,7 @@ export function apri(q) {
             frase: !prossimo
                 ? 'Fine della registrazione. Tocca la prima riga per cambiare l’ingresso e guarda che cosa ne segue.'
                 : cambia.length
-                  ? `Al prossimo colpo cambiano insieme: ${cambia.map(u => `${u} diventa ${prossimo[u]}`).join(', ')}.`
+                  ? `Al prossimo colpo: ${cambia.map(u => `${u} diventa ${prossimo[u]}`).join(', ')}.`
                   : 'Al prossimo colpo nessuna memoria cambia: ciascuna trova al suo ingresso il valore che ha già.',
             toccato: {
                 valori(svg, evento) {

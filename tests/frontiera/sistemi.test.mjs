@@ -262,7 +262,20 @@ test('rete: indirizzi, somma di controllo, buste, spedizioni con perdite, canale
             assert.ok(x.fine < 400, `${modo} non finisce`);
             assert.ok(x.spediti >= 8);
         }
-    assert.equal(spedisci({ pacchetti: 4, finestra: 1, ritardo: 3 }).fine, 24);
+    assert.equal(spedisci({ pacchetti: 4, finestra: 1, ritardo: 3 }).fine, 28);
+    // la quota di canale della formula è quella che si misura su un flusso lungo
+    for (let finestra = 1; finestra <= 8; finestra++)
+        for (let ritardo = 1; ritardo <= 4; ritardo++) {
+            const giro = 1 + 2 * ritardo,
+                partenze = spedisci({ pacchetti: 80, finestra, ritardo }).eventi.filter(
+                    e => e.tipo === 'dati' && e.da < 8 * giro
+                );
+            assert.equal(
+                partenze.length / (8 * giro),
+                resa(finestra, ritardo),
+                `finestra ${finestra}, ritardo ${ritardo}`
+            );
+        }
     assert.equal(resa(1, 3), 1 / 7);
     const fine = dividi([1, 9], 12, 200).at(-1).finestre;
     assert.ok(Math.abs(fine[0] - fine[1]) < 1e-6, 'le due finestre diventano uguali');

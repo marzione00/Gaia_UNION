@@ -59,9 +59,9 @@ export function imbusta(byte, { massimo = 1500, strati = STRATI } = {}) {
 // ── Spedire senza perdere ───────────────────────────────────────────────────────────────────────────────────────────
 
 /** Una spedizione affidabile su un canale che perde. `finestra` è quanti pacchetti possono viaggiare senza conferma;
- * `perde` elenca le spedizioni che vanno perse, contandole da zero; `perdeConferme` lo stesso per le conferme. Un pacchetto
- * parte a ogni unità di tempo, impiega `ritardo` ad arrivare e altrettanto la conferma. Passato `scadenza` senza conferma si
- * rispedisce: tutta la finestra con `modo` `indietro`, soltanto il pacchetto mancante con `singolo`. */
+ * `perde` elenca le spedizioni che vanno perse, contandole da zero; `perdeConferme` lo stesso per le conferme. Spedire un
+ * pacchetto dura un'unità di tempo, poi il viaggio dura `ritardo`, e altrettanto quello della conferma. Passato `scadenza`
+ * senza conferma si rispedisce: tutta la finestra con `modo` `indietro`, soltanto il pacchetto mancante con `singolo`. */
 export function spedisci({
     pacchetti = 6,
     finestra = 3,
@@ -85,9 +85,9 @@ export function spedisci({
         t = 0;
     const parte = n => {
         const perso = perde.includes(spediti++);
-        eventi.push({ tipo: 'dati', n, da: t, a: t + ritardo, perso, volta: (partiti.get(n)?.volta ?? 0) + 1 });
+        eventi.push({ tipo: 'dati', n, da: t, a: t + 1 + ritardo, perso, volta: (partiti.get(n)?.volta ?? 0) + 1 });
         partiti.set(n, { quando: t, volta: (partiti.get(n)?.volta ?? 0) + 1 });
-        if (!perso) volo.push({ tipo: 'dati', n, a: t + ritardo });
+        if (!perso) volo.push({ tipo: 'dati', n, a: t + 1 + ritardo });
     };
     while (base < pacchetti && t < 400) {
         // prima ciò che arriva in questo istante
@@ -119,7 +119,7 @@ export function spedisci({
         else if (nuovo < pacchetti && nuovo < base + finestra) parte(nuovo++);
         t++;
     }
-    return { eventi, fine: t, spediti, resa: pacchetti / t, sprecati: spediti - pacchetti };
+    return { eventi, fine: t, spediti, sprecati: spediti - pacchetti };
 }
 /** La quota di canale usata senza perdite: una finestra ogni andata e ritorno, al più tutto il canale. */
 export const resa = (finestra, ritardo) => Math.min(1, finestra / (1 + 2 * ritardo));

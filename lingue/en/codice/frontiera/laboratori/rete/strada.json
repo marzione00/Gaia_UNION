@@ -13,7 +13,6 @@
  "nome-dati tenue": null,
  "Nessuna riga contiene questo indirizzo: senza una via predefinita il pacchetto si ferma qui.": "No row contains this address: without a default route the packet stops here.",
  "Una sola riga contiene {0}: decide lei.": "A single row contains {0}: it decides.",
- "Le righe che contengono {0} sono {1}. Vince quella con più bit fissati, {2}.": "The rows containing {0} are {1}. The one with most fixed bits wins, {2}.",
  "uguale": null,
  "diversa": null,
  "libera": null,
@@ -25,5 +24,6 @@
  "!sede": "head office",
  "!laboratori": "laboratories",
  "!aule": "classrooms",
- "!ospiti": "guests"
+ "!ospiti": "guests",
+ "Contengono {0} {1} righe. Vince quella con più bit fissati, {2}.": "{1} rows contain {0}. The one with most fixed bits wins, {2}."
 }

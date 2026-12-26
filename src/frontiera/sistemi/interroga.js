@@ -6,7 +6,8 @@ const PAROLE =
         'SELECT DISTINCT FROM JOIN LEFT ON WHERE GROUP BY HAVING ORDER ASC DESC LIMIT AND OR NOT IS NULL AS IN'.split(
             ' '
         ),
-    AGGREGATI = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
+    AGGREGATI = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'],
+    DETTI = { nome: 'un nome', valore: 'un valore' };
 
 function pezzi(testo) {
     const via = [];
@@ -43,7 +44,7 @@ class Lettore {
         const x = this.prende(tipo);
         if (!x) {
             const c = this.p[this.i];
-            throw new Sbaglio(`atteso ${tipo} ${c ? `prima di ${c.v ?? c.tipo}` : 'alla fine'}`);
+            throw new Sbaglio(`atteso ${DETTI[tipo] ?? tipo} ${c ? `prima di ${c.v ?? c.tipo}` : 'alla fine'}`);
         }
         return x;
     }

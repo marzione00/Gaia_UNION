@@ -40,7 +40,7 @@ The row that comes out is $10010110$, which read without a sign is worth $150$. 
 :::
 
 ::: laboratorio bit
-{"vista":"somma","scelte":[{"nome":"$100+50$","a":"01100100","b":"00110010"},{"nome":"$-37+50$","a":"11011011","b":"00110010"},{"nome":"$-100-50$","a":"10011100","b":"11001110"}]}
+{"vista":"somma","scelte":[{"nome":"100 + 50","a":"01100100","b":"00110010"},{"nome":"−37 + 50","a":"11011011","b":"00110010"},{"nome":"−100 − 50","a":"10011100","b":"11001110"}]}
 ---
 For every example decide first whether the result will be right read without the sign, with the sign, in both ways or in neither. Then change the boxes. Find an addition where a carry leaves on the left and the signed result is right, and one where the carry is missing and the signed result is wrong.
 :::

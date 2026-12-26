@@ -22,5 +22,6 @@
  "!messaggio": "message",
  "!segmento": "segment",
  "!pacchetto": "packet",
- "!trama": "frame"
+ "!trama": "frame",
+ "1 byte": "1 byte"
 }

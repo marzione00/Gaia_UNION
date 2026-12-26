@@ -12,7 +12,7 @@ const ALTO = 340,
 export function apri(q) {
     const { conf } = q;
     let { indirizzo } = conf;
-    const corsa = q.corsa('indirizzo', indirizzo, {
+    const corsa = q.corsa('indirizzo del programma', indirizzo, {
         min: 0,
         max: conf.tabella.length * 2 ** conf.scarto - 1,
         al: v => (indirizzo = v)

@@ -19,12 +19,11 @@
  "leva {0}": null,
  "Enter": null,
  "forte {0}": null,
- "ritardo massimo": "maximum delay",
- "{0} porte in fila": "{0} gates in a row",
  "Tocca un ingresso per cambiarlo.": "Touch an input to change it.",
  "vero": null,
  "qui": null,
  "!porte": "gates",
  "!somma": "sum",
- "!riporto": "carry"
+ "!riporto": "carry",
+ "porte in fila, al massimo": "gates in a row, at most"
 }

@@ -40,7 +40,7 @@ On a test machine it goes from $3.8$ to $0.26$ billionths of a second per number
 :::
 
 ::: laboratorio processore
-{"scelte":[{"nome":"dividing by ten by multiplying","codice":["mov rax, 0xCCCCCCCCCCCCCCCD","mul rdi          # 128 bits in rdx and rax","mov rax, rdx","shr rax, 3"],"registri":{"rdi":2026}},{"nome":"the maximum without jumps","codice":["mov rax, rdi","cmp rdi, rsi","cmovl rax, rsi"],"registri":{"rdi":7,"rsi":12}},{"nome":"the sum from 1 to n, without a loop","codice":["lea rax, [rdi - 1]","lea rcx, [rdi - 2]","imul rax, rcx","shr rax, 1","lea rax, [rax + 2*rdi - 1]"],"registri":{"rdi":100}}]}
+{"scelte":[{"nome":"dividing by ten by multiplying","codice":["mov rax, 0xCCCCCCCCCCCCCCCD","mul rdi  # 128 bits in rdx and rax","mov rax, rdx","shr rax, 3"],"registri":{"rdi":2026}},{"nome":"the maximum without jumps","codice":["mov rax, rdi","cmp rdi, rsi","cmovl rax, rsi"],"registri":{"rdi":7,"rsi":12}},{"nome":"the sum from 1 to n, without a loop","codice":["lea rax, [rdi - 1]","lea rcx, [rdi - 2]","imul rax, rcx","shr rax, 1","lea rax, [rax + 2*rdi - 1]"],"registri":{"rdi":100}}]}
 ---
 In the first program look at `rdx` after `mul`: how far is it from the result? Try other values of `rdi` by adding a line `mov rdi, …` at the top. In the third recognise the formula: what does it calculate with $n=100$?
 :::
