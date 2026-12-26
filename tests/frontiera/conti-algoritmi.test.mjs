@@ -177,7 +177,7 @@ test('strutture dati: pile, tabelle, alberi, mucchi e gruppi', () => {
         ).at(-1);
         return Math.max(...padre.map((_, x) => profondita(padre, x)));
     };
-    assert.deepEqual(esempi('strutture-dati-4', 1).map(lontano).slice(0, 2), [7, 3]);
+    assert.deepEqual(esempi('strutture-dati-4', 1).map(lontano), [7, 3, 2]);
 });
 
 test('ordinamento e ricerca: confronti, limiti, perni', () => {

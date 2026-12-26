@@ -91,7 +91,8 @@ export function apri(q) {
                             ? '\\log n'
                             : `${potenza(p)}\\log n`
                         : potenza(caso === 'foglie' ? c : p);
-            return `T(n)=${a === 1 ? '' : a}\\,T\\!\\left(\\tfrac n${b}\\right)+${potenza(p)}\\;\\Rightarrow\\;T(n)=\\Theta(${esito})`;
+            // due righe: su un telefono una sola uscirebbe dal riquadro
+            return `\\begin{aligned}T(n)&=${a === 1 ? '' : a}\\,T\\!\\left(\\tfrac n${b}\\right)+${potenza(p)}\\\\&=\\Theta(${esito})\\end{aligned}`;
         },
         stato: () => ({
             a,

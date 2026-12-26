@@ -20,27 +20,27 @@ A logarithm turns products into sums, and the gain into a road of **negative** l
 In every village there is a sign with the distance from the sea, written in pencil. At first only the port has the right sign, $0$; the others say "I don't know". Every evening neighbouring villages phone each other: "from me it is $12$ km, between us there are $5$: you can write $17$", and whoever finds a better number erases and rewrites. The first evening the signs are right for those who reach the sea with one road; after $k$ evenings, for those who reach it with $k$ roads.
 :::
 
-It is the dynamic programming of the last lesson, made to run on a graph: the subproblem is "the best road with at most $k$ arcs".
+It is the dynamic programming of the last lesson, made to run on a graph: the subproblem is "the best road with at most $k$ edges".
 
 The analogy has two limits.
 
-- The distances between villages are positive. Here an arc can have negative weight: a discount, a gain, energy recovered going downhill.
+- The distances between villages are positive. Here an edge can have negative weight: a discount, a gain, energy recovered going downhill.
 - The signs stop sooner or later. If there is a round of negative weight they improve for ever, and this is precisely how it is discovered.
 
 ## The guided experiment {#esperimento}
 
 ::: previsione How many rounds of corrections
-A graph has $6$ nodes and no cycle of negative weight. Looking at **all** the arcs at every round, after how many rounds are the distances certainly right, in the worst case?
+A graph has $6$ nodes and no cycle of negative weight. Looking at **all** the edges at every round, after how many rounds are the distances certainly right, in the worst case?
 ( ) $1$.
 ( ) $3$.
 (x) $5$.
 ( ) $36$.
 >>> esito
-A shortest path touches every node at most once, so it has at most $5$ arcs, and every round settles at least one. If at the sixth round something still improves, a path with more arcs pays: there is a negative cycle.
+A shortest path touches every node at most once, so it has at most $5$ edges, and every round settles at least one. If at the sixth round something still improves, a path with more edges pays: there is a negative cycle.
 :::
 
 ::: laboratorio progetto
-{"vista":"cammini","scelte":[{"nome":"a negative arc","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]],"da":"A"},{"nome":"euros, dollars, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
+{"vista":"cammini","scelte":[{"nome":"a negative edge","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]],"da":"A"},{"nome":"euros, dollars, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
 ---
 In the first graph, how many times does the sign of $D$ change, and why? In the second the weights are $-100\ln$ of the rate, rounded: what happens to the sign of the euro?
 :::
@@ -50,13 +50,13 @@ $D$ receives first $1$, passing through $B$ when $B$ was still worth $4$, and th
 ## The formalism {#formalismo}
 
 ::: definizione Bellman-Ford algorithm
-We set $d(s)=0$ for the start and $d(v)=\infty$ for the others. In every **round** we look at all the arcs $u\to v$ of weight $w$: if $d(u)+w<d(v)$, we set $d(v)=d(u)+w$. After $n-1$ rounds, with $n$ nodes, the distances are the shortest, if no reachable cycle has negative weight. An improvement at round $n$ reveals one. Cost: $n\,m$, with $m$ arcs.
+We set $d(s)=0$ for the start and $d(v)=\infty$ for the others. In every **round** we look at all the edges $u\to v$ of weight $w$: if $d(u)+w<d(v)$, we set $d(v)=d(u)+w$. After $n-1$ rounds, with $n$ nodes, the distances are the shortest, if no reachable cycle has negative weight. An improvement at round $n$ reveals one. Cost: $n\,m$, with $m$ edges.
 :::
 
-**The right order saves rounds.** If the graph has no cycles the nodes can be lined up so that every arc goes forward: it is a **topological order**. Each time we remove a node with no incoming arcs. Looking at the arcs in that order **one** round is enough, because when we start from a node its sign is already final. It is the order in which a program is compiled, courses are taken, a house is built.
+**The right order saves rounds.** If the graph has no cycles the nodes can be lined up so that every edge goes forward: it is a **topological order**. Each time we remove a node with no incoming edges. Looking at the edges in that order **one** round is enough, because when we start from a node its sign is already final. It is the order in which a program is compiled, courses are taken, a house is built.
 
 ::: definizione Flow in a network
-Every arc has a **capacity** $c(u,v)$. A **flow** from $s$ to $t$ assigns to every arc a quantity between $0$ and the capacity, and at every intermediate node what enters equals what leaves. Its **value** is how much leaves $s$. A **cut** divides the nodes into two parts, $L$ with $s$ and the rest with $t$; its capacity is the sum of the arcs that go from $L$ to the rest.
+Every edge has a **capacity** $c(u,v)$. A **flow** from $s$ to $t$ assigns to every edge a quantity between $0$ and the capacity, and at every intermediate node what enters equals what leaves. Its **value** is how much leaves $s$. A **cut** divides the nodes into two parts, $L$ with $s$ and the rest with $t$; its capacity is the sum of the edges that go from $L$ to the rest.
 :::
 
 ::: lettura The bottleneck
@@ -65,15 +65,15 @@ Every arc has a **capacity** $c(u,v)$. A **flow** from $s$ to $t$ assigns to eve
 $$\parte{f}{\max_{\text{flows}}|f|}\;=\;\parte{t}{\min_{\text{cuts}}\;\sum_{u\in L,\;v\notin L}c(u,v)}$$
 
 [f] $|f|$ : how much one manages to push through at most: here $10$
-[t] $\min$ : the narrowest bottleneck: the arcs cut by the line, $4+6$
+[t] $\min$ : the narrowest bottleneck: the edges cut by the line, $4+6$
 :::
 
-**How it is found.** We look for a path from $s$ to $t$ with free room and fill it. The trick is to allow also travelling along an arc **backwards**, up to the quantity that passes there: it means sending back a part of the flow and making it take another road. When no path is left, we are at the maximum.
+**How it is found.** We look for a path from $s$ to $t$ with free room and fill it. The trick is to allow also travelling along an edge **backwards**, up to the quantity that passes there: it means sending back a part of the flow and making it take another road. When no path is left, we are at the maximum.
 
 ::: laboratorio progetto
 {"vista":"flusso","nodi":{"S":[0,50],"A":[35,5],"B":[35,95],"C":[68,5],"D":[68,95],"T":[100,50]},"archi":[["S","A",8],["S","B",6],["A","D",5],["A","C",4],["B","D",4],["C","T",4],["D","T",6]],"da":"S","a":"T"}
 ---
-At the third step the flow is worth $9$ and no forward path has room. Which arc is travelled backwards? At the end, which arcs form the bottleneck?
+At the third step the flow is worth $9$ and no forward path has room. Which edge is travelled backwards? At the end, which edges form the bottleneck?
 :::
 
 ::: approfondimento The railway and the secret
@@ -82,11 +82,11 @@ In $1955$ two American researchers, Harris and the general Ross, wrote a secret 
 
 ## The proofs {#dimostrazione}
 
-**Bellman-Ford.** Invariant: after $k$ rounds $d(v)$ is at most the weight of the best path with at most $k$ arcs, and is always the weight of some path. For $k=0$ it is true. The best path with at most $k+1$ arcs ends with an arc $u\to v$, and the part up to $u$ has at most $k$: at the following round $d(v)$ becomes at most $d(u)+w$. Without negative cycles a shortest path has at most $n-1$ arcs, so $n-1$ rounds are enough. $\square$
+**Bellman-Ford.** Invariant: after $k$ rounds $d(v)$ is at most the weight of the best path with at most $k$ edges, and is always the weight of some path. For $k=0$ it is true. The best path with at most $k+1$ edges ends with an edge $u\to v$, and the part up to $u$ has at most $k$: at the following round $d(v)$ becomes at most $d(u)+w$. Without negative cycles a shortest path has at most $n-1$ edges, so $n-1$ rounds are enough. $\square$
 
 **If nothing improves, no cycle reached is negative.** Along a cycle $v_0,v_1,\dots,v_k=v_0$ we have $d(v_{i+1})\le d(v_i)+w_i$. Adding, the $d$ cancel and $0\le\sum w_i$ remains. $\square$
 
-**Flow and cut.** All that goes from $s$ to $t$ crosses every cut, so $|f|\le$ the capacity of **any** cut. When the algorithm stops, let $L$ be the set of the nodes reachable from $s$ with free room. Every arc from $L$ to the rest is full, otherwise its arrival would be in $L$; every arc towards $L$ is empty, otherwise it would be travelled backwards. The flow equals the capacity of that cut. A flow that reaches a cut is maximum, and the cut is minimum. $\square$
+**Flow and cut.** All that goes from $s$ to $t$ crosses every cut, so $|f|\le$ the capacity of **any** cut. When the algorithm stops, let $L$ be the set of the nodes reachable from $s$ with free room. Every edge from $L$ to the rest is full, otherwise its arrival would be in $L$; every edge towards $L$ is empty, otherwise it would be travelled backwards. The flow equals the capacity of that cut. A flow that reaches a cut is maximum, and the cut is minimum. $\square$
 
 ## Worked examples {#esempi}
 
@@ -103,7 +103,7 @@ Jobs in days: foundations $A$ $4$; walls $B$ $6$, after $A$; plumbing $C$ $3$, a
 ::: esempio Assigning the shifts
 Anna can do Monday or Tuesday, Bruno Monday, Carla Monday. Every day needs only one person. How many shifts are covered?
 
-**The network.** From $s$ an arc of $1$ to every person; arcs of $1$ from the people to the possible days; from every day an arc of $1$ to $t$.
+**The network.** From $s$ an edge of $1$ to every person; edges of $1$ from the people to the possible days; from every day an edge of $1$ to $t$.
 
 **The flow.** Anna takes Monday. For Bruno we go back: Anna moves to Tuesday, and Bruno takes Monday. Value $2$.
 
@@ -143,9 +143,9 @@ print(sorted(set(g)), round(prod(rates[e] for e in zip(g, g[1:])), 4))
 rates["JPY", "EUR"] = 0.0060
 print(gaining_round(rates))
 
-def flow(arcs, s, t):
+def flow(edges, s, t):
     room = {}
-    for a, b, c in arcs:
+    for a, b, c in edges:
         room.setdefault(a, {})[b] = c
         room.setdefault(b, {}).setdefault(a, 0)
     value = 0
@@ -158,7 +158,7 @@ def flow(arcs, s, t):
                     da[y] = x
                     q.append(y)
         if t not in da:
-            return value, [(a, b) for a, b, _ in arcs if a in da and b not in da]
+            return value, [(a, b) for a, b, _ in edges if a in da and b not in da]
         path, y = [], t
         while da[y] is not None:
             path.append((da[y], y))
@@ -182,7 +182,7 @@ Lowering the yen rate by one ten-thousandth the round disappears. In real market
 ## Common mistakes {#errori}
 
 ::: errore Adding a constant to remove negative weights
-Adding $10$ to every arc penalises roads with many arcs: a road with three arcs pays $30$, one with a single arc $10$. The shortest path changes, and Dijkstra answers another question.
+Adding $10$ to every edge penalises roads with many edges: a road with three edges pays $30$, one with a single edge $10$. The shortest path changes, and Dijkstra answers another question.
 :::
 
 ::: errore Filling the pipes and stopping
@@ -226,17 +226,17 @@ Capacities: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$
 ::: esercizio Roads that do not touch [medio]
 In a computer network we want as many roads as possible from $s$ to $t$, with no two using the same link. How are they found with a flow? What does the cut theorem then say?
 >>> soluzione
-**The capacities.** All equal to $1$. With integer capacities the algorithm gives an integer flow: every arc is used or free.
+**The capacities.** All equal to $1$. With integer capacities the algorithm gives an integer flow: every edge is used or free.
 ---
-**The roads.** Starting from $s$ and following used arcs, each once, we get to $t$: as many roads as the value of the flow.
+**The roads.** Starting from $s$ and following used edges, each once, we get to $t$: as many roads as the value of the flow.
 ---
 **The theorem.** The maximum number of separate roads equals the minimum number of links to break to isolate $t$ from $s$. It is a result by Karl Menger, from $1927$: it measures how robust a network is.
 :::
 
 ::: esercizio Impossible timetables [avanzato]
-We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i\le c$. Draw an arc $i\to j$ of weight $c$ for each, plus a node $s$ with arcs of weight $0$ to all. Prove that a solution exists if and only if the graph has no negative cycles, and that the distances from $s$ give one. Try with $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
+We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i\le c$. Draw an edge $i\to j$ of weight $c$ for each, plus a node $s$ with edges of weight $0$ to all. Prove that a solution exists if and only if the graph has no negative cycles, and that the distances from $s$ give one. Try with $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
 >>> soluzione
-**If there are distances.** Without negative cycles $d$ exists, and for every arc $d(j)\le d(i)+c$: it is precisely the condition, with $x_i=d(i)$.
+**If there are distances.** Without negative cycles $d$ exists, and for every edge $d(j)\le d(i)+c$: it is precisely the condition, with $x_i=d(i)$.
 ---
 **If there is a negative cycle.** Adding the conditions along the cycle, on the left everything cancels: $0\le\sum c<0$, impossible. $\square$
 ---
@@ -246,24 +246,24 @@ We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i
 ## Did you get it? {#domande}
 
 ::: domanda Why several rounds
-Why do Bellman and Ford look at all the arcs several times?
-(x) Because an improved sign can improve those after it. | Every round lengthens by one arc the paths settled.
+Why do Bellman and Ford look at all the edges several times?
+(x) Because an improved sign can improve those after it. | Every round lengthens by one edge the paths settled.
 ( ) Because the weights change during the calculation. | The weights stay fixed; the estimates change.
-( ) To discover forgotten arcs. | At the first round it has already seen them all.
+( ) To discover forgotten edges. | At the first round it has already seen them all.
 :::
 
 ::: domanda An equal flow and cut
 In a network you find a flow of value $12$ and a cut of capacity $12$. What follows?
-( ) That all the arcs are full. | Those of the cut are, from the side of $s$ to the other.
+( ) That all the edges are full. | Those of the cut are, from the side of $s$ to the other.
 ( ) That the maximum may be even larger. | No flow exceeds a cut.
 (x) That the flow is maximum and the cut is minimum. | Each is the proof of the other.
 :::
 
 ::: domanda One round is enough
-In which case does a single pass over the arcs give the right distances?
+In which case does a single pass over the edges give the right distances?
 ( ) The nodes are fewer than ten. | Even with three nodes two rounds may be needed.
-(x) The graph has no cycles, and the arcs are looked at in topological order. | When a node is left, its value is final.
-( ) The weights are all positive. | The order of the arcs can be unlucky all the same.
+(x) The graph has no cycles, and the edges are looked at in topological order. | When a node is left, its value is final.
+( ) The weights are all positive. | The order of the edges can be unlucky all the same.
 :::
 
 ## Summary and links {#sintesi}

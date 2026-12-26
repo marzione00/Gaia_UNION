@@ -42,7 +42,7 @@ Con $n$ chiavi le coppie sono circa $\tfrac{n^2}2$, e ciascuna coincide con prob
 ::: laboratorio strutture
 {"vista":"hash","posti":8,"scelte":[{"nome":"chi si scontra sta in lista","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"liste"},{"nome":"chi si scontra va accanto","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"vicini"}]}
 ---
-Inserisci le chiavi una alla volta e guarda il calcolo della casella. Quale coppia si scontra? Passa al secondo modo: dove finisce la seconda della coppia, e quante caselle bisogna guardare per ritrovarla?
+Inserisci le chiavi una alla volta e guarda il calcolo della casella. Quali coppie si scontrano? Passa al secondo modo: dove finisce la seconda di ogni coppia, e quante caselle bisogna guardare per ritrovarla?
 :::
 
 Nel secondo modo chi trova occupato prende la prima casella libera a destra. Si formano **gruppi** di caselle piene, e un gruppo lungo cresce più in fretta degli altri, perché chiunque cada al suo interno finisce in coda.

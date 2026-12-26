@@ -245,7 +245,7 @@ In a tour in the plane two stretches $a\to b$ and $c\to d$ cross at a point $x$.
 :::
 
 ::: esercizio Without shortcuts, no guarantee [avanzato]
-A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only arcs of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
+A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only edges of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
 >>> soluzione
 **The distances.** Between two nodes connected in the graph $1$, between the others $\rho n+1$.
 ---

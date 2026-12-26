@@ -42,7 +42,7 @@ With $n$ keys the pairs are about $\tfrac{n^2}2$, and each coincides with probab
 ::: laboratorio strutture
 {"vista":"hash","posti":8,"scelte":[{"nome":"those who clash go in a list","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"liste"},{"nome":"those who clash go next door","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"vicini"}]}
 ---
-Insert the keys one at a time and watch the calculation of the box. Which pair clashes? Move to the second way: where does the second of the pair end up, and how many boxes must be looked at to find it again?
+Insert the keys one at a time and watch the calculation of the box. Which pairs clash? Move to the second way: where does the second of each pair end up, and how many boxes must be looked at to find it again?
 :::
 
 In the second way whoever finds a box occupied takes the first free box to the right. **Clusters** of full boxes form, and a long cluster grows faster than the others, because whoever falls inside it ends up at its end.

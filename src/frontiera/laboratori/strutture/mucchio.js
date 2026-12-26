@@ -32,19 +32,20 @@ export function apri(q) {
             const p = passi[P.i],
                 n = p.v.length,
                 piano = k => Math.floor(Math.log2(k + 1)),
-                piani = n ? piano(n - 1) + 1 : 1,
+                // le misure vengono dal mucchio più pieno: il disegno resta fermo mentre gli elementi entrano ed escono
+                pieno = Math.max(1, ...passi.map(x => x.v.length)),
                 X = k => {
                     const q = 2 ** piano(k);
                     return ((k + 1 - q + 0.5) / q) * (LARGO - 20) + 10;
                 },
-                Y = k => 26 + piano(k) * 54,
+                Y = k => 28 + piano(k) * 56,
                 classe = k => (p.guarda?.includes(k) ? (p.scambia ? 'girato' : 'trovato') : p.qui === k ? 'nuovo' : ''),
-                sotto = 26 + (piani - 1) * 54 + 40,
-                c = Math.min(38, (LARGO - 20) / Math.max(1, n)),
-                x0 = (LARGO - c * n) / 2;
+                sotto = Y(pieno - 1) + 38,
+                c = Math.min(46, (LARGO - 20) / pieno),
+                x0 = (LARGO - c * pieno) / 2;
             q.conti([
                 ['elementi', String(n)],
-                ['piani', String(n ? piani : 0)],
+                ['piani', String(n ? piano(n - 1) + 1 : 0)],
                 [
                     'usciti finora',
                     passi
@@ -70,21 +71,21 @@ export function apri(q) {
                         sv(
                             'g',
                             { class: `nodo-albero ${classe(k)}` },
-                            sv('circle', { cx: X(k), cy: Y(k), r: 16 }),
-                            sv('text', { x: X(k), y: Y(k) + 5 }, x)
+                            sv('circle', { cx: X(k), cy: Y(k), r: 19 }),
+                            sv('text', { x: X(k), y: Y(k) + 6 }, x)
                         )
                     ),
                     p.v.map((x, k) =>
                         sv(
                             'g',
                             { class: `cella-fila ${classe(k)}` },
-                            sv('rect', { x: x0 + k * c + 1, y: sotto, width: c - 2, height: 28, rx: 5 }),
-                            sv('text', { x: x0 + (k + 0.5) * c, y: sotto + 19 }, x),
-                            sv('text', { x: x0 + (k + 0.5) * c, y: sotto + 42, class: 'indice' }, k)
+                            sv('rect', { x: x0 + k * c + 1, y: sotto, width: c - 2, height: 32, rx: 5 }),
+                            sv('text', { x: x0 + (k + 0.5) * c, y: sotto + 22 }, x),
+                            sv('text', { x: x0 + (k + 0.5) * c, y: sotto + 50, class: 'indice' }, k)
                         )
                     )
                 ],
-                alto: sotto + 50,
+                alto: sotto + 62,
                 bene: Boolean(p.fine),
                 frase: frase(p)
             };

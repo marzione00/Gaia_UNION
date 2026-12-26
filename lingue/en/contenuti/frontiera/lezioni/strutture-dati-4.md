@@ -40,7 +40,7 @@ The maximum cannot have children, which would have to be larger than it. So it l
 :::
 
 ::: laboratorio strutture
-{"vista":"mucchio","scelte":[{"nome":"arrivals and departures","mosse":[9,5,7,2,8,"togli",3,"togli"]},{"nome":"all going up","mosse":[7,6,5,4,3,2,1]},{"nome":"sorting with the heap","mosse":[4,1,3,2,"togli","togli","togli","togli"]}]}
+{"vista":"mucchio","scelte":[{"nome":"arrivals and departures","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"all going up","mosse":[7,6,5,4,3,2,1],"passo":0},{"nome":"sorting with the heap","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":0}]}
 ---
 Look at the tree and the row of boxes together: the left child of place $k$ is at $2k+1$. When the minimum is removed, who takes its place, and why precisely the last?
 :::
@@ -72,9 +72,9 @@ A **union-find** structure keeps a division of $n$ objects into groups. `find(x)
 Two devices keep it low. The root of the **smaller** group is hung under that of the larger. While climbing to look for the root, every node met is **reattached** directly to it.
 
 ::: laboratorio strutture
-{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"as it comes","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"the small under the large","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE"]},{"nome":"shortening the road","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE"]}]}
+{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"as it comes","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"the small under the large","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE","HD"]},{"nome":"shortening the road","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE","HD"]}]}
 ---
-In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become?
+In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become? The last link, between $H$ and $D$, is useless: what does it change all the same in the third case?
 :::
 
 ::: legge The trees of the groups are low

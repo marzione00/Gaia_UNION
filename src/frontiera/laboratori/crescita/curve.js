@@ -24,6 +24,24 @@ const APICI = [...'⁰¹²³⁴⁵⁶⁷⁸⁹'],
             ? `più di ${dieci(Math.floor(Math.log10(v)))}`
             : numero(v, v < 10 ? 1 : 0).replace(/\B(?=(\d{3})+$)/g, '\u202f');
 
+/** I nomi accanto alle curve. Chi arriva al bordo destro lo ha di fianco, a distanza dagli altri; chi esce in alto lo ha
+ * nel punto in cui esce. Ogni curva è `{ nome, tinta, f }`, con `f` già nelle unità degli assi. */
+function nomiAccanto(P, curve) {
+    const scritta = (x, y, { nome, tinta }, fuori) =>
+            sv('text', { x, y, class: `nome-curva ${fuori ? 'di-fianco' : ''} tinta-${tinta}` }, nome),
+        dentro = curve.filter(c => c.f(P.x1) <= P.y1).sort((a, b) => a.f(P.x1) - b.f(P.x1)),
+        escono = curve.filter(c => !dentro.includes(c));
+    let sotto = Infinity;
+    return [
+        dentro.map(c => scritta(P.destra + 7, (sotto = Math.min(sotto - 17, P.Y(c.f(P.x1)) + 5)), c, true)),
+        escono.map(c => {
+            let [a, b] = [P.x0, P.x1];
+            for (let k = 0; k < 40; k++) c.f((a + b) / 2) > P.y1 ? (b = (a + b) / 2) : (a = (a + b) / 2);
+            return scritta(P.X(a) - 8, P.alto + 16, c, false);
+        })
+    ];
+}
+
 export function apri(q) {
     const { conf } = q;
     let { n, logaritmi } = conf,
@@ -50,7 +68,7 @@ export function apri(q) {
                     else accese.delete(k);
                     q.mostra();
                 });
-                c.classList.add(`tinta-${i % 6}`);
+                c.classList.add(`tinta-${i}`);
                 return c;
             })
         );
@@ -74,9 +92,12 @@ export function apri(q) {
                                   Math.min(18, Math.log10(Math.max(...[...accese].map(k => CRESCITE[k].f(n))) || 10))
                               )
                           ],
-                          { sinistra: 52 }
+                          { sinistra: 52, destra: LARGO - 62 }
                       )
-                    : new Piano([1, n], [0, alto], { sinistra: 68, destra: LARGO - 30 });
+                    : new Piano([1, n], [0, alto], { sinistra: 60, destra: LARGO - 62 });
+            const curve = Object.keys(CRESCITE).flatMap((k, tinta) =>
+                accese.has(k) ? [{ nome: NOMI[k], tinta, f: x => L(CRESCITE[k].f(logaritmi ? 10 ** x : x)) }] : []
+            );
             tabella.replaceChildren(
                 el(
                     'thead',
@@ -84,7 +105,7 @@ export function apri(q) {
                     el(
                         'tr',
                         {},
-                        ['costo', 'passi con questo n', 'n in un secondo'].map(t => el('th', { scope: 'col' }, t))
+                        ['costo', 'con questo n', 'in un secondo'].map(t => el('th', { scope: 'col' }, t))
                     )
                 ),
                 el(
@@ -121,33 +142,8 @@ export function apri(q) {
                               ])
                           ]
                         : P.assi({ nx: 5, ny: 5 }),
-                    P.dentro(
-                        Object.keys(CRESCITE).map(
-                            (k, i) =>
-                                accese.has(k) &&
-                                P.curva(
-                                    x => L(CRESCITE[k].f(logaritmi ? 10 ** x : x)),
-                                    `curva-crescita tinta-${i % 6}`,
-                                    { salto: 9 }
-                                )
-                        )
-                    ),
-                    Object.keys(CRESCITE).map((k, i) => {
-                        const y = L(CRESCITE[k].f(n));
-                        return (
-                            accese.has(k) &&
-                            y <= P.y1 &&
-                            sv(
-                                'text',
-                                {
-                                    x: P.destra - 4,
-                                    y: Math.max(P.alto + 14, P.Y(y) - 6),
-                                    class: `nome-curva tinta-${i % 6}`
-                                },
-                                NOMI[k]
-                            )
-                        );
-                    })
+                    P.dentro(curve.map(c => P.curva(c.f, `curva-crescita tinta-${c.tinta}`, { salto: 9 }))),
+                    nomiAccanto(P, curve)
                 ],
                 alto: 316,
                 bene: false,

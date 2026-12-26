@@ -263,7 +263,7 @@ In un giro nel piano due tratti $a\to b$ e $c\to d$ si incrociano in un punto $x
 :::
 ::: esercizio Senza scorciatoie, nessuna garanzia ¦ Without shortcuts, no guarantee [avanzato]
 Un **ciclo hamiltoniano** di un grafo è un giro che tocca ogni nodo una volta sola, usando soltanto archi del grafo. Decidere se esiste è un problema per cui nessuno conosce un metodo veloce. Supponi che esista una $\rho$-approssimazione veloce per i giri con distanze **qualunque**. Costruisci distanze che le facciano decidere se un grafo ha un ciclo hamiltoniano. Che cosa concludi?
-@ A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only arcs of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
+@ A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only edges of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
 >>> soluzione
 **Le distanze.** Fra due nodi collegati nel grafo $1$, fra gli altri $\rho n+1$.
 @ **The distances.** Between two nodes connected in the graph $1$, between the others $\rho n+1$.

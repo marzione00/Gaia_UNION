@@ -40,7 +40,7 @@ Il massimo non può avere figli, che dovrebbero essere più grandi di lui. Sta q
 :::
 
 ::: laboratorio strutture
-{"vista":"mucchio","scelte":[{"nome":"arrivi e partenze","mosse":[9,5,7,2,8,"togli",3,"togli"]},{"nome":"tutti in salita","mosse":[7,6,5,4,3,2,1]},{"nome":"ordinare con il mucchio","mosse":[4,1,3,2,"togli","togli","togli","togli"]}]}
+{"vista":"mucchio","scelte":[{"nome":"arrivi e partenze","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"tutti in salita","mosse":[7,6,5,4,3,2,1],"passo":0},{"nome":"ordinare con il mucchio","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":0}]}
 ---
 Guarda insieme l'albero e la fila di caselle: il figlio di sinistra del posto $k$ sta in $2k+1$. Quando si toglie il minimo, chi prende il suo posto, e perché proprio l'ultimo?
 :::
@@ -72,9 +72,9 @@ Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `
 Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appende sotto quella del più grande. Salendo a cercare la radice, ogni nodo incontrato si **riattacca** direttamente a lei.
 
 ::: laboratorio strutture
-{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"come capita","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"il piccolo sotto il grande","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE"]},{"nome":"accorciando la strada","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE"]}]}
+{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"come capita","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"il piccolo sotto il grande","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE","HD"]},{"nome":"accorciando la strada","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE","HD"]}]}
 ---
-Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero?
+Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero? L'ultimo legame, fra $H$ e $D$, è inutile: che cosa cambia lo stesso nel terzo caso?
 :::
 
 ::: legge Gli alberi dei gruppi sono bassi

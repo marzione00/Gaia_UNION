@@ -101,6 +101,27 @@
         system-ui,
         sans-serif;
 }
+/* una riga lunga scorre insieme al suo fondo; sul telefono il margine dei numeri si stringe */
+.lab-programma .lab-codice li {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+}
+@media (max-width: 560px) {
+    .lab-programma .lab-codice li {
+        padding-right: 8px;
+    }
+    .lab-programma .lab-codice li::before {
+        width: 20px;
+        padding-right: 9px;
+    }
+    .libro .lab-programma .lab-codice code {
+        font-size: 13px;
+    }
+    .lab-programma .visite {
+        margin-left: 10px;
+    }
+}
 /* strutture */
 .lab-piano .casella-hash {
     fill: #0f1a2f;
@@ -142,8 +163,11 @@
 .lab-piano .chiave-hash.nuova text {
     fill: #08111f;
 }
+.lab-piano :is(.cella-fila, .nodo-albero) text {
+    font-size: 16.5px;
+}
 .lab-piano .cella-fila text.indice {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 400;
     fill: #8c9ab2;
 }
@@ -161,7 +185,7 @@
     stroke-width: 1.6;
 }
 .lab-piano .nodo-albero text.stretto {
-    font-size: 11.5px;
+    font-size: 13px;
 }
 .lab-piano .nodo-albero.qui circle {
     fill: #1d3a68;
@@ -252,6 +276,15 @@
         sans-serif;
     fill: var(--t);
     text-anchor: end;
+}
+.lab-piano text.nome-curva.di-fianco {
+    text-anchor: start;
+}
+.lab-crescita .tinta-6 {
+    --t: #e6d96a;
+}
+.lab-crescita table.lab-righe :is(th, td) {
+    padding-inline: 8px;
 }
 .lab-curve .lab-spunta {
     color: var(--t);
