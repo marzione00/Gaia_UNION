@@ -157,16 +157,16 @@ for e in range(4):
                 w[i] = (w[i] + s) % q
             v = closest(w)
             trials, right, doubtful = trials + 1, right + (v == [(3, 2)]), doubtful + (len(v) > 1)
-    print(e, "errors: right", right, "doubtful", doubtful, "out of", trials)
+    print("errors", e, "right", right, "doubtful", doubtful, "out of", trials)
 
 p, g, a, b = 23, 5, 9, 14
 A, B = pow(g, a, p), pow(g, b, p)
 print(A, B, pow(B, a, p), pow(A, b, p))
 >>> uscita
-0 errors: right 1 doubtful 0 out of 1
-1 errors: right 36 doubtful 0 out of 36
-2 errors: right 540 doubtful 0 out of 540
-3 errors: right 288 doubtful 3672 out of 4320
+errors 0 right 1 doubtful 0 out of 1
+errors 1 right 36 doubtful 0 out of 36
+errors 2 right 540 doubtful 0 out of 540
+errors 3 right 288 doubtful 3672 out of 4320
 11 13 3 3
 ```
 

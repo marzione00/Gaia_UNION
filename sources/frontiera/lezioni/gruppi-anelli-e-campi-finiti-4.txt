@@ -165,16 +165,16 @@ for e in range(4):
                 w[i] = (w[i] + s) % q
             v = ⟦vicine¦closest⟧(w)
             ⟦prove, giuste, dubbie = prove + 1, giuste + (v == [(3, 2)]), dubbie¦trials, right, doubtful = trials + 1, right + (v == [(3, 2)]), doubtful⟧ + (len(v) > 1)
-    print(e, "⟦errori: giuste¦errors: right⟧", ⟦giuste, "dubbie", dubbie, "su", prove¦right, "doubtful", doubtful, "out of", trials⟧)
+    print("⟦errori¦errors⟧", e, "⟦giuste¦right⟧", ⟦giuste, "dubbie", dubbie, "su", prove¦right, "doubtful", doubtful, "out of", trials⟧)
 
 p, g, a, b = 23, 5, 9, 14
 A, B = pow(g, a, p), pow(g, b, p)
 print(A, B, pow(B, a, p), pow(A, b, p))
 >>> uscita
-⟦0 errori: giuste 1 dubbie 0 su 1¦0 errors: right 1 doubtful 0 out of 1⟧
-⟦1 errori: giuste 36 dubbie 0 su 36¦1 errors: right 36 doubtful 0 out of 36⟧
-⟦2 errori: giuste 540 dubbie 0 su 540¦2 errors: right 540 doubtful 0 out of 540⟧
-⟦3 errori: giuste 288 dubbie 3672 su 4320¦3 errors: right 288 doubtful 3672 out of 4320⟧
+⟦errori 0 giuste 1 dubbie 0 su 1¦errors 0 right 1 doubtful 0 out of 1⟧
+⟦errori 1 giuste 36 dubbie 0 su 36¦errors 1 right 36 doubtful 0 out of 36⟧
+⟦errori 2 giuste 540 dubbie 0 su 540¦errors 2 right 540 doubtful 0 out of 540⟧
+⟦errori 3 giuste 288 dubbie 3672 su 4320¦errors 3 right 288 doubtful 3672 out of 4320⟧
 11 13 3 3
 ```
 Fino a due errori la risposta è sempre giusta. Con tre, quasi sempre c'è un dubbio fra più rette, e in alcuni casi vince quella sbagliata.

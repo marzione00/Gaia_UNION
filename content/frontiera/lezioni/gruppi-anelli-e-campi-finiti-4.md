@@ -157,16 +157,16 @@ for e in range(4):
                 w[i] = (w[i] + s) % q
             v = vicine(w)
             prove, giuste, dubbie = prove + 1, giuste + (v == [(3, 2)]), dubbie + (len(v) > 1)
-    print(e, "errori: giuste", giuste, "dubbie", dubbie, "su", prove)
+    print("errori", e, "giuste", giuste, "dubbie", dubbie, "su", prove)
 
 p, g, a, b = 23, 5, 9, 14
 A, B = pow(g, a, p), pow(g, b, p)
 print(A, B, pow(B, a, p), pow(A, b, p))
 >>> uscita
-0 errori: giuste 1 dubbie 0 su 1
-1 errori: giuste 36 dubbie 0 su 36
-2 errori: giuste 540 dubbie 0 su 540
-3 errori: giuste 288 dubbie 3672 su 4320
+errori 0 giuste 1 dubbie 0 su 1
+errori 1 giuste 36 dubbie 0 su 36
+errori 2 giuste 540 dubbie 0 su 540
+errori 3 giuste 288 dubbie 3672 su 4320
 11 13 3 3
 ```
 
