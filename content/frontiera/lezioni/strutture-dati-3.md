@@ -260,7 +260,7 @@ Dopo una rotazione che cosa è rimasto uguale?
 ::: domanda Trenta o trecento
 Un albero AVL passa da un milione a un miliardo di chiavi. Quanto cresce il numero massimo di piani?
 ( ) Raddoppia. | Per raddoppiare servirebbero mille miliardi di chiavi.
-(x) Di circa $14$: da $28$ a $43$. | $1{,}44\cdot\log_2 1000\approx14{,}4$.
+(x) Di circa $14$: da $28$ a $42$. | $1{,}44\cdot\log_2 1000\approx14{,}4$.
 ( ) Di mille volte. | L'altezza segue il logaritmo delle chiavi.
 :::
 

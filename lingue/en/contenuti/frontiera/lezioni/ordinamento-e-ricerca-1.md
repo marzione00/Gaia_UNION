@@ -45,7 +45,7 @@ To know that the first is the smallest it must compare it with all the others, $
 Compare the two counters in the four cases. For insertion, count in your head the pairs in which a larger number comes before a smaller one: what do you notice?
 :::
 
-The number of misplaced pairs is $9$ in the second case, $1$ in the third, $15$ in the fourth. Insertion works **exactly** in proportion to the disorder.
+The number of misplaced pairs is $9$ in the second case, $1$ in the third, $15$ in the fourth. The counter of moves shows twice as many, because every exchange of neighbours writes two boxes. Insertion works **exactly** in proportion to the disorder.
 
 ## The formalism {#formalismo}
 

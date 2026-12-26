@@ -260,7 +260,7 @@ After a rotation what has stayed the same?
 ::: domanda Thirty or three hundred
 An AVL tree goes from a million to a billion keys. How much does the maximum number of levels grow?
 ( ) It doubles. | To double, a thousand billion keys would be needed.
-(x) By about $14$: from $28$ to $43$. | $1.44\cdot\log_2 1000\approx14.4$.
+(x) By about $14$: from $28$ to $42$. | $1.44\cdot\log_2 1000\approx14.4$.
 ( ) A thousand times. | The height follows the logarithm of the keys.
 :::
 

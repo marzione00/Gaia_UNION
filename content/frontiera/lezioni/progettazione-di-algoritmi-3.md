@@ -40,7 +40,7 @@ Un cammino minimo tocca ogni nodo al più una volta, quindi ha al più $5$ archi
 :::
 
 ::: laboratorio progetto
-{"vista":"cammini","da":"A","scelte":[{"nome":"un arco negativo","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]]},{"nome":"euro, dollari, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
+{"vista":"cammini","scelte":[{"nome":"un arco negativo","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]],"da":"A"},{"nome":"euro, dollari, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
 ---
 Nel primo grafo, quante volte cambia il cartello di $D$, e perché? Nel secondo i pesi sono $-100\ln$ del cambio, arrotondati: che cosa succede al cartello dell'euro?
 :::

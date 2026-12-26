@@ -72,7 +72,7 @@ Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `
 Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appende sotto quella del più grande. Salendo a cercare la radice, ogni nodo incontrato si **riattacca** direttamente a lei.
 
 ::: laboratorio strutture
-{"vista":"gruppi","nomi":"ABCDEFGH","legami":["AB","CD","EF","GH","AC","EG","AE"],"scelte":[{"nome":"come capita","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"il piccolo sotto il grande","basso":true,"accorcia":false},{"nome":"accorciando la strada","basso":true,"accorcia":true}]}
+{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"come capita","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"il piccolo sotto il grande","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE"]},{"nome":"accorciando la strada","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE"]}]}
 ---
 Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero?
 :::

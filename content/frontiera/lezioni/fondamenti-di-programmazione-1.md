@@ -218,22 +218,22 @@ Dimostra che un programma che usa soltanto assegnamenti, `if` e cicli `for` su `
 
 ::: domanda Che cosa resta nella lavagna
 Dopo `x = 10`, `y = x * 2`, `x = 1`, quanto vale `y`?
-( ) $2$ | `y` ricorda il numero calcolato, e ha dimenticato la formula.
-(x) $20$ | Il calcolo è avvenuto quando `x` valeva $10$, una volta per tutte.
 ( ) Resta indefinito. | Ogni nome assegnato ha sempre un valore preciso.
+(x) $20$ | Il calcolo è avvenuto quando `x` valeva $10$, una volta per tutte.
+( ) $2$ | `y` ricorda il numero calcolato, e ha dimenticato la formula.
 :::
 
 ::: domanda L'ultima lettura
 Un ciclo `while` esegue il suo blocco sette volte. Quante volte ha guardato la condizione?
+( ) Una. | Con una sola lettura sarebbe un `if`.
 ( ) Sette. | Manca la lettura che ha trovato la condizione falsa.
 (x) Otto. | Sette volte vera, e una falsa che ha fatto uscire.
-( ) Una. | Con una sola lettura sarebbe un `if`.
 :::
 
 ::: domanda Provare un programma
 Un programma trova il massimo di una lista. Quale prova dice di più, dopo averne fatta una con numeri a caso?
-( ) La stessa lista in un altro ordine. | Aiuta poco: tocca le stesse strade del programma.
 ( ) Una lista molto più lunga, sempre a caso. | Ripete la situazione già provata.
+( ) La stessa lista in un altro ordine. | Aiuta poco: tocca le stesse strade del programma.
 (x) Una lista di soli numeri negativi. | È un caso di natura diversa, e scopre una partenza sbagliata.
 :::
 

@@ -218,22 +218,22 @@ Prove that a program that uses only assignments, `if` and `for` loops over `rang
 
 ::: domanda What remains on the whiteboard
 After `x = 10`, `y = x * 2`, `x = 1`, what is `y` worth?
-( ) $2$ | `y` remembers the number calculated, and has forgotten the formula.
+( ) It stays without a value. | Every assigned name always has a precise value.
 (x) $20$ | The calculation took place when `x` was $10$, once and for all.
-( ) It stays undefined. | Every assigned name always has a precise value.
+( ) $2$ | `y` remembers the number calculated, and has forgotten the formula.
 :::
 
 ::: domanda The last reading
 A `while` loop runs its block seven times. How many times has it looked at the condition?
+( ) One. | With a single reading it would be an `if`.
 ( ) Seven. | The reading that found the condition false is missing.
 (x) Eight. | Seven times true, and one false that made it leave.
-( ) One. | With a single reading it would be an `if`.
 :::
 
 ::: domanda Trying a program
 A program finds the maximum of a list. Which test says more, after one with random numbers has been made?
-( ) The same list in another order. | It helps little: it touches the same roads of the program.
 ( ) A much longer list, still random. | It repeats the situation already tested.
+( ) The same list in another order. | It helps little: it touches the same roads of the program.
 (x) A list of negative numbers only. | It is a case of a different nature, and reveals a wrong start.
 :::
 

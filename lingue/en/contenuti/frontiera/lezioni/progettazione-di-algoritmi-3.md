@@ -40,7 +40,7 @@ A shortest path touches every node at most once, so it has at most $5$ arcs, and
 :::
 
 ::: laboratorio progetto
-{"vista":"cammini","da":"A","scelte":[{"nome":"a negative arc","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]]},{"nome":"euros, dollars, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
+{"vista":"cammini","scelte":[{"nome":"a negative arc","nodi":{"A":[0,50],"B":[35,5],"C":[35,95],"D":[70,50],"E":[100,50]},"archi":[["D","E",2],["B","D",-3],["C","D",5],["C","B",1],["A","B",4],["A","C",2]],"da":"A"},{"nome":"euros, dollars, yen","nodi":{"€":[10,50],"$":[60,5],"¥":[90,90]},"archi":[["€","$",-10],["$","¥",-501],["¥","€",510]],"da":"€"}]}
 ---
 In the first graph, how many times does the sign of $D$ change, and why? In the second the weights are $-100\ln$ of the rate, rounded: what happens to the sign of the euro?
 :::

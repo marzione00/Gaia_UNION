@@ -236,7 +236,7 @@ Dimostra che un programma che usa soltanto assegnamenti, `if` e cicli `for` su `
 Dopo `x = 10`, `y = x * 2`, `x = 1`, quanto vale `y`?
 @ After `x = 10`, `y = x * 2`, `x = 1`, what is `y` worth?
 ( ) Resta indefinito. | Ogni nome assegnato ha sempre un valore preciso.
-@ It stays undefined. | Every assigned name always has a precise value.
+@ It stays without a value. | Every assigned name always has a precise value.
 (x) $20$ | Il calcolo è avvenuto quando `x` valeva $10$, una volta per tutte.
 @ $20$ | The calculation took place when `x` was $10$, once and for all.
 ( ) $2$ | `y` ricorda il numero calcolato, e ha dimenticato la formula.

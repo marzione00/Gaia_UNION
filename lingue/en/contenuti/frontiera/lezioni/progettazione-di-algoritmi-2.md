@@ -36,7 +36,7 @@ A knapsack carries $8$ kg. Objects: tent $4$ kg, value $10$; stove $3$ kg, $7$; 
 ( ) Tent and book.
 ( ) Tent, stove and book.
 >>> esito
-Rope and stove weigh $8$ kg and are worth $18$; tent and stove $17$. The greedy method by value per kilo takes tent ($2.5$) and stove ($2.33$) and stops at $17$. All three of the last choice weigh $9$ kg: too much.
+Rope and stove weigh $8$ kg and are worth $18$; tent and stove $17$. The greedy method by value per kilo takes tent ($2.5$) and stove ($2.33$) and stops at $17$. The three objects of the last choice weigh $9$ kg: too much.
 :::
 
 ::: laboratorio progetto

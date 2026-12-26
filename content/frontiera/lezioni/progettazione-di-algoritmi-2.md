@@ -36,7 +36,7 @@ Uno zaino porta $8$ kg. Oggetti: tenda $4$ kg, valore $10$; fornello $3$ kg, $7$
 ( ) Tenda e libro.
 ( ) Tenda, fornello e libro.
 >>> esito
-Corda e fornello pesano $8$ kg e valgono $18$; tenda e fornello $17$. Il goloso per valore al chilo prende tenda ($2{,}5$) e fornello ($2{,}33$) e si ferma a $17$. Tutti e tre gli ultimi pesano $9$ kg: troppo.
+Corda e fornello pesano $8$ kg e valgono $18$; tenda e fornello $17$. Il goloso per valore al chilo prende tenda ($2{,}5$) e fornello ($2{,}33$) e si ferma a $17$. I tre oggetti dell'ultima scelta pesano $9$ kg: troppo.
 :::
 
 ::: laboratorio progetto

@@ -45,7 +45,7 @@ Per sapere che il primo è il più piccolo deve confrontarlo con tutti gli altri
 Confronta i due contatori nei quattro casi. Per l'inserimento, conta a mente le coppie in cui un numero più grande sta prima di uno più piccolo: che cosa noti?
 :::
 
-Il numero di coppie fuori posto è $9$ nel secondo caso, $1$ nel terzo, $15$ nel quarto. L'inserimento lavora **esattamente** in proporzione al disordine.
+Il numero di coppie fuori posto è $9$ nel secondo caso, $1$ nel terzo, $15$ nel quarto. Il contatore degli spostamenti segna il doppio, perché ogni scambio fra vicini scrive due caselle. L'inserimento lavora **esattamente** in proporzione al disordine.
 
 ## Il formalismo {#formalismo}
 

@@ -76,7 +76,7 @@ Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `
 Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appende sotto quella del più grande. Salendo a cercare la radice, ogni nodo incontrato si **riattacca** direttamente a lei.
 @ Two devices keep it low. The root of the **smaller** group is hung under that of the larger. While climbing to look for the root, every node met is **reattached** directly to it.
 ::: laboratorio strutture
-{"vista":"gruppi","nomi":"ABCDEFGH","legami":["AB","CD","EF","GH","AC","EG","AE"],"scelte":[{"nome":"⟦come capita¦as it comes⟧","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"⟦il piccolo sotto il grande¦the small under the large⟧","basso":true,"accorcia":false},{"nome":"⟦accorciando la strada¦shortening the road⟧","basso":true,"accorcia":true}]}
+{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"⟦come capita¦as it comes⟧","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"⟦il piccolo sotto il grande¦the small under the large⟧","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE"]},{"nome":"⟦accorciando la strada¦shortening the road⟧","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE"]}]}
 ---
 Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero?
 @ In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become?

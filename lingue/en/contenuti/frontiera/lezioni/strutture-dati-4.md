@@ -72,7 +72,7 @@ A **union-find** structure keeps a division of $n$ objects into groups. `find(x)
 Two devices keep it low. The root of the **smaller** group is hung under that of the larger. While climbing to look for the root, every node met is **reattached** directly to it.
 
 ::: laboratorio strutture
-{"vista":"gruppi","nomi":"ABCDEFGH","legami":["AB","CD","EF","GH","AC","EG","AE"],"scelte":[{"nome":"as it comes","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"the small under the large","basso":true,"accorcia":false},{"nome":"shortening the road","basso":true,"accorcia":true}]}
+{"vista":"gruppi","nomi":"ABCDEFGH","scelte":[{"nome":"as it comes","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"the small under the large","basso":true,"accorcia":false,"legami":["AB","CD","EF","GH","AC","EG","AE"]},{"nome":"shortening the road","basso":true,"accorcia":true,"legami":["AB","CD","EF","GH","AC","EG","AE"]}]}
 ---
 In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become?
 :::
