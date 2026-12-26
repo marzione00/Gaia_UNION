@@ -330,3 +330,117 @@ def ramidicopertura(en):
     it += [scritta(176, 178, T(en, 'tutti coperti', 'all covered'), 'force3', 14)]
     it += [freccia(430, 34, 430, 150, 'force4', 2.4, parte='k'), scritta(446, 98, 'k', 'force4', 18, parte='k')]
     return dict(w=464, h=190, items=it)
+
+
+@fig
+def lavagna(en):
+    # una memoria di sei caselle con la testina e lo stato: i tre numeri che contano le situazioni
+    it = caselle(120, 60, 44, '011010', 'force2', 22, parte='c')
+    it += [
+        freccia(274, 146, 274, 108, 'force', 2.8, parte='p'),
+        scritta(286, 142, T(en, 'testina', 'head'), 'force', 14, a='start', parte='p'),
+    ]
+    it += [freccia(120, 44, 384, 44, 'force2', 2), freccia(384, 44, 120, 44, 'force2', 2)]
+    it += [scritta(252, 32, T(en, 's caselle', 's cells'), 'force2', 15, parte='c')]
+    it += [riquadro(20, 58, 68, 48, 'force3', 2.4, parte='q'), scritta(54, 90, 'q', 'force3', 22, parte='q')]
+    it += [scritta(54, 126, T(en, 'stato', 'state'), 'force3', 14, parte='q')]
+    return dict(w=400, h=156, items=it)
+
+
+@fig
+def maggioranza(en):
+    # la legge binomiale con 21 prove che sbagliano una volta su tre: a destra gli errori sono la maggioranza
+    k, p, x0, basso, passo = 21, 1 / 3, 26, 150, 19
+    it = [linea(x0 - 6, basso, x0 + passo * (k + 1), basso, c='ax', w=1.8)]
+    for j in range(k + 1):
+        alta = math.comb(k, j) * p**j * (1 - p) ** (k - j) * 640
+        colore, parte = ('force4', 'e') if 2 * j > k else ('force2', 'p')
+        x = x0 + passo * j
+        it += [
+            dict(
+                t='poly',
+                pts=[
+                    [x, basso],
+                    [x, round(basso - max(alta, 0.6), 1)],
+                    [x + 14, round(basso - max(alta, 0.6), 1)],
+                    [x + 14, basso],
+                ],
+                close=True,
+                c=colore,
+                fill=colore,
+                w=1,
+                parte=parte,
+            )
+        ]
+        if j % 3 == 0:
+            it += [scritta(x + 7, basso + 18, str(j), 'muted', 12)]
+    it += [linea(x0 + passo * 11 - 3, 30, x0 + passo * 11 - 3, basso + 4, c='force', w=2.2, dash=[5, 4], parte='k')]
+    it += [
+        scritta(
+            x0 + passo * 11 + 6,
+            42,
+            T(en, 'da 11 errori in su', 'from 11 errors up'),
+            'force4',
+            14,
+            a='start',
+            parte='e',
+        )
+    ]
+    it += [
+        scritta(
+            x0 + passo * 11 + 6,
+            62,
+            T(en, 'la maggioranza sbaglia', 'the majority is wrong'),
+            'force4',
+            14,
+            a='start',
+            parte='e',
+        )
+    ]
+    it += [scritta(238, basso + 38, T(en, 'errori su 21 prove', 'errors out of 21 trials'), 'muted', 13)]
+    return dict(w=460, h=196, items=it)
+
+
+@fig
+def mezzastrada(en):
+    # il cammino da a a b, diviso a metà a ogni livello, e la colonna di ciò che si ricorda
+    it = []
+    for livello, (punti, colore) in enumerate(
+        ((('a', 'm', 'b'), 'force'), (('a', 'm′', 'm'), 'force2'), (('a', 'm″', 'm′'), 'force3'))
+    ):
+        y, larga = 32 + 56 * livello, (256, 166, 112)[livello]
+        xs = [24 + larga * t for t in (0, 0.5, 1)]
+        it += [
+            linea(xs[0] + 14, y, xs[1] - 16, y, c=colore, w=2.6, parte='r'),
+            linea(xs[1] + 16, y, xs[2] - 14, y, c='muted', w=2.2, dash=[5, 5]),
+        ]
+        for x, s in zip(xs, punti):
+            suo = dict(parte='m') if s.startswith('m') and x == xs[1] else {}
+            it += [scritta(x, y + 6, s, colore if suo else 'ax', 19, **suo)]
+    it += [riquadro(316, 12, 118, 152, 'ax', 2)]
+    it += [scritta(375, 184, T(en, 'da ricordare', 'to remember'), 'muted', 14)]
+    for k, (s, c) in enumerate((('a, b, m', 'force'), ('a, m, m′', 'force2'), ('a, m′, m″', 'force3'))):
+        it += [scritta(375, 38 + 56 * k, s, c, 17, parte='m')]
+        if k:
+            it += [linea(316, 12 + 50.7 * k, 434, 12 + 50.7 * k, c='muted', w=1.4)]
+    return dict(w=446, h=196, items=it)
+
+
+@fig
+def sedicicammini(en):
+    # i pesi degli otto cammini verso 0 e degli otto verso 1: frecce in su e in giù, a destra la somma
+    it = []
+    for k, (piu, meno) in enumerate(((6, 2), (4, 4))):
+        y = 58 + 92 * k
+        it += [scritta(22, y + 7, str(k), 'ax', 22), linea(44, y, 312, y, c='muted', w=1.2)]
+        for j in range(piu + meno):
+            su, x = j < piu, 62 + 32 * j
+            it += [
+                freccia(x, y, x, y - 30 if su else y + 30, 'force2' if su else 'force4', 3, parte='p' if su else 'm')
+            ]
+        it += [scritta(338, y + 7, '=', 'muted', 20)]
+        if piu > meno:
+            it += [linea(362, y, 426, y, c='muted', w=1.2), freccia(394, y, 394, y - 46, 'force3', 5)]
+        else:
+            it += [scritta(394, y + 8, '0', 'force3', 24)]
+    return dict(w=442, h=196, items=it)
