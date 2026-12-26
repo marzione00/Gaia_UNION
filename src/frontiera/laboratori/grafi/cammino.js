@@ -42,7 +42,7 @@ export function mostra(G, passi, i, conf, q) {
             : p.nodo === null
               ? 'La partenza dista zero, gli altri infinito. Tocca un nodo per partire da lì.'
               : p.migliorati.length
-                ? `${G.nomi[p.nodo]} è il più vicino fra gli aperti, a ${p.distanza[p.nodo]}: chi ci guadagna a passare di qui: ${p.migliorati.map(k => G.nomi[k]).join(', ')}.`
-                : `${G.nomi[p.nodo]} è il più vicino fra gli aperti, a ${p.distanza[p.nodo]}: passando di qui nessuno ci guadagna.`
+                ? `${G.nomi[p.nodo]} è il più vicino fra gli aperti, a ${p.distanza[p.nodo]}. Passando di qui si accorcia la strada verso ${p.migliorati.map(k => G.nomi[k]).join(', ')}.`
+                : `${G.nomi[p.nodo]} è il più vicino fra gli aperti, a ${p.distanza[p.nodo]}. Passando di qui nessuna strada si accorcia.`
     };
 }

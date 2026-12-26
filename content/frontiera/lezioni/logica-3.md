@@ -249,6 +249,6 @@ Si moltiplicano i primi $k$ numeri primi e si aggiunge $1$. Il numero $N$ ottenu
 
 **Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Circuiti, programmi, rompicapi](unit:logica-4), [Una fila di tessere](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Circuiti, programmi, rompicapi](unit:logica-4), [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
 
 **Per approfondire**: M. Aigner e G. Ziegler, *Proofs from THE BOOK*; G. Pólya, *Come risolvere i problemi di matematica*.

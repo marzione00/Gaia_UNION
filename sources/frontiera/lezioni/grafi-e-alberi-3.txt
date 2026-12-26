@@ -1,0 +1,347 @@
+unit: grafi-e-alberi-3
+titolo: Visitare, collegare, colorare ¦ Visiting, connecting, colouring
+sottotitolo: Due modi di esplorare una rete, uno di collegarla spendendo il meno possibile, uno di dividerla senza conflitti ¦ Two ways of exploring a network, one of connecting it at the lowest cost, one of dividing it without conflicts
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Fuori dal labirinto ¦ Out of the maze
+Sei in un labirinto al buio, con un gessetto. Vedi soltanto il corridoio in cui ti trovi e i suoi incroci. Come ti muovi per essere sicuro di trovare l'uscita, se esiste? E se hai con te molti amici, disposti a esplorare insieme, come vi organizzate per trovare l'uscita **più vicina**?
+@ You are in a maze in the dark, with a piece of chalk. You see only the corridor you are in and its junctions. How do you move to be sure of finding the exit, if there is one? And if you have many friends with you, willing to explore together, how do you organise yourselves to find the **nearest** exit?
+:::
+Sull'intera mappa l'occhio trova la strada in un attimo. Un programma si trova sempre nel labirinto: conosce un nodo e l'elenco dei suoi vicini. Gli serve un metodo che raggiunga tutti, eviti di girare in tondo e prima o poi finisca. I due modi di muoversi del problema, da soli e in gruppo, sono i due algoritmi più usati sui grafi. Gli altri due di questa lezione collegano una rete al minor costo e dividono i nodi in gruppi senza conflitti.
+@ On the whole map the eye finds the road in an instant. A program is always inside the maze: it knows one node and the list of its neighbours. It needs a method that reaches everyone, avoids going round in circles, and sooner or later ends. The two ways of moving of the problem, alone and in a group, are the two most used algorithms on graphs. The other two of this lesson connect a network at the lowest cost and divide the nodes into groups without conflicts.
+
+# idea
+::: idea Una lista di posti da vedere ¦ A list of places to see
+Ogni visita tiene un elenco di nodi **scoperti e ancora da visitare**. Se ne prende uno, lo si segna, e si aggiungono i suoi vicini nuovi. Se si prende sempre **il più vecchio** dell'elenco, l'esplorazione si allarga a cerchi: è la visita **in ampiezza**. Se si prende **l'ultimo arrivato**, si va fino in fondo a una strada e poi si torna indietro: è la visita **in profondità**.
+@ Every visit keeps a list of nodes **discovered and still to be visited**. One is taken, marked, and its new neighbours are added. If we always take **the oldest** in the list, the exploration widens in circles: it is the **breadth-first** visit. If we take **the latest arrival**, we go to the end of one road and then turn back: it is the **depth-first** visit.
+:::
+Un sasso cade in uno stagno e l'onda raggiunge prima i punti vicini, poi quelli lontani. La visita in ampiezza si comporta così: al tempo $1$ tocca i nodi a distanza $1$, al tempo $2$ quelli a distanza $2$.
+@ A stone falls into a pond and the wave reaches the near points first, then the far ones. The breadth-first visit behaves like this: at time $1$ it touches the nodes at distance $1$, at time $2$ those at distance $2$.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'onda avanza in tutte le direzioni insieme. L'algoritmo visita un nodo alla volta, e simula l'onda tenendo i nodi in fila.
+@ The wave advances in all directions at once. The algorithm visits one node at a time, and simulates the wave by keeping the nodes in a queue.
+- L'onda percorre spazio. Qui la distanza è il numero di archi, lunghi o corti che siano. Quando le lunghezze contano serve un altro metodo, quello della prossima lezione.
+@ The wave covers space. Here the distance is the number of edges, long or short as they may be. When lengths count another method is needed, that of the next lesson.
+
+# esperimento
+::: previsione Fasce orarie ¦ Time slots
+Una scuola ha $200$ esami da fissare. Due esami con uno studente in comune devono stare in fasce diverse, e ogni esame è in conflitto con al più quattro altri. Quante fasce bastano **di sicuro**?
+@ A school has $200$ exams to schedule. Two exams with a student in common must be in different slots, and every exam is in conflict with at most four others. How many slots are **certainly** enough?
+( ) $2$
+@ $2$
+( ) $4$
+@ $4$
+(x) $5$
+@ $5$
+( ) $50$
+@ $50$
+>>> esito
+Si fissano gli esami uno dopo l'altro, in qualunque ordine. Quando tocca a un esame, i suoi conflitti occupano al più quattro fasce, e fra cinque ne resta sempre una libera. Il numero totale degli esami è irrilevante. A volte ne bastano meno, e scoprire quante meno è una domanda molto più difficile.
+@ The exams are fixed one after the other, in any order. When an exam's turn comes, its conflicts occupy at most four slots, and among five there is always a free one. The total number of exams is irrelevant. Sometimes fewer are enough, and finding out how many fewer is a much harder question.
+:::
+::: laboratorio grafi
+{"vista":"visita","da":"A","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["C","F"],["B","E"],["D","E"],["D","G"],["D","F"],["E","G"],["F","G"],["F","H"],["G","H"]],"scelte":[{"nome":"⟦La città¦The town⟧","da":"A"},{"nome":"⟦Due isole¦Two islands⟧","da":"A","archi":[["A","B"],["A","C"],["B","C"],["B","D"],["C","D"],["E","F"],["E","G"],["F","H"],["G","H"]]}]}
+---
+Fai la visita in ampiezza e scrivi l'ordine dei nodi, poi quella in profondità. Quali archi vengono usati nei due casi, e quanti sono? Tocca $H$ per partire da lì: i numeri accanto ai nodi sono le distanze. Poi passa alle due isole.
+@ Do the breadth-first visit and write down the order of the nodes, then the depth-first one. Which edges are used in the two cases, and how many are they? Touch $H$ to start from there: the numbers beside the nodes are the distances. Then move to the two islands.
+:::
+Le due visite toccano gli stessi nodi e usano entrambe sette archi, un albero di copertura ciascuna. L'albero dell'ampiezza è basso e largo, quello della profondità lungo e sottile. Con due isole la visita si ferma quando ha esaurito la propria: è il modo più semplice per sapere se una rete è connessa.
+@ The two visits touch the same nodes and both use seven edges, a spanning tree each. The breadth-first tree is low and wide, the depth-first one long and thin. With two islands the visit stops when it has exhausted its own: it is the simplest way of knowing whether a network is connected.
+::: laboratorio grafi
+{"vista":"colori","ordine":"nome","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"archi":[["A","B"],["A","D"],["B","D"],["B","C"],["D","E"],["B","E"],["C","E"],["C","F"],["E","F"]],"scelte":[{"nome":"⟦Sei esami¦Six exams⟧","ordine":"nome"},{"nome":"⟦Tre coppie¦Three pairs⟧","ordine":"nome","nodi":{"A":[14,2],"B":[86,2],"C":[14,50],"D":[86,50],"E":[14,98],"F":[86,98]},"archi":[["A","D"],["A","F"],["C","B"],["C","F"],["E","B"],["E","D"]]}]}
+---
+Ogni colore è una fascia oraria. Procedi per nome e conta i colori, poi ricomincia dal nodo più collegato. Nel secondo disegno i nodi a sinistra sono in conflitto soltanto con quelli a destra: quanti colori servirebbero, e quanti ne usa il procedimento?
+@ Every colour is a time slot. Proceed by name and count the colours, then start again from the most connected node. In the second drawing the nodes on the left are in conflict only with those on the right: how many colours would be needed, and how many does the procedure use?
+:::
+Nel primo grafo l'ordine alfabetico spende quattro colori, quello per grado tre. Nel secondo ne basterebbero due, sinistra e destra, e il procedimento ne usa tre in entrambi i casi. Scegliere bene a ogni passo può portare a un risultato finale mediocre.
+@ In the first graph the alphabetical order spends four colours, the one by degree three. In the second two would be enough, left and right, and the procedure uses three in both cases. Choosing well at every step can lead to a mediocre final result.
+
+# formalismo
+**Visita in ampiezza** da un nodo $s$. Si tiene una **fila**: si entra in coda, si esce dalla testa.
+@ **Breadth-first visit** from a node $s$. We keep a **queue**: one enters at the back, leaves from the front.
+1. Si segna $s$ con distanza $0$ e lo si mette in fila.
+@ 1. Mark $s$ with distance $0$ and put it in the queue.
+2. Si toglie il primo nodo $v$ della fila.
+@ 2. Take the first node $v$ out of the queue.
+3. Ogni vicino di $v$ ancora senza segno riceve distanza $d(v)+1$, ricorda di essere arrivato da $v$, e va in coda.
+@ 3. Every neighbour of $v$ still without a mark receives distance $d(v)+1$, remembers having come from $v$, and goes to the back.
+4. Si torna al punto 2 finché la fila è vuota.
+@ 4. Go back to step 2 until the queue is empty.
+Per la **visita in profondità** si sostituisce la fila con una **pila**, da cui esce l'ultimo entrato. Lo stesso effetto si ottiene con una funzione che visita un nodo e chiama se stessa su ogni vicino nuovo.
+@ For the **depth-first visit** the queue is replaced by a **stack**, from which the last to enter leaves. The same effect is obtained with a function that visits a node and calls itself on every new neighbour.
+::: lettura Le onde di una visita in ampiezza ¦ The waves of a breadth-first visit
+{{fig:ondate}}
+---
+$$|\,d(v)-d(w)\,|\le1\;\text{ ⟦per ogni arco¦for every edge⟧ }vw\qquad\parte{t}{n-1=7}$$
+[d] $0,1,2,3$ : gli strati: i nodi con la stessa distanza da $A$
+@ the layers: the nodes at the same distance from $A$
+[t] $7$ : gli archi dell'albero, quelli che hanno scoperto un nodo nuovo
+@ the edges of the tree, those that discovered a new node
+[x] $vw$ : gli altri archi, che restano dentro uno strato o uniscono due strati consecutivi
+@ the other edges, which stay inside a layer or join two consecutive layers
+:::
+::: legge Che cosa garantisce una visita ¦ What a visit guarantees
+- Le due visite toccano tutti e soli i nodi raggiungibili da $s$, con un lavoro proporzionale a $n+m$.
+@ - Both visits touch all and only the nodes reachable from $s$, with work proportional to $n+m$.
+- Nella visita in ampiezza $d(v)$ è la distanza di $v$ da $s$, e risalendo i «da chi sono arrivato» si legge un cammino più corto.
+@ - In the breadth-first visit $d(v)$ is the distance of $v$ from $s$, and going back along the "whom I came from" we read a shortest path.
+:::
+**Collegare al minor costo.** In un grafo pesato si cerca l'albero di copertura con la somma dei pesi più piccola. L'algoritmo di Joseph Kruskal ordina gli archi dal meno costoso, poi li esamina uno per volta: prende quelli che uniscono due gruppi separati, scarta quelli che chiuderebbero un ciclo.
+@ **Connecting at the lowest cost.** In a weighted graph we look for the spanning tree with the smallest sum of weights. Joseph Kruskal's algorithm sorts the edges from the cheapest, then examines them one at a time: it takes those that join two separate groups, discards those that would close a cycle.
+::: definizione Colorazione ¦ Colouring
+Una **colorazione** assegna un colore a ogni nodo in modo che due nodi vicini abbiano colori diversi. Il minor numero di colori possibile è il **numero cromatico** $\chi(G)$.
+@ A **colouring** assigns a colour to every node so that two adjacent nodes have different colours. The smallest possible number of colours is the **chromatic number** $\chi(G)$.
+:::
+::: legge Due garanzie ¦ Two guarantees
+- L'algoritmo di Kruskal trova un albero di copertura di costo minimo.
+@ - Kruskal's algorithm finds a spanning tree of minimum cost.
+- Colorando i nodi in un ordine qualsiasi, ognuno con il primo colore libero, bastano $\Delta+1$ colori, dove $\Delta$ è il grado massimo.
+@ - Colouring the nodes in any order, each with the first free colour, $\Delta+1$ colours are enough, where $\Delta$ is the maximum degree.
+:::
+I procedimenti di questo tipo si chiamano **golosi**: a ogni passo prendono ciò che sembra meglio e non ci ripensano. Per l'albero minimo la golosità dà sempre il risultato migliore. Per i colori dà soltanto un risultato accettabile. Distinguere i due casi richiede una dimostrazione.
+@ Procedures of this kind are called **greedy**: at every step they take what looks best and do not think again. For the minimum tree greed always gives the best result. For colours it gives only an acceptable result. Telling the two cases apart requires a proof.
+Una visita risolve anche altre domande. Se durante l'ampiezza un arco unisce due nodi dello stesso strato, il grafo ha un ciclo dispari, quindi manca di una divisione in due squadre. In un grafo orientato senza giri, la visita in profondità dà un **ordine dei lavori** in cui ogni compito viene dopo quelli da cui dipende: è ciò che fa un programma che installa pacchetti.
+@ A visit also settles other questions. If during the breadth-first visit an edge joins two nodes of the same layer, the graph has an odd cycle, hence it cannot be divided into two teams. In a directed graph without loops, the depth-first visit gives an **order of the jobs** in which every task comes after those it depends on: it is what a program that installs packages does.
+::: approfondimento Quattro colori ¦ Four colours
+Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che quattro colori bastavano sempre perché due contee confinanti fossero diverse. Una carta è un grafo planare: ogni regione un nodo, ogni confine un arco. Dimostrare che quattro colori bastano per **ogni** carta richiese più di un secolo e molte prove sbagliate. Nel 1976 Kenneth Appel e Wolfgang Haken ridussero il problema a quasi duemila configurazioni e le fecero controllare da un computer, per oltre mille ore. Fu il primo grande teorema con una parte che nessuno aveva letto, e aprì una discussione su che cosa sia una dimostrazione. Nel 2005 Georges Gonthier ne scrisse una versione verificata riga per riga da un programma, l'assistente Coq. Che ne bastino cinque si dimostra invece in una pagina.
+@ In 1852 Francis Guthrie, colouring a map of the English counties, noticed that four colours were always enough for two bordering counties to be different. A map is a planar graph: every region a node, every border an edge. Proving that four colours are enough for **every** map took more than a century and many wrong proofs. In 1976 Kenneth Appel and Wolfgang Haken reduced the problem to almost two thousand configurations and had them checked by a computer, for over a thousand hours. It was the first great theorem with a part that nobody had read, and it opened a discussion on what a proof is. In 2005 Georges Gonthier wrote a version verified line by line by a program, the assistant Coq. That five are enough is instead proved in one page.
+:::
+
+# dimostrazione
+**L'ampiezza trova le distanze.** I nodi escono dalla fila in ordine di distanza, dalla più piccola alla più grande. Infatti chi entra ha una distanza in più di chi sta uscendo, e tutti quelli già in fila hanno l'una o l'altra. Supponiamo che per qualche nodo il numero assegnato sia sbagliato, e prendiamo il più vicino a $s$ fra questi, $w$, con distanza vera $k$. Il suo predecessore $v$ su un cammino più corto ha distanza vera $k-1$ e numero giusto. Quando $v$ esce dalla fila, $w$ riceve $k$, oppure lo aveva già ricevuto da un nodo uscito prima, quindi con un numero al più $k$. Un numero più piccolo della distanza vera è impossibile, perché descrive un cammino che esiste. $\square$
+@ **Breadth-first finds the distances.** The nodes leave the queue in order of distance, from the smallest to the largest. Indeed whoever enters has a distance one more than whoever is leaving, and all those already in the queue have one or the other. Suppose that for some node the assigned number is wrong, and take the closest to $s$ among these, $w$, with true distance $k$. Its predecessor $v$ on a shortest path has true distance $k-1$ and the right number. When $v$ leaves the queue, $w$ receives $k$, or had already received it from a node that left earlier, hence with a number at most $k$. A number smaller than the true distance is impossible, because it describes a path that exists. $\square$
+**Kruskal trova il minimo.** Diciamo buono un insieme di archi contenuto in qualche albero minimo. L'insieme vuoto è buono. Sia $S$ buono, contenuto nell'albero minimo $T$, e sia $e$ il prossimo arco preso. Se $e$ sta in $T$, tutto bene. Altrimenti $T+e$ ha un ciclo. L'arco $e$ unisce due gruppi separati di $S$, quindi nel ciclo c'è un altro arco $f$ di $T$ che esce dal primo gruppo. Quell'arco era ancora disponibile, perciò costa almeno quanto $e$. Lo scambio $T+e-f$ è un albero, costa al più quanto $T$, e contiene $S$ con $e$: anche il nuovo insieme è buono. Alla fine l'insieme è un albero intero, dunque minimo. $\square$
+@ **Kruskal finds the minimum.** Call good a set of edges contained in some minimum tree. The empty set is good. Let $S$ be good, contained in the minimum tree $T$, and let $e$ be the next edge taken. If $e$ is in $T$, all is well. Otherwise $T+e$ has a cycle. Edge $e$ joins two separate groups of $S$, hence in the cycle there is another edge $f$ of $T$ leaving the first group. That edge was still available, therefore it costs at least as much as $e$. The swap $T+e-f$ is a tree, costs at most as much as $T$, and contains $S$ with $e$: the new set is good too. In the end the set is a whole tree, hence minimum. $\square$
+**I colori.** Quando tocca a un nodo, i suoi vicini già colorati sono al più $\Delta$. Fra $\Delta+1$ colori almeno uno è libero. $\square$
+@ **The colours.** When a node's turn comes, its neighbours already coloured are at most $\Delta$. Among $\Delta+1$ colours at least one is free. $\square$
+
+# esempi
+::: esempio Una visita con la fila scritta ¦ A visit with the queue written out
+La città del laboratorio ha gli archi $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
+@ The town of the laboratory has the edges $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
+| Esce | Entrano | Fila | Distanza dei nuovi |
+@ | Leaves | Enter | Queue | Distance of the new |
+| --- | --- | --- | --- |
+@ | --- | --- | --- | --- |
+| $A$ | $B,C$ | $B,C$ | $1$ |
+@ | $A$ | $B,C$ | $B,C$ | $1$ |
+| $B$ | $D,E$ | $C,D,E$ | $2$ |
+@ | $B$ | $D,E$ | $C,D,E$ | $2$ |
+| $C$ | $F$ | $D,E,F$ | $2$ |
+@ | $C$ | $F$ | $D,E,F$ | $2$ |
+| $D$ | $G$ | $E,F,G$ | $3$ |
+@ | $D$ | $G$ | $E,F,G$ | $3$ |
+| $E$ | nessuno | $F,G$ | |
+@ | $E$ | none | $F,G$ | |
+| $F$ | $H$ | $G,H$ | $3$ |
+@ | $F$ | $H$ | $G,H$ | $3$ |
+**Il cammino.** $H$ è arrivato da $F$, $F$ da $C$, $C$ da $A$: tre archi, $A\,C\,F\,H$.
+@ **The path.** $H$ came from $F$, $F$ from $C$, $C$ from $A$: three edges, $A\,C\,F\,H$.
+:::
+::: esempio Collegare sei paesi ¦ Connecting six towns
+Costi: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
+@ Costs: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
+**In ordine di costo.** $BD\,1$ si prende. $AD\,2$ e $CE\,2$ si prendono. $EF\,3$ si prende. I gruppi ora sono $\{A,B,D\}$ e $\{C,E,F\}$.
+@ **In order of cost.** $BD\,1$ is taken. $AD\,2$ and $CE\,2$ are taken. $EF\,3$ is taken. The groups are now $\{A,B,D\}$ and $\{C,E,F\}$.
+**Uno scarto.** $AB\,4$ unisce due nodi dello stesso gruppo: si scarta.
+@ **A discard.** $AB\,4$ joins two nodes of the same group: it is discarded.
+**L'ultimo.** $BC\,5$ unisce i due gruppi. Cinque archi per sei nodi, costo $1+2+2+3+5=13$.
+@ **The last.** $BC\,5$ joins the two groups. Five edges for six nodes, cost $1+2+2+3+5=13$.
+:::
+::: esempio Sette esami in tre fasce ¦ Seven exams in three slots
+Conflitti: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. Quante fasce servono?
+@ Conflicts: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. How many slots are needed?
+**Dal basso.** $A,B,C$ sono in conflitto a due a due: ne servono almeno $3$.
+@ **From below.** $A,B,C$ are in conflict two by two: at least $3$ are needed.
+**Dall'alto.** In ordine: $A\,1$, $B\,2$, $C\,3$, $D\,2$, $E\,1$, $F\,1$, $G\,3$. Tre bastano.
+@ **From above.** In order: $A\,1$, $B\,2$, $C\,3$, $D\,2$, $E\,1$, $F\,1$, $G\,3$. Three are enough.
+**La risposta.** $\chi=3$. Il procedimento goloso da solo dice «al più tre»; il triangolo dice «almeno tre». Servono tutti e due.
+@ **The answer.** $\chi=3$. The greedy procedure alone says "at most three"; the triangle says "at least three". Both are needed.
+:::
+Il programma esce da un labirinto con la visita in ampiezza, collega i sei paesi, e prova tutti gli ordini possibili per colorare le tre coppie.
+@ The program leaves a maze with the breadth-first visit, connects the six towns, and tries all the possible orders for colouring the three pairs.
+```python Fila, gruppi, colori ¦ Queue, groups, colours
+from collections import Counter, deque
+from itertools import permutations
+
+⟦mappa¦maze⟧ = ["#########", "#A..#...#", "###.#.#.#", "#.....#.#", "#.###.#.#", "#...#..B#", "#########"]
+⟦posto¦place⟧ = {c: (r, k) for r, ⟦riga¦row⟧ in enumerate(⟦mappa¦maze⟧) for k, c in enumerate(⟦riga¦row⟧) if c in "AB"}
+⟦fila, da¦queue, origin⟧ = deque([⟦posto¦place⟧["A"]]), {⟦posto¦place⟧["A"]: None}
+while ⟦fila¦queue⟧:
+    r, k = ⟦fila¦queue⟧.popleft()
+    for v in ((r + 1, k), (r - 1, k), (r, k + 1), (r, k - 1)):
+        if ⟦mappa¦maze⟧[v[0]][v[1]] != "#" and v not in ⟦da¦origin⟧:
+            ⟦da¦origin⟧[v] = (r, k)
+            ⟦fila¦queue⟧.append(v)
+⟦via, v¦way, v⟧ = [], ⟦da¦origin⟧[⟦posto¦place⟧["B"]]
+while ⟦da¦origin⟧[v]:
+    ⟦via¦way⟧.append(v)
+    v = ⟦da¦origin⟧[v]
+for r, ⟦riga¦row⟧ in enumerate(⟦mappa¦maze⟧):
+    print("".join("o" if (r, k) in ⟦via¦way⟧ else c for k, c in enumerate(⟦riga¦row⟧)))
+print("⟦passi¦steps⟧:", len(⟦via¦way⟧) + 1)
+
+⟦costi¦costs⟧ = {"AB": 4, "AD": 2, "BD": 1, "BC": 5, "DE": 8, "BE": 6, "CE": 2, "CF": 6, "EF": 3}
+⟦gruppo, presi¦group, taken⟧ = {v: v for v in "ABCDEF"}, []
+for a, b in sorted(⟦costi¦costs⟧, key=⟦costi¦costs⟧.get):
+    if ⟦gruppo¦group⟧[a] != ⟦gruppo¦group⟧[b]:
+        ⟦presi¦taken⟧.append(a + b)
+        ⟦vecchio¦old⟧ = ⟦gruppo¦group⟧[a]
+        ⟦gruppo¦group⟧ = {v: ⟦gruppo¦group⟧[b] if g == ⟦vecchio¦old⟧ else g for v, g in ⟦gruppo¦group⟧.items()}
+print(*⟦presi¦taken⟧, sum(⟦costi¦costs⟧[a] for a in ⟦presi¦taken⟧))
+
+⟦conflitti¦conflicts⟧ = {"A": "DF", "B": "CE", "C": "BF", "D": "AE", "E": "BD", "F": "AC"}
+def ⟦colori¦colours⟧(⟦ordine¦order⟧):
+    c = {}
+    for v in ⟦ordine¦order⟧:
+        c[v] = min(set(range(6)) - {c.get(u) for u in ⟦conflitti¦conflicts⟧[v]})
+    return max(c.values()) + 1
+print(Counter(map(⟦colori¦colours⟧, permutations("ABCDEF"))))
+>>> uscita
+#########
+#Aoo#...#
+###o#.#.#
+#..ooo#.#
+#.###o#.#
+#...#ooB#
+#########
+⟦passi: 10¦steps: 10⟧
+BD AD CE EF BC 13
+Counter({2: 480, 3: 240})
+```
+Su $720$ ordini, $480$ arrivano ai due colori indispensabili e $240$ ne sprecano uno. L'ordine giusto esiste sempre; trovarlo è la parte difficile.
+@ Out of $720$ orders, $480$ reach the two indispensable colours and $240$ waste one. The right order always exists; finding it is the hard part.
+
+# errori
+::: errore Segnare i nodi quando escono dalla fila ¦ Marking the nodes when they leave the queue
+Un nodo va segnato **quando entra**. Se si aspetta l'uscita, nel frattempo altri vicini lo rimettono in fila, e in un grafo fitto la fila si riempie di copie.
+@ A node must be marked **when it enters**. If we wait for it to leave, meanwhile other neighbours put it back in the queue, and in a dense graph the queue fills with copies.
+:::
+::: errore Cercare la strada più veloce con l'ampiezza ¦ Looking for the fastest road with breadth-first
+L'ampiezza minimizza il numero di archi. Se ogni arco ha un tempo diverso, tre autostrade possono battere un solo sentiero.
+@ Breadth-first minimises the number of edges. If every edge has a different time, three motorways can beat a single track.
+:::
+::: errore Fidarsi della golosità senza una dimostrazione ¦ Trusting greed without a proof
+Per l'albero minimo l'argomento dello scambio funziona. Per i colori, per il resto in monete, per lo zaino da riempire, il passo migliore adesso può costare caro dopo.
+@ For the minimum tree the swap argument works. For colours, for change in coins, for a knapsack to be filled, the best step now can cost dearly later.
+:::
+
+# esercizi
+::: esercizio Distanze da un altro nodo ¦ Distances from another node [base]
+Nel grafo dei sei paesi, ignorando i costi, fai la visita in ampiezza partendo da $F$. Scrivi l'ordine e le distanze.
+@ In the graph of the six towns, ignoring the costs, do the breadth-first visit starting from $F$. Write the order and the distances.
+>>> soluzione
+**Primo strato.** I vicini di $F$ sono $C$ ed $E$: distanza $1$.
+@ **First layer.** The neighbours of $F$ are $C$ and $E$: distance $1$.
+---
+**Secondo strato.** Da $C$ si scopre $B$, da $E$ si scopre $D$: distanza $2$.
+@ **Second layer.** From $C$ we discover $B$, from $E$ we discover $D$: distance $2$.
+---
+**Terzo strato.** Da $B$ si scopre $A$: distanza $3$. L'ordine è $F,C,E,B,D,A$.
+@ **Third layer.** From $B$ we discover $A$: distance $3$. The order is $F,C,E,B,D,A$.
+:::
+::: esercizio Un albero di costo minimo ¦ A minimum-cost tree [base]
+Collega cinque nodi con i costi $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Quale arco viene scartato, e quanto si spende?
+@ Connect five nodes with the costs $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Which edge is discarded, and how much is spent?
+>>> soluzione
+**In ordine.** $AC\,1$, $BC\,2$ presi. $AB\,3$ chiuderebbe il triangolo: scartato. $DE\,4$ preso. $BD\,5$ unisce i due gruppi: preso.
+@ **In order.** $AC\,1$, $BC\,2$ taken. $AB\,3$ would close the triangle: discarded. $DE\,4$ taken. $BD\,5$ joins the two groups: taken.
+---
+**Il costo.** $1+2+4+5=12$. Gli ultimi due archi restano senza esame, perché quattro archi bastano a cinque nodi.
+@ **The cost.** $1+2+4+5=12$. The last two edges are left unexamined, because four edges are enough for five nodes.
+:::
+::: esercizio Due squadre ¦ Two teams [medio]
+Sei persone, e le coppie che litigano: $12,23,34,14,45,56,36$. Si possono fare due squadre senza litigi interni? Usa una visita in ampiezza da $1$. Che cosa cambia se litigano anche $1$ e $3$?
+@ Six people, and the pairs that quarrel: $12,23,34,14,45,56,36$. Can two teams be formed without internal quarrels? Use a breadth-first visit from $1$. What changes if $1$ and $3$ quarrel too?
+>>> soluzione
+**Gli strati.** $\{1\}$, $\{2,4\}$, $\{3,5\}$, $\{6\}$.
+@ **The layers.** $\{1\}$, $\{2,4\}$, $\{3,5\}$, $\{6\}$.
+---
+**Le squadre.** Strati pari $\{1,3,5\}$, strati dispari $\{2,4,6\}$. Nessun litigio cade dentro uno strato: si può.
+@ **The teams.** Even layers $\{1,3,5\}$, odd layers $\{2,4,6\}$. No quarrel falls inside a layer: it can be done.
+---
+**Con un litigio in più.** $1,2,3$ litigano a due a due, un ciclo di tre: due squadre sono impossibili, ne servono tre.
+@ **With one more quarrel.** $1,2,3$ quarrel two by two, a cycle of three: two teams are impossible, three are needed.
+:::
+::: esercizio Crescere da un nodo ¦ Growing from a node [medio]
+L'algoritmo di Robert Prim costruisce l'albero minimo a macchia d'olio: parte da un nodo e aggiunge ogni volta l'arco meno costoso che esce dalla macchia. Applicalo ai sei paesi partendo da $A$ e confronta con l'esempio. Perché il risultato ha lo stesso costo?
+@ Robert Prim's algorithm builds the minimum tree like a spreading stain: it starts from a node and adds each time the cheapest edge leaving the stain. Apply it to the six towns starting from $A$ and compare with the example. Why does the result have the same cost?
+>>> soluzione
+**I passi.** Da $A$: $AD\,2$. Da $\{A,D\}$: $DB\,1$. Da $\{A,B,D\}$ il meno costoso è $BC\,5$, contro $BE\,6$ e $DE\,8$. Poi $CE\,2$, infine $EF\,3$.
+@ **The steps.** From $A$: $AD\,2$. From $\{A,D\}$: $DB\,1$. From $\{A,B,D\}$ the cheapest is $BC\,5$, against $BE\,6$ and $DE\,8$. Then $CE\,2$, finally $EF\,3$.
+---
+**Il confronto.** Gli stessi cinque archi, in un altro ordine: $13$.
+@ **The comparison.** The same five edges, in another order: $13$.
+---
+**Il motivo.** Anche qui ogni arco è il meno costoso fra quelli che separano la macchia dal resto, e l'argomento dello scambio si ripete identico. Due alberi minimi hanno per definizione lo stesso costo. $\square$
+@ **The reason.** Here too every edge is the cheapest among those that separate the stain from the rest, and the swap argument is repeated identically. Two minimum trees have by definition the same cost. $\square$
+:::
+::: esercizio Quanto può sbagliare la golosità ¦ How wrong greed can be [avanzato]
+Un grafo ha $k$ nodi $a_1,\dots,a_k$ e $k$ nodi $b_1,\dots,b_k$; $a_i$ e $b_j$ sono vicini quando $i\neq j$, gli altri mai. Quanti colori servono? Quanti ne usa la golosità nell'ordine $a_1,b_1,a_2,b_2,\dots$? Dimostra infine che in ogni grafo esiste un ordine per cui la golosità usa esattamente $\chi(G)$ colori.
+@ A graph has $k$ nodes $a_1,\dots,a_k$ and $k$ nodes $b_1,\dots,b_k$; $a_i$ and $b_j$ are adjacent when $i\neq j$, the others never. How many colours are needed? How many does greed use in the order $a_1,b_1,a_2,b_2,\dots$? Finally prove that in every graph there is an order for which greed uses exactly $\chi(G)$ colours.
+>>> soluzione
+**Quanti servono.** Il grafo è bipartito: $2$ colori, uno per gli $a$ e uno per i $b$, se $k\ge2$.
+@ **How many are needed.** The graph is bipartite: $2$ colours, one for the $a$s and one for the $b$s, if $k\ge2$.
+---
+**Quanti ne usa.** Per induzione la coppia $i$ riceve il colore $i$. Infatti $a_i$ è vicino a $b_1,\dots,b_{i-1}$, che hanno i colori da $1$ a $i-1$, e prende $i$. Lo stesso vale per $b_i$. In tutto $k$ colori.
+@ **How many it uses.** By induction pair $i$ receives colour $i$. Indeed $a_i$ is adjacent to $b_1,\dots,b_{i-1}$, which have the colours from $1$ to $i-1$, and takes $i$. The same holds for $b_i$. In all $k$ colours.
+---
+**L'ordine buono.** Si prenda una colorazione con $\chi$ colori e si elenchino prima tutti i nodi di colore $1$, poi quelli di colore $2$, e così via.
+@ **The good order.** Take a colouring with $\chi$ colours and list first all the nodes of colour $1$, then those of colour $2$, and so on.
+---
+**Funziona.** Per induzione la golosità dà a un nodo del gruppo $j$ un colore al più $j$: fra i nodi già colorati, i suoi vicini stanno nei gruppi precedenti, perché nel proprio gruppo non ne ha, e usano colori al più $j-1$. $\square$
+@ **It works.** By induction greed gives a node of group $j$ a colour at most $j$: among the nodes already coloured, its neighbours are in the previous groups, because in its own group it has none, and they use colours at most $j-1$. $\square$
+:::
+
+# domande
+::: domanda Fila o pila ¦ Queue or stack
+In un gioco si cerca la soluzione con meno mosse. Quale visita conviene?
+@ In a game we look for the solution with fewest moves. Which visit is best?
+(x) In ampiezza: la prima volta che si raggiunge la soluzione è con il minor numero di mosse. | I nodi escono dalla fila in ordine di distanza.
+@ Breadth-first: the first time the solution is reached is with the fewest moves. | The nodes leave the queue in order of distance.
+( ) In profondità: arriva più lontano in meno tempo. | Trova una soluzione, spesso molto lunga.
+@ Depth-first: it goes further in less time. | It finds a solution, often a very long one.
+( ) Una qualsiasi: visitano gli stessi nodi. | Li visitano in ordini diversi, e l'ordine decide la lunghezza del cammino trovato.
+@ Either: they visit the same nodes. | They visit them in different orders, and the order decides the length of the path found.
+:::
+::: domanda Un arco costoso ¦ An expensive edge
+L'arco più costoso di una rete può stare nell'albero di costo minimo?
+@ Can the most expensive edge of a network be in the minimum-cost tree?
+( ) Mai: Kruskal prende i meno costosi. | Prende i meno costosi fra quelli utili, e l'ultimo utile può essere il più caro.
+@ Never: Kruskal takes the cheapest ones. | It takes the cheapest among the useful ones, and the last useful one may be the dearest.
+(x) Sì, quando è l'unico a collegare una parte della rete. | Senza di lui la rete si spezza, qualunque sia il prezzo.
+@ Yes, when it is the only one connecting a part of the network. | Without it the network splits, whatever the price.
+( ) Sì, se i costi sono tutti diversi. | Con costi diversi l'albero minimo è unico, e può lasciarlo fuori.
+@ Yes, if the costs are all different. | With different costs the minimum tree is unique, and may leave it out.
+:::
+::: domanda Che cosa prova una colorazione ¦ What a colouring proves
+Il procedimento goloso colora un grafo con $6$ colori. Che cosa si sa del numero cromatico?
+@ The greedy procedure colours a graph with $6$ colours. What do we know about the chromatic number?
+( ) È $6$. | Un altro ordine potrebbe usarne meno.
+@ It is $6$. | Another order might use fewer.
+(x) È al più $6$. | Una colorazione esibita dà un limite dall'alto; per quello dal basso serve un altro argomento.
+@ It is at most $6$. | A colouring exhibited gives a bound from above; for the one from below another argument is needed.
+( ) È almeno $6$. | Per dirlo servirebbero, per esempio, sei nodi tutti vicini fra loro.
+@ It is at least $6$. | To say so we would need, for example, six nodes all adjacent to one another.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Fila: ampiezza, distanze in numero di archi. Pila: profondità, strade fino in fondo.
+@ Queue: breadth-first, distances in number of edges. Stack: depth-first, roads to the end.
+- Una visita costa $n+m$ passi e dice anche se il grafo è connesso o bipartito.
+@ A visit costs $n+m$ steps and also says whether the graph is connected or bipartite.
+- Kruskal: gli archi dal meno costoso, saltando chi chiude un ciclo. Il risultato è il minimo.
+@ Kruskal: the edges from the cheapest, skipping whoever closes a cycle. The result is the minimum.
+- Colorare in modo goloso garantisce $\Delta+1$ colori; il minimo può essere molto più basso.
+@ Greedy colouring guarantees $\Delta+1$ colours; the minimum may be much lower.
+:::
+**Prima di questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+@ **Before this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Dopo questa lezione**: [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+@ **After this lesson**: [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Per approfondire**: T. Cormen, C. Leiserson, R. Rivest e C. Stein, *Introduzione agli algoritmi e strutture dati*, la parte sui grafi; R. Wilson, *Four Colors Suffice*.
+@ **Further reading**: T. Cormen, C. Leiserson, R. Rivest and C. Stein, *Introduction to Algorithms*, the part on graphs; R. Wilson, *Four Colors Suffice*.

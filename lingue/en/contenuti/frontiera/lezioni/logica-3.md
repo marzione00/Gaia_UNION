@@ -249,6 +249,6 @@ We multiply the first $k$ prime numbers and add $1$. The number $N$ obtained:
 
 **Before this lesson**: [Connectives and quantifiers](unit:logica-2).
 
-**After this lesson**: [Circuits, programs, puzzles](unit:logica-4), [A row of dominoes](unit:induzione-e-ricorrenze-1).
+**After this lesson**: [Circuits, programs, puzzles](unit:logica-4), [One layer at a time](unit:induzione-e-ricorrenze-1).
 
 **Further reading**: M. Aigner and G. Ziegler, *Proofs from THE BOOK*; G. Pólya, *How to Solve It*.

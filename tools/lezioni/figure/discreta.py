@@ -642,3 +642,137 @@ def rettaguasta(en):
         scritta(372, 140, '3 + 2x', 'force2', 17, parte='f'),
     ]
     return dict(w=420, h=256, items=it)
+
+
+def curva(x1, y1, x2, y2, piega, c='muted', w=2, **altro):
+    """Un tratto che si piega di lato di `piega` unità, per due archi fra gli stessi nodi."""
+    d = math.hypot(x2 - x1, y2 - y1)
+    mx, my = (x1 + x2) / 2 - (y2 - y1) / d * piega * 2, (y1 + y2) / 2 + (x2 - x1) / d * piega * 2
+    punti = []
+    for k in range(25):
+        t = k / 24
+        a, b, e = (1 - t) ** 2, 2 * t * (1 - t), t * t
+        punti.append([round(a * x1 + b * mx + e * x2, 1), round(a * y1 + b * my + e * y2, 1)])
+    return dict(t='poly', pts=punti, c=c, w=w, **altro)
+
+
+@fig
+def ponti(en):
+    terra = lambda x, y, w, h, s, tx, ty: [
+        dict(t='rect', p=[x, y, w, h], c='body', parte='n'),
+        riquadro(x, y, w, h, 'force2', 1.8, parte='n'),
+        scritta(tx, ty, s, 'force2', 17, parte='n'),
+    ]
+    it = [
+        *terra(8, 10, 192, 44, 'B', 32, 38),
+        *terra(8, 190, 192, 44, 'C', 32, 218),
+        *terra(28, 96, 84, 52, 'A', 70, 128),
+        *terra(148, 96, 52, 52, 'D', 174, 128),
+    ]
+    # i sette ponti: dalla mappa al disegno
+    for p in ([46, 54, 46, 96], [94, 54, 94, 96], [46, 148, 46, 190], [94, 148, 94, 190]):
+        it.append(dict(t='line', p=p, c='force', w=7, parte='a'))
+    for p in ([112, 122, 148, 122], [174, 54, 174, 96], [174, 148, 174, 190]):
+        it.append(dict(t='line', p=p, c='force', w=7, parte='a'))
+    A, B, C, D = (250, 122), (318, 34), (318, 210), (392, 122)
+    it += [
+        curva(*A, *B, 13, 'force', 3, parte='a'),
+        curva(*A, *B, -13, 'force', 3, parte='a'),
+        curva(*A, *C, 13, 'force', 3, parte='a'),
+        curva(*A, *C, -13, 'force', 3, parte='a'),
+        dict(t='line', p=[*A, *D], c='force', w=3, parte='a'),
+        dict(t='line', p=[*B, *D], c='force', w=3, parte='a'),
+        dict(t='line', p=[*C, *D], c='force', w=3, parte='a'),
+    ]
+    for (x, y), s in ((A, 'A'), (B, 'B'), (C, 'C'), (D, 'D')):
+        it += nodo(x, y, s, 'force2', 17, parte='n')
+    for x, y, s in ((224, 127, '5'), (348, 26, '3'), (348, 226, '3'), (392, 158, '3')):
+        it.append(scritta(x, y, s, 'force3', 17, parte='g'))
+    return dict(w=420, h=244, items=it)
+
+
+@fig
+def adiacenza(en):
+    posti = {1: (40, 60), 2: (40, 176), 3: (108, 118), 4: (150, 52), 5: (190, 118)}
+    archi = [(1, 2), (1, 3), (2, 3), (3, 4), (4, 5)]
+    it = []
+    for a, b in archi:
+        c, k, w = ('force', 'r', 3.4) if 3 in (a, b) else ('force2', 's', 2.4)
+        it.append(ramo(*posti[a], *posti[b], c, w, parte=k))
+    for v, (x, y) in posti.items():
+        k = 'r' if v == 3 else 'n'
+        it += nodo(x, y, str(v), 'force' if v == 3 else 'ax', 17, parte=k)
+    lato, ox, oy = 32, 240, 42
+    it.append(riquadro(ox - 2, oy + 2 * lato - 2, 5 * lato + 4, lato + 4, 'force', 2.6, parte='r'))
+    for i in range(1, 6):
+        it.append(scritta(ox - 14, oy + i * lato - 10, str(i), 'muted', 14))
+        it.append(scritta(ox + i * lato - 16, oy - 9, str(i), 'muted', 14))
+        for j in range(1, 6):
+            uno = (min(i, j), max(i, j)) in archi
+            c, k = ('force', 'r') if i == 3 else ('force2', 's')
+            casella = dict(parte=k) if uno else {}
+            it.append(
+                scritta(
+                    ox + j * lato - 16, oy + i * lato - 10, '1' if uno else '0', c if uno else 'muted', 17, **casella
+                )
+            )
+    it.append(scritta(ox + 5 * lato / 2, 232, '1 + 1 + 0 + 1 + 0 = 3', 'force', 15, parte='r'))
+    return dict(w=420, h=244, items=it)
+
+
+@fig
+def ondate(en):
+    posti = {'A': (46, 122), 'B': (150, 66), 'C': (150, 178)}
+    posti |= {'D': (262, 122), 'E': (262, 40), 'F': (262, 204), 'G': (374, 66), 'H': (374, 178)}
+    albero = ['AB', 'AC', 'BD', 'BE', 'CF', 'DG', 'FH']
+    altri = ['BC', 'CD', 'DE', 'DF', 'EG', 'FG', 'GH']
+    it = []
+    for k, x in enumerate((46, 150, 262, 374)):
+        it.append(dict(t='rect', p=[x - 32, 12, 64, 220], c='body', parte='d'))
+        it.append(scritta(x, 252, str(k), 'force3', 18, parte='d'))
+    for a in altri:
+        it.append(ramo(*posti[a[0]], *posti[a[1]], 'muted', 1.8, dash=True, parte='x'))
+    for a in albero:
+        it.append(ramo(*posti[a[0]], *posti[a[1]], 'force2', 3.2, parte='t'))
+    for v, (x, y) in posti.items():
+        it += nodo(x, y, v, 'force' if v == 'A' else 'force2', 17)
+    return dict(w=420, h=262, items=it)
+
+
+@fig
+def pagine(en):
+    posti = {
+        'A': (76, 122, 38, '32%'),
+        'B': (210, 44, 28, '18%'),
+        'C': (344, 122, 38, '32%'),
+        'D': (210, 204, 28, '18%'),
+    }
+    frecce = [('A', 'B', '½', 0), ('A', 'C', '½', -9), ('B', 'C', '1', 0), ('C', 'D', '½', 0)]
+    it = []
+
+    def freccia(da, a, quota, lato, c, k):
+        (x1, y1, r1, _), (x2, y2, r2, _) = posti[da], posti[a]
+        d = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / d, (y2 - y1) / d
+        x1, y1, x2, y2 = x1 + ux * r1, y1 + uy * r1 + lato, x2 - ux * (r2 + 4), y2 - uy * (r2 + 4) + lato
+        it.append(dict(t='arrow', p=[round(v, 1) for v in (x1, y1, x2, y2)], c=c, w=2.8, parte=k))
+        # la quota accanto alla freccia, dalla parte esterna
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        fuori = -13 if my < 122 else 22
+        it.append(
+            scritta(
+                round(mx + (0 if uy == 0 else math.copysign(8, mx - 210))), round(my + fuori), quota, c, 16, parte=k
+            )
+        )
+
+    for da, a, quota, lato in frecce:
+        freccia(da, a, quota, lato, 'force2', 'u')
+    freccia('C', 'A', '½', 9, 'force', 'i')
+    freccia('D', 'A', '1', 0, 'force', 'i')
+    for v, (x, y, r, parte) in posti.items():
+        k = dict(parte='c') if v == 'A' else {}
+        it.append(dict(t='circle', p=[x, y, r], c='body', **k))
+        it.append(dict(t='poly', pts=cerchio(x, y, r), close=True, c='force3' if v == 'A' else 'ax', w=2.4, **k))
+        it.append(scritta(x, y - 2, v, 'force3' if v == 'A' else 'ax', 18, **k))
+        it.append(scritta(x, y + 16, parte, 'force3' if v == 'A' else 'ax', 14, **k))
+    return dict(w=420, h=244, items=it)

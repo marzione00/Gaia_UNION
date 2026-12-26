@@ -153,9 +153,9 @@ export const LABORATORI = {
         stazione: 'logica',
         testo: 'Accendi e spegni le lettere di una formula, confronta due frasi, controlla se una conclusione segue dalle premesse.',
         banco: [
-            ['Una formula', 'logica-1'],
+            ['Una formula', 'logica-4'],
             ['Due formule a confronto', 'logica-3'],
-            ['Premesse e conclusione', 'logica-4']
+            ['Premesse e conclusione', 'logica-1']
         ],
         apri: () => import('./verita.js')
     },
@@ -223,10 +223,10 @@ export const LABORATORI = {
         testo: 'Cinque algoritmi sullo stesso disegno, un passo alla volta: visite, cammini, alberi, colori, percorsi.',
         banco: [
             ['Senza staccare la matita', 'grafi-e-alberi-1'],
-            ['Colori', 'grafi-e-alberi-2'],
-            ['Visite', 'grafi-e-alberi-3'],
-            ['Cammino più breve', 'grafi-e-alberi-4'],
-            ['Albero di costo minimo', 'grafi-e-alberi-4']
+            ['Albero di costo minimo', 'grafi-e-alberi-2'],
+            ['Visite', 'grafi-e-alberi-3', 'visita'],
+            ['Colori', 'grafi-e-alberi-3', 'colori'],
+            ['Cammino più breve', 'grafi-e-alberi-4']
         ],
         apri: () => import('./grafi.js')
     },
