@@ -1,6 +1,7 @@
 """Le figure di logica e matematica discreta (3.8.0)."""
 
 import math
+from itertools import combinations
 
 from .base import Piano, T, cerchio, fig
 
@@ -322,3 +323,94 @@ def rata(en):
         it.append(scritta(x(12 * k), oy + 20, str(k), 'muted', 14))
     it.append(scritta(ox + w / 2, oy + 40, T(en, 'anni', 'years'), 'muted', 14))
     return dict(w=420, h=236, items=it)
+
+
+@fig
+def quoziente(en):
+    ordini = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA']
+    it = []
+    for k, s in enumerate(ordini):
+        x, y = 20 + (k % 2) * 92, 22 + (k // 2) * 56
+        it.append(riquadro(x, y, 80, 40, 'force', 2, parte='f'))
+        it.append(scritta(x + 40, y + 27, ' '.join(s), 'force', 19, parte='f'))
+    it += [
+        dict(t='arrow', p=[204, 98, 276, 98], c='force3', w=3, parte='d'),
+        scritta(240, 82, ': 6', 'force3', 19, parte='d'),
+        dict(t='poly', pts=cerchio(338, 98, 52), close=True, c='force2', w=3, parte='g'),
+        scritta(338, 80, 'A', 'force2', 19, parte='g'),
+        scritta(316, 118, 'B', 'force2', 19, parte='g'),
+        scritta(360, 118, 'C', 'force2', 19, parte='g'),
+        scritta(106, 212, T(en, 'sei file', 'six lines'), 'force', 15, parte='f'),
+        scritta(338, 212, T(en, 'un gruppo solo', 'a single group'), 'force2', 15, parte='g'),
+    ]
+    return dict(w=420, h=224, items=it)
+
+
+@fig
+def sbarre(en):
+    fila = 'oo|o||oo'
+    colori = ['force', 'force2', 'force3', 'force4']
+    it, gusto = [], 0
+    for k, z in enumerate(fila):
+        x = 49 + k * 46
+        it.append(riquadro(x - 20, 40, 40, 56, 'muted', 1.2, parte='r'))
+        if z == 'o':
+            it.append(dict(t='circle', p=[x, 68, 14], c=colori[gusto], parte='p'))
+        else:
+            it.append(dict(t='line', p=[x, 46, x, 90], c='ax', w=5, parte='s'))
+            gusto += 1
+        it.append(scritta(x, 28, str(k + 1), 'muted', 13, parte='r'))
+    for g, (nome, quante) in enumerate(
+        zip(
+            T(en, ['limone', 'menta', 'caffè', 'fragola'], ['lemon', 'mint', 'coffee', 'strawberry']),
+            '2102',
+            strict=True,
+        )
+    ):
+        x = 60 + g * 100
+        it.append(scritta(x, 138, nome, colori[g], 16, parte='p'))
+        it.append(scritta(x, 164, quante, colori[g], 20, parte='p'))
+    return dict(w=420, h=180, items=it)
+
+
+@fig
+def saldi(en):
+    centri = [(152, 106, 'force'), (248, 106, 'force2'), (200, 188, 'force3')]
+    it = [dict(t='poly', pts=cerchio(x, y, 92), close=True, c=c, w=2.6, parte='u') for x, y, c in centri]
+    # per ogni tipo di zona: quante volte entra, quante esce, quante rientra
+    it += [scritta(x, y, '1', 'ax', 20, parte='u') for x, y in ((104, 92), (296, 92), (200, 248))]
+    for x, y in ((200, 66), (136, 168), (264, 168)):
+        it.append(scritta(x - 12, y + 4, '2', 'force', 17, parte='s'))
+        it.append(scritta(x + 12, y + 4, '−1', 'force4', 17, parte='d'))
+    it += [
+        scritta(174, 139, '3', 'force', 17, parte='s'),
+        scritta(198, 139, '−3', 'force4', 17, parte='d'),
+        scritta(225, 139, '+1', 'force3', 17, parte='t'),
+    ]
+    return dict(w=400, h=290, items=it)
+
+
+@fig
+def collaudi(en):
+    terne = list(combinations(range(5), 3))
+    lato, ox, oy = 28, 76, 30
+    it = [
+        scritta(ox + lato * 5, 18, T(en, 'dieci opzioni', 'ten options'), 'muted', 14),
+        scritta(38, oy + 19, T(en, 'prova 1', 'trial 1'), 'force3', 14, parte='z'),
+    ]
+    for r in range(5):
+        it.append(scritta(38, oy + (r + 1) * lato + 19, T(en, 'prova ', 'trial ') + str(r + 2), 'muted', 14))
+    for c, t in enumerate(terne):
+        x = ox + c * lato
+        it.append(riquadro(x + 2, oy + 2, lato - 4, lato - 4, 'force3', 1.6, parte='z'))
+        for r in range(5):
+            y = oy + (r + 1) * lato
+            if r in t:
+                # la riga comune alle prime due colonne è l'incontro 11
+                comune = c < 2 and r in terne[0] and r in terne[1]
+                colore, parte = ('force4', 'u') if comune else ('force', 'c')
+                it.append(dict(t='rect', p=[x + 2, y + 2, lato - 4, lato - 4], c=colore, parte=parte))
+            else:
+                it.append(riquadro(x + 2, y + 2, lato - 4, lato - 4, 'muted', 1.2))
+    it.append(riquadro(ox - 2, oy - 2, 2 * lato + 4, 6 * lato + 4, 'force4', 2.2, parte='u'))
+    return dict(w=380, h=210, items=it)
