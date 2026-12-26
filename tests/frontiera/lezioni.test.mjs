@@ -123,6 +123,40 @@ test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di
     assert.equal('lettura' in cleanState(JSON.parse(JSON.stringify(d))).preferences, false);
 });
 const apice = t => t.replaceAll("'", '’');
+/** Un programma, una tabella o un'interrogazione con un numero d'ordine al posto di ogni parola: due versioni con la stessa
+ * struttura diventano uguali. */
+function anonimo(valore, nomi, aParole) {
+    const numero = p => nomi.get(p) ?? nomi.set(p, `p${nomi.size}`).get(p),
+        testo = s =>
+            aParole
+                ? s.replace(/\s*#.*$/, '').replace(/'[^']*'|"[^"]*"|[\p{L}_][\p{L}\p{N}_]*/gu, numero)
+                : /\p{L}/u.test(s)
+                  ? numero(s)
+                  : s;
+    if (typeof valore === 'string') return testo(valore);
+    if (Array.isArray(valore)) return valore.map(v => anonimo(v, nomi, aParole));
+    if (!valore || typeof valore !== 'object') return valore;
+    return Object.fromEntries(Object.entries(valore).map(([k, v]) => [testo(k), anonimo(v, nomi, aParole)]));
+}
+const A_PAROLE = ['codice', 'sql', 'dipendenze'],
+    INTERE = ['base', 'colonne', 'partenza', 'tabella'];
+/** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi, quelli di righe e colonne, i
+ * commenti e le etichette dei programmi. */
+function senzaParole(riga) {
+    const nomi = new Map();
+    return JSON.stringify(
+        JSON.parse(
+            riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
+            (voce, v) => {
+                if (voce === 'nome') return undefined;
+                if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
+                const parole =
+                    ['x', 'y', 'nomi'].includes(voce) && Array.isArray(v) && v.some(s => typeof s === 'string');
+                return parole ? v.length : v;
+            }
+        )
+    );
+}
 const PERCORSO = [
     'problema',
     'idea',
@@ -139,6 +173,8 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         const it = leggiLezione(leggi(l.file)),
             en = leggiLezione(leggi(inglese(l.file)));
         assert.equal(it.meta.unit, l.id);
+        const { nome } = A.galassie.find(g => g.settori.some(s => s.stazioni.some(x => x.id === l.id.slice(0, -2))));
+        for (const x of [it, en]) assert.ok(x.meta.volume.startsWith(nome + ', '), `${l.id}: ${x.meta.volume}`);
         assert.equal(apice(it.meta.titolo), l.titolo);
         assert.equal(apice(en.meta.titolo), EN[l.titolo]);
         assert.deepEqual(
@@ -151,6 +187,8 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
             it.toc.map(t => t.id)
         );
         assert.deepEqual(en.livello, it.livello);
+        for (const f of [l.file, inglese(l.file)])
+            assert.equal(/^\|.*\n\n\|/m.test(leggi(f)), false, `${f}: una tabella spezzata da una riga vuota`);
         const formule = (leggi(l.file).match(/\$[^$\n]+\$/g) || []).length;
         assert.ok(
             Math.min(it.words, en.words) >= 1450 && it.words + formule >= 1800,
@@ -176,10 +214,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);
         uguali(
-            h =>
-                [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m =>
-                    m[1].replace(/&quot;nome&quot;:&quot;.*?&quot;/g, '').replaceAll('{,}', '.')
-                ),
+            h => [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m => senzaParole(m[1]).replaceAll('{,}', '.')),
             'laboratori'
         );
         uguali(h => [...h.matchAll(/data-giusta="(\d)"/g)].map(m => m[1]).join(''), 'alternative');

@@ -13,7 +13,7 @@ Un atlante delle scienze da esplorare: matematica, fisica, chimica e biologia in
 | **125 unità** | 25 di matematica, 40 di fisica (15 di astrofisica), 25 di chimica, 35 di biologia e astrobiologia; ognuna ha un percorso guidato in tre livelli, un laboratorio e una verifica |
 | **100 capitoli e 2365 moduli** | Un libro di fisica, chimica e biologia, e schede brevi da scoprire nei luoghi dei pianeti |
 | **Le prove** | Quesiti a risposta multipla generati da modelli con parametri, per le simulazioni dei test d'ingresso: ogni prova ha numeri nuovi, spiegazioni e un ripasso |
-| **La frontiera** | Cinque galassie di livello universitario (matematica, informatica, dati, quantum, cybersecurity), con 128 stazioni in programma; algebra lineare, probabilità e analisi sono complete, con 120 lezioni e ventuno laboratori |
+| **La frontiera** | Cinque galassie di livello universitario (matematica, informatica, dati, quantum, cybersecurity), con 128 stazioni in programma; tutta la matematica dalla logica all'analisi e i sistemi di calcolo, dal bit alla base di dati, sono pronti, con 176 lezioni e trentacinque laboratori |
 | **I mondi** | Superfici, specie, colonie, stazioni e navi generate dal codice a partire da modelli fisici, da percorrere a piedi o in volo |
 
 Il diario dello studente resta nel suo browser e si esporta in un file; il sito non raccoglie dati.

@@ -1,0 +1,17 @@
+{
+ "Il cammino più breve": "The shortest path",
+ "ancora aperti": "still open",
+ "distanza di {0}": "distance of {0}",
+ "Tutto fissato. Fino a {0} il cammino più breve costa {1}.": "All settled. The shortest path to {0} costs {1}.",
+ "Tutto fissato, e {0} resta irraggiungibile.": "All settled, and {0} remains out of reach.",
+ "La partenza dista zero, gli altri infinito. Tocca un nodo per partire da lì.": "The start is at distance zero, the others at infinity. Tap a node to start from there.",
+ "!fissati": "settled",
+ "!nessuno": "none",
+ "qui": null,
+ "fatto": null,
+ "attesa": null,
+ "scelto": null,
+ "preso": null,
+ "{0} è il più vicino fra gli aperti, a {1}. Passando di qui si accorcia la strada verso {2}.": "{0} is the nearest of the open ones, at {1}. Passing through here shortens the road to {2}.",
+ "{0} è il più vicino fra gli aperti, a {1}. Passando di qui nessuna strada si accorcia.": "{0} is the nearest of the open ones, at {1}. Passing through here shortens no road."
+}

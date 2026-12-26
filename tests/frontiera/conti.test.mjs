@@ -28,6 +28,8 @@ import {
     lunghezza
 } from '../../src/frontiera/probabilita.js';
 import { DI_ANALISI } from './aiuti-analisi.mjs';
+import { DI_DISCRETA } from './aiuti-discreta.mjs';
+import { DI_SISTEMI } from './aiuti-sistemi.mjs';
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
     lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')),
     testo = f => fs.readFileSync(new URL(f, cartella), 'utf8');
@@ -135,7 +137,7 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
             } else if (id === 'entropia') {
                 assert.ok(c.p.length <= 8 && c.p.every(x => x > 0), f);
                 if (c.q) assert.equal(c.q.length, c.p.length, f);
-            } else assert.ok(DI_ANALISI.includes(id), `${f}: laboratorio ${id}`);
+            } else assert.ok([...DI_ANALISI, ...DI_DISCRETA, ...DI_SISTEMI].includes(id), `${f}: laboratorio ${id}`);
         }
     assert.ok(quanti >= 20);
 });

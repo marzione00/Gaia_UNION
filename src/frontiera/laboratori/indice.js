@@ -147,6 +147,169 @@ export const LABORATORI = {
         testo: 'Sposta i pesi dei simboli, misura la sorpresa media in bit e guarda nascere il codice più corto.',
         apri: () => import('./entropia.js')
     },
+    verita: {
+        nome: 'Tavole di verità',
+        galassia: 'matematica',
+        stazione: 'logica',
+        testo: 'Accendi e spegni le lettere di una formula, confronta due frasi, controlla se una conclusione segue dalle premesse.',
+        banco: [
+            ['Una formula', 'logica-4'],
+            ['Due formule a confronto', 'logica-3'],
+            ['Premesse e conclusione', 'logica-1']
+        ],
+        apri: () => import('./verita.js')
+    },
+    relazioni: {
+        nome: 'Relazioni',
+        galassia: 'matematica',
+        stazione: 'insiemi-e-relazioni',
+        testo: 'Caselle da accendere e frecce da seguire: quantificatori, proprietà, classi, funzioni.',
+        banco: [
+            ['Per ogni, esiste', 'logica-2'],
+            ['Proprietà', 'insiemi-e-relazioni-2'],
+            ['Funzioni', 'insiemi-e-relazioni-3']
+        ],
+        apri: () => import('./relazioni.js')
+    },
+    ricorrenze: {
+        nome: 'Un passo dopo l’altro',
+        galassia: 'matematica',
+        stazione: 'induzione-e-ricorrenze',
+        testo: 'Somme che crescono a strati e successioni in cui ogni termine nasce dai due che lo precedono.',
+        banco: [
+            ['Somme a strati', 'induzione-e-ricorrenze-1'],
+            ['Ricorrenze', 'induzione-e-ricorrenze-3']
+        ],
+        apri: () => import('./ricorrenze.js')
+    },
+    contare: {
+        nome: 'Contare senza elencare',
+        galassia: 'matematica',
+        stazione: 'combinatoria',
+        testo: 'Il triangolo di Tartaglia come mappa di percorsi, e tre insiemi che si sovrappongono.',
+        banco: [
+            ['Percorsi', 'combinatoria-1'],
+            ['Insiemi che si sovrappongono', 'combinatoria-3']
+        ],
+        apri: () => import('./contare.js')
+    },
+    orologio: {
+        nome: 'Orologi',
+        galassia: 'matematica',
+        stazione: 'aritmetica-modulare',
+        testo: 'Somma e moltiplica su un quadrante, segui le potenze di un numero, riempi un rettangolo di quadrati.',
+        banco: [
+            ['Una mossa ripetuta', 'aritmetica-modulare-1'],
+            ['Euclide con i quadrati', 'aritmetica-modulare-2'],
+            ['Potenze', 'aritmetica-modulare-3']
+        ],
+        apri: () => import('./orologio.js')
+    },
+    gruppi: {
+        nome: 'Gruppi',
+        galassia: 'matematica',
+        stazione: 'gruppi-anelli-e-campi-finiti',
+        testo: 'Gira e ribalta un poligono, leggi la tabella di una struttura, raccogli gli elementi in classi.',
+        banco: [
+            ['Simmetrie', 'gruppi-anelli-e-campi-finiti-1'],
+            ['Tabella', 'gruppi-anelli-e-campi-finiti-2']
+        ],
+        apri: () => import('./gruppi.js')
+    },
+    grafi: {
+        nome: 'Grafi',
+        galassia: 'matematica',
+        stazione: 'grafi-e-alberi',
+        testo: 'Cinque algoritmi sullo stesso disegno, un passo alla volta: visite, cammini, alberi, colori, percorsi.',
+        banco: [
+            ['Senza staccare la matita', 'grafi-e-alberi-1'],
+            ['Albero di costo minimo', 'grafi-e-alberi-2'],
+            ['Visite', 'grafi-e-alberi-3', 'visita'],
+            ['Colori', 'grafi-e-alberi-3', 'colori'],
+            ['Cammino più breve', 'grafi-e-alberi-4']
+        ],
+        apri: () => import('./grafi.js')
+    },
+    bit: {
+        nome: 'Bit',
+        galassia: 'informatica',
+        stazione: 'rappresentazione-dellinformazione',
+        testo: 'La stessa fila di zeri e uno letta come intero, con il segno, con la virgola, come carattere.',
+        banco: [
+            ['Interi', 'rappresentazione-dellinformazione-1'],
+            ['Somme', 'rappresentazione-dellinformazione-2'],
+            ['Virgola mobile', 'rappresentazione-dellinformazione-3'],
+            ['Testo', 'rappresentazione-dellinformazione-4']
+        ],
+        apri: () => import('./bit.js')
+    },
+    porte: {
+        nome: 'Porte logiche',
+        galassia: 'informatica',
+        stazione: 'logica-digitale',
+        testo: 'Accendi gli ingressi di un circuito, segui i fili, guarda una memoria cambiare al colpo di orologio.',
+        banco: [
+            ['Circuiti', 'logica-digitale-1'],
+            ['Nel tempo', 'logica-digitale-3']
+        ],
+        apri: () => import('./porte.js')
+    },
+    processore: {
+        nome: 'Processore',
+        galassia: 'informatica',
+        stazione: 'istruzioni-e-assembly',
+        testo: 'Un programma in assembly un’istruzione alla volta, con registri, segnalatori e pila.',
+        apri: () => import('./processore.js')
+    },
+    cache: {
+        nome: 'Memoria cache',
+        galassia: 'informatica',
+        stazione: 'memoria-e-cache',
+        testo: 'Indirizzi divisi in tre parti, blocchi che entrano ed escono, tabelle lette nel verso giusto e in quello sbagliato.',
+        banco: [
+            ['Una tabella letta in ordine', 'memoria-e-cache-1'],
+            ['Accesso per accesso', 'memoria-e-cache-2']
+        ],
+        apri: () => import('./cache.js')
+    },
+    sistema: {
+        nome: 'Processi e pagine',
+        galassia: 'informatica',
+        stazione: 'sistemi-operativi',
+        testo: 'Chi usa il processore in ogni istante, quale pagina lascia la memoria, dove porta un indirizzo.',
+        banco: [
+            ['Turni', 'sistemi-operativi-1'],
+            ['Indirizzi', 'sistemi-operativi-2'],
+            ['Pagine', 'sistemi-operativi-3']
+        ],
+        apri: () => import('./sistema.js')
+    },
+    rete: {
+        nome: 'Pacchetti',
+        galassia: 'informatica',
+        stazione: 'reti',
+        testo: 'Buste dentro buste, la strada di un pacchetto, spedizioni che si perdono e canali da dividere.',
+        banco: [
+            ['Buste', 'reti-1'],
+            ['La strada', 'reti-2'],
+            ['Spedire senza perdere', 'reti-3'],
+            ['Dividere il canale', 'reti-4']
+        ],
+        apri: () => import('./rete.js')
+    },
+    tabelle: {
+        nome: 'Tabelle',
+        galassia: 'informatica',
+        stazione: 'basi-di-dati',
+        testo: 'Un’interrogazione eseguita una clausola alla volta, chiavi da scoprire, indici ad albero, transazioni che si incrociano.',
+        banco: [
+            ['Interrogare', 'basi-di-dati-1'],
+            ['Dipendenze e chiavi', 'basi-di-dati-2'],
+            ['Indice ad albero', 'basi-di-dati-3'],
+            ['Transazioni', 'basi-di-dati-4']
+        ],
+        apri: () => import('./tabelle.js')
+    },
     ricorsione: {
         nome: 'Ricorsione',
         galassia: 'informatica',

@@ -9,6 +9,12 @@ export const LARGO = 460;
 const OLTRE = 400;
 const cifre = v => v.toFixed(1);
 
+/** Le coordinate, nelle misure del disegno, del punto toccato. */
+export function toccato(disegno, { clientX, clientY }) {
+    const p = new DOMPoint(clientX, clientY).matrixTransform(disegno.getScreenCTM().inverse());
+    return [p.x, p.y];
+}
+
 /** Un riquadro con le sue due finestre di valori: x da x0 a x1, y da y0 a y1, disegnato fra `alto` e `basso`. */
 export class Piano {
     constructor([x0, x1], [y0, y1], { alto = 12, basso = 292, sinistra = 40, destra = LARGO - 12 } = {}) {
@@ -88,9 +94,9 @@ export class Piano {
 
     /** I valori [x, y] del punto toccato nel disegno, o null se è fuori dal riquadro. */
     valori(disegno, { clientX, clientY }) {
-        const p = new DOMPoint(clientX, clientY).matrixTransform(disegno.getScreenCTM().inverse()),
-            x = this.x0 + ((p.x - this.sinistra) / (this.destra - this.sinistra)) * (this.x1 - this.x0),
-            y = this.y0 + ((this.basso - p.y) / (this.basso - this.alto)) * (this.y1 - this.y0);
+        const [px, py] = toccato(disegno, { clientX, clientY }),
+            x = this.x0 + ((px - this.sinistra) / (this.destra - this.sinistra)) * (this.x1 - this.x0),
+            y = this.y0 + ((this.basso - py) / (this.basso - this.alto)) * (this.y1 - this.y0);
         return x >= this.x0 && x <= this.x1 && y >= this.y0 && y <= this.y1 ? [x, y] : null;
     }
 

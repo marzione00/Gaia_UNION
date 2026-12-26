@@ -1,0 +1,20 @@
+{
+ "Transazioni che si incrociano": "Transactions that interleave",
+ "Azioni eseguite": "Actions executed",
+ "valori ora": "values now",
+ "una alla volta": "one at a time",
+ "chi viene prima": "who comes first",
+ "nessun vincolo": "no constraint",
+ "nome-dati destra": null,
+ "azione tinta-{0} {1} {2}": null,
+ "letto {0}": "read {0}",
+ "Le linee uniscono due azioni sullo stesso dato quando almeno una scrive: il loro ordine conta.": "The lines join two actions on the same item when at least one writes: their order counts.",
+ "Vale quanto un’esecuzione una alla volta, nell’ordine {0}.": "It is equivalent to an execution one at a time, in the order {0}.",
+ "Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega, e una scrittura si è persa.": "Each should come before the other: no order explains them, and a write has been lost.",
+ "dopo": null,
+ "ora": null,
+ "legge": "reads",
+ "scrive": "writes",
+ "!dati": "data",
+ "Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega. I valori tornano per caso, perché le somme si possono scambiare.": "Each should come before the other: no order explains them. The values come right by chance, because additions can be exchanged."
+}

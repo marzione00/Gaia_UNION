@@ -1,0 +1,20 @@
+{
+ "Visitare un grafo": "Traversing a graph",
+ "Visita": "Traversal",
+ "in ampiezza": "breadth-first",
+ "in profondità": "depth-first",
+ "visitati, in ordine": "visited, in order",
+ "in fila": "in the queue",
+ "nella pila": "on the stack",
+ "Visita finita: {0} nodi non si raggiungono da qui.": "Traversal finished: {0} nodes cannot be reached from here.",
+ "Visita finita: il numero accanto a ogni nodo è la sua distanza, contata in archi.": "Traversal finished: the number beside each node is its distance, counted in edges.",
+ "Visita finita: il numero accanto a ogni nodo dice quando è stato raggiunto.": "Traversal finished: the number beside each node says when it was reached.",
+ "Tocca un nodo per partire da lì, poi vai avanti un passo alla volta.": "Tap a node to start from there, then go forward one step at a time.",
+ "Si prende {0}, il primo della fila, e i suoi vicini nuovi si mettono in coda.": "Take {0}, the first in the queue, and line up its new neighbours at the back.",
+ "Si prende {0}, l’ultimo arrivato, e si prosegue dai suoi vicini.": "Take {0}, the last to arrive, and carry on from its neighbours.",
+ "!nessuno": "none",
+ "qui": null,
+ "fatto": null,
+ "attesa": null,
+ "preso": null
+}

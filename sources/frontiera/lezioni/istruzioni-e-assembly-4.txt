@@ -1,0 +1,279 @@
+unit: istruzioni-e-assembly-4
+titolo: Leggere il lavoro di un compilatore ¦ Reading the work of a compiler
+sottotitolo: Divisioni che spariscono, cicli che diventano formule, scelte senza salti: che cosa accade fra il programma e il processore ¦ Divisions that disappear, loops that become formulas, choices without jumps: what happens between the program and the processor
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La divisione che manca ¦ The missing division
+Una funzione in C contiene una riga sola: `return x / 10;`. La si compila con le ottimizzazioni e si guarda il risultato. C'è una moltiplicazione, uno spostamento e il numero $14\,757\,395\,258\,967\,641\,293$. La divisione è scomparsa. Il risultato è giusto per ogni $x$. Come fa una moltiplicazione a dividere per dieci?
+@ A function in C contains a single line: `return x / 10;`. It is compiled with optimisations and the result is examined. There is a multiplication, a shift and the number $14\,757\,395\,258\,967\,641\,293$. The division has disappeared. The result is right for every $x$. How can a multiplication divide by ten?
+:::
+Un compilatore moderno conosce molti trucchi di questo genere. Saper leggere ciò che scrive serve a capire perché un programma è veloce o lento, a scoprire che cosa fa un programma di cui manca il sorgente, a fidarsi di una macchina soltanto dopo aver visto le sue prove.
+@ A modern compiler knows many tricks of this kind. Being able to read what it writes helps to understand why a program is fast or slow, to discover what a program does when its source is missing, to trust a machine only after seeing its evidence.
+
+# idea
+::: idea Un traduttore che capisce il senso ¦ A translator who understands the meaning
+Un traduttore scrupoloso rende una frase parola per parola. Uno bravo legge il paragrafo, capisce che cosa vuole dire, e lo riscrive come lo direbbe una persona del posto. Il compilatore senza ottimizzazioni è del primo tipo: ogni variabile ha la sua casella in memoria, ogni riga diventa le sue istruzioni. Con le ottimizzazioni è del secondo: conserva il **significato** e cambia tutto il resto.
+@ A scrupulous translator renders a sentence word by word. A good one reads the paragraph, understands what it means, and rewrites it as a local would say it. The compiler without optimisations is of the first kind: every variable has its box in memory, every line becomes its instructions. With optimisations it is of the second: it keeps the **meaning** and changes everything else.
+:::
+Il significato di un programma è ciò che si può osservare da fuori: i valori restituiti, ciò che si scrive su disco o a video. Quante istruzioni si eseguono, e in che ordine, è affare del traduttore.
+@ The meaning of a program is what can be observed from outside: the values returned, what is written to disk or to the screen. How many instructions are executed, and in what order, is the translator's business.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un traduttore umano indovina le intenzioni. Il compilatore segue le regole del linguaggio alla lettera, e se il programma le viola può trarne conclusioni sorprendenti.
+@ A human translator guesses intentions. The compiler follows the rules of the language to the letter, and if the program violates them it can draw surprising conclusions from it.
+- Una traduzione più corta di solito si legge più in fretta. Un codice con meno istruzioni può essere più lento, se una di loro fa aspettare tutte le altre.
+@ A shorter translation is usually quicker to read. Code with fewer instructions can be slower, if one of them makes all the others wait.
+
+# esperimento
+::: previsione Gli stessi numeri, in ordine ¦ The same numbers, in order
+Un programma somma, fra $65\,536$ numeri a caso da $0$ a $255$, quelli da $128$ in su. Poi si ordinano i numeri e si ripete la somma: stesso codice, stesse istruzioni, stesso risultato. Come cambia il tempo?
+@ A program adds up, among $65\,536$ random numbers from $0$ to $255$, those from $128$ up. Then the numbers are sorted and the addition is repeated: same code, same instructions, same result. How does the time change?
+( ) Resta uguale: le istruzioni sono le stesse.
+@ It stays the same: the instructions are the same.
+( ) Cala di qualche per cento.
+@ It falls by a few per cent.
+(x) Diventa molte volte più piccolo.
+@ It becomes many times smaller.
+( ) Aumenta, perché ordinare costa.
+@ It increases, because sorting costs.
+>>> esito
+Su una macchina di prova si passa da $3{,}8$ a $0{,}26$ miliardesimi di secondo per numero: circa quindici volte. Il processore comincia l'istruzione successiva prima di aver finito quella in corso, e davanti a un salto **scommette** sulla strada. Con i numeri ordinati la scommessa è quasi sempre vinta: prima tutti no, poi tutti sì. Con quelli a caso si perde una volta su due, e ogni volta si butta il lavoro anticipato.
+@ On a test machine it goes from $3.8$ to $0.26$ billionths of a second per number: about fifteen times. The processor starts the next instruction before finishing the current one, and at a jump it **bets** on the way. With sorted numbers the bet is almost always won: first all no, then all yes. With random ones it is lost one time in two, and each time the work done in advance is thrown away.
+:::
+::: laboratorio processore
+{"scelte":[{"nome":"⟦dividere per dieci moltiplicando¦dividing by ten by multiplying⟧","codice":["mov rax, 0xCCCCCCCCCCCCCCCD","mul rdi  # ⟦128 bit in rdx e rax¦128 bits in rdx and rax⟧","mov rax, rdx","shr rax, 3"],"registri":{"rdi":2026}},{"nome":"⟦il massimo senza salti¦the maximum without jumps⟧","codice":["mov rax, rdi","cmp rdi, rsi","cmovl rax, rsi"],"registri":{"rdi":7,"rsi":12}},{"nome":"⟦la somma da 1 a n, senza ciclo¦the sum from 1 to n, without a loop⟧","codice":["lea rax, [rdi - 1]","lea rcx, [rdi - 2]","imul rax, rcx","shr rax, 1","lea rax, [rax + 2*rdi - 1]"],"registri":{"rdi":100}}]}
+---
+Nel primo programma guarda `rdx` dopo `mul`: quanto manca al risultato? Prova con altri valori di `rdi` cambiando i registri con una riga `mov rdi, …` in testa. Nel terzo riconosci la formula: che cosa calcola con $n=100$?
+@ In the first program look at `rdx` after `mul`: how far is it from the result? Try other values of `rdi` by adding a line `mov rdi, …` at the top. In the third recognise the formula: what does it calculate with $n=100$?
+:::
+Il terzo è ciò che un compilatore scrive al posto di un ciclo che somma $1+2+\dots+n$. Ha riconosciuto la struttura del ciclo e lo ha sostituito con la sua formula chiusa, $\tfrac{(n-1)(n-2)}2+2n-1=\tfrac{n(n+1)}2$.
+@ The third is what a compiler writes in place of a loop that adds $1+2+\dots+n$. It has recognised the structure of the loop and has replaced it with its closed formula, $\tfrac{(n-1)(n-2)}2+2n-1=\tfrac{n(n+1)}2$.
+
+# formalismo
+::: legge Le trasformazioni più frequenti ¦ The most frequent transformations
+- **Variabili nei registri.** I valori usati spesso restano nei registri, e la memoria si tocca quando serve.
+@ **Variables in registers.** The values used often stay in registers, and memory is touched when needed.
+- **Operazioni più economiche.** $31x$ diventa $32x-x$, uno spostamento e una sottrazione; il resto per $8$ diventa `and` con $7$; la divisione per una costante diventa una moltiplicazione.
+@ **Cheaper operations.** $31x$ becomes $32x-x$, a shift and a subtraction; the remainder by $8$ becomes `and` with $7$; division by a constant becomes a multiplication.
+- **Lavoro fuori dal ciclo.** Ciò che dà lo stesso valore a ogni giro si calcola una volta, prima.
+@ **Work out of the loop.** What gives the same value at every round is calculated once, before.
+- **Funzioni sciolte.** Il corpo di una funzione breve si copia al posto della chiamata, e spesso si semplifica insieme a ciò che ha intorno.
+@ **Dissolved functions.** The body of a short function is copied in place of the call, and is often simplified together with what surrounds it.
+- **Scelte senza salti.** `cmovl`, `sete` e simili calcolano entrambe le possibilità e ne tengono una.
+@ **Choices without jumps.** `cmovl`, `sete` and the like calculate both possibilities and keep one.
+:::
+**La catena di montaggio.** Eseguire un'istruzione richiede più fasi: leggerla, decifrarla, eseguirla, scriverne il risultato. Con quattro squadre al lavoro su quattro istruzioni diverse ne finisce una per colpo di orologio, anche se ciascuna ne impiega quattro. È lo stesso principio del cammino spezzato in tratti di [Circuiti che ricordano](unit:logica-digitale-3).
+@ **The assembly line.** Executing an instruction requires several stages: fetching it, decoding it, executing it, writing its result. With four teams at work on four different instructions one finishes at every clock tick, even though each takes four. It is the same principle as the path split into stretches of [Circuits that remember](unit:logica-digitale-3).
+::: lettura Una scommessa persa ¦ A lost bet
+{{fig:condotta}}
+---
+$$\parte{c}{\texttt{jl}:\;2\to4}\qquad\parte{s}{t=4}\qquad\parte{g}{5}-3=\parte{x}{2}\;\text{⟦colpi persi¦ticks lost⟧}$$
+[c] $\texttt{jl}$ : il salto entra al colpo $2$ e la sua condizione si conosce quando viene eseguito, al colpo $4$
+@ the jump enters at tick $2$ and its condition is known when it is executed, at tick $4$
+[s] $t=4$ : la fine del colpo $4$: solo adesso si sa quale strada era giusta
+@ the end of tick $4$: only now is it known which way was right
+[x] $2$ : le istruzioni cominciate per scommessa, da buttare
+@ the instructions started on a bet, to be thrown away
+[g] $5$ : la prima istruzione giusta parte al colpo $5$, e senza errore sarebbe partita al $3$
+@ the first right instruction starts at tick $5$, and without the mistake it would have started at $3$
+:::
+Le catene vere hanno da quindici a venti fasi, e una scommessa persa costa altrettanti colpi. Per questo i processori tengono la storia dei salti recenti e indovinano di solito più di nove volte su dieci.
+@ Real pipelines have from fifteen to twenty stages, and a lost bet costs as many ticks. For this reason processors keep the history of recent jumps and usually guess right more than nine times out of ten.
+**Chiedere al sistema.** Un programma da solo può soltanto fare conti e muovere dati nella sua memoria. Per scrivere a video, aprire un file o finire deve chiedere al sistema operativo: mette in `rax` il numero del servizio, negli altri registri gli argomenti, ed esegue `syscall`. Su Linux il servizio $1$ scrive e il $60$ termina.
+@ **Asking the system.** A program by itself can only calculate and move data in its own memory. To write on the screen, open a file or finish it must ask the operating system: it puts the number of the service into `rax`, the arguments into the other registers, and executes `syscall`. On Linux service $1$ writes and $60$ ends.
+::: approfondimento Le tracce di una scommessa ¦ The traces of a bet
+Quando una scommessa è persa, il processore cancella i risultati anticipati dai registri. Nella memoria veloce, la cache, resta però una traccia: i dati letti per sbaglio sono ormai lì. Nel gennaio 2018 diversi gruppi di ricerca resero pubblico che misurando i tempi di lettura si può scoprire quali dati erano stati toccati, e quindi ricostruire informazioni che il programma non aveva il diritto di leggere. Chiamarono gli attacchi Spectre e Meltdown. Il contratto fra programmi e processori era rispettato alla lettera, perché del **tempo** non dice nulla. È stata una lezione su che cosa significhi «lo stesso risultato», e ha cambiato il modo di progettare processori, compilatori e sistemi operativi.
+@ When a bet is lost, the processor erases the early results from the registers. In the fast memory, the cache, a trace nevertheless remains: the data read by mistake are there by now. In January 2018 several research groups made public that by measuring reading times one can discover which data had been touched, and hence reconstruct information that the program had no right to read. They called the attacks Spectre and Meltdown. The contract between programs and processors was respected to the letter, because it says nothing about **time**. It was a lesson on what "the same result" means, and it changed the way of designing processors, compilers and operating systems.
+:::
+
+# dimostrazione
+**Dividere per dieci moltiplicando.** Sia $m=\dfrac{2^{67}+2}{10}=14\,757\,395\,258\,967\,641\,293$, un intero. Per $0\le x<2^{64}$ si dimostra che $\Big\lfloor\dfrac{m\,x}{2^{67}}\Big\rfloor=\Big\lfloor\dfrac x{10}\Big\rfloor$.
+@ **Dividing by ten by multiplying.** Let $m=\dfrac{2^{67}+2}{10}=14\,757\,395\,258\,967\,641\,293$, an integer. For $0\le x<2^{64}$ we prove that $\Big\lfloor\dfrac{m\,x}{2^{67}}\Big\rfloor=\Big\lfloor\dfrac x{10}\Big\rfloor$.
+Si sostituisce $m$: $\dfrac{mx}{2^{67}}=\dfrac x{10}+\dfrac{2x}{10\cdot2^{67}}$. Il secondo termine è un errore, mai negativo, e minore di $\dfrac{2\cdot2^{64}}{10\cdot2^{67}}=\dfrac1{40}$. La parte frazionaria di $\tfrac x{10}$ è al più $\tfrac9{10}$. Aggiungendo meno di $\tfrac1{40}$ si resta sotto l'intero successivo, e la parte intera è la stessa. $\square$
+@ Substitute $m$: $\dfrac{mx}{2^{67}}=\dfrac x{10}+\dfrac{2x}{10\cdot2^{67}}$. The second term is an error, never negative, and less than $\dfrac{2\cdot2^{64}}{10\cdot2^{67}}=\dfrac1{40}$. The fractional part of $\tfrac x{10}$ is at most $\tfrac9{10}$. Adding less than $\tfrac1{40}$ we stay below the next integer, and the integer part is the same. $\square$
+**Perché $67$.** `mul` lascia in `rdx` i $64$ bit alti del prodotto, cioè $\lfloor mx/2^{64}\rfloor$, e lo spostamento di $3$ divide per altri $2^3$. Il numero $67=64+3$ è scelto in modo che $m$ stia in un registro e che l'errore resti abbastanza piccolo per ogni $x$. $\square$
+@ **Why $67$.** `mul` leaves in `rdx` the high $64$ bits of the product, that is $\lfloor mx/2^{64}\rfloor$, and the shift by $3$ divides by a further $2^3$. The number $67=64+3$ is chosen so that $m$ fits in a register and the error stays small enough for every $x$. $\square$
+
+# esempi
+::: esempio Riconoscere un ciclo ¦ Recognising a loop
+Che cosa fa questa funzione, prodotta da un compilatore? `test rsi, rsi`; `jle vuoto`; `xor ecx, ecx`; `xor eax, eax`; `giro:` `add rax, [rdi + 8*rcx]`; `inc rcx`; `cmp rsi, rcx`; `jne giro`; `ret`; `vuoto:` `xor eax, eax`; `ret`.
+@ What does this function, produced by a compiler, do? `test rsi, rsi`; `jle empty`; `xor ecx, ecx`; `xor eax, eax`; `round:` `add rax, [rdi + 8*rcx]`; `inc rcx`; `cmp rsi, rcx`; `jne round`; `ret`; `empty:` `xor eax, eax`; `ret`.
+**Gli argomenti.** Usa `rdi` come base e `rsi` come limite: un indirizzo e un numero, $v$ e $n$.
+@ **The arguments.** It uses `rdi` as base and `rsi` as limit: an address and a number, $v$ and $n$.
+**Il salto all'indietro.** C'è un ciclo, con `rcx` che va da $0$ a $n-1$, e la scala $8$ dice interi da $64$ bit.
+@ **The jump backwards.** There is a loop, with `rcx` going from $0$ to $n-1$, and the scale $8$ says $64$-bit integers.
+**Il risultato.** `rax` accumula: è la somma degli elementi, e vale $0$ quando $n\le0$. In C: `for (i = 0; i < n; i++) s += v[i];`.
+@ **The result.** `rax` accumulates: it is the sum of the elements, and is $0$ when $n\le0$. In C: `for (i = 0; i < n; i++) s += v[i];`.
+:::
+::: esempio Con e senza ottimizzazioni ¦ With and without optimisations
+Lo stesso ciclo compilato senza ottimizzazioni tiene $i$, $s$, $v$ e $n$ sulla pila. A ogni giro il compilatore usato per questa lezione scrive dieci istruzioni, e sette toccano la memoria. Con le ottimizzazioni sono quattro, e la tocca una sola.
+@ The same loop compiled without optimisations keeps $i$, $s$, $v$ and $n$ on the stack. At every round the compiler used for this lesson writes ten instructions, and seven touch memory. With optimisations they are four, and only one touches it.
+**Quando serve la prima versione.** Per cercare un errore riga per riga: ogni variabile ha un indirizzo fisso e il valore si può leggere in ogni momento.
+@ **When the first version is useful.** To look for a mistake line by line: every variable has a fixed address and its value can be read at any moment.
+**Quando serve la seconda.** Quando il programma è finito e deve correre.
+@ **When the second is useful.** When the program is finished and has to run.
+:::
+Il programma seguente mette insieme quasi tutta la stazione: divide più volte per dieci con la moltiplicazione, scrive le cifre dall'ultima alla prima in memoria, e chiede al sistema di mostrarle.
+@ The following program puts almost the whole station together: it divides repeatedly by ten with the multiplication, writes the digits from the last to the first in memory, and asks the system to show them.
+```asm Scrivere un numero a video ¦ Writing a number on the screen
+.data
+⟦cifre¦digits⟧: .ascii "....\n"
+.text
+mov rdi, 2026
+lea rsi, ⟦cifre¦digits⟧
+add rsi, 4
+mov r8, 0xCCCCCCCCCCCCCCCD
+⟦ciclo¦again⟧:
+mov rax, rdi
+mul r8
+shr rdx, 3               # ⟦q, il quoziente per dieci¦q, the quotient by ten⟧
+lea rax, [rdx + 4*rdx]
+add rax, rax             # 10 q
+sub rdi, rax             # ⟦il resto: una cifra¦the remainder: one digit⟧
+add rdi, '0'             # ⟦il suo carattere¦its character⟧
+dec rsi
+mov byte ptr [rsi], dil
+mov rdi, rdx
+test rdi, rdi
+jne ⟦ciclo¦again⟧
+mov rax, 1               # ⟦servizio: scrivere¦service: write⟧
+mov rdi, 1               # ⟦dove: lo schermo¦where: the screen⟧
+lea rsi, ⟦cifre¦digits⟧
+mov rdx, 5               # ⟦quanti byte¦how many bytes⟧
+syscall
+>>> uscita
+2026
+rax = 5
+```
+La prima riga dell'uscita è il numero scritto dal programma. La seconda è `rax` dopo la chiamata al sistema: i byte scritti, cinque con l'a capo.
+@ The first line of the output is the number written by the program. The second is `rax` after the system call: the bytes written, five with the newline.
+
+# errori
+::: errore Ottimizzare a occhio ¦ Optimising by eye
+Scrivere `x << 3` al posto di `x * 8` rende il programma più oscuro e lascia il codice prodotto identico: il compilatore conosce il trucco. Lo sforzo rende altrove, nella scelta dell'algoritmo e nell'ordine in cui si visitano i dati. Prima di cambiare qualcosa si misura.
+@ Writing `x << 3` in place of `x * 8` makes the program more obscure and leaves the code produced identical: the compiler knows the trick. The effort pays elsewhere, in the choice of the algorithm and in the order in which the data are visited. Before changing anything we measure.
+:::
+::: errore Misurare un ciclo che non serve a nessuno ¦ Measuring a loop that serves nobody
+Se il risultato di un calcolo va perduto, il compilatore ha il diritto di togliere il calcolo. Molte prove di velocità finiscono per cronometrare un programma vuoto. Il risultato va usato, per esempio stampandolo.
+@ If the result of a calculation is lost, the compiler has the right to remove the calculation. Many speed tests end up timing an empty program. The result must be used, for example by printing it.
+:::
+::: errore Contare le istruzioni per stimare il tempo ¦ Counting the instructions to estimate the time
+Una divisione può costare come venti somme, una lettura dalla memoria lontana come duecento, un salto sbagliato come quindici. E quattro istruzioni indipendenti possono finire nello stesso colpo. Il numero di righe è un indizio debole.
+@ A division may cost as much as twenty additions, a read from far memory as much as two hundred, a wrong jump as much as fifteen. And four independent instructions may finish in the same tick. The number of lines is weak evidence.
+:::
+
+# esercizi
+::: esercizio Tradurre all'indietro ¦ Translating backwards [base]
+Una funzione è `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Che formula calcola? E `mov rax, rdi`, `and eax, 7`, `ret`?
+@ A function is `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Which formula does it calculate? And `mov rax, rdi`, `and eax, 7`, `ret`?
+>>> soluzione
+**La prima.** $32x-x=31x$.
+@ **The first.** $32x-x=31x$.
+---
+**La seconda.** Tiene gli ultimi tre bit: il resto di $x$ diviso $8$, per $x\ge0$.
+@ **The second.** It keeps the last three bits: the remainder of $x$ divided by $8$, for $x\ge0$.
+:::
+::: esercizio Il costo delle scommesse ¦ The cost of bets [base]
+Un ciclo ha un salto per giro. Senza errori ogni giro dura $2$ colpi; una scommessa persa ne aggiunge $16$. Quanto dura in media un giro se si sbaglia una volta su due? E una volta su cento?
+@ A loop has one jump per round. Without mistakes every round lasts $2$ ticks; a lost bet adds $16$. How long does a round last on average if the guess is wrong one time in two? And one time in a hundred?
+>>> soluzione
+**Una su due.** $2+0{,}5\cdot16=10$ colpi.
+@ **One in two.** $2+0.5\cdot16=10$ ticks.
+---
+**Una su cento.** $2+0{,}01\cdot16=2{,}16$. Il rapporto è circa $4{,}6$: gli stessi conti, su dati più prevedibili.
+@ **One in a hundred.** $2+0.01\cdot16=2.16$. The ratio is about $4.6$: the same calculations, on more predictable data.
+:::
+::: esercizio Dividere per tre ¦ Dividing by three [medio]
+Per $x$ di $32$ bit senza segno i compilatori calcolano $\lfloor x/3\rfloor$ come $\lfloor mx/2^{33}\rfloor$ con $m=\tfrac{2^{33}+1}3$. Dimostra che è corretto.
+@ For unsigned $32$-bit $x$ compilers calculate $\lfloor x/3\rfloor$ as $\lfloor mx/2^{33}\rfloor$ with $m=\tfrac{2^{33}+1}3$. Prove that it is correct.
+>>> soluzione
+**$m$ è intero.** $2\equiv-1$ modulo $3$, quindi $2^{33}\equiv-1$ e $2^{33}+1$ è multiplo di $3$.
+@ **$m$ is an integer.** $2\equiv-1$ modulo $3$, hence $2^{33}\equiv-1$ and $2^{33}+1$ is a multiple of $3$.
+---
+**L'errore.** $\tfrac{mx}{2^{33}}=\tfrac x3+\tfrac x{3\cdot2^{33}}$, e il secondo termine è minore di $\tfrac{2^{32}}{3\cdot2^{33}}=\tfrac16$.
+@ **The error.** $\tfrac{mx}{2^{33}}=\tfrac x3+\tfrac x{3\cdot2^{33}}$, and the second term is less than $\tfrac{2^{32}}{3\cdot2^{33}}=\tfrac16$.
+---
+**La conclusione.** La parte frazionaria di $\tfrac x3$ è al più $\tfrac23$, e $\tfrac23+\tfrac16<1$: la parte intera resta la stessa. $\square$
+@ **The conclusion.** The fractional part of $\tfrac x3$ is at most $\tfrac23$, and $\tfrac23+\tfrac16<1$: the integer part stays the same. $\square$
+:::
+::: esercizio Un conto fuori dal ciclo ¦ A calculation out of the loop [medio]
+Il ciclo `for (i = 0; i < strlen(s); i++)` esamina un testo di $n$ caratteri, e `strlen` lo percorre tutto per misurarlo. Quanti caratteri si leggono in tutto? Come si riscrive? Perché il compilatore a volte non può farlo da solo?
+@ The loop `for (i = 0; i < strlen(s); i++)` examines a text of $n$ characters, and `strlen` goes through it all to measure it. How many characters are read in all? How is it rewritten? Why can the compiler sometimes not do it by itself?
+>>> soluzione
+**Il conto.** La lunghezza si misura a ogni controllo, $n+1$ volte: circa $n^2$ letture più le $n$ del corpo. Con $n=10^5$ sono dieci miliardi.
+@ **The count.** The length is measured at every check, $n+1$ times: about $n^2$ reads plus the $n$ of the body. With $n=10^5$ they are ten billion.
+---
+**La riscrittura.** Si calcola prima `n = strlen(s)` e si confronta con `n`: circa $2n$ letture.
+@ **The rewriting.** First calculate `n = strlen(s)` and compare with `n`: about $2n$ reads.
+---
+**Il compilatore.** Se il corpo modifica il testo, la lunghezza potrebbe cambiare. Per spostare il conto bisogna dimostrare che resta uguale, e in quel caso la prova manca.
+@ **The compiler.** If the body modifies the text, the length could change. To move the calculation one must prove that it stays the same, and in that case the proof is missing.
+:::
+::: esercizio Dal ciclo alla formula ¦ From the loop to the formula [avanzato]
+Un compilatore sostituisce il ciclo che somma $1^2+2^2+\dots+n^2$ con una formula. Spiega come si può riconoscere che la somma è un polinomio di grado $3$ in $n$ e trovalo dai valori per $n=0,1,2,3$. Perché quattro valori bastano?
+@ A compiler replaces the loop that adds $1^2+2^2+\dots+n^2$ with a formula. Explain how one can recognise that the sum is a polynomial of degree $3$ in $n$ and find it from the values for $n=0,1,2,3$. Why are four values enough?
+>>> soluzione
+**Il riconoscimento.** A ogni giro si aggiunge un polinomio di grado $2$ nel contatore. Una successione le cui differenze sono un polinomio di grado $d$ è un polinomio di grado $d+1$.
+@ **The recognition.** At every round a polynomial of degree $2$ in the counter is added. A sequence whose differences are a polynomial of degree $d$ is a polynomial of degree $d+1$.
+---
+**I valori.** $0,1,5,14$. Le differenze sono $1,4,9$, poi $3,5$, poi $2$.
+@ **The values.** $0,1,5,14$. The differences are $1,4,9$, then $3,5$, then $2$.
+---
+**La formula.** $S(n)=0+1\binom n1+3\binom n2+2\binom n3$. Con $n=4$: $4+18+8=30=1+4+9+16$. Sviluppando si trova $\tfrac{n(n+1)(2n+1)}6$.
+@ **The formula.** $S(n)=0+1\binom n1+3\binom n2+2\binom n3$. With $n=4$: $4+18+8=30=1+4+9+16$. Expanding we find $\tfrac{n(n+1)(2n+1)}6$.
+---
+**Quattro bastano.** Due polinomi di grado al più $3$ che coincidono in quattro punti hanno differenza con quattro radici, quindi nulla. $\square$
+@ **Four are enough.** Two polynomials of degree at most $3$ that agree at four points have a difference with four roots, hence zero. $\square$
+:::
+
+# domande
+::: domanda Che cosa va conservato ¦ What must be kept
+Un compilatore può cambiare l'ordine delle istruzioni di un programma?
+@ Can a compiler change the order of the instructions of a program?
+(x) Sì, se chi guarda i risultati non può accorgersene. | È la libertà su cui si fondano le ottimizzazioni.
+@ Yes, if whoever looks at the results cannot notice. | It is the freedom on which optimisations rest.
+( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
+@ No, the order written by the programmer is binding. | What is observed from outside is binding.
+( ) Sì, purché le istruzioni restino nello stesso numero. | Di solito il numero cala molto.
+@ Yes, provided the instructions stay the same in number. | Usually the number falls a lot.
+:::
+::: domanda Un salto prevedibile ¦ A predictable jump
+Quale salto costa quasi nulla a un processore moderno?
+@ Which jump costs almost nothing to a modern processor?
+(x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
+@ The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
+( ) Quello che dipende da un numero estratto a caso. | È il caso peggiore: si sbaglia metà delle volte.
+@ The one that depends on a number drawn at random. | It is the worst case: the guess is wrong half of the time.
+( ) Quello che porta lontano nel programma. | La distanza conta poco rispetto alla prevedibilità.
+@ The one that leads far away in the program. | The distance matters little compared with predictability.
+:::
+::: domanda A che cosa serve `syscall` ¦ What `syscall` is for
+Perché un programma non scrive a video da solo, con una serie di `mov`?
+@ Why does a program not write on the screen by itself, with a series of `mov`?
+( ) Perché servirebbero troppe istruzioni. | Il numero di istruzioni sarebbe accettabile: manca il permesso.
+@ Because too many instructions would be needed. | The number of instructions would be acceptable: the permission is missing.
+(x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.
+@ Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.
+( ) Perché `mov` lavora soltanto fra registri. | `mov` scrive anche in memoria, quella del programma.
+@ Because `mov` works only between registers. | `mov` also writes to memory, that of the program.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un compilatore conserva ciò che si osserva e cambia liberamente il resto.
+@ A compiler keeps what is observed and freely changes the rest.
+- Dividere per una costante è moltiplicare per un numero scelto bene e buttare i bit bassi.
+@ Dividing by a constant is multiplying by a well-chosen number and discarding the low bits.
+- I salti imprevedibili costano; a volte conviene calcolare entrambe le strade.
+@ Unpredictable jumps cost; sometimes it pays to calculate both ways.
+- Tutto ciò che esce dalla memoria del programma passa da una richiesta al sistema.
+@ Everything that leaves the memory of the program goes through a request to the system.
+:::
+**Prima di questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3).
+@ **Before this lesson**: [Calling a function](unit:istruzioni-e-assembly-3).
+**Dopo questa lezione**: [Vicino e lontano](unit:memoria-e-cache-1). Per provare altri programmi: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+@ **After this lesson**: [Near and far](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitoli 4 e 5; H. Warren, *Hacker's Delight*.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapters 4 and 5; H. Warren, *Hacker's Delight*.

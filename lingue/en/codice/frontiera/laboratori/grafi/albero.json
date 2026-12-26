@@ -1,0 +1,16 @@
+{
+ "Collegare tutto al minor costo": "Connecting everything at the lowest cost",
+ "archi presi": "edges taken",
+ "archi scartati": "edges discarded",
+ "costo fin qui": "cost so far",
+ "gruppi ancora separati": "groups still separate",
+ "Tutto collegato con {0} archi, al costo {1}: nessun altro modo costa meno.": "Everything connected with {0} edges, at cost {1}: no other way costs less.",
+ "Gli archi sono finiti e restano {0} parti separate.": "The edges have run out and {0} separate parts remain.",
+ "Ogni nodo fa gruppo a sé. Si guardano gli archi dal meno costoso.": "Every node is a group of its own. Edges are examined from the cheapest.",
+ "{0} costa {1} e unisce due gruppi diversi: si prende.": "{0} costs {1} and joins two different groups: take it.",
+ "{0} costa {1} e collega due nodi già uniti: chiuderebbe un giro, si scarta.": "{0} costs {1} and links two nodes already joined: it would close a loop, discard it.",
+ "!nessuno": "none",
+ "scelto": null,
+ "preso": null,
+ "scartato": null
+}

@@ -1,3 +1,21 @@
+# 3.9.0: dal bit alla base di dati
+
+- Logimachina, la galassia dell'informatica, apre il suo primo settore, «Sistemi»: sette stazioni, dai bit alle basi di dati, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.
+- Sette laboratori nuovi. «Bit» legge la stessa fila di zeri e uno come intero, come numero con il segno, come numero con la virgola, come carattere. «Porte logiche» accende circuiti che scelgono, sommano, ricordano, contano, e ne disegna i segnali nel tempo.
+- «Processore» esegue assembly x86-64 un'istruzione alla volta e mostra registri, segnalatori, pila e memoria; il programma si riscrive a mano. «Memoria cache» colora le letture trovate e quelle mancate, e fa vedere quanto cambia l'ordine di una visita.
+- «Processi e pagine» distribuisce i turni, traduce indirizzi e sceglie quale pagina mandare via. «Pacchetti» imbusta un messaggio, cerca la riga più precisa di una tabella, perde pacchetti e li rispedisce, divide un canale. «Tabelle» esegue un'interrogazione SQL clausola per clausola, trova le chiavi, fa crescere un indice, incrocia due transazioni.
+- Nelle lezioni i programmi sono in Python, C++, assembly e SQL, e ciò che stampano è stato eseguito davvero; quelli in assembly, anche sul processore. Python, C++ e assembly si provano anche su Ars Programmandi.
+- Per chi scrive: una parola che il codice mostra e insieme confronta ferma la costruzione dell'edizione inglese, perché tradurla in un punto solo guasterebbe il programma. `tools/lezioni/domande.py --mescola` cambia posto alle risposte giuste.
+
+# 3.8.0: logica e matematica discreta
+
+- Il settore «Discreta e logica» di Numerantia è completo: sette stazioni, dalla logica ai grafi, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta. Con l'algebra lineare, la probabilità e l'analisi, a Numerantia manca soltanto il calcolo numerico.
+- Sette laboratori nuovi. «Tavole di verità» accende e spegne le lettere di una formula, confronta due frasi e dice se una conclusione segue dalle premesse; le formule si riscrivono a mano. «Relazioni» è una tabella da accendere: quantificatori nei due ordini, proprietà con il controesempio, classi, funzioni.
+- «Un passo dopo l'altro» costruisce somme a strati e successioni in cui ogni termine nasce dai due precedenti. «Contare senza elencare» fa del triangolo di Tartaglia una mappa di percorsi e divide tre insiemi che si sovrappongono.
+- «Orologi» somma e moltiplica su un quadrante, segue le potenze di un numero, riempie un rettangolo di quadrati. «Gruppi» gira e ribalta un poligono e legge la tabella di una struttura, fino ai campi finiti.
+- «Grafi» esegue cinque algoritmi sullo stesso disegno, un passo alla volta: il percorso che usa ogni arco, le visite, il cammino più breve, l'albero di costo minimo, i colori.
+- Le lezioni preparano le galassie seguenti: circuiti logici, basi di dati, dischi che resistono ai guasti, chiavi pubbliche, navigatori, l'importanza di una pagina.
+
 # 3.7.0: analisi
 
 - Il settore «Analisi» di Numerantia è completo: dodici stazioni, dai numeri reali a divergenza e rotore, con quarantotto lezioni in italiano e in inglese, 240 esercizi svolti a passi e 144 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.

@@ -1,0 +1,21 @@
+{
+ "Dal carattere ai byte": "From character to bytes",
+ "caffè": "café",
+ "Testo da codificare": "Text to encode",
+ "Testo": "Text",
+ "Enter": null,
+ "byte in tutto": "bytes in all",
+ "conto-fila piccola": null,
+ "legame-bit tinta-{0}": null,
+ "bit {0} {1}": null,
+ "cifra piccolo": null,
+ "Numero sotto 128: un byte solo, uguale a quello del vecchio ASCII. Il primo bit è zero.": "Number below 128: a single byte, the same as in old ASCII. The first bit is zero.",
+ "Il primo byte comincia con {0}0 e dice di leggere {1} byte; gli altri cominciano con 10. I bit grigi sono segnaletica.": "The first byte starts with {0}0 and says to read {1} bytes; the others start with 10. The grey bits are signposts.",
+ "qui": null,
+ "acceso": null,
+ "segnale": null,
+ "!carattere": "character",
+ "!numero": "number",
+ "!byte": "bytes",
+ "!caratteri": "characters"
+}

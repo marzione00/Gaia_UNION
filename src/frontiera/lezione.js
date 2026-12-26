@@ -10,8 +10,8 @@
  *   ::: previsione Titolo          domanda, alternative e `>>> esito`: prima si sceglie, poi si legge
  *   ::: domanda                    alternative «( ) testo | perché» con una sola «(x)»; nessun voto
  *
- *   ```python Titolo             codice in Python o in C++, con `>>> uscita` prima di ciò che stampa; il collaudo lo
- *                                  esegue davvero (tests/frontiera/codice.test.mjs)
+ *   ```python Titolo             codice in Python, C++, assembly o SQL, con `>>> uscita` prima di ciò che stampa; il
+ *                                  collaudo lo esegue davvero (tests/frontiera/codice.test.mjs)
  *
  * In un esercizio, dentro `>>> soluzione`, righe `---` dividono lo svolgimento in passi che si scoprono uno alla volta.
  * Le voci `applica` e `approfondisci` in testa al file elencano le sezioni dei due livelli di lettura più alti. */
@@ -62,21 +62,39 @@ function testaJson(righe) {
         : [JSON.parse(righe.slice(0, i).join('\n')), righe.slice(i + 1)];
 }
 
-const PAROLE = {
-    python: 'def return if elif else for while in not and or True False None import from as print len range lambda yield class with is',
-    cpp: 'int long bool char auto void const return if else for while true false using namespace std vector string struct include cout endl map size_t'
+/** I linguaggi dei programmi: il nome, come comincia un commento, le parole da colorare. */
+const LINGUAGGI = {
+    python: {
+        nome: 'Python',
+        commento: '#',
+        parole: 'def return if elif else for while in not and or True False None import from as print len range lambda yield class with is'
+    },
+    cpp: {
+        nome: 'C++',
+        commento: '//',
+        parole: 'int long bool char auto void const return if else for while true false using namespace std vector string struct include cout endl map size_t'
+    },
+    asm: {
+        nome: 'Assembly x86-64',
+        commento: '#',
+        parole: 'mov movzx movsx lea add sub imul mul div idiv cqo inc dec neg not and or xor cmp test shl shr sar push pop call ret jmp je jne jz jnz jl jle jg jge jb jbe ja jae js jns cmove cmovne cmovl cmovle cmovg cmovge sete setne setl setle setg setge leave syscall nop qword dword word byte ptr'
+    },
+    sql: {
+        nome: 'SQL',
+        commento: '--',
+        parole: 'select distinct from join left on where group by having order asc desc limit and or not is null as in create table primary key foreign references insert into values update set delete begin commit rollback index integer text real check unique count sum avg min max exists explain query plan with'
+    }
 };
 /** Il codice con pochi colori: parole del linguaggio, commenti, testi e numeri. */
 export function colora(testo, lingua) {
-    const parole = new Set(PAROLE[lingua].split(' ')),
-        r =
-            lingua === 'python'
-                ? /(#.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g
-                : /(\/\/.*)|("[^"\n]*"|'[^'\n]*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)/g;
+    const { commento, parole } = LINGUAGGI[lingua],
+        note = new Set(parole.split(' ')),
+        r = new RegExp(`(${commento}.*)|("[^"\\n]*"|'[^'\\n]*')|([A-Za-z_]\\w*)|(\\d+(?:\\.\\d+)?)`, 'g'),
+        nota = p => note.has(lingua === 'sql' || lingua === 'asm' ? p?.toLowerCase() : p);
     let colorato = '',
         da = 0;
     for (const m of testo.matchAll(r)) {
-        const c = m[1] ? 'c' : m[2] ? 's' : m[4] ? 'n' : parole.has(m[3]) ? 'k' : '';
+        const c = m[1] ? 'c' : m[2] ? 's' : m[4] ? 'n' : nota(m[3]) ? 'k' : '';
         colorato +=
             escapeHtml(testo.slice(da, m.index)) +
             (c ? `<span class="${c}">${escapeHtml(m[0])}</span>` : escapeHtml(m[0]));
@@ -84,7 +102,6 @@ export function colora(testo, lingua) {
     }
     return colorato + escapeHtml(testo.slice(da));
 }
-const LINGUAGGI = { python: 'Python', cpp: 'C++' };
 
 export const BLOCCHI = {
     codice: ({ arg, righe, riga }) => {
@@ -95,7 +112,7 @@ export const BLOCCHI = {
                 .join('\n')
                 .replace(/\s+$/, '');
         if (!LINGUAGGI[lingua]) throw Error('Linguaggio sconosciuto: ' + lingua);
-        return `<figure class="fr-codice"><figcaption><span>${LINGUAGGI[lingua]}</span> ${riga(titolo.join(' '))}<button type="button" data-azione="copia">Copia</button></figcaption><pre tabindex="0"><code data-lingua="${lingua}">${colora(codice, lingua)}</code></pre>${
+        return `<figure class="fr-codice"><figcaption><span>${LINGUAGGI[lingua].nome}</span> ${riga(titolo.join(' '))}<button type="button" data-azione="copia">Copia</button></figcaption><pre tabindex="0"><code data-lingua="${lingua}">${colora(codice, lingua)}</code></pre>${
             i < 0
                 ? ''
                 : html`

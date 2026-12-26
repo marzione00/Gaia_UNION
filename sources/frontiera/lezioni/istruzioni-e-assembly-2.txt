@@ -1,0 +1,272 @@
+unit: istruzioni-e-assembly-2
+titolo: Memoria, confronti, cicli ¦ Memory, comparisons, loops
+sottotitolo: Come si raggiunge il terzo elemento di una lista, e come un salto all'indietro diventa una ripetizione ¦ How the third element of a list is reached, and how a jump backwards becomes a repetition
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un milione di numeri con dieci righe ¦ A million numbers with ten lines
+Un sensore ha riempito la memoria con un milione di misure, una dopo l'altra. Bisogna sommarle. Un programma con un milione di righe `add` funzionerebbe, e occuperebbe più posto dei dati. I registri sono sedici. Come si visita una lista lunghissima con un programma corto?
+@ A sensor has filled the memory with a million measurements, one after the other. They must be added up. A program with a million `add` lines would work, and would take more room than the data. The registers are sixteen. How is a very long list visited with a short program?
+:::
+Servono due capacità nuove. La prima è leggere la memoria a un indirizzo **calcolato**, che cambia mentre il programma gira. La seconda è tornare indietro e rifare le stesse righe, finché una condizione dice basta.
+@ Two new abilities are needed. The first is reading memory at a **calculated** address, which changes while the program runs. The second is going back and doing the same lines again, until a condition says stop.
+
+# idea
+::: idea Una via con i numeri civici ¦ A street with house numbers
+La memoria è una via lunghissima in cui ogni casa contiene un byte, e il numero civico è il suo **indirizzo**. Un numero di $64$ bit occupa otto case di fila, e il suo indirizzo è quello della prima. In una lista gli elementi abitano uno accanto all'altro: se il primo sta al $4096$, il secondo sta al $4104$, il terzo al $4112$. Per trovare quello di posto $i$ basta un conto, $4096+8i$.
+@ Memory is a very long street in which every house contains one byte, and the house number is its **address**. A $64$-bit number occupies eight houses in a row, and its address is that of the first. In a list the elements live next to one another: if the first is at $4096$, the second is at $4104$, the third at $4112$. To find the one in place $i$ one calculation is enough, $4096+8i$.
+:::
+Per ripetere, il postino usa un cartello: «se hai ancora lettere, torna alla casella tre». Il segnalibro del processore si può spostare, e spostarlo all'indietro crea un ciclo.
+@ To repeat, the postman uses a sign: "if you still have letters, go back to box three". The processor's bookmark can be moved, and moving it backwards creates a loop.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una casa ha un proprietario e una porta chiusa a chiave. In memoria chiunque abbia l'indirizzo può scrivere, dentro lo spazio del suo programma, e il vicino se ne accorge tardi.
+@ A house has an owner and a locked door. In memory anyone with the address can write, within the space of their program, and the neighbour notices late.
+- Il postino vede quando la via finisce. Il processore legge volentieri oltre la fine della lista e trova altri dati, che sembrano numeri come gli altri.
+@ The postman sees when the street ends. The processor gladly reads past the end of the list and finds other data, which look like numbers like the rest.
+
+# esperimento
+::: previsione Quante volte ¦ How many times
+Un ciclo parte con `rcx` $=0$. A ogni giro fa il suo lavoro, poi `inc rcx`, poi `cmp rcx, 4`, poi `jl` verso l'inizio, che salta se $rcx<4$. Quante volte si fa il lavoro?
+@ A loop starts with `rcx` $=0$. At every round it does its work, then `inc rcx`, then `cmp rcx, 4`, then `jl` to the beginning, which jumps if $rcx<4$. How many times is the work done?
+( ) $3$
+@ $3$
+(x) $4$
+@ $4$
+( ) $5$
+@ $5$
+( ) Per sempre.
+@ For ever.
+>>> esito
+Il lavoro si fa con `rcx` uguale a $0,1,2,3$. Dopo il quarto giro `rcx` diventa $4$, il confronto fallisce e si prosegue. Attenzione a un dettaglio: il controllo è **in fondo**, quindi il lavoro si fa almeno una volta anche se la lista è vuota.
+@ The work is done with `rcx` equal to $0,1,2,3$. After the fourth round `rcx` becomes $4$, the comparison fails and we go on. Note one detail: the check is **at the bottom**, hence the work is done at least once even if the list is empty.
+:::
+::: laboratorio processore
+{"scelte":[{"nome":"⟦sommare una lista¦adding up a list⟧","codice":[".data","⟦voti¦marks⟧: .quad 7, 4, 9, 6",".text","lea rdi, ⟦voti¦marks⟧","xor eax, eax  # ⟦la somma¦the sum⟧","xor ecx, ecx  # ⟦il posto¦the place⟧","⟦ciclo¦again⟧:","add rax, [rdi + 8*rcx]","inc rcx","cmp rcx, 4","jl ⟦ciclo¦again⟧"],"registri":{}},{"nome":"⟦trovare il più grande¦finding the largest⟧","codice":[".data","⟦voti¦marks⟧: .quad 7, 4, 9, 6",".text","lea rdi, ⟦voti¦marks⟧","mov rax, [rdi]","mov rcx, 1","⟦ciclo¦again⟧:","mov rdx, [rdi + 8*rcx]","cmp rdx, rax","jle ⟦avanti¦next⟧","mov rax, rdx","⟦avanti¦next⟧:","inc rcx","cmp rcx, 4","jl ⟦ciclo¦again⟧"],"registri":{}}]}
+---
+Segui `rcx` e di' ogni volta quale elemento verrà letto. Nel primo programma cambia il $4$ in un $5$: che cosa si legge dopo la fine della lista? Nel secondo, quante volte si esegue `mov rax, rdx`? Cambia i dati in modo che succeda a ogni giro.
+@ Follow `rcx` and say each time which element will be read. In the first program change the $4$ into a $5$: what is read after the end of the list? In the second, how many times is `mov rax, rdx` executed? Change the data so that it happens at every round.
+:::
+Dieci righe bastano per quattro numeri come per quattro milioni: cambia soltanto il limite del confronto. Il laboratorio trova zeri oltre la fine; su una macchina vera ci sarebbe qualunque cosa.
+@ Ten lines are enough for four numbers as for four million: only the limit of the comparison changes. The laboratory finds zeros past the end; on a real machine there would be anything whatever.
+
+# formalismo
+::: definizione Operando in memoria ¦ Memory operand
+Le parentesi quadre indicano il contenuto della memoria a un indirizzo. La forma generale è `[base + scala*indice + scarto]`, dove base e indice sono registri, la scala è $1$, $2$, $4$ o $8$ e lo scarto è un numero fisso. L'indirizzo è $\text{base}+\text{scala}\cdot\text{indice}+\text{scarto}$.
+@ Square brackets indicate the contents of memory at an address. The general form is `[base + scale*index + displacement]`, where base and index are registers, the scale is $1$, $2$, $4$ or $8$ and the displacement is a fixed number. The address is $\text{base}+\text{scale}\cdot\text{index}+\text{displacement}$.
+:::
+::: lettura Il terzo elemento ¦ The third element
+{{fig:vettore}}
+---
+$$\parte{e}{\texttt{[rdi + 8*rcx]}}\;:\;\parte{b}{4096}+\parte{i}{8\cdot2}=4112$$
+[b] $4096$ : la base: l'indirizzo del primo elemento
+@ the base: the address of the first element
+[i] $8\cdot2$ : l'indice per la grandezza di un elemento, in byte
+@ the index times the size of an element, in bytes
+[e] $4112$ : l'indirizzo dell'elemento di posto $2$, cioè il terzo; leggendolo si trova $9$
+@ the address of the element in place $2$, that is the third; reading it we find $9$
+[v] $7,4,9,6$ : i dati, uno accanto all'altro, ciascuno lungo otto byte
+@ the data, next to one another, each eight bytes long
+:::
+Quanti byte si leggono lo dice il registro: `rax` ne chiede $8$, `eax` $4$, `ax` $2$, `al` $1$. Per portare un byte in un registro grande si usa `movzx`, che riempie di zeri, oppure `movsx`, che copia il segno. Se la grandezza resta ambigua, come in `[rdi]` $\leftarrow0$, la si scrive: `mov qword ptr [rdi], 0`.
+@ How many bytes are read is told by the register: `rax` asks for $8$, `eax` $4$, `ax` $2$, `al` $1$. To bring a byte into a large register `movzx` is used, which fills with zeros, or `movsx`, which copies the sign. If the size stays ambiguous, as in `[rdi]` $\leftarrow0$, it is written: `mov qword ptr [rdi], 0`.
+**I segnalatori.** Le operazioni aritmetiche lasciano una traccia in quattro bit: `ZF`, risultato nullo; `SF`, primo bit acceso; `CF`, riporto senza segno; `OF`, traboccamento con il segno. L'istruzione `cmp a, b` calcola $a-b$, **butta il risultato** e tiene i segnalatori. Un salto condizionato li legge.
+@ **The flags.** Arithmetic operations leave a trace in four bits: `ZF`, zero result; `SF`, first bit on; `CF`, unsigned carry; `OF`, signed overflow. The instruction `cmp a, b` calculates $a-b$, **discards the result** and keeps the flags. A conditional jump reads them.
+| Dopo `cmp a, b` | Con il segno | Senza segno |
+@ | After `cmp a, b` | Signed | Unsigned |
+|---|---|---|
+| salta se $a=b$, se $a\neq b$ | `je`, `jne` | `je`, `jne` |
+@ | jump if $a=b$, if $a\neq b$ | `je`, `jne` | `je`, `jne` |
+| salta se $a<b$, se $a\le b$ | `jl`, `jle` | `jb`, `jbe` |
+@ | jump if $a<b$, if $a\le b$ | `jl`, `jle` | `jb`, `jbe` |
+| salta se $a>b$, se $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
+@ | jump if $a>b$, if $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
+La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con il segno](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
+@ The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Integers with a sign](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
+::: legge Scelte e cicli con i salti ¦ Choices and loops with jumps
+- Una **scelta** salta le righe da evitare: confronto, salto con la condizione **contraria**, righe del caso vero, etichetta di uscita.
+@ A **choice** jumps over the lines to be avoided: comparison, jump with the **opposite** condition, lines of the true case, exit label.
+- Un **ciclo** è un'etichetta, un corpo, un confronto e un salto all'indietro. Per rispettare il caso di zero ripetizioni si salta subito al confronto, posto in fondo.
+@ A **loop** is a label, a body, a comparison and a jump backwards. To respect the case of zero repetitions we jump at once to the comparison, placed at the bottom.
+:::
+::: approfondimento Andare a capo di otto in otto ¦ Going on eight by eight
+Molti processori hanno registri larghi, di $256$ o $512$ bit, che contengono quattro oppure otto numeri affiancati. Una sola istruzione li somma tutti, ciascuno con il suo compagno. Il ciclo che somma un milione di misure può così avanzare di otto alla volta: i giri diventano centoventicinquemila, e in fondo si sommano gli otto parziali. I compilatori lo fanno da soli quando possono dimostrare che il risultato è lo stesso. Con gli interi l'ordine delle somme è indifferente e la prova è facile. Con i numeri in virgola mobile cambiare l'ordine cambia le ultime cifre, e il compilatore chiede il permesso.
+@ Many processors have wide registers, of $256$ or $512$ bits, which contain four or eight numbers side by side. A single instruction adds them all, each with its partner. The loop that adds a million measurements can thus go on by eight at a time: the rounds become one hundred and twenty-five thousand, and at the end the eight partial sums are added. Compilers do it by themselves when they can prove that the result is the same. With integers the order of the additions is indifferent and the proof is easy. With floating-point numbers changing the order changes the last digits, and the compiler asks for permission.
+:::
+
+# dimostrazione
+**Il ciclo somma davvero tutto.** Siano $v_0,\dots,v_{n-1}$ gli elementi, $n\ge1$. Si dimostra una frase vera **ogni volta** che si passa dall'etichetta `ciclo`: «`rax` $=v_0+\dots+v_{k-1}$, dove $k$ è il valore di `rcx`». Una frase così si chiama **invariante**.
+@ **The loop really adds everything.** Let $v_0,\dots,v_{n-1}$ be the elements, $n\ge1$. We prove a statement true **every time** we pass the label `again`: "`rax` $=v_0+\dots+v_{k-1}$, where $k$ is the value of `rcx`". Such a statement is called an **invariant**.
+**All'inizio** $k=0$ e la somma vuota è $0$: vera. **Un giro** aggiunge $v_k$ a `rax` e porta `rcx` a $k+1$: la frase vale con $k+1$ al posto di $k$. **All'uscita** `rcx` $=n$, e l'invariante dice che `rax` $=v_0+\dots+v_{n-1}$. $\square$
+@ **At the start** $k=0$ and the empty sum is $0$: true. **One round** adds $v_k$ to `rax` and takes `rcx` to $k+1$: the statement holds with $k+1$ in place of $k$. **At the exit** `rcx` $=n$, and the invariant says that `rax` $=v_0+\dots+v_{n-1}$. $\square$
+**Il ciclo finisce.** La quantità $n-k$ è un intero positivo all'inizio di ogni giro e cala di uno. Prima o poi vale $0$. Le due prove insieme, invariante e quantità che cala, sono il modo generale di fidarsi di un ciclo. È l'induzione, vestita da programma. $\square$
+@ **The loop ends.** The quantity $n-k$ is a positive integer at the start of every round and decreases by one. Sooner or later it is $0$. The two proofs together, invariant and decreasing quantity, are the general way of trusting a loop. It is induction, dressed as a program. $\square$
+
+# esempi
+::: esempio Contare le «a» di una frase ¦ Counting the "a"s in a sentence
+Un testo è una fila di byte che finisce con uno zero, come si usa in C. L'indirizzo sta in `rdi`. Quante volte compare la lettera «a»?
+@ A text is a row of bytes that ends with a zero, as is customary in C. The address is in `rdi`. How many times does the letter "a" appear?
+**Leggere un byte.** `movzx ecx, byte ptr [rdi]`: un byte, allungato con zeri.
+@ **Reading a byte.** `movzx ecx, byte ptr [rdi]`: one byte, lengthened with zeros.
+**Finire.** `test ecx, ecx` accende `ZF` se il byte è zero, e `je` porta all'uscita.
+@ **Ending.** `test ecx, ecx` sets `ZF` if the byte is zero, and `je` leads to the exit.
+**Contare.** `cmp ecx, 'a'`, poi `jne` salta l'incremento. Infine `inc rdi`: qui a camminare è l'indirizzo stesso, e un indice è superfluo.
+@ **Counting.** `cmp ecx, 'a'`, then `jne` jumps over the increment. Finally `inc rdi`: here it is the address itself that walks, and an index is superfluous.
+:::
+```asm Contare una lettera ¦ Counting a letter
+.data
+⟦frase¦phrase⟧: .asciz "banana e arancia"
+.text
+lea rdi, ⟦frase¦phrase⟧
+xor eax, eax              # ⟦quante finora¦how many so far⟧
+⟦ciclo¦again⟧:
+movzx ecx, byte ptr [rdi]
+test ecx, ecx
+je ⟦fine¦done⟧                   # ⟦zero: il testo è finito¦zero: the text is over⟧
+cmp ecx, 'a'
+jne ⟦avanti¦next⟧
+inc rax
+⟦avanti¦next⟧:
+inc rdi
+jmp ⟦ciclo¦again⟧
+⟦fine¦done⟧:
+nop
+>>> uscita
+rax = 6
+```
+::: esempio Lo stesso confronto, due risposte ¦ The same comparison, two answers
+In `rdi` c'è $-1$ e in `rsi` c'è $1$. Dopo `cmp rdi, rsi`, saltano `jl` e `jb`?
+@ In `rdi` there is $-1$ and in `rsi` there is $1$. After `cmp rdi, rsi`, do `jl` and `jb` jump?
+**Con il segno.** $-1<1$: `jl` salta.
+@ **Signed.** $-1<1$: `jl` jumps.
+**Senza segno.** La stessa fila di bit vale $2^{64}-1$, il numero più grande che ci sia, e `jb` resta fermo. Il confronto è uno; a scegliere la lettura è il salto.
+@ **Unsigned.** The same row of bits is worth $2^{64}-1$, the largest number there is, and `jb` stays put. The comparison is one; it is the jump that chooses the reading.
+**Un trucco che ne nasce.** Per controllare $0\le i<n$ basta un solo `cmp rdi, rsi` seguito da `jae`: un indice negativo, letto senza segno, è gigantesco e viene respinto insieme a quelli troppo grandi.
+@ **A trick that follows.** To check $0\le i<n$ a single `cmp rdi, rsi` followed by `jae` is enough: a negative index, read unsigned, is gigantic and is rejected together with those that are too large.
+:::
+
+# errori
+::: errore Dimenticare la grandezza degli elementi ¦ Forgetting the size of the elements
+`[rdi + rcx]` avanza di un byte alla volta. Su numeri di otto byte legge pezzi di due numeri vicini, e il risultato sembra casuale. La scala dev'essere la grandezza dell'elemento.
+@ `[rdi + rcx]` moves on by one byte at a time. On eight-byte numbers it reads pieces of two neighbouring numbers, and the result looks random. The scale must be the size of the element.
+:::
+::: errore Uno di troppo ¦ One too many
+Una lista di $n$ elementi ha i posti da $0$ a $n-1$. Con `jle` al posto di `jl` si legge anche il posto $n$, che appartiene a qualcun altro. In lettura si ottiene un numero sbagliato; in scrittura si rovinano i dati del vicino, ed è la porta da cui sono entrati molti attacchi informatici.
+@ A list of $n$ elements has the places from $0$ to $n-1$. With `jle` in place of `jl` place $n$ is read too, which belongs to somebody else. In reading a wrong number is obtained; in writing the neighbour's data are ruined, and it is the door through which many cyberattacks have come in.
+:::
+::: errore Rovinare i segnalatori prima del salto ¦ Ruining the flags before the jump
+Fra `cmp` e il salto che lo usa va messa cautela. Quasi tutte le operazioni aritmetiche riscrivono i segnalatori: un `add` in mezzo fa decidere il salto sulla somma. `mov` e `lea` li lasciano come sono.
+@ Between `cmp` and the jump that uses it care is needed. Almost all arithmetic operations rewrite the flags: an `add` in between makes the jump decide on the sum. `mov` and `lea` leave them as they are.
+:::
+
+# esercizi
+::: esercizio Calcolare un indirizzo ¦ Calculating an address [base]
+Una lista di interi da $4$ byte comincia all'indirizzo $2000$. A che indirizzo sta l'elemento di posto $15$? Quale operando lo raggiunge, con la base in `rbx` e l'indice in `rsi`?
+@ A list of $4$-byte integers begins at address $2000$. At which address is the element in place $15$? Which operand reaches it, with the base in `rbx` and the index in `rsi`?
+>>> soluzione
+**L'indirizzo.** $2000+4\cdot15=2060$.
+@ **The address.** $2000+4\cdot15=2060$.
+---
+**L'operando.** `[rbx + 4*rsi]`, letto in un registro da quattro byte, per esempio `eax`.
+@ **The operand.** `[rbx + 4*rsi]`, read into a four-byte register, for example `eax`.
+:::
+::: esercizio Seguire un ciclo ¦ Following a loop [base]
+Con `rax` $=1$ e `rcx` $=5$ si ripete: `add rax, rax`, `dec rcx`, `jne` all'inizio. Quanto vale `rax` alla fine? Quale segnalatore guarda `jne`, e chi lo ha scritto?
+@ With `rax` $=1$ and `rcx` $=5$ we repeat: `add rax, rax`, `dec rcx`, `jne` to the beginning. What is `rax` worth at the end? Which flag does `jne` look at, and who wrote it?
+>>> soluzione
+**Il valore.** Cinque raddoppi: $2^5=32$.
+@ **The value.** Five doublings: $2^5=32$.
+---
+**Il segnalatore.** `ZF`, scritto da `dec rcx`: contando all'indietro un `cmp` è superfluo.
+@ **The flag.** `ZF`, written by `dec rcx`: counting backwards a `cmp` is superfluous.
+:::
+::: esercizio Il valore assoluto ¦ The absolute value [medio]
+Scrivi le istruzioni che mettono in `rax` il valore assoluto di `rdi`, con un salto. Poi scrivile senza salti, usando `cmovl`, che copia soltanto se la condizione «minore» è vera.
+@ Write the instructions that put into `rax` the absolute value of `rdi`, with a jump. Then write them without jumps, using `cmovl`, which copies only if the condition "less" is true.
+>>> soluzione
+**Con un salto.** `mov rax, rdi`, `cmp rax, 0`, `jge fine`, `neg rax`, `fine:`.
+@ **With a jump.** `mov rax, rdi`, `cmp rax, 0`, `jge done`, `neg rax`, `done:`.
+---
+**Senza.** `mov rax, rdi`, `mov rdx, rdi`, `neg rdx`, `cmp rdi, 0`, `cmovl rax, rdx`.
+@ **Without.** `mov rax, rdi`, `mov rdx, rdi`, `neg rdx`, `cmp rdi, 0`, `cmovl rax, rdx`.
+---
+**Una differenza.** La seconda versione calcola sempre l'opposto, e in cambio risparmia al processore di indovinare la strada. Quanto costi indovinare male lo racconta la quarta lezione.
+@ **A difference.** The second version always calculates the opposite, and in exchange the processor does not have to guess the way: how much a wrong guess costs is told by the fourth lesson.
+:::
+::: esercizio Una tabella con due indici ¦ A table with two indices [medio]
+Una tabella ha $R$ righe e $10$ colonne di interi da $8$ byte, scritta riga dopo riga da `rdi`. L'elemento di riga $i$, in `rsi`, e colonna $j$, in `rdx`, a quale indirizzo sta? Raggiungilo con tre istruzioni.
+@ A table has $R$ rows and $10$ columns of $8$-byte integers, written row after row from `rdi`. At which address is the element of row $i$, in `rsi`, and column $j$, in `rdx`? Reach it with three instructions.
+>>> soluzione
+**L'indirizzo.** Prima ci sono $i$ righe da $10$ elementi e poi $j$ elementi: $\text{base}+8(10i+j)$.
+@ **The address.** First there are $i$ rows of $10$ elements and then $j$ elements: $\text{base}+8(10i+j)$.
+---
+**Le istruzioni.** `imul rsi, 10`, `add rsi, rdx`, `mov rax, [rdi + 8*rsi]`.
+@ **The instructions.** `imul rsi, 10`, `add rsi, rdx`, `mov rax, [rdi + 8*rsi]`.
+---
+**Un'osservazione.** Il numero di righe $R$ è scomparso: per trovare un elemento serve sapere quanto è larga una riga.
+@ **A remark.** The number of rows $R$ has disappeared: to find an element we need to know how wide a row is.
+:::
+::: esercizio Un invariante per l'algoritmo di Euclide ¦ An invariant for Euclid's algorithm [avanzato]
+Il programma parte con $a$ in `rax` e $b$ in `rbx`, $a,b>0$. Ripete: `cqo`, `idiv rbx`, `mov rax, rbx`, `mov rbx, rdx`, `cmp rbx, 0`, `jne` all'inizio. Trova un invariante, dimostra che il ciclo termina, e di' che cosa contiene `rax` alla fine.
+@ The program starts with $a$ in `rax` and $b$ in `rbx`, $a,b>0$. It repeats: `cqo`, `idiv rbx`, `mov rax, rbx`, `mov rbx, rdx`, `cmp rbx, 0`, `jne` to the beginning. Find an invariant, prove that the loop ends, and say what `rax` contains at the end.
+>>> soluzione
+**Un giro.** Se $a=qb+r$, la coppia $(a,b)$ diventa $(b,r)$.
+@ **One round.** If $a=qb+r$, the pair $(a,b)$ becomes $(b,r)$.
+---
+**L'invariante.** $\operatorname{MCD}(\texttt{rax},\texttt{rbx})$ è sempre quello di partenza: un numero divide $a$ e $b$ se e solo se divide $b$ e $r=a-qb$.
+@ **The invariant.** $\gcd(\texttt{rax},\texttt{rbx})$ is always the initial one: a number divides $a$ and $b$ if and only if it divides $b$ and $r=a-qb$.
+---
+**La fine.** `rbx` è un intero mai negativo e cala, perché $r<b$. Quando arriva a $0$ si esce, e $\operatorname{MCD}(\texttt{rax},0)=\texttt{rax}$. $\square$
+@ **The end.** `rbx` is an integer never negative and decreases, because $r<b$. When it reaches $0$ we exit, and $\gcd(\texttt{rax},0)=\texttt{rax}$. $\square$
+:::
+
+# domande
+::: domanda Che cosa tiene `cmp` ¦ What `cmp` keeps
+Dopo `cmp rax, rbx`, dove si trova la differenza fra i due registri?
+@ After `cmp rax, rbx`, where is the difference between the two registers?
+( ) In `rax`. | È l'effetto di `sub`.
+@ In `rax`. | That is the effect of `sub`.
+(x) Da nessuna parte: ne restano soltanto i segnalatori. | Bastano per ogni confronto.
+@ Nowhere: only the flags of it remain. | They are enough for every comparison.
+( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
+@ In memory, on top of the stack. | `cmp` writes only the flags.
+:::
+::: domanda Con le parentesi o senza ¦ With brackets or without
+`rbx` contiene $5000$. Che differenza c'è fra `mov rax, rbx` e `mov rax, [rbx]`?
+@ `rbx` contains $5000$. What is the difference between `mov rax, rbx` and `mov rax, [rbx]`?
+( ) Nessuna, le parentesi servono a chi legge. | Cambiano l'istruzione e i suoi byte.
+@ None, the brackets are for the reader. | They change the instruction and its bytes.
+(x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
+@ The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
+( ) La seconda scrive in memoria il valore di `rax`. | Per scrivere la memoria va a sinistra: `mov [rbx], rax`.
+@ The second writes the value of `rax` into memory. | To write, memory goes on the left: `mov [rbx], rax`.
+:::
+::: domanda Un'età letta male ¦ An age misread
+Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qualcuno passa $-5$. Che cosa succede?
+@ A program checks `cmp rdi, 18` and then `jb` to reject minors. Somebody passes $-5$. What happens?
+( ) Viene respinto, perché $-5<18$. | Lo farebbe `jl`, che legge con il segno.
+@ They are rejected, because $-5<18$. | `jl` would do that, which reads with the sign.
+( ) Il processore segnala un errore. | Per lui è una fila di bit come le altre.
+@ The processor reports an error. | To it, it is a row of bits like any other.
+(x) Passa, perché senza segno $-5$ è un numero enorme. | Vale $2^{64}-5$, ben sopra $18$.
+@ They get through, because unsigned $-5$ is an enormous number. | It is worth $2^{64}-5$, well above $18$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Indirizzo di un elemento: base più indice per grandezza in byte.
+@ Address of an element: base plus index times size in bytes.
+- `cmp` scrive i segnalatori, il salto li legge; `l` e `g` con il segno, `b` e `a` senza.
+@ `cmp` writes the flags, the jump reads them; `l` and `g` signed, `b` and `a` unsigned.
+- Un ciclo è un salto all'indietro con una condizione.
+@ A loop is a jump backwards with a condition.
+- Un invariante e una quantità che cala dimostrano che un ciclo è corretto.
+@ An invariant and a decreasing quantity prove that a loop is correct.
+:::
+**Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+@ **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Dopo questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3).
+@ **After this lesson**: [Calling a function](unit:istruzioni-e-assembly-3).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza dei programmi.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3; J. Bentley, *Programming Pearls*, the chapter on the correctness of programs.

@@ -29,7 +29,7 @@ Un file in `content/frontiera/lezioni/` e la sua versione inglese nella stessa p
 | `::: previsione Titolo` | domanda, alternative, `>>> esito` con la spiegazione |
 | `::: domanda Titolo` | tre alternative `( ) testo \| perché`, con una sola `(x)` |
 
-Fra tre apici inversi, con `python` oppure `cpp` e un titolo sulla stessa riga, si scrive un programma; dopo `>>> uscita` va ciò che stampa. `tests/frontiera/codice.test.mjs` lo esegue davvero nelle due lingue e confronta l'uscita, quindi un programma si cambia insieme al suo risultato. I programmi italiani e inglesi hanno la stessa struttura e nomi tradotti.
+Fra tre apici inversi, con `python`, `cpp`, `asm` oppure `sql` e un titolo sulla stessa riga, si scrive un programma; dopo `>>> uscita` va ciò che stampa. `tests/frontiera/codice.test.mjs` lo esegue davvero nelle due lingue e confronta l'uscita, quindi un programma si cambia insieme al suo risultato. I programmi italiani e inglesi hanno la stessa struttura e nomi tradotti. In `asm` si scrive assembly x86-64 in sintassi Intel: la prima riga può dare i valori di partenza, `# rdi = 5, rsi = 7`, e l'uscita finisce con il valore di `rax`; il test lo esegue sia con il motore del laboratorio sia sul processore vero. In `sql` i blocchi di una stessa lezione lavorano sulla stessa base di dati, nell'ordine in cui compaiono.
 
 I rimandi `[testo](unit:autovalori-3)` portano a un'altra lezione, `[testo](unit:physics-28)` a un'unità della prima galassia; il collaudo rifiuta quelli che non esistono.
 
@@ -39,7 +39,7 @@ In un esercizio, dentro `>>> soluzione`, le righe `---` dividono lo svolgimento 
 
 In testa al file, `applica` e `approfondisci` elencano le sezioni dei due livelli di lettura più alti; le altre appartengono al livello Base.
 
-Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` e `tests/frontiera/conti-analisi.test.mjs` rifanno con i motori i numeri che le lezioni affermano e aprono ogni configurazione dei laboratori.
+Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` e i tre file `conti-analisi`, `conti-discreta` e `conti-sistemi` nella stessa cartella rifanno con i motori i numeri che le lezioni affermano e aprono ogni configurazione dei laboratori.
 
 I termini hanno un solo corrispondente inglese, elencato in `docs/didattica/GLOSSARIO_FRONTIERA.md`.
 
@@ -55,7 +55,9 @@ I conti stanno in moduli puri, provati da `tests/frontiera/motori.test.mjs`:
 - `bloch.js`: la sfera di Bloch, con le porte come rotazioni, le probabilità lungo un asse e la proiezione sullo schermo;
 - `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta;
 - `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman;
-- `analisi.js`: espressioni scritte a mano (`x^2*sin(1/x)`) che si calcolano, si derivano e si compongono in LaTeX; serie di Taylor, limiti, aree, armoniche, equazioni differenziali, curve di livello, integrali doppi, curve e campi. Le parti stanno in `analisi/`, le prove in `tests/frontiera/analisi.test.mjs`.
+- `analisi.js`: espressioni scritte a mano (`x^2*sin(1/x)`) che si calcolano, si derivano e si compongono in LaTeX; serie di Taylor, limiti, aree, armoniche, equazioni differenziali, curve di livello, integrali doppi, curve e campi. Le parti stanno in `analisi/`, le prove in `tests/frontiera/analisi.test.mjs`;
+- `discreta.js`: formule logiche con le loro righe e un risolutore di clausole, relazioni con proprietà e classi, ricorrenze lineari, coefficienti binomiali e insiemi sovrapposti, aritmetica modulare, gruppi e campi finiti, grafi con visite, cammini, alberi e colorazioni. Le parti stanno in `discreta/`, le prove in `tests/frontiera/discreta.test.mjs`;
+- `sistemi.js`: interi e numeri in virgola mobile bit per bit, UTF-8, reti di porte anche con memoria, un processore x86-64 con registri, segnalatori, pila e chiamate di sistema, cache a insiemi, turni e pagine di un sistema operativo, buste, instradamento e finestre di una rete, un piccolo SQL, dipendenze fra colonne, alberi B+ e transazioni. Le parti stanno in `sistemi/`, le prove in `tests/frontiera/sistemi.test.mjs`.
 
 I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno esporta `crea(contenitore, configurazione)` e restituisce `{ chiudi }`; `indice.js` li elenca e li carica quando servono. Un laboratorio dentro una lezione si apre con una riga JSON. Oltre agli esempi già pronti:
 
@@ -83,9 +85,29 @@ I laboratori di analisi hanno più strumenti: `vista` sceglie quale. Le funzioni
 - `doppi`: `{"vista":"colonne","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":4}`, `fette` con la regione descritta due volte (`sotto` e `sopra` in funzione di x, `altra` in funzione di y), `cambio` con `{"mappa":["u*cos(v)","u*sin(v)"],"u":[0,2],"v":[0,6.283185307],"tex":"..."}`;
 - `campi`: `curva` (`{"curva":["t","t^2"],"t":[-1.6,1.6]}`), `lavoro` (con `"campo":["-y","x"]`), `vortici` (`x0`, `y0`, `r`) e `superficie` (`mappa` in u e v, `scatola`, `maglie`, `cella`).
 
-In ognuno `"scelte"` elenca più esempi fra cui passare, ciascuno con il suo `nome`: il laboratorio parte dal primo. Un nome diverso nelle due lingue si scrive `"nome":"⟦conca¦bowl⟧"`. La pagina di un laboratorio mostra tutti gli strumenti con gli esempi delle lezioni indicate alla voce `banco` di `indice.js`. `tests/frontiera/aiuti-analisi.mjs` ha una regola per laboratorio e la applica a ogni configurazione.
+Anche i laboratori di matematica discreta hanno più strumenti, e aprono pure formule e tabelle scritte dallo studente.
 
-Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/collaudo/frontiera_parti/laboratori.py`. Un disegno con cursori, scelte e una frase sotto nasce da `quadro.js`; `piano.js` e `spazio.js` disegnano in due e in tre dimensioni.
+- `verita`: `{"vista":"tavola","formule":["(p -> q) & p"]}`, `confronto` con due formule, `segue` con le premesse e in fondo la conclusione. Si scrive `!` per non, `&`, `|`, `->`, `<->`, con al più quattro lettere;
+- `relazioni`: `{"vista":"proprieta","righe":["1100","0110"],"nomi":["a","b"]}`, una riga per elemento; `quantificatori` e `funzione` vogliono `x` e `y` al posto di `nomi`;
+- `ricorrenze`: `{"vista":"figure","figura":"dispari","n":5}`, oppure `triangolari`; `{"vista":"lineare","p":1,"q":1,"inizio":[0,1],"quanti":12}` per $a_n=p\,a_{n-1}+q\,a_{n-2}$;
+- `contare`: `{"vista":"tartaglia","n":6,"k":2}`, con `"modulo":2` per colorare i resti; `{"vista":"insiemi","n":100,"divisori":[2,3,5]}` oppure `"quanti"` con sette numeri (A, B, C, AB, AC, BC, ABC) e tre `nomi`;
+- `orologio`: `{"vista":"giri","n":12,"a":5,"operazione":"piu"}`, oppure `per`; `{"vista":"euclide","a":30,"b":21}`; `{"vista":"potenze","a":3,"n":7}`;
+- `gruppi`: `{"vista":"simmetrie","lati":4,"mosse":["r","s"]}`; `{"vista":"tabella","struttura":"Z6+","scelto":2,"classi":true}`. Le strutture sono `Z6+` e `Z6.` (resti con somma o prodotto), `Z7*` (invertibili), `D4` (simmetrie), `F8+`, `F8.` e `F8*` (campo finito), con al più sedici elementi;
+- `grafi`: `{"vista":"cammino","nodi":{"A":[0,50],"B":[100,50]},"archi":[["A","B",7]],"da":"A","a":"B"}`, con i posti fra 0 e 100. Gli altri strumenti sono `visita` (`modo`: `ampiezza` o `profondita`), `albero`, `colori` (`ordine`: `nome` o `grado`) e `tratto`. Ogni scelta con archi propri li elenca tutti.
+
+I laboratori sui sistemi di calcolo seguono le stazioni di Logimachina, dal bit alla base di dati.
+
+- `bit`: `{"vista":"interi","bit":"10110110","segno":true}`, con 4, 8 o 16 bit; `{"vista":"somma","a":"01100100","b":"00110010"}`; `{"vista":"virgola","formato":"mini","numero":0.1}`, con i formati `mini`, `mezza`, `singola` e `doppia` (oppure `"bit"` al posto di `"numero"`; `"fino"` è l'estremo della riga dei numeri); `{"vista":"testo","testo":"caffè","scelto":4}`;
+- `porte`: `{"vista":"rete","rete":"sommatore","valori":[1,0,1],"ritardi":true}`, con le reti `scelta`, `mezzo`, `sommatore`, `decodificatore`, `nand`, `ricorda` e `chiavistello`; `{"vista":"onda","rete":"scorrimento","segnali":{"d":"101100"}}` oppure `contatore`, un carattere per colpo d'orologio;
+- `processore`: `{"codice":["mov rax, rdi","add rax, 1"],"registri":{"rdi":4}}`, un'istruzione per voce; `.data` e `.text` dividono i dati dal programma;
+- `cache`: `{"vista":"griglia","lato":16,"byte":4,"ordine":"righe","blocco":16,"blocchi":8}`, con gli ordini `righe`, `colonne` e `quadretti` (`quadretto` è il lato); `{"vista":"accessi","indirizzi":[0,4,64],"blocco":16,"insiemi":4,"vie":1,"bit":8}`;
+- `sistema`: `{"vista":"turni","processi":[["A",0,8],["B",1,4]],"politica":"giro","quanto":2}`, con nome, arrivo e durata, e le politiche `arrivo`, `breve`, `resto` e `giro`; `{"vista":"traduzione","tabella":[5,2,null,7],"scarto":4,"indirizzo":27,"quadri":8}`; `{"vista":"pagine","richieste":[1,2,3,1],"quadri":3,"regola":"lru"}`, oppure `fifo`, `orologio`, `ottima`;
+- `rete`: `{"vista":"buste","byte":5000,"massimo":1500}`; `{"vista":"strada","ip":"10.1.37.5","tabella":[["10.1.0.0/16","laboratori"]]}`; `{"vista":"finestra","pacchetti":8,"finestra":4,"ritardo":3,"perde":[2],"modo":"singolo"}`, oppure `indietro`; `{"vista":"canale","partenze":[2,20],"capienza":30,"giri":60}`;
+- `tabelle`: `{"vista":"interroga","base":{"stelle":{"colonne":["id","nome"],"righe":[[1,"Sirio"]]}},"sql":"SELECT nome FROM stelle"}`; `{"vista":"dipendenze","colonne":["A","B"],"dipendenze":["A -> B"],"partenza":["A"]}`, dove una fila di maiuscole vale una colonna per lettera; `{"vista":"albero","chiavi":[3,8,12],"massimo":3,"cerca":8}`; `{"vista":"storia","storia":"r1(x) w2(x)","dati":{"x":100},"quote":{"1":{"x":50},"2":{"x":-30}}}`.
+
+In ognuno `"scelte"` elenca più esempi fra cui passare, ciascuno con il suo `nome`: il laboratorio parte dal primo. Un nome diverso nelle due lingue si scrive `"nome":"⟦conca¦bowl⟧"`. Una voce che compare in almeno una scelta vale soltanto lì; le altre valgono per tutte. La pagina di un laboratorio mostra tutti gli strumenti con gli esempi delle lezioni indicate alla voce `banco` di `indice.js`; quando una lezione apre lo stesso laboratorio due volte, la terza parola della voce dice quale strumento prendere. `tests/frontiera/aiuti-analisi.mjs`, `tests/frontiera/aiuti-discreta.mjs` e `tests/frontiera/aiuti-sistemi.mjs` hanno una regola per laboratorio, applicata a ogni configurazione.
+
+Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli nel browser, con gli attrezzi di `tools/collaudo/frontiera_parti/banco.py`. Un disegno con cursori, scelte e una frase sotto nasce da `quadro.js`; `piano.js` e `spazio.js` disegnano in due e in tre dimensioni.
 
 ## Quantumbra: l'impostazione di Mermin
 

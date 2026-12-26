@@ -2,7 +2,7 @@
 {{fig:nome}} e restituisce la figura nella lingua chiesta, nella forma che src/book/figures.js disegna
 (docs/didattica/LIBRO.md)."""
 
-from . import algebra, analisi, piu_variabili, probabilita  # noqa: F401
+from . import algebra, analisi, discreta, piu_variabili, probabilita, sistemi  # noqa: F401
 from .base import FIGURE
 
 __all__ = ['FIGURE']

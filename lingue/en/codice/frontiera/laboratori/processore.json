@@ -1,0 +1,19 @@
+{
+ "mov rdi, 5        # il numero": "mov rdi, 5        # the number",
+ "mov rax, 1        # il prodotto": "mov rax, 1        # the product",
+ "!ciclo:": "again:",
+ "imul rax, rdi": null,
+ "dec rdi": null,
+ "cmp rdi, 1": null,
+ "jg ciclo          # ancora, se rdi > 1": "jg again          # once more, if rdi > 1",
+ "Un’istruzione alla volta": "One instruction at a time",
+ "Istruzioni eseguite": "Instructions executed",
+ "Programma da eseguire": "Program to run",
+ "Cambia il programma": "Change the program",
+ "Esegui": "Run",
+ "Da rivedere: {0}.": "To be revised: {0}.",
+ "Scritto a video: {0}": "Written on screen: {0}",
+ "La macchina si ferma: {0}.": "The machine stops: {0}.",
+ "Dopo quattrocento istruzioni il programma gira ancora: la dimostrazione si ferma qui.": "After four hundred instructions the program is still running: the demonstration stops here.",
+ "Programma": "Program"
+}
