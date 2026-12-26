@@ -40,7 +40,7 @@ Il massimo non può avere figli, che dovrebbero essere più grandi di lui. Sta q
 :::
 
 ::: laboratorio strutture
-{"vista":"mucchio","scelte":[{"nome":"arrivi e partenze","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"tutti in salita","mosse":[7,6,5,4,3,2,1],"passo":0},{"nome":"ordinare con il mucchio","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":0}]}
+{"vista":"mucchio","scelte":[{"nome":"arrivi e partenze","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"tutti in salita","mosse":[7,6,5,4,3,2,1],"passo":5},{"nome":"ordinare con il mucchio","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":11}]}
 ---
 Guarda insieme l'albero e la fila di caselle: il figlio di sinistra del posto $k$ sta in $2k+1$. Quando si toglie il minimo, chi prende il suo posto, e perché proprio l'ultimo?
 :::

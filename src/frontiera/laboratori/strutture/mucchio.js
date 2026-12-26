@@ -16,6 +16,7 @@ export function apri(q) {
         };
     parti();
     function frase(p) {
+        if (p.fine && !p.v.length) return 'Il mucchio è vuoto.';
         if (p.fine)
             return p.mossa === 'togli'
                 ? 'Il mucchio è di nuovo in regola: in cima sta il più piccolo di quelli rimasti.'

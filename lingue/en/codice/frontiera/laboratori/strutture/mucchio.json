@@ -13,5 +13,6 @@
  "!nessuno": "none",
  "girato": null,
  "trovato": null,
- "nuovo": null
+ "nuovo": null,
+ "Il mucchio è vuoto.": "The heap is empty."
 }

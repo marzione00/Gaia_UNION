@@ -40,7 +40,7 @@ The maximum cannot have children, which would have to be larger than it. So it l
 :::
 
 ::: laboratorio strutture
-{"vista":"mucchio","scelte":[{"nome":"arrivals and departures","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"all going up","mosse":[7,6,5,4,3,2,1],"passo":0},{"nome":"sorting with the heap","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":0}]}
+{"vista":"mucchio","scelte":[{"nome":"arrivals and departures","mosse":[9,5,7,2,8,"togli",3,"togli"],"passo":8},{"nome":"all going up","mosse":[7,6,5,4,3,2,1],"passo":5},{"nome":"sorting with the heap","mosse":[4,1,3,2,"togli","togli","togli","togli"],"passo":11}]}
 ---
 Look at the tree and the row of boxes together: the left child of place $k$ is at $2k+1$. When the minimum is removed, who takes its place, and why precisely the last?
 :::
