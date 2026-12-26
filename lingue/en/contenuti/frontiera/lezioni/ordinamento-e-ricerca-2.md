@@ -71,13 +71,9 @@ $$\lceil\log_2n!\rceil\;\ge\;n\log_2n-1.443\,n.$$
 
 | $n$ | $\lceil\log_2n!\rceil$ | merging, worst case | insertion |
 |---|---|---|---|
-
 | $3$ | $3$ | $3$ | $3$ |
-
 | $5$ | $7$ | $8$ | $10$ |
-
 | $10$ | $22$ | $25$ | $45$ |
-
 | $1000$ | $8530$ | $8977$ | $499\,500$ |
 
 Merge sort stays within a few percentage points of the limit: the "even better" idea cannot exist, as long as comparisons are made.

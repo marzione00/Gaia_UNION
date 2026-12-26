@@ -30,13 +30,9 @@ The analogy has two limits.
 
 ::: previsione Who leaves first
 $A$, $B$, $C$ enter a container in this order. A **stack** always lets out the last to arrive, a **queue** the first. If after one exit $D$ enters and then everything is emptied, in which order does one leave the stack?
-
 ( ) $A,B,C,D$
-
 (x) $C,D,B,A$
-
 ( ) $C,B,A,D$
-
 ( ) $D,C,B,A$
 >>> esito
 $C$, the last, leaves. $D$ enters, is now the last and leaves right after. $B$ and $A$ remain. From the queue one would leave in the order $A,B,C,D$, however entrances and exits alternate: the queue preserves the order of arrival.

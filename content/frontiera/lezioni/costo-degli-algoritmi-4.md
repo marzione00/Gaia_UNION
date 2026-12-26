@@ -30,12 +30,9 @@ L'analogia ha due limiti.
 
 ::: previsione Leggere un esponente
 Un programma impiega $0{,}5$ secondi per $n=10\,000$, $1{,}4$ per $20\,000$, $4{,}0$ per $40\,000$. Quale crescita descrive meglio le misure?
-
 ( ) $n$
 (x) $n^{1{,}5}$
-
 ( ) $n^2$
-
 ( ) $2^n$
 >>> esito
 I rapporti sono $2{,}8$ e $2{,}86$. L'esponente è $\log_22{,}8\approx1{,}5$: ogni raddoppio moltiplica il tempo per $2^{1{,}5}\approx2{,}83$. Con $80\,000$ ci si aspetta circa $11{,}3$ secondi, e provarlo è il modo giusto di controllare l'ipotesi.

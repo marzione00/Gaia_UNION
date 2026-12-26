@@ -30,12 +30,9 @@ The analogy has two limits.
 
 ::: previsione Reading an exponent
 A program takes $0.5$ seconds for $n=10\,000$, $1.4$ for $20\,000$, $4.0$ for $40\,000$. Which growth best describes the measurements?
-
 ( ) $n$
 (x) $n^{1.5}$
-
 ( ) $n^2$
-
 ( ) $2^n$
 >>> esito
 The ratios are $2.8$ and $2.86$. The exponent is $\log_22.8\approx1.5$: every doubling multiplies the time by $2^{1.5}\approx2.83$. With $80\,000$ we expect about $11.3$ seconds, and trying it is the right way to check the hypothesis.

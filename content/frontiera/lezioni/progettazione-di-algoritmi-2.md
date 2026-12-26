@@ -100,19 +100,12 @@ Riempi la tabella per $x=$ «gatto» e $y=$ «gelato» e trova le modifiche.
 **La tabella.** Righe g, a, t, t, o; colonne g, e, l, a, t, o.
 
 |  | · | g | e | l | a | t | o |
-
 |---|---|---|---|---|---|---|---|
-
 | · | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-
 | g | $1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
-
 | a | $2$ | $1$ | $1$ | $2$ | $2$ | $3$ | $4$ |
-
 | t | $3$ | $2$ | $2$ | $2$ | $3$ | $2$ | $3$ |
-
 | t | $4$ | $3$ | $3$ | $3$ | $3$ | $3$ | $3$ |
-
 | o | $5$ | $4$ | $4$ | $4$ | $4$ | $4$ | $3$ |
 
 **Una casella.** Riga a, colonna a: sopra $3$, a sinistra $2$, in diagonale $2$. Le lettere sono uguali, quindi $\min(4,3,2)=2$.

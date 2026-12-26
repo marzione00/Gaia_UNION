@@ -75,15 +75,10 @@ How large can $n$ be, making a billion operations per second?
 
 | Cost | in one second | in a thousand seconds | if $n$ doubles |
 |---|---|---|---|
-
 | $n$ | $10^9$ | $10^{12}$ | $\times2$ |
-
 | $n\log_2n$ | $4\cdot10^7$ | $2.9\cdot10^{10}$ | little more than $\times2$ |
-
 | $n^2$ | $31\,622$ | $10^6$ | $\times4$ |
-
 | $n^3$ | $1000$ | $10\,000$ | $\times8$ |
-
 | $2^n$ | $29$ | $39$ | squared |
 | $n!$ | $12$ | $14$ | enormous |
 

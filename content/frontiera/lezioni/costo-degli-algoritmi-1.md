@@ -75,15 +75,10 @@ Quanto grande può essere $n$, facendo un miliardo di operazioni al secondo?
 
 | Costo | in un secondo | in mille secondi | se $n$ raddoppia |
 |---|---|---|---|
-
 | $n$ | $10^9$ | $10^{12}$ | $\times2$ |
-
 | $n\log_2n$ | $4\cdot10^7$ | $2{,}9\cdot10^{10}$ | poco più di $\times2$ |
-
 | $n^2$ | $31\,622$ | $10^6$ | $\times4$ |
-
 | $n^3$ | $1000$ | $10\,000$ | $\times8$ |
-
 | $2^n$ | $29$ | $39$ | al quadrato |
 | $n!$ | $12$ | $14$ | enorme |
 

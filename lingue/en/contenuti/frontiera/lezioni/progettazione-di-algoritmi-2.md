@@ -100,19 +100,12 @@ Fill the table for the Italian words $x=$ "gatto" (cat) and $y=$ "gelato" (ice c
 **The table.** Rows g, a, t, t, o; columns g, e, l, a, t, o.
 
 |  | · | g | e | l | a | t | o |
-
 |---|---|---|---|---|---|---|---|
-
 | · | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-
 | g | $1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
-
 | a | $2$ | $1$ | $1$ | $2$ | $2$ | $3$ | $4$ |
-
 | t | $3$ | $2$ | $2$ | $2$ | $3$ | $2$ | $3$ |
-
 | t | $4$ | $3$ | $3$ | $3$ | $3$ | $3$ | $3$ |
-
 | o | $5$ | $4$ | $4$ | $4$ | $4$ | $4$ | $3$ |
 
 **One box.** Row a, column a: above $3$, on the left $2$, diagonally $2$. The letters are equal, so $\min(4,3,2)=2$.

@@ -30,13 +30,9 @@ L'analogia ha due limiti.
 
 ::: previsione Chi esce per primo
 In un contenitore entrano nell'ordine $A$, $B$, $C$. Una **pila** fa uscire sempre l'ultimo arrivato, una **coda** il primo. Se dopo un'uscita entra $D$ e poi si svuota tutto, in che ordine si esce dalla pila?
-
 ( ) $A,B,C,D$
-
 (x) $C,D,B,A$
-
 ( ) $C,B,A,D$
-
 ( ) $D,C,B,A$
 >>> esito
 Esce $C$, l'ultimo. Entra $D$, che ora è l'ultimo ed esce subito dopo. Restano $B$ e $A$. Dalla coda si uscirebbe nell'ordine $A,B,C,D$, comunque si alternino entrate e uscite: la coda conserva l'ordine di arrivo.

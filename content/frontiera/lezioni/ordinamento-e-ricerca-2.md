@@ -71,13 +71,9 @@ $$\lceil\log_2n!\rceil\;\ge\;n\log_2n-1{,}443\,n.$$
 
 | $n$ | $\lceil\log_2n!\rceil$ | fusione, caso peggiore | inserimento |
 |---|---|---|---|
-
 | $3$ | $3$ | $3$ | $3$ |
-
 | $5$ | $7$ | $8$ | $10$ |
-
 | $10$ | $22$ | $25$ | $45$ |
-
 | $1000$ | $8530$ | $8977$ | $499\,500$ |
 
 L'ordinamento per fusione sta a pochi punti percentuali dal limite: l'idea «ancora migliore» non può esistere, finché si fanno confronti.
