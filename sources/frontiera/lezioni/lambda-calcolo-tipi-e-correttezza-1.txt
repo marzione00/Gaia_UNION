@@ -1,0 +1,294 @@
+unit: lambda-calcolo-tipi-e-correttezza-1
+titolo: Soltanto funzioni ¦ Only functions
+sottotitolo: Un linguaggio senza numeri, senza cicli e senza «se», dove numeri, cicli e «se» si costruiscono lo stesso ¦ A language without numbers, without loops and without "if", where numbers, loops and "if" can be built all the same
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il linguaggio più piccolo ¦ The smallest language
+Prendi un linguaggio di programmazione e comincia a togliere. Via i cicli, che si fanno con le [funzioni ricorsive](unit:ricorsione-1). Via le liste, via i valori veri e falsi, via perfino i numeri. Resta una cosa sola: **funzioni** che ricevono una funzione e ne restituiscono un'altra. Con questo soltanto si può ancora calcolare $2+1$? E tutto il resto?
+@ Take a programming language and start removing things. Away with loops, which are made with [recursive functions](unit:ricorsione-1). Away with lists, away with true and false values, away even with numbers. A single thing remains: **functions** that receive a function and return another. With this alone, can we still compute $2+1$? And everything else?
+:::
+La risposta è sì. Il linguaggio si chiama **lambda calcolo**, è del $1936$ come la [macchina di Turing](unit:macchine-di-turing-1), e calcola esattamente le stesse cose.
+@ The answer is yes. The language is called the **lambda calculus**, it dates from $1936$ like the [Turing machine](unit:macchine-di-turing-1), and it computes exactly the same things.
+
+# idea
+::: idea Il tre è un'abitudine ¦ Three is a habit
+Che cos'è il tre? Tre passi, tre colpi alla porta, tre cucchiai di zucchero. Ciò che hanno in comune è un modo di fare: «prendi un'azione e ripetila tre volte». Se il mondo contiene soltanto azioni, il tre può **essere** quel modo di fare: una macchina che riceve un'azione e restituisce l'azione ripetuta tre volte. Così il quattro è «fallo ancora una volta dopo averlo fatto tre volte», e due più uno è «ripeti due volte, poi una».
+@ What is three? Three steps, three knocks on the door, three spoons of sugar. What they have in common is a way of doing: "take an action and repeat it three times". If the world contains only actions, three can **be** that way of doing: a machine that receives an action and returns the action repeated three times. So four is "do it once more after doing it three times", and two plus one is "repeat twice, then once".
+:::
+Allo stesso modo **vero** e **falso** diventano due modi di scegliere: davanti a due possibilità, vero prende la prima, falso la seconda.
+@ In the same way **true** and **false** become two ways of choosing: faced with two possibilities, true takes the first, false the second.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un colpo alla porta è un fatto nel mondo. Qui «ripetere» vuol dire soltanto applicare una funzione al risultato precedente, senza che accada altro.
+@ A knock on the door is a fact in the world. Here "repeating" only means applying a function to the previous result, with nothing else happening.
+- Contare così è lentissimo: il mille è una catena di mille applicazioni. Il lambda calcolo serve a **capire** che cosa è un calcolo, e i linguaggi veri ne prendono le idee con numeri fatti di bit.
+@ Counting this way is very slow: a thousand is a chain of a thousand applications. The lambda calculus is for **understanding** what a computation is, and real languages take its ideas with numbers made of bits.
+
+# esperimento
+Si scrive $\lambda x.\,t$ la funzione che riceve $x$ e restituisce $t$, e $f\;a$ la funzione $f$ applicata ad $a$. $\text{VERO}=\lambda a.\lambda b.\,a$ sceglie il primo, $\text{FALSO}=\lambda a.\lambda b.\,b$ il secondo.
+@ We write $\lambda x.\,t$ for the function that receives $x$ and returns $t$, and $f\;a$ for the function $f$ applied to $a$. $\text{TRUE}=\lambda a.\lambda b.\,a$ chooses the first, $\text{FALSE}=\lambda a.\lambda b.\,b$ the second.
+::: previsione Una negazione ¦ A negation
+$\text{NON}=\lambda p.\;p\;\text{FALSO}\;\text{VERO}$. Che cosa diventa $\text{NON}\;\text{VERO}$?
+@ $\text{NOT}=\lambda p.\;p\;\text{FALSE}\;\text{TRUE}$. What does $\text{NOT}\;\text{TRUE}$ become?
+(x) FALSO.
+@ FALSE.
+( ) VERO.
+@ TRUE.
+( ) Un errore, perché VERO è una funzione e NON vuole un valore.
+@ An error, because TRUE is a function and NOT wants a value.
+( ) Resta com'è.
+@ It stays as it is.
+>>> esito
+VERO prende il posto di $p$ e si trova davanti a due possibilità, FALSO e VERO: sceglie la prima. La negazione è un «se» in cui le due risposte sono scambiate. Valori e funzioni qui sono la stessa cosa, quindi l'errore di chi li distingue è impossibile.
+@ TRUE takes the place of $p$ and is faced with two possibilities, FALSE and TRUE: it chooses the first. Negation is an "if" in which the two answers are swapped. Values and functions are the same thing here, so an error from telling them apart is impossible.
+:::
+::: laboratorio lambda
+{"vista":"riduci","scelte":[{"nome":"⟦due più uno¦two plus one⟧","termine":"⟦PIU 2 1¦PLUS 2 1⟧"},{"nome":"⟦due per tre¦two times three⟧","termine":"⟦PER 2 3¦TIMES 2 3⟧"},{"nome":"⟦vero e falso¦true and false⟧","termine":"⟦E VERO FALSO¦AND TRUE FALSE⟧"},{"nome":"⟦il due, all'opera¦two, at work⟧","termine":"2 s z"}],"strategia":"fuori","passo":0}
+---
+A ogni passo una funzione inghiotte il suo argomento. Prova a scrivere tu un termine, per esempio $\text{PIU}\;1\;(\text{PER}\;2\;2)$ con le parole del laboratorio: quale numero esce?
+@ At every step a function swallows its argument. Try writing a term yourself, for example $\text{PLUS}\;1\;(\text{TIMES}\;2\;2)$ with the words of the laboratory: which number comes out?
+:::
+Nel quarto caso il due riceve $s$ e $z$ e produce $s\,(s\,z)$. Se $s$ fosse «sali un gradino» e $z$ «il piano terra», il risultato sarebbe il secondo gradino. Il due ignora che cosa sia un gradino. Possiede l'abitudine di fare una cosa due volte, e la presta a chiunque.
+@ In the fourth case two receives $s$ and $z$ and produces $s\,(s\,z)$. If $s$ were "climb a step" and $z$ "the ground floor", the result would be the second step. Two knows nothing about steps: it has only the habit of doing a thing twice, and lends it to anyone.
+
+# formalismo
+::: definizione Termini ¦ Terms
+Un **termine** è una variabile $x$; oppure una **funzione** $\lambda x.\,t$, con $t$ un termine; oppure un'**applicazione** $t\;u$ di un termine a un altro.
+@ A **term** is a variable $x$; or a **function** $\lambda x.\,t$, with $t$ a term; or an **application** $t\;u$ of one term to another.
+:::
+L'applicazione si raggruppa a sinistra, $f\;a\;b=(f\;a)\;b$, e la funzione si estende a destra fin dove può. Una funzione di due argomenti è una funzione che, ricevuto il primo, ne restituisce un'altra che aspetta il secondo: $\lambda x.\lambda y.\,t$, scritta anche $\lambda x\,y.\,t$.
+@ Application groups to the left, $f\;a\;b=(f\;a)\;b$, and a function extends to the right as far as it can. A function of two arguments is a function which, having received the first, returns another that waits for the second: $\lambda x.\lambda y.\,t$, also written $\lambda x\,y.\,t$.
+::: definizione Riduzione ¦ Reduction
+Una funzione applicata a un argomento si **riduce** sostituendo l'argomento al nome, dovunque il nome compaia nel corpo:
+@ A function applied to an argument is **reduced** by substituting the argument for the name, wherever the name appears in the body:
+$$(\lambda x.\,t)\;u\;\longrightarrow\;t[x:=u].$$
+:::
+::: lettura Una sostituzione, vista come albero ¦ A substitution, seen as a tree
+{{fig:betapasso}}
+---
+$$(\lambda \parte{x}{x}.\;\parte{x}{x}\;\parte{x}{x})\;\parte{a}{A}\;\longrightarrow\;\parte{a}{A}\;\parte{a}{A}$$
+[x] $x$ : il segnaposto, che nel corpo compare due volte
+@ the placeholder, which appears twice in the body
+[a] $A$ : l'argomento, che viene copiato in ogni posto lasciato da $x$
+@ the argument, which is copied into every place left by $x$
+:::
+È l'**unica** regola di calcolo. Tutto il resto sono nomi per termini utili.
+@ It is the **only** rule of computation. Everything else is names for useful terms.
+::: definizione I numeri di Church ¦ Church numerals
+Il numero $n$ è la funzione che applica $n$ volte:
+@ The number $n$ is the function that applies $n$ times:
+$$0=\lambda f\,x.\,x,\qquad1=\lambda f\,x.\,f\,x,\qquad2=\lambda f\,x.\,f\,(f\,x),\qquad n=\lambda f\,x.\,f^{\,n}(x).$$
+:::
+Il primo argomento, $f$, è l'azione; il secondo, $x$, è il punto di partenza. Lo zero ignora l'azione e restituisce la partenza intatta. Il successivo di $n$ fa ciò che fa $n$, e poi agisce ancora una volta. Per sommare si parte dal punto a cui è arrivato l'altro numero.
+@ The first argument, $f$, is the action; the second, $x$, is the starting point. Zero ignores the action and returns the starting point untouched. The successor of $n$ does what $n$ does, and then acts once more. To add, we start from the point the other number has reached.
+::: legge Aritmetica senza numeri ¦ Arithmetic without numbers
+$$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{⟦PIU¦PLUS⟧}=\lambda m\,n\,f\,x.\,m\,f\,(n\,f\,x),\qquad\text{⟦PER¦TIMES⟧}=\lambda m\,n\,f.\,m\,(n\,f).$$
+:::
+**Perché calcola tutto.** Per imitare una macchina di Turing servono quattro ingredienti. Lo stato e i simboli sono scelte fra poche possibilità, come VERO e FALSO. Il nastro è una coppia: la parte a sinistra della testina e quella a destra, ognuna fatta di coppie dentro coppie. La tabella è una cascata di «se». Il quarto ingrediente è ripetere finché serve, senza sapere quante volte, e lo dà un termine sorprendente che incontreremo nella [prossima lezione](unit:lambda-calcolo-tipi-e-correttezza-2).
+@ **Why it computes everything.** To imitate a Turing machine four ingredients are needed. The state and the symbols are choices among a few possibilities, like TRUE and FALSE. The tape is a pair: the part to the left of the head and the part to the right, each made of pairs inside pairs. The table is a cascade of "if". The fourth ingredient is repeating as long as needed, without knowing how many times, and it is given by a surprising term that we shall meet in the [next lesson](unit:lambda-calcolo-tipi-e-correttezza-2).
+::: approfondimento Dal 1936 ai fogli di calcolo ¦ From 1936 to spreadsheets
+Alonzo Church inventò il lambda calcolo a Princeton negli anni Trenta, per dare un fondamento alla logica, e nel $1936$ lo usò per mostrare che alcune domande sono senza algoritmo, pochi mesi prima di Turing. Turing dimostrò poi che le due definizioni di «calcolabile» coincidono. Alla fine degli anni Cinquanta John McCarthy ne prese la notazione per il linguaggio Lisp. Oggi le funzioni senza nome sono quasi dappertutto: in Python si scrivono `lambda x: x + 1`, e dalla fine del $2020$ anche i fogli di calcolo più diffusi hanno una funzione `LAMBDA`, con cui una cella può definire una funzione nuova e perfino richiamare sé stessa.
+@ Alonzo Church invented the lambda calculus in Princeton in the nineteen-thirties, to give logic a foundation, and in $1936$ he used it to show that some questions have no algorithm, a few months before Turing. Turing then proved that the two definitions of "computable" coincide. At the end of the nineteen-fifties John McCarthy took its notation for the language Lisp. Today nameless functions are almost everywhere: in Python they are written `lambda x: x + 1`, and since the end of $2020$ the most widespread spreadsheet too has a `LAMBDA` function, with which a cell can define a new function and even call itself.
+:::
+
+# dimostrazione
+Sia $\bar n$ il termine del numero $n$. Per definizione $\bar n\;f\;y$ si riduce a $f^{\,n}(y)$, per qualunque $f$ e $y$: in due passi i nomi $f$ e $x$ ricevono i loro valori.
+@ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces to $f^{\,n}(y)$, for any $f$ and $y$: in two steps the names $f$ and $x$ receive their values.
+**Il successivo.** $\text{SUCC}\;\bar n\longrightarrow\lambda f\,x.\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f\,(f^{\,n}(x))=\lambda f\,x.\,f^{\,n+1}(x)$. $\square$
+@ **The successor.** $\text{SUCC}\;\bar n\longrightarrow\lambda f\,x.\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f\,(f^{\,n}(x))=\lambda f\,x.\,f^{\,n+1}(x)$. $\square$
+**La somma.** $\text{PIU}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
+@ **The sum.** $\text{PLUS}\;\bar m\;\bar n\longrightarrow\lambda f\,x.\,\bar m\,f\,(\bar n\,f\,x)\longrightarrow\lambda f\,x.\,f^{\,m}(f^{\,n}(x))=\lambda f\,x.\,f^{\,m+n}(x)$. $\square$
+**Il prodotto.** $\bar n\,f$ è la funzione «ripeti $f$ per $n$ volte»: $\bar n\,f\,y\longrightarrow f^{\,n}(y)$. Ripeterla $m$ volte porta $y$ in $f^{\,n}(f^{\,n}(\cdots f^{\,n}(y)))$, con $m$ gruppi, cioè $f^{\,mn}(y)$. $\square$
+@ **The product.** $\bar n\,f$ is the function "repeat $f$ for $n$ times": $\bar n\,f\,y\longrightarrow f^{\,n}(y)$. Repeating it $m$ times takes $y$ to $f^{\,n}(f^{\,n}(\cdots f^{\,n}(y)))$, with $m$ groups, that is $f^{\,mn}(y)$. $\square$
+
+# esempi
+::: esempio Due per tre, senza moltiplicare ¦ Two times three, without multiplying
+**La partenza.** $\text{PER}\;2\;3\longrightarrow\lambda f.\,2\,(3\,f)$ in due passi.
+@ **The start.** $\text{TIMES}\;2\;3\longrightarrow\lambda f.\,2\,(3\,f)$ in two steps.
+**Il due all'opera.** $2\,g\longrightarrow\lambda x.\,g\,(g\,x)$, con $g=3\,f$, «ripeti $f$ tre volte».
+@ **Two at work.** $2\,g\longrightarrow\lambda x.\,g\,(g\,x)$, with $g=3\,f$, "repeat $f$ three times".
+**La fine.** Tre volte e poi altre tre: $\lambda f\,x.\,f(f(f(f(f(f\,x)))))$, il sei. Il laboratorio ci arriva in sette riduzioni.
+@ **The end.** Three times and then another three: $\lambda f\,x.\,f(f(f(f(f(f\,x)))))$, six. The laboratory gets there in seven reductions.
+:::
+::: esempio Il «se» gratis ¦ "If" for free
+**La definizione.** «Se $p$ allora $a$ altrimenti $b$» è semplicemente $p\;a\;b$: sceglie la condizione stessa.
+@ **The definition.** "If $p$ then $a$ else $b$" is simply $p\;a\;b$: the condition itself does the choosing.
+**L'«e».** $\text{E}=\lambda p\,q.\;p\;q\;\text{FALSO}$: se $p$ è vero la risposta è $q$, altrimenti falso.
+@ **"And".** $\text{AND}=\lambda p\,q.\;p\;q\;\text{FALSE}$: if $p$ is true the answer is $q$, otherwise false.
+**È zero?** $\text{EZERO}=\lambda n.\;n\;(\lambda z.\,\text{FALSO})\;\text{VERO}$. Zero ripetizioni lasciano VERO; una o più lo trasformano in FALSO.
+@ **Is it zero?** $\text{ISZERO}=\lambda n.\;n\;(\lambda z.\,\text{FALSE})\;\text{TRUE}$. Zero repetitions leave TRUE; one or more turn it into FALSE.
+**Un controllo passo per passo.** Sia $k=\lambda z.\,\text{FALSO}$. Allora $\text{EZERO}\;2\longrightarrow2\;k\;\text{VERO}$, che in due passi diventa $k\,(k\;\text{VERO})$. La $k$ più esterna butta via il suo argomento, qualunque sia, e risponde FALSO. Con zero al posto di due si ha $0\;k\;\text{VERO}\longrightarrow\text{VERO}$, perché lo zero ignora l'azione e restituisce il punto di partenza.
+@ **A check step by step.** Let $k=\lambda z.\,\text{FALSE}$. Then $\text{ISZERO}\;2\longrightarrow2\;k\;\text{TRUE}$, which in two steps becomes $k\,(k\;\text{TRUE})$. The outermost $k$ throws its argument away, whatever it is, and answers FALSE. With zero in place of two we have $0\;k\;\text{TRUE}\longrightarrow\text{TRUE}$, because zero ignores the action and returns the starting point.
+:::
+::: esempio Una lista è il modo di percorrerla ¦ A list is the way of going through it
+**L'idea.** Come un numero ripete un'azione, una lista $[a,b,c]$ può essere la funzione che combina i suoi elementi, dall'ultimo al primo:
+@ **The idea.** As a number repeats an action, a list $[a,b,c]$ can be the function that combines its elements, from the last to the first:
+$$[a,b,c]=\lambda k\,v.\;k\;a\;(k\;b\;(k\;c\;v)).$$
+**La somma.** Con $k=\text{PIU}$ e $v=0$ si ottiene $a+(b+(c+0))$. Una lista di numeri si somma da sé, appena le si dice **come** combinare e da dove partire.
+@ **The sum.** With $k=\text{PLUS}$ and $v=0$ we obtain $a+(b+(c+0))$. A list of numbers adds itself up, as soon as it is told **how** to combine and where to start.
+**La lunghezza.** Con $k=\lambda e\,n.\,\text{SUCC}\;n$ ogni elemento viene ignorato e aggiunge uno: esce $3$.
+@ **The length.** With $k=\lambda e\,n.\,\text{SUCC}\;n$ every element is ignored and adds one: $3$ comes out.
+**Nei linguaggi veri.** È l'operazione che molti linguaggi chiamano `fold` o `reduce`, e i calcoli su migliaia di macchine insieme si organizzano spesso così.
+@ **In real languages.** It is the operation that many languages call `fold` or `reduce`, and calculations on thousands of machines together are often organised this way.
+:::
+Python possiede le funzioni senza nome, quindi può eseguire il lambda calcolo così com'è. L'unica concessione è la riga che traduce un numero di Church in un numero da stampare.
+@ Python has nameless functions, so it can run the lambda calculus as it is. The only concession is the line that translates a Church numeral into a number to print.
+```python Aritmetica con sole funzioni ¦ Arithmetic with functions alone
+⟦VERO¦TRUE⟧ = lambda a: lambda b: a
+⟦FALSO¦FALSE⟧ = lambda a: lambda b: b
+ZERO = lambda f: lambda x: x
+SUCC = lambda n: lambda f: lambda x: f(n(f)(x))
+⟦PIU¦PLUS⟧ = lambda m: lambda n: lambda f: lambda x: m(f)(n(f)(x))
+⟦PER¦TIMES⟧ = lambda m: lambda n: lambda f: m(n(f))
+⟦ALLA¦POWER⟧ = lambda m: lambda n: n(m)
+⟦COPPIA¦PAIR⟧ = lambda a: lambda b: lambda s: s(a)(b)
+⟦EZERO¦ISZERO⟧ = lambda n: n(lambda z: ⟦FALSO¦FALSE⟧)(⟦VERO¦TRUE⟧)
+# ⟦Da (a, b) a (b, b+1), n volte partendo da (0, 0): il primo resta indietro di uno.¦From (a, b) to (b, b+1), n times starting from (0, 0): the first stays one behind.⟧
+⟦PASSO¦STEP⟧ = lambda c: ⟦COPPIA¦PAIR⟧(c(⟦FALSO¦FALSE⟧))(SUCC(c(⟦FALSO¦FALSE⟧)))
+PRED = lambda n: n(⟦PASSO¦STEP⟧)(⟦COPPIA¦PAIR⟧(ZERO)(ZERO))(⟦VERO¦TRUE⟧)
+
+⟦numero¦number⟧ = lambda n: n(lambda k: k + 1)(0)
+⟦uno¦one⟧ = SUCC(ZERO)
+⟦due¦two⟧ = SUCC(⟦uno¦one⟧)
+⟦tre¦three⟧ = ⟦PIU¦PLUS⟧(⟦due¦two⟧)(⟦uno¦one⟧)
+print("2 + 3 =", ⟦numero¦number⟧(⟦PIU¦PLUS⟧(⟦due¦two⟧)(⟦tre¦three⟧)))
+print("2 * 3 =", ⟦numero¦number⟧(⟦PER¦TIMES⟧(⟦due¦two⟧)(⟦tre¦three⟧)))
+print("2 ^ 3 =", ⟦numero¦number⟧(⟦ALLA¦POWER⟧(⟦due¦two⟧)(⟦tre¦three⟧)), "  3 ^ 2 =", ⟦numero¦number⟧(⟦ALLA¦POWER⟧(⟦tre¦three⟧)(⟦due¦two⟧)))
+print("3 - 1 =", ⟦numero¦number⟧(PRED(⟦tre¦three⟧)), "  0 - 1 =", ⟦numero¦number⟧(PRED(ZERO)))
+print("⟦zero è zero:¦zero is zero:⟧", ⟦EZERO¦ISZERO⟧(ZERO)("⟦sì¦yes⟧")("no"), "  ⟦tre è zero:¦three is zero:⟧", ⟦EZERO¦ISZERO⟧(⟦tre¦three⟧)("⟦sì¦yes⟧")("no"))
+>>> uscita
+2 + 3 = 5
+2 * 3 = 6
+2 ^ 3 = 8   3 ^ 2 = 9
+3 - 1 = 2   0 - 1 = 0
+⟦zero è zero: sì   tre è zero: no¦zero is zero: yes   three is zero: no⟧
+```
+Togliere uno è molto più difficile che aggiungerlo, perché una ripetizione già fatta è impossibile da disfare. Il trucco delle coppie venne a Stephen Kleene, allievo di Church, mentre era dal dentista, come raccontò lui stesso.
+@ Taking one away is much harder than adding it, because a repetition already made cannot be undone. The trick of the pairs came to Stephen Kleene, a student of Church's, while he was at the dentist's, as he himself told.
+
+# errori
+::: errore Leggere l'applicazione da destra ¦ Reading application from the right
+$f\;x\;y$ vuol dire $(f\;x)\;y$: prima $f$ riceve $x$, poi il risultato riceve $y$. Il termine $f\;(x\;y)$ è un altro, e lì $x$ viene applicata a $y$.
+@ $f\;x\;y$ means $(f\;x)\;y$: first $f$ receives $x$, then the result receives $y$. The term $f\;(x\;y)$ is another one, and there $x$ is applied to $y$.
+:::
+::: errore Dimenticare le parentesi intorno alla funzione ¦ Forgetting the brackets around the function
+$\lambda x.\,x\;y$ è una funzione il cui corpo è $x\;y$. $(\lambda x.\,x)\;y$ è un'applicazione, e si riduce a $y$.
+@ $\lambda x.\,x\;y$ is a function whose body is $x\;y$. $(\lambda x.\,x)\;y$ is an application, and reduces to $y$.
+:::
+::: errore Aspettarsi che zero e falso siano diversi ¦ Expecting zero and false to be different
+$\lambda f\,x.\,x$ e $\lambda a\,b.\,b$ sono lo stesso termine con altri nomi. Nel lambda calcolo puro il significato sta nell'uso che se ne fa. Per impedire di sommare un numero e un valore di verità servono i [tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
+@ $\lambda f\,x.\,x$ and $\lambda a\,b.\,b$ are the same term with other names. In the pure lambda calculus the meaning lies in the use made of it. To prevent a number and a truth value from being added we need [types](unit:lambda-calcolo-tipi-e-correttezza-3).
+:::
+
+# esercizi
+::: esercizio Ridurre a mano ¦ Reducing by hand [base]
+Riduci fino in fondo: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x\,y.\,y\;x)\;a\;b$; (c) $\text{FALSO}\;a\;b$.
+@ Reduce to the end: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x\,y.\,y\;x)\;a\;b$; (c) $\text{FALSE}\;a\;b$.
+>>> soluzione
+**(a)** $(\lambda y.\,y)\;(\lambda y.\,y)\longrightarrow\lambda y.\,y$.
+@ **(a)** $(\lambda y.\,y)\;(\lambda y.\,y)\longrightarrow\lambda y.\,y$.
+---
+**(b)** $(\lambda y.\,y\;a)\;b\longrightarrow b\;a$.
+@ **(b)** $(\lambda y.\,y\;a)\;b\longrightarrow b\;a$.
+---
+**(c)** $(\lambda a\,b.\,b)\;a\;b\longrightarrow b$.
+@ **(c)** $(\lambda a\,b.\,b)\;a\;b\longrightarrow b$.
+:::
+::: esercizio L'«oppure» ¦ "Or" [base]
+Scrivi $\text{O}$ usando soltanto $p$, $q$ e VERO, e controlla i quattro casi.
+@ Write $\text{OR}$ using only $p$, $q$ and TRUE, and check the four cases.
+>>> soluzione
+**Il termine.** $\text{O}=\lambda p\,q.\;p\;\text{VERO}\;q$: se $p$ è vero la risposta è vero, altrimenti è $q$.
+@ **The term.** $\text{OR}=\lambda p\,q.\;p\;\text{TRUE}\;q$: if $p$ is true the answer is true, otherwise it is $q$.
+---
+**I casi.** Con $p$ vero esce VERO, qualunque sia $q$. Con $p$ falso esce $q$, cioè VERO o FALSO. È la tavola dell'oppure.
+@ **The cases.** With $p$ true we get TRUE, whatever $q$ is. With $p$ false we get $q$, that is TRUE or FALSE. It is the table of "or".
+:::
+::: esercizio Il due applicato al tre ¦ Two applied to three [medio]
+Che numero è $2\;3$, il due applicato al tre? E in generale $\bar n\;\bar m$?
+@ What number is $2\;3$, two applied to three? And in general $\bar n\;\bar m$?
+>>> soluzione
+**Il calcolo.** $2\;3\longrightarrow\lambda x.\,3\,(3\,x)$. Applicato a $f$: $3\,(3\,f)$, cioè «ripeti tre volte l'azione di ripetere $f$ tre volte»: nove.
+@ **The calculation.** $2\;3\longrightarrow\lambda x.\,3\,(3\,x)$. Applied to $f$: $3\,(3\,f)$, that is "repeat three times the action of repeating $f$ three times": nine.
+---
+**In generale.** $\bar n\;\bar m$ applica $n$ volte «moltiplica per $m$»: è $m^n$. Per questo $\text{ALLA}=\lambda m\,n.\,n\;m$.
+@ **In general.** $\bar n\;\bar m$ applies $n$ times "multiply by $m$": it is $m^n$. This is why $\text{POWER}=\lambda m\,n.\,n\;m$.
+:::
+::: esercizio Una coppia ¦ A pair [medio]
+$\text{COPPIA}=\lambda a\,b\,s.\;s\;a\;b$. Trova due termini PRIMO e SECONDO tali che $\text{PRIMO}\;(\text{COPPIA}\;a\;b)\longrightarrow a$ e lo stesso per il secondo.
+@ $\text{PAIR}=\lambda a\,b\,s.\;s\;a\;b$. Find two terms FIRST and SECOND such that $\text{FIRST}\;(\text{PAIR}\;a\;b)\longrightarrow a$ and the same for the second.
+>>> soluzione
+**L'idea.** $\text{COPPIA}\;a\;b\longrightarrow\lambda s.\;s\;a\;b$ aspetta qualcuno che scelga. Chi sa scegliere sono VERO e FALSO.
+@ **The idea.** $\text{PAIR}\;a\;b\longrightarrow\lambda s.\;s\;a\;b$ waits for someone to choose. Those who can choose are TRUE and FALSE.
+---
+**I termini.** $\text{PRIMO}=\lambda p.\;p\;\text{VERO}$ e $\text{SECONDO}=\lambda p.\;p\;\text{FALSO}$.
+@ **The terms.** $\text{FIRST}=\lambda p.\;p\;\text{TRUE}$ and $\text{SECOND}=\lambda p.\;p\;\text{FALSE}$.
+---
+**Il controllo.** $(\lambda s.\,s\;a\;b)\;\text{VERO}\longrightarrow\text{VERO}\;a\;b\longrightarrow a$.
+@ **The check.** $(\lambda s.\,s\;a\;b)\;\text{TRUE}\longrightarrow\text{TRUE}\;a\;b\longrightarrow a$.
+:::
+::: esercizio Togliere uno ¦ Taking one away [avanzato]
+Sia $\Phi$ la funzione che porta la coppia $(a,b)$ in $(b,b+1)$. Dimostra che $\Phi^{\,n}(0,0)=(n-1,n)$ per $n\ge1$, e ricavane il predecessore. Che cosa succede per $n=0$? Come si sottrae $m$?
+@ Let $\Phi$ be the function that takes the pair $(a,b)$ to $(b,b+1)$. Prove that $\Phi^{\,n}(0,0)=(n-1,n)$ for $n\ge1$, and derive the predecessor from it. What happens for $n=0$? How is $m$ subtracted?
+>>> soluzione
+**Per induzione.** $\Phi(0,0)=(0,1)$. Se $\Phi^{\,n}(0,0)=(n-1,n)$, allora $\Phi^{\,n+1}(0,0)=\Phi(n-1,n)=(n,n+1)$.
+@ **By induction.** $\Phi(0,0)=(0,1)$. If $\Phi^{\,n}(0,0)=(n-1,n)$, then $\Phi^{\,n+1}(0,0)=\Phi(n-1,n)=(n,n+1)$.
+---
+**Il predecessore.** Il numero $\bar n$ sa ripetere: $\text{PRED}=\lambda n.\;\text{PRIMO}\,(n\;\Phi\;(\text{COPPIA}\;0\;0))$.
+@ **The predecessor.** The number $\bar n$ knows how to repeat: $\text{PRED}=\lambda n.\;\text{FIRST}\,(n\;\Phi\;(\text{PAIR}\;0\;0))$.
+---
+**I bordi.** Con $n=0$ resta $(0,0)$ e il predecessore è $0$. La sottrazione è ripetere: $\lambda n\,m.\;m\;\text{PRED}\;n$, che si ferma a zero quando $m>n$. $\square$
+@ **The edges.** With $n=0$ there remains $(0,0)$ and the predecessor is $0$. Subtraction is repetition: $\lambda n\,m.\;m\;\text{PRED}\;n$, which stops at zero when $m>n$. $\square$
+:::
+
+# domande
+::: domanda Che cos'è il numero tre ¦ What the number three is
+Nel lambda calcolo il termine $3$ è
+@ In the lambda calculus the term $3$ is
+( ) un simbolo speciale del linguaggio. | Il linguaggio ha soltanto variabili, funzioni e applicazioni.
+@ a special symbol of the language. | The language has only variables, functions and applications.
+( ) una lista di tre elementi. | Le liste vanno costruite, e qui sono assenti.
+@ a list of three elements. | Lists have to be built, and here they are absent.
+(x) una funzione che applica tre volte ciò che riceve. | $\lambda f\,x.\,f(f(f\,x))$.
+@ a function that applies three times what it receives. | $\lambda f\,x.\,f(f(f\,x))$.
+:::
+::: domanda Una sostituzione ¦ A substitution
+A che cosa si riduce, in un passo, $(\lambda x.\,x\;(x\;b))\;a$?
+@ What does $(\lambda x.\,x\;(x\;b))\;a$ reduce to in one step?
+(x) $a\;(a\;b)$ | L'argomento prende il posto di ogni $x$.
+@ $a\;(a\;b)$ | The argument takes the place of every $x$.
+( ) $a\;a\;b$ | Senza parentesi vuol dire $(a\;a)\;b$, un altro termine.
+@ $a\;a\;b$ | Without brackets it means $(a\;a)\;b$, a different term.
+( ) $a\;(x\;b)$ | Va sostituita ogni $x$ del corpo, in un colpo solo.
+@ $a\;(x\;b)$ | Every $x$ of the body must be replaced, in one go.
+:::
+::: domanda Due argomenti ¦ Two arguments
+$\text{PIU}\;2$, con un argomento soltanto, è
+@ $\text{PLUS}\;2$, with only one argument, is
+(x) la funzione che aggiunge due. | Aspetta il secondo numero e poi somma.
+@ the function that adds two. | It waits for the second number and then adds.
+( ) il numero due. | Aspetta ancora un numero: è una funzione da numeri a numeri.
+@ the number two. | It still waits for a number: it is a function from numbers to numbers.
+( ) un errore, perché ne manca uno. | Ogni funzione riceve un argomento per volta.
+@ an error, because one is missing. | Every function receives one argument at a time.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il lambda calcolo ha variabili, funzioni e applicazioni, e una sola regola: sostituire l'argomento al nome.
+@ The lambda calculus has variables, functions and applications, and a single rule: substitute the argument for the name.
+- Un numero è l'azione di ripetere; vero e falso sono due modi di scegliere.
+@ A number is the action of repeating; true and false are two ways of choosing.
+- Una funzione di più argomenti li riceve uno alla volta.
+@ A function of several arguments receives them one at a time.
+- Calcola tutto ciò che calcola una macchina di Turing.
+@ It computes everything that a Turing machine computes.
+:::
+**Prima di questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
+@ **Before this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2), [A function that calls itself](unit:ricorsione-1).
+**Dopo questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2).
+@ **After this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2).
+**Per approfondire**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.
+@ **Further reading**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.

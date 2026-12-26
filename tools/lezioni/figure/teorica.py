@@ -444,3 +444,91 @@ def sedicicammini(en):
         else:
             it += [scritta(394, y + 8, '0', 'force3', 24)]
     return dict(w=442, h=196, items=it)
+
+
+@fig
+def betapasso(en):
+    # il termine (λx. x x) A come albero, e il risultato: ogni foglia x diventa una copia di A
+    corpo = ('·', [('x', [], 'force', 'x'), ('x', [], 'force', 'x')])
+    prima = ('·', [('λx', [corpo], 'force', 'x'), ('A', [], 'force2', 'a')])
+    dopo = ('·', [('A', [], 'force2', 'a'), ('A', [], 'force2', 'a')])
+    it = albero(prima, 116, 26, 190, passo=48, r=15)
+    it += [freccia(222, 74, 276, 74, 'muted', 2.6)]
+    it += albero(dopo, 356, 50, 110, passo=52, r=15)
+    return dict(w=430, h=192, items=it)
+
+
+@fig
+def legami(en):
+    # sopra il termine con i nomi e gli archi verso le lambda, sotto lo stesso termine con i numeri
+    it, y = [], 96
+    for x, s, c, parte in (
+        (52, 'λx.', 'force', 'x'),
+        (122, 'λy.', 'force2', 'y'),
+        (212, 'y', 'force2', 'y'),
+        (272, 'x', 'force', 'x'),
+        (332, 'z', 'force4', 'l'),
+    ):
+        it += [scritta(x, y, s, c, 26, parte=parte)]
+    for x0, x1, alto, c, parte in ((212, 122, 34, 'force2', 'y'), (272, 52, 64, 'force', 'x')):
+        arco = [
+            ((x0 + x1) / 2 + (x0 - x1) / 2 * math.cos(a), y - 24 - alto * math.sin(a))
+            for a in (k * math.pi / 24 for k in range(23))
+        ]
+        it += [dict(t='poly', pts=[[round(a, 1), round(b, 1)] for a, b in arco], c=c, w=2.4, parte=parte)]
+        it += [freccia(*[round(v, 1) for v in arco[-1]], x1, y - 20, c, 2.4, parte=parte)]
+    it += [scritta(332, 52, T(en, 'libera', 'free'), 'force4', 14, parte='l')]
+    for x, s, c, parte in (
+        (52, 'λ', 'force', 'x'),
+        (122, 'λ', 'force2', 'y'),
+        (212, '1', 'force2', 'y'),
+        (272, '2', 'force', 'x'),
+        (332, 'z', 'force4', 'l'),
+    ):
+        it += [scritta(x, 150, s, c, 26, parte=parte)]
+    it += [linea(20, 116, 364, 116, c='muted', w=1.2)]
+    return dict(w=384, h=168, items=it)
+
+
+@fig
+def scatoletipate(en):
+    # sopra due scatole che si incastrano, sotto le stesse in ordine inverso
+    pari, succ = T(en, 'è pari?', 'is it even?'), T(en, 'più uno', 'plus one')
+    it = []
+    for y, prima, dopo, va in (
+        (20, (succ, 'Num', 'Num'), (pari, 'Num', 'Bool'), True),
+        (108, (pari, 'Num', 'Bool'), (succ, 'Num', 'Num'), False),
+    ):
+        for x, (nome, da, a) in ((56, prima), (258, dopo)):
+            it += [riquadro(x, y, 112, 46, 'ax', 2.2), scritta(x + 56, y + 29, nome, 'ax', 16)]
+        it += [freccia(6, y + 23, 54, y + 23, 'muted', 2.2), scritta(28, y + 15, prima[1], 'muted', 13)]
+        meta = 'force3' if va else 'force4'
+        suo = dict(parte='a') if va else {}
+        it += [
+            linea(170, y + 23, 208, y + 23, c=meta, w=2.6, **suo),
+            freccia(218, y + 23, 256, y + 23, meta, 2.6, **suo),
+        ]
+        it += [scritta(188, y + 15, prima[2], meta, 13, **suo), scritta(236, y + 15, dopo[1], meta, 13, **suo)]
+        it += [scritta(213, y + 52, '=' if va else '≠', meta, 20, **suo)]
+        fine = dict(parte='b') if va else {}
+        it += [freccia(372, y + 23, 424, y + 23, 'force2' if va else 'muted', 2.2, **fine)]
+        it += [scritta(396, y + 15, dopo[2], 'force2' if va else 'muted', 13, **fine)]
+    return dict(w=432, h=176, items=it)
+
+
+@fig
+def risalita(en):
+    # a sinistra il programma, a destra le tre condizioni, con le frecce che salgono dal fondo
+    it = []
+    for y, s, c, parte in (
+        (30, '2(x + 1) > 6', 'force3', 'i'),
+        (98, '2x > 6', 'force2', 'm'),
+        (166, 'y > 6', 'force', 'f'),
+    ):
+        it += [riquadro(214, y - 18, 150, 34, c, 2.2, parte=parte), scritta(289, y + 5, s, c, 18, parte=parte)]
+    for y, riga in ((64, 'x = x + 1'), (132, 'y = 2 * x')):
+        it += [riquadro(20, y - 17, 140, 34, 'ax', 2), scritta(90, y + 6, riga, 'ax', 17)]
+        it += [freccia(382, y + 28, 382, y - 26, 'muted', 2.6)]
+    it += [scritta(402, 136, T(en, 'y diventa 2x', 'y becomes 2x'), 'force2', 13, a='start', parte='m')]
+    it += [scritta(402, 68, T(en, 'x diventa x + 1', 'x becomes x + 1'), 'force3', 13, a='start', parte='i')]
+    return dict(w=510, h=192, items=it)

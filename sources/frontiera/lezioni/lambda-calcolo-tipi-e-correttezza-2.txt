@@ -1,0 +1,321 @@
+unit: lambda-calcolo-tipi-e-correttezza-2
+titolo: Ridurre con cura ¦ Reducing with care
+sottotitolo: Nomi che si scontrano, ordini che finiscono e ordini che girano per sempre, e un termine che si richiama da solo ¦ Names that clash, orders that finish and orders that run forever, and a term that calls itself
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due studenti, due risultati ¦ Two students, two results
+Il termine è $(\lambda x.\lambda y.\,x)\;y$: una funzione che ricorda il primo argomento e ignora il secondo. Il primo studente sostituisce $x$ con $y$ e scrive $\lambda y.\,y$. Il secondo cambia prima nome alla variabile interna, e ottiene $\lambda z.\,y$. Applicati ad $a$, il primo termine dà $a$ e il secondo dà $y$. La regola era una sola. Chi ha sbagliato?
+@ The term is $(\lambda x.\lambda y.\,x)\;y$: a function that remembers the first argument and ignores the second. The first student replaces $x$ with $y$ and writes $\lambda y.\,y$. The second first renames the inner variable, and obtains $\lambda z.\,y$. Applied to $a$, the first term gives $a$ and the second gives $y$. There was only one rule. Who made the mistake?
+:::
+Ha sbagliato il primo. La $y$ dell'argomento era una persona, e la $y$ interna un'altra con lo stesso nome. Mettendole nella stessa stanza le ha confuse.
+@ The first did. The $y$ of the argument was one person, and the inner $y$ another with the same name. By putting them in the same room he mixed them up.
+
+# idea
+::: idea Due Marco nella stessa classe ¦ Two Marcos in the same class
+In una classe c'è già un Marco, e tutti dicono «Marco porta il pallone» per dire lui. Arriva un altro Marco. Se nessuno interviene, la frase cambia significato, senza che una parola sia cambiata. La soluzione è banale: uno dei due diventa «Marco B.», e tutte le frasi che parlavano di lui si aggiornano. Il nome di chi appartiene **alla stanza** si può cambiare liberamente, purché lo si faccia ovunque.
+@ In a class there is already a Marco, and everybody says "Marco brings the ball" meaning him. Another Marco arrives. If nobody intervenes, the sentence changes meaning, without a word having changed. The solution is trivial: one of the two becomes "Marco B.", and all the sentences that spoke of him are updated. The name of someone who belongs **to the room** can be changed freely, provided it is done everywhere.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una persona esiste anche fuori dalla classe. Una variabile legata è soltanto un segnaposto: cambiandole nome il termine resta lo stesso.
+@ A person exists outside the class too. A bound variable is only a placeholder: when it is renamed the term stays the same.
+- In una classe basta l'attenzione. Un programma deve farlo sempre, da solo, a ogni sostituzione.
+@ In a class attention is enough. A program must do it always, on its own, at every substitution.
+
+# esperimento
+::: previsione Da dove si comincia ¦ Where we start
+$\Omega=(\lambda x.\,x\;x)\,(\lambda x.\,x\;x)$ si riduce a sé stesso, per sempre. Che cosa succede a $(\lambda x\,y.\,x)\;a\;\Omega$?
+@ $\Omega=(\lambda x.\,x\;x)\,(\lambda x.\,x\;x)$ reduces to itself, forever. What happens to $(\lambda x\,y.\,x)\;a\;\Omega$?
+( ) Gira per sempre, qualunque cosa si faccia.
+@ It runs forever, whatever we do.
+( ) Dà $a$, qualunque cosa si faccia.
+@ It gives $a$, whatever we do.
+(x) Dà $a$ se si comincia da fuori, gira per sempre se si comincia dagli argomenti.
+@ It gives $a$ if we start from outside, it runs forever if we start from the arguments.
+( ) Dà $\Omega$.
+@ It gives $\Omega$.
+>>> esito
+La funzione butta via il secondo argomento. Riducendo prima **lei**, $\Omega$ sparisce senza essere mai toccato. Riducendo prima l'argomento, si aspetta la fine di qualcosa che non finisce.
+@ The function throws away its second argument. By reducing **it** first, $\Omega$ disappears without ever being touched. By reducing the argument first, we wait for the end of something that never ends.
+:::
+::: laboratorio lambda
+{"vista":"riduci","scelte":[{"nome":"⟦un argomento che gira¦an argument that spins⟧","termine":"K a OMEGA","strategia":"dentro"},{"nome":"⟦un argomento usato due volte¦an argument used twice⟧","termine":"(\\x. x x) (I b)","strategia":"fuori"},{"nome":"⟦due nomi uguali¦two equal names⟧","termine":"(\\x y. x y) y a","strategia":"fuori"},{"nome":"⟦un termine che si richiama¦a term that calls itself⟧","termine":"Y F","strategia":"fuori"}],"passo":0}
+---
+Cambia «che cosa si riduce» nei primi due casi e conta i passi. Nel secondo, quale ordine lavora di meno, e perché? Nel terzo cerca l'apostrofo: chi lo ha messo?
+@ Change "what is reduced" in the first two cases and count the steps. In the second, which order works less, and why? In the third look for the prime mark: who put it there?
+:::
+
+# formalismo
+In $\lambda x.\,t$ la $x$ è **legata**: appartiene a quella funzione. Una variabile che non appartiene a nessuna $\lambda$ che la contiene è **libera**.
+@ In $\lambda x.\,t$ the $x$ is **bound**: it belongs to that function. A variable that belongs to no $\lambda$ containing it is **free**.
+::: definizione Stesso termine, altri nomi ¦ Same term, other names
+Cambiare il nome di una variabile legata, in tutte le sue occorrenze e con un nome nuovo, dà lo **stesso** termine: $\lambda x.\,x=\lambda y.\,y$.
+@ Changing the name of a bound variable, in all its occurrences and with a new name, gives the **same** term: $\lambda x.\,x=\lambda y.\,y$.
+:::
+Succede anche altrove. $\int_0^1x\,dx$ e $\int_0^1t\,dt$ sono lo stesso numero, e in $\sum_{k=1}^nk^2$ la $k$ si può chiamare come si vuole.
+@ It happens elsewhere too. $\int_0^1x\,dx$ and $\int_0^1t\,dt$ are the same number, and in $\sum_{k=1}^nk^2$ the $k$ can be called whatever we like.
+::: definizione Sostituzione corretta ¦ Correct substitution
+$t[x:=u]$ mette $u$ al posto delle $x$ **libere** di $t$. Se una $\lambda y$ di $t$ rischia di catturare una $y$ libera di $u$, prima si cambia nome a quella $y$.
+@ $t[x:=u]$ puts $u$ in place of the **free** $x$ of $t$. If a $\lambda y$ of $t$ risks capturing a free $y$ of $u$, that $y$ is renamed first.
+:::
+::: lettura Ogni variabile indica la sua lambda ¦ Every variable points to its lambda
+{{fig:legami}}
+---
+$$\lambda \parte{x}{x}.\;\lambda \parte{y}{y}.\;\parte{y}{y}\;\parte{x}{x}\;\parte{l}{z}\qquad\longleftrightarrow\qquad\lambda\;\lambda\;\parte{y}{1}\;\parte{x}{2}\;\parte{l}{z}$$
+[x] $x$ : legata alla prima lambda; da dove sta ne deve risalire due
+@ bound to the first lambda; from where it stands it must climb two
+[y] $y$ : legata alla seconda, la più vicina
+@ bound to the second, the nearest
+[l] $z$ : libera: il suo significato viene da fuori
+@ free: its meaning comes from outside
+:::
+A destra c'è lo stesso termine scritto **senza nomi**: ogni variabile dice quante lambda risalire. Molti compilatori lavorano così, e due termini uguali a meno dei nomi diventano identici.
+@ On the right is the same term written **without names**: every variable says how many lambdas to climb. Many compilers work this way, and two terms equal up to names become identical.
+::: definizione Forma normale ¦ Normal form
+Un termine è in **forma normale** se nessuna riduzione è possibile. È il «risultato» del calcolo.
+@ A term is in **normal form** if no reduction is possible. It is the "result" of the computation.
+:::
+::: legge L'ordine e il risultato ¦ The order and the result
+- Se da un termine si arriva a due forme normali, sono lo stesso termine.
+@ If from a term we reach two normal forms, they are the same term.
+- Se una forma normale esiste, la si trova riducendo sempre la funzione **più esterna e più a sinistra**.
+@ If a normal form exists, it is found by always reducing the **outermost and leftmost** function.
+:::
+L'ordine quindi cambia il **tempo**, e a volte decide se si arriva. Il risultato, quando c'è, è uno solo.
+@ The order therefore changes the **time**, and sometimes decides whether we arrive. The result, when there is one, is unique.
+::: legge Un termine che si richiama ¦ A term that calls itself
+Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $F$, i termini $Y\,F$ e $F\,(Y\,F)$ si riducono a uno stesso termine.
+@ Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every $F$, the terms $Y\,F$ and $F\,(Y\,F)$ reduce to a common term.
+:::
+È la ricorsione, senza dare un nome alla funzione. $F$ è un «passo» che riceve sé stesso già finito, per esempio $F=\lambda g\,n.\;\text{⟦se¦if⟧ }n=0\text{⟦ allora¦ then⟧ }1\text{⟦ altrimenti¦ else⟧ }n\cdot g(n-1)$, e $Y\,F$ è il fattoriale.
+@ It is recursion, without giving the function a name. $F$ is a "step" that receives itself already finished, for example $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$, and $Y\,F$ is the factorial.
+::: approfondimento Pigri e solerti ¦ Lazy and eager
+La maggior parte dei linguaggi calcola gli argomenti **prima** di chiamare la funzione: ogni argomento si calcola una volta sola, anche se è usato dieci volte. Il linguaggio Haskell fa il contrario, con un'astuzia. Rimanda ogni calcolo a quando serve, e se lo ha già fatto lo riusa. Così può contenere liste infinite: `take 5 [1..]` prende cinque numeri da un elenco senza fine. Lo stesso accade in piccolo quasi ovunque. In `if x != 0 and 10 / x > 1` la divisione resta in attesa, e con $x=0$ nessuno la calcola mai.
+@ Most languages compute the arguments **before** calling the function: every argument is computed only once, even if it is used ten times. The language Haskell does the opposite, with a clever trick. It postpones every computation until it is needed, and if it has already been done reuses it. So it can contain infinite lists: `take 5 [1..]` takes five numbers from an endless list. The same happens on a small scale almost everywhere. In `if x != 0 and 10 / x > 1` the division is left waiting, and with $x=0$ nobody ever computes it.
+:::
+
+# dimostrazione
+**$Y\,F$ si richiama.** Sia $W=\lambda x.\,F\,(x\;x)$. Allora
+@ **$Y\,F$ calls itself.** Let $W=\lambda x.\,F\,(x\;x)$. Then
+$$Y\,F\longrightarrow W\,W=(\lambda x.\,F\,(x\;x))\,W\longrightarrow F\,(W\,W).$$
+D'altra parte $F\,(Y\,F)\longrightarrow F\,(W\,W)$, riducendo dentro. I due termini si incontrano. $\square$
+@ On the other hand $F\,(Y\,F)\longrightarrow F\,(W\,W)$, reducing inside. The two terms meet. $\square$
+**Una forma normale sola, l'idea.** Church e Rosser dimostrarono nel $1936$ la proprietà del **rombo**: se da $t$ si arriva a $u$ per una strada e a $v$ per un'altra, esiste un $w$ raggiungibile sia da $u$ sia da $v$. Se $u$ e $v$ sono in forma normale, da lì ogni movimento è impossibile. Allora $w$ è uguale a entrambi, quindi $u=v$. Per il rombo si considerano le riduzioni **parallele**, che contraggono in un colpo tutte le funzioni segnate: due scelte di segni si completano sempre a vicenda. $\square$
+@ **Only one normal form, the idea.** Church and Rosser proved in $1936$ the **diamond** property: if from $t$ we reach $u$ by one road and $v$ by another, there is a $w$ reachable both from $u$ and from $v$. If $u$ and $v$ are in normal form, from there we no longer move: $w$ is equal to both, hence $u=v$. For the diamond we consider **parallel** reductions, which contract in one go all the marked functions: two choices of marks always complete each other. $\square$
+**Sapere se si arriva è impossibile.** Il lambda calcolo imita ogni macchina di Turing: si può costruire un termine che raggiunge una forma normale esattamente quando la macchina si ferma. Un algoritmo che riconosca i termini con forma normale deciderebbe l'[arresto](unit:indecidibilita-e-riduzioni-2). $\square$
+@ **Knowing whether we arrive is impossible.** The lambda calculus imitates every Turing machine: a term can be built that reaches a normal form exactly when the machine halts. An algorithm recognising the terms with a normal form would decide [halting](unit:indecidibilita-e-riduzioni-2). $\square$
+
+# esempi
+::: esempio Contare i passi in due ordini ¦ Counting the steps in two orders
+**Il termine.** $(\lambda x.\,x\;x)\,(I\;b)$, con $I=\lambda x.\,x$.
+@ **The term.** $(\lambda x.\,x\;x)\,(I\;b)$, with $I=\lambda x.\,x$.
+**Da fuori.** $(I\;b)\,(I\;b)\to b\,(I\;b)\to b\;b$: tre passi. L'argomento è stato copiato prima di essere calcolato, e il lavoro è doppio.
+@ **From outside.** $(I\;b)\,(I\;b)\to b\,(I\;b)\to b\;b$: three steps. The argument was copied before being computed, and the work is double.
+**Dagli argomenti.** $(\lambda x.\,x\;x)\;b\to b\;b$: due passi.
+@ **From the arguments.** $(\lambda x.\,x\;x)\;b\to b\;b$: two steps.
+**La morale.** Da fuori si arriva sempre, se si può arrivare. Dagli argomenti si va spesso più in fretta, con il rischio di non arrivare.
+@ **The moral.** From outside we always arrive, if it is possible to arrive. From the arguments we often go faster, with the risk of not arriving.
+:::
+::: esempio Lo stesso guasto in un programma vero ¦ The same fault in a real program
+**La macro.** In C si può definire una regola di riscrittura per scambiare due variabili: `#define SCAMBIA(a, b) { int t = a; a = b; b = t; }`. Il compilatore copia il testo al posto della chiamata, sostituendo $a$ e $b$.
+@ **The macro.** In C a rewriting rule can be defined to swap two variables: `#define SWAP(a, b) { int t = a; a = b; b = t; }`. The compiler copies the text in place of the call, substituting $a$ and $b$.
+**Il guasto.** Con le variabili `x` e `y` funziona. Con `t` e `y` diventa `{ int t = t; t = y; y = t; }`: la `t` di chi chiama è stata catturata da quella della macro, e lo scambio fallisce in silenzio.
+@ **The fault.** With the variables `x` and `y` it works. With `t` and `y` it becomes `{ int t = t; t = y; y = t; }`: the caller's `t` has been captured by that of the macro, and the swap fails in silence.
+**Il rimedio.** Una **funzione** al posto della macro, perché le funzioni sostituiscono valori e tengono separati i nomi. Alcuni linguaggi hanno macro «igieniche», che cambiano nome da sole.
+@ **The remedy.** A **function** in place of the macro, because functions substitute values and keep names apart. Some languages have "hygienic" macros, which rename on their own.
+:::
+Il programma riduce termini scritti senza nomi, dove la cattura è impossibile. Le variabili sono numeri, le funzioni coppie, le applicazioni terne.
+@ The program reduces terms written without names, where capture is impossible. Variables are numbers, functions are pairs, applications are triples.
+```python Ridurre senza nomi ¦ Reducing without names
+def ⟦sposta¦shift⟧(t, d, k=1):
+    """⟦Aggiunge d alle variabili che escono da k lambda.¦Adds d to the variables that go out of k lambdas.⟧"""
+    if isinstance(t, int):
+        return t + d if t >= k else t
+    if len(t) == 2:
+        return ("λ", ⟦sposta¦shift⟧(t[1], d, k + 1))
+    return ("@", ⟦sposta¦shift⟧(t[1], d, k), ⟦sposta¦shift⟧(t[2], d, k))
+
+def ⟦metti¦put⟧(t, u, k=1):
+    """⟦Mette u al posto della variabile k.¦Puts u in place of variable k.⟧"""
+    if isinstance(t, int):
+        return ⟦sposta¦shift⟧(u, k - 1) if t == k else t - (t > k)
+    if len(t) == 2:
+        return ("λ", ⟦metti¦put⟧(t[1], u, k + 1))
+    return ("@", ⟦metti¦put⟧(t[1], u, k), ⟦metti¦put⟧(t[2], u, k))
+
+def ⟦passo¦step⟧(t, ⟦da_fuori¦from_outside⟧):
+    """⟦Il termine dopo una riduzione, oppure None se è in forma normale.¦The term after one reduction, or None if it is in normal form.⟧"""
+    if isinstance(t, int):
+        return None
+    if len(t) == 2:
+        ⟦corpo¦body⟧ = ⟦passo¦step⟧(t[1], ⟦da_fuori¦from_outside⟧)
+        return ⟦corpo¦body⟧ and ("λ", ⟦corpo¦body⟧)
+    _, f, a = t
+    ⟦pronta¦ready⟧ = isinstance(f, tuple) and len(f) == 2
+    if ⟦pronta¦ready⟧ and ⟦da_fuori¦from_outside⟧:
+        return ⟦metti¦put⟧(f[1], a)
+    if (g := ⟦passo¦step⟧(f, ⟦da_fuori¦from_outside⟧)) is not None:
+        return ("@", g, a)
+    if (b := ⟦passo¦step⟧(a, ⟦da_fuori¦from_outside⟧)) is not None:
+        return ("@", f, b)
+    return ⟦metti¦put⟧(f[1], a) if ⟦pronta¦ready⟧ else None
+
+def ⟦quanti¦count⟧(t, ⟦da_fuori¦from_outside⟧, ⟦limite¦limit⟧=1000):
+    for n in range(⟦limite¦limit⟧):
+        ⟦dopo¦after⟧ = ⟦passo¦step⟧(t, ⟦da_fuori¦from_outside⟧)
+        if ⟦dopo¦after⟧ is None:
+            return n
+        t = ⟦dopo¦after⟧
+    return "⟦oltre¦over⟧ 1000"
+
+def ⟦numero¦number⟧(n):
+    ⟦corpo¦body⟧ = 1
+    for _ in range(n):
+        ⟦corpo¦body⟧ = ("@", 2, ⟦corpo¦body⟧)
+    return ("λ", ("λ", ⟦corpo¦body⟧))
+
+I, K, A, B = ("λ", 1), ("λ", ("λ", 2)), 8, 9  # ⟦A e B sono variabili libere¦A and B are free variables⟧
+⟦DOPPIO¦TWICE⟧ = ("λ", ("@", 1, 1))
+OMEGA = ("@", ⟦DOPPIO¦TWICE⟧, ⟦DOPPIO¦TWICE⟧)
+⟦termini¦terms⟧ = {
+    "K a OMEGA": ("@", ("@", K, A), OMEGA),
+    "(\\x. x x) (I b)": ("@", ⟦DOPPIO¦TWICE⟧, ("@", I, B)),
+    "K a (I (I b))": ("@", ("@", K, A), ("@", I, ("@", I, B))),
+    "2 2 2": ("@", ("@", ⟦numero¦number⟧(2), ⟦numero¦number⟧(2)), ⟦numero¦number⟧(2)),
+}
+print(f"{'⟦termine¦term⟧':18}{'⟦da fuori¦from outside⟧':>14}{'⟦dagli argomenti¦from the arguments⟧':>20}")
+for ⟦nome¦name⟧, t in ⟦termini¦terms⟧.items():
+    print(f"{⟦nome¦name⟧:18}{⟦quanti¦count⟧(t, True):>14}{⟦quanti¦count⟧(t, False):>20}")
+>>> uscita
+⟦termine                 da fuori     dagli argomenti¦term                from outside  from the arguments⟧
+⟦K a OMEGA                      2          oltre 1000¦K a OMEGA                      2           over 1000⟧
+(\x. x x) (I b)                3                   2
+K a (I (I b))                  2                   4
+2 2 2                         42                  16
+```
+Nella prima riga soltanto un ordine arriva in fondo. Nella terza vince chi comincia da fuori, perché butta via un argomento prima di calcolarlo. Nell'ultima, che vale $16$, cominciare da fuori ricopia più volte lo stesso lavoro ancora da fare, e i passi quasi si triplicano. Nessuno dei due ordini è il migliore in assoluto.
+@ In the first row only one order gets to the end. In the third the one that starts from outside wins, because it throws away an argument before computing it. In the last, which equals $16$, starting from outside copies several times the same work still to be done, and the steps almost triple. Neither of the two orders is best in every case.
+
+# errori
+::: errore Sostituire senza guardare i nomi ¦ Substituting without looking at the names
+Se una $\lambda y$ sta sopra il posto in cui si mette un termine con una $y$ libera, quella $y$ cambia padrone. Cambiare prima nome alla variabile legata è sempre lecito, e basta.
+@ If a $\lambda y$ stands above the place where a term with a free $y$ is put, that $y$ changes owner. Renaming the bound variable first is always allowed, and is enough.
+:::
+::: errore Sostituire anche le variabili legate ¦ Replacing bound variables too
+In $(\lambda x.\,x\;(\lambda x.\,x))\;a$ la $x$ interna appartiene alla seconda lambda. Il risultato è $a\;(\lambda x.\,x)$, con la funzione interna intatta.
+@ In $(\lambda x.\,x\;(\lambda x.\,x))\;a$ the inner $x$ belongs to the second lambda. The result is $a\;(\lambda x.\,x)$, with the inner function untouched.
+:::
+::: errore Credere che ridurre accorci ¦ Believing that reducing shortens
+Se il nome compare molte volte, il termine **cresce**. $(\lambda x.\,x\;x\;x)\,(\lambda x.\,x\;x\;x)$ si allunga a ogni passo, per sempre.
+@ If the name appears many times, the term **grows**. $(\lambda x.\,x\;x\;x)\,(\lambda x.\,x\;x\;x)$ gets longer at every step, forever.
+:::
+
+# esercizi
+::: esercizio Libere e legate ¦ Free and bound [base]
+In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ quali variabili sono libere? Scrivi il termine senza nomi, lasciando il nome alle libere.
+@ In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ which variables are free? Write the term without names, leaving the name to the free ones.
+>>> soluzione
+**Libere.** La prima $y$, che sta fuori dalla $\lambda y$, e $z$.
+@ **Free.** The first $y$, which is outside the $\lambda y$, and $z$.
+---
+**Senza nomi.** $\lambda.\;1\;y\;(\lambda.\;1\;2\;z)$: dentro la seconda lambda $x$ è due livelli più su.
+@ **Without names.** $\lambda.\;1\;y\;(\lambda.\;1\;2\;z)$: inside the second lambda $x$ is two levels up.
+:::
+::: esercizio Evitare lo scontro ¦ Avoiding the clash [base]
+Riduci in modo corretto $(\lambda x\,y.\;x\;y)\;y$ e poi $(\lambda x\,y.\;x\;y)\;y\;a$.
+@ Reduce correctly $(\lambda x\,y.\;x\;y)\;y$ and then $(\lambda x\,y.\;x\;y)\;y\;a$.
+>>> soluzione
+**Il nome nuovo.** $\lambda x\,y.\;x\;y=\lambda x\,w.\;x\;w$. Allora il primo dà $\lambda w.\;y\;w$.
+@ **The new name.** $\lambda x\,y.\;x\;y=\lambda x\,w.\;x\;w$. Then the first gives $\lambda w.\;y\;w$.
+---
+**Con $a$.** $(\lambda w.\;y\;w)\;a\longrightarrow y\;a$. Senza cambiare nome sarebbe uscito $a\;a$.
+@ **With $a$.** $(\lambda w.\;y\;w)\;a\longrightarrow y\;a$. Without renaming, $a\;a$ would have come out.
+:::
+::: esercizio Un punto fisso con risultato ¦ A fixed point with a result [medio]
+$Y\,F$ può avere una forma normale? Calcola $Y\,(\lambda g.\,a)$ riducendo da fuori. Che cosa succede partendo dagli argomenti?
+@ Can $Y\,F$ have a normal form? Compute $Y\,(\lambda g.\,a)$ reducing from outside. What happens starting from the arguments?
+>>> soluzione
+**Da fuori.** Con $F=\lambda g.\,a$: $Y\,F\to W\,W\to F\,(W\,W)\to a$. In tre passi.
+@ **From outside.** With $F=\lambda g.\,a$: $Y\,F\to W\,W\to F\,(W\,W)\to a$. In three steps.
+---
+**Dagli argomenti.** Prima di applicare $F$ si vorrebbe calcolare $W\,W$, che produce un altro $F\,(W\,W)$, e così via per sempre. Per questo i linguaggi che calcolano prima gli argomenti hanno bisogno di una versione di $Y$ che rimandi.
+@ **From the arguments.** Before applying $F$ we would want to compute $W\,W$, which produces another $F\,(W\,W)$, and so on forever. This is why languages that compute arguments first need a version of $Y$ that postpones.
+:::
+::: esercizio Il fattoriale di due ¦ The factorial of two [medio]
+Con $F=\lambda g\,n.\;\text{se }n=0\text{ allora }1\text{ altrimenti }n\cdot g(n-1)$ calcola $Y\,F\;2$, usando $Y\,F=F\,(Y\,F)$ e facendo i conti con i numeri ordinari.
+@ With $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$ compute $Y\,F\;2$, using $Y\,F=F\,(Y\,F)$ and doing the sums with ordinary numbers.
+>>> soluzione
+**Primo giro.** $Y\,F\;2=F\,(Y\,F)\;2=2\cdot(Y\,F\;1)$.
+@ **First round.** $Y\,F\;2=F\,(Y\,F)\;2=2\cdot(Y\,F\;1)$.
+---
+**Secondo e terzo.** $Y\,F\;1=1\cdot(Y\,F\;0)$ e $Y\,F\;0=1$, perché la condizione sceglie il primo ramo e il secondo resta fermo.
+@ **Second and third.** $Y\,F\;1=1\cdot(Y\,F\;0)$ and $Y\,F\;0=1$, because the condition chooses the first branch and the second stays put.
+---
+**Il risultato.** $2\cdot1\cdot1=2$. Ogni richiamo ha preso una copia fresca di $F$.
+@ **The result.** $2\cdot1\cdot1=2$. Every call has taken a fresh copy of $F$.
+:::
+::: esercizio Uguali a sé stessi dopo la riduzione ¦ Equal to themselves after reduction [avanzato]
+Dimostra che per ogni $F$ esiste un termine $X$ tale che $F\,X$ e $X$ si riducono a uno stesso termine. Applicalo a SUCC: quale numero sarebbe uguale al proprio successivo? Come si spiega?
+@ Prove that for every $F$ there is a term $X$ such that $F\,X$ and $X$ reduce to a common term. Apply it to SUCC: which number would be equal to its own successor? How is this explained?
+>>> soluzione
+**L'esistenza.** $X=Y\,F$, per la legge.
+@ **The existence.** $X=Y\,F$, by the law.
+---
+**Con SUCC.** $X=Y\,\text{SUCC}$ si riduce a $\text{SUCC}\,(W\,W)$, poi a $\text{SUCC}\,(\text{SUCC}\,(W\,W))$, senza fermarsi.
+@ **With SUCC.** $X=Y\,\text{SUCC}$ reduces to $\text{SUCC}\,(W\,W)$, then to $\text{SUCC}\,(\text{SUCC}\,(W\,W))$, without stopping.
+---
+**La spiegazione.** $X$ è un termine che nessuna riduzione porta a un numero di Church. I numeri sono alcuni termini fra tanti, e un calcolo che gira per sempre non è un numero. La contraddizione sparisce, e lascia il segno di un sistema in cui tutto si può applicare a tutto. $\square$
+@ **The explanation.** $X$ is a term that no reduction takes to a Church numeral. Numerals are some terms among many, and a computation that runs forever is no numeral. The contradiction vanishes, and leaves the mark of a system in which everything can be applied to everything. $\square$
+:::
+
+# domande
+::: domanda Due strade diverse ¦ Two different roads
+Riducendo lo stesso termine in due ordini diversi, uno studente arriva a $a$ e un altro a $b$, due variabili diverse, entrambe in forma normale. Che cosa si conclude?
+@ Reducing the same term in two different orders, one student arrives at $a$ and another at $b$, two different variables, both in normal form. What do we conclude?
+(x) Che almeno uno dei due ha sbagliato una sostituzione. | Il teorema di Church e Rosser esclude due risultati diversi.
+@ That at least one of the two has got a substitution wrong. | The theorem of Church and Rosser rules out two different results.
+( ) Che il termine gira per sempre. | Entrambi si sono fermati.
+@ That the term runs forever. | Both have stopped.
+( ) Che il termine ha due risultati. | La forma normale, se esiste, è unica.
+@ That the term has two results. | The normal form, if it exists, is unique.
+:::
+::: domanda L'ordine sicuro ¦ The safe order
+Vuoi essere certo di trovare la forma normale, se esiste. Che cosa riduci a ogni passo?
+@ You want to be certain of finding the normal form, if it exists. What do you reduce at each step?
+( ) Una qualunque, tanto il risultato è lo stesso. | È lo stesso quando ci si arriva, e certi ordini falliscono.
+@ Any one, since the result is the same. | It is the same when we get there, and some orders fail.
+( ) Gli argomenti, prima di passarli. | Un argomento che gira per sempre bloccherebbe tutto.
+@ The arguments, before passing them. | An argument that spins forever would block everything.
+(x) La funzione più esterna, quella più a sinistra. | È l'ordine garantito dal teorema.
+@ The outermost function, the leftmost one. | It is the order guaranteed by the theorem.
+:::
+::: domanda A che cosa serve Y ¦ What Y is for
+Che cosa permette di fare il termine $Y$?
+@ What does the term $Y$ make it possible to do?
+(x) Definire funzioni ricorsive in un linguaggio in cui nessuna funzione ha un nome. | $Y\,F$ fornisce a $F$ una copia di sé stesso.
+@ To define recursive functions in a language in which no function has a name. | $Y\,F$ supplies $F$ with a copy of itself.
+( ) Evitare gli scontri fra nomi. | Per questo si cambia nome alle variabili legate.
+@ To avoid clashes between names. | For that we rename bound variables.
+( ) Ridurre più in fretta. | Aggiunge passi, e a volte ne aggiunge senza fine.
+@ To reduce faster. | It adds steps, and sometimes adds them without end.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una variabile legata è un segnaposto: si può sempre cambiarle nome, e a volte si deve.
+@ A bound variable is a placeholder: it can always be renamed, and sometimes must be.
+- La forma normale, se esiste, è una sola, e riducendo da fuori la si trova.
+@ The normal form, if it exists, is unique, and reducing from outside we find it.
+- Alcuni termini girano per sempre, e riconoscerli tutti è impossibile.
+@ Some terms run forever, and recognising them all is impossible.
+- $Y$ costruisce la ricorsione dal nulla.
+@ $Y$ builds recursion out of nothing.
+:::
+**Prima di questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1).
+@ **Before this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1).
+**Dopo questa lezione**: [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3).
+@ **After this lesson**: [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Per approfondire**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.
+@ **Further reading**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.
