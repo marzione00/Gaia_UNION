@@ -2,7 +2,7 @@
 
 import math
 
-from .base import T, cerchio, fig
+from .base import Piano, T, cerchio, fig
 from .discreta import riquadro, scritta
 
 
@@ -589,3 +589,99 @@ def nascita(en):
     it.append(scritta(322, y2 - 12, 'exit', 'force4', 15, a='start', parte='x'))
     it.append(freccia(304, y2 - 6, 328, y1 + 8, 'force4', 2, parte='x'))
     return dict(w=420, h=186, items=it)
+
+
+@fig
+def matrioska(en):
+    strati = [
+        (10, 400, T(en, 'trama', 'frame'), 'force4', 'c', '14', '4'),
+        (62, 300, T(en, 'pacchetto', 'packet'), 'force3', 'r', '20', None),
+        (124, 230, T(en, 'segmento', 'segment'), 'force2', 't', '20', None),
+        (186, 160, T(en, 'messaggio', 'message'), 'force', 'm', '1000', None),
+    ]
+    it = []
+    for k, (x, w, nome, c, parte, testa, coda) in enumerate(strati):
+        y, h = 26 + k * 16, 150 - k * 32
+        it.append(riquadro(x, y, w, h, c, 2.2, parte=parte))
+        dentro = strati[k + 1][0] if k < 3 else None
+        if dentro:
+            it.append(scritta((x + dentro) / 2, 106, testa, c, 17, parte=parte))
+        else:
+            it.append(scritta(x + w / 2, 106, testa, c, 17, parte=parte))
+        if coda:
+            it.append(scritta(388, 106, coda, c, 17, parte=parte))
+        yy = [196, 214, 196, 214][k]
+        it.append(scritta([36, 93, 155, 266][k], yy, nome, c, 14, parte=parte))
+    return dict(w=420, h=228, items=it)
+
+
+@fig
+def prefissi(en):
+    righe = [
+        ('0.0.0.0/0', 14, 406, 'muted', 'z'),
+        ('10.0.0.0/8', 70, 370, 'force3', 'o'),
+        ('10.1.0.0/16', 130, 310, 'force2', 's'),
+        ('10.1.32.0/20', 180, 250, 'force', 'v'),
+    ]
+    it = []
+    for k, (nome, a, b, c, parte) in enumerate(righe):
+        y = 30 + k * 40
+        it.append(linea(a, y, b, y, c=c, w=4, parte=parte))
+        for x in (a, b):
+            it.append(linea(x, y - 7, x, y + 7, c=c, w=2, parte=parte))
+        dove = (b + 8, y + 5, 'start') if k == 3 else (b if k else 60, y - 10, 'end' if k else 'middle')
+        it.append(scritta(*dove[:2], nome, c, 14, a=dove[2], parte=parte))
+    it.append(linea(216, 14, 216, 176, c='force4', w=1.6, dash=True, parte='x'))
+    it.append(dict(t='circle', p=[216, 178, 5], c='force4', parte='x'))
+    it.append(scritta(216, 204, '10.1.37.5', 'force4', 16, parte='x'))
+    return dict(w=420, h=216, items=it)
+
+
+@fig
+def scorrevole(en):
+    it = []
+    L, x0, y = 36, 12, 70
+    for k in range(11):
+        c, parte = (
+            ('muted', 'c') if k < 3 else ('force2', 'v') if k < 6 else ('force3', 'p') if k < 8 else ('muted', 'b')
+        )
+        it += caselle(x0 + k * L, y, L, [str(k)], c, 17, 40, parte=parte)
+    it.append(riquadro(x0 + 3 * L - 4, y - 10, 5 * L + 8, 60, 'force', 3, parte='f'))
+    it.append(freccia(x0 + 8 * L + 10, y - 22, x0 + 8 * L + 60, y - 22, 'force', 2.4, parte='f'))
+    it.append(scritta(x0 + 5.5 * L, y - 22, T(en, 'finestra', 'window') + ' W = 5', 'force', 16, parte='f'))
+    for x, s, c, parte in (
+        (x0 + 1.5 * L, T(en, 'confermati', 'confirmed'), 'muted', 'c'),
+        (x0 + 4.5 * L, T(en, 'in viaggio', 'in flight'), 'force2', 'v'),
+        (x0 + 7 * L, T(en, 'pronti', 'ready'), 'force3', 'p'),
+        (x0 + 9.5 * L, T(en, 'fermi', 'held'), 'muted', 'b'),
+    ):
+        it.append(scritta(x, 144, s, c, 14, parte=parte))
+    return dict(w=420, h=160, items=it)
+
+
+@fig
+def pianoequo(en):
+    p = Piano(48, 262, 7.4)
+    it = [
+        freccia(48, 262, 306, 262, 'muted', 1.6),
+        freccia(48, 262, 48, 14, 'muted', 1.6),
+        p.linea(0, 30, 30, 0, 'force4', 2.4, parte='c'),
+        p.linea(0, 0, 31, 31, 'force3', 1.8, dash=True, parte='e'),
+    ]
+    f, punti, tocca = [2.0, 20.0], [], []
+    for _ in range(40):
+        punti.append(f)
+        pieno = sum(f) > 30
+        if pieno:
+            tocca.append(f)
+        f = [x / 2 for x in f] if pieno else [x + 1 for x in f]
+    it.append(p.spezzata(punti, 'force', 1.8, parte='t'))
+    it.append(p.punto(*punti[0], 'force', 5, parte='t'))
+    it.append(p.punto(15, 15, 'force2', 6, parte='q'))
+    it.append(scritta(176, 284, T(en, 'finestra della prima', 'window of the first'), 'muted', 14))
+    it.append(scritta(316, 60, T(en, 'finestra', 'the window'), 'muted', 14, a='start'))
+    it.append(scritta(316, 78, T(en, 'della seconda', 'of the second'), 'muted', 14, a='start'))
+    it.append(scritta(316, 96, T(en, 'in verticale', 'is vertical'), 'muted', 14, a='start'))
+    it.append(scritta(278, 238, T(en, 'canale pieno', 'channel full'), 'force4', 14, a='start', parte='c'))
+    it.append(scritta(286, 36, T(en, 'parti uguali', 'equal shares'), 'force3', 14, a='start', parte='e'))
+    return dict(w=420, h=294, items=it)

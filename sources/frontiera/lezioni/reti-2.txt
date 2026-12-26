@@ -1,0 +1,281 @@
+unit: reti-2
+titolo: La strada di un pacchetto ¦ The route of a packet
+sottotitolo: Nessuno conosce il percorso intero: ogni nodo sceglie soltanto il passo successivo, con una tabella di poche righe ¦ Nobody knows the whole route: every node chooses only the next step, with a table of a few rows
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quattro miliardi di indirizzi, una tabella piccola ¦ Four billion addresses, a small table
+Un router riceve un pacchetto diretto a `10.1.37.5` e ha pochi nanosecondi per decidere su quale delle sue linee spedirlo. Gli indirizzi possibili sono più di quattro miliardi. Una tabella con una riga per ciascuno sarebbe enorme, e andrebbe aggiornata ogni volta che qualcuno accende un telefono. Come se la cava con poche righe? E che cosa accade quando due di loro si contraddicono?
+@ A router receives a packet meant for `10.1.37.5` and has a few nanoseconds to decide on which of its lines to send it. The possible addresses are more than four billion. A table with one row for each would be enormous, and would have to be updated every time somebody switches on a phone. How does it manage with a few rows? And what happens when two of them contradict each other?
+:::
+La risposta sta nel modo in cui gli indirizzi sono distribuiti: a zone, come i prefissi telefonici. Un router lontano ha bisogno di sapere soltanto la zona. Le contraddizioni si risolvono con una regola semplice, che nel 2008 fece sparire YouTube da mezzo mondo per due ore.
+@ The answer lies in the way addresses are handed out: by zones, like telephone prefixes. A distant router needs to know only the zone. The contradictions are resolved with a simple rule, which in 2008 made YouTube disappear from half the world for two hours.
+
+# idea
+::: idea Cartelli stradali ¦ Road signs
+Per andare in un paesino di montagna si seguono i cartelli. In autostrada c'è scritto «Nord». Più avanti compare il nome della valle, poi quello del paese, infine la via. Nessun cartello descrive il viaggio intero, e ognuno basta per scegliere la prossima uscita. Quando due cartelli vanno bene, «Nord» e «Valle Lunga», si segue il **più preciso**.
+@ To go to a mountain village we follow the signs. On the motorway it says "North". Further on appears the name of the valley, then that of the village, finally the street. No sign describes the whole journey, and each is enough to choose the next exit. When two signs both fit, "North" and "Long Valley", we follow the **more precise** one.
+:::
+Un indirizzo di rete è una fila di trentadue bit, e i primi dicono la zona. Una riga della tabella fissa un certo numero di bit iniziali e lascia liberi gli altri: più bit fissa, più è precisa.
+@ A network address is a row of thirty-two bits, and the first ones tell the zone. A row of the table fixes a certain number of initial bits and leaves the others free: the more bits it fixes, the more precise it is.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I cartelli li mette un ente solo. Le tabelle di Internet nascono da annunci che migliaia di reti si scambiano fidandosi l'una dell'altra.
+@ Signs are put up by a single authority. The tables of the Internet are born from announcements that thousands of networks exchange, trusting one another.
+- Un automobilista che gira in tondo se ne accorge. Un pacchetto no, e per questo porta un contatore che scende a ogni tappa: a zero, viene buttato.
+@ A driver going round in circles notices. A packet does not, and this is why it carries a counter that goes down at every stage: at zero, it is thrown away.
+
+# esperimento
+::: previsione Quale riga vince ¦ Which row wins
+Una tabella ha quattro righe. `0.0.0.0/0` esce verso Internet, `10.0.0.0/8` verso la sede, `10.1.0.0/16` verso i laboratori, `10.1.32.0/20` verso le aule. Il numero dopo la barra dice quanti bit iniziali sono fissati. Dove va `10.1.200.9`?
+@ A table has four rows. `0.0.0.0/0` leads to the Internet, `10.0.0.0/8` to the head office, `10.1.0.0/16` to the laboratories, `10.1.32.0/20` to the classrooms. The number after the slash says how many initial bits are fixed. Where does `10.1.200.9` go?
+( ) Verso Internet, che è la prima riga.
+@ To the Internet, which is the first row.
+( ) Verso la sede.
+@ To the head office.
+(x) Verso i laboratori.
+@ To the laboratories.
+( ) Verso le aule.
+@ To the classrooms.
+>>> esito
+Lo contengono tre righe su quattro: `/0`, `/8` e `/16`. La quarta fissa venti bit, cioè `10.1` e i primi quattro del terzo numero, $0010$. Il terzo numero qui è $200=11001000$, che comincia diversamente. Fra le tre adatte vince `/16`, che ne fissa di più. L'ordine in cui le righe sono scritte è indifferente.
+@ Three rows out of four contain it: `/0`, `/8` and `/16`. The fourth fixes twenty bits, that is `10.1` and the first four of the third number, $0010$. The third number here is $200=11001000$, which begins differently. Among the three suitable ones `/16` wins, which fixes the most. The order in which the rows are written is irrelevant.
+:::
+::: laboratorio rete
+{"vista":"strada","tabella":[["0.0.0.0/0","⟦verso Internet¦to the Internet⟧"],["10.0.0.0/8","⟦sede¦head office⟧"],["10.1.0.0/16","⟦laboratori¦laboratories⟧"],["10.1.32.0/20","⟦aule¦classrooms⟧"],["192.168.0.0/16","⟦ospiti¦guests⟧"]],"scelte":[{"nome":"⟦un'aula¦a classroom⟧","ip":"10.1.37.5"},{"nome":"⟦un laboratorio¦a laboratory⟧","ip":"10.1.200.9"},{"nome":"⟦un sito lontano¦a distant site⟧","ip":"203.0.113.7"}]}
+---
+Scrivi un indirizzo e guarda quanti bit coincidono con ciascuna riga. Trova l'ultimo indirizzo delle aule e il primo che ne è fuori. Quale indirizzo finisce alla sede? Che cosa succederebbe senza la prima riga?
+@ Write an address and see how many bits match each row. Find the last address of the classrooms and the first one outside. Which address ends up at the head office? What would happen without the first row?
+:::
+Le aule vanno da `10.1.32.0` a `10.1.47.255`, e `10.1.48.0` è già dei laboratori. Alla sede arriva tutto ciò che comincia con $10$ e prosegue con un numero diverso da $1$. La prima riga fissa zero bit, quindi va bene a tutti: è la **via predefinita**, e nella tabella di un computer di casa è quasi l'unica.
+@ The classrooms go from `10.1.32.0` to `10.1.47.255`, and `10.1.48.0` already belongs to the laboratories. The head office receives everything that begins with $10$ and goes on with a number different from $1$. The first row fixes zero bits, hence it fits everybody: it is the **default route**, and in the table of a home computer it is almost the only one.
+
+# formalismo
+::: definizione Indirizzo IPv4 e prefisso ¦ IPv4 address and prefix
+Un indirizzo **IPv4** è un numero di $32$ bit, scritto come quattro numeri da $0$ a $255$. Un **prefisso** `a.b.c.d/L` indica tutti gli indirizzi che hanno gli stessi primi $L$ bit: sono $2^{32-L}$, consecutivi, a partire da quello con gli altri bit spenti.
+@ An **IPv4** address is a $32$-bit number, written as four numbers from $0$ to $255$. A **prefix** `a.b.c.d/L` indicates all the addresses that have the same first $L$ bits: they are $2^{32-L}$, consecutive, starting from the one with the other bits off.
+:::
+Due prefissi sono annidati oppure disgiunti: una sovrapposizione a metà è impossibile. Le righe che contengono un certo indirizzo formano quindi una catena, dalla più larga alla più stretta.
+@ Two prefixes are nested or disjoint: a partial overlap is impossible. The rows that contain a certain address therefore form a chain, from the widest to the narrowest.
+::: legge Vince il prefisso più lungo ¦ The longest prefix wins
+Fra le righe della tabella che contengono l'indirizzo di destinazione si sceglie quella con $L$ più grande.
+@ Among the rows of the table that contain the destination address the one with the largest $L$ is chosen.
+:::
+::: lettura Zone dentro zone ¦ Zones within zones
+{{fig:prefissi}}
+---
+$$\parte{z}{/0}\supset\parte{o}{/8}\supset\parte{s}{/16}\supset\parte{v}{/20}\ni\parte{x}{10.1.37.5}$$
+[z] $/0$ : nessun bit fissato: tutti gli indirizzi
+@ no bit fixed: all the addresses
+[o] $/8$ : otto bit: $2^{24}$ indirizzi, quasi diciassette milioni
+@ eight bits: $2^{24}$ addresses, almost seventeen million
+[s] $/16$ : sedici bit: $65\,536$ indirizzi
+@ sixteen bits: $65\,536$ addresses
+[v] $/20$ : venti bit: $4096$ indirizzi; è la zona più stretta che contiene la destinazione, e decide lei
+@ twenty bits: $4096$ addresses; it is the narrowest zone that contains the destination, and it decides
+[x] $37=0010\,0101$ : i primi quattro bit, $0010$, sono quelli di $32$: per questo l'indirizzo è nella zona
+@ the first four bits, $0010$, are those of $32$: this is why the address is in the zone
+:::
+La regola rende le tabelle **corte**: cento reti che stanno dalla stessa parte si annunciano con un prefisso solo. E permette le eccezioni: una filiale che si è spostata altrove riceve una riga più precisa, che vince sulla regola generale.
+@ The rule makes the tables **short**: a hundred networks that lie on the same side are announced with a single prefix. And it allows exceptions: a branch that has moved elsewhere gets a more precise row, which wins over the general rule.
+**Chi riempie le tabelle.** Dentro un'organizzazione i router si scambiano informazioni e ne ricavano i cammini più corti. In un metodo ogni router racconta a tutti lo stato delle **proprie** linee; ciascuno ricostruisce la mappa intera e applica l'algoritmo di Dijkstra, visto in [Mappe, reti, pagine](unit:grafi-e-alberi-4). In un altro ognuno dice ai **vicini** quanto dista da ogni meta, e nessuno possiede la mappa.
+@ **Who fills the tables.** Within an organisation the routers exchange information and derive the shortest paths from it. In one method every router tells everybody the state of **its own** lines; each rebuilds the whole map and applies Dijkstra's algorithm, seen in [Maps, networks, pages](unit:grafi-e-alberi-4). In another each tells its **neighbours** how far it is from every destination, and nobody owns the map.
+::: legge La distanza raccontata dai vicini ¦ The distance told by the neighbours
+Sia $c(x,v)$ il costo della linea fra $x$ e il vicino $v$, e $D_v(y)$ la distanza da $v$ a $y$ che $v$ dichiara. Il router $x$ aggiorna $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ e annota il vicino che dà il minimo. Con linee stabili le distanze diventano corrette in un numero finito di scambi.
+@ Let $c(x,v)$ be the cost of the line between $x$ and its neighbour $v$, and $D_v(y)$ the distance from $v$ to $y$ that $v$ declares. Router $x$ updates $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ and notes the neighbour that gives the minimum. With stable lines the distances become correct in a finite number of exchanges.
+:::
+**Gli indirizzi sono finiti.** $2^{32}\approx4{,}3$ miliardi sono meno degli apparecchi collegati. Le case e gli uffici usano indirizzi privati, uguali in tutto il mondo, come `192.168.1.7`. Il router di casa li sostituisce in uscita con il proprio indirizzo pubblico, e ricorda in una tabella a chi restituire le risposte. La soluzione vera è **IPv6**, con $128$ bit.
+@ **Addresses have run out.** $2^{32}\approx4.3$ billion are fewer than the connected devices. Homes and offices use private addresses, the same all over the world, such as `192.168.1.7`. The home router replaces them on the way out with its own public address, and remembers in a table to whom the answers must be returned. The real solution is **IPv6**, with $128$ bits.
+::: approfondimento Due ore senza YouTube ¦ Two hours without YouTube
+Fra organizzazioni diverse le reti si annunciano a vicenda: «chi cerca questi indirizzi passi da me». Il 24 febbraio 2008 un operatore pakistano ricevette l'ordine di oscurare YouTube nel paese. Annunciò ai propri router di possedere `208.65.153.0/24`, un pezzo degli indirizzi di YouTube, per farli finire nel nulla. L'annuncio sfuggì al suo fornitore, e da lì al resto del mondo. YouTube annunciava `208.65.152.0/22`, dieci bit liberi. La riga nuova ne fissava due di più, e la regola del prefisso più lungo fece il resto: in pochi minuti gran parte di Internet mandò in Pakistan chi cercava i filmati. I tecnici risposero con annunci ancora più precisi, `/25`, che vinsero a loro volta. Oggi molti annunci sono firmati, e chi li riceve può controllare se chi parla ha titolo per farlo.
+@ Different organisations announce themselves to one another: "whoever is looking for these addresses, come through me". On 24 February 2008 a Pakistani operator was ordered to black out YouTube in the country. It announced to its own routers that it owned `208.65.153.0/24`, a piece of YouTube's addresses, so as to make them end up nowhere. The announcement escaped to its provider, and from there to the rest of the world. YouTube was announcing `208.65.152.0/22`, ten free bits. The new row fixed two more, and the longest-prefix rule did the rest: within minutes a large part of the Internet sent to Pakistan whoever was looking for the videos. The technicians answered with even more precise announcements, `/25`, which won in their turn. Today many announcements are signed, and whoever receives them can check whether the speaker is entitled to make them.
+:::
+
+# dimostrazione
+**Annidati o disgiunti.** Siano $P$ e $Q$ prefissi lunghi $L\le M$. Se un indirizzo $x$ sta in entrambi, i primi $L$ bit di $x$ sono quelli di $P$ e i primi $M$ quelli di $Q$. Quindi $Q$ comincia con $P$, e ogni indirizzo di $Q$ sta in $P$. In particolare, due righe **diverse** della stessa lunghezza non possono contenere lo stesso indirizzo, e il vincitore è uno solo. $\square$
+@ **Nested or disjoint.** Let $P$ and $Q$ be prefixes of lengths $L\le M$. If an address $x$ is in both, the first $L$ bits of $x$ are those of $P$ and the first $M$ those of $Q$. Hence $Q$ begins with $P$, and every address of $Q$ is in $P$. In particular, two **different** rows of the same length cannot contain the same address, and the winner is a single one. $\square$
+**Le distanze raccontate arrivano a quelle vere.** Si parta con $D_x(y)=\infty$ per ogni $y\neq x$. Dopo $k$ scambi $D_x(y)$ è il costo del migliore cammino da $x$ a $y$ con al più $k$ linee: per $k=0$ è vero, e il cammino migliore con al più $k+1$ linee comincia con una linea verso un vicino $v$ e prosegue con il migliore da $v$ con al più $k$, che è ciò che calcola il minimo. Con costi positivi un cammino minimo ha al più $n-1$ linee, dove $n$ è il numero di router: dopo $n-1$ scambi le distanze sono giuste. $\square$
+@ **The distances told arrive at the true ones.** Start with $D_x(y)=\infty$ for every $y\neq x$. After $k$ exchanges $D_x(y)$ is the cost of the best path from $x$ to $y$ with at most $k$ lines: for $k=0$ it is true, and the best path with at most $k+1$ lines begins with a line to a neighbour $v$ and goes on with the best from $v$ with at most $k$, which is what the minimum calculates. With positive costs a shortest path has at most $n-1$ lines, where $n$ is the number of routers: after $n-1$ exchanges the distances are right. $\square$
+
+# esempi
+::: esempio Dividere una rete ¦ Dividing a network
+Una scuola riceve `192.168.4.0/22`. Vuole quattro zone uguali: uffici, aule, laboratori, ospiti. Quali prefissi usa? Quanti indirizzi ha ciascuna?
+@ A school receives `192.168.4.0/22`. It wants four equal zones: offices, classrooms, laboratories, guests. Which prefixes does it use? How many addresses does each have?
+**Quanti bit in più.** Quattro zone si distinguono con due bit: $22+2=24$.
+@ **How many more bits.** Four zones are told apart with two bits: $22+2=24$.
+**I prefissi.** `192.168.4.0/24`, `192.168.5.0/24`, `192.168.6.0/24`, `192.168.7.0/24`.
+@ **The prefixes.** `192.168.4.0/24`, `192.168.5.0/24`, `192.168.6.0/24`, `192.168.7.0/24`.
+**Quanti.** $2^8=256$ ciascuna. Il primo indica la rete e l'ultimo serve per parlare a tutti insieme: agli apparecchi ne restano $254$. All'esterno la scuola continua ad apparire con la sola riga `/22`.
+@ **How many.** $2^8=256$ each. The first indicates the network and the last serves to speak to everybody at once: $254$ are left for the devices. Outside the school goes on appearing with the single row `/22`.
+:::
+::: esempio Tre router che si parlano ¦ Three routers talking
+$A$ e $B$ sono uniti da una linea di costo $1$, $B$ e $C$ da una di costo $2$, $A$ e $C$ da una di costo $7$. Segui gli scambi e trova la tabella di $A$.
+@ $A$ and $B$ are joined by a line of cost $1$, $B$ and $C$ by one of cost $2$, $A$ and $C$ by one of cost $7$. Follow the exchanges and find the table of $A$.
+**All'inizio.** $A$ conosce i suoi vicini: $D_A(B)=1$, $D_A(C)=7$.
+@ **At the beginning.** $A$ knows its neighbours: $D_A(B)=1$, $D_A(C)=7$.
+**Dopo uno scambio.** $B$ gli dice «$C$ dista $2$ da me». $D_A(C)=\min(7,\;1+2)=3$, passando da $B$.
+@ **After one exchange.** $B$ tells it "$C$ is $2$ away from me". $D_A(C)=\min(7,\;1+2)=3$, through $B$.
+**La tabella.** Per $B$ e per $C$ il passo successivo è $B$. Il resto della strada $A$ lo ignora, e gli va bene così.
+@ **The table.** For $B$ and for $C$ the next step is $B$. The rest of the road $A$ does not know, and that is fine.
+:::
+Il programma instrada con la regola del prefisso più lungo, ripete l'incidente del 2008, poi fa parlare i router finché le distanze si fermano.
+@ The program routes with the longest-prefix rule, repeats the incident of 2008, then lets the routers talk until the distances settle.
+```python Prefissi e chiacchiere fra router ¦ Prefixes and router gossip
+from ipaddress import ip_address, ip_network
+
+def ⟦instrada¦route⟧(ip, ⟦tabella¦table⟧):
+    ⟦adatte¦matching⟧ = [r for r in ⟦tabella¦table⟧ if ip_address(ip) in ip_network(r[0])]
+    return max(⟦adatte¦matching⟧, key=lambda r: ip_network(r[0]).prefixlen)[1] if ⟦adatte¦matching⟧ else "⟦buttato¦dropped⟧"
+
+⟦scuola¦school⟧ = [("0.0.0.0/0", "Internet"), ("10.0.0.0/8", "⟦sede¦head office⟧"),
+          ("10.1.0.0/16", "⟦laboratori¦laboratories⟧"), ("10.1.32.0/20", "⟦aule¦classrooms⟧")]
+print([⟦instrada¦route⟧(ip, ⟦scuola¦school⟧) for ip in ("10.1.37.5", "10.1.48.0", "10.7.0.1", "203.0.113.7")])
+
+⟦mondo¦world⟧ = [("208.65.152.0/22", "YouTube")]
+for ⟦nuova¦new⟧ in (None, ("208.65.153.0/24", "Pakistan"), ("208.65.153.128/25", "YouTube")):
+    ⟦mondo¦world⟧ += [⟦nuova¦new⟧] if ⟦nuova¦new⟧ else []
+    print(⟦instrada¦route⟧("208.65.153.238", ⟦mondo¦world⟧), end=" ")
+print()
+
+⟦linee¦lines⟧ = {("A", "B"): 1, ("B", "C"): 2, ("A", "C"): 7, ("C", "D"): 1, ("B", "D"): 5}
+⟦costo¦cost⟧ = {**⟦linee¦lines⟧, **{(b, a): c for (a, b), c in ⟦linee¦lines⟧.items()}}
+R = "ABCD"
+D = {x: {y: (0 if x == y else 99) for y in R} for x in R}
+for ⟦giro¦round⟧ in range(1, 10):
+    ⟦nuove¦new⟧ = {x: {y: min([D[x][y]] + [⟦costo¦cost⟧[x, v] + D[v][y] for v in R if (x, v) in ⟦costo¦cost⟧]) for y in R} for x in R}
+    if ⟦nuove¦new⟧ == D:
+        break
+    D = ⟦nuove¦new⟧
+    print(⟦giro¦round⟧, D["A"])
+>>> uscita
+⟦['aule', 'laboratori', 'sede', 'Internet']¦['classrooms', 'laboratories', 'head office', 'Internet']⟧
+YouTube Pakistan YouTube 
+1 {'A': 0, 'B': 1, 'C': 7, 'D': 99}
+2 {'A': 0, 'B': 1, 'C': 3, 'D': 6}
+3 {'A': 0, 'B': 1, 'C': 3, 'D': 4}
+```
+Nella seconda riga si rivede la storia: prima YouTube, poi il Pakistan con un `/24`, poi di nuovo YouTube con un `/25`. Nelle ultime, $A$ scopre le strade migliori un tratto alla volta: dopo tre scambi $D$ è a distanza $4$, passando da $B$ e $C$.
+@ In the second line we see the story again: first YouTube, then Pakistan with a `/24`, then YouTube again with a `/25`. In the last ones, $A$ discovers the best routes one hop at a time: after three exchanges $D$ is at distance $4$, through $B$ and $C$.
+
+# errori
+::: errore Dare la precedenza alla prima riga ¦ Giving precedence to the first row
+In molti elenchi di regole vince la prima che si applica. Nelle tabelle di instradamento vince la più precisa, ovunque si trovi. Spostare le righe lascia tutto uguale.
+@ In many lists of rules the first that applies wins. In routing tables the most precise wins, wherever it is. Moving the rows changes nothing.
+:::
+::: errore Leggere i confini in base dieci ¦ Reading the borders in base ten
+`10.1.32.0/20` finisce a `10.1.47.255`, e i numeri tondi ingannano. Conviene scrivere in base due il numero in cui cade il confine: $32=0010\,0000$, quattro bit fissati e quattro liberi, da $32$ a $47$.
+@ `10.1.32.0/20` ends at `10.1.47.255`, and round numbers mislead. It pays to write in base two the number in which the border falls: $32=0010\,0000$, four bits fixed and four free, from $32$ to $47$.
+:::
+::: errore Pensare che andata e ritorno facciano la stessa strada ¦ Thinking that the way out and the way back are the same
+Ogni router sceglie per conto suo, in base alla destinazione. La risposta parte verso un'altra destinazione, e può attraversare paesi diversi.
+@ Every router chooses on its own, on the basis of the destination. The answer leaves for another destination, and can cross different countries.
+:::
+
+# esercizi
+::: esercizio Contare gli indirizzi ¦ Counting the addresses [base]
+Quanti indirizzi contiene `172.16.0.0/12`? Qual è l'ultimo? E a quale rete `/26` appartiene `192.168.1.77`?
+@ How many addresses does `172.16.0.0/12` contain? Which is the last? And to which `/26` network does `192.168.1.77` belong?
+>>> soluzione
+**Il primo.** $2^{20}=1\,048\,576$. I bit liberi sono gli ultimi quattro del secondo numero e tutti i seguenti: si arriva a `172.31.255.255`.
+@ **The first.** $2^{20}=1\,048\,576$. The free bits are the last four of the second number and all the following: we reach `172.31.255.255`.
+---
+**Il secondo.** Un `/26` ha $64$ indirizzi. $77=64+13$: la rete è `192.168.1.64/26`.
+@ **The second.** A `/26` has $64$ addresses. $77=64+13$: the network is `192.168.1.64/26`.
+:::
+::: esercizio Seguire una tabella ¦ Following a table [base]
+Righe: `0.0.0.0/0` → uscita $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` → $3$; `130.192.17.0/24` → $4$. Dove vanno `130.192.17.200`, `130.192.30.1`, `130.192.32.1`, `131.0.0.1`?
+@ Rows: `0.0.0.0/0` → exit $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` → $3$; `130.192.17.0/24` → $4$. Where do `130.192.17.200`, `130.192.30.1`, `130.192.32.1`, `131.0.0.1` go?
+>>> soluzione
+**La zona `/20`.** Va da `130.192.16.0` a `130.192.31.255`.
+@ **The `/20` zone.** It goes from `130.192.16.0` to `130.192.31.255`.
+---
+**Le uscite.** $4$; $3$; $2$, perché $32$ è fuori dalla zona; $1$.
+@ **The exits.** $4$; $3$; $2$, because $32$ is outside the zone; $1$.
+:::
+::: esercizio Riassumere quattro reti ¦ Summarising four networks [medio]
+Un router raggiunge dalla stessa uscita `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0/24`, `10.4.11.0/24`. Con quale riga sola le annuncia? E se le reti fossero $9$, $10$, $11$ e $12$?
+@ A router reaches from the same exit `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0/24`, `10.4.11.0/24`. With which single row does it announce them? And if the networks were $9$, $10$, $11$ and $12$?
+>>> soluzione
+**In base due.** $8,9,10,11=000010xx$: gli ultimi due bit prendono tutti i valori. La riga è `10.4.8.0/22`.
+@ **In base two.** $8,9,10,11=000010xx$: the last two bits take all the values. The row is `10.4.8.0/22`.
+---
+**L'altro caso.** $9=00001001$, $10$ e $11=0000101x$, $12=00001100$. Un prefisso che le contenga tutte è `10.4.8.0/21`, da $8$ a $15$, e prometterebbe anche reti altrui. Con precisione servono tre righe: `10.4.9.0/24`, `10.4.10.0/23`, `10.4.12.0/24`.
+@ **The other case.** $9=00001001$, $10$ and $11=0000101x$, $12=00001100$. A prefix containing them all is `10.4.8.0/21`, from $8$ to $15$, and it would also promise other people's networks. Precisely, three rows are needed: `10.4.9.0/24`, `10.4.10.0/23`, `10.4.12.0/24`.
+:::
+::: esercizio Una sola casa per molti ¦ One home for many [medio]
+Il router di casa ha un indirizzo pubblico solo. Due computer, `192.168.1.5` e `192.168.1.6`, aprono la stessa pagina, tutti e due dalla porta $50\,000$. Come fa il router a distinguere le risposte? Quante connessioni può reggere verso lo stesso server? Perché da fuori è difficile raggiungere un computer di casa?
+@ The home router has a single public address. Two computers, `192.168.1.5` and `192.168.1.6`, open the same page, both from port $50\,000$. How does the router tell the answers apart? How many connections can it hold towards the same server? Why is it difficult to reach a home computer from outside?
+>>> soluzione
+**La tabella.** Assegna a ciascuna connessione una porta diversa del proprio indirizzo, e annota la corrispondenza. La risposta arriva a quella porta, e il router la traduce all'indietro.
+@ **The table.** It assigns to every connection a different port of its own address, and notes the correspondence. The answer arrives at that port, and the router translates it back.
+---
+**Quante.** Le porte sono $2^{16}=65\,536$, e altrettante, al più, le connessioni verso lo stesso programma dello stesso server.
+@ **How many.** The ports are $2^{16}=65\,536$, and as many, at most, are the connections towards the same program of the same server.
+---
+**Da fuori.** Un pacchetto che arriva senza essere una risposta è privo di riga corrispondente, e il router lo scarta.
+@ **From outside.** A packet that arrives without being an answer has no corresponding row, and the router discards it.
+:::
+::: esercizio Le cattive notizie viaggiano piano ¦ Bad news travels slowly [avanzato]
+$A$, $B$, $C$ stanno in fila, con linee di costo $1$. $D_B(A)=1$ e $D_C(A)=2$. La linea fra $A$ e $B$ si rompe. Segui gli scambi: che cosa calcola $B$? Perché le distanze crescono di uno alla volta? Proponi un rimedio.
+@ $A$, $B$, $C$ are in a line, with lines of cost $1$. $D_B(A)=1$ and $D_C(A)=2$. The line between $A$ and $B$ breaks. Follow the exchanges: what does $B$ calculate? Why do the distances grow by one at a time? Propose a remedy.
+>>> soluzione
+**Il primo passo.** $B$ perde $A$ e ascolta $C$, che dichiara $2$: calcola $D_B(A)=1+2=3$. Ignora che la strada di $C$ passava da $B$ stesso.
+@ **The first step.** $B$ loses $A$ and listens to $C$, which declares $2$: it calculates $D_B(A)=1+2=3$. It does not know that $C$'s route went through $B$ itself.
+---
+**La salita.** $C$ sente $3$ e calcola $4$; $B$ calcola $5$; e così via. Ognuno si fida dell'altro, e i pacchetti per $A$ rimbalzano fra i due finché il loro contatore arriva a zero.
+@ **The climb.** $C$ hears $3$ and calculates $4$; $B$ calculates $5$; and so on. Each trusts the other, and the packets for $A$ bounce between the two until their counter reaches zero.
+---
+**I rimedi.** Un tetto, per esempio $16$, oltre il quale la meta è irraggiungibile. Oppure tacere, o dire «infinito», al vicino da cui si passa: $C$ direbbe a $B$ che $A$ dista infinito, e $B$ capirebbe subito. Con cicli di tre router quest'ultimo rimedio da solo è insufficiente. Chi possiede la mappa intera è libero dal problema.
+@ **The remedies.** A ceiling, for example $16$, beyond which the destination is unreachable. Or keeping silent, or saying "infinite", to the neighbour one goes through: $C$ would tell $B$ that $A$ is infinitely far, and $B$ would understand at once. With loops of three routers this last remedy alone is insufficient. Whoever owns the whole map is free from the problem.
+:::
+
+# domande
+::: domanda Che cosa sa un router ¦ What a router knows
+Che cosa contiene la riga della tabella che un router usa per spedire un pacchetto?
+@ What does the row of the table contain that a router uses to send a packet?
+( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
+@ The list of the routers up to the destination. | Nobody writes that route: each decides one step.
+(x) Un prefisso e la linea su cui uscire. | Il resto lo deciderà il router seguente.
+@ A prefix and the line on which to leave. | The rest will be decided by the next router.
+( ) L'indirizzo esatto di ogni computer raggiungibile. | Sarebbero miliardi; bastano le zone.
+@ The exact address of every reachable computer. | They would be billions; the zones are enough.
+:::
+::: domanda Due righe adatte ¦ Two suitable rows
+Un indirizzo è contenuto in un `/8` e in un `/24`. Quale riga si usa?
+@ An address is contained in a `/8` and in a `/24`. Which row is used?
+(x) Il `/24`. | Fissa più bit, quindi descrive una zona più piccola.
+@ The `/24`. | It fixes more bits, hence describes a smaller zone.
+( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
+@ The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
+( ) Quella aggiunta per ultima. | L'ordine è indifferente.
+@ The one added last. | The order is irrelevant.
+:::
+::: domanda A che serve il contatore ¦ What the counter is for
+Ogni router toglie uno a un contatore nella busta, e a zero butta il pacchetto. Che cosa si vuole evitare?
+@ Every router takes one from a counter in the envelope, and at zero throws the packet away. What is to be avoided?
+( ) Che i pacchetti facciano strade troppo costose. | I costi si gestiscono nelle tabelle.
+@ That packets take routes that are too expensive. | Costs are managed in the tables.
+( ) Che qualcuno li legga lungo la strada. | Per questo serve la cifratura.
+@ That somebody reads them along the way. | Encryption is needed for that.
+(x) Che un pacchetto giri per sempre in un anello. | Durante un guasto due tabelle possono rimandarselo.
+@ That a packet goes round a loop for ever. | During a fault two tables can send it back and forth.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un prefisso `/L` contiene $2^{32-L}$ indirizzi consecutivi; due prefissi sono annidati o disgiunti.
+@ A prefix `/L` contains $2^{32-L}$ consecutive addresses; two prefixes are nested or disjoint.
+- Fra le righe adatte vince la più lunga.
+@ Among the suitable rows the longest wins.
+- Ogni router decide un passo solo; le tabelle nascono da mappe condivise o da distanze raccontate.
+@ Every router decides one step only; the tables are born from shared maps or from distances told.
+- Un contatore nella busta impedisce i giri infiniti.
+@ A counter in the envelope prevents infinite loops.
+:::
+**Prima di questa lezione**: [Buste dentro buste](unit:reti-1), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+@ **Before this lesson**: [Envelopes inside envelopes](unit:reti-1), [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Dopo questa lezione**: [Consegna garantita](unit:reti-3).
+@ **After this lesson**: [Guaranteed delivery](unit:reti-3).
+**Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, i capitoli sullo strato di rete.
+@ **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, the chapters on the network layer.
