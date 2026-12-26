@@ -120,8 +120,8 @@ Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che qu
 
 # esempi
 ::: esempio Una visita con la fila scritta ¦ A visit with the queue written out
-La città del laboratorio ha gli archi $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
-@ The town of the laboratory has the edges $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
+La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
+@ The town of the laboratory has the edges $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
 | Esce | Entrano | Fila | Distanza dei nuovi |
 @ | Leaves | Enter | Queue | Distance of the new |
 | --- | --- | --- | --- |

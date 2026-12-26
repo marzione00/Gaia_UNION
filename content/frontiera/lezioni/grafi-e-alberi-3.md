@@ -111,7 +111,7 @@ Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che qu
 ## Esempi svolti {#esempi}
 
 ::: esempio Una visita con la fila scritta
-La città del laboratorio ha gli archi $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
+La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
 
 | Esce | Entrano | Fila | Distanza dei nuovi |
 | --- | --- | --- | --- |

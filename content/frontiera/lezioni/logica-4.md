@@ -106,7 +106,7 @@ Tre sensori controllano una valvola, e si agisce quando almeno due sono d'accord
 
 **La tavola.** L'uscita è vera in quattro righe su otto: tre con due sensori accesi, una con tutti e tre.
 
-**La forma disgiuntiva.** $(a\land b\land\lnot c)\lor(a\land\lnot b\land c)\lor(\lnot a\land b\land c)\lor(a\land b\land c)$.
+**La forma disgiuntiva.** $(a\land b\land\lnot c)\lor(a\land\lnot b\land c)$ $\lor\,(\lnot a\land b\land c)\lor(a\land b\land c)$.
 
 **La semplificazione.** Ogni coppia accesa basta: $(a\land b)\lor(a\land c)\lor(b\land c)$. Cinque operazioni al posto di quattordici, e un sensore guasto da solo lascia l'uscita com'era.
 :::

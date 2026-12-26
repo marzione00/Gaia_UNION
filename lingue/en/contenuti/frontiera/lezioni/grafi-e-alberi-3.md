@@ -111,7 +111,7 @@ In 1852 Francis Guthrie, colouring a map of the English counties, noticed that f
 ## Worked examples {#esempi}
 
 ::: esempio A visit with the queue written out
-The town of the laboratory has the edges $AB,AC,BC,BD,BE,CD,CF,DE,DF,DG,EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
+The town of the laboratory has the edges $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
 
 | Leaves | Enter | Queue | Distance of the new |
 | --- | --- | --- | --- |

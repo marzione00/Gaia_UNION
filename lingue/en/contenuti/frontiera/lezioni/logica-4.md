@@ -106,7 +106,7 @@ Three sensors monitor a valve, and we act when at least two agree. Which formula
 
 **The table.** The output is true in four rows out of eight: three with two sensors on, one with all three.
 
-**The disjunctive form.** $(a\land b\land\lnot c)\lor(a\land\lnot b\land c)\lor(\lnot a\land b\land c)\lor(a\land b\land c)$.
+**The disjunctive form.** $(a\land b\land\lnot c)\lor(a\land\lnot b\land c)$ $\lor\,(\lnot a\land b\land c)\lor(a\land b\land c)$.
 
 **The simplification.** Every pair that is on is enough: $(a\land b)\lor(a\land c)\lor(b\land c)$. Five operations instead of fourteen, and one faulty sensor alone leaves the output as it was.
 :::

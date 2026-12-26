@@ -123,6 +123,19 @@ test('il diario conserva l’ultima lezione, gli esercizi svolti e il livello di
     assert.equal('lettura' in cleanState(JSON.parse(JSON.stringify(d))).preferences, false);
 });
 const apice = t => t.replaceAll("'", '’');
+/** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi e quelli di righe e colonne. */
+const senzaParole = riga =>
+    JSON.stringify(
+        JSON.parse(
+            riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
+            (voce, v) => {
+                if (voce === 'nome') return undefined;
+                const parole =
+                    ['x', 'y', 'nomi'].includes(voce) && Array.isArray(v) && v.some(s => typeof s === 'string');
+                return parole ? v.length : v;
+            }
+        )
+    );
 const PERCORSO = [
     'problema',
     'idea',
@@ -176,10 +189,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
         // I laboratori, le figure e le formule composte sono gli stessi nelle due lingue.
         const uguali = (f, nome) => assert.deepEqual(f(en.html), f(it.html), `${l.id}: ${nome}`);
         uguali(
-            h =>
-                [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m =>
-                    m[1].replace(/&quot;nome&quot;:&quot;.*?&quot;/g, '').replaceAll('{,}', '.')
-                ),
+            h => [...h.matchAll(/data-configurazione="([^"]*)"/g)].map(m => senzaParole(m[1]).replaceAll('{,}', '.')),
             'laboratori'
         );
         uguali(h => [...h.matchAll(/data-giusta="(\d)"/g)].map(m => m[1]).join(''), 'alternative');
