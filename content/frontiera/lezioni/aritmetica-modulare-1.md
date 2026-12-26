@@ -74,7 +74,7 @@ Se $a\equiv a'$ e $b\equiv b'\pmod n$, allora $a+b\equiv a'+b'$, $a-b\equiv a'-b
 
 La regola autorizza a sostituire ogni numero con il suo resto, a ogni passo del calcolo, prima che i numeri diventino grandi. Per trovare il resto di $2024\cdot2025+2026$ modulo $7$ si riducono i tre numeri a $1,2,3$ e si calcola $1\cdot2+3=5$. Conviene anche scegliere il rappresentante più piccolo in valore assoluto, compreso quello negativo: modulo $7$ è più comodo $-1$ di $6$, perché le sue potenze si leggono a occhio, e $6^{50}\equiv(-1)^{50}=1$ senza alcun calcolo.
 
-Tre cose cambiano rispetto agli interi, e conviene saperle prima di sbagliare.
+Tre cose cambiano rispetto agli interi, e conviene saperle prima di sbagliare. Le prime due spariscono quando il modulo è un numero primo.
 
 | Negli interi | Modulo $n$ | Esempio |
 |---|---|---|

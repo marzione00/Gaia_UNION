@@ -74,7 +74,7 @@ If $a\equiv a'$ and $b\equiv b'\pmod n$, then $a+b\equiv a'+b'$, $a-b\equiv a'-b
 
 The rule authorises us to replace every number by its remainder, at every step of the calculation, before the numbers become large. To find the remainder of $2024\cdot2025+2026$ modulo $7$ reduce the three numbers to $1,2,3$ and calculate $1\cdot2+3=5$. It is also convenient to choose the representative smallest in absolute value, negative ones included: modulo $7$ it is easier to use $-1$ than $6$, because its powers can be read at a glance, and $6^{50}\equiv(-1)^{50}=1$ without any calculation.
 
-Three things change with respect to the integers, and it is best to know them before making mistakes.
+Three things change with respect to the integers, and it is best to know them before making mistakes. The first two disappear when the modulus is a prime number.
 
 | In the integers | Modulo $n$ | Example |
 |---|---|---|

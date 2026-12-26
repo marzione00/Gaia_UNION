@@ -521,3 +521,124 @@ def chiavi(en):
         scritta(210, 188, 'n = 17 · 23 = 391', 'muted', 16),
     ]
     return dict(w=420, h=204, items=it)
+
+
+def quadrato(cx, cy, vertici, c='ax', r=30, **altro):
+    """Un quadrato appoggiato su una punta, con i nomi dei vertici in senso orario a partire dall'alto."""
+    posti = [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
+    it = [dict(t='poly', pts=[list(p) for p in posti], close=True, c=c, w=2.4, **altro)]
+    fuori = [(0, -8), (13, 6), (0, 20), (-13, 6)]
+    colori = {'A': 'force', 'B': 'force2', 'C': 'force3', 'D': 'force4'}
+    it += [
+        scritta(x + dx, y + dy, v, colori[v], 17, **altro)
+        for (x, y), (dx, dy), v in zip(posti, fuori, vertici, strict=True)
+    ]
+    return it
+
+
+@fig
+def duestrade(en):
+    gira, ribalta = T(en, 'gira', 'turn'), T(en, 'ribalta', 'flip')
+    it = [
+        *quadrato(56, 124, 'ABCD'),
+        *quadrato(210, 52, 'ADCB', parte='a'),
+        *quadrato(210, 196, 'BCDA', parte='b'),
+        *quadrato(364, 124, 'BADC'),
+        dict(t='arrow', p=[96, 100, 162, 66], c='force', w=3, parte='a'),
+        dict(t='arrow', p=[258, 66, 324, 100], c='force', w=3, parte='a'),
+        dict(t='arrow', p=[96, 148, 162, 182], c='force2', w=3, parte='b'),
+        dict(t='arrow', p=[258, 182, 324, 148], c='force2', w=3, parte='b'),
+        scritta(118, 68, f's  {ribalta}', 'force', 15, parte='a'),
+        scritta(304, 68, f'r  {gira}', 'force', 15, parte='a'),
+        scritta(112, 190, f'r⁻¹  {gira}', 'force2', 15, parte='b'),
+        scritta(310, 190, f's  {ribalta}', 'force2', 15, parte='b'),
+    ]
+    return dict(w=420, h=250, items=it)
+
+
+@fig
+def lagrange(en):
+    colori = ['force', 'force2', 'force3']
+    cx, cy, R = 128, 126, 96
+    posto = lambda k: (
+        round(cx + R * math.sin(math.pi * k / 6), 1),
+        round(cy - R * math.cos(math.pi * k / 6), 1),
+    )
+    it = []
+    for c in range(3):
+        parte = 'h' if c == 0 else 'c'
+        it.append(
+            dict(t='poly', pts=[list(posto(c + 3 * j)) for j in range(4)], close=True, c=colori[c], w=2.2, parte=parte)
+        )
+    for k in range(12):
+        it += nodo(*posto(k), str(k), colori[k % 3], 15, size=15, parte='h' if k % 3 == 0 else 'c')
+    for c, nome in enumerate(('H', '1 + H', '2 + H')):
+        parte = 'h' if c == 0 else 'c'
+        y = 58 + c * 62
+        it.append(riquadro(254, y - 16, 156, 34, colori[c], 2, parte=parte))
+        it.append(scritta(332, y + 7, '   '.join(str(c + 3 * j) for j in range(4)), colori[c], 17, parte=parte))
+        it.append(scritta(332, y - 23, nome, colori[c], 14, parte=parte))
+    it.append(scritta(332, 238, '12 = 3 · 4', 'ax', 18, parte='n'))
+    return dict(w=420, h=250, items=it)
+
+
+@fig
+def riduzione(en):
+    lato, destra = 34, 268
+    x = lambda posto: destra - posto * lato
+    # ogni riga: le cifre, il posto della più a destra, il colore, la parte e la nota
+    copia, somma, meno = T(en, 'copia', 'copy'), T(en, 'somma', 'sum'), T(en, 'riduci', 'reduce')
+    righe = [
+        ('101', 0, 'force', 'a', 'x² + 1'),
+        ('110', 0, 'force2', 'b', 'x² + x'),
+        None,
+        ('101', 1, 'force', 'a', copia + ' · x'),
+        ('101', 2, 'force', 'a', copia + ' · x²'),
+        None,
+        ('11110', 0, 'ax', 'g', somma),
+        ('1011', 1, 'force4', 'f', meno),
+        ('1011', 0, 'force4', 'f', meno),
+        None,
+        ('011', 0, 'force3', 'r', 'x + 1'),
+    ]
+    it, y = [], 8
+    for r in righe:
+        if r is None:
+            it.append(dict(t='line', p=[x(4) - 18, y + 8, destra + 18, y + 8], c='muted', w=1.4))
+            y += 14
+            continue
+        cifre, sposta, c, k, nota = r
+        y += 24
+        for j, z in enumerate(reversed(cifre)):
+            it.append(scritta(x(j + sposta), y, z, c, 19, parte=k))
+        it.append(scritta(destra + 34, y, nota, c, 15, a='start', parte=k))
+    return dict(w=420, h=y + 14, items=it)
+
+
+@fig
+def rettaguasta(en):
+    P = Piano(54, 226, 52, 30)
+    giusti, arrivati = [3, 5, 0, 2, 4, 6], [3, 1, 0, 2, 0, 6]
+    it = []
+    for v in range(7):
+        it.append(P.linea(-0.3, v, 5.4, v, 'muted', 0.8))
+        it.append(P.testo(-0.3, v, str(v), 'muted', 14, -14, 5))
+    for x in range(6):
+        it.append(P.linea(x, -0.3, x, 6.3, 'muted', 0.8))
+        it.append(P.testo(x, -0.3, str(x), 'muted', 14, 0, 18))
+    # la retta esce in alto a metà fra un punto e l'altro e rientra in basso
+    for x0, x1, b in ((-0.2, 1.65, 3), (1.85, 5.2, -4)):
+        it.append(P.linea(x0, b + 2 * x0, x1, b + 2 * x1, 'force2', 2.6, parte='f'))
+    for x, (g, a) in enumerate(zip(giusti, arrivati, strict=True)):
+        if g == a:
+            it.append(P.punto(x, a, 'force3', 8, parte='b'))
+        else:
+            it.append(P.linea(x, g, x, a, 'force4', 2, dash=True, parte='e'))
+            it.append(dict(t='poly', pts=cerchio(*P.p(x, g), 7), close=True, c='force4', w=2, parte='e'))
+            it.append(P.punto(x, a, 'force4', 8, parte='e'))
+    it += [
+        scritta(372, 60, T(en, 'giusto', 'right'), 'force3', 15, parte='b'),
+        scritta(372, 100, T(en, 'sbagliato', 'wrong'), 'force4', 15, parte='e'),
+        scritta(372, 140, '3 + 2x', 'force2', 17, parte='f'),
+    ]
+    return dict(w=420, h=256, items=it)
