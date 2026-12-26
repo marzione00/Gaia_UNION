@@ -1,0 +1,307 @@
+unit: basi-di-dati-2
+titolo: Progettare le tabelle ¦ Designing the tables
+sottotitolo: Ogni fatto scritto una volta sola: come si scopre una ripetizione, e come si divide una tabella senza perdere nulla ¦ Every fact written once only: how a repetition is discovered, and how a table is split without losing anything
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un foglio che si contraddice ¦ A sheet that contradicts itself
+La segreteria di una scuola tiene gli esami in un foglio unico: matricola, nome, corso, aula, voto. L'aula di fisica cambia, e qualcuno corregge la riga che ha davanti. Le altre duecento restano com'erano. Per un corso appena istituito, ancora senza esami, il posto manca. Si cancella l'unico esame di un corso, e con lui scompare l'aula. I dati erano tutti giusti. Che cosa era sbagliato?
+@ A school office keeps the exams in a single sheet: id, name, course, room, grade. The physics room changes, and somebody corrects the row in front of them. The other two hundred stay as they were. A newly created course, still without exams, has no place. The only exam of a course is deleted, and with it the room disappears. The data were all right. What was wrong?
+:::
+Era sbagliata la **forma**. L'aula di fisica è un fatto solo, scritto duecento volte, e per giunta attaccato agli esami. Una buona progettazione scrive ogni fatto in un posto, e fa in modo che tutti lo consultino lì.
+@ The **shape** was wrong. The physics room is a single fact, written two hundred times, and moreover attached to the exams. A good design writes every fact in one place, and makes everybody consult it there.
+
+# idea
+::: idea Una rubrica al posto dei bigliettini ¦ An address book in place of slips of paper
+Scrivi il numero di un'amica su ogni biglietto che la riguarda: quello della festa, quello del dentista, quello del viaggio. Quando cambia numero devi ritrovarli tutti. Se tieni una rubrica, e sui biglietti scrivi soltanto il nome, basta correggere una riga. Il nome fa da rimando.
+@ You write a friend's number on every slip that concerns her: the one for the party, the one for the dentist, the one for the trip. When she changes number you must find them all again. If you keep an address book, and on the slips write only the name, it is enough to correct one line. The name acts as a reference.
+:::
+Per dividere bene serve sapere **che cosa dipende da che cosa**. Il nome dipende dalla matricola. L'aula dipende dal corso. Il voto dipende da entrambi. Tre dipendenze, tre rubriche.
+@ To split well we need to know **what depends on what**. The name depends on the id. The room depends on the course. The grade depends on both. Three dependencies, three address books.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Due amiche possono avere lo stesso nome. Un rimando deve individuare una riga sola, e per questo si usano codici come la matricola.
+@ Two friends can have the same name. A reference must identify a single row, and this is why codes such as an id are used.
+- Una rubrica si consulta a mano. Le tabelle divise vanno riunite a ogni domanda, e riunire costa: a volte si sceglie di ripetere un dato apposta, sapendo di doverlo tenere aggiornato.
+@ An address book is consulted by hand. Split tables must be put together again at every question, and putting together costs: at times one chooses to repeat a datum on purpose, knowing it will have to be kept up to date.
+
+# esperimento
+::: previsione Quali colonne bastano ¦ Which columns are enough
+Si sa che la matricola determina il nome, il corso determina l'aula, e matricola e corso insieme determinano il voto. Quale gruppo di colonne basta a individuare una riga intera?
+@ We know that the id determines the name, the course determines the room, and id and course together determine the grade. Which group of columns is enough to identify a whole row?
+( ) La matricola.
+@ The id.
+( ) Matricola e nome.
+@ Id and name.
+(x) Matricola e corso.
+@ Id and course.
+( ) Servono tutte e cinque.
+@ All five are needed.
+>>> esito
+Dalla matricola si ricava il nome, dal corso l'aula, dai due insieme il voto. Tutto è determinato, e togliendone una delle due qualcosa manca: è una **chiave**. Aggiungere il nome alla matricola non aiuta, perché il nome si ricavava già.
+@ From the id we derive the name, from the course the room, from the two together the grade. Everything is determined, and removing either of the two something is missing: it is a **key**. Adding the name to the id does not help, because the name could already be derived.
+:::
+::: laboratorio tabelle
+{"vista":"dipendenze","scelte":[{"nome":"⟦gli esami¦the exams⟧","colonne":["⟦matricola¦id⟧","⟦nome¦name⟧","⟦corso¦course⟧","⟦aula¦room⟧","⟦voto¦grade⟧"],"dipendenze":["⟦matricola¦id⟧ -> ⟦nome¦name⟧","⟦corso¦course⟧ -> ⟦aula¦room⟧","⟦matricola¦id⟧, ⟦corso¦course⟧ -> ⟦voto¦grade⟧"],"partenza":["⟦matricola¦id⟧"]},{"nome":"⟦una catena¦a chain⟧","colonne":["A","B","C","D","E"],"dipendenze":["A -> B","B -> C","CD -> E"],"partenza":["A"]},{"nome":"⟦tre chiavi¦three keys⟧","colonne":["A","B","C","D"],"dipendenze":["AB -> C","C -> D","D -> A"],"partenza":["C"]}]}
+---
+Tocca le colonne e guarda le frecce accendersi. Trova tutte le chiavi del secondo e del terzo esempio. Quali frecce partono da colonne che da sole non sono una chiave? Sono i punti in cui la tabella ripete qualcosa.
+@ Touch the columns and watch the arrows light up. Find all the keys of the second and third examples. Which arrows start from columns that alone are not a key? They are the points where the table repeats something.
+:::
+Nella catena la sola chiave è $AD$: $A$ dà $B$, che dà $C$, che con $D$ dà $E$. Nel terzo esempio le chiavi sono tre, $AB$, $BC$ e $BD$, e $B$ sta in tutte perché nessuna freccia lo raggiunge: ciò che non si può ricavare va scelto.
+@ In the chain the only key is $AD$: $A$ gives $B$, which gives $C$, which with $D$ gives $E$. In the third example the keys are three, $AB$, $BC$ and $BD$, and $B$ is in all of them because no arrow reaches it: what cannot be derived must be chosen.
+
+# formalismo
+::: definizione Dipendenza funzionale ¦ Functional dependency
+In una tabella il gruppo di colonne $X$ **determina** $Y$, e si scrive $X\to Y$, se due righe con gli stessi valori in $X$ hanno per forza gli stessi valori in $Y$. È una regola sul mondo descritto, valida per tutte le righe presenti e future.
+@ In a table the group of columns $X$ **determines** $Y$, written $X\to Y$, if two rows with the same values in $X$ necessarily have the same values in $Y$. It is a rule about the world described, valid for all rows present and future.
+:::
+Dalle dipendenze note se ne ricavano altre. Se $A\to B$ e $B\to C$ allora $A\to C$. Il modo più comodo di trovarle tutte è la **chiusura**: si parte da $X$ e si aggiunge ciò che le frecce permettono, finché nulla cambia. Il risultato si scrive $X^+$.
+@ From the known dependencies others are derived. If $A\to B$ and $B\to C$ then $A\to C$. The handiest way of finding them all is the **closure**: we start from $X$ and add what the arrows allow, until nothing changes. The result is written $X^+$.
+::: definizione Chiave, forma normale ¦ Key, normal form
+Un gruppo $X$ è una **superchiave** se $X^+$ contiene tutte le colonne, ed è una **chiave** se nessuna sua parte lo è già. Una tabella è in **forma normale di Boyce e Codd** se ogni dipendenza $X\to Y$ con $Y\not\subseteq X$ parte da una superchiave.
+@ A group $X$ is a **superkey** if $X^+$ contains all the columns, and is a **key** if no part of it is already one. A table is in **Boyce–Codd normal form** if every dependency $X\to Y$ with $Y\not\subseteq X$ starts from a superkey.
+:::
+In parole: ogni colonna dice qualcosa della chiave, di tutta la chiave, e di nient'altro. Quando una freccia parte da altrove, il fatto che descrive si ripete in ogni riga con lo stesso punto di partenza.
+@ In words: every column says something about the key, the whole key, and nothing else. When an arrow starts from elsewhere, the fact it describes is repeated in every row with the same starting point.
+::: legge Dividere una tabella ¦ Splitting a table
+Se $X\to Y$ viola la forma normale, si divide la tabella $R$ in due: una con le colonne $X\cup Y$, l'altra con tutte tranne quelle di $Y$ che stanno fuori da $X$. Si ripete su ciascuna, finché nessuna freccia viola la regola.
+@ If $X\to Y$ violates the normal form, split the table $R$ into two: one with the columns $X\cup Y$, the other with all except those of $Y$ outside $X$. Repeat on each, until no arrow violates the rule.
+:::
+::: lettura Una tabella, tre rubriche ¦ One table, three address books
+{{fig:spezzare}}
+---
+$$\parte{s}{\text{⟦matricola¦id⟧}\to\text{⟦nome¦name⟧}}\qquad\parte{c}{\text{⟦corso¦course⟧}\to\text{⟦aula¦room⟧}}\qquad\parte{e}{\text{⟦matricola, corso¦id, course⟧}\to\text{⟦voto¦grade⟧}}$$
+[t] ⟦in alto¦at the top⟧ : la tabella unica: la chiave è la coppia, e due frecce partono da una sola metà
+@ the single table: the key is the pair, and two arrows start from one half only
+[s] ⟦matricola¦id⟧ : gli studenti: una riga ciascuno, il nome scritto una volta
+@ the students: one row each, the name written once
+[c] ⟦corso¦course⟧ : i corsi: un'aula ciascuno, anche per un corso ancora senza esami
+@ the courses: one room each, even for a course still without exams
+[e] ⟦voto¦grade⟧ : gli esami: ciò che riguarda la coppia
+@ the exams: what concerns the pair
+[k] ⟦rimandi¦references⟧ : le chiavi esterne: un esame può citare soltanto studenti e corsi esistenti
+@ the foreign keys: an exam can mention only existing students and courses
+:::
+Le tabelle nascono di solito prima, da un disegno delle **cose** e dei loro **legami**. Studenti e corsi sono cose, e ognuna diventa una tabella. Un legame «uno a molti», come un reparto con i suoi dipendenti, diventa una colonna dalla parte dei molti. Un legame «molti a molti», come studenti e corsi, diventa una tabella propria con le due chiavi, ed è lì che si scrivono le informazioni del legame.
+@ Tables are usually born earlier, from a drawing of the **things** and their **relationships**. Students and courses are things, and each becomes a table. A "one to many" relationship, such as a department with its employees, becomes a column on the side of the many. A "many to many" relationship, such as students and courses, becomes a table of its own with the two keys, and it is there that the information about the relationship is written.
+::: approfondimento Quando la forma perfetta costa qualcosa ¦ When the perfect shape costs something
+Una tabella dice quale insegnante di quale corso segue ciascuno studente. Ogni insegnante tiene un corso solo, quindi «insegnante $\to$ corso». E uno studente ha un insegnante per corso, quindi «studente, corso $\to$ insegnante». La prima freccia viola la forma normale. Dividendo in (insegnante, corso) e (studente, insegnante) le ripetizioni spariscono, e però la **seconda** regola sfugge al controllo di una tabella sola, e nulla impedisce di assegnare a uno studente due insegnanti di fisica. Esiste una forma un po' più permissiva, la **terza**, che tollera frecce dirette verso colonne di qualche chiave: si può sempre raggiungere conservando ogni regola dentro una tabella. La scelta fra le due è fra zero ripetizioni e zero controlli incrociati.
+@ A table says which teacher of which course each student follows. Every teacher gives one course only, hence "teacher $\to$ course". And a student has one teacher per course, hence "student, course $\to$ teacher". The first arrow violates the normal form. Splitting into (teacher, course) and (student, teacher) the repetitions disappear, and yet the **second** rule can no longer be checked in a single table: nothing prevents assigning two physics teachers to a student. There is a slightly more permissive form, the **third**, which tolerates arrows pointing at columns of some key: it can always be reached keeping every rule within a table. The choice between the two is between zero repetitions and zero cross checks.
+:::
+
+# dimostrazione
+**La chiusura trova tutto.** Ogni passo dell'algoritmo aggiunge colonne determinate da quelle già presenti, quindi $X\to X^+$ vale. Resta da vedere che non ne sfugge nessuna. Sia $Z$ una colonna fuori da $X^+$. Si costruisca una tabella di due righe, uguali sulle colonne di $X^+$ e diverse su tutte le altre. Rispetta ogni dipendenza data $U\to V$: se $U\subseteq X^+$ allora anche $V$ vi sta, perché l'algoritmo l'avrebbe aggiunto; altrimenti le due righe differiscono già in $U$. Eppure le righe coincidono in $X$ e differiscono in $Z$. Dunque $X\to Z$ non segue dalle regole date. $\square$
+@ **The closure finds everything.** Every step of the algorithm adds columns determined by those already present, hence $X\to X^+$ holds. It remains to see that none escapes. Let $Z$ be a column outside $X^+$. Build a table of two rows, equal on the columns of $X^+$ and different on all the others. It respects every given dependency $U\to V$: if $U\subseteq X^+$ then $V$ is there too, because the algorithm would have added it; otherwise the two rows already differ in $U$. And yet the rows agree in $X$ and differ in $Z$. Hence $X\to Z$ does not follow from the given rules. $\square$
+**Dividere senza perdere.** Sia $R$ una tabella con colonne $X,Y,W$ e valga $X\to Y$. Allora riunendo $\pi_{XY}(R)$ e $\pi_{XW}(R)$ si ottiene esattamente $R$. Ogni riga di $R$ si ritrova, unendo le sue due parti. Viceversa, una riga $(x,y,w)$ della riunione nasce da $(x,y,w')$ e $(x,y',w)$ in $R$. Hanno lo stesso $x$, quindi $y=y'$, e $(x,y,w)$ è una riga di $R$. $\square$
+@ **Splitting without losing.** Let $R$ be a table with columns $X,Y,W$ and let $X\to Y$ hold. Then joining $\pi_{XY}(R)$ and $\pi_{XW}(R)$ again we obtain exactly $R$. Every row of $R$ is found again, joining its two parts. Conversely, a row $(x,y,w)$ of the join is born from $(x,y,w')$ and $(x,y',w)$ in $R$. They have the same $x$, hence $y=y'$, and $(x,y,w)$ is a row of $R$. $\square$
+Senza la dipendenza la riunione può **inventare** righe. Con studente, sport, lingua, dividendo in (studente, sport) e (studente, lingua), chi pratica due sport e studia due lingue ritorna con quattro righe. Se le righe erano due, due sono false.
+@ Without the dependency the join can **invent** rows. With student, sport, language, splitting into (student, sport) and (student, language), whoever practises two sports and studies two languages comes back with four rows. If the rows were two, two are false.
+
+# esempi
+::: esempio Trovare chiavi e difetti ¦ Finding keys and flaws
+Una biblioteca annota: codice del libro, titolo, editore, città dell'editore, lettore, data del prestito. Valgono codice $\to$ titolo, editore; editore $\to$ città; codice, data $\to$ lettore. Trova la chiave e dividi.
+@ A library notes: code of the book, title, publisher, city of the publisher, reader, date of the loan. The following hold: code $\to$ title, publisher; publisher $\to$ city; code, date $\to$ reader. Find the key and split.
+**La chiave.** Codice e data: danno titolo ed editore, poi la città, poi il lettore. Nessuna freccia arriva a codice o data, quindi ogni chiave li contiene: è l'unica.
+@ **The key.** Code and date: they give title and publisher, then the city, then the reader. No arrow reaches code or date, hence every key contains them: it is the only one.
+**I difetti.** Le prime due frecce partono da parti che non sono chiavi.
+@ **The flaws.** The first two arrows start from parts that are not keys.
+**La divisione.** Editori (editore, città). Libri (codice, titolo, editore). Prestiti (codice, data, lettore). Tre fatti diversi, tre tabelle.
+@ **The splitting.** Publishers (publisher, city). Books (code, title, publisher). Loans (code, date, reader). Three different facts, three tables.
+:::
+::: esempio Le regole affidate alla macchina ¦ The rules entrusted to the machine
+Le chiavi dichiarate diventano controlli automatici. Le tre tabelle degli esami, con una riga giusta e tre sbagliate.
+@ Declared keys become automatic checks. The three tables of the exams, with one right row and three wrong ones.
+:::
+```sql Tabelle che rifiutano gli errori ¦ Tables that reject mistakes
+CREATE TABLE ⟦studenti¦students⟧ (⟦matricola¦id⟧ INTEGER PRIMARY KEY, ⟦nome¦name⟧ TEXT NOT NULL);
+CREATE TABLE ⟦corsi¦courses⟧ (⟦corso¦course⟧ TEXT PRIMARY KEY, ⟦aula¦room⟧ TEXT);
+CREATE TABLE ⟦esami¦exams⟧ (
+  ⟦matricola¦id⟧ INTEGER REFERENCES ⟦studenti¦students⟧(⟦matricola¦id⟧),
+  ⟦corso¦course⟧ TEXT REFERENCES ⟦corsi¦courses⟧(⟦corso¦course⟧),
+  ⟦voto¦grade⟧ INTEGER CHECK (⟦voto¦grade⟧ BETWEEN 18 AND 30),
+  PRIMARY KEY (⟦matricola¦id⟧, ⟦corso¦course⟧)
+);
+INSERT INTO ⟦studenti¦students⟧ VALUES (101, 'Ada'), (102, 'Bruno');
+INSERT INTO ⟦corsi¦courses⟧ VALUES ('⟦fisica¦physics⟧', 'A1'), ('⟦logica¦logic⟧', 'B2');
+INSERT INTO ⟦esami¦exams⟧ VALUES (101, '⟦fisica¦physics⟧', 28);
+INSERT INTO ⟦esami¦exams⟧ VALUES (101, '⟦fisica¦physics⟧', 30);
+INSERT INTO ⟦esami¦exams⟧ VALUES (103, '⟦fisica¦physics⟧', 25);
+INSERT INTO ⟦esami¦exams⟧ VALUES (102, '⟦logica¦logic⟧', 31);
+
+UPDATE ⟦corsi¦courses⟧ SET ⟦aula¦room⟧ = 'C3' WHERE ⟦corso¦course⟧ = '⟦fisica¦physics⟧';
+SELECT ⟦nome¦name⟧, ⟦corso¦course⟧, ⟦aula¦room⟧, ⟦voto¦grade⟧ FROM ⟦esami¦exams⟧ JOIN ⟦studenti¦students⟧ USING (⟦matricola¦id⟧) JOIN ⟦corsi¦courses⟧ USING (⟦corso¦course⟧);
+>>> uscita
+⟦Error: UNIQUE constraint failed: esami.matricola, esami.corso¦Error: UNIQUE constraint failed: exams.id, exams.course⟧
+Error: FOREIGN KEY constraint failed
+⟦Error: CHECK constraint failed: voto BETWEEN 18 AND 30¦Error: CHECK constraint failed: grade BETWEEN 18 AND 30⟧
+⟦nome | corso | aula | voto¦name | course | room | grade⟧
+⟦Ada | fisica | C3 | 28¦Ada | physics | C3 | 28⟧
+```
+I tre rifiuti dicono, nell'ordine: quell'esame c'è già, quello studente manca, quel voto è fuori scala. Il cambio di aula è una riga sola, e la domanda finale riunisce le tabelle come se il foglio unico esistesse ancora.
+@ The three rejections say, in order: that exam is already there, that student is missing, that grade is off the scale. The change of room is a single row, and the final question puts the tables together as if the single sheet still existed.
+Il programma seguente fa il lavoro del progettista: chiusura, chiavi, e divisione automatica.
+@ The following program does the designer's work: closure, keys, and automatic splitting.
+```python Chiavi e divisione automatica ¦ Keys and automatic splitting
+from itertools import combinations
+
+def ⟦chiusura¦closure⟧(X, ⟦regole¦rules⟧):
+    X = set(X)
+    while any(U <= X and not V <= X for U, V in ⟦regole¦rules⟧):
+        for U, V in ⟦regole¦rules⟧:
+            if U <= X:
+                X |= V
+    return X
+
+def ⟦chiavi¦keys⟧(R, ⟦regole¦rules⟧):
+    ⟦trovate¦found⟧ = []
+    for k in range(1, len(R) + 1):
+        for X in map(set, combinations(sorted(R), k)):
+            if ⟦chiusura¦closure⟧(X, ⟦regole¦rules⟧) >= R and not any(K <= X for K in ⟦trovate¦found⟧):
+                ⟦trovate¦found⟧.append(X)
+    return ⟦trovate¦found⟧
+
+def ⟦dividi¦split⟧(R, ⟦regole¦rules⟧):
+    for k in range(1, len(R)):
+        for X in map(set, combinations(sorted(R), k)):
+            C = ⟦chiusura¦closure⟧(X, ⟦regole¦rules⟧) & R
+            if X < C < R:
+                return ⟦dividi¦split⟧(C, ⟦regole¦rules⟧) + ⟦dividi¦split⟧(R - (C - X), ⟦regole¦rules⟧)
+    return [R]
+
+def ⟦leggi¦read⟧(⟦testo¦text⟧):
+    return [tuple(map(set, r.split(">"))) for r in ⟦testo¦text⟧.split()]
+
+for R, ⟦testo¦text⟧ in (("ABCDE", "A>B B>C CD>E"), ("ABCD", "AB>C C>D D>A"), ("SCI", "SC>I I>C")):
+    ⟦regole¦rules⟧ = ⟦leggi¦read⟧(⟦testo¦text⟧)
+    print(R, ["".join(sorted(K)) for K in ⟦chiavi¦keys⟧(set(R), ⟦regole¦rules⟧)],
+          ["".join(sorted(T)) for T in ⟦dividi¦split⟧(set(R), ⟦regole¦rules⟧)])
+>>> uscita
+ABCDE ['AD'] ['BC', 'AB', 'ADE']
+ABCD ['AB', 'BC', 'BD'] ['AD', 'CD', 'BC']
+SCI ['CS', 'IS'] ['CI', 'IS']
+```
+L'ultima riga è il caso dell'approfondimento, con $S$ studente, $C$ corso, $I$ insegnante: due chiavi, e una divisione in cui la regola $SC\to I$ resta a cavallo di due tabelle.
+@ The last line is the case of the box above, with $S$ student, $C$ course, $I$ instructor: two keys, and a splitting in which the rule $SC\to I$ stays astride two tables.
+
+# errori
+::: errore Leggere le dipendenze dai dati presenti ¦ Reading the dependencies from the data at hand
+In un elenco di dieci persone nessun cognome si ripete, e si conclude che il cognome determina la persona. All'undicesima il programma si rompe. Le dipendenze si chiedono a chi conosce la materia; i dati possono soltanto smentirle.
+@ In a list of ten people no surname is repeated, and one concludes that the surname determines the person. At the eleventh the program breaks. The dependencies are asked of whoever knows the subject; the data can only refute them.
+:::
+::: errore Mettere un elenco in una casella ¦ Putting a list in a box
+Una colonna `corsi` con dentro «fisica, logica» impedisce di cercare, contare e collegare. Un legame con molti elementi vuole una tabella propria, con una riga per ciascuno.
+@ A column `courses` containing "physics, logic" prevents searching, counting and linking. A relationship with many elements wants a table of its own, with one row for each.
+:::
+::: errore Usare come chiave qualcosa che cambia ¦ Using as a key something that changes
+Un indirizzo di posta o un numero di telefono sembrano unici. Quando cambiano bisogna correggere tutti i rimandi. Un codice privo di significato resta valido per sempre.
+@ An e-mail address or a telephone number seem unique. When they change all the references must be corrected. A code without meaning stays valid for ever.
+:::
+
+# esercizi
+::: esercizio Calcolare chiusure ¦ Calculating closures [base]
+Con $A\to B$, $\;BC\to D$, $\;D\to E$, trova $A^+$, $\;AC^+$ e tutte le chiavi di $ABCDE$.
+@ With $A\to B$, $\;BC\to D$, $\;D\to E$, find $A^+$, $\;AC^+$ and all the keys of $ABCDE$.
+>>> soluzione
+**Le chiusure.** $A^+=AB$. $\;AC^+=ACBDE$, tutto.
+@ **The closures.** $A^+=AB$. $\;AC^+=ACBDE$, everything.
+---
+**Le chiavi.** Nessuna freccia arriva ad $A$ o a $C$: ogni chiave li contiene, e insieme bastano. L'unica è $AC$.
+@ **The keys.** No arrow reaches $A$ or $C$: every key contains them, and together they are enough. The only one is $AC$.
+:::
+::: esercizio Riconoscere la ripetizione ¦ Recognising the repetition [base]
+Una tabella ha CAP, città, via, numero, abitante. Con le regole CAP $\to$ città, e via, numero, CAP $\to$ abitante, quale fatto si ripete? Come si divide?
+@ A table has postcode, city, street, number, inhabitant. With the rules postcode $\to$ city, and street, number, postcode $\to$ inhabitant, which fact is repeated? How is it split?
+>>> soluzione
+**La ripetizione.** La città è riscritta per ogni casa con lo stesso CAP: la freccia CAP $\to$ città parte da una parte della chiave.
+@ **The repetition.** The city is rewritten for every house with the same postcode: the arrow postcode $\to$ city starts from a part of the key.
+---
+**La divisione.** (CAP, città) e (CAP, via, numero, abitante).
+@ **The splitting.** (postcode, city) and (postcode, street, number, inhabitant).
+:::
+::: esercizio Dal racconto alle tabelle ¦ From the story to the tables [medio]
+Un cinema ha sale con un numero di posti, film con titolo e durata, proiezioni di un film in una sala a una certa ora, e biglietti per una proiezione, ciascuno con un posto. Quali tabelle, chiavi e rimandi servono? Come si vieta di vendere due volte lo stesso posto?
+@ A cinema has halls with a number of seats, films with title and length, screenings of a film in a hall at a certain time, and tickets for a screening, each with a seat. Which tables, keys and references are needed? How is selling the same seat twice prevented?
+>>> soluzione
+**Le tabelle.** Sale (**sala**, posti). Film (**film**, titolo, durata). Proiezioni (**proiezione**, film, sala, ora). Biglietti (**proiezione, posto**, prezzo).
+@ **The tables.** Halls (**hall**, seats). Films (**film**, title, length). Screenings (**screening**, film, hall, time). Tickets (**screening, seat**, price).
+---
+**I rimandi.** Proiezioni verso film e sale, biglietti verso proiezioni.
+@ **The references.** Screenings to films and halls, tickets to screenings.
+---
+**Il divieto.** La chiave dei biglietti è la coppia proiezione e posto: una seconda vendita viene respinta. Allo stesso modo, sala e ora insieme vanno dichiarate uniche fra le proiezioni.
+@ **The prohibition.** The key of the tickets is the pair screening and seat: a second sale is rejected. In the same way, hall and time together must be declared unique among the screenings.
+:::
+::: esercizio Una divisione che mente ¦ A split that lies [medio]
+La tabella (studente, sport, lingua) contiene (Ada, vela, inglese) e (Ada, nuoto, greco). La si divide in (studente, sport) e (studente, lingua). Che cosa si ottiene riunendole? In quale situazione reale la divisione sarebbe invece corretta?
+@ The table (student, sport, language) contains (Ada, sailing, English) and (Ada, swimming, Greek). It is split into (student, sport) and (student, language). What do we get putting them together again? In which real situation would the split instead be correct?
+>>> soluzione
+**Riunendo.** Quattro righe: vela e nuoto, ciascuno con inglese e greco. Due sono inventate, e quali fossero vere è perso.
+@ **Putting together.** Four rows: sailing and swimming, each with English and Greek. Two are invented, and which were true is lost.
+---
+**Quando è corretta.** Se sport e lingue sono fatti **indipendenti**, e la riga unica voleva dire soltanto «Ada pratica questo e studia quello». Allora la tabella di partenza avrebbe dovuto contenere tutte e quattro le combinazioni, e la divisione toglie la ripetizione. Se invece la riga voleva dire «Ada fa vela con un allenatore inglese», i due valori vanno tenuti insieme.
+@ **When it is correct.** If sports and languages are **independent** facts, and the single row meant only "Ada practises this and studies that". Then the initial table should have contained all four combinations, and the split removes the repetition. If instead the row meant "Ada sails with an English coach", the two values must be kept together.
+:::
+::: esercizio Tabelle di due colonne ¦ Tables with two columns [avanzato]
+Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Codd, qualunque siano le dipendenze. Deduci che il metodo di divisione termina sempre. Perché allora non dividere tutto in tabelle di due colonne?
+@ Prove that every table with only two columns is in Boyce–Codd normal form, whatever the dependencies. Deduce that the splitting method always ends. Why then not split everything into two-column tables?
+>>> soluzione
+**Due colonne.** Siano $A$ e $B$. Una dipendenza non banale è $A\to B$ oppure $B\to A$. Se vale $A\to B$, allora $A^+=AB$ e $A$ è una superchiave; lo stesso per l'altra. Un punto di partenza vuoto vorrebbe dire una colonna costante, caso che si tratta a parte. Nessuna freccia viola la regola.
+@ **Two columns.** Let them be $A$ and $B$. A non-trivial dependency is $A\to B$ or $B\to A$. If $A\to B$ holds, then $A^+=AB$ and $A$ is a superkey; the same for the other. An empty starting point would mean a constant column, a case treated separately. No arrow violates the rule.
+---
+**La fine.** Ogni divisione produce due tabelle con meno colonne di quella di partenza. Arrivati a due colonne ci si ferma di sicuro. $\square$
+@ **The end.** Every split produces two tables with fewer columns than the initial one. On reaching two columns we certainly stop. $\square$
+---
+**Perché no.** Dividere dove manca una dipendenza inventa righe quando si riunisce. E anche dove è lecito, ogni domanda costerebbe molte riunioni. Si divide quanto serve a togliere le ripetizioni, e poi ci si ferma.
+@ **Why not.** Splitting where a dependency is missing invents rows on putting together. And even where it is allowed, every question would cost many joins. We split as much as is needed to remove the repetitions, and then stop.
+:::
+
+# domande
+::: domanda Che cos'è una dipendenza ¦ What a dependency is
+In una tabella vale corso $\to$ aula. Che cosa si può dire?
+@ In a table course $\to$ room holds. What can be said?
+( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
+@ Every room hosts one course only. | It would be the opposite arrow.
+(x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
+@ Two rows with the same course have the same room. | It is the definition, read on the rows.
+( ) Il corso è una chiave della tabella. | Lo è soltanto se determina tutte le colonne.
+@ The course is a key of the table. | It is so only if it determines all the columns.
+:::
+::: domanda Il sintomo ¦ The symptom
+Quale segnale indica che una tabella andrebbe divisa?
+@ Which signal indicates that a table should be split?
+( ) Ha molte colonne. | Cento colonne che dipendono tutte dalla chiave vanno bene insieme.
+@ It has many columns. | A hundred columns that all depend on the key are fine together.
+( ) Ha milioni di righe. | La quantità riguarda gli indici e i dischi.
+@ It has millions of rows. | Quantity concerns indexes and disks.
+(x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
+@ To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
+:::
+::: domanda Molti a molti ¦ Many to many
+Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome del personaggio?
+@ An actor plays in many films, a film has many actors. Where is the name of the character written?
+(x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.
+@ In a table with actor and film as references. | The character depends on the pair.
+( ) Nella tabella degli attori. | Un attore ha un personaggio diverso per ogni film.
+@ In the table of actors. | An actor has a different character for every film.
+( ) Nella tabella dei film. | Un film ha tanti personaggi quanti attori.
+@ In the table of films. | A film has as many characters as actors.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $X\to Y$: stesso $X$, stesso $Y$; è una regola sul mondo, e i dati possono solo smentirla.
+@ $X\to Y$: same $X$, same $Y$; it is a rule about the world, and the data can only refute it.
+- La chiusura $X^+$ trova le chiavi.
+@ The closure $X^+$ finds the keys.
+- Forma normale: ogni freccia parte da una chiave, e ogni fatto è scritto una volta.
+@ Normal form: every arrow starts from a key, and every fact is written once.
+- Si divide seguendo una dipendenza: così riunendo si riottiene la tabella esatta.
+@ We split following a dependency: in this way putting together gives back the exact table.
+:::
+**Prima di questa lezione**: [Interrogare una tabella](unit:basi-di-dati-1), [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2).
+@ **Before this lesson**: [Querying a table](unit:basi-di-dati-1), [Relations, functions, classes](unit:insiemi-e-relazioni-2).
+**Dopo questa lezione**: [Indici e piani di esecuzione](unit:basi-di-dati-3).
+@ **After this lesson**: [Indexes and query plans](unit:basi-di-dati-3).
+**Per approfondire**: P. Atzeni e altri, *Basi di dati*, i capitoli sulla progettazione e sulla normalizzazione.
+@ **Further reading**: R. Ramakrishnan and J. Gehrke, *Database Management Systems*, the chapters on design and normal forms.

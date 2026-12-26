@@ -340,5 +340,9 @@
  "Buste dentro buste": "Envelopes inside envelopes",
  "La strada di un pacchetto": "The route of a packet",
  "Consegna garantita": "Guaranteed delivery",
- "Dividersi un canale": "Sharing a channel"
+ "Dividersi un canale": "Sharing a channel",
+ "Interrogare una tabella": "Querying a table",
+ "Progettare le tabelle": "Designing the tables",
+ "Indici e piani di esecuzione": "Indexes and query plans",
+ "Transazioni": "Transactions"
 }

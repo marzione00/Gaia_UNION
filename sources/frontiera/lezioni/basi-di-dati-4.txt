@@ -1,0 +1,307 @@
+unit: basi-di-dati-4
+titolo: Transazioni ¦ Transactions
+sottotitolo: Mille operazioni che si incrociano devono valere quanto le stesse operazioni una dopo l'altra, anche se la corrente manca a metà ¦ A thousand interleaved operations must be worth the same as those operations one after the other, even if the power fails halfway
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Cinquanta euro che spariscono ¦ Fifty euros that vanish
+Sul conto ci sono $100$ euro. Nello stesso istante arriva un versamento di $50$ e parte un pagamento di $30$. Ogni operazione legge il saldo, fa il conto, scrive il nuovo saldo. Alla fine sul conto ci sono $70$ euro invece di $120$. Nessuna delle due operazioni ha sbagliato un calcolo. Dove sono finiti gli altri cinquanta?
+@ There are $100$ euros in the account. At the same instant a deposit of $50$ arrives and a payment of $30$ leaves. Every operation reads the balance, does the sum, writes the new balance. At the end there are $70$ euros in the account instead of $120$. Neither operation made a mistake in its calculation. Where have the other fifty gone?
+:::
+Tutte e due hanno letto $100$. Il versamento ha scritto $150$, e il pagamento ci ha scritto sopra $70$, calcolato su un saldo ormai vecchio. Ognuna, da sola, è perfetta. A rompersi è il loro **intreccio**, e una banca ne ha migliaia al secondo.
+@ Both read $100$. The deposit wrote $150$, and the payment wrote $70$ over it, calculated on a balance by then old. Each, on its own, is perfect. What breaks is their **interleaving**, and a bank has thousands of them per second.
+
+# idea
+::: idea Una stanza con la chiave ¦ A room with a key
+Per firmare un registro si entra in una stanza, si chiude a chiave, si legge, si scrive, si esce. Se c'è qualcuno dentro si aspetta. Nessuno vede un registro a metà, e il risultato è lo stesso che se le persone fossero passate una alla volta, in **qualche** ordine. Quale fosse l'ordine è indifferente.
+@ To sign a register one enters a room, locks the door, reads, writes, leaves. If somebody is inside one waits. Nobody sees a half-written register, and the result is the same as if the people had passed one at a time, in **some** order. Which order matters to nobody.
+:::
+Una **transazione** è un gruppo di operazioni che vale come una sola: tutto o niente, e come se fosse sola. Il sistema può mescolarne quante ne vuole per andare più in fretta, purché il risultato sia indistinguibile da un'esecuzione in fila.
+@ A **transaction** is a group of operations that counts as one: all or nothing, and as if it were alone. The system can mix as many as it likes to go faster, provided the result is indistinguishable from an execution in a row.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una stanza sola farebbe la fila per tutto il paese. Le chiavi si danno per singolo conto, e allora due persone possono aspettarsi a vicenda, ciascuna con la chiave che serve all'altra.
+@ A single room would make a queue for the whole country. Keys are given for each single account, and then two people can wait for each other, each with the key the other needs.
+- Chi esce dalla stanza ha finito. Un computer può spegnersi con la penna in mano, e il registro deve saper tornare a uno stato sensato.
+@ Whoever leaves the room has finished. A computer can switch off with the pen in its hand, and the register must be able to return to a sensible state.
+
+# esperimento
+::: previsione Quali intrecci sono innocui ¦ Which interleavings are harmless
+La prima transazione sposta $50$ dal conto $x$ al conto $y$. La seconda aggiunge $10$ a $x$. Gli eventi sono: la prima legge e scrive $x$, la seconda legge $x$, la prima legge e scrive $y$, la seconda scrive $x$. Il risultato vale quanto un'esecuzione in fila?
+@ The first transaction moves $50$ from account $x$ to account $y$. The second adds $10$ to $x$. The events are: the first reads and writes $x$, the second reads $x$, the first reads and writes $y$, the second writes $x$. Is the result worth an execution in a row?
+( ) No, perché sono mescolate.
+@ No, because they are mixed.
+(x) Sì, come se la prima fosse passata tutta prima della seconda.
+@ Yes, as if the first had gone entirely before the second.
+( ) Sì, come se la seconda fosse passata prima.
+@ Yes, as if the second had gone before.
+( ) Dipende dalle cifre sui conti.
+@ It depends on the figures in the accounts.
+>>> esito
+Su $x$ la prima ha già finito quando la seconda comincia. Su $y$ lavora soltanto la prima. Nessuna azione della seconda dovrebbe venire **prima** di una della prima. Si possono spostare le azioni su $y$ più indietro senza che nessuno se ne accorga, e le due diventano una dopo l'altra.
+@ On $x$ the first has already finished when the second begins. On $y$ only the first works. No action of the second should come **before** one of the first. The actions on $y$ can be moved further back without anybody noticing, and the two become one after the other.
+:::
+::: laboratorio tabelle
+{"vista":"storia","scelte":[{"nome":"⟦un aggiornamento perduto¦a lost update⟧","storia":"r1(x) r2(x) w1(x) w2(x)","dati":{"x":100},"quote":{"1":{"x":50},"2":{"x":-30}}},{"nome":"⟦un intreccio innocuo¦a harmless interleaving⟧","storia":"r1(x) w1(x) r2(x) r1(y) w1(y) w2(x)","dati":{"x":100,"y":100},"quote":{"1":{"x":-50,"y":50},"2":{"x":10}}},{"nome":"⟦due ordini opposti¦two opposite orders⟧","storia":"r1(x) w1(x) r2(x) w2(x) r2(y) w2(y) r1(y) w1(y)","dati":{"x":100,"y":100},"quote":{"1":{"x":-50,"y":50},"2":{"x":10,"y":10}}}]}
+---
+`r1(x)` vuol dire «la transazione $1$ legge $x$», `w` è la scrittura. Segui i valori, poi guarda le linee: uniscono due azioni che non si possono scambiare di posto. Nel terzo esempio quale delle due transazioni dovrebbe venire prima secondo $x$? E secondo $y$?
+@ `r1(x)` means "transaction $1$ reads $x$", `w` is a write. Follow the values, then look at the lines: they join two actions that cannot change places. In the third example which of the two transactions should come first according to $x$? And according to $y$?
+:::
+Nel terzo esempio $x$ dice «prima la $1$», $y$ dice «prima la $2$». Nessun ordine le accontenta entrambe. Qui il risultato finale torna per caso, perché erano somme; se la seconda avesse aggiunto un interesse del dieci per cento i conti sarebbero sbagliati.
+@ In the third example $x$ says "$1$ first", $y$ says "$2$ first". No order satisfies both. Here the final result works out by chance, because they were additions; if the second had added an interest of ten per cent the accounts would be wrong.
+
+# formalismo
+::: definizione Transazione ¦ Transaction
+Una **transazione** è una successione di letture e scritture che termina con una **conferma**, `COMMIT`, oppure con un **annullamento**, `ROLLBACK`. Il sistema garantisce quattro proprietà.
+@ A **transaction** is a sequence of reads and writes that ends with a **commit**, `COMMIT`, or with a **rollback**, `ROLLBACK`. The system guarantees four properties.
+- **Atomicità**: tutte le sue modifiche, o nessuna.
+@ **Atomicity**: all its changes, or none.
+- **Coerenza**: se le regole dichiarate valevano prima, valgono dopo.
+@ **Consistency**: if the declared rules held before, they hold after.
+- **Isolamento**: il risultato è come se le transazioni fossero passate una alla volta.
+@ **Isolation**: the result is as if the transactions had gone one at a time.
+- **Durata**: dopo la conferma le modifiche sopravvivono a ogni guasto.
+@ **Durability**: after the commit the changes survive any failure.
+:::
+Due azioni sono in **conflitto** se appartengono a transazioni diverse, riguardano lo stesso dato e almeno una è una scrittura. Scambiarle può cambiare il risultato. Due letture, o due azioni su dati diversi, si scambiano liberamente.
+@ Two actions are in **conflict** if they belong to different transactions, concern the same datum and at least one is a write. Exchanging them can change the result. Two reads, or two actions on different data, can be exchanged freely.
+::: lettura Un aggiornamento perduto ¦ A lost update
+{{fig:perduta}}
+---
+$$\parte{a}{r_1(x)}\;\;\parte{b}{r_2(x)}\;\;\parte{a}{w_1(x)}\;\;\parte{b}{w_2(x)}\qquad\Rightarrow\qquad\parte{x}{T_1\to T_2\to T_1}$$
+[a] $T_1$ : il versamento: legge $100$, scrive $150$
+@ the deposit: reads $100$, writes $150$
+[b] $T_2$ : il pagamento: ha letto $100$ prima della scrittura di $T_1$, e scrive $70$
+@ the payment: it read $100$ before the write of $T_1$, and writes $70$
+[x] $T_1\to T_2\to T_1$ : $r_2$ viene prima di $w_1$, quindi $T_2$ prima di $T_1$; $r_1$ prima di $w_2$, quindi $T_1$ prima di $T_2$: un giro chiuso
+@ $r_2$ comes before $w_1$, hence $T_2$ before $T_1$; $r_1$ before $w_2$, hence $T_1$ before $T_2$: a closed loop
+:::
+::: legge Quando un intreccio è lecito ¦ When an interleaving is lawful
+Si disegni un nodo per transazione e una freccia $T_i\to T_j$ quando un'azione di $T_i$ precede un'azione di $T_j$ con cui è in conflitto. L'intreccio equivale a un'esecuzione in fila, scambiando azioni senza conflitto, **se e solo se** il grafo è privo di cicli. L'ordine in fila è un ordinamento del grafo.
+@ Draw a node per transaction and an arrow $T_i\to T_j$ when an action of $T_i$ precedes an action of $T_j$ with which it is in conflict. The interleaving is equivalent to an execution in a row, exchanging actions without conflict, **if and only if** the graph has no cycles. The order in a row is an ordering of the graph.
+:::
+**Come si ottiene.** Un metodo classico usa i lucchetti. Per leggere un dato si chiede un lucchetto condiviso, per scriverlo uno esclusivo. La regola in **due fasi** dice: dopo aver restituito un lucchetto non se ne chiedono altri. Basta questo a escludere i cicli. Può capitare però che due transazioni si aspettino a vicenda: il sistema se ne accorge e ne annulla una, che riprova. Un altro metodo, molto diffuso, conserva più **versioni** di ogni riga: chi legge vede una fotografia scattata all'inizio, e chi scrive può proseguire.
+@ **How it is obtained.** A classic method uses locks. To read a datum a shared lock is asked for, to write it an exclusive one. The **two-phase** rule says: after giving back a lock no others are asked for. This is enough to exclude cycles. It can happen however that two transactions wait for each other: the system notices and rolls one back, which tries again. Another method, very widespread, keeps several **versions** of every row: whoever reads sees a photograph taken at the beginning, and whoever writes can go on.
+::: approfondimento Un premio per le operazioni che non si vedono ¦ A prize for operations nobody sees
+Negli anni Settanta Jim Gray, all'IBM, si chiese che cosa volesse dire **esattamente** che una base di dati funziona anche quando tutto intorno va storto. Con i suoi colleghi definì la transazione, la regola delle due fasi, i livelli di isolamento, e dimostrò con programmi veri che il prezzo era sopportabile. Chi preleva da uno sportello automatico si affida a quelle idee. Ricevette il premio Turing nel 1998. Il dibattito è continuato: quando i dati stanno in città diverse, garantire l'isolamento costa almeno un'andata e ritorno, e per anni molti sistemi hanno preferito rinunciarvi in cambio di velocità. Alcuni sono tornati indietro, dopo aver scoperto quanto è difficile scrivere un programma corretto senza.
+@ In the Seventies Jim Gray, at IBM, asked himself what it meant **exactly** that a database works even when everything around goes wrong. With his colleagues he defined the transaction, the two-phase rule, the isolation levels, and showed with real programs that the price was bearable. Whoever withdraws money from a cash machine relies on those ideas. He received the Turing award in 1998. The debate has continued: when the data are in different cities, guaranteeing isolation costs at least a round trip, and for years many systems preferred to give it up in exchange for speed. Some have come back, after discovering how difficult it is to write a correct program without it.
+:::
+
+# dimostrazione
+**Senza cicli si può mettere in fila.** Se il grafo è privo di cicli c'è una transazione $T$ senza frecce in arrivo: nessuna azione altrui in conflitto con le sue la precede. Le azioni di $T$ si possono allora spostare una per una fino all'inizio, scavalcando soltanto azioni che non sono in conflitto con loro. Restano le altre transazioni, con un grafo ancora senza cicli, e si ripete. $\square$
+@ **Without cycles they can be put in a row.** If the graph has no cycles there is a transaction $T$ without incoming arrows: no action of others in conflict with its own precedes it. The actions of $T$ can then be moved one by one to the beginning, passing only over actions that are not in conflict with them. The other transactions remain, with a graph still without cycles, and we repeat. $\square$
+**Con un ciclo è impossibile.** Scambiare azioni senza conflitto lascia intatte tutte le frecce. In un'esecuzione in fila le frecce vanno dalle transazioni precedenti alle successive, quindi un ciclo manca. Un intreccio con un ciclo non può diventare un'esecuzione in fila. $\square$
+@ **With a cycle it is impossible.** Exchanging actions without conflict leaves all the arrows intact. In an execution in a row the arrows go from earlier transactions to later ones, hence there is no cycle. An interleaving with a cycle cannot become an execution in a row. $\square$
+**Le due fasi bastano.** Sia $T_i\to T_j$ una freccia, su un dato $x$. $T_j$ ha ottenuto il lucchetto su $x$ dopo che $T_i$ lo ha restituito. Si chiami $\ell_i$ l'istante in cui $T_i$ ottiene il suo ultimo lucchetto: per la regola viene prima di ogni restituzione, quindi $\ell_i<\ell_j$. Lungo un ciclo si avrebbe $\ell_1<\ell_2<\dots<\ell_1$, impossibile. $\square$
+@ **The two phases are enough.** Let $T_i\to T_j$ be an arrow, on a datum $x$. $T_j$ obtained the lock on $x$ after $T_i$ gave it back. Call $\ell_i$ the instant in which $T_i$ obtains its last lock: by the rule it comes before any giving back, hence $\ell_i<\ell_j$. Along a cycle we would have $\ell_1<\ell_2<\dots<\ell_1$, impossible. $\square$
+
+# esempi
+::: esempio Un bonifico tutto o niente ¦ A transfer all or nothing
+Si spostano $80$ euro da Ada, che ne ha $100$, a Bruno. Poi si tenta di spostarne altri $80$. Il conto non può andare sotto zero.
+@ $80$ euros are moved from Ada, who has $100$, to Bruno. Then we try to move another $80$. The account cannot go below zero.
+**La prima volta.** Le due modifiche stanno in una transazione, che si conferma.
+@ **The first time.** The two changes are in one transaction, which is committed.
+**La seconda.** Bruno riceve gli $80$, poi il prelievo viola la regola sul saldo. Annullando, sparisce **anche** l'accredito già fatto. Senza transazione Bruno se lo sarebbe tenuto.
+@ **The second.** Bruno receives the $80$, then the withdrawal violates the rule on the balance. Rolling back, the credit already made disappears **too**. Without a transaction Bruno would have kept it.
+:::
+```sql Confermare e annullare ¦ Committing and rolling back
+CREATE TABLE ⟦conti¦accounts⟧ (⟦chi¦who⟧ TEXT PRIMARY KEY, ⟦saldo¦balance⟧ INTEGER CHECK (⟦saldo¦balance⟧ >= 0));
+INSERT INTO ⟦conti¦accounts⟧ VALUES ('Ada', 100), ('Bruno', 100);
+
+BEGIN;
+UPDATE ⟦conti¦accounts⟧ SET ⟦saldo¦balance⟧ = ⟦saldo¦balance⟧ + 80 WHERE ⟦chi¦who⟧ = 'Bruno';
+UPDATE ⟦conti¦accounts⟧ SET ⟦saldo¦balance⟧ = ⟦saldo¦balance⟧ - 80 WHERE ⟦chi¦who⟧ = 'Ada';
+COMMIT;
+SELECT * FROM ⟦conti¦accounts⟧;
+
+BEGIN;
+UPDATE ⟦conti¦accounts⟧ SET ⟦saldo¦balance⟧ = ⟦saldo¦balance⟧ + 80 WHERE ⟦chi¦who⟧ = 'Bruno';
+UPDATE ⟦conti¦accounts⟧ SET ⟦saldo¦balance⟧ = ⟦saldo¦balance⟧ - 80 WHERE ⟦chi¦who⟧ = 'Ada';
+SELECT * FROM ⟦conti¦accounts⟧;
+ROLLBACK;
+SELECT * FROM ⟦conti¦accounts⟧;
+>>> uscita
+⟦chi | saldo¦who | balance⟧
+Ada | 20
+Bruno | 180
+⟦Error: CHECK constraint failed: saldo >= 0¦Error: CHECK constraint failed: balance >= 0⟧
+⟦chi | saldo¦who | balance⟧
+Ada | 20
+Bruno | 260
+⟦chi | saldo¦who | balance⟧
+Ada | 20
+Bruno | 180
+```
+La seconda risposta, letta dentro la transazione, mostra lo stato a metà: Bruno ha già i soldi e Ada pure. Nessun altro lo vedrebbe. Dopo l'annullamento i saldi sono quelli di prima.
+@ The second answer, read inside the transaction, shows the half-way state: Bruno already has the money and so does Ada. Nobody else would see it. After the rollback the balances are those of before.
+::: esempio Tre transazioni in tribunale ¦ Three transactions in court
+$r_1(x)\;r_2(y)\;w_2(x)\;r_3(x)\;w_1(z)\;w_3(y)$. L'intreccio è lecito? In quale ordine?
+@ $r_1(x)\;r_2(y)\;w_2(x)\;r_3(x)\;w_1(z)\;w_3(y)$. Is the interleaving lawful? In what order?
+**I conflitti su $x$.** $r_1$ prima di $w_2$: $1\to2$. $w_2$ prima di $r_3$: $2\to3$. $r_1$ e $r_3$ sono due letture.
+@ **The conflicts on $x$.** $r_1$ before $w_2$: $1\to2$. $w_2$ before $r_3$: $2\to3$. $r_1$ and $r_3$ are two reads.
+**Su $y$.** $r_2$ prima di $w_3$: $2\to3$. **Su $z$** c'è una azione sola.
+@ **On $y$.** $r_2$ before $w_3$: $2\to3$. **On $z$** there is one action only.
+**La sentenza.** Nessun ciclo: equivale a $1$, $2$, $3$ in fila.
+@ **The verdict.** No cycle: it is equivalent to $1$, $2$, $3$ in a row.
+:::
+Il programma giudica gli intrecci con il grafo, poi conta quanti dei possibili mescolamenti di due transazioni sono leciti.
+@ The program judges the interleavings with the graph, then counts how many of the possible mixtures of two transactions are lawful.
+```python Giudicare gli intrecci ¦ Judging the interleavings
+from itertools import combinations, permutations
+
+def ⟦leggi¦read⟧(⟦storia¦history⟧):
+    return [(a[0], int(a[1]), a[3]) for a in ⟦storia¦history⟧.split()]
+
+def ⟦ordine¦order⟧(⟦azioni¦actions⟧):
+    ⟦frecce¦arrows⟧ = {(a[1], b[1]) for a, b in combinations(⟦azioni¦actions⟧, 2)
+              if a[1] != b[1] and a[2] == b[2] and "w" in a[0] + b[0]}
+    ⟦tutte¦everyone⟧ = sorted({a[1] for a in ⟦azioni¦actions⟧})
+    for p in permutations(⟦tutte¦everyone⟧):
+        if all(p.index(i) < p.index(j) for i, j in ⟦frecce¦arrows⟧):
+            return p
+    return None
+
+for h in ("r1(x) r2(x) w1(x) w2(x)", "r1(x) w1(x) r2(x) r1(y) w1(y) w2(x)",
+          "r1(x) r2(y) w2(x) r3(x) w1(z) w3(y)"):
+    print(h, "->", ⟦ordine¦order⟧(⟦leggi¦read⟧(h)))
+
+T1 = ⟦leggi¦read⟧("r1(x) w1(x) r1(y) w1(y)")
+T2 = ⟦leggi¦read⟧("r2(x) w2(x) r2(y) w2(y)")
+⟦totale, leciti¦total, lawful⟧ = 0, 0
+for ⟦posti¦places⟧ in combinations(range(8), 4):
+    a, b = iter(T1), iter(T2)
+    ⟦storia¦history⟧ = [next(a) if i in ⟦posti¦places⟧ else next(b) for i in range(8)]
+    ⟦totale¦total⟧ += 1
+    ⟦leciti¦lawful⟧ += ⟦ordine¦order⟧(⟦storia¦history⟧) is not None
+print("⟦mescolamenti¦mixtures⟧:", ⟦totale¦total⟧, "⟦leciti¦lawful⟧:", ⟦leciti¦lawful⟧)
+>>> uscita
+r1(x) r2(x) w1(x) w2(x) -> None
+r1(x) w1(x) r2(x) r1(y) w1(y) w2(x) -> (1, 2)
+r1(x) r2(y) w2(x) r3(x) w1(z) w3(y) -> (1, 2, 3)
+⟦mescolamenti: 70 leciti: 12¦mixtures: 70 lawful: 12⟧
+```
+Dei settanta modi di mescolare due transazioni che toccano gli stessi due conti, soltanto dodici sono leciti. Affidarsi al caso, quando il traffico cresce, significa sbagliare più di quattro volte su cinque.
+@ Of the seventy ways of mixing two transactions that touch the same two accounts, only twelve are lawful. Relying on chance, when traffic grows, means going wrong more than four times in five.
+
+# errori
+::: errore Leggere, pensare, scrivere fuori da una transazione ¦ Reading, thinking, writing outside a transaction
+Il programma legge il saldo, lo mostra a una persona, e un minuto dopo scrive il valore corretto. In mezzo può essere passato di tutto. Si scrive `SET saldo = saldo - 30`, che legge e scrive insieme, oppure si controlla al momento di scrivere che il valore letto sia ancora quello.
+@ The program reads the balance, shows it to a person, and a minute later writes the corrected value. In between anything may have happened. We write `SET balance = balance - 30`, which reads and writes together, or we check at the moment of writing that the value read is still the same.
+:::
+::: errore Tenere aperta una transazione mentre si aspetta ¦ Keeping a transaction open while waiting
+Una transazione che attende una risposta dalla rete o da un utente tiene fermi i lucchetti, e dietro di lei si forma la coda. Si prepara tutto prima, si apre, si scrive, si chiude.
+@ A transaction that waits for an answer from the network or from a user holds its locks, and behind it the queue forms. Prepare everything first, open, write, close.
+:::
+::: errore Credere che l'isolamento sia sempre completo ¦ Believing that isolation is always complete
+Per andare più in fretta molti sistemi usano, se nessuno dice altro, un livello più permissivo: per esempio garantiscono soltanto che si leggano dati confermati. Un aggiornamento può ancora perdersi. Il livello si sceglie, e va scelto sapendo che cosa si rischia.
+@ To go faster many systems use, if nobody says otherwise, a more permissive level: for example they guarantee only that committed data are read. An update can still be lost. The level is chosen, and it must be chosen knowing what is at risk.
+:::
+
+# esercizi
+::: esercizio Trovare i conflitti ¦ Finding the conflicts [base]
+In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ elenca i conflitti e di' se l'intreccio è lecito. E in $r_1(x)\;w_2(x)\;w_2(y)\;r_1(y)$?
+@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ list the conflicts and say whether the interleaving is lawful. And in $r_1(x)\;w_2(x)\;w_2(y)\;r_1(y)$?
+>>> soluzione
+**Il primo.** Su $x$: $1\to2$. Su $y$: $1\to2$. Nessun ciclo: vale come $1$ poi $2$.
+@ **The first.** On $x$: $1\to2$. On $y$: $1\to2$. No cycle: it is worth $1$ then $2$.
+---
+**Il secondo.** Su $x$: $1\to2$. Su $y$: $2\to1$. Un ciclo: la transazione $1$ ha visto metà del mondo prima e metà dopo.
+@ **The second.** On $x$: $1\to2$. On $y$: $2\to1$. A cycle: transaction $1$ has seen half of the world before and half after.
+:::
+::: esercizio Quale proprietà manca ¦ Which property is missing [base]
+Per ciascun guaio di' quale delle quattro proprietà è violata: dopo un blackout un ordine confermato è scomparso; un totale è stato calcolato mentre un bonifico era a metà; una prenotazione ha occupato il posto senza registrare il pagamento; un voto fuori scala è entrato.
+@ For each trouble say which of the four properties is violated: after a blackout a confirmed order has disappeared; a total was calculated while a transfer was halfway; a booking took the seat without recording the payment; a grade off the scale got in.
+>>> soluzione
+**In ordine.** Durata. Isolamento. Atomicità. Coerenza.
+@ **In order.** Durability. Isolation. Atomicity. Consistency.
+:::
+::: esercizio Due lucchetti ¦ Two locks [medio]
+La prima transazione sposta denaro da $x$ a $y$, la seconda da $y$ a $x$, entrambe con lucchetti in due fasi. Descrivi un intreccio in cui si bloccano. Proponi una regola che lo renda impossibile, e spiega perché funziona.
+@ The first transaction moves money from $x$ to $y$, the second from $y$ to $x$, both with two-phase locks. Describe an interleaving in which they block. Propose a rule that makes it impossible, and explain why it works.
+>>> soluzione
+**Il blocco.** La prima prende $x$, la seconda prende $y$. La prima chiede $y$ e aspetta; la seconda chiede $x$ e aspetta. Per sempre, se nessuno interviene.
+@ **The deadlock.** The first takes $x$, the second takes $y$. The first asks for $y$ and waits; the second asks for $x$ and waits. For ever, if nobody steps in.
+---
+**La regola.** Si numerano i conti, e i lucchetti si chiedono sempre in ordine crescente.
+@ **The rule.** Number the accounts, and always ask for the locks in increasing order.
+---
+**Perché.** In un giro di attese ciascuno aspetta un lucchetto con un numero più grande di quelli che ha. Lungo il giro i numeri crescerebbero sempre e tornerebbero al punto di partenza, impossibile.
+@ **Why.** In a circle of waits each waits for a lock with a number larger than those it has. Along the circle the numbers would always grow and return to the starting point, impossible.
+:::
+::: esercizio Il giornale prima dei dati ¦ The journal before the data [medio]
+Una base di dati scrive su un giornale ogni modifica **prima** di toccare le tabelle, e alla conferma scrive «confermata» e forza il giornale sul disco. Alla riaccensione che cosa si fa con le transazioni confermate, e con quelle a metà? Perché basta forzare il giornale, senza aspettare le tabelle?
+@ A database writes every change on a journal **before** touching the tables, and on commit writes "committed" and forces the journal to disk. On switching on again what is done with the committed transactions, and with the half-finished ones? Why is it enough to force the journal, without waiting for the tables?
+>>> soluzione
+**Confermate.** Si rifanno tutte le loro modifiche: alcune potevano essere ancora in memoria.
+@ **Committed.** All their changes are redone: some may still have been in memory.
+---
+**A metà.** Si annullano, usando i valori vecchi conservati nel giornale.
+@ **Half-finished.** They are undone, using the old values kept in the journal.
+---
+**Perché basta.** Il giornale contiene tutto ciò che serve a ricostruire le tabelle. E si scrive **in fila**, molto più in fretta di tante pagine sparse. Una scrittura forzata può servire a cento transazioni insieme.
+@ **Why it is enough.** The journal contains everything needed to rebuild the tables. And it is written **in order**, much faster than many scattered pages. One forced write can serve a hundred transactions together.
+:::
+::: esercizio Due medici di guardia ¦ Two doctors on call [avanzato]
+Un ospedale vuole sempre almeno un medico di guardia. Ada e Bruno lo sono, e chiedono insieme di smontare. Ogni transazione guarda una **fotografia** iniziale, vede due medici, conclude che si può, e toglie il proprio nome. Scrivono righe diverse, quindi il sistema a versioni accetta entrambe. Disegna il grafo dei conflitti, spiega perché il risultato è sbagliato, e proponi un rimedio.
+@ A hospital always wants at least one doctor on call. Ada and Bruno are, and ask at the same time to go off duty. Every transaction looks at an initial **photograph**, sees two doctors, concludes that it can be done, and removes its own name. They write different rows, hence the system with versions accepts both. Draw the graph of the conflicts, explain why the result is wrong, and propose a remedy.
+>>> soluzione
+**Le azioni.** Siano $a$ e $b$ le due righe. $T_1$ legge $a$ e $b$, scrive $a$. $T_2$ legge $a$ e $b$, scrive $b$. Le letture vedono i valori iniziali.
+@ **The actions.** Let $a$ and $b$ be the two rows. $T_1$ reads $a$ and $b$, writes $a$. $T_2$ reads $a$ and $b$, writes $b$. The reads see the initial values.
+---
+**Il grafo.** $T_1$ ha letto $b$ prima che $T_2$ lo scrivesse: $T_1\to T_2$. $T_2$ ha letto $a$ prima che $T_1$ lo scrivesse: $T_2\to T_1$. Un ciclo. In fila, la seconda avrebbe visto un medico solo e avrebbe rinunciato.
+@ **The graph.** $T_1$ read $b$ before $T_2$ wrote it: $T_1\to T_2$. $T_2$ read $a$ before $T_1$ wrote it: $T_2\to T_1$. A cycle. In a row, the second would have seen one doctor only and would have given up.
+---
+**Il rimedio.** Chiedere l'isolamento completo, che riconosce il giro e annulla una delle due. Oppure costringere le due transazioni a scrivere una riga **comune**, per esempio un contatore dei medici di guardia: la seconda scrittura entra in conflitto e viene respinta. $\square$
+@ **The remedy.** Ask for full isolation, which recognises the loop and rolls one of the two back. Or force the two transactions to write a **common** row, for example a counter of the doctors on call: the second write comes into conflict and is rejected. $\square$
+:::
+
+# domande
+::: domanda Che cosa promette l'isolamento ¦ What isolation promises
+Due transazioni partono insieme, con isolamento completo. Quale risultato è garantito?
+@ Two transactions start together, with full isolation. Which result is guaranteed?
+( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
+@ That of the first followed by the second. | It could also be the opposite order.
+(x) Quello di uno dei due ordini in fila, senza sapere quale. | Se l'ordine conta, deve deciderlo il programma.
+@ That of one of the two orders in a row, without knowing which. | If the order matters, the program must decide it.
+( ) La media dei due risultati possibili. | Uno dei due accade per intero.
+@ The average of the two possible results. | One of the two happens in full.
+:::
+::: domanda Due letture ¦ Two reads
+Perché due letture dello stesso dato si possono scambiare?
+@ Why can two reads of the same datum be exchanged?
+(x) Perché nessuna delle due lo cambia, e ciascuna trova lo stesso valore. | Il conflitto richiede almeno una scrittura.
+@ Because neither changes it, and each finds the same value. | A conflict requires at least one write.
+( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
+@ Because reads are faster. | The effect counts, whatever the duration.
+( ) Perché avvengono in transazioni diverse. | Anche due scritture possono stare in transazioni diverse.
+@ Because they happen in different transactions. | Two writes can be in different transactions too.
+:::
+::: domanda Un annullamento ¦ A rollback
+Una transazione ha modificato tre righe e alla quarta incontra un errore. Che cosa vede chi legge dopo `ROLLBACK`?
+@ A transaction has modified three rows and at the fourth meets an error. What does whoever reads after `ROLLBACK` see?
+( ) Le prime tre modifiche. | L'atomicità non ammette risultati a metà.
+@ The first three changes. | Atomicity does not admit half results.
+( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.
+@ The modified rows, marked as provisional. | The undone changes disappear.
+(x) Le righe com'erano prima che cominciasse. | Tutto o niente.
+@ The rows as they were before it began. | All or nothing.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una transazione è tutto o niente, isolata dalle altre, e dopo la conferma resiste ai guasti.
+@ A transaction is all or nothing, isolated from the others, and after the commit withstands failures.
+- Conflitto: stesso dato, transazioni diverse, almeno una scrittura.
+@ Conflict: same datum, different transactions, at least one write.
+- Un intreccio è lecito se il grafo dei conflitti è privo di cicli.
+@ An interleaving is lawful if the graph of conflicts has no cycles.
+- Lucchetti in due fasi o versioni per l'isolamento, un giornale per la durata.
+@ Two-phase locks or versions for isolation, a journal for durability.
+:::
+**Prima di questa lezione**: [Indici e piani di esecuzione](unit:basi-di-dati-3), [Dal comando al programma](unit:sistemi-operativi-4).
+@ **Before this lesson**: [Indexes and query plans](unit:basi-di-dati-3), [From the command to the program](unit:sistemi-operativi-4).
+**Dopo questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2) per i grafi senza cicli, [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4) per metterli in ordine.
+@ **After this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2) for graphs without cycles, [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4) for putting them in order.
+**Per approfondire**: J. Gray e A. Reuter, *Transaction Processing: Concepts and Techniques*; M. Kleppmann, *Designing Data-Intensive Applications*, il capitolo sulle transazioni.
+@ **Further reading**: J. Gray and A. Reuter, *Transaction Processing: Concepts and Techniques*; M. Kleppmann, *Designing Data-Intensive Applications*, the chapter on transactions.

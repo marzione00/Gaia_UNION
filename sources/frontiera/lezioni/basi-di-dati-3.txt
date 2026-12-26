@@ -1,0 +1,308 @@
+unit: basi-di-dati-3
+titolo: Indici e piani di esecuzione ¦ Indexes and query plans
+sottotitolo: Come si trova una riga fra un miliardo con quattro letture, e come la macchina sceglie fra strade che danno la stessa risposta ¦ How a row is found among a billion with four reads, and how the machine chooses among roads that give the same answer
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dieci secondi o dieci millisecondi ¦ Ten seconds or ten milliseconds
+Una tabella ha cento milioni di ordini. La domanda «gli ordini del cliente $4\,711$» impiega dieci secondi. Qualcuno scrive una riga, `CREATE INDEX`, aspetta qualche minuto, e la stessa domanda risponde in dieci millisecondi. La tabella è identica, la domanda è identica. Che cosa è stato costruito? E perché allora non farlo per ogni colonna?
+@ A table has a hundred million orders. The question "the orders of customer $4\,711$" takes ten seconds. Somebody writes one line, `CREATE INDEX`, waits a few minutes, and the same question answers in ten milliseconds. The table is identical, the question is identical. What has been built? And why then not do it for every column?
+:::
+È stata costruita una seconda struttura, che contiene i clienti **in ordine** e per ciascuno dice dove sono le sue righe. Trovare un numero in un elenco ordinato è facile. Il difficile è tenerlo ordinato mentre arrivano mille ordini al secondo, senza riscriverlo ogni volta.
+@ A second structure has been built, which contains the customers **in order** and for each says where its rows are. Finding a number in a sorted list is easy. The hard part is keeping it sorted while a thousand orders per second arrive, without rewriting it every time.
+
+# idea
+::: idea Un archivio che cresce verso l'alto ¦ An archive that grows upwards
+In un archivio ogni cassetto contiene al massimo cento schede in ordine. Sul primo cassetto di ogni gruppo un cartello dice da quale nome comincia. Quando un cassetto è pieno lo si divide in due mezzi vuoti, e si aggiunge un cartello. Quando la bacheca dei cartelli è piena si divide anche lei, e sopra nasce una bacheca di bacheche. Gli altri cassetti restano fermi.
+@ In an archive every drawer contains at most a hundred cards in order. On the first drawer of every group a sign says from which name it begins. When a drawer is full it is divided into two half-empty ones, and a sign is added. When the board of signs is full it too is divided, and above it a board of boards is born. The other drawers stay where they are.
+:::
+Il risultato è un albero basso e larghissimo. Ogni inserimento tocca una sola strada dalla cima al fondo, e l'altezza cresce soltanto quando si divide la cima: per questo tutti i cassetti restano alla **stessa** profondità.
+@ The result is a low and very wide tree. Every insertion touches a single road from top to bottom, and the height grows only when the top is divided: this is why all the drawers stay at the **same** depth.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un archivista vede i cassetti in fila. Qui i nodi sono sparsi sul disco, e ciascuno contiene l'indirizzo dei suoi figli.
+@ An archivist sees the drawers in a row. Here the nodes are scattered on the disk, and each contains the address of its children.
+- Un archivio serve un ordine solo. Una tabella può avere più indici, uno per cliente e uno per data, e ogni ordine nuovo va aggiunto a tutti.
+@ An archive serves one order only. A table can have several indexes, one by customer and one by date, and every new order must be added to all of them.
+
+# esperimento
+::: previsione Quando cresce l'albero ¦ When the tree grows
+Un albero ha al più tre chiavi per nodo, ed è vuoto. Si inseriscono $10$, $20$, $30$, $40$. Che cosa succede al quarto inserimento?
+@ A tree has at most three keys per node, and is empty. We insert $10$, $20$, $30$, $40$. What happens at the fourth insertion?
+( ) Nasce una seconda radice.
+@ A second root is born.
+(x) Il nodo si divide in due, e sopra ne nasce uno nuovo con un cartello.
+@ The node divides into two, and above it a new one with a sign is born.
+( ) $40$ va in un nodo figlio di $30$.
+@ $40$ goes into a child node of $30$.
+( ) Il nodo si allarga a quattro chiavi.
+@ The node widens to four keys.
+>>> esito
+$10,20$ restano a sinistra, $30,40$ vanno a destra, e un nodo nuovo porta il cartello $30$: «da qui in su, a destra». L'albero è cresciuto di un piano verso l'alto, e le due foglie sono alla stessa profondità.
+@ $10,20$ stay on the left, $30,40$ go to the right, and a new node carries the sign $30$: "from here up, to the right". The tree has grown by one level upwards, and the two leaves are at the same depth.
+:::
+::: laboratorio tabelle
+{"vista":"albero","scelte":[{"nome":"⟦chiavi sparse¦scattered keys⟧","chiavi":[5,12,20,8,15,30,25,3,18,40,33,28,22],"massimo":3,"cerca":28},{"nome":"⟦chiavi in ordine¦keys in order⟧","chiavi":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"massimo":3,"cerca":11},{"nome":"⟦nodi più grandi¦larger nodes⟧","chiavi":[5,12,20,8,15,30,25,3,18,40,33,28,22],"massimo":6,"cerca":28}]}
+---
+Inserisci le chiavi una alla volta e aspetta che un nodo si divida. Quale chiave sale? Nell'ultimo passo del primo esempio si dividono due nodi: perché? Poi confronta con nodi da sei chiavi: quanti piani restano?
+@ Insert the keys one at a time and wait for a node to divide. Which key goes up? At the last step of the first example two nodes divide: why? Then compare with nodes of six keys: how many levels remain?
+:::
+Inserire $22$ riempie una foglia, la foglia si divide e manda su un cartello, la radice è piena e si divide anche lei: l'albero passa a tre piani. Con sei chiavi per nodo gli stessi dati stanno in due piani. Nodi veri, con qualche centinaio di chiavi, tengono miliardi di righe in quattro.
+@ Inserting $22$ fills a leaf, the leaf divides and sends up a sign, the root is full and divides too: the tree goes to three levels. With six keys per node the same data fit in two levels. Real nodes, with a few hundred keys, hold billions of rows in four.
+
+# formalismo
+::: definizione Albero B+ ¦ B+ tree
+Un **albero B+** di ordine $m$ è un albero in cui ogni nodo ha al più $m$ chiavi in ordine, e ogni nodo tranne la radice ne ha almeno circa $\tfrac m2$. Un nodo interno con chiavi $k_1<\dots<k_r$ ha $r+1$ figli: quello di posto $i$ contiene le chiavi da $k_i$, compresa, a $k_{i+1}$, esclusa. Tutte le chiavi stanno nelle **foglie**, tutte alla stessa profondità e collegate in fila.
+@ A **B+ tree** of order $m$ is a tree in which every node has at most $m$ keys in order, and every node except the root has at least about $\tfrac m2$. An internal node with keys $k_1<\dots<k_r$ has $r+1$ children: the one in place $i$ contains the keys from $k_i$, included, to $k_{i+1}$, excluded. All the keys are in the **leaves**, all at the same depth and linked in a row.
+:::
+::: lettura Cercare ventotto ¦ Looking for twenty-eight
+{{fig:alberobi}}
+---
+$$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\mathbf{28}]}\qquad\parte{l}{\text{⟦foglia¦leaf⟧}\to\text{⟦foglia¦leaf⟧}}$$
+[r] $[12,20,30]$ : la radice contiene cartelli, copie di chiavi che stanno anche sotto
+@ the root contains signs, copies of keys that are also below
+[v] $20\le28<30$ : si sceglie un figlio solo: un nodo letto per piano
+@ a single child is chosen: one node read per level
+[f] ⟦altre foglie¦other leaves⟧ : i dati che la ricerca può ignorare
+@ the data that the search can ignore
+[l] $\to$ : i collegamenti fra foglie: per «da $12$ a $28$» si scende una volta e poi si prosegue in fila
+@ the links between leaves: for "from $12$ to $28$" we go down once and then go on in a row
+:::
+::: legge L'altezza ¦ The height
+Se ogni nodo interno ha almeno $b$ figli, un albero con $h$ piani e $N$ chiavi soddisfa $h\le1+\log_b\!\big(\tfrac N2\big)$ circa. Con $b=200$, quattro piani bastano per oltre un miliardo di chiavi.
+@ If every internal node has at least $b$ children, a tree with $h$ levels and $N$ keys satisfies about $h\le1+\log_b\!\big(\tfrac N2\big)$. With $b=200$, four levels are enough for over a billion keys.
+:::
+**Quando un indice conviene.** Trovare le righe è economico, andarle a prendere no: sono sparse nella tabella, e ognuna può costare un viaggio. Se la domanda ne riguarda poche l'indice vince. Se ne riguarda il $10\%$, leggere tutta la tabella in fila è più rapido, come si è visto in [Quando la memoria decide il tempo](unit:memoria-e-cache-4). La frazione di righe scelte si chiama **selettività**. E ogni indice rallenta gli inserimenti, perché va aggiornato.
+@ **When an index pays.** Finding the rows is cheap, fetching them is not: they are scattered in the table, and each may cost a journey. If the question concerns few of them the index wins. If it concerns $10\%$, reading the whole table in order is quicker, as was seen in [When memory sets the pace](unit:memoria-e-cache-4). The fraction of rows chosen is called **selectivity**. And every index slows down insertions, because it must be updated.
+**Unire due tabelle.** La giunzione è l'operazione più costosa, e ha tre realizzazioni classiche. Con $R$ e $S$ righe nelle due tabelle:
+@ **Joining two tables.** The join is the most expensive operation, and has three classic realisations. With $R$ and $S$ rows in the two tables:
+| Metodo | Come funziona | Confronti |
+@ | Method | How it works | Comparisons |
+|---|---|---|
+| cicli annidati | per ogni riga di una, si guarda tutta l'altra | $R\cdot S$ |
+@ | nested loops | for every row of one, the whole other is looked at | $R\cdot S$ |
+| cicli con indice | per ogni riga di una, si cerca nell'indice dell'altra | $R\cdot h$ |
+@ | loops with an index | for every row of one, the index of the other is searched | $R\cdot h$ |
+| a dizionario | si mette la più piccola in un dizionario, si scorre l'altra | $R+S$ |
+@ | with a dictionary | the smaller is put into a dictionary, the other is run through | $R+S$ |
+La macchina stima quante righe restano dopo ogni passo, con statistiche raccolte sulle colonne, calcola il costo dei piani possibili e sceglie il minore. `EXPLAIN` davanti alla domanda mostra il piano scelto.
+@ The machine estimates how many rows remain after every step, with statistics gathered on the columns, calculates the cost of the possible plans and chooses the smallest. `EXPLAIN` in front of the question shows the chosen plan.
+::: approfondimento La B di chi ¦ Whose B
+Nel 1970 Rudolf Bayer ed Edward McCreight lavoravano ai laboratori di ricerca della Boeing, e dovevano tenere ordinati file troppo grandi per la memoria. Il loro articolo, pubblicato nel 1972, chiama la struttura «albero B» e non spiega la lettera. Bilanciato, basso, Boeing, Bayer: le ipotesi sono molte. McCreight, molti anni dopo, rispose che più ci si pensa e meglio si capiscono gli alberi B. L'idea di farli crescere dalla radice, al posto delle foglie, è così efficace che da allora quasi ogni base di dati e quasi ogni disco del mondo ne contengono uno. Una variante recente fa l'opposto: raccoglie le scritture in memoria, le riversa ordinate in file che non si toccano più, e ogni tanto li fonde. Scrive molto più in fretta e legge un po' più piano, e serve dove arrivano fiumi di dati.
+@ In 1970 Rudolf Bayer and Edward McCreight were working at the Boeing research laboratories, and had to keep sorted files too large for memory. Their article, published in 1972, calls the structure "B-tree" and does not explain the letter. Balanced, broad, Boeing, Bayer: the hypotheses are many. McCreight, many years later, answered that the more one thinks about it, the better one understands B-trees. The idea of making them grow from the root, instead of the leaves, is so effective that since then almost every database and almost every disk in the world contains one. A recent variant does the opposite: it gathers the writes in memory, pours them sorted into files that are never touched again, and merges them now and then. It writes much faster and reads a little slower, and is used where rivers of data arrive.
+:::
+
+# dimostrazione
+**Le foglie restano alla stessa profondità.** All'inizio c'è un nodo solo. Un inserimento aggiunge una chiave a una foglia esistente, oppure divide un nodo in due **affiancati**, allo stesso piano. L'unico modo di aggiungere un piano è dividere la radice, e in quel caso ogni foglia scende di uno. Se le profondità erano uguali prima, lo sono dopo. $\square$
+@ **The leaves stay at the same depth.** At the beginning there is one node only. An insertion adds a key to an existing leaf, or divides a node into two **side by side**, at the same level. The only way of adding a level is dividing the root, and in that case every leaf goes down by one. If the depths were equal before, they are equal after. $\square$
+**L'altezza.** La radice ha almeno $2$ figli, ogni altro nodo interno almeno $b$. Al piano $h$, quello delle foglie, i nodi sono almeno $2b^{h-2}$, e ogni foglia ha almeno $b$ chiavi se $b\approx\tfrac m2$. Quindi $N\ge2b^{h-1}$, da cui $h\le1+\log_b\tfrac N2$. $\square$
+@ **The height.** The root has at least $2$ children, every other internal node at least $b$. At level $h$, that of the leaves, the nodes are at least $2b^{h-2}$, and every leaf has at least $b$ keys if $b\approx\tfrac m2$. Hence $N\ge2b^{h-1}$, from which $h\le1+\log_b\tfrac N2$. $\square$
+**La giunzione a dizionario è corretta.** Due righe si uniscono se hanno lo stesso valore $v$ nella colonna comune. La riga della tabella piccola è nel dizionario sotto $v$, e quando si arriva alla riga della grande con lo stesso $v$ la si trova. Ogni coppia compare una volta, quando si scorre la sua seconda metà. Il metodo richiede un'**uguaglianza**: per una condizione come $a<b$ il dizionario è inutile. $\square$
+@ **The join with a dictionary is correct.** Two rows are joined if they have the same value $v$ in the common column. The row of the small table is in the dictionary under $v$, and when we reach the row of the large one with the same $v$ we find it. Every pair appears once, when its second half is run through. The method requires an **equality**: for a condition such as $a<b$ the dictionary is useless. $\square$
+
+# esempi
+::: esempio Costruire un albero a mano ¦ Building a tree by hand
+Con al più tre chiavi per nodo si inseriscono $10,20,30,40,50,60,70$. Disegna l'albero finale. Che cosa cambia rispetto a un inserimento in ordine sparso?
+@ With at most three keys per node we insert $10,20,30,40,50,60,70$. Draw the final tree. What changes with respect to an insertion in scattered order?
+**Le divisioni.** A $40$: foglie $[10,20]$ e $[30,40]$, radice $[30]$. A $60$: la foglia $[30,40,50,60]$ si divide, e la radice diventa $[30,50]$. $70$ trova posto.
+@ **The divisions.** At $40$: leaves $[10,20]$ and $[30,40]$, root $[30]$. At $60$: the leaf $[30,40,50,60]$ divides, and the root becomes $[30,50]$. $70$ finds room.
+**Il risultato.** $[30,50]$ sopra $[10,20]$, $[30,40]$, $[50,60,70]$.
+@ **The result.** $[30,50]$ above $[10,20]$, $[30,40]$, $[50,60,70]$.
+**In ordine.** Le foglie divise restano piene a metà, perché nessuna chiave torna indietro. Per questo, quando si caricano molti dati già ordinati, conviene costruire l'indice alla fine, riempiendo le foglie da sinistra a destra.
+@ **In order.** The divided leaves stay half full, because no key goes back. This is why, when loading many data already sorted, it pays to build the index at the end, filling the leaves from left to right.
+:::
+::: esempio Tre piani per la stessa domanda ¦ Three plans for the same question
+«Nomi dei clienti di Lecce con un ordine sopra i mille euro.» I clienti sono $10^6$, di cui $1000$ a Lecce; gli ordini $10^8$, cento per cliente. C'è un indice sugli ordini per cliente e uno sui clienti per città. Quante righe si toccano?
+@ "Names of the customers from Lecce with an order above a thousand euros." The customers are $10^6$, of which $1000$ from Lecce; the orders $10^8$, a hundred per customer. There is an index on the orders by customer and one on the customers by city. How many rows are touched?
+**Dizionario su tutto.** $10^6+10^8$, circa cento milioni.
+@ **Dictionary on everything.** $10^6+10^8$, about a hundred million.
+**Prima la città, poi gli ordini.** L'indice dà $1000$ clienti; per ciascuno, l'altro indice dà $100$ ordini: centomila righe, mille volte meno.
+@ **First the city, then the orders.** The index gives $1000$ customers; for each, the other index gives $100$ orders: a hundred thousand rows, a thousand times fewer.
+**Se la città fosse Roma.** Con $50\,000$ clienti sarebbero cinque milioni di righe **sparse**, e leggere tutto in fila potrebbe vincere. Il piano migliore dipende dal valore cercato.
+@ **If the city were Rome.** With $50\,000$ customers they would be five million **scattered** rows, and reading everything in order might win. The best plan depends on the value looked for.
+:::
+Il programma costruisce un albero B+ con centomila chiavi, conta i nodi letti, e confronta i tre modi di unire due tabelle.
+@ The program builds a B+ tree with a hundred thousand keys, counts the nodes read, and compares the three ways of joining two tables.
+```python Un indice e tre giunzioni ¦ An index and three joins
+import random
+from bisect import bisect_right, insort
+
+class ⟦Albero¦Tree⟧:
+    def __init__(self, m):
+        self.m, self.⟦radice¦root⟧ = m, [[], None]
+
+    def ⟦strada¦path⟧(self, k):
+        n, ⟦via¦way⟧ = self.⟦radice¦root⟧, []
+        while n:
+            ⟦via¦way⟧.append(n)
+            n = n[1][bisect_right(n[0], k)] if n[1] else None
+        return ⟦via¦way⟧
+
+    def ⟦inserisci¦insert⟧(self, k):
+        ⟦via¦way⟧ = self.⟦strada¦path⟧(k)
+        insort(⟦via¦way⟧[-1][0], k)
+        while len(⟦via¦way⟧[-1][0]) > self.m:
+            n = ⟦via¦way⟧.pop()
+            h = (len(n[0]) + 1) // 2
+            ⟦destra¦right⟧ = [n[0][h:], None]
+            if n[1]:
+                ⟦sale¦up⟧ = n[0][h - 1]
+                n[0], ⟦destra¦right⟧[1], n[1] = n[0][: h - 1], n[1][h:], n[1][:h]
+            else:
+                ⟦sale¦up⟧, n[0] = ⟦destra¦right⟧[0][0], n[0][:h]
+            if not ⟦via¦way⟧:
+                self.⟦radice¦root⟧ = [[], [n]]
+                ⟦via¦way⟧.append(self.⟦radice¦root⟧)
+            i = bisect_right(⟦via¦way⟧[-1][0], ⟦sale¦up⟧)
+            ⟦via¦way⟧[-1][0].insert(i, ⟦sale¦up⟧)
+            ⟦via¦way⟧[-1][1].insert(i + 1, ⟦destra¦right⟧)
+
+random.seed(1)
+⟦chiavi¦keys⟧ = random.sample(range(10**6), 100_000)
+for m in (3, 20, 200):
+    A = ⟦Albero¦Tree⟧(m)
+    for k in ⟦chiavi¦keys⟧:
+        A.⟦inserisci¦insert⟧(k)
+    ⟦via¦way⟧ = A.⟦strada¦path⟧(⟦chiavi¦keys⟧[500])
+    print(m, "⟦nodi letti¦nodes read⟧:", len(⟦via¦way⟧), "⟦trovata¦found⟧:", ⟦chiavi¦keys⟧[500] in ⟦via¦way⟧[-1][0])
+
+R = [(random.randrange(500), i) for i in range(2000)]
+S = [(c, f"c{c}") for c in range(500)]
+⟦annidati¦nested⟧ = sorted((r, s) for r in R for s in S if r[0] == s[0])
+⟦dizionario¦dictionary⟧ = {s[0]: s for s in S}
+⟦rapidi¦quick⟧ = sorted((r, ⟦dizionario¦dictionary⟧[r[0]]) for r in R if r[0] in ⟦dizionario¦dictionary⟧)
+print(⟦annidati¦nested⟧ == ⟦rapidi¦quick⟧, len(R) * len(S), len(R) + len(S))
+>>> uscita
+⟦3 nodi letti: 11 trovata: True¦3 nodes read: 11 found: True⟧
+⟦20 nodi letti: 5 trovata: True¦20 nodes read: 5 found: True⟧
+⟦200 nodi letti: 3 trovata: True¦200 nodes read: 3 found: True⟧
+True 1000000 2500
+```
+Con tre chiavi per nodo servono molte letture, con duecento soltanto tre: la stessa struttura, nodi più larghi. I due modi di unire danno lo stesso risultato, uno con un milione di confronti e l'altro con duemilacinquecento passi.
+@ With three keys per node many reads are needed, with two hundred only three: the same structure, wider nodes. The two ways of joining give the same result, one with a million comparisons and the other with two thousand five hundred steps.
+
+# errori
+::: errore Un indice su ogni colonna ¦ An index on every column
+Ogni indice occupa posto e va aggiornato a ogni scrittura: dieci indici, undici scritture per riga. Si creano per le domande che si fanno davvero, guardando i piani.
+@ Every index takes room and must be updated at every write: ten indexes, eleven writes per row. They are created for the questions that are really asked, looking at the plans.
+:::
+::: errore Nascondere la colonna dentro un calcolo ¦ Hiding the column inside a calculation
+`WHERE anno(data) = 2026` costringe a calcolare l'anno di ogni riga, e l'indice sulla data resta inutilizzato. Scritta come `data >= '2026-01-01' AND data < '2027-01-01'` la stessa condizione è un intervallo, e l'indice lo trova.
+@ `WHERE year(date) = 2026` forces the year of every row to be calculated, and the index on the date stays unused. Written as `date >= '2026-01-01' AND date < '2027-01-01'` the same condition is an interval, and the index finds it.
+:::
+::: errore Usare un indice doppio dalla parte sbagliata ¦ Using a double index from the wrong side
+Un indice su (cognome, nome) è un elenco telefonico: trova subito tutti i Rossi, e i Rossi di nome Ada. Per trovare tutte le Ada bisogna sfogliarlo per intero.
+@ An index on (surname, name) is a telephone directory: it finds at once all the Smiths, and the Smiths named Ada. To find all the Adas it must be leafed through whole.
+:::
+
+# esercizi
+::: esercizio Cercare e scorrere ¦ Searching and scanning [base]
+Nell'albero della figura, quali nodi si leggono per cercare $15$? E per trovare tutte le chiavi da $15$ a $33$?
+@ In the tree of the figure, which nodes are read to look for $15$? And to find all the keys from $15$ to $33$?
+>>> soluzione
+**Quindici.** La radice, dove $12\le15<20$, poi la foglia $[12,15,18]$: due nodi.
+@ **Fifteen.** The root, where $12\le15<20$, then the leaf $[12,15,18]$: two nodes.
+---
+**L'intervallo.** Si scende alla foglia del $15$ e si prosegue in fila: $[20,25,28]$, $[30,33,40]$. Quattro nodi in tutto, e la discesa si fa una volta.
+@ **The interval.** We go down to the leaf of $15$ and go on in a row: $[20,25,28]$, $[30,33,40]$. Four nodes in all, and the descent is made once.
+:::
+::: esercizio Quanti piani ¦ How many levels [base]
+Ogni nodo occupa un blocco da $8$ kB, e ogni chiave con il suo indirizzo $20$ byte. Quante chiavi stanno in un nodo pieno? Quante righe raggiunge un albero di tre piani pieni? E di quattro?
+@ Every node takes a block of $8$ kB, and every key with its address $20$ bytes. How many keys fit in a full node? How many rows does a tree of three full levels reach? And of four?
+>>> soluzione
+**Per nodo.** $8000/20=400$.
+@ **Per node.** $8000/20=400$.
+---
+**Tre piani.** $400^3=64$ milioni. **Quattro:** $25{,}6$ miliardi. Un piano in più moltiplica per quattrocento.
+@ **Three levels.** $400^3=64$ million. **Four:** $25.6$ billion. One more level multiplies by four hundred.
+:::
+::: esercizio Scegliere la giunzione ¦ Choosing the join [medio]
+$A$ ha $1000$ righe, $B$ ne ha $10^7$ e un indice di altezza $4$ sulla colonna comune. Confronta cicli annidati, cicli con indice e dizionario. E se le righe di $A$ fossero $5\cdot10^6$?
+@ $A$ has $1000$ rows, $B$ has $10^7$ and an index of height $4$ on the common column. Compare nested loops, loops with an index and dictionary. And if the rows of $A$ were $5\cdot10^6$?
+>>> soluzione
+**Mille righe.** Annidati $10^{10}$; con indice $4000$ letture, più le righe trovate; dizionario $10^7$. Vince l'indice.
+@ **A thousand rows.** Nested $10^{10}$; with an index $4000$ reads, plus the rows found; dictionary $10^7$. The index wins.
+---
+**Cinque milioni.** Con indice $2\cdot10^7$ letture sparse; dizionario $1{,}5\cdot10^7$ passi in fila, molto più economici. Vince il dizionario.
+@ **Five million.** With an index $2\cdot10^7$ scattered reads; dictionary $1.5\cdot10^7$ steps in order, much cheaper. The dictionary wins.
+:::
+::: esercizio Quando la stima inganna ¦ When the estimate misleads [medio]
+La macchina stima che il $10\%$ dei clienti sia di Milano e il $10\%$ abbia prefisso $02$, che è quello di Milano. Quante righe si aspetta su un milione per «Milano e prefisso $02$»? Quante sono davvero? Che danno può fare l'errore?
+@ The machine estimates that $10\%$ of the customers are from Milan and $10\%$ have prefix $02$, which is that of Milan. How many rows does it expect out of a million for "Milan and prefix $02$"? How many are there really? What harm can the mistake do?
+>>> soluzione
+**La stima.** Supponendo indipendenti le due condizioni, $0{,}1\cdot0{,}1=1\%$: diecimila.
+@ **The estimate.** Assuming the two conditions independent, $0.1\cdot0.1=1\%$: ten thousand.
+---
+**La realtà.** Sono quasi la stessa condizione: quasi centomila.
+@ **The reality.** They are almost the same condition: almost a hundred thousand.
+---
+**Il danno.** Aspettandosi poche righe sceglie cicli con indice, e fa dieci volte il lavoro previsto. Su più giunzioni gli errori si moltiplicano. I sistemi permettono di raccogliere statistiche su coppie di colonne.
+@ **The harm.** Expecting few rows it chooses loops with an index, and does ten times the expected work. Over several joins the errors multiply. Systems allow statistics to be gathered on pairs of columns.
+:::
+::: esercizio Quanto costa inserire ¦ How much inserting costs [avanzato]
+Dimostra che in un albero B+ con al più $m$ chiavi per nodo, costruito con $N$ inserimenti, le divisioni sono in tutto al più circa $\tfrac{2N}m\cdot\tfrac{1}{1-2/m}$. Che cosa se ne conclude per $m=200$?
+@ Prove that in a B+ tree with at most $m$ keys per node, built with $N$ insertions, the divisions are in all at most about $\tfrac{2N}m\cdot\tfrac{1}{1-2/m}$. What is the conclusion for $m=200$?
+>>> soluzione
+**Le foglie.** Ogni divisione di una foglia ne crea una, e ogni foglia ha almeno $\tfrac m2$ chiavi: le foglie sono al più $\tfrac{2N}m$, e così le divisioni di foglie.
+@ **The leaves.** Every division of a leaf creates one, and every leaf has at least $\tfrac m2$ keys: the leaves are at most $\tfrac{2N}m$, and so are the divisions of leaves.
+---
+**I piani superiori.** I nodi del piano sopra hanno almeno $\tfrac m2$ figli, quindi sono al più $\tfrac{2N}m\cdot\tfrac2m$; e così via. Una serie geometrica di ragione $\tfrac2m$.
+@ **The higher levels.** The nodes of the level above have at least $\tfrac m2$ children, hence are at most $\tfrac{2N}m\cdot\tfrac2m$; and so on. A geometric series of ratio $\tfrac2m$.
+---
+**La somma.** $\tfrac{2N}m\big(1+\tfrac2m+\tfrac4{m^2}+\dots\big)=\tfrac{2N}m\cdot\tfrac1{1-2/m}$.
+@ **The sum.** $\tfrac{2N}m\big(1+\tfrac2m+\tfrac4{m^2}+\dots\big)=\tfrac{2N}m\cdot\tfrac1{1-2/m}$.
+---
+**Con duecento.** Circa una divisione ogni cento inserimenti: quasi sempre basta riscrivere una foglia sola. $\square$
+@ **With two hundred.** About one division every hundred insertions: almost always it is enough to rewrite a single leaf. $\square$
+:::
+
+# domande
+::: domanda Perché le foglie sono in fila ¦ Why the leaves are in a row
+A che cosa servono i collegamenti da una foglia alla successiva?
+@ What are the links from one leaf to the next for?
+( ) A trovare più in fretta una chiave sola. | Per una chiave basta la discesa dalla radice.
+@ To find a single key faster. | For one key the descent from the root is enough.
+(x) A leggere un intervallo di chiavi senza risalire. | Si scende una volta e si prosegue di lato.
+@ To read an interval of keys without climbing back. | We go down once and go on sideways.
+( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
+@ To keep the tree balanced. | The balance comes from the divisions.
+:::
+::: domanda Un indice ignorato ¦ An ignored index
+C'è un indice sulla colonna `sesso`, e la macchina legge tutta la tabella lo stesso. Perché?
+@ There is an index on the column `sex`, and the machine reads the whole table all the same. Why?
+(x) Perché ogni valore riguarda circa metà delle righe. | Andarle a prendere una per una costerebbe più che leggere tutto.
+@ Because every value concerns about half of the rows. | Fetching them one by one would cost more than reading everything.
+( ) Perché gli indici funzionano soltanto sui numeri. | Funzionano su qualunque valore che si possa ordinare.
+@ Because indexes work only on numbers. | They work on any value that can be sorted.
+( ) Perché l'indice è rotto. | La scelta è ragionevole.
+@ Because the index is broken. | The choice is reasonable.
+:::
+::: domanda Stessa risposta, tempi diversi ¦ Same answer, different times
+Due domande equivalenti impiegano tempi molto diversi. Che cosa conviene guardare per primo?
+@ Two equivalent questions take very different times. What should be looked at first?
+( ) La versione del linguaggio. | La domanda è accettata in entrambe le forme.
+@ The version of the language. | The question is accepted in both forms.
+( ) La lunghezza del testo. | Il testo si legge in un istante.
+@ The length of the text. | The text is read in an instant.
+(x) Il piano di esecuzione, con `EXPLAIN`. | Dice quali indici si usano e quante righe si toccano.
+@ The query plan, with `EXPLAIN`. | It says which indexes are used and how many rows are touched.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un albero B+ cresce dalla radice, e le foglie restano tutte alla stessa profondità.
+@ A B+ tree grows from the root, and the leaves all stay at the same depth.
+- Con centinaia di chiavi per nodo, quattro letture trovano una riga fra miliardi.
+@ With hundreds of keys per node, four reads find a row among billions.
+- Un indice conviene quando le righe volute sono poche, e costa a ogni scrittura.
+@ An index pays when the wanted rows are few, and costs at every write.
+- La macchina stima, confronta piani equivalenti e sceglie; `EXPLAIN` lo mostra.
+@ The machine estimates, compares equivalent plans and chooses; `EXPLAIN` shows it.
+:::
+**Prima di questa lezione**: [Progettare le tabelle](unit:basi-di-dati-2), [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+@ **Before this lesson**: [Designing the tables](unit:basi-di-dati-2), [When memory sets the pace](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Transazioni](unit:basi-di-dati-4).
+@ **After this lesson**: [Transactions](unit:basi-di-dati-4).
+**Per approfondire**: R. Bayer ed E. McCreight, *Organization and Maintenance of Large Ordered Indexes*, 1972; M. Winand, *SQL Performance Explained*.
+@ **Further reading**: R. Bayer and E. McCreight, *Organization and Maintenance of Large Ordered Indexes*, 1972; M. Winand, *SQL Performance Explained*.

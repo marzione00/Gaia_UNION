@@ -685,3 +685,119 @@ def pianoequo(en):
     it.append(scritta(278, 238, T(en, 'canale pieno', 'channel full'), 'force4', 14, a='start', parte='c'))
     it.append(scritta(286, 36, T(en, 'parti uguali', 'equal shares'), 'force3', 14, a='start', parte='e'))
     return dict(w=420, h=294, items=it)
+
+
+@fig
+def filtri(en):
+    passi = [
+        ('FROM', '7', T(en, 'righe', 'rows'), 'force', 'f', 165),
+        ('JOIN', '7', T(en, 'righe più larghe', 'wider rows'), 'force', 'f', 165),
+        ('GROUP BY', '4', T(en, 'gruppi', 'groups'), 'force2', 'g', 130),
+        ('HAVING', '2', T(en, 'gruppi', 'groups'), 'force2', 'g', 80),
+        ('SELECT', '2', T(en, 'righe nuove', 'new rows'), 'force3', 's', 80),
+        ('ORDER BY', '2', T(en, 'in ordine', 'sorted'), 'force4', 'o', 80),
+    ]
+    it = []
+    for k, (nome, n, cosa, c, parte, w) in enumerate(passi):
+        y = 12 + k * 38
+        it.append(scritta(104, y + 20, nome, c, 16, a='end', parte=parte))
+        it.append(riquadro(120, y, w, 28, c, 2, parte=parte))
+        it.append(scritta(132, y + 20, n, c, 16, a='start', parte=parte))
+        it.append(scritta(120 + w + 10, y + 20, cosa, 'muted', 14, a='start'))
+        if k < 5:
+            it.append(freccia(60, y + 27, 60, y + 40, 'muted', 1.4))
+    return dict(w=420, h=240, items=it)
+
+
+@fig
+def spezzare(en):
+    it = []
+
+    def tabella(x, y, nomi, larghe, c, parte, chiavi=()):
+        px = x
+        for nome, w in zip(nomi, larghe, strict=True):
+            it.append(riquadro(px, y, w, 28, c, 2, parte=parte))
+            it.append(scritta(px + w / 2, y + 19, nome, c, 14, parte=parte))
+            if nome in chiavi:
+                it.append(linea(px + 8, y + 23, px + w - 8, y + 23, c=c, w=1.6, parte=parte))
+            px += w
+
+    m, n = T(en, 'matricola', 'id'), T(en, 'nome', 'name')
+    co, a, v = T(en, 'corso', 'course'), T(en, 'aula', 'room'), T(en, 'voto', 'grade')
+    tabella(38, 34, [m, n, co, a, v], [84, 62, 66, 66, 66], 'muted', 't', (m, co))
+    it.append(scritta(210, 22, T(en, 'una tabella, dati ripetuti', 'one table, repeated data'), 'muted', 14, parte='t'))
+    tabella(20, 134, [m, n], [84, 62], 'force', 's', (m,))
+    tabella(262, 134, [co, a], [66, 66], 'force2', 'c', (co,))
+    tabella(104, 204, [m, co, v], [84, 66, 62], 'force3', 'e', (m, co))
+    it.append(freccia(130, 66, 94, 130, 'force', 2, parte='s'))
+    it.append(freccia(282, 66, 320, 130, 'force2', 2, parte='c'))
+    it.append(freccia(206, 66, 210, 200, 'force3', 2, parte='e'))
+    it.append(linea(146, 204, 84, 164, c='force', w=1.4, dash=True, parte='k'))
+    it.append(linea(221, 204, 286, 164, c='force2', w=1.4, dash=True, parte='k'))
+    it.append(
+        scritta(210, 256, T(en, 'le colonne sottolineate sono chiavi', 'the underlined columns are keys'), 'muted', 14)
+    )
+    return dict(w=420, h=268, items=it)
+
+
+@fig
+def alberobi(en):
+    it = []
+
+    def blocco(x, y, chiavi, c, parte, lato=30):
+        for k, v in enumerate(chiavi):
+            it.append(riquadro(x + k * lato, y, lato, 30, c, 2, parte=parte))
+            it.append(scritta(x + (k + 0.5) * lato, y + 20, str(v), c, 15, parte=parte))
+
+    foglie = [[3, 5, 8], [12, 15, 18], [20, 25, 28], [30, 33, 40]]
+    blocco(165, 34, [12, 20, 30], 'force', 'r')
+    it.append(scritta(210, 24, T(en, 'radice: cartelli', 'root: signs'), 'force', 14, parte='r'))
+    for k, f in enumerate(foglie):
+        x = 10 + k * 104
+        scelta = k == 2
+        c, parte = ('force2', 'v') if scelta else ('muted', 'f')
+        it.append(freccia(165 + k * 30, 66, x + 45, 124, c, 2.6 if scelta else 1.4, parte=parte))
+        blocco(x, 128, f, c, parte)
+        if k < 3:
+            it.append(freccia(x + 91, 143, x + 103, 143, 'force3', 2, parte='l'))
+    it.append(
+        scritta(
+            210,
+            186,
+            T(en, 'foglie: tutte le chiavi, in fila', 'leaves: all the keys, in a row'),
+            'force3',
+            14,
+            parte='l',
+        )
+    )
+    it.append(scritta(270, 54, T(en, '20 ≤ 28 < 30', '20 ≤ 28 < 30'), 'force2', 15, a='start', parte='v'))
+    return dict(w=420, h=198, items=it)
+
+
+@fig
+def perduta(en):
+    it = []
+    ya, yb, yx = 44, 104, 164
+    it.append(scritta(14, ya + 5, 'T₁', 'force', 17, a='start', parte='a'))
+    it.append(scritta(14, yb + 5, 'T₂', 'force2', 17, a='start', parte='b'))
+    it.append(scritta(14, yx + 5, 'x', 'ax', 17, a='start', parte='x'))
+    for y in (ya, yb):
+        it.append(linea(40, y, 410, y, c='muted', w=1.2))
+    azioni = [
+        (84, ya, T(en, 'legge 100', 'reads 100'), 'force', 'a'),
+        (176, yb, T(en, 'legge 100', 'reads 100'), 'force2', 'b'),
+        (268, ya, T(en, 'scrive 150', 'writes 150'), 'force', 'a'),
+        (360, yb, T(en, 'scrive 70', 'writes 70'), 'force2', 'b'),
+    ]
+    for x, y, s, c, parte in azioni:
+        it.append(dict(t='circle', p=[x, y, 6], c=c, parte=parte))
+        it.append(scritta(x, y - 14, s, c, 14, parte=parte))
+        it.append(linea(x, y + 6, x, yx - 18, c=c, w=1.2, dash=True, parte=parte))
+    for x, v, c in ((84, '100', 'ax'), (176, '100', 'ax'), (268, '150', 'ax'), (360, '70', 'force4')):
+        it.append(scritta(x, yx + 5, v, c, 18, parte='x'))
+    it.append(
+        scritta(
+            210, 200, T(en, 'il più cinquanta è scomparso', 'the plus fifty has disappeared'), 'force4', 14, parte='x'
+        )
+    )
+    return dict(w=420, h=212, items=it)
