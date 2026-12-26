@@ -1,0 +1,15 @@
+{
+ "Quanto passa in una rete": "How much gets through a network",
+ "Cammini trovati": "Paths found",
+ "!passa": "flow",
+ "posto libero sul cammino": "free room on the path",
+ "capienza del taglio": "capacity of the cut",
+ "Nessun cammino ha più posto. Gli archi che escono dai nodi accesi sono pieni e portano in tutto {0}: di più è impossibile.": "No path has room left. The edges that leave the lit nodes are full and carry {0} in all: more is impossible.",
+ "Il cammino {0} ha posto per {1}, e percorre un arco al contrario: rimanda indietro una parte di ciò che ci passava.": "The path {0} has room for {1}, and goes along an edge backwards: it sends back part of what was passing there.",
+ "Il cammino {0} ha ancora posto per {1}: al prossimo passo si riempie.": "The path {0} still has room for {1}: at the next step it fills up.",
+ "taglio": null,
+ "indietro": null,
+ "scelto": null,
+ "preso": null,
+ "fatto": null
+}

@@ -310,6 +310,64 @@ export const LABORATORI = {
         ],
         apri: () => import('./tabelle.js')
     },
+    programma: {
+        nome: 'Programma',
+        galassia: 'informatica',
+        stazione: 'fondamenti-di-programmazione',
+        testo: 'Un piccolo Python eseguito una riga alla volta: i nomi, gli oggetti a cui puntano, le funzioni aperte.',
+        apri: () => import('./programma.js')
+    },
+    strutture: {
+        nome: 'Strutture dati',
+        galassia: 'informatica',
+        stazione: 'strutture-dati',
+        testo: 'Una tabella hash che si riempie, un albero che si tiene in pari, un mucchio, gruppi che si uniscono.',
+        banco: [
+            ['Tabella hash', 'strutture-dati-2'],
+            ['Albero di ricerca', 'strutture-dati-3'],
+            ['Mucchio', 'strutture-dati-4', 'mucchio'],
+            ['Gruppi che si uniscono', 'strutture-dati-4', 'gruppi']
+        ],
+        apri: () => import('./strutture.js')
+    },
+    ordina: {
+        nome: 'Ordinamenti',
+        galassia: 'informatica',
+        stazione: 'ordinamento-e-ricerca',
+        testo: 'Sei algoritmi un confronto alla volta, una gara sulla stessa fila, le domande che servono per ordinare tre elementi.',
+        banco: [
+            ['Passo per passo', 'ordinamento-e-ricerca-1'],
+            ['Quante domande servono', 'ordinamento-e-ricerca-2'],
+            ['La gara', 'ordinamento-e-ricerca-3', 'gara']
+        ],
+        apri: () => import('./ordina.js')
+    },
+    crescita: {
+        nome: 'Costi',
+        galassia: 'informatica',
+        stazione: 'costo-degli-algoritmi',
+        testo: 'Curve che crescono, i livelli di una ricorrenza, una lista che si allunga e ogni tanto si ricopia.',
+        banco: [
+            ['Curve di crescita', 'costo-degli-algoritmi-1'],
+            ['Una lista che si allunga', 'costo-degli-algoritmi-2'],
+            ['I livelli di una ricorrenza', 'costo-degli-algoritmi-3']
+        ],
+        apri: () => import('./crescita.js')
+    },
+    progetto: {
+        nome: 'Tecniche di progetto',
+        galassia: 'informatica',
+        stazione: 'progettazione-di-algoritmi',
+        testo: 'Impegni scelti con una regola golosa, tabelle di sottoproblemi, cammini con pesi negativi, flussi, un giro fra le città.',
+        banco: [
+            ['Impegni', 'progettazione-di-algoritmi-1'],
+            ['Tabella', 'progettazione-di-algoritmi-2'],
+            ['Cammini', 'progettazione-di-algoritmi-3', 'cammini'],
+            ['Flusso', 'progettazione-di-algoritmi-3', 'flusso'],
+            ['Giro', 'progettazione-di-algoritmi-4']
+        ],
+        apri: () => import('./progetto.js')
+    },
     ricorsione: {
         nome: 'Ricorsione',
         galassia: 'informatica',

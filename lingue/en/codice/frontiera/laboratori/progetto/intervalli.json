@@ -1,0 +1,20 @@
+{
+ "Più impegni possibile": "As many appointments as possible",
+ "chi finisce prima": "the one that ends first",
+ "chi comincia prima": "the one that starts first",
+ "chi dura meno": "the shortest one",
+ "Impegni guardati": "Appointments looked at",
+ "Si guarda per primo": "We look first at",
+ "presi finora": "taken so far",
+ "!quanti": "how many",
+ "!nessuno": "none",
+ "il massimo possibile": "the maximum possible",
+ "impegno {0} {1} {2}": null,
+ "Prevedi quali impegni sceglierà la regola, poi vai avanti.": "Predict which appointments the rule will choose, then move forward.",
+ "{0} va d’accordo con quelli già presi: entra.": "{0} is compatible with those already taken: it comes in.",
+ "{0} si sovrappone a {1}: resta fuori.": "{0} overlaps with {1}: it stays out.",
+ "preso": null,
+ "scartato": null,
+ "ora": null,
+ "contro": null
+}

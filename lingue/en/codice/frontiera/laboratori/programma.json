@@ -1,0 +1,17 @@
+{
+ "dati = [4, 7, 1]": "data = [4, 7, 1]",
+ "somma = 0": "total = 0",
+ "for x in dati:": "for x in data:",
+ "    somma = somma + x": "    total = total + x",
+ "!print(somma)": "print(total)",
+ "Una riga alla volta": "One line at a time",
+ "Righe eseguite": "Lines executed",
+ "Programma da eseguire": "Program to run",
+ "Cambia il programma": "Change the program",
+ "Esegui": "Run",
+ "Riga {0}, da rivedere: {1}.": "Line {0}, to be revised: {1}.",
+ "Da rivedere: {0}.": "To be revised: {0}.",
+ "Scritto a video: {0}": "Printed: {0}",
+ "Dopo seicento passi il programma gira ancora: la dimostrazione si ferma qui.": "After six hundred steps the program is still running: the demonstration stops here.",
+ "Programma": "Program"
+}

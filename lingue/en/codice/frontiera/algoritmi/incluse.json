@@ -1,0 +1,9 @@
+{
+ "{0} non si legge come numero intero": "{0} cannot be read as an integer",
+ "il massimo e il minimo di una raccolta vuota mancano": "an empty collection has no maximum and no minimum",
+ "{0} non si legge come numero": "{0} cannot be read as a number",
+ "{0} manca dalla lista": "{0} is missing from the list",
+ "la chiave {0} manca": "key {0} is missing",
+ "{0} non sa fare {1}": "{0} has no method {1}",
+ "testo": null
+}

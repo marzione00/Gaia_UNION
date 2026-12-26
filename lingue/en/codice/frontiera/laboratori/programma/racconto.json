@@ -1,0 +1,13 @@
+{
+ "Il programma si ferma alla riga {0}: {1}.": "The program stops at line {0}: {1}.",
+ "{0} finisce e restituisce {1}.": "{0} ends and returns {1}.",
+ "La proprietà promessa è vera: {0}": "The promised property is true: {0}",
+ "La proprietà promessa è falsa: {0}": "The promised property is false: {0}",
+ "Il programma è finito: nessuna riga resta da eseguire.": "The program has ended: no line is left to run.",
+ "La riga in evidenza è la prossima ad agire. Prevedi che cosa cambierà, poi vai avanti.": "The highlighted line is the next to act. Predict what will change, then move forward.",
+ "Comincia una chiamata di {0}: i suoi nomi vivono in uno spazio nuovo.": "A call of {0} begins: its names live in a new space.",
+ "Adesso {0}.": "Now {0}.",
+ "La riga ha scritto a video, e nessun nome è cambiato.": "The line has printed something, and no name has changed.",
+ "Si torna a chi aveva chiamato, con il valore appena ottenuto.": "We return to the caller, with the value just obtained.",
+ "Nessun nome è cambiato: si è scelta la strada da seguire.": "No name has changed: the road to follow has been chosen."
+}

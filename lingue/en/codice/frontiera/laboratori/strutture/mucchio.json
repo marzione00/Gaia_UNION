@@ -1,0 +1,17 @@
+{
+ "Il più piccolo sempre in cima": "The smallest always at the top",
+ "Confronti e scambi": "Comparisons and exchanges",
+ "Il mucchio è di nuovo in regola: in cima sta il più piccolo di quelli rimasti.": "The heap is in order again: at the top is the smallest of those left.",
+ "Ogni padre è al più quanto i suoi figli: il mucchio è in regola.": "Every parent is at most as large as its children: the heap is in order.",
+ "Esce {0}, il minimo. L’ultimo elemento prende il suo posto e dovrà scendere.": "{0} leaves, the minimum. The last element takes its place and will have to go down.",
+ "Entra {0}, in fondo alla lista. Se è più piccolo del padre dovrà salire.": "{0} comes in, at the end of the list. If it is smaller than its parent it will have to climb.",
+ "Il padre {0} supera il figlio {1}: si scambiano.": "Parent {0} is larger than child {1}: they are exchanged.",
+ "Il padre {0} e il figlio {1} sono già in ordine: ci si ferma.": "Parent {0} and child {1} are already in order: we stop.",
+ "usciti finora": "gone out so far",
+ "!elementi": "elements",
+ "!piani": "levels",
+ "!nessuno": "none",
+ "girato": null,
+ "trovato": null,
+ "nuovo": null
+}

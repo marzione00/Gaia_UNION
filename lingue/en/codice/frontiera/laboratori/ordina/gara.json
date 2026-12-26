@@ -1,0 +1,21 @@
+{
+ "Sei algoritmi, la stessa fila": "Six algorithms, the same row",
+ "a caso": "at random",
+ "già in ordine": "already in order",
+ "quasi in ordine": "almost in order",
+ "al contrario": "reversed",
+ "quattro valori soltanto": "four values only",
+ "il primo": "the first",
+ "quello in mezzo": "the middle one",
+ "uno a caso": "one at random",
+ "Fila": "Row",
+ "Perno": "Pivot",
+ "La parte chiara di ogni barra conta i confronti, quella scura gli spostamenti.": "The light part of every bar counts the comparisons, the dark one the moves.",
+ "n al quadrato": "n squared",
+ "n per il logaritmo in base due": "n times the base-two logarithm",
+ "tacca destra": null,
+ "tacca sinistra": null,
+ "Il lavoro più piccolo con {0} elementi: {1}. Cambia la fila, e guarda chi crolla.": "The least work with {0} elements: {1}. Change the row, and see who collapses.",
+ "elementi": "elements",
+ "vince": null
+}

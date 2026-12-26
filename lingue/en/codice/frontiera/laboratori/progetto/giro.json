@@ -1,0 +1,17 @@
+{
+ "Un giro che passa da tutte": "A tour through all of them",
+ "sempre alla più vicina": "always to the nearest",
+ "lungo l’albero minimo": "along the minimum tree",
+ "Incroci sciolti": "Crossings undone",
+ "Si parte andando": "We start by going",
+ "lunghezza del giro": "length of the tour",
+ "il giro più corto": "the shortest tour",
+ "in più": "in excess",
+ "citta {0}": null,
+ "Questo è il giro più corto: lo conferma la ricerca su tutti i sottoinsiemi di città.": "This is the shortest tour: the search over all the subsets of cities confirms it.",
+ "Nessuno scambio di due tratti accorcia più il giro, e un giro migliore esiste ancora: ci si è fermati in un minimo locale.": "No exchange of two stretches shortens the tour any more, and a better tour still exists: we have stopped in a local minimum.",
+ "Due tratti sono stati sostituiti con altri due più corti.": "Two stretches have been replaced by two shorter ones.",
+ "Il primo tentativo. Vai avanti per scambiare due tratti alla volta; tocca il piano per spostare la città più vicina.": "The first attempt. Move forward to exchange two stretches at a time; touch the plane to move the nearest city.",
+ "nuovo": null,
+ "partenza": null
+}

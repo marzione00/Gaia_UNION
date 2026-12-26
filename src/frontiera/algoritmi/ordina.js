@@ -16,7 +16,7 @@ export function fila(n, disposizione = 'caso', seme = 7) {
         scambia = (i, j) => ([v[i], v[j]] = [v[j], v[i]]);
     if (disposizione === 'rovesciata') return v.reverse();
     if (disposizione === 'ripetuta') return v.map(() => 1 + Math.floor(4 * r()));
-    if (disposizione === 'quasi')
+    if (disposizione === 'quasi' && n > 2)
         for (let k = 0; k < Math.max(1, Math.round(n / 8)); k++) {
             const i = Math.floor(r() * (n - 2));
             scambia(i, i + 1 + Math.floor(2 * r()));

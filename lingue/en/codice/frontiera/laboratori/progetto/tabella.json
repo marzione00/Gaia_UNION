@@ -1,0 +1,23 @@
+{
+ "Una casella per ogni sottoproblema": "One box for every subproblem",
+ "!nessuno": "none",
+ "Nessun oggetto, nessun valore: la prima riga vale zero.": "No object, no value: the first row is zero.",
+ "{0} pesa {1} e in {2} non entra: si copia la casella sopra, {3}.": "{0} weighs {1} and does not fit in {2}: the box above is copied, {3}.",
+ "Con {0} si arriva a {1}, senza a {2}: conviene prenderlo.": "With {0} we reach {1}, without it {2}: it pays to take it.",
+ "Con {0} si arriva a {1}, senza a {2}: conviene lasciarlo.": "With {0} we reach {1}, without it {2}: it pays to leave it.",
+ "Il valore migliore è {0}, con {1}.": "The best value is {0}, with {1}.",
+ "Due parole vuote sono già uguali: zero.": "Two empty words are already equal: zero.",
+ "Una delle due parole è vuota: servono {0} lettere da aggiungere o togliere.": "One of the two words is empty: letters to be added or removed, {0}.",
+ "Le lettere {0} e {1} sono uguali: si prende la diagonale così com’è, {2}.": "The letters {0} and {1} are equal: the diagonal is taken as it is, {2}.",
+ "Le lettere sono diverse: il più piccolo dei tre vicini, più uno, fa {0}.": "The letters are different: the smallest of the three neighbours, plus one, gives {0}.",
+ "Le due parole distano {0}.": "The two words are {0} apart.",
+ "Caselle riempite": "Boxes filled",
+ "Tocca una casella per vedere da quali altre viene.": "Touch a box to see which others it comes from.",
+ "testata destra": null,
+ "{0} Le caselle accese sono la strada della soluzione.": "{0} The lit boxes are the road of the solution.",
+ "La tabella è vuota. Vai avanti: ogni casella si ricava da quelle già scritte.": "The table is empty. Move forward: every box is obtained from those already written.",
+ "vuota": null,
+ "ora": null,
+ "fonte": null,
+ "via": null
+}

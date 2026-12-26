@@ -1,0 +1,17 @@
+{
+ "None": null,
+ "True": null,
+ "False": null,
+ "una lista o un dizionario come chiave": "a list or a dictionary as a key",
+ "{0} e {1} si possono confrontare soltanto con ==": "{0} and {1} can only be compared with ==",
+ "una potenza troppo grande per questo laboratorio": "a power too large for this laboratory",
+ "divisione per zero": "division by zero",
+ "{0} {1} {2} manca di significato": "{0} {1} {2} has no meaning",
+ "range vuole numeri interi": "range needs integers",
+ "range con passo zero": "range with step zero",
+ "{0} è senza lunghezza": "{0} has no length",
+ "{0} è senza elementi da percorrere": "{0} has no elements to go through",
+ "un posto è un numero intero: {0}": "a place is an integer: {0}",
+ "posto {0} fuori: gli elementi sono {1}": "place {0} is outside: the elements are {1}",
+ "inf": null
+}

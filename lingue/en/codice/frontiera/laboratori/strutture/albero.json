@@ -1,0 +1,21 @@
+{
+ "A sinistra i minori, a destra i maggiori": "Smaller on the left, larger on the right",
+ "Chiavi inserite": "Keys inserted",
+ "si tiene in pari": "keeps itself balanced",
+ "L’albero è vuoto. La prima chiave farà da radice.": "The tree is empty. The first key will be the root.",
+ "La chiave {0} è trovata. Nodi letti: {1}, e a ogni nodo si è abbandonato un intero ramo.": "Key {0} is found. Nodes read: {1}, and at every node a whole branch was abandoned.",
+ "La chiave {0} manca. Nodi letti: {1}, poi il ramo in cui starebbe è vuoto.": "Key {0} is missing. Nodes read: {1}, then the branch where it would be is empty.",
+ "La chiave {0} scende fino al suo posto. Confronti fatti: {1}.": "Key {0} goes down to its place. Comparisons made: {1}.",
+ "verso destra": "to the right",
+ "verso sinistra": "to the left",
+ "Entrata la chiave {0}, il nodo {1} pendeva di due piani: due rotazioni, l’ultima {2}, lo rimettono in pari.": "After key {0} came in, node {1} was leaning by two levels: two rotations, the last {2}, balance it again.",
+ "Entrata la chiave {0}, il nodo {1} pendeva di due piani: una rotazione {2} lo rimette in pari.": "After key {0} came in, node {1} was leaning by two levels: one rotation {2} balances it again.",
+ "confronti per trovarne una, in media": "comparisons to find one, on average",
+ "rotazioni fatte finora": "rotations made so far",
+ "!chiavi": "keys",
+ "!piani": "levels",
+ "trovato": null,
+ "qui": null,
+ "nuovo": null,
+ "girato": null
+}

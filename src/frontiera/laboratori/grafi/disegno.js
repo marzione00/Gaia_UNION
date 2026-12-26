@@ -7,6 +7,8 @@ const ALTO = 330,
     X = x => 34 + (x / 100) * (LARGO - 68),
     Y = y => 38 + (y / 100) * (ALTO - 80);
 
+/** Il cartellino di un peso si allarga con la sua scritta. */
+const largoPeso = peso => Math.max(24, 8 + 8.5 * String(peso).length);
 /** Dove scrivere accanto a un nodo: nel mezzo dello spazio più largo fra i suoi archi, di preferenza verso il basso. */
 function largo(G, posti, k) {
     const [x, y] = posti[k],
@@ -52,7 +54,7 @@ export function disegno(G, { arco = () => '', nodo = () => '', nota = () => '', 
                 sv(
                     'g',
                     { class: `peso ${arco(k)}` },
-                    sv('rect', { x: mx - 12, y: my - 11, width: 24, height: 22, rx: 6 }),
+                    sv('rect', { x: mx - largoPeso(peso) / 2, y: my - 11, width: largoPeso(peso), height: 22, rx: 6 }),
                     sv('text', { x: mx, y: my + 5 }, peso)
                 )
         };

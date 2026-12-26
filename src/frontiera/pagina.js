@@ -51,7 +51,7 @@ export class Frontiera {
         this.lab = null;
         this.stato = '';
         this.prima = null;
-        const [css, ...altri] = ['frontiera', 'discreta', 'sistemi'].map(nome => {
+        const [css, ...altri] = ['frontiera', 'discreta', 'sistemi', 'algoritmi'].map(nome => {
             const foglio = document.createElement('link');
             foglio.rel = 'stylesheet';
             foglio.href = `src/frontiera/${nome}.css`;

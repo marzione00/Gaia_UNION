@@ -1,0 +1,398 @@
+/* I laboratori sugli algoritmi (3.10.0): nomi e oggetti di un programma, strutture dati, ordinamenti, costi, tecniche di
+ * progetto. I colori di classi e gruppi sono quelli di discreta.css. */
+.lab-programma,
+.lab-strutture,
+.lab-ordina,
+.lab-crescita,
+.lab-progetto {
+    --t0: #8ab8ff;
+    --t1: #f0b45c;
+    --t2: #9fe0bf;
+    --t3: #d7a6ff;
+    --t4: #ff9c8a;
+    --t5: #7fd6e8;
+}
+:is(.lab-programma, .lab-strutture, .lab-ordina, .lab-crescita, .lab-progetto) .lab-piano:not(.da-toccare) {
+    cursor: default;
+}
+:is(.lab-programma, .lab-strutture, .lab-ordina, .lab-crescita, .lab-progetto) .lab-formula {
+    margin: 10px 0 0;
+    font-size: 16px;
+}
+.lab-piano text.centro {
+    text-anchor: middle;
+}
+/* programma */
+.lab-programma .lab-piano text {
+    font:
+        14px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #dfe7f5;
+}
+.lab-programma .lab-piano .nome-cornice,
+.lab-programma .lab-piano .tipo-oggetto {
+    font:
+        600 12.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #8c9ab2;
+    text-anchor: start;
+}
+.lab-programma .lab-piano .nome-cornice.attiva {
+    fill: var(--v);
+}
+.lab-programma .lab-piano .nome-variabile {
+    text-anchor: end;
+}
+.lab-programma .variabile rect,
+.lab-programma .cella-oggetto rect {
+    fill: #0f1a2f;
+    stroke: #4a5f86;
+    stroke-width: 1.3;
+}
+.lab-programma .variabile circle,
+.lab-programma .cella-oggetto circle {
+    fill: var(--v);
+}
+.lab-programma .variabile.nuova rect,
+.lab-programma .cella-oggetto.nuova rect {
+    fill: #2b2213;
+    stroke: var(--av);
+}
+.lab-programma .variabile.sotto {
+    opacity: 0.6;
+}
+.lab-programma .lab-piano .valore-variabile,
+.lab-programma .cella-oggetto text {
+    text-anchor: middle;
+}
+.lab-programma .lab-piano .cella-oggetto text.stretto {
+    font-size: 11.5px;
+}
+.lab-programma .lab-piano .cella-oggetto text.indice {
+    font-size: 11px;
+    fill: #8c9ab2;
+}
+.lab-programma .cella-vuota {
+    fill: none;
+    stroke: #4a5f86;
+    stroke-dasharray: 3 3;
+}
+.lab-programma .punta line {
+    stroke: #6f8fc4;
+    stroke-width: 1.6;
+}
+.lab-programma .punta path {
+    fill: #6f8fc4;
+}
+.lab-programma .punta.nuova line {
+    stroke: var(--av);
+}
+.lab-programma .punta.nuova path {
+    fill: var(--av);
+}
+.lab-programma .visite {
+    margin-left: 18px;
+    color: var(--av);
+    font:
+        600 13px Inter,
+        system-ui,
+        sans-serif;
+}
+/* strutture */
+.lab-piano .casella-hash {
+    fill: #0f1a2f;
+    stroke: #4a5f86;
+    stroke-width: 1.3;
+}
+.lab-piano .casella-hash.provata {
+    fill: #35211d;
+    stroke: var(--no);
+}
+.lab-piano .casella-hash.arrivo {
+    fill: #2b2213;
+    stroke: var(--av);
+}
+.lab-piano text.tacca.forte {
+    fill: var(--av);
+    font-weight: 700;
+}
+.lab-piano .chiave-hash rect,
+.lab-piano .cella-fila rect {
+    fill: #16294a;
+    stroke: #5b78ad;
+    stroke-width: 1.2;
+}
+.lab-piano .chiave-hash.nuova rect {
+    fill: var(--av);
+    stroke: var(--av);
+}
+.lab-piano :is(.chiave-hash, .cella-fila, .nodo-albero) text {
+    font:
+        600 14px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-piano .chiave-hash.nuova text {
+    fill: #08111f;
+}
+.lab-piano .cella-fila text.indice {
+    font-size: 11px;
+    font-weight: 400;
+    fill: #8c9ab2;
+}
+.lab-piano .ramo-albero {
+    stroke: #4a5f86;
+    stroke-width: 1.8;
+}
+.lab-piano .ramo-albero.qui {
+    stroke: var(--v);
+    stroke-width: 3;
+}
+.lab-piano .nodo-albero circle {
+    fill: #16294a;
+    stroke: #7f93b8;
+    stroke-width: 1.6;
+}
+.lab-piano .nodo-albero text.stretto {
+    font-size: 11.5px;
+}
+.lab-piano .nodo-albero.qui circle {
+    fill: #1d3a68;
+    stroke: var(--v);
+    stroke-width: 2.4;
+}
+.lab-piano :is(.nodo-albero, .cella-fila).nuovo :is(circle, rect) {
+    fill: #4a3718;
+    stroke: var(--av);
+    stroke-width: 2.4;
+}
+.lab-piano :is(.nodo-albero, .cella-fila).girato :is(circle, rect) {
+    fill: #4a241d;
+    stroke: var(--no);
+    stroke-width: 2.4;
+}
+.lab-piano :is(.nodo-albero, .cella-fila).trovato :is(circle, rect) {
+    fill: #1c4433;
+    stroke: var(--ok);
+    stroke-width: 2.4;
+}
+.lab-piano .nodo-albero.cima-gruppo circle {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+/* ordinamenti */
+.lab-piano .colonna-fila {
+    fill: #2b3f63;
+}
+.lab-piano .colonna-fila.zona {
+    fill: #5b78ad;
+}
+.lab-piano .colonna-fila.fermo {
+    fill: #4f8f74;
+}
+.lab-piano .colonna-fila:is(.guarda, .conta) {
+    fill: var(--av);
+}
+.lab-piano .colonna-fila:is(.scambia, .scrivi) {
+    fill: var(--no);
+}
+.lab-piano .barra-gara .confronti {
+    fill: #5b78ad;
+}
+.lab-piano .barra-gara .spostamenti {
+    fill: #35507f;
+}
+.lab-piano .barra-gara.vince .confronti {
+    fill: #5fae8d;
+}
+.lab-piano .barra-gara.vince .spostamenti {
+    fill: #396e58;
+}
+.lab-piano .barra-gara.vince text {
+    fill: var(--ok) !important;
+}
+.lab-piano :is(.domanda-ordine ellipse, .foglia-ordine rect) {
+    fill: #121f38;
+    stroke: #5b78ad;
+    stroke-width: 1.5;
+}
+.lab-piano .domanda-ordine.qui ellipse {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+.lab-piano .foglia-ordine.qui rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+}
+.lab-piano :is(.domanda-ordine, .foglia-ordine) text {
+    font:
+        600 12.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+/* costi */
+.lab-piano .curva-crescita {
+    fill: none;
+    stroke: var(--t);
+    stroke-width: 2.8;
+}
+.lab-piano text.nome-curva {
+    font:
+        600 13.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: var(--t);
+    text-anchor: end;
+}
+.lab-curve .lab-spunta {
+    color: var(--t);
+}
+.lab-piano .conto-livello {
+    font:
+        13.5px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #dfe7f5;
+    text-anchor: start;
+}
+.lab-piano .livello {
+    fill: #35507f;
+}
+.lab-piano .livello.massimo {
+    fill: #6f9ae0;
+}
+.lab-piano .colonna-costo {
+    fill: #5b78ad;
+}
+.lab-piano .colonna-costo.copia {
+    fill: #b7695c;
+}
+.lab-piano .media-costo {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2.6;
+}
+/* tecniche di progetto */
+.lab-piano .impegno rect {
+    fill: #16294a;
+    stroke: #5b78ad;
+    stroke-width: 1.4;
+}
+.lab-piano .impegno text {
+    font:
+        600 13.5px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .impegno.preso rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+}
+.lab-piano .impegno.scartato {
+    opacity: 0.45;
+}
+.lab-piano .impegno.ora {
+    opacity: 1;
+}
+.lab-piano .impegno.ora rect {
+    stroke-width: 3;
+}
+.lab-piano .impegno.ora.scartato rect {
+    fill: #35211d;
+    stroke: var(--no);
+}
+.lab-piano .impegno.contro rect {
+    stroke: var(--av);
+    stroke-width: 3;
+}
+.lab-piano .testata {
+    font:
+        600 14px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #c6d0e0;
+    text-anchor: middle;
+}
+.lab-piano .testata.destra {
+    text-anchor: end;
+}
+.lab-piano .casella-tab rect {
+    fill: #121f38;
+    stroke: #33466a;
+}
+.lab-piano .casella-tab.vuota rect {
+    fill: none;
+    stroke-dasharray: 3 3;
+}
+.lab-piano .casella-tab text {
+    font:
+        14px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #dfe7f5;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-piano .casella-tab.ora rect {
+    fill: #4a3718;
+    stroke: var(--av);
+    stroke-width: 2;
+}
+.lab-piano .casella-tab.fonte rect {
+    fill: #1d3a68;
+    stroke: var(--v);
+    stroke-width: 2;
+}
+.lab-piano .casella-tab.via rect {
+    fill: #1c4433;
+    stroke: var(--ok);
+    stroke-width: 2;
+}
+.lab-piano g.arco.indietro line {
+    stroke: var(--no);
+    stroke-width: 4;
+    stroke-dasharray: 6 4;
+}
+.lab-piano g.arco.indietro path {
+    fill: var(--no);
+}
+.lab-piano g.arco.taglio line {
+    stroke: var(--ok);
+    stroke-width: 4.4;
+}
+.lab-piano g.arco.taglio path {
+    fill: var(--ok);
+}
+.lab-piano .peso.taglio text {
+    fill: var(--ok);
+}
+.lab-piano .peso.indietro text {
+    fill: var(--no);
+}
+.lab-piano .tratto-giro {
+    stroke: #7fa4e0;
+    stroke-width: 2.4;
+}
+.lab-piano .tratto-giro.nuovo {
+    stroke: var(--av);
+    stroke-width: 3.6;
+}
+.lab-piano .citta {
+    fill: #eef2f8;
+    stroke: #0b1424;
+    stroke-width: 2;
+}
+.lab-piano .citta.partenza {
+    fill: var(--ok);
+}

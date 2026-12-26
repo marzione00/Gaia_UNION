@@ -90,7 +90,7 @@ class Esecuzione {
                 cornici: this.pila.map(c => ({
                     nome: c.nome,
                     variabili: [...c.variabili]
-                        .filter(([, x]) => !(x instanceof Funzione))
+                        .filter(([, x]) => typeof x !== 'function' && !(x instanceof Funzione))
                         .map(([n, x]) => [n, this.mostra(x, oggetti)])
                 })),
                 uscita: this.uscita,
