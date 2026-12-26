@@ -81,7 +81,6 @@ $$\parte{m}{q_{t+1}}=\parte{l}{\delta}\big(\parte{m}{q_t},\parte{i}{x_t}\big)\qq
 
 | $o$ | $00$ | $01$ | $10$ | $11$ |
 |---|---|---|---|---|
-
 | risultato | $a+b$ | $a-b$ | $a\land b$ | $a\lor b$ |
 
 Dentro, i quattro risultati si calcolano tutti insieme e una scelta a quattro ingressi, comandata da $o$, ne lascia passare uno. Sembra uno spreco, e fa risparmiare tempo: nessuno deve aspettare di sapere quale servirà.

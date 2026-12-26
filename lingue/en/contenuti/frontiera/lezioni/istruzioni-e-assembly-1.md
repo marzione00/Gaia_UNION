@@ -62,11 +62,8 @@ The processor repeats the same cycle for ever. It **reads** the bytes at address
 | `mov a, b` | copies $b$ into $a$ |
 | `add a, b` and `sub a, b` | $a\leftarrow a+b$, $\;a\leftarrow a-b$ |
 | `imul a, b` | $a\leftarrow a\cdot b$, the low $64$ bits |
-
 | `inc a`, `dec a`, `neg a` | $a+1$, $\;a-1$, $\;-a$ |
-
 | `and`, `or`, `xor`, `not` | the logical operations, bit by bit |
-
 | `shl a, k`, `sar a, k` | shifts by $k$ places: times $2^k$, divided by $2^k$ |
 | `lea a, [b + 2*c + 5]` | calculates $b+2c+5$ and puts it in $a$; the number before $c$ is $1,2,4$ or $8$ |
 

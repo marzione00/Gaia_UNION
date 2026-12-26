@@ -162,7 +162,7 @@ def pezzi(righe, da, avvisi):
         elif t == 'formula':
             yield t, lato(riga, 0), punto(lato(riga, 1))
         elif riga.startswith('= '):
-            yield 'paragrafo', lato(riga[2:], 0), punto(lato(riga[2:], 1))
+            yield tipo(riga[2:]), lato(riga[2:], 0), punto(lato(riga[2:], 1))
         elif seguente.startswith('@ '):
             yield t, lato(riga, 0), versione_inglese(t, riga, seguente[2:])
             i += 1
