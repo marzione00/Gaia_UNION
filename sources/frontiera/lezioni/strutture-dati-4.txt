@@ -1,0 +1,328 @@
+unit: strutture-dati-4
+titolo: Una struttura per ogni lavoro ¦ A structure for every job
+sottotitolo: Il più urgente, il gruppo di appartenenza, l'ultimo usato, il prefisso: quattro domande e quattro forme su misura ¦ The most urgent, the group one belongs to, the last used, the prefix: four questions and four made-to-measure shapes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il prossimo paziente ¦ The next patient
+In un pronto soccorso arrivano persone con urgenze diverse. In ogni momento serve sapere chi è il **più urgente**, e soltanto quello: l'ordine degli altri cambierà ancora. Un elenco ordinato farebbe troppo lavoro, un elenco qualunque troppo poco. C'è una struttura che tiene in ordine quel tanto che basta?
+@ In an emergency department people arrive with different urgencies. At every moment we need to know who is the **most urgent**, and only that one: the order of the others will still change. A sorted list would do too much work, any old list too little. Is there a structure that keeps just enough order?
+:::
+La domanda vale in generale. Una struttura che risponde a tutto paga per tutto. Quando il programma fa **una** domanda sola, conviene una struttura costruita per quella. Questa lezione ne presenta quattro.
+@ The question holds in general. A structure that answers everything pays for everything. When the program asks **one** question only, a structure built for that one pays. This lesson presents four.
+
+# idea
+::: idea Un torneo che ricorda solo il vincitore ¦ A tournament that remembers only the winner
+Alla fine di un torneo a eliminazione si conosce il campione. Chi sia il secondo resta incerto: potrebbe aver perso al primo turno proprio contro il campione. Le partite hanno prodotto un ordine **parziale**: ognuno è più debole di chi lo ha battuto. Se il campione si ritira, bastano poche partite, lungo la sua strada, per trovare il nuovo.
+@ At the end of a knockout tournament the champion is known. Who is second remains uncertain: he could have lost in the first round precisely against the champion. The matches have produced a **partial** order: everyone is weaker than whoever beat him. If the champion withdraws, a few matches, along his road, are enough to find the new one.
+:::
+Il **mucchio**, in inglese *heap*, è questo torneo tenuto sempre aggiornato. In cima il più piccolo, sotto ogni nodo due più grandi, e nessuna promessa fra fratelli.
+@ The **heap** is this tournament always kept up to date. On top the smallest, under every node two larger ones, and no promise between siblings.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In un torneo le partite si giocano tutte all'inizio. Nel mucchio gli arrivi continuano, e ognuno gioca soltanto contro chi incontra salendo.
+@ In a tournament the matches are all played at the beginning. In the heap arrivals continue, and each plays only against those met while going up.
+- Un giocatore ha una forza che cambia da un giorno all'altro. Qui il confronto dà sempre la stessa risposta, ed è ciò che permette di non rigiocare.
+@ A player has a strength that changes from one day to the next. Here the comparison always gives the same answer, and this is what allows us not to play again.
+
+# esperimento
+::: previsione Dove può stare il massimo ¦ Where the maximum can be
+In un mucchio con il **minimo** in cima ci sono $15$ numeri diversi, su quattro piani pieni. In quanti posti può trovarsi il numero più grande?
+@ In a heap with the **minimum** on top there are $15$ different numbers, on four full levels. In how many places can the largest number be?
+( ) In uno solo, l'ultimo.
+@ In one only, the last.
+( ) In quattordici: ovunque tranne in cima.
+@ In fourteen: anywhere except on top.
+(x) In otto.
+@ In eight.
+( ) In due.
+@ In two.
+>>> esito
+Il massimo non può avere figli, che dovrebbero essere più grandi di lui. Sta quindi fra i nodi senza figli, che nell'ultimo piano sono otto, e può stare in uno qualunque di essi. Un mucchio risponde subito «chi è il minimo?» e per il massimo deve guardare metà dei nodi.
+@ The maximum cannot have children, which would have to be larger than it. So it lies among the nodes without children, which on the last level are eight, and can be in any of them. A heap answers "who is the minimum?" at once and for the maximum must look at half the nodes.
+:::
+::: laboratorio strutture
+{"vista":"mucchio","scelte":[{"nome":"⟦arrivi e partenze¦arrivals and departures⟧","mosse":[9,5,7,2,8,"togli",3,"togli"]},{"nome":"⟦tutti in salita¦all going up⟧","mosse":[7,6,5,4,3,2,1]},{"nome":"⟦ordinare con il mucchio¦sorting with the heap⟧","mosse":[4,1,3,2,"togli","togli","togli","togli"]}]}
+---
+Guarda insieme l'albero e la fila di caselle: il figlio di sinistra del posto $k$ sta in $2k+1$. Quando si toglie il minimo, chi prende il suo posto, e perché proprio l'ultimo?
+@ Look at the tree and the row of boxes together: the left child of place $k$ is at $2k+1$. When the minimum is removed, who takes its place, and why precisely the last?
+:::
+Togliendo la cima l'albero deve perdere un nodo, e l'unico che si può togliere senza lasciare buchi è l'ultimo. Lo si mette in cima e lo si fa scendere, scambiandolo ogni volta con il **minore** dei due figli.
+@ Removing the top, the tree must lose a node, and the only one that can be removed without leaving gaps is the last. We put it on top and make it go down, exchanging it each time with the **smaller** of its two children.
+
+# formalismo
+::: definizione Mucchio ¦ Heap
+Un **mucchio** è un array $v$ di lunghezza $n$ in cui $v[k]\le v[2k+1]$ e $v[k]\le v[2k+2]$, ogni volta che quei posti esistono. Si legge come un albero riempito piano per piano, da sinistra a destra.
+@ A **heap** is an array $v$ of length $n$ in which $v[k]\le v[2k+1]$ and $v[k]\le v[2k+2]$, whenever those places exist. It is read as a tree filled level by level, from left to right.
+:::
+::: lettura Un albero senza frecce ¦ A tree without arrows
+{{fig:mucchiofila}}
+---
+$$\parte{g}{\Bigl\lfloor\frac{k-1}2\Bigr\rfloor}\;\longleftarrow\;\parte{k}{k}\;\longrightarrow\;\parte{f}{2k+1,\;2k+2}$$
+[k] $k$ : un posto della fila, contando da zero
+@ a place in the row, counting from zero
+[g] $\lfloor\tfrac{k-1}2\rfloor$ : il posto del genitore: si calcola, e nessuna freccia va conservata
+@ the place of the parent: it is calculated, and no arrow has to be stored
+[f] $2k+1$ : i posti dei due figli
+@ the places of the two children
+:::
+L'albero ha $\lfloor\log_2n\rfloor+1$ piani, sempre: la forma è fissata da $n$. Aggiungere vuol dire mettere in fondo e far salire; togliere il minimo, mettere l'ultimo in cima e far scendere. Entrambe costano al più circa $\log_2n$ scambi.
+@ The tree always has $\lfloor\log_2n\rfloor+1$ levels: the shape is fixed by $n$. Adding means putting at the end and letting it rise; removing the minimum, putting the last on top and letting it sink. Both cost at most about $\log_2n$ exchanges.
+::: definizione Insiemi che si uniscono ¦ Sets that merge
+Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `trova(x)` dice il rappresentante del gruppo di $x$; `unisci(x, y)` fonde due gruppi. Ogni gruppo è un albero in cui ciascuno indica il proprio genitore e la radice è il rappresentante.
+@ A **union-find** structure keeps a division of $n$ objects into groups. `find(x)` says the representative of the group of $x$; `union(x, y)` merges two groups. Every group is a tree in which each points to its parent and the root is the representative.
+:::
+Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appende sotto quella del più grande. Salendo a cercare la radice, ogni nodo incontrato si **riattacca** direttamente a lei.
+@ Two devices keep it low. The root of the **smaller** group is hung under that of the larger. While climbing to look for the root, every node met is **reattached** directly to it.
+::: laboratorio strutture
+{"vista":"gruppi","nomi":"ABCDEFGH","legami":["AB","CD","EF","GH","AC","EG","AE"],"scelte":[{"nome":"⟦come capita¦as it comes⟧","basso":false,"accorcia":false,"legami":["BA","CB","DC","ED","FE","GF","HG"]},{"nome":"⟦il piccolo sotto il grande¦the small under the large⟧","basso":true,"accorcia":false},{"nome":"⟦accorciando la strada¦shortening the road⟧","basso":true,"accorcia":true}]}
+---
+Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero?
+@ In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become?
+:::
+::: legge Gli alberi dei gruppi sono bassi ¦ The trees of the groups are low
+Appendendo sempre il gruppo più piccolo sotto il più grande, un nodo dista dalla radice al più $\log_2n$.
+@ Always hanging the smaller group under the larger, a node lies at a distance of at most $\log_2n$ from the root.
+:::
+Le quattro domande e le loro strutture:
+@ The four questions and their structures:
+| Domanda | Struttura | Costo |
+@ | Question | Structure | Cost |
+|---|---|---|
+| chi è il minimo? | mucchio | leggere $1$, cambiare $\log_2n$ |
+@ | who is the minimum? | heap | reading $1$, changing $\log_2n$ |
+| $x$ e $y$ sono nello stesso gruppo? | unisci e trova | quasi $1$ |
+@ | are $x$ and $y$ in the same group? | union-find | almost $1$ |
+| chi non si usa da più tempo? | tabella hash e lista doppia | $1$ in media |
+@ | who has gone unused the longest? | hash table and double list | $1$ on average |
+| quali parole cominciano così? | albero di prefissi | la lunghezza del prefisso |
+@ | which words begin like this? | prefix tree | the length of the prefix |
+::: approfondimento Una funzione che cresce quasi mai ¦ A function that almost never grows
+L'idea dei gruppi collegati alla radice è del $1964$, di Bernard Galler e Michael Fischer. I programmatori aggiunsero presto i due accorgimenti, perché funzionavano benissimo, senza sapere quanto. Ci vollero undici anni. Nel $1975$ Robert Tarjan dimostrò che il costo medio di un'operazione cresce come l'inversa della funzione di Ackermann: una funzione che vale al più $4$ per qualunque numero di oggetti si possa mai mettere in un calcolatore, e che eppure tende all'infinito. Sembrava un difetto della dimostrazione, e qualcuno cercò di abbassarla fino a una costante. Nel $1989$ si provò che è impossibile: nessuna struttura può fare meglio. Un programma di dieci righe nasconde una delle funzioni più lente della matematica.
+@ The idea of groups connected to the root dates from $1964$, by Bernard Galler and Michael Fischer. Programmers soon added the two devices, because they worked very well, without knowing how well. It took eleven years. In $1975$ Robert Tarjan proved that the average cost of an operation grows like the inverse of the Ackermann function: a function worth at most $4$ for any number of objects that could ever be put in a computer, and which nevertheless tends to infinity. It looked like a defect of the proof, and some tried to lower it to a constant. In $1989$ it was proved impossible: no structure can do better. A ten-line program hides one of the slowest functions in mathematics.
+:::
+
+# dimostrazione
+**La cima è il minimo.** Da ogni posto $k>0$ si sale al genitore, che è minore o uguale, e il cui indice è più piccolo. Dopo un numero finito di passi si arriva a $0$: $v[0]\le v[k]$. $\square$
+@ **The top is the minimum.** From every place $k>0$ we climb to the parent, which is smaller or equal, and whose index is smaller. After a finite number of steps we get to $0$: $v[0]\le v[k]$. $\square$
+**Far salire ripara tutto.** Dopo aver messo $x$ in fondo l'unica relazione che può mancare è quella fra $x$ e il suo genitore $p$. Se $x<p$ si scambiano. L'altro figlio di quel posto era $\ge p>x$: a posto. Sotto, $p$ ha come figli quelli che prima erano di $x$, e che stavano già sotto $p$. L'unica relazione dubbia è ora un piano più su, e in cima finisce. $\square$
+@ **Rising repairs everything.** After putting $x$ at the end the only relation that can be missing is that between $x$ and its parent $p$. If $x<p$ they are exchanged. The other child of that place was $\ge p>x$: fine. Below, $p$ has as children those that were of $x$ before, and that were already under $p$. The only doubtful relation is now one level up, and at the top it ends. $\square$
+**I gruppi restano bassi.** Un nodo $x$ si allontana dalla radice di un passo soltanto quando il suo gruppo si appende sotto uno grande almeno quanto lui: il gruppo di $x$ almeno raddoppia. Partendo da $1$ e senza superare $n$, può raddoppiare al più $\log_2n$ volte. $\square$
+@ **The groups stay low.** A node $x$ moves one step away from the root only when its group is hung under one at least as large: the group of $x$ at least doubles. Starting from $1$ and without exceeding $n$, it can double at most $\log_2n$ times. $\square$
+
+# esempi
+::: esempio Le ultime cento pagine ¦ The last hundred pages
+Un programma tiene in memoria le ultime $100$ pagine viste. Quando ne serve una nuova e il posto è finito, si butta quella che **non si usa da più tempo**. Come si fa in un numero fisso di passi?
+@ A program keeps in memory the last $100$ pages seen. When a new one is needed and there is no room left, we throw away the one **unused for the longest time**. How is it done in a fixed number of steps?
+**La lista.** Le pagine stanno in una lista con le frecce nei due sensi: in testa l'ultima usata, in coda la più vecchia. Togliere un nodo di cui si ha l'indirizzo cambia due frecce, e così rimetterlo in testa.
+@ **The list.** The pages lie in a list with arrows both ways: at the head the last used, at the tail the oldest. Removing a node whose address is known changes two arrows, and so does putting it back at the head.
+**La tabella.** Per avere l'indirizzo, una tabella hash associa a ogni nome il suo nodo.
+@ **The table.** To have the address, a hash table associates its node with every name.
+**Insieme.** La lista da sola saprebbe chi buttare e perderebbe tempo a cercare; la tabella da sola il contrario. Unite, fanno entrambe le cose. Quasi tutte le strutture su misura sono due strutture semplici che si coprono i difetti.
+@ **Together.** The list alone would know whom to throw away and would waste time searching; the table alone the opposite. United, they do both. Almost all made-to-measure structures are two simple structures that cover each other's defects.
+:::
+::: esempio Completare mentre si scrive ¦ Completing while one types
+Un telefono deve proporre le parole che cominciano con «ma» fra duecentomila. Che cosa cambia mettendo le parole in un albero in cui ogni freccia è una lettera?
+@ A phone must suggest the words that begin with "ma" among two hundred thousand. What changes if the words are put in a tree in which every arrow is a letter?
+**La discesa.** Dalla radice si segue `m`, poi `a`: due passi. Tutte le parole cercate sono sotto quel nodo.
+@ **The descent.** From the root we follow `m`, then `a`: two steps. All the words looked for are under that node.
+**Il costo.** Dipende dalla lunghezza di ciò che si è scritto. Il numero di parole nel vocabolario è indifferente.
+@ **The cost.** It depends on the length of what has been typed. The number of words in the dictionary makes no difference.
+**In più.** Ogni nodo può ricordare le tre parole più frequenti del suo ramo: la proposta è pronta appena si arriva.
+@ **In addition.** Every node can remember the three most frequent words of its branch: the suggestion is ready as soon as we arrive.
+:::
+Il programma usa le due strutture della lezione. Con i gruppi costruisce un labirinto: abbatte un muro a caso soltanto se separa due zone ancora divise. Con un mucchio di dieci posti trova i dieci numeri più grandi fra un milione che passano una volta sola.
+@ The program uses the two structures of the lesson. With the groups it builds a maze: it knocks down a random wall only if it separates two areas still divided. With a heap of ten places it finds the ten largest numbers among a million that go by only once.
+```python Un labirinto e un podio ¦ A maze and a podium
+import heapq
+import random
+from math import log
+
+def ⟦radice¦root⟧(p, x):
+    while p[x] != x:
+        p[x] = p[p[x]]
+        x = p[x]
+    return x
+
+def ⟦labirinto¦maze⟧(⟦righe¦rows⟧, ⟦colonne¦columns⟧):
+    n = ⟦righe¦rows⟧ * ⟦colonne¦columns⟧
+    p, ⟦aperti¦open_walls⟧ = list(range(n)), set()
+    ⟦muri¦walls⟧ = [(x, x + 1) for x in range(n) if (x + 1) % ⟦colonne¦columns⟧]
+    ⟦muri¦walls⟧ += [(x, x + ⟦colonne¦columns⟧) for x in range(n - ⟦colonne¦columns⟧)]
+    random.shuffle(⟦muri¦walls⟧)
+    for a, b in ⟦muri¦walls⟧:
+        ra, rb = ⟦radice¦root⟧(p, a), ⟦radice¦root⟧(p, b)
+        if ra != rb:
+            p[ra] = rb
+            ⟦aperti¦open_walls⟧.add((a, b))
+    return ⟦aperti¦open_walls⟧
+
+random.seed(1964)
+R, C = 6, 15
+⟦aperti¦open_walls⟧ = ⟦labirinto¦maze⟧(R, C)
+print(" " + "_" * (2 * C - 1))
+for r in range(R):
+    x = range(r * C, r * C + C)
+    print("|" + "".join((" " if (k, k + C) in ⟦aperti¦open_walls⟧ else "_") + (" " if (k, k + 1) in ⟦aperti¦open_walls⟧ else "|") for k in x))
+print("⟦muri abbattuti¦walls knocked down⟧:", len(⟦aperti¦open_walls⟧))
+
+n, k, ⟦cambi¦changes⟧ = 1_000_000, 10, 0
+⟦podio¦podium⟧ = []
+for _ in range(n):
+    x = random.random()
+    if len(⟦podio¦podium⟧) < k:
+        heapq.heappush(⟦podio¦podium⟧, x)
+    elif x > ⟦podio¦podium⟧[0]:
+        heapq.heapreplace(⟦podio¦podium⟧, x)
+    else:
+        continue
+    ⟦cambi¦changes⟧ += 1
+print("⟦cambi¦changes⟧:", ⟦cambi¦changes⟧, " ⟦attesi¦expected⟧:", round(k * (1 + log(n / k))))
+>>> uscita
+ _____________________________
+|_   _| |_    | | |  _ _ _|_  |
+|_   _ _   _|_|  _  |   |  _ _|
+|    _| |   |_   _|  _|_| | | |
+| |_|_  |_| |_ _| |  _   _| | |
+| |_   _ _   _     _ _|_ _   _|
+|_|_ _ _|_ _|_ _|_ _|_ _ _ _ _|
+⟦muri abbattuti: 89¦walls knocked down: 89⟧
+⟦cambi: 146  attesi: 125¦changes: 146  expected: 125⟧
+```
+Novanta stanze, ottantanove muri abbattuti: il labirinto è un albero, e fra due stanze c'è una sola strada. Il podio cambia meno di centocinquanta volte in un milione di arrivi, perché superare i dieci migliori diventa sempre più raro.
+@ Ninety rooms, eighty-nine walls knocked down: the maze is a tree, and between two rooms there is a single road. The podium changes fewer than a hundred and fifty times in a million arrivals, because beating the ten best becomes rarer and rarer.
+
+# errori
+::: errore Leggere un mucchio come un elenco ordinato ¦ Reading a heap as a sorted list
+$[1,5,2,9,6,3]$ è un mucchio, e il terzo elemento è più piccolo del secondo. È garantito soltanto il primo posto. Per avere tutto in ordine bisogna togliere il minimo $n$ volte.
+@ $[1,5,2,9,6,3]$ is a heap, and the third element is smaller than the second. Only the first place is guaranteed. To have everything in order the minimum must be removed $n$ times.
+:::
+::: errore Usare il mucchio sbagliato per il podio ¦ Using the wrong heap for the podium
+Per tenere i dieci **più grandi** serve un mucchio con il **minimo** in cima: è il decimo del podio, quello da battere e da mandare via.
+@ To keep the ten **largest** we need a heap with the **minimum** on top: it is the tenth on the podium, the one to beat and to send away.
+:::
+::: errore Voler dividere i gruppi ¦ Wanting to split the groups
+Unisci e trova sa soltanto unire. Se i legami si possono anche rompere serve un'altra struttura, molto più complicata. Prima di sceglierla si controlla se basta leggere gli eventi al contrario: una rottura vista all'indietro è un'unione.
+@ Union-find can only merge. If links can also be broken another structure is needed, much more complicated. Before choosing it we check whether it is enough to read the events backwards: a break seen in reverse is a union.
+:::
+
+# esercizi
+::: esercizio Mucchio o no ¦ Heap or not [base]
+Quali di queste file sono mucchi con il minimo in cima: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Dove sono i figli del posto $2$ nella prima?
+@ Which of these rows are heaps with the minimum on top: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Where are the children of place $2$ in the first?
+>>> soluzione
+**La prima.** $2\le4,3$; $4\le7,5$; $3\le9$: sì.
+@ **The first.** $2\le4,3$; $4\le7,5$; $3\le9$: yes.
+---
+**Le altre.** Nella seconda il posto $1$ ha $6$ e un figlio $5$: no. La terza sì, perché la relazione ammette l'uguale.
+@ **The others.** In the second place $1$ has $6$ and a child $5$: no. The third yes, because the relation admits equality.
+---
+**I figli.** Posti $5$ e $6$: c'è soltanto il primo, con $9$.
+@ **The children.** Places $5$ and $6$: only the first exists, with $9$.
+:::
+::: esercizio Quanti gruppi ¦ How many groups [base]
+Otto persone, e i legami $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. Quanti gruppi restano? Quale legame era inutile? Quanti altri ne servono, al minimo, per unire tutti?
+@ Eight people, and the links $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. How many groups remain? Which link was useless? How many more are needed, at least, to unite everybody?
+>>> soluzione
+**I gruppi.** $\{A,B,C,D\}$, $\{E,F,G\}$, $\{H\}$: tre.
+@ **The groups.** $\{A,B,C,D\}$, $\{E,F,G\}$, $\{H\}$: three.
+---
+**Il legame inutile.** $AD$: quando arriva i due sono già insieme. Infatti $8-5=3$, con cinque unioni vere.
+@ **The useless link.** $AD$: when it arrives the two are already together. Indeed $8-5=3$, with five true unions.
+---
+**Ne servono.** Due: ogni unione toglie un gruppo.
+@ **Needed.** Two: every union removes a group.
+:::
+::: esercizio Tre posti in memoria ¦ Three places in memory [medio]
+Una memoria tiene $3$ pagine e butta quella non usata da più tempo. Arrivano le richieste $A,B,C,A,D,B,A,C$. Quante pagine vanno ricaricate? E con quattro posti?
+@ A memory holds $3$ pages and throws away the one unused for the longest time. The requests $A,B,C,A,D,B,A,C$ arrive. How many pages must be reloaded? And with four places?
+>>> soluzione
+**Con tre.** $A,B,C$ caricate: $3$. $A$ presente. $D$ caccia $B$: $4$. $B$ caccia $C$: $5$. $A$ presente. $C$ caccia $D$: $6$. Sei caricamenti.
+@ **With three.** $A,B,C$ loaded: $3$. $A$ present. $D$ throws out $B$: $4$. $B$ throws out $C$: $5$. $A$ present. $C$ throws out $D$: $6$. Six loadings.
+---
+**Con quattro.** $A,B,C,D$ caricate una volta, tutte le altre richieste trovano la pagina: quattro.
+@ **With four.** $A,B,C,D$ loaded once, all the other requests find the page: four.
+---
+**Osservazione.** Con questa regola un posto in più non peggiora mai le cose. Le tre pagine più recenti sono sempre fra le quattro più recenti.
+@ **Remark.** With this rule one more place never makes things worse. The three most recent pages are always among the four most recent.
+:::
+::: esercizio La mediana di un flusso ¦ The median of a stream [medio]
+I numeri arrivano uno alla volta e a ogni arrivo si vuole la mediana. Descrivi un metodo con due mucchi, uno con il massimo in cima e uno con il minimo. Seguilo su $5,2,9,4,7$.
+@ The numbers arrive one at a time and at every arrival we want the median. Describe a method with two heaps, one with the maximum on top and one with the minimum. Follow it on $5,2,9,4,7$.
+>>> soluzione
+**L'idea.** La metà bassa in un mucchio con il massimo in cima, la metà alta in uno con il minimo. Le grandezze differiscono al più di uno: se si squilibrano, la cima del più grande passa all'altro.
+@ **The idea.** The lower half in a heap with the maximum on top, the upper half in one with the minimum. The sizes differ by at most one: if they get out of balance, the top of the larger moves to the other.
+---
+**Sull'esempio.** $5$: mediana $5$. $2$: metà $\{2\},\{5\}$, mediana $3{,}5$. $9$: $\{2\},\{5,9\}$, mediana $5$. $4$: $\{2,4\},\{5,9\}$, $4{,}5$. $7$: $\{2,4\},\{5,7,9\}$, $5$.
+@ **On the example.** $5$: median $5$. $2$: halves $\{2\},\{5\}$, median $3.5$. $9$: $\{2\},\{5,9\}$, median $5$. $4$: $\{2,4\},\{5,9\}$, $4.5$. $7$: $\{2,4\},\{5,7,9\}$, $5$.
+---
+**Il costo.** Al più un numero fisso di operazioni sui mucchi per ogni arrivo, circa $\log_2n$ ciascuna; leggere la mediana è immediato.
+@ **The cost.** At most a fixed number of heap operations for every arrival, about $\log_2n$ each; reading the median is immediate.
+:::
+::: esercizio Un mucchio in tempo lineare ¦ A heap in linear time [avanzato]
+Si parte da un array qualunque di $n$ elementi e, dal posto $\lfloor\tfrac n2\rfloor-1$ fino a $0$, si fa **scendere** ogni elemento. Perché alla fine è un mucchio? Dimostra che gli scambi sono meno di $n$. Quanti possono essere, invece, inserendo gli elementi uno alla volta?
+@ We start from any array of $n$ elements and, from place $\lfloor\tfrac n2\rfloor-1$ down to $0$, make every element **sink**. Why is it a heap at the end? Prove that the exchanges are fewer than $n$. How many can they be, instead, inserting the elements one at a time?
+>>> soluzione
+**È un mucchio.** Invariante: dopo aver trattato il posto $k$, ogni posto $\ge k$ rispetta la regola con i suoi figli. I posti dalla metà in poi sono senza figli. Quando si tratta $k$ i due rami sotto sono già mucchi, e la discesa ripara l'unica relazione mancante.
+@ **It is a heap.** Invariant: after treating place $k$, every place $\ge k$ respects the rule with its children. The places from the middle on have no children. When $k$ is treated the two branches below are already heaps, and the sinking repairs the only missing relation.
+---
+**Quanti scambi.** Un nodo con sotto di sé $j$ piani scende al più di $j$. Con $n=2^p-1$ i nodi con $j$ piani sotto sono $2^{p-1-j}$:
+@ **How many exchanges.** A node with $j$ levels below it sinks by at most $j$. With $n=2^p-1$ the nodes with $j$ levels below are $2^{p-1-j}$:
+$$\sum_{j=0}^{p-1}j\,2^{p-1-j}=2^p-p-1<n.$$
+Quasi tutti i nodi sono in basso, e scendono poco. Per $n$ qualunque la somma delle altezze resta minore di $n$. $\square$
+@ Almost all the nodes are at the bottom, and sink little. For any $n$ the sum of the heights stays less than $n$. $\square$
+---
+**Uno alla volta.** Con dati in ordine decrescente ognuno sale fino in cima, e chi sta in basso ha la strada più lunga: $\sum_k\lfloor\log_2(k+1)\rfloor\approx n\log_2n-2n$. Con un milione di elementi, circa diciotto milioni di scambi contro meno di uno.
+@ **One at a time.** With data in decreasing order each rises to the top, and those at the bottom have the longest road: $\sum_k\lfloor\log_2(k+1)\rfloor\approx n\log_2n-2n$. With a million elements, about eighteen million exchanges against fewer than one.
+:::
+
+# domande
+::: domanda Il secondo più piccolo ¦ The second smallest
+In un mucchio con il minimo in cima e numeri diversi, dove si trova il secondo più piccolo?
+@ In a heap with the minimum on top and different numbers, where is the second smallest?
+(x) Al posto $1$ o al posto $2$. | Il suo genitore è più piccolo di lui, e di più piccoli c'è solo la cima.
+@ At place $1$ or at place $2$. | Its parent is smaller than it, and only the top is smaller.
+( ) Al posto $1$, sempre. | Può essere anche l'altro figlio della cima.
+@ At place $1$, always. | It can also be the other child of the top.
+( ) Ovunque tranne in cima. | Più in basso avrebbe almeno due antenati più piccoli.
+@ Anywhere except on top. | Lower down it would have at least two smaller ancestors.
+:::
+::: domanda Amici di amici ¦ Friends of friends
+Si leggono milioni di amicizie, una alla volta, e a volte si chiede se due persone sono collegate da una catena. Quale struttura conviene?
+@ Millions of friendships are read, one at a time, and at times it is asked whether two people are connected by a chain. Which structure pays?
+( ) Un mucchio con le persone in ordine di arrivo. | L'ordine di arrivo è estraneo alla domanda.
+@ A heap with the people in order of arrival. | The order of arrival is foreign to the question.
+(x) Unisci e trova. | Ogni amicizia unisce, ogni domanda confronta due radici.
+@ Union-find. | Every friendship merges, every question compares two roots.
+( ) Una visita del grafo a ogni domanda. | Funziona, e rilegge ogni volta gran parte del grafo.
+@ A visit of the graph at every question. | It works, and rereads a large part of the graph every time.
+:::
+::: domanda Perché due strutture insieme ¦ Why two structures together
+Nella memoria delle ultime pagine, che cosa succede togliendo la tabella hash e tenendo la lista?
+@ In the memory of the last pages, what happens if we remove the hash table and keep the list?
+( ) Si perde l'ordine di uso. | L'ordine è proprio ciò che la lista conserva.
+@ The order of use is lost. | The order is precisely what the list keeps.
+(x) Per sapere se una pagina è presente si scorre la lista. | La regola resta giusta, il tempo cresce con il numero di pagine.
+@ To know whether a page is present we go through the list. | The rule stays right, the time grows with the number of pages.
+( ) Niente: la tabella è superflua. | Senza di lei ogni richiesta costa una ricerca.
+@ Nothing: the table is superfluous. | Without it every request costs a search.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un mucchio tiene il minimo in cima, dentro un array, e si ripara in $\log_2n$ passi.
+@ A heap keeps the minimum on top, inside an array, and is repaired in $\log_2n$ steps.
+- Unisci e trova dice se due oggetti sono nello stesso gruppo, quasi gratis.
+@ Union-find says whether two objects are in the same group, almost for free.
+- Le strutture su misura uniscono strutture semplici che si coprono i difetti.
+@ Made-to-measure structures unite simple structures that cover each other's defects.
+- Prima si scrive l'elenco delle operazioni frequenti, poi si sceglie.
+@ First one writes the list of the frequent operations, then one chooses.
+:::
+**Prima di questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [Alberi che restano bassi](unit:strutture-dati-3).
+@ **Before this lesson**: [Where to put things](unit:strutture-dati-1), [Trees that stay low](unit:strutture-dati-3).
+**Dopo questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1). I gruppi servono all'algoritmo di Kruskal, in [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+@ **After this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1). The groups serve Kruskal's algorithm, in [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Per approfondire**: R. Sedgewick e K. Wayne, *Algorithms*, le sezioni su code di priorità e unione di insiemi; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sugli insiemi disgiunti.
+@ **Further reading**: R. Sedgewick and K. Wayne, *Algorithms*, the sections on priority queues and union-find; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on disjoint sets.

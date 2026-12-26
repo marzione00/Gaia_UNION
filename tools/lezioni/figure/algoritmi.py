@@ -4,7 +4,7 @@ import math
 
 from .base import T, fig
 from .discreta import riquadro, scritta
-from .sistemi import caselle, freccia
+from .sistemi import caselle, freccia, linea
 
 
 def nodo(x, y, s, c='ax', r=17, size=16, **altro):
@@ -20,6 +20,11 @@ def fra(x1, y1, x2, y2, r=18):
     d = math.hypot(x2 - x1, y2 - y1)
     ux, uy = (x2 - x1) / d, (y2 - y1) / d
     return [round(v, 1) for v in (x1 + ux * r, y1 + uy * r, x2 - ux * r, y2 - uy * r)]
+
+
+def spezzata(punti, c='muted', w=2.8, **altro):
+    """Una linea che passa per tutti i punti, per le curve campionate."""
+    return dict(t='poly', pts=[[round(x, 1), round(y, 1)] for x, y in punti], c=c, w=w, **altro)
 
 
 @fig
@@ -114,3 +119,102 @@ def dogana(en):
         scritta(256, 36, T(en, 'dati sicuri', 'safe data'), 'force', 14, parte='n'),
     ]
     return dict(w=476, h=200, items=it)
+
+
+@fig
+def inserire(en):
+    # sopra l'array, con le caselle che si spostano; sotto la lista, con due frecce nuove
+    it = [scritta(20, 24, T(en, 'array', 'array'), 'muted', 14, a='start')]
+    it += caselle(20, 34, 38, 'ab', 'force2', 17)
+    it += caselle(96, 34, 38, 'X', 'force', 17, parte='s')
+    it += caselle(134, 34, 38, 'cdef', 'force4', 17, parte='s')
+    it.append(freccia(140, 88, 280, 88, 'force4', 2.2, parte='s'))
+    it.append(scritta(290, 92, T(en, 'tutti di un posto', 'all by one place'), 'force4', 13, a='start', parte='s'))
+    it.append(scritta(20, 126, T(en, 'lista', 'list'), 'muted', 14, a='start'))
+    for k, c in enumerate('abcd'):
+        x = 20 + k * 92
+        it += caselle(x, 136, 38, c, 'force2', 17)
+        if k in (0, 2):
+            it.append(freccia(x + 42, 155, x + 88, 155, 'force2', 2.2))
+    it += caselle(158, 206, 38, 'X', 'force', 17, parte='r')
+    it.append(freccia(136, 178, 162, 202, 'force3', 2.6, parte='r'))
+    it.append(freccia(194, 202, 216, 178, 'force3', 2.6, parte='r'))
+    it.append(scritta(222, 230, T(en, 'due frecce', 'two arrows'), 'force3', 14, a='start', parte='r'))
+    return dict(w=420, h=256, items=it)
+
+
+@fig
+def caricotabella(en):
+    x0, y0, w, h = 46, 176, 300, 144
+
+    def punto(a, c):
+        return x0 + a * w, y0 - (c - 1) / 6 * h
+
+    it = [linea(x0, y0, x0 + w, y0), linea(x0, y0, x0, y0 - h)]
+    for c in (1, 3, 5, 7):
+        it.append(scritta(x0 - 8, punto(0, c)[1] + 5, str(c), 'muted', 13, a='end'))
+    for a, testo in ((0.5, T(en, '0,5', '0.5')), (1, '1')):
+        it.append(linea(punto(a, 1)[0], y0, punto(a, 1)[0], y0 + 5))
+        it.append(scritta(punto(a, 1)[0], y0 + 20, testo, 'muted', 13, parte='a'))
+    it.append(scritta(x0 + 0.75 * w, y0 + 20, T(en, 'carico', 'load'), 'force', 14, parte='a'))
+    liste = [punto(k / 20, 1 + k / 40) for k in range(21)]
+    vicini = [punto(k / 100, (1 + 1 / (1 - k / 100)) / 2) for k in range(0, 93)]
+    it.append(spezzata(liste, 'force3', parte='l'))
+    it.append(spezzata(vicini, 'force4', parte='v'))
+    it.append(scritta(x0 + w + 6, liste[-1][1] + 4, T(en, 'liste', 'lists'), 'force3', 14, a='start', parte='l'))
+    it.append(scritta(x0 + 0.86 * w, 62, T(en, 'vicini', 'neighbours'), 'force4', 14, a='end', parte='v'))
+    it.append(scritta(x0 + 8, 26, T(en, 'confronti', 'comparisons'), 'muted', 13, a='start'))
+    return dict(w=400, h=204, items=it)
+
+
+def ramo(x, y, s, c, alto=46, **altro):
+    """Un ramo intero disegnato come un triangolo con la sua lettera."""
+    return [
+        dict(t='poly', pts=[[x, y], [x - 20, y + alto], [x + 20, y + alto]], close=True, c=c, w=2, **altro),
+        scritta(x, y + alto - 12, s, c, 15, **altro),
+    ]
+
+
+@fig
+def rotazione(en):
+    it = []
+    # prima: y in alto, x a sinistra
+    for ox, alto, basso, parti in ((112, 'y', 'x', 'yx'), (334, 'x', 'y', 'xy')):
+        verso = -1 if alto == 'y' else 1
+        bx = ox + verso * 46
+        it.append(linea(*fra(ox, 30, bx, 82)))
+        it += nodo(ox, 30, alto, 'force2' if alto == 'x' else 'force4', parte=parti[0])
+        it += nodo(bx, 82, basso, 'force2' if basso == 'x' else 'force4', parte=parti[1])
+        if alto == 'y':
+            foglie = ((bx, 82, bx - 34, 134, 'A', 62), (bx, 82, bx + 34, 134, 'B', 46), (ox, 30, ox + 46, 82, 'C', 46))
+        else:
+            foglie = ((ox, 30, ox - 46, 82, 'A', 62), (bx, 82, bx - 34, 134, 'B', 46), (bx, 82, bx + 34, 134, 'C', 46))
+        for x1, y1, x2, y2, s, quanto in foglie:
+            colore = {'A': 'force3', 'B': 'force', 'C': 'accent2'}[s]
+            it.append(linea(*fra(x1, y1, x2, y2)[:2], x2, y2, parte=s.lower()))
+            it += ramo(x2, y2, s, colore, quanto, parte=s.lower())
+    it.append(freccia(196, 58, 262, 58, 'ax', 2.4))
+    it.append(scritta(229, 48, T(en, 'ruota', 'rotate'), 'muted', 14))
+    return dict(w=440, h=208, items=it)
+
+
+@fig
+def mucchiofila(en):
+    # il posto 1, con il genitore e i due figli in evidenza: sopra l'albero, sotto la fila
+    v = [2, 5, 3, 9, 6, 8]
+    dove = [(150, 28), (90, 78), (210, 78), (54, 128), (126, 128), (180, 128)]
+    veste = {0: ('force3', 'g'), 1: ('force', 'k'), 3: ('force2', 'f'), 4: ('force2', 'f')}
+    it = []
+    for k in range(1, 6):
+        g = (k - 1) // 2
+        c, p = {1: ('force3', 'g'), 3: ('force2', 'f'), 4: ('force2', 'f')}.get(k, ('muted', None))
+        it.append(linea(*fra(*dove[g], *dove[k]), c=c, w=2.4 if p else 1.6, **({'parte': p} if p else {})))
+    for k, x in enumerate(v):
+        c, p = veste.get(k, ('muted', None))
+        altro = {'parte': p} if p else {}
+        it += nodo(*dove[k], str(x), c, **altro)
+        it += caselle(20 + k * 46, 172, 46, [str(x)], c, 17, alto=36, **altro)
+        it.append(scritta(43 + k * 46, 226, str(k), c, 13, **altro))
+    it.append(scritta(306, 195, T(en, 'i valori', 'the values'), 'muted', 13, a='start'))
+    it.append(scritta(306, 226, T(en, 'i posti', 'the places'), 'muted', 13, a='start'))
+    return dict(w=384, h=240, items=it)

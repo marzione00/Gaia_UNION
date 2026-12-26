@@ -1,0 +1,284 @@
+unit: strutture-dati-2
+titolo: La casella si calcola ¦ The box is calculated
+sottotitolo: Trovare un nome fra dieci milioni senza cercarlo: la tabella hash, le sue collisioni e il loro prezzo esatto ¦ Finding a name among ten million without looking for it: the hash table, its collisions and their exact price
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un nome fra dieci milioni ¦ A name among ten million
+Un sito con dieci milioni di iscritti riceve un nome utente e deve dire se esiste già. Scorrere l'elenco richiede in media cinque milioni di confronti. Tenerlo ordinato e dimezzare ne richiede ventiquattro. Il dizionario di Python ne fa poco più di **uno**, e il numero resta uguale con mille iscritti o con un miliardo. Come può trovare qualcosa senza cercarla?
+@ A site with ten million members receives a user name and must say whether it already exists. Going through the list takes five million comparisons on average. Keeping it sorted and halving takes twenty-four. The dictionary of Python makes little more than **one**, and the number stays the same with a thousand members or a billion. How can it find something without looking for it?
+:::
+Un array dà subito l'elemento numero $37$. Se dal nome si potesse calcolare il numero della sua casella, avremmo finito. È quello che si fa, e il prezzo sta in un dettaglio: due nomi possono ricevere la stessa casella.
+@ An array gives element number $37$ at once. If the number of its box could be calculated from the name, we would be done. It is what is done, and the price lies in a detail: two names can receive the same box.
+
+# idea
+::: idea Il guardaroba senza elenco ¦ The cloakroom without a list
+A teatro il guardarobiere riceve un cappotto e, invece di annotare dove lo mette, applica una regola: somma le lettere del cognome e guarda le ultime due cifre. Al ritorno rifà la somma e va dritto all'attaccapanni. Nessun registro, nessuna ricerca. Se due cognomi danno lo stesso numero, i cappotti stanno sullo stesso gancio e se ne guardano due invece di uno.
+@ At the theatre the attendant receives a coat and, instead of noting where he puts it, applies a rule: he adds the letters of the surname and looks at the last two digits. On the way back he redoes the sum and goes straight to the hook. No ledger, no search. If two surnames give the same number, the coats hang on the same hook and two are looked at instead of one.
+:::
+La regola si chiama **funzione hash**, dall'inglese «tritare»: riduce una chiave a un numero che sembra casuale. La tabella funziona finché i ganci sono abbastanza e la regola sparge bene.
+@ The rule is called a **hash function**, from chopping up: it reduces a key to a number that looks random. The table works as long as there are enough hooks and the rule scatters well.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sommare le lettere sparge male: «Rosa» e «Raso» danno lo stesso numero. Una buona funzione mescola anche l'ordine.
+@ Adding the letters scatters badly: "Rosa" and "Raso" give the same number. A good function mixes the order too.
+- Un guardaroba ha un numero fisso di ganci. Una tabella si **allarga** quando si riempie, e tutti cambiano posto.
+@ A cloakroom has a fixed number of hooks. A table **widens** when it fills up, and everybody changes place.
+
+# esperimento
+::: previsione La prima coincidenza ¦ The first coincidence
+Si mettono chiavi a caso in una tabella di un **milione** di caselle. Dopo quante chiavi, circa, è più probabile che no che due siano finite nella stessa casella?
+@ Random keys are put in a table of a **million** boxes. After about how many keys is it more likely than not that two have ended up in the same box?
+( ) Mezzo milione.
+@ Half a million.
+( ) Centomila.
+@ A hundred thousand.
+( ) Diecimila.
+@ Ten thousand.
+(x) Milleduecento.
+@ Twelve hundred.
+>>> esito
+Con $n$ chiavi le coppie sono circa $\tfrac{n^2}2$, e ciascuna coincide con probabilità $\tfrac1m$. Si arriva a una su due con $n\approx1{,}18\sqrt m$: per un milione, $1178$. È lo stesso conto dei compleanni. Le collisioni arrivano prestissimo, e una tabella va progettata per conviverci.
+@ With $n$ keys the pairs are about $\tfrac{n^2}2$, and each coincides with probability $\tfrac1m$. One in two is reached with $n\approx1.18\sqrt m$: for a million, $1178$. It is the same calculation as for birthdays. Collisions arrive very early, and a table must be designed to live with them.
+:::
+::: laboratorio strutture
+{"vista":"hash","posti":8,"scelte":[{"nome":"⟦chi si scontra sta in lista¦those who clash go in a list⟧","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"liste"},{"nome":"⟦chi si scontra va accanto¦those who clash go next door⟧","chiavi":["rosa","mare","luna","vento","sale","neve"],"modo":"vicini"}]}
+---
+Inserisci le chiavi una alla volta e guarda il calcolo della casella. Quale coppia si scontra? Passa al secondo modo: dove finisce la seconda della coppia, e quante caselle bisogna guardare per ritrovarla?
+@ Insert the keys one at a time and watch the calculation of the box. Which pair clashes? Move to the second way: where does the second of the pair end up, and how many boxes must be looked at to find it again?
+:::
+Nel secondo modo chi trova occupato prende la prima casella libera a destra. Si formano **gruppi** di caselle piene, e un gruppo lungo cresce più in fretta degli altri, perché chiunque cada al suo interno finisce in coda.
+@ In the second way whoever finds a box occupied takes the first free box to the right. **Clusters** of full boxes form, and a long cluster grows faster than the others, because whoever falls inside it ends up at its end.
+
+# formalismo
+::: definizione Tabella hash ¦ Hash table
+Una **tabella hash** è un array di $m$ caselle con una funzione $h$ che manda ogni chiave in un intero. La chiave $k$ appartiene alla casella $h(k)\bmod m$. Due chiavi diverse con la stessa casella fanno una **collisione**. Il **carico** è $\alpha=\tfrac nm$, con $n$ chiavi presenti.
+@ A **hash table** is an array of $m$ boxes with a function $h$ that sends every key to an integer. Key $k$ belongs to box $h(k)\bmod m$. Two different keys with the same box make a **collision**. The **load** is $\alpha=\tfrac nm$, with $n$ keys present.
+:::
+**Con le liste.** Ogni casella tiene un elenco di chiavi. Per cercare $k$ si calcola la casella e si confrontano le chiavi del suo elenco.
+@ **With lists.** Every box holds a list of keys. To look for $k$ we calculate the box and compare the keys of its list.
+**Con i vicini.** Ogni casella tiene una chiave sola. Se è occupata da un'altra si prova la seguente, e così via in tondo. La ricerca si ferma trovando $k$ oppure una casella vuota.
+@ **With neighbours.** Every box holds a single key. If it is occupied by another we try the next one, and so on in a circle. The search stops on finding $k$ or an empty box.
+::: lettura Quanto si cerca ¦ How long one searches
+{{fig:caricotabella}}
+---
+$$\parte{l}{C_{\text{⟦liste¦lists⟧}}\approx1+\frac{\alpha}{2}}\qquad\parte{v}{C_{\text{⟦vicini¦neighbours⟧}}\approx\frac12\Bigl(1+\frac1{1-\alpha}\Bigr)}\qquad\parte{a}{\alpha=\frac nm}$$
+[a] $\alpha$ : il carico, l'unica cosa che conta: la grandezza della tabella da sola è indifferente
+@ the load, the only thing that matters: the size of the table alone makes no difference
+[l] $C$ : con le liste, i confronti medi per trovare una chiave presente crescono piano
+@ with lists, the average comparisons to find a key that is present grow slowly
+[v] $\tfrac1{1-\alpha}$ : con i vicini, vicino al pieno il costo esplode: a $\alpha=0{,}9$ vale $5{,}5$
+@ with neighbours, close to full the cost explodes: at $\alpha=0.9$ it is worth $5.5$
+:::
+::: legge Costo costante, in media ¦ Constant cost, on average
+Se $h$ sparge le chiavi come se fossero estratte a caso e si tiene $\alpha$ sotto una soglia fissa, trovare, inserire e togliere costano in media un numero di confronti che **non dipende da $n$**.
+@ If $h$ scatters the keys as if they were drawn at random and $\alpha$ is kept under a fixed threshold, finding, inserting and removing cost on average a number of comparisons that **does not depend on $n$**.
+:::
+**Allargare.** Quando $\alpha$ supera la soglia si prende un array doppio e si rimettono tutte le chiavi, ricalcolando $h(k)\bmod 2m$. Costa $n$, e succede così di rado che, diviso fra tutte le inserzioni, pesa poche operazioni ciascuna.
+@ **Widening.** When $\alpha$ passes the threshold we take a double array and put all the keys back, recalculating $h(k)\bmod 2m$. It costs $n$, and happens so seldom that, divided among all the insertions, it weighs a few operations each.
+**Una buona $h$.** Deve usare tutta la chiave, essere veloce, e cambiare molto quando la chiave cambia poco. Per un testo si usa spesso un polinomio: $h=(c_0b^{\ell-1}+c_1b^{\ell-2}+\dots+c_{\ell-1})\bmod p$, che dipende dall'ordine delle lettere.
+@ **A good $h$.** It must use the whole key, be fast, and change a lot when the key changes a little. For a text a polynomial is often used: $h=(c_0b^{\ell-1}+c_1b^{\ell-2}+\dots+c_{\ell-1})\bmod p$, which depends on the order of the letters.
+Il caso peggiore resta: se **tutte** le chiavi finiscono nella stessa casella, si torna a scorrere un elenco. Con chiavi scelte da un avversario può accadere, e per questo molti linguaggi mescolano nella funzione un numero segreto, diverso a ogni avvio.
+@ The worst case remains: if **all** the keys end up in the same box, we are back to going through a list. With keys chosen by an adversary it can happen, and this is why many languages mix a secret number into the function, different at every start.
+::: approfondimento Un appunto del 1953 ¦ A note from 1953
+Hans Peter Luhn era entrato in un'azienda di calcolatori dopo aver inventato, fra l'altro, uno strumento per contare i fili dei tessuti. Nel gennaio del $1953$ scrisse un appunto interno che proponeva di mettere le informazioni in «secchi» scelti con un calcolo sulla chiave, e di collegare in una catena quelle finite nello stesso secchio. È la tabella hash con le liste. La versione con i vicini nacque l'anno dopo, in un gruppo che scriveva un traduttore per la stessa macchina e aveva poca memoria. Quanto costasse davvero restò oscuro per anni, perché i gruppi di caselle piene si influenzano a vicenda. Donald Knuth trovò la formula nel $1963$, e ha raccontato che quel calcolo gli fece cambiare mestiere: da allora l'analisi esatta degli algoritmi è diventata una materia di studio.
+@ Hans Peter Luhn had joined a computer company after inventing, among other things, an instrument for counting the threads of fabrics. In January $1953$ he wrote an internal note proposing to put information in "buckets" chosen with a calculation on the key, and to link in a chain those that ended up in the same bucket. It is the hash table with lists. The version with neighbours was born the following year, in a group that was writing a translator for the same machine and had little memory. How much it really cost stayed obscure for years, because the clusters of full boxes influence one another. Donald Knuth found the formula in $1963$, and has told that this calculation changed his profession: since then the exact analysis of algorithms has become a subject of study.
+:::
+
+# dimostrazione
+**Con le liste, chiave assente.** Si confrontano tutte le chiavi della casella. Ogni chiave presente sta in quella casella con probabilità $\tfrac1m$: in media sono $n\cdot\tfrac1m=\alpha$. $\square$
+@ **With lists, missing key.** All the keys of the box are compared. Every key present lies in that box with probability $\tfrac1m$: on average they are $n\cdot\tfrac1m=\alpha$. $\square$
+**Con le liste, chiave presente.** Supponiamo che ogni chiave si aggiunga in fondo. Cercando la chiave inserita per $i$-esima si guardano lei e quelle, fra le $i-1$ precedenti, finite nella stessa casella: in media $1+\tfrac{i-1}m$. Facendo la media su $i$,
+@ **With lists, key present.** Suppose that every key is added at the end. Looking for the key inserted $i$-th we look at it and at those, among the $i-1$ previous ones, that ended up in the same box: on average $1+\tfrac{i-1}m$. Taking the average over $i$,
+$$\frac1n\sum_{i=1}^n\Bigl(1+\frac{i-1}m\Bigr)=1+\frac{n-1}{2m}\approx1+\frac\alpha2.\qquad\square$$
+**Il caso peggiore è inevitabile.** Se le chiavi possibili sono più di $m(n-1)$, qualunque sia $h$, una casella riceve almeno $n$ chiavi possibili: con meno, il totale sarebbe al più $m(n-1)$. Chi inserisce proprio quelle ottiene una tabella con una sola lista. Per questo il teorema parla di media. $\square$
+@ **The worst case is unavoidable.** If the possible keys are more than $m(n-1)$, whatever $h$ is, one box receives at least $n$ possible keys: with fewer, the total would be at most $m(n-1)$. Whoever inserts exactly those obtains a table with a single list. This is why the theorem speaks of an average. $\square$
+
+# esempi
+::: esempio Calcolare a mano una tabella ¦ Calculating a table by hand
+Chiavi $27,14,35,6,20$, con $h(k)=k$ e $m=7$. Riempi la tabella con le liste, poi con i vicini. Quanti confronti servono in media per ritrovare una chiave?
+@ Keys $27,14,35,6,20$, with $h(k)=k$ and $m=7$. Fill the table with lists, then with neighbours. How many comparisons are needed on average to find a key again?
+**Le caselle.** Resti: $27\to6$, $14\to0$, $35\to0$, $6\to6$, $20\to6$.
+@ **The boxes.** Remainders: $27\to6$, $14\to0$, $35\to0$, $6\to6$, $20\to6$.
+**Con le liste.** Casella $0$: $14,35$; casella $6$: $27,6,20$. Confronti: $1,1,2,2,3$. Media $\tfrac95=1{,}8$.
+@ **With lists.** Box $0$: $14,35$; box $6$: $27,6,20$. Comparisons: $1,1,2,2,3$. Average $\tfrac95=1.8$.
+**Con i vicini.** $27$ in $6$, $14$ in $0$, $35$ in $1$. $6$ trova pieno $6,0,1$ e va in $2$: quattro caselle. $20$ prova $6,0,1,2$ e va in $3$: cinque. Media $\tfrac{1+1+2+4+5}5=2{,}6$. I due gruppi si sono fusi.
+@ **With neighbours.** $27$ in $6$, $14$ in $0$, $35$ in $1$. $6$ finds $6,0,1$ full and goes to $2$: four boxes. $20$ tries $6,0,1,2$ and goes to $3$: five. Average $\tfrac{1+1+2+4+5}5=2.6$. The two clusters have merged.
+:::
+::: esempio Scegliere la soglia ¦ Choosing the threshold
+Una tabella con i vicini tiene dieci milioni di chiavi. Quante caselle servono perché una chiave si trovi in media con al più $1{,}5$ confronti? E con $3$?
+@ A table with neighbours holds ten million keys. How many boxes are needed for a key to be found on average with at most $1.5$ comparisons? And with $3$?
+**La formula.** $\tfrac12(1+\tfrac1{1-\alpha})=1{,}5$ dà $\tfrac1{1-\alpha}=2$, $\alpha=\tfrac12$: venti milioni di caselle.
+@ **The formula.** $\tfrac12(1+\tfrac1{1-\alpha})=1.5$ gives $\tfrac1{1-\alpha}=2$, $\alpha=\tfrac12$: twenty million boxes.
+**Con $3$.** $\tfrac1{1-\alpha}=5$, $\alpha=0{,}8$: dodici milioni e mezzo.
+@ **With $3$.** $\tfrac1{1-\alpha}=5$, $\alpha=0.8$: twelve and a half million.
+**La scelta.** È uno scambio fra memoria e tempo, e lo decide chi progetta. Molte realizzazioni si allargano quando $\alpha$ passa $\tfrac23$ o $\tfrac34$.
+@ **The choice.** It is an exchange between memory and time, and the designer decides it. Many implementations widen when $\alpha$ passes $\tfrac23$ or $\tfrac34$.
+:::
+Il programma riempie una tabella con chiavi a caso, conta i confronti e li mette accanto alle due formule. Poi prova una funzione pessima.
+@ The program fills a table with random keys, counts the comparisons and puts them next to the two formulas. Then it tries a very bad function.
+```python Il prezzo di una collisione ¦ The price of a collision
+import random
+
+def ⟦confronti¦comparisons⟧(⟦chiavi¦keys⟧, m, h, ⟦liste¦lists⟧):
+    """⟦Media dei confronti per ritrovare ogni chiave.¦Average comparisons to find every key again.⟧"""
+    ⟦tabella¦table⟧, ⟦totale¦total⟧ = [[] for _ in range(m)], 0
+    for k in ⟦chiavi¦keys⟧:
+        p, ⟦visti¦seen⟧ = h(k) % m, 1
+        if ⟦liste¦lists⟧:
+            ⟦visti¦seen⟧ += len(⟦tabella¦table⟧[p])
+        else:
+            while ⟦tabella¦table⟧[p]:
+                p, ⟦visti¦seen⟧ = (p + 1) % m, ⟦visti¦seen⟧ + 1
+        ⟦tabella¦table⟧[p].append(k)
+        ⟦totale¦total⟧ += ⟦visti¦seen⟧
+    return ⟦totale¦total⟧ / len(⟦chiavi¦keys⟧)
+
+random.seed(1953)
+m = 100_003
+print("⟦carico  liste  formula   vicini  formula¦load    lists  formula   next    formula⟧")
+for a in (0.25, 0.5, 0.75, 0.9):
+    ⟦chiavi¦keys⟧ = random.sample(range(10**12), int(a * m))
+    ⟦misure¦measures⟧ = [⟦confronti¦comparisons⟧(⟦chiavi¦keys⟧, m, lambda k: k, t) for t in (True, False)]
+    print(f"{a:5}  {⟦misure¦measures⟧[0]:6.2f} {1 + a / 2:8.2f} {⟦misure¦measures⟧[1]:8.2f} {(1 + 1 / (1 - a)) / 2:8.2f}")
+
+⟦nomi¦names⟧ = ["".join(p) for p in {tuple(random.sample("aeilmnorst", 6)) for _ in range(3000)}]
+⟦somma¦letter_sum⟧ = lambda t: sum(map(ord, t))
+⟦polinomio¦polynomial⟧ = lambda t: int.from_bytes(t.encode(), "big") * 31 % (2**61 - 1)
+print([round(⟦confronti¦comparisons⟧(⟦nomi¦names⟧, 6007, h, True), 2) for h in (⟦somma¦letter_sum⟧, ⟦polinomio¦polynomial⟧)])
+>>> uscita
+⟦carico  liste  formula   vicini  formula¦load    lists  formula   next    formula⟧
+ 0.25    1.12     1.12     1.16     1.17
+  0.5    1.25     1.25     1.51     1.50
+ 0.75    1.37     1.38     2.51     2.50
+  0.9    1.45     1.45     5.44     5.50
+[44.68, 1.24]
+```
+Misure e formule coincidono. Con tremila parole la somma delle lettere usa così poche caselle che ogni ricerca costa decine di confronti; il polinomio ne fa poco più di uno.
+@ Measurements and formulas agree. With three thousand words the sum of the letters uses so few boxes that every search costs dozens of comparisons; the polynomial makes little more than one.
+
+# errori
+::: errore Credere che le collisioni si possano evitare ¦ Believing that collisions can be avoided
+Le chiavi possibili sono infinite e le caselle un numero finito: due chiavi coincidono di sicuro. Una tabella che scambia «stessa casella» per «stessa chiave» restituisce i dati di un altro. Il confronto finale fra le chiavi è obbligatorio.
+@ The possible keys are infinite and the boxes a finite number: two keys certainly coincide. A table that mistakes "same box" for "same key" returns somebody else's data. The final comparison between the keys is compulsory.
+:::
+::: errore Cancellare svuotando ¦ Deleting by emptying
+Con i vicini, svuotare una casella spezza il cammino: chi era finito più in là diventa introvabile. Si lascia un segno «era occupata», che la ricerca scavalca e un'inserzione può riusare.
+@ With neighbours, emptying a box breaks the path: whoever ended up further on can no longer be found. We leave a mark "it was occupied", which the search steps over and an insertion can reuse.
+:::
+::: errore Usare come chiave qualcosa che cambia ¦ Using as a key something that changes
+Se una chiave cambia dopo essere stata inserita, la sua casella calcolata è un'altra e il dato sembra sparito. Per questo Python rifiuta le liste come chiavi e accetta le tuple.
+@ If a key changes after being inserted, its calculated box is another one and the datum seems to have disappeared. This is why Python refuses lists as keys and accepts tuples.
+:::
+
+# esercizi
+::: esercizio Sei chiavi in cinque caselle ¦ Six keys in five boxes [base]
+Con $h(k)=k$, $m=5$ e le liste, inserisci $12,7,22,3,18,5$. Qual è il carico? Quanti confronti servono per trovare $22$? E per dire che $17$ manca?
+@ With $h(k)=k$, $m=5$ and lists, insert $12,7,22,3,18,5$. What is the load? How many comparisons are needed to find $22$? And to say that $17$ is missing?
+>>> soluzione
+**Le caselle.** Casella $2$: $12,7,22$. Casella $3$: $3,18$. Casella $0$: $5$. Carico $\tfrac65$: con le liste può superare $1$.
+@ **The boxes.** Box $2$: $12,7,22$. Box $3$: $3,18$. Box $0$: $5$. Load $\tfrac65$: with lists it can exceed $1$.
+---
+**Le ricerche.** $22$ è terzo: tre confronti. $17$ cade nella casella $2$: tre confronti, tutti falliti.
+@ **The searches.** $22$ is third: three comparisons. $17$ falls in box $2$: three comparisons, all failed.
+:::
+::: esercizio Una regola che sparge male ¦ A rule that scatters badly [base]
+Una tabella ha $m=100$ caselle e usa come chiavi prezzi in centesimi con $h(k)=k$. Quasi tutti i prezzi finiscono per $99$. Che cosa succede? Che cosa migliorerebbe con $m=101$?
+@ A table has $m=100$ boxes and uses as keys prices in cents with $h(k)=k$. Almost all the prices end in $99$. What happens? What would improve with $m=101$?
+>>> soluzione
+**Con $100$.** $k\bmod100$ sono le ultime due cifre: quasi tutti nella casella $99$. La tabella è una lista.
+@ **With $100$.** $k\bmod100$ is the last two digits: almost all in box $99$. The table is a list.
+---
+**Con $101$.** $99,199,299,\dots$ danno $99,98,97,\dots$: ogni prezzo in una casella diversa, perché $100\equiv-1$. Un numero primo di caselle nasconde le regolarità delle chiavi.
+@ **With $101$.** $99,199,299,\dots$ give $99,98,97,\dots$: every price in a different box, because $100\equiv-1$. A prime number of boxes hides the regularities of the keys.
+:::
+::: esercizio Quante caselle restano vuote ¦ How many boxes stay empty [medio]
+$n$ chiavi cadono a caso in $m$ caselle. Qual è la probabilità che una casella data resti vuota? Quante sono vuote in media con $n=m$, per $m$ grande? Che cosa dice sull'idea «tante caselle quante chiavi»?
+@ $n$ keys fall at random in $m$ boxes. What is the probability that a given box stays empty? How many are empty on average with $n=m$, for $m$ large? What does it say about the idea "as many boxes as keys"?
+>>> soluzione
+**La probabilità.** Ogni chiave la evita con probabilità $1-\tfrac1m$: in tutto $(1-\tfrac1m)^n\approx e^{-\alpha}$.
+@ **The probability.** Every key avoids it with probability $1-\tfrac1m$: $(1-\tfrac1m)^n\approx e^{-\alpha}$ in all.
+---
+**Con $n=m$.** $e^{-1}\approx0{,}368$: il $37\%$ delle caselle è vuoto.
+@ **With $n=m$.** $e^{-1}\approx0.368$: $37\%$ of the boxes are empty.
+---
+**Che cosa dice.** Il posto basterebbe per tutti e più di un terzo resta inutilizzato, mentre altre caselle ne tengono due o tre. È il prezzo del caso: una tabella vive con spazio libero.
+@ **What it says.** There would be room for all and more than a third stays unused, while other boxes hold two or three. It is the price of chance: a table lives with free space.
+:::
+::: esercizio Trovare due numeri che fanno cento ¦ Finding two numbers that make a hundred [medio]
+In un elenco di $n$ interi si cerca una coppia con somma $100$. Quante coppie prova il metodo diretto? Descrivi un metodo che legge l'elenco una volta sola, e fallo su $30,85,12,70$.
+@ In a list of $n$ integers we look for a pair with sum $100$. How many pairs does the direct method try? Describe a method that reads the list only once, and do it on $30,85,12,70$.
+>>> soluzione
+**Diretto.** $\tfrac{n(n-1)}2$ coppie.
+@ **Direct.** $\tfrac{n(n-1)}2$ pairs.
+---
+**Con una tabella.** Per ogni $x$ si chiede se $100-x$ è già stato visto, poi si inserisce $x$. Ogni domanda costa in media un numero fisso di confronti.
+@ **With a table.** For every $x$ we ask whether $100-x$ has already been seen, then insert $x$. Every question costs on average a fixed number of comparisons.
+---
+**Sull'elenco.** $30$: manca $70$. $85$: manca $15$. $12$: manca $88$. $70$: $30$ c'è. Trovata in quattro domande.
+@ **On the list.** $30$: $70$ is missing. $85$: $15$ is missing. $12$: $88$ is missing. $70$: $30$ is there. Found in four questions.
+:::
+::: esercizio Un filtro che può dire «forse» ¦ A filter that can say "perhaps" [avanzato]
+Un **filtro di Bloom** tiene $m$ bit, tutti a zero. Per inserire una chiave si accendono i $k$ bit indicati da $k$ funzioni hash; una chiave è «forse presente» se i suoi $k$ bit sono tutti accesi. Può sbagliare dicendo «assente»? Con $n$ chiavi qual è la probabilità di un falso «forse»? Calcolala con $m=10n$ e $k=7$.
+@ A **Bloom filter** keeps $m$ bits, all at zero. To insert a key we switch on the $k$ bits indicated by $k$ hash functions; a key is "perhaps present" if its $k$ bits are all on. Can it be wrong in saying "missing"? With $n$ keys what is the probability of a false "perhaps"? Calculate it with $m=10n$ and $k=7$.
+>>> soluzione
+**«Assente» è certo.** Se la chiave fosse stata inserita, i suoi bit sarebbero accesi, e nessuno li spegne mai.
+@ **"Missing" is certain.** If the key had been inserted, its bits would be on, and nobody ever switches them off.
+---
+**Un bit spento.** Dopo $kn$ accensioni a caso, un bit è ancora spento con probabilità $(1-\tfrac1m)^{kn}\approx e^{-kn/m}$.
+@ **A bit that is off.** After $kn$ random switchings, a bit is still off with probability $(1-\tfrac1m)^{kn}\approx e^{-kn/m}$.
+---
+**Un falso «forse».** Servono $k$ bit accesi per caso: circa $(1-e^{-kn/m})^k$. Con $kn/m=0{,}7$: $1-e^{-0{,}7}\approx0{,}5034$, e $0{,}5034^7\approx0{,}0082$. Con dieci bit per chiave, lunga quanto si vuole, si sbaglia meno di una volta su cento. Un browser può così escludere quasi tutti gli indirizzi senza chiedere nulla alla rete.
+@ **A false "perhaps".** $k$ bits must be on by chance: about $(1-e^{-kn/m})^k$. With $kn/m=0.7$: $1-e^{-0.7}\approx0.5034$, and $0.5034^7\approx0.0082$. With ten bits per key, however long it is, we are wrong less than once in a hundred. A browser can thus exclude almost all addresses without asking the network anything.
+:::
+
+# domande
+::: domanda Che cosa decide la velocità ¦ What decides the speed
+Una tabella con mille chiavi e una con un miliardo hanno lo stesso carico e la stessa buona funzione. Come si confrontano i confronti medi?
+@ A table with a thousand keys and one with a billion have the same load and the same good function. How do the average comparisons compare?
+( ) La seconda ne fa circa venti in più. | Varrebbe dimezzando un elenco ordinato.
+@ The second makes about twenty more. | It would hold when halving a sorted list.
+( ) La seconda ne fa un milione di volte tanti. | Varrebbe scorrendo un elenco.
+@ The second makes a million times as many. | It would hold when going through a list.
+(x) Sono uguali. | Le formule contengono $\alpha$ e basta.
+@ They are equal. | The formulas contain $\alpha$ and nothing else.
+:::
+::: domanda Quasi piena ¦ Almost full
+Una tabella con i vicini passa da un carico di $0{,}5$ a $0{,}95$. Che cosa succede alle ricerche?
+@ A table with neighbours goes from a load of $0.5$ to $0.95$. What happens to the searches?
+( ) Quasi niente: c'è ancora posto. | Il posto c'è, e per arrivarci si attraversano gruppi lunghi.
+@ Almost nothing: there is still room. | There is room, and to get there one crosses long clusters.
+( ) Raddoppiano, perché il carico è raddoppiato. | La crescita è molto più rapida del carico.
+@ They double, because the load has doubled. | The growth is much faster than the load.
+(x) Da circa $1{,}5$ a oltre $10$ confronti. | $\tfrac12(1+\tfrac1{0{,}05})=10{,}5$.
+@ From about $1.5$ to over $10$ comparisons. | $\tfrac12(1+\tfrac1{0.05})=10.5$.
+:::
+::: domanda Che cosa si perde ¦ What is lost
+Rispetto a un elenco ordinato, che cosa una tabella hash fa **peggio**?
+@ Compared with a sorted list, what does a hash table do **worse**?
+(x) Elencare le chiavi comprese fra due valori. | Le chiavi vicine sono state sparse apposta.
+@ Listing the keys between two values. | Neighbouring keys have been scattered on purpose.
+( ) Dire se una chiave è presente. | È la cosa che fa meglio.
+@ Saying whether a key is present. | It is what it does best.
+( ) Inserire una chiave nuova. | Un elenco ordinato deve spostare tutte le seguenti.
+@ Inserting a new key. | A sorted list must move all the following ones.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una funzione hash trasforma la chiave nel numero della casella: si calcola invece di cercare.
+@ A hash function turns the key into the number of the box: we calculate instead of searching.
+- Le collisioni arrivano presto; si gestiscono con liste o con le caselle vicine.
+@ Collisions arrive early; they are handled with lists or with neighbouring boxes.
+- Il costo medio dipende dal carico $\tfrac nm$, tenuto basso allargando la tabella.
+@ The average cost depends on the load $\tfrac nm$, kept low by widening the table.
+- Si perde l'ordine: per gli intervalli serve un'altra struttura.
+@ Order is lost: for intervals another structure is needed.
+:::
+**Prima di questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1). Il conto dei compleanni è in [Code, copie, collisioni](unit:variabili-discrete-4).
+@ **Before this lesson**: [Where to put things](unit:strutture-dati-1), [Clock arithmetic](unit:aritmetica-modulare-1). The birthday calculation is in [Queues, copies, collisions](unit:variabili-discrete-4).
+**Dopo questa lezione**: [Alberi che restano bassi](unit:strutture-dati-3).
+@ **After this lesson**: [Trees that stay low](unit:strutture-dati-3).
+**Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, il capitolo sull'hashing; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sulle tabelle hash.
+@ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the chapter on hashing; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on hash tables.
