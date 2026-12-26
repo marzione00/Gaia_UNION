@@ -475,3 +475,117 @@ def fusione(en):
     it += caselle(334, 82, 26, ['1', '2', '3'], 'force3', 16, 32, parte='u')
     it.append(scritta(373, 134, T(en, 'in ordine', 'sorted'), 'force3', 14, parte='u'))
     return dict(w=420, h=172, items=it)
+
+
+@fig
+def turnazioni(en):
+    tinte = {'A': 'force', 'B': 'force2', 'C': 'force3', 'D': 'force4'}
+    file = [
+        (T(en, 'chi arriva prima', 'first come'), 'AAAAAAAABBBBCCD', 'a'),
+        (T(en, 'chi ha meno da fare', 'least work left'), 'ABCCDBBBAAAAAAA', 'r'),
+        (T(en, 'a turno', 'in turns'), 'AABBCCAADBBAAAA', 'g'),
+    ]
+    it = []
+    L, x0 = 25, 24
+    for r, (nome, fila, parte) in enumerate(file):
+        y = 32 + r * 66
+        it.append(scritta(x0, y - 8, nome, 'ax', 15, a='start', parte=parte))
+        k = 0
+        while k < 15:
+            j = k
+            while j < 15 and fila[j] == fila[k]:
+                j += 1
+            c = tinte[fila[k]]
+            it.append(riquadro(x0 + k * L + 1, y, (j - k) * L - 2, 28, c, 2, parte=parte))
+            it.append(scritta(x0 + (k + j) / 2 * L, y + 20, fila[k], c, 16, parte=parte))
+            k = j
+    for t in range(0, 16, 3):
+        it.append(scritta(x0 + t * L, 214, str(t), 'muted', 13))
+    arrivi = T(en, 'arrivi: A a 0, B a 1, C a 2, D a 3', 'arrivals: A at 0, B at 1, C at 2, D at 3')
+    it.append(scritta(210, 236, arrivi, 'muted', 14))
+    return dict(w=420, h=246, items=it)
+
+
+@fig
+def duecase(en):
+    it = []
+    L = 30
+    for k, (nome, x, c, mappa, parte) in enumerate(
+        (
+            (T(en, 'programma 1', 'program 1'), 44, 'force', {0: 4, 1: 1, 3: 2}, 'u'),
+            (T(en, 'programma 2', 'program 2'), 316, 'force2', {0: 0, 1: 5, 3: 2}, 'd'),
+        )
+    ):
+        it.append(scritta(x + 30, 22, nome, c, 15, parte=parte))
+        for p in range(5):
+            y = 34 + p * L
+            pieno = p in mappa
+            it.append(riquadro(x, y, 60, L, c if pieno else 'muted', 2 if pieno else 1, parte=parte))
+            it.append(scritta(x + 30, y + 20, str(p) if pieno else '·', c if pieno else 'muted', 15, parte=parte))
+            if pieno:
+                yy = 34 + mappa[p] * L + 15
+                comune = mappa[p] == 2
+                cc, pp = ('force3', 'c') if comune else (c, parte)
+                p1 = [x + 62, y + 15, 176, yy] if k == 0 else [x - 2, y + 15, 244, yy]
+                it.append(freccia(*p1, cc, 1.8, parte=pp))
+    it.append(scritta(210, 22, T(en, 'memoria', 'memory'), 'ax', 15))
+    tinte = {4: ('force', 'u'), 1: ('force', 'u'), 2: ('force3', 'c'), 0: ('force2', 'd'), 5: ('force2', 'd')}
+    for q in range(6):
+        c, parte = tinte.get(q, ('muted', None))
+        altro = dict(parte=parte) if parte else {}
+        it.append(riquadro(180, 34 + q * L, 60, L, c, 2 if parte else 1, **altro))
+        it.append(scritta(210, 54 + q * L, str(q), c, 15, **altro))
+    return dict(w=420, h=226, items=it)
+
+
+@fig
+def lancetta(en):
+    cx, cy, r = 150, 124, 78
+    posti = [('3', 1), ('7', 1), ('1', 0), ('9', 1), ('4', 0), ('6', 1)]
+    it = []
+    for k, (p, visto) in enumerate(posti):
+        a = math.pi / 2 - 2 * math.pi * k / 6
+        x, y = round(cx + r * math.cos(a), 1), round(cy - r * math.sin(a), 1)
+        c = 'force4' if k == 2 else 'force'
+        parte = 'x' if k == 2 else 'p'
+        it.append(riquadro(x - 21, y - 19, 42, 38, c, 2.2, parte=parte))
+        it.append(scritta(x, y + 6, p, c, 18, parte=parte))
+        it.append(dict(t='circle', p=[x + 28, y - 16, 5], c='force3' if visto else 'body', parte='v'))
+        it.append(dict(t='poly', pts=cerchio(x + 28, y - 16, 5), close=True, c='force3', w=1.6, parte='v'))
+    it.append(freccia(cx, cy, cx, cy - 50, 'force2', 3, parte='l'))
+    arco = cerchio(cx, cy, 34, math.pi * 0.42, -math.pi * 0.12, 20)
+    it.append(dict(t='poly', pts=arco, c='force2', w=1.8, dash=True, parte='l'))
+    it.append(freccia(*arco[-3], *arco[-1], 'force2', 1.8, parte='l'))
+    righe = [
+        (T(en, 'la lancetta parte qui', 'the hand starts here'), 'force2', 'l'),
+        (T(en, 'segno: usata da poco', 'mark: used recently'), 'force3', 'v'),
+        (T(en, 'esce la prima', 'the first without'), 'force4', 'x'),
+        (T(en, 'senza segno', 'a mark leaves'), 'force4', 'x'),
+    ]
+    for k, (s, c, parte) in enumerate(righe):
+        it.append(scritta(270, [44, 104, 164, 184][k], s, c, 14, a='start', parte=parte))
+    return dict(w=420, h=244, items=it)
+
+
+@fig
+def nascita(en):
+    it = []
+    y1, y2 = 60, 146
+    it.append(scritta(14, y1 - 38, T(en, 'il terminale', 'the terminal'), 'force', 15, a='start', parte='p'))
+    it.append(linea(14, y1, 150, y1, c='force', w=3, parte='p'))
+    it.append(linea(150, y1, 330, y1, c='force', w=1.6, dash=True, parte='w'))
+    it.append(linea(330, y1, 408, y1, c='force', w=3, parte='p'))
+    for x, s, parte in ((96, 'fork', 'f'), (150, 'wait', 'w')):
+        it.append(dict(t='circle', p=[x, y1, 5], c='force3', parte=parte))
+        it.append(scritta(x, y1 - 14, s, 'force3', 15, parte=parte))
+    it.append(freccia(96, y1 + 6, 120, y2 - 8, 'force3', 2, parte='f'))
+    it.append(linea(120, y2, 190, y2, c='force', w=3, parte='f'))
+    it.append(scritta(130, y2 + 24, T(en, 'una copia', 'a copy'), 'force', 14, parte='f'))
+    it.append(dict(t='circle', p=[190, y2, 5], c='force4', parte='e'))
+    it.append(scritta(190, y2 - 14, 'exec', 'force4', 15, parte='e'))
+    it.append(linea(195, y2, 300, y2, c='force2', w=3, parte='e'))
+    it.append(scritta(265, y2 + 24, T(en, 'il programma nuovo', 'the new program'), 'force2', 14, parte='e'))
+    it.append(dict(t='circle', p=[300, y2, 5], c='force4', parte='x'))
+    it.append(scritta(322, y2 - 12, 'exit', 'force4', 15, a='start', parte='x'))
+    it.append(freccia(304, y2 - 6, 328, y1 + 8, 'force4', 2, parte='x'))
+    return dict(w=420, h=186, items=it)

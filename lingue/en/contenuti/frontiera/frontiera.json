@@ -332,5 +332,9 @@
  "Vicino e lontano": "Near and far",
  "Blocchi, insiemi, etichette": "Blocks, sets, tags",
  "Programmi amici della cache": "Cache-friendly programs",
- "Quando la memoria decide il tempo": "When memory sets the pace"
+ "Quando la memoria decide il tempo": "When memory sets the pace",
+ "Un processore, molti processi": "One processor, many processes",
+ "Ogni programma a casa sua": "Every program in its own home",
+ "Memoria a pagine": "Memory in pages",
+ "Dal comando al programma": "From the command to the program"
 }
