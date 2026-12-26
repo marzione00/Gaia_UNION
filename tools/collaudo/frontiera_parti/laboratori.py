@@ -3,6 +3,7 @@
 from .banco import banco, dopo, fine
 from .laboratori_algoritmi import TUTTI as SUGLI_ALGORITMI
 from .laboratori_sistemi import TUTTI as SUI_SISTEMI
+from .laboratori_teorica import TUTTI as DI_TEORICA
 from .visita import TESTO, punto
 
 
@@ -148,7 +149,7 @@ async def turing(v):
         ('uguali', 'aab', False),
     ]:
         await pg.locator('.lab-comandi select').select_option(q)
-        await pg.locator('.lab-comandi input').fill(p)
+        await pg.locator('.lab-comandi input[type=text]').fill(p)
         await v.ultimo()
         v.check(f'{q}, {p}', await pg.locator('.lab-esito.' + ('si' if buona else 'no')).count() == 1, await v.esito())
         v.testi.append(await pg.evaluate(TESTO))
@@ -582,4 +583,5 @@ TUTTI = [
     grafi,
     *SUI_SISTEMI,
     *SUGLI_ALGORITMI,
+    *DI_TEORICA,
 ]

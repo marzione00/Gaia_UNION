@@ -146,6 +146,12 @@
     gap: 10px;
     margin-bottom: 12px;
 }
+.lab-piano .posto-libero {
+    fill: none;
+    stroke: #7f93b8;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
 .lab .lab-tessera,
 .libro .lab .lab-tessera {
     display: grid;

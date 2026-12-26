@@ -91,6 +91,11 @@ export function apri(q) {
             ]);
             return {
                 figura: [
+                    // prima della prima tessera si vedono i due posti da riempire
+                    !ordine.length &&
+                        [14, 46].map(y =>
+                            sv('rect', { x: 10, y, width: 2 * c, height: 26, rx: 5, class: 'posto-libero' })
+                        ),
                     fila(
                         ordine.map(k => conf.tessere[k][0]),
                         10,
