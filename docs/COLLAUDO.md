@@ -23,12 +23,14 @@ Chiedono Python 3 e Playwright (`python3 -m pip install playwright`, poi `python
 | Nome | Che cosa percorre |
 |---|---|
 | `leggera` | La versione leggera: unità, moduli, capitoli, prova, ripasso, pagina del docente, tastiera |
-| `ingresso` | Il caricamento, l'ingresso, il messaggio quando qualcosa si guasta |
+| `ingresso` | Il caricamento, l'ingresso, il messaggio quando qualcosa si guasta, la politica di sicurezza provata con codice ostile |
 | `coerenza` | Ogni unità apre la sua pagina della dispensa, ogni entrata ha un'uscita |
 | `inglese` | L'edizione inglese: viste, avvisi, cambio di lingua |
 | `console` | Una prova scritta, svolta, consegnata e corretta; il risultato in PDF |
 | `atlas` | La mappa della galassia, la ricerca, le schede, il tocco, ciò che resta dopo una ricarica |
 | `frontiera` | Galassie, laboratori e tutte le lezioni, nelle due lingue |
+
+Le attese si scrivono con `attendi()` di `tools/collaudo/comune.py`: `wait_for_function` di Playwright valuta testo dentro la pagina, e la politica di sicurezza lo ferma.
 
 A parte, `tools/collaudo/webkit.py` prova il motore di Safari con WebKitGTK e `tools/collaudo/libro.py` apre tutti i capitoli.
 
@@ -43,24 +45,22 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.7.0
+## Risultati della 3.7.1
 
-Eseguiti il 24 e il 25 dicembre 2026 con Node.js 22, prima della pubblicazione.
+Eseguiti il 26 dicembre 2026 con Node.js 22, prima della pubblicazione.
 
 | Controllo | Risultato |
 |---|---:|
 | `npm run lint` | 502 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1103 test |
+| `npm test` | 1107 test |
 | `npm run check` | 5262 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
 | `npm run test:http` | 6258 indirizzi su 9600 file |
 | `npm run collaudo`, leggera | 83 verifiche |
-| … ingresso | 55 verifiche |
+| … ingresso | 68 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
 | … frontiera | 1163 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
-| Domande di comprensione risolte una seconda volta alla cieca | 144 su 144 |
-| Formule che escono dal loro spazio a 390 pixel, in 120 lezioni | 1, di tre pixel |
