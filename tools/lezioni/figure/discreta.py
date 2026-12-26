@@ -2,7 +2,7 @@
 
 import math
 
-from .base import T, cerchio, fig
+from .base import Piano, T, cerchio, fig
 
 
 def riquadro(x, y, w, h, c='ax', spesso=2, **altro):
@@ -213,3 +213,112 @@ def divisori(en):
         scritta(246, 230, T(en, 'minimo', 'minimum'), 'force', 15, a='start', parte='m'),
     ]
     return dict(w=420, h=256, items=it)
+
+
+@fig
+def strato(en):
+    n, lato, ox, oy = 5, 32, 60, 14
+    it = []
+    for i in range(n + 1):
+        for j in range(n + 1):
+            nuovo = i == n or j == n
+            x, y = ox + i * lato, oy + (n - j) * lato
+            colore, parte = ('force2', 's') if nuovo else ('force', 'q')
+            it.append(dict(t='rect', p=[x + 2, y + 2, lato - 4, lato - 4], c=colore, parte=parte))
+    d = lato * (n + 1)
+    it += [
+        riquadro(ox - 3, oy - 3, d + 6, d + 6, 'force3', 2.4, parte='t'),
+        scritta(ox + n * lato / 2, oy + d + 24, 'n', 'force', 18, i=True, parte='q'),
+        scritta(ox - 20, oy + lato + n * lato / 2 + 6, 'n', 'force', 18, i=True, parte='q'),
+        scritta(ox + d + 22, oy + 28, T(en, 'due bracci da n', 'two arms of n'), 'force2', 15, a='start', parte='s'),
+        scritta(ox + d + 22, oy + 48, T(en, 'e un angolo', 'and a corner'), 'force2', 15, a='start', parte='s'),
+        scritta(ox + d + 22, oy + 96, T(en, 'lato n + 1', 'side n + 1'), 'force3', 15, a='start', parte='t'),
+    ]
+    return dict(w=420, h=236, items=it)
+
+
+@fig
+def francobolli(en):
+    x = lambda n: 40 + (n - 12) * 48
+    y = 96
+    it = []
+    for n in range(12, 20):
+        base = n < 16
+        c = 'force' if base else 'force2'
+        it += nodo(x(n), y, str(n), c, 19, size=16, parte='b' if base else 'n')
+        if not base:
+            arco = [
+                [x(n) - 96 + 96 * math.cos(t), y - 24 - 44 * math.sin(t)] for t in [math.pi * k / 24 for k in range(25)]
+            ]
+            it.append(
+                dict(t='poly', pts=[[round(a, 1), round(b, 1)] for a, b in arco[:-1]], c='force3', w=1.8, parte='i')
+            )
+            it.append(scritta(x(n) - 96, 22, '+4', 'force4', 15, parte='q'))
+    for n, s in zip(range(12, 16), ('4 4 4', '4 4 5', '4 5 5', '5 5 5'), strict=True):
+        for k, z in enumerate(s.split()):
+            it.append(riquadro(x(n) - 12, 126 + k * 27, 24, 22, 'force', 1.6, parte='b'))
+            it.append(scritta(x(n), 142 + k * 27, z, 'force', 14, parte='b'))
+    for n in range(16, 20):
+        it.append(riquadro(x(n) - 12, 126, 24, 22, 'force4', 1.6, parte='q'))
+        it.append(scritta(x(n), 142, '4', 'force4', 14, parte='q'))
+        it.append(scritta(x(n), 172, f'+ {n - 4}', 'force3', 14, parte='i'))
+    return dict(w=420, h=214, items=it)
+
+
+@fig
+def binet(en):
+    r5 = math.sqrt(5)
+    phi, psi = (1 + r5) / 2, (1 - r5) / 2
+    P = Piano(44, 176, 48, 19)
+    fibonacci = [0, 1, 1, 2, 3, 5, 8]
+    it = [
+        *P.assi(-0.3, 7.4, -1.6, 8.8),
+        P.curva(lambda t: phi**t / r5, 0, 6.15, 'force', 3, parte='f'),
+        dict(t='line', p=[*P.p(0, 0), *P.p(7, 0)], c='muted', w=1.4),
+    ]
+    for n, f in enumerate(fibonacci):
+        it.append(P.linea(n, phi**n / r5, n, f, 'force2', 3, parte='s'))
+        it.append(P.punto(n, f, 'force4', 5.5, parte='p'))
+        it.append(P.testo(n, 0, str(n), 'muted', 14, 0, 20))
+        if f > 1:
+            it.append(P.testo(n, f, str(f), 'force4', 15, -14, -4, parte='p'))
+        # la correzione, da sola, sotto l'asse
+        it.append(P.linea(n, -2.4, n, -2.4 - 2.2 * psi**n / r5, 'force2', 5, parte='s'))
+    it += [
+        P.linea(-0.3, -2.4, 6.6, -2.4, 'force2', 1.2, parte='s'),
+        P.testo(4.1, 5.9, 'φⁿ/√5', 'force', 18, 0, 0, parte='f'),
+        P.testo(6.9, -2.4, T(en, 'correzione', 'correction'), 'force2', 14, 0, -8, parte='s'),
+    ]
+    return dict(w=420, h=246, items=it)
+
+
+@fig
+def rata(en):
+    D, i, N = 150000.0, 0.0025, 300
+    R = D * i / (1 - (1 + i) ** -N)
+    interessi = []
+    for _ in range(N):
+        interessi.append(D * i)
+        D = D * (1 + i) - R
+    ox, oy, w, h = 44, 188, 340, 150
+    x = lambda n: round(ox + w * n / N, 1)
+    y = lambda v: round(oy - h * v / R, 1)
+    curva = [[x(n), y(interessi[min(n, N - 1)])] for n in range(0, N + 1, 6)]
+    it = [
+        riquadro(ox, oy - h, w, h, 'force', 2.6, parte='r'),
+        dict(t='poly', pts=curva, c='force2', w=3, parte='i'),
+        scritta(ox + 74, oy - 28, T(en, 'interessi', 'interest'), 'force2', 17, parte='i'),
+        scritta(ox + 216, oy - 104, T(en, 'riduce il debito', 'reduces the debt'), 'force3', 17, parte='c'),
+        scritta(ox + w / 2, oy - h - 10, T(en, 'rata costante', 'constant instalment'), 'force', 15, parte='r'),
+    ]
+    for n in range(12, N, 24):
+        # sotto la scritta le righe cominciano più in basso
+        alto = oy - 92 if 128 < n < 260 else y(R) + 2
+        if y(interessi[n]) > alto:
+            it.append(
+                dict(t='line', p=[x(n), alto, x(n), y(interessi[n]) - 2], c='force3', w=1.6, dash=True, parte='c')
+            )
+    for k in range(0, 26, 5):
+        it.append(scritta(x(12 * k), oy + 20, str(k), 'muted', 14))
+    it.append(scritta(ox + w / 2, oy + 40, T(en, 'anni', 'years'), 'muted', 14))
+    return dict(w=420, h=236, items=it)

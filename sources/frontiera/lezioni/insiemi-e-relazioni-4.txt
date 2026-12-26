@@ -297,7 +297,7 @@ Che cosa insegna il paradosso di Russell sulla parola «insieme»?
 :::
 **Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
 @ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [How many infinities](unit:insiemi-e-relazioni-3).
-**Dopo questa lezione**: [Una fila di tessere](unit:induzione-e-ricorrenze-1), [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
-@ **After this lesson**: [A row of dominoes](unit:induzione-e-ricorrenze-1), [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Dopo questa lezione**: [Uno strato alla volta](unit:induzione-e-ricorrenze-1), [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+@ **After this lesson**: [One layer at a time](unit:induzione-e-ricorrenze-1), [Degrees, paths, trees](unit:grafi-e-alberi-2).
 **Per approfondire**: B. Russell, *Introduzione alla filosofia matematica*; R. Ramakrishnan e J. Gehrke, *Sistemi di basi di dati*.
 @ **Further reading**: B. Russell, *Introduction to Mathematical Philosophy*; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

@@ -1,0 +1,297 @@
+unit: induzione-e-ricorrenze-4
+titolo: Rate, piastrelle, conigli ¦ Instalments, tiles, rabbits
+sottotitolo: Scrivere una ricorrenza guardando l'ultimo passo, e lasciare che dica quanto si paga, quanti modi ci sono, quanto si cresce ¦ Writing a recurrence by looking at the last step, and letting it say how much is paid, how many ways there are, how fast things grow
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La rata giusta ¦ The right instalment
+Una banca presta $150\,000$ euro al $3\%$ annuo, da restituire in $25$ anni con rate mensili tutte uguali. Dividendo il capitale per $300$ mesi la rata sarebbe $500$ euro. Quanto si paga davvero, e perché tanto di più?
+@ A bank lends $150\,000$ euros at $3\%$ a year, to be repaid in $25$ years with monthly instalments all equal. Dividing the capital by $300$ months the instalment would be $500$ euros. How much is really paid, and why so much more?
+:::
+Ogni mese accadono due cose: il debito cresce dello $0{,}25\%$ e diminuisce della rata. Il debito di un mese dipende soltanto da quello del mese prima, quindi c'è una ricorrenza, e le ricorrenze si sanno risolvere. Lo stesso succede con problemi lontanissimi dal denaro: in quanti modi si pavimenta un corridoio, quante password evitano due simboli vicini, come cresce una popolazione. Il lavoro vero è trovare la regola, e c'è un trucco che funziona quasi sempre.
+@ Two things happen every month: the debt grows by $0.25\%$ and decreases by the instalment. One month's debt depends only on that of the month before, so there is a recurrence, and we know how to solve recurrences. The same happens with problems that have nothing to do with money: in how many ways a corridor is paved, how many passwords avoid two adjacent symbols, how a population grows. The real work is finding the rule, and there is a trick that almost always works.
+
+# idea
+::: idea Guardare l'ultimo passo ¦ Look at the last step
+Per contare o calcolare qualcosa di lunghezza $n$, ci si chiede **come può finire**. I casi finali sono pochi, e tolto l'ultimo pezzo resta lo stesso problema, più corto. Si scrive la regola sommando i casi, si controllano i primi valori a mano, e si risolve.
+@ To count or calculate something of length $n$, ask **how it can end**. The final cases are few, and once the last piece is removed the same problem remains, shorter. Write the rule by adding the cases, check the first values by hand, and solve.
+:::
+Per sapere in quanti modi si arriva a una piazza basta sapere da quali vie vi si entra, e in quanti modi si arriva all'inizio di ciascuna. Chi conta così evita di seguire ogni percorso dalla partenza.
+@ To know in how many ways one can reach a square it is enough to know by which streets one enters it, and in how many ways one can reach the beginning of each. Counting like this avoids following every route from the start.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le vie devono essere distinte: un percorso contato sia da una via sia da un'altra darebbe un totale troppo grande.
+@ The streets must be distinct: a route counted both from one street and from another would give too large a total.
+- Il metodo dà una regola, e il significato dei primi termini va deciso a parte. Il caso di lunghezza zero ha spesso **un** modo, quello di non fare niente.
+@ The method gives a rule, and the meaning of the first terms must be decided separately. The case of length zero often has **one** way, that of doing nothing.
+
+# esperimento
+::: previsione Gradini a uno o a due ¦ Steps by ones or twos
+Una scala ha $10$ gradini. A ogni passo se ne sale uno, oppure due. In quanti modi si può salire?
+@ A staircase has $10$ steps. At every stride one climbs one of them, or two. In how many ways can it be climbed?
+( ) $10$
+@ $10$
+( ) $55$
+@ $55$
+(x) $89$
+@ $89$
+( ) $1024$
+@ $1024$
+>>> esito
+L'ultimo passo è da uno o da due. Nel primo caso si era sul gradino $9$, nel secondo sull'$8$: $s_{10}=s_9+s_8$. Con $s_0=s_1=1$ si trova $1,1,2,3,5,8,13,21,34,55,89$. Sono i numeri di Fibonacci, spostati di un posto. Con $1024=2^{10}$ si conterebbero dieci scelte libere, e qui i passi hanno lunghezze diverse.
+@ The last stride is of one or of two. In the first case we were on step $9$, in the second on $8$: $s_{10}=s_9+s_8$. With $s_0=s_1=1$ we find $1,1,2,3,5,8,13,21,34,55,89$. They are the Fibonacci numbers, shifted by one place. $1024=2^{10}$ would count ten free choices, and here the strides have different lengths.
+:::
+::: laboratorio ricorrenze
+{"vista":"lineare","p":1,"q":1,"inizio":[1,1],"quanti":11,"scelte":[{"nome":"⟦scala, passi da 1 e 2¦staircase, strides of 1 and 2⟧","p":1,"q":1,"inizio":[1,1],"quanti":11},{"nome":"⟦corridoio 2 × n¦2 × n corridor⟧","p":1,"q":2,"inizio":[1,1],"quanti":11},{"nome":"⟦conigli longevi e pochi piccoli¦long-lived rabbits, few young⟧","p":0.5,"q":1,"inizio":[1,1],"quanti":16}]}
+---
+Il secondo esempio conta i modi di coprire un corridoio alto $2$ e lungo $n$ con tessere $2\times1$ in piedi, coppie di tessere sdraiate, e piastre $2\times2$. Perché il secondo peso è $2$? Nel terzo cambia il primo peso: per quale valore la popolazione smette di crescere?
+@ The second example counts the ways to cover a corridor of height $2$ and length $n$ with standing $2\times1$ tiles, pairs of lying tiles, and $2\times2$ slabs. Why is the second weight $2$? In the third change the first weight: for which value does the population stop growing?
+:::
+Nel corridoio l'ultimo tratto è una tessera in piedi, che lascia $n-1$, oppure un quadrato $2\times2$ riempito in **due** modi, che lascia $n-2$: $c_n=c_{n-1}+2c_{n-2}$. La formula è $c_n=\tfrac{2^{n+1}+(-1)^n}3$, e la crescita raddoppia a ogni passo. Nel terzo esempio la radice dominante vale $1$ quando il primo peso è zero, e allora i termini si ripetono.
+@ In the corridor the last stretch is a standing tile, which leaves $n-1$, or a $2\times2$ square filled in **two** ways, which leaves $n-2$: $c_n=c_{n-1}+2c_{n-2}$. The formula is $c_n=\tfrac{2^{n+1}+(-1)^n}3$, and the growth doubles at every step. In the third example the dominant root is $1$ when the first weight is zero, and then the terms repeat.
+
+# formalismo
+Il debito. Sia $D_n$ il debito dopo $n$ rate, $i$ il tasso mensile, $R$ la rata.
+@ The debt. Let $D_n$ be the debt after $n$ instalments, $i$ the monthly rate, $R$ the instalment.
+::: legge La rata costante ¦ The constant instalment
+$D_n=(1+i)D_{n-1}-R$, quindi $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imponendo $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
+@ $D_n=(1+i)D_{n-1}-R$, hence $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imposing $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
+:::
+È una ricorrenza del primo ordine con punto fisso $\tfrac Ri$: il debito per cui la rata paga esattamente gli interessi, e niente altro. Partendo sotto, il debito se ne allontana sempre più in fretta, verso il basso.
+@ It is a first-order recurrence with fixed point $\tfrac Ri$: the debt for which the instalment pays exactly the interest, and nothing else. Starting below it, the debt moves away from it faster and faster, downwards.
+::: lettura Dove va la rata ¦ Where the instalment goes
+{{fig:rata}}
+---
+$$\parte{r}{R}=\parte{i}{i\,D_{n-1}}+\parte{c}{\big(D_{n-1}-D_n\big)}$$
+[r] $R$ : la rata, sempre uguale: l'altezza del rettangolo
+@ the instalment, always the same: the height of the rectangle
+[i] $i\,D_{n-1}$ : gli interessi del mese, sul debito che resta: calano
+@ the month's interest, on the remaining debt: it decreases
+[c] $D_{n-1}-D_n$ : la parte che riduce il debito: cresce come $(1+i)^n$
+@ the part that reduces the debt: it grows like $(1+i)^n$
+:::
+Contare i modi. La regola dell'ultimo passo produce ricorrenze di ordine diverso, secondo quanto indietro guardano i casi finali.
+@ Counting the ways. The rule of the last step produces recurrences of different orders, according to how far back the final cases look.
+| Problema | Come può finire | Regola |
+@ | Problem | How it can end | Rule |
+|---|---|---|
+| parole di $0$ e $1$ senza due $1$ vicini | con $0$, oppure con $01$ | $w_n=w_{n-1}+w_{n-2}$ |
+@ | words of $0$ and $1$ without two adjacent $1$s | with $0$, or with $01$ | $w_n=w_{n-1}+w_{n-2}$ |
+| scala a passi da $1$, $2$, $3$ | con uno dei tre passi | $s_n=s_{n-1}+s_{n-2}+s_{n-3}$ |
+@ | staircase with strides of $1$, $2$, $3$ | with one of the three strides | $s_n=s_{n-1}+s_{n-2}+s_{n-3}$ |
+| $n$ lettere nelle buste, tutte sbagliate | la lettera $n$ scambiata con un'altra, o in catena | $d_n=(n-1)(d_{n-1}+d_{n-2})$ |
+@ | $n$ letters in envelopes, all wrong | letter $n$ swapped with another, or in a chain | $d_n=(n-1)(d_{n-1}+d_{n-2})$ |
+| confronti per ordinare $n$ elementi per fusione | fondere due metà | $T(n)=2\,T(n/2)+n$ |
+@ | comparisons to sort $n$ elements by merging | merging two halves | $T(n)=2\,T(n/2)+n$ |
+Nell'ultima riga l'indice si dimezza, invece di diminuire di uno. Si riporta al caso noto ponendo $n=2^k$ e $b_k=T(2^k)$: allora $b_k=2b_{k-1}+2^k$, e la soluzione $b_k=k\,2^k$ dà $T(n)=n\log_2n$. Il numero delle divisioni a metà, $\log_2n$, moltiplica il lavoro di un livello.
+@ In the last row the index halves, instead of decreasing by one. It is brought back to the known case by setting $n=2^k$ and $b_k=T(2^k)$: then $b_k=2b_{k-1}+2^k$, and the solution $b_k=k\,2^k$ gives $T(n)=n\log_2n$. The number of halvings, $\log_2n$, multiplies the work of one level.
+::: approfondimento I conigli di Leonardo ¦ Leonardo's rabbits
+Nel *Liber abaci*, scritto nel 1202, Leonardo Pisano chiede quante coppie di conigli si avranno in un anno partendo da una, se ogni coppia ne genera un'altra ogni mese a partire dal secondo mese di vita, e nessuna muore. Le coppie del mese $n$ sono quelle del mese prima, più una nuova per ciascuna coppia che c'era già due mesi prima: ecco la regola. Il modello è ingenuo di proposito, e basta poco per renderlo utile. Si dividono gli individui in classi di età, a ciascuna si danno una fertilità e una probabilità di sopravvivere, e il conto diventa una moltiplicazione per una matrice, introdotta da Patrick Leslie negli anni Quaranta. L'autovalore più grande dice se la popolazione cresce o si estingue, e l'autovettore la proporzione stabile fra giovani e adulti. I demografi e i biologi che proteggono le specie rare usano ancora questo schema. I matematici indiani conoscevano la stessa successione molti secoli prima, contando i versi composti di sillabe brevi e lunghe: è il problema della scala a passi da uno e da due.
+@ In the *Liber abaci*, written in 1202, Leonardo of Pisa asks how many pairs of rabbits there will be in a year starting from one, if every pair produces another every month from its second month of life, and none dies. The pairs of month $n$ are those of the month before, plus a new one for every pair that already existed two months before: here is the rule. The model is naive on purpose, and little is needed to make it useful. Divide the individuals into age classes, give each a fertility and a probability of survival, and the calculation becomes a multiplication by a matrix, introduced by Patrick Leslie in the 1940s. The largest eigenvalue says whether the population grows or dies out, and the eigenvector the stable proportion between young and adults. Demographers and biologists who protect rare species still use this scheme. Indian mathematicians knew the same sequence many centuries earlier, counting the lines of verse made of short and long syllables: it is the problem of the staircase with strides of one and two.
+:::
+
+# dimostrazione
+**La formula del debito.** Da $x=(1+i)x-R$ si ricava il punto fisso $x=\tfrac Ri$. Lo scarto $e_n=D_n-\tfrac Ri$ soddisfa $e_n=(1+i)e_{n-1}$, quindi $e_n=(1+i)^ne_0$. Ponendo $D_N=0$: $\tfrac Ri\big((1+i)^N-1\big)=D_0(1+i)^N$, e dividendo per $(1+i)^N$ si trova $R$. $\square$
+@ **The debt formula.** From $x=(1+i)x-R$ we obtain the fixed point $x=\tfrac Ri$. The deviation $e_n=D_n-\tfrac Ri$ satisfies $e_n=(1+i)e_{n-1}$, hence $e_n=(1+i)^ne_0$. Setting $D_N=0$: $\tfrac Ri\big((1+i)^N-1\big)=D_0(1+i)^N$, and dividing by $(1+i)^N$ we find $R$. $\square$
+**Le buste sbagliate.** La lettera $n$ finisce in una busta $j\neq n$: $n-1$ scelte. Se la lettera $j$ va nella busta $n$, le due si sono scambiate e restano $n-2$ lettere da sbagliare: $d_{n-2}$ modi. Altrimenti la lettera $j$ deve evitare la busta $n$, che per lei fa le veci della sua: restano $n-1$ lettere, ciascuna con una busta vietata, $d_{n-1}$ modi. $\square$
+@ **The wrong envelopes.** Letter $n$ ends up in an envelope $j\neq n$: $n-1$ choices. If letter $j$ goes into envelope $n$, the two have been swapped and $n-2$ letters remain to be misplaced: $d_{n-2}$ ways. Otherwise letter $j$ must avoid envelope $n$, which for it plays the role of its own: $n-1$ letters remain, each with one forbidden envelope, $d_{n-1}$ ways. $\square$
+
+# esempi
+::: esempio La risposta della banca ¦ The bank's answer
+$D_0=150\,000$, $i=0{,}0025$, $N=300$.
+@ $D_0=150\,000$, $i=0.0025$, $N=300$.
+**La rata.** $\dfrac{375}{1-1{,}0025^{-300}}\approx711{,}32$ euro.
+@ **The instalment.** $\dfrac{375}{1-1.0025^{-300}}\approx711.32$ euros.
+**Il totale.** $300$ rate fanno circa $213\,395$ euro: $63\,395$ di interessi.
+@ **The total.** $300$ instalments make about $213\,395$ euros: $63\,395$ of interest.
+**La prima rata.** Gli interessi del primo mese sono $375$ euro, più di metà della rata. Dopo un anno il debito è sceso a circa $145\,908$.
+@ **The first instalment.** The first month's interest is $375$ euros, more than half of the instalment. After a year the debt has come down to about $145\,908$.
+**La soglia.** Con una rata di $375$ euro il debito resterebbe fermo per sempre.
+@ **The threshold.** With an instalment of $375$ euros the debt would stay still forever.
+:::
+::: esempio Password senza cifre uguali vicine ¦ Passwords without equal adjacent digits
+Quante parole di $n$ cifre binarie evitano due $1$ consecutivi? E quante sono, su tutte, per $n=10$?
+@ How many words of $n$ binary digits avoid two consecutive $1$s? And what share are they, for $n=10$?
+**La regola.** Finisce con $0$: il resto è una qualsiasi parola buona di $n-1$ cifre. Finisce con $1$: prima c'è uno $0$, e il resto ne ha $n-2$.
+@ **The rule.** It ends in $0$: the rest is any good word of $n-1$ digits. It ends in $1$: before it there is a $0$, and the rest has $n-2$.
+**I primi.** $w_0=1$ (la parola vuota), $w_1=2$, poi $3,5,8,13,21,34,55,89,144$.
+@ **The first ones.** $w_0=1$ (the empty word), $w_1=2$, then $3,5,8,13,21,34,55,89,144$.
+**La quota.** $\tfrac{144}{1024}\approx14\%$, e cala di circa un quinto a ogni cifra in più, perché $\tfrac\varphi2\approx0{,}81$.
+@ **The share.** $\tfrac{144}{1024}\approx14\%$, and it falls by about a fifth for every extra digit, because $\tfrac\varphi2\approx0.81$.
+:::
+::: esempio Tutti con il cappello sbagliato ¦ Everyone with the wrong hat
+Dieci persone riprendono a caso il cappello. Con quale probabilità nessuno trova il proprio?
+@ Ten people pick up a hat at random. With what probability does nobody find their own?
+**La ricorrenza.** $d_1=0$, $d_2=1$, $d_3=2(1+0)=2$, $d_4=3(2+1)=9$, $d_5=44$, $\dots$, $d_{10}=1\,334\,961$.
+@ **The recurrence.** $d_1=0$, $d_2=1$, $d_3=2(1+0)=2$, $d_4=3(2+1)=9$, $d_5=44$, $\dots$, $d_{10}=1\,334\,961$.
+**La probabilità.** $\tfrac{d_{10}}{10!}\approx0{,}36788$.
+@ **The probability.** $\tfrac{d_{10}}{10!}\approx0.36788$.
+**La sorpresa.** È $\tfrac1e$ fino alla settima cifra, e resta tale con mille persone. Il motivo viene dal principio di inclusione ed esclusione, nella stazione sulla combinatoria.
+@ **The surprise.** It is $\tfrac1e$ up to the seventh digit, and stays so with a thousand people. The reason comes from the inclusion–exclusion principle, in the station on combinatorics.
+:::
+Il programma simula il mutuo mese per mese, e controlla una delle regole di conteggio elencando tutti i casi.
+@ The program simulates the loan month by month, and checks one of the counting rules by listing all the cases.
+```python Il mutuo e le parole ¦ The loan and the words
+from itertools import product
+
+D0, i, N = 150_000, 0.03 / 12, 300
+R = D0 * i / (1 - (1 + i)**-N)
+
+def ⟦mesi(rata¦months(instalment⟧):
+    D, n = D0, 0
+    while D > 0.005 and n < 5000:
+        D, n = D * (1 + i) - ⟦rata¦instalment⟧, n + 1
+    return n
+
+print(f"⟦rata¦instalment⟧ {R:.2f}, ⟦mesi¦months⟧ {⟦mesi¦months⟧(R)}")
+for ⟦rata¦instalment⟧ in (400, 600, 800, 1000):
+    n = ⟦mesi(rata¦months(instalment⟧)
+    print(f"{⟦rata¦instalment⟧:5} ⟦euro¦euros⟧: {n:4} ⟦mesi, pagati circa¦months, paid about⟧ {n * ⟦rata¦instalment⟧}")
+
+⟦conta¦count⟧ = [sum("11" not in "".join(w) for w in product("01", repeat=n)) for n in range(10)]
+print(⟦conta, all(conta[n] == conta[n - 1] + conta¦count, all(count[n] == count[n - 1] + count⟧[n - 2] for n in range(2, 10)))
+>>> uscita
+⟦rata 711.32, mesi 300¦instalment 711.32, months 300⟧
+⟦  400 euro: 1111 mesi, pagati circa 444400¦  400 euros: 1111 months, paid about 444400⟧
+⟦  600 euro:  393 mesi, pagati circa 235800¦  600 euros:  393 months, paid about 235800⟧
+⟦  800 euro:  254 mesi, pagati circa 203200¦  800 euros:  254 months, paid about 203200⟧
+⟦ 1000 euro:  189 mesi, pagati circa 189000¦ 1000 euros:  189 months, paid about 189000⟧
+[1, 2, 3, 5, 8, 13, 21, 34, 55, 89] True
+```
+Con $400$ euro al mese ci si libera del debito in più di novant'anni, pagando il triplo: la rata supera di poco la soglia di $375$. Con $800$ si risparmiano quasi quattro anni.
+@ With $400$ euros a month one gets rid of the debt in more than ninety years, paying three times as much: the instalment barely exceeds the threshold of $375$. With $800$ almost four years are saved.
+
+# errori
+::: errore Contare lo stesso caso due volte ¦ Counting the same case twice
+Nel corridoio, dire «l'ultimo quadrato $2\times2$ si riempie in tre modi: piastra, due sdraiate, due in piedi» conta due volte le configurazioni che finiscono con una tessera in piedi. I casi finali devono escludersi a vicenda.
+@ In the corridor, saying "the last $2\times2$ square is filled in three ways: slab, two lying, two standing" counts twice the configurations that end with a standing tile. The final cases must exclude one another.
+:::
+::: errore Sbagliare il caso zero ¦ Getting case zero wrong
+$s_0=0$ per la scala darebbe $s_2=1$ invece di $2$. Zero gradini si salgono in un modo solo, stando fermi, e il controllo sui primi casi lo rivela subito.
+@ $s_0=0$ for the staircase would give $s_2=1$ instead of $2$. Zero steps are climbed in one way only, by standing still, and the check on the first cases reveals it at once.
+:::
+::: errore Confondere tasso annuo e mensile ¦ Confusing annual and monthly rates
+$3\%$ annuo diviso per dodici dà $0{,}25\%$ al mese, che composto fa $1{,}0025^{12}-1\approx3{,}04\%$. Le banche dichiarano entrambi i numeri, con nomi diversi: conviene sapere quale si sta leggendo.
+@ $3\%$ a year divided by twelve gives $0.25\%$ a month, which compounded makes $1.0025^{12}-1\approx3.04\%$. Banks declare both numbers, with different names: it is worth knowing which one we are reading.
+:::
+
+# esercizi
+::: esercizio Una scala più lunga ¦ A longer staircase [base]
+Con passi da $1$, $2$ o $3$ gradini, in quanti modi si sale una scala di $7$ gradini?
+@ With strides of $1$, $2$ or $3$ steps, in how many ways is a staircase of $7$ steps climbed?
+>>> soluzione
+**I primi valori.** $s_0=1$, $s_1=1$, $s_2=2$.
+@ **The first values.** $s_0=1$, $s_1=1$, $s_2=2$.
+---
+**La regola.** Somma dei tre precedenti: $4,7,13,24,44$.
+@ **The rule.** Sum of the previous three: $4,7,13,24,44$.
+---
+**La risposta.** $s_7=44$.
+@ **The answer.** $s_7=44$.
+:::
+::: esercizio Risparmiare ogni mese ¦ Saving every month [base]
+Si versano $100$ euro alla fine di ogni mese in un conto che rende lo $0{,}2\%$ al mese. Scrivi la ricorrenza e calcola il saldo dopo $10$ anni.
+@ $100$ euros are paid at the end of every month into an account that yields $0.2\%$ a month. Write the recurrence and calculate the balance after $10$ years.
+>>> soluzione
+**La regola.** $S_n=1{,}002\,S_{n-1}+100$, $S_0=0$.
+@ **The rule.** $S_n=1.002\,S_{n-1}+100$, $S_0=0$.
+---
+**La formula.** Punto fisso $-50\,000$, quindi $S_n=50\,000\,(1{,}002^n-1)$.
+@ **The formula.** Fixed point $-50\,000$, hence $S_n=50\,000\,(1.002^n-1)$.
+---
+**Dopo $120$ mesi.** $50\,000\,(1{,}270944-1)\approx13\,547$ euro, di cui $12\,000$ versati.
+@ **After $120$ months.** $50\,000\,(1.270944-1)\approx13\,547$ euros, of which $12\,000$ paid in.
+:::
+::: esercizio Tessere colorate ¦ Coloured tiles [medio]
+Una striscia di $n$ caselle si copre con tessere lunghe $1$, rosse o blu, e tessere lunghe $2$, verdi. Trova la ricorrenza, i primi cinque valori, e la velocità di crescita.
+@ A strip of $n$ cells is covered with tiles of length $1$, red or blue, and tiles of length $2$, green. Find the recurrence, the first five values, and the speed of growth.
+>>> soluzione
+**L'ultima tessera.** Rossa o blu: $2t_{n-1}$. Verde: $t_{n-2}$. Quindi $t_n=2t_{n-1}+t_{n-2}$.
+@ **The last tile.** Red or blue: $2t_{n-1}$. Green: $t_{n-2}$. Hence $t_n=2t_{n-1}+t_{n-2}$.
+---
+**I valori.** $1,2,5,12,29$.
+@ **The values.** $1,2,5,12,29$.
+---
+**La crescita.** $x^2=2x+1$, radice dominante $1+\sqrt2\approx2{,}414$: $\tfrac{29}{12}\approx2{,}417$.
+@ **The growth.** $x^2=2x+1$, dominant root $1+\sqrt2\approx2.414$: $\tfrac{29}{12}\approx2.417$.
+:::
+::: esercizio Dividere per tre ¦ Dividing by three [medio]
+Un algoritmo risolve un problema di misura $n$ dividendolo in $3$ parti di misura $\tfrac n3$, più un lavoro $n$. Risolvi $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, per $n=3^k$. Che cosa cambia se le parti da risolvere sono soltanto $2$?
+@ An algorithm solves a problem of size $n$ by dividing it into $3$ parts of size $\tfrac n3$, plus work $n$. Solve $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, for $n=3^k$. What changes if only $2$ parts have to be solved?
+>>> soluzione
+**La sostituzione.** $b_k=T(3^k)$: $b_k=3b_{k-1}+3^k$. Dividendo per $3^k$, $c_k=c_{k-1}+1$, quindi $c_k=k$.
+@ **The substitution.** $b_k=T(3^k)$: $b_k=3b_{k-1}+3^k$. Dividing by $3^k$, $c_k=c_{k-1}+1$, hence $c_k=k$.
+---
+**Il risultato.** $T(n)=n\log_3n$.
+@ **The result.** $T(n)=n\log_3n$.
+---
+**Con due parti.** $b_k=2b_{k-1}+3^k$. Si prova $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ dà $\alpha=3$, e $b_0=0$ dà $\beta=-3$. Quindi $T(n)<3n$: il lavoro si concentra al primo livello.
+@ **With two parts.** $b_k=2b_{k-1}+3^k$. Try $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ gives $\alpha=3$, and $b_0=0$ gives $\beta=-3$. Hence $T(n)<3n$: the work is concentrated at the first level.
+:::
+::: esercizio Le buste e il numero e ¦ The envelopes and the number e [avanzato]
+Da $d_n=(n-1)(d_{n-1}+d_{n-2})$ ricava che $d_n-n\,d_{n-1}=(-1)^n$, e deduci che $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
+@ From $d_n=(n-1)(d_{n-1}+d_{n-2})$ derive that $d_n-n\,d_{n-1}=(-1)^n$, and deduce that $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
+>>> soluzione
+**Una quantità che cambia segno.** Sia $u_n=d_n-n\,d_{n-1}$. Dalla regola $u_n=-d_{n-1}+(n-1)d_{n-2}=-u_{n-1}$.
+@ **A quantity that changes sign.** Let $u_n=d_n-n\,d_{n-1}$. From the rule $u_n=-d_{n-1}+(n-1)d_{n-2}=-u_{n-1}$.
+---
+**Il primo valore.** $u_2=d_2-2d_1=1$, quindi $u_n=(-1)^n$.
+@ **The first value.** $u_2=d_2-2d_1=1$, hence $u_n=(-1)^n$.
+---
+**Si divide per $n!$.** $\dfrac{d_n}{n!}=\dfrac{d_{n-1}}{(n-1)!}+\dfrac{(-1)^n}{n!}$: a ogni passo si aggiunge un addendo.
+@ **Divide by $n!$.** $\dfrac{d_n}{n!}=\dfrac{d_{n-1}}{(n-1)!}+\dfrac{(-1)^n}{n!}$: at every step one term is added.
+---
+**Il limite.** È la serie di $e^x$ in $x=-1$, e il resto è minore di $\tfrac1{(n+1)!}$: per $n=10$ l'accordo con $\tfrac1e$ arriva alla settima cifra. $\square$
+@ **The limit.** It is the series of $e^x$ at $x=-1$, and the remainder is less than $\tfrac1{(n+1)!}$: for $n=10$ the agreement with $\tfrac1e$ reaches the seventh digit. $\square$
+:::
+
+# domande
+::: domanda La rata più alta ¦ The higher instalment
+Per lo stesso prestito si aumenta un poco la rata mensile. Che cosa succede al totale degli interessi?
+@ For the same loan the monthly instalment is increased a little. What happens to the total interest?
+( ) Aumenta, perché si paga di più ogni mese. | Si paga di più, e per molto meno tempo.
+@ It increases, because more is paid every month. | More is paid, and for much less time.
+(x) Diminuisce, e il tempo si accorcia. | Il debito scende prima, e gli interessi si calcolano su un debito più piccolo.
+@ It decreases, and the time shortens. | The debt comes down sooner, and interest is computed on a smaller debt.
+( ) Resta uguale: dipende soltanto dal tasso. | Dipende dal tasso e da quanto a lungo resta il debito.
+@ It stays the same: it depends only on the rate. | It depends on the rate and on how long the debt lasts.
+:::
+::: domanda Scrivere la regola ¦ Writing the rule
+Quante sequenze di lettere $A$ e $B$ lunghe $n$ evitano tre $B$ di fila? La regola giusta è:
+@ How many sequences of letters $A$ and $B$ of length $n$ avoid three $B$s in a row? The right rule is:
+( ) $b_n=b_{n-1}+b_{n-2}$ | È quella che evita due $B$ di fila.
+@ $b_n=b_{n-1}+b_{n-2}$ | It is the one that avoids two $B$s in a row.
+(x) $b_n=b_{n-1}+b_{n-2}+b_{n-3}$ | Finisce con $A$, con $AB$ oppure con $ABB$.
+@ $b_n=b_{n-1}+b_{n-2}+b_{n-3}$ | It ends in $A$, in $AB$ or in $ABB$.
+( ) $b_n=2b_{n-1}-1$ | Le sequenze da scartare crescono con $n$: una sola è insufficiente.
+@ $b_n=2b_{n-1}-1$ | The sequences to discard grow with $n$: a single one is not enough.
+:::
+::: domanda Il punto fisso del debito ¦ The fixed point of the debt
+Con tasso mensile dello $0{,}5\%$ e rata di $600$ euro, quale debito resterebbe costante per sempre?
+@ With a monthly rate of $0.5\%$ and an instalment of $600$ euros, which debt would stay constant forever?
+( ) $3000$ euro | È $600$ diviso $0{,}2$: il tasso è un altro.
+@ $3000$ euros | It is $600$ divided by $0.2$: the rate is another.
+( ) Nessuno: pagando, il debito scende sempre. | Se la rata copre soltanto gli interessi, il debito resta com'è.
+@ None: by paying, the debt always comes down. | If the instalment covers only the interest, the debt stays as it is.
+(x) $120\,000$ euro | $\tfrac Ri=\tfrac{600}{0{,}005}$: gli interessi del mese sono proprio $600$.
+@ $120\,000$ euros | $\tfrac Ri=\tfrac{600}{0.005}$: the month's interest is exactly $600$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per trovare la regola ci si chiede come può finire l'oggetto da contare, con casi che si escludono.
+@ To find the rule ask how the object to be counted can end, with cases that exclude one another.
+- Il caso zero e i primi valori si controllano a mano.
+@ Case zero and the first values are checked by hand.
+- Il debito a rate è $D_n=(1+i)D_{n-1}-R$, e la rata viene dal punto fisso.
+@ Debt repaid by instalments is $D_n=(1+i)D_{n-1}-R$, and the instalment comes from the fixed point.
+- Se l'indice si divide, si pone $n=2^k$ e si torna a una ricorrenza nota.
+@ If the index is divided, set $n=2^k$ and go back to a known recurrence.
+:::
+**Prima di questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
+@ **Before this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3).
+**Dopo questa lezione**: [Contare senza elencare](unit:combinatoria-1), [Dove portano gli autovalori](unit:autovalori-4).
+@ **After this lesson**: [Counting without listing](unit:combinatoria-1), [Where eigenvalues lead](unit:autovalori-4).
+**Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*, il capitolo 7; H. Caswell, *Matrix Population Models*.
+@ **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 7; H. Caswell, *Matrix Population Models*.
