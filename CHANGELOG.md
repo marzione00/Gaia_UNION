@@ -1,3 +1,10 @@
+# 3.7.1: politica di sicurezza
+
+- Le quattro pagine del sito portano una politica di sicurezza (Content Security Policy). Il browser carica soltanto file del sito ed esegue soltanto gli script previsti, riconosciuti dalla loro impronta: codice scritto nel testo, `eval`, richieste e cornici verso altri siti sono rifiutati.
+- La politica si scrive durante la costruzione (`scripts/pubblica/politica.mjs`), e il controllo della distribuzione rifiuta una pagina che ne sia priva o che ne porti una diversa.
+- Il collegamento all'altra lingua e quello alla versione leggera, che contenevano comandi negli attributi, li affidano ora alla pagina. Il comportamento è quello di prima.
+- Collaudo: l'ingresso prova la politica con codice ostile nelle quattro pagine. Le attese dei collaudi usano `attendi()`, che funziona con la politica accesa.
+
 # 3.7.0: analisi
 
 - Il settore «Analisi» di Numerantia è completo: dodici stazioni, dai numeri reali a divergenza e rotore, con quarantotto lezioni in italiano e in inglese, 240 esercizi svolti a passi e 144 domande che spiegano ogni risposta. Il cammino è quello delle altre stazioni: l'intuizione, il formalismo, il metodo, le applicazioni.

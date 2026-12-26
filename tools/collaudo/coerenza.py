@@ -3,7 +3,7 @@ entrata abbia la sua uscita, su computer e telefono."""
 
 import asyncio
 
-from comune import URL, avvia, check, fine, raccogli_errori, sito_pronto
+from comune import URL, attendi, avvia, check, fine, raccogli_errori, sito_pronto
 from playwright.async_api import async_playwright
 
 
@@ -78,8 +78,8 @@ async def main():
 
             # La simulazione dell'unità: parte dalla scheda e torna indietro.
             await premi('brief-sim')
-            await page.wait_for_function("GAIA.state.scene === 'terminale'", timeout=20000)
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=40000)
+            await attendi(page, "GAIA.state.scene === 'terminale'", timeout=20000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=40000)
             corsa = await page.evaluate(
                 '({ scope: GAIA.state.terminal.run.scope, n: GAIA.state.terminal.run.questions.length })'
             )

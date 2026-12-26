@@ -7,7 +7,7 @@ import glob
 import json
 import re
 
-from comune import RADICE, URL, avvia, check, fine, raccogli_errori
+from comune import RADICE, URL, attendi, avvia, check, fine, raccogli_errori
 from playwright.async_api import async_playwright
 
 # Parole che compaiono nei testi italiani dell'interfaccia e mai in quelli inglesi.
@@ -56,11 +56,11 @@ async def main():
             page.on('response', lambda r: errori.append(f'{r.status} {r.url}') if r.status >= 400 else None)
 
             async def pronto():
-                await page.wait_for_function('window.GAIA?.state.loaded', timeout=120000)
+                await attendi(page, 'window.GAIA?.state.loaded', timeout=120000)
                 await page.evaluate("GAIA.store.data.preferences.graphicsSet=true;GAIA.state.graphics='low'")
 
             await page.goto(URL + '/en/', wait_until='commit')
-            await page.wait_for_function("document.querySelector('#avvio')", timeout=30000)
+            await attendi(page, "document.querySelector('#avvio')", timeout=30000)
             avvio = await page.evaluate("document.querySelector('#avvio').textContent")
             check(
                 f'{dove}: il caricamento parla inglese',
@@ -118,7 +118,7 @@ async def main():
             check(f'{dove}: c’è il pulsante per l’italiano', q and 'italiano' in q[2], str(q))
             if q:
                 await page.mouse.click(q[0], q[1])
-                await page.wait_for_function("document.documentElement.lang==='it'", timeout=30000)
+                await attendi(page, "document.documentElement.lang==='it'", timeout=30000)
                 await pronto()
                 check(
                     f'{dove}: l’italiano si apre sulla stessa vista',
@@ -132,7 +132,7 @@ async def main():
                 await page.evaluate("localStorage.setItem('gaia.lingua','en')")
                 await page.goto('about:blank')
                 await page.goto(URL + '/#/percorsi', wait_until='commit')
-                await page.wait_for_function("document.documentElement.lang==='en'", timeout=30000)
+                await attendi(page, "document.documentElement.lang==='en'", timeout=30000)
                 check(
                     f'{dove}: chi ha scelto l’inglese lo ritrova all’indirizzo principale',
                     '/en/' in page.url and '#' in page.url,

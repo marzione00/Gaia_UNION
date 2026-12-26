@@ -1,6 +1,8 @@
 """La frontiera vista dal sito 3D: dai laboratori all'elenco, un laboratorio con il suo indirizzo, una lezione che entra in
 «Riprendi», il ritorno con Esc."""
 
+from comune import attendi
+
 from .visita import Visita
 
 ULTIMA_LETTURA = """() => {
@@ -17,7 +19,7 @@ async def giro(browser, lingua):
     v = await Sito.apre(browser, f'sito 3D {lingua}', lingua, {'width': 1280, 'height': 800})
     pg = v.pg
     await pg.goto(v.sito + '/index.html')
-    await pg.wait_for_function('window.GAIA?.state.loaded', timeout=120000)
+    await attendi(pg, 'window.GAIA?.state.loaded', timeout=120000)
     await pg.evaluate("GAIA.atlas.close(); GAIA.state.tour = null; GAIA.state.keyGuide = false; GAIA.route('lab')")
     await pg.wait_for_timeout(900)
     await pg.evaluate("GAIA.buttons.find(b => b.id === 'lab-frontiera').action()")

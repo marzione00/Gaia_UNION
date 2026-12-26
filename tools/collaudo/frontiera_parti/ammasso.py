@@ -2,6 +2,8 @@
 
 import os
 
+from comune import attendi
+
 from .visita import LEZIONI, STAZIONI, Visita
 
 # L'indirizzo cambia subito e la camera parte al quadro seguente: si aspetta che la scena mostri la galassia
@@ -40,11 +42,11 @@ class Ammasso(Visita):
 
     async def ferma(self):
         """Aspetta che la camera abbia finito di volare."""
-        await self.pg.wait_for_function(FERMA, timeout=90000)
+        await attendi(self.pg, FERMA, timeout=90000)
         await self.pg.wait_for_timeout(400)
 
     async def premi(self, pulsante):
-        await self.pg.wait_for_function('x => GAIA.buttons.some(b => b.id === x)', arg=pulsante, timeout=30000)
+        await attendi(self.pg, 'x => GAIA.buttons.some(b => b.id === x)', arg=pulsante, timeout=30000)
         await self.pg.evaluate('x => GAIA.buttons.find(b => b.id === x).action()', pulsante)
 
     async def leggi(self):
@@ -82,7 +84,7 @@ async def dall_ingresso_a_una_lezione(v, vista):
     await v.scatto('sei')
     quantum = next(g for g in galassie if g['id'] == 'ammasso-quantum')
     await pg.mouse.click(quantum['x'] + quantum['w'] / 2, quantum['y'] + quantum['h'] * 0.4)
-    await pg.wait_for_function("location.hash.includes('galassia=quantum')", timeout=20000)
+    await attendi(pg, "location.hash.includes('galassia=quantum')", timeout=20000)
     await v.ferma()
     x, y, punti, stelle = await pg.evaluate("""() => {
         const p = GAIA.ammasso.punti.find(p => p.id === 'qubit');
@@ -139,7 +141,7 @@ async def mappe(v):
     """Ogni stazione dentro il riquadro libero, raggiungibile col puntatore."""
     for galassia, (stazioni, _) in STAZIONI.items():
         await v.pg.evaluate('galassia => GAIA.apriFrontiera({ galassia })', galassia)
-        await v.pg.wait_for_function('g => GAIA.ammasso.scelta === g', arg=galassia)
+        await attendi(v.pg, 'g => GAIA.ammasso.scelta === g', arg=galassia)
         await v.ferma()
         mappa = await v.pg.evaluate(MAPPA)
         v.check(
@@ -181,7 +183,7 @@ async def puntatore_e_tasti(v):
     v.check('allontanandosi si risale all’ammasso', pg.url.endswith('#/frontiera'), pg.url)
     await v.ferma()
     await v.premi('ammasso-gaia')
-    await pg.wait_for_function("GAIA.state.scene === 'galaxy'", timeout=30000)
+    await attendi(pg, "GAIA.state.scene === 'galaxy'", timeout=30000)
     v.check('GAIA porta alla sua mappa', True)
     await v.premi('atlas-cluster')
     await v.ferma()
@@ -197,7 +199,7 @@ async def giro(browser, lingua, vista):
         sessione = await v.contesto.new_cdp_session(v.pg)
         await sessione.send('Emulation.setCPUThrottlingRate', {'rate': float(os.environ['GAIA_LENTO'])})
     await v.pg.goto(v.sito + '/index.html')
-    await v.pg.wait_for_function('window.GAIA?.state.loaded', timeout=120000)
+    await attendi(v.pg, 'window.GAIA?.state.loaded', timeout=120000)
     await v.pg.evaluate('GAIA.state.tour = null; GAIA.state.keyGuide = false; GAIA.store.data.atlas.guideDone = true')
     await dall_ingresso_a_una_lezione(v, vista)
     await ritorno(v)
