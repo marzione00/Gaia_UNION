@@ -111,7 +111,7 @@ export function spedisci({
         );
         if (scaduto) {
             const [n] = scaduto;
-            eventi.push({ tipo: 'scaduto', n, da: t, a: t });
+            eventi.push({ tipo: 'scadenza', n, da: t, a: t });
             if (modo === 'singolo') coda.push(n);
             else coda.splice(0, coda.length, ...Array.from({ length: nuovo - n }, (_, k) => n + k));
         }

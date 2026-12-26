@@ -1,0 +1,14 @@
+{
+ "Dividere un canale senza accordarsi": "Sharing a channel without an agreement",
+ "partenza della seconda": "start of the second",
+ "partenza della prima": "start of the first",
+ "capienza del canale": "channel capacity",
+ "negli ultimi giri, in media": "in the last rounds, on average",
+ "canale usato": "channel used",
+ "traccia-canale somma": null,
+ "traccia-canale tinta-0": null,
+ "traccia-canale tinta-1": null,
+ "Le due finestre sono ormai uguali: a ogni dimezzamento la differenza si dimezza, e l’aumento la lascia com’è.": "The two windows are equal by now: every halving halves the difference, and the increase leaves it as it is.",
+ "La differenza si accorcia a ogni perdita. Aspetta ancora qualche giro, o allarga la partenza.": "The difference shrinks at every loss. Wait a few more rounds, or widen the start.",
+ "!perdite": "losses"
+}

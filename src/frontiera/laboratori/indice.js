@@ -230,6 +230,86 @@ export const LABORATORI = {
         ],
         apri: () => import('./grafi.js')
     },
+    bit: {
+        nome: 'Bit',
+        galassia: 'informatica',
+        stazione: 'rappresentazione-dellinformazione',
+        testo: 'La stessa fila di zeri e uno letta come intero, con il segno, con la virgola, come carattere.',
+        banco: [
+            ['Interi', 'rappresentazione-dellinformazione-1'],
+            ['Somme', 'rappresentazione-dellinformazione-2'],
+            ['Virgola mobile', 'rappresentazione-dellinformazione-3'],
+            ['Testo', 'rappresentazione-dellinformazione-4']
+        ],
+        apri: () => import('./bit.js')
+    },
+    porte: {
+        nome: 'Porte logiche',
+        galassia: 'informatica',
+        stazione: 'logica-digitale',
+        testo: 'Accendi gli ingressi di un circuito, segui i fili, guarda una memoria cambiare al colpo di orologio.',
+        banco: [
+            ['Circuiti', 'logica-digitale-1'],
+            ['Nel tempo', 'logica-digitale-3']
+        ],
+        apri: () => import('./porte.js')
+    },
+    processore: {
+        nome: 'Processore',
+        galassia: 'informatica',
+        stazione: 'istruzioni-e-assembly',
+        testo: 'Un programma in assembly un’istruzione alla volta, con registri, segnalatori e pila.',
+        apri: () => import('./processore.js')
+    },
+    cache: {
+        nome: 'Memoria cache',
+        galassia: 'informatica',
+        stazione: 'memoria-e-cache',
+        testo: 'Indirizzi divisi in tre parti, blocchi che entrano ed escono, tabelle lette nel verso giusto e in quello sbagliato.',
+        banco: [
+            ['Una tabella letta in ordine', 'memoria-e-cache-1'],
+            ['Accesso per accesso', 'memoria-e-cache-2']
+        ],
+        apri: () => import('./cache.js')
+    },
+    sistema: {
+        nome: 'Processi e pagine',
+        galassia: 'informatica',
+        stazione: 'sistemi-operativi',
+        testo: 'Chi usa il processore in ogni istante, quale pagina lascia la memoria, dove porta un indirizzo.',
+        banco: [
+            ['Turni', 'sistemi-operativi-1'],
+            ['Indirizzi', 'sistemi-operativi-2'],
+            ['Pagine', 'sistemi-operativi-3']
+        ],
+        apri: () => import('./sistema.js')
+    },
+    rete: {
+        nome: 'Pacchetti',
+        galassia: 'informatica',
+        stazione: 'reti',
+        testo: 'Buste dentro buste, la strada di un pacchetto, spedizioni che si perdono e canali da dividere.',
+        banco: [
+            ['Buste', 'reti-1'],
+            ['La strada', 'reti-2'],
+            ['Spedire senza perdere', 'reti-3'],
+            ['Dividere il canale', 'reti-4']
+        ],
+        apri: () => import('./rete.js')
+    },
+    tabelle: {
+        nome: 'Tabelle',
+        galassia: 'informatica',
+        stazione: 'basi-di-dati',
+        testo: 'Un’interrogazione eseguita una clausola alla volta, chiavi da scoprire, indici ad albero, transazioni che si incrociano.',
+        banco: [
+            ['Interrogare', 'basi-di-dati-1'],
+            ['Dipendenze e chiavi', 'basi-di-dati-2'],
+            ['Indice ad albero', 'basi-di-dati-3'],
+            ['Transazioni', 'basi-di-dati-4']
+        ],
+        apri: () => import('./tabelle.js')
+    },
     ricorsione: {
         nome: 'Ricorsione',
         galassia: 'informatica',

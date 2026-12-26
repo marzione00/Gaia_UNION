@@ -1,0 +1,11 @@
+{
+ "Sommare in colonna": "Column addition",
+ "senza segno": "unsigned",
+ "{0} + {1} = {2}, si legge {3}": "{0} + {1} = {2}, reads {3}",
+ "con il segno": "signed",
+ "riporto-bit fuori": null,
+ "Tutte e due le letture sbagliano: il risultato vero sta fuori dall’intervallo in entrambi i casi.": "Both readings are wrong: the true result is outside the range in both cases.",
+ "Un riporto esce a sinistra e si perde: senza segno il risultato è sbagliato, con il segno è giusto.": "A carry leaves on the left and is lost: unsigned the result is wrong, signed it is right.",
+ "Due numeri dello stesso segno danno il segno opposto: con il segno il risultato è sbagliato, senza segno è giusto.": "Two numbers of the same sign give the opposite sign: signed the result is wrong, unsigned it is right.",
+ "Il risultato è giusto in entrambe le letture. La macchina ha fatto una somma sola.": "The result is right in both readings. The machine did a single addition."
+}

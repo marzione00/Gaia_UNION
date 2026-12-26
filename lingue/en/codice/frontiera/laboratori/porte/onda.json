@@ -1,0 +1,11 @@
+{
+ "Segnali nel tempo": "Signals over time",
+ "Colpi di orologio": "Clock ticks",
+ "colpi di orologio": "clock ticks",
+ "nelle memorie": "in the memories",
+ "letto come numero": "read as a number",
+ "Fine della registrazione. Tocca la prima riga per cambiare l’ingresso e guarda che cosa ne segue.": "End of the recording. Touch the first row to change the input and see what follows.",
+ "Al prossimo colpo cambiano insieme: {0}.": "At the next tick these change together: {0}.",
+ "{0} diventa {1}": "{0} becomes {1}",
+ "Al prossimo colpo nessuna memoria cambia: ciascuna trova al suo ingresso il valore che ha già.": "At the next tick no memory changes: each finds at its input the value it already has."
+}

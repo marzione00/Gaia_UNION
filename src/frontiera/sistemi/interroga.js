@@ -234,7 +234,8 @@ export function interroga(testo, base) {
             return { colonne: base[vera].colonne.map(c => ({ t: nome, c })), righe: base[vera].righe };
         };
     let { colonne, righe } = prendi(q.da);
-    const nomi = () => colonne.map(x => (q.unioni.length ? `${x.t}.${x.c}` : x.c)),
+    // il nome della tabella serve soltanto dove due colonne si chiamano allo stesso modo
+    const nomi = () => colonne.map(x => (colonne.filter(y => y.c === x.c).length > 1 ? `${x.t}.${x.c}` : x.c)),
         nota = (clausola, altro = {}) => passi.push({ clausola, colonne: nomi(), righe, ...altro });
     nota('FROM');
     for (const u of q.unioni) {

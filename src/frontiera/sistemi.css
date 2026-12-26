@@ -1,0 +1,704 @@
+/* I laboratori sui sistemi di calcolo (3.9.0): file di bit, porte e fili, registri e pila, cache, turni, rete, tabelle. I
+ * colori di classi e gruppi sono quelli di discreta.css. */
+.lab-bit,
+.lab-porte,
+.lab-processore,
+.lab-cache,
+.lab-sistema,
+.lab-rete,
+.lab-tabelle {
+    --t0: #8ab8ff;
+    --t1: #f0b45c;
+    --t2: #9fe0bf;
+    --t3: #d7a6ff;
+    --t4: #ff9c8a;
+    --t5: #7fd6e8;
+}
+.lab-bit .lab-piano,
+.lab-porte .lab-piano,
+.lab-processore .lab-piano,
+.lab-cache .lab-piano,
+.lab-sistema .lab-piano,
+.lab-rete .lab-piano,
+.lab-tabelle .lab-piano {
+    cursor: default;
+}
+.lab .lab-piano.da-toccare {
+    cursor: pointer;
+}
+.lab-figura[hidden] + .lab-lato {
+    grid-column: 1/-1;
+}
+/* bit */
+.lab-piano .bit rect {
+    fill: #0f1a2f;
+    stroke: color-mix(in srgb, var(--t, #7f93b8) 55%, #0b1424);
+    stroke-width: 1.4;
+}
+.lab-piano .bit.acceso rect {
+    fill: color-mix(in srgb, var(--t, #7f93b8) 70%, #0b1424);
+    stroke: var(--t, #7f93b8);
+}
+.lab-piano .bit .cifra {
+    font:
+        600 15px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #aeb9cb;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-piano .bit.acceso .cifra {
+    fill: #08111f;
+}
+.lab-piano .bit .cifra.grande {
+    font-size: 20px;
+}
+.lab-piano .bit .cifra.piccolo {
+    font-size: 11.5px;
+}
+.lab-piano .bit.segnale {
+    --t: #7b8aa5;
+}
+.lab-piano .sopra {
+    font:
+        500 12px Inter,
+        system-ui,
+        sans-serif;
+    fill: #aeb9cb;
+    text-anchor: middle;
+}
+.lab-piano .sopra[class*='tinta-'] {
+    fill: var(--t);
+}
+.lab-piano .graffa,
+.lab-piano .legame-bit {
+    fill: none;
+    stroke: #56698c;
+    stroke-width: 1.4;
+}
+.lab-piano .legame-bit {
+    stroke: var(--t);
+    opacity: 0.75;
+}
+.lab-piano .esito-fila,
+.lab-piano .conto-fila,
+.lab-piano .glifo {
+    font:
+        600 17px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .conto-fila {
+    font-size: 16px;
+    font-weight: 500;
+}
+.lab-piano .conto-fila.piccola {
+    font-size: 15px;
+}
+.lab-piano .glifo {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 34px;
+}
+.lab-piano .riporto-bit {
+    font:
+        600 14px ui-monospace,
+        Menlo,
+        monospace;
+    fill: var(--av);
+    text-anchor: middle;
+}
+.lab-piano .riporto-bit.fuori {
+    fill: var(--no);
+}
+.lab-piano .riga-somma {
+    stroke: #8197bd;
+    stroke-width: 2;
+}
+.lab-piano .tacchetta {
+    stroke: #7f93b8;
+    stroke-width: 1.2;
+}
+/* porte */
+.lab-porte .filo {
+    fill: none;
+    stroke: #4d6187;
+    stroke-width: 2;
+}
+.lab-porte .filo.vero {
+    stroke: var(--ok);
+    stroke-width: 2.8;
+}
+.lab-porte .giunto {
+    fill: #4d6187;
+}
+.lab-porte .giunto.vero {
+    fill: var(--ok);
+}
+.lab-porte .porta path,
+.lab-porte .porta circle {
+    fill: #16233d;
+    stroke: #aebfdd;
+    stroke-width: 2;
+}
+.lab-porte .porta .arco-porta {
+    fill: none;
+}
+.lab-porte .porta.vero path:not(.arco-porta) {
+    fill: color-mix(in srgb, var(--ok) 34%, #0b1424);
+}
+.lab-porte .leva,
+.lab-porte .da-toccare .leva {
+    cursor: pointer;
+}
+.lab-porte .leva circle {
+    fill: #121f38;
+    stroke: #8197bd;
+    stroke-width: 2;
+}
+.lab-porte .leva.vero circle {
+    fill: var(--ok);
+    stroke: var(--ok);
+}
+.lab-porte .leva text:not(.nome-filo),
+.lab-porte .ritardo {
+    font:
+        700 15px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-porte .leva.vero text:not(.nome-filo) {
+    fill: #08111f;
+}
+.lab-porte .lampada {
+    fill: #121f38;
+    stroke: #8197bd;
+    stroke-width: 2;
+}
+.lab-porte .lampada.vero {
+    fill: var(--ok);
+    stroke: var(--ok);
+}
+.lab-porte .nome-filo,
+.lab-porte .nome-segnale {
+    font:
+        600 13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #c6d0e0;
+    text-anchor: middle;
+}
+.lab-porte .nome-segnale {
+    text-anchor: end;
+}
+.lab-porte .segnale-onda {
+    fill: none;
+    stroke: var(--t);
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+}
+.lab-piano .adesso {
+    fill: #1a3355;
+}
+table.lab-righe.stretta :is(th, td) {
+    padding: 4px 9px;
+}
+.libro table.lab-righe.stretta :is(th, td) {
+    padding: 4px 9px;
+}
+/* processore */
+.lab-processore .registro rect,
+.lab-processore .cella-dati rect {
+    fill: #121f38;
+    stroke: #3a4f77;
+    stroke-width: 1.4;
+}
+.lab-processore .registro.nuovo rect,
+.lab-processore .cella-dati.nuovo rect {
+    fill: color-mix(in srgb, var(--av) 26%, #0b1424);
+    stroke: var(--av);
+}
+.lab-processore .cella-dati.vuota rect {
+    fill: none;
+    stroke-dasharray: 3 4;
+    stroke: #2b3b5a;
+}
+.lab-processore .lab-piano text {
+    font:
+        500 13.5px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+}
+.lab-processore .lab-piano .nome-registro,
+.lab-processore .lab-piano .nome-dati {
+    text-anchor: start;
+}
+.lab-processore .lab-piano .nome-registro {
+    font-weight: 700;
+    fill: var(--v);
+}
+.lab-processore .lab-piano .valore-registro,
+.lab-processore .lab-piano .cima {
+    text-anchor: end;
+}
+.lab-processore .lab-piano .cima {
+    fill: var(--av);
+    font-size: 12px;
+}
+.lab-processore .cella-dati text {
+    text-anchor: middle;
+}
+.lab-processore .lab-piano .cella-dati text:not(.cima) {
+    font-size: 12.5px;
+}
+.lab-processore .lab-piano .nome-dati {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 13px;
+    fill: #aeb9cb;
+}
+.lab-processore .lab-piano .nome-dati.centro {
+    text-anchor: middle;
+}
+.lab-processore .segnalatore rect {
+    fill: #0f1a2f;
+    stroke: #3a4f77;
+}
+.lab-processore .segnalatore.vero rect {
+    fill: var(--ok);
+    stroke: var(--ok);
+}
+.lab-processore .lab-piano .segnalatore text {
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #8c9ab2;
+}
+.lab-processore .lab-piano .segnalatore.vero text {
+    fill: #08111f;
+}
+.lab-uscita {
+    font:
+        500 14px ui-monospace,
+        Menlo,
+        monospace;
+    color: var(--ok);
+    white-space: pre-wrap;
+}
+.lab-uscita:empty {
+    display: none;
+}
+.lab textarea.lab-editor {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: var(--fondo);
+    color: #dfe7f5;
+    font:
+        14px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    resize: vertical;
+}
+/* cache */
+.lab-piano .sopra.destra {
+    text-anchor: end;
+}
+.lab-piano .posto rect {
+    fill: #17253f;
+    stroke: #4d6187;
+    stroke-width: 1.4;
+}
+.lab-piano .posto.vuoto rect {
+    fill: none;
+    stroke: #2b3b5a;
+    stroke-dasharray: 3 4;
+}
+.lab-piano .posto.preso rect {
+    fill: color-mix(in srgb, var(--ok) 34%, #0b1424);
+    stroke: var(--ok);
+}
+.lab-piano :is(.posto.obbligatorio, .posto.conflitto, .posto.capacita) rect {
+    fill: color-mix(in srgb, var(--no) 30%, #0b1424);
+    stroke: var(--no);
+}
+.lab-piano .posto text {
+    font:
+        500 13px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .lettura {
+    fill: #16233d;
+}
+.lab-piano .lettura.preso {
+    fill: #5d9c80;
+}
+.lab-piano .lettura.mancato {
+    fill: var(--no);
+}
+.lab-piano .lettura.ora {
+    stroke: #fff;
+    stroke-width: 2;
+}
+/* sistema: turni, pagine */
+.lab-sistema .lab-piano text.nome-rigo {
+    font:
+        700 16px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .linea-attesa {
+    fill: #2b3b5a;
+}
+.lab-piano .arrivo {
+    stroke: #aeb9cb;
+    stroke-width: 2;
+}
+.lab-piano .lavoro {
+    fill: color-mix(in srgb, var(--t) 72%, #0b1424);
+    stroke: var(--t);
+}
+.lab-dose[hidden] {
+    display: none;
+}
+.lab-piano .nome-dati {
+    font:
+        500 13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #aeb9cb;
+    text-anchor: start;
+}
+.lab-piano .nome-dati.destra {
+    text-anchor: end;
+}
+.lab-piano .riga-pagine rect {
+    fill: #17253f;
+    stroke: #4d6187;
+    stroke-width: 1.4;
+}
+.lab-piano .riga-pagine .centro {
+    font:
+        500 13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .riga-pagine.assente rect {
+    fill: none;
+    stroke-dasharray: 3 4;
+}
+.lab-piano .riga-pagine.assente .centro {
+    fill: #8c9ab2;
+}
+.lab-piano .riga-pagine.qui rect {
+    fill: color-mix(in srgb, var(--av) 26%, #0b1424);
+    stroke: var(--av);
+    stroke-width: 2;
+}
+.lab-piano .riga-pagine.qui.assente rect {
+    stroke: var(--no);
+    fill: color-mix(in srgb, var(--no) 18%, #0b1424);
+}
+.lab-piano .richiesta {
+    font:
+        600 16px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .richiesta.ora {
+    fill: var(--av);
+}
+.lab-piano .richiesta.dopo {
+    fill: #6b7c99;
+}
+.lab-sistema table.lab-righe.stretta :is(th, td) {
+    padding: 4px 6px;
+}
+/* rete */
+.lab-piano .nome-dati.centro {
+    text-anchor: middle;
+}
+.lab-piano .nome-dati.tenue {
+    fill: #8c9ab2;
+    font-size: 12px;
+}
+.lab-piano .nome-dati.forte {
+    fill: #eef2f8;
+    font-weight: 700;
+}
+.lab-piano .busta rect {
+    fill: color-mix(in srgb, var(--t) 30%, #0b1424);
+    stroke: var(--t);
+    stroke-width: 1.4;
+}
+.lab-piano .busta.dopo {
+    opacity: 0.22;
+}
+.lab-piano .cifra-ip {
+    font:
+        500 13px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .cifra-ip.uguale {
+    fill: var(--ok);
+    font-weight: 700;
+}
+.lab-piano .cifra-ip.diversa {
+    fill: var(--no);
+    font-weight: 700;
+}
+.lab-piano .cifra-ip.libera {
+    fill: #56698c;
+}
+.lab-piano .rotta rect {
+    fill: #0f1a2f;
+    stroke: #273754;
+}
+.lab-piano .rotta.adatta rect {
+    stroke: #6d83a8;
+}
+.lab-piano .rotta.vincente rect {
+    fill: color-mix(in srgb, var(--ok) 14%, #0b1424);
+    stroke: var(--ok);
+    stroke-width: 2;
+}
+.lab-piano .rotta.scarta .nome-dati {
+    fill: #76859f;
+}
+.lab-piano .volo {
+    stroke: var(--t0);
+    stroke-width: 2;
+}
+.lab-piano .volo.conferma {
+    stroke: var(--t2);
+    stroke-width: 1.4;
+}
+.lab-piano .volo.perso {
+    stroke: var(--no);
+    stroke-dasharray: 4 4;
+}
+.lab-piano .croce {
+    stroke: var(--no);
+    stroke-width: 2.4;
+    fill: none;
+}
+.lab-piano .numero-pacchetto {
+    font:
+        600 13px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: end;
+}
+.lab-piano .traccia-canale {
+    fill: none;
+    stroke: var(--t);
+    stroke-width: 2.4;
+}
+.lab-piano .traccia-canale.somma {
+    stroke: #8c9ab2;
+    stroke-width: 1.4;
+}
+.lab-piano .soglia-canale {
+    stroke: var(--no);
+    stroke-width: 1.6;
+    stroke-dasharray: 6 5;
+}
+/* tabelle */
+.lab-esecuzione {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px 18px;
+    align-items: start;
+}
+.lab-tabella {
+    margin: 0;
+    min-width: 0;
+}
+.lab-tabelle .lab-altro .lab-esecuzione {
+    margin-top: 10px;
+}
+.lab-clausole {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+}
+.lab-clausole li {
+    margin: 0 !important;
+    padding: 3px 10px;
+    border: 1px solid var(--linea);
+    border-radius: 99px;
+    font:
+        600 12.5px ui-monospace,
+        Menlo,
+        monospace;
+    color: #8c9ab2;
+}
+.lab-clausole li.fatta {
+    color: var(--ok);
+}
+.lab-clausole li.qui {
+    background: #1a3355;
+    border-color: var(--v);
+    color: #eef2f8;
+}
+.lab-tabelle table.lab-righe tbody tr {
+    cursor: default;
+}
+.lab-tabelle table.lab-righe td.numero {
+    text-align: right;
+}
+.lab-tabelle table.lab-righe td.mancante {
+    color: #8c9ab2;
+}
+.lab-tabelle table.lab-righe tr.gruppo-1 {
+    background: #13223e;
+}
+.lab-dipendenze {
+    list-style: none;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    display: grid;
+    gap: 6px;
+}
+.lab-dipendenze li {
+    margin: 0 !important;
+    padding: 6px 12px;
+    border: 1px solid var(--linea);
+    border-radius: 9px;
+    font-size: 14.5px;
+    color: #c6d0e0;
+}
+.lab-dipendenze li.usata {
+    border-color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 10%, #0b1424);
+}
+.lab-dipendenze small {
+    display: block;
+    color: #ffb8a8;
+    font-size: 12.5px;
+}
+.lab-piano .colonna-db rect {
+    fill: #121f38;
+    stroke: #3a4f77;
+    stroke-width: 1.6;
+}
+.lab-piano .colonna-db.scelta rect {
+    fill: color-mix(in srgb, var(--av) 26%, #0b1424);
+    stroke: var(--av);
+}
+.lab-piano .colonna-db.ricavata rect {
+    fill: color-mix(in srgb, var(--ok) 20%, #0b1424);
+    stroke: var(--ok);
+}
+.lab-piano :is(.colonna-db, .azione) text {
+    font:
+        600 15px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+    pointer-events: none;
+}
+.lab-piano .colonna-db .nota-colonna {
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: #aeb9cb;
+}
+.lab-piano .nodo-indice rect {
+    fill: #17253f;
+    stroke: #4d6187;
+    stroke-width: 1.4;
+}
+.lab-piano .nodo-indice.qui rect {
+    fill: color-mix(in srgb, var(--av) 22%, #0b1424);
+    stroke: var(--av);
+    stroke-width: 2;
+}
+.lab-piano .nodo-indice text {
+    font:
+        600 13.5px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #dfe7f5;
+    text-anchor: middle;
+}
+.lab-piano .nodo-indice text.nuova {
+    fill: var(--v);
+}
+.lab-piano .nodo-indice text.trovata {
+    fill: var(--ok);
+}
+.lab-piano .ramo-indice {
+    stroke: #4d6187;
+    stroke-width: 1.6;
+}
+.lab-piano .ramo-indice.qui {
+    stroke: var(--av);
+    stroke-width: 2.6;
+}
+.lab-piano .fila-foglie {
+    stroke: #6d83a8;
+    stroke-width: 1.6;
+}
+.lab-tabelle .lab-piano text.nome-rigo {
+    font:
+        700 16px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .azione rect {
+    fill: color-mix(in srgb, var(--t) 28%, #0b1424);
+    stroke: var(--t);
+    stroke-width: 1.4;
+}
+.lab-piano .azione.ora rect {
+    stroke-width: 3;
+}
+.lab-piano .azione.dopo {
+    opacity: 0.35;
+}
+.lab-piano .azione text {
+    font-size: 13px;
+}
+.lab-piano .azione .nome-dati {
+    text-anchor: end;
+    font-weight: 500;
+}
+.lab-piano .conflitto-db {
+    stroke: var(--no);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+}
