@@ -91,3 +91,74 @@ def macchinapila(en):
     it += [riquadro(374, 64, 52, 28, 'muted', 1.5), scritta(400, 84, 'A', 'muted', 16)]
     it += [riquadro(374, 94, 52, 28, 'muted', 1.5), scritta(400, 114, '$', 'muted', 16)]
     return dict(w=446, h=136, items=it)
+
+
+@fig
+def mossaturing(en):
+    # lo stesso nastro prima e dopo la mossa, con la testina
+    it = []
+    for y, celle, testa, c, parte in ((58, '1011', 2, 'force2', 'a'), (152, '1010', 1, 'force3', 'b')):
+        it += caselle(110, y, 40, celle, 'muted', 19)
+        k = 3 if parte == 'a' else 3
+        it += [riquadro(110 + k * 40, y, 40, 40, c, 2.8, parte=parte)]
+        it += [scritta(130 + k * 40, y + 27, celle[k], c, 19, parte=parte)]
+        x = 130 + (testa + 1) * 40
+        it += [freccia(x, y - 26, x, y - 4, 'force', 2.6, parte='q')]
+        it += [scritta(x + 8, y - 14, T(en, 'riporto', 'carry'), 'force', 15, a='start', parte='q')]
+    it += [freccia(250, 114, 214, 114, 'force4', 2.6, parte='m')]
+    it += [scritta(20, 84, T(en, 'prima', 'before'), 'muted', 15, a='start')]
+    it += [scritta(20, 178, T(en, 'dopo', 'after'), 'muted', 15, a='start')]
+    return dict(w=340, h=202, items=it)
+
+
+@fig
+def duenastri(en):
+    # sopra i due nastri con le testine, sotto il nastro unico con i simboli segnati da un punto
+    it = [scritta(20, 24, T(en, 'due nastri', 'two tapes'), 'muted', 14, a='start')]
+    for y, celle, testa in ((34, '0110', 1), (92, 'bab', 2)):
+        it += caselle(120, y, 32, celle, 'force2', 17, parte='t')
+        x = 120 + (testa + 0.5) * 32
+        it += [freccia(x, y + 52, x, y + 34, 'force', 2.4, parte='t')]
+    it += [scritta(20, 172, T(en, 'uno solo', 'just one'), 'muted', 14, a='start')]
+    it += caselle(120, 158, 32, '0110#bab#', 'force3', 17, parte='s')
+    for k in (1, 7):
+        it += [dict(t='circle', p=[120 + (k + 0.5) * 32, 163, 3], c='force', parte='s')]
+    it += [freccia(124, 206, 404, 206, 'force3', 2.2, parte='s')]
+    it += [scritta(264, 226, T(en, 'una passata per ogni passo', 'one pass for every step'), 'force3', 14, parte='s')]
+    return dict(w=430, h=238, items=it)
+
+
+@fig
+def universale(en):
+    # la macchina universale con tre zone: tabella di M, nastro di M, stato di M
+    it = [riquadro(16, 34, 108, 96, 'ax', 2.4), scritta(70, 88, 'U', 'ax', 26)]
+    righe = (
+        (20, 'A 1 : 1 > A', 'force2', 'm', T(en, 'la tabella di M', 'the table of M')),
+        (78, '1 1 1 + 1 1', 'force3', 'w', T(en, 'il nastro di M', 'the tape of M')),
+        (136, 'A', 'force', 'q', T(en, 'lo stato di M', 'the state of M')),
+    )
+    for y, s, c, p, nome in righe:
+        it += [riquadro(196, y, 148, 34, c, 2, parte=p), scritta(270, y + 23, s, c, 16, parte=p)]
+        it += [freccia(128, 82, 190, y + 17, c, 2, parte=p)]
+        it += [scritta(352, y + 23, nome, c, 14, a='start', parte=p)]
+    return dict(w=478, h=186, items=it)
+
+
+@fig
+def regolacentodieci(en):
+    # le otto terne con sotto la risposta
+    it = []
+    for k in range(8):
+        terna, x = 7 - k, 14 + k * 57
+        vale = (110 >> terna) & 1
+        c, parte = ('force3', 'b') if vale else ('force4', 'a')
+        for j, bit in enumerate((4, 2, 1)):
+            it += [riquadro(x + j * 16, 20, 15, 15, 'force2' if terna & bit else 'muted', 1.6)]
+            if terna & bit:
+                it += [dict(t='circle', p=[x + j * 16 + 7.5, 27.5, 4], c='force2')]
+        it += [freccia(x + 23.5, 40, x + 23.5, 56, 'muted', 1.6)]
+        it += [riquadro(x + 16, 60, 15, 15, c, 2, parte=parte)]
+        if vale:
+            it += [dict(t='circle', p=[x + 23.5, 67.5, 4], c=c, parte=parte)]
+        it += [scritta(x + 23.5, 98, str(vale), c, 17, parte=parte)]
+    return dict(w=470, h=110, items=it)

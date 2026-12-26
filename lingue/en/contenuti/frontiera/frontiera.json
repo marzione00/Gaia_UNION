@@ -368,5 +368,9 @@
  "Regole che generano frasi": "Rules that generate sentences",
  "Due alberi, due significati": "Two trees, two meanings",
  "Scrivere un analizzatore": "Writing a parser",
- "Una pila, e i suoi confini": "A stack, and its boundaries"
+ "Una pila, e i suoi confini": "A stack, and its boundaries",
+ "Un nastro e una tabella": "A tape and a table",
+ "Decidere, oppure soltanto riconoscere": "Deciding, or only recognising",
+ "La macchina che le esegue tutte": "The machine that runs them all",
+ "Macchine dove meno te le aspetti": "Machines where you least expect them"
 }

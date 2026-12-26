@@ -1,0 +1,281 @@
+unit: macchine-di-turing-2
+titolo: Decidere, oppure soltanto riconoscere ¦ Deciding, or only recognising
+sottotitolo: Una macchina che risponde sempre e una che a volte tace, due nastri al posto di uno, tante strade insieme ¦ A machine that always answers and one that at times stays silent, two tapes instead of one, many roads together
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il silenzio è una risposta? ¦ Is silence an answer?
+Cerchi un amico in una città infinita, una via dopo l'altra. Se c'è, prima o poi lo trovi e torni a dirlo. Se manca, continui a cercare, e a casa ti aspettano. Dopo un anno senza notizie, che cosa sanno? Niente: forse manca, forse abita nella prossima via. Una [macchina di Turing](unit:macchine-di-turing-1) può trovarsi in questa situazione. Come si distinguono i problemi che si possono **risolvere** da quelli in cui si può soltanto sperare?
+@ You are looking for a friend in an infinite city, one street after another. If he is there, sooner or later you find him and come back to say so. If he is not, you go on looking, and they wait for you at home. After a year without news, what do they know? Nothing: perhaps he is not there, perhaps he lives in the next street. A [Turing machine](unit:macchine-di-turing-1) can find itself in this situation. How do we tell the problems that can be **solved** from those in which we can only hope?
+:::
+C'è poi un dubbio sulla definizione. Un nastro solo, un simbolo alla volta: se dessimo alla macchina più nastri, o la possibilità di provare più strade insieme, risolverebbe problemi nuovi?
+@ There is also a doubt about the definition. One tape, one symbol at a time: if we gave the machine more tapes, or the ability to try several roads together, would it solve new problems?
+
+# idea
+::: idea Il giudice e la sentinella ¦ The judge and the sentry
+Un **giudice** deve pronunciarsi: colpevole o innocente, entro un tempo che magari è lungo, ma che finisce. Una **sentinella** deve gridare se vede arrivare qualcuno; se tace, può darsi che non arrivi nessuno o che arrivi fra un minuto. Il giudice dà due risposte, la sentinella una sola. Con **due** sentinelle, una che grida quando la cosa è vera e una quando è falsa, si ottiene un giudice: prima o poi una delle due griderà.
+@ A **judge** must give a verdict: guilty or innocent, within a time that may be long, though it ends. A **sentry** must shout if someone is seen coming; if the sentry is silent, it may be that nobody is coming or that someone will come in a minute. The judge gives two answers, the sentry only one. With **two** sentries, one who shouts when the thing is true and one when it is false, we obtain a judge: sooner or later one of the two will shout.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le due sentinelle devono stare sveglie **insieme**. Se aspetti la prima fino in fondo prima di ascoltare la seconda, puoi aspettare per sempre: si ascoltano a turno, un passo ciascuna.
+@ The two sentries must stay awake **together**. If you wait for the first one to the end before listening to the second, you may wait for ever: we listen to them in turn, one step each.
+- Una sentinella si può sostituire con una migliore. Per certi problemi si dimostra che **nessuna** macchina può fare da giudice.
+@ A sentry can be replaced with a better one. For certain problems it is proved that **no** machine can act as a judge.
+
+# esperimento
+::: previsione Una macchina che cerca ¦ A machine that searches
+La macchina del laboratorio va a destra finché trova una $a$, e lì si ferma e accetta. Che cosa fa con la parola `bbb`?
+@ The machine in the laboratory goes right until it finds an $a$, and there it halts and accepts. What does it do with the word `bbb`?
+( ) La rifiuta dopo tre passi.
+@ It rejects it after three steps.
+( ) Si ferma alla prima casella vuota.
+@ It stops at the first blank square.
+(x) Va a destra per sempre.
+@ It goes right for ever.
+( ) Torna indietro a ricontrollare.
+@ It goes back to check again.
+>>> esito
+Per la casella vuota la tabella dice «vai avanti». Dopo le tre $b$ ce ne sono infinite. Chi guarda da fuori vede soltanto una macchina che lavora, e aspetta. Basta cambiare **una** riga per avere un giudice.
+@ For the blank square the table says "go on". After the three $b$ there are infinitely many. Whoever watches from outside sees only a machine at work, and waits. Changing **one** row is enough to have a judge.
+:::
+::: laboratorio turing
+{"regole":["⟦cerca¦seek⟧ a : a = ⟦sì¦yes⟧","⟦cerca¦seek⟧ b : b > ⟦cerca¦seek⟧","⟦cerca¦seek⟧ _ : _ > ⟦cerca¦seek⟧"],"parola":"bbab"}
+---
+Prova `bbab`, poi `bbb`. Correggi la macchina nel riquadro del testo: scrivi `no` al posto giusto nella terza riga e premi «Costruisci». Ora risponde a ogni parola?
+@ Try `bbab`, then `bbb`. Correct the machine in the text box: write `no` in the right place in the third line and press "Build". Does it now answer every word?
+:::
+Qui il rimedio era facile, perché la parola ha una fine riconoscibile. Il problema serio nasce quando la ricerca riguarda qualcosa che può stare **dovunque** in un insieme infinito.
+@ Here the remedy was easy, because the word has a recognisable end. The serious problem arises when the search concerns something that can be **anywhere** in an infinite set.
+
+# formalismo
+::: definizione Decidibile e riconoscibile ¦ Decidable and recognisable
+Un linguaggio $L$ è **riconoscibile** se una macchina accetta esattamente le sue parole; sulle altre può rifiutare o lavorare per sempre. È **decidibile** se una macchina che si ferma **sempre** accetta le sue parole e rifiuta le altre.
+@ A language $L$ is **recognisable** if a machine accepts exactly its words; on the others it may reject or work for ever. It is **decidable** if a machine that **always** halts accepts its words and rejects the others.
+:::
+Ogni problema con risposta sì o no è un linguaggio: l'insieme delle domande, scritte come parole, a cui si risponde sì.
+@ Every problem with a yes or no answer is a language: the set of the questions, written as words, to which the answer is yes.
+::: legge Due sentinelle fanno un giudice ¦ Two sentries make a judge
+$L$ è decidibile se e solo se $L$ e il suo complemento $\overline L$ sono entrambi riconoscibili.
+@ $L$ is decidable if and only if $L$ and its complement $\overline L$ are both recognisable.
+:::
+::: lettura Due nastri dentro uno ¦ Two tapes inside one
+{{fig:duenastri}}
+---
+$$\parte{t}{t}\ \text{⟦passi con due nastri¦steps with two tapes⟧}\;\longrightarrow\;\parte{s}{O(t)}\cdot\parte{t}{t}=O(t^2)\ \text{⟦con uno¦with one⟧}$$
+[t] $t$ : i passi della macchina a due nastri: dopo $t$ passi ha usato al più $t$ caselle in più per nastro
+@ the steps of the two-tape machine: after $t$ steps it has used at most $t$ more squares per tape
+[s] $O(t)$ : per imitarne uno, la macchina a un nastro percorre tutta la parte scritta cercando le due testine segnate
+@ to imitate one, the single-tape machine travels over the whole written part looking for the two marked heads
+:::
+::: legge Più nastri, stessi problemi ¦ More tapes, same problems
+Ogni macchina con $k$ nastri ne ha una con un nastro solo che accetta le stesse parole. Se la prima fa $t$ passi, la seconda ne fa al più dell'ordine di $t^2$.
+@ Every machine with $k$ tapes has a single-tape one that accepts the same words. If the first takes $t$ steps, the second takes at most of the order of $t^2$.
+:::
+Una macchina **non deterministica** ha, per ogni coppia (stato, simbolo), un elenco di mosse possibili, e accetta se **almeno una** successione di scelte arriva al sì. Le sue computazioni formano un albero.
+@ A **non-deterministic** machine has, for every pair (state, symbol), a list of possible moves, and accepts if **at least one** succession of choices reaches yes. Its computations form a tree.
+::: legge Provare tutte le strade ¦ Trying all the roads
+Ogni macchina non deterministica ne ha una deterministica che accetta le stesse parole. Se la prima accetta entro $t$ passi, con al più $b$ scelte per passo, alla seconda ne bastano circa $b^t$ volte tanti.
+@ Every non-deterministic machine has a deterministic one that accepts the same words. If the first accepts within $t$ steps, with at most $b$ choices per step, about $b^t$ times as many are enough for the second.
+:::
+Le due leggi dicono la stessa cosa sul **possibile** e cose molto diverse sul **tempo**: $t^2$ è un prezzo sopportabile, $b^t$ no. Se quel prezzo sia davvero inevitabile è la domanda più famosa dell'informatica, e la incontreremo con [P e NP](unit:p-np-e-np-completezza-1).
+@ The two laws say the same thing about the **possible** and very different things about **time**: $t^2$ is a bearable price, $b^t$ is not. Whether that price is really unavoidable is the most famous question of computer science, and we shall meet it with [P and NP](unit:p-np-e-np-completezza-1).
+| Variante | Problemi risolti | Prezzo per imitarla |
+@ | Variant | Problems solved | Price of imitating it |
+|---|---|---|
+| più nastri | gli stessi | $t\to t^2$ |
+@ | more tapes | the same | $t\to t^2$ |
+| nastro infinito da una parte sola | gli stessi | un fattore fisso |
+@ | tape infinite on one side only | the same | a fixed factor |
+| memoria ad accesso diretto, come nei calcolatori | gli stessi | una potenza di $t$ |
+@ | random access memory, as in computers | the same | a power of $t$ |
+| non deterministica | gli stessi | $t\to b^t$, per quanto si sa |
+@ | non-deterministic | the same | $t\to b^t$, as far as we know |
+::: approfondimento Contare passi prima dei calcolatori ¦ Counting steps before computers
+Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un programma con istruzioni del tipo «se il simbolo è segnato, salta alla riga $7$». Nel $1965$ Juris Hartmanis e Richard Stearns, in un articolo di una ventina di pagine, proposero di classificare i problemi secondo i passi che una macchina di Turing impiega. Fu l'inizio della teoria della complessità, e della scala di classi che troverai più avanti. Scelsero le macchine a più nastri perché su quelle i conti venivano puliti. La legge del quadrato, dimostrata nello stesso articolo, assicura che la scelta cambia poco.
+@ In $1957$ Hao Wang, a logician at Oxford, rewrote the Turing machine as a program with instructions such as "if the symbol is marked, jump to line $7$". In $1965$ Juris Hartmanis and Richard Stearns, in an article of about twenty pages, proposed classifying problems by the steps that a Turing machine takes. It was the beginning of complexity theory, and of the ladder of classes that you will find further on. They chose machines with several tapes because on those the sums came out clean. The law of the square, proved in the same article, ensures that the choice changes little.
+:::
+
+# dimostrazione
+**Due sentinelle fanno un giudice.** Se $L$ è decidibile, la macchina che lo decide riconosce $L$; scambiando sì e no riconosce $\overline L$. Viceversa siano $M_1$ e $M_2$ le due macchine che riconoscono $L$ e $\overline L$. Data una parola $w$, si esegue un passo di $M_1$, uno di $M_2$, uno di $M_1$, e così via, tenendo le due configurazioni su due nastri. $w$ sta in $L$ o in $\overline L$, quindi una delle due accetta dopo un numero finito di passi. Se è $M_1$ si risponde sì, se è $M_2$ no. La nuova macchina si ferma sempre. $\square$
+@ **Two sentries make a judge.** If $L$ is decidable, the machine that decides it recognises $L$; swapping yes and no it recognises $\overline L$. Conversely let $M_1$ and $M_2$ be the two machines that recognise $L$ and $\overline L$. Given a word $w$, we run one step of $M_1$, one of $M_2$, one of $M_1$, and so on, keeping the two configurations on two tapes. $w$ is in $L$ or in $\overline L$, so one of the two accepts after a finite number of steps. If it is $M_1$ we answer yes, if it is $M_2$ no. The new machine always halts. $\square$
+**Due nastri dentro uno.** Sul nastro unico si scrivono i due contenuti uno dopo l'altro, separati da un segno $\#$. La casella sotto ciascuna testina porta una versione segnata del simbolo, per esempio $\dot a$. Per imitare un passo la macchina percorre tutta la parte scritta e raccoglie nello **stato** i due simboli segnati: sono in numero finito, quindi ci stanno. Poi ripassa, riscrive i due simboli e sposta i segni. Se una testina ha bisogno di una casella oltre il suo $\#$, tutto ciò che sta a destra si sposta di uno. Dopo $t$ passi ogni nastro contiene al più $n+t$ simboli: un passo imitato costa $O(n+t)$, e tutti insieme $O(t\,(n+t))$, che per $t\ge n$ è $O(t^2)$. $\square$
+@ **Two tapes inside one.** On the single tape the two contents are written one after the other, separated by a mark $\#$. The square under each head carries a marked version of the symbol, for example $\dot a$. To imitate one step the machine travels over the whole written part and gathers in its **state** the two marked symbols: they are finite in number, so they fit. Then it passes again, rewrites the two symbols and moves the marks. If a head needs a square beyond its $\#$, everything to the right is shifted by one. After $t$ steps every tape contains at most $n+t$ symbols: an imitated step costs $O(n+t)$, and all together $O(t\,(n+t))$, which for $t\ge n$ is $O(t^2)$. $\square$
+**Provare tutte le strade.** L'albero delle scelte si visita **per livelli**: tutte le successioni di una scelta, poi di due, poi di tre. Scendere in profondità sarebbe un errore, perché un ramo può essere infinito e nascondere per sempre un sì che sta accanto. I rami lunghi al più $t$ sono al più $1+b+\dots+b^t$, e rifarli da capo costa ogni volta al più $t$ passi. $\square$
+@ **Trying all the roads.** The tree of the choices is visited **by levels**: all the successions of one choice, then of two, then of three. Going deep would be a mistake, because a branch can be infinite and hide for ever a yes that lies beside it. The branches at most $t$ long are at most $1+b+\dots+b^t$, and redoing them from the start costs at most $t$ steps each time. $\square$
+
+# esempi
+::: esempio I palindromi con uno e con due nastri ¦ Palindromes with one and with two tapes
+**Un nastro.** La macchina del laboratorio cancella il primo simbolo, corre in fondo, confronta l'ultimo, torna. Su una parola di $n$ simboli i viaggi sono circa $\tfrac n2$, lunghi $n$, poi $n-1$, e così via: in tutto circa $\tfrac{n^2}2$ passi.
+@ **One tape.** The machine in the laboratory erases the first symbol, runs to the end, compares the last, comes back. On a word of $n$ symbols the trips are about $\tfrac n2$, of length $n$, then $n-1$, and so on: in all about $\tfrac{n^2}2$ steps.
+**Due nastri.** Si copia la parola sul secondo nastro ($n$ passi), si riporta la prima testina all'inizio ($n$ passi), poi si legge un nastro in avanti e l'altro indietro ($n$ passi): circa $3n$.
+@ **Two tapes.** We copy the word onto the second tape ($n$ steps), bring the first head back to the start ($n$ steps), then read one tape forwards and the other backwards ($n$ steps): about $3n$.
+**Il confronto.** Con $n=1000$, mezzo milione di passi contro tremila. Il divario quadratico si vede davvero, ed è il massimo possibile. I palindromi restano decidibili in entrambi i modi.
+@ **The comparison.** With $n=1000$, half a million steps against three thousand. The quadratic gap really shows, and it is the largest possible. Palindromes stay decidable both ways.
+:::
+Il programma mette al lavoro due sentinelle a turno su una domanda semplice da dire, se un numero è **primo**: una cerca un divisore, l'altra una prova che i divisori mancano.
+@ The program puts two sentries to work in turn on a question easy to state, whether a number is **prime**: one looks for a divisor, the other for a proof that there are none.
+```python Due ricerche alternate ¦ Two alternating searches
+def ⟦cerca_divisore¦seek_divisor⟧(n):
+    d = 2
+    while True:
+        yield d < n and n % d == 0
+        d += 1
+
+def ⟦cerca_generatore¦seek_generator⟧(n):
+    # ⟦n è primo se le potenze di un g passano per tutti i resti da 1 a n-1¦n is prime if the powers of some g go through all the remainders from 1 to n-1⟧
+    g = 2
+    while True:
+        x, ⟦visti¦seen⟧ = 1, set()
+        while x not in ⟦visti¦seen⟧ and x:
+            ⟦visti¦seen⟧.add(x)
+            x = x * g % n
+        yield len(⟦visti¦seen⟧) == n - 1
+        g += 1
+
+def ⟦giudice¦judge⟧(n):
+    ⟦turni¦turns⟧ = 0
+    for ⟦composto¦composite⟧, ⟦primo¦prime⟧ in zip(⟦cerca_divisore¦seek_divisor⟧(n), ⟦cerca_generatore¦seek_generator⟧(n)):
+        ⟦turni¦turns⟧ += 1
+        if ⟦composto¦composite⟧ or ⟦primo¦prime⟧:
+            return "⟦composto¦composite⟧" if ⟦composto¦composite⟧ else "⟦primo¦prime⟧", ⟦turni¦turns⟧
+
+for n in (9, 13, 91, 97, 221, 409, 899):
+    print(n, *⟦giudice¦judge⟧(n))
+>>> uscita
+⟦9 composto 2¦9 composite 2⟧
+⟦13 primo 1¦13 prime 1⟧
+⟦91 composto 6¦91 composite 6⟧
+⟦97 primo 4¦97 prime 4⟧
+⟦221 composto 12¦221 composite 12⟧
+⟦409 primo 20¦409 prime 20⟧
+⟦899 composto 28¦899 composite 28⟧
+```
+Da sola la prima ricerca girerebbe per sempre sui primi, e la seconda sui composti. Alternate, una delle due arriva sempre.
+@ On its own the first search would run for ever on primes, and the second on composites. Alternating them, one of the two always arrives.
+
+# errori
+::: errore Prendere «non ha ancora risposto» per un no ¦ Taking "it has not answered yet" for a no
+Il riconoscimento dà certezza soltanto sul sì. Fissare un tempo massimo e dichiarare «no» alla scadenza produce errori, piccoli o grandi, su parole che ne volevano di più.
+@ Recognition gives certainty only on yes. Setting a time limit and declaring "no" when it expires produces mistakes, small or large, on words that needed more.
+:::
+::: errore Eseguire una sentinella alla volta ¦ Running one sentry at a time
+«Prima $M_1$ fino in fondo, poi $M_2$» si blocca se $M_1$ non si ferma. L'alternanza è il cuore della dimostrazione.
+@ "First $M_1$ to the end, then $M_2$" gets stuck if $M_1$ does not halt. The alternation is the heart of the proof.
+:::
+::: errore Leggere il non determinismo come una moneta ¦ Reading non-determinism as a coin
+Una macchina non deterministica accetta se **esiste** una strada buona, anche una su un miliardo. Una macchina che tira a sorte sceglie una strada e può sbagliare: è un altro modello, e lo vedremo con le [classi probabilistiche](unit:spazio-casualita-e-bqp-2).
+@ A non-deterministic machine accepts if a good road **exists**, even one in a billion. A machine that draws lots chooses one road and can be wrong: it is another model, and we shall see it with the [probabilistic classes](unit:spazio-casualita-e-bqp-2).
+:::
+
+# esercizi
+::: esercizio Unire e intersecare ¦ Union and intersection [base]
+$L_1$ e $L_2$ sono decidibili. Lo sono anche $L_1\cup L_2$ e $L_1\cap L_2$? E se sono soltanto riconoscibili, che cosa resta vero?
+@ $L_1$ and $L_2$ are decidable. Are $L_1\cup L_2$ and $L_1\cap L_2$ decidable too? And if they are only recognisable, what remains true?
+>>> soluzione
+**Decidibili.** Si eseguono le due macchine una dopo l'altra, tanto si fermano, e si combinano le risposte: sì per entrambi.
+@ **Decidable.** We run the two machines one after the other, since they halt anyway, and combine the answers: yes for both.
+---
+**Riconoscibili, intersezione.** Una dopo l'altra: se una non si ferma la parola sta fuori, e va bene non rispondere.
+@ **Recognisable, intersection.** One after the other: if one does not halt the word is outside, and it is fine not to answer.
+---
+**Riconoscibili, unione.** Vanno alternate: basta che una accetti, e l'altra potrebbe girare per sempre. Entrambi i linguaggi restano riconoscibili.
+@ **Recognisable, union.** They must be alternated: it is enough that one accepts, and the other might run for ever. Both languages stay recognisable.
+:::
+::: esercizio Quanto costa imitare ¦ How much imitating costs [base]
+Una macchina a due nastri risolve un problema in $100\,n$ passi. Che ordine di grandezza garantisce la legge per un nastro solo? E una non deterministica che accetta in $n$ passi con due scelte per passo, quante strade ha?
+@ A two-tape machine solves a problem in $100\,n$ steps. What order of magnitude does the law guarantee for a single tape? And a non-deterministic one that accepts in $n$ steps with two choices per step, how many roads does it have?
+>>> soluzione
+**Un nastro.** $O(t^2)=O(n^2)$, con una costante più grande.
+@ **One tape.** $O(t^2)=O(n^2)$, with a larger constant.
+---
+**Le strade.** $2^n$: per $n=60$ sono più di $10^{18}$.
+@ **The roads.** $2^n$: for $n=60$ they are more than $10^{18}$.
+:::
+::: esercizio Elencare le parole ¦ Listing the words [medio]
+Una macchina **enumera** $L$ se, lavorando senza ingresso, stampa prima o poi ogni parola di $L$ e nessun'altra. Dimostra che da una macchina che enumera $L$ se ne ricava una che lo riconosce.
+@ A machine **enumerates** $L$ if, working without input, it prints sooner or later every word of $L$ and no other. Prove that from a machine that enumerates $L$ we obtain one that recognises it.
+>>> soluzione
+**La costruzione.** Data $w$, si fa partire l'enumerazione e si confronta ogni parola stampata con $w$. Se è uguale, si accetta.
+@ **The construction.** Given $w$, we start the enumeration and compare every printed word with $w$. If it is equal, we accept.
+---
+**Perché funziona.** Se $w\in L$ prima o poi compare. Se $w\notin L$ non compare mai, e la macchina continua, o si ferma senza accettare se l'elenco finisce.
+@ **Why it works.** If $w\in L$ sooner or later it appears. If $w\notin L$ it never appears, and the machine goes on, or halts without accepting if the list ends.
+:::
+::: esercizio Elencare in ordine ¦ Listing in order [medio]
+Se la macchina stampa le parole di $L$ in ordine di lunghezza, e $L$ è infinito, dimostra che $L$ è decidibile. Dove si usa l'ordine?
+@ If the machine prints the words of $L$ in order of length, and $L$ is infinite, prove that $L$ is decidable. Where is the order used?
+>>> soluzione
+**La decisione.** Data $w$, si aspetta che compaia $w$, e allora sì, oppure una parola **più lunga** di $w$, e allora no.
+@ **The decision.** Given $w$, we wait until $w$ appears, and then yes, or a word **longer** than $w$, and then no.
+---
+**Si ferma sempre.** $L$ è infinito, quindi contiene parole lunghe quanto si vuole: una delle due cose accade.
+@ **It always halts.** $L$ is infinite, so it contains words as long as we like: one of the two things happens.
+---
+**L'ordine.** Dopo una parola più lunga di $w$ non possono uscirne altre della lunghezza di $w$. Senza ordine l'assenza di $w$ non sarebbe mai certa.
+@ **The order.** After a word longer than $w$ no others of the length of $w$ can come out. Without order the absence of $w$ would never be certain.
+:::
+::: esercizio Dal riconoscere all'elencare ¦ From recognising to listing [avanzato]
+Sia $M$ una macchina che riconosce $L$. Costruisci una macchina che enumera $L$, facendo attenzione alle parole su cui $M$ non si ferma.
+@ Let $M$ be a machine that recognises $L$. Build a machine that enumerates $L$, paying attention to the words on which $M$ does not halt.
+>>> soluzione
+**Il tentativo ingenuo.** Eseguire $M$ sulla prima parola fino in fondo, poi sulla seconda, si blocca alla prima parola su cui $M$ gira per sempre.
+@ **The naive attempt.** Running $M$ on the first word to the end, then on the second, gets stuck at the first word on which $M$ runs for ever.
+---
+**A turni sempre più lunghi.** Si mettono tutte le parole in fila: $w_1,w_2,w_3,\dots$. Al giro $k$ si eseguono $k$ passi di $M$ su ciascuna delle prime $k$ parole, e si stampano quelle accettate.
+@ **In longer and longer rounds.** We put all the words in a row: $w_1,w_2,w_3,\dots$. In round $k$ we run $k$ steps of $M$ on each of the first $k$ words, and print those accepted.
+---
+**Perché basta.** Ogni giro è finito. Se $M$ accetta $w_i$ in $t$ passi, al giro $\max(i,t)$ la parola esce. Le parole fuori da $L$ non escono mai. Alcune sono stampate più volte, e si evita tenendo un elenco. $\square$
+@ **Why it is enough.** Every round is finite. If $M$ accepts $w_i$ in $t$ steps, in round $\max(i,t)$ the word comes out. The words outside $L$ never come out. Some are printed several times, and this is avoided by keeping a list. $\square$
+:::
+
+# domande
+::: domanda Un problema riconoscibile ¦ A recognisable problem
+Una macchina riconosce $L$. La fai partire su $w$ e dopo un'ora lavora ancora. Che cosa sai?
+@ A machine recognises $L$. You start it on $w$ and after an hour it is still working. What do you know?
+( ) Che la macchina è entrata in un giro senza fine. | Può essere soltanto un lavoro lungo.
+@ That the machine has entered an endless loop. | It may be just a long job.
+( ) Che $w$ sta fuori da $L$. | Potrebbe accettare fra un minuto.
+@ That $w$ is outside $L$. | It might accept in a minute.
+(x) Nulla su $w$. | Il riconoscimento dà notizie soltanto quando arriva il sì.
+@ Nothing about $w$. | Recognition gives news only when the yes arrives.
+:::
+::: domanda A che cosa servono due nastri ¦ What two tapes are for
+Che cosa si guadagna passando da uno a due nastri?
+@ What do we gain by passing from one to two tapes?
+( ) Nulla, nemmeno in velocità. | Per i palindromi si passa da circa $n^2$ a circa $n$.
+@ Nothing, not even in speed. | For palindromes we pass from about $n^2$ to about $n$.
+( ) La capacità di risolvere problemi nuovi. | Un nastro solo li imita entrambi.
+@ The ability to solve new problems. | A single tape imitates both.
+(x) Tempo, fino a un fattore quadratico. | I problemi risolti restano gli stessi.
+@ Time, up to a quadratic factor. | The problems solved stay the same.
+:::
+::: domanda Perché per livelli ¦ Why by levels
+Per imitare una macchina non deterministica si visita l'albero delle scelte per livelli. Perché scendere in profondità sarebbe sbagliato?
+@ To imitate a non-deterministic machine we visit the tree of the choices by levels. Why would going deep be wrong?
+( ) Perché servirebbero infiniti stati. | Gli stati bastano in entrambi i modi.
+@ Because infinitely many states would be needed. | The states are enough both ways.
+(x) Perché un ramo infinito può impedire di arrivare a uno che accetta. | Per livelli ogni ramo finito viene raggiunto.
+@ Because an infinite branch can prevent us from reaching one that accepts. | By levels every finite branch is reached.
+( ) Perché è più lento. | Il numero di rami è simile: il guaio è un altro.
+@ Because it is slower. | The number of branches is similar: the trouble is another.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Decidere vuol dire fermarsi sempre con un sì o un no; riconoscere vuol dire fermarsi almeno sui sì.
+@ Deciding means always halting with a yes or a no; recognising means halting at least on the yes.
+- Un linguaggio è decidibile quando lui e il suo complemento sono riconoscibili: si alternano le due ricerche.
+@ A language is decidable when it and its complement are recognisable: the two searches are alternated.
+- Più nastri, o più strade insieme, danno gli stessi problemi risolti; cambia il tempo.
+@ More tapes, or more roads together, give the same problems solved; the time changes.
+- Imitare il non determinismo costa, per quanto si sa, un tempo esponenziale.
+@ Imitating non-determinism costs, as far as we know, an exponential time.
+:::
+**Prima di questa lezione**: [Un nastro e una tabella](unit:macchine-di-turing-1), [Cinque ingredienti](unit:automi-2).
+@ **Before this lesson**: [A tape and a table](unit:macchine-di-turing-1), [Five ingredients](unit:automi-2).
+**Dopo questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3).
+@ **After this lesson**: [The machine that runs them all](unit:macchine-di-turing-3).
+**Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, capitolo 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.
+@ **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, chapter 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.

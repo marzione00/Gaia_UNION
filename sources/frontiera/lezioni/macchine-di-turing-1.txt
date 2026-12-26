@@ -1,0 +1,290 @@
+unit: macchine-di-turing-1
+titolo: Un nastro e una tabella ¦ A tape and a table
+sottotitolo: Leggere un quadretto, scriverne uno, spostarsi di uno: basta per ogni calcolo che sappiamo immaginare ¦ Read one square, write one, move by one: enough for every computation we can imagine
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Che cosa vuol dire calcolare ¦ What computing means
+Nel $1900$ David Hilbert chiese ai matematici un procedimento per decidere se certe equazioni hanno soluzioni. Trovarlo vorrebbe dire scriverlo. E dimostrare che **manca**? Bisognerebbe parlare di tutti i procedimenti possibili, compresi quelli che nessuno ha ancora inventato. Per farlo serve una definizione di «procedimento» così semplice da poterci ragionare sopra e così larga da non lasciare fuori nulla. Qual è il minimo indispensabile per calcolare?
+@ In $1900$ David Hilbert asked mathematicians for a procedure to decide whether certain equations have solutions. Finding it would mean writing it down. And proving that there is **none**? We would have to speak of all possible procedures, including those that nobody has yet invented. To do so we need a definition of "procedure" so simple that we can reason about it and so broad that nothing is left out. What is the bare minimum needed to compute?
+:::
+Un [automa finito](unit:automi-1) legge e basta, e ha poca memoria. Una [pila](unit:grammatiche-e-analizzatori-4) consuma ciò che ricorda. Manca una cosa: poter **riscrivere** e tornare indietro.
+@ A [finite automaton](unit:automi-1) only reads, and has little memory. A [stack](unit:grammatiche-e-analizzatori-4) uses up what it remembers. One thing is missing: being able to **rewrite** and go back.
+
+# idea
+::: idea Un impiegato molto ordinato ¦ A very orderly clerk
+Nel $1936$ Alan Turing, a ventitré anni, provò a immaginare che cosa fa una persona mentre esegue un conto con carta e matita. Guarda pochi quadretti alla volta. Ha in testa una fase del lavoro: «sto riportando», «sto cercando la fine». In base a queste due cose, e a nient'altro, scrive un simbolo, sposta lo sguardo di poco e passa a un'altra fase. Le fasi sono in numero finito, la carta si può sempre aggiungere. Togliamo la persona: resta una **macchina**.
+@ In $1936$ Alan Turing, aged twenty-three, tried to imagine what a person does while carrying out a calculation with paper and pencil. They look at few squares at a time. They have in mind a phase of the work: "I am carrying", "I am looking for the end". Based on these two things, and on nothing else, they write a symbol, move their gaze a little and pass to another phase. The phases are finite in number, paper can always be added. Take away the person: a **machine** is left.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una persona si stanca, si annoia, intuisce scorciatoie. La macchina ha soltanto la sua tabella, e va avanti anche quando chiunque avrebbe capito che è inutile.
+@ A person gets tired, gets bored, guesses shortcuts. The machine has only its table, and goes on even when anyone would have understood that it is pointless.
+- Noi scriviamo su fogli, in due dimensioni. Turing stese la carta in una **striscia** di quadretti: è scomodo e non toglie nulla, perché ogni foglio si può ricopiare in fila.
+@ We write on sheets, in two dimensions. Turing laid the paper out in a **strip** of squares: it is awkward and takes nothing away, because every sheet can be copied in a row.
+
+# esperimento
+::: previsione Aggiungere uno ¦ Adding one
+La macchina deve aggiungere $1$ a un numero scritto in binario. La testina parte sulla prima cifra a sinistra. Quanti stati servono, oltre a quello in cui si ferma?
+@ The machine must add $1$ to a number written in binary. The head starts on the first digit on the left. How many states are needed, besides the one in which it stops?
+( ) Uno per ogni cifra del numero.
+@ One for every digit of the number.
+(x) Due: uno per andare in fondo, uno per riportare.
+@ Two: one to go to the end, one to carry.
+( ) Dieci.
+@ Ten.
+( ) È impossibile con un numero fisso di stati.
+@ It is impossible with a fixed number of states.
+>>> esito
+Prima si scorre fino alla casella vuota dopo l'ultima cifra. Poi si torna indietro: ogni $1$ diventa $0$ e il riporto continua, il primo $0$ diventa $1$ e tutto finisce. Due fasi, per numeri di qualunque lunghezza: la lunghezza sta sul nastro.
+@ First we scan up to the blank square after the last digit. Then we come back: every $1$ becomes $0$ and the carry goes on, the first $0$ becomes $1$ and it is all over. Two phases, for numbers of any length: the length is on the tape.
+:::
+::: laboratorio turing
+{"macchina":"incremento","parola":"1011","scelte":["incremento","somma","uguali","palindromi"]}
+---
+Segui il nastro e la riga accesa della tabella. Con `1111`, che cosa succede oltre il bordo sinistro? Poi scegli le parole con tante $a$ quante $b$: come fa la macchina a contare senza numeri?
+@ Follow the tape and the lit row of the table. With `1111`, what happens beyond the left edge? Then choose the words with as many $a$ as $b$: how does the machine count without numbers?
+:::
+La macchina per $a^nb^n$ segna una $a$ e una $b$ per volta, facendo la spola. Per un automa finito era impossibile, e la differenza sta tutta nel poter lasciare segni.
+@ The machine for $a^nb^n$ marks one $a$ and one $b$ at a time, going to and fro. A finite automaton was incapable of it: the whole difference lies in being able to leave marks.
+
+# formalismo
+::: definizione Macchina di Turing ¦ Turing machine
+È data da un insieme finito di **stati** $Q$, un alfabeto del nastro $\Gamma$ che contiene la casella vuota $\sqcup$, uno stato iniziale $q_0$, due stati di arresto (sì e no), e una **tabella** $\delta(q,a)=(q',b,m)$ con $m\in\{\leftarrow,\rightarrow,\cdot\}$.
+@ It is given by a finite set of **states** $Q$, a tape alphabet $\Gamma$ containing the blank square $\sqcup$, an initial state $q_0$, two halting states (yes and no), and a **table** $\delta(q,a)=(q',b,m)$ with $m\in\{\leftarrow,\rightarrow,\cdot\}$.
+:::
+Il nastro è infinito nelle due direzioni e, a ogni istante, quasi tutto vuoto. All'inizio contiene la parola in ingresso, con la testina sul primo simbolo.
+@ The tape is infinite in both directions and, at every instant, almost entirely blank. At the start it contains the input word, with the head on the first symbol.
+::: lettura Una riga della tabella ¦ One row of the table
+{{fig:mossaturing}}
+---
+$$\delta(\,\parte{q}{\text{⟦riporto¦carry⟧}},\;\parte{a}{1}\,)=(\,\parte{q}{\text{⟦riporto¦carry⟧}},\;\parte{b}{0},\;\parte{m}{\leftarrow}\,)$$
+[q] $\text{⟦riporto¦carry⟧}$ : la fase del lavoro, che qui resta la stessa
+@ the phase of the work, which here stays the same
+[a] $1$ : il simbolo sotto la testina
+@ the symbol under the head
+[b] $0$ : quello che lo sostituisce
+@ the one that replaces it
+[m] $\leftarrow$ : la testina va di una casella a sinistra
+@ the head goes one square to the left
+:::
+::: definizione Configurazione ¦ Configuration
+È la fotografia completa di un istante: ciò che è scritto sul nastro, dove sta la testina, lo stato. Si scrive $u\,q\,v$: a sinistra della testina c'è $u$, dalla testina in poi $v$.
+@ It is the complete snapshot of an instant: what is written on the tape, where the head is, the state. We write $u\,q\,v$: to the left of the head there is $u$, from the head onwards $v$.
+:::
+Una **computazione** è una successione di configurazioni, ognuna ricavata dalla precedente con la tabella. Ne sono possibili tre: si ferma nel sì, si ferma nel no, oppure **non si ferma mai**. La terza possibilità mancava negli automi finiti, e sarà la protagonista delle prossime lezioni.
+@ A **computation** is a succession of configurations, each obtained from the previous one with the table. Three are possible: it halts in yes, it halts in no, or it **never halts**. The third possibility was missing in finite automata, and will be the protagonist of the next lessons.
+::: metodo Progettare una macchina ¦ Designing a machine
+1. Descrivi a parole le fasi: «scorri fino in fondo», «torna al segno», «controlla». Ogni fase è uno stato.
+@ Describe the phases in words: "scan to the end", "go back to the mark", "check". Every phase is a state.
+2. Ciò che va ricordato in **poche** varianti sta nello stato: «ho visto una $a$».
+@ What must be remembered in **few** variants goes in the state: "I have seen an $a$".
+3. Ciò che cresce con l'ingresso va sul nastro, anche con simboli in più: una $X$ sopra le $a$ già contate.
+@ What grows with the input goes on the tape, even with extra symbols: an $X$ over the $a$ already counted.
+4. Per ogni stato chiediti che cosa succede con **ogni** simbolo, compresa la casella vuota.
+@ For every state ask yourself what happens with **every** symbol, the blank square included.
+:::
+::: approfondimento Una dimostrazione cercata per sbaglio di mestiere ¦ A proof found by someone from another trade
+Turing arrivò al problema seguendo un corso a Cambridge, in cui il docente domandò se esistesse un procedimento «meccanico» per decidere ogni affermazione matematica. Prese la parola alla lettera e immaginò una macchina. L'articolo uscì alla fine del $1936$. Pochi mesi prima, a Princeton, Alonzo Church aveva risposto alla stessa domanda con un sistema fatto di sole funzioni, che incontreremo nel [lambda calcolo](unit:lambda-calcolo-tipi-e-correttezza-1). I due metodi erano lontanissimi, e Turing dimostrò che calcolano esattamente le stesse cose. Quando il primo calcolatore elettronico con il programma in memoria si accese, dodici anni dopo, la sua teoria era già scritta.
+@ Turing came to the problem by attending a course in Cambridge, in which the lecturer asked whether there was a "mechanical" procedure to decide every mathematical statement. He took the word literally and imagined a machine. The article came out at the end of $1936$. A few months earlier, in Princeton, Alonzo Church had answered the same question with a system made of functions alone, which we shall meet in the [lambda calculus](unit:lambda-calcolo-tipi-e-correttezza-1). The two methods were very far apart, and Turing proved that they compute exactly the same things. When the first electronic computer with its program in memory was switched on, twelve years later, its theory was already written.
+:::
+
+# dimostrazione
+Anche una macchina così piccola si può dimostrare corretta, con un invariante per ogni stato.
+@ Even such a small machine can be proved correct, with an invariant for every state.
+::: legge La macchina aggiunge uno ¦ The machine adds one
+Partendo dalla scrittura binaria di $n$, la macchina a due stati si ferma con la scrittura binaria di $n+1$.
+@ Starting from the binary writing of $n$, the two-state machine halts with the binary writing of $n+1$.
+:::
+**Lo stato «scorri».** Lascia il nastro com'è e va a destra; la parola è finita, quindi arriva alla casella vuota, torna di uno e passa a «riporto» sull'ultima cifra.
+@ **The state "scan".** It leaves the tape as it is and goes right; the word is finite, so it reaches the blank square, goes back by one and passes to "carry" on the last digit.
+**Lo stato «riporto».** Invariante: a destra della testina, in $k$ caselle, c'è scritto $0\dots0$, dove il numero iniziale aveva $1\dots1$; e **resta da aggiungere uno** alla cifra sotto la testina. All'inizio $k=0$. Se la testina legge $1$, allora $1+1$ fa $0$ con riporto: si scrive $0$ e ci si sposta, e l'invariante vale con $k+1$. Se legge $0$ o la casella vuota, si scrive $1$ e il conto è finito: le $k$ cifre valevano $2^k-1$, ora valgono $0$, e la cifra nuova aggiunge $2^k$. In tutto $+1$. Le cifre a sinistra sono intatte.
+@ **The state "carry".** Invariant: to the right of the head, in $k$ squares, $0\dots0$ is written, where the initial number had $1\dots1$; and **one is still to be added** to the digit under the head. At the start $k=0$. If the head reads $1$, then $1+1$ makes $0$ with a carry: we write $0$ and move, and the invariant holds with $k+1$. If it reads $0$ or the blank square, we write $1$ and the sum is over: the $k$ digits were worth $2^k-1$, now they are worth $0$, and the new digit adds $2^k$. In all $+1$. The digits on the left are untouched.
+**Si ferma.** Ogni passo in «riporto» va a sinistra, e dopo la prima cifra trova la casella vuota. $\square$
+@ **It halts.** Every step in "carry" goes left, and after the first digit it finds the blank square. $\square$
+
+# esempi
+::: esempio Una computazione per intero ¦ A computation in full
+Scrivere le configurazioni su $101$, con $s$ per «scorri» e $r$ per «riporto».
+@ Write the configurations on $101$, with $s$ for "scan" and $r$ for "carry".
+**In fondo.** $s101$, $1s01$, $10s1$, $101s\sqcup$.
+@ **To the end.** $s101$, $1s01$, $10s1$, $101s\sqcup$.
+**Il ritorno.** $10r1$, $1r00$, e infine $1\,\text{⟦fine¦done⟧}\,10$: sul nastro $110$.
+@ **The way back.** $10r1$, $1r00$, and finally $1\,\text{done}\,10$: on the tape $110$.
+**Il conto.** Sei passi: quattro per arrivare in fondo e girarsi, uno per il riporto, uno per scrivere. Con $n$ cifre, delle quali le ultime $k$ uguali a $1$, sono $n+k+2$.
+@ **The count.** Six steps: four to reach the end and turn round, one for the carry, one to write. With $n$ digits, of which the last $k$ equal to $1$, they are $n+k+2$.
+:::
+Per eseguire una macchina qualunque bastano poche righe: il nastro è un dizionario, la tabella un altro.
+@ A few lines are enough to run any machine: the tape is a dictionary, the table another.
+```python Un simulatore, due macchine ¦ One simulator, two machines
+def ⟦esegui¦run⟧(⟦tabella¦table⟧, ⟦parola¦word⟧, ⟦stato¦state⟧, ⟦massimo¦limit⟧=1000):
+    ⟦nastro¦tape⟧ = dict(enumerate(⟦parola¦word⟧))
+    ⟦testa¦head⟧ = ⟦passi¦steps⟧ = 0
+    while (⟦stato¦state⟧, ⟦nastro¦tape⟧.get(⟦testa¦head⟧, " ")) in ⟦tabella¦table⟧ and ⟦passi¦steps⟧ < ⟦massimo¦limit⟧:
+        ⟦stato¦state⟧, ⟦nastro¦tape⟧[⟦testa¦head⟧], ⟦mossa¦move⟧ = ⟦tabella¦table⟧[⟦stato¦state⟧, ⟦nastro¦tape⟧.get(⟦testa¦head⟧, " ")]
+        ⟦testa¦head⟧ += ⟦mossa¦move⟧
+        ⟦passi¦steps⟧ += 1
+    return "".join(⟦nastro¦tape⟧[k] for k in sorted(⟦nastro¦tape⟧)).strip(), ⟦stato¦state⟧, ⟦passi¦steps⟧
+
+⟦uno_in_piu¦add_one⟧ = {
+    ("⟦scorri¦scan⟧", "0"): ("⟦scorri¦scan⟧", "0", 1), ("⟦scorri¦scan⟧", "1"): ("⟦scorri¦scan⟧", "1", 1), ("⟦scorri¦scan⟧", " "): ("⟦riporto¦carry⟧", " ", -1),
+    ("⟦riporto¦carry⟧", "1"): ("⟦riporto¦carry⟧", "0", -1), ("⟦riporto¦carry⟧", "0"): ("⟦fine¦done⟧", "1", 0), ("⟦riporto¦carry⟧", " "): ("⟦fine¦done⟧", "1", 0),
+}
+⟦coppie¦pairs⟧ = {
+    ("⟦segna a¦mark a⟧", "a"): ("⟦segna b¦mark b⟧", "X", 1), ("⟦segna a¦mark a⟧", "Y"): ("⟦controlla¦check⟧", "Y", 1), ("⟦segna a¦mark a⟧", " "): ("⟦sì¦yes⟧", " ", 0),
+    ("⟦segna b¦mark b⟧", "a"): ("⟦segna b¦mark b⟧", "a", 1), ("⟦segna b¦mark b⟧", "Y"): ("⟦segna b¦mark b⟧", "Y", 1), ("⟦segna b¦mark b⟧", "b"): ("⟦torna¦return⟧", "Y", -1),
+    ("⟦torna¦return⟧", "a"): ("⟦torna¦return⟧", "a", -1), ("⟦torna¦return⟧", "Y"): ("⟦torna¦return⟧", "Y", -1), ("⟦torna¦return⟧", "X"): ("⟦segna a¦mark a⟧", "X", 1),
+    ("⟦controlla¦check⟧", "Y"): ("⟦controlla¦check⟧", "Y", 1), ("⟦controlla¦check⟧", " "): ("⟦sì¦yes⟧", " ", 0),
+}
+for n in (5, 7, 1023):
+    ⟦scritto¦written⟧, _, ⟦passi¦steps⟧ = ⟦esegui¦run⟧(⟦uno_in_piu¦add_one⟧, f"{n:b}", "⟦scorri¦scan⟧")
+    print(n, "->", int(⟦scritto¦written⟧, 2), "⟦in¦in⟧", ⟦passi¦steps⟧)
+for w in ("aabb", "aab", "abab", "a" * 10 + "b" * 10):
+    _, ⟦stato¦state⟧, ⟦passi¦steps⟧ = ⟦esegui¦run⟧(⟦coppie¦pairs⟧, w, "⟦segna a¦mark a⟧")
+    print(f"{w:21}{⟦stato¦state⟧ == '⟦sì¦yes⟧'!s:6}", ⟦passi¦steps⟧)
+>>> uscita
+5 -> 6 in 6
+7 -> 8 in 8
+1023 -> 1024 in 22
+aabb                 True   13
+aab                  False  7
+abab                 False  4
+aaaaaaaaaabbbbbbbbbb True   221
+```
+Quando la tabella tace, la macchina si ferma dov'è: se lo stato è diverso da «sì» la parola è rifiutata. Su $20$ simboli la spola costa $221$ passi: il lavoro cresce come il quadrato.
+@ When the table is silent, the machine halts where it is: if the state is other than "yes" the word is rejected. On $20$ symbols going to and fro costs $221$ steps: the work grows like the square.
+
+# errori
+::: errore Mettere nello stato ciò che cresce ¦ Putting in the state what grows
+Uno stato «ho visto $5$ lettere $a$», uno per $6$, uno per $7$: servirebbero infiniti stati. La tabella è finita, scritta prima di conoscere l'ingresso. I conti senza limite stanno sul nastro.
+@ A state "I have seen $5$ letters $a$", one for $6$, one for $7$: infinitely many states would be needed. The table is finite, written before knowing the input. Unlimited counts go on the tape.
+:::
+::: errore Dimenticare la casella vuota ¦ Forgetting the blank square
+La fine della parola si riconosce soltanto così. Una riga mancante per $\sqcup$ ferma la macchina a metà lavoro, o la manda per sempre a destra.
+@ The end of the word is recognised only like this. A missing row for $\sqcup$ stops the machine halfway through its work, or sends it to the right for ever.
+:::
+::: errore Pensare che il nastro infinito sia un trucco ¦ Thinking that the infinite tape is a trick
+A ogni istante le caselle scritte sono finite. Conta che se ne possa sempre aggiungere una: un calcolatore vero si ferma per mancanza di memoria, e la domanda «si può calcolare?» riguarda il metodo, prima del magazzino.
+@ At every instant the written squares are finite in number. What counts is that one can always be added: a real computer stops for lack of memory, and the question "can it be computed?" concerns the method, before the warehouse.
+:::
+
+# esercizi
+::: esercizio Tre passi a mano ¦ Three steps by hand [base]
+Sulla parola $011$ scrivi tutte le configurazioni della macchina che aggiunge uno. Quanti passi fa?
+@ On the word $011$ write all the configurations of the machine that adds one. How many steps does it take?
+>>> soluzione
+**In fondo.** $s011$, $0s11$, $01s1$, $011s\sqcup$.
+@ **To the end.** $s011$, $0s11$, $01s1$, $011s\sqcup$.
+---
+**Il ritorno.** $01r1$, $0r10$, $r000$, poi si scrive $1$: nastro $100$.
+@ **The way back.** $01r1$, $0r10$, $r000$, then $1$ is written: tape $100$.
+---
+**I passi.** $n+k+2=3+2+2=7$.
+@ **The steps.** $n+k+2=3+2+2=7$.
+:::
+::: esercizio Pari o dispari ¦ Even or odd [base]
+Scrivi la tabella di una macchina che accetta le parole di soli $1$ di lunghezza pari. La scrittura serve?
+@ Write the table of a machine that accepts the words of only $1$ of even length. Is writing needed?
+>>> soluzione
+**Gli stati.** $P$, pari finora, iniziale; $D$, dispari.
+@ **The states.** $P$, even so far, initial; $D$, odd.
+---
+**La tabella.** $\delta(P,1)=(D,1,\rightarrow)$, $\delta(D,1)=(P,1,\rightarrow)$, $\delta(P,\sqcup)=(\text{sì},\sqcup,\cdot)$, $\delta(D,\sqcup)=(\text{no},\sqcup,\cdot)$.
+@ **The table.** $\delta(P,1)=(D,1,\rightarrow)$, $\delta(D,1)=(P,1,\rightarrow)$, $\delta(P,\sqcup)=(\text{yes},\sqcup,\cdot)$, $\delta(D,\sqcup)=(\text{no},\sqcup,\cdot)$.
+---
+**Senza scrivere.** La macchina riscrive ciò che legge e va sempre a destra: è un automa finito. Ogni automa finito è una macchina di Turing di questo tipo.
+@ **Without writing.** The machine rewrites what it reads and always goes right: it is a finite automaton. Every finite automaton is a Turing machine of this kind.
+:::
+::: esercizio Togliere uno ¦ Subtracting one [medio]
+Modifica la macchina dell'incremento perché tolga $1$ a un numero positivo in binario. Che cosa resta scritto partendo da $1000$?
+@ Modify the increment machine so that it subtracts $1$ from a positive number in binary. What is left written starting from $1000$?
+>>> soluzione
+**Le righe nuove.** Dopo «scorri», lo stato «presta»: $\delta(p,0)=(p,1,\leftarrow)$, $\delta(p,1)=(\text{fine},0,\cdot)$.
+@ **The new rows.** After "scan", the state "borrow": $\delta(p,0)=(p,1,\leftarrow)$, $\delta(p,1)=(\text{done},0,\cdot)$.
+---
+**Il motivo.** Togliere uno da $0$ dà $1$ e chiede un prestito alla cifra a sinistra.
+@ **The reason.** Subtracting one from $0$ gives $1$ and asks for a loan from the digit on the left.
+---
+**Il risultato.** $0111$: vale $7$, con uno zero di troppo davanti. Per toglierlo serve una fase in più.
+@ **The result.** $0111$: it is worth $7$, with an extra zero in front. To remove it one more phase is needed.
+:::
+::: esercizio Raddoppiare i trattini ¦ Doubling the strokes [medio]
+Descrivi a parole, fase per fase, una macchina che trasforma $n$ trattini in $2n$ trattini. Quanti stati ti servono all'incirca, e come cresce il numero di passi?
+@ Describe in words, phase by phase, a machine that turns $n$ strokes into $2n$ strokes. Roughly how many states do you need, and how does the number of steps grow?
+>>> soluzione
+**L'idea.** Per ogni trattino originale se ne aggiunge uno in fondo, con un segno diverso per distinguerli.
+@ **The idea.** For every original stroke one is added at the end, with a different mark to tell them apart.
+---
+**Le fasi.** Cerca il primo $1$ e cambialo in $X$; scorri fino alla prima casella vuota e scrivi $Y$; torna indietro fino all'ultima $X$ e ricomincia da destra. Quando gli $1$ sono finiti, trasforma $X$ e $Y$ in $1$.
+@ **The phases.** Look for the first $1$ and change it into $X$; scan to the first blank square and write $Y$; go back to the last $X$ and start again to its right. When there are no more $1$, turn $X$ and $Y$ into $1$.
+---
+**Il costo.** Quattro o cinque stati. Ogni giro percorre circa $2n$ caselle, e i giri sono $n$: passi dell'ordine di $n^2$.
+@ **The cost.** Four or five states. Every round covers about $2n$ squares, and the rounds are $n$: steps of the order of $n^2$.
+:::
+::: esercizio Quante macchine diverse ¦ How many different machines [avanzato]
+Conta le tabelle possibili con $n$ stati, più uno di arresto, e due simboli ($\sqcup$ e $1$), quando a ogni passo la testina si sposta per forza a destra o a sinistra. Quante sono per $n=1,2,3$? Che cosa ne segue sul loro insieme, al variare di $n$?
+@ Count the possible tables with $n$ states, plus a halting one, and two symbols ($\sqcup$ and $1$), when at every step the head must move right or left. How many are there for $n=1,2,3$? What follows about their set, as $n$ varies?
+>>> soluzione
+**Le caselle.** Ogni coppia (stato, simbolo letto) chiede una risposta: $2n$ caselle.
+@ **The cells.** Every pair (state, symbol read) asks for an answer: $2n$ cells.
+---
+**Le risposte.** Simbolo da scrivere ($2$), mossa ($2$), nuovo stato ($n+1$): $4(n+1)$. In tutto $\bigl(4(n+1)\bigr)^{2n}$.
+@ **The answers.** Symbol to write ($2$), move ($2$), new state ($n+1$): $4(n+1)$. In all $\bigl(4(n+1)\bigr)^{2n}$.
+---
+**I numeri.** $8^2=64$, $12^4=20\,736$, $16^6=16\,777\,216$.
+@ **The numbers.** $8^2=64$, $12^4=20\,736$, $16^6=16\,777\,216$.
+---
+**L'insieme.** Per ogni $n$ sono finite, quindi si possono mettere tutte in un unico elenco numerato: prima quelle con uno stato, poi con due, e così via. Le macchine sono [numerabili](unit:insiemi-e-relazioni-3), e questo basterà a dimostrare che non arrivano dappertutto.
+@ **The set.** For every $n$ they are finite in number, so they can all be put in a single numbered list: first those with one state, then with two, and so on. The machines are [countable](unit:insiemi-e-relazioni-3), and this will be enough to prove that they do not reach everywhere.
+:::
+
+# domande
+::: domanda Da che cosa dipende una mossa ¦ What a move depends on
+Che cosa guarda una macchina di Turing per decidere la prossima mossa?
+@ What does a Turing machine look at to decide its next move?
+( ) Tutto il nastro. | Vede una casella sola per volta.
+@ The whole tape. | It sees a single square at a time.
+(x) Lo stato e il simbolo sotto la testina. | Sono le due voci con cui si entra nella tabella.
+@ The state and the symbol under the head. | They are the two entries with which we look into the table.
+( ) Lo stato e tutto ciò che ha letto finora. | Il passato conta soltanto per i segni che ha lasciato.
+@ The state and everything it has read so far. | The past counts only for the marks it has left.
+:::
+::: domanda Che cosa cambia rispetto a un automa finito ¦ What changes compared with a finite automaton
+Qual è la capacità in più che permette di riconoscere $a^nb^n$?
+@ What is the extra ability that makes it possible to recognise $a^nb^n$?
+(x) Scrivere sul nastro e tornare a rileggere. | I segni fanno da memoria senza limite.
+@ Writing on the tape and going back to reread. | The marks act as unlimited memory.
+( ) Avere più stati. | Il loro numero resta fissato, come negli automi.
+@ Having more states. | Their number stays fixed, as in automata.
+( ) Leggere più in fretta. | La velocità non cambia che cosa si può riconoscere.
+@ Reading faster. | Speed does not change what can be recognised.
+:::
+::: domanda I tre esiti ¦ The three outcomes
+Una macchina legge una parola. Quali sono gli esiti possibili?
+@ A machine reads a word. What are the possible outcomes?
+(x) Sì, no, oppure lavorare per sempre. | Il terzo caso è quello che renderà difficili tante domande.
+@ Yes, no, or working for ever. | The third case is the one that will make so many questions hard.
+( ) Sì, no, oppure un errore per memoria esaurita. | Il nastro si può sempre allungare.
+@ Yes, no, or an error for lack of memory. | The tape can always be extended.
+( ) Sì oppure no, perché la tabella è finita. | Una tabella finita può far girare in tondo per sempre.
+@ Yes or no, because the table is finite. | A finite table can make it go round in circles for ever.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una macchina di Turing legge una casella, ne riscrive il simbolo, si sposta di uno e cambia stato, seguendo una tabella finita.
+@ A Turing machine reads a square, rewrites its symbol, moves by one and changes state, following a finite table.
+- Gli stati ricordano le fasi, il nastro ricorda tutto ciò che cresce.
+@ States remember the phases, the tape remembers everything that grows.
+- Una configurazione è la fotografia di un istante: nastro, testina, stato.
+@ A configuration is the snapshot of an instant: tape, head, state.
+- Gli esiti sono tre, e uno è continuare per sempre.
+@ There are three outcomes, and one is going on for ever.
+:::
+**Prima di questa lezione**: [Macchine con poca memoria](unit:automi-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+@ **Before this lesson**: [Machines with little memory](unit:automi-1), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Dopo questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
+@ **After this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2).
+**Per approfondire**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.
+@ **Further reading**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.
