@@ -328,5 +328,9 @@
  "Dal programma alle istruzioni": "From the program to the instructions",
  "Memoria, confronti, cicli": "Memory, comparisons, loops",
  "Chiamare una funzione": "Calling a function",
- "Leggere il lavoro di un compilatore": "Reading the work of a compiler"
+ "Leggere il lavoro di un compilatore": "Reading the work of a compiler",
+ "Vicino e lontano": "Near and far",
+ "Blocchi, insiemi, etichette": "Blocks, sets, tags",
+ "Programmi amici della cache": "Cache-friendly programs",
+ "Quando la memoria decide il tempo": "When memory sets the pace"
 }

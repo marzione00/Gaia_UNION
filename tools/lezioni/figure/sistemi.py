@@ -357,3 +357,121 @@ def condotta(en):
     iniziali = '  '.join(f'{i} = {f}' for i, f in zip('LDES' if not en else 'FDEW', fasi, strict=True))
     it.append(scritta(210, 236, iniziali, 'muted', 14))
     return dict(w=420, h=248, items=it)
+
+
+@fig
+def scaffali(en):
+    livelli = [
+        (84, T(en, 'registri', 'registers'), '128 B', '0,3 ns', 'force', 'r'),
+        (130, 'L1', '48 KiB', '1 ns', 'force2', 'c'),
+        (176, 'L2', '2 MiB', '5 ns', 'force2', 'c'),
+        (222, 'L3', T(en, 'decine di MiB', 'tens of MiB'), '20 ns', 'force2', 'c'),
+        (274, T(en, 'memoria', 'memory'), T(en, 'decine di GiB', 'tens of GiB'), '100 ns', 'force3', 'm'),
+        (330, T(en, 'disco', 'disk'), T(en, 'migliaia di GiB', 'thousands of GiB'), '0,1 ms', 'force4', 'd'),
+    ]
+    it = [
+        scritta(10, 20, T(en, 'quanto ci sta', 'how much fits'), 'muted', 14, a='start'),
+        scritta(410, 20, T(en, 'quanto si aspetta', 'how long we wait'), 'muted', 14, a='end'),
+    ]
+    for k, (w, nome, quanto, tempo, c, parte) in enumerate(livelli):
+        y = 34 + k * 36
+        it.append(riquadro(10, y, w, 30, c, 2, parte=parte))
+        it.append(scritta(18, y + 20, nome, c, 15, a='start', parte=parte))
+        dentro = w > 200
+        it.append(scritta(w if dentro else w + 18, y + 20, quanto, 'muted', 13, a='end' if dentro else 'start'))
+        it.append(scritta(410, y + 20, tempo.replace(',', '.') if en else tempo, 'ax', 14, a='end', parte=parte))
+    return dict(w=420, h=256, items=it)
+
+
+@fig
+def trepezzi(en):
+    it = [scritta(54, 32, '68 =', 'ax', 18)]
+    x, y, L = 92, 14, 30
+    it += caselle(x, y, L, '01', 'force', 17, 28, parte='e')
+    it += caselle(x + 2 * L, y, L, '00', 'force2', 17, 28, parte='i')
+    it += caselle(x + 4 * L, y, L, '0100', 'force3', 17, 28, parte='s')
+    it.append(scritta(x + L, 62, T(en, 'etichetta', 'tag'), 'force', 14, parte='e'))
+    it.append(scritta(x + 3 * L, 62, T(en, 'insieme', 'set'), 'force2', 14, parte='i'))
+    it.append(scritta(x + 6 * L, 62, T(en, 'posto nel blocco', 'place in block'), 'force3', 14, parte='s'))
+    for k in range(4):
+        yy = 92 + k * 32
+        c = 'force2' if k == 0 else 'muted'
+        altro = dict(parte='i') if k == 0 else {}
+        it.append(scritta(26, yy + 20, str(k), c, 16, **altro))
+        it.append(riquadro(44, yy, 60, 28, c, 2 if k == 0 else 1.2, **altro))
+        it.append(riquadro(104, yy, 256, 28, c, 2 if k == 0 else 1.2, **altro))
+    it.append(scritta(74, 112, '01', 'force', 17, parte='e'))
+    for j in range(1, 16):
+        it.append(linea(104 + j * 16, 92, 104 + j * 16, 120, c='muted', w=0.8))
+    it.append(dict(t='rect', p=[104 + 4 * 16 + 1, 94, 14, 24], c='force3', parte='s'))
+    it.append(scritta(386, 112, '64…79', 'muted', 13))
+    it.append(scritta(74, 144, '00', 'muted', 16))
+    it.append(scritta(386, 144, '16…31', 'muted', 13))
+    return dict(w=420, h=226, items=it)
+
+
+@fig
+def traversate(en):
+    it = []
+    nomi = [
+        (T(en, 'per righe', 'by rows'), 'force3', 'r'),
+        (T(en, 'per colonne', 'by columns'), 'force4', 'c'),
+        (T(en, 'a quadretti', 'by tiles'), 'force2', 'q'),
+    ]
+    L, lato = 8, 15
+    ordini = [
+        [(i, j) for i in range(L) for j in range(L)],
+        [(i, j) for j in range(L) for i in range(L)],
+        [(r + i, c + j) for r in (0, 4) for c in (0, 4) for i in range(4) for j in range(4)],
+    ]
+    for k, (nome, c, parte) in enumerate(nomi):
+        x0, y0 = 12 + k * 138, 34
+        it.append(scritta(x0 + 60, 22, nome, c, 15, parte=parte))
+        for i in range(L):
+            for j in (0, 4):
+                it.append(riquadro(x0 + j * lato, y0 + i * lato, 4 * lato, lato, 'muted', 1))
+        punti = [[x0 + (j + 0.5) * lato, y0 + (i + 0.5) * lato] for i, j in ordini[k]]
+        it.append(dict(t='poly', pts=punti, c=c, w=2, parte=parte))
+        it.append(dict(t='circle', p=[*punti[0], 4], c=c, parte=parte))
+    it.append(
+        scritta(
+            210,
+            178,
+            T(
+                en,
+                'ogni rettangolo è un blocco: quattro valori vicini',
+                'every rectangle is a block: four neighbouring values',
+            ),
+            'muted',
+            14,
+        )
+    )
+    return dict(w=420, h=190, items=it)
+
+
+@fig
+def fusione(en):
+    corse = [['2', '7', '9'], ['1', '4', '8'], ['3', '5', '6']]
+    it = [
+        scritta(
+            14,
+            22,
+            T(en, 'sul disco: pezzi già in ordine', 'on disk: pieces already sorted'),
+            'force',
+            14,
+            a='start',
+            parte='d',
+        )
+    ]
+    for r, corsa in enumerate(corse):
+        y = 34 + r * 44
+        for j, v in enumerate(corsa):
+            it += caselle(14 + j * 34, y, 34, [v], 'force' if j else 'force2', 17, 32, parte='d' if j else 't')
+        it.append(freccia(118, y + 16, 196, 98, 'force2', 1.8, parte='t'))
+    it.append(riquadro(200, 72, 90, 52, 'force2', 2.4, parte='m'))
+    it.append(scritta(245, 94, T(en, 'memoria', 'memory'), 'force2', 14, parte='m'))
+    it.append(scritta(245, 113, T(en, 'il minimo', 'the smallest'), 'force2', 13, parte='m'))
+    it.append(freccia(292, 98, 330, 98, 'force3', 2.2, parte='u'))
+    it += caselle(334, 82, 26, ['1', '2', '3'], 'force3', 16, 32, parte='u')
+    it.append(scritta(373, 134, T(en, 'in ordine', 'sorted'), 'force3', 14, parte='u'))
+    return dict(w=420, h=172, items=it)

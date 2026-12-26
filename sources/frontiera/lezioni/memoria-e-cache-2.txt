@@ -1,0 +1,299 @@
+unit: memoria-e-cache-2
+titolo: Blocchi, insiemi, etichette ¦ Blocks, sets, tags
+sottotitolo: Come una cache trova un dato in un miliardesimo di secondo senza cercarlo, e perché a volte lo butta via troppo presto ¦ How a cache finds a datum in a billionth of a second without searching for it, and why at times it throws it away too soon
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Trovare senza cercare ¦ Finding without searching
+Una cache contiene $768$ blocchi presi qua e là da una memoria di miliardi di byte. Il processore chiede l'indirizzo $68$. Il blocco che lo contiene c'è, oppure no? E se c'è, in quale dei $768$ posti? La risposta deve arrivare in un nanosecondo, per ogni lettura, quattro miliardi di volte al secondo.
+@ A cache contains $768$ blocks taken here and there from a memory of billions of bytes. The processor asks for address $68$. Is the block that contains it there or not? And if it is, in which of the $768$ places? The answer must arrive in a nanosecond, for every read, four billion times per second.
+:::
+Guardare tutti i posti uno dopo l'altro richiederebbe centinaia di confronti. Serve un'idea che renda superflua la ricerca: decidere **prima** dove ogni blocco può stare.
+@ Looking at all the places one after the other would require hundreds of comparisons. An idea is needed that makes the search superfluous: deciding **beforehand** where every block can be.
+
+# idea
+::: idea Un guardaroba con i numeri ¦ A cloakroom with numbers
+Un teatro ha un guardaroba con cento ganci. Se ogni cappotto si appende al gancio dato dalle ultime due cifre del biglietto, chi cerca il cappotto $4\,568$ va dritto al gancio $68$. Al gancio c'è un cartellino con le cifre rimanenti, $45$: se coincide il cappotto è quello, altrimenti è di un altro.
+@ A theatre has a cloakroom with a hundred hooks. If every coat is hung on the hook given by the last two digits of the ticket, whoever looks for coat $4\,568$ goes straight to hook $68$. On the hook is a label with the remaining digits, $45$: if it matches, the coat is that one, otherwise it is somebody else's.
+:::
+Il sistema è fulmineo e ha un punto debole. I biglietti $4\,568$ e $1\,268$ vogliono lo stesso gancio, e il secondo arrivato fa togliere il primo, anche se intorno ci sono novanta ganci vuoti. Il rimedio è mettere più ganci per numero: due, quattro, dodici. Si guarda ancora un posto solo, e lì si confrontano pochi cartellini insieme.
+@ The system is lightning fast and has a weak point. Tickets $4\,568$ and $1\,268$ want the same hook, and the second to arrive has the first removed, even if around there are ninety empty hooks. The remedy is to put more hooks per number: two, four, twelve. We still look in one place only, and there a few labels are compared together.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un cappotto tolto dal gancio va consegnato a qualcuno. Un blocco che esce dalla cache si può spesso dimenticare, perché l'originale è ancora in memoria.
+@ A coat removed from its hook must be handed to somebody. A block that leaves the cache can often be forgotten, because the original is still in memory.
+- I biglietti del teatro sono numeri a caso. Gli indirizzi di un programma sono regolari, e una regolarità sfortunata li manda tutti allo stesso gancio.
+@ The theatre's tickets are random numbers. The addresses of a program are regular, and an unlucky regularity sends them all to the same hook.
+
+# esperimento
+::: previsione Due indirizzi che si scacciano ¦ Two addresses that drive each other out
+Una cache ha quattro posti da $16$ byte, numerati da $0$ a $3$; il blocco numero $k$ va nel posto $k\bmod4$. Un programma legge in alternanza gli indirizzi $0$, $64$, $0$, $64$, $0$, $64$. Quante letture vanno a segno?
+@ A cache has four places of $16$ bytes, numbered from $0$ to $3$; block number $k$ goes to place $k\bmod4$. A program reads alternately addresses $0$, $64$, $0$, $64$, $0$, $64$. How many reads hit?
+( ) $4$, tutte tranne le prime due.
+@ $4$, all except the first two.
+( ) $3$
+@ $3$
+(x) Nessuna.
+@ None.
+( ) $5$
+@ $5$
+>>> esito
+L'indirizzo $0$ è nel blocco $0$, il $64$ nel blocco $4$, e $4\bmod4=0$: lo stesso posto. Ogni lettura scaccia l'altro blocco, mentre tre posti restano vuoti. Con due insiemi da due posti ciascuno i due blocchi convivono e le letture a segno diventano quattro.
+@ Address $0$ is in block $0$, $64$ in block $4$, and $4\bmod4=0$: the same place. Every read drives out the other block, while three places stay empty. With two sets of two places each the two blocks live together and the hits become four.
+:::
+::: laboratorio cache
+{"vista":"accessi","blocco":16,"bit":8,"politica":"lru","scelte":[{"nome":"⟦un po' di tutto¦a bit of everything⟧","indirizzi":[0,4,8,12,16,64,0,68,4,128],"insiemi":4,"vie":1},{"nome":"⟦due che si scacciano¦two that drive each other out⟧","indirizzi":[0,64,0,64,0,64],"insiemi":4,"vie":1},{"nome":"⟦un giro troppo lungo¦a circle too long⟧","indirizzi":[0,16,32,48,64,0,16,32,48,64],"insiemi":4,"vie":1}]}
+---
+Per ogni indirizzo trova prima l'insieme guardando i due bit centrali, poi di' se andrà a segno. Cambia «Posti per blocco»: la grandezza della cache è sempre la stessa, cambia quanta libertà ha ogni blocco. Nel terzo esempio la libertà completa va meglio o peggio?
+@ For every address find first the set by looking at the two middle bits, then say whether it will hit. Change "Places per block": the size of the cache is always the same, what changes is how much freedom every block has. In the third example does complete freedom do better or worse?
+:::
+Nei primi due esempi la libertà aiuta. Nel terzo accade il contrario: con i posti obbligati tre letture su dieci vanno a segno, con la libertà completa nessuna. È il giro appena più grande della cache, già incontrato nell'ultimo esercizio della lezione precedente.
+@ In the first two examples freedom helps. In the third the opposite happens: with forced places three reads out of ten hit, with complete freedom none. It is the circle just larger than the cache, already met in the last exercise of the previous lesson.
+
+# formalismo
+::: definizione Insiemi, vie, etichetta ¦ Sets, ways, tag
+Una cache ha $S$ **insiemi**, ciascuno con $E$ posti, detti **vie**, e blocchi da $B$ byte; $S$ e $B$ sono potenze di due. L'indirizzo $x$ sta nel blocco numero $\lfloor x/B\rfloor$, che può stare soltanto nell'insieme $\lfloor x/B\rfloor\bmod S$. Accanto a ogni blocco si conserva la sua **etichetta**, $\lfloor x/(BS)\rfloor$, che lo distingue dagli altri dello stesso insieme.
+@ A cache has $S$ **sets**, each with $E$ places, called **ways**, and blocks of $B$ bytes; $S$ and $B$ are powers of two. Address $x$ is in block number $\lfloor x/B\rfloor$, which can only be in set $\lfloor x/B\rfloor\bmod S$. Next to every block its **tag** is kept, $\lfloor x/(BS)\rfloor$, which distinguishes it from the others of the same set.
+:::
+Le divisioni per potenze di due sono gratis: basta tagliare la fila di bit. L'indirizzo si divide in tre pezzi, e ogni pezzo fa un lavoro.
+@ Divisions by powers of two are free: it is enough to cut the row of bits. The address is divided into three pieces, and every piece does one job.
+::: lettura L'indirizzo in tre pezzi ¦ The address in three pieces
+{{fig:trepezzi}}
+---
+$$68=\parte{e}{01}\,\parte{i}{00}\,\parte{s}{0100}_2\qquad B=16=2^4,\quad S=4=2^2$$
+[s] $0100$ : gli ultimi $\log_2B$ bit: il posto dentro il blocco, il quarto partendo da zero
+@ the last $\log_2B$ bits: the place within the block, the fourth starting from zero
+[i] $00$ : i $\log_2S$ bit seguenti: l'insieme in cui guardare
+@ the next $\log_2S$ bits: the set to look in
+[e] $01$ : i bit rimasti: l'etichetta, da confrontare con quella conservata; coincide, quindi la lettura va a segno
+@ the remaining bits: the tag, to be compared with the stored one; it matches, hence the read hits
+:::
+La grandezza della cache è $S\cdot E\cdot B$. Una L1 da $48$ KiB con blocchi da $64$ byte e $12$ vie ha $48\cdot1024/(64\cdot12)=64$ insiemi: sei bit per il posto nel blocco, sei per l'insieme, tutti gli altri per l'etichetta. Dodici confronti fatti insieme danno la risposta.
+@ The size of the cache is $S\cdot E\cdot B$. A $48$ KiB L1 with $64$-byte blocks and $12$ ways has $48\cdot1024/(64\cdot12)=64$ sets: six bits for the place in the block, six for the set, all the others for the tag. Twelve comparisons made together give the answer.
+Se $E=1$ ogni blocco ha un posto obbligato, e la cache si dice **a posto unico**. Se $S=1$ ogni blocco può andare ovunque, e si dice **libera**: si confrontano tutte le etichette, e per questo si usa soltanto quando è piccola.
+@ If $E=1$ every block has a forced place, and the cache is called **direct-mapped**. If $S=1$ every block can go anywhere, and it is called **fully associative**: all the tags are compared, and for this reason it is used only when small.
+Quando un insieme è pieno qualcuno deve uscire. La regola più comune manda via il blocco usato **meno di recente**, in inglese *least recently used*, LRU.
+@ When a set is full somebody must leave. The most common rule sends away the block **least recently used**, LRU.
+::: legge Tre ragioni per mancare ¦ Three reasons to miss
+- **Prima visita.** Il blocco entra per la prima volta: nessuna cache lo può evitare.
+@ **First visit.** The block enters for the first time: no cache can avoid it.
+- **Poco spazio.** Il blocco mancherebbe anche in una cache libera della stessa grandezza.
+@ **Lack of space.** The block would miss even in a fully associative cache of the same size.
+- **Posto conteso.** In una cache libera ci sarebbe ancora: lo ha scacciato un compagno dello stesso insieme.
+@ **Contended place.** In a fully associative cache it would still be there: a companion of the same set drove it out.
+:::
+Distinguerle serve a scegliere il rimedio: blocchi più grandi o letture in anticipo per la prima, dati più raccolti o cache più grandi per la seconda, più vie o indirizzi disposti meglio per la terza.
+@ Telling them apart serves to choose the remedy: larger blocks or reads in advance for the first, more compact data or larger caches for the second, more ways or better arranged addresses for the third.
+**Scrivere.** Quando si modifica un dato in cache, l'originale diventa vecchio. Quasi tutte le cache rimandano: segnano il blocco come **modificato** e lo riportano in memoria soltanto quando esce. Mille scritture sullo stesso blocco costano così un viaggio solo.
+@ **Writing.** When a datum in the cache is modified, the original becomes old. Almost all caches postpone: they mark the block as **modified** and take it back to memory only when it leaves. A thousand writes to the same block thus cost a single journey.
+::: approfondimento Due copie che devono andare d'accordo ¦ Two copies that must agree
+Un processore di oggi contiene più unità di calcolo, ciascuna con la propria L1. Se due di loro tengono una copia dello stesso blocco e una scrive, l'altra ha in mano un valore vecchio. Un protocollo lo impedisce. Prima di scrivere, un'unità annuncia il blocco alle altre, che buttano la loro copia; alla lettura seguente dovranno richiederlo. La correttezza è garantita, e il prezzo è nascosto. Se due programmi paralleli modificano due variabili **diverse** che per caso abitano nello stesso blocco di $64$ byte, il blocco rimbalza da un'unità all'altra a ogni scrittura, e aggiungere unità di calcolo rallenta tutto. Il rimedio è bizzarro e semplice: lasciare del posto vuoto fra le due variabili.
+@ A processor of today contains several computing cores, each with its own L1. If two of them hold a copy of the same block and one writes, the other has an old value in hand. A protocol prevents it. Before writing, a core announces the block to the others, which throw away their copy; at the next read they will have to ask for it again. Correctness is guaranteed, and the price is hidden. If two parallel programs modify two **different** variables that happen to live in the same $64$-byte block, the block bounces from one core to the other at every write, and adding cores slows everything down. The remedy is bizarre and simple: leaving some empty room between the two variables.
+:::
+
+# dimostrazione
+**L'etichetta basta.** Siano $x$ e $y$ due indirizzi con la stessa etichetta e lo stesso insieme. Il numero di blocco si scrive $q=S\cdot\text{etichetta}+\text{insieme}$, in un modo solo, perché l'insieme è il resto della divisione per $S$. Quindi $x$ e $y$ sono nello stesso blocco. Confrontare le etichette dentro un insieme equivale a confrontare i numeri di blocco interi. $\square$
+@ **The tag is enough.** Let $x$ and $y$ be two addresses with the same tag and the same set. The block number is written $q=S\cdot\text{tag}+\text{set}$, in one way only, because the set is the remainder of the division by $S$. Hence $x$ and $y$ are in the same block. Comparing the tags within a set is equivalent to comparing the whole block numbers. $\square$
+**Con LRU una cache libera più grande non fa mai peggio.** Dopo ogni lettura una cache libera da $k$ blocchi contiene i $k$ blocchi diversi usati più di recente. Quella da $k+1$ contiene quegli stessi e uno in più. Dunque ogni lettura a segno nella prima lo è anche nella seconda. $\square$
+@ **With LRU a larger fully associative cache never does worse.** After every read a fully associative cache of $k$ blocks contains the $k$ different blocks used most recently. The one of $k+1$ contains those same ones and one more. Hence every hit in the first is also a hit in the second. $\square$
+Sembra ovvio, e per altre regole è falso: con «esce il più vecchio» una memoria più grande può mancare di più, come si vedrà in [Memoria a pagine](unit:sistemi-operativi-3).
+@ It seems obvious, and for other rules it is false: with "the oldest leaves" a larger memory can miss more, as will be seen in [Memory in pages](unit:sistemi-operativi-3).
+**Quando i conflitti sono impossibili.** Se un programma usa al più $E$ blocchi per insieme, dopo la prima visita nessuno di loro esce più, perché l'insieme li contiene tutti. In particolare $S\cdot E$ blocchi **consecutivi** in memoria riempiono la cache con precisione, $E$ per insieme. $\square$
+@ **When conflicts are impossible.** If a program uses at most $E$ blocks per set, after the first visit none of them leaves any more, because the set contains them all. In particular $S\cdot E$ **consecutive** blocks in memory fill the cache exactly, $E$ per set. $\square$
+
+# esempi
+::: esempio Dieci letture ¦ Ten reads
+Cache con quattro insiemi, una via, blocchi da $16$ byte. Si leggono $0,4,8,12,16,64,0,68,4,128$. Che cosa succede?
+@ A cache with four sets, one way, blocks of $16$ bytes. We read $0,4,8,12,16,64,0,68,4,128$. What happens?
+**I blocchi.** I numeri sono $0,0,0,0,1,4,0,4,0,8$, e gli insiemi $0,0,0,0,1,0,0,0,0,0$.
+@ **The blocks.** The numbers are $0,0,0,0,1,4,0,4,0,8$, and the sets $0,0,0,0,1,0,0,0,0,0$.
+**I primi.** $0$ manca, poi $4,8,12$ vanno a segno. $16$ manca, alla prima visita.
+@ **The first ones.** $0$ misses, then $4,8,12$ hit. $16$ misses, at its first visit.
+**La contesa.** $64$ manca alla prima visita e scaccia il blocco $0$. Poi $0$, $68$ e $4$ mancano per il posto conteso. $128$ è una prima visita.
+@ **The contention.** $64$ misses at its first visit and drives out block $0$. Then $0$, $68$ and $4$ miss for the contended place. $128$ is a first visit.
+**Il bilancio.** Tre a segno, sette mancate: quattro prime visite e tre contese. Con due insiemi da due vie le contese spariscono, e le letture a segno sono sei.
+@ **The balance.** Three hits, seven misses: four first visits and three contentions. With two sets of two ways the contentions disappear, and the hits are six.
+:::
+::: esempio Il passo sfortunato ¦ The unlucky step
+La tabella della lezione precedente ha righe da $4096$ numeri di $4$ byte. Scendendo per colonne in una L1 con $64$ insiemi, $12$ vie e blocchi da $64$ byte, quanti insiemi si usano?
+@ The table of the previous lesson has rows of $4096$ numbers of $4$ bytes. Going down by columns in an L1 with $64$ sets, $12$ ways and $64$-byte blocks, how many sets are used?
+**Il passo.** Fra una riga e la seguente ci sono $16\,384$ byte, cioè $256$ blocchi. $256$ è multiplo di $64$: tutti i blocchi della colonna cadono nello **stesso** insieme.
+@ **The step.** Between one row and the next there are $16\,384$ bytes, that is $256$ blocks. $256$ is a multiple of $64$: all the blocks of the column fall in the **same** set.
+**La conseguenza.** Dei $768$ posti della cache se ne usano $12$. Anche una colonna di sole tredici righe mancherebbe sempre.
+@ **The consequence.** Of the $768$ places of the cache $12$ are used. Even a column of only thirteen rows would always miss.
+**Il rimedio.** Allungare ogni riga di qualche elemento inutilizzato. Con $4112$ numeri per riga il passo è di $257$ blocchi, e i $64$ insiemi si usano a turno.
+@ **The remedy.** Lengthening every row by a few unused elements. With $4112$ numbers per row the step is $257$ blocks, and the $64$ sets are used in turn.
+:::
+Il programma segue una cache a insiemi e distingue le tre ragioni con una cache libera affiancata.
+@ The program follows a cache with sets and tells the three reasons apart with a fully associative cache alongside.
+```python Le ragioni dei mancati ¦ The reasons for the misses
+def ⟦segui¦follow⟧(⟦indirizzi¦addresses⟧, S, E, B):
+    ⟦insiemi¦sets⟧ = [[] for _ in range(S)]
+    ⟦libera, visti¦free, seen⟧ = [], set()
+    ⟦conto¦count⟧ = {"⟦a segno¦hit⟧": 0, "⟦prima visita¦first visit⟧": 0, "⟦poco spazio¦no space⟧": 0, "⟦posto conteso¦contended⟧": 0}
+    for x in ⟦indirizzi¦addresses⟧:
+        b = x // B
+        ⟦qui¦here⟧ = ⟦insiemi¦sets⟧[b % S]
+        if b in ⟦qui¦here⟧:
+            ⟦esito¦outcome⟧ = "⟦a segno¦hit⟧"
+        elif b not in ⟦visti¦seen⟧:
+            ⟦esito¦outcome⟧ = "⟦prima visita¦first visit⟧"
+        else:
+            ⟦esito¦outcome⟧ = "⟦posto conteso¦contended⟧" if b in ⟦libera¦free⟧ else "⟦poco spazio¦no space⟧"
+        ⟦conto¦count⟧[⟦esito¦outcome⟧] += 1
+        ⟦visti¦seen⟧.add(b)
+        for ⟦posti, quanti¦places, limit⟧ in ((⟦qui¦here⟧, E), (⟦libera¦free⟧, S * E)):
+            if b in ⟦posti¦places⟧:
+                ⟦posti¦places⟧.remove(b)
+            ⟦posti¦places⟧.append(b)
+            if len(⟦posti¦places⟧) > ⟦quanti¦limit⟧:
+                ⟦posti¦places⟧.pop(0)
+    return list(⟦conto¦count⟧.values())
+
+⟦dieci¦ten⟧ = [0, 4, 8, 12, 16, 64, 0, 68, 4, 128]
+print(⟦segui¦follow⟧(⟦dieci¦ten⟧, 4, 1, 16), ⟦segui¦follow⟧(⟦dieci¦ten⟧, 2, 2, 16))
+⟦giro¦circle⟧ = [0, 16, 32, 48, 64] * 2
+print(⟦segui¦follow⟧(⟦giro¦circle⟧, 4, 1, 16), ⟦segui¦follow⟧(⟦giro¦circle⟧, 1, 4, 16))
+for ⟦largo¦width⟧ in (4096, 4112):
+    ⟦colonne¦columns⟧ = [4 * (i * ⟦largo¦width⟧ + j) for j in range(16) for i in range(512)]
+    print(⟦largo¦width⟧, ⟦segui¦follow⟧(⟦colonne¦columns⟧, 64, 12, 64))
+>>> uscita
+[3, 4, 0, 3] [6, 4, 0, 0]
+[3, 5, 2, 0] [0, 5, 5, 0]
+4096 [0, 512, 0, 7680]
+4112 [7680, 512, 0, 0]
+```
+I quattro numeri sono, in ordine: a segno, prima visita, poco spazio, posto conteso. Nelle ultime due righe la tabella ha $512$ righe, e i suoi blocchi starebbero comodi nella cache. Con $4096$ colonne ogni lettura manca, quasi sempre per contesa. Con sedici colonne in più mancano soltanto le prime visite.
+@ The four numbers are, in order: hits, first visit, lack of space, contended place. In the last two lines the table has $512$ rows, and its blocks would fit comfortably in the cache. With $4096$ columns every read misses, almost always through contention. With sixteen more columns only the first visits miss.
+
+# errori
+::: errore Scegliere l'insieme con i primi bit ¦ Choosing the set with the first bits
+Se l'insieme fosse dato dai bit più a sinistra, un vettore intero cadrebbe in un insieme solo, perché indirizzi vicini hanno gli stessi primi bit. Con i bit centrali i blocchi vicini si distribuiscono su insiemi diversi.
+@ If the set were given by the leftmost bits, a whole array would fall in a single set, because neighbouring addresses have the same first bits. With the middle bits neighbouring blocks are spread over different sets.
+:::
+::: errore Dare a tutti i mancati la stessa cura ¦ Giving all misses the same cure
+Raddoppiare la cache lascia intatte le prime visite, e raddoppiare le vie è inutile quando manca lo spazio. Prima di cambiare qualcosa si contano le tre specie, con un simulatore o con i contatori del processore.
+@ Doubling the cache leaves the first visits intact, and doubling the ways is useless when space is lacking. Before changing anything the three kinds are counted, with a simulator or with the processor's counters.
+:::
+::: errore Usare le potenze di due per abitudine ¦ Using powers of two out of habit
+Tabelle larghe $1024$ o $4096$ elementi sembrano naturali, e sono proprio quelle che mandano ogni colonna allo stesso insieme. Se le colonne contano, una larghezza un po' diversa può cambiare i tempi di dieci volte.
+@ Tables $1024$ or $4096$ elements wide seem natural, and are precisely those that send every column to the same set. If columns matter, a slightly different width can change the times tenfold.
+:::
+
+# esercizi
+::: esercizio Dividere un indirizzo ¦ Dividing an address [base]
+Con indirizzi di $8$ bit, blocchi da $16$ byte e quattro insiemi, trova etichetta, insieme e posto per $108$ e per $44$. Possono stare in cache insieme, con una via?
+@ With $8$-bit addresses, blocks of $16$ bytes and four sets, find tag, set and place for $108$ and for $44$. Can they be in the cache together, with one way?
+>>> soluzione
+**Il primo.** $108=01\,10\,1100$: etichetta $1$, insieme $2$, posto $12$.
+@ **The first.** $108=01\,10\,1100$: tag $1$, set $2$, place $12$.
+---
+**Il secondo.** $44=00\,10\,1100$: etichetta $0$, insieme $2$, posto $12$.
+@ **The second.** $44=00\,10\,1100$: tag $0$, set $2$, place $12$.
+---
+**Insieme.** Stesso insieme, etichette diverse: con una via sola si scacciano.
+@ **Together.** Same set, different tags: with a single way they drive each other out.
+:::
+::: esercizio Le misure di una cache ¦ The measures of a cache [base]
+Una cache da $32$ KiB ha blocchi da $64$ byte e $8$ vie. Quanti blocchi contiene? Quanti insiemi ha? Con indirizzi di $48$ bit, quanti bit ha l'etichetta?
+@ A $32$ KiB cache has blocks of $64$ bytes and $8$ ways. How many blocks does it contain? How many sets does it have? With $48$-bit addresses, how many bits does the tag have?
+>>> soluzione
+**I blocchi.** $32\,768/64=512$.
+@ **The blocks.** $32\,768/64=512$.
+---
+**Gli insiemi.** $512/8=64$.
+@ **The sets.** $512/8=64$.
+---
+**L'etichetta.** $48-6-6=36$ bit.
+@ **The tag.** $48-6-6=36$ bits.
+:::
+::: esercizio Più vie, più mancati ¦ More ways, more misses [medio]
+Si leggono $12,44,13,108,40,15$, con blocchi da $16$ byte e quattro posti in tutto. Segui gli accessi con quattro insiemi da una via, poi con due insiemi da due vie e regola LRU. Quale dei due manca di meno?
+@ We read $12,44,13,108,40,15$, with blocks of $16$ bytes and four places in all. Follow the accesses with four sets of one way, then with two sets of two ways and the LRU rule. Which of the two misses less?
+>>> soluzione
+**I blocchi.** $0,2,0,6,2,0$.
+@ **The blocks.** $0,2,0,6,2,0$.
+---
+**Quattro insiemi.** Insiemi $0,2,0,2,2,0$. Mancano $0$, $2$, $6$ e poi $2$, scacciato da $6$. A segno i due ritorni di $0$: quattro mancati.
+@ **Four sets.** Sets $0,2,0,2,2,0$. $0$, $2$, $6$ miss and then $2$, driven out by $6$. The two returns of $0$ hit: four misses.
+---
+**Due insiemi.** Sono tutti pari, quindi nell'insieme $0$. Entrano $0$ e $2$; $0$ va a segno; $6$ fa uscire $2$; $2$ fa uscire $0$; $0$ manca. Cinque mancati. Più libertà aiuta di solito, e qui no.
+@ **Two sets.** They are all even, hence in set $0$. $0$ and $2$ enter; $0$ hits; $6$ sends out $2$; $2$ sends out $0$; $0$ misses. Five misses. More freedom usually helps, and here it does not.
+:::
+::: esercizio Tre vettori sovrapposti ¦ Three overlapping arrays [medio]
+Il ciclo `c[i] = a[i] + b[i]` lavora su tre vettori di numeri da $8$ byte, ciascuno all'inizio di un blocco e a distanza di esattamente $32$ KiB dal precedente. La cache ha $32$ KiB, blocchi da $64$ byte, e due vie. Quanti mancati ci sono per ogni otto elementi? E con quattro vie?
+@ The loop `c[i] = a[i] + b[i]` works on three arrays of $8$-byte numbers, each at the start of a block and at a distance of exactly $32$ KiB from the previous one. The cache has $32$ KiB, blocks of $64$ bytes, and two ways. How many misses are there for every eight elements? And with four ways?
+>>> soluzione
+**L'insieme.** $32$ KiB è un multiplo di $S\cdot B=16$ KiB: `a[i]`, `b[i]`, `c[i]` cadono nello stesso insieme.
+@ **The set.** $32$ KiB is a multiple of $S\cdot B=16$ KiB: `a[i]`, `b[i]`, `c[i]` fall in the same set.
+---
+**Due vie.** Tre blocchi in due posti, visitati in cerchio: manca sempre. $3\cdot8=24$ mancati ogni otto elementi.
+@ **Two ways.** Three blocks in two places, visited in a circle: it always misses. $3\cdot8=24$ misses every eight elements.
+---
+**Quattro vie.** I tre blocchi convivono: tre mancati ogni otto elementi, uno per vettore.
+@ **Four ways.** The three blocks live together: three misses every eight elements, one per array.
+:::
+::: esercizio Misurare una cache da fuori ¦ Measuring a cache from outside [avanzato]
+Un programma legge molte volte in cerchio $n$ indirizzi distanti $d$ byte e misura il tempo medio. Con quale esperimento si scopre la grandezza di un blocco? E il numero di vie, sapendo che la cache ha $S\cdot B\le4096$? Spiega perché funzionano.
+@ A program reads many times in a circle $n$ addresses $d$ bytes apart and measures the mean time. With which experiment is the size of a block discovered? And the number of ways, knowing that the cache has $S\cdot B\le4096$? Explain why they work.
+>>> soluzione
+**Il blocco.** Si legge una zona molto più grande della cache, con passo $d=8,16,32,\dots$ Finché $d<B$ più letture cadono nello stesso blocco e la frazione di mancati è $d/B$: il tempo cresce con $d$. Quando $d\ge B$ ogni lettura manca e il tempo si ferma: il ginocchio è a $d=B$.
+@ **The block.** Read an area much larger than the cache, with step $d=8,16,32,\dots$ As long as $d<B$ several reads fall in the same block and the fraction of misses is $d/B$: the time grows with $d$. When $d\ge B$ every read misses and the time stops growing: the knee is at $d=B$.
+---
+**Le vie.** Con $d=4096$, multiplo di $S\cdot B$, tutti gli indirizzi cadono nello stesso insieme. Con $n\le E$ dopo il primo giro vanno sempre a segno. Con $n=E+1$ e regola LRU mancano sempre: il tempo fa un salto fra $n=E$ e $n=E+1$. $\square$
+@ **The ways.** With $d=4096$, a multiple of $S\cdot B$, all the addresses fall in the same set. With $n\le E$ after the first round they always hit. With $n=E+1$ and the LRU rule they always miss: the time jumps between $n=E$ and $n=E+1$. $\square$
+---
+**In pratica.** Si legge seguendo indirizzi conservati in memoria, perché altrimenti il processore anticipa le letture regolari e la misura inganna.
+@ **In practice.** We read by following addresses kept in memory, because otherwise the processor anticipates regular reads and the measurement misleads.
+:::
+
+# domande
+::: domanda A che cosa serve l'etichetta ¦ What the tag is for
+In un insieme il posto è occupato. Che cosa dice l'etichetta?
+@ In a set the place is occupied. What does the tag say?
+( ) Se il blocco è stato modificato. | Lo dice un altro bit, conservato accanto.
+@ Whether the block has been modified. | Another bit says so, kept alongside.
+( ) Quale byte del blocco serve. | Lo dicono gli ultimi bit dell'indirizzo.
+@ Which byte of the block is needed. | The last bits of the address say so.
+(x) Quale dei tanti blocchi che possono stare lì è presente. | Insieme al numero dell'insieme individua il blocco.
+@ Which of the many blocks that can be there is present. | Together with the set number it identifies the block.
+:::
+::: domanda Una cura sbagliata ¦ A wrong cure
+In un programma quasi tutti i mancati sono prime visite. Si passa a una cache quattro volte più grande. Che cosa cambia?
+@ In a program almost all the misses are first visits. We move to a cache four times larger. What changes?
+(x) Quasi niente. | Un blocco mai visto manca in qualunque cache.
+@ Almost nothing. | A block never seen misses in any cache.
+( ) I mancati diventano un quarto. | Succede quando la ragione è lo spazio.
+@ The misses become a quarter. | It happens when the reason is space.
+( ) I mancati aumentano, perché ci sono più insiemi. | Gli insiemi in più lasciano le prime visite come sono.
+@ The misses increase, because there are more sets. | The extra sets leave the first visits as they are.
+:::
+::: domanda Dove va un blocco ¦ Where a block goes
+Una cache ha $128$ insiemi. In quale va il blocco numero $1000$?
+@ A cache has $128$ sets. Which one does block number $1000$ go to?
+( ) $1000$ | Gli insiemi sono numerati da $0$ a $127$.
+@ $1000$ | The sets are numbered from $0$ to $127$.
+(x) $104$ | $1000=7\cdot128+104$; il $7$ è l'etichetta.
+@ $104$ | $1000=7\cdot128+104$; the $7$ is the tag.
+( ) $7$ | È il quoziente, cioè l'etichetta.
+@ $7$ | It is the quotient, that is the tag.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'indirizzo si taglia in etichetta, insieme, posto nel blocco; la grandezza è $S\cdot E\cdot B$.
+@ The address is cut into tag, set, place in the block; the size is $S\cdot E\cdot B$.
+- Si guarda un insieme solo e si confrontano le sue etichette.
+@ Only one set is looked at and its tags are compared.
+- Prima visita, poco spazio, posto conteso: tre ragioni e tre rimedi.
+@ First visit, lack of space, contended place: three reasons and three remedies.
+- Un passo multiplo di $S\cdot B$ usa un insieme solo.
+@ A step that is a multiple of $S\cdot B$ uses a single set.
+:::
+**Prima di questa lezione**: [Vicino e lontano](unit:memoria-e-cache-1), [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1).
+@ **Before this lesson**: [Near and far](unit:memoria-e-cache-1), [A row of zeros and ones](unit:rappresentazione-dellinformazione-1).
+**Dopo questa lezione**: [Programmi amici della cache](unit:memoria-e-cache-3).
+@ **After this lesson**: [Cache-friendly programs](unit:memoria-e-cache-3).
+**Per approfondire**: J. Hennessy e D. Patterson, *Computer Architecture: A Quantitative Approach*, capitolo 2.
+@ **Further reading**: J. Hennessy and D. Patterson, *Computer Architecture: A Quantitative Approach*, chapter 2.
