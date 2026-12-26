@@ -1,0 +1,13 @@
+{
+ "Riempire un rettangolo di quadrati": "Filling a rectangle with squares",
+ "resto {0}": "remainder {0}",
+ "massimo comune divisore": "greatest common divisor",
+ "come combinazione": "as a combination",
+ "quadro tinta-{0}{1}": null,
+ "L’ultimo quadrato ha lato 1: {0} e {1} sono primi fra loro.": "The last square has side 1: {0} and {1} are coprime.",
+ "L’ultimo quadrato ha lato {0}: è la piastrella più grande che riveste tutto il rettangolo {1} × {2}.": "The last square has side {0}: it is the largest tile that covers the whole {1} × {2} rectangle.",
+ " ultimo": null,
+ "!base": "width",
+ "!altezza": "height",
+ "!finito": "done"
+}

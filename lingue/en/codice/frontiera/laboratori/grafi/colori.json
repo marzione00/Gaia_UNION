@@ -1,0 +1,17 @@
+{
+ "Vicini di colore diverso": "Neighbours in different colours",
+ "Ordine": "Order",
+ "per nome": "by name",
+ "dal più collegato": "most connected first",
+ "colori usati": "colours used",
+ "colori indispensabili": "colours needed",
+ "alla fine": "at the end",
+ "nodo più collegato": "most connected node",
+ "{0} vicini": "{0} neighbours",
+ "Bastano {0} colori, e con meno è impossibile.": "{0} colours are enough, and fewer are impossible.",
+ "Con quest’ordine servono {0} colori, e ne basterebbero {1}.": "In this order {0} colours are needed, and {1} would be enough.",
+ "A ogni nodo il primo colore che nessun vicino ha già.": "Each node takes the first colour that no neighbour already has.",
+ "{0} prende il primo colore libero fra quelli dei suoi vicini: il numero {1}.": "{0} takes the first colour its neighbours leave free: number {1}.",
+ " appena": null,
+ "preso": null
+}

@@ -1,0 +1,17 @@
+{
+ "Una freccia per ciascuno": "One arrow each",
+ "sì": "yes",
+ "nessuna funzione": "not a function",
+ "no: {0} è senza freccia": "no: {0} has no arrow",
+ "no: {0} ne ha più di una": "no: {0} has more than one",
+ "no: in {0} ne arriva più di una": "no: more than one arrives at {0}",
+ "no: {0} resta scoperto": "no: {0} is left out",
+ "Una funzione dà a ogni elemento di sinistra una freccia, e una sola.": "A function gives every element on the left one arrow, and only one.",
+ "Iniettiva e suriettiva insieme: è una corrispondenza biunivoca, e si può percorrere al contrario.": "Injective and surjective together: it is a one-to-one correspondence, and it can be travelled backwards.",
+ "Arrivi tutti diversi, e a destra avanza qualcuno: iniettiva, manca la suriettività.": "All arrivals differ, and someone on the right is left out: injective, surjectivity is missing.",
+ "A destra sono raggiunti tutti, e due frecce si incontrano: suriettiva, manca l’iniettività.": "Everyone on the right is reached, and two arrows meet: surjective, injectivity is missing.",
+ "Due frecce si incontrano e a destra avanza qualcuno: né iniettiva né suriettiva.": "Two arrows meet and someone on the right is left out: neither injective nor surjective.",
+ "!funzione": "function",
+ "!iniettiva": "injective",
+ "!suriettiva": "surjective"
+}

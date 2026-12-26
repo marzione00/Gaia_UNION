@@ -1,0 +1,288 @@
+unit: insiemi-e-relazioni-3
+titolo: Quanti sono gli infiniti ¦ How many infinities
+sottotitolo: Confrontare insiemi infiniti con le frecce, e scoprire che hanno grandezze diverse ¦ Comparing infinite sets with arrows, and discovering that they have different sizes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'albergo sempre pieno ¦ The hotel that is always full
+Un albergo ha una stanza per ogni numero naturale, $0,1,2,3,\dots$, e sono tutte occupate. Arriva un nuovo ospite. Si può sistemare senza mandare via nessuno? E se arriva una comitiva infinita?
+@ A hotel has one room for every natural number, $0,1,2,3,\dots$, and they are all occupied. A new guest arrives. Can they be accommodated without sending anyone away? And what if an infinite party arrives?
+:::
+Con stanze finite la risposta è no. Qui basta chiedere a ciascuno di spostarsi nella stanza seguente: la $0$ si libera. Per la comitiva si chiede a chi sta nella stanza $n$ di passare nella $2n$, e si liberano tutte le dispari. L'esempio è di David Hilbert, e mostra che l'intuizione formata sugli insiemi finiti va lasciata alla porta. Serve una definizione di «avere lo stesso numero di elementi» che funzioni anche quando contare è impossibile.
+@ With finitely many rooms the answer is no. Here it is enough to ask everyone to move to the next room: room $0$ becomes free. For the party, ask whoever is in room $n$ to move to room $2n$, and all the odd ones become free. The example is David Hilbert's, and shows that intuition formed on finite sets must be left at the door. We need a definition of "having the same number of elements" that works even when counting is impossible.
+
+# idea
+::: idea Confrontare senza contare ¦ Comparing without counting
+In una sala da ballo, per sapere se i cavalieri sono tanti quanti le dame, basta guardare se le coppie si formano senza lasciare nessuno solo. Due insiemi hanno la stessa grandezza quando esiste una corrispondenza biunivoca fra loro. La definizione ignora i numeri, e perciò vale anche per insiemi infiniti.
+@ In a ballroom, to know whether there are as many gentlemen as ladies, it is enough to see whether the couples form without leaving anyone alone. Two sets have the same size when there is a one-to-one correspondence between them. The definition ignores numbers, and therefore it holds for infinite sets too.
+:::
+Con questa regola i numeri pari sono tanti quanti i naturali: $n\leftrightarrow 2n$ accoppia tutti. Una parte può essere grande quanto il tutto. Galileo lo notò nei *Discorsi* con i quadrati perfetti, e ne concluse che «maggiore» e «uguale» sono parole fuori luogo per l'infinito. Due secoli e mezzo dopo Georg Cantor le rimise al loro posto, e trovò infiniti che di coppie non ne vogliono sapere.
+@ With this rule the even numbers are as many as the naturals: $n\leftrightarrow 2n$ pairs them all. A part can be as large as the whole. Galileo noticed it in the *Two New Sciences* with the perfect squares, and concluded that "greater" and "equal" are words out of place for the infinite. Two and a half centuries later Georg Cantor put them back in place, and found infinities that refuse to be paired up.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In sala da ballo un solo tentativo basta. Con insiemi infiniti un accoppiamento può lasciare qualcuno solo e un altro riuscire: conta che ne **esista** uno buono.
+@ In a ballroom a single attempt is enough. With infinite sets one pairing may leave someone alone and another succeed: what counts is that a good one **exists**.
+- Per dire che due insiemi hanno grandezze diverse bisogna escludere **tutti** gli accoppiamenti possibili. Serve un ragionamento, e Cantor ne trovò uno memorabile.
+@ To say that two sets have different sizes we must exclude **all** possible pairings. An argument is needed, and Cantor found a memorable one.
+
+# esperimento
+::: previsione Le frazioni ¦ The fractions
+Fra due numeri naturali vicini ci sono infinite frazioni. Le frazioni positive sono:
+@ Between two neighbouring natural numbers there are infinitely many fractions. The positive fractions are:
+( ) Molte di più dei naturali.
+@ Many more than the naturals.
+(x) Tante quante i naturali.
+@ As many as the naturals.
+( ) Impossibili da confrontare con i naturali.
+@ Impossible to compare with the naturals.
+( ) Infinite volte i naturali.
+@ Infinitely many times the naturals.
+>>> esito
+Si possono mettere in fila: prima quelle con numeratore più denominatore uguale a $2$, poi a $3$, poi a $4$, e così via. Ogni gruppo è finito, quindi ogni frazione ha il suo posto. «Infinite volte i naturali» è vero e lascia la grandezza com'è: un'infinità di comitive infinite entra nell'albergo.
+@ They can be put in a line: first those with numerator plus denominator equal to $2$, then $3$, then $4$, and so on. Every group is finite, so every fraction has its place. "Infinitely many times the naturals" is true and leaves the size as it is: infinitely many infinite parties fit in the hotel.
+:::
+::: laboratorio relazioni
+{"vista":"funzione","scelte":[{"nome":"⟦n va in 2n¦n goes to 2n⟧","righe":["1000","0100","0010","0001"],"x":["0","1","2","3"],"y":["0","2","4","6"]},{"nome":"⟦due elementi, quattro parti¦two elements, four subsets⟧","righe":["0100","1000"],"x":["a","b"],"y":["∅","{a}","{b}","{a,b}"]},{"nome":"⟦tre elementi, otto parti¦three elements, eight subsets⟧","righe":["01000000","00001000","00000010"],"x":["a","b","c"],"y":["∅","{a}","{b}","{c}","{a,b}","{a,c}","{b,c}","{a,b,c}"]}]}
+---
+Il primo esempio è l'inizio di un accoppiamento che continua all'infinito. Negli altri due a destra ci sono i sottoinsiemi dell'insieme di sinistra. Per ogni elemento chiediti: sta dentro il sottoinsieme a cui è associato? Raccogli quelli che ne stanno fuori. Il sottoinsieme che ottieni è raggiunto da una freccia?
+@ The first example is the beginning of a pairing that goes on forever. In the other two, on the right there are the subsets of the set on the left. For every element ask: is it inside the subset it is matched with? Gather those that are outside. Is the subset you obtain reached by an arrow?
+:::
+Nel secondo esempio $a\mapsto\{a\}$ e $b\mapsto\varnothing$: soltanto $b$ sta fuori dal proprio sottoinsieme, e infatti $\{b\}$ è scoperto. Nel terzo $a\mapsto\{a\}$, $b\mapsto\{a,b\}$, $c\mapsto\{b,c\}$: ciascuno sta dentro il suo, e scoperto è $\varnothing$. Cambiando le frecce cambia il sottoinsieme, e la regola continua a trovarne uno mancato. Lo stesso ragionamento funziona per insiemi infiniti.
+@ In the second example $a\mapsto\{a\}$ and $b\mapsto\varnothing$: only $b$ is outside its own subset, and indeed $\{b\}$ is left out. In the third $a\mapsto\{a\}$, $b\mapsto\{a,b\}$, $c\mapsto\{b,c\}$: each is inside its own, and what is left out is $\varnothing$. If the arrows change the subset changes, and the rule goes on finding one that is missed. The same argument works for infinite sets.
+
+# formalismo
+::: definizione Stessa cardinalità ¦ Same cardinality
+Due insiemi hanno la **stessa cardinalità**, $|A|=|B|$, se esiste una funzione biunivoca fra loro. Si scrive $|A|\le|B|$ se esiste una funzione iniettiva da $A$ a $B$.
+@ Two sets have the **same cardinality**, $|A|=|B|$, if there is a bijective function between them. We write $|A|\le|B|$ if there is an injective function from $A$ to $B$.
+:::
+Per gli insiemi finiti si ritrova il numero di elementi. Un insieme è infinito, in questo linguaggio, quando ha la stessa cardinalità di una sua parte propria: l'albergo pieno che trova posto è la definizione stessa di infinito. Un teorema rassicurante, di Cantor, Bernstein e Schröder, dice che da $|A|\le|B|$ e $|B|\le|A|$ segue $|A|=|B|$; spesso trovare due funzioni iniettive è più facile che trovarne una biunivoca.
+@ For finite sets we recover the number of elements. A set is infinite, in this language, when it has the same cardinality as a proper part of itself: the full hotel that finds room is the very definition of infinite. A reassuring theorem, by Cantor, Bernstein and Schröder, says that from $|A|\le|B|$ and $|B|\le|A|$ follows $|A|=|B|$; finding two injective functions is often easier than finding a bijective one.
+::: definizione Numerabile ¦ Countable
+Un insieme è **numerabile** se è finito oppure ha la cardinalità di $\mathbb N$, indicata con $\aleph_0$ («alef zero»). In pratica: se i suoi elementi si possono mettere in una fila $a_0,a_1,a_2,\dots$ in cui ciascuno compare, prima o poi.
+@ A set is **countable** if it is finite or has the cardinality of $\mathbb N$, denoted $\aleph_0$ ("aleph zero"). In practice: if its elements can be put in a line $a_0,a_1,a_2,\dots$ in which each one appears, sooner or later.
+:::
+| Insieme | Come si mette in fila |
+@ | Set | How it is lined up |
+|---|---|
+| $\mathbb Z$ | $0,1,-1,2,-2,3,\dots$ |
+@ | $\mathbb Z$ | $0,1,-1,2,-2,3,\dots$ |
+| $\mathbb N\times\mathbb N$ | per diagonali, secondo la somma delle due coordinate |
+@ | $\mathbb N\times\mathbb N$ | by diagonals, according to the sum of the two coordinates |
+| $\mathbb Q$ | come sopra, saltando le frazioni ripetute |
+@ | $\mathbb Q$ | as above, skipping the repeated fractions |
+| i testi scritti con un alfabeto finito | per lunghezza, e a parità di lunghezza in ordine alfabetico |
+@ | the texts written in a finite alphabet | by length, and for equal length in alphabetical order |
+L'ultima riga ha una conseguenza notevole. Romanzi, dimostrazioni, programmi per calcolatore sono testi, e tutti quelli possibili formano un insieme numerabile.
+@ The last row has a remarkable consequence. Novels, proofs, computer programs are texts, and all the possible ones form a countable set.
+::: legge Teorema di Cantor ¦ Cantor's theorem
+Nessuna funzione $f:A\to\mathcal P(A)$ è suriettiva. Quindi $|A|<|\mathcal P(A)|$ per ogni insieme $A$, finito o infinito.
+@ No function $f:A\to\mathcal P(A)$ is surjective. Hence $|A|<|\mathcal P(A)|$ for every set $A$, finite or infinite.
+:::
+::: lettura La diagonale che sfugge a ogni elenco ¦ The diagonal that escapes every list
+{{fig:diagonale}}
+---
+$$\parte{r}{s_n}=s_{n0}\,s_{n1}\,s_{n2}\dots\qquad \parte{d}{s_{nn}}\qquad \parte{t}{t_n}=1-\parte{d}{s_{nn}}$$
+[r] $s_n$ : le righe dell'elenco: ciascuna è una successione infinita di $0$ e $1$
+@ the rows of the list: each is an infinite sequence of $0$ and $1$
+[d] $s_{nn}$ : la diagonale: la cifra $n$ della riga $n$
+@ the diagonal: digit $n$ of row $n$
+[t] $t_n$ : la successione con ogni cifra della diagonale cambiata: differisce dalla riga $n$ al posto $n$, quindi manca dall'elenco
+@ the sequence with every digit of the diagonal changed: it differs from row $n$ at place $n$, hence it is missing from the list
+:::
+Le successioni di $0$ e $1$ sono dunque **più** dei numeri naturali, e lo stesso vale per i numeri reali, che si scrivono con infinite cifre. La cardinalità di $\mathbb R$ si chiama **del continuo**, ed è uguale a quella di $\mathcal P(\mathbb N)$. Applicando di nuovo il teorema si trova $\mathcal P(\mathbb R)$, ancora più grande, poi $\mathcal P(\mathcal P(\mathbb R))$. Gli infiniti sono a loro volta infiniti, e la scala è senza un ultimo gradino.
+@ The sequences of $0$ and $1$ are therefore **more** than the natural numbers, and the same holds for the real numbers, which are written with infinitely many digits. The cardinality of $\mathbb R$ is called that **of the continuum**, and it equals that of $\mathcal P(\mathbb N)$. Applying the theorem again we find $\mathcal P(\mathbb R)$, larger still, then $\mathcal P(\mathcal P(\mathbb R))$. The infinities are themselves infinitely many, and the ladder has no last rung.
+Il confronto porta un messaggio per l'informatica. Le funzioni da $\mathbb N$ a $\{0,1\}$ sono tante quante le successioni di $0$ e $1$, cioè più che numerabili. I programmi sono numerabili. Quasi tutte le funzioni sono quindi prive di un programma che le calcoli, e il ragionamento lo dimostra senza esibirne nemmeno una.
+@ The comparison carries a message for computer science. The functions from $\mathbb N$ to $\{0,1\}$ are as many as the sequences of $0$ and $1$, that is more than countable. Programs are countable. Almost all functions therefore have no program that computes them, and the argument proves it without exhibiting a single one.
+::: approfondimento Che cosa c'è fra i due infiniti ¦ What lies between the two infinities
+Fra $\mathbb N$ e $\mathbb R$ esiste un insieme di grandezza intermedia? Cantor era convinto di no, e cercò invano di dimostrarlo per anni: è l'**ipotesi del continuo**, la prima dell'elenco di problemi che Hilbert presentò nel 1900. La risposta arrivò in due tempi e sorprese tutti. Kurt Gödel mostrò intorno al 1940 che dagli assiomi usuali della teoria degli insiemi è impossibile smentirla. Paul Cohen mostrò nel 1963 che è impossibile anche dimostrarla. Si può aggiungere come assioma l'ipotesi o la sua negazione, e in entrambi i casi la teoria resta coerente, se lo era prima. La situazione ricorda il postulato delle parallele: accettarlo o negarlo dà geometrie diverse, tutte legittime. Se esista una ragione per preferire una delle due strade è una discussione ancora aperta.
+@ Between $\mathbb N$ and $\mathbb R$ is there a set of intermediate size? Cantor was convinced there is not, and tried in vain to prove it for years: it is the **continuum hypothesis**, the first on the list of problems that Hilbert presented in 1900. The answer came in two stages and surprised everyone. Kurt Gödel showed around 1940 that from the usual axioms of set theory it is impossible to refute it. Paul Cohen showed in 1963 that it is also impossible to prove it. The hypothesis or its negation can be added as an axiom, and in both cases the theory remains consistent, if it was so before. The situation recalls the parallel postulate: accepting or denying it gives different geometries, all legitimate. Whether there is a reason to prefer one of the two roads is a discussion still open.
+:::
+
+# dimostrazione
+**Il teorema di Cantor.** Sia $f:A\to\mathcal P(A)$ qualsiasi, e sia $D=\{a\in A : a\notin f(a)\}$, l'insieme di chi sta fuori dal proprio sottoinsieme. Supponiamo $D=f(d)$ per qualche $d$. Se $d\in D$, per definizione di $D$ si ha $d\notin f(d)=D$. Se $d\notin D$, allora $d$ soddisfa la condizione, e $d\in D$. In entrambi i casi una contraddizione. Quindi $D$ è fuori dall'immagine di $f$. Infine $a\mapsto\{a\}$ è iniettiva, da cui $|A|\le|\mathcal P(A)|$. $\square$
+@ **Cantor's theorem.** Let $f:A\to\mathcal P(A)$ be arbitrary, and let $D=\{a\in A : a\notin f(a)\}$, the set of those outside their own subset. Suppose $D=f(d)$ for some $d$. If $d\in D$, by definition of $D$ we have $d\notin f(d)=D$. If $d\notin D$, then $d$ satisfies the condition, and $d\in D$. In both cases a contradiction. Hence $D$ is outside the image of $f$. Finally $a\mapsto\{a\}$ is injective, whence $|A|\le|\mathcal P(A)|$. $\square$
+**La diagonale è lo stesso ragionamento.** Un sottoinsieme di $\mathbb N$ è una successione di $0$ e $1$, con $1$ al posto $n$ se $n$ gli appartiene. $D$ ha $1$ al posto $n$ quando $n\notin f(n)$, cioè quando la riga $n$ ha $0$ al posto $n$: è la diagonale cambiata. $\square$
+@ **The diagonal is the same argument.** A subset of $\mathbb N$ is a sequence of $0$ and $1$, with $1$ in place $n$ if $n$ belongs to it. $D$ has $1$ in place $n$ when $n\notin f(n)$, that is when row $n$ has $0$ in place $n$: it is the changed diagonal. $\square$
+
+# esempi
+::: esempio Una fila per le coppie ¦ A line for the pairs
+Trovare il posto della coppia $(3,2)$ nella fila $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
+@ Find the place of the pair $(3,2)$ in the line $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
+**La diagonale.** Somma $3+2=5$. Prima ci sono le diagonali di somma $0,1,2,3,4$, con $1+2+3+4+5=15$ coppie.
+@ **The diagonal.** Sum $3+2=5$. Before it are the diagonals of sum $0,1,2,3,4$, with $1+2+3+4+5=15$ pairs.
+**Dentro la diagonale.** $(0,5),(1,4),(2,3),(3,2)$: è la quarta.
+@ **Inside the diagonal.** $(0,5),(1,4),(2,3),(3,2)$: it is the fourth.
+**Il posto.** Contando da zero, $15+3=18$. In generale $\dfrac{(a+b)(a+b+1)}2+a$, una formula biunivoca fra $\mathbb N\times\mathbb N$ e $\mathbb N$.
+@ **The place.** Counting from zero, $15+3=18$. In general $\dfrac{(a+b)(a+b+1)}2+a$, a bijective formula between $\mathbb N\times\mathbb N$ and $\mathbb N$.
+:::
+::: esempio Un segmento e una retta ¦ A segment and a line
+L'intervallo $(0,1)$ ha tanti punti quanti l'intera retta reale?
+@ Does the interval $(0,1)$ have as many points as the whole real line?
+**Una funzione.** $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$ cresce da $-\infty$ a $+\infty$ mentre $x$ va da $0$ a $1$.
+@ **A function.** $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$ grows from $-\infty$ to $+\infty$ as $x$ goes from $0$ to $1$.
+**È biunivoca.** Crescente, quindi iniettiva; continua e illimitata nei due versi, quindi suriettiva.
+@ **It is bijective.** Increasing, hence injective; continuous and unbounded both ways, hence surjective.
+**La conclusione.** $|(0,1)|=|\mathbb R|$. Lunghezza e cardinalità misurano cose diverse.
+@ **The conclusion.** $|(0,1)|=|\mathbb R|$. Length and cardinality measure different things.
+:::
+::: esempio Numeri che nessuno può nominare ¦ Numbers that nobody can name
+Quanti numeri reali si possono descrivere con una frase o con un programma?
+@ How many real numbers can be described by a sentence or by a program?
+**Le descrizioni.** Sono testi, quindi numerabili.
+@ **The descriptions.** They are texts, hence countable.
+**I reali.** Sono più che numerabili.
+@ **The reals.** They are more than countable.
+**Ciò che resta.** Tolta un'infinità numerabile, avanza un insieme ancora più che numerabile. I numeri che incontriamo, da $\tfrac13$ a $\pi$, sono un'eccezione fra i reali.
+@ **What is left.** Once a countable infinity is removed, a set still more than countable remains. The numbers we meet, from $\tfrac13$ to $\pi$, are an exception among the reals.
+:::
+Il programma percorre tutte le frazioni positive senza mai ripeterne una, con una formula che passa da ciascuna alla successiva. Poi applica la diagonale a un elenco di parole.
+@ The program goes through all the positive fractions without ever repeating one, with a formula that passes from each to the next. Then it applies the diagonal to a list of words.
+```python Una fila di frazioni, una parola mancante ¦ A line of fractions, a missing word
+from fractions import Fraction
+
+q, ⟦posto¦place⟧ = Fraction(1), {}
+for n in range(1000):
+    ⟦posto¦place⟧[q] = n
+    q = 1 / (2 * (q.numerator // q.denominator) - q + 1)
+print(*list(⟦posto¦place⟧)[:9], "...", len(⟦posto¦place⟧), "⟦tutte diverse¦all different⟧")
+print("⟦posto di¦place of⟧ 3/5:", ⟦posto¦place⟧[Fraction(3, 5)], " 22/7:", ⟦posto¦place⟧[Fraction(22, 7)])
+
+⟦elenco¦listing⟧ = ["01101", "11010", "00011", "10110", "01011"]
+⟦nuova¦new⟧ = "".join("1" if ⟦riga¦row⟧[n] == "0" else "0" for n, ⟦riga¦row⟧ in enumerate(⟦elenco¦listing⟧))
+print(⟦nuova¦new⟧, ⟦nuova¦new⟧ in ⟦elenco¦listing⟧)
+>>> uscita
+⟦1 1/2 2 1/3 3/2 2/3 3 1/4 4/3 ... 1000 tutte diverse¦1 1/2 2 1/3 3/2 2/3 3 1/4 4/3 ... 1000 all different⟧
+⟦posto di 3/5: 9  22/7: 518¦place of 3/5: 9  22/7: 518⟧
+10100 False
+```
+La formula è di Neil Calkin e Herbert Wilf, del 2000, nella versione di Moshe Newman: dimostra di nuovo che le frazioni sono numerabili, e questa volta senza salti.
+@ The formula is by Neil Calkin and Herbert Wilf, from 2000, in Moshe Newman's version: it proves again that the fractions are countable, and this time without skips.
+
+# errori
+::: errore Concludere da un accoppiamento che fallisce ¦ Concluding from a pairing that fails
+La funzione $n\mapsto 2n$, vista da $\mathbb N$ a $\mathbb N$, lascia fuori i dispari, e questo dice qualcosa soltanto di quella funzione. $|A|<|B|$ richiede che **ogni** funzione da $A$ a $B$ manchi qualcuno.
+@ The function $n\mapsto 2n$, seen from $\mathbb N$ to $\mathbb N$, leaves out the odd numbers, and this says something only about that function. $|A|<|B|$ requires that **every** function from $A$ to $B$ miss someone.
+:::
+::: errore Aggiungere alla lista il numero mancante ¦ Adding the missing number to the list
+«Trovata la successione che manca, la si mette in testa all'elenco.» Il nuovo elenco ha la sua diagonale e la sua successione mancante. L'argomento colpisce qualunque elenco, compreso quello corretto.
+@ "Once the missing sequence is found, put it at the head of the list." The new list has its own diagonal and its own missing sequence. The argument strikes any list, including the corrected one.
+:::
+::: errore Applicare la diagonale alle frazioni ¦ Applying the diagonal to the fractions
+Dall'elenco delle frazioni in forma decimale la diagonale produce un numero fuori dall'elenco, e niente di strano: quel numero è irrazionale. Il ragionamento prova qualcosa quando la successione nuova appartiene all'insieme che si credeva elencato.
+@ From the list of fractions in decimal form the diagonal produces a number outside the list, and nothing strange: that number is irrational. The argument proves something when the new sequence belongs to the set believed to be listed.
+:::
+
+# esercizi
+::: esercizio Mettere in fila ¦ Lining up [base]
+Trova una corrispondenza biunivoca fra $\mathbb N$ e: i numeri dispari; i multipli di $5$; gli interi $\mathbb Z$.
+@ Find a one-to-one correspondence between $\mathbb N$ and: the odd numbers; the multiples of $5$; the integers $\mathbb Z$.
+>>> soluzione
+**Dispari e multipli.** $n\mapsto 2n+1$ e $n\mapsto 5n$.
+@ **Odd numbers and multiples.** $n\mapsto 2n+1$ and $n\mapsto 5n$.
+---
+**Gli interi.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ se $n$ è dispari, $n\mapsto-\tfrac n2$ se è pari.
+@ **The integers.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ if $n$ is odd, $n\mapsto-\tfrac n2$ if it is even.
+:::
+::: esercizio L'albergo e due comitive ¦ The hotel and two parties [base]
+Nell'albergo pieno arrivano due comitive infinite, $a_0,a_1,\dots$ e $b_0,b_1,\dots$ Assegna le stanze.
+@ Two infinite parties, $a_0,a_1,\dots$ and $b_0,b_1,\dots$, arrive at the full hotel. Assign the rooms.
+>>> soluzione
+**Gli ospiti presenti.** Dalla stanza $n$ alla $3n$.
+@ **The guests already there.** From room $n$ to room $3n$.
+---
+**I nuovi.** $a_n$ nella $3n+1$, $b_n$ nella $3n+2$. Ogni stanza ha un solo ospite, perché ogni numero ha un solo resto nella divisione per $3$.
+@ **The new ones.** $a_n$ in $3n+1$, $b_n$ in $3n+2$. Every room has a single guest, because every number has a single remainder on division by $3$.
+:::
+::: esercizio Numerabile o no ¦ Countable or not [medio]
+Di' se sono numerabili: le password di lunghezza qualsiasi; gli insiemi **finiti** di numeri naturali; tutti gli insiemi di numeri naturali; i punti del piano con coordinate razionali.
+@ Say whether these are countable: the passwords of any length; the **finite** sets of natural numbers; all the sets of natural numbers; the points of the plane with rational coordinates.
+>>> soluzione
+**Le password.** Sì: testi finiti su un alfabeto finito.
+@ **The passwords.** Yes: finite texts over a finite alphabet.
+---
+**Gli insiemi finiti.** Sì. A $\{2,5\}$ si associa $2^2+2^5=36$: ogni insieme finito diventa un numero, attraverso la sua scrittura binaria.
+@ **The finite sets.** Yes. To $\{2,5\}$ associate $2^2+2^5=36$: every finite set becomes a number, through its binary notation.
+---
+**Tutti gli insiemi.** No: è $\mathcal P(\mathbb N)$.
+@ **All the sets.** No: it is $\mathcal P(\mathbb N)$.
+---
+**I punti razionali.** Sì: $\mathbb Q\times\mathbb Q$ è fatto di coppie di elementi numerabili, e si percorre per diagonali.
+@ **The rational points.** Yes: $\mathbb Q\times\mathbb Q$ is made of pairs of elements of a countable set, and it is traversed by diagonals.
+:::
+::: esercizio Cerchi disgiunti ¦ Disjoint circles [medio]
+Nel piano sono disegnati dei dischi, a due a due senza punti in comune. Possono essere più che numerabili?
+@ In the plane some disks are drawn, no two of which share a point. Can they be more than countable?
+>>> soluzione
+**Un rappresentante.** Ogni disco contiene un punto con coordinate razionali, perché i razionali sono fitti.
+@ **A representative.** Every disk contains a point with rational coordinates, because the rationals are dense.
+---
+**Una funzione iniettiva.** Dischi disgiunti hanno rappresentanti diversi: disco $\mapsto$ punto è iniettiva verso $\mathbb Q\times\mathbb Q$, numerabile. I dischi sono numerabili.
+@ **An injective function.** Disjoint disks have different representatives: disk $\mapsto$ point is injective into $\mathbb Q\times\mathbb Q$, which is countable. The disks are countable.
+---
+**Il contrasto.** Con le circonferenze, prive dell'interno, la risposta cambia: quelle con lo stesso centro e raggio qualsiasi sono tante quante i reali.
+@ **The contrast.** With circumferences, without their interior, the answer changes: those with the same centre and any radius are as many as the reals.
+:::
+::: esercizio Funzioni crescenti ¦ Increasing functions [avanzato]
+Dimostra che le funzioni $f:\mathbb N\to\mathbb N$ sono più che numerabili, usando la diagonale. Poi mostra che lo sono anche soltanto quelle crescenti.
+@ Prove that the functions $f:\mathbb N\to\mathbb N$ are more than countable, using the diagonal. Then show that so are even just the increasing ones.
+>>> soluzione
+**L'elenco e la funzione nuova.** Dato un elenco $f_0,f_1,f_2,\dots$, sia $g(n)=f_n(n)+1$. $g$ differisce da $f_n$ in $n$, per ogni $n$.
+@ **The list and the new function.** Given a list $f_0,f_1,f_2,\dots$, let $g(n)=f_n(n)+1$. $g$ differs from $f_n$ at $n$, for every $n$.
+---
+**Le crescenti.** Dato un elenco di funzioni crescenti, sia $h(n)=f_0(0)+f_1(1)+\dots+f_n(n)+n+1$.
+@ **The increasing ones.** Given a list of increasing functions, let $h(n)=f_0(0)+f_1(1)+\dots+f_n(n)+n+1$.
+---
+**Il controllo.** $h(n)-h(n-1)=f_n(n)+1\ge1$: $h$ è crescente. E $h(n)\ge f_n(n)+1>f_n(n)$: manca dall'elenco. $\square$
+@ **The check.** $h(n)-h(n-1)=f_n(n)+1\ge1$: $h$ is increasing. And $h(n)\ge f_n(n)+1>f_n(n)$: it is missing from the list. $\square$
+:::
+
+# domande
+::: domanda Che cosa prova l'elenco ¦ What the list proves
+Per dimostrare che un insieme è numerabile bisogna:
+@ To prove that a set is countable we must:
+( ) Mostrare che è infinito. | Anche i reali lo sono.
+@ Show that it is infinite. | So are the reals.
+(x) Descrivere una fila in cui ogni elemento ha un posto. | È una funzione suriettiva da $\mathbb N$.
+@ Describe a line in which every element has a place. | It is a surjective function from $\mathbb N$.
+( ) Calcolare quanti elementi ha. | Con insiemi infiniti si confronta, senza contare.
+@ Calculate how many elements it has. | With infinite sets we compare, without counting.
+:::
+::: domanda Una fila sbagliata ¦ A wrong line
+Qualcuno elenca gli interi così: prima tutti i positivi, $1,2,3,\dots$, poi lo zero, poi i negativi. Che cosa non va?
+@ Someone lists the integers like this: first all the positives, $1,2,3,\dots$, then zero, then the negatives. What is wrong?
+(x) Lo zero e i negativi restano senza un posto. | I positivi occupano tutti i posti: il numero d'ordine dello zero manca.
+@ Zero and the negatives are left without a place. | The positives take all the places: the ordinal number of zero is missing.
+( ) Niente, prima o poi ci si arriva. | Prima dello zero ci sono infiniti numeri.
+@ Nothing, we get there sooner or later. | Before zero there are infinitely many numbers.
+( ) Gli interi sono più che numerabili. | Alternando i segni la fila riesce.
+@ The integers are more than countable. | By alternating the signs the line works.
+:::
+::: domanda Una conseguenza del teorema di Cantor ¦ A consequence of Cantor's theorem
+Esiste un insieme più grande di tutti?
+@ Is there a set larger than all others?
+( ) Sì, $\mathbb R$. | $\mathcal P(\mathbb R)$ ha cardinalità maggiore.
+@ Yes, $\mathbb R$. | $\mathcal P(\mathbb R)$ has greater cardinality.
+( ) Sì, l'insieme di tutti gli insiemi. | Dovrebbe contenere le proprie parti, che sono di più: la prossima lezione ne ricava un paradosso.
+@ Yes, the set of all sets. | It should contain its own subsets, which are more: the next lesson derives a paradox from it.
+(x) No, le parti di un insieme sono sempre di più. | $|A|<|\mathcal P(A)|$ per ogni $A$.
+@ No, the subsets of a set are always more. | $|A|<|\mathcal P(A)|$ for every $A$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Stessa cardinalità vuol dire che esiste una corrispondenza biunivoca.
+@ Same cardinality means that a one-to-one correspondence exists.
+- $\mathbb N$, $\mathbb Z$, $\mathbb Q$ e tutti i testi possibili sono numerabili.
+@ $\mathbb N$, $\mathbb Z$, $\mathbb Q$ and all possible texts are countable.
+- La diagonale costruisce, da ogni elenco, un elemento che manca: $\mathbb R$ è più che numerabile.
+@ The diagonal builds, from every list, an element that is missing: $\mathbb R$ is more than countable.
+- $|A|<|\mathcal P(A)|$ sempre: gli infiniti sono senza un massimo.
+@ $|A|<|\mathcal P(A)|$ always: the infinities have no maximum.
+:::
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Dimostrare](unit:logica-3).
+@ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Proving](unit:logica-3).
+**Dopo questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4).
+@ **After this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4).
+**Per approfondire**: E. Nagel e J. R. Newman, *La prova di Gödel*; M. Aigner e G. Ziegler, *Proofs from THE BOOK*, il capitolo sugli insiemi e l'ipotesi del continuo.
+@ **Further reading**: E. Nagel and J. R. Newman, *Gödel's Proof*; M. Aigner and G. Ziegler, *Proofs from THE BOOK*, the chapter on sets and the continuum hypothesis.

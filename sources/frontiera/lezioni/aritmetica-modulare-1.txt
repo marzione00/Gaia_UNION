@@ -1,0 +1,301 @@
+unit: aritmetica-modulare-1
+titolo: L'aritmetica dell'orologio ¦ Clock arithmetic
+sottotitolo: Contare in tondo: sommare e moltiplicare badando soltanto al resto ¦ Counting in circles: adding and multiplying while watching only the remainder
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'ultima cifra di un numero mostruoso ¦ The last digit of a monstrous number
+Il numero $7^{2026}$ ha più di millesettecento cifre. Qual è l'ultima?
+@ The number $7^{2026}$ has more than seventeen hundred digits. What is the last one?
+:::
+Calcolarlo tutto per guardarne una sola cifra è uno spreco. Le ultime cifre delle potenze di $7$ sono $7,9,3,1,7,9,3,1,\dots$: si ripetono ogni quattro. Diviso per $4$, $2026$ dà resto $2$, quindi la cifra è la seconda del giro, $9$. Il ragionamento ha ignorato tutto tranne i resti, due volte. Orologi, calendari, turni di guardia, codici di controllo e messaggi cifrati funzionano allo stesso modo: ciò che conta è dove ci si ferma dopo molti giri.
+@ Computing it all to look at a single digit is a waste. The last digits of the powers of $7$ are $7,9,3,1,7,9,3,1,\dots$: they repeat every four. Divided by $4$, $2026$ leaves remainder $2$, so the digit is the second of the round, $9$. The argument has ignored everything except the remainders, twice. Clocks, calendars, guard duties, check codes and encrypted messages work in the same way: what counts is where we stop after many rounds.
+
+# idea
+::: idea Avvolgere la retta attorno a un cerchio ¦ Wrapping the line around a circle
+Si prende la linea dei numeri interi e la si avvolge attorno a un cerchio con $n$ posti. Numeri che cadono nello stesso posto si considerano uguali. Ne restano $n$, e con essi si può ancora sommare, sottrarre e moltiplicare: il risultato cade sempre nel posto giusto, qualunque rappresentante si sia scelto.
+@ Take the line of the integers and wrap it around a circle with $n$ places. Numbers that fall in the same place are considered equal. $n$ of them remain, and with them we can still add, subtract and multiply: the result always falls in the right place, whichever representative was chosen.
+:::
+Alle $22$ si parte per un viaggio di $9$ ore, e si arriva alle $7$. Nessuno dice alle $31$. L'orologio somma e butta via i giri interi, e chi lo legge è contento così.
+@ At $22$ we leave for a journey of $9$ hours, and we arrive at $7$. Nobody says at $31$. The clock adds and throws away the whole rounds, and whoever reads it is happy with that.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Su un orologio si sommano ore, e moltiplicare ore per ore è senza senso. Nell'aritmetica modulare la moltiplicazione c'è, ed è la parte più interessante.
+@ On a clock we add hours, and multiplying hours by hours is meaningless. In modular arithmetic multiplication is there, and it is the most interesting part.
+- Buttare via i giri fa perdere qualcosa: dall'ora di arrivo è impossibile risalire a quanti giorni sono passati. Anche i confronti «maggiore» e «minore» si perdono.
+@ Throwing away the rounds loses something: from the arrival time it is impossible to go back to how many days have passed. Comparisons, "greater" and "less", are lost too.
+
+# esperimento
+::: previsione Cinque passi alla volta ¦ Five steps at a time
+Su un orologio con $12$ ore si parte da $0$ e si avanza sempre di $5$. Quante ore diverse si toccano prima di tornare a $0$?
+@ On a clock with $12$ hours we start from $0$ and always move forward by $5$. How many different hours are touched before coming back to $0$?
+( ) $3$
+@ $3$
+( ) $5$
+@ $5$
+( ) $6$
+@ $6$
+(x) Tutte e $12$.
+@ All $12$.
+>>> esito
+$0,5,10,3,8,1,6,11,4,9,2,7$ e poi $0$. Con passo $4$ si toccherebbero soltanto $0,4,8$. La differenza sta nel divisore comune: $5$ e $12$ non ne hanno, $4$ e $12$ ne hanno uno grande.
+@ $0,5,10,3,8,1,6,11,4,9,2,7$ and then $0$. With step $4$ only $0,4,8$ would be touched. The difference lies in the common divisor: $5$ and $12$ have none, $4$ and $12$ have a large one.
+:::
+::: laboratorio orologio
+{"vista":"giri","n":12,"a":5,"operazione":"piu","scelte":[{"nome":"⟦somma 5¦add 5⟧","n":12,"a":5,"operazione":"piu"},{"nome":"⟦somma 8¦add 8⟧","n":12,"a":8,"operazione":"piu"},{"nome":"⟦moltiplica per 5¦multiply by 5⟧","n":12,"a":5,"operazione":"per"},{"nome":"⟦moltiplica per 3¦multiply by 3⟧","n":12,"a":3,"operazione":"per"}]}
+---
+Ogni freccia porta da un'ora a quella che si ottiene con la mossa. Con «somma» cambia il passo e conta i giri: quanti sono, e quanto è lungo ciascuno? Con «moltiplica» ci sono frecce che si scontrano: per quali numeri accade?
+@ Every arrow leads from one hour to the one obtained with the move. With "add" change the step and count the loops: how many are there, and how long is each? With "multiply" there are arrows that collide: for which numbers does it happen?
+:::
+Sommando $a$ su un quadrante di $n$ ore, i giri sono tanti quanto il massimo comune divisore di $a$ e $n$, tutti della stessa lunghezza. Moltiplicando le cose cambiano. Per $5$ ogni ora va in una diversa. Per $3$ le ore $1$, $5$ e $9$ finiscono tutte nel $3$, e da lì è impossibile tornare indietro. Anche qui decide il divisore comune, e la prossima lezione spiega come.
+@ Adding $a$ on a dial of $n$ hours, the loops are as many as the greatest common divisor of $a$ and $n$, all of the same length. With multiplication things change. By $5$ every hour goes to a different one. By $3$ hours $1$, $5$ and $9$ all end up at $3$, and from there it is impossible to go back. Here too the common divisor decides, and the next lesson explains how.
+
+# formalismo
+Dividere $a$ per $n>0$ significa scrivere $a=qn+r$ con $0\le r<n$. Il **quoziente** $q$ e il **resto** $r$ esistono e sono unici, anche per $a$ negativo: $-7=(-2)\cdot5+3$, quindi $-7$ diviso $5$ dà resto $3$.
+@ Dividing $a$ by $n>0$ means writing $a=qn+r$ with $0\le r<n$. The **quotient** $q$ and the **remainder** $r$ exist and are unique, for negative $a$ too: $-7=(-2)\cdot5+3$, so $-7$ divided by $5$ leaves remainder $3$.
+::: definizione Congruenza ¦ Congruence
+$a$ e $b$ sono **congrui modulo $n$**, e si scrive $a\equiv b\pmod n$, se hanno lo stesso resto nella divisione per $n$, cioè se $n$ divide $a-b$.
+@ $a$ and $b$ are **congruent modulo $n$**, written $a\equiv b\pmod n$, if they have the same remainder on division by $n$, that is if $n$ divides $a-b$.
+:::
+::: lettura I numeri avvolti attorno a cinque posti ¦ The numbers wrapped around five places
+{{fig:spirale}}
+---
+$$\parte{c}{\{\dots,-3,\,2,\,7,\,12,\dots\}}\qquad \parte{a}{12}\equiv\parte{b}{2}\pmod{\parte{n}{5}}$$
+[n] $5$ : i posti attorno al centro, uno per ogni resto
+@ the places around the centre, one for each remainder
+[c] $2,7,12$ : una classe: i numeri sullo stesso raggio, distanti fra loro un multiplo di $5$
+@ a class: the numbers on the same ray, a multiple of $5$ apart
+[b] $2$ : il rappresentante più comodo, il resto
+@ the most convenient representative, the remainder
+[a] $12$ : un altro rappresentante della stessa classe, due giri più in fuori
+@ another representative of the same class, two turns further out
+:::
+La congruenza è un'equivalenza, e divide gli interi in $n$ classi. L'insieme delle classi si indica $\mathbb Z_n$. Con esse si calcola, perché le operazioni **rispettano** la congruenza.
+@ Congruence is an equivalence, and splits the integers into $n$ classes. The set of classes is denoted $\mathbb Z_n$. We can calculate with them, because the operations **respect** the congruence.
+::: legge Si può ridurre quando si vuole ¦ We may reduce whenever we like
+Se $a\equiv a'$ e $b\equiv b'\pmod n$, allora $a+b\equiv a'+b'$, $a-b\equiv a'-b'$, $ab\equiv a'b'$ e $a^k\equiv a'^k$ per ogni $k\ge0$.
+@ If $a\equiv a'$ and $b\equiv b'\pmod n$, then $a+b\equiv a'+b'$, $a-b\equiv a'-b'$, $ab\equiv a'b'$ and $a^k\equiv a'^k$ for every $k\ge0$.
+:::
+La regola autorizza a sostituire ogni numero con il suo resto, a ogni passo del calcolo, prima che i numeri diventino grandi. Per trovare il resto di $2024\cdot2025+2026$ modulo $7$ si riducono i tre numeri a $1,2,3$ e si calcola $1\cdot2+3=5$. Conviene anche scegliere il rappresentante più piccolo in valore assoluto, compreso quello negativo: modulo $7$ è più comodo $-1$ di $6$, perché le sue potenze si leggono a occhio, e $6^{50}\equiv(-1)^{50}=1$ senza alcun calcolo.
+@ The rule authorises us to replace every number by its remainder, at every step of the calculation, before the numbers become large. To find the remainder of $2024\cdot2025+2026$ modulo $7$ reduce the three numbers to $1,2,3$ and calculate $1\cdot2+3=5$. It is also convenient to choose the representative smallest in absolute value, negative ones included: modulo $7$ it is easier to use $-1$ than $6$, because its powers can be read at a glance, and $6^{50}\equiv(-1)^{50}=1$ without any calculation.
+Tre cose cambiano rispetto agli interi, e conviene saperle prima di sbagliare. Le prime due spariscono quando il modulo è un numero primo.
+@ Three things change with respect to the integers, and it is best to know them before making mistakes. The first two disappear when the modulus is a prime number.
+| Negli interi | Modulo $n$ | Esempio |
+@ | In the integers | Modulo $n$ | Example |
+|---|---|---|
+| $ab=0$ obbliga $a=0$ o $b=0$ | può fallire | $3\cdot4\equiv0\pmod{12}$ |
+@ | $ab=0$ forces $a=0$ or $b=0$ | may fail | $3\cdot4\equiv0\pmod{12}$ |
+| da $ca=cb$, $c\neq0$, segue $a=b$ | può fallire | $3\cdot1\equiv3\cdot5\pmod{12}$ |
+@ | from $ca=cb$, $c\neq0$, follows $a=b$ | may fail | $3\cdot1\equiv3\cdot5\pmod{12}$ |
+| gli esponenti si riducono come le basi | falso | $2^5=32\equiv2\pmod5$, e $2^0=1$ |
+@ | exponents are reduced like bases | false | $2^5=32\equiv2\pmod5$, and $2^0=1$ |
+La terza riga è l'errore più comune. L'esponente conta quante volte si moltiplica, è un numero intero vero e proprio, e segue un altro orologio: nel problema iniziale le basi si riducevano modulo $10$ e gli esponenti modulo $4$.
+@ The third row is the most common mistake. The exponent counts how many times we multiply, it is a genuine integer, and follows another clock: in the initial problem the bases were reduced modulo $10$ and the exponents modulo $4$.
+::: approfondimento Provare con il nove ¦ Casting out nines
+Un numero è congruo modulo $9$ alla somma delle sue cifre, perché $10\equiv1$ e quindi ogni potenza di dieci vale $1$. Da qui viene la **prova del nove**, insegnata per secoli ai contabili. Per controllare $347\cdot582=201\,954$ si riducono i fattori: $3+4+7=14\to5$ e $5+8+2=15\to6$. Il prodotto è $30\to3$. Il risultato: $2+0+1+9+5+4=21\to3$. Torna. La prova scopre molti errori, e ne lascia passare alcuni. Due cifre scambiate danno la stessa somma, e un errore di $9$ o di un suo multiplo è invisibile: se la prova fallisce il conto è sbagliato, se riesce il conto **può** essere giusto. È una condizione necessaria. I metodi moderni per controllare i calcoli di algebra al calcolatore usano la stessa idea con numeri primi enormi scelti a caso, e la probabilità di un errore non visto diventa piccolissima.
+@ A number is congruent modulo $9$ to the sum of its digits, because $10\equiv1$ and so every power of ten is worth $1$. From here comes **casting out nines**, taught for centuries to accountants. To check $347\cdot582=201\,954$ reduce the factors: $3+4+7=14\to5$ and $5+8+2=15\to6$. The product is $30\to3$. The result: $2+0+1+9+5+4=21\to3$. It works. The check discovers many mistakes, and lets some through. Two swapped digits give the same sum, and an error of $9$ or a multiple of it is invisible: if the check fails the calculation is wrong, if it succeeds the calculation **may** be right. It is a necessary condition. Modern methods for checking computer algebra calculations use the same idea with enormous prime numbers chosen at random, and the probability of an unseen error becomes extremely small.
+:::
+
+# dimostrazione
+**Il resto esiste ed è unico.** Fra i numeri $a-kn$ con $k$ intero ce ne sono di non negativi; sia $r$ il più piccolo, che esiste per il principio del minimo. Se fosse $r\ge n$, anche $r-n$ sarebbe nella lista, e più piccolo. Quindi $0\le r<n$. Se $a=qn+r=q'n+r'$, allora $r-r'$ è un multiplo di $n$ compreso fra $-n$ e $n$, estremi esclusi: è zero. $\square$
+@ **The remainder exists and is unique.** Among the numbers $a-kn$ with $k$ an integer some are non-negative; let $r$ be the smallest, which exists by the least number principle. If $r\ge n$, $r-n$ too would be in the list, and smaller. Hence $0\le r<n$. If $a=qn+r=q'n+r'$, then $r-r'$ is a multiple of $n$ between $-n$ and $n$, ends excluded: it is zero. $\square$
+**Le operazioni rispettano la congruenza.** Sia $a'=a+hn$ e $b'=b+kn$. Allora $a'+b'=a+b+(h+k)n$ e $a'b'=ab+(ak+bh+hkn)n$: le differenze sono multipli di $n$. Le potenze si ottengono ripetendo il prodotto, per induzione su $k$. $\square$
+@ **The operations respect congruence.** Let $a'=a+hn$ and $b'=b+kn$. Then $a'+b'=a+b+(h+k)n$ and $a'b'=ab+(ak+bh+hkn)n$: the differences are multiples of $n$. Powers are obtained by repeating the product, by induction on $k$. $\square$
+
+# esempi
+::: esempio Che giorno sarà ¦ What day it will be
+Oggi è lunedì. Che giorno sarà fra $100$ giorni? E fra $10^{20}$?
+@ Today is Monday. What day will it be in $100$ days? And in $10^{20}$?
+**La prima.** $100=14\cdot7+2$: due giorni dopo, mercoledì.
+@ **The first.** $100=14\cdot7+2$: two days later, Wednesday.
+**Le potenze di dieci.** $10\equiv3$, $10^2\equiv9\equiv2$, $10^3\equiv6\equiv-1\pmod7$. Quindi $10^6\equiv1$.
+@ **The powers of ten.** $10\equiv3$, $10^2\equiv9\equiv2$, $10^3\equiv6\equiv-1\pmod7$. Hence $10^6\equiv1$.
+**La seconda.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: di nuovo mercoledì.
+@ **The second.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: Wednesday again.
+:::
+::: esempio Divisibile per undici ¦ Divisible by eleven
+Trovare una regola di divisibilità per $11$ e applicarla a $918\,082$.
+@ Find a divisibility rule for $11$ and apply it to $918\,082$.
+**L'idea.** $10\equiv-1\pmod{11}$, quindi $10^k\equiv(-1)^k$.
+@ **The idea.** $10\equiv-1\pmod{11}$, hence $10^k\equiv(-1)^k$.
+**La regola.** Il numero è congruo alla somma delle cifre a segni alterni, partendo da destra con il più.
+@ **The rule.** The number is congruent to the sum of its digits with alternating signs, starting from the right with plus.
+**Il caso.** $2-8+0-8+1-9=-22$, multiplo di $11$. E infatti $918\,082=11\cdot83\,462$.
+@ **The case.** $2-8+0-8+1-9=-22$, a multiple of $11$. And indeed $918\,082=11\cdot83\,462$.
+:::
+::: esempio Un'equazione senza soluzioni ¦ An equation without solutions
+Mostrare che $x^2-5y^2=2$ è priva di soluzioni intere.
+@ Show that $x^2-5y^2=2$ has no integer solutions.
+**Si guarda modulo $5$.** Il termine $5y^2$ sparisce, e resta $x^2\equiv2$.
+@ **Look modulo $5$.** The term $5y^2$ disappears, and $x^2\equiv2$ remains.
+**I quadrati.** $0,1,4,9,16$ danno resti $0,1,4,4,1$. Il $2$ manca.
+@ **The squares.** $0,1,4,9,16$ leave remainders $0,1,4,4,1$. $2$ is missing.
+**La conclusione.** Nessuna coppia di interi va bene. Cinque controlli hanno escluso infiniti casi.
+@ **The conclusion.** No pair of integers works. Five checks have excluded infinitely many cases.
+:::
+Il programma cerca l'ultima cifra in tre modi, e conta i giri sull'orologio.
+@ The program looks for the last digit in three ways, and counts the loops on the clock.
+```python Resti e giri ¦ Remainders and loops
+from math import gcd
+
+print(7**2026 % 10, pow(7, 2026, 10), [1, 7, 9, 3][2026 % 4])
+
+def ⟦giri¦loops⟧(n, a):
+    ⟦visti, lunghezze¦seen, lengths⟧ = set(), []
+    for ⟦inizio¦start⟧ in range(n):
+        x, ⟦passi¦steps⟧ = ⟦inizio¦start⟧, 0
+        while x not in ⟦visti¦seen⟧:
+            ⟦visti¦seen⟧.add(x)
+            x, ⟦passi¦steps⟧ = (x + a) % n, ⟦passi¦steps⟧ + 1
+        if ⟦passi¦steps⟧:
+            ⟦lunghezze.append(passi)¦lengths.append(steps)⟧
+    return ⟦lunghezze¦lengths⟧
+
+for a in (5, 8, 9, 6):
+    print(a, ⟦giri¦loops⟧(12, a), gcd(12, a))
+print(-7 % 5, -7 // 5)
+>>> uscita
+9 9 9
+5 [12] 1
+8 [3, 3, 3, 3] 4
+9 [4, 4, 4] 3
+6 [2, 2, 2, 2, 2, 2] 6
+3 -2
+```
+L'ultima riga ricorda che in Python il resto è sempre fra $0$ e $n-1$. In C++ e in altri linguaggi `-7 % 5` vale `-2`: congruo a $3$, e diverso come numero. Molti errori nei programmi nascono da qui.
+@ The last line recalls that in Python the remainder is always between $0$ and $n-1$. In C++ and in other languages `-7 % 5` is `-2`: congruent to $3$, and different as a number. Many program bugs are born here.
+
+# errori
+::: errore Ridurre l'esponente come se fosse una base ¦ Reducing the exponent as if it were a base
+L'ultima cifra di $3^{12}$ è $1$. Riducendo l'esponente modulo $10$ si avrebbe $3^2$, che finisce per $9$. L'esponente va ridotto con la lunghezza del ciclo, che qui è $4$: $12\equiv0$, e $3^0=1$.
+@ The last digit of $3^{12}$ is $1$. Reducing the exponent modulo $10$ would give $3^2$, which ends in $9$. The exponent must be reduced with the length of the cycle, which here is $4$: $12\equiv0$, and $3^0=1$.
+:::
+::: errore Semplificare senza pensarci ¦ Cancelling without thinking
+Da $6x\equiv6\pmod{12}$ dedurre $x\equiv1$ perde $x=3,5,7,9,11$. Dividere per $c$ richiede una condizione su $c$ e $n$, che la prossima lezione precisa.
+@ Deducing $x\equiv1$ from $6x\equiv6\pmod{12}$ loses $x=3,5,7,9,11$. Dividing by $c$ requires a condition on $c$ and $n$, which the next lesson makes precise.
+:::
+::: errore Sbagliare di uno nei cicli ¦ Being off by one in cycles
+Dal lunedì $1$ al lunedì $15$ passano $14$ giorni, e i giorni elencati, estremi compresi, sono $15$. Prima di dividere si decide che cosa si sta contando.
+@ From Monday the $1$st to Monday the $15$th $14$ days pass, and the days listed, ends included, are $15$. Before dividing decide what is being counted.
+:::
+
+# esercizi
+::: esercizio Resti al volo ¦ Remainders on the fly [base]
+Calcola il resto modulo $7$ di: $50$; $-3$; $23\cdot45$; $15^{10}$.
+@ Calculate the remainder modulo $7$ of: $50$; $-3$; $23\cdot45$; $15^{10}$.
+>>> soluzione
+**I primi due.** $1$ e $4$.
+@ **The first two.** $1$ and $4$.
+---
+**Il prodotto.** $23\equiv2$, $45\equiv3$: $6$.
+@ **The product.** $23\equiv2$, $45\equiv3$: $6$.
+---
+**La potenza.** $15\equiv1$, quindi $1$.
+@ **The power.** $15\equiv1$, hence $1$.
+:::
+::: esercizio Turni di notte ¦ Night shifts [base]
+Un'infermiera fa una notte ogni $5$ giorni, e la prima cade di martedì. Fra quanti giorni farà di nuovo una notte di martedì? Lavorerà di notte in tutti i giorni della settimana?
+@ A nurse works one night every $5$ days, and the first falls on a Tuesday. After how many days will she work a night on a Tuesday again? Will she work nights on every day of the week?
+>>> soluzione
+**L'orologio.** Sette posti, passo $5$, senza divisori comuni: si toccano tutti i giorni.
+@ **The clock.** Seven places, step $5$, with no common divisors: every day is touched.
+---
+**Il ritorno.** Dopo $7$ notti, cioè $35$ giorni.
+@ **The return.** After $7$ nights, that is $35$ days.
+---
+**L'ordine.** Martedì, domenica, venerdì, mercoledì, lunedì, sabato, giovedì.
+@ **The order.** Tuesday, Sunday, Friday, Wednesday, Monday, Saturday, Thursday.
+:::
+::: esercizio Ultime cifre ¦ Last digits [medio]
+Trova l'ultima cifra di $3^{100}$ e di $2^{77}+3^{77}$, e il resto di $2^{1000}$ modulo $7$.
+@ Find the last digit of $3^{100}$ and of $2^{77}+3^{77}$, and the remainder of $2^{1000}$ modulo $7$.
+>>> soluzione
+**$3^{100}$.** Ciclo $3,9,7,1$, lungo $4$; $100\equiv0$: cifra $1$.
+@ **$3^{100}$.** Cycle $3,9,7,1$, of length $4$; $100\equiv0$: digit $1$.
+---
+**La somma.** $77\equiv1\pmod4$: $2+3=5$.
+@ **The sum.** $77\equiv1\pmod4$: $2+3=5$.
+---
+**Modulo $7$.** $2^3=8\equiv1$, ciclo lungo $3$; $1000\equiv1$: resto $2$.
+@ **Modulo $7$.** $2^3=8\equiv1$, a cycle of length $3$; $1000\equiv1$: remainder $2$.
+:::
+::: esercizio La cifra illeggibile ¦ The illegible digit [medio]
+In $5?7\,304$ una cifra è cancellata, e si sa che il numero è divisibile per $9$. Qual è? E se si sapesse che è divisibile per $11$?
+@ In $5?7\,304$ one digit is erased, and we know that the number is divisible by $9$. Which is it? And if we knew it to be divisible by $11$?
+>>> soluzione
+**Per $9$.** $5+x+7+3+0+4=19+x\equiv0$: $x=8$.
+@ **By $9$.** $5+x+7+3+0+4=19+x\equiv0$: $x=8$.
+---
+**Per $11$.** Da destra: $4-0+3-7+x-5=x-5\equiv0$: $x=5$.
+@ **By $11$.** From the right: $4-0+3-7+x-5=x-5\equiv0$: $x=5$.
+---
+**La verifica.** $587\,304=9\cdot65\,256$ e $557\,304=11\cdot50\,664$.
+@ **The check.** $587\,304=9\cdot65\,256$ and $557\,304=11\cdot50\,664$.
+:::
+::: esercizio Quanti giri ¦ How many loops [avanzato]
+Dimostra che sommando $a$ su un orologio di $n$ ore i giri sono $d$, il massimo comune divisore di $a$ e $n$, ciascuno lungo $\tfrac nd$.
+@ Prove that adding $a$ on a clock of $n$ hours the loops are $d$, the greatest common divisor of $a$ and $n$, each of length $\tfrac nd$.
+>>> soluzione
+**Quando si torna.** Da $x$, dopo $k$ passi si è a $x+ka$. Si è tornati se $n$ divide $ka$.
+@ **When we come back.** From $x$, after $k$ steps we are at $x+ka$. We are back if $n$ divides $ka$.
+---
+**Si divide per $d$.** Siano $n=dn'$ e $a=da'$, con $a'$ e $n'$ senza divisori comuni. $n\mid ka$ equivale a $n'\mid ka'$, e quindi a $n'\mid k$.
+@ **Divide by $d$.** Let $n=dn'$ and $a=da'$, with $a'$ and $n'$ without common divisors. $n\mid ka$ is equivalent to $n'\mid ka'$, and hence to $n'\mid k$.
+---
+**La lunghezza.** Il primo $k$ positivo è $n'=\tfrac nd$, uguale per ogni partenza $x$.
+@ **The length.** The first positive $k$ is $n'=\tfrac nd$, the same for every start $x$.
+---
+**Il numero.** I giri sono disgiunti e coprono le $n$ ore: ce ne sono $n:\tfrac nd=d$. $\square$
+@ **The number.** The loops are disjoint and cover the $n$ hours: there are $n:\tfrac nd=d$ of them. $\square$
+:::
+
+# domande
+::: domanda Congrui o no ¦ Congruent or not
+Quale congruenza è vera?
+@ Which congruence is true?
+( ) $25\equiv11\pmod6$ | La differenza è $14$, che $6$ lascia con resto.
+@ $25\equiv11\pmod6$ | The difference is $14$, which leaves a remainder on division by $6$.
+(x) $25\equiv-11\pmod6$ | La differenza è $36$, multiplo di $6$.
+@ $25\equiv-11\pmod6$ | The difference is $36$, a multiple of $6$.
+( ) $25\equiv5\pmod6$ | $25$ dà resto $1$.
+@ $25\equiv5\pmod6$ | $25$ leaves remainder $1$.
+:::
+::: domanda Un prodotto nullo ¦ A zero product
+Modulo $15$ vale $6\cdot10\equiv0$. Che cosa se ne conclude?
+@ Modulo $15$ we have $6\cdot10\equiv0$. What do we conclude?
+( ) Che $6\equiv0$ oppure $10\equiv0$. | Negli interi sarebbe così; modulo $15$ entrambi sono diversi da zero.
+@ That $6\equiv0$ or $10\equiv0$. | In the integers it would be so; modulo $15$ both are different from zero.
+( ) Che c'è un errore di calcolo. | $60=4\cdot15$: il conto è giusto.
+@ That there is a calculation mistake. | $60=4\cdot15$: the calculation is right.
+(x) Che un prodotto può annullarsi anche con fattori non nulli. | $6$ porta il fattore $3$, $10$ il fattore $5$.
+@ That a product can vanish even with non-zero factors. | $6$ brings the factor $3$, $10$ the factor $5$.
+:::
+::: domanda Dove si riduce ¦ Where to reduce
+Per calcolare $38^{50}$ modulo $9$ si può:
+@ To calculate $38^{50}$ modulo $9$ we can:
+(x) Sostituire $38$ con $2$ e poi cercare il ciclo di $2^k$. | $38\equiv2$, e il ciclo delle potenze di $2$ modulo $9$ è lungo $6$.
+@ Replace $38$ by $2$ and then look for the cycle of $2^k$. | $38\equiv2$, and the cycle of the powers of $2$ modulo $9$ has length $6$.
+( ) Sostituire $50$ con $5$, il suo resto modulo $9$. | $2^{50}\equiv4$, mentre $2^5\equiv5$.
+@ Replace $50$ by $5$, its remainder modulo $9$. | $2^{50}\equiv4$, whereas $2^5\equiv5$.
+( ) Soltanto calcolare la potenza per intero. | Si può ridurre a ogni passo.
+@ Only calculate the power in full. | We can reduce at every step.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $a\equiv b\pmod n$ se $n$ divide $a-b$: stesso posto sull'orologio.
+@ $a\equiv b\pmod n$ if $n$ divides $a-b$: same place on the clock.
+- Somme, prodotti e potenze si calcolano riducendo le basi quando si vuole.
+@ Sums, products and powers are calculated by reducing the bases whenever we like.
+- Gli esponenti seguono un altro orologio, lungo quanto il ciclo delle potenze.
+@ Exponents follow another clock, as long as the cycle of the powers.
+- Un'equazione impossibile modulo $n$ è impossibile fra gli interi.
+@ An equation impossible modulo $n$ is impossible among the integers.
+:::
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2).
+@ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2).
+**Dopo questa lezione**: [Congruenze e inversi](unit:aritmetica-modulare-2).
+@ **After this lesson**: [Congruences and inverses](unit:aritmetica-modulare-2).
+**Per approfondire**: H. Davenport, *Aritmetica superiore*; G. H. Hardy e E. M. Wright, *An Introduction to the Theory of Numbers*.
+@ **Further reading**: H. Davenport, *The Higher Arithmetic*; G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*.

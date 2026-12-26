@@ -1,0 +1,17 @@
+{
+ "Senza staccare la matita": "Without lifting the pencil",
+ "nodi con un numero dispari di archi": "nodes with an odd number of edges",
+ "archi usati": "edges used",
+ "{0} su {1}": "{0} of {1}",
+ "Impossibile: {0} nodi hanno un numero dispari di archi, e possono essere soltanto due, la partenza e l’arrivo.": "Impossible: {0} nodes have an odd number of edges, and only two can, the start and the finish.",
+ "Impossibile: gli archi stanno in parti separate del disegno.": "Impossible: the edges lie in separate parts of the drawing.",
+ "Usati tutti gli archi: si parte da un nodo dispari e si finisce nell’altro.": "All edges used: the route starts at one odd node and ends at the other.",
+ "Usati tutti gli archi, e si è tornati al punto di partenza.": "All edges used, and the route is back where it started.",
+ "Il numero accanto a ogni nodo conta i suoi archi. Vai avanti e guarda la matita.": "The number beside each node counts its edges. Step forward and watch the pencil.",
+ "!nessuno": "none",
+ "!percorso": "route",
+ "qui": null,
+ "attesa": null,
+ "scelto": null,
+ "preso": null
+}
