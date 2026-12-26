@@ -84,7 +84,7 @@ export function apri(q) {
                     ? 'Nessuna riga contiene questo indirizzo: senza una via predefinita il pacchetto si ferma qui.'
                     : adatte.length === 1
                       ? `Una sola riga contiene ${ip}: decide lei.`
-                      : `Contengono ${ip} ${adatte.length} righe. Vince quella con più bit fissati, ${reteDi(T[scelta].rete).L}.`
+                      : `${adatte.length} righe contengono ${ip}. Vince quella con più bit fissati, ${reteDi(T[scelta].rete).L}.`
         };
     }
     return {
