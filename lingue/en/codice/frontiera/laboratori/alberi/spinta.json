@@ -10,7 +10,7 @@
  "errori rimasti, e l’alberello che viene dopo": "errors left, and the small tree that comes next",
  "punti visti": "points seen",
  "punti nuovi": "new points",
- "Dopo {0} correzioni resta ancora qualcosa da imparare.": "After {0} corrections there is still something to learn.",
- "Dopo {0} correzioni l’errore sui punti nuovi tocca il minimo: è il momento di fermarsi.": "After {0} corrections the error on the new points reaches its minimum: it is time to stop.",
- "Dopo {0} correzioni gli alberelli inseguono il rumore: il minimo era a {1}.": "After {0} corrections the small trees chase the noise: the minimum was at {1}."
+ "Al passo {0} resta ancora qualcosa da imparare.": "At step {0} there is still something to learn.",
+ "Al passo {0} l’errore sui punti nuovi tocca il minimo: è il momento di fermarsi.": "At step {0} the error on the new points reaches its minimum: it is time to stop.",
+ "Al passo {0} gli alberelli inseguono il rumore: il minimo era a {1}.": "At step {0} the small trees chase the noise: the minimum was at {1}."
 }

@@ -18,5 +18,6 @@
  "È la domanda migliore fra tutte: guadagno {0}.": "It is the best question of all: gain {0}.",
  "«{0}» fino a {1}? La risposta toglie {2} di disordine; il massimo possibile, con una domanda sola, è {3}.": "“{0}” up to {1}? The answer removes {2} of disorder; the most possible, with a single question, is {3}.",
  "!soglia": "threshold",
- "!guadagno": "gain"
+ "!guadagno": "gain",
+ "{0} e {1}": "{0} and {1}"
 }

@@ -195,6 +195,14 @@ export function visita(lista, f, dentro = false) {
         }
     }
 }
+/** La prima voce di una coppia dentro `conti([…])`, cioè il nome di un numero mostrato da un laboratorio. */
+function voceDiConto(s, da) {
+    const inizio = s.lastIndexOf('conti([', da);
+    if (inizio < 0 || !/\[$/.test(s.slice(inizio, da).trimEnd())) return false;
+    let aperte = 0;
+    for (const c of s.slice(inizio + 'conti('.length, da)) aperte += (c === '[') - (c === ']');
+    return aperte === 2;
+}
 /** Una parola sola in minuscolo può essere un testo («stazione», «stazioni») o il nome di una cosa del programma. È un
  * testo quando sta dentro un modello, accanto a un «+», in un ramo di «? :» o nel campo che porta un nome da mostrare, e
  * nessuno la confronta o la usa come indice. */
@@ -204,6 +212,13 @@ export function parolaMostrata(s, p, dentro) {
         dopo = s.slice(p.a, p.a + 8).trimStart();
     // il nome di un cursore, di un bottone, di una casella
     if (/\b(corsa|pulsante|casella|scelta)\($/.test(prima)) return true;
+    // la voce di un conto, la scritta di un disegno, un nome in un elenco di nomi, il ripiego di un elenco vuoto
+    if (
+        voceDiConto(s, p.da) ||
+        /\bsv\(\s*'text',\s*\{[^{}]*\},$/.test(s.slice(Math.max(0, p.da - 240), p.da).trimEnd())
+    )
+        return true;
+    if (/\bnomi\s*:[^:;{}]*\[[^\]]*$/.test(prima) || /\.join\([^()]*\)\s*(\|\||:)$/.test(prima)) return true;
     if (/([=!]=|\bcase|\bin|\[|\(|,|\{)$/.test(prima) || /^([=!]=|in\b)/.test(dopo)) return false;
     if (dentro || /\+$/.test(prima) || /^\+/.test(dopo) || /\?$/.test(prima)) return true;
     return (

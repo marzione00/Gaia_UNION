@@ -10,5 +10,6 @@
  "Questa nuvola è quasi tonda: ogni direzione dà un’ombra lunga circa uguale, e nessun asse merita di essere preferito.": "This cloud is almost round: every direction gives a shadow of about the same length, and no axis deserves to be preferred.",
  "Ecco l’ombra più lunga: tiene {0} della varianza, e i fili verso l’asse sono i più corti possibile.": "Here is the longest shadow: it keeps {0} of the variance, and the threads to the axis are the shortest possible.",
  "A {0}° l’ombra tiene {1} della varianza. Gira l’asse: ciò che l’ombra guadagna lo perdono i fili.": "At {0}° the shadow keeps {1} of the variance. Turn the axis: what the shadow gains the threads lose.",
- "!direzione": "direction"
+ "!direzione": "direction",
+ "{0} a {1}°": "{0} at {1}°"
 }

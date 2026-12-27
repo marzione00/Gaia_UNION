@@ -62,7 +62,7 @@ export function apri(q) {
                         ? 'ancora nessun caso'
                         : MODI[i][0] === 'cambia'
                           ? `${percento(prove[i][estrazioni - 1], 2)}, da estrazioni legate fra loro`
-                          : `${percento(prove[i][estrazioni - 1], 2)}, come ${numero(contano[i].efficaci, 0)} casi buoni`
+                          : `${percento(prove[i][estrazioni - 1], 2)}, casi buoni equivalenti: ${numero(contano[i].efficaci, 0)}`
                 ]),
                 ['prodotti per la risposta esatta', `${ordinata.voci} eliminando, ${piena * R.length} elencando`]
             ]);
@@ -100,7 +100,7 @@ export function apri(q) {
                 frase:
                     prove[0][estrazioni - 1] === null
                         ? `Dopo ${estrazioni} estrazioni nessun caso è andato d’accordo con gli indizi: chi scarta non può ancora rispondere.`
-                        : `«${nome(conf.chiede)}» dati gli indizi: ${percento(vero, 1)}. Chi scarta tiene ${contano[0].tenuti} casi su ${estrazioni}; gli altri usano ogni estrazione.`
+                        : `«${nome(conf.chiede)}» dati gli indizi: ${percento(vero, 1)}. Casi tenuti da chi scarta: ${contano[0].tenuti} su ${estrazioni}; gli altri usano ogni estrazione.`
             };
         },
         riparti() {

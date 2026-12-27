@@ -11,5 +11,7 @@
  "Nel punto toccato votano {0}: {1} per «{2}», {3} per «{4}».": "At the point tapped {0} vote: {1} for “{2}”, {3} for “{4}”.",
  "Con un vicino solo ogni punto comanda attorno a sé, anche quello sbagliato. Tocca il piano per vedere chi vota.": "With a single neighbour every point rules around itself, even the wrong one. Tap the plane to see who votes.",
  "Con {0} vicini il confine diventa più liscio. Tocca il piano per vedere chi vota.": "With {0} neighbours the border becomes smoother. Tap the plane to see who votes.",
- "!votante": null
+ "!votante": null,
+ "{0} a {1}": "{0} to {1}",
+ "!nessuno": "none"
 }

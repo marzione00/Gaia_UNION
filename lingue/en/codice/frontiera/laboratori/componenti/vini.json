@@ -23,5 +23,6 @@
  "!cinque": null,
  "!uno": null,
  "!componente": "component",
- "!componenti": "components"
+ "!componenti": "components",
+ "{0} e {1}": "{0} and {1}"
 }

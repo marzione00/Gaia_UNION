@@ -13,5 +13,6 @@
  "Sorpresa media {0}. Ogni risposta pesa quanto era ritenuta improbabile: poche certezze sbagliate costano molto.": "Mean surprise {0}. Every answer weighs as much as it was thought improbable: a few wrong certainties cost a lot.",
  "!ripidezza": "steepness",
  "!due": null,
- "!uno": null
+ "!uno": null,
+ "!coefficienti": "coefficients"
 }

@@ -19,5 +19,7 @@
  "!tono": null,
  " usato": null,
  "!ritocco": "touch",
- "!ritocchi": "touches"
+ "!ritocchi": "touches",
+ "!nessuna": "none",
+ "!originale": "original"
 }

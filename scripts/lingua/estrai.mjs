@@ -26,6 +26,8 @@ export function mostrabile(t) {
     const n = (t.replace(/<[^>]*>/g, ' ') + (letti ? ' ' + letti : ''))
         .replace(/\{\d+\}/g, ' ')
         .replace(/&[a-z]+;/g, ' ');
+    // Due valori uniti da una parola di una lettera sola, come «{0} e {1}» o «{0} a {1}°», sono un testo.
+    if (/\{\d+\}[%°)]? [aeoè] \{\d+\}/.test(t)) return true;
     if (!/[A-Za-zÀ-ÿ]{2}/.test(n)) return false;
     if (/gl_|\bvec[234]\b|precision (high|medium)p|#version|void main/.test(t)) return false;
     if (/^(#|\.\/|\.\.\/|https?:|assets\/|content\/|materials\/|vendor\/|data:|M[\d. -]+)/.test(t.trim())) return false;

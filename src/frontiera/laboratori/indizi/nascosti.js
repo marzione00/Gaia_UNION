@@ -124,7 +124,7 @@ export function apri(q) {
                 frase:
                     sei < 0.21
                         ? 'Un dado truccato così poco somiglia a quello onesto: i lanci dicono quasi nulla, e la probabilità resta vicina a metà.'
-                        : `Una serie di 6 alza il sospetto, e i lanci venuti dopo correggono i dubbi: con tutti i ${visti} visti si indovina il dado ${C.giusteDopo} volte.`
+                        : `Una serie di 6 alza il sospetto, e i lanci venuti dopo correggono i dubbi. Con il senno di poi, dadi indovinati: ${C.giusteDopo} su ${visti}.`
             };
         },
         riparti() {

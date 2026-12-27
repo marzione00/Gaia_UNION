@@ -92,5 +92,6 @@
  "della {0}": "{0}",
  "da {0} a {1} UA": "from {0} to {1} AU",
  "da {0} a {1} s": "from {0} to {1} s",
- " nm": null
+ " nm": null,
+ "{0} e {1} UA": "{0} and {1} AU"
 }

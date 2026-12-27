@@ -14,5 +14,9 @@
  "falsi allarmi": "false alarms",
  "Con questi costi la soglia {0} è la più conveniente.": "With these costs the threshold {0} is the cheapest.",
  "Di chi viene dichiarato, {0} lo merita. Restano fuori {1} casi su {2}.": "Of those declared, {0} deserve it. {1} cases out of {2} are left out.",
- "!soglia": "threshold"
+ "!soglia": "threshold",
+ "!malati": "ill",
+ "!sani": "healthy",
+ "!precisione": "precision",
+ "!richiamo": "recall"
 }

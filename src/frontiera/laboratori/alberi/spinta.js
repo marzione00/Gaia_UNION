@@ -98,10 +98,10 @@ export function apri(q) {
                 bene: passi === migliore,
                 frase:
                     passi < migliore
-                        ? `Dopo ${passi} correzioni resta ancora qualcosa da imparare.`
+                        ? `Al passo ${passi} resta ancora qualcosa da imparare.`
                         : passi === migliore
-                          ? `Dopo ${passi} correzioni l’errore sui punti nuovi tocca il minimo: è il momento di fermarsi.`
-                          : `Dopo ${passi} correzioni gli alberelli inseguono il rumore: il minimo era a ${migliore}.`
+                          ? `Al passo ${passi} l’errore sui punti nuovi tocca il minimo: è il momento di fermarsi.`
+                          : `Al passo ${passi} gli alberelli inseguono il rumore: il minimo era a ${migliore}.`
             };
         },
         riparti() {

@@ -86,7 +86,7 @@ export function apri(q) {
                     ...assi(P, { segni: [0.2, 0.4, 0.5, 0.6, 0.8, 1], scrivi: v => percento(v, 0) })
                 ],
                 alto: 214,
-                frase: `Etichette tirate a sorte: nessuna regola può indovinare più di metà delle volte. Scegliendo le ${tenute} colonne migliori su ${numero(colonne, 0)} prima dell’esame, il risultato apparente è ${percento(media(furbe), 0)}.`
+                frase: `Etichette tirate a sorte: nessuna regola può indovinare più di metà delle volte. Scegliendo prima dell’esame le colonne migliori, ${tenute} su ${numero(colonne, 0)}, il risultato apparente è ${percento(media(furbe), 0)}.`
             };
         },
         riparti() {

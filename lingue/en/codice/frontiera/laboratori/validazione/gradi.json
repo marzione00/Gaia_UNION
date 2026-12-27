@@ -20,5 +20,6 @@
  "Grado {0}: sui punti visti va meglio di prima, sui punti nuovi peggio. La curva sta imparando il rumore.": "Degree {0}: on the points seen it does better than before, on the new points worse. The curve is learning the noise.",
  "!uno": null,
  "!due": null,
- "!tre": null
+ "!tre": null,
+ "!coefficienti": "coefficients"
 }

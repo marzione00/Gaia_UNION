@@ -79,7 +79,7 @@ export function apri(q) {
             q.conti([
                 ['somma dei quadrati delle distanze', numero(S.inerzia, 1)],
                 ['alla fine di questa partenza', numero(K.inerzia, 1)],
-                [`la più bassa fra ${fatte.length} partenze`, numero(record, 1)],
+                [`la più bassa, partenze provate: ${fatte.length}`, numero(record, 1)],
                 ['punti per gruppo', K.centri.map((_, m) => S.gruppi.filter(g => g === m).length).join('; ')]
             ]);
             return {

@@ -2,6 +2,7 @@
 
 from .banco import banco, dopo, fine
 from .laboratori_algoritmi import TUTTI as SUGLI_ALGORITMI
+from .laboratori_apprendimento import TUTTI as DI_APPRENDIMENTO
 from .laboratori_sistemi import TUTTI as SUI_SISTEMI
 from .laboratori_software import TUTTI as DI_SOFTWARE
 from .laboratori_statistica import TUTTI as DI_STATISTICA
@@ -588,4 +589,5 @@ TUTTI = [
     *DI_TEORICA,
     *DI_SOFTWARE,
     *DI_STATISTICA,
+    *DI_APPRENDIMENTO,
 ]
