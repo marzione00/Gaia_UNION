@@ -27,7 +27,8 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
-  # Two halves side by side: the labs of the frontier grow with every new sector, and alone fill most of the time.
+  # Side by side: the labs of the frontier grow with every new sector, so they are shared out (GAIA_LABORATORI=1/2 is the
+  # first of two shares). When a share comes near the limit, one more line is enough.
   browser:
     needs: build
     runs-on: ubuntu-latest
@@ -36,12 +37,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - half: site
+          - share: site
             suites: atlas leggera inglese frontiera
             parts: sito,ammasso
-          - half: labs
+          - share: labs-1
             suites: frontiera
             parts: giri
+            labs: 1/2
+          - share: labs-2
+            suites: frontiera
+            parts: giri
+            labs: 2/2
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -59,12 +65,13 @@ jobs:
       - name: Atlas, light edition, English edition and frontier in Chromium
         env:
           GAIA_PARTI: ${{ matrix.parts }}
+          GAIA_LABORATORI: ${{ matrix.labs }}
         run: npm run collaudo -- ${{ matrix.suites }}
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-report-${{ matrix.half }}
+          name: browser-report-${{ matrix.share }}
           path: qa-collaudo
           retention-days: 7
   # WebKit is the engine of Safari. A failure here is reported and leaves the deployment alone: the package comes from

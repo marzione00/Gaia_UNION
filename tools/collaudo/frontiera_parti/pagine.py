@@ -1,6 +1,7 @@
 """Le pagine della frontiera nella versione leggera: l'elenco, le mappe disegnate, una lezione con i suoi comandi."""
 
 import os
+import re
 
 from comune import attendi
 
@@ -166,15 +167,20 @@ async def ritorno(v):
 
 async def giro(browser, nome, lingua, vista):
     """Tutto ciò che la versione leggera mostra della frontiera, laboratori compresi. Con GAIA_LABORATORI si aprono
-    soltanto quelli nominati."""
+    soltanto quelli nominati, oppure una parte di tutti: 1/2 è la prima metà, e porta con sé le altre pagine."""
     v = await Visita.apre(browser, nome, lingua, vista)
-    scelti = [x for x in os.environ.get('GAIA_LABORATORI', '').split(',') if x]
-    if not scelti:
+    richiesta = os.environ.get('GAIA_LABORATORI', '')
+    if parte := re.fullmatch(r'(\d+)/(\d+)', richiesta):
+        quale, parti = int(parte[1]) - 1, int(parte[2])
+        prove, pagine = laboratori.TUTTI[quale::parti], quale == 0
+    else:
+        nomi = [x for x in richiesta.split(',') if x]
+        prove, pagine = [p for p in laboratori.TUTTI if not nomi or p.__name__ in nomi], not nomi
+    if pagine:
         await elenco(v)
-    for prova in laboratori.TUTTI:
-        if not scelti or prova.__name__ in scelti:
-            await prova(v)
-    if not scelti:
+    for prova in prove:
+        await prova(v)
+    if pagine:
         await lezione(v)
         await ritorno(v)
     await v.chiudi()
