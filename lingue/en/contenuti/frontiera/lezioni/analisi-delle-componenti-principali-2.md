@@ -82,7 +82,7 @@ The pictures found on three hundred digits rebuild almost equally well two hundr
 **How many at most.** The components with variance are at most $\min(p,\,n-1)$. For the digits seven eigenvalues are zero: there are squares that are always white.
 
 ::: approfondimento Faces made of faces
-In $1987$ Lawrence Sirovich and Michael Kirby showed that a hundred numbers are enough to rebuild well the photograph of a face; four years later Matthew Turk and Alex Pentland used those doses to recognise people. The basic pictures looked like ghosts, and were called *eigenfaces*. The method soon showed an instructive flaw: the first components described the **light**, from the right or from the left, more than the identity. The largest variance was the one that mattered least.
+In $1987$ Lawrence Sirovich and Michael Kirby showed that about forty numbers are enough to rebuild well the photograph of a face; four years later Matthew Turk and Alex Pentland used those doses to recognise people. The basic pictures looked like ghosts, and were called *eigenfaces*. The method soon showed an instructive flaw: the first components described the **light**, from the right or from the left, more than the identity. The largest variance was the one that mattered least.
 :::
 
 ## The proofs {#dimostrazione}

@@ -85,7 +85,7 @@ Sostituendo, la regola diventa $f(x)=\sum_i\alpha_iy_i\,(x_i\cdot x)+b$. I dati 
 | classi separate | coefficienti senza fine | una soluzione sola |
 
 ::: approfondimento Mosca, 1963
-Vladimir Vapnik e Aleksej Červonenkis lavoravano all'Istituto di scienze del controllo di Mosca quando, all'inizio degli anni sessanta, descrissero il confine con il margine più largo. L'idea rimase quasi ignota in Occidente. Negli stessi anni cercavano una risposta a una domanda più generale: quando l'errore sui dati visti dice qualcosa di quello futuro? La loro misura della ricchezza di una famiglia di modelli, la dimensione VC, è un pilastro della teoria. La strada larga divenne famosa trent'anni dopo, quando Vapnik lavorava negli Stati Uniti e il metodo sfidò le reti neurali nella lettura dei codici postali.
+Vladimir Vapnik e Aleksej Červonenkis lavoravano nel laboratorio di Aleksandr Lerner, all'Istituto di scienze del controllo di Mosca, quando, all'inizio degli anni sessanta, descrissero il confine con il margine più largo. L'idea rimase quasi ignota in Occidente. Negli stessi anni cercavano una risposta a una domanda più generale: quando l'errore sui dati visti dice qualcosa di quello futuro? La loro misura della ricchezza di una famiglia di modelli, la dimensione VC, è un pilastro della teoria. La strada larga divenne famosa trent'anni dopo, quando Vapnik lavorava negli Stati Uniti e il metodo sfidò le reti neurali nella lettura dei codici postali.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

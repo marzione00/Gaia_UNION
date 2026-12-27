@@ -85,7 +85,7 @@ Asking for $m$ neighbours serves to break the bridges: two stones in a ford have
 | work | $nk$ per round | $n^2$ distances | $n^2$, less with an index |
 
 ::: approfondimento The tree of life, and a prize after eighteen years
-In the sixties Robert Sokal and Peter Sneath proposed classifying living beings by counting the similarities and merging the most similar: average linkage was born there, for biology. Today's evolutionary trees use more refined methods, because species that change at different speeds fool the distances. The density method, DBSCAN, is of $1996$, the work of Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu. In $2014$ it received a prize for having stood the test of time: with geographical data, where groups have the shapes of rivers and roads, it is still among the first to try.
+At the end of the fifties Robert Sokal, first with Charles Michener and then with Peter Sneath, proposed classifying living beings by counting the similarities and merging the most similar: average linkage was born there, for biology. Today's evolutionary trees use more refined methods, because species that change at different speeds fool the distances. The density method, DBSCAN, is of $1996$, the work of Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu. In $2014$ it received a prize for having stood the test of time: with geographical data, where groups have the shapes of rivers and roads, it is still among the first to try.
 :::
 
 ## The proofs {#dimostrazione}

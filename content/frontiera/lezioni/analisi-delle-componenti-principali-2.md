@@ -82,7 +82,7 @@ Le figure trovate su trecento cifre ricostruiscono quasi altrettanto bene duecen
 **Quante al massimo.** Le componenti con varianza sono al più $\min(p,\,n-1)$. Per le cifre sette autovalori sono nulli: ci sono quadretti sempre bianchi.
 
 ::: approfondimento Facce fatte di facce
-Nel $1987$ Lawrence Sirovich e Michael Kirby mostrarono che cento numeri bastano per ricostruire bene la fotografia di un volto; quattro anni dopo Matthew Turk e Alex Pentland usarono quelle dosi per riconoscere le persone. Le figure di base sembravano fantasmi, e furono chiamate *autovolti*. Il metodo mostrò presto un difetto istruttivo: le prime componenti descrivevano la **luce**, da destra o da sinistra, più che l'identità. La varianza maggiore era quella che interessava di meno.
+Nel $1987$ Lawrence Sirovich e Michael Kirby mostrarono che una quarantina di numeri basta per ricostruire bene la fotografia di un volto; quattro anni dopo Matthew Turk e Alex Pentland usarono quelle dosi per riconoscere le persone. Le figure di base sembravano fantasmi, e furono chiamate *autovolti*. Il metodo mostrò presto un difetto istruttivo: le prime componenti descrivevano la **luce**, da destra o da sinistra, più che l'identità. La varianza maggiore era quella che interessava di meno.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

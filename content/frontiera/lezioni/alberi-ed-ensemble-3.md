@@ -81,7 +81,7 @@ Qui $\sigma^2$ è la varianza di un albero e $\rho$ la correlazione fra due albe
 | scelte da fare | quanto potare | $m$, e abbastanza alberi |
 
 ::: approfondimento Vox populi
-Nel $1907$ Francis Galton raccolse i biglietti di una gara alla fiera del bestiame di Plymouth: $787$ persone avevano stimato il peso di un bue macellato. La stima di mezzo era $1207$ libbre, il peso $1198$. Galton, scettico verso il giudizio della gente comune, ne fu colpito e lo scrisse. Nel $1996$ Leo Breiman ne fece un metodo per i modelli instabili. L'idea di sorteggiare anche le misure venne da Tin Kam Ho nel $1995$, e nel $2001$ Breiman unì le due cose nelle foreste casuali di oggi.
+Nel $1907$ Francis Galton studiò i biglietti di una gara alla fiera del bestiame di Plymouth: $787$ persone avevano guardato un bue e stimato quanto avrebbe pesato una volta macellato. La stima di mezzo era $1207$ libbre, il peso $1198$. Galton, scettico verso il giudizio della gente comune, ne fu colpito e lo scrisse. Nel $1996$ Leo Breiman ne fece un metodo per i modelli instabili. L'idea di sorteggiare anche le misure venne da Tin Kam Ho nel $1995$, e nel $2001$ Breiman unì le due cose nelle foreste casuali di oggi.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

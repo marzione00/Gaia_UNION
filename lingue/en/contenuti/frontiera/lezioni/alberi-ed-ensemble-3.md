@@ -81,7 +81,7 @@ Here $\sigma^2$ is the variance of one tree and $\rho$ the correlation between t
 | choices to make | how much to prune | $m$, and enough trees |
 
 ::: approfondimento Vox populi
-In $1907$ Francis Galton collected the tickets of a competition at the cattle fair in Plymouth: $787$ people had estimated the weight of a slaughtered ox. The middle estimate was $1207$ pounds, the weight $1198$. Galton, sceptical about the judgement of ordinary people, was struck by it and wrote so. In $1996$ Leo Breiman made it a method for unstable models. The idea of drawing the measurements at random too came from Tin Kam Ho in $1995$, and in $2001$ Breiman joined the two in today's random forests.
+In $1907$ Francis Galton studied the tickets of a competition at the cattle fair in Plymouth: $787$ people had looked at an ox and estimated how much it would weigh once slaughtered. The middle estimate was $1207$ pounds, the weight $1198$. Galton, sceptical about the judgement of ordinary people, was struck by it and wrote so. In $1996$ Leo Breiman made it a method for unstable models. The idea of drawing the measurements at random too came from Tin Kam Ho in $1995$, and in $2001$ Breiman joined the two in today's random forests.
 :::
 
 ## The proofs {#dimostrazione}

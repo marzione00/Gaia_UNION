@@ -143,10 +143,10 @@ def inertia(group):
 
 trials = []
 first, others = points[0], points[1:]
-for quanti in range(len(others)):
-    for con in combinations(others, quanti):
-        a = [first, *con]
-        b = [p for p in others if p not in con]
+for how_many in range(len(others)):
+    for chosen in combinations(others, how_many):
+        a = [first, *chosen]
+        b = [p for p in others if p not in chosen]
         trials.append((inertia(a) + inertia(b), a, b))
 trials.sort()
 print(len(trials), "divisions;", f"total {inertia(points):.2f}")

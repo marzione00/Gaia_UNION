@@ -148,10 +148,10 @@ def ⟦inerzia¦inertia⟧(⟦gruppo¦group⟧):
 
 ⟦prove¦trials⟧ = []
 ⟦primo, altri¦first, others⟧ = ⟦punti¦points⟧[0], ⟦punti¦points⟧[1:]
-for quanti in range(len(⟦altri¦others⟧)):
-    for con in combinations(⟦altri¦others⟧, quanti):
-        a = [⟦primo¦first⟧, *con]
-        b = [p for p in ⟦altri¦others⟧ if p not in con]
+for ⟦quanti¦how_many⟧ in range(len(⟦altri¦others⟧)):
+    for ⟦scelti¦chosen⟧ in combinations(⟦altri¦others⟧, ⟦quanti¦how_many⟧):
+        a = [⟦primo¦first⟧, *⟦scelti¦chosen⟧]
+        b = [p for p in ⟦altri¦others⟧ if p not in ⟦scelti¦chosen⟧]
         ⟦prove¦trials⟧.append((⟦inerzia¦inertia⟧(a) + ⟦inerzia¦inertia⟧(b), a, b))
 ⟦prove¦trials⟧.sort()
 print(len(⟦prove¦trials⟧), "⟦divisioni¦divisions⟧;", f"⟦totale¦total⟧ {⟦inerzia¦inertia⟧(⟦punti¦points⟧):.2f}")

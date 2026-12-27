@@ -85,7 +85,7 @@ Substituting, the rule becomes $f(x)=\sum_i\alpha_iy_i\,(x_i\cdot x)+b$. The dat
 | separated classes | endless coefficients | a single solution |
 
 ::: approfondimento Moscow, 1963
-Vladimir Vapnik and Alexey Chervonenkis were working at the Institute of Control Sciences in Moscow when, at the beginning of the sixties, they described the border with the widest margin. The idea remained almost unknown in the West. In the same years they were looking for an answer to a more general question: when does the error on the data seen say something about the future one? Their measure of the richness of a family of models, the VC dimension, is a pillar of the theory. The wide road became famous thirty years later, when Vapnik was working in the United States and the method challenged neural networks in reading postal codes.
+Vladimir Vapnik and Alexey Chervonenkis were working in the laboratory of Aleksandr Lerner, at the Institute of Control Sciences in Moscow, when, at the beginning of the sixties, they described the border with the widest margin. The idea remained almost unknown in the West. In the same years they were looking for an answer to a more general question: when does the error on the data seen say something about the future one? Their measure of the richness of a family of models, the VC dimension, is a pillar of the theory. The wide road became famous thirty years later, when Vapnik was working in the United States and the method challenged neural networks in reading postal codes.
 :::
 
 ## The proofs {#dimostrazione}

@@ -85,7 +85,7 @@ Chiedere $m$ vicini serve a rompere i ponti: due pietre in un guado hanno pochi 
 | lavoro | $nk$ a giro | $n^2$ distanze | $n^2$, meno con un indice |
 
 ::: approfondimento L'albero della vita, e un premio dopo diciotto anni
-Negli anni sessanta Robert Sokal e Peter Sneath proposero di classificare gli esseri viventi contando le somiglianze e fondendo i più simili: il legame medio nacque lì, per la biologia. Gli alberi evolutivi di oggi usano metodi più raffinati, perché specie che cambiano a velocità diverse ingannano le distanze. Il metodo della densità, DBSCAN, è del $1996$, opera di Martin Ester, Hans-Peter Kriegel, Jörg Sander e Xiaowei Xu. Nel $2014$ ricevette un premio per avere retto alla prova del tempo: con dati geografici, dove i gruppi hanno le forme dei fiumi e delle strade, resta fra i primi da provare.
+Alla fine degli anni cinquanta Robert Sokal, prima con Charles Michener e poi con Peter Sneath, propose di classificare gli esseri viventi contando le somiglianze e fondendo i più simili: il legame medio nacque lì, per la biologia. Gli alberi evolutivi di oggi usano metodi più raffinati, perché specie che cambiano a velocità diverse ingannano le distanze. Il metodo della densità, DBSCAN, è del $1996$, opera di Martin Ester, Hans-Peter Kriegel, Jörg Sander e Xiaowei Xu. Nel $2014$ ricevette un premio per avere retto alla prova del tempo: con dati geografici, dove i gruppi hanno le forme dei fiumi e delle strade, resta fra i primi da provare.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

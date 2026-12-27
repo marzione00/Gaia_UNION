@@ -144,9 +144,9 @@ def inerzia(gruppo):
 prove = []
 primo, altri = punti[0], punti[1:]
 for quanti in range(len(altri)):
-    for con in combinations(altri, quanti):
-        a = [primo, *con]
-        b = [p for p in altri if p not in con]
+    for scelti in combinations(altri, quanti):
+        a = [primo, *scelti]
+        b = [p for p in altri if p not in scelti]
         prove.append((inerzia(a) + inerzia(b), a, b))
 prove.sort()
 print(len(prove), "divisioni;", f"totale {inerzia(punti):.2f}")
