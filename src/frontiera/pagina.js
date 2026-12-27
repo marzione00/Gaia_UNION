@@ -5,7 +5,7 @@
 import { escapeHtml } from '../book/markdown.js';
 import { html } from '../ui/html.js';
 import { indirizzo, luogo, PASSI_LEZIONE } from './ammasso.js';
-import { mappa } from './forme.js';
+import { mappa, tracciato } from './forme.js';
 import { apriBanco } from './laboratori/banco.js';
 import { LABORATORI } from './laboratori/indice.js';
 import { LettoreLezioni } from './lezione.js';
@@ -21,11 +21,7 @@ const contoLette = n => `${n} di 4 lette`;
 /** La forma di una galassia in piccolo, per le schede dell'elenco. */
 const miniatura = g => html`
     <svg viewBox="0 0 160 160" aria-hidden="true">
-        <path
-            d="${mappa(g, { lato: 160, punti: 900 })
-                .stelle.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h.01`)
-                .join('')}"
-        />
+        <path d="${tracciato(g)}" />
     </svg>
 `;
 

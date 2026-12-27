@@ -144,6 +144,47 @@ a {
     padding: 0 16px 14px;
     margin: 0;
 }
+/* Le cinque galassie della frontiera sotto l'elenco delle unità. */
+.vetrina {
+    margin-top: 34px;
+}
+.vetrina ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+    gap: 10px;
+}
+.vetrina li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 8px 14px;
+    border: 1px solid var(--riga);
+    border-radius: 10px;
+    background: #070d19;
+    text-decoration: none;
+    text-align: center;
+}
+.vetrina li a:hover {
+    border-color: var(--tinta);
+}
+.vetrina svg {
+    width: 100%;
+    max-width: 150px;
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+}
+.vetrina strong {
+    color: var(--tinta);
+}
+.vetrina span {
+    color: var(--tenue);
+    font-size: 15px;
+}
 ul.unita {
     list-style: none;
 }

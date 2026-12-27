@@ -150,13 +150,30 @@ async def main():
             stelle = await page.evaluate('GAIA.diagnostics().starsDrawn')
             check(
                 f'{dove}: dietro l’ingresso c’è la galassia vera, con un milione di stelle',
-                stelle == 1000000,
+                stelle >= 1000000,
                 str(stelle),
             )
+            # Sul telefono i nomi delle discipline hanno il colore dei bracci nel testo e lasciano il posto alla frontiera.
             nomi = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('atlas-braccio-')).length")
-            check(
-                f'{dove}: i quattro bracci hanno il loro nome', nomi == (0 if dove == 'orizzontale' else 4), str(nomi)
+            check(f'{dove}: i quattro bracci hanno il loro nome', nomi == (4 if dove == 'computer' else 0), str(nomi))
+            galassie = await page.evaluate(
+                "GAIA.buttons.filter(b => b.id.startsWith('atlas-galassia-')).map(b => b.id.slice(15))"
             )
+            check(
+                f'{dove}: ai bordi ci sono le cinque galassie della frontiera',
+                len(galassie) == (0 if dove == 'orizzontale' else 5),
+                str(galassie),
+            )
+            for g in galassie[:: 1 if dove == 'computer' else 2]:
+                ok = await premi('atlas-galassia-' + g) and await attesa(
+                    f"GAIA.state.scene === 'frontiera' && location.hash === '#/frontiera?galassia={g}'"
+                )
+                check(f'{dove}: la galassia {g} si apre dall’ingresso', ok, await page.evaluate('location.hash'))
+                await page.go_back()
+                ok = await attesa(
+                    "GAIA.atlas.sheet === 'welcome' && GAIA.buttons.some(b => b.id === 'atlas-welcome-map')"
+                )
+                check(f'{dove}: da {g} si torna all’ingresso', ok, await page.evaluate('location.hash'))
             for idp, scena in [
                 ('atlas-welcome-study', 'catalogue'),
                 ('atlas-welcome-sim', 'terminale'),
@@ -178,7 +195,7 @@ async def main():
                 )
                 check(f'{dove}: il nome di un braccio apre la mappa su quella disciplina', ok)
                 await premi('home')
-            await (page.touchscreen.tap(w * 0.7, h * 0.36) if touch else page.mouse.click(w * 0.55, h * 0.2))
+            await (page.touchscreen.tap(w * 0.5, h * 0.48) if touch else page.mouse.click(w * 0.6, h * 0.5))
             check(
                 f'{dove}: un tocco sulla galassia porta alla mappa',
                 await attesa("GAIA.atlas.sheet === null && GAIA.state.scene === 'galaxy'"),

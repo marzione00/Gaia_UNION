@@ -3,6 +3,7 @@ import { frames } from '../core/input.js';
 import { state, store } from '../core/state.js';
 import { failure } from '../frame/failure.js';
 import { parseHash } from '../navigation/address.js';
+import { reopenEntrance } from '../navigation/entrance.js';
 import { computeLab } from '../screens/labs/model.js';
 
 /** A lost context (1.104.3), frequent on iPhone and iPad when memory runs short: the page reloads by itself as soon as
@@ -24,6 +25,7 @@ export function contextRestored() {
 
 export function addressChanged() {
     parseHash();
+    reopenEntrance();
     state.scroll = 0;
     computeLab();
 }
