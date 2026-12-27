@@ -2,7 +2,7 @@
 
 import asyncio
 
-from comune import MOTORE, SCATTI, URL, avvia, check, fine
+from comune import MOTORE, SCATTI, URL, attendi, avvia, check, fine
 from playwright.async_api import async_playwright
 
 LEGGERA = URL + '/leggera.html'
@@ -54,7 +54,7 @@ async def giro(b, nome, vista):
     await pg.reload()
     await pg.wait_for_selector('fieldset')
     check(f'{nome}: la prova mostra i suoi quesiti', await pg.locator('fieldset').count() == 12)
-    await pg.wait_for_function("document.querySelectorAll('mjx-container').length > 5", timeout=30000)
+    await attendi(pg, "document.querySelectorAll('mjx-container').length > 5", timeout=30000)
     check(
         f'{nome}: le formule sono composte',
         '\\(' not in await pg.inner_text('main') and await pg.locator('mjx-merror').count() == 0,

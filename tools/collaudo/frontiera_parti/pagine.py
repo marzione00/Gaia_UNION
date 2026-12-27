@@ -2,6 +2,8 @@
 
 import os
 
+from comune import attendi
+
 from . import laboratori
 from .visita import LEZIONI, STAZIONI, Visita
 
@@ -67,8 +69,8 @@ async def elenco(v):
     await v.scatto('indice')
     for galassia, (stazioni, settori) in STAZIONI.items():
         await pg.goto(f'{v.leggera}#/frontiera?galassia={galassia}')
-        await pg.wait_for_function(
-            "g => document.querySelector('.fr-schede [aria-current]')?.dataset.va === 'galassia:' + g", arg=galassia
+        await attendi(
+            pg, "g => document.querySelector('.fr-schede [aria-current]')?.dataset.va === 'galassia:' + g", arg=galassia
         )
         trovati = [
             await pg.evaluate(conta, s)

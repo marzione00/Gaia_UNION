@@ -3,7 +3,7 @@
 npm run build && python3 -m http.server 8137 -d dist &
 python3 tools/collaudo/anteprime.py"""
 
-from comune import RADICE, URL, avvia
+from comune import RADICE, URL, attendi_ora, avvia
 from playwright.sync_api import sync_playwright
 
 CARTELLA = RADICE / 'previews'
@@ -28,7 +28,7 @@ with sync_playwright() as p:
     browser = avvia(p)
     pagina = browser.new_page(viewport=SCHERMO)
     pagina.goto(URL, wait_until='domcontentloaded')
-    pagina.wait_for_function('window.GAIA?.state.loaded', timeout=120000)
+    attendi_ora(pagina, 'window.GAIA?.state.loaded', timeout=120000)
     pagina.evaluate('GAIA.store.data.atlas.guideDone = true; GAIA.state.tour = null; GAIA.state.keyGuide = false')
     for nome, istruzione, secondi in SITO:
         pagina.evaluate(istruzione)
