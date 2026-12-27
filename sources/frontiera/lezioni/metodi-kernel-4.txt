@@ -1,0 +1,279 @@
+unit: metodi-kernel-4
+titolo: Prevedere con un'incertezza ¦ Predicting with an uncertainty
+sottotitolo: I processi gaussiani: una curva e la fascia di ciò che ignora ¦ Gaussian processes: a curve and the band of what it does not know
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quattro perforazioni, un giacimento ¦ Four drillings, one deposit
+Una perforazione costa una fortuna. Ne hai fatte quattro lungo una linea di dieci chilometri, e in ognuna hai misurato il tenore del minerale. Vuoi stimarlo in ogni altro punto, e soprattutto sapere **quanto fidarti** della stima. Dove conviene la quinta perforazione?
+@ A drilling costs a fortune. You have made four along a line of ten kilometres, and in each you have measured the grade of the ore. You want to estimate it at every other point, and above all to know **how far to trust** the estimate. Where is the fifth drilling worth making?
+:::
+Una curva che passa per i quattro punti risponde alla prima domanda e tace sulla seconda. Vicino a una perforazione si sa molto, a tre chilometri quasi nulla: un buon metodo deve dirlo da solo.
+@ A curve that passes through the four points answers the first question and is silent on the second. Near a drilling we know a lot, three kilometres away almost nothing: a good method must say so by itself.
+
+# idea
+::: idea Tutte le curve possibili ¦ All the possible curves
+Immagina di disegnare migliaia di curve lisce, a caso. Poi arrivano le misure, e cancelli tutte quelle che non passano abbastanza vicino ai punti. Le superstiti stanno strette l'una all'altra dove ci sono dati, e si aprono a ventaglio dove i dati mancano. La loro media è la previsione. La larghezza del ventaglio è l'incertezza.
+@ Imagine drawing thousands of smooth curves, at random. Then the measurements arrive, and you erase all those that do not pass close enough to the points. The survivors lie close to each other where there are data, and open like a fan where data are missing. Their mean is the prediction. The width of the fan is the uncertainty.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nessuno disegna davvero le curve. Una formula dà media e larghezza del ventaglio in un colpo solo.
+@ Nobody really draws the curves. A formula gives the mean and the width of the fan at one stroke.
+- Il ventaglio dipende da quali curve si erano immaginate all'inizio. Se la realtà è più ruvida, la fascia è troppo stretta.
+@ The fan depends on which curves had been imagined at the beginning. If reality is rougher, the band is too narrow.
+
+# esperimento
+::: previsione Dove si sa di meno ¦ Where we know least
+Le misure sono in $1$, $2$, $3{,}4$ e $7$. In quale di questi punti la previsione è più incerta?
+@ The measurements are at $1$, $2$, $3.4$ and $7$. At which of these points is the prediction most uncertain?
+( ) In $2{,}5$, fra due misure.
+@ At $2.5$, between two measurements.
+( ) In $5$, a metà del vuoto più grande.
+@ At $5$, in the middle of the largest gap.
+(x) In $10$, a tre chilometri dall'ultima misura.
+@ At $10$, three kilometres from the last measurement.
+( ) È uguale ovunque: gli strumenti sono gli stessi.
+@ It is the same everywhere: the instruments are the same.
+>>> esito
+In $2{,}5$ si legge $0{,}86\pm0{,}39$, in $5$ si legge $0{,}14\pm2{,}00$. In $10$ la previsione è tornata quasi a zero, e la fascia di $\pm2{,}35$ è quella di partenza: lì le misure hanno insegnato pochissimo.
+@ At $2.5$ we read $0.86\pm0.39$, at $5$ we read $0.14\pm2.00$. At $10$ the prediction is back almost to zero, and the band of $\pm2.35$ is the starting one: there the measurements have taught very little.
+:::
+::: laboratorio margine
+{"vista":"gauss"}
+---
+Tocca il disegno per aggiungere una misura dove la fascia è più larga. Poi cambia la distanza a cui due punti si somigliano, e chiedi la più credibile.
+@ Tap the drawing to add a measurement where the band is widest. Then change the distance at which two points resemble each other, and ask for the most credible one.
+:::
+
+# formalismo
+Un **processo gaussiano** è una legge di probabilità sulle funzioni: i valori in un numero qualunque di punti seguono insieme una normale. La media di partenza è zero, e la covarianza la dà un kernel.
+@ A **Gaussian process** is a probability law on functions: the values at any number of points follow a joint normal. The starting mean is zero, and a kernel gives the covariance.
+::: definizione Il kernel come covarianza ¦ The kernel as a covariance
+$$\operatorname{Cov}\big(f(x),f(x')\big)=K(x,x')=\parte{a}{a^2}\,e^{-\frac{(x-x')^2}{2\,\parte{l}{\ell^2}}}$$
+[a] ampiezza : di quanto le curve si allontanano dalla media, prima di vedere i dati
+@ amplitude : how far the curves move from the mean, before seeing the data
+[l] lunghezza : la distanza oltre la quale due valori smettono di somigliarsi
+@ length : the distance beyond which two values stop resembling each other
+:::
+Le misure sono $y_i=f(x_i)+\varepsilon_i$, con rumore di deviazione $s$. Sia $K$ la tabella dei kernel fra i dati, e $k$ la colonna dei kernel fra i dati e il punto nuovo $x$.
+@ The measurements are $y_i=f(x_i)+\varepsilon_i$, with noise of deviation $s$. Let $K$ be the table of kernels among the data, and $k$ the column of kernels between the data and the new point $x$.
+::: legge Previsione e incertezza ¦ Prediction and uncertainty
+$$m(x)=k^{\mathsf T}(K+s^2I)^{-1}y,\qquad v(x)=K(x,x)-k^{\mathsf T}(K+s^2I)^{-1}k$$
+:::
+La prima formula è una somma di campane, una per dato: la stessa della regressione con i kernel, con $\lambda=s^2$. La seconda parte dall'incertezza iniziale $a^2$ e toglie ciò che i dati hanno insegnato. Contiene **dove** si è misurato e ignora i valori trovati: si può progettare una campagna di misure prima di cominciarla.
+@ The first formula is a sum of bells, one per datum: the same as in regression with kernels, with $\lambda=s^2$. The second starts from the initial uncertainty $a^2$ and removes what the data have taught. It contains **where** we measured and ignores the values found: a campaign of measurements can be designed before starting it.
+**Scegliere $\ell$, $a$, $s$.** Per ogni scelta si calcola la probabilità che il modello assegna ai dati osservati, la **credibilità**:
+@ **Choosing $\ell$, $a$, $s$.** For every choice we calculate the probability the model assigns to the observed data, the **credibility**:
+= $$\ln p(y)=-\tfrac12y^{\mathsf T}(K+s^2I)^{-1}y-\tfrac12\ln\det(K+s^2I)-\tfrac n2\ln2\pi.$$
+Il primo termine premia chi si adatta ai dati, il secondo punisce i modelli capaci di adattarsi a tutto. Il freno è compreso nel prezzo. Per le quattro perforazioni la lunghezza più credibile è $1{,}8$ chilometri.
+@ The first term rewards fitting the data, the second punishes models able to fit anything. The brake is included in the price. For the four drillings the most credible length is $1.8$ kilometres.
+| lunghezza | previsione in $5$ | logaritmo della credibilità |
+@ | length | prediction at $5$ | logarithm of the credibility |
+|---|---|---|
+= | $⟦0{,}3¦0.3⟧$ | $⟦0{,}00\pm2{,}35¦0.00\pm2.35⟧$ | $⟦-5{,}30¦-5.30⟧$ |
+= | $⟦1{,}2¦1.2⟧$ | $⟦0{,}14\pm2{,}00¦0.14\pm2.00⟧$ | $⟦-4{,}88¦-4.88⟧$ |
+= | $⟦1{,}8¦1.8⟧$ | $⟦0{,}23\pm1{,}07¦0.23\pm1.07⟧$ | $⟦-4{,}65¦-4.65⟧$ |
+= | $5$ | $⟦0{,}66\pm0{,}21¦0.66\pm0.21⟧$ | $⟦-19{,}8¦-19.8⟧$ |
+La credibilità ha una lettura semplice. Un modello che ammette curve di ogni genere distribuisce la sua probabilità su moltissimi esiti, e a ciascuno ne tocca poca. Uno rigido la concentra su pochi, e rischia di avere puntato altrove. Vince chi aveva previsto dati come questi, con il minimo di libertà necessario. **Il prezzo.** Bisogna risolvere un sistema con $n$ equazioni: il lavoro cresce come $n^3$. Con mille dati è un attimo, con centomila servono approssimazioni.
+@ The credibility has a simple reading. A model that admits curves of every kind spreads its probability over very many outcomes, and each gets little. A rigid one concentrates it on a few, and risks having bet elsewhere. The winner is the one that had foreseen data like these, with the least freedom necessary. **The price.** We must solve a system with $n$ equations: the work grows as $n^3$. With a thousand data it is an instant, with a hundred thousand approximations are needed.
+::: approfondimento Dall'oro del Sudafrica ai laboratori automatici ¦ From South African gold to automatic laboratories
+Nel $1951$ Danie Krige, ingegnere minerario, studiò come stimare il tenore d'oro dei giacimenti del Witwatersrand da pochi campioni, tenendo conto di quanto campioni vicini si somigliano. Il matematico francese Georges Matheron ne fece una teoria e in suo onore la chiamò *krigeage*. Le stesse formule, riscoperte da chi studiava l'apprendimento automatico, oggi guidano esperimenti: un programma sceglie la prossima lega, o le prossime impostazioni di un modello, dove la previsione è promettente oppure molto incerta. Si chiama ottimizzazione bayesiana.
+@ In $1951$ Danie Krige, a mining engineer, studied how to estimate the gold grade of the Witwatersrand deposits from few samples, taking into account how much nearby samples resemble each other. The French mathematician Georges Matheron made it a theory and in his honour called it *krigeage*, kriging. The same formulas, rediscovered by those who studied machine learning, today guide experiments: a program chooses the next alloy, or the next settings of a model, where the prediction is promising or very uncertain. It is called Bayesian optimisation.
+:::
+
+# dimostrazione
+**Con una misura sola.** Siano $f$ e $y$ normali a media zero, con varianze $A$ e $B$ e covarianza $c$. La variabile $u=f-\tfrac cBy$ ha covarianza $c-\tfrac cBB=0$ con $y$, quindi ne è indipendente. Allora, noto $y$, $f=\tfrac cBy+u$ ha media $\tfrac cBy$ e varianza $A-\tfrac{c^2}B$. $\square$
+@ **With a single measurement.** Let $f$ and $y$ be normal with mean zero, variances $A$ and $B$ and covariance $c$. The variable $u=f-\tfrac cBy$ has covariance $c-\tfrac cBB=0$ with $y$, so it is independent of it. Then, given $y$, $f=\tfrac cBy+u$ has mean $\tfrac cBy$ and variance $A-\tfrac{c^2}B$. $\square$
+**Con molte misure.** Lo stesso argomento con $u=f-k^{\mathsf T}M^{-1}y$, dove $M=K+s^2I$ è la covarianza di $y$. Si ha $\operatorname{Cov}(u,y)=k^{\mathsf T}-k^{\mathsf T}M^{-1}M=0$, e la varianza di $u$ è
+@ **With many measurements.** The same argument with $u=f-k^{\mathsf T}M^{-1}y$, where $M=K+s^2I$ is the covariance of $y$. We have $\operatorname{Cov}(u,y)=k^{\mathsf T}-k^{\mathsf T}M^{-1}M=0$, and the variance of $u$ is
+= $$K(x,x)-2k^{\mathsf T}M^{-1}k+k^{\mathsf T}M^{-1}MM^{-1}k=K(x,x)-k^{\mathsf T}M^{-1}k.\qquad\square$$
+**Misurare non fa mai aumentare l'incertezza.** Poiché $M^{-1}$ è definita positiva, il termine tolto è $\ge0$. Aggiungendo una misura si condiziona ancora, e per lo stesso motivo la varianza scende o resta uguale. $\square$
+@ **Measuring never increases the uncertainty.** Since $M^{-1}$ is positive definite, the term removed is $\ge0$. Adding a measurement we condition again, and for the same reason the variance falls or stays the same. $\square$
+
+# esempi
+::: esempio Una misura sola ¦ A single measurement
+Con $a=1$, $\ell=1$ e strumento perfetto, si misura $y=2$ in $x=0$. Che cosa si prevede in $x=1$? E se lo strumento ha rumore $s=0{,}5$?
+@ With $a=1$, $\ell=1$ and a perfect instrument, we measure $y=2$ at $x=0$. What do we predict at $x=1$? And if the instrument has noise $s=0.5$?
+**Strumento perfetto.** $k=e^{-0{,}5}\approx 0{,}607$: media $1{,}21$, varianza $1-0{,}368=0{,}632$, deviazione $0{,}80$.
+@ **Perfect instrument.** $k=e^{-0.5}\approx 0.607$: mean $1.21$, variance $1-0.368=0.632$, deviation $0.80$.
+**Con rumore.** $B=1{,}25$: media $\tfrac{0{,}607}{1{,}25}\cdot2\approx 0{,}97$, varianza $1-\tfrac{0{,}368}{1{,}25}\approx 0{,}706$, deviazione $0{,}84$.
+@ **With noise.** $B=1.25$: mean $\tfrac{0.607}{1.25}\cdot2\approx 0.97$, variance $1-\tfrac{0.368}{1.25}\approx 0.706$, deviation $0.84$.
+**La lettura.** Un dato meno sicuro sposta di meno la previsione e lascia più incertezza.
+@ **The reading.** A less certain datum moves the prediction less and leaves more uncertainty.
+:::
+::: esempio Dove perforare ¦ Where to drill
+Con quattro misure in $1$, $2$, $3{,}4$, $7$, $\ell=1{,}2$ e $a=1{,}2$, la deviazione è massima ai bordi lontani: in $10$ vale $1{,}20$. Conviene misurare proprio lì?
+@ With four measurements at $1$, $2$, $3.4$, $7$, $\ell=1.2$ and $a=1.2$, the deviation is largest at the far edges: at $10$ it is $1.20$. Is it worth measuring right there?
+**Il conto.** Si prova ogni posizione e si calcola la varianza media che resterebbe su tutta la linea. Oggi è $0{,}51$. Con la quinta misura in $10$ scende a $0{,}35$, in $9$ a $0{,}28$, in $5$ a $0{,}34$.
+@ **The calculation.** We try every position and calculate the mean variance that would be left along the whole line. Today it is $0.51$. With the fifth measurement at $10$ it falls to $0.35$, at $9$ to $0.28$, at $5$ to $0.34$.
+**La lettura.** Un punto un po' più interno illumina entrambi i lati. E si è deciso senza conoscere il valore che si troverà.
+@ **The reading.** A point a little further in lights up both sides. And we decided without knowing the value we shall find.
+:::
+::: esempio Troppo sicuri ¦ Too sure
+Con $\ell=5$ la previsione in $5$ è $0{,}66\pm0{,}21$, una fascia strettissima. È la migliore?
+@ With $\ell=5$ the prediction at $5$ is $0.66\pm0.21$, a very narrow band. Is it the best?
+**La credibilità.** Il logaritmo è $-19{,}8$ contro $-4{,}65$: i dati sono circa $e^{15}$, tre milioni di volte meno probabili.
+@ **The credibility.** The logarithm is $-19.8$ against $-4.65$: the data are about $e^{15}$, three million times less probable.
+**La lettura.** Curve così lisce non riescono a salire da $-0{,}6$ a $1{,}1$ in due chilometri e mezzo. La fascia è stretta perché il modello è sbagliato, e lui non lo sa.
+@ **The reading.** Curves this smooth cannot climb from $-0.6$ to $1.1$ in two and a half kilometres. The band is narrow because the model is wrong, and it does not know it.
+:::
+```python Un processo gaussiano intero ¦ A whole Gaussian process
+from math import exp, log, pi, sqrt
+
+x, y = [1, 2, 3.4, 7], [-0.6, 0.4, 1.1, -0.9]
+a, s = 1.2, 0.1
+
+def ⟦prepara¦prepare⟧(⟦lunga¦length⟧):
+    K = lambda u, v: a * a * exp(-((u - v) ** 2) / (2 * ⟦lunga¦length⟧ ** 2))
+    L = [[0.0] * len(x) for _ in x]
+    for i in range(len(x)):
+        for j in range(i + 1):
+            r = K(x[i], x[j]) + (s * s if i == j else 0) - sum(L[i][k] * L[j][k] for k in range(j))
+            L[i][j] = sqrt(r) if i == j else r / L[j][j]
+    return K, L
+
+def ⟦avanti¦forward⟧(L, b):
+    z = []
+    for i, r in enumerate(L):
+        z.append((b[i] - sum(r[k] * z[k] for k in range(i))) / r[i])
+    return z
+
+for ⟦lunga¦length⟧ in (0.3, 1.2, 1.8, 5):
+    K, L = ⟦prepara¦prepare⟧(⟦lunga¦length⟧)
+    u = ⟦avanti¦forward⟧(L, y)
+    ⟦credibile¦credible⟧ = -sum(v * v for v in u) / 2 - sum(log(L[i][i]) for i in range(4)) - 2 * log(2 * pi)
+    ⟦riga¦row⟧ = []
+    for p in (2.5, 5, 10):
+        z = ⟦avanti¦forward⟧(L, [K(v, p) for v in x])
+        m, d = sum(b * c for b, c in zip(z, u)), sqrt(a * a - sum(b * b for b in z))
+        ⟦riga¦row⟧.append(f"{m:5.2f} +- {1.96 * d:.2f}")
+    print(⟦lunga¦length⟧, f"{⟦credibile¦credible⟧:7.2f}  ", "  ".join(⟦riga¦row⟧))
+>>> uscita
+0.3   -5.30    0.11 +- 2.28   0.00 +- 2.35  -0.00 +- 2.35
+1.2   -4.88    0.86 +- 0.39   0.14 +- 2.00  -0.04 +- 2.35
+1.8   -4.65    0.80 +- 0.22   0.23 +- 1.07  -0.25 +- 2.28
+5  -19.80    0.63 +- 0.13   0.66 +- 0.21  -3.03 +- 0.91
+```
+Con $K+s^2I=LL^{\mathsf T}$ media e varianza diventano prodotti di colonne risolte «in avanti», una riga alla volta. È il modo in cui si calcolano davvero. Nell'ultima riga il modello troppo liscio, in $10$, prolunga la discesa fino a $-3$ e si dichiara sicuro: la credibilità lo aveva già smascherato, senza bisogno di perforare lì.
+@ With $K+s^2I=LL^{\mathsf T}$ mean and variance become products of columns solved “forwards”, one row at a time. It is how they are really calculated. In the last row the model that is too smooth prolongs the descent at $10$ down to $-3$ and declares itself sure: the credibility had already unmasked it, without any need to drill there.
+
+# errori
+::: errore Dimenticare che la media di partenza è zero ¦ Forgetting that the starting mean is zero
+Lontano dai dati la previsione torna a zero. Se si prevedono temperature intorno a $15$ gradi, prima si toglie la media, o una tendenza, e alla fine la si rimette.
+@ Far from the data the prediction goes back to zero. If we predict temperatures around $15$ degrees, first we remove the mean, or a trend, and at the end we put it back.
+:::
+::: errore Confondere le due incertezze ¦ Confusing the two uncertainties
+$v(x)$ riguarda la funzione $f$, e cala con i dati. Una misura futura avrà in più il rumore dello strumento, varianza $v(x)+s^2$, che nessuna quantità di dati elimina.
+@ $v(x)$ concerns the function $f$, and falls with the data. A future measurement will also have the noise of the instrument, variance $v(x)+s^2$, which no amount of data removes.
+:::
+::: errore Prendere la fascia per una garanzia ¦ Taking the band for a guarantee
+Il $95\%$ vale se il kernel descrive bene la realtà. Si controlla lasciando fuori alcune misure e contando quante cadono nella fascia.
+@ The $95\%$ holds if the kernel describes reality well. We check by leaving out some measurements and counting how many fall inside the band.
+:::
+
+# esercizi
+::: esercizio Un passo di lunghezza ¦ One length away [base]
+Con $a=2$ e strumento perfetto si misura $y=3$. Che cosa si prevede a distanza $\ell$, e con quale deviazione? E a distanza $3\ell$?
+@ With $a=2$ and a perfect instrument we measure $y=3$. What do we predict at distance $\ell$, and with what deviation? And at distance $3\ell$?
+>>> soluzione
+**A distanza $\ell$.** Il rapporto $k/a^2$ è $e^{-0{,}5}\approx 0{,}607$: media $1{,}82$, varianza $4(1-0{,}368)=2{,}53$, deviazione $1{,}59$.
+@ **At distance $\ell$.** The ratio $k/a^2$ is $e^{-0.5}\approx 0.607$: mean $1.82$, variance $4(1-0.368)=2.53$, deviation $1.59$.
+---
+**A distanza $3\ell$.** $e^{-4{,}5}\approx 0{,}011$: media $0{,}03$, deviazione $2{,}00$. È come non aver misurato.
+@ **At distance $3\ell$.** $e^{-4.5}\approx 0.011$: mean $0.03$, deviation $2.00$. It is as if we had not measured.
+:::
+::: esercizio Leggere la fascia ¦ Reading the band [base]
+In un punto la previsione è $12$ con deviazione $1{,}5$ e il rumore dello strumento è $2$. Dai l'intervallo al $95\%$ per la funzione e quello per una nuova misura.
+@ At a point the prediction is $12$ with deviation $1.5$ and the noise of the instrument is $2$. Give the $95\%$ interval for the function and the one for a new measurement.
+>>> soluzione
+**La funzione.** $12\pm1{,}96\cdot1{,}5=12\pm2{,}94$.
+@ **The function.** $12\pm1.96\cdot1.5=12\pm2.94$.
+---
+**La misura.** La deviazione è $\sqrt{1{,}5^2+2^2}=2{,}5$: $12\pm4{,}9$.
+@ **The measurement.** The deviation is $\sqrt{1.5^2+2^2}=2.5$: $12\pm4.9$.
+:::
+::: esercizio Misurare due volte ¦ Measuring twice [medio]
+Nello stesso punto si misura $n$ volte, con $a=1$ e rumore $s$. Mostra che la previsione lì è $\tfrac n{n+s^2}\bar y$, con varianza $\tfrac{s^2}{n+s^2}$. Calcola per $s=0{,}5$, con $n=1$ e $n=2$.
+@ At the same point we measure $n$ times, with $a=1$ and noise $s$. Show that the prediction there is $\tfrac n{n+s^2}\bar y$, with variance $\tfrac{s^2}{n+s^2}$. Calculate for $s=0.5$, with $n=1$ and $n=2$.
+>>> soluzione
+**Il conto.** La media delle misure $\bar y$ ha varianza $1+\tfrac{s^2}n$ e covarianza $1$ con $f$. Con la formula per una misura: media $\tfrac{\bar y}{1+s^2/n}$, varianza $1-\tfrac1{1+s^2/n}$.
+@ **The calculation.** The mean of the measurements $\bar y$ has variance $1+\tfrac{s^2}n$ and covariance $1$ with $f$. With the formula for one measurement: mean $\tfrac{\bar y}{1+s^2/n}$, variance $1-\tfrac1{1+s^2/n}$.
+---
+**I numeri.** $n=1$: $0{,}8\,\bar y$ e $0{,}2$. $n=2$: $0{,}889\,\bar y$ e $0{,}111$.
+@ **The numbers.** $n=1$: $0.8\,\bar y$ and $0.2$. $n=2$: $0.889\,\bar y$ and $0.111$.
+:::
+::: esercizio Progettare prima ¦ Designing beforehand [medio]
+Hai misure in $0$ e in $4$, con $\ell=1$, $a=1$, strumento perfetto. Dove, fra $0$ e $4$, la varianza è maggiore, e quanto vale circa? Perché per rispondere bastano le posizioni?
+@ You have measurements at $0$ and $4$, with $\ell=1$, $a=1$, a perfect instrument. Where, between $0$ and $4$, is the variance largest, and what is it roughly? Why are the positions enough to answer?
+>>> soluzione
+**Nel mezzo.** In $x=2$ i due kernel valgono $e^{-2}\approx 0{,}135$, e le misure sono quasi indipendenti fra loro ($e^{-8}$): $v\approx1-2\cdot0{,}0183\approx 0{,}96$.
+@ **In the middle.** At $x=2$ the two kernels are $e^{-2}\approx 0.135$, and the measurements are almost independent of each other ($e^{-8}$): $v\approx1-2\cdot0.0183\approx 0.96$.
+---
+**Il motivo.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ i valori $y$ non compaiono.
+@ **The reason.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ the values $y$ do not appear.
+:::
+::: esercizio La stessa curva da un'altra strada ¦ The same curve by another road [avanzato]
+Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Mostra che si ritrova la media del processo gaussiano, con $\lambda=s^2$. Che cosa manca, in questa strada?
+@ Look for $f(x)=\sum_ic_iK(x_i,x)$ that minimises $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Show that we find the mean of the Gaussian process again, with $\lambda=s^2$. What is missing, along this road?
+>>> soluzione
+**In matrici.** $\lVert y-Kc\rVert^2+\lambda c^{\mathsf T}Kc$ ha gradiente $-2K(y-Kc)+2\lambda Kc$.
+@ **In matrices.** $\lVert y-Kc\rVert^2+\lambda c^{\mathsf T}Kc$ has gradient $-2K(y-Kc)+2\lambda Kc$.
+---
+**Il minimo.** Si annulla per $(K+\lambda I)c=y$, quindi $f(x)=k^{\mathsf T}(K+\lambda I)^{-1}y$.
+@ **The minimum.** It vanishes for $(K+\lambda I)c=y$, so $f(x)=k^{\mathsf T}(K+\lambda I)^{-1}y$.
+---
+**Che cosa manca.** La fascia di incertezza, e la credibilità con cui scegliere $\ell$. Il freno $\lambda$ qui è una manopola; nel processo gaussiano è la varianza dello strumento.
+@ **What is missing.** The band of uncertainty, and the credibility with which to choose $\ell$. The brake $\lambda$ here is a knob; in the Gaussian process it is the variance of the instrument.
+:::
+
+# domande
+::: domanda Un valore sorprendente ¦ A surprising value
+La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede alla fascia di incertezza?
+@ The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens to the band of uncertainty?
+(x) Si stringe come con qualunque altro valore. | Conta dove si è misurato. Il valore sposta la media.
+@ It narrows as with any other value. | What counts is where we measured. The value moves the mean.
+( ) Resta uguale. | Una misura in più toglie incertezza lì intorno.
+@ It stays the same. | One more measurement removes uncertainty around there.
+( ) Si allarga: il modello ora sa di essersi sbagliato. | La formula della varianza ignora i valori. A segnalare la sorpresa è la credibilità.
+@ It widens: the model now knows it was wrong. | The formula of the variance ignores the values. What signals the surprise is the credibility.
+:::
+::: domanda A cento chilometri ¦ A hundred kilometres away
+Chiedi al modello il tenore a cento chilometri dall'ultima perforazione. Che cosa risponde?
+@ You ask the model for the grade a hundred kilometres from the last drilling. What does it answer?
+( ) Un valore enorme, come un polinomio di grado alto. | Una somma di campane lontane vale quasi zero.
+@ An enormous value, like a polynomial of high degree. | A sum of distant bells is almost zero.
+(x) La media di partenza, con l'incertezza di partenza. | Lì i dati non dicono nulla, e il modello lo ammette.
+@ The starting mean, with the starting uncertainty. | There the data say nothing, and the model admits it.
+( ) Prolunga la tendenza degli ultimi punti. | Così farebbe una retta. Con questo kernel l'influenza dei dati svanisce.
+@ It prolongs the trend of the last points. | That is what a line would do. With this kernel the influence of the data fades.
+:::
+::: domanda Due modelli, stessi dati ¦ Two models, same data
+Il modello A dà $0{,}2\pm0{,}4$ e credibilità $-20$; il modello B dà $0{,}2\pm1{,}6$ e credibilità $-5$. Quale usi per decidere se investire?
+@ Model A gives $0.2\pm0.4$ and credibility $-20$; model B gives $0.2\pm1.6$ and credibility $-5$. Which do you use to decide whether to invest?
+( ) Uno qualunque: la previsione è la stessa. | Cambia il rischio: con B il valore vero può essere molto diverso.
+@ Either one: the prediction is the same. | The risk changes: with B the true value may be very different.
+(x) B, perché i dati lo rendono molto più credibile. | Quindici unità di logaritmo sono un fattore di circa tre milioni.
+@ B, because the data make it much more credible. | Fifteen units of logarithm are a factor of about three million.
+( ) A, perché è più preciso. | Una fascia stretta vale quanto le ipotesi che la producono, e i dati le smentiscono.
+@ A, because it is more precise. | A narrow band is worth as much as the assumptions that produce it, and the data contradict them.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un processo gaussiano prevede con una media e una fascia, larga dove mancano i dati.
+@ A Gaussian process predicts with a mean and a band, wide where data are missing.
+- Il kernel dice quanto due valori si somigliano secondo la distanza.
+@ The kernel says how much two values resemble each other according to the distance.
+- L'incertezza dipende da dove si misura e ignora i valori trovati: le misure si progettano prima.
+@ The uncertainty depends on where we measure and ignores the values found: measurements are designed beforehand.
+- Lunghezza, ampiezza e rumore si scelgono con la credibilità, che contiene già il freno.
+@ Length, amplitude and noise are chosen with the credibility, which already contains the brake.
+:::
+**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
+@ **Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Adding, predicting, conditioning](unit:variabili-congiunte-3).
+**Dopo questa lezione**: [x](unit:raggruppamento-1).
+@ **After this lesson**: [x](unit:raggruppamento-1).
+**Per approfondire**: C. E. Rasmussen, C. K. I. Williams, *Gaussian Processes for Machine Learning*, 2006, disponibile in rete; D. G. Krige, «A Statistical Approach to Some Basic Mine Valuation Problems on the Witwatersrand», 1951.
+@ **Further reading**: C. E. Rasmussen, C. K. I. Williams, *Gaussian Processes for Machine Learning*, 2006, available online; D. G. Krige, “A Statistical Approach to Some Basic Mine Valuation Problems on the Witwatersrand”, 1951.

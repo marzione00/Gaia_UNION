@@ -303,7 +303,7 @@ Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore su
 :::
 **Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
 @ **Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
-**Dopo questa lezione**: [x](unit:metodi-kernel-1).
-@ **After this lesson**: [x](unit:metodi-kernel-1).
+**Dopo questa lezione**: [La strada più larga](unit:metodi-kernel-1).
+@ **After this lesson**: [The widest road](unit:metodi-kernel-1).
 **Per approfondire**: J. H. Friedman, «Greedy Function Approximation: A Gradient Boosting Machine», *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.
 @ **Further reading**: J. H. Friedman, “Greedy Function Approximation: A Gradient Boosting Machine”, *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

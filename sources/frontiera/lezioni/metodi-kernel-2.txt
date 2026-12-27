@@ -302,9 +302,9 @@ Dopo l'addestramento, che cosa bisogna conservare per classificare casi nuovi co
 - Si risparmia sulle colonne e si paga sulle righe: la tabella ha $n^2$ numeri.
 @ We save on the columns and pay on the rows: the table has $n^2$ numbers.
 :::
-**Prima di questa lezione**: [x](unit:metodi-kernel-1); [x](unit:teorema-spettrale-e-forme-quadratiche-2).
-@ **Before this lesson**: [x](unit:metodi-kernel-1); [x](unit:teorema-spettrale-e-forme-quadratiche-2).
-**Dopo questa lezione**: [x](unit:metodi-kernel-3).
-@ **After this lesson**: [x](unit:metodi-kernel-3).
+**Prima di questa lezione**: [La strada più larga](unit:metodi-kernel-1); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+@ **Before this lesson**: [The widest road](unit:metodi-kernel-1); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Dopo questa lezione**: [Errori ammessi](unit:metodi-kernel-3).
+@ **After this lesson**: [Errors allowed](unit:metodi-kernel-3).
 **Per approfondire**: B. Schölkopf, A. J. Smola, *Learning with Kernels*, 2002; C. Leslie, E. Eskin, W. S. Noble, «The Spectrum Kernel», *Pacific Symposium on Biocomputing*, 2002.
 @ **Further reading**: B. Schölkopf, A. J. Smola, *Learning with Kernels*, 2002; C. Leslie, E. Eskin, W. S. Noble, “The Spectrum Kernel”, *Pacific Symposium on Biocomputing*, 2002.
