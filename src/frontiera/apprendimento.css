@@ -193,3 +193,69 @@
     stroke: var(--t-tre);
     stroke-width: 2;
 }
+/* reti */
+.lab-piano .legame line {
+    stroke: #8093b5;
+    stroke-width: 1.8;
+}
+.lab-piano .legame path {
+    fill: #8093b5;
+}
+.lab-piano .legame.reciso {
+    opacity: 0.35;
+}
+.lab-piano .legame.reciso line {
+    stroke-dasharray: 3 5;
+}
+.lab-piano .legame.aperto line {
+    stroke: var(--t-tre);
+    stroke-width: 3;
+}
+.lab-piano .legame.aperto path {
+    fill: var(--t-tre);
+}
+.lab-piano .legame.chiuso line {
+    stroke: var(--t-cinque);
+    stroke-dasharray: 6 4;
+}
+.lab-piano .legame.chiuso path {
+    fill: var(--t-cinque);
+}
+.lab-piano .credenza .cassa {
+    fill: #121d31;
+    stroke: #4a5d82;
+    stroke-width: 1.4;
+}
+.lab-piano .credenza .binario {
+    fill: #25344f;
+}
+.lab-piano .credenza .livello {
+    fill: var(--t-uno);
+}
+.lab-piano .credenza.si .cassa,
+.lab-piano .credenza.capo .cassa {
+    stroke: var(--t-tre);
+    stroke-width: 2.6;
+}
+.lab-piano .credenza.no .cassa {
+    stroke: var(--t-cinque);
+    stroke-width: 2.6;
+}
+.lab-piano .credenza.si .livello {
+    fill: var(--t-tre);
+}
+.lab-piano .credenza.conosciuto .cassa {
+    fill: #2a3d61;
+    stroke: #eef2f8;
+    stroke-width: 2;
+}
+.lab-piano text.lancio.sei {
+    fill: var(--t-due);
+    font-weight: 700;
+}
+.lab-piano text.lancio.futuro {
+    opacity: 0.3;
+}
+.lab-piano .spezzata.sottile {
+    stroke-width: 1.4;
+}

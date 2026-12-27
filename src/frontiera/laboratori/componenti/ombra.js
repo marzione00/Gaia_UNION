@@ -7,16 +7,18 @@ import { Piano } from '../piano.js';
 import { altezze, assi, pallino, percento } from '../punti.js';
 
 export const titolo = 'Componenti principali: l’ombra più lunga';
-export const predefiniti = { dati: 'petali', gradi: 90, mezza: 2.6 };
+export const predefiniti = { dati: 'petali', gradi: 90 };
 
 const centra = P => {
         const m = [0, 1].map(j => media(P.map(p => p[j])));
         return P.map(p => p.map((v, j) => v - m[j]));
     },
+    /** Ogni nuvola con la metà del lato della sua finestra. */
     NUVOLE = {
-        petali: () => centra(PETALI.flat()),
-        tonda: () => centra(macchie([{ centro: [0, 0], larga: [0.9, 0.9], quanti: 90 }], 12).flat()),
-        intruso: () => centra([...PETALI.flat(), [4.2, 13]])
+        petali: [() => PETALI.flat(), 2.3],
+        tonda: [() => macchie([{ centro: [0, 0], larga: [0.9, 0.9], quanti: 90 }], 12).flat(), 2.8],
+        // un fiore in più, con la virgola dimenticata nella larghezza: 15 al posto di 1,5
+        intruso: [() => [...PETALI.flat(), [4.5, 15]], 14]
     };
 const giro = g => ((g % 180) + 180) % 180;
 
@@ -27,7 +29,7 @@ export function apri(q) {
         M,
         migliore;
     const prepara = () => {
-        X = NUVOLE[conf.dati]();
+        X = centra(NUVOLE[conf.dati][0]());
         M = componenti(X);
         migliore = giro((Math.atan2(M.assi[0][1], M.assi[0][0]) * 180) / Math.PI);
     };
@@ -35,14 +37,14 @@ export function apri(q) {
     const c = q.corsa('direzione', gradi, { min: 0, max: 179, scritto: v => v + '°', al: v => (gradi = v) });
     return {
         disegna() {
-            const m = conf.mezza,
+            const m = NUVOLE[conf.dati][1],
                 P = new Piano([-m, m], [-m, m], { alto: 8, basso: 288, sinistra: 8, destra: 288 }),
                 t = (gradi * Math.PI) / 180,
                 u = [Math.cos(t), Math.sin(t)],
                 ombre = X.map(p => p[0] * u[0] + p[1] * u[1]),
                 vista = varianzaLungo(X, gradi),
                 tutta = M.valori[0] + M.valori[1],
-                G = new Piano([0, 180], [0, tutta * 1.05], { alto: 40, basso: 230, sinistra: 336, destra: 448 }),
+                G = new Piano([0, 180], [0, tutta * 1.05], { alto: 40, basso: 230, sinistra: 330, destra: 446 }),
                 scarto = Math.min(giro(gradi - migliore), giro(migliore - gradi));
             q.conti([
                 ['varianza delle ombre', numero(vista, 3)],
@@ -54,12 +56,12 @@ export function apri(q) {
             return {
                 figura: [
                     ...P.dentro(
-                        P.linea([-9 * u[0], -9 * u[1]], [9 * u[0], 9 * u[1]], 'asse-ombra'),
+                        P.linea([-2 * m * u[0], -2 * m * u[1]], [2 * m * u[0], 2 * m * u[1]], 'asse-ombra'),
                         ...X.map((p, i) => P.linea(p, [ombre[i] * u[0], ombre[i] * u[1]], 'filo-ombra')),
                         ...X.map(([x, y]) => pallino({ x: P.X(x), y: P.Y(y), r: 3.6 }, 'uno')),
                         ...ombre.map(s => pallino({ x: P.X(s * u[0]), y: P.Y(s * u[1]), r: 3 }, 'due'))
                     ),
-                    sv('text', { x: 336, y: 24, class: 'tacca sinistra' }, 'varianza delle ombre'),
+                    sv('text', { x: 300, y: 24, class: 'tacca sinistra' }, 'varianza delle ombre'),
                     ...altezze(G, 4),
                     ...assi(G, { segni: [0, 90, 180], scrivi: v => v + '°' }),
                     G.curva(g => varianzaLungo(X, g), 'spezzata due', { passi: 90 }),
@@ -77,7 +79,7 @@ export function apri(q) {
             };
         },
         tocca([x, y]) {
-            if (Math.hypot(x, y) < 0.05) return;
+            if (!x && !y) return;
             gradi = Math.round(giro((Math.atan2(y, x) * 180) / Math.PI)) % 180;
             c.scrivi(gradi);
             q.mostra();

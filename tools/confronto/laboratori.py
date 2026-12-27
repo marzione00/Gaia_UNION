@@ -31,8 +31,9 @@ def configurazioni(sorgenti, nomi):
         for nome, corpo in LABORATORIO.findall(lezione.read_text('utf8')):
             opzioni = json.JSONDecoder().raw_decode(corpo)[0] if corpo.startswith('{') else {}
             casi.append([nome, opzioni])
-    registro = (sorgenti / 'src/frontiera/laboratori/indice.js').read_text('utf8')
-    casi += [[nome, {}] for nome in dict.fromkeys(re.findall(r"import\('\./([\w-]+)\.js'\)", registro))]
+    elenchi = (sorgenti / 'src/frontiera/laboratori/elenchi').glob('*.js')
+    registro = ''.join(p.read_text('utf8') for p in sorted(elenchi))
+    casi += [[nome, {}] for nome in dict.fromkeys(re.findall(r"import\('\.\./([\w-]+)\.js'\)", registro))]
     casi += [['trasformazioni', {'vista': vista}] for vista in VISTE_DELLE_TRASFORMAZIONI]
     unici = {json.dumps(caso, sort_keys=True): caso for caso in casi}.values()
     return [caso for caso in unici if not nomi or caso[0] in nomi]

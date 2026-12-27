@@ -2,7 +2,6 @@
  * ogni misura parla nella propria unità. */
 import { componenti, dalCaso } from '../../apprendimento.js';
 import { MISURE, VINI, VITIGNI, VITIGNO } from '../../apprendimento/vini.js';
-import { numero } from '../../calcolo.js';
 import { somma } from '../../statistica.js';
 import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
