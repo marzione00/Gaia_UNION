@@ -61,7 +61,7 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | probabilità condizionata | conditional probability |
 | probabilità totale | total probability |
 | probabilità a priori, a posteriori | prior, posterior probability |
-| verosimiglianza | likelihood |
+| verosimiglianza, valori credibili | likelihood, credible values |
 | indipendenti, disgiunti | independent, disjoint |
 | rapporto di verosimiglianza, quota | likelihood ratio, odds |
 | sensibilità, specificità | sensitivity, specificity |
@@ -346,6 +346,54 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | antenato comune, unione, conflitto | common ancestor, merge, conflict |
 | modulo, interfaccia, dipendenza | module, interface, dependency |
 | piano, giro (di dipendenze) | layer, cycle |
+
+## Statistica
+
+| Italiano | Inglese |
+|---|---|
+| dati, osservazioni | data, observations |
+| media, mediana, quartile | mean, median, quartile |
+| scarto, deviazione standard | deviation, standard deviation |
+| scarto mediano assoluto | median absolute deviation |
+| scatola con i baffi | box with whiskers |
+| classe (di un istogramma) | class |
+| densità stimata con un nucleo | kernel density estimate |
+| popolazione, campione | population, sample |
+| stimatore, stima | estimator, estimate |
+| centrato, distorsione | centred, bias |
+| errore quadratico medio | mean squared error |
+| verosimiglianza, valori credibili | likelihood, credible values |
+| informazione di Fisher | Fisher information |
+| prima e dopo (di un aggiornamento) | prior and posterior |
+| errore standard | standard error |
+| intervallo di confidenza, livello | confidence interval, level |
+| intervallo di previsione | prediction interval |
+| gradi di libertà | degrees of freedom |
+| ripescare, ricampionamento | to resample, resampling |
+| ipotesi nulla | null hypothesis |
+| valore $p$ | $p$-value |
+| falso allarme, effetto mancato | false alarm, missed effect |
+| potenza | power |
+| rimescolare | to shuffle |
+| conteggi visti e attesi | observed and expected counts |
+| quota di falsi fra gli annunciati | false discovery rate |
+| minimi quadrati | least squares |
+| residuo, leva | residual, leverage |
+| colonna (di un modello) | column |
+| a parità di dati | with the same data |
+| analisi della varianza, tavola | analysis of variance, table |
+| fra i gruppi, dentro i gruppi | between groups, within groups |
+| fattore, blocco, interazione | factor, block, interaction |
+| rango, posto in fila | rank |
+| parità (fra valori) | tie |
+| serie temporale | time series |
+| tendenza, stagione, resto | trend, season, remainder |
+| ritardo, autocorrelazione | lag, autocorrelation |
+| stazionaria, che vaga | stationary, wandering |
+| rumore bianco, passeggiata a caso | white noise, random walk |
+| lisciamento esponenziale | exponential smoothing |
+| origine mobile | rolling origin |
+| metodo ingenuo | naive method |
 
 ## Quantum
 

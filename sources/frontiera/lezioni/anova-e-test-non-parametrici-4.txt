@@ -1,0 +1,275 @@
+unit: anova-e-test-non-parametrici-4
+titolo: Soltanto l'ordine ¦ Only the order
+sottotitolo: Che cosa resta di un test quando dei numeri si conserva solo il posto in fila ¦ What remains of a test when of the numbers we keep only the place in the queue
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un valore impazzito ¦ A value gone mad
+Due gruppi di cinque misure: $3{,}1;\ 4{,}2;\ 5{,}0;\ 6{,}4;\ 7{,}7$ e $5{,}6;\ 6{,}9;\ 8{,}1;\ 9{,}3;\ 12$. Il secondo è più alto, e il test di Student dà $p=0{,}055$. Se l'ultimo valore fosse $60$ al posto di $12$ la differenza fra le medie sarebbe molto più grande, e il $p$ di Student salirebbe a $0{,}29$. Un indizio in più a favore ha indebolito la conclusione. Perché?
+@ Two groups of five measurements: $3.1;\ 4.2;\ 5.0;\ 6.4;\ 7.7$ and $5.6;\ 6.9;\ 8.1;\ 9.3;\ 12$. The second is higher, and Student's test gives $p=0.055$. If the last value were $60$ in place of $12$ the difference between the means would be much larger, and Student's $p$ would rise to $0.29$. One more clue in favour has weakened the conclusion. Why?
+:::
+Il valore lontano sposta la media, e gonfia ancora di più la deviazione. Il test lo interpreta come rumore. Chi guardasse soltanto l'ordine vedrebbe la stessa cosa nei due casi: il numero più grande sta nel secondo gruppo, quanto grande è irrilevante.
+@ The far value moves the mean, and inflates the standard deviation even more. The test interprets it as noise. Whoever looked only at the order would see the same thing in the two cases: the largest number is in the second group, how large is irrelevant.
+
+# idea
+::: idea Una gara in cui conta l'arrivo ¦ A race in which the finishing order counts
+In una corsa campestre fra due squadre si sommano i posti d'arrivo dei corridori, e i distacchi restano fuori dal conto. Chi si perde nel bosco e arriva dopo un'ora prende l'ultimo posto, come se fosse arrivato un minuto dopo il penultimo. La squadra più forte occupa i posti bassi. Se le squadre sono pari, i posti sono distribuiti come da un sorteggio, e un sorteggio si sa contare.
+@ In a cross-country race between two teams the finishing places of the runners are added up, and the gaps stay out of the count. Whoever gets lost in the wood and arrives an hour later takes the last place, as if they had arrived a minute after the last but one. The stronger team occupies the low places. If the teams are equal, the places are distributed as by a draw, and a draw can be counted.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella corsa il regolamento decide che contano i posti. Nei dati lo decide chi analizza, e rinuncia a sapere di quanto un gruppo supera l'altro nelle unità originali.
+@ In the race the rules decide that places count. In the data the analyst decides it, and gives up knowing by how much one group exceeds the other in the original units.
+- Due corridori raramente arrivano insieme. Nei dati arrotondati le parità sono comuni, e si dà a tutti la media dei posti occupati.
+@ Two runners rarely arrive together. In rounded data ties are common, and all are given the mean of the places occupied.
+
+# esperimento
+::: previsione Da dodici a sessanta ¦ From twelve to sixty
+Si sostituiscono i valori con i loro posti in fila, da $1$ a $10$, e si confrontano le somme dei posti dei due gruppi. Passando dall'ultimo valore $12$ a $60$, il $p$ del test sui posti
+@ The values are replaced with their places in the queue, from $1$ to $10$, and the sums of the places of the two groups are compared. Going from the last value $12$ to $60$, the $p$ of the test on the places
+(x) resta identico.
+@ stays identical.
+( ) scende, perché la differenza è più grande.
+@ falls, because the difference is larger.
+( ) sale come quello di Student.
+@ rises like Student's.
+( ) diventa impossibile da calcolare.
+@ becomes impossible to calculate.
+>>> esito
+Resta $0{,}056$. Il valore occupa il decimo posto in entrambi i casi. Con dati puliti il test sui posti dà quasi lo stesso risultato di Student, e un valore impazzito lo lascia indifferente.
+@ It stays $0.056$. The value occupies the tenth place in both cases. With clean data the test on the places gives almost the same result as Student's, and a value gone mad leaves it unmoved.
+:::
+::: laboratorio varianza
+{"vista":"posti","gruppi":[[3.1,4.2,5,6.4,7.7],[5.6,6.9,8.1,9.3,12]],"nomi":["A","B"],"estremo":null,"massimo":60}
+---
+Allontana il valore più grande e confronta i due $p$. Poi riportalo indietro fino a superare gli altri uno alla volta: quando cambiano i posti? Conta le coppie, una da A e una da B, in cui vince A.
+@ Move the largest value away and compare the two $p$. Then bring it back until it passes the others one at a time: when do the places change? Count the pairs, one from A and one from B, in which A wins.
+:::
+
+# formalismo
+Il **rango** di un dato è il suo posto nella fila di tutti i dati, dal più piccolo; chi è alla pari riceve la media dei posti occupati.
+@ The **rank** of a datum is its place in the queue of all the data, starting from the smallest; those that tie receive the mean of the places occupied.
+::: definizione Il test di Mann e Whitney ¦ The Mann and Whitney test
+Dati due gruppi di $n$ e $m$ osservazioni, $U$ è il numero di coppie, una per gruppo, in cui vince il primo; le parità valgono mezzo. Con $R$ la somma dei ranghi del primo gruppo, $U=R-\tfrac{n(n+1)}2$. Se le due popolazioni sono uguali, tutte le $\binom{n+m}n$ disposizioni dei posti sono equiprobabili.
+@ Given two groups of $n$ and $m$ observations, $U$ is the number of pairs, one per group, in which the first wins; ties count a half. With $R$ the sum of the ranks of the first group, $U=R-\tfrac{n(n+1)}2$. If the two populations are equal, all the $\binom{n+m}n$ arrangements of the places are equally probable.
+:::
+::: lettura Dai valori ai posti ¦ From the values to the places
+{{fig:postiinfila}}
+---
+$$U=\parte{a}{(1+2+3+5+7)}-\frac{5\cdot 6}2=3\qquad\frac U{\parte{a}{5}\cdot\parte{b}{5}}=0{,}12$$
+[a] $\text{⟦primo gruppo¦first group⟧}$ : posti $1,2,3,5,7$: vince $3$ coppie su $25$
+@ places $1,2,3,5,7$: it wins $3$ pairs out of $25$
+[b] $\text{⟦secondo gruppo¦second group⟧}$ : posti $4,6,8,9,10$; il valore $20$ è soltanto il decimo
+@ places $4,6,8,9,10$; the value $20$ is only the tenth
+:::
+Per gruppi grandi $U$ è quasi normale, con media $\tfrac{nm}2$ e varianza $\tfrac{nm(n+m+1)}{12}$. La quota $\tfrac U{nm}$ è una misura dell'effetto facile da leggere: la probabilità che un dato del primo gruppo superi uno del secondo.
+@ For large groups $U$ is almost normal, with mean $\tfrac{nm}2$ and variance $\tfrac{nm(n+m+1)}{12}$. The share $\tfrac U{nm}$ is a measure of the effect that is easy to read: the probability that a datum of the first group exceeds one of the second.
+| Con i valori | Con i ranghi |
+@ | With the values | With the ranks |
+|---|---|
+| Student, due gruppi | Mann e Whitney |
+@ | Student, two groups | Mann and Whitney |
+| Student, coppie | Wilcoxon: ranghi delle differenze senza segno, poi si sommano quelli delle positive |
+@ | Student, pairs | Wilcoxon: ranks of the differences without sign, then those of the positive ones are added |
+| analisi della varianza | Kruskal e Wallis |
+@ | analysis of variance | Kruskal and Wallis |
+| correlazione | Spearman: la correlazione fra i ranghi |
+@ | correlation | Spearman: the correlation between the ranks |
+**Quanto costa rinunciare ai valori.** Meno di quanto sembri. Per dati a campana il test sui ranghi ha un'efficienza di $\tfrac3\pi\approx 0{,}955$: servono $105$ dati dove Student ne vuole $100$. Per dati con code pesanti conviene di molto, e in nessun caso l'efficienza scende sotto $0{,}864$.
+@ **How much it costs to give up the values.** Less than it seems. For bell-shaped data the test on the ranks has an efficiency of $\tfrac3\pi\approx 0.955$: $105$ data are needed where Student wants $100$. For data with heavy tails it is much better, and in no case does the efficiency fall below $0.864$.
+**Che cosa verifica.** «Le due popolazioni sono uguali.» Se una differisce soltanto per uno spostamento, il test riguarda anche le mediane. Se le forme sono diverse può segnalare una differenza anche con mediane uguali.
+@ **What it tests.** “The two populations are equal.” If one differs only by a shift, the test also concerns the medians. If the shapes are different it may signal a difference even with equal medians.
+::: approfondimento Un chimico e quattro pagine ¦ A chemist and four pages
+Frank Wilcoxon era un chimico e provava insetticidi e fungicidi per un'azienda americana. Doveva confrontare trattamenti a decine, e i calcoli di Student a mano erano lunghi. Nel $1945$ propose in quattro pagine di sostituire i numeri con i loro posti e di sommare quelli: bastavano una matita e una tabellina. Era convinto di avere trovato una scorciatoia un po' rozza. Due anni dopo Henry Mann e il suo allievo Donald Whitney studiarono la stessa idea con gli strumenti della matematica, e negli anni seguenti si scoprì che la scorciatoia perde pochissimo quando Student è al suo meglio, e lo supera spesso quando è in difficoltà.
+@ Frank Wilcoxon was a chemist and tested insecticides and fungicides for an American company. He had to compare treatments by the dozen, and Student's calculations by hand were long. In $1945$ he proposed in four pages to replace the numbers with their places and add those: a pencil and a small table were enough. He was convinced he had found a somewhat rough shortcut. Two years later Henry Mann and his student Donald Whitney studied the same idea with the tools of mathematics, and in the following years it was discovered that the shortcut loses very little when Student is at its best, and often beats it when it is in difficulty.
+:::
+
+# dimostrazione
+**La legge di $U$ è la stessa per tutti i dati.** Se le $N=n+m$ osservazioni sono indipendenti e con la stessa legge continua, ogni ordine è ugualmente probabile, per simmetria. Quindi l'insieme dei posti del primo gruppo è un sottoinsieme di $n$ elementi fra $N$ scelto a caso, qualunque sia la legge dei dati. $\square$
+@ **The law of $U$ is the same for all data.** If the $N=n+m$ observations are independent and with the same continuous law, every order is equally probable, by symmetry. So the set of the places of the first group is a subset of $n$ elements out of $N$ chosen at random, whatever the law of the data. $\square$
+**Media e varianza.** Un posto preso a caso ha media $\tfrac{N+1}2$ e varianza $\tfrac{N^2-1}{12}$. La somma $R$ di $n$ posti estratti senza ripetizione ha media $\tfrac{n(N+1)}2$, e varianza $n\cdot\tfrac{N^2-1}{12}\cdot\tfrac{N-n}{N-1}=\tfrac{nm(N+1)}{12}$. Sottraendo $\tfrac{n(n+1)}2$ la media diventa $\tfrac{n(N+1)}2-\tfrac{n(n+1)}2=\tfrac{nm}2$. $\square$
+@ **Mean and variance.** A place taken at random has mean $\tfrac{N+1}2$ and variance $\tfrac{N^2-1}{12}$. The sum $R$ of $n$ places drawn without repetition has mean $\tfrac{n(N+1)}2$, and variance $n\cdot\tfrac{N^2-1}{12}\cdot\tfrac{N-n}{N-1}=\tfrac{nm(N+1)}{12}$. Subtracting $\tfrac{n(n+1)}2$ the mean becomes $\tfrac{n(N+1)}2-\tfrac{n(n+1)}2=\tfrac{nm}2$. $\square$
+**Perché $R$ conta le coppie vinte.** Il posto di un dato del primo gruppo è uno, più i compagni che supera, più gli avversari che supera. Sommando sui dati del primo gruppo, i primi due pezzi danno $1+2+\dots+n$, il terzo $U$. $\square$
+@ **Why $R$ counts the pairs won.** The place of a datum of the first group is one, plus the teammates it exceeds, plus the opponents it exceeds. Adding over the data of the first group, the first two pieces give $1+2+\dots+n$, the third $U$. $\square$
+
+# esempi
+::: esempio Le coppie vinte ¦ The pairs won
+Eseguire il test di Mann e Whitney sui due gruppi del problema, contando le disposizioni.
+@ Carry out the Mann and Whitney test on the two groups of the problem, counting the arrangements.
+**Le coppie.** $6{,}4$ batte $5{,}6$; $7{,}7$ batte $5{,}6$ e $6{,}9$; gli altri tre valori di A perdono sempre. $U=3$ su $25$.
+@ **The pairs.** $6.4$ beats $5.6$; $7.7$ beats $5.6$ and $6.9$; the other three values of A always lose. $U=3$ out of $25$.
+**Le disposizioni.** Sono $\binom{10}5=252$. Quelle con $U=0,1,2,3$ sono $1,1,2,3$: in tutto $7$.
+@ **The arrangements.** They are $\binom{10}5=252$. Those with $U=0,1,2,3$ are $1,1,2,3$: in all $7$.
+**Il valore p.** Con le due code $\tfrac{14}{252}\approx 0{,}056$.
+@ **The p-value.** With the two tails $\tfrac{14}{252}\approx 0.056$.
+:::
+::: esempio Il mais, terza lettura ¦ The maize, third reading
+Le quindici differenze di Darwin avevano $p=0{,}050$ con Student e $0{,}007$ con i soli segni. Che cosa dice il test di Wilcoxon?
+@ Darwin's fifteen differences had $p=0.050$ with Student and $0.007$ with the signs alone. What does Wilcoxon's test say?
+**I ranghi.** Si ordinano le differenze senza segno. Le due negative, $-6{,}0$ e $-8{,}375$, occupano i posti $10$ e $14$: somma $24$. Le positive hanno il resto, $120-24=96$.
+@ **The ranks.** The differences are sorted without sign. The two negative ones, $-6.0$ and $-8.375$, occupy places $10$ and $14$: sum $24$. The positive ones have the rest, $120-24=96$.
+**Il valore p.** Fra i $2^{15}$ modi di assegnare i segni, quelli almeno così sbilanciati danno $p\approx 0{,}041$.
+@ **The p-value.** Among the $2^{15}$ ways of assigning the signs, those at least this unbalanced give $p\approx 0.041$.
+**La lettura.** I segni ignorano che le due sconfitte sono fra le più grandi; Student le sente per intero; i ranghi stanno in mezzo. Scegliere il test dopo avere visto i tre $p$ sarebbe barare.
+@ **The reading.** The signs ignore that the two defeats are among the largest; Student feels them in full; the ranks lie in between. Choosing the test after seeing the three $p$ would be cheating.
+:::
+Il programma elenca le $252$ disposizioni, e poi prova che un valore estremo lascia fermo il risultato.
+@ The program lists the $252$ arrangements, and then shows that an extreme value leaves the result still.
+```python Contare le coppie vinte ¦ Counting the pairs won
+from itertools import combinations
+
+def ⟦vinte¦won⟧(a, b):
+    return sum((x > y) + (x == y) / 2 for x in a for y in b)
+
+def ⟦esatto¦exact⟧(a, b):
+    ⟦tutti¦everyone⟧, n = a + b, len(a)
+    ⟦centro¦centre⟧ = n * len(b) / 2
+    ⟦visto¦seen⟧ = abs(⟦vinte¦won⟧(a, b) - ⟦centro¦centre⟧)
+    ⟦casi¦cases⟧ = ⟦estremi¦extremes⟧ = 0
+    for s in combinations(range(len(⟦tutti¦everyone⟧)), n):
+        p = [⟦tutti¦everyone⟧[i] for i in s]
+        q = [⟦tutti¦everyone⟧[i] for i in range(len(⟦tutti¦everyone⟧)) if i not in s]
+        ⟦casi¦cases⟧ += 1
+        ⟦estremi¦extremes⟧ += abs(⟦vinte¦won⟧(p, q) - ⟦centro¦centre⟧) >= ⟦visto¦seen⟧
+    return ⟦vinte¦won⟧(a, b), ⟦estremi¦extremes⟧, ⟦casi¦cases⟧, round(⟦estremi¦extremes⟧ / ⟦casi¦cases⟧, 3)
+
+A = [3.1, 4.2, 5.0, 6.4, 7.7]
+print(⟦esatto¦exact⟧(A, [5.6, 6.9, 8.1, 9.3, 12]))
+print(⟦esatto¦exact⟧(A, [5.6, 6.9, 8.1, 9.3, 60]))
+print(⟦esatto¦exact⟧([1, 2, 3], [4, 5, 6]))
+>>> uscita
+(3.0, 14, 252, 0.056)
+(3.0, 14, 252, 0.056)
+(0.0, 2, 20, 0.1)
+```
+L'ultima riga mostra il limite dei campioni minuscoli: con tre contro tre anche la separazione perfetta ha $p=0{,}1$.
+@ The last line shows the limit of tiny samples: with three against three even perfect separation has $p=0.1$.
+
+# errori
+::: errore Credere che basti cambiare test per salvare dati cattivi ¦ Believing that changing test is enough to save bad data
+I ranghi difendono dai valori lontani e dalle forme strane. Osservazioni legate fra loro o gruppi scelti male li ingannano quanto Student.
+@ Ranks defend against far values and strange shapes. Observations linked to one another or badly chosen groups deceive them as much as Student.
+:::
+::: errore Dare soltanto il valore p ¦ Giving only the p-value
+Un test sui ranghi tace sulla grandezza dell'effetto. Accanto si scrivono le mediane, la differenza tipica e la quota di coppie vinte.
+@ A test on the ranks is silent about the size of the effect. Beside it we write the medians, the typical difference and the share of pairs won.
+:::
+::: errore Dire «senza ipotesi» ¦ Saying “without hypotheses”
+Cade l'ipotesi della campana. Restano l'indipendenza dei dati e, per parlare di mediane, che le due forme siano simili.
+@ The hypothesis of the bell falls. There remain the independence of the data and, to speak of medians, that the two shapes are similar.
+:::
+
+# esercizi
+::: esercizio Mettere in fila ¦ Putting in a queue [base]
+Assegna i ranghi a $3;\ 5;\ 5;\ 8;\ 1$. Quanto fa la loro somma, e perché resta la stessa anche con le parità?
+@ Assign the ranks to $3;\ 5;\ 5;\ 8;\ 1$. What is their sum, and why does it stay the same even with ties?
+>>> soluzione
+**I ranghi.** $2;\ 3{,}5;\ 3{,}5;\ 5;\ 1$.
+@ **The ranks.** $2;\ 3.5;\ 3.5;\ 5;\ 1$.
+---
+**La somma.** $15=\tfrac{5\cdot6}2$. Dare a due dati la media dei posti $3$ e $4$ conserva la loro somma.
+@ **The sum.** $15=\tfrac{5\cdot6}2$. Giving two data the mean of places $3$ and $4$ keeps their sum.
+:::
+::: esercizio Contare le vittorie ¦ Counting the wins [base]
+Per $A=\{2,4,5\}$ e $B=\{1,3,6\}$ calcola $U$ contando le coppie e poi con la formula dei ranghi. Quale quota di coppie vince A?
+@ For $A=\{2,4,5\}$ and $B=\{1,3,6\}$ calculate $U$ by counting the pairs and then with the formula of the ranks. What share of pairs does A win?
+>>> soluzione
+**Le coppie.** $2$ batte $1$; $4$ batte $1$ e $3$; $5$ batte $1$ e $3$: $U=5$.
+@ **The pairs.** $2$ beats $1$; $4$ beats $1$ and $3$; $5$ beats $1$ and $3$: $U=5$.
+---
+**I ranghi.** I posti di A sono $2,4,5$: $11-6=5$.
+@ **The ranks.** The places of A are $2,4,5$: $11-6=5$.
+---
+**La quota.** $\tfrac59\approx 0{,}56$: quasi pari.
+@ **The share.** $\tfrac59\approx 0.56$: almost even.
+:::
+::: esercizio Il più piccolo p possibile ¦ The smallest possible p [medio]
+Calcola il minimo $p$ a due code per $3$ contro $3$, $4$ contro $4$ e $5$ contro $5$. Da quale numero un esperimento può arrivare sotto $0{,}05$? E sotto $0{,}01$?
+@ Calculate the minimum two-tailed $p$ for $3$ against $3$, $4$ against $4$ and $5$ against $5$. From which number can an experiment get below $0.05$? And below $0.01$?
+>>> soluzione
+**I minimi.** $\tfrac2{20}=0{,}10$; $\tfrac2{70}\approx 0{,}029$; $\tfrac2{252}\approx 0{,}0079$.
+@ **The minimums.** $\tfrac2{20}=0.10$; $\tfrac2{70}\approx 0.029$; $\tfrac2{252}\approx 0.0079$.
+---
+**Le risposte.** Da quattro per gruppo, e da cinque.
+@ **The answers.** From four per group, and from five.
+:::
+::: esercizio Sei differenze ¦ Six differences [medio]
+Le differenze di sei coppie sono $1{,}2;\ -0{,}4;\ 2{,}1;\ 0{,}9;\ 3{,}0;\ 0{,}7$. Esegui il test di Wilcoxon contando i segni possibili.
+@ The differences of six pairs are $1.2;\ -0.4;\ 2.1;\ 0.9;\ 3.0;\ 0.7$. Carry out Wilcoxon's test counting the possible signs.
+>>> soluzione
+**I ranghi.** In valore assoluto: $0{,}4\to1$, $0{,}7\to2$, $0{,}9\to3$, $1{,}2\to4$, $2{,}1\to5$, $3{,}0\to6$. La somma delle negative è $1$.
+@ **The ranks.** In absolute value: $0.4\to1$, $0.7\to2$, $0.9\to3$, $1.2\to4$, $2.1\to5$, $3.0\to6$. The sum of the negative ones is $1$.
+---
+**I casi.** Fra i $64$ modi di scegliere i segni, la somma delle negative è al massimo $1$ in due: nessuna negativa, oppure soltanto la più piccola.
+@ **The cases.** Among the $64$ ways of choosing the signs, the sum of the negative ones is at most $1$ in two: no negative one, or only the smallest.
+---
+**Il valore p.** $\tfrac{2\cdot 2}{64}\approx 0{,}063$.
+@ **The p-value.** $\tfrac{2\cdot 2}{64}\approx 0.063$.
+:::
+::: esercizio La correlazione dei posti ¦ The correlation of the places [avanzato]
+Senza parità mostra che la correlazione fra due liste di ranghi è $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, con $d_i$ la differenza dei posti. Calcolala per gli ordini $1,2,3,4,5$ e $2,1,4,3,5$.
+@ Without ties show that the correlation between two lists of ranks is $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, with $d_i$ the difference of the places. Calculate it for the orders $1,2,3,4,5$ and $2,1,4,3,5$.
+>>> soluzione
+**La base.** Le due liste contengono gli stessi numeri da $1$ a $n$, quindi hanno la stessa media e la stessa somma di scarti al quadrato, $S=\tfrac{n(n^2-1)}{12}$.
+@ **The basis.** The two lists contain the same numbers from $1$ to $n$, so they have the same mean and the same sum of squared deviations, $S=\tfrac{n(n^2-1)}{12}$.
+---
+**Le differenze.** Con $u_i$ e $v_i$ gli scarti dalla media, $\sum d_i^2=\sum(u_i-v_i)^2=2S-2\sum u_iv_i$.
+@ **The differences.** With $u_i$ and $v_i$ the deviations from the mean, $\sum d_i^2=\sum(u_i-v_i)^2=2S-2\sum u_iv_i$.
+---
+**La correlazione.** $\tfrac{\sum u_iv_i}S=1-\tfrac{\sum d_i^2}{2S}$, che è la formula.
+@ **The correlation.** $\tfrac{\sum u_iv_i}S=1-\tfrac{\sum d_i^2}{2S}$, which is the formula.
+---
+**L'esempio.** $\sum d_i^2=1+1+1+1+0=4$: $1-\tfrac{24}{120}=0{,}8$.
+@ **The example.** $\sum d_i^2=1+1+1+1+0=4$: $1-\tfrac{24}{120}=0.8$.
+:::
+
+# domande
+::: domanda Quando conviene ¦ When it is better
+In quale situazione il test sui ranghi è nettamente preferibile a quello di Student?
+@ In which situation is the test on the ranks clearly preferable to Student's?
+( ) Due gruppi di tre osservazioni. | Con tre contro tre i ranghi non possono scendere sotto $0{,}1$.
+@ Two groups of three observations. | With three against three ranks cannot go below $0.1$.
+(x) Quindici tempi di attesa per gruppo, con qualche valore enorme. | I valori enormi gonfiano la deviazione e lasciano fermi i posti.
+@ Fifteen waiting times per group, with a few huge values. | The huge values inflate the standard deviation and leave the places still.
+( ) Mille misure quasi normali per gruppo. | I due test darebbero la stessa risposta, e le medie si raccontano meglio.
+@ A thousand almost normal measurements per group. | The two tests would give the same answer, and means are easier to tell.
+:::
+::: domanda Una scala di giudizi ¦ A scale of judgements
+I clienti rispondono «scarso, discreto, buono, ottimo». Perché i ranghi sono adatti?
+@ The customers answer “poor, fair, good, excellent”. Why are ranks suitable?
+( ) Le risposte sono parole, e con le parole ogni calcolo è vietato. | Si possono contare e, qui, ordinare.
+@ The answers are words, and with words every calculation is forbidden. | They can be counted and, here, ordered.
+( ) Perché mancano parità. | Con quattro risposte le parità sono moltissime, e la formula le corregge.
+@ Because there are no ties. | With four answers there are very many ties, and the formula corrects for them.
+(x) Le risposte hanno un ordine, e nessuno sa se il passo da discreto a buono vale quanto quello da buono a ottimo. | I ranghi usano soltanto ciò che si sa.
+@ The answers have an order, and nobody knows whether the step from fair to good is worth as much as that from good to excellent. | Ranks use only what is known.
+:::
+::: domanda Un cambio di scala ¦ A change of scale
+Si prende il logaritmo di tutti i dati, positivi. Che cosa succede a $U$ e al $t$ di Student?
+@ The logarithm of all the data, positive, is taken. What happens to $U$ and to Student's $t$?
+(x) $U$ resta uguale, $t$ cambia. | Il logaritmo cresce e conserva l'ordine; le distanze cambiano.
+@ $U$ stays the same, $t$ changes. | The logarithm is increasing and keeps the order; the distances change.
+( ) Restano uguali entrambi. | Medie e deviazioni dei logaritmi sono altre.
+@ Both stay the same. | Means and standard deviations of the logarithms are different.
+( ) Cambiano entrambi. | L'ordine resta quello, e con lui $U$.
+@ Both change. | The order stays the same, and $U$ with it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Sostituendo i valori con i posti, un dato lontano conta quanto l'ultimo della fila.
+@ Replacing the values with the places, a far datum counts as much as the last in the queue.
+- Se i gruppi sono uguali tutte le disposizioni sono equiprobabili, e $p$ si ottiene contando.
+@ If the groups are equal all the arrangements are equally probable, and $p$ is obtained by counting.
+- Si perde pochissimo con dati a campana e si guadagna con code pesanti.
+@ We lose very little with bell-shaped data and gain with heavy tails.
+- La quota di coppie vinte dice quanto è grande l'effetto.
+@ The share of pairs won says how large the effect is.
+:::
+**Prima di questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3); [Quantili, scarti, forme](unit:statistica-descrittiva-2).
+@ **Before this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3); [Quantiles, deviations, shapes](unit:statistica-descrittiva-2).
+**Dopo questa lezione**: [Dati in fila](unit:serie-temporali-1).
+@ **After this lesson**: [Data in a row](unit:serie-temporali-1).
+**Per approfondire**: F. Wilcoxon, «Individual Comparisons by Ranking Methods», *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe ed E. Chicken, *Nonparametric Statistical Methods*, i capitoli 3 e 4.
+@ **Further reading**: F. Wilcoxon, “Individual Comparisons by Ranking Methods”, *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe and E. Chicken, *Nonparametric Statistical Methods*, chapters 3 and 4.

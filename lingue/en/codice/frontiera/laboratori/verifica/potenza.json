@@ -1,0 +1,19 @@
+{
+ "Verifica: falsi allarmi ed effetti mancati": "Testing: false alarms and missed effects",
+ "effetto, in deviazioni standard": "effect, in standard deviations",
+ "falsi allarmi ammessi": "allowed false alarms",
+ "Conta un verso solo": "Count one direction only",
+ "soglia, in errori standard": "threshold, in standard errors",
+ "distanza fra i due mondi": "distance between the two worlds",
+ "effetti mancati": "missed effects",
+ "osservazioni per una potenza dell’80%": "observations for a power of 80%",
+ "nessun effetto da cercare": "no effect to look for",
+ "curva seconda": null,
+ "tacca destra": null,
+ "effetto assente": "effect absent",
+ "tacca sinistra": null,
+ "effetto presente": "effect present",
+ "Se l’effetto c’è, questo esperimento lo dichiara nel {0} dei casi. Se manca, dà comunque un allarme nel {1}.": "If the effect is there, this experiment declares it in {0} of the cases. If it is absent, it still gives an alarm in {1}.",
+ "osservazioni": "observations",
+ "!potenza": "power"
+}

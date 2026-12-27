@@ -1,0 +1,17 @@
+{
+ "Varianza: fra i gruppi e dentro i gruppi": "Variance: between the groups and within the groups",
+ "per {0}": "times {0}",
+ "distanza fra le medie": "distance between the means",
+ "dispersione dentro i gruppi": "spread within the groups",
+ "varianza fra i gruppi": "variance between the groups",
+ "varianza dentro i gruppi": "variance within the groups",
+ "rapporto F": "F ratio",
+ "gradi di libertà": "degrees of freedom",
+ "quota due": null,
+ "quota uno": null,
+ "tacca sinistra": null,
+ "fra i gruppi {0}": "between the groups {0}",
+ "tacca destra": null,
+ "dentro {0}": "within {0}",
+ "La varianza fra i gruppi è {0} volte quella dentro i gruppi. Con gruppi uguali un rapporto così grande uscirebbe con probabilità {1}.": "The variance between the groups is {0} times that within the groups. With equal groups a ratio this large would come out with probability {1}."
+}

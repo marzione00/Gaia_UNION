@@ -1,0 +1,19 @@
+{
+ "Stime: un’opinione che impara": "Estimates: an opinion that learns",
+ "successi immaginati prima": "successes imagined beforehand",
+ "insuccessi immaginati prima": "failures imagined beforehand",
+ "successi visti": "successes seen",
+ "media prima": "mean before",
+ "quota osservata": "observed share",
+ "nessun dato": "no data",
+ "media dopo": "mean after",
+ "intervallo al 95%": "95% interval",
+ "probabilità che superi la metà": "probability of exceeding a half",
+ "curva seconda pallida": null,
+ "L’opinione di partenza vale come {0} prove e pesa per il {1}; i dati pesano per il resto. La media finale sta fra le due.": "The starting opinion is worth {0} trials and weighs {1}; the data weigh the rest. The final mean lies between the two.",
+ "Senza dati resta l’opinione di partenza.": "Without data the starting opinion remains.",
+ "prove": "trials",
+ "tacca{0}": null,
+ " destra": null,
+ " sinistra": null
+}

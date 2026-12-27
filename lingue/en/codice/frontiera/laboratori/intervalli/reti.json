@@ -1,0 +1,16 @@
+{
+ "Intervalli: cento reti per un numero": "Intervals: a hundred nets for one number",
+ "dati in ogni campione": "data in every sample",
+ "fiducia promessa": "promised confidence",
+ "Moltiplicatore": "Multiplier",
+ "dalla legge di Student": "from Student’s law",
+ "dalla campana": "from the bell",
+ "Lancia altre cento reti": "Throw another hundred nets",
+ "reti che contengono il valore": "nets containing the value",
+ "{0} su 100": "{0} out of 100",
+ "in tutti i lanci": "in all the throws",
+ "{0} di {1}": "{0} of {1}",
+ "semilarghezza media": "mean half-width",
+ "{0} reti su 100 mancano il valore vero, disegnato al centro. La promessa è di mancarlo circa {1} volte.": "{0} nets out of 100 miss the true value, drawn in the centre. The promise is to miss it about {1} times.",
+ "!moltiplicatore": "multiplier"
+}

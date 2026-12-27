@@ -1,0 +1,286 @@
+unit: regressione-2
+titolo: Il modello lineare ¦ The linear model
+sottotitolo: Curve, potenze e stagioni con lo stesso calcolo della retta ¦ Curves, powers and seasons with the same calculation as the line
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'anno dei pianeti ¦ The year of the planets
+Di otto pianeti conosci la distanza dal Sole e la durata dell'anno. Il grafico è una curva che sale sempre più in fretta. I minimi quadrati, fin qui, hanno adattato rette. Serve un metodo nuovo per ogni curva?
+@ Of eight planets you know the distance from the Sun and the length of the year. The chart is a curve that rises faster and faster. Least squares, so far, have fitted lines. Do we need a new method for every curve?
+:::
+Basta quasi sempre cambiare le colonne. Se al posto di distanza e durata si scrivono i loro logaritmi, gli otto pianeti si mettono in fila su una retta quasi perfetta. Un solo calcolo serve per rette, parabole, potenze, onde e differenze fra gruppi, e porta con sé gli errori standard di ogni coefficiente.
+@ It is almost always enough to change the columns. If in place of distance and length we write their logarithms, the eight planets line up on an almost perfect line. A single calculation serves for lines, parabolas, powers, waves and differences between groups, and brings with it the standard errors of every coefficient.
+
+# idea
+::: idea Un miscuglio di colonne ¦ A mixture of columns
+Un modello lineare è una tavolozza. Ogni colonna di numeri è un colore di base: tutti uno, le $x$, le $x^2$, un'onda. I coefficienti dicono quanto metterne di ognuno. I minimi quadrati cercano il miscuglio che si avvicina di più alla colonna dei dati.
+@ A linear model is a palette. Every column of numbers is a base colour: all ones, the $x$, the $x^2$, a wave. The coefficients say how much of each to put in. Least squares look for the mixture that comes closest to the column of the data.
+:::
+«Lineare» riguarda i coefficienti: si moltiplica e si somma. Le colonne possono essere curve quanto si vuole.
+@ “Linear” concerns the coefficients: we multiply and add. The columns can be as curved as we like.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un pittore toglie un colore soltanto coprendolo. Qui un coefficiente può essere negativo.
+@ A painter removes a colour only by covering it. Here a coefficient can be negative.
+- Aggiungere colori avvicina sempre di più alla tinta voluta. Aggiungere colonne avvicina sempre di più ai dati visti, caso compreso, e può allontanare da quelli futuri.
+@ Adding colours brings us ever closer to the desired shade. Adding columns brings us ever closer to the data seen, chance included, and may take us further from the future ones.
+
+# esperimento
+::: previsione Lo stesso numero di dati, più vicini ¦ The same number of data, closer together
+Si misurano dieci valori di $y$ con $x$ fra $0$ e $10$, poi altri dieci con $x$ fra $2{,}5$ e $7{,}5$. Il rumore è uguale. Che cosa succede all'errore standard della pendenza?
+@ Ten values of $y$ are measured with $x$ between $0$ and $10$, then another ten with $x$ between $2.5$ and $7.5$. The noise is the same. What happens to the standard error of the slope?
+( ) Resta uguale, perché $n$ è lo stesso.
+@ It stays the same, because $n$ is the same.
+( ) Si dimezza, perché i punti sono più ravvicinati.
+@ It halves, because the points are closer together.
+(x) Raddoppia.
+@ It doubles.
+( ) Quadruplica.
+@ It quadruples.
+>>> esito
+L'errore è $\tfrac\sigma{\sqrt{S_{xx}}}$ e $S_{xx}$ si divide per quattro: raddoppia. Per rimediare con il numero servirebbero quaranta misure al posto di dieci. Scegliere bene dove misurare è gratuito, misurare di più costa.
+@ The error is $\tfrac\sigma{\sqrt{S_{xx}}}$ and $S_{xx}$ is divided by four: it doubles. To make up for it with numbers we would need forty measurements in place of ten. Choosing well where to measure is free, measuring more costs.
+:::
+::: laboratorio regressione
+{"vista":"ventaglio","intercetta":2,"pendenza":0.8,"rumore":1.5,"n":10,"ampiezza":1}
+---
+Il disegno mostra quaranta rette calcolate su quaranta campioni diversi. Stringi le $x$ e guarda il ventaglio aprirsi. Poi trova tre modi diversi di dimezzare la sua apertura.
+@ The drawing shows forty lines calculated on forty different samples. Narrow the $x$ and watch the fan open. Then find three different ways of halving its opening.
+:::
+Le tre strade sono scritte nella formula: dimezzare $\sigma$ con uno strumento migliore, quadruplicare i dati, raddoppiare l'intervallo delle $x$. Hanno costi molto diversi, e la terza si decide prima di cominciare. Con più colonne vale lo stesso principio: ciò che conta è quanto le colonne sono lunghe e quanto si distinguono l'una dall'altra.
+@ The three ways are written in the formula: halving $\sigma$ with a better instrument, quadrupling the data, doubling the range of the $x$. They have very different costs, and the third is decided before starting. With more columns the same principle holds: what matters is how long the columns are and how well they can be told apart.
+
+# formalismo
+Con $n$ osservazioni e $p$ colonne, uno compreso, si scrive $y=X\beta+\varepsilon$: $X$ ha una riga per osservazione e una colonna per ogni spiegazione.
+@ With $n$ observations and $p$ columns, the ones included, we write $y=X\beta+\varepsilon$: $X$ has one row per observation and one column for every explanation.
+::: legge Stima e incertezza ¦ Estimate and uncertainty
+Se le colonne di $X$ sono indipendenti, $b=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$. Se gli scarti hanno media zero, uguale varianza $\sigma^2$ e sono incorrelati, allora $E(b)=\beta$ e $\operatorname{Var}(b)=\sigma^2(X^{\mathsf T}X)^{-1}$. L'errore standard di $b_j$ è $s\sqrt{c_{jj}}$, con $c_{jj}$ il posto $j$ sulla diagonale di $(X^{\mathsf T}X)^{-1}$ e $s^2=\tfrac{\sum e_i^2}{n-p}$.
+@ If the columns of $X$ are independent, $b=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$. If the deviations have mean zero, equal variance $\sigma^2$ and are uncorrelated, then $E(b)=\beta$ and $\operatorname{Var}(b)=\sigma^2(X^{\mathsf T}X)^{-1}$. The standard error of $b_j$ is $s\sqrt{c_{jj}}$, with $c_{jj}$ the place $j$ on the diagonal of $(X^{\mathsf T}X)^{-1}$ and $s^2=\tfrac{\sum e_i^2}{n-p}$.
+:::
+| Modello | Colonne | Il coefficiente dice |
+@ | Model | Columns | The coefficient says |
+|---|---|---|
+| retta | $1,\ x$ | quanto cresce $y$ per unità di $x$ |
+@ | line | $1,\ x$ | how much $y$ grows per unit of $x$ |
+| parabola | $1,\ x,\ x^2$ | quanto curva |
+@ | parabola | $1,\ x,\ x^2$ | how much it curves |
+| potenza $y=ax^k$ | $1,\ \ln x$, con $\ln y$ | l'esponente $k$ |
+@ | power $y=ax^k$ | $1,\ \ln x$, with $\ln y$ | the exponent $k$ |
+| crescita $y=ae^{kx}$ | $1,\ x$, con $\ln y$ | il tasso $k$ |
+@ | growth $y=ae^{kx}$ | $1,\ x$, with $\ln y$ | the rate $k$ |
+| onda di periodo $T$ | $1,\ \sin\tfrac{2\pi t}T,\ \cos\tfrac{2\pi t}T$ | ampiezza e fase |
+@ | wave of period $T$ | $1,\ \sin\tfrac{2\pi t}T,\ \cos\tfrac{2\pi t}T$ | amplitude and phase |
+::: lettura Un triangolo rettangolo fra i dati ¦ A right triangle among the data
+{{fig:triangolodati}}
+---
+$$\parte{t}{\sum(y_i-\bar y)^2}=\parte{m}{\sum(\hat y_i-\bar y)^2}+\parte{e}{\sum e_i^2}\qquad R^2=\frac{\parte{m}{\text{⟦spiegata¦explained⟧}}}{\parte{t}{\text{⟦totale¦total⟧}}}$$
+[t] $y-\bar y$ : quanto i dati si allontanano dalla loro media
+@ how far the data move away from their mean
+[m] $\hat y-\bar y$ : l'ombra sul piano delle colonne, la parte che il modello riproduce
+@ the shadow on the plane of the columns, the part the model reproduces
+[e] $e=y-\hat y$ : ciò che resta, perpendicolare a tutte le colonne
+@ what remains, perpendicular to all the columns
+:::
+**Servono davvero le colonne?** Se fossero inutili, la parte spiegata sarebbe soltanto rumore proiettato su $p-1$ direzioni. Il rapporto fra i due pezzi, ognuno diviso per il numero delle proprie direzioni,
+@ **Are the columns really needed?** If they were useless, the explained part would be only noise projected on $p-1$ directions. The ratio between the two pieces, each divided by the number of its own directions,
+= $$F=\frac{\sum(\hat y_i-\bar y)^2/(p-1)}{\sum e_i^2/(n-p)},$$
+sarebbe vicino a $1$, con una legge nota che porta il nome di Fisher. Con una colonna sola $F=t^2$.
+@ would be close to $1$, with a known law that bears the name of Fisher. With a single column $F=t^2$.
+**Il prezzo di una colonna.** $R^2$ sale sempre, anche con una colonna di numeri a caso. L'$R^2$ corretto, $1-(1-R^2)\tfrac{n-1}{n-p}$, fa pagare ogni colonna e scende quando il guadagno è inferiore al caso.
+@ **The price of a column.** $R^2$ always rises, even with a column of random numbers. The adjusted $R^2$, $1-(1-R^2)\tfrac{n-1}{n-p}$, charges for every column and falls when the gain is less than chance.
+::: approfondimento L'elefante di von Neumann ¦ Von Neumann's elephant
+Nel $1953$ il giovane Freeman Dyson andò a Chicago a mostrare a Enrico Fermi dei calcoli che riproducevano bene i suoi esperimenti. Fermi chiese quanti parametri liberi avesse usato. Quattro, rispose Dyson. Fermi ricordò una battuta dell'amico John von Neumann: con quattro parametri era capace di disegnare un elefante, e con cinque gli faceva muovere la proboscide. Il colloquio finì lì, e Dyson raccontò di essergli stato grato per tutta la vita, perché quella teoria era davvero sbagliata. Un accordo vale poco se il modello era libero di piegarsi in ogni direzione.
+@ In $1953$ the young Freeman Dyson went to Chicago to show Enrico Fermi some calculations that reproduced his experiments well. Fermi asked how many free parameters he had used. Four, answered Dyson. Fermi recalled a quip of his friend John von Neumann: with four parameters he was able to draw an elephant, and with five he made it move its trunk. The conversation ended there, and Dyson said he was grateful to him for the rest of his life, because that theory was indeed wrong. An agreement is worth little if the model was free to bend in every direction.
+:::
+
+# dimostrazione
+**Media e varianza di b.** Con $A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}$ si ha $b=Ay=\beta+A\varepsilon$, perché $AX=I$. Quindi $E(b)=\beta$ e $\operatorname{Var}(b)=\sigma^2AA^{\mathsf T}=\sigma^2(X^{\mathsf T}X)^{-1}$. $\square$
+@ **Mean and variance of b.** With $A=(X^{\mathsf T}X)^{-1}X^{\mathsf T}$ we have $b=Ay=\beta+A\varepsilon$, because $AX=I$. So $E(b)=\beta$ and $\operatorname{Var}(b)=\sigma^2AA^{\mathsf T}=\sigma^2(X^{\mathsf T}X)^{-1}$. $\square$
+**Gauss e Markov: fra i centrati lineari nessuno fa meglio.** Sia $\tilde b=(A+D)y$ un altro stimatore lineare e centrato per ogni $\beta$. Da $(A+D)X=I$ segue $DX=0$, quindi $DA^{\mathsf T}=DX(X^{\mathsf T}X)^{-1}=0$ e
+@ **Gauss and Markov: among the linear centred ones none does better.** Let $\tilde b=(A+D)y$ be another linear estimator, centred for every $\beta$. From $(A+D)X=I$ it follows that $DX=0$, so $DA^{\mathsf T}=DX(X^{\mathsf T}X)^{-1}=0$ and
+= $$\operatorname{Var}(\tilde b)=\sigma^2(A+D)(A+D)^{\mathsf T}=\sigma^2AA^{\mathsf T}+\sigma^2DD^{\mathsf T}.$$
+Sulla diagonale $DD^{\mathsf T}$ ha somme di quadrati: ogni varianza cresce o resta uguale. Le campane non sono mai servite. $\square$
+@ On the diagonal $DD^{\mathsf T}$ has sums of squares: every variance grows or stays the same. The bells were never needed. $\square$
+**Il triangolo.** I residui sono perpendicolari a tutte le colonne, quindi a $\hat y$ e alla colonna di uno. Perciò $\hat y-\bar y$ ed $e$ sono perpendicolari, e vale il teorema di Pitagora. $\square$
+@ **The triangle.** The residuals are perpendicular to all the columns, hence to $\hat y$ and to the column of ones. Therefore $\hat y-\bar y$ and $e$ are perpendicular, and Pythagoras' theorem holds. $\square$
+
+# esempi
+::: esempio La terza legge, dai dati ¦ The third law, from the data
+Per gli otto pianeti si adatta $\ln T=b_0+b_1\ln d$, con la distanza in unità astronomiche e il periodo in anni. Il programma qui sotto dà $b_1=1{,}4998$ con errore $0{,}0001$. Che legge è?
+@ For the eight planets we fit $\ln T=b_0+b_1\ln d$, with the distance in astronomical units and the period in years. The program below gives $b_1=1.4998$ with error $0.0001$. Which law is it?
+**L'esponente.** $T\propto d^{1{,}5}$, cioè $T^2\propto d^3$: la terza legge di Keplero.
+@ **The exponent.** $T\propto d^{1.5}$, that is $T^2\propto d^3$: Kepler's third law.
+**L'altezza.** $b_0\approx 0$, perché nelle unità scelte la Terra ha $d=1$ e $T=1$.
+@ **The height.** $b_0\approx 0$, because in the units chosen the Earth has $d=1$ and $T=1$.
+**La lettura.** Il modello lineare trova l'esponente senza che nessuno glielo suggerisca. Il motivo di quell'esponente è un altro discorso, e lo diede Newton.
+@ **The reading.** The linear model finds the exponent without anyone suggesting it. The reason for that exponent is another matter, and Newton gave it.
+:::
+::: esempio Un'onda con tre colonne ¦ A wave with three columns
+Dodici temperature medie mensili seguono un'onda con periodo di dodici mesi. Con le colonne $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ i minimi quadrati danno i coefficienti $13$, $-5$, $-8$. Quanto vale l'escursione, e in quale mese cade il minimo?
+@ Twelve mean monthly temperatures follow a wave with a period of twelve months. With the columns $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ least squares give the coefficients $13$, $-5$, $-8$. What is the range, and in which month does the minimum fall?
+**L'ampiezza.** $\sqrt{5^2+8^2}\approx 9{,}4$ gradi: la temperatura va da circa $3{,}6$ a $22{,}4$.
+@ **The amplitude.** $\sqrt{5^2+8^2}\approx 9.4$ degrees: the temperature goes from about $3.6$ to $22.4$.
+**Il minimo.** L'onda si scrive $13-9{,}4\cos\tfrac{2\pi(t-t_0)}{12}$ con $\tan\tfrac{2\pi t_0}{12}=\tfrac58$, quindi $t_0\approx 1{,}07$: a gennaio, se $t=1$ indica quel mese.
+@ **The minimum.** The wave is written $13-9.4\cos\tfrac{2\pi(t-t_0)}{12}$ with $\tan\tfrac{2\pi t_0}{12}=\tfrac58$, so $t_0\approx 1.07$: in January, if $t=1$ denotes that month.
+**La lettura.** Ampiezza e ritardo sono incogniti e compaiono dentro il coseno, un problema curvo. Scritti come somma di seno e coseno diventano due coefficienti lineari.
+@ **The reading.** Amplitude and delay are unknown and appear inside the cosine, a curved problem. Written as a sum of sine and cosine they become two linear coefficients.
+:::
+::: esempio Una colonna in più ¦ One more column
+Con venti osservazioni e due spiegazioni $R^2=0{,}50$. Aggiungendo una terza colonna $R^2=0{,}505$. Conviene?
+@ With twenty observations and two explanations $R^2=0.50$. Adding a third column $R^2=0.505$. Is it worth it?
+**Prima.** $1-0{,}5\cdot\tfrac{19}{17}\approx 0{,}44$.
+@ **Before.** $1-0.5\cdot\tfrac{19}{17}\approx 0.44$.
+**Dopo.** $1-0{,}495\cdot\tfrac{19}{16}\approx 0{,}41$: scende.
+@ **After.** $1-0.495\cdot\tfrac{19}{16}\approx 0.41$: it falls.
+**La lettura.** Una colonna a caso farebbe salire $R^2$ in media di $\tfrac{0{,}5}{17}\approx 0{,}03$. Questa ha portato $0{,}005$: meno del rumore.
+@ **The reading.** A random column would raise $R^2$ on average by $\tfrac{0.5}{17}\approx 0.03$. This one brought $0.005$: less than noise.
+:::
+```python Gli otto pianeti ¦ The eight planets
+from math import exp, log, sqrt
+
+⟦distanza¦distance⟧ = [0.387, 0.723, 1.000, 1.524, 5.203, 9.537, 19.19, 30.07]
+⟦anno¦year⟧ = [0.2408, 0.6152, 1.0000, 1.8808, 11.862, 29.447, 84.017, 164.79]
+x = [log(d) for d in ⟦distanza¦distance⟧]
+y = [log(t) for t in ⟦anno¦year⟧]
+n = len(x)
+mx, my = sum(x) / n, sum(y) / n
+Sxx = sum((v - mx) ** 2 for v in x)
+b1 = sum((v - mx) * (w - my) for v, w in zip(x, y)) / Sxx
+b0 = my - b1 * mx
+s = sqrt(sum((w - b0 - b1 * v) ** 2 for v, w in zip(x, y)) / (n - 2))
+print("⟦esponente¦exponent⟧", f"{b1:.4f}", "+/-", f"{s / sqrt(Sxx):.4f}")
+print("⟦fattore¦factor⟧", f"{exp(b0):.4f}")
+print("⟦Cerere, a 2,77¦Ceres, at 2.77⟧", f"{exp(b0) * 2.77 ** b1:.2f}")
+>>> uscita
+⟦esponente 1.4998 +/- 0.0001¦exponent 1.4998 +/- 0.0001⟧
+⟦fattore 1.0001¦factor 1.0001⟧
+⟦Cerere, a 2,77 4.61¦Ceres, at 2.77 4.61⟧
+```
+L'ultima riga prevede l'anno di Cerere, un corpo fuori dall'elenco: il valore osservato è $4{,}60$. Una previsione riuscita su un caso nuovo vale più di qualunque $R^2$.
+@ The last line predicts the year of Ceres, a body outside the list: the observed value is $4.60$. A successful prediction on a new case is worth more than any $R^2$.
+
+# errori
+::: errore Pensare che «lineare» voglia dire «retta» ¦ Thinking that “linear” means “line”
+$y=b_0+b_1x+b_2x^2$ è lineare nei coefficienti ed è una parabola. $y=\tfrac{a\,x}{c+x}$ è fuori dalla famiglia: $c$ sta al denominatore, e il minimo va cercato per passi.
+@ $y=b_0+b_1x+b_2x^2$ is linear in the coefficients and is a parabola. $y=\tfrac{a\,x}{c+x}$ is outside the family: $c$ is in the denominator, and the minimum must be sought step by step.
+:::
+::: errore Scegliere il modello con R² più alto ¦ Choosing the model with the highest R²
+Vince sempre quello con più colonne. Il confronto si fa sull'$R^2$ corretto, sull'$F$ delle colonne aggiunte, o meglio su dati lasciati da parte.
+@ The one with more columns always wins. The comparison is made on the adjusted $R^2$, on the $F$ of the added columns, or better on data left aside.
+:::
+::: errore Dimenticare che il logaritmo cambia gli scarti ¦ Forgetting that the logarithm changes the deviations
+Adattando $\ln y$ si rendono minimi gli errori relativi: il $10\%$ in più pesa uguale su $5$ e su $5000$. Se gli errori di misura sono assoluti, i dati piccoli finiscono per contare troppo.
+@ By fitting $\ln y$ we minimise the relative errors: $10\%$ more weighs the same on $5$ and on $5000$. If the measurement errors are absolute, the small data end up counting too much.
+:::
+
+# esercizi
+::: esercizio Lineare o no ¦ Linear or not [base]
+Quali modelli si adattano con i minimi quadrati lineari, anche dopo una trasformazione? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
+@ Which models can be fitted with linear least squares, even after a transformation? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
+>>> soluzione
+**I primi tre.** (a) con la colonna $\tfrac1x$; (b) passando a $\ln y$; (c) con la colonna $\ln x$.
+@ **The first three.** (a) with the column $\tfrac1x$; (b) by switching to $\ln y$; (c) with the column $\ln x$.
+---
+**Il quarto.** La somma impedisce al logaritmo di separare i due pezzi: resta fuori.
+@ **The fourth.** The sum prevents the logarithm from separating the two pieces: it stays outside.
+:::
+::: esercizio Una crescita ¦ A growth [base]
+Per una coltura di batteri $\ln y=2{,}0+0{,}10\,x$, con $x$ in ore. Di quanto cresce ogni ora, in percentuale? In quanto tempo raddoppia?
+@ For a culture of bacteria $\ln y=2.0+0.10\,x$, with $x$ in hours. By how much does it grow every hour, as a percentage? How long does it take to double?
+>>> soluzione
+**Ogni ora.** Il fattore è $e^{0{,}10}\approx 1{,}105$: il $10{,}5\%$.
+@ **Every hour.** The factor is $e^{0.10}\approx 1.105$: $10.5\%$.
+---
+**Il raddoppio.** $\tfrac{\ln2}{0{,}10}\approx 6{,}9$ ore.
+@ **The doubling.** $\tfrac{\ln2}{0.10}\approx 6.9$ hours.
+:::
+::: esercizio Dal triangolo ai numeri ¦ From the triangle to the numbers [medio]
+Per i cinque punti $(1,2),(2,4),(3,5),(4,4),(5,5)$ la retta è $2{,}2+0{,}6x$. Verifica la relazione fra le tre somme di quadrati, calcola $R^2$, $F$ e confronta $F$ con $t^2$.
+@ For the five points $(1,2),(2,4),(3,5),(4,4),(5,5)$ the line is $2.2+0.6x$. Check the relation between the three sums of squares, calculate $R^2$, $F$ and compare $F$ with $t^2$.
+>>> soluzione
+**Le somme.** Totale: $4+0+1+0+1=6$. Spiegata: $0{,}6^2\cdot 10=3{,}6$. Residui: $2{,}4$.
+@ **The sums.** Total: $4+0+1+0+1=6$. Explained: $0.6^2\cdot 10=3.6$. Residuals: $2.4$.
+---
+**I rapporti.** $R^2=0{,}6$ e $F=\tfrac{3{,}6/1}{2{,}4/3}=4{,}5$.
+@ **The ratios.** $R^2=0.6$ and $F=\tfrac{3.6/1}{2.4/3}=4.5$.
+---
+**Il confronto.** $t=\tfrac{0{,}6}{0{,}283}\approx 2{,}12$, e $2{,}12^2\approx 4{,}5$.
+@ **The comparison.** $t=\tfrac{0.6}{0.283}\approx 2.12$, and $2.12^2\approx 4.5$.
+:::
+::: esercizio Quattro prove per due effetti ¦ Four trials for two effects [medio]
+Un cuoco vuole stimare l'effetto di sale e forno con quattro prove. Codifica $-1$ e $1$ i due livelli. Schema A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Schema B: due prove con tutto a $-1$, una con il solo sale a $1$, una con il solo forno a $1$. Trova la varianza dell'effetto del sale nei due schemi, con $c_{jj}=\tfrac38$ nel secondo.
+@ A cook wants to estimate the effect of salt and oven with four trials. Code the two levels $-1$ and $1$. Design A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Design B: two trials with everything at $-1$, one with only the salt at $1$, one with only the oven at $1$. Find the variance of the effect of salt in the two designs, with $c_{jj}=\tfrac38$ in the second.
+>>> soluzione
+**Lo schema A.** Le tre colonne sono perpendicolari: $X^{\mathsf T}X=4I$ e la varianza è $\tfrac{\sigma^2}4=0{,}25\,\sigma^2$.
+@ **Design A.** The three columns are perpendicular: $X^{\mathsf T}X=4I$ and the variance is $\tfrac{\sigma^2}4=0.25\,\sigma^2$.
+---
+**Lo schema B.** $0{,}375\,\sigma^2$.
+@ **Design B.** $0.375\,\sigma^2$.
+---
+**La lettura.** Cambiare una cosa alla volta sembra più ordinato e spreca informazione. Nello schema A ogni prova lavora per entrambi gli effetti.
+@ **The reading.** Changing one thing at a time seems tidier and wastes information. In design A every trial works for both effects.
+:::
+::: esercizio Dati di qualità diversa ¦ Data of different quality [avanzato]
+Ogni $y_i$ è la media di $m_i$ misure, quindi ha varianza $\tfrac{\sigma^2}{m_i}$. Mostra che moltiplicando la riga $i$ di $X$ e di $y$ per $\sqrt{m_i}$ si torna alle ipotesi del teorema, e scrivi la somma che si rende minima.
+@ Every $y_i$ is the mean of $m_i$ measurements, so it has variance $\tfrac{\sigma^2}{m_i}$. Show that by multiplying row $i$ of $X$ and of $y$ by $\sqrt{m_i}$ we return to the hypotheses of the theorem, and write the sum that is minimised.
+>>> soluzione
+**Gli scarti.** $\sqrt{m_i}\,\varepsilon_i$ ha varianza $m_i\cdot\tfrac{\sigma^2}{m_i}=\sigma^2$, uguale per tutti.
+@ **The deviations.** $\sqrt{m_i}\,\varepsilon_i$ has variance $m_i\cdot\tfrac{\sigma^2}{m_i}=\sigma^2$, the same for all.
+---
+**La somma.** $\sum_im_i\,(y_i-x_i^{\mathsf T}\beta)^2$: i minimi quadrati **pesati**. Chi ha più misure alle spalle attira di più la retta.
+@ **The sum.** $\sum_im_i\,(y_i-x_i^{\mathsf T}\beta)^2$: **weighted** least squares. Whoever has more measurements behind attracts the line more.
+---
+**La soluzione.** $b=(X^{\mathsf T}WX)^{-1}X^{\mathsf T}Wy$, con $W$ diagonale di pesi $m_i$. Con la sola colonna di uno si ritrova la media pesata degli studi.
+@ **The solution.** $b=(X^{\mathsf T}WX)^{-1}X^{\mathsf T}Wy$, with $W$ diagonal with weights $m_i$. With the column of ones alone we find again the weighted mean of the studies.
+:::
+
+# domande
+::: domanda Una colonna di numeri a caso ¦ A column of random numbers
+Aggiungi al modello una colonna di numeri estratti a sorte. Che cosa fanno $R^2$ e l'errore di previsione su dati nuovi?
+@ You add to the model a column of numbers drawn at random. What do $R^2$ and the prediction error on new data do?
+( ) Restano uguali entrambi, perché la colonna è inutile. | Uguali lo sarebbero soltanto se il suo coefficiente fosse esattamente zero.
+@ Both stay the same, because the column is useless. | They would be the same only if its coefficient were exactly zero.
+(x) $R^2$ sale un poco, l'errore di solito peggiora. | La colonna insegue il rumore dei dati visti.
+@ $R^2$ rises slightly, the error usually gets worse. | The column chases the noise of the data seen.
+( ) $R^2$ scende, l'errore sale. | $R^2$ non può scendere aggiungendo una colonna.
+@ $R^2$ falls, the error rises. | $R^2$ cannot fall when a column is added.
+:::
+::: domanda Le ipotesi del teorema ¦ The hypotheses of the theorem
+Che cosa serve perché i minimi quadrati siano i migliori fra gli stimatori lineari centrati?
+@ What is needed for least squares to be the best among the linear centred estimators?
+( ) Che gli scarti siano normali. | Serve per i test con pochi dati, e il teorema ne fa a meno.
+@ That the deviations are normal. | It is needed for tests with few data, and the theorem does without it.
+(x) Che gli scarti abbiano media zero, uguale varianza e nessun legame fra loro. | Se una cade, i pesi giusti sono altri.
+@ That the deviations have mean zero, equal variance and no link between them. | If one fails, the right weights are different.
+( ) Che le colonne siano perpendicolari. | È comodo, e basta che siano indipendenti.
+@ That the columns are perpendicular. | It is convenient, and it is enough that they are independent.
+:::
+::: domanda Un esponente ¦ An exponent
+Per gli animali si trova $\ln(\text{consumo})=b_0+0{,}75\,\ln(\text{massa})$. Se la massa si moltiplica per $16$, il consumo si moltiplica per
+@ For animals we find $\ln(\text{consumption})=b_0+0.75\,\ln(\text{mass})$. If the mass is multiplied by $16$, the consumption is multiplied by
+( ) $16$ | Accadrebbe con esponente $1$.
+@ $16$ | It would happen with exponent $1$.
+( ) $12$ | È $0{,}75\cdot 16$: in una potenza l'esponente non moltiplica.
+@ $12$ | It is $0.75\cdot 16$: in a power the exponent does not multiply.
+(x) $8$ | $16^{0{,}75}=2^3$.
+@ $8$ | $16^{0.75}=2^3$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un modello lineare è una somma di colonne pesate: rette, curve, potenze e onde usano lo stesso calcolo.
+@ A linear model is a sum of weighted columns: lines, curves, powers and waves use the same calculation.
+- $\sigma^2(X^{\mathsf T}X)^{-1}$ contiene l'incertezza di ogni coefficiente e dipende da dove si misura.
+@ $\sigma^2(X^{\mathsf T}X)^{-1}$ contains the uncertainty of every coefficient and depends on where we measure.
+- Totale, spiegata e residui formano un triangolo rettangolo; $F$ ne confronta i cateti.
+@ Total, explained and residuals form a right triangle; $F$ compares its legs.
+- $R^2$ cresce con ogni colonna: da solo è un cattivo giudice.
+@ $R^2$ grows with every column: alone it is a bad judge.
+:::
+**Prima di questa lezione**: [Una retta con il suo dubbio](unit:regressione-1); [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+@ **Before this lesson**: [A line with its doubt](unit:regressione-1); [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Dopo questa lezione**: [Più cause insieme](unit:regressione-3).
+@ **After this lesson**: [Several causes together](unit:regressione-3).
+**Per approfondire**: J. J. Faraway, *Linear Models with R*, i capitoli da 2 a 4; F. Dyson, «A Meeting with Enrico Fermi», *Nature*, 2004.
+@ **Further reading**: J. J. Faraway, *Linear Models with R*, chapters 2 to 4; F. Dyson, “A Meeting with Enrico Fermi”, *Nature*, 2004.

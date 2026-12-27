@@ -32,6 +32,7 @@ import { DI_ANALISI } from './aiuti-analisi.mjs';
 import { DI_DISCRETA } from './aiuti-discreta.mjs';
 import { DI_SISTEMI } from './aiuti-sistemi.mjs';
 import { DI_SOFTWARE } from './aiuti-software.mjs';
+import { DI_STATISTICA } from './aiuti-statistica.mjs';
 import { DI_TEORICA } from './aiuti-teorica.mjs';
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
     lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')),
@@ -148,7 +149,8 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
                         ...DI_SISTEMI,
                         ...DI_ALGORITMI,
                         ...DI_TEORICA,
-                        ...DI_SOFTWARE
+                        ...DI_SOFTWARE,
+                        ...DI_STATISTICA
                     ].includes(id),
                     `${f}: laboratorio ${id}`
                 );

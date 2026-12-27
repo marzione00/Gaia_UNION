@@ -1,0 +1,22 @@
+{
+ "Regressione: due cause insieme": "Regression: two causes together",
+ "soltanto x": "only x",
+ "x e il gruppo": "x and the group",
+ "x, il gruppo e il loro prodotto": "x, the group and their product",
+ "Modello": "Model",
+ "gruppo «{0}»": "group “{0}”",
+ "{0} nel gruppo «{1}»": "{0} in group “{1}”",
+ "effetto di {0}": "effect of {0}",
+ "dispersione attorno al modello": "spread around the model",
+ "R² corretto": "adjusted R²",
+ "errore standard": "standard error",
+ "retta-gruppo uno": null,
+ "retta-gruppo due": null,
+ "tacca sinistra": null,
+ "Ignorando il gruppo, l’effetto di {0} risulta {1}.": "Ignoring the group, the effect of {0} turns out to be {1}.",
+ "A parità di gruppo, l’effetto di {0} è {1}. Fra i due gruppi c’è una distanza di {2}.": "Within the same group, the effect of {0} is {1}. Between the two groups there is a distance of {2}.",
+ "Ogni gruppo ha la sua pendenza: {0} e {1}.": "Each group has its own slope: {0} and {1}.",
+ "!costante": "constant",
+ "!termine": "term",
+ "!coefficiente": "coefficient"
+}

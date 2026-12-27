@@ -1,0 +1,18 @@
+{
+ "Dati: il centro e la dispersione": "Data: centre and spread",
+ "dato più grande": "largest datum",
+ "quanti dati": "number of data",
+ "deviazione standard": "standard deviation",
+ "scarto fra i quartili": "interquartile range",
+ "scarto mediano": "median deviation",
+ "La media sta {0} della mediana di {1}: la tirano i dati {2}. Sotto l’asse, la scatola con i quartili.": "The mean lies {0} of the median by {1}: the {2} data pull it. Below the axis, the box with the quartiles.",
+ "a destra": "to the right",
+ "a sinistra": "to the left",
+ "più grandi": "larger",
+ "più piccoli": "smaller",
+ "Media e mediana sono vicine: i dati si distribuiscono in modo simile dalle due parti. Sotto l’asse, la scatola con i quartili.": "Mean and median are close: the data are distributed in a similar way on the two sides. Below the axis, the box with the quartiles.",
+ "forte": null,
+ "uno": null,
+ "!media": "mean",
+ "!mediana": "median"
+}

@@ -1,0 +1,284 @@
+unit: regressione-3
+titolo: Più cause insieme ¦ Several causes together
+sottotitolo: Che cosa vuol dire «a parità del resto», e quando si può dire ¦ What “all else being equal” means, and when it can be said
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il concime che fa male ¦ The fertiliser that does harm
+In dieci parcelle si misurano concime e raccolto. La retta scende: più concime, meno raccolto. Il fornitore protesta. Guardando meglio, cinque parcelle stanno in un campo ricco, dove i contadini ne usano poco, e cinque in un campo povero, dove abbondano. Quanto rende davvero un chilo di concime?
+@ In ten plots fertiliser and harvest are measured. The line goes down: more fertiliser, less harvest. The supplier protests. Looking more closely, five plots are in a rich field, where the farmers use little, and five in a poor field, where they use plenty. How much does a kilo of fertiliser really yield?
+:::
+La retta unica mescola due effetti: quello del concime e quello del campo. Per separarli si potrebbe calcolare una retta per ogni campo. Il modello lineare fa di meglio: aggiunge una colonna che dice in quale campo si è, e stima tutto insieme.
+@ The single line mixes two effects: that of the fertiliser and that of the field. To separate them we could calculate one line for each field. The linear model does better: it adds a column saying which field we are in, and estimates everything together.
+
+# idea
+::: idea Confrontare chi si somiglia ¦ Comparing those who are alike
+Il coefficiente di una colonna, quando le altre sono presenti, confronta osservazioni che differiscono in quella colonna e sono uguali nelle altre. «Un chilo in più, nello stesso campo.» Quando nessuna coppia di osservazioni è davvero uguale nel resto, il modello costruisce il confronto per calcolo, supponendo che gli effetti si sommino.
+@ The coefficient of a column, when the others are present, compares observations that differ in that column and are equal in the others. “One kilo more, in the same field.” When no pair of observations is really equal in the rest, the model builds the comparison by calculation, supposing that the effects add up.
+:::
+È ciò che fa chi giudica due corridori che hanno gareggiato in giorni diversi: toglie il vento, toglie la pendenza, e confronta quello che rimane.
+@ It is what one does when judging two runners who raced on different days: take away the wind, take away the slope, and compare what remains.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Vento e pendenza si conoscono. Il modello toglie soltanto ciò che qualcuno ha misurato e messo in una colonna.
+@ Wind and slope are known. The model takes away only what someone has measured and put in a column.
+- Togliere il vento è sempre lecito. Togliere una conseguenza dell'effetto che si studia cancella proprio l'effetto.
+@ Taking away the wind is always legitimate. Taking away a consequence of the effect under study deletes precisely the effect.
+
+# esperimento
+::: previsione Aggiungere il campo ¦ Adding the field
+Con la sola colonna del concime la pendenza è $-0{,}45$ quintali per chilo. Aggiungendo la colonna «campo povero», quanto diventa?
+@ With the fertiliser column alone the slope is $-0.45$ quintals per kilo. Adding the column “poor field”, what does it become?
+( ) Resta $-0{,}45$: il concime è lo stesso.
+@ It stays $-0.45$: the fertiliser is the same.
+( ) Circa zero: tutto era dovuto al campo.
+@ About zero: everything was due to the field.
+(x) Circa $+0{,}6$.
+@ About $+0.6$.
+( ) Circa $-6$.
+@ About $-6$.
+>>> esito
+Diventa $+0{,}63$, con errore $0{,}03$. Il campo povero rende $6{,}5$ quintali in meno a parità di concime, e siccome riceve più concime la retta unica attribuiva a questo la colpa di quello. Cambiare le colonne presenti ha cambiato la domanda, e quindi la risposta.
+@ It becomes $+0.63$, with error $0.03$. The poor field yields $6.5$ quintals less for the same fertiliser, and since it receives more fertiliser the single line blamed the latter for the former. Changing the columns present has changed the question, and therefore the answer.
+:::
+::: laboratorio regressione
+{"vista":"cause","gruppi":[{"nome":"⟦campo ricco¦rich field⟧","coppie":[[1,6.1],[2,6.9],[3,7.2],[4,8.1],[5,8.6]]},{"nome":"⟦campo povero¦poor field⟧","coppie":[[5,2.2],[6,2.7],[7,3.6],[8,3.9],[9,4.8]]}],"nomi":["⟦concime¦fertiliser⟧","⟦raccolto¦harvest⟧"],"modello":"sola"}
+---
+I dati sono costruiti. Passa dal modello con una retta sola a quello con due rette parallele, poi a quello con due rette libere. Segui la pendenza, il suo errore e la dispersione $s$. L'ultimo passaggio migliora qualcosa?
+@ The data are constructed. Go from the model with a single line to the one with two parallel lines, then to the one with two free lines. Follow the slope, its error and the spread $s$. Does the last step improve anything?
+:::
+Con le rette parallele $s$ scende da $2{,}1$ a $0{,}14$. Lasciandole libere resta $0{,}15$, e la differenza fra le due pendenze è $0{,}02\pm 0{,}17$: nessun motivo per complicare il modello.
+@ With the parallel lines $s$ falls from $2.1$ to $0.14$. Leaving them free it stays $0.15$, and the difference between the two slopes is $0.02\pm 0.17$: no reason to complicate the model.
+
+# formalismo
+Un gruppo entra nel modello con una colonna **indicatrice**: $1$ se l'osservazione vi appartiene, $0$ altrimenti.
+@ A group enters the model with an **indicator** column: $1$ if the observation belongs to it, $0$ otherwise.
+::: lettura Due rette parallele ¦ Two parallel lines
+{{fig:parallele}}
+---
+$$y=5{,}49+\parte{c}{0{,}63\,x}\;\parte{g}{-\,6{,}46\,g}$$
+[c] $0{,}63$ : l'effetto di un chilo in più nello stesso campo; è la pendenza comune delle due rette
+@ the effect of one kilo more in the same field; it is the common slope of the two lines
+[g] $-6{,}46$ : la distanza verticale fra le due rette; $g=1$ nel campo povero
+@ the vertical distance between the two lines; $g=1$ in the poor field
+[s] $-0{,}45$ : la pendenza della retta unica, che ignora il campo
+@ the slope of the single line, which ignores the field
+:::
+Con $k$ gruppi servono $k-1$ indicatrici: quello senza colonna fa da riferimento. Una colonna in più sarebbe la differenza fra la colonna di uno e le altre, e $X^{\mathsf T}X$ perderebbe l'inversa.
+@ With $k$ groups $k-1$ indicators are needed: the one without a column acts as reference. One more column would be the difference between the column of ones and the others, and $X^{\mathsf T}X$ would lose its inverse.
+**Interazione.** Se l'effetto di $x$ cambia da un gruppo all'altro si aggiunge la colonna prodotto $gx$. Con $y=b_0+b_1x+b_2g+b_3gx$ la pendenza è $b_1$ nel gruppo di riferimento e $b_1+b_3$ nell'altro.
+@ **Interaction.** If the effect of $x$ changes from one group to another we add the product column $gx$. With $y=b_0+b_1x+b_2g+b_3gx$ the slope is $b_1$ in the reference group and $b_1+b_3$ in the other.
+::: legge Variabile dimenticata ¦ Omitted variable
+Se il modello giusto è $y=b_0+b_1x+b_2z$ e si omette $z$, la pendenza che si trova è $b_1+b_2\,d$, dove $d$ è la pendenza della retta di $z$ su $x$.
+@ If the right model is $y=b_0+b_1x+b_2z$ and $z$ is omitted, the slope found is $b_1+b_2\,d$, where $d$ is the slope of the line of $z$ on $x$.
+:::
+La distorsione sparisce in due casi: $z$ è ininfluente su $y$, oppure è scollegata da $x$. Il secondo è ciò che ottiene un sorteggio, ed è per questo che un esperimento può permettersi di ignorare tutto quello che nessuno ha misurato.
+@ The bias disappears in two cases: $z$ has no influence on $y$, or it is unconnected with $x$. The second is what a draw achieves, and this is why an experiment can afford to ignore everything that nobody has measured.
+**Colonne che si somigliano.** L'errore standard di $b_j$ è $\tfrac s{\sqrt{S_{jj}}}\cdot\sqrt{\tfrac1{1-R_j^2}}$, dove $R_j^2$ misura quanto la colonna $j$ si ricostruisce dalle altre. Il fattore $\tfrac1{1-R_j^2}$ si chiama **inflazione della varianza**.
+@ **Columns that resemble one another.** The standard error of $b_j$ is $\tfrac s{\sqrt{S_{jj}}}\cdot\sqrt{\tfrac1{1-R_j^2}}$, where $R_j^2$ measures how well column $j$ is rebuilt from the others. The factor $\tfrac1{1-R_j^2}$ is called **variance inflation**.
+| Che cosa è $z$ | Metterla nel modello? |
+@ | What $z$ is | Put it in the model? |
+|---|---|
+| causa di $x$ e di $y$ | sì: è la confusione da togliere |
+@ | cause of $x$ and of $y$ | yes: it is the confusion to be removed |
+| causa soltanto di $y$ | utile: riduce $s$ |
+@ | cause of $y$ only | useful: it reduces $s$ |
+| conseguenza di $x$ sulla via verso $y$ | no, se interessa l'effetto complessivo |
+@ | consequence of $x$ on the way to $y$ | no, if the overall effect matters |
+| conseguenza di $x$ e di $y$ | no: crea un legame finto |
+@ | consequence of $x$ and of $y$ | no: it creates a false link |
+La tabella richiede di sapere come funziona il fenomeno. Nessun calcolo sui soli dati può riempirla.
+@ The table requires knowing how the phenomenon works. No calculation on the data alone can fill it in.
+::: approfondimento Una nota a piè di pagina del 1899 ¦ A footnote of 1899
+Il primo grande uso della regressione con più variabili nelle scienze sociali è di George Udny Yule. Nel $1899$ studiò se in Inghilterra i sussidi dati fuori dagli ospizi facessero crescere il numero dei poveri assistiti, tenendo conto della popolazione e della quota di anziani. Trovò un effetto forte e lo scrisse con parole decise. In una nota aggiunse che, a rigore, dove aveva scritto «dovuto a» il lettore doveva intendere «associato a». È passato più di un secolo, le colonne sono diventate centinaia, e quella nota andrebbe ancora stampata sotto molte tabelle.
+@ The first great use of regression with several variables in the social sciences is by George Udny Yule. In $1899$ he studied whether in England the relief given outside the workhouses made the number of assisted poor grow, taking into account the population and the share of the elderly. He found a strong effect and wrote it in firm words. In a footnote he added that, strictly speaking, where he had written “due to” the reader should understand “associated with”. More than a century has passed, the columns have become hundreds, and that footnote should still be printed under many tables.
+:::
+
+# dimostrazione
+**Che cosa stima un coefficiente fra gli altri (Frisch, Waugh, Lovell).** Sia $Z$ l'insieme delle altre colonne. Si adatta $x$ con $Z$ e si tengono i residui $\tilde x$; lo stesso per $y$, residui $\tilde y$. Scrivendo $y=Zc+b\,x+e$ con $e$ perpendicolare a $Z$ e a $x$, e togliendo a ogni termine la sua ombra su $Z$, resta $\tilde y=b\,\tilde x+e$. Poiché $e\perp\tilde x$, il numero $b$ è la pendenza della retta di $\tilde y$ su $\tilde x$: l'effetto di ciò che in $x$ resta inspiegato dalle altre. $\square$
+@ **What a coefficient estimates among the others (Frisch, Waugh, Lovell).** Let $Z$ be the set of the other columns. We fit $x$ with $Z$ and keep the residuals $\tilde x$; the same for $y$, residuals $\tilde y$. Writing $y=Zc+b\,x+e$ with $e$ perpendicular to $Z$ and to $x$, and taking away from each term its shadow on $Z$, there remains $\tilde y=b\,\tilde x+e$. Since $e\perp\tilde x$, the number $b$ is the slope of the line of $\tilde y$ on $\tilde x$: the effect of what in $x$ remains unexplained by the others. $\square$
+**La variabile dimenticata.** Si scrive $z=a+d\,x+r$, con $r$ perpendicolare a $x$ e alla colonna di uno. Sostituendo, $y=(b_0+b_2a)+(b_1+b_2d)\,x+(b_2r+e)$. L'ultima parentesi è perpendicolare alle due colonne rimaste: quelli scritti sono proprio i coefficienti della retta unica. $\square$
+@ **The omitted variable.** We write $z=a+d\,x+r$, with $r$ perpendicular to $x$ and to the column of ones. Substituting, $y=(b_0+b_2a)+(b_1+b_2d)\,x+(b_2r+e)$. The last bracket is perpendicular to the two remaining columns: those written are precisely the coefficients of the single line. $\square$
+**L'inflazione.** Dal primo punto $\operatorname{Var}(b_j)=\tfrac{\sigma^2}{\sum\tilde x_i^2}$, e $\sum\tilde x_i^2=(1-R_j^2)\,S_{jj}$ per definizione di $R_j^2$. $\square$
+@ **The inflation.** From the first point $\operatorname{Var}(b_j)=\tfrac{\sigma^2}{\sum\tilde x_i^2}$, and $\sum\tilde x_i^2=(1-R_j^2)\,S_{jj}$ by definition of $R_j^2$. $\square$
+
+# esempi
+::: esempio La formula alla prova ¦ The formula put to the test
+Ricostruire la pendenza $-0{,}45$ della retta unica dai coefficienti $0{,}63$ e $-6{,}46$.
+@ Rebuild the slope $-0.45$ of the single line from the coefficients $0.63$ and $-6.46$.
+**La retta di $g$ su $x$.** Le $x$ hanno media $5$ e $S_{xx}=60$. La somma dei prodotti con $g$ è $0+1+2+3+4=10$, quindi $d=\tfrac16$.
+@ **The line of $g$ on $x$.** The $x$ have mean $5$ and $S_{xx}=60$. The sum of the products with $g$ is $0+1+2+3+4=10$, so $d=\tfrac16$.
+**La somma.** $0{,}63-6{,}46\cdot\tfrac16\approx 0{,}63-1{,}08=-0{,}45$.
+@ **The sum.** $0.63-6.46\cdot\tfrac16\approx 0.63-1.08=-0.45$.
+**La lettura.** Ogni chilo in più porta con sé, in media, un sesto di «campo povero». La retta unica somma l'effetto del chilo e quello del campo che lo accompagna.
+@ **The reading.** Every extra kilo brings with it, on average, a sixth of “poor field”. The single line adds the effect of the kilo and that of the field that comes with it.
+:::
+::: esempio Il controllo di troppo ¦ One control too many
+Si studia se correre fa dimagrire. Nel modello entrano i minuti di corsa e le calorie consumate in un giorno. Il coefficiente della corsa risulta quasi zero. La corsa è inutile?
+@ We study whether running makes people lose weight. The minutes of running and the calories burned in a day enter the model. The coefficient of running turns out almost zero. Is running useless?
+**Che cosa misura.** L'effetto di correre di più a parità di calorie consumate, cioè consumandone meno in altro modo.
+@ **What it measures.** The effect of running more for the same calories burned, that is burning fewer in other ways.
+**Il guaio.** Le calorie sono la via attraverso cui la corsa agisce. Tenerle ferme blocca la via.
+@ **The trouble.** The calories are the way through which running acts. Keeping them fixed blocks the way.
+**La correzione.** Per l'effetto complessivo si toglie quella colonna e si lasciano età, altezza e abitudini precedenti.
+@ **The correction.** For the overall effect we remove that column and leave age, height and previous habits.
+:::
+Il programma risolve le equazioni normali con l'eliminazione, prima senza e poi con la colonna del campo.
+@ The program solves the normal equations by elimination, first without and then with the column of the field.
+```python Con e senza il campo ¦ With and without the field
+def ⟦minimi¦least⟧(X, y):
+    p = len(X[0])
+    A = [[sum(r[i] * r[j] for r in X) for j in range(p)] + [sum(r[i] * v for r, v in zip(X, y))]
+         for i in range(p)]
+    for k in range(p):
+        A[k] = [v / A[k][k] for v in A[k]]
+        for i in range(p):
+            if i != k:
+                A[i] = [a - A[i][k] * b for a, b in zip(A[i], A[k])]
+    return [r[p] for r in A]
+
+x = [1, 2, 3, 4, 5, 5, 6, 7, 8, 9]
+g = [0] * 5 + [1] * 5
+y = [6.1, 6.9, 7.2, 8.1, 8.6, 2.2, 2.7, 3.6, 3.9, 4.8]
+⟦modelli¦models⟧ = {
+    "⟦sola¦single⟧": [[1, a] for a in x],
+    "⟦parallele¦parallel⟧": [[1, a, b] for a, b in zip(x, g)],
+    "⟦libere¦free⟧": [[1, a, b, a * b] for a, b in zip(x, g)],
+}
+for ⟦nome¦name⟧, X in ⟦modelli¦models⟧.items():
+    b = ⟦minimi¦least⟧(X, y)
+    ⟦resto¦rest⟧ = sum((v - sum(c * r for c, r in zip(b, q))) ** 2 for v, q in zip(y, X))
+    print(f"{⟦nome¦name⟧:9}", [round(c + 0.0, 2) for c in b], f"{⟦resto¦rest⟧:.2f}")
+>>> uscita
+⟦sola      [7.64, -0.45] 34.92¦single    [7.64, -0.45] 34.92⟧
+⟦parallele [5.49, 0.63, -6.46] 0.14¦parallel  [5.49, 0.63, -6.46] 0.14⟧
+⟦libere    [5.52, 0.62, -6.56, 0.02] 0.14¦free      [5.52, 0.62, -6.56, 0.02] 0.14⟧
+```
+L'ultimo numero di ogni riga è la somma dei residui al quadrato. Il campo la fa crollare; la quarta colonna la lascia dov'era.
+@ The last number of each row is the sum of the squared residuals. The field makes it collapse; the fourth column leaves it where it was.
+
+# errori
+::: errore «Abbiamo controllato per tutto» ¦ “We controlled for everything”
+Si controlla per ciò che si è misurato, e nella forma in cui lo si è messo. Una causa ignota, o misurata male, lascia passare parte della confusione.
+@ We control for what was measured, and in the form in which it was put in. An unknown cause, or a badly measured one, lets part of the confusion through.
+:::
+::: errore Confrontare coefficienti con unità diverse ¦ Comparing coefficients with different units
+$0{,}63$ per chilo e $-6{,}46$ per campo misurano cose diverse. Per confrontarli si chiede di quanto cambia $y$ per una variazione realistica di ognuna.
+@ $0.63$ per kilo and $-6.46$ per field measure different things. To compare them we ask by how much $y$ changes for a realistic variation of each.
+:::
+::: errore Eliminare una colonna perché ha p alto ¦ Removing a column because it has a high p
+Se due colonne si somigliano, entrambe possono avere errori enormi, e insieme essere indispensabili. Si guarda l'$F$ delle due insieme e che cosa significano.
+@ If two columns resemble each other, both may have enormous errors, and together be indispensable. We look at the $F$ of the two together and at what they mean.
+:::
+
+# esercizi
+::: esercizio Leggere tre coefficienti ¦ Reading three coefficients [base]
+Stipendio mensile $=1200+40\times$ anni di lavoro $+300\times$ diploma, con diploma $0$ o $1$. Quanto guadagna in media chi ha dieci anni e il diploma? Che cosa dice il $300$?
+@ Monthly salary $=1200+40\times$ years of work $+300\times$ diploma, with diploma $0$ or $1$. How much does someone with ten years and the diploma earn on average? What does the $300$ say?
+>>> soluzione
+**La previsione.** $1200+400+300=1900$.
+@ **The prediction.** $1200+400+300=1900$.
+---
+**Il $300$.** La differenza media fra chi ha il diploma e chi non lo ha, a parità di anni di lavoro. Nel modello è la stessa per ogni anzianità, perché manca l'interazione.
+@ **The $300$.** The mean difference between those with the diploma and those without, for the same years of work. In the model it is the same for every seniority, because the interaction is missing.
+:::
+::: esercizio Quattro stagioni ¦ Four seasons [base]
+Quante colonne indicatrici servono per la stagione? Se l'inverno fa da riferimento, che cosa sono i coefficienti? Che cosa cambia scegliendo l'estate?
+@ How many indicator columns are needed for the season? If winter is the reference, what are the coefficients? What changes by choosing summer?
+>>> soluzione
+**Le colonne.** Tre.
+@ **The columns.** Three.
+---
+**I coefficienti.** Le differenze fra ognuna delle altre stagioni e l'inverno; la costante è la media dell'inverno.
+@ **The coefficients.** The differences between each of the other seasons and winter; the constant is the mean of winter.
+---
+**Il riferimento.** Cambiano i numeri, restano uguali le previsioni e le differenze fra stagioni.
+@ **The reference.** The numbers change, the predictions and the differences between seasons stay the same.
+:::
+::: esercizio Il segno della distorsione ¦ The sign of the bias [medio]
+Si stima l'effetto delle ore di studio sul voto ignorando la preparazione iniziale. Chi parte peggio studia di più, e la preparazione aiuta il voto. L'effetto trovato è troppo grande o troppo piccolo? E se studiasse di più chi parte meglio?
+@ The effect of the hours of study on the mark is estimated ignoring the initial preparation. Those who start worse study more, and preparation helps the mark. Is the effect found too large or too small? And if those who start better studied more?
+>>> soluzione
+**I segni.** $b_2>0$ e $d<0$: il termine $b_2d$ è negativo, e l'effetto risulta troppo piccolo, forse negativo.
+@ **The signs.** $b_2>0$ and $d<0$: the term $b_2d$ is negative, and the effect turns out too small, perhaps negative.
+---
+**L'altro caso.** $d>0$: l'effetto dello studio viene esagerato, perché si prende il merito della preparazione.
+@ **The other case.** $d>0$: the effect of study is exaggerated, because it takes the credit for the preparation.
+:::
+::: esercizio Due righelli ¦ Two rulers [medio]
+Nel modello entrano la statura misurata al mattino e quella misurata alla sera, con correlazione $0{,}99$. Di quanto cresce l'errore standard di ognuna rispetto a colonne scollegate? Le previsioni peggiorano? Che cosa faresti?
+@ The height measured in the morning and that measured in the evening enter the model, with correlation $0.99$. By how much does the standard error of each grow compared with unconnected columns? Do the predictions get worse? What would you do?
+>>> soluzione
+**L'inflazione.** $\tfrac1{1-0{,}9801}\approx 50$: l'errore è circa $7$ volte più grande.
+@ **The inflation.** $\tfrac1{1-0.9801}\approx 50$: the error is about $7$ times larger.
+---
+**Le previsioni.** Quasi uguali: la somma dei due effetti è ben stimata, incerto è come si divide.
+@ **The predictions.** Almost the same: the sum of the two effects is well estimated, what is uncertain is how it divides.
+---
+**Il rimedio.** Usare la media delle due misure, o una sola.
+@ **The remedy.** Use the mean of the two measurements, or only one.
+:::
+::: esercizio Leggere un'interazione ¦ Reading an interaction [avanzato]
+$y=10+2x+3g+1{,}5\,gx$, con $g=1$ per i trattati. Trova la pendenza nei due gruppi, l'effetto del trattamento per $x=0$ e per $x=4$. Come va riscritta $x$ perché il coefficiente di $g$ sia l'effetto in $x=4$?
+@ $y=10+2x+3g+1.5\,gx$, with $g=1$ for the treated. Find the slope in the two groups, the effect of the treatment at $x=0$ and at $x=4$. How must $x$ be rewritten for the coefficient of $g$ to be the effect at $x=4$?
+>>> soluzione
+**Le pendenze.** $2$ nei controlli, $3{,}5$ nei trattati.
+@ **The slopes.** $2$ in the controls, $3.5$ in the treated.
+---
+**L'effetto.** $3+1{,}5x$: vale $3$ in $x=0$ e $9$ in $x=4$. Con un'interazione l'effetto del trattamento smette di essere un numero solo.
+@ **The effect.** $3+1.5x$: it is $3$ at $x=0$ and $9$ at $x=4$. With an interaction the effect of the treatment stops being a single number.
+---
+**La riscrittura.** Con $u=x-4$: $y=18+2u+9g+1{,}5\,gu$. Il coefficiente di $g$ è ora $9$. Il modello è identico, ed è cambiato il punto in cui lo si legge.
+@ **The rewriting.** With $u=x-4$: $y=18+2u+9g+1.5\,gu$. The coefficient of $g$ is now $9$. The model is identical, and what has changed is the point at which it is read.
+:::
+
+# domande
+::: domanda A parità di che cosa ¦ Equal in what
+In un modello con superficie e numero di stanze, il coefficiente delle stanze è negativo. Che cosa significa?
+@ In a model with area and number of rooms, the coefficient of the rooms is negative. What does it mean?
+( ) Le case con più stanze costano meno. | In generale costano di più, perché sono più grandi.
+@ Houses with more rooms cost less. | In general they cost more, because they are larger.
+( ) C'è un errore nei dati. | Il segno è del tutto plausibile, una volta letta la condizione.
+@ There is an error in the data. | The sign is entirely plausible, once the condition is read.
+(x) A parità di superficie, dividere in più stanze abbassa il prezzo medio. | Il confronto è fra case ugualmente grandi.
+@ For the same area, dividing into more rooms lowers the mean price. | The comparison is between equally large houses.
+:::
+::: domanda Il potere del sorteggio ¦ The power of the draw
+In un esperimento il concime è assegnato per sorteggio. Serve ancora la colonna del campo?
+@ In an experiment the fertiliser is assigned by lot. Is the column of the field still needed?
+( ) No, è vietato aggiungerla. | È lecito, se decisa prima, e spesso conviene.
+@ No, it is forbidden to add it. | It is legitimate, if decided beforehand, and often worthwhile.
+( ) Sì, altrimenti la stima è distorta. | Il sorteggio rende concime e campo scollegati in media.
+@ Yes, otherwise the estimate is biased. | The draw makes fertiliser and field unconnected on average.
+(x) Per la correttezza no; per la precisione sì. | Toglie dai residui una parte grande della varietà.
+@ For correctness no; for precision yes. | It removes a large part of the variety from the residuals.
+:::
+::: domanda Una colonna sospetta ¦ A suspicious column
+Si studia se un corso migliora i voti finali. Quale colonna conviene lasciare fuori?
+@ We study whether a course improves the final marks. Which column is it better to leave out?
+( ) L'età. | Può influire sul voto, e toglierla dai residui aiuta.
+@ The age. | It may affect the mark, and removing it from the residuals helps.
+(x) La fiducia in sé misurata dopo il corso. | È una conseguenza del corso: tenerla ferma nasconde una parte dell'effetto.
+@ The self-confidence measured after the course. | It is a consequence of the course: keeping it fixed hides part of the effect.
+( ) Il voto prima del corso. | È una possibile causa comune: va messo.
+@ The mark before the course. | It is a possible common cause: it should be included.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un coefficiente confronta osservazioni uguali nelle altre colonne: cambiando le colonne cambia la domanda.
+@ A coefficient compares observations equal in the other columns: changing the columns changes the question.
+- Omettere una causa comune aggiunge $b_2d$ alla pendenza.
+@ Omitting a common cause adds $b_2d$ to the slope.
+- I gruppi entrano con colonne di zero e uno; un prodotto lascia variare l'effetto.
+@ Groups enter with columns of zeros and ones; a product lets the effect vary.
+- Quali colonne mettere lo decide la conoscenza del fenomeno.
+@ Which columns to put in is decided by knowledge of the phenomenon.
+:::
+**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+@ **Before this lesson**: [The linear model](unit:regressione-2); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Dopo questa lezione**: [Controllare un modello](unit:regressione-4).
+@ **After this lesson**: [Checking a model](unit:regressione-4).
+**Per approfondire**: G. U. Yule, «An Investigation into the Causes of Changes in Pauperism in England», *Journal of the Royal Statistical Society*, 1899; D. A. Freedman, *Statistical Models: Theory and Practice*, i capitoli 1 e 6.
+@ **Further reading**: G. U. Yule, “An Investigation into the Causes of Changes in Pauperism in England”, *Journal of the Royal Statistical Society*, 1899; D. A. Freedman, *Statistical Models: Theory and Practice*, chapters 1 and 6.

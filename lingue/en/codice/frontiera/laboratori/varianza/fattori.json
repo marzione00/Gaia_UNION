@@ -1,0 +1,18 @@
+{
+ "Varianza: due fattori e la loro interazione": "Variance: two factors and their interaction",
+ "sposta l’ultima casella": "move the last box",
+ "Scambia i due fattori": "Swap the two factors",
+ "somma dei quadrati": "sum of squares",
+ "media dei quadrati": "mean square",
+ "spezzata {0}": null,
+ "{0} pallido": null,
+ "tacca sinistra": null,
+ "Le spezzate hanno andamenti diversi: l’effetto di un fattore dipende dall’altro, e va raccontato casella per casella.": "The broken lines behave differently: the effect of one factor depends on the other, and must be told box by box.",
+ "Le spezzate sono quasi parallele: i due effetti si possono raccontare separatamente.": "The broken lines are almost parallel: the two effects can be told separately.",
+ "!fonte": "source",
+ "!gradi": "degrees",
+ "!resto": "rest",
+ "!interazione": "interaction",
+ "!primo": "first",
+ "!secondo": "second"
+}

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pezzi } from '../../src/book/a-capo.js';
 
-const [AFFIANCATE, RELAZIONI, SOMME] = [0, 1, 2];
+const [AFFIANCATE, RELAZIONI, VOCI, SOMME] = [0, 1, 2, 3];
 
 test('una catena di uguaglianze si divide prima di ogni relazione', () => {
     assert.deepEqual(pezzi(String.raw`A=\int_0^1f\,dx\approx7\le b`, RELAZIONI), [
@@ -41,4 +41,11 @@ test('le formule affiancate si separano, e una somma lunga continua con il suo s
     assert.deepEqual(pezzi(String.raw`u=1,\quad v=2`, AFFIANCATE), ['u=1,', 'v=2']);
     assert.deepEqual(pezzi('=I_G-2a+M(a-b)', SOMME), ['=I_G', '{}-2a', '{}+M(a-b)']);
     assert.deepEqual(pezzi('-1+x', SOMME), ['-1', '{}+x'], 'un segno meno iniziale appartiene al numero');
+});
+
+test('un elenco si divide fra le voci, e nessun pezzo finisce con una barra che nasconderebbe il dollaro', () => {
+    assert.deepEqual(pezzi(String.raw`3{,}5;\ -1{,}5;\ 0`, VOCI), ['3{,}5;', '-1{,}5;', '0']);
+    assert.deepEqual(pezzi(String.raw`x>0\ \Rightarrow\ y`, RELAZIONI), ['x', '>0', String.raw`\Rightarrow\ y`]);
+    assert.deepEqual(pezzi(String.raw`3;\ -1;\ -2`, SOMME), ['3;', String.raw`{}-1;`, '{}-2']);
+    assert.deepEqual(pezzi(String.raw`a\, b`, VOCI), [String.raw`a\, b`]);
 });

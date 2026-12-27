@@ -1,0 +1,14 @@
+{
+ "Dati: gruppi a confronto": "Data: comparing groups",
+ "Mostra i singoli dati": "Show the single data",
+ "Asse a potenze di dieci": "Axis in powers of ten",
+ "primo quartile": "first quartile",
+ "terzo quartile": "third quartile",
+ "tacca sinistra": null,
+ "La mediana più alta è quella di «{0}», {1}{2}. La scatola contiene la metà centrale dei dati; i cerchi vuoti sono i valori lontani.": "The highest median is that of “{0}”, {1}{2}. The box contains the central half of the data; the empty circles are the far values.",
+ "!gruppi": "groups",
+ "!gruppo": "group",
+ "!dati": "data",
+ "!mediana": "median",
+ "!media": "mean"
+}

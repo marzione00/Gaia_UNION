@@ -151,17 +151,23 @@ function senzaParole(riga) {
     return JSON.stringify(
         JSON.parse(
             riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
-            (voce, v) => {
+            function (voce, v) {
                 if (['nome', 'accesa', 'spenta'].includes(voce)) return undefined;
                 // una grammatica o una macchina con parole vere ne ha altre in inglese: resta il numero delle regole
                 if (voce === 'regole' && v.some(r => /\p{Ll}{2,}/u.test(r))) return v.length;
                 if (voce === 'parola' && v.includes(' ')) return v.split(' ').length;
                 if (voce === 'termine') return v.replace(/^E\b|\p{L}{2,}/gu, 'parola');
                 if (['a', 'b'].includes(voce) && /^\p{L}+$/u.test(v)) return 'una parola';
+                // la grandezza misurata e l'unità di un laboratorio di statistica
+                if (['grandezza', 'unita'].includes(voce) && /\p{L}{3,}/u.test(v)) return 'una parola';
                 if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
                 const parole =
-                    ['x', 'y', 'nomi'].includes(voce) && Array.isArray(v) && v.some(s => typeof s === 'string');
-                return parole ? v.length : v;
+                    ['x', 'y', 'nomi', 'fattori'].includes(voce) &&
+                    Array.isArray(v) &&
+                    v.some(s => typeof s === 'string');
+                // i nomi delle righe di una tabella di conteggi; le righe di una relazione o di un programma restano intere
+                const nomiDiRighe = voce === 'righe' && (this.T || this.C) && v.some(s => typeof s === 'string');
+                return parole || nomiDiRighe ? v.length : v;
             }
         )
     );

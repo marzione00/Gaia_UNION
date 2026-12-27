@@ -1,0 +1,22 @@
+{
+ "Stime: il parametro più credibile": "Estimates: the most credible parameter",
+ "probabilità di successo p": "probability of success p",
+ "media degli arrivi λ": "mean of the arrivals λ",
+ "durata media μ": "mean duration μ",
+ "centro μ": "centre μ",
+ "dati ripetuti": "data repeated",
+ "una volta": "once",
+ "{0} volte": "{0} times",
+ "asta interrotta": null,
+ "massimo raggiunto in": "maximum reached at",
+ "valori credibili al 95%": "credible values at 95%",
+ "da {0} a {1}": "from {0} to {1}",
+ "errore standard dalla curvatura": "standard error from the curvature",
+ "tacca sinistra": null,
+ "curva seconda": null,
+ "{0} è il valore che rende i dati più probabili di ogni altro.": "{0} is the value that makes the data more probable than any other.",
+ "Con {0} i dati sono {1} volte meno probabili che con il valore migliore.": "With {0} the data are {1} times less probable than with the best value.",
+ "parametro": "parameter",
+ "asta": null,
+ "logaritmo della verosimiglianza": "logarithm of the likelihood"
+}

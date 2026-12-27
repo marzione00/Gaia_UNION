@@ -1,0 +1,295 @@
+unit: serie-temporali-2
+titolo: La memoria di una serie ¦ The memory of a series
+sottotitolo: Quanto oggi somiglia a ieri, e perché cento dati possono valerne dieci ¦ How much today resembles yesterday, and why a hundred data may be worth ten
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Centoventi giorni di temperatura ¦ A hundred and twenty days of temperature
+Per quattro mesi si registra ogni giorno di quanto la temperatura si scosta dalla media del periodo. Con centoventi dati l'errore standard della media dovrebbe essere piccolo, $\tfrac s{\sqrt{120}}$. Ma dopo un giorno caldo ne viene quasi sempre un altro caldo. Quei centoventi numeri contengono davvero centoventi informazioni?
+@ For four months the deviation of the temperature from the mean of the period is recorded every day. With a hundred and twenty data the standard error of the mean should be small, $\tfrac s{\sqrt{120}}$. But after a warm day there almost always comes another warm one. Do those hundred and twenty numbers really contain a hundred and twenty pieces of information?
+:::
+Quasi tutte le formule delle stazioni precedenti hanno chiesto dati indipendenti. Nelle serie l'indipendenza è l'eccezione. Serve una misura della memoria, e un modo per correggere i conti.
+@ Almost all the formulas of the previous stations have asked for independent data. In series independence is the exception. We need a measure of memory, and a way of correcting the calculations.
+
+# idea
+::: idea Un'eco che si spegne ¦ An echo that fades
+Batti le mani in una grande sala: il suono torna un po' più debole, poi ancora più debole, finché sparisce. In una serie con memoria ogni sorpresa lascia un'eco: domani ne resta una parte, dopodomani una parte di quella parte. Se la parte è l'$80\%$, dopo dieci giorni ne resta l'$11\%$. Se è il $100\%$ l'eco non si spegne mai, e la serie porta con sé tutte le sorprese della sua storia.
+@ Clap your hands in a large hall: the sound returns slightly weaker, then weaker still, until it disappears. In a series with memory every surprise leaves an echo: tomorrow a part of it remains, the day after a part of that part. If the part is $80\%$, after ten days $11\%$ remains. If it is $100\%$ the echo never fades, and the series carries with it all the surprises of its history.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'eco torna uguale a se stessa. In una serie le echi di molte sorprese si sommano, e nessuna si distingue dalle altre.
+@ An echo returns equal to itself. In a series the echoes of many surprises add up, and none can be told from the others.
+- In una sala il suono può soltanto calare. Una serie può avere memoria negativa: dopo un valore alto ne arriva uno basso, come in un magazzino che corregge troppo le scorte.
+@ In a hall the sound can only fall. A series can have negative memory: after a high value comes a low one, as in a warehouse that overcorrects its stock.
+
+# esperimento
+::: previsione Quanto valgono centoventi dati ¦ What a hundred and twenty data are worth
+Ogni giorno conserva l'$80\%$ dello scostamento del giorno prima, più una scossa nuova. Per stimare la media, i centoventi giorni valgono quanto
+@ Every day keeps $80\%$ of the deviation of the day before, plus a new shock. To estimate the mean, the hundred and twenty days are worth as much as
+( ) $120$ dati indipendenti
+@ $120$ independent data
+( ) $96$, l'$80\%$
+@ $96$, that is $80\%$
+( ) $24$, il $20\%$ nuovo di ogni giorno
+@ $24$, the new $20\%$ of every day
+(x) circa $13$
+@ about $13$
+>>> esito
+Circa $13$: il fattore è $\tfrac{1-0{,}8}{1+0{,}8}=\tfrac19$. L'errore standard vero è tre volte quello scritto dalla formula solita, e un intervallo «al $95\%$» calcolato ignorando la memoria contiene la media vera soltanto $47$ volte su $100$.
+@ About $13$: the factor is $\tfrac{1-0.8}{1+0.8}=\tfrac19$. The true standard error is three times the one written by the usual formula, and a “$95\%$” interval calculated ignoring the memory contains the true mean only $47$ times out of $100$.
+:::
+::: laboratorio serie
+{"vista":"memoria","memoria":0.8,"n":120,"ritardi":20}
+---
+Il grafico in basso mostra quanto la serie somiglia a se stessa spostata di uno, due, tre passi. Porta la memoria a $0$, poi a $-0{,}7$, poi a $1$. Con quale valore la serie smette di tornare verso la linea? Con memoria zero, quante barre escono comunque dalla fascia?
+@ The chart below shows how much the series resembles itself shifted by one, two, three steps. Take the memory to $0$, then to $-0.7$, then to $1$. With which value does the series stop returning towards the line? With zero memory, how many bars still leave the band?
+:::
+Fra $0{,}95$ e $1$ il disegno della serie cambia poco e il suo carattere cambia del tutto. Sotto $1$ esiste un livello a cui la serie ritorna, magari dopo molto tempo. A $1$ quel livello sparisce: ogni posizione raggiunta diventa il nuovo punto di partenza. Con poche decine di osservazioni i due casi si distinguono a fatica, ed è uno dei problemi più difficili di tutta la materia.
+@ Between $0.95$ and $1$ the drawing of the series changes little and its character changes completely. Below $1$ there is a level to which the series returns, perhaps after a long time. At $1$ that level disappears: every position reached becomes the new starting point. With a few dozen observations the two cases are hard to tell apart, and it is one of the most difficult problems of the whole subject.
+
+# formalismo
+::: definizione Autocorrelazione ¦ Autocorrelation
+A ritardo $h$ è la correlazione fra la serie e se stessa spostata di $h$ passi:
+@ At lag $h$ it is the correlation between the series and itself shifted by $h$ steps:
+= $$r_h=\frac{\sum_{t=h+1}^n(y_t-\bar y)(y_{t-h}-\bar y)}{\sum_{t=1}^n(y_t-\bar y)^2}.$$
+Il grafico di $r_h$ si chiama **correlogramma**. Se i dati sono indipendenti le barre stanno quasi tutte entro $\pm\tfrac{1{,}96}{\sqrt n}$.
+@ The chart of $r_h$ is called the **correlogram**. If the data are independent the bars are almost all within $\pm\tfrac{1.96}{\sqrt n}$.
+:::
+Una serie è **stazionaria** se media, varianza e autocorrelazioni sono le stesse in ogni tratto. Tendenza e stagione si tolgono prima: altrimenti il correlogramma mostra loro.
+@ A series is **stationary** if mean, variance and autocorrelations are the same in every stretch. Trend and season are removed first: otherwise the correlogram shows them.
+::: definizione Autoregressione di primo ordine ¦ First-order autoregression
+$x_t=\varphi\,x_{t-1}+\varepsilon_t$, con scosse $\varepsilon_t$ indipendenti di varianza $\sigma^2$. Con $|\varphi|<1$ è stazionaria, con varianza $\tfrac{\sigma^2}{1-\varphi^2}$ e autocorrelazioni $\varphi^h$. Con $\varphi=1$ è una **passeggiata a caso**: la varianza dopo $t$ passi è $t\sigma^2$ e cresce senza limite.
+@ $x_t=\varphi\,x_{t-1}+\varepsilon_t$, with independent shocks $\varepsilon_t$ of variance $\sigma^2$. With $|\varphi|<1$ it is stationary, with variance $\tfrac{\sigma^2}{1-\varphi^2}$ and autocorrelations $\varphi^h$. With $\varphi=1$ it is a **random walk**: the variance after $t$ steps is $t\sigma^2$ and grows without limit.
+:::
+::: lettura Due echi ¦ Two echoes
+{{fig:correlogramma}}
+---
+$$\parte{l}{r_h=0{,}8^h}\qquad\parte{a}{r_h=(-0{,}7)^h}$$
+[l] $\varphi=0{,}8$ : la somiglianza cala di un quinto a ogni passo; valori alti seguono valori alti
+@ the resemblance falls by a fifth at every step; high values follow high values
+[a] $\varphi=-0{,}7$ : i vicini stanno da parti opposte, quelli a due passi dalla stessa parte
+@ neighbours are on opposite sides, those two steps apart on the same side
+:::
+$\varphi$ si stima con la [retta](unit:regressione-1) di ogni valore sul precedente. Il numero di dati indipendenti equivalenti, per stimare una media, è circa
+@ $\varphi$ is estimated with the [line](unit:regressione-1) of every value on the previous one. The number of equivalent independent data, to estimate a mean, is about
+= $$n_{\text{eff}}=n\,\frac{1-\varphi}{1+\varphi}.$$
+| Correlogramma | Serie | Che cosa fare |
+@ | Correlogram | Series | What to do |
+|---|---|---|
+| tutto entro la fascia | rumore | niente da prevedere oltre la media |
+@ | all within the band | noise | nothing to predict beyond the mean |
+| scende come una potenza | memoria breve | autoregressione |
+@ | falls like a power | short memory | autoregression |
+| scende lentissimo, quasi in linea retta | vaga, o ha una tendenza | passare alle differenze |
+@ | falls very slowly, almost in a straight line | wanders, or has a trend | switch to differences |
+| picchi ogni $12$ | stagione rimasta | toglierla |
+@ | peaks every $12$ | season left over | remove it |
+::: approfondimento Un pendolo e dei ragazzi con le cerbottane ¦ A pendulum and boys with pea-shooters
+Le macchie solari aumentano e diminuiscono ogni undici anni circa, senza mai ripetersi esattamente. Fino al $1927$ si cercavano onde perfette nascoste nel rumore. George Udny Yule propose un'altra immagine. Pensate a un pendolo in una stanza, disse, e a dei ragazzi che gli tirano piselli da ogni parte: continua a oscillare con il proprio ritmo, e ogni colpo ne cambia per sempre l'ampiezza e il momento. Il disturbo fa parte del moto, invece di essere sovrapposto. Per descriverlo scrisse ogni valore in funzione dei due precedenti più una scossa. Erano nate le autoregressioni.
+@ Sunspots increase and decrease every eleven years or so, without ever repeating exactly. Until $1927$ people looked for perfect waves hidden in the noise. George Udny Yule proposed another image. Think of a pendulum in a room, he said, and of boys pelting it with peas from every side: it goes on swinging with its own rhythm, and every hit changes for ever its amplitude and its timing. The disturbance is part of the motion, instead of being superimposed. To describe it he wrote every value as a function of the two previous ones plus a shock. Autoregressions were born.
+:::
+
+# dimostrazione
+**La varianza e le autocorrelazioni.** A regime $\operatorname{Var}(x_t)=\varphi^2\operatorname{Var}(x_{t-1})+\sigma^2$ con le due varianze uguali: $\operatorname{Var}(x)=\tfrac{\sigma^2}{1-\varphi^2}$. Applicando la regola $h$ volte, $x_t=\varphi^hx_{t-h}+(\text{scosse successive a }t-h)$. Le scosse successive sono indipendenti da $x_{t-h}$, quindi $\operatorname{Cov}(x_t,x_{t-h})=\varphi^h\operatorname{Var}(x)$. $\square$
+@ **The variance and the autocorrelations.** In the steady state $\operatorname{Var}(x_t)=\varphi^2\operatorname{Var}(x_{t-1})+\sigma^2$ with the two variances equal: $\operatorname{Var}(x)=\tfrac{\sigma^2}{1-\varphi^2}$. Applying the rule $h$ times, $x_t=\varphi^hx_{t-h}+(\text{shocks after }t-h)$. The later shocks are independent of $x_{t-h}$, so $\operatorname{Cov}(x_t,x_{t-h})=\varphi^h\operatorname{Var}(x)$. $\square$
+**Quanto vale la media.** Con $\operatorname{Var}(x)=v$ e autocorrelazioni $\rho_h$,
+@ **What the mean is worth.** With $\operatorname{Var}(x)=v$ and autocorrelations $\rho_h$,
+= $$\operatorname{Var}(\bar x)=\frac1{n^2}\sum_{s,t}\operatorname{Cov}(x_s,x_t)=\frac vn\left(1+2\sum_{h=1}^{n-1}\Big(1-\frac hn\Big)\rho_h\right).$$
+Per $n$ grande e $\rho_h=\varphi^h$ la parentesi tende a $1+\tfrac{2\varphi}{1-\varphi}=\tfrac{1+\varphi}{1-\varphi}$. $\square$
+@ For large $n$ and $\rho_h=\varphi^h$ the bracket tends to $1+\tfrac{2\varphi}{1-\varphi}=\tfrac{1+\varphi}{1-\varphi}$. $\square$
+**La passeggiata si allontana.** Con $\varphi=1$ e $x_0=0$, $x_t=\varepsilon_1+\dots+\varepsilon_t$: varianza $t\sigma^2$, scostamento tipico $\sigma\sqrt t$. Una varianza diversa in ogni istante: la serie non è stazionaria. $\square$
+@ **The walk moves away.** With $\varphi=1$ and $x_0=0$, $x_t=\varepsilon_1+\dots+\varepsilon_t$: variance $t\sigma^2$, typical deviation $\sigma\sqrt t$. A different variance at every instant: the series is not stationary. $\square$
+
+# esempi
+::: esempio Un'autocorrelazione a mano ¦ An autocorrelation by hand
+Per la serie $1,3,5,3,1,3,5,3$ calcolare $r_1$, $r_2$ e $r_4$.
+@ For the series $1,3,5,3,1,3,5,3$ calculate $r_1$, $r_2$ and $r_4$.
+**Gli scarti.** La media è $3$: $-2,0,2,0,-2,0,2,0$. Somma dei quadrati $16$.
+@ **The deviations.** The mean is $3$: $-2,0,2,0,-2,0,2,0$. Sum of the squares $16$.
+**Ritardo uno.** Ogni prodotto contiene uno zero: $r_1=0$.
+@ **Lag one.** Every product contains a zero: $r_1=0$.
+**Ritardo due.** Tre prodotti uguali a $-4$ e gli altri nulli: $r_2=-0{,}75$.
+@ **Lag two.** Three products equal to $-4$ and the others zero: $r_2=-0.75$.
+**Ritardo quattro.** $4+0+4+0=8$: $r_4=0{,}5$. Con un ciclo perfetto ci si aspetterebbe $1$; mancano quattro prodotti su otto, perché la somma perde i termini oltre il bordo.
+@ **Lag four.** $4+0+4+0=8$: $r_4=0.5$. With a perfect cycle we would expect $1$; four products out of eight are missing, because the sum loses the terms beyond the edge.
+:::
+::: esempio La media con la sua vera incertezza ¦ The mean with its true uncertainty
+I centoventi scostamenti hanno media $0{,}4$ gradi, deviazione $1{,}7$ e $\varphi=0{,}8$. Il periodo è stato più caldo del solito?
+@ The hundred and twenty deviations have mean $0.4$ degrees, standard deviation $1.7$ and $\varphi=0.8$. Was the period warmer than usual?
+**Ingenuo.** Errore $\tfrac{1{,}7}{\sqrt{120}}\approx 0{,}155$: $0{,}4$ dista $2{,}6$ errori, e il risultato sembra netto.
+@ **Naive.** Error $\tfrac{1.7}{\sqrt{120}}\approx 0.155$: $0.4$ is $2.6$ errors away, and the result looks clear.
+**Corretto.** $n_{\text{eff}}\approx 13{,}3$, errore $\tfrac{1{,}7}{\sqrt{13{,}3}}\approx 0{,}47$: meno di un errore standard.
+@ **Corrected.** $n_{\text{eff}}\approx 13.3$, error $\tfrac{1.7}{\sqrt{13.3}}\approx 0.47$: less than one standard error.
+**La lettura.** Un paio di settimane calde bastano a spostare la media di così poco.
+@ **The reading.** A couple of warm weeks are enough to move the mean by so little.
+:::
+::: esempio Quanto è incerta una memoria ¦ How uncertain a memory is
+In cento scostamenti $\sum x_tx_{t-1}=36$ e $\sum x_{t-1}^2=48$. Stimare $\varphi$ con il suo errore, circa $\sqrt{\tfrac{1-\varphi^2}n}$, e il tempo in cui un'eco si dimezza.
+@ In a hundred deviations $\sum x_tx_{t-1}=36$ and $\sum x_{t-1}^2=48$. Estimate $\varphi$ with its error, about $\sqrt{\tfrac{1-\varphi^2}n}$, and the time in which an echo halves.
+**La stima.** $\hat\varphi=\tfrac{36}{48}=0{,}75$, con errore $\sqrt{\tfrac{0{,}4375}{100}}\approx 0{,}066$: fra $0{,}62$ e $0{,}88$.
+@ **The estimate.** $\hat\varphi=\tfrac{36}{48}=0.75$, with error $\sqrt{\tfrac{0.4375}{100}}\approx 0.066$: between $0.62$ and $0.88$.
+**Il dimezzamento.** $\tfrac{\ln0{,}5}{\ln\varphi}$ va da $1{,}5$ a $5{,}4$ passi, con valore centrale $2{,}4$.
+@ **The halving.** $\tfrac{\ln0.5}{\ln\varphi}$ goes from $1.5$ to $5.4$ steps, with central value $2.4$.
+**La lettura.** Un intervallo che sembra stretto su $\varphi$ diventa largo sulla durata della memoria. Conviene trasportare gli estremi e dichiarare l'intervallo della quantità che interessa davvero.
+@ **The reading.** An interval that looks narrow on $\varphi$ becomes wide on the length of the memory. It is best to carry the ends over and declare the interval of the quantity that really matters.
+:::
+Il programma crea tremila serie di centoventi giorni con media vera zero, e controlla quante volte i due intervalli la contengono.
+@ The program creates three thousand series of a hundred and twenty days with true mean zero, and checks how often the two intervals contain it.
+```python L'intervallo che si fida troppo ¦ The interval that trusts too much
+import random
+from math import sqrt
+from statistics import mean, stdev
+
+random.seed(21)
+n, fi, ⟦prove¦trials⟧ = 120, 0.8, 3000
+⟦ingenuo¦naive⟧ = ⟦corretto¦corrected⟧ = 0
+for _ in range(⟦prove¦trials⟧):
+    x = [random.gauss(0, 1 / sqrt(1 - fi ** 2))]
+    while len(x) < n:
+        x.append(fi * x[-1] + random.gauss(0, 1))
+    m, s = mean(x), stdev(x)
+    f = sum((a - m) * (b - m) for a, b in zip(x, x[1:])) / sum((a - m) ** 2 for a in x)
+    ⟦valgono¦worth⟧ = n * (1 - f) / (1 + f)
+    ⟦ingenuo¦naive⟧ += abs(m) <= 1.98 * s / sqrt(n)
+    ⟦corretto¦corrected⟧ += abs(m) <= 1.98 * s / sqrt(⟦valgono¦worth⟧)
+print("⟦ingenuo¦naive⟧", f"{⟦ingenuo¦naive⟧ / ⟦prove¦trials⟧:.2f}")
+print("⟦corretto¦corrected⟧", f"{⟦corretto¦corrected⟧ / ⟦prove¦trials⟧:.2f}")
+>>> uscita
+⟦ingenuo 0.48¦naive 0.48⟧
+⟦corretto 0.90¦corrected 0.90⟧
+```
+La correzione riporta la riuscita vicino a quella promessa. Resta un po' sotto, perché con tredici dati equivalenti anche la memoria stimata è incerta.
+@ The correction brings the success rate back close to the promised one. It stays slightly below, because with thirteen equivalent data the estimated memory is uncertain too.
+
+# errori
+::: errore Contare le righe del foglio ¦ Counting the rows of the sheet
+Misurando la temperatura ogni secondo si hanno $86\,400$ dati al giorno e pochissime informazioni in più che misurandola ogni ora. Conta quanto tempo è passato, rispetto alla durata della memoria.
+@ Measuring the temperature every second we have $86\,400$ data a day and very little more information than measuring it every hour. What counts is how much time has passed, compared with the length of the memory.
+:::
+::: errore Fidarsi dei residui di una regressione nel tempo ¦ Trusting the residuals of a regression in time
+Se i residui hanno memoria positiva, gli errori standard della regressione sono troppo piccoli. Il controllo è rapido: si calcola $r_1$ dei residui.
+@ If the residuals have positive memory, the standard errors of the regression are too small. The check is quick: we calculate $r_1$ of the residuals.
+:::
+::: errore Interpretare ogni barra fuori dalla fascia ¦ Interpreting every bar outside the band
+Con venti ritardi e puro rumore, una barra supera la fascia in media. È il problema dei [molti test](unit:test-di-ipotesi-4): si guarda la forma d'insieme.
+@ With twenty lags and pure noise, one bar exceeds the band on average. It is the problem of [many tests](unit:test-di-ipotesi-4): we look at the overall shape.
+:::
+
+# esercizi
+::: esercizio Dati equivalenti ¦ Equivalent data [base]
+Una serie di $400$ valori ha $\varphi=0{,}6$. Quanti dati indipendenti vale per stimare la media? E con $\varphi=-0{,}6$? Come si spiega il secondo risultato?
+@ A series of $400$ values has $\varphi=0.6$. How many independent data is it worth for estimating the mean? And with $\varphi=-0.6$? How is the second result explained?
+>>> soluzione
+**Memoria positiva.** $400\cdot\tfrac{0{,}4}{1{,}6}=100$.
+@ **Positive memory.** $400\cdot\tfrac{0.4}{1.6}=100$.
+---
+**Memoria negativa.** $400\cdot\tfrac{1{,}6}{0{,}4}=1600$: più dei dati raccolti.
+@ **Negative memory.** $400\cdot\tfrac{1.6}{0.4}=1600$: more than the data collected.
+---
+**Il motivo.** Ogni valore alto è seguito da uno basso che lo compensa, e la media si stabilizza più in fretta.
+@ **The reason.** Every high value is followed by a low one that compensates for it, and the mean settles faster.
+:::
+::: esercizio Domani e dopodomani ¦ Tomorrow and the day after [base]
+Lo scostamento della temperatura ha $\varphi=0{,}7$. Oggi è $+6$ gradi. Quale scostamento ci si aspetta domani, fra tre giorni e fra dieci?
+@ The deviation of the temperature has $\varphi=0.7$. Today it is $+6$ degrees. What deviation do we expect tomorrow, in three days and in ten?
+>>> soluzione
+**I valori.** $4{,}2$; $6\cdot 0{,}343\approx 2{,}1$; $6\cdot 0{,}028\approx 0{,}17$.
+@ **The values.** $4.2$; $6\cdot 0.343\approx 2.1$; $6\cdot 0.028\approx 0.17$.
+---
+**La lettura.** Fra dieci giorni la temperatura di oggi ha smesso di essere un'informazione.
+@ **The reading.** In ten days today's temperature has stopped being information.
+:::
+::: esercizio Il tempo di dimezzamento ¦ The half-life [medio]
+Dopo quanti passi l'eco di una scossa si dimezza? Trova la formula e calcolala per $\varphi=0{,}5;\ 0{,}8;\ 0{,}95;\ 0{,}99$.
+@ After how many steps does the echo of a shock halve? Find the formula and calculate it for $\varphi=0.5;\ 0.8;\ 0.95;\ 0.99$.
+>>> soluzione
+**La formula.** $\varphi^h=\tfrac12$ dà $h=\tfrac{\ln\frac12}{\ln\varphi}$.
+@ **The formula.** $\varphi^h=\tfrac12$ gives $h=\tfrac{\ln\frac12}{\ln\varphi}$.
+---
+**I valori.** $1$; $3{,}1$; $13{,}5$; $69$.
+@ **The values.** $1$; $3.1$; $13.5$; $69$.
+---
+**La lettura.** Fra $0{,}95$ e $0{,}99$ i numeri sembrano vicini, e la memoria è cinque volte più lunga.
+@ **The reading.** Between $0.95$ and $0.99$ the numbers seem close, and the memory is five times longer.
+:::
+::: esercizio Riconoscere una passeggiata ¦ Recognising a walk [medio]
+Di una serie $x_t$ il correlogramma scende lentissimo. Quello delle differenze $x_t-x_{t-1}$ è tutto entro la fascia. Che modello suggeriscono? Quale previsione dà per domani? E se le differenze avessero media $0{,}2$?
+@ Of a series $x_t$ the correlogram falls very slowly. That of the differences $x_t-x_{t-1}$ is all within the band. What model do they suggest? What prediction does it give for tomorrow? And if the differences had mean $0.2$?
+>>> soluzione
+**Il modello.** Una passeggiata a caso: le variazioni sono rumore.
+@ **The model.** A random walk: the changes are noise.
+---
+**La previsione.** Il valore di oggi.
+@ **The prediction.** Today's value.
+---
+**Con media $0{,}2$.** Una passeggiata con deriva: oggi più $0{,}2$, e più $0{,}2h$ fra $h$ giorni.
+@ **With mean $0.2$.** A walk with drift: today plus $0.2$, and plus $0.2h$ in $h$ days.
+:::
+::: esercizio Una memoria di un passo solo ¦ A memory of a single step [avanzato]
+Sia $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calcola varianza e autocorrelazioni. Qual è il massimo di $r_1$? Come si distingue nel correlogramma da un'autoregressione?
+@ Let $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calculate the variance and the autocorrelations. What is the maximum of $r_1$? How is it distinguished in the correlogram from an autoregression?
+>>> soluzione
+**La varianza.** $(1+\theta^2)\sigma^2$.
+@ **The variance.** $(1+\theta^2)\sigma^2$.
+---
+**Le autocorrelazioni.** $x_t$ e $x_{t-1}$ condividono soltanto $\varepsilon_{t-1}$: covarianza $\theta\sigma^2$, quindi $\rho_1=\tfrac\theta{1+\theta^2}$. Da due passi in poi zero.
+@ **The autocorrelations.** $x_t$ and $x_{t-1}$ share only $\varepsilon_{t-1}$: covariance $\theta\sigma^2$, so $\rho_1=\tfrac\theta{1+\theta^2}$. From two steps on, zero.
+---
+**Il massimo.** $\tfrac12$, per $\theta=1$.
+@ **The maximum.** $\tfrac12$, for $\theta=1$.
+---
+**La differenza.** Qui il correlogramma si interrompe di colpo dopo un ritardo; nell'autoregressione si spegne a poco a poco.
+@ **The difference.** Here the correlogram stops abruptly after one lag; in the autoregression it fades little by little.
+:::
+
+# domande
+::: domanda Dati sempre più fitti ¦ Ever denser data
+Si passa da una misura al giorno a una all'ora, per lo stesso mese. Che cosa succede all'incertezza sulla media del mese?
+@ We go from one measurement a day to one an hour, for the same month. What happens to the uncertainty about the mean of the month?
+( ) Aumenta. | Informazione in più, anche poca, può soltanto aiutare.
+@ It increases. | More information, even a little, can only help.
+( ) Si divide per $\sqrt{24}$. | Varrebbe per dati indipendenti.
+@ It is divided by $\sqrt{24}$. | It would hold for independent data.
+(x) Diminuisce poco: le misure vicine ripetono quasi la stessa informazione. | La memoria fra un'ora e l'altra è fortissima.
+@ It decreases little: neighbouring measurements repeat almost the same information. | The memory between one hour and the next is very strong.
+:::
+::: domanda Che cosa è stazionario ¦ What is stationary
+Quale di queste serie è stazionaria?
+@ Which of these series is stationary?
+(x) L'errore giornaliero di un orologio che viene rimesso a punto ogni sera. | Oscilla sempre allo stesso modo attorno allo stesso valore.
+@ The daily error of a clock that is reset every evening. | It always fluctuates in the same way around the same value.
+( ) La posizione di un ubriaco lungo una strada. | È una passeggiata: la varianza cresce con il tempo.
+@ The position of a drunkard along a street. | It is a walk: the variance grows with time.
+( ) La popolazione di un Paese. | Ha una tendenza.
+@ The population of a country. | It has a trend.
+:::
+::: domanda Una somiglianza a dodici passi ¦ A resemblance at twelve steps
+Il correlogramma di una serie mensile ha un picco di $0{,}7$ a ritardo $12$ e valori vicini a zero a ritardo $6$. Che cosa indica?
+@ The correlogram of a monthly series has a peak of $0.7$ at lag $12$ and values close to zero at lag $6$. What does it indicate?
+( ) Una memoria che dura dodici mesi. | Durerebbe anche a sei, e il valore a sei è quasi nullo.
+@ A memory that lasts twelve months. | It would also last at six, and the value at six is almost zero.
+( ) Un errore di calcolo: le autocorrelazioni devono diminuire. | Diminuiscono nell'autoregressione; con una stagione tornano a salire.
+@ A calculation error: autocorrelations must decrease. | They decrease in the autoregression; with a season they rise again.
+(x) Un ciclo annuale ancora presente nei dati. | Ogni mese somiglia allo stesso mese dell'anno prima.
+@ A yearly cycle still present in the data. | Every month resembles the same month of the year before.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'autocorrelazione misura quanto una serie somiglia a se stessa a distanza di $h$ passi.
+@ Autocorrelation measures how much a series resembles itself at a distance of $h$ steps.
+- Nell'autoregressione l'eco di una scossa si riduce di un fattore $\varphi$ a ogni passo; con $\varphi=1$ resta per sempre.
+@ In the autoregression the echo of a shock is reduced by a factor $\varphi$ at every step; with $\varphi=1$ it stays for ever.
+- Con memoria positiva $n$ dati ne valgono $n\,\tfrac{1-\varphi}{1+\varphi}$, e gli intervalli soliti sono troppo stretti.
+@ With positive memory $n$ data are worth $n\,\tfrac{1-\varphi}{1+\varphi}$, and the usual intervals are too narrow.
+- Prima di guardare la memoria si tolgono tendenza e stagione.
+@ Before looking at the memory we remove trend and season.
+:::
+**Prima di questa lezione**: [Dati in fila](unit:serie-temporali-1).
+@ **Before this lesson**: [Data in a row](unit:serie-temporali-1).
+**Dopo questa lezione**: [Prevedere il prossimo valore](unit:serie-temporali-3).
+@ **After this lesson**: [Predicting the next value](unit:serie-temporali-3).
+**Per approfondire**: G. U. Yule, «On a Method of Investigating Periodicities in Disturbed Series», *Philosophical Transactions of the Royal Society A*, 1927; C. Chatfield, *The Analysis of Time Series*, i capitoli da 2 a 4.
+@ **Further reading**: G. U. Yule, “On a Method of Investigating Periodicities in Disturbed Series”, *Philosophical Transactions of the Royal Society A*, 1927; C. Chatfield, *The Analysis of Time Series*, chapters 2 to 4.

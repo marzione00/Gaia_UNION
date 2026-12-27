@@ -1,6 +1,7 @@
 /** Formule più larghe della riga (3.7.0). Sul telefono una catena di uguaglianze si spezza dove la spezzerebbe chi scrive a
- * mano: prima di una relazione e, se serve ancora, prima di un più o di un meno. Dove la riga è abbastanza larga la formula
- * resta com'è. Un pezzo ancora un poco largo si rimpicciolisce, e ciò che lo è molto scorre di lato nel suo spazio. */
+ * mano: prima di una relazione e, se serve ancora, fra le voci di un elenco e prima di un più o di un meno. Dove la riga è
+ * abbastanza larga la formula resta com'è. Un pezzo ancora un poco largo si rimpicciolisce, e ciò che lo è molto scorre di
+ * lato nel suo spazio. */
 
 /** Dove si può andare a capo, dal taglio più naturale al meno naturale. `tieni` dice se il segno apre il pezzo seguente. */
 const TAGLI = [
@@ -13,6 +14,7 @@ const TAGLI = [
         ),
         tieni: true
     },
+    { segni: new Set(['\\ ']), tieni: false },
     { segni: new Set(['+', '-', '\\pm']), tieni: true, prima: '{}' }
 ];
 const APRE = new Set(['{', '(', '[', '\\{', '\\begin', '\\left']),
@@ -20,6 +22,10 @@ const APRE = new Set(['{', '(', '[', '\\{', '\\begin', '\\left']),
 /** Un comando, un carattere preceduto dalla barra o un carattere solo; dopo \left e \right il delimitatore viaggia insieme. */
 const SEGNO = /\\(?:left|right)(?![a-zA-Z])\s*(?:\\[a-zA-Z]+|\\.|[^\\])|\\[a-zA-Z]+|\\.|[^\\]/gs;
 const nome = segno => segno.match(/^\\(?:left|right)(?![a-zA-Z])/)?.[0] || segno;
+
+/** Un pezzo senza spazi ai bordi. Lo spazio scritto con la barra se ne va intero: la barra da sola nasconderebbe il dollaro
+ * che chiude la formula. */
+const netto = pezzo => pezzo.replace(/^(?:\s|\\ )+|(?:\s|(?<!\\)\\ )+$/g, '');
 
 /** Divide una formula nei punti di un taglio, lasciando intere parentesi, graffe e ambienti. */
 export function pezzi(tex, taglio) {
@@ -35,7 +41,7 @@ export function pezzi(tex, taglio) {
             trovati.push(tieni ? prima + segno : '');
         else trovati[trovati.length - 1] += segno;
     }
-    return trovati.map(p => p.trim()).filter(Boolean);
+    return trovati.map(netto).filter(Boolean);
 }
 
 const larghezza = nodo => nodo.querySelector('mjx-container > svg')?.getBoundingClientRect().width || 0;

@@ -1,0 +1,270 @@
+unit: statistica-descrittiva-2
+titolo: Quantili, scarti, forme ¦ Quantiles, deviations, shapes
+sottotitolo: Descrivere una distribuzione intera con pochi numeri che resistono ¦ Describing a whole distribution with a few numbers that withstand
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dal topo alla giraffa ¦ From the mouse to the giraffe
+Vuoi confrontare la massa di tre gruppi di mammiferi: roditori, carnivori, ungulati. Fra un topo e una giraffa c'è un fattore sessantamila. Se disegni le masse su un asse comune, i roditori diventano un solo punto schiacciato contro lo zero. Se dai media e deviazione standard, la deviazione supera la media, e sembra che esistano animali di massa negativa. Come si descrive una distribuzione così?
+@ You want to compare the mass of three groups of mammals: rodents, carnivores, ungulates. Between a mouse and a giraffe there is a factor of sixty thousand. If you draw the masses on a common axis, the rodents become a single point squashed against zero. If you give mean and standard deviation, the deviation exceeds the mean, and it looks as if there were animals of negative mass. How do we describe such a distribution?
+:::
+Media e deviazione standard descrivono bene i dati che si raccolgono in modo simmetrico attorno a un centro. Per tutti gli altri servono strumenti che seguano la forma dei dati: i quantili, che contano invece di misurare, e il cambio di scala.
+@ Mean and standard deviation describe well the data that gather symmetrically around a centre. For all the others we need tools that follow the shape of the data: quantiles, which count instead of measuring, and the change of scale.
+
+# idea
+::: idea Tagliare la fila in parti uguali ¦ Cutting the queue into equal parts
+Metti i dati in fila e taglia la fila in quattro parti con lo stesso numero di persone. I tre punti di taglio si chiamano **quartili**, e quello di mezzo è la mediana. La metà centrale dei dati sta fra il primo e il terzo. Con i due estremi si hanno cinque numeri, e in cinque numeri si legge dove sono i dati, quanto si allargano e da quale parte pendono.
+@ Put the data in a queue and cut the queue into four parts with the same number of people. The three cutting points are called **quartiles**, and the middle one is the median. The central half of the data lies between the first and the third. With the two extremes we have five numbers, and in five numbers we read where the data are, how much they spread and which way they lean.
+:::
+È il metodo con cui si legge la crescita di un bambino. Il pediatra dice che la bambina è «al settantacinquesimo percentile» di altezza, cioè che settantacinque bambine su cento della sua età sono più basse. Nessuna formula, nessuna ipotesi sulla forma della distribuzione: un posto in fila.
+@ This is the way a child's growth is read. The paediatrician says that the girl is “at the seventy-fifth percentile” of height, that is, that seventy-five girls out of a hundred of her age are shorter. No formula, no assumption about the shape of the distribution: a place in the queue.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il posto in fila tace sulle distanze. Fra il novantesimo e il novantunesimo percentile possono esserci due millimetri oppure un milione di euro.
+@ The place in the queue is silent about distances. Between the ninetieth and the ninety-first percentile there may be two millimetres or a million euros.
+- Con pochi dati il taglio cade fra due persone, e serve una convenzione per scegliere il numero. Le librerie ne usano più d'una.
+@ With few data the cut falls between two people, and a convention is needed to choose the number. Libraries use more than one.
+
+# esperimento
+::: previsione Un errore di battitura ¦ A typing error
+In un elenco di cento altezze, una persona di $172$ centimetri viene scritta come $1720$. Quale riassunto resta praticamente uguale?
+@ In a list of a hundred heights, a person of $172$ centimetres is typed as $1720$. Which summary stays practically the same?
+( ) La media.
+@ The mean.
+( ) La deviazione standard.
+@ The standard deviation.
+(x) Lo scarto fra il primo e il terzo quartile.
+@ The distance between the first and the third quartile.
+( ) Il massimo.
+@ The maximum.
+>>> esito
+La media sale di circa quindici centimetri, la deviazione standard passa da una decina di centimetri a più di centocinquanta, il massimo diventa l'errore stesso. I quartili si spostano al massimo di un posto nella fila. Una misura che sopporta dati sbagliati si dice **robusta**.
+@ The mean rises by about fifteen centimetres, the standard deviation goes from about ten centimetres to more than a hundred and fifty, the maximum becomes the error itself. The quartiles move at most by one place in the queue. A measure that bears wrong data is called **robust**.
+:::
+::: laboratorio dati
+{"vista":"confronto","unita":"⟦kg¦kg⟧","gruppi":[{"nome":"⟦roditori¦rodents⟧","valori":[0.02,0.3,0.35,4,20,50]},{"nome":"⟦carnivori¦carnivores⟧","valori":[0.07,4,6,40,190,450]},{"nome":"⟦ungulati¦ungulates⟧","valori":[25,60,160,500,800,1200]}]}
+---
+Sono masse tipiche, in chilogrammi, di sei specie per gruppo. Accendi l'asse a potenze di dieci. Quale gruppo ha la scatola più larga sull'asse ordinario? E su quello nuovo? La tabella sotto è cambiata?
+@ These are typical masses, in kilograms, of six species per group. Turn on the axis in powers of ten. Which group has the widest box on the ordinary axis? And on the new one? Has the table below changed?
+:::
+Sull'asse ordinario gli ungulati sembrano il gruppo più vario. Sull'asse a potenze di dieci i più vari sono roditori e carnivori, le cui specie differiscono per fattori di migliaia. La tabella resta identica: i quantili seguono la trasformazione, perché l'ordine dei dati è lo stesso.
+@ On the ordinary axis the ungulates look like the most varied group. On the axis in powers of ten the most varied are rodents and carnivores, whose species differ by factors of thousands. The table stays identical: quantiles follow the transformation, because the order of the data is the same.
+
+# formalismo
+::: definizione Quantile ¦ Quantile
+Siano $x_{(1)}\le x_{(2)}\le\dots\le x_{(n)}$ i dati in ordine. Il **quantile** di livello $p$ lascia alla sua sinistra circa una quota $p$ dei dati. La convenzione più usata nei programmi prende la posizione $h=1+(n-1)p$ e, se $h$ cade fra due posti, interpola fra i due valori.
+@ Let $x_{(1)}\le x_{(2)}\le\dots\le x_{(n)}$ be the data in order. The **quantile** of level $p$ leaves about a share $p$ of the data to its left. The convention most used in programs takes the position $h=1+(n-1)p$ and, if $h$ falls between two places, interpolates between the two values.
+:::
+I **quartili** $Q_1,Q_2,Q_3$ sono i quantili di livello $0{,}25$, $0{,}5$, $0{,}75$; i percentili hanno livello $\tfrac k{100}$. Lo **scarto interquartile** $Q_3-Q_1$ misura la larghezza della metà centrale.
+@ The **quartiles** $Q_1,Q_2,Q_3$ are the quantiles of level $0.25$, $0.5$, $0.75$; percentiles have level $\tfrac k{100}$. The **interquartile range** $Q_3-Q_1$ measures the width of the central half.
+::: lettura La scatola con i baffi ¦ The box with whiskers
+{{fig:cinquenumeri}}
+---
+$$\parte{i}{Q_3-Q_1}=11-5=6\qquad\parte{l}{22}>\parte{q}{Q_3}+1{,}5\cdot\parte{i}{6}=20$$
+[d] $\text{⟦dati¦data⟧}$ : nove valori in ordine, $2,4,5,7,8,9,11,12,22$
+@ nine values in order, $2,4,5,7,8,9,11,12,22$
+[q] $Q_1,Q_2,Q_3$ : i bordi della scatola e la linea della mediana
+@ the edges of the box and the line of the median
+[i] $Q_3-Q_1$ : lo scarto interquartile, la larghezza della scatola
+@ the interquartile range, the width of the box
+[l] $22$ : oltre una volta e mezza la scatola il dato si disegna da solo, e il baffo si ferma a $12$
+@ beyond one and a half times the box the datum is drawn on its own, and the whisker stops at $12$
+:::
+La regola di una volta e mezza è una convenzione di John Tukey. Su dati a forma di campana segnala circa sette valori ogni mille, quindi un punto isolato in un campione grande è normale. Un punto isolato chiede di essere guardato, e va eliminato soltanto quando si scopre un errore.
+@ The rule of one and a half times is a convention of John Tukey's. On bell-shaped data it flags about seven values in a thousand, so an isolated point in a large sample is normal. An isolated point asks to be looked at, and is removed only when an error is discovered.
+::: definizione Scarto mediano assoluto ¦ Median absolute deviation
+Lo **scarto mediano assoluto** è la mediana delle distanze dalla mediana. Su dati a forma di campana vale circa $0{,}67\,\sigma$, quindi $1{,}48$ volte lo scarto mediano è una stima di $\sigma$ che resiste agli errori.
+@ The **median absolute deviation** is the median of the distances from the median. On bell-shaped data it is about $0.67\,\sigma$, so $1.48$ times the median absolute deviation is an estimate of $\sigma$ that withstands errors.
+:::
+Per sapere quanto una misura è robusta si calcola il suo **punto di rottura**: la quota di dati che bisogna falsificare per portarla dove si vuole. Per la media e la deviazione standard è zero, basta un dato solo. Per lo scarto interquartile è un quarto. Per la mediana e per lo scarto mediano è metà, e di più è impossibile: oltre la metà, i dati falsi sono la maggioranza.
+@ To know how robust a measure is we compute its **breakdown point**: the share of data that must be falsified to take it wherever we like. For the mean and the standard deviation it is zero, a single datum is enough. For the interquartile range it is a quarter. For the median and the median absolute deviation it is half, and more is impossible: beyond half, the false data are the majority.
+::: definizione Asimmetria e punteggi ¦ Skewness and scores
+Il **punteggio standard** di un dato è $z_i=\dfrac{x_i-\bar x}{s}$, quante deviazioni standard dista dalla media. L'**asimmetria** è la media dei cubi $z_i^3$, calcolati con $n$ al posto di $n-1$: positiva se la coda lunga sta a destra, negativa se sta a sinistra.
+@ The **standard score** of a datum is $z_i=\dfrac{x_i-\bar x}{s}$, how many standard deviations it lies from the mean. The **skewness** is the mean of the cubes $z_i^3$, computed with $n$ in place of $n-1$: positive if the long tail lies to the right, negative if it lies to the left.
+:::
+Molte grandezze nascono da moltiplicazioni: masse, redditi, tempi, concentrazioni. Per loro la scala naturale è quella dei logaritmi, dove un fattore diventa una distanza. Il centro naturale è la **media geometrica** $\sqrt[n]{x_1x_2\cdots x_n}$, cioè l'esponenziale della media dei logaritmi.
+@ Many quantities arise from multiplications: masses, incomes, times, concentrations. For them the natural scale is that of logarithms, where a factor becomes a distance. The natural centre is the **geometric mean** $\sqrt[n]{x_1x_2\cdots x_n}$, that is, the exponential of the mean of the logarithms.
+::: approfondimento Cinque numeri a mano ¦ Five numbers by hand
+Nel $1977$ John Tukey pubblicò *Exploratory Data Analysis*, un libro di metodi da fare con carta e matita. La sua tesi: prima di chiedere ai dati di confermare un'idea bisogna lasciarli parlare, con disegni rapidi che mostrino anche ciò che non si cercava. La scatola con i baffi viene da lì. Tukey era anche un ottimo inventore di parole: la prima volta che «bit» comparve in un testo pubblicato, un articolo di Shannon, fu attribuita a lui.
+@ In $1977$ John Tukey published *Exploratory Data Analysis*, a book of methods to be done with paper and pencil. Its thesis: before asking the data to confirm an idea we must let them speak, with quick drawings that also show what we were not looking for. The box with whiskers comes from there. Tukey was also an excellent inventor of words: the first time “bit” appeared in a published text, an article by Shannon, it was credited to him.
+:::
+
+# dimostrazione
+**I quantili seguono le trasformazioni crescenti.** Sia $g$ crescente. L'ordine di $g(x_1),\dots,g(x_n)$ è lo stesso di $x_1,\dots,x_n$, quindi il dato di posto $k$ va nel dato di posto $k$. Quando il taglio cade su un dato, la mediana dei logaritmi è il logaritmo della mediana. Se cade fra due dati l'uguaglianza è approssimata, perché interpolare prima o dopo la trasformazione dà numeri un po' diversi. $\square$
+@ **Quantiles follow increasing transformations.** Let $g$ be increasing. The order of $g(x_1),\dots,g(x_n)$ is the same as that of $x_1,\dots,x_n$, so the datum in place $k$ goes to the datum in place $k$. When the cut falls on a datum, the median of the logarithms is the logarithm of the median. If it falls between two data the equality is approximate, because interpolating before or after the transformation gives slightly different numbers. $\square$
+**La media geometrica è al massimo quella aritmetica.** Il logaritmo è concavo, quindi la media dei logaritmi è al massimo il logaritmo della media: $\tfrac1n\sum_i\ln x_i\le\ln\bar x$. Basta prendere l'esponenziale. L'uguaglianza vale soltanto con dati tutti uguali. $\square$
+@ **The geometric mean is at most the arithmetic one.** The logarithm is concave, so the mean of the logarithms is at most the logarithm of the mean: $\tfrac1n\sum_i\ln x_i\le\ln\bar x$. It is enough to take the exponential. Equality holds only when all the data are equal. $\square$
+**Il punto di rottura della mediana.** Se i dati falsi sono meno della metà, almeno un dato vero sta a sinistra del centro della fila e almeno uno a destra, oppure il centro è un dato vero: la mediana resta fra il minimo e il massimo dei dati veri. Se sono più della metà occupano anche il centro, e la mediana va dove vogliono. $\square$
+@ **The breakdown point of the median.** If the false data are fewer than half, at least one true datum lies to the left of the centre of the queue and at least one to the right, or the centre is a true datum: the median stays between the minimum and the maximum of the true data. If they are more than half they also occupy the centre, and the median goes where they want. $\square$
+
+# esempi
+::: esempio I quartili di sei masse ¦ The quartiles of six masses
+Le masse dei carnivori sono $0{,}07;\ 4;\ 6;\ 40;\ 190;\ 450$ chilogrammi. Calcolare quartili, media e media geometrica.
+@ The masses of the carnivores are $0.07;\ 4;\ 6;\ 40;\ 190;\ 450$ kilograms. Calculate quartiles, mean and geometric mean.
+**Le posizioni.** Con $n=6$: $h=1+5p$, cioè $2{,}25$, $3{,}5$ e $4{,}75$.
+@ **The positions.** With $n=6$: $h=1+5p$, that is $2.25$, $3.5$ and $4.75$.
+**I valori.** $Q_1=4+0{,}25\cdot 2=4{,}5$. $Q_2=\tfrac{6+40}2=23$. $Q_3=40+0{,}75\cdot 150=152{,}5$.
+@ **The values.** $Q_1=4+0.25\cdot 2=4.5$. $Q_2=\tfrac{6+40}2=23$. $Q_3=40+0.75\cdot 150=152.5$.
+**Le medie.** Quella aritmetica è $115$ chilogrammi, più di quattro specie su sei. Quella geometrica è circa $13{,}4$, vicina al centro della fila.
+@ **The means.** The arithmetic one is $115$ kilograms, more than four species out of six. The geometric one is about $13.4$, close to the centre of the queue.
+:::
+::: esempio Il voto più raro ¦ The rarer mark
+Anna prende $28$ in un esame con media $24$ e deviazione $2$. Bruno prende $29$ in un esame con media $26$ e deviazione $3$. Chi si è distinto di più rispetto al proprio corso?
+@ Anna gets $28$ in an exam with mean $24$ and standard deviation $2$. Bruno gets $29$ in an exam with mean $26$ and standard deviation $3$. Who stood out more with respect to their own course?
+**I punteggi.** Anna: $z=\tfrac{28-24}2=2$. Bruno: $z=\tfrac{29-26}3=1$.
+@ **The scores.** Anna: $z=\tfrac{28-24}2=2$. Bruno: $z=\tfrac{29-26}3=1$.
+**La lettura.** Anna sta due deviazioni sopra il suo gruppo, Bruno una. Se i voti avessero forma di campana, sopra Anna starebbe circa il $2\%$ dei compagni, sopra Bruno il $16\%$.
+@ **The reading.** Anna lies two standard deviations above her group, Bruno one. If the marks had a bell shape, about $2\%$ of the classmates would be above Anna, $16\%$ above Bruno.
+**Il limite.** Il conto delle percentuali usa la campana. Con dati asimmetrici si guarda direttamente il percentile.
+@ **The limit.** The calculation of the percentages uses the bell. With asymmetric data we look directly at the percentile.
+:::
+Il programma sporca un elenco di misure con un errore di battitura e confronta le due famiglie di riassunti.
+@ The program dirties a list of measurements with a typing error and compares the two families of summaries.
+```python Un errore, due famiglie di riassunti ¦ One error, two families of summaries
+from statistics import mean, median, quantiles, stdev
+
+def ⟦riassumi¦summarise⟧(v):
+    q1, _, q3 = quantiles(v, n=4, method="inclusive")
+    m = median(v)
+    ⟦scarto¦spread⟧ = median(abs(x - m) for x in v)
+    return mean(v), stdev(v), m, q3 - q1, 1.4826 * ⟦scarto¦spread⟧
+
+⟦altezze¦heights⟧ = [158, 161, 163, 165, 167, 168, 170, 171, 172, 174, 177, 183]
+⟦sporche¦dirty⟧ = [1720 if x == 172 else x for x in ⟦altezze¦heights⟧]
+for v in (⟦altezze¦heights⟧, ⟦sporche¦dirty⟧):
+    print(*(f"{x:7.1f}" for x in ⟦riassumi¦summarise⟧(v)))
+>>> uscita
+  169.1     7.0   169.0     8.0     6.7
+  298.1   447.8   169.0    10.2     8.2
+```
+Le prime due colonne sono media e deviazione standard, le altre mediana, scarto interquartile e scarto mediano corretto. L'errore distrugge le prime e sfiora le altre. Confrontare le due famiglie è un modo rapido per scoprire dati sospetti.
+@ The first two columns are mean and standard deviation, the others median, interquartile range and corrected median absolute deviation. The error destroys the first and barely touches the others. Comparing the two families is a quick way to discover suspicious data.
+
+# errori
+::: errore Cancellare i punti isolati ¦ Deleting the isolated points
+La regola dei baffi segnala, e lascia a noi la decisione. Un valore lontano può essere un errore di battitura, un guasto dello strumento oppure la scoperta più interessante della raccolta. Si controlla da dove viene, e si scrive che cosa si è fatto.
+@ The whisker rule flags, and leaves the decision to us. A far value may be a typing error, a failure of the instrument or the most interesting discovery of the collection. We check where it comes from, and we write down what was done.
+:::
+::: errore Usare media più o meno due deviazioni con dati asimmetrici ¦ Using mean plus or minus two standard deviations with asymmetric data
+Per i carnivori darebbe un intervallo da circa $-240$ a $470$ chilogrammi. Per grandezze positive con una coda lunga si usano i quantili, oppure si passa ai logaritmi.
+@ For the carnivores it would give an interval from about $-240$ to $470$ kilograms. For positive quantities with a long tail we use quantiles, or we move to logarithms.
+:::
+::: errore Confrontare percentili come se fossero misure ¦ Comparing percentiles as if they were measurements
+Passare dal cinquantesimo al sessantesimo percentile può richiedere un centimetro, dal novantesimo al centesimo venti. Le differenze fra posti in fila valgono distanze diverse in punti diversi.
+@ Going from the fiftieth to the sixtieth percentile may take one centimetre, from the ninetieth to the hundredth twenty. Differences between places in the queue are worth different distances at different points.
+:::
+
+# esercizi
+::: esercizio Una scatola a mano ¦ A box by hand [base]
+Disegna la scatola con i baffi di $3,5,6,7,8,9,10,12,25$. C'è un valore isolato?
+@ Draw the box with whiskers of $3,5,6,7,8,9,10,12,25$. Is there an isolated value?
+>>> soluzione
+**I quartili.** $n=9$, posizioni $3$, $5$, $7$: $Q_1=6$, $Q_2=8$, $Q_3=10$.
+@ **The quartiles.** $n=9$, positions $3$, $5$, $7$: $Q_1=6$, $Q_2=8$, $Q_3=10$.
+---
+**I limiti.** Lo scarto è $4$. I limiti sono $6-6=0$ e $10+6=16$.
+@ **The limits.** The range is $4$. The limits are $6-6=0$ and $10+6=16$.
+---
+**Il disegno.** I baffi vanno da $3$ a $12$; $25$ si disegna da solo.
+@ **The drawing.** The whiskers go from $3$ to $12$; $25$ is drawn on its own.
+:::
+::: esercizio Punteggi e ritorno ¦ Scores and back [base]
+In un test la media è $500$ e la deviazione $100$. Quale punteggio standard ha chi ottiene $630$? Quale punteggio ha preso chi sta $1{,}5$ deviazioni sotto la media?
+@ In a test the mean is $500$ and the standard deviation $100$. What is the standard score of someone who gets $630$? What score did someone get who lies $1.5$ standard deviations below the mean?
+>>> soluzione
+**In avanti.** $z=\tfrac{630-500}{100}=1{,}3$.
+@ **Forwards.** $z=\tfrac{630-500}{100}=1.3$.
+---
+**Indietro.** $500-1{,}5\cdot 100=350$.
+@ **Backwards.** $500-1.5\cdot 100=350$.
+:::
+::: esercizio Rendimenti che si moltiplicano ¦ Returns that multiply [medio]
+Un investimento cresce del $50\%$ il primo anno e perde il $40\%$ il secondo. Qual è la crescita media annua? Confrontala con la media aritmetica delle percentuali.
+@ An investment grows by $50\%$ in the first year and loses $40\%$ in the second. What is the mean yearly growth? Compare it with the arithmetic mean of the percentages.
+>>> soluzione
+**I fattori.** Il capitale viene moltiplicato per $1{,}5$ e poi per $0{,}6$, in tutto $0{,}9$.
+@ **The factors.** The capital is multiplied by $1.5$ and then by $0.6$, in all $0.9$.
+---
+**La media giusta.** Il fattore annuo costante è $\sqrt{0{,}9}\approx 0{,}949$: una perdita del $5{,}1\%$ all'anno.
+@ **The right mean.** The constant yearly factor is $\sqrt{0.9}\approx 0.949$: a loss of $5.1\%$ per year.
+---
+**Il confronto.** La media aritmetica, $+5\%$, promette un guadagno a chi ha perso il $10\%$ del capitale.
+@ **The comparison.** The arithmetic mean, $+5\%$, promises a gain to someone who has lost $10\%$ of the capital.
+:::
+::: esercizio Quanti punti isolati ¦ How many isolated points [medio]
+Per una legge normale $Q_1$ e $Q_3$ stanno a $\pm 0{,}674\,\sigma$ dalla media. Dove cadono i limiti della regola di Tukey? Quanti punti isolati ti aspetti in un campione di mille dati?
+@ For a normal law $Q_1$ and $Q_3$ lie at $\pm 0.674\,\sigma$ from the mean. Where do the limits of Tukey's rule fall? How many isolated points do you expect in a sample of a thousand data?
+>>> soluzione
+**I limiti.** Lo scarto è $1{,}349\,\sigma$. Il limite superiore è $0{,}674+1{,}5\cdot 1{,}349\approx 2{,}70$ deviazioni.
+@ **The limits.** The range is $1.349\,\sigma$. The upper limit is $0.674+1.5\cdot 1.349\approx 2.70$ standard deviations.
+---
+**La quota.** $P(|Z|>2{,}70)\approx 0{,}007$: circa sette su mille.
+@ **The share.** $P(|Z|>2.70)\approx 0.007$: about seven in a thousand.
+---
+**La lettura.** In un campione grande i cerchietti oltre i baffi sono attesi, e il loro numero cresce con $n$.
+@ **The reading.** In a large sample the small circles beyond the whiskers are expected, and their number grows with $n$.
+:::
+::: esercizio Lo scarto mediano di una campana ¦ The median absolute deviation of a bell [avanzato]
+Dimostra che per una legge normale lo scarto mediano assoluto vale $q\,\sigma$ con $\Phi(q)=0{,}75$. Ricava il fattore $1{,}4826$ del programma.
+@ Prove that for a normal law the median absolute deviation equals $q\,\sigma$ with $\Phi(q)=0.75$. Derive the factor $1.4826$ of the program.
+>>> soluzione
+**La mediana.** Per simmetria è $\mu$. Lo scarto mediano è il numero $d$ per cui $P(|X-\mu|\le d)=\tfrac12$.
+@ **The median.** By symmetry it is $\mu$. The median absolute deviation is the number $d$ for which $P(|X-\mu|\le d)=\tfrac12$.
+---
+**La probabilità.** Con $d=q\sigma$ si ha $P(|Z|\le q)=2\Phi(q)-1=\tfrac12$, cioè $\Phi(q)=0{,}75$ e $q\approx 0{,}6745$.
+@ **The probability.** With $d=q\sigma$ we have $P(|Z|\le q)=2\Phi(q)-1=\tfrac12$, that is $\Phi(q)=0.75$ and $q\approx 0.6745$.
+---
+**Il fattore.** $\sigma=\tfrac dq\approx\tfrac d{0{,}6745}=1{,}4826\,d$. Vale per la campana; per altre forme il fattore cambia.
+@ **The factor.** $\sigma=\tfrac dq\approx\tfrac d{0.6745}=1.4826\,d$. It holds for the bell; for other shapes the factor changes.
+:::
+
+# domande
+::: domanda La mediana dei logaritmi ¦ The median of the logarithms
+Nove concentrazioni hanno mediana $100$. Quanto vale la mediana dei loro logaritmi in base dieci?
+@ Nine concentrations have median $100$. What is the median of their base-ten logarithms?
+( ) Serve conoscere tutti i dati. | Servirebbe per la media; la mediana dipende soltanto dal valore centrale.
+@ All the data are needed. | They would be needed for the mean; the median depends only on the central value.
+(x) $2$ | Il quinto valore della fila resta il quinto anche dopo il logaritmo.
+@ $2$ | The fifth value of the queue stays the fifth after the logarithm too.
+( ) $\log_{10}$ della media. | La media dei dati e la loro mediana sono cose diverse.
+@ $\log_{10}$ of the mean. | The mean of the data and their median are different things.
+:::
+::: domanda Una scatola sbilanciata ¦ A lopsided box
+In una scatola con i baffi la mediana è vicina a $Q_1$ e il baffo destro è molto lungo. Che forma hanno i dati?
+@ In a box with whiskers the median is close to $Q_1$ and the right whisker is very long. What shape do the data have?
+( ) Simmetrica, con pochi dati a destra. | In una distribuzione simmetrica la mediana sta al centro della scatola.
+@ Symmetric, with few data on the right. | In a symmetric distribution the median lies in the centre of the box.
+( ) A due gobbe. | La scatola la nasconderebbe: per vederla serve disegnare i dati.
+@ With two humps. | The box would hide it: to see it we must draw the data.
+(x) Asimmetrica, con la coda lunga a destra. | Ogni quarto dei dati verso destra occupa un tratto più lungo del precedente.
+@ Skewed, with the long tail on the right. | Each quarter of the data towards the right takes up a longer stretch than the previous one.
+:::
+::: domanda Quale misura per un sensore difettoso ¦ Which measure for a faulty sensor
+Un sensore dà ogni tanto valori assurdi, al massimo in un caso su dieci. Quale coppia descrive meglio le misure buone?
+@ A sensor now and then gives absurd values, at most in one case out of ten. Which pair best describes the good measurements?
+( ) Minimo e massimo. | Sono i primi a essere occupati dai valori assurdi.
+@ Minimum and maximum. | They are the first to be occupied by the absurd values.
+(x) Mediana e scarto mediano assoluto. | Reggono finché i valori assurdi sono meno della metà.
+@ Median and median absolute deviation. | They hold as long as the absurd values are fewer than half.
+( ) Media e deviazione standard. | Un solo valore assurdo può spostarle entrambe quanto vuole.
+@ Mean and standard deviation. | A single absurd value can move both as far as it likes.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- I quantili tagliano la fila dei dati: contano posti, e seguono ogni trasformazione crescente.
+@ Quantiles cut the queue of the data: they count places, and follow every increasing transformation.
+- Mediana, quartili ed estremi stanno in una scatola con i baffi; i punti isolati vanno guardati.
+@ Median, quartiles and extremes fit in a box with whiskers; isolated points must be looked at.
+- Mediana e scarto mediano resistono finché i dati sbagliati sono meno della metà.
+@ Median and median absolute deviation withstand as long as the wrong data are fewer than half.
+- Per grandezze che nascono da moltiplicazioni si usano logaritmi e media geometrica.
+@ For quantities that arise from multiplications we use logarithms and the geometric mean.
+:::
+**Prima di questa lezione**: [Un mucchio di numeri](unit:statistica-descrittiva-1).
+@ **Before this lesson**: [A heap of numbers](unit:statistica-descrittiva-1).
+**Dopo questa lezione**: [Disegnare una distribuzione](unit:statistica-descrittiva-3).
+@ **After this lesson**: [Drawing a distribution](unit:statistica-descrittiva-3).
+**Per approfondire**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin e V. J. Yohai, *Robust Statistics*, il capitolo introduttivo.
+@ **Further reading**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin and V. J. Yohai, *Robust Statistics*, the introductory chapter.

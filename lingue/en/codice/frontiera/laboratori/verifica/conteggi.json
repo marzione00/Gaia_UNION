@@ -1,0 +1,20 @@
+{
+ "Verifica: una tabella di conteggi": "Testing: a table of counts",
+ "sì": "yes",
+ "conteggi visti": "seen counts",
+ "conteggi attesi": "expected counts",
+ "contributi alla distanza": "contributions to the distance",
+ "dati, a parità di quote": "data, with the same shares",
+ "per {0}": "times {0}",
+ "Nella tabella": "In the table",
+ "totale dei dati": "total of the data",
+ "chi quadrato": "chi-square",
+ "gradi di libertà": "degrees of freedom",
+ "tacca sinistra": null,
+ "quota {0} {1}": null,
+ "tacca chiara": null,
+ "quota {0}": null,
+ "tutti insieme": "all together",
+ "Se la riga non contasse, tutte le barre somiglierebbero all’ultima. Una distanza di almeno {0} uscirebbe allora con probabilità {1}.": "If the row did not matter, all the bars would resemble the last one. A distance of at least {0} would then come out with probability {1}.",
+ "!totale": "total"
+}

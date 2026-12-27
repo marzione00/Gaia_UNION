@@ -1,0 +1,19 @@
+{
+ "Serie: quanto ricorda una serie": "Series: how much a series remembers",
+ "memoria φ": "memory φ",
+ "Un’altra serie": "Another series",
+ "somiglianza a un passo": "resemblance at one step",
+ "ritardi oltre la fascia": "lags beyond the band",
+ "{0} su {1}": "{0} out of {1}",
+ "media della serie": "mean of the series",
+ "osservazioni equivalenti": "equivalent observations",
+ "nessun valore stabile": "no stable value",
+ "tacca sinistra": null,
+ "autocorrelazione, per ritardo": "autocorrelation, by lag",
+ "asticella {0}": null,
+ "Con memoria 1 nulla riporta la serie indietro: vaga, e la sua media dipende da quanto la si osserva.": "With memory 1 nothing brings the series back: it wanders, and its mean depends on how long it is observed.",
+ "Senza memoria ogni valore ignora il precedente: quasi tutte le asticelle restano nella fascia.": "Without memory every value ignores the previous one: almost all the bars stay within the band.",
+ "Ogni valore conserva {0} del precedente: {1} osservazioni valgono, per la media, circa {2} indipendenti.": "Every value keeps {0} of the previous one: {1} observations are worth, for the mean, about {2} independent ones.",
+ "lunghezza": "length",
+ "forte": null
+}
