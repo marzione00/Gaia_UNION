@@ -133,3 +133,100 @@ def assetagliato(en):
             scritta(x0 - 5, 172, str(base), 'muted', 13.5, a='end'),
         ]
     return dict(w=430, h=202, items=it)
+
+
+@fig
+def numeriserie(en):
+    # quattro numeri di serie dividono la fila in cinque tratti di lunghezza media uguale
+    p = Piano(22, 96, 4.95)
+    it = [dict(t='line', p=[p.X(0), 96, p.X(78), 96], c='muted', w=2)]
+    it += tacche(p, (0, 20, 40, 60))
+    for v in (19, 40, 42, 60):
+        it += [
+            dict(t='circle', p=[p.X(v), 96, 7], c='force', parte='x'),
+            scritta(p.X(v) + (9 if v == 42 else -9 if v == 40 else 0), 78, str(v), 'force', 15, parte='x'),
+        ]
+    it += [
+        dict(t='line', p=[p.X(60), 140, p.X(74), 140], c='accent', w=4, parte='g'),
+        scritta(p.X(67), 162, T(en, 'tratto medio 14', 'mean stretch 14'), 'accent', 15, parte='g'),
+        dict(t='line', p=[p.X(74), 46, p.X(74), 140], c='force3', w=2.6, dash=True, parte='n'),
+        scritta(p.X(74), 36, '74', 'force3', 18, parte='n'),
+        dict(t='line', p=[p.X(60), 104, p.X(60), 140], c='accent', w=1.4, dash=True, parte='g'),
+    ]
+    return dict(w=426, h=176, items=it)
+
+
+@fig
+def bersagli(en):
+    # due modi di sbagliare: raccolti lontano dal centro, sparsi attorno al centro
+    it = []
+    raccolti = ((34, -22), (42, -30), (29, -33), (39, -17), (47, -23), (33, -27))
+    sparsi = ((-44, 18), (30, 42), (8, -50), (-22, -28), (52, -6), (-24, 24))
+    for cx, colpi, c, nome, parte in (
+        (106, raccolti, 'force2', T(en, 'distorto, poco disperso', 'biased, little spread'), 'b'),
+        (322, sparsi, 'force', T(en, 'centrato, molto disperso', 'centred, much spread'), 'v'),
+    ):
+        it += [dict(t='circle', vuoto=True, p=[cx, 88, r], c='muted') for r in (72, 46, 20)]
+        it += [dict(t='circle', p=[cx + x, 88 + y, 5], c=c, parte=parte) for x, y in colpi]
+        mx = cx + sum(x for x, _ in colpi) / 6
+        my = 88 + sum(y for _, y in colpi) / 6
+        if parte == 'b':
+            it.append(dict(t='arrow', p=[cx, 88, round(mx - 5, 1), round(my + 4, 1)], c='accent', w=2.6, parte='d'))
+        it.append(scritta(cx, 184, nome, c, 15, parte=parte))
+    return dict(w=428, h=196, items=it)
+
+
+@fig
+def duecurvature(en):
+    # il logaritmo della verosimiglianza di una quota 0,7 con dieci e con quaranta prove, misurato dal massimo
+    p = Piano(-34, 34, 440, 30)
+
+    def curva(n):
+        return lambda q: n * (0.7 * math.log(q / 0.7) + 0.3 * math.log((1 - q) / 0.3))
+
+    it = [dict(t='line', p=[p.X(0.2), 178, p.X(0.98), 178], c='muted', w=1.6)]
+    for v in (0.3, 0.5, 0.7, 0.9):
+        it.append(scritta(p.X(v), 197, T(en, str(v).replace('.', ','), str(v)), 'muted', 13.5))
+    y = -1.92
+    it += [
+        p.curva(curva(10), 0.262, 0.965, 'force', 3, parte='d'),
+        p.curva(curva(40), 0.478, 0.872, 'force2', 3, parte='q'),
+        dict(t='line', p=[p.X(0.24), p.Y(y), p.X(0.97), p.Y(y)], c='accent', w=1.8, dash=True, parte='s'),
+        dict(t='line', p=[p.X(0.7), 34, p.X(0.7), 178], c='force3', w=1.8, dash=True, parte='m'),
+        scritta(p.X(0.36), 78, 'n = 10', 'force', 16, parte='d'),
+        scritta(p.X(0.47), 150, 'n = 40', 'force2', 16, a='end', parte='q'),
+        scritta(p.X(0.7), 22, '0,7' if not en else '0.7', 'force3', 16, parte='m'),
+    ]
+    return dict(w=420, h=208, items=it)
+
+
+@fig
+def contrazione(en):
+    # tre comuni piccoli e uno grande: ogni tasso si sposta verso la media generale, i piccoli di più
+    p = Piano(30, 160, 16, 1)
+    it = [dict(t='line', p=[p.X(0), 160, p.X(24), 160], c='muted', w=1.6)]
+    it += tacche(p, (0, 5, 10, 15, 20))
+    it += [
+        dict(t='line', p=[p.X(10), 22, p.X(10), 160], c='force3', w=2.2, dash=True, parte='m'),
+        scritta(p.X(10) + 8, 20, T(en, 'media di tutti', 'overall mean'), 'force3', 15, a='start', parte='m'),
+    ]
+    for y, a, b, c, parte, s in (
+        (56, 22, 14, 'force', 'p', T(en, '500 abitanti', '500 people')),
+        (90, 2, 7.3, 'force', 'p', T(en, '500 abitanti', '500 people')),
+        (124, 14, 13.6, 'force2', 'g', T(en, '10 000 abitanti', '10,000 people')),
+    ):
+        it.append(dict(t='circle', p=[p.X(a), y, 6.5], c=c, parte=parte))
+        if abs(a - b) > 1:
+            segno = 8 if a < b else -8
+            it.append(dict(t='arrow', p=[p.X(a) + segno, y, p.X(b), y], c=c, w=2.8, parte=parte))
+        else:
+            it.append(dict(t='circle', vuoto=True, p=[p.X(b) - 6, y, 6.5], c=c, parte=parte))
+        dove = (
+            (p.X(a) + 4, y - 14, 'end')
+            if a > 20
+            else (p.X(a) - 8, y + 24, 'start')
+            if a < 5
+            else (p.X(a) + 14, y + 5, 'start')
+        )
+        it.append(scritta(dove[0], dove[1], s, c, 14.5, a=dove[2], parte=parte))
+    return dict(w=424, h=190, items=it)

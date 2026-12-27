@@ -1,0 +1,278 @@
+unit: stima-2
+titolo: Distorsione, varianza, verosimiglianza ¦ Bias, variance, likelihood
+sottotitolo: Che cosa si può chiedere a uno stimatore, e una fonte da cui ricavarne ¦ What we can ask of an estimator, and a source from which to derive them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Perché meno uno ¦ Why minus one
+La varianza di un campione si calcola dividendo la somma dei quadrati degli scarti per $n-1$. Gli scarti sono $n$, e la divisione naturale sarebbe per $n$. Ogni calcolatrice scientifica ha due tasti, uno per ciascuna. Chi ha ragione? E, più in generale, quando il problema è nuovo e nessuno ha già scelto la formula, da dove si comincia per costruire uno stimatore?
+@ The variance of a sample is calculated by dividing the sum of the squared deviations by $n-1$. The deviations are $n$, and the natural division would be by $n$. Every scientific calculator has two keys, one for each. Who is right? And, more generally, when the problem is new and nobody has already chosen the formula, where do we start to build an estimator?
+:::
+La prima domanda porta ai requisiti di un buono stimatore: essere centrato, essere poco disperso, avvicinarsi al vero quando i dati crescono. La seconda porta a un'idea che produce stimatori per quasi ogni problema, la **verosimiglianza**.
+@ The first question leads to the requirements of a good estimator: being centred, being little spread, approaching the truth as the data grow. The second leads to an idea that produces estimators for almost every problem, the **likelihood**.
+
+# idea
+::: idea Il campione è troppo vicino alla propria media ¦ The sample is too close to its own mean
+La varianza misura quanto i dati distano dalla media vera $\mu$. Quella è ignota, e al suo posto si usa la media del campione. La media del campione, però, è il punto più vicino a quei dati: la somma dei quadrati attorno a lei è più piccola che attorno a qualunque altro punto, $\mu$ compreso. Dividere per $n$ dà quindi un valore un po' troppo basso, e dividere per $n-1$ lo rialza esattamente della misura giusta.
+@ The variance measures how far the data are from the true mean $\mu$. That one is unknown, and in its place we use the sample mean. The sample mean, however, is the point nearest to those data: the sum of squares around it is smaller than around any other point, $\mu$ included. Dividing by $n$ therefore gives a value that is a little too low, and dividing by $n-1$ raises it by exactly the right amount.
+:::
+::: idea Quale mondo rende i dati meno sorprendenti ¦ Which world makes the data less surprising
+Per ogni valore possibile del parametro ci si chiede: se fosse questo, quanto sarebbero probabili i dati che ho visto? Il valore che li rende più probabili è la stima di **massima verosimiglianza**.
+@ For every possible value of the parameter we ask: if it were this, how probable would the data I have seen be? The value that makes them most probable is the **maximum likelihood** estimate.
+:::
+È il ragionamento di chi trova una pozzanghera sul marciapiede. Un'irrigazione, un tubo rotto, la pioggia: ogni spiegazione rende la pozzanghera più o meno probabile, e si parte da quella che la spiega meglio.
+@ It is the reasoning of someone who finds a puddle on the pavement. A sprinkler, a broken pipe, rain: each explanation makes the puddle more or less probable, and we start from the one that explains it best.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un'astronave che perde acqua spiegherebbe la pozzanghera benissimo. La verosimiglianza confronta quanto bene i dati seguono da un'ipotesi e tace su quanto l'ipotesi fosse plausibile prima.
+@ A spaceship leaking water would explain the puddle very well. Likelihood compares how well the data follow from a hypothesis and is silent about how plausible the hypothesis was beforehand.
+- Le spiegazioni della pozzanghera sono tre. I valori di un parametro sono di solito infiniti, e il confronto diventa la ricerca del massimo di una funzione.
+@ The explanations of the puddle are three. The values of a parameter are usually infinitely many, and the comparison becomes the search for the maximum of a function.
+
+# esperimento
+::: previsione Dividere per n o per n meno uno ¦ Dividing by n or by n minus one
+Da una popolazione con varianza $1$ si estraggono migliaia di campioni di cinque dati. Per ognuno si calcolano le due varianze. Quanto valgono, in media, e quale delle due sbaglia meno nel complesso?
+@ From a population with variance $1$ thousands of samples of five data are drawn. For each the two variances are calculated. What are they on average, and which of the two is wrong by less overall?
+( ) In media $1$ entrambe.
+@ On average both are $1$.
+( ) Quella con $n-1$ in media vale $1$, e ha l'errore tipico minore.
+@ The one with $n-1$ is $1$ on average, and has the smaller typical error.
+(x) Quella con $n-1$ in media vale $1$, e l'altra ha l'errore tipico minore.
+@ The one with $n-1$ is $1$ on average, and the other has the smaller typical error.
+( ) Quella con $n$ in media vale $1$.
+@ The one with $n$ is $1$ on average.
+>>> esito
+Dividendo per $n-1$ la media è $1$, dividendo per $n$ è $\tfrac45$. L'errore tipico però è $0{,}71$ per la prima e $0{,}60$ per la seconda: la stima distorta oscilla meno, e il guadagno supera la distorsione. Il tasto giusto dipende da che cosa si vuole. Per combinare molti campioni serve l'assenza di distorsione; per un campione solo la differenza è piccola rispetto all'incertezza.
+@ Dividing by $n-1$ the mean is $1$, dividing by $n$ it is $\tfrac45$. The typical error, however, is $0.71$ for the first and $0.60$ for the second: the biased estimate fluctuates less, and the gain exceeds the bias. The right key depends on what we want. To combine many samples we need the absence of bias; for a single sample the difference is small compared with the uncertainty.
+:::
+::: laboratorio stime
+{"vista":"gara","scelte":[{"nome":"⟦Varianza di una campana¦Variance of a bell⟧","problema":"varianza","n":5},{"nome":"⟦Centro di una campana¦Centre of a bell⟧","problema":"centro","forma":"campana","n":10},{"nome":"⟦Centro, con dati lontani¦Centre, with far data⟧","problema":"centro","forma":"code","n":10},{"nome":"⟦Centro di una legge piatta¦Centre of a flat law⟧","problema":"centro","forma":"piatta","n":10}],"massimo":60}
+---
+Nel primo esempio aumenta $n$: a quale numero di dati le due varianze diventano indistinguibili? Negli altri tre il valore vero è sempre $0$. Trova chi vince fra media, mediana e punto a metà fra gli estremi, in ognuna delle tre forme.
+@ In the first example increase $n$: at what number of data do the two variances become indistinguishable? In the other three the true value is always $0$. Find who wins among mean, median and midpoint between the extremes, for each of the three shapes.
+:::
+Per lo stesso compito, trovare un centro di simmetria, vincono tre stimatori diversi. Con la campana vince la media. Con un dato su dieci molto disperso vince la mediana. Con una legge piatta, che ha bordi netti, vince il punto a metà fra gli estremi. Lo stimatore migliore in assoluto manca: dipende dalla legge dei dati, ed è la verosimiglianza a indicarlo.
+@ For the same task, finding a centre of symmetry, three different estimators win. With the bell the mean wins. With one datum in ten widely spread the median wins. With a flat law, which has sharp edges, the midpoint between the extremes wins. There is no absolutely best estimator: it depends on the law of the data, and it is the likelihood that points to it.
+
+# formalismo
+::: definizione Consistenza ed efficienza ¦ Consistency and efficiency
+Uno stimatore è **consistente** se al crescere di $n$ si avvicina al parametro: $P(|\hat\theta_n-\theta|>\varepsilon)\to 0$ per ogni $\varepsilon>0$. Basta che distorsione e varianza tendano a zero. Fra due stimatori centrati è più **efficiente** quello con varianza minore; il rapporto delle varianze dice quanti dati in più servono all'altro.
+@ An estimator is **consistent** if it approaches the parameter as $n$ grows: $P(|\hat\theta_n-\theta|>\varepsilon)\to 0$ for every $\varepsilon>0$. It is enough that bias and variance tend to zero. Of two centred estimators the more **efficient** is the one with smaller variance; the ratio of the variances says how many more data the other needs.
+:::
+::: lettura Due modi di sbagliare ¦ Two ways of being wrong
+{{fig:bersagli}}
+---
+$$E\big((\hat\theta-\theta)^2\big)=\parte{d}{b^2}+\parte{v}{\operatorname{Var}(\hat\theta)}$$
+[b] $\text{⟦primo bersaglio¦first target⟧}$ : colpi raccolti lontano dal centro; altri colpi non aiutano
+@ shots grouped far from the centre; more shots do not help
+[d] $b$ : la distanza fra la media dei colpi e il centro
+@ the distance between the mean of the shots and the centre
+[v] $\text{⟦secondo bersaglio¦second target⟧}$ : colpi sparsi attorno al centro; la loro media migliora con altri colpi
+@ shots spread around the centre; their mean improves with more shots
+:::
+::: definizione Verosimiglianza ¦ Likelihood
+Siano $x_1,\dots,x_n$ i dati, indipendenti, con legge $f(x;\theta)$. La **verosimiglianza** è la loro probabilità, o densità, letta come funzione del parametro: $L(\theta)=\prod_{i=1}^nf(x_i;\theta)$. Il suo logaritmo è $\ell(\theta)=\sum_i\ln f(x_i;\theta)$.
+@ Let $x_1,\dots,x_n$ be the data, independent, with law $f(x;\theta)$. The **likelihood** is their probability, or density, read as a function of the parameter: $L(\theta)=\prod_{i=1}^nf(x_i;\theta)$. Its logarithm is $\ell(\theta)=\sum_i\ln f(x_i;\theta)$.
+:::
+La formula è la stessa della probabilità; cambia chi resta fermo. In $f(x;\theta)$ come probabilità è fisso $\theta$ e varia $x$, e la somma sui valori di $x$ è uno. Nella verosimiglianza sono fissi i dati e varia $\theta$, e l'area sotto $L$ può essere qualunque. Contano i **rapporti**: $\tfrac{L(\theta_1)}{L(\theta_2)}=8$ dice che i dati sono otto volte più probabili nel primo mondo che nel secondo.
+@ The formula is the same as that of probability; what stays fixed changes. In $f(x;\theta)$ as a probability $\theta$ is fixed and $x$ varies, and the sum over the values of $x$ is one. In the likelihood the data are fixed and $\theta$ varies, and the area under $L$ can be anything. **Ratios** matter: $\tfrac{L(\theta_1)}{L(\theta_2)}=8$ says that the data are eight times more probable in the first world than in the second.
+| Legge dei dati | Stima del centro di massima verosimiglianza |
+@ | Law of the data | Maximum likelihood estimate of the centre |
+|---|---|
+| normale, $\propto e^{-(x-\theta)^2/2\sigma^2}$ | la media |
+@ | normal, $\propto e^{-(x-\theta)^2/2\sigma^2}$ | the mean |
+| doppia esponenziale, $\propto e^{-|x-\theta|/s}$ | la mediana |
+@ | double exponential, $\propto e^{-|x-\theta|/s}$ | the median |
+| uniforme fra $\theta-a$ e $\theta+a$, con $a$ ignoto | il punto a metà fra gli estremi |
+@ | uniform between $\theta-a$ and $\theta+a$, with $a$ unknown | the midpoint between the extremes |
+La tabella spiega il laboratorio. Scegliere uno stimatore equivale a scegliere un'ipotesi su come sono dispersi i dati, anche quando nessuno la scrive.
+@ The table explains the laboratory. Choosing an estimator amounts to choosing a hypothesis about how the data are spread, even when nobody writes it down.
+::: approfondimento Un ventiduenne di Cambridge ¦ A twenty-two-year-old from Cambridge
+Nel $1912$ uno studente di matematica, Ronald Fisher, pubblicò un articolo di poche pagine in cui proponeva di scegliere il parametro che rende massima la probabilità dei dati. L'idea circolava già, in forme diverse, da Lambert a Gauss. In dieci anni Fisher ne fece una teoria: nel $1922$ le diede il nome attuale, separò con cura verosimiglianza e probabilità, definì consistenza, efficienza e quantità d'informazione contenuta in un campione. Buona parte del vocabolario di questa stazione viene da quell'articolo.
+@ In $1912$ a mathematics student, Ronald Fisher, published an article of a few pages proposing to choose the parameter that maximises the probability of the data. The idea was already circulating, in various forms, from Lambert to Gauss. In ten years Fisher turned it into a theory: in $1922$ he gave it its present name, carefully separated likelihood from probability, defined consistency, efficiency and the amount of information contained in a sample. Much of the vocabulary of this station comes from that article.
+:::
+
+# dimostrazione
+**Perché $n-1$.** Con $\mu$ la media vera, si scrive $x_i-\mu=(x_i-\bar x)+(\bar x-\mu)$. Sommando i quadrati, $\sum_i(x_i-\mu)^2=\sum_i(x_i-\bar x)^2+n(\bar x-\mu)^2$. Prendendo i valori attesi, il primo membro vale $n\sigma^2$ e l'ultimo termine $n\cdot\tfrac{\sigma^2}n=\sigma^2$. Quindi
+@ **Why $n-1$.** With $\mu$ the true mean, we write $x_i-\mu=(x_i-\bar x)+(\bar x-\mu)$. Adding the squares, $\sum_i(x_i-\mu)^2=\sum_i(x_i-\bar x)^2+n(\bar x-\mu)^2$. Taking expected values, the first member is $n\sigma^2$ and the last term $n\cdot\tfrac{\sigma^2}n=\sigma^2$. So
+= $$E\Big(\sum_i(X_i-\bar X)^2\Big)=n\sigma^2-\sigma^2=(n-1)\,\sigma^2.\qquad\square$$
+**La media è la stima per la campana.** Con $\sigma$ fisso, $\ell(\theta)=-\tfrac1{2\sigma^2}\sum_i(x_i-\theta)^2+\text{costante}$. Rendere massima $\ell$ equivale a rendere minima la somma dei quadrati, e quel minimo è $\bar x$. $\square$
+@ **The mean is the estimate for the bell.** With $\sigma$ fixed, $\ell(\theta)=-\tfrac1{2\sigma^2}\sum_i(x_i-\theta)^2+\text{constant}$. Maximising $\ell$ amounts to minimising the sum of squares, and that minimum is $\bar x$. $\square$
+**La mediana per la doppia esponenziale.** Qui $\ell(\theta)=-\tfrac1s\sum_i|x_i-\theta|+\text{costante}$, e la somma delle distanze è minima nella mediana. I minimi quadrati e i minimi scarti assoluti sono la stessa idea applicata a due leggi. $\square$
+@ **The median for the double exponential.** Here $\ell(\theta)=-\tfrac1s\sum_i|x_i-\theta|+\text{constant}$, and the sum of distances is minimal at the median. Least squares and least absolute deviations are the same idea applied to two laws. $\square$
+
+# esempi
+::: esempio Una moneta e sette teste ¦ A coin and seven heads
+In dieci lanci escono sette teste. Confrontare le ipotesi $p=0{,}5$ e $p=0{,}7$. Quanto deve essere favorevole la moneta perché i dati siano il più probabili possibile?
+@ In ten tosses seven heads come up. Compare the hypotheses $p=0.5$ and $p=0.7$. How favourable must the coin be for the data to be as probable as possible?
+**La verosimiglianza.** $L(p)=p^7(1-p)^3$. Il coefficiente binomiale è uguale per ogni $p$ e si può omettere.
+@ **The likelihood.** $L(p)=p^7(1-p)^3$. The binomial coefficient is the same for every $p$ and can be omitted.
+**Il confronto.** $L(0{,}5)=0{,}5^{10}\approx 0{,}000977$; $L(0{,}7)\approx 0{,}00222$. Il rapporto è circa $2{,}3$: un indizio debole.
+@ **The comparison.** $L(0.5)=0.5^{10}\approx 0.000977$; $L(0.7)\approx 0.00222$. The ratio is about $2.3$: a weak clue.
+**Il massimo.** $\ell'(p)=\tfrac7p-\tfrac3{1-p}=0$ per $p=0{,}7$, la quota osservata.
+@ **The maximum.** $\ell'(p)=\tfrac7p-\tfrac3{1-p}=0$ for $p=0.7$, the observed share.
+:::
+::: esempio Quanto costa la mediana ¦ What the median costs
+Per una campana la mediana di $n$ dati ha varianza circa $\tfrac{\pi}2\cdot\tfrac{\sigma^2}n$. Quanti dati servono alla mediana per eguagliare una media fatta con $100$? E se la legge è la doppia esponenziale, in cui la varianza della media è $\tfrac{2s^2}n$ e quella della mediana circa $\tfrac{s^2}n$?
+@ For a bell the median of $n$ data has variance about $\tfrac{\pi}2\cdot\tfrac{\sigma^2}n$. How many data does the median need to equal a mean made with $100$? And if the law is the double exponential, in which the variance of the mean is $\tfrac{2s^2}n$ and that of the median about $\tfrac{s^2}n$?
+**La campana.** $\tfrac\pi2\approx 1{,}57$: servono $157$ dati.
+@ **The bell.** $\tfrac\pi2\approx 1.57$: $157$ data are needed.
+**La doppia esponenziale.** Il rapporto si ribalta: alla mediana ne bastano $50$.
+@ **The double exponential.** The ratio is reversed: the median needs only $50$.
+**La lettura.** La robustezza ha un prezzo se i dati sono puliti, e fa risparmiare se hanno code.
+@ **The reading.** Robustness has a price if the data are clean, and saves if they have tails.
+:::
+Il programma calcola la verosimiglianza di sette successi su dieci lungo una griglia, rispetto al suo massimo.
+@ The program calculates the likelihood of seven successes in ten along a grid, relative to its maximum.
+```python Una verosimiglianza su una griglia ¦ A likelihood on a grid
+def L(p, ⟦successi¦successes⟧=7, ⟦prove¦trials⟧=10):
+    return p ** ⟦successi¦successes⟧ * (1 - p) ** (⟦prove¦trials⟧ - ⟦successi¦successes⟧)
+
+⟦griglia¦grid⟧ = [k / 100 for k in range(1, 100)]
+⟦migliore¦best⟧ = max(⟦griglia¦grid⟧, key=L)
+print("⟦massimo in¦maximum at⟧", ⟦migliore¦best⟧)
+for p in (0.1, 0.3, 0.5, 0.7, 0.9):
+    r = L(p) / L(⟦migliore¦best⟧)
+    print(p, f"{r:.3f}", "#" * round(30 * r))
+⟦area¦area⟧ = sum(L(p) for p in ⟦griglia¦grid⟧) / 100
+print("⟦area sotto L¦area under L⟧", f"{⟦area¦area⟧:.6f}")
+>>> uscita
+⟦massimo in 0.7¦maximum at 0.7⟧
+0.1 0.000 
+0.3 0.034 #
+0.5 0.439 #############
+0.7 1.000 ##############################
+0.9 0.215 ######
+⟦area sotto L 0.000758¦area under L 0.000758⟧
+```
+L'ultima riga ricorda che $L$ è priva del significato di densità in $p$: l'area sotto la curva è un numero qualunque, qui $\tfrac1{1320}$. Per ottenere probabilità sui valori di $p$ serve un'opinione di partenza, come nella quarta lezione.
+@ The last line reminds us that $L$ does not have the meaning of a density in $p$: the area under the curve is an arbitrary number, here $\tfrac1{1320}$. To obtain probabilities on the values of $p$ we need a starting opinion, as in the fourth lesson.
+
+# errori
+::: errore Chiamare probabilità la verosimiglianza ¦ Calling likelihood a probability
+«$p=0{,}7$ ha verosimiglianza $0{,}0022$, quindi è improbabile.» È la probabilità dei dati se $p=0{,}7$, e serve soltanto a confrontare ipotesi sugli stessi dati.
+@ “$p=0.7$ has likelihood $0.0022$, so it is improbable.” It is the probability of the data if $p=0.7$, and it serves only to compare hypotheses on the same data.
+:::
+::: errore Usare sempre la media ¦ Always using the mean
+La media è ottima per dati a campana. Con valori lontani o con bordi netti altri stimatori sbagliano due o tre volte meno, a parità di dati.
+@ The mean is excellent for bell-shaped data. With far values or with sharp edges other estimators are wrong two or three times less, with the same data.
+:::
+::: errore Credere che la radice conservi l'assenza di distorsione ¦ Believing that the square root preserves the absence of bias
+$s^2$ è centrata per $\sigma^2$, eppure $s$ sottostima $\sigma$: la radice di una media supera la media delle radici. La distorsione dipende dalla scala in cui si guarda.
+@ $s^2$ is centred for $\sigma^2$, yet $s$ underestimates $\sigma$: the square root of a mean exceeds the mean of the square roots. Bias depends on the scale in which we look.
+:::
+
+# esercizi
+::: esercizio Due varianze a mano ¦ Two variances by hand [base]
+Per i dati $4,6,8$ calcola la varianza dividendo per $n$ e per $n-1$. Se la media vera fosse nota e uguale a $5$, quale formula useresti?
+@ For the data $4,6,8$ calculate the variance dividing by $n$ and by $n-1$. If the true mean were known and equal to $5$, which formula would you use?
+>>> soluzione
+**Con la media del campione.** $\bar x=6$, quadrati $4,0,4$: $\tfrac83\approx 2{,}67$ e $\tfrac82=4$.
+@ **With the sample mean.** $\bar x=6$, squares $4,0,4$: $\tfrac83\approx 2.67$ and $\tfrac82=4$.
+---
+**Con la media vera.** Si usano gli scarti da $5$ e si divide per $n$: $\tfrac{1+1+9}3\approx 3{,}67$. Il meno uno compensa l'uso di $\bar x$ al posto di $\mu$, e qui quel motivo manca.
+@ **With the true mean.** We use the deviations from $5$ and divide by $n$: $\tfrac{1+1+9}3\approx 3.67$. The minus one compensates for the use of $\bar x$ in place of $\mu$, and here that reason is missing.
+:::
+::: esercizio Due urne ¦ Two urns [base]
+L'urna A ha $3$ palline rosse su $10$, l'urna B ne ha $6$ su $10$. Da una delle due si estraggono con ripetizione cinque palline: quattro rosse e una bianca. Quante volte sono più probabili i dati con B che con A?
+@ Urn A has $3$ red balls out of $10$, urn B has $6$ out of $10$. From one of the two five balls are drawn with repetition: four red and one white. How many times more probable are the data with B than with A?
+>>> soluzione
+**Le verosimiglianze.** A: $0{,}3^4\cdot 0{,}7=0{,}00567$. B: $0{,}6^4\cdot 0{,}4=0{,}05184$.
+@ **The likelihoods.** A: $0.3^4\cdot 0.7=0.00567$. B: $0.6^4\cdot 0.4=0.05184$.
+---
+**Il rapporto.** Circa $9{,}1$ a favore di B.
+@ **The ratio.** About $9.1$ in favour of B.
+:::
+::: esercizio Unire due stime ¦ Joining two estimates [medio]
+Due stimatori centrati e indipendenti di $\theta$ hanno varianze $1$ e $4$. Fra le combinazioni $w\hat\theta_1+(1-w)\hat\theta_2$ trova quella con varianza minima. Quanto vale?
+@ Two centred and independent estimators of $\theta$ have variances $1$ and $4$. Among the combinations $w\hat\theta_1+(1-w)\hat\theta_2$ find the one with minimum variance. What is it?
+>>> soluzione
+**La varianza.** $V(w)=w^2+4(1-w)^2$.
+@ **The variance.** $V(w)=w^2+4(1-w)^2$.
+---
+**Il minimo.** $2w-8(1-w)=0$, $w=0{,}8$: pesi proporzionali all'inverso delle varianze.
+@ **The minimum.** $2w-8(1-w)=0$, $w=0.8$: weights proportional to the inverse of the variances.
+---
+**Il valore.** $0{,}64+4\cdot 0{,}04=0{,}8$, meno della migliore delle due. La media semplice darebbe $1{,}25$, peggio della prima da sola.
+@ **The value.** $0.64+4\cdot 0.04=0.8$, less than the better of the two. The simple mean would give $1.25$, worse than the first alone.
+:::
+::: esercizio Un massimo sul bordo ¦ A maximum at the edge [medio]
+I dati $2;\ 3{,}5;\ 5$ vengono da una legge uniforme fra $0$ e $\theta$. Scrivi $L(\theta)$ e trova il massimo. Perché annullare la derivata qui fallisce?
+@ The data $2;\ 3.5;\ 5$ come from a uniform law between $0$ and $\theta$. Write $L(\theta)$ and find the maximum. Why does setting the derivative to zero fail here?
+>>> soluzione
+**La verosimiglianza.** Ogni dato ha densità $\tfrac1\theta$ se $\theta$ è almeno il dato. $L(\theta)=\theta^{-3}$ per $\theta\ge 5$ e $0$ per $\theta<5$.
+@ **The likelihood.** Each datum has density $\tfrac1\theta$ if $\theta$ is at least the datum. $L(\theta)=\theta^{-3}$ for $\theta\ge 5$ and $0$ for $\theta<5$.
+---
+**Il massimo.** $\theta^{-3}$ decresce, quindi il massimo sta nel punto più a sinistra permesso: $\hat\theta=5$, il più grande dei dati.
+@ **The maximum.** $\theta^{-3}$ decreases, so the maximum lies at the leftmost allowed point: $\hat\theta=5$, the largest of the data.
+---
+**La derivata.** Vale $-3\theta^{-4}$, sempre negativa: il massimo sta su un bordo in cui $L$ salta. È il caso dei numeri di serie, e la stima è distorta verso il basso.
+@ **The derivative.** It is $-3\theta^{-4}$, always negative: the maximum lies on an edge where $L$ jumps. It is the case of the serial numbers, and the estimate is biased downwards.
+:::
+::: esercizio Il divisore che sbaglia meno ¦ The divisor that is wrong by least [avanzato]
+Per dati normali $S=\sum_i(X_i-\bar X)^2$ ha media $(n-1)\sigma^2$ e varianza $2(n-1)\sigma^4$. Fra gli stimatori $\tfrac Sk$ trova il divisore $k$ con errore quadratico minimo.
+@ For normal data $S=\sum_i(X_i-\bar X)^2$ has mean $(n-1)\sigma^2$ and variance $2(n-1)\sigma^4$. Among the estimators $\tfrac Sk$ find the divisor $k$ with minimum squared error.
+>>> soluzione
+**L'errore.** $\tfrac{2(n-1)\sigma^4}{k^2}+\left(\tfrac{n-1}k-1\right)^2\sigma^4$. Con $u=\tfrac1k$ e $g=n-1$ diventa $\sigma^4\big((2g+g^2)u^2-2gu+1\big)$.
+@ **The error.** $\tfrac{2(n-1)\sigma^4}{k^2}+\left(\tfrac{n-1}k-1\right)^2\sigma^4$. With $u=\tfrac1k$ and $g=n-1$ it becomes $\sigma^4\big((2g+g^2)u^2-2gu+1\big)$.
+---
+**Il minimo.** $u=\tfrac{g}{2g+g^2}=\tfrac1{g+2}$, cioè $k=n+1$.
+@ **The minimum.** $u=\tfrac{g}{2g+g^2}=\tfrac1{g+2}$, that is $k=n+1$.
+---
+**Un controllo.** Con $n=5$: dividendo per $4$ l'errore quadratico è $\tfrac24=0{,}5$, per $5$ è $0{,}36$, per $6$ è $\tfrac13$, in unità di $\sigma^4$.
+@ **A check.** With $n=5$: dividing by $4$ the squared error is $\tfrac24=0.5$, by $5$ it is $0.36$, by $6$ it is $\tfrac13$, in units of $\sigma^4$.
+---
+**La lettura.** Tre divisori rispondono a tre richieste: $n-1$ centra, $n$ rende massima la verosimiglianza, $n+1$ sbaglia meno.
+@ **The reading.** Three divisors answer three requests: $n-1$ centres, $n$ maximises the likelihood, $n+1$ is wrong by least.
+:::
+
+# domande
+::: domanda La media è sempre consistente ¦ Is the mean always consistent
+Quando la media di un campione smette di avvicinarsi al centro della popolazione?
+@ When does the mean of a sample stop approaching the centre of the population?
+( ) Quando $n$ è dispari. | La parità di $n$ è irrilevante.
+@ When $n$ is odd. | The parity of $n$ is irrelevant.
+(x) Quando la legge è priva di valore atteso, come in certe code pesanti. | Ogni tanto un valore enorme sposta la media quanto vuole, anche dopo milioni di dati.
+@ When the law has no expected value, as with certain heavy tails. | Now and then a huge value moves the mean as far as it likes, even after millions of data.
+( ) Quando i dati sono asimmetrici. | Si avvicina comunque al valore atteso.
+@ When the data are skewed. | It still approaches the expected value.
+:::
+::: domanda Leggere un rapporto ¦ Reading a ratio
+Per gli stessi dati $L(\theta_1)=3\cdot 10^{-40}$ e $L(\theta_2)=10^{-40}$. Che cosa si conclude?
+@ For the same data $L(\theta_1)=3\cdot 10^{-40}$ and $L(\theta_2)=10^{-40}$. What do we conclude?
+( ) Entrambe le ipotesi sono quasi impossibili. | Con molti dati ogni sequenza precisa ha probabilità minuscola, anche nell'ipotesi vera.
+@ Both hypotheses are almost impossible. | With many data every precise sequence has a tiny probability, even under the true hypothesis.
+( ) $\theta_1$ ha probabilità tre volte maggiore di essere vero. | Servirebbe sapere quanto erano plausibili prima dei dati.
+@ $\theta_1$ is three times more likely to be true. | We would need to know how plausible they were before the data.
+(x) I dati sono tre volte più probabili con $\theta_1$ che con $\theta_2$. | È l'informazione che i dati portano sul confronto fra i due valori.
+@ The data are three times more probable with $\theta_1$ than with $\theta_2$. | It is the information that the data bring on the comparison of the two values.
+:::
+::: domanda Scegliere uno stimatore ¦ Choosing an estimator
+Le misure di uno strumento sono di solito precise, e una volta su dieci danno un valore molto lontano. Quale stimatore del centro conviene?
+@ The measurements of an instrument are usually precise, and one time in ten give a very far value. Which estimator of the centre is better?
+(x) La mediana. | I valori lontani contano soltanto per il loro posto nella fila.
+@ The median. | The far values count only for their place in the queue.
+( ) La media, perché usa tutta l'informazione. | Usa anche quella sbagliata, con tutto il suo peso.
+@ The mean, because it uses all the information. | It also uses the wrong information, with its full weight.
+( ) Il punto a metà fra gli estremi. | È deciso proprio dai valori più lontani.
+@ The midpoint between the extremes. | It is decided precisely by the farthest values.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Si divide per $n-1$ perché la media del campione è troppo vicina ai propri dati.
+@ We divide by $n-1$ because the sample mean is too close to its own data.
+- Consistente: con più dati si avvicina al vero. Efficiente: a parità di dati si disperde meno.
+@ Consistent: with more data it approaches the truth. Efficient: with the same data it spreads less.
+- La verosimiglianza è la probabilità dei dati letta come funzione del parametro; contano i rapporti.
+@ The likelihood is the probability of the data read as a function of the parameter; ratios matter.
+- Media, mediana e punto di mezzo sono le stime giuste per tre leggi diverse.
+@ Mean, median and midpoint are the right estimates for three different laws.
+:::
+**Prima di questa lezione**: [Indovinare un parametro](unit:stima-1).
+@ **Before this lesson**: [Guessing a parameter](unit:stima-1).
+**Dopo questa lezione**: [Il valore più credibile](unit:stima-3).
+@ **After this lesson**: [The most credible value](unit:stima-3).
+**Per approfondire**: R. A. Fisher, «On the Mathematical Foundations of Theoretical Statistics», *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, i capitoli 1 e 2.
+@ **Further reading**: R. A. Fisher, “On the Mathematical Foundations of Theoretical Statistics”, *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, chapters 1 and 2.

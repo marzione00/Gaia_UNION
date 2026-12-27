@@ -408,5 +408,9 @@
  "Un mucchio di numeri": "A heap of numbers",
  "Quantili, scarti, forme": "Quantiles, deviations, shapes",
  "Disegnare una distribuzione": "Drawing a distribution",
- "Grafici che dicono, grafici che ingannano": "Charts that tell, charts that deceive"
+ "Grafici che dicono, grafici che ingannano": "Charts that tell, charts that deceive",
+ "Indovinare un parametro": "Guessing a parameter",
+ "Distorsione, varianza, verosimiglianza": "Bias, variance, likelihood",
+ "Il valore più credibile": "The most credible value",
+ "Stime al lavoro": "Estimates at work"
 }

@@ -1,0 +1,287 @@
+unit: stima-3
+titolo: Il valore più credibile ¦ The most credible value
+sottotitolo: Cercare il massimo della verosimiglianza e leggere quanto è appuntito ¦ Finding the maximum of the likelihood and reading how sharp it is
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Otto lampade e un calendario ¦ Eight lamps and a calendar
+Otto lampade dello stesso tipo vengono accese insieme. La prova dura dieci mesi. Sei si guastano, dopo $1{,}2$, $2{,}5$, $3{,}1$, $4{,}7$, $6{,}0$ e $8{,}5$ mesi. Le altre due, alla fine, sono ancora accese. Quanto dura in media una lampada di questo tipo?
+@ Eight lamps of the same type are switched on together. The test lasts ten months. Six fail, after $1.2$, $2.5$, $3.1$, $4.7$, $6.0$ and $8.5$ months. The other two, at the end, are still on. How long does a lamp of this type last on average?
+:::
+La media dei sei guasti è $4{,}3$ mesi e scarta proprio le due lampade migliori. Contare le due superstiti come guaste al decimo mese dà $5{,}75$, ancora troppo poco: dureranno di più, e nessuno sa quanto. Serve un metodo che accetti un'informazione del tipo «almeno dieci». La verosimiglianza lo fa senza alcun trucco.
+@ The mean of the six failures is $4.3$ months and discards precisely the two best lamps. Counting the two survivors as failed in the tenth month gives $5.75$, still too little: they will last longer, and nobody knows how much. We need a method that accepts information of the type “at least ten”. The likelihood does this without any trick.
+
+# idea
+::: idea La posizione della cima e la sua forma ¦ The position of the peak and its shape
+La curva della verosimiglianza porta due messaggi. La **posizione** del massimo è la stima. La **forma** attorno al massimo dice quanto fidarsi: una cima stretta esclude i valori vicini, una cima larga li lascia quasi tutti in gara.
+@ The likelihood curve carries two messages. The **position** of the maximum is the estimate. The **shape** around the maximum says how much to trust it: a narrow peak excludes the nearby values, a broad one leaves almost all of them in the race.
+:::
+Immagina di cercare il punto più alto di un paesaggio nella nebbia, con un altimetro impreciso. Su una guglia lo trovi al metro. Su un altopiano puoi essere lontano cento metri e leggere quasi la stessa quota.
+@ Imagine looking for the highest point of a landscape in the fog, with an imprecise altimeter. On a spire you find it to the metre. On a plateau you may be a hundred metres away and read almost the same height.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il paesaggio esiste prima di chi lo esplora. La curva della verosimiglianza nasce dai dati: con altri dati cambia tutta, cima compresa.
+@ The landscape exists before whoever explores it. The likelihood curve is born of the data: with other data it changes entirely, peak included.
+- L'altimetro è impreciso, mentre $L$ si calcola esattamente. L'incertezza sta nel caso che ha prodotto i dati.
+@ The altimeter is imprecise, whereas $L$ is calculated exactly. The uncertainty lies in the chance that produced the data.
+
+# esperimento
+::: previsione Lo stesso risultato, quattro volte più dati ¦ The same result, four times as many data
+Con $7$ successi su $10$ la stima è $0{,}7$. Con $28$ su $40$ è ancora $0{,}7$. Che cosa cambia nella curva di $\ln L$?
+@ With $7$ successes out of $10$ the estimate is $0.7$. With $28$ out of $40$ it is still $0.7$. What changes in the curve of $\ln L$?
+( ) Niente: la stima è la stessa.
+@ Nothing: the estimate is the same.
+( ) La cima si sposta un po' verso $0{,}5$.
+@ The peak moves slightly towards $0.5$.
+(x) La cima resta lì e diventa larga circa la metà.
+@ The peak stays there and becomes about half as wide.
+( ) La cima diventa larga un quarto.
+@ The peak becomes a quarter as wide.
+>>> esito
+I logaritmi si sommano, quindi quattro copie degli stessi dati moltiplicano per quattro la profondità della curva in ogni punto. Una parabola quattro volte più profonda raggiunge la stessa quota a metà distanza dalla cima. È la solita radice di $n$, letta sulla forma della curva.
+@ Logarithms add up, so four copies of the same data multiply the depth of the curve by four at every point. A parabola four times deeper reaches the same level at half the distance from the peak. It is the usual square root of $n$, read off the shape of the curve.
+:::
+::: laboratorio stime
+{"vista":"verosimiglianza","scelte":[{"nome":"⟦Sette successi su dieci¦Seven successes out of ten⟧","modello":"moneta","dati":[1,1,0,1,1,0,1,1,1,0],"valore":0.5},{"nome":"⟦Le otto lampade¦The eight lamps⟧","modello":"attese","dati":[1.2,2.5,3.1,4.7,6,8.5,-10,-10],"valore":4},{"nome":"⟦Arrivi in otto minuti¦Arrivals in eight minutes⟧","modello":"arrivi","dati":[2,4,3,1,5,3,2,4],"valore":2}]}
+---
+Sposta il valore di prova e cerca la cima. Poi aggiungi copie dei dati e osserva la fascia dei valori ancora credibili. Nelle lampade le due barre aperte sono quelle ancora accese: quale lato della cima scende più lentamente?
+@ Move the trial value and look for the peak. Then add copies of the data and watch the band of values that are still credible. In the lamps the two open bars are those still on: which side of the peak descends more slowly?
+:::
+Per le lampade la cima sta a $7{,}7$ mesi. I valori che la verosimiglianza lascia in gara vanno da $3{,}8$ a $19{,}3$: la fascia è molto più lunga a destra. Sei guasti bastano a escludere durate brevissime e dicono poco su quelle lunghe, perché le lampade migliori sono uscite dalla prova prima di mostrare quanto valevano.
+@ For the lamps the peak lies at $7.7$ months. The values that the likelihood leaves in the race go from $3.8$ to $19.3$: the band is much longer on the right. Six failures are enough to exclude very short durations and say little about long ones, because the best lamps left the test before showing what they were worth.
+
+# formalismo
+::: definizione Stima di massima verosimiglianza ¦ Maximum likelihood estimate
+$\hat\theta$ è il valore che rende massima $\ell(\theta)=\ln L(\theta)$. Se il massimo è interno e $\ell$ è derivabile, risolve $\ell'(\hat\theta)=0$. La derivata $\ell'$ si chiama **punteggio**.
+@ $\hat\theta$ is the value that maximises $\ell(\theta)=\ln L(\theta)$. If the maximum is interior and $\ell$ is differentiable, it solves $\ell'(\hat\theta)=0$. The derivative $\ell'$ is called the **score**.
+:::
+::: definizione Informazione di Fisher ¦ Fisher information
+È la curvatura media della cima: $I(\theta)=-E\big(\ell''(\theta)\big)$. Per $n$ dati indipendenti con la stessa legge vale $n$ volte quella di un dato. L'**errore standard** della stima è circa $\dfrac1{\sqrt{I(\hat\theta)}}$.
+@ It is the mean curvature of the peak: $I(\theta)=-E\big(\ell''(\theta)\big)$. For $n$ independent data with the same law it is $n$ times that of a single datum. The **standard error** of the estimate is about $\dfrac1{\sqrt{I(\hat\theta)}}$.
+:::
+::: lettura Una soglia, due larghezze ¦ One threshold, two widths
+{{fig:duecurvature}}
+---
+$$\parte{m}{\ell(\hat\theta)}-\ell(\theta)\approx\frac{I(\hat\theta)}2\,(\theta-\hat\theta)^2\le\parte{s}{1{,}92}$$
+[m] $\hat\theta=0{,}7$ : la cima è nello stesso posto per le due curve
+@ the peak is in the same place for the two curves
+[d] $n=10$ : poca informazione, curva larga: restano credibili i valori fra $0{,}39$ e $0{,}92$
+@ little information, broad curve: the values between $0.39$ and $0.92$ remain credible
+[q] $n=40$ : quattro volte l'informazione: fra $0{,}55$ e $0{,}83$
+@ four times the information: between $0.55$ and $0.83$
+[s] $1{,}92$ : la soglia, metà di $1{,}96^2$: sotto, i dati sono più di $6{,}8$ volte meno probabili che in cima
+@ the threshold, half of $1.96^2$: below it the data are more than $6.8$ times less probable than at the peak
+:::
+| Dati | Stima $\hat\theta$ | Informazione |
+@ | Data | Estimate $\hat\theta$ | Information |
+|---|---|---|
+| $k$ successi su $n$ | $\tfrac kn$ | $\tfrac{n}{p(1-p)}$ |
+@ | $k$ successes out of $n$ | $\tfrac kn$ | $\tfrac{n}{p(1-p)}$ |
+| conteggi di Poisson | $\bar x$ | $\tfrac n\lambda$ |
+@ | Poisson counts | $\bar x$ | $\tfrac n\lambda$ |
+| normale, $\sigma$ nota | $\bar x$ | $\tfrac n{\sigma^2}$ |
+@ | normal, $\sigma$ known | $\bar x$ | $\tfrac n{\sigma^2}$ |
+| durate esponenziali, $d$ guasti | $\tfrac{\text{tempo totale}}d$ | $\tfrac d{\theta^2}$ |
+@ | exponential durations, $d$ failures | $\tfrac{\text{total time}}d$ | $\tfrac d{\theta^2}$ |
+Per $n$ grande, sotto condizioni che le leggi della tabella soddisfano, la stima di massima verosimiglianza ha quattro proprietà.
+@ For large $n$, under conditions that the laws of the table satisfy, the maximum likelihood estimate has four properties.
+- È **consistente**: si avvicina al valore vero.
+@ It is **consistent**: it approaches the true value.
+- È **quasi normale**, con centro $\theta$ e varianza $\tfrac1{I(\theta)}$.
+@ It is **almost normal**, with centre $\theta$ and variance $\tfrac1{I(\theta)}$.
+- È **efficiente**: nessuno stimatore centrato ha varianza minore di $\tfrac1{I(\theta)}$, come si vedrà nella prossima lezione.
+@ It is **efficient**: no centred estimator has variance smaller than $\tfrac1{I(\theta)}$, as we shall see in the next lesson.
+- **Segue i cambi di variabile**: la stima di $g(\theta)$ è $g(\hat\theta)$. Se una lampada dura in media $7{,}7$ mesi, il tasso di guasto stimato è $\tfrac1{7{,}7}$ al mese.
+@ It **follows changes of variable**: the estimate of $g(\theta)$ is $g(\hat\theta)$. If a lamp lasts $7.7$ months on average, the estimated failure rate is $\tfrac1{7.7}$ per month.
+::: approfondimento Gli aerei che mancavano ¦ The aircraft that were missing
+Nel $1943$ Abraham Wald, matematico fuggito dall'Austria e consulente dell'aeronautica americana, affrontò un problema di dati incompleti. Si conoscevano i fori di proiettile sugli aerei rientrati, e nulla di quelli abbattuti. Wald scrisse la probabilità di tutto ciò che si vedeva, aerei mancanti compresi, e ne ricavò quanto era pericoloso un colpo in ogni zona. Le parti con pochi fori sugli aerei tornati erano le più vulnerabili: chi veniva colpito lì di solito non tornava. Il ragionamento è quello delle lampade ancora accese. Ciò che manca dai dati ha una probabilità, e quella probabilità entra nel conto.
+@ In $1943$ Abraham Wald, a mathematician who had fled Austria and was a consultant to the American air forces, faced a problem of incomplete data. The bullet holes on the aircraft that returned were known, and nothing about those shot down. Wald wrote the probability of everything that was seen, missing aircraft included, and derived from it how dangerous a hit was in each area. The parts with few holes on the returning aircraft were the most vulnerable: those hit there usually did not return. The reasoning is that of the lamps still on. What is missing from the data has a probability, and that probability enters the calculation.
+:::
+
+# dimostrazione
+**Il punteggio ha media zero.** Per ogni $\theta$ vale $\int f(x;\theta)\,dx=1$. Derivando rispetto a $\theta$ sotto il segno di integrale, $\int f'\,dx=0$. Poiché $f'=f\cdot(\ln f)'$, si ottiene $E\big((\ln f)'\big)=0$.
+@ **The score has mean zero.** For every $\theta$ we have $\int f(x;\theta)\,dx=1$. Differentiating with respect to $\theta$ under the integral sign, $\int f'\,dx=0$. Since $f'=f\cdot(\ln f)'$, we obtain $E\big((\ln f)'\big)=0$.
+**L'informazione è la varianza del punteggio.** Derivando ancora $\int f\cdot(\ln f)'\,dx=0$ si trova $\int f\cdot\big((\ln f)'\big)^2dx+\int f\cdot(\ln f)''\,dx=0$. Il primo termine è la varianza del punteggio, il secondo la curvatura media cambiata di segno.
+@ **The information is the variance of the score.** Differentiating $\int f\cdot(\ln f)'\,dx=0$ again we find $\int f\cdot\big((\ln f)'\big)^2dx+\int f\cdot(\ln f)''\,dx=0$. The first term is the variance of the score, the second the mean curvature with its sign changed.
+**Perché la stima è quasi normale.** Vicino al valore vero $\theta$, $0=\ell'(\hat\theta)\approx\ell'(\theta)+(\hat\theta-\theta)\,\ell''(\theta)$, quindi $\hat\theta-\theta\approx\dfrac{\ell'(\theta)}{-\ell''(\theta)}$. Il numeratore è una somma di $n$ termini indipendenti con media zero e varianza totale $I$: per il teorema limite centrale è quasi normale. Il denominatore è una somma di $n$ termini e si concentra attorno a $I$. Il quoziente ha varianza circa $\tfrac{I}{I^2}=\tfrac1I$. $\square$
+@ **Why the estimate is almost normal.** Near the true value $\theta$, $0=\ell'(\hat\theta)\approx\ell'(\theta)+(\hat\theta-\theta)\,\ell''(\theta)$, so $\hat\theta-\theta\approx\dfrac{\ell'(\theta)}{-\ell''(\theta)}$. The numerator is a sum of $n$ independent terms with mean zero and total variance $I$: by the central limit theorem it is almost normal. The denominator is a sum of $n$ terms and concentrates around $I$. The quotient has variance about $\tfrac{I}{I^2}=\tfrac1I$. $\square$
+**La soglia.** In quell'approssimazione $2\big(\ell(\hat\theta)-\ell(\theta)\big)\approx I\,(\hat\theta-\theta)^2$ è il quadrato di una normale standard, minore di $1{,}96^2=3{,}84$ nel $95\%$ dei campioni. Dividendo per due si trova $1{,}92$. $\square$
+@ **The threshold.** In that approximation $2\big(\ell(\hat\theta)-\ell(\theta)\big)\approx I\,(\hat\theta-\theta)^2$ is the square of a standard normal, less than $1.96^2=3.84$ in $95\%$ of the samples. Dividing by two we find $1.92$. $\square$
+
+# esempi
+::: esempio Le lampade, con carta e penna ¦ The lamps, with pen and paper
+Con durate esponenziali di media $\theta$, una lampada guasta al tempo $t$ contribuisce con la densità $\tfrac1\theta e^{-t/\theta}$, una ancora accesa al tempo $t$ con la probabilità $e^{-t/\theta}$ di durare di più. Trovare la stima e il suo errore.
+@ With exponential durations of mean $\theta$, a lamp that failed at time $t$ contributes the density $\tfrac1\theta e^{-t/\theta}$, one still on at time $t$ the probability $e^{-t/\theta}$ of lasting longer. Find the estimate and its error.
+**La curva.** Con $d$ guasti e tempo totale $T$ di accensione, $\ell(\theta)=-d\ln\theta-\tfrac T\theta$.
+@ **The curve.** With $d$ failures and total time $T$ switched on, $\ell(\theta)=-d\ln\theta-\tfrac T\theta$.
+**La cima.** $-\tfrac d\theta+\tfrac T{\theta^2}=0$ dà $\hat\theta=\tfrac Td$. Qui $T=26+20=46$ mesi e $d=6$: $\hat\theta\approx 7{,}67$.
+@ **The peak.** $-\tfrac d\theta+\tfrac T{\theta^2}=0$ gives $\hat\theta=\tfrac Td$. Here $T=26+20=46$ months and $d=6$: $\hat\theta\approx 7.67$.
+**L'errore.** $\tfrac{\hat\theta}{\sqrt d}\approx 3{,}1$ mesi. Contano i guasti visti, sei, e il numero di lampade entra soltanto attraverso il tempo totale.
+@ **The error.** $\tfrac{\hat\theta}{\sqrt d}\approx 3.1$ months. What counts is the failures seen, six, and the number of lamps enters only through the total time.
+:::
+::: esempio Due modi di dare una fascia ¦ Two ways of giving a band
+Per le lampade confrontare $\hat\theta\pm 1{,}96\cdot\text{errore}$ con la fascia della soglia $1{,}92$.
+@ For the lamps compare $\hat\theta\pm 1.96\cdot\text{error}$ with the band of the threshold $1.92$.
+**La prima.** $7{,}67\pm 6{,}13$: da $1{,}5$ a $13{,}8$ mesi.
+@ **The first.** $7.67\pm 6.13$: from $1.5$ to $13.8$ months.
+**La seconda.** Da $3{,}8$ a $19{,}3$ mesi.
+@ **The second.** From $3.8$ to $19.3$ months.
+**La lettura.** La prima suppone una cima a forma di parabola, e con sei guasti la curva è storta: $1{,}5$ mesi è un valore del tutto incredibile, visto che sei lampade su otto hanno superato i tre mesi. La seconda legge la curva com'è.
+@ **The reading.** The first assumes a peak in the shape of a parabola, and with six failures the curve is lopsided: $1.5$ months is an entirely incredible value, given that six lamps out of eight passed three months. The second reads the curve as it is.
+:::
+Molti problemi mancano di una formula per il massimo. Un correttore di bozze registra gli errori soltanto delle pagine che ne hanno almeno uno: sessanta pagine, da uno a cinque errori. Con conteggi di Poisson privi dello zero, la cima risolve $\dfrac{\lambda}{1-e^{-\lambda}}=\bar x$, e il programma la cerca per bisezione.
+@ Many problems lack a formula for the maximum. A proofreader records the errors only of the pages that have at least one: sixty pages, from one to five errors. With Poisson counts lacking the zero, the peak solves $\dfrac{\lambda}{1-e^{-\lambda}}=\bar x$, and the program looks for it by bisection.
+```python Un massimo senza formula ¦ A maximum without a formula
+from math import exp
+
+⟦pagine¦pages⟧ = {1: 30, 2: 18, 3: 8, 4: 3, 5: 1}
+n = sum(⟦pagine¦pages⟧.values())
+⟦media¦mean⟧ = sum(k * q for k, q in ⟦pagine¦pages⟧.items()) / n
+
+⟦basso¦low⟧, ⟦alto¦high⟧ = 0.001, 20.0
+while ⟦alto¦high⟧ - ⟦basso¦low⟧ > 1e-9:
+    ⟦meta¦middle⟧ = (⟦basso¦low⟧ + ⟦alto¦high⟧) / 2
+    if ⟦meta¦middle⟧ / (1 - exp(-⟦meta¦middle⟧)) < ⟦media¦mean⟧:
+        ⟦basso¦low⟧ = ⟦meta¦middle⟧
+    else:
+        ⟦alto¦high⟧ = ⟦meta¦middle⟧
+⟦zero¦zero⟧ = exp(-⟦basso¦low⟧)
+print("⟦media vista¦mean seen⟧", f"{⟦media¦mean⟧:.3f}")
+print("⟦stima¦estimate⟧", f"{⟦basso¦low⟧:.3f}")
+print("⟦pagine senza errori¦pages without errors⟧", round(n * ⟦zero¦zero⟧ / (1 - ⟦zero¦zero⟧)))
+>>> uscita
+⟦media vista 1.783¦mean seen 1.783⟧
+⟦stima 1.295¦estimate 1.295⟧
+⟦pagine senza errori 23¦pages without errors 23⟧
+```
+La media delle pagine viste esagera il tasso di errore, perché le pagine pulite sono sparite dai dati. La stima lo corregge e, come regalo, dice quante pagine pulite c'erano all'incirca.
+@ The mean of the pages seen exaggerates the error rate, because the clean pages have vanished from the data. The estimate corrects it and, as a gift, says roughly how many clean pages there were.
+
+# errori
+::: errore Buttare i dati incompleti ¦ Throwing away incomplete data
+Le lampade ancora accese, i pazienti ancora vivi, i clienti ancora abbonati sono informazione. Toglierli accorcia ogni durata stimata.
+@ The lamps still on, the patients still alive, the customers still subscribed are information. Removing them shortens every estimated duration.
+:::
+::: errore Dare la cima senza la larghezza ¦ Giving the peak without the width
+«La durata media è $7{,}67$ mesi» promette una precisione che sei guasti non hanno. Accanto alla stima va l'errore, o meglio la fascia dei valori credibili.
+@ “The mean duration is $7.67$ months” promises a precision that six failures do not have. Beside the estimate goes the error, or better the band of credible values.
+:::
+::: errore Fidarsi del modello perché il calcolo è riuscito ¦ Trusting the model because the calculation worked
+La cima esiste anche quando il modello è sbagliato: è il meno peggiore fra i valori di quel modello. Lampade che invecchiano hanno durate lontane dall'esponenziale, e la formula darebbe comunque un numero.
+@ The peak exists even when the model is wrong: it is the least bad among the values of that model. Lamps that age have durations far from exponential, and the formula would still give a number.
+:::
+
+# esercizi
+::: esercizio Messaggi all'ora ¦ Messages per hour [base]
+In nove ore arrivano in tutto $36$ messaggi, con conteggi di Poisson. Stima il tasso orario e il suo errore standard.
+@ In nine hours $36$ messages arrive in all, with Poisson counts. Estimate the hourly rate and its standard error.
+>>> soluzione
+**La stima.** $\hat\lambda=\bar x=4$.
+@ **The estimate.** $\hat\lambda=\bar x=4$.
+---
+**L'errore.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0{,}67$ messaggi all'ora.
+@ **The error.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0.67$ messages per hour.
+:::
+::: esercizio Batterie sotto prova ¦ Batteries under test [base]
+Venti batterie lavorano per $100$ ore ciascuna, o fino al guasto. Quattro si guastano, dopo $30,50,70,90$ ore. Con durate esponenziali, stima la durata media.
+@ Twenty batteries work for $100$ hours each, or until failure. Four fail, after $30,50,70,90$ hours. With exponential durations, estimate the mean duration.
+>>> soluzione
+**Il tempo totale.** $240+16\cdot 100=1840$ ore.
+@ **The total time.** $240+16\cdot 100=1840$ hours.
+---
+**La stima.** $\tfrac{1840}4=460$ ore, con errore $\tfrac{460}{\sqrt4}=230$. La media dei soli guasti, $60$, sarebbe sbagliata di quasi otto volte.
+@ **The estimate.** $\tfrac{1840}4=460$ hours, with error $\tfrac{460}{\sqrt4}=230$. The mean of the failures alone, $60$, would be wrong by almost eight times.
+:::
+::: esercizio Cambiare variabile ¦ Changing variable [medio]
+Per le lampade del problema stima la probabilità che una duri più di un anno. Perché basta sostituire $\hat\theta$?
+@ For the lamps of the problem estimate the probability that one lasts more than a year. Why is it enough to substitute $\hat\theta$?
+>>> soluzione
+**La formula.** Per una durata esponenziale $P(T>12)=e^{-12/\theta}$.
+@ **The formula.** For an exponential duration $P(T>12)=e^{-12/\theta}$.
+---
+**Il valore.** $e^{-12/7{,}67}\approx 0{,}21$.
+@ **The value.** $e^{-12/7.67}\approx 0.21$.
+---
+**Il motivo.** Ogni valore di $\theta$ corrisponde a un solo valore di $q=e^{-12/\theta}$ con la stessa verosimiglianza. La cima si trova quindi nel punto corrispondente. Anche la fascia si trasporta: da $e^{-12/3{,}78}\approx 0{,}04$ a $e^{-12/19{,}3}\approx 0{,}54$.
+@ **The reason.** Every value of $\theta$ corresponds to a single value of $q=e^{-12/\theta}$ with the same likelihood. The peak is therefore at the corresponding point. The band is carried over too: from $e^{-12/3.78}\approx 0.04$ to $e^{-12/19.3}\approx 0.54$.
+:::
+::: esercizio Dove una moneta insegna di più ¦ Where a coin teaches the most [medio]
+L'informazione di $n$ lanci è $\tfrac n{p(1-p)}$. Per quale $p$ è minima? Quanti lanci servono per un errore di $0{,}01$ con $p=\tfrac12$ e con $p=0{,}02$? Che cosa resta scomodo nel secondo caso?
+@ The information of $n$ tosses is $\tfrac n{p(1-p)}$. For which $p$ is it minimal? How many tosses are needed for an error of $0.01$ with $p=\tfrac12$ and with $p=0.02$? What remains awkward in the second case?
+>>> soluzione
+**Il minimo.** $p(1-p)$ è massimo in $\tfrac12$, dove l'informazione vale $4n$.
+@ **The minimum.** $p(1-p)$ is largest at $\tfrac12$, where the information is $4n$.
+---
+**I lanci.** $n=\tfrac{p(1-p)}{0{,}01^2}$: $2500$ e $196$.
+@ **The tosses.** $n=\tfrac{p(1-p)}{0.01^2}$: $2500$ and $196$.
+---
+**Lo scomodo.** Con $p=0{,}02$ un errore di $0{,}01$ è metà del valore da stimare. Per le quote piccole conta l'errore relativo, $\sqrt{\tfrac{1-p}{np}}$, che dipende dal numero di successi attesi $np$.
+@ **The awkward part.** With $p=0.02$ an error of $0.01$ is half of the value to be estimated. For small shares what matters is the relative error, $\sqrt{\tfrac{1-p}{np}}$, which depends on the expected number of successes $np$.
+:::
+::: esercizio Due parametri insieme ¦ Two parameters together [avanzato]
+Per $n$ dati normali con $\mu$ e $\sigma^2$ ignoti trova le stime di massima verosimiglianza. La stima di $\sigma^2$ è centrata?
+@ For $n$ normal data with $\mu$ and $\sigma^2$ unknown find the maximum likelihood estimates. Is the estimate of $\sigma^2$ centred?
+>>> soluzione
+**La curva.** $\ell=-\tfrac n2\ln\sigma^2-\tfrac1{2\sigma^2}\sum_i(x_i-\mu)^2$, a meno di una costante.
+@ **The curve.** $\ell=-\tfrac n2\ln\sigma^2-\tfrac1{2\sigma^2}\sum_i(x_i-\mu)^2$, up to a constant.
+---
+**La media.** Per ogni $\sigma^2$ il massimo in $\mu$ è $\bar x$.
+@ **The mean.** For every $\sigma^2$ the maximum in $\mu$ is $\bar x$.
+---
+**La varianza.** Con $v=\sigma^2$: $-\tfrac n{2v}+\tfrac S{2v^2}=0$, quindi $\hat v=\tfrac Sn$, con $S=\sum_i(x_i-\bar x)^2$.
+@ **The variance.** With $v=\sigma^2$: $-\tfrac n{2v}+\tfrac S{2v^2}=0$, so $\hat v=\tfrac Sn$, with $S=\sum_i(x_i-\bar x)^2$.
+---
+**La distorsione.** $E(\hat v)=\tfrac{n-1}n\sigma^2$: la stima è un po' bassa. La massima verosimiglianza promette consistenza ed efficienza per $n$ grande, e lascia una piccola distorsione che svanisce come $\tfrac1n$.
+@ **The bias.** $E(\hat v)=\tfrac{n-1}n\sigma^2$: the estimate is slightly low. Maximum likelihood promises consistency and efficiency for large $n$, and leaves a small bias that vanishes like $\tfrac1n$.
+:::
+
+# domande
+::: domanda Una prova più lunga ¦ A longer test
+Nella prova delle lampade l'errore relativo è $\tfrac1{\sqrt d}$, con $d$ guasti. Che cosa lo riduce?
+@ In the lamp test the relative error is $\tfrac1{\sqrt d}$, with $d$ failures. What reduces it?
+( ) Fermare la prova al primo guasto. | Con un guasto solo l'errore relativo è del cento per cento.
+@ Stopping the test at the first failure. | With a single failure the relative error is one hundred per cent.
+( ) Misurare i tempi al secondo. | La precisione dell'orologio è già ben oltre quella che i sei guasti permettono.
+@ Measuring the times to the second. | The precision of the clock is already well beyond what the six failures allow.
+(x) Più lampade, oppure una prova più lunga: entrambe producono più guasti. | Conta quanti guasti si vedono in tutto, comunque si ottengano.
+@ More lamps, or a longer test: both produce more failures. | What counts is how many failures are seen in all, however they are obtained.
+:::
+::: domanda Una cima piatta ¦ A flat peak
+La curva $\ell(\theta)$ è quasi orizzontale fra $2$ e $9$, con il massimo in $5$. Che cosa scrivi nel rapporto?
+@ The curve $\ell(\theta)$ is almost horizontal between $2$ and $9$, with the maximum at $5$. What do you write in the report?
+( ) $\theta=5$. | Nasconde che quasi ogni valore fra $2$ e $9$ spiega i dati altrettanto bene.
+@ $\theta=5$. | It hides that almost every value between $2$ and $9$ explains the data equally well.
+(x) Una stima di $5$, con valori credibili da circa $2$ a $9$. | Posizione e larghezza della cima insieme.
+@ An estimate of $5$, with credible values from about $2$ to $9$. | Position and width of the peak together.
+( ) Che il metodo ha fallito. | Il metodo ha funzionato: ha mostrato che i dati sono poco informativi.
+@ That the method has failed. | The method has worked: it has shown that the data are not very informative.
+:::
+::: domanda La stima di una radice ¦ The estimate of a square root
+La stima di massima verosimiglianza di un'area è $\hat A=49$ metri quadri. Quale è quella del lato del quadrato?
+@ The maximum likelihood estimate of an area is $\hat A=49$ square metres. What is that of the side of the square?
+( ) Un po' meno di $7$, per via della distorsione. | La distorsione può esserci, e la definizione di massimo resta quella: $7$.
+@ A little less than $7$, because of the bias. | There may be a bias, and the definition of maximum stays the same: $7$.
+( ) Serve rifare il calcolo con i dati grezzi. | Darebbe di nuovo $7$, perché le due curve hanno la stessa altezza nei punti corrispondenti.
+@ The calculation must be redone with the raw data. | It would give $7$ again, because the two curves have the same height at corresponding points.
+(x) $7$ metri. | La stima segue ogni cambio di variabile invertibile.
+@ $7$ metres. | The estimate follows every invertible change of variable.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La stima di massima verosimiglianza è la cima della curva; l'errore ne è la larghezza.
+@ The maximum likelihood estimate is the peak of the curve; the error is its width.
+- L'informazione di Fisher è la curvatura della cima e cresce in proporzione ai dati.
+@ The Fisher information is the curvature of the peak and grows in proportion to the data.
+- Un dato incompleto entra nel calcolo con la sua probabilità.
+@ An incomplete datum enters the calculation with its probability.
+- Quando la curva è storta conviene leggere la fascia della soglia $1{,}92$.
+@ When the curve is lopsided it is better to read the band of the threshold $1.92$.
+:::
+**Prima di questa lezione**: [Distorsione, varianza, verosimiglianza](unit:stima-2).
+@ **Before this lesson**: [Bias, variance, likelihood](unit:stima-2).
+**Dopo questa lezione**: [Stime al lavoro](unit:stima-4).
+@ **After this lesson**: [Estimates at work](unit:stima-4).
+**Per approfondire**: M. Mangel e F. J. Samaniego, «Abraham Wald's Work on Aircraft Survivability», *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, i capitoli 2 e 11.
+@ **Further reading**: M. Mangel and F. J. Samaniego, “Abraham Wald's Work on Aircraft Survivability”, *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, chapters 2 and 11.
