@@ -10,9 +10,9 @@
  "errore assoluto medio": "mean absolute error",
  "ripetendo l’ultimo valore": "repeating the last value",
  "rapporto fra i due": "ratio between the two",
- "prossimi {0} valori": "next {0} values",
  "curva pallida": null,
  "Ripetere l’ultimo valore sbaglia in media di {0}: ogni altro metodo va confrontato con questo.": "Repeating the last value is wrong by {0} on average: every other method must be compared with this.",
  "Questo metodo sbaglia il {0} in meno di chi ripete l’ultimo valore.": "This method is wrong by {0} less than repeating the last value.",
- "Questo metodo sbaglia più di chi ripete l’ultimo valore: {0} contro {1}.": "This method is wrong by more than repeating the last value: {0} against {1}."
+ "Questo metodo sbaglia più di chi ripete l’ultimo valore: {0} contro {1}.": "This method is wrong by more than repeating the last value: {0} against {1}.",
+ "i primi valori previsti": "the first values predicted"
 }

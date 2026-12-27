@@ -46,6 +46,7 @@ export function apri(q) {
                 [a, b] = [Math.min(vero, ...tutte), Math.max(vero, ...tutte)],
                 finestra = [a - (b - a) * 0.05, b + (b - a) * 0.05],
                 intero = conf.problema === 'numeri',
+                cifre = intero ? 1 : 3,
                 largo = intero ? Math.max(1, Math.round((b - a) / 40)) : (b - a) / 44,
                 migliore = [...esiti].sort((x, y) => x.errore - y.errore)[0];
             q.conti([
@@ -54,8 +55,11 @@ export function apri(q) {
             ]);
             tavola.replaceChildren(
                 tabellina(
-                    ['stimatore', 'distorsione', 'deviazione', 'errore tipico'],
-                    esiti.map(e => [NOMI[e.nome], ...[e.distorsione, e.deviazione, e.errore].map(x => numero(x, 3))]),
+                    ['stimatore', 'errore tipico', 'distorsione', 'deviazione'],
+                    esiti.map(e => [
+                        NOMI[e.nome],
+                        ...[e.errore, e.distorsione, e.deviazione].map(x => numero(x, cifre))
+                    ]),
                     { qui: i => esiti[i] === migliore }
                 )
             );
@@ -81,7 +85,7 @@ export function apri(q) {
                     ];
                 }),
                 alto: 26 + esiti.length * 92,
-                frase: `Con ${n} dati sbaglia meno, nel complesso, ${NOMI[migliore.nome]}: errore tipico ${numero(migliore.errore, 3)}. La linea tratteggiata è il valore vero, il triangolo la media delle stime.`
+                frase: `Con ${n} dati sbaglia meno, nel complesso, ${NOMI[migliore.nome]}: errore tipico ${numero(migliore.errore, cifre)}. La linea tratteggiata è il valore vero, il triangolo la media delle stime.`
             };
         },
         riparti() {

@@ -61,7 +61,7 @@ export function apri(q) {
                 ['ripetendo l’ultimo valore', numero(base, 3)],
                 ['rapporto fra i due', numero(E.errore / base, 2)],
                 [
-                    `prossimi ${conf.passi} valori`,
+                    'i primi valori previsti',
                     futuro
                         .slice(0, 4)
                         .map(v => numero(v, 1))
