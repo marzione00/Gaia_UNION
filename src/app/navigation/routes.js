@@ -14,6 +14,7 @@ import { hover, navigation, state, store, WORLD_SCENES } from '../core/state.js'
 import { moduleById, selected, selectIndex } from '../core/units.js';
 import { saveExplorer } from '../exploration/record.js';
 import { computeLab } from '../screens/labs/model.js';
+import { atEntrance } from './entrance.js';
 
 export function openCourse(id, stage = null) {
     const m = moduleById(id);
@@ -167,7 +168,8 @@ export function updateHash(mode = 'replace') {
     }
     if (moduleShelf?.open && moduleShelf.moduleId) q.set('modulo', moduleKey(moduleShelf.unit, moduleShelf.moduleId));
     const hash = state.scene === 'frontiera' ? indirizzoFrontiera(state.frontiera || {}) : `#/${state.scene}?${q}`;
-    if (location.hash !== hash) history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
+    if (location.hash !== hash)
+        history[mode === 'push' ? 'pushState' : 'replaceState'](mode === 'push' ? null : history.state, '', hash);
 }
 
 /** The module named by the address (1.106.0), opened once the shelf of the modules exists. */
@@ -261,6 +263,7 @@ function backEntry() {
             yaw: state.yaw,
             chaseYaw: state.chaseYaw
         });
+    if (state.scene === 'galaxy' && atEntrance()) e.entrance = true;
     if (state.scene === 'system' && state.cruise) e.cruise = true;
     if (!WORLD_SCENES.includes(state.scene))
         e.extra = {

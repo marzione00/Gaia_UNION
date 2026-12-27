@@ -29,6 +29,17 @@ export const registroFrontiera = () =>
             throw e;
         }));
 
+/** The five galaxies around the first one in the entrance (3.13.1): shapes and names come after the start, once. */
+let satelliti = null,
+    satellitiAttesi = null;
+export function satellitiFrontiera() {
+    satellitiAttesi ||= Promise.all([import('../../frontiera/satelliti.js'), registroFrontiera()])
+        .then(([{ Satelliti }, ammasso]) => (satelliti = new Satelliti(renderer, ammasso.galassie)))
+        // senza rete l'ingresso resta com'è, con il suo pulsante: nessun altro tentativo a ogni quadro
+        .catch(e => console.warn('GAIA frontiera:', e.message));
+    return satelliti;
+}
+
 /** From a choice of the cluster: a galaxy of the frontier, or the first galaxy, where the camera flies before its map opens. */
 function vaiGalassia(id) {
     if (id !== 'gaia') {

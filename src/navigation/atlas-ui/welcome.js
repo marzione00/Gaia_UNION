@@ -35,7 +35,7 @@ export const welcomeMethods = {
             voci.push({
                 id: 'welcome-frontier',
                 nome: 'Università: la frontiera',
-                esteso: 'Università: le galassie della frontiera',
+                astri: this.api.satellites?.()?.corpi.map(g => g.colore) || [],
                 vai: () => {
                     this.close();
                     this.api.openFrontier();
@@ -72,10 +72,19 @@ export const welcomeMethods = {
         this.nomiIngresso =
             this.quota < 1
                 ? []
-                : nomiDeiBracci(this.R, this.world.projections || [], D.finestra, D.sc, this.nomiIngresso);
+                : nomiDeiBracci(
+                      this.R,
+                      this.world.projections || [],
+                      D.finestra,
+                      D.sc,
+                      this.nomiIngresso,
+                      D.posti.map(p => p.b)
+                  );
+        this.sottoIlDito = U.hover || U.focus;
         disegnaIngresso(this.R, U, D, {
             voci: this.vociIngresso(),
             nomi: this.nomiIngresso,
+            galassie: this.api.satellites?.()?.corpi || [],
             azioni: {
                 'welcome-map': () => {
                     this.close();
@@ -90,6 +99,10 @@ export const welcomeMethods = {
                         AREAS.findIndex(a => a.sector === k),
                         true
                     );
+                },
+                galassia: id => {
+                    this.close();
+                    this.api.openGalaxy(id);
                 },
                 visita: k => {
                     this.close();

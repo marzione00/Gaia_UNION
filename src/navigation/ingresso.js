@@ -6,12 +6,13 @@ import { color } from '../renderer/math.js';
 import { palette, theme, DISCIPLINE } from '../ui/toolkit.js';
 import { fittedRows } from '../ui/text-rows.js';
 import { AREAS, UNIT_COUNT } from '../scene/systems.js';
+import { nomiFrontiera, postiSatelliti } from './attorno.js';
 import { scaledText } from './text.js';
 
 const NOMI = ['Matematica', 'Fisica', 'Chimica', 'Biologia'];
 export const TITOLO = 'Impara le scienze esplorando una galassia';
-export const LUNGA = `GAIA raccoglie ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica.`;
-export const BREVE = `${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio è una disciplina, sui pianeti trovi le lezioni.`;
+export const LUNGA = `GAIA raccoglie ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica. Ai bordi, cinque galassie di frontiera portano agli argomenti dell’università.`;
+export const BREVE = `Al centro ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ai bordi cinque galassie con argomenti dell’università.`;
 /** Le quattro vie: chiave del pulsante, titolo, spiegazione lunga e breve, icona. */
 export const VIE = [
     [
@@ -63,10 +64,12 @@ function misura(R, testo, largo, stili, max) {
     const s = stili.at(-1);
     return { stile: s, righe: righe(R, testo, largo, s).slice(0, max) };
 }
+/** Lo spazio delle cinque luci colorate davanti al nome della frontiera. */
+const ASTRI = 62;
 const ALTEZZA = { number: 48, head: 35, sub: 27, body: 23, mini: 19, micro: 17 };
 
 /** Dove va ogni cosa. `voci` sono i pulsanti brevi sotto le vie, `visita` dice se offrire la prima visita guidata. */
-export function disposizione(R, scale, { voci = [], visita = false } = {}) {
+export function disposizione(R, scale, { voci = [], visita = false, frontiera = false } = {}) {
     const w = R.w,
         h = R.h,
         wide = w >= 1000 && h >= 600,
@@ -129,7 +132,7 @@ export function disposizione(R, scale, { voci = [], visita = false } = {}) {
             file = Math.ceil(4 / cols),
             hC = file * hc + (file - 1) * gap;
         // Sotto le vie: le voci brevi e, finché non è stata fatta, la prima visita guidata.
-        const larghe = voci.map(v => R.textWidth(v.esteso || v.nome, 'mini') * sc + 34),
+        const larghe = voci.map(v => R.textWidth(v.esteso || v.nome, 'mini') * sc + 34 + (v.astri ? ASTRI : 0)),
             giro = L.giro && visita,
             unaRiga = wide && larghe.reduce((a, b) => a + b + 8, 0) + (giro ? 3 * 104 + 190 * sc : 0) <= W;
         const doppia = cols === 2 && voci.length >= 3,
@@ -176,7 +179,11 @@ export function disposizione(R, scale, { voci = [], visita = false } = {}) {
     const finestra = wide
         ? { x: pad + tw + 20, y: top - 20, w: W - tw - 20, h: y0 - top + 4 }
         : { x: pad, y: top + E.ht + E.hs + 4, w: W, h: Math.max(20, y0 - top - E.ht - E.hs - 12) };
-    return { ...E, y0, testoY, finestra };
+    // Le galassie della frontiera stanno agli angoli della finestra; quella centrale ne occupa il mezzo (3.13.1).
+    const attorno = frontiera
+        ? postiSatelliti(finestra, { scala: E.sc, ampio: wide })
+        : { posti: [], centro: finestra };
+    return { ...E, y0, testoY, finestra, ...attorno };
 }
 
 function icona(R, tipo, cx, cy, c) {
@@ -234,7 +241,7 @@ function icona(R, tipo, cx, cy, c) {
 }
 const tocca = (a, b, m = 6) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
 /** I nomi delle discipline accanto ai bracci: ciascuno segue un'area del proprio braccio, la più esterna che ci sta. */
-export function nomiDeiBracci(R, punti, F, sc, prima = null) {
+export function nomiDeiBracci(R, punti, F, sc, prima = null, occupati = []) {
     if (F.h < 120 || F.w < 260) return [];
     const cx = F.x + F.w / 2,
         cy = F.y + F.h / 2,
@@ -243,7 +250,8 @@ export function nomiDeiBracci(R, punti, F, sc, prima = null) {
             r.y >= F.y &&
             r.x + r.w <= F.x + F.w &&
             r.y + r.h <= F.y + F.h &&
-            !fatti.some(f => tocca(r, f));
+            !fatti.some(f => tocca(r, f)) &&
+            !occupati.some(o => tocca(r, o, 2));
     const riquadro = (k, p, su) => {
             const w = R.textWidth(NOMI[k], 'mini') * sc + 40;
             return { k, index: p.index, su, x: p.x - w / 2, y: p.y + su, w, h: 44 };
@@ -285,6 +293,20 @@ export function nomiDeiBracci(R, punti, F, sc, prima = null) {
     return [];
 }
 
+/** Una riga del sottotitolo: i nomi delle discipline hanno il colore del loro braccio e fanno da legenda. */
+function aColori(R, riga, x, y, stile, scale) {
+    let prima = '';
+    for (const pezzo of riga.split(/(?<=\s)/)) {
+        const k = NOMI.findIndex(n => pezzo.toLowerCase().startsWith(n.toLowerCase())),
+            nome = k < 0 ? '' : pezzo.slice(0, NOMI[k].length),
+            da = x + R.textWidth(prima, stile) * scale;
+        if (nome) scaledText(R, nome, da, y, stile, DISCIPLINE[k], scale);
+        const resto = pezzo.slice(nome.length).trimEnd();
+        if (resto) scaledText(R, resto, da + R.textWidth(nome, stile) * scale, y, stile, color('#cbd6e8'), scale);
+        prima += pezzo;
+    }
+}
+
 /** I veli dietro le scritte, il titolo e il sottotitolo. */
 function titolo(v) {
     const { D, R, pad, h, notte, w, sc, scale } = v;
@@ -303,7 +325,7 @@ function titolo(v) {
     });
     y += D.wide ? 14 : 8;
     D.sotto.forEach(t => {
-        scaledText(R, t, pad, y, D.stileSotto, color('#cbd6e8'), scale);
+        aColori(R, t, pad, y, D.stileSotto, scale);
         y += ALTEZZA[D.stileSotto] * scale;
     });
 }
@@ -379,7 +401,7 @@ function vociRapide(v, voci) {
     const primaVoce = voci[0]?.attiva ? 1 : 0;
     if (D.unaRiga)
         voci.forEach((v, i) => {
-            breve(v.id, v.esteso || v.nome, x, yy, D.larghe[i], v.vai, v.attiva);
+            breve(v.id, v.esteso || v.nome, x, yy, D.larghe[i], v.vai, v.attiva, v.astri);
             x += D.larghe[i] + 8;
         });
     else if (D.doppia) {
@@ -396,7 +418,8 @@ function vociRapide(v, voci) {
                 yy + (intera ? 0 : Math.floor(k / 2) * 52),
                 intera ? D.W : ww,
                 v.vai,
-                v.attiva
+                v.attiva,
+                v.astri
             );
         });
         yy += 104;
@@ -404,7 +427,7 @@ function vociRapide(v, voci) {
         const ww = (D.W - 8 * (voci.length - 1)) / (voci.length + primaVoce * 0.6);
         voci.forEach((v, i) => {
             const q = i === 0 && primaVoce ? ww * 1.6 : ww;
-            breve(v.id, v.nome, x, yy, q, v.vai, v.attiva);
+            breve(v.id, v.nome, x, yy, q, v.vai, v.attiva, v.astri);
             x += q + 8;
         });
         yy += 52;
@@ -453,7 +476,7 @@ function giriGuidati(v, yy, azioni) {
 }
 
 /** Disegna l'ingresso e registra i pulsanti. `azioni` ha una funzione per ogni via, voce, disciplina e visita. */
-export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
+export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [], galassie = [] }) {
     const { pad, gap, cw, cols, sc, scale } = D,
         w = R.w,
         h = R.h,
@@ -463,20 +486,33 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [] }) {
         stato = id => ({ sopra: U.hover === 'atlas-' + id, fuoco: U.focus === 'atlas-' + id });
     const cornice = (x, yy, ww, hh, r) =>
         R.roundRect(x - 3, yy - 3, ww + 6, hh + 6, r, color('#000000', 0), color('#ffffff', 0.85));
-    const breve = (id, nome, x, yy, ww, act, active = false) => {
+    const breve = (id, nome, x, yy, ww, act, active = false, astri = null) => {
         U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
+        const luci = astri?.length && R.textWidth(nome, 'mini') * sc + ASTRI < ww - 12 ? ASTRI : 0;
         let t = nome;
         const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';
         while (t.length > 2 && R.textWidth(t + '…', st) * sc > ww - 14 && R.textWidth(nome, st) * sc > ww - 14)
             t = t.slice(0, -1);
         if (t !== nome) t = t.trimEnd() + '…';
-        scaledText(R, t, x + ww / 2, yy + (44 - 14 * sc) / 2 - 1, st, active ? color(theme.ink) : palette.pale, sc, {
-            align: 'center'
-        });
+        scaledText(
+            R,
+            t,
+            x + (ww + luci) / 2,
+            yy + (44 - 14 * sc) / 2 - 1,
+            st,
+            active ? color(theme.ink) : palette.pale,
+            sc,
+            { align: 'center' }
+        );
+        if (luci) {
+            const da = x + (ww + luci - R.textWidth(t, st) * sc) / 2 - ASTRI + 4;
+            astri.forEach((c, i) => R.roundRect(da + i * 10.5, yy + 18.5, 7, 7, 3.5, color(c)));
+        }
     };
     // La pagina e le misure comuni alle sue parti.
     const v = { R, U, D, pad, gap, cols, sc, scale, w, h, notte, stato, cornice, premibile, breve };
     titolo(v);
+    nomiFrontiera(v, D.posti, galassie, azioni);
     nomiBracci(v, nomi, azioni);
     D.carte.forEach((c, i) => {
         const x = pad + (i % cols) * (cw + gap),

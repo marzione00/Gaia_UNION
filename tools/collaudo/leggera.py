@@ -35,6 +35,14 @@ async def giro(b, nome, vista):
         quante == [25, 40, 25, 35],
         str(quante),
     )
+    # Sotto le unità, le cinque galassie della frontiera con i loro disegni.
+    await attendi(pg, "document.querySelectorAll('.vetrina li a path').length === 5")
+    galassie = await pg.evaluate("[...document.querySelectorAll('.vetrina li a')].map(a => a.getAttribute('href'))")
+    check(
+        f'{nome}: la prima pagina mostra le cinque galassie della frontiera',
+        len(set(galassie)) == 5 and all(h.startswith('#/frontiera?galassia=') for h in galassie),
+        str(galassie),
+    )
     peso = sum(pesi) / 1e6
     check(f'{nome}: la prima pagina pesa meno di 1,5 MB', peso < 1.5, f'{peso:.2f}')
     print('   peso', round(peso, 2), 'MB in', len(pesi), 'richieste')
@@ -49,6 +57,9 @@ async def giro(b, nome, vista):
         await pg.locator('summary').nth(1).focus()
         await pg.keyboard.press('Enter')
         check(f'{nome}: la tastiera apre una disciplina', await pg.locator('details').nth(1).evaluate('x=>x.open'))
+    await pg.locator('.vetrina li a').nth(2).click()
+    await attendi(pg, '/Cogitastra/.test(document.title)')
+    check(f'{nome}: dalla prima pagina si apre una galassia', galassie[2] in pg.url, pg.url)
     # Una prova con una figura, risposta per metà e consegnata.
     await pg.goto(LEGGERA + '#/prova?ambito=physics-04&seme=11&quesiti=12')
     await pg.reload()

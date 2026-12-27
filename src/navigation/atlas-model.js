@@ -229,7 +229,7 @@ export function galaxyCamera(s, w, h) {
         const f = g.finestra,
             k = h / (2 * Math.tan(0.42)),
             lontano = Math.min(
-                135,
+                g.limite || 135,
                 Math.max(62, (36 * k) / (0.6 * f.w), (36 * Math.sin(g.pitch) * k) / (0.62 * Math.max(210, f.h)))
             ),
             giro = ((((g.yaw - yaw) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;

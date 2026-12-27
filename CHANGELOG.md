@@ -1,3 +1,10 @@
+# 3.13.1: la frontiera in vista
+
+- Nell'ingresso del sito le cinque galassie della frontiera stanno ai bordi della galassia centrale, ciascuna con la propria forma, il colore, il nome e la materia: Numerantia, Logimachina e Cogitastra in alto, Quantumbra e Vallarcana in basso. Un tocco apre la galassia scelta; sotto il puntatore le sue stelle si accendono.
+- Il testo dell'ingresso le presenta, e i nomi delle quattro discipline hanno il colore dei bracci, così fanno da legenda anche sul telefono. Il pulsante della frontiera porta le cinque luci colorate.
+- Chi apre una pagina dall'ingresso e poi torna indietro ritrova l'ingresso; prima arrivava sulla mappa. Vale per il tasto del browser e per i pulsanti del sito, e la pagina riletta all'ingresso resta all'ingresso.
+- La prima pagina della versione leggera mostra le cinque galassie sotto l'elenco delle unità, con i loro disegni e un collegamento diretto.
+
 # 3.13.0: statistica
 
 - Cogitastra, la galassia dei dati e dell'intelligenza artificiale, apre il suo primo settore, «Statistica»: sette stazioni nuove, dai riassunti di un gruppo di dati alle serie temporali, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.

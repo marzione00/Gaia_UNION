@@ -76,7 +76,11 @@ export const cameraMethods = {
                 chiave = [this.R.w, this.R.h, this.prefs.textScale, visita, ...voci.map(v => v.nome)].join('|');
             if (chiave !== this.chiaveIngresso) {
                 this.chiaveIngresso = chiave;
-                this.ingresso = disposizione(this.R, this.prefs.textScale, { voci, visita });
+                this.ingresso = disposizione(this.R, this.prefs.textScale, {
+                    voci,
+                    visita,
+                    frontiera: !!this.api.satellites
+                });
             }
         }
         if (!this.quota || !this.ingresso) {
@@ -86,10 +90,16 @@ export const cameraMethods = {
         if (!quieto && on) this.giroIngresso = (this.giroIngresso || 0) + dt * 0.00002;
         const u = this.quota * this.quota * (3 - 2 * this.quota),
             a = this.layout.map,
-            b = this.ingresso.finestra,
+            b = this.ingresso.centro,
             m = (p, q) => p + (q - p) * u;
         this.S.atlasViewport = { x: m(a.x, b.x), y: m(a.y, b.y), w: m(a.w, b.w), h: m(a.h, b.h) };
-        this.S.atlasIngresso = { u, yaw: 0.5 + (this.giroIngresso || 0), pitch: 0.6, finestra: b };
+        this.S.atlasIngresso = {
+            u,
+            yaw: 0.5 + (this.giroIngresso || 0),
+            pitch: 0.6,
+            finestra: b,
+            limite: this.ingresso.posti.length ? 300 : 135
+        };
     },
 
     /** Un tocco sulla galassia dell'ingresso porta alla mappa. */
@@ -148,5 +158,14 @@ export const cameraMethods = {
                 time: state.paused || this.api.reducedMotion?.() ? 0 : performance.now() / 1000
             }
         );
+        // Le galassie della frontiera attorno a quella centrale, finché l'ingresso è aperto (3.13.1).
+        if (this.quota && this.ingresso?.posti.length)
+            this.api.satellites?.()?.disegna(this.ingresso.posti, {
+                quota: this.quota,
+                giro: this.giroIngresso || 0,
+                ms: state.lastFrameMs || 16,
+                sopra: /^atlas-galassia-(.+)$/.exec(this.sottoIlDito || '')?.[1] || null,
+                quieto: !!(state.paused || this.api.reducedMotion?.())
+            });
     }
 };

@@ -35,6 +35,7 @@ import {
 } from './fogli.js';
 import { ambitoBreve, impronta, indirizzo, leggi, MASSIMO_UNITA, quesito } from './prova.js';
 import { qrSvg } from './qr.js';
+import { riempiVetrina, vetrina } from './vetrina.js';
 
 export function unita() {
     const gruppi = DISCIPLINE.map(([codice, nome]) => {
@@ -96,9 +97,10 @@ export function unita() {
                           </p>
                       `
                     : ''
-            }${diario.persistent ? '' : '<p class="avviso">Questo browser nega la memoria al sito: letture ed esiti si perdono alla chiusura della pagina.</p>'}${gruppi}
+            }${diario.persistent ? '' : '<p class="avviso">Questo browser nega la memoria al sito: letture ed esiti si perdono alla chiusura della pagina.</p>'}${gruppi}${vetrina()}
         `
     );
+    riempiVetrina(main.querySelector('.vetrina')).catch(err => console.warn('GAIA frontiera:', err.message));
 }
 
 /** Le caselle delle unità, una disciplina per riquadro. Quelle avanzate portano il loro livello scritto accanto. */
