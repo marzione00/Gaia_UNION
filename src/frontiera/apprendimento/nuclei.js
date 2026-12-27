@@ -47,7 +47,8 @@ export function vettoriDiSupporto(X, y, { C = 1, kernel = KERNEL.lineare(), toll
         for (let t = 0; t < n; t++) G[t] += y[t] * d * (K[t][i] - K[t][j]);
     }
     const b = (alto + basso) / 2,
-        supporto = a.map((v, t) => [v, t]).filter(([v]) => v > 1e-7 * Math.min(C, 1e6)),
+        minimo = 1e-6 * Math.max(...a),
+        supporto = a.map((v, t) => [v, t]).filter(([v]) => v > minimo),
         f = x => somma(supporto.map(([v, t]) => v * y[t] * kernel(X[t], x))) + b,
         // il quadrato della lunghezza del vettore perpendicolare alla strada
         lungo = somma(supporto.map(([v, t]) => v * y[t] * (f(X[t]) - b)));
