@@ -382,12 +382,76 @@ export const LABORATORI = {
         testo: 'Costruisci un automa, dagli una parola e guarda quali stati si accendono.',
         apri: () => import('./automi.js')
     },
+    grammatiche: {
+        nome: 'Grammatiche',
+        galassia: 'informatica',
+        stazione: 'grammatiche-e-analizzatori',
+        testo: 'Sviluppa una frase una regola alla volta, conta le sue letture, segui la pila di un analizzatore.',
+        banco: [
+            ['Sviluppare', 'grammatiche-e-analizzatori-1'],
+            ['Le letture di una parola', 'grammatiche-e-analizzatori-2'],
+            ['Un simbolo avanti', 'grammatiche-e-analizzatori-3'],
+            ['Il triangolo', 'grammatiche-e-analizzatori-4']
+        ],
+        apri: () => import('./grammatiche.js')
+    },
     turing: {
         nome: 'Macchina di Turing',
         galassia: 'informatica',
         stazione: 'macchine-di-turing',
-        testo: 'Fai avanzare la testina sul nastro e leggi quale regola decide ogni mossa.',
+        testo: 'Fai avanzare la testina sul nastro, leggi quale regola decide ogni mossa, scrivi una macchina tua.',
         apri: () => import('./turing.js')
+    },
+    limiti: {
+        nome: 'Limiti del calcolo',
+        galassia: 'informatica',
+        stazione: 'indecidibilita-e-riduzioni',
+        testo: 'Una tabella e la riga che le manca, tessere da accostare, programmi con il tempo contato, caselle che cambiano insieme.',
+        banco: [
+            ['La diagonale', 'indecidibilita-e-riduzioni-1'],
+            ['Le tessere di Post', 'indecidibilita-e-riduzioni-3'],
+            ['Il tempo contato', 'indecidibilita-e-riduzioni-4'],
+            ['Caselle e vicine', 'macchine-di-turing-4', 'cellule']
+        ],
+        apri: () => import('./limiti.js')
+    },
+    certificati: {
+        nome: 'Trovare e controllare',
+        galassia: 'informatica',
+        stazione: 'p-np-e-np-completezza',
+        testo: 'Una somma da raggiungere, insiemi di nodi, una formula che diventa un grafo, la soglia delle formule a caso.',
+        banco: [
+            ['Una somma', 'p-np-e-np-completezza-1'],
+            ['Tre domande su un grafo', 'p-np-e-np-completezza-2'],
+            ['Dalla formula al grafo', 'p-np-e-np-completezza-3'],
+            ['La soglia', 'p-np-e-np-completezza-4']
+        ],
+        apri: () => import('./certificati.js')
+    },
+    classi: {
+        nome: 'Classi di complessità',
+        galassia: 'informatica',
+        stazione: 'spazio-casualita-e-bqp',
+        testo: 'Un gioco esplorato con poca memoria, testimoni estratti a caso, la mappa delle classi, cammini che si annullano.',
+        banco: [
+            ['Un gioco con poca memoria', 'spazio-casualita-e-bqp-1'],
+            ['Testimoni', 'spazio-casualita-e-bqp-2'],
+            ['La mappa', 'spazio-casualita-e-bqp-3'],
+            ['Cammini che si sommano', 'spazio-casualita-e-bqp-4']
+        ],
+        apri: () => import('./classi.js')
+    },
+    lambda: {
+        nome: 'Funzioni, tipi, prove',
+        galassia: 'informatica',
+        stazione: 'lambda-calcolo-tipi-e-correttezza',
+        testo: 'Riduci un termine fatto di sole funzioni, deduci il suo tipo, risali un programma dalla fine all’inizio.',
+        banco: [
+            ['Ridurre', 'lambda-calcolo-tipi-e-correttezza-1'],
+            ['Dedurre un tipo', 'lambda-calcolo-tipi-e-correttezza-3'],
+            ['Risalire un programma', 'lambda-calcolo-tipi-e-correttezza-4']
+        ],
+        apri: () => import('./lambda.js')
     },
     bloch: {
         nome: 'Sfera di Bloch',

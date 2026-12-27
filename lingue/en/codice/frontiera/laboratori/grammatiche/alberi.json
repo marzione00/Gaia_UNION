@@ -1,0 +1,13 @@
+{
+ "Quante letture ha una parola": "How many readings a word has",
+ "Alberi trovati": "Trees found",
+ "Parola": "Word",
+ "Nessun albero ricava questa parola: è fuori dal linguaggio.": "No tree derives this word: it is outside the language.",
+ "Una parola così lunga ha troppi alberi da cercare: accorciala.": "Such a long word has too many trees to search: shorten it.",
+ "almeno {0}": "at least {0}",
+ "valore di questo albero": "value of this tree",
+ "Un albero solo: questa parola si legge in un modo.": "A single tree: this word reads in one way.",
+ "Albero {0} di {1}: qui il conto fa {2}. Fra tutti gli alberi i valori sono {3}.": "Tree {0} of {1}: here the result is {2}. Among all the trees the values are {3}.",
+ "Albero {0} di {1}: la grammatica è ambigua.": "Tree {0} of {1}: the grammar is ambiguous.",
+ "!alberi": "trees"
+}

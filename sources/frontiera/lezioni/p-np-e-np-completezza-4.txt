@@ -1,0 +1,288 @@
+unit: p-np-e-np-completezza-4
+titolo: Vivere con i problemi difficili ¦ Living with hard problems
+sottotitolo: Il tuo computer risolve ogni giorno problemi NP-completi con migliaia di variabili: ecco come ci riesce ¦ Your computer solves NP-complete problems with thousands of variables every day: here is how it manages
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Installare un programma ¦ Installing a program
+Premi «installa». Il programma vuole la libreria A dalla versione $2$ in su, A vuole B sotto la $5$, un altro programma già presente vuole B almeno $4$, e così via per migliaia di pezzi. Trovare versioni che vadano tutte d'accordo è un problema **NP-completo**. Eppure dopo un secondo è fatto. Dov'è finita la difficoltà?
+@ You press "install". The program wants library A from version $2$ upwards, A wants B below $5$, another program already present wants B at least $4$, and so on for thousands of pieces. Finding versions that all agree is an **NP-complete** problem. And yet after a second it is done. Where has the difficulty gone?
+:::
+«NP-completo» parla di un metodo che sia insieme **esatto**, **veloce** e valido per **ogni** ingresso. Basta rinunciare a una delle tre parole, e si aprono molte strade.
+@ "NP-complete" speaks of a method that is at once **exact**, **fast** and valid for **every** input. It is enough to give up one of the three words, and many roads open.
+
+# idea
+::: idea I nodi delle cuffie ¦ Knots in the earphones
+Un marinaio cattivo può fare con un filo un nodo che richiede un pomeriggio per essere sciolto. Le cuffie che tiri fuori dalla tasca si sciolgono in un minuto. Dire «sciogliere nodi è difficile» descrive il nodo **peggiore**, preparato apposta. I nodi che capitano hanno una struttura: pochi incroci, capi liberi, tratti già dritti. Chi li scioglie bene impara a riconoscerla.
+@ A nasty sailor can tie with a wire a knot that takes an afternoon to undo. The earphones you pull out of your pocket come undone in a minute. Saying "undoing knots is hard" describes the **worst** knot, prepared on purpose. The knots that happen have a structure: few crossings, free ends, stretches already straight. Whoever undoes them well learns to recognise it.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nodi terribili capitano anche senza marinai cattivi: fra i problemi presi a caso ce n'è una fascia stretta in cui quasi tutti sono faticosi.
+@ Terrible knots happen even without nasty sailors: among problems taken at random there is a narrow band in which almost all are laborious.
+- Chi scioglie un filo vede tutto l'intrico. Un programma vede i vincoli uno alla volta, e deve scoprire la struttura cercando.
+@ Whoever undoes a wire sees the whole tangle. A program sees the constraints one at a time, and must discover the structure by searching.
+
+# esperimento
+::: previsione Dove si fatica ¦ Where the effort lies
+Si prendono formule a caso con $20$ variabili e tre letterali per clausola, e si aumenta il numero delle clausole. Quando la ricerca incontra più vicoli ciechi?
+@ We take random formulas with $20$ variables and three literals per clause, and increase the number of clauses. When does the search meet the most dead ends?
+( ) Con pochissime clausole.
+@ With very few clauses.
+( ) Con moltissime clausole.
+@ With very many clauses.
+(x) In mezzo, dove metà delle formule ha soluzione.
+@ In between, where half the formulas have a solution.
+( ) È sempre uguale.
+@ It is always the same.
+>>> esito
+Con poche clausole le soluzioni sono tantissime, e se ne trova una subito. Con molte, ogni tentativo si scontra presto con una contraddizione, e la risposta «no» arriva in fretta. In mezzo le soluzioni sono poche o nessuna, e i rami sbagliati sembrano buoni a lungo.
+@ With few clauses solutions are very many, and one is found at once. With many, every attempt soon runs into a contradiction, and the answer "no" comes quickly. In between solutions are few or none, and the wrong branches look good for a long time.
+:::
+::: laboratorio certificati
+{"vista":"soglia","variabili":20,"prove":40,"rapporto":4.3}
+---
+Sposta il numero di clausole per variabile e guarda le due curve. Poi porta le variabili da $8$ a $30$: che cosa succede alla discesa della prima curva? E all'altezza della seconda?
+@ Move the number of clauses per variable and watch the two curves. Then take the variables from $8$ to $30$: what happens to the descent of the first curve? And to the height of the second?
+:::
+Con più variabili la discesa si fa ripida. Per formule grandissime diventa quasi un gradino, intorno a $4{,}27$ clausole per variabile: come l'acqua che gela, un piccolo spostamento cambia tutto.
+@ With more variables the descent becomes steep. For very large formulas it becomes almost a step, around $4.27$ clauses per variable: like water freezing, a small shift changes everything.
+
+# formalismo
+| A che cosa si rinuncia | Che cosa si ottiene | Esempio |
+@ | What is given up | What is obtained | Example |
+|---|---|---|
+| alla velocità garantita | la risposta esatta, spesso presto | programmi per SAT |
+@ | guaranteed speed | the exact answer, often soon | programs for SAT |
+| all'esattezza | una risposta vicina, con garanzia | [due volte l'ottimo](unit:progettazione-di-algoritmi-4) |
+@ | exactness | a close answer, with a guarantee | [twice the optimum](unit:progettazione-di-algoritmi-4) |
+| a ogni ingresso | esattezza e velocità su una famiglia | alberi, 2-SAT |
+@ | every input | exactness and speed on a family | trees, 2-SAT |
+| alla grandezza di **un** numero | esattezza e velocità se quel numero è piccolo | copertura con $k$ nodi |
+@ | the size of **one** number | exactness and speed if that number is small | cover with $k$ nodes |
+L'ultima riga merita una definizione.
+@ The last row deserves a definition.
+::: definizione Trattabile a parametro fissato ¦ Fixed-parameter tractable
+Un problema con un parametro $k$ è **trattabile a parametro fissato** se si risolve in tempo $f(k)\cdot n^c$, con $c$ indipendente da $k$. L'esplosione resta chiusa dentro $f(k)$.
+@ A problem with a parameter $k$ is **fixed-parameter tractable** if it is solved in time $f(k)\cdot n^c$, with $c$ independent of $k$. The explosion stays shut inside $f(k)$.
+:::
+::: legge Copertura con pochi nodi ¦ Cover with few nodes
+In un grafo con $m$ archi si decide se esiste una [copertura](unit:p-np-e-np-completezza-2) con al più $k$ nodi in un numero di passi proporzionale a $2^k\,m$.
+@ In a graph with $m$ edges we decide whether there is a [cover](unit:p-np-e-np-completezza-2) with at most $k$ nodes in a number of steps proportional to $2^k\,m$.
+:::
+::: lettura Un arco, due possibilità ¦ One edge, two possibilities
+{{fig:ramidicopertura}}
+---
+$$\text{⟦passi¦steps⟧}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{m}$$
+[r] $2$ : di ogni arco va preso un capo oppure l'altro
+@ of every edge we must take one end or the other
+[k] $k$ : dopo $k$ nodi presi ci si ferma: la profondità dell'albero
+@ after $k$ nodes taken we stop: the depth of the tree
+[m] $m$ : a ogni bivio si cerca un arco ancora scoperto
+@ at every fork we look for an edge still uncovered
+:::
+::: legge Troppe richieste ¦ Too many requests
+In una formula a caso con $n$ variabili e $m$ clausole da tre letterali, il numero medio di soluzioni è $2^n\left(\tfrac78\right)^m$. Se $\tfrac mn>5{,}2$, al crescere di $n$ la probabilità che esista una soluzione tende a zero.
+@ In a random formula with $n$ variables and $m$ clauses of three literals, the mean number of solutions is $2^n\left(\tfrac78\right)^m$. If $\tfrac mn>5.2$, as $n$ grows the probability that a solution exists tends to zero.
+:::
+::: approfondimento Una dimostrazione da duecento terabyte ¦ A proof of two hundred terabytes
+Si possono colorare i numeri interi con due colori in modo che nessuna terna come $3,4,5$, con $a^2+b^2=c^2$, sia di un solo colore? Nel $2016$ Marijn Heule, Oliver Kullmann e Victor Marek tradussero la domanda in una formula e la affidarono a un programma per SAT, per due giorni, su ottocento processori. Fino a $7824$ una colorazione esiste. Con $7825$ è impossibile, e la prova di quel «no» occupava duecento terabyte, controllati da un secondo programma. Il segreto di questi programmi, dagli anni Novanta, è **imparare dagli errori**: davanti a un vicolo cieco ricavano una nuova clausola che ne spiega il motivo, e in quel vicolo non entrano più.
+@ Can the integers be coloured with two colours so that no triple like $3,4,5$, with $a^2+b^2=c^2$, is of a single colour? In $2016$ Marijn Heule, Oliver Kullmann and Victor Marek translated the question into a formula and handed it to a program for SAT, for two days, on eight hundred processors. Up to $7824$ a colouring exists. With $7825$ it is impossible, and the proof of that "no" took up two hundred terabytes, checked by a second program. The secret of these programs, since the nineteen-nineties, is **learning from mistakes**: faced with a dead end they derive a new clause that explains the reason for it, and never enter that dead end again.
+:::
+
+# dimostrazione
+**Copertura con pochi nodi.** Se tutti gli archi sono coperti, la risposta è sì. Altrimenti si prende un arco scoperto $ab$: ogni copertura contiene $a$ oppure $b$. Se restano nodi da spendere, si prova con $a$ nella copertura e poi con $b$, ciascuna volta con un nodo in meno a disposizione; se sono finiti, il ramo fallisce. L'albero delle prove ha due rami per bivio e profondità al più $k$, quindi al più $2^{k+1}$ nodi, e in ciascuno si scorrono gli $m$ archi. $\square$
+@ **Cover with few nodes.** If all the edges are covered, the answer is yes. Otherwise take an uncovered edge $ab$: every cover contains $a$ or $b$. If there are nodes left to spend, we try with $a$ in the cover and then with $b$, each time with one node fewer available; if they have run out, the branch fails. The tree of trials has two branches per fork and depth at most $k$, hence at most $2^{k+1}$ nodes, and in each we run through the $m$ edges. $\square$
+**Troppe richieste.** Fissiamo una scelta dei valori. Una clausola a caso con tre variabili diverse è falsa soltanto se tutti e tre i segni sono sbagliati, con probabilità $\tfrac18$. Le $m$ clausole sono indipendenti, quindi la scelta le soddisfa tutte con probabilità $\left(\tfrac78\right)^m$. Le scelte sono $2^n$, e per la [linearità della media](unit:variabili-discrete-2) il numero medio di soluzioni è
+@ **Too many requests.** Fix a choice of the values. A random clause with three different variables is false only if all three signs are wrong, with probability $\tfrac18$. The $m$ clauses are independent, so the choice satisfies them all with probability $\left(\tfrac78\right)^m$. The choices are $2^n$, and by the [linearity of the mean](unit:variabili-discrete-2) the mean number of solutions is
+$$2^n\left(\tfrac78\right)^m=\left(2\left(\tfrac78\right)^{m/n}\right)^{n}.$$
+La probabilità che ce ne sia almeno una è al più questa media. La parentesi è minore di $1$ quando $\tfrac mn>\frac{\log2}{\log(8/7)}\approx5{,}19$, e allora la potenza tende a zero. $\square$
+@ The probability that there is at least one is at most this mean. The bracket is less than $1$ when $\tfrac mn>\frac{\log2}{\log(8/7)}\approx5.19$, and then the power tends to zero. $\square$
+**E la soglia vera?** Gli esperimenti la mettono a $4{,}27$, più in basso. Fra $4{,}27$ e $5{,}19$ la media è grande, perché poche formule fortunate hanno un numero enorme di soluzioni, e tutte le altre nessuna.
+@ **And the true threshold?** Experiments put it at $4.27$, lower down. Between $4.27$ and $5.19$ the mean is large, because a few lucky formulas have a huge number of solutions, and all the others none.
+
+# esempi
+::: esempio Dodici telecamere in duecento sale ¦ Twelve cameras in two hundred rooms
+Un museo con $200$ sale e $300$ corridoi vuole sapere se bastano $12$ telecamere.
+@ A museum with $200$ rooms and $300$ corridors wants to know whether $12$ cameras are enough.
+**A tappeto.** I gruppi di $12$ sale sono $\binom{200}{12}\approx6{,}1\cdot10^{18}$: a un miliardo al secondo, quasi due secoli.
+@ **Exhaustively.** The groups of $12$ rooms are $\binom{200}{12}\approx6.1\cdot10^{18}$: at a billion per second, almost two centuries.
+**Un arco alla volta.** Al più $2^{13}=8192$ nodi dell'albero, per $300$ archi: due milioni e mezzo di operazioni, pochi millesimi di secondo.
+@ **One edge at a time.** At most $2^{13}=8192$ nodes of the tree, times $300$ edges: two and a half million operations, a few thousandths of a second.
+**Che cosa è cambiato.** Il problema resta NP-completo. È piccolo il numero che conta, $k$.
+@ **What has changed.** The problem is still NP-complete. The number that matters, $k$, is small.
+:::
+Il programma nasconde una copertura di $k$ nodi in un grafo che cresce. Prima la ritrova, poi pone la domanda più faticosa: ne bastano $k-1$? La risposta è no, e per esserne certi bisogna percorrere **tutto** l'albero.
+@ The program hides a cover of $k$ nodes in a growing graph. First it finds it again, then it asks the more laborious question: are $k-1$ enough? The answer is no, and to be certain of it the **whole** tree must be walked.
+```python L'esplosione chiusa in k ¦ The explosion shut inside k
+import random
+from math import comb
+
+def ⟦copri¦cover⟧(⟦archi¦edges⟧, k):
+    """⟦Una copertura con al più k nodi, oppure None. Conta le chiamate.¦A cover with at most k nodes, or None. Counts the calls.⟧"""
+    global ⟦chiamate¦calls⟧
+    ⟦chiamate¦calls⟧ += 1
+    if not ⟦archi¦edges⟧:
+        return set()
+    if k == 0:
+        return None
+    for v in ⟦archi¦edges⟧[0]:
+        ⟦resto¦rest⟧ = ⟦copri¦cover⟧([e for e in ⟦archi¦edges⟧ if v not in e], k - 1)
+        if ⟦resto¦rest⟧ is not None:
+            return ⟦resto¦rest⟧ | {v}
+    return None
+
+random.seed(7825)
+⟦chiamate¦calls⟧ = 0
+print("  n  k-1  ⟦chiamate   a tappeto¦   calls  exhaustive⟧")
+for n, k in ((30, 6), (60, 6), (120, 6), (240, 6), (60, 8), (60, 10), (60, 12)):
+    ⟦nascosti¦hidden⟧ = random.sample(range(n), k)
+    ⟦archi¦edges⟧ = {tuple(sorted((random.choice(⟦nascosti¦hidden⟧), v))) for v in range(n) for _ in range(2)}
+    ⟦archi¦edges⟧ = sorted((a, b) for a, b in ⟦archi¦edges⟧ if a != b)
+    random.shuffle(⟦archi¦edges⟧)
+    ⟦trovata¦found⟧ = ⟦copri¦cover⟧(⟦archi¦edges⟧, k)
+    assert all(a in ⟦trovata¦found⟧ or b in ⟦trovata¦found⟧ for a, b in ⟦archi¦edges⟧)
+    ⟦chiamate¦calls⟧ = 0
+    assert ⟦copri¦cover⟧(⟦archi¦edges⟧, k - 1) is None
+    print(f"{n:3}{k - 1:5}{⟦chiamate¦calls⟧:10}{comb(n, k - 1):12.1e}")
+>>> uscita
+⟦  n  k-1  chiamate   a tappeto¦  n  k-1     calls  exhaustive⟧
+ 30    5        63     1.4e+05
+ 60    5        63     5.5e+06
+120    5        63     1.9e+08
+240    5        63     6.4e+09
+ 60    7       255     3.9e+08
+ 60    9      1023     1.5e+10
+ 60   11      4095     3.4e+11
+```
+Nelle prime quattro righe il grafo diventa otto volte più grande e le chiamate sono sempre $63=2^6-1$: l'albero intero di profondità $5$. Nelle ultime tre cresce $k$, e a ogni nodo in più il lavoro raddoppia.
+@ In the first four rows the graph becomes eight times larger and the calls are always $63=2^6-1$: the whole tree of depth $5$. In the last three $k$ grows, and with every extra node the work doubles.
+
+# errori
+::: errore Arrendersi alla parola «NP-completo» ¦ Giving up at the word "NP-complete"
+È una frase sul caso peggiore, al crescere di $n$ senza limite. Con $n=30$ si prova tutto; con $n=10\,000$ e una buona struttura spesso si risolve lo stesso. Prima di rinunciare si guardano i dati veri.
+@ It is a statement about the worst case, as $n$ grows without limit. With $n=30$ we try everything; with $n=10\,000$ and a good structure it is often solved all the same. Before giving up we look at the real data.
+:::
+::: errore Scambiare una buona abitudine per una garanzia ¦ Mistaking a good habit for a guarantee
+Un metodo che finora ha dato buone risposte è un'**euristica**: può fallire domani. Un algoritmo di approssimazione porta con sé una dimostrazione che il fallimento è limitato. In una relazione tecnica la differenza va scritta.
+@ A method that has given good answers so far is a **heuristic**: it can fail tomorrow. An approximation algorithm carries with it a proof that the failure is limited. In a technical report the difference must be written down.
+:::
+::: errore Fondare un segreto su un problema NP-completo qualunque ¦ Founding a secret on any NP-complete problem
+Alla crittografia serve che siano difficili i casi **estratti a caso** quando si crea una chiave. Molti problemi NP-completi hanno casi tipici facili, e i primi sistemi basati sullo zaino furono violati in pochi anni.
+@ Cryptography needs the cases **drawn at random** when a key is created to be hard. Many NP-complete problems have easy typical cases, and the first systems based on the knapsack were broken within a few years.
+:::
+
+# esercizi
+::: esercizio Scegliere la strada ¦ Choosing the road [base]
+Che cosa consiglieresti? (a) Assegnare $9$ turni una volta all'anno. (b) Decidere ogni mattina il giro di $400$ consegne. (c) Invitare più dipendenti possibile a una cena, senza che ci siano insieme un capo e un suo diretto sottoposto.
+@ What would you recommend? (a) Assigning $9$ shifts once a year. (b) Deciding every morning the tour of $400$ deliveries. (c) Inviting as many employees as possible to a dinner, without a boss and a direct subordinate being there together.
+>>> soluzione
+**(a)** Provare tutto: $9!=362\,880$ ordini, meno di un secondo.
+@ **(a)** Try everything: $9!=362\,880$ orders, less than a second.
+---
+**(b)** Un'approssimazione o un'euristica: serve un buon giro presto, e l'ottimo esatto vale poco di più.
+@ **(b)** An approximation or a heuristic: a good tour is needed soon, and the exact optimum is worth little more.
+---
+**(c)** La struttura: i rapporti fra capi e sottoposti formano un albero, e sugli alberi l'insieme indipendente è facile (esercizio $3$).
+@ **(c)** The structure: the relations between bosses and subordinates form a tree, and on trees the independent set is easy (exercise $3$).
+:::
+::: esercizio Due modi di essere esponenziali ¦ Two ways of being exponential [base]
+Una rete ha $n=1000$ nodi e $m=1000$ archi, e si cerca una copertura con $k=20$ nodi. A un miliardo di operazioni al secondo, quanto impiega l'algoritmo da $2^k\,m$ passi? E provare tutti i gruppi, che sono $3{,}4\cdot10^{41}$?
+@ A network has $n=1000$ nodes and $m=1000$ edges, and we look for a cover with $k=20$ nodes. At a billion operations per second, how long does the algorithm with $2^k\,m$ steps take? And trying all the groups, which are $3.4\cdot10^{41}$?
+>>> soluzione
+**Con il parametro.** $2^{20}\cdot1000\approx1{,}05\cdot10^9$: un secondo.
+@ **With the parameter.** $2^{20}\cdot1000\approx1.05\cdot10^9$: one second.
+---
+**A tappeto.** Contando un'operazione per gruppo, $3{,}4\cdot10^{32}$ secondi, circa $10^{25}$ anni.
+@ **Exhaustively.** Counting one operation per group, $3.4\cdot10^{32}$ seconds, about $10^{25}$ years.
+:::
+::: esercizio La cena aziendale ¦ The company dinner [medio]
+In un albero, per ogni nodo $v$ sia $s(v)$ il massimo numero di invitati nel sottoalbero di $v$ se $v$ viene, e $a(v)$ se $v$ resta a casa. Scrivi le due regole e risolvi per un capo con due sottoposti, ciascuno con tre sottoposti.
+@ In a tree, for every node $v$ let $s(v)$ be the largest number of guests in the subtree of $v$ if $v$ comes, and $a(v)$ if $v$ stays at home. Write the two rules and solve for a boss with two subordinates, each with three subordinates.
+>>> soluzione
+**Le regole.** Se $v$ viene, i figli restano a casa: $s(v)=1+\sum a(f)$. Se manca, ognuno può fare come conviene: $a(v)=\sum\max(s(f),a(f))$.
+@ **The rules.** If $v$ comes, the children stay at home: $s(v)=1+\sum a(f)$. If $v$ is absent, each can do what is best: $a(v)=\sum\max(s(f),a(f))$.
+---
+**Le foglie.** $s=1$, $a=0$. **I sottoposti.** $s=1+0=1$, $a=3$.
+@ **The leaves.** $s=1$, $a=0$. **The subordinates.** $s=1+0=1$, $a=3$.
+---
+**Il capo.** $s=1+3+3=7$, $a=3+3=6$. Si invitano il capo e i sei in fondo: sette persone. Il lavoro è proporzionale al numero dei nodi.
+@ **The boss.** $s=1+3+3=7$, $a=3+3=6$. We invite the boss and the six at the bottom: seven people. The work is proportional to the number of nodes.
+:::
+::: esercizio I nodi obbligati ¦ The forced nodes [medio]
+Cerchi una copertura con al più $k$ nodi. Dimostra che un nodo con più di $k$ archi va preso per forza. Dopo aver preso tutti i nodi di questo tipo, resta un budget $k'$: mostra che, se restano più di $k\,k'$ archi, la risposta è no.
+@ You are looking for a cover with at most $k$ nodes. Prove that a node with more than $k$ edges must be taken. After taking all the nodes of this kind, a budget $k'$ remains: show that, if more than $k\,k'$ edges remain, the answer is no.
+>>> soluzione
+**Il nodo obbligato.** Lasciandolo fuori, servono tutti i suoi vicini, che sono più di $k$.
+@ **The forced node.** Leaving it out, we need all its neighbours, which are more than $k$.
+---
+**Gli archi rimasti.** Ogni nodo rimasto ha al più $k$ archi, e $k'$ nodi ne coprono al più $k\,k'$. Se sono di più, qualcuno resta scoperto.
+@ **The remaining edges.** Every remaining node has at most $k$ edges, and $k'$ nodes cover at most $k\,k'$. If there are more, some stay uncovered.
+---
+**La conseguenza.** Dopo una pulizia veloce, il problema si riduce a un **nocciolo** con al più $k^2$ archi, qualunque fosse la grandezza del grafo. $\square$
+@ **The consequence.** After a quick cleaning, the problem reduces to a **kernel** with at most $k^2$ edges, whatever the size of the graph. $\square$
+:::
+::: esercizio Clausole più lunghe ¦ Longer clauses [avanzato]
+Ripeti il ragionamento sul numero medio di soluzioni per clausole con $q$ letterali. Dimostra che oltre $2^q\ln2$ clausole per variabile le formule a caso sono quasi sempre senza soluzione. Usa $\ln(1-t)\le-t$.
+@ Repeat the reasoning on the mean number of solutions for clauses with $q$ literals. Prove that beyond $2^q\ln2$ clauses per variable random formulas are almost always without solution. Use $\ln(1-t)\le-t$.
+>>> soluzione
+**La media.** Una clausola è falsa con probabilità $2^{-q}$: il numero medio è $2^n(1-2^{-q})^{m}$.
+@ **The mean.** A clause is false with probability $2^{-q}$: the mean number is $2^n(1-2^{-q})^{m}$.
+---
+**Il logaritmo.** Con $r=\tfrac mn$: $\tfrac1n\ln(\text{media})=\ln2+r\ln(1-2^{-q})\le\ln2-r\,2^{-q}$.
+@ **The logarithm.** With $r=\tfrac mn$: $\tfrac1n\ln(\text{mean})=\ln2+r\ln(1-2^{-q})\le\ln2-r\,2^{-q}$.
+---
+**Il confronto.** Se $r>2^q\ln2$ l'ultimo numero è negativo, e la media tende a zero. Per $q=3$ dà $5{,}55$, un po' peggio di $5{,}19$. Si sa che la soglia vera, per $q$ grande, è vicinissima a $2^q\ln2$. $\square$
+@ **The comparison.** If $r>2^q\ln2$ the last number is negative, and the mean tends to zero. For $q=3$ it gives $5.55$, a little worse than $5.19$. It is known that the true threshold, for large $q$, is very close to $2^q\ln2$. $\square$
+:::
+
+# domande
+::: domanda Che cosa promette la NP-completezza ¦ What NP-completeness promises
+Il problema delle versioni compatibili è NP-completo, e il tuo computer lo risolve in un secondo. Come stanno insieme le due cose?
+@ The problem of compatible versions is NP-complete, and your computer solves it in a second. How do the two things fit together?
+(x) La difficoltà riguarda i casi peggiori, e quelli veri hanno di solito una struttura favorevole. | Il programma la sfrutta con deduzioni obbligate.
+@ The difficulty concerns the worst cases, and the real ones usually have a favourable structure. | The program exploits it with forced deductions.
+( ) Il computer usa un algoritmo segreto per P uguale NP. | Nessuno ne conosce uno.
+@ The computer uses a secret algorithm for P equal to NP. | Nobody knows one.
+( ) La risposta trovata è soltanto approssimata. | Le versioni scelte rispettano tutti i vincoli.
+@ The answer found is only approximate. | The versions chosen respect all the constraints.
+:::
+::: domanda Il parametro giusto ¦ The right parameter
+Due algoritmi per lo stesso problema impiegano $2^k\,n$ e $n^k$ passi. Con $n=10^6$ e $k=10$, quale scegli?
+@ Two algorithms for the same problem take $2^k\,n$ and $n^k$ steps. With $n=10^6$ and $k=10$, which do you choose?
+( ) Il secondo, perché è un polinomio in $n$. | L'esponente cresce con $k$: $10^{60}$ passi.
+@ The second, because it is a polynomial in $n$. | The exponent grows with $k$: $10^{60}$ steps.
+( ) Sono equivalenti, dato che $k$ è fissato. | Differiscono di cinquantuno ordini di grandezza.
+@ They are equivalent, since $k$ is fixed. | They differ by fifty-one orders of magnitude.
+(x) Il primo: circa un miliardo di passi. | $2^{10}\cdot10^6\approx10^9$, contro $10^{60}$.
+@ The first: about a billion steps. | $2^{10}\cdot10^6\approx10^9$, against $10^{60}$.
+:::
+::: domanda Dopo la soglia ¦ Beyond the threshold
+Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perché la ricerca trova meno fatica che vicino a cinque?
+@ With eight clauses per variable almost no random formula has a solution. Why does the search meet less effort than near five?
+( ) Perché ci sono più soluzioni. | Sono sparite quasi tutte.
+@ Because there are more solutions. | They have almost all vanished.
+(x) Perché ogni scelta sbagliata si scopre prima. | Tanti vincoli producono presto una contraddizione.
+@ Because every wrong choice is discovered earlier. | Many constraints soon produce a contradiction.
+( ) Perché le clausole sono più corte. | Hanno sempre tre letterali.
+@ Because the clauses are shorter. | They always have three literals.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- «NP-completo» esclude, finché $P\ne NP$, un metodo esatto, veloce e valido sempre: si può rinunciare a una delle tre cose.
+@ "NP-complete" rules out, as long as $P\ne NP$, a method that is exact, fast and always valid: one of the three can be given up.
+- I programmi per SAT sono esatti e, sui casi reali, spesso velocissimi.
+@ Programs for SAT are exact and, on real cases, often very fast.
+- Se il numero $k$ che conta è piccolo, l'esplosione si può chiudere in un fattore $f(k)$.
+@ If the number $k$ that matters is small, the explosion can be shut inside a factor $f(k)$.
+- Fra le formule a caso i casi più faticosi stanno vicino alla soglia fra «quasi sempre sì» e «quasi sempre no».
+@ Among random formulas the most laborious cases lie near the threshold between "almost always yes" and "almost always no".
+:::
+**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Quando l'ottimo costa troppo](unit:progettazione-di-algoritmi-4).
+@ **Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [When the optimum costs too much](unit:progettazione-di-algoritmi-4).
+**Dopo questa lezione**: [Contare le caselle](unit:spazio-casualita-e-bqp-1).
+@ **After this lesson**: [Counting the cells](unit:spazio-casualita-e-bqp-1).
+**Per approfondire**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.
+@ **Further reading**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

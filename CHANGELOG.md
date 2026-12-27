@@ -1,3 +1,12 @@
+# 3.11.0: informatica teorica
+
+- Logimachina apre il suo terzo settore, «Informatica teorica»: sei stazioni nuove, dalle grammatiche ai programmi dimostrati, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta.
+- Cinque laboratori nuovi. «Grammatiche» sviluppa una parola un simbolo alla volta, mostra tutte le letture di una frase ambigua, segue la pila di un analizzatore e riempie il triangolo che riconosce qualunque linguaggio libero dal contesto. «Limiti» costruisce la riga che manca da ogni tabella, accosta le tessere di Post, aspetta programmi che forse non finiscono, fa evolvere file di caselle.
+- «Certificati» mette a confronto il controllare e il trovare: una somma da raggiungere, tre domande sullo stesso grafo, una formula che diventa un disegno di triangoli, la soglia oltre la quale le soluzioni spariscono. «Classi» gioca una partita ricordando pochi valori, interroga i testimoni di un numero composto, disegna la mappa delle classi, somma i cammini di una moneta e quelli di un qubit.
+- «Lambda» riduce un termine fatto di sole funzioni, ne deduce il tipo risolvendo equazioni, e risale un programma dalla fine all'inizio finché resta un po' di algebra da controllare.
+- La macchina di Turing ora si legge e si scrive come testo, una regola per riga, e disegna la storia del nastro; fra le macchine pronte ci sono i castori operosi con due, tre e quattro stati.
+- Le lezioni dicono con precisione che cosa è dimostrato, che cosa è impossibile e che cosa nessuno sa ancora, da P e NP al calcolo quantistico. I programmi stampati sono stati eseguiti, e i numeri del testo si rifanno a ogni prova.
+
 # 3.10.0: algoritmi
 
 - Logimachina apre il suo secondo settore, «Algoritmi»: cinque stazioni nuove, dai fondamenti di programmazione alla progettazione di algoritmi, con venti lezioni in italiano e in inglese, 100 esercizi svolti a passi e 60 domande che spiegano ogni risposta.

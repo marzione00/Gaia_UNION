@@ -1,0 +1,297 @@
+unit: p-np-e-np-completezza-2
+titolo: Riduzioni veloci ¦ Fast reductions
+sottotitolo: Tre problemi sullo stesso grafo si trasformano l'uno nell'altro, e alcuni portano dentro di sé tutti gli altri ¦ Three problems on the same graph turn into one another, and some carry all the others inside them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Telecamere, inviti, amicizie ¦ Cameras, invitations, friendships
+Un museo ha sale collegate da corridoi. **Primo**: mettere meno telecamere possibile nelle sale, in modo che ogni corridoio ne abbia una a un capo. **Secondo**: invitare a cena più persone possibile, senza che due di loro siano in lite. **Terzo**: trovare il gruppo più numeroso di amici che si conoscono tutti fra loro. Tre uffici diversi ci lavorano da mesi. Un giorno uno trova un metodo veloce. Gli altri due possono chiudere, oppure festeggiare?
+@ A museum has rooms connected by corridors. **First**: put as few cameras as possible in the rooms, so that every corridor has one at one end. **Second**: invite to dinner as many people as possible, without any two of them being at odds. **Third**: find the largest group of friends who all know one another. Three different offices have been working on this for months. One day one of them finds a fast method. Should the other two close down, or celebrate?
+:::
+Con le [riduzioni](unit:indecidibilita-e-riduzioni-3) abbiamo trasportato l'impossibilità. Qui trasportiamo la **velocità**, e serve che anche la traduzione sia veloce.
+@ With [reductions](unit:indecidibilita-e-riduzioni-3) we transported impossibility. Here we transport **speed**, and the translation too must be fast.
+
+# idea
+::: idea Un adattatore per la presa ¦ An adapter for the socket
+Hai un rasoio con una spina e un muro con un'altra presa. Un adattatore da pochi euro risolve: tutto ciò che funziona con quella presa ora funziona con il tuo rasoio. L'adattatore non produce corrente, **trasforma** la forma. Fra problemi succede lo stesso: una traduzione rapida delle domande permette di usare per il primo ogni metodo inventato per il secondo. E se si scopre che tutte le spine del mondo, con un adattatore, entrano in una sola presa, quella presa diventa importantissima.
+@ You have a razor with one plug and a wall with another socket. An adapter costing a few euros solves it: everything that works with that socket now works with your razor. The adapter produces no current, it **transforms** the shape. The same happens between problems: a quick translation of the questions lets us use for the first every method invented for the second. And if it turns out that all the plugs in the world, with an adapter, fit into a single socket, that socket becomes extremely important.
+:::
+Quelle prese universali esistono, e si chiamano problemi **NP-completi**.
+@ Those universal sockets exist, and are called **NP-complete** problems.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un adattatore lascia passare la corrente così com'è. Una riduzione può rendere la domanda più **lunga**: va bene, purché la lunghezza cresca come un polinomio.
+@ An adapter lets the current through as it is. A reduction can make the question **longer**: that is fine, provided the length grows like a polynomial.
+- L'adattatore vale in un verso, e spesso ne serve un altro per tornare. Anche le riduzioni hanno un verso, e confonderlo è l'errore più comune.
+@ The adapter works one way, and often another is needed to go back. Reductions too have a direction, and confusing it is the most common mistake.
+
+# esperimento
+::: previsione Chi resta fuori ¦ Who is left out
+In un grafo scegli un gruppo di nodi in cui **nessuna** coppia è collegata. Che cosa si può dire dei nodi rimasti fuori?
+@ In a graph choose a group of nodes in which **no** pair is connected. What can be said of the nodes left out?
+( ) Sono tutti collegati fra loro.
+@ They are all connected to one another.
+( ) Anche fra loro mancano gli archi.
+@ There are no edges among them either.
+(x) Toccano tutti gli archi del grafo.
+@ They touch all the edges of the graph.
+( ) Niente di preciso.
+@ Nothing precise.
+>>> esito
+Ogni arco ha due estremi. Il gruppo scelto ne contiene al più uno, quindi almeno uno è rimasto fuori. Quindi chi è fuori copre ogni arco. Vale anche il contrario. Gli invitati a cena e le sale con la telecamera sono le due metà dello stesso disegno.
+@ Every edge has two ends. The chosen group contains at most one of them, so at least one is left out. So those outside cover every edge. The converse holds too. The dinner guests and the rooms with a camera are the two halves of the same drawing.
+:::
+::: laboratorio certificati
+{"vista":"insiemi","scelte":[{"nome":"⟦sei nodi¦six nodes⟧","nodi":{"A":[50,6],"B":[90,34],"C":[76,84],"D":[24,84],"E":[10,34],"F":[50,46]},"archi":["AB","BC","CD","DE","EA","FA","FC","FD"]},{"nome":"⟦una griglia¦a grid⟧","nodi":{"A":[10,10],"B":[50,10],"C":[90,10],"D":[10,85],"E":[50,85],"F":[90,85]},"archi":["AB","BC","DE","EF","AD","BE","CF"]},{"nome":"⟦una stella e un triangolo¦a star and a triangle⟧","nodi":{"A":[22,48],"B":[4,8],"C":[4,90],"D":[42,8],"E":[62,48],"F":[94,16],"G":[94,82]},"archi":["AB","AC","AD","AE","EF","FG","GE"]}],"domanda":"indipendente"}
+---
+Scegli nodi senza archi in comune, più che puoi. Poi cambia domanda: la scelta si trasforma da sola in una risposta alle altre due. Che cosa è successo agli archi quando guardi il gruppo «tutti collegati»?
+@ Choose nodes with no edges in common, as many as you can. Then change the question: the choice turns by itself into an answer to the other two. What has happened to the edges when you look at the group "all connected"?
+:::
+
+# formalismo
+In un grafo $G$ con $n$ nodi:
+@ In a graph $G$ with $n$ nodes:
+- un **insieme indipendente** è un gruppo di nodi senza archi fra loro;
+@ an **independent set** is a group of nodes with no edges among them;
+- una **copertura** è un gruppo di nodi che tocca ogni arco;
+@ a **vertex cover** is a group of nodes that touches every edge;
+- una **cricca** è un gruppo di nodi collegati tutti fra loro.
+@ a **clique** is a group of nodes all connected to one another.
+I tre problemi chiedono: ce n'è uno con almeno $k$ nodi (al più $k$, per la copertura)?
+@ The three problems ask: is there one with at least $k$ nodes (at most $k$, for the cover)?
+::: legge Tre facce ¦ Three faces
+Sono equivalenti, per un gruppo $S$ di nodi: $S$ è indipendente in $G$; i nodi fuori da $S$ sono una copertura di $G$; $S$ è una cricca nel grafo rovesciato $\overline G$, che ha un arco proprio dove $G$ non ne ha.
+@ For a group $S$ of nodes these are equivalent: $S$ is independent in $G$; the nodes outside $S$ are a cover of $G$; $S$ is a clique in the reversed graph $\overline G$, which has an edge exactly where $G$ has none.
+:::
+::: definizione Riduzione polinomiale ¦ Polynomial reduction
+$A\le_pB$ se una funzione $f$, calcolabile in tempo **polinomiale**, soddisfa $x\in A\iff f(x)\in B$.
+@ $A\le_pB$ if a function $f$, computable in **polynomial** time, satisfies $x\in A\iff f(x)\in B$.
+:::
+::: definizione NP-completo ¦ NP-complete
+$B$ è **NP-arduo** se ogni problema di NP si riduce a $B$ in tempo polinomiale. È **NP-completo** se in più sta in NP.
+@ $B$ is **NP-hard** if every problem of NP reduces to $B$ in polynomial time. It is **NP-complete** if in addition it is in NP.
+:::
+::: lettura La geografia di NP, se P è diversa ¦ The geography of NP, if P is different
+{{fig:geografianp}}
+---
+$$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{⟦NP-completi¦NP-complete⟧}}\subseteq\parte{n}{NP},\qquad A\le_p\parte{c}{B}$$
+[p] $P$ : si risolvono in fretta
+@ solved quickly
+[n] $NP$ : un sì si controlla in fretta
+@ a yes is checked quickly
+[c] $\text{⟦NP-completi¦NP-complete⟧}$ : i più difficili di NP: ogni altro problema $A$ vi si riduce
+@ the hardest of NP: every other problem $A$ reduces to them
+:::
+::: legge Uno per tutti ¦ One for all
+- Se $A\le_pB$ e $B\in P$, allora $A\in P$.
+@ If $A\le_pB$ and $B\in P$, then $A\in P$.
+- Se un problema NP-completo sta in $P$, allora $P=NP$.
+@ If one NP-complete problem is in $P$, then $P=NP$.
+- Se $B$ è NP-arduo e $B\le_pC$, anche $C$ è NP-arduo.
+@ If $B$ is NP-hard and $B\le_pC$, $C$ too is NP-hard.
+:::
+La terza riga è la ricetta pratica: per aggiungere un problema alla lista basta **una** riduzione, da un problema che c'è già. Il primo della lista, però, va conquistato senza aiuti, ed è l'argomento della [prossima lezione](unit:p-np-e-np-completezza-3).
+@ The third line is the practical recipe: to add a problem to the list **one** reduction is enough, from a problem already there. The first of the list, though, must be conquered without help, and is the subject of the [next lesson](unit:p-np-e-np-completezza-3).
+::: approfondimento Un disegno in un libro del 1979 ¦ A drawing in a book of 1979
+Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con una catena di riduzioni, che ventun problemi famosi, lo zaino, la copertura, i giri, la colorazione, erano tutti NP-completi. Problemi studiati da comunità che non si parlavano si rivelarono lo stesso. Nel $1979$ Michael Garey e David Johnson raccolsero più di trecento casi in un libro che nelle prime pagine ha una vignetta: un impiegato racconta al capo che un algoritmo veloce manca a lui e manca a tutta la fila di celebrità che ha alle spalle. È esattamente il valore pratico di una dimostrazione di NP-completezza: dice dove smettere di cercare. Oggi i problemi noti nella lista sono migliaia.
+@ In $1972$ Richard Karp took Cook's result on formulas and showed, with a chain of reductions, that twenty-one famous problems, the knapsack, the cover, the tours, the colouring, were all NP-complete. Problems studied by communities that did not talk to one another turned out to be the same one. In $1979$ Michael Garey and David Johnson gathered more than three hundred cases in a book that has a cartoon in its first pages: an employee tells the boss that a fast algorithm has escaped both him and the whole queue of celebrities behind him. It is exactly the practical value of a proof of NP-completeness: it says where to stop searching. Today the known problems on the list are thousands.
+:::
+
+# dimostrazione
+**Tre facce.** $S$ è indipendente quando nessun arco ha entrambi gli estremi in $S$, cioè quando ogni arco ha almeno un estremo fuori da $S$: è la definizione di copertura per i nodi fuori. Inoltre «fra $a$ e $b$ manca un arco in $G$» vuol dire «c'è un arco in $\overline G$»: $S$ è indipendente in $G$ quando ogni sua coppia è collegata in $\overline G$. $\square$
+@ **Three faces.** $S$ is independent when no edge has both ends in $S$, that is when every edge has at least one end outside $S$: it is the definition of cover for the nodes outside. Moreover "between $a$ and $b$ an edge is missing in $G$" means "there is an edge in $\overline G$": $S$ is independent in $G$ when every pair of it is connected in $\overline G$. $\square$
+**Uno per tutti, prima riga.** Sia $f$ la riduzione, calcolata in tempo $p(n)$, e $D$ l'algoritmo per $B$, che impiega $q(m)$ passi su ingressi lunghi $m$. Il testo di $f(x)$ è lungo al più $p(n)$, perché in $p(n)$ passi non se ne scrive di più. Il programma «calcola $f(x)$, poi usa $D$» impiega al più $p(n)+q(p(n))$ passi: un polinomio. $\square$
+@ **One for all, first line.** Let $f$ be the reduction, computed in time $p(n)$, and $D$ the algorithm for $B$, which takes $q(m)$ steps on inputs $m$ long. The text of $f(x)$ is at most $p(n)$ long, because in $p(n)$ steps no more can be written. The program "compute $f(x)$, then use $D$" takes at most $p(n)+q(p(n))$ steps: a polynomial. $\square$
+**Seconda riga.** Se $B$ è NP-completo e sta in P, ogni $A\in NP$ ha $A\le_pB$, quindi $A\in P$ per la prima riga. $\square$
+@ **Second line.** If $B$ is NP-complete and is in P, every $A\in NP$ has $A\le_pB$, so $A\in P$ by the first line. $\square$
+**Terza riga.** Per ogni $A\in NP$ si ha $A\le_pB\le_pC$, e componendo le due funzioni il tempo resta polinomiale, come sopra. $\square$
+@ **Third line.** For every $A\in NP$ we have $A\le_pB\le_pC$, and composing the two functions the time stays polynomial, as above. $\square$
+
+# esempi
+::: esempio Dalle telecamere agli inviti ¦ From the cameras to the invitations
+Il museo ha $7$ sale e ci si chiede se bastano $3$ telecamere.
+@ The museum has $7$ rooms and we ask whether $3$ cameras are enough.
+**La traduzione.** Stesso grafo, soglia $7-3=4$: esistono $4$ sale a due a due senza corridoio diretto?
+@ **The translation.** Same graph, threshold $7-3=4$: are there $4$ rooms no two of which have a direct corridor?
+**La doppia freccia.** Una copertura con al più $3$ nodi ne lascia fuori almeno $4$, indipendenti. Quattro indipendenti lasciano fuori $3$ nodi che coprono.
+@ **The double arrow.** A cover with at most $3$ nodes leaves out at least $4$, independent. Four independent ones leave out $3$ nodes that cover.
+**Il costo.** Si copia il grafo e si fa una sottrazione. I due uffici del museo possono festeggiare insieme.
+@ **The cost.** We copy the graph and do a subtraction. The two offices of the museum can celebrate together.
+:::
+::: esempio Dividere un'eredità ¦ Dividing an inheritance
+**Partizione**: dei numeri si possono dividere in due gruppi con la stessa somma? Si riduce alla [somma fissata](unit:p-np-e-np-completezza-1).
+@ **Partition**: can some numbers be divided into two groups with the same sum? It reduces to the [fixed sum](unit:p-np-e-np-completezza-1).
+**La traduzione.** Se il totale $s$ è pari, stessi numeri e obiettivo $\tfrac s2$. Se è dispari, si produce una domanda con risposta no, per esempio numeri $\{2\}$ e obiettivo $1$.
+@ **The translation.** If the total $s$ is even, the same numbers and target $\tfrac s2$. If it is odd, we produce a question whose answer is no, for example numbers $\{2\}$ and target $1$.
+**Il controllo.** Un gruppo che fa $\tfrac s2$ lascia nell'altro $s-\tfrac s2=\tfrac s2$.
+@ **The check.** A group that makes $\tfrac s2$ leaves in the other $s-\tfrac s2=\tfrac s2$.
+:::
+Il programma ha **un solo** metodo di ricerca, per gli insiemi indipendenti, e risolve con quello anche gli altri due problemi. Poi controlla le risposte provando tutto.
+@ The program has a **single** search method, for independent sets, and solves with it the other two problems too. Then it checks the answers by trying everything.
+```python Un metodo, tre problemi ¦ One method, three problems
+import random
+from itertools import combinations
+
+def ⟦indipendente¦independent⟧(n, A):
+    """⟦Il più grande insieme senza archi: un nodo con vicini si prende o si lascia.¦The largest set without edges: a node with neighbours is taken or left.⟧"""
+    def ⟦cerca¦search⟧(⟦liberi¦free⟧):
+        ⟦scelto¦picked⟧ = max(⟦liberi¦free⟧, key=lambda v: len(A[v] & ⟦liberi¦free⟧), default=None)
+        if ⟦scelto¦picked⟧ is None or not A[⟦scelto¦picked⟧] & ⟦liberi¦free⟧:
+            return ⟦liberi¦free⟧
+        ⟦senza¦without⟧ = ⟦cerca¦search⟧(⟦liberi¦free⟧ - {⟦scelto¦picked⟧})
+        ⟦con¦with_it⟧ = {⟦scelto¦picked⟧} | ⟦cerca¦search⟧(⟦liberi¦free⟧ - {⟦scelto¦picked⟧} - A[⟦scelto¦picked⟧])
+        return max(⟦senza¦without⟧, ⟦con¦with_it⟧, key=len)
+    return ⟦cerca¦search⟧(set(range(n)))
+
+def ⟦copertura¦cover⟧(n, A):
+    return set(range(n)) - ⟦indipendente¦independent⟧(n, A)
+
+def ⟦cricca¦clique⟧(n, A):
+    ⟦rovescio¦reversed_graph⟧ = [set(range(n)) - A[v] - {v} for v in range(n)]
+    return ⟦indipendente¦independent⟧(n, ⟦rovescio¦reversed_graph⟧)
+
+random.seed(1972)
+for n, p in ((8, 0.3), (9, 0.5), (10, 0.7)):
+    ⟦archi¦edges⟧ = [e for e in combinations(range(n), 2) if random.random() < p]
+    A = [{b for a, b in ⟦archi¦edges⟧ if a == v} | {a for a, b in ⟦archi¦edges⟧ if b == v} for v in range(n)]
+    ⟦gruppi¦groups⟧ = [set(g) for k in range(n + 1) for g in combinations(range(n), k)]
+    ⟦vero¦truth⟧ = (
+        max(len(g) for g in ⟦gruppi¦groups⟧ if not any({a, b} <= g for a, b in ⟦archi¦edges⟧)),
+        min(len(g) for g in ⟦gruppi¦groups⟧ if all(a in g or b in g for a, b in ⟦archi¦edges⟧)),
+        max(len(g) for g in ⟦gruppi¦groups⟧ if all(b in A[a] for a, b in combinations(sorted(g), 2))),
+    )
+    ⟦trovato¦found⟧ = tuple(len(f(n, A)) for f in (⟦indipendente¦independent⟧, ⟦copertura¦cover⟧, ⟦cricca¦clique⟧))
+    print(n, "⟦nodi¦nodes⟧,", len(⟦archi¦edges⟧), "⟦archi¦edges⟧:", ⟦trovato¦found⟧, ⟦trovato¦found⟧ == ⟦vero¦truth⟧)
+>>> uscita
+⟦8 nodi, 14 archi: (4, 4, 3) True¦8 nodes, 14 edges: (4, 4, 3) True⟧
+⟦9 nodi, 15 archi: (4, 5, 3) True¦9 nodes, 15 edges: (4, 5, 3) True⟧
+⟦10 nodi, 33 archi: (3, 7, 4) True¦10 nodes, 33 edges: (3, 7, 4) True⟧
+```
+I primi due numeri di ogni terna sommano al numero dei nodi: è la prima equivalenza, letta sui dati.
+@ The first two numbers of every triple add up to the number of nodes: it is the first equivalence, read on the data.
+
+# errori
+::: errore Ridurre dal problema nuovo a quello difficile ¦ Reducing from the new problem to the hard one
+Mostra che il nuovo è al più difficile quanto l'altro. Per dire che è **almeno** altrettanto difficile la freccia parte dal problema NP-completo noto e arriva al nuovo.
+@ It shows that the new one is at most as hard as the other. To say that it is **at least** as hard the arrow starts from the known NP-complete problem and arrives at the new one.
+:::
+::: errore Dimenticare metà della doppia freccia ¦ Forgetting half of the double arrow
+Trasformare soluzioni in soluzioni è metà del lavoro. Bisogna anche mostrare che, quando la domanda tradotta ha risposta sì, l'aveva anche quella di partenza.
+@ Turning solutions into solutions is half the work. We must also show that, when the translated question has answer yes, the starting one had it too.
+:::
+::: errore Credere che le tre facce si approssimino ugualmente ¦ Believing that the three faces are approximated equally well
+Una copertura grande al più il **doppio** della migliore si trova subito. Per gli insiemi indipendenti nessuna garanzia simile è possibile, se $P\ne NP$. Con $100$ nodi, coperture da $49$ e da $98$ lasciano fuori $51$ e $2$ nodi: un fattore due è diventato venticinque.
+@ A cover at most **twice** as large as the best is found at once. For independent sets no such guarantee is possible, if $P\ne NP$. With $100$ nodes, covers of $49$ and of $98$ leave out $51$ and $2$ nodes: a factor of two has become twenty-five.
+:::
+
+# esercizi
+::: esercizio Le tre risposte su un ciclo ¦ The three answers on a cycle [base]
+In un ciclo di $5$ nodi trova la dimensione del più grande insieme indipendente, della più piccola copertura, della più grande cricca. E in un ciclo di $6$?
+@ In a cycle of $5$ nodes find the size of the largest independent set, of the smallest cover, of the largest clique. And in a cycle of $6$?
+>>> soluzione
+**Cinque.** Indipendente: $2$. Copertura: $5-2=3$. Cricca: $2$, un arco.
+@ **Five.** Independent: $2$. Cover: $5-2=3$. Clique: $2$, an edge.
+---
+**Sei.** Un nodo sì e uno no: $3$. Copertura $3$. Cricca $2$.
+@ **Six.** Every other node: $3$. Cover $3$. Clique $2$.
+:::
+::: esercizio Il verso giusto ¦ The right direction [base]
+Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\le_pY$ oppure $Y\le_pX$? E quale segue dal solo fatto che $Y\in NP$?
+@ You know that $X$ is NP-complete. Which statement proves that $Y$ is NP-hard: $X\le_pY$ or $Y\le_pX$? And which follows from the mere fact that $Y\in NP$?
+>>> soluzione
+**NP-arduo.** $X\le_pY$: chi risolve $Y$ risolve $X$, e quindi tutto NP.
+@ **NP-hard.** $X\le_pY$: whoever solves $Y$ solves $X$, and hence all of NP.
+---
+**Dal solo stare in NP.** $Y\le_pX$, perché a un problema NP-completo si riduce ogni problema di NP.
+@ **From merely being in NP.** $Y\le_pX$, because every problem of NP reduces to an NP-complete problem.
+:::
+::: esercizio Dalla cricca a un sottografo ¦ From the clique to a subgraph [medio]
+**Sottografo**: dati due grafi $G$ e $M$, dentro $G$ c'è una copia di $M$ (nodi diversi, con almeno gli archi di $M$)? Dimostra che è NP-completo, sapendo che la cricca lo è.
+@ **Subgraph**: given two graphs $G$ and $M$, is there a copy of $M$ inside $G$ (different nodes, with at least the edges of $M$)? Prove that it is NP-complete, knowing that clique is.
+>>> soluzione
+**In NP.** Certificato: a quale nodo di $G$ corrisponde ogni nodo di $M$. Si controllano gli archi.
+@ **In NP.** Certificate: to which node of $G$ each node of $M$ corresponds. We check the edges.
+---
+**La riduzione.** Dalla domanda «$G$ ha una cricca di $k$ nodi?» si passa a $\langle G,M\rangle$, con $M$ il grafo di $k$ nodi collegati tutti fra loro. Si costruisce in tempo $k^2$.
+@ **The reduction.** From the question "does $G$ have a clique of $k$ nodes?" we pass to $\langle G,M\rangle$, with $M$ the graph of $k$ nodes all connected to one another. It is built in time $k^2$.
+---
+**La doppia freccia.** Una copia di $M$ in $G$ è una cricca di $k$ nodi, e viceversa.
+@ **The double arrow.** A copy of $M$ in $G$ is a clique of $k$ nodes, and vice versa.
+:::
+::: esercizio Il doppio, senza fatica ¦ Twice as much, effortlessly [medio]
+Finché resta un arco scoperto, prendi **entrambi** i suoi estremi. Dimostra che la copertura ottenuta ha al più il doppio dei nodi della migliore.
+@ While an uncovered edge remains, take **both** its ends. Prove that the cover obtained has at most twice as many nodes as the best.
+>>> soluzione
+**Gli archi scelti.** Due archi scelti in momenti diversi sono senza estremi in comune: il secondo era scoperto. Siano $m$: la copertura ha $2m$ nodi.
+@ **The chosen edges.** Two edges chosen at different moments have no ends in common: the second was uncovered. Let them be $m$: the cover has $2m$ nodes.
+---
+**Il limite.** Qualunque copertura deve toccare ciascuno di quegli $m$ archi, e un nodo ne tocca al più uno: servono almeno $m$ nodi.
+@ **The limit.** Any cover must touch each of those $m$ edges, and a node touches at most one: at least $m$ nodes are needed.
+---
+**Il rapporto.** $2m\le2\cdot OPT$. $\square$
+@ **The ratio.** $2m\le2\cdot OPT$. $\square$
+:::
+::: esercizio Dalla somma fissata alla partizione ¦ From the fixed sum to partition [avanzato]
+Riduci la somma fissata (numeri positivi $a_1,\dots,a_n$, obiettivo $T$, totale $s\ge T$) alla partizione, aggiungendo due numeri. Dimostra la doppia freccia.
+@ Reduce the fixed sum (positive numbers $a_1,\dots,a_n$, target $T$, total $s\ge T$) to partition, adding two numbers. Prove the double arrow.
+>>> soluzione
+**I due numeri.** $u=2s-T$ e $v=s+T$. Il nuovo totale è $s+2s-T+s+T=4s$: ogni gruppo deve fare $2s$.
+@ **The two numbers.** $u=2s-T$ and $v=s+T$. The new total is $s+2s-T+s+T=4s$: every group must make $2s$.
+---
+**Se la somma T esiste.** Quei numeri con $u$ fanno $T+2s-T=2s$. Gli altri con $v$ fanno $s-T+s+T=2s$.
+@ **If the sum T exists.** Those numbers with $u$ make $T+2s-T=2s$. The others with $v$ make $s-T+s+T=2s$.
+---
+**Se la partizione esiste.** $u+v=3s>2s$: stanno in gruppi diversi. Nel gruppo di $u$ gli altri numeri fanno $2s-(2s-T)=T$. $\square$
+@ **If the partition exists.** $u+v=3s>2s$: they are in different groups. In the group of $u$ the other numbers make $2s-(2s-T)=T$. $\square$
+:::
+
+# domande
+::: domanda Il museo e la cena ¦ The museum and the dinner
+Qualcuno trova un algoritmo polinomiale per la copertura di un grafo. Che cosa segue?
+@ Someone finds a polynomial algorithm for the cover of a graph. What follows?
+( ) Che i problemi indecidibili diventano decidibili. | Restano fuori: NP contiene soltanto problemi decidibili.
+@ That undecidable problems become decidable. | They stay out: NP contains only decidable problems.
+( ) Che anche l'insieme indipendente è veloce, e nient'altro. | La copertura è NP-completa: segue molto di più.
+@ That independent set is fast too, and nothing else. | Cover is NP-complete: much more follows.
+(x) Che ogni problema di NP è in P. | Ognuno si riduce alla copertura.
+@ That every problem of NP is in P. | Each one reduces to cover.
+:::
+::: domanda Che cosa si chiede alla traduzione ¦ What is asked of the translation
+Quali condizioni deve rispettare $f$ perché sia $A\le_pB$?
+@ Which conditions must $f$ respect for $A\le_pB$?
+(x) Conservare la risposta in entrambi i versi e calcolarsi in tempo polinomiale. | Sono le due parti della definizione.
+@ To preserve the answer in both directions and be computed in polynomial time. | They are the two parts of the definition.
+( ) Trasformare soltanto i sì in sì. | Anche i no devono diventare no.
+@ To turn only the yes into yes. | The no must become no as well.
+( ) Essere invertibile. | Può mandare domande diverse nella stessa.
+@ To be invertible. | It can send different questions to the same one.
+:::
+::: domanda A che serve sapere che è NP-completo ¦ What knowing it is NP-complete is for
+Il tuo capo ti chiede un metodo veloce ed esatto per un problema, e tu dimostri che è NP-completo. Che cosa gli hai detto?
+@ Your boss asks you for a fast and exact method for a problem, and you prove that it is NP-complete. What have you told them?
+( ) Che ogni caso concreto del problema è intrattabile. | Molti casi reali si risolvono bene.
+@ That every concrete case of the problem is intractable. | Many real cases are solved well.
+( ) Che il metodo è impossibile. | Nessuno lo ha dimostrato: dipende da P e NP.
+@ That the method is impossible. | Nobody has proved it: it depends on P and NP.
+(x) Che trovarlo risolverebbe anche migliaia di altri problemi su cui si cerca da decenni. | Conviene accontentarsi di qualcosa di meno.
+@ That finding it would also solve thousands of other problems on which people have been searching for decades. | It is wiser to settle for something less.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Insieme indipendente, copertura e cricca sono la stessa domanda, vista da tre lati.
+@ Independent set, vertex cover and clique are the same question, seen from three sides.
+- Una riduzione polinomiale trasporta algoritmi veloci all'indietro e difficoltà in avanti.
+@ A polynomial reduction transports fast algorithms backwards and difficulty forwards.
+- Un problema NP-completo sta in NP e riceve riduzioni da ogni problema di NP.
+@ An NP-complete problem is in NP and receives reductions from every problem of NP.
+- Risolverne uno in fretta vorrebbe dire $P=NP$.
+@ Solving one of them quickly would mean $P=NP$.
+:::
+**Prima di questa lezione**: [Facile da controllare](unit:p-np-e-np-completezza-1), [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3).
+@ **Before this lesson**: [Easy to check](unit:p-np-e-np-completezza-1), [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3).
+**Dopo questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
+@ **After this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
+**Per approfondire**: M. R. Garey, D. S. Johnson, *Computers and Intractability*, 1979; R. M. Karp, *Reducibility among Combinatorial Problems*, 1972.
+@ **Further reading**: M. R. Garey, D. S. Johnson, *Computers and Intractability*, 1979; R. M. Karp, *Reducibility among Combinatorial Problems*, 1972.

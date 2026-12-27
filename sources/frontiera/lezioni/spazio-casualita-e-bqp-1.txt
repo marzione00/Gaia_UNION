@@ -1,0 +1,281 @@
+unit: spazio-casualita-e-bqp-1
+titolo: Contare le caselle ¦ Counting the cells
+sottotitolo: Il tempo passa una volta sola, la memoria si cancella e si riusa. Per questo vale molto di più ¦ Time goes by only once, memory is wiped and reused. This is why it is worth much more
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tutte le partite di tris ¦ All the games of noughts and crosses
+Vuoi sapere se a tris chi comincia può sempre vincere. Decidi di guardare **tutte** le partite possibili: sono $255\,168$. Un amico ti offre un magazzino di fogli per scriverle. Ti servono davvero? E se il gioco fosse più grande, e le partite un miliardo di miliardi?
+@ You want to know whether at noughts and crosses the first player can always win. You decide to look at **all** the possible games: there are $255\,168$. A friend offers you a warehouse of paper to write them on. Do you really need it? And if the game were larger, and the games a billion billion?
+:::
+Finora abbiamo misurato gli algoritmi in passi. Qui li misuriamo in **caselle**: quanta memoria usano, contando ogni casella una volta sola, anche se viene riscritta mille volte.
+@ So far we have measured algorithms in steps. Here we measure them in **cells**: how much memory they use, counting every cell only once, even if it is rewritten a thousand times.
+
+# idea
+::: idea La lavagna e il calendario ¦ The blackboard and the calendar
+Un giorno passato si strappa dal calendario, e quel foglio non serve più. Una lavagna si cancella e si riusa domani, per tutto l'anno. Con una lavagna piccola e molta pazienza si fanno conti lunghissimi, perché ogni riga serve tante volte. Per guardare tutte le partite di tris basta ricordare **quella in corso**, al più nove mosse: quando finisce, si cancella l'ultima mossa e si prova la seguente.
+@ A day gone by is torn off the calendar, and that sheet is of no more use. A blackboard is wiped and reused tomorrow, all year round. With a small blackboard and much patience very long calculations are done, because every line serves many times. To look at all the games of noughts and crosses it is enough to remember **the one in progress**, at most nine moves: when it ends, we rub out the last move and try the next.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La lavagna piccola fa perdere tempo, perché si rifanno conti già cancellati. Memoria e tempo si scambiano, e chi progetta sceglie il punto.
+@ A small blackboard wastes time, because calculations already wiped are done again. Memory and time are traded, and the designer chooses the point.
+- Una lavagna finita ammette un numero finito di disegni. Prima o poi se ne ripete uno, e da lì il conto gira in tondo: anche la pazienza ha un limite.
+@ A finite blackboard admits a finite number of drawings. Sooner or later one is repeated, and from there the calculation goes round in circles: patience too has a limit.
+
+# esperimento
+::: previsione L'ordine delle scelte ¦ The order of the choices
+Anna vuole che $x$ e $y$ siano uguali, Bruno che siano diverse. Ognuno sceglie il valore di una delle due. Chi vince?
+@ Anna wants $x$ and $y$ to be equal, Bruno wants them different. Each chooses the value of one of the two. Who wins?
+( ) Sempre Anna.
+@ Always Anna.
+( ) Sempre Bruno.
+@ Always Bruno.
+( ) Chi sceglie per primo.
+@ Whoever chooses first.
+(x) Chi sceglie per ultimo.
+@ Whoever chooses last.
+>>> esito
+Chi arriva secondo vede il valore dell'altro e si regola. «Per ogni $y$ esiste $x$» è vero, «esiste $x$ per ogni $y$» è falso: la formula è la stessa, e cambia soltanto l'ordine dei quantificatori.
+@ Whoever comes second sees the other's value and acts accordingly. "For every $y$ there is $x$" is true, "there is $x$ for every $y$" is false: the formula is the same, and only the order of the quantifiers changes.
+:::
+::: laboratorio classi
+{"vista":"gioco","scelte":[{"nome":"⟦tre turni, vince il falso¦three turns, false wins⟧","formula":"(x | y) & (!x | z) & (y | !z)","ordine":[["E","x"],["A","y"],["E","z"]]},{"nome":"⟦tre turni, vince il vero¦three turns, true wins⟧","formula":"(x | !y) & (y | z) & (!y | !z)","ordine":[["E","x"],["A","y"],["E","z"]]},{"nome":"⟦per ogni y esiste x¦for every y there is x⟧","formula":"x <-> y","ordine":[["A","y"],["E","x"]]},{"nome":"⟦esiste x per ogni y¦there is x for every y⟧","formula":"x <-> y","ordine":[["E","x"],["A","y"]]}],"passo":0}
+---
+Avanza un passo alla volta e guarda i due contatori: i finali visti crescono, i valori da ricordare restano pochi. Quanti sarebbero, con venti turni?
+@ Go forward one step at a time and watch the two counters: the endings seen grow, the values to remember stay few. How many would there be, with twenty turns?
+:::
+
+# formalismo
+La **memoria** usata da una macchina è il numero di caselle in cui scrive. L'ingresso si può rileggere quante volte si vuole, e le sue caselle restano fuori dal conto.
+@ The **memory** used by a machine is the number of cells in which it writes. The input can be read again as often as we like, and its cells stay out of the count.
+::: definizione PSPACE e L ¦ PSPACE and L
+**PSPACE** raccoglie i problemi che si decidono con una memoria limitata da un polinomio in $n$, senza limiti di tempo. **L** raccoglie quelli per cui bastano $c\log n$ caselle.
+@ **PSPACE** gathers the problems decided with a memory limited by a polynomial in $n$, with no limit on time. **L** gathers those for which $c\log n$ cells are enough.
+:::
+Con $c\log n$ caselle si tiene un numero fisso di **posizioni** nell'ingresso: alcuni segnalibri, e nient'altro.
+@ With $c\log n$ cells we keep a fixed number of **positions** in the input: a few bookmarks, and nothing else.
+::: legge Tempo e spazio ¦ Time and space
+In $t$ passi si scrivono al più $t$ caselle. Con $s\ge\log n$ caselle, un calcolo che si ferma dura al più $2^{cs}$ passi. Quindi
+@ In $t$ steps at most $t$ cells are written. With $s\ge\log n$ cells, a computation that halts lasts at most $2^{cs}$ steps. Hence
+$$L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP.$$
+:::
+::: lettura Quanti disegni ha una lavagna ¦ How many drawings a blackboard has
+{{fig:lavagna}}
+---
+$$\text{⟦situazioni¦situations⟧}=\parte{q}{|Q|}\cdot\parte{p}{s}\cdot\parte{c}{2^{s}}$$
+[q] $|Q|$ : gli stati della macchina
+@ the states of the machine
+[p] $s$ : i posti in cui può stare la testina
+@ the places where the head can be
+[c] $2^s$ : i contenuti possibili di $s$ caselle con due simboli
+@ the possible contents of $s$ cells with two symbols
+:::
+::: definizione Formule con quantificatori ¦ Formulas with quantifiers
+Una formula come $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, senza variabili libere, è vera o falsa. Il problema **TQBF** chiede quale dei due casi vale.
+@ A formula such as $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, with no free variables, is true or false. The **TQBF** problem asks which of the two cases holds.
+:::
+::: legge Il gioco completo ¦ The complete game
+TQBF è **PSPACE-completo**: sta in PSPACE, e ogni problema di PSPACE vi si riduce in tempo polinomiale.
+@ TQBF is **PSPACE-complete**: it is in PSPACE, and every problem of PSPACE reduces to it in polynomial time.
+:::
+Il certificato di SAT è un elenco di valori. Per un gioco serve una **strategia**, cioè una risposta a ogni mossa dell'altro, e scriverla per intero può richiedere uno spazio enorme. È la ragione per cui si pensa che PSPACE sia più grande di NP. Nessuno lo ha dimostrato: è aperto persino se sia diversa da P.
+@ The certificate of SAT is a list of values. For a game we need a **strategy**, that is an answer to every move of the other, and writing it in full can take an enormous space. This is why PSPACE is thought to be larger than NP. Nobody has proved it: it is open even whether it differs from P.
+::: approfondimento Il gioco delle città ¦ The game of cities
+Uno dice «Napoli», l'altro deve dire una città che cominci con I, e così via senza ripetizioni; perde chi resta senza parole. Su un atlante qualunque, sapere chi vince è un problema PSPACE-completo, come lo sono le versioni ingrandite di molti giochi da tavolo. Il legame fra tempo e memoria ha avuto una sorpresa recente. Dal $1975$ si sapeva risparmiare soltanto un pochino di memoria rispetto al tempo. Nel $2025$ Ryan Williams ha dimostrato che ogni calcolo di $t$ passi, su una macchina a più nastri, si può rifare con circa $\sqrt{t\log t}$ caselle: un conto da un milione di passi, con poche migliaia. La memoria è ancora più preziosa di quanto si credesse.
+@ One says "Naples", the other must say a city beginning with S, and so on without repetitions; whoever is left without words loses. On an arbitrary atlas, knowing who wins is a PSPACE-complete problem, as are the enlarged versions of many board games. The link between time and memory has had a recent surprise. Since $1975$ it had been known how to save only a little memory with respect to time. In $2025$ Ryan Williams proved that every computation of $t$ steps, on a machine with several tapes, can be redone with about $\sqrt{t\log t}$ cells: a calculation of a million steps, with a few thousand. Memory is even more precious than was believed.
+:::
+
+# dimostrazione
+**Dallo spazio al tempo.** La situazione di una macchina è descritta dallo stato, dal posto delle testine e dal contenuto delle $s$ caselle. Sono al più $|Q|\cdot n\cdot s\cdot k^{s}$, con $k$ simboli, cioè al più $2^{cs}$ se $s\ge\log n$. Se una situazione si ripete, il calcolo prosegue nello stesso modo e gira per sempre. Un calcolo che si ferma attraversa quindi situazioni tutte diverse. $\square$
+@ **From space to time.** The situation of a machine is described by the state, the place of the heads and the content of the $s$ cells. They are at most $|Q|\cdot n\cdot s\cdot k^{s}$, with $k$ symbols, that is at most $2^{cs}$ if $s\ge\log n$. If a situation is repeated, the computation goes on in the same way and runs in circles forever. So a computation that halts goes through situations that are all different. $\square$
+**$NP\subseteq PSPACE$.** Si provano i certificati uno alla volta, nello stesso posto: si scrive il primo, si fa lavorare il verificatore, si cancella tutto, si scrive il secondo. Il tempo è esponenziale, la memoria è quella di **una** prova. $\square$
+@ **$NP\subseteq PSPACE$.** We try the certificates one at a time, in the same place: we write the first, let the verifier work, wipe everything, write the second. The time is exponential, the memory is that of **one** trial. $\square$
+**TQBF sta in PSPACE.** Per $\exists x\,\psi$ si calcola $\psi$ con $x$ vera, si annota la risposta in un bit, si cancella il resto, e si calcola con $x$ falsa. La profondità è il numero $n$ di variabili, e a ogni livello si ricordano un valore e un bit. $\square$
+@ **TQBF is in PSPACE.** For $\exists x\,\psi$ we compute $\psi$ with $x$ true, note the answer in one bit, wipe the rest, and compute with $x$ false. The depth is the number $n$ of variables, and at each level we remember a value and a bit. $\square$
+**Ogni problema di PSPACE si riduce a TQBF, l'idea.** Come nel teorema di Cook e Levin, una situazione della macchina si descrive con un numero polinomiale di variabili. Sia $R_i(a,b)$ la frase «da $a$ si arriva a $b$ in al più $2^i$ passi». Passando per una situazione $m$ a metà strada si avrebbe $R_i(a,b)=\exists m\,\bigl(R_{i-1}(a,m)\land R_{i-1}(m,b)\bigr)$, che raddoppia di lunghezza a ogni livello. Un «per ogni» evita la doppia copia:
+@ **Every problem of PSPACE reduces to TQBF, the idea.** As in the theorem of Cook and Levin, a situation of the machine is described with a polynomial number of variables. Let $R_i(a,b)$ be the statement "from $a$ we reach $b$ in at most $2^i$ steps". Going through a situation $m$ half-way we would have $R_i(a,b)=\exists m\,\bigl(R_{i-1}(a,m)\land R_{i-1}(m,b)\bigr)$, which doubles in length at every level. A "for every" avoids the double copy:
+$$R_i(a,b)=\exists m\;\forall (u,v)\in\{(a,m),(m,b)\}\;\;R_{i-1}(u,v).$$
+Ora ogni livello **aggiunge** una lunghezza fissa. Bastano $cs$ livelli per arrivare a $2^{cs}$ passi, e la formula resta polinomiale. $\square$
+@ Now every level **adds** a fixed length. $cs$ levels are enough to reach $2^{cs}$ steps, and the formula stays polynomial. $\square$
+
+# esempi
+::: esempio Tre segnalibri per una parola ¦ Three bookmarks for a word
+**Il problema.** Decidere se una parola lunga $n$ è palindroma usando memoria logaritmica.
+@ **The problem.** Deciding whether a word $n$ long is a palindrome using logarithmic memory.
+**La memoria.** Un contatore $i$ da $1$ a $n$, e un simbolo. Il posto simmetrico $n+1-i$ si ricava spostandosi e contando, con un secondo contatore.
+@ **The memory.** A counter $i$ from $1$ to $n$, and one symbol. The symmetric place $n+1-i$ is found by moving and counting, with a second counter.
+**Il conto.** Per una parola di un milione di lettere ogni contatore chiede $20$ bit: una cinquantina di bit in tutto, contro il milione di lettere che servirebbe a ricopiarla.
+@ **The count.** For a word of a million letters every counter asks for $20$ bits: about fifty bits in all, against the million letters needed to copy it.
+**Il prezzo.** Per ogni $i$ si attraversa la parola: circa $n^2$ passi al posto di $n$.
+@ **The price.** For every $i$ we cross the word: about $n^2$ steps in place of $n$.
+:::
+Il programma risolve il tris nei due modi: rifacendo ogni volta i conti, oppure segnando ogni posizione già studiata.
+@ The program solves noughts and crosses in the two ways: redoing the calculations each time, or writing down every position already studied.
+```python Memoria o tempo ¦ Memory or time
+⟦FILE¦LINES⟧ = ((0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6))
+
+def ⟦gioca¦play⟧(⟦griglia¦grid⟧, ⟦turno¦turn⟧, ⟦quaderno¦notebook⟧=None):
+    """⟦Chi vince se entrambi giocano bene: +1 la X, 0 nessuno, -1 la O.¦Who wins if both play well: +1 for X, 0 nobody, -1 for O.⟧"""
+    ⟦chiave¦key⟧ = "".join(⟦griglia¦grid⟧)
+    if ⟦quaderno¦notebook⟧ is not None and ⟦chiave¦key⟧ in ⟦quaderno¦notebook⟧:
+        return ⟦quaderno¦notebook⟧[⟦chiave¦key⟧]
+    ⟦conti¦counts⟧["⟦posizioni¦positions⟧"] += 1
+    ⟦conti¦counts⟧["⟦memoria¦memory⟧"] = max(⟦conti¦counts⟧["⟦memoria¦memory⟧"], 9 - ⟦chiave¦key⟧.count("."))
+    ⟦altro¦other⟧ = "O" if ⟦turno¦turn⟧ == "X" else "X"
+    if any(all(⟦griglia¦grid⟧[k] == ⟦altro¦other⟧ for k in ⟦fila¦line⟧) for ⟦fila¦line⟧ in ⟦FILE¦LINES⟧):
+        ⟦esito¦result⟧ = 1 if ⟦altro¦other⟧ == "X" else -1
+        ⟦conti¦counts⟧["⟦partite¦games⟧"] += 1
+    elif "." not in ⟦griglia¦grid⟧:
+        ⟦esito¦result⟧ = 0
+        ⟦conti¦counts⟧["⟦partite¦games⟧"] += 1
+    else:
+        ⟦esiti¦results⟧ = []
+        for k in range(9):
+            if ⟦griglia¦grid⟧[k] == ".":
+                ⟦griglia¦grid⟧[k] = ⟦turno¦turn⟧
+                ⟦esiti¦results⟧.append(⟦gioca¦play⟧(⟦griglia¦grid⟧, ⟦altro¦other⟧, ⟦quaderno¦notebook⟧))
+                ⟦griglia¦grid⟧[k] = "."
+        ⟦esito¦result⟧ = max(⟦esiti¦results⟧) if ⟦turno¦turn⟧ == "X" else min(⟦esiti¦results⟧)
+    if ⟦quaderno¦notebook⟧ is not None:
+        ⟦quaderno¦notebook⟧[⟦chiave¦key⟧] = ⟦esito¦result⟧
+    return ⟦esito¦result⟧
+
+⟦conti¦counts⟧ = {"⟦posizioni¦positions⟧": 0, "⟦partite¦games⟧": 0, "⟦memoria¦memory⟧": 0}
+print("⟦esito¦result⟧:", ⟦gioca¦play⟧(["."] * 9, "X"), ⟦conti¦counts⟧)
+⟦conti¦counts⟧ = {"⟦posizioni¦positions⟧": 0, "⟦partite¦games⟧": 0, "⟦memoria¦memory⟧": 0}
+⟦quaderno¦notebook⟧ = {}
+⟦esito¦result⟧ = ⟦gioca¦play⟧(["."] * 9, "X", ⟦quaderno¦notebook⟧)
+print("⟦esito¦result⟧:", ⟦esito¦result⟧, "⟦con¦with⟧", len(⟦quaderno¦notebook⟧), "⟦posizioni annotate¦positions written down⟧")
+>>> uscita
+⟦esito: 0 {'posizioni': 549946, 'partite': 255168, 'memoria': 9}¦result: 0 {'positions': 549946, 'games': 255168, 'memory': 9}⟧
+⟦esito: 0 con 5478 posizioni annotate¦result: 0 with 5478 positions written down⟧
+```
+Il tris finisce pari. Senza quaderno si visitano più di mezzo milione di posizioni ricordando nove mosse; con il quaderno se ne visitano cento volte meno, e bisogna conservarle tutte.
+@ Noughts and crosses ends in a draw. Without a notebook we visit more than half a million positions remembering nine moves; with the notebook a hundred times fewer are visited, and they must all be kept.
+
+# errori
+::: errore Contare la memoria ogni volta che si riscrive ¦ Counting memory every time it is rewritten
+Mille scritture nella stessa casella occupano una casella. Il tempo conta le scritture, lo spazio conta le caselle diverse.
+@ A thousand writes in the same cell take up one cell. Time counts the writes, space counts the different cells.
+:::
+::: errore Scambiare l'ordine dei quantificatori ¦ Swapping the order of the quantifiers
+$\forall y\,\exists x$ lascia scegliere $x$ **dopo** aver visto $y$; $\exists x\,\forall y$ chiede un solo $x$ che vada bene per tutti. La seconda frase implica la prima, e il viceversa è falso.
+@ $\forall y\,\exists x$ lets $x$ be chosen **after** seeing $y$; $\exists x\,\forall y$ asks for a single $x$ good for all. The second statement implies the first, and the converse is false.
+:::
+::: errore Credere che poca memoria voglia dire poco tempo ¦ Believing that little memory means little time
+Con $s$ bit si può contare fino a $2^s$. Venti caselle permettono un milione di passi senza mai ripetersi; cento, più passi di quanti ne farebbe qualunque calcolatore.
+@ With $s$ bits we can count up to $2^s$. Twenty cells allow a million steps without ever repeating; a hundred, more steps than any computer would make.
+:::
+
+# esercizi
+::: esercizio Prima di ripetersi ¦ Before repeating [base]
+Una macchina ha $5$ stati, un nastro di $10$ caselle e due simboli. Dopo quanti passi, al massimo, deve fermarsi o ripetersi?
+@ A machine has $5$ states, a tape of $10$ cells and two symbols. After how many steps, at most, must it halt or repeat itself?
+>>> soluzione
+**Le situazioni.** Stato, posto della testina, contenuto: $5\cdot10\cdot2^{10}=51\,200$.
+@ **The situations.** State, place of the head, content: $5\cdot10\cdot2^{10}=51\,200$.
+---
+**La conclusione.** Dopo $51\,200$ passi, se è ancora in moto, una situazione è già comparsa due volte.
+@ **The conclusion.** After $51\,200$ steps, if it is still moving, some situation has already appeared twice.
+:::
+::: esercizio Vere o false ¦ True or false [base]
+Decidi: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$; (c) $\exists y\,\forall x\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$.
+@ Decide: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$; (c) $\exists y\,\forall x\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$.
+>>> soluzione
+**(a)** Vera: basta $x$ vera.
+@ **(a)** True: $x$ true is enough.
+---
+**(b)** Vera: la formula chiede $x\ne y$, e si prende $y$ opposta a $x$.
+@ **(b)** True: the formula asks $x\ne y$, and we take $y$ opposite to $x$.
+---
+**(c)** Falsa: nessun $y$ è diverso sia da vero sia da falso.
+@ **(c)** False: no $y$ differs from both true and false.
+:::
+::: esercizio Quaranta turni ¦ Forty turns [medio]
+Una formula ha $40$ variabili con quantificatori alternati, e valutarla per valori fissati costa un miliardesimo di secondo. Quanto dura la visita completa? E con $80$ variabili? Quanti valori si ricordano?
+@ A formula has $40$ variables with alternating quantifiers, and evaluating it for fixed values costs a billionth of a second. How long does the complete visit last? And with $80$ variables? How many values are remembered?
+>>> soluzione
+**Quaranta.** $2^{40}\approx1{,}1\cdot10^{12}$ finali: $1100$ secondi, circa $18$ minuti.
+@ **Forty.** $2^{40}\approx1.1\cdot10^{12}$ endings: $1100$ seconds, about $18$ minutes.
+---
+**Ottanta.** $2^{80}\approx1{,}2\cdot10^{24}$: $1{,}2\cdot10^{15}$ secondi, circa $38$ milioni di anni.
+@ **Eighty.** $2^{80}\approx1.2\cdot10^{24}$: $1.2\cdot10^{15}$ seconds, about $38$ million years.
+---
+**La memoria.** $40$ valori e poi $80$. Raddoppia, mentre il tempo si eleva al quadrato.
+@ **The memory.** $40$ values and then $80$. It doubles, while the time is squared.
+:::
+::: esercizio Sommare con un riporto ¦ Adding with a carry [medio]
+Due numeri di $n$ cifre stanno nell'ingresso. Descrivi una macchina che scrive la somma, una cifra alla volta su un'uscita di sola scrittura, con memoria logaritmica. Quanto occupa in memoria per $n=1000$?
+@ Two numbers of $n$ digits are in the input. Describe a machine that writes the sum, one digit at a time on a write-only output, with logarithmic memory. How much memory does it take for $n=1000$?
+>>> soluzione
+**Il metodo.** Si parte dalle unità. Un contatore dice a quale cifra si è; si leggono le due cifre in quella posizione, si sommano con il riporto, si scrive la cifra e si tiene il nuovo riporto.
+@ **The method.** We start from the units. A counter says which digit we are at; we read the two digits in that position, add them with the carry, write the digit and keep the new carry.
+---
+**La memoria.** Il contatore (e uno d'aiuto per raggiungere la posizione), una cifra e il riporto: per $n=1000$ circa $10+10+4+1=25$ bit.
+@ **The memory.** The counter (and an auxiliary one to reach the position), one digit and the carry: for $n=1000$ about $10+10+4+1=25$ bits.
+:::
+::: esercizio Con memoria limitata l'arresto si decide ¦ With limited memory halting is decidable [avanzato]
+L'[arresto](unit:indecidibilita-e-riduzioni-2) è indecidibile in generale. Dimostra che è decidibile per le macchine che, su ogni ingresso lungo $n$, usano al più $n^2$ caselle.
+@ [Halting](unit:indecidibilita-e-riduzioni-2) is undecidable in general. Prove that it is decidable for the machines which, on every input $n$ long, use at most $n^2$ cells.
+>>> soluzione
+**Il limite.** Le situazioni sono al più $T=|Q|\cdot n^2\cdot k^{n^2}$, un numero che si calcola da $M$ e da $n$.
+@ **The limit.** The situations are at most $T=|Q|\cdot n^2\cdot k^{n^2}$, a number computed from $M$ and $n$.
+---
+**La procedura.** Si simula $M$ contando i passi. Se si ferma entro $T$, la risposta è sì. Se arriva al passo $T+1$, una situazione si è ripetuta: girerà per sempre, e la risposta è no.
+@ **The procedure.** We simulate $M$ counting the steps. If it halts within $T$, the answer is yes. If it reaches step $T+1$, a situation has been repeated: it will run forever, and the answer is no.
+---
+**La morale.** L'indecidibilità nasce dalla memoria **illimitata**. Un calcolatore vero ha memoria finita, quindi in teoria il suo arresto si decide; i passi da contare però sono così tanti che la teoria non aiuta. $\square$
+@ **The moral.** Undecidability comes from **unlimited** memory. A real computer has finite memory, so in theory its halting is decidable; the steps to count, however, are so many that the theory is of no help. $\square$
+:::
+
+# domande
+::: domanda Perché NP sta in PSPACE ¦ Why NP is in PSPACE
+I certificati da provare sono un numero esponenziale. Perché la memoria resta polinomiale?
+@ The certificates to try are exponentially many. Why does the memory stay polynomial?
+( ) Perché se ne provano soltanto alcuni. | Si provano tutti: è il tempo a crescere.
+@ Because only some are tried. | All of them are tried: it is time that grows.
+(x) Perché ogni prova riusa lo spazio della precedente. | Si cancella e si ricomincia.
+@ Because every trial reuses the space of the previous one. | We wipe and start again.
+( ) Perché i certificati si comprimono. | Ciascuno ha già lunghezza polinomiale, e ne basta uno per volta.
+@ Because the certificates are compressed. | Each already has polynomial length, and one at a time is enough.
+:::
+::: domanda Una strategia al posto di un elenco ¦ A strategy in place of a list
+Perché per TQBF manca un certificato breve evidente?
+@ Why is there no evident short certificate for TQBF?
+(x) Perché chi vince deve avere una risposta a ogni mossa dell'altro. | Le mosse possibili si moltiplicano a ogni turno.
+@ Because the winner must have an answer to every move of the other. | The possible moves multiply at every turn.
+( ) Perché il problema è indecidibile. | Si decide con poca memoria e molta pazienza.
+@ Because the problem is undecidable. | It is decided with little memory and much patience.
+( ) Perché la formula è più lunga. | La lunghezza è la stessa che in SAT.
+@ Because the formula is longer. | The length is the same as in SAT.
+:::
+::: domanda Una situazione che ritorna ¦ A situation that returns
+Una macchina deterministica passa due volte per la stessa situazione: stesso stato, stesse testine, stesso nastro. Che cosa succede?
+@ A deterministic machine passes twice through the same situation: same state, same heads, same tape. What happens?
+( ) Sta per fermarsi. | Se si fermasse, lo avrebbe fatto già la prima volta.
+@ It is about to halt. | If it halted, it would have done so the first time.
+( ) Dipende da quanto tempo è passato. | Il tempo trascorso è estraneo alla situazione.
+@ It depends on how much time has passed. | The time elapsed is not part of the situation.
+(x) Girerà in tondo per sempre. | Ciò che segue dipende soltanto dalla situazione, e si ripete.
+@ It will go round in circles forever. | What follows depends only on the situation, and is repeated.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La memoria si riusa, quindi con poco spazio si possono fare calcoli lunghissimi.
+@ Memory is reused, so with little space very long computations can be made.
+- Con $s$ caselle un calcolo che si ferma dura al più $2^{cs}$ passi.
+@ With $s$ cells a computation that halts lasts at most $2^{cs}$ steps.
+- $L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP$.
+@ $L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP$.
+- Dire chi vince un gioco con scelte alternate è il problema tipico di PSPACE.
+@ Saying who wins a game with alternating choices is the typical problem of PSPACE.
+:::
+**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Tirare una moneta](unit:spazio-casualita-e-bqp-2).
+@ **After this lesson**: [Tossing a coin](unit:spazio-casualita-e-bqp-2).
+**Per approfondire**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.
+@ **Further reading**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.

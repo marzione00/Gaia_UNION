@@ -1,0 +1,17 @@
+{
+ "Una somma da raggiungere": "A sum to reach",
+ "Svuota": "Clear",
+ "Prova tutte le scelte": "Try all the choices",
+ "{0} su {1}": "{0} of {1}",
+ "scelte possibili": "possible choices",
+ "scelte guardate prima di trovarla": "choices examined before finding it",
+ "scelte giuste in tutto": "right choices in all",
+ "{0} = {1}: per crederci basta rifare questa somma.": "{0} = {1}: to believe it, just redo this sum.",
+ "Provate tutte le {0} scelte: nessuna fa {1}. Una prova più corta di questa non la conosce nessuno.": "All the {0} choices tried: none makes {1}. Nobody knows a proof shorter than this.",
+ "La somma è {0}: troppo, di {1}. Togli qualcosa.": "The sum is {0}: too much, by {1}. Remove something.",
+ "La somma è {0}: mancano {1}.": "The sum is {0}: {1} missing.",
+ "Tocca i numeri per sceglierli: la somma deve fare {0}.": "Tap the numbers to choose them: the sum must make {0}.",
+ "preso": null,
+ "troppo": null,
+ "!somma": "sum"
+}

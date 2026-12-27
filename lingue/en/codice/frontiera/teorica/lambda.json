@@ -1,0 +1,20 @@
+{
+ "\\p. p FALSO VERO": null,
+ "simbolo inatteso: {0}": "unexpected symbol: {0}",
+ "dopo λ serve un nome": "after λ a name is needed",
+ "dopo i nomi serve un punto": "after the names a dot is needed",
+ "il termine finisce troppo presto": "the term ends too soon",
+ "manca una parentesi chiusa": "a closing parenthesis is missing",
+ "punto fuori posto": "misplaced dot",
+ "di troppo: {0}": "one too many: {0}",
+ "VERO": null,
+ "FALSO": null,
+ "NON": null,
+ "PIU": null,
+ "PER": null,
+ "ALLA": null,
+ "EZERO": null,
+ "COPPIA": null,
+ "PRIMO": null,
+ "SECONDO": null
+}

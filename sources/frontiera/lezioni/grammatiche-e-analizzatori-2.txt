@@ -1,0 +1,279 @@
+unit: grammatiche-e-analizzatori-2
+titolo: Due alberi, due significati ¦ Two trees, two meanings
+sottotitolo: Quando la stessa parola ha due letture, e come si scrivono regole che ne lasciano una sola ¦ When the same word has two readings, and how to write rules that leave only one
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quanto fa 8 − 4 − 2 ¦ How much is 8 − 4 − 2
+«Ho visto un uomo con il binocolo»: chi lo teneva in mano, io o lui? La frase è una, le letture sono due. A un calcolatore succede lo stesso con `8-4-2`: può valere $2$, oppure $6$, a seconda di quale sottrazione si raggruppa per prima. Fra persone il dubbio si scioglie con il buon senso. Un programma ha bisogno di una regola scritta **dentro** la grammatica. Come si riconosce una grammatica che ammette due letture, e come si corregge?
+@ "I saw a man with a telescope": who was holding it, he or I? The sentence is one, the readings are two. The same happens to a computer with `8-4-2`: it can be worth $2$, or $6$, depending on which subtraction is grouped first. Among people the doubt is settled by common sense. A program needs a rule written **inside** the grammar. How do we recognise a grammar that allows two readings, and how do we correct it?
+:::
+Nella [lezione precedente](unit:grammatiche-e-analizzatori-1) una grammatica decideva **quali** parole sono ben formate. Ora ci interessa **come** sono fatte: il significato si calcola sull'albero.
+@ In the [previous lesson](unit:grammatiche-e-analizzatori-1) a grammar decided **which** words are well formed. Now we are interested in **how** they are made: meaning is calculated on the tree.
+
+# idea
+::: idea Un mobile da montare ¦ A piece of furniture to assemble
+Due scatole contengono gli stessi pezzi nello stesso ordine: due assi, quattro viti, uno sportello. Se il foglio dice soltanto l'elenco, due persone possono montare mobili diversi. Serve il disegno, che mostra quali pezzi stanno insieme e quali si aggiungono dopo. La parola è l'elenco dei pezzi, l'**albero** è il disegno. Una grammatica **ambigua** consegna due disegni per la stessa scatola.
+@ Two boxes contain the same pieces in the same order: two boards, four screws, a door. If the sheet gives only the list, two people can assemble different pieces of furniture. The drawing is needed, showing which pieces go together and which are added later. The word is the list of the pieces, the **tree** is the drawing. An **ambiguous** grammar delivers two drawings for the same box.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un mobile montato male si vede. Un albero diverso può dare lo **stesso** risultato, come in $1+2+3$: la grammatica resta ambigua, e il difetto si nasconde.
+@ A badly assembled piece of furniture is visible. A different tree can give the **same** result, as in $1+2+3$: the grammar remains ambiguous, and the defect hides.
+- Per il mobile basta disegnare meglio. Per certi linguaggi **ogni** grammatica possibile è ambigua: il doppio disegno è nella natura delle parole.
+@ For the furniture it is enough to draw better. For certain languages **every** possible grammar is ambiguous: the double drawing is in the nature of the words.
+
+# esperimento
+::: previsione Quante letture ha una somma lunga ¦ How many readings a long sum has
+Con le regole $E\to E+E\mid E-E\mid n$, quanti alberi diversi ha un'espressione con **quattro** operazioni, come `8-4-2+1-3`?
+@ With the rules $E\to E+E\mid E-E\mid n$, how many different trees does an expression with **four** operations have, such as `8-4-2+1-3`?
+( ) Due.
+@ Two.
+( ) Quattro, uno per operazione.
+@ Four, one per operation.
+(x) Quattordici.
+@ Fourteen.
+( ) Ventiquattro, tutti gli ordini delle operazioni.
+@ Twenty-four, all the orders of the operations.
+>>> esito
+In cima all'albero sta una delle quattro operazioni, l'ultima da eseguire. Le altre si dividono a sinistra e a destra, e si ricomincia: $1\cdot5+1\cdot2+2\cdot1+5\cdot1=14$. Gli ordini sono $24$, e molti danno lo stesso albero: fare prima l'operazione a sinistra o quella a destra è indifferente quando i due pezzi sono separati.
+@ At the top of the tree lies one of the four operations, the last to be carried out. The others are divided to the left and to the right, and we start again: $1\cdot5+1\cdot2+2\cdot1+5\cdot1=14$. The orders are $24$, and many give the same tree: doing first the operation on the left or the one on the right makes no difference when the two pieces are separate.
+:::
+::: laboratorio grammatiche
+{"vista":"alberi","scelte":[{"nome":"⟦somma e prodotto¦sum and product⟧","regole":["E -> E + E | E · E | 1 | 2 | 3"],"parola":"1+2·3","valori":true},{"nome":"⟦due sottrazioni¦two subtractions⟧","regole":["E -> E - E | 8 | 4 | 2"],"parola":"8-4-2","valori":true},{"nome":"⟦regole a piani¦rules in layers⟧","regole":["E -> E + T | E - T | T","T -> T · F | F","F -> ( E ) | 1 | 2 | 3"],"parola":"1+2·3-2","valori":true},{"nome":"⟦parentesi in pari¦balanced parentheses⟧","regole":["S -> S S | ( S ) | ( )"],"parola":"()()()","valori":false}]}
+---
+Nei primi due esempi scorri gli alberi e guarda il valore. Poi scegli le regole a piani e prova parole tue, anche con le parentesi: quanti alberi trovi?
+@ In the first two examples go through the trees and look at the value. Then choose the rules in layers and try words of your own, parentheses included: how many trees do you find?
+:::
+Con le regole a piani c'è sempre un albero solo, e il valore è quello che ci si aspetta. La grammatica è più lunga, e genera **le stesse parole**.
+@ With the rules in layers there is always a single tree, and the value is the expected one. The grammar is longer, and generates **the same words**.
+
+# formalismo
+::: definizione Ambiguità ¦ Ambiguity
+Una grammatica è **ambigua** se almeno una parola del suo linguaggio ha due alberi di derivazione diversi.
+@ A grammar is **ambiguous** if at least one word of its language has two different parse trees.
+:::
+Contare gli alberi è più pratico se si fissa un ordine. Una derivazione è **sinistra** se a ogni passo sviluppa la variabile più a sinistra.
+@ Counting trees is more practical if we fix an order. A derivation is **leftmost** if at every step it expands the leftmost variable.
+::: legge Un albero, una derivazione sinistra ¦ One tree, one leftmost derivation
+Gli alberi di una parola e le sue derivazioni sinistre si corrispondono uno a uno. Quindi una grammatica è ambigua se e solo se una parola ha due derivazioni sinistre.
+@ The parse trees of a word and its leftmost derivations correspond one to one. So a grammar is ambiguous if and only if a word has two leftmost derivations.
+:::
+::: lettura Gli stessi pezzi, montati in due modi ¦ The same pieces, assembled in two ways
+{{fig:duealberi}}
+---
+$$\parte{s}{(8-4)-2=2}\qquad\text{⟦oppure¦or⟧}\qquad\parte{d}{8-(4-2)=6}$$
+[s] $(8-4)-2$ : l'operazione in basso si fa per prima: qui è quella a sinistra
+@ the operation at the bottom is done first: here it is the one on the left
+[d] $8-(4-2)$ : qui in basso c'è quella a destra, e il risultato cambia
+@ here the one on the right is at the bottom, and the result changes
+:::
+Per togliere l'ambiguità delle espressioni si decide prima che cosa si vuole. Due regole di lettura, note dalle elementari:
+@ To remove the ambiguity of expressions we first decide what we want. Two reading rules, known since primary school:
+- **precedenza**: il prodotto lega più della somma, quindi sta più in basso nell'albero;
+@ **precedence**: the product binds tighter than the sum, so it lies lower in the tree;
+- **associatività**: fra operazioni della stessa forza si raggruppa da sinistra.
+@ **associativity**: among operations of the same strength we group from the left.
+::: metodo Regole a piani ¦ Rules in layers
+1. Una variabile per ogni livello di forza: $E$ per le somme, $T$ per i prodotti, $F$ per i pezzi indivisibili.
+@ One variable for every level of strength: $E$ for sums, $T$ for products, $F$ for indivisible pieces.
+2. Ogni livello si costruisce con pezzi del livello più forte: $E\to E+T\mid E-T\mid T$, $T\to T\cdot F\mid F$.
+@ Every level is built with pieces of the stronger level: $E\to E+T\mid E-T\mid T$, $T\to T\cdot F\mid F$.
+3. La variabile che richiama sé stessa sta **a sinistra** dell'operazione, e così si raggruppa da sinistra. A destra si metterebbe per la potenza.
+@ The variable that calls itself lies **to the left** of the operation, and so we group from the left. It would go on the right for powers.
+4. Le parentesi riportano al livello più debole: $F\to(E)\mid n$.
+@ Parentheses bring us back to the weakest level: $F\to(E)\mid n$.
+:::
+Può andare peggio. Il linguaggio $\{a^ib^jc^k: i=j\text{ oppure }j=k\}$ è **ambiguo per natura**: ogni grammatica che lo genera dà due alberi a certe parole $a^nb^nc^n$. E nessun programma sa dire, davanti a una grammatica qualunque, se è ambigua: lo dimostreremo con le [riduzioni](unit:indecidibilita-e-riduzioni-3).
+@ It can get worse. The language $\{a^ib^jc^k: i=j\text{ or }j=k\}$ is **inherently ambiguous**: every grammar that generates it gives two trees to certain words $a^nb^nc^n$. And no program can say, given an arbitrary grammar, whether it is ambiguous: we shall prove it with [reductions](unit:indecidibilita-e-riduzioni-3).
+::: approfondimento L'altrimenti di nessuno ¦ Nobody's else
+Nel $1960$ il rapporto su ALGOL permetteva di scrivere: se piove, se fa freddo, prendi il cappotto, altrimenti esci in maglietta. A quale «se» appartiene l'«altrimenti»? Con il primo, chi esce con la pioggia e il caldo non riceve istruzioni; con il secondo le riceve. La grammatica dava due alberi, e se ne accorsero dopo la pubblicazione. Il C scelse una regola a voce: l'«altrimenti» va con il «se» più vicino. Python la rese visibile con i rientri, altri linguaggi con una parola che chiude. È lo stesso difetto di `8-4-2`, e costa ancora errori: chi legge si fida dell'impaginazione, il compilatore dell'albero.
+@ In $1960$ the report on ALGOL allowed one to write: if it rains, if it is cold, take your coat, else go out in a T-shirt. To which "if" does the "else" belong? With the first, whoever goes out in rain and warmth gets no instructions; with the second they do. The grammar gave two trees, and it was noticed after publication. C chose a spoken rule: the "else" goes with the nearest "if". Python made it visible with indentation, other languages with a closing word. It is the same defect as `8-4-2`, and it still costs mistakes: the reader trusts the layout, the compiler trusts the tree.
+:::
+
+# dimostrazione
+**Un albero, una derivazione sinistra.** Dato un albero, la derivazione sinistra è obbligata: la variabile da sviluppare è fissata, e la regola da usare si legge sotto di lei. Viceversa una derivazione sinistra costruisce un albero, aggiungendo a ogni passo i figli alla variabile sviluppata. Due alberi diversi differiscono per la prima volta, nell'ordine di lettura, sotto una certa variabile: lì le due derivazioni usano regole diverse, quindi sono diverse. $\square$
+@ **One tree, one leftmost derivation.** Given a tree, the leftmost derivation is forced: the variable to expand is fixed, and the rule to use is read below it. Conversely a leftmost derivation builds a tree, adding at every step the children to the expanded variable. Two different trees differ for the first time, in reading order, below a certain variable: there the two derivations use different rules, so they are different. $\square$
+::: legge Le regole a piani hanno un albero solo ¦ The rules in layers have a single tree
+La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogni parola al più un albero.
+@ The grammar $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ gives every word at most one tree.
+:::
+**Dimostrazione.** Per induzione sulla lunghezza. Sia $w$ ricavata da $E$, e guardiamo i $+$ **fuori da ogni parentesi**. Una $T$ non ne produce, perché nelle sue regole il $+$ può nascere soltanto dentro $(E)$. Se $w$ ne ha, la prima regola è $E+T$, e il $+$ mostrato è l'**ultimo** fra quelli esterni, perché a destra c'è una $T$: la divisione è obbligata, e i due pezzi, più corti, hanno un albero solo. Se manca, la prima regola è $E\to T$. Lo stesso ragionamento vale per $T$ e i prodotti. Infine $F$ si decide dal primo simbolo: una parentesi o un numero. $\square$
+@ **Proof.** By induction on the length. Let $w$ be derived from $E$, and look at the $+$ **outside every parenthesis**. A $T$ produces none: in its rules a $+$ can only be born inside $(E)$. If $w$ has some, the first rule is $E+T$, and the $+$ shown is the **last** of the outer ones, because to its right there is a $T$: the division is forced, and the two pieces, being shorter, have a single tree. If there is none, the first rule is $E\to T$. The same argument holds for $T$ and products. Finally $F$ is decided by the first symbol: a parenthesis or a number. $\square$
+
+# esempi
+::: esempio Leggere 2 · 3 + 4 · 5 con le regole a piani ¦ Reading 2 · 3 + 4 · 5 with the rules in layers
+**La prima scelta.** Fuori dalle parentesi c'è un $+$: si parte da $E\Rightarrow E+T$.
+@ **The first choice.** Outside the parentheses there is a $+$: we start from $E\Rightarrow E+T$.
+**A sinistra.** $E\Rightarrow T\Rightarrow T\cdot F\Rightarrow F\cdot F\Rightarrow2\cdot3$, che vale $6$.
+@ **On the left.** $E\Rightarrow T\Rightarrow T\cdot F\Rightarrow F\cdot F\Rightarrow2\cdot3$, worth $6$.
+**A destra.** $T\Rightarrow T\cdot F\Rightarrow^*4\cdot5$, che vale $20$.
+@ **On the right.** $T\Rightarrow T\cdot F\Rightarrow^*4\cdot5$, worth $20$.
+**In cima.** $6+20=26$. Leggere $2\cdot(3+4)\cdot5=70$ chiederebbe una $T$ con un $+$ scoperto dentro: impossibile senza parentesi.
+@ **At the top.** $6+20=26$. Reading $2\cdot(3+4)\cdot5=70$ would require a $T$ with an uncovered $+$ inside: impossible without parentheses.
+:::
+::: esempio La potenza si raggruppa da destra ¦ Powers group from the right
+Per convenzione $2^{3^2}=2^9=512$, mentre $(2^3)^2=64$. Come si scrive la regola?
+@ By convention $2^{3^2}=2^9=512$, while $(2^3)^2=64$. How do we write the rule?
+**Un piano in più.** La potenza lega più del prodotto: $T\to T\cdot P\mid P$ e $P\to F\uparrow P\mid F$.
+@ **One more layer.** The power binds tighter than the product: $T\to T\cdot P\mid P$ and $P\to F\uparrow P\mid F$.
+**Il verso.** La $P$ che si richiama sta **a destra**: in $2\uparrow3\uparrow2$ la prima $F$ è $2$, e tutto il resto, $3\uparrow2$, finisce nella $P$ sotto. Si calcola prima $3^2$.
+@ **The direction.** The $P$ that calls itself lies **on the right**: in $2\uparrow3\uparrow2$ the first $F$ is $2$, and all the rest, $3\uparrow2$, ends up in the $P$ below. We calculate $3^2$ first.
+:::
+Il programma conta gli alberi di un'espressione senza costruirli, e raccoglie tutti i valori possibili di `8-4-2+1-3`.
+@ The program counts the trees of an expression without building them, and collects all the possible values of `8-4-2+1-3`.
+```python Quanti valori può avere ¦ How many values it can have
+from functools import cache
+
+⟦pezzi¦pieces⟧ = [8, "-", 4, "-", 2, "+", 1, "-", 3]
+⟦conti¦operations⟧ = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b}
+
+@cache
+def ⟦letture¦readings⟧(i, j):
+    """⟦Quanti alberi e quali valori ha il tratto da i a j.¦How many trees and which values the stretch from i to j has.⟧"""
+    if i == j:
+        return 1, frozenset([⟦pezzi¦pieces⟧[i]])
+    ⟦quanti¦count⟧, ⟦valori¦values⟧ = 0, set()
+    for k in range(i + 1, j, 2):
+        (n, A), (m, B) = ⟦letture¦readings⟧(i, k - 1), ⟦letture¦readings⟧(k + 1, j)
+        ⟦quanti¦count⟧ += n * m
+        ⟦valori¦values⟧ |= {⟦conti¦operations⟧[⟦pezzi¦pieces⟧[k]](a, b) for a in A for b in B}
+    return ⟦quanti¦count⟧, frozenset(⟦valori¦values⟧)
+
+⟦quanti¦count⟧, ⟦valori¦values⟧ = ⟦letture¦readings⟧(0, len(⟦pezzi¦pieces⟧) - 1)
+print(⟦quanti¦count⟧, "⟦alberi, valori¦trees, values⟧", sorted(⟦valori¦values⟧))
+print("⟦da sinistra¦from the left⟧:", 8 - 4 - 2 + 1 - 3)
+for n in range(1, 11):
+    ⟦pezzi¦pieces⟧ = [1, "+"] * n + [1]
+    ⟦letture¦readings⟧.cache_clear()
+    print(⟦letture¦readings⟧(0, 2 * n)[0], end=" ")
+>>> uscita
+⟦14 alberi, valori [-2, 0, 2, 4, 8, 10]¦14 trees, values [-2, 0, 2, 4, 8, 10]⟧
+⟦da sinistra: 0¦from the left: 0⟧
+1 2 5 14 42 132 429 1430 4862 16796
+```
+Quattordici alberi, e sei valori diversi per la stessa scritta. L'ultima riga conta gli alberi al crescere delle operazioni: sono di nuovo i numeri di Catalan, che crescono quasi come $4^n$.
+@ Fourteen trees, and six different values for the same writing. The last line counts the trees as the operations grow: they are again the Catalan numbers, which grow almost like $4^n$.
+
+# errori
+::: errore Dimostrare l'ambiguità con due derivazioni qualunque ¦ Proving ambiguity with any two derivations
+$E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ e $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ sono due derivazioni dello **stesso** albero. Servono due alberi, o due derivazioni entrambe sinistre.
+@ $E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ and $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ are two derivations of the **same** tree. Two trees are needed, or two derivations that are both leftmost.
+:::
+::: errore Fidarsi di un esempio con un albero solo ¦ Trusting an example with a single tree
+La parola `1+2` ha un albero anche nella grammatica ambigua. Per dire che una grammatica è ambigua basta una parola; per dire che non lo è serve un ragionamento su tutte.
+@ The word `1+2` has one tree even in the ambiguous grammar. To say that a grammar is ambiguous one word is enough; to say that it is not, an argument about all of them is needed.
+:::
+::: errore Aggiustare con le parentesi nel testo ¦ Fixing it with parentheses in the text
+Chiedere a chi scrive di mettere sempre le parentesi cambia il **linguaggio**: `1+2+3` diventerebbe un errore. Le regole a piani lasciano le parole come sono e tolgono gli alberi di troppo.
+@ Asking the writer always to add parentheses changes the **language**: `1+2+3` would become an error. The rules in layers leave the words as they are and remove the extra trees.
+:::
+
+# esercizi
+::: esercizio Trovare il doppione ¦ Finding the duplicate [base]
+Dimostra che $S\to aS\mid Sa\mid a$ è ambigua, e scrivi una grammatica non ambigua per lo stesso linguaggio.
+@ Prove that $S\to aS\mid Sa\mid a$ is ambiguous, and write an unambiguous grammar for the same language.
+>>> soluzione
+**Due alberi.** La parola $aa$ nasce da $S\Rightarrow aS\Rightarrow aa$ e da $S\Rightarrow Sa\Rightarrow aa$: regole diverse in cima, alberi diversi.
+@ **Two trees.** The word $aa$ is born from $S\Rightarrow aS\Rightarrow aa$ and from $S\Rightarrow Sa\Rightarrow aa$: different rules at the top, different trees.
+---
+**La correzione.** Il linguaggio è $a^n$ con $n\ge1$: basta $S\to aS\mid a$.
+@ **The correction.** The language is $a^n$ with $n\ge1$: $S\to aS\mid a$ is enough.
+:::
+::: esercizio Contare gli alberi ¦ Counting the trees [base]
+Nella grammatica $E\to E+E\mid n$ quanti alberi ha una somma di quattro numeri? Elenca i raggruppamenti.
+@ In the grammar $E\to E+E\mid n$ how many trees does a sum of four numbers have? List the groupings.
+>>> soluzione
+**In cima il primo $+$.** A destra restano tre numeri, con $2$ alberi.
+@ **The first $+$ at the top.** Three numbers are left on the right, with $2$ trees.
+---
+**Gli altri casi.** Con il secondo in cima: $1\cdot1$. Con il terzo: $2$. In tutto $5$.
+@ **The other cases.** With the second at the top: $1\cdot1$. With the third: $2$. In all $5$.
+---
+**L'elenco.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
+@ **The list.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
+:::
+::: esercizio Piani per la logica ¦ Layers for logic [medio]
+Scrivi una grammatica non ambigua per formule con lettera $p$, negazione $\lnot$, congiunzione $\land$, disgiunzione $\lor$ e parentesi, dove $\lnot$ lega più di $\land$ e $\land$ più di $\lor$. Come si legge $\lnot p\lor p\land p$?
+@ Write an unambiguous grammar for formulas with letter $p$, negation $\lnot$, conjunction $\land$, disjunction $\lor$ and parentheses, where $\lnot$ binds tighter than $\land$ and $\land$ tighter than $\lor$. How is $\lnot p\lor p\land p$ read?
+>>> soluzione
+**I piani.** $D\to D\lor C\mid C$, $C\to C\land N\mid N$, $N\to\lnot N\mid(D)\mid p$.
+@ **The layers.** $D\to D\lor C\mid C$, $C\to C\land N\mid N$, $N\to\lnot N\mid(D)\mid p$.
+---
+**La lettura.** Fuori dalle parentesi c'è un $\lor$: è l'operazione in cima. A sinistra $\lnot p$, a destra $p\land p$: $(\lnot p)\lor(p\land p)$.
+@ **The reading.** Outside the parentheses there is a $\lor$: it is the operation at the top. On the left $\lnot p$, on the right $p\land p$: $(\lnot p)\lor(p\land p)$.
+:::
+::: esercizio Da destra invece che da sinistra ¦ From the right instead of the left [medio]
+Con $E\to T-E\mid T$ e $T\to n$, quanto vale `9-4-3-1`? E con $E\to E-T\mid T$?
+@ With $E\to T-E\mid T$ and $T\to n$, how much is `9-4-3-1` worth? And with $E\to E-T\mid T$?
+>>> soluzione
+**Da destra.** $9-(4-(3-1))=9-(4-2)=7$.
+@ **From the right.** $9-(4-(3-1))=9-(4-2)=7$.
+---
+**Da sinistra.** $((9-4)-3)-1=1$. Le due grammatiche hanno le stesse parole e nessuna è ambigua: danno però un albero solo **diverso**. Togliere l'ambiguità vuol dire anche scegliere quale lettura tenere.
+@ **From the left.** $((9-4)-3)-1=1$. The two grammars have the same words and neither is ambiguous: they give though a **different** single tree. Removing ambiguity also means choosing which reading to keep.
+:::
+::: esercizio La grammatica delle parentesi che raddoppia ¦ The grammar of parentheses that doubles [avanzato]
+Dimostra che $S\to SS\mid(S)\mid\varepsilon$ dà **infiniti** alberi alla parola `()`, e che $S\to(S)S\mid\varepsilon$ ne dà uno solo a ogni parola.
+@ Prove that $S\to SS\mid(S)\mid\varepsilon$ gives **infinitely many** trees to the word `()`, and that $S\to(S)S\mid\varepsilon$ gives a single one to every word.
+>>> soluzione
+**Infiniti.** Da $S\Rightarrow SS$ una delle due $S$ può sparire con $\varepsilon$. Lo si fa quante volte si vuole, e l'albero cresce mentre la parola resta `()`.
+@ **Infinitely many.** From $S\Rightarrow SS$ one of the two $S$ can vanish with $\varepsilon$. We do it as many times as we like, and the tree grows while the word stays `()`.
+---
+**Uno solo.** Se la parola è vuota, l'unica regola possibile è $\varepsilon$, perché l'altra produce parentesi. Se è piena, la regola è $(S)S$, e la chiusa mostrata deve essere quella che riporta il conto a zero per la **prima** volta: dentro $(x)$ la $x$ è in pari, quindi il conto lì dentro resta almeno a uno.
+@ **A single one.** If the word is empty, the only possible rule is $\varepsilon$, because the other produces parentheses. If it is not, the rule is $(S)S$, and the closed one shown must be the one that brings the count back to zero for the **first** time: inside $(x)$ the $x$ is balanced, so the count in there stays at least at one.
+---
+**La conclusione.** La divisione $w=(x)y$ è obbligata, e $x$ e $y$ sono più corte: per induzione hanno un albero solo. $\square$
+@ **The conclusion.** The division $w=(x)y$ is forced, and $x$ and $y$ are shorter: by induction they have a single tree. $\square$
+:::
+
+# domande
+::: domanda Quando una grammatica è ambigua ¦ When a grammar is ambiguous
+Che cosa basta mostrare per dire che una grammatica è ambigua?
+@ What is it enough to show in order to say that a grammar is ambiguous?
+( ) Che una parola ha due derivazioni. | Possono cambiare soltanto l'ordine delle sostituzioni, con lo stesso albero.
+@ That one word has two derivations. | They may change only the order of the replacements, with the same tree.
+( ) Che due parole diverse hanno lo stesso albero. | È impossibile: le foglie dell'albero sono la parola.
+@ That two different words have the same tree. | It is impossible: the leaves of the tree are the word.
+(x) Una parola con due alberi diversi. | È la definizione: ne basta una.
+@ One word with two different trees. | It is the definition: one is enough.
+:::
+::: domanda Dove mettere il prodotto ¦ Where to put the product
+Nell'albero di $1+2\cdot3$ letto nel modo abituale, dove sta il prodotto?
+@ In the tree of $1+2\cdot3$ read in the usual way, where is the product?
+( ) In cima, perché è l'operazione più forte. | Più forte vuol dire che lega i suoi pezzi per prima, quindi sta in basso.
+@ At the top, because it is the strongest operation. | Stronger means that it binds its pieces first, so it lies low.
+( ) Sullo stesso piano della somma. | Allora servirebbe un'altra regola per decidere chi viene prima.
+@ On the same level as the sum. | Then another rule would be needed to decide which comes first.
+(x) Sotto la somma, perché si calcola prima. | I valori salgono dalle foglie: chi sta in basso è pronto prima.
+@ Below the sum, because it is calculated first. | Values rise from the leaves: what is lower is ready first.
+:::
+::: domanda Il lato della ricorsione ¦ The side of the recursion
+Per la sottrazione si usa $E\to E-T\mid T$. Che cosa cambierebbe con $E\to T-E\mid T$?
+@ For subtraction we use $E\to E-T\mid T$. What would change with $E\to T-E\mid T$?
+( ) Nulla, perché entrambe hanno un albero solo. | L'albero è uno, e ha un'altra forma.
+@ Nothing, because both have a single tree. | The tree is one, and has another shape.
+( ) Il linguaggio: alcune espressioni sparirebbero. | Le parole generate sono le stesse.
+@ The language: some expressions would vanish. | The generated words are the same.
+(x) Il significato: `8-4-2` varrebbe $6$. | Si raggrupperebbe da destra, $8-(4-2)$.
+@ The meaning: `8-4-2` would be worth $6$. | We would group from the right, $8-(4-2)$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il significato si calcola sull'albero: due alberi possono voler dire due significati.
+@ Meaning is calculated on the tree: two trees may mean two meanings.
+- Una grammatica è ambigua se una parola ha due alberi, cioè due derivazioni sinistre.
+@ A grammar is ambiguous if a word has two trees, that is two leftmost derivations.
+- Con un livello per ogni forza e la ricorsione dal lato giusto, precedenza e associatività entrano nelle regole.
+@ With one level for every strength and the recursion on the right side, precedence and associativity enter the rules.
+- Certi linguaggi sono ambigui per natura, e nessun programma riconosce l'ambiguità in generale.
+@ Certain languages are ambiguous by nature, and no program recognises ambiguity in general.
+:::
+**Prima di questa lezione**: [Regole che generano frasi](unit:grammatiche-e-analizzatori-1), [La ricorsione al lavoro](unit:ricorsione-4).
+@ **Before this lesson**: [Rules that generate sentences](unit:grammatiche-e-analizzatori-1), [Recursion at work](unit:ricorsione-4).
+**Dopo questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3).
+@ **After this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3).
+**Per approfondire**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, capitolo 4.
+@ **Further reading**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, chapter 4.

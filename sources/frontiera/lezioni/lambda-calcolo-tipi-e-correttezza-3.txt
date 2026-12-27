@@ -1,0 +1,305 @@
+unit: lambda-calcolo-tipi-e-correttezza-3
+titolo: Il tipo di ogni cosa ¦ The type of everything
+sottotitolo: Un'etichetta su ogni pezzo di programma, dedotta da sola, che impedisce di infilare la spina sbagliata ¦ A label on every piece of a program, deduced automatically, that stops the wrong plug from going in
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Fermo alle tre di notte ¦ Stopped at three in the morning
+Un programma controlla le prenotazioni di un albergo da undici mesi. Una notte si ferma: in un ramo mai percorso prima, qualcuno aveva sommato il **nome** di un cliente al numero delle notti. L'errore era lì dal primo giorno, scritto in chiaro. Per trovarlo si è dovuto aspettare che succedesse. Si poteva scoprirlo **senza eseguire** il programma?
+@ A program has been checking a hotel's bookings for eleven months. One night it stops: in a branch never taken before, someone had added a guest's **name** to the number of nights. The mistake had been there since the first day, written in plain sight. To find it people had to wait for it to happen. Could it have been discovered **without running** the program?
+:::
+Sapere che cosa **farà** un programma è impossibile in generale, come dice il [teorema di Rice](unit:indecidibilita-e-riduzioni-3). Sapere che **forma** hanno i suoi pezzi è molto più facile, e basta a escludere un'intera famiglia di guasti.
+@ Knowing what a program **will do** is impossible in general, as [Rice's theorem](unit:indecidibilita-e-riduzioni-3) says. Knowing what **shape** its pieces have is much easier, and is enough to rule out a whole family of faults.
+
+# idea
+::: idea Spine e prese ¦ Plugs and sockets
+Ogni funzione è una scatola con una presa per l'ingresso e una spina in uscita, e ogni forma ha un nome: numero, vero o falso, testo. Una scatola «numero → vero o falso», come «è pari?», accetta l'uscita di «aggiungi uno», che è «numero → numero». Il contrario non entra. Per accorgersene basta guardare le forme, prima di accendere la corrente. Il **tipo** è il nome della forma.
+@ Every function is a box with a socket for the input and a plug at the output, and every shape has a name: number, true or false, text. A box "number → true or false", such as "is it even?", accepts the output of "add one", which is "number → number". The other way round it will not fit. To notice this it is enough to look at the shapes, before switching on the current. The **type** is the name of the shape.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una presa ha una forma decisa in fabbrica. Una funzione come $\lambda x.\,x$ si adatta a **ogni** forma, purché entrata e uscita siano uguali: il suo tipo contiene una lettera, $a\to a$.
+@ A socket has a shape decided in the factory. A function like $\lambda x.\,x$ adapts to **every** shape, provided input and output are the same: its type contains a letter, $a\to a$.
+- Una spina che entra può portare la tensione sbagliata. Il tipo garantisce che i pezzi si incastrano, e tace sul fatto che facciano la cosa giusta.
+@ A plug that fits can carry the wrong voltage. The type guarantees that the pieces fit together, and is silent on whether they do the right thing.
+
+# esperimento
+::: previsione La forma di «due volte» ¦ The shape of "twice"
+$\lambda f\,x.\;f\,(f\,x)$ riceve una funzione e la applica due volte. Che cosa si può dire di $f$, guardando soltanto il termine?
+@ $\lambda f\,x.\;f\,(f\,x)$ receives a function and applies it twice. What can be said of $f$, by looking only at the term?
+( ) Che va da numeri a numeri.
+@ That it goes from numbers to numbers.
+(x) Che la sua uscita ha la stessa forma del suo ingresso.
+@ That its output has the same shape as its input.
+( ) Niente, dipende da come la si usa.
+@ Nothing, it depends on how it is used.
+( ) Che è scritta male: una funzione si applica una volta sola.
+@ That it is badly written: a function is applied only once.
+>>> esito
+Ciò che esce da $f$ rientra in $f$: le due forme sono uguali. Il tipo è $(a\to a)\to a\to a$, dove $a$ è una forma qualunque. L'informazione era tutta nel termine.
+@ What comes out of $f$ goes back into $f$: the two shapes are equal. The type is $(a\to a)\to a\to a$, where $a$ is any shape. The information was all in the term.
+:::
+::: laboratorio lambda
+{"vista":"tipi","scelte":[{"nome":"⟦due volte¦twice⟧","termine":"\\f x. f (f x)"},{"nome":"⟦componi¦compose⟧","termine":"\\f g x. f (g x)"},{"nome":"⟦è pari il successivo?¦is the next one even?⟧","termine":"⟦\\x. pari (succ x)¦\\x. even (succ x)⟧"},{"nome":"⟦applicato a sé stesso¦applied to itself⟧","termine":"\\x. x x"}],"passo":0}
+---
+Risolvi le equazioni una alla volta. Nel quarto caso ne compare una impossibile: quale? Prova poi a scrivere un termine con un errore di forma.
+@ Solve the equations one at a time. In the fourth case an impossible one appears: which? Then try writing a term with a mistake of shape.
+:::
+
+# formalismo
+I **tipi** si costruiscono da alcuni tipi di base, come Num e Bool, e dalla freccia: $A\to B$ è il tipo delle funzioni da $A$ a $B$. La freccia si raggruppa a **destra**: $A\to B\to C$ vuol dire $A\to(B\to C)$, la funzione che riceve un $A$ e aspetta un $B$.
+@ **Types** are built from some base types, such as Num and Bool, and from the arrow: $A\to B$ is the type of the functions from $A$ to $B$. The arrow groups to the **right**: $A\to B\to C$ means $A\to(B\to C)$, the function that receives an $A$ and waits for a $B$.
+::: definizione Tre regole ¦ Three rules
+- **Variabile.** $x$ ha il tipo che le è stato assegnato.
+@ **Variable.** $x$ has the type assigned to it.
+- **Funzione.** Se, supponendo $x:A$, il corpo ha tipo $B$, allora $\lambda x.\,t:A\to B$.
+@ **Function.** If, assuming $x:A$, the body has type $B$, then $\lambda x.\,t:A\to B$.
+- **Applicazione.** Se $t:A\to B$ e $u:A$, allora $t\;u:B$.
+@ **Application.** If $t:A\to B$ and $u:A$, then $t\;u:B$.
+:::
+::: lettura Incastrare due scatole ¦ Fitting two boxes together
+{{fig:scatoletipate}}
+---
+$$\frac{t:\parte{a}{A}\to\parte{b}{B}\qquad u:\parte{a}{A}}{t\;u:\parte{b}{B}}$$
+[a] $A$ : la forma che $t$ accetta deve essere **la stessa** che $u$ offre
+@ the shape that $t$ accepts must be **the same** that $u$ offers
+[b] $B$ : ciò che esce dall'applicazione
+@ what comes out of the application
+:::
+Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione per ogni applicazione, «ciò che accetta uguale a ciò che riceve», e si risolve il sistema per sostituzione. Se due forme diverse devono coincidere, come Num e Bool, il termine è rifiutato.
+@ To **deduce** a type we give an unknown to every piece, write an equation for every application, "what it accepts equals what it receives", and solve the system by substitution. If two different shapes must coincide, like Num and Bool, the term is rejected.
+::: legge Che cosa promette un tipo ¦ What a type promises
+- **Si conserva.** Se $t:A$ e $t$ si riduce a $t'$, allora $t':A$.
+@ **It is preserved.** If $t:A$ and $t$ reduces to $t'$, then $t':A$.
+- **Si arriva.** Un termine con un tipo, ridotto in qualunque ordine, raggiunge sempre una forma normale.
+@ **It arrives.** A term with a type, reduced in any order, always reaches a normal form.
+- **Si trova.** Un algoritmo dice se un termine ha un tipo, e dà il più generale.
+@ **It is found.** An algorithm says whether a term has a type, and gives the most general one.
+:::
+La seconda promessa ha un prezzo. Se ogni termine arriva, il [termine $Y$](unit:lambda-calcolo-tipi-e-correttezza-2) è senza tipo, e con lui la ricorsione libera. I linguaggi veri la aggiungono come ingrediente a parte, e rinunciano alla garanzia di arrivare.
+@ The second promise has a price. If every term arrives, the [term $Y$](unit:lambda-calcolo-tipi-e-correttezza-2) has no type, and with it free recursion. Real languages add it as a separate ingredient, and give up the guarantee of arriving.
+::: approfondimento Un programma è una dimostrazione ¦ A program is a proof
+Leggi $A\to B$ come «se $A$ allora $B$». La regola dell'applicazione diventa: da «se $A$ allora $B$» e da $A$ si deduce $B$, il ragionamento più antico della logica. La regola della funzione è: per dimostrare «se $A$ allora $B$» supponi $A$ e ricava $B$. Haskell Curry notò la somiglianza negli anni Trenta e William Howard la completò nel $1969$. Un tipo è una frase, e un programma di quel tipo è una sua dimostrazione. Su questa idea sono costruiti gli assistenti alla dimostrazione, come Coq (oggi Rocq) e Lean, in cui verificare un teorema vuol dire controllare un tipo. Nel $1978$ Robin Milner portò la deduzione dei tipi nei linguaggi di uso comune, con uno slogan rimasto famoso: i programmi ben tipati «non possono andare storti».
+@ Read $A\to B$ as "if $A$ then $B$". The application rule becomes: from "if $A$ then $B$" and from $A$ we deduce $B$, the oldest reasoning in logic. The function rule is: to prove "if $A$ then $B$" assume $A$ and derive $B$. Haskell Curry noticed the likeness in the nineteen-thirties and William Howard completed it in $1969$. A type is a statement, and a program of that type is a proof of it. On this idea proof assistants are built, such as Coq (today Rocq) and Lean, in which verifying a theorem means checking a type. In $1978$ Robin Milner brought type deduction into languages in common use, with a slogan that has remained famous: well-typed programs "cannot go wrong".
+:::
+
+# dimostrazione
+**$\lambda x.\,x\;x$ è senza tipo.** Sia $A$ il tipo di $x$. Nell'applicazione $x\;x$ la prima $x$ deve avere tipo $A\to B$. Quindi $A=A\to B$. A destra ci sono più simboli che a sinistra, qualunque sia $A$: l'uguaglianza è impossibile. $\square$
+@ **$\lambda x.\,x\;x$ has no type.** Let $A$ be the type of $x$. In the application $x\;x$ the first $x$ must have type $A\to B$. So $A=A\to B$. On the right there are more symbols than on the left, whatever $A$ is: equality is impossible. $\square$
+**Il tipo si conserva.** Basta guardare un passo, $(\lambda x.\,t)\;u\to t[x:=u]$. Se l'intero ha tipo $B$, per la regola dell'applicazione $\lambda x.\,t:A\to B$ e $u:A$. Per la regola della funzione $t$ ha tipo $B$ supponendo $x:A$. Nella deduzione di quel tipo, ogni volta che si usa «$x$ ha tipo $A$» si mette al suo posto la deduzione di «$u$ ha tipo $A$». Si ottiene una deduzione corretta di $t[x:=u]:B$. $\square$
+@ **The type is preserved.** It is enough to look at one step, $(\lambda x.\,t)\;u\to t[x:=u]$. If the whole has type $B$, by the application rule $\lambda x.\,t:A\to B$ and $u:A$. By the function rule $t$ has type $B$ assuming $x:A$. In the deduction of that type, every time "$x$ has type $A$" is used we put in its place the deduction of "$u$ has type $A$". We obtain a correct deduction of $t[x:=u]:B$. $\square$
+**Perché esclude i guasti.** Un termine bloccato, come $\text{succ}\;\text{vero}$, è senza tipo: servirebbe $\text{Bool}=\text{Num}$. Se un programma parte con un tipo, lo conserva a ogni passo, quindi in quel punto non arriva mai. $\square$
+@ **Why it rules out faults.** A stuck term, such as $\text{succ}\;\text{true}$, has no type: it would need $\text{Bool}=\text{Num}$. If a program starts with a type, it keeps it at every step, so it never arrives at that point. $\square$
+
+# esempi
+::: esempio Dedurre a mano il tipo di S ¦ Deducing the type of S by hand
+$S=\lambda x\,y\,z.\;x\;z\;(y\;z)$.
+@ $S=\lambda x\,y\,z.\;x\;z\;(y\;z)$.
+**Le incognite.** $z:a$. Poi $y$ riceve $z$: $y:a\to b$. Infine $x$ riceve $z$ e poi $y\;z:b$, quindi $x:a\to b\to c$.
+@ **The unknowns.** $z:a$. Then $y$ receives $z$: $y:a\to b$. Finally $x$ receives $z$ and then $y\;z:b$, so $x:a\to b\to c$.
+**Il tipo.** $S:(a\to b\to c)\to(a\to b)\to a\to c$.
+@ **The type.** $S:(a\to b\to c)\to(a\to b)\to a\to c$.
+**Come frase.** «Se da $a$ segue che $b$ implica $c$, e se da $a$ segue $b$, allora da $a$ segue $c$». È una legge della logica, e $S$ ne è la dimostrazione.
+@ **As a statement.** "If from $a$ it follows that $b$ implies $c$, and if from $a$ follows $b$, then from $a$ follows $c$". It is a law of logic, and $S$ is its proof.
+:::
+Il programma deduce i tipi con il metodo delle equazioni. Le incognite sono numeri, i tipi di base testi, le frecce coppie.
+@ The program deduces types with the method of equations. The unknowns are numbers, the base types are texts, the arrows are pairs.
+```python Un piccolo deduttore di tipi ¦ A small type deducer
+from itertools import count
+
+def ⟦guarda¦look⟧(t, ⟦note¦known⟧):
+    while isinstance(t, int) and t in ⟦note¦known⟧:
+        t = ⟦note¦known⟧[t]
+    return t
+
+def ⟦contiene¦contains⟧(t, v, ⟦note¦known⟧):
+    t = ⟦guarda¦look⟧(t, ⟦note¦known⟧)
+    return t == v or isinstance(t, tuple) and any(⟦contiene¦contains⟧(s, v, ⟦note¦known⟧) for s in t)
+
+def ⟦uguaglia¦equate⟧(s, t, ⟦note¦known⟧):
+    s, t = ⟦guarda¦look⟧(s, ⟦note¦known⟧), ⟦guarda¦look⟧(t, ⟦note¦known⟧)
+    if s == t:
+        return
+    if isinstance(s, int) or isinstance(t, int):
+        v, ⟦altro¦other⟧ = (s, t) if isinstance(s, int) else (t, s)
+        if ⟦contiene¦contains⟧(⟦altro¦other⟧, v, ⟦note¦known⟧):
+            raise TypeError("⟦un tipo dentro sé stesso¦a type inside itself⟧")
+        ⟦note¦known⟧[v] = ⟦altro¦other⟧
+    elif isinstance(s, tuple) and isinstance(t, tuple):
+        ⟦uguaglia¦equate⟧(s[0], t[0], ⟦note¦known⟧)
+        ⟦uguaglia¦equate⟧(s[1], t[1], ⟦note¦known⟧)
+    else:
+        raise TypeError("⟦due forme diverse¦two different shapes⟧")
+
+def ⟦tipo¦type_of⟧(t, ⟦ambiente¦scope⟧, ⟦nuova¦fresh⟧, ⟦note¦known⟧):
+    """⟦t è un nome, ("λ", nome, corpo) oppure (funzione, argomento).¦t is a name, ("λ", name, body) or (function, argument).⟧"""
+    if isinstance(t, str):
+        return ⟦ambiente¦scope⟧[t]
+    if t[0] == "λ":
+        a = next(⟦nuova¦fresh⟧)
+        return (a, ⟦tipo¦type_of⟧(t[2], ⟦ambiente¦scope⟧ | {t[1]: a}, ⟦nuova¦fresh⟧, ⟦note¦known⟧))
+    f, b = ⟦tipo¦type_of⟧(t[0], ⟦ambiente¦scope⟧, ⟦nuova¦fresh⟧, ⟦note¦known⟧), next(⟦nuova¦fresh⟧)
+    ⟦uguaglia¦equate⟧(f, (⟦tipo¦type_of⟧(t[1], ⟦ambiente¦scope⟧, ⟦nuova¦fresh⟧, ⟦note¦known⟧), b), ⟦note¦known⟧)
+    return b
+
+def ⟦scrivi¦write⟧(t, ⟦note¦known⟧, ⟦lettere¦letters⟧):
+    t = ⟦guarda¦look⟧(t, ⟦note¦known⟧)
+    if isinstance(t, int):
+        return ⟦lettere¦letters⟧.setdefault(t, "abcdefgh"[len(⟦lettere¦letters⟧)])
+    if isinstance(t, str):
+        return t
+    ⟦da¦start⟧, a = ⟦scrivi¦write⟧(t[0], ⟦note¦known⟧, ⟦lettere¦letters⟧), ⟦scrivi¦write⟧(t[1], ⟦note¦known⟧, ⟦lettere¦letters⟧)
+    return f"({⟦da¦start⟧}) -> {a}" if isinstance(⟦guarda¦look⟧(t[0], ⟦note¦known⟧), tuple) else f"{⟦da¦start⟧} -> {a}"
+
+⟦NOTI¦BUILT_IN⟧ = {"succ": ("Num", "Num"), "⟦pari¦even⟧": ("Num", "Bool"), "zero": "Num"}
+⟦prove¦tests⟧ = {
+    "\\f x. f (f x)": ("λ", "f", ("λ", "x", ("f", ("f", "x")))),
+    "\\x y z. x z (y z)": ("λ", "x", ("λ", "y", ("λ", "z", (("x", "z"), ("y", "z"))))),
+    "\\x. ⟦pari¦even⟧ (succ x)": ("λ", "x", ("⟦pari¦even⟧", ("succ", "x"))),
+    "succ (⟦pari¦even⟧ zero)": ("succ", ("⟦pari¦even⟧", "zero")),
+    "\\x. x x": ("λ", "x", ("x", "x")),
+}
+for ⟦nome¦name⟧, t in ⟦prove¦tests⟧.items():
+    ⟦note¦known⟧ = {}
+    try:
+        print(f"{⟦nome¦name⟧:20} : {⟦scrivi¦write⟧(⟦tipo¦type_of⟧(t, ⟦NOTI¦BUILT_IN⟧, count(), ⟦note¦known⟧), ⟦note¦known⟧, {})}")
+    except TypeError as ⟦motivo¦reason⟧:
+        print(f"{⟦nome¦name⟧:20} : ⟦rifiutato¦rejected⟧, {⟦motivo¦reason⟧}")
+>>> uscita
+\f x. f (f x)        : (a -> a) -> a -> a
+\x y z. x z (y z)    : (a -> b -> c) -> (a -> b) -> a -> c
+⟦\x. pari (succ x)    : Num -> Bool¦\x. even (succ x)    : Num -> Bool⟧
+⟦succ (pari zero)     : rifiutato, due forme diverse¦succ (even zero)     : rejected, two different shapes⟧
+⟦\x. x x              : rifiutato, un tipo dentro sé stesso¦\x. x x              : rejected, a type inside itself⟧
+```
+I primi tre tipi sono i più generali possibili: ogni uso concreto si ottiene mettendo una forma al posto delle lettere. Gli ultimi due termini sono rifiutati per i due motivi che possono capitare, una forma diversa da un'altra e una forma che dovrebbe contenere sé stessa. Nei linguaggi nati senza questo controllo lo si aggiunge spesso dopo: in Python si scrivono annotazioni come `def notti(arrivo: int, partenza: int) -> int`, e un programma separato le verifica prima dell'esecuzione. Il guasto delle tre di notte sarebbe comparso sullo schermo il primo giorno.
+@ The first three types are the most general possible: every concrete use is obtained by putting a shape in place of the letters. The last two terms are rejected for the two reasons that can occur, one shape different from another and a shape that should contain itself. In languages born without this check it is often added later: in Python people write annotations such as `def nights(arrival: int, departure: int) -> int`, and a separate program verifies them before running. The fault of three in the morning would have appeared on the screen on the first day.
+
+# errori
+::: errore Credere che un programma ben tipato sia corretto ¦ Believing that a well-typed program is correct
+Somma e sottrazione hanno lo stesso tipo, $\text{Num}\to\text{Num}\to\text{Num}$. Il tipo esclude gli incastri impossibili; per sapere che il risultato è quello voluto serve una [dimostrazione](unit:lambda-calcolo-tipi-e-correttezza-4), o almeno qualche prova.
+@ Addition and subtraction have the same type, $\text{Num}\to\text{Num}\to\text{Num}$. The type rules out impossible fits; to know that the result is the one wanted we need a [proof](unit:lambda-calcolo-tipi-e-correttezza-4), or at least some tests.
+:::
+::: errore Credere che un programma rifiutato sia sempre sbagliato ¦ Believing that a rejected program is always wrong
+`(1 if True else "ciao") + 2` darebbe sempre $3$, e viene rifiutato lo stesso. Il controllo guarda le forme e ignora quale ramo si percorre: per il teorema di Rice, un controllo che accetti **tutti** i programmi innocui è impossibile.
+@ `(1 if True else "hello") + 2` would always give $3$, and is rejected all the same. The check looks at the shapes and ignores which branch is taken: by Rice's theorem, a check that accepts **all** the harmless programs is impossible.
+:::
+::: errore Raggruppare le frecce a sinistra ¦ Grouping the arrows to the left
+$A\to B\to C$ riceve un $A$ e poi un $B$. $(A\to B)\to C$ riceve una **funzione**. La freccia si raggruppa a destra, l'applicazione a sinistra, e così vanno d'accordo.
+@ $A\to B\to C$ receives an $A$ and then a $B$. $(A\to B)\to C$ receives a **function**. The arrow groups to the right, application to the left, and so they agree.
+:::
+
+# esercizi
+::: esercizio Leggere e assegnare ¦ Reading and assigning [base]
+Trova il tipo più generale di: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; (c) $\lambda x.\,\text{succ}\,(\text{succ}\;x)$.
+@ Find the most general type of: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; (c) $\lambda x.\,\text{succ}\,(\text{succ}\;x)$.
+>>> soluzione
+**(a)** $a\to b\to a$. **(b)** $a\to b\to b$.
+@ **(a)** $a\to b\to a$. **(b)** $a\to b\to b$.
+---
+**(c)** $\text{succ}$ accetta e restituisce numeri: $\text{Num}\to\text{Num}$.
+@ **(c)** $\text{succ}$ accepts and returns numbers: $\text{Num}\to\text{Num}$.
+:::
+::: esercizio Accettare o rifiutare ¦ Accepting or rejecting [base]
+Quali hanno un tipo? (a) $\text{pari}\,(\text{pari}\;\text{zero})$; (b) $\lambda g.\,\text{succ}\,(g\;\text{vero})$; (c) $\lambda x.\;x\;(x\;\text{zero})$.
+@ Which have a type? (a) $\text{even}\,(\text{even}\;\text{zero})$; (b) $\lambda g.\,\text{succ}\,(g\;\text{true})$; (c) $\lambda x.\;x\;(x\;\text{zero})$.
+>>> soluzione
+**(a)** Rifiutato: la parte interna è un Bool, e fuori serve un Num.
+@ **(a)** Rejected: the inner part is a Bool, and outside a Num is needed.
+---
+**(b)** Accettato. $g$ riceve un Bool e deve dare un Num: $(\text{Bool}\to\text{Num})\to\text{Num}$.
+@ **(b)** Accepted. $g$ receives a Bool and must give a Num: $(\text{Bool}\to\text{Num})\to\text{Num}$.
+---
+**(c)** Accettato. $x:\text{Num}\to a$, e il risultato rientra in $x$, quindi $a=\text{Num}$: $(\text{Num}\to\text{Num})\to\text{Num}$.
+@ **(c)** Accepted. $x:\text{Num}\to a$, and the result goes back into $x$, so $a=\text{Num}$: $(\text{Num}\to\text{Num})\to\text{Num}$.
+:::
+::: esercizio Comporre ¦ Composing [medio]
+Deduci il tipo di $\lambda f\,g\,x.\,f\,(g\,x)$ scrivendo le equazioni. Quale legge della logica esprime?
+@ Deduce the type of $\lambda f\,g\,x.\,f\,(g\,x)$ by writing the equations. Which law of logic does it express?
+>>> soluzione
+**Le equazioni.** Con $x:a$: $g:a\to b$, perché riceve $x$. $f$ riceve $g\,x:b$, quindi $f:b\to c$.
+@ **The equations.** With $x:a$: $g:a\to b$, because it receives $x$. $f$ receives $g\,x:b$, so $f:b\to c$.
+---
+**Il tipo.** $(b\to c)\to(a\to b)\to a\to c$.
+@ **The type.** $(b\to c)\to(a\to b)\to a\to c$.
+---
+**La logica.** Se $b$ implica $c$ e $a$ implica $b$, allora $a$ implica $c$: la catena delle implicazioni.
+@ **The logic.** If $b$ implies $c$ and $a$ implies $b$, then $a$ implies $c$: the chain of implications.
+:::
+::: esercizio Una frase senza programma ¦ A statement without a program [medio]
+Scrivi un termine di tipo $a\to(a\to b)\to b$. Poi spiega perché nessun termine ha tipo $a\to b$ con $a$ e $b$ qualunque.
+@ Write a term of type $a\to(a\to b)\to b$. Then explain why no term has type $a\to b$ with arbitrary $a$ and $b$.
+>>> soluzione
+**Il termine.** $\lambda x\,f.\;f\;x$.
+@ **The term.** $\lambda x\,f.\;f\;x$.
+---
+**La lettura logica.** $a\to b$ direbbe «qualunque frase implica qualunque altra», che è falso. Un termine di quel tipo la dimostrerebbe.
+@ **The logical reading.** $a\to b$ would say "any statement implies any other", which is false. A term of that type would prove it.
+---
+**La lettura pratica.** Si riceve qualcosa di forma ignota e si deve produrre una forma del tutto diversa, senza ingredienti: niente nel termine può avere tipo $b$. La ricorsione senza fine, invece, lo permetterebbe: ecco perché nei sistemi per dimostrare teoremi è vietata.
+@ **The practical reading.** We receive something of unknown shape and must produce an entirely different shape, with no ingredients: nothing in the term can have type $b$. Endless recursion, instead, would allow it: this is why it is forbidden in systems for proving theorems.
+:::
+::: esercizio Contare i programmi di un tipo ¦ Counting the programs of a type [avanzato]
+Dimostra che le forme normali di tipo $a\to a\to a$, con $a$ qualunque e senza variabili libere, sono esattamente due. E quelle di tipo $(a\to a)\to a\to a$?
+@ Prove that the normal forms of type $a\to a\to a$, with $a$ arbitrary and no free variables, are exactly two. And those of type $(a\to a)\to a\to a$?
+>>> soluzione
+**La forma.** Una forma normale di tipo $a\to a\to a$ comincia con due lambda, $\lambda x\,y.\,t$, con $t:a$. (Una che si fermi a una lambda si completa: $\lambda x.\,s=\lambda x\,y.\,s\,y$.)
+@ **The shape.** A normal form of type $a\to a\to a$ starts with two lambdas, $\lambda x\,y.\,t$, with $t:a$. (One that stops at one lambda is completed: $\lambda x.\,s=\lambda x\,y.\,s\,y$.)
+---
+**Il corpo.** $t$ è in forma normale, ha tipo $a$ e può usare soltanto $x:a$ e $y:a$. Una lambda avrebbe una freccia nel tipo; un'applicazione avrebbe in testa una variabile con una freccia, e mancano. Resta $x$ oppure $y$: VERO e FALSO.
+@ **The body.** $t$ is in normal form, has type $a$ and can use only $x:a$ and $y:a$. A lambda would have an arrow in its type; an application would have at its head a variable with an arrow, and there are none. There remains $x$ or $y$: TRUE and FALSE.
+---
+**Il secondo tipo.** Ora c'è $f:a\to a$. Il corpo è $x$, oppure $f$ applicata a un altro corpo: $x,\;f\,x,\;f(f\,x),\dots$ Sono i numeri di Church. Il tipo, da solo, elenca i suoi abitanti. $\square$
+@ **The second type.** Now there is $f:a\to a$. The body is $x$, or $f$ applied to another body: $x,\;f\,x,\;f(f\,x),\dots$ They are the Church numerals. The type, on its own, lists its inhabitants. $\square$
+:::
+
+# domande
+::: domanda Che cosa si è controllato ¦ What has been checked
+Un linguaggio con i tipi accetta il tuo programma. Che cosa è garantito?
+@ A language with types accepts your program. What is guaranteed?
+( ) Che il risultato è quello che volevi. | Una somma al posto di una differenza passa il controllo.
+@ That the result is the one you wanted. | An addition in place of a subtraction passes the check.
+(x) Che nessuna funzione riceverà mai un argomento della forma sbagliata. | È la famiglia di guasti esclusa dai tipi.
+@ That no function will ever receive an argument of the wrong shape. | It is the family of faults ruled out by types.
+( ) Che il programma è veloce. | Il tipo tace sui passi.
+@ That the program is fast. | The type is silent about the steps.
+:::
+::: domanda L'equazione impossibile ¦ The impossible equation
+Perché $\lambda x.\,x\;x$ è rifiutato?
+@ Why is $\lambda x.\,x\;x$ rejected?
+( ) Perché usa $x$ due volte. | $\lambda x.\,\text{somma}\;x\;x$ la usa due volte e va bene.
+@ Because it uses $x$ twice. | $\lambda x.\,\text{add}\;x\;x$ uses it twice and is fine.
+(x) Perché $x$ dovrebbe avere un tipo che contiene sé stesso. | $A=A\to B$ è senza soluzione.
+@ Because $x$ should have a type that contains itself. | $A=A\to B$ has no solution.
+( ) Perché ridotto gira per sempre. | È già in forma normale; gira quando lo si applica a sé stesso.
+@ Because when reduced it runs forever. | It is already in normal form; it runs when applied to itself.
+:::
+::: domanda Tipi e frasi ¦ Types and statements
+Nella lettura logica dei tipi, che cosa corrisponde a un programma di tipo $A\to B$?
+@ In the logical reading of types, what corresponds to a program of type $A\to B$?
+(x) Una dimostrazione che da $A$ segue $B$. | Trasforma ogni prova di $A$ in una prova di $B$.
+@ A proof that from $A$ follows $B$. | It turns every proof of $A$ into a proof of $B$.
+( ) La frase «$A$ è vera». | Il programma aspetta $A$ e non la fornisce.
+@ The statement "$A$ is true". | The program waits for $A$ and does not provide it.
+( ) Un controesempio a $B$. | Produce $B$, quindi la sostiene.
+@ A counterexample to $B$. | It produces $B$, so it supports it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un tipo descrive la forma di ciò che entra e di ciò che esce, e si controlla senza eseguire.
+@ A type describes the shape of what goes in and of what comes out, and is checked without running.
+- Il tipo più generale si deduce da solo, risolvendo equazioni.
+@ The most general type is deduced automatically, by solving equations.
+- Un termine con un tipo lo conserva riducendosi, e arriva sempre in fondo.
+@ A term with a type keeps it as it reduces, and always gets to the end.
+- Un tipo si può leggere come una frase, e un programma come la sua dimostrazione.
+@ A type can be read as a statement, and a program as its proof.
+:::
+**Prima di questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2), [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2), [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+@ **After this lesson**: [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Per approfondire**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.
+@ **Further reading**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.

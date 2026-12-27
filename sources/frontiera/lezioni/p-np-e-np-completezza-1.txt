@@ -1,0 +1,295 @@
+unit: p-np-e-np-completezza-1
+titolo: Facile da controllare ¦ Easy to check
+sottotitolo: Certi problemi hanno soluzioni che si verificano in un attimo e che nessuno sa trovare in fretta ¦ Certain problems have solutions that are verified in a moment and that nobody can find quickly
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il conto alla romana ¦ Splitting the bill
+Hai in tasca otto scontrini: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euro. Ne devi scegliere alcuni che facciano **esattamente** $150$. Provaci: ci vuole un po'. Ora qualcuno ti dice «$14+23+45+68$». Fai la somma: $150$. Due secondi. Con otto scontrini anche la ricerca finisce presto. Con sessanta, controllare una risposta richiede sempre pochi secondi. E trovarla?
+@ You have eight receipts in your pocket: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euros. You must choose some that make **exactly** $150$. Try: it takes a while. Now someone tells you "$14+23+45+68$". You do the sum: $150$. Two seconds. With eight receipts the search too ends soon. With sixty, checking an answer still takes a few seconds. And finding it?
+:::
+Le lezioni precedenti separavano ciò che si può [decidere](unit:macchine-di-turing-2) da ciò che è impossibile. Qui tutto è decidibile: basta provare ogni scelta. La domanda diventa **quanto tempo** ci vuole.
+@ The previous lessons separated what can be [decided](unit:macchine-di-turing-2) from what is impossible. Here everything is decidable: it is enough to try every choice. The question becomes **how much time** it takes.
+
+# idea
+::: idea La serratura e la chiave ¦ The lock and the key
+Davanti a una serratura e a un mazzo di un miliardo di chiavi, trovare quella buona vuol dire provarle una dopo l'altra. Se un amico te ne porge una, in un secondo sai se ha ragione: la infili e giri. Trovare e controllare sono due lavori diversi. Per alcuni problemi, come ordinare un elenco, sono facili entrambi. Per altri conosciamo un controllo rapido, e per trovare la soluzione niente di molto meglio del mazzo intero.
+@ In front of a lock and a bunch of a billion keys, finding the good one means trying them one after another. If a friend hands you one, in a second you know whether they are right: you put it in and turn. Finding and checking are two different jobs. For some problems, such as sorting a list, both are easy. For others we know a quick check, and for finding the solution nothing much better than the whole bunch.
+:::
+Ciò che permette il controllo rapido si chiama **certificato**: la chiave, gli scontrini scelti, il percorso già tracciato.
+@ What makes the quick check possible is called a **certificate**: the key, the receipts chosen, the route already traced.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le chiavi del mazzo sono senza legami fra loro. In un problema vero le soluzioni hanno una struttura, e forse la struttura nasconde una scorciatoia che nessuno ha ancora visto.
+@ The keys of the bunch have no relation to one another. In a real problem solutions have a structure, and perhaps the structure hides a shortcut that nobody has yet seen.
+- Se la porta è murata, nessuna chiave te lo dimostra. Un certificato convince quando la risposta è **sì**; per il no può mancare qualunque prova breve.
+@ If the door is walled up, no key proves it to you. A certificate convinces when the answer is **yes**; for no there may be no short proof at all.
+
+# esperimento
+::: previsione Sessanta scontrini ¦ Sixty receipts
+Con $8$ numeri le scelte possibili sono $256$. Un calcolatore ne prova un miliardo al secondo. Quanto impiega a provarle tutte con $60$ numeri?
+@ With $8$ numbers the possible choices are $256$. A computer tries a billion per second. How long does it take to try them all with $60$ numbers?
+( ) Un minuto.
+@ A minute.
+( ) Un giorno.
+@ A day.
+(x) Più di trent'anni.
+@ More than thirty years.
+( ) Più dell'età dell'universo.
+@ More than the age of the universe.
+>>> esito
+$2^{60}\approx1{,}15\cdot10^{18}$ scelte, divise per un miliardo: $1{,}15$ miliardi di secondi, circa $37$ anni. Ogni numero in più **raddoppia** il tempo: con $90$ si supera davvero l'età dell'universo. Controllare una scelta costa al più sessanta addizioni.
+@ $2^{60}\approx1.15\cdot10^{18}$ choices, divided by a billion: $1.15$ billion seconds, about $37$ years. Every extra number **doubles** the time: with $90$ we really do exceed the age of the universe. Checking one choice costs at most sixty additions.
+:::
+::: laboratorio certificati
+{"vista":"somma","scelte":[{"nome":"⟦otto scontrini, fare 150¦eight receipts, make 150⟧","numeri":[14,23,31,45,52,68,77,90],"totale":150},{"nome":"⟦dieci numeri, fare 200¦ten numbers, make 200⟧","numeri":[17,28,39,41,56,63,74,85,92,98],"totale":200},{"nome":"⟦nessuna scelta riesce¦no choice succeeds⟧","numeri":[12,18,30,42,54,66,72,84],"totale":100}]}
+---
+Cerca prima a mano, poi fai provare tutte le scelte. Nel terzo caso nessuna somma fa $100$: sai trovare tu un motivo breve, che la macchina ignora?
+@ Search by hand first, then let all the choices be tried. In the third case no sum makes $100$: can you find a short reason, which the machine ignores?
+:::
+Nel terzo caso tutti i numeri sono multipli di $6$, a differenza di $100$. È una prova di una riga. È un colpo di fortuna. In generale, chi vuole convincere qualcuno che **nessuna** scelta riesce ha a disposizione l'elenco completo, o poco di più corto.
+@ In the third case all the numbers are multiples of $6$, unlike $100$. It is a one-line proof. It is a stroke of luck. In general, whoever wants to convince someone that **no** choice succeeds has the complete list to offer, or little that is shorter.
+
+# formalismo
+Un problema è una domanda con risposta sì o no, su ingressi di qualunque lunghezza $n$. «In fretta» vuol dire in tempo **polinomiale**: al più $c\,n^k$ passi, con $c$ e $k$ fissati.
+@ A problem is a question with a yes or no answer, on inputs of any length $n$. "Quickly" means in **polynomial** time: at most $c\,n^k$ steps, with $c$ and $k$ fixed.
+::: definizione P ¦ P
+La classe dei problemi che un algoritmo **decide** in tempo polinomiale.
+@ The class of the problems that an algorithm **decides** in polynomial time.
+:::
+::: definizione NP ¦ NP
+La classe dei problemi per cui esiste un **verificatore** $V$, che lavora in tempo polinomiale, tale che
+@ The class of the problems for which there is a **verifier** $V$, working in polynomial time, such that
+- se la risposta su $x$ è sì, esiste un certificato $c$, lungo al più un polinomio in $\lvert x\rvert$, con $V(x,c)=\text{sì}$;
+@ if the answer on $x$ is yes, there is a certificate $c$, at most a polynomial in $\lvert x\rvert$ long, with $V(x,c)=\text{yes}$;
+- se la risposta è no, $V(x,c)=\text{no}$ per **ogni** $c$.
+@ if the answer is no, $V(x,c)=\text{no}$ for **every** $c$.
+:::
+::: lettura Un verificatore al lavoro ¦ A verifier at work
+{{fig:verificatore}}
+---
+$$V(\parte{x}{x},\parte{c}{c})=\parte{s}{\text{⟦sì¦yes⟧}}\quad\text{⟦per qualche¦for some⟧ }\parte{c}{c}\qquad\Longleftrightarrow\qquad\text{⟦la risposta su¦the answer on⟧ }\parte{x}{x}\text{⟦ è sì¦ is yes⟧}$$
+[x] $x$ : la domanda: gli scontrini e il totale
+@ the question: the receipts and the total
+[c] $c$ : il certificato: quali scontrini. Chi lo ha trovato, e come, è indifferente
+@ the certificate: which receipts. Who found it, and how, makes no difference
+[s] $\text{⟦sì¦yes⟧}$ : il verdetto, dopo pochi passi: qui, una somma e un confronto
+@ the verdict, after a few steps: here, a sum and a comparison
+:::
+La sigla NP abbrevia «tempo polinomiale non deterministico». Una [macchina capace di indovinare](unit:macchine-di-turing-2) propone il certificato e poi lo controlla. Vuol dire «si controlla in fretta», e tace sulla difficoltà del problema.
+@ The abbreviation NP stands for "non-deterministic polynomial time". A [machine able to guess](unit:macchine-di-turing-2) proposes the certificate and then checks it. It means "checked quickly", and is silent about the difficulty of the problem.
+| Problema | Certificato | In P? |
+@ | Problem | Certificate | In P? |
+|---|---|---|
+| C'è una strada da $A$ a $B$ lunga al più $k$? | la strada | sì |
+@ | Is there a road from $A$ to $B$ at most $k$ long? | the road | yes |
+| $n$ è composto? | un divisore | sì, dal $2002$ |
+@ | Is $n$ composite? | a divisor | yes, since $2002$ |
+| Alcuni numeri fanno un certo totale? | quali numeri | nessuno lo sa |
+@ | Do some numbers make a certain total? | which numbers | nobody knows |
+| Una mappa si colora con tre colori? | la colorazione | nessuno lo sa |
+@ | Can a map be coloured with three colours? | the colouring | nobody knows |
+| Un [giro](unit:progettazione-di-algoritmi-4) fra $n$ città è lungo al più $k$? | il giro | nessuno lo sa |
+@ | Is a [tour](unit:progettazione-di-algoritmi-4) among $n$ cities at most $k$ long? | the tour | nobody knows |
+| Una formula può essere vera? | i valori | nessuno lo sa |
+@ | Can a formula be true? | the values | nobody knows |
+::: legge Che cosa è certo ¦ What is certain
+$$P\subseteq NP\subseteq EXP,$$
+dove $EXP$ raccoglie i problemi che si decidono in tempo $2^{p(n)}$, con $p$ un polinomio. Se la prima inclusione sia un'uguaglianza è ignoto.
+@ where $EXP$ gathers the problems decided in time $2^{p(n)}$, with $p$ a polynomial. Whether the first inclusion is an equality is unknown.
+:::
+::: approfondimento Una lettera ritrovata ¦ A letter found again
+Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, una lettera di auguri con una domanda. Supponiamo che una macchina cerchi una dimostrazione lunga al più $n$ righe: di quanto si può migliorare la ricerca alla cieca? Se bastassero $n$, o $n^2$ passi, scriveva, il lavoro mentale di un matematico davanti a una domanda da sì o no potrebbe essere sostituito del tutto da una macchina. È il problema P e NP, con quindici anni di anticipo. La lettera restò fra le carte e fu riscoperta alla fine degli anni Ottanta. Nel frattempo Stephen Cook, nel $1971$, e Leonid Levin, a Mosca, avevano posto la stessa domanda. Dal $2000$ la fondazione Clay offre un milione di dollari a chi risponde, in un senso o nell'altro.
+@ On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, gravely ill, a letter of good wishes with a question. Suppose that a machine looks for a proof at most $n$ lines long: how much can blind search be improved? If $n$, or $n^2$ steps were enough, he wrote, the mental work of a mathematician faced with a yes or no question could be completely replaced by a machine. It is the P and NP problem, fifteen years early. The letter stayed among the papers and was rediscovered at the end of the nineteen-eighties. In the meantime Stephen Cook, in $1971$, and Leonid Levin, in Moscow, had asked the same question. Since $2000$ the Clay foundation has offered a million dollars to whoever answers, one way or the other.
+:::
+
+# dimostrazione
+**$P\subseteq NP$.** Se un problema si decide in tempo polinomiale, il verificatore ignora il certificato e risolve il problema da sé. $\square$
+@ **$P\subseteq NP$.** If a problem is decided in polynomial time, the verifier ignores the certificate and solves the problem by itself. $\square$
+**$NP\subseteq EXP$.** Sia $V$ un verificatore con certificati lunghi al più $q(n)$ bit, e tempo $r(n)$. I certificati possibili sono meno di $2^{q(n)+1}$. Si provano tutti: se per uno $V$ dice sì, la risposta è sì, altrimenti no. Il tempo è al più $2^{q(n)+1}r(n)$. $\square$
+@ **$NP\subseteq EXP$.** Let $V$ be a verifier with certificates at most $q(n)$ bits long, and time $r(n)$. The possible certificates are fewer than $2^{q(n)+1}$. We try them all: if for one $V$ says yes, the answer is yes, otherwise no. The time is at most $2^{q(n)+1}r(n)$. $\square$
+**Perché proprio i polinomi.** Se un algoritmo polinomiale ne chiama un altro un numero polinomiale di volte, il risultato è ancora polinomiale: $n^a$ passi su dati lunghi $n^b$ sono $n^{ab}$. E [passando](unit:macchine-di-turing-2) da un tipo di calcolatore a un altro il tempo cambia al più di una potenza. La classe P resta la stessa qualunque macchina si scelga: è una proprietà del problema.
+@ **Why polynomials.** If a polynomial algorithm calls another a polynomial number of times, the result is still polynomial: $n^a$ steps on data $n^b$ long are $n^{ab}$. And [passing](unit:macchine-di-turing-2) from one kind of computer to another the time changes at most by a power. The class P stays the same whatever machine we choose: it is a property of the problem.
+
+# esempi
+::: esempio Scrivere un verificatore ¦ Writing a verifier
+**Il problema.** Dato un grafo, si possono colorare i nodi con tre colori in modo che i vicini siano diversi?
+@ **The problem.** Given a graph, can the nodes be coloured with three colours so that neighbours differ?
+**Il certificato.** Un colore per nodo: $n$ simboli.
+@ **The certificate.** One colour per node: $n$ symbols.
+**Il controllo.** I colori usati sono al più tre; per ogni arco si confrontano i due estremi. Con $m$ archi, $n+m$ operazioni.
+@ **The check.** The colours used are at most three; for every edge we compare the two ends. With $m$ edges, $n+m$ operations.
+**Il no.** Se la colorazione manca, ogni elenco di colori fallisce su qualche arco, e $V$ risponde no a tutti. Il problema sta in NP.
+@ **The no.** If there is no colouring, every list of colours fails on some edge, and $V$ answers no to all of them. The problem is in NP.
+:::
+Il programma conta le operazioni dei due lavori al crescere del numero di scontrini. La ricerca si ferma appena trova.
+@ The program counts the operations of the two jobs as the number of receipts grows. The search stops as soon as it finds.
+```python Trovare e controllare ¦ Finding and checking
+import random
+from itertools import combinations
+
+def ⟦controlla¦check⟧(⟦numeri¦numbers⟧, ⟦totale¦total⟧, ⟦scelta¦choice⟧):
+    return sum(⟦numeri¦numbers⟧[k] for k in ⟦scelta¦choice⟧) == ⟦totale¦total⟧, len(⟦scelta¦choice⟧)
+
+def ⟦trova¦find⟧(⟦numeri¦numbers⟧, ⟦totale¦total⟧):
+    ⟦lavoro¦work⟧ = 0
+    for ⟦quanti¦size⟧ in range(1, len(⟦numeri¦numbers⟧) + 1):
+        for ⟦scelta¦choice⟧ in combinations(range(len(⟦numeri¦numbers⟧)), ⟦quanti¦size⟧):
+            ⟦giusta¦right⟧, ⟦costo¦cost⟧ = ⟦controlla¦check⟧(⟦numeri¦numbers⟧, ⟦totale¦total⟧, ⟦scelta¦choice⟧)
+            ⟦lavoro¦work⟧ += ⟦costo¦cost⟧
+            if ⟦giusta¦right⟧:
+                return ⟦scelta¦choice⟧, ⟦lavoro¦work⟧
+    return None, ⟦lavoro¦work⟧
+
+random.seed(1956)
+print("  n  ⟦controllare¦checking⟧     ⟦trovare¦finding⟧")
+for n in range(6, 21, 2):
+    ⟦numeri¦numbers⟧ = [random.randrange(10**8, 10**9) for _ in range(n)]
+    ⟦segreto¦secret⟧ = sorted(random.sample(range(n), n // 2))
+    ⟦totale¦total⟧ = sum(⟦numeri¦numbers⟧[k] for k in ⟦segreto¦secret⟧)
+    _, ⟦breve¦short⟧ = ⟦controlla¦check⟧(⟦numeri¦numbers⟧, ⟦totale¦total⟧, ⟦segreto¦secret⟧)
+    ⟦scelta¦choice⟧, ⟦lungo¦long⟧ = ⟦trova¦find⟧(⟦numeri¦numbers⟧, ⟦totale¦total⟧)
+    assert ⟦scelta¦choice⟧ == tuple(⟦segreto¦secret⟧)
+    print(f"{n:3}{⟦breve¦short⟧:12}{⟦lungo¦long⟧:12}")
+>>> uscita
+⟦  n  controllare     trovare¦  n  checking     finding⟧
+  6           3          63
+  8           4         256
+ 10           5        1920
+ 12           6       10542
+ 14           7       53501
+ 16           8      176400
+ 18           9      794322
+ 20          10     3728790
+```
+A ogni riga ci sono due scontrini in più: controllare costa un'addizione in più, trovare costa, in media, quasi **cinque volte** tanto.
+@ At every row there are two more receipts: checking costs one more addition, finding costs, on average, almost **five times** as much.
+
+# errori
+::: errore «NP vuol dire non polinomiale» ¦ "NP means non-polynomial"
+Vuol dire non deterministico polinomiale. Tutti i problemi di P stanno in NP. Se esistano problemi in NP fuori da P è proprio la domanda aperta.
+@ It means non-deterministic polynomial. All the problems of P are in NP. Whether there are problems in NP outside P is precisely the open question.
+:::
+::: errore Dare un certificato per il no ¦ Giving a certificate for the no
+«Questi numeri **non** fanno $100$» ha la stessa forma della domanda, e nessun esempio basta a dimostrarlo. I problemi con un certificato breve per il no formano un'altra classe, **coNP**. Se le due coincidano è ignoto.
+@ "These numbers do **not** make $100$" has the same form as the question, and no example is enough to prove it. The problems with a short certificate for no form another class, **coNP**. Whether the two coincide is unknown.
+:::
+::: errore Contare il valore al posto della lunghezza ¦ Counting the value instead of the length
+La lunghezza di un numero $N$ è il numero delle sue cifre, circa $\log_2N$ bit. Un algoritmo che fa $N$ passi è **esponenziale** nella lunghezza dell'ingresso.
+@ The length of a number $N$ is the number of its digits, about $\log_2N$ bits. An algorithm that takes $N$ steps is **exponential** in the length of the input.
+:::
+
+# esercizi
+::: esercizio Trovare il certificato ¦ Finding the certificate [base]
+Per ciascun problema proponi un certificato e il controllo: (a) $n$ è il prodotto di due numeri maggiori di $1$; (b) in una classe ci sono cinque persone che si conoscono tutte; (c) un testo contiene la parola `gaia`.
+@ For each problem propose a certificate and the check: (a) $n$ is the product of two numbers greater than $1$; (b) in a class there are five people who all know one another; (c) a text contains the word `gaia`.
+>>> soluzione
+**(a)** Un divisore $d$ con $1<d<n$: una divisione.
+@ **(a)** A divisor $d$ with $1<d<n$: one division.
+---
+**(b)** I cinque nomi: si controllano le $\binom52=10$ coppie.
+@ **(b)** The five names: we check the $\binom52=10$ pairs.
+---
+**(c)** La posizione. Qui il certificato è superfluo: cercare la parola è già veloce, e il problema sta in P.
+@ **(c)** The position. Here the certificate is superfluous: looking for the word is already fast, and the problem is in P.
+:::
+::: esercizio Quanto si guadagna con una macchina migliore ¦ How much is gained with a better machine [base]
+Con un algoritmo da $2^n$ passi, in un'ora si risolvono problemi con $n=50$. Con un calcolatore $1000$ volte più veloce, a quale $n$ si arriva? E con un algoritmo da $n^2$ passi, partendo da $n=50\,000$?
+@ With an algorithm of $2^n$ steps, in an hour we solve problems with $n=50$. With a computer $1000$ times faster, which $n$ do we reach? And with an algorithm of $n^2$ steps, starting from $n=50\,000$?
+>>> soluzione
+**Esponenziale.** $2^{n}=1000\cdot2^{50}$: $n=50+\log_2 1000\approx60$. Dieci in più.
+@ **Exponential.** $2^{n}=1000\cdot2^{50}$: $n=50+\log_2 1000\approx60$. Ten more.
+---
+**Quadratico.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1{,}58$ milioni. Trentadue volte tanto.
+@ **Quadratic.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1.58$ million. Thirty-two times as much.
+:::
+::: esercizio Dal sì alla soluzione ¦ From the yes to the solution [medio]
+Una funzione magica $S(\text{numeri},T)$ risponde soltanto sì o no: esiste una scelta che fa $T$? Usala per **trovare** la scelta con al più $n+1$ domande.
+@ A magic function $S(\text{numbers},T)$ answers only yes or no: is there a choice that makes $T$? Use it to **find** the choice with at most $n+1$ questions.
+>>> soluzione
+**Prima domanda.** Su tutti i numeri: se è no, si finisce.
+@ **First question.** On all the numbers: if it is no, we finish.
+---
+**Uno alla volta.** Si toglie il primo numero $a$ e si chiede se i restanti fanno ancora $T$. Se sì, $a$ si scarta. Se no, $a$ è indispensabile: lo si prende e si continua con $T-a$.
+@ **One at a time.** We remove the first number $a$ and ask whether those left still make $T$. If yes, $a$ is discarded. If no, $a$ is indispensable: we take it and go on with $T-a$.
+---
+**La morale.** Decidere e trovare hanno, qui, la stessa difficoltà a meno di un fattore $n$. È per questo che si può studiare la sola domanda da sì o no.
+@ **The moral.** Deciding and finding have, here, the same difficulty up to a factor $n$. This is why we can study only the yes or no question.
+:::
+::: esercizio Il doppio certificato ¦ The double certificate [medio]
+Mostra che «il numero $N$ ha un divisore $d$ con $1<d\le k$» sta sia in NP sia in coNP. Suggerimento: per il no serve la scomposizione in fattori primi, e dal $2002$ sappiamo controllare in tempo polinomiale che un numero è primo.
+@ Show that "the number $N$ has a divisor $d$ with $1<d\le k$" is both in NP and in coNP. Hint: for no we need the factorisation into primes, and since $2002$ we can check in polynomial time that a number is prime.
+>>> soluzione
+**Il sì.** Il divisore $d$: si controlla con una divisione e un confronto.
+@ **The yes.** The divisor $d$: we check it with a division and a comparison.
+---
+**Il no.** La scomposizione $N=p_1p_2\cdots p_r$. Si controlla che ogni fattore sia primo, che il prodotto sia $N$, e che il più piccolo superi $k$. La scomposizione è unica, quindi nessun divisore maggiore di $1$ è più piccolo.
+@ **The no.** The factorisation $N=p_1p_2\cdots p_r$. We check that every factor is prime, that the product is $N$, and that the smallest exceeds $k$. The factorisation is unique, so no divisor greater than $1$ is smaller.
+---
+**Che cosa se ne ricava.** Scomporre in fattori è difficile per quanto si sa, e ha certificati brevi per entrambe le risposte: è un indizio che stia in una zona intermedia, fuori dai problemi più difficili di NP.
+@ **What follows.** Factoring is hard as far as we know, and has short certificates for both answers: it is a clue that it lies in an intermediate zone, outside the hardest problems of NP.
+:::
+::: esercizio Se P fosse uguale a NP ¦ If P were equal to NP [avanzato]
+Supponi $P=NP$. Dimostra che allora anche questo problema sarebbe in P: «esistono valori di $x_1,\dots,x_n$ tali che **per ogni** valore di $y_1,\dots,y_n$ la formula $\varphi(x,y)$ è vera?».
+@ Suppose $P=NP$. Prove that then this problem too would be in P: "are there values of $x_1,\dots,x_n$ such that **for every** value of $y_1,\dots,y_n$ the formula $\varphi(x,y)$ is true?".
+>>> soluzione
+**La parte interna.** Fissati i valori di $x$, «esiste $y$ che rende falsa $\varphi$» sta in NP, con certificato $y$. Se $P=NP$ si decide in tempo polinomiale, e scambiando sì e no si decide «per ogni $y$ è vera».
+@ **The inner part.** With the values of $x$ fixed, "there is $y$ that makes $\varphi$ false" is in NP, with certificate $y$. If $P=NP$ it is decided in polynomial time, and swapping yes and no we decide "it is true for every $y$".
+---
+**La parte esterna.** Allora la domanda completa ha un verificatore polinomiale: il certificato è $x$, e il controllo è l'algoritmo appena trovato. Quindi sta in NP, cioè in P.
+@ **The outer part.** Then the complete question has a polynomial verifier: the certificate is $x$, and the check is the algorithm just found. So it is in NP, that is in P.
+---
+**La conseguenza.** Lo stesso vale per qualunque numero fissato di «esiste» e «per ogni» alternati: una scala infinita di classi crollerebbe su P. $\square$
+@ **The consequence.** The same holds for any fixed number of alternating "there is" and "for every": an infinite ladder of classes would collapse onto P. $\square$
+:::
+
+# domande
+::: domanda Che cosa vuol dire stare in NP ¦ What being in NP means
+Un problema sta in NP. Che cosa sappiamo con certezza?
+@ A problem is in NP. What do we know for certain?
+( ) Che ogni no ha una prova breve. | Questo riguarda coNP.
+@ That every no has a short proof. | This concerns coNP.
+(x) Che ogni sì ha una prova breve, controllabile in fretta. | È la definizione, con il verificatore.
+@ That every yes has a short proof, checkable quickly. | It is the definition, with the verifier.
+( ) Che nessun algoritmo veloce lo risolve. | Anche i problemi di P stanno in NP.
+@ That no fast algorithm solves it. | The problems of P are in NP too.
+:::
+::: domanda Il certificato sbagliato ¦ The wrong certificate
+Il verificatore riceve gli scontrini, il totale e una scelta che **non** fa il totale. Risponde no. Che cosa si conclude?
+@ The verifier receives the receipts, the total and a choice that does **not** make the total. It answers no. What do we conclude?
+( ) Che nessuna scelta funziona. | Quella non funziona; altre potrebbero.
+@ That no choice works. | That one does not; others might.
+( ) Che il problema è fuori da NP. | L'appartenenza dipende dal verificatore, che ha fatto il suo dovere.
+@ That the problem is outside NP. | Membership depends on the verifier, which has done its duty.
+(x) Soltanto che quel certificato è sbagliato. | Per il sì ne basta uno buono, per il no servirebbe escluderli tutti.
+@ Only that that certificate is wrong. | For yes one good one is enough, for no all of them would have to be excluded.
+:::
+::: domanda Perché i polinomi ¦ Why polynomials
+Perché si sceglie il tempo polinomiale come confine di «trattabile»?
+@ Why is polynomial time chosen as the boundary of "tractable"?
+(x) Perché regge quando si combinano algoritmi e quando si cambia macchina. | Polinomi composti con polinomi danno polinomi.
+@ Because it holds up when algorithms are combined and when the machine is changed. | Polynomials composed with polynomials give polynomials.
+( ) Perché gli esponenziali sono incalcolabili. | Si calcolano, e il tempo diventa presto enorme.
+@ Because exponentials are uncomputable. | They are computed, and the time soon becomes enormous.
+( ) Perché ogni algoritmo polinomiale è veloce in pratica. | $n^{50}$ sarebbe inutilizzabile: il confine è una buona approssimazione.
+@ Because every polynomial algorithm is fast in practice. | $n^{50}$ would be unusable: the boundary is a good approximation.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- P raccoglie i problemi che si risolvono in tempo polinomiale, NP quelli in cui un sì si controlla in tempo polinomiale.
+@ P gathers the problems solved in polynomial time, NP those in which a yes is checked in polynomial time.
+- Il certificato è la soluzione stessa, o qualcosa che la testimonia.
+@ The certificate is the solution itself, or something that testifies to it.
+- Provare tutti i certificati costa un tempo esponenziale, e per molti problemi non si conosce niente di molto migliore.
+@ Trying all the certificates costs exponential time, and for many problems nothing much better is known.
+- Se trovare sia sempre facile quanto controllare è la domanda aperta $P=NP$.
+@ Whether finding is always as easy as checking is the open question $P=NP$.
+:::
+**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
+@ **Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Deciding, or only recognising](unit:macchine-di-turing-2).
+**Dopo questa lezione**: [Riduzioni veloci](unit:p-np-e-np-completezza-2).
+@ **After this lesson**: [Fast reductions](unit:p-np-e-np-completezza-2).
+**Per approfondire**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.
+@ **Further reading**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.

@@ -1,0 +1,21 @@
+{
+ "Cammini che si sommano, cammini che si annullano": "Paths that add up, paths that cancel",
+ "Mosse fatte": "Moves made",
+ "Sistema": "System",
+ "una moneta": "a coin",
+ "un qubit": "a qubit",
+ "Aggiungi {0}": "Add {0}",
+ "Togli l’ultima": "Remove the last",
+ "{0} cammini": "{0} paths",
+ "conto-livello forte {0}": null,
+ "Si parte da 0, per certo.": "We start from 0, for certain.",
+ "Verso {0} arrivano cammini con segni opposti: si annullano, e {1} non esce mai.": "Paths with opposite signs arrive at {0}: they cancel, and {1} never comes out.",
+ "Le probabilità dei cammini si sommano: nessun cammino può togliere qualcosa a un altro.": "The probabilities of the paths add up: no path can take anything away from another.",
+ "Si sommano le ampiezze dei cammini, poi si fa il quadrato: ecco le probabilità.": "The amplitudes of the paths are added, then squared: these are the probabilities.",
+ "fatta": null,
+ "meno": null,
+ "piu": null,
+ "nulla": null,
+ "Lancia": "Flip",
+ "Gira": "Turn"
+}

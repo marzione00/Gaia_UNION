@@ -1,0 +1,19 @@
+{
+ "Sopra come sotto": "Above as below",
+ "lettera-post tinta-{0} {1}": null,
+ "Togli l’ultima": "Remove the last",
+ "Ricomincia": "Start again",
+ "Fai cercare la macchina": "Let the machine search",
+ "Tessera {0}: sopra {1}, sotto {2}": "Tile {0}: above {1}, below {2}",
+ "tessere usate": "tiles used",
+ "situazioni diverse provate": "different situations tried",
+ "Sopra e sotto si legge {0}: con le tessere {1} il gioco riesce.": "Above and below we read {0}: with the tiles {1} the game succeeds.",
+ "La macchina ha provato ogni situazione possibile: nessuna fila riesce, e questa volta è certo.": "The machine has tried every possible situation: no row succeeds, and this time it is certain.",
+ "Dopo {0} situazioni la macchina non ha trovato nulla. Forse serve una fila più lunga, forse non esiste.": "After {0} situations the machine has found nothing. Perhaps a longer row is needed, perhaps there is none.",
+ "Tocca le tessere per accostarle: puoi ripeterle quante volte vuoi.": "Tap the tiles to line them up: you can repeat them as many times as you like.",
+ "Fin qui vanno d’accordo, e avanza un pezzo {0}.": "So far they agree, and a piece is left over {0}.",
+ "Al posto {0} le due file sono diverse: da qui non si rimedia, togli l’ultima.": "At place {0} the two rows differ: nothing can repair it, remove the last tile.",
+ "stacca": null,
+ "sopra": "above",
+ "sotto": "below"
+}

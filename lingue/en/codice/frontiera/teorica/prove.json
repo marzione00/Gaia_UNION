@@ -1,0 +1,11 @@
+{
+ "not {0}": null,
+ "questa espressione non si può usare in una prova": "this expression cannot be used in a proof",
+ "manca il valore di {0}": "the value of {0} is missing",
+ "per un ciclo serve una proprietà che resta vera": "a loop needs a property that stays true",
+ "riga {0}: una prova accetta assegnazioni, if e while": "line {0}: a proof accepts assignments, if and while",
+ "vero": "true",
+ "falso": "false",
+ "giro": null,
+ "uscita": null
+}

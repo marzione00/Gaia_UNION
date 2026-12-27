@@ -1,0 +1,12 @@
+{
+ "La soglia delle formule a caso": "The threshold of random formulas",
+ "clausole per variabile": "clauses per variable",
+ "Altre formule": "Other formulas",
+ "formule con soluzione": "formulas with a solution",
+ "vicoli ciechi in media": "dead ends on average",
+ "tacca destra": null,
+ "La linea dice quante formule hanno soluzione, qui il {0}. Le colonne dicono quante volte la ricerca finisce in un vicolo cieco: {1} in media.": "The line says how many formulas have a solution, here {0}. The columns say how many times the search ends in a dead end: {1} on average.",
+ "variabili": "variables",
+ "qui": null,
+ "!clausole": "clauses"
+}

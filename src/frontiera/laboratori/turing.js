@@ -1,122 +1,89 @@
-/** Laboratorio «Macchina di Turing» (3.2.0): il nastro, la testina, la tabella delle regole e l'esecuzione a passi. */
+/** Laboratorio «Macchina di Turing» (3.2.0): il nastro, la testina, la tabella delle regole e l'esecuzione a passi. La macchina
+ * si può riscrivere come testo, e la storia del nastro si vede tutta insieme (3.11.0). */
 import { macchina, esegui, scritto, VUOTO } from '../automi.js';
-import { el, scelta, cornice, passi } from './comune.js';
+import { casella, el, pulsante, scelta, cornice, passi, sv } from './comune.js';
+import { alfabetoDi, leggiMacchina, MACCHINE, scriviMacchina } from './turing/macchine.js';
 
-const righe = (stato, l) => Object.fromEntries(l.map(([a, q, b, m]) => [`${stato},${a}`, [q, b, m]]));
-export const MACCHINE = {
-    incremento: {
-        nome: 'Aggiungi 1 a un numero binario',
-        alfabeto: '01',
-        parola: '1011',
-        spiega: 'La testina va in fondo a destra, poi torna indietro: ogni 1 diventa 0 e riporta, il primo 0 diventa 1.',
-        m: {
-            iniziale: 'scorri',
-            accetta: 'fine',
-            delta: {
-                ...righe('scorri', [
-                    ['0', 'scorri', '0', 1],
-                    ['1', 'scorri', '1', 1],
-                    ['_', 'riporto', '_', -1]
-                ]),
-                ...righe('riporto', [
-                    ['1', 'riporto', '0', -1],
-                    ['0', 'fine', '1', 0],
-                    ['_', 'fine', '1', 0]
-                ])
-            }
-        }
-    },
-    palindromi: {
-        nome: 'Riconosci i palindromi',
-        alfabeto: 'ab',
-        parola: 'abba',
-        spiega: 'La macchina cancella il primo simbolo, lo ricorda nello stato e controlla che l’ultimo sia uguale; poi ricomincia.',
-        m: {
-            iniziale: 'inizio',
-            accetta: 'sì',
-            rifiuta: 'no',
-            delta: {
-                ...righe('inizio', [
-                    ['a', 'ho a', '_', 1],
-                    ['b', 'ho b', '_', 1],
-                    ['_', 'sì', '_', 0]
-                ]),
-                ...righe('ho a', [
-                    ['a', 'ho a', 'a', 1],
-                    ['b', 'ho a', 'b', 1],
-                    ['_', 'cerca a', '_', -1]
-                ]),
-                ...righe('ho b', [
-                    ['a', 'ho b', 'a', 1],
-                    ['b', 'ho b', 'b', 1],
-                    ['_', 'cerca b', '_', -1]
-                ]),
-                ...righe('cerca a', [
-                    ['a', 'torna', '_', -1],
-                    ['b', 'no', 'b', 0],
-                    ['_', 'sì', '_', 0]
-                ]),
-                ...righe('cerca b', [
-                    ['b', 'torna', '_', -1],
-                    ['a', 'no', 'a', 0],
-                    ['_', 'sì', '_', 0]
-                ]),
-                ...righe('torna', [
-                    ['a', 'torna', 'a', -1],
-                    ['b', 'torna', 'b', -1],
-                    ['_', 'inizio', '_', 1]
-                ])
-            }
-        }
-    },
-    uguali: {
-        nome: 'Tante a quante b, prima le a',
-        alfabeto: 'ab',
-        parola: 'aabb',
-        spiega: 'A ogni giro si segnano una a con X e una b con Y; la parola è buona se finiscono insieme. Un automa finito qui fallisce, perché dovrebbe contare.',
-        m: {
-            iniziale: 'segna a',
-            accetta: 'sì',
-            rifiuta: 'no',
-            delta: {
-                ...righe('segna a', [
-                    ['a', 'segna b', 'X', 1],
-                    ['Y', 'controlla', 'Y', 1],
-                    ['b', 'no', 'b', 0],
-                    ['_', 'sì', '_', 0]
-                ]),
-                ...righe('segna b', [
-                    ['a', 'segna b', 'a', 1],
-                    ['Y', 'segna b', 'Y', 1],
-                    ['b', 'torna', 'Y', -1],
-                    ['_', 'no', '_', 0]
-                ]),
-                ...righe('torna', [
-                    ['a', 'torna', 'a', -1],
-                    ['Y', 'torna', 'Y', -1],
-                    ['X', 'segna a', 'X', 1]
-                ]),
-                ...righe('controlla', [
-                    ['Y', 'controlla', 'Y', 1],
-                    ['b', 'no', 'b', 0],
-                    ['_', 'sì', '_', 0]
-                ])
-            }
-        }
-    }
-};
-const MASSIMO = 600;
-export function crea(radice, { macchina: quale = 'incremento', parola = null, scelte = Object.keys(MACCHINE) } = {}) {
-    const L = cornice(radice, 'Macchina di Turing: il nastro e le regole', 'lab-turing');
-    let id = quale,
-        M = macchina(MACCHINE[id].m),
-        p = parola ?? MACCHINE[id].parola,
+const MASSIMO = 600,
+    /** Quanti passi mostra al più la storia del nastro. */
+    STORIA = 220;
+const segno = s => (s === VUOTO ? '␣' : s);
+
+/** La storia del nastro: una riga per passo, con le caselle scritte e il punto dov'era la testina. */
+function storia(P, ora) {
+    const righe = P.slice(0, STORIA),
+        da = Math.min(...righe.map(p => Math.min(p.da, p.testa))),
+        a = Math.max(...righe.map(p => Math.max(p.da + p.celle.length - 1, p.testa))),
+        c = Math.min(12, 440 / (a - da + 1)),
+        h = Math.min(8, Math.max(2.4, 420 / righe.length)),
+        simboli = [...new Set(righe.flatMap(p => p.celle))].filter(x => x !== VUOTO).sort(),
+        x0 = (460 - c * (a - da + 1)) / 2,
+        quadri = simboli.map(() => '');
+    let teste = '';
+    const via = (x, t) =>
+        `M${(x0 + (x - da) * c).toFixed(1)} ${(4 + t * h).toFixed(1)}h${c.toFixed(1)}v${h.toFixed(1)}h-${c.toFixed(1)}z`;
+    righe.forEach((p, t) => {
+        p.celle.forEach((s, k) => s !== VUOTO && (quadri[simboli.indexOf(s)] += via(p.da + k, t)));
+        teste += via(p.testa, t);
+    });
+    return sv(
+        'svg',
+        {
+            viewBox: `0 0 460 ${(8 + righe.length * h).toFixed(1)}`,
+            class: 'lab-piano lab-storia',
+            role: 'img',
+            'aria-label': `Storia del nastro in ${righe.length} righe`
+        },
+        quadri.map((d, k) => sv('path', { d: d || 'M0 0', class: `simbolo-${k % 5}` })),
+        sv('path', { d: teste, class: 'testine' }),
+        sv('rect', {
+            x: 1,
+            y: (4 + Math.min(ora, righe.length - 1) * h).toFixed(1),
+            width: 458,
+            height: h.toFixed(1),
+            class: 'riga-ora'
+        })
+    );
+}
+
+export function crea(
+    radice,
+    {
+        macchina: quale = 'incremento',
+        regole: testo = null,
+        parola = null,
+        scelte = Object.keys(MACCHINE),
+        storia: conStoria = false
+    } = {}
+) {
+    const L = cornice(radice, 'Macchina di Turing: il nastro e le regole', 'lab-turing'),
+        /** La macchina scritta nella configurazione o dallo studente: vive accanto a quelle pronte. */
+        SCRITTA = {
+            nome: 'Scritta qui',
+            spiega: 'Le regole sono quelle scritte sotto, una per riga.',
+            parola: parola ?? ''
+        };
+    let id = testo ? null : quale,
+        M = testo ? leggiMacchina([].concat(testo).join('\n')) : macchina(MACCHINE[id].m),
+        alfabeto = testo ? alfabetoDi(M) : MACCHINE[id].alfabeto,
+        p = parola ?? MACCHINE[id]?.parola ?? '',
+        mostraStoria = conStoria,
         T;
+    const questa = () => (id ? MACCHINE[id] : SCRITTA);
     const nastro = el('div', { class: 'lab-nastro largo' }),
         nota = el('p', { class: 'lab-esito' }),
         regole = el('div', { class: 'lab-tabella' }),
         spiega = el('p', { class: 'lab-spiega' }),
-        avviso = el('p', { class: 'lab-avviso', role: 'alert' });
+        avviso = el('p', { class: 'lab-avviso', role: 'alert' }),
+        disegno = el('div', { class: 'lab-storia-nastro' }),
+        editor = el('textarea', {
+            class: 'lab-editor',
+            rows: 8,
+            spellcheck: 'false',
+            autocapitalize: 'off',
+            'aria-label': 'Regole della macchina'
+        }),
+        sbaglio = el('p', { class: 'lab-avviso', role: 'alert' });
     const campo = el('input', {
             type: 'text',
             value: p,
@@ -130,12 +97,11 @@ export function crea(radice, { macchina: quale = 'incremento', parola = null, sc
             }
         }),
         comandi = passi(mostra, { ritmo: 600, nome: 'Esecuzione della macchina' });
-    const mossa = m => (m > 0 ? 'destra' : m < 0 ? 'sinistra' : 'ferma'),
-        segno = s => (s === VUOTO ? '␣' : s);
+    const mossa = m => (m > 0 ? 'destra' : m < 0 ? 'sinistra' : 'ferma');
     function lancia() {
-        const fuori = [...p].find(x => !MACCHINE[id].alfabeto.includes(x));
-        avviso.textContent = fuori ? `Questa macchina legge soltanto ${[...MACCHINE[id].alfabeto].join(' e ')}.` : '';
-        T = esegui(M, fuori ? [...p].filter(x => MACCHINE[id].alfabeto.includes(x)).join('') : p, MASSIMO);
+        const buoni = [...p].filter(x => alfabeto.includes(x)).join('');
+        avviso.textContent = buoni === p ? '' : `Questa macchina legge soltanto ${[...alfabeto].join(' e ')}.`;
+        T = esegui(M, buoni, MASSIMO);
         comandi.nuovi(T.passi.length);
     }
     function tabella() {
@@ -170,7 +136,10 @@ export function crea(radice, { macchina: quale = 'incremento', parola = null, sc
                 )
             )
         );
-        spiega.textContent = MACCHINE[id].spiega;
+        spiega.textContent = questa().spiega;
+        editor.value = scriviMacchina(M);
+        editor.rows = Math.min(14, Object.keys(M.delta).length + 1);
+        sbaglio.textContent = '';
     }
     function mostra(i) {
         const m = T.passi[i],
@@ -201,33 +170,70 @@ export function crea(radice, { macchina: quale = 'incremento', parola = null, sc
                 T.esito === 'continua'
                     ? `Dopo ${MASSIMO} passi la macchina lavora ancora.`
                     : T.esito === 'accetta'
-                      ? id === 'incremento'
-                          ? `Finito in ${T.passi.length - 1} passi. Sul nastro c’è ${scritto(m)}.`
-                          : `Accettata in ${T.passi.length - 1} passi.`
+                      ? ['palindromi', 'uguali'].includes(id)
+                          ? `Accettata in ${T.passi.length - 1} passi.`
+                          : id?.startsWith('castoro')
+                            ? `Ferma dopo ${T.passi.length - 1} passi, con ${m.celle.filter(x => x === '1').length} segni sul nastro.`
+                            : `Finito in ${T.passi.length - 1} passi. ${scritto(m) ? `Sul nastro c’è ${scritto(m)}.` : 'Il nastro è vuoto.'}`
                       : `Rifiutata in ${T.passi.length - 1} passi, nello stato ${m.stato}.`;
         nota.className = 'lab-esito' + (fine ? (T.esito === 'accetta' ? ' si' : ' no') : '');
         nota.textContent = t;
         L.di(t);
+        disegno.replaceChildren(...(mostraStoria ? [storia(T.passi, i)] : []));
     }
-    if (scelte.length > 1)
+    /** Passa a un'altra macchina, pronta oppure scritta nell'editor. */
+    function cambia(nuova, macchinaNuova) {
+        id = nuova;
+        M = macchinaNuova;
+        alfabeto = id ? MACCHINE[id].alfabeto : alfabetoDi(M);
+        tabella();
+        lancia();
+    }
+    if (scelte.length > 1 && !testo)
         L.comandi.append(
             scelta(
                 'Macchina',
                 scelte.map(k => [k, MACCHINE[k].nome]),
                 id,
                 k => {
-                    id = k;
-                    M = macchina(MACCHINE[k].m);
                     p = campo.value = MACCHINE[k].parola;
-                    tabella();
-                    lancia();
+                    cambia(k, macchina(MACCHINE[k].m));
                 }
             )
         );
-    L.comandi.append(el('label', { class: 'lab-campo' }, el('span', {}, 'Parola'), campo));
+    L.comandi.append(
+        el('label', { class: 'lab-campo' }, el('span', {}, 'Parola'), campo),
+        casella('storia del nastro', mostraStoria, v => {
+            mostraStoria = v;
+            mostra(comandi.i);
+        })
+    );
     L.corpo.append(
-        el('div', { class: 'lab-largo' }, nastro, avviso, spiega),
-        el('details', { class: 'lab-altro lab-largo', open: true }, el('summary', {}, 'Le regole'), regole)
+        el('div', { class: 'lab-largo' }, nastro, avviso, spiega, disegno),
+        el('details', { class: 'lab-altro lab-largo', open: true }, el('summary', {}, 'Le regole'), regole),
+        el(
+            'details',
+            { class: 'lab-altro lab-largo', open: Boolean(testo) },
+            el('summary', {}, 'La macchina scritta come testo'),
+            el(
+                'p',
+                { class: 'lab-spiega' },
+                'Una regola per riga: stato, simbolo letto, due punti, simbolo scritto, mossa, nuovo stato. La mossa è > a destra, < a sinistra, = ferma; _ è la casella vuota. Si parte dallo stato della prima riga.'
+            ),
+            editor,
+            el(
+                'div',
+                { class: 'lab-riga' },
+                pulsante('Costruisci', () => {
+                    try {
+                        cambia(null, leggiMacchina(editor.value));
+                    } catch (e) {
+                        sbaglio.textContent = `Da rivedere: ${e.message}.`;
+                    }
+                })
+            ),
+            sbaglio
+        )
     );
     L.guida.append(nota, comandi.nodo);
     tabella();

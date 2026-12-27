@@ -1,0 +1,14 @@
+{
+ "Finito, o non ancora": "Finished, or not yet",
+ "passi concessi": "steps allowed",
+ "ancora in corsa": "still running",
+ "partenza {0} {1}": null,
+ "Da {0} si arriva a 1 in {1} passi, passando per {2}.": "From {0} we reach 1 in {1} steps, passing through {2}.",
+ "Da {0}, dopo {1} passi, si è a {2}: potrebbe mancare poco, o moltissimo.": "From {0}, after {1} steps, we are at {2}: it might be nearly over, or very far from it.",
+ "Hanno finito tutti. Per queste partenze la domanda è chiusa, per tutte le altre resta aperta.": "They have all finished. For these starts the question is closed, for all the others it stays open.",
+ "Con {0} passi hanno finito in {1}. Degli altri {2} si sa soltanto che non hanno ancora finito.": "With {0} steps {1} have finished. All we know of the other {2} is that they are still running.",
+ "corre": null,
+ "ferma": null,
+ "qui": null,
+ "!finiti": "finished"
+}

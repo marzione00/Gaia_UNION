@@ -148,7 +148,11 @@ function senzaParole(riga) {
         JSON.parse(
             riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
             (voce, v) => {
-                if (voce === 'nome') return undefined;
+                if (['nome', 'accesa', 'spenta'].includes(voce)) return undefined;
+                // una grammatica o una macchina con parole vere ne ha altre in inglese: resta il numero delle regole
+                if (voce === 'regole' && v.some(r => /\p{Ll}{2,}/u.test(r))) return v.length;
+                if (voce === 'parola' && v.includes(' ')) return v.split(' ').length;
+                if (voce === 'termine') return v.replace(/^E\b|\p{L}{2,}/gu, 'parola');
                 if (['a', 'b'].includes(voce) && /^\p{L}+$/u.test(v)) return 'una parola';
                 if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
                 const parole =
@@ -208,7 +212,8 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
             assert.ok(conta(/ data-lettura>/g) >= 1);
             assert.equal(x.html.includes('undefined'), false);
             for (const [, c] of x.html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g))
-                assert.equal((c.match(/\$/g) || []).length % 2, 0, `${l.id}: formula spezzata in tabella, ${c}`);
+                // un dollaro preceduto dalla barra è il segno $ dentro una formula
+                assert.equal((c.match(/(?<!\\)\$/g) || []).length % 2, 0, `${l.id}: formula spezzata in tabella, ${c}`);
             assert.equal(/—/.test(x.html), false, dove + ': lineetta lunga');
             assert.equal(/[⟦¦⟧]/.test(x.html), false, `${l.id}, ${dove}: segno di traduzione rimasto`);
         }

@@ -1,0 +1,9 @@
+{
+ "Caselle e vicine": "Cells and neighbours",
+ "partenza a caso": "random start",
+ "numero della regola": "number of the rule",
+ "{0} diventa {1}": "{0} becomes {1}",
+ "regola in binario": "rule in binary",
+ "Regola {0}: ogni riga nasce da quella sopra, tutte le caselle insieme. Tocca una terna per cambiarne la risposta.": "Rule {0}: every row is born from the one above, all the cells together. Tap a triplet to change its answer.",
+ "su": null
+}

@@ -1,0 +1,18 @@
+{
+ "Basta un testimone": "One witness is enough",
+ "numero dispari": "odd number",
+ "Estrai una base": "Draw a base",
+ "Ricomincia": "Start again",
+ "basi che lo smascherano": "bases that expose it",
+ "{0} su {1}": "{0} of {1}",
+ "basi estratte": "bases drawn",
+ "La base {0} dimostra che {1} è composto, senza dirne i divisori.": "The base {0} proves that {1} is composite, without telling its divisors.",
+ "{0} basi, nessun testimone. Se {1} fosse composto capiterebbe al più una volta su {2}.": "{0} bases, no witness. If {1} were composite this would happen at most once in {2}.",
+ "La base {0} tace: {1} è composto, e questa è una delle poche basi ingannate. Estrai ancora.": "The base {0} stays silent: {1} is composite, and this is one of the few bases that are fooled. Draw again.",
+ "Caselle accese: le basi che dimostrano che {0} è composto. Sono {1} su cento: una a caso di solito basta.": "Green cells: the bases that prove that {0} is composite. They are {1} in a hundred: one at random is usually enough.",
+ "{0} è primo: nessuna base testimonia contro di lui.": "{0} is prime: no base testifies against it.",
+ "si": null,
+ "no": null,
+ "qui": null,
+ "!nessuna": "none"
+}

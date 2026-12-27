@@ -1,0 +1,18 @@
+{
+ "Una sostituzione alla volta": "One substitution at a time",
+ "prima la più esterna": "the outermost first",
+ "prima gli argomenti": "the arguments first",
+ "per valore, fuori dalle funzioni": "by value, outside functions",
+ "Riduzioni": "Reductions",
+ "Che cosa si riduce": "What is reduced",
+ "Termine": "Term",
+ "Come si scrive": "How to write it",
+ "Scrivi \\ al posto di λ: \\x y. x vale λx. λy. x. I numeri e queste parole sono abbreviazioni:": "Write \\ instead of λ: \\x y. x stands for λx. λy. x. Numbers and these words are abbreviations:",
+ "I K S VERO FALSO NON E O SUCC PIU PER ALLA EZERO COPPIA PRIMO SECONDO OMEGA Y": "I K S TRUE FALSE NOT AND OR SUCC PLUS TIMES POWER ISZERO PAIR FIRST SECOND OMEGA Y",
+ "Da rivedere: {0}.": "To revise: {0}.",
+ "pezzi del termine": "pieces of the term",
+ "Nulla da ridurre: è la forma finale{0}.": "Nothing to reduce: this is the final form{0}.",
+ ", il numero {0}": ", the number {0}",
+ "Dopo {0} riduzioni si va ancora avanti: qui la dimostrazione si ferma.": "After {0} reductions it is still going: the demonstration stops here.",
+ "La funzione colorata riceve l’argomento accanto: lo mette al posto del suo nome.": "The coloured function receives the argument beside it: it puts it in place of its name."
+}

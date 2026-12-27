@@ -1,0 +1,16 @@
+{
+ "Un simbolo avanti": "One symbol ahead",
+ "lab-righe stretta tabella-ll": null,
+ "La pila contiene {0}, il simbolo di partenza, e sotto il segno di fine.": "The stack holds {0}, the starting symbol, and below it the end mark.",
+ "In cima c’era {0}, e in arrivo lo stesso {1}: si leggono insieme.": "On top there was {0}, and the same {1} was arriving: they are read together.",
+ "In cima c’era {0}, in arrivo {1}: la tabella dice {2}.": "On top there was {0}, {1} was arriving: the table says {2}.",
+ "Pila e parola finiscono insieme: la parola è accettata.": "Stack and word finish together: the word is accepted.",
+ "In cima c’è {0}, in arrivo {1}: serviva {2}.": "On top there is {0}, {1} is arriving: {2} was needed.",
+ "Mosse dell’analizzatore": "Moves of the parser",
+ "Parola": "Word",
+ "da leggere": "to read",
+ "attesa": null,
+ "nuovo": null,
+ "!pila": "stack",
+ "! oppure ": " or "
+}

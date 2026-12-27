@@ -23,9 +23,9 @@ async def corsa(v, quale, valore):
 # Un numero che manca, o un disegno rimasto vuoto.
 GUASTI = """() => {
     const lab = document.querySelector('.lab'), difetti = [];
-    if (/NaN|undefined|null/.test(lab.textContent)) difetti.push(lab.textContent.match(/.{0,40}(NaN|undefined|null)/)[0]);
+    if (/\\b(NaN|undefined|null)\\b/.test(lab.textContent)) difetti.push(lab.textContent.match(/.{0,40}\\b(NaN|undefined|null)\\b/)[0]);
     const piano = lab.querySelector('.lab-piano');
-    if (!piano.closest('[hidden]') && piano.childElementCount < 4) difetti.push('disegno vuoto');
+    if (!piano.closest('[hidden]') && !piano.querySelector('*')) difetti.push('disegno vuoto');
     for (const p of lab.querySelectorAll('.lab-piano path'))
         if (/NaN|undefined/.test(p.getAttribute('d'))) difetti.push('tracciato: ' + p.getAttribute('d').slice(0, 40));
     return difetti.slice(0, 4);

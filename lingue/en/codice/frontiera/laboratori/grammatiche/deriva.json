@@ -1,0 +1,15 @@
+{
+ "Una regola alla volta": "One rule at a time",
+ "Indietro": "Back",
+ "Ricomincia": "Start again",
+ "Il simbolo acceso è quello da sviluppare: toccane un altro per cambiarlo.": "The lit symbol is the one to expand: tap another to change it.",
+ "regole usate": "rules used",
+ "parola da ottenere": "word to obtain",
+ "Fatto: {0} appartiene al linguaggio, e l’albero dice perché.": "Done: {0} belongs to the language, and the tree says why.",
+ "La parola è {0}. {1}": "The word is {0}. {1}",
+ "Ricomincia e ottienine un’altra.": "Start again and obtain another.",
+ "È del linguaggio, però serviva un’altra: torna indietro.": "It is in the language, though another was needed: go back.",
+ "Il simbolo {0} si può sviluppare in {1} modi.": "The symbol {0} can be expanded in {1} ways.",
+ "nuovo": null,
+ "!fila": "string"
+}
