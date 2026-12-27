@@ -219,8 +219,12 @@ async def giro(b, nome, vista):
 
         await pg.locator('.riga svg.qr').first.screenshot(path=str(SCATTI / 'qr.png'))
         im = cv2.imread(str(SCATTI / 'qr.png'))
-        im = cv2.resize(im, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
-        letto = cv2.QRCodeDetector().detectAndDecode(im)[0]
+        # Il lettore di OpenCV a volte perde un codice valido a un certo ingrandimento: se ne provano quattro.
+        letture = (
+            cv2.QRCodeDetector().detectAndDecode(cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC))[0]
+            for k in (4, 3, 2, 1)
+        )
+        letto = next(filter(None, letture), '')
         check(f'{nome}: il codice QR porta al collegamento', letto == href, letto)
     except ImportError:
         print('   cv2 assente: lettura del QR saltata')
