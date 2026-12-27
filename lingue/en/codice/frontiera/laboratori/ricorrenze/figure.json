@@ -1,0 +1,14 @@
+{
+ "Una somma che cresce a strati": "A sum that grows in layers",
+ "somma dei primi strati": "sum of the first layers",
+ "strato che si aggiunge": "layer being added",
+ "nuova somma": "new sum",
+ "valore della formula": "value of the formula",
+ "mattone copia": null,
+ "mattone nuovo": null,
+ "mattone pari": null,
+ "Il primo strato: un quadretto solo. È la base da cui si parte.": "The first layer: a single square. It is the base everything starts from.",
+ "Da {0} a {1} strati: a {2} si aggiunge {3}, e si arriva a {4}, come dice la formula.": "From {0} to {1} layers: add {3} to {2} and get {4}, as the formula says.",
+ "!strati": "layers",
+ "mattone": null
+}

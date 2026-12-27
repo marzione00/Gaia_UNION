@@ -51,9 +51,12 @@ export class Frontiera {
         this.lab = null;
         this.stato = '';
         this.prima = null;
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = 'src/frontiera/frontiera.css';
+        const [css, discreta] = ['frontiera', 'discreta'].map(nome => {
+            const foglio = document.createElement('link');
+            foglio.rel = 'stylesheet';
+            foglio.href = `src/frontiera/${nome}.css`;
+            return foglio;
+        });
         css.addEventListener?.('load', () => {
             this.vestita = true;
             this.misura = null;
@@ -63,7 +66,7 @@ export class Frontiera {
             mostra();
             requestAnimationFrame(() => document.fonts?.ready?.then?.(mostra));
         });
-        (document.head || document.body)?.append?.(css);
+        (document.head || document.body)?.append?.(css, discreta);
         this.lettore = new LettoreLezioni({
             index: ammasso.lezioni,
             fetchText,

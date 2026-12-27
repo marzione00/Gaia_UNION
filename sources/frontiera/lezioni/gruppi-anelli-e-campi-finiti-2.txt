@@ -1,0 +1,310 @@
+unit: gruppi-anelli-e-campi-finiti-2
+titolo: Gruppi, anelli, campi ¦ Groups, rings, fields
+sottotitolo: Sottogruppi che dividono, generatori che bastano da soli, e strutture con due operazioni ¦ Subgroups that divide, generators that are enough by themselves, and structures with two operations
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Perché undici oppure ventidue ¦ Why eleven or twenty-two
+Le potenze di un numero modulo $23$ tornano a $1$ dopo $1$, $2$, $11$ oppure $22$ passi. Provando tutte le basi, nessuna torna dopo $5$, dopo $7$ o dopo $10$. Che cosa vieta gli altri numeri?
+@ The powers of a number modulo $23$ return to $1$ after $1$, $2$, $11$ or $22$ steps. Trying all the bases, none returns after $5$, after $7$ or after $10$. What forbids the other numbers?
+:::
+$1,2,11,22$ sono i divisori di $22$, il numero degli elementi invertibili. La stessa cosa accade nelle simmetrie del quadrato, dove si torna dopo $1$, $2$ o $4$ passi, divisori di $8$, e mai dopo $3$. La ragione è una sola per tutti i gruppi finiti, qualunque cosa siano gli elementi. È il guadagno dell'astrazione: un teorema dimostrato una volta vale per orologi, poligoni, codici e chiavi segrete.
+@ $1,2,11,22$ are the divisors of $22$, the number of invertible elements. The same thing happens in the symmetries of the square, where we return after $1$, $2$ or $4$ steps, divisors of $8$, and never after $3$. The reason is a single one for all finite groups, whatever the elements are. It is the gain of abstraction: a theorem proved once holds for clocks, polygons, codes and secret keys.
+
+# idea
+::: idea Piastrelle tutte uguali ¦ Tiles all equal
+Dentro un gruppo ce ne possono essere di più piccoli, i **sottogruppi**. Un sottogruppo, spostato di peso con un elemento, produce una copia di se stesso. Le copie sono tutte della stessa grandezza e coprono il gruppo senza sovrapporsi, come piastrelle. Quindi la grandezza del sottogruppo **divide** quella del gruppo.
+@ Inside a group there may be smaller ones, the **subgroups**. A subgroup, shifted bodily by an element, produces a copy of itself. The copies are all of the same size and cover the group without overlapping, like tiles. Hence the size of the subgroup **divides** that of the group.
+:::
+Un'agenda settimanale divide l'anno in settimane tutte uguali. I lunedì formano la prima fila; spostandoli di un giorno si hanno i martedì, e così via. Se l'anno avesse un numero di giorni multiplo di sette le file sarebbero perfette.
+@ A weekly diary divides the year into equal weeks. The Mondays form the first row; shifting them by one day gives the Tuesdays, and so on. If the year had a number of days that is a multiple of seven the rows would be perfect.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'anno avanza di qualche giorno e la copertura è imperfetta. In un gruppo la copertura è sempre esatta, e da qui viene il divieto.
+@ The year has a few days left over and the covering is imperfect. In a group the covering is always exact, and from here comes the prohibition.
+- Un divisore del numero di elementi è un candidato, senza promesse. Un gruppo di $12$ elementi può mancare di un sottogruppo di $6$.
+@ A divisor of the number of elements is a candidate, without promises. A group of $12$ elements may lack a subgroup of $6$.
+
+# esperimento
+::: previsione Un sottogruppo di quattro ¦ A subgroup of four
+Un gruppo ha $18$ elementi. Può contenere un sottogruppo con $4$ elementi?
+@ A group has $18$ elements. Can it contain a subgroup with $4$ elements?
+( ) Sì, $4$ è minore di $18$.
+@ Yes, $4$ is less than $18$.
+( ) Dipende dal gruppo.
+@ It depends on the group.
+(x) No, in nessun caso.
+@ No, in no case.
+( ) Sì, se è commutativo.
+@ Yes, if it is commutative.
+>>> esito
+Le copie di un sottogruppo di $4$ elementi coprirebbero $4,8,12,16,20,\dots$ elementi, mai $18$. Le grandezze possibili sono i divisori: $1,2,3,6,9,18$.
+@ The copies of a subgroup of $4$ elements would cover $4,8,12,16,20,\dots$ elements, never $18$. The possible sizes are the divisors: $1,2,3,6,9,18$.
+:::
+::: laboratorio gruppi
+{"vista":"tabella","struttura":"Z6+","scelto":2,"scelte":[{"nome":"⟦resti per 6, somma¦remainders by 6, sum⟧","struttura":"Z6+","scelto":2,"classi":true},{"nome":"⟦resti per 6, prodotto¦remainders by 6, product⟧","struttura":"Z6.","scelto":2},{"nome":"⟦invertibili per 7, prodotto¦invertible by 7, product⟧","struttura":"Z7*","scelto":1},{"nome":"⟦invertibili per 12, prodotto¦invertible by 12, product⟧","struttura":"Z12*","scelto":1},{"nome":"⟦simmetrie del quadrato¦symmetries of the square⟧","struttura":"D4","scelto":4,"classi":true}]}
+---
+Scegli un elemento e leggi che cosa si ottiene ripetendolo. Accendi le classi laterali: la tabella si divide in blocchi colorati. Quanti sono, e quanto è grande ciascuno? In quali strutture un elemento solo genera tutto? Perché la seconda non è un gruppo?
+@ Choose an element and read what is obtained by repeating it. Switch on the cosets: the table splits into coloured blocks. How many are there, and how large is each? In which structures does a single element generate everything? Why is the second not a group?
+:::
+Nei resti per $6$ con la somma, ripetere $2$ dà $\{2,4,0\}$ e due blocchi da tre; ripetere $1$ o $5$ dà tutto. Con gli invertibili modulo $7$ bastano $3$ o $5$. Con quelli modulo $12$ nessun elemento basta: è di nuovo il materasso. I resti per $6$ con il prodotto falliscono perché a $0$, $2$, $3$ e $4$ manca l'inverso.
+@ In the remainders by $6$ with addition, repeating $2$ gives $\{2,4,0\}$ and two blocks of three; repeating $1$ or $5$ gives everything. With the invertible elements modulo $7$, $3$ or $5$ are enough. With those modulo $12$ no element is enough: it is the mattress again. The remainders by $6$ with multiplication fail because $0$, $2$, $3$ and $4$ lack an inverse.
+
+# formalismo
+::: definizione Sottogruppo, ordine, generatore ¦ Subgroup, order, generator
+Un **sottogruppo** $H$ di $G$ è un sottoinsieme che, con la stessa operazione, è un gruppo. L'**ordine** di un gruppo finito è il numero dei suoi elementi. L'**ordine di un elemento** $a$ è il più piccolo $k\ge1$ con $a^k=1$; le potenze $\langle a\rangle=\{1,a,\dots,a^{k-1}\}$ formano un sottogruppo di $k$ elementi. Se $\langle g\rangle=G$ il gruppo è **ciclico** e $g$ è un **generatore**.
+@ A **subgroup** $H$ of $G$ is a subset that, with the same operation, is a group. The **order** of a finite group is the number of its elements. The **order of an element** $a$ is the smallest $k\ge1$ with $a^k=1$; the powers $\langle a\rangle=\{1,a,\dots,a^{k-1}\}$ form a subgroup of $k$ elements. If $\langle g\rangle=G$ the group is **cyclic** and $g$ is a **generator**.
+:::
+::: legge Teorema di Lagrange ¦ Lagrange's theorem
+In un gruppo finito l'ordine di ogni sottogruppo divide l'ordine del gruppo. In particolare l'ordine di ogni elemento divide $|G|$, e $a^{|G|}=1$ per ogni $a$.
+@ In a finite group the order of every subgroup divides the order of the group. In particular the order of every element divides $|G|$, and $a^{|G|}=1$ for every $a$.
+:::
+Il teorema di Eulero è un caso particolare: gli invertibili modulo $n$ formano un gruppo di ordine $\varphi(n)$, quindi $a^{\varphi(n)}\equiv1$.
+@ Euler's theorem is a particular case: the invertible elements modulo $n$ form a group of order $\varphi(n)$, hence $a^{\varphi(n)}\equiv1$.
+::: lettura Un sottogruppo e le sue copie ¦ A subgroup and its copies
+{{fig:lagrange}}
+---
+$$\parte{g}{|G|}=\parte{n}{3}\cdot\parte{h}{|H|}\qquad\parte{c}{xH}=\{xh : h\in\parte{h}{H}\}$$
+[h] $H=\{0,3,6,9\}$ : il sottogruppo, nell'orologio di $12$ ore
+@ the subgroup, in the clock of $12$ hours
+[c] $1+H,\;2+H$ : le copie, o **classi laterali**: lo stesso disegno, ruotato di un'ora o di due
+@ the copies, or **cosets**: the same drawing, turned by one hour or two
+[n] $3$ : quante copie servono
+@ how many copies are needed
+[g] $12$ : tutti gli elementi, ciascuno in una copia sola
+@ all the elements, each in one copy only
+:::
+Molte strutture hanno **due** operazioni che collaborano.
+@ Many structures have **two** operations that cooperate.
+::: definizione Anello e campo ¦ Ring and field
+Un **anello** è un insieme con somma e prodotto tali che: con la somma è un gruppo commutativo, con neutro $0$; il prodotto è associativo e ha un neutro $1$; vale $a(b+c)=ab+ac$ e $(b+c)a=ba+ca$. Se il prodotto è commutativo e ogni elemento diverso da $0$ ha un inverso, con $1\neq0$, l'anello è un **campo**.
+@ A **ring** is a set with sum and product such that: with the sum it is a commutative group, with identity $0$; the product is associative and has an identity $1$; $a(b+c)=ab+ac$ and $(b+c)a=ba+ca$ hold. If the product is commutative and every element other than $0$ has an inverse, with $1\neq0$, the ring is a **field**.
+:::
+| Struttura | Che cosa è | Che cosa manca |
+@ | Structure | What it is | What is missing |
+|---|---|---|
+| $\mathbb Z$ | anello | gli inversi, tranne $\pm1$ |
+@ | $\mathbb Z$ | ring | the inverses, except $\pm1$ |
+| $\mathbb Q,\mathbb R,\mathbb C$ | campi | niente |
+@ | $\mathbb Q,\mathbb R,\mathbb C$ | fields | nothing |
+| $\mathbb Z_n$, $n$ composto | anello | gli inversi dei divisori di $n$ e dei loro multipli |
+@ | $\mathbb Z_n$, $n$ composite | ring | the inverses of the divisors of $n$ and their multiples |
+| $\mathbb Z_p$, $p$ primo | campo | niente: ha $p$ elementi |
+@ | $\mathbb Z_p$, $p$ prime | field | nothing: it has $p$ elements |
+| matrici $2\times2$ | anello | inversi, e il prodotto commutativo |
+@ | $2\times2$ matrices | ring | inverses, and commutative product |
+| polinomi a coefficienti in un campo | anello | gli inversi, tranne le costanti |
+@ | polynomials with coefficients in a field | ring | the inverses, except the constants |
+In un campo si risolvono le equazioni di primo grado, si fa l'eliminazione di Gauss, e un polinomio di grado $n$ ha al più $n$ radici. In $\mathbb Z_8$, che è soltanto un anello, $x^2=1$ ne ha quattro: $1,3,5,7$.
+@ In a field we can solve first-degree equations, do Gaussian elimination, and a polynomial of degree $n$ has at most $n$ roots. In $\mathbb Z_8$, which is only a ring, $x^2=1$ has four: $1,3,5,7$.
+Due gruppi con la stessa tabella, a meno dei nomi, si dicono **isomorfi**. I resti modulo $6$ con la somma e gli invertibili modulo $7$ con il prodotto lo sono: a $k$ si associa $3^k$, e $3^{h+k}=3^h3^k$ trasforma somme in prodotti. È lo stesso servizio che i logaritmi rendono ai numeri reali.
+@ Two groups with the same table, up to names, are called **isomorphic**. The remainders modulo $6$ with addition and the invertible elements modulo $7$ with multiplication are: to $k$ associate $3^k$, and $3^{h+k}=3^h3^k$ turns sums into products. It is the same service that logarithms render to the real numbers.
+::: approfondimento Che cosa si guadagna dimenticando ¦ What is gained by forgetting
+A prima vista una definizione che ignora che cosa siano gli elementi sembra una perdita. Emmy Noether, negli anni Venti, mostrò il contrario. Molti teoremi su numeri, polinomi e curve avevano dimostrazioni lunghe, diverse caso per caso. Mettendo in evidenza quali proprietà servivano davvero, dimostrazioni di pagine diventavano di righe e valevano per tutti insieme. Aveva già fatto qualcosa di simile per la fisica: un suo teorema del 1918 collega ogni simmetria continua delle leggi a una quantità conservata. Se le leggi sono le stesse oggi e domani, si conserva l'energia; se sono le stesse qui e più in là, la quantità di moto. Noether insegnò a lungo a Gottinga senza stipendio, perché donna, e nel 1933 fu allontanata perché ebrea. L'algebra che si studia oggi ha in gran parte la forma che le diede lei.
+@ At first sight a definition that ignores what the elements are seems a loss. Emmy Noether, in the 1920s, showed the opposite. Many theorems about numbers, polynomials and curves had long proofs, different case by case. By bringing out which properties were really needed, proofs of pages became proofs of lines and held for all together. She had already done something similar for physics: a theorem of hers from 1918 links every continuous symmetry of the laws to a conserved quantity. If the laws are the same today and tomorrow, energy is conserved; if they are the same here and further away, momentum. Noether taught for a long time in Göttingen without a salary, because she was a woman, and in 1933 she was removed because she was Jewish. The algebra studied today largely has the form that she gave it.
+:::
+
+# dimostrazione
+**Il teorema di Lagrange.** Sia $H$ un sottogruppo di $G$. Si dichiara $x\sim y$ se $x^{-1}y\in H$. È un'equivalenza: $x^{-1}x=1\in H$; se $x^{-1}y\in H$ anche il suo inverso $y^{-1}x$ vi sta; e $x^{-1}y\cdot y^{-1}z=x^{-1}z$. La classe di $x$ è $xH$. La funzione $h\mapsto xh$ è biunivoca fra $H$ e $xH$, perché si inverte moltiplicando per $x^{-1}$: tutte le classi hanno $|H|$ elementi. Le classi formano una partizione, quindi $|G|$ è il loro numero per $|H|$. $\square$
+@ **Lagrange's theorem.** Let $H$ be a subgroup of $G$. Declare $x\sim y$ if $x^{-1}y\in H$. It is an equivalence: $x^{-1}x=1\in H$; if $x^{-1}y\in H$ its inverse $y^{-1}x$ is there too; and $x^{-1}y\cdot y^{-1}z=x^{-1}z$. The class of $x$ is $xH$. The function $h\mapsto xh$ is one-to-one between $H$ and $xH$, because it is inverted by multiplying by $x^{-1}$: all classes have $|H|$ elements. The classes form a partition, hence $|G|$ is their number times $|H|$. $\square$
+**La conseguenza.** Se $a$ ha ordine $k$, $\langle a\rangle$ ha $k$ elementi e $|G|=km$. Allora $a^{|G|}=(a^k)^m=1$. $\square$
+@ **The consequence.** If $a$ has order $k$, $\langle a\rangle$ has $k$ elements and $|G|=km$. Then $a^{|G|}=(a^k)^m=1$. $\square$
+**In un campo un prodotto nullo ha un fattore nullo.** Se $ab=0$ e $a\neq0$, moltiplicando per $a^{-1}$ si ha $b=0$. $\square$
+@ **In a field a zero product has a zero factor.** If $ab=0$ and $a\neq0$, multiplying by $a^{-1}$ gives $b=0$. $\square$
+
+# esempi
+::: esempio Gli ordini modulo tredici ¦ The orders modulo thirteen
+Quali ordini sono possibili per gli elementi di $\mathbb Z_{13}$ diversi da zero? $2$ è un generatore?
+@ Which orders are possible for the non-zero elements of $\mathbb Z_{13}$? Is $2$ a generator?
+**Lagrange.** Il gruppo ha $12$ elementi: gli ordini stanno fra $1,2,3,4,6,12$.
+@ **Lagrange.** The group has $12$ elements: the orders are among $1,2,3,4,6,12$.
+**La prova rapida.** Se l'ordine di $2$ fosse minore di $12$, dividerebbe $6$ o $4$. $2^6=64\equiv12$ e $2^4=16\equiv3$: nessuno dei due è $1$.
+@ **The quick test.** If the order of $2$ were less than $12$, it would divide $6$ or $4$. $2^6=64\equiv12$ and $2^4=16\equiv3$: neither is $1$.
+**La conclusione.** $2$ genera tutto. Sono bastati due calcoli, invece di dodici.
+@ **The conclusion.** $2$ generates everything. Two calculations were enough, instead of twelve.
+:::
+::: esempio Un gruppo con un numero primo di elementi ¦ A group with a prime number of elements
+Che cosa si può dire di un gruppo di $7$ elementi, senza sapere altro?
+@ What can be said of a group of $7$ elements, knowing nothing else?
+**Gli ordini.** Dividono $7$: sono $1$ o $7$.
+@ **The orders.** They divide $7$: they are $1$ or $7$.
+**Un elemento qualsiasi.** Se è diverso dal neutro ha ordine $7$, quindi genera tutto.
+@ **Any element.** If it is different from the identity it has order $7$, hence it generates everything.
+**La conclusione.** Il gruppo è ciclico, commutativo, e uguale all'orologio di $7$ ore a meno dei nomi. Nessun altro è possibile.
+@ **The conclusion.** The group is cyclic, commutative, and equal to the clock of $7$ hours up to names. No other is possible.
+:::
+::: esempio Risolvere un sistema in un campo finito ¦ Solving a system in a finite field
+In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
+@ In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
+**Eliminazione.** Alla seconda si toglie tre volte la prima: $y-6y=2-9$, cioè $-5y=-7$. Modulo $5$: $0\cdot y=3$.
+@ **Elimination.** From the second subtract three times the first: $y-6y=2-9$, that is $-5y=-7$. Modulo $5$: $0\cdot y=3$.
+**Nessuna soluzione** in $\mathbb Z_5$, mentre fra i razionali $y=\tfrac75$.
+@ **No solution** in $\mathbb Z_5$, whereas among the rationals $y=\tfrac75$.
+**Il motivo.** Il determinante è $1-6=-5\equiv0$. Le regole dell'algebra lineare restano le stesse, e i numeri sono altri.
+@ **The reason.** The determinant is $1-6=-5\equiv0$. The rules of linear algebra stay the same, and the numbers are different.
+:::
+Il programma controlla gli assiomi su una tabella, elenca gli ordini, e cerca i generatori.
+@ The program checks the axioms on a table, lists the orders, and looks for the generators.
+```python Ordini e generatori ¦ Orders and generators
+from math import gcd
+
+def ⟦ordini¦orders⟧(G, op, ⟦uno¦one⟧):
+    ⟦esito¦result⟧ = {}
+    for a in G:
+        x, k = a, 1
+        while x != ⟦uno¦one⟧:
+            x, k = op(x, a), k + 1
+        ⟦esito¦result⟧[a] = k
+    return ⟦esito¦result⟧
+
+for n in (7, 12, 13, 15):
+    U = [a for a in range(1, n) if gcd(a, n) == 1]
+    o = ⟦ordini¦orders⟧(U, lambda a, b: a * b % n, 1)
+    print(n, "⟦ordini¦orders⟧", sorted(set(o.values())), "⟦su¦out of⟧", len(U),
+          "⟦generatori¦generators⟧", [a for a in U if o[a] == len(U)] or "⟦nessuno¦none⟧")
+
+print("x*x = 1:", [x for x in range(8) if x * x % 8 == 1], [x for x in range(7) if x * x % 7 == 1])
+>>> uscita
+⟦7 ordini [1, 2, 3, 6] su 6 generatori [3, 5]¦7 orders [1, 2, 3, 6] out of 6 generators [3, 5]⟧
+⟦12 ordini [1, 2] su 4 generatori nessuno¦12 orders [1, 2] out of 4 generators none⟧
+⟦13 ordini [1, 2, 3, 4, 6, 12] su 12 generatori [2, 6, 7, 11]¦13 orders [1, 2, 3, 4, 6, 12] out of 12 generators [2, 6, 7, 11]⟧
+⟦15 ordini [1, 2, 4] su 8 generatori nessuno¦15 orders [1, 2, 4] out of 8 generators none⟧
+x*x = 1: [1, 3, 5, 7] [1, 6]
+```
+Per ogni modulo primo i generatori ci sono sempre, un teorema di Gauss. Per i moduli composti, come $12$ e $15$, di solito mancano.
+@ For every prime modulus there are always generators, a theorem of Gauss. For composite moduli, like $12$ and $15$, they are usually missing.
+
+# errori
+::: errore Invertire il teorema di Lagrange ¦ Reversing Lagrange's theorem
+Se $H$ è un sottogruppo, $|H|$ divide $|G|$. Che a ogni divisore corrisponda un sottogruppo è vero per i gruppi ciclici, e falso in generale.
+@ If $H$ is a subgroup, $|H|$ divides $|G|$. That to every divisor there corresponds a subgroup is true for cyclic groups, and false in general.
+:::
+::: errore Prendere $\mathbb Z_4$ per un campo ¦ Taking $\mathbb Z_4$ for a field
+$2\cdot2\equiv0$ e il $2$ manca di inverso. Un campo con $4$ elementi esiste, e la prossima lezione lo costruisce in un altro modo.
+@ $2\cdot2\equiv0$ and $2$ has no inverse. A field with $4$ elements exists, and the next lesson builds it in another way.
+:::
+::: errore Confondere ordine e valore ¦ Confusing order and value
+L'ordine di un elemento conta dopo quante ripetizioni si torna al neutro. In $\mathbb Z_{12}$ con la somma l'ordine di $8$ è $3$, perché $8+8+8=24\equiv0$.
+@ The order of an element counts after how many repetitions we return to the identity. In $\mathbb Z_{12}$ with addition the order of $8$ is $3$, because $8+8+8=24\equiv0$.
+:::
+
+# esercizi
+::: esercizio Ordini su un orologio ¦ Orders on a clock [base]
+In $\mathbb Z_{12}$ con la somma trova l'ordine di $1,2,3,4,6,9$ e tutti i generatori.
+@ In $\mathbb Z_{12}$ with addition find the order of $1,2,3,4,6,9$ and all the generators.
+>>> soluzione
+**Gli ordini.** $12,6,4,3,2,4$: in generale $\tfrac{12}{\operatorname{MCD}(a,12)}$.
+@ **The orders.** $12,6,4,3,2,4$: in general $\tfrac{12}{\gcd(a,12)}$.
+---
+**I generatori.** Quelli di ordine $12$: $1,5,7,11$. Sono gli stessi numeri invertibili rispetto al prodotto.
+@ **The generators.** Those of order $12$: $1,5,7,11$. They are the same numbers that are invertible with respect to multiplication.
+:::
+::: esercizio Campo o soltanto anello ¦ Field or only ring [base]
+Quali fra $\mathbb Z_9$, $\mathbb Z_{11}$, i numeri $a+b\sqrt2$ con $a,b$ interi, i numeri $a+b\sqrt2$ con $a,b$ razionali sono campi?
+@ Which of $\mathbb Z_9$, $\mathbb Z_{11}$, the numbers $a+b\sqrt2$ with $a,b$ integers, the numbers $a+b\sqrt2$ with $a,b$ rational are fields?
+>>> soluzione
+**$\mathbb Z_9$.** Anello: $3\cdot3\equiv0$.
+@ **$\mathbb Z_9$.** A ring: $3\cdot3\equiv0$.
+---
+**$\mathbb Z_{11}$.** Campo, $11$ è primo.
+@ **$\mathbb Z_{11}$.** A field, $11$ is prime.
+---
+**Con interi.** Anello: l'inverso di $2$ è $\tfrac12$, fuori.
+@ **With integers.** A ring: the inverse of $2$ is $\tfrac12$, outside.
+---
+**Con razionali.** Campo: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, con denominatore diverso da zero perché $\sqrt2$ è irrazionale.
+@ **With rationals.** A field: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, with denominator different from zero because $\sqrt2$ is irrational.
+:::
+::: esercizio I sottogruppi del quadrato ¦ The subgroups of the square [medio]
+Elenca i sottogruppi di $D_4$ con $2$ elementi e quelli con $4$. Che cosa dice Lagrange sugli altri?
+@ List the subgroups of $D_4$ with $2$ elements and those with $4$. What does Lagrange say about the others?
+>>> soluzione
+**Con due.** $\{1,x\}$ con $x^2=1$: $x=r^2,s,sr,sr^2,sr^3$. Cinque.
+@ **With two.** $\{1,x\}$ with $x^2=1$: $x=r^2,s,sr,sr^2,sr^3$. Five.
+---
+**Con quattro.** Le rotazioni $\{1,r,r^2,r^3\}$, e due del tipo materasso: $\{1,r^2,s,sr^2\}$ e $\{1,r^2,sr,sr^3\}$.
+@ **With four.** The rotations $\{1,r,r^2,r^3\}$, and two of the mattress type: $\{1,r^2,s,sr^2\}$ and $\{1,r^2,sr,sr^3\}$.
+---
+**Gli altri.** Le grandezze possibili sono $1,2,4,8$. Restano $\{1\}$ e tutto il gruppo: in tutto dieci.
+@ **The others.** The possible sizes are $1,2,4,8$. $\{1\}$ and the whole group remain: ten in all.
+:::
+::: esercizio Due gruppi uguali? ¦ Two equal groups? [medio]
+Gli invertibili modulo $5$ e gli invertibili modulo $8$ hanno entrambi quattro elementi. Sono isomorfi?
+@ The invertible elements modulo $5$ and those modulo $8$ both have four elements. Are they isomorphic?
+>>> soluzione
+**Modulo $5$.** $2$ ha ordine $4$: $2,4,3,1$. È ciclico.
+@ **Modulo $5$.** $2$ has order $4$: $2,4,3,1$. It is cyclic.
+---
+**Modulo $8$.** $3^2=9\equiv1$, $5^2=25\equiv1$, $7^2=49\equiv1$: tutti di ordine $2$.
+@ **Modulo $8$.** $3^2=9\equiv1$, $5^2=25\equiv1$, $7^2=49\equiv1$: all of order $2$.
+---
+**Il confronto.** Un isomorfismo conserva gli ordini, quindi è impossibile. Il primo è la rotazione delle gomme, il secondo il materasso.
+@ **The comparison.** An isomorphism preserves orders, hence it is impossible. The first is the rotation of the tyres, the second the mattress.
+:::
+::: esercizio Quante soluzioni ha una potenza ¦ How many solutions a power has [avanzato]
+In un campo finito con $q$ elementi, dimostra che per $d$ divisore di $q-1$ l'equazione $x^d=1$ ha al più $d$ soluzioni, e che se il gruppo moltiplicativo è ciclico ne ha esattamente $d$.
+@ In a finite field with $q$ elements, prove that for $d$ a divisor of $q-1$ the equation $x^d=1$ has at most $d$ solutions, and that if the multiplicative group is cyclic it has exactly $d$.
+>>> soluzione
+**Al più $d$.** $x^d-1$ è un polinomio di grado $d$. Se $c$ è una radice, si divide per $x-c$ e il grado cala di uno; in un campo un prodotto si annulla soltanto se si annulla un fattore, quindi le radici sono al più $d$.
+@ **At most $d$.** $x^d-1$ is a polynomial of degree $d$. If $c$ is a root, divide by $x-c$ and the degree falls by one; in a field a product vanishes only if a factor vanishes, hence the roots are at most $d$.
+---
+**Quando c'è un generatore $g$.** $g^k$ soddisfa l'equazione se $q-1$ divide $kd$, cioè se $k$ è multiplo di $\tfrac{q-1}d$.
+@ **When there is a generator $g$.** $g^k$ satisfies the equation if $q-1$ divides $kd$, that is if $k$ is a multiple of $\tfrac{q-1}d$.
+---
+**Il conto.** Fra $0$ e $q-2$ i multipli di $\tfrac{q-1}d$ sono $d$. $\square$
+@ **The count.** Between $0$ and $q-2$ the multiples of $\tfrac{q-1}d$ are $d$. $\square$
+---
+**Un esempio.** In $\mathbb Z_{13}$, $x^3=1$ ha le soluzioni $1,3,9$.
+@ **An example.** In $\mathbb Z_{13}$, $x^3=1$ has the solutions $1,3,9$.
+:::
+
+# domande
+::: domanda Un ordine impossibile ¦ An impossible order
+In un gruppo di $20$ elementi quale ordine è impossibile per un elemento?
+@ In a group of $20$ elements which order is impossible for an element?
+( ) $5$ | Divide $20$, quindi Lagrange lo permette.
+@ $5$ | It divides $20$, so Lagrange allows it.
+(x) $8$ | È estraneo ai divisori di $20$.
+@ $8$ | It is not among the divisors of $20$.
+( ) $4$ | Divide $20$.
+@ $4$ | It divides $20$.
+:::
+::: domanda Che cosa rende campo ¦ What makes a field
+Perché $\mathbb Z_{15}$ manca di essere un campo?
+@ Why does $\mathbb Z_{15}$ fail to be a field?
+( ) Perché è finito. | Esistono campi finiti, per esempio $\mathbb Z_{13}$.
+@ Because it is finite. | Finite fields exist, for example $\mathbb Z_{13}$.
+( ) Perché il suo prodotto è privo della proprietà commutativa. | È commutativo.
+@ Because its product lacks commutativity. | It is commutative.
+(x) Perché $3$ e $5$ sono senza inverso. | $3\cdot5\equiv0$, e un elemento invertibile non può annullare altri elementi diversi da zero.
+@ Because $3$ and $5$ have no inverse. | $3\cdot5\equiv0$, and an invertible element cannot annihilate other non-zero elements.
+:::
+::: domanda Le classi laterali ¦ The cosets
+Un sottogruppo $H$ ha $6$ elementi in un gruppo di $24$. Le sue classi laterali sono:
+@ A subgroup $H$ has $6$ elements in a group of $24$. Its cosets are:
+(x) Quattro, disgiunte, da $6$ elementi ciascuna. | Coprono il gruppo senza sovrapporsi.
+@ Four, disjoint, with $6$ elements each. | They cover the group without overlapping.
+( ) Sei, da $4$ elementi ciascuna. | Ogni classe ha tanti elementi quanti $H$.
+@ Six, with $4$ elements each. | Every coset has as many elements as $H$.
+( ) Quattro sottogruppi da $6$ elementi. | Soltanto $H$ contiene il neutro.
+@ Four subgroups with $6$ elements. | Only $H$ contains the identity.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lagrange: l'ordine di un sottogruppo e quello di un elemento dividono l'ordine del gruppo.
+@ Lagrange: the order of a subgroup and that of an element divide the order of the group.
+- $a^{|G|}=1$: da qui i teoremi di Fermat e di Eulero.
+@ $a^{|G|}=1$: from here the theorems of Fermat and Euler.
+- Anello: somma e prodotto. Campo: anche la divisione per ogni elemento diverso da zero.
+@ Ring: sum and product. Field: division by every non-zero element too.
+- $\mathbb Z_n$ è un campo se e solo se $n$ è primo.
+@ $\mathbb Z_n$ is a field if and only if $n$ is prime.
+:::
+**Prima di questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+@ **Before this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Dopo questa lezione**: [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
+@ **After this lesson**: [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3).
+**Per approfondire**: I. N. Herstein, *Algebra*; M. Artin, *Algebra*.
+@ **Further reading**: I. N. Herstein, *Topics in Algebra*; M. Artin, *Algebra*.

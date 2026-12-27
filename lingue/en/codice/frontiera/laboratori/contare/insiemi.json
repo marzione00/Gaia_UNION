@@ -1,0 +1,20 @@
+{
+ "Tre insiemi che si sovrappongono": "Three overlapping sets",
+ "AB": null,
+ "AC": null,
+ "BC": null,
+ "ABC": null,
+ "numeri da 1 a": "numbers from 1 to",
+ "multipli di: primo numero": "multiples of: first number",
+ "secondo numero": "second number",
+ "terzo numero": "third number",
+ "multipli di {0}": "multiples of {0}",
+ "somma dei tre insiemi": "sum of the three sets",
+ "si tolgono le coppie": "take away the pairs",
+ "si rimette il centro": "put back the centre",
+ "almeno in uno dei tre": "in at least one of the three",
+ "dentro grande": null,
+ "{0} − {1} + {2} = {3}: chi sta in due insiemi era contato due volte, chi sta in tutti e tre torna in conto alla fine.": "{0} − {1} + {2} = {3}: what lies in two sets was counted twice, what lies in all three is counted again at the end.",
+ "gruppo ": null,
+ "nome ": null
+}

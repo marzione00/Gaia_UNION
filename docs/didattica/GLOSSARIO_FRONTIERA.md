@@ -149,6 +149,50 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | teorema della divergenza, di Stokes, di Green | divergence theorem, Stokes's theorem, Green's theorem |
 | equazione del calore | heat equation |
 
+## Logica e matematica discreta
+
+| Italiano | Inglese |
+|---|---|
+| premessa, conclusione | premise, conclusion |
+| contronominale, conversa | contrapositive, converse |
+| necessario, sufficiente | necessary, sufficient |
+| tautologia, contraddizione | tautology, contradiction |
+| dimostrazione per assurdo, per casi | proof by contradiction, by cases |
+| quantificatore | quantifier |
+| forma normale congiuntiva, clausola | conjunctive normal form, clause |
+| insoddisfacibile | unsatisfiable |
+| complementare, insieme delle parti | complement, power set |
+| relazione di equivalenza, classe | equivalence relation, class |
+| ordine parziale, totale | partial, total order |
+| iniettiva, suriettiva, biunivoca | injective, surjective, bijective |
+| numerabile | countable |
+| base, passo (di un'induzione) | base case, step |
+| induzione forte | strong induction |
+| ricorrenza, equazione caratteristica | recurrence, characteristic equation |
+| punto fisso | fixed point |
+| disposizioni, combinazioni | arrangements, combinations |
+| coefficiente binomiale | binomial coefficient |
+| triangolo di Tartaglia | Pascal's triangle |
+| palline e sbarre | balls and bars |
+| inclusione ed esclusione | inclusion and exclusion |
+| principio dei cassetti | pigeonhole principle |
+| congruenza, resto | congruence, remainder |
+| massimo comun divisore, MCD | greatest common divisor, gcd |
+| teorema cinese dei resti | Chinese remainder theorem |
+| gruppo, anello, campo | group, ring, field |
+| sottogruppo, classe laterale | subgroup, coset |
+| ordine di un elemento, generatore | order of an element, generator |
+| polinomio irriducibile | irreducible polynomial |
+| simbolo cancellato, sbagliato | erased, wrong symbol |
+| nodo, arco, grado | node, edge, degree |
+| passeggiata, cammino, ciclo | walk, path, cycle |
+| albero, foglia, albero di copertura | tree, leaf, spanning tree |
+| visita in ampiezza, in profondità | breadth-first, depth-first visit |
+| fila, pila | queue, stack |
+| goloso | greedy |
+| numero cromatico | chromatic number |
+| arco critico | critical edge |
+
 ## Informatica
 
 | Italiano | Inglese |

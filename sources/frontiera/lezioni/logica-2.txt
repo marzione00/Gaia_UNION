@@ -1,0 +1,295 @@
+unit: logica-2
+titolo: Connettivi e quantificatori ¦ Connectives and quantifiers
+sottotitolo: Le parole «e», «o», «se», «per ogni», «esiste», con un significato solo per ciascuna ¦ The words "and", "or", "if", "for all", "there exists", with a single meaning each
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il cancello della biblioteca ¦ The library gate
+Il regolamento dice: «Il cancello si apre se il badge è valido e non è notte o c'è il custode». È notte, il custode è al suo posto, il tuo badge è scaduto. Il cancello si apre?
+@ The rules say: "The gate opens if the badge is valid and it is not night or the porter is there". It is night, the porter is at his post, your badge has expired. Does the gate open?
+:::
+Dipende da dove si mettono le parentesi, e il regolamento le tace. Con (badge **e** giorno) **o** custode il cancello si apre. Con badge **e** (giorno **o** custode) resta chiuso. Una persona risolve l'ambiguità con il buon senso; un programma apre o chiude secondo ciò che è scritto. Serve una lingua in cui ogni frase abbia un solo significato, e in cui due frasi si possano confrontare con un calcolo.
+@ It depends on where the brackets go, and the rules do not say. With (badge **and** day) **or** porter the gate opens. With badge **and** (day **or** porter) it stays closed. A person resolves the ambiguity with common sense; a program opens or closes according to what is written. We need a language in which every sentence has a single meaning, and in which two sentences can be compared by a calculation.
+
+# idea
+::: idea Frasi come macchine a due valori ¦ Sentences as two-valued machines
+Una frase composta è una macchina: riceve il valore delle parti, vero o falso, e restituisce il suo. Per conoscerla del tutto basta elencare ciò che fa in ogni caso, e i casi sono pochi. Quando la frase parla di molti oggetti insieme servono altre due parole, «per ogni» ed «esiste», e l'ordine in cui compaiono cambia il significato.
+@ A compound sentence is a machine: it receives the values of its parts, true or false, and returns its own. To know it completely it is enough to list what it does in every case, and the cases are few. When the sentence speaks of many objects together two other words are needed, "for all" and "there exists", and the order in which they appear changes the meaning.
+:::
+Un condominio ha cento porte. «Per ogni porta c'è una chiave che la apre» descrive un mazzo di cento chiavi. «C'è una chiave che apre ogni porta» descrive il passe-partout. Le parole sono le stesse, l'ordine è scambiato, e la seconda situazione vale molto di più.
+@ A block of flats has a hundred doors. "For every door there is a key that opens it" describes a bunch of a hundred keys. "There is a key that opens every door" describes the master key. The words are the same, the order is swapped, and the second situation is worth much more.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella lingua di tutti i giorni «c'è una chiave per ogni porta» può indicare l'una o l'altra cosa, e il tono fa capire quale. In logica conta soltanto l'ordine scritto.
+@ In everyday language "there is a key for every door" can mean either thing, and the tone shows which. In logic only the written order counts.
+- Un condominio ha un numero finito di porte, e la frase si controlla provandole. Sui numeri interi il controllo è infinito, e la stessa frase va dimostrata.
+@ A block of flats has a finite number of doors, and the sentence is checked by trying them. On the integers the check is infinite, and the same sentence must be proved.
+
+# esperimento
+::: previsione Il contrario di «tutti» ¦ The opposite of "all"
+Il professore dice: «Tutti gli studenti hanno superato l'esame». Quale frase è vera esattamente quando la sua è falsa?
+@ The professor says: "All the students passed the exam". Which sentence is true exactly when his is false?
+( ) Nessuno studente ha superato l'esame.
+@ No student passed the exam.
+(x) Almeno uno studente non ha superato l'esame.
+@ At least one student did not pass the exam.
+( ) Quasi tutti hanno superato l'esame.
+@ Almost all passed the exam.
+( ) Alcuni studenti hanno superato l'esame.
+@ Some students passed the exam.
+>>> esito
+Per smentire «tutti» basta un'eccezione. «Nessuno» è troppo: se metà classe passa, sono false tutte e due le frasi. Negare significa descrivere tutti i mondi in cui la frase cade, compresi quelli a metà strada.
+@ To refute "all" one exception is enough. "None" is too much: if half the class passes, both sentences are false. To negate means to describe all the worlds in which the sentence falls, including those halfway.
+:::
+::: laboratorio relazioni
+{"vista":"quantificatori","scelte":[{"nome":"⟦una chiave ciascuna¦one key each⟧","righe":["100","010","001"],"x":["⟦porta 1¦door 1⟧","⟦porta 2¦door 2⟧","⟦porta 3¦door 3⟧"],"y":["⟦chiave a¦key a⟧","⟦chiave b¦key b⟧","⟦chiave c¦key c⟧"]},{"nome":"⟦il passe-partout¦the master key⟧","righe":["110","011","010"],"x":["⟦porta 1¦door 1⟧","⟦porta 2¦door 2⟧","⟦porta 3¦door 3⟧"],"y":["⟦chiave a¦key a⟧","⟦chiave b¦key b⟧","⟦chiave c¦key c⟧"]},{"nome":"⟦una porta chiusa¦a locked door⟧","righe":["110","000","011"],"x":["⟦porta 1¦door 1⟧","⟦porta 2¦door 2⟧","⟦porta 3¦door 3⟧"],"y":["⟦chiave a¦key a⟧","⟦chiave b¦key b⟧","⟦chiave c¦key c⟧"]}]}
+---
+Una casella accesa vuol dire: quella chiave apre quella porta. Parti dal primo esempio e spegni o accendi caselle. Riesci a rendere vera $\exists y\,\forall x$ e falsa $\forall x\,\exists y$? E il contrario?
+@ A lit box means: that key opens that door. Start from the first example and switch boxes on or off. Can you make $\exists y\,\forall x$ true and $\forall x\,\exists y$ false? And the other way round?
+:::
+Il contrario si trova subito, con una chiave diversa per ogni porta. La prima richiesta è impossibile: un passe-partout apre ogni porta, quindi ogni porta ha almeno una chiave. Da $\exists y\,\forall x$ segue $\forall x\,\exists y$, e il viaggio di ritorno è chiuso. Nella tabella la differenza si vede a occhio: nel primo caso c'è una **colonna** piena, nel secondo ogni **riga** ha almeno una casella accesa.
+@ The other way round is found at once, with a different key for every door. The first request is impossible: a master key opens every door, so every door has at least one key. From $\exists y\,\forall x$ follows $\forall x\,\exists y$, and the way back is closed. In the table the difference is visible at a glance: in the first case there is a full **column**, in the second every **row** has at least one lit box.
+
+# formalismo
+I connettivi si definiscono con una tavola, una riga per ogni combinazione di valori.
+@ Connectives are defined by a table, one row for each combination of values.
+| $p$ | $q$ | $\lnot p$ | $p\land q$ | $p\lor q$ | $p\oplus q$ | $p\to q$ | $p\leftrightarrow q$ |
+|---|---|---|---|---|---|---|---|
+| V | V | F | V | V | F | V | V |
+@ | T | T | F | T | T | F | T | T |
+| V | F | F | F | V | V | F | F |
+@ | T | F | F | F | T | T | F | F |
+| F | V | V | F | V | V | V | F |
+@ | F | T | T | F | T | T | T | F |
+| F | F | V | F | F | F | V | V |
+@ | F | F | T | F | F | F | T | T |
+Si leggono «non», «e», «o», «o l'uno o l'altro», «se… allora», «se e solo se». In $p\lor q$ possono valere tutte e due le parti; $p\oplus q$ lo esclude. L'implicazione è vera quando $p$ è falsa, qualunque sia $q$: una promessa condizionata resta mantenuta se la condizione manca. Per risparmiare parentesi si conviene che $\lnot$ leghi più di tutti, poi $\land$ e $\lor$, infine le frecce; fra $\land$ e $\lor$ le parentesi si scrivono sempre.
+@ They are read "not", "and", "or", "either one or the other", "if… then", "if and only if". In $p\lor q$ both parts may hold; $p\oplus q$ excludes it. The implication is true when $p$ is false, whatever $q$ is: a conditional promise is kept if the condition is missing. To save brackets we agree that $\lnot$ binds most tightly, then $\land$ and $\lor$, finally the arrows; between $\land$ and $\lor$ the brackets are always written.
+::: definizione Tautologia, contraddizione, equivalenza ¦ Tautology, contradiction, equivalence
+Una formula vera in ogni riga è una **tautologia**, una falsa in ogni riga è una **contraddizione**. Due formule con la stessa colonna sono **equivalenti**, e si scrive $\varphi\equiv\psi$: in qualunque frase l'una può prendere il posto dell'altra.
+@ A formula true in every row is a **tautology**, one false in every row is a **contradiction**. Two formulas with the same column are **equivalent**, written $\varphi\equiv\psi$: in any sentence one can take the place of the other.
+:::
+::: legge Le equivalenze che servono ¦ The equivalences we need
+$\lnot(p\land q)\equiv\lnot p\lor\lnot q$ e $\lnot(p\lor q)\equiv\lnot p\land\lnot q$ (leggi di De Morgan). $p\to q\equiv\lnot p\lor q$ e $\lnot(p\to q)\equiv p\land\lnot q$. $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$, e lo stesso scambiando $\land$ con $\lor$.
+@ $\lnot(p\land q)\equiv\lnot p\lor\lnot q$ and $\lnot(p\lor q)\equiv\lnot p\land\lnot q$ (De Morgan's laws). $p\to q\equiv\lnot p\lor q$ and $\lnot(p\to q)\equiv p\land\lnot q$. $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$, and the same with $\land$ and $\lor$ swapped.
+:::
+Una frase come «$x$ è pari» diventa vera o falsa quando si dice chi è $x$. Si chiama **predicato**, e si scrive $P(x)$. Il quantificatore $\forall x\,P(x)$ afferma $P$ di ogni elemento, $\exists x\,P(x)$ di almeno uno.
+@ A sentence like "$x$ is even" becomes true or false once we say who $x$ is. It is called a **predicate**, and written $P(x)$. The quantifier $\forall x\,P(x)$ asserts $P$ of every element, $\exists x\,P(x)$ of at least one.
+::: legge Negare un quantificatore ¦ Negating a quantifier
+$\lnot\,\forall x\,P(x)\equiv\exists x\,\lnot P(x)$ e $\lnot\,\exists x\,P(x)\equiv\forall x\,\lnot P(x)$. Con più quantificatori la negazione li attraversa uno alla volta, scambiandoli.
+@ $\lnot\,\forall x\,P(x)\equiv\exists x\,\lnot P(x)$ and $\lnot\,\exists x\,P(x)\equiv\forall x\,\lnot P(x)$. With several quantifiers the negation passes through them one at a time, swapping them.
+:::
+::: lettura Righe e colonne ¦ Rows and columns
+{{fig:righeecolonne}}
+---
+$$\parte{r}{\forall x\,\exists y}\;R(x,y)\qquad\qquad\parte{c}{\exists y\,\forall x}\;R(x,y)$$
+[r] $\forall x\,\exists y$ : ogni riga ha una casella piena, anche in colonne diverse
+@ every row has a filled box, even in different columns
+[c] $\exists y\,\forall x$ : una stessa colonna è piena da cima a fondo
+@ one and the same column is filled from top to bottom
+:::
+Laboratorio e tavole hanno un costo che conviene conoscere. Con $n$ lettere le righe sono $2^n$: otto con tre lettere, più di un milione con venti. Le colonne possibili sono $2^{2^n}$, cioè sedici con due lettere. Tutte e sedici si costruiscono usando soltanto $\lnot$ e $\land$, perché $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Basta perfino un connettivo solo, $\lnot(p\land q)$, ed è il motivo per cui un intero processore si può costruire con un unico tipo di porta.
+@ Laboratory and tables have a cost worth knowing. With $n$ letters the rows are $2^n$: eight with three letters, more than a million with twenty. The possible columns are $2^{2^n}$, that is sixteen with two letters. All sixteen are built using only $\lnot$ and $\land$, because $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Even a single connective is enough, $\lnot(p\land q)$, and this is why an entire processor can be built with a single type of gate.
+::: approfondimento Vero a vuoto ¦ Vacuously true
+«Tutti i miei elicotteri sono rossi». Chi è privo di elicotteri dice la verità? In logica sì. La frase $\forall x\,\big(H(x)\to R(x)\big)$ si smentisce mostrando un elicottero di un altro colore, e mostrarlo è impossibile. Lo stesso vale per la gemella «tutti i miei elicotteri sono blu», e le due insieme vanno d'accordo: affermano soltanto che gli elicotteri sono zero. La convenzione sembra un cavillo e invece fa risparmiare eccezioni ovunque. Il programma che controlla se tutti gli elementi di un elenco sono positivi risponde di sì davanti all'elenco vuoto, e così l'elenco spezzato in due parti, una delle quali vuota, dà lo stesso risultato dell'elenco intero. Python fa proprio questo: `all([])` vale `True`, `any([])` vale `False`.
+@ "All my helicopters are red". Does someone who has no helicopters tell the truth? In logic, yes. The sentence $\forall x\,\big(H(x)\to R(x)\big)$ is refuted by showing a helicopter of another colour, and showing one is impossible. The same holds for its twin "all my helicopters are blue", and the two together are consistent: they only assert that there are zero helicopters. The convention looks like a quibble and instead saves exceptions everywhere. The program that checks whether all the elements of a list are positive answers yes when faced with the empty list, and so a list split into two parts, one of which is empty, gives the same result as the whole list. Python does exactly this: `all([])` is `True`, `any([])` is `False`.
+:::
+
+# dimostrazione
+**De Morgan, senza tavola.** $\lnot(p\land q)$ è vera quando è falso che valgano entrambe, cioè quando ne manca almeno una: $p$ è falsa oppure $q$ è falsa, $\lnot p\lor\lnot q$. Ogni passaggio vale nei due versi. $\square$
+@ **De Morgan, without a table.** $\lnot(p\land q)$ is true when it is false that both hold, that is when at least one is missing: $p$ is false or $q$ is false, $\lnot p\lor\lnot q$. Every step holds in both directions. $\square$
+**La negazione dei quantificatori.** Su un insieme finito $\forall x\,P(x)$ è $P(a_1)\land P(a_2)\land\dots$, e la regola è De Morgan ripetuto. In generale, $\forall x\,P(x)$ è falsa quando qualche elemento fa fallire $P$, e questo è $\exists x\,\lnot P(x)$. $\square$
+@ **The negation of quantifiers.** On a finite set $\forall x\,P(x)$ is $P(a_1)\land P(a_2)\land\dots$, and the rule is De Morgan repeated. In general, $\forall x\,P(x)$ is false when some element makes $P$ fail, and this is $\exists x\,\lnot P(x)$. $\square$
+**Da $\exists y\,\forall x$ a $\forall x\,\exists y$.** Sia $y_0$ l'elemento che va bene per tutti. Dato un qualunque $x$, per lui si sceglie $y_0$: $R(x,y_0)$ vale. Quindi per ogni $x$ esiste un $y$. Il verso opposto cade sulla relazione $x=y$ fra due elementi distinti: ciascuno ha il suo, e nessuno va bene per entrambi. $\square$
+@ **From $\exists y\,\forall x$ to $\forall x\,\exists y$.** Let $y_0$ be the element that works for everyone. Given any $x$, choose $y_0$ for it: $R(x,y_0)$ holds. Hence for every $x$ there exists a $y$. The opposite direction fails on the relation $x=y$ between two distinct elements: each has its own, and none works for both. $\square$
+
+# esempi
+::: esempio Una condizione da raddrizzare ¦ A condition to straighten out
+In un programma si legge: `if not (età < 18 or not iscritto)`. Riscriverla senza la negazione esterna.
+@ In a program we read: `if not (age < 18 or not enrolled)`. Rewrite it without the outer negation.
+**I pezzi.** $p$: età sotto $18$; $q$: iscritto. La condizione è $\lnot(p\lor\lnot q)$.
+@ **The pieces.** $p$: age below $18$; $q$: enrolled. The condition is $\lnot(p\lor\lnot q)$.
+**De Morgan.** $\lnot p\land\lnot\lnot q\equiv\lnot p\land q$.
+@ **De Morgan.** $\lnot p\land\lnot\lnot q\equiv\lnot p\land q$.
+**Il risultato.** `if età >= 18 and iscritto`: maggiorenne e iscritto. La stessa macchina, scritta in modo leggibile.
+@ **The result.** `if age >= 18 and enrolled`: of age and enrolled. The same machine, written legibly.
+:::
+::: esempio Negare la definizione di limite ¦ Negating the definition of limit
+$a_n\to L$ significa $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. Che cosa significa che $L$ è estraneo al limite?
+@ $a_n\to L$ means $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. What does it mean that $L$ is not the limit?
+**La negazione attraversa.** $\exists\varepsilon>0\;\forall N\;\exists n>N\;\;|a_n-L|\ge\varepsilon$.
+@ **The negation passes through.** $\exists\varepsilon>0\;\forall N\;\exists n>N\;\;|a_n-L|\ge\varepsilon$.
+**In parole.** C'è una tolleranza che la successione viola sempre di nuovo, per quanto lontano si vada.
+@ **In words.** There is a tolerance that the sequence violates again and again, however far we go.
+**Un caso.** Per $(-1)^n$ e $L=1$: con $\varepsilon=1$ ogni $n$ dispari sta a distanza $2$, e di dispari ce ne sono oltre ogni $N$.
+@ **A case.** For $(-1)^n$ and $L=1$: with $\varepsilon=1$ every odd $n$ is at distance $2$, and there are odd numbers beyond every $N$.
+:::
+::: esempio Il più grande dei numeri ¦ The largest of numbers
+Sui numeri naturali, $\forall x\,\exists y\;(y>x)$ e $\exists y\,\forall x\;(y>x)$ sono vere o false?
+@ On the natural numbers, are $\forall x\,\exists y\;(y>x)$ and $\exists y\,\forall x\;(y>x)$ true or false?
+**La prima.** Vera: dato $x$ si prende $y=x+1$. Il testimone cambia con $x$.
+@ **The first.** True: given $x$ take $y=x+1$. The witness changes with $x$.
+**La seconda.** Falsa: chiede un numero più grande di tutti, compreso se stesso.
+@ **The second.** False: it asks for a number greater than all, including itself.
+**Il segnale.** Quando $y$ si scrive con una formula in cui compare $x$, l'ordine giusto è $\forall x\,\exists y$.
+@ **The signal.** When $y$ is written with a formula in which $x$ appears, the right order is $\forall x\,\exists y$.
+:::
+Il programma confronta coppie di formule su tutte le righe, poi legge due tabelle con `all` e `any`, i quantificatori di Python.
+@ The program compares pairs of formulas on all rows, then reads two tables with `all` and `any`, Python's quantifiers.
+```python Equivalenze e quantificatori ¦ Equivalences and quantifiers
+from itertools import product
+
+⟦coppie¦pairs⟧ = [
+    ("not (p and q)", "not p or not q"),
+    ("not (p or q)", "not p or not q"),
+    ("p and (q or r)", "(p and q) or (p and r)"),
+]
+for f, g in ⟦coppie¦pairs⟧:
+    ⟦diverse¦different⟧ = [v for v in product([True, False], repeat=3)
+               if eval(f, {}, dict(zip("pqr", v))) != eval(g, {}, dict(zip("pqr", v)))]
+    print(f"{f:16} {g:24} {'⟦equivalenti¦equivalent⟧' if not ⟦diverse¦different⟧ else f'⟦righe diverse¦different rows⟧: {len(⟦diverse¦different⟧)}'}")
+
+for R in ([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[1, 1, 0], [0, 1, 1], [0, 1, 0]]):
+    print("⟦per ogni x esiste y¦for all x exists y⟧:", all(any(⟦riga¦row⟧) for ⟦riga¦row⟧ in R),
+          "| ⟦esiste y per ogni x¦exists y for all x⟧:", any(all(⟦riga¦row⟧[y] for ⟦riga¦row⟧ in R) for y in range(3)))
+>>> uscita
+⟦not (p and q)    not p or not q           equivalenti¦not (p and q)    not p or not q           equivalent⟧
+⟦not (p or q)     not p or not q           righe diverse: 4¦not (p or q)     not p or not q           different rows: 4⟧
+⟦p and (q or r)   (p and q) or (p and r)   equivalenti¦p and (q or r)   (p and q) or (p and r)   equivalent⟧
+⟦per ogni x esiste y: True | esiste y per ogni x: False¦for all x exists y: True | exists y for all x: False⟧
+⟦per ogni x esiste y: True | esiste y per ogni x: True¦for all x exists y: True | exists y for all x: True⟧
+```
+La seconda coppia è l'errore più comune: negando una «o» si dimentica di trasformarla in «e». Le righe contate sono otto perché c'è anche la lettera $r$.
+@ The second pair is the most common mistake: when negating an "or" we forget to turn it into an "and". The rows counted are eight because the letter $r$ is there too.
+
+# errori
+::: errore Negare una frase cambiandone soltanto l'inizio ¦ Negating a sentence by changing only its beginning
+La negazione di «ogni libro ha un errore» è «c'è un libro senza errori». «Ogni libro è senza errori» è un'altra affermazione, molto più forte.
+@ The negation of "every book has a mistake" is "there is a book without mistakes". "Every book is without mistakes" is another claim, much stronger.
+:::
+::: errore Leggere $\lor$ come un'alternativa secca ¦ Reading $\lor$ as a strict alternative
+«Sconto per chi ha meno di $18$ anni o è studente» vale anche per lo studente di sedici anni. L'alternativa che esclude ha un simbolo suo, $\oplus$, e va dichiarata.
+@ "Discount for those under $18$ or students" also applies to the sixteen-year-old student. The alternative that excludes has a symbol of its own, $\oplus$, and must be declared.
+:::
+::: errore Scambiare i quantificatori ¦ Swapping the quantifiers
+«Per ogni malattia esiste una cura» e «esiste una cura per ogni malattia» si distinguono a fatica nel parlato. Nella formula sono $\forall m\,\exists c$ e $\exists c\,\forall m$, e la seconda promette la medicina universale.
+@ "For every illness there is a cure" and "there is a cure for every illness" are hard to tell apart in speech. In the formula they are $\forall m\,\exists c$ and $\exists c\,\forall m$, and the second promises the universal medicine.
+:::
+
+# esercizi
+::: esercizio Il cancello, due volte ¦ The gate, twice [base]
+Con $b$ badge valido, $n$ notte, $c$ custode, scrivi le due letture del regolamento e trova una riga in cui differiscono, diversa da quella del problema.
+@ With $b$ valid badge, $n$ night, $c$ porter, write the two readings of the rules and find a row in which they differ, different from the one in the problem.
+>>> soluzione
+**Le letture.** $(b\land\lnot n)\lor c$ e $b\land(\lnot n\lor c)$.
+@ **The readings.** $(b\land\lnot n)\lor c$ and $b\land(\lnot n\lor c)$.
+---
+**Quando differiscono.** Se $c$ è vera la prima è vera, la seconda vale $b$: differiscono con $b$ falsa. Se $c$ è falsa coincidono.
+@ **When they differ.** If $c$ is true the first is true, the second equals $b$: they differ with $b$ false. If $c$ is false they coincide.
+---
+**La riga.** Di giorno, custode presente, badge scaduto: $b$ falsa, $n$ falsa, $c$ vera.
+@ **The row.** By day, porter present, expired badge: $b$ false, $n$ false, $c$ true.
+:::
+::: esercizio Negare quattro frasi ¦ Negating four sentences [base]
+Nega: «piove e fa freddo»; «se studio passo l'esame»; «c'è un volo ogni giorno della settimana»; «esiste un numero primo pari».
+@ Negate: "it is raining and it is cold"; "if I study I pass the exam"; "there is a flight every day of the week"; "there is an even prime number".
+>>> soluzione
+**Le prime due.** «È asciutto oppure fa caldo», cioè $\lnot p\lor\lnot q$. «Studio e non passo l'esame», cioè $p\land\lnot q$.
+@ **The first two.** "It is dry or it is not cold", that is $\lnot p\lor\lnot q$. "I study and I do not pass the exam", that is $p\land\lnot q$.
+---
+**Le altre.** «C'è un giorno senza voli». «Tutti i numeri primi sono dispari», che è falsa per colpa del $2$.
+@ **The others.** "There is a day without flights". "All prime numbers are odd", which is false because of $2$.
+:::
+::: esercizio Tautologie ¦ Tautologies [medio]
+Quali sono tautologie? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
+@ Which are tautologies? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
+>>> soluzione
+**La prima e la quarta.** Tautologie: il terzo escluso e il *modus ponens* scritto in una formula sola.
+@ **The first and the fourth.** Tautologies: the excluded middle and *modus ponens* written in a single formula.
+---
+**La seconda.** Tautologia, e sorprende. $p\to q$ è falsa solo con $p$ vera e $q$ falsa, e in quella riga $q\to p$ è vera. La freccia parla di valori di verità, e il legame fra i contenuti le è estraneo.
+@ **The second.** A tautology, and a surprising one. $p\to q$ is false only with $p$ true and $q$ false, and in that row $q\to p$ is true. The arrow speaks of truth values, and the link between contents is foreign to it.
+---
+**La terza.** Falsa con $p$ falsa e $q$ vera: è il passaggio da una frase alla conversa.
+@ **The third.** False with $p$ false and $q$ true: it is the step from a sentence to its converse.
+:::
+::: esercizio Tradurre con i quantificatori ¦ Translating with quantifiers [medio]
+Sia $A(x,y)$ «$x$ ammira $y$». Scrivi: «qualcuno è ammirato da tutti»; «ognuno ammira qualcuno»; «qualcuno non ammira nessuno». Poi nega la prima.
+@ Let $A(x,y)$ be "$x$ admires $y$". Write: "someone is admired by everyone"; "everyone admires someone"; "someone admires no one". Then negate the first.
+>>> soluzione
+**Le prime due.** $\exists y\,\forall x\,A(x,y)$ e $\forall x\,\exists y\,A(x,y)$: colonna piena, righe mai vuote.
+@ **The first two.** $\exists y\,\forall x\,A(x,y)$ and $\forall x\,\exists y\,A(x,y)$: a full column, rows never empty.
+---
+**La terza.** $\exists x\,\forall y\,\lnot A(x,y)$: una riga tutta vuota. È la negazione della seconda.
+@ **The third.** $\exists x\,\forall y\,\lnot A(x,y)$: a completely empty row. It is the negation of the second.
+---
+**La negazione della prima.** $\forall y\,\exists x\,\lnot A(x,y)$: ogni persona ha almeno qualcuno che è lontano dall'ammirarla.
+@ **The negation of the first.** $\forall y\,\exists x\,\lnot A(x,y)$: every person has at least someone who does not admire them.
+:::
+::: esercizio Un connettivo per tutti ¦ One connective for all [avanzato]
+Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ usando soltanto $\mid$.
+@ Set $p\mid q\equiv\lnot(p\land q)$. Write $\lnot p$, $p\land q$ and $p\lor q$ using only $\mid$.
+>>> soluzione
+**La negazione.** $p\mid p\equiv\lnot(p\land p)\equiv\lnot p$.
+@ **Negation.** $p\mid p\equiv\lnot(p\land p)\equiv\lnot p$.
+---
+**La congiunzione.** Si nega $p\mid q$: $(p\mid q)\mid(p\mid q)$.
+@ **Conjunction.** Negate $p\mid q$: $(p\mid q)\mid(p\mid q)$.
+---
+**La disgiunzione.** Per De Morgan $p\lor q\equiv\lnot(\lnot p\land\lnot q)\equiv\lnot p\mid\lnot q\equiv(p\mid p)\mid(q\mid q)$.
+@ **Disjunction.** By De Morgan $p\lor q\equiv\lnot(\lnot p\land\lnot q)\equiv\lnot p\mid\lnot q\equiv(p\mid p)\mid(q\mid q)$.
+---
+**La portata.** Ogni tavola si ottiene da $\lnot$, $\land$, $\lor$, quindi da $\mid$ solo.
+@ **The scope.** Every table is obtained from $\lnot$, $\land$, $\lor$, hence from $\mid$ alone.
+:::
+
+# domande
+::: domanda Una negazione da scegliere ¦ A negation to choose
+«Ogni utente ha una password lunga almeno dodici caratteri.» La negazione è:
+@ "Every user has a password at least twelve characters long." The negation is:
+( ) Ogni utente ha una password più corta di dodici caratteri. | Troppo: per smentire «ogni» basta un caso.
+@ Every user has a password shorter than twelve characters. | Too much: to refute "every" one case is enough.
+(x) C'è un utente con una password più corta di dodici caratteri. | Il quantificatore si scambia e la proprietà si nega.
+@ There is a user with a password shorter than twelve characters. | The quantifier is swapped and the property negated.
+( ) C'è un utente con una password di almeno dodici caratteri. | Il quantificatore è cambiato, la proprietà è rimasta com'era.
+@ There is a user with a password of at least twelve characters. | The quantifier has changed, the property has stayed as it was.
+:::
+::: domanda Quando la freccia è vera ¦ When the arrow is true
+«Se il treno è in ritardo, il biglietto è rimborsato.» Il treno arriva puntuale e il biglietto non viene rimborsato. La frase è:
+@ "If the train is late, the ticket is refunded." The train arrives on time and the ticket is not refunded. The sentence is:
+( ) Falsa. | Lo sarebbe con un ritardo senza rimborso.
+@ False. | It would be with a delay and no refund.
+(x) Vera. | Con la premessa falsa la promessa è rispettata.
+@ True. | With the premise false the promise is kept.
+( ) Né vera né falsa. | Ogni proposizione ha uno dei due valori, e la tavola dice quale.
+@ Neither true nor false. | Every proposition has one of the two values, and the table says which.
+:::
+::: domanda L'ordine dei quantificatori ¦ The order of quantifiers
+Sui numeri reali, quale frase è vera?
+@ On the real numbers, which sentence is true?
+( ) $\exists y\,\forall x\;(x+y=0)$ | Servirebbe un solo opposto per tutti i numeri.
+@ $\exists y\,\forall x\;(x+y=0)$ | It would take a single opposite for all numbers.
+(x) $\forall x\,\exists y\;(x+y=0)$ | Ogni numero ha il suo opposto, $y=-x$.
+@ $\forall x\,\exists y\;(x+y=0)$ | Every number has its own opposite, $y=-x$.
+( ) $\forall x\,\forall y\;(x+y=0)$ | Con $x=y=1$ la somma è $2$.
+@ $\forall x\,\forall y\;(x+y=0)$ | With $x=y=1$ the sum is $2$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un connettivo è la sua tavola; due formule con la stessa colonna sono intercambiabili.
+@ A connective is its table; two formulas with the same column are interchangeable.
+- De Morgan: negando, «e» diventa «o» e «o» diventa «e».
+@ De Morgan: under negation, "and" becomes "or" and "or" becomes "and".
+- $p\to q\equiv\lnot p\lor q$, e la sua negazione è $p\land\lnot q$.
+@ $p\to q\equiv\lnot p\lor q$, and its negation is $p\land\lnot q$.
+- Negando, $\forall$ diventa $\exists$ e viceversa. Lo stesso $y$ per tutti è più di un $y$ per ciascuno.
+@ Under negation, $\forall$ becomes $\exists$ and vice versa. The same $y$ for all is more than a $y$ for each.
+:::
+**Prima di questa lezione**: [Che cosa segue da che cosa](unit:logica-1).
+@ **Before this lesson**: [What follows from what](unit:logica-1).
+**Dopo questa lezione**: [Dimostrare](unit:logica-3); la definizione di limite è in [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+@ **After this lesson**: [Proving](unit:logica-3); the definition of limit is in [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Per approfondire**: D. Velleman, *How to Prove It*, i capitoli 1 e 2; G. Lolli, *Introduzione alla logica formale*.
+@ **Further reading**: D. Velleman, *How to Prove It*, chapters 1 and 2; H. Enderton, *A Mathematical Introduction to Logic*, chapter 1.

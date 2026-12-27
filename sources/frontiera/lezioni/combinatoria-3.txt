@@ -1,0 +1,291 @@
+unit: combinatoria-3
+titolo: Contare due volte ¦ Counting twice
+sottotitolo: Lo stesso insieme contato in due modi dà un'identità; insiemi che si sovrappongono chiedono di togliere e rimettere ¦ The same set counted in two ways gives an identity; overlapping sets require taking away and putting back
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre linguaggi, un'aula ¦ Three languages, one classroom
+Fra gli iscritti a un corso, $42$ conoscono Python, $35$ Java, $30$ il C. Quindici conoscono Python e Java, dodici Python e C, dieci Java e C, sei tutti e tre. Quanti conoscono almeno un linguaggio?
+@ Among those enrolled in a course, $42$ know Python, $35$ Java, $30$ C. Fifteen know Python and Java, twelve Python and C, ten Java and C, six all three. How many know at least one language?
+:::
+$42+35+30=107$ è troppo: chi conosce due linguaggi è stato contato due volte. Togliendo le coppie, $107-37=70$, si esagera nell'altro senso, perché chi li conosce tutti e tre è entrato tre volte ed è uscito tre volte. Si rimettono i sei: $76$. Contare insiemi che si sovrappongono è un gioco di eccessi e correzioni, e si può rendere esatto per qualunque numero di insiemi.
+@ $42+35+30=107$ is too many: those who know two languages have been counted twice. Taking away the pairs, $107-37=70$, we overdo it the other way, because those who know all three came in three times and went out three times. Put the six back: $76$. Counting overlapping sets is a game of excesses and corrections, and it can be made exact for any number of sets.
+
+# idea
+::: idea Guardare la stessa cosa da due lati ¦ Looking at the same thing from two sides
+Se due conti diversi riguardano lo stesso insieme, i risultati sono uguali. Sembra ovvio, ed è una delle armi più forti della matematica: scegliendo bene i due punti di vista si ottiene un'uguaglianza fra formule che sarebbe faticoso dimostrare con l'algebra. Quando il conto si fa elemento per elemento, si chiede a ciascuno: **quante volte sei stato contato?**
+@ If two different counts concern the same set, the results are equal. It seems obvious, and it is one of the strongest weapons of mathematics: by choosing the two points of view well we obtain an equality between formulas that would be laborious to prove with algebra. When the count is done element by element, we ask each one: **how many times have you been counted?**
+:::
+In una tabella con i voti di una classe si può sommare per righe, studente per studente, oppure per colonne, materia per materia. Il totale in basso a destra è lo stesso, e chi tiene la contabilità lo usa per scoprire gli errori.
+@ In a table with the marks of a class one can add by rows, student by student, or by columns, subject by subject. The total at the bottom right is the same, and bookkeepers use it to discover mistakes.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La tabella è già scritta. In un problema bisogna inventarla: decidere quali sono le righe, quali le colonne, e che cosa mettere nelle caselle.
+@ The table is already written. In a problem it must be invented: decide which are the rows, which the columns, and what to put in the cells.
+- Una tabella ha due modi di essere letta. Un insieme può averne molti, e trovare quello utile richiede esperienza.
+@ A table has two ways of being read. A set may have many, and finding the useful one takes experience.
+
+# esperimento
+::: previsione Multipli di due, di tre, di cinque ¦ Multiples of two, of three, of five
+Fra i numeri da $1$ a $100$, quanti sono divisibili per almeno uno fra $2$, $3$ e $5$?
+@ Among the numbers from $1$ to $100$, how many are divisible by at least one of $2$, $3$ and $5$?
+( ) $103$
+@ $103$
+( ) $71$
+@ $71$
+(x) $74$
+@ $74$
+( ) $50$
+@ $50$
+>>> esito
+I multipli sono $50$, $33$ e $20$: la somma supera cento, e basta questo a dire che qualcuno è contato più volte. Si tolgono i multipli di $6$, $10$ e $15$, che sono $16+10+6=32$, e si rimettono i tre multipli di $30$: $103-32+3=74$.
+@ The multiples are $50$, $33$ and $20$: the sum exceeds a hundred, and this alone says that some are counted more than once. Take away the multiples of $6$, $10$ and $15$, which are $16+10+6=32$, and put back the three multiples of $30$: $103-32+3=74$.
+:::
+::: laboratorio contare
+{"vista":"insiemi","scelte":[{"nome":"⟦multipli di 2, 3, 5¦multiples of 2, 3, 5⟧","n":100,"divisori":[2,3,5]},{"nome":"⟦i tre linguaggi¦the three languages⟧","quanti":[42,35,30,15,12,10,6],"nomi":["Python","Java","C"]},{"nome":"⟦multipli di 2, 4, 3¦multiples of 2, 4, 3⟧","n":100,"divisori":[2,4,3]}]}
+---
+Ogni zona mostra quanti elementi contiene soltanto lei. Scegli una zona e segui i suoi elementi nei tre conti: quante volte entrano nella prima somma, quante escono, quante rientrano? Nel terzo esempio alcune zone sono vuote. Quali, e perché?
+@ Every zone shows how many elements belong to it alone. Choose a zone and follow its elements through the three counts: how many times do they come in with the first sum, how many go out, how many come back? In the third example some zones are empty. Which ones, and why?
+:::
+Chi sta in una zona sola entra una volta. Chi sta in due entra due volte ed esce una: il saldo è $1$. Chi sta in tre entra tre volte, esce tre volte, rientra una: ancora $1$. Ogni elemento dell'unione è contato esattamente una volta, e la formula è dimostrata. Nel terzo esempio i multipli di $4$ stanno tutti fra quelli di $2$, quindi fuori dal cerchio del $2$ quello del $4$ è vuoto.
+@ Whoever is in one zone only comes in once. Whoever is in two comes in twice and goes out once: the balance is $1$. Whoever is in three comes in three times, goes out three times, comes back once: again $1$. Every element of the union is counted exactly once, and the formula is proved. In the third example the multiples of $4$ are all among those of $2$, so outside the circle of $2$ the one of $4$ is empty.
+
+# formalismo
+::: legge Principio di inclusione ed esclusione ¦ Inclusion–exclusion principle
+Per insiemi finiti $A_1,\dots,A_m$: $\;|A_1\cup\dots\cup A_m|=S_1-S_2+S_3-\dots\pm S_m$, dove $S_j$ è la somma delle grandezze di tutte le intersezioni di $j$ insiemi.
+@ For finite sets $A_1,\dots,A_m$: $\;|A_1\cup\dots\cup A_m|=S_1-S_2+S_3-\dots\pm S_m$, where $S_j$ is the sum of the sizes of all intersections of $j$ sets.
+:::
+::: lettura Quante volte è contato ciascuno ¦ How many times each is counted
+{{fig:saldi}}
+---
+$$\parte{u}{|A\cup B\cup C|}=\parte{s}{S_1}-\parte{d}{S_2}+\parte{t}{S_3}$$
+[s] $S_1$ : $|A|+|B|+|C|$: chi sta in due insiemi entra due volte, chi sta in tre ne entra tre
+@ $|A|+|B|+|C|$: whoever is in two sets comes in twice, whoever is in three comes in three times
+[d] $S_2$ : le tre coppie: tolgono una volta chi sta in due, tre volte chi sta al centro
+@ the three pairs: they remove once whoever is in two, three times whoever is in the centre
+[t] $S_3$ : il centro, rimesso una volta
+@ the centre, put back once
+[u] $1$ : il saldo, uguale in tutte le zone
+@ the balance, equal in every zone
+:::
+Il principio si usa spesso per gli elementi che **evitano** tutte le proprietà: sono il totale meno l'unione. Funziona bene quando le intersezioni sono facili da contare, come per i multipli, o quando dipendono soltanto da quanti insiemi si intersecano.
+@ The principle is often used for the elements that **avoid** all the properties: they are the total minus the union. It works well when the intersections are easy to count, as for multiples, or when they depend only on how many sets are intersected.
+Contare in due modi produce identità. Ognuna delle seguenti si legge come due descrizioni dello stesso insieme.
+@ Counting in two ways produces identities. Each of the following reads as two descriptions of the same set.
+| Identità | Che cosa si conta |
+@ | Identity | What is counted |
+|---|---|
+| $\sum_k\binom nk=2^n$ | i sottoinsiemi: per grandezza, oppure elemento per elemento |
+@ | $\sum_k\binom nk=2^n$ | the subsets: by size, or element by element |
+| $\sum_kk\binom nk=n\,2^{n-1}$ | le squadre con un capitano: prima la squadra, oppure prima il capitano |
+@ | $\sum_kk\binom nk=n\,2^{n-1}$ | the teams with a captain: first the team, or first the captain |
+| $\binom nm\binom mk=\binom nk\binom{n-k}{m-k}$ | comitati di $m$ persone con $k$ direttori |
+@ | $\binom nm\binom mk=\binom nk\binom{n-k}{m-k}$ | committees of $m$ people with $k$ directors |
+| $\sum_j\binom mj\binom n{k-j}=\binom{m+n}k$ | gruppi di $k$ da $m$ donne e $n$ uomini, divisi secondo quante sono le donne |
+@ | $\sum_j\binom mj\binom n{k-j}=\binom{m+n}k$ | groups of $k$ from $m$ women and $n$ men, split according to how many are women |
+| $\binom kk+\binom{k+1}k+\dots+\binom nk=\binom{n+1}{k+1}$ | sottoinsiemi di $k+1$ numeri, divisi secondo il più grande |
+@ | $\binom kk+\binom{k+1}k+\dots+\binom nk=\binom{n+1}{k+1}$ | subsets of $k+1$ numbers, split according to the largest |
+Un'altra forma dello stesso spirito è il **principio dei cassetti** generalizzato. Se $N$ oggetti stanno in $m$ cassetti, la media è $\tfrac Nm$, e almeno un cassetto ne contiene $\lceil N/m\rceil$: se tutti stessero sotto la media, il totale sarebbe minore di $N$. Sulla testa crescono meno di $200\,000$ capelli. In una città con $1{,}4$ milioni di abitanti ce ne sono dunque almeno sette con lo stesso numero di capelli, e nessuno saprà mai chi.
+@ Another form of the same spirit is the generalised **pigeonhole principle**. If $N$ objects are in $m$ drawers, the mean is $\tfrac Nm$, and at least one drawer contains $\lceil N/m\rceil$ of them: if all were below the mean, the total would be less than $N$. Fewer than $200\,000$ hairs grow on a head. In a city with $1.4$ million inhabitants there are therefore at least seven with the same number of hairs, and nobody will ever know who.
+::: approfondimento Uguaglianze che si vedono ¦ Equalities that can be seen
+Una dimostrazione algebrica di $\sum_kk\binom nk=n2^{n-1}$ occupa qualche riga di semplificazioni, e alla fine si è convinti senza sapere perché. La dimostrazione con il capitano si racconta a voce: a sinistra si sceglie una squadra di $k$ persone e poi il suo capitano; a destra si sceglie il capitano e poi, per ciascuna delle altre $n-1$ persone, se farne parte. Le squadre con capitano sono le stesse. I matematici chiamano **biiettive** le dimostrazioni di questo tipo, e le cercano anche per formule già dimostrate, perché rivelano una ragione. Alcune mancano ancora: ci sono identità vere da decenni, verificate con l'algebra o al calcolatore, di cui nessuno ha trovato una corrispondenza che le renda evidenti.
+@ An algebraic proof of $\sum_kk\binom nk=n2^{n-1}$ takes a few lines of simplifications, and in the end one is convinced without knowing why. The proof with the captain can be told aloud: on the left choose a team of $k$ people and then its captain; on the right choose the captain and then, for each of the other $n-1$ people, whether they belong. The teams with a captain are the same. Mathematicians call proofs of this kind **bijective**, and look for them even for formulas already proved, because they reveal a reason. Some are still missing: there are identities known to be true for decades, verified with algebra or by computer, for which nobody has found a correspondence that makes them evident.
+:::
+
+# dimostrazione
+**Inclusione ed esclusione.** Sia $x$ un elemento che sta in esattamente $r\ge1$ degli insiemi. In $S_j$ compare $\binom rj$ volte, tante quante le scelte di $j$ insiemi fra i suoi $r$. Il suo contributo al membro destro è $\binom r1-\binom r2+\dots\pm\binom rr$. Per il teorema del binomio $0=(1-1)^r=1-\binom r1+\binom r2-\dots$, quindi il contributo vale $1$. Ogni elemento dell'unione conta una volta, gli altri zero. $\square$
+@ **Inclusion–exclusion.** Let $x$ be an element that is in exactly $r\ge1$ of the sets. In $S_j$ it appears $\binom rj$ times, as many as the choices of $j$ sets among its $r$. Its contribution to the right-hand side is $\binom r1-\binom r2+\dots\pm\binom rr$. By the binomial theorem $0=(1-1)^r=1-\binom r1+\binom r2-\dots$, hence the contribution is $1$. Every element of the union counts once, the others zero. $\square$
+**Le buste tutte sbagliate.** Sia $A_i$ l'insieme degli ordinamenti in cui la lettera $i$ è al suo posto. Un'intersezione di $j$ di essi ha $(n-j)!$ elementi, e ce ne sono $\binom nj$: $S_j=\tfrac{n!}{j!}$. Gli ordinamenti che li evitano tutti sono $n!\left(1-\tfrac1{1!}+\tfrac1{2!}-\dots\pm\tfrac1{n!}\right)$, il risultato che la stazione precedente otteneva con una ricorrenza. $\square$
+@ **All the envelopes wrong.** Let $A_i$ be the set of orderings in which letter $i$ is in its place. An intersection of $j$ of them has $(n-j)!$ elements, and there are $\binom nj$ of them: $S_j=\tfrac{n!}{j!}$. The orderings that avoid them all are $n!\left(1-\tfrac1{1!}+\tfrac1{2!}-\dots\pm\tfrac1{n!}\right)$, the result that the previous station obtained with a recurrence. $\square$
+
+# esempi
+::: esempio Contare i numeri primi fino a cento ¦ Counting the primes up to a hundred
+Un numero composto minore o uguale a $100$ ha un divisore primo al più $10$: uno fra $2,3,5,7$.
+@ A composite number less than or equal to $100$ has a prime divisor at most $10$: one of $2,3,5,7$.
+**Le somme.** $S_1=50+33+20+14=117$, $S_2=16+10+7+6+4+2=45$, $S_3=3+2+1+0=6$, $S_4=0$.
+@ **The sums.** $S_1=50+33+20+14=117$, $S_2=16+10+7+6+4+2=45$, $S_3=3+2+1+0=6$, $S_4=0$.
+**L'unione.** $117-45+6=78$ numeri divisibili per almeno uno dei quattro.
+@ **The union.** $117-45+6=78$ numbers divisible by at least one of the four.
+**Le correzioni.** Restano $22$ numeri. Fra essi c'è $1$, da togliere; mancano $2,3,5,7$, da aggiungere: $22-1+4=25$ primi.
+@ **The corrections.** $22$ numbers remain. Among them is $1$, to be removed; $2,3,5,7$ are missing, to be added: $22-1+4=25$ primes.
+:::
+::: esempio Tutti ricevono qualcosa ¦ Everyone gets something
+$5$ regali diversi a $3$ bambini, e nessuno deve restare senza. In quanti modi?
+@ $5$ different presents to $3$ children, and nobody must be left without. In how many ways?
+**Senza vincolo.** Ogni regalo sceglie il bambino: $3^5=243$.
+@ **Without constraint.** Every present chooses its child: $3^5=243$.
+**Chi resta fuori.** $A_i$: il bambino $i$ è senza regali. $S_1=3\cdot2^5=96$, $S_2=3\cdot1^5=3$, $S_3=0$.
+@ **Who is left out.** $A_i$: child $i$ has no presents. $S_1=3\cdot2^5=96$, $S_2=3\cdot1^5=3$, $S_3=0$.
+**Il risultato.** $243-96+3=150$. Sono le funzioni suriettive da $5$ a $3$ elementi.
+@ **The result.** $243-96+3=150$. These are the surjective functions from $5$ to $3$ elements.
+:::
+::: esempio Somme lungo una diagonale ¦ Sums along a diagonal
+Calcolare $\binom22+\binom32+\binom42+\dots+\binom{10}2$ senza sommare.
+@ Calculate $\binom22+\binom32+\binom42+\dots+\binom{10}2$ without adding.
+**L'insieme.** I terzetti di numeri fra $1$ e $11$.
+@ **The set.** The trios of numbers between $1$ and $11$.
+**Primo conto.** $\binom{11}3=165$.
+@ **First count.** $\binom{11}3=165$.
+**Secondo conto.** Se il più grande è $m+1$, gli altri due si scelgono fra i primi $m$: $\binom m2$ modi. Sommando per $m$ da $2$ a $10$ si ottiene la somma cercata. $\square$
+@ **Second count.** If the largest is $m+1$, the other two are chosen among the first $m$: $\binom m2$ ways. Adding for $m$ from $2$ to $10$ gives the sum we want. $\square$
+:::
+Il programma applica il principio a un numero qualsiasi di divisori e lo confronta con il conteggio diretto.
+@ The program applies the principle to any number of divisors and compares it with the direct count.
+```python Togliere e rimettere ¦ Taking away and putting back
+from itertools import combinations
+from math import factorial, lcm
+
+def ⟦unione¦union⟧(N, ⟦divisori¦divisors⟧):
+    ⟦totale¦total⟧ = 0
+    for j in range(1, len(⟦divisori¦divisors⟧) + 1):
+        S = sum(N // lcm(*c) for c in combinations(⟦divisori¦divisors⟧, j))
+        ⟦totale¦total⟧ += S if j % 2 else -S
+    return ⟦totale¦total⟧
+
+for ⟦divisori¦divisors⟧ in ([2, 3, 5], [2, 3, 5, 7], [4, 6, 10]):
+    ⟦diretto¦direct⟧ = sum(any(n % d == 0 for d in ⟦divisori¦divisors⟧) for n in range(1, 1001))
+    print(⟦divisori, unione(1000, divisori), diretto¦divisors, union(1000, divisors), direct⟧)
+
+for n in (4, 10):
+    print(n, sum((-1)**j * factorial(n) // factorial(j) for j in range(n + 1)))
+>>> uscita
+[2, 3, 5] 734 734
+[2, 3, 5, 7] 772 772
+[4, 6, 10] 366 366
+4 9
+10 1334961
+```
+Con divisori che hanno fattori comuni, come $4,6,10$, l'intersezione si trova con il minimo comune multiplo: moltiplicarli darebbe un numero sbagliato. Le ultime due righe sono le buste sbagliate, $9$ e $1\,334\,961$.
+@ With divisors that have common factors, like $4,6,10$, the intersection is found with the least common multiple: multiplying them would give a wrong number. The last two lines are the wrong envelopes, $9$ and $1\,334\,961$.
+
+# errori
+::: errore Fermarsi alle coppie ¦ Stopping at the pairs
+$|A|+|B|+|C|$ meno le tre intersezioni toglie il centro del tutto. Il controllo elemento per elemento lo rivela: saldo $3-3=0$.
+@ $|A|+|B|+|C|$ minus the three intersections removes the centre altogether. The element-by-element check reveals it: balance $3-3=0$.
+:::
+::: errore Confondere «soltanto» con «anche» ¦ Confusing "only" with "also"
+«Quindici conoscono Python e Java» comprende chi conosce anche il C. Le zone del disegno con esattamente due linguaggi sono più piccole: $15-6=9$.
+@ "Fifteen know Python and Java" includes those who also know C. The zones of the drawing with exactly two languages are smaller: $15-6=9$.
+:::
+::: errore Due conti di insiemi diversi ¦ Two counts of different sets
+Prima di scrivere l'uguaglianza si controlla che i due conti descrivano **gli stessi** oggetti. Contare le squadre a sinistra e le squadre con capitano a destra produce un'identità falsa.
+@ Before writing the equality check that the two counts describe **the same** objects. Counting teams on the left and teams with a captain on the right produces a false identity.
+:::
+
+# esercizi
+::: esercizio Due insiemi ¦ Two sets [base]
+In un gruppo di $80$ persone $50$ parlano inglese, $30$ francese e $12$ nessuna delle due lingue. Quante le parlano entrambe? Quante soltanto l'inglese?
+@ In a group of $80$ people $50$ speak English, $30$ French and $12$ neither language. How many speak both? How many only English?
+>>> soluzione
+**Almeno una.** $80-12=68$.
+@ **At least one.** $80-12=68$.
+---
+**Entrambe.** $50+30-68=12$.
+@ **Both.** $50+30-68=12$.
+---
+**Soltanto inglese.** $50-12=38$.
+@ **Only English.** $50-12=38$.
+:::
+::: esercizio Cassetti ¦ Drawers [base]
+Quante persone servono per essere certi che almeno due compiano gli anni nello stesso mese? E almeno quattro?
+@ How many people are needed to be certain that at least two have their birthday in the same month? And at least four?
+>>> soluzione
+**Almeno due.** $13$, uno più dei mesi.
+@ **At least two.** $13$, one more than the months.
+---
+**Almeno quattro.** Con $36$ persone possono essere tre per mese. Ne servono $37$.
+@ **At least four.** With $36$ people they may be three per month. $37$ are needed.
+:::
+::: esercizio Password con tutti i tipi ¦ Passwords with all the types [medio]
+Quante parole di $4$ simboli dall'alfabeto $\{a,b,c,1,2\}$ contengono almeno una lettera e almeno una cifra? E quante contengono ciascuna delle tre lettere almeno una volta?
+@ How many words of $4$ symbols from the alphabet $\{a,b,c,1,2\}$ contain at least one letter and at least one digit? And how many contain each of the three letters at least once?
+>>> soluzione
+**La prima.** Tutte $5^4=625$; senza lettere $2^4=16$; senza cifre $3^4=81$; senza nulla $0$: $625-97=528$.
+@ **The first.** All $5^4=625$; without letters $2^4=16$; without digits $3^4=81$; without anything $0$: $625-97=528$.
+---
+**La seconda.** Mancando una lettera data restano $4$ simboli: $S_1=3\cdot4^4=768$, $S_2=3\cdot3^4=243$, $S_3=2^4=16$.
+@ **The second.** If a given letter is missing $4$ symbols remain: $S_1=3\cdot4^4=768$, $S_2=3\cdot3^4=243$, $S_3=2^4=16$.
+---
+**Il saldo.** $625-768+243-16=84$. Il controllo: una lettera doppia, $3\cdot\tfrac{4!}{2!}=36$, oppure una cifra, $2\cdot4!=48$.
+@ **The balance.** $625-768+243-16=84$. The check: one doubled letter, $3\cdot\tfrac{4!}{2!}=36$, or one digit, $2\cdot4!=48$.
+:::
+::: esercizio Un'identità da raccontare ¦ An identity to be told [medio]
+Dimostra, contando in due modi, che $\binom{2n}2=2\binom n2+n^2$. Poi trova la formula analoga per $\binom{3n}2$.
+@ Prove, by counting in two ways, that $\binom{2n}2=2\binom n2+n^2$. Then find the analogous formula for $\binom{3n}2$.
+>>> soluzione
+**L'insieme.** Le coppie fra $2n$ persone, divise in $n$ con la maglia rossa e $n$ con la blu.
+@ **The set.** The pairs among $2n$ people, split into $n$ in a red shirt and $n$ in a blue one.
+---
+**I casi.** Stesso colore: $\binom n2$ per i rossi e altrettante per i blu. Colori diversi: $n\cdot n$. $\square$
+@ **The cases.** Same colour: $\binom n2$ for the reds and as many for the blues. Different colours: $n\cdot n$. $\square$
+---
+**Con tre colori.** $3\binom n2+3n^2$: tre gruppi, e tre coppie di gruppi.
+@ **With three colours.** $3\binom n2+3n^2$: three groups, and three pairs of groups.
+:::
+::: esercizio Coppie che si odiano ¦ Couples that quarrel [avanzato]
+Tre coppie si siedono in fila su $6$ sedie. In quanti modi nessuno sta accanto al proprio compagno?
+@ Three couples sit in a row on $6$ chairs. In how many ways is nobody next to their own partner?
+>>> soluzione
+**Gli insiemi.** $A_i$: la coppia $i$ è vicina. Una coppia vicina si tratta come un blocco, che si può girare in $2$ modi.
+@ **The sets.** $A_i$: couple $i$ is adjacent. An adjacent couple is treated as a block, which can be turned in $2$ ways.
+---
+**Le intersezioni.** Un blocco e quattro persone: $2\cdot5!=240$. Due blocchi: $4\cdot4!=96$. Tre: $8\cdot3!=48$.
+@ **The intersections.** One block and four people: $2\cdot5!=240$. Two blocks: $4\cdot4!=96$. Three: $8\cdot3!=48$.
+---
+**Le somme.** $S_1=3\cdot240=720$, $S_2=3\cdot96=288$, $S_3=48$.
+@ **The sums.** $S_1=3\cdot240=720$, $S_2=3\cdot96=288$, $S_3=48$.
+---
+**Il risultato.** $720-(720-288+48)=240$: un terzo degli ordinamenti.
+@ **The result.** $720-(720-288+48)=240$: a third of the orderings.
+:::
+
+# domande
+::: domanda Il saldo di un elemento ¦ The balance of an element
+Un elemento sta in esattamente quattro insiemi. Quante volte è contato in $S_2$?
+@ An element is in exactly four sets. How many times is it counted in $S_2$?
+( ) $4$ | È il conto in $S_1$.
+@ $4$ | It is the count in $S_1$.
+( ) $2$ | $2$ è il numero di insiemi per intersezione.
+@ $2$ | $2$ is the number of sets per intersection.
+(x) $6$ | Le coppie di insiemi che lo contengono: $\binom42$.
+@ $6$ | The pairs of sets that contain it: $\binom42$.
+:::
+::: domanda Dati impossibili ¦ Impossible data
+Un sondaggio su $100$ persone dichiara: $70$ usano il treno, $60$ l'autobus, $20$ entrambi. Che cosa se ne deduce?
+@ A survey of $100$ people declares: $70$ use the train, $60$ the bus, $20$ both. What can we deduce?
+(x) I dati contengono un errore. | L'unione avrebbe $110$ persone, più del totale.
+@ The data contain a mistake. | The union would have $110$ people, more than the total.
+( ) Tutti usano almeno un mezzo. | Servirebbe un'unione di $100$.
+@ Everyone uses at least one means. | It would take a union of $100$.
+( ) $10$ persone non usano nulla. | $70+60-20$ supera $100$: il conto va oltre il totale.
+@ $10$ people use nothing. | $70+60-20$ exceeds $100$: the count goes beyond the total.
+:::
+::: domanda Perché vale l'identità ¦ Why the identity holds
+$\binom n0+\binom n1+\dots+\binom nn=2^n$ perché:
+@ $\binom n0+\binom n1+\dots+\binom nn=2^n$ because:
+( ) I coefficienti raddoppiano da una riga all'altra. | Raddoppia la somma; i singoli no.
+@ The coefficients double from one row to the next. | The sum doubles; the single ones do not.
+( ) Ogni coefficiente è una potenza di due. | $\binom42=6$ la smentisce.
+@ Every coefficient is a power of two. | $\binom42=6$ refutes it.
+(x) I due membri contano i sottoinsiemi di un insieme con $n$ elementi. | A sinistra per grandezza, a destra decidendo elemento per elemento.
+@ Both sides count the subsets of a set with $n$ elements. | On the left by size, on the right deciding element by element.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due conti dello stesso insieme danno la stessa risposta: è un modo di dimostrare identità.
+@ Two counts of the same set give the same answer: it is a way of proving identities.
+- $|A\cup B\cup C|=S_1-S_2+S_3$, e i segni si alternano per qualunque numero di insiemi.
+@ $|A\cup B\cup C|=S_1-S_2+S_3$, and the signs alternate for any number of sets.
+- Per controllare una formula si segue un elemento e si guarda il saldo.
+@ To check a formula follow one element and look at the balance.
+- Con $N$ oggetti in $m$ cassetti, uno ne contiene almeno $\lceil N/m\rceil$.
+@ With $N$ objects in $m$ drawers, one contains at least $\lceil N/m\rceil$.
+:::
+**Prima di questa lezione**: [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
+@ **Before this lesson**: [Arrangements, combinations, coefficients](unit:combinatoria-2).
+**Dopo questa lezione**: [Password, mani di carte, reti](unit:combinatoria-4), [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+@ **After this lesson**: [Passwords, card hands, networks](unit:combinatoria-4), [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Per approfondire**: A. Benjamin e J. Quinn, *Proofs that Really Count*; M. Aigner e G. Ziegler, *Proofs from THE BOOK*.
+@ **Further reading**: A. Benjamin and J. Quinn, *Proofs that Really Count*; M. Aigner and G. Ziegler, *Proofs from THE BOOK*.

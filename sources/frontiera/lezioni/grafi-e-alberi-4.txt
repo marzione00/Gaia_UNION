@@ -1,0 +1,335 @@
+unit: grafi-e-alberi-4
+titolo: Mappe, reti, pagine ¦ Maps, networks, pages
+sottotitolo: La strada più veloce, i collegamenti da cui dipende tutto, e come si misura l'importanza di una pagina ¦ The fastest road, the links on which everything depends, and how the importance of a page is measured
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre strade o cinque ¦ Three roads or five
+Il navigatore deve portarti da $A$ a $H$. C'è un percorso di tre strade che richiede $25$ minuti, e uno di cinque che ne richiede $23$. Quale propone? E come fa a essere sicuro che fra tutti i percorsi della città non ce ne sia uno migliore?
+@ The navigator must take you from $A$ to $H$. There is a route of three roads that takes $25$ minutes, and one of five that takes $23$. Which does it suggest? And how can it be sure that among all the routes of the city there is no better one?
+:::
+Contare le strade è inutile: conta la somma dei tempi. Provare tutti i percorsi è impossibile, perché in una città vera sono troppi. L'algoritmo che i navigatori usano da decenni, con molte astuzie sopra, sta in dieci righe e **dimostra** la propria risposta mentre la trova. Dopo le mappe guarderemo due reti di altro genere: quelle che devono resistere ai guasti e quella delle pagine del web.
+@ Counting the roads is useless: what counts is the sum of the times. Trying all the routes is impossible, because in a real city there are too many. The algorithm that navigators have used for decades, with many refinements on top, fits in ten lines and **proves** its own answer while finding it. After the maps we shall look at two networks of another kind: those that must withstand failures and that of the pages of the web.
+
+# idea
+::: idea Il più vicino è già sistemato ¦ The nearest is already settled
+Si parte da $A$ e si guardano i nodi raggiungibili con una strada. Il più vicino fra questi ha già la sua distanza definitiva: per arrivarci da un'altra parte bisognerebbe prima passare da un nodo più lontano, e poi aggiungere altro tempo. Lo si fissa, si guarda se passando da lui conviene andare altrove, e si ripete.
+@ Start from $A$ and look at the nodes reachable by one road. The nearest among these already has its final distance: to get there from another side we would first have to pass through a more distant node, and then add more time. Fix it, see whether passing through it is a good way to go elsewhere, and repeat.
+:::
+Immagina di versare acqua in $A$, con tubi lunghi quanto i tempi di percorrenza e acqua che avanza di un metro al minuto. I nodi si bagnano in ordine di distanza, e l'istante in cui un nodo si bagna è la sua distanza da $A$. L'algoritmo salta da un istante interessante al successivo.
+@ Imagine pouring water into $A$, with pipes as long as the travel times and water advancing one metre a minute. The nodes get wet in order of distance, and the instant at which a node gets wet is its distance from $A$. The algorithm jumps from one interesting instant to the next.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'acqua va dappertutto, anche lontano dalla meta. I navigatori veri aiutano la ricerca con una stima della distanza che manca, e trascurano le direzioni senza speranza.
+@ Water goes everywhere, even far from the destination. Real navigators help the search with an estimate of the remaining distance, and neglect the hopeless directions.
+- Un tubo ha una lunghezza positiva. Se un arco avesse un costo negativo, un guadagno, il ragionamento «chi è più vicino è sistemato» crollerebbe.
+@ A pipe has a positive length. If an edge had a negative cost, a gain, the reasoning "whoever is nearest is settled" would collapse.
+
+# esperimento
+::: previsione Un semaforo su ogni strada ¦ A traffic light on every road
+In città il percorso più veloce da $A$ a $H$ dura $23$ minuti. Si aggiunge un semaforo su **ogni** strada, e ogni strada richiede due minuti in più. Il percorso più veloce resta lo stesso?
+@ In the city the fastest route from $A$ to $H$ takes $23$ minutes. A traffic light is added on **every** road, and every road takes two minutes more. Does the fastest route stay the same?
+( ) Sì, perché tutte le strade peggiorano allo stesso modo.
+@ Yes, because all the roads get worse in the same way.
+(x) Può cambiare.
+@ It may change.
+( ) Sì, ma dura due minuti in più.
+@ Yes, but it takes two minutes more.
+>>> esito
+Il percorso di cinque strade perde dieci minuti e arriva a $33$, quello di tre ne perde sei e arriva a $31$. Aggiungere la stessa quantità a ogni arco punisce i percorsi con molti archi. Se invece ogni tempo **raddoppia**, tutte le somme raddoppiano e la classifica resta com'era.
+@ The route of five roads loses ten minutes and reaches $33$, that of three loses six and reaches $31$. Adding the same amount to every edge punishes the routes with many edges. If instead every time **doubles**, all the sums double and the ranking stays as it was.
+:::
+::: laboratorio grafi
+{"vista":"cammino","a":"H","nodi":{"A":[2,50],"B":[26,10],"C":[26,92],"D":[48,50],"E":[62,4],"F":[62,98],"G":[80,42],"H":[98,84]},"scelte":[{"nome":"⟦Un giorno normale¦A normal day⟧","da":"A","archi":[["A","B",7],["A","C",3],["B","C",9],["B","D",4],["C","D",6],["C","F",14],["B","E",9],["D","E",5],["D","G",11],["D","F",7],["E","G",3],["F","G",4],["F","H",8],["G","H",6]]},{"nome":"⟦Strada chiusa¦Road closed⟧","da":"A","archi":[["A","B",7],["A","C",3],["B","C",9],["B","D",4],["C","D",6],["C","F",14],["B","E",9],["D","E",5],["D","G",11],["D","F",7],["F","G",4],["F","H",8],["G","H",6]]},{"nome":"⟦Con i semafori¦With traffic lights⟧","da":"A","archi":[["A","B",9],["A","C",5],["B","C",11],["B","D",6],["C","D",8],["C","F",16],["B","E",11],["D","E",7],["D","G",13],["D","F",9],["E","G",5],["F","G",6],["F","H",10],["G","H",8]]}]}
+---
+Il numero accanto a ogni nodo è il miglior tempo trovato finora. Vai avanti e segui $F$ e $G$: quante volte cambia il loro numero, e quando smette di cambiare? Poi prova con la strada $EG$ chiusa e con i semafori. Tocca un altro nodo per partire da lì.
+@ The number beside every node is the best time found so far. Move forward and follow $F$ and $G$: how many times does their number change, and when does it stop changing? Then try with road $EG$ closed and with the traffic lights. Touch another node to start from there.
+:::
+Il numero di $F$ scende da $17$ a $16$, quello di $G$ da $20$ a $17$. Una volta che un nodo è fissato, il suo numero resta fermo per sempre. Con la strada chiusa si passa da $F$ e si perde un solo minuto: la rete aveva una riserva quasi altrettanto buona.
+@ The number of $F$ goes down from $17$ to $16$, that of $G$ from $20$ to $17$. Once a node is fixed, its number stays still for ever. With the road closed we go through $F$ and lose a single minute: the network had an almost equally good spare.
+
+# formalismo
+**Mappe.** In un grafo pesato la lunghezza di un cammino è la somma dei pesi dei suoi archi, e la distanza $\delta(s,v)$ è la più piccola lunghezza possibile. L'**algoritmo di Dijkstra** tiene per ogni nodo un numero provvisorio $d(v)$.
+@ **Maps.** In a weighted graph the length of a path is the sum of the weights of its edges, and the distance $\delta(s,v)$ is the smallest possible length. **Dijkstra's algorithm** keeps for every node a provisional number $d(v)$.
+1. $d(s)=0$ e $d(v)=\infty$ per gli altri. Nessun nodo è fissato.
+@ 1. $d(s)=0$ and $d(v)=\infty$ for the others. No node is fixed.
+2. Fra i nodi aperti si sceglie quello con $d$ più piccolo e lo si fissa.
+@ 2. Among the open nodes choose the one with the smallest $d$ and fix it.
+3. Per ogni suo vicino $w$: se $d(v)+p(vw)<d(w)$, si aggiorna $d(w)$ e si annota di arrivare da $v$.
+@ 3. For every neighbour $w$ of it: if $d(v)+p(vw)<d(w)$, update $d(w)$ and note that we come from $v$.
+4. Si ripete finché restano nodi raggiungibili da fissare.
+@ 4. Repeat while reachable nodes remain to be fixed.
+::: legge Correttezza dell'algoritmo di Dijkstra ¦ Correctness of Dijkstra's algorithm
+Se tutti i pesi sono $\ge0$, nel momento in cui un nodo viene fissato vale $d(v)=\delta(s,v)$. Con una struttura adatta a trovare il minimo, il lavoro è dell'ordine di $(n+m)\log n$.
+@ If all the weights are $\ge0$, at the moment a node is fixed $d(v)=\delta(s,v)$ holds. With a suitable structure for finding the minimum, the work is of the order of $(n+m)\log n$.
+:::
+**Reti che resistono.** Un arco è **critico** se togliendolo il grafo si spezza. Un nodo è critico se il grafo si spezza togliendo lui e i suoi archi. Gli archi critici sono esattamente quelli che stanno fuori da ogni ciclo, perché su un ciclo il resto del giro fa da deviazione. In un albero tutti gli archi sono critici, in un anello nessuno. Per questo le reti di calcolatori e quelle elettriche si progettano ad anelli, pagando qualche collegamento in più.
+@ **Networks that withstand.** An edge is **critical** if removing it splits the graph. A node is critical if the graph is split by removing the node with its edges. The critical edges are exactly those lying outside every cycle, because on a cycle the rest of the loop acts as a detour. In a tree all the edges are critical, in a ring none. This is why computer networks and power grids are designed in rings, paying for some extra links.
+**Pagine.** Il web è un grafo orientato: le pagine sono nodi, i rimandi frecce. Contare i rimandi ricevuti misura male l'importanza, perché chiunque può crearne mille da pagine inutili. Larry Page e Sergey Brin, nel 1998, proposero di pesarli: un rimando vale quanto è importante chi lo fa, diviso per quanti ne fa.
+@ **Pages.** The web is a directed graph: the pages are nodes, the references arrows. Counting the references received measures importance badly, because anyone can create a thousand from useless pages. Larry Page and Sergey Brin, in 1998, proposed weighting them: a reference is worth as much as the importance of whoever makes it, divided by how many it makes.
+::: definizione PageRank ¦ PageRank
+In una rete di $n$ pagine, ciascuna con almeno un rimando, l'importanza $r_v$ soddisfa
+@ In a network of $n$ pages, each with at least one reference, the importance $r_v$ satisfies
+$$r_v=\frac{1-d}n+d\sum_{u\to v}\frac{r_u}{\ell_u},$$
+dove $\ell_u$ è il numero di rimandi che partono da $u$, e $d$ è un numero fra $0$ e $1$, di solito $0{,}85$. La somma di tutte le importanze è $1$.
+@ where $\ell_u$ is the number of references leaving $u$, and $d$ is a number between $0$ and $1$, usually $0.85$. The sum of all the importances is $1$.
+:::
+::: lettura Quattro pagine e i loro rimandi ¦ Four pages and their references
+{{fig:pagine}}
+---
+$$\parte{c}{r_A}=\frac{1-d}4+d\left(\parte{i}{\frac{r_C}2+r_D}\right)$$
+[c] $r_A$ : l'importanza di $A$, circa il $32\%$
+@ the importance of $A$, about $32\%$
+[i] $\tfrac{r_C}2+r_D$ : ciò che riceve: $C$ divide la propria fra due rimandi, $D$ la dà tutta
+@ what it receives: $C$ divides its own between two references, $D$ gives it all
+[u] $\tfrac12,1$ : le quote degli altri rimandi: quelle in uscita da una pagina sommano sempre a $1$
+@ the shares of the other references: those leaving a page always add up to $1$
+:::
+Dietro la formula c'è un navigatore distratto. Da ogni pagina, con probabilità $d$ segue un rimando a caso; con probabilità $1-d$ si stanca e salta su una pagina qualsiasi. Dopo molto tempo, $r_v$ è la probabilità di trovarlo su $v$. Con le matrici la definizione dice che $\vect r$ è un autovettore: la stessa idea delle vibrazioni e delle popolazioni, applicata a miliardi di pagine.
+@ Behind the formula there is an absent-minded surfer. From every page, with probability $d$ they follow a random reference; with probability $1-d$ they tire and jump to any page. After a long time, $r_v$ is the probability of finding them on $v$. With matrices the definition says that $\vect r$ is an eigenvector: the same idea as vibrations and populations, applied to billions of pages.
+::: approfondimento Piccoli mondi ¦ Small worlds
+Negli anni Sessanta lo psicologo Stanley Milgram affidò alcune lettere a persone scelte nel Midwest, con la regola di passarle soltanto a conoscenti, fino a un agente di cambio di Boston. Arrivarono meno di un terzo delle lettere, con cinque o sei passaggi in media: di lì vengono i «sei gradi di separazione». Nel 2011 uno studio su $721$ milioni di utenti di una rete sociale trovò una distanza media di $4{,}74$. Il conto grossolano è incoraggiante: con cento conoscenti a testa, in cinque passaggi si raggiungono $100^5=10^{10}$ persone. In realtà i conoscenti di una persona si conoscono fra loro, e i passaggi si sprecano. Duncan Watts e Steven Strogatz mostrarono nel 1998 che bastano pochissimi legami lontani, aggiunti a una rete tutta locale, per far crollare le distanze. La stessa struttura rende veloci le notizie e le epidemie.
+@ In the nineteen-sixties the psychologist Stanley Milgram entrusted some letters to people chosen in the Midwest, with the rule of passing them only to acquaintances, up to a stockbroker in Boston. Fewer than a third of the letters arrived, with five or six steps on average: from there come the "six degrees of separation". In 2011 a study of $721$ million users of a social network found a mean distance of $4.74$. The rough count is encouraging: with a hundred acquaintances each, in five steps we reach $100^5=10^{10}$ people. In reality a person's acquaintances know one another, and the steps are wasted. Duncan Watts and Steven Strogatz showed in 1998 that very few distant links, added to an entirely local network, are enough to make the distances collapse. The same structure makes news and epidemics fast.
+:::
+
+# dimostrazione
+**Dijkstra.** Il numero $d(v)$ è sempre la lunghezza di un cammino vero, quindi $d(v)\ge\delta(s,v)$. Si mostra per induzione che per ogni nodo fissato vale l'uguaglianza. Sia $v$ il prossimo da fissare, e si consideri un cammino qualunque da $s$ a $v$. Parte da un nodo fissato e finisce in uno aperto: sia $xy$ il primo arco che esce dai fissati. Per ipotesi $d(x)=\delta(s,x)$, e quando $x$ è stato fissato si è aggiornato $y$, quindi $d(y)$ è al più la lunghezza del cammino fino a $y$. Il resto del cammino ha lunghezza $\ge0$, e $v$ è stato scelto perché ha il $d$ più piccolo. Il cammino intero è lungo almeno $d(y)\ge d(v)$. Nessun cammino batte $d(v)$. $\square$
+@ **Dijkstra.** The number $d(v)$ is always the length of a real path, hence $d(v)\ge\delta(s,v)$. We show by induction that for every fixed node equality holds. Let $v$ be the next to be fixed, and consider any path from $s$ to $v$. It starts at a fixed node and ends at an open one: let $xy$ be the first edge leaving the fixed ones. By hypothesis $d(x)=\delta(s,x)$, and when $x$ was fixed $y$ was updated, hence $d(y)$ is at most the length of the path up to $y$. The rest of the path has length $\ge0$, and $v$ was chosen because it has the smallest $d$. The whole path is at least $d(y)\ge d(v)$ long. No path beats $d(v)$. $\square$
+**PageRank esiste ed è unico.** Sia $F(\vect r)$ il secondo membro della definizione, e si misuri la distanza fra due vettori con $\|\vect r-\vect q\|=\sum_v|r_v-q_v|$. Ogni pagina ridistribuisce la propria differenza senza aumentarla, quindi $\|F(\vect r)-F(\vect q)\|\le d\,\|\vect r-\vect q\|$. Se le soluzioni fossero due, la loro distanza $D$ soddisferebbe $D\le dD$ con $d<1$, cioè $D=0$. Partendo da un vettore qualsiasi con somma $1$ e applicando $F$ più volte, due iterazioni successive distano sempre meno, come i termini di una serie geometrica di ragione $d$: la successione converge a una soluzione, e dopo $k$ giri l'errore è al più $2d^k$. $\square$
+@ **PageRank exists and is unique.** Let $F(\vect r)$ be the right-hand side of the definition, and measure the distance between two vectors by $\|\vect r-\vect q\|=\sum_v|r_v-q_v|$. Every page redistributes its own difference without increasing it, hence $\|F(\vect r)-F(\vect q)\|\le d\,\|\vect r-\vect q\|$. If there were two solutions, their distance $D$ would satisfy $D\le dD$ with $d<1$, that is $D=0$. Starting from any vector with sum $1$ and applying $F$ several times, two successive iterations get closer and closer, like the terms of a geometric series of ratio $d$: the sequence converges to a solution, and after $k$ rounds the error is at most $2d^k$. $\square$
+
+# esempi
+::: esempio La tabella del navigatore ¦ The navigator's table
+Città del laboratorio, da $A$ a $H$. Ogni riga fissa un nodo; si scrivono soltanto i numeri che cambiano.
+@ Town of the laboratory, from $A$ to $H$. Every row fixes a node; only the numbers that change are written.
+| Fissato | Aggiornamenti | Aperti dopo |
+@ | Fixed | Updates | Open afterwards |
+| --- | --- | --- |
+@ | --- | --- | --- |
+| $A\;0$ | $B\,7$, $C\,3$ | $C\,3$, $B\,7$ |
+@ | $A\;0$ | $B\,7$, $C\,3$ | $C\,3$, $B\,7$ |
+| $C\;3$ | $D\,9$, $F\,17$ | $B\,7$, $D\,9$, $F\,17$ |
+@ | $C\;3$ | $D\,9$, $F\,17$ | $B\,7$, $D\,9$, $F\,17$ |
+| $B\;7$ | $E\,16$ | $D\,9$, $E\,16$, $F\,17$ |
+@ | $B\;7$ | $E\,16$ | $D\,9$, $E\,16$, $F\,17$ |
+| $D\;9$ | $E\,14$, $F\,16$, $G\,20$ | $E\,14$, $F\,16$, $G\,20$ |
+@ | $D\;9$ | $E\,14$, $F\,16$, $G\,20$ | $E\,14$, $F\,16$, $G\,20$ |
+| $E\;14$ | $G\,17$ | $F\,16$, $G\,17$ |
+@ | $E\;14$ | $G\,17$ | $F\,16$, $G\,17$ |
+| $F\;16$ | $H\,24$ | $G\,17$, $H\,24$ |
+@ | $F\;16$ | $H\,24$ | $G\,17$, $H\,24$ |
+| $G\;17$ | $H\,23$ | $H\,23$ |
+@ | $G\;17$ | $H\,23$ | $H\,23$ |
+**Il percorso.** Si risale da $H$: è arrivato da $G$, che è arrivato da $E$, poi $D$, $C$, $A$. Cinque strade, $3+6+5+3+6=23$.
+@ **The route.** Go back from $H$: it came from $G$, which came from $E$, then $D$, $C$, $A$. Five roads, $3+6+5+3+6=23$.
+**Il regalo.** La stessa tabella contiene i percorsi migliori da $A$ verso tutti gli altri nodi.
+@ **The gift.** The same table contains the best routes from $A$ to all the other nodes.
+:::
+::: esempio Dove si spezza la rete ¦ Where the network splits
+Sei uffici: $1,2,3$ collegati ad anello, $4,5,6$ collegati ad anello, e un solo cavo fra $3$ e $4$.
+@ Six offices: $1,2,3$ connected in a ring, $4,5,6$ connected in a ring, and a single cable between $3$ and $4$.
+**Gli archi critici.** Uno, $34$: è l'unico fuori dai cicli.
+@ **The critical edges.** One, $34$: it is the only one outside the cycles.
+**I nodi critici.** $3$ e $4$: senza $3$ gli uffici $1$ e $2$ restano isolati dagli altri.
+@ **The critical nodes.** $3$ and $4$: without $3$ offices $1$ and $2$ are isolated from the others.
+**Il rimedio.** Un cavo fra $1$ e $6$. Ora $34$ sta sul ciclo $1\,3\,4\,6$, e togliendo un nodo qualsiasi gli altri restano uniti. Un cavo fra $3$ e $5$ avrebbe salvato l'arco e lasciato critico il nodo $3$.
+@ **The remedy.** A cable between $1$ and $6$. Now $34$ lies on the cycle $1\,3\,4\,6$, and removing any node the others stay joined. A cable between $3$ and $5$ would have saved the edge and left node $3$ critical.
+:::
+::: esempio Importanza con carta e penna ¦ Importance with pen and paper
+Le quattro pagine della lettura, con $d=1$: $A$ rimanda a $B$ e $C$, $B$ a $C$, $C$ ad $A$ e $D$, $D$ ad $A$.
+@ The four pages of the reading, with $d=1$: $A$ refers to $B$ and $C$, $B$ to $C$, $C$ to $A$ and $D$, $D$ to $A$.
+**Le equazioni.** $r_B=\tfrac{r_A}2$, $\;r_D=\tfrac{r_C}2$, $\;r_C=\tfrac{r_A}2+r_B=r_A$, $\;r_A=\tfrac{r_C}2+r_D=r_C$.
+@ **The equations.** $r_B=\tfrac{r_A}2$, $\;r_D=\tfrac{r_C}2$, $\;r_C=\tfrac{r_A}2+r_B=r_A$, $\;r_A=\tfrac{r_C}2+r_D=r_C$.
+**La somma.** $r_A\left(1+\tfrac12+1+\tfrac12\right)=1$, quindi $r_A=r_C=\tfrac13$, $r_B=r_D=\tfrac16$.
+@ **The sum.** $r_A\left(1+\tfrac12+1+\tfrac12\right)=1$, hence $r_A=r_C=\tfrac13$, $r_B=r_D=\tfrac16$.
+**Con $d=0{,}85$.** $r_A=r_C=\tfrac{37}{114}\approx0{,}325$ e $r_B=r_D=\tfrac{10}{57}\approx0{,}175$: i salti a caso avvicinano un poco le pagine fra loro.
+@ **With $d=0.85$.** $r_A=r_C=\tfrac{37}{114}\approx0.325$ and $r_B=r_D=\tfrac{10}{57}\approx0.175$: the random jumps bring the pages a little closer to one another.
+:::
+Il programma cerca i percorsi nelle tre situazioni del laboratorio, poi fa girare il navigatore distratto finché i numeri si fermano.
+@ The program looks for the routes in the three situations of the laboratory, then lets the absent-minded surfer go round until the numbers settle.
+```python Percorsi e importanza ¦ Routes and importance
+import heapq
+
+⟦strade¦roads⟧ = {"AB": 7, "AC": 3, "BC": 9, "BD": 4, "CD": 6, "CF": 14, "BE": 9,
+          "DE": 5, "DG": 11, "DF": 7, "EG": 3, "FG": 4, "FH": 8, "GH": 6}
+
+def dijkstra(⟦strade¦roads⟧, ⟦da, a¦start, goal⟧):
+    ⟦aperti, fissati¦open_nodes, fixed⟧ = [(0, ⟦da¦start⟧)], set()
+    while ⟦aperti¦open_nodes⟧:
+        d, ⟦via¦way⟧ = heapq.heappop(⟦aperti¦open_nodes⟧)
+        v = ⟦via¦way⟧[-1]
+        if v == ⟦a¦goal⟧:
+            return d, ⟦via¦way⟧
+        if v in ⟦fissati¦fixed⟧:
+            continue
+        ⟦fissati¦fixed⟧.add(v)
+        for ⟦s, minuti¦s, minutes⟧ in ⟦strade¦roads⟧.items():
+            if v in s:
+                heapq.heappush(⟦aperti¦open_nodes⟧, (d + ⟦minuti, via¦minutes, way⟧ + s.replace(v, "")))
+
+print("⟦normale¦normal⟧", *dijkstra(⟦strade¦roads⟧, "A", "H"))
+print("⟦chiusa EG¦EG closed⟧", *dijkstra({s: m for s, m in ⟦strade¦roads⟧.items() if s != "EG"}, "A", "H"))
+print("⟦semafori¦lights⟧", *dijkstra({s: m + 2 for s, m in ⟦strade¦roads⟧.items()}, "A", "H"))
+
+⟦rimandi¦links⟧ = {"A": "BC", "B": "C", "C": "AD", "D": "A"}
+def ⟦importanza¦importance⟧(d, ⟦soglia¦threshold⟧=1e-6):
+    n, r, ⟦giri¦rounds⟧ = len(⟦rimandi¦links⟧), {v: float(v == "B") for v in ⟦rimandi¦links⟧}, 0
+    while True:
+        q = {v: (1 - d) / n + d * sum(r[u] / len(x) for u, x in ⟦rimandi¦links⟧.items() if v in x) for v in r}
+        ⟦giri¦rounds⟧ += 1
+        if sum(abs(q[v] - r[v]) for v in r) < ⟦soglia¦threshold⟧:
+            return ⟦giri¦rounds⟧, {v: round(x, 3) for v, x in q.items()}
+        r = q
+for d in (0.5, 0.85, 1):
+    print(d, *⟦importanza¦importance⟧(d))
+>>> uscita
+⟦normale 23 ACDEGH¦normal 23 ACDEGH⟧
+⟦chiusa EG 24 ACDFH¦EG closed 24 ACDFH⟧
+⟦semafori 31 ACFH¦lights 31 ACFH⟧
+0.5 16 {'A': 0.3, 'B': 0.2, 'C': 0.3, 'D': 0.2}
+0.85 30 {'A': 0.325, 'B': 0.175, 'C': 0.325, 'D': 0.175}
+1 45 {'A': 0.333, 'B': 0.167, 'C': 0.333, 'D': 0.167}
+```
+Il navigatore parte sempre da $B$, e la partenza sparisce dal risultato. Con $d$ più piccolo si dimentica prima, e le pagine si somigliano di più: $0{,}85$ è un compromesso fra velocità e capacità di distinguere.
+@ The surfer always starts from $B$, and the start disappears from the result. With a smaller $d$ it is forgotten sooner, and the pages resemble one another more: $0.85$ is a compromise between speed and the ability to distinguish.
+
+# errori
+::: errore Usare Dijkstra con pesi negativi ¦ Using Dijkstra with negative weights
+Archi orientati $A\to B$ di costo $2$, $A\to C$ di costo $3$, $C\to B$ di costo $-2$. L'algoritmo fissa $B$ a $2$, mentre passando da $C$ costa $1$. Con guadagni lungo la strada servono altri metodi, come quello di Bellman e Ford, che ricontrolla tutti gli archi più volte.
+@ Directed edges $A\to B$ of cost $2$, $A\to C$ of cost $3$, $C\to B$ of cost $-2$. The algorithm fixes $B$ at $2$, while going through $C$ it costs $1$. With gains along the road other methods are needed, such as that of Bellman and Ford, which rechecks all the edges several times.
+:::
+::: errore Confondere albero minimo e cammini minimi ¦ Confusing minimum tree and shortest paths
+L'albero di costo minimo rende minima la spesa totale della rete. Dentro quell'albero la strada fra due nodi può essere molto più lunga del necessario. Sono due domande, e due algoritmi.
+@ The minimum-cost tree minimises the total cost of the network. Inside that tree the road between two nodes may be much longer than necessary. They are two questions, and two algorithms.
+:::
+::: errore Credere che molti rimandi facciano una pagina importante ¦ Believing that many references make an important page
+Un rimando da una pagina autorevole che ne fa pochi vale più di cento rimandi da pagine che nessuno visita. Il PageRank misura inoltre quanto una pagina è citata: se dica il vero è un'altra questione.
+@ A reference from an authoritative page that makes few is worth more than a hundred references from pages nobody visits. PageRank moreover measures how much a page is cited: whether it tells the truth is another matter.
+:::
+
+# esercizi
+::: esercizio Un navigatore a mano ¦ A navigator by hand [base]
+Strade: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Trova con Dijkstra le distanze da $A$ e il percorso migliore fino a $D$. Quante volte cambia il numero di $B$?
+@ Roads: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Find with Dijkstra the distances from $A$ and the best route to $D$. How many times does the number of $B$ change?
+>>> soluzione
+**Si fissa $A$.** $B\,4$, $C\,1$.
+@ **Fix $A$.** $B\,4$, $C\,1$.
+---
+**Si fissa $C$ a $1$.** $B$ scende a $3$, $D$ diventa $9$.
+@ **Fix $C$ at $1$.** $B$ goes down to $3$, $D$ becomes $9$.
+---
+**Si fissa $B$ a $3$.** $D$ scende a $8$, e si fissa.
+@ **Fix $B$ at $3$.** $D$ goes down to $8$, and is fixed.
+---
+**Il percorso.** $A\,C\,B\,D$, lungo $8$. Il numero di $B$ passa da $\infty$ a $4$ a $3$: due cambiamenti.
+@ **The route.** $A\,C\,B\,D$, of length $8$. The number of $B$ goes from $\infty$ to $4$ to $3$: two changes.
+:::
+::: esercizio Il cavo indispensabile ¦ The indispensable cable [base]
+Una rete ha i cavi $AB,BC,CA,CD,DE,EF,FD$. Quali cavi sono critici, e quali nodi? Aggiungi un solo cavo in modo che nessun nodo sia più critico.
+@ A network has the cables $AB,BC,CA,CD,DE,EF,FD$. Which cables are critical, and which nodes? Add a single cable so that no node is critical any more.
+>>> soluzione
+**I cavi.** Soltanto $CD$, fuori dai due triangoli.
+@ **The cables.** Only $CD$, outside the two triangles.
+---
+**I nodi.** $C$ e $D$.
+@ **The nodes.** $C$ and $D$.
+---
+**Il cavo nuovo.** Uno fra $\{A,B\}$ e $\{E,F\}$, per esempio $BE$. Senza $C$ si passa da $BE$, e lo stesso senza $D$.
+@ **The new cable.** One between $\{A,B\}$ and $\{E,F\}$, for example $BE$. Without $C$ we go through $BE$, and likewise without $D$.
+:::
+::: esercizio Tre pagine ¦ Three pages [medio]
+$A$ rimanda a $B$ e a $C$, $B$ rimanda a $C$, $C$ rimanda ad $A$. Calcola l'importanza con $d=1$. $B$ e $A$ ricevono un rimando ciascuna: perché $A$ è più importante?
+@ $A$ refers to $B$ and to $C$, $B$ refers to $C$, $C$ refers to $A$. Calculate the importance with $d=1$. $B$ and $A$ receive one reference each: why is $A$ more important?
+>>> soluzione
+**Le equazioni.** $r_B=\tfrac{r_A}2$, $r_C=\tfrac{r_A}2+r_B=r_A$, $r_A=r_C$.
+@ **The equations.** $r_B=\tfrac{r_A}2$, $r_C=\tfrac{r_A}2+r_B=r_A$, $r_A=r_C$.
+---
+**La somma.** $r_A+\tfrac{r_A}2+r_A=1$: $r_A=r_C=\tfrac25$, $r_B=\tfrac15$.
+@ **The sum.** $r_A+\tfrac{r_A}2+r_A=1$: $r_A=r_C=\tfrac25$, $r_B=\tfrac15$.
+---
+**Il motivo.** $A$ riceve tutta l'importanza di $C$, $B$ soltanto metà di quella di $A$.
+@ **The reason.** $A$ receives all the importance of $C$, $B$ only half of that of $A$.
+:::
+::: esercizio Il percorso più affidabile ¦ The most reliable route [medio]
+Ogni collegamento funziona con una certa probabilità, indipendente dagli altri: $AB\;0{,}9$, $BD\;0{,}9$, $AC\;0{,}99$, $CD\;0{,}8$, $AD\;0{,}75$. Quale percorso da $A$ a $D$ ha la probabilità più alta? Come si può usare Dijkstra, che somma e cerca il minimo?
+@ Every link works with a certain probability, independent of the others: $AB\;0.9$, $BD\;0.9$, $AC\;0.99$, $CD\;0.8$, $AD\;0.75$. Which route from $A$ to $D$ has the highest probability? How can Dijkstra, which adds and looks for the minimum, be used?
+>>> soluzione
+**A mano.** $ABD$: $0{,}81$. $ACD$: $0{,}792$. $AD$: $0{,}75$. Vince $ABD$.
+@ **By hand.** $ABD$: $0.81$. $ACD$: $0.792$. $AD$: $0.75$. $ABD$ wins.
+---
+**La traduzione.** Il logaritmo cambia i prodotti in somme. Si dà a ogni arco il peso $-\log p$.
+@ **The translation.** The logarithm turns products into sums. Give every edge the weight $-\log p$.
+---
+**I pesi sono leciti.** Con $0<p\le1$ vale $-\log p\ge0$, e la somma più piccola corrisponde al prodotto più grande.
+@ **The weights are allowed.** With $0<p\le1$ we have $-\log p\ge0$, and the smallest sum corresponds to the largest product.
+:::
+::: esercizio Una fattoria di rimandi ¦ A link farm [avanzato]
+In una rete di $n$ pagine qualcuno ne crea $k$ finte. Ognuna rimanda soltanto alla pagina $X$, e $X$ rimanda soltanto a loro. Nessun altro cita queste pagine. Calcola $r_X$ e confrontalo con l'importanza media $\tfrac1n$ quando $k=100$ e $d=0{,}85$. Come si difende un motore di ricerca?
+@ In a network of $n$ pages someone creates $k$ fake ones. Each refers only to page $X$, and $X$ refers only to them. Nobody else cites these pages. Calculate $r_X$ and compare it with the mean importance $\tfrac1n$ when $k=100$ and $d=0.85$. How does a search engine defend itself?
+>>> soluzione
+**Una pagina finta.** Riceve da $X$ una parte su $k$: $f=\tfrac{1-d}n+\tfrac{d\,r_X}k$.
+@ **A fake page.** It receives from $X$ one part in $k$: $f=\tfrac{1-d}n+\tfrac{d\,r_X}k$.
+---
+**La pagina $X$.** Riceve tutto da ognuna: $r_X=\tfrac{1-d}n+dkf=\tfrac{(1-d)(1+dk)}n+d^2r_X$.
+@ **Page $X$.** It receives everything from each: $r_X=\tfrac{1-d}n+dkf=\tfrac{(1-d)(1+dk)}n+d^2r_X$.
+---
+**La soluzione.** $r_X=\dfrac{(1-d)(1+dk)}{n(1-d^2)}=\dfrac{1+dk}{n(1+d)}$.
+@ **The solution.** $r_X=\dfrac{(1-d)(1+dk)}{n(1-d^2)}=\dfrac{1+dk}{n(1+d)}$.
+---
+**Il numero.** $\tfrac{1+85}{1{,}85}\approx46$ volte la media, senza che nessun estraneo l'abbia mai citata.
+@ **The number.** $\tfrac{1+85}{1.85}\approx46$ times the mean, without any outsider ever having cited it.
+---
+**La difesa.** I salti a caso si dirigono verso un elenco di pagine fidate anziché verso pagine qualsiasi: chi è lontano da quelle riceve quasi nulla. I motori di oggi usano poi centinaia di altri segnali.
+@ **The defence.** The random jumps are directed to a list of trusted pages instead of to any page: whoever is far from those receives almost nothing. Today's engines also use hundreds of other signals.
+:::
+
+# domande
+::: domanda Quando basta l'ampiezza ¦ When breadth-first is enough
+In quale caso la visita in ampiezza e l'algoritmo di Dijkstra danno di sicuro le stesse distanze?
+@ In which case do the breadth-first visit and Dijkstra's algorithm certainly give the same distances?
+(x) Quando tutti gli archi pesano $1$. | La somma dei pesi coincide con il numero di archi.
+@ When all the edges weigh $1$. | The sum of the weights coincides with the number of edges.
+( ) Quando il grafo è connesso. | Con pesi diversi le distanze cambiano anche in un grafo connesso.
+@ When the graph is connected. | With different weights the distances change even in a connected graph.
+( ) Quando i pesi sono tutti positivi. | È la condizione perché Dijkstra funzioni; l'ampiezza i pesi li ignora.
+@ When the weights are all positive. | It is the condition for Dijkstra to work; breadth-first ignores the weights.
+:::
+::: domanda Un nodo fissato ¦ A fixed node
+In Dijkstra, perché il numero di un nodo fissato resta fermo?
+@ In Dijkstra, why does the number of a fixed node stay still?
+( ) Perché tutti i suoi vicini sono già stati fissati. | Di solito alcuni sono ancora aperti.
+@ Because all its neighbours have already been fixed. | Usually some are still open.
+( ) Perché l'algoritmo smette di guardarlo, anche se si potrebbe migliorare. | Migliorarlo è impossibile, e la dimostrazione lo garantisce.
+@ Because the algorithm stops looking at it, although it could be improved. | Improving it is impossible, and the proof guarantees it.
+(x) Perché ogni altra strada passa da un nodo aperto, che dista almeno altrettanto. | Con pesi non negativi il resto della strada può soltanto aggiungere.
+@ Because every other road goes through an open node, which is at least as far. | With non-negative weights the rest of the road can only add.
+:::
+::: domanda Due rimandi ¦ Two references
+Una pagina riceve un rimando da $P$, importanza $0{,}10$ e due rimandi in uscita, e uno da $Q$, importanza $0{,}20$ e cento rimandi in uscita. Quale conta di più?
+@ A page receives a reference from $P$, importance $0.10$ with two outgoing references, and one from $Q$, importance $0.20$ with a hundred outgoing references. Which counts more?
+( ) Quello di $Q$, che è più importante. | La sua importanza si divide per cento: $0{,}002$.
+@ That of $Q$, which is more important. | Its importance is divided by a hundred: $0.002$.
+(x) Quello di $P$. | $\tfrac{0{,}10}2=0{,}05$, venticinque volte l'altro.
+@ That of $P$. | $\tfrac{0.10}2=0.05$, twenty-five times the other.
+( ) Contano uguale: è un rimando ciascuno. | Il PageRank pesa i rimandi, e qui i pesi sono molto diversi.
+@ They count equally: it is one reference each. | PageRank weighs the references, and here the weights are very different.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Dijkstra: si fissa il nodo aperto più vicino, si aggiornano i suoi vicini. Vale con pesi non negativi.
+@ Dijkstra: fix the nearest open node, update its neighbours. It holds with non-negative weights.
+- Un arco è critico quando nessun ciclo lo contiene: i cicli sono la riserva della rete.
+@ An edge is critical when no cycle contains it: the cycles are the spare capacity of the network.
+- PageRank: un rimando vale l'importanza di chi lo fa, divisa per quanti ne fa.
+@ PageRank: a reference is worth the importance of whoever makes it, divided by how many it makes.
+- Prima si sceglie che cosa minimizzare, poi l'algoritmo.
+@ First choose what to minimise, then the algorithm.
+:::
+**Prima di questa lezione**: [Visitare, collegare, colorare](unit:grafi-e-alberi-3), [Circuiti, programmi, rompicapi](unit:logica-4).
+@ **Before this lesson**: [Visiting, connecting, colouring](unit:grafi-e-alberi-3), [Circuits, programs, puzzles](unit:logica-4).
+**Dopo questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4), [Password, mani di carte, reti](unit:combinatoria-4).
+@ **After this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4), [Passwords, card hands, networks](unit:combinatoria-4).
+**Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*; A. Langville e C. Meyer, *Google's PageRank and Beyond*.
+@ **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*; A. Langville and C. Meyer, *Google's PageRank and Beyond*.

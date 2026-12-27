@@ -1,0 +1,22 @@
+{
+ "Ogni termine dai due precedenti": "Each term from the two before it",
+ "peso del termine precedente": "weight of the previous term",
+ "peso di quello prima ancora": "weight of the one before that",
+ "primi termini": "first terms",
+ "{0}, doppia": "{0}, double",
+ "ultimo rapporto": "last ratio",
+ "formula nell’ultimo posto": "formula at the last place",
+ "sempre più ampi": "wider and wider",
+ "e si smorzano": "and die down",
+ "senza crescere": "without growing",
+ "curva passata": null,
+ "punto forte": null,
+ "Radici complesse di modulo {0}: i termini oscillano, {1}.": "Complex roots of modulus {0}: the terms oscillate, {1}.",
+ "Due radici opposte, {0} e {1}: il rapporto fra un termine e il precedente continua a oscillare.": "Two opposite roots, {0} and {1}: the ratio of each term to the previous one keeps oscillating.",
+ "Decide la radice più grande in valore assoluto, {0}: il rapporto fra un termine e il precedente tende a lei.": "The root of greatest absolute value, {0}, decides: the ratio of each term to the previous one tends to it.",
+ "Le radici sono più piccole di uno in valore assoluto: i termini si spengono.": "The roots are smaller than one in absolute value: the terms die away.",
+ "La radice più grande in valore assoluto è uno: nessuna crescita esponenziale.": "The root of greatest absolute value is one: no exponential growth.",
+ "!assente": "none",
+ "!termini": "terms",
+ "!radici": "roots"
+}

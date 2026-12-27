@@ -1,0 +1,22 @@
+{
+ "Una formula e le sue righe": "A formula and its rows",
+ "Due formule a confronto": "Two formulas compared",
+ "Premesse e conclusione": "Premises and conclusion",
+ "Vera in ogni riga: è una tautologia, e lo resta qualunque cosa significhino le lettere.": "True in every row: it is a tautology, and stays one whatever the letters mean.",
+ "Falsa in ogni riga: è una contraddizione.": "False in every row: it is a contradiction.",
+ "Righe in cui è vera: {0} su {1}. Dipende dal valore delle lettere.": "Rows where it is true: {0} of {1}. It depends on the value of the letters.",
+ "Righe in cui le due formule hanno valori diversi: {0}. Dicono cose diverse.": "Rows where the two formulas have different values: {0}. They say different things.",
+ "Le due colonne sono uguali in ogni riga: le formule sono equivalenti.": "The two columns agree in every row: the formulas are equivalent.",
+ "Nessuna riga rende vere tutte le premesse: si contraddicono fra loro.": "No row makes all the premises true: they contradict one another.",
+ "Righe in cui tutte le premesse sono vere: {0}. In {1} la conclusione è falsa, quindi non segue.": "Rows where all the premises are true: {0}. In {1} the conclusion is false, so it does not follow.",
+ "Righe in cui tutte le premesse sono vere: {0}. Lì la conclusione è sempre vera, quindi segue.": "Rows where all the premises are true: {0}. There the conclusion is always true, so it follows.",
+ "Conclusione": "Conclusion",
+ "Premessa {0}": "Premise {0}",
+ "Formula {0}": "Formula {0}",
+ "Formula": "Formula",
+ "lab-colonna lab-formule": null,
+ "al massimo quattro lettere": "at most four letters",
+ "Formula da rivedere, {0}.": "Check the formula: {0}.",
+ "Per scrivere: ! non, & e, | o, -> se… allora, <-> se e solo se.": "To type: ! not, & and, | or, -> if… then, <-> if and only if.",
+ "Esempio": "Example"
+}

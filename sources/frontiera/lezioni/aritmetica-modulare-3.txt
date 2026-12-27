@@ -1,0 +1,304 @@
+unit: aritmetica-modulare-3
+titolo: Calcolare con numeri enormi ¦ Calculating with huge numbers
+sottotitolo: Potenze per quadrati, i teoremi di Fermat e di Eulero, il teorema cinese dei resti ¦ Powers by squaring, the theorems of Fermat and Euler, the Chinese remainder theorem
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un esponente di trecento cifre ¦ An exponent of three hundred digits
+Ogni volta che un browser apre una pagina protetta, un calcolatore eleva un numero di trecento cifre a un esponente di trecento cifre, modulo un altro numero altrettanto lungo. Moltiplicare tante volte quanto dice l'esponente richiederebbe più tempo dell'età dell'universo, su qualunque macchina. Eppure la pagina compare in un istante. Come?
+@ Every time a browser opens a secure page, a computer raises a number of three hundred digits to an exponent of three hundred digits, modulo another equally long number. Multiplying as many times as the exponent says would take longer than the age of the universe, on any machine. And yet the page appears in an instant. How?
+:::
+Servono due idee. La prima è di calcolo: una potenza si raggiunge raddoppiando l'esponente, e bastano circa duemila moltiplicazioni al posto di $10^{300}$. La seconda è di struttura: le potenze modulo un numero primo ricominciano da capo dopo un numero di passi che si conosce in anticipo. Insieme rendono maneggiabili numeri che nessuno potrebbe scrivere come potenza sviluppata.
+@ Two ideas are needed. The first is computational: a power is reached by doubling the exponent, and about two thousand multiplications are enough instead of $10^{300}$. The second is structural: the powers modulo a prime number start again after a number of steps known in advance. Together they make manageable numbers that nobody could write out as an expanded power.
+
+# idea
+::: idea Raddoppiare invece di aggiungere ¦ Doubling instead of adding
+Per arrivare a $x^{16}$ bastano quattro moltiplicazioni: $x^2$, $x^4$, $x^8$, $x^{16}$, ciascuna il quadrato della precedente. Ogni altro esponente è una somma di potenze di due, e la potenza è il prodotto dei quadrati corrispondenti. Riducendo a ogni passo, i numeri restano sempre più piccoli del modulo.
+@ To get to $x^{16}$ four multiplications are enough: $x^2$, $x^4$, $x^8$, $x^{16}$, each the square of the previous one. Every other exponent is a sum of powers of two, and the power is the product of the corresponding squares. By reducing at every step, the numbers always stay smaller than the modulus.
+:::
+Per pesare qualunque oggetto con pochi campioni si usano pesi da $1,2,4,8,16$ grammi. Con cinque pesi si arriva a $31$ grammi, con venti a oltre una tonnellata. Gli esponenti si compongono allo stesso modo.
+@ To weigh any object with few standard weights we use weights of $1,2,4,8,16$ grams. With five weights we get to $31$ grams, with twenty to over a tonne. Exponents are composed in the same way.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I pesi si sommano, le potenze si moltiplicano: agli esponenti che si sommano corrispondono fattori.
+@ Weights are added, powers are multiplied: to exponents that are added correspond factors.
+- Una bilancia dà il peso, e dal peso si risale ai campioni usati. Dal risultato di una potenza modulare risalire all'esponente è un problema per cui manca un metodo rapido, e su questa asimmetria si regge parte della crittografia.
+@ Scales give the weight, and from the weight we go back to the standard weights used. From the result of a modular power, going back to the exponent is a problem for which no fast method is known, and part of cryptography rests on this asymmetry.
+
+# esperimento
+::: previsione Quante moltiplicazioni ¦ How many multiplications
+Per calcolare $3^{1000}$ modulo $7$, riducendo a ogni passo, quante moltiplicazioni servono al massimo con il metodo dei quadrati?
+@ To calculate $3^{1000}$ modulo $7$, reducing at every step, how many multiplications are needed at most with the method of squares?
+( ) $999$
+@ $999$
+( ) Circa $500$
+@ About $500$
+( ) Circa $100$
+@ About $100$
+(x) Meno di $20$
+@ Fewer than $20$
+>>> esito
+$1000$ in binario è $1111101000$: dieci cifre, sei delle quali $1$. Servono $9$ quadrati e $5$ prodotti, quattordici in tutto. Con un ragionamento bastano zero moltiplicazioni: le potenze di $3$ modulo $7$ si ripetono ogni $6$, $1000$ dà resto $4$, e $3^4=81\equiv4$.
+@ $1000$ in binary is $1111101000$: ten digits, six of which are $1$. $9$ squares and $5$ products are needed, fourteen in all. With an argument zero multiplications are enough: the powers of $3$ modulo $7$ repeat every $6$, $1000$ leaves remainder $4$, and $3^4=81\equiv4$.
+:::
+::: laboratorio orologio
+{"vista":"potenze","a":3,"n":7,"scelte":[{"nome":"3, ⟦modulo¦modulo⟧ 7","a":3,"n":7},{"nome":"2, ⟦modulo¦modulo⟧ 7","a":2,"n":7},{"nome":"5, ⟦modulo¦modulo⟧ 23","a":5,"n":23},{"nome":"3, ⟦modulo¦modulo⟧ 20","a":3,"n":20},{"nome":"6, ⟦modulo¦modulo⟧ 20","a":6,"n":20}]}
+---
+La linea verde segna il ritorno a $1$. Con moduli primi prova più basi e annota dopo quanti passi si torna: che relazione c'è con $n-1$? Poi scegli un modulo composto. Che cosa accade quando base e modulo hanno un divisore comune?
+@ The green line marks the return to $1$. With prime moduli try several bases and note after how many steps we return: what is the relation with $n-1$? Then choose a composite modulus. What happens when base and modulus have a common divisor?
+:::
+Con $n$ primo il numero di passi divide sempre $n-1$: modulo $7$ si trova $6$ per la base $3$ e $3$ per la base $2$, modulo $23$ quasi sempre $22$ o $11$. Con $n=20$ la base $3$ torna dopo $4$ passi, e la base $6$ mai: $6,16,16,16,\dots$ Guardando i punti è difficile prevedere il prossimo, e questo disordine apparente è prezioso per chi vuole nascondere un messaggio.
+@ With $n$ prime the number of steps always divides $n-1$: modulo $7$ we find $6$ for base $3$ and $3$ for base $2$, modulo $23$ almost always $22$ or $11$. With $n=20$ base $3$ returns after $4$ steps, and base $6$ never: $6,16,16,16,\dots$ Looking at the points it is hard to predict the next one, and this apparent disorder is precious to those who want to hide a message.
+
+# formalismo
+::: legge Potenza per quadrati ¦ Power by squaring
+Se $e=\sum_je_j2^j$ è la scrittura binaria dell'esponente, $a^e=\prod_{e_j=1}a^{2^j}$. Servono $\lfloor\log_2e\rfloor$ quadrati e, al più, altrettanti prodotti.
+@ If $e=\sum_je_j2^j$ is the binary notation of the exponent, $a^e=\prod_{e_j=1}a^{2^j}$. $\lfloor\log_2e\rfloor$ squares are needed and, at most, as many products.
+:::
+::: lettura Tre alla tredicesima, modulo cinquanta ¦ Three to the thirteenth, modulo fifty
+{{fig:quadrati}}
+---
+$$3^{\parte{b}{13}}=3^{\parte{b}{8+4+1}}=\parte{q}{3^8}\cdot\parte{q}{3^4}\cdot\parte{q}{3^1}\equiv11\cdot31\cdot3\equiv\parte{r}{23}$$
+[b] $1101$ : l'esponente in binario, letto da destra: quali quadrati si usano
+@ the exponent in binary, read from the right: which squares are used
+[q] $3^{2^j}$ : i quadrati successivi, ridotti ogni volta modulo $50$
+@ the successive squares, reduced modulo $50$ every time
+[r] $23$ : il prodotto di quelli accesi, ridotto. E infatti $3^{13}=1\,594\,323$
+@ the product of the lit ones, reduced. And indeed $3^{13}=1\,594\,323$
+:::
+La seconda idea riguarda la lunghezza del ciclo.
+@ The second idea concerns the length of the cycle.
+::: legge Piccolo teorema di Fermat ¦ Fermat's little theorem
+Se $p$ è primo e $p$ non divide $a$, allora $a^{p-1}\equiv1\pmod p$. Per ogni $a$ vale $a^p\equiv a\pmod p$.
+@ If $p$ is prime and $p$ does not divide $a$, then $a^{p-1}\equiv1\pmod p$. For every $a$ we have $a^p\equiv a\pmod p$.
+:::
+Quindi gli esponenti si possono ridurre modulo $p-1$. L'**ordine** di $a$, cioè il numero di passi dopo cui le potenze tornano a $1$, è un divisore di $p-1$, che a volte è più piccolo.
+@ Hence exponents can be reduced modulo $p-1$. The **order** of $a$, that is the number of steps after which the powers return to $1$, is a divisor of $p-1$, which is sometimes smaller.
+Per un modulo composto il posto di $p-1$ è preso dalla **funzione di Eulero** $\varphi(n)$, il numero di interi fra $1$ e $n$ che sono primi con $n$.
+@ For a composite modulus the place of $p-1$ is taken by **Euler's function** $\varphi(n)$, the number of integers between $1$ and $n$ that are coprime to $n$.
+::: legge Teorema di Eulero ¦ Euler's theorem
+Se $a$ e $n$ sono primi fra loro, $a^{\varphi(n)}\equiv1\pmod n$. Inoltre $\varphi(p)=p-1$, $\varphi(pq)=(p-1)(q-1)$ per primi diversi, e in generale $\varphi(n)=n\prod_{p\mid n}\left(1-\tfrac1p\right)$.
+@ If $a$ and $n$ are coprime, $a^{\varphi(n)}\equiv1\pmod n$. Moreover $\varphi(p)=p-1$, $\varphi(pq)=(p-1)(q-1)$ for different primes, and in general $\varphi(n)=n\prod_{p\mid n}\left(1-\tfrac1p\right)$.
+:::
+La terza idea permette di spezzare un modulo grande in moduli piccoli.
+@ The third idea lets us break a large modulus into small ones.
+::: legge Teorema cinese dei resti ¦ Chinese remainder theorem
+Se $m$ e $n$ sono primi fra loro, per ogni coppia di resti $r,s$ esiste un solo $x$ modulo $mn$ con $x\equiv r\pmod m$ e $x\equiv s\pmod n$. Lo stesso vale con più moduli, a due a due primi fra loro.
+@ If $m$ and $n$ are coprime, for every pair of remainders $r,s$ there is exactly one $x$ modulo $mn$ with $x\equiv r\pmod m$ and $x\equiv s\pmod n$. The same holds with several moduli, pairwise coprime.
+:::
+Per trovare $x$ si parte dalla prima condizione, $x=r+mk$, e la si mette nella seconda: $mk\equiv s-r\pmod n$, una congruenza che si risolve con l'inverso di $m$. Un numero diventa così un elenco di resti piccoli, e somme e prodotti si fanno su ciascun resto separatamente, anche su macchine diverse.
+@ To find $x$ start from the first condition, $x=r+mk$, and put it in the second: $mk\equiv s-r\pmod n$, a congruence solved with the inverse of $m$. A number thus becomes a list of small remainders, and sums and products are done on each remainder separately, even on different machines.
+::: approfondimento Riconoscere un primo senza scomporlo ¦ Recognising a prime without factoring it
+Il teorema di Fermat, letto al contrario, è un rivelatore. Se $2^{n-1}$ è diverso da $1$ modulo $n$, allora $n$ è composto, e lo si sa senza conoscerne alcun divisore. Se il risultato è $1$, $n$ è sospettato di essere primo, senza certezza: $341=11\cdot31$ supera la prova con base $2$ e la fallisce con base $3$. Esistono numeri che ingannano tutte le basi prime con essi, i numeri di Carmichael, il più piccolo dei quali è $561=3\cdot11\cdot17$. Una versione rafforzata della prova, dovuta a Gary Miller e Michael Rabin, elimina il difetto: per ogni $n$ composto almeno tre quarti delle basi lo smascherano. Dopo quaranta basi scelte a caso la probabilità di essere ingannati è minore di $4^{-40}$, molto più piccola di quella di un guasto del calcolatore. I numeri primi della crittografia si trovano così, provando numeri a caso. Nel 2002 tre ricercatori indiani, Agrawal, Kayal e Saxena, trovarono anche un metodo rapido e privo di qualunque incertezza.
+@ Fermat's theorem, read backwards, is a detector. If $2^{n-1}$ is different from $1$ modulo $n$, then $n$ is composite, and we know it without knowing any of its divisors. If the result is $1$, $n$ is suspected of being prime, without certainty: $341=11\cdot31$ passes the test with base $2$ and fails it with base $3$. There are numbers that deceive all the bases coprime to them, the Carmichael numbers, the smallest of which is $561=3\cdot11\cdot17$. A strengthened version of the test, due to Gary Miller and Michael Rabin, removes the defect: for every composite $n$ at least three quarters of the bases unmask it. After forty bases chosen at random the probability of being deceived is less than $4^{-40}$, much smaller than that of a computer fault. The prime numbers of cryptography are found this way, by trying numbers at random. In 2002 three Indian researchers, Agrawal, Kayal and Saxena, also found a method that is fast and free of any uncertainty.
+:::
+
+# dimostrazione
+**Il teorema di Eulero, che contiene quello di Fermat.** Siano $u_1,\dots,u_k$ gli elementi invertibili modulo $n$, con $k=\varphi(n)$. Moltiplicarli tutti per $a$, che è invertibile, li rimescola: i prodotti $au_i$ sono ancora invertibili e tutti diversi. Quindi $\prod au_i\equiv\prod u_i$, cioè $a^k\prod u_i\equiv\prod u_i$. Il prodotto degli $u_i$ è invertibile e si semplifica: $a^k\equiv1$. Se $n=p$ è primo, $k=p-1$. $\square$
+@ **Euler's theorem, which contains Fermat's.** Let $u_1,\dots,u_k$ be the invertible elements modulo $n$, with $k=\varphi(n)$. Multiplying them all by $a$, which is invertible, shuffles them: the products $au_i$ are still invertible and all different. Hence $\prod au_i\equiv\prod u_i$, that is $a^k\prod u_i\equiv\prod u_i$. The product of the $u_i$ is invertible and cancels: $a^k\equiv1$. If $n=p$ is prime, $k=p-1$. $\square$
+**Il teorema cinese.** La funzione che a $x$ modulo $mn$ associa la coppia dei suoi resti va da un insieme di $mn$ elementi a uno di $mn$. È iniettiva: se $x$ e $x'$ hanno gli stessi resti, $x-x'$ è multiplo di $m$ e di $n$, e quindi di $mn$. Fra insiemi finiti ugualmente numerosi è allora biunivoca. $\square$
+@ **The Chinese theorem.** The function that associates to $x$ modulo $mn$ the pair of its remainders goes from a set of $mn$ elements to one of $mn$. It is injective: if $x$ and $x'$ have the same remainders, $x-x'$ is a multiple of $m$ and of $n$, and hence of $mn$. Between finite sets equally numerous it is then bijective. $\square$
+**Il prodotto per $\varphi$.** Nella stessa corrispondenza $x$ è primo con $mn$ se e solo se lo sono i due resti con $m$ e con $n$: $\varphi(mn)=\varphi(m)\varphi(n)$. $\square$
+@ **The product for $\varphi$.** In the same correspondence $x$ is coprime to $mn$ if and only if its two remainders are coprime to $m$ and to $n$: $\varphi(mn)=\varphi(m)\varphi(n)$. $\square$
+
+# esempi
+::: esempio Le ultime due cifre ¦ The last two digits
+Trovare le ultime due cifre di $7^{222}$.
+@ Find the last two digits of $7^{222}$.
+**Il modulo.** $100$, con $\varphi(100)=100\cdot\tfrac12\cdot\tfrac45=40$. Quindi $7^{40}\equiv1$ e $7^{222}\equiv7^{22}$.
+@ **The modulus.** $100$, with $\varphi(100)=100\cdot\tfrac12\cdot\tfrac45=40$. Hence $7^{40}\equiv1$ and $7^{222}\equiv7^{22}$.
+**L'ordine è più piccolo.** $7^2=49$, $7^4=2401\equiv1$. L'esponente si riduce modulo $4$: $222\equiv2$.
+@ **The order is smaller.** $7^2=49$, $7^4=2401\equiv1$. The exponent is reduced modulo $4$: $222\equiv2$.
+**Il risultato.** $49$.
+@ **The result.** $49$.
+:::
+::: esempio Il problema di Sunzi ¦ Sunzi's problem
+Un testo cinese di circa sedici secoli fa chiede un numero che diviso per $3$ dia resto $2$, per $5$ resto $3$, per $7$ resto $2$.
+@ A Chinese text of about sixteen centuries ago asks for a number that divided by $3$ leaves remainder $2$, by $5$ remainder $3$, by $7$ remainder $2$.
+**Primo e terzo insieme.** Resto $2$ sia per $3$ sia per $7$: $x=2+21k$.
+@ **First and third together.** Remainder $2$ both by $3$ and by $7$: $x=2+21k$.
+**Il secondo.** $2+21k\equiv2+k\equiv3\pmod5$: $k\equiv1$.
+@ **The second.** $2+21k\equiv2+k\equiv3\pmod5$: $k\equiv1$.
+**La soluzione.** $x=23$, e tutte le altre a distanza $105$: $128,233,\dots$
+@ **The solution.** $x=23$, and all the others at distance $105$: $128,233,\dots$
+:::
+::: esempio Un composto smascherato ¦ A composite unmasked
+$91$ è primo?
+@ Is $91$ prime?
+**La prova.** Si calcola $2^{90}$ modulo $91$. In binario $90=1011010$.
+@ **The test.** Calculate $2^{90}$ modulo $91$. In binary $90=1011010$.
+**I quadrati.** $2^2=4$, $2^4=16$, $2^8=256\equiv74$, $2^{16}\equiv5476\equiv16$, $2^{32}\equiv74$, $2^{64}\equiv16$.
+@ **The squares.** $2^2=4$, $2^4=16$, $2^8=256\equiv74$, $2^{16}\equiv5476\equiv16$, $2^{32}\equiv74$, $2^{64}\equiv16$.
+**Il prodotto.** $2^{64}\cdot2^{16}\cdot2^8\cdot2^2\equiv16\cdot16\cdot74\cdot4\equiv64$. È diverso da $1$, quindi $91$ è composto. I fattori, $7$ e $13$, la prova li tace.
+@ **The product.** $2^{64}\cdot2^{16}\cdot2^8\cdot2^2\equiv16\cdot16\cdot74\cdot4\equiv64$. It is different from $1$, hence $91$ is composite. The factors, $7$ and $13$, the test does not reveal.
+:::
+Il programma mostra i passi della potenza, cerca i numeri che ingannano la prova di Fermat, e ricostruisce un numero dai suoi resti.
+@ The program shows the steps of the power, looks for the numbers that deceive Fermat's test, and rebuilds a number from its remainders.
+```python Quadrati, inganni, resti ¦ Squares, deceptions, remainders
+from math import isqrt
+
+def ⟦potenza¦power⟧(a, e, n):
+    r, ⟦passi¦steps⟧ = 1, []
+    while e:
+        if e & 1:
+            r = r * a % n
+        ⟦passi¦steps⟧.append((e & 1, a))
+        a, e = a * a % n, e >> 1
+    return r, ⟦passi¦steps⟧
+
+print(⟦potenza¦power⟧(3, 13, 50))
+⟦primo¦prime⟧ = lambda n: n > 1 and all(n % d for d in range(2, isqrt(n) + 1))
+for ⟦basi¦bases⟧ in ([2], [2, 3], [2, 3, 5]):
+    ⟦ingannano¦deceivers⟧ = [n for n in range(7, 10**4, 2)
+                 if all(pow(b, n - 1, n) == 1 for b in ⟦basi¦bases⟧) and not ⟦primo¦prime⟧(n)]
+    print(⟦basi¦bases⟧, len(⟦ingannano¦deceivers⟧), ⟦ingannano¦deceivers⟧[:4])
+
+def ⟦cinese(resti, moduli¦chinese(remainders, moduli⟧):
+    x, M = 0, 1
+    for r, m in zip(⟦resti¦remainders⟧, moduli):
+        x += M * ((r - x) * pow(M, -1, m) % m)
+        M *= m
+    return x, M
+
+print(⟦cinese¦chinese⟧([2, 3, 2], [3, 5, 7]), ⟦cinese¦chinese⟧([2, 3, 4], [7, 11, 13]))
+>>> uscita
+(23, [(1, 3), (0, 9), (1, 31), (1, 11)])
+[2] 22 [341, 561, 645, 1105]
+[2, 3] 7 [1105, 1729, 2465, 2701]
+[2, 3, 5] 4 [1729, 2821, 6601, 8911]
+(23, 105) (212, 1001)
+```
+Fra i numeri sotto diecimila la base $2$ si lascia ingannare ventidue volte, e tre basi insieme pochissime. Per numeri grandi e scelti a caso gli inganni sono ancora più rari.
+@ Among the numbers below ten thousand base $2$ is deceived twenty-two times, and three bases together very few. For large numbers chosen at random deceptions are even rarer.
+
+# errori
+::: errore Ridurre l'esponente modulo $n$ ¦ Reducing the exponent modulo $n$
+Modulo $7$ l'esponente si riduce modulo $6$. Con $3^{1000}$, usare $1000\equiv6\pmod7$ darebbe $3^6\equiv1$ al posto di $4$.
+@ Modulo $7$ the exponent is reduced modulo $6$. With $3^{1000}$, using $1000\equiv6\pmod7$ would give $3^6\equiv1$ instead of $4$.
+:::
+::: errore Applicare Eulero senza controllare ¦ Applying Euler without checking
+$6^{\varphi(20)}=6^8\equiv16\pmod{20}$, e il teorema prometterebbe $1$. L'ipotesi è che base e modulo siano primi fra loro.
+@ $6^{\varphi(20)}=6^8\equiv16\pmod{20}$, and the theorem would promise $1$. The hypothesis is that base and modulus are coprime.
+:::
+::: errore Prendere la prova di Fermat per una certezza ¦ Taking Fermat's test for a certainty
+Un risultato diverso da $1$ dimostra che il numero è composto. Un risultato uguale a $1$ è un indizio, che si rafforza cambiando base.
+@ A result different from $1$ proves that the number is composite. A result equal to $1$ is a clue, which is strengthened by changing base.
+:::
+
+# esercizi
+::: esercizio Potenze rapide ¦ Fast powers [base]
+Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teorema di Fermat.
+@ Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Fermat's theorem.
+>>> soluzione
+**I quadrati.** $5^2=25\equiv12$, $5^4\equiv144\equiv1$, $5^8\equiv1$.
+@ **The squares.** $5^2=25\equiv12$, $5^4\equiv144\equiv1$, $5^8\equiv1$.
+---
+**Il prodotto.** $11=8+2+1$: $1\cdot12\cdot5=60\equiv8$.
+@ **The product.** $11=8+2+1$: $1\cdot12\cdot5=60\equiv8$.
+---
+**La seconda.** $2^{10}\equiv1$, quindi $2^{100}\equiv1$.
+@ **The second.** $2^{10}\equiv1$, hence $2^{100}\equiv1$.
+:::
+::: esercizio La funzione di Eulero ¦ Euler's function [base]
+Calcola $\varphi(12)$, $\varphi(35)$ e $\varphi(1000)$. Per $12$ elenca i numeri contati.
+@ Calculate $\varphi(12)$, $\varphi(35)$ and $\varphi(1000)$. For $12$ list the numbers counted.
+>>> soluzione
+**Dodici.** $1,5,7,11$: $4$. Con la formula $12\cdot\tfrac12\cdot\tfrac23=4$.
+@ **Twelve.** $1,5,7,11$: $4$. With the formula $12\cdot\tfrac12\cdot\tfrac23=4$.
+---
+**Gli altri.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
+@ **The others.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
+:::
+::: esercizio Il cestino di uova ¦ The basket of eggs [medio]
+Prendendo le uova a $3$ a $3$ ne avanza $1$, a $4$ a $4$ ne avanzano $2$, a $5$ a $5$ ne avanzano $3$. Quante sono, se sono meno di $100$?
+@ Taking the eggs $3$ at a time $1$ is left over, $4$ at a time $2$ are left over, $5$ at a time $3$ are left over. How many are there, if they are fewer than $100$?
+>>> soluzione
+**Un'osservazione.** In tutti i casi ne mancano $2$: $x+2$ è multiplo di $3$, di $4$ e di $5$.
+@ **An observation.** In all cases $2$ are missing: $x+2$ is a multiple of $3$, of $4$ and of $5$.
+---
+**La soluzione.** $x+2$ è multiplo di $60$: $x=58$, unica sotto $100$.
+@ **The solution.** $x+2$ is a multiple of $60$: $x=58$, the only one below $100$.
+---
+**Il controllo.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
+@ **The check.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
+:::
+::: esercizio L'inverso con una potenza ¦ The inverse with a power [medio]
+Dimostra che per $p$ primo e $a\not\equiv0$ l'inverso di $a$ è $a^{p-2}$. Usalo per trovare l'inverso di $3$ modulo $17$, e confronta con Euclide.
+@ Prove that for $p$ prime and $a\not\equiv0$ the inverse of $a$ is $a^{p-2}$. Use it to find the inverse of $3$ modulo $17$, and compare with Euclid.
+>>> soluzione
+**La ragione.** $a\cdot a^{p-2}=a^{p-1}\equiv1$. $\square$
+@ **The reason.** $a\cdot a^{p-2}=a^{p-1}\equiv1$. $\square$
+---
+**Il calcolo.** $3^{15}$: $3^2=9$, $3^4=81\equiv13$, $3^8\equiv169\equiv16$. $15=8+4+2+1$: $16\cdot13\cdot9\cdot3\equiv6$.
+@ **The calculation.** $3^{15}$: $3^2=9$, $3^4=81\equiv13$, $3^8\equiv169\equiv16$. $15=8+4+2+1$: $16\cdot13\cdot9\cdot3\equiv6$.
+---
+**Euclide.** $17=5\cdot3+2$, $3=1\cdot2+1$: $1=3-2=3-(17-5\cdot3)=6\cdot3-17$. Ancora $6$.
+@ **Euclid.** $17=5\cdot3+2$, $3=1\cdot2+1$: $1=3-2=3-(17-5\cdot3)=6\cdot3-17$. Again $6$.
+:::
+::: esercizio Il teorema di Wilson ¦ Wilson's theorem [avanzato]
+Dimostra che per $p$ primo $(p-1)!\equiv-1\pmod p$. Che cosa accade se $n>4$ è composto?
+@ Prove that for $p$ prime $(p-1)!\equiv-1\pmod p$. What happens if $n>4$ is composite?
+>>> soluzione
+**Le coppie.** Fra $1$ e $p-1$ ogni numero ha il suo inverso. Se i due sono diversi, nel prodotto si cancellano.
+@ **The pairs.** Between $1$ and $p-1$ every number has its inverse. If the two are different, they cancel in the product.
+---
+**Chi resta solo.** $x^2\equiv1$ significa $p\mid(x-1)(x+1)$, quindi $x\equiv\pm1$: restano $1$ e $p-1$.
+@ **Who is left alone.** $x^2\equiv1$ means $p\mid(x-1)(x+1)$, hence $x\equiv\pm1$: $1$ and $p-1$ remain.
+---
+**Il prodotto.** $1\cdot(p-1)\equiv-1$. $\square$
+@ **The product.** $1\cdot(p-1)\equiv-1$. $\square$
+---
+**Se $n$ è composto.** $n=ab$ con $1<a\le b<n$. Se $a\neq b$ entrambi compaiono in $(n-1)!$; se $n=a^2$ con $a>2$ compaiono $a$ e $2a$. In ogni caso $(n-1)!\equiv0$. Wilson è dunque un criterio esatto di primalità, e troppo lento per essere usato.
+@ **If $n$ is composite.** $n=ab$ with $1<a\le b<n$. If $a\neq b$ both appear in $(n-1)!$; if $n=a^2$ with $a>2$, $a$ and $2a$ appear. In every case $(n-1)!\equiv0$. Wilson's is therefore an exact criterion of primality, and too slow to be used.
+:::
+
+# domande
+::: domanda Un esponente grande ¦ A large exponent
+$10^{602}$ modulo $7$ è uguale a:
+@ $10^{602}$ modulo $7$ equals:
+( ) $10^0$, perché $602=86\cdot7$. | Gli esponenti si riducono modulo $6$.
+@ $10^0$, because $602=86\cdot7$. | Exponents are reduced modulo $6$.
+(x) $10^2\equiv2$, perché $602\equiv2\pmod6$. | Per il teorema di Fermat $10^6\equiv1$.
+@ $10^2\equiv2$, because $602\equiv2\pmod6$. | By Fermat's theorem $10^6\equiv1$.
+( ) $3$, perché $10\equiv3$. | La base si riduce così, e l'esponente resta da trattare.
+@ $3$, because $10\equiv3$. | The base is reduced like this, and the exponent remains to be dealt with.
+:::
+::: domanda Il risultato della prova ¦ The result of the test
+Per un certo $n$ si trova $2^{n-1}\equiv5\pmod n$. Allora:
+@ For a certain $n$ we find $2^{n-1}\equiv5\pmod n$. Then:
+( ) $n$ è primo. | Per un primo dispari il risultato sarebbe $1$.
+@ $n$ is prime. | For an odd prime the result would be $1$.
+( ) $n$ è divisibile per $5$. | La prova tace sui divisori.
+@ $n$ is divisible by $5$. | The test is silent about the divisors.
+(x) $n$ è composto. | È la contronominale del teorema di Fermat.
+@ $n$ is composite. | It is the contrapositive of Fermat's theorem.
+:::
+::: domanda Ricostruire dai resti ¦ Rebuilding from the remainders
+Di un numero si conoscono i resti modulo $4$ e modulo $6$. Il teorema cinese garantisce che sia individuato modulo $24$?
+@ We know the remainders of a number modulo $4$ and modulo $6$. Does the Chinese theorem guarantee that it is determined modulo $24$?
+( ) Sì, $4\cdot6=24$. | Il teorema chiede moduli primi fra loro.
+@ Yes, $4\cdot6=24$. | The theorem requires coprime moduli.
+(x) No, $4$ e $6$ hanno un divisore comune. | I resti $1$ e $1$ vanno bene sia per $1$ sia per $13$; altri resti, come $0$ e $1$, sono impossibili.
+@ No, $4$ and $6$ have a common divisor. | Remainders $1$ and $1$ fit both $1$ and $13$; other remainders, like $0$ and $1$, are impossible.
+( ) No, servono almeno tre resti. | Con moduli primi fra loro due bastano.
+@ No, at least three remainders are needed. | With coprime moduli two are enough.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $a^e$ modulo $n$ costa circa $2\log_2e$ moltiplicazioni, con i quadrati successivi.
+@ $a^e$ modulo $n$ costs about $2\log_2e$ multiplications, with successive squares.
+- Fermat: $a^{p-1}\equiv1\pmod p$. Eulero: $a^{\varphi(n)}\equiv1\pmod n$, se $a$ e $n$ sono primi fra loro.
+@ Fermat: $a^{p-1}\equiv1\pmod p$. Euler: $a^{\varphi(n)}\equiv1\pmod n$, if $a$ and $n$ are coprime.
+- Gli esponenti si riducono modulo $\varphi(n)$, le basi modulo $n$.
+@ Exponents are reduced modulo $\varphi(n)$, bases modulo $n$.
+- Con moduli primi fra loro i resti individuano il numero modulo il prodotto.
+@ With coprime moduli the remainders determine the number modulo the product.
+:::
+**Prima di questa lezione**: [Congruenze e inversi](unit:aritmetica-modulare-2).
+@ **Before this lesson**: [Congruences and inverses](unit:aritmetica-modulare-2).
+**Dopo questa lezione**: [Codici, chiavi, calendari](unit:aritmetica-modulare-4), [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
+@ **After this lesson**: [Codes, keys, calendars](unit:aritmetica-modulare-4), [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
+**Per approfondire**: H. Davenport, *Aritmetica superiore*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.
+@ **Further reading**: H. Davenport, *The Higher Arithmetic*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.

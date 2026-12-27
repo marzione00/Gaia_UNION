@@ -1,0 +1,309 @@
+unit: gruppi-anelli-e-campi-finiti-3
+titolo: Costruire un campo finito ¦ Building a finite field
+sottotitolo: Polinomi al posto dei numeri, un polinomio irriducibile al posto di un primo: così ogni byte si può dividere per un altro ¦ Polynomials in place of numbers, an irreducible polynomial in place of a prime: this is how any byte can be divided by another
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dividere un byte per un altro ¦ Dividing one byte by another
+Un byte ha $256$ valori. Per cifrare e per correggere errori si vorrebbe sommare, moltiplicare e **dividere** byte, ottenendo sempre un byte. Con i resti modulo $256$ la divisione fallisce: ogni numero pari è senza inverso. E $256$ è lontano dall'essere primo. Si può fare in un altro modo?
+@ A byte has $256$ values. To encrypt and to correct errors we would like to add, multiply and **divide** bytes, always obtaining a byte. With remainders modulo $256$ division fails: every even number has no inverse. And $256$ is far from being prime. Can it be done in another way?
+:::
+Sì, cambiando il significato del prodotto. I byte si leggono come polinomi con coefficienti $0$ e $1$, si moltiplicano come polinomi, e si tiene il resto della divisione per un polinomio scelto bene. Nasce un campo con $256$ elementi, in cui ogni byte diverso da zero ha un inverso. Lo usano la cifratura che protegge le comunicazioni e i codici che permettono di leggere un disco graffiato. La costruzione si capisce già con quattro o con otto elementi.
+@ Yes, by changing the meaning of the product. Bytes are read as polynomials with coefficients $0$ and $1$, multiplied as polynomials, and we keep the remainder of the division by a well-chosen polynomial. A field with $256$ elements is born, in which every non-zero byte has an inverse. It is used by the encryption that protects communications and by the codes that allow a scratched disk to be read. The construction can be understood already with four or eight elements.
+
+# idea
+::: idea Aggiungere un numero che manca ¦ Adding a number that is missing
+Fra i numeri reali $x^2=-1$ è senza soluzioni. Si inventa un simbolo $i$, si decide che $i^2=-1$, e nascono i numeri complessi. Con un campo di due soli elementi si fa lo stesso: $x^2=x+1$ è senza soluzioni in $\{0,1\}$, si aggiunge un simbolo che la soddisfa, e si calcola sostituendo $x^2$ con $x+1$ ogni volta che compare.
+@ Among the real numbers $x^2=-1$ has no solutions. Invent a symbol $i$, decide that $i^2=-1$, and the complex numbers are born. With a field of only two elements we do the same: $x^2=x+1$ has no solutions in $\{0,1\}$, add a symbol that satisfies it, and calculate replacing $x^2$ by $x+1$ every time it appears.
+:::
+Chi conta con le dita ha dieci simboli e la regola «dieci unità fanno una decina». Qui i simboli sono due, e la regola dice che cosa fare quando l'esponente diventa troppo grande: si riporta indietro, sommando ciò che il polinomio scelto prescrive.
+@ Whoever counts on fingers has ten symbols and the rule "ten units make a ten". Here the symbols are two, and the rule says what to do when the exponent becomes too large: carry back, adding what the chosen polynomial prescribes.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella numerazione il riporto va verso sinistra. Qui la riduzione sposta termini verso destra, e i coefficienti si sommano modulo $2$, senza riporti.
+@ In numeration the carry goes to the left. Here the reduction moves terms to the right, and the coefficients are added modulo $2$, without carries.
+- Il numero $i$ si può disegnare nel piano. Per il nuovo simbolo una figura manca, e resta la sua regola di calcolo, che è tutto ciò che serve.
+@ The number $i$ can be drawn in the plane. For the new symbol there is no picture, and its rule of calculation remains, which is all that is needed.
+
+# esperimento
+::: previsione Quanti elementi può avere ¦ How many elements it can have
+Per quali di questi numeri esiste un campo con quel numero di elementi: $4$, $6$, $8$, $9$, $10$?
+@ For which of these numbers is there a field with that number of elements: $4$, $6$, $8$, $9$, $10$?
+( ) Per nessuno: devono essere primi.
+@ For none: they must be prime.
+(x) Per $4$, $8$ e $9$.
+@ For $4$, $8$ and $9$.
+( ) Per tutti.
+@ For all of them.
+( ) Per $4$ e $8$ soltanto.
+@ For $4$ and $8$ only.
+>>> esito
+Esiste un campo con $q$ elementi se e solo se $q$ è una potenza di un numero primo: $4=2^2$, $8=2^3$, $9=3^2$. Con $6$ e con $10$ è impossibile, qualunque tabella si inventi. È uno dei risultati più netti dell'algebra.
+@ There is a field with $q$ elements if and only if $q$ is a power of a prime number: $4=2^2$, $8=2^3$, $9=3^2$. With $6$ and with $10$ it is impossible, whatever table is invented. It is one of the sharpest results of algebra.
+:::
+::: laboratorio gruppi
+{"vista":"tabella","struttura":"F4*","scelto":1,"scelte":[{"nome":"⟦campo di 4, prodotto senza lo zero¦field of 4, product without zero⟧","struttura":"F4*","scelto":1},{"nome":"⟦campo di 4, somma¦field of 4, sum⟧","struttura":"F4+","scelto":2},{"nome":"⟦campo di 8, somma¦field of 8, sum⟧","struttura":"F8+","scelto":5,"classi":true},{"nome":"⟦campo di 8, prodotto senza lo zero¦field of 8, product without zero⟧","struttura":"F8*","scelto":1},{"nome":"⟦resti per 8, prodotto¦remainders by 8, product⟧","struttura":"Z8.","scelto":2}]}
+---
+Le parole di cifre sono i coefficienti: $101$ sta per $x^2+1$. Confronta la tabella del prodotto nel campo di $8$ con quella dei resti per $8$: in quale ogni riga contiene tutti gli elementi? Nella somma, che cosa si ottiene sommando un elemento a se stesso?
+@ The words of digits are the coefficients: $101$ stands for $x^2+1$. Compare the product table in the field of $8$ with that of the remainders by $8$: in which does every row contain all the elements? In the sum, what is obtained by adding an element to itself?
+:::
+La somma è l'operazione $\oplus$ cifra per cifra: ogni elemento è l'opposto di se stesso, e sottrarre è uguale a sommare. Il prodotto, senza lo zero, è un gruppo ciclico: ripetendo $x$ si percorrono tutti e sette gli elementi, $x,x^2,x+1,x^2+x,x^2+x+1,x^2+1,1$. Nei resti per $8$, invece, il $2$ moltiplicato per tutti i numeri dà quattro valori soltanto.
+@ The sum is the operation $\oplus$ digit by digit: every element is its own opposite, and subtracting equals adding. The product, without zero, is a cyclic group: repeating $x$ we go through all seven elements, $x,x^2,x+1,x^2+x,x^2+x+1,x^2+1,1$. In the remainders by $8$, on the other hand, $2$ multiplied by all the numbers gives only four values.
+
+# formalismo
+Sia $p$ primo. I polinomi a coefficienti in $\mathbb Z_p$ si sommano, si moltiplicano e si dividono con il resto, come gli interi. Il ruolo dei numeri primi passa ai polinomi che resistono alla scomposizione.
+@ Let $p$ be prime. The polynomials with coefficients in $\mathbb Z_p$ are added, multiplied and divided with remainder, like the integers. The role of the prime numbers passes to the polynomials that resist factoring.
+::: definizione Polinomio irriducibile ¦ Irreducible polynomial
+Un polinomio di grado $k\ge1$ è **irriducibile** su $\mathbb Z_p$ se è impossibile scriverlo come prodotto di due polinomi di grado minore di $k$, con coefficienti in $\mathbb Z_p$.
+@ A polynomial of degree $k\ge1$ is **irreducible** over $\mathbb Z_p$ if it is impossible to write it as a product of two polynomials of degree less than $k$, with coefficients in $\mathbb Z_p$.
+:::
+::: legge Il campo con $p^k$ elementi ¦ The field with $p^k$ elements
+Sia $f$ irriducibile di grado $k$ su $\mathbb Z_p$. I polinomi di grado minore di $k$, con somma e prodotto calcolati modulo $f$, formano un campo con $p^k$ elementi, che si indica $\mathbb F_{p^k}$. Per ogni potenza di primo un campo così esiste, ed è uno solo a meno dei nomi. Il suo gruppo moltiplicativo è ciclico.
+@ Let $f$ be irreducible of degree $k$ over $\mathbb Z_p$. The polynomials of degree less than $k$, with sum and product calculated modulo $f$, form a field with $p^k$ elements, denoted $\mathbb F_{p^k}$. For every prime power such a field exists, and there is only one up to names. Its multiplicative group is cyclic.
+:::
+Per i gradi $2$ e $3$ controllare l'irriducibilità è facile: basta che il polinomio sia privo di radici, perché una scomposizione avrebbe un fattore di primo grado. Su $\mathbb Z_2$ si provano $x=0$ e $x=1$. Dal quarto grado la prova è insufficiente: $x^4+x^2+1=(x^2+x+1)^2$ è senza radici, e si scompone.
+@ For degrees $2$ and $3$ checking irreducibility is easy: it is enough that the polynomial have no roots, because a factorisation would have a first-degree factor. Over $\mathbb Z_2$ try $x=0$ and $x=1$. From the fourth degree the test is insufficient: $x^4+x^2+1=(x^2+x+1)^2$ has no roots, and it factors.
+::: lettura Un prodotto nel campo di otto elementi ¦ A product in the field of eight elements
+{{fig:riduzione}}
+---
+$$\parte{a}{(x^2+1)}\cdot\parte{b}{(x^2+x)}=\parte{g}{x^4+x^3+x^2+x}\;\xrightarrow{\;\parte{f}{x^3=x+1}\;}\;\parte{r}{x+1}$$
+[a] $101$ : il primo fattore, copiato una volta per ogni $1$ del secondo
+@ the first factor, copied once for every $1$ of the second
+[b] $110$ : il secondo fattore: dice di quanti posti spostare le copie
+@ the second factor: it says by how many places to shift the copies
+[g] $11110$ : la somma delle copie, cifra per cifra senza riporti: ha grado $4$, troppo alto
+@ the sum of the copies, digit by digit without carries: it has degree $4$, too high
+[f] $1011$ : il polinomio $x^3+x+1$: si somma, spostato, finché il grado scende sotto $3$
+@ the polynomial $x^3+x+1$: it is added, shifted, until the degree drops below $3$
+[r] $011$ : il resto, cioè il prodotto nel campo
+@ the remainder, that is the product in the field
+:::
+| Operazione | Con polinomi | Con parole di bit |
+@ | Operation | With polynomials | With words of bits |
+|---|---|---|
+| somma e differenza | coefficienti modulo $2$ | `a ^ b` |
+@ | sum and difference | coefficients modulo $2$ | `a ^ b` |
+| moltiplicare per $x$ | tutti i gradi salgono di uno, poi si riduce | `a << 1`, poi `^ f` se serve |
+@ | multiplying by $x$ | all degrees go up by one, then reduce | `a << 1`, then `^ f` if needed |
+| prodotto | somma di copie spostate | un ciclo sui bit di `b` |
+@ | product | sum of shifted copies | a loop over the bits of `b` |
+| inverso | algoritmo di Euclide fra polinomi | oppure $a^{q-2}$ |
+@ | inverse | Euclid's algorithm among polynomials | or $a^{q-2}$ |
+L'ultima riga usa il teorema di Lagrange: il gruppo moltiplicativo ha $q-1$ elementi, quindi $a^{q-1}=1$ e $a\cdot a^{q-2}=1$.
+@ The last row uses Lagrange's theorem: the multiplicative group has $q-1$ elements, hence $a^{q-1}=1$ and $a\cdot a^{q-2}=1$.
+Quando $x$ genera tutto il gruppo, il polinomio si dice **primitivo**, e il campo si può scrivere come elenco di potenze. Moltiplicare diventa sommare esponenti modulo $q-1$, e una tabella di logaritmi sostituisce il ciclo sui bit. Con $x^3+x+1$ accade; con $x^4+x^3+x^2+x+1$, che pure è irriducibile, no: $x$ torna a $1$ dopo $5$ passi soltanto, e un generatore va cercato altrove, per esempio $x+1$.
+@ When $x$ generates the whole group, the polynomial is called **primitive**, and the field can be written as a list of powers. Multiplying becomes adding exponents modulo $q-1$, and a table of logarithms replaces the loop over the bits. With $x^3+x+1$ this happens; with $x^4+x^3+x^2+x+1$, which is irreducible too, it does not: $x$ returns to $1$ after only $5$ steps, and a generator must be looked for elsewhere, for example $x+1$.
+::: approfondimento La cifratura che si usa ogni giorno ¦ The encryption used every day
+Lo standard AES, adottato nel 2001 dopo una gara pubblica vinta dai belgi Joan Daemen e Vincent Rijmen, protegge buona parte del traffico su Internet e dei dischi. Lavora su byte, e li tratta come elementi di $\mathbb F_{256}$, costruito con il polinomio $x^8+x^4+x^3+x+1$. Uno dei suoi passi sostituisce ogni byte con il suo inverso nel campo, poi lo rimescola con una trasformazione semplice. L'inversione è l'ingrediente che rende difficile la vita a chi attacca: rispetto alle somme cifra per cifra si comporta nel modo più irregolare possibile, e questo si può dimostrare. Un altro passo moltiplica gruppi di quattro byte per una matrice a coefficienti nel campo. La matrice è scelta in modo che cambiando un byte in entrata cambino tutti e quattro in uscita. Una teoria nata per capire le equazioni è finita dentro ogni telefono.
+@ The AES standard, adopted in 2001 after a public competition won by the Belgians Joan Daemen and Vincent Rijmen, protects a good part of the traffic on the Internet and of disks. It works on bytes, and treats them as elements of $\mathbb F_{256}$, built with the polynomial $x^8+x^4+x^3+x+1$. One of its steps replaces every byte with its inverse in the field, then shuffles it with a simple transformation. Inversion is the ingredient that makes life hard for the attacker: with respect to digit-by-digit sums it behaves in the most irregular way possible, and this can be proved. Another step multiplies groups of four bytes by a matrix with coefficients in the field. The matrix is chosen so that changing one byte in the input changes all four in the output. A theory born to understand equations has ended up inside every telephone.
+:::
+
+# dimostrazione
+**Ogni elemento diverso da zero ha un inverso.** Sia $a\neq0$ di grado minore di $k$. Un divisore comune di $a$ e $f$ ha grado minore di $k$, e $f$ è irriducibile: è una costante. L'algoritmo di Euclide, che vale per i polinomi perché il grado del resto cala a ogni divisione, dà $u,v$ con $ua+vf=1$. Modulo $f$ si legge $ua=1$. $\square$
+@ **Every non-zero element has an inverse.** Let $a\neq0$ of degree less than $k$. A common divisor of $a$ and $f$ has degree less than $k$, and $f$ is irreducible: it is a constant. Euclid's algorithm, which holds for polynomials because the degree of the remainder falls at every division, gives $u,v$ with $ua+vf=1$. Modulo $f$ this reads $ua=1$. $\square$
+**Il numero di elementi è una potenza di primo.** Sia $F$ un campo finito. Sommando $1$ a se stesso si torna a $0$ dopo $p$ passi, e $p$ è primo, perché da $p=ab$ seguirebbe un prodotto nullo di elementi diversi da zero. $F$ contiene allora $\mathbb Z_p$, ed è uno spazio vettoriale su di esso. Se la sua dimensione è $k$, ogni elemento si scrive in un modo solo con $k$ coordinate in $\mathbb Z_p$: gli elementi sono $p^k$. $\square$
+@ **The number of elements is a prime power.** Let $F$ be a finite field. Adding $1$ to itself we return to $0$ after $p$ steps, and $p$ is prime, because from $p=ab$ would follow a zero product of non-zero elements. $F$ then contains $\mathbb Z_p$, and is a vector space over it. If its dimension is $k$, every element is written in exactly one way with $k$ coordinates in $\mathbb Z_p$: the elements are $p^k$. $\square$
+
+# esempi
+::: esempio Il campo di quattro elementi ¦ The field of four elements
+Costruire $\mathbb F_4$ e la tabella del prodotto.
+@ Build $\mathbb F_4$ and its product table.
+**Il polinomio.** $x^2+x+1$ in $0$ e in $1$ vale $1$: senza radici, quindi irriducibile. È l'unico di secondo grado.
+@ **The polynomial.** $x^2+x+1$ at $0$ and at $1$ is $1$: no roots, hence irreducible. It is the only one of second degree.
+**Gli elementi.** $0,1,x,x+1$, con $x^2=x+1$.
+@ **The elements.** $0,1,x,x+1$, with $x^2=x+1$.
+**I prodotti.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. I due elementi nuovi sono uno l'inverso dell'altro.
+@ **The products.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. The two new elements are inverses of each other.
+:::
+::: esempio Un inverso con Euclide ¦ An inverse with Euclid
+Trovare l'inverso di $x^2+x$ in $\mathbb F_8$, con $f=x^3+x+1$.
+@ Find the inverse of $x^2+x$ in $\mathbb F_8$, with $f=x^3+x+1$.
+**La divisione.** $x^3+x+1=(x+1)(x^2+x)+1$. Controllo: $(x+1)(x^2+x)=x^3+2x^2+x=x^3+x$.
+@ **The division.** $x^3+x+1=(x+1)(x^2+x)+1$. Check: $(x+1)(x^2+x)=x^3+2x^2+x=x^3+x$.
+**La lettura.** Modulo $f$ il primo membro è $0$, quindi $(x+1)(x^2+x)=1$, perché $-1=1$.
+@ **The reading.** Modulo $f$ the left-hand side is $0$, hence $(x+1)(x^2+x)=1$, because $-1=1$.
+**Il risultato.** L'inverso è $x+1$: in bit, $110\cdot011=001$.
+@ **The result.** The inverse is $x+1$: in bits, $110\cdot011=001$.
+:::
+::: esempio Un campo di nove ¦ A field of nine
+Su $\mathbb Z_3$, $x^2+1$ è irriducibile? Quanto fa $(x+1)(2x+1)$?
+@ Over $\mathbb Z_3$, is $x^2+1$ irreducible? What is $(x+1)(2x+1)$?
+**Le radici.** $0^2+1=1$, $1+1=2$, $4+1=5\equiv2$: nessuna. È irriducibile, e in $\mathbb F_9$ vale $x^2=-1=2$.
+@ **The roots.** $0^2+1=1$, $1+1=2$, $4+1=5\equiv2$: none. It is irreducible, and in $\mathbb F_9$ we have $x^2=-1=2$.
+**Il prodotto.** $2x^2+x+2x+1=2x^2+3x+1=2\cdot2+0+1=5\equiv2$.
+@ **The product.** $2x^2+x+2x+1=2x^2+3x+1=2\cdot2+0+1=5\equiv2$.
+**Un parallelo.** Sono i numeri complessi con parte reale e immaginaria in $\{0,1,2\}$.
+@ **A parallel.** They are the complex numbers with real and imaginary parts in $\{0,1,2\}$.
+:::
+Il programma moltiplica in qualunque campo di caratteristica due, elenca le potenze di $x$, e riproduce un esempio dello standard AES.
+@ The program multiplies in any field of characteristic two, lists the powers of $x$, and reproduces an example from the AES standard.
+```python Moltiplicare byte ¦ Multiplying bytes
+def ⟦per¦times⟧(a, b, f):
+    """⟦Prodotto modulo il polinomio f, scritto in bit.¦Product modulo the polynomial f, written in bits.⟧"""
+    ⟦grado¦degree⟧, r = f.bit_length() - 1, 0
+    while b:
+        if b & 1:
+            r ^= a
+        a, b = a << 1, b >> 1
+        if a >> ⟦grado¦degree⟧:
+            a ^= f
+    return r
+
+def ⟦giro¦cycle⟧(a, f):
+    x, ⟦elenco¦list_⟧ = a, [a]
+    while x != 1:
+        x = ⟦per¦times⟧(x, a, f)
+        ⟦elenco¦list_⟧.append(x)
+    return ⟦elenco¦list_⟧
+
+F8, F16, AES = 0b1011, 0b11111, 0b100011011
+print(*(f"{v:03b}" for v in ⟦giro¦cycle⟧(2, F8)))
+print(f"{⟦per¦times⟧(0b101, 0b110, F8):03b}", len(⟦giro¦cycle⟧(2, F16)), len(⟦giro¦cycle⟧(3, F16)))
+print(hex(⟦per¦times⟧(0x57, 0x83, AES)), len(⟦giro¦cycle⟧(3, AES)))
+print(all(any(⟦per¦times⟧(a, b, AES) == 1 for b in range(256)) for a in range(1, 256)))
+>>> uscita
+010 100 011 110 111 101 001
+011 5 15
+0xc1 255
+True
+```
+L'ultima riga conferma che ogni byte diverso da zero ha un inverso. Il generatore usato di solito per $\mathbb F_{256}$ è $3$, cioè $x+1$: percorre tutti e $255$ gli elementi.
+@ The last line confirms that every non-zero byte has an inverse. The generator usually used for $\mathbb F_{256}$ is $3$, that is $x+1$: it goes through all $255$ elements.
+
+# errori
+::: errore Credere che $\mathbb F_8$ sia $\mathbb Z_8$ ¦ Believing that $\mathbb F_8$ is $\mathbb Z_8$
+Hanno lo stesso numero di elementi. In $\mathbb Z_8$ la somma $1+1$ vale $2$ e $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ e nessun prodotto di elementi diversi da zero si annulla.
+@ They have the same number of elements. In $\mathbb Z_8$ the sum $1+1$ is $2$ and $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ and no product of non-zero elements vanishes.
+:::
+::: errore Sommare con i riporti ¦ Adding with carries
+$011\oplus001=010$, e la somma di interi darebbe $100$. Nei campi di caratteristica due ogni cifra lavora da sola.
+@ $011\oplus001=010$, and integer addition would give $100$. In fields of characteristic two every digit works alone.
+:::
+::: errore Ridurre con un polinomio che si scompone ¦ Reducing with a polynomial that factors
+Modulo $x^2+1=(x+1)^2$ si ha $(x+1)^2=0$: è l'analogo di un modulo composto, e l'inverso di $x+1$ manca.
+@ Modulo $x^2+1=(x+1)^2$ we have $(x+1)^2=0$: it is the analogue of a composite modulus, and $x+1$ has no inverse.
+:::
+
+# esercizi
+::: esercizio Somme e prodotti in otto ¦ Sums and products in eight [base]
+In $\mathbb F_8$ con $x^3=x+1$ calcola $110+011$, $010\cdot100$ e $111\cdot010$.
+@ In $\mathbb F_8$ with $x^3=x+1$ calculate $110+011$, $010\cdot100$ and $111\cdot010$.
+>>> soluzione
+**La somma.** Cifra per cifra: $101$.
+@ **The sum.** Digit by digit: $101$.
+---
+**Il primo prodotto.** $x\cdot x^2=x^3=x+1$: $011$.
+@ **The first product.** $x\cdot x^2=x^3=x+1$: $011$.
+---
+**Il secondo.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
+@ **The second.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
+:::
+::: esercizio Irriducibili o no ¦ Irreducible or not [base]
+Su $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Su $\mathbb Z_3$: $x^2+x+2$.
+@ Over $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Over $\mathbb Z_3$: $x^2+x+2$.
+>>> soluzione
+**$x^2+1$.** In $1$ vale $0$: si scompone, $(x+1)^2$.
+@ **$x^2+1$.** At $1$ it is $0$: it factors, $(x+1)^2$.
+---
+**$x^3+x^2+1$.** Vale $1$ in $0$ e in $1$: irriducibile, di grado $3$.
+@ **$x^3+x^2+1$.** It is $1$ at $0$ and at $1$: irreducible, of degree $3$.
+---
+**$x^3+1$.** In $1$ vale $0$: $(x+1)(x^2+x+1)$.
+@ **$x^3+1$.** At $1$ it is $0$: $(x+1)(x^2+x+1)$.
+---
+**Su $\mathbb Z_3$.** In $0,1,2$ vale $2,4\equiv1,8\equiv2$: irriducibile.
+@ **Over $\mathbb Z_3$.** At $0,1,2$ it is $2,4\equiv1,8\equiv2$: irreducible.
+:::
+::: esercizio La tabella dei logaritmi ¦ The table of logarithms [medio]
+In $\mathbb F_8$ scrivi le potenze di $x$ da $x^0$ a $x^6$, e usale per calcolare $110\cdot111$ e l'inverso di $111$.
+@ In $\mathbb F_8$ write the powers of $x$ from $x^0$ to $x^6$, and use them to calculate $110\cdot111$ and the inverse of $111$.
+>>> soluzione
+**Le potenze.** $001,010,100,011,110,111,101$.
+@ **The powers.** $001,010,100,011,110,111,101$.
+---
+**Il prodotto.** $110=x^4$, $111=x^5$: $x^9=x^2$, perché $x^7=1$. Risultato $100$.
+@ **The product.** $110=x^4$, $111=x^5$: $x^9=x^2$, because $x^7=1$. Result $100$.
+---
+**L'inverso.** $x^{-5}=x^2=100$. Controllo: $x^5\cdot x^2=x^7=1$.
+@ **The inverse.** $x^{-5}=x^2=100$. Check: $x^5\cdot x^2=x^7=1$.
+:::
+::: esercizio Elevare al quadrato ¦ Squaring [medio]
+Dimostra che in $\mathbb F_{2^k}$ vale $(a+b)^2=a^2+b^2$, e che ogni elemento ha una e una sola radice quadrata. Trova quella di $011$ in $\mathbb F_8$.
+@ Prove that in $\mathbb F_{2^k}$ we have $(a+b)^2=a^2+b^2$, and that every element has one and only one square root. Find that of $011$ in $\mathbb F_8$.
+>>> soluzione
+**Il quadrato.** Il termine misto è $2ab=ab+ab=0$. $\square$
+@ **The square.** The mixed term is $2ab=ab+ab=0$. $\square$
+---
+**Una sola.** Se $a^2=b^2$, allora $(a+b)^2=0$, quindi $a+b=0$ e $a=b$. L'elevamento al quadrato è iniettivo su un insieme finito, perciò biunivoco. $\square$
+@ **Only one.** If $a^2=b^2$, then $(a+b)^2=0$, hence $a+b=0$ and $a=b$. Squaring is injective on a finite set, therefore bijective. $\square$
+---
+**Il caso.** $011=x^3=x^{10}=(x^5)^2$: la radice è $111$.
+@ **The case.** $011=x^3=x^{10}=(x^5)^2$: the root is $111$.
+:::
+::: esercizio Quanti irriducibili ¦ How many irreducibles [avanzato]
+Conta i polinomi irriducibili di grado $2$ su $\mathbb Z_p$ con coefficiente direttivo $1$. Verifica la formula per $p=2$ e $p=3$.
+@ Count the irreducible polynomials of degree $2$ over $\mathbb Z_p$ with leading coefficient $1$. Check the formula for $p=2$ and $p=3$.
+>>> soluzione
+**Tutti.** $x^2+bx+c$: $p^2$ polinomi.
+@ **All.** $x^2+bx+c$: $p^2$ polynomials.
+---
+**Quelli che si scompongono.** Sono i prodotti $(x-r)(x-s)$, dove l'ordine è irrilevante e la ripetizione permessa: $\binom{p+1}2=\tfrac{p(p+1)}2$.
+@ **Those that factor.** They are the products $(x-r)(x-s)$, where the order is irrelevant and repetition allowed: $\binom{p+1}2=\tfrac{p(p+1)}2$.
+---
+**La differenza.** $p^2-\tfrac{p(p+1)}2=\tfrac{p(p-1)}2$. $\square$
+@ **The difference.** $p^2-\tfrac{p(p+1)}2=\tfrac{p(p-1)}2$. $\square$
+---
+**La verifica.** Per $p=2$ ce n'è uno, $x^2+x+1$. Per $p=3$ tre: $x^2+1$, $x^2+x+2$, $x^2+2x+2$. Il numero è sempre maggiore di zero, quindi $\mathbb F_{p^2}$ esiste per ogni primo.
+@ **The check.** For $p=2$ there is one, $x^2+x+1$. For $p=3$ three: $x^2+1$, $x^2+x+2$, $x^2+2x+2$. The number is always greater than zero, hence $\mathbb F_{p^2}$ exists for every prime.
+:::
+
+# domande
+::: domanda Quale campo esiste ¦ Which field exists
+Esiste un campo con $12$ elementi?
+@ Is there a field with $12$ elements?
+( ) Sì, $\mathbb Z_{12}$. | In $\mathbb Z_{12}$ $3\cdot4=0$: è soltanto un anello.
+@ Yes, $\mathbb Z_{12}$. | In $\mathbb Z_{12}$ $3\cdot4=0$: it is only a ring.
+( ) Sì, scegliendo bene un polinomio. | I polinomi di grado minore di $k$ su $\mathbb Z_p$ sono $p^k$, e $12$ è di un'altra forma.
+@ Yes, by choosing a polynomial well. | The polynomials of degree less than $k$ over $\mathbb Z_p$ are $p^k$, and $12$ is of another form.
+(x) No, $12$ manca di essere una potenza di un primo. | Un campo finito è uno spazio vettoriale su $\mathbb Z_p$.
+@ No, $12$ is not a power of a prime. | A finite field is a vector space over $\mathbb Z_p$.
+:::
+::: domanda Sommare a se stesso ¦ Adding to itself
+In $\mathbb F_{256}$ quanto vale $a+a$, per un byte $a$ qualsiasi?
+@ In $\mathbb F_{256}$ what is $a+a$, for any byte $a$?
+(x) $0$ | I coefficienti si sommano modulo $2$.
+@ $0$ | The coefficients are added modulo $2$.
+( ) $2a$, che è un altro byte | In questo campo $2=0$.
+@ $2a$, which is another byte | In this field $2=0$.
+( ) Dipende da $a$ | La somma cifra per cifra di due parole uguali è sempre zero.
+@ It depends on $a$ | The digit-by-digit sum of two equal words is always zero.
+:::
+::: domanda A che serve l'irriducibilità ¦ What irreducibility is for
+Perché il polinomio $f$ deve essere irriducibile?
+@ Why must the polynomial $f$ be irreducible?
+( ) Per avere il numero giusto di elementi. | Il numero dipende dal grado soltanto.
+@ To have the right number of elements. | The number depends only on the degree.
+(x) Per dare un inverso a ogni elemento diverso da zero. | Se $f=gh$, nel quoziente $g\cdot h=0$.
+@ To give an inverse to every non-zero element. | If $f=gh$, in the quotient $g\cdot h=0$.
+( ) Per rendere commutativo il prodotto. | Lo è per qualunque $f$.
+@ To make the product commutative. | It is so for any $f$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un campo con $q$ elementi esiste se e solo se $q=p^k$, con $p$ primo.
+@ A field with $q$ elements exists if and only if $q=p^k$, with $p$ prime.
+- Si costruisce con i polinomi di grado minore di $k$, ridotti modulo un irriducibile.
+@ It is built with the polynomials of degree less than $k$, reduced modulo an irreducible one.
+- In $\mathbb F_{2^k}$ sommare è $\oplus$, e moltiplicare per $x$ è spostare i bit e ridurre.
+@ In $\mathbb F_{2^k}$ adding is $\oplus$, and multiplying by $x$ is shifting the bits and reducing.
+- Il gruppo moltiplicativo è ciclico: un generatore trasforma prodotti in somme di esponenti.
+@ The multiplicative group is cyclic: a generator turns products into sums of exponents.
+:::
+**Prima di questa lezione**: [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
+@ **Before this lesson**: [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
+**Dopo questa lezione**: [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+@ **After this lesson**: [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**Per approfondire**: R. Lidl e H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen e V. Rijmen, *The Design of Rijndael*.
+@ **Further reading**: R. Lidl and H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen and V. Rijmen, *The Design of Rijndael*.

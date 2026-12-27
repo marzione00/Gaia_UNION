@@ -1,0 +1,11 @@
+{
+ "Per ogni, esiste": "For all, there exists",
+ "falsa: {0} resta senza": "false: {0} is left without",
+ "vera: {0} va bene per tutti": "true: {0} works for everyone",
+ "vera: {0} arriva a tutti": "true: {0} reaches everyone",
+ "Lo stesso y, {0}, serve a ogni x: allora ogni x ha il suo y, e valgono tutte e due le frasi.": "The same y, {0}, serves every x: then every x has its y, and both sentences hold.",
+ "Ogni x ha un suo y, e nessun y va bene per tutti: la prima frase è vera, la seconda falsa.": "Every x has a y of its own, and no y works for all: the first sentence is true, the second false.",
+ "A {0} non arriva nessuna freccia da seguire: tutte e due le frasi sono false.": "{0} has no arrow to follow: both sentences are false.",
+ "!vera": "true",
+ "!falsa": "false"
+}

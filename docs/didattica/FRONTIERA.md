@@ -39,7 +39,7 @@ In un esercizio, dentro `>>> soluzione`, le righe `---` dividono lo svolgimento 
 
 In testa al file, `applica` e `approfondisci` elencano le sezioni dei due livelli di lettura più alti; le altre appartengono al livello Base.
 
-Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs` e `tests/frontiera/conti-analisi.test.mjs` rifanno con i motori i numeri che le lezioni affermano e aprono ogni configurazione dei laboratori.
+Le sezioni hanno sempre gli stessi nomi interni, in quest'ordine: `problema`, `idea`, `esperimento`, `formalismo`, `esempi`, `errori`, `esercizi`, `domande`, `sintesi`; `dimostrazione` è facoltativa. Una lezione ha cinque esercizi e tre domande, almeno 1.450 parole di testo in ogni lingua e almeno 1.800 contando anche le formule dentro le righe. `tests/frontiera/lezioni.test.mjs` controlla tutto questo nelle due lingue, comprese formule, figure e risposte giuste uguali. `tests/frontiera/conti.test.mjs`, `tests/frontiera/conti-analisi.test.mjs` e `tests/frontiera/conti-discreta.test.mjs` rifanno con i motori i numeri che le lezioni affermano e aprono ogni configurazione dei laboratori.
 
 I termini hanno un solo corrispondente inglese, elencato in `docs/didattica/GLOSSARIO_FRONTIERA.md`.
 
@@ -55,7 +55,8 @@ I conti stanno in moduli puri, provati da `tests/frontiera/motori.test.mjs`:
 - `bloch.js`: la sfera di Bloch, con le porte come rotazioni, le probabilità lungo un asse e la proiezione sullo schermo;
 - `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta;
 - `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman;
-- `analisi.js`: espressioni scritte a mano (`x^2*sin(1/x)`) che si calcolano, si derivano e si compongono in LaTeX; serie di Taylor, limiti, aree, armoniche, equazioni differenziali, curve di livello, integrali doppi, curve e campi. Le parti stanno in `analisi/`, le prove in `tests/frontiera/analisi.test.mjs`.
+- `analisi.js`: espressioni scritte a mano (`x^2*sin(1/x)`) che si calcolano, si derivano e si compongono in LaTeX; serie di Taylor, limiti, aree, armoniche, equazioni differenziali, curve di livello, integrali doppi, curve e campi. Le parti stanno in `analisi/`, le prove in `tests/frontiera/analisi.test.mjs`;
+- `discreta.js`: formule logiche con le loro righe e un risolutore di clausole, relazioni con proprietà e classi, ricorrenze lineari, coefficienti binomiali e insiemi sovrapposti, aritmetica modulare, gruppi e campi finiti, grafi con visite, cammini, alberi e colorazioni. Le parti stanno in `discreta/`, le prove in `tests/frontiera/discreta.test.mjs`.
 
 I laboratori in `src/frontiera/laboratori/` li disegnano in HTML e SVG. Ognuno esporta `crea(contenitore, configurazione)` e restituisce `{ chiudi }`; `indice.js` li elenca e li carica quando servono. Un laboratorio dentro una lezione si apre con una riga JSON. Oltre agli esempi già pronti:
 
@@ -83,7 +84,17 @@ I laboratori di analisi hanno più strumenti: `vista` sceglie quale. Le funzioni
 - `doppi`: `{"vista":"colonne","f":"4-x^2-y^2","x":[0,1],"y":[0,1],"n":4}`, `fette` con la regione descritta due volte (`sotto` e `sopra` in funzione di x, `altra` in funzione di y), `cambio` con `{"mappa":["u*cos(v)","u*sin(v)"],"u":[0,2],"v":[0,6.283185307],"tex":"..."}`;
 - `campi`: `curva` (`{"curva":["t","t^2"],"t":[-1.6,1.6]}`), `lavoro` (con `"campo":["-y","x"]`), `vortici` (`x0`, `y0`, `r`) e `superficie` (`mappa` in u e v, `scatola`, `maglie`, `cella`).
 
-In ognuno `"scelte"` elenca più esempi fra cui passare, ciascuno con il suo `nome`: il laboratorio parte dal primo. Un nome diverso nelle due lingue si scrive `"nome":"⟦conca¦bowl⟧"`. La pagina di un laboratorio mostra tutti gli strumenti con gli esempi delle lezioni indicate alla voce `banco` di `indice.js`. `tests/frontiera/aiuti-analisi.mjs` ha una regola per laboratorio e la applica a ogni configurazione.
+Anche i laboratori di matematica discreta hanno più strumenti, e aprono pure formule e tabelle scritte dallo studente.
+
+- `verita`: `{"vista":"tavola","formule":["(p -> q) & p"]}`, `confronto` con due formule, `segue` con le premesse e in fondo la conclusione. Si scrive `!` per non, `&`, `|`, `->`, `<->`, con al più quattro lettere;
+- `relazioni`: `{"vista":"proprieta","righe":["1100","0110"],"nomi":["a","b"]}`, una riga per elemento; `quantificatori` e `funzione` vogliono `x` e `y` al posto di `nomi`;
+- `ricorrenze`: `{"vista":"figure","figura":"dispari","n":5}`, oppure `triangolari`; `{"vista":"lineare","p":1,"q":1,"inizio":[0,1],"quanti":12}` per $a_n=p\,a_{n-1}+q\,a_{n-2}$;
+- `contare`: `{"vista":"tartaglia","n":6,"k":2}`, con `"modulo":2` per colorare i resti; `{"vista":"insiemi","n":100,"divisori":[2,3,5]}` oppure `"quanti"` con sette numeri (A, B, C, AB, AC, BC, ABC) e tre `nomi`;
+- `orologio`: `{"vista":"giri","n":12,"a":5,"operazione":"piu"}`, oppure `per`; `{"vista":"euclide","a":30,"b":21}`; `{"vista":"potenze","a":3,"n":7}`;
+- `gruppi`: `{"vista":"simmetrie","lati":4,"mosse":["r","s"]}`; `{"vista":"tabella","struttura":"Z6+","scelto":2,"classi":true}`. Le strutture sono `Z6+` e `Z6.` (resti con somma o prodotto), `Z7*` (invertibili), `D4` (simmetrie), `F8+`, `F8.` e `F8*` (campo finito), con al più sedici elementi;
+- `grafi`: `{"vista":"cammino","nodi":{"A":[0,50],"B":[100,50]},"archi":[["A","B",7]],"da":"A","a":"B"}`, con i posti fra 0 e 100. Gli altri strumenti sono `visita` (`modo`: `ampiezza` o `profondita`), `albero`, `colori` (`ordine`: `nome` o `grado`) e `tratto`. Ogni scelta con archi propri li elenca tutti.
+
+In ognuno `"scelte"` elenca più esempi fra cui passare, ciascuno con il suo `nome`: il laboratorio parte dal primo. Un nome diverso nelle due lingue si scrive `"nome":"⟦conca¦bowl⟧"`. Una voce che compare in almeno una scelta vale soltanto lì; le altre valgono per tutte. La pagina di un laboratorio mostra tutti gli strumenti con gli esempi delle lezioni indicate alla voce `banco` di `indice.js`; quando una lezione apre lo stesso laboratorio due volte, la terza parola della voce dice quale strumento prendere. `tests/frontiera/aiuti-analisi.mjs` e `tests/frontiera/aiuti-discreta.mjs` hanno una regola per laboratorio, applicata a ogni configurazione.
 
 Per aggiungerne uno servono il modulo, la voce nell'indice, i testi inglesi e i controlli in `tools/collaudo/frontiera_parti/laboratori.py`. Un disegno con cursori, scelte e una frase sotto nasce da `quadro.js`; `piano.js` e `spazio.js` disegnano in due e in tre dimensioni.
 

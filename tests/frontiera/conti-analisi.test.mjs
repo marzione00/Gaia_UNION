@@ -29,13 +29,15 @@ import {
 import { configurazioneDi } from '../../src/frontiera/laboratori/banco.js';
 import { LABORATORI } from '../../src/frontiera/laboratori/indice.js';
 import { DI_ANALISI, REGOLE } from './aiuti-analisi.mjs';
+import { REGOLE as DISCRETE } from './aiuti-discreta.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
     lezioni = fs.readdirSync(cartella).filter(f => f.endsWith('.md')),
     testo = f => fs.readFileSync(new URL(f, cartella), 'utf8'),
     vicino = (a, b, nota = '', e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${nota}: ${a} e ${b}`);
 
-/** La configurazione di ogni scelta, o l'unica: ciò che cambia da una scelta all'altra non si eredita. */
+/** Le configurazioni che un laboratorio apre, una per scelta: ciò che cambia da una all'altra non si eredita, come in
+ * quadro.js. */
 function varianti(c) {
     const scelte = (c.scelte || []).filter(s => typeof s === 'object'),
         proprie = new Set(scelte.flatMap(Object.keys)),
@@ -209,14 +211,14 @@ test('curve, superfici e campi: lunghezze, aree, lavori e flussi detti nelle lez
 test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno strumento', () => {
     let quanti = 0;
     for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
-        const viste = banco.map(([nome, lezione]) => {
-            const configurazione = configurazioneDi(testo(`${lezione}.md`), id);
+        const viste = banco.map(([nome, lezione, vista]) => {
+            const configurazione = configurazioneDi(testo(`${lezione}.md`), id, vista);
             assert.ok(Object.keys(configurazione).length, `${id}, ${nome}: ${lezione} è senza questo laboratorio`);
-            for (const c of varianti(configurazione)) REGOLE[id](c);
+            for (const c of varianti(configurazione)) ({ ...REGOLE, ...DISCRETE })[id](c);
             quanti++;
             return configurazione.vista || nome;
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 21);
+    assert.equal(quanti, 41);
 });

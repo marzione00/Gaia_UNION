@@ -1,0 +1,295 @@
+unit: induzione-e-ricorrenze-2
+titolo: Il principio e le sue forme ¦ The principle and its forms
+sottotitolo: Induzione forte, a più passi, sul caso più piccolo che fallisce: quando appoggiarsi al solo precedente è insufficiente ¦ Strong induction, several steps back, the smallest failing case: when leaning on the previous one alone is not enough
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Francobolli da quattro e da cinque ¦ Stamps of four and five
+Un ufficio postale ha soltanto francobolli da $4$ e da $5$ centesimi. Con essi si paga $13=4+4+5$, mentre $11$ è impossibile. Quali affrancature si riescono a comporre?
+@ A post office has only $4$-cent and $5$-cent stamps. With them we can pay $13=4+4+5$, while $11$ is impossible. Which postages can be composed?
+:::
+Provando si trovano $4,5,8,9,10$, poi il buco di $11$, poi $12,13,14,15,16,\dots$ Da $12$ in avanti sembra andare sempre bene. Per dimostrarlo l'induzione semplice è scomoda: sapere come si paga $n$ dice poco su $n+1$. Dice molto invece su $n+4$, perché basta un francobollo in più. Il caso nuovo si appoggia a uno che sta quattro posti indietro, e il principio va adattato.
+@ By trying we find $4,5,8,9,10$, then the gap at $11$, then $12,13,14,15,16,\dots$ From $12$ onwards it always seems to work. To prove it, simple induction is awkward: knowing how to pay $n$ says little about $n+1$. It says a lot about $n+4$ instead, because one more stamp is enough. The new case leans on one that is four places back, and the principle must be adapted.
+
+# idea
+::: idea Appoggiarsi a tutto ciò che è già sicuro ¦ Leaning on everything that is already certain
+Quando si arriva a $n$, tutti i casi precedenti sono già stati dimostrati. Niente obbliga a usare soltanto l'ultimo: si può prendere quello che serve, uno, due, o quanti se ne vuole. È l'**induzione forte**. In cambio bisogna controllare con cura i casi iniziali, quelli in cui il precedente di cui si ha bisogno ancora manca.
+@ When we get to $n$, all the previous cases have already been proved. Nothing obliges us to use only the last one: we can take whichever is needed, one, two, or as many as we like. This is **strong induction**. In exchange the initial cases must be checked carefully, those in which the predecessor we need does not exist yet.
+:::
+Chi sale una scala ripida può appoggiarsi al gradino appena lasciato, oppure a un corrimano fissato più in basso. Il corrimano aiuta dal punto in cui comincia; i primi gradini vanno fatti senza.
+@ Someone climbing a steep staircase can lean on the step just left, or on a handrail fixed lower down. The handrail helps from the point where it begins; the first steps must be taken without it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un corrimano può essere utile anche se manca un tratto. Nell'induzione un solo caso scoperto all'inizio fa crollare tutti quelli che vi si appoggiano.
+@ A handrail can be useful even if a stretch is missing. In induction a single uncovered case at the beginning brings down all those that lean on it.
+- Salire ha una sola direzione. Lo stesso ragionamento si può fare scendendo: si suppone che un caso fallisca, si prende il più piccolo, e se ne trova uno più piccolo ancora.
+@ Climbing has a single direction. The same argument can be made going down: suppose that a case fails, take the smallest, and find one that is smaller still.
+
+# esperimento
+::: previsione Spezzare la cioccolata ¦ Breaking the chocolate
+Una tavoletta ha $4\times 6$ quadretti. A ogni mossa si prende un pezzo e lo si spezza in due lungo una linea. Quante mosse servono per ottenere $24$ quadretti singoli?
+@ A bar has $4\times 6$ squares. At every move one piece is taken and broken in two along a line. How many moves are needed to obtain $24$ single squares?
+( ) Dipende da come si spezza.
+@ It depends on how it is broken.
+( ) $8$, se si è bravi.
+@ $8$, if one is clever.
+(x) $23$, comunque si faccia.
+@ $23$, whatever one does.
+( ) $24$
+@ $24$
+>>> esito
+Ogni mossa trasforma un pezzo in due: i pezzi aumentano di uno. Si parte da $1$ e si finisce con $24$, quindi le mosse sono $23$, con qualunque strategia. L'induzione forte arriva allo stesso punto: spezzare un pezzo da $n$ in due da $a$ e $b$ costa $1+(a-1)+(b-1)=n-1$.
+@ Every move turns one piece into two: the pieces increase by one. We start from $1$ and end with $24$, hence the moves are $23$, with any strategy. Strong induction arrives at the same point: breaking a piece of $n$ into two of $a$ and $b$ costs $1+(a-1)+(b-1)=n-1$.
+:::
+::: laboratorio ricorrenze
+{"vista":"lineare","p":5,"q":-6,"inizio":[2,5],"quanti":8,"scelte":[{"nome":"⟦inizio 2, 5¦start 2, 5⟧","p":5,"q":-6,"inizio":[2,5],"quanti":8},{"nome":"⟦inizio 2, 4¦start 2, 4⟧","p":5,"q":-6,"inizio":[2,4],"quanti":8},{"nome":"⟦inizio 1, 3¦start 1, 3⟧","p":5,"q":-6,"inizio":[1,3],"quanti":8}]}
+---
+Ogni termine è cinque volte il precedente meno sei volte quello prima ancora. Con l'inizio $2,5$ confronta i termini con $2^n+3^n$. Con gli altri due inizi, quale formula leggi? Che cosa insegna sul numero di casi iniziali da controllare?
+@ Every term is five times the previous one minus six times the one before that. With the start $2,5$ compare the terms with $2^n+3^n$. With the other two starts, which formula do you read? What does it teach about the number of initial cases to check?
+:::
+Con $2,5$ si ha $2,5,13,35,97,\dots=2^n+3^n$. Con $2,4$ si ha $2^{n+1}$, con $1,3$ si ha $3^n$. La regola è identica e le successioni sono diverse. Chi controlla soltanto il primo termine, $2$, si lascia sfuggire la differenza: una regola che guarda indietro di **due** posti vuole **due** casi di base.
+@ With $2,5$ we have $2,5,13,35,97,\dots=2^n+3^n$. With $2,4$ we have $2^{n+1}$, with $1,3$ we have $3^n$. The rule is identical and the sequences are different. Whoever checks only the first term, $2$, misses the difference: a rule that looks back **two** places needs **two** base cases.
+
+# formalismo
+::: legge Induzione forte ¦ Strong induction
+Se per ogni $n\ge n_0$, supposte vere $P(n_0),P(n_0+1),\dots,P(n-1)$, si dimostra $P(n)$, allora $P(n)$ è vera per ogni $n\ge n_0$.
+@ If for every $n\ge n_0$, supposing $P(n_0),P(n_0+1),\dots,P(n-1)$ true, we prove $P(n)$, then $P(n)$ is true for every $n\ge n_0$.
+:::
+La base è compresa nella richiesta: per $n=n_0$ l'elenco delle ipotesi è vuoto, e $P(n_0)$ va dimostrata da sola. In pratica si scrive così. Se il passo usa il caso $n-k$, i casi da $n_0$ a $n_0+k-1$ si controllano a mano, uno per uno.
+@ The base case is included in the requirement: for $n=n_0$ the list of hypotheses is empty, and $P(n_0)$ must be proved on its own. In practice it is written like this. If the step uses case $n-k$, the cases from $n_0$ to $n_0+k-1$ are checked by hand, one by one.
+::: lettura I francobolli, quattro posti indietro ¦ The stamps, four places back
+{{fig:francobolli}}
+---
+$$\parte{b}{12,\,13,\,14,\,15}\qquad\parte{n}{n}=\parte{i}{(n-4)}+\parte{q}{4}$$
+[b] $12,\dots,15$ : quattro basi, controllate a mano: $4{+}4{+}4$, $4{+}4{+}5$, $4{+}5{+}5$, $5{+}5{+}5$
+@ four base cases, checked by hand: $4{+}4{+}4$, $4{+}4{+}5$, $4{+}5{+}5$, $5{+}5{+}5$
+[i] $n-4$ : il caso già dimostrato a cui ci si appoggia
+@ the case already proved on which we lean
+[q] $4$ : il francobollo che si aggiunge
+@ the stamp that is added
+[n] $n$ : il caso nuovo, da $16$ in poi
+@ the new case, from $16$ onwards
+:::
+C'è un terzo modo di dire la stessa cosa, spesso il più comodo nelle dimostrazioni per assurdo.
+@ There is a third way of saying the same thing, often the most convenient in proofs by contradiction.
+::: legge Principio del minimo ¦ Least number principle
+Ogni insieme non vuoto di numeri naturali ha un elemento più piccolo di tutti.
+@ Every non-empty set of natural numbers has a smallest element.
+:::
+Si applica all'insieme dei controesempi. Se una frase fallisce per qualche $n$, c'è il **controesempio minimo** $m$: sotto $m$ tutto funziona, in $m$ no. Quasi sempre basta questo per arrivare a un assurdo.
+@ It is applied to the set of counterexamples. If a sentence fails for some $n$, there is the **smallest counterexample** $m$: below $m$ everything works, at $m$ it does not. Almost always this is enough to reach an absurdity.
+| Forma | Quando conviene | Basi |
+@ | Form | When it is convenient | Base cases |
+|---|---|---|
+| semplice | il caso $n+1$ contiene il caso $n$ | una |
+@ | simple | case $n+1$ contains case $n$ | one |
+| a $k$ passi | la regola guarda indietro di $k$ posti | $k$ |
+@ | $k$ steps back | the rule looks back $k$ places | $k$ |
+| forte | l'oggetto si spezza in due di misura imprevedibile | una, spesso |
+@ | strong | the object splits into two of unpredictable size | one, often |
+| del minimo | si vuole un assurdo | nessuna, sostituita dal minimo |
+@ | least number | we want an absurdity | none, replaced by the minimum |
+Le quattro forme dimostrano le stesse cose. Scegliere quella giusta rende la dimostrazione leggibile, e le ipotesi evidenti.
+@ The four forms prove the same things. Choosing the right one makes the proof readable, and the hypotheses evident.
+Accanto alle quattro forme c'è un'idea che le accompagna sempre, l'**invariante**: una quantità che ogni mossa lascia uguale, o fa cambiare in un modo noto. Nella cioccolata è la differenza fra pezzi e mosse, che vale $1$ all'inizio e resta $1$. Trovato l'invariante, l'induzione sul numero delle mosse è una riga, e la conclusione vale per qualunque strategia.
+@ Beside the four forms there is an idea that always goes with them, the **invariant**: a quantity that every move leaves equal, or changes in a known way. In the chocolate it is the difference between pieces and moves, which is $1$ at the start and stays $1$. Once the invariant is found, induction on the number of moves is one line, and the conclusion holds for any strategy.
+::: approfondimento Discesa infinita ¦ Infinite descent
+Pierre de Fermat usava il principio del minimo in un modo che gli dava orgoglio, e lo chiamava discesa infinita. Si suppone che un problema abbia una soluzione in numeri naturali, e da essa se ne costruisce una più piccola. Ripetendo si ottiene una successione di naturali che scende per sempre, ed è impossibile. Un esempio breve: $\sqrt2$ è irrazionale. Se $\sqrt2=\tfrac pq$, un quadrato di lato $p$ ha area doppia di quello di lato $q$, e un conto mostra che anche $\tfrac{2q-p}{p-q}$ vale $\sqrt2$, con denominatore $p-q$ positivo e minore di $q$. Da ogni frazione se ne ricava una con denominatore più piccolo, senza fine: assurdo. Con la discesa Fermat dimostrò che l'area di un triangolo rettangolo con lati interi è sempre diversa da un quadrato perfetto. Un secolo e mezzo dopo la sua morte altri matematici usavano ancora lo stesso metodo per casi particolari del suo ultimo teorema.
+@ Pierre de Fermat used the least number principle in a way he was proud of, and called it infinite descent. Suppose that a problem has a solution in natural numbers, and from it build a smaller one. By repeating we obtain a sequence of naturals that goes down forever, which is impossible. A short example: $\sqrt2$ is irrational. If $\sqrt2=\tfrac pq$, a square of side $p$ has twice the area of the one of side $q$, and a calculation shows that $\tfrac{2q-p}{p-q}$ too equals $\sqrt2$, with denominator $p-q$ positive and less than $q$. From every fraction we obtain one with a smaller denominator, without end: absurd. By descent Fermat proved that the area of a right triangle with integer sides is never a perfect square. A century and a half after his death other mathematicians were still using the same method for particular cases of his last theorem.
+:::
+
+# dimostrazione
+**Dalla semplice alla forte.** Sia $Q(n)$ la frase «$P$ vale per tutti i numeri da $n_0$ a $n$». Se è soddisfatta la richiesta dell'induzione forte, $Q(n_0)$ è vera, e da $Q(n)$ segue $P(n+1)$, quindi $Q(n+1)$. Per l'induzione semplice $Q(n)$ vale sempre, e con essa $P(n)$. $\square$
+@ **From simple to strong.** Let $Q(n)$ be the sentence "$P$ holds for all numbers from $n_0$ to $n$". If the requirement of strong induction is satisfied, $Q(n_0)$ is true, and from $Q(n)$ follows $P(n+1)$, hence $Q(n+1)$. By simple induction $Q(n)$ always holds, and with it $P(n)$. $\square$
+**Dalla forte al minimo.** Sia $S\subseteq\mathbb N$ senza minimo, e $P(n)$: «$n\notin S$». Se $0,\dots,n-1$ sono fuori da $S$ e $n$ vi fosse, sarebbe il minimo; quindi $n\notin S$. Per induzione forte $S$ è vuoto. $\square$
+@ **From strong to least number.** Let $S\subseteq\mathbb N$ have no minimum, and $P(n)$: "$n\notin S$". If $0,\dots,n-1$ are outside $S$ and $n$ were in it, it would be the minimum; hence $n\notin S$. By strong induction $S$ is empty. $\square$
+**Dal minimo alla semplice.** È la dimostrazione della lezione precedente: il cerchio si chiude, e i tre principi sono equivalenti. $\square$
+@ **From least number to simple.** This is the proof of the previous lesson: the circle closes, and the three principles are equivalent. $\square$
+
+# esempi
+::: esempio Ogni numero è prodotto di primi ¦ Every number is a product of primes
+Dimostrare che ogni $n\ge2$ è primo oppure prodotto di numeri primi.
+@ Prove that every $n\ge2$ is prime or a product of prime numbers.
+**Si suppone** vero per tutti i numeri da $2$ a $n-1$.
+@ **Suppose** it true for all numbers from $2$ to $n-1$.
+**Primo caso.** $n$ è primo: niente da fare. La base $n=2$ è compresa qui.
+@ **First case.** $n$ is prime: nothing to do. The base case $n=2$ is included here.
+**Secondo caso.** $n=ab$ con $2\le a,b<n$. Entrambi sono prodotti di primi per ipotesi, e unendo i due elenchi lo è anche $n$. $\square$
+@ **Second case.** $n=ab$ with $2\le a,b<n$. Both are products of primes by hypothesis, and joining the two lists so is $n$. $\square$
+**Perché forte.** I fattori di $n$ possono essere ovunque sotto $n$; di $n-1$ si sa tutto ed è inutile.
+@ **Why strong.** The factors of $n$ may be anywhere below $n$; about $n-1$ we know everything and it is useless.
+:::
+::: esempio Una formula con due basi ¦ A formula with two base cases
+Sia $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Dimostrare che $a_n=2^n+3^n$.
+@ Let $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Prove that $a_n=2^n+3^n$.
+**Le basi.** $2^0+3^0=2$ e $2^1+3^1=5$.
+@ **The base cases.** $2^0+3^0=2$ and $2^1+3^1=5$.
+**Il passo.** $5\left(2^{n-1}+3^{n-1}\right)-6\left(2^{n-2}+3^{n-2}\right)=2^{n-2}(10-6)+3^{n-2}(15-6)=2^{n-2}\cdot4+3^{n-2}\cdot9$.
+@ **The step.** $5\left(2^{n-1}+3^{n-1}\right)-6\left(2^{n-2}+3^{n-2}\right)=2^{n-2}(10-6)+3^{n-2}(15-6)=2^{n-2}\cdot4+3^{n-2}\cdot9$.
+**La chiusura.** Cioè $2^n+3^n$. $\square$ Come si trovi una formula simile lo dirà la prossima lezione.
+@ **The close.** That is $2^n+3^n$. $\square$ How such a formula is found will be told by the next lesson.
+:::
+::: esempio Un gioco con due mucchi ¦ A game with two piles
+Due mucchi con lo stesso numero di sassi. A turno si tolgono quanti sassi si vuole, da un mucchio solo. Vince chi toglie l'ultimo. Chi ha un piano sicuro?
+@ Two piles with the same number of stones. In turn, players remove as many stones as they like, from one pile only. Whoever removes the last one wins. Who has a sure plan?
+**La strategia.** Il secondo giocatore copia: tolti $k$ sassi da un mucchio, ne toglie $k$ dall'altro.
+@ **The strategy.** The second player copies: when $k$ stones are removed from one pile, they remove $k$ from the other.
+**Induzione forte sul numero $n$ di sassi per mucchio.** Dopo una coppia di mosse i mucchi sono uguali, con $n-k<n$ sassi. Da lì il secondo vince per ipotesi. Se $k=n$, ha appena preso l'ultimo.
+@ **Strong induction on the number $n$ of stones per pile.** After a pair of moves the piles are equal, with $n-k<n$ stones. From there the second player wins by hypothesis. If $k=n$, they have just taken the last one.
+**Perché forte.** $k$ lo sceglie l'avversario, quindi serve la vittoria su **tutti** i casi più piccoli. $\square$
+@ **Why strong.** The opponent chooses $k$, so we need victory in **all** the smaller cases. $\square$
+:::
+Il programma segue la dimostrazione sui francobolli: quattro basi, poi un francobollo in più.
+@ The program follows the proof about the stamps: four base cases, then one more stamp.
+```python I francobolli, come nella dimostrazione ¦ The stamps, as in the proof
+⟦basi¦bases⟧ = {12: [4, 4, 4], 13: [4, 4, 5], 14: [4, 5, 5], 15: [5, 5, 5]}
+
+def ⟦affranca¦stamp⟧(n):
+    return ⟦basi[n] if n in basi else affranca¦bases[n] if n in bases else stamp⟧(n - 4) + [4]
+
+for n in (13, 16, 23, 39):
+    print(n, ⟦affranca¦stamp⟧(n))
+print(all(sum(⟦affranca¦stamp⟧(n)) == n for n in range(12, 2000)))
+
+⟦impossibili¦impossible⟧ = [n for n in range(1, 60)
+               if not any((n - 5 * b) % 4 == 0 for b in range(n // 5 + 1))]
+print("⟦impossibili¦impossible⟧:", ⟦impossibili¦impossible⟧)
+>>> uscita
+13 [4, 4, 5]
+16 [4, 4, 4, 4]
+23 [5, 5, 5, 4, 4]
+39 [5, 5, 5, 4, 4, 4, 4, 4, 4]
+True
+⟦impossibili: [1, 2, 3, 6, 7, 11]¦impossible: [1, 2, 3, 6, 7, 11]⟧
+```
+La funzione contiene la dimostrazione: i casi di base, e l'appoggio a $n-4$. La seconda parte cerca a tappeto e trova sei affrancature impossibili, la più grande è $11$. Per francobolli da $a$ e $b$ primi fra loro la più grande impossibile è sempre $ab-a-b$, un risultato di Sylvester.
+@ The function contains the proof: the base cases, and leaning on $n-4$. The second part searches exhaustively and finds six impossible postages, the largest being $11$. For stamps of $a$ and $b$ coprime the largest impossible one is always $ab-a-b$, a result of Sylvester.
+
+# errori
+::: errore Tutti i cavalli sono dello stesso colore ¦ All horses are the same colour
+«Un cavallo ha un solo colore. Dati $n+1$ cavalli, i primi $n$ hanno lo stesso colore e gli ultimi $n$ pure; i due gruppi si sovrappongono, quindi tutti e $n+1$ sono uguali.» Il passo cede per $n=1$: con due cavalli i gruppi sono $\{1\}$ e $\{2\}$, senza niente in comune. Un passo va controllato anche per l'$n$ più piccolo.
+@ "One horse has a single colour. Given $n+1$ horses, the first $n$ have the same colour and so do the last $n$; the two groups overlap, hence all $n+1$ are the same." The step fails for $n=1$: with two horses the groups are $\{1\}$ and $\{2\}$, with nothing in common. A step must be checked for the smallest $n$ too.
+:::
+::: errore Contare male le basi ¦ Miscounting the base cases
+Con i francobolli, una sola base, $12$, dimostrerebbe soltanto $12,16,20,\dots$ Ogni posto da cui il passo pesca prima dell'inizio chiede una base.
+@ With the stamps, a single base case, $12$, would prove only $12,16,20,\dots$ Every place from which the step draws before the beginning requires a base case.
+:::
+::: errore Prendere il minimo di un insieme che può mancarne ¦ Taking the minimum of a set that may lack one
+Il principio vale per i numeri naturali. I razionali positivi sono senza un minimo, e un «più piccolo controesempio» fra i numeri reali può mancare.
+@ The principle holds for the natural numbers. The positive rationals have no minimum, and a "smallest counterexample" among the real numbers may not exist.
+:::
+
+# esercizi
+::: esercizio Altri francobolli ¦ Other stamps [base]
+Con francobolli da $3$ e da $5$ dimostra che si compone ogni affrancatura da $8$ in su. Quante basi servono?
+@ With stamps of $3$ and $5$ prove that every postage from $8$ up can be composed. How many base cases are needed?
+>>> soluzione
+**Le basi.** $8=3+5$, $9=3+3+3$, $10=5+5$: tre, perché il passo aggiunge un $3$.
+@ **The base cases.** $8=3+5$, $9=3+3+3$, $10=5+5$: three, because the step adds a $3$.
+---
+**Il passo.** Per $n\ge11$, $n-3\ge8$ si compone per ipotesi, e $n=(n-3)+3$. $\square$
+@ **The step.** For $n\ge11$, $n-3\ge8$ can be composed by hypothesis, and $n=(n-3)+3$. $\square$
+---
+**Il confronto con la formula.** $3\cdot5-3-5=7$ è la più grande impossibile.
+@ **Comparison with the formula.** $3\cdot5-3-5=7$ is the largest impossible one.
+:::
+::: esercizio Somme di potenze di due ¦ Sums of powers of two [base]
+Dimostra per induzione forte che ogni $n\ge1$ è somma di potenze di $2$ tutte diverse.
+@ Prove by strong induction that every $n\ge1$ is a sum of distinct powers of $2$.
+>>> soluzione
+**La mossa.** Sia $2^k$ la più grande potenza $\le n$. Se $n=2^k$, si è finito.
+@ **The move.** Let $2^k$ be the largest power $\le n$. If $n=2^k$, we are done.
+---
+**Il resto.** Altrimenti $n-2^k<2^k$, perché $n<2^{k+1}$. Per ipotesi $n-2^k$ è somma di potenze diverse, tutte minori di $2^k$. $\square$
+@ **The remainder.** Otherwise $n-2^k<2^k$, because $n<2^{k+1}$. By hypothesis $n-2^k$ is a sum of distinct powers, all less than $2^k$. $\square$
+:::
+::: esercizio Un'altra ricorrenza ¦ Another recurrence [medio]
+$a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calcola i primi sei termini, congettura che $a_n=(n+1)2^n$, e dimostralo.
+@ $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calculate the first six terms, conjecture that $a_n=(n+1)2^n$, and prove it.
+>>> soluzione
+**I termini.** $1,4,12,32,80,192$, cioè $1\cdot1,2\cdot2,3\cdot4,4\cdot8,5\cdot16,6\cdot32$.
+@ **The terms.** $1,4,12,32,80,192$, that is $1\cdot1,2\cdot2,3\cdot4,4\cdot8,5\cdot16,6\cdot32$.
+---
+**Le basi.** $n=0$ e $n=1$, due perché la regola guarda indietro di due.
+@ **The base cases.** $n=0$ and $n=1$, two because the rule looks back two places.
+---
+**Il passo.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
+@ **The step.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
+:::
+::: esercizio Il torneo ¦ The tournament [medio]
+In un torneo a eliminazione diretta ogni partita elimina un giocatore. Dimostra che con $n$ iscritti si giocano $n-1$ partite, comunque sia fatto il tabellone, in due modi: con l'induzione forte e con un invariante.
+@ In a knockout tournament every match eliminates one player. Prove that with $n$ entrants $n-1$ matches are played, however the draw is made, in two ways: by strong induction and with an invariant.
+>>> soluzione
+**Induzione forte.** Con un iscritto, zero partite. La finale oppone i vincitori di due parti con $a$ e $b$ iscritti, $a+b=n$: le partite sono $(a-1)+(b-1)+1=n-1$. $\square$
+@ **Strong induction.** With one entrant, zero matches. The final opposes the winners of two parts with $a$ and $b$ entrants, $a+b=n$: the matches are $(a-1)+(b-1)+1=n-1$. $\square$
+---
+**Invariante.** Giocatori ancora in gara più partite giocate è costante. All'inizio vale $n$, alla fine $1$ più le partite. $\square$
+@ **Invariant.** Players still in the running plus matches played is constant. At the start it equals $n$, at the end $1$ plus the matches. $\square$
+:::
+::: esercizio Una discesa ¦ A descent [avanzato]
+Dimostra con il principio del minimo che l'equazione $a^2+b^2=3c^2$ ha tra i numeri naturali soltanto la soluzione $a=b=c=0$.
+@ Prove with the least number principle that among the natural numbers the equation $a^2+b^2=3c^2$ has only the solution $a=b=c=0$.
+>>> soluzione
+**I resti.** Un quadrato diviso per $3$ dà resto $0$ o $1$, perché $(3k\pm1)^2=9k^2\pm6k+1$. Se $a^2+b^2$ è multiplo di $3$, i due resti sono $0$: $a=3a'$ e $b=3b'$.
+@ **The remainders.** A square divided by $3$ leaves remainder $0$ or $1$, because $(3k\pm1)^2=9k^2\pm6k+1$. If $a^2+b^2$ is a multiple of $3$, the two remainders are $0$: $a=3a'$ and $b=3b'$.
+---
+**Si sostituisce.** $9a'^2+9b'^2=3c^2$, quindi $c^2=3(a'^2+b'^2)$ e anche $c=3c'$.
+@ **Substitute.** $9a'^2+9b'^2=3c^2$, hence $c^2=3(a'^2+b'^2)$ and $c=3c'$ too.
+---
+**La soluzione più piccola.** Dividendo per $9$: $a'^2+b'^2=3c'^2$. Da una soluzione con $c>0$ se ne ottiene una con $c'=\tfrac c3<c$.
+@ **The smaller solution.** Dividing by $9$: $a'^2+b'^2=3c'^2$. From a solution with $c>0$ we obtain one with $c'=\tfrac c3<c$.
+---
+**L'assurdo.** Si prende quella con $c>0$ minimo: ne esiste una più piccola, contraddizione. Quindi $c=0$, e poi $a=b=0$. $\square$
+@ **The absurdity.** Take the one with smallest $c>0$: a smaller one exists, a contradiction. Hence $c=0$, and then $a=b=0$. $\square$
+:::
+
+# domande
+::: domanda Quante basi ¦ How many base cases
+Il passo di una dimostrazione ricava $P(n)$ da $P(n-3)$. Per concludere da $n=10$ in poi si controllano a mano:
+@ The step of a proof derives $P(n)$ from $P(n-3)$. To conclude from $n=10$ onwards we check by hand:
+( ) $P(10)$ | Si otterrebbero $10,13,16,\dots$ soltanto.
+@ $P(10)$ | We would obtain only $10,13,16,\dots$
+( ) $P(7)$ | Il caso $7$ serve per $10$; $11$ e $12$ restano scoperti.
+@ $P(7)$ | Case $7$ serves for $10$; $11$ and $12$ remain uncovered.
+(x) $P(10)$, $P(11)$, $P(12)$ | Ogni numero più grande arriva a uno di questi, togliendo $3$.
+@ $P(10)$, $P(11)$, $P(12)$ | Every larger number reaches one of these, by removing $3$.
+:::
+::: domanda Riconoscere la forma ¦ Recognising the form
+Si vuole dimostrare che un programma, che ordina un elenco dividendolo in due pezzi di lunghezza qualsiasi e richiamandosi su ciascuno, è corretto. Quale forma conviene?
+@ We want to prove that a program, which sorts a list by dividing it into two pieces of any length and calling itself on each, is correct. Which form is convenient?
+( ) Induzione semplice sulla lunghezza. | I pezzi possono essere molto più corti di $n-1$.
+@ Simple induction on the length. | The pieces may be much shorter than $n-1$.
+(x) Induzione forte sulla lunghezza. | L'ipotesi copre tutte le lunghezze minori.
+@ Strong induction on the length. | The hypothesis covers all smaller lengths.
+( ) Nessuna: basta provarlo su molti elenchi. | Le prove scoprono errori; la correttezza chiede un ragionamento.
+@ None: it is enough to try it on many lists. | Trials discover errors; correctness requires an argument.
+:::
+::: domanda Il controesempio minimo ¦ The smallest counterexample
+Sia $m$ il più piccolo numero per cui una frase fallisce. Che cosa si sa di $m-1$, se appartiene ai casi considerati?
+@ Let $m$ be the smallest number for which a sentence fails. What do we know about $m-1$, if it is among the cases considered?
+(x) La frase vale per $m-1$. | Altrimenti $m$ avrebbe un controesempio più piccolo.
+@ The sentence holds for $m-1$. | Otherwise $m$ would have a smaller counterexample.
+( ) La frase fallisce anche per $m-1$. | Contraddice la scelta di $m$.
+@ The sentence fails for $m-1$ too. | It contradicts the choice of $m$.
+( ) Niente, va controllato a parte. | La minimalità di $m$ lo dice già.
+@ Nothing, it must be checked separately. | The minimality of $m$ already says so.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Induzione forte: per dimostrare $P(n)$ si possono usare tutti i casi precedenti.
+@ Strong induction: to prove $P(n)$ all the previous cases may be used.
+- Se il passo guarda indietro di $k$ posti, servono $k$ basi.
+@ If the step looks back $k$ places, $k$ base cases are needed.
+- Il controesempio minimo è il modo più rapido di arrivare a un assurdo.
+@ The smallest counterexample is the quickest way to reach an absurdity.
+- Un invariante, con l'induzione sulle mosse, dà conclusioni valide per ogni strategia.
+@ An invariant, with induction on the moves, gives conclusions valid for every strategy.
+:::
+**Prima di questa lezione**: [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
+@ **Before this lesson**: [One layer at a time](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3), [Congruenze e inversi](unit:aritmetica-modulare-2).
+@ **After this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3), [Congruences and inverses](unit:aritmetica-modulare-2).
+**Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*; A. Engel, *Problem-Solving Strategies*, il capitolo sugli invarianti.
+@ **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*; A. Engel, *Problem-Solving Strategies*, the chapter on invariants.

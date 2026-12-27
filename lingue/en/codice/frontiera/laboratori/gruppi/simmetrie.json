@@ -1,0 +1,19 @@
+{
+ "Girare e ribaltare": "Turning and flipping",
+ "ABCDEFGH": null,
+ "↻ gira": "↻ turn",
+ "⇋ ribalta": "⇋ flip",
+ "Ricomincia": "Start again",
+ "elemento pieno tinta-{0}": null,
+ "mosse fatte": "moves made",
+ "equivalgono a": "equivalent to",
+ "nessuna mossa": "no move",
+ "simmetrie in tutto": "symmetries in all",
+ "vertici tornati al loro posto": "vertices back in place",
+ "{0} su {1}": "{0} of {1}",
+ "Il poligono è come all’inizio. Gira di un vertice in senso orario, o ribalta attorno alla linea tratteggiata.": "The polygon is as it was at the start. Turn it clockwise by one vertex, or flip it about the dashed line.",
+ "Dopo {0} mosse ogni vertice è tornato al suo posto: insieme valgono come nessuna mossa.": "After {0} moves every vertex is back in its place: together they amount to no move at all.",
+ "Le mosse fatte valgono, tutte insieme, come {0}: una sola delle {1} simmetrie.": "All together, the moves made amount to {0}: a single one of the {1} symmetries.",
+ "poligono ": null,
+ "!nessuna": "none"
+}

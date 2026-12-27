@@ -1,0 +1,16 @@
+{
+ "Le potenze su un orologio": "Powers on a clock",
+ "ore sul quadrante": "hours on the dial",
+ "prime potenze": "first powers",
+ "tornano a 1 dopo": "back to 1 after",
+ "{0} passi": "{0} steps",
+ "valori toccati": "values reached",
+ "{0} su {1}": "{0} of {1}",
+ "punto forte": null,
+ "Le potenze di {0} passano per tutti i numeri da 1 a {1}: {2} è un generatore.": "The powers of {0} visit every number from 1 to {1}: {2} is a generator.",
+ "Dopo {0} passi si ricomincia da 1: le potenze di {1} toccano soltanto una parte dei numeri.": "After {0} steps it starts again from 1: the powers of {1} reach only some of the numbers.",
+ "{0} e {1} hanno un divisore comune, {2}: le potenze non tornano mai a 1.": "{0} and {1} have a common divisor, {2}: the powers never come back to 1.",
+ "!mai": "never",
+ "!base": "base",
+ "punto": null
+}

@@ -1,0 +1,303 @@
+unit: aritmetica-modulare-4
+titolo: Codici, chiavi, calendari ¦ Codes, keys, calendars
+sottotitolo: Resti che scoprono errori di battitura, resti che nascondono messaggi, resti che dicono il giorno della settimana ¦ Remainders that discover typing errors, remainders that hide messages, remainders that tell the day of the week
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due cifre che controllano le altre ¦ Two digits that check the others
+Un codice IBAN italiano ha $27$ caratteri. Chi lo ricopia scambiando due cifre vicine, o sbagliandone una, riceve subito un avviso: il codice è inesistente. La banca non ha ancora cercato il conto in nessun archivio. Come fa a saperlo?
+@ An Italian IBAN has $27$ characters. Someone who copies it swapping two adjacent digits, or getting one wrong, immediately receives a warning: the code does not exist. The bank has not yet looked for the account in any archive. How does it know?
+:::
+Le due cifre dopo la sigla del paese sono calcolate in modo che il numero intero, letto in un certo ordine, dia resto $1$ nella divisione per $97$. Un errore cambia il resto, e il controllo fallisce. La stessa aritmetica protegge libri, carte di credito e codici fiscali dagli errori involontari. Con numeri molto più grandi protegge i messaggi da chi vuole leggerli. E con un $7$ al posto del $97$ dice in che giorno della settimana si è nati.
+@ The two digits after the country code are calculated so that the whole number, read in a certain order, leaves remainder $1$ on division by $97$. An error changes the remainder, and the check fails. The same arithmetic protects books, credit cards and tax codes from involuntary mistakes. With much larger numbers it protects messages from those who want to read them. And with a $7$ in place of the $97$ it tells on what day of the week one was born.
+
+# idea
+::: idea Un vincolo che gli errori rompono ¦ A constraint that errors break
+Si aggiunge a un numero un poco di informazione superflua, scelta in modo che un resto valga sempre lo stesso. Chi riceve il numero ricalcola il resto. Se è diverso, c'è stato un errore. La scelta del modulo decide **quali** errori si vedono: conta che gli spostamenti prodotti dagli errori frequenti siano diversi da zero modulo $n$.
+@ Add to a number a little superfluous information, chosen so that a remainder is always the same. Whoever receives the number recalculates the remainder. If it is different, there has been an error. The choice of the modulus decides **which** errors are seen: what counts is that the shifts produced by the frequent errors be different from zero modulo $n$.
+:::
+Un commesso conta la merce in uscita e scrive in fondo alla bolla il numero dei pezzi. Chi riceve riconta. Se i totali differiscono, qualcosa è andato perso; se coincidono, quasi sempre è tutto a posto.
+@ A shop assistant counts the outgoing goods and writes the number of items at the bottom of the delivery note. The receiver counts again. If the totals differ, something has been lost; if they agree, almost always everything is fine.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un totale lascia passare gli scambi: due pezzi invertiti danno la stessa somma. I codici veri danno a ogni posto un **peso** diverso, e così vedono anche gli scambi.
+@ A total lets swaps through: two inverted items give the same sum. Real codes give every place a different **weight**, and so they see swaps too.
+- Il controllo difende dalle distrazioni. Chi vuole ingannare ricalcola le cifre di controllo, che sono pubbliche. Contro un avversario servono i metodi della crittografia.
+@ The check defends against distractions. Whoever wants to deceive recalculates the check digits, which are public. Against an adversary the methods of cryptography are needed.
+
+# esperimento
+::: previsione Quale errore sfugge ¦ Which error escapes
+Il codice dei libri, l'ISBN di $13$ cifre, usa pesi alternati $1$ e $3$ e chiede che la somma sia un multiplo di $10$. Quale errore può passare inosservato?
+@ The code of books, the $13$-digit ISBN, uses alternating weights $1$ and $3$ and requires the sum to be a multiple of $10$. Which error can go unnoticed?
+( ) Una cifra sbagliata.
+@ One wrong digit.
+(x) Lo scambio di due cifre vicine come $1$ e $6$.
+@ The swap of two adjacent digits like $1$ and $6$.
+( ) Lo scambio di due cifre vicine qualsiasi.
+@ The swap of any two adjacent digits.
+( ) Nessuno.
+@ None.
+>>> esito
+Scambiando $a$ e $b$ la somma cambia di $2(a-b)$. Se le cifre differiscono di $5$ il cambiamento è $10$, e modulo $10$ è zero. $9781623456788$ e $9786123456788$ passano entrambi il controllo. Le altre coppie si vedono tutte.
+@ Swapping $a$ and $b$ changes the sum by $2(a-b)$. If the digits differ by $5$ the change is $10$, and modulo $10$ it is zero. $9781623456788$ and $9786123456788$ both pass the check. All the other pairs are seen.
+:::
+::: laboratorio orologio
+{"vista":"giri","n":10,"a":3,"operazione":"per","scelte":[{"nome":"⟦peso 3, resto per 10¦weight 3, remainder by 10⟧","n":10,"a":3,"operazione":"per"},{"nome":"⟦peso 2, resto per 10¦weight 2, remainder by 10⟧","n":10,"a":2,"operazione":"per"},{"nome":"⟦peso 2, resto per 11¦weight 2, remainder by 11⟧","n":11,"a":2,"operazione":"per"}]}
+---
+Una cifra $x$ con peso $a$ contribuisce al controllo con $ax$. Se due cifre diverse arrivano nello stesso punto, uno sbaglio fra loro è invisibile. Con quali pesi, modulo $10$, ogni cifra sbagliata si vede? E modulo $11$?
+@ A digit $x$ with weight $a$ contributes $ax$ to the check. If two different digits arrive at the same point, a mistake between them is invisible. With which weights, modulo $10$, is every wrong digit seen? And modulo $11$?
+:::
+Il peso deve essere invertibile: modulo $10$ vanno bene $1,3,7,9$, modulo $11$ tutti quelli da $1$ a $10$. Perché si vedano anche gli scambi serve che la **differenza** fra pesi vicini sia invertibile. Modulo $10$ i pesi buoni sono dispari, la loro differenza è pari, e le due richieste si contraddicono. Con un modulo primo il conflitto sparisce, ed è la ragione di $11$ e di $97$.
+@ The weight must be invertible: modulo $10$ the good ones are $1,3,7,9$, modulo $11$ all those from $1$ to $10$. For swaps to be seen too, the **difference** between neighbouring weights must be invertible. Modulo $10$ the good weights are odd, their difference is even, and the two requirements contradict each other. With a prime modulus the conflict disappears, and this is the reason for $11$ and $97$.
+
+# formalismo
+::: legge Che cosa vede un codice di controllo ¦ What a check code sees
+Sia $\sum w_ix_i\equiv c\pmod n$. Un errore $x_i\to x_i'$ si vede sempre se $w_i(x_i-x_i')\not\equiv0$ per ogni coppia di cifre diverse. Uno scambio di $x_i$ e $x_j$ si vede se $(w_i-w_j)(x_i-x_j)\not\equiv0$.
+@ Let $\sum w_ix_i\equiv c\pmod n$. An error $x_i\to x_i'$ is always seen if $w_i(x_i-x_i')\not\equiv0$ for every pair of different digits. A swap of $x_i$ and $x_j$ is seen if $(w_i-w_j)(x_i-x_j)\not\equiv0$.
+:::
+| Codice | Modulo | Pesi | Errori singoli | Scambi vicini |
+@ | Code | Modulus | Weights | Single errors | Adjacent swaps |
+|---|---|---|---|---|
+| ISBN di $13$ cifre, codici a barre | $10$ | $1,3,1,3,\dots$ | tutti | tutti tranne le differenze di $5$ |
+@ | $13$-digit ISBN, bar codes | $10$ | $1,3,1,3,\dots$ | all | all except differences of $5$ |
+| vecchio ISBN di $10$ cifre | $11$ | $10,9,\dots,1$ | tutti | tutti |
+@ | old $10$-digit ISBN | $11$ | $10,9,\dots,1$ | all | all |
+| IBAN | $97$ | potenze di $10$ | tutti | tutti |
+@ | IBAN | $97$ | powers of $10$ | all | all |
+Il vecchio ISBN pagava la sua forza con una stranezza: il resto poteva valere $10$, e lo si scriveva con la lettera X.
+@ The old ISBN paid for its strength with an oddity: the remainder could be $10$, and it was written with the letter X.
+**Chiavi pubbliche.** Nel 1977 Ron Rivest, Adi Shamir e Leonard Adleman trovarono un modo di cifrare in cui la chiave per chiudere è diversa da quella per aprire, e la prima si può pubblicare.
+@ **Public keys.** In 1977 Ron Rivest, Adi Shamir and Leonard Adleman found a way of encrypting in which the key for locking is different from the one for unlocking, and the first can be published.
+::: legge Il sistema RSA ¦ The RSA system
+Si scelgono due primi $p,q$ e si pone $n=pq$, $\varphi=(p-1)(q-1)$. Si sceglie $e$ primo con $\varphi$, e si calcola $d\equiv e^{-1}\pmod\varphi$. La coppia $(n,e)$ è pubblica, $d$ è segreto. Per $0\le m<n$: si cifra con $c\equiv m^e$, si decifra con $m\equiv c^d\pmod n$.
+@ Choose two primes $p,q$ and set $n=pq$, $\varphi=(p-1)(q-1)$. Choose $e$ coprime to $\varphi$, and calculate $d\equiv e^{-1}\pmod\varphi$. The pair $(n,e)$ is public, $d$ is secret. For $0\le m<n$: encrypt with $c\equiv m^e$, decrypt with $m\equiv c^d\pmod n$.
+:::
+::: lettura Andata pubblica, ritorno segreto ¦ Public way out, secret way back
+{{fig:chiavi}}
+---
+$$\parte{m}{m}\;\xrightarrow{\;\parte{e}{x\,\mapsto\,x^{3}}\;}\;\parte{c}{c}\;\xrightarrow{\;\parte{d}{x\,\mapsto\,x^{235}}\;}\;\parte{m}{m}\pmod{391}$$
+[m] $42$ : il messaggio, un numero minore di $n$
+@ the message, a number smaller than $n$
+[e] $e=3$ : la chiave pubblica: chiunque può cifrare
+@ the public key: anyone can encrypt
+[c] $189$ : ciò che viaggia sulla rete, sotto gli occhi di tutti
+@ what travels on the network, in full view
+[d] $d=235$ : la chiave segreta: si calcola soltanto conoscendo $\varphi=16\cdot22=352$
+@ the secret key: it can be calculated only knowing $\varphi=16\cdot22=352$
+:::
+Trovare $d$ conoscendo $p$ e $q$ è un attimo, con Euclide. Conoscendo soltanto $n$ bisogna prima scomporlo, e per numeri di $600$ cifre nessuno sa farlo in tempi ragionevoli con i calcolatori di oggi. La sicurezza riposa su questa differenza, che è un'esperienza accumulata, e un teorema che la garantisca manca. Un calcolatore quantistico abbastanza grande la cancellerebbe, e per questo si stanno adottando metodi nuovi.
+@ Finding $d$ knowing $p$ and $q$ takes an instant, with Euclid. Knowing only $n$ one must first factor it, and for numbers of $600$ digits nobody knows how to do it in reasonable time with today's computers. Security rests on this difference, which is accumulated experience, and a theorem guaranteeing it is missing. A sufficiently large quantum computer would erase it, and this is why new methods are being adopted.
+**Calendari.** Un anno comune ha $365\equiv1\pmod7$ giorni: la stessa data avanza di un giorno della settimana, e di due se in mezzo c'è un $29$ febbraio. Nel calendario gregoriano sono bisestili gli anni divisibili per $4$, esclusi quelli divisibili per $100$ e non per $400$.
+@ **Calendars.** A common year has $365\equiv1\pmod7$ days: the same date moves forward by one day of the week, and by two if there is a $29$ February in between. In the Gregorian calendar leap years are those divisible by $4$, excluding those divisible by $100$ and not by $400$.
+::: approfondimento Il venerdì tredici è favorito ¦ Friday the thirteenth is favoured
+In quattrocento anni gregoriani ci sono $97$ anni bisestili, quindi $400\cdot365+97=146\,097$ giorni. Questo numero è divisibile per $7$: dopo quattro secoli il calendario ricomincia identico, giorni della settimana compresi. La conseguenza è curiosa. I mesi di quattro secoli sono $4800$, e $4800$ diviso $7$ dà resto. I giorni $13$ sono quindi impossibili da distribuire in parti uguali fra i sette giorni della settimana, e contandoli si trova che il più frequente è il venerdì: $688$ volte, contro le $684$ del giovedì e del sabato. Per la stessa ragione il $1^\circ$ gennaio di un anno che chiude un secolo cade sempre negli stessi quattro giorni della settimana, e mai negli altri tre. Un calendario sembra un oggetto irregolare, ed è una costruzione aritmetica precisa.
+@ In four hundred Gregorian years there are $97$ leap years, hence $400\cdot365+97=146\,097$ days. This number is divisible by $7$: after four centuries the calendar starts again identical, days of the week included. The consequence is curious. The months of four centuries are $4800$, and $4800$ divided by $7$ leaves a remainder. The $13$ths are therefore impossible to distribute in equal parts among the seven days of the week, and counting them we find that the most frequent is Friday: $688$ times, against $684$ for Thursday and Saturday. For the same reason $1$ January of a year that closes a century always falls on the same four days of the week, and never on the other three. A calendar seems an irregular object, and it is a precise arithmetical construction.
+:::
+
+# dimostrazione
+**RSA decifra.** Per costruzione $ed=1+k\varphi=1+k(p-1)(q-1)$. Si lavora modulo $p$. Se $p$ non divide $m$, per il teorema di Fermat $m^{ed}=m\cdot\big(m^{p-1}\big)^{k(q-1)}\equiv m$. Se $p$ divide $m$, entrambi i membri sono $0$. Quindi $m^{ed}\equiv m\pmod p$ in ogni caso, e lo stesso modulo $q$. La differenza $m^{ed}-m$ è multiplo di $p$ e di $q$, che sono primi diversi, e perciò di $n$. $\square$
+@ **RSA decrypts.** By construction $ed=1+k\varphi=1+k(p-1)(q-1)$. Work modulo $p$. If $p$ does not divide $m$, by Fermat's theorem $m^{ed}=m\cdot\big(m^{p-1}\big)^{k(q-1)}\equiv m$. If $p$ divides $m$, both sides are $0$. Hence $m^{ed}\equiv m\pmod p$ in every case, and likewise modulo $q$. The difference $m^{ed}-m$ is a multiple of $p$ and of $q$, which are different primes, and therefore of $n$. $\square$
+**L'IBAN vede errori singoli e scambi.** Un errore in una cifra cambia il numero di $\delta\cdot10^k$, con $1\le|\delta|\le9$. Uno scambio fra cifre vicine lo cambia di $9(a-b)10^k$, con $1\le|a-b|\le9$. Il numero $97$ è primo, più grande di $81$, e primo con $10$: in nessun caso divide il cambiamento. $\square$
+@ **The IBAN sees single errors and swaps.** An error in one digit changes the number by $\delta\cdot10^k$, with $1\le|\delta|\le9$. A swap of adjacent digits changes it by $9(a-b)10^k$, with $1\le|a-b|\le9$. The number $97$ is prime, larger than $81$, and coprime to $10$: in no case does it divide the change. $\square$
+
+# esempi
+::: esempio La tredicesima cifra ¦ The thirteenth digit
+Le prime dodici cifre di un ISBN sono $978162345678$. Trovare l'ultima.
+@ The first twelve digits of an ISBN are $978162345678$. Find the last.
+**La somma pesata.** $9+3\cdot7+8+3\cdot1+6+3\cdot2+3+3\cdot4+5+3\cdot6+7+3\cdot8=122$.
+@ **The weighted sum.** $9+3\cdot7+8+3\cdot1+6+3\cdot2+3+3\cdot4+5+3\cdot6+7+3\cdot8=122$.
+**Il complemento.** Serve un multiplo di $10$: $130-122=8$.
+@ **The complement.** A multiple of $10$ is needed: $130-122=8$.
+**Il codice.** $9781623456788$.
+@ **The code.** $9781623456788$.
+:::
+::: esempio Cifrare a mano ¦ Encrypting by hand
+$p=5$, $q=11$, $e=3$, messaggio $m=7$.
+@ $p=5$, $q=11$, $e=3$, message $m=7$.
+**Le chiavi.** $n=55$, $\varphi=40$. Da $3d\equiv1\pmod{40}$: $d=27$, perché $81=2\cdot40+1$.
+@ **The keys.** $n=55$, $\varphi=40$. From $3d\equiv1\pmod{40}$: $d=27$, because $81=2\cdot40+1$.
+**Si cifra.** $7^3=343=6\cdot55+13$: $c=13$.
+@ **Encrypt.** $7^3=343=6\cdot55+13$: $c=13$.
+**Si decifra.** $13^{27}$, con $27=16+8+2+1$: $13^2\equiv4$, $13^4\equiv16$, $13^8\equiv36$, $13^{16}\equiv31$. Il prodotto $31\cdot36\cdot4\cdot13\equiv7$.
+@ **Decrypt.** $13^{27}$, with $27=16+8+2+1$: $13^2\equiv4$, $13^4\equiv16$, $13^8\equiv36$, $13^{16}\equiv31$. The product $31\cdot36\cdot4\cdot13\equiv7$.
+**Attenzione.** Con numeri così piccoli chiunque scompone $55$. L'esempio mostra il meccanismo, e la sicurezza richiede primi di centinaia di cifre, oltre a regole precise per preparare il messaggio.
+@ **Beware.** With numbers this small anyone factors $55$. The example shows the mechanism, and security requires primes of hundreds of digits, besides precise rules for preparing the message.
+:::
+::: esempio Un giorno lontano ¦ A distant day
+Il $25$ dicembre $2026$ è venerdì. Che giorno sarà il $25$ dicembre $2030$? E in quale anno sarà di nuovo venerdì?
+@ $25$ December $2026$ is a Friday. What day will $25$ December $2030$ be? And in which year will it be a Friday again?
+**Gli scatti.** Da un Natale al successivo si avanza di $1$, o di $2$ se il febbraio compreso ha $29$ giorni, come nel $2028$.
+@ **The steps.** From one Christmas to the next we move forward by $1$, or by $2$ if the February in between has $29$ days, as in $2028$.
+**Fino al $2030$.** $1+2+1+1=5$ giorni dopo venerdì: mercoledì.
+@ **Up to $2030$.** $1+2+1+1=5$ days after Friday: Wednesday.
+**Il ritorno.** Le somme successive sono $6,8,9,10,11,13,14$: si arriva a un multiplo di $7$ nel $2037$.
+@ **The return.** The following sums are $6,8,9,10,11,13,14$: we reach a multiple of $7$ in $2037$.
+:::
+Il programma controlla un IBAN inventato, prova tutti gli errori possibili, e usa RSA con numeri piccoli.
+@ The program checks an invented IBAN, tries all the possible errors, and uses RSA with small numbers.
+```python Controllare e cifrare ¦ Checking and encrypting
+def iban(s):
+    return int("".join(str(int(c, 36)) for c in s[4:] + s[:4])) % 97
+
+⟦conto¦account⟧ = "IT17X0123412345000001234567"
+print("⟦resto¦remainder⟧:", iban(⟦conto¦account⟧))
+
+⟦sviste¦slips⟧ = 0
+for i, c in enumerate(⟦conto¦account⟧):
+    if c.isdigit():
+        for z in "0123456789".replace(c, ""):
+            ⟦sviste¦slips⟧ += iban(⟦conto¦account⟧[:i] + z + ⟦conto¦account⟧[i + 1:]) == 1
+    if i > 4:
+        t = ⟦conto[:i - 1] + c + conto[i - 1] + conto¦account[:i - 1] + c + account[i - 1] + account⟧[i + 1:]
+        ⟦sviste += t != conto¦slips += t != account⟧ and iban(t) == 1
+print("⟦sviste che sfuggono¦slips that escape⟧:", ⟦sviste¦slips⟧)
+
+p, q, e = 17, 23, 3
+n, d = p * q, pow(e, -1, (p - 1) * (q - 1))
+for m in (42, 7, 100):
+    c = pow(m, e, n)
+    print(m, "->", c, "->", pow(c, d, n))
+>>> uscita
+⟦resto: 1¦remainder: 1⟧
+⟦sviste che sfuggono: 0¦slips that escape: 0⟧
+42 -> 189 -> 42
+7 -> 343 -> 7
+100 -> 213 -> 100
+```
+La funzione `iban` sposta in fondo i primi quattro caratteri e traduce le lettere in numeri da $10$ a $35$, come prescrive la norma.
+@ The function `iban` moves the first four characters to the end and translates the letters into numbers from $10$ to $35$, as the standard prescribes.
+
+# errori
+::: errore Credere che un codice valido esista ¦ Believing that a valid code exists
+Il controllo dice che il numero è scritto in modo coerente. L'IBAN del programma lo supera, ed è inventato.
+@ The check says that the number is written coherently. The IBAN in the program passes it, and it is invented.
+:::
+::: errore Usare RSA come nell'esempio ¦ Using RSA as in the example
+Cifrare lo stesso messaggio due volte darebbe lo stesso risultato, e chi intercetta potrebbe provare i messaggi probabili uno per uno. Nella pratica si aggiungono bit casuali secondo schemi studiati, e si usano librerie controllate da molti.
+@ Encrypting the same message twice would give the same result, and an eavesdropper could try the probable messages one by one. In practice random bits are added according to well-studied schemes, and libraries checked by many people are used.
+:::
+::: errore Contare gli anni bisestili ogni quattro ¦ Counting leap years every four
+Il $1900$ era un anno comune, il $2000$ bisestile. Un programma che divide soltanto per $4$ funziona dal $1901$ al $2099$, abbastanza a lungo da nascondere l'errore.
+@ $1900$ was a common year, $2000$ a leap year. A program that divides only by $4$ works from $1901$ to $2099$, long enough to hide the bug.
+:::
+
+# esercizi
+::: esercizio Verificare un codice ¦ Checking a code [base]
+Il codice $9788806219451$ rispetta la regola dei libri? E lo stesso codice con le ultime due cifre scambiate?
+@ Does the code $9788806219451$ respect the rule for books? And the same code with the last two digits swapped?
+>>> soluzione
+**La somma pesata.** Posti dispari: $9+8+8+6+1+4+1=37$. Posti pari: $7+8+0+2+9+5=31$, per $3$ fa $93$.
+@ **The weighted sum.** Odd places: $9+8+8+6+1+4+1=37$. Even places: $7+8+0+2+9+5=31$, times $3$ makes $93$.
+---
+**Il verdetto.** $130$, multiplo di $10$: valido.
+@ **The verdict.** $130$, a multiple of $10$: valid.
+---
+**Con lo scambio.** La somma cambia di $2(5-1)=8$: l'errore si vede.
+@ **With the swap.** The sum changes by $2(5-1)=8$: the error is seen.
+:::
+::: esercizio Chiavi piccole ¦ Small keys [base]
+Con $p=3$, $q=11$, $e=7$ trova $n$, $\varphi$, $d$, poi cifra e decifra $m=5$.
+@ With $p=3$, $q=11$, $e=7$ find $n$, $\varphi$, $d$, then encrypt and decrypt $m=5$.
+>>> soluzione
+**Le chiavi.** $n=33$, $\varphi=20$, $d=3$ perché $7\cdot3=21\equiv1$.
+@ **The keys.** $n=33$, $\varphi=20$, $d=3$ because $7\cdot3=21\equiv1$.
+---
+**Si cifra.** $5^7$: $5^2=25$, $5^4=625\equiv31$, $5^7\equiv31\cdot25\cdot5\equiv14$.
+@ **Encrypt.** $5^7$: $5^2=25$, $5^4=625\equiv31$, $5^7\equiv31\cdot25\cdot5\equiv14$.
+---
+**Si decifra.** $14^3=2744=83\cdot33+5$.
+@ **Decrypt.** $14^3=2744=83\cdot33+5$.
+:::
+::: esercizio Il peso giusto ¦ The right weight [medio]
+Un codice usa cifre $x_1,\dots,x_6$ con pesi $1,2,3,4,5,6$ e modulo $11$. Vede tutti gli errori singoli? Tutti gli scambi, anche fra posti lontani? Con modulo $10$ che cosa cambierebbe?
+@ A code uses digits $x_1,\dots,x_6$ with weights $1,2,3,4,5,6$ and modulus $11$. Does it see all single errors? All swaps, even between distant places? With modulus $10$ what would change?
+>>> soluzione
+**Errori singoli.** Peso e differenza stanno fra $1$ e $9$ in valore assoluto, e $11$ è primo: il prodotto è diverso da zero.
+@ **Single errors.** Weight and difference lie between $1$ and $9$ in absolute value, and $11$ is prime: the product is different from zero.
+---
+**Scambi.** Anche la differenza dei pesi sta fra $1$ e $5$: tutti visibili.
+@ **Swaps.** The difference of the weights too lies between $1$ and $5$: all visible.
+---
+**Con $10$.** Il peso $5$ confonde due cifre che differiscono di un numero pari, i pesi pari quelle che differiscono di $5$.
+@ **With $10$.** Weight $5$ confuses two digits that differ by an even number, the even weights those that differ by $5$.
+:::
+::: esercizio In che giorno ¦ On what day [medio]
+Il $1^\circ$ gennaio $2000$ era sabato. In che giorno cadeva il $1^\circ$ gennaio $2100$? Mostra che nel calendario gregoriano il $1^\circ$ gennaio di un anno $400k$ è sempre sabato.
+@ $1$ January $2000$ was a Saturday. On what day does $1$ January $2100$ fall? Show that in the Gregorian calendar $1$ January of a year $400k$ is always a Saturday.
+>>> soluzione
+**I cento anni.** Dal $2000$ al $2099$ gli anni bisestili sono $25$, compreso il $2000$. I giorni sono $36\,500+25=36\,525$.
+@ **The hundred years.** From $2000$ to $2099$ there are $25$ leap years, $2000$ included. The days are $36\,500+25=36\,525$.
+---
+**Il resto.** $36\,525=5217\cdot7+6$: sei giorni dopo sabato, venerdì.
+@ **The remainder.** $36\,525=5217\cdot7+6$: six days after Saturday, Friday.
+---
+**I quattro secoli.** $146\,097=7\cdot20\,871$: si torna allo stesso giorno.
+@ **The four centuries.** $146\,097=7\cdot20\,871$: we return to the same day.
+:::
+::: esercizio Quando i segreti si toccano ¦ When secrets touch [avanzato]
+Dimostra che chi conosce $n=pq$ e $\varphi(n)$ ricava subito $p$ e $q$. Applicalo a $n=391$, $\varphi=352$. Che cosa ne segue sulla segretezza di $\varphi$?
+@ Prove that whoever knows $n=pq$ and $\varphi(n)$ immediately obtains $p$ and $q$. Apply it to $n=391$, $\varphi=352$. What follows about the secrecy of $\varphi$?
+>>> soluzione
+**La somma.** $\varphi=(p-1)(q-1)=n-(p+q)+1$, quindi $p+q=n+1-\varphi$.
+@ **The sum.** $\varphi=(p-1)(q-1)=n-(p+q)+1$, hence $p+q=n+1-\varphi$.
+---
+**Somma e prodotto.** $p$ e $q$ sono le radici di $x^2-(p+q)x+n=0$.
+@ **Sum and product.** $p$ and $q$ are the roots of $x^2-(p+q)x+n=0$.
+---
+**Il caso.** $p+q=40$: $x^2-40x+391=0$, $x=20\pm\sqrt{9}$: $17$ e $23$.
+@ **The case.** $p+q=40$: $x^2-40x+391=0$, $x=20\pm\sqrt{9}$: $17$ and $23$.
+---
+**La conseguenza.** Conoscere $\varphi$ equivale a scomporre $n$. Dopo aver calcolato $d$ conviene cancellare $\varphi$, e proteggere $p$ e $q$ quanto $d$.
+@ **The consequence.** Knowing $\varphi$ is equivalent to factoring $n$. After calculating $d$ it is best to delete $\varphi$, and to protect $p$ and $q$ as much as $d$.
+:::
+
+# domande
+::: domanda Perché un modulo primo ¦ Why a prime modulus
+Un modulo primo come $97$ è comodo per i codici di controllo perché:
+@ A prime modulus like $97$ is convenient for check codes because:
+( ) I numeri primi sono segreti. | Il modulo è pubblico e uguale per tutti.
+@ Prime numbers are secret. | The modulus is public and the same for all.
+(x) Un prodotto di numeri diversi da zero resta diverso da zero. | Così peso ed errore, moltiplicati, sono sempre visibili.
+@ A product of numbers different from zero stays different from zero. | So weight and error, multiplied, are always visible.
+( ) I conti sono più veloci. | La velocità è la stessa con $96$ o con $100$.
+@ The calculations are faster. | The speed is the same with $96$ or with $100$.
+:::
+::: domanda Chi può fare che cosa ¦ Who can do what
+In RSA, Bruno pubblica $(n,e)$ e tiene segreto $d$. Ada vuole mandargli un messaggio. Quale chiave usa?
+@ In RSA, Bruno publishes $(n,e)$ and keeps $d$ secret. Ada wants to send him a message. Which key does she use?
+(x) Quella pubblica di Bruno. | Così soltanto lui può aprirlo, con $d$.
+@ Bruno's public key. | So only he can open it, with $d$.
+( ) La propria chiave segreta. | Chiunque potrebbe aprirlo con la chiave pubblica di Ada: è il principio della firma.
+@ Her own secret key. | Anyone could open it with Ada's public key: it is the principle of the signature.
+( ) La chiave segreta di Bruno. | Soltanto Bruno la conosce.
+@ Bruno's secret key. | Only Bruno knows it.
+:::
+::: domanda Lo stesso giorno ¦ The same day
+Una persona è nata di mercoledì. Al compimento dei $28$ anni, senza anni secolari in mezzo, il compleanno cade:
+@ A person was born on a Wednesday. On turning $28$, with no century years in between, the birthday falls on:
+( ) Di giovedì. | Sarebbe così dopo un anno comune.
+@ A Thursday. | It would be so after a common year.
+(x) Di mercoledì. | $28$ anni con $7$ bisestili danno $28+7=35\equiv0$.
+@ A Wednesday. | $28$ years with $7$ leap years give $28+7=35\equiv0$.
+( ) Dipende dal mese di nascita. | In $28$ anni consecutivi i $29$ febbraio attraversati sono sempre sette.
+@ It depends on the month of birth. | In $28$ consecutive years the $29$ Februaries crossed are always seven.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un codice di controllo fissa un resto: vede gli errori che lo cambiano.
+@ A check code fixes a remainder: it sees the errors that change it.
+- Pesi e differenze fra pesi devono essere invertibili; un modulo primo lo rende facile.
+@ Weights and differences between weights must be invertible; a prime modulus makes it easy.
+- RSA: $c\equiv m^e$, $m\equiv c^d$, con $ed\equiv1\pmod{(p-1)(q-1)}$.
+@ RSA: $c\equiv m^e$, $m\equiv c^d$, with $ed\equiv1\pmod{(p-1)(q-1)}$.
+- Il giorno della settimana avanza di $1$ per anno, di $2$ se si attraversa un $29$ febbraio.
+@ The day of the week moves forward by $1$ per year, by $2$ if a $29$ February is crossed.
+:::
+**Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+@ **Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+@ **After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**Per approfondire**: S. Singh, *Codici e segreti*; E. Reingold e N. Dershowitz, *Calendrical Calculations*.
+@ **Further reading**: S. Singh, *The Code Book*; E. Reingold and N. Dershowitz, *Calendrical Calculations*.

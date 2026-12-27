@@ -1,0 +1,20 @@
+{
+ "Le proprietà di una relazione": "The properties of a relation",
+ "Aggiungi ciò che manca per renderla": "Add what is missing to make it",
+ "elemento pieno tinta-{0}": null,
+ "no: manca {0}": "no: {0} is missing",
+ "no: c’è {0}, manca {1}": "no: {0} is there, {1} is missing",
+ "no: ci sono {0} e {1}": "no: both {0} and {1} are there",
+ "no: {0} e {1}, manca {2}": "no: {0} and {1}, {2} is missing",
+ "sì": "yes",
+ "È una relazione di equivalenza: divide l’insieme in {0} classi, {1}.": "It is an equivalence relation: it splits the set into {0} classes, {1}.",
+ "È un ordine. Una fila che lo rispetta: {0}.": "It is an order. A line that respects it: {0}.",
+ "Il primo ostacolo sulla strada di un’equivalenza è acceso nel disegno; il tratteggio è ciò che manca.": "The first obstacle on the way to an equivalence is lit in the drawing; the dashed part is what is missing.",
+ "cappio ": null,
+ "legame ": null,
+ "!riflessiva": "reflexive",
+ "!simmetrica": "symmetric",
+ "!antisimmetrica": "antisymmetric",
+ "!transitiva": "transitive",
+ "vivo": null
+}

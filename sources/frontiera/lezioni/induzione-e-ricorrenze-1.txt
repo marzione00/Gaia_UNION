@@ -1,0 +1,296 @@
+unit: induzione-e-ricorrenze-1
+titolo: Uno strato alla volta ¦ One layer at a time
+sottotitolo: Dimostrare infiniti casi con due controlli: il primo, e il passaggio da ciascuno al successivo ¦ Proving infinitely many cases with two checks: the first one, and the passage from each to the next
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una regola che raddoppia, finché smette ¦ A rule that doubles, until it stops
+Su una circonferenza si segnano dei punti e si uniscono a due a due con tutte le corde, in modo che tre corde non passino mai per lo stesso punto interno. Con $1,2,3,4,5$ punti il cerchio si divide in $1,2,4,8,16$ regioni. E con sei punti?
+@ Points are marked on a circle and joined in pairs by all the chords, so that no three chords pass through the same interior point. With $1,2,3,4,5$ points the disk is divided into $1,2,4,8,16$ regions. And with six points?
+:::
+Verrebbe da dire $32$. Contando con pazienza se ne trovano $31$. Cinque casi concordi hanno suggerito la regola sbagliata, e il sesto l'ha smentita. In matematica le regole che valgono «per ogni $n$» si incontrano di continuo, e quasi sempre nascono così, guardando i primi casi. Occorre un modo per distinguere quelle vere da quelle che stanno per cedere, senza controllarne infinite.
+@ One would say $32$. Counting patiently we find $31$. Five agreeing cases suggested the wrong rule, and the sixth refuted it. In mathematics rules that hold "for every $n$" are met all the time, and almost always they are born like this, by looking at the first cases. We need a way to tell the true ones from those about to give way, without checking infinitely many.
+
+# idea
+::: idea Dal caso al successivo ¦ From one case to the next
+Invece di verificare la formula per ogni $n$, si guarda **che cosa cambia** passando da $n$ a $n+1$. Se la formula cresce esattamente quanto cresce la cosa che descrive, e se era giusta all'inizio, resterà giusta per sempre. I controlli sono due: la partenza e il passo.
+@ Instead of checking the formula for every $n$, look at **what changes** in passing from $n$ to $n+1$. If the formula grows exactly as much as the thing it describes, and if it was right at the start, it will stay right forever. The checks are two: the start and the step.
+:::
+Somiglia a confrontare due orologi. Se segnano la stessa ora a mezzogiorno e avanzano alla stessa velocità, saranno d'accordo a qualunque ora, e nessuno ha bisogno di guardarli tutto il giorno.
+@ It is like comparing two clocks. If they show the same time at noon and advance at the same speed, they will agree at any hour, and nobody needs to watch them all day.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Due orologi veri si scostano poco a poco. Qui il passo deve essere esatto: un errore di un'unità, anche una volta sola, rende falsa la formula da lì in poi.
+@ Two real clocks drift apart little by little. Here the step must be exact: an error of one unit, even once, makes the formula false from there on.
+- Gli orologi si possono controllare in un momento qualsiasi. L'induzione dimostra una formula già scritta, e trovarla è un lavoro diverso: si guarda, si prova, si indovina.
+@ Clocks can be checked at any moment. Induction proves a formula already written, and finding it is a different job: we look, we try, we guess.
+
+# esperimento
+::: previsione La somma dei dispari ¦ The sum of the odd numbers
+Si sommano i primi cento numeri dispari, $1+3+5+\dots+199$. Quanto fa?
+@ We add the first hundred odd numbers, $1+3+5+\dots+199$. What is the result?
+( ) $5050$
+@ $5050$
+(x) $10\,000$
+@ $10\,000$
+( ) $9900$
+@ $9900$
+( ) $19\,900$
+@ $19\,900$
+>>> esito
+Le prime somme sono $1,4,9,16,25$: quadrati perfetti. Con cento addendi si trova $100^2$. Il laboratorio mostra perché: il numero dispari successivo è lo strato che trasforma un quadrato nel quadrato seguente.
+@ The first sums are $1,4,9,16,25$: perfect squares. With a hundred terms we find $100^2$. The laboratory shows why: the next odd number is the layer that turns one square into the following one.
+:::
+::: laboratorio ricorrenze
+{"vista":"figure","figura":"dispari","n":5,"scelte":[{"nome":"1 + 3 + 5 + …","figura":"dispari","n":5},{"nome":"1 + 2 + 3 + …","figura":"triangolari","n":5}]}
+---
+Muovi il cursore di uno strato alla volta. Quanti quadretti ha lo strato giallo, in funzione di $n$? Nel secondo esempio i quadretti scuri sono una copia capovolta della scala: quanto è grande il rettangolo intero?
+@ Move the slider one layer at a time. How many squares does the yellow layer have, as a function of $n$? In the second example the dark squares are an upside-down copy of the staircase: how large is the whole rectangle?
+:::
+Lo strato numero $n$ gira attorno a un quadrato di lato $n-1$: ha $n-1$ quadretti sopra, $n-1$ a lato e uno nell'angolo, in tutto $2n-1$. È proprio il numero dispari di posto $n$. Nel secondo esempio la scala e la sua copia riempiono un rettangolo $n\times(n+1)$, quindi la scala vale la metà.
+@ Layer number $n$ goes around a square of side $n-1$: it has $n-1$ squares above, $n-1$ at the side and one in the corner, in all $2n-1$. It is exactly the $n$-th odd number. In the second example the staircase and its copy fill a rectangle $n\times(n+1)$, so the staircase is worth half.
+
+# formalismo
+Sia $P(n)$ una frase che dipende dal numero naturale $n$, per esempio «$1+3+\dots+(2n-1)=n^2$».
+@ Let $P(n)$ be a sentence that depends on the natural number $n$, for example "$1+3+\dots+(2n-1)=n^2$".
+::: legge Principio di induzione ¦ Principle of induction
+Se $P(n_0)$ è vera (**base**) e se per ogni $n\ge n_0$ da $P(n)$ segue $P(n+1)$ (**passo**), allora $P(n)$ è vera per ogni $n\ge n_0$.
+@ If $P(n_0)$ is true (**base case**) and if for every $n\ge n_0$ $P(n+1)$ follows from $P(n)$ (**step**), then $P(n)$ is true for every $n\ge n_0$.
+:::
+Nel passo la frase $P(n)$ si chiama **ipotesi induttiva**. Si suppone vera per un $n$ qualsiasi, e serve a dimostrare la successiva. Il passo afferma $P(n)\to P(n+1)$, e da solo tace sulla verità di entrambe.
+@ In the step the sentence $P(n)$ is called the **induction hypothesis**. It is supposed true for an arbitrary $n$, and serves to prove the next one. The step asserts $P(n)\to P(n+1)$, and by itself is silent about the truth of either.
+::: lettura Il passo, disegnato ¦ The step, drawn
+{{fig:strato}}
+---
+$$\parte{q}{n^2}+\parte{s}{(2n+1)}=\parte{t}{(n+1)^2}$$
+[q] $n^2$ : l'ipotesi induttiva: i primi $n$ dispari riempiono il quadrato
+@ the induction hypothesis: the first $n$ odd numbers fill the square
+[s] $2n+1$ : il dispari successivo: due bracci lunghi $n$ e un angolo
+@ the next odd number: two arms of length $n$ and a corner
+[t] $(n+1)^2$ : la tesi: il quadrato di lato $n+1$
+@ the thesis: the square of side $n+1$
+:::
+Una dimostrazione per induzione si scrive sempre con le stesse quattro mosse.
+@ A proof by induction is always written with the same four moves.
+| Mossa | Per la somma dei dispari |
+@ | Move | For the sum of the odd numbers |
+|---|---|
+| si dichiara $P(n)$ | $1+3+\dots+(2n-1)=n^2$, per $n\ge1$ |
+@ | declare $P(n)$ | $1+3+\dots+(2n-1)=n^2$, for $n\ge1$ |
+| base | $n=1$: $1=1^2$ |
+@ | base case | $n=1$: $1=1^2$ |
+| passo | $\underbrace{1+3+\dots+(2n-1)}_{n^2}+(2n+1)=n^2+2n+1=(n+1)^2$ |
+@ | step | $\underbrace{1+3+\dots+(2n-1)}_{n^2}+(2n+1)=n^2+2n+1=(n+1)^2$ |
+| conclusione | $P(n)$ vale per ogni $n\ge1$ |
+@ | conclusion | $P(n)$ holds for every $n\ge1$ |
+La stessa tecnica dimostra le somme che si incontrano più spesso. In ognuna il passo consiste nell'aggiungere un addendo ai due membri e nel raccogliere: se la formula è giusta, il raccoglimento riesce sempre.
+@ The same technique proves the sums that are met most often. In each of them the step consists in adding one term to both sides and factoring: if the formula is right, the factoring always succeeds.
+::: legge Tre somme da ricordare ¦ Three sums to remember
+= $1+2+\dots+n=\dfrac{n(n+1)}2,\qquad 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6,\qquad 1+2+4+\dots+2^{n}=2^{n+1}-1$
+:::
+Vale anche per disuguaglianze e divisibilità, e lì il passo richiede un po' di attenzione. Per una disuguaglianza $f(n)<g(n)$ basta che $g$ cresca almeno quanto $f$. Per la divisibilità si riscrive il caso $n+1$ in modo da farvi comparire il caso $n$, più qualcosa che si divide da sé.
+@ It also works for inequalities and divisibility, and there the step requires a little attention. For an inequality $f(n)<g(n)$ it is enough that $g$ grow at least as much as $f$. For divisibility, rewrite case $n+1$ so that case $n$ appears in it, plus something that divides on its own.
+Resta da capire da dove venga una formula, prima di dimostrarla. Un metodo semplice è guardare le **differenze** fra termini vicini. Se sono costanti, la formula è di primo grado; se sono costanti le differenze delle differenze, è di secondo grado, e così via. Per i quadrati $1,4,9,16,25$ le differenze sono $3,5,7,9$ e quelle successive $2,2,2$. Per la somma dei quadrati $1,5,14,30,55$ si trovano $4,9,16,25$, poi $5,7,9$, poi $2,2$: tre passaggi, quindi un polinomio di terzo grado, e i suoi coefficienti si ricavano da quattro valori. Se invece le differenze riproducono la successione di partenza, come in $1,2,4,8,16$, si ha davanti un'esponenziale. Il metodo suggerisce, e la dimostrazione decide.
+@ It remains to understand where a formula comes from, before proving it. A simple method is to look at the **differences** between neighbouring terms. If they are constant, the formula is of first degree; if the differences of the differences are constant, it is of second degree, and so on. For the squares $1,4,9,16,25$ the differences are $3,5,7,9$ and the next ones $2,2,2$. For the sum of the squares $1,5,14,30,55$ we find $4,9,16,25$, then $5,7,9$, then $2,2$: three passages, hence a polynomial of third degree, and its coefficients are obtained from four values. If instead the differences reproduce the starting sequence, as in $1,2,4,8,16$, we have an exponential before us. The method suggests, and the proof decides.
+::: approfondimento Che cosa succede davvero nel cerchio ¦ What really happens in the disk
+Le regioni si contano ragionando sulle aggiunte, come nell'induzione. Si parte dal cerchio intero, una regione. Ogni corda nuova attraversa alcune zone e le taglia in due: aggiunge una regione, più una per ogni corda che incontra. Alla fine le regioni sono $1$, più il numero delle corde, più il numero dei punti d'incontro. Le corde sono quante le coppie di punti; gli incontri sono quanti i gruppi di quattro punti, perché quattro punti danno un solo incrocio, quello delle diagonali. Con sei punti: $1+15+15=31$. La formula generale, $1+\binom n2+\binom n4$, coincide con $2^{n-1}$ finché $n\le5$, e per una ragione precisa: $\binom n2+\binom n4+1$ è la somma dei primi cinque numeri di una riga del triangolo di Tartaglia, che fino alla quinta è la riga intera. La stazione sulla combinatoria spiega queste parole.
+@ The regions are counted by reasoning about additions, as in induction. We start from the whole disk, one region. Every new chord crosses some zones and cuts them in two: it adds one region, plus one for every chord it meets. In the end the regions are $1$, plus the number of chords, plus the number of meeting points. The chords are as many as the pairs of points; the meetings are as many as the groups of four points, because four points give a single crossing, that of the diagonals. With six points: $1+15+15=31$. The general formula, $1+\binom n2+\binom n4$, agrees with $2^{n-1}$ as long as $n\le5$, and for a precise reason: $\binom n2+\binom n4+1$ is the sum of the first five numbers of a row of Pascal's triangle, which up to the fifth is the whole row. The station on combinatorics explains these words.
+:::
+
+# dimostrazione
+**Perché il principio funziona.** Supponiamo che base e passo valgano, e che $P$ fallisca per qualche numero $\ge n_0$. Fra i numeri in cui fallisce ce n'è uno **più piccolo**, $m$. Per la base $m\neq n_0$, quindi $m-1\ge n_0$, e per come si è scelto $m$ la frase $P(m-1)$ è vera. Il passo dà allora $P(m)$, contro l'ipotesi. $\square$
+@ **Why the principle works.** Suppose that base case and step hold, and that $P$ fails for some number $\ge n_0$. Among the numbers where it fails there is a **smallest** one, $m$. By the base case $m\neq n_0$, so $m-1\ge n_0$, and by the choice of $m$ the sentence $P(m-1)$ is true. The step then gives $P(m)$, against the hypothesis. $\square$
+**La somma dei quadrati.** Base: $1=\tfrac{1\cdot2\cdot3}6$. Passo: $\tfrac{n(n+1)(2n+1)}6+(n+1)^2=\tfrac{(n+1)\left(2n^2+n+6n+6\right)}6=\tfrac{(n+1)(n+2)(2n+3)}6$, che è la formula con $n+1$ al posto di $n$. $\square$
+@ **The sum of the squares.** Base case: $1=\tfrac{1\cdot2\cdot3}6$. Step: $\tfrac{n(n+1)(2n+1)}6+(n+1)^2=\tfrac{(n+1)\left(2n^2+n+6n+6\right)}6=\tfrac{(n+1)(n+2)(2n+3)}6$, which is the formula with $n+1$ in place of $n$. $\square$
+
+# esempi
+::: esempio Una divisibilità ¦ A divisibility
+Dimostrare che $n^3-n$ è divisibile per $3$ per ogni $n\ge0$.
+@ Prove that $n^3-n$ is divisible by $3$ for every $n\ge0$.
+**Base.** $0^3-0=0$, divisibile.
+@ **Base case.** $0^3-0=0$, divisible.
+**Passo.** $(n+1)^3-(n+1)=n^3+3n^2+3n+1-n-1=(n^3-n)+3(n^2+n)$.
+@ **Step.** $(n+1)^3-(n+1)=n^3+3n^2+3n+1-n-1=(n^3-n)+3(n^2+n)$.
+**La lettura.** Il primo pezzo è divisibile per ipotesi induttiva, il secondo perché ha un fattore $3$. $\square$
+@ **The reading.** The first piece is divisible by the induction hypothesis, the second because it has a factor $3$. $\square$
+:::
+::: esempio Una disuguaglianza che parte tardi ¦ An inequality that starts late
+Per quali $n$ vale $2^n>n^2$?
+@ For which $n$ does $2^n>n^2$ hold?
+**I primi casi.** Vera per $n=0,1$, falsa per $2,3,4$, vera per $5$: $32>25$. Si congettura $n\ge5$.
+@ **The first cases.** True for $n=0,1$, false for $2,3,4$, true for $5$: $32>25$. We conjecture $n\ge5$.
+**Il passo.** Se $2^n>n^2$, allora $2^{n+1}>2n^2$, e $2n^2\ge(n+1)^2$ quando $n^2-2n-1\ge0$, cioè per $n\ge3$.
+@ **The step.** If $2^n>n^2$, then $2^{n+1}>2n^2$, and $2n^2\ge(n+1)^2$ when $n^2-2n-1\ge0$, that is for $n\ge3$.
+**La base decide.** Il passo funziona già da $3$; la frase è vera da $5$, e da lì si parte. $\square$
+@ **The base case decides.** The step works already from $3$; the sentence is true from $5$, and from there we start. $\square$
+:::
+::: esempio Tagliare una pizza ¦ Cutting a pizza
+Con $n$ tagli dritti, quante parti si ottengono al massimo?
+@ With $n$ straight cuts, how many parts can be obtained at most?
+**Il passo in figura.** Un taglio nuovo incontra al massimo gli $n$ precedenti, ed è diviso da essi in $n+1$ tratti. Ogni tratto divide in due una parte: se ne aggiungono $n+1$.
+@ **The step in a drawing.** A new cut meets at most the $n$ previous ones, and is divided by them into $n+1$ pieces. Every piece splits one part in two: $n+1$ are added.
+**La formula.** $1+1+2+\dots+n=1+\tfrac{n(n+1)}2$: $2,4,7,11,16$ parti con $1,2,3,4,5$ tagli.
+@ **The formula.** $1+1+2+\dots+n=1+\tfrac{n(n+1)}2$: $2,4,7,11,16$ parts with $1,2,3,4,5$ cuts.
+**L'induzione è nascosta.** «Se ne aggiungono $n+1$» è il passo, e la somma dei primi $n$ numeri raccoglie tutti i passi.
+@ **Induction is hidden.** "$n+1$ are added" is the step, and the sum of the first $n$ numbers gathers all the steps.
+:::
+Il programma confronta tre congetture con i valori veri, e trova dove la prima cede.
+@ The program compares three conjectures with the true values, and finds where the first gives way.
+```python Congetture alla prova ¦ Conjectures put to the test
+from math import comb
+
+⟦prove¦tests⟧ = {
+    "⟦corde nel cerchio, 2^(n-1)¦chords in a disk, 2^(n-1)⟧": (lambda n: 1 + comb(n, 2) + comb(n, 4), lambda n: 2**(n - 1)),
+    "⟦somma dei quadrati¦sum of the squares⟧": (lambda n: sum(k * k for k in range(1, n + 1)),
+                          lambda n: n * (n + 1) * (2 * n + 1) // 6),
+    "⟦somma dei cubi¦sum of the cubes⟧": (lambda n: sum(k**3 for k in range(1, n + 1)),
+                       lambda n: (n * (n + 1) // 2)**2),
+}
+for ⟦nome, (vero, formula)¦name, (actual, formula)⟧ in ⟦prove¦tests⟧.items():
+    ⟦errata¦wrong⟧ = next((n for n in range(1, 1001) if ⟦vero¦actual⟧(n) != formula(n)), None)
+    print(f"{⟦nome¦name⟧:27}", f"⟦cede a¦fails at⟧ n = {⟦errata¦wrong⟧}" if ⟦errata¦wrong⟧ else "⟦regge fino a 1000: da dimostrare¦holds up to 1000: to be proved⟧")
+>>> uscita
+⟦corde nel cerchio, 2^(n-1)  cede a n = 6¦chords in a disk, 2^(n-1)   fails at n = 6⟧
+⟦somma dei quadrati          regge fino a 1000: da dimostrare¦sum of the squares          holds up to 1000: to be proved⟧
+⟦somma dei cubi              regge fino a 1000: da dimostrare¦sum of the cubes            holds up to 1000: to be proved⟧
+```
+La terza riga nasconde una sorpresa: la somma dei primi $n$ cubi è il **quadrato** della somma dei primi $n$ numeri. Il programma la suggerisce, l'induzione la dimostra, e il quinto esercizio chiede di farlo.
+@ The third line hides a surprise: the sum of the first $n$ cubes is the **square** of the sum of the first $n$ numbers. The program suggests it, induction proves it, and the fifth exercise asks you to do so.
+
+# errori
+::: errore Saltare la base ¦ Skipping the base case
+Per $P(n)$: «$n=n+1$» il passo funziona, perché da $n=n+1$ segue $n+1=n+2$. La frase è falsa per ogni $n$. Senza base la catena di implicazioni è corretta e priva di un punto di partenza.
+@ For $P(n)$: "$n=n+1$" the step works, because from $n=n+1$ follows $n+1=n+2$. The sentence is false for every $n$. Without a base case the chain of implications is correct and has no starting point.
+:::
+::: errore Dare per vero ciò che si vuole dimostrare ¦ Taking for granted what is to be proved
+Nel passo si suppone $P(n)$ e si arriva a $P(n+1)$. Scrivere subito $P(n+1)$ e manipolarla fino a qualcosa di vero rovescia il ragionamento. Conviene partire dal membro sinistro del caso $n+1$ e trasformarlo.
+@ In the step we suppose $P(n)$ and arrive at $P(n+1)$. Writing $P(n+1)$ at once and manipulating it into something true reverses the argument. It is better to start from the left-hand side of case $n+1$ and transform it.
+:::
+::: errore Dimostrare un passo senza usare l'ipotesi ¦ Proving a step without using the hypothesis
+Se l'ipotesi induttiva non serve mai, o la dimostrazione era diretta e l'induzione superflua, oppure è sfuggito un errore. Vale la pena segnare il punto esatto in cui $P(n)$ entra in gioco.
+@ If the induction hypothesis is never needed, either the proof was direct and induction superfluous, or a mistake has slipped through. It is worth marking the exact point at which $P(n)$ comes into play.
+:::
+
+# esercizi
+::: esercizio Base e passo ¦ Base case and step [base]
+Dimostra per induzione che $1+2+4+\dots+2^n=2^{n+1}-1$ per ogni $n\ge0$.
+@ Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge0$.
+>>> soluzione
+**Base.** $n=0$: $1=2-1$.
+@ **Base case.** $n=0$: $1=2-1$.
+---
+**Passo.** $\big(2^{n+1}-1\big)+2^{n+1}=2\cdot2^{n+1}-1=2^{n+2}-1$. $\square$
+@ **Step.** $\big(2^{n+1}-1\big)+2^{n+1}=2\cdot2^{n+1}-1=2^{n+2}-1$. $\square$
+---
+**In binario.** La formula dice che $111\dots1$, con $n+1$ cifre, è il numero che precede $1000\dots0$.
+@ **In binary.** The formula says that $111\dots1$, with $n+1$ digits, is the number that precedes $1000\dots0$.
+:::
+::: esercizio Usare le somme ¦ Using the sums [base]
+Calcola $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
+@ Calculate $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
+>>> soluzione
+**La prima.** $\tfrac{200\cdot201}2=20\,100$.
+@ **The first.** $\tfrac{200\cdot201}2=20\,100$.
+---
+**La seconda.** $5050-1275=3775$, la somma fino a $100$ meno quella fino a $50$.
+@ **The second.** $5050-1275=3775$, the sum up to $100$ minus the one up to $50$.
+---
+**La terza.** $\tfrac{20\cdot21\cdot41}6=2870$.
+@ **The third.** $\tfrac{20\cdot21\cdot41}6=2870$.
+:::
+::: esercizio Divisibile per sette ¦ Divisible by seven [medio]
+Dimostra che $8^n-1$ è divisibile per $7$ per ogni $n\ge0$. Per quale $k$ la stessa idea mostra che $k$ divide $10^n-1$?
+@ Prove that $8^n-1$ is divisible by $7$ for every $n\ge0$. For which $k$ does the same idea show that $k$ divides $10^n-1$?
+>>> soluzione
+**Base.** $8^0-1=0$.
+@ **Base case.** $8^0-1=0$.
+---
+**Passo.** $8^{n+1}-1=8\cdot8^n-8+7=8(8^n-1)+7$: somma di due multipli di $7$. $\square$
+@ **Step.** $8^{n+1}-1=8\cdot8^n-8+7=8(8^n-1)+7$: a sum of two multiples of $7$. $\square$
+---
+**In generale.** $a^{n+1}-1=a(a^n-1)+(a-1)$: divide $a-1$. Per $10^n-1$ è $k=9$, e infatti si ottiene $99\dots9$.
+@ **In general.** $a^{n+1}-1=a(a^n-1)+(a-1)$: $a-1$ divides it. For $10^n-1$ it is $k=9$, and indeed we obtain $99\dots9$.
+:::
+::: esercizio La disuguaglianza di Bernoulli ¦ Bernoulli's inequality [medio]
+Dimostra che $(1+x)^n\ge1+nx$ per ogni $x\ge-1$ e ogni $n\ge0$. Dove si usa $x\ge-1$?
+@ Prove that $(1+x)^n\ge1+nx$ for every $x\ge-1$ and every $n\ge0$. Where is $x\ge-1$ used?
+>>> soluzione
+**Base.** $1\ge1$.
+@ **Base case.** $1\ge1$.
+---
+**Passo.** $(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)$. Per moltiplicare una disuguaglianza per $1+x$ serve $1+x\ge0$: ecco l'ipotesi.
+@ **Step.** $(1+x)^{n+1}=(1+x)^n(1+x)\ge(1+nx)(1+x)$. To multiply an inequality by $1+x$ we need $1+x\ge0$: here is the hypothesis.
+---
+**Si sviluppa.** $1+(n+1)x+nx^2\ge1+(n+1)x$, perché $nx^2\ge0$. $\square$
+@ **Expand.** $1+(n+1)x+nx^2\ge1+(n+1)x$, because $nx^2\ge0$. $\square$
+---
+**Che cosa dice.** Un interesse composto supera sempre quello semplice, con lo stesso tasso.
+@ **What it says.** Compound interest always exceeds simple interest, at the same rate.
+:::
+::: esercizio I cubi e il quadrato ¦ The cubes and the square [avanzato]
+Dimostra che $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Poi ricava quanto si aggiunge al quadrato di $T_n=\tfrac{n(n+1)}2$ per ottenere quello di $T_{n+1}$, senza sviluppare i cubi.
+@ Prove that $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Then find how much must be added to the square of $T_n=\tfrac{n(n+1)}2$ to obtain that of $T_{n+1}$, without expanding the cubes.
+>>> soluzione
+**Base.** $1=1^2$.
+@ **Base case.** $1=1^2$.
+---
+**Passo.** $\dfrac{n^2(n+1)^2}4+(n+1)^3=\dfrac{(n+1)^2\left(n^2+4n+4\right)}4=\dfrac{(n+1)^2(n+2)^2}4$. $\square$
+@ **Step.** $\dfrac{n^2(n+1)^2}4+(n+1)^3=\dfrac{(n+1)^2\left(n^2+4n+4\right)}4=\dfrac{(n+1)^2(n+2)^2}4$. $\square$
+---
+**In figura.** $T_{n+1}^2-T_n^2=(T_{n+1}-T_n)(T_{n+1}+T_n)$, un altro strato attorno a un quadrato. La differenza è $n+1$.
+@ **In a drawing.** $T_{n+1}^2-T_n^2=(T_{n+1}-T_n)(T_{n+1}+T_n)$, another layer around a square. The difference is $n+1$.
+---
+**La somma.** $T_{n+1}+T_n=\tfrac{(n+1)(n+2+n)}2=(n+1)^2$. Il prodotto è $(n+1)^3$: lo strato è un cubo.
+@ **The sum.** $T_{n+1}+T_n=\tfrac{(n+1)(n+2+n)}2=(n+1)^2$. The product is $(n+1)^3$: the layer is a cube.
+:::
+
+# domande
+::: domanda Che cosa si suppone ¦ What is supposed
+Nel passo induttivo che cosa è lecito usare?
+@ In the induction step what may be used?
+( ) Che $P(n)$ è vera per ogni $n$. | È la tesi intera.
+@ That $P(n)$ is true for every $n$. | It is the whole thesis.
+(x) Che $P(n)$ è vera per l'$n$ di cui si sta parlando. | Da qui si ricava $P(n+1)$, e niente di più.
+@ That $P(n)$ is true for the $n$ under discussion. | From here $P(n+1)$ is derived, and nothing more.
+( ) Che $P(n+1)$ è vera. | È ciò che va dimostrato.
+@ That $P(n+1)$ is true. | It is what must be proved.
+:::
+::: domanda Una base più avanti ¦ A later base case
+Si dimostra che $P(7)$ è vera e che $P(n)\to P(n+1)$ per ogni $n\ge4$. Che cosa si conclude?
+@ It is proved that $P(7)$ is true and that $P(n)\to P(n+1)$ for every $n\ge4$. What can be concluded?
+( ) $P(n)$ per ogni $n\ge4$. | Fra $4$ e $6$ manca una base, e il passo procede in avanti soltanto.
+@ $P(n)$ for every $n\ge4$. | Between $4$ and $6$ there is no base case, and the step only goes forward.
+(x) $P(n)$ per ogni $n\ge7$. | Si parte dalla base e si usa il passo da lì in poi.
+@ $P(n)$ for every $n\ge7$. | We start from the base case and use the step from there on.
+( ) Niente, base e passo devono cominciare insieme. | Basta che il passo valga dalla base in avanti.
+@ Nothing, base case and step must start together. | It is enough that the step hold from the base case onwards.
+:::
+::: domanda Il sesto punto ¦ The sixth point
+Quale insegnamento dà la successione $1,2,4,8,16,31$?
+@ What does the sequence $1,2,4,8,16,31$ teach?
+(x) Pochi casi concordi suggeriscono una formula, e il passo la decide. | Provando il passo si scopre che le regioni aggiunte raddoppiano soltanto all'inizio.
+@ A few agreeing cases suggest a formula, and the step decides it. | On trying the step we discover that the added regions double only at the beginning.
+( ) Le formule con le potenze di due sono inaffidabili. | $1+2+\dots+2^n=2^{n+1}-1$ è un teorema.
+@ Formulas with powers of two are unreliable. | $1+2+\dots+2^n=2^{n+1}-1$ is a theorem.
+( ) Servono almeno dieci casi prima di fidarsi. | Esistono regole che cedono dopo milioni di casi.
+@ At least ten cases are needed before trusting. | There are rules that give way after millions of cases.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due controlli bastano per infiniti casi: la base e il passo.
+@ Two checks are enough for infinitely many cases: the base case and the step.
+- Nel passo si guarda che cosa si aggiunge andando da $n$ a $n+1$.
+@ In the step we look at what is added in going from $n$ to $n+1$.
+- $1+2+\dots+n=\tfrac{n(n+1)}2$; $1+3+\dots+(2n-1)=n^2$; $1+2+\dots+2^n=2^{n+1}-1$.
+@ $1+2+\dots+n=\tfrac{n(n+1)}2$; $1+3+\dots+(2n-1)=n^2$; $1+2+\dots+2^n=2^{n+1}-1$.
+- L'induzione dimostra. A trovare la formula servono esempi, disegni e prudenza.
+@ Induction proves. To find the formula we need examples, drawings and prudence.
+:::
+**Prima di questa lezione**: [Dimostrare](unit:logica-3).
+@ **Before this lesson**: [Proving](unit:logica-3).
+**Dopo questa lezione**: [Il principio e le sue forme](unit:induzione-e-ricorrenze-2); per i programmi, [Ricorsione e induzione](unit:ricorsione-2).
+@ **After this lesson**: [The principle and its forms](unit:induzione-e-ricorrenze-2); for programs, [Recursion and induction](unit:ricorsione-2).
+**Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 1; G. Pólya, *La scoperta matematica*.
+@ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 1; G. Pólya, *Mathematical Discovery*.

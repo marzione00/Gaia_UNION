@@ -1,0 +1,312 @@
+unit: grafi-e-alberi-2
+titolo: Gradi, cammini, alberi ¦ Degrees, paths, trees
+sottotitolo: Il vocabolario dei grafi, la tabella che li descrive, e il modo più economico di tenere tutto collegato ¦ The vocabulary of graphs, the table that describes them, and the most economical way of keeping everything connected
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Venti paesi da collegare ¦ Twenty towns to be connected
+Venti paesi di montagna sono senza strade. Si vogliono costruire **meno strade possibile**, ognuna fra due paesi, in modo che da ogni paese si raggiunga ogni altro, anche passando per paesi intermedi. Quante ne servono? E dipende da come si scelgono?
+@ Twenty mountain towns have no roads. We want to build **as few roads as possible**, each between two towns, so that from every town every other can be reached, possibly passing through intermediate towns. How many are needed? And does it depend on how they are chosen?
+:::
+Si possono mettere in fila, a stella attorno al più centrale, a grappoli. I disegni possibili sono un numero con ventiquattro cifre. Eppure la risposta è la stessa per tutti, e si trova senza guardarne nemmeno uno. Per trovarla servono le parole giuste: cammino, ciclo, connesso, albero.
+@ They can be put in a line, in a star around the most central one, in clusters. The possible drawings are a number with twenty-four digits. And yet the answer is the same for all, and is found without looking at a single one. To find it we need the right words: path, cycle, connected, tree.
+
+# idea
+::: idea Collegare senza sprechi ¦ Connecting without waste
+Una rete è senza sprechi quando ogni arco è indispensabile: toglierne uno qualsiasi la spezza in due. Un arco è di troppo quando i suoi estremi sono già uniti per un'altra strada, cioè quando sta su un **giro chiuso**. Una rete collegata senza giri si chiama **albero**.
+@ A network has no waste when every edge is indispensable: removing any one splits it in two. An edge is superfluous when its ends are already joined by another road, that is when it lies on a **closed loop**. A connected network without loops is called a **tree**.
+:::
+Il nome viene dai rami. Una formica su un ramo può raggiungere ogni foglia, e la strada è obbligata: due rami che si sono separati restano separati fino alla punta.
+@ The name comes from branches. An ant on a branch can reach every leaf, and the road is forced: two branches that have separated stay separate up to the tip.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una pianta ha una base da cui tutto comincia. In un albero della matematica ogni nodo può fare da radice, e la scelta è nostra.
+@ A plant has a base from which everything begins. In a tree of mathematics every node can act as the root, and the choice is ours.
+- In natura capita che due rami si saldino. Qui basta una sola saldatura e la rete smette di essere un albero.
+@ In nature two branches may graft together. Here a single graft is enough, and the network stops being a tree.
+
+# esperimento
+::: previsione Quante strade ¦ How many roads
+Qual è il minor numero di strade che collega i venti paesi?
+@ What is the smallest number of roads that connects the twenty towns?
+( ) $10$, una ogni due paesi.
+@ $10$, one for every two towns.
+(x) $19$
+@ $19$
+( ) $20$, una per paese.
+@ $20$, one per town.
+( ) $190$, una per ogni coppia.
+@ $190$, one for every pair.
+>>> esito
+All'inizio ci sono venti gruppi separati, uno per paese. Una strada nuova unisce al massimo due gruppi, quindi ne toglie al massimo uno. Per passare da venti gruppi a uno ne servono almeno diciannove. E diciannove bastano, purché ognuna unisca due gruppi diversi.
+@ At the beginning there are twenty separate groups, one per town. A new road joins at most two groups, hence it removes at most one. To go from twenty groups to one at least nineteen are needed. And nineteen are enough, provided each joins two different groups.
+:::
+::: laboratorio grafi
+{"vista":"albero","nodi":{"A":[6,48],"B":[36,10],"C":[72,10],"D":[36,88],"E":[72,74],"F":[96,42]},"scelte":[{"nome":"⟦Sei paesi¦Six towns⟧","archi":[["A","B",4],["A","D",2],["B","D",1],["B","C",5],["D","E",8],["B","E",6],["C","E",2],["C","F",6],["E","F",3]]},{"nome":"⟦Altri costi¦Other costs⟧","archi":[["A","B",1],["A","D",3],["B","D",2],["B","C",6],["D","E",5],["B","E",4],["C","E",7],["C","F",9],["E","F",8]]}]}
+---
+Le strade si offrono dalla meno cara. Prima di ogni passo prevedi: verrà presa o scartata? Conta i gruppi separati, cioè i colori, a ogni strada presa e a ogni strada scartata. Poi cambia i costi: quante strade restano alla fine?
+@ The roads are offered from the cheapest. Before every step predict: will it be taken or discarded? Count the separate groups, that is the colours, at every road taken and at every road discarded. Then change the costs: how many roads remain at the end?
+:::
+Ogni strada presa fa sparire un colore, ogni strada scartata li lascia com'erano. Con sei paesi se ne prendono sempre cinque. I costi decidono **quali**, il numero dei paesi decide **quante**.
+@ Every road taken makes one colour disappear, every road discarded leaves them as they were. With six towns five are always taken. The costs decide **which**, the number of towns decides **how many**.
+
+# formalismo
+Un **grafo semplice** $G=(V,E)$ ha un insieme finito $V$ di $n$ nodi e un insieme $E$ di $m$ archi, ciascuno formato da due nodi diversi. Due nodi uniti da un arco si dicono **adiacenti**, o vicini.
+@ A **simple graph** $G=(V,E)$ has a finite set $V$ of $n$ nodes and a set $E$ of $m$ edges, each formed by two different nodes. Two nodes joined by an edge are called **adjacent**, or neighbours.
+::: definizione Passeggiate, cammini, cicli ¦ Walks, paths, cycles
+- Una **passeggiata** di lunghezza $k$ è una fila $v_0,v_1,\dots,v_k$ di nodi, ciascuno vicino al successivo.
+@ - A **walk** of length $k$ is a sequence $v_0,v_1,\dots,v_k$ of nodes, each adjacent to the next.
+- Un **cammino** è una passeggiata senza nodi ripetuti. Un **ciclo** torna al punto di partenza, ha almeno tre nodi e ripete soltanto il primo.
+@ - A **path** is a walk without repeated nodes. A **cycle** returns to its starting point, has at least three nodes and repeats only the first.
+- La **distanza** fra due nodi è la lunghezza del cammino più corto che li unisce.
+@ - The **distance** between two nodes is the length of the shortest path that joins them.
+:::
+«Essere uniti da una passeggiata» è una relazione di equivalenza: le sue classi sono le **componenti connesse**. Un grafo è connesso se ne ha una sola.
+@ "Being joined by a walk" is an equivalence relation: its classes are the **connected components**. A graph is connected if it has only one.
+Alcune famiglie ricorrono spesso. Nel grafo **completo** $K_n$ tutti sono vicini di tutti, e gli archi sono $\binom n2$. In un grafo **bipartito** i nodi si dividono in due squadre e ogni arco va da una all'altra: persone e lavori, studenti e corsi.
+@ Some families recur often. In the **complete** graph $K_n$ all are neighbours of all, and the edges are $\binom n2$. In a **bipartite** graph the nodes are divided into two teams and every edge goes from one to the other: people and jobs, students and courses.
+Un computer non vede disegni. Gli si dà una tabella: la **matrice di adiacenza** $A$, con $a_{ij}=1$ se $i$ e $j$ sono vicini e $0$ altrimenti.
+@ A computer sees no drawings. We give it a table: the **adjacency matrix** $A$, with $a_{ij}=1$ if $i$ and $j$ are neighbours and $0$ otherwise.
+::: lettura Una riga, un nodo ¦ One row, one node
+{{fig:adiacenza}}
+---
+$$\parte{r}{\sum_{j}a_{3j}=\deg(3)=3}\qquad\parte{s}{a_{ij}=a_{ji}}$$
+[r] $\deg(3)=3$ : la riga $3$ elenca i vicini del nodo $3$, e la sua somma ne è il grado
+@ row $3$ lists the neighbours of node $3$, and its sum is the degree
+[s] $a_{ij}=a_{ji}$ : ogni arco compare due volte, ai lati della diagonale: la tabella è simmetrica
+@ every edge appears twice, on the two sides of the diagonal: the table is symmetric
+[n] $1,\dots,5$ : i nodi, nell'ordine scelto per righe e colonne
+@ the nodes, in the order chosen for rows and columns
+:::
+::: legge Contare passeggiate con un prodotto ¦ Counting walks with a product
+La casella $(i,j)$ di $A^k$ è il numero di passeggiate di lunghezza $k$ da $i$ a $j$.
+@ Entry $(i,j)$ of $A^k$ is the number of walks of length $k$ from $i$ to $j$.
+:::
+È una legge sorprendente: il prodotto di matrici, nato per comporre trasformazioni, conta strade. Il motivo è nella formula $(A^2)_{ij}=\sum_\ell a_{i\ell}a_{\ell j}$, che somma $1$ per ogni tappa intermedia $\ell$ vicina a tutti e due.
+@ It is a surprising law: the product of matrices, born to compose transformations, counts roads. The reason is in the formula $(A^2)_{ij}=\sum_\ell a_{i\ell}a_{\ell j}$, which adds $1$ for every intermediate stop $\ell$ adjacent to both.
+::: definizione Albero ¦ Tree
+Un **albero** è un grafo connesso senza cicli. I nodi di grado $1$ si chiamano **foglie**.
+@ A **tree** is a connected graph without cycles. The nodes of degree $1$ are called **leaves**.
+:::
+::: legge Quattro modi di dire albero ¦ Four ways of saying tree
+Per un grafo con $n$ nodi le frasi seguenti sono equivalenti.
+@ For a graph with $n$ nodes the following statements are equivalent.
+- È connesso e senza cicli.
+@ - It is connected and without cycles.
+- È connesso e ha $n-1$ archi.
+@ - It is connected and has $n-1$ edges.
+- È senza cicli e ha $n-1$ archi.
+@ - It is without cycles and has $n-1$ edges.
+- Fra due nodi qualsiasi esiste un cammino, e uno solo.
+@ - Between any two nodes there is a path, and only one.
+:::
+Dentro ogni grafo connesso si trova un albero che ne tocca tutti i nodi: si toglie un arco da un ciclo, poi da un altro, finché i cicli finiscono. Si chiama **albero di copertura**, ed è lo scheletro della rete.
+@ Inside every connected graph there is a tree that touches all its nodes: remove an edge from a cycle, then from another, until the cycles run out. It is called a **spanning tree**, and it is the skeleton of the network.
+::: approfondimento Disegnare senza incroci ¦ Drawing without crossings
+Un grafo è **planare** se si può disegnare senza che gli archi si taglino. Il disegno divide il foglio in $f$ regioni, contando anche quella esterna. Eulero trovò che per un grafo connesso vale sempre $n-m+f=2$. Con gli alberi si vede perché. Un albero ha $m=n-1$ e una sola regione: $n-(n-1)+1=2$. Ogni arco aggiunto chiude un ciclo e taglia una regione in due: $m$ e $f$ crescono insieme, e il totale resta $2$. Vale anche per i solidi, dove un cubo ha $8-12+6=2$. La formula ha una conseguenza pratica: un circuito stampato su un solo strato può realizzare soltanto grafi planari, e con $n\ge3$ nodi quelli hanno al massimo $3n-6$ archi. Cinque componenti tutti collegati fra loro ne chiedono $10$, uno più dei $9$ permessi: serve un secondo strato.
+@ A graph is **planar** if it can be drawn without the edges cutting one another. The drawing divides the sheet into $f$ regions, counting the outer one too. Euler found that for a connected graph $n-m+f=2$ always holds. With trees we see why. A tree has $m=n-1$ and a single region: $n-(n-1)+1=2$. Every added edge closes a cycle and cuts a region in two: $m$ and $f$ grow together, and the total remains $2$. It holds for solids too, where a cube has $8-12+6=2$. The formula has a practical consequence: a printed circuit on a single layer can realise only planar graphs, and with $n\ge3$ nodes those have at most $3n-6$ edges. Five components all connected to one another ask for $10$, one more than the $9$ allowed: a second layer is needed.
+:::
+
+# dimostrazione
+**Archi e gruppi.** Si parta da $n$ nodi senza archi e si aggiungano gli archi uno per volta. Se i due estremi stanno in componenti diverse, l'arco le fonde e le componenti calano di uno. Se stanno nella stessa, erano già uniti da un cammino, che con il nuovo arco forma un ciclo, e le componenti restano quante erano. Dunque un grafo con $c$ componenti ha $m\ge n-c$ archi, con l'uguaglianza esattamente quando i cicli mancano. $\square$
+@ **Edges and groups.** Start from $n$ nodes without edges and add the edges one at a time. If the two ends are in different components, the edge merges them and the components decrease by one. If they are in the same one, they were already joined by a path, which with the new edge forms a cycle, and the components remain as many as they were. Thus a graph with $c$ components has $m\ge n-c$ edges, with equality exactly when there are no cycles. $\square$
+**Le equivalenze.** Dal conto precedente, due qualsiasi fra «connesso», «senza cicli» e «$m=n-1$» danno il terzo: è l'uguaglianza $m=n-c$ con $c=1$. Resta il cammino unico. Se fra due nodi ci fossero due cammini diversi, seguendo l'uno all'andata e l'altro al ritorno, dal punto in cui si separano a quello in cui si ritrovano, si chiuderebbe un ciclo. Viceversa un ciclo offre due strade fra due suoi nodi. $\square$
+@ **The equivalences.** From the previous count, any two among "connected", "without cycles" and "$m=n-1$" give the third: it is the equality $m=n-c$ with $c=1$. The single path remains. If between two nodes there were two different paths, following one on the way out and the other on the way back, from the point where they separate to the one where they meet again, a cycle would be closed. Conversely a cycle offers two roads between two of its nodes. $\square$
+**Le passeggiate.** Per induzione su $k$. Per $k=1$ è la definizione di $A$. Una passeggiata di $k+1$ passi da $i$ a $j$ è una di $k$ passi fino a un nodo $\ell$, seguita da un arco da $\ell$ a $j$: in tutto $\sum_\ell(A^k)_{i\ell}\,a_{\ell j}=(A^{k+1})_{ij}$. $\square$
+@ **The walks.** By induction on $k$. For $k=1$ it is the definition of $A$. A walk of $k+1$ steps from $i$ to $j$ is one of $k$ steps up to a node $\ell$, followed by an edge from $\ell$ to $j$: in all $\sum_\ell(A^k)_{i\ell}\,a_{\ell j}=(A^{k+1})_{ij}$. $\square$
+**Bipartiti e cicli dispari.** Un grafo è bipartito se e solo se tutti i suoi cicli hanno lunghezza pari. In un grafo bipartito ogni passo cambia squadra, e per tornare alla propria servono passi in numero pari. Viceversa, in ogni componente si fissa un nodo e si mettono in una squadra i nodi a distanza pari, nell'altra quelli a distanza dispari. Un arco fra due nodi della stessa squadra chiuderebbe, insieme ai due cammini più corti, un giro di lunghezza dispari, che contiene un ciclo dispari. $\square$
+@ **Bipartite graphs and odd cycles.** A graph is bipartite if and only if all its cycles have even length. In a bipartite graph every step changes team, and to return to one's own an even number of steps is needed. Conversely, in every component fix a node and put in one team the nodes at even distance, in the other those at odd distance. An edge between two nodes of the same team would close, together with the two shortest paths, a loop of odd length, which contains an odd cycle. $\square$
+
+# esempi
+::: esempio Triangoli e giri di tre passi ¦ Triangles and three-step tours
+Il grafo della lettura ha gli archi $12,13,23,34,45$. Quante passeggiate di due passi partono da $3$ e tornano in $3$? Quanti triangoli contiene?
+@ The graph of the reading has the edges $12,13,23,34,45$. How many two-step walks start from $3$ and return to $3$? How many triangles does it contain?
+**Andata e ritorno.** $(A^2)_{33}=1+1+0+1+0=3$. Sono $3\,1\,3$, $3\,2\,3$, $3\,4\,3$: sulla diagonale di $A^2$ si leggono i gradi.
+@ **There and back.** $(A^2)_{33}=1+1+0+1+0=3$. They are $3\,1\,3$, $3\,2\,3$, $3\,4\,3$: on the diagonal of $A^2$ we read the degrees.
+**Tre passi.** La diagonale di $A^3$ è $2,2,2,0,0$. I giri di tre passi sono $6$.
+@ **Three steps.** The diagonal of $A^3$ is $2,2,2,0,0$. The three-step tours are $6$.
+**I triangoli.** Ogni triangolo si percorre partendo da tre nodi e in due versi, quindi conta sei volte: ce n'è $1$. Nelle reti sociali lo stesso conto misura quanto gli amici sono amici fra loro.
+@ **The triangles.** Every triangle is travelled starting from three nodes and in two directions, hence it counts six times: there is $1$. In social networks the same count measures how much friends are friends with one another.
+:::
+::: esempio Perché il propano è $\mathrm{C_3H_8}$ ¦ Why propane is $\mathrm{C_3H_8}$
+Negli alcani gli atomi formano un albero. Ogni carbonio ha quattro legami, ogni idrogeno uno. Quanti idrogeni ci sono con $c$ atomi di carbonio?
+@ In alkanes the atoms form a tree. Every carbon has four bonds, every hydrogen one. How many hydrogens are there with $c$ carbon atoms?
+**I nodi e gli archi.** I nodi sono $c+h$. In un albero gli archi sono $c+h-1$.
+@ **The nodes and the edges.** The nodes are $c+h$. In a tree the edges are $c+h-1$.
+**I gradi.** La loro somma è $4c+h$, e vale il doppio degli archi: $4c+h=2(c+h-1)$.
+@ **The degrees.** Their sum is $4c+h$, and equals twice the edges: $4c+h=2(c+h-1)$.
+**Il risultato.** $h=2c+2$. Metano $\mathrm{CH_4}$, etano $\mathrm{C_2H_6}$, propano $\mathrm{C_3H_8}$. La formula vale per ogni forma ramificata, perché usa soltanto il fatto che la molecola è un albero. Con un anello, come nel cicloesano, gli archi sono uno in più e gli idrogeni due in meno.
+@ **The result.** $h=2c+2$. Methane $\mathrm{CH_4}$, ethane $\mathrm{C_2H_6}$, propane $\mathrm{C_3H_8}$. The formula holds for every branched shape, because it uses only the fact that the molecule is a tree. With a ring, as in cyclohexane, there is one more edge and two fewer hydrogens.
+:::
+Il programma conta le componenti mentre arrivano gli archi, legge le potenze della matrice, e per pochi nodi elenca tutti gli alberi possibili.
+@ The program counts the components as the edges arrive, reads the powers of the matrix, and for few nodes lists all the possible trees.
+```python Componenti, passeggiate, alberi ¦ Components, walks, trees
+from itertools import combinations
+
+def ⟦componenti¦components⟧(n, ⟦archi¦edges⟧):
+    ⟦gruppo¦group⟧ = list(range(n))
+    for a, b in ⟦archi¦edges⟧:
+        ⟦via, resta¦gone, kept⟧ = ⟦gruppo¦group⟧[a], ⟦gruppo¦group⟧[b]
+        ⟦gruppo¦group⟧ = [⟦resta¦kept⟧ if g == ⟦via¦gone⟧ else g for g in ⟦gruppo¦group⟧]
+    return len(set(⟦gruppo¦group⟧))
+
+⟦archi¦edges⟧ = [(0, 1), (0, 2), (1, 2), (2, 3), (3, 4)]
+print("⟦componenti¦components⟧:", [⟦componenti¦components⟧(5, ⟦archi¦edges⟧[:k]) for k in range(6)])
+
+def ⟦per¦times⟧(A, B):
+    return [[sum(x * y for x, y in zip(⟦riga¦row⟧, ⟦col¦col⟧)) for ⟦col¦col⟧ in zip(*B)] for ⟦riga¦row⟧ in A]
+
+A = [[int((i, j) in ⟦archi¦edges⟧ or (j, i) in ⟦archi¦edges⟧) for j in range(5)] for i in range(5)]
+A2 = ⟦per¦times⟧(A, A)
+A3 = ⟦per¦times⟧(A2, A)
+print("⟦gradi¦degrees⟧:", [A2[i][i] for i in range(5)])
+print("⟦triangoli¦triangles⟧:", sum(A3[i][i] for i in range(5)) // 6)
+
+for n in range(2, 7):
+    ⟦tutti¦all_edges⟧ = list(combinations(range(n), 2))
+    ⟦alberi¦trees⟧ = sum(⟦componenti¦components⟧(n, s) == 1 for s in combinations(⟦tutti¦all_edges⟧, n - 1))
+    print(n, ⟦alberi¦trees⟧, n ** (n - 2))
+>>> uscita
+⟦componenti: [5, 4, 3, 3, 2, 1]¦components: [5, 4, 3, 3, 2, 1]⟧
+⟦gradi: [2, 2, 3, 2, 1]¦degrees: [2, 2, 3, 2, 1]⟧
+⟦triangoli: 1¦triangles: 1⟧
+2 1 1
+3 3 3
+4 16 16
+5 125 125
+6 1296 1296
+```
+Le componenti scendono da cinque a tre, poi il terzo arco chiude il triangolo e il numero resta fermo. Le ultime righe confermano una formula di Arthur Cayley: con $n$ nodi numerati gli alberi sono $n^{n-2}$. Per venti paesi fa $20^{18}$, circa $2{,}6\cdot10^{23}$.
+@ The components go down from five to three, then the third edge closes the triangle and the number stays still. The last lines confirm a formula of Arthur Cayley: with $n$ numbered nodes the trees are $n^{n-2}$. For twenty towns it makes $20^{18}$, about $2.6\cdot10^{23}$.
+
+# errori
+::: errore Dedurre l'albero dal solo numero di archi ¦ Deducing the tree from the number of edges alone
+Un triangolo e un nodo isolato hanno $n=4$, $m=3=n-1$. Il conto torna, eppure c'è un ciclo e un nodo è tagliato fuori. Oltre al numero serve una delle altre due proprietà.
+@ A triangle and an isolated node have $n=4$, $m=3=n-1$. The count is right, and yet there is a cycle and one node is cut off. Besides the number one of the other two properties is needed.
+:::
+::: errore Contare come cammini le passeggiate ¦ Counting walks as paths
+$A^k$ conta anche chi torna sui propri passi. Nel grafo dell'esempio $(A^3)_{34}=4$, eppure di cammini da $3$ a $4$ ce n'è uno solo. Contare i cammini senza ripetizioni è molto più difficile, e nessuna potenza di matrice lo fa.
+@ $A^k$ also counts whoever retraces their steps. In the graph of the example $(A^3)_{34}=4$, and yet there is only one path from $3$ to $4$. Counting the paths without repetitions is much harder, and no power of a matrix does it.
+:::
+::: errore Credere che una rete senza sprechi sia la migliore ¦ Believing that a network without waste is the best
+In un albero ogni guasto isola qualcuno. Le reti elettriche e i collegamenti in rete tengono apposta alcuni archi in più: i cicli sono la strada di riserva.
+@ In a tree every failure isolates someone. Power grids and network links keep some extra edges on purpose: the cycles are the spare road.
+:::
+
+# esercizi
+::: esercizio Dalla tabella al disegno ¦ From the table to the drawing [base]
+Una matrice di adiacenza ha le righe $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Trova i gradi, il numero di archi e il disegno. È un albero? È bipartito?
+@ An adjacency matrix has the rows $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Find the degrees, the number of edges and the drawing. Is it a tree? Is it bipartite?
+>>> soluzione
+**I numeri.** Ogni riga somma $2$: gradi $2,2,2,2$ e $\tfrac82=4$ archi.
+@ **The numbers.** Every row adds up to $2$: degrees $2,2,2,2$ and $\tfrac82=4$ edges.
+---
+**Il disegno.** $12,14,23,34$: un quadrato.
+@ **The drawing.** $12,14,23,34$: a square.
+---
+**Le risposte.** Ha un ciclo e $4>3$ archi: manca la condizione di albero. Il ciclo è pari: le squadre sono $\{1,3\}$ e $\{2,4\}$.
+@ **The answers.** It has a cycle and $4>3$ edges: the condition for a tree fails. The cycle is even: the teams are $\{1,3\}$ and $\{2,4\}$.
+:::
+::: esercizio Boschi ¦ Forests [base]
+Una rete di $30$ computer è formata da $4$ parti separate, tutte senza cicli. Quanti cavi ha? Quanti ne mancano, al minimo, per collegare tutto? Quanti cavi in più si potrebbero aggiungere dopo, al massimo?
+@ A network of $30$ computers is made of $4$ separate parts, all without cycles. How many cables does it have? How many are missing, at least, to connect everything? How many more cables could be added afterwards, at most?
+>>> soluzione
+**I cavi.** $m=n-c=26$.
+@ **The cables.** $m=n-c=26$.
+---
+**Per collegare.** Ogni cavo toglie al più una componente: ne servono $3$.
+@ **To connect.** Every cable removes at most one component: $3$ are needed.
+---
+**Il massimo.** Il grafo completo ha $\binom{30}2=435$ archi. Dopo averne messi $29$, ne restano $406$.
+@ **The maximum.** The complete graph has $\binom{30}2=435$ edges. After laying $29$, $406$ remain.
+:::
+::: esercizio Contare le foglie ¦ Counting the leaves [medio]
+Un albero ha tre nodi di grado $4$, due di grado $2$, e tutti gli altri sono foglie. Quante foglie ha? Dimostra poi che ogni albero con almeno due nodi ha almeno due foglie.
+@ A tree has three nodes of degree $4$, two of degree $2$, and all the others are leaves. How many leaves does it have? Then prove that every tree with at least two nodes has at least two leaves.
+>>> soluzione
+**Il conto.** Con $\ell$ foglie i nodi sono $5+\ell$. La somma dei gradi è $12+4+\ell=2(5+\ell-1)$, quindi $16+\ell=8+2\ell$ e $\ell=8$.
+@ **The count.** With $\ell$ leaves the nodes are $5+\ell$. The sum of the degrees is $12+4+\ell=2(5+\ell-1)$, hence $16+\ell=8+2\ell$ and $\ell=8$.
+---
+**In generale.** La somma dei gradi è $2n-2$. Se al più un nodo avesse grado $1$, gli altri ne avrebbero almeno $2$ e la somma sarebbe almeno $2(n-1)+1=2n-1$. Troppo. $\square$
+@ **In general.** The sum of the degrees is $2n-2$. If at most one node had degree $1$, the others would have at least $2$ and the sum would be at least $2(n-1)+1=2n-1$. Too much. $\square$
+:::
+::: esercizio Il cavallo degli scacchi ¦ The chess knight [medio]
+Il cavallo si muove di due caselle in una direzione e di una nell'altra. Può visitare tutte le caselle di una scacchiera $5\times5$, ciascuna una volta, e con l'ultima mossa tornare a quella di partenza?
+@ The knight moves two squares in one direction and one in the other. Can it visit all the squares of a $5\times5$ board, each once, and with the last move return to the starting one?
+>>> soluzione
+**Il grafo.** I nodi sono le $25$ caselle, gli archi le mosse. Ogni mossa cambia colore: il grafo è bipartito, con caselle bianche e nere.
+@ **The graph.** The nodes are the $25$ squares, the edges the moves. Every move changes colour: the graph is bipartite, with white and black squares.
+---
+**Il giro.** Sarebbe un ciclo di lunghezza $25$, dispari. In un grafo bipartito è impossibile. $\square$
+@ **The tour.** It would be a cycle of length $25$, odd. In a bipartite graph it is impossible. $\square$
+---
+**Che cosa resta possibile.** Un giro aperto, che finisce altrove: su $5\times5$ esiste, partendo da una casella del colore più numeroso.
+@ **What remains possible.** An open tour, ending elsewhere: on $5\times5$ it exists, starting from a square of the more numerous colour.
+:::
+::: esercizio Tre case e tre servizi ¦ Three houses and three utilities [avanzato]
+Tre case vanno collegate ciascuna ad acqua, luce e gas, senza che i tubi si incrocino. Dimostra che sul piano è impossibile, usando $n-m+f=2$.
+@ Three houses must each be connected to water, electricity and gas, without the pipes crossing. Prove that in the plane it is impossible, using $n-m+f=2$.
+>>> soluzione
+**I numeri.** $n=6$, $m=9$. Se il disegno esistesse, avrebbe $f=2-6+9=5$ regioni.
+@ **The numbers.** $n=6$, $m=9$. If the drawing existed, it would have $f=2-6+9=5$ regions.
+---
+**I bordi.** Il grafo è bipartito, case da una parte e servizi dall'altra: i cicli hanno almeno $4$ archi, e così il bordo di ogni regione.
+@ **The borders.** The graph is bipartite, houses on one side and utilities on the other: the cycles have at least $4$ edges, and so does the border of every region.
+---
+**Contare due volte.** Ogni arco sta sul bordo di al più due regioni: $4f\le2m$, cioè $20\le18$. Assurdo. $\square$
+@ **Counting twice.** Every edge is on the border of at most two regions: $4f\le2m$, that is $20\le18$. Absurd. $\square$
+---
+**Un'uscita.** Su una ciambella la formula diventa $n-m+f=0$, e il disegno riesce. Su un circuito si passa sull'altro lato.
+@ **A way out.** On a doughnut the formula becomes $n-m+f=0$, and the drawing succeeds. On a circuit board one goes to the other side.
+:::
+
+# domande
+::: domanda Aggiungere un arco ¦ Adding an edge
+A un albero si aggiunge un arco fra due nodi già presenti. Quanti cicli compaiono?
+@ An edge is added to a tree between two nodes already present. How many cycles appear?
+( ) Nessuno, se i nodi sono lontani. | Fra due nodi di un albero un cammino c'è sempre, vicini o lontani che siano.
+@ None, if the nodes are far apart. | Between two nodes of a tree there is always a path, near or far.
+(x) Uno solo. | Il cammino fra i due nodi era unico, e l'arco nuovo lo chiude.
+@ Exactly one. | The path between the two nodes was unique, and the new edge closes it.
+( ) Dipende dal grado dei due nodi. | Il grado è irrilevante: conta quanti cammini li univano.
+@ It depends on the degree of the two nodes. | The degree is irrelevant: what counts is how many paths joined them.
+:::
+::: domanda Una casella di $A^2$ ¦ An entry of $A^2$
+In una rete di amicizie $(A^2)_{ij}=4$ con $i\neq j$. Che cosa significa?
+@ In a network of friendships $(A^2)_{ij}=4$ with $i\neq j$. What does it mean?
+(x) $i$ e $j$ hanno quattro amici in comune. | Ogni passeggiata di due passi passa per un amico di entrambi.
+@ $i$ and $j$ have four friends in common. | Every two-step walk goes through a friend of both.
+( ) $i$ e $j$ sono amici da quattro anni. | La matrice conosce soltanto chi è vicino a chi.
+@ $i$ and $j$ have been friends for four years. | The matrix knows only who is adjacent to whom.
+( ) La distanza fra $i$ e $j$ è quattro. | La distanza è al più due, perché due passi bastano.
+@ The distance between $i$ and $j$ is four. | The distance is at most two, because two steps are enough.
+:::
+::: domanda Riconoscere un albero ¦ Recognising a tree
+Un grafo ha $50$ nodi e $49$ archi. Che cosa si può concludere?
+@ A graph has $50$ nodes and $49$ edges. What can be concluded?
+( ) È un albero. | Potrebbe avere un ciclo da una parte e un nodo isolato dall'altra.
+@ It is a tree. | It could have a cycle on one side and an isolated node on the other.
+( ) È connesso. | Vale soltanto se si sa che i cicli mancano.
+@ It is connected. | It holds only if we know there are no cycles.
+(x) È connesso esattamente quando è privo di cicli. | Con $m=n-1$ le due proprietà vanno insieme.
+@ It is connected exactly when it has no cycles. | With $m=n-1$ the two properties go together.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Matrice di adiacenza: le righe danno i gradi, le potenze contano passeggiate.
+@ Adjacency matrix: the rows give the degrees, the powers count walks.
+- Ogni arco nuovo toglie una componente oppure chiude un ciclo.
+@ Every new edge removes a component or closes a cycle.
+- Albero: connesso, senza cicli, $n-1$ archi, un solo cammino fra due nodi.
+@ Tree: connected, without cycles, $n-1$ edges, a single path between two nodes.
+- Bipartito equivale a «nessun ciclo dispari».
+@ Bipartite is equivalent to "no odd cycle".
+:::
+**Prima di questa lezione**: [Ponti, amicizie, percorsi](unit:grafi-e-alberi-1), [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2).
+@ **Before this lesson**: [Bridges, friendships, routes](unit:grafi-e-alberi-1), [Product, inverse, determinant](unit:matrici-e-determinanti-2).
+**Dopo questa lezione**: [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+@ **After this lesson**: [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Per approfondire**: R. Diestel, *Graph Theory*, il capitolo 1; M. Aigner e G. Ziegler, *Proofs from THE BOOK*, le quattro dimostrazioni della formula di Cayley.
+@ **Further reading**: R. Diestel, *Graph Theory*, chapter 1; M. Aigner and G. Ziegler, *Proofs from THE BOOK*, the four proofs of Cayley's formula.

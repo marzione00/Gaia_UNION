@@ -1,0 +1,302 @@
+unit: grafi-e-alberi-1
+titolo: Ponti, amicizie, percorsi ¦ Bridges, friendships, routes
+sottotitolo: Disegnare soltanto chi è collegato con chi, e scoprire che basta contare i collegamenti di ciascuno ¦ Drawing only who is connected to whom, and finding that it is enough to count each one's connections
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una passeggiata di domenica ¦ A Sunday walk
+La città di Königsberg era divisa da un fiume in quattro quartieri, uniti da sette ponti. Gli abitanti si chiedevano se fosse possibile una passeggiata che attraversasse **ogni ponte una volta sola**. Tutti ci provavano, nessuno ci riusciva. Era sfortuna, oppure qualcosa lo impediva?
+@ The city of Königsberg was divided by a river into four districts, joined by seven bridges. The inhabitants wondered whether a walk crossing **every bridge exactly once** was possible. Everybody tried, nobody succeeded. Was it bad luck, or did something prevent it?
+:::
+Provare tutte le passeggiate richiede pazienza e lascia sempre il dubbio di averne saltata una. Nel 1735 Eulero trovò una risposta che si legge in un minuto. Si accorse che la lunghezza dei ponti, la forma delle isole e la direzione delle strade erano irrilevanti. Contava soltanto quali quartieri fossero uniti, e da quanti ponti. Buttato via tutto il resto, resta un disegno di quattro punti e sette linee.
+@ Trying all the walks takes patience and always leaves the doubt of having missed one. In 1735 Euler found an answer that can be read in a minute. He noticed that the length of the bridges, the shape of the islands and the direction of the streets were irrelevant. What counted was only which districts were joined, and by how many bridges. With all the rest thrown away, a drawing of four points and seven lines remains.
+
+# idea
+::: idea Punti e linee ¦ Points and lines
+Un **grafo** è un insieme di punti, i **nodi**, con alcune linee fra loro, gli **archi**. I nodi sono le cose, gli archi i legami. Dove si mettono i punti sul foglio e come si curvano le linee è indifferente: due disegni con gli stessi legami sono lo stesso grafo.
+@ A **graph** is a set of points, the **nodes**, with some lines between them, the **edges**. The nodes are the things, the edges the links. Where the points are placed on the sheet and how the lines curve makes no difference: two drawings with the same links are the same graph.
+:::
+La pianta di una metropolitana è un grafo celebre. Le stazioni sono allineate con garbo, le distanze sono false, eppure la pianta risponde bene alla domanda «dove cambio?», perché conserva i collegamenti.
+@ The map of an underground railway is a famous graph. The stations are neatly aligned, the distances are false, and yet the map answers the question "where do I change?" well, because it keeps the connections.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La pianta conserva più o meno il nord e il sud, e il centro sta al centro. In un grafo la posizione è priva di significato, anche se un disegno ordinato aiuta l'occhio.
+@ The map roughly preserves north and south, and the centre is in the centre. In a graph position has no meaning, although a tidy drawing helps the eye.
+- Sulla pianta due linee che si incrociano di solito si scambiano passeggeri. In un grafo due archi che si incrociano sul foglio restano estranei: ci si ferma soltanto nei nodi.
+@ On the map two lines that cross usually exchange passengers. In a graph two edges that cross on the sheet remain strangers: one stops only at the nodes.
+Una volta vista l'idea, i grafi compaiono dappertutto: atomi e legami di una molecola, pagine e rimandi, persone e amicizie, compiti e precedenze. Quando il legame ha un verso, come in un rimando fra pagine, l'arco diventa una freccia e il grafo si dice **orientato**. Quando ha un costo o una lunghezza, si scrive un numero accanto e il grafo si dice **pesato**.
+@ Once the idea is seen, graphs appear everywhere: atoms and bonds of a molecule, pages and references, people and friendships, tasks and precedences. When the link has a direction, as in a reference between pages, the edge becomes an arrow and the graph is called **directed**. When it has a cost or a length, a number is written beside it and the graph is called **weighted**.
+
+# esperimento
+::: previsione Strette di mano ¦ Handshakes
+A una festa ci sono nove persone. Ognuna racconta di aver stretto la mano a esattamente cinque altre. È possibile?
+@ At a party there are nine people. Each says they shook hands with exactly five others. Is it possible?
+( ) Sì, basta organizzarsi.
+@ Yes, it just takes organisation.
+(x) No, qualcuno ricorda male.
+@ No, someone remembers wrongly.
+( ) Dipende da chi si conosceva già.
+@ It depends on who already knew each other.
+>>> esito
+Le strette raccontate sono $9\cdot5=45$. Ogni stretta viene raccontata due volte, una per ciascuna mano, quindi il totale deve essere pari. Con cinque strette a testa le persone devono essere in numero pari. Il conto vale per ogni festa, senza sapere nulla di chi ha salutato chi.
+@ The handshakes told are $9\cdot5=45$. Every handshake is told twice, once for each hand, hence the total must be even. With five handshakes each, the people must be even in number. The count holds for every party, without knowing anything about who greeted whom.
+:::
+::: laboratorio grafi
+{"vista":"tratto","scelte":[{"nome":"⟦I sette ponti¦The seven bridges⟧","nodi":{"A":[14,50],"B":[52,4],"C":[52,96],"D":[90,50]},"archi":[["A","B"],["A","B"],["A","C"],["A","C"],["A","D"],["B","D"],["C","D"]]},{"nome":"⟦Un ponte in più¦One more bridge⟧","nodi":{"A":[14,50],"B":[52,4],"C":[52,96],"D":[90,50]},"archi":[["A","B"],["A","B"],["A","C"],["A","C"],["A","D"],["B","D"],["C","D"],["B","C"]]},{"nome":"⟦La casetta¦The little house⟧","nodi":{"P":[24,96],"Q":[76,96],"R":[76,40],"S":[24,40],"T":[50,2]},"archi":[["P","Q"],["Q","R"],["R","S"],["P","S"],["P","R"],["Q","S"],["S","T"],["R","T"]]}]}
+---
+Il numero accanto a ogni nodo conta i suoi archi. Guarda quali sono dispari nei tre disegni, poi fai avanzare la matita. Nella casetta, prova prima su un foglio a disegnarla senza staccare la penna, cominciando dal tetto e poi da un angolo in basso.
+@ The number beside every node counts its edges. Look at which are odd in the three drawings, then move the pencil forward. For the little house, first try on paper to draw it without lifting the pen, starting from the roof and then from a bottom corner.
+:::
+A Königsberg i nodi dispari sono quattro, e la matita resta ferma. Un ponte in più fra $B$ e $C$ ne lascia due, e la passeggiata esiste: parte da uno e finisce nell'altro. La casetta si disegna soltanto partendo dagli angoli in basso. Dal tetto si resta bloccati, qualunque strada si prenda.
+@ In Königsberg the odd nodes are four, and the pencil stays still. One more bridge between $B$ and $C$ leaves two, and the walk exists: it starts from one and ends in the other. The little house can be drawn only starting from the bottom corners. From the roof we get stuck, whatever road we take.
+
+# formalismo
+::: definizione Grado ¦ Degree
+Il **grado** di un nodo è il numero di archi che vi arrivano. Si scrive $\deg(v)$. Un grafo è **connesso** se da ogni nodo si raggiunge ogni altro seguendo gli archi.
+@ The **degree** of a node is the number of edges that arrive at it. It is written $\deg(v)$. A graph is **connected** if every node can be reached from every other by following the edges.
+:::
+::: legge Lemma delle strette di mano ¦ Handshaking lemma
+Sommando i gradi di tutti i nodi si ottiene il doppio del numero $m$ di archi: $\displaystyle\sum_v\deg(v)=2m$. Di conseguenza i nodi di grado dispari sono sempre in numero pari.
+@ Adding the degrees of all the nodes gives twice the number $m$ of edges: $\displaystyle\sum_v\deg(v)=2m$. Consequently the nodes of odd degree are always even in number.
+:::
+::: lettura Dalla mappa al grafo ¦ From the map to the graph
+{{fig:ponti}}
+---
+$$\parte{g}{5+3+3+3}=2\cdot\parte{a}{7}\qquad\parte{n}{n=4}$$
+[n] $n=4$ : i quartieri diventano nodi, qualunque forma abbiano
+@ the districts become nodes, whatever shape they have
+[a] $7$ : i ponti diventano archi; due ponti fra gli stessi quartieri restano due archi
+@ the bridges become edges; two bridges between the same districts remain two edges
+[g] $5,3,3,3$ : i gradi, cioè quanti ponti partono da ogni quartiere
+@ the degrees, that is how many bridges leave each district
+:::
+Perché i gradi dispari danno fastidio? Durante la passeggiata, ogni volta che si entra in un quartiere si usa un ponte, e per uscirne se ne usa un altro. I ponti si consumano a coppie. Se un quartiere ne ha un numero dispari, uno rimane spaiato: serve per la partenza o per l'arrivo. Di partenze e di arrivi ce n'è uno solo ciascuno.
+@ Why are odd degrees a nuisance? During the walk, every time we enter a district we use a bridge, and to leave it we use another. Bridges are used up in pairs. If a district has an odd number of them, one remains unpaired: it serves for the departure or for the arrival. There is only one departure and one arrival.
+::: legge Teorema di Eulero ¦ Euler's theorem
+In un grafo connesso esiste un percorso che usa ogni arco una volta sola se e solo se i nodi di grado dispari sono $0$ oppure $2$.
+@ In a connected graph there is a route using every edge exactly once if and only if the nodes of odd degree are $0$ or $2$.
+- Se sono $0$, il percorso torna al punto di partenza, che si può scegliere a piacere.
+@ - If they are $0$, the route returns to its starting point, which can be chosen freely.
+- Se sono $2$, il percorso comincia in uno dei due e finisce nell'altro.
+@ - If they are $2$, the route starts in one of the two and ends in the other.
+:::
+La forza del teorema sta nella sproporzione fra domanda e risposta. La domanda parla di tutte le passeggiate possibili, che in una città grande sono più degli atomi dell'universo. La risposta chiede di contare quanti ponti ha ogni quartiere.
+@ The strength of the theorem lies in the disproportion between question and answer. The question concerns all possible walks, which in a large city outnumber the atoms of the universe. The answer asks us to count how many bridges each district has.
+::: approfondimento I tuoi amici hanno più amici di te ¦ Your friends have more friends than you
+Prendi una rete di amicizie e scegli una persona a caso: ha in media $\bar d$ amici. Ora scegli una persona, e fra i suoi amici guardane uno. In media quello ne ha di più. Il motivo è che chi ha molti amici compare in molti elenchi, chi ne ha pochi in pochi. Contando ogni persona una volta per ciascun amico, la media diventa $\tfrac{\sum d^2}{\sum d}$, che supera $\tfrac{\sum d}{n}$ appena i gradi sono diversi fra loro. Il sociologo Scott Feld lo descrisse nel 1991. L'effetto ha usi pratici: per sorvegliare un'epidemia con pochi controlli conviene seguire gli amici di persone scelte a caso, che stanno più vicini al centro della rete e si ammalano prima.
+@ Take a network of friendships and choose a person at random: they have on average $\bar d$ friends. Now choose a person, and look at one of their friends. On average that one has more. The reason is that whoever has many friends appears in many lists, whoever has few in few. Counting every person once for each friend, the mean becomes $\tfrac{\sum d^2}{\sum d}$, which exceeds $\tfrac{\sum d}{n}$ as soon as the degrees differ from one another. The sociologist Scott Feld described it in 1991. The effect has practical uses: to monitor an epidemic with few checks it is worth following the friends of people chosen at random, who are closer to the centre of the network and fall ill earlier.
+:::
+
+# dimostrazione
+**Il lemma.** Si mettano due segni su ogni arco, uno a ciascuna estremità. Contando per archi i segni sono $2m$. Contando per nodi, sul nodo $v$ ce ne sono $\deg(v)$. I due conti riguardano gli stessi segni. Se i nodi dispari fossero in numero dispari, la somma dei gradi sarebbe dispari, e $2m$ è pari. $\square$
+@ **The lemma.** Put two marks on every edge, one at each end. Counting by edges the marks are $2m$. Counting by nodes, there are $\deg(v)$ of them on node $v$. The two counts concern the same marks. If the odd nodes were odd in number, the sum of the degrees would be odd, and $2m$ is even. $\square$
+**La condizione è necessaria.** Sia dato un percorso che usa ogni arco una volta. Ogni passaggio per un nodo consuma due archi. Un nodo diverso dalla partenza e dall'arrivo ha quindi grado pari. Restano al più due nodi dispari. $\square$
+@ **The condition is necessary.** Let a route using every edge once be given. Every passage through a node uses up two edges. A node different from the departure and the arrival therefore has even degree. At most two odd nodes remain. $\square$
+**La condizione è sufficiente.** Tutti i gradi siano pari. Si parte da un nodo e si cammina su archi nuovi finché si può. Ci si ferma soltanto alla partenza: in ogni altro nodo, chi è entrato ha usato un numero dispari di archi, e ne resta almeno uno per uscire. Si è chiuso un giro. Se avanzano archi, il grafo è connesso, quindi uno di essi tocca il giro in un nodo $v$. Gli archi rimasti hanno ancora gradi pari: da $v$ si chiude un secondo giro e lo si inserisce nel primo al passaggio per $v$. Si ripete finché gli archi finiscono. Se i nodi dispari sono due, si aggiunge un arco fra loro, si trova il giro e poi si toglie l'arco: il giro si apre in un percorso fra i due. $\square$
+@ **The condition is sufficient.** Let all the degrees be even. Start from a node and walk along new edges as long as possible. We stop only at the departure: in any other node, whoever has entered has used an odd number of edges, and at least one is left to go out. A tour has been closed. If edges are left over, the graph is connected, hence one of them touches the tour at a node $v$. The remaining edges still have even degrees: from $v$ a second tour is closed and inserted in the first at the passage through $v$. Repeat until the edges run out. If the odd nodes are two, add an edge between them, find the tour and then remove the edge: the tour opens into a route between the two. $\square$
+
+# esempi
+::: esempio La casetta senza staccare la penna ¦ The little house without lifting the pen
+Cinque nodi: $P$ e $Q$ in basso, $S$ e $R$ sopra di loro, $T$ sul tetto. Otto archi: i quattro lati, le due diagonali, i due spioventi.
+@ Five nodes: $P$ and $Q$ at the bottom, $S$ and $R$ above them, $T$ on the roof. Eight edges: the four sides, the two diagonals, the two slopes.
+**I gradi.** $P$ e $Q$ hanno $3$, $R$ e $S$ hanno $4$, $T$ ha $2$. La somma è $16=2\cdot8$: il conto degli archi torna.
+@ **The degrees.** $P$ and $Q$ have $3$, $R$ and $S$ have $4$, $T$ has $2$. The sum is $16=2\cdot8$: the count of the edges is right.
+**La risposta.** Due nodi dispari: si parte da $P$ e si finisce in $Q$, o viceversa.
+@ **The answer.** Two odd nodes: we start from $P$ and end in $Q$, or vice versa.
+**Un percorso.** $P\,Q\,R\,P\,S\,R\,T\,S\,Q$. Usa $PQ,QR,RP,PS,SR,RT,TS,SQ$: otto archi, tutti diversi.
+@ **A route.** $P\,Q\,R\,P\,S\,R\,T\,S\,Q$. It uses $PQ,QR,RP,PS,SR,RT,TS,SQ$: eight edges, all different.
+:::
+::: esempio Lo spazzaneve ¦ The snowplough
+Le strade di un quartiere formano la casetta di prima. Lo spazzaneve deve passare in tutte e tornare al deposito in $T$. Quante strade percorre al minimo?
+@ The streets of a neighbourhood form the little house above. The snowplough must go along all of them and return to the depot at $T$. How many streets does it travel at least?
+**Il giro perfetto manca.** Per tornare alla partenza servono tutti gradi pari, e $P$, $Q$ sono dispari.
+@ **The perfect tour is missing.** To return to the start all the degrees must be even, and $P$, $Q$ are odd.
+**Il rimedio.** Ripassare una strada equivale a raddoppiare un arco. Raddoppiando $PQ$ i due gradi dispari diventano $4$, e tutti sono pari.
+@ **The remedy.** Going along a street again is equivalent to doubling an edge. Doubling $PQ$ the two odd degrees become $4$, and all are even.
+**La risposta.** Nove passaggi per otto strade. Con meno è impossibile, perché qualche ripetizione serve. È il problema del postino: con molti nodi dispari si cerca l'abbinamento a coppie che fa ripercorrere meno strada.
+@ **The answer.** Nine passages for eight streets. With fewer it is impossible, because some repetition is needed. It is the postman problem: with many odd nodes we look for the pairing that makes us repeat the least road.
+:::
+Il programma controlla i gradi, costruisce il percorso inserendo un giro dentro l'altro, e conta per prova quanti percorsi ha la casetta.
+@ The program checks the degrees, builds the route by inserting one tour inside another, and counts by trial how many routes the little house has.
+```python Gradi, percorsi, amici ¦ Degrees, routes, friends
+import random
+from collections import Counter
+
+def ⟦gradi¦degrees⟧(⟦archi¦edges⟧):
+    return Counter(v for a in ⟦archi¦edges⟧ for v in a)
+
+def ⟦percorso¦route⟧(⟦archi¦edges⟧):
+    ⟦dispari¦odd⟧ = sorted(v for v, g in ⟦gradi¦degrees⟧(⟦archi¦edges⟧).items() if g % 2)
+    if len(⟦dispari¦odd⟧) > 2:
+        return ⟦dispari¦odd⟧, None
+    ⟦liberi, pila, via¦free, stack, way⟧ = list(⟦archi¦edges⟧), [(⟦dispari¦odd⟧ or [⟦archi¦edges⟧[0][0]])[0]], []
+    while ⟦pila¦stack⟧:
+        v = ⟦pila¦stack⟧[-1]
+        ⟦arco¦edge⟧ = next((a for a in ⟦liberi¦free⟧ if v in a), None)
+        if ⟦arco¦edge⟧:
+            ⟦liberi¦free⟧.remove(⟦arco¦edge⟧)
+            ⟦pila¦stack⟧.append(⟦arco¦edge⟧[1] if ⟦arco¦edge⟧[0] == v else ⟦arco¦edge⟧[0])
+        else:
+            ⟦via¦way⟧.append(⟦pila¦stack⟧.pop())
+    return ⟦dispari¦odd⟧, "".join(⟦via¦way⟧)
+
+def ⟦quanti¦how_many⟧(v, ⟦liberi¦free⟧):
+    if not ⟦liberi¦free⟧:
+        return 1
+    return sum(⟦quanti¦how_many⟧(a[1] if a[0] == v else a[0], ⟦liberi¦free⟧[:i] + ⟦liberi¦free⟧[i + 1:])
+               for i, a in enumerate(⟦liberi¦free⟧) if v in a)
+
+⟦casetta¦house⟧ = "PQ QR RS PS PR QS ST RT".split()
+print("Königsberg", *⟦percorso¦route⟧("AB AB AC AC AD BD CD".split()))
+print("⟦casetta¦house⟧", *⟦percorso¦route⟧(⟦casetta¦house⟧))
+print({v: ⟦quanti¦how_many⟧(v, ⟦casetta¦house⟧) for v in "PQRST"})
+
+random.seed(8)
+⟦rete¦network⟧ = [(0, 1)]
+for v in range(2, 2000):
+    ⟦rete¦network⟧ += [(v, random.choice(random.choice(⟦rete¦network⟧))) for _ in range(2)]
+g = ⟦gradi¦degrees⟧(⟦rete¦network⟧)
+print(round(sum(g.values()) / len(g), 2), round(sum(d * d for d in g.values()) / sum(g.values()), 2))
+>>> uscita
+Königsberg ['A', 'B', 'C', 'D'] None
+⟦casetta ['P', 'Q'] QSTRPSRQP¦house ['P', 'Q'] QSTRPSRQP⟧
+{'P': 44, 'Q': 44, 'R': 0, 'S': 0, 'T': 0}
+4.0 12.11
+```
+La casetta si disegna in $88$ modi, metà da ciascun angolo in basso. L'ultima riga simula una rete di duemila persone, in cui chi arriva fa amicizia più facilmente con chi è già popolare: la media degli amici degli amici è molte volte quella degli amici.
+@ The little house can be drawn in $88$ ways, half from each bottom corner. The last line simulates a network of two thousand people, in which newcomers more easily befriend those already popular: the mean number of friends of friends is many times that of friends.
+
+# errori
+::: errore Leggere il disegno al posto dei legami ¦ Reading the drawing instead of the links
+Un quadrato con le diagonali e un triangolo con un punto al centro sembrano figure diverse. Hanno quattro nodi, tutti uniti fra loro: sono lo stesso grafo. Prima di confrontare due grafi si scrive l'elenco degli archi.
+@ A square with its diagonals and a triangle with a point in the centre look like different figures. They have four nodes, all joined to one another: they are the same graph. Before comparing two graphs, write the list of the edges.
+:::
+::: errore Confondere «ogni arco» con «ogni nodo» ¦ Confusing "every edge" with "every node"
+Passare una volta per ogni **ponte** si decide contando i gradi. Passare una volta per ogni **quartiere** è un'altra domanda, detta problema di Hamilton, e per quella nessuno conosce un criterio altrettanto semplice. Due domande quasi uguali possono avere difficoltà lontanissime.
+@ Passing once over every **bridge** is decided by counting degrees. Passing once through every **district** is another question, called Hamilton's problem, and for that nobody knows an equally simple criterion. Two almost identical questions may have very distant difficulties.
+:::
+::: errore Dimenticare che il grafo dev'essere connesso ¦ Forgetting that the graph must be connected
+Due triangoli separati hanno tutti i gradi pari, eppure la matita non può saltare da uno all'altro. La condizione sui gradi vale quando gli archi stanno tutti in una sola parte.
+@ Two separate triangles have all even degrees, and yet the pencil cannot jump from one to the other. The condition on the degrees holds when the edges all lie in a single part.
+:::
+
+# esercizi
+::: esercizio Contare gli archi ¦ Counting the edges [base]
+In un gruppo di $12$ persone ognuna ha esattamente $5$ amici nel gruppo. Quante sono le amicizie? In un torneo con $8$ squadre in cui tutte giocano una volta con tutte, quante partite si giocano?
+@ In a group of $12$ people each has exactly $5$ friends in the group. How many friendships are there? In a tournament with $8$ teams in which all play once against all, how many matches are played?
+>>> soluzione
+**Il gruppo.** La somma dei gradi è $60$, gli archi $30$.
+@ **The group.** The sum of the degrees is $60$, the edges $30$.
+---
+**Il torneo.** Ogni nodo ha grado $7$: $\tfrac{8\cdot7}2=28$, che è anche $\binom82$.
+@ **The tournament.** Every node has degree $7$: $\tfrac{8\cdot7}2=28$, which is also $\binom82$.
+:::
+::: esercizio Con la penna sul foglio ¦ With the pen on the paper [base]
+Quattro disegni connessi hanno questi gradi: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2,3,4,3,2$; d) $1,2,3,3,3$. Quali si tracciano senza staccare la penna? In quali si torna al punto di partenza? Qualcuno è impossibile come grafo?
+@ Four connected drawings have these degrees: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2,3,4,3,2$; d) $1,2,3,3,3$. Which can be traced without lifting the pen? In which do we return to the starting point? Is any impossible as a graph?
+>>> soluzione
+**a)** Tutti pari: si traccia e si torna alla partenza. È la stella a cinque punte dentro il pentagono.
+@ **a)** All even: it can be traced and we return to the start. It is the five-pointed star inside the pentagon.
+---
+**b)** Quattro dispari: impossibile da tracciare. È il quadrato con le diagonali.
+@ **b)** Four odd: impossible to trace. It is the square with its diagonals.
+---
+**c)** Due dispari: si traccia, da un nodo di grado $3$ all'altro.
+@ **c)** Two odd: it can be traced, from one node of degree $3$ to the other.
+---
+**d)** La somma è $12$, pari, quindi il lemma lo permette. I dispari sono quattro, $1,3,3,3$: la penna si stacca.
+@ **d)** The sum is $12$, even, hence the lemma allows it. The odd ones are four, $1,3,3,3$: the pen is lifted.
+:::
+::: esercizio Il sindaco di Königsberg ¦ The mayor of Königsberg [medio]
+Il sindaco vuole costruire il minor numero di ponti. Quanti ne servono perché la passeggiata esista? Quanti perché si possa anche tornare a casa? E se invece volesse demolirne uno?
+@ The mayor wants to build as few bridges as possible. How many are needed for the walk to exist? How many so that one can also return home? And if he wanted to demolish one instead?
+>>> soluzione
+**Per la passeggiata.** Uno. Un ponte nuovo fra due quartieri qualsiasi rende pari quei due, e ne restano due dispari.
+@ **For the walk.** One. A new bridge between any two districts makes those two even, and two odd ones remain.
+---
+**Per tornare a casa.** Due, su coppie disgiunte: per esempio $BC$ e $AD$. I gradi diventano $6,4,4,4$.
+@ **To return home.** Two, on disjoint pairs: for example $BC$ and $AD$. The degrees become $6,4,4,4$.
+---
+**Demolendo.** Anche togliere un ponte cambia la parità di due quartieri: basta uno qualsiasi, e la città resta connessa.
+@ **By demolishing.** Removing a bridge also changes the parity of two districts: any one will do, and the city remains connected.
+:::
+::: esercizio Lo stesso numero di amici ¦ The same number of friends [medio]
+Dimostra che in ogni gruppo di almeno due persone ce ne sono due con lo stesso numero di amici nel gruppo.
+@ Prove that in every group of at least two people there are two with the same number of friends in the group.
+>>> soluzione
+**I valori possibili.** Con $n$ persone il grado va da $0$ a $n-1$: sono $n$ valori, quanti le persone. Il principio dei cassetti da solo si ferma qui.
+@ **The possible values.** With $n$ people the degree goes from $0$ to $n-1$: they are $n$ values, as many as the people. The pigeonhole principle alone stops here.
+---
+**Due valori incompatibili.** Se qualcuno ha $n-1$ amici, è amico di tutti, e nessuno ne ha $0$. I valori $0$ e $n-1$ si escludono a vicenda.
+@ **Two incompatible values.** If someone has $n-1$ friends, they are a friend of everybody, and nobody has $0$. The values $0$ and $n-1$ exclude each other.
+---
+**La conclusione.** I valori presenti sono al più $n-1$ per $n$ persone: due coincidono. $\square$
+@ **The conclusion.** The values present are at most $n-1$ for $n$ people: two coincide. $\square$
+:::
+::: esercizio Tutte le tessere del domino ¦ All the dominoes [avanzato]
+Le tessere del domino portano due numeri da $0$ a $6$, e ci sono tutte le coppie, doppioni compresi: sono $28$. Si possono mettere tutte in fila rispettando la regola che i numeri vicini siano uguali? E togliendo tutte le tessere con il $6$?
+@ Dominoes carry two numbers from $0$ to $6$, and all the pairs are there, doubles included: they are $28$. Can they all be placed in a line respecting the rule that neighbouring numbers are equal? And after removing all the tiles with a $6$?
+>>> soluzione
+**La traduzione.** I numeri sono nodi, le tessere archi. Una fila è un percorso che usa ogni arco una volta. I doppioni sono archi che tornano sullo stesso nodo e contano due nel grado.
+@ **The translation.** The numbers are nodes, the tiles edges. A line is a route that uses every edge once. The doubles are edges that return to the same node and count two in the degree.
+---
+**Da $0$ a $6$.** Ogni numero è unito agli altri sei: grado $6+2=8$, pari. La fila esiste, e si chiude ad anello.
+@ **From $0$ to $6$.** Every number is joined to the other six: degree $6+2=8$, even. The line exists, and closes into a ring.
+---
+**Da $0$ a $5$.** Grado $5+2=7$ per tutti e sei i nodi: troppi dispari, la fila completa è impossibile.
+@ **From $0$ to $5$.** Degree $5+2=7$ for all six nodes: too many odd ones, the complete line is impossible.
+---
+**Quante se ne sistemano.** Togliendo una tessera si aggiustano due nodi. Ne bastano due, per esempio $0$–$1$ e $2$–$3$, per lasciare soltanto due dispari: $21-2=19$ tessere in fila.
+@ **How many can be placed.** Removing one tile fixes two nodes. Two are enough, for example $0$–$1$ and $2$–$3$, to leave only two odd ones: $21-2=19$ tiles in a line.
+:::
+
+# domande
+::: domanda Gradi impossibili ¦ Impossible degrees
+Quale di questi elenchi di gradi è impossibile per qualunque grafo?
+@ Which of these lists of degrees is impossible for any graph?
+(x) $1,2,2,3,3$ | La somma è $11$, dispari, e dovrebbe essere il doppio degli archi.
+@ $1,2,2,3,3$ | The sum is $11$, odd, and it should be twice the edges.
+( ) $2,2,2,2$ | È un quadrato.
+@ $2,2,2,2$ | It is a square.
+( ) $1,1,1,3$ | È una stella con tre raggi.
+@ $1,1,1,3$ | It is a star with three rays.
+:::
+::: domanda Il camion dei rifiuti ¦ The refuse lorry
+Un camion deve percorrere ogni strada una volta e tornare al deposito. La rete è connessa. Che cosa deve valere?
+@ A lorry must travel along every street once and return to the depot. The network is connected. What must hold?
+( ) A ogni incrocio arrivano almeno quattro strade. | Anche un anello di strade, con due per incrocio, va benissimo.
+@ At least four streets arrive at every junction. | Even a ring of streets, with two at each junction, works perfectly.
+(x) A ogni incrocio arriva un numero pari di strade. | Ogni volta che si entra si deve poter uscire.
+@ An even number of streets arrives at every junction. | Every time we enter we must be able to leave.
+( ) Gli incroci con un numero dispari di strade sono esattamente due. | In quel caso il percorso esiste, e finisce lontano dalla partenza.
+@ The junctions with an odd number of streets are exactly two. | In that case the route exists, and ends far from the start.
+:::
+::: domanda Amici popolari ¦ Popular friends
+Perché in media gli amici di una persona hanno più amici di lei?
+@ Why do a person's friends have on average more friends than that person?
+( ) Perché ognuno sottovaluta la propria popolarità. | Il fenomeno sta nei numeri, prima di ogni impressione.
+@ Because everybody underestimates their own popularity. | The phenomenon is in the numbers, before any impression.
+( ) Perché le reti crescono nel tempo. | Accade anche in una rete ferma.
+@ Because networks grow over time. | It happens in a static network too.
+(x) Perché chi ha molti amici compare in molti elenchi di amici. | Contando per amicizie i nodi di grado alto pesano di più.
+@ Because whoever has many friends appears in many lists of friends. | Counting by friendships, nodes of high degree weigh more.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un grafo tiene i legami e dimentica forme, distanze e posizioni.
+@ A graph keeps the links and forgets shapes, distances and positions.
+- La somma dei gradi è il doppio degli archi: i nodi dispari sono sempre in numero pari.
+@ The sum of the degrees is twice the edges: the odd nodes are always even in number.
+- Un percorso su tutti gli archi esiste, in un grafo connesso, quando i nodi dispari sono $0$ o $2$.
+@ A route along all the edges exists, in a connected graph, when the odd nodes are $0$ or $2$.
+- Contare per nodi e contare per amicizie dà medie diverse.
+@ Counting by nodes and counting by friendships gives different means.
+:::
+**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1), [Contare due volte](unit:combinatoria-3).
+@ **Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1), [Counting twice](unit:combinatoria-3).
+**Dopo questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+@ **After this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Per approfondire**: R. Trudeau, *Introduction to Graph Theory*; A.-L. Barabási, *Link. La scienza delle reti*.
+@ **Further reading**: R. Trudeau, *Introduction to Graph Theory*; A.-L. Barabási, *Linked: The New Science of Networks*.

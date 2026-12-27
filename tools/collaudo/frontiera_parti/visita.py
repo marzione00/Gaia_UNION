@@ -31,6 +31,8 @@ LARGO = f"""() => {{
 TESTO = f"""() => {{
     const copia = {PAGINA}.cloneNode(true);
     copia.querySelectorAll('mjx-container,script,style').forEach(x => x.remove());
+    // uno spazio in fondo a ogni pezzo di testo: la fine di uno e l'inizio del seguente non formano parole nuove
+    copia.querySelectorAll('text,li,p,td,th,dt,dd,div,label,button,option,h1,h2,h3,h4').forEach(x => x.append(' '));
     const nomi = [...copia.querySelectorAll('[aria-label]')].map(x => x.getAttribute('aria-label'));
     return [copia.textContent, ...nomi].join(' \\n ');
 }}"""

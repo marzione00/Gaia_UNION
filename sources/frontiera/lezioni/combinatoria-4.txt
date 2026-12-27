@@ -1,0 +1,301 @@
+unit: combinatoria-4
+titolo: Password, mani di carte, reti ¦ Passwords, card hands, networks
+sottotitolo: Il contare al lavoro: quanto è rara una mano, quanto costa una regola, come provare dieci opzioni con sei collaudi ¦ Counting at work: how rare a hand is, how much a rule costs, how to test ten options with six trials
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Provare tutto è impossibile ¦ Testing everything is impossible
+Un programma ha dieci opzioni, ciascuna attiva o spenta. I guasti nascono quasi sempre dall'incontro di **due** opzioni. Per provare tutte le configurazioni servono $1024$ collaudi. Quanti ne bastano per vedere almeno una volta ogni combinazione di ogni coppia di opzioni?
+@ A program has ten options, each on or off. Faults almost always arise from the encounter of **two** options. Testing all the configurations takes $1024$ trials. How many are enough to see every combination of every pair of options at least once?
+:::
+Ne bastano **sei**. Ogni collaudo prova in un colpo solo tutte le $45$ coppie di opzioni, e scegliendo bene i sei si coprono tutti e $180$ gli incontri possibili. Trovare la scelta è un problema di combinatoria, e alla fine della lezione si saprà perché sei bastano e perché l'undicesima opzione ne vorrebbe un settimo. Lo stesso arsenale misura la rarità di una mano di poker, il prezzo di una regola sulle password, le dimensioni di una rete.
+@ **Six** are enough. Every trial tests in one stroke all the $45$ pairs of options, and by choosing the six well all the $180$ possible encounters are covered. Finding the choice is a problem of combinatorics, and at the end of the lesson we shall know why six are enough and why an eleventh option would require a seventh. The same arsenal measures the rarity of a poker hand, the price of a rule on passwords, the size of a network.
+
+# idea
+::: idea La probabilità come rapporto fra due conteggi ¦ Probability as a ratio of two counts
+Quando tutti gli esiti sono ugualmente possibili, la probabilità di un evento è il numero di esiti favorevoli diviso il numero totale. Il lavoro è tutto nel contare due volte **con lo stesso criterio**: se nel totale l'ordine è ignorato, va ignorato anche sopra la linea di frazione.
+@ When all outcomes are equally possible, the probability of an event is the number of favourable outcomes divided by the total number. The work is all in counting twice **by the same criterion**: if the order is ignored in the total, it must be ignored above the fraction line too.
+:::
+Pesare due sacchi con la stessa bilancia dà un confronto giusto anche se la bilancia è starata. Contare i due insiemi con ordine, o entrambi senza, dà lo stesso rapporto. Pesarli con due bilance diverse no.
+@ Weighing two sacks on the same scales gives a fair comparison even if the scales are badly calibrated. Counting both sets with order, or both without, gives the same ratio. Weighing them on two different scales does not.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il rapporto è una probabilità soltanto se gli esiti contati sono ugualmente possibili. Le mani di carte lo sono; le undici somme di due dadi no.
+@ The ratio is a probability only if the outcomes counted are equally possible. Card hands are; the eleven sums of two dice are not.
+- Un conteggio misura le possibilità, e tace sulle abitudini. Le password permesse sono molte, quelle che le persone scelgono davvero sono poche.
+@ A count measures possibilities, and is silent about habits. The permitted passwords are many, those that people actually choose are few.
+
+# esperimento
+::: previsione Il colore e la scala ¦ The flush and the straight
+A poker, con cinque carte da un mazzo di $52$, un **colore** (cinque carte dello stesso seme) batte una **scala** (cinque valori consecutivi). Per quale motivo?
+@ In poker, with five cards from a deck of $52$, a **flush** (five cards of the same suit) beats a **straight** (five consecutive values). For what reason?
+( ) È una convenzione.
+@ It is a convention.
+(x) Il colore è circa due volte più raro.
+@ The flush is about twice as rare.
+( ) Il colore è dieci volte più raro.
+@ The flush is ten times rarer.
+( ) Hanno la stessa frequenza, e si decise a sorte.
+@ They have the same frequency, and it was decided by lot.
+>>> esito
+I colori sono $4\binom{13}5-40=5108$, le scale $10\cdot4^5-40=10\,200$; i $40$ casi tolti sono le scale tutte di un seme, che contano a parte. La classifica del poker segue la rarità, ed è stata verificata contando.
+@ The flushes are $4\binom{13}5-40=5108$, the straights $10\cdot4^5-40=10\,200$; the $40$ cases removed are the straights all of one suit, which count separately. The poker ranking follows rarity, and it has been verified by counting.
+:::
+::: laboratorio contare
+{"vista":"insiemi","scelte":[{"nome":"⟦password in miniatura¦miniature passwords⟧","quanti":[625,625,1296,16,81,81,0],"nomi":["⟦senza minuscole¦no lower case⟧","⟦senza maiuscole¦no upper case⟧","⟦senza cifre¦no digits⟧"]},{"nome":"⟦porte aperte in una rete¦open ports in a network⟧","quanti":[120,90,60,40,25,20,12],"nomi":["⟦porta 80¦port 80⟧","⟦porta 443¦port 443⟧","⟦porta 22¦port 22⟧"]}]}
+---
+Nel primo esempio le password hanno $4$ simboli presi da $\{a,b,c,A,B,C,1,2\}$, e in tutto sono $8^4=4096$. I cerchi raccolgono quelle da **scartare**. Quante restano, se la regola chiede almeno una minuscola, una maiuscola e una cifra? Perché il centro è vuoto?
+@ In the first example the passwords have $4$ symbols taken from $\{a,b,c,A,B,C,1,2\}$, and in all they are $8^4=4096$. The circles gather those to be **discarded**. How many remain, if the rule requires at least one lower-case letter, one upper-case letter and one digit? Why is the centre empty?
+:::
+Le password scartate sono $2368$, quelle ammesse $1728$: la regola elimina più di metà delle possibilità. Il centro è vuoto perché una password senza minuscole, maiuscole e cifre sarebbe senza simboli. Con password più lunghe e alfabeti veri il prezzo della regola cala, e fra poco lo si calcola.
+@ The discarded passwords are $2368$, the accepted ones $1728$: the rule eliminates more than half of the possibilities. The centre is empty because a password without lower case, upper case and digits would have no symbols. With longer passwords and real alphabets the price of the rule falls, and shortly we calculate it.
+
+# formalismo
+::: legge Le mani di cinque carte ¦ The hands of five cards
+Le mani possibili sono $\binom{52}5=2\,598\,960$, tutte ugualmente probabili. Ogni tipo si costruisce scegliendo prima i valori, poi i semi.
+@ The possible hands are $\binom{52}5=2\,598\,960$, all equally probable. Every type is built by choosing first the values, then the suits.
+:::
+| Mano | Conteggio | Quante | Frequenza |
+@ | Hand | Count | How many | Frequency |
+|---|---|---|---|
+| scala di un solo seme | $10\cdot4$ | $40$ | $0{,}0015\%$ |
+@ | straight flush | $10\cdot4$ | $40$ | $0.0015\%$ |
+| poker | $13\cdot48$ | $624$ | $0{,}024\%$ |
+@ | four of a kind | $13\cdot48$ | $624$ | $0.024\%$ |
+| full | $13\binom43\cdot12\binom42$ | $3744$ | $0{,}14\%$ |
+@ | full house | $13\binom43\cdot12\binom42$ | $3744$ | $0.14\%$ |
+| colore | $4\binom{13}5-40$ | $5108$ | $0{,}20\%$ |
+@ | flush | $4\binom{13}5-40$ | $5108$ | $0.20\%$ |
+| scala | $10\cdot4^5-40$ | $10\,200$ | $0{,}39\%$ |
+@ | straight | $10\cdot4^5-40$ | $10\,200$ | $0.39\%$ |
+| tris | $13\binom43\binom{12}2\cdot4^2$ | $54\,912$ | $2{,}1\%$ |
+@ | three of a kind | $13\binom43\binom{12}2\cdot4^2$ | $54\,912$ | $2.1\%$ |
+| doppia coppia | $\binom{13}2\binom42^2\cdot44$ | $123\,552$ | $4{,}8\%$ |
+@ | two pairs | $\binom{13}2\binom42^2\cdot44$ | $123\,552$ | $4.8\%$ |
+| coppia | $13\binom42\binom{12}3\cdot4^3$ | $1\,098\,240$ | $42\%$ |
+@ | one pair | $13\binom42\binom{12}3\cdot4^3$ | $1\,098\,240$ | $42\%$ |
+| niente | il resto | $1\,302\,540$ | $50\%$ |
+@ | nothing | the rest | $1\,302\,540$ | $50\%$ |
+La doppia coppia merita attenzione: i due valori delle coppie si scelgono insieme, $\binom{13}2$, perché hanno lo stesso ruolo. Nel full i ruoli sono diversi, e si scrive $13\cdot12$.
+@ Two pairs deserve attention: the two values of the pairs are chosen together, $\binom{13}2$, because they have the same role. In the full house the roles are different, and we write $13\cdot12$.
+**Campioni senza rimpiazzo.** Lo stesso schema vale per ogni estrazione. Da $N$ oggetti, $K$ dei quali speciali, se ne prendono $n$. La probabilità di averne esattamente $k$ speciali è $\dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}$: si contano separatamente gli speciali e gli altri.
+@ **Samples without replacement.** The same scheme holds for every draw. From $N$ objects, $K$ of which are special, we take $n$. The probability of having exactly $k$ special ones is $\dfrac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}$: count the special ones and the others separately.
+Torniamo ai collaudi. Si scrivono come righe di una tabella, con una colonna per opzione. La richiesta è che, prese due colonne qualsiasi, fra le righe compaiano tutti e quattro gli incontri $00,01,10,11$.
+@ Back to the trials. They are written as rows of a table, with one column per option. The requirement is that, for any two columns, all four encounters $00,01,10,11$ appear among the rows.
+::: lettura Sei collaudi, dieci opzioni ¦ Six trials, ten options
+{{fig:collaudi}}
+---
+$$\parte{z}{\text{⟦riga di zeri¦row of zeros⟧}}\;+\;\parte{c}{\binom53=10}\;\text{⟦colonne con tre 1 su cinque righe¦columns with three 1s over five rows⟧}$$
+[z] $00$ : la prima riga, tutta spenta, copre l'incontro $00$ di ogni coppia
+@ the first row, all off, covers the encounter $00$ of every pair
+[c] $\binom53$ : ogni colonna accende tre delle altre cinque righe, e le scelte possibili sono dieci
+@ every column lights three of the other five rows, and the possible choices are ten
+[u] $11$ : due terne prese da cinque righe hanno sempre una riga in comune, perché $3+3>5$
+@ two triples taken from five rows always have a row in common, because $3+3>5$
+:::
+Due colonne diverse hanno terne diverse, della stessa grandezza: ciascuna ha una riga che manca all'altra, e così compaiono $01$ e $10$. Tutto il resto è contare. Con $n$ collaudi la stessa costruzione regge fino a $\binom{n-1}{\lceil n/2\rceil}$ opzioni: $10$ con sei, $35$ con otto, $126$ con dieci. I collaudi crescono come il logaritmo delle opzioni.
+@ Two different columns have different triples, of the same size: each has a row that the other lacks, and so $01$ and $10$ appear. Everything else is counting. With $n$ trials the same construction holds up to $\binom{n-1}{\lceil n/2\rceil}$ options: $10$ with six, $35$ with eight, $126$ with ten. The trials grow like the logarithm of the options.
+**Reti.** Fra $n$ computer i collegamenti diretti possibili sono $\binom n2$, e ogni sottoinsieme di collegamenti è una rete diversa: $2^{\binom n2}$. Con $5$ nodi sono $1024$, con $10$ più di $35$ mila miliardi. Un indirizzo Internet della versione $4$ ha $32$ bit; se i primi $24$ sono fissati, i nodi si distinguono con gli ultimi $8$: $2^8=256$ indirizzi, due dei quali riservati.
+@ **Networks.** Among $n$ computers the possible direct links are $\binom n2$, and every subset of links is a different network: $2^{\binom n2}$. With $5$ nodes they are $1024$, with $10$ more than $35$ trillion. A version $4$ Internet address has $32$ bits; if the first $24$ are fixed, the nodes are distinguished by the last $8$: $2^8=256$ addresses, two of which are reserved.
+::: approfondimento Un mazzo mai visto prima ¦ A deck never seen before
+Gli ordinamenti di un mazzo di $52$ carte sono $52!$, circa $8\cdot10^{67}$. Se dall'origine dell'universo dieci miliardi di persone avessero mescolato un mazzo al secondo, avrebbero visto circa $4\cdot10^{27}$ ordinamenti, una parte del tutto trascurabile. Un mazzo ben mescolato è quindi, quasi certamente, in un ordine mai esistito. «Ben mescolato» è la parola delicata. Persi Diaconis, matematico e illusionista, studiò con David Bayer il mescolamento usuale, quello che divide il mazzo in due e lo intreccia. Dopo una mescolata gli ordini raggiungibili sono soltanto $2^{52}-52$, una goccia nel mare. Il loro calcolo mostrò che servono circa sette mescolate perché il mazzo diventi quasi uniforme, e che il passaggio dall'ordine al disordine avviene in modo brusco. Anche qui il ragionamento comincia contando: quanti ordini si possono raggiungere, e in quanti modi ciascuno.
+@ The orderings of a deck of $52$ cards are $52!$, about $8\cdot10^{67}$. If since the origin of the universe ten billion people had shuffled one deck per second, they would have seen about $4\cdot10^{27}$ orderings, an entirely negligible part. A well-shuffled deck is therefore, almost certainly, in an order that has never existed. "Well shuffled" is the delicate expression. Persi Diaconis, a mathematician and magician, studied with David Bayer the usual shuffle, the one that divides the deck in two and interleaves it. After one shuffle the reachable orders are only $2^{52}-52$, a drop in the ocean. Their calculation showed that about seven shuffles are needed for the deck to become almost uniform, and that the passage from order to disorder happens abruptly. Here too the reasoning begins by counting: how many orders can be reached, and in how many ways each.
+:::
+
+# dimostrazione
+**La costruzione dei collaudi funziona.** Siano $X$ e $Y$ due terne diverse di righe fra $2,\dots,6$. *Incontro $11$*: $|X\cap Y|=|X|+|Y|-|X\cup Y|\ge3+3-5=1$. *Incontri $10$ e $01$*: se $X\subseteq Y$, avendo la stessa grandezza sarebbero uguali; quindi c'è una riga in $X$ e fuori da $Y$, e per simmetria una in $Y$ e fuori da $X$. *Incontro $00$*: la prima riga. $\square$
+@ **The construction of the trials works.** Let $X$ and $Y$ be two different triples of rows among $2,\dots,6$. *Encounter $11$*: $|X\cap Y|=|X|+|Y|-|X\cup Y|\ge3+3-5=1$. *Encounters $10$ and $01$*: if $X\subseteq Y$, having the same size they would be equal; so there is a row in $X$ and outside $Y$, and by symmetry one in $Y$ and outside $X$. *Encounter $00$*: the first row. $\square$
+**Perché dieci sia il massimo** è un teorema più profondo, legato a un risultato di Erdős, Ko e Rado: in un insieme di $5$ elementi una famiglia di sottoinsiemi che si incontrano sempre a due a due, e nessuno dei quali ne contiene un altro, ne ha al più $\binom53$. Qui lo si accetta.
+@ **Why ten is the maximum** is a deeper theorem, linked to a result of Erdős, Ko and Rado: in a set of $5$ elements a family of subsets that always meet in pairs, none of which contains another, has at most $\binom53$ of them. Here we accept it.
+
+# esempi
+::: esempio Quanto costa una regola ¦ How much a rule costs
+Password di $8$ caratteri fra $26$ minuscole, $26$ maiuscole e $10$ cifre, con almeno un carattere per tipo.
+@ Passwords of $8$ characters from $26$ lower-case letters, $26$ upper-case letters and $10$ digits, with at least one character of each type.
+**Tutte.** $62^8\approx2{,}18\cdot10^{14}$.
+@ **All.** $62^8\approx2.18\cdot10^{14}$.
+**Quelle ammesse.** $62^8-2\cdot36^8-52^8+10^8+2\cdot26^8\approx1{,}60\cdot10^{14}$, il $73\%$.
+@ **The accepted ones.** $62^8-2\cdot36^8-52^8+10^8+2\cdot26^8\approx1.60\cdot10^{14}$, $73\%$.
+**Il bilancio.** Per password scelte a caso la regola toglie circa mezzo bit di sicurezza, $\log_2 0{,}73\approx-0{,}45$. Ne aggiunge quando le persone, lasciate libere, userebbero soltanto minuscole. Un carattere in più vale quasi sei bit.
+@ **The balance.** For passwords chosen at random the rule removes about half a bit of security, $\log_2 0.73\approx-0.45$. It adds some when people, left free, would use only lower-case letters. One extra character is worth almost six bits.
+:::
+::: esempio Un controllo a campione ¦ A sample inspection
+In una partita di $100$ pezzi $5$ sono difettosi. Se ne controllano $10$ a caso. Con quale probabilità passano tutti?
+@ In a batch of $100$ pieces $5$ are defective. $10$ are checked at random. With what probability do they all pass?
+**Il rapporto.** $\binom{95}{10}/\binom{100}{10}$.
+@ **The ratio.** $\binom{95}{10}/\binom{100}{10}$.
+**Il conto comodo.** Si guarda dove finiscono i difettosi: $\tfrac{90\cdot89\cdot88\cdot87\cdot86}{100\cdot99\cdot98\cdot97\cdot96}\approx0{,}584$.
+@ **The convenient count.** Look at where the defective ones end up: $\tfrac{90\cdot89\cdot88\cdot87\cdot86}{100\cdot99\cdot98\cdot97\cdot96}\approx0.584$.
+**La lettura.** Più di metà delle volte il campione è pulito e la partita no. Per scendere sotto il $10\%$ servono $37$ controlli.
+@ **The reading.** More than half of the time the sample is clean and the batch is not. To go below $10\%$ takes $37$ checks.
+:::
+::: esempio Sei numeri su novanta ¦ Six numbers out of ninety
+Una combinazione di sei numeri fra $1$ e $90$.
+@ A combination of six numbers between $1$ and $90$.
+**Quante.** $\binom{90}6=622\,614\,630$.
+@ **How many.** $\binom{90}6=622\,614\,630$.
+**In concreto.** Giocandone mille diverse all'anno, servirebbero in media centinaia di migliaia di anni.
+@ **In concrete terms.** Playing a thousand different ones a year, it would take hundreds of thousands of years on average.
+**Combinazioni «strane».** $1,2,3,4,5,6$ ha la stessa probabilità di ogni altra. Sembra più rara perché la si confronta con «una qualsiasi disordinata», che è un insieme enorme.
+@ **"Strange" combinations.** $1,2,3,4,5,6$ has the same probability as any other. It seems rarer because we compare it with "any disordered one", which is an enormous set.
+:::
+Il programma costruisce i sei collaudi e controlla tutte le coppie, poi conta le mani di poker per valori, senza elencare due milioni e mezzo di casi.
+@ The program builds the six trials and checks all the pairs, then counts the poker hands by values, without listing two and a half million cases.
+```python Collaudi e mani di carte ¦ Trials and card hands
+from collections import Counter
+from itertools import combinations, combinations_with_replacement
+from math import comb, prod
+
+⟦colonne¦columns⟧ = [[0] + [int(r in t) for r in range(5)] for t in combinations(range(5), 3)]
+⟦righe¦rows⟧ = list(zip(*⟦colonne¦columns⟧))
+print(*("".join(map(str, r)) for r in ⟦righe¦rows⟧))
+print("⟦coppie coperte¦pairs covered⟧:", all(len(set(zip(a, b))) == 4 for a, b in combinations(⟦colonne¦columns⟧, 2)))
+
+⟦mani¦hands⟧ = Counter()
+for ⟦valori¦values⟧ in combinations_with_replacement(range(13), 5):
+    m = Counter(⟦valori¦values⟧).values()
+    if max(m) <= 4:
+        ⟦mani¦hands⟧[tuple(sorted(m, reverse=True))] += prod(comb(4, k) for k in m)
+for ⟦forma, quante¦shape, count⟧ in sorted(⟦mani¦hands⟧.items(), key=lambda x: x[1]):
+    print(⟦forma, quante¦shape, count⟧, f"{⟦quante¦count⟧ / comb(52, 5):.4%}")
+>>> uscita
+0000000000 1111110000 1110001110 1001101101 0101011011 0010110111
+⟦coppie coperte: True¦pairs covered: True⟧
+(4, 1) 624 0.0240%
+(3, 2) 3744 0.1441%
+(3, 1, 1) 54912 2.1128%
+(2, 2, 1) 123552 4.7539%
+(2, 1, 1, 1) 1098240 42.2569%
+(1, 1, 1, 1, 1) 1317888 50.7083%
+```
+L'ultima riga raccoglie le mani con cinque valori diversi: niente, scale, colori e scale di un seme, $1\,302\,540+10\,200+5108+40=1\,317\,888$.
+@ The last line gathers the hands with five different values: nothing, straights, flushes and straight flushes, $1\,302\,540+10\,200+5108+40=1\,317\,888$.
+
+# errori
+::: errore Usare criteri diversi sopra e sotto ¦ Using different criteria above and below
+Due assi in due carte: $\tfrac{4\cdot3}{\binom{52}2}$ mette file sopra e gruppi sotto, e raddoppia la probabilità. I rapporti corretti sono $\tfrac{4\cdot3}{52\cdot51}$ e $\tfrac{\binom42}{\binom{52}2}$, entrambi $\tfrac1{221}$.
+@ Two aces in two cards: $\tfrac{4\cdot3}{\binom{52}2}$ puts lines above and groups below, and doubles the probability. The correct ratios are $\tfrac{4\cdot3}{52\cdot51}$ and $\tfrac{\binom42}{\binom{52}2}$, both $\tfrac1{221}$.
+:::
+::: errore Credere che un numero «in ritardo» sia più probabile ¦ Believing that an "overdue" number is more probable
+Ogni estrazione riparte da capo. Le combinazioni possibili sono le stesse di ieri, e l'urna è senza memoria.
+@ Every draw starts afresh. The possible combinations are the same as yesterday, and the urn has no memory.
+:::
+::: errore Prendere «tutte le coppie» per «tutti i casi» ¦ Taking "all the pairs" for "all the cases"
+Sei collaudi scoprono i guasti dovuti a una o due opzioni. Un guasto che ne richiede tre insieme può sfuggire, e per cercarlo servono tabelle più lunghe.
+@ Six trials discover the faults due to one or two options. A fault that requires three together may escape, and to look for it longer tables are needed.
+:::
+
+# esercizi
+::: esercizio Mani con gli assi ¦ Hands with aces [base]
+Su cinque carte da un mazzo di $52$, con quale probabilità si ha almeno un asso? E con quale esattamente due?
+@ With five cards from a deck of $52$, with what probability is there at least one ace? And with what exactly two?
+>>> soluzione
+**Almeno uno.** $1-\binom{48}5/\binom{52}5=1-\tfrac{1\,712\,304}{2\,598\,960}\approx0{,}341$.
+@ **At least one.** $1-\binom{48}5/\binom{52}5=1-\tfrac{1\,712\,304}{2\,598\,960}\approx0.341$.
+---
+**Esattamente due.** $\binom42\binom{48}3/\binom{52}5=\tfrac{6\cdot17\,296}{2\,598\,960}\approx0{,}040$.
+@ **Exactly two.** $\binom42\binom{48}3/\binom{52}5=\tfrac{6\cdot17\,296}{2\,598\,960}\approx0.040$.
+:::
+::: esercizio Indirizzi ¦ Addresses [base]
+In una rete con i primi $20$ bit fissati su $32$, quanti indirizzi restano? In quante sottoreti da $256$ indirizzi si può dividere?
+@ In a network with the first $20$ bits fixed out of $32$, how many addresses remain? Into how many subnets of $256$ addresses can it be divided?
+>>> soluzione
+**Gli indirizzi.** $2^{12}=4096$.
+@ **The addresses.** $2^{12}=4096$.
+---
+**Le sottoreti.** Una sottorete usa $8$ bit; ne restano $4$ per distinguerle: $2^4=16$, e infatti $16\cdot256=4096$.
+@ **The subnets.** A subnet uses $8$ bits; $4$ remain to distinguish them: $2^4=16$, and indeed $16\cdot256=4096$.
+:::
+::: esercizio Un tris servito ¦ Three of a kind dealt [medio]
+Giustifica il conteggio del tris, $13\binom43\binom{12}2\cdot4^2$. Perché scrivere $13\binom43\cdot48\cdot44$ è sbagliato, e di quanto?
+@ Justify the count of three of a kind, $13\binom43\binom{12}2\cdot4^2$. Why is writing $13\binom43\cdot48\cdot44$ wrong, and by how much?
+>>> soluzione
+**La costruzione.** Il valore del tris, $13$; i suoi semi, $\binom43$; due altri valori diversi, $\binom{12}2$; un seme per ciascuno, $4^2$.
+@ **The construction.** The value of the three, $13$; its suits, $\binom43$; two other different values, $\binom{12}2$; a suit for each, $4^2$.
+---
+**L'errore.** $48\cdot44$ sceglie le ultime due carte in ordine, e ogni mano esce due volte: $109\,824$, il doppio.
+@ **The mistake.** $48\cdot44$ chooses the last two cards in order, and every hand comes out twice: $109\,824$, double.
+---
+**Perché $44$ e non $47$.** La seconda carta sciolta deve evitare anche il valore della prima, altrimenti si ha un full.
+@ **Why $44$ rather than $47$.** The second loose card must also avoid the value of the first, otherwise we have a full house.
+:::
+::: esercizio Quante reti collegate a un centro ¦ How many networks linked to a hub [medio]
+Fra $6$ computer, quanti insiemi di collegamenti ci sono in tutto? In quanti un computer fissato è collegato a tutti gli altri? In quanti è isolato?
+@ Among $6$ computers, how many sets of links are there in all? In how many is a fixed computer linked to all the others? In how many is it isolated?
+>>> soluzione
+**In tutto.** $\binom62=15$ collegamenti possibili, $2^{15}=32\,768$ reti.
+@ **In all.** $\binom62=15$ possible links, $2^{15}=32\,768$ networks.
+---
+**Collegato a tutti.** I suoi $5$ collegamenti sono fissati, gli altri $10$ liberi: $1024$.
+@ **Linked to all.** Its $5$ links are fixed, the other $10$ free: $1024$.
+---
+**Isolato.** Anche qui cinque sono fissati, tutti assenti: $1024$. Ogni rete del primo tipo ha la sua gemella nel secondo.
+@ **Isolated.** Here too five are fixed, all absent: $1024$. Every network of the first type has its twin in the second.
+:::
+::: esercizio Quattro collaudi ¦ Four trials [avanzato]
+Costruisci $4$ collaudi che coprano tutti gli incontri di coppie fra $3$ opzioni. Poi dimostra che meno di $4$ è impossibile, e che con $4$ le opzioni sono al più $3$.
+@ Build $4$ trials that cover all the encounters of pairs among $3$ options. Then prove that fewer than $4$ is impossible, and that with $4$ the options are at most $3$.
+>>> soluzione
+**La costruzione.** Righe $000$, $011$, $101$, $110$: la terza cifra è lo $\oplus$ delle prime due. In ogni coppia di colonne i quattro incontri compaiono una volta.
+@ **The construction.** Rows $000$, $011$, $101$, $110$: the third digit is the $\oplus$ of the first two. In every pair of columns the four encounters appear once.
+---
+**Meno di quattro.** Una coppia di opzioni ha quattro incontri, e ogni collaudo ne mostra uno.
+@ **Fewer than four.** A pair of options has four encounters, and every trial shows one.
+---
+**Al più tre.** Con $4$ righe ogni incontro compare esattamente una volta, quindi ogni colonna ha due $0$ e due $1$. Scambiando $0$ e $1$ in una colonna la richiesta resta soddisfatta: si può supporre che la prima riga sia di zeri.
+@ **At most three.** With $4$ rows every encounter appears exactly once, so every column has two $0$s and two $1$s. Swapping $0$ and $1$ in a column the requirement remains satisfied: we may suppose that the first row is all zeros.
+---
+**La conclusione.** Ogni colonna sceglie dove mettere due $1$ fra tre righe: $\binom32=3$ modi, e due colonne uguali sono vietate. $\square$
+@ **The conclusion.** Every column chooses where to put two $1$s among three rows: $\binom32=3$ ways, and two equal columns are forbidden. $\square$
+:::
+
+# domande
+::: domanda Esiti ugualmente possibili ¦ Equally possible outcomes
+Con due dadi le somme possibili sono undici, da $2$ a $12$. Perché la probabilità di $7$ è diversa da $\tfrac1{11}$?
+@ With two dice the possible sums are eleven, from $2$ to $12$. Why is the probability of $7$ different from $\tfrac1{11}$?
+(x) Le somme hanno un numero diverso di coppie che le producono. | Il $7$ ne ha sei su $36$.
+@ The sums have a different number of pairs that produce them. | $7$ has six out of $36$.
+( ) I dadi sono imperfetti. | Il ragionamento vale per dadi perfetti.
+@ Dice are imperfect. | The argument holds for perfect dice.
+( ) Il $7$ sta in mezzo, e i valori centrali escono sempre di più. | È vero qui, e la ragione sta nel conteggio delle coppie.
+@ $7$ is in the middle, and central values always come out more. | It is true here, and the reason lies in the count of the pairs.
+:::
+::: domanda Una regola in più ¦ One more rule
+Un sito vieta le password che contengono lettere ripetute. Per password scelte a caso, le possibilità:
+@ A site forbids passwords that contain repeated letters. For passwords chosen at random, the possibilities:
+( ) Aumentano, perché la regola le rende più varie. | La varietà di una singola password è un'altra cosa dal loro numero.
+@ Increase, because the rule makes them more varied. | The variety of a single password is another matter from their number.
+( ) Restano uguali. | Alcune erano ammesse e ora sono escluse.
+@ Stay the same. | Some were accepted and are now excluded.
+(x) Diminuiscono. | Ogni divieto toglie elementi all'insieme.
+@ Decrease. | Every prohibition removes elements from the set.
+:::
+::: domanda Quanti collaudi ¦ How many trials
+Con otto collaudi la costruzione della lezione copre le coppie fra al più:
+@ With eight trials the construction of the lesson covers the pairs among at most:
+( ) $28$ opzioni | È $\binom82$, il numero di coppie fra otto righe.
+@ $28$ options | It is $\binom82$, the number of pairs among eight rows.
+(x) $35$ opzioni | $\binom74$: quattro $1$ scelti fra le sette righe dopo la prima.
+@ $35$ options | $\binom74$: four $1$s chosen among the seven rows after the first.
+( ) $256$ opzioni | $2^8$ conta tutte le colonne possibili, e molte coppie fallirebbero.
+@ $256$ options | $2^8$ counts all the possible columns, and many pairs would fail.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con esiti ugualmente possibili la probabilità è un rapporto fra conteggi fatti con lo stesso criterio.
+@ With equally possible outcomes probability is a ratio of counts made by the same criterion.
+- Una mano si costruisce scegliendo prima i valori, poi i semi; ruoli uguali si scelgono insieme.
+@ A hand is built by choosing first the values, then the suits; equal roles are chosen together.
+- Una regola sulle password toglie possibilità; un carattere in più ne aggiunge molte.
+@ A rule on passwords removes possibilities; an extra character adds many.
+- Per coprire tutte le coppie bastano pochi collaudi: crescono come un logaritmo.
+@ To cover all the pairs few trials are enough: they grow like a logarithm.
+:::
+**Prima di questa lezione**: [Contare due volte](unit:combinatoria-3).
+@ **Before this lesson**: [Counting twice](unit:combinatoria-3).
+**Dopo questa lezione**: [Code, copie, collisioni](unit:variabili-discrete-4), [Password, modelli, canali](unit:entropia-e-informazione-4).
+@ **After this lesson**: [Queues, copies, collisions](unit:variabili-discrete-4), [Passwords, models, channels](unit:entropia-e-informazione-4).
+**Per approfondire**: D. R. Kuhn, R. Kacker e Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer e P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.
+@ **Further reading**: D. R. Kuhn, R. Kacker and Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer and P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.
