@@ -25,8 +25,8 @@ export function apri(q) {
             'div',
             { class: 'lab-tre-colonne' },
             el('div', {}, el('p', { class: 'nome-filo' }, 'programma'), fonte.nodo),
-            el('div', {}, el('p', { class: 'nome-filo' }, 'istruzioni'), macchina.nodo),
-            el('div', {}, el('p', { class: 'nome-filo' }, 'pila'), pila)
+            el('div', { class: 'colonna-codice' }, el('p', { class: 'nome-filo' }, 'istruzioni'), macchina.nodo),
+            el('div', { class: 'colonna-pila' }, el('p', { class: 'nome-filo' }, 'pila'), pila)
         ),
         'sotto'
     );

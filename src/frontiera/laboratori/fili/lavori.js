@@ -46,7 +46,7 @@ export function apri(q) {
                 ['lavoro in tutto', String(R.lavoro)],
                 ['cammino più lungo', `${R.cammino} (${R.critico.join(', ')})`],
                 ['tempo', String(R.fine)],
-                ['più veloce di', `${numero(R.lavoro / R.fine)} volte`]
+                ['più veloce di', R.lavoro === R.fine ? '1 volta' : `${numero(R.lavoro / R.fine)} volte`]
             ]);
             return {
                 figura: [

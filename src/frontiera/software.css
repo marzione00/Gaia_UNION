@@ -213,7 +213,12 @@
 /* più fili */
 .lab-fili-righe {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    font:
+        14px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(150px, var(--riga, 0px))), 1fr));
     gap: 14px;
 }
 .lab-fili .filo {
@@ -228,7 +233,10 @@
 }
 .libro .nome-filo {
     margin: 0 0 5px;
-    font-weight: 600;
+    font:
+        600 16px/1.5 Inter,
+        system-ui,
+        sans-serif;
     color: var(--f);
 }
 .lab-fili .filo .lab-codice li.qui {
@@ -288,6 +296,9 @@
 .lab table.tabella-finali :is(th, td) {
     padding: 5px 9px;
     text-align: left;
+}
+.lab table.tabella-finali td {
+    white-space: normal;
 }
 .lab table.tabella-finali tr.qui td {
     background: #1c4433;
@@ -476,10 +487,25 @@
     fill: #eef2f8;
     text-anchor: middle;
 }
+/* il programma accanto alle istruzioni e alla pila, oppure sopra quando lo spazio manca */
 .lab-tre-colonne {
-    display: grid;
-    grid-template-columns: 1.2fr 1.3fr 0.6fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 14px;
+}
+.lab-tre-colonne > div {
+    flex: 1 1 300px;
+}
+.lab-tre-colonne > .colonna-codice {
+    flex: 1 1 230px;
+}
+.lab-tre-colonne > .colonna-pila {
+    flex: 0 1 110px;
+}
+.libro .lab-tre-colonne .lab-pila {
+    position: sticky;
+    top: 12px;
+    min-height: 168px;
 }
 .lab-tre-colonne > div,
 .lab-due-colonne > div {
@@ -589,21 +615,19 @@
     text-anchor: middle;
 }
 @media (max-width: 560px) {
-    .lab-tre-colonne {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+    .lab-tre-colonne > .colonna-codice {
+        flex-basis: 180px;
     }
-    .lab-tre-colonne > :first-child {
-        grid-column: 1 / -1;
+    .lab-tre-colonne > .colonna-pila {
+        flex-basis: 72px;
+    }
+    .lab-tre-colonne .nota-riga {
+        padding-left: 6px;
     }
 }
 /* prove, versioni, parti */
-.lab-due-colonne.larga-la-prima {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-}
-@media (max-width: 760px) {
-    .lab-due-colonne.larga-la-prima {
-        grid-template-columns: minmax(0, 1fr);
-    }
+.lab-due-colonne.larghe {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 }
 .libro .lab-prove {
     list-style: none;

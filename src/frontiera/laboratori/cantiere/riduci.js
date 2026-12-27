@@ -28,7 +28,8 @@ export function apri(q) {
     const P = q.passi({ ritmo: 650, nome: 'Tentativi di riduzione' }),
         C = codice('Funzione da provare'),
         detta = el('p', { class: 'lab-proprieta' });
-    q.aggiungi(el('div', { class: 'lab-due-colonne' }, C.nodo, detta), 'sotto');
+    q.aggiungi(detta, 'sotto');
+    q.aggiungi(C.nodo, 'sotto');
     q.comandi.append(
         pulsante('Tira altri casi', () => {
             seme++;

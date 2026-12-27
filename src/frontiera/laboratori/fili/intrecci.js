@@ -65,6 +65,8 @@ export function apri(q) {
             };
         });
         colonne.forEach(c => c.nodo.append(c.suoi));
+        // due fili stanno affiancati se le loro righe entrano per intero
+        fila.style.setProperty('--riga', `${Math.max(...M.fili.flat().map(r => r.testo.length)) + 7}ch`);
         fila.replaceChildren(...colonne.map(c => c.nodo));
         tasti.replaceChildren(
             ...M.fili.map((_, k) =>

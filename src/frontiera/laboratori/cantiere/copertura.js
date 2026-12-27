@@ -50,7 +50,7 @@ export function apri(q) {
     q.aggiungi(
         el(
             'div',
-            { class: 'lab-due-colonne larga-la-prima' },
+            { class: 'lab-due-colonne larghe' },
             el('div', {}, C.nodo),
             el(
                 'div',
