@@ -395,6 +395,52 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | origine mobile | rolling origin |
 | metodo ingenuo | naive method |
 
+## Apprendimento automatico
+
+| Italiano | Inglese |
+|---|---|
+| imparare dai dati, regola | to learn from data, rule |
+| dati visti, dati nuovi | data seen, new data |
+| rischio visto, rischio vero | seen risk, true risk |
+| perdita | loss |
+| sovradattamento, sottoadattamento | overfitting, underfitting |
+| distorsione, varianza, rumore | bias, variance, noise |
+| manopola, freno | knob, brake |
+| validazione incrociata, parti | cross-validation, parts |
+| fuga di informazione | information leak |
+| vicini | neighbours |
+| regressione logistica, punteggio | logistic regression, score |
+| quote | odds |
+| sorpresa media | mean surprise |
+| soglia, richiamo, precisione | threshold, recall, precision |
+| taratura, temperatura | calibration, temperature |
+| albero di decisione, foglia | decision tree, leaf |
+| disordine, guadagno | disorder, gain |
+| foresta casuale, fuori dal sacco | random forest, out of bag |
+| spinta, alberello | boosting, small tree |
+| margine, strada | margin, road |
+| vettori di supporto | support vectors |
+| kernel, somiglianza | kernel, likeness |
+| margine morbido, invasione | soft margin, intrusion |
+| processo gaussiano, fascia | Gaussian process, band |
+| raggruppamento | clustering |
+| $k$ medie, centro, inerzia | $k$-means, centre, inertia |
+| miscuglio di campane, appartenenza | mixture of bells, membership |
+| legame singolo, completo, medio | single, complete, average linkage |
+| zona fitta | dense zone |
+| sagoma | silhouette |
+| scarto dal caso | gap from chance |
+| componente principale, asse | principal component, axis |
+| dose, ricostruzione | dose, reconstruction |
+| analisi parallela | parallel analysis |
+| rete bayesiana, genitori | Bayesian network, parents |
+| catena, fonte comune, scontro | chain, common source, collision |
+| cammino aperto, chiuso | open path, closed path |
+| eliminazione | elimination |
+| indizio, sospetto | clue, suspicion |
+| stato nascosto | hidden state |
+| osservare, imporre | to observe, to impose |
+
 ## Quantum
 
 | Italiano | Inglese |

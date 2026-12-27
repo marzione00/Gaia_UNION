@@ -27,6 +27,15 @@ MathJax, `vendor/mathjax`, licenza Apache 2.0 inclusa; usato nel rebuild delle t
 
 I diagrammi dei capitoli del libro (`content/libro/fig`) sono compilati dalla dispensa di fisica del corso e contengono, come tracciati SVG, i contorni dei glifi dei caratteri della dispensa (URW Palladio L, AMS Euler, Computer Modern), nello stesso modo in cui li incorpora il PDF della dispensa già distribuito in `materials/`. Le licenze di questi caratteri ne consentono l'incorporamento nei documenti.
 
+## Dati della frontiera
+
+I laboratori e le lezioni di Cogitastra usano due raccolte dell'archivio UCI, con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+- *Wine*, di M. Forina e altri: centosettantotto vini, qui con i nomi delle misure tradotti (`src/frontiera/apprendimento/vini.js`);
+- *Optical Recognition of Handwritten Digits*, di E. Alpaydin e C. Kaynak: cinquecento cifre scelte fra quelle originali e scritte in forma compatta (`src/frontiera/apprendimento/cifre.js`).
+
+Le misure degli iris (E. Anderson, pubblicate da R. A. Fisher nel 1936) e gli altri gruppi di dati storici sono citati nelle lezioni che li usano.
+
 ## Caratteri
 
 L’atlante raster dei glifi deriva dai caratteri Inter, Noto Serif e DejaVu installati nell’ambiente di build. Sono inclusi soltanto i glifi raster necessari, le metriche e le note di licenza testuali, **non file TTF/OTF/WOFF**. La prosa delle lezioni usa i caratteri di lettura disponibili nel browser di build. Il referto in PDF della console delle simulazioni (2.5.0) usa i caratteri standard del formato, Helvetica e Symbol, che il lettore PDF possiede già; `src/quiz/metriche.js` contiene soltanto le larghezze dei loro glifi, ricavate dai file AFM dei quattordici caratteri di base di Adobe (Copyright 1985-1997 Adobe Systems Incorporated), che Adobe permette di usare, copiare e distribuire per qualunque scopo e senza costi. Per ricomporre i documenti su un altro sistema è possibile scegliere famiglie locali con licenze adeguate.

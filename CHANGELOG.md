@@ -1,3 +1,14 @@
+# 3.14.0: apprendimento automatico
+
+- Cogitastra apre il suo secondo settore, «Apprendimento»: sette stazioni nuove, dalla validazione alle reti bayesiane, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.
+- Sette laboratori nuovi, con ventinove strumenti. «Validazione» piega una curva finché impara il rumore, divide l'errore in tre pezzi, lascia fuori una parte alla volta, mostra colonne a caso che sembrano prevedere tutto. «Classifica» interroga i vicini, cerca la curva più credibile, sposta una soglia fra falsi allarmi e casi mancati, riconosce duecento cifre scritte a mano e dice quanto crederci.
+- «Alberi» misura quanto vale una domanda, fa crescere un albero, lo mette ai voti con altri novantanove, corregge gli errori rimasti. «Margine» allarga la strada fra due gruppi, solleva i punti finché una riga basta, dà un prezzo agli sconfinamenti, prevede con la sua incertezza.
+- «Raggruppa» sposta i centri, separa due campane sovrapposte, fonde i vicini, segue le zone fitte, chiede al caso quanti gruppi ci sono. «Componenti» cerca l'ombra più lunga di una nuvola, disegna centosettantotto vini in due dimensioni, rifà una cifra con poche dosi, srotola una striscia. «Indizi» accende un fatto e guarda cambiare gli altri, apre e chiude i cammini, risponde estraendo a sorte, scopre un dado scambiato.
+- I dati sono in gran parte veri: i petali di cento iris, il Titanic, centosettantotto vini piemontesi, cinquecento cifre scritte a mano.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta.
+- Nelle formule da leggere un nome lungo va a capo, e sul telefono la spiegazione accanto tiene il suo spazio.
+- Correzione: nell'edizione inglese una decina di parole erano rimaste in italiano, fra cui «UA» nelle orbite. Ora la costruzione del sito si ferma anche davanti a una parola sola o a due valori uniti da «e».
+
 # 3.13.1: la frontiera in vista
 
 - Nell'ingresso del sito le cinque galassie della frontiera orbitano attorno a quella centrale: Logimachina in fondo, Numerantia e Cogitastra ai lati, Quantumbra e Vallarcana davanti. Sono fatte di stelle come la prima, stanno nello stesso spazio e sotto la stessa camera, e una scia di stelle segna l'orbita comune. Ognuna ha il suo nome e la sua materia; sotto il puntatore si accende.
