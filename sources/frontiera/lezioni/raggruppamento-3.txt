@@ -1,0 +1,296 @@
+unit: raggruppamento-3
+titolo: Alberi e densità ¦ Trees and density
+sottotitolo: Fondere i vicini, o seguire le zone fitte: gruppi di ogni forma ¦ Merging neighbours, or following the dense zones: groups of any shape
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due mezzelune incastrate ¦ Two interlocking crescents
+Guardi due mezzelune di punti, una abbracciata all'altra. Per l'occhio i gruppi sono due, evidenti. Le medie li tagliano con una retta e mandano dalla parte sbagliata $26$ punti su $110$. Che cosa vede l'occhio che le medie ignorano?
+@ You look at two crescents of points, one embraced by the other. For the eye the groups are two, and obvious. The means cut them with a line and send $26$ points out of $110$ to the wrong side. What does the eye see that the means ignore?
+:::
+Segue i vicini. Da un punto passa al più vicino, poi al seguente, e percorre tutta la mezzaluna senza mai saltare il vuoto. Due famiglie di metodi traducono questa idea: gli **alberi di fusioni** e la **densità**.
+@ It follows the neighbours. From one point it goes to the nearest, then to the next, and travels the whole crescent without ever jumping the gap. Two families of methods translate this idea: **merging trees** and **density**.
+
+# idea
+::: idea Isole quando scende la marea ¦ Islands when the tide goes out
+Immagina un arcipelago con la marea alta: tante isolette. L'acqua scende, e due isole vicine diventano una. Poi se ne uniscono altre, finché resta una terra sola. Annotando a quale livello avviene ogni unione hai una storia completa: puoi scegliere il livello dopo, e vedere quante isole c'erano.
+@ Imagine an archipelago at high tide: many small islands. The water falls, and two neighbouring islands become one. Then others join, until a single land remains. Writing down at which level every union happens you have a complete history: you can choose the level afterwards, and see how many islands there were.
+:::
+La densità guarda lo stesso arcipelago a un livello fissato, e chiama gruppo ogni terra emersa. Gli scogli isolati restano senza gruppo.
+@ Density looks at the same archipelago at a fixed level, and calls every emerged land a group. The isolated rocks stay without a group.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il mare ha un livello solo per tutti. Dove le isole sono fitte e dove sono rade servirebbero livelli diversi.
+@ The sea has a single level for all. Where islands are dense and where they are sparse we would need different levels.
+- «Quanto distano due isole» ha più risposte: fra le rive più vicine, fra le più lontane, in media.
+@ “How far apart are two islands” has several answers: between the nearest shores, between the farthest, on average.
+
+# esperimento
+::: previsione Due punti nel mezzo ¦ Two points in the middle
+Tre gruppi compatti di sei punti, più due punti isolati che stanno fra due di loro, come pietre in un guado. Si fondono i gruppi misurando la distanza fra i punti **più vicini**. Che cosa succede?
+@ Three compact groups of six points, plus two isolated points standing between two of them, like stones in a ford. We merge the groups measuring the distance between the **nearest** points. What happens?
+( ) I tre gruppi restano separati fino alla fine.
+@ The three groups stay separate until the end.
+(x) I due gruppi uniti dalle pietre si fondono presto, come se fossero uno.
+@ The two groups joined by the stones merge early, as if they were one.
+( ) I due punti isolati formano un quarto gruppo stabile.
+@ The two isolated points form a fourth stable group.
+( ) L'albero cambia a ogni esecuzione.
+@ The tree changes at every run.
+>>> esito
+Si uniscono a distanza $0{,}95$, mentre il terzo gruppo aspetta $2{,}58$. Misurando invece fra i punti più lontani, la stessa unione avviene a $3{,}89$ e l'ultima a $5{,}03$: i gruppi tornano a sembrare tre.
+@ They join at distance $0.95$, while the third group waits until $2.58$. Measuring instead between the farthest points, the same union happens at $3.89$ and the last at $5.03$: the groups look like three again.
+:::
+::: laboratorio raggruppa
+{"vista":"dendro"}
+---
+Cambia il modo di misurare la distanza fra gruppi e abbassa il taglio. A quale altezza l'albero ha i rami verticali più lunghi?
+@ Change the way of measuring the distance between groups and lower the cut. At which height does the tree have the longest vertical branches?
+:::
+::: laboratorio raggruppa
+{"vista":"densita"}
+---
+Allarga il raggio finché le mezzelune diventano due gruppi interi. Poi guarda che cosa fanno due centri con gli stessi punti.
+@ Widen the radius until the crescents become two whole groups. Then see what two centres do with the same points.
+:::
+
+# formalismo
+**L'albero delle fusioni.** Si parte con ogni punto da solo. A ogni passo si uniscono i due gruppi più vicini, e si annota la distanza. Dopo $n-1$ fusioni resta un gruppo. Il disegno si chiama **dendrogramma**: l'altezza di ogni nodo è la distanza a cui avviene la fusione.
+@ **The merging tree.** We start with every point alone. At every step the two nearest groups are joined, and the distance is written down. After $n-1$ mergers one group remains. The drawing is called a **dendrogram**: the height of every node is the distance at which the merger happens.
+::: definizione Tre distanze fra gruppi ¦ Three distances between groups
+$$\parte{s}{d_{\min}}=\min_{a\in A,\,b\in B}d(a,b)\qquad \parte{c}{d_{\max}}=\max_{a\in A,\,b\in B}d(a,b)\qquad \parte{m}{\bar d}=\frac1{|A||B|}\sum_{a,b}d(a,b)$$
+[s] legame singolo : segue forme di ogni genere, e si lascia ingannare dai ponti
+@ single linkage : it follows shapes of every kind, and is fooled by bridges
+[c] legame completo : gruppi compatti, di diametro simile
+@ complete linkage : compact groups, of similar diameter
+[m] legame medio : una via di mezzo
+@ average linkage : a middle way
+:::
+Tagliando l'albero a un'altezza $h$ si ottengono i gruppi. Il numero di gruppi si sceglie dopo, guardando: un salto lungo senza fusioni segnala una divisione naturale.
+@ Cutting the tree at a height $h$ we obtain the groups. The number of groups is chosen afterwards, by looking: a long jump without mergers signals a natural division.
+**Le zone fitte.** Si fissano un raggio $\varepsilon$ e un numero $m$. Un punto è **interno** se entro $\varepsilon$ ci sono almeno $m$ punti, lui compreso. Due interni a distanza al più $\varepsilon$ stanno nello stesso gruppo, e così di vicino in vicino. Chi è vicino a un interno senza esserlo sta al **bordo**. Tutti gli altri sono **rumore**.
+@ **The dense zones.** We fix a radius $\varepsilon$ and a number $m$. A point is **internal** if within $\varepsilon$ there are at least $m$ points, itself included. Two internal points at distance at most $\varepsilon$ are in the same group, and so on from neighbour to neighbour. Whoever is near an internal point without being one lies on the **edge**. All the others are **noise**.
+::: legge Due viste della stessa cosa ¦ Two views of the same thing
+I gruppi del legame singolo tagliato ad altezza $\varepsilon$ sono le parti connesse del grafo che unisce i punti a distanza al più $\varepsilon$. Il metodo della densità con $m=2$ dà gli stessi gruppi, con i punti soli chiamati rumore.
+@ The groups of single linkage cut at height $\varepsilon$ are the connected parts of the graph that joins the points at distance at most $\varepsilon$. The density method with $m=2$ gives the same groups, with the lonely points called noise.
+:::
+Chiedere $m$ vicini serve a rompere i ponti: due pietre in un guado hanno pochi vicini, quindi smettono di fare da passaggio.
+@ Asking for $m$ neighbours serves to break the bridges: two stones in a ford have few neighbours, so they stop acting as a passage.
+| | $k$ medie | Albero | Densità |
+@ | | $k$-means | Tree | Density |
+|---|---|---|---|
+| si sceglie prima | $k$ | la distanza fra gruppi | $\varepsilon$ e $m$ |
+@ | chosen beforehand | $k$ | the distance between groups | $\varepsilon$ and $m$ |
+| forma dei gruppi | rotonda | secondo il legame | qualunque |
+@ | shape of the groups | round | depending on the linkage | any |
+| punti isolati | assegnati a forza | assegnati, tardi | lasciati fuori |
+@ | isolated points | forced into a group | assigned, late | left out |
+| lavoro | $nk$ a giro | $n^2$ distanze | $n^2$, meno con un indice |
+@ | work | $nk$ per round | $n^2$ distances | $n^2$, less with an index |
+::: approfondimento L'albero della vita, e un premio dopo diciotto anni ¦ The tree of life, and a prize after eighteen years
+Negli anni sessanta Robert Sokal e Peter Sneath proposero di classificare gli esseri viventi contando le somiglianze e fondendo i più simili: il legame medio nacque lì, per la biologia. Gli alberi evolutivi di oggi usano metodi più raffinati, perché specie che cambiano a velocità diverse ingannano le distanze. Il metodo della densità, DBSCAN, è del $1996$, opera di Martin Ester, Hans-Peter Kriegel, Jörg Sander e Xiaowei Xu. Nel $2014$ ricevette un premio per avere retto alla prova del tempo: con dati geografici, dove i gruppi hanno le forme dei fiumi e delle strade, resta fra i primi da provare.
+@ In the sixties Robert Sokal and Peter Sneath proposed classifying living beings by counting the similarities and merging the most similar: average linkage was born there, for biology. Today's evolutionary trees use more refined methods, because species that change at different speeds fool the distances. The density method, DBSCAN, is of $1996$, the work of Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu. In $2014$ it received a prize for having stood the test of time: with geographical data, where groups have the shapes of rivers and roads, it is still among the first to try.
+:::
+
+# dimostrazione
+**Legame singolo e parti connesse.** Si mostra che, eseguite tutte le fusioni con distanza $\le h$, due punti stanno nello stesso gruppo se e solo se una catena di punti li unisce con passi $\le h$.
+@ **Single linkage and connected parts.** We show that, once all the mergers with distance $\le h$ have been made, two points are in the same group if and only if a chain of points joins them with steps $\le h$.
+Se stanno insieme, ogni fusione ha aggiunto un ponte fra due punti a distanza $\le h$: percorrendo i ponti si ha la catena. Viceversa, se la catena esiste e i due fossero in gruppi diversi, un suo passo collegherebbe due gruppi a distanza $\le h$, e la fusione sarebbe già avvenuta. $\square$
+@ If they are together, every merger has added a bridge between two points at distance $\le h$: travelling along the bridges we have the chain. Conversely, if the chain exists and the two were in different groups, one of its steps would connect two groups at distance $\le h$, and the merger would already have happened. $\square$
+**Le altezze crescono.** Con i tre legami la distanza fra un gruppo $C$ e l'unione $A\cup B$ è almeno $\min\big(d(A,C),d(B,C)\big)$: è il minimo, il massimo o una media dei due valori. Entrambi erano $\ge d(A,B)$, altrimenti si sarebbe fuso prima. Quindi ogni fusione avviene più in alto della precedente, o alla stessa altezza, e l'albero si disegna senza incroci. $\square$
+@ **The heights grow.** With the three linkages the distance between a group $C$ and the union $A\cup B$ is at least $\min\big(d(A,C),d(B,C)\big)$: it is the minimum, the maximum or a mean of the two values. Both were $\ge d(A,B)$, otherwise we would have merged earlier. So every merger happens higher than the previous one, or at the same height, and the tree is drawn without crossings. $\square$
+
+# esempi
+::: esempio Cinque numeri, tre alberi ¦ Five numbers, three trees
+Fondi $0,1,3,7,8$ con i tre legami. A quali altezze avvengono le fusioni?
+@ Merge $0,1,3,7,8$ with the three linkages. At which heights do the mergers happen?
+**I primi due passi** sono uguali: $\{0,1\}$ e $\{7,8\}$, ad altezza $1$.
+@ **The first two steps** are the same: $\{0,1\}$ and $\{7,8\}$, at height $1$.
+**Poi il $3$ si unisce a $\{0,1\}$:** singolo $2$, completo $3$, medio $2{,}5$.
+@ **Then $3$ joins $\{0,1\}$:** single $2$, complete $3$, average $2.5$.
+**L'ultima fusione:** singolo $4$, completo $8$, medio $\tfrac{7+8+6+7+4+5}6\approx 6{,}17$.
+@ **The last merger:** single $4$, complete $8$, average $\tfrac{7+8+6+7+4+5}6\approx 6.17$.
+**La lettura.** I gruppi sono gli stessi, le altezze cambiano. Il salto più grande è sempre l'ultimo: due gruppi.
+@ **The reading.** The groups are the same, the heights differ. The largest jump is always the last: two groups.
+:::
+::: esempio Le mezzelune, con tre metodi ¦ The crescents, with three methods
+Sulle mezzelune del laboratorio il legame singolo separa le due forme senza un errore, il medio e il completo le mescolano. La densità con $m=4$ dà due gruppi interi per un raggio fra $0{,}8$ e $1{,}0$. Che cosa succede fuori da quell'intervallo?
+@ On the laboratory's crescents single linkage separates the two shapes without an error, average and complete mix them. Density with $m=4$ gives two whole groups for a radius between $0.8$ and $1.0$. What happens outside that interval?
+**Raggio $0{,}3$.** Undici gruppetti e $44$ punti lasciati fuori.
+@ **Radius $0.3$.** Eleven little groups and $44$ points left out.
+**Raggio $1{,}05$.** Le due mezzelune si toccano: un gruppo solo.
+@ **Radius $1.05$.** The two crescents touch: a single group.
+**La lettura.** L'intervallo buono è stretto. Si trova disegnando, per ogni punto, la distanza dal quarto vicino in ordine crescente, e cercando il gomito.
+@ **The reading.** The good interval is narrow. It is found by drawing, for every point, the distance from the fourth neighbour in increasing order, and looking for the elbow.
+:::
+::: esempio Interni, bordo, rumore ¦ Internal, edge, noise
+Punti $0;\,0{,}5;\,1;\,1{,}8;\,5$ con $\varepsilon=1$ e $m=3$. Classificali.
+@ Points $0,\,0.5,\,1,\,1.8,\,5$ with $\varepsilon=1$ and $m=3$. Classify them.
+**I vicinati.** $0$: $\{0;0{,}5;1\}$. $0{,}5$: $\{0;0{,}5;1\}$. $1$: $\{0;0{,}5;1;1{,}8\}$. $1{,}8$: $\{1;1{,}8\}$. $5$: solo se stesso.
+@ **The neighbourhoods.** $0$: $\{0,0.5,1\}$. $0.5$: $\{0,0.5,1\}$. $1$: $\{0,0.5,1,1.8\}$. $1.8$: $\{1,1.8\}$. $5$: only itself.
+**Le specie.** Interni $0$, $0{,}5$, $1$. Al bordo $1{,}8$, perché vicino a un interno. Rumore $5$.
+@ **The kinds.** Internal $0$, $0.5$, $1$. On the edge $1.8$, because it is near an internal point. Noise $5$.
+**La lettura.** Un gruppo di quattro punti e un isolato, senza avere detto prima quanti gruppi cercare.
+@ **The reading.** A group of four points and an isolated one, without having said beforehand how many groups to look for.
+:::
+```python Seguire i vicini ¦ Following the neighbours
+from math import cos, hypot, pi, sin
+from random import Random
+
+⟦caso¦chance⟧ = Random(7)
+P = []
+for i in range(120):
+    t = ⟦caso¦chance⟧.uniform(0, pi)
+    x, y = (cos(t), sin(t)) if i < 60 else (1 - cos(t), 0.5 - sin(t))
+    P.append((x + ⟦caso¦chance⟧.gauss(0, 0.06), y + ⟦caso¦chance⟧.gauss(0, 0.06)))
+
+def ⟦densita¦density⟧(⟦raggio¦radius⟧, m):
+    ⟦vicini¦near⟧ = [[j for j, q in enumerate(P) if hypot(p[0] - q[0], p[1] - q[1]) <= ⟦raggio¦radius⟧] for p in P]
+    g, k = [None] * len(P), 0
+    for i in range(len(P)):
+        if g[i] is not None or len(⟦vicini¦near⟧[i]) < m:
+            continue
+        ⟦fila¦queue⟧, g[i] = [i], k
+        while ⟦fila¦queue⟧:
+            u = ⟦fila¦queue⟧.pop()
+            if len(⟦vicini¦near⟧[u]) >= m:
+                for v in ⟦vicini¦near⟧[u]:
+                    if g[v] is None:
+                        g[v] = k
+                        ⟦fila¦queue⟧.append(v)
+        k += 1
+    return g, k
+
+for ⟦raggio¦radius⟧ in (0.1, 0.2, 0.3, 0.4, 0.6):
+    g, k = ⟦densita¦density⟧(⟦raggio¦radius⟧, 4)
+    ⟦puri¦pure⟧ = all(len({i < 60 for i in range(120) if g[i] == c}) == 1 for c in range(k))
+    print(⟦raggio¦radius⟧, "⟦gruppi¦groups⟧", k, "⟦fuori¦out⟧", g.count(None), "⟦forme separate¦shapes apart⟧" if ⟦puri¦pure⟧ else "⟦forme mescolate¦shapes mixed⟧")
+>>> uscita
+⟦0.1 gruppi 9 fuori 54 forme separate¦0.1 groups 9 out 54 shapes apart⟧
+⟦0.2 gruppi 6 fuori 3 forme separate¦0.2 groups 6 out 3 shapes apart⟧
+⟦0.3 gruppi 2 fuori 0 forme separate¦0.3 groups 2 out 0 shapes apart⟧
+⟦0.4 gruppi 2 fuori 0 forme separate¦0.4 groups 2 out 0 shapes apart⟧
+⟦0.6 gruppi 1 fuori 0 forme mescolate¦0.6 groups 1 out 0 shapes mixed⟧
+```
+Al crescere del raggio i frammenti si uniscono, le due mezzelune emergono, e alla fine si fondono in una sola.
+@ As the radius grows the fragments join, the two crescents emerge, and in the end they merge into one.
+
+# errori
+::: errore Leggere le distanze in orizzontale ¦ Reading the distances horizontally
+In un dendrogramma due foglie vicine sulla carta possono essere lontane nei dati: ogni nodo si può girare senza cambiare nulla. Conta l'altezza a cui i loro rami si incontrano.
+@ In a dendrogram two leaves close on paper may be far apart in the data: every node can be turned without changing anything. What counts is the height at which their branches meet.
+:::
+::: errore Un raggio solo per densità diverse ¦ One radius for different densities
+Un gruppo fitto e uno rado chiedono raggi diversi. Con quello piccolo il rado diventa rumore, con quello grande il fitto inghiotte i vicini.
+@ A dense group and a sparse one ask for different radii. With the small one the sparse group becomes noise, with the large one the dense group swallows its neighbours.
+:::
+::: errore Buttare via il rumore ¦ Throwing the noise away
+I punti lasciati fuori sono spesso i più interessanti: una transazione strana, uno strumento guasto, una specie nuova. Vanno guardati, prima di toglierli.
+@ The points left out are often the most interesting: a strange transaction, a broken instrument, a new species. They should be looked at, before removing them.
+:::
+
+# esercizi
+::: esercizio Un albero a mano ¦ A tree by hand [base]
+Fondi $1,2,6,9$ con il legame singolo e con il completo. Scrivi le altezze. Con quale taglio si hanno due gruppi, nei due casi?
+@ Merge $1,2,6,9$ with single and complete linkage. Write the heights. With which cut do we have two groups, in the two cases?
+>>> soluzione
+**Singolo.** $\{1,2\}$ a $1$; $\{6,9\}$ a $3$; tutti a $4$. Taglio fra $3$ e $4$.
+@ **Single.** $\{1,2\}$ at $1$; $\{6,9\}$ at $3$; all at $4$. Cut between $3$ and $4$.
+---
+**Completo.** $1$; $3$; $8$. Taglio fra $3$ e $8$.
+@ **Complete.** $1$; $3$; $8$. Cut between $3$ and $8$.
+:::
+::: esercizio Tre specie di punti ¦ Three kinds of points [base]
+Punti $0,1,2,3,7,8$ con $\varepsilon=1$. Classificali per $m=3$ e per $m=2$.
+@ Points $0,1,2,3,7,8$ with $\varepsilon=1$. Classify them for $m=3$ and for $m=2$.
+>>> soluzione
+**Con $m=3$.** Interni $1$ e $2$; bordo $0$ e $3$; rumore $7$ e $8$, che hanno due punti ciascuno.
+@ **With $m=3$.** Internal $1$ and $2$; edge $0$ and $3$; noise $7$ and $8$, which have two points each.
+---
+**Con $m=2$.** Tutti interni: gruppi $\{0,1,2,3\}$ e $\{7,8\}$.
+@ **With $m=2$.** All internal: groups $\{0,1,2,3\}$ and $\{7,8\}$.
+:::
+::: esercizio La catena ¦ The chain [medio]
+Cento punti su una retta, a distanza $1$ l'uno dall'altro. Quanto distano, con legame singolo e con legame completo, i due estremi dell'albero? Che cosa vede ciascuno, se la catena unisce due nuvole compatte?
+@ A hundred points on a line, at distance $1$ from each other. At what height, with single and with complete linkage, is the whole chain joined? What does each see, if the chain joins two compact clouds?
+>>> soluzione
+**Singolo.** Tutto si fonde ad altezza $1$. **Completo.** L'ultima fusione è a $99$.
+@ **Single.** Everything merges at height $1$. **Complete.** The last merger is at $99$.
+---
+**Le nuvole.** Il singolo vede una cosa sola, nuvole e catena insieme. Il completo spezza la catena in pezzi e tiene distinte le nuvole.
+@ **The clouds.** Single linkage sees a single thing, clouds and chain together. Complete linkage breaks the chain into pieces and keeps the clouds distinct.
+:::
+::: esercizio Aggiornare le distanze ¦ Updating the distances [medio]
+Dopo avere fuso $A$ e $B$, mostra che la distanza media fra $A\cup B$ e $C$ è $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Perché questa formula fa risparmiare molto lavoro?
+@ After merging $A$ and $B$, show that the average distance between $A\cup B$ and $C$ is $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Why does this formula save a lot of work?
+>>> soluzione
+**Il conto.** La somma delle distanze fra $A\cup B$ e $C$ è $|A||C|\bar d(A,C)+|B||C|\bar d(B,C)$. Si divide per $(|A|+|B|)|C|$.
+@ **The calculation.** The sum of the distances between $A\cup B$ and $C$ is $|A||C|\bar d(A,C)+|B||C|\bar d(B,C)$. We divide by $(|A|+|B|)|C|$.
+---
+**Il risparmio.** Le distanze fra i punti si calcolano una volta. Poi ogni fusione aggiorna una riga della tabella.
+@ **The saving.** The distances between the points are calculated once. Then every merger updates one row of the table.
+:::
+::: esercizio L'ordine dei punti ¦ The order of the points [avanzato]
+Nel metodo della densità mostra che i gruppi di punti interni dipendono soltanto da $\varepsilon$ e $m$, mentre un punto di bordo può cambiare gruppo secondo l'ordine in cui si leggono i dati. Costruisci un esempio su una retta.
+@ In the density method show that the groups of internal points depend only on $\varepsilon$ and $m$, while an edge point may change group according to the order in which the data are read. Build an example on a line.
+>>> soluzione
+**Gli interni.** Essere interno dipende dalle distanze. I gruppi di interni sono le parti connesse del grafo che li unisce a distanza $\le\varepsilon$: nessun ordine vi compare.
+@ **The internal ones.** Being internal depends on the distances. The groups of internal points are the connected parts of the graph that joins them at distance $\le\varepsilon$: no order appears there.
+---
+**Il bordo.** Un punto di bordo può essere vicino a interni di due gruppi, e lo prende il primo che arriva.
+@ **The edge.** An edge point may be near internal points of two groups, and the first to arrive takes it.
+---
+**L'esempio.** $\varepsilon=1$, $m=4$: punti $0;\,0{,}2;\,0{,}4;\,0{,}6;\,1{,}6;\,2{,}6;\,2{,}8;\,3{,}0;\,3{,}2$. Il punto $1{,}6$ ha tre vicini contando se stesso, quindi sta al bordo, a distanza $1$ da $0{,}6$ e da $2{,}6$, che sono interni di gruppi diversi.
+@ **The example.** $\varepsilon=1$, $m=4$: points $0,\,0.2,\,0.4,\,0.6,\,1.6,\,2.6,\,2.8,\,3.0,\,3.2$. The point $1.6$ has three neighbours counting itself, so it lies on the edge, at distance $1$ from $0.6$ and from $2.6$, which are internal points of different groups.
+:::
+
+# domande
+::: domanda Senza dire quanti ¦ Without saying how many
+Quale metodo può rispondere «qui non ci sono gruppi, soltanto punti sparsi»?
+@ Which method can answer “there are no groups here, only scattered points”?
+( ) Le $k$ medie. | Restituiscono sempre $k$ gruppi, anche in una nuvola uniforme.
+@ $k$-means. | It always returns $k$ groups, even in a uniform cloud.
+( ) L'albero, tagliato a un'altezza qualunque. | Mette ogni punto in un gruppo, magari da solo, e tocca a chi guarda decidere.
+@ The tree, cut at any height. | It puts every point in a group, perhaps alone, and it is up to the viewer to decide.
+(x) La densità. | Se nessun punto ha abbastanza vicini, tutti sono rumore.
+@ Density. | If no point has enough neighbours, all are noise.
+:::
+::: domanda Un salto lungo ¦ A long jump
+In un dendrogramma le fusioni avvengono a $0{,}4$; $0{,}5$; $0{,}6$; $0{,}7$; $3{,}1$. Quanti gruppi suggerisce?
+@ In a dendrogram the mergers happen at $0.4$, $0.5$, $0.6$, $0.7$, $3.1$. How many groups does it suggest?
+( ) Cinque, quante le fusioni. | Le fusioni sono sempre una in meno dei punti.
+@ Five, as many as the mergers. | The mergers are always one fewer than the points.
+( ) Uno, perché alla fine tutto si fonde. | Succede in ogni albero. Conta a quale prezzo.
+@ One, because in the end everything merges. | It happens in every tree. What counts is at what price.
+(x) Due: fra $0{,}7$ e $3{,}1$ non accade nulla. | Tagliando in quel vuoto manca una sola fusione.
+@ Two: between $0.7$ and $3.1$ nothing happens. | Cutting in that gap a single merger is missing.
+:::
+::: domanda Le case lungo il fiume ¦ The houses along the river
+Vuoi trovare i paesi a partire dalla posizione delle case. I paesi seguono valli e coste, e ci sono cascine isolate. Da dove cominci?
+@ You want to find the villages from the position of the houses. The villages follow valleys and coasts, and there are isolated farmhouses. Where do you begin?
+( ) Dal legame singolo, senza altro. | Bastano poche cascine in fila per unire due paesi.
+@ From single linkage, and nothing else. | A few farmhouses in a row are enough to join two villages.
+(x) Dalla densità. | Forme qualunque, numero ignoto, punti isolati da lasciare fuori: è il suo terreno.
+@ From density. | Any shape, unknown number, isolated points to leave out: it is its ground.
+( ) Dalle $k$ medie, con $k$ grande. | Un paese lungo una valle verrebbe tagliato in fette, e ogni cascina assegnata.
+@ From $k$-means, with a large $k$. | A village along a valley would be cut into slices, and every farmhouse assigned.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'albero fonde i gruppi più vicini e ricorda a quale distanza; il taglio si sceglie dopo.
+@ The tree merges the nearest groups and remembers at what distance; the cut is chosen afterwards.
+- Il legame singolo segue ogni forma e cade nei ponti; il completo vuole gruppi compatti.
+@ Single linkage follows any shape and falls for bridges; complete wants compact groups.
+- La densità chiama gruppo una zona fitta, e lascia fuori i punti isolati.
+@ Density calls a dense zone a group, and leaves out the isolated points.
+- Ogni metodo contiene una definizione di gruppo: si sceglie guardando la forma dei dati.
+@ Every method contains a definition of group: we choose by looking at the shape of the data.
+:::
+**Prima di questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
+@ **Before this lesson**: [Two moves that repeat](unit:raggruppamento-2).
+**Dopo questa lezione**: [Quanti gruppi ci sono davvero](unit:raggruppamento-4).
+@ **After this lesson**: [How many groups there really are](unit:raggruppamento-4).
+**Per approfondire**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, «A Density-Based Algorithm for Discovering Clusters», *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.
+@ **Further reading**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, “A Density-Based Algorithm for Discovering Clusters”, *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.
