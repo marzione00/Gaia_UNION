@@ -699,8 +699,20 @@
     color: var(--no);
 }
 .lab .mutante.qui,
-.libro .lab .mutante.qui {
+.libro .lab .mutante.qui,
+.lab button.mutante.qui:hover,
+.libro .lab button.mutante.qui:hover {
     outline: 2px solid var(--av);
+    border-color: #396e58;
+    background: #10291f;
+    color: #eef2f8;
+}
+.lab .mutante.vivo.qui,
+.libro .lab .mutante.vivo.qui,
+.lab button.mutante.vivo.qui:hover,
+.libro .lab button.mutante.vivo.qui:hover {
+    border-color: var(--no);
+    background: #271719;
 }
 .lab-tre-testi {
     display: grid;

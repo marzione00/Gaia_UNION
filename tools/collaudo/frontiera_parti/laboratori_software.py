@@ -4,6 +4,8 @@ anche le virgole degli elenchi, e gli attesi qui sotto ne tengono conto."""
 from .banco import banco, dopo, fine
 from .visita import TESTO, punto
 
+# Quanto è chiara la scritta di un pulsante, da 0 a 1.
+LUCE = 'x => Math.max(...getComputedStyle(x).color.match(/\\d+/g).slice(0, 3).map(Number)) / 255'
 ESEMPI = '.lab-comandi .lab-campo:not(.lab-strumento) select'
 
 
@@ -119,6 +121,8 @@ async def cantiere(v):
             await _tasti(v, ('Aggiungi la prova', 'Add the test'))
         await v.pg.locator('.mutante.vivo').first.click()
         await _legge(v, nome, v.T('quale prova se ne accorgerebbe', 'which test would notice'), 'esito')
+        chiara = await v.pg.locator('.mutante.qui').evaluate(LUCE)
+        v.check(f'{nome}, l’errore scelto ha una scritta leggibile', chiara > 0.5, chiara)
         await v.pg.locator('.lab-prove input').nth(3).check()
         await _legge(v, nome, v.T('10 su 10', '10 of 10'))
 
