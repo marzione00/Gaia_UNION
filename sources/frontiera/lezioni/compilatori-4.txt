@@ -1,0 +1,275 @@
+unit: compilatori-4
+titolo: Registri, interpreti e memoria ¦ Registers, interpreters and memory
+sottotitolo: Pochi posti veloci per molti nomi, quando conviene tradurre mentre si esegue, e chi raccoglie ciò che nessuno usa più ¦ Few fast places for many names, when it pays to translate while running, and who collects what nobody uses any more
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Sedici posti per duecento nomi ¦ Sixteen places for two hundred names
+Una funzione usa duecento nomi. Il processore ha sedici registri, e li legge in un batter d'occhio; tutto il resto sta in [memoria](unit:memoria-e-cache-1), decine o centinaia di volte più lontano. A chi si danno i sedici posti? Il compilatore risponde in pochi millesimi di secondo, per ogni funzione, e di solito riesce a sistemarli **tutti e duecento**. Come fa?
+@ A function uses two hundred names. The processor has sixteen registers, and reads them in the blink of an eye; everything else is in [memory](unit:memoria-e-cache-1), tens or hundreds of times farther away. Who gets the sixteen places? The compiler answers in a few thousandths of a second, for every function, and usually manages to accommodate **all two hundred**. How does it do it?
+:::
+
+# idea
+::: idea Le camere di un albergo ¦ The rooms of a hotel
+Un albergo di sedici camere ospita in un anno duemila persone, perché nessuno resta tutto l'anno. Il portiere guarda le **date**: due ospiti possono avere la stessa camera se uno parte prima che l'altro arrivi. Conta quante persone ci sono **insieme** nella notte più affollata, e quante passano in tutto conta poco. I nomi di un programma sono ospiti di questo genere: molti nascono in una riga e servono fino a due righe dopo.
+@ A hotel with sixteen rooms hosts two thousand people in a year, because nobody stays all year. The receptionist looks at the **dates**: two guests can have the same room if one leaves before the other arrives. What counts is how many people are there **together** on the most crowded night, and how many pass through in all matters little. The names of a program are guests of this kind: many are born on one line and are needed until two lines later.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In albergo il tempo va in una direzione. In un programma con i cicli il tempo **gira**: un nome scritto in fondo può servire in cima, e il conto della notte più affollata può essere troppo ottimista.
+@ In a hotel time goes in one direction. In a program with loops time **goes round**: a name written at the bottom may be needed at the top, and the count of the most crowded night may be too optimistic.
+- Un ospite senza camera va altrove. Un nome senza registro va in memoria, e ogni volta che serve bisogna andarlo a prendere.
+@ A guest without a room goes elsewhere. A name without a register goes to memory, and every time it is needed it must be fetched.
+
+# esperimento
+::: previsione Quanti registri bastano? ¦ How many registers are enough?
+Il tratto `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` usa sette nomi. In fondo serve soltanto `g`. Quanti registri bastano perché nessuno finisca in memoria?
+@ The stretch `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` uses seven names. At the bottom only `g` is needed. How many registers are enough for nobody to end up in memory?
+( ) Sette, uno per nome.
+@ Seven, one per name.
+( ) Cinque, quante sono le righe.
+@ Five, as many as the lines.
+(x) Tre.
+@ Three.
+( ) Due, perché ogni riga legge due nomi.
+@ Two, because every line reads two names.
+>>> esito
+Dopo la prima riga sono vivi `a`, `b`, `c`: ne servono almeno tre. E tre bastano, perché in nessun punto i vivi sono quattro. Quando `a` ha finito, `d` prende il suo posto.
+@ After the first line `a`, `b`, `c` are alive: at least three are needed. And three are enough, because at no point are four alive. When `a` has finished, `d` takes its place.
+:::
+::: laboratorio compilatore
+{"vista":"registri","scelte":[{"nome":"⟦sette nomi¦seven names⟧","codice":["c = a + b","d = c * a","e = d - b","f = e + c","g = f * d"],"escono":["g"],"registri":3},{"nome":"⟦una catena¦a chain⟧","codice":["a = x + 1","b = a + a","c = b + 1","d = c * c","y = d + 1"],"escono":["y"],"registri":1},{"nome":"⟦una folla¦a crowd⟧","codice":["p = a + b","q = a - b","r = c + d","s = p * q","t = r * s"],"escono":["t"],"registri":4}],"passo":0}
+---
+Prima di partire conta le barre che si sovrappongono: il numero più grande è quello dei registri necessari. Controlla con il cursore. Nel terzo esempio, chi conviene mandare in memoria se i registri sono quattro?
+@ Before starting count the overlapping bars: the largest number is that of the registers needed. Check with the slider. In the third example, who is it best to send to memory if there are four registers?
+:::
+
+# formalismo
+Dalla [lezione precedente](unit:compilatori-3) si sa quali nomi sono vivi in ogni punto. Due nomi **interferiscono** se in qualche punto sono vivi insieme: non possono dividere un registro. Si disegna un [grafo](unit:grafi-e-alberi-3) con un nodo per nome e un arco per ogni interferenza.
+@ From the [previous lesson](unit:compilatori-3) we know which names are alive at every point. Two names **interfere** if at some point they are alive together: they cannot share a register. We draw a [graph](unit:grafi-e-alberi-3) with a node per name and an edge for every interference.
+::: definizione Assegnare è colorare ¦ Assigning is colouring
+Assegnare $k$ registri senza usare la memoria vuol dire colorare il grafo delle interferenze con $k$ colori, in modo che due nodi uniti da un arco abbiano colori diversi.
+@ Assigning $k$ registers without using the memory means colouring the interference graph with $k$ colours, so that two nodes joined by an edge have different colours.
+:::
+::: lettura La notte più affollata ¦ The most crowded night
+{{fig:intervallicolori}}
+---
+$$\parte{m}{\max_t|V_t|}\;\le\;k$$
+[m] $|V_t|$ : quanti nomi sono **vivi insieme** nel punto $t$. In un tratto senza salti questo massimo è anche sufficiente
+@ how many names are **alive together** at point $t$. In a stretch without jumps this maximum is also sufficient
+:::
+Se i colori sono troppo pochi, qualcuno va in memoria: si sceglie chi ha molti vicini e viene usato di rado, e i registri tornano a bastare per gli altri.
+@ If the colours are too few, someone goes to memory: we choose one that has many neighbours and is seldom used, and the registers are enough again for the others.
+**Interprete, compilatore, tutti e due.** Un **interprete** legge un'istruzione, capisce qual è, la esegue, e ricomincia da capo a ogni giro di ogni ciclo. Un compilatore capisce una volta sola e scrive istruzioni di macchina, e tradurre costa. Un traduttore **al volo** (in inglese *just in time*) comincia interpretando, conta quante volte passa da ogni punto, e traduce soltanto i punti caldi.
+@ **Interpreter, compiler, both.** An **interpreter** reads an instruction, understands which one it is, executes it, and starts all over again at every turn of every loop. A compiler understands only once and writes machine instructions, and translating costs. A **just-in-time** translator starts by interpreting, counts how many times it passes through each point, and translates only the hot spots.
+::: legge Quando conviene tradurre ¦ When it pays to translate
+Se interpretare costa $i$ a esecuzione, il codice tradotto $m<i$, e la traduzione $C$ una volta sola, tradurre conviene quando il numero di esecuzioni supera
+@ If interpreting costs $i$ per execution, the translated code $m<i$, and the translation $C$ once only, translating pays when the number of executions exceeds
+$$n^*=\frac{C}{i-m}.$$
+:::
+**Chi raccoglie.** Un oggetto creato durante l'esecuzione occupa memoria finché qualcuno lo può raggiungere. In molti linguaggi un **raccoglitore** percorre ogni tanto il grafo degli oggetti a partire dai nomi vivi: ciò che ha visitato resta, il resto è libero. È una [visita](unit:grafi-e-alberi-3), e costa in proporzione a ciò che è vivo.
+@ **Who collects.** An object created during execution takes up memory as long as someone can reach it. In many languages a **garbage collector** every now and then travels the graph of the objects starting from the live names: what it has visited stays, the rest is free. It is a [visit](unit:grafi-e-alberi-3), and costs in proportion to what is alive.
+::: approfondimento Il compilatore che compila se stesso ¦ The compiler that compiles itself
+Il compilatore di C è scritto in C. Il primo dovette nascere altrove: si scrive a mano un traduttore minimo, con quello si traduce un compilatore un po' più ricco, e da lì in poi ognuno traduce il successivo. Ken Thompson, nel discorso per il premio Turing uscito nel $1984$, ne trasse un avvertimento. Un compilatore modificato può riconoscere quando sta traducendo il programma che controlla le parole d'ordine, e aggiungervi una porta segreta. Può anche riconoscere quando sta traducendo **se stesso**, e aggiungere la modifica alla copia nuova. Il testo del compilatore, a quel punto, può tornare pulito: la porta è soltanto nel programma tradotto, e si tramanda. Oggi si cercano rimedi confrontando compilatori nati da strade diverse, e costruzioni che chiunque possa rifare ottenendo gli stessi byte.
+@ The C compiler is written in C. The first had to be born elsewhere: a minimal translator is written by hand, with it a slightly richer compiler is translated, and from then on each one translates the next. Ken Thompson, in his Turing award lecture, published in $1984$, drew a warning from this. A modified compiler can recognise when it is translating the program that checks passwords, and add a secret door to it. It can also recognise when it is translating **itself**, and add the modification to the new copy. The text of the compiler, at that point, can go back to being clean: the door is only in the translated program, and is handed down. Today remedies are sought by comparing compilers born along different paths, and with builds that anyone can redo obtaining the same bytes.
+:::
+
+# dimostrazione
+**In un tratto senza salti la notte più affollata basta.** Ogni nome è scritto una volta sola, quindi è vivo in un **intervallo**: dalla riga che lo scrive all'ultima che lo legge. Sia $w$ il massimo numero di intervalli che si sovrappongono. Si percorrono le righe dall'alto, e a ogni nome che nasce si dà un registro libero in quel momento. Quando nasce $x$, i registri occupati sono quelli dei nomi vivi lì insieme a lui, al più $w-1$: con $w$ registri uno libero c'è sempre. Chi muore restituisce il suo. E meno di $w$ è impossibile, perché in quel punto servono $w$ registri diversi. $\square$
+@ **In a stretch without jumps the most crowded night is enough.** Every name is written only once, so it is alive in an **interval**: from the line that writes it to the last that reads it. Let $w$ be the maximum number of overlapping intervals. We go through the lines from the top, and to every name being born we give a register that is free at that moment. When $x$ is born, the occupied registers are those of the names alive there together with it, at most $w-1$: with $w$ registers there is always a free one. Whoever dies gives theirs back. And fewer than $w$ is impossible, because at that point $w$ different registers are needed. $\square$
+**Con i salti il problema diventa difficile.** Un programma con cicli e scelte può avere come grafo delle interferenze un grafo **qualunque**, e decidere se un grafo si colora con tre colori è [NP-completo](unit:p-np-e-np-completezza-3). I compilatori usano una regola veloce: un nodo con meno di $k$ vicini si può mettere da parte, perché quando tornerà un colore libero ci sarà di sicuro. Si ripete, e se restano soltanto nodi con almeno $k$ vicini se ne mette da parte uno sperando. $\square$
+@ **With jumps the problem becomes hard.** A program with loops and choices can have as its interference graph **any** graph, and deciding whether a graph can be coloured with three colours is [NP-complete](unit:p-np-e-np-completezza-3). Compilers use a fast rule: a node with fewer than $k$ neighbours can be set aside, because when it comes back there will certainly be a free colour. This is repeated, and if only nodes with at least $k$ neighbours are left, one is set aside in hope. $\square$
+**Il raccoglitore non sbaglia mai per difetto.** Se il programma può ancora usare un oggetto, lo raggiunge partendo da un nome vivo e seguendo dei riferimenti: la visita segue le stesse strade e lo segna. Può invece tenere un oggetto raggiungibile che nessuno userà: sapere se sarà usato è una domanda [senza algoritmo](unit:indecidibilita-e-riduzioni-3). $\square$
+@ **The collector never removes too much.** If the program can still use an object, it reaches it starting from a live name and following references: the visit follows the same paths and marks it. It may instead keep a reachable object that nobody will use: knowing whether it will be used is a question [without an algorithm](unit:indecidibilita-e-riduzioni-3). $\square$
+
+# esempi
+::: esempio Tradurre al volo ¦ Translating on the fly
+Interpretare una riga costa $50$ nanosecondi, eseguirla tradotta $2$, tradurla $24$ microsecondi, cioè $24\,000$ nanosecondi.
+@ Interpreting a line costs $50$ nanoseconds, running it translated $2$, translating it $24$ microseconds, that is $24\,000$ nanoseconds.
+**Il punto di pareggio.** $n^*=24\,000/(50-2)=500$ esecuzioni.
+@ **The break-even point.** $n^*=24\,000/(50-2)=500$ executions.
+**Un programma tipico.** Ha $1000$ righe eseguite una volta e un ciclo di $10$ righe eseguito $100\,000$ volte. Interpretando tutto: $(1000+10^6)\cdot50\approx50$ millisecondi. Traducendo tutto: $1010\cdot24\,000$ di traduzione più $2\cdot1\,001\,000$, circa $26$ millisecondi. Traducendo soltanto il ciclo dopo i primi $500$ giri: $50\,000$ per le mille righe, $10\cdot500\cdot50=250\,000$ per i giri interpretati, $240\,000$ di traduzione, $10\cdot99\,500\cdot2=1\,990\,000$ per il resto. In tutto circa $2{,}5$ millisecondi, dieci volte meno che traducendo tutto.
+@ **A typical program.** It has $1000$ lines run once and a loop of $10$ lines run $100\,000$ times. Interpreting everything: $(1000+10^6)\cdot50\approx50$ milliseconds. Translating everything: $1010\cdot24\,000$ of translation plus $2\cdot1\,001\,000$, about $26$ milliseconds. Translating only the loop after the first $500$ turns: $50\,000$ for the thousand lines, $10\cdot500\cdot50=250\,000$ for the interpreted turns, $240\,000$ of translation, $10\cdot99\,500\cdot2=1\,990\,000$ for the rest. In all about $2.5$ milliseconds, ten times less than translating everything.
+**Il segreto** è che quasi tutto il tempo passa in poche righe: si paga la traduzione dove rende.
+@ **The secret** is that almost all the time is spent in a few lines: translation is paid for where it pays off.
+:::
+Il programma assegna i registri percorrendo gli intervalli dall'alto, e confronta quanti ne servono con la notte più affollata su mille tratti tirati a sorte.
+@ The program assigns the registers by travelling the intervals from the top, and compares how many are needed with the most crowded night on a thousand stretches drawn at random.
+```python Il portiere dei registri ¦ The receptionist of the registers
+import random
+
+⟦tratto¦block⟧ = [("c", "a", "b"), ("d", "c", "a"), ("e", "d", "b"), ("f", "e", "c"), ("g", "f", "d")]
+
+def ⟦intervalli¦intervals⟧(⟦righe¦lines⟧, ⟦servono¦needed⟧):
+    ⟦nasce¦born⟧, ⟦muore¦dies⟧ = {}, {}
+    for t, (d, *⟦letti¦read⟧) in enumerate(⟦righe¦lines⟧, start=1):
+        for x in ⟦letti¦read⟧:
+            ⟦nasce¦born⟧.setdefault(x, 0)
+            ⟦muore¦dies⟧[x] = t
+        ⟦nasce¦born⟧[d] = t
+    for x in ⟦servono¦needed⟧:
+        ⟦muore¦dies⟧[x] = len(⟦righe¦lines⟧) + 1
+    return {x: (⟦nasce¦born⟧[x], ⟦muore¦dies⟧.get(x, ⟦nasce¦born⟧[x] + 1)) for x in ⟦nasce¦born⟧}
+
+def ⟦assegna¦assign⟧(⟦vite¦lives⟧):
+    ⟦posto¦place⟧, ⟦liberi¦free⟧, ⟦attivi¦active⟧, k = {}, [], [], 0
+    for x, (⟦da¦start⟧, a) in sorted(⟦vite¦lives⟧.items(), key=lambda v: v[1]):
+        for y in [y for y in ⟦attivi¦active⟧ if ⟦vite¦lives⟧[y][1] <= ⟦da¦start⟧]:
+            ⟦attivi¦active⟧.remove(y)
+            ⟦liberi¦free⟧.append(⟦posto¦place⟧[y])
+        if not ⟦liberi¦free⟧:
+            ⟦liberi¦free⟧.append(k)
+            k += 1
+        ⟦posto¦place⟧[x] = ⟦liberi¦free⟧.pop()
+        ⟦attivi¦active⟧.append(x)
+    return ⟦posto¦place⟧, k
+
+def ⟦folla¦crowd⟧(⟦vite¦lives⟧):
+    return max(sum(⟦da¦start⟧ <= t < a for ⟦da¦start⟧, a in ⟦vite¦lives⟧.values()) for t in range(60))
+
+⟦vite¦lives⟧ = ⟦intervalli¦intervals⟧(⟦tratto¦block⟧, ["g"])
+print(⟦vite¦lives⟧)
+print(⟦assegna¦assign⟧(⟦vite¦lives⟧), ⟦folla¦crowd⟧(⟦vite¦lives⟧))
+
+random.seed(3)
+⟦uguali¦equal⟧ = 0
+for _ in range(1000):
+    v = {i: (s := random.randrange(50), s + random.randrange(1, 9)) for i in range(40)}
+    ⟦uguali¦equal⟧ += ⟦assegna¦assign⟧(v)[1] == ⟦folla¦crowd⟧(v)
+print("⟦registri uguali alla folla¦registers equal to the crowd⟧:", ⟦uguali¦equal⟧, "⟦su 1000¦of 1000⟧")
+>>> uscita
+{'a': (0, 2), 'b': (0, 3), 'c': (1, 4), 'd': (2, 5), 'e': (3, 4), 'f': (4, 5), 'g': (5, 6)}
+({'a': 0, 'b': 1, 'c': 2, 'd': 0, 'e': 1, 'f': 1, 'g': 1}, 3) 3
+⟦registri uguali alla folla: 1000 su 1000¦registers equal to the crowd: 1000 of 1000⟧
+```
+I sette nomi stanno in tre registri, e su mille casi il portiere ne ha usati ogni volta esattamente quanti ne chiede la notte più affollata. È ciò che dice la dimostrazione, e qui si è visto con i numeri.
+@ The seven names fit in three registers, and in a thousand cases the receptionist used every time exactly as many as the most crowded night asks for. It is what the proof says, and here it has been seen with numbers.
+
+# errori
+::: errore Usare meno nomi per risparmiare registri ¦ Using fewer names to save registers
+Riusare la stessa variabile per tre scopi diversi non aiuta il compilatore, e confonde chi legge. Conta quanti nomi sono vivi insieme, e il compilatore separa da solo le vite diverse di uno stesso nome.
+@ Reusing the same variable for three different purposes does not help the compiler, and confuses the reader. What counts is how many names are alive together, and the compiler separates by itself the different lives of the same name.
+:::
+::: errore Giudicare un traduttore al volo dai primi istanti ¦ Judging a just-in-time translator by its first moments
+Le prime esecuzioni sono interpretate, quelle in mezzo pagano la traduzione, le ultime vanno veloci. Una misura che fa la media di tutte racconta qualcosa che non accade mai.
+@ The first executions are interpreted, those in the middle pay for the translation, the last ones run fast. A measurement that averages them all tells of something that never happens.
+:::
+::: errore Credere che con un raccoglitore la memoria non si perda ¦ Believing that with a collector memory cannot leak
+Un dizionario che ricorda ogni richiesta ricevuta è raggiungibile, e quindi resta, con tutto ciò che contiene. Il raccoglitore libera ciò che nessuno può raggiungere; dimenticare è compito di chi scrive il programma.
+@ A dictionary that remembers every request received is reachable, and therefore stays, with everything it contains. The collector frees what nobody can reach; forgetting is the job of whoever writes the program.
+:::
+
+# esercizi
+::: esercizio La notte più affollata ¦ The most crowded night [base]
+Cinque nomi vivono negli intervalli $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. Quanti registri servono? Assegnali.
+@ Five names live in the intervals $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. How many registers are needed? Assign them.
+>>> soluzione
+**La folla.** Fra $2$ e $3$ ci sono $a,b,c$; fra $5$ e $6$ ci sono $c,d,e$. Il massimo è $3$.
+@ **The crowd.** Between $2$ and $3$ there are $a,b,c$; between $5$ and $6$ there are $c,d,e$. The maximum is $3$.
+---
+**L'assegnazione.** $a\to r_1$, $b\to r_2$, $c\to r_3$. A $4$ sono liberi $r_1$ e $r_2$: $d\to r_1$, ed $e\to r_2$.
+@ **The assignment.** $a\to r_1$, $b\to r_2$, $c\to r_3$. At $4$ $r_1$ and $r_2$ are free: $d\to r_1$, and $e\to r_2$.
+:::
+::: esercizio Tradurre o interpretare ¦ Translating or interpreting [base]
+Interpretare costa $30$, eseguire il codice tradotto $5$, tradurre $1000$. (a) Trova il pareggio. (b) Una funzione viene chiamata $25$ volte: che cosa conviene? (c) E $400$ volte? Quanto si risparmia?
+@ Interpreting costs $30$, running the translated code $5$, translating $1000$. (a) Find the break-even. (b) A function is called $25$ times: what is best? (c) And $400$ times? How much is saved?
+>>> soluzione
+**(a)** $1000/(30-5)=40$ esecuzioni. **(b)** Interpretare: $750$ contro $1000+125$.
+@ **(a)** $1000/(30-5)=40$ executions. **(b)** Interpreting: $750$ against $1000+125$.
+---
+**(c)** Tradurre: $1000+2000=3000$ contro $12\,000$. Si risparmiano $9000$, tre quarti.
+@ **(c)** Translating: $1000+2000=3000$ against $12\,000$. $9000$ are saved, three quarters.
+:::
+::: esercizio Quattro in cerchio ¦ Four in a circle [medio]
+Il grafo delle interferenze è un ciclo di quattro nodi, $a\,b\,c\,d$, e ci sono $k=2$ registri. (a) La regola «metti da parte chi ha meno di $k$ vicini» si può applicare? (b) Se si mette da parte $a$ sperando, che cosa succede agli altri? (c) Al ritorno $a$ trova un colore? E se il ciclo avesse cinque nodi?
+@ The interference graph is a cycle of four nodes, $a\,b\,c\,d$, and there are $k=2$ registers. (a) Can the rule "set aside whoever has fewer than $k$ neighbours" be applied? (b) If $a$ is set aside in hope, what happens to the others? (c) On its return does $a$ find a colour? And if the cycle had five nodes?
+>>> soluzione
+**(a)** No: tutti hanno due vicini, e $2$ non è minore di $2$.
+@ **(a)** No: all have two neighbours, and $2$ is not less than $2$.
+---
+**(b)** Tolto $a$, resta la catena $b\,c\,d$: gli estremi hanno un vicino e si mettono da parte senza problemi, poi l'ultimo.
+@ **(b)** With $a$ removed, the chain $b\,c\,d$ remains: the ends have one neighbour and are set aside without trouble, then the last.
+---
+**(c)** $b$ e $d$ hanno lo stesso colore, diverso da $c$: per $a$ ne resta uno, e la speranza era giusta. Con cinque nodi il ciclo è dispari, due colori sono insufficienti, e qualcuno va in memoria.
+@ **(c)** $b$ and $d$ have the same colour, different from $c$: one is left for $a$, and the hope was right. With five nodes the cycle is odd, two colours are not enough, and someone goes to memory.
+:::
+::: esercizio Chi resta ¦ Who stays [medio]
+Dai nomi vivi si raggiunge l'oggetto A. A porta a B e C, C porta ad A, D porta a B, E porta a F e F porta a E. (a) Che cosa libera il raccoglitore? (b) Un metodo diverso conta, per ogni oggetto, quanti riferimenti gli arrivano, e lo libera quando sono zero. Quali oggetti libera? (c) Che cosa gli sfugge, e perché?
+@ From the live names object A is reached. A leads to B and C, C leads to A, D leads to B, E leads to F and F leads to E. (a) What does the collector free? (b) A different method counts, for every object, how many references arrive at it, and frees it when they are zero. Which objects does it free? (c) What escapes it, and why?
+>>> soluzione
+**(a)** Si visitano A, B, C. Si liberano D, E, F.
+@ **(a)** A, B, C are visited. D, E, F are freed.
+---
+**(b)** D è senza riferimenti in arrivo: si libera, e il conto di B scende da due a uno.
+@ **(b)** Nothing arrives at D: it is freed, and the count of B goes down from two to one.
+---
+**(c)** E e F si tengono a vicenda: ciascuno ha un riferimento in arrivo, dall'altro. Il conto guarda soltanto i vicini, e per accorgersi di un giro staccato bisogna partire dai nomi vivi. Python usa tutti e due i metodi.
+@ **(c)** E and F hold each other: each has one incoming reference, from the other. The count looks only at the neighbours, and to notice a detached loop one must start from the live names. Python uses both methods.
+:::
+::: esercizio Un giro che ne vuole tre ¦ A loop that wants three [avanzato]
+Un ciclo ha tre punti, $1,2,3$, e dopo il $3$ si torna all'$1$. Il nome $a$ è vivo nel passaggio da $1$ a $2$ e in quello da $2$ a $3$; $b$ da $2$ a $3$ e da $3$ a $1$; $c$ da $3$ a $1$ e da $1$ a $2$. (a) Quanti sono vivi in ogni passaggio? (b) Quanti registri servono, se ogni nome deve restare sempre nello stesso? (c) Perché la dimostrazione degli intervalli qui cade? (d) Con una copia in più, `mov`, bastano due registri?
+@ A loop has three points, $1,2,3$, and after $3$ we go back to $1$. The name $a$ is alive in the passage from $1$ to $2$ and in that from $2$ to $3$; $b$ from $2$ to $3$ and from $3$ to $1$; $c$ from $3$ to $1$ and from $1$ to $2$. (a) How many are alive in each passage? (b) How many registers are needed, if every name must always stay in the same one? (c) Why does the proof of the intervals fail here? (d) With one extra copy, `mov`, are two registers enough?
+>>> soluzione
+**(a)** Da $1$ a $2$: $a,c$. Da $2$ a $3$: $a,b$. Da $3$ a $1$: $b,c$. Sempre due.
+@ **(a)** From $1$ to $2$: $a,c$. From $2$ to $3$: $a,b$. From $3$ to $1$: $b,c$. Always two.
+---
+**(b)** Ogni coppia si incontra in qualche passaggio: il grafo è un triangolo, e servono tre colori. La notte più affollata diceva due.
+@ **(b)** Every pair meets in some passage: the graph is a triangle, and three colours are needed. The most crowded night said two.
+---
+**(c)** Lì si partiva dall'alto, dove niente era vivo. Su un cerchio manca un punto da cui cominciare: chi si assegna per primo può trovarsi vicino a chi si assegna per ultimo.
+@ **(c)** There we started from the top, where nothing was alive. On a circle there is no point to begin from: whoever is assigned first may find itself next to whoever is assigned last.
+---
+**(d)** Sì. Con due registri: $a\to r_1$, $c\to r_2$ nel primo passaggio; poi $c$ finisce e $b\to r_2$; poi $a$ finisce e $c\to r_1$. Tornando al punto $1$, $c$ è in $r_1$ e dovrebbe stare in $r_2$: $b$ è appena finito, e una copia da $r_1$ a $r_2$ rimette le cose a posto. $\square$
+@ **(d)** Yes. With two registers: $a\to r_1$, $c\to r_2$ in the first passage; then $c$ ends and $b\to r_2$; then $a$ ends and $c\to r_1$. Coming back to point $1$, $c$ is in $r_1$ and should be in $r_2$: $b$ has just ended, and a copy from $r_1$ to $r_2$ puts things right. $\square$
+:::
+
+# domande
+::: domanda Chi può dividere un registro ¦ Who can share a register
+Quando due nomi possono stare nello stesso registro?
+@ When can two names stay in the same register?
+( ) Quando compaiono in righe diverse. | Un nome può servire anche in righe in cui non compare.
+@ When they appear on different lines. | A name may be needed even on lines where it does not appear.
+(x) Quando in nessun punto servono tutti e due. | Uno parte prima che l'altro arrivi.
+@ When at no point are both needed. | One leaves before the other arrives.
+( ) Quando hanno sempre lo stesso valore. | Basta molto meno, e in quel caso uno dei due è superfluo.
+@ When they always have the same value. | Much less is enough, and in that case one of the two is superfluous.
+:::
+::: domanda Perché scaldarsi ¦ Why warm up
+Un traduttore al volo aspetta che una funzione sia stata eseguita molte volte. Perché non la traduce subito?
+@ A just-in-time translator waits until a function has been run many times. Why does it not translate it at once?
+( ) Perché il processore deve scaldarsi. | È una metafora, e riguarda i conteggi.
+@ Because the processor must warm up. | It is a metaphor, and it is about the counts.
+(x) Perché tradurre costa, e molte funzioni girano una volta sola. | Sotto il pareggio si perderebbe tempo.
+@ Because translating costs, and many functions run only once. | Below the break-even time would be lost.
+( ) Perché all'inizio la funzione potrebbe essere sbagliata. | La correttezza resta fuori dalla scelta.
+@ Because at first the function might be wrong. | Correctness has nothing to do with the choice.
+:::
+::: domanda Che cosa si libera ¦ What gets freed
+Un oggetto è raggiungibile da un nome vivo, e il programma non lo userà mai più. Che cosa fa il raccoglitore?
+@ An object is reachable from a live name, and the program will never use it again. What does the collector do?
+(x) Lo tiene. | Guarda se si può raggiungere, che è una domanda con risposta.
+@ It keeps it. | It looks at whether it can be reached, which is a question with an answer.
+( ) Ferma il programma con un avviso. | Tenere troppo è lecito, e costa soltanto spazio.
+@ It stops the program with a warning. | Keeping too much is allowed, and costs only space.
+( ) Lo libera, perché è inutile. | Per saperlo dovrebbe prevedere il futuro del programma.
+@ It frees it, because it is useless. | To know that it would have to foresee the future of the program.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due nomi vivi insieme vogliono registri diversi: assegnare è colorare un grafo.
+@ Two names alive together want different registers: assigning is colouring a graph.
+- In un tratto senza salti bastano tanti registri quanti sono i nomi vivi nel punto più affollato.
+@ In a stretch without jumps as many registers are enough as there are live names at the most crowded point.
+- Tradurre conviene oltre $C/(i-m)$ esecuzioni: per questo si traducono i punti caldi.
+@ Translating pays beyond $C/(i-m)$ executions: this is why the hot spots are translated.
+- Il raccoglitore tiene ciò che si può raggiungere dai nomi vivi e libera il resto.
+@ The collector keeps what can be reached from the live names and frees the rest.
+:::
+**Prima di questa lezione**: [Migliorare senza cambiare](unit:compilatori-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [Improving without changing](unit:compilatori-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1).
+@ **After this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1).
+**Per approfondire**: G. J. Chaitin e altri, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.
+@ **Further reading**: G. J. Chaitin and others, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.

@@ -1,0 +1,268 @@
+unit: concorrenza-4
+titolo: Fare insieme per davvero ¦ Really doing it together
+sottotitolo: Quanto si guadagna con più processori, e perché una piccola parte di lavoro in fila decide per tutti ¦ How much is gained with more processors, and why a small part of work in line decides for everyone
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Sessantaquattro processori, nove volte più veloce ¦ Sixty-four processors, nine times faster
+Un laboratorio ha un programma che impiega dieci ore. Compra una macchina con $64$ processori, riscrive il codice perché lavorino tutti, e si aspetta il risultato in meno di dieci minuti. Arriva dopo un'ora e otto minuti. I processori funzionano, il programma è corretto. Dove sono finiti gli altri cinquantacinque?
+@ A laboratory has a program that takes ten hours. It buys a machine with $64$ processors, rewrites the code so that they all work, and expects the result in less than ten minutes. It arrives after an hour and eight minutes. The processors work, the program is correct. Where have the other fifty-five gone?
+:::
+
+# idea
+::: idea Un pranzo per cento ¦ A lunch for a hundred
+Pelare cento chili di patate è un lavoro che si divide: con dieci persone ci vuole un decimo del tempo. L'arrosto sta in forno due ore, e con dieci cuochi sta in forno due ore. Per quante mani si aggiungano, il pranzo arriva dopo l'arrosto. Prima di chiamare altra gente conviene chiedersi due cose: quanto lavoro c'è **in tutto**, e quanto è lunga la **catena** di cose che si possono fare soltanto una dopo l'altra.
+@ Peeling a hundred kilos of potatoes is a job that can be divided: with ten people it takes a tenth of the time. The roast stays in the oven for two hours, and with ten cooks it stays in the oven for two hours. However many hands are added, lunch comes after the roast. Before calling more people it pays to ask two things: how much work there is **in all**, and how long is the **chain** of things that can only be done one after the other.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In cucina ci si mette d'accordo a voce. I processori lo fanno attraverso la [memoria](unit:memoria-e-cache-4), e quando si passano di continuo gli stessi dati possono andare più piano di uno solo.
+@ In a kitchen people agree by talking. Processors do it through the [memory](unit:memoria-e-cache-4), and when they keep passing one another the same data they can go slower than a single one.
+- Con più cuochi si può anche decidere di invitare più gente. Questa seconda domanda, quanto lavoro **in più** si fa nello stesso tempo, ha una risposta molto più allegra.
+@ With more cooks one can also decide to invite more people. This second question, how much **more** work is done in the same time, has a much more cheerful answer.
+
+# esperimento
+::: previsione Un ventesimo in fila ¦ One twentieth in line
+Il cinque per cento di un programma va eseguito per forza in fila; il resto si divide perfettamente. Quante volte più veloce può diventare, al massimo, con un numero illimitato di processori?
+@ Five per cent of a program must necessarily be executed in line; the rest divides perfectly. How many times faster can it become, at most, with an unlimited number of processors?
+( ) Quanto si vuole: basta aggiungerne.
+@ As much as one likes: it is enough to add more.
+( ) $95$ volte.
+@ $95$ times.
+(x) $20$ volte.
+@ $20$ times.
+( ) $5$ volte.
+@ $5$ times.
+>>> esito
+Anche se tutto il resto diventasse istantaneo, il cinque per cento rimarrebbe: un ventesimo del tempo di partenza. Con $64$ processori si arriva a circa $15$ volte, con mille a meno di $20$.
+@ Even if all the rest became instantaneous, the five per cent would remain: one twentieth of the starting time. With $64$ processors we get to about $15$ times, with a thousand to less than $20$.
+:::
+::: laboratorio fili
+{"vista":"lavori","scelte":[{"nome":"⟦un progetto¦a project⟧","mani":1,"lavori":{"A":{"dura":2,"a":[0,1]},"B":{"dura":4,"dopo":["A"],"a":[1,0]},"C":{"dura":3,"dopo":["A"],"a":[1,1]},"D":{"dura":3,"dopo":["A"],"a":[1,2]},"E":{"dura":2,"dopo":["B","C"],"a":[2,0.5]},"F":{"dura":4,"dopo":["D"],"a":[2,2]},"G":{"dura":1,"dopo":["E","F"],"a":[3,1]}}},{"nome":"⟦dividere e riunire¦split and gather⟧","mani":2,"lavori":{"L":{"dura":1,"a":[0,1.5]},"A":{"dura":3,"dopo":["L"],"a":[1,0]},"B":{"dura":3,"dopo":["L"],"a":[1,1]},"C":{"dura":3,"dopo":["L"],"a":[1,2]},"D":{"dura":3,"dopo":["L"],"a":[1,3]},"R":{"dura":1,"dopo":["A","B","C","D"],"a":[2,1.5]}}},{"nome":"⟦quasi una catena¦almost a chain⟧","mani":1,"lavori":{"A":{"dura":3,"a":[0,0]},"B":{"dura":3,"dopo":["A"],"a":[1,0]},"C":{"dura":3,"dopo":["B"],"a":[2,0]},"D":{"dura":3,"dopo":["C"],"a":[3,0]},"E":{"dura":1,"dopo":["A"],"a":[1,1]},"F":{"dura":1,"dopo":["A"],"a":[2,1]}}}]}
+---
+In ogni esempio aumenta le mani finché il tempo smette di scendere. Quante ne servono? E che cosa hanno in comune i cerchi colorati?
+@ In every example increase the hands until the time stops falling. How many are needed? And what do the coloured circles have in common?
+:::
+
+# formalismo
+Disegna i lavori come nodi, con una freccia da ciascuno a quelli che lo aspettano: è un [ordine](unit:insiemi-e-relazioni-4) senza giri. Due numeri lo riassumono.
+@ Draw the jobs as nodes, with an arrow from each to those that wait for it: it is an [order](unit:insiemi-e-relazioni-4) without loops. Two numbers summarise it.
+::: definizione Lavoro e cammino critico ¦ Work and critical path
+Il **lavoro** $T_1$ è la somma di tutte le durate, il tempo con una mano sola. Il **cammino critico** $T_\infty$ è la catena più lunga, il tempo con mani infinite. Con $p$ mani il tempo è $T_p$, e l'**accelerazione** è $T_1/T_p$.
+@ The **work** $T_1$ is the sum of all the durations, the time with a single hand. The **critical path** $T_\infty$ is the longest chain, the time with infinite hands. With $p$ hands the time is $T_p$, and the **speed-up** is $T_1/T_p$.
+:::
+::: legge Fra due limiti ¦ Between two limits
+Se nessuna mano resta ferma quando c'è un lavoro pronto,
+@ If no hand stands idle when there is a job ready,
+$$\max\!\left(\frac{T_1}{p},\,T_\infty\right)\;\le\;T_p\;\le\;\frac{T_1}{p}+T_\infty .$$
+:::
+Finché $T_1/p$ è molto più grande di $T_\infty$, raddoppiare le mani quasi dimezza il tempo. Quando i due si somigliano, il guadagno finisce: il rapporto $T_1/T_\infty$ dice quante mani vale la pena di avere.
+@ As long as $T_1/p$ is much greater than $T_\infty$, doubling the hands almost halves the time. When the two are similar, the gain ends: the ratio $T_1/T_\infty$ says how many hands are worth having.
+Il caso più semplice è un programma con una quota $s$ di lavoro in fila e il resto che si divide alla perfezione.
+@ The simplest case is a program with a share $s$ of work in line and the rest dividing perfectly.
+::: lettura La legge di Amdahl ¦ Amdahl's law
+{{fig:quotainfila}}
+---
+$$S(p)=\frac{1}{\parte{s}{s}+\parte{p}{\dfrac{1-s}{p}}}\;<\;\frac1{\parte{s}{s}}$$
+[s] $s$ : la quota **in fila** resta lunga uguale
+@ the share **in line** stays the same length
+[p] $\frac{1-s}{p}$ : la quota che si **divide** si accorcia, fino a sparire
+@ the share that **divides** gets shorter, until it vanishes
+:::
+Con $s=0{,}1$ e $p=64$ si ha $S=1/(0{,}1+0{,}9/64)\approx8{,}8$: dieci ore diventano un'ora e otto minuti. È il caso del laboratorio.
+@ With $s=0.1$ and $p=64$ we have $S=1/(0.1+0.9/64)\approx8.8$: ten hours become an hour and eight minutes. It is the case of the laboratory.
+**L'altra domanda.** Chi compra una macchina più grande di solito la usa per problemi più grandi. Se in un tempo fisso la quota in fila è $s$, e la parte che si divide viene allargata per tenere occupate $p$ mani, il lavoro fatto è $s+(1-s)\,p$ volte tanto. Con gli stessi numeri fa $57{,}7$. Le due leggi sono d'accordo, e rispondono a domande diverse.
+@ **The other question.** Whoever buys a bigger machine usually uses it for bigger problems. If in a fixed time the share in line is $s$, and the part that divides is enlarged to keep $p$ hands busy, the work done is $s+(1-s)\,p$ times as much. With the same numbers that makes $57.7$. The two laws agree, and answer different questions.
+::: approfondimento Il giorno in cui gli orologi si fermarono ¦ The day the clocks stopped
+Per trent'anni i programmi sono diventati più veloci da soli: ogni nuovo processore aveva un orologio più rapido. Verso il $2005$ la frequenza si è fermata intorno a pochi miliardi di battiti al secondo, perché portare via il calore prodotto era diventato impossibile. I transistor continuavano a raddoppiare, e i costruttori li hanno usati per mettere più processori nello stesso pezzo. Da allora un programma scritto in fila corre quasi come allora. Gene Amdahl aveva pubblicato la sua osservazione nel $1967$, per sostenere che conveniva un processore solo e veloce. Nel $1988$ John Gustafson, davanti a una macchina con $1024$ processori che accelerava alcuni calcoli di oltre mille volte, propose l'altra lettura.
+@ For thirty years programs became faster by themselves: every new processor had a quicker clock. Around $2005$ the frequency stopped at a few billion beats per second, because the heat produced could no longer be carried away. Transistors kept doubling, and the makers used them to put more processors in the same piece. Since then a program written in line runs almost as it did then. Gene Amdahl had published his observation in $1967$, to argue that a single fast processor was worth more. In $1988$ John Gustafson, in front of a machine with $1024$ processors that sped up some computations more than a thousand times, proposed the other reading.
+:::
+
+# dimostrazione
+**I due limiti da sotto.** In $T_p$ secondi $p$ mani fanno al più $p\,T_p$ secondi di lavoro, quindi $p\,T_p\ge T_1$. E la catena più lunga va comunque percorsa: $T_p\ge T_\infty$. $\square$
+@ **The two limits from below.** In $T_p$ seconds $p$ hands do at most $p\,T_p$ seconds of work, so $p\,T_p\ge T_1$. And the longest chain must be travelled anyway: $T_p\ge T_\infty$. $\square$
+**Il limite da sopra.** Dividi la durata in istanti **pieni**, con tutte le $p$ mani al lavoro, e istanti **radi**, con almeno una ferma. Gli istanti pieni durano in tutto al più $T_1/p$, perché ciascuno consuma $p$ unità di lavoro. In un istante rado, se una mano è ferma, nessun lavoro pronto sta aspettando: ogni lavoro pronto è in corso. Considera ciò che resta da fare in quel momento, e la sua catena più lunga: comincia con un lavoro pronto, quindi in corso, e si accorcia di pari passo con il tempo. Gli istanti radi durano in tutto al più $T_\infty$. La somma dà il limite. $\square$
+@ **The limit from above.** Divide the duration into **full** instants, with all $p$ hands at work, and **sparse** ones, with at least one idle. The full instants last in all at most $T_1/p$, because each consumes $p$ units of work. In a sparse instant, if a hand is idle, no ready job is waiting: every ready job is in progress. Consider what remains to be done at that moment, and its longest chain: it begins with a ready job, therefore in progress, and it shortens in step with time. The sparse instants last in all at most $T_\infty$. The sum gives the limit. $\square$
+**Una conseguenza comoda.** I due addendi sono ciascuno al più la durata **migliore possibile** $T^*$, quindi $T_p\le2\,T^*$. Trovare l'ordine perfetto è un problema [difficile](unit:p-np-e-np-completezza-4); prendere il primo lavoro pronto costa al più il doppio. $\square$
+@ **A convenient consequence.** The two terms are each at most the **best possible** duration $T^*$, so $T_p\le2\,T^*$. Finding the perfect order is a [hard](unit:p-np-e-np-completezza-4) problem; taking the first ready job costs at most twice as much. $\square$
+
+# esempi
+::: esempio Sommare mille numeri ad albero ¦ Adding a thousand numbers as a tree
+Sommare $1024$ numeri in fila è una catena di $1023$ somme. L'addizione è [associativa](unit:oggetti-e-funzioni-3), quindi si può cambiare l'ordine: prima $512$ coppie, poi $256$ coppie di risultati, e così via.
+@ Adding $1024$ numbers in line is a chain of $1023$ additions. Addition is [associative](unit:oggetti-e-funzioni-3), so the order can be changed: first $512$ pairs, then $256$ pairs of results, and so on.
+**Il lavoro** è lo stesso: $512+256+\dots+1=1023$ somme.
+@ **The work** is the same: $512+256+\dots+1=1023$ additions.
+**Il cammino critico** è diventato il numero dei livelli: $\log_21024=10$.
+@ **The critical path** has become the number of levels: $\log_21024=10$.
+**Con $32$ mani.** I livelli richiedono $16,8,4,2$ passi e poi $1$ per ciascuno dei sei rimasti: $36$ passi in tutto. La legge prometteva fra $1023/32\approx32$ e $32+10=42$. L'accelerazione è $1023/36\approx28$, e il massimo raggiungibile con qualunque numero di mani è $1023/10\approx102$.
+@ **With $32$ hands.** The levels require $16,8,4,2$ steps and then $1$ for each of the six left: $36$ steps in all. The law promised between $1023/32\approx32$ and $32+10=42$. The speed-up is $1023/36\approx28$, and the most that can be reached with any number of hands is $1023/10\approx102$.
+:::
+Il programma distribuisce lavori con precedenze a chi è libero, e confronta la durata con i due limiti.
+@ The program hands out jobs with precedences to whoever is free, and compares the duration with the two limits.
+```python Un distributore di lavori ¦ A job dispatcher
+from functools import cache
+
+⟦lavori¦jobs⟧ = {"A": (2, ""), "B": (4, "A"), "C": (3, "A"), "D": (3, "A"), "E": (2, "BC"), "F": (4, "D"), "G": (1, "EF")}
+
+@cache
+def ⟦coda¦tail⟧(x):
+    """⟦La catena più lunga che comincia con x.¦The longest chain that starts with x.⟧"""
+    ⟦dopo¦after⟧ = [y for y, (_, ⟦prima¦before⟧) in ⟦lavori¦jobs⟧.items() if x in ⟦prima¦before⟧]
+    return ⟦lavori¦jobs⟧[x][0] + max(map(⟦coda¦tail⟧, ⟦dopo¦after⟧), default=0)
+
+def ⟦durata¦length⟧(p):
+    ⟦fine¦end⟧, ⟦libere¦free⟧ = {}, [0] * p
+    while len(⟦fine¦end⟧) < len(⟦lavori¦jobs⟧):
+        ⟦pronti¦ready⟧ = {
+            x: max((⟦fine¦end⟧[y] for y in ⟦prima¦before⟧), default=0)
+            for x, (_, ⟦prima¦before⟧) in ⟦lavori¦jobs⟧.items()
+            if x not in ⟦fine¦end⟧ and all(y in ⟦fine¦end⟧ for y in ⟦prima¦before⟧)
+        }
+        ⟦mano¦hand⟧ = ⟦libere¦free⟧.index(min(⟦libere¦free⟧))
+        ⟦ora¦now⟧ = max(⟦libere¦free⟧[⟦mano¦hand⟧], min(⟦pronti¦ready⟧.values()))
+        x = max((x for x, t in ⟦pronti¦ready⟧.items() if t <= ⟦ora¦now⟧), key=⟦coda¦tail⟧)
+        ⟦fine¦end⟧[x] = ⟦libere¦free⟧[⟦mano¦hand⟧] = ⟦ora¦now⟧ + ⟦lavori¦jobs⟧[x][0]
+    return max(⟦fine¦end⟧.values())
+
+⟦lavoro¦work⟧, ⟦catena¦chain⟧ = sum(d for d, _ in ⟦lavori¦jobs⟧.values()), max(map(⟦coda¦tail⟧, ⟦lavori¦jobs⟧))
+print("⟦lavoro¦work⟧", ⟦lavoro¦work⟧, "⟦catena¦chain⟧", ⟦catena¦chain⟧)
+for p in range(1, 5):
+    print(p, ⟦durata¦length⟧(p), f"{max(⟦lavoro¦work⟧ / p, ⟦catena¦chain⟧):5.1f} {⟦lavoro¦work⟧ / p + ⟦catena¦chain⟧:5.1f}")
+
+def amdahl(s, p):
+    return 1 / (s + (1 - s) / p)
+
+print([round(amdahl(0.1, p), 2) for p in (2, 8, 64, 1024)])
+>>> uscita
+⟦lavoro 19 catena 10¦work 19 chain 10⟧
+1 19  19.0  29.0
+2 11  10.0  19.5
+3 10  10.0  16.3
+4 10  10.0  14.8
+[1.82, 4.71, 8.77, 9.91]
+```
+Con tre mani si tocca il cammino critico, e la quarta resta a guardare. L'ultima riga mostra la stanchezza di Amdahl: da $64$ a $1024$ processori, sedici volte tanti, si passa da $8{,}77$ a $9{,}91$.
+@ With three hands the critical path is reached, and the fourth stands and watches. The last line shows Amdahl's weariness: from $64$ to $1024$ processors, sixteen times as many, we go from $8.77$ to $9.91$.
+
+# errori
+::: errore Aggiungere mani senza guardare la catena ¦ Adding hands without looking at the chain
+Prima si misura che cosa è in fila: la lettura di un file, una [serratura](unit:concorrenza-2) contesa, la riunione dei risultati. Dimezzare $s$ da $0{,}1$ a $0{,}05$ raddoppia il limite; raddoppiare i processori spesso lo sfiora appena.
+@ First measure what is in line: the reading of a file, a contended [lock](unit:concorrenza-2), the gathering of the results. Halving $s$ from $0.1$ to $0.05$ doubles the limit; doubling the processors often barely grazes it.
+:::
+::: errore Dividere in pezzi troppo piccoli ¦ Dividing into pieces that are too small
+Affidare un lavoro a un altro filo costa qualche migliaio di operazioni. Se il pezzo ne contiene dieci, si passa il tempo a consegnare. I pezzi devono essere grandi rispetto al costo di darli via, e abbastanza numerosi da tenere tutti occupati.
+@ Entrusting a job to another thread costs a few thousand operations. If the piece contains ten, the time is spent delivering. The pieces must be large with respect to the cost of giving them away, and numerous enough to keep everyone busy.
+:::
+::: errore Misurare l'accelerazione contro la versione sbagliata ¦ Measuring the speed-up against the wrong version
+Il confronto giusto è con il miglior programma in fila. Un algoritmo parallelo eseguito con $p=1$ ha tutti i costi della divisione e nessun vantaggio: superare lui è facile.
+@ The right comparison is with the best program in line. A parallel algorithm run with $p=1$ has all the costs of dividing and none of the advantages: beating that one is easy.
+:::
+
+# esercizi
+::: esercizio Applicare la legge ¦ Applying the law [base]
+Un programma ha una quota in fila del $20$ per cento. (a) Quanto accelera con $4$ processori? (b) Con $16$? (c) Qual è il limite? (d) Se dura un'ora, qual è il tempo più breve che si può sperare?
+@ A program has a share in line of $20$ per cent. (a) How much does it speed up with $4$ processors? (b) With $16$? (c) What is the limit? (d) If it lasts an hour, what is the shortest time one can hope for?
+>>> soluzione
+**(a)** $1/(0{,}2+0{,}8/4)=1/0{,}4=2{,}5$. **(b)** $1/(0{,}2+0{,}05)=4$.
+@ **(a)** $1/(0.2+0.8/4)=1/0.4=2.5$. **(b)** $1/(0.2+0.05)=4$.
+---
+**(c)** $1/0{,}2=5$. **(d)** Un quinto di un'ora: $12$ minuti, senza mai raggiungerli.
+@ **(c)** $1/0.2=5$. **(d)** A fifth of an hour: $12$ minutes, without ever reaching them.
+:::
+::: esercizio Lavoro e catena ¦ Work and chain [base]
+Quattro lavori: A dura $3$; B dura $2$ e viene dopo A; C dura $5$; D dura $1$ e viene dopo B e C. Trova $T_1$ e $T_\infty$. Con due mani quanto ci vuole?
+@ Four jobs: A lasts $3$; B lasts $2$ and comes after A; C lasts $5$; D lasts $1$ and comes after B and C. Find $T_1$ and $T_\infty$. With two hands how long does it take?
+>>> soluzione
+**I due numeri.** $T_1=3+2+5+1=11$. Le catene sono A, B, D con $6$ e C, D con $6$: $T_\infty=6$.
+@ **The two numbers.** $T_1=3+2+5+1=11$. The chains are A, B, D with $6$ and C, D with $6$: $T_\infty=6$.
+---
+**Due mani.** Una fa A e B, l'altra C: finiscono insieme a $5$. Poi D: $6$. È il cammino critico, e una terza mano sarebbe inutile.
+@ **Two hands.** One does A and B, the other C: they finish together at $5$. Then D: $6$. It is the critical path, and a third hand would be useless.
+:::
+::: esercizio Dedurre la quota da una misura ¦ Deducing the share from a measurement [medio]
+Con $8$ processori un programma va $4$ volte più veloce. Supponendo valida la legge di Amdahl, trova $s$. Quanto accelererà con $32$?
+@ With $8$ processors a program goes $4$ times faster. Assuming Amdahl's law holds, find $s$. How much will it speed up with $32$?
+>>> soluzione
+**L'equazione.** $s+\dfrac{1-s}{8}=\dfrac14$, cioè $8s+1-s=2$, da cui $s=\dfrac17\approx0{,}143$.
+@ **The equation.** $s+\dfrac{1-s}{8}=\dfrac14$, that is $8s+1-s=2$, from which $s=\dfrac17\approx0.143$.
+---
+**La previsione.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5{,}9$. Quadruplicare i processori porta da $4$ a meno di $6$; il limite è $7$.
+@ **The forecast.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5.9$. Quadrupling the processors takes us from $4$ to less than $6$; the limit is $7$.
+:::
+::: esercizio Due leggi, due domande ¦ Two laws, two questions [medio]
+Un modello del tempo gira in un'ora: $6$ minuti in fila, $54$ di calcolo che si divide. Con $60$ processori: (a) in quanto finirebbe lo stesso modello? (b) Tenendo fissa l'ora, quante volte più calcolo si potrebbe fare? (c) Perché la prima risposta delude chi vuole la previsione prima, e la seconda rallegra chi la vuole più precisa?
+@ A weather model runs in an hour: $6$ minutes in line, $54$ of computation that divides. With $60$ processors: (a) in how long would the same model finish? (b) Keeping the hour fixed, how many times more computation could be done? (c) Why does the first answer disappoint those who want the forecast sooner, and the second cheer those who want it more precise?
+>>> soluzione
+**(a)** $6+54/60=6{,}9$ minuti: accelerazione $60/6{,}9\approx8{,}7$.
+@ **(a)** $6+54/60=6.9$ minutes: speed-up $60/6.9\approx8.7$.
+---
+**(b)** In $54$ minuti, $60$ processori fanno $60\cdot54=3240$ minuti di calcolo invece di $54$: la parte che si divide diventa $60$ volte più grande. In tutto $(6+3240)/60=54{,}1$ volte il lavoro di prima.
+@ **(b)** In $54$ minutes, $60$ processors do $60\cdot54=3240$ minutes of computation instead of $54$: the part that divides becomes $60$ times larger. In all $(6+3240)/60=54.1$ times the previous work.
+---
+**(c)** Il tempo minimo è fissato dai sei minuti in fila. La precisione cresce con il calcolo, e quello si può moltiplicare, purché i sei minuti restino sei anche con un problema più grande.
+@ **(c)** The minimum time is fixed by the six minutes in line. Precision grows with computation, and that can be multiplied, provided the six minutes stay six even with a larger problem.
+:::
+::: esercizio Quanto può costare un ordine sfortunato ¦ How much an unlucky order can cost [avanzato]
+Con $p$ mani si devono fare $p(p-1)$ lavori da $1$ e uno da $p$, senza precedenze. (a) Qual è la durata migliore? (b) Che cosa succede se il lavoro lungo viene preso per ultimo? (c) Confronta con il fattore $2$ della dimostrazione, e di' quale regola semplice evita il guaio.
+@ With $p$ hands we must do $p(p-1)$ jobs of $1$ and one of $p$, without precedences. (a) What is the best duration? (b) What happens if the long job is taken last? (c) Compare with the factor $2$ of the proof, and say which simple rule avoids the trouble.
+>>> soluzione
+**(a)** Una mano fa il lavoro lungo, le altre $p-1$ fanno $p$ lavori corti ciascuna: in tutto $p(p-1)$. Durata $p$, ed è il minimo, perché il lungo da solo dura $p$.
+@ **(a)** One hand does the long job, the other $p-1$ do $p$ short jobs each: in all $p(p-1)$. Duration $p$, and it is the minimum, because the long one alone lasts $p$.
+---
+**(b)** I corti occupano tutte le mani per $p-1$ unità, poi comincia il lungo: $2p-1$. Con $p=3$ sono $5$ invece di $3$.
+@ **(b)** The short ones occupy all the hands for $p-1$ units, then the long one starts: $2p-1$. With $p=3$ they are $5$ instead of $3$.
+---
+**(c)** Il rapporto è $2-\frac1p$, vicino quanto si vuole a $2$: il fattore della dimostrazione è il migliore possibile per un ordine qualunque. La regola è prendere prima i lavori lunghi, o meglio quelli con la catena più lunga davanti, come fa il laboratorio. $\square$
+@ **(c)** The ratio is $2-\frac1p$, as close as we like to $2$: the factor of the proof is the best possible for an arbitrary order. The rule is to take the long jobs first, or better those with the longest chain ahead, as the laboratory does. $\square$
+:::
+
+# domande
+::: domanda Il limite di Amdahl ¦ Amdahl's limit
+Una quota $s=0{,}25$ del lavoro è in fila. Qual è l'accelerazione massima?
+@ A share $s=0.25$ of the work is in line. What is the maximum speed-up?
+( ) $25$. | Bisogna dividere per $s$, che è una frazione.
+@ $25$. | One must divide by $s$, which is a fraction.
+( ) $75$. | È la percentuale che si divide.
+@ $75$. | It is the percentage that divides.
+(x) $4$. | Resta comunque un quarto del tempo di partenza.
+@ $4$. | A quarter of the starting time remains anyway.
+:::
+::: domanda Mani in più ¦ Extra hands
+Un progetto ha lavoro $60$ e cammino critico $15$. Se si riesce a finire in $15$, quante mani servono almeno?
+@ A project has work $60$ and critical path $15$. If it can be finished in $15$, at least how many hands are needed?
+(x) Almeno $4$. | In $15$ unità di tempo $p$ mani fanno al più $15p$ di lavoro, e ne servono $60$.
+@ At least $4$. | In $15$ units of time $p$ hands do at most $15p$ of work, and $60$ are needed.
+( ) Ne basta una. | Ci metterebbe $60$.
+@ One is enough. | It would take $60$.
+( ) Almeno $15$. | È la durata: il numero di mani viene da un rapporto.
+@ At least $15$. | That is the duration: the number of hands comes from a ratio.
+:::
+::: domanda Più lento con due ¦ Slower with two
+Un programma con due fili è più lento che con uno. Quale spiegazione è plausibile?
+@ A program with two threads is slower than with one. Which explanation is plausible?
+( ) È impossibile: due mani fanno sempre almeno quanto una. | Contano anche il tempo per consegnare e per mettersi d'accordo.
+@ It is impossible: two hands always do at least as much as one. | The time to deliver and to agree counts too.
+(x) I pezzi sono piccoli, e consegnarli costa più che farli. | Oppure i due si contendono di continuo gli stessi dati.
+@ The pieces are small, and delivering them costs more than doing them. | Or the two keep contending for the same data.
+( ) La legge di Amdahl prevede rallentamenti. | Prevede guadagni piccoli, mai perdite: i costi di divisione le mancano.
+@ Amdahl's law predicts slowdowns. | It predicts small gains, never losses: it leaves out the costs of dividing.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due numeri descrivono un lavoro da dividere: quanto è in tutto, e quanto è lunga la catena più lunga.
+@ Two numbers describe a job to be divided: how much it is in all, and how long the longest chain is.
+- Con $p$ mani si finisce fra il maggiore dei due limiti e la loro somma.
+@ With $p$ hands one finishes between the greater of the two limits and their sum.
+- Una quota $s$ in fila limita l'accelerazione a $1/s$.
+@ A share $s$ in line limits the speed-up to $1/s$.
+- A tempo fisso si può fare molto più lavoro: è un'altra domanda, con un'altra risposta.
+@ In a fixed time much more work can be done: it is another question, with another answer.
+:::
+**Prima di questa lezione**: [Scambiarsi messaggi](unit:concorrenza-3), [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+@ **Before this lesson**: [Exchanging messages](unit:concorrenza-3), [When memory sets the pace](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Dal testo all'albero](unit:compilatori-1).
+@ **After this lesson**: [From text to tree](unit:compilatori-1).
+**Per approfondire**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.
+@ **Further reading**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.

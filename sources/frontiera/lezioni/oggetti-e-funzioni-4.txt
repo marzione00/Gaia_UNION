@@ -1,0 +1,271 @@
+unit: oggetti-e-funzioni-4
+titolo: Due modi di crescere ¦ Two ways to grow
+sottotitolo: Perché una scelta fatta il primo giorno rende facili certe novità e faticose altre ¦ Why a choice made on the first day makes some novelties easy and others laborious
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Lo stesso programma, due destini ¦ The same program, two destinies
+Due squadre partono dallo stesso programma di disegno, tre figure e tre operazioni. La prima scrive una classe per figura; la seconda un file per operazione. Dopo un anno la prima aggiunge figure in un pomeriggio, e per aggiungere «esporta in PDF» ha dovuto riaprire diciotto classi. Alla seconda succede l'esatto contrario. Nessuna delle due ha programmato male. Che cosa hanno scelto, il primo giorno, senza saperlo?
+@ Two teams start from the same drawing program, three shapes and three operations. The first writes one class per shape; the second one file per operation. After a year the first adds shapes in an afternoon, and to add "export to PDF" it had to reopen eighteen classes. The exact opposite happens to the second. Neither has programmed badly. What did they choose, on the first day, without knowing it?
+:::
+
+# idea
+::: idea Un archivio, due schedari ¦ One archive, two filing cabinets
+Uno studio conserva, per ogni cliente, contratti, fatture e lettere. Si può tenere **un faldone per cliente**, con dentro i suoi tre fascicoli, oppure **un faldone per tipo di documento**, con dentro tutti i clienti. Arriva un cliente nuovo: nel primo caso si compra un faldone, nel secondo se ne aprono tre. Arriva un documento nuovo, le ricevute: nel primo caso si aprono tutti i faldoni, nel secondo se ne compra uno. I fogli sono gli stessi. Cambia da quale parte li si è tagliati.
+@ An office keeps, for each client, contracts, invoices and letters. It can keep **one binder per client**, with the three files inside, or **one binder per kind of document**, with all the clients inside. A new client arrives: in the first case one binder is bought, in the second three are opened. A new document arrives, the receipts: in the first case all the binders are opened, in the second one is bought. The sheets are the same. What changes is the side from which they were cut.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Aprire un faldone costa un minuto. Riaprire un file di codice che funziona vuol dire rileggerlo, riprovarlo, forse chiedere il permesso a chi lo cura, e magari il file è di un'altra ditta.
+@ Opening a binder costs a minute. Reopening a file of working code means rereading it, testing it again, perhaps asking permission of those who look after it, and the file may belong to another company.
+- I fogli di uno studio sono indipendenti. Nel codice certe caselle si somigliano, e conviene scriverle una volta sola, in un posto comune.
+@ The sheets of an office are independent. In code some cells resemble one another, and it pays to write them only once, in a common place.
+
+# esperimento
+::: previsione Un'operazione in più ¦ One more operation
+Un programma ha $4$ tipi e $3$ operazioni, con una classe per tipo. Si aggiunge un'operazione. Quanti file già esistenti vanno riaperti?
+@ A program has $4$ types and $3$ operations, with one class per type. One operation is added. How many existing files must be reopened?
+( ) Nessuno, si scrive un file nuovo.
+@ None, a new file is written.
+( ) Uno.
+@ One.
+( ) Tre, uno per operazione.
+@ Three, one per operation.
+(x) Quattro, uno per tipo.
+@ Four, one per type.
+>>> esito
+Ogni classe deve imparare la risposta nuova, e le classi sono quattro. Aggiungendo invece un tipo si scrive un file solo, con tre pezzi dentro, e gli altri restano chiusi.
+@ Every class must learn the new answer, and the classes are four. Adding a type instead means writing a single file, with three pieces inside, and the others stay closed.
+:::
+::: laboratorio oggetti
+{"vista":"cresce","scelte":[{"nome":"⟦partenza piccola¦small start⟧","partenza":[2,2],"stile":"classi"},{"nome":"⟦molti tipi¦many types⟧","partenza":[5,2],"stile":"classi"},{"nome":"⟦molte operazioni¦many operations⟧","partenza":[2,5],"stile":"funzioni"}]}
+---
+Aggiungi due tipi e due operazioni, nell'ordine che vuoi, con ciascuno dei due stili. Quale ordine riapre meno file con le classi? E con le funzioni?
+@ Add two types and two operations, in the order you like, with each of the two styles. Which order reopens fewer files with classes? And with functions?
+:::
+
+# formalismo
+Metti i tipi sulle righe e le operazioni sulle colonne di una tabella. Ogni casella è un pezzo di codice: l'area del cerchio, il disegno del quadrato. Un programma con $T$ tipi e $O$ operazioni ha $T\cdot O$ caselle, comunque lo si organizzi. Un file è un modo di **raccogliere caselle vicine**, per righe o per colonne.
+@ Put the types on the rows and the operations on the columns of a table. Every cell is a piece of code: the area of the circle, the drawing of the square. A program with $T$ types and $O$ operations has $T\cdot O$ cells, however it is organised. A file is a way of **gathering neighbouring cells**, by rows or by columns.
+::: lettura Una riga nuova, una colonna nuova ¦ A new row, a new column
+{{fig:tabellacresce}}
+---
+$$\parte{t}{T\to T+1}:\;O\text{ ⟦caselle¦cells⟧}\qquad\qquad\parte{o}{O\to O+1}:\;T\text{ ⟦caselle¦cells⟧}$$
+[t] $T+1$ : un **tipo** in più è una riga; chi ha tagliato per righe scrive un file, chi per colonne li riapre tutti
+@ one more **type** is a row; whoever cut by rows writes one file, whoever cut by columns reopens them all
+[o] $O+1$ : un'**operazione** in più è una colonna, e le parti si scambiano
+@ one more **operation** is a column, and the roles are swapped
+:::
+::: legge Il conto dei file riaperti ¦ The count of reopened files
+| Si aggiunge | una classe per tipo | una funzione per operazione |
+@ | One adds | one class per type | one function per operation |
+|---|---|---|
+| un tipo | $1$ nuovo, $0$ riaperti | $0$ nuovi, $O$ riaperti |
+@ | a type | $1$ new, $0$ reopened | $0$ new, $O$ reopened |
+| un'operazione | $0$ nuovi, $T$ riaperti | $1$ nuovo, $0$ riaperti |
+@ | an operation | $0$ new, $T$ reopened | $1$ new, $0$ reopened |
+:::
+La domanda utile è una previsione: **che cosa arriverà più spesso?** In un gioco arrivano personaggi, e le azioni sono sempre quelle: classi. In un compilatore i tipi di istruzione cambiano di rado, e ogni mese c'è un'analisi nuova: funzioni.
+@ The useful question is a forecast: **what will arrive more often?** In a game characters arrive, and the actions are always the same: classes. In a compiler the kinds of instruction rarely change, and every month there is a new analysis: functions.
+**Ricette con un nome.** Certe soluzioni tornano così spesso da avere un nome. Tre si capiscono con una riga ciascuna:
+@ **Recipes with a name.** Some solutions come back so often that they have a name. Three can be understood with one line each:
+- **strategia**: la parte che varia si riceve come [funzione](unit:oggetti-e-funzioni-3), per esempio il criterio con cui ordinare;
+@ **strategy**: the part that varies is received as a [function](unit:oggetti-e-funzioni-3), for example the criterion by which to sort;
+- **osservatore**: chi cambia tiene un elenco di funzioni da chiamare, e ignora chi le ha messe;
+@ **observer**: the one that changes keeps a list of functions to call, and does not know who put them there;
+- **involucro**: un oggetto con la stessa interfaccia di quello che contiene, come [Riprova](unit:oggetti-e-funzioni-2), che aggiunge un comportamento attorno.
+@ **decorator**: an object with the same interface as the one it contains, like [Retry](unit:oggetti-e-funzioni-2), which adds a behaviour around it.
+**Gli effetti ai bordi.** Un programma deve pur leggere, scrivere, chiedere l'ora. Conviene che lo faccia in uno strato sottile all'esterno, e che il cuore sia di funzioni pure: ricevono dati, restituiscono decisioni. Il cuore si prova con una riga, senza schermo e senza rete.
+@ **Effects at the edges.** A program must after all read, write, ask the time. It pays to do so in a thin outer layer, and to have a heart of pure functions: they receive data, they return decisions. The heart is tested with one line, without a screen and without a network.
+::: approfondimento Un problema con un nome ¦ A problem with a name
+John Reynolds descrisse i due tagli nel $1975$, e William Cook li confrontò di nuovo nel $1990$. Il nome usato oggi, «problema dell'espressione», viene da un messaggio che Philip Wadler spedì nel $1998$ a una lista di discussione: trovare un linguaggio in cui si aggiungano sia tipi sia operazioni, senza riaprire i file esistenti e senza rinunciare al controllo dei tipi. Le soluzioni esistono. I multimetodi scelgono la casella guardando la riga e la colonna insieme; le classi di tipi di Haskell e i tratti di Rust permettono di scrivere una casella in un file a parte. Costano un po' di complicazione, e il conto della tabella resta utile per decidere quando pagarla. Le ricette con un nome furono raccolte in un libro del $1994$ da quattro autori, Gamma, Helm, Johnson e Vlissides.
+@ John Reynolds described the two cuts in $1975$, and William Cook compared them again in $1990$. The name used today, "expression problem", comes from a message that Philip Wadler sent in $1998$ to a discussion list: to find a language in which both types and operations can be added, without reopening the existing files and without giving up type checking. Solutions exist. Multimethods choose the cell by looking at the row and the column together; Haskell's type classes and Rust's traits allow a cell to be written in a separate file. They cost some complication, and the count of the table remains useful for deciding when to pay for it. The recipes with a name were collected in a book of $1994$ by four authors, Gamma, Helm, Johnson and Vlissides.
+:::
+
+# dimostrazione
+**L'ordine delle novità conta.** Si parte da $T$ tipi e $O$ operazioni, con una classe per tipo, e in un certo ordine arrivano $p$ tipi e $q$ operazioni. Un tipo non riapre niente. Un'operazione riapre tante classi quante ce ne sono in quel momento, fra $T$ e $T+p$. Il totale $R$ dei file riaperti soddisfa quindi
+@ **The order of the novelties matters.** We start from $T$ types and $O$ operations, with one class per type, and in some order $p$ types and $q$ operations arrive. A type reopens nothing. An operation reopens as many classes as there are at that moment, between $T$ and $T+p$. The total $R$ of the reopened files therefore satisfies
+$$q\,T\;\le\;R\;\le\;q\,(T+p).$$
+Il minimo si ha quando tutte le operazioni arrivano prima dei tipi, il massimo quando arrivano dopo. $\square$
+@ The minimum is reached when all the operations arrive before the types, the maximum when they arrive after. $\square$
+**Una versione nuova che costa poco.** Se i dati sono immutabili, «cambiare» vuol dire costruire una versione nuova lasciando intatta la vecchia. In un albero binario, per cambiare un nodo a profondità $h$ si rifanno quel nodo e i suoi antenati, perché ciascuno deve indicare il figlio nuovo: $h+1$ nodi in tutto. Ogni altro sottoalbero è appeso, identico, a tutte e due le versioni. In un [albero bilanciato](unit:strutture-dati-3) di $n$ nodi sono circa $\log_2n$ nodi nuovi, e la versione di ieri resta leggibile. $\square$
+@ **A new version that costs little.** If the data are immutable, "changing" means building a new version leaving the old one intact. In a binary tree, to change a node at depth $h$ we remake that node and its ancestors, because each must point to the new child: $h+1$ nodes in all. Every other subtree hangs, identical, from both versions. In a [balanced tree](unit:strutture-dati-3) of $n$ nodes that is about $\log_2n$ new nodes, and yesterday's version stays readable. $\square$
+
+# esempi
+::: esempio Un anno di novità ¦ A year of novelties
+Si parte da $T=3$ tipi e $O=4$ operazioni. In un anno arrivano, nell'ordine: un tipo, un tipo, un'operazione, un tipo.
+@ We start from $T=3$ types and $O=4$ operations. In a year there arrive, in order: a type, a type, an operation, a type.
+**Una classe per tipo.** I due tipi: niente da riaprire. L'operazione trova $5$ classi: $5$ file riaperti. L'ultimo tipo: niente. Totale $5$.
+@ **One class per type.** The two types: nothing to reopen. The operation finds $5$ classes: $5$ files reopened. The last type: nothing. Total $5$.
+**Una funzione per operazione.** Il primo tipo riapre $4$ file, il secondo altri $4$. L'operazione è un file nuovo. L'ultimo tipo trova $5$ operazioni: $5$ file riaperti. Totale $13$.
+@ **One function per operation.** The first type reopens $4$ files, the second another $4$. The operation is a new file. The last type finds $5$ operations: $5$ files reopened. Total $13$.
+**In tutti e due i casi** le caselle scritte sono le stesse: da $3\cdot4=12$ a $6\cdot5=30$, cioè $18$. La differenza sta in quante porte già chiuse si sono dovute riaprire.
+@ **In both cases** the cells written are the same: from $3\cdot4=12$ to $6\cdot5=30$, that is $18$. The difference lies in how many closed doors had to be reopened.
+:::
+Il programma costruisce un albero immutabile di mille nomi, ne ricava una seconda versione con un nome in più e conta quanti nodi le due hanno in comune.
+@ The program builds an immutable tree of a thousand names, obtains from it a second version with one more name and counts how many nodes the two have in common.
+```python Due versioni che condividono quasi tutto ¦ Two versions that share almost everything
+import random
+
+def ⟦aggiungi¦insert⟧(⟦nodo¦node⟧, x):
+    """⟦Un nodo è (sinistra, chiave, destra), e nessuno lo cambia.¦A node is (left, key, right), and nobody changes it.⟧"""
+    if ⟦nodo¦node⟧ is None:
+        return (None, x, None)
+    ⟦sinistra¦left⟧, ⟦chiave¦key⟧, ⟦destra¦right⟧ = ⟦nodo¦node⟧
+    if x < ⟦chiave¦key⟧:
+        return (⟦aggiungi¦insert⟧(⟦sinistra¦left⟧, x), ⟦chiave¦key⟧, ⟦destra¦right⟧)
+    return (⟦sinistra¦left⟧, ⟦chiave¦key⟧, ⟦aggiungi¦insert⟧(⟦destra¦right⟧, x))
+
+def ⟦nodi¦nodes⟧(⟦nodo¦node⟧):
+    if ⟦nodo¦node⟧ is None:
+        return []
+    return ⟦nodi¦nodes⟧(⟦nodo¦node⟧[0]) + [⟦nodo¦node⟧] + ⟦nodi¦nodes⟧(⟦nodo¦node⟧[2])
+
+random.seed(12)
+⟦chiavi¦keys⟧ = random.sample(range(10_000), 1000)
+⟦ieri¦yesterday⟧ = None
+for x in ⟦chiavi¦keys⟧:
+    ⟦ieri¦yesterday⟧ = ⟦aggiungi¦insert⟧(⟦ieri¦yesterday⟧, x)
+⟦oggi¦today⟧ = ⟦aggiungi¦insert⟧(⟦ieri¦yesterday⟧, 10_001)
+
+⟦vecchi¦old⟧ = {id(n) for n in ⟦nodi¦nodes⟧(⟦ieri¦yesterday⟧)}
+⟦comuni¦shared⟧ = sum(id(n) in ⟦vecchi¦old⟧ for n in ⟦nodi¦nodes⟧(⟦oggi¦today⟧))
+print(len(⟦nodi¦nodes⟧(⟦ieri¦yesterday⟧)), len(⟦nodi¦nodes⟧(⟦oggi¦today⟧)))
+print("⟦in comune¦shared⟧:", ⟦comuni¦shared⟧, "⟦nuovi¦new⟧:", len(⟦nodi¦nodes⟧(⟦oggi¦today⟧)) - ⟦comuni¦shared⟧)
+print("⟦ieri intatto¦yesterday intact⟧:", [n[1] for n in ⟦nodi¦nodes⟧(⟦ieri¦yesterday⟧)] == sorted(⟦chiavi¦keys⟧))
+>>> uscita
+1000 1001
+⟦in comune: 994 nuovi: 7¦shared: 994 new: 7⟧
+⟦ieri intatto: True¦yesterday intact: True⟧
+```
+La versione di oggi ha mille e un nodo, e quasi tutti sono gli stessi oggetti di ieri: due nomi per la stessa cosa, che qui è innocuo perché nessuno può cambiarla. Annullare una modifica vuol dire riprendere il nome vecchio. Così funzionano il tasto «annulla» di molti programmi e, lo vedremo, la [storia di un progetto](unit:test-versioni-e-progettazione-3).
+@ Today's version has a thousand and one nodes, and almost all of them are the same objects as yesterday's: two names for the same thing, which here is harmless because nobody can change it. Undoing a change means taking back the old name. This is how the "undo" key of many programs works and, as we shall see, the [history of a project](unit:test-versioni-e-progettazione-3).
+
+# errori
+::: errore Cercare lo stile migliore in assoluto ¦ Looking for the best style in absolute terms
+I due tagli sono simmetrici: ciò che uno rende facile, l'altro lo rende faticoso. La domanda giusta riguarda il progetto, e si può sbagliare la previsione: in quel caso conviene trasporre la tabella presto, quando è ancora piccola.
+@ The two cuts are symmetric: what one makes easy, the other makes laborious. The right question is about the project, and the forecast can be wrong: in that case it pays to transpose the table early, while it is still small.
+:::
+::: errore Mettere una ricetta dove basta una funzione ¦ Using a recipe where a function is enough
+Una strategia scritta con un'interfaccia, tre classi e una fabbrica per passare un criterio di ordinamento è una riga: `sorted(nomi, key=len)`. Molte ricette nacquero in linguaggi in cui era scomodo consegnare una funzione.
+@ A strategy written with an interface, three classes and a factory in order to pass a sorting criterion is one line: `sorted(names, key=len)`. Many recipes were born in languages in which handing over a function was awkward.
+:::
+::: errore Prepararsi a tutto ¦ Preparing for everything
+Un programma pronto a crescere in ogni direzione paga la complicazione subito, e spesso la novità che arriva è un'altra. Ci si prepara a ciò che è già arrivato due volte.
+@ A program ready to grow in every direction pays the complication at once, and often the novelty that arrives is a different one. One prepares for what has already arrived twice.
+:::
+
+# esercizi
+::: esercizio Contare file ¦ Counting files [base]
+Un programma ha $6$ tipi e $2$ operazioni. Quanti file si riaprono aggiungendo tre operazioni, (a) con una classe per tipo, (b) con una funzione per operazione? E quante caselle si scrivono?
+@ A program has $6$ types and $2$ operations. How many files are reopened by adding three operations, (a) with one class per type, (b) with one function per operation? And how many cells are written?
+>>> soluzione
+**(a)** Ogni operazione riapre $6$ classi: $18$. **(b)** Nessuno: tre file nuovi.
+@ **(a)** Each operation reopens $6$ classes: $18$. **(b)** None: three new files.
+---
+**Le caselle.** $3\cdot6=18$ in tutti e due i casi.
+@ **The cells.** $3\cdot6=18$ in both cases.
+:::
+::: esercizio Scegliere il taglio ¦ Choosing the cut [base]
+Tipi o operazioni? Di' che cosa crescerà e come taglieresti: (a) un lettore musicale che apre sempre più formati di file, e ne fa sempre le stesse tre cose; (b) un programma che analizza partite di scacchi, con sei pezzi fissi e statistiche sempre nuove; (c) una calcolatrice con quattro operazioni aritmetiche, che si vuole anche derivare, semplificare, disegnare.
+@ Types or operations? Say what will grow and how you would cut: (a) a music player that opens more and more file formats, and always does the same three things with them; (b) a program that analyses chess games, with six fixed pieces and ever new statistics; (c) a calculator with four arithmetic operations, which one also wants to differentiate, simplify, draw.
+>>> soluzione
+**(a)** Crescono i formati, che sono i tipi: una classe per formato.
+@ **(a)** The formats grow, and they are the types: one class per format.
+---
+**(b)** I pezzi sono fissi dal Rinascimento, le analisi crescono: una funzione per analisi.
+@ **(b)** The pieces have been fixed since the Renaissance, the analyses grow: one function per analysis.
+---
+**(c)** I tipi di nodo dell'espressione sono pochi e stabili, le cose da farne aumentano: una funzione per ciascuna. È l'esempio da cui il problema prende il nome.
+@ **(c)** The kinds of node of the expression are few and stable, the things to do with them increase: one function for each. It is the example from which the problem takes its name.
+:::
+::: esercizio Portare gli effetti al bordo ¦ Moving effects to the edge [medio]
+Una funzione legge l'ora dall'orologio, decide fra «Buongiorno» (prima delle $13$), «Buon pomeriggio» (prima delle $18$) e «Buonasera», aggiunge il nome dell'utente letto da un file e stampa. Dividila in un cuore puro e un bordo. Quante prove bastano per il cuore, e quali valori conviene scegliere?
+@ A function reads the time from the clock, decides between "Good morning" (before $13$), "Good afternoon" (before $18$) and "Good evening", adds the user's name read from a file and prints. Divide it into a pure heart and an edge. How many tests are enough for the heart, and which values is it best to choose?
+>>> soluzione
+**Il cuore.** `saluto(ora, nome)` restituisce il testo: niente orologio, niente file, niente schermo.
+@ **The heart.** `greeting(hour, name)` returns the text: no clock, no file, no screen.
+---
+**Il bordo.** Una riga legge l'ora, una il nome, una stampa ciò che il cuore ha deciso. Non contiene scelte.
+@ **The edge.** One line reads the time, one the name, one prints what the heart has decided. It contains no choices.
+---
+**Le prove.** I confini: $12$, $13$, $17$, $18$. Quattro prove distinguono anche chi avesse scritto `<=` al posto di `<`. Con la funzione di partenza, per provare le $18$ bisognava aspettare le $18$.
+@ **The tests.** The boundaries: $12$, $13$, $17$, $18$. Four tests also catch someone who had written `<=` in place of `<`. With the original function, to test $18$ one had to wait until $18$.
+:::
+::: esercizio L'ordine migliore ¦ The best order [medio]
+Si parte da $3$ tipi e $2$ operazioni, e devono arrivare $2$ tipi e $2$ operazioni. Con una classe per tipo, quanti file si riaprono nel caso migliore e nel peggiore? E con una funzione per operazione? C'è un ordine che sia il migliore per tutti e due gli stili?
+@ We start from $3$ types and $2$ operations, and $2$ types and $2$ operations must arrive. With one class per type, how many files are reopened in the best and in the worst case? And with one function per operation? Is there an order that is best for both styles?
+>>> soluzione
+**Classi.** Migliore: prima le operazioni, $2\cdot3=6$. Peggiore: dopo i tipi, $2\cdot5=10$.
+@ **Classes.** Best: the operations first, $2\cdot3=6$. Worst: after the types, $2\cdot5=10$.
+---
+**Funzioni.** Migliore: prima i tipi, $2\cdot2=4$. Peggiore: dopo le operazioni, $2\cdot4=8$.
+@ **Functions.** Best: the types first, $2\cdot2=4$. Worst: after the operations, $2\cdot4=8$.
+---
+**No.** Le classi vogliono prima le operazioni, le funzioni prima i tipi: ogni stile preferisce sbrigare presto ciò che gli costa, quando la tabella è piccola.
+@ **No.** Classes want the operations first, functions the types first: each style prefers to deal early with what costs it, while the table is small.
+:::
+::: esercizio Mille versioni ¦ A thousand versions [avanzato]
+Un albero bilanciato immutabile contiene $n=2^{20}-1$ chiavi, quindi ha $20$ livelli. Si fanno $1000$ modifiche, una alla volta, e si vogliono tenere tutte le versioni. (a) Quanti nodi si creano al più? (b) Quanti ne servirebbero copiando tutto ogni volta? (c) Con una lista concatenata immutabile di $n$ elementi, quanto costa cambiare il primo elemento, e quanto l'ultimo?
+@ An immutable balanced tree contains $n=2^{20}-1$ keys, so it has $20$ levels. $1000$ changes are made, one at a time, and all the versions are to be kept. (a) How many nodes are created at most? (b) How many would be needed by copying everything each time? (c) With an immutable linked list of $n$ elements, how much does it cost to change the first element, and how much the last?
+>>> soluzione
+**(a)** Una modifica rifà al più un nodo per livello, $20$. In tutto $1000\cdot20=20\,000$, circa il due per cento dell'albero.
+@ **(a)** A change remakes at most one node per level, $20$. In all $1000\cdot20=20\,000$, about two per cent of the tree.
+---
+**(b)** $1000\,(2^{20}-1)=1\,048\,575\,000$: più di un miliardo di nodi, cinquantamila volte tanto.
+@ **(b)** $1000\,(2^{20}-1)=1\,048\,575\,000$: more than a billion nodes, fifty thousand times as many.
+---
+**(c)** Il primo: un nodo nuovo che indica lo stesso resto. L'ultimo: ogni nodo prima di lui deve indicare quello nuovo, quindi tutti gli $n$. La condivisione dipende da quanto è lunga la strada dalla radice: per questo le strutture immutabili sono quasi sempre alberi.
+@ **(c)** The first: one new node pointing to the same rest. The last: every node before it must point to the new one, so all $n$. Sharing depends on how long the path from the root is: this is why immutable structures are almost always trees.
+:::
+
+# domande
+::: domanda Che cosa cambia fra i due tagli ¦ What changes between the two cuts
+Un programma con $5$ tipi e $4$ operazioni viene riscritto passando da classi a funzioni. Che cosa resta uguale?
+@ A program with $5$ types and $4$ operations is rewritten, moving from classes to functions. What stays the same?
+( ) La fatica per aggiungere un tipo. | È proprio ciò che si scambia.
+@ The effort needed to add a type. | That is exactly what gets swapped.
+(x) Il numero dei pezzi di codice da scrivere. | Sono le venti caselle della tabella.
+@ The number of pieces of code to write. | They are the twenty cells of the table.
+( ) Il numero dei file. | Erano $5$, diventano $4$.
+@ The number of files. | There were $5$, they become $4$.
+:::
+::: domanda Un cuore puro ¦ A pure heart
+Perché conviene spingere letture e scritture verso il bordo di un programma?
+@ Why is it worth pushing reads and writes towards the edge of a program?
+( ) Perché leggere un file è lento. | Il tempo resta lo stesso, ovunque si legga.
+@ Because reading a file is slow. | The time stays the same, wherever the reading is done.
+(x) Perché le decisioni si possano provare dando valori e guardando il risultato. | Senza orologio, senza file, senza rete.
+@ So that the decisions can be tested by giving values and looking at the result. | Without a clock, without files, without a network.
+( ) Perché le funzioni pure sono vietate altrove. | Si possono usare ovunque.
+@ Because pure functions are forbidden elsewhere. | They can be used anywhere.
+:::
+::: domanda Un nodo in comune ¦ A shared node
+Due versioni di un albero immutabile hanno quasi tutti i nodi in comune. Perché la cosa è senza pericolo?
+@ Two versions of an immutable tree have almost all their nodes in common. Why is this harmless?
+(x) Perché nessuno può cambiare un nodo già costruito. | Il rischio dei nomi doppi nasce soltanto dalle modifiche.
+@ Because nobody can change a node already built. | The risk of double names comes only from changes.
+( ) Perché la seconda versione è una copia completa. | Se lo fosse, i nodi in comune sarebbero zero.
+@ Because the second version is a complete copy. | If it were, the shared nodes would be zero.
+( ) Perché i nodi in comune vengono bloccati durante la lettura. | Per leggere ciò che resta fermo non serve bloccare niente.
+@ Because the shared nodes are locked during reading. | To read what stays still nothing needs locking.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un programma è una tabella di tipi e operazioni, e i file la tagliano per righe o per colonne.
+@ A program is a table of types and operations, and the files cut it by rows or by columns.
+- Le classi rendono facile aggiungere un tipo, le funzioni aggiungere un'operazione.
+@ Classes make it easy to add a type, functions to add an operation.
+- Si sceglie prevedendo che cosa arriverà più spesso, e si cambia taglio finché la tabella è piccola.
+@ One chooses by forecasting what will arrive more often, and changes the cut while the table is small.
+- Con dati immutabili una versione nuova costa pochi nodi e la vecchia resta intatta.
+@ With immutable data a new version costs few nodes and the old one stays intact.
+:::
+**Prima di questa lezione**: [Funzioni che ricordano](unit:oggetti-e-funzioni-3), [Alberi che restano bassi](unit:strutture-dati-3).
+@ **Before this lesson**: [Functions that remember](unit:oggetti-e-funzioni-3), [Trees that stay low](unit:strutture-dati-3).
+**Dopo questa lezione**: [Due mani sullo stesso foglio](unit:concorrenza-1).
+@ **After this lesson**: [Two hands on the same sheet](unit:concorrenza-1).
+**Per approfondire**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.
+@ **Further reading**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.

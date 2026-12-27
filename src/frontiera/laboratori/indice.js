@@ -453,6 +453,58 @@ export const LABORATORI = {
         ],
         apri: () => import('./lambda.js')
     },
+    oggetti: {
+        nome: 'Oggetti e funzioni',
+        galassia: 'informatica',
+        stazione: 'oggetti-e-funzioni',
+        testo: 'Una promessa che i metodi mantengono, la classe che risponde a una chiamata, catene pigre, file che si riaprono.',
+        banco: [
+            ['Una promessa', 'oggetti-e-funzioni-1'],
+            ['Chi risponde', 'oggetti-e-funzioni-2'],
+            ['Una catena', 'oggetti-e-funzioni-3'],
+            ['Due modi di crescere', 'oggetti-e-funzioni-4']
+        ],
+        apri: () => import('./oggetti.js')
+    },
+    fili: {
+        nome: 'Più fili insieme',
+        galassia: 'informatica',
+        stazione: 'concorrenza',
+        testo: 'Tutti i modi in cui due programmi si alternano, serrature che si bloccano, una coda, lavori divisi fra più mani.',
+        banco: [
+            ['Alternanze', 'concorrenza-1'],
+            ['Serrature', 'concorrenza-2'],
+            ['Una coda', 'concorrenza-3'],
+            ['Lavori e precedenze', 'concorrenza-4']
+        ],
+        apri: () => import('./fili.js')
+    },
+    compilatore: {
+        nome: 'Un piccolo compilatore',
+        galassia: 'informatica',
+        stazione: 'compilatori',
+        testo: 'Le fasi di una traduzione, una macchina a pila, le passate che accorciano il codice, i nomi divisi fra i registri.',
+        banco: [
+            ['Le fasi', 'compilatori-1'],
+            ['La macchina a pila', 'compilatori-2'],
+            ['Le passate', 'compilatori-3'],
+            ['I registri', 'compilatori-4']
+        ],
+        apri: () => import('./compilatore.js')
+    },
+    cantiere: {
+        nome: 'Prove, versioni, parti',
+        galassia: 'informatica',
+        stazione: 'test-versioni-e-progettazione',
+        testo: 'Scegli le prove e scopri gli errori messi apposta, riduci un caso che fallisce, unisci due versioni, sciogli un ciclo.',
+        banco: [
+            ['Copertura e mutanti', 'test-versioni-e-progettazione-1'],
+            ['Il caso più piccolo', 'test-versioni-e-progettazione-2'],
+            ['Unire due versioni', 'test-versioni-e-progettazione-3'],
+            ['Chi dipende da chi', 'test-versioni-e-progettazione-4']
+        ],
+        apri: () => import('./cantiere.js')
+    },
     bloch: {
         nome: 'Sfera di Bloch',
         galassia: 'quantum',

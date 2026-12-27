@@ -32,6 +32,7 @@ import { DI_ANALISI, REGOLE } from './aiuti-analisi.mjs';
 import { REGOLE as ALGORITMI } from './aiuti-algoritmi.mjs';
 import { REGOLE as DISCRETE } from './aiuti-discreta.mjs';
 import { REGOLE as SISTEMI } from './aiuti-sistemi.mjs';
+import { REGOLE as SOFTWARE } from './aiuti-software.mjs';
 import { REGOLE as TEORICHE } from './aiuti-teorica.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
@@ -212,7 +213,7 @@ test('curve, superfici e campi: lunghezze, aree, lavori e flussi detti nelle lez
 });
 
 test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno strumento', () => {
-    const TUTTE = { ...REGOLE, ...DISCRETE, ...SISTEMI, ...ALGORITMI, ...TEORICHE };
+    const TUTTE = { ...REGOLE, ...DISCRETE, ...SISTEMI, ...ALGORITMI, ...TEORICHE, ...SOFTWARE };
     let quanti = 0;
     for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
         const viste = banco.map(([nome, lezione, vista]) => {
@@ -224,5 +225,5 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 94);
+    assert.equal(quanti, 110);
 });

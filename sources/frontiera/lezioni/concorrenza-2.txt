@@ -1,0 +1,273 @@
+unit: concorrenza-2
+titolo: Aspettare il proprio turno ¦ Waiting one's turn
+sottotitolo: Una serratura mette in fila chi vuole passare; due serrature prese nell'ordine sbagliato fermano tutti ¦ A lock puts in line those who want to pass; two locks taken in the wrong order stop everyone
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Fermo, a riposo, per sempre ¦ Still, at rest, forever
+Il contatore delle visite è stato corretto: chi vuole cambiarlo prende una chiave e la rende alla fine. Da allora il numero è giusto. Un venerdì alle $17$ e $02$ il programma smette di rispondere. Nessun errore, processore allo zero per cento, memoria tranquilla. È ancora in piedi, e **sta aspettando**. Aspetta se stesso.
+@ The visit counter has been corrected: whoever wants to change it takes a key and gives it back at the end. Since then the number has been right. One Friday at two minutes past $17$ the program stops responding. No error, processor at zero per cent, memory quiet. It has not crashed: **it is waiting**. It is waiting for itself.
+:::
+
+# idea
+::: idea Una chiave appesa al gancio ¦ A key on the hook
+Il bagno del distributore di benzina ha una chiave sola, appesa a un gancio. Chi la trova entra, chi trova il gancio vuoto aspetta: dentro c'è al più una persona, qualunque cosa succeda fuori. Adesso immagina due stanze con due chiavi, e un lavoro che le vuole tutte e due. Ada prende la prima e va a cercare la seconda. Alan ha preso la seconda e viene a cercare la prima. Si guardano, ciascuno con una chiave in mano. Nessuno è cattivo, nessuno cede, nessuno entra.
+@ The petrol station toilet has a single key, hanging on a hook. Whoever finds it goes in, whoever does not waits: inside there is at most one person, whatever happens outside. Now imagine two rooms with two keys, and a job that wants both. Ada takes the first and goes to look for the second. Alan has taken the second and comes to look for the first. They look at each other, each with a key in hand. Nobody is wicked, nobody yields, nobody goes in.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La chiave del bagno chiude una porta vera. Una serratura in un programma è un accordo: chi tocca il dato senza prenderla passa indisturbato, e la rende inutile per tutti.
+@ The toilet key closes a real door. A lock in a program is an agreement: whoever touches the data without taking it passes undisturbed, and makes it useless for everyone.
+- Due persone bloccate dopo un minuto si parlano. Due fili aspettano finché qualcuno spegne il programma.
+@ Two stuck people talk after a minute. Two threads wait until someone switches the program off.
+
+# esperimento
+::: previsione Due serrature, due ordini ¦ Two locks, two orders
+Il filo 1 prende A, poi B, e le lascia. Il filo 2 prende B, poi A, e le lascia. Se le loro azioni si alternano, il programma si blocca?
+@ Thread 1 takes A, then B, and releases them. Thread 2 takes B, then A, and releases them. If their actions alternate, does the program get stuck?
+( ) Mai: ogni serratura prima o poi viene lasciata.
+@ Never: every lock is sooner or later released.
+( ) Sempre, qualunque sia l'alternanza.
+@ Always, whatever the interleaving.
+(x) Soltanto in alcune alternanze.
+@ Only in some interleavings.
+( ) Soltanto se i due fili partono nello stesso istante esatto.
+@ Only if the two threads start at exactly the same instant.
+>>> esito
+Se uno dei due prende tutte e due le serrature prima che l'altro cominci, va tutto bene. Se ciascuno ne prende una, ognuno aspetta quella dell'altro, e la fine è irraggiungibile. Il guasto capita di rado, e quando capita è definitivo.
+@ If one of the two takes both locks before the other starts, all is well. If each takes one, each waits for the other's, and the end is out of reach. The fault happens rarely, and when it happens it is final.
+:::
+::: laboratorio fili
+{"vista":"stallo","scelte":[{"nome":"⟦ordini opposti¦opposite orders⟧","fili":[["⟦prendi A¦take A⟧","⟦prendi B¦take B⟧","⟦lascia B¦release B⟧","⟦lascia A¦release A⟧"],["⟦prendi B¦take B⟧","⟦prendi A¦take A⟧","⟦lascia A¦release A⟧","⟦lascia B¦release B⟧"]]},{"nome":"⟦stesso ordine¦same order⟧","fili":[["⟦prendi A¦take A⟧","⟦prendi B¦take B⟧","⟦lascia B¦release B⟧","⟦lascia A¦release A⟧"],["⟦prendi A¦take A⟧","⟦prendi B¦take B⟧","⟦lascia B¦release B⟧","⟦lascia A¦release A⟧"]]},{"nome":"⟦una per volta¦one at a time⟧","fili":[["⟦prendi A¦take A⟧","⟦lascia A¦release A⟧","⟦prendi B¦take B⟧","⟦lascia B¦release B⟧"],["⟦prendi B¦take B⟧","⟦lascia B¦release B⟧","⟦prendi A¦take A⟧","⟦lascia A¦release A⟧"]]}]}
+---
+Porta il punto in alto a destra passando dalle caselle libere. Poi cerca l'angolo senza uscita, e guarda quali caselle ci portano di sicuro. Perché con lo stesso ordine quell'angolo sparisce?
+@ Bring the dot to the top right going through the free squares. Then look for the corner with no exit, and see which squares certainly lead there. Why does that corner vanish with the same order?
+:::
+
+# formalismo
+Una **serratura** ha due azioni. `prendi L` va avanti se L è libera, altrimenti aspetta; `lascia L` la libera. Controllare e prendere sono un'azione sola, garantita dal processore. Ciò che sta fra le due si chiama **sezione critica**.
+@ A **lock** has two actions. `take L` goes forward if L is free, otherwise it waits; `release L` frees it. Checking and taking are a single action, guaranteed by the processor. What lies between the two is called a **critical section**.
+::: definizione Mutua esclusione e stallo ¦ Mutual exclusion and deadlock
+C'è **mutua esclusione** quando in ogni momento al più un filo si trova nella sezione critica. C'è uno **stallo** quando alcuni fili aspettano ciascuno qualcosa che è in mano a un altro di loro: nessuno potrà più muoversi.
+@ There is **mutual exclusion** when at every moment at most one thread is in the critical section. There is a **deadlock** when some threads are each waiting for something held by another of them: none will ever be able to move.
+:::
+Con una serratura attorno a leggere, sommare e scrivere, le venti alternanze della [lezione precedente](unit:concorrenza-1) si riducono a due, e tutte e due danno il conto giusto. La stessa serratura deve proteggere **ogni** accesso a quel dato, letture comprese.
+@ With a lock around reading, adding and writing, the twenty interleavings of the [previous lesson](unit:concorrenza-1) are reduced to two, and both give the right count. The same lock must protect **every** access to that data, reads included.
+::: lettura La mappa di due fili ¦ The map of two threads
+{{fig:mappaattese}}
+---
+$$\parte{v}{\text{⟦vietata¦forbidden⟧}}\qquad\quad\parte{s}{\text{⟦stallo¦deadlock⟧}}\qquad\quad\parte{b}{\text{⟦fine¦end⟧}}$$
+[v] ✕ : una serratura avrebbe **due padroni**, e nessuna strada passa di qui
+@ a lock would have **two owners**, and no path goes through here
+[s] ▢ : si può soltanto salire o andare a destra, e tutte e due le mosse sono **vietate**
+@ one can only go up or to the right, and both moves are **forbidden**
+[b] ⟶ : una strada che **aggira** la zona arriva in fondo
+@ a path that goes **around** the zone reaches the end
+:::
+::: legge Quattro condizioni e un rimedio ¦ Four conditions and a remedy
+Uno stallo richiede quattro cose insieme: risorse che si usano uno alla volta; qualcuno che ne tiene una **mentre** ne aspetta un'altra; nessun modo di strapparla; un **giro chiuso** di attese. Ne basta una in meno, e lo stallo è impossibile.
+@ A deadlock requires four things together: resources used by one at a time; someone who holds one **while** waiting for another; no way of snatching it away; a **closed loop** of waits. One fewer is enough, and deadlock is impossible.
+Il rimedio più usato toglie la quarta: si numerano le serrature, e tutti le prendono in **ordine crescente**.
+@ The most common remedy removes the fourth: the locks are numbered, and everyone takes them in **increasing order**.
+:::
+**Vedere ciò che è successo prima.** Per andare più svelti, compilatori e processori possono scambiare azioni di uno stesso filo, purché lui non se ne accorga. Un **altro** filo se ne può accorgere: vede il cartello «pronto» prima del dato che annuncia. Lasciare una serratura e poi prenderla da un'altra parte ristabilisce l'ordine: tutto ciò che il primo ha scritto prima di lasciarla è visibile al secondo dopo che l'ha presa.
+@ **Seeing what happened before.** To go faster, compilers and processors may swap actions of the same thread, provided it does not notice. **Another** thread may notice: it sees the "ready" sign before the data it announces. Releasing a lock and then taking it elsewhere re-establishes the order: everything the first wrote before releasing it is visible to the second after taking it.
+::: approfondimento Cinque filosofi e una locomotiva ¦ Five philosophers and a locomotive
+Edsger Dijkstra propose nel $1965$ i **semafori**, contatori su cui un programma può aspettare, e nello stesso anno diede all'esame un problema di calcolatori che si contendono poche unità a nastro. Raccontato come una cena è diventato celebre: cinque filosofi attorno a un tavolo, cinque forchette, due per mangiare. Se tutti prendono quella di sinistra, tutti aspettano quella di destra. Coffman, Elphick e Shoshani elencarono le quattro condizioni nel $1971$. Esiste anche la strada senza serrature: i processori offrono un'azione unica, «se qui c'è ancora il valore che ho letto, metti questo, altrimenti dimmelo». Chi fallisce rilegge e riprova. Nessuno aspetta chi si è fermato, e il ragionamento diventa più sottile.
+@ Edsger Dijkstra proposed in $1965$ **semaphores**, counters on which a program can wait, and in the same year he set an examination problem about computers competing for a few tape drives. Told as a dinner it became famous: five philosophers around a table, five forks, two needed to eat. If all take the one on the left, all wait for the one on the right. Coffman, Elphick and Shoshani listed the four conditions in $1971$. There is also the road without locks: processors offer a single action, "if the value I read is still here, put this one, otherwise tell me". Whoever fails reads again and retries. Nobody waits for one that has stopped, and the reasoning becomes subtler.
+:::
+
+# dimostrazione
+**Con l'ordine crescente il giro è impossibile.** Le serrature sono numerate, e ogni filo ne prende di nuove soltanto con un numero più grande di tutte quelle che ha in mano. Supponi uno stallo: $T_1$ aspetta una serratura tenuta da $T_2$, $T_2$ una tenuta da $T_3$, e così via fino a $T_k$, che ne aspetta una tenuta da $T_1$. Chiama $s_i$ il numero della serratura che $T_i$ aspetta. $T_2$ tiene $s_1$ e aspetta $s_2$, quindi $s_1<s_2$. Allo stesso modo $s_2<s_3<\dots<s_k$. Infine $T_1$ tiene $s_k$ e aspetta $s_1$, quindi $s_k<s_1$. Si ottiene $s_1<s_1$: contraddizione. $\square$
+@ **With increasing order the loop is impossible.** The locks are numbered, and every thread takes new ones only with a number greater than all those it holds. Suppose a deadlock: $T_1$ waits for a lock held by $T_2$, $T_2$ for one held by $T_3$, and so on up to $T_k$, which waits for one held by $T_1$. Call $s_i$ the number of the lock that $T_i$ is waiting for. $T_2$ holds $s_1$ and waits for $s_2$, so $s_1<s_2$. In the same way $s_2<s_3<\dots<s_k$. Finally $T_1$ holds $s_k$ and waits for $s_1$, so $s_k<s_1$. We obtain $s_1<s_1$: a contradiction. $\square$
+**Trovare uno stallo già avvenuto.** Disegna una freccia da ogni filo in attesa a quello che ha ciò che gli serve. Ogni filo aspetta al più una serratura, quindi ha al più una freccia in uscita: si parte da uno, si seguono le frecce, e o si arriva a qualcuno che lavora, o si ripassa da un filo già visto. Nel secondo caso il giro è lo stallo. È ciò che fa una base di dati quando annuncia che una transazione è stata annullata per permettere alle altre di finire. $\square$
+@ **Finding a deadlock that has already happened.** Draw an arrow from every waiting thread to the one that has what it needs. Every thread waits for at most one lock, so it has at most one outgoing arrow: start from one, follow the arrows, and either we arrive at someone who is working, or we pass again through a thread already seen. In the second case the loop is the deadlock. It is what a database does when it announces that a transaction has been cancelled to let the others finish. $\square$
+
+# esempi
+::: esempio Un bonifico, due conti ¦ A transfer, two accounts
+Trasferire denaro dal conto $x$ al conto $y$ cambia due saldi, e la [promessa](unit:oggetti-e-funzioni-1) è che la somma resti la stessa. Servono le serrature di tutti e due i conti.
+@ Transferring money from account $x$ to account $y$ changes two balances, and the [promise](unit:oggetti-e-funzioni-1) is that the sum stays the same. The locks of both accounts are needed.
+**Il modo ingenuo.** Prendi quella di $x$, poi quella di $y$. Ada manda $10$ euro da $17$ a $42$ mentre Alan ne manda $20$ da $42$ a $17$. Ada ha la $17$ e vuole la $42$, Alan ha la $42$ e vuole la $17$. Stallo.
+@ **The naive way.** Take that of $x$, then that of $y$. Ada sends $10$ euros from $17$ to $42$ while Alan sends $20$ from $42$ to $17$. Ada has $17$ and wants $42$, Alan has $42$ and wants $17$. Deadlock.
+**Il modo ordinato.** Prendi prima il conto con il numero più piccolo, chiunque paghi. Adesso tutti e due cominciano dalla $17$: uno la ottiene, l'altro aspetta **a mani vuote**, e chi aspetta a mani vuote lascia passare gli altri.
+@ **The orderly way.** Take first the account with the smaller number, whoever is paying. Now both start from $17$: one gets it, the other waits **empty-handed**, and whoever waits empty-handed blocks nobody.
+**Il caso dimenticato.** Se $x=y$ si prende due volte la stessa serratura, e un filo può restare ad aspettare se stesso. Va controllato a parte.
+@ **The forgotten case.** If $x=y$ the same lock is taken twice, and a thread may end up waiting for itself. It must be checked separately.
+:::
+Il programma protegge il contatore con una serratura vera, poi mette a tavola i filosofi: ognuno a turno fa una mossa, prendere una forchetta o mangiare e lasciarle.
+@ The program protects the counter with a real lock, then seats the philosophers at the table: each in turn makes a move, taking a fork or eating and putting them down.
+```python Una serratura e cinque filosofi ¦ A lock and five philosophers
+from threading import Lock, Thread
+
+⟦visite¦visits⟧, L = 0, Lock()
+
+def ⟦conta¦count⟧(⟦volte¦times⟧):
+    global ⟦visite¦visits⟧
+    for _ in range(⟦volte¦times⟧):
+        with L:
+            ⟦visite¦visits⟧ += 1
+
+⟦fili¦threads⟧ = [Thread(target=⟦conta¦count⟧, args=(100_000,)) for _ in range(2)]
+for t in ⟦fili¦threads⟧:
+    t.start()
+for t in ⟦fili¦threads⟧:
+    t.join()
+print("⟦visite¦visits⟧:", ⟦visite¦visits⟧)
+
+def ⟦tavola¦table⟧(⟦ordini¦orders⟧):
+    """⟦ordini[i]: le due forchette del filosofo i, nell'ordine in cui le prende.¦orders[i]: the two forks of philosopher i, in the order they are taken.⟧"""
+    ⟦chi¦owner⟧, ⟦mani¦held⟧, ⟦sazi¦fed⟧ = {}, [0] * len(⟦ordini¦orders⟧), []
+    while len(⟦sazi¦fed⟧) < len(⟦ordini¦orders⟧):
+        ⟦mossa¦moved⟧ = False
+        for i, f in enumerate(⟦ordini¦orders⟧):
+            if i in ⟦sazi¦fed⟧:
+                continue
+            if ⟦mani¦held⟧[i] == 2:
+                del ⟦chi¦owner⟧[f[0]], ⟦chi¦owner⟧[f[1]]
+                ⟦sazi¦fed⟧.append(i)
+            elif f[⟦mani¦held⟧[i]] not in ⟦chi¦owner⟧:
+                ⟦chi¦owner⟧[f[⟦mani¦held⟧[i]]] = i
+                ⟦mani¦held⟧[i] += 1
+            else:
+                continue
+            ⟦mossa¦moved⟧ = True
+        if not ⟦mossa¦moved⟧:
+            return f"⟦stallo, sazi¦deadlock, fed⟧ {⟦sazi¦fed⟧}"
+    return f"⟦tutti sazi¦all fed⟧ {⟦sazi¦fed⟧}"
+
+⟦sinistra¦left_first⟧ = [(i, (i + 1) % 5) for i in range(5)]
+print("⟦prima la sinistra¦left one first⟧ :", ⟦tavola¦table⟧(⟦sinistra¦left_first⟧))
+print("⟦prima la minore   ¦lowest number⟧ :", ⟦tavola¦table⟧([tuple(sorted(f)) for f in ⟦sinistra¦left_first⟧]))
+>>> uscita
+⟦visite: 200000¦visits: 200000⟧
+⟦prima la sinistra : stallo, sazi []¦left one first : deadlock, fed []⟧
+⟦prima la minore    : tutti sazi [3, 2, 1, 0, 4]¦lowest number : all fed [3, 2, 1, 0, 4]⟧
+```
+Nel primo caso ogni filosofo ha la forchetta con il proprio numero e aspetta la successiva: un giro di cinque attese. Nel secondo l'ultimo filosofo, che siede fra la $4$ e la $0$, comincia dalla $0$ come il primo. La trova presa, aspetta a mani vuote, e la $4$ resta libera per il suo vicino.
+@ In the first case every philosopher has the fork with their own number and waits for the next: a loop of five waits. In the second the last philosopher, who sits between $4$ and $0$, starts from $0$ like the first. They find it taken, wait empty-handed, and $4$ stays free for their neighbour.
+
+# errori
+::: errore Proteggere le scritture e lasciare libere le letture ¦ Protecting the writes and leaving the reads free
+Chi legge senza serratura può vedere un bonifico a metà, con i soldi usciti da un conto e mai arrivati nell'altro. La somma letta in quel momento è falsa, anche se nessun dato è stato rovinato.
+@ Whoever reads without a lock can see a transfer halfway, with the money gone from one account and never arrived in the other. The sum read at that moment is false, even though no data have been spoiled.
+:::
+::: errore Tenere la serratura durante un'attesa lunga ¦ Holding the lock during a long wait
+Prendere la serratura, scaricare una pagina dalla rete e poi lasciarla mette in fila l'intero programma dietro a un server lento. Si scarica prima, e si prende la serratura per il solo tempo di aggiornare il dato.
+@ Taking the lock, downloading a page from the network and then releasing it lines the whole program up behind a slow server. Download first, and take the lock only for the time needed to update the data.
+:::
+::: errore Una serratura diversa per ciascuno ¦ A different lock for each
+Se ogni filo crea la propria serratura, ciascuno ha la sua chiave e il bagno resta aperto. Deve essere lo stesso oggetto per tutti, creato prima che i fili partano.
+@ If every thread creates its own lock, each has their own key and the toilet stays open. It must be the same object for all, created before the threads start.
+:::
+
+# esercizi
+::: esercizio Seguire le frecce ¦ Following the arrows [base]
+P aspetta una serratura tenuta da Q, Q una tenuta da R, S una tenuta da P. R lavora. C'è uno stallo? E se R comincia ad aspettare una serratura tenuta da P?
+@ P waits for a lock held by Q, Q for one held by R, S for one held by P. R is working. Is there a deadlock? And if R starts waiting for a lock held by P?
+>>> soluzione
+**Adesso no.** Da S si va a P, poi a Q, poi a R, che lavora: quando finisce, la catena si scioglie dal fondo.
+@ **Not now.** From S we go to P, then to Q, then to R, who is working: when it finishes, the chain dissolves from the end.
+---
+**Dopo sì.** P, Q, R formano un giro. S è fuori dal giro, e aspetta per sempre anche lui.
+@ **Then yes.** P, Q, R form a loop. S is outside the loop, and waits forever too.
+:::
+::: esercizio Dove mettere la serratura ¦ Where to put the lock [base]
+Due sportelli vendono biglietti con le righe: 1) `n = posti`; 2) `if n > 0:`; 3) `posti = n - 1`; 4) `stampa_biglietto()`. Quali righe devono stare nella sezione critica? La stampa dura due secondi: conviene includerla?
+@ Two counters sell tickets with the lines: 1) `n = seats`; 2) `if n > 0:`; 3) `seats = n - 1`; 4) `print_ticket()`. Which lines must be in the critical section? Printing takes two seconds: is it worth including it?
+>>> soluzione
+**Le righe.** Dalla 1 alla 3: leggere, controllare e scrivere devono essere un gesto solo.
+@ **The lines.** From 1 to 3: reading, checking and writing must be a single gesture.
+---
+**La stampa.** Fuori. Dentro la serratura l'altro sportello aspetterebbe due secondi a biglietto. Basta ricordare in un nome privato se la vendita è riuscita, e stampare dopo.
+@ **The printing.** Outside. Inside the lock the other counter would wait two seconds per ticket. It is enough to remember in a private name whether the sale succeeded, and print afterwards.
+:::
+::: esercizio Trovare il giro ¦ Finding the loop [medio]
+Tre fili prendono le serrature in quest'ordine: il primo A, B; il secondo B, C; il terzo C, A. (a) Descrivi un'alternanza che porta allo stallo. (b) Presi a due a due, possono bloccarsi? (c) Correggi cambiando una sola coppia.
+@ Three threads take the locks in this order: the first A, B; the second B, C; the third C, A. (a) Describe an interleaving that leads to deadlock. (b) Taken two at a time, can they get stuck? (c) Correct it by changing a single pair.
+>>> soluzione
+**(a)** Ognuno prende la sua prima serratura: A, B, C sono in tre mani, e ciascuno aspetta la successiva.
+@ **(a)** Each takes its first lock: A, B, C are in three hands, and each waits for the next.
+---
+**(b)** No. Il primo e il secondo hanno in comune soltanto B, e per un giro fra due fili servono due serrature. Provando i fili a coppie il guasto sarebbe rimasto nascosto.
+@ **(b)** No. The first and the second have only B in common, and a loop between two threads needs two locks. Trying the threads in pairs would have revealed nothing.
+---
+**(c)** Il terzo diventa A, C. Tutti seguono l'ordine alfabetico, e la dimostrazione garantisce.
+@ **(c)** The third becomes A, C. Everyone follows alphabetical order, and the proof guarantees.
+:::
+::: esercizio Il collo della bottiglia ¦ The bottleneck [medio]
+Una richiesta dura $10$ millisecondi, e per $2$ di questi il programma tiene l'unica serratura. Quante richieste al secondo si possono servire al massimo, con (a) un filo, (b) quattro fili, (c) otto fili, supponendo processori a sufficienza? Oltre quale numero di fili aggiungerne è inutile?
+@ A request lasts $10$ milliseconds, and for $2$ of these the program holds the only lock. How many requests per second can be served at most, with (a) one thread, (b) four threads, (c) eight threads, assuming enough processors? Beyond what number of threads is adding more useless?
+>>> soluzione
+**Due limiti.** Con $k$ fili si possono completare al più $k\cdot100$ richieste al secondo. Alla serratura ne passa una ogni $2$ millisecondi, quindi al più $500$ al secondo.
+@ **Two limits.** With $k$ threads at most $k\cdot100$ requests per second can be completed. Through the lock one passes every $2$ milliseconds, so at most $500$ per second.
+---
+**I casi.** (a) $100$. (b) $400$. (c) $\min(800,500)=500$.
+@ **The cases.** (a) $100$. (b) $400$. (c) $\min(800,500)=500$.
+---
+**Il punto d'incontro.** $100k=500$ dà $k=5$. Dal sesto in poi qualcuno è sempre in coda. Dimezzare la sezione critica vale più di raddoppiare i fili.
+@ **The meeting point.** $100k=500$ gives $k=5$. From the sixth on someone is always in the queue. Halving the critical section is worth more than doubling the threads.
+:::
+::: esercizio Un posto vuoto a tavola ¦ An empty seat at the table [avanzato]
+Attorno al tavolo ci sono $n$ forchette, e si lasciano sedere al più $n-1$ filosofi alla volta. Ognuno prende prima la sinistra e poi la destra, e tiene la sinistra mentre aspetta. Dimostra che almeno uno riesce sempre a mangiare. Quale delle quattro condizioni è caduta?
+@ Around the table there are $n$ forks, and at most $n-1$ philosophers at a time are allowed to sit. Each takes first the left one and then the right one, and holds the left while waiting. Prove that at least one always manages to eat. Which of the four conditions has fallen?
+>>> soluzione
+**Contare.** Supponi che nessuno mangi e che tutti i seduti siano bloccati. Chi è bloccato sulla sinistra la trova in mano al vicino di sinistra, che la tiene come propria destra: quel vicino ha due forchette e sta mangiando, contro l'ipotesi. Quindi ciascuno tiene la sinistra e aspetta la destra.
+@ **Counting.** Suppose that nobody eats and that all those seated are stuck. Whoever is stuck on the left fork finds it in the hand of the neighbour on the left, who holds it as their own right one: that neighbour has two forks and is eating, against the hypothesis. So each holds the left one and waits for the right one.
+---
+**Un posto è vuoto.** I seduti sono al più $n-1$: qualcuno ha alla sua destra una sedia libera. La sua forchetta destra è la sinistra di quella sedia, e nessuno la tiene. La prende e mangia: contraddizione. $\square$
+@ **One seat is empty.** Those seated are at most $n-1$: someone has a free chair on their right. Their right fork is the left one of that chair, and nobody holds it. They take it and eat: a contradiction. $\square$
+---
+**La condizione caduta.** La quarta: con una sedia vuota la catena delle attese ha un inizio e una fine, e il giro resta aperto.
+@ **The fallen condition.** The fourth: with one empty chair the chain of waits has a beginning and an end, and the loop stays open.
+:::
+
+# domande
+::: domanda Una serratura attorno alla scrittura ¦ A lock around the write
+Due fili fanno `a = x`, poi prendono la serratura, scrivono `x = a + 1` e la lasciano. Il conto è giusto?
+@ Two threads do `a = x`, then take the lock, write `x = a + 1` and release it. Is the count right?
+( ) Sì, le scritture avvengono una per volta. | Il guaio era già nato prima, nella lettura.
+@ Yes, the writes happen one at a time. | The trouble was already born before, in the read.
+(x) No, tutti e due possono aver letto lo stesso valore. | La lettura e la scrittura devono stare nella stessa sezione.
+@ No, both may have read the same value. | The read and the write must be in the same section.
+( ) Dipende da chi prende la serratura per primo. | L'ordine delle scritture è indifferente: scrivono lo stesso numero.
+@ It depends on who takes the lock first. | The order of the writes is irrelevant: they write the same number.
+:::
+::: domanda Perché l'ordine basta ¦ Why the order is enough
+Tutti i fili prendono le serrature in ordine crescente. Perché lo stallo è impossibile?
+@ All the threads take the locks in increasing order. Why is deadlock impossible?
+(x) Perché lungo un giro di attese i numeri dovrebbero crescere e tornare al punto di partenza. | È la contraddizione della prova.
+@ Because along a loop of waits the numbers should grow and return to the starting point. | It is the contradiction in the proof.
+( ) Perché le serrature vengono lasciate più in fretta. | La durata è la stessa.
+@ Because the locks are released faster. | The duration is the same.
+( ) Perché nessun filo deve più aspettare. | Si aspetta ancora, e prima o poi si passa.
+@ Because no thread has to wait any more. | They still wait, and sooner or later they pass.
+:::
+::: domanda Un programma fermo ¦ A program at a standstill
+Un programma smette di rispondere, con il processore allo zero per cento. Che cosa suggerisce?
+@ A program stops responding, with the processor at zero per cent. What does it suggest?
+(x) Uno stallo, oppure l'attesa di qualcosa che tarda. | Aspettare costa zero al processore.
+@ A deadlock, or waiting for something that is late. | Waiting costs the processor nothing.
+( ) Una corsa. | Una corsa dà risultati sbagliati, e il programma va avanti.
+@ A race. | A race gives wrong results, and the program goes on.
+( ) Un ciclo infinito. | Il processore sarebbe al massimo.
+@ An endless loop. | The processor would be at its maximum.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una serratura fa passare un filo per volta, purché tutti la usino, anche per leggere.
+@ A lock lets one thread through at a time, provided everyone uses it, even for reading.
+- Uno stallo è un giro di attese: ciascuno ha ciò che serve al successivo.
+@ A deadlock is a loop of waits: each has what the next one needs.
+- Prendere le serrature sempre nello stesso ordine rende il giro impossibile.
+@ Always taking the locks in the same order makes the loop impossible.
+- Una sezione critica breve vale più di molti fili.
+@ A short critical section is worth more than many threads.
+:::
+**Prima di questa lezione**: [Due mani sullo stesso foglio](unit:concorrenza-1), [Transazioni](unit:basi-di-dati-4).
+@ **Before this lesson**: [Two hands on the same sheet](unit:concorrenza-1), [Transactions](unit:basi-di-dati-4).
+**Dopo questa lezione**: [Scambiarsi messaggi](unit:concorrenza-3).
+@ **After this lesson**: [Exchanging messages](unit:concorrenza-3).
+**Per approfondire**: E. W. Dijkstra, *Cooperating Sequential Processes*, 1965; E. G. Coffman, M. J. Elphick, A. Shoshani, *System Deadlocks*, 1971.
+@ **Further reading**: E. W. Dijkstra, *Cooperating Sequential Processes*, 1965; E. G. Coffman, M. J. Elphick, A. Shoshani, *System Deadlocks*, 1971.

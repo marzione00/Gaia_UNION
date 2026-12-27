@@ -1,0 +1,270 @@
+unit: test-versioni-e-progettazione-4
+titolo: Parti che si possono cambiare ¦ Parts that can be changed
+sottotitolo: Dividere un progetto perché un cambiamento resti piccolo, e misurare quanto lontano arriva ¦ Dividing a project so that a change stays small, and measuring how far it reaches
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La data al contrario ¦ The date the other way round
+Un'azienda decide di scrivere le date con l'anno davanti. Si cambia una riga, nel modulo che le scrive sullo schermo. Il giorno dopo le fatture escono senza scadenza, le etichette dei pacchi sono in disordine e un rapporto mensile somma i giorni agli anni. I tre pezzi rotti non sapevano di dipendere da quella riga, e nessuno sapeva di loro. Si poteva **prevedere** dove sarebbe arrivato il cambiamento?
+@ A company decides to write dates with the year first. One line is changed, in the module that writes them on the screen. The next day the invoices come out without a due date, the parcel labels are out of order and a monthly report adds days to years. The three broken pieces did not know they depended on that line, and nobody knew about them. Could one have **foreseen** where the change would reach?
+:::
+
+# idea
+::: idea I muri portanti ¦ The load-bearing walls
+Chi ristruttura una casa vuole sapere quali muri reggono qualcosa. Una parete divisoria si abbatte in un pomeriggio; un muro portante si tocca dopo aver calcolato che cosa ci poggia sopra, fino al tetto. Un buon progettista concentra i pesi su pochi muri solidi, e lascia libero di cambiare tutto il resto. Un programma ha i suoi muri portanti: i moduli da cui dipendono molti altri. Il disegno di chi poggia su chi esiste sempre; di solito nessuno l'ha guardato.
+@ Whoever renovates a house wants to know which walls hold something up. A partition is knocked down in an afternoon; a load-bearing wall is touched after calculating what rests on it, up to the roof. A good designer concentrates the weights on a few solid walls, and leaves all the rest free to change. A program has its load-bearing walls: the modules on which many others depend. The drawing of who rests on whom always exists; usually nobody has looked at it.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In una casa la gravità impedisce che il pavimento poggi sul tetto. In un programma due parti possono reggersi **a vicenda**, e nessuno se ne accorge finché si prova a smontarne una.
+@ In a house gravity prevents the floor from resting on the roof. In a program two parts can hold each other up **mutually**, and nobody notices until someone tries to take one apart.
+- Un muro si vede. Una dipendenza può essere nascosta: un formato di file, un nome di colonna, un ordine che qualcuno dà per scontato. Le date erano una dipendenza di questo genere.
+@ A wall can be seen. A dependency can be hidden: a file format, a column name, an order that someone takes for granted. The dates were a dependency of this kind.
+
+# esperimento
+::: previsione Una freccia sola ¦ A single arrow
+Un negozio ha cinque moduli. `schermo` usa `ordini` e `clienti`; `ordini` usa `prezzi` e `clienti`; `clienti` e `prezzi` usano `archivio`; e `archivio`, per un dettaglio, usa `ordini`. Si cambia `prezzi`. Quanti moduli, lui compreso, possono risentirne?
+@ A shop has five modules. `screen` uses `orders` and `clients`; `orders` uses `prices` and `clients`; `clients` and `prices` use `store`; and `store`, for a detail, uses `orders`. We change `prices`. How many modules, itself included, can feel it?
+( ) Due: `prezzi` e `ordini`, che lo usa.
+@ Two: `prices` and `orders`, which uses it.
+( ) Tre: anche `schermo`, che usa `ordini`.
+@ Three: also `screen`, which uses `orders`.
+( ) Quattro.
+@ Four.
+(x) Cinque, tutti.
+@ Five, all of them.
+>>> esito
+Da `prezzi` si risale a `ordini`, da lì a `schermo` e anche ad `archivio`, e da `archivio` a `clienti`. L'ultima freccia, quella del dettaglio, ha legato quattro moduli in un giro. Tolta lei, il cambiamento di `prezzi` si ferma a tre.
+@ From `prices` we climb to `orders`, from there to `screen` and also to `store`, and from `store` to `clients`. The last arrow, the one for the detail, has tied four modules in a loop. Without it, the change to `prices` stops at three.
+:::
+::: laboratorio cantiere
+{"vista":"dipendenze","scelte":[{"nome":"⟦un giro nascosto¦a hidden loop⟧","moduli":{"⟦schermo¦screen⟧":[50,4],"⟦ordini¦orders⟧":[14,38],"⟦clienti¦clients⟧":[86,38],"⟦prezzi¦prices⟧":[14,80],"⟦archivio¦store⟧":[86,80]},"usa":{"⟦schermo¦screen⟧":["⟦ordini¦orders⟧","⟦clienti¦clients⟧"],"⟦ordini¦orders⟧":["⟦prezzi¦prices⟧","⟦clienti¦clients⟧"],"⟦clienti¦clients⟧":["⟦archivio¦store⟧"],"⟦prezzi¦prices⟧":["⟦archivio¦store⟧"],"⟦archivio¦store⟧":["⟦ordini¦orders⟧"]}},{"nome":"⟦un modulo che fa tutto¦a module that does everything⟧","moduli":{"⟦utili¦helpers⟧":[50,46],"⟦date¦dates⟧":[8,10],"⟦posta¦mail⟧":[92,10],"⟦stampa¦print⟧":[8,82],"⟦rete¦network⟧":[92,82]},"usa":{"⟦utili¦helpers⟧":["⟦date¦dates⟧","⟦rete¦network⟧"],"⟦date¦dates⟧":["⟦utili¦helpers⟧"],"⟦posta¦mail⟧":["⟦utili¦helpers⟧"],"⟦stampa¦print⟧":["⟦utili¦helpers⟧"],"⟦rete¦network⟧":["⟦utili¦helpers⟧"]}},{"nome":"⟦a piani¦in layers⟧","moduli":{"⟦pagine¦pages⟧":[22,6],"⟦rapporti¦reports⟧":[78,6],"⟦vendite¦sales⟧":[22,44],"⟦clienti¦clients⟧":[78,44],"⟦archivio¦store⟧":[50,84]},"usa":{"⟦pagine¦pages⟧":["⟦vendite¦sales⟧","⟦clienti¦clients⟧"],"⟦rapporti¦reports⟧":["⟦vendite¦sales⟧"],"⟦vendite¦sales⟧":["⟦archivio¦store⟧"],"⟦clienti¦clients⟧":["⟦archivio¦store⟧"],"⟦archivio¦store⟧":[]}}]}
+---
+Nel primo esempio sciogli il giro togliendo una freccia sola: ce n'è più di una che va bene, quale costa meno al negozio? Guarda ogni volta quanto si propaga un cambiamento.
+@ In the first example break the loop by removing a single arrow: more than one will do, which costs the shop least? Watch each time how far a change spreads.
+:::
+
+# formalismo
+Un **modulo** è una parte con un'[interfaccia](unit:oggetti-e-funzioni-1): ciò che promette agli altri. Tutto il resto è affar suo, e può cambiare senza avvisare. Un modulo **dipende** da un altro se deve conoscerne la promessa per funzionare.
+@ A **module** is a part with an [interface](unit:oggetti-e-funzioni-1): what it promises the others. All the rest is its own business, and may change without notice. A module **depends** on another if it must know its promise in order to work.
+::: definizione Dipendenze e propagazione ¦ Dependencies and spread
+Le dipendenze formano un grafo con una freccia da chi usa a chi è usato. Un cambiamento in $m$ può farsi sentire in tutti i moduli da cui $m$ si **raggiunge**. La **propagazione** è la quota di coppie (chi cambia, chi ne risente) sul totale $n^2$, contando ogni modulo anche con se stesso.
+@ The dependencies form a graph with an arrow from the one that uses to the one that is used. A change in $m$ can be felt in all the modules from which $m$ is **reached**. The **spread** is the share of pairs (who changes, who feels it) over the total $n^2$, counting every module with itself too.
+:::
+Due parole guidano la divisione. Una parte ha **coesione** se le cose che contiene cambiano per gli stessi motivi; due parti hanno poco **accoppiamento** se ciascuna sa dell'altra il minimo indispensabile. Mettere insieme ciò che cambia insieme alza la prima e abbassa il secondo.
+@ Two words guide the division. A part has **cohesion** if the things it contains change for the same reasons; two parts have little **coupling** if each knows of the other the bare minimum. Putting together what changes together raises the first and lowers the second.
+::: lettura Piani, oppure un giro ¦ Layers, or a loop
+{{fig:pianiecicli}}
+---
+$$\parte{p}{\text{⟦piano¦layer⟧}(m)=1+\max_{m\to k}\text{⟦piano¦layer⟧}(k)}\qquad\qquad\parte{g}{m\to\dots\to m}$$
+[p] $1+\max$ : senza giri ogni modulo sta **un piano sopra** quelli che usa, e si prova dopo di loro
+@ without loops every module sits **one layer above** those it uses, and is tested after them
+[g] $m\to\dots\to m$ : in un **giro** nessuno viene prima, e si capiscono, si provano e si cambiano tutti insieme
+@ in a **loop** nobody comes first, and they are understood, tested and changed all together
+:::
+::: legge Rovesciare una freccia ¦ Turning an arrow round
+Se $A$ usa $B$ e la freccia chiude un giro, si può scrivere un'interfaccia $I$ dalla parte di $A$, con ciò di cui $A$ ha bisogno: ora $A$ usa $I$, e $B$ la realizza, quindi **anche $B$ dipende da $I$**. La freccia fra $A$ e $B$ è sparita, e chi costruisce il programma consegna $B$ ad $A$.
+@ If $A$ uses $B$ and the arrow closes a loop, we can write an interface $I$ on $A$'s side, with what $A$ needs: now $A$ uses $I$, and $B$ implements it, so **$B$ too depends on $I$**. The arrow between $A$ and $B$ has vanished, and whoever builds the program hands $B$ to $A$.
+:::
+**Numeri che promettono.** Una libreria pubblica le sue versioni con tre numeri, per esempio $2.4.1$. Il terzo cresce per una correzione, il secondo per una novità che lascia valide le promesse di prima, il primo quando una promessa cambia. Chi dipende da $2.4.1$ accetta $2.4.7$ e $2.9.0$, e davanti a $3.0.0$ si ferma a leggere.
+@ **Numbers that promise.** A library publishes its versions with three numbers, for example $2.4.1$. The third grows for a correction, the second for a novelty that leaves the earlier promises valid, the first when a promise changes. Whoever depends on $2.4.1$ accepts $2.4.7$ and $2.9.0$, and in front of $3.0.0$ stops to read.
+**Unire spesso.** Più a lungo due strade restano separate, più conflitti si preparano. Nell'**integrazione continua** ognuno unisce il proprio lavoro ogni giorno, una macchina costruisce tutto e ripete le [prove](unit:test-versioni-e-progettazione-1), e una versione che le rompe si ferma sulla porta.
+@ **Merging often.** The longer two roads stay apart, the more conflicts are being prepared. In **continuous integration** everyone merges their work every day, a machine builds everything and repeats the [tests](unit:test-versioni-e-progettazione-1), and a version that breaks them is stopped at the door.
+::: approfondimento Undici righe ¦ Eleven lines
+Nel marzo del $2016$ un programmatore, in lite con l'archivio pubblico delle librerie JavaScript, ritirò tutto ciò che vi aveva pubblicato. Fra le altre c'era una libreria di undici righe che aggiungeva spazi a sinistra di un testo. La usavano altre librerie, usate da altre ancora, e in poche ore migliaia di progetti nel mondo, alcuni famosissimi, smisero di potersi costruire. Quasi nessuno sapeva di dipendere da quelle undici righe. L'archivio le rimise al loro posto e cambiò le regole sul ritiro. Molto prima, nel $1968$, Melvin Conway aveva osservato un'altra forza che disegna le dipendenze: un'organizzazione produce sistemi che ricalcano il modo in cui le persone si parlano. Quattro gruppi al lavoro su un compilatore faranno un compilatore a quattro fasi.
+@ In March $2016$ a programmer, in a dispute with the public archive of JavaScript libraries, withdrew everything he had published there. Among the rest was a library of eleven lines that added spaces to the left of a text. Other libraries used it, used in turn by others still, and within a few hours thousands of projects around the world, some very famous, could no longer be built. Almost nobody knew they depended on those eleven lines. The archive put them back in place and changed its rules on withdrawal. Well before that, in $1968$, Melvin Conway had observed another force that draws dependencies: an organisation produces systems that trace the way its people talk to one another. Four groups working on a compiler will make a compiler in four phases.
+:::
+
+# dimostrazione
+**Ci sono i piani se e solo se mancano i giri.** Se ogni modulo ha un piano più alto di quelli che usa, lungo una strada di frecce il piano scende sempre: tornare al punto di partenza è impossibile. Viceversa, supponi che i giri manchino. Partendo da un modulo e seguendo le frecce si incontrano sempre moduli nuovi, e i moduli sono finiti: prima o poi si arriva a uno che ne usa zero. Quello va al piano $0$. Lo si toglie, e il grafo rimasto è ancora senza giri: si ripete. La formula di sopra assegna a ciascuno la lunghezza della strada più lunga che scende da lui. $\square$
+@ **There are layers if and only if there are no loops.** If every module has a layer higher than those it uses, along a path of arrows the layer always goes down: returning to the starting point is impossible. Conversely, suppose there are no loops. Starting from a module and following the arrows we never pass again through one already seen, and the modules are finite: sooner or later we arrive at one that uses nobody. That one goes to layer $0$. We remove it, and the remaining graph is still without loops: repeat. The formula above assigns to each the length of the longest path going down from it. $\square$
+**Un giro grande costa quanto un pezzo solo.** Se $k$ moduli formano un giro, ciascuno raggiunge tutti gli altri: contribuiscono con $k^2$ coppie, il massimo possibile. Dal punto di vista dei cambiamenti sono **un** modulo grande, diviso in $k$ file. Dividerlo a piani, con una catena di $k$ moduli, porta le coppie a $1+2+\dots+k=k(k+1)/2$, circa la metà. $\square$
+@ **A large loop costs as much as a single piece.** If $k$ modules form a loop, each reaches all the others: they contribute $k^2$ pairs, the greatest possible. From the point of view of changes they are **one** large module, divided into $k$ files. Dividing it into layers, with a chain of $k$ modules, brings the pairs to $1+2+\dots+k=k(k+1)/2$, about half. $\square$
+
+# esempi
+::: esempio Sciogliere il giro del negozio ¦ Breaking the shop's loop
+Nel laboratorio `archivio` usa `ordini` perché, quando scrive un ordine, chiama una sua funzione per trasformarlo in testo.
+@ In the laboratory `store` uses `orders` because, when it writes an order, it calls a function of the latter to turn it into text.
+**Prima.** Quattro moduli in un giro. Le coppie in cui un cambiamento si sente sono $21$ su $25$: l'$84$ per cento. Per provare `prezzi` bisogna costruire quasi tutto.
+@ **Before.** Four modules in a loop. The pairs in which a change is felt are $21$ out of $25$: $84$ per cent. To test `prices` almost everything must be built.
+**La correzione.** `archivio` riceve già un testo, e chi lo chiama glielo prepara. La freccia da `archivio` a `ordini` sparisce, e nessun'altra compare.
+@ **The correction.** `store` receives a text already, and whoever calls it prepares it. The arrow from `store` to `orders` vanishes, and no other appears.
+**Dopo.** Quattro piani: `archivio`, poi `clienti` e `prezzi`, poi `ordini`, poi `schermo`. Le coppie sono $14$ su $25$, il $56$ per cento. `archivio` è il muro portante, usato da tutti e senza nessuno sotto: deve cambiare di rado, e merita le prove migliori.
+@ **After.** Four layers: `store`, then `clients` and `prices`, then `orders`, then `screen`. The pairs are $14$ out of $25$, $56$ per cent. `store` is the load-bearing wall, used by all and with nobody below: it must rarely change, and deserves the best tests.
+:::
+Il programma legge le dipendenze, dice in quale ordine provare i moduli e quanto si propaga un cambiamento, prima e dopo la correzione.
+@ The program reads the dependencies, says in which order to test the modules and how far a change spreads, before and after the correction.
+```python Chi risente di che cosa ¦ Who feels what
+from graphlib import CycleError, TopologicalSorter
+
+⟦negozio¦shop⟧ = {
+    "⟦schermo¦screen⟧": {"⟦ordini¦orders⟧", "⟦clienti¦clients⟧"},
+    "⟦ordini¦orders⟧": {"⟦prezzi¦prices⟧", "⟦clienti¦clients⟧"},
+    "⟦clienti¦clients⟧": {"⟦archivio¦store⟧"},
+    "⟦prezzi¦prices⟧": {"⟦archivio¦store⟧"},
+    "⟦archivio¦store⟧": {"⟦ordini¦orders⟧"},
+}
+
+def ⟦raggiunge¦reach⟧(⟦usa¦uses⟧, m):
+    ⟦visti¦seen⟧, ⟦fila¦queue⟧ = {m}, [m]
+    while ⟦fila¦queue⟧:
+        for k in ⟦usa¦uses⟧[⟦fila¦queue⟧.pop()] - ⟦visti¦seen⟧:
+            ⟦visti¦seen⟧.add(k)
+            ⟦fila¦queue⟧.append(k)
+    return ⟦visti¦seen⟧
+
+def ⟦rapporto¦report⟧(⟦usa¦uses⟧):
+    ⟦coppie¦pairs⟧ = sum(len(⟦raggiunge¦reach⟧(⟦usa¦uses⟧, m)) for m in ⟦usa¦uses⟧)
+    print(f"⟦propagazione¦spread⟧ {⟦coppie¦pairs⟧}/{len(⟦usa¦uses⟧) ** 2} = {⟦coppie¦pairs⟧ / len(⟦usa¦uses⟧) ** 2:.0%}")
+    ⟦ordine¦order⟧ = TopologicalSorter({m: sorted(k) for m, k in ⟦usa¦uses⟧.items()})
+    try:
+        ⟦ordine¦order⟧.prepare()
+    except CycleError:
+        ⟦giro¦loop⟧ = {m for m in ⟦usa¦uses⟧ if any(m in ⟦raggiunge¦reach⟧(⟦usa¦uses⟧, k) for k in ⟦usa¦uses⟧[m])}
+        print("⟦in un giro¦in a loop⟧:", *sorted(⟦giro¦loop⟧))
+        return
+    while ⟦ordine¦order⟧.is_active():
+        ⟦piano¦layer⟧ = sorted(⟦ordine¦order⟧.get_ready())
+        print("⟦si provano¦to be tested⟧:", *⟦piano¦layer⟧)
+        ⟦ordine¦order⟧.done(*⟦piano¦layer⟧)
+
+⟦rapporto¦report⟧(⟦negozio¦shop⟧)
+⟦rapporto¦report⟧(⟦negozio¦shop⟧ | {"⟦archivio¦store⟧": set()})
+>>> uscita
+⟦propagazione 21/25 = 84%¦spread 21/25 = 84%⟧
+⟦in un giro: archivio clienti ordini prezzi¦in a loop: clients orders prices store⟧
+⟦propagazione 14/25 = 56%¦spread 14/25 = 56%⟧
+⟦si provano: archivio¦to be tested: store⟧
+⟦si provano: clienti prezzi¦to be tested: clients prices⟧
+⟦si provano: ordini¦to be tested: orders⟧
+⟦si provano: schermo¦to be tested: screen⟧
+```
+Lo stesso ordine dice alla macchina che integra come lavorare: prima `archivio`, poi due moduli insieme, su due processori, e così via. È il [cammino critico](unit:concorrenza-4) di un progetto, letto dal suo grafo.
+@ The same order tells the integrating machine how to work: first `store`, then two modules together, on two processors, and so on. It is the [critical path](unit:concorrenza-4) of a project, read from its graph.
+
+# errori
+::: errore Il modulo «utilità» ¦ The "utilities" module
+Raccoglie tutto ciò che era rimasto senza un posto, come date, rete, colori. Lo usano tutti, e lui a sua volta usa mezzo progetto. Ogni cambiamento passa da lì. Le sue parti vanno restituite a chi ha motivo di cambiarle.
+@ It collects everything nobody knew where to put: dates, network, colours. Everyone uses it, and it in turn uses half the project. Every change goes through it. Its parts must be given back to those who have a reason to change them.
+:::
+::: errore Dividere in tanti pezzi senza guardare le frecce ¦ Dividing into many pieces without looking at the arrows
+Cento file che si usano a vicenda sono peggio di uno solo: la stessa quantità di cose da sapere, più il viaggio fra un file e l'altro. Una divisione è buona se si può lavorare a una parte dimenticando l'interno delle altre.
+@ A hundred files that use one another are worse than a single one: the same amount of things to know, plus the trip between one file and the next. A division is good if one can work on a part forgetting the inside of the others.
+:::
+::: errore Cambiare una promessa e aumentare l'ultimo numero ¦ Changing a promise and increasing the last number
+Chi dipende da te aggiorna da solo da $2.4.1$ a $2.4.2$, di notte, fidandosi. Se in quella versione una funzione restituisce un risultato diverso, il guasto compare da un'altra parte e nessuno pensa a te. Una promessa cambiata vuole il primo numero.
+@ Those who depend on you update by themselves from $2.4.1$ to $2.4.2$, at night, in trust. If in that version a function returns a different result, the fault appears somewhere else and nobody thinks of you. A changed promise wants the first number.
+:::
+
+# esercizi
+::: esercizio Quale numero cambia ¦ Which number changes [base]
+Una libreria è alla versione $1.6.3$. Quale sarà la prossima se: (a) si corregge un errore di arrotondamento; (b) si aggiunge una funzione; (c) si rinomina una funzione; (d) si riscrive tutto l'interno e le promesse restano?
+@ A library is at version $1.6.3$. Which will be the next if: (a) a rounding error is corrected; (b) a function is added; (c) a function is renamed; (d) the whole inside is rewritten and the promises stay?
+>>> soluzione
+**(a)** $1.6.4$. **(b)** $1.7.0$: gli ultimi numeri ripartono da zero.
+@ **(a)** $1.6.4$. **(b)** $1.7.0$: the last numbers start again from zero.
+---
+**(c)** $2.0.0$: chi la chiama con il nome vecchio si rompe. **(d)** $1.6.4$, per quanto sia stato il lavoro: contano le promesse.
+@ **(c)** $2.0.0$: whoever calls it by the old name breaks. **(d)** $1.6.4$, however much work it was: the promises are what counts.
+:::
+::: esercizio Piani e propagazione ¦ Layers and spread [base]
+A usa B e C; B usa D; C usa D; D non usa nessuno. (a) Trova i piani. (b) Quante coppie si propagano, su $16$? (c) Che cosa cambia se D comincia a usare A?
+@ A uses B and C; B uses D; C uses D; D uses nobody. (a) Find the layers. (b) How many pairs spread, out of $16$? (c) What changes if D starts using A?
+>>> soluzione
+**(a)** D al piano $0$, B e C all'$1$, A al $2$.
+@ **(a)** D at layer $0$, B and C at $1$, A at $2$.
+---
+**(b)** Ciascuno raggiunge se stesso e chi usa: A ne raggiunge $4$, B e C $2$ ciascuno, D $1$. In tutto $9$, il $56$ per cento.
+@ **(b)** Each reaches itself and those it uses: A reaches $4$, B and C $2$ each, D $1$. In all $9$, $56$ per cent.
+---
+**(c)** Tutti e quattro sono in un giro: i piani spariscono e le coppie diventano $16$ su $16$.
+@ **(c)** All four are in a loop: the layers vanish and the pairs become $16$ out of $16$.
+:::
+::: esercizio Rovesciare una dipendenza ¦ Reversing a dependency [medio]
+Il modulo `ordini` chiama `posta.manda(...)` quando un ordine è pronto, e `posta` legge da `ordini` l'elenco delle righe da scrivere nel messaggio. (a) Perché c'è un giro? (b) Scioglilo in due modi. (c) Quale dei due permette di provare `ordini` senza spedire messaggi?
+@ The module `orders` calls `mail.send(...)` when an order is ready, and `mail` reads from `orders` the list of lines to write in the message. (a) Why is there a loop? (b) Break it in two ways. (c) Which of the two allows `orders` to be tested without sending messages?
+>>> soluzione
+**(a)** `ordini` usa `posta` e `posta` usa `ordini`: nessuno dei due funziona da solo.
+@ **(a)** `orders` uses `mail` and `mail` uses `orders`: neither works on its own.
+---
+**(b)** Primo modo: `ordini` prepara il testo e lo passa, `posta` smette di sapere che cos'è un ordine. Secondo: `ordini` riceve una funzione `avvisa(testo)`, e chi monta il programma gli consegna quella di `posta`. Ora anche la prima freccia sparisce.
+@ **(b)** First way: `orders` prepares the text and passes it, `mail` stops knowing what an order is. Second: `orders` receives a function `notify(text)`, and whoever assembles the program hands it that of `mail`. Now the first arrow vanishes too.
+---
+**(c)** Il secondo: nella prova si consegna una funzione che aggiunge il testo a una lista, e si guarda la lista. È la [strategia](unit:oggetti-e-funzioni-4) ricevuta come funzione.
+@ **(c)** The second: in the test we hand over a function that appends the text to a list, and look at the list. It is the [strategy](unit:oggetti-e-funzioni-4) received as a function.
+:::
+::: esercizio Il ramo principale verde ¦ The green main branch [medio]
+Ogni unione, da sola, ha il $2$ per cento di probabilità di rompere qualcosa. (a) Se si uniscono $50$ lavori senza provare, con quale probabilità alla fine tutto funziona? (b) Se le prove fermano il $90$ per cento delle unioni guaste, quanto diventa? (c) Perché, trovato il guasto dopo $50$ unioni, conviene averle fatte piccole?
+@ Every merge, on its own, has a $2$ per cent probability of breaking something. (a) If $50$ pieces of work are merged without testing, with what probability does everything work at the end? (b) If the tests stop $90$ per cent of the faulty merges, what does it become? (c) Why, having found the fault after $50$ merges, does it pay to have made them small?
+>>> soluzione
+**(a)** $0{,}98^{50}\approx0{,}364$: quasi due volte su tre il progetto è rotto.
+@ **(a)** $0.98^{50}\approx0.364$: almost two times out of three the project is broken.
+---
+**(b)** Ne passa guasto lo $0{,}2$ per cento: $0{,}998^{50}\approx0{,}905$.
+@ **(b)** $0.2$ per cent get through faulty: $0.998^{50}\approx0.905$.
+---
+**(c)** Per dimezzamenti bastano sei prove per sapere quale unione è colpevole. Se è di venti righe si legge in un minuto; se è di duemila, il lavoro comincia adesso.
+@ **(c)** By halving, six tests are enough to know which merge is guilty. If it is twenty lines long it is read in a minute; if it is two thousand, the work begins now.
+:::
+::: esercizio Scegliere le versioni è difficile ¦ Choosing versions is hard [avanzato]
+Ogni versione di una libreria richiede certe versioni di altre, e di ogni libreria se ne può installare **una sola**. Dimostra che decidere se esiste una scelta che accontenti tutti è almeno difficile quanto soddisfare una formula fatta di [clausole con tre letterali](unit:p-np-e-np-completezza-3).
+@ Every version of a library requires certain versions of others, and of each library **only one** can be installed. Prove that deciding whether there is a choice that satisfies everyone is at least as hard as satisfying a formula made of [clauses with three literals](unit:p-np-e-np-completezza-3).
+>>> soluzione
+**Le variabili.** Per ogni variabile $x$ una libreria $L_x$ con due versioni, $1$ per vero e $2$ per falso. Installarne una sola vuol dire dare a $x$ un solo valore.
+@ **The variables.** For every variable $x$ a library $L_x$ with two versions, $1$ for true and $2$ for false. Installing only one means giving $x$ a single value.
+---
+**Le clausole.** Per ogni clausola $c$ una libreria $K_c$ con tre versioni, una per letterale. La versione del letterale $x$ richiede $L_x$ alla versione $1$, quella di $\lnot x$ alla $2$. Il progetto richiede una versione qualunque di ogni $K_c$.
+@ **The clauses.** For every clause $c$ a library $K_c$ with three versions, one per literal. The version of the literal $x$ requires $L_x$ at version $1$, that of $\lnot x$ at version $2$. The project requires any version of each $K_c$.
+---
+**L'equivalenza.** Una scelta valida installa per ogni clausola la versione di un letterale vero: la formula è soddisfatta. Viceversa, da valori che la soddisfano si sceglie per ogni clausola un letterale vero. La costruzione è veloce, quindi il problema è NP-arduo; ed è in NP, perché una scelta si controlla in fretta. I programmi che installano librerie risolvono ogni giorno un problema difficile, e di solito se la cavano. $\square$
+@ **The equivalence.** A valid choice installs for every clause the version of a true literal: the formula is satisfied. Conversely, from values that satisfy it we choose for every clause a true literal. The construction is fast, so the problem is NP-hard; and it is in NP, because a choice is checked quickly. The programs that install libraries solve a hard problem every day, and usually get by. $\square$
+:::
+
+# domande
+::: domanda Che cosa si può cambiare tranquilli ¦ What can be changed with peace of mind
+Un modulo cambia il modo in cui conserva i dati, e la sua interfaccia resta identica. Chi deve preoccuparsi?
+@ A module changes the way it stores its data, and its interface stays identical. Who must worry?
+(x) Soltanto lui, se gli altri si affidano all'interfaccia. | È il motivo per cui l'interfaccia esiste.
+@ Only itself, if the others rely on the interface. | It is the reason why the interface exists.
+( ) I moduli che lui usa. | Le frecce vanno nell'altro verso: loro lo ignorano.
+@ The modules it uses. | The arrows go the other way: they know nothing of it.
+( ) Tutti quelli che lo usano. | Conoscono la promessa, e quella è rimasta.
+@ Everyone who uses it. | They know the promise, and that has stayed.
+:::
+::: domanda Due moduli in un giro ¦ Two modules in a loop
+Perché un giro di dipendenze è un problema, se il programma funziona?
+@ Why is a loop of dependencies a problem, if the program works?
+(x) Perché nessuna delle parti si può capire, provare o cambiare da sola. | Sono un pezzo unico, diviso in più file.
+@ Because none of the parts can be understood, tested or changed on its own. | They are a single piece, divided into several files.
+( ) Perché il programma diventa lento. | La velocità è quasi la stessa.
+@ Because the program becomes slow. | The speed is almost the same.
+( ) Perché i linguaggi lo vietano. | Alcuni sì, molti lo permettono.
+@ Because languages forbid it. | Some do, many allow it.
+:::
+::: domanda Da due a tre ¦ From two to three
+La libreria che usi passa da $2.9.4$ a $3.0.0$. Che cosa ti dice?
+@ The library you use goes from $2.9.4$ to $3.0.0$. What does it tell you?
+( ) Che è diventata più veloce. | Se le promesse restano, basterebbe il terzo numero.
+@ That it has become faster. | If the promises stay, the third number would be enough.
+( ) Che ci sono molte novità. | Le novità, da sole, fanno crescere il secondo numero.
+@ That there are many novelties. | Novelties, on their own, make the second number grow.
+(x) Che almeno una promessa è cambiata: leggi quali, prima di aggiornare. | Il primo numero serve a questo.
+@ That at least one promise has changed: read which, before updating. | This is what the first number is for.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un progetto è un grafo di dipendenze, e un cambiamento risale le frecce.
+@ A project is a graph of dependencies, and a change climbs up the arrows.
+- Senza giri ci sono i piani: ogni parte si prova dopo quelle su cui poggia.
+@ Without loops there are layers: every part is tested after those on which it rests.
+- Un'interfaccia permette di rovesciare una freccia e di sciogliere un giro.
+@ An interface makes it possible to turn an arrow round and break a loop.
+- Tre numeri dicono che cosa è successo alle promesse, e unire spesso tiene piccoli i cambiamenti.
+@ Three numbers say what has happened to the promises, and merging often keeps the changes small.
+:::
+**Prima di questa lezione**: [La storia di un progetto](unit:test-versioni-e-progettazione-3), [Oggetti che mantengono una promessa](unit:oggetti-e-funzioni-1).
+@ **Before this lesson**: [The history of a project](unit:test-versioni-e-progettazione-3), [Objects that keep a promise](unit:oggetti-e-funzioni-1).
+**Per approfondire**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.
+@ **Further reading**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.

@@ -1,0 +1,14 @@
+{
+ "Da rivedere: {0}{1}.": "To revise: {0}{1}.",
+ ", riga {0}": ", line {0}",
+ "Scrivi tu il codice": "Write the code yourself",
+ "Usa questo codice": "Use this code",
+ "vero": "true",
+ "falso": "false",
+ "!metti": "put",
+ "!leggi": "load",
+ "!scrivi": "store",
+ "!fai": "do",
+ "salta a": "jump to",
+ "se falso salta a": "if false jump to"
+}
