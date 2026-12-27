@@ -94,7 +94,7 @@ con uguaglianza per $u=u_1$. Chiedendo $u$ perpendicolare a $u_1$ si ha $c_1=0$,
 ::: esempio I petali, a mano
 La matrice delle covarianze è $\begin{pmatrix}0{,}6816&0{,}2887\\0{,}2887&0{,}1804\end{pmatrix}$. Trova gli autovalori, l'angolo e la quota di varianza del primo asse.
 
-**Gli autovalori.** Somma $0{,}8620$, prodotto $0{,}1230-0{,}0833=0{,}0396$: $0{,}431\pm\sqrt{0{,}1858-0{,}0396}$, cioè $0{,}813$ e $0{,}049$.
+**Gli autovalori.** Somma $0{,}8620$, prodotto $0{,}1230-0{,}0833\approx 0{,}0396$: $0{,}431\pm\sqrt{0{,}1858-0{,}0396}$, cioè $0{,}813$ e $0{,}049$.
 
 **L'angolo.** $\tan2\theta=\tfrac{0{,}5774}{0{,}5012}\approx 1{,}152$: $\theta\approx 24{,}5°$.
 

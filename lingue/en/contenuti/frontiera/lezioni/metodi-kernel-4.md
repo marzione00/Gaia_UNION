@@ -224,7 +224,7 @@ Look for $f(x)=\sum_ic_iK(x_i,x)$ that minimises $\sum_i(y_i-f(x_i))^2+\lambda\,
 ## Did you get it? {#domande}
 
 ::: domanda A surprising value
-The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens to the band of uncertainty?
+The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens there to the band of uncertainty, compared with before drilling?
 (x) It narrows as with any other value. | What counts is where we measured. The value moves the mean.
 ( ) It stays the same. | One more measurement removes uncertainty around there.
 ( ) It widens: the model now knows it was wrong. | The formula of the variance ignores the values. What signals the surprise is the credibility.

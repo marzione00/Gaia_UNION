@@ -116,7 +116,7 @@ Alle cento larghezze senza nome si adattano una, due, tre campane. Le verosimigl
 
 **I parametri.** $2$, $5$, $8$: due per campana, più le quote.
 
-**I conti.** $\ln100\approx 4{,}605$: $9{,}2+111{,}5=120{,}8$; $23{,}0+95{,}9=119{,}0$; $36{,}8+90{,}2=127{,}0$.
+**I conti.** $\ln100\approx 4{,}605$: $9{,}2+111{,}5\approx 120{,}8$; $23{,}0+95{,}9\approx 119{,}0$; $36{,}8+90{,}2\approx 127{,}0$.
 
 **La lettura.** Vince due, che è la verità, e vince di poco. Con cinquanta fiori invece di cento la risposta potrebbe essere una.
 :::

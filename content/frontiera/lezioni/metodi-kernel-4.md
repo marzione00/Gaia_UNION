@@ -224,7 +224,7 @@ Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c
 ## Hai capito? {#domande}
 
 ::: domanda Un valore sorprendente
-La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede alla fascia di incertezza?
+La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede lì alla fascia di incertezza, rispetto a prima di perforare?
 (x) Si stringe come con qualunque altro valore. | Conta dove si è misurato. Il valore sposta la media.
 ( ) Resta uguale. | Una misura in più toglie incertezza lì intorno.
 ( ) Si allarga: il modello ora sa di essersi sbagliato. | La formula della varianza ignora i valori. A segnalare la sorpresa è la credibilità.

@@ -94,7 +94,7 @@ with equality for $u=u_1$. Asking $u$ to be perpendicular to $u_1$ we have $c_1=
 ::: esempio The petals, by hand
 The covariance matrix is $\begin{pmatrix}0.6816&0.2887\\0.2887&0.1804\end{pmatrix}$. Find the eigenvalues, the angle and the share of variance of the first axis.
 
-**The eigenvalues.** Sum $0.8620$, product $0.1230-0.0833=0.0396$: $0.431\pm\sqrt{0.1858-0.0396}$, that is $0.813$ and $0.049$.
+**The eigenvalues.** Sum $0.8620$, product $0.1230-0.0833\approx 0.0396$: $0.431\pm\sqrt{0.1858-0.0396}$, that is $0.813$ and $0.049$.
 
 **The angle.** $\tan2\theta=\tfrac{0.5774}{0.5012}\approx 1.152$: $\theta\approx 24.5°$.
 

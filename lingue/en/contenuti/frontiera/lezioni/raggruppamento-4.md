@@ -116,7 +116,7 @@ To the hundred widths without a name we fit one, two, three bells. The likelihoo
 
 **The parameters.** $2$, $5$, $8$: two per bell, plus the shares.
 
-**The calculation.** $\ln100\approx 4.605$: $9.2+111.5=120.8$; $23.0+95.9=119.0$; $36.8+90.2=127.0$.
+**The calculation.** $\ln100\approx 4.605$: $9.2+111.5\approx 120.8$; $23.0+95.9\approx 119.0$; $36.8+90.2\approx 127.0$.
 
 **The reading.** Two wins, which is the truth, and it wins narrowly. With fifty flowers instead of a hundred the answer could be one.
 :::

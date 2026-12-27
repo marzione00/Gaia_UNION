@@ -234,8 +234,8 @@ Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c
 
 # domande
 ::: domanda Un valore sorprendente ¦ A surprising value
-La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede alla fascia di incertezza?
-@ The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens to the band of uncertainty?
+La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede lì alla fascia di incertezza, rispetto a prima di perforare?
+@ The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens there to the band of uncertainty, compared with before drilling?
 (x) Si stringe come con qualunque altro valore. | Conta dove si è misurato. Il valore sposta la media.
 @ It narrows as with any other value. | What counts is where we measured. The value moves the mean.
 ( ) Resta uguale. | Una misura in più toglie incertezza lì intorno.
