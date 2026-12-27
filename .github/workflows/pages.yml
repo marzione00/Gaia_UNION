@@ -27,10 +27,21 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
+  # Two halves side by side: the labs of the frontier grow with every new sector, and alone fill most of the time.
   browser:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - half: site
+            suites: atlas leggera inglese frontiera
+            parts: sito,ammasso
+          - half: labs
+            suites: frontiera
+            parts: giri
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -47,13 +58,13 @@ jobs:
       # maps and the 3D site.
       - name: Atlas, light edition, English edition and frontier in Chromium
         env:
-          GAIA_PARTI: giri,sito,ammasso
-        run: npm run collaudo -- atlas leggera inglese frontiera
+          GAIA_PARTI: ${{ matrix.parts }}
+        run: npm run collaudo -- ${{ matrix.suites }}
       - name: Save browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-report
+          name: browser-report-${{ matrix.half }}
           path: qa-collaudo
           retention-days: 7
   # WebKit is the engine of Safari. A failure here is reported and leaves the deployment alone: the package comes from
