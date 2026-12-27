@@ -25,7 +25,7 @@ import { asset, download } from '../core/resources.js';
 import { state, store } from '../core/state.js';
 import { openExternal, selected, selectIndex } from '../core/units.js';
 import { markEntrance } from '../navigation/entrance.js';
-import { satellitiFrontiera } from '../navigation/frontier.js';
+import { coronaFrontiera, galassiaDallIngresso } from '../navigation/frontier.js';
 import { changeZoom } from '../navigation/levels.js';
 import { resumeLast } from '../navigation/resume.js';
 import {
@@ -80,9 +80,9 @@ function createAtlas(curriculum) {
         resumeLast: () => resumeLast(),
         openFrontier: () => entraFrontiera(),
         openCluster: () => apriFrontiera({}),
-        openGalaxy: id => apriFrontiera({ galassia: id }),
+        openGalaxy: id => galassiaDallIngresso(id),
         entrance: markEntrance,
-        satellites: () => satellitiFrontiera(),
+        satellites: () => coronaFrontiera(),
         lastActivity: () => store.data.ultimo,
         annuncia: announce,
         startTour: p => openTour(p),

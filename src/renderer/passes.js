@@ -81,7 +81,8 @@ export const passesMethods = {
         light = [-0.6, 0.7, 0.3],
         fogColor = [0.33, 0.4, 0.37],
         exposure = 1,
-        sky = null
+        sky = null,
+        lens = [0, 0]
     ) {
         const g = this.gl,
             p = this.pEnvironment,
@@ -127,7 +128,10 @@ export const passesMethods = {
         g.bindVertexArray(this.fullscreenVao);
         for (const [name, value] of Object.entries({
             uEye: eye,
-            uForward: forward,
+            // the ray through the point where the lens brings the axis of the view
+            uForward: forward.map(
+                (v, i) => v - Math.tan(fov / 2) * (right[i] * lens[0] * (this.w / this.h) + up[i] * lens[1])
+            ),
             uRight: right,
             uUp: up,
             uLight: light,

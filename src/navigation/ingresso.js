@@ -6,13 +6,16 @@ import { color } from '../renderer/math.js';
 import { palette, theme, DISCIPLINE } from '../ui/toolkit.js';
 import { fittedRows } from '../ui/text-rows.js';
 import { AREAS, UNIT_COUNT } from '../scene/systems.js';
-import { nomiFrontiera, postiSatelliti } from './attorno.js';
+import { inquadraOrbita, nomiFrontiera } from './attorno.js';
 import { scaledText } from './text.js';
 
 const NOMI = ['Matematica', 'Fisica', 'Chimica', 'Biologia'];
 export const TITOLO = 'Impara le scienze esplorando una galassia';
-export const LUNGA = `GAIA raccoglie ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica. Ai bordi, cinque galassie di frontiera portano agli argomenti dell’università.`;
-export const BREVE = `Al centro ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ai bordi cinque galassie con argomenti dell’università.`;
+const UNITA = `GAIA raccoglie ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica.`;
+export const LUNGA = `${UNITA} Attorno, cinque galassie di frontiera portano agli argomenti dell’università.`;
+const BREVE = `Al centro ${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Attorno, cinque galassie con argomenti dell’università.`,
+    /** Dove le galassie della frontiera mancano, il testo parla della sola galassia centrale. */
+    SOLA = `${UNIT_COUNT} unità di matematica, fisica, chimica e biologia. Ogni braccio è una disciplina, sui pianeti trovi le lezioni.`;
 /** Le quattro vie: chiave del pulsante, titolo, spiegazione lunga e breve, icona. */
 export const VIE = [
     [
@@ -83,14 +86,23 @@ export function disposizione(R, scale, { voci = [], visita = false, frontiera = 
         sc = Math.min(scale, 1.25),
         tw = wide ? Math.min(640, W * 0.46) : W;
     const titoli = wide ? ['number', 'head'] : w >= 720 || h >= 700 ? ['head', 'sub'] : ['sub', 'body'];
-    const livelli = [
-        { testo: wide ? LUNGA : BREVE, spiega: true, giro: true, vista: wide ? 0 : 150 },
-        { testo: BREVE, spiega: wide, giro: true, vista: wide ? 0 : 110 },
-        { testo: BREVE, spiega: false, giro: true, vista: wide ? 0 : 50 },
-        { testo: BREVE, spiega: false, giro: false, vista: 40 },
-        { testo: '', spiega: false, giro: true, vista: 30 },
-        { testo: '', spiega: false, giro: false, vista: 0 }
-    ];
+    // Con le galassie della frontiera la finestra vuole più spazio (3.13.1): sul telefono glielo lasciano le spiegazioni,
+    // poi il testo e le voci strette in una fila. Se anche così l'orbita non ci sta, l'ingresso è quello della sola galassia.
+    const conOrbita = [
+            { testo: wide ? LUNGA : BREVE, spiega: true, giro: true },
+            { testo: BREVE, spiega: wide, giro: true },
+            { testo: '', spiega: false, giro: true, strette: true },
+            { testo: '', spiega: false, giro: false, strette: true }
+        ].map(l => ({ ...l, vista: 0, orbita: true })),
+        livelli = [
+            ...(frontiera ? conOrbita : []),
+            { testo: wide ? UNITA : SOLA, spiega: true, giro: true, vista: wide ? 0 : 150 },
+            { testo: SOLA, spiega: wide, giro: true, vista: wide ? 0 : 110 },
+            { testo: SOLA, spiega: false, giro: true, vista: wide ? 0 : 50 },
+            { testo: SOLA, spiega: false, giro: false, vista: 40 },
+            { testo: '', spiega: false, giro: true, vista: 30 },
+            { testo: '', spiega: false, giro: false, vista: 0 }
+        ];
     let esito = null;
     for (const L of livelli) {
         const scelto = misura(R, TITOLO, tw / sc, titoli, 2),
@@ -136,13 +148,19 @@ export function disposizione(R, scale, { voci = [], visita = false, frontiera = 
             giro = L.giro && visita,
             unaRiga = wide && larghe.reduce((a, b) => a + b + 8, 0) + (giro ? 3 * 104 + 190 * sc : 0) <= W;
         const doppia = cols === 2 && voci.length >= 3,
-            fileVoci = voci.length ? (doppia ? 2 : 1) : 0,
+            strette = doppia && !!L.strette,
+            fileVoci = voci.length ? (doppia && !(strette && voci.length === 3) ? 2 : 1) : 0,
             etichetta = giro && !unaRiga ? 20 * sc : 0,
             hV = fileVoci * 52 - (fileVoci ? 8 : 0),
             hG = giro && !unaRiga ? etichetta + 44 + 8 : 0;
         const hB = hC + gap + hV + hG,
             resto = bottom - top - hB - (wide ? 0 : ht + hs),
-            basta = wide ? bottom - top - hB - 24 >= ht + hs : resto >= L.vista;
+            basta = wide ? bottom - top - hB - 24 >= ht + hs : resto >= L.vista,
+            y0 = bottom - hB,
+            finestra = wide
+                ? { x: pad + tw + 20, y: top - 20, w: W - tw - 20, h: y0 - top + 4 }
+                : { x: pad, y: top + ht + hs + 4, w: W, h: Math.max(20, y0 - top - ht - hs - 12) },
+            orbita = L.orbita && basta ? inquadraOrbita(finestra, h, { scala: sc }) : null;
         esito = {
             wide,
             pad,
@@ -168,22 +186,19 @@ export function disposizione(R, scale, { voci = [], visita = false, frontiera = 
             giro,
             unaRiga,
             doppia,
+            strette,
             etichetta,
-            larghe
+            larghe,
+            y0,
+            finestra,
+            orbita,
+            posti: orbita?.posti || []
         };
-        if (basta) break;
+        if (L.orbita ? orbita : basta) break;
     }
-    const E = esito,
-        y0 = E.bottom - E.hB,
-        testoY = wide ? top + Math.max(0, (y0 - 24 - top - E.ht - E.hs) * 0.42) : top;
-    const finestra = wide
-        ? { x: pad + tw + 20, y: top - 20, w: W - tw - 20, h: y0 - top + 4 }
-        : { x: pad, y: top + E.ht + E.hs + 4, w: W, h: Math.max(20, y0 - top - E.ht - E.hs - 12) };
-    // Le galassie della frontiera stanno agli angoli della finestra; quella centrale ne occupa il mezzo (3.13.1).
-    const attorno = frontiera
-        ? postiSatelliti(finestra, { scala: E.sc, ampio: wide })
-        : { posti: [], centro: finestra };
-    return { ...E, y0, testoY, finestra, ...attorno };
+    const { y0, ht, hs } = esito,
+        testoY = wide ? top + Math.max(0, (y0 - 24 - top - ht - hs) * 0.42) : top;
+    return { ...esito, testoY };
 }
 
 function icona(R, tipo, cx, cy, c) {
@@ -406,23 +421,27 @@ function vociRapide(v, voci) {
         });
     else if (D.doppia) {
         // Due file: con tre voci la prima prende la fila intera, con quattro stanno due a due (3.4.0).
-        const ww = (D.W - 8) / 2,
-            sola = voci.length === 3;
+        // Sui telefoni bassi le ultime tre stanno in una fila sola, con il nome corto (3.13.1).
+        const quarta = voci.length === 4,
+            inFila = D.strette ? 3 : 2,
+            ww = (D.W - 8 * (inFila - 1)) / inFila,
+            sola = D.strette ? quarta : voci.length === 3;
         voci.forEach((v, i) => {
-            const k = sola ? i + 1 : i,
+            const k = sola ? i + inFila - 1 : i,
                 intera = sola && !i;
             breve(
                 v.id,
-                v.nome,
-                intera ? pad : pad + (k % 2) * (ww + 8),
-                yy + (intera ? 0 : Math.floor(k / 2) * 52),
+                D.strette && !intera ? v.corto || v.nome : v.nome,
+                intera ? pad : pad + (k % inFila) * (ww + 8),
+                yy + (intera ? 0 : Math.floor(k / inFila) * 52),
                 intera ? D.W : ww,
                 v.vai,
                 v.attiva,
-                v.astri
+                v.astri,
+                v.nome
             );
         });
-        yy += 104;
+        yy += D.strette && !quarta ? 52 : 104;
     } else if (voci.length) {
         const ww = (D.W - 8 * (voci.length - 1)) / (voci.length + primaVoce * 0.6);
         voci.forEach((v, i) => {
@@ -486,8 +505,8 @@ export function disegnaIngresso(R, U, D, { voci, azioni, nomi = [], galassie = [
         stato = id => ({ sopra: U.hover === 'atlas-' + id, fuoco: U.focus === 'atlas-' + id });
     const cornice = (x, yy, ww, hh, r) =>
         R.roundRect(x - 3, yy - 3, ww + 6, hh + 6, r, color('#000000', 0), color('#ffffff', 0.85));
-    const breve = (id, nome, x, yy, ww, act, active = false, astri = null) => {
-        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: nome });
+    const breve = (id, nome, x, yy, ww, act, active = false, astri = null, detto = nome) => {
+        U.button('atlas-' + id, '', x, yy, ww, 44, act, { active, aria: detto });
         const luci = astri?.length && R.textWidth(nome, 'mini') * sc + ASTRI < ww - 12 ? ASTRI : 0;
         let t = nome;
         const st = R.textWidth(t, 'mini') * sc > ww - 16 ? 'micro' : 'mini';

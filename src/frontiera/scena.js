@@ -7,11 +7,14 @@ import { contains, placeLabels } from '../navigation/atlas-model.js';
 import { scaledText } from '../navigation/text.js';
 import { RAGGIO, VISTE, griglia, nomiSettori, posti, stelle } from './forme.js';
 import { PRIMA } from './ammasso.js';
+import { cieloDellaMappa, INGRESSO, mettiInOrbita } from './corona.js';
 
 const FOV = 0.7,
     LONTANO = 60,
     TRATTO = 40000,
     VOLO = 1250,
+    /** Il volo dall'ingresso dentro una galassia, più lungo perché attraversa più spazio. */
+    VOLO_INGRESSO = 1700,
     { sin, cos, tan, hypot, exp, log, min, max, PI } = Math;
 /** Quanti tratti di stelle ha la galassia aperta, secondo la qualità grafica. Le altre ne tengono uno solo, così la
  * memoria della scheda grafica porta il dettaglio di una galassia alla volta. */
@@ -64,6 +67,7 @@ export class Scena {
                 giro,
                 alto,
                 M,
+                M0: M,
                 ...(g ? posti(g) : { stazioni: [], settori: [] }),
                 centro: [0, 0, 0],
                 scala: 0.2
@@ -102,6 +106,7 @@ export class Scena {
     }
     /** Mette le galassie nelle celle del riquadro intero: cambia solo con lo schermo, così i voli partono e arrivano fermi. */
     disponi(libero, scala) {
+        if (this.corona) return;
         const { w, h } = this.R,
             chiave = [w, h, scala, ...Object.values(libero)].map(v => Math.round(v * 10)).join();
         if (chiave === this.chiave) return;
@@ -126,6 +131,7 @@ export class Scena {
             k.cella = c;
             k.centro = [(c.cx - w / 2) * perPixel * f, (h / 2 - c.cy) * perPixel * f, z];
             k.scala = (c.r * perPixel * f) / RAGGIO;
+            k.M = k.M0;
         });
         this.inquadrature = new Map();
         this.volo = null;
@@ -200,7 +206,12 @@ export class Scena {
             const y = this.giro,
                 p = this.alto,
                 d = LONTANO * this.zoom;
-            return { target: [0, 0, 0], eye: [d * sin(y) * cos(p), d * sin(p), d * cos(y) * cos(p)], up: [0, 1, 0] };
+            return {
+                target: [0, 0, 0],
+                eye: [d * sin(y) * cos(p), d * sin(p), d * cos(y) * cos(p)],
+                up: [0, 1, 0],
+                fov: FOV
+            };
         }
         const q = this.inquadra(k, libero),
             g = k.giro + this.giro,
@@ -215,15 +226,44 @@ export class Scena {
         const du = q.cu - (libero.x + libero.w / 2 - w / 2) * pp,
             dv = q.cv + (libero.y + libero.h / 2 - h / 2) * pp,
             target = k.centro.map((v, i) => v + destra[i] * du + alto[i] * dv);
-        return { target, eye: target.map((v, i) => v + dir[i] * d), up };
+        return { target, eye: target.map((v, i) => v + dir[i] * d), up, fov: FOV };
     }
-    /** Avanza la camera e le stelle. `quieto` toglie i voli; `da` è la vista da cui si arriva la prima volta. */
+    /** Un volo dall'ingresso o verso l'ingresso è finito nell'ultimo quadro. */
+    get arrivata() {
+        return !!this.corona?.volo && !this.volo;
+    }
+    /** Passa dall'ammasso all'orbita attorno alla prima galassia, dove sta l'ingresso, o viceversa. La galassia aperta resta
+     * identica nella finestra, perché la camera si sposta insieme a lei. */
+    trasloca(posa = null, giro = 0) {
+        this.corona = null;
+        this.chiave = null;
+        if (posa) mettiInOrbita(this, posa.eye, giro).volo = true;
+        this.inquadrature = new Map();
+    }
+    /** Avanza la camera e le stelle. `quieto` toglie i voli. `da` è la vista da cui si arriva la prima volta: il nome di una
+     * galassia, oppure la camera dell'ingresso con il suo `giro`. Con `stato.ingresso`, un'altra camera così, si torna lì. */
     aggiorna(stato, libero, { tutto = libero, ms = 16, quieto = false, qualita = 'high', scala = 1, da = null } = {}) {
         this.libero = libero;
         this.stato = stato;
         this.quieto = quieto;
+        // L'ingresso ha lasciato le galassie in orbita: chi non arriva in volo da lì le ritrova nell'ammasso. Dal quadro dopo
+        // l'arrivo anche la galassia aperta torna al suo posto, e nella finestra resta dov'era.
+        if (this.corona && (!this.corona.volo || (this.arrivata && !stato.ingresso))) this.trasloca();
+        const arrivo = stato.ingresso || null,
+            id = arrivo ? INGRESSO : stato.galassia || null;
+        if (da?.eye) {
+            this.trasloca(da, da.giro);
+            this.scelta = INGRESSO;
+            this.posa = da;
+            this.volo = null;
+            for (const k of this.corpi) this.luce.set(k.id, 1);
+            da = null;
+        } else if (arrivo && !this.corona) {
+            this.trasloca(arrivo, arrivo.giro);
+            this.posa = this.scelta && this.posa ? this.vista(this.scelta, libero) : null;
+            this.volo = null;
+        }
         this.disponi(tutto, scala);
-        const id = stato.galassia || null;
         if (da) {
             this.scelta = da;
             this.giro = this.alto = 0;
@@ -240,12 +280,17 @@ export class Scena {
             this.volo =
                 prima === undefined || quieto || !this.posa
                     ? null
-                    : { da: this.posa, u: 0, verso: prima && id ? 'accanto' : id ? 'dentro' : 'fuori' };
+                    : {
+                          da: this.posa,
+                          u: 0,
+                          durata: this.corona ? VOLO_INGRESSO : VOLO,
+                          verso: arrivo || !id ? 'fuori' : prima && prima !== INGRESSO ? 'accanto' : 'dentro'
+                      };
         }
-        const meta = this.vista(id, libero),
+        const meta = arrivo || this.vista(id, libero),
             V = this.volo;
         if (V) {
-            V.u = min(1, V.u + min(120, ms) / VOLO);
+            V.u = min(1, V.u + min(120, ms) / V.durata);
             const t = V.u * V.u * (3 - 2 * V.u),
                 A = V.da,
                 a = A.eye.map((v, i) => v - A.target[i]),
@@ -262,14 +307,23 @@ export class Scena {
                     )
                 ),
                 target = unisci(A.target, meta.target, tt);
-            this.posa = { target, eye: target.map((v, i) => v + dir[i] * d), up: normale(unisci(A.up, meta.up, t)) };
+            this.posa = {
+                target,
+                eye: target.map((v, i) => v + dir[i] * d),
+                up: normale(unisci(A.up, meta.up, t)),
+                fov: A.fov + (meta.fov - A.fov) * t,
+                lens: unisci(A.lens || [0, 0], meta.lens || [0, 0], t)
+            };
             if (V.u >= 1) this.volo = null;
         } else this.posa = meta;
         const { w, h } = this.R;
-        this.vp = mul(perspective(FOV, w / h, 0.05, 400), lookAt(this.posa.eye, this.posa.target, this.posa.up));
-        const passo = quieto ? 1 : 1 - exp(-ms / 260);
+        this.vp = mul(
+            perspective(this.posa.fov, w / h, 0.05, 900, this.posa.lens),
+            lookAt(this.posa.eye, this.posa.target, this.posa.up)
+        );
+        const passo = quieto ? 1 : 1 - exp(-ms / (this.corona ? 560 : 260));
         for (const k of this.corpi) {
-            const m = !id || k.id === id ? 1 : 0,
+            const m = !id || arrivo || k.id === id ? 1 : 0,
                 v = this.luce.get(k.id) ?? (id ? 0 : 1);
             this.luce.set(k.id, v + (m - v) * passo);
         }
@@ -304,53 +358,54 @@ export class Scena {
     }
     disegna() {
         const R = this.R,
-            { eye, target, up } = this.posa;
+            { eye, target, up, fov } = this.posa;
         R.fogDensity = 0;
-        R.drawEnvironment(0, eye, target, FOV, [0.4, 1, 0.7], [0, 0, 0], 1);
-        R.drawStars(
-            mul(
-                perspective(FOV, R.w / R.h, 0.05, 400),
-                lookAt(
-                    [0, 0, 0],
-                    target.map((v, i) => v - eye[i]),
-                    up
-                )
-            ),
-            6000,
-            0,
-            true
-        );
-        for (const k of this.corpi) {
-            const luce = this.luce.get(k.id) ?? 1;
-            if (luce < 0.02) continue;
-            const d = hypot(...k.centro.map((v, i) => v - eye[i])),
-                accesa = this.puntata?.galassia === k.id && !this.scelta ? 1.45 : 1;
-            // Un bagliore dolce attorno al nucleo dà il colore della galassia; poi le stelle.
-            for (const [raggio, forza] of [
-                [11, 0.5],
-                [34, 0.16]
-            ])
-                R.drawMesh('sphere', this.vp, transform(...k.centro, raggio * k.scala), {
-                    eye,
-                    tint: k.g ? k.colore : ORO,
-                    material: 17,
-                    opacity: forza * luce * (0.55 + 0.45 * accesa)
-                });
-            // La galassia misura `r` volte 105 pixel di raggio: da qui il numero e la grandezza delle stelle, perché da
-            // lontano sia nitida e da vicino piena. Se i tratti pronti non bastano, quelle che ci sono brillano di più.
-            const r = (((RAGGIO * k.scala) / d) * R.h) / (2 * tan(FOV / 2)) / 105,
-                lato = clamp(r, 0.85, 5) ** 0.62,
-                vuole = (40000 * r ** 2.6) / lato ** 2,
-                n = Math.round(min(this.seminate(k), max(9000, vuole))),
-                manca = clamp(vuole / (n || 1), 1, 6),
-                vp = mul(this.vp, this.modello(k)),
-                modo = {
-                    gain: 1.2 * luce * accesa * manca ** 0.55,
-                    pixels: (lato * manca ** 0.22 * d) / (0.061 * R.h)
-                };
-            R.drawCloud(k.g ? 'fr-' + k.id : PRIMA, vp, { ...modo, count: n });
-            if (k.g && n > TRATTO) R.drawCloud('fr-dettaglio', vp, { ...modo, count: n - TRATTO });
+        if (this.corona) cieloDellaMappa(this, this.luce.get(PRIMA) ?? 1);
+        else {
+            R.drawEnvironment(0, eye, target, fov, [0.4, 1, 0.7], [0, 0, 0], 1);
+            const verso = target.map((v, i) => v - eye[i]);
+            R.drawStars(mul(perspective(fov, R.w / R.h, 0.05, 400), lookAt([0, 0, 0], verso, up)), 6000, 0, true);
         }
+        for (const k of this.corpi) {
+            // La prima galassia, vista dall'ingresso, è già nel cielo della mappa.
+            if (this.corona && !k.g) continue;
+            const accesa = this.puntata?.galassia === k.id && !this.scelta ? 1.45 : 1;
+            this.stelleDi(k, this.vp, eye, this.luce.get(k.id) ?? 1, accesa, fov);
+        }
+    }
+    /** Una galassia nella camera data. */
+    stelleDi(k, camera, eye, luce, accesa = 1, fov = 0.84) {
+        if (luce < 0.02) return;
+        const R = this.R,
+            d = hypot(...k.centro.map((v, i) => v - eye[i]));
+        // Un bagliore dolce attorno al nucleo dà il colore della galassia; poi le stelle.
+        for (const [raggio, forza] of [
+            [11, 0.5],
+            [34, 0.16]
+        ])
+            R.drawMesh('sphere', camera, transform(...k.centro, raggio * k.scala), {
+                eye,
+                tint: k.g ? k.colore : ORO,
+                material: 17,
+                opacity: forza * luce * (0.55 + 0.45 * accesa)
+            });
+        // La galassia misura `r` volte 105 pixel di raggio: da qui il numero e la grandezza delle stelle, perché da
+        // lontano sia nitida e da vicino piena. Se i tratti pronti non bastano, quelle che ci sono brillano di più. Attorno
+        // alla prima galassia le stelle sono fitte e minute come le sue.
+        const r = (((RAGGIO * k.scala) / d) * R.h) / (2 * tan(fov / 2)) / 105,
+            lato = clamp(r, 0.85, 5) ** 0.62,
+            vuole = (40000 * r ** 2.6) / lato ** 2,
+            n = Math.round(min(this.seminate(k), max(this.corona ? TRATTO : 9000, vuole))),
+            // da lontano una stella è un punto dell'immagine: più la galassia è piccola, meno luce chiede a ciascuna
+            minimo = this.corona ? 0.7 * clamp(r / 0.55, 0.4, 1) * clamp(R.sceneHeight / R.h || 1, 0.5, 1.2) : 1,
+            manca = clamp(vuole / (n || 1), minimo, 6),
+            vp = mul(camera, this.modello(k)),
+            modo = {
+                gain: 1.2 * luce * accesa * manca ** 0.55,
+                pixels: (lato * max(1, manca) ** 0.22 * d) / (0.061 * R.h)
+            };
+        R.drawCloud(k.g ? 'fr-' + k.id : PRIMA, vp, { ...modo, count: n });
+        if (k.g && n > TRATTO) R.drawCloud('fr-dettaglio', vp, { ...modo, count: n - TRATTO });
     }
     gira(dx, dy) {
         if (this.volo) return;

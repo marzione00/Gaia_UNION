@@ -164,14 +164,20 @@ async def main():
                 len(galassie) == (0 if dove == 'orizzontale' else 5),
                 str(galassie),
             )
+            # Un tocco vola dentro la galassia, e tornando indietro la camera riporta all'ingresso.
             for g in galassie[:: 1 if dove == 'computer' else 2]:
                 ok = await premi('atlas-galassia-' + g) and await attesa(
                     f"GAIA.state.scene === 'frontiera' && location.hash === '#/frontiera?galassia={g}'"
                 )
                 check(f'{dove}: la galassia {g} si apre dall’ingresso', ok, await page.evaluate('location.hash'))
+                ok = await attesa(
+                    f"GAIA.ammasso.scelta === '{g}' && !GAIA.ammasso.volo && !GAIA.ammasso.corona && GAIA.ammasso.punti.length"
+                )
+                check(f'{dove}: il volo arriva dentro {g}, con le sue stazioni', ok)
                 await page.go_back()
                 ok = await attesa(
-                    "GAIA.atlas.sheet === 'welcome' && GAIA.buttons.some(b => b.id === 'atlas-welcome-map')"
+                    "GAIA.atlas.sheet === 'welcome' && !GAIA.state.rientro"
+                    " && GAIA.buttons.filter(b => b.id.startsWith('atlas-galassia-')).length === 5"
                 )
                 check(f'{dove}: da {g} si torna all’ingresso', ok, await page.evaluate('location.hash'))
             for idp, scena in [
@@ -195,7 +201,11 @@ async def main():
                 )
                 check(f'{dove}: il nome di un braccio apre la mappa su quella disciplina', ok)
                 await premi('home')
-            await (page.touchscreen.tap(w * 0.5, h * 0.48) if touch else page.mouse.click(w * 0.6, h * 0.5))
+            centro = await page.evaluate(
+                '(() => { const { finestra: f, orbita: o } = GAIA.atlas.ingresso, c = o?.centro;'
+                ' return c ? [c.x, c.y] : [f.x + f.w * 0.7, f.y + f.h / 2]; })()'
+            )
+            await (page.touchscreen.tap(*centro) if touch else page.mouse.click(*centro))
             check(
                 f'{dove}: un tocco sulla galassia porta alla mappa',
                 await attesa("GAIA.atlas.sheet === null && GAIA.state.scene === 'galaxy'"),

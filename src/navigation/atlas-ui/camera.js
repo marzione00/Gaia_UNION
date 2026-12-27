@@ -1,5 +1,7 @@
 /** The movement of the map: flights between systems, framing, drags. */
 import { clamp } from '../../renderer/math.js';
+import { galaxyCamera } from '../atlas-model.js';
+import { APERTURA } from '../attorno.js';
 import { disposizione } from '../ingresso.js';
 
 export const cameraMethods = {
@@ -90,15 +92,36 @@ export const cameraMethods = {
         if (!quieto && on) this.giroIngresso = (this.giroIngresso || 0) + dt * 0.00002;
         const u = this.quota * this.quota * (3 - 2 * this.quota),
             a = this.layout.map,
-            b = this.ingresso.centro,
+            b = this.riquadroIngresso(),
             m = (p, q) => p + (q - p) * u;
         this.S.atlasViewport = { x: m(a.x, b.x), y: m(a.y, b.y), w: m(a.w, b.w), h: m(a.h, b.h) };
-        this.S.atlasIngresso = {
+        this.S.atlasIngresso = this.vistaIngresso(u);
+    },
+    /** La finestra della galassia, spostata perché il suo centro cada dove l'orbita della frontiera lo vuole (3.13.1). */
+    riquadroIngresso() {
+        const { finestra: f, orbita: o } = this.ingresso;
+        return o ? { ...f, x: o.centro.x - f.w / 2, y: o.centro.y - f.h / 2 } : f;
+    },
+    vistaIngresso(u) {
+        const { finestra, orbita } = this.ingresso;
+        return {
             u,
             yaw: 0.5 + (this.giroIngresso || 0),
-            pitch: 0.6,
-            finestra: b,
-            limite: this.ingresso.posti.length ? 300 : 135
+            pitch: orbita?.pitch ?? 0.6,
+            distanza: orbita?.distanza,
+            finestra
+        };
+    },
+    /** La camera dell'ingresso aperto: da qui si vola dentro una galassia della frontiera, e qui si torna. */
+    posaIngresso() {
+        if (!this.ingresso?.orbita) return null;
+        const vista = { atlasViewport: this.riquadroIngresso(), atlasIngresso: this.vistaIngresso(1) };
+        return {
+            ...galaxyCamera({ ...this.S, ...vista }, this.R.w, this.R.h),
+            up: [0, 1, 0],
+            fov: APERTURA,
+            giro: this.giroIngresso || 0,
+            vista
         };
     },
 
@@ -110,7 +133,8 @@ export const cameraMethods = {
     },
 
     draw3D(state, pointer, drag, focus) {
-        if (state.scene !== 'galaxy') {
+        // Durante il ritorno da una galassia la scena la disegna la frontiera.
+        if (state.scene !== 'galaxy' || state.rientro) {
             this.hoverId = null;
             return;
         }
@@ -159,8 +183,12 @@ export const cameraMethods = {
             }
         );
         // Le galassie della frontiera attorno a quella centrale, finché l'ingresso è aperto (3.13.1).
-        if (this.quota && this.ingresso?.posti.length)
-            this.api.satellites?.()?.disegna(this.ingresso.posti, {
+        const orbita = this.quota && this.ingresso?.orbita;
+        if (orbita)
+            this.api.satellites?.()?.disegna({
+                eye: this.posaIngresso().eye,
+                vp: this.world.galaxyVP,
+                occhio: this.world.galaxyEye,
                 quota: this.quota,
                 giro: this.giroIngresso || 0,
                 ms: state.lastFrameMs || 16,
