@@ -3,6 +3,8 @@ codice, passaggio da una lezione all'altra."""
 
 import os
 
+from comune import attendi
+
 from .visita import LARGO, NOMI, PRONTE, TESTO, Visita, parole_italiane
 
 TELEFONO = {'width': 390, 'height': 844}
@@ -47,8 +49,8 @@ async def prova(v, lezione):
     laboratori = await pg.locator('[data-laboratorio]').count()
     for i in range(laboratori):
         await pg.evaluate("i => document.querySelectorAll('[data-laboratorio]')[i].scrollIntoView()", i)
-        await pg.wait_for_function(
-            "i => document.querySelectorAll('[data-laboratorio]')[i].querySelector('.lab')", arg=i, timeout=20000
+        await attendi(
+            pg, "i => document.querySelectorAll('[data-laboratorio]')[i].querySelector('.lab')", arg=i, timeout=20000
         )
     await pg.wait_for_timeout(700)
     testo = await pg.evaluate(TESTO)
@@ -83,7 +85,7 @@ async def tutte(browser, lingua):
         for k in range(1, 5):
             await prova(v, f'{stazione}-{k}')
     await v.pg.evaluate("document.querySelector('.fr-accanto a,.fr-accanto button').click()")
-    await v.pg.wait_for_function('x => location.hash.includes(x)', arg=stazioni[-1] + '-3', timeout=8000)
+    await attendi(v.pg, 'x => location.hash.includes(x)', arg=stazioni[-1] + '-3', timeout=8000)
     v.check('dalla quarta lezione si passa alla terza', True)
     v.testi.clear()
     await v.chiudi()

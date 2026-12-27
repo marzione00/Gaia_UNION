@@ -3,11 +3,13 @@
  * 1. copia le pagine, i fogli di stile, i contenuti, le immagini, i documenti e le licenze;
  * 2. scrive l'edizione inglese in dist/en (scripts/lingua/costruisci.mjs);
  * 3. unisce i moduli delle due edizioni in pochi file (scripts/pubblica/pacchetti.mjs) e dice alle pagine quali
- *    caricare per primi. */
+ *    caricare per primi;
+ * 4. scrive in ogni pagina la sua politica di sicurezza (scripts/pubblica/politica.mjs). */
 import fs from 'node:fs';
 import path from 'node:path';
 import { costruisci } from './lingua/costruisci.mjs';
 import { impacchetta } from './pubblica/pacchetti.mjs';
+import { proteggi } from './pubblica/politica.mjs';
 
 const radice = path.resolve(import.meta.dirname, '..'),
     dist = path.join(radice, 'dist');
@@ -74,6 +76,12 @@ try {
 } finally {
     fs.rmSync(tradotti, { recursive: true, force: true });
 }
+
+for (const edizione of [dist, inglese])
+    for (const nome of Object.keys(PAGINE)) {
+        const pagina = path.join(edizione, nome);
+        fs.writeFileSync(pagina, proteggi(fs.readFileSync(pagina, 'utf8')));
+    }
 
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 fs.writeFileSync(
