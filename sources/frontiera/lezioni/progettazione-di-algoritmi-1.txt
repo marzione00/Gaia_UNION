@@ -1,0 +1,283 @@
+unit: progettazione-di-algoritmi-1
+titolo: Scegliere il meglio, un passo alla volta ¦ Choosing the best, one step at a time
+sottotitolo: Gli algoritmi golosi: quando prendere subito l'occasione migliore porta all'ottimo, e come dimostrarlo ¦ Greedy algorithms: when taking the best chance at once leads to the optimum, and how to prove it
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una sala, troppe richieste ¦ One room, too many requests
+Una sala prove riceve venti richieste per sabato, ciascuna con un'ora di inizio e una di fine. Molte si sovrappongono. Il gestore vuole accontentare **più gruppi possibile**. Provare tutte le combinazioni significa esaminarne oltre un milione, e con quaranta richieste mille miliardi. Esiste una regola semplice, da applicare guardando una richiesta alla volta, che dia sempre il massimo?
+@ A rehearsal room receives twenty requests for Saturday, each with a start and an end time. Many overlap. The manager wants to satisfy **as many groups as possible**. Trying all the combinations means examining over a million, and with forty requests a thousand billion. Is there a simple rule, to be applied looking at one request at a time, that always gives the maximum?
+:::
+Di regole ne vengono in mente parecchie: chi comincia prima, chi dura meno, chi dà meno fastidio agli altri. Sembrano tutte ragionevoli. Una sola funziona, e il bello è capire perché.
+@ Several rules come to mind: whoever starts first, whoever lasts least, whoever disturbs the others least. They all seem reasonable. Only one works, and the fun is understanding why.
+
+# idea
+::: idea Il cambiavalute senza ripensamenti ¦ The money changer without second thoughts
+Per dare $67$ centesimi di resto prendi la moneta più grande che ci sta, $50$; poi $10$, $5$, $2$. Quattro monete, senza mai tornare indietro su una scelta. È un algoritmo **goloso**: a ogni passo prende ciò che in quel momento sembra meglio, e va avanti. È semplicissimo e veloce. Con le monete dell'euro dà sempre il numero minimo. Con altre monete, a volte, sbaglia.
+@ To give $67$ cents in change you take the largest coin that fits, $50$; then $10$, $5$, $2$. Four coins, and you never go back on a choice. It is a **greedy** algorithm: at every step it takes what at that moment looks best, and goes on. It is very simple and fast. With euro coins it always gives the minimum number. With other coins, at times, it is wrong.
+:::
+La domanda di ogni metodo goloso è questa: la scelta migliore **adesso** lascia aperta la strada a una soluzione migliore di tutte? A volte sì, e si dimostra. Altrimenti si trova un controesempio, spesso minuscolo.
+@ The question for every greedy method is this: does the best choice **now** leave open the road to a solution best of all? At times it does, and it is proved. Otherwise a counterexample is found, often a tiny one.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il cambiavalute conosce già tutte le monete. In altri problemi l'ordine in cui guardare le possibilità è proprio ciò che va inventato.
+@ The money changer already knows all the coins. In other problems the order in which to look at the possibilities is precisely what must be invented.
+- Nella vita ci si accontenta di una buona scelta. Qui si chiede l'**ottimo**, e «quasi sempre» è una risposta diversa.
+@ In life one settles for a good choice. Here we ask for the **optimum**, and "almost always" is a different answer.
+
+# esperimento
+::: previsione Monete antiche ¦ Ancient coins
+In un paese esistono monete da $1$, $10$ e $25$. Per dare $30$ di resto, il metodo goloso quante monete usa? E quante ne bastano?
+@ In a country there are coins of $1$, $10$ and $25$. To give $30$ in change, how many coins does the greedy method use? And how many are enough?
+( ) $3$, e sono il minimo.
+@ $3$, and they are the minimum.
+(x) $6$, e ne bastano $3$.
+@ $6$, and $3$ are enough.
+( ) $6$, e sono il minimo.
+@ $6$, and they are the minimum.
+( ) $4$, e ne bastano $3$.
+@ $4$, and $3$ are enough.
+>>> esito
+Il goloso prende $25$, poi cinque monete da $1$. Tre monete da $10$ fanno meglio. La prima scelta, irreprensibile a guardarla da sola, ha rovinato il resto.
+@ The greedy method takes $25$, then five coins of $1$. Three coins of $10$ do better. The first choice, blameless when looked at on its own, has spoiled the rest.
+:::
+::: laboratorio progetto
+{"vista":"intervalli","impegni":[["A",0,9],["B",1,4],["C",3,5],["D",4,8],["E",8,11],["F",9,12]],"scelte":[{"nome":"⟦chi finisce prima¦who ends first⟧","regola":"fine"},{"nome":"⟦chi comincia prima¦who starts first⟧","regola":"inizio"},{"nome":"⟦chi dura meno¦who lasts least⟧","regola":"durata"}]}
+---
+Quanti impegni si salvano con ciascuna regola? Quale impegno, scelto per primo, ha rovinato tutto nelle due regole che perdono?
+@ How many engagements are saved with each rule? Which engagement, chosen first, spoiled everything in the two rules that lose?
+:::
+«Chi finisce prima» ne salva tre: $B$, $D$, $E$. Chi comincia prima, $A$, occupa quasi tutta la giornata. Il più breve, $C$, sta a cavallo fra due buoni impegni e li elimina entrambi. Chi **finisce** prima lascia libero tutto il tempo possibile: è l'unica cosa che conta per gli altri.
+@ "Who ends first" saves three: $B$, $D$, $E$. The one who starts first, $A$, takes up almost the whole day. The shortest, $C$, straddles two good engagements and eliminates both. Whoever **ends** first leaves free as much time as possible: it is the only thing that matters for the others.
+
+# formalismo
+::: definizione Algoritmo goloso ¦ Greedy algorithm
+Un problema di ottimo chiede, fra gli insiemi di oggetti **ammissibili**, quello con valore massimo o costo minimo. Un algoritmo **goloso** ordina gli oggetti secondo un criterio, li esamina una volta sola, e tiene ciascuno se l'insieme resta ammissibile. Una scelta fatta è definitiva.
+@ An optimisation problem asks, among the **feasible** sets of objects, for the one with maximum value or minimum cost. A **greedy** algorithm sorts the objects by a criterion, examines them only once, and keeps each if the set stays feasible. A choice made is final.
+:::
+Due impegni sono compatibili se uno finisce prima che l'altro cominci, o proprio in quel momento. L'algoritmo ordina per fine e tiene l'impegno se comincia dopo la fine dell'ultimo tenuto: $n\log_2n$ per ordinare, poi una passata.
+@ Two engagements are compatible if one ends before the other begins, or at that very moment. The algorithm sorts by end and keeps the engagement if it begins after the end of the last one kept: $n\log_2n$ to sort, then one pass.
+::: lettura Lo scambio ¦ The exchange
+{{fig:scambio}}
+---
+$$\parte{o}{\{o_1,o_2,\dots,o_k\}}\;\longrightarrow\;\{\parte{g}{g_1},\parte{r}{o_2,\dots,o_k}\}$$
+[o] $o_1$ : il primo impegno di una soluzione ottima qualunque
+@ the first engagement of any optimal solution
+[g] $g_1$ : quello scelto dal goloso: finisce prima di tutti, quindi non dopo $o_1$
+@ the one chosen by the greedy method: it ends before all, so not after $o_1$
+[r] $o_2,\dots$ : cominciano dopo la fine di $o_1$, quindi anche dopo quella di $g_1$: lo scambio è permesso, e il numero resta $k$
+@ they begin after the end of $o_1$, so also after that of $g_1$: the exchange is allowed, and the number stays $k$
+:::
+::: legge La regola della fine è ottima ¦ The rule of the end is optimal
+Scegliendo ogni volta, fra gli impegni compatibili con quelli già presi, quello che finisce prima, si ottiene il massimo numero di impegni.
+@ Choosing each time, among the engagements compatible with those already taken, the one that ends first, we obtain the maximum number of engagements.
+:::
+La tecnica dello **scambio** è il modo standard di dimostrare un goloso. Si prende una soluzione ottima, la si modifica perché contenga la prima scelta golosa, si controlla che resti ammissibile e buona uguale. Il resto è lo stesso problema, più piccolo.
+@ The **exchange** technique is the standard way of proving a greedy method. We take an optimal solution, modify it so that it contains the first greedy choice, check that it stays feasible and equally good. The rest is the same problem, smaller.
+**Per smentire un goloso** basta un caso. Conviene cercarlo piccolo, con due o tre oggetti in cui la scelta attraente ne blocca due decenti.
+@ **To refute a greedy method** one case is enough. It pays to look for a small one, with two or three objects in which the attractive choice blocks two decent ones.
+::: approfondimento Quando la golosità è una virtù ¦ When greed is a virtue
+Nel $1935$ Hassler Whitney notò che le colonne indipendenti di una matrice e gli insiemi di lati senza cicli di un grafo obbediscono alle stesse regole, in particolare a una: se un insieme indipendente è più piccolo di un altro, si può sempre allungarlo prendendo qualcosa dall'altro. Chiamò **matroide** qualunque famiglia con questa proprietà. Molti anni dopo Richard Rado e Jack Edmonds scoprirono che è proprio la proprietà che rende giusto il metodo goloso: su un matroide, prendere ogni volta l'oggetto di maggior peso che resta ammissibile dà l'ottimo **per qualunque scelta dei pesi**, e se la proprietà manca esistono pesi che lo ingannano. È la ragione comune dietro l'albero di costo minimo di un grafo e la base più pesante di uno spazio. Gli impegni in una sala restano fuori da questa teoria, e si salvano con uno scambio fatto su misura.
+@ In $1935$ Hassler Whitney noticed that the independent columns of a matrix and the sets of edges without cycles of a graph obey the same rules, in particular one: if an independent set is smaller than another, it can always be lengthened by taking something from the other. He called **matroid** any family with this property. Many years later Richard Rado and Jack Edmonds discovered that it is precisely the property that makes the greedy method right: on a matroid, taking each time the heaviest object that stays feasible gives the optimum **for any choice of the weights**, and if the property is missing there exist weights that deceive it. It is the common reason behind the minimum-cost tree of a graph and the heaviest basis of a space. Engagements in a room stay outside this theory, and are saved with a made-to-measure exchange.
+:::
+
+# dimostrazione
+**La prima scelta.** Sia $g_1$ l'impegno che finisce prima di tutti, e $O=\{o_1,\dots,o_k\}$ una soluzione ottima in ordine di tempo. La fine di $g_1$ è minore o uguale a quella di $o_1$. Ogni $o_j$ con $j\ge2$ comincia dopo la fine di $o_1$, quindi dopo quella di $g_1$. L'insieme $\{g_1,o_2,\dots,o_k\}$ è ammissibile e ha $k$ elementi: è ottimo anche lui.
+@ **The first choice.** Let $g_1$ be the engagement that ends before all, and $O=\{o_1,\dots,o_k\}$ an optimal solution in order of time. The end of $g_1$ is less than or equal to that of $o_1$. Every $o_j$ with $j\ge2$ begins after the end of $o_1$, so after that of $g_1$. The set $\{g_1,o_2,\dots,o_k\}$ is feasible and has $k$ elements: it is optimal too.
+**Il resto.** Tolti $g_1$ e tutti quelli che gli si sovrappongono, resta un problema uguale con meno impegni, e $o_2,\dots,o_k$ ne è una soluzione. Per induzione il goloso ne trova una con almeno $k-1$ elementi. In tutto almeno $k$. $\square$
+@ **The rest.** Having removed $g_1$ and all those that overlap it, an equal problem with fewer engagements remains, and $o_2,\dots,o_k$ is a solution of it. By induction the greedy method finds one with at least $k-1$ elements. In all at least $k$. $\square$
+
+# esempi
+::: esempio Quante sale servono ¦ How many rooms are needed
+Ora tutte le richieste vanno accettate, e si vuole il minor numero di sale. Impegni: $1$–$4$, $2$–$5$, $3$–$7$, $4$–$6$, $6$–$9$.
+@ Now all the requests must be accepted, and we want the smallest number of rooms. Engagements: $1$–$4$, $2$–$5$, $3$–$7$, $4$–$6$, $6$–$9$.
+**Il pavimento.** Alle $3{,}5$ ne sono in corso tre: servono almeno $3$ sale.
+@ **The floor.** At $3.5$ three are in progress: at least $3$ rooms are needed.
+**Il goloso.** In ordine di **inizio**, ogni impegno va in una sala libera, se c'è. $1$–$4$ in I, $2$–$5$ in II, $3$–$7$ in III, $4$–$6$ in I, $6$–$9$ in I. Tre sale.
+@ **The greedy method.** In order of **start**, every engagement goes to a free room, if there is one. $1$–$4$ in I, $2$–$5$ in II, $3$–$7$ in III, $4$–$6$ in I, $6$–$9$ in I. Three rooms.
+**Perché è ottimo.** Si apre la sala $s$ soltanto quando le altre $s-1$ sono occupate, cioè quando $s$ impegni sono in corso insieme. Qui la dimostrazione è un **limite dal basso** raggiunto.
+@ **Why it is optimal.** Room $s$ is opened only when the other $s-1$ are occupied, that is when $s$ engagements are in progress together. Here the proof is a **limit from below** that is reached.
+:::
+::: esempio Consegne con scadenza ¦ Deliveries with deadlines
+Un artigiano ha lavori lunghi $3,2,1$ giorni con scadenze ai giorni $6,3,4$. Uno alla volta. Vuole che il ritardo più grande sia il minore possibile.
+@ A craftsman has jobs of $3,2,1$ days with deadlines on days $6,3,4$. One at a time. He wants the largest delay to be as small as possible.
+**La regola.** Prima chi scade prima: $2$ giorni (scade a $3$), $1$ (a $4$), $3$ (a $6$). Fini: $2,3,6$. Nessun ritardo.
+@ **The rule.** First whoever is due first: $2$ days (due at $3$), $1$ (at $4$), $3$ (at $6$). Ends: $2,3,6$. No delay.
+**Un'altra regola.** Prima i lavori lunghi: fini $3,5,6$ per scadenze $6,3,4$. Il secondo ritarda di $2$, il terzo di $2$.
+@ **Another rule.** First the long jobs: ends $3,5,6$ for deadlines $6,3,4$. The second is late by $2$, the third by $2$.
+**Lo scambio.** Se due lavori vicini sono in ordine inverso di scadenza, scambiarli non peggiora il ritardo massimo. Quello con scadenza lontana prende il posto di fine dell'altro, e aveva più margine.
+@ **The exchange.** If two neighbouring jobs are in inverse order of deadline, exchanging them does not worsen the maximum delay. The one with the distant deadline takes the other's end time, and had more margin.
+:::
+Il programma mette alla prova le tre regole su migliaia di giornate a caso, confrontandole con l'ottimo vero. Poi cerca quali sistemi di monete ingannano il cambiavalute.
+@ The program tests the three rules on thousands of random days, comparing them with the true optimum. Then it looks for which systems of coins deceive the money changer.
+```python Tre regole e tre borse di monete ¦ Three rules and three bags of coins
+import random
+from itertools import combinations
+
+def ⟦goloso¦greedy⟧(⟦impegni¦engagements⟧, ⟦chiave¦key⟧):
+    ⟦scelti¦chosen⟧ = []
+    for a, b in sorted(⟦impegni¦engagements⟧, key=⟦chiave¦key⟧):
+        if all(b <= c or d <= a for c, d in ⟦scelti¦chosen⟧):
+            ⟦scelti¦chosen⟧.append((a, b))
+    return len(⟦scelti¦chosen⟧)
+
+def ⟦ottimo¦optimum⟧(⟦impegni¦engagements⟧):
+    for k in range(len(⟦impegni¦engagements⟧), 0, -1):
+        for g in combinations(sorted(⟦impegni¦engagements⟧), k):
+            if all(x[1] <= y[0] for x, y in zip(g, g[1:])):
+                return k
+
+⟦regole¦rules⟧ = {"⟦fine¦end⟧": lambda t: t[1], "⟦inizio¦start⟧": lambda t: t[0], "⟦durata¦length⟧": lambda t: t[1] - t[0]}
+random.seed(1935)
+⟦giuste¦right⟧ = dict.fromkeys(⟦regole¦rules⟧, 0)
+for _ in range(2000):
+    ⟦giornata¦day⟧ = [(a, a + random.randint(1, 8)) for a in random.choices(range(20), k=8)]
+    ⟦meglio¦best⟧ = ⟦ottimo¦optimum⟧(⟦giornata¦day⟧)
+    for ⟦nome¦name⟧, r in ⟦regole¦rules⟧.items():
+        ⟦giuste¦right⟧[⟦nome¦name⟧] += ⟦goloso¦greedy⟧(⟦giornata¦day⟧, r) == ⟦meglio¦best⟧
+print(⟦giuste¦right⟧)
+
+for ⟦monete¦coins⟧ in ((1, 2, 5, 10, 20, 50), (1, 10, 25), (1, 7, 10)):
+    ⟦minimo¦minimum⟧, ⟦errori¦errors⟧ = [0], []
+    for r in range(1, 201):
+        ⟦minimo¦minimum⟧.append(1 + min(⟦minimo¦minimum⟧[r - m] for m in ⟦monete¦coins⟧ if m <= r))
+        ⟦quante¦how_many⟧, ⟦resto¦rest⟧ = 0, r
+        for m in reversed(⟦monete¦coins⟧):
+            ⟦quante¦how_many⟧, ⟦resto¦rest⟧ = ⟦quante¦how_many⟧ + ⟦resto¦rest⟧ // m, ⟦resto¦rest⟧ % m
+        if ⟦quante¦how_many⟧ > ⟦minimo¦minimum⟧[r]:
+            ⟦errori¦errors⟧.append(r)
+    print(⟦monete¦coins⟧, len(⟦errori¦errors⟧), ⟦errori¦errors⟧[:4])
+>>> uscita
+⟦{'fine': 2000, 'inizio': 1327, 'durata': 1909}¦{'end': 2000, 'start': 1327, 'length': 1909}⟧
+(1, 2, 5, 10, 20, 50) 0 []
+(1, 10, 25) 70 [30, 31, 32, 33]
+(1, 7, 10) 57 [14, 15, 16, 24]
+```
+La regola della durata indovina quasi sempre, e «quasi sempre» è proprio il pericolo: su dieci prove a caso sembrerebbe giusta.
+@ The rule of length is right almost always, and "almost always" is precisely the danger: on ten random trials it would look right.
+
+# errori
+::: errore Fidarsi degli esempi riusciti ¦ Trusting successful examples
+Un goloso sbagliato di solito va bene nei casi facili. Serve una dimostrazione, oppure la caccia sistematica al controesempio confrontandolo con la forza bruta su casi piccoli.
+@ A wrong greedy method usually does well in easy cases. A proof is needed, or the systematic hunt for the counterexample by comparing it with brute force on small cases.
+:::
+::: errore Cambiare il problema e tenere la regola ¦ Changing the problem and keeping the rule
+Se ogni impegno porta un guadagno diverso e si vuole il massimo incasso, «chi finisce prima» smette di funzionare: può preferire due prove da dieci euro a un concerto da mille. Servono i metodi della prossima lezione.
+@ If every engagement brings a different profit and we want the greatest takings, "who ends first" stops working: it may prefer two rehearsals at ten euros to a concert at a thousand. The methods of the next lesson are needed.
+:::
+::: errore Dimenticare di dire chi vince a pari merito ¦ Forgetting to say who wins on a tie
+A volte l'ordine fra uguali è indifferente, a volte decide. Nella dimostrazione si controlla: qui due impegni con la stessa fine sono intercambiabili.
+@ At times the order among equals makes no difference, at times it decides. In the proof we check: here two engagements with the same end are interchangeable.
+:::
+
+# esercizi
+::: esercizio Una giornata da riempire ¦ A day to fill [base]
+Impegni: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, $E$ $13$–$14$, $F$ $14$–$16$. Applica la regola della fine.
+@ Engagements: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, $E$ $13$–$14$, $F$ $14$–$16$. Apply the rule of the end.
+>>> soluzione
+**L'ordine.** $A$ (11), $B$ (12), $C$ (13), $E$ (14), $D$ (15), $F$ (16).
+@ **The order.** $A$ (11), $B$ (12), $C$ (13), $E$ (14), $D$ (15), $F$ (16).
+---
+**Le scelte.** $A$; $B$ si sovrappone; $C$; $E$; $D$ si sovrappone; $F$. Quattro impegni, dalle $9$ alle $16$ senza buchi.
+@ **The choices.** $A$; $B$ overlaps; $C$; $E$; $D$ overlaps; $F$. Four engagements, from $9$ to $16$ without gaps.
+:::
+::: esercizio Un sistema di monete infido ¦ A treacherous coin system [base]
+Con monete da $1$, $7$, $10$ quante ne usa il goloso per $14$? Qual è il minimo? Trova un altro importo sotto $30$ in cui sbaglia.
+@ With coins of $1$, $7$, $10$ how many does the greedy method use for $14$? What is the minimum? Find another amount under $30$ on which it is wrong.
+>>> soluzione
+**Il goloso.** $10+1+1+1+1$: cinque.
+@ **The greedy method.** $10+1+1+1+1$: five.
+---
+**Il minimo.** $7+7$: due. Un altro caso è $15=7+7+1$, tre invece di sei; anche $16$, $24$, $25$, $26$.
+@ **The minimum.** $7+7$: two. Another case is $15=7+7+1$, three instead of six; also $16$, $24$, $25$, $26$.
+:::
+::: esercizio La fila allo sportello ¦ The queue at the counter [medio]
+Quattro clienti richiedono $8,3,10,1$ minuti a un solo sportello. In che ordine conviene servirli perché l'attesa totale, dall'arrivo alla fine del proprio servizio, sia minima? Quanto vale? E nell'ordine dato? Dimostra la regola con uno scambio.
+@ Four customers need $8,3,10,1$ minutes at a single counter. In what order should they be served so that the total wait, from arrival to the end of one's own service, is minimum? What is it worth? And in the given order? Prove the rule with an exchange.
+>>> soluzione
+**La regola.** Prima i più brevi: $1,3,8,10$. Fini $1,4,12,22$: totale $39$.
+@ **The rule.** First the shortest: $1,3,8,10$. Ends $1,4,12,22$: total $39$.
+---
+**L'ordine dato.** Fini $8,11,21,22$: totale $62$.
+@ **The given order.** Ends $8,11,21,22$: total $62$.
+---
+**Lo scambio.** Se due clienti vicini hanno tempi $x>y$ in quest'ordine, scambiandoli il primo finisce $y$ minuti più tardi e il secondo $x$ minuti prima, e gli altri restano com'erano. Il totale cala di $x-y>0$. Un ordine diverso dal crescente ha sempre una coppia così. $\square$
+@ **The exchange.** If two neighbouring customers have times $x>y$ in this order, exchanging them the first ends $y$ minutes later and the second $x$ minutes earlier, and the others stay as they were. The total decreases by $x-y>0$. An order different from the increasing one always has such a pair. $\square$
+:::
+::: esercizio Uno zaino di sabbia ¦ A knapsack of sand [medio]
+Uno zaino porta $10$ kg. Ci sono sacchi di sabbia: oro $4$ kg per $400$, argento $6$ kg per $300$, rame $5$ kg per $200$ euro. Si può prendere anche una **parte** di un sacco. Qual è la scelta migliore? E con oggetti interi da $6$ kg per $300$ e due da $5$ kg per $200$?
+@ A knapsack carries $10$ kg. There are sacks of sand: gold $4$ kg for $400$, silver $6$ kg for $300$, copper $5$ kg for $200$ euros. One may also take a **part** of a sack. What is the best choice? And with whole objects of $6$ kg for $300$ and two of $5$ kg for $200$?
+>>> soluzione
+**Al chilo.** Oro $100$, argento $50$, rame $40$. Si prende tutto l'oro, poi l'argento finché ci sta: $4+6=10$ kg, $700$ euro.
+@ **Per kilo.** Gold $100$, silver $50$, copper $40$. We take all the gold, then silver as long as it fits: $4+6=10$ kg, $700$ euros.
+---
+**Perché è ottimo.** Sostituire un grammo di materiale con uno che vale meno al grammo abbassa sempre il totale.
+@ **Why it is optimal.** Replacing a gram of material with one worth less per gram always lowers the total.
+---
+**Con oggetti interi.** Il goloso al chilo prende quello da $6$ kg, $300$ euro, e poi è fermo. I due da $5$ kg ne danno $400$. Quando si può soltanto prendere o lasciare, serve altro.
+@ **With whole objects.** The greedy method per kilo takes the $6$ kg one, $300$ euros, and then is stuck. The two of $5$ kg give $400$. When one can only take or leave, something else is needed.
+:::
+::: esercizio Perché l'euro funziona ¦ Why the euro works [avanzato]
+Dimostra che con monete da $1$, $2$, $5$, $10$ il metodo goloso usa sempre il minimo numero di monete. Suggerimento: quante monete da $1$, $2$, $5$ può contenere un pagamento **ottimo**?
+@ Prove that with coins of $1$, $2$, $5$, $10$ the greedy method always uses the minimum number of coins. Hint: how many coins of $1$, $2$, $5$ can an **optimal** payment contain?
+>>> soluzione
+**I limiti.** In un pagamento ottimo c'è al più una moneta da $1$, perché due si cambiano con un $2$. Al più due da $2$: tre fanno $6=5+1$, una in meno. Due da $2$ e una da $1$ insieme fanno $5$: vietate. Al più una da $5$.
+@ **The limits.** In an optimal payment there is at most one coin of $1$, because two are changed for a $2$. At most two of $2$: three make $6=5+1$, one fewer. Two of $2$ and one of $1$ together make $5$: forbidden. At most one of $5$.
+---
+**Che cosa resta sotto.** Le monete più piccole di $2$ valgono al più $1$; quelle più piccole di $5$ al più $4$; quelle più piccole di $10$ al più $5+4=9$.
+@ **What stays below.** The coins smaller than $2$ are worth at most $1$; those smaller than $5$ at most $4$; those smaller than $10$ at most $5+4=9$.
+---
+**La conclusione.** In un ottimo la parte senza i $10$ vale meno di $10$, quindi il numero dei $10$ è $\lfloor\tfrac n{10}\rfloor$, come per il goloso. Sul resto il ragionamento si ripete con i $5$, i $2$, gli $1$: l'ottimo è uno solo, e coincide con il goloso. $\square$
+@ **The conclusion.** In an optimum the part without the $10$s is worth less than $10$, so the number of $10$s is $\lfloor\tfrac n{10}\rfloor$, as for the greedy method. On the rest the argument is repeated with the $5$s, the $2$s, the $1$s: the optimum is only one, and coincides with the greedy one. $\square$
+:::
+
+# domande
+::: domanda Che cosa rende goloso un algoritmo ¦ What makes an algorithm greedy
+Quale descrizione corrisponde a un metodo goloso?
+@ Which description corresponds to a greedy method?
+(x) Fa la scelta migliore del momento e la mantiene. | Senza ripensamenti: per questo è veloce.
+@ It makes the best choice of the moment and keeps it. | Without second thoughts: this is why it is fast.
+( ) Divide il problema in due metà uguali. | È divide et impera.
+@ It divides the problem into two equal halves. | It is divide and conquer.
+( ) Prova tutte le possibilità e tiene la migliore. | È la forza bruta.
+@ It tries all the possibilities and keeps the best. | It is brute force.
+:::
+::: domanda Come si dimostra ¦ How it is proved
+Che cosa mostra l'argomento dello scambio?
+@ What does the exchange argument show?
+(x) Che esiste una soluzione ottima con dentro la prima scelta golosa. | Poi si ripete sul problema rimasto.
+@ That there is an optimal solution containing the first greedy choice. | Then we repeat on the remaining problem.
+( ) Che il goloso trova tutte le soluzioni ottime. | Ne trova una, e altre possono esistere.
+@ That the greedy method finds all the optimal solutions. | It finds one, and others may exist.
+( ) Che ogni soluzione è ottima. | Le due regole che perdono dicono il contrario.
+@ That every solution is optimal. | The two losing rules say the opposite.
+:::
+::: domanda Una regola sospetta ¦ A suspicious rule
+Qualcuno propone: «scegli l'impegno che si sovrappone a meno altri». Come lo valuti?
+@ Someone proposes: "choose the engagement that overlaps the fewest others". How do you judge it?
+( ) È sbagliata, perché è lenta da calcolare. | La velocità è un'altra questione.
+@ It is wrong, because it is slow to calculate. | Speed is another matter.
+( ) È giusta, perché è la più prudente. | La prudenza è un'intuizione, e qui inganna.
+@ It is right, because it is the most cautious. | Caution is an intuition, and here it deceives.
+(x) Cerco un caso piccolo in cui perde, o una dimostrazione. | Il controesempio esiste, con undici impegni.
+@ I look for a small case in which it loses, or a proof. | The counterexample exists, with eleven engagements.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un algoritmo goloso sceglie il meglio del momento e va avanti senza tornare indietro.
+@ A greedy algorithm chooses the best of the moment and goes on without going back.
+- Per il massimo numero di impegni si sceglie chi finisce prima.
+@ For the maximum number of engagements we choose whoever ends first.
+- Lo si dimostra con uno scambio, o raggiungendo un limite dal basso.
+@ It is proved with an exchange, or by reaching a limit from below.
+- Un controesempio piccolo basta a smentirlo.
+@ A small counterexample is enough to refute it.
+:::
+**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+@ **Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Dopo questa lezione**: [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2). Altri golosi: l'albero di costo minimo in [Visitare, collegare, colorare](unit:grafi-e-alberi-3) e il codice di Huffman in [Scrivere con meno bit](unit:entropia-e-informazione-3).
+@ **After this lesson**: [Remembering the subproblems](unit:progettazione-di-algoritmi-2). Other greedy methods: the minimum-cost tree in [Visiting, connecting, colouring](unit:grafi-e-alberi-3) and Huffman's code in [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*, il capitolo sugli algoritmi golosi; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.
+@ **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*, the chapter on greedy algorithms; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.

@@ -26,7 +26,7 @@ FOGLIO = """
 import { readFileSync as leggi } from 'node:fs';
 import { renderFigure } from './src/book/figures.js';
 const stile = ['src/book/reader.css', 'src/frontiera/frontiera.css', 'src/frontiera/discreta.css',
-    'src/frontiera/sistemi.css'].map(f => leggi(f, 'utf8')).join('\\n'),
+    'src/frontiera/sistemi.css', 'src/frontiera/algoritmi.css'].map(f => leggi(f, 'utf8')).join('\\n'),
     figure = JSON.parse(leggi(0, 'utf8')).map(([nome, f]) =>
         `<div class="libro-figura" style="padding:6px"><small>${nome}</small>${renderFigure(f)}</div>`);
 console.log(`<style>${stile}</style><body class="libro" style="background:#0b1420;color:#dfe9f5;margin:0;overflow:auto;

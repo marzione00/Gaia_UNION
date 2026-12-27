@@ -1,0 +1,18 @@
+{
+ "Quanto cresce il lavoro": "How fast the work grows",
+ "log n": null,
+ "n log n": null,
+ "più di {0}": "more than {0}",
+ "scale logaritmiche": "logarithmic scales",
+ "grandezza n": "size n",
+ "lab-riga lab-curve": null,
+ "lab-righe stretta": null,
+ "!costo": "cost",
+ "tacca destra": null,
+ "curva-crescita tinta-{0}": null,
+ "Con le scale logaritmiche una potenza è una retta, e l’esponente è la sua pendenza.": "With logarithmic scales a power is a straight line, and the exponent is its slope.",
+ "Aumenta n: la curva più ripida si stacca, e le altre si schiacciano contro l’asse.": "Increase n: the steepest curve breaks away, and the others are flattened against the axis.",
+ "nome-curva {0} tinta-{1}": null,
+ "con questo n": "with this n",
+ "in un secondo": "in one second"
+}

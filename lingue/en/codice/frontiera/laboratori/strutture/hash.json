@@ -1,0 +1,22 @@
+{
+ "La casella si calcola": "The box is calculated",
+ "Chiavi inserite": "Keys inserted",
+ "Se è occupata": "If it is taken",
+ "ci si mette in coda": "join the queue",
+ "si prova quella accanto": "try the next one",
+ "chiavi per casella": "keys per box",
+ "chiavi arrivate su un posto occupato": "keys that found the place taken",
+ "confronti per ritrovarne una, in media": "comparisons to find one again, on average",
+ "tacca destra {0}": null,
+ "tacca sinistra forte": null,
+ "La tabella è vuota. Vai avanti: ogni chiave dirà da sola la casella in cui andare.": "The table is empty. Move forward: every key will say by itself which box to go to.",
+ "La chiave {0} ha provato tutte le {1} caselle: la tabella è piena, e servirebbe una tabella più grande.": "Key {0} has tried all {1} boxes: the table is full, and a larger table would be needed.",
+ "{0} diviso {1} dà resto {2}: la casella {3} era libera.": "{0} divided by {1} gives remainder {2}: box {3} was free.",
+ "{0} diviso {1} dà resto {2}: nella casella c’era già qualcuno, e ci si mette in coda.": "{0} divided by {1} gives remainder {2}: somebody was already in the box, and the key joins the queue.",
+ "{0} diviso {1} dà resto {2}: occupata. Provando accanto si arriva alla casella {3}.": "{0} divided by {1} gives remainder {2}: taken. Trying the next ones we reach box {3}.",
+ "caselle": "boxes",
+ "forte": null,
+ "arrivo": null,
+ "provata": null,
+ "nuova": null
+}

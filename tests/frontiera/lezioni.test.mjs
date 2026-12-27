@@ -139,7 +139,7 @@ function anonimo(valore, nomi, aParole) {
     return Object.fromEntries(Object.entries(valore).map(([k, v]) => [testo(k), anonimo(v, nomi, aParole)]));
 }
 const A_PAROLE = ['codice', 'sql', 'dipendenze'],
-    INTERE = ['base', 'colonne', 'partenza', 'tabella'];
+    INTERE = ['base', 'colonne', 'oggetti', 'partenza', 'tabella'];
 /** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi, quelli di righe e colonne, i
  * commenti e le etichette dei programmi. */
 function senzaParole(riga) {
@@ -149,6 +149,7 @@ function senzaParole(riga) {
             riga.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'),
             (voce, v) => {
                 if (voce === 'nome') return undefined;
+                if (['a', 'b'].includes(voce) && /^\p{L}+$/u.test(v)) return 'una parola';
                 if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
                 const parole =
                     ['x', 'y', 'nomi'].includes(voce) && Array.isArray(v) && v.some(s => typeof s === 'string');
@@ -223,7 +224,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
                 [...h.matchAll(/<div class="libro-formula">([\s\S]*?)<\/div>/g)].map(m =>
                     m[1]
                         .replaceAll('{,}', '.')
-                        .replace(/\\text\{[^}]*\}/g, '')
+                        .replace(/\\text(tt)?\{[^}]*\}/g, '')
                         // il rotore ha un altro nome in inglese
                         .replaceAll('operatorname{curl}', 'operatorname{rot}')
                 ),

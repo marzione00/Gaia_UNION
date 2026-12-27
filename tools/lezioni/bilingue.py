@@ -188,7 +188,10 @@ def componi(nome, testo):
     righe = testo.strip('\n').split('\n')
     fine = righe.index('')
     voci = dict(r.split(': ', 1) for r in righe[:fine])
-    avvisi = []
+    # una tabulazione al posto di \t in \tfrac: la formula sarebbe rotta, e a occhio la riga sembra giusta
+    avvisi = [
+        f'riga {k}: carattere invisibile: {r[:80]!r}' for k, r in enumerate(righe, 1) if re.search(r'[\x00-\x1f]', r)
+    ]
     parti = [('testata', *intestazione(nome, voci)), *pezzi(righe, fine, avvisi)]
     versioni = []
     for lingua in (1, 2):

@@ -1,0 +1,314 @@
+unit: ordinamento-e-ricerca-4
+titolo: Cercare fra miliardi di pagine ¦ Searching among billions of pages
+sottotitolo: Come fa un motore di ricerca a rispondere prima che tu abbia finito di aspettare ¦ How a search engine answers before you have finished waiting
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due parole, un quinto di secondo ¦ Two words, a fifth of a second
+Scrivi «vulcani Islanda» e in un quinto di secondo compaiono le pagine che contengono entrambe le parole, fra decine di miliardi. Leggere una pagina richiede almeno qualche microsecondo: rileggerle tutte a ogni domanda prenderebbe ore. Che cosa è stato preparato **prima**, e perché rispondere diventa così rapido?
+@ You type "volcanoes Iceland" and in a fifth of a second the pages containing both words appear, among tens of billions. Reading a page takes at least a few microseconds: rereading them all at every question would take hours. What was prepared **beforehand**, and why does answering become so quick?
+:::
+La risposta è l'indice analitico, quello in fondo ai libri. Da ogni parola porta alle pagine. Con le pagine **in ordine**, trovare quelle comuni a due parole diventa una passeggiata lungo due elenchi.
+@ The answer is the index, the one at the back of books. From every word it leads to the pages. With the pages **in order**, finding those common to two words becomes a stroll along two lists.
+
+# idea
+::: idea Due elenchi e due dita ¦ Two lists and two fingers
+Hai l'elenco in ordine alfabetico degli iscritti a scacchi e quello degli iscritti a teatro, e cerchi chi è in entrambi. Metti un dito in cima a ciascuno. Se i nomi sono uguali, hai trovato: segna e fai scendere tutte e due le dita. Se uno viene prima nell'alfabeto, **quello** non può essere nell'altro elenco: fai scendere solo il suo dito. In una passata hai finito.
+@ You have the list in alphabetical order of the members of the chess club and that of the theatre club, and look for who is in both. Put a finger at the top of each. If the names are equal, you have found one: note it and move both fingers down. If one comes first in the alphabet, **that one** cannot be in the other list: move only its finger down. In one pass you have finished.
+:::
+È lo stesso movimento con cui si fondono due file ordinate. L'ordine permette di scartare senza guardare: chi è rimasto indietro è escluso per sempre.
+@ It is the same movement with which two sorted rows are merged. The order allows us to discard without looking: whoever has fallen behind is excluded for ever.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Due elenchi di classe hanno lunghezze simili. «Islanda» sta in milioni di pagine e «il» in miliardi: con elenchi così diversi conviene **saltare** invece di camminare.
+@ Two class lists have similar lengths. "Iceland" is in millions of pages and "the" in billions: with lists so different it pays to **jump** instead of walking.
+- Con gli iscritti si vogliono tutti i nomi. Una ricerca trova milioni di pagine e ne mostra dieci: bisogna anche decidere quali.
+@ With the members we want all the names. A search finds millions of pages and shows ten: one must also decide which.
+
+# esperimento
+::: previsione Mille e dieci milioni ¦ A thousand and ten million
+Una parola rara compare in mille pagine, una comune in dieci milioni. I due elenchi sono ordinati. Quale metodo trova le pagine comuni con meno confronti?
+@ A rare word appears in a thousand pages, a common one in ten million. The two lists are sorted. Which method finds the common pages with fewest comparisons?
+( ) Le due dita.
+@ The two fingers.
+(x) Cercare ognuna delle mille nell'elenco lungo, dimezzando.
+@ Looking for each of the thousand in the long list, by halving.
+( ) Cercare ognuna delle dieci milioni nell'elenco corto.
+@ Looking for each of the ten million in the short list.
+( ) Sono equivalenti.
+@ They are equivalent.
+>>> esito
+Le due dita percorrono tutto l'elenco lungo: circa dieci milioni di passi. Dimezzare costa $24$ confronti per ogni pagina rara: $24\,000$. Il metodo migliore dipende dal **rapporto** fra le lunghezze.
+@ The two fingers go through the whole long list: about ten million steps. Halving costs $24$ comparisons for every rare page: $24\,000$. The best method depends on the **ratio** between the lengths.
+:::
+::: laboratorio programma
+{"scelte":[{"nome":"⟦due dita¦two fingers⟧","codice":["a = [2, 5, 8, 12, 19]","b = [3, 5, 12, 13, 19, 20]","i = 0","j = 0","⟦comuni¦common⟧ = []","while i < len(a) and j < len(b):","    if a[i] == b[j]:","        ⟦comuni¦common⟧.append(a[i])","        i = i + 1","        j = j + 1","    elif a[i] < b[j]:","        i = i + 1","    else:","        j = j + 1","print(⟦comuni¦common⟧)"],"visite":true},{"nome":"⟦costruire l'indice¦building the index⟧","codice":["⟦pagine¦pages⟧ = [\"⟦mare calmo¦calm sea⟧\", \"⟦vento e mare¦wind and sea⟧\", \"⟦vento calmo¦calm wind⟧\"]","⟦indice¦index⟧ = {}","for n in range(len(⟦pagine¦pages⟧)):","    for p in ⟦pagine¦pages⟧[n].split():","        ⟦indice¦index⟧[p] = ⟦indice¦index⟧.get(p, []) + [n]","print(⟦indice¦index⟧)"]}]}
+---
+Nel primo esempio quante volte si guarda la condizione del ciclo? È mai possibile perdere una pagina comune? Nel secondo, perché gli elenchi escono già in ordine senza ordinarli?
+@ In the first example how many times is the condition of the loop looked at? Is it ever possible to miss a common page? In the second, why do the lists come out already in order without sorting them?
+:::
+Le pagine si leggono in ordine di numero, quindi ogni elenco cresce in ordine. È lavoro gratis, ed è ciò su cui si regge tutto il resto.
+@ The pages are read in order of number, so every list grows in order. It is free work, and it is what everything else rests on.
+
+# formalismo
+::: definizione Indice inverso ¦ Inverted index
+Dati $N$ documenti numerati, l'**indice inverso** associa a ogni parola $w$ l'elenco ordinato $L_w$ dei documenti che la contengono. La sua lunghezza $n_w$ è la **frequenza** di $w$. Una domanda con più parole chiede l'intersezione dei loro elenchi.
+@ Given $N$ numbered documents, the **inverted index** associates with every word $w$ the sorted list $L_w$ of the documents that contain it. Its length $n_w$ is the **frequency** of $w$. A question with several words asks for the intersection of their lists.
+:::
+::: lettura Dalle parole alle pagine ¦ From the words to the pages
+{{fig:indice}}
+---
+$$\parte{a}{L_{\text{⟦mare¦sea⟧}}}\cap\parte{b}{L_{\text{⟦vento¦wind⟧}}}=\parte{x}{\{5,12,19\}}$$
+[a] $L$ : le pagine che contengono la prima parola, in ordine
+@ the pages that contain the first word, in order
+[b] $L$ : quelle che contengono la seconda
+@ those that contain the second
+[x] $\cap$ : le pagine presenti in entrambi: si trovano avanzando nei due elenchi insieme
+@ the pages present in both: they are found by advancing in the two lists together
+:::
+**Tre modi di intersecare**, con $m\le n$ le due lunghezze.
+@ **Three ways of intersecting**, with $m\le n$ the two lengths.
+| Metodo | Passi | Conviene |
+@ | Method | Steps | It pays |
+|---|---|---|
+| due dita | al più $m+n-1$ | lunghezze simili |
+@ | two fingers | at most $m+n-1$ | similar lengths |
+| ricerca per metà | $m\log_2n$ | $m$ molto piccolo |
+@ | search by halves | $m\log_2n$ | $m$ very small |
+| a salti | circa $2m\log_2\tfrac nm$ | quasi sempre |
+@ | by jumps | about $2m\log_2\tfrac nm$ | almost always |
+**A salti.** Dalla posizione raggiunta si prova $1$, $2$, $4$, $8$ posti più avanti, finché si supera il numero cercato; poi si dimezza nell'ultimo tratto. Per avanzare di $g$ posti bastano circa $2\log_2g$ confronti: poco se il prossimo è vicino, poco anche se è lontano.
+@ **By jumps.** From the position reached we try $1$, $2$, $4$, $8$ places further on, until the number sought is passed; then we halve in the last stretch. To advance by $g$ places about $2\log_2g$ comparisons are enough: few if the next is near, few even if it is far.
+::: definizione Quanto pesa una parola ¦ What a word weighs
+Il **peso** di una parola è $p_w=\log_2\tfrac N{n_w}$. Il **punteggio** di un documento per una domanda è la somma dei pesi delle parole della domanda che contiene, corretta da altri segnali.
+@ The **weight** of a word is $p_w=\log_2\tfrac N{n_w}$. The **score** of a document for a question is the sum of the weights of the words of the question it contains, corrected by other signals.
+:::
+Una parola presente in una pagina su due pesa $1$ bit, una presente in una su un milione ne pesa quasi venti: trovarla restringe molto di più. È la stessa misura della sorpresa di un evento.
+@ A word present in one page out of two weighs $1$ bit, one present in one out of a million weighs almost twenty: finding it narrows things down much more. It is the same measure as the surprise of an event.
+**I dieci migliori.** Con un mucchio di dieci posti si scorrono i risultati una volta sola, senza ordinarli. Se le pagine sono divise fra mille macchine, ognuna trova i **propri** dieci, e i dieci veri sono fra quei diecimila.
+@ **The best ten.** With a heap of ten places the results are gone through only once, without sorting them. If the pages are divided among a thousand machines, each finds **its own** ten, and the true ten are among those ten thousand.
+::: approfondimento Il gesuita e il fabbricante di calcolatori ¦ The Jesuit and the maker of computers
+Nel Duecento un gruppo di frati domenicani di Parigi, guidati da Ugo di Saint-Cher, compilò a mano un elenco delle parole della Bibbia con i passi in cui compaiono: era un indice inverso, e servì a preparare prediche per secoli. Nel $1949$ un gesuita italiano, Roberto Busa, voleva fare lo stesso con le opere di Tommaso d'Aquino, circa undici milioni di parole. Andò a New York e convinse Thomas Watson, il capo della IBM, a prestargli macchine a schede. Il lavoro durò trent'anni: le parole passarono dalle schede ai nastri, e nel $1980$ si concluse la stampa di cinquantasei volumi. Molti fanno cominciare da lì lo studio dei testi con il calcolatore. Oggi lo stesso indice si costruisce in meno di un minuto su un telefono, e si può interrogare in rete.
+@ In the thirteenth century a group of Dominican friars in Paris, led by Hugh of Saint-Cher, compiled by hand a list of the words of the Bible with the passages in which they appear: it was an inverted index, and served to prepare sermons for centuries. In $1949$ an Italian Jesuit, Roberto Busa, wanted to do the same with the works of Thomas Aquinas, about eleven million words. He went to New York and convinced Thomas Watson, the head of IBM, to lend him punched-card machines. The work lasted thirty years: the words passed from cards to tapes, and in $1980$ the printing of fifty-six volumes was completed. Many date from there the study of texts with computers. Today the same index is built in less than a minute on a phone, and can be queried online.
+:::
+
+# dimostrazione
+**Le due dita trovano tutto.** Invariante: le pagine comuni già trovate sono tutte quelle comuni che stanno prima dei due segni. Se $a_i=b_j$ si annota e si avanza da entrambe le parti. Se $a_i<b_j$, ogni elemento di $b$ da $j$ in poi è almeno $b_j>a_i$, e quelli prima di $j$ sono già stati esaminati: $a_i$ è estraneo a $b$, e scartarlo non perde nulla. L'altro caso è uguale. Ogni giro avanza almeno un segno: al più $m+n-1$ giri. $\square$
+@ **The two fingers find everything.** Invariant: the common pages already found are all the common ones that come before the two marks. If $a_i=b_j$ we note it and advance on both sides. If $a_i<b_j$, every element of $b$ from $j$ on is at least $b_j>a_i$, and those before $j$ have already been examined: $a_i$ is foreign to $b$, and discarding it loses nothing. The other case is the same. Every round advances at least one mark: at most $m+n-1$ rounds. $\square$
+**I salti costano poco.** Cercando i $m$ elementi in fila si avanza nell'elenco lungo di $g_1,\dots,g_m$ posti, con $\sum g_i\le n$. Ogni avanzamento costa al più $2\log_2g_i+2$ confronti circa. Il logaritmo è concavo: a somma fissata, $\sum\log_2g_i$ è massima quando i salti sono tutti uguali, e vale $m\log_2\tfrac nm$. In tutto circa $2m\bigl(\log_2\tfrac nm+1\bigr)$. $\square$
+@ **Jumps cost little.** Looking for the $m$ elements in a row we advance in the long list by $g_1,\dots,g_m$ places, with $\sum g_i\le n$. Every advance costs at most about $2\log_2g_i+2$ comparisons. The logarithm is concave: for a fixed sum, $\sum\log_2g_i$ is greatest when the jumps are all equal, and is worth $m\log_2\tfrac nm$. In all about $2m\bigl(\log_2\tfrac nm+1\bigr)$. $\square$
+
+# esempi
+::: esempio Tre parole, un ordine ¦ Three words, one order
+Si cercano pagine con «il», «vulcani», «Islanda», presenti in $9\cdot10^9$, $2\cdot10^7$ e $4\cdot10^7$ pagine su $10^{10}$. In che ordine conviene intersecare? Quali pesi hanno?
+@ We look for pages with "the", "volcanoes", "Iceland", present in $9\cdot10^9$, $2\cdot10^7$ and $4\cdot10^7$ pages out of $10^{10}$. In what order does it pay to intersect? What weights do they have?
+**I pesi.** «il»: $\log_2\tfrac{10}9\approx0{,}15$ bit. «vulcani»: $\log_2500\approx9$. «Islanda»: $\log_2250\approx8$.
+@ **The weights.** "the": $\log_2\tfrac{10}9\approx0.15$ bits. "volcanoes": $\log_2500\approx9$. "Iceland": $\log_2250\approx8$.
+**L'ordine.** Prima i due elenchi più corti. Il risultato avrà al più $2\cdot10^7$ pagine, quasi certamente molte meno, e contro quello si controlla «il».
+@ **The order.** First the two shortest lists. The result will have at most $2\cdot10^7$ pages, almost certainly many fewer, and against that we check "the".
+**La scorciatoia.** «il» sposta il punteggio di un decimo di bit: spesso lo si ignora del tutto. L'ordine dei dieci migliori quasi mai cambia.
+@ **The shortcut.** "the" shifts the score by a tenth of a bit or so: it is often ignored altogether. The order of the best ten almost never changes.
+:::
+::: esempio Un elenco che si restringe ¦ A list that shrinks
+Un elenco di un milione di pagine su un miliardo usa $32$ bit per numero: quattro megabyte. Come si stringe?
+@ A list of a million pages out of a billion uses $32$ bits per number: four megabytes. How is it squeezed?
+**Le differenze.** L'elenco è ordinato: si conserva la distanza dalla pagina precedente, in media $1000$.
+@ **The differences.** The list is sorted: we keep the distance from the previous page, on average $1000$.
+**I bit.** Un numero intorno a mille sta in circa $10$ bit, più qualcosa per dire dove finisce: $11$ o $12$ invece di $32$.
+@ **The bits.** A number around a thousand fits in about $10$ bits, plus something to say where it ends: $11$ or $12$ instead of $32$.
+**Il guadagno doppio.** L'indice occupa un terzo, e leggerlo dal disco richiede un terzo del tempo. L'ordine serve anche a scrivere con meno bit.
+@ **The double gain.** The index takes up a third, and reading it from disk takes a third of the time. Order also serves to write with fewer bits.
+:::
+Il programma costruisce un indice, risponde a una domanda con i pesi, e conta i passi dei tre metodi su elenchi di mille e di un milione di numeri.
+@ The program builds an index, answers a question with the weights, and counts the steps of the three methods on lists of a thousand and of a million numbers.
+```python Un piccolo motore di ricerca ¦ A small search engine
+import heapq
+import random
+from collections import defaultdict
+from math import log2
+
+⟦pagine¦pages⟧ = """⟦il mare in inverno¦the sea in winter⟧
+⟦vento freddo e mare mosso¦cold wind and rough sea⟧
+⟦il faro e il mare¦the lighthouse and the sea⟧
+⟦ricette con il pesce di mare¦recipes with the fish of the sea⟧
+⟦il vento del nord¦the wind from the north⟧
+⟦un faro nel vento sopra il mare¦a lighthouse in the wind over the sea⟧""".splitlines()
+
+⟦indice¦index⟧ = defaultdict(list)
+for n, ⟦testo¦text⟧ in enumerate(⟦pagine¦pages⟧):
+    for p in set(⟦testo¦text⟧.split()):
+        ⟦indice¦index⟧[p].append(n)
+
+def ⟦migliori¦best⟧(⟦domanda¦query⟧, k=3):
+    ⟦punti¦points⟧ = defaultdict(float)
+    for p in ⟦domanda¦query⟧.split():
+        for n in ⟦indice¦index⟧.get(p, []):
+            ⟦punti¦points⟧[n] += log2(len(⟦pagine¦pages⟧) / len(⟦indice¦index⟧[p]))
+    return heapq.nlargest(k, ((round(x, 2), n) for n, x in ⟦punti¦points⟧.items()))
+
+for ⟦punteggio¦score⟧, n in ⟦migliori¦best⟧("⟦il faro vento¦the lighthouse wind⟧"):
+    print(⟦punteggio¦score⟧, ⟦pagine¦pages⟧[n])
+
+def ⟦dita¦fingers⟧(a, b):
+    i = j = ⟦passi¦steps⟧ = 0
+    while i < len(a) and j < len(b):
+        x, y, ⟦passi¦steps⟧ = a[i], b[j], ⟦passi¦steps⟧ + 1
+        i, j = i + (x <= y), j + (y <= x)
+    return ⟦passi¦steps⟧
+
+def ⟦salti¦jumps⟧(a, b, ⟦da_capo¦from_scratch⟧):
+    j = ⟦passi¦steps⟧ = 0
+    for x in a:
+        ⟦basso¦low⟧, ⟦alto¦high⟧ = (0, len(b)) if ⟦da_capo¦from_scratch⟧ else (j, j + 1)
+        while not ⟦da_capo¦from_scratch⟧ and ⟦alto¦high⟧ <= len(b) and b[⟦alto¦high⟧ - 1] < x:
+            ⟦basso¦low⟧, ⟦alto¦high⟧, ⟦passi¦steps⟧ = ⟦alto¦high⟧, 2 * ⟦alto¦high⟧ - j, ⟦passi¦steps⟧ + 1
+        ⟦alto¦high⟧ = min(⟦alto¦high⟧, len(b))
+        while ⟦basso¦low⟧ < ⟦alto¦high⟧:
+            m, ⟦passi¦steps⟧ = (⟦basso¦low⟧ + ⟦alto¦high⟧) // 2, ⟦passi¦steps⟧ + 1
+            ⟦basso¦low⟧, ⟦alto¦high⟧ = (m + 1, ⟦alto¦high⟧) if b[m] < x else (⟦basso¦low⟧, m)
+        j = ⟦basso¦low⟧
+    return ⟦passi¦steps⟧
+
+random.seed(1949)
+b = sorted(random.sample(range(10**9), 10**6))
+print("⟦       m   due dita    a metà   a salti¦       m    fingers    halves     jumps⟧")
+for m in (100, 10_000, 1_000_000):
+    a = sorted(random.sample(range(10**9), m))
+    print(f"{m:8}{⟦dita¦fingers⟧(a, b):11}{⟦salti¦jumps⟧(a, b, True):10}{⟦salti¦jumps⟧(a, b, False):10}")
+>>> uscita
+⟦2.85 un faro nel vento sopra il mare¦2.85 a lighthouse in the wind over the sea⟧
+⟦1.85 il faro e il mare¦1.85 the lighthouse and the sea⟧
+⟦1.26 il vento del nord¦1.26 the wind from the north⟧
+⟦       m   due dita    a metà   a salti¦       m    fingers    halves     jumps⟧
+     100     999672      1993      2511
+   10000    1009712    199524    117631
+ 1000000    1998991  19951406   2120856
+```
+Con cento pagine rare i salti costano poche migliaia di confronti; con elenchi lunghi uguali tornano vicini alle due dita. Nella domanda, «il» conta quasi nulla e la pagina con «faro» e «vento» arriva prima.
+@ With a hundred rare pages jumps cost a few thousand comparisons; with equally long lists they come back close to the two fingers. In the question, "the" counts almost nothing and the page with "lighthouse" and "wind" comes first.
+
+# errori
+::: errore Cercare le parole nelle pagine a ogni domanda ¦ Looking for the words in the pages at every question
+Va bene per cento file sul proprio disco. Quando le domande sono molte e i testi cambiano poco, si paga una volta la costruzione dell'indice e si risparmia sempre.
+@ It is fine for a hundred files on one's own disk. When the questions are many and the texts change little, one pays once for building the index and always saves.
+:::
+::: errore Ordinare milioni di risultati per mostrarne dieci ¦ Sorting millions of results to show ten
+Per i primi dieci basta un mucchio di dieci elementi: quasi tutti i candidati si scartano con **un** confronto.
+@ For the first ten a heap of ten elements is enough: almost all the candidates are discarded with **one** comparison.
+:::
+::: errore Credere che «trovato» voglia dire «vero» ¦ Believing that "found" means "true"
+Un indice dice dove compaiono le parole. Che la pagina sia affidabile è un'altra domanda, e il punteggio la sfiora appena, guardando per esempio chi la cita.
+@ An index says where the words appear. Whether the page is reliable is another question, and the score barely touches it, looking for example at who cites it.
+:::
+
+# esercizi
+::: esercizio Un indice a mano ¦ An index by hand [base]
+Pagine: $1$ «gatto nero», $2$ «cane e gatto», $3$ «cane nero grande», $4$ «gatto grande». Scrivi gli elenchi di «gatto», «cane», «nero», «grande» e rispondi a «cane grande».
+@ Pages: $1$ "black cat", $2$ "dog and cat", $3$ "big black dog", $4$ "big cat". Write the lists of "cat", "dog", "black", "big" and answer "big dog".
+>>> soluzione
+**Gli elenchi.** «gatto» $1,2,4$; «cane» $2,3$; «nero» $1,3$; «grande» $3,4$.
+@ **The lists.** "cat" $1,2,4$; "dog" $2,3$; "black" $1,3$; "big" $3,4$.
+---
+**La risposta.** $\{2,3\}\cap\{3,4\}=\{3\}$.
+@ **The answer.** $\{2,3\}\cap\{3,4\}=\{3\}$.
+:::
+::: esercizio Muovere le dita ¦ Moving the fingers [base]
+Interseca $1,4,6,9,15$ e $2,4,5,9,10,11$ con le due dita. Scrivi le coppie confrontate. Quanti passi?
+@ Intersect $1,4,6,9,15$ and $2,4,5,9,10,11$ with the two fingers. Write the pairs compared. How many steps?
+>>> soluzione
+**Le coppie.** $(1,2)$, $(4,2)$, $(4,4)$ trovato, $(6,5)$, $(6,9)$, $(9,9)$ trovato, $(15,10)$, $(15,11)$.
+@ **The pairs.** $(1,2)$, $(4,2)$, $(4,4)$ found, $(6,5)$, $(6,9)$, $(9,9)$ found, $(15,10)$, $(15,11)$.
+---
+**I passi.** Otto, sotto il massimo $5+6-1=10$: ogni coincidenza fa avanzare due dita insieme.
+@ **The steps.** Eight, under the maximum $5+6-1=10$: every match moves two fingers together.
+:::
+::: esercizio I dieci di mille macchine ¦ The ten of a thousand machines [medio]
+Le pagine sono divise fra mille macchine, e ognuna manda le proprie dieci migliori. Dimostra che le dieci migliori di tutte sono fra quelle ricevute. Basterebbero nove per macchina?
+@ The pages are divided among a thousand machines, and each sends its own best ten. Prove that the best ten overall are among those received. Would nine per machine be enough?
+>>> soluzione
+**La dimostrazione.** Se una pagina fra le dieci migliori mancasse, la sua macchina ne avrebbe mandate dieci migliori di lei. Allora in tutto ce ne sarebbero almeno dieci migliori: contraddizione.
+@ **The proof.** If a page among the best ten were missing, its machine would have sent ten better than it. Then overall there would be at least ten better: a contradiction.
+---
+**Nove.** Le dieci migliori potrebbero stare tutte sulla stessa macchina: la decima andrebbe persa.
+@ **Nine.** The best ten could all be on the same machine: the tenth would be lost.
+---
+**In pratica.** Con le pagine sparse a caso è quasi impossibile. Si può chiedere meno a ognuna, accettando un errore rarissimo, e risparmiare rete.
+@ **In practice.** With pages scattered at random it is almost impossible. One can ask less of each, accepting an extremely rare error, and save network.
+:::
+::: esercizio Una frase fra virgolette ¦ A phrase in quotation marks [medio]
+Si cerca la frase esatta «mare calmo». Perché gli elenchi di pagine sono insufficienti? Che cosa si aggiunge? Trova la frase con queste posizioni, a pagina $7$: «mare» in $3,18,40$; «calmo» in $12,19,33$.
+@ We look for the exact phrase "calm sea". Why are the lists of pages insufficient? What is added? Find the phrase with these positions, on page $7$: "calm" in $3,18,40$; "sea" in $12,19,33$.
+>>> soluzione
+**Che cosa manca.** La pagina «calmo il vento, mosso il mare» contiene entrambe le parole, lontane fra loro.
+@ **What is missing.** The page "calm the wind, rough the sea" contains both words, far from each other.
+---
+**Le posizioni.** Accanto a ogni pagina si conservano i posti della parola nel testo, in ordine.
+@ **The positions.** Next to every page we keep the places of the word in the text, in order.
+---
+**La ricerca.** Si interseca la prima lista, spostata di uno, con la seconda: $4,19,41$ e $12,19,33$ hanno in comune $19$. La frase comincia alla parola $18$. È lo stesso algoritmo, un piano più sotto.
+@ **The search.** We intersect the first list, shifted by one, with the second: $4,19,41$ and $12,19,33$ have $19$ in common. The phrase starts at word $18$. It is the same algorithm, one level further down.
+:::
+::: esercizio Quando conviene camminare ¦ When walking pays [avanzato]
+Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2\binom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
+@ Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2\binom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
+>>> soluzione
+**L'equilibrio.** $m+10^6=19{,}93\,m$, $m\approx52\,800$: circa un ventesimo di $n$.
+@ **The balance.** $m+10^6=19.93\,m$, $m\approx52\,800$: about a twentieth of $n$.
+---
+**Il limite.** Se i due elenchi sono senza elementi comuni, il metodo deve averlo stabilito, e per farlo deve conoscere come si intercalano: due intercalazioni diverse con le stesse risposte lascerebbero due elementi vicini mai confrontati, che potrebbero essere uguali. Le intercalazioni sono $\binom{m+n}m$, e $p$ domande ne distinguono al più $2^p$. (Un confronto con tre esiti cambierebbe la base: con elenchi disgiunti l'esito «uguali» non capita mai.)
+@ **The limit.** If the two lists have no common elements, the method must have established it, and to do so it must know how they interleave: two different interleavings with the same answers would leave two neighbouring elements never compared, which could be equal. The interleavings are $\binom{m+n}m$, and $p$ questions tell apart at most $2^p$. (A comparison with three outcomes would change the base: with disjoint lists the outcome "equal" never happens.)
+---
+**Il confronto.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. A salti: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Meno del doppio del minimo assoluto, contro il milione delle due dita.
+@ **The comparison.** $\log_2\binom{1\,001\,000}{1000}\approx11\,400$. By jumps: $2\cdot1000\cdot(\log_21000+1)\approx21\,900$. Less than twice the absolute minimum, against the million of the two fingers.
+:::
+
+# domande
+::: domanda Perché tenere gli elenchi in ordine ¦ Why keep the lists in order
+Che cosa si guadagna tenendo in ordine le pagine di ogni parola?
+@ What is gained by keeping the pages of every word in order?
+( ) Le pagine più importanti in cima. | L'ordine è per numero di pagina; l'importanza è un altro calcolo.
+@ The most important pages on top. | The order is by page number; importance is another calculation.
+(x) Intersezioni in una passata, salti, e differenze che occupano pochi bit. | Tre vantaggi dalla stessa proprietà.
+@ Intersections in one pass, jumps, and differences that take few bits. | Three advantages from the same property.
+( ) Soltanto un aspetto più pulito. | L'ordine permette di scartare senza guardare.
+@ Only a cleaner look. | Order allows discarding without looking.
+:::
+::: domanda La parola che pesa di più ¦ The word that weighs most
+In una domanda con «di», «gatto», «ornitorinco», quale parola pesa di più nel punteggio?
+@ In a question with "of", "cat", "platypus", which word weighs most in the score?
+( ) «di», perché compare più spesso. | Compare quasi ovunque, quindi distingue pochissimo.
+@ "of", because it appears most often. | It appears almost everywhere, so it distinguishes very little.
+(x) «ornitorinco», perché è la più rara. | $\log_2\tfrac N{n_w}$ cresce quando $n_w$ cala.
+@ "platypus", because it is the rarest. | $\log_2\tfrac N{n_w}$ grows when $n_w$ decreases.
+( ) «gatto», perché è nel mezzo. | La posizione nella domanda è indifferente.
+@ "cat", because it is in the middle. | The position in the question makes no difference.
+:::
+::: domanda Uno dei due segni avanza ¦ One of the two marks advances
+Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si può concludere?
+@ The two fingers are on $30$ in the first list and on $45$ in the second. What can be concluded?
+( ) $45$ manca nel primo elenco. | Potrebbe comparire più avanti.
+@ $45$ is missing from the first list. | It could appear further on.
+(x) $30$ manca nel secondo elenco. | Tutto ciò che resta nel secondo è almeno $45$.
+@ $30$ is missing from the second list. | All that remains in the second is at least $45$.
+( ) I due elenchi sono senza pagine comuni. | Le pagine seguenti sono ancora da esaminare.
+@ The two lists have no common pages. | The following pages are still to be examined.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'indice inverso porta da ogni parola alle sue pagine, in ordine.
+@ The inverted index leads from every word to its pages, in order.
+- Due elenchi ordinati si intersecano in una passata, o a salti se hanno lunghezze molto diverse.
+@ Two sorted lists are intersected in one pass, or by jumps if they have very different lengths.
+- Una parola pesa $\log_2\tfrac N{n_w}$ bit: le rare contano di più.
+@ A word weighs $\log_2\tfrac N{n_w}$ bits: the rare ones count more.
+- Per i migliori $k$ basta un mucchio di $k$ posti.
+@ For the best $k$ a heap of $k$ places is enough.
+:::
+**Prima di questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3), [Una struttura per ogni lavoro](unit:strutture-dati-4).
+@ **Before this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3), [A structure for every job](unit:strutture-dati-4).
+**Dopo questa lezione**: [Quanto cresce](unit:costo-degli-algoritmi-1). Come si dà un voto a una pagina guardando chi la cita è in [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+@ **After this lesson**: [How much it grows](unit:costo-degli-algoritmi-1). How a page is marked by looking at who cites it is in [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Per approfondire**: C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, i primi capitoli; S. Brin e L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.
+@ **Further reading**: C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, the first chapters; S. Brin and L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.

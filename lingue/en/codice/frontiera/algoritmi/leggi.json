@@ -1,0 +1,21 @@
+{
+ "and or not in is if elif else while for def return break continue pass assert True False None": null,
+ "segno inatteso, {0}": "unexpected symbol, {0}",
+ "rientro con tabulazione: servono spazi": "indentation with a tab: spaces are needed",
+ "serve {0} {1}": "{0} is needed {1}",
+ "un nome": "a name",
+ "prima di {0}": "before {0}",
+ "in fondo": "at the end",
+ "di troppo, {0}": "too much, {0}",
+ "not in": null,
+ "is not": null,
+ "True": null,
+ "False": null,
+ "None": null,
+ "inatteso, {0}": "unexpected, {0}",
+ "la riga finisce troppo presto": "the line ends too early",
+ "a sinistra di = serve un nome o un posto": "on the left of = a name or a place is needed",
+ "rientro inatteso": "unexpected indentation",
+ "dopo i due punti serve un rientro": "after the colon an indentation is needed",
+ "rientro che non corrisponde": "indentation that does not match"
+}

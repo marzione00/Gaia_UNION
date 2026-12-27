@@ -1,0 +1,12 @@
+{
+ "Quante domande servono": "How many questions are needed",
+ "Scambia {0} e {1}": "Exchange {0} and {1}",
+ "sì": "yes",
+ "tacca centro": null,
+ "domande fatte": "questions asked",
+ "ordini possibili": "possible orders",
+ "domande nel caso peggiore": "questions in the worst case",
+ "!valori": "values",
+ "Tre domande distinguono al più otto casi, due soltanto quattro: con sei ordini il minimo è {0}. Il logaritmo in base due di 6 vale {1}.": "Three questions tell apart at most eight cases, two only four: with six orders the minimum is {0}. The base-two logarithm of 6 is {1}.",
+ "qui": null
+}

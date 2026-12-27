@@ -1,0 +1,326 @@
+unit: progettazione-di-algoritmi-4
+titolo: Quando l'ottimo costa troppo ¦ When the optimum costs too much
+sottotitolo: Il giro del commesso viaggiatore e l'arte di rinunciare a qualcosa sapendo esattamente a che cosa ¦ The travelling salesman's tour and the art of giving something up knowing exactly what
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Venti consegne ¦ Twenty deliveries
+Un corriere parte dal deposito, fa diciannove consegne e torna. In che ordine, per fare meno strada? I giri possibili sono $\tfrac{19!}2$, circa sessanta milioni di miliardi: controllandone un miliardo al secondo ci vogliono due anni. Con dieci consegne in più, il tempo supera di molto l'età dell'universo. Nessuno ha mai trovato un metodo veloce che dia **sempre** il giro migliore, e si pensa che non esista. Eppure i corrieri partono ogni mattina. Che cosa si fa?
+@ A courier leaves the depot, makes nineteen deliveries and comes back. In what order, to travel least? The possible tours are $\tfrac{19!}2$, about sixty million billion: checking a billion a second it takes two years. With ten more deliveries, the time far exceeds the age of the universe. Nobody has ever found a fast method that **always** gives the best tour, and it is thought that none exists. And yet couriers leave every morning. What is done?
+:::
+Si rinuncia a qualcosa. Le possibilità sono tre: tempo, ottimalità, garanzia. Questa lezione le prova tutte e tre sullo stesso problema.
+@ We give something up. There are three possibilities: time, optimality, guarantee. This lesson tries all three on the same problem.
+
+# idea
+::: idea Tre modi di fare la valigia ¦ Three ways of packing a suitcase
+La valigia perfetta esiste, e cercarla provando ogni disposizione farebbe perdere il treno. Puoi essere **furbo**: scarti in blocco interi gruppi di tentativi appena capisci che finiranno peggio di quanto hai già. Puoi accontentarti **con un certificato**: una valigia al più grande il doppio della migliore, e lo sai per certo. Oppure ti fidi dell'**esperienza**: butti dentro tutto, poi scambi due cose finché si chiude meglio. Di solito riesce benissimo, senza promesse.
+@ The perfect suitcase exists, and looking for it by trying every arrangement would make you miss the train. You can be **clever**: you discard whole groups of attempts at once as soon as you understand that they will end up worse than what you already have. You can settle **with a certificate**: a suitcase at most twice as large as the best one, and you know it for certain. Or you trust **experience**: you throw everything in, then swap two things as long as it closes better. It usually works very well, without promises.
+:::
+Sono la ricerca con **potatura**, l'algoritmo di **approssimazione** e l'**euristica**.
+@ They are the search with **pruning**, the **approximation** algorithm and the **heuristic**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Di una valigia si vede a occhio se è fatta bene. Di un giro di cento città no: per dire quanto è buono serve un **confronto** con un numero che l'ottimo non può battere.
+@ One can see at a glance whether a suitcase is well packed. Not so with a tour of a hundred cities: to say how good it is we need a **comparison** with a number that the optimum cannot beat.
+- Una valigia un poco più grande costa poco. Per un'azienda con mille furgoni l'uno per cento di strada in meno vale milioni.
+@ A slightly larger suitcase costs little. For a company with a thousand vans one per cent less road is worth millions.
+
+# esperimento
+::: previsione Sempre alla più vicina ¦ Always to the nearest
+Dal deposito vai alla consegna più vicina, da lì alla più vicina fra le rimaste, e così via, poi torni. Con mille consegne sparse a caso, com'è il giro, di solito?
+@ From the depot you go to the nearest delivery, from there to the nearest among those left, and so on, then you come back. With a thousand deliveries scattered at random, how is the tour, usually?
+( ) Il migliore possibile.
+@ The best possible.
+(x) Un quarto più lungo del migliore, circa, con un ritorno molto lungo.
+@ About a quarter longer than the best, with a very long way back.
+( ) Dieci volte più lungo.
+@ Ten times longer.
+( ) Lungo come un giro a caso.
+@ As long as a random tour.
+>>> esito
+Le prime tappe sono corte. Alla fine restano le città lasciate indietro, sparse agli angoli, e si paga tutto insieme. Su molti punti a caso l'eccesso è in media intorno al venticinque per cento, su una decina è più piccolo, e in casi costruiti apposta cresce senza limite.
+@ The first stages are short. At the end the cities left behind remain, scattered in the corners, and everything is paid at once. On many random points the excess is on average around twenty-five per cent, on about ten it is smaller, and in purpose-built cases it grows without limit.
+:::
+::: laboratorio progetto
+{"vista":"giro","citta":[[65,75],[40,30],[10,15],[5,80],[65,10],[25,85],[30,10],[30,45],[75,55]],"scelte":[{"nome":"⟦sempre alla più vicina¦always to the nearest⟧","metodo":"vicino"},{"nome":"⟦seguendo l'albero¦following the tree⟧","metodo":"albero"}]}
+---
+Vai avanti: a ogni passo due tratti vengono sostituiti da altri due più corti. Da quale partenza si arriva al giro migliore? Prova a spostare una città: succede sempre lo stesso?
+@ Go forward: at every step two stretches are replaced by two shorter ones. From which start do we reach the best tour? Try moving a city: does the same always happen?
+:::
+Dalla prima partenza si scende dal $28\%$ in più all'$1{,}4\%$, e lì ci si ferma: ogni scambio di due tratti peggiora, eppure un giro migliore esiste. È un **minimo locale**. Dalla seconda, che cominciava meglio, si arriva in fondo. Con altre città può andare al contrario.
+@ From the first start we go down from $28\%$ more to $1.4\%$, and there we stop: every exchange of two stretches makes it worse, and yet a better tour exists. It is a **local minimum**. From the second, which started better, we get to the bottom. With other cities it can go the other way round.
+
+# formalismo
+::: definizione Algoritmo di approssimazione ¦ Approximation algorithm
+In un problema di minimo, un algoritmo veloce è una **$\rho$-approssimazione** se su ogni ingresso dà una soluzione di costo al più $\rho$ volte quello ottimo, $OPT$. Un'**euristica** dà soluzioni di solito buone, senza un fattore dimostrato.
+@ In a minimum problem, a fast algorithm is a **$\rho$-approximation** if on every input it gives a solution of cost at most $\rho$ times the optimal one, $OPT$. A **heuristic** gives usually good solutions, without a proved factor.
+:::
+Per dimostrare un fattore senza conoscere $OPT$ serve un **limite dal basso** facile da calcolare. Per i giri ce n'è uno bellissimo: togliendo un tratto da un giro resta un albero che collega tutte le città, quindi $OPT$ è almeno il peso dell'albero di costo **minimo**, che si trova in un attimo.
+@ To prove a factor without knowing $OPT$ we need a **limit from below** that is easy to calculate. For tours there is a beautiful one: removing a stretch from a tour leaves a tree that connects all the cities, so $OPT$ is at least the weight of the tree of **minimum** cost, which is found in a moment.
+::: lettura Dall'albero al giro ¦ From the tree to the tour
+{{fig:alberogiro}}
+---
+$$\parte{a}{\text{⟦albero¦tree⟧}}\;\le\;OPT\;\le\;\parte{g}{\text{⟦giro¦tour⟧}}\;\le\;\parte{d}{2\cdot\text{⟦albero¦tree⟧}}$$
+[a] $\text{⟦albero¦tree⟧}$ : l'albero di costo minimo: sta sotto ogni giro
+@ the tree of minimum cost: it lies below every tour
+[d] $2$ : camminando intorno all'albero ogni ramo si percorre due volte
+@ walking around the tree every branch is travelled twice
+[g] $\text{⟦giro¦tour⟧}$ : si salta dritti alla prossima città mai vista: una scorciatoia è sempre più corta
+@ we jump straight to the next city never seen: a shortcut is always shorter
+:::
+::: legge Al più il doppio ¦ At most twice
+Se le distanze rispettano la **disuguaglianza triangolare**, $d(a,c)\le d(a,b)+d(b,c)$, il giro ottenuto visitando l'albero di costo minimo in profondità e saltando le città già viste è lungo al più $2\,OPT$.
+@ If the distances respect the **triangle inequality**, $d(a,c)\le d(a,b)+d(b,c)$, the tour obtained by visiting the tree of minimum cost depth-first and skipping the cities already seen is at most $2\,OPT$ long.
+:::
+**Migliorare con gli scambi.** Si tolgono due tratti $a\to b$ e $c\to d$, si rovescia il pezzo in mezzo, e si ricuce con $a\to c$ e $b\to d$. Se accorcia si tiene. Si va avanti finché nessuna coppia aiuta. In pratica si arriva al cinque per cento dall'ottimo, e versioni più ricche scendono sotto il due.
+@ **Improving with exchanges.** We remove two stretches $a\to b$ and $c\to d$, reverse the piece in between, and restitch with $a\to c$ and $b\to d$. If it shortens we keep it. We go on until no pair helps. In practice we get to five per cent from the optimum, and richer versions go below two.
+**Essere esatti e furbi.** Si costruisce il giro una città alla volta, come un albero di scelte. A ogni punto si calcola un limite dal basso: la strada fatta, più il minimo che resta da fare. Se supera il miglior giro già trovato, tutto quel ramo si **pota**. Il caso peggiore resta terribile, e la potatura porta da venti a qualche centinaio di città; con idee molto più raffinate si è arrivati a decine di migliaia.
+@ **Being exact and clever.** We build the tour one city at a time, like a tree of choices. At every point we calculate a limit from below: the road travelled, plus the least that remains. If it exceeds the best tour already found, that whole branch is **pruned**. The worst case stays terrible, and pruning takes us from twenty to a few hundred cities; with much more refined ideas tens of thousands have been reached.
+| Metodo | Tempo | Che cosa promette |
+@ | Method | Time | What it promises |
+|---|---|---|
+| tutti i giri | $\tfrac{(n-1)!}2$ | l'ottimo |
+@ | all the tours | $\tfrac{(n-1)!}2$ | the optimum |
+| tabella sui sottoinsiemi | $n^22^n$ | l'ottimo |
+@ | table over subsets | $n^22^n$ | the optimum |
+| albero e scorciatoie | $n^2$ | al più $2\,OPT$ |
+@ | tree and shortcuts | $n^2$ | at most $2\,OPT$ |
+| la più vicina, poi scambi | poche volte $n^2$ | niente, e va bene |
+@ | the nearest, then exchanges | a few times $n^2$ | nothing, and it does well |
+::: approfondimento Quarantanove città, una dopo l'altra ¦ Forty-nine cities, one after the other
+Nel $1954$ George Dantzig, Delbert Fulkerson e Selmer Johnson presero una città per ognuno degli Stati Uniti di allora, più Washington: quarantanove. Stesero uno spago su una carta e trovarono un buon giro. Poi scrissero disuguaglianze che ogni giro deve rispettare, e a mano, aggiungendone poche per volta, dimostrarono che quello spago era il più corto possibile. Nel $2006$ lo stesso metodo, cresciuto per cinquant'anni, trovò il giro ottimo fra $85\,900$ punti di un circuito. Sul lato delle garanzie, Nicos Christofides scese nel $1976$ da $2$ a $\tfrac32$. Per quarantaquattro anni nessuno fece meglio. Nel $2020$ tre ricercatori hanno abbassato quel fattore di un numero con trentacinque zeri dopo la virgola: quasi niente, e una porta che si credeva chiusa si è aperta.
+@ In $1954$ George Dantzig, Delbert Fulkerson and Selmer Johnson took a city for each of the States of the Union at the time, plus Washington: forty-nine. They stretched a string on a map and found a good tour. Then they wrote inequalities that every tour must respect, and by hand, adding a few at a time, proved that that string was the shortest possible. In $2006$ the same method, grown over fifty years, found the optimal tour among $85\,900$ points of a circuit. On the side of guarantees, Nicos Christofides went down in $1976$ from $2$ to $\tfrac32$. For forty-four years nobody did better. In $2020$ three researchers lowered that factor by a number with thirty-five zeros after the point: almost nothing, and a door believed closed has opened.
+:::
+
+# dimostrazione
+**L'albero sta sotto.** Un giro ottimo senza un tratto è un cammino che tocca tutte le città: un albero che le collega. Il suo peso è almeno quello dell'albero minimo $A$. Quindi $A\le OPT$. $\square$
+@ **The tree lies below.** An optimal tour without a stretch is a path that touches all the cities: a tree that connects them. Its weight is at least that of the minimum tree $A$. Hence $A\le OPT$. $\square$
+**Il giro sta sopra di poco.** Camminando intorno all'albero, tenendo la mano sul muro, si percorre ogni ramo una volta all'andata e una al ritorno: $2A$. Questa passeggiata tocca ogni città, alcune più volte. Leggendo le città nell'ordine della **prima** visita e andando dritti dall'una alla successiva si sostituisce ogni tratto di passeggiata con una linea diretta. Per la disuguaglianza triangolare, applicata più volte, la linea diretta è lunga al più quanto il tratto. Il giro costa al più $2A\le2\,OPT$. $\square$
+@ **The tour lies not far above.** Walking around the tree, keeping a hand on the wall, every branch is travelled once on the way out and once on the way back: $2A$. This walk touches every city, some of them several times. Reading the cities in the order of the **first** visit and going straight from one to the next we replace every stretch of the walk with a direct line. By the triangle inequality, applied several times, the direct line is at most as long as the stretch. The tour costs at most $2A\le2\,OPT$. $\square$
+
+# esempi
+::: esempio Un certificato senza ottimo ¦ A certificate without the optimum
+Su trenta città l'albero minimo pesa $410$ km. Con gli scambi hai trovato un giro di $498$ km. Quanto può essere lontano dal migliore?
+@ On thirty cities the minimum tree weighs $410$ km. With exchanges you have found a tour of $498$ km. How far can it be from the best?
+**Il limite.** $OPT\ge410$.
+@ **The limit.** $OPT\ge410$.
+**Il rapporto.** $\tfrac{498}{410}\approx1{,}215$: al più il $21{,}5\%$ in più, garantito.
+@ **The ratio.** $\tfrac{498}{410}\approx1.215$: at most $21.5\%$ more, guaranteed.
+**In realtà.** L'albero di solito sta parecchio sotto il giro migliore, quindi l'eccesso vero è molto minore. Un limite dal basso più alto darebbe un certificato più bello, **con lo stesso giro**: metà del lavoro sui problemi difficili è migliorare i limiti.
+@ **In reality.** The tree usually lies well below the best tour, so the true excess is much smaller. A higher limit from below would give a finer certificate, **with the same tour**: half the work on hard problems is improving the limits.
+:::
+::: esempio Dividere il lavoro fra macchine ¦ Dividing the work among machines
+Lavori di durata $5,5,4,4,3,3,3$ su $3$ macchine uguali. Si dà ogni lavoro alla macchina più libera. Quando si finisce? Quanto si può sbagliare?
+@ Jobs of duration $5,5,4,4,3,3,3$ on $3$ equal machines. Every job is given to the freest machine. When do we finish? How far wrong can we go?
+**In quest'ordine.** $5,5,4$; poi $4$ alla terza ($8$), $3$ e $3$ alle prime due ($8,8$), $3$ a una qualunque: $11$.
+@ **In this order.** $5,5,4$; then $4$ to the third ($8$), $3$ and $3$ to the first two ($8,8$), $3$ to any of them: $11$.
+**I limiti.** Il totale è $27$: almeno $9$ ore. L'ottimo le raggiunge: $5+4$, $5+4$, $3+3+3$.
+@ **The limits.** The total is $27$: at least $9$ hours. The optimum reaches them: $5+4$, $5+4$, $3+3+3$.
+**La garanzia.** La macchina che finisce ultima era la più libera quando ha ricevuto l'ultimo lavoro: fino a lì aveva al più la media, che è $\le OPT$, e quel lavoro è $\le OPT$. In tutto al più $2\,OPT$. Qui il rapporto è $\tfrac{11}9$.
+@ **The guarantee.** The machine that finishes last was the freest when it received the last job: up to then it had at most the average, which is $\le OPT$, and that job is $\le OPT$. In all at most $2\,OPT$. Here the ratio is $\tfrac{11}9$.
+:::
+Il programma confronta i metodi con l'ottimo vero su quaranta gruppi di nove città, e conta quanti rami visita la ricerca con potatura.
+@ The program compares the methods with the true optimum on forty groups of nine cities, and counts how many branches the search with pruning visits.
+```python Quanto si perde ¦ How much is lost
+import random
+from math import dist, factorial
+
+def ⟦lungo¦length⟧(g, C):
+    return sum(dist(C[a], C[b]) for a, b in zip(g, g[1:] + g[:1]))
+
+def ⟦piu_vicina¦nearest⟧(C):
+    g, ⟦resto¦rest⟧ = [0], set(range(1, len(C)))
+    while ⟦resto¦rest⟧:
+        g.append(min(⟦resto¦rest⟧, key=lambda k: dist(C[g[-1]], C[k])))
+        ⟦resto¦rest⟧.remove(g[-1])
+    return g
+
+def ⟦albero¦tree⟧(C):
+    ⟦figli¦children⟧, ⟦fuori¦outside⟧, ⟦peso¦weight⟧ = {0: []}, set(range(1, len(C))), 0
+    while ⟦fuori¦outside⟧:
+        a, b = min(((a, b) for a in ⟦figli¦children⟧ for b in ⟦fuori¦outside⟧), key=lambda t: dist(C[t[0]], C[t[1]]))
+        ⟦figli¦children⟧[a].append(b)
+        ⟦figli¦children⟧[b] = []
+        ⟦fuori¦outside⟧.remove(b)
+        ⟦peso¦weight⟧ += dist(C[a], C[b])
+    ⟦visita¦visit⟧ = lambda a: [a] + [x for b in ⟦figli¦children⟧[a] for x in ⟦visita¦visit⟧(b)]
+    return ⟦visita¦visit⟧(0), ⟦peso¦weight⟧
+
+def ⟦scambi¦exchanges⟧(g, C):
+    n, ⟦meglio¦better⟧ = len(g), True
+    while ⟦meglio¦better⟧:
+        ⟦meglio¦better⟧ = False
+        for i in range(n - 1):
+            for j in range(i + 1, n):
+                h = g[: i + 1] + g[i + 1 : j + 1][::-1] + g[j + 1 :]
+                if ⟦lungo¦length⟧(h, C) < ⟦lungo¦length⟧(g, C) - 1e-9:
+                    g, ⟦meglio¦better⟧ = h, True
+    return g
+
+def ⟦esatto¦exact⟧(C, ⟦record¦best⟧):
+    ⟦rami¦branches⟧, n = 0, len(C)
+
+    def ⟦prova¦explore⟧(g, ⟦fatti¦done⟧):
+        nonlocal ⟦record¦best⟧, ⟦rami¦branches⟧
+        ⟦rami¦branches⟧ += 1
+        ⟦resto¦rest⟧ = [k for k in range(n) if k not in g]
+        if not ⟦resto¦rest⟧:
+            ⟦record¦best⟧ = min(⟦record¦best⟧, ⟦fatti¦done⟧ + dist(C[g[-1]], C[0]))
+            return
+        ⟦limite¦limit⟧ = ⟦fatti¦done⟧ + sum(min(dist(C[a], C[b]) for b in range(n) if b != a) for a in ⟦resto¦rest⟧)
+        if ⟦limite¦limit⟧ < ⟦record¦best⟧ - 1e-9:
+            for k in sorted(⟦resto¦rest⟧, key=lambda k: dist(C[g[-1]], C[k])):
+                ⟦prova¦explore⟧(g + [k], ⟦fatti¦done⟧ + dist(C[g[-1]], C[k]))
+
+    ⟦prova¦explore⟧([0], 0)
+    return ⟦record¦best⟧, ⟦rami¦branches⟧
+
+random.seed(1954)
+S = dict.fromkeys(["⟦albero minimo¦minimum tree⟧", "⟦la più vicina¦the nearest⟧", "⟦giro dell'albero¦tour of the tree⟧", "⟦poi gli scambi¦then exchanges⟧"], 0)
+⟦visti¦seen⟧ = 0
+for _ in range(40):
+    C = [(random.random(), random.random()) for _ in range(9)]
+    v, (a, ⟦peso¦weight⟧) = ⟦piu_vicina¦nearest⟧(C), ⟦albero¦tree⟧(C)
+    s = ⟦lungo¦length⟧(⟦scambi¦exchanges⟧(v, C), C)
+    ⟦ottimo¦optimum⟧, r = ⟦esatto¦exact⟧(C, s)
+    ⟦visti¦seen⟧ += r
+    for k, x in zip(S, (⟦peso¦weight⟧, ⟦lungo¦length⟧(v, C), ⟦lungo¦length⟧(a, C), s)):
+        S[k] += x / ⟦ottimo¦optimum⟧ / 40
+for k, x in S.items():
+    print(f"{k:18}{x:6.3f}")
+print("⟦rami visitati¦branches visited⟧:", ⟦visti¦seen⟧ // 40, "⟦su¦out of⟧", sum(factorial(8) // factorial(8 - k) for k in range(9)))
+>>> uscita
+⟦albero minimo      0.713¦minimum tree       0.713⟧
+⟦la più vicina      1.104¦the nearest        1.104⟧
+⟦giro dell'albero   1.138¦tour of the tree   1.138⟧
+⟦poi gli scambi     1.002¦then exchanges     1.002⟧
+⟦rami visitati: 12469 su 109601¦branches visited: 12469 out of 109601⟧
+```
+L'albero sta sotto l'ottimo, i due giri rapidi poco sopra, gli scambi quasi lo toccano. La potatura guarda una piccola parte dell'albero delle scelte, e dà la certezza.
+@ The tree lies below the optimum, the two quick tours a little above, the exchanges almost touch it. Pruning looks at a small part of the tree of choices, and gives certainty.
+
+# errori
+::: errore Dire «è buono» senza un confronto ¦ Saying "it is good" without a comparison
+Un giro di $498$ km può essere eccellente o pessimo. Senza un limite dal basso, o un altro metodo, il numero da solo è muto.
+@ A tour of $498$ km can be excellent or terrible. Without a limit from below, or another method, the number alone is mute.
+:::
+::: errore Credere che un minimo locale sia il migliore ¦ Believing that a local minimum is the best
+Quando nessuno scambio aiuta, si è in fondo a **una** valle. Si riparte da altri giri, o si accetta ogni tanto un passo in salita, e si tiene il migliore trovato.
+@ When no exchange helps, we are at the bottom of **one** valley. We start again from other tours, or accept now and then an uphill step, and keep the best found.
+:::
+::: errore Dimenticare l'ipotesi delle scorciatoie ¦ Forgetting the hypothesis of the shortcuts
+Con i prezzi dei biglietti aerei un volo diretto può costare più di due voli con scalo. Allora la garanzia del doppio cade, perché le scorciatoie possono allungare.
+@ With air fares a direct flight can cost more than two flights with a stopover. Then the guarantee of twice falls, because shortcuts can lengthen.
+:::
+
+# esercizi
+::: esercizio Contare i giri ¦ Counting the tours [base]
+Quanti giri diversi ci sono fra $5$ città? E fra $10$? A un miliardo al secondo, quanto si impiega per $15$?
+@ How many different tours are there among $5$ cities? And among $10$? At a billion per second, how long does it take for $15$?
+>>> soluzione
+**La formula.** Fissata la partenza, $(n-1)!$ ordini, e ogni giro è contato nei due versi: $\tfrac{(n-1)!}2$. Quindi $12$ e $181\,440$.
+@ **The formula.** With the start fixed, $(n-1)!$ orders, and every tour is counted in both directions: $\tfrac{(n-1)!}2$. Hence $12$ and $181\,440$.
+---
+**Quindici.** $\tfrac{14!}2\approx4{,}36\cdot10^{10}$: quarantaquattro secondi.
+@ **Fifteen.** $\tfrac{14!}2\approx4.36\cdot10^{10}$: forty-four seconds.
+:::
+::: esercizio Città su una strada ¦ Cities on a road [base]
+Le città sono sui chilometri $0,1,-2,5$ di una strada dritta, e si parte da $0$. Quanto è lungo il giro della più vicina? E il migliore? Trova la regola generale.
+@ The cities are at kilometres $0,1,-2,5$ of a straight road, and we start from $0$. How long is the tour of the nearest? And the best? Find the general rule.
+>>> soluzione
+**La più vicina.** $0\to1\to-2\to5\to0$: $1+3+7+5=16$. Da $1$ la città a $-2$ dista $3$, quella a $5$ ne dista $4$.
+@ **The nearest.** $0\to1\to-2\to5\to0$: $1+3+7+5=16$. From $1$ the city at $-2$ is $3$ away, that at $5$ is $4$ away.
+---
+**Il migliore.** Fino a un estremo, poi all'altro, poi a casa: $2\cdot7=14$. In generale il doppio della distanza fra gli estremi, perché ogni punto intermedio va attraversato almeno due volte.
+@ **The best.** To one end, then to the other, then home: $2\cdot7=14$. In general twice the distance between the ends, because every intermediate point must be crossed at least twice.
+:::
+::: esercizio Prima i lavori grandi ¦ The large jobs first [medio]
+Sulle macchine dell'esempio prova i lavori nell'ordine $3,3,3,4,4,5,5$, sempre alla macchina più libera. Quando si finisce? Perché conviene cominciare dai lavori lunghi?
+@ On the machines of the example try the jobs in the order $3,3,3,4,4,5,5$, always to the freest machine. When do we finish? Why does it pay to start with the long jobs?
+>>> soluzione
+**Dal piccolo.** $3,3,3$; $4$ e $4$: $7,7,3$; $5$ alla terza: $8$; $5$ a una da $7$: $12$.
+@ **From the small ones.** $3,3,3$; $4$ and $4$: $7,7,3$; $5$ to the third: $8$; $5$ to one at $7$: $12$.
+---
+**Il confronto.** $12$ contro $11$ dell'ordine decrescente, e $9$ dell'ottimo.
+@ **The comparison.** $12$ against $11$ of the decreasing order, and $9$ of the optimum.
+---
+**Perché.** Il guaio lo fa un lavoro lungo arrivato alla fine, quando le macchine sono pari. Mettendo i grandi per primi l'ultimo lavoro è piccolo: la garanzia migliora da $2$ a $\tfrac43$, e si dimostra.
+@ **Why.** The damage is done by a long job arriving at the end, when the machines are level. Putting the large ones first the last job is small: the guarantee improves from $2$ to $\tfrac43$, and it is proved.
+:::
+::: esercizio Sciogliere un incrocio ¦ Undoing a crossing [medio]
+In un giro nel piano due tratti $a\to b$ e $c\to d$ si incrociano in un punto $x$. Dimostra che sostituendoli con $a\to c$ e $b\to d$ il giro si accorcia. Che cosa segue sul giro migliore?
+@ In a tour in the plane two stretches $a\to b$ and $c\to d$ cross at a point $x$. Prove that replacing them with $a\to c$ and $b\to d$ the tour gets shorter. What follows about the best tour?
+>>> soluzione
+**Le disuguaglianze.** $|ac|<|ax|+|xc|$ e $|bd|<|bx|+|xd|$, strette perché i punti non sono allineati.
+@ **The inequalities.** $|ac|<|ax|+|xc|$ and $|bd|<|bx|+|xd|$, strict because the points are not aligned.
+---
+**La somma.** $|ac|+|bd|<|ax|+|xb|+|cx|+|xd|=|ab|+|cd|$. Rovesciando il pezzo fra $b$ e $c$ il giro resta un giro solo.
+@ **The sum.** $|ac|+|bd|<|ax|+|xb|+|cx|+|xd|=|ab|+|cd|$. Reversing the piece between $b$ and $c$ the tour stays a single tour.
+---
+**La conseguenza.** Il giro migliore nel piano è senza incroci. Il contrario è falso: un giro senza incroci può essere lungo.
+@ **The consequence.** The best tour in the plane has no crossings. The converse is false: a tour without crossings can be long.
+:::
+::: esercizio Senza scorciatoie, nessuna garanzia ¦ Without shortcuts, no guarantee [avanzato]
+Un **ciclo hamiltoniano** di un grafo è un giro che tocca ogni nodo una volta sola, usando soltanto archi del grafo. Decidere se esiste è un problema per cui nessuno conosce un metodo veloce. Supponi che esista una $\rho$-approssimazione veloce per i giri con distanze **qualunque**. Costruisci distanze che le facciano decidere se un grafo ha un ciclo hamiltoniano. Che cosa concludi?
+@ A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only edges of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
+>>> soluzione
+**Le distanze.** Fra due nodi collegati nel grafo $1$, fra gli altri $\rho n+1$.
+@ **The distances.** Between two nodes connected in the graph $1$, between the others $\rho n+1$.
+---
+**I due casi.** Se il ciclo esiste, $OPT=n$, e l'algoritmo dà un giro lungo al più $\rho n$. Se il ciclo manca, ogni giro usa almeno una distanza grande e costa più di $\rho n$.
+@ **The two cases.** If the cycle exists, $OPT=n$, and the algorithm gives a tour at most $\rho n$ long. If the cycle is missing, every tour uses at least one large distance and costs more than $\rho n$.
+---
+**La decisione.** Basta guardare se il risultato supera $\rho n$: il problema difficile sarebbe risolto in fretta. Quindi una tale approssimazione, per qualunque $\rho$, è impossibile quanto un metodo veloce per i cicli hamiltoniani. È una **riduzione**, il ragionamento su cui poggia tutta l'informatica teorica. $\square$
+@ **The decision.** It is enough to look at whether the result exceeds $\rho n$: the hard problem would be solved quickly. So such an approximation, for any $\rho$, is as impossible as a fast method for Hamiltonian cycles. It is a **reduction**, the argument on which all theoretical computer science rests. $\square$
+:::
+
+# domande
+::: domanda Che cosa promette un'approssimazione ¦ What an approximation promises
+Un algoritmo è una $\tfrac32$-approssimazione per un problema di minimo. Che cosa è certo?
+@ An algorithm is a $\tfrac32$-approximation for a minimum problem. What is certain?
+(x) Che il costo trovato è sempre al più una volta e mezza quello ottimo. | Anche se l'ottimo resta sconosciuto.
+@ That the cost found is always at most one and a half times the optimal one. | Even if the optimum remains unknown.
+( ) Che sbaglia sempre del $50\%$. | È il caso peggiore, e spesso fa molto meglio.
+@ That it is always wrong by $50\%$. | It is the worst case, and it often does much better.
+( ) Che trova l'ottimo in due casi su tre. | Il fattore riguarda il costo, e vale su ogni ingresso.
+@ That it finds the optimum in two cases out of three. | The factor concerns the cost, and holds on every input.
+:::
+::: domanda A che serve un limite dal basso ¦ What a limit from below is for
+Hai un giro di $120$ km e sai che ogni giro è lungo almeno $100$. Che cosa puoi dire?
+@ You have a tour of $120$ km and know that every tour is at least $100$ long. What can you say?
+( ) Che esiste un giro da $110$. | Nessuna delle due informazioni lo assicura.
+@ That there is a tour of $110$. | Neither piece of information ensures it.
+( ) Che il migliore è lungo $100$ km. | Il limite può essere irraggiungibile.
+@ That the best is $100$ km long. | The limit may be unreachable.
+(x) Che il tuo è al più il $20\%$ sopra il migliore. | $OPT\ge100$, quindi $\tfrac{120}{OPT}\le1{,}2$.
+@ That yours is at most $20\%$ above the best. | $OPT\ge100$, hence $\tfrac{120}{OPT}\le1.2$.
+:::
+::: domanda Potare un ramo ¦ Pruning a branch
+Quando la ricerca esatta può abbandonare un gruppo di giri senza esaminarli?
+@ When can the exact search abandon a group of tours without examining them?
+( ) Quando i primi tratti sembrano lunghi. | Un inizio lungo può finire bene.
+@ When the first stretches look long. | A long start can end well.
+( ) Quando ne ha già visti abbastanza. | Perderebbe la garanzia dell'ottimo.
+@ When it has already seen enough. | It would lose the guarantee of the optimum.
+(x) Quando un limite dal basso per tutto il gruppo supera il miglior giro noto. | Nessuno di loro può vincere.
+@ When a limit from below for the whole group exceeds the best known tour. | None of them can win.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Per certi problemi nessuno conosce un metodo veloce ed esatto: si sceglie a che cosa rinunciare.
+@ For certain problems nobody knows a fast and exact method: we choose what to give up.
+- Un'approssimazione ha un fattore dimostrato, grazie a un limite dal basso.
+@ An approximation has a proved factor, thanks to a limit from below.
+- Gli scambi locali migliorano molto, e si fermano in minimi locali.
+@ Local exchanges improve a lot, and stop at local minima.
+- La potatura resta esatta e guarda una piccola parte dei casi.
+@ Pruning stays exact and looks at a small part of the cases.
+:::
+**Prima di questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1) mostra i minimi locali nel continuo.
+@ **After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1) shows local minima in the continuous case.
+**Per approfondire**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, i primi capitoli.
+@ **Further reading**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, the first chapters.

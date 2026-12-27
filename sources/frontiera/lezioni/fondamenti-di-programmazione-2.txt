@@ -1,0 +1,284 @@
+unit: fondamenti-di-programmazione-2
+titolo: Che cosa promette un programma ¦ What a program promises
+sottotitolo: Condizioni prima e dopo, una frase vera a ogni giro, una quantità che cala: dimostrare che un ciclo è giusto ¦ Conditions before and after, a sentence true at every round, a quantity that decreases: proving that a loop is right
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Nove anni di errore ¦ Nine years of error
+Cercare in un elenco ordinato aprendolo sempre a metà è un'idea vecchia quanto i vocabolari. Il linguaggio Java ne aveva una versione scritta da un esperto, usata da milioni di programmi, provata per anni. Nel $2006$ si scoprì che su elenchi molto lunghi si fermava con un errore: la somma di due posti, calcolata prima di dividere per due, usciva dai trentadue bit. Le prove erano andate tutte bene. Come si può essere **sicuri** di un programma, se provarlo è insufficiente?
+@ Searching a sorted list by always opening it in the middle is an idea as old as dictionaries. The Java language had a version written by an expert, used by millions of programs, tested for years. In $2006$ it was discovered that on very long lists it stopped with an error: the sum of two places, calculated before dividing by two, went outside thirty-two bits. The tests had all gone well. How can one be **sure** of a program, if trying it out is not enough?
+:::
+Le prove mostrano che un programma funziona sui casi provati, e gli ingressi possibili sono infiniti. Serve un ragionamento che valga per tutti insieme. Ne esiste uno, ed è un'induzione travestita: si trova una frase che il ciclo conserva a ogni giro.
+@ Tests show that a program works on the cases tried, and the possible inputs are infinitely many. We need an argument that holds for all of them together. There is one, and it is an induction in disguise: we find a sentence that the loop preserves at every round.
+
+# idea
+::: idea Un contratto e un'abitudine ¦ A contract and a habit
+Un programma è un contratto. Chi lo usa garantisce qualcosa **prima**: «l'elenco è ordinato». Chi lo ha scritto garantisce qualcosa **dopo**: «il posto restituito è quello giusto». In mezzo c'è un ciclo, e un ciclo si capisce dalla sua abitudine: una frase vera ogni volta che si torna all'inizio del giro. Contando una pila di monete dici a mente «quelle già spostate sono $k$». È vero dopo ogni moneta, ed è per questo che alla fine il numero è giusto.
+@ A program is a contract. The user guarantees something **before**: "the list is sorted". The writer guarantees something **after**: "the place returned is the right one". In between there is a loop, and a loop is understood from its habit: a sentence true every time we return to the start of the round. Counting a pile of coins you say to yourself "those already moved are $k$". It is true after every coin, and this is why the number is right at the end.
+:::
+Quella frase si chiama **invariante**: tutto cambia, lei resta vera. L'altra metà del lavoro è mostrare che il ciclo finisce, indicando una quantità intera che cala a ogni giro e resta sopra lo zero.
+@ That sentence is called an **invariant**: everything changes, it stays true. The other half of the work is showing that the loop ends, by pointing to an integer quantity that decreases at every round and stays above zero.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un contratto si interpreta. Una condizione su un programma è una formula, vera o falsa.
+@ A contract is interpreted. A condition on a program is a formula, true or false.
+- Un'abitudine si scopre osservando. L'invariante giusto va inventato, ed è la parte creativa: dice **perché** il ciclo funziona.
+@ A habit is discovered by watching. The right invariant must be invented, and this is the creative part: it says **why** the loop works.
+
+# esperimento
+::: previsione Quale frase regge ¦ Which sentence holds
+Il ciclo somma i numeri: `s = 0`, `i = 0`, e finché `i < n` esegue `s = s + i`, `i = i + 1`. Quale frase è vera **ogni** volta che si guarda la condizione?
+@ The loop adds the numbers: `s = 0`, `i = 0`, and as long as `i < n` it runs `s = s + i`, `i = i + 1`. Which sentence is true **every** time the condition is looked at?
+( ) $s=n(n-1)/2$.
+@ $s=n(n-1)/2$.
+( ) $s=i(i+1)/2$.
+@ $s=i(i+1)/2$.
+(x) $s=i(i-1)/2$.
+@ $s=i(i-1)/2$.
+( ) $s>i$.
+@ $s>i$.
+>>> esito
+All'inizio $i=0$ e $s=0$. Quando $i$ arriva a $3$ sono stati aggiunti $0,1,2$, e $s=3=\tfrac{3\cdot2}2$. La prima frase è vera soltanto alla **fine**, quando $i=n$. La seconda conta anche $i$, che deve ancora entrare: cede già al secondo controllo.
+@ At the beginning $i=0$ and $s=0$. When $i$ gets to $3$ the numbers $0,1,2$ have been added, and $s=3=\tfrac{3\cdot2}2$. The first sentence is true only at the **end**, when $i=n$. The second counts $i$ too, which has yet to come in: it gives way already at the second check.
+:::
+::: laboratorio programma
+{"scelte":[{"nome":"⟦una promessa mantenuta¦a promise kept⟧","codice":["n = 6","s = 0","i = 0","while i < n:","    s = s + i","    i = i + 1"],"invariante":{"riga":4,"testo":"s == i * (i - 1) // 2"}},{"nome":"⟦una promessa tradita¦a promise broken⟧","codice":["n = 6","s = 0","i = 0","while i < n:","    s = s + i","    i = i + 1"],"invariante":{"riga":4,"testo":"s == i * (i + 1) // 2"}},{"nome":"⟦una divisione¦a division⟧","codice":["a = 23","b = 5","q = 0","r = a","while r >= b:","    r = r - b","    q = q + 1"],"invariante":{"riga":5,"testo":"a == q * b + r"}}]}
+---
+Vai avanti e leggi la frase ogni volta che il dito torna sul `while`. Nel terzo esempio la proprietà resta vera anche **dentro** il blocco, fra una riga e l'altra? Con quale quantità si dimostra che finisce?
+@ Move forward and read the sentence every time the finger goes back to the `while`. In the third example does the property stay true **inside** the block too, between one line and the next? With which quantity do we prove that it ends?
+:::
+Dopo `r = r - b` e prima di `q = q + 1` l'uguaglianza $a=qb+r$ è falsa: mancano $b$ unità. Un invariante si può rompere a metà del giro, purché sia di nuovo in piedi quando si torna alla condizione. A calare è $r$, di $b$ alla volta.
+@ After `r = r - b` and before `q = q + 1` the equality $a=qb+r$ is false: $b$ units are missing. An invariant may be broken in the middle of the round, provided it is standing again when we return to the condition. What decreases is $r$, by $b$ at a time.
+
+# formalismo
+::: definizione Tripla di Hoare ¦ Hoare triple
+La scrittura $\{P\}\;S\;\{Q\}$ dice: se lo stato soddisfa $P$ e si esegue $S$, e se $S$ termina, lo stato finale soddisfa $Q$. $P$ è la **precondizione**, $Q$ la **postcondizione**.
+@ The notation $\{P\}\;S\;\{Q\}$ says: if the state satisfies $P$ and $S$ is run, and if $S$ ends, the final state satisfies $Q$. $P$ is the **precondition**, $Q$ the **postcondition**.
+:::
+Per un assegnamento si ragiona **all'indietro**: perché $Q$ valga dopo `x = e`, deve valere prima $Q$ con $e$ al posto di $x$. Volendo $x>10$ dopo `x = x + 3`, prima serve $x+3>10$, cioè $x>7$.
+@ For an assignment we reason **backwards**: for $Q$ to hold after `x = e`, $Q$ with $e$ in place of $x$ must hold before. Wanting $x>10$ after `x = x + 3`, before it we need $x+3>10$, that is $x>7$.
+::: lettura La regola del ciclo ¦ The rule of the loop
+{{fig:giroinvariante}}
+---
+$$\frac{\parte{g}{\{I\wedge c\}\;S\;\{I\}}}{\{\parte{i}{I}\}\;\texttt{while}\;c:\;S\;\;\{\parte{i}{I}\wedge\parte{f}{\lnot c}\}}$$
+[i] $I$ : l'invariante: vero quando si arriva al ciclo e ogni volta che si torna a guardare la condizione
+@ the invariant: true when we get to the loop and every time we go back to look at the condition
+[g] $S$ : un giro solo: se $I$ e la condizione valgono prima, $I$ vale dopo
+@ one round only: if $I$ and the condition hold before, $I$ holds after
+[f] $\lnot c$ : si esce quando la condizione è falsa: insieme all'invariante deve dare ciò che si voleva
+@ we leave when the condition is false: together with the invariant it must give what we wanted
+:::
+Per la divisione, $I$ è $a=qb+r$ con $r\ge0$, e all'uscita $r<b$. Insieme dicono che $q$ è il quoziente e $r$ il resto. La somma: $I$ è $s=\tfrac{i(i-1)}2$ con $i\le n$, all'uscita $i\ge n$, quindi $i=n$ e $s=\tfrac{n(n-1)}2$.
+@ For the division, $I$ is $a=qb+r$ with $r\ge0$, and on leaving $r<b$. Together they say that $q$ is the quotient and $r$ the remainder. The sum: $I$ is $s=\tfrac{i(i-1)}2$ with $i\le n$, on leaving $i\ge n$, hence $i=n$ and $s=\tfrac{n(n-1)}2$.
+::: legge Correttezza totale ¦ Total correctness
+Un ciclo è corretto se si trovano un **invariante** $I$ e una **variante** $t$, un intero, tali che: $I$ vale all'inizio; un giro conserva $I$; a ogni giro $t\ge0$ e poi $t$ cala; $I\wedge\lnot c$ implica la postcondizione.
+@ A loop is correct if we find an **invariant** $I$ and a **variant** $t$, an integer, such that: $I$ holds at the beginning; a round preserves $I$; at every round $t\ge0$ and then $t$ decreases; $I\wedge\lnot c$ implies the postcondition.
+:::
+In un programma vero l'invariante si può scrivere come `assert`: la macchina lo controlla a ogni giro e si ferma alla prima bugia. È una prova, più severa delle altre, perché denuncia l'errore **dove nasce**.
+@ In a real program the invariant can be written as an `assert`: the machine checks it at every round and stops at the first lie. It is a test, stricter than the others, because it denounces the mistake **where it is born**.
+::: approfondimento Assegnare un significato ¦ Assigning a meaning
+Nel $1967$ Robert Floyd propose di attaccare a ogni freccia di un diagramma una proposizione, vera ogni volta che l'esecuzione ci passa. Due anni dopo Tony Hoare ne fece un piccolo sistema di regole, una per ogni costrutto, e scrisse che un programma si può trattare come un oggetto matematico. Per anni sembrò un esercizio da lavagna: le dimostrazioni erano più lunghe dei programmi, e chi garantiva le dimostrazioni? La svolta venne quando a controllarle furono altri programmi. Oggi si dimostrano corretti nuclei di sistemi operativi, compilatori, protocolli di sicurezza, i comandi di linee ferroviarie senza conducente. Sono pochi, e costano. Per tutti gli altri l'eredità è un modo di pensare: prima di scrivere un ciclo, dire a parole che cosa resta vero.
+@ In $1967$ Robert Floyd proposed attaching to every arrow of a diagram a proposition, true every time the execution passes there. Two years later Tony Hoare turned it into a small system of rules, one for each construct, and wrote that a program can be treated as a mathematical object. For years it looked like a blackboard exercise: the proofs were longer than the programs, and who guaranteed the proofs? The turning point came when other programs checked them. Today kernels of operating systems, compilers, security protocols, the controls of driverless railway lines are proved correct. They are few, and expensive. For all the others the legacy is a way of thinking: before writing a loop, say in words what stays true.
+:::
+
+# dimostrazione
+**La regola del ciclo.** Supponiamo $I$ vero all'arrivo, e che ogni giro lo conservi. Si mostra per induzione su $k$ che $I$ è vero dopo $k$ giri. Con $k=0$ è l'ipotesi. Se è vero dopo $k$ giri e se ne fa un altro, la condizione $c$ era vera: valgono $I$ e $c$, e il giro porta di nuovo a $I$. Se il ciclo esce, esce dopo un certo numero di giri con $c$ falsa: valgono $I$ e $\lnot c$. $\square$
+@ **The rule of the loop.** Suppose $I$ true on arrival, and that every round preserves it. We show by induction on $k$ that $I$ is true after $k$ rounds. With $k=0$ it is the hypothesis. If it is true after $k$ rounds and another is made, the condition $c$ was true: $I$ and $c$ hold, and the round leads to $I$ again. If the loop leaves, it leaves after a certain number of rounds with $c$ false: $I$ and $\lnot c$ hold. $\square$
+**La terminazione.** La variante parte da un valore $t_0$, cala di almeno $1$ a ogni giro, ed è $\ge0$ all'inizio di ognuno. Restando sopra lo zero, un intero scende al più $t_0+1$ volte: i giri sono finiti. $\square$
+@ **Termination.** The variant starts from a value $t_0$, decreases by at least $1$ at every round, and is $\ge0$ at the start of each. An integer cannot go down more than $t_0+1$ times while staying above zero: the rounds are finite. $\square$
+**La divisione è giusta.** All'inizio $q=0$, $r=a$: $a=0\cdot b+a$. Un giro parte con $r\ge b$ e porta a $q'=q+1$, $r'=r-b\ge0$, e $q'b+r'=qb+b+r-b=a$. La variante è $r$, che cala di $b>0$. All'uscita $0\le r<b$. La precondizione è quindi $a\ge0$, $b>0$: con $b=0$ il ciclo gira per sempre, e il contratto lo aveva escluso. $\square$
+@ **The division is right.** At the beginning $q=0$, $r=a$: $a=0\cdot b+a$. A round starts with $r\ge b$ and leads to $q'=q+1$, $r'=r-b\ge0$, and $q'b+r'=qb+b+r-b=a$. The variant is $r$, which decreases by $b>0$. On leaving $0\le r<b$. The precondition is therefore $a\ge0$, $b>0$: with $b=0$ the loop turns forever, and the contract had excluded it. $\square$
+
+# esempi
+::: esempio La potenza veloce, spiegata dal suo invariante ¦ Fast powers, explained by their invariant
+Per calcolare $x^n$ si parte da `r = 1`, `b = x`, `e = n`; finché `e > 0`, se `e` è dispari `r = r * b`, poi `b = b * b` ed `e = e // 2`. Perché funziona? Seguilo per $3^{13}$.
+@ To calculate $x^n$ we start from `r = 1`, `b = x`, `e = n`; as long as `e > 0`, if `e` is odd `r = r * b`, then `b = b * b` and `e = e // 2`. Why does it work? Follow it for $3^{13}$.
+**L'invariante.** $r\cdot b^e=x^n$. All'inizio è $1\cdot x^n$.
+@ **The invariant.** $r\cdot b^e=x^n$. At the beginning it is $1\cdot x^n$.
+**Un giro.** Se $e$ è pari, $b^e=(b^2)^{e/2}$. Se è dispari, $r\,b^e=(rb)\,(b^2)^{(e-1)/2}$. In entrambi i casi il prodotto resta uguale.
+@ **A round.** If $e$ is even, $b^e=(b^2)^{e/2}$. If it is odd, $r\,b^e=(rb)\,(b^2)^{(e-1)/2}$. In both cases the product stays equal.
+**I valori.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. All'uscita $e=0$ e $r=x^n$. Quattro giri al posto di dodici moltiplicazioni.
+@ **The values.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. On leaving $e=0$ and $r=x^n$. Four rounds in place of twelve multiplications.
+:::
+::: esempio La radice intera, costruita dall'invariante ¦ The integer square root, built from the invariant
+Si cerca il più grande intero $a$ con $a^2\le n$. Scrivi il ciclo partendo dalla frase che deve restare vera.
+@ We look for the largest integer $a$ with $a^2\le n$. Write the loop starting from the sentence that must stay true.
+**La frase.** $a^2\le n<b^2$: la risposta sta fra $a$, compreso, e $b$, escluso. All'inizio vanno bene $a=0$, $b=n+1$.
+@ **The sentence.** $a^2\le n<b^2$: the answer lies between $a$, included, and $b$, excluded. At the beginning $a=0$, $b=n+1$ will do.
+**Quando fermarsi.** Se $b=a+1$, la frase dice $a^2\le n<(a+1)^2$: è la risposta. La condizione del ciclo è quindi `b - a > 1`.
+@ **When to stop.** If $b=a+1$, the sentence says $a^2\le n<(a+1)^2$: it is the answer. The condition of the loop is therefore `b - a > 1`.
+**Il giro.** Si prende $m$ in mezzo. Se $m^2\le n$, $a=m$ conserva la frase; altrimenti la conserva $b=m$. Per $n=200$ l'intervallo si dimezza otto volte e resta $a=14$. Il programma si è scritto da solo, e senza dubbi su `<` o `<=`.
+@ **The round.** We take $m$ in the middle. If $m^2\le n$, $a=m$ preserves the sentence; otherwise $b=m$ preserves it. For $n=200$ the interval is halved eight times and $a=14$ remains. The program has written itself, and without doubts about `<` or `<=`.
+:::
+Il programma mette gli invarianti dentro il codice e li fa controllare a ogni giro, per migliaia di ingressi. Poi ricrea l'errore del problema con interi da trentadue bit.
+@ The program puts the invariants inside the code and has them checked at every round, for thousands of inputs. Then it recreates the error of the problem with thirty-two-bit integers.
+```python Promesse controllate ¦ Promises checked
+from math import isqrt
+
+def ⟦potenza¦power⟧(x, n):
+    r, b, e, ⟦giri¦rounds⟧ = 1, x, n, 0
+    while e > 0:
+        assert r * b**e == x**n
+        if e % 2:
+            r *= b
+        b, e, ⟦giri¦rounds⟧ = b * b, e // 2, ⟦giri¦rounds⟧ + 1
+    return r, ⟦giri¦rounds⟧
+
+def ⟦radice¦root⟧(n):
+    a, b, ⟦giri¦rounds⟧ = 0, n + 1, 0
+    while b - a > 1:
+        assert a * a <= n < b * b
+        m = (a + b) // 2
+        if m * m <= n:
+            a = m
+        else:
+            b = m
+        ⟦giri¦rounds⟧ += 1
+    return a, ⟦giri¦rounds⟧
+
+print(⟦potenza¦power⟧(3, 13), ⟦radice¦root⟧(200))
+print(all(⟦potenza¦power⟧(x, n)[0] == x**n for x in range(8) for n in range(40)))
+print(all(⟦radice¦root⟧(n)[0] == isqrt(n) for n in range(5000)))
+
+def ⟦a_32_bit¦in_32_bits⟧(v):
+    return (v + 2**31) % 2**32 - 2**31
+
+a, b = 1_500_000_000, 1_600_000_000
+print(⟦a_32_bit¦in_32_bits⟧(a + b) // 2, a + ⟦a_32_bit¦in_32_bits⟧(b - a) // 2)
+>>> uscita
+(1594323, 4) (14, 8)
+True
+True
+-597483648 1550000000
+```
+La somma dei due posti esce dai trentadue bit e il posto di mezzo diventa negativo. Scritto come $a+\tfrac{b-a}2$ il conto resta sempre nell'intervallo. L'invariante della ricerca era giusto; mancava una condizione sulla **grandezza** dei numeri.
+@ The sum of the two places goes outside thirty-two bits and the middle place becomes negative. Written as $a+\tfrac{b-a}2$ the calculation always stays in range. The invariant of the search was right; a condition on the **size** of the numbers was missing.
+
+# errori
+::: errore Un invariante vero e inutile ¦ A true and useless invariant
+$0\le i\le n$ resta vero a ogni giro della somma, e all'uscita dice $i=n$: niente su $s$. Un invariante deve essere abbastanza **forte** da dare, insieme all'uscita, ciò che si vuole.
+@ $0\le i\le n$ stays true at every round of the sum, and on leaving it says $i=n$: nothing about $s$. An invariant must be **strong** enough to give, together with the exit, what we want.
+:::
+::: errore Dimenticare di arrivare in fondo ¦ Forgetting to get to the end
+Un ciclo può conservare la sua promessa per sempre senza mai finire. Invariante e variante sono due dimostrazioni diverse, e servono entrambe.
+@ A loop can keep its promise forever without ever ending. Invariant and variant are two different proofs, and both are needed.
+:::
+::: errore Chiedere scusa dopo ¦ Apologising afterwards
+Una funzione che riceve un elenco disordinato e cerca a metà restituisce una risposta sbagliata, e la colpa è di chi l'ha chiamata. Il contratto va scritto dove chi chiama lo legge: nella prima riga della funzione, in parole.
+@ A function that receives an unsorted list and searches by halves returns a wrong answer, and the fault lies with the caller. The contract must be written where the caller reads it: in the first line of the function, in words.
+:::
+
+# esercizi
+::: esercizio Ragionare all'indietro ¦ Reasoning backwards [base]
+Quale condizione prima di `x = 2 * x + 1` garantisce $x>9$ dopo? E quale, prima di `x = x + y`, garantisce $x=10$? E prima di `x = 5`, per avere $x>3$?
+@ Which condition before `x = 2 * x + 1` guarantees $x>9$ after? And which, before `x = x + y`, guarantees $x=10$? And before `x = 5`, to have $x>3$?
+>>> soluzione
+**La prima.** $2x+1>9$, cioè $x>4$.
+@ **The first.** $2x+1>9$, that is $x>4$.
+---
+**La seconda.** $x+y=10$.
+@ **The second.** $x+y=10$.
+---
+**La terza.** $5>3$, sempre vera: qualunque stato di partenza va bene.
+@ **The third.** $5>3$, always true: any initial state will do.
+:::
+::: esercizio La frase del massimo ¦ The sentence of the maximum [base]
+Il programma parte da `m = v[0]`, `i = 1`, e finché `i < len(v)` aggiorna `m` se `v[i] > m` e aumenta `i`. Scrivi l'invariante e controlla che dia la postcondizione.
+@ The program starts from `m = v[0]`, `i = 1`, and as long as `i < len(v)` it updates `m` if `v[i] > m` and increases `i`. Write the invariant and check that it gives the postcondition.
+>>> soluzione
+**La frase.** `m` è il massimo dei primi $i$ elementi, e $i\le n$. All'inizio è il massimo di un elemento solo.
+@ **The sentence.** `m` is the maximum of the first $i$ elements, and $i\le n$. At the beginning it is the maximum of a single element.
+---
+**All'uscita.** $i\ge n$ e $i\le n$ danno $i=n$: `m` è il massimo di tutti. La precondizione è che la lista abbia almeno un elemento.
+@ **On leaving.** $i\ge n$ and $i\le n$ give $i=n$: `m` is the maximum of all. The precondition is that the list has at least one element.
+:::
+::: esercizio Sommare contando ¦ Adding by counting [medio]
+Con `x = a`, `y = b`, finché `y > 0` si esegue `x = x + 1`, `y = y - 1`. Trova l'invariante e la variante. Per quali $a,b$ il programma calcola $a+b$? Che cosa restituisce per gli altri?
+@ With `x = a`, `y = b`, as long as `y > 0` we run `x = x + 1`, `y = y - 1`. Find the invariant and the variant. For which $a,b$ does the program calculate $a+b$? What does it return for the others?
+>>> soluzione
+**Le due frasi.** Invariante: $x+y=a+b$. Variante: $y$.
+@ **The two sentences.** Invariant: $x+y=a+b$. Variant: $y$.
+---
+**L'uscita.** Si esce con $y\le0$. Se $b\ge0$, $y$ scende di uno alla volta e si ferma a $0$: $x=a+b$.
+@ **The exit.** We leave with $y\le0$. If $b\ge0$, $y$ goes down by one at a time and stops at $0$: $x=a+b$.
+---
+**Gli altri casi.** Se $b<0$ il ciclo non fa nemmeno un giro e resta $x=a$. La precondizione $b\ge0$ è necessaria, e serve anche nell'invariante: $y\ge0$.
+@ **The other cases.** If $b<0$ the loop does not make even one round and $x=a$ remains. The precondition $b\ge0$ is necessary, and is needed in the invariant too: $y\ge0$.
+:::
+::: esercizio Un polinomio senza potenze ¦ A polynomial without powers [medio]
+Per calcolare $c_0x^n+c_1x^{n-1}+\dots+c_n$ si parte da `r = 0` e per ogni coefficiente `c`, dal primo, si esegue `r = r * x + c`. Trova l'invariante. Calcola $2x^3-x+5$ per $x=3$. Quante moltiplicazioni servono?
+@ To calculate $c_0x^n+c_1x^{n-1}+\dots+c_n$ we start from `r = 0` and for every coefficient `c`, from the first, we run `r = r * x + c`. Find the invariant. Calculate $2x^3-x+5$ for $x=3$. How many multiplications are needed?
+>>> soluzione
+**La frase.** Dopo i primi $k$ coefficienti, $r=c_0x^{k-1}+c_1x^{k-2}+\dots+c_{k-1}$. Il giro seguente moltiplica tutto per $x$, che alza ogni esponente di uno, e aggiunge il termine nuovo.
+@ **The sentence.** After the first $k$ coefficients, $r=c_0x^{k-1}+c_1x^{k-2}+\dots+c_{k-1}$. The next round multiplies everything by $x$, which raises every exponent by one, and adds the new term.
+---
+**Il calcolo.** Coefficienti $2,0,-1,5$: $r=2$, $6$, $17$, $56$. Controllo: $54-3+5=56$.
+@ **The calculation.** Coefficients $2,0,-1,5$: $r=2$, $6$, $17$, $56$. Check: $54-3+5=56$.
+---
+**Quante.** Una per coefficiente dopo il primo: $n$. Calcolando ogni potenza da capo sarebbero circa $\tfrac{n^2}2$.
+@ **How many.** One per coefficient after the first: $n$. Calculating every power from scratch they would be about $\tfrac{n^2}2$.
+:::
+::: esercizio Scendere una scala con i pianerottoli ¦ Going down stairs with landings [avanzato]
+Un programma ha due interi $m,n\ge0$. Finché $m>0$ oppure $n>0$: se $n>0$ toglie $1$ a $n$; altrimenti toglie $1$ a $m$ e mette in $n$ un numero **qualsiasi**, scelto da qualcun altro. Dimostra che termina sempre. Perché è impossibile dire prima quanti giri farà?
+@ A program has two integers $m,n\ge0$. As long as $m>0$ or $n>0$: if $n>0$ it takes $1$ from $n$; otherwise it takes $1$ from $m$ and puts in $n$ **any** number, chosen by somebody else. Prove that it always ends. Why is it impossible to say beforehand how many rounds it will make?
+>>> soluzione
+**L'ordine giusto.** Si confrontano le coppie come le parole in un vocabolario: $(m',n')<(m,n)$ se $m'<m$, oppure $m'=m$ e $n'<n$. Ogni giro porta a una coppia più piccola.
+@ **The right order.** The pairs are compared like words in a dictionary: $(m',n')<(m,n)$ if $m'<m$, or $m'=m$ and $n'<n$. Every round leads to a smaller pair.
+---
+**Una discesa finisce.** Per induzione su $m$. Con $m=0$ cala soltanto $n$, e i giri sono $n$. Se da ogni coppia con primo numero $m-1$ si arriva in fondo, da $(m,n)$ si fanno $n$ giri, poi uno, e si è a $(m-1,n')$ con $n'$ finito: di lì si termina. $\square$
+@ **A descent ends.** By induction on $m$. With $m=0$ only $n$ decreases, and the rounds are $n$. If from every pair with first number $m-1$ we get to the bottom, from $(m,n)$ we make $n$ rounds, then one, and we are at $(m-1,n')$ with $n'$ finite: from there we end. $\square$
+---
+**Quanti giri.** Dipende da numeri che verranno scelti durante l'esecuzione, grandi a piacere. La terminazione è certa e nessun limite fissato in anticipo vale: una variante intera qui manca, e al suo posto c'è un ordine in cui ogni discesa è finita.
+@ **How many rounds.** It depends on numbers that will be chosen during the execution, as large as one likes. Termination is certain and no limit fixed in advance holds: an integer variant is missing here, and in its place there is an order in which every descent is finite.
+:::
+
+# domande
+::: domanda Quando deve valere ¦ When it must hold
+In quali momenti un invariante deve essere vero?
+@ At which moments must an invariant be true?
+(x) Ogni volta che si guarda la condizione del ciclo. | All'arrivo e dopo ogni giro, compreso l'ultimo.
+@ Every time the condition of the loop is looked at. | On arrival and after every round, including the last.
+( ) Dopo ogni singola riga del programma. | Dentro il blocco si può rompere, purché venga riparato.
+@ After every single line of the program. | Inside the block it may be broken, provided it is repaired.
+( ) Soltanto alla fine del ciclo. | Alla fine serve, e ci si arriva perché valeva a ogni giro.
+@ Only at the end of the loop. | At the end it is needed, and we get there because it held at every round.
+:::
+::: domanda Diecimila prove riuscite ¦ Ten thousand successful tests
+Un programma dà la risposta giusta su diecimila ingressi scelti a caso. Che cosa se ne può concludere?
+@ A program gives the right answer on ten thousand randomly chosen inputs. What can be concluded?
+( ) Che è corretto. | Gli ingressi sono infiniti, e le prove ne toccano diecimila.
+@ That it is correct. | The inputs are infinitely many, and the tests touch ten thousand of them.
+(x) Che eventuali errori riguardano casi rari, e restano possibili. | L'errore del problema compariva soltanto con più di un miliardo di elementi.
+@ That any mistakes concern rare cases, and remain possible. | The error of the problem appeared only with more than a billion elements.
+( ) Che le prove a caso sono inutili. | Trovano presto gli errori frequenti, ed è molto.
+@ That random tests are useless. | They soon find the frequent mistakes, and that is a lot.
+:::
+::: domanda Manca un pezzo ¦ A piece is missing
+Di un ciclo si è dimostrato che conserva $I$ e che $I\wedge\lnot c$ dà il risultato voluto. Che cosa manca?
+@ Of a loop it has been proved that it preserves $I$ and that $I\wedge\lnot c$ gives the desired result. What is missing?
+( ) Una prova su un esempio grande. | Un esempio aggiunge poco a una dimostrazione completa.
+@ A test on a large example. | An example adds little to a complete proof.
+(x) Che $I$ vale all'inizio, e che il ciclo termina. | Sono la base e la fine dell'induzione.
+@ That $I$ holds at the beginning, and that the loop ends. | They are the base and the end of the induction.
+( ) Niente. | Se $I$ fosse falso all'inizio, o il ciclo eterno, il ragionamento cadrebbe.
+@ Nothing. | If $I$ were false at the beginning, or the loop eternal, the argument would collapse.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un programma è un contratto: condizioni prima, garanzie dopo.
+@ A program is a contract: conditions before, guarantees after.
+- Un invariante è vero a ogni controllo del ciclo, e spiega perché funziona.
+@ An invariant is true at every check of the loop, and explains why it works.
+- Una quantità che cala dimostra che il ciclo finisce.
+@ A decreasing quantity proves that the loop ends.
+- Partire dalla frase che deve restare vera aiuta a **scrivere** il ciclo.
+@ Starting from the sentence that must stay true helps to **write** the loop.
+:::
+**Prima di questa lezione**: [Una riga alla volta](unit:fondamenti-di-programmazione-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+@ **Before this lesson**: [One line at a time](unit:fondamenti-di-programmazione-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Dopo questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3).
+@ **After this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3).
+**Per approfondire**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.
+@ **Further reading**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, the chapter on correctness; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.

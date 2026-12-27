@@ -1,0 +1,15 @@
+{
+ "is not": null,
+ "not in": null,
+ "troppi passi": "too many steps",
+ "{0} si legge prima di ricevere un valore": "{0} is read before it receives a value",
+ "nome sconosciuto, {0}": "unknown name, {0}",
+ "{0} nomi per {1} valori": "{0} names for {1} values",
+ "{0} resta com’è: i suoi posti si leggono soltanto": "{0} stays as it is: its places can only be read",
+ "la chiave {0} manca": "key {0} is missing",
+ "{0} non è una funzione": "{0} is not a function",
+ "{0} vuole {1} argomenti, ne riceve {2}": "{0} needs {1} arguments and receives {2}",
+ "troppe chiamate aperte una dentro l’altra": "too many calls open one inside the other",
+ "return fuori da una funzione": "return outside a function",
+ "la condizione promessa da assert è falsa": "the condition promised by assert is false"
+}

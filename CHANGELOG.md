@@ -1,3 +1,11 @@
+# 3.10.0: algoritmi
+
+- Logimachina apre il suo secondo settore, «Algoritmi»: cinque stazioni nuove, dai fondamenti di programmazione alla progettazione di algoritmi, con venti lezioni in italiano e in inglese, 100 esercizi svolti a passi e 60 domande che spiegano ogni risposta.
+- Cinque laboratori nuovi. «Una riga alla volta» esegue un piccolo Python e mostra nomi, liste condivise, funzioni aperte e quante volte agisce ogni riga; se si promette una proprietà di un ciclo, dice quando è vera. Il programma si riscrive a mano.
+- «Strutture dati» sparge chiavi in una tabella, raddrizza un albero che pende, fa salire e scendere gli elementi di un mucchio, unisce gruppi. «Ordinare» racconta ogni confronto, mette in gara sei algoritmi sulla stessa fila, disegna l'albero delle domande.
+- «Crescita» confronta le curve dei costi, i livelli di una ricorrenza e una lista che si allarga. «Progettare» sceglie impegni, riempie la tabella di uno zaino o della distanza fra due parole, corregge distanze con archi negativi, spinge un flusso fino al suo taglio, accorcia un giro fra le città.
+- Le lezioni dicono quando un metodo è giusto e perché: promesse e invarianti, scambi, limiti dal basso, certificati. Ciò che i programmi stampano è stato eseguito davvero, e i programmi dei laboratori scrivono ciò che scrive Python.
+
 # 3.9.0: dal bit alla base di dati
 
 - Logimachina, la galassia dell'informatica, apre il suo primo settore, «Sistemi»: sette stazioni, dai bit alle basi di dati, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.

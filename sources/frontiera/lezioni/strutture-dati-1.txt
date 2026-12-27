@@ -1,0 +1,273 @@
+unit: strutture-dati-1
+titolo: Dove mettere le cose ¦ Where to put things
+sottotitolo: Lo stesso contenuto, disposto in modi diversi, rende un'operazione istantanea e un'altra lentissima ¦ The same content, arranged in different ways, makes one operation instantaneous and another very slow
+applica: formalismo esempi esercizi
+
+# problema
+::: problema Una parola in mezzo a un romanzo ¦ A word in the middle of a novel
+Apri un romanzo di un milione di caratteri in un programma di scrittura e aggiungi una virgola a pagina uno. Se il testo è una fila di caselle, tutti i caratteri seguenti devono spostarsi di un posto: un milione di copie, a ogni tasto. Eppure la virgola compare subito. Dove tiene il testo quel programma?
+@ Open a novel of a million characters in a word processor and add a comma on page one. If the text is a row of boxes, all the characters that follow must move by one place: a million copies, at every key. And yet the comma appears at once. Where does that program keep the text?
+:::
+Un programma è fatto di operazioni e di dati, e il modo di disporre i dati decide quali operazioni saranno facili. Scegliere una **struttura dati** significa scegliere che cosa si vuole fare spesso.
+@ A program is made of operations and data, and the way data are arranged decides which operations will be easy. Choosing a **data structure** means choosing what one wants to do often.
+
+# idea
+::: idea Lo scaffale e la caccia al tesoro ¦ The bookshelf and the treasure hunt
+Su uno scaffale numerato il libro $37$ si prende subito. Infilarne uno nuovo in terza posizione costringe a spingere avanti tutti gli altri. In una caccia al tesoro ogni biglietto dice dove si trova il prossimo: inserire una tappa vuol dire riscrivere un solo biglietto, e per arrivare alla tappa $37$ bisogna passare dalle prime trentasei.
+@ On a numbered bookshelf book $37$ is taken at once. Slipping a new one into third position forces all the others to be pushed on. In a treasure hunt every slip says where the next one is: inserting a stage means rewriting a single slip, and to get to stage $37$ one must go through the first thirty-six.
+:::
+Lo scaffale è l'**array**, la caccia al tesoro è la **lista concatenata**. Nessuna delle due è migliore: danno prezzi diversi a operazioni diverse.
+@ The bookshelf is the **array**, the treasure hunt is the **linked list**. Neither is better: they give different prices to different operations.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sullo scaffale basta uno sguardo per trovare un titolo. Un programma apre una casella alla volta: conoscere il **posto** e conoscere il **contenuto** sono cose diverse.
+@ On the shelf a glance is enough to find a title. A program opens one box at a time: knowing the **place** and knowing the **content** are different things.
+- I biglietti di una caccia al tesoro si leggono tutti con la stessa fatica. Nella memoria vera i dati vicini arrivano insieme, e la lista paga anche questo.
+@ The slips of a treasure hunt are all read with the same effort. In real memory neighbouring data arrive together, and the list pays for this too.
+
+# esperimento
+::: previsione Chi esce per primo ¦ Who leaves first
+In un contenitore entrano nell'ordine $A$, $B$, $C$. Una **pila** fa uscire sempre l'ultimo arrivato, una **coda** il primo. Se dopo un'uscita entra $D$ e poi si svuota tutto, in che ordine si esce dalla pila?
+@ $A$, $B$, $C$ enter a container in this order. A **stack** always lets out the last to arrive, a **queue** the first. If after one exit $D$ enters and then everything is emptied, in which order does one leave the stack?
+= ( ) $A,B,C,D$
+= (x) $C,D,B,A$
+= ( ) $C,B,A,D$
+= ( ) $D,C,B,A$
+>>> esito
+Esce $C$, l'ultimo. Entra $D$, che ora è l'ultimo ed esce subito dopo. Restano $B$ e $A$. Dalla coda si uscirebbe nell'ordine $A,B,C,D$, comunque si alternino entrate e uscite: la coda conserva l'ordine di arrivo.
+@ $C$, the last, leaves. $D$ enters, is now the last and leaves right after. $B$ and $A$ remain. From the queue one would leave in the order $A,B,C,D$, however entrances and exits alternate: the queue preserves the order of arrival.
+:::
+::: laboratorio programma
+{"scelte":[{"nome":"⟦le parentesi e la pila¦brackets and the stack⟧","codice":["⟦testo¦text⟧ = \"[a(b)c]\"","⟦chiude¦closes⟧ = {\")\": \"(\", \"]\": \"[\"}","⟦pila¦stack⟧ = []","for c in ⟦testo¦text⟧:","    if c in \"([\":","        ⟦pila¦stack⟧.append(c)","    elif c in ⟦chiude¦closes⟧:","        print(c, ⟦pila¦stack⟧.pop() == ⟦chiude¦closes⟧[c])","print(⟦pila¦stack⟧ == [])"]},{"nome":"⟦una coda che gira¦a turning queue⟧","codice":["⟦posti¦slots⟧ = [\"\", \"\", \"\", \"\"]","⟦testa¦head⟧ = 0","⟦quanti¦size⟧ = 0","for x in [\"A\", \"B\", \"C\", \"-\", \"-\", \"D\", \"E\"]:","    if x == \"-\":","        ⟦testa¦head⟧ = (⟦testa¦head⟧ + 1) % 4","        ⟦quanti¦size⟧ = ⟦quanti¦size⟧ - 1","    else:","        ⟦posti¦slots⟧[(⟦testa¦head⟧ + ⟦quanti¦size⟧) % 4] = x","        ⟦quanti¦size⟧ = ⟦quanti¦size⟧ + 1","print(⟦posti¦slots⟧[⟦testa¦head⟧], ⟦quanti¦size⟧)"]},{"nome":"⟦una lista di biglietti¦a list of slips⟧","codice":["⟦valore¦value⟧ = [\"A\", \"B\", \"C\", \"D\"]","⟦dopo¦after⟧ = [1, 2, -1, -1]","⟦dopo¦after⟧[3] = ⟦dopo¦after⟧[0]","⟦dopo¦after⟧[0] = 3","k = 0","while k >= 0:","    print(⟦valore¦value⟧[k])","    k = ⟦dopo¦after⟧[k]"]}]}
+---
+Nel secondo esempio dove finisce $E$? Quale casella contiene una lettera già uscita, e perché non dà fastidio? Nel terzo quante frecce sono cambiate per infilare $D$ dopo $A$?
+@ In the second example where does $E$ end up? Which box contains a letter that has already left, and why is it no trouble? In the third how many arrows changed to slip $D$ in after $A$?
+:::
+$E$ torna all'inizio della fila: la casella $0$ era libera, perché $A$ era uscita. La testa avanza e il resto della divisione la riporta indietro, così nessuno si sposta mai. Nella lista bastano due frecce, qualunque sia la lunghezza.
+@ $E$ goes back to the start of the row: box $0$ was free, because $A$ had left. The head moves forward and the remainder of the division brings it back, so nobody ever moves. In the list two arrows are enough, whatever the length.
+
+# formalismo
+::: definizione Struttura astratta e realizzazione ¦ Abstract structure and implementation
+Una **struttura astratta** è un elenco di operazioni con il loro significato. Una **pila** ha `metti` e `togli`, e `togli` restituisce l'ultimo elemento messo e ancora presente. Una **coda** restituisce il primo. Una **realizzazione** dice come sono disposti i dati in memoria e quanto costa ogni operazione.
+@ An **abstract structure** is a list of operations with their meaning. A **stack** has `push` and `pop`, and `pop` returns the last element pushed and still present. A **queue** returns the first. An **implementation** says how the data are arranged in memory and how much every operation costs.
+:::
+Un array di elementi larghi $w$ byte che comincia all'indirizzo $b$ mette l'elemento $i$ in $b+iw$: una moltiplicazione e una somma, qualunque sia $i$. Una lista concatenata conserva in ogni **nodo** un valore e l'indirizzo del nodo seguente.
+@ An array of elements $w$ bytes wide that starts at address $b$ puts element $i$ at $b+iw$: one multiplication and one addition, whatever $i$ is. A linked list keeps in every **node** a value and the address of the next node.
+::: lettura Inserire: spostare o ricucire ¦ Inserting: moving or restitching
+{{fig:inserire}}
+---
+$$\parte{s}{n-i\ \text{⟦spostamenti¦moves⟧}}\qquad\qquad\parte{r}{2\ \text{⟦frecce¦arrows⟧}}$$
+[s] $n-i$ : nell'array, tutti gli elementi dal posto $i$ in poi si spostano di una casella
+@ in the array, all the elements from place $i$ on move by one box
+[r] $2$ : nella lista cambiano la freccia del nodo prima e quella del nodo nuovo
+@ in the list the arrow of the node before and that of the new node change
+:::
+| Operazione | Array | Lista concatenata |
+@ | Operation | Array | Linked list |
+|---|---|---|
+| leggere l'elemento $i$ | $1$ | $i$ |
+@ | reading element $i$ | $1$ | $i$ |
+| inserire all'inizio | $n$ | $1$ |
+@ | inserting at the start | $n$ | $1$ |
+| inserire dopo un nodo già raggiunto | fino a $n$ | $1$ |
+@ | inserting after a node already reached | up to $n$ | $1$ |
+| aggiungere in fondo | $1$, quasi sempre | $1$, con un puntatore alla fine |
+@ | adding at the end | $1$, almost always | $1$, with a pointer to the end |
+| cercare un valore | $n$ | $n$ |
+@ | looking for a value | $n$ | $n$ |
+**La pila** si fa con un array: si mette e si toglie in fondo. **La coda** con un array fisso di $m$ caselle, usato in tondo: la testa sta in $t$, gli elementi sono $q$, il prossimo posto libero è
+@ **The stack** is made with an array: one pushes and pops at the end. **The queue** with a fixed array of $m$ boxes, used in a circle: the head is at $t$, the elements are $q$, the next free place is
+$$(t+q)\bmod m,\qquad q<m.$$
+::: legge Le parentesi si chiudono in ordine inverso ¦ Brackets close in reverse order
+Un testo ha le parentesi ben annidate se e solo se, leggendolo da sinistra, ogni parentesi aperta si mette in una pila, ogni chiusa trova in cima la sua compagna e la toglie, e alla fine la pila è vuota.
+@ A text has well-nested brackets if and only if, reading it from the left, every opening bracket is pushed on a stack, every closing one finds its companion on top and pops it, and at the end the stack is empty.
+:::
+La stessa pila serve a un browser per il tasto «indietro», a un programma di scrittura per «annulla», a un processore per ricordare da dove è stata chiamata una funzione. Una coda sta fra chi produce e chi consuma a ritmi diversi: stampanti, pacchetti di rete, clic del mouse.
+@ The same stack serves a browser for the "back" button, a word processor for "undo", a processor to remember where a function was called from. A queue lies between those who produce and those who consume at different rates: printers, network packets, mouse clicks.
+::: approfondimento Il buco nel testo ¦ The gap in the text
+Un programma di scrittura famoso fra i programmatori tiene il testo in un array con un **buco** nel punto in cui si sta scrivendo. Le lettere nuove riempiono il buco, e nessuno si sposta. Quando il cursore cambia posto, il buco si trasferisce, copiando il tratto di testo che ha scavalcato: chi scrive si muove poco, quindi le copie sono brevi. Altri programmi tengono due magazzini, il testo originale mai modificato e le aggiunte in fondo a un secondo elenco, e una lista di tratti: «da qui a qui dal primo, poi questi dal secondo». Aggiungere una virgola spezza un tratto in tre. Annullare significa rimettere la lista di prima, perché nessun carattere è mai stato cancellato. In tutti e due i casi l'idea è la stessa: osservare **dove** si lavora davvero, e rendere economico quel punto.
+@ A word processor famous among programmers keeps the text in an array with a **gap** at the point where one is writing. The new letters fill the gap, and nobody moves. When the cursor changes place, the gap is transferred, copying the stretch of text it has passed over: a writer moves little, so the copies are short. Other programs keep two stores, the original text never modified and the additions at the end of a second list, and a list of stretches: "from here to here from the first, then these from the second". Adding a comma splits a stretch into three. Undoing means putting back the list as it was, because no character has ever been erased. In both cases the idea is the same: observe **where** one really works, and make that point cheap.
+:::
+
+# esempi
+::: esempio Una calcolatrice con due pile ¦ A calculator with two stacks
+Calcola `3 4 + 2 *`, in cui ogni operatore segue i suoi numeri: un numero si mette sulla pila, un operatore toglie due numeri e mette il risultato. Poi scrivi così $(8-3)\cdot(2+5)$.
+@ Calculate `3 4 + 2 *`, in which every operator follows its numbers: a number is pushed on the stack, an operator pops two numbers and pushes the result. Then write $(8-3)\cdot(2+5)$ this way.
+**La prima.** Pila: $3$; $3,4$; `+` toglie $4$ e $3$, mette $7$; $7,2$; `*` mette $14$.
+@ **The first.** Stack: $3$; $3,4$; `+` pops $4$ and $3$, pushes $7$; $7,2$; `*` pushes $14$.
+**La seconda.** `8 3 - 2 5 + *`. Pila: $8,3\to5$; $5,2,5\to5,7$; $\to35$. L'ordine conta: chi esce per primo è il **secondo** operando, e $8-3$ è diverso da $3-8$.
+@ **The second.** `8 3 - 2 5 + *`. Stack: $8,3\to5$; $5,2,5\to5,7$; $\to35$. The order matters: the first to leave is the **second** operand, and $8-3$ differs from $3-8$.
+**Il vantaggio.** Le parentesi sono sparite. Molti compilatori traducono le espressioni proprio in questa forma.
+@ **The advantage.** The brackets have disappeared. Many compilers translate expressions into exactly this form.
+:::
+::: esempio Una sala d'attesa rotonda ¦ A round waiting room
+Una coda usa un array di $5$ caselle, con testa $t=3$ e $q=4$ elementi. Dove sono gli elementi? Dove entra il prossimo? E dopo un'uscita?
+@ A queue uses an array of $5$ boxes, with head $t=3$ and $q=4$ elements. Where are the elements? Where does the next one enter? And after an exit?
+**Occupate.** $3,4,0,1$: la fila continua dall'inizio.
+@ **Occupied.** $3,4,0,1$: the row continues from the start.
+**Il prossimo.** $(3+4)\bmod5=2$. Poi $q=5=m$: la coda è piena.
+@ **The next.** $(3+4)\bmod5=2$. Then $q=5=m$: the queue is full.
+**Dopo un'uscita.** $t=4$, $q=4$, e il posto libero è $(4+4)\bmod5=3$, quello appena lasciato.
+@ **After an exit.** $t=4$, $q=4$, and the free place is $(4+4)\bmod5=3$, the one just left.
+:::
+Il programma controlla le parentesi di frammenti di codice, spiegando dove si rompono, e misura quante caselle si spostano scrivendo in mezzo a un testo, con un array semplice e con un array che ha un buco.
+@ The program checks the brackets of fragments of code, explaining where they break, and measures how many boxes move when writing in the middle of a text, with a simple array and with an array that has a gap.
+```python Parentesi e buchi ¦ Brackets and gaps
+def ⟦parentesi¦brackets⟧(⟦testo¦text⟧):
+    ⟦chiude¦closes⟧, ⟦pila¦stack⟧ = {")": "(", "]": "[", "}": "{"}, []
+    for k, c in enumerate(⟦testo¦text⟧):
+        if c in "([{":
+            ⟦pila¦stack⟧.append((c, k))
+        elif c in ⟦chiude¦closes⟧:
+            if not ⟦pila¦stack⟧ or ⟦pila¦stack⟧.pop()[0] != ⟦chiude¦closes⟧[c]:
+                return f"⟦{c} al posto {k} è di troppo¦{c} at place {k} is out of place⟧"
+    return f"⟦{pila[-1][0]} al posto {pila[-1][1]} resta aperta¦{stack[-1][0]} at place {stack[-1][1]} stays open⟧" if ⟦pila¦stack⟧ else "⟦in ordine¦in order⟧"
+
+for t in ("f(a[i], {b: 1})", "(a[i)]", "g((x)"):
+    print(t.ljust(16), ⟦parentesi¦brackets⟧(t))
+
+def ⟦spostamenti¦moves⟧(⟦lungo¦length⟧, ⟦colpi¦keys⟧):
+    """⟦colpi: posti in cui si scrive una lettera, uno dopo l'altro¦keys: places where a letter is typed, one after the other⟧"""
+    ⟦semplice¦simple⟧ = ⟦buco¦gap⟧ = 0
+    ⟦dove¦where⟧ = ⟦lungo¦length⟧
+    for p in ⟦colpi¦keys⟧:
+        ⟦semplice¦simple⟧ += ⟦lungo¦length⟧ - p
+        ⟦buco¦gap⟧ += abs(p - ⟦dove¦where⟧)
+        ⟦lungo¦length⟧, ⟦dove¦where⟧ = ⟦lungo¦length⟧ + 1, p + 1
+    return ⟦semplice¦simple⟧, ⟦buco¦gap⟧
+
+⟦frase¦phrase⟧ = [500 + k for k in range(200)] + [90_000 + k for k in range(200)]
+print(⟦spostamenti¦moves⟧(1_000_000, ⟦frase¦phrase⟧))
+>>> uscita
+⟦f(a[i], {b: 1})  in ordine¦f(a[i], {b: 1})  in order⟧
+⟦(a[i)]           ) al posto 4 è di troppo¦(a[i)]           ) at place 4 is out of place⟧
+⟦g((x)            ( al posto 1 resta aperta¦g((x)            ( at place 1 stays open⟧
+(381940000, 1088800)
+```
+Scrivendo quattrocento lettere in due punti di un romanzo, l'array semplice sposta quasi quattrocento milioni di caratteri, quello con il buco poco più di un milione: tutti per arrivare al primo punto e per cambiare posto, nessuno per scrivere.
+@ Writing four hundred letters at two points of a novel, the simple array moves almost four hundred million characters, the one with the gap a little more than a million: all to get to the first point and to change place, none for the writing.
+
+# errori
+::: errore Dire che la lista inserisce sempre in un passo ¦ Saying that the list always inserts in one step
+Inserire costa un passo **se si è già lì**. Trovare il posto camminando dalla testa ne costa $i$. Una lista conviene quando chi inserisce è già arrivato, per esempio mentre la percorre.
+@ Inserting costs one step **if one is already there**. Finding the place by walking from the head costs $i$. A list pays when whoever inserts has already arrived, for example while going through it.
+:::
+::: errore Togliere dalla testa di un array ¦ Removing from the head of an array
+In Python `v.pop(0)` sposta tutti gli altri elementi. Una coda fatta così, svuotata per intero, costa circa $\tfrac{n^2}2$ spostamenti. Si usa `collections.deque`, che toglie da tutte e due le estremità in un passo.
+@ In Python `v.pop(0)` moves all the other elements. A queue made this way, emptied completely, costs about $\tfrac{n^2}2$ moves. We use `collections.deque`, which removes from both ends in one step.
+:::
+::: errore Perdere il filo ¦ Losing the thread
+Per inserire un nodo si scrive **prima** la freccia del nodo nuovo, poi quella del precedente. Invertendo i due passi l'indirizzo del resto della lista è cancellato, e tutto ciò che seguiva è irraggiungibile.
+@ To insert a node one writes the arrow of the new node **first**, then that of the previous one. Inverting the two steps erases the address of the rest of the list, and all that followed is unreachable.
+:::
+
+# esercizi
+::: esercizio Seguire una pila ¦ Following a stack [base]
+Si esegue: metti $1$, metti $2$, togli, metti $3$, metti $4$, togli, togli. Che cosa esce, nell'ordine, e che cosa resta? E con una coda?
+@ We run: push $1$, push $2$, pop, push $3$, push $4$, pop, pop. What comes out, in order, and what remains? And with a queue?
+>>> soluzione
+**La pila.** Escono $2,4,3$. Resta $1$.
+@ **The stack.** Out come $2,4,3$. $1$ remains.
+---
+**La coda.** Escono $1,2,3$. Resta $4$.
+@ **The queue.** Out come $1,2,3$. $4$ remains.
+:::
+::: esercizio Un indirizzo da calcolare ¦ An address to calculate [base]
+Un array di interi da $4$ byte comincia all'indirizzo $2000$. Dove sta l'elemento $25$? Una tabella di $10$ colonne, scritta riga dopo riga nello stesso modo, dove mette l'elemento della riga $3$ e colonna $7$?
+@ An array of $4$-byte integers starts at address $2000$. Where is element $25$? A table with $10$ columns, written row after row in the same way, where does it put the element of row $3$ and column $7$?
+>>> soluzione
+**L'array.** $2000+25\cdot4=2100$.
+@ **The array.** $2000+25\cdot4=2100$.
+---
+**La tabella.** Prima ci sono $3$ righe da $10$ e $7$ elementi: posto $37$, indirizzo $2000+148=2148$. Si conta da zero.
+@ **The table.** Before it there are $3$ rows of $10$ and $7$ elements: place $37$, address $2000+148=2148$. We count from zero.
+:::
+::: esercizio Una coda con due pile ¦ A queue with two stacks [medio]
+Hai due pile, `entrata` e `uscita`. Chi arriva si mette in `entrata`. Per far uscire: se `uscita` è vuota vi si rovescia tutta `entrata`, poi si toglie da `uscita`. Perché l'ordine è quello di una coda? Quanti movimenti fa in tutto ogni elemento?
+@ You have two stacks, `in` and `out`. Whoever arrives is pushed on `in`. To let someone out: if `out` is empty the whole of `in` is poured into it, then we pop from `out`. Why is the order that of a queue? How many moves does every element make in all?
+>>> soluzione
+**L'ordine.** Rovesciare una pila ne inverte l'ordine: in cima a `uscita` finisce il più vecchio. Finché `uscita` ha elementi, sono tutti arrivati prima di quelli in `entrata`.
+@ **The order.** Pouring a stack inverts its order: the oldest ends up on top of `out`. As long as `out` has elements, they all arrived before those in `in`.
+---
+**I movimenti.** Ognuno entra in `entrata`, ne esce, entra in `uscita`, ne esce: quattro al più.
+@ **The moves.** Everyone enters `in`, leaves it, enters `out`, leaves it: four at most.
+---
+**Il costo.** Una singola uscita può costare molto, se tocca rovesciare. Su $n$ elementi il totale è al più $4n$: in media un numero fisso per operazione.
+@ **The cost.** A single exit can cost a lot, if we must pour. Over $n$ elements the total is at most $4n$: on average a fixed number per operation.
+:::
+::: esercizio Rovesciare una lista ¦ Reversing a list [medio]
+Una lista concatenata $A\to B\to C\to D$ va rovesciata cambiando soltanto le frecce, in una passata. Quali tre nomi servono? Scrivi l'invariante e segui i passi.
+@ A linked list $A\to B\to C\to D$ must be reversed by changing only the arrows, in one pass. Which three names are needed? Write the invariant and follow the steps.
+>>> soluzione
+**I nomi.** `fatto`, la testa della parte già rovesciata; `ora`, il primo nodo ancora da trattare; `poi`, il suo successore, salvato prima di cambiare la freccia.
+@ **The names.** `done`, the head of the part already reversed; `now`, the first node still to be treated; `next`, its successor, saved before changing the arrow.
+---
+**L'invariante.** Partendo da `fatto` si leggono, al contrario, i nodi già visitati; partendo da `ora` si legge il resto, intatto.
+@ **The invariant.** Starting from `done` we read, backwards, the nodes already visited; starting from `now` we read the rest, untouched.
+---
+**I passi.** `fatto`: vuoto, $A$, $B\to A$, $C\to B\to A$, $D\to C\to B\to A$. `ora` arriva alla fine e `fatto` è la risposta. Quattro giri, memoria fissa.
+@ **The steps.** `done`: empty, $A$, $B\to A$, $C\to B\to A$, $D\to C\to B\to A$. `now` gets to the end and `done` is the answer. Four rounds, fixed memory.
+:::
+::: esercizio Quali ordini può dare una pila ¦ Which orders a stack can give [avanzato]
+I vagoni $1,2,3$ entrano in quest'ordine in un binario morto, e possono uscire in qualunque momento, l'ultimo entrato per primo. Quali ordini d'uscita sono possibili? Dimostra che con $n$ vagoni è impossibile che escano $c$, poi $a$, poi $b$ con $a<b<c$. Quanti ordini restano per $n=4$?
+@ Wagons $1,2,3$ enter a dead-end track in this order, and may leave at any time, the last in first. Which exit orders are possible? Prove that with $n$ wagons it is impossible that $c$, then $a$, then $b$ leave with $a<b<c$. How many orders remain for $n=4$?
+>>> soluzione
+**Tre vagoni.** $123$, $132$, $213$, $231$, $321$: cinque su sei. Manca $312$.
+@ **Three wagons.** $123$, $132$, $213$, $231$, $321$: five out of six. $312$ is missing.
+---
+**L'impossibilità.** Quando esce $c$, sono già entrati $a$ e $b$, che hanno numeri minori, e nessuno dei due è uscito. Nella pila $b$ è entrato dopo $a$, quindi sta sopra: $b$ esce prima di $a$. L'ordine $c,a,b$ è escluso. $\square$
+@ **The impossibility.** When $c$ leaves, $a$ and $b$, which have smaller numbers, have already entered, and neither has left. In the stack $b$ entered after $a$, so it lies above: $b$ leaves before $a$. The order $c,a,b$ is excluded. $\square$
+---
+**Quanti.** Se il vagone $1$ esce al posto $k$, prima di lui sono usciti $2,\dots,k$ in uno degli ordini di $k-1$ vagoni, dopo gli altri $n-k$: $C_n=\sum_{k=1}^nC_{k-1}C_{n-k}$. Con $C_0=1$: $1,2,5$ e $C_4=5+2+2+5=14$ su $24$. Sono gli stessi numeri che contano le parentesi ben annidate, perché «entra» è una parentesi aperta ed «esce» una chiusa.
+@ **How many.** If wagon $1$ leaves in place $k$, before it $2,\dots,k$ have left in one of the orders of $k-1$ wagons, after it the other $n-k$: $C_n=\sum_{k=1}^nC_{k-1}C_{n-k}$. With $C_0=1$: $1,2,5$ and $C_4=5+2+2+5=14$ out of $24$. They are the same numbers that count well-nested brackets, because "enters" is an opening bracket and "leaves" a closing one.
+:::
+
+# domande
+::: domanda Leggere a caso ¦ Reading at random
+Un programma legge milioni di volte «l'elemento numero $i$», con $i$ scelto a caso, senza inserire mai nulla. Quale struttura conviene?
+@ A program reads millions of times "element number $i$", with $i$ chosen at random, and never inserts anything. Which structure pays?
+( ) La lista concatenata. | Ogni lettura percorrerebbe in media metà della lista.
+@ The linked list. | Every reading would go through half the list on average.
+( ) La pila. | Mostra soltanto l'ultimo elemento.
+@ The stack. | It shows only the last element.
+(x) L'array. | L'indirizzo si calcola con una moltiplicazione e una somma.
+@ The array. | The address is calculated with a multiplication and an addition.
+:::
+::: domanda Il tasto «annulla» ¦ The "undo" button
+Quale struttura serve al comando «annulla» di un programma di disegno?
+@ Which structure is needed by the "undo" command of a drawing program?
+( ) Una coda: si annullano le operazioni nell'ordine in cui sono state fatte. | Si annullerebbe per prima la più vecchia.
+@ A queue: the operations are undone in the order in which they were made. | The oldest would be undone first.
+( ) Un array ordinato per importanza. | L'importanza qui è indifferente: conta il tempo.
+@ An array sorted by importance. | Importance makes no difference here: time matters.
+(x) Una pila: si annulla prima l'ultima operazione. | L'ultima arrivata è la prima a uscire.
+@ A stack: the last operation is undone first. | The last to arrive is the first to leave.
+:::
+::: domanda Una coda in tondo ¦ A queue in a circle
+Una coda usa $8$ caselle, la testa è in $6$ e gli elementi sono $3$. Dove entra il prossimo?
+@ A queue uses $8$ boxes, the head is at $6$ and there are $3$ elements. Where does the next one enter?
+(x) Nella casella $1$. | $(6+3)\bmod8=1$: le occupate sono $6,7,0$.
+@ In box $1$. | $(6+3)\bmod8=1$: the occupied ones are $6,7,0$.
+( ) Da nessuna parte: la coda è piena. | Ci sono tre elementi su otto posti.
+@ Nowhere: the queue is full. | There are three elements in eight places.
+( ) Nella casella $9$. | Le caselle vanno da $0$ a $7$.
+@ In box $9$. | The boxes go from $0$ to $7$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una struttura dati fissa il prezzo di ogni operazione.
+@ A data structure fixes the price of every operation.
+- L'array calcola l'indirizzo e paga gli inserimenti; la lista ricuce due frecce e paga le letture.
+@ The array calculates the address and pays for insertions; the list restitches two arrows and pays for readings.
+- La pila restituisce l'ultimo arrivato, la coda il primo.
+@ The stack returns the last to arrive, the queue the first.
+- Un array usato in tondo fa una coda senza spostare nessuno.
+@ An array used in a circle makes a queue without moving anybody.
+:::
+**Prima di questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3). Il prezzo dei salti in memoria è misurato in [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+@ **Before this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3). The price of jumps in memory is measured in [When memory sets the pace](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [La casella si calcola](unit:strutture-dati-2).
+@ **After this lesson**: [The box is calculated](unit:strutture-dati-2).
+**Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 1, il capitolo sulle strutture di informazione; R. Sedgewick e K. Wayne, *Algorithms*, le sezioni su pile e code.
+@ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 1, the chapter on information structures; R. Sedgewick and K. Wayne, *Algorithms*, the sections on stacks and queues.

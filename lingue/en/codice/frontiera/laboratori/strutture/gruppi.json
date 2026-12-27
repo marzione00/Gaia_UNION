@@ -1,0 +1,20 @@
+{
+ "Chi sta con chi": "Who is with whom",
+ "AB": null,
+ "CD": null,
+ "AC": null,
+ "EF": null,
+ "GH": null,
+ "EG": null,
+ "AE": null,
+ "Legami aggiunti": "Links added",
+ "il più piccolo va sotto": "the smaller goes below",
+ "chi risale accorcia": "climbing shortens the path",
+ "!gruppi": "groups",
+ "piani dell’albero più alto": "levels of the tallest tree",
+ "passi per risalire, nel caso peggiore": "steps to climb, in the worst case",
+ "All’inizio ognuno sta da solo, e indica sé stesso.": "At the beginning everyone is alone, and points to itself.",
+ "{0} e {1} risalgono a due cime diverse: una va sotto l’altra, e i due gruppi diventano uno.": "{0} and {1} climb to two different tops: one goes below the other, and the two groups become one.",
+ "{0} e {1} risalgono alla stessa cima: stavano già insieme, e il legame è superfluo.": "{0} and {1} climb to the same top: they were already together, and the link is superfluous.",
+ "nuovo": null
+}

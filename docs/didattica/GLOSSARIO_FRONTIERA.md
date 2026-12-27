@@ -246,6 +246,46 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | transazione, conferma, annullamento | transaction, commit, rollback |
 | lucchetto, versione, fotografia | lock, version, snapshot |
 
+### Algoritmi
+
+| Italiano | Inglese |
+|---|---|
+| nome, valore, stato | name, value, state |
+| giro (di un ciclo) | round |
+| precondizione, postcondizione | precondition, postcondition |
+| variante (di un ciclo) | variant |
+| funzione pura, contratto | pure function, contract |
+| interpretare, convalidare (un testo) | to parse, to validate |
+| dogana (all'ingresso dei dati) | customs post |
+| lista concatenata, freccia | linked list, arrow |
+| pila, coda | stack, queue |
+| tabella hash, carico, scontro | hash table, load, collision |
+| con le liste, con i vicini | with lists, with neighbours |
+| albero di ricerca, rotazione | search tree, rotation |
+| mucchio | heap |
+| unisci e trova | union-find |
+| albero di prefissi | prefix tree |
+| ordinamento per selezione, per inserimento | selection sort, insertion sort |
+| ordinamento per fusione, rapido | merge sort, quicksort |
+| ordinamento per conteggio, per cifre | counting sort, radix sort |
+| inversione (in una fila) | inversion |
+| perno, partizione | pivot, partition |
+| ordinamento stabile | stable sort |
+| albero di decisione | decision tree |
+| indice inverso | inverted index |
+| limite dal basso | limit from below; in un titolo, lower bound |
+| costo nel caso peggiore, medio | worst-case, average cost |
+| costo ammortizzato | amortised cost |
+| teorema principale | master theorem |
+| algoritmo goloso, scambio | greedy algorithm, exchange |
+| impegno (da scegliere) | engagement |
+| programmazione dinamica, sottoproblema | dynamic programming, subproblem |
+| zaino, capienza | knapsack, capacity |
+| arco, ordine topologico | edge, topological order |
+| flusso, taglio | flow, cut |
+| approssimazione, euristica | approximation, heuristic |
+| potatura | pruning |
+
 ## Quantum
 
 | Italiano | Inglese |

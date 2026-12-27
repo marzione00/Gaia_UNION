@@ -1,6 +1,7 @@
 """I laboratori della frontiera: ognuno si apre, dà i numeri noti e risponde ai comandi. Una funzione per laboratorio."""
 
 from .banco import banco, dopo, fine
+from .laboratori_algoritmi import TUTTI as SUGLI_ALGORITMI
 from .laboratori_sistemi import TUTTI as SUI_SISTEMI
 from .visita import TESTO, punto
 
@@ -580,4 +581,5 @@ TUTTI = [
     gruppi,
     grafi,
     *SUI_SISTEMI,
+    *SUGLI_ALGORITMI,
 ]
