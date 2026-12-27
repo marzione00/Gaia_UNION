@@ -11,6 +11,7 @@ from . import (  # noqa: F401
     probabilita,
     sistemi,
     software,
+    statistica,
     teorica,
 )
 from .base import FIGURE
