@@ -1,0 +1,282 @@
+unit: serie-temporali-4
+titolo: Correlazioni di fantasia ¦ Imaginary correlations
+sottotitolo: Due serie che vagano trovano quasi sempre qualcosa in comune ¦ Two wandering series almost always find something in common
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Matrimoni in chiesa e mortalità ¦ Church weddings and mortality
+Fra il $1866$ e il $1911$, in Inghilterra e Galles, la quota di matrimoni celebrati nella Chiesa anglicana e il tasso di mortalità ebbero una correlazione di $0{,}95$. Quarantasei anni di dati, un legame quasi perfetto. Per vivere più a lungo conviene sposarsi altrove?
+@ Between $1866$ and $1911$, in England and Wales, the share of marriages celebrated in the Church of England and the mortality rate had a correlation of $0.95$. Forty-six years of data, an almost perfect link. To live longer is it better to marry elsewhere?
+:::
+L'esempio è di George Udny Yule, che nel $1926$ lo presentò ai colleghi con una domanda: perché otteniamo a volte correlazioni assurde fra serie temporali? «Sono entrambe calate» è metà della risposta. L'altra metà è più sorprendente: anche serie prive di qualunque tendenza, nate da dadi diversi, mostrano di continuo correlazioni forti, purché ognuna ricordi il proprio passato.
+@ The example is by George Udny Yule, who in $1926$ presented it to his colleagues with a question: why do we sometimes get absurd correlations between time series? “Both have fallen” is half of the answer. The other half is more surprising: even series without any trend, born of different dice, continually show strong correlations, provided each remembers its own past.
+
+# idea
+::: idea Due escursionisti che non si conoscono ¦ Two hikers who do not know each other
+Due persone passeggiano a caso su due montagne diverse. Dopo cento passi ognuna si trova lontana dal punto di partenza, più in alto o più in basso. Se per caso entrambe sono salite, i loro percorsi si somigliano per tutta la durata: un'unica coincidenza, la direzione, viene contata cento volte. La correlazione crede di avere cento prove e ne ha una o due.
+@ Two people walk at random on two different mountains. After a hundred steps each is far from the starting point, higher or lower. If by chance both have climbed, their paths resemble each other for the whole duration: a single coincidence, the direction, is counted a hundred times. The correlation believes it has a hundred proofs and has one or two.
+:::
+Confrontare i **passi** al posto delle quote cambia tutto. A ogni passo la coincidenza si ripresenta da capo, e in cento passi le concordanze casuali si compensano.
+@ Comparing the **steps** in place of the heights changes everything. At every step the coincidence starts afresh, and in a hundred steps the chance agreements balance out.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sulla montagna c'è una cima, e prima o poi si smette di salire. Una passeggiata a caso può allontanarsi quanto vuole.
+@ On the mountain there is a summit, and sooner or later we stop climbing. A random walk can move away as far as it likes.
+- Due escursionisti legati da una corda lunga si muovono in modo diverso passo per passo e restano comunque vicini. Alcune serie sono così, e guardare soltanto i passi nasconderebbe la corda.
+@ Two hikers tied by a long rope move differently step by step and still stay close. Some series are like this, and looking only at the steps would hide the rope.
+
+# esperimento
+::: previsione Coppie senza legame ¦ Pairs without a link
+Si generano migliaia di coppie di passeggiate a caso indipendenti, di cento passi. In quante la correlazione risulta «significativa» al $5\%$, con la formula solita?
+@ Thousands of pairs of independent random walks of a hundred steps are generated. In how many does the correlation turn out “significant” at $5\%$, with the usual formula?
+( ) Circa il $5\%$.
+@ About $5\%$.
+( ) Circa il $20\%$.
+@ About $20\%$.
+( ) Circa la metà.
+@ About half.
+(x) Circa tre su quattro.
+@ About three out of four.
+>>> esito
+Il $76\%$. In quattro casi su dieci la correlazione supera $0{,}5$ in valore assoluto. Allungare le serie peggiora le cose: con trecento passi i falsi allarmi salgono all'$86\%$, perché la formula crede di avere sempre più prove. Calcolata sulle variazioni, la quota torna al $5\%$.
+@ $76\%$. In four cases out of ten the correlation exceeds $0.5$ in absolute value. Lengthening the series makes things worse: with three hundred steps the false alarms rise to $86\%$, because the formula believes it has more and more proofs. Calculated on the changes, the share returns to $5\%$.
+:::
+::: laboratorio serie
+{"vista":"vaganti","memoria":1,"n":100,"variazioni":false,"quale":0}
+---
+Scorri le coppie: quante ti convincerebbero, viste su un giornale? Poi abbassa la memoria a $0{,}9$ e a $0{,}5$ e guarda l'istogramma delle correlazioni stringersi. Infine passa alle variazioni.
+@ Scroll through the pairs: how many would convince you, seen in a newspaper? Then lower the memory to $0.9$ and to $0.5$ and watch the histogram of the correlations narrow. Finally switch to the changes.
+:::
+Il problema riguarda ogni serie con memoria, in misura diversa. Con $\varphi=0{,}5$ i falsi allarmi sono il $13\%$, con $0{,}8$ il $36\%$, con $0{,}9$ la metà.
+@ The problem concerns every series with memory, to a different extent. With $\varphi=0.5$ the false alarms are $13\%$, with $0.8$ $36\%$, with $0.9$ half.
+
+# formalismo
+La formula dell'errore di una correlazione, circa $\tfrac1{\sqrt n}$, vale per $n$ coppie indipendenti. Per due serie stazionarie, scollegate fra loro, con autocorrelazioni $\rho_h$ e $\rho'_h$, la varianza della correlazione campionaria è circa
+@ The formula for the error of a correlation, about $\tfrac1{\sqrt n}$, holds for $n$ independent pairs. For two stationary series, unconnected with each other, with autocorrelations $\rho_h$ and $\rho'_h$, the variance of the sample correlation is about
+= $$\frac1n\Big(1+2\sum_{h\ge1}\rho_h\,\rho'_h\Big),\qquad n_{\text{eff}}=n\,\frac{1-\varphi\varphi'}{1+\varphi\varphi'}$$
+dove la seconda formula riguarda due autoregressioni. Se una delle due è puro rumore, il prodotto è zero e la formula solita va bene: per creare correlazioni di fantasia servono **due** memorie.
+@ where the second formula concerns two autoregressions. If one of the two is pure noise, the product is zero and the usual formula is fine: to create imaginary correlations **two** memories are needed.
+::: legge Le variazioni ¦ The changes
+Siano $x_t$ e $y_t$ due passeggiate indipendenti. La correlazione fra $\Delta x_t=x_t-x_{t-1}$ e $\Delta y_t=y_t-y_{t-1}$ tende a zero al crescere di $n$. Quella fra $x_t$ e $y_t$ non tende a nessun numero: resta sparsa fra $-1$ e $1$, per quanto lunga sia la serie.
+@ Let $x_t$ and $y_t$ be two independent walks. The correlation between $\Delta x_t=x_t-x_{t-1}$ and $\Delta y_t=y_t-y_{t-1}$ tends to zero as $n$ grows. That between $x_t$ and $y_t$ tends to no number: it stays scattered between $-1$ and $1$, however long the series.
+:::
+::: lettura Gli stessi dati, due domande ¦ The same data, two questions
+{{fig:passeggiate}}
+---
+$$\parte{v}{r(x_t,\,y_t)=0{,}85}\qquad\parte{d}{r(\Delta x_t,\,\Delta y_t)=-0{,}03}$$
+[v] $x_t,\ y_t$ : due passeggiate di ottanta passi nate da numeri casuali diversi; sono salite entrambe
+@ two walks of eighty steps born of different random numbers; both have climbed
+[d] $\Delta x_t,\ \Delta y_t$ : i loro passi: nessuna traccia di legame
+@ their steps: no trace of a link
+:::
+| Situazione | Che cosa fare |
+@ | Situation | What to do |
+|---|---|
+| due tendenze | toglierle, o correlare le variazioni |
+@ | two trends | remove them, or correlate the changes |
+| la stessa stagione in entrambe | destagionalizzare, o confrontare con un anno prima |
+@ | the same season in both | adjust, or compare with a year before |
+| memoria senza tendenza | usare $n_{\text{eff}}$, o ripescare a blocchi |
+@ | memory without trend | use $n_{\text{eff}}$, or resample in blocks |
+| due serie che vagano e restano vicine | verificare che la loro distanza sia stazionaria |
+@ | two wandering series that stay close | check that their distance is stationary |
+| un legame con ritardo | correlare $x_{t-h}$ con $y_t$, dichiarando quanti ritardi si provano |
+@ | a link with a delay | correlate $x_{t-h}$ with $y_t$, declaring how many delays are tried |
+Superati questi controlli, resta la domanda di sempre: una correlazione vera può venire da una [causa comune](unit:variabili-congiunte-4).
+@ Once these checks are passed, the usual question remains: a true correlation may come from a [common cause](unit:variabili-congiunte-4).
+::: approfondimento La regressione che convinceva tutti ¦ The regression that convinced everyone
+L'avviso di Yule fu dimenticato. Per decenni gli economisti pubblicarono regressioni fra serie in crescita, con $R^2$ vicini a uno. Nel $1974$ Clive Granger e Paul Newbold rifecero l'esperimento con il calcolatore: presero passeggiate a caso indipendenti, le misero in regressione l'una sull'altra, e trovarono un legame «significativo» in tre casi su quattro. Suggerirono un campanello d'allarme: un $R^2$ altissimo accompagnato da residui con forte memoria. Granger capì anche il rovescio della medaglia, cioè come riconoscere due serie che vagano legate da una corda, e per questo ebbe il premio Nobel per l'economia nel $2003$.
+@ Yule's warning was forgotten. For decades economists published regressions between growing series, with $R^2$ close to one. In $1974$ Clive Granger and Paul Newbold redid the experiment with the computer: they took independent random walks, regressed one on the other, and found a “significant” link in three cases out of four. They suggested an alarm bell: a very high $R^2$ accompanied by residuals with strong memory. Granger also understood the other side of the coin, that is how to recognise two wandering series tied by a rope, and for this he had the Nobel prize for economics in $2003$.
+:::
+
+# dimostrazione
+**Due tendenze bastano.** Sia $x_t=at+\varepsilon_t$ e $y_t=bt+\eta_t$, con $a,b>0$ e rumori indipendenti di varianza $\sigma^2$ e $\tau^2$. La varianza di $t$ su $n$ istanti è $V=\tfrac{n^2-1}{12}$. Per $n$ grande la covarianza campionaria è vicina a $abV$ e le varianze a $a^2V+\sigma^2$ e $b^2V+\tau^2$, quindi
+@ **Two trends are enough.** Let $x_t=at+\varepsilon_t$ and $y_t=bt+\eta_t$, with $a,b>0$ and independent noises of variance $\sigma^2$ and $\tau^2$. The variance of $t$ over $n$ instants is $V=\tfrac{n^2-1}{12}$. For large $n$ the sample covariance is close to $abV$ and the variances to $a^2V+\sigma^2$ and $b^2V+\tau^2$, so
+= $$r\approx\frac1{\sqrt{\left(1+\frac{\sigma^2}{a^2V}\right)\left(1+\frac{\tau^2}{b^2V}\right)}}\longrightarrow 1.$$
+La correlazione tende a uno per qualunque coppia di serie in crescita, perché $V$ cresce come $n^2$ e il rumore resta quello. $\square$
+@ The correlation tends to one for any pair of growing series, because $V$ grows like $n^2$ and the noise stays the same. $\square$
+**Le variazioni di due passeggiate.** $\Delta x_t=\varepsilon_t$ e $\Delta y_t=\eta_t$ sono indipendenti fra loro e nel tempo: è il caso delle coppie indipendenti, con correlazione campionaria di deviazione circa $\tfrac1{\sqrt n}$. $\square$
+@ **The changes of two walks.** $\Delta x_t=\varepsilon_t$ and $\Delta y_t=\eta_t$ are independent of each other and in time: it is the case of independent pairs, with sample correlation of standard deviation about $\tfrac1{\sqrt n}$. $\square$
+**Perché i valori restano sparsi.** Dividendo il tempo per $n$ e le quote per $\sqrt n$, una passeggiata lunga assomiglia a una curva casuale continua, la cui forma ha la stessa legge per ogni $n$. La correlazione ignora le scale, quindi la sua legge si stabilizza invece di concentrarsi: raccogliere più passi ingrandisce il disegno e lascia intatto il dubbio. $\square$
+@ **Why the values stay scattered.** Dividing the time by $n$ and the heights by $\sqrt n$, a long walk resembles a continuous random curve, whose shape has the same law for every $n$. The correlation ignores the scales, so its law stabilises instead of concentrating: collecting more steps enlarges the drawing and leaves the doubt intact. $\square$
+
+# esempi
+::: esempio Salgono insieme, si muovono al contrario ¦ They rise together, they move in opposite ways
+$x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei valori e quella delle variazioni.
+@ $x$ is $10,12,15,19$ and $z$ is $50,55,59,62$. Calculate the correlation of the values and that of the changes.
+**I valori.** Scarti $-4,-2,1,5$ e $-6{,}5;\,-1{,}5;\ 2{,}5;\ 5{,}5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0{,}97$.
+@ **The values.** Deviations $-4,-2,1,5$ and $-6.5;\,-1.5;\ 2.5;\ 5.5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0.97$.
+**Le variazioni.** $2,3,4$ e $5,4,3$: $r=-1$.
+@ **The changes.** $2,3,4$ and $5,4,3$: $r=-1$.
+**La lettura.** Quando $x$ accelera $z$ rallenta. Le due correlazioni rispondono a domande diverse, ed entrambe sono giuste.
+@ **The reading.** When $x$ accelerates $z$ slows down. The two correlations answer different questions, and both are right.
+:::
+::: esempio Quanto deve essere alta ¦ How high it must be
+Due serie giornaliere di cento valori hanno entrambe $\varphi=0{,}9$ e correlazione $0{,}45$. È un indizio?
+@ Two daily series of a hundred values both have $\varphi=0.9$ and correlation $0.45$. Is it a clue?
+**Ingenuo.** La soglia al $5\%$ sarebbe $\tfrac{1{,}96}{10}\approx 0{,}20$: legame evidente.
+@ **Naive.** The threshold at $5\%$ would be $\tfrac{1.96}{10}\approx 0.20$: evident link.
+**Corretto.** $\varphi\varphi'=0{,}81$ e $n_{\text{eff}}=100\cdot\tfrac{0{,}19}{1{,}81}\approx 10{,}5$. La soglia diventa $\tfrac{1{,}96}{\sqrt{10{,}5}}\approx 0{,}60$.
+@ **Corrected.** $\varphi\varphi'=0.81$ and $n_{\text{eff}}=100\cdot\tfrac{0.19}{1.81}\approx 10.5$. The threshold becomes $\tfrac{1.96}{\sqrt{10.5}}\approx 0.60$.
+**La lettura.** $0{,}45$ è un valore che due serie scollegate raggiungono spesso.
+@ **The reading.** $0.45$ is a value that two unconnected series often reach.
+:::
+Il programma conta le correlazioni di fantasia, sui valori e sulle variazioni, per serie sempre più lunghe.
+@ The program counts the imaginary correlations, on the values and on the changes, for longer and longer series.
+```python Tre su quattro ¦ Three out of four
+import random
+from math import sqrt
+
+def r(a, b):
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    ab = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    return ab / sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
+
+random.seed(17)
+for n in (25, 100, 400):
+    ⟦valori¦values⟧ = ⟦passi¦steps⟧ = 0
+    for _ in range(1000):
+        da = [random.gauss(0, 1) for _ in range(n)]
+        db = [random.gauss(0, 1) for _ in range(n)]
+        a, b = [0.0], [0.0]
+        for u, v in zip(da, db):
+            a.append(a[-1] + u)
+            b.append(b[-1] + v)
+        ⟦valori¦values⟧ += abs(r(a, b)) > 1.96 / sqrt(n)
+        ⟦passi¦steps⟧ += abs(r(da, db)) > 1.96 / sqrt(n)
+    print(f"{n:4} {⟦valori¦values⟧ / 1000:.2f} {⟦passi¦steps⟧ / 1000:.2f}")
+>>> uscita
+  25 0.53 0.07
+ 100 0.76 0.06
+ 400 0.88 0.05
+```
+La colonna dei valori sale con la lunghezza, quella delle variazioni resta attorno al $5\%$.
+@ The column of the values rises with the length, that of the changes stays around $5\%$.
+
+# errori
+::: errore Sovrapporre due grafici con due assi ¦ Overlaying two charts with two axes
+Scegliendo le scale si fa combaciare quasi ogni coppia di curve in crescita. L'occhio vede un legame costruito da chi ha disegnato gli assi.
+@ By choosing the scales we can make almost any pair of growing curves match. The eye sees a link built by whoever drew the axes.
+:::
+::: errore Cercare il ritardo che funziona ¦ Looking for the delay that works
+Provando venti ritardi fra due serie con memoria si trova quasi sempre un picco. Il ritardo si sceglie prima, con una ragione, oppure si conferma su un altro periodo.
+@ Trying twenty delays between two series with memory we almost always find a peak. The delay is chosen beforehand, with a reason, or confirmed on another period.
+:::
+::: errore Prendere le variazioni sempre ¦ Always taking the changes
+Un legame lento, per esempio fra redditi e consumi, può sparire nelle variazioni mensili, dominate dal rumore. Si decide guardando come sono fatte le serie e quale domanda si pone.
+@ A slow link, for example between incomes and consumption, may disappear in the monthly changes, dominated by noise. We decide by looking at how the series are made and at which question is asked.
+:::
+
+# esercizi
+::: esercizio Quale rimedio ¦ Which remedy [base]
+Per ogni coppia indica il sospetto e il primo rimedio: (a) gelati venduti e annegamenti, per mese; (b) prezzo di due case editrici in borsa, per giorno; (c) popolazione mondiale e numero di siti web, per anno.
+@ For each pair indicate the suspicion and the first remedy: (a) ice creams sold and drownings, by month; (b) the share prices of two publishers, by day; (c) world population and number of websites, by year.
+>>> soluzione
+**(a)** La stagione comune: destagionalizzare, o confrontare con lo stesso mese dell'anno prima.
+@ **(a)** The common season: adjust, or compare with the same month of the year before.
+---
+**(b)** Due passeggiate: correlare i rendimenti giornalieri.
+@ **(b)** Two walks: correlate the daily returns.
+---
+**(c)** Due tendenze: correlare le crescite, sapendo che i dati annuali sono pochi.
+@ **(c)** Two trends: correlate the growths, knowing that the yearly data are few.
+:::
+::: esercizio Due rette con rumore ¦ Two lines with noise [base]
+$x_t=2t$ più rumore con deviazione $10$, $y_t=0{,}5t$ più rumore con deviazione $3$, indipendenti, con $n=50$. Stima la correlazione con la formula della dimostrazione, usando $V\approx 208$.
+@ $x_t=2t$ plus noise with standard deviation $10$, $y_t=0.5t$ plus noise with standard deviation $3$, independent, with $n=50$. Estimate the correlation with the formula of the proof, using $V\approx 208$.
+>>> soluzione
+**I fattori.** $1+\tfrac{100}{4\cdot 208}\approx 1{,}12$ e $1+\tfrac9{0{,}25\cdot 208}\approx 1{,}17$.
+@ **The factors.** $1+\tfrac{100}{4\cdot 208}\approx 1.12$ and $1+\tfrac9{0.25\cdot 208}\approx 1.17$.
+---
+**La correlazione.** $\tfrac1{\sqrt{1{,}12\cdot 1{,}17}}\approx 0{,}87$, senza alcun legame.
+@ **The correlation.** $\tfrac1{\sqrt{1.12\cdot 1.17}}\approx 0.87$, without any link.
+:::
+::: esercizio Togliere il tempo ¦ Removing time [medio]
+Due serie hanno correlazione $0{,}81$ fra loro e $0{,}9$ ciascuna con il tempo. La correlazione al netto del tempo è $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calcolala e interpreta. Con quale tecnica della regressione si ottiene lo stesso risultato?
+@ Two series have correlation $0.81$ with each other and $0.9$ each with time. The correlation net of time is $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calculate it and interpret it. With which regression technique is the same result obtained?
+>>> soluzione
+**Il valore.** $\tfrac{0{,}81-0{,}81}{0{,}19}=0$.
+@ **The value.** $\tfrac{0.81-0.81}{0.19}=0$.
+---
+**Il senso.** Tutta la correlazione passava per il calendario.
+@ **The sense.** All the correlation passed through the calendar.
+---
+**La tecnica.** Aggiungere il tempo come colonna, oppure correlare i residui delle due rette sul tempo: è la [proprietà](unit:regressione-3) dei coefficienti fra gli altri.
+@ **The technique.** Adding time as a column, or correlating the residuals of the two lines on time: it is the [property](unit:regressione-3) of coefficients among the others.
+:::
+::: esercizio Una memoria sola ¦ A single memory [medio]
+Una serie ha $\varphi=0{,}95$, l'altra è rumore puro. Quanto vale $n_{\text{eff}}$ per la loro correlazione, con $n=100$? E se la seconda ha $\varphi'=0{,}5$? Perché basta «sbiancare» una delle due, cioè sostituirla con le sue scosse?
+@ One series has $\varphi=0.95$, the other is pure noise. What is $n_{\text{eff}}$ for their correlation, with $n=100$? And if the second has $\varphi'=0.5$? Why is it enough to “whiten” one of the two, that is replace it with its shocks?
+>>> soluzione
+**Con il rumore.** Prodotto zero: $n_{\text{eff}}=100$.
+@ **With noise.** Product zero: $n_{\text{eff}}=100$.
+---
+**Con $0{,}5$.** $100\cdot\tfrac{1-0{,}475}{1+0{,}475}\approx 36$.
+@ **With $0.5$.** $100\cdot\tfrac{1-0.475}{1+0.475}\approx 36$.
+---
+**Sbiancare.** Le scosse hanno memoria zero, e il prodotto delle memorie si annulla. La formula solita torna valida.
+@ **Whitening.** The shocks have zero memory, and the product of the memories vanishes. The usual formula becomes valid again.
+:::
+::: esercizio La corda ¦ The rope [avanzato]
+$w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ rumori indipendenti. Mostra che $x$ e $y$ vagano e che esiste una combinazione stazionaria. Perché correlare le variazioni sottovaluta il loro legame?
+@ $w_t$ is a random walk, $x_t=w_t+u_t$ and $y_t=2w_t+v_t$, with $u$ and $v$ independent noises. Show that $x$ and $y$ wander and that a stationary combination exists. Why does correlating the changes underestimate their link?
+>>> soluzione
+**Vagano.** Contengono $w_t$, la cui varianza cresce con $t$.
+@ **They wander.** They contain $w_t$, whose variance grows with $t$.
+---
+**La combinazione.** $y_t-2x_t=v_t-2u_t$: la passeggiata è sparita e resta rumore stazionario. È la corda.
+@ **The combination.** $y_t-2x_t=v_t-2u_t$: the walk has disappeared and stationary noise remains. It is the rope.
+---
+**Le variazioni.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ e $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ condividono soltanto $\varepsilon_t$: se i rumori sono grandi rispetto a $\varepsilon$ la correlazione è piccola, benché le due serie restino vicine per sempre. Granger chiamò queste serie **cointegrate**.
+@ **The changes.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ and $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ share only $\varepsilon_t$: if the noises are large compared with $\varepsilon$ the correlation is small, although the two series stay close for ever. Granger called these series **cointegrated**.
+:::
+
+# domande
+::: domanda Una serie più lunga ¦ A longer series
+La correlazione fra due indici su dieci anni di dati mensili è $0{,}8$. Il collega propone di allungare a trent'anni per esserne sicuri. Basta?
+@ The correlation between two indices over ten years of monthly data is $0.8$. The colleague proposes to extend to thirty years to be sure. Is that enough?
+( ) Sì: con più dati il caso si riduce. | Vale per dati indipendenti.
+@ Yes: with more data chance is reduced. | It holds for independent data.
+(x) No: se vagano, serie più lunghe danno falsi allarmi più frequenti. | Va cambiata la domanda, passando alle variazioni o a un controllo della loro distanza.
+@ No: if they wander, longer series give more frequent false alarms. | The question must be changed, switching to the changes or to a check of their distance.
+( ) Sì, purché la correlazione resti sopra $0{,}5$. | Capita in quattro coppie su dieci senza alcun legame.
+@ Yes, provided the correlation stays above $0.5$. | It happens in four pairs out of ten without any link.
+:::
+::: domanda Il campanello d'allarme ¦ The alarm bell
+Una regressione fra due serie ha $R^2=0{,}97$ e residui che restano per anni sopra zero e poi per anni sotto. Che cosa sospetti?
+@ A regression between two series has $R^2=0.97$ and residuals that stay above zero for years and then below for years. What do you suspect?
+( ) Un errore di arrotondamento. | Lascerebbe residui minuscoli e disordinati.
+@ A rounding error. | It would leave tiny and disordered residuals.
+(x) Una regressione fra serie che vagano, con errori standard privi di valore. | È il segnale indicato da Granger e Newbold.
+@ A regression between wandering series, with worthless standard errors. | It is the signal pointed out by Granger and Newbold.
+( ) Un modello eccellente con un piccolo difetto. | Il difetto riguarda proprio l'indipendenza su cui si basano gli errori.
+@ An excellent model with a small defect. | The defect concerns precisely the independence on which the errors rest.
+:::
+::: domanda I matrimoni di Yule ¦ Yule's weddings
+Come si spiega la correlazione $0{,}95$ fra matrimoni in chiesa e mortalità?
+@ How is the correlation $0.95$ between church weddings and mortality explained?
+( ) Il matrimonio religioso accorcia la vita. | Nessuno dei due passi, anno per anno, lo suggerisce.
+@ Religious marriage shortens life. | Nothing in the steps, year by year, suggests it.
+(x) Entrambe le serie calarono lentamente, per motivi diversi, in un Paese che cambiava. | Quarantasei anni contengono una sola coincidenza: due discese.
+@ Both series fell slowly, for different reasons, in a country that was changing. | Forty-six years contain a single coincidence: two descents.
+( ) Puro caso, che con quarantasei anni è rarissimo. | Con due serie in calo un valore così alto è quasi obbligato.
+@ Pure chance, which with forty-six years is extremely rare. | With two falling series such a high value is almost forced.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due serie con memoria, scollegate, danno facilmente correlazioni forti; se vagano, tre volte su quattro sembrano significative.
+@ Two series with memory, unconnected, easily give strong correlations; if they wander, three times out of four they seem significant.
+- Allungare le serie peggiora l'inganno.
+@ Lengthening the series makes the deception worse.
+- Rimedi: togliere tendenza e stagione, correlare le variazioni, contare i dati equivalenti.
+@ Remedies: remove trend and season, correlate the changes, count the equivalent data.
+- Due serie possono anche vagare insieme, legate da una distanza stazionaria.
+@ Two series can also wander together, tied by a stationary distance.
+:::
+**Prima di questa lezione**: [Prevedere il prossimo valore](unit:serie-temporali-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+@ **Before this lesson**: [Predicting the next value](unit:serie-temporali-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Per approfondire**: G. U. Yule, «Why Do We Sometimes Get Nonsense-Correlations between Time-Series?», *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger e P. Newbold, «Spurious Regressions in Econometrics», *Journal of Econometrics*, 1974.
+@ **Further reading**: G. U. Yule, “Why Do We Sometimes Get Nonsense-Correlations between Time-Series?”, *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger and P. Newbold, “Spurious Regressions in Econometrics”, *Journal of Econometrics*, 1974.
