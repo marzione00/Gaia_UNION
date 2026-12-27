@@ -138,7 +138,11 @@ function anonimo(valore, nomi, aParole) {
     if (!valore || typeof valore !== 'object') return valore;
     return Object.fromEntries(Object.entries(valore).map(([k, v]) => [testo(k), anonimo(v, nomi, aParole)]));
 }
-const A_PAROLE = ['codice', 'sql', 'dipendenze'],
+const A_PAROLE = ['codice', 'sql', 'dipendenze'].concat(
+        // i laboratori di ingegneria del software: classi e metodi, fili, prove, moduli hanno nomi da leggere
+        ['classe', 'campi', 'promessa', 'metodi', 'classi', 'oggetto', 'metodo', 'comuni', 'fili', 'mai', 'noti'],
+        ['valori', 'escono', 'prove', 'proprieta', 'moduli', 'usa', 'a', 'b']
+    ),
     INTERE = ['base', 'colonne', 'oggetti', 'partenza', 'tabella'];
 /** La configurazione di un laboratorio senza le parole da leggere: i nomi degli esempi, quelli di righe e colonne, i
  * commenti e le etichette dei programmi. */

@@ -1,9 +1,6 @@
 {
  "Una promessa mantenuta dai metodi": "A promise kept by the methods",
  "Coppia": "Pair",
- "a <= b": null,
- "a = a + 1": null,
- "b = b + 1": null,
  "if a < b: b = b - 1": null,
  "Campi scrivibili da fuori": "Fields writable from outside",
  "Adesso chiunque può scrivere nei campi: tocca una casella, anche fuori dalla zona chiara.": "Now anyone can write into the fields: tap a square, even outside the light area.",

@@ -320,6 +320,33 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | tipo, dedurre un tipo | type, to deduce a type |
 | condizione più debole, obbligo | weakest condition, obligation |
 
+### Software
+
+| Italiano | Inglese |
+|---|---|
+| promessa (di un oggetto) | promise |
+| classe, metodo, campo | class, method, field |
+| classe da cui si discende | class one descends from |
+| funzione pura, funzione che ricorda | pure function, closure |
+| filo, corsa | thread, race |
+| alternanza | interleaving |
+| serratura (prendere, lasciare) | lock (to take, to release) |
+| stallo | deadlock |
+| coda, posti | queue, places |
+| lavoro, cammino critico | work, critical path |
+| pezzo (di un testo) | token |
+| macchina a pila | stack machine |
+| tre indirizzi | three-address code |
+| passata | pass |
+| nome vivo, registro | live name, register |
+| raccoglitore | garbage collector |
+| prova, copertura | test, coverage |
+| mutante (scoperto, sfuggito) | mutant (caught, escaped) |
+| ridurre (un caso che fallisce) | to shrink |
+| antenato comune, unione, conflitto | common ancestor, merge, conflict |
+| modulo, interfaccia, dipendenza | module, interface, dependency |
+| piano, giro (di dipendenze) | layer, cycle |
+
 ## Quantum
 
 | Italiano | Inglese |

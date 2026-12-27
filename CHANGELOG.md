@@ -1,3 +1,11 @@
+# 3.12.0: ingegneria del software
+
+- Logimachina è completa: il quarto e ultimo settore, «Software», ha quattro stazioni, dagli oggetti alla progettazione, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta. La galassia dell'informatica arriva così a ventidue stazioni e ottantotto lezioni.
+- Quattro laboratori nuovi. «Oggetti» cerca la strada più breve che rompe una promessa, segue una chiamata lungo le classi fino a chi risponde, lavora una fila tutta insieme oppure un elemento per volta, conta i file da riaprire quando un programma cresce.
+- «Fili» lascia decidere a chi legge quale filo va avanti ed elenca tutti i finali possibili, disegna la mappa delle attese con i suoi stalli, cambia i posti di una coda, distribuisce un progetto fra più mani.
+- «Compilatore» porta una riga dal testo alle istruzioni, mostrando dove si ferma se è sbagliata; esegue un programma su una macchina a pila, toglie i calcoli inutili una passata alla volta, colora i registri. «Cantiere» mette alla prova le prove con errori messi apposta, riduce un caso che fallisce fino all'osso, unisce due versioni, scioglie un giro di dipendenze.
+- Ogni programma stampato nelle lezioni è stato eseguito. Le alternanze, i tempi, i mutanti e i passi detti nel testo si ricalcolano a ogni prova; il motore è confrontato con metodi più lenti e indipendenti, fra cui le classi vere di JavaScript e una simulazione secondo per secondo.
+
 # 3.11.0: informatica teorica
 
 - Logimachina apre il suo terzo settore, «Informatica teorica»: sei stazioni nuove, dalle grammatiche ai programmi dimostrati, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta.

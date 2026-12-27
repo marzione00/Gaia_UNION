@@ -76,7 +76,7 @@ export function apri(q) {
                     { class: `proposta da-${chi}` },
                     p[chi].length
                         ? p[chi].map(r => el('code', {}, r || ' '))
-                        : el('code', { class: 'niente' }, '(tolta)'),
+                        : el('code', { class: 'niente' }, 'righe tolte'),
                     pulsante(
                         t,
                         () => {

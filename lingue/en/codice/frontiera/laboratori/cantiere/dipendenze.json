@@ -18,7 +18,6 @@
  "Un modulo non ha bisogno di una freccia verso se stesso.": "A module needs no arrow to itself.",
  "risente": null,
  "scelto": null,
- "in-ciclo": null,
  "!cicli": "cycles",
  "!piani": "layers",
  "!nessuno": "none"
