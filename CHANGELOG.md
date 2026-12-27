@@ -6,6 +6,7 @@
 - «Regressione» apre il ventaglio delle rette possibili, separa la fascia della media da quella di un dato nuovo, tiene ferma una causa, toglie un punto e misura quanto contava. «Varianza» avvicina e allontana gruppi, combina due fattori, sostituisce i numeri con i loro posti. «Serie» scompone una serie in tendenza, stagione e resto, ne misura la memoria, prevede un pezzo alla volta, fa vagare due passeggiate finché sembrano legate.
 - I dati sono in gran parte veri: le attese del geyser Old Faithful, i quattro gruppi di Anscombe, il Titanic, i piselli di Mendel, i denti delle cavie, il peso di trenta piante, il gas nel Regno Unito, i passeggeri aerei degli anni cinquanta.
 - Ogni numero scritto nelle lezioni si ricalcola a ogni prova; ogni programma stampato è stato eseguito. Le leggi di Student, chi quadro ed $F$ sono confrontate con integrali calcolati a parte, le ricette con simulazioni.
+- Correzione: sul telefono un elenco lungo di numeri va a capo fra una voce e l'altra. Prima si spezzava davanti ai segni meno, e in un caso la formula restava scritta come testo.
 
 # 3.12.0: ingegneria del software
 

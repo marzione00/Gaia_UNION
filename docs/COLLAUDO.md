@@ -45,24 +45,25 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.12.0
+## Risultati della 3.13.0
 
 Eseguiti il 27 dicembre 2026 con Node.js 22, prima della pubblicazione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 678 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1212 test |
-| `npm run check` | 5614 controlli, nessun errore |
+| `npm run lint` | 724 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1232 test |
+| `npm run check` | 5706 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6580 indirizzi su 9922 file |
+| `npm run test:http` | 6654 indirizzi su 9996 file |
 | `npm run collaudo`, leggera | 83 verifiche |
 | … ingresso | 68 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera | 2651 verifiche |
+| … frontiera | 3067 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
-| Domande di comprensione nuove, risolte una seconda volta alla cieca | 48 su 48 |
-| Formule che escono dal loro spazio a 390 pixel, nelle 16 lezioni nuove | nessuna |
+| `python3 tools/collaudo/libro.py` | 100 capitoli, 29511 formule, nessun errore |
+| Domande di comprensione nuove, risolte una seconda volta alla cieca | 84 su 84 |
+| Formule che escono dal loro spazio a 390 pixel, nelle 28 lezioni nuove | nessuna |
