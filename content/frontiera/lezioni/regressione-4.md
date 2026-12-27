@@ -81,7 +81,7 @@ $$e=y-\hat y\qquad\parte{o}{\operatorname{Var}(e_i)\approx\sigma^2}\quad\parte{c
 | code pesanti | gli intervalli con pochi dati | ripescare, o stimatori robusti |
 
 ::: approfondimento La notte prima del lancio
-Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle Challenger chiesero di rimandare il lancio: era prevista una temperatura vicina allo zero, e temevano per le guarnizioni di gomma. Mostrarono un elenco dei voli in cui le guarnizioni si erano danneggiate, e in quell'elenco la temperatura sembrava ininfluente: danni a $12$ gradi e danni a $24$. Mancavano dal grafico i voli senza danni, giudicati privi d'informazione. La commissione d'inchiesta li rimise al loro posto. Sotto i $18$ gradi circa tutti e quattro i voli avevano avuto danni; sopra, tre su venti. Il lancio partì a circa $2$ gradi, molto fuori dai dati, e lo Shuttle si spezzò dopo $73$ secondi. I dati per dubitare esistevano, scelti nel modo sbagliato.
+Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle Challenger chiesero di rimandare il lancio: era prevista una temperatura vicina allo zero, e temevano per le guarnizioni di gomma. Mostrarono un elenco dei voli in cui le guarnizioni si erano danneggiate, e in quell'elenco la temperatura sembrava ininfluente: danni a $12$ gradi e danni a $24$. Mancavano dal grafico i voli senza danni, giudicati privi d'informazione. La commissione d'inchiesta li rimise al loro posto. Sotto i $18$ gradi circa tutti e quattro i voli avevano avuto danni; sopra, tre su una ventina. Il lancio partì a circa $2$ gradi, molto fuori dai dati, e lo Shuttle si spezzò dopo $73$ secondi. I dati per dubitare esistevano, scelti nel modo sbagliato.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
