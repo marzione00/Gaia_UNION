@@ -60,10 +60,10 @@ I punteggi $2$, $1$ e $0$ diventano $7{,}39$, $2{,}72$ e $1$. Divisi per la loro
 $$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
 [p] ⟦probabilità della classe¦probability of the class⟧ : positiva, e le $K$ probabilità sommano a $1$
 @ positive, and the $K$ probabilities add up to $1$
-[e] ⟦punteggio in scala esponenziale¦score on an exponential scale⟧ : un punto in più moltiplica la quota per $e$ rispetto alle altre
-@ one more point multiplies the share by $e$ with respect to the others
-[s] ⟦somma su tutte le classi¦sum over all the classes⟧ : la torta da dividere
-@ the cake to divide
+[e] ⟦peso¦weight⟧ : l'esponenziale del punteggio; un punto in più moltiplica la quota per $e$ rispetto alle altre
+@ the exponential of the score; one more point multiplies the share by $e$ with respect to the others
+[s] ⟦somma dei pesi¦sum of the weights⟧ : su tutte le classi, la torta da dividere
+@ over all the classes, the cake to divide
 :::
 La funzione si chiama **softmax**: è un massimo addolcito. Con due classi e un solo punteggio libero ridà la logistica. La perdita resta la sorpresa media $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, e il gradiente ha la forma già vista: per la classe $k$ è la media di $(p_k-[y=k])\,x$.
 @ The function is called **softmax**: it is a softened maximum. With two classes and a single free score it gives back the logistic. The loss is still the mean surprise $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, and the gradient has the form already seen: for class $k$ it is the mean of $(p_k-[y=k])\,x$.

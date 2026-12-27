@@ -57,8 +57,8 @@ The scores $2$, $1$ and $0$ become $7.39$, $2.72$ and $1$. Divided by their sum 
 $$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
 
 [p] probability of the class : positive, and the $K$ probabilities add up to $1$
-[e] score on an exponential scale : one more point multiplies the share by $e$ with respect to the others
-[s] sum over all the classes : the cake to divide
+[e] weight : the exponential of the score; one more point multiplies the share by $e$ with respect to the others
+[s] sum of the weights : over all the classes, the cake to divide
 :::
 
 The function is called **softmax**: it is a softened maximum. With two classes and a single free score it gives back the logistic. The loss is still the mean surprise $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, and the gradient has the form already seen: for class $k$ it is the mean of $(p_k-[y=k])\,x$.

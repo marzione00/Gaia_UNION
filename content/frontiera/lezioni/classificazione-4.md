@@ -57,8 +57,8 @@ I punteggi $2$, $1$ e $0$ diventano $7{,}39$, $2{,}72$ e $1$. Divisi per la loro
 $$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
 
 [p] probabilità della classe : positiva, e le $K$ probabilità sommano a $1$
-[e] punteggio in scala esponenziale : un punto in più moltiplica la quota per $e$ rispetto alle altre
-[s] somma su tutte le classi : la torta da dividere
+[e] peso : l'esponenziale del punteggio; un punto in più moltiplica la quota per $e$ rispetto alle altre
+[s] somma dei pesi : su tutte le classi, la torta da dividere
 :::
 
 La funzione si chiama **softmax**: è un massimo addolcito. Con due classi e un solo punteggio libero ridà la logistica. La perdita resta la sorpresa media $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, e il gradiente ha la forma già vista: per la classe $k$ è la media di $(p_k-[y=k])\,x$.
