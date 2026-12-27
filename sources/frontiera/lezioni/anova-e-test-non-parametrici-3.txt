@@ -134,10 +134,10 @@ m = sum(map(sum, T)) / (b * k)
 ⟦totale¦total⟧ = sum((y - m) ** 2 for r in T for y in r)
 
 ⟦senza¦without⟧ = ⟦totale¦total⟧ - ⟦farine¦flours⟧
-con = ⟦senza¦without⟧ - ⟦forni¦ovens⟧
-print(f"{⟦farine¦flours⟧:.2f} {⟦forni¦ovens⟧:.2f} {con:.2f}")
+⟦con¦left⟧ = ⟦senza¦without⟧ - ⟦forni¦ovens⟧
+print(f"{⟦farine¦flours⟧:.2f} {⟦forni¦ovens⟧:.2f} {⟦con¦left⟧:.2f}")
 print("⟦senza i forni¦without the ovens⟧", f"F = {⟦farine¦flours⟧ / (k - 1) / (⟦senza¦without⟧ / (b * k - k)):.1f}")
-print("⟦con i forni¦with the ovens⟧", f"F = {⟦farine¦flours⟧ / (k - 1) / (con / ((k - 1) * (b - 1))):.1f}")
+print("⟦con i forni¦with the ovens⟧", f"F = {⟦farine¦flours⟧ / (k - 1) / (⟦con¦left⟧ / ((k - 1) * (b - 1))):.1f}")
 >>> uscita
 7.80 33.71 0.23
 ⟦senza i forni F = 1.0¦without the ovens F = 1.0⟧

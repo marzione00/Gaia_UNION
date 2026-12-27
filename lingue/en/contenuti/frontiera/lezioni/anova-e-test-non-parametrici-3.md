@@ -127,10 +127,10 @@ ovens = k * sum((sum(r) / k - m) ** 2 for r in T)
 total = sum((y - m) ** 2 for r in T for y in r)
 
 without = total - flours
-con = without - ovens
-print(f"{flours:.2f} {ovens:.2f} {con:.2f}")
+left = without - ovens
+print(f"{flours:.2f} {ovens:.2f} {left:.2f}")
 print("without the ovens", f"F = {flours / (k - 1) / (without / (b * k - k)):.1f}")
-print("with the ovens", f"F = {flours / (k - 1) / (con / ((k - 1) * (b - 1))):.1f}")
+print("with the ovens", f"F = {flours / (k - 1) / (left / ((k - 1) * (b - 1))):.1f}")
 >>> uscita
 7.80 33.71 0.23
 without the ovens F = 1.0

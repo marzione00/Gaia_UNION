@@ -369,7 +369,7 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | intervallo di confidenza, livello | confidence interval, level |
 | intervallo di previsione | prediction interval |
 | gradi di libertà | degrees of freedom |
-| ripescare | to resample |
+| ripescare, ricampionamento | to resample, resampling |
 | ipotesi nulla | null hypothesis |
 | valore $p$ | $p$-value |
 | falso allarme, effetto mancato | false alarm, missed effect |
