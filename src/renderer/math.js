@@ -29,11 +29,14 @@ export const mul = (a, b) => {
     return o;
 };
 
-export function perspective(fov, ar, near, far) {
+/** `lens` moves the picture inside the window without turning the camera: [x, y] in halves of the window. */
+export function perspective(fov, ar, near, far, lens = [0, 0]) {
     const f = 1 / Math.tan(fov / 2),
         o = new Float32Array(16);
     o[0] = f / ar;
     o[5] = f;
+    o[8] = -lens[0];
+    o[9] = -lens[1];
     o[10] = (far + near) / (near - far);
     o[11] = -1;
     o[14] = (2 * far * near) / (near - far);

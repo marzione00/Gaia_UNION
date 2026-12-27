@@ -26,6 +26,8 @@
  "body": null,
  "mini": null,
  "micro": null,
- "GAIA raccoglie {0} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica. Ai bordi, cinque galassie di frontiera portano agli argomenti dell’università.": "GAIA brings together {0} units of mathematics, physics, chemistry and biology. Each arm of the galaxy is a discipline, each area gathers related topics, and on its planets you find the units, each with a lesson, a laboratory and a test. At the edges, five frontier galaxies lead to university topics.",
- "Al centro {0} unità di matematica, fisica, chimica e biologia. Ai bordi cinque galassie con argomenti dell’università.": "At the centre, {0} units of mathematics, physics, chemistry and biology. At the edges, five galaxies of university topics."
+ "GAIA raccoglie {0} unità di matematica, fisica, chimica e biologia. Ogni braccio della galassia è una disciplina, ogni area riunisce argomenti vicini e sui suoi pianeti trovi le unità, ciascuna con lezione, laboratorio e verifica.": "GAIA brings together {0} units of mathematics, physics, chemistry and biology. Each arm of the galaxy is a discipline, each area gathers related topics, and on its planets you find the units, each with a lesson, a lab and a quiz.",
+ "{0} unità di matematica, fisica, chimica e biologia. Ogni braccio è una disciplina, sui pianeti trovi le lezioni.": "{0} units of mathematics, physics, chemistry and biology. Each arm is a discipline; the lessons are on the planets.",
+ "{0} Attorno, cinque galassie di frontiera portano agli argomenti dell’università.": "{0} Around it, five frontier galaxies lead to university topics.",
+ "Al centro {0} unità di matematica, fisica, chimica e biologia. Attorno, cinque galassie con argomenti dell’università.": "At the centre, {0} units of mathematics, physics, chemistry and biology. Around them, five galaxies of university topics."
 }

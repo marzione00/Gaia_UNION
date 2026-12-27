@@ -106,7 +106,8 @@ export function fixture(w = 1280, h = 900, { scale = 1, capture = false } = {}) 
         U.begin();
         A.tick(1000);
         Object.assign(world, galaxyCamera(state, w, h));
-        world.vp = mul(perspective(0.84, w / h, 0.00004, 400), lookAt(world.eye, world.target));
+        world.vp = mul(perspective(0.84, w / h, 0.00004, 900, world.lens), lookAt(world.eye, world.target));
+        Object.assign(world, { galaxyVP: world.vp, galaxyEye: world.eye });
         world.projections = systems.map(s => {
             const [x, y, depth] = project(s.position, world.vp, w, h);
             return { index: s.id, type: 'system', x, y, depth, r: 24 };

@@ -6,7 +6,7 @@ import { project, TAU } from '../renderer/math.js';
 import { sphereMesh } from '../renderer/meshes.js';
 import { ZoneFactory } from '../worlds/zone-factory.js';
 import { bendDirection } from './bend.js';
-import { backgroundStars, random } from './data.js';
+import { starGain, backgroundStars, random } from './data.js';
 import { MIN_STARS } from './systems.js';
 import { cameraMethods } from './world/camera.js';
 import { EDGES, FLIGHT_REACH, RESEARCH, SESSION } from './world/constants.js';
@@ -144,12 +144,13 @@ export class World {
             bendDirection(surface ? this.bend : null, sun ? sun.dir : this.surface.light.direction),
             R.fogColor,
             this.exposure,
-            planet ? sun?.sky || this.surface.sky : null
+            planet ? sun?.sky || this.surface.sky : null,
+            this.lens
         );
         if (cosmic) {
             if (R.starCount < MIN_STARS) throw Error('Rendering interrotto: meno di un milione di stelle');
             const distance = Math.hypot(...this.galaxyEye.map((v, i) => v - this.galaxyTarget[i]));
-            R.drawStars(this.galaxyVP, R.starCount, 0, false, 0.28 + 0.57 * Math.min(1, distance / 30));
+            R.drawStars(this.galaxyVP, R.starCount, 0, false, starGain(distance, R.h, R.sceneHeight / R.h));
         } else if (!surface) R.drawStars(this.vp, 6000, 0, true);
     }
 
