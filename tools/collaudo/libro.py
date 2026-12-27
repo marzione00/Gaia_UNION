@@ -12,6 +12,7 @@ import os
 import sys
 import time
 
+from comune import attendi_ora
 from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
@@ -39,11 +40,12 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(opt.url + '/#/libro?unit=' + units[0], wait_until='domcontentloaded')
-    page.wait_for_function('Boolean(window.GAIA && GAIA.book)', timeout=120000)
+    attendi_ora(page, 'Boolean(window.GAIA && GAIA.book)', timeout=120000)
     for unit in units:
         t0 = time.time()
         page.evaluate("u => { location.hash = '#/libro?unit=' + u; }", unit)
-        page.wait_for_function(
+        attendi_ora(
+            page,
             "u => GAIA.book && GAIA.book.unit === u && ['pronte','errore'].includes(document.querySelector('.libro').dataset.formule) && document.querySelector('.libro-capitolo')",
             arg=unit,
             timeout=240000,
@@ -52,7 +54,8 @@ with sync_playwright() as p:
         # The attribute is reset after reading: the next chapter must set it again.
         typeset = time.time() - t0
         page.evaluate('() => GAIA.book.loadAllFigures && GAIA.book.loadAllFigures()')
-        page.wait_for_function(
+        attendi_ora(
+            page,
             "() => [...document.querySelectorAll('.libro-svg-esterno')].every(e => ['pronta','errore'].includes(e.dataset.stato))",
             timeout=120000,
         )

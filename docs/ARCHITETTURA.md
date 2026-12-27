@@ -121,7 +121,8 @@ Le pagine HTML si scrivono con il tag `html` di `src/ui/html.js`: la marcatura v
 
 1. copia pagine, contenuti, immagini, dispense e licenze;
 2. traduce il codice e i contenuti in `dist/en`, con i dizionari di `lingue/en`;
-3. unisce i moduli di ciascuna edizione con esbuild e annuncia nelle pagine i file da caricare subito.
+3. unisce i moduli di ciascuna edizione con esbuild e annuncia nelle pagine i file da caricare subito;
+4. scrive in ogni pagina la politica di sicurezza (`scripts/pubblica/politica.mjs`).
 
 | All'apertura del sito 3D | Richieste per il codice | Peso compresso |
 |---|---|---|
@@ -129,5 +130,7 @@ Le pagine HTML si scrivono con il tag `html` di `src/ui/html.js`: la marcatura v
 | Moduli uniti, dalla 3.6.1 | 20 | 637 kB |
 
 Laboratori, banche dei quesiti, frontiera e console arrivano quando si aprono. I file pubblicati portano la mappa verso i sorgenti, quindi gli strumenti del browser mostrano il codice com'è scritto qui.
+
+La politica di sicurezza dice al browser che cosa una pagina può caricare ed eseguire: soltanto file del sito, più gli script scritti nella pagina, riconosciuti uno per uno dalla loro impronta. Il codice dentro il testo, `eval`, le richieste e le cornici verso altri siti sono rifiutati. Le impronte si calcolano a ogni costruzione, quindi uno script della pagina si modifica senza altri passaggi. Gli stili scritti nel testo restano ammessi, perché MathJax e le viste li usano. I sorgenti serviti da `npm start` sono privi della politica: una risorsa nuova si prova sul sito costruito.
 
 `npm start` serve invece i sorgenti così come sono, senza costruire niente: si modifica un file e si ricarica la pagina.

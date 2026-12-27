@@ -2,7 +2,7 @@
 
 import asyncio
 
-from comune import SCATTI, URL, avvia, sito_pronto
+from comune import SCATTI, URL, attendi, avvia, sito_pronto
 from playwright.async_api import async_playwright
 
 OUT = SCATTI / 'quiz'
@@ -59,7 +59,7 @@ async def main():
 
             # 4. Un quesito in corso, con le alternative da toccare.
             await riga('SIM math-c04 6')
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             await scatto('console-quesito')
 
             # 5. La risposta registrata, ripescata con INDIETRO.
