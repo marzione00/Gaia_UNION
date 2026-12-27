@@ -251,8 +251,8 @@ Una classe sta dentro un cerchio, l'altra fuori. Una regressione logistica su $x
 - Il minimo è uno solo e si raggiunge per passi, salvo classi del tutto separate.
 :::
 
-**Prima di questa lezione**: [x](unit:classificazione-1); [x](unit:stima-3).
+**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Il valore più credibile](unit:stima-3).
 
-**Dopo questa lezione**: [x](unit:classificazione-3).
+**Dopo questa lezione**: [Scegliere la soglia](unit:classificazione-3).
 
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.

@@ -243,8 +243,8 @@ Your program gives the axis $(0.91,\,0.42)$, a colleague's $(-0.91,\,-0.42)$. Wh
 - It depends on the units of measurement and ignores the labels.
 :::
 
-**Before this lesson**: [x](unit:teorema-spettrale-e-forme-quadratiche-4); [x](unit:variabili-congiunte-2).
+**Before this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4); [Covariance and independence](unit:variabili-congiunte-2).
 
-**After this lesson**: [x](unit:analisi-delle-componenti-principali-2).
+**After this lesson**: [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
 
 **Further reading**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, “Interpreting Principal Component Analyses of Spatial Population Genetic Variation”, *Nature Genetics*, 2008.

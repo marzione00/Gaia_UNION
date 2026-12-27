@@ -58,7 +58,7 @@ Ogni nodo interno chiede «$x_j\le s$?». Una domanda così taglia lo spazio con
 
 **Quanto è grande.** Con $d$ domande in fila le foglie sono al massimo $2^d$. Per isolare $M$ oggetti ne servono almeno $\log_2M$: venti domande bastano per $2^{20}=1\,048\,576$. Un albero su dati veri è di solito sbilanciato, con rami lunghi dove le classi si mescolano.
 
-::: legge Contano gli ordini, le unità no
+::: legge Conta l'ordine dei valori
 Se si sostituisce una misura $x_j$ con $g(x_j)$, dove $g$ è crescente, l'albero che si ottiene divide i dati nello stesso modo. Centimetri o pollici, valori o logaritmi danno lo stesso albero.
 :::
 
@@ -248,8 +248,8 @@ Una foglia contiene un solo dato, di classe A. Per un caso nuovo che ci cade den
 - È leggibile e instabile: pochi dati diversi possono cambiare la prima domanda.
 :::
 
-**Prima di questa lezione**: [x](unit:impostazione-e-validazione-3); [x](unit:classificazione-1).
+**Prima di questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3); [Un confine fra due specie](unit:classificazione-1).
 
-**Dopo questa lezione**: [x](unit:alberi-ed-ensemble-2).
+**Dopo questa lezione**: [Quanto vale una domanda](unit:alberi-ed-ensemble-2).
 
 **Per approfondire**: L. Breiman, J. Friedman, R. Olshen, C. Stone, *Classification and Regression Trees*, 1984; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 8.

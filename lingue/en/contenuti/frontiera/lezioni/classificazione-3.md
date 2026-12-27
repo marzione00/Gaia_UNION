@@ -239,8 +239,8 @@ Lowering the threshold, what can we say with certainty?
 - With reliable probabilities we raise the alarm above $\tfrac{c_A}{c_A+c_M}$.
 :::
 
-**Before this lesson**: [x](unit:classificazione-2); [x](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [From the line to probability](unit:classificazione-2); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [x](unit:classificazione-4).
+**After this lesson**: [Ten classes, written by hand](unit:classificazione-4).
 
 **Further reading**: T. Fawcett, “An Introduction to ROC Analysis”, *Pattern Recognition Letters*, 2006; D. M. Green, J. A. Swets, *Signal Detection Theory and Psychophysics*, 1966.

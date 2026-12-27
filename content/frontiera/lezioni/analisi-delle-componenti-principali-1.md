@@ -243,8 +243,8 @@ Il tuo programma dà l'asse $(0{,}91;\,0{,}42)$, quello di un collega $(-0{,}91;
 - Dipende dalle unità di misura e ignora le etichette.
 :::
 
-**Prima di questa lezione**: [x](unit:teorema-spettrale-e-forme-quadratiche-4); [x](unit:variabili-congiunte-2).
+**Prima di questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4); [Covarianza e indipendenza](unit:variabili-congiunte-2).
 
-**Dopo questa lezione**: [x](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
 
 **Per approfondire**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, «Interpreting Principal Component Analyses of Spatial Population Genetic Variation», *Nature Genetics*, 2008.

@@ -69,7 +69,7 @@ That uncertainty is an indication, a slightly optimistic one: the marks use data
 With least squares, the error we would make on observation $i$ by learning from all the others is $\tfrac{e_i}{1-h_i}$, where $e_i$ is the usual residual and $h_i$ its leverage. A single fit is enough for all $n$ exams.
 :::
 
-**The rule of sobriety.** Among nearly equal marks we choose the simplest recipe whose mark lies within one uncertainty of the best. It is not a theorem. It is a healthy habit, because the exact minimum depends on the luck of the division.
+**The rule of sobriety.** Among nearly equal marks we choose the simplest recipe whose mark lies within one uncertainty of the best. It is a healthy habit more than a theorem: the exact minimum depends on the luck of the division.
 
 **One round inside another.** The mark of the winning recipe is generous, because it was used to choose it. If a sealed envelope is missing, we make an outer round: each time one part is left out, on the others the whole choice is made again with an inner round, and we judge on the part left out.
 

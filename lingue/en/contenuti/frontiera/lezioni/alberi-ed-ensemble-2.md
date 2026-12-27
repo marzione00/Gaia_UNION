@@ -86,7 +86,7 @@ With Gini and with entropy the gain is always $\ge0$, and it is zero only if the
 
 **What happens next.** Among women the best question becomes “third class?”: $90$ out of $196$ survived in third and $254$ out of $274$ elsewhere. Among men it is “a child?”, with a tiny gain. The same datum is worth much or little depending on the branch in which we ask for it: a tree discovers these **interactions** by itself.
 
-::: approfondimento An index born in Italy, a method born on the chessboard
+::: approfondimento An Italian index, a method born on the chessboard
 In $1912$ Corrado Gini published *Variabilità e mutabilità*, an essay on how to measure diversity in a set of people or things. His name has stayed with two indices: one describes the inequality of incomes, the other the mixture of categories, which we use here. Entropy entered trees with Ross Quinlan, at the end of the seventies. His program ID3 had to decide whether a position in a chess endgame, rook against knight, was lost. From a large collection of positions it derived a tree of questions that classified them all.
 :::
 
@@ -269,8 +269,8 @@ The first question of the tree is sex. What can we conclude?
 
 **Data**: R. J. Dawson, “The ‘Unusual Episode’ Data Revisited”, *Journal of Statistics Education*, 1995.
 
-**Before this lesson**: [x](unit:alberi-ed-ensemble-1); [x](unit:entropia-e-informazione-1).
+**Before this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [How many questions are needed](unit:entropia-e-informazione-1).
 
-**After this lesson**: [x](unit:alberi-ed-ensemble-3).
+**After this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3).
 
 **Further reading**: J. R. Quinlan, “Induction of Decision Trees”, *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 9.

@@ -253,8 +253,8 @@ Raggruppando famiglie, un centro ha $1{,}7$ figli. C'è un errore?
 - Restituiscono sempre $k$ gruppi: che esistano va mostrato con altre prove.
 :::
 
-**Prima di questa lezione**: [x](unit:classificazione-1); [x](unit:anova-e-test-non-parametrici-1).
+**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
 
-**Dopo questa lezione**: [x](unit:raggruppamento-2).
+**Dopo questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
 
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 12; C. Kouveliotou e altri, «Identification of Two Classes of Gamma-Ray Bursts», *Astrophysical Journal Letters*, 1993.

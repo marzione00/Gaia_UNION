@@ -256,8 +256,8 @@ Three criteria advise four groups. What is missing to maintain that the groups e
 - A clustering is a hypothesis: confirmation comes from measurements it has not used.
 :::
 
-**Before this lesson**: [x](unit:raggruppamento-3); [x](unit:impostazione-e-validazione-3).
+**Before this lesson**: [Trees and density](unit:raggruppamento-3); [Exams in rotation](unit:impostazione-e-validazione-3).
 
-**After this lesson**: [x](unit:analisi-delle-componenti-principali-1).
+**After this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1).
 
 **Further reading**: R. Tibshirani, G. Walther, T. Hastie, “Estimating the Number of Clusters in a Data Set via the Gap Statistic”, *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, “Silhouettes”, *Journal of Computational and Applied Mathematics*, 1987.

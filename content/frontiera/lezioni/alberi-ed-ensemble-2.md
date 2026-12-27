@@ -86,8 +86,8 @@ Con Gini e con l'entropia il guadagno è sempre $\ge0$, ed è zero soltanto se i
 
 **Che cosa succede dopo.** Fra le donne la domanda migliore diventa «terza classe?»: si salvarono $90$ su $196$ in terza e $254$ su $274$ altrove. Fra gli uomini è «un bambino?», con un guadagno minuscolo. Lo stesso dato vale molto o poco secondo il ramo in cui lo si chiede: un albero scopre da solo queste **interazioni**.
 
-::: approfondimento Un indice nato a Bologna, un metodo nato sulla scacchiera
-Nel $1912$ Corrado Gini pubblicò *Variabilità e mutabilità*, un saggio su come misurare la diversità in un insieme di persone o di cose. Il suo nome è rimasto a due indici: uno descrive la disuguaglianza dei redditi, l'altro la mescolanza delle categorie, che usiamo qui. L'entropia entrò negli alberi con Ross Quinlan, alla fine degli anni settanta. Il suo programma ID3 doveva decidere se una posizione di un finale di scacchi, torre contro cavallo, fosse persa. Da milioni di posizioni ricavava un albero di domande che le classificava tutte.
+::: approfondimento Un indice italiano, un metodo nato sulla scacchiera
+Nel $1912$ Corrado Gini pubblicò *Variabilità e mutabilità*, un saggio su come misurare la diversità in un insieme di persone o di cose. Il suo nome è rimasto a due indici: uno descrive la disuguaglianza dei redditi, l'altro la mescolanza delle categorie, che usiamo qui. L'entropia entrò negli alberi con Ross Quinlan, alla fine degli anni settanta. Il suo programma ID3 doveva decidere se una posizione di un finale di scacchi, torre contro cavallo, fosse persa. Da una grande raccolta di posizioni ricavava un albero di domande che le classificava tutte.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -269,8 +269,8 @@ La prima domanda dell'albero è il sesso. Che cosa si può concludere?
 
 **Dati**: R. J. Dawson, «The “Unusual Episode” Data Revisited», *Journal of Statistics Education*, 1995.
 
-**Prima di questa lezione**: [x](unit:alberi-ed-ensemble-1); [x](unit:entropia-e-informazione-1).
+**Prima di questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Quante domande servono](unit:entropia-e-informazione-1).
 
-**Dopo questa lezione**: [x](unit:alberi-ed-ensemble-3).
+**Dopo questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3).
 
 **Per approfondire**: J. R. Quinlan, «Induction of Decision Trees», *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 9.

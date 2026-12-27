@@ -243,8 +243,8 @@ Mescolando la colonna «altezza in cm» l'errore resta uguale. Nei dati c'è anc
 - I casi non ripescati, circa il $37\%$, danno una prova senza altri dati.
 :::
 
-**Prima di questa lezione**: [x](unit:alberi-ed-ensemble-2); [x](unit:impostazione-e-validazione-2).
+**Prima di questa lezione**: [Quanto vale una domanda](unit:alberi-ed-ensemble-2); [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2).
 
-**Dopo questa lezione**: [x](unit:alberi-ed-ensemble-4).
+**Dopo questa lezione**: [Imparare dagli errori](unit:alberi-ed-ensemble-4).
 
 **Per approfondire**: L. Breiman, «Random Forests», *Machine Learning*, 2001; F. Galton, «Vox Populi», *Nature*, 1907.

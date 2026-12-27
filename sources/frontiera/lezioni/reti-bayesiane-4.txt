@@ -1,0 +1,304 @@
+unit: reti-bayesiane-4
+titolo: Sequenze nascoste e interventi ¦ Hidden sequences and interventions
+sottotitolo: La stessa mappa nel tempo, e la differenza fra vedere e fare ¦ The same map in time, and the difference between seeing and doing
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Chi prende la cura guarisce di meno ¦ Those who take the treatment recover less
+Un ospedale prova una cura nuova. Fra chi la riceve guarisce il $54\%$, fra gli altri il $70\%$. Va abbandonata? Poi scopri che i medici la danno soprattutto ai casi gravi. In ciascun gruppo, gravi e lievi, chi la prende guarisce di più. Che cosa accadrebbe **dandola** a tutti?
+@ A hospital tries a new treatment. Among those who receive it $54\%$ recover, among the others $70\%$. Should it be abandoned? Then you discover that doctors give it mostly to severe cases. In each group, severe and mild, those who take it recover more. What would happen by **giving** it to everyone?
+:::
+La domanda riguarda un'azione, e una tabella di osservazioni da sola tace. Una rete con frecce causali permette di rispondere, con un'operazione semplice sul disegno. Nella prima metà della lezione la stessa mappa si allunga nel tempo, per seguire uno stato che nessuno vede.
+@ The question concerns an action, and a table of observations alone is silent. A network with causal arrows lets us answer, with a simple operation on the drawing. In the first half of the lesson the same map stretches in time, to follow a state nobody sees.
+
+# idea
+::: idea Il croupier e la lancetta ¦ The croupier and the needle
+**Nel tempo.** Un croupier usa di solito un dado onesto, e ogni tanto lo scambia con uno truccato che dà spesso $6$. Tu vedi soltanto i numeri. Una fila di sei fa sospettare, un $2$ rassicura, e il sospetto passa da un lancio al seguente, perché gli scambi sono rari.
+@ **In time.** A croupier usually uses a fair die, and now and then swaps it for a loaded one that often gives $6$. You see only the numbers. A run of sixes raises suspicion, a $2$ reassures, and the suspicion passes from one throw to the next, because swaps are rare.
+**Con le mani.** Se la lancetta del barometro scende, aspetti la pioggia. Se la sposti tu con un dito, il cielo resta com'è. Il numero letto è lo stesso, la conclusione è opposta: conta **come** quel numero è arrivato lì.
+@ **With your hands.** If the needle of the barometer falls, you expect rain. If you move it yourself with a finger, the sky stays as it is. The number read is the same, the conclusion is opposite: what matters is **how** that number got there.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Con un barometro si sa che la causa è il cielo. In medicina o in economia il verso delle frecce è spesso la parte incerta.
+@ With a barometer we know that the cause is the sky. In medicine or economics the direction of the arrows is often the uncertain part.
+- Il croupier ha due dadi. Quanti stati nascosti usare, in un problema vero, è una scelta.
+@ The croupier has two dice. How many hidden states to use, in a real problem, is a choice.
+
+# esperimento
+::: previsione Sapere come va a finire ¦ Knowing how it ends
+Sessanta lanci. Indovini, uno per uno, se il dado era truccato: prima usando soltanto i lanci fino a quel momento, poi rileggendo tutta la fila. Quanti in più ne indovini rileggendo?
+@ Sixty throws. You guess, one by one, whether the die was loaded: first using only the throws up to that moment, then rereading the whole row. How many more do you guess by rereading?
+( ) Nessuno: i lanci futuri non cambiano il passato.
+@ None: future throws do not change the past.
+(x) Sette: da $47$ a $54$ su $60$.
+@ Seven: from $47$ to $54$ out of $60$.
+( ) Tutti: con il senno di poi si sa ogni cosa.
+@ All: with hindsight everything is known.
+( ) Ne perdi qualcuno.
+@ You lose some.
+>>> esito
+I lanci futuri lasciano il passato com'è, e lo **raccontano**. Il primo sei di una serie sembra un caso; visti i quattro seguenti, diventa il segno dello scambio.
+@ Future throws leave the past as it is, and **tell** about it. The first six of a run looks like chance; having seen the four that follow, it becomes the sign of the swap.
+:::
+::: laboratorio indizi
+{"vista":"nascosti"}
+---
+Fai entrare i lanci uno alla volta e segui il sospetto. Rendi il dado truccato più simile a quello onesto: quando smette di essere riconoscibile?
+@ Let the throws in one at a time and follow the suspicion. Make the loaded die more like the fair one: when does it stop being recognisable?
+:::
+::: laboratorio indizi
+{"vista":"rete","rete":"cura","mani":true,"guarda":"R"}
+---
+Con la casella accesa tocchi «cura nuova» e la fissi tu: la freccia che arriva dai casi gravi si spezza. Poi spegni la casella e rifai lo stesso gesto osservando.
+@ With the box ticked you tap “new treatment” and set it yourself: the arrow coming from the severe cases breaks. Then untick the box and repeat the same gesture by observing.
+:::
+
+# formalismo
+**Una rete lungo il tempo.** Lo stato nascosto $z_t$ dipende soltanto da $z_{t-1}$, il segno visibile $x_t$ soltanto da $z_t$. È un **modello di Markov nascosto**.
+@ **A network along time.** The hidden state $z_t$ depends only on $z_{t-1}$, the visible sign $x_t$ only on $z_t$. It is a **hidden Markov model**.
+::: definizione Il sospetto, un passo alla volta ¦ The suspicion, one step at a time
+$$\parte{a}{a_t(j)}\ \propto\ \parte{m}{P(x_t\mid z_t=j)}\ \parte{p}{\sum_ia_{t-1}(i)\,P(z_t=j\mid z_{t-1}=i)}$$
+[a] sospetto aggiornato : la probabilità dello stato $j$ dopo i primi $t$ segni
+@ updated suspicion : the probability of state $j$ after the first $t$ signs
+[p] previsione : il sospetto di prima, passato attraverso i possibili scambi
+@ prediction : the previous suspicion, passed through the possible swaps
+[m] indizio : quanto lo stato $j$ rende probabile il segno appena visto
+@ clue : how probable state $j$ makes the sign just seen
+:::
+È l'eliminazione di una variabile per volta, nell'ordine del tempo: con $K$ stati e $T$ segni bastano $TK^2$ moltiplicazioni, invece di $K^T$ storie. Una passata all'indietro aggiunge i segni futuri. Se si cerca la **storia intera** più probabile, al posto della somma si mette il massimo: è l'algoritmo di Viterbi.
+@ It is the elimination of one variable at a time, in the order of time: with $K$ states and $T$ signs $TK^2$ multiplications are enough, instead of $K^T$ stories. A backward pass adds the future signs. If we look for the most probable **whole story**, in place of the sum we put the maximum: it is the Viterbi algorithm.
+**Vedere e fare.** Osservare $X=x$ significa scegliere, fra tutti i casi, quelli in cui è successo. Imporre $X=x$ significa cambiare il meccanismo che decide $X$: si scrive $\operatorname{do}(X=x)$.
+@ **Seeing and doing.** Observing $X=x$ means choosing, among all the cases, those in which it happened. Imposing $X=x$ means changing the mechanism that decides $X$: we write $\operatorname{do}(X=x)$.
+::: legge Tagliare le frecce ¦ Cutting the arrows
+Se le frecce sono causali, l'effetto di $\operatorname{do}(X=x)$ si calcola togliendo le frecce che **entrano** in $X$, fissando $X=x$, e lasciando uguali tutte le altre tabelle.
+@ If the arrows are causal, the effect of $\operatorname{do}(X=x)$ is calculated by removing the arrows that **enter** $X$, fixing $X=x$, and leaving all the other tables the same.
+:::
+Per la cura, con la gravità $G$ che influenza sia chi la riceve sia chi guarisce, si ritrova la media pesata già vista [per i calcoli renali](unit:variabili-congiunte-4):
+@ For the treatment, with severity $G$ influencing both who receives it and who recovers, we find again the weighted mean already seen [for kidney stones](unit:variabili-congiunte-4):
+= $$P(R\mid\operatorname{do}(T=t))=\sum_gP(g)\,P(R\mid g,t).$$
+**Che cosa tenere fermo, in generale.** Un gruppo di variabili $Z$ basta se non contiene discendenti di $X$ e chiude tutti i cammini fra $X$ e $Y$ che cominciano con una freccia **entrante** in $X$. Allora si pesa su $Z$ con la stessa formula.
+@ **What to hold fixed, in general.** A group of variables $Z$ is enough if it contains no descendants of $X$ and closes all the paths between $X$ and $Y$ that begin with an arrow **entering** $X$. Then we weight over $Z$ with the same formula.
+| | lievi | gravi | tutti |
+@ | | mild | severe | all |
+|---|---|---|---|
+| con la cura | $90\%$ | $45\%$ | osservati $54\%$, imponendo $67{,}5\%$ |
+@ | with the treatment | $90\%$ | $45\%$ | observed $54\%$, imposing $67.5\%$ |
+| senza | $80\%$ | $30\%$ | osservati $70\%$, imponendo $55\%$ |
+@ | without | $80\%$ | $30\%$ | observed $70\%$, imposing $55\%$ |
+Un esperimento con assegnazione a sorte fa il taglio nella realtà: la moneta decide chi riceve la cura, e nessuna freccia entra più in $T$.
+@ An experiment with random assignment makes the cut in reality: the coin decides who receives the treatment, and no arrow enters $T$ any more.
+::: approfondimento Da Bergamo alle sonde spaziali ¦ From Bergamo to space probes
+Andrew Viterbi nacque a Bergamo nel $1935$ e lasciò l'Italia bambino, con la famiglia, nel $1939$, per le leggi razziali. Nel $1967$ cercava un modo semplice di spiegare agli studenti la correzione degli errori in un segnale disturbato: la fila di stati nascosti era il messaggio vero. Il suo metodo finì nelle sonde lontane e poi in ogni telefono cellulare. Negli stessi anni Leonard Baum e i suoi colleghi trovavano come imparare le tabelle dalle sole sequenze visibili. Con queste due idee i computer riconobbero la voce per trent'anni, e ancora oggi si cercano i geni lungo il DNA.
+@ Andrew Viterbi was born in Bergamo in $1935$ and left Italy as a child, with his family, in $1939$, because of the racial laws. In $1967$ he was looking for a simple way of explaining to students the correction of errors in a disturbed signal: the row of hidden states was the true message. His method ended up in distant probes and then in every mobile phone. In the same years Leonard Baum and his colleagues were finding how to learn the tables from the visible sequences alone. With these two ideas computers recognised speech for thirty years, and genes are still looked for along DNA today.
+:::
+
+# dimostrazione
+**Il passo in avanti.** Sia $a_t(j)=P(z_t=j\mid x_1,\dots,x_t)$. Dato $z_t$, il segno $x_t$ è indipendente dai precedenti; dato $z_{t-1}$, lo stato $z_t$ è indipendente dai segni passati. Quindi
+@ **The forward step.** Let $a_t(j)=P(z_t=j\mid x_1,\dots,x_t)$. Given $z_t$, the sign $x_t$ is independent of the previous ones; given $z_{t-1}$, the state $z_t$ is independent of the past signs. So
+= $$P(z_t=j,x_t\mid x_1,\dots,x_{t-1})=P(x_t\mid z_t=j)\sum_iP(z_t=j\mid z_{t-1}=i)\,a_{t-1}(i),$$
+e dividendo per la somma su $j$ si ottiene $a_t(j)$. $\square$
+@ and dividing by the sum over $j$ we obtain $a_t(j)$. $\square$
+**La formula dell'intervento.** La rete dà $P(g,t,r)=P(g)P(t\mid g)P(r\mid g,t)$. Imponendo $t$ la tabella $P(t\mid g)$ è sostituita da «sempre $t$», cioè da $1$: resta $P(g)P(r\mid g,t)$, e si somma su $g$. Osservando, invece, $P(r\mid t)=\sum_gP(g\mid t)P(r\mid g,t)$. Le due coincidono se $P(g\mid t)=P(g)$, cioè quando la cura è assegnata senza guardare la gravità. $\square$
+@ **The formula of the intervention.** The network gives $P(g,t,r)=P(g)P(t\mid g)P(r\mid g,t)$. Imposing $t$ the table $P(t\mid g)$ is replaced by “always $t$”, that is by $1$: $P(g)P(r\mid g,t)$ remains, and we sum over $g$. Observing, instead, $P(r\mid t)=\sum_gP(g\mid t)P(r\mid g,t)$. The two coincide if $P(g\mid t)=P(g)$, that is when the treatment is assigned without looking at severity. $\square$
+
+# esempi
+::: esempio Due sei di fila ¦ Two sixes in a row
+Dado truccato: $6$ con probabilità $0{,}5$. Scambio a ogni lancio: $0{,}08$. All'inizio i due dadi sono alla pari. Escono due $6$. Quanto vale il sospetto dopo ognuno?
+@ Loaded die: $6$ with probability $0.5$. Swap at every throw: $0.08$. At the beginning the two dice are on a par. Two $6$s come up. What is the suspicion after each?
+**Dopo il primo.** $\tfrac{0{,}5\cdot0{,}5}{0{,}5\cdot0{,}5+0{,}5\cdot\frac16}=0{,}75$.
+@ **After the first.** $\tfrac{0.5\cdot0.5}{0.5\cdot0.5+0.5\cdot\frac16}=0.75$.
+**La previsione.** $0{,}75\cdot0{,}92+0{,}25\cdot0{,}08=0{,}71$: un po' di fiducia si perde, perché il dado può essere cambiato.
+@ **The prediction.** $0.75\cdot0.92+0.25\cdot0.08=0.71$: a little confidence is lost, because the die may have been swapped.
+**Dopo il secondo.** $\tfrac{0{,}71\cdot0{,}5}{0{,}71\cdot0{,}5+0{,}29\cdot\frac16}\approx 0{,}88$.
+@ **After the second.** $\tfrac{0.71\cdot0.5}{0.71\cdot0.5+0.29\cdot\frac16}\approx 0.88$.
+:::
+::: esempio La cura, vista e imposta ¦ The treatment, seen and imposed
+Metà dei pazienti è grave. La cura va all'$80\%$ dei gravi e al $20\%$ dei lievi. Guarigioni: lievi $90\%$ con e $80\%$ senza; gravi $45\%$ con e $30\%$ senza. Ritrova i quattro numeri della tabella.
+@ Half the patients are severe. The treatment goes to $80\%$ of the severe and $20\%$ of the mild. Recoveries: mild $90\%$ with and $80\%$ without; severe $45\%$ with and $30\%$ without. Find the four numbers of the table.
+**Osservando.** Fra i curati l'$80\%$ è grave: $0{,}2\cdot0{,}9+0{,}8\cdot0{,}45=0{,}54$. Fra gli altri il $20\%$: $0{,}8\cdot0{,}8+0{,}2\cdot0{,}3=0{,}70$.
+@ **Observing.** Among those treated $80\%$ are severe: $0.2\cdot0.9+0.8\cdot0.45=0.54$. Among the others $20\%$: $0.8\cdot0.8+0.2\cdot0.3=0.70$.
+**Imponendo.** Metà e metà: $0{,}5\cdot0{,}9+0{,}5\cdot0{,}45=0{,}675$ con, $0{,}5\cdot0{,}8+0{,}5\cdot0{,}3=0{,}55$ senza.
+@ **Imposing.** Half and half: $0.5\cdot0.9+0.5\cdot0.45=0.675$ with, $0.5\cdot0.8+0.5\cdot0.3=0.55$ without.
+**La lettura.** Dando la cura a tutti si guadagnano dodici punti e mezzo. L'osservazione ne mostrava sedici persi.
+@ **The reading.** Giving the treatment to everyone we gain twelve and a half points. The observation showed sixteen lost.
+:::
+::: esempio Accendere l'irrigatore ¦ Turning on the sprinkler
+Nel giardino della prima lezione trovi l'irrigatore acceso: la pioggia scende dal $34\%$ al $18\%$, perché di solito lo si accende con il sereno. Se lo accendi tu, quanto vale la pioggia?
+@ In the garden of the first lesson you find the sprinkler on: rain falls from $34\%$ to $18\%$, because usually it is turned on when the sky is clear. If you turn it on yourself, what is the probability of rain?
+**Il taglio.** Sparisce la freccia dalle nuvole all'irrigatore. La pioggia resta al $34\%$.
+@ **The cut.** The arrow from the clouds to the sprinkler disappears. Rain stays at $34\%$.
+**L'erba.** Sale all'$89\%$: gli effetti di ciò che fai continuano a valere.
+@ **The grass.** It rises to $89\%$: the effects of what you do still hold.
+**La lettura.** Fare cambia ciò che sta a valle, e lascia fermo ciò che sta a monte.
+@ **The reading.** Doing changes what is downstream, and leaves what is upstream still.
+:::
+```python Il croupier smascherato ¦ The croupier unmasked
+from math import log
+from random import Random
+
+⟦caso¦chance⟧ = Random(30)
+⟦scambio¦swap⟧, n = 0.05, 300
+P = [[1 - ⟦scambio¦swap⟧, ⟦scambio¦swap⟧], [⟦scambio¦swap⟧, 1 - ⟦scambio¦swap⟧]]
+E = [[1 / 6] * 6, [0.1] * 5 + [0.5]]
+z, ⟦stati, lanci¦states, throws⟧ = 0, [], []
+for _ in range(n):
+    if ⟦caso¦chance⟧.random() < ⟦scambio¦swap⟧:
+        z = 1 - z
+    ⟦stati¦states⟧.append(z)
+    ⟦lanci¦throws⟧.append(⟦caso¦chance⟧.choices(range(6), E[z])[0])
+
+def ⟦norma¦norm⟧(v):
+    return [c / sum(v) for c in v]
+
+⟦avanti¦forward⟧ = []
+for t, x in enumerate(⟦lanci¦throws⟧):
+    ⟦prima¦before⟧ = [0.5, 0.5] if t == 0 else [sum(⟦avanti¦forward⟧[-1][i] * P[i][j] for i in (0, 1)) for j in (0, 1)]
+    ⟦avanti¦forward⟧.append(⟦norma¦norm⟧([⟦prima¦before⟧[j] * E[j][x] for j in (0, 1)]))
+⟦dopo, tutti¦after, everything⟧ = [1, 1], [None] * n
+for t in range(n - 1, -1, -1):
+    ⟦tutti¦everything⟧[t] = ⟦norma¦norm⟧([a * b for a, b in zip(⟦avanti¦forward⟧[t], ⟦dopo¦after⟧)])
+    ⟦dopo¦after⟧ = ⟦norma¦norm⟧([sum(P[i][j] * E[j][⟦lanci¦throws⟧[t]] * ⟦dopo¦after⟧[j] for j in (0, 1)) for i in (0, 1)])
+
+L, ⟦da¦back⟧ = [log(0.5 * E[j][⟦lanci¦throws⟧[0]]) for j in (0, 1)], []
+for x in ⟦lanci¦throws⟧[1:]:
+    ⟦scelta¦choice⟧ = [max((L[i] + log(P[i][j]), i) for i in (0, 1)) for j in (0, 1)]
+    ⟦da¦back⟧.append([c[1] for c in ⟦scelta¦choice⟧])
+    L = [⟦scelta¦choice⟧[j][0] + log(E[j][x]) for j in (0, 1)]
+⟦strada¦path⟧ = [L.index(max(L))]
+for r in reversed(⟦da¦back⟧):
+    ⟦strada¦path⟧.append(r[⟦strada¦path⟧[-1]])
+⟦strada¦path⟧.reverse()
+
+for ⟦nome¦name⟧, v in (("⟦subito¦at once⟧", [int(a[1] > 0.5) for a in ⟦avanti¦forward⟧]),
+                ("⟦rileggendo¦rereading⟧", [int(a[1] > 0.5) for a in ⟦tutti¦everything⟧]),
+                ("Viterbi", ⟦strada¦path⟧)):
+    print(f"{⟦nome¦name⟧:10}", sum(a == b for a, b in zip(v, ⟦stati¦states⟧)), "/", n)
+>>> uscita
+⟦subito     228 / 300¦at once    228 / 300⟧
+⟦rileggendo 255 / 300¦rereading  255 / 300⟧
+Viterbi    248 / 300
+```
+Trecento lanci hanno $2^{300}$ storie possibili. Il programma ne tiene conto di tutte con tre passate lungo la fila.
+@ Three hundred throws have $2^{300}$ possible stories. The program takes them all into account with three passes along the row.
+
+# errori
+::: errore Agire sulla base di una correlazione ¦ Acting on the basis of a correlation
+I pazienti con più visite guariscono di meno. Abolire le visite sarebbe spostare la lancetta del barometro. Prima di agire si disegna chi influenza chi.
+@ Patients with more visits recover less. Abolishing visits would be moving the needle of the barometer. Before acting we draw who influences whom.
+:::
+::: errore Credere che la mappa venga dai dati ¦ Believing that the map comes from the data
+Le stesse tabelle osservate possono nascere da mappe causali diverse, con effetti diversi degli interventi. Una parte delle frecce viene da esperimenti, dal tempo, o dalla conoscenza del campo.
+@ The same observed tables may arise from different causal maps, with different effects of the interventions. Some of the arrows come from experiments, from time, or from knowledge of the field.
+:::
+::: errore Unire gli stati più probabili uno a uno ¦ Joining the most probable states one by one
+Gli stati più probabili presi uno per uno possono formare una storia impossibile. Per la storia intera si usa Viterbi.
+@ The most probable states taken one by one may form an impossible story. For the whole story we use Viterbi.
+:::
+
+# esercizi
+::: esercizio Ombrelli ¦ Umbrellas [base]
+Lavori in una stanza senza finestre. Se piove il collega porta l'ombrello nel $90\%$ dei giorni, altrimenti nel $20\%$. Il tempo resta uguale da un giorno al seguente con probabilità $0{,}7$. All'inizio pioggia al $50\%$. Lo vedi con l'ombrello per due giorni di fila. Trova la probabilità di pioggia dopo ciascuno.
+@ You work in a room without windows. If it rains your colleague brings an umbrella on $90\%$ of days, otherwise on $20\%$. The weather stays the same from one day to the next with probability $0.7$. At the beginning rain is at $50\%$. You see them with an umbrella two days in a row. Find the probability of rain after each.
+>>> soluzione
+**Il primo giorno.** $\tfrac{0{,}45}{0{,}45+0{,}10}\approx 0{,}818$.
+@ **The first day.** $\tfrac{0.45}{0.45+0.10}\approx 0.818$.
+---
+**Il secondo.** Previsione $0{,}818\cdot0{,}7+0{,}182\cdot0{,}3\approx 0{,}627$; poi $\tfrac{0{,}627\cdot0{,}9}{0{,}627\cdot0{,}9+0{,}373\cdot0{,}2}\approx 0{,}883$.
+@ **The second.** Prediction $0.818\cdot0.7+0.182\cdot0.3\approx 0.627$; then $\tfrac{0.627\cdot0.9}{0.627\cdot0.9+0.373\cdot0.2}\approx 0.883$.
+:::
+::: esercizio Vedere o fare ¦ Seeing or doing [base]
+Per ogni frase di' se è un osservare o un imporre: «fra chi beve caffè gli infarti sono di più»; «se togliamo il caffè alla mensa, gli infarti caleranno»; «chi ha la luce accesa di notte vede peggio»; «spegnendo la luce la vista migliora».
+@ For each sentence say whether it is observing or imposing: “among coffee drinkers heart attacks are more frequent”; “if we remove coffee from the canteen, heart attacks will fall”; “those who keep the light on at night see worse”; “by switching off the light sight improves”.
+>>> soluzione
+**Osservare:** la prima e la terza. **Imporre:** la seconda e la quarta.
+@ **Observing:** the first and the third. **Imposing:** the second and the fourth.
+---
+**Il passaggio** dall'una all'altra chiede una mappa. Il caffè può accompagnare il fumo, la luce accesa un difetto di vista che c'era già.
+@ **The passage** from one to the other asks for a map. Coffee may accompany smoking, the light an eye defect that was already there.
+:::
+::: esercizio Che cosa tenere fermo ¦ What to hold fixed [medio]
+$G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. Vuoi l'effetto di $T$ su $R$. Quali variabili metti in $Z$? Che cosa succede aggiungendo $M$, oppure $Q$?
+@ $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. You want the effect of $T$ on $R$. Which variables do you put in $Z$? What happens by adding $M$, or $Q$?
+>>> soluzione
+**La scelta.** Soltanto $G$: chiude $T\leftarrow G\to R$, l'unico cammino che entra in $T$.
+@ **The choice.** Only $G$: it closes $T\leftarrow G\to R$, the only path entering $T$.
+---
+**Con $M$** si blocca la strada per cui la cura agisce: l'effetto sembrerebbe nullo.
+@ **With $M$** we block the road by which the treatment acts: the effect would seem zero.
+---
+**Con $Q$** si apre uno scontro fra $T$ e $R$: compare un legame artificiale.
+@ **With $Q$** we open a collision between $T$ and $R$: an artificial tie appears.
+:::
+::: esercizio Quanto dura un sospetto ¦ How long a suspicion lasts [medio]
+Con scambio $c$ a ogni lancio e nessun segno visibile, il sospetto $p$ diventa $p(1-c)+(1-p)c$. Mostra che la distanza da $\tfrac12$ si moltiplica per $1-2c$. Con $c=0{,}08$, dopo quanti lanci un sospetto di $0{,}9$ scende a $0{,}6$?
+@ With swap $c$ at every throw and no visible sign, the suspicion $p$ becomes $p(1-c)+(1-p)c$. Show that the distance from $\tfrac12$ is multiplied by $1-2c$. With $c=0.08$, after how many throws does a suspicion of $0.9$ fall to $0.6$?
+>>> soluzione
+**Il conto.** $p(1-c)+(1-p)c-\tfrac12=p(1-2c)+c-\tfrac12=(1-2c)\big(p-\tfrac12\big)$.
+@ **The calculation.** $p(1-c)+(1-p)c-\tfrac12=p(1-2c)+c-\tfrac12=(1-2c)\big(p-\tfrac12\big)$.
+---
+**I lanci.** Da $0{,}4$ a $0{,}1$: $0{,}84^k\le\tfrac14$, $k\ge\tfrac{\ln4}{0{,}1744}\approx 7{,}95$. Otto lanci.
+@ **The throws.** From $0.4$ to $0.1$: $0.84^k\le\tfrac14$, $k\ge\tfrac{\ln4}{0.1744}\approx 7.95$. Eight throws.
+:::
+::: esercizio Una storia impossibile ¦ An impossible story [avanzato]
+Le storie possibili di due passi hanno probabilità $P(a,b)=0{,}3$, $P(a,c)=0{,}3$, $P(b,d)=0{,}4$, le altre zero. Trova lo stato più probabile a ogni passo, e la storia più probabile. Poi spiega perché l'algoritmo che cerca il massimo funziona come quello che somma.
+@ The possible two-step stories have probability $P(a,b)=0.3$, $P(a,c)=0.3$, $P(b,d)=0.4$, the others zero. Find the most probable state at each step, and the most probable story. Then explain why the algorithm that looks for the maximum works like the one that sums.
+>>> soluzione
+**Uno per uno.** Al primo passo $a$, con $0{,}6$; al secondo $d$, con $0{,}4$. La storia $(a,d)$ ha probabilità zero.
+@ **One by one.** At the first step $a$, with $0.6$; at the second $d$, with $0.4$. The story $(a,d)$ has probability zero.
+---
+**La storia intera.** $(b,d)$, con $0{,}4$.
+@ **The whole story.** $(b,d)$, with $0.4$.
+---
+**Il motivo.** Per numeri positivi $\max(ab,ac)=a\max(b,c)$: anche il massimo si può portare oltre un fattore comune. Ogni passo tiene, per ciascuno stato, la migliore storia che vi arriva; una storia peggiore con lo stesso arrivo non può più recuperare.
+@ **The reason.** For positive numbers $\max(ab,ac)=a\max(b,c)$: the maximum too can be taken past a common factor. Every step keeps, for each state, the best story that arrives there; a worse story with the same arrival can never catch up.
+:::
+
+# domande
+::: domanda Assegnare a sorte ¦ Assigning at random
+Perché un esperimento in cui una moneta decide chi riceve la cura risponde alla domanda sull'azione?
+@ Why does an experiment in which a coin decides who receives the treatment answer the question about the action?
+( ) Perché i due gruppi hanno la stessa grandezza. | Potrebbero averla diversa, e l'esperimento funzionerebbe.
+@ Because the two groups have the same size. | They could differ, and the experiment would still work.
+( ) Perché elimina il caso. | Lo usa: il caso resta, e si misura con l'errore standard.
+@ Because it eliminates chance. | It uses it: chance stays, and is measured with the standard error.
+(x) Perché nessuna causa della guarigione può influenzare chi riceve la cura. | La freccia dalla gravità alla cura è tagliata nella realtà.
+@ Because no cause of recovery can influence who receives the treatment. | The arrow from severity to treatment is cut in reality.
+:::
+::: domanda Un sei dopo venti lanci tranquilli ¦ A six after twenty quiet throws
+Dopo venti lanci senza alcun $6$ ne esce uno. Il sospetto sul dado diventa alto?
+@ After twenty throws without a $6$ one comes up. Does the suspicion about the die become high?
+( ) Sì: il dado truccato dà spesso $6$. | Conta anche il sospetto di prima, che era minuscolo.
+@ Yes: the loaded die often gives $6$. | The previous suspicion counts too, and it was tiny.
+(x) Sale, e resta moderato: un indizio solo contro venti. | Se arrivano altri $6$ il sospetto cresce in fretta.
+@ It rises, and stays moderate: a single clue against twenty. | If other $6$s arrive the suspicion grows quickly.
+( ) No, resta identico. | L'indizio lo triplica o quasi, partendo da poco.
+@ No, it stays identical. | The clue almost triples it, starting from little.
+:::
+::: domanda Pesare o no ¦ To weight or not
+Conosci età, gravità, e la pressione misurata **dopo** la cura. Vuoi l'effetto della cura sulla guarigione. Quali tieni ferme?
+@ You know age, severity, and the blood pressure measured **after** the treatment. You want the effect of the treatment on recovery. Which do you hold fixed?
+(x) Età e gravità. | Precedono la cura e possono influenzare sia chi la riceve sia chi guarisce.
+@ Age and severity. | They precede the treatment and may influence both who receives it and who recovers.
+( ) Tutte e tre: più informazione è meglio. | La pressione dopo la cura è un suo effetto, e toglierebbe una parte di ciò che si cerca.
+@ All three: more information is better. | The pressure after the treatment is an effect of it, and would take away part of what we are looking for.
+( ) Nessuna: i dati parlano da soli. | Osservati così, qui dicevano il contrario del vero.
+@ None: the data speak for themselves. | Observed like this, here they said the opposite of the truth.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una rete ripetuta nel tempo segue uno stato nascosto: si prevede, poi si corregge con il segno visto.
+@ A network repeated in time follows a hidden state: we predict, then correct with the sign seen.
+- I segni futuri aiutano a capire il passato; la storia più probabile si cerca con il massimo.
+@ Future signs help to understand the past; the most probable story is found with the maximum.
+- Osservare e imporre sono operazioni diverse: imporre taglia le frecce che entrano.
+@ Observing and imposing are different operations: imposing cuts the entering arrows.
+- Con la mappa causale e le variabili giuste si calcola l'effetto di un'azione mai compiuta.
+@ With the causal map and the right variables we calculate the effect of an action never performed.
+:::
+**Prima di questa lezione**: [Calcolare una risposta](unit:reti-bayesiane-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+@ **Before this lesson**: [Calculating an answer](unit:reti-bayesiane-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Per approfondire**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, «A Tutorial on Hidden Markov Models», *Proceedings of the IEEE*, 1989.
+@ **Further reading**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, “A Tutorial on Hidden Markov Models”, *Proceedings of the IEEE*, 1989.

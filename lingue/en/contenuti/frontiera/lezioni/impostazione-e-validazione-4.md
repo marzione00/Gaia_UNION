@@ -245,8 +245,8 @@ The frequency of the positives falls from one half to one tenth, and the rest is
 - A result that is too good is an invitation to look for the leak.
 :::
 
-**Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [x](unit:verifica-di-ipotesi-4).
+**Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [Many tests, many traps](unit:test-di-ipotesi-4).
 
-**After this lesson**: [x](unit:classificazione-1).
+**After this lesson**: [A border between two species](unit:classificazione-1).
 
 **Further reading**: S. Kapoor, A. Narayanan, “Leakage and the Reproducibility Crisis in Machine-Learning-Based Science”, *Patterns*, 2023; J. R. Zech and others, “Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs”, *PLOS Medicine*, 2018.

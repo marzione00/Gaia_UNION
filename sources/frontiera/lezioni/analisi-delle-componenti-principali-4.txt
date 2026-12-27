@@ -300,7 +300,7 @@ Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t
 :::
 **Prima di questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3); [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
 @ **Before this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3); [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
-**Dopo questa lezione**: [x](unit:reti-bayesiane-1).
-@ **After this lesson**: [x](unit:reti-bayesiane-1).
+**Dopo questa lezione**: [Una mappa di cause e indizi](unit:reti-bayesiane-1).
+@ **After this lesson**: [A map of causes and clues](unit:reti-bayesiane-1).
 **Per approfondire**: J. B. Tenenbaum, V. de Silva, J. C. Langford, «A Global Geometric Framework for Nonlinear Dimensionality Reduction», *Science*, 2000; L. van der Maaten, G. Hinton, «Visualizing Data Using t-SNE», *Journal of Machine Learning Research*, 2008.
 @ **Further reading**: J. B. Tenenbaum, V. de Silva, J. C. Langford, “A Global Geometric Framework for Nonlinear Dimensionality Reduction”, *Science*, 2000; L. van der Maaten, G. Hinton, “Visualizing Data Using t-SNE”, *Journal of Machine Learning Research*, 2008.

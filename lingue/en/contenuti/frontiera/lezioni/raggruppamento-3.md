@@ -258,8 +258,8 @@ You want to find the villages from the position of the houses. The villages foll
 - Every method contains a definition of group: we choose by looking at the shape of the data.
 :::
 
-**Before this lesson**: [x](unit:raggruppamento-2).
+**Before this lesson**: [Two moves that repeat](unit:raggruppamento-2).
 
-**After this lesson**: [x](unit:raggruppamento-4).
+**After this lesson**: [How many groups there really are](unit:raggruppamento-4).
 
 **Further reading**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, “A Density-Based Algorithm for Discovering Clusters”, *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.

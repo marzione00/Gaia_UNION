@@ -243,8 +243,8 @@ Shuffling the column “height in cm” the error stays the same. In the data th
 - The cases left out, about $37\%$, give a test without extra data.
 :::
 
-**Before this lesson**: [x](unit:alberi-ed-ensemble-2); [x](unit:impostazione-e-validazione-2).
+**Before this lesson**: [What a question is worth](unit:alberi-ed-ensemble-2); [Bias, variance, noise](unit:impostazione-e-validazione-2).
 
-**After this lesson**: [x](unit:alberi-ed-ensemble-4).
+**After this lesson**: [Learning from errors](unit:alberi-ed-ensemble-4).
 
 **Further reading**: L. Breiman, “Random Forests”, *Machine Learning*, 2001; F. Galton, “Vox Populi”, *Nature*, 1907.

@@ -251,8 +251,8 @@ One class lies inside a circle, the other outside. A logistic regression on $x_1
 - The minimum is unique and is reached by steps, unless the classes are completely separate.
 :::
 
-**Before this lesson**: [x](unit:classificazione-1); [x](unit:stima-3).
+**Before this lesson**: [A border between two species](unit:classificazione-1); [The most credible value](unit:stima-3).
 
-**After this lesson**: [x](unit:classificazione-3).
+**After this lesson**: [Choosing the threshold](unit:classificazione-3).
 
 **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.

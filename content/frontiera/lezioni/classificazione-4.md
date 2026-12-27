@@ -269,8 +269,8 @@ Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di l
 
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [x](unit:classificazione-2); [x](unit:impostazione-e-validazione-4).
+**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Dati che tradiscono](unit:impostazione-e-validazione-4).
 
-**Dopo questa lezione**: [x](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
 
 **Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 4; C. Guo e altri, «On Calibration of Modern Neural Networks», *ICML*, 2017.

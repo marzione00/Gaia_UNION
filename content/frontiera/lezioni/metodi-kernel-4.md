@@ -249,8 +249,8 @@ Il modello A dà $0{,}2\pm0{,}4$ e credibilità $-20$; il modello B dà $0{,}2\p
 - Lunghezza, ampiezza e rumore si scelgono con la credibilità, che contiene già il freno.
 :::
 
-**Prima di questa lezione**: [x](unit:metodi-kernel-2); [x](unit:variabili-congiunte-3).
+**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
 
-**Dopo questa lezione**: [x](unit:raggruppamento-1).
+**Dopo questa lezione**: [Gruppi che nessuno ha nominato](unit:raggruppamento-1).
 
 **Per approfondire**: C. E. Rasmussen, C. K. I. Williams, *Gaussian Processes for Machine Learning*, 2006, disponibile in rete; D. G. Krige, «A Statistical Approach to Some Basic Mine Valuation Problems on the Witwatersrand», 1951.

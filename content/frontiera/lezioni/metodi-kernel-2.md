@@ -277,8 +277,8 @@ Dopo l'addestramento, che cosa bisogna conservare per classificare casi nuovi co
 - Si risparmia sulle colonne e si paga sulle righe: la tabella ha $n^2$ numeri.
 :::
 
-**Prima di questa lezione**: [x](unit:metodi-kernel-1); [x](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Prima di questa lezione**: [La strada più larga](unit:metodi-kernel-1); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**Dopo questa lezione**: [x](unit:metodi-kernel-3).
+**Dopo questa lezione**: [Errori ammessi](unit:metodi-kernel-3).
 
 **Per approfondire**: B. Schölkopf, A. J. Smola, *Learning with Kernels*, 2002; C. Leslie, E. Eskin, W. S. Noble, «The Spectrum Kernel», *Pacific Symposium on Biocomputing*, 2002.

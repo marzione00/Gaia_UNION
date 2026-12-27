@@ -58,7 +58,7 @@ Every internal node asks “$x_j\le s$?”. Such a question cuts the space with 
 
 **How large it is.** With $d$ questions in a row there are at most $2^d$ leaves. To isolate $M$ objects we need at least $\log_2M$: twenty questions are enough for $2^{20}=1\,048\,576$. A tree on real data is usually unbalanced, with long branches where the classes mix.
 
-::: legge Orders matter, units do not
+::: legge The order of the values counts
 If a measurement $x_j$ is replaced by $g(x_j)$, where $g$ is increasing, the tree we obtain divides the data in the same way. Centimetres or inches, values or logarithms give the same tree.
 :::
 
@@ -248,8 +248,8 @@ A leaf contains a single datum, of class A. For a new case that falls into it th
 - It is readable and unstable: a few different data may change the first question.
 :::
 
-**Before this lesson**: [x](unit:impostazione-e-validazione-3); [x](unit:classificazione-1).
+**Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [A border between two species](unit:classificazione-1).
 
-**After this lesson**: [x](unit:alberi-ed-ensemble-2).
+**After this lesson**: [What a question is worth](unit:alberi-ed-ensemble-2).
 
 **Further reading**: L. Breiman, J. Friedman, R. Olshen, C. Stone, *Classification and Regression Trees*, 1984; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 8.

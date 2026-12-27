@@ -260,6 +260,6 @@ A single positive point, perhaps badly transcribed, lies very close to the negat
 
 **Before this lesson**: [From the line to probability](unit:classificazione-2); [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3).
 
-**After this lesson**: [x](unit:metodi-kernel-2).
+**After this lesson**: [The kernel trick](unit:metodi-kernel-2).
 
 **Further reading**: V. N. Vapnik, *The Nature of Statistical Learning Theory*, 1995; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapters 4 and 12.

@@ -258,8 +258,8 @@ Vuoi trovare i paesi a partire dalla posizione delle case. I paesi seguono valli
 - Ogni metodo contiene una definizione di gruppo: si sceglie guardando la forma dei dati.
 :::
 
-**Prima di questa lezione**: [x](unit:raggruppamento-2).
+**Prima di questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
 
-**Dopo questa lezione**: [x](unit:raggruppamento-4).
+**Dopo questa lezione**: [Quanti gruppi ci sono davvero](unit:raggruppamento-4).
 
 **Per approfondire**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, «A Density-Based Algorithm for Discovering Clusters», *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.

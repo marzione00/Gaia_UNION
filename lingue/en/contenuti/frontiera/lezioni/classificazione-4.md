@@ -269,8 +269,8 @@ You add to the digit model an eleventh class, “other”, with examples of lett
 
 **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
 
-**Before this lesson**: [x](unit:classificazione-2); [x](unit:impostazione-e-validazione-4).
+**Before this lesson**: [From the line to probability](unit:classificazione-2); [Data that betray](unit:impostazione-e-validazione-4).
 
-**After this lesson**: [x](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
+**After this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
 
 **Further reading**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 4; C. Guo and others, “On Calibration of Modern Neural Networks”, *ICML*, 2017.

@@ -270,8 +270,8 @@ Nel disegno delle prime due componenti dei vini compaiono tre nuvole, e nessuno 
 
 **Dati**: M. Forina e altri, *Wine*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [x](unit:analisi-delle-componenti-principali-2); [x](unit:raggruppamento-4).
+**Prima di questa lezione**: [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2); [Quanti gruppi ci sono davvero](unit:raggruppamento-4).
 
-**Dopo questa lezione**: [x](unit:analisi-delle-componenti-principali-4).
+**Dopo questa lezione**: [Mappe da molte dimensioni](unit:analisi-delle-componenti-principali-4).
 
 **Per approfondire**: J. L. Horn, «A Rationale and Test for the Number of Factors in Factor Analysis», *Psychometrika*, 1965; I. T. Jolliffe, *Principal Component Analysis*, 2002.

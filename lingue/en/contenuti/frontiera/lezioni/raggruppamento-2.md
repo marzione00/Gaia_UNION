@@ -246,8 +246,8 @@ A large wide group stands next to a small narrow one. Which method tells them ap
 - $k$-means is the limit of equal, very narrow bells.
 :::
 
-**Before this lesson**: [x](unit:raggruppamento-1); [x](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [Groups nobody has named](unit:raggruppamento-1); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [x](unit:raggruppamento-3).
+**After this lesson**: [Trees and density](unit:raggruppamento-3).
 
 **Further reading**: S. P. Lloyd, “Least Squares Quantization in PCM”, *IEEE Transactions on Information Theory*, 1982; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapters 8 and 14.

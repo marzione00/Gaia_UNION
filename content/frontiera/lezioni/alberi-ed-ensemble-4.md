@@ -269,8 +269,8 @@ Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore su
 - La foresta riduce la varianza, la spinta la distorsione: e la spinta può imparare il rumore.
 :::
 
-**Prima di questa lezione**: [x](unit:alberi-ed-ensemble-3); [x](unit:ottimizzazione-libera-e-vincolata-1).
+**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
 
-**Dopo questa lezione**: [x](unit:metodi-kernel-1).
+**Dopo questa lezione**: [La strada più larga](unit:metodi-kernel-1).
 
 **Per approfondire**: J. H. Friedman, «Greedy Function Approximation: A Gradient Boosting Machine», *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

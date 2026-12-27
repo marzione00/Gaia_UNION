@@ -270,8 +270,8 @@ You take a thousand points of a single bell in fifty dimensions and make a t-SNE
 - A shape that disappears when the parameters change belonged to the map.
 :::
 
-**Before this lesson**: [x](unit:analisi-delle-componenti-principali-3); [x](unit:grafi-e-alberi-3).
+**Before this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3); [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
 
-**After this lesson**: [x](unit:reti-bayesiane-1).
+**After this lesson**: [A map of causes and clues](unit:reti-bayesiane-1).
 
 **Further reading**: J. B. Tenenbaum, V. de Silva, J. C. Langford, “A Global Geometric Framework for Nonlinear Dimensionality Reduction”, *Science*, 2000; L. van der Maaten, G. Hinton, “Visualizing Data Using t-SNE”, *Journal of Machine Learning Research*, 2008.

@@ -69,7 +69,7 @@ Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comu
 Con i minimi quadrati, l'errore che si farebbe sull'osservazione $i$ imparando da tutte le altre è $\tfrac{e_i}{1-h_i}$, dove $e_i$ è il residuo solito e $h_i$ la sua leva. Un adattamento solo basta per tutti gli $n$ esami.
 :::
 
-**La regola della sobrietà.** Fra i voti quasi pari si sceglie la ricetta più semplice il cui voto sta entro un'incertezza dal migliore. Non è un teorema. È un'abitudine sana, perché il minimo esatto dipende dalla sorte della divisione.
+**La regola della sobrietà.** Fra i voti quasi pari si sceglie la ricetta più semplice il cui voto sta entro un'incertezza dal migliore. È un'abitudine sana più che un teorema: il minimo esatto dipende dalla sorte della divisione.
 
 **Un giro dentro l'altro.** Il voto della ricetta vincente è generoso, perché è stato usato per sceglierla. Se manca una busta chiusa, si fa un giro esterno: ogni volta si lascia fuori una parte, sulle altre si rifà tutta la scelta con un giro interno, e si giudica sulla parte lasciata fuori.
 
@@ -210,14 +210,14 @@ Che cosa succede alla scorciatoia se $h_i=1$? Trova un esempio con una retta e s
 ---
 **Un esempio.** Quattro punti con $x=1$ e uno con $x=5$: il quinto decide da solo la pendenza, e la retta gli passa sopra.
 ---
-**Il significato.** Senza quel punto le $x$ sono tutte uguali e la pendenza resta indeterminata. L'esame non si può fare: nessun altro dato parla di ciò che accade lontano da $1$.
+**Il significato.** Senza quel punto le $x$ sono tutte uguali e la pendenza resta indeterminata. L'esame è impossibile, perché nessun altro dato parla di ciò che accade lontano da $1$.
 :::
 
 ## Hai capito? {#domande}
 
 ::: domanda Che cosa si giudica
 Il voto ottenuto con dieci parti riguarda
-( ) la regola imparata da tutti i dati. | Quella regola non è mai stata esaminata: le regole giudicate sono dieci, imparate dal $90\%$ dei dati.
+( ) la regola imparata da tutti i dati. | Le regole giudicate sono dieci, imparate dal $90\%$ dei dati, e quella finale viene dopo.
 (x) la ricetta: metodo e manopola, con circa quel numero di dati. | È ciò che si vuole sapere prima di imparare un'ultima volta.
 ( ) la migliore delle dieci regole. | Il voto è una media, e nessuna delle dieci viene premiata.
 :::

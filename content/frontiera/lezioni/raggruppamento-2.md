@@ -246,8 +246,8 @@ Un gruppo grande e largo sta accanto a uno piccolo e stretto. Quale metodo li di
 - Le $k$ medie sono il limite di campane uguali e strettissime.
 :::
 
-**Prima di questa lezione**: [x](unit:raggruppamento-1); [x](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Gruppi che nessuno ha nominato](unit:raggruppamento-1); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [x](unit:raggruppamento-3).
+**Dopo questa lezione**: [Alberi e densità](unit:raggruppamento-3).
 
 **Per approfondire**: S. P. Lloyd, «Least Squares Quantization in PCM», *IEEE Transactions on Information Theory*, 1982; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitoli 8 e 14.

@@ -260,6 +260,6 @@ Un solo punto positivo, forse trascritto male, sta vicinissimo al gruppo negativ
 
 **Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3).
 
-**Dopo questa lezione**: [x](unit:metodi-kernel-2).
+**Dopo questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2).
 
 **Per approfondire**: V. N. Vapnik, *The Nature of Statistical Learning Theory*, 1995; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitoli 4 e 12.

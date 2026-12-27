@@ -270,8 +270,8 @@ In the drawing of the first two components of the wines three clouds appear, and
 
 **Data**: M. Forina and others, *Wine*, UCI Machine Learning Repository, CC BY 4.0 licence.
 
-**Before this lesson**: [x](unit:analisi-delle-componenti-principali-2); [x](unit:raggruppamento-4).
+**Before this lesson**: [The axes of a cloud](unit:analisi-delle-componenti-principali-2); [How many groups there really are](unit:raggruppamento-4).
 
-**After this lesson**: [x](unit:analisi-delle-componenti-principali-4).
+**After this lesson**: [Maps from many dimensions](unit:analisi-delle-componenti-principali-4).
 
 **Further reading**: J. L. Horn, “A Rationale and Test for the Number of Factors in Factor Analysis”, *Psychometrika*, 1965; I. T. Jolliffe, *Principal Component Analysis*, 2002.

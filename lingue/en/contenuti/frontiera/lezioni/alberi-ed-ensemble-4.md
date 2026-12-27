@@ -269,8 +269,8 @@ After eighty trees the residuals on the data seen look like pure noise, and the 
 - The forest reduces the variance, boosting the bias: and boosting can learn the noise.
 :::
 
-**Before this lesson**: [x](unit:alberi-ed-ensemble-3); [x](unit:ottimizzazione-libera-e-vincolata-1).
+**Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
 
-**After this lesson**: [x](unit:metodi-kernel-1).
+**After this lesson**: [The widest road](unit:metodi-kernel-1).
 
 **Further reading**: J. H. Friedman, “Greedy Function Approximation: A Gradient Boosting Machine”, *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

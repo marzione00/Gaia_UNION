@@ -256,8 +256,8 @@ Tre criteri consigliano quattro gruppi. Che cosa manca per sostenere che i grupp
 - Un raggruppamento è un'ipotesi: la conferma viene da misure che non ha usato.
 :::
 
-**Prima di questa lezione**: [x](unit:raggruppamento-3); [x](unit:impostazione-e-validazione-3).
+**Prima di questa lezione**: [Alberi e densità](unit:raggruppamento-3); [Esami a rotazione](unit:impostazione-e-validazione-3).
 
-**Dopo questa lezione**: [x](unit:analisi-delle-componenti-principali-1).
+**Dopo questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1).
 
 **Per approfondire**: R. Tibshirani, G. Walther, T. Hastie, «Estimating the Number of Clusters in a Data Set via the Gap Statistic», *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, «Silhouettes», *Journal of Computational and Applied Mathematics*, 1987.

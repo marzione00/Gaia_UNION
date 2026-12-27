@@ -211,7 +211,7 @@ I punteggi dei negativi sono $N(0,1)$, quelli dei positivi $N(d,1)$. Mostra che 
 
 ::: domanda Che cosa cambia con la frequenza
 Lo stesso controllo, con la stessa soglia, passa da un ospedale a un esame per tutti, dove i malati sono molto più rari. Quale quota cambia di più?
-( ) Il richiamo. | Si calcola fra i soli malati, e non risente di quanti siano i sani.
+( ) Il richiamo. | Si calcola fra i soli malati, quindi il numero dei sani lo lascia uguale.
 ( ) La quota di falsi allarmi fra i sani. | Riguarda i soli sani: resta la stessa.
 (x) La precisione. | Con pochi malati, gli allarmi vengono quasi tutti dai sani.
 :::
@@ -239,8 +239,8 @@ Abbassando la soglia, che cosa si può dire con certezza?
 - Con probabilità attendibili si dà l'allarme sopra $\tfrac{c_A}{c_A+c_M}$.
 :::
 
-**Prima di questa lezione**: [x](unit:classificazione-2); [x](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [x](unit:classificazione-4).
+**Dopo questa lezione**: [Dieci classi, scritte a mano](unit:classificazione-4).
 
 **Per approfondire**: T. Fawcett, «An Introduction to ROC Analysis», *Pattern Recognition Letters*, 2006; D. M. Green, J. A. Swets, *Signal Detection Theory and Psychophysics*, 1966.
