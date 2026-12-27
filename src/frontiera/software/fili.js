@@ -55,7 +55,8 @@ export function avanza(M, s, k) {
             (n in s.comuni ? t.comuni : t.suoi[k])[n] = v;
     return t;
 }
-const nome = s => JSON.stringify([s.pc, s.comuni, s.suoi, s.chi]);
+/** Chi tiene le serrature dipende soltanto dalle righe già eseguite, quindi `pc` basta a dirlo. */
+const nome = s => JSON.stringify([s.pc, s.comuni, s.suoi]);
 /** Tutti gli stati raggiungibili, con quante alternanze arrivano a ogni fine. Gli stati si visitano per numero di righe già
  * eseguite, quindi ogni conto è completo quando serve. */
 export function esplora(M, massimo = 40000) {
