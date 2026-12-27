@@ -1,0 +1,16 @@
+{
+ "Intervalli: una promessa messa alla prova": "Intervals: a promise put to the test",
+ "stima più o meno 1,96 errori": "estimate plus or minus 1.96 errors",
+ "di Wilson": "Wilson’s",
+ "di Clopper e Pearson": "Clopper and Pearson’s",
+ "quota vera": "true share",
+ "Metodo": "Method",
+ "copertura con questa quota": "coverage with this share",
+ "la peggiore fra 0,01 e 0,99": "the worst between 0.01 and 0.99",
+ "intervallo con {0} successi su {1}": "interval with {0} successes out of {1}",
+ "da {0} a {1}": "from {0} to {1}",
+ "curva seconda": null,
+ "Con quota vera {0} la promessa del 95% è mantenuta: {1}.": "With true share {0} the promise of 95% is kept: {1}.",
+ "Con quota vera {0} l’intervallo la contiene soltanto nel {1} dei casi, invece del 95%.": "With true share {0} the interval contains it in only {1} of the cases, instead of 95%.",
+ "prove": "trials"
+}

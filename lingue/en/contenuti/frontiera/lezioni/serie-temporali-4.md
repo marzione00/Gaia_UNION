@@ -56,7 +56,7 @@ $$\frac1n\Big(1+2\sum_{h\ge1}\rho_h\,\rho'_h\Big),\qquad n_{\text{eff}}=n\,\frac
 where the second formula concerns two autoregressions. If one of the two is pure noise, the product is zero and the usual formula is fine: to create imaginary correlations **two** memories are needed.
 
 ::: legge The changes
-Let $x_t$ and $y_t$ be two independent walks. The correlation between $\Delta x_t=x_t-x_{t-1}$ and $\Delta y_t=y_t-y_{t-1}$ tends to zero as $n$ grows. That between $x_t$ and $y_t$ tends to no number: it stays scattered between $-1$ and $1$, however long the series.
+Let $x_t$ and $y_t$ be two independent walks. The correlation between $\Delta x_t=x_t-x_{t-1}$ and $\Delta y_t=y_t-y_{t-1}$ tends to zero as $n$ grows. That between $x_t$ and $y_t$ has no limit: it stays scattered between $-1$ and $1$, however long the series.
 :::
 
 ::: lettura The same data, two questions

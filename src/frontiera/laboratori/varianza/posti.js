@@ -46,8 +46,8 @@ export function apri(q) {
                 gruppo = i => (i < a.length ? 'uno' : 'due'),
                 posti = [R.slice(0, a.length), R.slice(a.length)];
             q.conti([
-                ['medie', `${numero(media(a), 2)} e ${numero(media(b), 2)}`],
-                ['posti medi', `${numero(media(posti[0]), 2)} e ${numero(media(posti[1]), 2)}`],
+                ['medie', `${numero(media(a), 2)}; ${numero(media(b), 2)}`],
+                ['posti medi', `${numero(media(posti[0]), 2)}; ${numero(media(posti[1]), 2)}`],
                 [`«${conf.nomi[1]}» supera «${conf.nomi[0]}»`, `${numero(U.U, 1)} volte su ${a.length * b.length}`],
                 ['p sui posti', scriviP(U.p)],
                 ['p sui valori, con Student', scriviP(t.p)]

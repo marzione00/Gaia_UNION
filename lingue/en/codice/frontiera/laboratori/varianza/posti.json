@@ -1,0 +1,16 @@
+{
+ "Varianza: soltanto l’ordine": "Variance: only the order",
+ "dato più grande": "largest datum",
+ "posti medi": "mean ranks",
+ "«{0}» supera «{1}»": "“{0}” exceeds “{1}”",
+ "{0} volte su {1}": "{0} times out of {1}",
+ "p sui posti": "p on the ranks",
+ "p sui valori, con Student": "p on the values, with Student",
+ "tacca sinistra": null,
+ "tacca destra": null,
+ "posto in fila": "rank",
+ "Sui posti p vale {0}, sui valori {1}. Spostando il dato più grande cambia soltanto il secondo, finché l’ordine resta uguale.": "On the ranks p is {0}, on the values {1}. Moving the largest datum changes only the second, as long as the order stays the same.",
+ "uno": null,
+ "due": null,
+ "!medie": "means"
+}

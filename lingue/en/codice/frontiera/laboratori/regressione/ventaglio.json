@@ -1,0 +1,12 @@
+{
+ "Regressione: un ventaglio di rette": "Regression: a fan of lines",
+ "osservazioni per campione": "observations per sample",
+ "dispersione σ": "spread σ",
+ "quanto sono sparse le x": "how spread out the x are",
+ "Altri campioni": "More samples",
+ "pendenza vera": "true slope",
+ "media delle pendenze stimate": "mean of the estimated slopes",
+ "deviazione delle pendenze stimate": "standard deviation of the estimated slopes",
+ "errore standard dalla formula": "standard error from the formula",
+ "Quaranta rette, ognuna da un campione diverso. La pendenza oscilla di circa {0}; la formula prevede {1}.": "Forty lines, each from a different sample. The slope fluctuates by about {0}; the formula predicts {1}."
+}

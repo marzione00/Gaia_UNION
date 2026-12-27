@@ -56,7 +56,7 @@ $$\frac1n\Big(1+2\sum_{h\ge1}\rho_h\,\rho'_h\Big),\qquad n_{\text{eff}}=n\,\frac
 dove la seconda formula riguarda due autoregressioni. Se una delle due è puro rumore, il prodotto è zero e la formula solita va bene: per creare correlazioni di fantasia servono **due** memorie.
 
 ::: legge Le variazioni
-Siano $x_t$ e $y_t$ due passeggiate indipendenti. La correlazione fra $\Delta x_t=x_t-x_{t-1}$ e $\Delta y_t=y_t-y_{t-1}$ tende a zero al crescere di $n$. Quella fra $x_t$ e $y_t$ non tende a nessun numero: resta sparsa fra $-1$ e $1$, per quanto lunga sia la serie.
+Siano $x_t$ e $y_t$ due passeggiate indipendenti. La correlazione fra $\Delta x_t=x_t-x_{t-1}$ e $\Delta y_t=y_t-y_{t-1}$ tende a zero al crescere di $n$. Quella fra $x_t$ e $y_t$ è priva di limite: resta sparsa fra $-1$ e $1$, per quanto lunga sia la serie.
 :::
 
 ::: lettura Gli stessi dati, due domande

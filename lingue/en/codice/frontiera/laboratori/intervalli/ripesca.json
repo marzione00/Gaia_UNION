@@ -1,0 +1,22 @@
+{
+ "Intervalli: ripescare dal campione": "Intervals: resampling from the sample",
+ "la media": "the mean",
+ "la mediana": "the median",
+ "la deviazione standard": "the standard deviation",
+ "il terzo quartile": "the third quartile",
+ "campioni ripescati": "resampled samples",
+ "Statistica": "Statistic",
+ "Ripesca di nuovo": "Resample again",
+ "valore sul campione": "value on the sample",
+ "errore standard stimato": "estimated standard error",
+ "ancora pochi": "still too few",
+ "il 95% centrale": "the central 95%",
+ "da {0} a {1}": "from {0} to {1}",
+ "tacca sinistra": null,
+ "il campione; più grandi i dati ripescati più volte": "the sample; larger the data drawn several times",
+ "i valori della statistica, uno per campione": "the values of the statistic, one per sample",
+ "Su {0} campioni ripescati, il 95% centrale dei valori va da {1} a {2}.": "Over {0} resampled samples, the central 95% of the values goes from {1} to {2}.",
+ "Aumenta il numero dei campioni: la forma compare dopo qualche decina.": "Increase the number of samples: the shape appears after a few dozen.",
+ "due": null,
+ "spento": null
+}

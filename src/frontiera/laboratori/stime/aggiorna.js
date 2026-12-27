@@ -43,7 +43,7 @@ export function apri(q) {
                 ['media prima', numero(a / (a + b), 3)],
                 ['quota osservata', prove ? numero(O.quota, 3) : 'nessun dato'],
                 ['media dopo', numero(O.media, 3)],
-                ['il 95% sta fra', `${numero(O.intervallo[0], 3)} e ${numero(O.intervallo[1], 3)}`],
+                ['intervallo al 95%', `${numero(O.intervallo[0], 3)}; ${numero(O.intervallo[1], 3)}`],
                 ['probabilità che superi la metà', percento(O.oltre(0.5))]
             ]);
             return {

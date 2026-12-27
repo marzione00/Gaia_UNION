@@ -25,10 +25,10 @@ const STATISTICHE = {
         quartile: v => quantileDi(v, 0.75)
     },
     NOMI = [
-        ['media', 'media'],
-        ['mediana', 'mediana'],
-        ['deviazione', 'deviazione standard'],
-        ['quartile', 'terzo quartile']
+        ['media', 'la media'],
+        ['mediana', 'la mediana'],
+        ['deviazione', 'la deviazione standard'],
+        ['quartile', 'il terzo quartile']
     ],
     QUANTE = [1, 2, 5, 10, 50, 200, 1000, 4000];
 

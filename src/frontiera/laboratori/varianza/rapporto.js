@@ -32,7 +32,7 @@ export function apri(q) {
                 P = new Piano([0, x1], [0, 1.05], { alto: 24, basso: 262, sinistra: 16, destra: 444 }),
                 p = 1 - effe.F(F, g, h);
             q.conti([
-                ['gradi di libertà', `${g} e ${h}`],
+                ['gradi di libertà', `${g}; ${h}`],
                 ['soglia al 5%', numero(s, 3)],
                 ['p del rapporto visto', scriviP(p)]
             ]);

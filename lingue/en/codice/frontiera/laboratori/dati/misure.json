@@ -1,0 +1,12 @@
+{
+ "Dati: coppie di misure": "Data: pairs of measurements",
+ "Mostra il disegno": "Show the drawing",
+ "quante coppie": "number of pairs",
+ "media di x": "mean of x",
+ "media di y": "mean of y",
+ "deviazione di x": "standard deviation of x",
+ "deviazione di y": "standard deviation of y",
+ "Correlazione {0}. Tocca il piano per aggiungere un punto, tocca un punto per toglierlo.": "Correlation {0}. Tap the plane to add a point, tap a point to remove it.",
+ "Il disegno è nascosto. Prova a immaginarlo a partire dai numeri.": "The drawing is hidden. Try to imagine it starting from the numbers.",
+ "!correlazione": "correlation"
+}

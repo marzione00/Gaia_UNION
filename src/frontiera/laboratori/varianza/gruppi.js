@@ -51,7 +51,7 @@ export function apri(q) {
                 ['varianza fra i gruppi', numero(A.fra.mq, 3)],
                 ['varianza dentro i gruppi', numero(A.dentro.mq, 3)],
                 ['rapporto F', numero(A.fra.F, 2)],
-                ['gradi di libertà', `${A.fra.gradi} e ${A.dentro.gradi}`],
+                ['gradi di libertà', `${A.fra.gradi}; ${A.dentro.gradi}`],
                 ['p', scriviP(A.fra.p)]
             ]);
             return {

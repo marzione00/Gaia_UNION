@@ -1,0 +1,11 @@
+{
+ "Regressione: la retta e le sue fasce": "Regression: the line and its bands",
+ "previsione in x =": "prediction at x =",
+ "Con tutti i punti sulla stessa verticale la retta manca.": "With all the points on the same vertical there is no line.",
+ "{0}, errore {1}": "{0}, error {1}",
+ "p della pendenza": "p of the slope",
+ "dispersione attorno alla retta": "spread around the line",
+ "In x = {0} la media prevista è {1}, più o meno {2}; un dato nuovo cade entro {3}, con fiducia del 95%.": "At x = {0} the predicted mean is {1}, plus or minus {2}; a new datum falls within {3}, with 95% confidence.",
+ "!pendenza": "slope",
+ "!intercetta": "intercept"
+}

@@ -1,0 +1,18 @@
+{
+ "Regressione: quanto pesa un punto": "Regression: how much a point weighs",
+ "i dati e la retta": "the data and the line",
+ "gli scarti dalla retta": "the deviations from the line",
+ "le leve e gli scarti": "the leverages and the deviations",
+ "Disegno": "Drawing",
+ "punto osservato": "observed point",
+ "{0}, in media {1}": "{0}, on average {1}",
+ "scarto standardizzato": "standardised deviation",
+ "distanza di Cook": "Cook’s distance",
+ "pendenza con tutti": "slope with all",
+ "pendenza senza questo punto": "slope without this point",
+ "Questo punto comanda: senza di lui la pendenza passa da {0} a {1}.": "This point commands: without it the slope goes from {0} to {1}.",
+ "Togliendo questo punto la pendenza passa da {0} a {1}. I cerchi più grandi sono i punti che contano di più.": "Removing this point the slope goes from {0} to {1}. The larger circles are the points that count the most.",
+ "forte": null,
+ "due": null,
+ "!leva": "leverage"
+}
