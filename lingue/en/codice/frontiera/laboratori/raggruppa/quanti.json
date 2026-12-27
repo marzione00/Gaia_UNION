@@ -14,5 +14,6 @@
  "La somma dei quadrati cala a ogni centro in più: da sola non dice dove fermarsi. Il confronto con il caso consiglia {0}.": "The sum of squares falls with every extra centre: alone it does not say where to stop. The comparison with chance advises {0}.",
  "!uno": null,
  "!due": null,
- "!tre": null
+ "!tre": null,
+ "!sagoma": "silhouette"
 }
