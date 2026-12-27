@@ -52,7 +52,7 @@ Eseguiti il 26 dicembre 2026 con Node.js 22, prima della pubblicazione.
 | Controllo | Risultato |
 |---|---:|
 | `npm run lint` | 580 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1142 test |
+| `npm test` | 1146 test |
 | `npm run check` | 5418 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
 | `npm run test:http` | 6408 indirizzi su 9750 file |
