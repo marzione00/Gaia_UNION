@@ -1,0 +1,264 @@
+unit: concorrenza-3
+titolo: Scambiarsi messaggi ¦ Exchanging messages
+sottotitolo: Invece di dividere un dato, consegnarlo: code con un numero di posti, e un filo solo che aspetta molte cose insieme ¦ Instead of sharing a piece of data, handing it over: queues with a number of places, and a single thread waiting for many things at once
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La memoria che sale ¦ The memory that rises
+Un programma riceve fotografie e ne prepara le miniature. Un filo le legge dalla rete, un altro le rimpicciolisce, e fra i due c'è una lista in cui il primo appoggia e il secondo prende. Di notte arrivano migliaia di foto, più in fretta di quanto si riesca a lavorarle. La lista si allunga, la memoria sale, e alle quattro il sistema operativo chiude il programma. Eppure la lista è protetta, senza corse e senza stalli. Che cosa manca?
+@ A program receives photographs and prepares their thumbnails. One thread reads them from the network, another shrinks them, and between the two there is a list in which the first puts and the second takes. At night thousands of photos arrive, faster than they can be processed. The list grows, the memory rises, and at four the operating system closes the program. And yet the list is protected, without races and without deadlocks. What is missing?
+:::
+
+# idea
+::: idea Il passavivande ¦ The serving hatch
+Fra la cucina e la sala c'è un ripiano su cui stanno sei piatti. Il cuoco appoggia, il cameriere prende, e nessuno dei due entra nella stanza dell'altro. Se il ripiano è pieno il cuoco si ferma: la sala gli sta dicendo di rallentare **senza dire una parola**. Se è vuoto si ferma il cameriere. Il numero di posti sul ripiano decide quanta fretta dell'uno può essere assorbita dalla calma dell'altro.
+@ Between the kitchen and the dining room there is a shelf that holds six plates. The cook puts down, the waiter picks up, and neither enters the other's room. If the shelf is full the cook stops: the dining room is telling them to slow down **without saying a word**. If it is empty the waiter stops. The number of places on the shelf decides how much of one's haste can be absorbed by the other's calm.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un ripiano ha per forza una misura. Una lista in memoria sembra infinita, e proprio questo l'aveva resa pericolosa: il rallentamento va chiesto esplicitamente.
+@ A shelf necessarily has a size. A list in memory seems infinite, and this is precisely what had made it dangerous: slowing down must be asked for explicitly.
+- Un piatto consegnato è altrove. Se il messaggio è un oggetto che chi lo spedisce continua a modificare, i due stanno ancora dividendo un dato, e tornano le [corse](unit:concorrenza-1). Dopo la consegna, il mittente deve lasciarlo andare.
+@ A plate that has been handed over is elsewhere. If the message is an object that the sender keeps modifying, the two are still sharing data, and the [races](unit:concorrenza-1) come back. After handing it over, the sender must let it go.
+
+# esperimento
+::: previsione Allungare la coda ¦ Lengthening the queue
+Chi produce impiega $1$ secondo a pezzo, chi consuma $2$. I pezzi sono otto. Con un posto in coda si finisce al secondo $17$. E con otto posti?
+@ The producer takes $1$ second per item, the consumer $2$. There are eight items. With one place in the queue we finish at second $17$. And with eight places?
+( ) Al secondo $9$, circa la metà.
+@ At second $9$, about half.
+( ) Al secondo $13$.
+@ At second $13$.
+(x) Ancora al secondo $17$.
+@ Still at second $17$.
+( ) Più tardi, perché la coda va gestita.
+@ Later, because the queue has to be managed.
+>>> esito
+Il passo lo dà il più lento: otto pezzi da $2$ secondi, più il primo secondo di attesa. La coda permette a chi produce di finire prima, e chi consuma ha lo stesso lavoro davanti. Una coda assorbe le **raffiche**; se la differenza è di tutti i giorni, la riempie e basta.
+@ The pace is set by the slower one: eight items of $2$ seconds each, plus the first second of waiting. The queue lets the producer finish earlier, and the consumer has the same work ahead. A queue absorbs **bursts**; if the difference is there every day, it simply fills up.
+:::
+::: laboratorio fili
+{"vista":"coda","scelte":[{"nome":"⟦raffiche¦bursts⟧","produce":[1,1,1,1,6,1,1,1,1,4],"consuma":[2,2,2,2,2,2,2,2,2,2],"posti":0},{"nome":"⟦produrre è più veloce¦producing is faster⟧","produce":[1,1,1,1,1,1,1,1],"consuma":[2,2,2,2,2,2,2,2],"posti":1},{"nome":"⟦due pezzi difficili¦two hard items⟧","produce":[1,1,1,6],"consuma":[3,3,1,1],"posti":0}]}
+---
+Nel primo esempio aumenta i posti uno alla volta. Da quale numero in poi il tempo smette di scendere? Le linee sottili sono attese: chi le fa, e quando?
+@ In the first example increase the places one at a time. From which number on does the time stop falling? The thin lines are waits: who makes them, and when?
+:::
+
+# formalismo
+Una **coda limitata** con $k$ posti ha due azioni. `metti` aspetta se la coda è piena, `prendi` aspetta se è vuota. Dentro c'è una serratura, e chi usa la coda può ignorarla: la [promessa](unit:oggetti-e-funzioni-1) è che ogni pezzo messo esca una volta sola, nell'ordine in cui è entrato.
+@ A **bounded queue** with $k$ places has two actions. `put` waits if the queue is full, `get` waits if it is empty. Inside there is a lock, and whoever uses the queue may ignore it: the [promise](unit:oggetti-e-funzioni-1) is that every item put in comes out exactly once, in the order in which it entered.
+::: definizione Passaggio di messaggi ¦ Message passing
+Più fili si **scambiano messaggi** quando ciascuno tiene per sé i propri dati e comunica soltanto attraverso code. Un dato appartiene a un filo per volta: chi lo mette in coda vi rinuncia, chi lo prende ne diventa il padrone.
+@ Several threads **exchange messages** when each keeps its own data to itself and communicates only through queues. A piece of data belongs to one thread at a time: whoever puts it in the queue gives it up, whoever takes it becomes its owner.
+:::
+Il rallentamento che una coda piena impone a chi produce si chiama **contropressione**. È la parte che mancava al programma delle fotografie: con cento posti, il filo che legge si sarebbe fermato, e la rete avrebbe aspettato con lui.
+@ The slowing down that a full queue imposes on the producer is called **backpressure**. It is the part that was missing from the photograph program: with a hundred places, the reading thread would have stopped, and the network would have waited with it.
+Quando si può mettere il pezzo $i$? Quando è pronto e quando il pezzo $i-k$ è uscito, liberando un posto. E quando si può prendere? Quando è entrato e quando chi consuma ha finito il precedente:
+@ When can item $i$ be put in? When it is ready and when item $i-k$ has left, freeing a place. And when can it be taken? When it has entered and when the consumer has finished the previous one:
+$$\text{⟦entra¦in⟧}_i=\max(\text{⟦pronto¦ready⟧}_i,\ \text{⟦esce¦out⟧}_{i-k})\qquad\text{⟦esce¦out⟧}_i=\max(\text{⟦entra¦in⟧}_i,\ \text{⟦fine¦done⟧}_{i-1})$$
+**Un filo, molte attese.** Spesso un programma passa quasi tutto il tempo ad aspettare: la rete, il disco, una persona. Aspettare non richiede un filo a testa. Un **ciclo di eventi** è un filo solo con un elenco di lavori sospesi: ne riprende uno, lo porta avanti finché deve aspettare di nuovo, lo rimette nell'elenco, passa al prossimo pronto.
+@ **One thread, many waits.** Often a program spends almost all its time waiting: for the network, the disk, a person. Waiting does not require one thread each. An **event loop** is a single thread with a list of suspended jobs: it resumes one, carries it forward until it must wait again, puts it back in the list, moves to the next one that is ready.
+::: lettura Aspettare insieme, lavorare in fila ¦ Waiting together, working in line
+{{fig:unfilomolteattese}}
+---
+$$\parte{w}{\max(\text{⟦attese¦waits⟧})}\;\;\le\;\;\text{⟦durata¦duration⟧}\;\;\le\;\;\parte{w}{\max(\text{⟦attese¦waits⟧})}+\parte{f}{\sum\text{⟦lavoro¦work⟧}}$$
+[w] ⋯ : le **attese** si sovrappongono tutte, senza occupare il filo
+@ the **waits** all overlap, without occupying the thread
+[f] ▢ : il **lavoro** vero passa dal filo uno per volta
+@ the real **work** goes through the thread one at a time
+:::
+Nei linguaggi con `async` e `await`, una funzione dichiara i punti in cui può essere sospesa. Fra un `await` e l'altro nessuno può inserirsi: le alternanze possibili sono poche e si vedono nel testo.
+@ In languages with `async` and `await`, a function declares the points at which it can be suspended. Between one `await` and the next nobody can step in: the possible interleavings are few and can be seen in the text.
+::: approfondimento Processi che si parlano ¦ Processes that talk
+Nel $1978$ Tony Hoare propose una matematica in cui i programmi hanno in comune soltanto lo scambio di messaggi, e un incontro fra chi manda e chi riceve è l'unico modo di mettersi d'accordo. Il linguaggio Go ne ha preso i **canali**. Pochi anni prima, nel $1973$, Carl Hewitt e i suoi colleghi avevano descritto gli **attori**, ognuno con la sua casella di posta. Alla Ericsson, negli anni Ottanta, Joe Armstrong e il suo gruppo costruirono su un'idea simile il linguaggio Erlang per le centrali telefoniche: milioni di processi leggeri che non condividono niente, e quando uno si guasta un altro lo fa ripartire. Le centrali che restano in servizio per anni nascono da programmi scritti sapendo che ogni parte, prima o poi, si guasta.
+@ In $1978$ Tony Hoare proposed a mathematics in which programs have nothing in common but the exchange of messages, and a meeting between sender and receiver is the only way of agreeing. The language Go took its **channels** from it. A few years earlier, in $1973$, Carl Hewitt and his colleagues had described **actors**, each with its own mailbox. At Ericsson, in the nineteen-eighties, Joe Armstrong and his group built on a similar idea the language Erlang for telephone exchanges: millions of light processes that share nothing, and when one fails another restarts it. Exchanges that stay in service for years come from programs written knowing that every part, sooner or later, breaks down.
+:::
+
+# dimostrazione
+**Più posti fanno finire prima, o alla stessa ora.** Confronta una coda con $k$ posti e una con $k+1$, a parità di durate. Si mostra per induzione su $i$ che con più posti ogni istante, `pronto`, `entra`, `esce`, `fine`, arriva prima o insieme. Il pezzo $i$ comincia a essere prodotto quando il precedente è entrato, quindi `pronto` è in anticipo o pari. `entra` è il massimo fra `pronto` e l'uscita del pezzo $i-k-1$ invece che $i-k$: un pezzo precedente, uscito prima. `esce` e `fine` sono massimi e somme di istanti già in anticipo. Il massimo di numeri più piccoli è più piccolo, o uguale. $\square$
+@ **More places make it finish earlier, or at the same time.** Compare a queue with $k$ places and one with $k+1$, with the same durations. We show by induction on $i$ that with more places every instant, `ready`, `in`, `out`, `done`, comes earlier or at the same time. Item $i$ starts being produced when the previous one has entered, so `ready` is early or even. `in` is the maximum of `ready` and the exit of item $i-k-1$ instead of $i-k$: an earlier item, which left earlier. `out` and `done` are maxima and sums of instants already early. The maximum of smaller numbers is smaller, or equal. $\square$
+**Sotto un certo tempo è impossibile scendere.** Chi produce deve comunque fare tutti i pezzi, e chi consuma lavorarli tutti dopo il primo: la durata è almeno la più grande fra $\sum p_i+c_n$ e $p_1+\sum c_i$. Nel secondo esempio del laboratorio la seconda vale $1+16=17$, e si raggiunge già con un posto. $\square$
+@ **Below a certain time it is impossible to go.** The producer must in any case make all the items, and the consumer process them all after the first: the duration is at least the greater of $\sum p_i+c_n$ and $p_1+\sum c_i$. In the second example of the laboratory the latter is $1+16=17$, and it is already reached with one place. $\square$
+
+# esempi
+::: esempio Quattro pezzi, un posto ¦ Four items, one place
+Le durate di produzione sono $1,1,1,6$, quelle di consumo $3,3,1,1$. La coda ha un posto.
+@ The production times are $1,1,1,6$, the consumption times $3,3,1,1$. The queue has one place.
+| pezzo | pronto | entra | esce | finito |
+@ | item | ready | in | out | done |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 4 |
+| 2 | 2 | 2 | 4 | 7 |
+| 3 | 3 | 4 | 7 | 8 |
+| 4 | 10 | 10 | 10 | 11 |
+**Il punto da guardare.** Il terzo pezzo è pronto al secondo $3$ e trova il posto occupato dal secondo: entra soltanto al $4$. Chi produce ha perso un secondo, e il pezzo lungo è partito in ritardo.
+@ **The point to look at.** The third item is ready at second $3$ and finds the place occupied by the second: it enters only at $4$. The producer has lost a second, and the long item started late.
+**Con due posti** il terzo entra al $3$, il quarto è pronto al $9$, e si finisce al $10$. Il limite è $\sum p_i+c_4=9+1=10$: aggiungerne altri è inutile.
+@ **With two places** the third enters at $3$, the fourth is ready at $9$, and we finish at $10$. The limit is $\sum p_i+c_4=9+1=10$: adding more is useless.
+:::
+Il programma è un ciclo di eventi in quindici righe. Ogni lavoro è un generatore: `yield s` vuol dire «svegliami fra $s$ secondi». L'orologio è simulato, così il risultato è sempre lo stesso.
+@ The program is an event loop in fifteen lines. Every job is a generator: `yield s` means "wake me up in $s$ seconds". The clock is simulated, so the result is always the same.
+```python Un ciclo di eventi ¦ An event loop
+import heapq
+
+def ⟦esegui¦run⟧(*⟦lavori¦jobs⟧):
+    ⟦ora¦now⟧, ⟦sveglie¦alarms⟧ = 0, [(0, k, ⟦lavoro¦job⟧) for k, ⟦lavoro¦job⟧ in enumerate(⟦lavori¦jobs⟧)]
+    while ⟦sveglie¦alarms⟧:
+        ⟦quando¦when⟧, k, ⟦lavoro¦job⟧ = heapq.heappop(⟦sveglie¦alarms⟧)
+        ⟦ora¦now⟧ = max(⟦ora¦now⟧, ⟦quando¦when⟧)
+        try:
+            ⟦cosa¦what⟧, ⟦durata¦length⟧ = ⟦lavoro¦job⟧.send(None)
+        except StopIteration:
+            continue
+        print(f"{⟦ora¦now⟧:4}  {k}: {⟦cosa¦what⟧}")
+        if ⟦cosa¦what⟧ == "⟦calcola¦compute⟧":
+            ⟦ora¦now⟧ += ⟦durata¦length⟧
+            heapq.heappush(⟦sveglie¦alarms⟧, (⟦ora¦now⟧, k, ⟦lavoro¦job⟧))
+        else:
+            heapq.heappush(⟦sveglie¦alarms⟧, (⟦ora¦now⟧ + ⟦durata¦length⟧, k, ⟦lavoro¦job⟧))
+    return ⟦ora¦now⟧
+
+def ⟦pagina¦page⟧(⟦rete¦network⟧, ⟦conti¦work⟧):
+    yield "⟦chiede¦request⟧", ⟦rete¦network⟧
+    yield "⟦calcola¦compute⟧", ⟦conti¦work⟧
+
+print("⟦finito a¦finished at⟧", ⟦esegui¦run⟧(⟦pagina¦page⟧(20, 1), ⟦pagina¦page⟧(50, 1), ⟦pagina¦page⟧(30, 1)))
+print("⟦in fila¦one by one⟧:", 20 + 1 + 50 + 1 + 30 + 1)
+>>> uscita
+⟦   0  0: chiede¦   0  0: request⟧
+⟦   0  1: chiede¦   0  1: request⟧
+⟦   0  2: chiede¦   0  2: request⟧
+⟦  20  0: calcola¦  20  0: compute⟧
+⟦  30  2: calcola¦  30  2: compute⟧
+⟦  50  1: calcola¦  50  1: compute⟧
+⟦finito a 51¦finished at 51⟧
+⟦in fila: 103¦one by one: 103⟧
+```
+Tre pagine chieste nello stesso istante, con attese di $20$, $50$ e $30$, sono pronte a $51$ invece che a $103$. Tutto è accaduto in un filo solo, senza serrature: il guadagno viene dall'aver sovrapposto le attese. Se una pagina richiedesse mille unità di calcolo, tutte le altre resterebbero ferme fino alla fine.
+@ Three pages requested at the same instant, with waits of $20$, $50$ and $30$, are ready at $51$ instead of $103$. Everything happened in a single thread, without locks: the gain comes from having overlapped the waits. If one page required a thousand units of computation, all the others would stand still until the end.
+
+# errori
+::: errore Una coda senza limite ¦ A queue without a limit
+Funziona benissimo in ogni prova e crolla la notte in cui il lavoro arriva più in fretta. Il limite va scelto, e va deciso che cosa fare quando è raggiunto: far aspettare, rifiutare con un messaggio, buttare il più vecchio.
+@ It works perfectly in every trial and collapses on the night when work arrives faster. The limit must be chosen, and it must be decided what to do when it is reached: make them wait, refuse with a message, throw away the oldest.
+:::
+::: errore Un calcolo lungo nel ciclo di eventi ¦ A long computation in the event loop
+Il filo è uno. Se una funzione calcola per tre secondi, per tre secondi nessun pulsante risponde e nessun messaggio parte. I calcoli lunghi si affidano ad altri processori, e al ciclo torna il risultato.
+@ The thread is one. If a function computes for three seconds, for three seconds no button responds and no message leaves. Long computations are entrusted to other processors, and the result comes back to the loop.
+:::
+::: errore Spedire e continuare a modificare ¦ Sending and continuing to modify
+`coda.put(v)` seguito da `v.append(x)` consegna una lista e poi la cambia sotto gli occhi di chi la legge. Si spedisce una copia, oppure un valore immutabile.
+@ `queue.put(v)` followed by `v.append(x)` hands over a list and then changes it under the eyes of the reader. Send a copy, or an immutable value.
+:::
+
+# esercizi
+::: esercizio Tre scaricamenti ¦ Three downloads [base]
+Tre file richiedono di aspettare la rete per $2$, $5$ e $3$ secondi. Quanto ci vuole (a) scaricandoli uno dopo l'altro; (b) chiedendoli insieme? (c) E se dopo ciascuno serve un secondo di calcolo, su un filo solo?
+@ Three files require waiting for the network for $2$, $5$ and $3$ seconds. How long does it take (a) downloading them one after the other; (b) asking for them together? (c) And if after each a second of computation is needed, on a single thread?
+>>> soluzione
+**(a)** $2+5+3=10$ secondi. **(b)** Il più lungo: $5$.
+@ **(a)** $2+5+3=10$ seconds. **(b)** The longest: $5$.
+---
+**(c)** Il primo è pronto a $2$ e si calcola fino a $3$; in quel momento arriva l'altro, da $3$ a $4$; l'ultimo arriva a $5$ e finisce a $6$. In fila sarebbero $13$.
+@ **(c)** The first is ready at $2$ and is computed until $3$; at that moment the other arrives, from $3$ to $4$; the last arrives at $5$ and ends at $6$. One after the other they would be $13$.
+:::
+::: esercizio Chi si ferma ¦ Who stops [base]
+Una coda ha $3$ posti. Per ciascuna situazione di' chi aspetta: (a) la coda è vuota e chi consuma ha finito; (b) è piena e chi produce ha un pezzo pronto; (c) contiene $2$ pezzi, e tutti e due hanno appena finito il loro lavoro.
+@ A queue has $3$ places. For each situation say who waits: (a) the queue is empty and the consumer has finished; (b) it is full and the producer has an item ready; (c) it contains $2$ items, and both have just finished their job.
+>>> soluzione
+**(a)** Aspetta chi consuma. **(b)** Aspetta chi produce: è la contropressione.
+@ **(a)** The consumer waits. **(b)** The producer waits: it is backpressure.
+---
+**(c)** Nessuno. C'è un posto libero e c'è qualcosa da prendere.
+@ **(c)** Nobody. There is a free place and there is something to take.
+:::
+::: esercizio Compilare la tabella ¦ Filling in the table [medio]
+Produzione $1,1,4$, consumo $2,2,2$, un posto. Compila `pronto`, `entra`, `esce`, `finito` per i tre pezzi. Aggiungere posti farebbe finire prima? E togliere la coda, con consegna a mano?
+@ Production $1,1,4$, consumption $2,2,2$, one place. Fill in `ready`, `in`, `out`, `done` for the three items. Would adding places make it finish earlier? And removing the queue, handing over directly?
+>>> soluzione
+**Il primo.** $1,1,1,3$. **Il secondo.** Pronto a $2$, entra a $2$ perché il primo è uscito a $1$, esce a $3$, finito a $5$.
+@ **The first.** $1,1,1,3$. **The second.** Ready at $2$, in at $2$ because the first left at $1$, out at $3$, done at $5$.
+---
+**Il terzo.** Comincia a $2$, pronto a $6$, entra ed esce a $6$, finito a $8$.
+@ **The third.** It starts at $2$, ready at $6$, in and out at $6$, done at $8$.
+---
+**I posti.** Il limite è $\sum p_i+c_3=6+2=8$: già raggiunto. Senza coda, il secondo pezzo si consegna a $3$, il terzo parte da $3$ ed è pronto a $7$: si finisce a $9$.
+@ **The places.** The limit is $\sum p_i+c_3=6+2=8$: already reached. Without a queue, the second item is handed over at $3$, the third starts at $3$ and is ready at $7$: we finish at $9$.
+:::
+::: esercizio La legge di Little ¦ Little's law [medio]
+In un sistema stabile il numero medio di richieste presenti è $L=\lambda W$: arrivi al secondo per tempo medio di permanenza. (a) Un server riceve $200$ richieste al secondo, e ciascuna resta $0{,}15$ secondi. Quante ne ha in casa in media? (b) Una coda contiene in media $30$ pezzi, e ne escono $12$ al secondo. Quanto aspetta un pezzo? (c) Perché la coda delle fotografie esce dalle ipotesi?
+@ In a stable system the average number of requests present is $L=\lambda W$: arrivals per second times average time spent inside. (a) A server receives $200$ requests per second, and each stays $0.15$ seconds. How many does it have inside on average? (b) A queue contains $30$ items on average, and $12$ per second leave it. How long does an item wait? (c) Why does the queue of photographs fall outside the hypotheses?
+>>> soluzione
+**(a)** $L=200\cdot0{,}15=30$ richieste: se ogni richiesta occupasse un filo, ne servirebbero una trentina.
+@ **(a)** $L=200\cdot0.15=30$ requests: if every request occupied a thread, about thirty would be needed.
+---
+**(b)** In un sistema stabile ne entrano tante quante ne escono: $W=30/12=2{,}5$ secondi.
+@ **(b)** In a stable system as many enter as leave: $W=30/12=2.5$ seconds.
+---
+**(c)** Gli arrivi superano le uscite: il numero cresce senza fermarsi, e una media di lungo periodo non esiste.
+@ **(c)** The arrivals exceed the departures: the number grows without stopping, and a long-term average does not exist.
+:::
+::: esercizio Uno stallo fatto di messaggi ¦ A deadlock made of messages [avanzato]
+A manda a B attraverso una coda di un posto, e B manda ad A attraverso un'altra di un posto. Ciascuno prima mette due messaggi, poi ne prende due. (a) Che cosa succede? (b) Quanti posti servono al minimo perché funzioni sempre? (c) Più fili sono in fila, e ognuno manda soltanto a quelli dopo di lui. Chi vuole prendere accetta da qualunque coda abbia qualcosa, e aspetta soltanto messaggi che qualcuno manderà. Dimostra che lo stallo è impossibile.
+@ A sends to B through a queue of one place, and B sends to A through another of one place. Each first puts two messages, then takes two. (a) What happens? (b) How many places are needed at least for it always to work? (c) Several threads are in a row, and each sends only to those after it. Whoever wants to take accepts from any queue that has something, and waits only for messages that someone will send. Prove that deadlock is impossible.
+>>> soluzione
+**(a)** Ciascuno mette il primo messaggio, poi trova la coda piena e aspetta che l'altro prenda. L'altro sta facendo lo stesso. Stallo, senza una sola serratura in vista.
+@ **(a)** Each puts the first message, then finds the queue full and waits for the other to take. The other is doing the same. Deadlock, without a single lock in sight.
+---
+**(b)** Due posti per coda: ognuno completa i suoi invii e passa a prendere. Basta anche darne due a una sola delle code: chi la usa finisce di mandare e comincia a svuotare l'altra.
+@ **(b)** Two places per queue: each completes its sends and moves on to taking. It is also enough to give two to only one of the queues: whoever uses it finishes sending and starts emptying the other.
+---
+**(c)** Supponi che tutti quelli che hanno ancora da fare siano bloccati. Se qualcuno lo è su un invio, prendi l'ultimo della fila fra questi: aspetta posto in una coda piena verso un filo $F$ più avanti. $F$ ha qualcosa da prendere, quindi una presa andrebbe avanti; ed essere bloccato su un invio va contro la scelta. Se tutti sono bloccati su una presa, il primo della fila aspetta un messaggio da uno ancora prima di lui, che ha da fare e quindi sarebbe bloccato anche lui: contro la scelta. In ogni caso qualcuno si muove. $\square$
+@ **(c)** Suppose that all those who still have work to do are stuck. If someone is stuck on a send, take the last in the row among these: it waits for room in a full queue towards a thread $F$ further on. $F$ has something to take, so a take would go forward; and being stuck on a send goes against the choice. If all are stuck on a take, the first in the row waits for a message from one even earlier, which has work to do and so would be stuck too: against the choice. In every case someone moves. $\square$
+:::
+
+# domande
+::: domanda A che cosa serve la coda ¦ What the queue is for
+Chi produce è in media due volte più veloce di chi consuma. Raddoppiare i posti in coda risolve?
+@ The producer is on average twice as fast as the consumer. Does doubling the places in the queue solve it?
+( ) Sì, purché ci sia una serratura. | La serratura protegge la coda, e il ritmo resta quello.
+@ Yes, provided there is a lock. | The lock protects the queue, and the pace stays the same.
+(x) No, rimanda il momento in cui si riempie. | Serve un consumo più veloce, o una produzione più lenta.
+@ No, it postpones the moment when it fills up. | Faster consumption is needed, or slower production.
+( ) Sì, perché c'è più spazio. | Lo spazio si riempie, e si torna al punto di prima.
+@ Yes, because there is more room. | The room fills up, and we are back where we were.
+:::
+::: domanda Perché un filo basta ¦ Why one thread is enough
+Un server con un solo filo tiene aperte diecimila connessioni. Com'è possibile?
+@ A server with a single thread keeps ten thousand connections open. How is it possible?
+( ) Ogni connessione ha un suo filo nascosto. | Sarebbero diecimila fili, e l'ipotesi dice uno.
+@ Every connection has its own hidden thread. | They would be ten thousand threads, and the hypothesis says one.
+(x) Quasi tutte stanno aspettando, e aspettare non occupa il filo. | Il filo lavora per chi è pronto.
+@ Almost all of them are waiting, and waiting does not occupy the thread. | The thread works for those that are ready.
+( ) Il processore esegue diecimila istruzioni per volta. | Ne esegue una manciata.
+@ The processor executes ten thousand instructions at a time. | It executes a handful.
+:::
+::: domanda Dopo la consegna ¦ After handing over
+Un filo mette una lista in coda. Che cosa può farne dopo?
+@ A thread puts a list in the queue. What may it do with it afterwards?
+(x) Niente: appartiene a chi la prenderà. | È la regola che tiene lontane le corse.
+@ Nothing: it belongs to whoever will take it. | It is the rule that keeps races away.
+( ) Modificarla, purché prenda una serratura. | Se servisse una serratura, tanto valeva dividere il dato fin dall'inizio.
+@ Modify it, provided it takes a lock. | If a lock were needed, one might as well have shared the data from the start.
+( ) Leggerla e modificarla, perché è sua. | Le modifiche si vedrebbero dall'altra parte, in un momento qualunque.
+@ Read it and modify it, because it is its own. | The changes would be seen on the other side, at any moment.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con i messaggi un dato appartiene a un filo per volta, e le corse spariscono.
+@ With messages a piece of data belongs to one thread at a time, and races vanish.
+- Una coda limitata rallenta chi corre troppo: assorbe le raffiche, e il ritmo lo dà il più lento.
+@ A bounded queue slows down whoever runs too fast: it absorbs bursts, and the pace is set by the slowest.
+- Un ciclo di eventi sovrappone le attese in un filo solo, e un calcolo lungo ferma tutti.
+@ An event loop overlaps the waits in a single thread, and a long computation stops everyone.
+- Anche le code possono formare un giro di attese.
+@ Queues too can form a loop of waits.
+:::
+**Prima di questa lezione**: [Aspettare il proprio turno](unit:concorrenza-2), [Funzioni che ricordano](unit:oggetti-e-funzioni-3).
+@ **Before this lesson**: [Waiting one's turn](unit:concorrenza-2), [Functions that remember](unit:oggetti-e-funzioni-3).
+**Dopo questa lezione**: [Fare insieme per davvero](unit:concorrenza-4).
+@ **After this lesson**: [Really doing it together](unit:concorrenza-4).
+**Per approfondire**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.
+@ **Further reading**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.

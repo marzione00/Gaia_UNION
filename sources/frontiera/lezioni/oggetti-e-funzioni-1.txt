@@ -1,0 +1,276 @@
+unit: oggetti-e-funzioni-1
+titolo: Oggetti che mantengono una promessa ¦ Objects that keep a promise
+sottotitolo: Chiudere i dati dietro pochi metodi, perché ciò che è vero all'inizio resti vero per sempre ¦ Closing the data behind a few methods, so that what is true at the start stays true forever
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Meno un libro ¦ Minus one book
+Una mattina il programma di una biblioteca annuncia che di un romanzo sono disponibili $-1$ copie. Il numero sta in una variabile, e nel programma ci sono quarantatré punti che la modificano, scritti in sei anni da cinque persone. Uno di loro ha sbagliato, e per trovarlo bisogna leggerli tutti. Si poteva fare in modo che i sospettati fossero **tre**?
+@ One morning a library's program announces that $-1$ copies of a novel are available. The number sits in a variable, and in the program there are forty-three places that modify it, written over six years by five people. One of them is wrong, and to find it all of them must be read. Could it have been arranged that the suspects were **three**?
+:::
+Un numero come quello ha una regola: sta fra zero e il totale delle copie. La regola era nella testa di chi ha scritto la prima riga, e da nessun'altra parte. Un **oggetto** è un modo di scriverla nel programma e di affidarla a qualcuno.
+@ A number like that has a rule: it lies between zero and the total number of copies. The rule was in the head of whoever wrote the first line, and nowhere else. An **object** is a way of writing it into the program and of entrusting it to someone.
+
+# idea
+::: idea Il vetro del distributore ¦ The glass of the vending machine
+Un distributore di bevande tiene insieme due conti, le monete nella cassetta e le lattine sugli scaffali. Da fuori si vedono soltanto i tasti. Ogni tasto fa un lavoro completo: incassa **e** consegna, oppure restituisce tutto. Se il vetro fosse aperto, qualcuno prenderebbe una lattina senza pagare, e la sera i conti sarebbero falsi. Il vetro serve a questo: fa in modo che i due conti cambino soltanto **insieme**, per mano di chi conosce la regola.
+@ A drinks vending machine keeps two accounts together, the coins in the box and the cans on the shelves. From outside only the buttons can be seen. Each button does a complete job: it takes the money **and** delivers, or it gives everything back. If the glass were open, someone would take a can without paying, and in the evening the accounts would be false. This is what the glass is for: it makes the two accounts change only **together**, at the hand of those who know the rule.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un vetro è solido. In alcuni linguaggi, come Java, i campi privati sono protetti davvero; in Python un nome che comincia con `_` è un cartello con scritto «vietato entrare», e chi vuole passa.
+@ Glass is solid. In some languages, such as Java, private fields are really protected; in Python a name starting with `_` is a sign saying "no entry", and whoever wants to walks past it.
+- Un distributore serve un cliente per volta. Un oggetto chiamato da due parti di programma nello stesso momento può essere sorpreso con il lavoro a metà: se ne parla in [Due mani sullo stesso foglio](unit:concorrenza-1).
+@ A vending machine serves one customer at a time. An object called by two parts of a program at the same moment can be caught with the job half done: this is discussed in [Two hands on the same sheet](unit:concorrenza-1).
+
+# esperimento
+::: previsione Quante mosse per rompere un intervallo? ¦ How many moves to break an interval?
+Un oggetto Intervallo ha due campi, `basso` e `alto`, e promette `basso <= alto`. Ha tre metodi: `sali` sposta tutti e due di uno, `allarga` alza `alto`, `stringi` lo abbassa se `basso < alto`. Si parte da $2$ e $5$, e i campi sono chiusi. Quante chiamate servono per avere `basso` più grande di `alto`?
+@ An Interval object has two fields, `low` and `high`, and promises `low <= high`. It has three methods: `up` moves both by one, `widen` raises `high`, `shrink` lowers it if `low < high`. We start from $2$ and $5$, and the fields are closed. How many calls are needed to have `low` greater than `high`?
+( ) Quattro, una più della larghezza di partenza.
+@ Four, one more than the starting width.
+( ) Dipende dall'ordine delle chiamate.
+@ It depends on the order of the calls.
+(x) Nessun numero di chiamate basta.
+@ No number of calls is enough.
+( ) Almeno otto, perché i campi arrivano fino a otto.
+@ At least eight, because the fields go up to eight.
+>>> esito
+Ogni metodo, partendo da uno stato in cui la promessa è vera, ne lascia uno in cui è ancora vera. Dopo una chiamata è vera, quindi dopo due, quindi dopo mille. Per saperlo si sono guardati tre metodi, uno alla volta, senza provare nessuna sequenza.
+@ Every method, starting from a state in which the promise is true, leaves one in which it is still true. After one call it is true, so after two, so after a thousand. To know this we looked at three methods, one at a time, without trying any sequence.
+:::
+::: laboratorio oggetti
+{"vista":"promessa","scelte":[{"nome":"⟦un intervallo¦an interval⟧","classe":"⟦Intervallo¦Interval⟧","campi":{"⟦basso¦low⟧":2,"⟦alto¦high⟧":5},"promessa":"⟦basso <= alto¦low <= high⟧","metodi":{"⟦sali¦up⟧":["⟦basso = basso + 1¦low = low + 1⟧","⟦alto = alto + 1¦high = high + 1⟧"],"⟦allarga¦widen⟧":["⟦alto = alto + 1¦high = high + 1⟧"],"⟦stringi¦shrink⟧":["⟦if basso < alto: alto = alto - 1¦if low < high: high = high - 1⟧"]}},{"nome":"⟦un controllo dimenticato¦a forgotten check⟧","classe":"⟦Intervallo¦Interval⟧","campi":{"⟦basso¦low⟧":2,"⟦alto¦high⟧":5},"promessa":"⟦basso <= alto¦low <= high⟧","metodi":{"⟦sali¦up⟧":["⟦basso = basso + 1¦low = low + 1⟧","⟦alto = alto + 1¦high = high + 1⟧"],"⟦allarga¦widen⟧":["⟦alto = alto + 1¦high = high + 1⟧"],"⟦stringi¦shrink⟧":["⟦alto = alto - 1¦high = high - 1⟧"]}},{"nome":"⟦copie e prestiti¦copies and loans⟧","classe":"⟦Scaffale¦Shelf⟧","campi":{"⟦copie¦copies⟧":3,"⟦prestiti¦loans⟧":1},"promessa":"⟦0 <= prestiti <= copie¦0 <= loans <= copies⟧","metodi":{"⟦presta¦lend⟧":["⟦if prestiti < copie: prestiti = prestiti + 1¦if loans < copies: loans = loans + 1⟧"],"⟦rientra¦give_back⟧":["⟦if prestiti > 0: prestiti = prestiti - 1¦if loans > 0: loans = loans - 1⟧"],"⟦compra¦buy⟧":["⟦copie = copie + 1¦copies = copies + 1⟧"],"⟦scarta¦discard⟧":["⟦if copie > 0: copie = copie - 1¦if copies > 0: copies = copies - 1⟧"]}}]}
+---
+Nel terzo esempio uno dei quattro metodi tradisce la promessa. Leggili e di' quale, poi chiedi al laboratorio la strada più breve. Infine apri i campi e tocca una casella scura: quali metodi adesso si comportano male?
+@ In the third example one of the four methods betrays the promise. Read them and say which, then ask the laboratory for the shortest path. Finally open the fields and tap a dark square: which methods now misbehave?
+:::
+
+# formalismo
+Un **oggetto** tiene insieme uno **stato**, cioè i valori dei suoi campi, e i **metodi**, le funzioni che possono leggerlo e cambiarlo. Una **classe** è il progetto da cui si costruiscono oggetti dello stesso tipo. L'**interfaccia** è l'elenco dei metodi con ciò che promettono: è tutto quello che serve sapere per usarlo.
+@ An **object** holds together a **state**, that is the values of its fields, and the **methods**, the functions that may read it and change it. A **class** is the design from which objects of the same type are built. The **interface** is the list of the methods with what they promise: it is all one needs to know in order to use it.
+::: definizione Invariante di un oggetto ¦ Invariant of an object
+Una proprietà $I(s)$ dello stato $s$ è un **invariante** se è vera appena l'oggetto è costruito e ogni volta che un metodo ha finito. **Incapsulare** vuol dire fare in modo che soltanto i metodi scrivano nei campi.
+@ A property $I(s)$ of the state $s$ is an **invariant** if it is true as soon as the object is built and every time a method has finished. To **encapsulate** means to arrange that only the methods write into the fields.
+:::
+::: lettura Tre obblighi e un vetro ¦ Three obligations and a pane of glass
+{{fig:guscio}}
+---
+$$\parte{a}{I(s_0)}\qquad\quad\parte{b}{I(s)\;\Rightarrow\;I(m(s))}\qquad\quad\parte{c}{s}$$
+[a] $s_0$ : lo stato appena **costruito** rispetta la promessa
+@ the state just **built** respects the promise
+[b] $m$ : ogni **metodo** la ritrova vera e la lascia vera
+@ every **method** finds it true and leaves it true
+[c] $s$ : i **campi**, dietro il vetro, cambiano soltanto per mano dei metodi
+@ the **fields**, behind the glass, change only at the hand of the methods
+:::
+::: legge La promessa resta ¦ The promise stays
+Se la promessa vale alla costruzione, se ogni metodo la conserva e se nessun altro scrive nei campi, allora vale dopo qualunque sequenza di chiamate, lunga quanto si vuole.
+@ If the promise holds at construction, if every method preserves it and if nobody else writes into the fields, then it holds after any sequence of calls, however long.
+:::
+Durante un metodo la promessa può essere falsa per un istante: `sali` alza `basso`, poi `alto`, e con un intervallo di larghezza zero fra le due righe `basso` supera `alto`. Conta soltanto il momento in cui il metodo restituisce la mano.
+@ During a method the promise may be false for an instant: `up` raises `low`, then `high`, and with an interval of width zero, between the two lines `low` exceeds `high`. Only the moment when the method hands back control matters.
+**Lo stesso oggetto, oppure uno uguale.** Un nome porta a un oggetto, e due nomi possono portare allo **stesso**: ciò che si cambia attraverso l'uno si vede attraverso l'altro. In Python `a is b` chiede se l'oggetto è lo stesso, `a == b` se i due valgono uguale. Due banconote da dieci euro sono uguali e sono due; il tuo conto e «il conto numero $17$» possono essere uno solo.
+@ **The same object, or an equal one.** A name leads to an object, and two names can lead to the **same** one: what is changed through one is seen through the other. In Python `a is b` asks whether the object is the same, `a == b` whether the two have equal value. Two ten-euro notes are equal and they are two; your account and "account number $17$" may be a single one.
+::: approfondimento Da un'isola di navi alle finestre ¦ From an island of ships to windows
+Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano programmi che simulavano porti e fabbriche. Ogni nave aveva i suoi dati e il suo comportamento, e conveniva tenerli nello stesso posto. Il linguaggio che ne nacque, Simula $67$, aveva già classi, oggetti e discendenza. Nel $1972$ David Parnas, su una rivista per ingegneri del software, diede la ragione più profonda: un programma si divide in parti **secondo le decisioni che potrebbero cambiare**, e ogni parte nasconde la sua. Nello stesso decennio, in California, il gruppo di Alan Kay costruì con Smalltalk un ambiente fatto di soli oggetti, finestre comprese. C++, Java, Python e JavaScript discendono in modi diversi da questi antenati.
+@ In the nineteen-sixties, in Oslo, Ole-Johan Dahl and Kristen Nygaard were writing programs that simulated harbours and factories. Every ship had its own data and its own behaviour, and it paid to keep them in the same place. The language that came out of it, Simula $67$, already had classes, objects and inheritance. In $1972$ David Parnas, in a journal for software engineers, gave the deeper reason: a program is divided into parts **according to the decisions that might change**, and each part hides its own. In the same decade, in California, Alan Kay's group built with Smalltalk an environment made only of objects, windows included. C++, Java, Python and JavaScript descend in different ways from these ancestors.
+:::
+
+# dimostrazione
+**La promessa resta.** Si procede per induzione sul numero $n$ di chiamate. Con $n=0$ lo stato è $s_0$, e $I(s_0)$ vale per il primo obbligo. Supponi che dopo $n$ chiamate lo stato $s_n$ rispetti la promessa. Fra una chiamata e l'altra nessuno scrive nei campi, quindi la chiamata $n+1$ trova ancora $s_n$; il metodo $m$ produce $s_{n+1}=m(s_n)$, e per il secondo obbligo $I(s_{n+1})$ è vera. $\square$
+@ **The promise stays.** We proceed by induction on the number $n$ of calls. With $n=0$ the state is $s_0$, and $I(s_0)$ holds by the first obligation. Suppose that after $n$ calls the state $s_n$ respects the promise. Between one call and the next nobody writes into the fields, so call $n+1$ still finds $s_n$; the method $m$ produces $s_{n+1}=m(s_n)$, and by the second obligation $I(s_{n+1})$ is true. $\square$
+**Dove serve il vetro.** Nella prova c'è una frase breve, «fra una chiamata e l'altra nessuno scrive nei campi». Se una riga qualunque del programma può farlo, l'induzione si spezza lì. Con il vetro, per controllare un oggetto di $k$ metodi bastano $k+1$ verifiche. Senza, bisogna guardare tutte le righe del programma che toccano quei campi, e tornare a guardarle ogni volta che se ne aggiunge una. $\square$
+@ **Where the glass is needed.** In the proof there is a short sentence, "between one call and the next nobody writes into the fields". If any line of the program can do so, the induction breaks there. With the glass, to check an object with $k$ methods $k+1$ verifications are enough. Without it, we must look at every line of the program that touches those fields, and look again every time one is added. $\square$
+**Un vetro che perde.** Un metodo restituisce la lista interna, la stessa e senza copiarla. Chi la riceve ha un secondo nome per l'interno dell'oggetto, e una sua `append` cambia lo stato fra una chiamata e l'altra. Nessun metodo è sbagliato, eppure la frase breve è diventata falsa. $\square$
+@ **A leaking glass.** A method returns the internal list, the very same one, without copying it. Whoever receives it has a second name for the inside of the object, and one `append` of theirs changes the state between one call and the next. No method is wrong, and yet the short sentence has become false. $\square$
+
+# esempi
+::: esempio Una fila in cinque posti ¦ A queue in five places
+Una fila d'attesa è tenuta in un vettore di $N=5$ posti, disposti ad anello. I campi sono `inizio`, il posto del primo, e `quanti`. La promessa è $0\le\text{quanti}\le N$ e $0\le\text{inizio}<N$.
+@ A waiting queue is kept in an array of $N=5$ places, arranged in a ring. The fields are `start`, the place of the first, and `count`. The promise is $0\le\text{count}\le N$ and $0\le\text{start}<N$.
+**Entrare.** Se `quanti` è minore di $5$, il nuovo va al posto $(\text{inizio}+\text{quanti})\bmod 5$ e `quanti` cresce di uno. Con `inizio` $=3$ e `quanti` $=4$ i posti occupati sono $3,4,0,1$, e il nuovo va in $(3+4)\bmod 5=2$.
+@ **Entering.** If `count` is less than $5$, the newcomer goes to place $(\text{start}+\text{count})\bmod 5$ and `count` grows by one. With `start` $=3$ and `count` $=4$ the occupied places are $3,4,0,1$, and the newcomer goes to $(3+4)\bmod 5=2$.
+**Uscire.** Se `quanti` è maggiore di zero, esce chi sta in `inizio`, che diventa $(\text{inizio}+1)\bmod 5$; `quanti` cala di uno.
+@ **Leaving.** If `count` is greater than zero, the one at `start` leaves, and `start` becomes $(\text{start}+1)\bmod 5$; `count` decreases by one.
+**Il controllo.** Entrare porta `quanti` al più a $5$, uscire al meno a $0$, e il resto della divisione per $5$ sta sempre fra $0$ e $4$. Tre righe di verifica valgono per tutte le file possibili. Chi usa la fila ignora l'anello: domani si potrà sostituirlo con una lista, e nessuno se ne accorgerà.
+@ **The check.** Entering brings `count` to $5$ at most, leaving to $0$ at least, and the remainder of the division by $5$ always lies between $0$ and $4$. Three lines of verification hold for every possible queue. Whoever uses the queue knows nothing of the ring: tomorrow it may be replaced by a list, and nobody will notice.
+:::
+Lo scaffale della biblioteca, scritto come classe. Il metodo `vale` controlla la promessa, e il programma prova prima la strada giusta, poi quella che passa da un vetro che perde.
+@ The library shelf, written as a class. The method `holds` checks the promise, and the program first tries the right way, then the one that goes through a leaking glass.
+```python Uno scaffale che mantiene la promessa ¦ A shelf that keeps the promise
+class ⟦Scaffale¦Shelf⟧:
+    """⟦Promessa: i lettori sono diversi fra loro e mai più delle copie.¦Promise: the readers are all different and never more than the copies.⟧"""
+
+    def __init__(self, ⟦copie¦copies⟧):
+        self.⟦_copie¦_copies⟧ = ⟦copie¦copies⟧
+        self.⟦_lettori¦_readers⟧ = []
+
+    def ⟦vale¦holds⟧(self):
+        ⟦lettori¦readers⟧ = self.⟦_lettori¦_readers⟧
+        return len(set(⟦lettori¦readers⟧)) == len(⟦lettori¦readers⟧) <= self.⟦_copie¦_copies⟧
+
+    def ⟦presta¦lend⟧(self, ⟦chi¦who⟧):
+        if ⟦chi¦who⟧ in self.⟦_lettori¦_readers⟧ or len(self.⟦_lettori¦_readers⟧) == self.⟦_copie¦_copies⟧:
+            return False
+        self.⟦_lettori¦_readers⟧.append(⟦chi¦who⟧)
+        return True
+
+    def ⟦rientra¦give_back⟧(self, ⟦chi¦who⟧):
+        if ⟦chi¦who⟧ in self.⟦_lettori¦_readers⟧:
+            self.⟦_lettori¦_readers⟧.remove(⟦chi¦who⟧)
+
+    def ⟦disponibili¦available⟧(self):
+        return self.⟦_copie¦_copies⟧ - len(self.⟦_lettori¦_readers⟧)
+
+    def ⟦interno¦inside⟧(self):
+        return self.⟦_lettori¦_readers⟧
+
+    def ⟦elenco¦listing⟧(self):
+        return tuple(self.⟦_lettori¦_readers⟧)
+
+s = ⟦Scaffale¦Shelf⟧(2)
+for ⟦chi¦who⟧ in ["Ada", "Alan", "Grace", "Ada"]:
+    print(f"{⟦chi¦who⟧:6}", s.⟦presta¦lend⟧(⟦chi¦who⟧), s.⟦disponibili¦available⟧(), s.⟦vale¦holds⟧())
+try:
+    s.⟦elenco¦listing⟧().append("Grace")
+except AttributeError:
+    print("⟦una tupla resta com'è¦a tuple stays as it is⟧:", s.⟦vale¦holds⟧())
+s.⟦interno¦inside⟧().append("Grace")
+print("⟦dal vetro che perde¦through the leaking glass⟧:", s.⟦disponibili¦available⟧(), s.⟦vale¦holds⟧())
+>>> uscita
+Ada    True 1 True
+Alan   True 0 True
+Grace  False 0 True
+Ada    False 0 True
+⟦una tupla resta com'è: True¦a tuple stays as it is: True⟧
+⟦dal vetro che perde: -1 False¦through the leaking glass: -1 False⟧
+```
+Le prime quattro righe mostrano due prestiti riusciti e due rifiutati, con la promessa sempre vera. Poi `elenco` consegna una tupla, cioè una copia che resta com'è, e lo scaffale è salvo. `interno` consegna la lista stessa: basta una riga scritta altrove, e le copie disponibili diventano $-1$. È il guasto della biblioteca, e adesso si sa da dove può entrare.
+@ The first four lines show two successful loans and two refused, with the promise always true. Then `listing` hands over a tuple, that is a copy that stays as it is, and the shelf is safe. `inside` hands over the list itself: one line written elsewhere is enough, and the available copies become $-1$. It is the library's fault, and now we know where it can get in.
+
+# errori
+::: errore Un metodo per leggere e uno per scrivere, per ogni campo ¦ One method to read and one to write, for every field
+Se `scrivi_basso` e `scrivi_alto` accettano qualunque numero, il vetro è aperto e in più c'è un cartello. I metodi utili hanno il nome di un'azione completa, `sali`, `presta`, `trasferisci`, e portano da uno stato buono a un altro stato buono.
+@ If `set_low` and `set_high` accept any number, the glass is open and there is a sign on it as well. Useful methods bear the name of a complete action, `up`, `lend`, `transfer`, and lead from a good state to another good state.
+:::
+::: errore Confondere lo stesso con uguale ¦ Confusing the same with equal
+`b = a` aggiunge un nome, e l'oggetto resta uno. Chi scrive `b = a` per avere una copia di sicurezza scopre che la copia cambia insieme all'originale. Una copia si chiede esplicitamente, per esempio con `list(a)`.
+@ `b = a` adds a name, and the object remains one. Whoever writes `b = a` to have a backup copy discovers that the copy changes together with the original. A copy is asked for explicitly, for example with `list(a)`.
+:::
+::: errore Controllare la promessa soltanto in alcuni metodi ¦ Checking the promise only in some methods
+Un metodo aggiunto per ultimo, come `scarta` nel laboratorio, è spesso quello che la rompe: chi lo scrive pensa alle copie e dimentica i prestiti. L'invariante va scritto in cima alla classe, dove chiunque aggiunga un metodo lo legge.
+@ A method added last, like `discard` in the laboratory, is often the one that breaks it: whoever writes it thinks of the copies and forgets the loans. The invariant should be written at the top of the class, where anyone adding a method will read it.
+:::
+
+# esercizi
+::: esercizio Un orologio ¦ A clock [base]
+Un Orologio promette `0 <= ore <= 23` e `0 <= minuti <= 59`. Il metodo `avanti` è: `minuti = minuti + 1`, poi `if minuti == 60:` con `minuti = 0` e `ore = ore + 1`. Mantiene la promessa? Se no, correggilo.
+@ A Clock promises `0 <= hours <= 23` and `0 <= minutes <= 59`. The method `tick` is: `minutes = minutes + 1`, then `if minutes == 60:` with `minutes = 0` and `hours = hours + 1`. Does it keep the promise? If not, correct it.
+>>> soluzione
+**Il caso che la rompe.** Da $23$ ore e $59$ minuti si arriva a $24$ ore e $0$ minuti: la promessa è falsa. Da ogni altro stato va bene.
+@ **The case that breaks it.** From $23$ hours and $59$ minutes we arrive at $24$ hours and $0$ minutes: the promise is false. From every other state it is fine.
+---
+**La correzione.** `ore = (ore + 1) % 24`: il resto della divisione per $24$ sta sempre fra $0$ e $23$.
+@ **The correction.** `hours = (hours + 1) % 24`: the remainder of the division by $24$ always lies between $0$ and $23$.
+:::
+::: esercizio Quanti oggetti? ¦ How many objects? [base]
+Si esegue `a = [1, 2]`, poi `b = a`, poi `c = [1, 2]`, poi `b.append(3)`. Quanti oggetti lista esistono? Quanto valgono `a`, `c`, `a is b`, `a == b`, `a == c`?
+@ We run `a = [1, 2]`, then `b = a`, then `c = [1, 2]`, then `b.append(3)`. How many list objects exist? What are the values of `a`, `c`, `a is b`, `a == b`, `a == c`?
+>>> soluzione
+**Due liste.** Ogni coppia di parentesi quadre ne costruisce una; `b = a` ne riusa una.
+@ **Two lists.** Every pair of square brackets builds one; `b = a` reuses one.
+---
+**I valori.** `a` è `[1, 2, 3]` e `c` è `[1, 2]`. `a is b` e `a == b` sono vere, `a == c` è falsa: prima di `append` era vera.
+@ **The values.** `a` is `[1, 2, 3]` and `c` is `[1, 2]`. `a is b` and `a == b` are true, `a == c` is false: before `append` it was true.
+:::
+::: esercizio Un triangolo ¦ A triangle [medio]
+Un Triangolo ha i lati $a\ge b\ge c>0$ e promette $a<b+c$. Il metodo `allunga(d)` aggiunge $d>0$ al lato $a$. Per quali $d$ mantiene la promessa? Il metodo `scala(k)`, che moltiplica i tre lati per $k>0$, ha bisogno di un controllo?
+@ A Triangle has sides $a\ge b\ge c>0$ and promises $a<b+c$. The method `lengthen(d)` adds $d>0$ to side $a$. For which $d$ does it keep the promise? Does the method `scale(k)`, which multiplies the three sides by $k>0$, need a check?
+>>> soluzione
+**Allungare.** Dopo il metodo serve $a+d<b+c$, cioè $d<b+c-a$. Il numero a destra è positivo proprio perché la promessa valeva prima.
+@ **Lengthening.** After the method we need $a+d<b+c$, that is $d<b+c-a$. The number on the right is positive precisely because the promise held before.
+---
+**Scalare.** Da $a<b+c$, moltiplicando per $k>0$, segue $ka<kb+kc$, e anche l'ordine dei lati resta: basta controllare $k>0$.
+@ **Scaling.** From $a<b+c$, multiplying by $k>0$, it follows that $ka<kb+kc$, and the order of the sides stays too: it is enough to check $k>0$.
+---
+**La lezione.** Il controllo di un metodo si ricava dalla promessa scritta **dopo** il metodo, risalendo.
+@ **The lesson.** The check of a method is obtained from the promise written **after** the method, going backwards.
+:::
+::: esercizio Contare gli stati ¦ Counting the states [medio]
+Nella fila ad anello con $N$ posti, quante coppie (`inizio`, `quanti`) rispettano la promessa? Quante rappresentano la fila vuota? Perché chi confronta due file non può limitarsi a confrontare i campi?
+@ In the ring queue with $N$ places, how many pairs (`start`, `count`) respect the promise? How many represent the empty queue? Why can't someone comparing two queues simply compare the fields?
+>>> soluzione
+**Tutte.** `inizio` ha $N$ valori e `quanti` ne ha $N+1$, da $0$ a $N$: sono $N(N+1)$ coppie. Con $N=5$ sono $30$.
+@ **All of them.** `start` has $N$ values and `count` has $N+1$, from $0$ to $N$: there are $N(N+1)$ pairs. With $N=5$ there are $30$.
+---
+**Le vuote.** Quelle con `quanti` $=0$, qualunque sia `inizio`: $N$.
+@ **The empty ones.** Those with `count` $=0$, whatever `start` is: $N$.
+---
+**Il confronto.** Due file vuote con `inizio` diverso hanno campi diversi e sono la stessa fila per chi le usa. L'uguaglianza va decisa sul **significato**: le persone in attesa, nell'ordine.
+@ **The comparison.** Two empty queues with different `start` have different fields and are the same queue for whoever uses them. Equality must be decided on the **meaning**: the people waiting, in order.
+:::
+::: esercizio Dal dentro al significato ¦ From the inside to the meaning [avanzato]
+Un Insieme di numeri è tenuto in una lista. Nella versione A la lista è crescente e senza ripetizioni; nella versione B non c'è alcuna promessa. (a) Quante liste di lunghezza $3$ rappresentano $\{1,2\}$ in ciascuna versione? (b) Dimostra che nella versione A due insiemi sono uguali se e solo se le liste sono uguali. (c) Quale delle due rende veloce aggiungere e quale cercare?
+@ A Set of numbers is kept in a list. In version A the list is increasing and without repetitions; in version B there is no promise at all. (a) How many lists of length $3$ represent $\{1,2\}$ in each version? (b) Prove that in version A two sets are equal if and only if the lists are equal. (c) Which of the two makes adding fast and which makes searching fast?
+>>> soluzione
+**(a)** Nella A nessuna: l'unica lista è $[1,2]$, lunga $2$. Nella B tutte quelle fatte di $1$ e $2$ in cui compaiono tutti e due: $2^3-2=6$.
+@ **(a)** In A none: the only list is $[1,2]$, of length $2$. In B all those made of $1$ and $2$ in which both appear: $2^3-2=6$.
+---
+**(b)** Se le liste sono uguali gli insiemi lo sono. Viceversa, il primo elemento di una lista crescente è il minimo dell'insieme, il secondo è il minimo di ciò che resta, e così via: l'insieme determina la lista un posto alla volta.
+@ **(b)** If the lists are equal so are the sets. Conversely, the first element of an increasing list is the minimum of the set, the second is the minimum of what remains, and so on: the set determines the list one place at a time.
+---
+**(c)** Nella B si aggiunge in fondo, un passo, e si cerca guardando tutto. Nella A si cerca per dimezzamenti, circa $\log_2 n$ confronti, e per aggiungere bisogna spostare chi viene dopo. La promessa costa a chi scrive e ripaga chi legge. $\square$
+@ **(c)** In B we add at the end, one step, and search by looking at everything. In A we search by halving, about $\log_2 n$ comparisons, and to add we must shift those that come after. The promise costs the writer and repays the reader. $\square$
+:::
+
+# domande
+::: domanda A che cosa serve il vetro ¦ What the glass is for
+Perché conviene chiudere i campi di un oggetto?
+@ Why is it worth closing the fields of an object?
+( ) Per rendere il programma più veloce. | Un metodo in più costa semmai qualcosa.
+@ To make the program faster. | One more method, if anything, costs something.
+( ) Per tenere segreti i dati agli altri programmatori. | Il codice è leggibile da tutti: si regola chi scrive, più che chi guarda.
+@ To keep the data secret from other programmers. | Everyone can read the code: what is governed is who writes, more than who looks.
+(x) Perché la promessa si possa controllare guardando soltanto i metodi. | È l'ipotesi che regge tutta la prova.
+@ So that the promise can be checked by looking only at the methods. | It is the hypothesis that holds up the whole proof.
+:::
+::: domanda A metà di un metodo ¦ Halfway through a method
+Dentro `sali`, dopo la prima riga, `basso` è più grande di `alto`. L'oggetto è guasto?
+@ Inside `up`, after the first line, `low` is greater than `high`. Is the object broken?
+( ) Sì, un invariante deve valere dopo ogni riga. | Così sarebbe impossibile cambiare due campi legati fra loro.
+@ Yes, an invariant must hold after every line. | That way it would be impossible to change two linked fields.
+( ) Dipende dal linguaggio. | L'idea è la stessa in tutti.
+@ It depends on the language. | The idea is the same in all of them.
+(x) No, la promessa deve valere quando il metodo finisce. | Purché nessuno guardi l'oggetto nel frattempo.
+@ No, the promise must hold when the method ends. | Provided nobody looks at the object in the meantime.
+:::
+::: domanda Una lista consegnata ¦ A list handed over
+Un metodo restituisce la lista interna dell'oggetto. Qual è il rischio?
+@ A method returns the internal list of the object. What is the risk?
+(x) Chi la riceve può cambiare lo stato senza passare dai metodi. | Ha in mano un secondo nome per la stessa lista.
+@ Whoever receives it can change the state without going through the methods. | They hold a second name for the same list.
+( ) La lista occupa il doppio della memoria. | Al contrario: è una sola, ed è questo il guaio.
+@ The list takes up twice the memory. | On the contrary: it is a single one, and that is the trouble.
+( ) Nessuno, se il nome comincia con `_`. | Il nome del campo resta fuori dal discorso: la lista è già uscita.
+@ None, if the name starts with `_`. | The name of the field is beside the point: the list is already out.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un oggetto tiene insieme i dati e le poche funzioni che possono cambiarli.
+@ An object holds together the data and the few functions that may change them.
+- La promessa si controlla alla costruzione e una volta per metodo, e vale per ogni sequenza di chiamate.
+@ The promise is checked at construction and once per method, and holds for every sequence of calls.
+- Il vetro è un'ipotesi della prova: se qualcuno scrive nei campi da fuori, la prova cade.
+@ The glass is a hypothesis of the proof: if someone writes into the fields from outside, the proof falls.
+- Due nomi possono portare allo stesso oggetto: chi consegna l'interno consegna anche il diritto di cambiarlo.
+@ Two names can lead to the same object: whoever hands over the inside also hands over the right to change it.
+:::
+**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2), [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+@ **Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2), [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Dopo questa lezione**: [Chi risponde alla chiamata](unit:oggetti-e-funzioni-2).
+@ **After this lesson**: [Who answers the call](unit:oggetti-e-funzioni-2).
+**Per approfondire**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; B. Liskov, J. Guttag, *Program Development in Java*, 2000.
+@ **Further reading**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; B. Liskov, J. Guttag, *Program Development in Java*, 2000.

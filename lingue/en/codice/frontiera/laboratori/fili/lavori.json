@@ -1,0 +1,16 @@
+{
+ "Più mani sullo stesso lavoro": "Several hands on the same job",
+ "Mani": "Hands",
+ "lavoro in tutto": "total work",
+ "cammino più lungo": "longest path",
+ "più veloce di": "faster by",
+ "{0} volte": "{0} times",
+ "arco {0}": null,
+ "Il tempo è sceso fino al cammino più lungo, {0}: altre mani resterebbero ferme.": "The time has come down to the longest path, {0}: more hands would stand idle.",
+ "La linea tratteggiata è il limite del cammino più lungo, {0}. Con {1} {2} si finisce a {3}.": "The dashed line is the limit of the longest path, {0}. With {1} {2} we finish at {3}.",
+ "scelto": null,
+ "critico": null,
+ "mano": "hand",
+ "mani": "hands",
+ "!tempo": "time"
+}

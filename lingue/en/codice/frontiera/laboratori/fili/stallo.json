@@ -1,0 +1,23 @@
+{
+ "La mappa delle attese": "The map of the waits",
+ "prendi A": "take A",
+ "prendi B": "take B",
+ "lascia B": "release B",
+ "lascia A": "release A",
+ "Avanti il filo {0}": "Move thread {0}",
+ "tasto-filo filo-{0}": null,
+ "Mostra le caselle senza uscita": "Show the squares with no way out",
+ "Da capo": "Start over",
+ "filo 1": "thread 1",
+ "fermo all’inizio": "still at the start",
+ "filo 2": "thread 2",
+ "riga-asse destra": null,
+ "Tutti e due hanno finito, e le serrature sono di nuovo libere.": "Both have finished, and the locks are free again.",
+ "Stallo: le due mosse possibili sono tutte e due vietate, e resteranno vietate per sempre.": "Deadlock: the two possible moves are both forbidden, and will stay forbidden forever.",
+ "Da qui la fine è già irraggiungibile, anche se una mossa resta.": "From here the end is already out of reach, even though one move remains.",
+ "Si parte in basso a sinistra e si vuole arrivare in alto a destra. Nelle caselle rosse una serratura avrebbe due padroni.": "We start at the bottom left and want to reach the top right. In the red squares a lock would have two owners.",
+ "Ogni passo a destra è una riga del filo 1, ogni passo in alto una riga del filo 2.": "Each step to the right is a line of thread 1, each step up a line of thread 2.",
+ "vietata": null,
+ "trappola": null,
+ "arrivo": null
+}

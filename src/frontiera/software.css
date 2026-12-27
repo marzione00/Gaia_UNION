@@ -1,0 +1,764 @@
+/* I laboratori di ingegneria del software (3.12.0): oggetti e funzioni, più fili, compilatore, prove e versioni. Nodi, caselle e
+ * rami sono quelli di algoritmi.css. */
+.lab-oggetti,
+.lab-fili,
+.lab-compilatore,
+.lab-cantiere {
+    --t0: #8ab8ff;
+    --t1: #f0b45c;
+    --t2: #9fe0bf;
+    --t3: #d7a6ff;
+    --t4: #ff9c8a;
+    --t5: #e6d96a;
+}
+:is(.lab-oggetti, .lab-fili, .lab-compilatore, .lab-cantiere) .lab-piano:not(.da-toccare) {
+    cursor: default;
+}
+.lab-piano .misura {
+    font:
+        13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #8c9ab2;
+    text-anchor: middle;
+}
+.lab-piano .misura.campo-asse {
+    font-weight: 600;
+    fill: #c6d0e0;
+}
+/* righe di codice con un'annotazione */
+.lab-codice.con-note li {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    display: flex;
+    align-items: baseline;
+}
+.lab-codice.con-note .nota-riga {
+    margin-left: auto;
+    padding-left: 18px;
+    font:
+        600 13px Inter,
+        system-ui,
+        sans-serif;
+    color: #9fb2d1;
+}
+.lab-codice.con-note li.fatta code {
+    color: #7486a5;
+}
+.lab-codice.con-note li.presa {
+    border-color: var(--ok);
+}
+.lab-codice.con-note li.mancata {
+    border-color: var(--no);
+    background: #271719;
+}
+/* oggetti */
+.lab-piano .stato-oggetto {
+    fill: #101b30;
+    stroke: #26385a;
+}
+.lab-piano .stato-oggetto.buono {
+    fill: #27497f;
+    stroke: #4a6fae;
+}
+.lab-piano .stato-qui {
+    fill: var(--ok);
+    stroke: #08111f;
+    stroke-width: 2;
+}
+.lab-piano .stato-qui.male {
+    fill: var(--no);
+}
+.lab-piano .scatola-oggetto rect {
+    fill: #16294a;
+    stroke: var(--v);
+    stroke-width: 2;
+}
+.lab-piano .scatola-oggetto.male rect {
+    stroke: var(--no);
+}
+.lab-piano .scatola-oggetto rect.campo {
+    fill: #0c1629;
+    stroke: #4a5f86;
+    stroke-width: 1.2;
+}
+.lab-piano .scatola-oggetto text {
+    text-anchor: middle;
+}
+.lab-piano .scatola-oggetto :is(.nome-scatola, .valore-campo) {
+    font:
+        600 16px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+}
+.lab-piano .scatola-oggetto .nome-campo {
+    font:
+        13px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #9fb2d1;
+}
+.libro .lab-metodi {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+.libro .lab-metodi li {
+    margin: 0;
+    padding: 6px 11px;
+    border-left: 3px solid #4a6590;
+}
+.libro .lab-metodi :is(strong, code) {
+    display: block;
+    padding: 0;
+    background: none;
+    font:
+        14px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #c6d0e0;
+}
+.libro .lab-metodi strong {
+    font-weight: 600;
+    color: #eef2f8;
+}
+.lab-piano .filo-classi {
+    fill: none;
+    stroke: #5b78ad;
+    stroke-width: 1.8;
+}
+.lab-piano .classe rect {
+    fill: #121f38;
+    stroke: #5b78ad;
+    stroke-width: 1.4;
+}
+.lab-piano .classe text {
+    text-anchor: middle;
+}
+.lab-piano .classe .nome-classe {
+    font:
+        600 15px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+}
+.lab-piano .classe .metodo-classe {
+    font:
+        12.5px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #b5c4dd;
+}
+.lab-piano .classe.sua rect {
+    fill: #1d3a68;
+    stroke: var(--v);
+}
+.lab-piano .classe.qui rect {
+    stroke: var(--av);
+    stroke-width: 3;
+}
+.lab-piano .classe .metodo-classe.risponde {
+    fill: var(--ok);
+    font-weight: 700;
+}
+.lab-piano .casella-tab.fermata rect {
+    fill: #35211d;
+    stroke: #8a4a3d;
+}
+.lab-piano .casella-tab.fermata text {
+    fill: #ffb3a4;
+}
+.lab-piano .momento {
+    font:
+        12px Inter,
+        system-ui,
+        sans-serif;
+    fill: #8c9ab2;
+    text-anchor: middle;
+}
+.lab-piano .file-codice {
+    fill: #0f1a2f;
+    stroke: #5b78ad;
+    stroke-width: 1.6;
+}
+.lab-piano .file-codice.nuovo {
+    fill: #10291f;
+    stroke: var(--ok);
+    stroke-width: 2.6;
+}
+.lab-piano .file-codice.riaperto {
+    fill: #241715;
+    stroke: var(--no);
+    stroke-width: 2.6;
+    stroke-dasharray: 7 4;
+}
+.lab-piano .pezzo-codice {
+    fill: #35507f;
+}
+.lab-piano .pezzo-codice.nuovo {
+    fill: var(--av);
+}
+.lab-piano .testata.operazione {
+    font-size: 13px;
+}
+.lab-piano text.didascalia.tipo {
+    font-size: 14px;
+    fill: #dfe7f5;
+}
+/* più fili */
+.lab-fili-righe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 14px;
+}
+.lab-fili .filo {
+    --f: var(--t0);
+    min-width: 0;
+}
+.lab-fili .filo-1 {
+    --f: var(--t1);
+}
+.lab-fili .filo-2 {
+    --f: var(--t3);
+}
+.libro .nome-filo {
+    margin: 0 0 5px;
+    font-weight: 600;
+    color: var(--f);
+}
+.lab-fili .filo .lab-codice li.qui {
+    border-color: var(--f);
+}
+.libro .suoi-filo {
+    margin: 6px 0 0;
+    min-height: 1.5em;
+    font:
+        14px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #c6d0e0;
+}
+.libro .lab-storia-fili {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 12px 0 0;
+    min-height: 27px;
+    color: #8c9ab2;
+}
+.lab-storia-fili i {
+    --f: var(--t0);
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--f) 22%, #0c1629);
+    font:
+        600 14px Inter,
+        system-ui,
+        sans-serif;
+    color: var(--f);
+}
+.lab-storia-fili i.filo-1 {
+    --f: var(--t1);
+}
+.lab-storia-fili i.filo-2 {
+    --f: var(--t3);
+}
+.lab .tasto-filo {
+    --f: var(--t0);
+    border-color: var(--f);
+}
+.lab .tasto-filo.filo-1 {
+    --f: var(--t1);
+}
+.lab .tasto-filo.filo-2 {
+    --f: var(--t3);
+}
+.lab .tasto-filo:disabled {
+    border-color: #33466a;
+}
+.lab table.tabella-finali :is(th, td) {
+    padding: 5px 9px;
+    text-align: left;
+}
+.lab table.tabella-finali tr.qui td {
+    background: #1c4433;
+}
+.lab .tabella-finali button.piccolo,
+.libro .lab .tabella-finali button.piccolo {
+    min-height: 32px;
+    padding: 4px 11px;
+    font-size: 14px;
+}
+.lab-piano .casella-attesa {
+    fill: #16294a;
+    stroke: #2d446f;
+}
+.lab-piano .casella-attesa.vietata {
+    fill: #5a2a22;
+    stroke: var(--no);
+}
+.lab-piano .casella-attesa.trappola {
+    fill: #4a3718;
+    stroke: var(--av);
+}
+.lab-piano .casella-attesa.arrivo {
+    fill: #1c4433;
+    stroke: var(--ok);
+}
+.lab-piano .strada-attesa {
+    fill: none;
+    stroke: #eef2f8;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.lab-piano .riga-asse {
+    text-anchor: start;
+    font:
+        12.5px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #c6d0e0;
+}
+.lab-piano .riga-asse.destra {
+    text-anchor: end;
+}
+.lab-piano .tratto-lavoro {
+    fill: #3f64a6;
+}
+.lab-piano .tratto-lavoro.dispari {
+    fill: #30508a;
+}
+.lab-piano .tratto-lavoro.consuma {
+    fill: #3b7d63;
+}
+.lab-piano .tratto-lavoro.consuma.dispari {
+    fill: #2c6450;
+}
+.lab-piano .numero-pezzo {
+    font:
+        600 12px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .tratto-fermo {
+    fill: var(--no);
+}
+.lab-piano .pieno-coda {
+    fill: #a78445;
+}
+.lab-piano .terra {
+    stroke: #33466a;
+    stroke-width: 1.2;
+}
+.lab-piano .misura.a-sinistra {
+    text-anchor: start;
+}
+.lab-piano .misura.a-destra {
+    text-anchor: end;
+}
+.lab-piano .nodo-lavoro circle {
+    fill: #16294a;
+    stroke: #7f93b8;
+    stroke-width: 1.6;
+}
+.lab-piano .nodo-lavoro.critico circle {
+    fill: #4a3718;
+    stroke: var(--av);
+    stroke-width: 2.4;
+}
+.lab-piano :is(.nodo-lavoro, .pezzo-piano) text {
+    font:
+        600 14px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .nodo-lavoro text.durata {
+    font-size: 12px;
+    font-weight: 400;
+    fill: #c6d0e0;
+}
+.lab-piano .pezzo-piano rect {
+    fill: #30508a;
+}
+.lab-piano .pezzo-piano.critico rect {
+    fill: #8a6526;
+}
+.lab-piano .limite-cammino {
+    stroke: var(--av);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+}
+/* compilatore */
+.lab-comandi .riga-lunga {
+    flex: 1 1 100%;
+    display: grid;
+    gap: 5px;
+}
+.lab-fasi:empty {
+    display: none;
+}
+.libro .lab-fasi p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0;
+}
+.lab-fasi .caratteri i {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 32px;
+    border: 1px solid #33466a;
+    border-radius: 5px;
+    background: #121f38;
+    font:
+        16px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #dfe7f5;
+}
+.lab-fasi .pezzi span {
+    display: grid;
+    justify-items: center;
+    min-width: 42px;
+    padding: 6px 11px 5px;
+    border: 1.4px solid #5b78ad;
+    border-radius: 9px;
+    background: #121f38;
+}
+.lab-fasi .pezzi b {
+    font:
+        600 17px/1.3 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #eef2f8;
+}
+.lab-fasi .pezzi small {
+    font-size: 12.5px;
+    color: #9fb2d1;
+}
+.lab-fasi .pezzi .di-numero {
+    border-color: #a78445;
+}
+.lab-fasi .pezzi .di-segno {
+    border-color: #4f8a70;
+}
+.lab-piano .nodo-sintassi rect {
+    fill: #1d3a68;
+    stroke: var(--v);
+    stroke-width: 1.5;
+}
+.lab-piano .nodo-sintassi.foglia rect {
+    fill: #16294a;
+    stroke: #7f93b8;
+}
+.lab-piano .nodo-sintassi text {
+    font:
+        600 15px ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-tre-colonne {
+    display: grid;
+    grid-template-columns: 1.2fr 1.3fr 0.6fr;
+    gap: 14px;
+}
+.lab-tre-colonne > div,
+.lab-due-colonne > div {
+    min-width: 0;
+}
+.libro .lab-compilatore .nome-filo {
+    color: #9fb2d1;
+}
+.lab-codice li.cambiata {
+    background: #33280f;
+    border-color: var(--av);
+}
+.libro .lab-compilatore .lab-pila li.niente {
+    background: none;
+    border-style: dashed;
+    color: #8c9ab2;
+}
+.lab-bottoni.passate button,
+.libro .lab .lab-bottoni.passate button {
+    font:
+        600 15px Inter,
+        system-ui,
+        sans-serif;
+}
+.lab-bottoni.passate {
+    margin-top: 12px;
+}
+.lab-piano .vita {
+    fill: #5b78ad;
+}
+.lab-piano .vita.tolto {
+    fill: #35507f;
+}
+.lab-piano .vita.tinta-0 {
+    fill: var(--t0);
+}
+.lab-piano .vita.tinta-1 {
+    fill: var(--t1);
+}
+.lab-piano .vita.tinta-2 {
+    fill: var(--t2);
+}
+.lab-piano .vita.tinta-3 {
+    fill: var(--t3);
+}
+.lab-piano .vita.tinta-4 {
+    fill: var(--t4);
+}
+.lab-piano .vita.tinta-5 {
+    fill: var(--t5);
+}
+.lab-piano .vita.memoria {
+    fill: #7a3b30;
+}
+.lab-piano .arco-vita {
+    stroke: #7f93b8;
+    stroke-width: 1.8;
+}
+.lab-piano .arco-vita.via {
+    stroke: #2d3f61;
+    stroke-dasharray: 4 4;
+}
+.lab-piano .nodo-vita {
+    --c: #7f93b8;
+}
+.lab-piano .nodo-vita.tinta-0 {
+    --c: var(--t0);
+}
+.lab-piano .nodo-vita.tinta-1 {
+    --c: var(--t1);
+}
+.lab-piano .nodo-vita.tinta-2 {
+    --c: var(--t2);
+}
+.lab-piano .nodo-vita.tinta-3 {
+    --c: var(--t3);
+}
+.lab-piano .nodo-vita.tinta-4 {
+    --c: var(--t4);
+}
+.lab-piano .nodo-vita.tinta-5 {
+    --c: var(--t5);
+}
+.lab-piano .nodo-vita circle {
+    fill: color-mix(in srgb, var(--c) 34%, #0c1629);
+    stroke: var(--c);
+    stroke-width: 2;
+}
+.lab-piano .nodo-vita.tolto circle {
+    fill: #0c1629;
+    stroke-dasharray: 3 3;
+}
+.lab-piano .nodo-vita.memoria circle {
+    fill: #4a241d;
+    stroke: var(--no);
+}
+.lab-piano .nodo-vita.qui circle {
+    stroke: #eef2f8;
+    stroke-width: 3;
+}
+.lab-piano .nodo-vita text {
+    font:
+        600 14px ui-monospace,
+        Menlo,
+        monospace;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+@media (max-width: 560px) {
+    .lab-tre-colonne {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+    }
+    .lab-tre-colonne > :first-child {
+        grid-column: 1 / -1;
+    }
+}
+/* prove, versioni, parti */
+.lab-due-colonne.larga-la-prima {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+    .lab-due-colonne.larga-la-prima {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.libro .lab-prove {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+.libro .lab-prove li {
+    margin: 0;
+}
+.lab-prove .lab-spunta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+}
+.libro .lab-prove code,
+.libro .lab-proprieta code {
+    padding: 0;
+    background: none;
+    font:
+        14px/1.5 ui-monospace,
+        Menlo,
+        'DejaVu Sans Mono',
+        monospace;
+    color: #dfe7f5;
+}
+.libro .lab-proprieta code {
+    display: block;
+    margin-top: 5px;
+    padding: 9px 13px;
+    border-left: 3px solid var(--ok);
+    background: #0d2620;
+    white-space: normal;
+}
+.libro .lab-cantiere .nome-filo {
+    color: #9fb2d1;
+}
+.lab-mutanti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+.libro .lab-mutanti .nome-filo {
+    flex: 1 1 100%;
+}
+.lab .mutante,
+.libro .lab .mutante {
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-color: #396e58;
+    background: #10291f;
+    font-size: 14px;
+}
+.lab .mutante span {
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--ok);
+}
+.lab .mutante.vivo,
+.libro .lab .mutante.vivo {
+    border-color: var(--no);
+    background: #271719;
+}
+.lab .mutante.vivo span {
+    color: var(--no);
+}
+.lab .mutante.qui,
+.libro .lab .mutante.qui {
+    outline: 2px solid var(--av);
+}
+.lab-tre-testi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.lab-tre-testi textarea.lab-editor {
+    margin: 0;
+    width: 100%;
+}
+.lab-codice li.da-a {
+    border-color: var(--t0);
+    background: #14284a;
+}
+.lab-codice li.da-b {
+    border-color: var(--t1);
+    background: #2b2213;
+}
+.lab-codice li.da-e {
+    border-color: var(--t2);
+    background: #0d2620;
+}
+.libro .lab-codice li.conflitto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+    width: auto;
+    padding: 9px 12px;
+    border-color: var(--no);
+    background: #271719;
+}
+.libro .lab-codice li.conflitto::before {
+    display: none;
+}
+.lab-codice .proposta {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 3px;
+    padding: 7px 11px;
+    border-left: 3px solid var(--t0);
+}
+.lab-codice .proposta.da-b {
+    border-color: var(--t1);
+}
+.lab-codice .proposta .piccolo,
+.libro .lab .lab-codice .proposta .piccolo {
+    margin-top: 5px;
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: 14px;
+}
+.lab-piano .modulo rect {
+    fill: #16294a;
+    stroke: #7f93b8;
+    stroke-width: 1.6;
+}
+.lab-piano .modulo text {
+    font:
+        600 14px Inter,
+        system-ui,
+        sans-serif;
+    fill: #eef2f8;
+    text-anchor: middle;
+}
+.lab-piano .modulo.in-ciclo rect {
+    stroke: var(--no);
+}
+.lab-piano .modulo.risente rect {
+    fill: #4a3718;
+    stroke: var(--av);
+}
+.lab-piano .modulo.scelto rect {
+    fill: #1d3a68;
+    stroke: #eef2f8;
+    stroke-width: 2.6;
+}
+.lab-piano g.arco.dipende.in-ciclo line {
+    stroke: var(--no);
+    stroke-width: 2.6;
+}
+.lab-piano g.arco.dipende.in-ciclo path {
+    fill: var(--no);
+}

@@ -15,7 +15,7 @@ const FORMA =
 const SCAPPA = { n: '\n', t: '\t', "'": "'", '"': '"', '\\': '\\' };
 
 /** I pezzi di una riga: numeri interi, numeri con la virgola, testi, nomi, parole della lingua, segni. */
-function pezzi(testo, riga) {
+export function pezzi(testo, riga = null) {
     const via = [];
     FORMA.lastIndex = 0;
     while (FORMA.lastIndex < testo.length) {

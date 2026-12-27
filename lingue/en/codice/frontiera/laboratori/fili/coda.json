@@ -1,0 +1,21 @@
+{
+ "Quanti posti in coda?": "How many places in the queue?",
+ "Posti in coda": "Places in the queue",
+ "finito al tempo": "finished at time",
+ "attese di chi produce": "producer waits",
+ "attese di chi consuma": "consumer waits",
+ "posti usati al massimo": "places used at most",
+ "{0} su {1}": "{0} of {1}",
+ "nessuno: si passa di mano": "none: it goes hand to hand",
+ "chi produce": "producer",
+ "pezzi in coda": "items in the queue",
+ "chi consuma": "consumer",
+ "misura a-sinistra": null,
+ "misura a-destra": null,
+ "Senza coda i due si danno appuntamento: chi arriva prima aspetta l’altro.": "Without a queue the two make an appointment: whoever arrives first waits for the other.",
+ "Con {0} {1} si finisce al tempo {2}, e aggiungerne altri non cambia più niente.": "With {0} {1} we finish at time {2}, and adding more changes nothing.",
+ "Con {0} {1} si finisce al tempo {2}. Le linee sottili sono le attese: dove si può guadagnare ancora?": "With {0} {1} we finish at time {2}. The thin lines are the waits: where is there still something to gain?",
+ "dispari": null,
+ "posto": "place",
+ "posti": "places"
+}

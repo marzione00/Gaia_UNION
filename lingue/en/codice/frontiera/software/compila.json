@@ -1,0 +1,11 @@
+{
+ "questo compilatore non conosce l’espressione": "this compiler does not know the expression",
+ "qui servono righe senza salti": "lines without jumps are needed here",
+ "un confronto per volta": "one comparison at a time",
+ "questo compilatore non conosce la riga": "this compiler does not know the line",
+ "{0} si legge prima di ricevere un valore": "{0} is read before it receives a value",
+ "manca il testo": "the text is missing",
+ "qui servono righe come x = a + b": "lines such as x = a + b are needed here",
+ "{0} non ha ancora un valore": "{0} has no value yet",
+ "troppi passi": "too many steps"
+}
