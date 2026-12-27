@@ -17,5 +17,6 @@
  "{0} è il valore che rende i dati più probabili di ogni altro.": "{0} is the value that makes the data more probable than any other.",
  "Con {0} i dati sono {1} volte meno probabili che con il valore migliore.": "With {0} the data are {1} times less probable than with the best value.",
  "parametro": "parameter",
- "asta": null
+ "asta": null,
+ "logaritmo della verosimiglianza": "logarithm of the likelihood"
 }

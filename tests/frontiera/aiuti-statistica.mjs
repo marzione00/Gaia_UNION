@@ -108,7 +108,8 @@ const VERIFICA = {
     }
 };
 const REGRESSIONE = {
-    fasce({ coppie: c, guarda }) {
+    fasce({ coppie: c, guarda, x = null, y = null }) {
+        for (const f of [x, y]) assert.ok(f === null || f.every(Number.isFinite), 'un asse senza numeri');
         coppie(c, 5);
         fra(guarda, Math.min(...c.map(p => p[0])), Math.max(...c.map(p => p[0])), 'punto osservato');
     },

@@ -53,7 +53,17 @@ export function apri(q) {
                     P.curva(O.densita, 'curva', { a: 0.001, b: 0.999 }),
                     ...assi(P),
                     prove ? P.verticale(O.quota, 'livella') : null,
-                    prove ? sv('text', { x: P.X(O.quota), y: 16, class: 'tacca' }, 'quota osservata') : null
+                    prove
+                        ? sv(
+                              'text',
+                              {
+                                  x: P.X(O.quota) + (O.quota > 0.85 ? 4 : O.quota < 0.15 ? -4 : 0),
+                                  y: 16,
+                                  class: `tacca${O.quota > 0.85 ? ' destra' : O.quota < 0.15 ? ' sinistra' : ''}`
+                              },
+                              'quota osservata'
+                          )
+                        : null
                 ],
                 alto: 284,
                 frase: prove

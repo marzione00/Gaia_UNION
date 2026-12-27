@@ -48,7 +48,10 @@ export function apri(q) {
                 ['deviazione di x', numero(sx, 2)],
                 ['deviazione di y', numero(sy, 2)],
                 ['correlazione', numero(r, 3)],
-                ['retta', `${numero(linea[0], 2)} ${linea[1] < 0 ? '−' : '+'} ${numero(Math.abs(linea[1]), 3)}x`]
+                [
+                    'retta dei minimi quadrati',
+                    `${numero(linea[0], 2)} ${linea[1] < 0 ? '−' : '+'} ${numero(Math.abs(linea[1]), 3)}x`
+                ]
             ]);
             return {
                 figura: visibile

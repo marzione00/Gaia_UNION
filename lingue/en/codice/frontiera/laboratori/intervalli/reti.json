@@ -11,5 +11,6 @@
  "in tutti i lanci": "in all the throws",
  "{0} di {1}": "{0} of {1}",
  "semilarghezza media": "mean half-width",
- "{0} reti su 100 mancano il valore vero, disegnato al centro. La promessa è di mancarlo circa {1} volte.": "{0} nets out of 100 miss the true value, drawn in the centre. The promise is to miss it about {1} times."
+ "{0} reti su 100 mancano il valore vero, disegnato al centro. La promessa è di mancarlo circa {1} volte.": "{0} nets out of 100 miss the true value, drawn in the centre. The promise is to miss it about {1} times.",
+ "!moltiplicatore": "multiplier"
 }

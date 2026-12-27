@@ -158,8 +158,8 @@ function senzaParole(riga) {
                 if (voce === 'parola' && v.includes(' ')) return v.split(' ').length;
                 if (voce === 'termine') return v.replace(/^E\b|\p{L}{2,}/gu, 'parola');
                 if (['a', 'b'].includes(voce) && /^\p{L}+$/u.test(v)) return 'una parola';
-                // la grandezza misurata, l'unità, i nomi degli assi di un laboratorio di statistica
-                if (['grandezza', 'unita', 'x', 'y'].includes(voce) && /\p{L}{3,}/u.test(v)) return 'una parola';
+                // la grandezza misurata e l'unità di un laboratorio di statistica
+                if (['grandezza', 'unita'].includes(voce) && /\p{L}{3,}/u.test(v)) return 'una parola';
                 if (A_PAROLE.includes(voce) || INTERE.includes(voce)) return anonimo(v, nomi, A_PAROLE.includes(voce));
                 const parole =
                     ['x', 'y', 'nomi', 'fattori'].includes(voce) &&

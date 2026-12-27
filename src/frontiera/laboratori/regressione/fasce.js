@@ -3,7 +3,7 @@
 import { numero } from '../../calcolo.js';
 import { adatta, colonneDi, fascia } from '../../statistica.js';
 import { Piano } from '../piano.js';
-import { aggiungiOTogli, banda, finestraDi, pallino, scriviP } from '../punti.js';
+import { aggiungiOTogli, banda, finestraDi, nomiAssi, pallino, scriviP } from '../punti.js';
 
 export const titolo = 'Regressione: la retta e le sue fasce';
 export const predefiniti = {
@@ -17,6 +17,7 @@ export const predefiniti = {
     ],
     x: null,
     y: null,
+    nomi: null,
     guarda: 4
 };
 
@@ -87,7 +88,8 @@ export function apri(q) {
                         P.linea([guarda, qui.y - qui.dato], [guarda, qui.y + qui.dato], 'guida')
                     ),
                     ...coppie.map(([x, y]) => pallino({ x: P.X(x), y: P.Y(y), r: 5 }, 'due')),
-                    P.punto(guarda, qui.y, 'punto', 5)
+                    P.punto(guarda, qui.y, 'punto', 5),
+                    ...(conf.nomi ? nomiAssi(P, conf.nomi) : [])
                 ],
                 frase: `In x = ${numero(guarda, 2)} la media prevista è ${numero(qui.y, 2)}, più o meno ${numero(qui.media, 2)}; un dato nuovo cade entro ${numero(qui.dato, 2)}, con fiducia del 95%.`,
                 toccato: P

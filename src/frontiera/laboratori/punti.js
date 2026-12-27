@@ -82,6 +82,11 @@ export function disegnaScatola(P, valori, y, alta = 22) {
     ];
 }
 /** L'area fra due curve date per punti [x, y]. */
+/** I nomi delle due grandezze, dentro il riquadro accanto agli assi. */
+export const nomiAssi = (P, [x, y]) => [
+    sv('text', { x: P.destra - 6, y: P.basso - 8, class: 'tacca destra' }, x),
+    sv('text', { x: P.sinistra + 6, y: P.alto + 12, class: 'tacca sinistra' }, y)
+];
 export const banda = (P, sopra, sotto, classe) =>
     P.spezzata([...sopra, ...[...sotto].reverse()], classe, { chiusa: true });
 /** L'area sotto una curva fra a e b, fino alla base del piano. */

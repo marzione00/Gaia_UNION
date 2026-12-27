@@ -93,7 +93,7 @@ export function apri(q) {
                 vicino = Math.abs(valore - stima) < (b - a) * 0.006;
             q.conti([
                 [NOMI[conf.modello], numero(valore, 3)],
-                ['log-verosimiglianza', numero(qui, 3)],
+                ['logaritmo della verosimiglianza', numero(qui, 3)],
                 ['massimo raggiunto in', numero(stima, 3)],
                 ['valori credibili al 95%', `da ${numero(C[0], 3)} a ${numero(C[1], 3)}`],
                 [
@@ -117,7 +117,7 @@ export function apri(q) {
                             conf.modello
                         ]
                     }),
-                    sv('text', { x: 6, y: 150, class: 'tacca sinistra' }, 'log-verosimiglianza'),
+                    sv('text', { x: 6, y: 150, class: 'tacca sinistra' }, 'logaritmo della verosimiglianza'),
                     ...L.assi({ nx: 6, ny: 3 }),
                     ...L.dentro(
                         L.rettangolo(C[0], C[1], L.y0, L.y1, 'fascia-credibile'),
