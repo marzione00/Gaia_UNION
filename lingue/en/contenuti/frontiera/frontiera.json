@@ -412,5 +412,9 @@
  "Indovinare un parametro": "Guessing a parameter",
  "Distorsione, varianza, verosimiglianza": "Bias, variance, likelihood",
  "Il valore più credibile": "The most credible value",
- "Stime al lavoro": "Estimates at work"
+ "Stime al lavoro": "Estimates at work",
+ "Una rete per un numero fisso": "A net for a fixed number",
+ "Student e la deviazione sconosciuta": "Student and the unknown standard deviation",
+ "Proporzioni, differenze, ricampionamento": "Proportions, differences, resampling",
+ "Leggere un margine d’errore": "Reading a margin of error"
 }

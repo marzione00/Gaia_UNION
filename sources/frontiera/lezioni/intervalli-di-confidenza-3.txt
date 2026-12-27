@@ -1,0 +1,282 @@
+unit: intervalli-di-confidenza-3
+titolo: Proporzioni, differenze, ricampionamento ¦ Proportions, differences, resampling
+sottotitolo: Tre casi in cui la formula della media non basta, e come uscirne ¦ Three cases in which the formula for the mean is not enough, and how to get out of them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Zero difetti su venti ¦ Zero defects out of twenty
+Hai provato venti pezzi di un nuovo fornitore e funzionano tutti. La quota di difetti osservata è $0$. La ricetta «stima più o meno $1{,}96$ errori standard» risponde $0\pm 0$: certezza assoluta di zero difetti, dopo venti prove. Nessuno ci crederebbe. Che cosa si può dire davvero?
+@ You have tested twenty parts from a new supplier and they all work. The observed share of defects is $0$. The recipe “estimate plus or minus $1.96$ standard errors” answers $0\pm 0$: absolute certainty of zero defects, after twenty trials. Nobody would believe it. What can really be said?
+:::
+Il guasto è nella ricetta: usa l'errore standard calcolato nella stima, e lì vale zero. Questa lezione ripara il caso delle quote, passa alla differenza fra due gruppi, e chiude con un metodo che fa a meno delle formule: ripescare dal proprio campione.
+@ The fault lies in the recipe: it uses the standard error calculated at the estimate, and there it is zero. This lesson repairs the case of shares, moves on to the difference between two groups, and closes with a method that does without formulas: resampling from one's own sample.
+
+# idea
+::: idea Interrogare ogni valore ¦ Questioning every value
+Invece di partire dalla stima e allargarsi, si passano in rassegna tutti i valori possibili di $p$, e a ognuno si chiede: se fossi tu quello vero, zero difetti su venti sarebbe una sorpresa? Restano nell'intervallo i valori che non si sorprendono. Con $p=0{,}10$ zero difetti capitano una volta su otto: resta. Con $p=0{,}30$ una volta su mille: fuori.
+@ Instead of starting from the estimate and widening, we go through all the possible values of $p$, and ask each: if you were the true one, would zero defects out of twenty be a surprise? The values that are not surprised stay in the interval. With $p=0.10$ zero defects happen one time in eight: it stays. With $p=0.30$ one time in a thousand: out.
+:::
+::: idea Il campione al posto della popolazione ¦ The sample in place of the population
+Per sapere quanto oscilla una statistica servirebbero molti campioni dalla popolazione. Ne abbiamo uno solo. Lo si tratta come una piccola popolazione e si pescano da lui, rimettendo ogni volta il dato nel sacchetto, tanti campioni nuovi. La loro varietà imita quella che si voleva conoscere.
+@ To know how much a statistic fluctuates we would need many samples from the population. We have only one. We treat it as a small population and draw from it, each time putting the datum back in the bag, many new samples. Their variety mimics the one we wanted to know.
+:::
+È come stimare quanto variano le mani di carte avendo visto un mazzo solo: si rimescola e si distribuisce mille volte.
+@ It is like estimating how much hands of cards vary having seen only one deck: we shuffle and deal a thousand times.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le carte distribuite sono tutte diverse. Qui ogni dato torna nel sacchetto, e nello stesso campione può comparire due o tre volte.
+@ The cards dealt are all different. Here every datum goes back into the bag, and it may appear two or three times in the same sample.
+- Il mazzo contiene tutte le carte che esistono. Il campione manca dei valori rari, e nessun rimescolamento li può inventare.
+@ The deck contains all the cards that exist. The sample lacks the rare values, and no shuffling can invent them.
+
+# esperimento
+::: previsione Quanto vale la ricetta semplice ¦ What the simple recipe is worth
+Si usa $\hat p\pm 1{,}96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ con $n=20$, e la quota vera è $0{,}1$. Quante volte su cento l'intervallo la contiene?
+@ We use $\hat p\pm 1.96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ with $n=20$, and the true share is $0.1$. How many times out of a hundred does the interval contain it?
+( ) $95$, come dichiarato.
+@ $95$, as declared.
+(x) Circa $88$.
+@ About $88$.
+( ) Circa $99$, perché è prudente.
+@ About $99$, because it is cautious.
+( ) Circa $50$.
+@ About $50$.
+>>> esito
+Riesce $88$ volte su cento, e con dieci prove scende a $65$. La colpa è soprattutto dei campioni con zero successi, in cui l'intervallo si riduce a un punto. L'intervallo di Wilson, con venti prove, riesce $96$ volte su cento.
+@ It succeeds $88$ times out of a hundred, and with ten trials it goes down to $65$. The blame lies mostly with the samples with zero successes, in which the interval shrinks to a point. Wilson's interval, with twenty trials, succeeds $96$ times out of a hundred.
+:::
+::: laboratorio intervalli
+{"vista":"quote","n":20,"metodo":"semplice","quota":0.1}
+---
+Il grafico mostra, per ogni quota vera, quanto spesso l'intervallo la prende. Trova le zone in cui la ricetta semplice fallisce, poi passa a Wilson e al metodo esatto. Quanti dati servono perché la ricetta semplice diventi accettabile a $p=0{,}1$?
+@ The chart shows, for every true share, how often the interval catches it. Find the areas where the simple recipe fails, then switch to Wilson and to the exact method. How many data are needed for the simple recipe to become acceptable at $p=0.1$?
+:::
+Il secondo banco ripesca. I dieci dati sono spese di dieci clienti, con uno molto più alto degli altri: per la loro mediana nessuna formula semplice darebbe l'errore.
+@ The second bench resamples. The ten data are the expenses of ten customers, with one much higher than the others: for their median no simple formula would give the error.
+::: laboratorio intervalli
+{"vista":"ripesca","valori":[4,6,7,8,9,11,14,18,27,60],"statistica":"mediana","quante":1000}
+---
+Guarda la forma delle mille mediane: è una campana? Poi scegli la media: quale dato decide se la media di un campione ripescato è alta o bassa?
+@ Look at the shape of the thousand medians: is it a bell? Then choose the mean: which datum decides whether the mean of a resampled sample is high or low?
+:::
+
+# formalismo
+**Una quota.** Si tengono i $p$ per cui $|\hat p-p|\le z\sqrt{\tfrac{p(1-p)}n}$, con l'errore calcolato in $p$ e lasciando da parte $\hat p$. È una disequazione di secondo grado, e la soluzione è l'**intervallo di Wilson**:
+@ **A share.** We keep the $p$ for which $|\hat p-p|\le z\sqrt{\tfrac{p(1-p)}n}$, with the error calculated at $p$ and leaving $\hat p$ aside. It is a quadratic inequality, and the solution is **Wilson's interval**:
+= $$\frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}n+\frac{z^2}{4n^2}}}{1+\frac{z^2}n}.$$
+Il metodo **esatto** di Clopper e Pearson usa la legge binomiale al posto della campana, e garantisce almeno il $95\%$ al prezzo di intervalli un po' più larghi.
+@ The **exact** method of Clopper and Pearson uses the binomial law in place of the bell, and guarantees at least $95\%$ at the price of slightly wider intervals.
+| Dati | Ricetta semplice | Wilson | Esatto |
+@ | Data | Simple recipe | Wilson | Exact |
+|---|---|---|---|
+| $0$ su $20$ | $0$ – $0$ | $0$ – $0{,}16$ | $0$ – $0{,}17$ |
+@ | $0$ out of $20$ | $0$ – $0$ | $0$ – $0.16$ | $0$ – $0.17$ |
+| $18$ su $20$ | $0{,}77$ – $1{,}03$ | $0{,}70$ – $0{,}97$ | $0{,}68$ – $0{,}99$ |
+@ | $18$ out of $20$ | $0.77$ – $1.03$ | $0.70$ – $0.97$ | $0.68$ – $0.99$ |
+| $520$ su $1000$ | $0{,}489$ – $0{,}551$ | $0{,}489$ – $0{,}551$ | $0{,}489$ – $0{,}551$ |
+@ | $520$ out of $1000$ | $0.489$ – $0.551$ | $0.489$ – $0.551$ | $0.489$ – $0.551$ |
+**Una differenza.** Per due gruppi indipendenti le varianze si sommano, e l'errore standard di $\bar x-\bar y$ è $\sqrt{\tfrac{s_x^2}{n_x}+\tfrac{s_y^2}{n_y}}$. Il moltiplicatore è quello di Student con i gradi di libertà calcolati da **Welch**, compresi fra $\min(n_x,n_y)-1$ e $n_x+n_y-2$.
+@ **A difference.** For two independent groups the variances add up, and the standard error of $\bar x-\bar y$ is $\sqrt{\tfrac{s_x^2}{n_x}+\tfrac{s_y^2}{n_y}}$. The multiplier is Student's with the degrees of freedom calculated by **Welch**, between $\min(n_x,n_y)-1$ and $n_x+n_y-2$.
+::: definizione Ricampionamento, o bootstrap ¦ Resampling, or bootstrap
+Da un campione $x_1,\dots,x_n$ si estraggono con ripetizione $n$ valori, e su di loro si ricalcola la statistica: $\hat\theta^*$. Si ripete $B$ volte. La deviazione dei $\hat\theta^*$ stima l'errore standard di $\hat\theta$; i loro quantili $2{,}5\%$ e $97{,}5\%$ danno un intervallo approssimato.
+@ From a sample $x_1,\dots,x_n$ we draw with repetition $n$ values, and recalculate the statistic on them: $\hat\theta^*$. We repeat $B$ times. The standard deviation of the $\hat\theta^*$ estimates the standard error of $\hat\theta$; their quantiles at $2.5\%$ and $97.5\%$ give an approximate interval.
+:::
+::: lettura Dal campione ai campioni ¦ From the sample to the samples
+{{fig:ripescare}}
+---
+$$\parte{m}{\hat\theta^*}-\parte{c}{\hat\theta}\quad\text{⟦imita¦mimics⟧}\quad\parte{c}{\hat\theta}-\theta$$
+[c] $\hat\theta$ : la statistica sul campione vero; qui la media è $12$
+@ the statistic on the real sample; here the mean is $12$
+[r] $x^*$ : cinque valori ripescati con ripetizione: alcuni doppi, altri assenti
+@ five values resampled with repetition: some double, others absent
+[m] $\hat\theta^*$ : la statistica di ogni campione ripescato; la loro varietà misura l'incertezza
+@ the statistic of each resampled sample; their variety measures the uncertainty
+:::
+::: approfondimento Tirarsi su da soli ¦ Pulling oneself up
+Bradley Efron propose il metodo nel $1979$ e lo chiamò «bootstrap», dal linguetto degli stivali: in inglese tirarsi su con i propri stivali significa riuscire in un'impresa impossibile contando soltanto su di sé, come il barone di Münchhausen che esce dalla palude tirandosi per i capelli. Il nome confessa il sospetto che tutti provano la prima volta: da dove viene l'informazione nuova? Non ce n'è. Il metodo mostra quanta incertezza era già nei dati, e al posto di una formula usa migliaia di calcoli. Per questo è nato quando i calcolatori sono diventati abbastanza veloci.
+@ Bradley Efron proposed the method in $1979$ and called it “bootstrap”, from the loop on the back of a boot: in English pulling yourself up by your own bootstraps means managing an impossible feat relying only on yourself, like Baron Münchhausen who gets out of the swamp by pulling his own hair. The name confesses the suspicion everyone feels the first time: where does the new information come from? There is none. The method shows how much uncertainty was already in the data, and in place of a formula it uses thousands of calculations. This is why it was born when computers became fast enough.
+:::
+
+# dimostrazione
+**L'intervallo di Wilson.** Elevando al quadrato, $(\hat p-p)^2\le\tfrac{z^2}n(p-p^2)$, cioè $\left(1+\tfrac{z^2}n\right)p^2-\left(2\hat p+\tfrac{z^2}n\right)p+\hat p^2\le 0$. Una parabola rivolta in su è negativa fra le sue radici: la formula risolutiva dà gli estremi scritti sopra. $\square$
+@ **Wilson's interval.** Squaring, $(\hat p-p)^2\le\tfrac{z^2}n(p-p^2)$, that is $\left(1+\tfrac{z^2}n\right)p^2-\left(2\hat p+\tfrac{z^2}n\right)p+\hat p^2\le 0$. A parabola opening upwards is negative between its roots: the quadratic formula gives the ends written above. $\square$
+**La varianza di una differenza.** Per variabili indipendenti $\operatorname{Var}(\bar X-\bar Y)=\operatorname{Var}(\bar X)+(-1)^2\operatorname{Var}(\bar Y)$: il segno meno sparisce nel quadrato, e l'incertezza cresce anche quando si sottrae. $\square$
+@ **The variance of a difference.** For independent variables $\operatorname{Var}(\bar X-\bar Y)=\operatorname{Var}(\bar X)+(-1)^2\operatorname{Var}(\bar Y)$: the minus sign disappears in the square, and uncertainty grows even when we subtract. $\square$
+**Perché ripescare funziona.** La legge di $\hat\theta-\theta$ dipende dalla distribuzione $F$ della popolazione. Il campione ha la sua, $F_n$, che mette peso $\tfrac1n$ su ogni dato, e per $n$ grande $F_n$ si avvicina a $F$ in ogni punto. Se la legge dell'errore dipende con continuità da $F$, sostituire $F$ con $F_n$ cambia poco. Ripescare è il modo di calcolare quella legge sostituita senza formule. Quando la continuità manca il metodo fallisce: il massimo di un campione ripescato coincide con quello vecchio due volte su tre, e la sua varietà dice poco su quella del massimo vero. $\square$
+@ **Why resampling works.** The law of $\hat\theta-\theta$ depends on the distribution $F$ of the population. The sample has its own, $F_n$, which puts weight $\tfrac1n$ on each datum, and for large $n$ $F_n$ approaches $F$ at every point. If the law of the error depends continuously on $F$, replacing $F$ with $F_n$ changes little. Resampling is the way to calculate that replaced law without formulas. When continuity is missing the method fails: the maximum of a resampled sample coincides with the old one two times out of three, and its variety says little about that of the true maximum. $\square$
+
+# esempi
+::: esempio Due percorsi ¦ Two routes
+Otto mattine sul primo percorso danno media $24{,}5$ minuti e $s=2{,}45$; dieci sul secondo media $29{,}5$ e $s=3{,}37$. Quanto si risparmia col primo?
+@ Eight mornings on the first route give mean $24.5$ minutes and $s=2.45$; ten on the second mean $29.5$ and $s=3.37$. How much is saved with the first?
+**L'errore standard.** $\sqrt{\tfrac{2{,}45^2}8+\tfrac{3{,}37^2}{10}}=\sqrt{0{,}75+1{,}14}\approx 1{,}37$.
+@ **The standard error.** $\sqrt{\tfrac{2.45^2}8+\tfrac{3.37^2}{10}}=\sqrt{0.75+1.14}\approx 1.37$.
+**Il moltiplicatore.** I gradi di Welch sono $15{,}9$, e $t\approx 2{,}12$.
+@ **The multiplier.** Welch's degrees are $15.9$, and $t\approx 2.12$.
+**L'intervallo.** $5\pm 2{,}9$: da $2{,}1$ a $7{,}9$ minuti. Il risparmio c'è, e la sua misura resta incerta.
+@ **The interval.** $5\pm 2.9$: from $2.1$ to $7.9$ minutes. There is a saving, and its size remains uncertain.
+:::
+::: esempio Coppie, oppure due gruppi ¦ Pairs, or two groups
+Nei dati del sonno ogni paziente aveva provato entrambe le sostanze. Che cosa accade trattando le venti misure come due gruppi di pazienti diversi? Le medie sono $0{,}75$ e $2{,}33$ ore, le deviazioni $1{,}79$ e $2{,}00$.
+@ In the sleep data each patient had tried both substances. What happens if the twenty measurements are treated as two groups of different patients? The means are $0.75$ and $2.33$ hours, the standard deviations $1.79$ and $2.00$.
+**Come gruppi.** L'errore standard è $\sqrt{\tfrac{1{,}79^2+2{,}00^2}{10}}\approx 0{,}85$, e l'intervallo va da $-0{,}2$ a $3{,}4$: lo zero è dentro.
+@ **As groups.** The standard error is $\sqrt{\tfrac{1.79^2+2.00^2}{10}}\approx 0.85$, and the interval goes from $-0.2$ to $3.4$: zero is inside.
+**Come coppie.** Da $0{,}7$ a $2{,}5$. Chi dorme poco dorme poco con entrambe le sostanze: facendo la differenza dentro ogni persona quella varietà sparisce.
+@ **As pairs.** From $0.7$ to $2.5$. Whoever sleeps little sleeps little with both substances: by taking the difference within each person that variety disappears.
+**La lettura.** Quando i dati sono accoppiati si lavora sulle differenze, e ogni persona fa da confronto a se stessa.
+@ **The reading.** When the data are paired we work on the differences, and each person is their own comparison.
+:::
+Il programma ripesca la mediana delle dieci spese, senza alcuna formula.
+@ The program resamples the median of the ten expenses, without any formula.
+```python L'errore di una mediana ¦ The error of a median
+import random
+from statistics import mean, median, stdev
+
+⟦spese¦expenses⟧ = [4, 6, 7, 8, 9, 11, 14, 18, 27, 60]
+random.seed(9)
+
+def ⟦ripesca¦resample⟧(⟦statistica¦statistic⟧, B=10000):
+    v = sorted(⟦statistica¦statistic⟧(random.choices(⟦spese¦expenses⟧, k=10)) for _ in range(B))
+    return stdev(v), v[round(0.025 * B)], v[round(0.975 * B)]
+
+for ⟦nome¦name⟧, f in (("⟦mediana¦median⟧", median), ("⟦media¦mean⟧", mean)):
+    ⟦errore¦error⟧, a, b = ⟦ripesca¦resample⟧(f)
+    print(f"{⟦nome¦name⟧:8} {f(⟦spese¦expenses⟧):5.1f} {⟦errore¦error⟧:5.1f} {a:6.1f} {b:6.1f}")
+>>> uscita
+⟦mediana   10.0   3.6    7.0   20.5¦median    10.0   3.6    7.0   20.5⟧
+⟦media     16.4   5.0    8.5   27.5¦mean      16.4   5.0    8.5   27.5⟧
+```
+Le colonne sono la stima, l'errore standard e i due estremi. La mediana, $10$, ha un intervallo asimmetrico verso l'alto, come i dati. Cambiare statistica costa una parola nel programma: è il motivo del successo del metodo.
+@ The columns are the estimate, the standard error and the two ends. The median, $10$, has an interval that is asymmetric upwards, like the data. Changing statistic costs one word in the program: it is the reason for the method's success.
+
+# errori
+::: errore Quote fuori da zero e uno ¦ Shares outside zero and one
+Un intervallo per una quota che arriva a $1{,}03$ o scende sotto zero segnala che la ricetta semplice è fuori dal suo campo. Tagliarlo a $1$ nasconde il sintomo; conviene usare Wilson.
+@ An interval for a share that reaches $1.03$ or goes below zero signals that the simple recipe is outside its field. Cutting it at $1$ hides the symptom; it is better to use Wilson.
+:::
+::: errore Ripescare per avere più dati ¦ Resampling to get more data
+Diecimila campioni ripescati descrivono l'incertezza di dieci dati, e l'informazione resta quella di dieci. Aumentare $B$ rende liscio l'istogramma e lascia l'errore com'è.
+@ Ten thousand resampled samples describe the uncertainty of ten data, and the information stays that of ten. Increasing $B$ makes the histogram smooth and leaves the error as it is.
+:::
+::: errore Ripescare un dato alla volta quando sono legati ¦ Resampling one datum at a time when they are linked
+Con dati accoppiati si ripesca la coppia intera; con dati in fila nel tempo si ripescano blocchi. Rompere i legami cancella proprio la varietà da misurare.
+@ With paired data we resample the whole pair; with data in a time sequence we resample blocks. Breaking the links deletes precisely the variety to be measured.
+:::
+
+# esercizi
+::: esercizio Un sondaggio di classe ¦ A class poll [base]
+Su $150$ studenti $45$ vanno a scuola a piedi. Trova l'intervallo al $95\%$ con la ricetta semplice. È lecito usarla qui?
+@ Out of $150$ students $45$ walk to school. Find the interval at $95\%$ with the simple recipe. Is it legitimate to use it here?
+>>> soluzione
+**L'errore.** $\hat p=0{,}30$ e $\sqrt{\tfrac{0{,}3\cdot 0{,}7}{150}}\approx 0{,}037$.
+@ **The error.** $\hat p=0.30$ and $\sqrt{\tfrac{0.3\cdot 0.7}{150}}\approx 0.037$.
+---
+**L'intervallo.** $0{,}30\pm 0{,}073$: da $0{,}23$ a $0{,}37$.
+@ **The interval.** $0.30\pm 0.073$: from $0.23$ to $0.37$.
+---
+**Il controllo.** $45$ successi e $105$ insuccessi: entrambi ben oltre una decina, e la ricetta va bene.
+@ **The check.** $45$ successes and $105$ failures: both well over ten or so, and the recipe is fine.
+:::
+::: esercizio Due classi ¦ Two classes [base]
+Una classe di $40$ ha media $72$ e $s=8$, una di $50$ media $68$ e $s=9$. Trova l'intervallo al $95\%$ per la differenza, con moltiplicatore $1{,}99$.
+@ A class of $40$ has mean $72$ and $s=8$, one of $50$ mean $68$ and $s=9$. Find the interval at $95\%$ for the difference, with multiplier $1.99$.
+>>> soluzione
+**L'errore.** $\sqrt{\tfrac{64}{40}+\tfrac{81}{50}}=\sqrt{3{,}22}\approx 1{,}79$.
+@ **The error.** $\sqrt{\tfrac{64}{40}+\tfrac{81}{50}}=\sqrt{3.22}\approx 1.79$.
+---
+**L'intervallo.** $4\pm 3{,}57$: da $0{,}4$ a $7{,}6$ punti.
+@ **The interval.** $4\pm 3.57$: from $0.4$ to $7.6$ points.
+:::
+::: esercizio Wilson senza successi ¦ Wilson without successes [medio]
+Mostra che con zero successi l'estremo superiore di Wilson è $\tfrac{z^2}{n+z^2}$. Calcolalo per $n=20$ e confrontalo con la regola del tre, $\tfrac3n$.
+@ Show that with zero successes Wilson's upper end is $\tfrac{z^2}{n+z^2}$. Calculate it for $n=20$ and compare it with the rule of three, $\tfrac3n$.
+>>> soluzione
+**La formula.** Con $\hat p=0$ il numeratore è $\tfrac{z^2}{2n}+z\cdot\tfrac z{2n}=\tfrac{z^2}n$; dividendo per $1+\tfrac{z^2}n$ si ottiene $\tfrac{z^2}{n+z^2}$. L'estremo inferiore è zero.
+@ **The formula.** With $\hat p=0$ the numerator is $\tfrac{z^2}{2n}+z\cdot\tfrac z{2n}=\tfrac{z^2}n$; dividing by $1+\tfrac{z^2}n$ we obtain $\tfrac{z^2}{n+z^2}$. The lower end is zero.
+---
+**Il valore.** $\tfrac{3{,}84}{23{,}84}\approx 0{,}161$.
+@ **The value.** $\tfrac{3.84}{23.84}\approx 0.161$.
+---
+**Il confronto.** $\tfrac3{20}=0{,}15$. La regola del tre dà un limite da un lato solo, e quindi un po' più basso. Per $n$ grande i due diventano $\tfrac{3{,}84}n$ e $\tfrac3n$.
+@ **The comparison.** $\tfrac3{20}=0.15$. The rule of three gives a one-sided limit, and therefore a slightly lower one. For large $n$ the two become $\tfrac{3.84}n$ and $\tfrac3n$.
+:::
+::: esercizio Chi resta fuori ¦ Who is left out [medio]
+In un campione ripescato di $n$ valori, con quale probabilità un certo dato manca? Calcolala per $n=10$ e per $n$ grande. Quanti dati diversi compaiono in media?
+@ In a resampled sample of $n$ values, with what probability is a given datum missing? Calculate it for $n=10$ and for large $n$. How many different data appear on average?
+>>> soluzione
+**La probabilità.** Ogni estrazione lo evita con probabilità $1-\tfrac1n$: in tutto $\left(1-\tfrac1n\right)^n$.
+@ **The probability.** Each draw avoids it with probability $1-\tfrac1n$: in all $\left(1-\tfrac1n\right)^n$.
+---
+**I valori.** $0{,}9^{10}\approx 0{,}349$; per $n$ grande $e^{-1}\approx 0{,}368$.
+@ **The values.** $0.9^{10}\approx 0.349$; for large $n$ $e^{-1}\approx 0.368$.
+---
+**I diversi.** In media il $63\%$ dei dati, sei o sette su dieci. Gli assenti sono utili: nell'apprendimento automatico servono a mettere alla prova un modello su dati che non ha visto.
+@ **The different ones.** On average $63\%$ of the data, six or seven out of ten. The absent ones are useful: in machine learning they serve to test a model on data it has not seen.
+:::
+::: esercizio Ripescare la media ¦ Resampling the mean [avanzato]
+Mostra che la varianza della media ripescata è $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ e confrontala con $\tfrac{s^2}n$. Per le dieci spese, con $s=16{,}75$, quale errore standard ci si aspetta dal programma con $B$ enorme?
+@ Show that the variance of the resampled mean is $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ and compare it with $\tfrac{s^2}n$. For the ten expenses, with $s=16.75$, what standard error should we expect from the program with an enormous $B$?
+>>> soluzione
+**Un valore.** Estratto a caso fra i dati ha media $\bar x$ e varianza $\tfrac1n\sum_i(x_i-\bar x)^2$.
+@ **One value.** Drawn at random from the data it has mean $\bar x$ and variance $\tfrac1n\sum_i(x_i-\bar x)^2$.
+---
+**La media di $n$.** Le estrazioni sono indipendenti: la varianza si divide per $n$.
+@ **The mean of $n$.** The draws are independent: the variance is divided by $n$.
+---
+**Il confronto.** È $\tfrac{n-1}n\cdot\tfrac{s^2}n$: il ripescaggio divide per $n$ e perde il «meno uno».
+@ **The comparison.** It is $\tfrac{n-1}n\cdot\tfrac{s^2}n$: resampling divides by $n$ and loses the “minus one”.
+---
+**Il numero.** $\tfrac{16{,}75}{\sqrt{10}}\cdot\sqrt{0{,}9}\approx 5{,}03$. Con pochi dati il metodo è un po' ottimista.
+@ **The number.** $\tfrac{16.75}{\sqrt{10}}\cdot\sqrt{0.9}\approx 5.03$. With few data the method is slightly optimistic.
+:::
+
+# domande
+::: domanda Il difetto della ricetta ¦ The flaw in the recipe
+Perché con zero successi la ricetta semplice dà un intervallo di larghezza zero?
+@ Why does the simple recipe give an interval of zero width with zero successes?
+( ) Perché la quota vera è davvero zero. | Zero su venti accade facilmente anche con una quota del $5\%$.
+@ Because the true share is really zero. | Zero out of twenty happens easily even with a share of $5\%$.
+( ) Perché $n$ è troppo piccolo per calcolare $\hat p$. | $\hat p$ si calcola sempre; è il suo errore a essere mal stimato.
+@ Because $n$ is too small to calculate $\hat p$. | $\hat p$ can always be calculated; it is its error that is badly estimated.
+(x) Perché calcola l'errore standard in $\hat p=0$, dove $p(1-p)$ si annulla. | Wilson lo calcola in ogni $p$ che esamina.
+@ Because it calculates the standard error at $\hat p=0$, where $p(1-p)$ vanishes. | Wilson calculates it at every $p$ it examines.
+:::
+::: domanda Pneumatici ¦ Tyres
+Due marche di pneumatici vengono montate ognuna su una ruota di dieci automobili. Come si confronta l'usura?
+@ Two brands of tyres are each fitted on one wheel of ten cars. How is the wear compared?
+( ) Con la formula di Welch su due gruppi di dieci. | Lascia nell'errore la differenza fra automobilisti, che è enorme.
+@ With Welch's formula on two groups of ten. | It leaves in the error the difference between drivers, which is huge.
+( ) Con l'intervallo di una quota. | L'usura è una misura, e una quota conta successi.
+@ With the interval of a share. | Wear is a measurement, and a share counts successes.
+(x) Con l'intervallo di Student sulle dieci differenze. | Ogni automobile confronta le due marche nelle stesse condizioni.
+@ With Student's interval on the ten differences. | Each car compares the two brands under the same conditions.
+:::
+::: domanda Aumentare le repliche ¦ Increasing the replications
+Con otto dati e $B=1000$ l'errore standard ripescato è $3{,}1$. Con $B=1\,000\,000$ che cosa accade?
+@ With eight data and $B=1000$ the resampled standard error is $3.1$. With $B=1\,000\,000$ what happens?
+( ) Diventa il valore vero. | Resta un'approssimazione basata su otto dati.
+@ It becomes the true value. | It remains an approximation based on eight data.
+(x) Si stabilizza vicino a $3{,}1$. | Le repliche tolgono il rumore della simulazione e lasciano quello del campione.
+@ It settles near $3.1$. | The replications remove the noise of the simulation and leave that of the sample.
+( ) Scende verso zero. | Scenderebbe aumentando i dati.
+@ It goes down towards zero. | It would go down by increasing the data.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un intervallo raccoglie i valori del parametro che i dati non smentiscono.
+@ An interval gathers the values of the parameter that the data do not refute.
+- Per le quote, soprattutto piccole o con pochi dati, si usa Wilson o il metodo esatto.
+@ For shares, especially small ones or with few data, we use Wilson or the exact method.
+- In una differenza le varianze si sommano; con dati accoppiati si lavora sulle differenze.
+@ In a difference the variances add up; with paired data we work on the differences.
+- Ripescare dal campione misura l'errore di quasi ogni statistica; l'informazione resta quella dei dati.
+@ Resampling from the sample measures the error of almost any statistic; the information stays that of the data.
+:::
+**Prima di questa lezione**: [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
+@ **Before this lesson**: [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**Dopo questa lezione**: [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
+@ **After this lesson**: [Reading a margin of error](unit:intervalli-di-confidenza-4).
+**Per approfondire**: B. Efron, «Bootstrap Methods: Another Look at the Jackknife», *The Annals of Statistics*, 1979; L. D. Brown, T. T. Cai e A. DasGupta, «Interval Estimation for a Binomial Proportion», *Statistical Science*, 2001.
+@ **Further reading**: B. Efron, “Bootstrap Methods: Another Look at the Jackknife”, *The Annals of Statistics*, 1979; L. D. Brown, T. T. Cai and A. DasGupta, “Interval Estimation for a Binomial Proportion”, *Statistical Science*, 2001.

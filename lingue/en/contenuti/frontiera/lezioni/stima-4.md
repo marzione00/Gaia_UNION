@@ -73,7 +73,7 @@ $$\frac{\parte{m}{10\cdot 1000}+\parte{p}{22\cdot 500}}{1000+500}=14\qquad\frac{
 
 This movement is called **shrinkage**. Each estimate becomes slightly biased, and overall the error decreases. Maps of disease rates, product rankings and many methods of machine learning use it every day.
 
-::: definizione Cramér and Rao bound
+::: legge Cramér and Rao bound
 For every centred estimator $\hat\theta$, under regularity conditions, $\operatorname{Var}(\hat\theta)\ge\dfrac1{I(\theta)}$, where $I$ is the Fisher information of all the data.
 :::
 

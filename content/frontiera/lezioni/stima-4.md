@@ -73,7 +73,7 @@ $$\frac{\parte{m}{10\cdot 1000}+\parte{p}{22\cdot 500}}{1000+500}=14\qquad\frac{
 
 Questo spostamento si chiama **contrazione**. Ogni stima diventa un po' distorta, e nell'insieme l'errore diminuisce. Le mappe dei tassi di malattia, le classifiche dei prodotti e molti metodi dell'apprendimento automatico la usano ogni giorno.
 
-::: definizione Limite di Cramér e Rao
+::: legge Limite di Cramér e Rao
 Per ogni stimatore centrato $\hat\theta$, sotto condizioni di regolarità, $\operatorname{Var}(\hat\theta)\ge\dfrac1{I(\theta)}$, dove $I$ è l'informazione di Fisher di tutti i dati.
 :::
 

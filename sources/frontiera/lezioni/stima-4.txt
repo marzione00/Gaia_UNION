@@ -75,7 +75,7 @@ $$\frac{\parte{m}{10\cdot 1000}+\parte{p}{22\cdot 500}}{1000+500}=14\qquad\frac{
 :::
 Questo spostamento si chiama **contrazione**. Ogni stima diventa un po' distorta, e nell'insieme l'errore diminuisce. Le mappe dei tassi di malattia, le classifiche dei prodotti e molti metodi dell'apprendimento automatico la usano ogni giorno.
 @ This movement is called **shrinkage**. Each estimate becomes slightly biased, and overall the error decreases. Maps of disease rates, product rankings and many methods of machine learning use it every day.
-::: definizione Limite di Cramér e Rao ¦ Cramér and Rao bound
+::: legge Limite di Cramér e Rao ¦ Cramér and Rao bound
 Per ogni stimatore centrato $\hat\theta$, sotto condizioni di regolarità, $\operatorname{Var}(\hat\theta)\ge\dfrac1{I(\theta)}$, dove $I$ è l'informazione di Fisher di tutti i dati.
 @ For every centred estimator $\hat\theta$, under regularity conditions, $\operatorname{Var}(\hat\theta)\ge\dfrac1{I(\theta)}$, where $I$ is the Fisher information of all the data.
 :::

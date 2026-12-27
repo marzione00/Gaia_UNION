@@ -230,3 +230,103 @@ def contrazione(en):
         )
         it.append(scritta(dove[0], dove[1], s, c, 14.5, a=dove[2], parte=parte))
     return dict(w=424, h=190, items=it)
+
+
+@fig
+def dodicireti(en):
+    # dodici intervalli lanciati sullo stesso valore vero: uno lo manca
+    p = Piano(202, 0, 54)
+    it = [
+        dict(t='line', p=[202, 26, 202, 206], c='force3', w=2.4, dash=True, parte='v'),
+        scritta(202, 17, T(en, 'valore vero', 'true value'), 'force3', 15, parte='v'),
+    ]
+    centri = (0.3, -0.7, 0.1, 1.1, -0.2, 0.9, -1.2, 0.5, 2.35, -0.4, 0.2, -0.9)
+    mezze = (1.7, 1.4, 1.9, 1.6, 1.3, 1.8, 1.5, 1.2, 1.55, 1.9, 1.4, 1.7)
+    for i, (c, m) in enumerate(zip(centri, mezze, strict=True)):
+        y = 38 + 14 * i
+        presa = abs(c) <= m
+        colore, parte = ('force', 'r') if presa else ('force2', 'x')
+        it += [
+            dict(t='line', p=[p.X(c - m), y, p.X(c + m), y], c=colore, w=3, parte=parte),
+            dict(t='circle', p=[p.X(c), y, 4], c=colore, parte=parte),
+        ]
+    it.append(scritta(376, 172, T(en, 'manca', 'misses'), 'force2', 15, parte='x'))
+    return dict(w=430, h=214, items=it)
+
+
+@fig
+def codestudent(en):
+    # la campana e la legge di Student con tre gradi di libertà: quanto resta oltre 1,96
+    p = Piano(215, 172, 42, 380)
+
+    def studente(x):
+        return 2 * math.sqrt(3) / math.pi / (3 + x * x) ** 2 * 3
+
+    it = [dict(t='line', p=[p.X(-5), 172, p.X(5), 172], c='muted', w=1.6)]
+    it += [
+        riempi(p, studente, -5, -1.96, 'force2', parte='o'),
+        riempi(p, studente, 1.96, 5, 'force2', parte='o'),
+        p.curva(campana(), -4.6, 4.6, 'force', 2.6, parte='c'),
+        p.curva(studente, -5, 5, 'force2', 2.8, parte='s'),
+    ]
+    for x in (-1.96, 1.96):
+        it.append(dict(t='line', p=[p.X(x), 96, p.X(x), 172], c='accent', w=2, dash=True, parte='z'))
+        it.append(scritta(p.X(x), 192, ('−' if x < 0 else '') + ('1.96' if en else '1,96'), 'accent', 15, parte='z'))
+    it += [
+        scritta(p.X(0.95), 34, T(en, 'campana', 'bell'), 'force', 16, a='start', parte='c'),
+        scritta(p.X(2.2), 92, 'Student, n = 4', 'force2', 16, a='start', parte='s'),
+        scritta(p.X(3.9), 136, T(en, '7%', '7%'), 'force2', 16, parte='o'),
+        scritta(p.X(-3.9), 136, T(en, '7%', '7%'), 'force2', 16, parte='o'),
+    ]
+    return dict(w=430, h=204, items=it)
+
+
+@fig
+def ripescare(en):
+    # dal campione tre campioni ripescati, poi le loro medie
+    dati = (4, 7, 9, 14, 26)
+    righe = ((7, 7, 26, 4, 9), (14, 4, 4, 9, 7), (26, 14, 26, 9, 7))
+    it = [scritta(74, 22, T(en, 'il campione', 'the sample'), 'force', 15, parte='c')]
+    for i, v in enumerate(dati):
+        y = 44 + 30 * i
+        it += [
+            dict(t='rect', vuoto=True, p=[52, y - 13, 44, 25], c='force', parte='c'),
+            scritta(74, y + 5, str(v), 'text', 15, parte='c'),
+        ]
+    it.append(scritta(262, 22, T(en, 'ripescati', 'resampled'), 'force2', 15, parte='r'))
+    it.append(scritta(398, 22, T(en, 'medie', 'means'), 'force3', 15, parte='m'))
+    for i, riga in enumerate(righe):
+        y = 54 + 50 * i
+        it.append(dict(t='arrow', p=[104, 104, 164, y], c='muted', w=1.8))
+        for j, v in enumerate(riga):
+            it += [
+                dict(t='rect', vuoto=True, p=[172 + 36 * j, y - 14, 33, 27], c='force2', parte='r'),
+                scritta(188.5 + 36 * j, y + 5, str(v), 'text', 14.5, parte='r'),
+            ]
+        m = sum(riga) / 5
+        it.append(scritta(398, y + 5, f'{m:.1f}' if en else f'{m:.1f}'.replace('.', ','), 'force3', 16, parte='m'))
+    return dict(w=430, h=186, items=it)
+
+
+@fig
+def accavallati(en):
+    # due intervalli che si accavallano e quello della loro differenza, che lascia fuori lo zero
+    p = Piano(20, 0, 24)
+    it = [dict(t='line', p=[p.X(0), 118, p.X(16), 118], c='muted', w=1.6)]
+    asse = Piano(20, 118, 24)
+    it += tacche(asse, (5, 10, 15))
+    for y, c, e, colore, parte, nome in (
+        (44, 10, 1.96, 'force', 'a', 'A'),
+        (82, 13, 1.96, 'force2', 'b', 'B'),
+        (166, 3, 2.77, 'force3', 'd', T(en, 'B − A', 'B − A')),
+    ):
+        it += [
+            dict(t='line', p=[p.X(c - e), y, p.X(c + e), y], c=colore, w=5, parte=parte),
+            dict(t='circle', p=[p.X(c), y, 6.5], c=colore, parte=parte),
+            scritta(p.X(c), y - 14, nome, colore, 16, parte=parte),
+        ]
+    it += [
+        dict(t='line', p=[p.X(0), 118, p.X(0), 190], c='accent', w=2.2, dash=True, parte='z'),
+        scritta(p.X(0) + 7, 194, '0', 'accent', 16, a='start', parte='z'),
+    ]
+    return dict(w=424, h=204, items=it)
