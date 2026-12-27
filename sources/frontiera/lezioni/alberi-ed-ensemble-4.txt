@@ -1,0 +1,309 @@
+unit: alberi-ed-ensemble-4
+titolo: Imparare dagli errori ¦ Learning from errors
+sottotitolo: Alberi piccoli in fila, ognuno sugli sbagli rimasti ¦ Small trees in a row, each on the errors left
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un allievo mediocre, cento volte ¦ A mediocre pupil, a hundred times
+Un albero con una domanda sola sa fare pochissimo: divide i dati in due e risponde con due numeri. Una foresta di alberi così resta debole, perché la media di risposte rozze è rozza. Si può costruire un modello eccellente usando soltanto pezzi mediocri?
+@ A tree with a single question can do very little: it divides the data into two and answers with two numbers. A forest of such trees stays weak, because the mean of rough answers is rough. Can we build an excellent model using only mediocre pieces?
+:::
+Sì, se lavorano **in fila** invece che in parallelo. Ogni albero nuovo guarda soltanto gli errori lasciati da chi lo ha preceduto. Il metodo si chiama **boosting**, spinta.
+@ Yes, if they work **in a row** instead of in parallel. Every new tree looks only at the errors left by those before it. The method is called **boosting**.
+
+# idea
+::: idea Lo scultore ¦ The sculptor
+Uno scultore arriva alla forma finita per gradi. Toglie un blocco grosso, si allontana, guarda dove la statua è ancora lontana dal modello, e lì dà il colpo seguente. Ogni colpo è semplice. La somma di centinaia di colpi, ognuno dato dove serve, è un volto.
+@ A sculptor reaches the finished shape by degrees. They remove a large block, step back, see where the statue is still far from the model, and there give the next blow. Every blow is simple. The sum of hundreds of blows, each given where it is needed, is a face.
+:::
+I colpi vanno dati leggeri. Chi corregge tutto subito insegue anche le venature casuali della pietra.
+@ The blows must be light. Whoever corrects everything at once also follows the random veins of the stone.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Lo scultore vede il modello vero. L'algoritmo vede soltanto dati con il rumore, e a un certo punto comincia a scolpire quello.
+@ The sculptor sees the true model. The algorithm sees only data with noise, and at some point begins to sculpt that.
+- Il marmo tolto è perduto. Un albero, invece, può correggere in senso opposto quelli prima.
+@ The marble removed is lost. A tree, instead, may correct the previous ones in the opposite direction.
+
+# esperimento
+::: previsione Continuare all'infinito ¦ Going on forever
+Si sommano alberelli con una domanda, ognuno corretto di tre decimi. L'errore sui punti visti scende sempre. Che cosa fa quello sui trecento punti nuovi?
+@ We add small trees with one question, each taken at three tenths. The error on the points seen always falls. What does the one on the three hundred new points do?
+( ) Scende sempre anche lui, come in una foresta.
+@ It always falls too, as in a forest.
+( ) Resta fermo dopo il primo alberello.
+@ It stays still after the first small tree.
+(x) Scende fino a circa cinquanta alberelli, poi risale piano.
+@ It falls until about fifty small trees, then slowly rises again.
+( ) Sale subito.
+@ It rises at once.
+>>> esito
+Il minimo è $0{,}098$ con $50$ alberelli; con $300$ si torna a $0{,}116$, mentre sui visti si è scesi a $0{,}012$. Qui il numero di alberi va scelto, con la validazione.
+@ The minimum is $0.098$ with $50$ small trees; with $300$ we are back to $0.116$, while on those seen we have fallen to $0.012$. Here the number of trees must be chosen, by validation.
+:::
+::: laboratorio alberi
+{"vista":"spinta"}
+---
+Aggiungi un alberello alla volta e guarda sotto gli errori rimasti. Poi cambia la quota: con una quota piccola quanti ne servono?
+@ Add one small tree at a time and look below at the errors left. Then change the share: with a small share how many are needed?
+:::
+
+# formalismo
+::: definizione Spinta con i minimi quadrati ¦ Boosting with least squares
+Si parte da $F_0=\bar y$. A ogni passo $t$ si calcolano i residui, si adatta un albero piccolo $h_t$, si aggiorna:
+@ We start from $F_0=\bar y$. At every step $t$ we calculate the residuals, fit a small tree $h_t$, update:
+$$\parte{r}{r_i=y_i-F_{t-1}(x_i)},\qquad F_t=F_{t-1}+\parte{n}{\nu}\,\parte{h}{h_t}$$
+[r] residuo : ciò che per ora sfugge al modello
+@ residual : what so far escapes the model
+[h] albero piccolo : da una a quattro domande in fila, adattato sui residui
+@ small tree : from one to four questions in a row, fitted to the residuals
+[n] quota : fra $0$ e $1$, quanta parte della correzione si accetta
+@ share : between $0$ and $1$, how much of the correction we accept
+:::
+**Tre manopole.** Il numero di alberi $T$, la quota $\nu$, la grandezza degli alberi. Quota piccola e molti alberi danno di solito il risultato migliore, al prezzo del tempo. La grandezza decide quante misure possono agire insieme: con una domanda sola il modello è una somma di funzioni di una misura alla volta.
+@ **Three knobs.** The number of trees $T$, the share $\nu$, the size of the trees. A small share and many trees usually give the best result, at the price of time. The size decides how many measurements can act together: with a single question the model is a sum of functions of one measurement at a time.
+| quota | alberelli migliori | errore sui nuovi | errore a $300$ alberelli |
+@ | share | best number of trees | error on new ones | error at $300$ trees |
+|---|---|---|---|
+= | $1$ | $12$ | $⟦0{,}114¦0.114⟧$ | $⟦0{,}148¦0.148⟧$ |
+= | $⟦0{,}3¦0.3⟧$ | $50$ | $⟦0{,}098¦0.098⟧$ | $⟦0{,}116¦0.116⟧$ |
+= | $⟦0{,}1¦0.1⟧$ | $133$ | $⟦0{,}101¦0.101⟧$ | $⟦0{,}104¦0.104⟧$ |
+= | $⟦0{,}05¦0.05⟧$ | $285$ | $⟦0{,}102¦0.102⟧$ | $⟦0{,}102¦0.102⟧$ |
+Il rumore dei dati è $0{,}25^2=0{,}0625$: nessun modello scenderebbe sotto quel pavimento.
+@ The noise in the data is $0.25^2=0.0625$: no model would go below that floor.
+::: legge Una discesa nello spazio delle funzioni ¦ A descent in the space of functions
+Per una perdita $L(y,F)$ si adatta ogni albero a $-\tfrac{\partial L}{\partial F}$, calcolata su ogni dato. Con i minimi quadrati è il residuo. Con la sorpresa della logistica è $y-p$.
+@ For a loss $L(y,F)$ every tree is fitted to $-\tfrac{\partial L}{\partial F}$, calculated at every datum. With least squares it is the residual. With the surprise of the logistic it is $y-p$.
+:::
+È la discesa del gradiente già vista per i coefficienti, con una differenza: qui a cambiare è la previsione, e l'albero trasporta la correzione anche ai punti mai visti.
+@ It is the gradient descent already seen for the coefficients, with one difference: here what changes is the prediction, and the tree carries the correction to points never seen too.
+**Pesare gli errori.** La prima versione, AdaBoost, dà a ogni dato un peso. Un classificatore debole con errore pesato $\varepsilon<\tfrac12$ riceve un voto $\alpha=\tfrac12\ln\tfrac{1-\varepsilon}\varepsilon$. Poi i dati sbagliati aumentano di peso per $e^{\alpha}$, quelli giusti calano per $e^{-\alpha}$. Il classificatore seguente si concentra su ciò che è ancora sbagliato.
+@ **Weighting the errors.** The first version, AdaBoost, gives every datum a weight. A weak classifier with weighted error $\varepsilon<\tfrac12$ receives a vote $\alpha=\tfrac12\ln\tfrac{1-\varepsilon}\varepsilon$. Then the wrong data gain weight by $e^{\alpha}$, the right ones lose by $e^{-\alpha}$. The next classifier concentrates on what is still wrong.
+| | Foresta | Spinta |
+@ | | Forest | Boosting |
+|---|---|---|
+| gli alberi | grandi, indipendenti | piccoli, in fila |
+@ | the trees | large, independent | small, in a row |
+| riduce soprattutto | la varianza | la distorsione |
+@ | mainly reduces | the variance | the bias |
+| troppi alberi | nessun danno | si impara il rumore |
+@ | too many trees | no harm | the noise is learned |
+| si calcola | in parallelo | un passo dopo l'altro |
+@ | calculated | in parallel | one step after another |
+::: approfondimento Una domanda di teoria, e i volti nelle fotocamere ¦ A question of theory, and faces in cameras
+Alla fine degli anni ottanta Michael Kearns e Leslie Valiant chiesero se un metodo appena migliore di una moneta si potesse trasformare in uno quanto si vuole preciso. Robert Schapire rispose di sì nel $1990$, con una costruzione che nessuno avrebbe usato in pratica. Con Yoav Freund, qualche anno dopo, ne trasse AdaBoost, che si scrive in dieci righe. Nel $2001$ Paul Viola e Michael Jones lo usarono per trovare i volti in un'immagine in tempo reale: è il riquadro che per anni è comparso sugli schermi delle fotocamere. Lo stesso anno Jerome Friedman lo rilesse come una discesa del gradiente.
+@ At the end of the eighties Michael Kearns and Leslie Valiant asked whether a method slightly better than a coin could be turned into one as precise as we like. Robert Schapire answered yes in $1990$, with a construction nobody would have used in practice. With Yoav Freund, a few years later, he drew AdaBoost from it, which can be written in ten lines. In $2001$ Paul Viola and Michael Jones used it to find faces in an image in real time: it is the frame that for years appeared on the screens of cameras. In the same year Jerome Friedman reread it as a gradient descent.
+:::
+
+# dimostrazione
+**Il residuo è un gradiente.** Con $L=\tfrac12(y-F)^2$ si ha $-\tfrac{\partial L}{\partial F}=y-F$. Con $p=\sigma(F)$ e la sorpresa, dalla lezione sulla logistica, $-\tfrac{\partial L}{\partial F}=y-p$. $\square$
+@ **The residual is a gradient.** With $L=\tfrac12(y-F)^2$ we have $-\tfrac{\partial L}{\partial F}=y-F$. With $p=\sigma(F)$ and the surprise, from the lesson on the logistic, $-\tfrac{\partial L}{\partial F}=y-p$. $\square$
+**L'errore sui dati visti scende a ogni passo.** Un albero risponde in ogni foglia con la media dei residui, quindi il vettore $h$ delle sue risposte è la proiezione di $r$ sulle funzioni costanti nelle foglie, e $r\cdot h=\lVert h\rVert^2$. Allora
+@ **The error on the data seen falls at every step.** A tree answers in every leaf with the mean of the residuals, so the vector $h$ of its answers is the projection of $r$ on the functions constant in the leaves, and $r\cdot h=\lVert h\rVert^2$. Then
+= $$\lVert r-\nu h\rVert^2=\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2,$$
+minore di $\lVert r\rVert^2$ per $0<\nu<2$, finché $h\ne0$. $\square$
+@ smaller than $\lVert r\rVert^2$ for $0<\nu<2$, as long as $h\ne0$. $\square$
+**AdaBoost dimezza i torti.** Dopo l'aggiornamento il peso totale dei dati sbagliati è $\varepsilon e^{\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$, quello dei giusti $(1-\varepsilon)e^{-\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$. Sono uguali: per il passo seguente il classificatore appena usato vale una moneta. $\square$
+@ **AdaBoost evens out the wrongs.** After the update the total weight of the wrong data is $\varepsilon e^{\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$, that of the right ones $(1-\varepsilon)e^{-\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$. They are equal: for the next step the classifier just used is worth a coin. $\square$
+
+# esempi
+::: esempio Due passi a mano ¦ Two steps by hand
+Dati: $x=1,2,3,4$ e $y=1,2,6,7$. Si usa un alberello con una domanda. Che cosa resta dopo un passo con $\nu=1$? E con $\nu=0{,}5$?
+@ Data: $x=1,2,3,4$ and $y=1,2,6,7$. We use a small tree with one question. What is left after one step with $\nu=1$? And with $\nu=0.5$?
+**L'inizio.** $F_0=4$, residui $-3,-2,2,3$. Il taglio migliore è a $2{,}5$, con risposte $-2{,}5$ e $2{,}5$.
+@ **The beginning.** $F_0=4$, residuals $-3,-2,2,3$. The best cut is at $2.5$, with answers $-2.5$ and $2.5$.
+**Con $\nu=1$.** Residui $-0{,}5,\,0{,}5,\,-0{,}5,\,0{,}5$: la somma dei quadrati passa da $26$ a $1$.
+@ **With $\nu=1$.** Residuals $-0.5,\,0.5,\,-0.5,\,0.5$: the sum of squares goes from $26$ to $1$.
+**Con $\nu=0{,}5$.** Residui $-1{,}75,\,-0{,}75,\,0{,}75,\,1{,}75$: somma $7{,}25$, cioè $26-0{,}75\cdot25$.
+@ **With $\nu=0.5$.** Residuals $-1.75,\,-0.75,\,0.75,\,1.75$: sum $7.25$, that is $26-0.75\cdot25$.
+**La lettura.** La formula della dimostrazione torna, con $\lVert h\rVert^2=25$.
+@ **The reading.** The formula of the proof works out, with $\lVert h\rVert^2=25$.
+:::
+::: esempio Pesi che si spostano ¦ Weights that shift
+Dieci dati di peso $0{,}1$. Un classificatore ne sbaglia tre. Quanto vale il suo voto, e quali sono i pesi nuovi?
+@ Ten data of weight $0.1$. A classifier gets three wrong. What is its vote worth, and what are the new weights?
+**Il voto.** $\varepsilon=0{,}3$, $\alpha=\tfrac12\ln\tfrac{0{,}7}{0{,}3}\approx 0{,}424$.
+@ **The vote.** $\varepsilon=0.3$, $\alpha=\tfrac12\ln\tfrac{0.7}{0.3}\approx 0.424$.
+**I pesi.** I tre sbagliati: $0{,}1\cdot1{,}528$; i sette giusti: $0{,}1\cdot0{,}655$. La somma è $0{,}917$. Dividendo si ha $\tfrac16$ e $\tfrac1{14}$.
+@ **The weights.** The three wrong ones: $0.1\cdot1.528$; the seven right ones: $0.1\cdot0.655$. The sum is $0.917$. Dividing we have $\tfrac16$ and $\tfrac1{14}$.
+**La lettura.** Tre dati su dieci ora valgono metà del totale.
+@ **The reading.** Three data out of ten are now worth half the total.
+:::
+::: esempio Foresta o spinta? ¦ Forest or boosting?
+Hai $500$ casi, molte misure inutili, poco tempo per provare impostazioni. Un collega ne ha $200\,000$ e una settimana di calcolo. Che cosa conviene a ciascuno?
+@ You have $500$ cases, many useless measurements, little time to try settings. A colleague has $200\,000$ and a week of computing. What suits each of you?
+**A te** una foresta: va bene quasi senza regolazioni e dà la prova gratuita dei casi fuori dal sacco.
+@ **For you** a forest: it does well almost without adjustments and gives the free test of the out-of-bag cases.
+**A lui** la spinta, con quota piccola e un insieme di scelta per fermarsi: sui dati in tabella è spesso il metodo più preciso.
+@ **For them** boosting, with a small share and a choosing set to stop: on tabular data it is often the most precise method.
+**La lettura.** Un pronostico così va verificato sui propri dati, con la validazione incrociata.
+@ **The reading.** Such a forecast must be checked on one's own data, with cross-validation.
+:::
+```python Cento colpi di scalpello ¦ A hundred blows of the chisel
+from math import pi, sin
+from random import Random
+
+⟦caso¦chance⟧ = Random(5)
+def ⟦misure¦measurements⟧(n):
+    x = sorted(⟦caso¦chance⟧.random() for _ in range(n))
+    return x, [sin(2 * pi * v) + ⟦caso¦chance⟧.gauss(0, 0.25) for v in x]
+
+def ⟦alberello¦stump⟧(x, r):
+    ⟦migliore¦best⟧ = None
+    for k in range(1, len(x)):
+        a, b = sum(r[:k]) / k, sum(r[k:]) / (len(x) - k)
+        g = k * a * a + (len(x) - k) * b * b
+        if ⟦migliore¦best⟧ is None or g > ⟦migliore¦best⟧[0]:
+            ⟦migliore¦best⟧ = (g, (x[k - 1] + x[k]) / 2, a, b)
+    return ⟦migliore¦best⟧[1:]
+
+x, y = ⟦misure¦measurements⟧(40)
+⟦xn, yn¦xn, yn⟧ = ⟦misure¦measurements⟧(1000)
+F, G, ⟦quota¦share⟧ = [0.0] * 40, [0.0] * 1000, 0.2
+for t in range(1, 1001):
+    s, a, b = ⟦alberello¦stump⟧(x, [v - f for v, f in zip(y, F)])
+    F = [f + ⟦quota¦share⟧ * (a if v <= s else b) for v, f in zip(x, F)]
+    G = [f + ⟦quota¦share⟧ * (a if v <= s else b) for v, f in zip(xn, G)]
+    if t in (1, 10, 30, 100, 300, 1000):
+        ⟦visti¦seen⟧ = sum((v - f)**2 for v, f in zip(y, F)) / 40
+        ⟦nuovi¦new⟧ = sum((v - f)**2 for v, f in zip(yn, G)) / 1000
+        print(f"{t:5} {⟦visti¦seen⟧:.3f} {⟦nuovi¦new⟧:.3f}")
+>>> uscita
+    1 0.396 0.406
+   10 0.146 0.149
+   30 0.077 0.105
+  100 0.037 0.090
+  300 0.023 0.093
+ 1000 0.010 0.101
+```
+La prima colonna di errori scende sempre, come dice la dimostrazione. La seconda ha un minimo.
+@ The first column of errors always falls, as the proof says. The second has a minimum.
+
+# errori
+::: errore Aggiungere alberi per sicurezza ¦ Adding trees to be on the safe side
+In una foresta è innocuo. Nella spinta ogni albero in più lavora sui residui rimasti, che alla fine sono soltanto rumore. Ci si ferma quando l'errore sui dati di scelta smette di calare.
+@ In a forest it is harmless. In boosting every extra tree works on the residuals left, which in the end are only noise. We stop when the error on the choosing data stops falling.
+:::
+::: errore Alzare la quota per fare prima ¦ Raising the share to be quicker
+Con $\nu=1$ bastano pochi passi, e il risultato è di solito peggiore: ogni alberello decide da solo una parte troppo grande del modello.
+@ With $\nu=1$ a few steps are enough, and the result is usually worse: every small tree decides alone too large a part of the model.
+:::
+::: errore Ignorare le etichette sbagliate ¦ Ignoring the wrong labels
+Un dato con la classe scritta male resta sbagliato a ogni passo, e il suo peso cresce. Dopo molti passi il modello si dedica soprattutto a lui. Conviene guardare i dati più pesanti: spesso sono errori di trascrizione.
+@ A datum with its class written wrongly stays wrong at every step, and its weight grows. After many steps the model devotes itself mostly to it. It pays to look at the heaviest data: often they are transcription errors.
+:::
+
+# esercizi
+::: esercizio Un passo a mano ¦ One step by hand [base]
+Con $x=1,2,3,4$ e $y=2,4,9,13$, fai un passo con $\nu=0{,}5$ e un alberello. Quali sono le nuove previsioni?
+@ With $x=1,2,3,4$ and $y=2,4,9,13$, take one step with $\nu=0.5$ and a small tree. What are the new predictions?
+>>> soluzione
+**I residui.** $F_0=7$: $-5,-3,2,6$.
+@ **The residuals.** $F_0=7$: $-5,-3,2,6$.
+---
+**Il taglio.** A $2{,}5$, risposte $-4$ e $4$, somma dei quadrati rimasti $10$; a $1{,}5$ sarebbe $40{,}7$, a $3{,}5$ sarebbe $26$.
+@ **The cut.** At $2.5$, answers $-4$ and $4$, sum of squares left $10$; at $1.5$ it would be $40.7$, at $3.5$ it would be $26$.
+---
+**Le previsioni.** $7\mp0{,}5\cdot4$: $5,5,9,9$.
+@ **The predictions.** $7\mp0.5\cdot4$: $5,5,9,9$.
+:::
+::: esercizio Quanti colpi ¦ How many blows [base]
+Un dato è solo nella sua foglia a ogni passo e ha residuo $8$. Dopo quanti passi il residuo scende sotto $1$, con $\nu=0{,}1$? E con $\nu=0{,}3$?
+@ A datum is alone in its leaf at every step and has residual $8$. After how many steps does the residual fall below $1$, with $\nu=0.1$? And with $\nu=0.3$?
+>>> soluzione
+**La regola.** A ogni passo il residuo si moltiplica per $1-\nu$.
+@ **The rule.** At every step the residual is multiplied by $1-\nu$.
+---
+**I passi.** $8\cdot0{,}9^k<1$ per $k\ge20$; $8\cdot0{,}7^k<1$ per $k\ge6$.
+@ **The steps.** $8\cdot0.9^k<1$ for $k\ge20$; $8\cdot0.7^k<1$ for $k\ge6$.
+:::
+::: esercizio La quota più veloce ¦ The fastest share [medio]
+Dalla formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ trova la quota che fa scendere di più l'errore in un passo. Che cosa accade con $\nu=2$, e con $\nu=2{,}5$? Perché allora si usa $0{,}1$?
+@ From the formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ find the share that lowers the error most in one step. What happens with $\nu=2$, and with $\nu=2.5$? Why then do we use $0.1$?
+>>> soluzione
+**Il massimo** di $\nu(2-\nu)$ è a $\nu=1$: si toglie tutto $\lVert h\rVert^2$.
+@ **The maximum** of $\nu(2-\nu)$ is at $\nu=1$: the whole $\lVert h\rVert^2$ is removed.
+---
+**Oltre.** Con $\nu=2$ l'errore resta uguale, con $2{,}5$ cresce di $1{,}25\lVert h\rVert^2$.
+@ **Beyond.** With $\nu=2$ the error stays the same, with $2.5$ it grows by $1.25\lVert h\rVert^2$.
+---
+**Il motivo.** La formula parla dei dati visti. Passi piccoli fanno partecipare molti alberi diversi, e la loro somma è più liscia sui dati nuovi.
+@ **The reason.** The formula speaks of the data seen. Small steps let many different trees take part, and their sum is smoother on new data.
+:::
+::: esercizio Altre perdite ¦ Other losses [medio]
+Trova ciò che ogni albero deve imparare con $L=|y-F|$, e con la sorpresa della logistica per $(y=1,p=0{,}9)$ e $(y=0,p=0{,}9)$. Quale perdita resiste meglio a un dato assurdo?
+@ Find what every tree must learn with $L=|y-F|$, and with the surprise of the logistic for $(y=1,p=0.9)$ and $(y=0,p=0.9)$. Which loss best resists an absurd datum?
+>>> soluzione
+**Il valore assoluto.** $-\tfrac{\partial L}{\partial F}=\operatorname{sgn}(y-F)$: soltanto $+1$ o $-1$.
+@ **The absolute value.** $-\tfrac{\partial L}{\partial F}=\operatorname{sgn}(y-F)$: only $+1$ or $-1$.
+---
+**La logistica.** $1-0{,}9=0{,}1$ e $0-0{,}9=-0{,}9$.
+@ **The logistic.** $1-0.9=0.1$ and $0-0.9=-0.9$.
+---
+**L'assurdo.** Con i quadrati un dato lontanissimo dà un residuo enorme. Con il valore assoluto pesa quanto gli altri.
+@ **The absurd.** With squares a very distant datum gives an enormous residual. With the absolute value it weighs as much as the others.
+:::
+::: esercizio Quanto in fretta impara AdaBoost ¦ How fast AdaBoost learns [avanzato]
+Ogni classificatore debole ha errore pesato $\varepsilon_t$. Si dimostra che l'errore finale sui dati visti è al massimo $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. Con $\varepsilon_t=0{,}3$ sempre e cento dati, dopo quanti passi l'errore è certamente zero? Spiega da dove viene il prodotto.
+@ Every weak classifier has weighted error $\varepsilon_t$. It can be shown that the final error on the data seen is at most $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. With $\varepsilon_t=0.3$ always and a hundred data, after how many steps is the error certainly zero? Explain where the product comes from.
+>>> soluzione
+**I passi.** $2\sqrt{0{,}21}\approx 0{,}9165$. L'errore è un multiplo di $\tfrac1{100}$: basta scendere sotto $0{,}01$, cioè $T>\tfrac{\ln100}{0{,}0872}\approx 52{,}8$. Cinquantatré passi.
+@ **The steps.** $2\sqrt{0.21}\approx 0.9165$. The error is a multiple of $\tfrac1{100}$: it is enough to go below $0.01$, that is $T>\tfrac{\ln100}{0.0872}\approx 52.8$. Fifty-three steps.
+---
+**Il prodotto.** Con classi $\pm1$, il peso del dato $i$ prima delle divisioni è $\tfrac1ne^{-y_iF(x_i)}$, con $F=\sum_t\alpha_th_t$. Il totale è il prodotto delle somme $Z_t=2\sqrt{\varepsilon_t(1-\varepsilon_t)}$ usate per normalizzare.
+@ **The product.** With classes $\pm1$, the weight of datum $i$ before the divisions is $\tfrac1ne^{-y_iF(x_i)}$, with $F=\sum_t\alpha_th_t$. The total is the product of the sums $Z_t=2\sqrt{\varepsilon_t(1-\varepsilon_t)}$ used to normalise.
+---
+**Il limite.** Un dato sbagliato ha $y_iF\le0$, quindi $e^{-y_iF}\ge1$: la quota di errori è al massimo quel totale.
+@ **The bound.** A wrong datum has $y_iF\le0$, so $e^{-y_iF}\ge1$: the share of errors is at most that total.
+:::
+
+# domande
+::: domanda Dividere il lavoro ¦ Sharing out the work
+Hai cento processori. Quale metodo si presta di più a usarli tutti, un albero ciascuno?
+@ You have a hundred processors. Which method lends itself best to using them all, one tree each?
+( ) È uguale, il numero di alberi è lo stesso. | Conta l'ordine in cui servono, che nella spinta è obbligato.
+@ It is the same, the number of trees is the same. | What counts is the order in which they are needed, which in boosting is forced.
+(x) La foresta. | I suoi alberi non hanno bisogno l'uno dell'altro.
+@ The forest. | Its trees do not need each other.
+( ) La spinta. | L'albero $t$ ha bisogno dei residui lasciati dall'albero $t-1$.
+@ Boosting. | Tree $t$ needs the residuals left by tree $t-1$.
+:::
+::: domanda Alberelli con una domanda ¦ Trees with one question
+Una spinta usa soltanto alberi con una domanda. Che cosa non può mai imparare?
+@ A boosting uses only trees with one question. What can it never learn?
+( ) Una curva liscia. | Con molti gradini piccoli ci si avvicina quanto si vuole.
+@ A smooth curve. | With many small steps we can get as close as we like.
+( ) Una relazione decrescente. | Ogni gradino può salire o scendere.
+@ A decreasing relationship. | Every step may go up or down.
+(x) Una scacchiera, dove conta la combinazione di due misure. | La somma di funzioni di una misura alla volta la vede piatta.
+@ A chessboard, where the combination of two measurements counts. | A sum of functions of one measurement at a time sees it as flat.
+:::
+::: domanda Residui che sembrano rumore ¦ Residuals that look like noise
+Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore sui dati di scelta è fermo da trenta passi. Che cosa fai?
+@ After eighty trees the residuals on the data seen look like pure noise, and the error on the choosing data has been still for thirty steps. What do you do?
+( ) Continui fino a residui nulli. | Resterebbe da imparare il rumore, che nei dati nuovi sarà diverso.
+@ You go on until the residuals are zero. | What is left to learn is the noise, which in new data will be different.
+( ) Passi ad alberi più grandi, per finire prima. | Imparerebbero il rumore più in fretta.
+@ You move to larger trees, to finish sooner. | They would learn the noise faster.
+(x) Ti fermi, e tieni il numero di alberi con l'errore di scelta più basso. | È l'arresto anticipato: il numero di passi fa da freno.
+@ You stop, and keep the number of trees with the lowest choosing error. | It is early stopping: the number of steps acts as a brake.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La spinta somma alberi piccoli in fila, ognuno adattato agli errori rimasti.
+@ Boosting adds small trees in a row, each fitted to the errors left.
+- È una discesa del gradiente in cui, al posto dei coefficienti, cambia la previsione.
+@ It is a gradient descent in which, instead of the coefficients, the prediction changes.
+- Quota piccola, molti alberi, e un insieme di scelta per decidere quando fermarsi.
+@ A small share, many trees, and a choosing set to decide when to stop.
+- La foresta riduce la varianza, la spinta la distorsione: e la spinta può imparare il rumore.
+@ The forest reduces the variance, boosting the bias: and boosting can learn the noise.
+:::
+**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
+@ **Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
+**Dopo questa lezione**: [x](unit:metodi-kernel-1).
+@ **After this lesson**: [x](unit:metodi-kernel-1).
+**Per approfondire**: J. H. Friedman, «Greedy Function Approximation: A Gradient Boosting Machine», *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.
+@ **Further reading**: J. H. Friedman, “Greedy Function Approximation: A Gradient Boosting Machine”, *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

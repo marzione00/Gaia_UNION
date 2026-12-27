@@ -298,7 +298,7 @@ Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di l
 @ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
 **Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Dati che tradiscono](unit:impostazione-e-validazione-4).
 @ **Before this lesson**: [From the line to probability](unit:classificazione-2); [Data that betray](unit:impostazione-e-validazione-4).
-**Dopo questa lezione**: [x](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
-@ **After this lesson**: [x](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
+@ **After this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [x](unit:analisi-delle-componenti-principali-2).
 **Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 4; C. Guo e altri, «On Calibration of Modern Neural Networks», *ICML*, 2017.
 @ **Further reading**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 4; C. Guo and others, “On Calibration of Modern Neural Networks”, *ICML*, 2017.
