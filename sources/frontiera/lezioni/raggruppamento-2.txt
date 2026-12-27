@@ -64,12 +64,16 @@ Per questo si riparte molte volte e si tiene il risultato con l'inerzia più bas
 @ This is why we start again many times and keep the result with the lowest inertia. Sowing well helps too: the first centre is a random point, every other is drawn with probability proportional to the **squared distance** from the nearest centre already chosen.
 **Appartenere un po' a tutti.** Il modello a **miscuglio** immagina che ogni dato nasca così: si estrae un gruppo $k$ con probabilità $\pi_k$, poi un valore da una campana con media $\mu_k$ e deviazione $s_k$.
 @ **Belonging a little to all.** The **mixture** model imagines that every datum is born like this: a group $k$ is drawn with probability $\pi_k$, then a value from a bell with mean $\mu_k$ and deviation $s_k$.
-::: definizione Le due mosse, sfumate ¦ The two moves, softened
+::: lettura Le due mosse, sfumate ¦ The two moves, softened
+{{fig:appartenenze}}
+---
+Le due campane trovate nelle larghezze dei petali. Un petalo di $1{,}7$ cm appartiene per il $32\%$ alla prima e per il $68\%$ alla seconda.
+@ The two bells found in the widths of the petals. A petal of $1.7$ cm belongs for $32\%$ to the first and for $68\%$ to the second.
 $$\parte{q}{q_{ik}}=\frac{\pi_k\,N(x_i;\mu_k,s_k)}{\sum_j\pi_j\,N(x_i;\mu_j,s_j)},\qquad \parte{m}{\mu_k=\frac{\sum_iq_{ik}x_i}{\sum_iq_{ik}}}$$
-[q] appartenenza : la probabilità che il dato $i$ venga dalla campana $k$, con il teorema di Bayes
-@ membership : the probability that datum $i$ comes from bell $k$, by Bayes' theorem
-[m] media pesata : ogni dato conta quanto appartiene; lo stesso per $s_k^2$, e $\pi_k$ è la media delle $q_{ik}$
-@ weighted mean : every datum counts as much as it belongs; the same for $s_k^2$, and $\pi_k$ is the mean of the $q_{ik}$
+[q] ⟦appartenenza¦membership⟧ : la probabilità che il dato $i$ venga dalla campana $k$, con il teorema di Bayes
+@ the probability that datum $i$ comes from bell $k$, by Bayes' theorem
+[m] ⟦media pesata¦weighted mean⟧ : ogni dato conta quanto appartiene; lo stesso per $s_k^2$, e $\pi_k$ è la media delle $q_{ik}$
+@ every datum counts as much as it belongs; the same for $s_k^2$, and $\pi_k$ is the mean of the $q_{ik}$
 :::
 L'algoritmo si chiama **EM**, da *expectation* e *maximisation*. A ogni giro la verosimiglianza dei dati sale o resta uguale. Anche lui può fermarsi in un massimo locale.
 @ The algorithm is called **EM**, from *expectation* and *maximisation*. At every round the likelihood of the data rises or stays the same. It too may stop at a local maximum.

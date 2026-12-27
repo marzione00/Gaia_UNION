@@ -47,7 +47,11 @@ Con il kernel a campana muovi $C$ e $\gamma$. Cerca la coppia che sbaglia di men
 
 ## Il formalismo {#formalismo}
 
-::: definizione Margine morbido
+::: lettura Margine morbido
+{"w":424,"h":214,"items":[{"t":"rect","p":[150,18,140,164],"c":"accent","vuoto":true,"r":0,"parte":"w"},{"t":"line","p":[220,18,220,182],"c":"accent","w":2,"dash":true},{"t":"arrow","p":[220,32,289,32],"c":"accent","w":2,"parte":"w"},{"t":"arrow","p":[220,32,151,32],"c":"accent","w":2,"parte":"w"},{"t":"circle","p":[60,60,6],"c":"force"},{"t":"circle","p":[100,120,6],"c":"force"},{"t":"circle","p":[44,150,6],"c":"force"},{"t":"circle","p":[150,96,6],"c":"force"},{"t":"circle","p":[120,40,6],"c":"force"},{"t":"circle","p":[84,86,6],"c":"force"},{"t":"circle","p":[330,60,6],"c":"force2"},{"t":"circle","p":[360,130,6],"c":"force2"},{"t":"circle","p":[312,160,6],"c":"force2"},{"t":"circle","p":[290,118,6],"c":"force2"},{"t":"circle","p":[386,84,6],"c":"force2"},{"t":"circle","p":[340,100,6],"c":"force2"},{"t":"arrow","p":[150,66,178,66],"c":"ax","w":2,"parte":"x"},{"t":"circle","p":[185,66,6.5],"c":"force","parte":"x"},{"t":"text","p":[185,53],"s":"0,5","size":15,"c":"ax","parte":"x"},{"t":"arrow","p":[150,140,241,140],"c":"ax","w":2,"parte":"x"},{"t":"circle","p":[248,140,6.5],"c":"force","parte":"x"},{"t":"text","p":[248,127],"s":"1,4","size":15,"c":"ax","parte":"x"},{"t":"arrow","p":[290,88,248,88],"c":"ax","w":2,"parte":"x"},{"t":"circle","p":[241,88,6.5],"c":"force2","parte":"x"},{"t":"text","p":[241,75],"s":"0,7","size":15,"c":"ax","parte":"x"},{"t":"text","p":[220,204],"s":"multa = invasione × C","size":15.5,"c":"ax","parte":"c"}]}
+---
+Tre punti fuori posto. Misurate in mezze strade, le invasioni valgono $0{,}5$, $0{,}7$ e $1{,}4$: l'ultimo ha superato la metà, ed è dal lato sbagliato.
+
 $$\min_{w,b,\xi}\ \parte{w}{\tfrac12\lVert w\rVert^2}+\parte{c}{C}\sum_i\parte{x}{\xi_i}\qquad\text{con}\quad y_i(w\cdot x_i+b)\ge1-\xi_i,\quad \xi_i\ge0$$
 
 [w] strada larga : lo stesso termine di prima, che spinge ad allargare

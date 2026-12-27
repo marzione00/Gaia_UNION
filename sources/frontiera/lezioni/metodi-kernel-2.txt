@@ -54,12 +54,16 @@ Nella tabella ogni casella è una coppia di pazienti, e il colore dice quanto si
 # formalismo
 Una funzione $\varphi$ porta ogni punto in uno spazio con più coordinate. Un confine dritto lassù è curvo quaggiù.
 @ A function $\varphi$ takes every point into a space with more coordinates. A straight border up there is curved down here.
-::: definizione Kernel ¦ Kernel
+::: lettura Kernel ¦ Kernel
+{{fig:sollevati}}
+---
+I punti vicini allo zero contro quelli lontani. Con la coordinata in più $x^2$ si alzano su una parabola, e i due gruppi si separano con una riga.
+@ The points near zero against the distant ones. With the extra coordinate $x^2$ they rise onto a parabola, and one line separates the two groups.
 $$\parte{k}{K(x,x')}=\parte{f}{\varphi(x)\cdot\varphi(x')}$$
-[k] somiglianza : un numero calcolato dai due punti di partenza, senza passare dalle nuove coordinate
-@ likeness : a number calculated from the two starting points, without going through the new coordinates
-[f] prodotto scalare lontano : quello che si otterrebbe scrivendo tutte le nuove coordinate
-@ far dot product : what we would obtain by writing all the new coordinates
+[k] ⟦somiglianza¦likeness⟧ : un numero calcolato dai due punti di partenza, senza passare dalle nuove coordinate
+@ a number calculated from the two starting points, without going through the new coordinates
+[f] ⟦prodotto scalare lontano¦far dot product⟧ : quello che si otterrebbe scrivendo tutte le nuove coordinate
+@ what we would obtain by writing all the new coordinates
 :::
 Nella strada più larga i dati compaiono soltanto in prodotti $x_i\cdot x_j$. Si sostituiscono con $K(x_i,x_j)$, e la regola diventa
 @ In the widest road the data appear only in products $x_i\cdot x_j$. We replace them with $K(x_i,x_j)$, and the rule becomes

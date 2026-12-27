@@ -69,8 +69,17 @@ C'è una fuga quando la ricetta usa, per i casi su cui verrà giudicata, un'info
 @ | future in the past | the year's mean used in March | only data earlier than the prediction |
 | la risposta travestita | la colonna «reparto» quando si prevede il ricovero | togliere ciò che nasce dopo l'esito |
 @ | the answer in disguise | the “ward” column when predicting admission | remove what is born after the outcome |
-**Quanto è facile sbagliare.** Con $m$ colonne di rumore e una prova al livello $5\%$, ci si aspettano $0{,}05\,m$ colonne «significative». La probabilità di trovarne almeno una è $1-0{,}95^m$, se sono indipendenti: con cento colonne supera il $99\%$.
-@ **How easy it is to go wrong.** With $m$ columns of noise and a test at level $5\%$, we expect $0.05\,m$ “significant” columns. The probability of finding at least one is $1-0.95^m$, if they are independent: with a hundred columns it exceeds $99\%$.
+::: lettura Quanto è facile sbagliare ¦ How easy it is to go wrong
+{{fig:almenouna}}
+---
+Con $m$ colonne di rumore e una prova al livello $5\%$, ci si aspettano $0{,}05\,m$ colonne «significative». Se sono indipendenti, la probabilità di trovarne almeno una è
+@ With $m$ columns of noise and a test at level $5\%$, we expect $0.05\,m$ “significant” columns. If they are independent, the probability of finding at least one is
+$$\parte{t}{P_m}=1-(1-\parte{u}{0{,}05})^m$$
+[u] ⟦una colonna sola¦a single column⟧ : inganna una volta su venti
+@ it deceives one time in twenty
+[t] ⟦almeno una fra $m$¦at least one among $m$⟧ : con quattordici colonne si supera la metà, con cento il $99\%$
+@ with fourteen columns it exceeds one half, with a hundred $99\%$
+:::
 **Il mondo cambia.** Una regola senza fughe vale per la popolazione da cui viene. Se quella d'uso è diversa, tre cose possono essere cambiate: la distribuzione delle $x$, la frequenza delle risposte, oppure il legame fra $x$ e $y$. Al secondo caso c'è un rimedio esatto.
 @ **The world changes.** A rule without leaks holds for the population it comes from. If the one of use is different, three things may have changed: the distribution of the $x$, the frequency of the answers, or the link between $x$ and $y$. For the second case there is an exact remedy.
 ::: legge Correggere una frequenza cambiata ¦ Correcting a changed frequency

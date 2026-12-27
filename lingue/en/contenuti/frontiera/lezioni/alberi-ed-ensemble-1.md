@@ -47,11 +47,15 @@ With three questions in a row the errors on the flowers seen fall to two. Leavin
 
 ## The formalism {#formalismo}
 
-::: definizione Decision tree
+::: lettura Decision tree
+{"w":432,"h":204,"items":[{"t":"line","p":[132,34,90,92],"c":"muted","w":2},{"t":"line","p":[132,34,192,92],"c":"muted","w":2},{"t":"line","p":[90,92,54,150],"c":"muted","w":2},{"t":"line","p":[90,92,126,150],"c":"muted","w":2},{"t":"circle","p":[132,34,5],"c":"ax"},{"t":"circle","p":[90,92,5],"c":"ax"},{"t":"text","p":[132,20],"s":"width ≤ 1.75 ?","size":14.5,"c":"ax"},{"t":"text","p":[84,74],"s":"length","size":14.5,"c":"ax","a":"end"},{"t":"text","p":[78,92],"s":"≤ 4.95 ?","size":14.5,"c":"ax","a":"end"},{"t":"circle","p":[54,150,11],"c":"force","parte":"c"},{"t":"text","p":[54,180],"s":"47:1","size":14.5,"c":"force","parte":"c"},{"t":"circle","p":[126,150,11],"c":"force2","parte":"c"},{"t":"text","p":[126,180],"s":"2:4","size":14.5,"c":"force2","parte":"c"},{"t":"circle","p":[192,92,11],"c":"force2","parte":"c"},{"t":"text","p":[192,122],"s":"1:45","size":14.5,"c":"force2","parte":"c"},{"t":"rect","vuoto":true,"p":[252,99.5,83.9,76.5],"c":"force","r":1,"parte":"r"},{"t":"rect","vuoto":true,"p":[335.9,99.5,88.1,76.5],"c":"force2","r":1,"parte":"r"},{"t":"rect","vuoto":true,"p":[252,23.0,172,76.5],"c":"force2","r":1,"parte":"r"},{"t":"circle","p":[325.1,131.0,4],"c":"force"},{"t":"circle","p":[316.5,122.0,4],"c":"force"},{"t":"circle","p":[264.9,167.0,4],"c":"force"},{"t":"circle","p":[295.0,140.0,4],"c":"force"},{"t":"circle","p":[290.7,158.0,4],"c":"force"},{"t":"circle","p":[312.2,149.0,4],"c":"force"},{"t":"circle","p":[342.3,113.0,4],"c":"force"},{"t":"circle","p":[338.0,122.0,4],"c":"force2"},{"t":"circle","p":[363.8,131.0,4],"c":"force2"},{"t":"circle","p":[372.4,113.0,4],"c":"force2"},{"t":"circle","p":[381.0,32.0,4],"c":"force2"},{"t":"circle","p":[376.7,68.0,4],"c":"force2"},{"t":"circle","p":[363.8,95.0,4],"c":"force2"},{"t":"circle","p":[406.8,68.0,4],"c":"force2"},{"t":"circle","p":[342.3,41.0,4],"c":"force2"},{"t":"circle","p":[359.5,68.0,4],"c":"force2"},{"t":"circle","p":[329.4,95.0,4],"c":"force"},{"t":"circle","p":[333.7,95.0,4],"c":"force2"},{"t":"text","p":[338,196],"s":"length","size":14,"c":"muted"},{"t":"text","p":[338,14],"s":"width ↑","size":14,"c":"muted"}]}
+---
+Two questions and three leaves: the same tree drawn as a path and as a map. Under every leaf, how many *versicolor* and how many *virginica* it contains.
+
 $$f(x)=\sum_{m=1}^{M}\parte{c}{c_m}\,\parte{r}{[x\in R_m]}$$
 
-[c] risposta della foglia : answer of the leaf : the most frequent class among its data, or their mean if we predict a number
-[r] regione : region : the rectangle of the points that give the same answers, and so reach the same leaf
+[c] answer of the leaf : the most frequent class among its data, or their mean if we predict a number
+[r] region : the rectangle of the points that give the same answers, and so reach the same leaf
 :::
 
 Every internal node asks “$x_j\le s$?”. Such a question cuts the space with a plane perpendicular to an axis, so the leaves are rectangles, or boxes with more measurements. Together they cover the whole space without overlapping.

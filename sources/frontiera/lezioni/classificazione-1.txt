@@ -62,11 +62,17 @@ $R^*$ è un pavimento. Dove due specie hanno petali identici, nessun metodo le d
 @ $R^*$ is a floor. Where two species have identical petals, no method tells them apart, and the only remedy is to measure something else.
 **I vicini come stima.** Fra i $k$ esempi più vicini a $x$, la quota di quelli di classe $c$ è una stima di $p_c(x)$. La regola sceglie la quota più alta.
 @ **The neighbours as an estimate.** Among the $k$ examples nearest to $x$, the share of those of class $c$ is an estimate of $p_c(x)$. The rule chooses the highest share.
-= $$\hat p_c(x)=\parte{q}{\frac1k\sum_{i\in N_k(x)}}\parte{u}{[y_i=c]},\qquad \hat f(x)=\arg\max_c\hat p_c(x)$$
-[q] media sui vicini : $N_k(x)$ è l'insieme dei $k$ esempi più vicini a $x$
-@ mean over the neighbours : $N_k(x)$ is the set of the $k$ examples nearest to $x$
-[u] voto : vale $1$ se l'esempio è di classe $c$, altrimenti $0$
-@ vote : it is $1$ if the example is of class $c$, otherwise $0$
+::: lettura Il voto dei vicini ¦ The vote of the neighbours
+{{fig:setteviciniavoto}}
+---
+Sette vicini: quattro voti alla prima classe, tre alla seconda. Vince la prima.
+@ Seven neighbours: four votes for the first class, three for the second. The first wins.
+$$\hat p_c(x)=\parte{q}{\frac1k\sum_{i\in N_k(x)}}\parte{u}{[y_i=c]},\qquad \hat f(x)=\arg\max_c\hat p_c(x)$$
+[q] ⟦media sui vicini¦mean over the neighbours⟧ : $N_k(x)$ è l'insieme dei $k$ esempi più vicini a $x$
+@ $N_k(x)$ is the set of the $k$ examples nearest to $x$
+[u] ⟦voto¦vote⟧ : vale $1$ se l'esempio è di classe $c$, altrimenti $0$
+@ it is $1$ if the example is of class $c$, otherwise $0$
+:::
 La manopola è $k$. Pochi vicini: molta varianza, confine frastagliato. Molti vicini: molta distorsione, confine liscio e in parte cancellato. Con due classi conviene un $k$ dispari, che evita i pareggi.
 @ The knob is $k$. Few neighbours: high variance, jagged border. Many neighbours: high bias, a border that is smooth and partly erased. With two classes an odd $k$ is convenient, because it avoids ties.
 ::: legge Un vicino solo vale già mezza verità ¦ A single neighbour is already worth half the truth

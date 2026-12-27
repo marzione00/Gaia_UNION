@@ -54,12 +54,16 @@ Le classi si scrivono $y=\pm1$. Il confine è $w\cdot x+b=0$, e la regola dichia
 @ The classes are written $y=\pm1$. The border is $w\cdot x+b=0$, and the rule declares the sign of $f(x)=w\cdot x+b$.
 Moltiplicare $w$ e $b$ per lo stesso numero lascia uguale il confine. Si usa questa libertà per fissare la scala: i punti più vicini hanno $f=\pm1$. Allora la distanza di quei punti dal confine è $\tfrac1{\lVert w\rVert}$, e la strada è larga $\tfrac2{\lVert w\rVert}$.
 @ Multiplying $w$ and $b$ by the same number leaves the border the same. We use this freedom to fix the scale: the nearest points have $f=\pm1$. Then the distance of those points from the border is $\tfrac1{\lVert w\rVert}$, and the road is $\tfrac2{\lVert w\rVert}$ wide.
-::: definizione Il confine di margine massimo ¦ The maximum margin border
+::: lettura Il confine di margine massimo ¦ The maximum margin border
+{{fig:stradapiularga}}
+---
+Il villaggio del laboratorio con la sua strada più larga, $2{,}37$. La fermano tre punti, due da una parte e uno dall'altra.
+@ The village of the laboratory with its widest road, $2.37$. Three points stop it, two on one side and one on the other.
 $$\min_{w,b}\ \parte{w}{\tfrac12\lVert w\rVert^2}\qquad\text{⟦con¦with⟧}\qquad\parte{v}{y_i\,(w\cdot x_i+b)\ge1}\quad\text{⟦per ogni ¦for every ⟧}i$$
-[w] strada larga : rendere piccolo $w$ equivale ad allargare la strada $2/\lVert w\rVert$
-@ wide road : making $w$ small is equivalent to widening the road $2/\lVert w\rVert$
-[v] nessuna casa sulla strada : ogni punto sta dalla sua parte, almeno sul bordo
-@ no house on the road : every point is on its own side, at least on the edge
+[w] ⟦strada larga¦wide road⟧ : rendere piccolo $w$ equivale ad allargare la strada $2/\lVert w\rVert$
+@ making $w$ small is equivalent to widening the road $2/\lVert w\rVert$
+[v] ⟦nessuna casa sulla strada¦no house on the road⟧ : ogni punto sta dalla sua parte, almeno sul bordo
+@ every point is on its own side, at least on the edge
 :::
 È un problema convesso con vincoli lineari: la soluzione è unica, se una strada esiste.
 @ It is a convex problem with linear constraints: the solution is unique, if a road exists.

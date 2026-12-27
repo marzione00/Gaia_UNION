@@ -47,11 +47,14 @@ Fai un passo alla volta: i punti scelgono la croce più vicina, poi ogni croce v
 
 ## Il formalismo {#formalismo}
 
-::: definizione k medie
+::: lettura k medie
+{"w":426,"h":194,"items":[{"t":"line","p":[60.4,64.0,40,50],"c":"force","w":2,"parte":"w"},{"t":"circle","p":[40,50,6],"c":"force"},{"t":"line","p":[60.4,64.0,72,34],"c":"force","w":2,"parte":"w"},{"t":"circle","p":[72,34,6],"c":"force"},{"t":"line","p":[60.4,64.0,96,62],"c":"force","w":2,"parte":"w"},{"t":"circle","p":[96,62,6],"c":"force"},{"t":"line","p":[60.4,64.0,60,82],"c":"force","w":2,"parte":"w"},{"t":"circle","p":[60,82,6],"c":"force"},{"t":"line","p":[60.4,64.0,34,92],"c":"force","w":2,"parte":"w"},{"t":"circle","p":[34,92,6],"c":"force"},{"t":"circle","p":[60.4,64.0,9],"c":"accent","parte":"c"},{"t":"line","p":[214.8,139.2,196,120],"c":"force2","w":2,"parte":"w"},{"t":"circle","p":[196,120,6],"c":"force2"},{"t":"line","p":[214.8,139.2,232,110],"c":"force2","w":2,"parte":"w"},{"t":"circle","p":[232,110,6],"c":"force2"},{"t":"line","p":[214.8,139.2,250,146],"c":"force2","w":2,"parte":"w"},{"t":"circle","p":[250,146,6],"c":"force2"},{"t":"line","p":[214.8,139.2,212,168],"c":"force2","w":2,"parte":"w"},{"t":"circle","p":[212,168,6],"c":"force2"},{"t":"line","p":[214.8,139.2,184,152],"c":"force2","w":2,"parte":"w"},{"t":"circle","p":[184,152,6],"c":"force2"},{"t":"circle","p":[214.8,139.2,9],"c":"accent","parte":"c"},{"t":"line","p":[339.2,58.0,318,40],"c":"force3","w":2,"parte":"w"},{"t":"circle","p":[318,40,6],"c":"force3"},{"t":"line","p":[339.2,58.0,352,30],"c":"force3","w":2,"parte":"w"},{"t":"circle","p":[352,30,6],"c":"force3"},{"t":"line","p":[339.2,58.0,376,62],"c":"force3","w":2,"parte":"w"},{"t":"circle","p":[376,62,6],"c":"force3"},{"t":"line","p":[339.2,58.0,340,84],"c":"force3","w":2,"parte":"w"},{"t":"circle","p":[340,84,6],"c":"force3"},{"t":"line","p":[339.2,58.0,310,74],"c":"force3","w":2,"parte":"w"},{"t":"circle","p":[310,74,6],"c":"force3"},{"t":"circle","p":[339.2,58.0,9],"c":"accent","parte":"c"},{"t":"text","p":[90,176],"s":"cerchi grandi: i centri","size":15.5,"c":"accent","parte":"c"},{"t":"text","p":[346,176],"s":"fili: le distanze","size":15.5,"c":"ax","parte":"w"}]}
+---
 Dati $n$ punti e un numero $k$, si cercano i centri $c_1,\dots,c_k$ e l'assegnazione $g(i)$ che rendono minima
 
 $$\parte{w}{W}=\sum_{i=1}^n\big\lVert x_i-\parte{c}{c_{g(i)}}\big\rVert^2$$
 
+Nel disegno $k=3$: tre gruppi di cinque punti, ognuno legato al proprio centro da un filo.
 [w] inerzia : la somma dei quadrati delle distanze dal proprio centro; piccola se i gruppi sono compatti
 [c] centro : la media dei punti del gruppo, che di solito non coincide con nessuno di loro
 :::

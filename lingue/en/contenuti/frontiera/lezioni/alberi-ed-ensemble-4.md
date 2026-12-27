@@ -47,14 +47,17 @@ Add one small tree at a time and look below at the errors left. Then change the 
 
 ## The formalism {#formalismo}
 
-::: definizione Boosting with least squares
+::: lettura Boosting with least squares
+{"w":428,"h":202,"items":[{"t":"line","p":[24,172,226,172],"c":"muted","w":1.4},{"t":"line","p":[45.0,96,224.4,96],"c":"muted","w":2.4,"dash":true},{"t":"line","p":[68,96,68,153],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[68,153,5.5],"c":"ax"},{"t":"line","p":[114,96,114,134],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[114,134,5.5],"c":"ax"},{"t":"line","p":[160,96,160,58],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[160,58,5.5],"c":"ax"},{"t":"line","p":[206,96,206,39],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[206,39,5.5],"c":"ax"},{"t":"poly","pts":[[45.0,119.8],[137.0,119.8],[137.0,72.2],[224.4,72.2]],"c":"accent","w":3,"parte":"n"},{"t":"text","p":[118,194],"s":"before, and after half a step","size":14,"c":"muted"},{"t":"text","p":[72,52],"s":"residuals","size":15,"c":"force2","parte":"r"},{"t":"line","p":[248,98,414,98],"c":"muted","w":1.4},{"t":"circle","p":[278,155,5],"c":"force2","parte":"r"},{"t":"circle","p":[318,136,5],"c":"force2","parte":"r"},{"t":"circle","p":[358,60,5],"c":"force2","parte":"r"},{"t":"circle","p":[398,41,5],"c":"force2","parte":"r"},{"t":"poly","pts":[[258.0,145.5],[338.0,145.5],[338.0,50.5],[414.0,50.5]],"c":"force","w":3,"parte":"h"},{"t":"text","p":[334,194],"s":"the small tree","size":14,"c":"force","parte":"h"},{"t":"text","p":[282.0,131.5],"s":"−2.5","size":15,"c":"force","parte":"h"},{"t":"text","p":[378.0,30.5],"s":"+2.5","size":15,"c":"force","parte":"h"}]}
+---
 We start from $F_0=\bar y$. At every step $t$ we calculate the residuals, fit a small tree $h_t$, update:
 
 $$\parte{r}{r_i=y_i-F_{t-1}(x_i)},\qquad F_t=F_{t-1}+\parte{n}{\nu}\,\parte{h}{h_t}$$
 
-[r] residuo : residual : what so far escapes the model
-[h] albero piccolo : small tree : from one to four questions in a row, fitted to the residuals
-[n] quota : share : between $0$ and $1$, how much of the correction we accept
+In the drawing the data are $1$, $2$, $6$, $7$ and the share is $\tfrac12$: the prediction goes from $4$ to $2.75$ on the first two and to $5.25$ on the others.
+[r] residual : what so far escapes the model
+[h] small tree : from one to four questions in a row, fitted to the residuals
+[n] share : between $0$ and $1$, how much of the correction we accept
 :::
 
 **Three knobs.** The number of trees $T$, the share $\nu$, the size of the trees. A small share and many trees usually give the best result, at the price of time. The size decides how many measurements can act together: with a single question the model is a sum of functions of one measurement at a time.

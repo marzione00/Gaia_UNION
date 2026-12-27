@@ -45,13 +45,16 @@ Tap a fact to declare it true, then false, then unknown. See which others move, 
 
 ## The formalism {#formalismo}
 
-::: definizione Bayesian network
+::: lettura Bayesian network
+{"w":440,"h":178,"items":[{"t":"arrow","p":[130,42,62,69],"c":"muted","w":2.4,"parte":"c"},{"t":"arrow","p":[130,42,200,69],"c":"muted","w":2.4,"parte":"c"},{"t":"arrow","p":[62,102,110,133],"c":"accent","w":2.4,"parte":"t"},{"t":"arrow","p":[200,102,110,133],"c":"accent","w":2.4,"parte":"t"},{"t":"arrow","p":[200,102,238,133],"c":"muted","w":2.4,"parte":"c"},{"t":"rect","vuoto":true,"p":[87.0,11,86,30],"c":"force","r":8,"parte":"c"},{"t":"text","p":[130,31],"s":"clouds","size":14.5,"c":"force","parte":"c"},{"t":"rect","vuoto":true,"p":[19.0,71,86,30],"c":"force","r":8,"parte":"t"},{"t":"text","p":[62,91],"s":"sprinkler","size":14.5,"c":"force","parte":"t"},{"t":"rect","vuoto":true,"p":[157.0,71,86,30],"c":"force","r":8,"parte":"t"},{"t":"text","p":[200,91],"s":"rain","size":14.5,"c":"force","parte":"t"},{"t":"rect","vuoto":true,"p":[67.0,135,86,30],"c":"accent","r":8,"parte":"t"},{"t":"text","p":[110,155],"s":"grass","size":14.5,"c":"accent","parte":"t"},{"t":"rect","vuoto":true,"p":[195.0,135,86,30],"c":"force","r":8,"parte":"c"},{"t":"text","p":[238,155],"s":"road","size":14.5,"c":"force","parte":"c"},{"t":"text","p":[318,48],"s":"I  P","size":14.5,"c":"muted","parte":"t"},{"t":"text","p":[384,48],"s":"wet grass","size":13.5,"c":"muted","parte":"t"},{"t":"text","p":[318,74],"s":"0  0","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,74],"s":"0.02","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,100],"s":"0  1","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,100],"s":"0.90","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,126],"s":"1  0","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,126],"s":"0.85","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,152],"s":"1  1","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,152],"s":"0.98","size":15.5,"c":"accent","parte":"t"},{"t":"line","p":[296,56,432,56],"c":"muted","w":1.2,"parte":"t"}]}
+---
 A graph of arrows without cycles, with one variable per node, and for every node the probability of its values **given its parents**. Together they define
 
 $$\parte{c}{P(x_1,\dots,x_n)}=\prod_{i=1}^n\parte{t}{P(x_i\mid\text{parents of }x_i)}$$
 
-[c] tabella completa : full table : the probability of every combination, from which any answer follows
-[t] tabella locale : local table : a few rows, one for every combination of the parents alone
+The drawing shows the garden network, with the table of the grass lit up beside its two parents, sprinkler and rain.
+[c] full table : the probability of every combination, from which any answer follows
+[t] local table : a few rows, one for every combination of the parents alone
 :::
 
 For the garden: clouds $N$, sprinkler $I$, rain $P$, wet grass $E$, wet road $S$.

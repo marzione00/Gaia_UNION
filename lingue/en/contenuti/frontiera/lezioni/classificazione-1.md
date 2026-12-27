@@ -59,10 +59,16 @@ $R^*$ is a floor. Where two species have identical petals, no method tells them 
 
 **The neighbours as an estimate.** Among the $k$ examples nearest to $x$, the share of those of class $c$ is an estimate of $p_c(x)$. The rule chooses the highest share.
 
+::: lettura The vote of the neighbours
+{"w":424,"h":196,"items":[{"t":"circle","vuoto":true,"p":[132,100,60],"c":"accent","parte":"q"},{"t":"circle","vuoto":true,"p":[28,140,6],"c":"force"},{"t":"circle","vuoto":true,"p":[40,64,6],"c":"force"},{"t":"circle","vuoto":true,"p":[62,34,6],"c":"force"},{"t":"circle","vuoto":true,"p":[58,166,6],"c":"force"},{"t":"circle","vuoto":true,"p":[224,70,6],"c":"force2"},{"t":"circle","vuoto":true,"p":[236,134,6],"c":"force2"},{"t":"circle","vuoto":true,"p":[210,162,6],"c":"force2"},{"t":"circle","vuoto":true,"p":[202,38,6],"c":"force2"},{"t":"circle","vuoto":true,"p":[118,20,6],"c":"force"},{"t":"circle","vuoto":true,"p":[244,96,6],"c":"force2"},{"t":"line","p":[132,100,98,122],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[98,122,7],"c":"force","parte":"u"},{"t":"line","p":[132,100,144,60],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[144,60,7],"c":"force","parte":"u"},{"t":"line","p":[132,100,172,114],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[172,114,7],"c":"force2","parte":"u"},{"t":"line","p":[132,100,114,70],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[114,70,7],"c":"force","parte":"u"},{"t":"line","p":[132,100,162,140],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[162,140,7],"c":"force2","parte":"u"},{"t":"line","p":[132,100,86,92],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[86,92,7],"c":"force","parte":"u"},{"t":"line","p":[132,100,138,134],"c":"muted","w":1.2,"parte":"q"},{"t":"circle","p":[138,134,7],"c":"force2","parte":"u"},{"t":"circle","p":[132,100,5],"c":"accent"},{"t":"text","p":[330,66],"s":"4 / 7","size":24,"c":"force","parte":"u"},{"t":"text","p":[330,88],"s":"votes for the first","size":15,"c":"force","parte":"u"},{"t":"text","p":[330,134],"s":"3 / 7","size":24,"c":"force2","parte":"u"},{"t":"text","p":[330,156],"s":"votes for the second","size":15,"c":"force2","parte":"u"}]}
+---
+Seven neighbours: four votes for the first class, three for the second. The first wins.
+
 $$\hat p_c(x)=\parte{q}{\frac1k\sum_{i\in N_k(x)}}\parte{u}{[y_i=c]},\qquad \hat f(x)=\arg\max_c\hat p_c(x)$$
 
-[q] media sui vicini : mean over the neighbours : $N_k(x)$ is the set of the $k$ examples nearest to $x$
-[u] voto : vote : it is $1$ if the example is of class $c$, otherwise $0$
+[q] mean over the neighbours : $N_k(x)$ is the set of the $k$ examples nearest to $x$
+[u] vote : it is $1$ if the example is of class $c$, otherwise $0$
+:::
 
 The knob is $k$. Few neighbours: high variance, jagged border. Many neighbours: high bias, a border that is smooth and partly erased. With two classes an odd $k$ is convenient, because it avoids ties.
 

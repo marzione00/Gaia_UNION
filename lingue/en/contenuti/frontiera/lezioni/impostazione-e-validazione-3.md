@@ -49,13 +49,19 @@ With five parts the best mark goes to degree $4$, with $0.161\pm0.037$. Degree $
 
 ## The formalism {#formalismo}
 
-::: definizione Cross-validation
+::: lettura Cross-validation
+{"w":416,"h":222,"items":[{"t":"rect","p":[24,30,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[76,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,42,316,42],"c":"muted","w":1.8},{"t":"text","p":[334,48],"s":"E","sub":"1","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,62,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[128,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,74,316,74],"c":"muted","w":1.8},{"t":"text","p":[334,80],"s":"E","sub":"2","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,94,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[180,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,106,316,106],"c":"muted","w":1.8},{"t":"text","p":[334,112],"s":"E","sub":"3","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,126,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[232,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,138,316,138],"c":"muted","w":1.8},{"t":"text","p":[334,144],"s":"E","sub":"4","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,158,47,24],"c":"accent","parte":"e"},{"t":"arrow","p":[288,170,316,170],"c":"muted","w":1.8},{"t":"text","p":[334,176],"s":"E","sub":"5","size":17,"c":"accent","i":true,"parte":"e"},{"t":"line","p":[356,32,356,182],"c":"force3","w":3,"parte":"m"},{"t":"text","p":[384,104],"s":"mean","size":15.5,"c":"force3","parte":"m"},{"t":"text","p":[384,124],"s":"CV","size":16,"c":"force3","parte":"m"},{"t":"text","p":[154,18],"s":"the five parts of the data","size":14,"c":"muted"},{"t":"text","p":[154,212],"s":"filled: the part that judges","size":14.5,"c":"accent","parte":"e"}]}
+---
 We divide the indices into $k$ parts $I_1,\dots,I_k$ of almost equal size. Let $\hat f^{(-j)}$ be the rule learned without part $j$. The mark of the recipe is
 
-$$\mathrm{CV}=\frac1k\sum_{j=1}^kE_j,\qquad E_j=\frac1{|I_j|}\sum_{i\in I_j}L\big(y_i,\hat f^{(-j)}(x_i)\big).$$
+$$\mathrm{CV}=\parte{m}{\frac1k\sum_{j=1}^k}\ \parte{e}{\frac1{|I_j|}\sum_{i\in I_j}}\,L\big(y_i,\parte{f}{\hat f^{(-j)}}(x_i)\big)$$
+
+[f] rule of the round : learned from the empty parts of the row, without looking at the filled one
+[e] mark of the round, $E_j$ : the average error on the part left out, which judges only once
+[m] mean of the rounds : in the end every observation has judged, and none has judged a rule that knew it
+:::
 
 Its uncertainty is estimated by $\tfrac{s_E}{\sqrt k}$, where $s_E$ is the deviation of the $k$ marks.
-:::
 
 That uncertainty is an indication, a slightly optimistic one: the marks use data in common, and the calculation treats them as independent.
 

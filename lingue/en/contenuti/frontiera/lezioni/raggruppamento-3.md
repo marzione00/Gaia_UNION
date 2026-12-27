@@ -55,12 +55,16 @@ Widen the radius until the crescents become two whole groups. Then see what two 
 
 **The merging tree.** We start with every point alone. At every step the two nearest groups are joined, and the distance is written down. After $n-1$ mergers one group remains. The drawing is called a **dendrogram**: the height of every node is the distance at which the merger happens.
 
-::: definizione Three distances between groups
+::: lettura Three distances between groups
+{"w":402,"h":190,"items":[{"t":"line","p":[60,50,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[60,50,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[60,50,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,276,82],"c":"accent","w":4,"parte":"s"},{"t":"line","p":[60,50,340,118],"c":"ax","w":3,"dash":true,"parte":"c"},{"t":"circle","p":[60,50,7],"c":"force"},{"t":"circle","p":[112,84,7],"c":"force"},{"t":"circle","p":[70,124,7],"c":"force"},{"t":"circle","p":[318,44,7],"c":"force2"},{"t":"circle","p":[276,82,7],"c":"force2"},{"t":"circle","p":[340,118,7],"c":"force2"},{"t":"text","p":[34,92],"s":"A","size":20,"c":"force"},{"t":"text","p":[376,86],"s":"B","size":20,"c":"force2"},{"t":"text","p":[70,172],"s":"the nearest","size":15,"c":"accent","parte":"s"},{"t":"text","p":[196,172],"s":"the farthest","size":15,"c":"ax","parte":"c"},{"t":"text","p":[330,172],"s":"all the pairs","size":15,"c":"force3","parte":"m"}]}
+---
+Two groups of three points, nine pairs. The first two linkages listen to a single one, the third listens to them all.
+
 $$\parte{s}{d_{\min}}=\min_{a\in A,\,b\in B}d(a,b)\qquad \parte{c}{d_{\max}}=\max_{a\in A,\,b\in B}d(a,b)\qquad \parte{m}{\bar d}=\frac1{|A||B|}\sum_{a,b}d(a,b)$$
 
-[s] legame singolo : single linkage : it follows shapes of every kind, and is fooled by bridges
-[c] legame completo : complete linkage : compact groups, of similar diameter
-[m] legame medio : average linkage : a middle way
+[s] single linkage : it follows shapes of every kind, and is fooled by bridges
+[c] complete linkage : compact groups, of similar diameter
+[m] average linkage : a middle way
 :::
 
 Cutting the tree at a height $h$ we obtain the groups. The number of groups is chosen afterwards, by looking: a long jump without mergers signals a natural division.

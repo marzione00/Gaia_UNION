@@ -58,14 +58,18 @@ Con la casella accesa tocchi «cura nuova» e la fissi tu: la freccia che arriva
 # formalismo
 **Una rete lungo il tempo.** Lo stato nascosto $z_t$ dipende soltanto da $z_{t-1}$, il segno visibile $x_t$ soltanto da $z_t$. È un **modello di Markov nascosto**.
 @ **A network along time.** The hidden state $z_t$ depends only on $z_{t-1}$, the visible sign $x_t$ only on $z_t$. It is a **hidden Markov model**.
-::: definizione Il sospetto, un passo alla volta ¦ The suspicion, one step at a time
+::: lettura Il sospetto, un passo alla volta ¦ The suspicion, one step at a time
+{{fig:filanascosta}}
+---
+Un passo solo, il segno al tempo $t$. Prima il sospetto attraversa gli scambi, poi l'indizio lo corregge.
+@ A single step, the sign at time $t$. First the suspicion passes through the swaps, then the clue corrects it.
 $$\parte{a}{a_t(j)}\ \propto\ \parte{m}{P(x_t\mid z_t=j)}\ \parte{p}{\sum_ia_{t-1}(i)\,P(z_t=j\mid z_{t-1}=i)}$$
-[a] sospetto aggiornato : la probabilità dello stato $j$ dopo i primi $t$ segni
-@ updated suspicion : the probability of state $j$ after the first $t$ signs
-[p] previsione : il sospetto di prima, passato attraverso i possibili scambi
-@ prediction : the previous suspicion, passed through the possible swaps
-[m] indizio : quanto lo stato $j$ rende probabile il segno appena visto
-@ clue : how probable state $j$ makes the sign just seen
+[a] ⟦sospetto aggiornato¦updated suspicion⟧ : la probabilità dello stato $j$ dopo i primi $t$ segni
+@ the probability of state $j$ after the first $t$ signs
+[p] ⟦previsione¦prediction⟧ : il sospetto di prima, passato attraverso i possibili scambi
+@ the previous suspicion, passed through the possible swaps
+[m] ⟦indizio¦clue⟧ : quanto lo stato $j$ rende probabile il segno appena visto
+@ how probable state $j$ makes the sign just seen
 :::
 È l'eliminazione di una variabile per volta, nell'ordine del tempo: con $K$ stati e $T$ segni bastano $TK^2$ moltiplicazioni, invece di $K^T$ storie. Una passata all'indietro aggiunge i segni futuri. Se si cerca la **storia intera** più probabile, al posto della somma si mette il massimo: è l'algoritmo di Viterbi.
 @ It is the elimination of one variable at a time, in the order of time: with $K$ states and $T$ signs $TK^2$ multiplications are enough, instead of $K^T$ stories. A backward pass adds the future signs. If we look for the most probable **whole story**, in place of the sum we put the maximum: it is the Viterbi algorithm.

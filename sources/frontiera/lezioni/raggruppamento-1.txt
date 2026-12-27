@@ -50,14 +50,18 @@ Fai un passo alla volta: i punti scelgono la croce più vicina, poi ogni croce v
 :::
 
 # formalismo
-::: definizione k medie ¦ k-means
+::: lettura k medie ¦ k-means
+{{fig:raggiecentri}}
+---
 Dati $n$ punti e un numero $k$, si cercano i centri $c_1,\dots,c_k$ e l'assegnazione $g(i)$ che rendono minima
 @ Given $n$ points and a number $k$, we look for the centres $c_1,\dots,c_k$ and the assignment $g(i)$ that minimise
 $$\parte{w}{W}=\sum_{i=1}^n\big\lVert x_i-\parte{c}{c_{g(i)}}\big\rVert^2$$
-[w] inerzia : la somma dei quadrati delle distanze dal proprio centro; piccola se i gruppi sono compatti
-@ inertia : the sum of the squared distances from one's own centre; small if the groups are compact
-[c] centro : la media dei punti del gruppo, che di solito non coincide con nessuno di loro
-@ centre : the mean of the points of the group, which usually coincides with none of them
+Nel disegno $k=3$: tre gruppi di cinque punti, ognuno legato al proprio centro da un filo.
+@ In the drawing $k=3$: three groups of five points, each tied to its own centre by a thread.
+[w] ⟦inerzia¦inertia⟧ : la somma dei quadrati delle distanze dal proprio centro; piccola se i gruppi sono compatti
+@ the sum of the squared distances from one's own centre; small if the groups are compact
+[c] ⟦centro¦centre⟧ : la media dei punti del gruppo, che di solito non coincide con nessuno di loro
+@ the mean of the points of the group, which usually coincides with none of them
 :::
 Fissati i centri, ogni punto va al più vicino. Fissati i gruppi, il centro migliore è la loro **media**: è il numero che rende minima la somma dei quadrati, come nei minimi quadrati. Le due condizioni insieme danno il metodo della prossima lezione.
 @ With the centres fixed, every point goes to the nearest. With the groups fixed, the best centre is their **mean**: it is the value that minimises the sum of squares, as in least squares. The two conditions together give the method of the next lesson.

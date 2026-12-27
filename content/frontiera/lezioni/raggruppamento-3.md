@@ -55,7 +55,11 @@ Allarga il raggio finché le mezzelune diventano due gruppi interi. Poi guarda c
 
 **L'albero delle fusioni.** Si parte con ogni punto da solo. A ogni passo si uniscono i due gruppi più vicini, e si annota la distanza. Dopo $n-1$ fusioni resta un gruppo. Il disegno si chiama **dendrogramma**: l'altezza di ogni nodo è la distanza a cui avviene la fusione.
 
-::: definizione Tre distanze fra gruppi
+::: lettura Tre distanze fra gruppi
+{"w":402,"h":190,"items":[{"t":"line","p":[60,50,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[60,50,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[60,50,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,318,44],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,276,82],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[70,124,340,118],"c":"force3","w":1.2,"parte":"m"},{"t":"line","p":[112,84,276,82],"c":"accent","w":4,"parte":"s"},{"t":"line","p":[60,50,340,118],"c":"ax","w":3,"dash":true,"parte":"c"},{"t":"circle","p":[60,50,7],"c":"force"},{"t":"circle","p":[112,84,7],"c":"force"},{"t":"circle","p":[70,124,7],"c":"force"},{"t":"circle","p":[318,44,7],"c":"force2"},{"t":"circle","p":[276,82,7],"c":"force2"},{"t":"circle","p":[340,118,7],"c":"force2"},{"t":"text","p":[34,92],"s":"A","size":20,"c":"force"},{"t":"text","p":[376,86],"s":"B","size":20,"c":"force2"},{"t":"text","p":[70,172],"s":"i più vicini","size":15,"c":"accent","parte":"s"},{"t":"text","p":[196,172],"s":"i più lontani","size":15,"c":"ax","parte":"c"},{"t":"text","p":[330,172],"s":"tutte le coppie","size":15,"c":"force3","parte":"m"}]}
+---
+Due gruppi di tre punti, nove coppie. I primi due legami ne ascoltano una sola, il terzo le ascolta tutte.
+
 $$\parte{s}{d_{\min}}=\min_{a\in A,\,b\in B}d(a,b)\qquad \parte{c}{d_{\max}}=\max_{a\in A,\,b\in B}d(a,b)\qquad \parte{m}{\bar d}=\frac1{|A||B|}\sum_{a,b}d(a,b)$$
 
 [s] legame singolo : segue forme di ogni genere, e si lascia ingannare dai ponti

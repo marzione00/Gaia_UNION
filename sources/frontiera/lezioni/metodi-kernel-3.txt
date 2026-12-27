@@ -50,14 +50,18 @@ Con il kernel a campana muovi $C$ e $\gamma$. Cerca la coppia che sbaglia di men
 :::
 
 # formalismo
-::: definizione Margine morbido ¦ Soft margin
+::: lettura Margine morbido ¦ Soft margin
+{{fig:invasioni}}
+---
+Tre punti fuori posto. Misurate in mezze strade, le invasioni valgono $0{,}5$, $0{,}7$ e $1{,}4$: l'ultimo ha superato la metà, ed è dal lato sbagliato.
+@ Three points out of place. Measured in half roads, the intrusions are $0.5$, $0.7$ and $1.4$: the last has passed the middle, and is on the wrong side.
 $$\min_{w,b,\xi}\ \parte{w}{\tfrac12\lVert w\rVert^2}+\parte{c}{C}\sum_i\parte{x}{\xi_i}\qquad\text{⟦con¦with⟧}\quad y_i(w\cdot x_i+b)\ge1-\xi_i,\quad \xi_i\ge0$$
-[w] strada larga : lo stesso termine di prima, che spinge ad allargare
-@ wide road : the same term as before, which pushes to widen
-[c] prezzo : quanto costa un'unità di invasione; con $C\to\infty$ si torna alla strada senza errori
-@ price : how much one unit of intrusion costs; with $C\to\infty$ we are back to the road without errors
-[x] invasione : zero per chi sta al suo posto, fra $0$ e $1$ per chi è sulla strada dal lato giusto, oltre $1$ per chi è dal lato sbagliato
-@ intrusion : zero for whoever is in place, between $0$ and $1$ for whoever is on the road on the right side, above $1$ for whoever is on the wrong side
+[w] ⟦strada larga¦wide road⟧ : lo stesso termine di prima, che spinge ad allargare
+@ the same term as before, which pushes to widen
+[c] ⟦prezzo¦price⟧ : quanto costa un'unità di invasione; con $C\to\infty$ si torna alla strada senza errori
+@ how much one unit of intrusion costs; with $C\to\infty$ we are back to the road without errors
+[x] ⟦invasione¦intrusion⟧ : zero per chi sta al suo posto, fra $0$ e $1$ per chi è sulla strada dal lato giusto, oltre $1$ per chi è dal lato sbagliato
+@ zero for whoever is in place, between $0$ and $1$ for whoever is on the road on the right side, above $1$ for whoever is on the wrong side
 :::
 Nell'ottimo $\xi_i=\max(0,\,1-y_if(x_i))$. Quindi il problema si riscrive come una perdita più un freno:
 @ At the optimum $\xi_i=\max(0,\,1-y_if(x_i))$. So the problem can be rewritten as a loss plus a brake:

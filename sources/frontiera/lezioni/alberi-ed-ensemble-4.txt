@@ -50,16 +50,20 @@ Aggiungi un alberello alla volta e guarda sotto gli errori rimasti. Poi cambia l
 :::
 
 # formalismo
-::: definizione Spinta con i minimi quadrati ¦ Boosting with least squares
+::: lettura Spinta con i minimi quadrati ¦ Boosting with least squares
+{{fig:unpassodispinta}}
+---
 Si parte da $F_0=\bar y$. A ogni passo $t$ si calcolano i residui, si adatta un albero piccolo $h_t$, si aggiorna:
 @ We start from $F_0=\bar y$. At every step $t$ we calculate the residuals, fit a small tree $h_t$, update:
 $$\parte{r}{r_i=y_i-F_{t-1}(x_i)},\qquad F_t=F_{t-1}+\parte{n}{\nu}\,\parte{h}{h_t}$$
-[r] residuo : ciò che per ora sfugge al modello
-@ residual : what so far escapes the model
-[h] albero piccolo : da una a quattro domande in fila, adattato sui residui
-@ small tree : from one to four questions in a row, fitted to the residuals
-[n] quota : fra $0$ e $1$, quanta parte della correzione si accetta
-@ share : between $0$ and $1$, how much of the correction we accept
+Nel disegno i dati valgono $1$, $2$, $6$, $7$ e la quota è $\tfrac12$: la previsione passa da $4$ a $2{,}75$ sui primi due e a $5{,}25$ sugli altri.
+@ In the drawing the data are $1$, $2$, $6$, $7$ and the share is $\tfrac12$: the prediction goes from $4$ to $2.75$ on the first two and to $5.25$ on the others.
+[r] ⟦residuo¦residual⟧ : ciò che per ora sfugge al modello
+@ what so far escapes the model
+[h] ⟦albero piccolo¦small tree⟧ : da una a quattro domande in fila, adattato sui residui
+@ from one to four questions in a row, fitted to the residuals
+[n] ⟦quota¦share⟧ : fra $0$ e $1$, quanta parte della correzione si accetta
+@ between $0$ and $1$, how much of the correction we accept
 :::
 **Tre manopole.** Il numero di alberi $T$, la quota $\nu$, la grandezza degli alberi. Quota piccola e molti alberi danno di solito il risultato migliore, al prezzo del tempo. La grandezza decide quante misure possono agire insieme: con una domanda sola il modello è una somma di funzioni di una misura alla volta.
 @ **Three knobs.** The number of trees $T$, the share $\nu$, the size of the trees. A small share and many trees usually give the best result, at the price of time. The size decides how many measurements can act together: with a single question the model is a sum of functions of one measurement at a time.

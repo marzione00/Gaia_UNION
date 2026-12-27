@@ -58,14 +58,18 @@ Allarga il raggio finché le mezzelune diventano due gruppi interi. Poi guarda c
 # formalismo
 **L'albero delle fusioni.** Si parte con ogni punto da solo. A ogni passo si uniscono i due gruppi più vicini, e si annota la distanza. Dopo $n-1$ fusioni resta un gruppo. Il disegno si chiama **dendrogramma**: l'altezza di ogni nodo è la distanza a cui avviene la fusione.
 @ **The merging tree.** We start with every point alone. At every step the two nearest groups are joined, and the distance is written down. After $n-1$ mergers one group remains. The drawing is called a **dendrogram**: the height of every node is the distance at which the merger happens.
-::: definizione Tre distanze fra gruppi ¦ Three distances between groups
+::: lettura Tre distanze fra gruppi ¦ Three distances between groups
+{{fig:trelegami}}
+---
+Due gruppi di tre punti, nove coppie. I primi due legami ne ascoltano una sola, il terzo le ascolta tutte.
+@ Two groups of three points, nine pairs. The first two linkages listen to a single one, the third listens to them all.
 $$\parte{s}{d_{\min}}=\min_{a\in A,\,b\in B}d(a,b)\qquad \parte{c}{d_{\max}}=\max_{a\in A,\,b\in B}d(a,b)\qquad \parte{m}{\bar d}=\frac1{|A||B|}\sum_{a,b}d(a,b)$$
-[s] legame singolo : segue forme di ogni genere, e si lascia ingannare dai ponti
-@ single linkage : it follows shapes of every kind, and is fooled by bridges
-[c] legame completo : gruppi compatti, di diametro simile
-@ complete linkage : compact groups, of similar diameter
-[m] legame medio : una via di mezzo
-@ average linkage : a middle way
+[s] ⟦legame singolo¦single linkage⟧ : segue forme di ogni genere, e si lascia ingannare dai ponti
+@ it follows shapes of every kind, and is fooled by bridges
+[c] ⟦legame completo¦complete linkage⟧ : gruppi compatti, di diametro simile
+@ compact groups, of similar diameter
+[m] ⟦legame medio¦average linkage⟧ : una via di mezzo
+@ a middle way
 :::
 Tagliando l'albero a un'altezza $h$ si ottengono i gruppi. Il numero di gruppi si sceglie dopo, guardando: un salto lungo senza fusioni segnala una divisione naturale.
 @ Cutting the tree at a height $h$ we obtain the groups. The number of groups is chosen afterwards, by looking: a long jump without mergers signals a natural division.

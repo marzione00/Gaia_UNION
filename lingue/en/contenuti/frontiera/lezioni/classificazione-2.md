@@ -49,11 +49,15 @@ The calculation finds the score $-45.3+5.75\,\ell+10.4\,w$, with length $\ell$ a
 
 ## The formalism {#formalismo}
 
-::: definizione Logistic regression
+::: lettura Logistic regression
+{"w":420,"h":226,"items":[{"t":"line","p":[24,36,396,36],"c":"muted","w":1.2,"dash":true},{"t":"line","p":[24,166,396,166],"c":"muted","w":1.4},{"t":"line","p":[210,166,210,28.2],"c":"muted","w":1.4},{"t":"poly","pts":[[24.0,165.7],[30.2,165.6],[36.4,165.5],[42.6,165.4],[48.8,165.3],[55.0,165.1],[61.2,164.9],[67.4,164.7],[73.6,164.4],[79.8,164.1],[86.0,163.7],[92.2,163.2],[98.4,162.5],[104.6,161.8],[110.8,160.9],[117.0,159.8],[123.2,158.5],[129.4,157.0],[135.6,155.2],[141.8,153.0],[148.0,150.5],[154.2,147.6],[160.4,144.2],[166.6,140.3],[172.8,135.9],[179.0,131.0],[185.2,125.7],[191.4,119.9],[197.6,113.8],[203.8,107.5],[210.0,101.0],[216.2,94.5],[222.4,88.2],[228.6,82.1],[234.8,76.3],[241.0,71.0],[247.2,66.1],[253.4,61.7],[259.6,57.8],[265.8,54.4],[272.0,51.5],[278.2,49.0],[284.4,46.8],[290.6,45.0],[296.8,43.5],[303.0,42.2],[309.2,41.1],[315.4,40.2],[321.6,39.5],[327.8,38.8],[334.0,38.3],[340.2,37.9],[346.4,37.6],[352.6,37.3],[358.8,37.1],[365.0,36.9],[371.2,36.7],[377.4,36.6],[383.6,36.5],[389.8,36.4],[396.0,36.3]],"c":"force","w":3.6,"parte":"s"},{"t":"line","p":[86,162,86,170],"c":"muted","w":1.4},{"t":"text","p":[86,186],"s":"-4","size":13.5,"c":"muted"},{"t":"line","p":[148,162,148,170],"c":"muted","w":1.4},{"t":"text","p":[148,186],"s":"-2","size":13.5,"c":"muted"},{"t":"line","p":[210,162,210,170],"c":"muted","w":1.4},{"t":"text","p":[210,186],"s":"0","size":13.5,"c":"muted"},{"t":"line","p":[272,162,272,170],"c":"muted","w":1.4},{"t":"text","p":[272,186],"s":"2","size":13.5,"c":"muted"},{"t":"line","p":[334,162,334,170],"c":"muted","w":1.4},{"t":"text","p":[334,186],"s":"4","size":13.5,"c":"muted"},{"t":"arrow","p":[210,201.1,272,201.1],"c":"force2","w":3,"parte":"z"},{"t":"text","p":[241,221.1],"s":"z = 2","size":16,"c":"force2","parte":"z"},{"t":"line","p":[272,166,272,51.5],"c":"force2","w":1.8,"dash":true,"parte":"z"},{"t":"line","p":[272,51.5,210,51.5],"c":"force","w":1.8,"dash":true,"parte":"s"},{"t":"circle","p":[272,51.5,6],"c":"force","parte":"s"},{"t":"text","p":[202,56.5],"s":"0.88","size":16,"c":"force","a":"end","parte":"s"},{"t":"circle","p":[210,101.0,5],"c":"accent"},{"t":"text","p":[200,106.0],"s":"0.5","size":15,"c":"accent","a":"end"},{"t":"text","p":[30,28],"s":"1","size":14,"c":"muted"}]}
+---
+A score of $2$ becomes a probability of $0.88$. A score of zero leaves the coin balanced.
+
 $$P(y=1\mid x)=\sigma(z),\qquad \parte{z}{z=b_0+b_1x_1+\dots+b_px_p},\qquad \parte{s}{\sigma(z)=\frac1{1+e^{-z}}}$$
 
-[z] punteggio : score : a weighted sum of the measurements, which can be any number
-[s] funzione logistica : logistic function : it brings the score between $0$ and $1$, with $\sigma(0)=\tfrac12$
+[z] score : a weighted sum of the measurements, which can be any number
+[s] logistic function : it brings the score between $0$ and $1$, with $\sigma(0)=\tfrac12$
 :::
 
 Inverting we find $z=\ln\tfrac p{1-p}$: the score is the logarithm of the odds. Hence the meaning of the coefficients: increasing $x_j$ by one, with the other measurements fixed, the odds are **multiplied** by $e^{b_j}$.

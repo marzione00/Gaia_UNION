@@ -47,11 +47,14 @@ Aggiungi un alberello alla volta e guarda sotto gli errori rimasti. Poi cambia l
 
 ## Il formalismo {#formalismo}
 
-::: definizione Spinta con i minimi quadrati
+::: lettura Spinta con i minimi quadrati
+{"w":428,"h":202,"items":[{"t":"line","p":[24,172,226,172],"c":"muted","w":1.4},{"t":"line","p":[45.0,96,224.4,96],"c":"muted","w":2.4,"dash":true},{"t":"line","p":[68,96,68,153],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[68,153,5.5],"c":"ax"},{"t":"line","p":[114,96,114,134],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[114,134,5.5],"c":"ax"},{"t":"line","p":[160,96,160,58],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[160,58,5.5],"c":"ax"},{"t":"line","p":[206,96,206,39],"c":"force2","w":3,"parte":"r"},{"t":"circle","p":[206,39,5.5],"c":"ax"},{"t":"poly","pts":[[45.0,119.8],[137.0,119.8],[137.0,72.2],[224.4,72.2]],"c":"accent","w":3,"parte":"n"},{"t":"text","p":[118,194],"s":"prima, e dopo mezzo passo","size":14,"c":"muted"},{"t":"text","p":[72,52],"s":"residui","size":15,"c":"force2","parte":"r"},{"t":"line","p":[248,98,414,98],"c":"muted","w":1.4},{"t":"circle","p":[278,155,5],"c":"force2","parte":"r"},{"t":"circle","p":[318,136,5],"c":"force2","parte":"r"},{"t":"circle","p":[358,60,5],"c":"force2","parte":"r"},{"t":"circle","p":[398,41,5],"c":"force2","parte":"r"},{"t":"poly","pts":[[258.0,145.5],[338.0,145.5],[338.0,50.5],[414.0,50.5]],"c":"force","w":3,"parte":"h"},{"t":"text","p":[334,194],"s":"l’alberello sui residui","size":14,"c":"force","parte":"h"},{"t":"text","p":[282.0,131.5],"s":"−2,5","size":15,"c":"force","parte":"h"},{"t":"text","p":[378.0,30.5],"s":"+2,5","size":15,"c":"force","parte":"h"}]}
+---
 Si parte da $F_0=\bar y$. A ogni passo $t$ si calcolano i residui, si adatta un albero piccolo $h_t$, si aggiorna:
 
 $$\parte{r}{r_i=y_i-F_{t-1}(x_i)},\qquad F_t=F_{t-1}+\parte{n}{\nu}\,\parte{h}{h_t}$$
 
+Nel disegno i dati valgono $1$, $2$, $6$, $7$ e la quota è $\tfrac12$: la previsione passa da $4$ a $2{,}75$ sui primi due e a $5{,}25$ sugli altri.
 [r] residuo : ciò che per ora sfugge al modello
 [h] albero piccolo : da una a quattro domande in fila, adattato sui residui
 [n] quota : fra $0$ e $1$, quanta parte della correzione si accetta

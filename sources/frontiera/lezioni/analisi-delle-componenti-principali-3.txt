@@ -68,6 +68,17 @@ Con autovalori $\lambda_1\ge\lambda_2\ge\dots$ si tengono
 :::
 La terza si chiama **analisi parallela**. Mescolando una colonna i suoi valori restano gli stessi, e ogni legame con le altre si rompe. Gli autovalori di quella tabella mostrano quanto può fare la sorte con questi $n$ e $p$.
 @ The third is called **parallel analysis**. Shuffling a column its values stay the same, and every tie with the others is broken. The eigenvalues of that table show how much chance can do with these $n$ and $p$.
+::: lettura La prova sui vini ¦ The test on the wines
+{{fig:rigadelcaso}}
+---
+Le tredici misure danno tredici autovalori. Si tiene la componente $k$ finché
+@ The thirteen measurements give thirteen eigenvalues. We keep component $k$ as long as
+$$\parte{l}{\lambda_k}>\parte{c}{\lambda_k^{\text{⟦caso¦chance⟧}}}$$
+[l] ⟦autovalore dei vini¦eigenvalue of the wines⟧ : la varianza raccolta dalla componente; le prime tre stanno sopra la riga
+@ the variance gathered by the component; the first three lie above the line
+[c] ⟦autovalore dal caso¦eigenvalue from chance⟧ : superato soltanto nel $5\%$ delle tabelle con le colonne mescolate
+@ exceeded in only $5\%$ of the tables with shuffled columns
+:::
 | componente | autovalore | dal caso, al $95\%$ | quota raccolta |
 @ | component | eigenvalue | from chance, at $95\%$ | share gathered |
 |---|---|---|---|

@@ -55,7 +55,11 @@ Con la casella accesa tocchi «cura nuova» e la fissi tu: la freccia che arriva
 
 **Una rete lungo il tempo.** Lo stato nascosto $z_t$ dipende soltanto da $z_{t-1}$, il segno visibile $x_t$ soltanto da $z_t$. È un **modello di Markov nascosto**.
 
-::: definizione Il sospetto, un passo alla volta
+::: lettura Il sospetto, un passo alla volta
+{"w":424,"h":200,"items":[{"t":"circle","vuoto":true,"p":[56,60,19],"c":"force"},{"t":"text","p":[56,66],"s":"z","sub":"t−2","size":15,"c":"ax","i":true},{"t":"rect","vuoto":true,"p":[37,130,38,34],"c":"force2","r":5},{"t":"text","p":[56,152],"s":"x","sub":"t−2","size":15,"c":"ax","i":true},{"t":"arrow","p":[56,81,56,128],"c":"muted","w":1.8},{"t":"circle","vuoto":true,"p":[160,60,19],"c":"force"},{"t":"text","p":[160,66],"s":"z","sub":"t−1","size":15,"c":"ax","i":true},{"t":"rect","vuoto":true,"p":[141,130,38,34],"c":"force2","r":5},{"t":"text","p":[160,152],"s":"x","sub":"t−1","size":15,"c":"ax","i":true},{"t":"arrow","p":[160,81,160,128],"c":"muted","w":1.8},{"t":"arrow","p":[76,60,139,60],"c":"muted","w":1.8},{"t":"circle","vuoto":true,"p":[264,60,19],"c":"accent","parte":"a"},{"t":"text","p":[264,66],"s":"z","sub":"t","size":15,"c":"ax","i":true,"parte":"a"},{"t":"rect","vuoto":true,"p":[245,130,38,34],"c":"force2","r":5,"parte":"m"},{"t":"text","p":[264,152],"s":"x","sub":"t","size":15,"c":"ax","i":true},{"t":"arrow","p":[264,81,264,128],"c":"force2","w":3,"parte":"m"},{"t":"arrow","p":[180,60,243,60],"c":"force","w":3,"parte":"p"},{"t":"circle","vuoto":true,"p":[368,60,19],"c":"force"},{"t":"text","p":[368,66],"s":"z","sub":"t+1","size":15,"c":"ax","i":true},{"t":"rect","vuoto":true,"p":[349,130,38,34],"c":"muted","r":5},{"t":"text","p":[368,152],"s":"x","sub":"t+1","size":15,"c":"ax","i":true},{"t":"arrow","p":[368,81,368,128],"c":"muted","w":1.8},{"t":"arrow","p":[284,60,347,60],"c":"muted","w":1.8},{"t":"text","p":[212,26],"s":"stati nascosti","size":14.5,"c":"muted"},{"t":"text","p":[212,190],"s":"segni visibili","size":14.5,"c":"muted"},{"t":"text","p":[212,48],"s":"scambi","size":13.5,"c":"force","parte":"p"},{"t":"text","p":[276,108],"s":"indizio","size":14.5,"c":"force2","a":"start","parte":"m"}]}
+---
+Un passo solo, il segno al tempo $t$. Prima il sospetto attraversa gli scambi, poi l'indizio lo corregge.
+
 $$\parte{a}{a_t(j)}\ \propto\ \parte{m}{P(x_t\mid z_t=j)}\ \parte{p}{\sum_ia_{t-1}(i)\,P(z_t=j\mid z_{t-1}=i)}$$
 
 [a] sospetto aggiornato : la probabilità dello stato $j$ dopo i primi $t$ segni

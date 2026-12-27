@@ -45,11 +45,14 @@ Tocca un fatto per dichiararlo vero, poi falso, poi ignoto. Guarda quali altri s
 
 ## Il formalismo {#formalismo}
 
-::: definizione Rete bayesiana
+::: lettura Rete bayesiana
+{"w":440,"h":178,"items":[{"t":"arrow","p":[130,42,62,69],"c":"muted","w":2.4,"parte":"c"},{"t":"arrow","p":[130,42,200,69],"c":"muted","w":2.4,"parte":"c"},{"t":"arrow","p":[62,102,110,133],"c":"accent","w":2.4,"parte":"t"},{"t":"arrow","p":[200,102,110,133],"c":"accent","w":2.4,"parte":"t"},{"t":"arrow","p":[200,102,238,133],"c":"muted","w":2.4,"parte":"c"},{"t":"rect","vuoto":true,"p":[87.0,11,86,30],"c":"force","r":8,"parte":"c"},{"t":"text","p":[130,31],"s":"nuvole","size":14.5,"c":"force","parte":"c"},{"t":"rect","vuoto":true,"p":[19.0,71,86,30],"c":"force","r":8,"parte":"t"},{"t":"text","p":[62,91],"s":"irrigatore","size":14.5,"c":"force","parte":"t"},{"t":"rect","vuoto":true,"p":[157.0,71,86,30],"c":"force","r":8,"parte":"t"},{"t":"text","p":[200,91],"s":"pioggia","size":14.5,"c":"force","parte":"t"},{"t":"rect","vuoto":true,"p":[67.0,135,86,30],"c":"accent","r":8,"parte":"t"},{"t":"text","p":[110,155],"s":"erba","size":14.5,"c":"accent","parte":"t"},{"t":"rect","vuoto":true,"p":[195.0,135,86,30],"c":"force","r":8,"parte":"c"},{"t":"text","p":[238,155],"s":"strada","size":14.5,"c":"force","parte":"c"},{"t":"text","p":[318,48],"s":"I  P","size":14.5,"c":"muted","parte":"t"},{"t":"text","p":[384,48],"s":"erba bagnata","size":13.5,"c":"muted","parte":"t"},{"t":"text","p":[318,74],"s":"0  0","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,74],"s":"0,02","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,100],"s":"0  1","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,100],"s":"0,90","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,126],"s":"1  0","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,126],"s":"0,85","size":15.5,"c":"accent","parte":"t"},{"t":"text","p":[318,152],"s":"1  1","size":14.5,"c":"ax","parte":"t"},{"t":"text","p":[384,152],"s":"0,98","size":15.5,"c":"accent","parte":"t"},{"t":"line","p":[296,56,432,56],"c":"muted","w":1.2,"parte":"t"}]}
+---
 Un grafo di frecce senza cicli, con una variabile per nodo, e per ogni nodo la probabilità dei suoi valori **dati i genitori**. Insieme definiscono
 
 $$\parte{c}{P(x_1,\dots,x_n)}=\prod_{i=1}^n\parte{t}{P(x_i\mid\text{genitori di }x_i)}$$
 
+Nel disegno la rete del giardino, con la tabella dell'erba accesa accanto ai suoi due genitori, irrigatore e pioggia.
 [c] tabella completa : la probabilità di ogni combinazione, da cui si ricava qualunque risposta
 [t] tabella locale : poche righe, una per ogni combinazione dei soli genitori
 :::

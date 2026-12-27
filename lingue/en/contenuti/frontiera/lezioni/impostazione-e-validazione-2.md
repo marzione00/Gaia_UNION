@@ -51,12 +51,16 @@ Between degree $1$ and degree $2$ the bias stays the same: a whole wave is symme
 
 The truth is $y=g(x)+\varepsilon$, with $E(\varepsilon)=0$ and $\operatorname{Var}(\varepsilon)=\sigma^2$. The rule $\hat f$ depends on the sample it was learned from: it is a random variable. We look at a fixed point $x$, and at a new case independent of the sample.
 
-::: legge The three pieces of the error
+::: lettura The three pieces of the error
+{"w":412,"h":236,"items":[{"t":"line","p":[24,190,300,190],"c":"muted","w":1.6},{"t":"rect","p":[32,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[32,60.8,28,73.1],"c":"force2","r":1,"parte":"b"},{"t":"rect","p":[32,50.7,28,10.2],"c":"force","r":1,"parte":"v"},{"t":"text","p":[46,208],"s":"1","size":13.5,"c":"muted"},{"t":"rect","p":[70,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[70,60.8,28,73.1],"c":"force2","r":1,"parte":"b"},{"t":"rect","p":[70,46.2,28,14.7],"c":"force","r":1,"parte":"v"},{"t":"text","p":[84,208],"s":"2","size":13.5,"c":"muted"},{"t":"rect","p":[108,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[108,131.9,28,2.1],"c":"force2","r":1,"parte":"b"},{"t":"rect","p":[108,112.0,28,19.9],"c":"force","r":1,"parte":"v"},{"t":"text","p":[122,208],"s":"3","size":13.5,"c":"muted"},{"t":"rect","p":[146,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[146,131.6,28,2.5],"c":"force2","r":1,"parte":"b"},{"t":"rect","p":[146,102.8,28,28.7],"c":"force","r":1,"parte":"v"},{"t":"text","p":[160,208],"s":"4","size":13.5,"c":"muted"},{"t":"rect","p":[184,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[184,95.5,28,38.5],"c":"force","r":1,"parte":"v"},{"t":"text","p":[198,208],"s":"5","size":13.5,"c":"muted"},{"t":"rect","p":[222,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[222,81.5,28,52.5],"c":"force","r":1,"parte":"v"},{"t":"text","p":[236,208],"s":"6","size":13.5,"c":"muted"},{"t":"rect","p":[260,134.0,28,56.0],"c":"muted","r":1,"parte":"r"},{"t":"rect","p":[260,29.4,28,104.3],"c":"force","r":1,"parte":"v"},{"t":"text","p":[274,208],"s":"7","size":13.5,"c":"muted"},{"t":"text","p":[162,228],"s":"degree","size":14,"c":"muted"},{"t":"text","p":[312,168],"s":"noise","size":15.5,"c":"muted","a":"start","parte":"r"},{"t":"text","p":[312,84],"s":"variance","size":15.5,"c":"force","a":"start","parte":"v"},{"t":"text","p":[110,66],"s":"squared","size":15.5,"c":"force2","a":"start","parte":"b"},{"t":"text","p":[110,85],"s":"bias","size":15.5,"c":"force2","a":"start","parte":"b"}]}
+---
+The wave with twelve points and noise $0.4$: two hundred simulated samples for every degree. The height of the column is the expected error.
+
 $$E\big[(y-\hat f(x))^2\big]=\parte{r}{\sigma^2}+\parte{b}{\big(E[\hat f(x)]-g(x)\big)^2}+\parte{v}{\operatorname{Var}\big(\hat f(x)\big)}$$
 
-[r] rumore : noise : it remains even with the perfect rule
-[b] distorsione al quadrato : squared bias : how wrong the mean of the rules is
-[v] varianza : variance : how much the rule changes when the sample changes
+[r] noise : it remains even with the perfect rule
+[b] squared bias : how wrong the mean of the rules is
+[v] variance : how much the rule changes when the sample changes
 :::
 
 Rigidity and freedom are set with a knob, different for every method: the degree of a polynomial, the number of neighbours, the depth of a tree. Turning it, one piece falls and the other rises.

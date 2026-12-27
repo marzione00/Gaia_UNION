@@ -52,14 +52,18 @@ Per i petali l'ombra più lunga è a $24{,}5°$: il numero nuovo è $0{,}91\,\el
 # formalismo
 Si centrano i dati, sottraendo a ogni misura la sua media. Una direzione è un vettore $u$ di lunghezza uno. L'ombra del punto $x_i$ è il numero $x_i\cdot u$.
 @ We centre the data, subtracting its mean from every measurement. A direction is a vector $u$ of length one. The shadow of the point $x_i$ is the number $x_i\cdot u$.
-::: definizione Prima componente principale ¦ First principal component
+::: lettura Prima componente principale ¦ First principal component
+{{fig:ombresullasse}}
+---
+Ogni punto getta la sua ombra sull'asse. L'ellisse disegna la matrice $S$, e il suo diametro più lungo è l'asse cercato.
+@ Every point casts its shadow on the axis. The ellipse draws the matrix $S$, and its longest diameter is the axis we look for.
 $$\parte{u}{u_1}=\arg\max_{\lVert u\rVert=1}\ \parte{v}{\frac1{n-1}\sum_i(x_i\cdot u)^2}=\arg\max_{\lVert u\rVert=1}\ u^{\mathsf T}\parte{s}{S}\,u$$
-[u] asse : la direzione dell'ombra più sparsa; i suoi numeri dicono quanto conta ogni misura
-@ axis : the direction of the most spread-out shadow; its numbers say how much every measurement counts
-[v] varianza dell'ombra : quanto sono sparsi i valori lungo la direzione
-@ variance of the shadow : how spread out the values are along the direction
-[s] matrice delle covarianze : le varianze sulla diagonale, le covarianze fuori
-@ covariance matrix : the variances on the diagonal, the covariances off it
+[u] ⟦asse¦axis⟧ : la direzione dell'ombra più sparsa; i suoi numeri dicono quanto conta ogni misura
+@ the direction of the most spread-out shadow; its numbers say how much every measurement counts
+[v] ⟦varianza dell'ombra¦variance of the shadow⟧ : quanto sono sparsi i valori lungo la direzione
+@ how spread out the values are along the direction
+[s] ⟦matrice delle covarianze¦covariance matrix⟧ : le varianze sulla diagonale, le covarianze fuori
+@ the variances on the diagonal, the covariances off it
 :::
 ::: legge Autovettori e varianze ¦ Eigenvectors and variances
 L'asse cercato è l'autovettore di $S$ con l'autovalore più grande, e quell'autovalore è la varianza dell'ombra. Il secondo asse è l'autovettore seguente, perpendicolare al primo, e così via. La somma degli autovalori è la varianza totale.

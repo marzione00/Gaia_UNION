@@ -59,14 +59,18 @@ Con una soglia $t$ si dichiara positivo chi ha punteggio $s\ge t$. Ogni caso fin
 @ | **positive** | true positives, $VP$ | false negatives, $FN$ |
 | **negativo** | falsi positivi, $FP$ | veri negativi, $VN$ |
 @ | **negative** | false positives, $FP$ | true negatives, $VN$ |
-::: definizione Tre domande, tre quote ¦ Three questions, three shares
+::: lettura Tre domande, tre quote ¦ Three questions, three shares
+{{fig:sogliafradue}}
+---
+Un valore misurato nei sani e nei malati. A destra della soglia suona l'allarme: sotto la campana dei malati si contano quelli trovati, sotto quella dei sani i disturbati.
+@ A value measured in the healthy and in the ill. To the right of the threshold the alarm goes off: under the bell of the ill we count those found, under that of the healthy those disturbed.
 $$\parte{r}{\text{⟦richiamo¦recall⟧}=\frac{VP}{VP+FN}}\qquad \parte{f}{\text{⟦falsi allarmi¦false alarms⟧}=\frac{FP}{FP+VN}}\qquad \parte{p}{\text{⟦precisione¦precision⟧}=\frac{VP}{VP+FP}}$$
-[r] richiamo : fra i malati, quanti ne trovo
-@ recall : among the ill, how many I find
-[f] falsi allarmi : fra i sani, quanti ne disturbo
-@ false alarms : among the healthy, how many I disturb
-[p] precisione : fra gli allarmi, quanti sono veri
-@ precision : among the alarms, how many are true
+[r] ⟦richiamo¦recall⟧ : fra i malati, quanti ne trovo
+@ among the ill, how many I find
+[f] ⟦falsi allarmi¦false alarms⟧ : fra i sani, quanti ne disturbo
+@ among the healthy, how many I disturb
+[p] ⟦precisione¦precision⟧ : fra gli allarmi, quanti sono veri
+@ among the alarms, how many are true
 :::
 Richiamo e falsi allarmi si calcolano dentro un gruppo solo, quindi restano uguali se cambia la frequenza dei malati. La precisione mescola i due gruppi e ne risente molto, come già insegnava il teorema di Bayes.
 @ Recall and false alarms are calculated inside a single group, so they stay the same if the frequency of the ill changes. Precision mixes the two groups and is strongly affected by it, as Bayes' theorem already taught.

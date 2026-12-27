@@ -52,13 +52,21 @@ Con cinque parti il voto migliore va al grado $4$, con $0{,}161\pm0{,}037$. Il g
 @ With five parts the best mark goes to degree $4$, with $0.161\pm0.037$. Degree $3$ has $0.197$: within the uncertainty they are level, and the simpler of the two is enough. On two thousand new data degree $3$ errs $0.163$ and degree $4$ errs $0.187$. This time caution was right.
 
 # formalismo
-::: definizione Validazione incrociata ¦ Cross-validation
+::: lettura Validazione incrociata ¦ Cross-validation
+{{fig:cinquegiri}}
+---
 Si dividono gli indici in $k$ parti $I_1,\dots,I_k$ di grandezza quasi uguale. Sia $\hat f^{(-j)}$ la regola imparata senza la parte $j$. Il voto della ricetta è
 @ We divide the indices into $k$ parts $I_1,\dots,I_k$ of almost equal size. Let $\hat f^{(-j)}$ be the rule learned without part $j$. The mark of the recipe is
-= $$\mathrm{CV}=\frac1k\sum_{j=1}^kE_j,\qquad E_j=\frac1{|I_j|}\sum_{i\in I_j}L\big(y_i,\hat f^{(-j)}(x_i)\big).$$
+$$\mathrm{CV}=\parte{m}{\frac1k\sum_{j=1}^k}\ \parte{e}{\frac1{|I_j|}\sum_{i\in I_j}}\,L\big(y_i,\parte{f}{\hat f^{(-j)}}(x_i)\big)$$
+[f] ⟦regola del giro¦rule of the round⟧ : imparata dalle parti vuote della riga, senza guardare quella piena
+@ learned from the empty parts of the row, without looking at the filled one
+[e] ⟦voto del giro, $E_j$¦mark of the round, $E_j$⟧ : l'errore medio sulla parte lasciata fuori, che giudica una volta sola
+@ the average error on the part left out, which judges only once
+[m] ⟦media dei giri¦mean of the rounds⟧ : alla fine ogni osservazione ha giudicato, e nessuna ha giudicato una regola che la conosceva
+@ in the end every observation has judged, and none has judged a rule that knew it
+:::
 La sua incertezza si stima con $\tfrac{s_E}{\sqrt k}$, dove $s_E$ è la deviazione dei $k$ voti.
 @ Its uncertainty is estimated by $\tfrac{s_E}{\sqrt k}$, where $s_E$ is the deviation of the $k$ marks.
-:::
 Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comune, e il conto li tratta come indipendenti.
 @ That uncertainty is an indication, a slightly optimistic one: the marks use data in common, and the calculation treats them as independent.
 | Parti | Si impara da | Pregio | Prezzo |

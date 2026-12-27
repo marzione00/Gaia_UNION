@@ -60,12 +60,16 @@ Per un caso nuovo gli alberi votano. Se si prevede un numero, si fa la media.
 :::
 Con $m=p$ il metodo si chiama **bagging**, da *bootstrap aggregating*. Di solito si prende $m\approx\sqrt p$ per le classi e $m\approx\tfrac p3$ per i numeri.
 @ With $m=p$ the method is called **bagging**, from *bootstrap aggregating*. Usually we take $m\approx\sqrt p$ for classes and $m\approx\tfrac p3$ for numbers.
-::: legge La media di previsioni che si somigliano ¦ The mean of predictions that resemble each other
+::: lettura La media di previsioni che si somigliano ¦ The mean of predictions that resemble each other
+{{fig:pavimentodellavarianza}}
+---
+Con $\rho=0{,}5$ metà della varianza resta, per quanti alberi si aggiungano. La linea tratteggiata è il caso $\rho=0{,}3$.
+@ With $\rho=0.5$ half the variance stays, however many trees we add. The dashed line is the case $\rho=0.3$.
 $$\operatorname{Var}(\bar T)=\parte{r}{\rho\,\sigma^2}+\parte{b}{\frac{1-\rho}{B}\,\sigma^2}$$
-[r] parte che resta : gli errori comuni, che nessun numero di alberi elimina
-@ part that stays : the common errors, which no number of trees removes
-[b] parte che sparisce : cala come $1/B$ e con qualche centinaio di alberi è quasi nulla
-@ part that vanishes : it falls as $1/B$ and with a few hundred trees is almost zero
+[r] ⟦parte che resta¦part that stays⟧ : gli errori comuni, che nessun numero di alberi elimina
+@ the common errors, which no number of trees removes
+[b] ⟦parte che sparisce¦part that vanishes⟧ : cala come $1/B$ e con qualche centinaio di alberi è quasi nulla
+@ it falls as $1/B$ and with a few hundred trees is almost zero
 :::
 Qui $\sigma^2$ è la varianza di un albero e $\rho$ la correlazione fra due alberi. Scegliere poche misure a ogni nodo alza un po' $\sigma^2$ e abbassa $\rho$. Nel laboratorio la correlazione fra gli errori scende da $0{,}54$ a $0{,}44$, e basta a vincere.
 @ Here $\sigma^2$ is the variance of one tree and $\rho$ the correlation between two trees. Choosing few measurements at every node raises $\sigma^2$ a little and lowers $\rho$. In the laboratory the correlation between the errors falls from $0.54$ to $0.44$, and it is enough to win.

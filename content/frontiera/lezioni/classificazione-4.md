@@ -49,7 +49,11 @@ Il modello ha imparato su trecento cifre e ne riconosce $189$ su duecento nuove.
 
 ## Il formalismo {#formalismo}
 
-::: definizione Da punteggi a probabilità
+::: lettura Da punteggi a probabilità
+{"w":424,"h":176,"items":[{"t":"text","p":[34,60],"s":"z = 2","size":16,"c":"force"},{"t":"arrow","p":[62,54,88,54],"c":"muted","w":1.8},{"t":"rect","p":[96,40,110.8,28],"c":"force","r":2,"parte":"e"},{"t":"text","p":[212.83584148395977,60],"s":"7,39","size":15,"c":"force","a":"start","parte":"e"},{"t":"text","p":[34,104],"s":"z = 1","size":16,"c":"force2"},{"t":"arrow","p":[62,98,88,98],"c":"muted","w":1.8},{"t":"rect","p":[96,84,40.8,28],"c":"force2","r":2,"parte":"e"},{"t":"text","p":[142.77422742688566,104],"s":"2,72","size":15,"c":"force2","a":"start","parte":"e"},{"t":"text","p":[34,148],"s":"z = 0","size":16,"c":"force3"},{"t":"arrow","p":[62,142,88,142],"c":"muted","w":1.8},{"t":"rect","p":[96,128,15.0,28],"c":"force3","r":2,"parte":"e"},{"t":"text","p":[117.0,148],"s":"1,00","size":15,"c":"force3","a":"start","parte":"e"},{"t":"rect","p":[262,78,99.8,36],"c":"force","r":1,"parte":"p"},{"t":"text","p":[311.89307168311166,134],"s":"0,665","size":14.5,"c":"force","parte":"p"},{"t":"rect","p":[361.8,78,36.7,36],"c":"force2","r":1,"parte":"p"},{"t":"text","p":[380.14077869533315,134],"s":"0,245","size":14.5,"c":"force2","parte":"p"},{"t":"rect","p":[398.5,78,13.5,36],"c":"force3","r":1,"parte":"p"},{"t":"text","p":[398,72],"s":"0,090","size":14.5,"c":"force3","parte":"p"},{"t":"text","p":[150,22],"s":"esponenziali","size":14,"c":"muted"},{"t":"text","p":[337,22],"s":"divisi per la somma","size":14,"c":"muted"},{"t":"text","p":[337,44],"s":"11,11","size":17,"c":"accent","parte":"s"},{"t":"arrow","p":[337,50,337,72],"c":"accent","w":2,"parte":"s"}]}
+---
+I punteggi $2$, $1$ e $0$ diventano $7{,}39$, $2{,}72$ e $1$. Divisi per la loro somma danno le tre quote.
+
 $$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
 
 [p] probabilità della classe : positiva, e le $K$ probabilità sommano a $1$

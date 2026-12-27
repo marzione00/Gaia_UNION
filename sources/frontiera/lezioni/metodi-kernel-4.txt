@@ -50,12 +50,16 @@ Tocca il disegno per aggiungere una misura dove la fascia è più larga. Poi cam
 # formalismo
 Un **processo gaussiano** è una legge di probabilità sulle funzioni: i valori in un numero qualunque di punti seguono insieme una normale. La media di partenza è zero, e la covarianza la dà un kernel.
 @ A **Gaussian process** is a probability law on functions: the values at any number of points follow a joint normal. The starting mean is zero, and a kernel gives the covariance.
-::: definizione Il kernel come covarianza ¦ The kernel as a covariance
+::: lettura Il kernel come covarianza ¦ The kernel as a covariance
+{{fig:somiglianzaconladistanza}}
+---
+A distanza $\ell$ la covarianza è scesa al $61\%$ di $a^2$, a distanza $3\ell$ all'$1\%$.
+@ At distance $\ell$ the covariance has fallen to $61\%$ of $a^2$, at distance $3\ell$ to $1\%$.
 $$\operatorname{Cov}\big(f(x),f(x')\big)=K(x,x')=\parte{a}{a^2}\,e^{-\frac{(x-x')^2}{2\,\parte{l}{\ell^2}}}$$
-[a] ampiezza : di quanto le curve si allontanano dalla media, prima di vedere i dati
-@ amplitude : how far the curves move from the mean, before seeing the data
-[l] lunghezza : la distanza oltre la quale due valori smettono di somigliarsi
-@ length : the distance beyond which two values stop resembling each other
+[a] ⟦ampiezza¦amplitude⟧ : di quanto le curve si allontanano dalla media, prima di vedere i dati
+@ how far the curves move from the mean, before seeing the data
+[l] ⟦lunghezza¦length⟧ : la distanza oltre la quale due valori smettono di somigliarsi
+@ the distance beyond which two values stop resembling each other
 :::
 Le misure sono $y_i=f(x_i)+\varepsilon_i$, con rumore di deviazione $s$. Sia $K$ la tabella dei kernel fra i dati, e $k$ la colonna dei kernel fra i dati e il punto nuovo $x$.
 @ The measurements are $y_i=f(x_i)+\varepsilon_i$, with noise of deviation $s$. Let $K$ be the table of kernels among the data, and $k$ the column of kernels between the data and the new point $x$.

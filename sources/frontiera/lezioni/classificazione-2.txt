@@ -52,12 +52,16 @@ Il calcolo trova il punteggio $-45{,}3+5{,}75\,\ell+10{,}4\,w$, con lunghezza $\
 @ The calculation finds the score $-45.3+5.75\,\ell+10.4\,w$, with length $\ell$ and width $w$ in centimetres. The border is the line where the score is zero. Three *versicolor* and three *virginica* stay on the wrong side: six out of a hundred, as many as the nearest-neighbour method, with three numbers in place of a hundred flowers to remember.
 
 # formalismo
-::: definizione Regressione logistica ¦ Logistic regression
+::: lettura Regressione logistica ¦ Logistic regression
+{{fig:scalacurva}}
+---
+Un punteggio di $2$ diventa una probabilità di $0{,}88$. Un punteggio nullo lascia la moneta in equilibrio.
+@ A score of $2$ becomes a probability of $0.88$. A score of zero leaves the coin balanced.
 $$P(y=1\mid x)=\sigma(z),\qquad \parte{z}{z=b_0+b_1x_1+\dots+b_px_p},\qquad \parte{s}{\sigma(z)=\frac1{1+e^{-z}}}$$
-[z] punteggio : una somma pesata delle misure, che può valere qualunque numero
-@ score : a weighted sum of the measurements, which can be any number
-[s] funzione logistica : porta il punteggio fra $0$ e $1$, con $\sigma(0)=\tfrac12$
-@ logistic function : it brings the score between $0$ and $1$, with $\sigma(0)=\tfrac12$
+[z] ⟦punteggio¦score⟧ : una somma pesata delle misure, che può valere qualunque numero
+@ a weighted sum of the measurements, which can be any number
+[s] ⟦funzione logistica¦logistic function⟧ : porta il punteggio fra $0$ e $1$, con $\sigma(0)=\tfrac12$
+@ it brings the score between $0$ and $1$, with $\sigma(0)=\tfrac12$
 :::
 Invertendo si trova $z=\ln\tfrac p{1-p}$: il punteggio è il logaritmo delle quote. Da qui il significato dei coefficienti: aumentando $x_j$ di uno, con le altre misure ferme, le quote si **moltiplicano** per $e^{b_j}$.
 @ Inverting we find $z=\ln\tfrac p{1-p}$: the score is the logarithm of the odds. Hence the meaning of the coefficients: increasing $x_j$ by one, with the other measurements fixed, the odds are **multiplied** by $e^{b_j}$.

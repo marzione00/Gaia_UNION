@@ -59,6 +59,17 @@ I pezzi con cui si costruisce ogni cammino sono tre.
 @ | common source | $A\leftarrow B\to C$ | open | closed |
 | scontro | $A\to B\leftarrow C$ | chiuso | aperto |
 @ | collision | $A\to B\leftarrow C$ | closed | open |
+::: lettura Che cosa promette ogni pezzo ¦ What every piece promises
+{{fig:trepassaggi}}
+---
+Il nodo di mezzo decide se fra $A$ e $C$ passa qualcosa.
+@ The middle node decides whether anything passes between $A$ and $C$.
+$$\parte{d}{P(a,c\mid b)=P(a\mid b)\,P(c\mid b)}\qquad\parte{s}{P(a,c)=P(a)\,P(c)}$$
+[d] ⟦catena e fonte comune¦chain and common source⟧ : conoscere $B$ rende indipendenti $A$ e $C$
+@ knowing $B$ makes $A$ and $C$ independent
+[s] ⟦scontro¦collision⟧ : $A$ e $C$ sono indipendenti finché $B$ resta ignoto; conoscerlo li lega
+@ $A$ and $C$ are independent as long as $B$ stays unknown; knowing it ties them
+:::
 ::: definizione Cammino aperto ¦ Open path
 Sia $Z$ l'insieme dei nodi conosciuti. Un cammino fra $X$ e $Y$, seguito senza badare al verso delle frecce, è **aperto** se
 @ Let $Z$ be the set of known nodes. A path between $X$ and $Y$, followed without regard for the direction of the arrows, is **open** if

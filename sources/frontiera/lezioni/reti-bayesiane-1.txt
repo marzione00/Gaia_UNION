@@ -48,14 +48,18 @@ Tocca un fatto per dichiararlo vero, poi falso, poi ignoto. Guarda quali altri s
 :::
 
 # formalismo
-::: definizione Rete bayesiana ¦ Bayesian network
+::: lettura Rete bayesiana ¦ Bayesian network
+{{fig:retedelgiardino}}
+---
 Un grafo di frecce senza cicli, con una variabile per nodo, e per ogni nodo la probabilità dei suoi valori **dati i genitori**. Insieme definiscono
 @ A graph of arrows without cycles, with one variable per node, and for every node the probability of its values **given its parents**. Together they define
 $$\parte{c}{P(x_1,\dots,x_n)}=\prod_{i=1}^n\parte{t}{P(x_i\mid\text{⟦genitori di ¦parents of ⟧}x_i)}$$
-[c] tabella completa : la probabilità di ogni combinazione, da cui si ricava qualunque risposta
-@ full table : the probability of every combination, from which any answer follows
-[t] tabella locale : poche righe, una per ogni combinazione dei soli genitori
-@ local table : a few rows, one for every combination of the parents alone
+Nel disegno la rete del giardino, con la tabella dell'erba accesa accanto ai suoi due genitori, irrigatore e pioggia.
+@ The drawing shows the garden network, with the table of the grass lit up beside its two parents, sprinkler and rain.
+[c] ⟦tabella completa¦full table⟧ : la probabilità di ogni combinazione, da cui si ricava qualunque risposta
+@ the probability of every combination, from which any answer follows
+[t] ⟦tabella locale¦local table⟧ : poche righe, una per ogni combinazione dei soli genitori
+@ a few rows, one for every combination of the parents alone
 :::
 Per il giardino: nuvole $N$, irrigatore $I$, pioggia $P$, erba bagnata $E$, strada bagnata $S$.
 @ For the garden: clouds $N$, sprinkler $I$, rain $P$, wet grass $E$, wet road $S$.

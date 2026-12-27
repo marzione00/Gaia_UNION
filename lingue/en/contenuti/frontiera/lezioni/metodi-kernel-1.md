@@ -51,11 +51,15 @@ The classes are written $y=\pm1$. The border is $w\cdot x+b=0$, and the rule dec
 
 Multiplying $w$ and $b$ by the same number leaves the border the same. We use this freedom to fix the scale: the nearest points have $f=\pm1$. Then the distance of those points from the border is $\tfrac1{\lVert w\rVert}$, and the road is $\tfrac2{\lVert w\rVert}$ wide.
 
-::: definizione The maximum margin border
+::: lettura The maximum margin border
+{"w":430,"h":222,"items":[{"t":"line","p":[13.2,13.4,173.0,213.1],"c":"accent","w":3,"parte":"w"},{"t":"line","p":[115.2,11.7,275.0,211.5],"c":"accent","w":3,"parte":"w"},{"t":"line","p":[64.2,12.6,224.0,212.3],"c":"accent","w":2,"dash":true},{"t":"circle","p":[54,159.6,6],"c":"force","parte":"v"},{"t":"circle","p":[74.4,112,6],"c":"force","parte":"v"},{"t":"circle","p":[101.6,180,6],"c":"force","parte":"v"},{"t":"circle","vuoto":true,"p":[108.4,132.4,12],"c":"ax","parte":"v"},{"t":"circle","p":[108.4,132.4,6],"c":"force","parte":"v"},{"t":"circle","p":[47.2,78,6],"c":"force","parte":"v"},{"t":"circle","vuoto":true,"p":[135.6,166.4,12],"c":"ax","parte":"v"},{"t":"circle","p":[135.6,166.4,6],"c":"force","parte":"v"},{"t":"circle","p":[162.8,50.8,6],"c":"force2","parte":"v"},{"t":"circle","vuoto":true,"p":[190,105.2,12],"c":"ax","parte":"v"},{"t":"circle","p":[190,105.2,6],"c":"force2","parte":"v"},{"t":"circle","p":[217.2,64.4,6],"c":"force2","parte":"v"},{"t":"circle","p":[149.2,10,6],"c":"force2","parte":"v"},{"t":"circle","p":[237.6,125.6,6],"c":"force2","parte":"v"},{"t":"circle","p":[203.6,16.8,6],"c":"force2","parte":"v"},{"t":"arrow","p":[157.7,129.3,189.2,104.1],"c":"ax","w":2.2,"parte":"w"},{"t":"arrow","p":[157.7,129.3,126.2,154.5],"c":"ax","w":2.2,"parte":"w"},{"t":"text","p":[308,60],"s":"2 / ‖w‖ = 2.37","size":16,"c":"accent","a":"start","parte":"w"},{"t":"text","p":[308,104],"s":"circled: the three","size":14.5,"c":"ax","a":"start","parte":"v"},{"t":"text","p":[308,122],"s":"that stop it","size":14.5,"c":"ax","a":"start","parte":"v"}]}
+---
+The village of the laboratory with its widest road, $2.37$. Three points stop it, two on one side and one on the other.
+
 $$\min_{w,b}\ \parte{w}{\tfrac12\lVert w\rVert^2}\qquad\text{with}\qquad\parte{v}{y_i\,(w\cdot x_i+b)\ge1}\quad\text{for every }i$$
 
-[w] strada larga : wide road : making $w$ small is equivalent to widening the road $2/\lVert w\rVert$
-[v] nessuna casa sulla strada : no house on the road : every point is on its own side, at least on the edge
+[w] wide road : making $w$ small is equivalent to widening the road $2/\lVert w\rVert$
+[v] no house on the road : every point is on its own side, at least on the edge
 :::
 
 It is a convex problem with linear constraints: the solution is unique, if a road exists.

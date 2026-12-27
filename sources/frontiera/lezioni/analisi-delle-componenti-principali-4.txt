@@ -65,14 +65,18 @@ Questo procedimento si chiama **scalatura multidimensionale**. Con le distanze o
 @ **Unrolling.** The **Isomap** method has three steps: join every point to its $m$ neighbours; take as distance the shortest way on the network; apply the scaling to those distances.
 **Tenere soltanto i vicini.** Con dati molto complessi rispettare tutte le distanze su un foglio è impossibile. Il metodo **t-SNE** chiede meno: che i vicini restino vicini.
 @ **Keeping only the neighbours.** With very complex data respecting all the distances on a sheet is impossible. The **t-SNE** method asks for less: that neighbours stay neighbours.
-::: definizione Vicinanze da rispettare ¦ Closeness to respect
+::: lettura Vicinanze da rispettare ¦ Closeness to respect
+{{fig:duevicinanze}}
+---
+La stessa vicinanza cade a distanze diverse sulle due curve: chi è vicino nei dati finisce un poco più vicino sulla mappa, chi è lontano si allontana ancora.
+@ The same closeness falls at different distances on the two curves: whoever is close in the data ends up slightly closer on the map, whoever is distant moves farther still.
 $$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qquad \parte{q}{q_{ij}\propto\frac1{1+\lVert y_i-y_j\rVert^2}},\qquad \parte{c}{\min_y\ \sum_{i,j}p_{ij}\ln\frac{p_{ij}}{q_{ij}}}$$
-[p] vicinanza nei dati : una campana intorno a ogni punto; $\sigma_i$ si adatta perché ognuno abbia circa lo stesso numero di vicini
-@ closeness in the data : a bell around every point; $\sigma_i$ adapts so that each has about the same number of neighbours
-[q] vicinanza sulla mappa : cala più piano, per lasciare spazio ai punti lontani; $p_{ij}$ è la media delle due direzioni
-@ closeness on the map : it falls more slowly, to leave room for distant points; $p_{ij}$ is the mean of the two directions
-[c] sorpresa in eccesso : penalizza molto chi separa due vicini, poco chi avvicina due lontani
-@ excess surprise : it penalises heavily separating two neighbours, lightly bringing two distant points close
+[p] ⟦vicinanza nei dati¦closeness in the data⟧ : una campana intorno a ogni punto; $\sigma_i$ si adatta perché ognuno abbia circa lo stesso numero di vicini
+@ a bell around every point; $\sigma_i$ adapts so that each has about the same number of neighbours
+[q] ⟦vicinanza sulla mappa¦closeness on the map⟧ : cala più piano, per lasciare spazio ai punti lontani; $p_{ij}$ è la media delle due direzioni
+@ it falls more slowly, to leave room for distant points; $p_{ij}$ is the mean of the two directions
+[c] ⟦sorpresa in eccesso¦excess surprise⟧ : penalizza molto chi separa due vicini, poco chi avvicina due lontani
+@ it penalises heavily separating two neighbours, lightly bringing two distant points close
 :::
 **UMAP** è un parente più veloce, con una giustificazione diversa e avvertenze simili.
 @ **UMAP** is a faster relative, with a different justification and similar warnings.

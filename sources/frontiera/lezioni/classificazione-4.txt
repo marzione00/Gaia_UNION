@@ -52,14 +52,18 @@ Il modello ha imparato su trecento cifre e ne riconosce $189$ su duecento nuove.
 @ The model learned on three hundred digits and recognises $189$ out of two hundred new ones. It declares on average a confidence of $90.6\%$ and is right $94.5\%$ of the time: it is a little too modest. Dividing the marks by $0.7$ the mean surprise falls from $0.194$ to $0.179$.
 
 # formalismo
-::: definizione Da punteggi a probabilità ¦ From scores to probabilities
+::: lettura Da punteggi a probabilità ¦ From scores to probabilities
+{{fig:trequotedaipunti}}
+---
+I punteggi $2$, $1$ e $0$ diventano $7{,}39$, $2{,}72$ e $1$. Divisi per la loro somma danno le tre quote.
+@ The scores $2$, $1$ and $0$ become $7.39$, $2.72$ and $1$. Divided by their sum they give the three shares.
 $$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
-[p] probabilità della classe : positiva, e le $K$ probabilità sommano a $1$
-@ probability of the class : positive, and the $K$ probabilities add up to $1$
-[e] punteggio in scala esponenziale : un punto in più moltiplica la quota per $e$ rispetto alle altre
-@ score on an exponential scale : one more point multiplies the share by $e$ with respect to the others
-[s] somma su tutte le classi : la torta da dividere
-@ sum over all the classes : the cake to divide
+[p] ⟦probabilità della classe¦probability of the class⟧ : positiva, e le $K$ probabilità sommano a $1$
+@ positive, and the $K$ probabilities add up to $1$
+[e] ⟦punteggio in scala esponenziale¦score on an exponential scale⟧ : un punto in più moltiplica la quota per $e$ rispetto alle altre
+@ one more point multiplies the share by $e$ with respect to the others
+[s] ⟦somma su tutte le classi¦sum over all the classes⟧ : la torta da dividere
+@ the cake to divide
 :::
 La funzione si chiama **softmax**: è un massimo addolcito. Con due classi e un solo punteggio libero ridà la logistica. La perdita resta la sorpresa media $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, e il gradiente ha la forma già vista: per la classe $k$ è la media di $(p_k-[y=k])\,x$.
 @ The function is called **softmax**: it is a softened maximum. With two classes and a single free score it gives back the logistic. The loss is still the mean surprise $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, and the gradient has the form already seen: for class $k$ it is the mean of $(p_k-[y=k])\,x$.

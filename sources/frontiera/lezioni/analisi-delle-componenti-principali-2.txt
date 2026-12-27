@@ -52,12 +52,16 @@ Parti da zero dosi e aggiungine una alla volta. A quante riconosci la cifra a oc
 # formalismo
 Si mettono i dati in una tabella $X$, una riga per esempio e una colonna per misura, già centrata.
 @ We put the data in a table $X$, one row per example and one column per measurement, already centred.
-::: definizione Componenti e punteggi ¦ Components and scores
+::: lettura Componenti e punteggi ¦ Components and scores
+{{fig:ricettadiuntre}}
+---
+Una cifra mai vista prima, rifatta con cinque e con venti dosi. Le barre sono le prime dieci, sopra e sotto lo zero.
+@ A digit never seen before, rebuilt with five and with twenty doses. The bars are the first ten, above and below zero.
 $$S=\frac{X^{\mathsf T}X}{n-1}=\sum_k\lambda_ku_ku_k^{\mathsf T},\qquad \parte{t}{t_{ik}=x_i\cdot u_k},\qquad \parte{r}{\hat x_i=\bar x+\sum_{k\le q}t_{ik}\,u_k}$$
-[t] punteggio, o dose : quanto della componente $k$ c'è nell'esempio $i$
-@ score, or dose : how much of component $k$ there is in example $i$
-[r] ricostruzione : la media più le prime $q$ dosi, ognuna per la sua figura
-@ reconstruction : the mean plus the first $q$ doses, each times its picture
+[t] ⟦punteggio, o dose¦score, or dose⟧ : quanto della componente $k$ c'è nell'esempio $i$
+@ how much of component $k$ there is in example $i$
+[r] ⟦ricostruzione¦reconstruction⟧ : la media più le prime $q$ dosi, ognuna per la sua figura
+@ the mean plus the first $q$ doses, each times its picture
 :::
 I punteggi di due componenti diverse sono **scorrelati**: ogni dose dice qualcosa che le altre non sanno, almeno in linea retta.
 @ The scores of two different components are **uncorrelated**: every dose says something the others do not know, at least along a straight line.

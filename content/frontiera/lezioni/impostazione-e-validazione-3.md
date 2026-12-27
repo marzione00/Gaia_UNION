@@ -49,13 +49,19 @@ Con cinque parti il voto migliore va al grado $4$, con $0{,}161\pm0{,}037$. Il g
 
 ## Il formalismo {#formalismo}
 
-::: definizione Validazione incrociata
+::: lettura Validazione incrociata
+{"w":416,"h":222,"items":[{"t":"rect","p":[24,30,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[76,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,30,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,42,316,42],"c":"muted","w":1.8},{"t":"text","p":[334,48],"s":"E","sub":"1","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,62,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[128,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,62,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,74,316,74],"c":"muted","w":1.8},{"t":"text","p":[334,80],"s":"E","sub":"2","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,94,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[180,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,94,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,106,316,106],"c":"muted","w":1.8},{"t":"text","p":[334,112],"s":"E","sub":"3","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,126,47,24],"c":"accent","parte":"e"},{"t":"rect","p":[232,126,47,24],"c":"force","parte":"f","vuoto":true},{"t":"arrow","p":[288,138,316,138],"c":"muted","w":1.8},{"t":"text","p":[334,144],"s":"E","sub":"4","size":17,"c":"accent","i":true,"parte":"e"},{"t":"rect","p":[24,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[76,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[128,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[180,158,47,24],"c":"force","parte":"f","vuoto":true},{"t":"rect","p":[232,158,47,24],"c":"accent","parte":"e"},{"t":"arrow","p":[288,170,316,170],"c":"muted","w":1.8},{"t":"text","p":[334,176],"s":"E","sub":"5","size":17,"c":"accent","i":true,"parte":"e"},{"t":"line","p":[356,32,356,182],"c":"force3","w":3,"parte":"m"},{"t":"text","p":[384,104],"s":"media","size":15.5,"c":"force3","parte":"m"},{"t":"text","p":[384,124],"s":"CV","size":16,"c":"force3","parte":"m"},{"t":"text","p":[154,18],"s":"le cinque parti dei dati","size":14,"c":"muted"},{"t":"text","p":[154,212],"s":"piena: la parte che giudica","size":14.5,"c":"accent","parte":"e"}]}
+---
 Si dividono gli indici in $k$ parti $I_1,\dots,I_k$ di grandezza quasi uguale. Sia $\hat f^{(-j)}$ la regola imparata senza la parte $j$. Il voto della ricetta è
 
-$$\mathrm{CV}=\frac1k\sum_{j=1}^kE_j,\qquad E_j=\frac1{|I_j|}\sum_{i\in I_j}L\big(y_i,\hat f^{(-j)}(x_i)\big).$$
+$$\mathrm{CV}=\parte{m}{\frac1k\sum_{j=1}^k}\ \parte{e}{\frac1{|I_j|}\sum_{i\in I_j}}\,L\big(y_i,\parte{f}{\hat f^{(-j)}}(x_i)\big)$$
+
+[f] regola del giro : imparata dalle parti vuote della riga, senza guardare quella piena
+[e] voto del giro, $E_j$ : l'errore medio sulla parte lasciata fuori, che giudica una volta sola
+[m] media dei giri : alla fine ogni osservazione ha giudicato, e nessuna ha giudicato una regola che la conosceva
+:::
 
 La sua incertezza si stima con $\tfrac{s_E}{\sqrt k}$, dove $s_E$ è la deviazione dei $k$ voti.
-:::
 
 Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comune, e il conto li tratta come indipendenti.
 

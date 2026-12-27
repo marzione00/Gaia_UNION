@@ -53,6 +53,17 @@ The pieces from which every path is built are three.
 | common source | $A\leftarrow B\to C$ | open | closed |
 | collision | $A\to B\leftarrow C$ | closed | open |
 
+::: lettura What every piece promises
+{"w":440,"h":190,"items":[{"t":"text","p":[66,47],"s":"chain","size":15,"c":"force","parte":"d"},{"t":"circle","p":[152,42,14],"c":"force","vuoto":true,"parte":"d"},{"t":"text","p":[152,48],"s":"A","size":16,"c":"ax","i":true,"parte":"d"},{"t":"circle","p":[218,42,14],"c":"accent","vuoto":true,"parte":"d"},{"t":"text","p":[218,48],"s":"B","size":16,"c":"ax","i":true,"parte":"d"},{"t":"circle","p":[284,42,14],"c":"force","vuoto":true,"parte":"d"},{"t":"text","p":[284,48],"s":"C","size":16,"c":"ax","i":true,"parte":"d"},{"t":"arrow","p":[169,42,201,42],"c":"force","w":2.4,"parte":"d"},{"t":"arrow","p":[235,42,267,42],"c":"force","w":2.4,"parte":"d"},{"t":"text","p":[318,47],"s":"B known: closed","size":15,"c":"force","a":"start","parte":"d"},{"t":"text","p":[66,109],"s":"common source","size":15,"c":"force","parte":"d"},{"t":"circle","p":[152,104,14],"c":"force","vuoto":true,"parte":"d"},{"t":"text","p":[152,110],"s":"A","size":16,"c":"ax","i":true,"parte":"d"},{"t":"circle","p":[218,104,14],"c":"accent","vuoto":true,"parte":"d"},{"t":"text","p":[218,110],"s":"B","size":16,"c":"ax","i":true,"parte":"d"},{"t":"circle","p":[284,104,14],"c":"force","vuoto":true,"parte":"d"},{"t":"text","p":[284,110],"s":"C","size":16,"c":"ax","i":true,"parte":"d"},{"t":"arrow","p":[201,104,169,104],"c":"force","w":2.4,"parte":"d"},{"t":"arrow","p":[235,104,267,104],"c":"force","w":2.4,"parte":"d"},{"t":"text","p":[318,109],"s":"B known: closed","size":15,"c":"force","a":"start","parte":"d"},{"t":"text","p":[66,171],"s":"collision","size":15,"c":"force2","parte":"s"},{"t":"circle","p":[152,166,14],"c":"force2","vuoto":true,"parte":"s"},{"t":"text","p":[152,172],"s":"A","size":16,"c":"ax","i":true,"parte":"s"},{"t":"circle","p":[218,166,14],"c":"accent","vuoto":true,"parte":"s"},{"t":"text","p":[218,172],"s":"B","size":16,"c":"ax","i":true,"parte":"s"},{"t":"circle","p":[284,166,14],"c":"force2","vuoto":true,"parte":"s"},{"t":"text","p":[284,172],"s":"C","size":16,"c":"ax","i":true,"parte":"s"},{"t":"arrow","p":[169,166,201,166],"c":"force2","w":2.4,"parte":"s"},{"t":"arrow","p":[267,166,235,166],"c":"force2","w":2.4,"parte":"s"},{"t":"text","p":[318,171],"s":"B known: open","size":15,"c":"force2","a":"start","parte":"s"}]}
+---
+The middle node decides whether anything passes between $A$ and $C$.
+
+$$\parte{d}{P(a,c\mid b)=P(a\mid b)\,P(c\mid b)}\qquad\parte{s}{P(a,c)=P(a)\,P(c)}$$
+
+[d] chain and common source : knowing $B$ makes $A$ and $C$ independent
+[s] collision : $A$ and $C$ are independent as long as $B$ stays unknown; knowing it ties them
+:::
+
 ::: definizione Open path
 Let $Z$ be the set of known nodes. A path between $X$ and $Y$, followed without regard for the direction of the arrows, is **open** if
 

@@ -49,7 +49,11 @@ Cambia la nuvola e il numero di gruppi, e guarda che cosa consigliano la sagoma 
 
 **Il gomito.** Si disegna l'inerzia $W_k$ in funzione di $k$. Fino al numero giusto scende in fretta, poi piano: il punto in cui piega suggerisce la risposta. Spesso il gomito è dubbio, e ognuno lo vede dove vuole.
 
-::: definizione La sagoma
+::: lettura La sagoma
+{"w":420,"h":186,"items":[{"t":"line","p":[142,92,62,60],"c":"force","w":2.2,"parte":"a"},{"t":"line","p":[142,92,52,108],"c":"force","w":2.2,"parte":"a"},{"t":"line","p":[142,92,92,132],"c":"force","w":2.2,"parte":"a"},{"t":"line","p":[142,92,104,44],"c":"force","w":2.2,"parte":"a"},{"t":"line","p":[142,92,300,60],"c":"force2","w":1.6,"dash":true,"parte":"b"},{"t":"line","p":[142,92,330,96],"c":"force2","w":1.6,"dash":true,"parte":"b"},{"t":"line","p":[142,92,296,130],"c":"force2","w":1.6,"dash":true,"parte":"b"},{"t":"line","p":[142,92,352,58],"c":"force2","w":1.6,"dash":true,"parte":"b"},{"t":"line","p":[142,92,362,128],"c":"force2","w":1.6,"dash":true,"parte":"b"},{"t":"circle","p":[62,60,7],"c":"force"},{"t":"circle","p":[52,108,7],"c":"force"},{"t":"circle","p":[92,132,7],"c":"force"},{"t":"circle","p":[104,44,7],"c":"force"},{"t":"circle","p":[300,60,7],"c":"force2"},{"t":"circle","p":[330,96,7],"c":"force2"},{"t":"circle","p":[296,130,7],"c":"force2"},{"t":"circle","p":[352,58,7],"c":"force2"},{"t":"circle","p":[362,128,7],"c":"force2"},{"t":"circle","p":[142,92,9],"c":"accent"},{"t":"text","p":[80,172],"s":"a: distanza da casa","size":15,"c":"force","parte":"a"},{"t":"text","p":[306,172],"s":"b: distanza dai vicini","size":15,"c":"force2","parte":"b"},{"t":"text","p":[200,26],"s":"s = 0,60","size":17,"c":"accent"}]}
+---
+Per il punto al centro del disegno i vicini di casa sono molto più vicini degli altri, e la sagoma vale $0{,}60$.
+
 $$s_i=\frac{\parte{b}{b_i}-\parte{a}{a_i}}{\max(a_i,b_i)}$$
 
 [a] distanza da casa : la distanza media del punto dagli altri del suo gruppo

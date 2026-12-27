@@ -19,7 +19,7 @@ def segno(en, valore, cifre=2):
 def vistovero(en):
     # gli errori dei polinomi di grado 0-9 su dodici punti visti e su duecento nuovi
     visti = (0.7204, 0.2992, 0.2987, 0.0586, 0.0555, 0.0342, 0.03, 0.021, 0.0059, 0.0049)
-    nuovi = (0.5324, 0.2742, 0.2746, 0.1022, 0.1027, 0.1311, 0.1703, 0.2512, 0.6409, 1.1317)
+    nuovi = (0.5895, 0.286, 0.2851, 0.1019, 0.1098, 0.1497, 0.197, 0.2681, 0.6081, 1.0877)
     p = Piano(44, 44, 38, 62)
     it = []
     for v in (1, 0.1, 0.01):
@@ -191,7 +191,7 @@ def scalacurva(en):
 
 @fig
 def sogliafradue(en):
-    # quattrocento sani e cento malati, e la soglia che li divide in quattro caselle
+    # i valori di un esame nei sani e nei malati, e la soglia che li divide in quattro caselle
     p = Piano(120, 176, 46, 340)
     sani, malati = campana(0, 1), campana(1.8, 1)
     f = lambda x: 0.8 * sani(x)  # noqa: E731
@@ -477,7 +477,7 @@ def invasioni(en):
     for x, y, bordo, c, s in (
         (185, 66, x0, 'force', T(en, '0,5', '0.5')),
         (248, 140, x0, 'force', T(en, '1,4', '1.4')),
-        (238, 88, x1, 'force2', T(en, '0,7', '0.7')),
+        (241, 88, x1, 'force2', T(en, '0,7', '0.7')),
     ):
         it += [
             dict(t='arrow', p=[bordo, y, x + (7 if x < bordo else -7), y], c='ax', w=2, parte='x'),

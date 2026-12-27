@@ -52,10 +52,14 @@ Confronta i tre modi di estrarre mentre i casi aumentano. Quale si avvicina prim
 # formalismo
 **Eliminare una variabile.** La domanda chiede $\sum$ di un prodotto di tabelle. Ogni variabile da togliere compare in poche di esse, quindi le altre escono dalla somma.
 @ **Eliminating a variable.** The question asks for $\sum$ of a product of tables. Every variable to be removed appears in few of them, so the others come out of the sum.
-::: definizione Un passo di eliminazione ¦ One step of elimination
+::: lettura Un passo di eliminazione ¦ One step of elimination
+{{fig:nodoeliminato}}
+---
+Nel disegno $x$ compare in tre tabelle, con $A$, con $B$ e con $C$, tutte variabili a due valori. Sommando su $x$ resta una tabella sola.
+@ In the drawing $x$ appears in three tables, with $A$, with $B$ and with $C$, all two-valued variables. Summing over $x$ leaves a single table.
 $$\sum_x\ \prod_jf_j=\Big(\prod_{j:\,x\notin f_j}f_j\Big)\cdot\parte{g}{\sum_x\ \prod_{j:\,x\in f_j}f_j}$$
-[g] tabella nuova : dipende dalle altre variabili che comparivano insieme a $x$; se sono $m$, a due valori, ha $2^m$ righe
-@ new table : it depends on the other variables that appeared together with $x$; if they are $m$, two-valued, it has $2^m$ rows
+[g] ⟦tabella nuova¦new table⟧ : dipende dalle altre variabili che comparivano insieme a $x$; se sono $m$, a due valori, ha $2^m$ righe
+@ it depends on the other variables that appeared together with $x$; if they are $m$, two-valued, it has $2^m$ rows
 :::
 Si ripete finché resta la variabile chiesta. Gli indizi si fissano prima di cominciare. Alla fine si divide per la somma, che è la probabilità degli indizi.
 @ We repeat until the variable asked about remains. The clues are fixed before starting. At the end we divide by the sum, which is the probability of the clues.

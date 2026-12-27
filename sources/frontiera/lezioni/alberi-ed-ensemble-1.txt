@@ -50,12 +50,16 @@ Con tre domande in fila gli errori sui fiori visti scendono a due. Lasciando fuo
 @ With three questions in a row the errors on the flowers seen fall to two. Leaving out one flower at a time and rebuilding the tree, it gets nine wrong instead of the seven of the tree with a single question.
 
 # formalismo
-::: definizione Albero di decisione ¦ Decision tree
+::: lettura Albero di decisione ¦ Decision tree
+{{fig:alberoerettangoli}}
+---
+Due domande e tre foglie: lo stesso albero disegnato come percorso e come mappa. Sotto ogni foglia, quante *versicolor* e quante *virginica* contiene.
+@ Two questions and three leaves: the same tree drawn as a path and as a map. Under every leaf, how many *versicolor* and how many *virginica* it contains.
 $$f(x)=\sum_{m=1}^{M}\parte{c}{c_m}\,\parte{r}{[x\in R_m]}$$
-[c] risposta della foglia : la classe più frequente fra i suoi dati, oppure la loro media se si prevede un numero
-@ answer of the leaf : the most frequent class among its data, or their mean if we predict a number
-[r] regione : il rettangolo dei punti che danno le stesse risposte, e quindi arrivano alla stessa foglia
-@ region : the rectangle of the points that give the same answers, and so reach the same leaf
+[c] ⟦risposta della foglia¦answer of the leaf⟧ : la classe più frequente fra i suoi dati, oppure la loro media se si prevede un numero
+@ the most frequent class among its data, or their mean if we predict a number
+[r] ⟦regione¦region⟧ : il rettangolo dei punti che danno le stesse risposte, e quindi arrivano alla stessa foglia
+@ the rectangle of the points that give the same answers, and so reach the same leaf
 :::
 Ogni nodo interno chiede «$x_j\le s$?». Una domanda così taglia lo spazio con un piano perpendicolare a un asse, quindi le foglie sono rettangoli, o scatole con più misure. Insieme coprono tutto lo spazio senza sovrapporsi.
 @ Every internal node asks “$x_j\le s$?”. Such a question cuts the space with a plane perpendicular to an axis, so the leaves are rectangles, or boxes with more measurements. Together they cover the whole space without overlapping.

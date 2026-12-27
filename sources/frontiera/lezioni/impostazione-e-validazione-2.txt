@@ -54,14 +54,18 @@ Fra il grado $1$ e il grado $2$ la distorsione resta uguale: un'onda intera è s
 # formalismo
 La verità è $y=g(x)+\varepsilon$, con $E(\varepsilon)=0$ e $\operatorname{Var}(\varepsilon)=\sigma^2$. La regola $\hat f$ dipende dal campione con cui è stata imparata: è una variabile casuale. Si guarda un punto fissato $x$, e un caso nuovo indipendente dal campione.
 @ The truth is $y=g(x)+\varepsilon$, with $E(\varepsilon)=0$ and $\operatorname{Var}(\varepsilon)=\sigma^2$. The rule $\hat f$ depends on the sample it was learned from: it is a random variable. We look at a fixed point $x$, and at a new case independent of the sample.
-::: legge I tre pezzi dell'errore ¦ The three pieces of the error
+::: lettura I tre pezzi dell'errore ¦ The three pieces of the error
+{{fig:pezzidellerrore}}
+---
+L'onda con dodici punti e rumore $0{,}4$: duecento campioni simulati per ogni grado. L'altezza della colonna è l'errore atteso.
+@ The wave with twelve points and noise $0.4$: two hundred simulated samples for every degree. The height of the column is the expected error.
 $$E\big[(y-\hat f(x))^2\big]=\parte{r}{\sigma^2}+\parte{b}{\big(E[\hat f(x)]-g(x)\big)^2}+\parte{v}{\operatorname{Var}\big(\hat f(x)\big)}$$
-[r] rumore : resta anche con la regola perfetta
-@ noise : it remains even with the perfect rule
-[b] distorsione al quadrato : quanto sbaglia la media delle regole
-@ squared bias : how wrong the mean of the rules is
-[v] varianza : quanto cambia la regola cambiando il campione
-@ variance : how much the rule changes when the sample changes
+[r] ⟦rumore¦noise⟧ : resta anche con la regola perfetta
+@ it remains even with the perfect rule
+[b] ⟦distorsione al quadrato¦squared bias⟧ : quanto sbaglia la media delle regole
+@ how wrong the mean of the rules is
+[v] ⟦varianza¦variance⟧ : quanto cambia la regola cambiando il campione
+@ how much the rule changes when the sample changes
 :::
 Rigidità e libertà si regolano con una manopola, diversa per ogni metodo: il grado di un polinomio, il numero di vicini, la profondità di un albero. Girandola, un pezzo scende e l'altro sale.
 @ Rigidity and freedom are set with a knob, different for every method: the degree of a polynomial, the number of neighbours, the depth of a tree. Turning it, one piece falls and the other rises.

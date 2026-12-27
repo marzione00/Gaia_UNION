@@ -47,7 +47,11 @@ Tocca il disegno per aggiungere una misura dove la fascia è più larga. Poi cam
 
 Un **processo gaussiano** è una legge di probabilità sulle funzioni: i valori in un numero qualunque di punti seguono insieme una normale. La media di partenza è zero, e la covarianza la dà un kernel.
 
-::: definizione Il kernel come covarianza
+::: lettura Il kernel come covarianza
+{"w":412,"h":228,"items":[{"t":"line","p":[56,176,400.4,176],"c":"muted","w":1.4},{"t":"line","p":[56,176,56,23.7],"c":"muted","w":1.4},{"t":"poly","pts":[[56.0,40.0],[61.6,40.3],[67.2,41.2],[72.8,42.7],[78.4,44.8],[84.0,47.3],[89.6,50.5],[95.2,54.0],[100.8,58.0],[106.4,62.4],[112.0,67.1],[117.6,72.1],[123.2,77.2],[128.8,82.6],[134.4,88.0],[140.0,93.5],[145.6,99.0],[151.2,104.4],[156.8,109.8],[162.4,115.0],[168.0,120.1],[173.6,125.0],[179.2,129.6],[184.8,134.0],[190.4,138.2],[196.0,142.1],[201.6,145.7],[207.2,149.1],[212.8,152.2],[218.4,155.0],[224.0,157.6],[229.6,159.9],[235.2,162.0],[240.8,163.9],[246.4,165.6],[252.0,167.1],[257.6,168.4],[263.2,169.5],[268.8,170.5],[274.4,171.4],[280.0,172.1],[285.6,172.8],[291.2,173.3],[296.8,173.8],[302.4,174.2],[308.0,174.5],[313.6,174.8],[319.2,175.0],[324.8,175.2],[330.4,175.3],[336.0,175.5],[341.6,175.6],[347.2,175.7],[352.8,175.7],[358.4,175.8],[364.0,175.8],[369.6,175.9],[375.2,175.9],[380.8,175.9],[386.4,175.9],[392.0,176.0]],"c":"force","w":3.6},{"t":"line","p":[56,40,170,40],"c":"force2","w":1.8,"dash":true,"parte":"a"},{"t":"text","p":[48,46],"s":"a²","size":18,"c":"force2","a":"end","parte":"a"},{"t":"line","p":[140,176,140,93.5],"c":"accent","w":2,"dash":true,"parte":"l"},{"t":"circle","p":[140,93.5,6],"c":"accent","parte":"l"},{"t":"text","p":[152,91.5],"s":"0,61 a²","size":16,"c":"accent","a":"start","parte":"l"},{"t":"text","p":[140,197],"s":"ℓ","size":18,"c":"accent","parte":"l"},{"t":"text","p":[224,197],"s":"2ℓ","size":15,"c":"muted"},{"t":"text","p":[308,197],"s":"3ℓ","size":15,"c":"muted"},{"t":"text","p":[316.4,154.2],"s":"quasi estranei","size":15,"c":"muted"},{"t":"text","p":[230,220],"s":"distanza fra i due punti","size":14,"c":"muted"}]}
+---
+A distanza $\ell$ la covarianza è scesa al $61\%$ di $a^2$, a distanza $3\ell$ all'$1\%$.
+
 $$\operatorname{Cov}\big(f(x),f(x')\big)=K(x,x')=\parte{a}{a^2}\,e^{-\frac{(x-x')^2}{2\,\parte{l}{\ell^2}}}$$
 
 [a] ampiezza : di quanto le curve si allontanano dalla media, prima di vedere i dati

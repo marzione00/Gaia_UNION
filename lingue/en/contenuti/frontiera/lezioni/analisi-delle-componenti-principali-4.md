@@ -63,12 +63,16 @@ This procedure is called **multidimensional scaling**. With ordinary distances i
 
 **Keeping only the neighbours.** With very complex data respecting all the distances on a sheet is impossible. The **t-SNE** method asks for less: that neighbours stay neighbours.
 
-::: definizione Closeness to respect
+::: lettura Closeness to respect
+{"w":420,"h":202,"items":[{"t":"line","p":[44,170,391.8,170],"c":"muted","w":1.4},{"t":"line","p":[44,170,44,25.3],"c":"muted","w":1.4},{"t":"poly","pts":[[44.0,36.0],[49.7,36.4],[55.3,37.6],[61.0,39.5],[66.7,42.2],[72.4,45.5],[78.0,49.5],[83.7,54.0],[89.4,59.0],[95.1,64.4],[100.7,70.1],[106.4,76.1],[112.1,82.2],[117.8,88.5],[123.4,94.7],[129.1,100.8],[134.8,106.9],[140.4,112.7],[146.1,118.3],[151.8,123.6],[157.5,128.6],[163.1,133.3],[168.8,137.7],[174.5,141.7],[180.2,145.3],[185.8,148.7],[191.5,151.6],[197.2,154.3],[202.9,156.6],[208.5,158.7],[214.2,160.5],[219.9,162.0],[225.5,163.4],[231.2,164.5],[236.9,165.5],[242.6,166.3],[248.2,167.0],[253.9,167.6],[259.6,168.1],[265.3,168.5],[270.9,168.8],[276.6,169.0],[282.3,169.2],[288.0,169.4],[293.6,169.5],[299.3,169.7],[305.0,169.7],[310.6,169.8],[316.3,169.8],[322.0,169.9],[327.7,169.9],[333.3,169.9],[339.0,170.0],[344.7,170.0],[350.4,170.0],[356.0,170.0],[361.7,170.0],[367.4,170.0],[373.1,170.0],[378.7,170.0],[384.4,170.0]],"c":"force","w":3.4,"parte":"p"},{"t":"poly","pts":[[44.0,36.0],[49.7,36.8],[55.3,39.1],[61.0,42.7],[66.7,47.5],[72.4,53.2],[78.0,59.4],[83.7,66.0],[89.4,72.6],[95.1,79.2],[100.7,85.6],[106.4,91.7],[112.1,97.4],[117.8,102.8],[123.4,107.7],[129.1,112.3],[134.8,116.5],[140.4,120.3],[146.1,123.9],[151.8,127.1],[157.5,130.0],[163.1,132.7],[168.8,135.1],[174.5,137.4],[180.2,139.4],[185.8,141.3],[191.5,143.1],[197.2,144.6],[202.9,146.1],[208.5,147.5],[214.2,148.7],[219.9,149.8],[225.5,150.9],[231.2,151.9],[236.9,152.8],[242.6,153.7],[248.2,154.5],[253.9,155.2],[259.6,155.9],[265.3,156.5],[270.9,157.1],[276.6,157.7],[282.3,158.2],[288.0,158.7],[293.6,159.2],[299.3,159.6],[305.0,160.0],[310.6,160.4],[316.3,160.8],[322.0,161.1],[327.7,161.5],[333.3,161.8],[339.0,162.1],[344.7,162.3],[350.4,162.6],[356.0,162.9],[361.7,163.1],[367.4,163.3],[373.1,163.5],[378.7,163.8],[384.4,164.0]],"c":"force2","w":3.4,"parte":"q"},{"t":"arrow","p":[176.8,143.2,192.0,143.2],"c":"accent","w":2.6,"parte":"c"},{"t":"arrow","p":[93.4,62.8,81.0,62.8],"c":"accent","w":2.6,"head":6,"parte":"c"},{"t":"text","p":[119.5,73.5],"s":"in the data","size":15.5,"c":"force","a":"start","parte":"p"},{"t":"text","p":[280.8,147.2],"s":"on the map","size":15.5,"c":"force2","a":"start","parte":"q"},{"t":"text","p":[199.4,113.7],"s":"the distant go farther","size":14.5,"c":"accent","a":"start","parte":"c"},{"t":"text","p":[212,194],"s":"distance","size":14,"c":"muted"}]}
+---
+The same closeness falls at different distances on the two curves: whoever is close in the data ends up slightly closer on the map, whoever is distant moves farther still.
+
 $$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qquad \parte{q}{q_{ij}\propto\frac1{1+\lVert y_i-y_j\rVert^2}},\qquad \parte{c}{\min_y\ \sum_{i,j}p_{ij}\ln\frac{p_{ij}}{q_{ij}}}$$
 
-[p] vicinanza nei dati : closeness in the data : a bell around every point; $\sigma_i$ adapts so that each has about the same number of neighbours
-[q] vicinanza sulla mappa : closeness on the map : it falls more slowly, to leave room for distant points; $p_{ij}$ is the mean of the two directions
-[c] sorpresa in eccesso : excess surprise : it penalises heavily separating two neighbours, lightly bringing two distant points close
+[p] closeness in the data : a bell around every point; $\sigma_i$ adapts so that each has about the same number of neighbours
+[q] closeness on the map : it falls more slowly, to leave room for distant points; $p_{ij}$ is the mean of the two directions
+[c] excess surprise : it penalises heavily separating two neighbours, lightly bringing two distant points close
 :::
 
 **UMAP** is a faster relative, with a different justification and similar warnings.

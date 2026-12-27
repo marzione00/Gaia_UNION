@@ -49,7 +49,11 @@ Confronta i tre modi di estrarre mentre i casi aumentano. Quale si avvicina prim
 
 **Eliminare una variabile.** La domanda chiede $\sum$ di un prodotto di tabelle. Ogni variabile da togliere compare in poche di esse, quindi le altre escono dalla somma.
 
-::: definizione Un passo di eliminazione
+::: lettura Un passo di eliminazione
+{"w":424,"h":196,"items":[{"t":"line","p":[96,90,34,40],"c":"force","w":3},{"t":"line","p":[96,90,34,140],"c":"force","w":3},{"t":"line","p":[96,90,158,90],"c":"force","w":3},{"t":"circle","vuoto":true,"p":[34,40,15],"c":"force"},{"t":"text","p":[34,46],"s":"A","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[34,140,15],"c":"force"},{"t":"text","p":[34,146],"s":"B","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[96,90,15],"c":"force2"},{"t":"text","p":[96,96],"s":"x","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[158,90,15],"c":"force"},{"t":"text","p":[158,96],"s":"C","size":16,"c":"ax","i":true},{"t":"poly","pts":[[256,40],[256,140],[380,90]],"close":true,"w":3.4,"c":"accent","parte":"g"},{"t":"circle","vuoto":true,"p":[256,40,15],"c":"force"},{"t":"text","p":[256,46],"s":"A","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[256,140,15],"c":"force"},{"t":"text","p":[256,146],"s":"B","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[318,90,15],"c":"muted"},{"t":"text","p":[318,96],"s":"x","size":16,"c":"muted","i":true},{"t":"circle","vuoto":true,"p":[380,90,15],"c":"force"},{"t":"text","p":[380,96],"s":"C","size":16,"c":"ax","i":true},{"t":"arrow","p":[188,90,226,90],"c":"ax","w":2.6},{"t":"text","p":[96,184],"s":"x compare in tre tabelle","size":14.5,"c":"force2"},{"t":"text","p":[318,184],"s":"una tabella nuova: 8 righe","size":14.5,"c":"accent","parte":"g"}]}
+---
+Nel disegno $x$ compare in tre tabelle, con $A$, con $B$ e con $C$, tutte variabili a due valori. Sommando su $x$ resta una tabella sola.
+
 $$\sum_x\ \prod_jf_j=\Big(\prod_{j:\,x\notin f_j}f_j\Big)\cdot\parte{g}{\sum_x\ \prod_{j:\,x\in f_j}f_j}$$
 
 [g] tabella nuova : dipende dalle altre variabili che comparivano insieme a $x$; se sono $m$, a due valori, ha $2^m$ righe

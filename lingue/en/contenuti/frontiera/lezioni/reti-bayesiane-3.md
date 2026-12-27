@@ -49,10 +49,14 @@ Compare the three ways of drawing while the cases increase. Which gets close fir
 
 **Eliminating a variable.** The question asks for $\sum$ of a product of tables. Every variable to be removed appears in few of them, so the others come out of the sum.
 
-::: definizione One step of elimination
+::: lettura One step of elimination
+{"w":424,"h":196,"items":[{"t":"line","p":[96,90,34,40],"c":"force","w":3},{"t":"line","p":[96,90,34,140],"c":"force","w":3},{"t":"line","p":[96,90,158,90],"c":"force","w":3},{"t":"circle","vuoto":true,"p":[34,40,15],"c":"force"},{"t":"text","p":[34,46],"s":"A","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[34,140,15],"c":"force"},{"t":"text","p":[34,146],"s":"B","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[96,90,15],"c":"force2"},{"t":"text","p":[96,96],"s":"x","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[158,90,15],"c":"force"},{"t":"text","p":[158,96],"s":"C","size":16,"c":"ax","i":true},{"t":"poly","pts":[[256,40],[256,140],[380,90]],"close":true,"w":3.4,"c":"accent","parte":"g"},{"t":"circle","vuoto":true,"p":[256,40,15],"c":"force"},{"t":"text","p":[256,46],"s":"A","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[256,140,15],"c":"force"},{"t":"text","p":[256,146],"s":"B","size":16,"c":"ax","i":true},{"t":"circle","vuoto":true,"p":[318,90,15],"c":"muted"},{"t":"text","p":[318,96],"s":"x","size":16,"c":"muted","i":true},{"t":"circle","vuoto":true,"p":[380,90,15],"c":"force"},{"t":"text","p":[380,96],"s":"C","size":16,"c":"ax","i":true},{"t":"arrow","p":[188,90,226,90],"c":"ax","w":2.6},{"t":"text","p":[96,184],"s":"x appears in three tables","size":14.5,"c":"force2"},{"t":"text","p":[318,184],"s":"one new table: 8 rows","size":14.5,"c":"accent","parte":"g"}]}
+---
+In the drawing $x$ appears in three tables, with $A$, with $B$ and with $C$, all two-valued variables. Summing over $x$ leaves a single table.
+
 $$\sum_x\ \prod_jf_j=\Big(\prod_{j:\,x\notin f_j}f_j\Big)\cdot\parte{g}{\sum_x\ \prod_{j:\,x\in f_j}f_j}$$
 
-[g] tabella nuova : new table : it depends on the other variables that appeared together with $x$; if they are $m$, two-valued, it has $2^m$ rows
+[g] new table : it depends on the other variables that appeared together with $x$; if they are $m$, two-valued, it has $2^m$ rows
 :::
 
 We repeat until the variable asked about remains. The clues are fixed before starting. At the end we divide by the sum, which is the probability of the clues.
