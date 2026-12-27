@@ -177,8 +177,11 @@ In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con 
 Quale test per: (a) il giorno della settimana influisce sul numero di incidenti, con sette conteggi; (b) la statura media di un campione è $175$; (c) fumatori e non fumatori per classe di età; (d) lo stesso esercizio svolto con la mano destra e con la sinistra?
 @ Which test for: (a) whether the day of the week affects the number of accidents, with seven counts; (b) whether the mean height of a sample is $175$; (c) smokers and non-smokers by age group; (d) the same exercise done with the right hand and with the left?
 >>> soluzione
-**Le risposte.** (a) Adattamento a quote uguali, sei gradi. (b) Student su un campione. (c) Chi quadro di una tabella. (d) Student sulle differenze.
-@ **The answers.** (a) Goodness of fit to equal shares, six degrees. (b) One-sample Student. (c) Chi-square of a table. (d) Student on the differences.
+**I conteggi.** (a) Adattamento a quote uguali, sei gradi. (c) Chi quadro di una tabella.
+@ **The counts.** (a) Goodness of fit to equal shares, six degrees. (c) Chi-square of a table.
+---
+**Le misure.** (b) Student su un campione. (d) Student sulle differenze, perché ogni persona ha usato entrambe le mani.
+@ **The measurements.** (b) One-sample Student. (d) Student on the differences, because every person used both hands.
 :::
 ::: esercizio Due cure ¦ Two treatments [medio]
 Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z$ della differenza fra le quote con quota comune $0{,}48$. Verifica che $z^2=\chi^2$.

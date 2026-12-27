@@ -166,7 +166,9 @@ In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con 
 ::: esercizio Scegliere [base]
 Quale test per: (a) il giorno della settimana influisce sul numero di incidenti, con sette conteggi; (b) la statura media di un campione è $175$; (c) fumatori e non fumatori per classe di età; (d) lo stesso esercizio svolto con la mano destra e con la sinistra?
 >>> soluzione
-**Le risposte.** (a) Adattamento a quote uguali, sei gradi. (b) Student su un campione. (c) Chi quadro di una tabella. (d) Student sulle differenze.
+**I conteggi.** (a) Adattamento a quote uguali, sei gradi. (c) Chi quadro di una tabella.
+---
+**Le misure.** (b) Student su un campione. (d) Student sulle differenze, perché ogni persona ha usato entrambe le mani.
 :::
 
 ::: esercizio Due cure [medio]

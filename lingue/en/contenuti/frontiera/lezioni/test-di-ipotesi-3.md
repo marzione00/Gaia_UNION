@@ -166,7 +166,9 @@ In $60$ throws a die gives $12,8,10,14,6,10$. Calculate $\chi^2$ and compare it 
 ::: esercizio Choosing [base]
 Which test for: (a) whether the day of the week affects the number of accidents, with seven counts; (b) whether the mean height of a sample is $175$; (c) smokers and non-smokers by age group; (d) the same exercise done with the right hand and with the left?
 >>> soluzione
-**The answers.** (a) Goodness of fit to equal shares, six degrees. (b) One-sample Student. (c) Chi-square of a table. (d) Student on the differences.
+**The counts.** (a) Goodness of fit to equal shares, six degrees. (c) Chi-square of a table.
+---
+**The measurements.** (b) One-sample Student. (d) Student on the differences, because every person used both hands.
 :::
 
 ::: esercizio Two treatments [medio]
