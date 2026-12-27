@@ -1,0 +1,268 @@
+unit: test-di-ipotesi-1
+titolo: Quanto è strano ¦ How strange it is
+sottotitolo: Una tazza di tè, una supposizione da mettere in difficoltà e il significato di p ¦ A cup of tea, a supposition to put in difficulty and the meaning of p
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La signora del tè ¦ The lady of the tea
+Una signora sostiene di riconoscere dal sapore se nella tazza è stato versato prima il latte o prima il tè. Le si preparano otto tazze, quattro per tipo, in ordine casuale, e le si dice che sono quattro e quattro. Le indovina tutte. Le credi?
+@ A lady claims to recognise from the taste whether the milk or the tea was poured into the cup first. Eight cups are prepared for her, four of each kind, in random order, and she is told that there are four and four. She gets them all right. Do you believe her?
+:::
+Chiunque, tirando a caso, può indovinare. La domanda utile è quanto spesso accade. Se la fortuna basta a spiegare il risultato una volta su due, l'esperimento non dice niente. Se basta una volta su settanta, la spiegazione «ha tirato a caso» comincia a costare cara.
+@ Anyone, by guessing, can get it right. The useful question is how often it happens. If luck is enough to explain the result one time in two, the experiment says nothing. If it is enough one time in seventy, the explanation “she was guessing” begins to cost dear.
+
+# idea
+::: idea Supporre che non ci sia niente, e guardare se regge ¦ Supposing there is nothing, and seeing whether it holds
+Si parte dalla supposizione più noiosa: la signora tira a caso, la cura è inutile, la moneta è onesta. È l'**ipotesi nulla**. Sotto quella supposizione si calcola quanto spesso uscirebbe un risultato almeno così lontano dal normale. Se la risposta è «quasi mai», la supposizione è in difficoltà.
+@ We start from the most boring supposition: the lady guesses, the treatment is useless, the coin is fair. It is the **null hypothesis**. Under that supposition we calculate how often a result at least this far from normal would come out. If the answer is “almost never”, the supposition is in difficulty.
+:::
+È il modo in cui si smaschera un giocatore che al tavolo riceve quattro assi per tre mani di fila. Con un mazzo onesto può accadere. È così raro che si comincia a guardare il mazzo.
+@ It is the way a player who receives four aces three hands in a row at the table is unmasked. With an honest deck it can happen. It is so rare that people start looking at the deck.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Al tavolo il sospetto dipende anche da chi è il giocatore. Il calcolo ignora la reputazione, e chi legge il risultato deve rimetterla nel conto.
+@ At the table the suspicion also depends on who the player is. The calculation ignores reputation, and whoever reads the result must put it back into the account.
+- Quattro assi si notano perché li si aspettava come segno d'imbroglio. Se si va a caccia di stranezze dopo aver visto le carte, ogni mano ne ha una.
+@ Four aces are noticed because they were expected as a sign of cheating. If we go hunting for oddities after seeing the cards, every hand has one.
+
+# esperimento
+::: previsione Rimescolare le etichette ¦ Shuffling the labels
+Dieci piante simili: cinque a caso ricevono un concime, le altre no. Le concimate crescono in media $4{,}4$ centimetri in più. Per giudicare il concime senza formule, che cosa conviene fare con i dieci numeri?
+@ Ten similar plants: five at random receive a fertiliser, the others do not. The fertilised ones grow on average $4.4$ centimetres more. To judge the fertiliser without formulas, what is best to do with the ten numbers?
+( ) Controllare se $4{,}4$ è un numero grande.
+@ Check whether $4.4$ is a large number.
+( ) Ripetere la misura delle stesse piante.
+@ Repeat the measurement of the same plants.
+(x) Dividere i dieci numeri in due gruppi di cinque in tutti i modi possibili e guardare quante divisioni danno una differenza così grande.
+@ Divide the ten numbers into two groups of five in all possible ways and see how many divisions give a difference this large.
+( ) Togliere la pianta più alta e rifare la media.
+@ Remove the tallest plant and redo the mean.
+>>> esito
+Se il concime è inutile ogni pianta sarebbe cresciuta uguale con o senza: le etichette «concimata» e «no» sono state attaccate a caso, e ognuna delle $252$ divisioni era ugualmente probabile. Fra queste, $16$ danno una differenza di almeno $4{,}4$ in un verso o nell'altro: $\tfrac{16}{252}\approx 0{,}063$.
+@ If the fertiliser is useless every plant would have grown the same with or without it: the labels “fertilised” and “not” were attached at random, and each of the $252$ divisions was equally probable. Among these, $16$ give a difference of at least $4.4$ in one direction or the other: $\tfrac{16}{252}\approx 0.063$.
+:::
+::: laboratorio verifica
+{"vista":"rimescola","gruppi":[[12,15,17,18,21],[9,11,12,14,15]],"nomi":["⟦con concime¦fertilised⟧","⟦senza concime¦not fertilised⟧"],"unita":"cm","mescolate":0}
+---
+Aumenta i rimescolamenti uno alla volta e guarda dove cadono le differenze. Poi mostrali tutti: la differenza osservata sta nel mucchio o in una coda? Conta le divisioni estreme sulle due code.
+@ Increase the shuffles one at a time and see where the differences fall. Then show them all: is the observed difference in the heap or in a tail? Count the extreme divisions in the two tails.
+:::
+Il rimescolamento usa una cosa sola: che le etichette siano state assegnate a caso. Niente campane, niente deviazioni. È anche il motivo per cui negli esperimenti si sorteggia: il sorteggio autorizza il calcolo.
+@ Shuffling uses one thing only: that the labels were assigned at random. No bells, no standard deviations. It is also the reason why in experiments we draw lots: the draw authorises the calculation.
+
+# formalismo
+::: definizione Ipotesi, statistica, valore p ¦ Hypothesis, statistic, p-value
+L'**ipotesi nulla** $H_0$ descrive un mondo senza l'effetto cercato. Una **statistica del test** $T$ misura quanto i dati si allontanano da quel mondo. Il **valore p** è la probabilità, calcolata supponendo vera $H_0$, di un valore di $T$ almeno così estremo come quello osservato: $p=P_{H_0}(T\ge t)$.
+@ The **null hypothesis** $H_0$ describes a world without the effect sought. A **test statistic** $T$ measures how far the data move away from that world. The **p-value** is the probability, calculated supposing $H_0$ true, of a value of $T$ at least as extreme as the one observed: $p=P_{H_0}(T\ge t)$.
+:::
+::: lettura Settanta modi di scegliere quattro tazze ¦ Seventy ways of choosing four cups
+{{fig:ottotazze}}
+---
+$$p=\frac{\parte{e}{1}}{\parte{b}{1+16+36+16}+\parte{e}{1}}=\frac1{70}\approx 0{,}014$$
+[b] $\binom 4k\binom 4{4-k}$ : le scelte con $k$ tazze giuste, per chi tira a caso
+@ the choices with $k$ right cups, for someone who guesses
+[e] $k=4$ : l'unica scelta giusta fra le settanta possibili
+@ the only right choice among the seventy possible
+:::
+Con tre tazze giuste su quattro il conto cambia: vanno sommate le scelte con tre e quelle con quattro, $\tfrac{17}{70}\approx 0{,}24$. Un solo errore toglie ogni valore alla prova. Fisher aveva scelto otto tazze per questo: con sei la prova perfetta avrebbe $p=\tfrac1{20}$, appena convincente.
+@ With three right cups out of four the calculation changes: the choices with three and those with four must be added, $\tfrac{17}{70}\approx 0.24$. A single mistake takes away all value from the test. Fisher had chosen eight cups for this reason: with six the perfect test would have $p=\tfrac1{20}$, barely convincing.
+**Uno o due versi.** Se contano gli scostamenti in entrambe le direzioni si sommano le due code. Il verso si decide prima di guardare i dati.
+@ **One or two directions.** If deviations in both directions count, we add the two tails. The direction is decided before looking at the data.
+**Una soglia.** Chi deve decidere fissa in anticipo un livello $\alpha$, spesso $0{,}05$, e dichiara il risultato **significativo** se $p\le\alpha$. La parola vuol dire «difficile da attribuire al caso», e tace sull'importanza dell'effetto.
+@ **A threshold.** Whoever must decide fixes in advance a level $\alpha$, often $0.05$, and declares the result **significant** if $p\le\alpha$. The word means “hard to attribute to chance”, and is silent about the importance of the effect.
+**Test e intervalli.** Un intervallo al $95\%$ contiene proprio i valori che un test al $5\%$ non rifiuterebbe. L'intervallo dice di più, perché mostra anche quanto può essere grande l'effetto.
+@ **Tests and intervals.** An interval at $95\%$ contains precisely the values that a test at $5\%$ would not reject. The interval says more, because it also shows how large the effect may be.
+::: approfondimento Un tè alla stazione di Rothamsted ¦ A tea at Rothamsted
+L'episodio è vero, o quasi. Negli anni venti, alla stazione agricola di Rothamsted, l'algologa Muriel Bristol rifiutò una tazza offerta da Ronald Fisher perché il latte era stato versato per primo. Fisher disse che la differenza era impossibile da sentire, e un collega propose di provare. Nel $1935$ Fisher aprì con questa storia il secondo capitolo di *The Design of Experiments*, senza nominare la signora e senza dire come era andata. Un testimone raccontò molti anni dopo che le aveva riconosciute tutte. Il capitolo spiega soprattutto come preparare la prova: quante tazze, in quale ordine, e perché soltanto il sorteggio protegge dalle differenze a cui nessuno ha pensato.
+@ The episode is true, or almost. In the nineteen-twenties, at the agricultural station of Rothamsted, the algae specialist Muriel Bristol refused a cup offered by Ronald Fisher because the milk had been poured in first. Fisher said that the difference was impossible to taste, and a colleague proposed a trial. In $1935$ Fisher opened with this story the second chapter of *The Design of Experiments*, without naming the lady and without saying how it had gone. A witness recounted many years later that she had recognised them all. The chapter explains above all how to prepare the trial: how many cups, in what order, and why only the draw protects against the differences nobody has thought of.
+:::
+
+# dimostrazione
+**Perché le settanta scelte sono equiprobabili.** L'ordine delle tazze è stato sorteggiato: ognuna delle $\binom84=70$ posizioni delle quattro tazze «prima il latte» ha probabilità $\tfrac1{70}$. La signora che tira a caso dà una risposta che non dipende dal sorteggio, qualunque sia il suo modo di scegliere. La probabilità che coincida con quella giusta è $\tfrac1{70}$. $\square$
+@ **Why the seventy choices are equally probable.** The order of the cups was drawn by lot: each of the $\binom84=70$ positions of the four “milk first” cups has probability $\tfrac1{70}$. The lady who guesses gives an answer that does not depend on the draw, whatever her way of choosing. The probability that it coincides with the right one is $\tfrac1{70}$. $\square$
+**Quanto spesso p è piccolo.** Supponiamo vera $H_0$ e sia $G(t)=P_{H_0}(T\ge t)$, così $p=G(T)$. Se $T$ è continua, $G(T)$ è uniforme fra $0$ e $1$: $P(p\le\alpha)=\alpha$. Se $T$ ha valori discreti, $p$ può assumere soltanto alcuni valori e $P(p\le\alpha)\le\alpha$. In entrambi i casi la soglia $\alpha$ è un tetto alla frequenza dei falsi allarmi. $\square$
+@ **How often p is small.** Suppose $H_0$ is true and let $G(t)=P_{H_0}(T\ge t)$, so that $p=G(T)$. If $T$ is continuous, $G(T)$ is uniform between $0$ and $1$: $P(p\le\alpha)=\alpha$. If $T$ has discrete values, $p$ can take only some values and $P(p\le\alpha)\le\alpha$. In both cases the threshold $\alpha$ is a ceiling on the frequency of false alarms. $\square$
+**Test e intervalli si corrispondono.** Il test a due versi di $H_0:\mu=m$ rifiuta quando $|\bar x-m|>t\,\tfrac s{\sqrt n}$. I valori $m$ che sopravvivono sono quelli con $|\bar x-m|\le t\,\tfrac s{\sqrt n}$, cioè l'intervallo di Student. $\square$
+@ **Tests and intervals correspond.** The two-sided test of $H_0:\mu=m$ rejects when $|\bar x-m|>t\,\tfrac s{\sqrt n}$. The values $m$ that survive are those with $|\bar x-m|\le t\,\tfrac s{\sqrt n}$, that is Student's interval. $\square$
+
+# esempi
+::: esempio Quindici teste su venti ¦ Fifteen heads out of twenty
+Una moneta lanciata venti volte dà quindici teste. Si vuole sapere se è truccata, in un verso o nell'altro.
+@ A coin tossed twenty times gives fifteen heads. We want to know whether it is loaded, in one direction or the other.
+**L'ipotesi nulla.** $p_{\text{testa}}=\tfrac12$. La statistica è la distanza da dieci: $5$.
+@ **The null hypothesis.** $p_{\text{head}}=\tfrac12$. The statistic is the distance from ten: $5$.
+**Le code.** Almeno quindici teste: $\tfrac{21700}{2^{20}}\approx 0{,}0207$. Al massimo cinque: altrettanto.
+@ **The tails.** At least fifteen heads: $\tfrac{21700}{2^{20}}\approx 0.0207$. At most five: the same.
+**Il valore p.** $0{,}041$. Con una moneta onesta uno scostamento così capita una volta su ventiquattro.
+@ **The p-value.** $0.041$. With a fair coin a deviation like this happens one time in twenty-four.
+**La lettura.** Se la moneta viene dalla tua tasca, il sospetto resta debole. Se viene dal banco di un giocoliere, basta per chiederne un'altra.
+@ **The reading.** If the coin comes from your pocket, the suspicion stays weak. If it comes from a juggler's stall, it is enough to ask for another.
+:::
+::: esempio Il sonno, di nuovo ¦ Sleep, again
+Le dieci differenze di sonno hanno media $1{,}58$ ed errore standard $0{,}389$. Verificare l'ipotesi che la seconda sostanza equivalga alla prima.
+@ The ten sleep differences have mean $1.58$ and standard error $0.389$. Test the hypothesis that the second substance is equivalent to the first.
+**La statistica.** $t=\tfrac{1{,}58-0}{0{,}389}\approx 4{,}06$, con nove gradi di libertà.
+@ **The statistic.** $t=\tfrac{1.58-0}{0.389}\approx 4.06$, with nine degrees of freedom.
+**Il valore p.** $P(|T_9|\ge 4{,}06)\approx 0{,}0028$: circa tre volte su mille.
+@ **The p-value.** $P(|T_9|\ge 4.06)\approx 0.0028$: about three times in a thousand.
+**Il legame.** L'intervallo al $95\%$ era $[0{,}70;\ 2{,}46]$ e lascia fuori lo zero, d'accordo con $p<0{,}05$.
+@ **The link.** The interval at $95\%$ was $[0.70;\ 2.46]$ and leaves zero outside, in agreement with $p<0.05$.
+:::
+Il programma elenca tutte le divisioni delle dieci piante, e poi le settanta scelte delle tazze.
+@ The program lists all the divisions of the ten plants, and then the seventy choices of the cups.
+```python Tutte le divisioni ¦ All the divisions
+from itertools import combinations
+
+⟦concime¦fertilised⟧ = [12, 15, 17, 18, 21]
+⟦senza¦without⟧ = [9, 11, 12, 14, 15]
+⟦dati¦data⟧ = ⟦concime¦fertilised⟧ + ⟦senza¦without⟧
+⟦vista¦seen⟧ = sum(⟦concime¦fertilised⟧) / 5 - sum(⟦senza¦without⟧) / 5
+
+⟦tutte¦everything⟧ = ⟦estreme¦extreme⟧ = 0
+for ⟦scelti¦chosen⟧ in combinations(range(10), 5):
+    a = sum(⟦dati¦data⟧[i] for i in ⟦scelti¦chosen⟧)
+    d = a / 5 - (sum(⟦dati¦data⟧) - a) / 5
+    ⟦tutte¦everything⟧ += 1
+    ⟦estreme¦extreme⟧ += abs(d) >= abs(⟦vista¦seen⟧) - 1e-9
+print(f"{⟦vista¦seen⟧:.1f}", ⟦estreme¦extreme⟧, ⟦tutte¦everything⟧, f"{⟦estreme¦extreme⟧ / ⟦tutte¦everything⟧:.3f}")
+
+⟦tazze¦cups⟧ = list(combinations(range(8), 4))
+⟦giuste¦right⟧ = {0, 1, 2, 3}
+for k in range(5):
+    print(k, sum(len(⟦giuste¦right⟧ & set(s)) == k for s in ⟦tazze¦cups⟧), end="  ")
+print()
+>>> uscita
+4.4 16 252 0.063
+0 1  1 16  2 36  3 16  4 1
+```
+Con gruppi più grandi le divisioni diventano troppe: venti contro venti ne ha oltre cento miliardi. Si estraggono allora alcune migliaia di rimescolamenti a caso, e la frequenza approssima $p$.
+@ With larger groups the divisions become too many: twenty against twenty has over a hundred billion. We then draw a few thousand shuffles at random, and the frequency approximates $p$.
+
+# errori
+::: errore «p è la probabilità che l'ipotesi nulla sia vera» ¦ “p is the probability that the null hypothesis is true”
+$p$ si calcola supponendo $H_0$ vera, quindi tace sulla sua probabilità. È lo stesso scambio fra $P(A\mid B)$ e $P(B\mid A)$ delle [malattie rare](unit:probabilita-e-teorema-di-bayes-1).
+@ $p$ is calculated supposing $H_0$ true, so it is silent about its probability. It is the same exchange between $P(A\mid B)$ and $P(B\mid A)$ as for [rare diseases](unit:probabilita-e-teorema-di-bayes-1).
+:::
+::: errore Prendere un p grande per una prova di uguaglianza ¦ Taking a large p as proof of equality
+Con $p=0{,}40$ i dati sono compatibili con l'assenza di effetto, e forse anche con un effetto notevole. Un esperimento piccolo dà quasi sempre un $p$ grande. Per sostenere «nessuna differenza» si guarda se l'intervallo è stretto attorno allo zero.
+@ With $p=0.40$ the data are compatible with the absence of effect, and perhaps also with a considerable effect. A small experiment almost always gives a large $p$. To maintain “no difference” we look at whether the interval is narrow around zero.
+:::
+::: errore Scegliere il verso dopo aver visto i dati ¦ Choosing the direction after seeing the data
+Contare una coda sola perché la differenza è risultata positiva dimezza $p$ senza alcun merito. Se si era disposti a dichiarare anche il verso opposto, le code sono due.
+@ Counting only one tail because the difference turned out positive halves $p$ without any merit. If we were also willing to declare the opposite direction, there are two tails.
+:::
+
+# esercizi
+::: esercizio Dodici tazze ¦ Twelve cups [base]
+Con dodici tazze, sei per tipo, quante scelte ci sono? Quanto vale $p$ se la signora le riconosce tutte? E se ne sbaglia una per tipo?
+@ With twelve cups, six of each kind, how many choices are there? What is $p$ if the lady recognises them all? And if she gets one of each kind wrong?
+>>> soluzione
+**Le scelte.** $\binom{12}6=924$.
+@ **The choices.** $\binom{12}6=924$.
+---
+**Tutte giuste.** $\tfrac1{924}\approx 0{,}0011$.
+@ **All right.** $\tfrac1{924}\approx 0.0011$.
+---
+**Cinque su sei.** $\binom65\binom61=36$ scelte, più quella perfetta: $\tfrac{37}{924}\approx 0{,}040$. Con dodici tazze un errore è ancora tollerabile.
+@ **Five out of six.** $\binom65\binom61=36$ choices, plus the perfect one: $\tfrac{37}{924}\approx 0.040$. With twelve cups one mistake is still tolerable.
+:::
+::: esercizio Vero o falso, su p ¦ True or false, about p [base]
+Uno studio trova $p=0{,}03$. Quali frasi sono giuste? (a) C'è il $3\%$ di probabilità che l'effetto manchi. (b) Senza effetto, un risultato almeno così estremo capiterebbe $3$ volte su $100$. (c) L'effetto è importante. (d) Al livello $0{,}01$ il risultato non sarebbe dichiarato significativo.
+@ A study finds $p=0.03$. Which sentences are right? (a) There is a $3\%$ probability that the effect is absent. (b) Without an effect, a result at least this extreme would happen $3$ times in $100$. (c) The effect is important. (d) At the level $0.01$ the result would not be declared significant.
+>>> soluzione
+**Le giuste.** La seconda, che è la definizione, e la quarta, perché $0{,}03>0{,}01$.
+@ **The right ones.** The second, which is the definition, and the fourth, because $0.03>0.01$.
+---
+**Le sbagliate.** La prima scambia la condizione. La terza confonde quanto un effetto è visibile con quanto è grande.
+@ **The wrong ones.** The first swaps the condition. The third confuses how visible an effect is with how large it is.
+:::
+::: esercizio Tre contro tre ¦ Three against three [medio]
+Un esperimento ha tre piante trattate e tre di controllo. Qual è il più piccolo $p$ a due versi che il rimescolamento può dare? Che cosa ne deduci?
+@ An experiment has three treated plants and three controls. What is the smallest two-sided $p$ that shuffling can give? What do you deduce?
+>>> soluzione
+**Le divisioni.** $\binom63=20$.
+@ **The divisions.** $\binom63=20$.
+---
+**Il minimo.** Quando i trattati sono i tre più alti, la divisione osservata e quella opposta sono le più estreme: $\tfrac2{20}=0{,}10$.
+@ **The minimum.** When the treated are the three tallest, the observed division and the opposite one are the most extreme: $\tfrac2{20}=0.10$.
+---
+**La deduzione.** Con tre per gruppo nessun risultato può scendere sotto $0{,}05$: l'esperimento era deciso prima di cominciare.
+@ **The deduction.** With three per group no result can go below $0.05$: the experiment was decided before it began.
+:::
+::: esercizio Dall'intervallo al test ¦ From the interval to the test [medio]
+Un intervallo al $95\%$ per una differenza media è $[0{,}4;\ 3{,}6]$, da un campione grande. Ricava l'errore standard, la statistica del test di «nessuna differenza» e un'approssimazione di $p$.
+@ An interval at $95\%$ for a mean difference is $[0.4;\ 3.6]$, from a large sample. Derive the standard error, the statistic of the test of “no difference” and an approximation of $p$.
+>>> soluzione
+**La stima.** Il centro: $2$. La mezza larghezza: $1{,}6=1{,}96\,e$, quindi $e\approx 0{,}816$.
+@ **The estimate.** The centre: $2$. The half-width: $1.6=1.96\,e$, so $e\approx 0.816$.
+---
+**La statistica.** $z=\tfrac2{0{,}816}\approx 2{,}45$.
+@ **The statistic.** $z=\tfrac2{0.816}\approx 2.45$.
+---
+**Il valore p.** $P(|Z|\ge 2{,}45)\approx 0{,}014$, minore di $0{,}05$ come doveva.
+@ **The p-value.** $P(|Z|\ge 2.45)\approx 0.014$, less than $0.05$ as it had to be.
+:::
+::: esercizio La legge di p ¦ The law of p [avanzato]
+In un test con statistica continua a coda destra mostra che, se l'effetto esiste e la densità di $T$ si sposta verso destra, i $p$ piccoli diventano più frequenti dei grandi. Che aspetto ha l'istogramma di mille valori $p$ quando in $700$ casi l'effetto manca?
+@ In a test with a continuous right-tailed statistic show that, if the effect exists and the density of $T$ shifts to the right, small $p$ become more frequent than large ones. What does the histogram of a thousand $p$-values look like when in $700$ cases the effect is absent?
+>>> soluzione
+**La densità di $p$.** Con $p=G(T)$, dove $G$ è la coda sotto $H_0$, la densità di $p$ nel mondo con l'effetto è il rapporto $\tfrac{f_1(t)}{f_0(t)}$ calcolato in $t=G^{-1}(p)$.
+@ **The density of $p$.** With $p=G(T)$, where $G$ is the tail under $H_0$, the density of $p$ in the world with the effect is the ratio $\tfrac{f_1(t)}{f_0(t)}$ calculated at $t=G^{-1}(p)$.
+---
+**Il verso.** Se $f_1$ è $f_0$ spostata a destra, per esempio due campane, il rapporto cresce con $t$, e $t$ grande corrisponde a $p$ piccolo.
+@ **The direction.** If $f_1$ is $f_0$ shifted to the right, for example two bells, the ratio increases with $t$, and large $t$ corresponds to small $p$.
+---
+**L'istogramma.** Un pavimento piatto, alto quanto $700$ valori sparsi in modo uniforme, più una cima vicino a zero. L'altezza del pavimento permette di stimare quante ipotesi nulle sono vere.
+@ **The histogram.** A flat floor, as high as $700$ values spread uniformly, plus a peak near zero. The height of the floor allows us to estimate how many null hypotheses are true.
+:::
+
+# domande
+::: domanda Perché sorteggiare ¦ Why draw lots
+Nel confronto fra piante, perché il concime va assegnato per sorteggio?
+@ In the comparison between plants, why must the fertiliser be assigned by lot?
+( ) Per avere due gruppi identici. | Il sorteggio produce gruppi diversi, con differenze governate da una legge nota.
+@ To have two identical groups. | The draw produces different groups, with differences governed by a known law.
+(x) Perché sotto l'ipotesi nulla rende equiprobabili tutte le divisioni, e quindi calcolabile $p$. | E protegge dalle differenze a cui nessuno ha pensato.
+@ Because under the null hypothesis it makes all the divisions equally probable, and therefore $p$ calculable. | And it protects against the differences nobody has thought of.
+( ) Perché serve a nascondere il trattamento a chi misura. | È un'altra precauzione, utile anch'essa, che si ottiene con le etichette coperte.
+@ Because it serves to hide the treatment from whoever measures. | It is another precaution, also useful, which is obtained with covered labels.
+:::
+::: domanda Due studi, due p ¦ Two studies, two p-values
+Lo studio A ha $p=0{,}04$, lo studio B $p=0{,}06$, sulla stessa cura e con stime simili. Che cosa si conclude?
+@ Study A has $p=0.04$, study B $p=0.06$, on the same treatment and with similar estimates. What do we conclude?
+( ) A conferma la cura e B la smentisce. | La differenza fra i due è minima; la soglia la ingigantisce.
+@ A confirms the treatment and B refutes it. | The difference between the two is minimal; the threshold magnifies it.
+(x) I due studi dicono quasi la stessa cosa, e insieme pesano di più. | Conviene unire le stime, come con i margini d'errore.
+@ The two studies say almost the same thing, and together they weigh more. | It is best to join the estimates, as with margins of error.
+( ) B ha usato meno dati. | Possibile, ma dai soli $p$ è impossibile saperlo.
+@ B used fewer data. | Possible, but from the $p$ alone it is impossible to know.
+:::
+::: domanda Una sorpresa di troppo ¦ One surprise too many
+Un quotidiano scrive: «Risultato significativo: la probabilità che sia dovuto al caso è del $2\%$». Come va corretta la frase?
+@ A newspaper writes: “Significant result: the probability that it is due to chance is $2\%$”. How should the sentence be corrected?
+( ) «La cura funziona nel $98\%$ dei pazienti.» | Confonde la prova con l'efficacia.
+@ “The treatment works in $98\%$ of patients.” | It confuses the evidence with the effectiveness.
+(x) «Se ci fosse soltanto il caso, un risultato così estremo capiterebbe $2$ volte su $100$.» | La condizione «se» è la parte che manca.
+@ “If there were only chance, a result this extreme would happen $2$ times in $100$.” | The condition “if” is the missing part.
+( ) «La probabilità che la cura funzioni è del $98\%$.» | È lo stesso scambio, visto dall'altra parte.
+@ “The probability that the treatment works is $98\%$.” | It is the same exchange, seen from the other side.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un test mette alla prova un mondo senza effetto e chiede quanto i dati vi sarebbero strani.
+@ A test puts to the proof a world without effect and asks how strange the data would be in it.
+- $p$ è una probabilità dei dati, calcolata supponendo vera l'ipotesi nulla.
+@ $p$ is a probability of the data, calculated supposing the null hypothesis true.
+- Con un sorteggio, rimescolare le etichette dà $p$ senza altre ipotesi.
+@ With a draw, shuffling the labels gives $p$ without other hypotheses.
+- Significativo vuol dire difficile da attribuire al caso; quanto conti lo dice l'intervallo.
+@ Significant means hard to attribute to chance; how much it matters is told by the interval.
+:::
+**Prima di questa lezione**: [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
+@ **Before this lesson**: [Reading a margin of error](unit:intervalli-di-confidenza-4).
+**Dopo questa lezione**: [Errori di due specie](unit:test-di-ipotesi-2).
+@ **After this lesson**: [Errors of two kinds](unit:test-di-ipotesi-2).
+**Per approfondire**: R. A. Fisher, *The Design of Experiments*, il capitolo 2; R. L. Wasserstein e N. A. Lazar, «The ASA Statement on p-Values», *The American Statistician*, 2016.
+@ **Further reading**: R. A. Fisher, *The Design of Experiments*, chapter 2; R. L. Wasserstein and N. A. Lazar, “The ASA Statement on p-Values”, *The American Statistician*, 2016.

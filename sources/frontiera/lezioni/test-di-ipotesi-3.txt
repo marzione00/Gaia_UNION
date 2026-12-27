@@ -1,0 +1,271 @@
+unit: test-di-ipotesi-3
+titolo: Quale test per quali dati ¦ Which test for which data
+sottotitolo: Misure, coppie e conteggi: la domanda sceglie il calcolo ¦ Measurements, pairs and counts: the question chooses the calculation
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Le classi del Titanic ¦ The classes of the Titanic
+Nel naufragio del Titanic si salvarono $203$ passeggeri di prima classe su $325$, $118$ di seconda su $285$, $178$ di terza su $706$, e $212$ membri dell'equipaggio su $885$. In tutto $711$ su $2201$, il $32\%$. Differenze così possono uscire per caso, se la classe non contava?
+@ In the sinking of the Titanic $203$ first-class passengers out of $325$ were saved, $118$ in second out of $285$, $178$ in third out of $706$, and $212$ members of the crew out of $885$. In all $711$ out of $2201$, $32\%$. Can differences like these come out by chance, if class did not count?
+:::
+Qui mancano le medie e le deviazioni: ci sono persone contate in caselle. Il ragionamento è lo stesso di sempre, si immagina un mondo in cui la classe è irrilevante e si misura la distanza. Cambia il modo di misurarla, che dipende dal tipo di dati e dalla domanda.
+@ Here means and standard deviations are missing: there are people counted in boxes. The reasoning is the same as ever, we imagine a world in which class is irrelevant and measure the distance. What changes is the way of measuring it, which depends on the type of data and on the question.
+
+# idea
+::: idea Visti e attesi ¦ Seen and expected
+Se la classe fosse irrilevante, ogni riga avrebbe la quota generale, il $32\%$. In prima classe ci si aspetterebbero $105$ salvati, e furono $203$. Per ogni casella si confrontano il numero **visto** e quello **atteso**. Uno scarto di $98$ pesa molto quando se ne attendevano $105$, peserebbe poco quando se ne attendevano diecimila: per questo lo scarto al quadrato si divide per l'atteso.
+@ If class were irrelevant, every row would have the overall share, $32\%$. In first class we would expect $105$ saved, and there were $203$. For every box we compare the **seen** number and the **expected** one. A deviation of $98$ weighs a lot when $105$ were expected, it would weigh little when ten thousand were expected: this is why the squared deviation is divided by the expected.
+:::
+È il modo in cui un barista si accorge che un tavolo ha preso i cornetti degli altri: sa quanti ne ordina di solito una mattina, e guarda dove il conto si allontana dal solito.
+@ It is the way a barista realises that one table has taken the others' croissants: he knows how many a morning usually orders, and looks at where the count moves away from the usual.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il barista confronta con le mattine passate. Qui l'atteso si calcola dai totali della stessa tabella, supponendo soltanto che righe e colonne siano indipendenti.
+@ The barista compares with past mornings. Here the expected is calculated from the totals of the same table, supposing only that rows and columns are independent.
+- Il barista scopre anche chi è stato. Il test dice che le quote sono diverse; per sapere dove e perché bisogna guardare le caselle e la storia.
+@ The barista also discovers who it was. The test says that the shares are different; to know where and why we must look at the boxes and at the story.
+
+# esperimento
+::: previsione Le stesse quote, più persone ¦ The same shares, more people
+Una cura funziona in $30$ pazienti su $50$, un'altra in $18$ su $50$. In uno studio più grande $300$ su $500$ e $180$ su $500$. Le quote sono identiche. Che cosa fa la distanza $\chi^2$?
+@ One treatment works in $30$ patients out of $50$, another in $18$ out of $50$. In a larger study $300$ out of $500$ and $180$ out of $500$. The shares are identical. What does the distance $\chi^2$ do?
+( ) Resta uguale: contano le quote.
+@ It stays the same: the shares count.
+(x) Diventa dieci volte più grande.
+@ It becomes ten times larger.
+( ) Diventa cento volte più grande.
+@ It becomes a hundred times larger.
+( ) Diminuisce, perché l'errore è più piccolo.
+@ It decreases, because the error is smaller.
+>>> esito
+Passa da $5{,}8$ a $57{,}7$. Ogni scarto è dieci volte più grande, il suo quadrato cento volte, l'atteso dieci. La distanza misura quanto il risultato è difficile da attribuire al caso, e con più dati la stessa differenza lo diventa di più. La grandezza dell'effetto si legge nelle quote.
+@ It passes from $5.8$ to $57.7$. Each deviation is ten times larger, its square a hundred times, the expected ten. The distance measures how hard the result is to attribute to chance, and with more data the same difference becomes harder. The size of the effect is read in the shares.
+:::
+::: laboratorio verifica
+{"vista":"conteggi","scelte":[{"nome":"⟦Il Titanic, per classe¦The Titanic, by class⟧","righe":["⟦prima classe¦first class⟧","⟦seconda classe¦second class⟧","⟦terza classe¦third class⟧","⟦equipaggio¦crew⟧"],"colonne":["⟦salvati¦saved⟧","⟦morti¦died⟧"],"T":[[203,122],[118,167],[178,528],[212,673]]},{"nome":"⟦Due cure¦Two treatments⟧","righe":["⟦cura A¦treatment A⟧","⟦cura B¦treatment B⟧"],"colonne":["⟦guariti¦recovered⟧","⟦malati¦still ill⟧"],"T":[[30,20],[18,32]]}],"mostra":"visti","volte":1}
+---
+Passa dai conteggi visti agli attesi, poi ai contributi. Sul Titanic quale casella pesa di più? Con le due cure cambia il numero dei dati a parità di quote, e trova quando la differenza smette di essere convincente.
+@ Go from the seen counts to the expected ones, then to the contributions. On the Titanic which box weighs the most? With the two treatments change the number of data keeping the shares, and find when the difference stops being convincing.
+:::
+Quasi metà della distanza totale, $91{,}5$ su $190{,}4$, viene da una sola casella: i salvati di prima classe. Un mondo in cui la classe è irrilevante darebbe di solito una distanza attorno a $3$.
+@ Almost half of the total distance, $91.5$ out of $190.4$, comes from a single box: those saved in first class. A world in which class is irrelevant would usually give a distance of around $3$.
+
+# formalismo
+::: definizione Il test chi quadro ¦ The chi-square test
+In una tabella con $r$ righe e $c$ colonne, sia $O$ il conteggio visto in una casella ed $E=\tfrac{\text{totale riga}\,\times\,\text{totale colonna}}{\text{totale}}$ quello atteso se righe e colonne sono indipendenti. La statistica è $\chi^2=\sum\tfrac{(O-E)^2}E$. Con attesi abbastanza grandi, almeno $5$ quasi ovunque, segue la legge chi quadro con $(r-1)(c-1)$ gradi di libertà.
+@ In a table with $r$ rows and $c$ columns, let $O$ be the count seen in a box and $E=\tfrac{\text{row total}\,\times\,\text{column total}}{\text{total}}$ the one expected if rows and columns are independent. The statistic is $\chi^2=\sum\tfrac{(O-E)^2}E$. With expected counts large enough, at least $5$ almost everywhere, it follows the chi-square law with $(r-1)(c-1)$ degrees of freedom.
+:::
+::: lettura Quote per classe ¦ Shares by class
+{{fig:quoteclassi}}
+---
+$$\frac{(\parte{o}{203}-\parte{t}{105{,}0})^2}{\parte{t}{105{,}0}}\approx 91{,}5$$
+[o] $O$ : i salvati visti; le quote vanno dal $62\%$ al $24\%$
+@ the saved seen; the shares go from $62\%$ to $24\%$
+[t] $E=\tfrac{325\cdot 711}{2201}$ : i salvati attesi in prima classe se tutti avessero avuto la quota comune, $32\%$
+@ the saved expected in first class if all had had the common share, $32\%$
+:::
+La stessa somma confronta i conteggi con una legge dichiarata in anticipo: è il test di **adattamento**, con $E=nq_j$ e $k-1$ gradi per $k$ categorie. Quando i conteggi attesi sono piccoli si usa il test **esatto di Fisher**, quello delle tazze di tè.
+@ The same sum compares the counts with a law declared in advance: it is the **goodness of fit** test, with $E=nq_j$ and $k-1$ degrees for $k$ categories. When the expected counts are small we use **Fisher's exact** test, that of the cups of tea.
+| La domanda | I dati | Il test |
+@ | The question | The data | The test |
+|---|---|---|
+| una media è uguale a un valore? | misure | Student su un campione |
+@ | does a mean equal a value? | measurements | one-sample Student |
+| due condizioni sulle stesse unità? | coppie | Student sulle differenze |
+@ | two conditions on the same units? | pairs | Student on the differences |
+| due gruppi separati? | misure | Student nella forma di Welch |
+@ | two separate groups? | measurements | Student in Welch's form |
+| più di due gruppi? | misure | [analisi della varianza](unit:anova-e-test-non-parametrici-1) |
+@ | more than two groups? | measurements | [analysis of variance](unit:anova-e-test-non-parametrici-1) |
+| due caratteri sono legati? | conteggi | chi quadro, o Fisher |
+@ | are two attributes linked? | counts | chi-square, or Fisher |
+| i conteggi seguono una legge? | conteggi | chi quadro di adattamento |
+@ | do the counts follow a law? | counts | chi-square goodness of fit |
+| conta soltanto l'ordine? | ranghi | [test sui ranghi](unit:anova-e-test-non-parametrici-4) |
+@ | does only the order count? | ranks | [rank tests](unit:anova-e-test-non-parametrici-4) |
+Valori oltre i quali il chi quadro è significativo al $5\%$: $3{,}84$ con un grado, $5{,}99$ con due, $7{,}81$ con tre, $11{,}07$ con cinque.
+@ Values beyond which the chi-square is significant at $5\%$: $3.84$ with one degree, $5.99$ with two, $7.81$ with three, $11.07$ with five.
+::: approfondimento Piselli troppo perfetti ¦ Peas too perfect
+In uno dei suoi incroci Gregor Mendel contò $315$ piselli lisci e gialli, $108$ lisci e verdi, $101$ rugosi e gialli, $32$ rugosi e verdi. La sua teoria prevedeva $9:3:3:1$, e la distanza è $0{,}47$ con tre gradi: un accordo splendido. Nel $1936$ Ronald Fisher sommò le distanze di tutti gli esperimenti di Mendel e trovò circa $42$ con $84$ gradi di libertà. Dati genuini danno di solito una distanza vicina al numero dei gradi; un accordo così buono capita meno di una volta su diecimila. Forse un assistente sapeva che cosa ci si aspettava, forse gli esperimenti si fermavano quando i conti tornavano. La discussione dura da allora. La teoria di Mendel è giusta, e i suoi numeri sono un po' troppo belli.
+@ In one of his crosses Gregor Mendel counted $315$ round and yellow peas, $108$ round and green, $101$ wrinkled and yellow, $32$ wrinkled and green. His theory predicted $9:3:3:1$, and the distance is $0.47$ with three degrees: a splendid agreement. In $1936$ Ronald Fisher added up the distances of all Mendel's experiments and found about $42$ with $84$ degrees of freedom. Genuine data usually give a distance close to the number of degrees; an agreement this good happens less than once in ten thousand times. Perhaps an assistant knew what was expected, perhaps the experiments stopped when the sums came out right. The discussion has lasted ever since. Mendel's theory is right, and his numbers are slightly too good.
+:::
+
+# dimostrazione
+**Due categorie.** Con $n$ prove e quote dichiarate $q$ e $1-q$, sia $X$ il conteggio della prima. Il secondo scarto è l'opposto del primo, quindi
+@ **Two categories.** With $n$ trials and declared shares $q$ and $1-q$, let $X$ be the count of the first. The second deviation is the opposite of the first, so
+= $$\chi^2=\frac{(X-nq)^2}{nq}+\frac{(X-nq)^2}{n(1-q)}=\frac{(X-nq)^2}{nq(1-q)}=Z^2,$$
+il quadrato di una binomiale standardizzata. Per il teorema limite centrale $Z$ è quasi normale, e $Z^2$ ha legge chi quadro con un grado: due caselle, un solo scarto libero. $\square$
+@ the square of a standardised binomial. By the central limit theorem $Z$ is almost normal, and $Z^2$ has a chi-square law with one degree: two boxes, a single free deviation. $\square$
+**I gradi di una tabella.** Gli scarti $O-E$ hanno somma zero in ogni riga e in ogni colonna. Scelti liberamente quelli di $r-1$ righe e $c-1$ colonne, gli altri sono obbligati: restano $(r-1)(c-1)$ direzioni. Per una tabella $2\times2$ ne resta una, e $\chi^2$ è il quadrato della differenza fra le due quote divisa per il suo errore standard, calcolato con la quota comune. $\square$
+@ **The degrees of a table.** The deviations $O-E$ add up to zero in every row and in every column. Once those of $r-1$ rows and $c-1$ columns are chosen freely, the others are forced: $(r-1)(c-1)$ directions remain. For a $2\times2$ table one remains, and $\chi^2$ is the square of the difference between the two shares divided by its standard error, calculated with the common share. $\square$
+
+# esempi
+::: esempio Il mais di Darwin ¦ Darwin's maize
+Darwin coltivò quindici coppie di piantine di mais nello stesso vaso: una nata da incrocio, una da autofecondazione. Le differenze di altezza, in pollici, hanno media $2{,}62$ e deviazione $4{,}72$; tredici su quindici sono positive. L'incrocio dà piante più alte?
+@ Darwin grew fifteen pairs of maize seedlings in the same pot: one born of crossing, one of self-fertilisation. The differences in height, in inches, have mean $2.62$ and standard deviation $4.72$; thirteen out of fifteen are positive. Does crossing give taller plants?
+**Il test.** Sono coppie: Student sulle differenze. $t=\tfrac{2{,}62}{4{,}72/\sqrt{15}}\approx 2{,}15$ con $14$ gradi, $p\approx 0{,}050$.
+@ **The test.** They are pairs: Student on the differences. $t=\tfrac{2.62}{4.72/\sqrt{15}}\approx 2.15$ with $14$ degrees, $p\approx 0.050$.
+**Soltanto i segni.** Se l'incrocio fosse irrilevante ogni differenza sarebbe positiva con probabilità $\tfrac12$. Almeno $13$ su $15$, o al massimo $2$: $p=\tfrac{2\cdot 121}{32768}\approx 0{,}0074$.
+@ **Only the signs.** If crossing were irrelevant every difference would be positive with probability $\tfrac12$. At least $13$ out of $15$, or at most $2$: $p=\tfrac{2\cdot 121}{32768}\approx 0.0074$.
+**La lettura.** I due test danno pesi diversi alle due coppie in cui la pianta autofecondata è molto più alta. Il primo le sente in pieno, il secondo conta due segni meno. Quale usare si decide prima, pensando a quanto sono plausibili valori lontani.
+@ **The reading.** The two tests give different weights to the two pairs in which the self-fertilised plant is much taller. The first feels them fully, the second counts two minus signs. Which to use is decided beforehand, thinking about how plausible far values are.
+:::
+::: esempio Coppie o gruppi? ¦ Pairs or groups?
+Quattro situazioni: (a) pressione di venti persone prima e dopo una cura; (b) stipendi di trenta tecnici e quaranta impiegati; (c) voti di due correttori sugli stessi compiti; (d) durata di pile di due marche. Quale test per ognuna?
+@ Four situations: (a) blood pressure of twenty people before and after a treatment; (b) salaries of thirty technicians and forty clerks; (c) marks of two examiners on the same papers; (d) duration of batteries of two brands. Which test for each?
+**Coppie.** (a) e (c): ogni numero del primo gruppo ha un compagno naturale nel secondo.
+@ **Pairs.** (a) and (c): every number of the first group has a natural partner in the second.
+**Gruppi.** (b) e (d): scambiare l'ordine in un gruppo non cambia niente. Gli stipendi sono anche molto asimmetrici, e conviene passare ai logaritmi o ai ranghi.
+@ **Groups.** (b) and (d): changing the order within a group changes nothing. Salaries are also very asymmetric, and it is better to switch to logarithms or to ranks.
+:::
+Il programma calcola la tabella del Titanic e l'adattamento dei piselli.
+@ The program calculates the Titanic table and the fit of the peas.
+```python Visti e attesi ¦ Seen and expected
+⟦classi¦classes⟧ = {"⟦prima¦first⟧": (203, 122), "⟦seconda¦second⟧": (118, 167),
+          "⟦terza¦third⟧": (178, 528), "⟦equipaggio¦crew⟧": (212, 673)}
+⟦colonne¦columns⟧ = [sum(r[j] for r in ⟦classi¦classes⟧.values()) for j in (0, 1)]
+⟦totale¦total⟧ = sum(⟦colonne¦columns⟧)
+⟦distanza¦distance⟧ = 0
+for ⟦nome¦name⟧, r in ⟦classi¦classes⟧.items():
+    ⟦attesi¦expected⟧ = [sum(r) * c / ⟦totale¦total⟧ for c in ⟦colonne¦columns⟧]
+    ⟦parti¦parts⟧ = [(o - e) ** 2 / e for o, e in zip(r, ⟦attesi¦expected⟧)]
+    ⟦distanza¦distance⟧ += sum(⟦parti¦parts⟧)
+    print(f"{⟦nome¦name⟧:11} {r[0]:4} {⟦attesi¦expected⟧[0]:6.1f} {⟦parti¦parts⟧[0]:6.1f}")
+print("⟦chi quadro¦chi-square⟧", f"{⟦distanza¦distance⟧:.1f}")
+
+⟦piselli¦peas⟧ = [315, 108, 101, 32]
+⟦attesi¦expected⟧ = [q * sum(⟦piselli¦peas⟧) / 16 for q in (9, 3, 3, 1)]
+print("⟦piselli¦peas⟧", ⟦attesi¦expected⟧, f"{sum((o - e) ** 2 / e for o, e in zip(⟦piselli¦peas⟧, ⟦attesi¦expected⟧)):.2f}")
+>>> uscita
+⟦prima        203  105.0   91.5¦first        203  105.0   91.5⟧
+⟦seconda      118   92.1    7.3¦second       118   92.1    7.3⟧
+⟦terza        178  228.1   11.0¦third        178  228.1   11.0⟧
+⟦equipaggio   212  285.9   19.1¦crew         212  285.9   19.1⟧
+⟦chi quadro 190.4¦chi-square 190.4⟧
+⟦piselli [312.75, 104.25, 104.25, 34.75] 0.47¦peas [312.75, 104.25, 104.25, 34.75] 0.47⟧
+```
+Per ogni classe si leggono i salvati visti, quelli attesi e il contributo della casella.
+@ For each class we read the saved seen, those expected and the contribution of the box.
+
+# errori
+::: errore Mettere percentuali nella tabella ¦ Putting percentages in the table
+Il chi quadro lavora sui conteggi. Con percentuali al loro posto si finge di avere sempre cento osservazioni, e il risultato perde significato.
+@ The chi-square works on counts. With percentages in their place we pretend to have always a hundred observations, and the result loses meaning.
+:::
+::: errore Contare la stessa persona due volte ¦ Counting the same person twice
+Ogni unità deve stare in una casella sola. Se venti persone assaggiano entrambe le bibite, quaranta risposte in tabella violano l'indipendenza: si lavora sulle coppie.
+@ Every unit must be in one box only. If twenty people taste both drinks, forty answers in the table violate independence: we work on the pairs.
+:::
+::: errore Leggere una causa in una tabella ¦ Reading a cause in a table
+La terza classe aveva anche più uomini, cabine più lontane dai ponti e regole diverse. Il test esclude il caso; le spiegazioni si confrontano con altri dati.
+@ Third class also had more men, cabins farther from the decks and different rules. The test excludes chance; the explanations are compared with other data.
+:::
+
+# esercizi
+::: esercizio Un dado ¦ A die [base]
+In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con $11{,}07$. Il dado è sospetto?
+@ In $60$ throws a die gives $12,8,10,14,6,10$. Calculate $\chi^2$ and compare it with $11.07$. Is the die suspicious?
+>>> soluzione
+**Gli attesi.** Dieci per faccia.
+@ **The expected.** Ten per face.
+---
+**La distanza.** $\tfrac{4+4+0+16+16+0}{10}=4$, con cinque gradi: del tutto ordinaria.
+@ **The distance.** $\tfrac{4+4+0+16+16+0}{10}=4$, with five degrees: entirely ordinary.
+:::
+::: esercizio Scegliere ¦ Choosing [base]
+Quale test per: (a) il giorno della settimana influisce sul numero di incidenti, con sette conteggi; (b) la statura media di un campione è $175$; (c) fumatori e non fumatori per classe di età; (d) lo stesso esercizio svolto con la mano destra e con la sinistra?
+@ Which test for: (a) whether the day of the week affects the number of accidents, with seven counts; (b) whether the mean height of a sample is $175$; (c) smokers and non-smokers by age group; (d) the same exercise done with the right hand and with the left?
+>>> soluzione
+**Le risposte.** (a) Adattamento a quote uguali, sei gradi. (b) Student su un campione. (c) Chi quadro di una tabella. (d) Student sulle differenze.
+@ **The answers.** (a) Goodness of fit to equal shares, six degrees. (b) One-sample Student. (c) Chi-square of a table. (d) Student on the differences.
+:::
+::: esercizio Due cure ¦ Two treatments [medio]
+Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z$ della differenza fra le quote con quota comune $0{,}48$. Verifica che $z^2=\chi^2$.
+@ For the table $30,20$ and $18,32$ calculate the expected counts, $\chi^2$ and the $z$ statistic of the difference between the shares with common share $0.48$. Check that $z^2=\chi^2$.
+>>> soluzione
+**Gli attesi.** $24$ e $26$ in entrambe le righe; ogni scarto vale $6$.
+@ **The expected.** $24$ and $26$ in both rows; every deviation is $6$.
+---
+**La distanza.** $2\cdot\tfrac{36}{24}+2\cdot\tfrac{36}{26}\approx 5{,}77$, oltre $3{,}84$: $p\approx 0{,}016$.
+@ **The distance.** $2\cdot\tfrac{36}{24}+2\cdot\tfrac{36}{26}\approx 5.77$, beyond $3.84$: $p\approx 0.016$.
+---
+**La differenza.** $z=\tfrac{0{,}60-0{,}36}{\sqrt{0{,}48\cdot 0{,}52\cdot\frac2{50}}}=\tfrac{0{,}24}{0{,}0999}\approx 2{,}40$, e $2{,}40^2\approx 5{,}77$.
+@ **The difference.** $z=\tfrac{0.60-0.36}{\sqrt{0.48\cdot 0.52\cdot\frac2{50}}}=\tfrac{0.24}{0.0999}\approx 2.40$, and $2.40^2\approx 5.77$.
+:::
+::: esercizio Una misura che non cresce con i dati ¦ A measure that does not grow with the data [medio]
+Per le tabelle $2\times2$ si usa $V=\sqrt{\tfrac{\chi^2}n}$. Calcolalo per le due cure, con cento e con mille pazienti. Che cosa misura? Perché accanto a $p$ conviene sempre dare anche le quote?
+@ For $2\times2$ tables we use $V=\sqrt{\tfrac{\chi^2}n}$. Calculate it for the two treatments, with a hundred and with a thousand patients. What does it measure? Why is it always better to give the shares beside $p$?
+>>> soluzione
+**I valori.** $\sqrt{\tfrac{5{,}77}{100}}\approx 0{,}24$ e $\sqrt{\tfrac{57{,}7}{1000}}\approx 0{,}24$: uguali.
+@ **The values.** $\sqrt{\tfrac{5.77}{100}}\approx 0.24$ and $\sqrt{\tfrac{57.7}{1000}}\approx 0.24$: equal.
+---
+**Il significato.** Misura la forza del legame, da $0$ a $1$, senza il numero dei dati.
+@ **The meaning.** It measures the strength of the link, from $0$ to $1$, without the number of data.
+---
+**Le quote.** $60\%$ contro $36\%$ dice al medico ciò che gli serve. $p$ dice soltanto quanto è difficile dare la colpa al caso.
+@ **The shares.** $60\%$ against $36\%$ tells the doctor what is needed. $p$ only says how hard it is to blame chance.
+:::
+::: esercizio Conteggi piccoli ¦ Small counts [avanzato]
+In uno studio minuscolo guariscono $5$ trattati su $6$ e $1$ controllo su $6$. Calcola $\chi^2$ e poi il $p$ esatto a due versi, come per dodici tazze di tè. Perché i due risultati differiscono?
+@ In a tiny study $5$ treated out of $6$ and $1$ control out of $6$ recover. Calculate $\chi^2$ and then the exact two-sided $p$, as for twelve cups of tea. Why do the two results differ?
+>>> soluzione
+**Il chi quadro.** Gli attesi sono tutti $3$, gli scarti $2$: $4\cdot\tfrac43\approx 5{,}33$, che darebbe $p\approx 0{,}021$.
+@ **The chi-square.** The expected are all $3$, the deviations $2$: $4\cdot\tfrac43\approx 5.33$, which would give $p\approx 0.021$.
+---
+**L'esatto.** Con sei guariti in tutto, le scelte sono $924$; almeno cinque fra i trattati: $36+1$. Con l'altra coda $\tfrac{74}{924}\approx 0{,}080$.
+@ **The exact one.** With six recovered in all, the choices are $924$; at least five among the treated: $36+1$. With the other tail $\tfrac{74}{924}\approx 0.080$.
+---
+**Il motivo.** La distanza può assumere soltanto quattro valori diversi, e la curva liscia del chi quadro è una pessima approssimazione. Con attesi sotto $5$ si conta esattamente.
+@ **The reason.** The distance can take only four different values, and the smooth curve of the chi-square is a very bad approximation. With expected counts under $5$ we count exactly.
+:::
+
+# domande
+::: domanda Un chi quadro vicino a zero ¦ A chi-square close to zero
+Una tabella con quattro gradi di libertà dà $\chi^2=0{,}02$. Che cosa suggerisce?
+@ A table with four degrees of freedom gives $\chi^2=0.02$. What does it suggest?
+(x) Un accordo quasi troppo buono, da controllare. | Il caso produce di solito distanze vicine a quattro.
+@ An agreement almost too good, to be checked. | Chance usually produces distances close to four.
+( ) Che righe e colonne sono certamente indipendenti. | L'indipendenza è compatibile; la certezza manca.
+@ That rows and columns are certainly independent. | Independence is compatible; certainty is missing.
+( ) Che c'è un errore di segno. | La statistica è una somma di quadrati.
+@ That there is a sign error. | The statistic is a sum of squares.
+:::
+::: domanda Quale atteso ¦ Which expected count
+In una tabella una riga ha totale $80$, una colonna $30$, e il totale generale è $240$. Quanto è atteso nella casella comune?
+@ In a table one row has total $80$, one column $30$, and the grand total is $240$. How many are expected in the common box?
+( ) $55$ | È la media dei due totali, priva di significato qui.
+@ $55$ | It is the mean of the two totals, meaningless here.
+(x) $10$ | $\tfrac{80\cdot 30}{240}$: la riga è un terzo del totale, e un terzo di $30$ è $10$.
+@ $10$ | $\tfrac{80\cdot 30}{240}$: the row is a third of the total, and a third of $30$ is $10$.
+( ) $30$ | Lo sarebbe se tutta la colonna stesse in quella riga.
+@ $30$ | It would be if the whole column were in that row.
+:::
+::: domanda Prima e dopo ¦ Before and after
+Quaranta persone si pesano prima e dopo un mese di camminate. Un collega usa il test per due gruppi separati. Che cosa succede?
+@ Forty people are weighed before and after a month of walking. A colleague uses the test for two separate groups. What happens?
+(x) Probabilmente perde l'effetto, coperto dalla varietà dei pesi fra persone. | Dentro ogni persona quella varietà si cancella.
+@ He probably loses the effect, covered by the variety of weights between people. | Within each person that variety cancels out.
+( ) Ottiene lo stesso risultato, perché le medie sono le stesse. | La differenza è uguale, l'errore standard no.
+@ He gets the same result, because the means are the same. | The difference is equal, the standard error is different.
+( ) Ottiene troppi falsi allarmi. | Di solito accade l'opposto: l'errore standard è sovrastimato.
+@ He gets too many false alarms. | Usually the opposite happens: the standard error is overestimated.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Prima la domanda e il tipo di dati, poi il test: misure, coppie, conteggi, ranghi.
+@ First the question and the type of data, then the test: measurements, pairs, counts, ranks.
+- Il chi quadro somma gli scarti al quadrato fra visti e attesi, divisi per gli attesi.
+@ The chi-square adds the squared deviations between seen and expected, divided by the expected.
+- La distanza cresce con i dati; la forza del legame si legge nelle quote.
+@ The distance grows with the data; the strength of the link is read in the shares.
+- Con conteggi attesi piccoli si usa il calcolo esatto.
+@ With small expected counts we use the exact calculation.
+:::
+**Prima di questa lezione**: [Errori di due specie](unit:test-di-ipotesi-2).
+@ **Before this lesson**: [Errors of two kinds](unit:test-di-ipotesi-2).
+**Dopo questa lezione**: [Molti test, molte trappole](unit:test-di-ipotesi-4).
+@ **After this lesson**: [Many tests, many traps](unit:test-di-ipotesi-4).
+**Per approfondire**: R. A. Fisher, «Has Mendel's Work Been Rediscovered?», *Annals of Science*, 1936; R. J. M. Dawson, «The “Unusual Episode” Data Revisited», *Journal of Statistics Education*, 1995.
+@ **Further reading**: R. A. Fisher, “Has Mendel's Work Been Rediscovered?”, *Annals of Science*, 1936; R. J. M. Dawson, “The ‘Unusual Episode’ Data Revisited”, *Journal of Statistics Education*, 1995.

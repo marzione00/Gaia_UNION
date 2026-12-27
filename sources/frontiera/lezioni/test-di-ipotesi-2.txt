@@ -1,0 +1,279 @@
+unit: test-di-ipotesi-2
+titolo: Errori di due specie ¦ Errors of two kinds
+sottotitolo: Falsi allarmi, effetti mancati e quanti dati servono per vedere ¦ False alarms, missed effects and how many data are needed to see
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il rilevatore di fumo ¦ The smoke detector
+Un rilevatore di fumo molto sensibile suona ogni volta che tosti il pane. Uno poco sensibile ti lascia dormire anche quando brucia la cucina. Entrambi sbagliano, in due modi diversi, e abbassare un errore alza l'altro. Come si sceglie il punto in cui farlo scattare?
+@ A very sensitive smoke detector sounds every time you toast bread. A less sensitive one lets you sleep even when the kitchen is on fire. Both are wrong, in two different ways, and lowering one error raises the other. How do we choose the point at which it should go off?
+:::
+Un test ha la stessa scelta da fare. La soglia su $p$ controlla i falsi allarmi. Dei fuochi mancati la lezione precedente ha detto poco, e la maggior parte degli esperimenti troppo piccoli nasce da questa dimenticanza.
+@ A test has the same choice to make. The threshold on $p$ controls the false alarms. Of the missed fires the previous lesson said little, and most experiments that are too small are born of this omission.
+
+# idea
+::: idea Due mondi e una riga ¦ Two worlds and one line
+Si immaginano due mondi. Nel primo l'effetto manca, nel secondo c'è, di una certa grandezza. In ognuno la statistica del test ha la sua campana. La soglia è una riga verticale che le taglia entrambe: a destra si dichiara l'effetto, a sinistra si tace. L'area del primo mondo a destra della riga sono i **falsi allarmi**; l'area del secondo a sinistra sono gli **effetti mancati**.
+@ We imagine two worlds. In the first the effect is absent, in the second it is there, of a certain size. In each the test statistic has its own bell. The threshold is a vertical line that cuts both: to the right we declare the effect, to the left we are silent. The area of the first world to the right of the line is the **false alarms**; the area of the second to the left is the **missed effects**.
+:::
+Spostare la riga trasforma un errore nell'altro. Per ridurli insieme bisogna separare le due campane, e questo lo fanno soltanto più dati, misure più precise o un effetto più grande.
+@ Moving the line turns one error into the other. To reduce both together the two bells must be separated, and only more data, more precise measurements or a larger effect do this.
+Con un telescopio accade lo stesso: per vedere una stella debole serve un'apertura maggiore. Alzare il contrasto dell'immagine fa comparire anche stelle che non ci sono.
+@ With a telescope the same happens: to see a faint star a larger aperture is needed. Raising the contrast of the image also makes stars appear that are not there.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'astronomo può tornare a guardare lo stesso punto. Un esperimento concluso senza risultato spesso resta l'ultimo.
+@ The astronomer can go back and look at the same point. An experiment that ended without a result often remains the last.
+- La luminosità minima di un telescopio è scritta nel manuale. Quella di un esperimento va calcolata prima, da chi lo progetta.
+@ The minimum brightness of a telescope is written in the manual. That of an experiment must be calculated beforehand, by whoever designs it.
+
+# esperimento
+::: previsione Un esperimento di taglia comune ¦ An experiment of common size
+Venti osservazioni, soglia $0{,}05$, e un effetto vero di mezza deviazione standard, che chiunque noterebbe. Quante volte su cento il test se ne accorge?
+@ Twenty observations, threshold $0.05$, and a true effect of half a standard deviation, which anyone would notice. How many times out of a hundred does the test realise it?
+( ) $95$
+@ $95$
+( ) $80$
+@ $80$
+(x) Circa $60$.
+@ About $60$.
+( ) $5$
+@ $5$
+>>> esito
+Circa $61$. Il numero $95$ riguarda l'altro mondo, quello senza effetto. Con venti osservazioni e un effetto di $0{,}2$ deviazioni la frequenza scende a $15$ su cento: l'esperimento fallisce quasi sempre, anche se l'effetto esiste.
+@ About $61$. The number $95$ concerns the other world, the one without effect. With twenty observations and an effect of $0.2$ standard deviations the frequency falls to $15$ in a hundred: the experiment almost always fails, even though the effect exists.
+:::
+::: laboratorio verifica
+{"vista":"potenza","effetto":0.5,"n":20,"alfa":0.05,"code":2,"massimo":200}
+---
+Sposta la soglia dei falsi allarmi ammessi e guarda le due aree colorate. Poi lasciala a $5\%$ e aumenta le osservazioni finché l'effetto si vede $80$ volte su $100$. Ripeti con un effetto di $0{,}2$: quante ne servono?
+@ Move the threshold of the allowed false alarms and watch the two coloured areas. Then leave it at $5\%$ and increase the observations until the effect is seen $80$ times out of $100$. Repeat with an effect of $0.2$: how many are needed?
+:::
+Per vedere $80$ volte su $100$ un effetto di $0{,}5$ deviazioni servono $32$ osservazioni; per uno di $0{,}2$ ne servono $197$. Un effetto due volte e mezzo più piccolo costa sei volte tanto.
+@ To see an effect of $0.5$ standard deviations $80$ times out of $100$ we need $32$ observations; for one of $0.2$ we need $197$. An effect two and a half times smaller costs six times as much.
+
+# formalismo
+| | $H_0$ vera | $H_0$ falsa |
+@ | | $H_0$ true | $H_0$ false |
+|---|---|---|
+| **Si dichiara l'effetto** | falso allarme, $\alpha$ | scoperta, $1-\beta$ |
+@ | **The effect is declared** | false alarm, $\alpha$ | discovery, $1-\beta$ |
+| **Si tace** | silenzio giusto, $1-\alpha$ | effetto mancato, $\beta$ |
+@ | **We are silent** | right silence, $1-\alpha$ | missed effect, $\beta$ |
+::: definizione Livello e potenza ¦ Level and power
+Il **livello** $\alpha$ è la probabilità di dichiarare un effetto che manca, l'errore di **prima specie**. $\beta$ è la probabilità di tacere quando l'effetto c'è, l'errore di **seconda specie**. La **potenza** $1-\beta$ è la probabilità di accorgersi di un effetto di una data grandezza.
+@ The **level** $\alpha$ is the probability of declaring an effect that is absent, the error of the **first kind**. $\beta$ is the probability of being silent when the effect is there, the error of the **second kind**. The **power** $1-\beta$ is the probability of noticing an effect of a given size.
+:::
+L'effetto si misura in deviazioni standard: $\delta=\tfrac{\mu-\mu_0}\sigma$. Con $n$ osservazioni la statistica $z=\tfrac{\bar x-\mu_0}{\sigma/\sqrt n}$ è una campana centrata in $0$ nel primo mondo e in $\delta\sqrt n$ nel secondo.
+@ The effect is measured in standard deviations: $\delta=\tfrac{\mu-\mu_0}\sigma$. With $n$ observations the statistic $z=\tfrac{\bar x-\mu_0}{\sigma/\sqrt n}$ is a bell centred at $0$ in the first world and at $\delta\sqrt n$ in the second.
+::: lettura Una riga, due aree ¦ One line, two areas
+{{fig:duemondi}}
+---
+$$1-\parte{m}{\beta}\approx P\big(\parte{u}{Z+\delta\sqrt n}>\parte{s}{z_{\alpha/2}}\big)=\Phi\big(\parte{u}{\delta\sqrt n}-\parte{s}{z_{\alpha/2}}\big)$$
+[z] $Z$ : la statistica nel mondo senza effetto
+@ the statistic in the world without effect
+[u] $Z+\delta\sqrt n$ : nel mondo con l'effetto la campana si sposta
+@ in the world with the effect the bell moves
+[s] $z_{\alpha/2}=1{,}96$ : la soglia del test a due versi al $5\%$
+@ the threshold of the two-sided test at $5\%$
+[a] $\tfrac\alpha2$ : i falsi allarmi dal lato destro
+@ the false alarms on the right side
+[m] $\beta$ : gli effetti mancati
+@ the missed effects
+:::
+Per avere potenza $1-\beta$ la seconda campana deve stare $z_{\alpha/2}+z_\beta$ unità a destra della prima, quindi
+@ To have power $1-\beta$ the second bell must lie $z_{\alpha/2}+z_\beta$ units to the right of the first, so
+= $$n=\left(\frac{z_{\alpha/2}+z_\beta}\delta\right)^2.$$
+Con $\alpha=0{,}05$ e potenza $0{,}8$ il numeratore vale $1{,}96+0{,}84=2{,}80$, e $n\approx\tfrac{7{,}85}{\delta^2}$. Confrontando due gruppi, ognuno deve avere $\tfrac{15{,}7}{\delta^2}$ osservazioni, perché anche il secondo ha il suo errore.
+@ With $\alpha=0.05$ and power $0.8$ the numerator is $1.96+0.84=2.80$, and $n\approx\tfrac{7.85}{\delta^2}$. When comparing two groups, each must have $\tfrac{15.7}{\delta^2}$ observations, because the second also has its own error.
+| Effetto $\delta$ | Una media, potenza $80\%$ | Due gruppi, in ognuno |
+@ | Effect $\delta$ | One mean, power $80\%$ | Two groups, in each |
+|---|---|---|
+| $0{,}2$ | $197$ | $393$ |
+| $0{,}5$ | $32$ | $63$ |
+| $0{,}8$ | $13$ | $25$ |
+Quale soglia scegliere dipende da quanto costano i due errori. Un esame che precede un'operazione rischiosa vuole pochi falsi allarmi. Un primo controllo seguito da esami più precisi può permettersene molti, purché manchi pochi malati.
+@ Which threshold to choose depends on how much the two errors cost. A test preceding a risky operation wants few false alarms. A first screening followed by more precise tests can afford many, provided it misses few sick people.
+::: approfondimento Quando quasi nessuno guarda abbastanza ¦ When almost nobody looks enough
+Nel $2013$ un gruppo guidato da Katherine Button e Marcus Munafò esaminò decine di raccolte di studi di neuroscienze e ne calcolò la potenza. Il valore mediano era circa $21\%$: per effetti di quella grandezza, uno studio tipico li avrebbe visti una volta su cinque. Le conseguenze sono due. La prima è lo spreco. La seconda è più sottile: se un effetto piccolo diventa significativo soltanto quando il caso lo gonfia, gli effetti pubblicati sono sistematicamente troppo grandi, e chi prova a ritrovarli resta deluso. Il programma di questa lezione mostra di quanto.
+@ In $2013$ a group led by Katherine Button and Marcus Munafò examined dozens of collections of neuroscience studies and calculated their power. The median value was about $21\%$: for effects of that size, a typical study would have seen them one time in five. There are two consequences. The first is waste. The second is subtler: if a small effect becomes significant only when chance inflates it, published effects are systematically too large, and whoever tries to find them again is disappointed. The program of this lesson shows by how much.
+:::
+
+# dimostrazione
+**Il numero di osservazioni.** Trascurando la coda sinistra, minuscola quando $\delta>0$, la potenza è $\Phi(\delta\sqrt n-z_{\alpha/2})$. Uguagliandola a $1-\beta=\Phi(z_\beta)$ si ha $\delta\sqrt n=z_{\alpha/2}+z_\beta$. $\square$
+@ **The number of observations.** Neglecting the left tail, tiny when $\delta>0$, the power is $\Phi(\delta\sqrt n-z_{\alpha/2})$. Setting it equal to $1-\beta=\Phi(z_\beta)$ we have $\delta\sqrt n=z_{\alpha/2}+z_\beta$. $\square$
+**Il test migliore (Neyman e Pearson, 1933).** Due mondi precisi, con densità $f_0$ e $f_1$. Fra tutti i test di livello $\alpha$ il più potente dichiara l'effetto nella regione $R$ dove $\tfrac{f_1(x)}{f_0(x)}>c$, con $c$ scelto perché $\int_Rf_0=\alpha$. Sia $S$ la regione di un altro test con $\int_Sf_0\le\alpha$. Togliendo la parte comune, su $R\setminus S$ vale $f_1>cf_0$ e su $S\setminus R$ vale $f_1\le cf_0$:
+@ **The best test (Neyman and Pearson, 1933).** Two precise worlds, with densities $f_0$ and $f_1$. Among all the tests of level $\alpha$ the most powerful declares the effect in the region $R$ where $\tfrac{f_1(x)}{f_0(x)}>c$, with $c$ chosen so that $\int_Rf_0=\alpha$. Let $S$ be the region of another test with $\int_Sf_0\le\alpha$. Removing the common part, on $R\setminus S$ we have $f_1>cf_0$ and on $S\setminus R$ we have $f_1\le cf_0$:
+= $$\int_Rf_1-\int_Sf_1=\int_{R\setminus S}f_1-\int_{S\setminus R}f_1\ \ge\ c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-\int_Sf_0\right)\ge 0.\qquad\square$$
+È la verosimiglianza, ancora: si riempie la zona dei falsi allarmi permessi con i dati che più favoriscono il secondo mondo. Per due campane di uguale larghezza il rapporto cresce con $x$, e la regione migliore è tutto ciò che sta a destra di una riga.
+@ It is the likelihood, again: we fill the allowance of false alarms with the data that most favour the second world. For two bells of equal width the ratio increases with $x$, and the best region is everything to the right of a line.
+
+# esempi
+::: esempio Progettare la prova di una dieta ¦ Designing the trial of a diet
+Una dieta interessa se fa perdere almeno $2$ chili in media. Le variazioni di peso hanno deviazione $5$ chili. Quante persone per gruppo servono per accorgersene $80$ volte su $100$? E $90$?
+@ A diet matters if it makes people lose at least $2$ kilos on average. The changes in weight have standard deviation $5$ kilos. How many people per group are needed to notice it $80$ times out of $100$? And $90$?
+**L'effetto.** $\delta=\tfrac25=0{,}4$.
+@ **The effect.** $\delta=\tfrac25=0.4$.
+**All'$80\%$.** $\tfrac{15{,}7}{0{,}16}\approx 98{,}1$: $99$ per gruppo.
+@ **At $80\%$.** $\tfrac{15.7}{0.16}\approx 98.1$: $99$ per group.
+**Al $90\%$.** Il numeratore diventa $2\,(1{,}96+1{,}28)^2\approx 21{,}0$: $132$ per gruppo.
+@ **At $90\%$.** The numerator becomes $2\,(1.96+1.28)^2\approx 21.0$: $132$ per group.
+**La lettura.** Chi parte con venti volontari sa già che, molto probabilmente, tornerà a mani vuote.
+@ **The reading.** Whoever starts with twenty volunteers already knows that, very probably, they will come back empty-handed.
+:::
+::: esempio Quale soglia per un controllo ¦ Which threshold for a check
+Una fabbrica prova ogni lotto. Fermare un lotto buono costa $100$ euro, spedirne uno difettoso $2000$. Un lotto su dieci è difettoso. Con la soglia A: $\alpha=5\%$ e potenza $60\%$. Con la soglia B: $\alpha=20\%$ e potenza $90\%$. Quale costa meno?
+@ A factory tests every batch. Stopping a good batch costs $100$ euros, shipping a defective one $2000$. One batch in ten is defective. With threshold A: $\alpha=5\%$ and power $60\%$. With threshold B: $\alpha=20\%$ and power $90\%$. Which costs less?
+**Soglia A.** $0{,}9\cdot 0{,}05\cdot 100+0{,}1\cdot 0{,}40\cdot 2000=4{,}5+80=84{,}5$ euro per lotto.
+@ **Threshold A.** $0.9\cdot 0.05\cdot 100+0.1\cdot 0.40\cdot 2000=4.5+80=84.5$ euros per batch.
+**Soglia B.** $0{,}9\cdot 0{,}20\cdot 100+0{,}1\cdot 0{,}10\cdot 2000=18+20=38$ euro.
+@ **Threshold B.** $0.9\cdot 0.20\cdot 100+0.1\cdot 0.10\cdot 2000=18+20=38$ euros.
+**La lettura.** Il $5\%$ è un'abitudine. Quando mancare un difetto costa venti volte un falso allarme, conviene suonare spesso.
+@ **The reading.** The $5\%$ is a habit. When missing a defect costs twenty times a false alarm, it pays to sound often.
+:::
+Il programma ripete ventimila volte lo stesso esperimento, con un effetto vero di $0{,}2$, e guarda soltanto i risultati significativi: quelli che verrebbero pubblicati.
+@ The program repeats the same experiment twenty thousand times, with a true effect of $0.2$, and looks only at the significant results: those that would be published.
+```python La maledizione del vincitore ¦ The winner's curse
+import random
+from math import sqrt
+
+random.seed(3)
+⟦vero¦true⟧, ⟦prove¦trials⟧ = 0.2, 20000
+for n in (20, 50, 197, 500):
+    ⟦stime¦estimates⟧ = [random.gauss(⟦vero¦true⟧, 1 / sqrt(n)) for _ in range(⟦prove¦trials⟧)]
+    ⟦pubblicate¦published⟧ = [e for e in ⟦stime¦estimates⟧ if abs(e) * sqrt(n) > 1.96]
+    ⟦potenza¦power⟧ = len(⟦pubblicate¦published⟧) / ⟦prove¦trials⟧
+    ⟦media¦mean⟧ = sum(abs(e) for e in ⟦pubblicate¦published⟧) / len(⟦pubblicate¦published⟧)
+    ⟦segno¦sign⟧ = sum(e < 0 for e in ⟦pubblicate¦published⟧) / len(⟦pubblicate¦published⟧)
+    print(f"{n:4} {⟦potenza¦power⟧:.2f} {⟦media¦mean⟧:.2f} {⟦segno¦sign⟧:.3f}")
+>>> uscita
+  20 0.15 0.55 0.016
+  50 0.29 0.37 0.002
+ 197 0.80 0.23 0.000
+ 500 0.99 0.20 0.000
+```
+Le colonne sono le osservazioni, la potenza, la grandezza media degli effetti pubblicati e la quota di quelli con il segno sbagliato. Con venti osservazioni gli effetti significativi sono in media quasi tre volte quello vero, e qualcuno ha perfino il segno opposto.
+@ The columns are the observations, the power, the mean size of the published effects and the share of those with the wrong sign. With twenty observations the significant effects are on average almost three times the true one, and a few even have the opposite sign.
+
+# errori
+::: errore Leggere un silenzio come una smentita ¦ Reading a silence as a refutation
+«Il test non è significativo, quindi l'effetto manca.» Con potenza $20\%$ il silenzio era il risultato più probabile in ogni caso. Prima di concludere si guarda che cosa l'esperimento era in grado di vedere.
+@ “The test is not significant, so the effect is absent.” With power $20\%$ silence was the most probable result in any case. Before concluding we look at what the experiment was able to see.
+:::
+::: errore Calcolare la potenza con l'effetto osservato ¦ Calculating the power with the observed effect
+Fatto dopo, il calcolo ripete ciò che $p$ dice già: un risultato al limite della soglia ha sempre potenza «osservata» circa $50\%$. La potenza si calcola prima, con il più piccolo effetto che avrebbe interesse.
+@ Done afterwards, the calculation repeats what $p$ already says: a result at the limit of the threshold always has “observed” power of about $50\%$. Power is calculated beforehand, with the smallest effect that would be of interest.
+:::
+::: errore Credere che un p minuscolo indichi un effetto grande ¦ Believing that a tiny p indicates a large effect
+Con un milione di osservazioni un effetto di $0{,}01$ deviazioni ha $z=10$. È certo, e può essere del tutto trascurabile.
+@ With a million observations an effect of $0.01$ standard deviations has $z=10$. It is certain, and may be entirely negligible.
+:::
+
+# esercizi
+::: esercizio Riconoscere gli errori ¦ Recognising the errors [base]
+Per ognuno dei casi di' quale specie di errore è: (a) un filtro sposta nella posta indesiderata il messaggio di un amico; (b) un controllo lascia passare un ordigno; (c) una giuria condanna un innocente, se l'ipotesi nulla è l'innocenza.
+@ For each case say which kind of error it is: (a) a filter moves a friend's message into the junk mail; (b) a security check lets a bomb through; (c) a jury convicts an innocent person, if the null hypothesis is innocence.
+>>> soluzione
+**Il filtro.** L'ipotesi nulla è «messaggio normale»: falso allarme, prima specie.
+@ **The filter.** The null hypothesis is “normal message”: false alarm, first kind.
+---
+**Il controllo.** Effetto mancato, seconda specie.
+@ **The check.** Missed effect, second kind.
+---
+**La giuria.** Prima specie. «Oltre ogni ragionevole dubbio» è un $\alpha$ molto piccolo, pagato con più colpevoli assolti.
+@ **The jury.** First kind. “Beyond any reasonable doubt” is a very small $\alpha$, paid for with more guilty people acquitted.
+:::
+::: esercizio Metà dell'effetto ¦ Half the effect [base]
+Un esperimento con $50$ osservazioni ha potenza $80\%$ per un certo effetto. Quante osservazioni servono, con la stessa soglia e la stessa potenza, per un effetto grande la metà? E grande un terzo?
+@ An experiment with $50$ observations has power $80\%$ for a certain effect. How many observations are needed, with the same threshold and the same power, for an effect half as large? And a third as large?
+>>> soluzione
+**La regola.** $n$ è proporzionale a $\tfrac1{\delta^2}$.
+@ **The rule.** $n$ is proportional to $\tfrac1{\delta^2}$.
+---
+**I numeri.** Metà effetto: $200$. Un terzo: $450$.
+@ **The numbers.** Half the effect: $200$. A third: $450$.
+:::
+::: esercizio La potenza di un test ¦ The power of a test [medio]
+Una macchina deve riempire $500$ grammi, con $\sigma=5$. Con $25$ confezioni e soglia $5\%$ a due versi, quanto è probabile accorgersi che la media è scesa a $497$?
+@ A machine must fill $500$ grams, with $\sigma=5$. With $25$ packs and a two-sided threshold of $5\%$, how probable is it to notice that the mean has fallen to $497$?
+>>> soluzione
+**L'effetto.** $\delta=\tfrac35=0{,}6$, spostamento $0{,}6\cdot 5=3$.
+@ **The effect.** $\delta=\tfrac35=0.6$, shift $0.6\cdot 5=3$.
+---
+**La potenza.** $\Phi(3-1{,}96)=\Phi(1{,}04)\approx 0{,}85$.
+@ **The power.** $\Phi(3-1.96)=\Phi(1.04)\approx 0.85$.
+:::
+::: esercizio Un solo verso ¦ One direction only [medio]
+Un test a un verso al $5\%$ usa la soglia $1{,}645$. Quante osservazioni in meno richiede, a parità di potenza $80\%$? Quando è lecito?
+@ A one-sided test at $5\%$ uses the threshold $1.645$. How many fewer observations does it need, for the same power $80\%$? When is it legitimate?
+>>> soluzione
+**Il rapporto.** $\left(\tfrac{1{,}645+0{,}842}{1{,}960+0{,}842}\right)^2=\left(\tfrac{2{,}487}{2{,}802}\right)^2\approx 0{,}79$: il $21\%$ in meno.
+@ **The ratio.** $\left(\tfrac{1.645+0.842}{1.960+0.842}\right)^2=\left(\tfrac{2.487}{2.802}\right)^2\approx 0.79$: $21\%$ fewer.
+---
+**La liceità.** Quando un effetto nel verso opposto porterebbe alla stessa azione di nessun effetto, e lo si dichiara prima. Per un farmaco è raro: un peggioramento è una notizia.
+@ **The legitimacy.** When an effect in the opposite direction would lead to the same action as no effect, and this is declared beforehand. For a drug it is rare: a worsening is news.
+:::
+::: esercizio Il rapporto delle verosimiglianze ¦ The likelihood ratio [avanzato]
+Un conteggio $x$ è di Poisson, con media $2$ nel primo mondo e $5$ nel secondo. Mostra che il test più potente dichiara l'effetto per $x$ abbastanza grande. Trova la soglia con $\alpha\le 0{,}06$ e calcola la potenza. Usa $P_2(X\ge5)\approx 0{,}053$, $P_2(X\ge4)\approx 0{,}143$, $P_5(X\ge 5)\approx 0{,}560$.
+@ A count $x$ is Poisson, with mean $2$ in the first world and $5$ in the second. Show that the most powerful test declares the effect for $x$ large enough. Find the threshold with $\alpha\le 0.06$ and calculate the power. Use $P_2(X\ge5)\approx 0.053$, $P_2(X\ge4)\approx 0.143$, $P_5(X\ge 5)\approx 0.560$.
+>>> soluzione
+**Il rapporto.** $\dfrac{e^{-5}5^x/x!}{e^{-2}2^x/x!}=e^{-3}\left(\tfrac52\right)^x$, che cresce con $x$: superare una costante equivale a superare un certo conteggio.
+@ **The ratio.** $\dfrac{e^{-5}5^x/x!}{e^{-2}2^x/x!}=e^{-3}\left(\tfrac52\right)^x$, which increases with $x$: exceeding a constant is equivalent to exceeding a certain count.
+---
+**La soglia.** Con $x\ge4$ i falsi allarmi sono il $14\%$, con $x\ge5$ il $5{,}3\%$: si sceglie $5$.
+@ **The threshold.** With $x\ge4$ the false alarms are $14\%$, with $x\ge5$ $5.3\%$: we choose $5$.
+---
+**La potenza.** $0{,}56$. Con dati discreti il livello raggiunto resta un po' sotto quello permesso.
+@ **The power.** $0.56$. With discrete data the level reached stays slightly below the one allowed.
+:::
+
+# domande
+::: domanda Due modi di sbagliare meno ¦ Two ways of being wrong less
+Quale cambiamento riduce insieme falsi allarmi ed effetti mancati?
+@ Which change reduces false alarms and missed effects together?
+( ) Usare un test a un verso. | Sposta la riga: guadagna potenza da un lato e la perde dall'altro.
+@ Using a one-sided test. | It moves the line: it gains power on one side and loses it on the other.
+(x) Raccogliere più osservazioni e poi scegliere una soglia più severa. | Le due campane si separano, e la riga può spostarsi a destra perdendo meno.
+@ Collecting more observations and then choosing a stricter threshold. | The two bells separate, and the line can move to the right losing less.
+( ) Abbassare la soglia da $0{,}05$ a $0{,}01$. | Riduce i primi e aumenta i secondi.
+@ Lowering the threshold from $0.05$ to $0.01$. | It reduces the former and increases the latter.
+:::
+::: domanda Un piccolo studio con un grande effetto ¦ A small study with a large effect
+Uno studio con $12$ persone trova un effetto enorme, $p=0{,}03$. Che cosa aspettarsi da una replica con $300$?
+@ A study with $12$ people finds a huge effect, $p=0.03$. What should we expect from a replication with $300$?
+( ) Un effetto più grande, perché i dati sono di più. | La grandezza dell'effetto non cresce con $n$.
+@ A larger effect, because there are more data. | The size of the effect does not grow with $n$.
+(x) Probabilmente un effetto più piccolo, forse nullo. | Con dodici persone soltanto le stime gonfiate superano la soglia.
+@ Probably a smaller effect, perhaps none. | With twelve people only inflated estimates pass the threshold.
+( ) Lo stesso effetto, con un $p$ più piccolo. | Accadrebbe se la prima stima fosse priva di selezione.
+@ The same effect, with a smaller $p$. | It would happen if the first estimate were free of selection.
+:::
+::: domanda A che cosa serve la potenza ¦ What power is for
+Quando va calcolata la potenza di uno studio?
+@ When should the power of a study be calculated?
+( ) Alla fine, per spiegare perché il risultato non è significativo. | Ripeterebbe in altra forma il valore $p$.
+@ At the end, to explain why the result is not significant. | It would repeat the $p$-value in another form.
+( ) Soltanto se il risultato è significativo. | A quel punto l'errore di seconda specie è ormai impossibile.
+@ Only if the result is significant. | At that point the error of the second kind is no longer possible.
+(x) Prima di raccogliere i dati, per l'effetto più piccolo che interessa. | Decide se lo studio vale la spesa.
+@ Before collecting the data, for the smallest effect of interest. | It decides whether the study is worth the cost.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un falso allarme dichiara ciò che manca; un effetto mancato tace su ciò che esiste.
+@ A false alarm declares what is absent; a missed effect is silent about what exists.
+- La soglia scambia un errore con l'altro; i dati li riducono entrambi.
+@ The threshold trades one error for the other; data reduce both.
+- Servono circa $\tfrac{8}{\delta^2}$ osservazioni per vedere un effetto $\delta$ otto volte su dieci, e il doppio in ognuno di due gruppi.
+@ About $\tfrac{8}{\delta^2}$ observations are needed to see an effect $\delta$ eight times out of ten, and twice as many in each of two groups.
+- Con poca potenza gli effetti dichiarati sono gonfiati.
+@ With little power the declared effects are inflated.
+:::
+**Prima di questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
+@ **Before this lesson**: [How strange it is](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [Quale test per quali dati](unit:test-di-ipotesi-3).
+@ **After this lesson**: [Which test for which data](unit:test-di-ipotesi-3).
+**Per approfondire**: K. S. Button e altri, «Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience», *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, i capitoli 1 e 2.
+@ **Further reading**: K. S. Button and others, “Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience”, *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, chapters 1 and 2.

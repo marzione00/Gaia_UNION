@@ -330,3 +330,76 @@ def accavallati(en):
         scritta(p.X(0) + 7, 194, '0', 'accent', 16, a='start', parte='z'),
     ]
     return dict(w=424, h=204, items=it)
+
+
+@fig
+def ottotazze(en):
+    # le settanta scelte possibili di quattro tazze su otto, per numero di tazze indovinate
+    it = [dict(t='line', p=[44, 176, 400, 176], c='muted', w=1.6)]
+    for k, quante in enumerate((1, 16, 36, 16, 1)):
+        x, alto = 60 + 68 * k, 3.6 * quante
+        colore, parte = ('force2', 'e') if k == 4 else ('force', 'b')
+        it += [
+            dict(t='rect', p=[x, 176 - alto, 48, alto], c=colore, parte=parte),
+            scritta(x + 24, 168 - alto, str(quante), colore, 16, parte=parte),
+            scritta(x + 24, 196, str(k), 'muted', 15),
+        ]
+    it.append(scritta(222, 218, T(en, 'tazze indovinate su quattro', 'cups guessed out of four'), 'muted', 15))
+    return dict(w=430, h=230, items=it)
+
+
+@fig
+def duemondi(en):
+    # la statistica di un test senza effetto e con effetto, e la soglia che li divide
+    p = Piano(112, 172, 44, 330)
+    con = campana(2.8)
+    it = [
+        dict(t='line', p=[16, 172, 414, 172], c='muted', w=1.6),
+        riempi(p, con, -0.6, 1.96, 'accent', parte='m'),
+        riempi(p, campana(), 1.96, 3.6, 'force2', parte='a'),
+        p.curva(campana(), -2.2, 4, 'force', 2.8, parte='z'),
+        p.curva(con, -0.8, 6.6, 'force3', 2.8, parte='u'),
+        dict(t='line', p=[p.X(1.96), 30, p.X(1.96), 180], c='text', w=2, dash=True, parte='s'),
+        scritta(p.X(1.96), 20, '1.96' if en else '1,96', 'text', 15, parte='s'),
+        scritta(p.X(0), 30, T(en, 'senza effetto', 'no effect'), 'force', 15, parte='z'),
+        scritta(p.X(3.3), 30, T(en, 'con effetto', 'effect'), 'force3', 15, a='start', parte='u'),
+        scritta(p.X(1.1), 196, 'β', 'accent', 17, parte='m'),
+        scritta(p.X(2.42), 196, 'α/2', 'force2', 16, a='start', parte='a'),
+    ]
+    return dict(w=430, h=208, items=it)
+
+
+@fig
+def quoteclassi(en):
+    # la quota di salvati per classe sul Titanic e quella di tutti
+    it = [dict(t='line', p=[36, 176, 404, 176], c='muted', w=1.6)]
+    nomi = T(en, ('prima', 'seconda', 'terza', 'equipaggio'), ('first', 'second', 'third', 'crew'))
+    for k, (quota, nome) in enumerate(zip((62, 41, 25, 24), nomi, strict=True)):
+        x, alto = 52 + 88 * k, 2.2 * quota
+        it += [
+            dict(t='rect', p=[x, 176 - alto, 58, alto], c='force', parte='o'),
+            scritta(x + 29, 196, f'{quota}%', 'force', 16, parte='o'),
+            scritta(x + 29, 216, nome, 'muted', 15),
+        ]
+    y = 176 - 2.2 * 32
+    it += [
+        dict(t='line', p=[36, y, 404, y], c='force2', w=2.6, dash=True, parte='t'),
+        scritta(398, y - 9, T(en, 'tutti 32%', 'all 32%'), 'force2', 15, a='end', parte='t'),
+    ]
+    return dict(w=430, h=226, items=it)
+
+
+@fig
+def milleipotesi(en):
+    # mille ipotesi: cento vere, novecento false, e quante ne vengono dichiarate
+    it = [
+        dict(t='rect', vuoto=True, p=[24, 30, 62, 130], c='force3', parte='v'),
+        dict(t='rect', p=[24, 56, 62, 104], c='force3', parte='d'),
+        dict(t='rect', vuoto=True, p=[96, 30, 310, 130], c='muted', parte='f'),
+        dict(t='rect', p=[96, 153.5, 310, 6.5], c='force2', parte='a'),
+        scritta(55, 20, T(en, '100 veri', '100 real'), 'force3', 15, parte='v'),
+        scritta(251, 20, T(en, '900 inesistenti', '900 non-existent'), 'muted', 15, parte='f'),
+        scritta(24, 184, T(en, '80 dichiarati', '80 declared'), 'force3', 15, a='start', parte='d'),
+        scritta(406, 184, T(en, '45 falsi allarmi', '45 false alarms'), 'force2', 15, a='end', parte='a'),
+    ]
+    return dict(w=430, h=196, items=it)
