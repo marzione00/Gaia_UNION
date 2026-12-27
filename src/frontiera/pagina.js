@@ -51,7 +51,7 @@ export class Frontiera {
         this.lab = null;
         this.stato = '';
         this.prima = null;
-        const [css, discreta] = ['frontiera', 'discreta'].map(nome => {
+        const [css, ...altri] = ['frontiera', 'discreta', 'sistemi'].map(nome => {
             const foglio = document.createElement('link');
             foglio.rel = 'stylesheet';
             foglio.href = `src/frontiera/${nome}.css`;
@@ -66,7 +66,7 @@ export class Frontiera {
             mostra();
             requestAnimationFrame(() => document.fonts?.ready?.then?.(mostra));
         });
-        (document.head || document.body)?.append?.(css, discreta);
+        (document.head || document.body)?.append?.(css, ...altri);
         this.lettore = new LettoreLezioni({
             index: ammasso.lezioni,
             fetchText,

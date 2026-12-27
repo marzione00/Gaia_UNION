@@ -202,6 +202,8 @@ export function parolaMostrata(s, p, dentro) {
     if (p.tipo !== 'stringa' || !/^[a-zà-ÿ’' ]{2,}$/.test(p.testo)) return false;
     const prima = s.slice(Math.max(0, p.da - 90), p.da).trimEnd(),
         dopo = s.slice(p.a, p.a + 8).trimStart();
+    // il nome di un cursore, di un bottone, di una casella
+    if (/\b(corsa|pulsante|casella|scelta)\($/.test(prima)) return true;
     if (/([=!]=|\bcase|\bin|\[|\(|,|\{)$/.test(prima) || /^([=!]=|in\b)/.test(dopo)) return false;
     if (dentro || /\+$/.test(prima) || /^\+/.test(dopo) || /\?$/.test(prima)) return true;
     return (

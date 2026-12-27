@@ -3,9 +3,9 @@
  * - `titolo` e `predefiniti`, la configurazione di partenza;
  * - `apri(q)`, che riceve il quadro e restituisce `disegna()`, `riparti()` quando cambia la scelta in alto, `stato()` per
  *   il collaudo e, se servono, `scritta()` con la formula da mostrare e `tocca([x, y])` per rispondere a un tocco sul
- *   piano. `disegna()` restituisce la figura, la frase, `bene` se la frase è un traguardo e il piano da toccare, cioè
- *   un oggetto con `valori(disegno, evento)`. */
-import { cornice, corsa, el, elenco, formula, scelta, sv } from './comune.js';
+ *   piano. `disegna()` restituisce la figura (null se il laboratorio non ne ha), la frase, `bene` se la frase è un
+ *   traguardo e il piano da toccare, cioè un oggetto con `valori(disegno, evento)`; `alto` cambia l'altezza del disegno. */
+import { cornice, corsa, el, elenco, formula, passi, scelta, sv } from './comune.js';
 import { LARGO } from './piano.js';
 
 /** `prepara(q)` legge le formule della configurazione ogni volta che cambia. */
@@ -28,6 +28,7 @@ export function quadro(
         comune = Object.fromEntries(Object.entries(configurazione).filter(([voce]) => !proprie.has(voce))),
         conScelta = nuova => ({ ...diSolito, ...strumento.predefiniti, ...comune, ...nuova });
     let piano = null;
+    L.corpo.append(el('div', { class: 'lab-figura' }, disegno, scritta), lato, sotto);
 
     const q = {
         /** Si parte dalla prima scelta: la configurazione può limitarsi a elencarle. */
@@ -51,15 +52,34 @@ export function quadro(
             });
             corse.append(c.nodo);
             return c;
+        },
+        /** I comandi per andare avanti e indietro, nella guida in fondo: `i` è il passo, `nuovi(quanti, da)` ricomincia senza
+         * ridisegnare. */
+        passi(opzioni) {
+            let zitto = true;
+            const P = passi(() => zitto || mostra(), opzioni);
+            q.aggiungi(P.nodo, 'guida');
+            return {
+                get i() {
+                    return P.i;
+                },
+                nuovi(quanti, da = 0) {
+                    zitto = true;
+                    P.nuovi(quanti, da);
+                    zitto = false;
+                }
+            };
         }
     };
     prepara?.(q);
     const aperto = strumento.apri(q);
 
     function mostra() {
-        const { figura, frase, bene, toccato = null } = aperto.disegna();
+        const { figura, frase, bene, toccato = null, alto: suo = alto } = aperto.disegna();
         piano = toccato;
-        disegno.replaceChildren(...figura.flat(3).filter(Boolean));
+        disegno.parentElement.hidden = !figura;
+        disegno.setAttribute('viewBox', `0 0 ${LARGO} ${suo}`);
+        disegno.replaceChildren(...(figura || []).flat(4).filter(Boolean));
         disegno.setAttribute('aria-label', frase);
         esito.textContent = frase;
         esito.className = 'lab-esito' + (bene ? ' si' : '');
@@ -96,7 +116,6 @@ export function quadro(
             mostra();
         });
     }
-    L.corpo.append(el('div', { class: 'lab-figura' }, disegno, scritta), lato, sotto);
     mostra();
     return { chiudi: L.chiudi, stato: () => aperto.stato() };
 }

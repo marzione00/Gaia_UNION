@@ -1,0 +1,296 @@
+unit: basi-di-dati-1
+titolo: Interrogare una tabella ¦ Querying a table
+sottotitolo: Si descrive ciò che si vuole, e la macchina trova come ottenerlo: il linguaggio delle domande ai dati ¦ We describe what we want, and the machine finds how to get it: the language of questions to data
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il quaderno dell'osservatorio ¦ The observatory notebook
+Un gruppo di appassionati annota ogni notte quali stelle ha visto, chi le ha viste e quanto brillavano. Dopo un anno ci sono diecimila righe. Le domande arrivano a voce: quali stelle di Orione abbiamo osservato più di una volta? Quale non abbiamo mai guardato? Chi ha fatto la maggior parte delle misure? Per ognuna si potrebbe scrivere un programma con i suoi cicli. Domani le domande saranno altre. Si può **chiedere** senza programmare?
+@ A group of enthusiasts notes every night which stars it has seen, who saw them and how bright they were. After a year there are ten thousand rows. The questions come by word of mouth: which stars of Orion have we observed more than once? Which have we never looked at? Who made most of the measurements? For each a program with its loops could be written. Tomorrow the questions will be different. Can we **ask** without programming?
+:::
+Nel 1970 Edgar Codd propose di tenere i dati in tabelle semplici e di interrogarle con poche operazioni, senza dire **come** eseguirle. Sembrava lento e teorico. Oggi quasi ogni prenotazione, pagella, conto in banca passa da un linguaggio nato da quell'idea, che si chiama **SQL**.
+@ In 1970 Edgar Codd proposed keeping data in simple tables and querying them with a few operations, without saying **how** to carry them out. It seemed slow and theoretical. Today almost every booking, school report, bank account goes through a language born from that idea, called **SQL**.
+
+# idea
+::: idea Descrivere il piatto, tacere la ricetta ¦ Describing the dish, not the recipe
+Al ristorante si ordina «una zuppa calda senza cipolla». Il cuoco decide da quale pentola cominciare. Con SQL si fa lo stesso: «voglio i nomi delle stelle più vicine di cento anni luce, dalla più vicina». Quale riga guardare per prima, e se usare un indice, lo decide la macchina, che conosce i dati meglio di noi.
+@ At a restaurant we order "a hot soup without onion". The cook decides which pot to start from. With SQL we do the same: "I want the names of the stars closer than a hundred light years, from the closest". Which row to look at first, and whether to use an index, is decided by the machine, which knows the data better than we do.
+:::
+Una domanda si costruisce come un'officina a stazioni. Entrano tabelle intere. La prima stazione le unisce, la seconda scarta righe, la terza le raccoglie in gruppi, la quarta scarta gruppi, la quinta calcola ciò che si vuole vedere, l'ultima mette in ordine. Ogni stazione riceve una tabella e ne restituisce una.
+@ A question is built like a workshop with stations. Whole tables come in. The first station joins them, the second discards rows, the third gathers them into groups, the fourth discards groups, the fifth calculates what we want to see, the last puts it in order. Every station receives a table and returns one.
+L'analogia con il ristorante ha due limiti.
+@ The analogy with the restaurant has two limits.
+- Un cuoco interpreta. SQL risponde alla domanda **scritta**: se è sbagliata di poco, la risposta è plausibile e falsa.
+@ A cook interprets. SQL answers the question as **written**: if it is slightly wrong, the answer is plausible and false.
+- Un menu si legge dall'alto. Una domanda SQL si scrive cominciando da `SELECT`, che è una delle ultime stazioni a lavorare.
+@ A menu is read from the top. An SQL question is written starting from `SELECT`, which is one of the last stations to work.
+
+# esperimento
+::: previsione Righe che si moltiplicano ¦ Rows that multiply
+La tabella delle stelle ha $5$ righe, quella delle osservazioni $7$, ognuna con il numero della stella osservata. Si uniscono scrivendo accanto a ogni osservazione i dati della sua stella. Quante righe ha il risultato?
+@ The table of stars has $5$ rows, that of observations $7$, each with the number of the observed star. We join them writing next to every observation the data of its star. How many rows does the result have?
+( ) $5$
+@ $5$
+(x) $7$
+@ $7$
+( ) $12$
+@ $12$
+( ) $35$
+@ $35$
+>>> esito
+Ogni osservazione trova una stella sola, quindi le righe restano sette, più larghe. Una stella osservata tre volte compare tre volte. Una mai osservata sparisce. $35$ sarebbero tutte le coppie possibili: la giunzione è quell'elenco ridotto alle coppie che si corrispondono.
+@ Every observation finds a single star, hence the rows remain seven, wider. A star observed three times appears three times. One never observed disappears. $35$ would be all the possible pairs: the join is that list reduced to the pairs that correspond.
+:::
+::: laboratorio tabelle
+{"vista":"interroga","base":{"⟦stelle¦stars⟧":{"colonne":["id","⟦nome¦name⟧","⟦costellazione¦constellation⟧","⟦anni_luce¦light_years⟧"],"righe":[[1,"⟦Sirio¦Sirius⟧","⟦Cane Maggiore¦Canis Major⟧",8.6],[2,"Vega","⟦Lira¦Lyra⟧",25],[3,"Altair","⟦Aquila¦Aquila⟧",17],[4,"Rigel","⟦Orione¦Orion⟧",860],[5,"Betelgeuse","⟦Orione¦Orion⟧",550]]},"⟦osservazioni¦observations⟧":{"colonne":["⟦stella¦star⟧","⟦notte¦night⟧","⟦chi¦who⟧","⟦splendore¦brightness⟧"],"righe":[[1,1,"Ada",-1.4],[4,1,"Ada",0.2],[5,1,"Bruno",0.6],[5,2,"Ada",0.8],[2,2,"Carla",0.0],[4,3,"Bruno",0.1],[5,3,"Carla",null]]}},"scelte":[{"nome":"⟦vicine, in ordine¦nearby, in order⟧","sql":"SELECT ⟦nome¦name⟧, ⟦anni_luce¦light_years⟧ FROM ⟦stelle¦stars⟧ WHERE ⟦anni_luce¦light_years⟧ < 100 ORDER BY ⟦anni_luce¦light_years⟧"},{"nome":"⟦chi ha visto Orione¦who saw Orion⟧","sql":"SELECT ⟦nome¦name⟧, ⟦notte¦night⟧, ⟦chi¦who⟧ FROM ⟦osservazioni¦observations⟧ JOIN ⟦stelle¦stars⟧ ON ⟦stella¦star⟧ = id WHERE ⟦costellazione¦constellation⟧ = '⟦Orione¦Orion⟧' ORDER BY ⟦notte¦night⟧"},{"nome":"⟦osservate più di una volta¦observed more than once⟧","sql":"SELECT ⟦nome¦name⟧, COUNT(*) AS ⟦volte¦times⟧ FROM ⟦osservazioni¦observations⟧ JOIN ⟦stelle¦stars⟧ ON ⟦stella¦star⟧ = id GROUP BY ⟦nome¦name⟧ HAVING COUNT(*) > 1 ORDER BY ⟦volte¦times⟧ DESC"},{"nome":"⟦mai osservate¦never observed⟧","sql":"SELECT ⟦nome¦name⟧ FROM ⟦stelle¦stars⟧ LEFT JOIN ⟦osservazioni¦observations⟧ ON ⟦stella¦star⟧ = id WHERE ⟦stella¦star⟧ IS NULL"}]}
+---
+Esegui ogni domanda una clausola alla volta. Quando compaiono i gruppi, prevedi quanti saranno prima di guardare. Nell'ultimo esempio, quale riga ha caselle vuote, e perché? Poi scrivi tu: quante osservazioni ha fatto ciascuna persona?
+@ Run every question one clause at a time. When the groups appear, predict how many there will be before looking. In the last example, which row has empty boxes, and why? Then write yourself: how many observations did each person make?
+:::
+L'ordine di lavoro è diverso da quello di scrittura: `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`. Altair, mai osservata, sopravvive soltanto con `LEFT JOIN`, che tiene ogni riga della prima tabella e riempie di vuoti ciò che manca.
+@ The working order is different from the writing order: `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`. Altair, never observed, survives only with `LEFT JOIN`, which keeps every row of the first table and fills what is missing with blanks.
+
+# formalismo
+::: definizione Tabella, chiave, riferimento ¦ Table, key, reference
+Una **tabella** ha colonne con un nome e un tipo, e un insieme di righe. Una **chiave primaria** è una colonna, o un gruppo di colonne, il cui valore individua una riga sola. Una **chiave esterna** è una colonna che contiene valori della chiave primaria di un'altra tabella: è un rimando.
+@ A **table** has columns with a name and a type, and a set of rows. A **primary key** is a column, or a group of columns, whose value identifies a single row. A **foreign key** is a column that contains values of the primary key of another table: it is a reference.
+:::
+| Clausola | Che cosa fa | Nell'algebra di Codd |
+@ | Clause | What it does | In Codd's algebra |
+|---|---|---|
+| `FROM a JOIN b ON c` | le coppie di righe che soddisfano $c$ | $a\bowtie_c b=\sigma_c(a\times b)$ |
+@ | `FROM a JOIN b ON c` | the pairs of rows that satisfy $c$ | $a\bowtie_c b=\sigma_c(a\times b)$ |
+| `WHERE p` | tiene le righe per cui $p$ è vera | $\sigma_p$ |
+@ | `WHERE p` | keeps the rows for which $p$ is true | $\sigma_p$ |
+| `GROUP BY g` | raccoglie le righe con lo stesso $g$ | $\gamma_g$ |
+@ | `GROUP BY g` | gathers the rows with the same $g$ | $\gamma_g$ |
+| `HAVING q` | tiene i gruppi per cui $q$ è vera | $\sigma_q$ dopo $\gamma_g$ |
+@ | `HAVING q` | keeps the groups for which $q$ is true | $\sigma_q$ after $\gamma_g$ |
+| `SELECT e` | calcola le colonne volute | $\pi_e$ |
+@ | `SELECT e` | calculates the wanted columns | $\pi_e$ |
+| `ORDER BY`, `LIMIT n` | mette in ordine, tiene le prime $n$ | fuori dall'algebra: un insieme non ha ordine |
+@ | `ORDER BY`, `LIMIT n` | sorts, keeps the first $n$ | outside the algebra: a set has no order |
+::: lettura Una domanda, stazione per stazione ¦ One question, station by station
+{{fig:filtri}}
+---
+$$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{⟦nome¦name⟧}}}(\parte{f}{\text{⟦osservazioni¦observations⟧}\bowtie\text{⟦stelle¦stars⟧}})\parte{g}{\big)}\Big)$$
+[f] $\bowtie$ : sette osservazioni, ciascuna con i dati della sua stella
+@ seven observations, each with the data of its star
+[g] $\gamma,\;\sigma$ : quattro gruppi, uno per stella osservata; ne restano due con più di una riga
+@ four groups, one per observed star; two with more than one row remain
+[s] $\pi$ : ogni gruppo diventa una riga: il nome e quante volte
+@ every group becomes one row: the name and how many times
+[o] ⟦ordine¦order⟧ : Betelgeuse con $3$, poi Rigel con $2$
+@ Betelgeuse with $3$, then Rigel with $2$
+:::
+**Il vuoto.** `NULL` significa «valore ignoto». Un confronto con l'ignoto dà un terzo risultato, né vero né falso, e `WHERE` tiene soltanto ciò che è **vero**. Per cercare i vuoti si scrive `IS NULL`. Le funzioni di riassunto, `COUNT(colonna)`, `SUM`, `AVG`, li saltano; `COUNT(*)` conta le righe comunque.
+@ **The blank.** `NULL` means "unknown value". A comparison with the unknown gives a third result, neither true nor false, and `WHERE` keeps only what is **true**. To look for blanks we write `IS NULL`. The summary functions, `COUNT(column)`, `SUM`, `AVG`, skip them; `COUNT(*)` counts the rows anyway.
+::: legge Tre valori di verità ¦ Three truth values
+Con $V$ vero, $F$ falso e $?$ ignoto: $V\land{?}={?}$, $\;F\land{?}=F$, $\;V\lor{?}=V$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. Il risultato è certo soltanto quando sarebbe lo stesso con qualunque valore al posto del vuoto.
+@ With $T$ true, $F$ false and $?$ unknown: $T\land{?}={?}$, $\;F\land{?}=F$, $\;T\lor{?}=T$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. The result is certain only when it would be the same with any value in place of the blank.
+:::
+::: approfondimento Un linguaggio che nessuno voleva ¦ A language nobody wanted
+Codd lavorava all'IBM, che vendeva già una base di dati di tipo diverso: i dati formavano un albero, e i programmi vi camminavano dentro un passo alla volta. Le tabelle erano viste come una minaccia per quel prodotto. Due ricercatori, Donald Chamberlin e Raymond Boyce, cercarono un modo di scrivere le domande di Codd senza simboli matematici, leggibile da chi non programma, e nel 1974 pubblicarono SEQUEL, poi accorciato in SQL. La Relational Software, una piccola azienda che aveva letto gli articoli, vendette il primo prodotto nel 1979, prima dell'IBM; oggi si chiama Oracle. Codd ricevette il premio Turing nel 1981. Da allora il linguaggio è stato dato per superato molte volte, e chi lo sostituiva ha finito di solito per aggiungergli qualcosa.
+@ Codd worked at IBM, which already sold a database of a different type: the data formed a tree, and programs walked inside it one step at a time. Tables were seen as a threat to that product. Two researchers, Donald Chamberlin and Raymond Boyce, looked for a way of writing Codd's questions without mathematical symbols, readable by people who do not program, and in 1974 published SEQUEL, later shortened to SQL. Relational Software, a small company that had read the articles, sold the first product in 1979, before IBM; today it is called Oracle. Codd received the Turing award in 1981. Since then the language has been declared outdated many times, and whoever replaced it has usually ended up adding something to it.
+:::
+
+# dimostrazione
+**Scartare prima o dopo l'unione.** Se la condizione $p$ riguarda soltanto le colonne di $a$, allora $\sigma_p(a\bowtie b)=\sigma_p(a)\bowtie b$. Una riga del primo membro è una coppia $(r,s)$ che si corrisponde, con $p(r)$ vera. Una riga del secondo è una coppia che si corrisponde, con $r$ già scelta fra quelle che soddisfano $p$. Sono le stesse coppie. $\square$
+@ **Discarding before or after joining.** If the condition $p$ concerns only the columns of $a$, then $\sigma_p(a\bowtie b)=\sigma_p(a)\bowtie b$. A row of the first side is a pair $(r,s)$ that corresponds, with $p(r)$ true. A row of the second is a pair that corresponds, with $r$ already chosen among those that satisfy $p$. They are the same pairs. $\square$
+Sembra una pignoleria, ed è la ragione per cui SQL può essere veloce. La macchina riscrive la domanda in una equivalente e più economica, unendo cinque righe invece di un milione, con la garanzia che la risposta è la stessa.
+@ It looks like a quibble, and it is the reason why SQL can be fast. The machine rewrites the question into an equivalent and cheaper one, joining five rows instead of a million, with the guarantee that the answer is the same.
+**Una condizione sempre vera che perde righe.** «`splendore < 0.5 OR splendore >= 0.5`» sembra valere per tutti. Dove `splendore` è vuoto diventa ${?}\lor{?}={?}$, e la riga viene scartata. In logica a due valori $p\lor\lnot p$ è sempre vera; qui smette di esserlo. $\square$
+@ **An always true condition that loses rows.** "`brightness < 0.5 OR brightness >= 0.5`" seems to hold for everybody. Where `brightness` is blank it becomes ${?}\lor{?}={?}$, and the row is discarded. In two-valued logic $p\lor\lnot p$ is always true; here it stops being so. $\square$
+
+# esempi
+::: esempio Costruire le tabelle e chiedere ¦ Building the tables and asking
+Crea le due tabelle, poi trova le stelle osservate più di una volta e quelle mai osservate.
+@ Create the two tables, then find the stars observed more than once and those never observed.
+**I rimandi.** `stella` è una chiave esterna: la macchina rifiuta un'osservazione di una stella che nell'elenco manca.
+@ **The references.** `star` is a foreign key: the machine rejects an observation of a star missing from the list.
+**Più di una volta.** Servono i gruppi, e la condizione riguarda il gruppo: `HAVING`.
+@ **More than once.** Groups are needed, and the condition concerns the group: `HAVING`.
+**Mai.** Si cerca un'assenza. `LEFT JOIN` la rende visibile come un vuoto.
+@ **Never.** We are looking for an absence. `LEFT JOIN` makes it visible as a blank.
+:::
+```sql Il quaderno in tabelle ¦ The notebook in tables
+CREATE TABLE ⟦stelle¦stars⟧ (id INTEGER PRIMARY KEY, ⟦nome¦name⟧ TEXT, ⟦costellazione¦constellation⟧ TEXT, ⟦anni_luce¦light_years⟧ REAL);
+CREATE TABLE ⟦osservazioni¦observations⟧ (⟦stella¦star⟧ INTEGER REFERENCES ⟦stelle¦stars⟧(id), ⟦notte¦night⟧ INTEGER, ⟦chi¦who⟧ TEXT, ⟦splendore¦brightness⟧ REAL);
+INSERT INTO ⟦stelle¦stars⟧ VALUES (1, '⟦Sirio¦Sirius⟧', '⟦Cane Maggiore¦Canis Major⟧', 8.6), (2, 'Vega', '⟦Lira¦Lyra⟧', 25),
+  (3, 'Altair', 'Aquila', 17), (4, 'Rigel', '⟦Orione¦Orion⟧', 860), (5, 'Betelgeuse', '⟦Orione¦Orion⟧', 550);
+INSERT INTO ⟦osservazioni¦observations⟧ VALUES (1, 1, 'Ada', -1.4), (4, 1, 'Ada', 0.2), (5, 1, 'Bruno', 0.6),
+  (5, 2, 'Ada', 0.8), (2, 2, 'Carla', 0.0), (4, 3, 'Bruno', 0.1), (5, 3, 'Carla', NULL);
+
+SELECT ⟦nome¦name⟧, COUNT(*) AS ⟦volte¦times⟧ FROM ⟦osservazioni¦observations⟧ JOIN ⟦stelle¦stars⟧ ON ⟦stella¦star⟧ = id
+GROUP BY ⟦nome¦name⟧ HAVING COUNT(*) > 1 ORDER BY ⟦volte¦times⟧ DESC;
+
+SELECT ⟦nome¦name⟧ FROM ⟦stelle¦stars⟧ LEFT JOIN ⟦osservazioni¦observations⟧ ON ⟦stella¦star⟧ = id WHERE ⟦stella¦star⟧ IS NULL;
+
+INSERT INTO ⟦osservazioni¦observations⟧ VALUES (9, 4, 'Ada', 1.0);
+>>> uscita
+⟦nome | volte¦name | times⟧
+Betelgeuse | 3
+Rigel | 2
+⟦nome¦name⟧
+Altair
+Error: FOREIGN KEY constraint failed
+```
+La prima riga di ogni risposta contiene i nomi delle colonne. L'ultima istruzione cita una stella numero $9$ che nessuno ha registrato, e viene respinta.
+@ The first line of every answer contains the names of the columns. The last statement mentions a star number $9$ that nobody has recorded, and is rejected.
+::: esempio Tre conteggi della stessa cosa ¦ Three counts of the same thing
+Betelgeuse ha tre osservazioni, e in una manca lo splendore. Che cosa danno `COUNT(*)`, `COUNT(splendore)` e `AVG(splendore)`?
+@ Betelgeuse has three observations, and in one the brightness is missing. What do `COUNT(*)`, `COUNT(brightness)` and `AVG(brightness)` give?
+**I conteggi.** $3$ righe, $2$ valori presenti.
+@ **The counts.** $3$ rows, $2$ values present.
+**La media.** $(0{,}6+0{,}8)/2=0{,}7$. Il vuoto è escluso anche dal divisore. Trattarlo come zero darebbe $0{,}47$, una stella più brillante del vero.
+@ **The mean.** $(0.6+0.8)/2=0.7$. The blank is excluded from the divisor too. Treating it as zero would give $0.47$, a star brighter than it is.
+:::
+```sql Vuoti e condizioni ¦ Blanks and conditions
+SELECT COUNT(*) AS ⟦righe¦n_rows⟧, COUNT(⟦splendore¦brightness⟧) AS ⟦misure¦measured⟧, ROUND(AVG(⟦splendore¦brightness⟧), 2) AS ⟦media¦mean⟧
+FROM ⟦osservazioni¦observations⟧ WHERE ⟦stella¦star⟧ = 5;
+
+SELECT COUNT(*) AS ⟦tutte¦everything⟧ FROM ⟦osservazioni¦observations⟧;
+SELECT COUNT(*) AS ⟦sotto_o_sopra¦below_or_above⟧ FROM ⟦osservazioni¦observations⟧ WHERE ⟦splendore¦brightness⟧ < 0.5 OR ⟦splendore¦brightness⟧ >= 0.5;
+
+SELECT ⟦chi¦who⟧, COUNT(*) AS ⟦quante¦how_many⟧ FROM ⟦osservazioni¦observations⟧ GROUP BY ⟦chi¦who⟧ ORDER BY ⟦quante¦how_many⟧ DESC, ⟦chi¦who⟧;
+>>> uscita
+⟦righe | misure | media¦n_rows | measured | mean⟧
+3 | 2 | 0.7
+⟦tutte¦everything⟧
+7
+⟦sotto_o_sopra¦below_or_above⟧
+6
+⟦chi | quante¦who | how_many⟧
+Ada | 3
+Bruno | 2
+Carla | 2
+```
+
+# errori
+::: errore Mettere in `WHERE` una condizione sul gruppo ¦ Putting a condition on the group in `WHERE`
+`WHERE COUNT(*) > 1` viene rifiutata: `WHERE` guarda una riga alla volta, prima che i gruppi esistano. Le condizioni sulle righe vanno in `WHERE`, quelle sui gruppi in `HAVING`.
+@ `WHERE COUNT(*) > 1` is rejected: `WHERE` looks at one row at a time, before the groups exist. Conditions on rows go in `WHERE`, those on groups in `HAVING`.
+:::
+::: errore Sommare dopo un'unione che moltiplica ¦ Adding up after a join that multiplies
+Se una stella ha tre osservazioni e due fotografie, unendo le tre tabelle compare in $3\cdot2=6$ righe, e ogni somma è gonfiata. Si riassume **prima** di unire, oppure si contano valori distinti.
+@ If a star has three observations and two photographs, joining the three tables it appears in $3\cdot2=6$ rows, and every sum is inflated. Summarise **before** joining, or count distinct values.
+:::
+::: errore Scrivere `= NULL` ¦ Writing `= NULL`
+Il confronto con l'ignoto è ignoto, anche fra due vuoti: `splendore = NULL` restituisce sempre zero righe, senza nessun errore. Si scrive `IS NULL`.
+@ The comparison with the unknown is unknown, even between two blanks: `brightness = NULL` always returns zero rows, without any error. We write `IS NULL`.
+:::
+
+# esercizi
+::: esercizio Dalla domanda al linguaggio ¦ From the question to the language [base]
+Scrivi in SQL: i nomi delle stelle di Orione, dalla più lontana. Poi: in quante notti diverse ha osservato Ada?
+@ Write in SQL: the names of the stars of Orion, from the farthest. Then: on how many different nights did Ada observe?
+>>> soluzione
+**La prima.** `SELECT nome FROM stelle WHERE costellazione = 'Orione' ORDER BY anni_luce DESC`. Rigel, Betelgeuse.
+@ **The first.** `SELECT name FROM stars WHERE constellation = 'Orion' ORDER BY light_years DESC`. Rigel, Betelgeuse.
+---
+**La seconda.** `SELECT COUNT(DISTINCT notte) FROM osservazioni WHERE chi = 'Ada'`. Senza `DISTINCT` darebbe $3$, le osservazioni; le notti sono $2$.
+@ **The second.** `SELECT COUNT(DISTINCT night) FROM observations WHERE who = 'Ada'`. Without `DISTINCT` it would give $3$, the observations; the nights are $2$.
+:::
+::: esercizio Seguire le righe ¦ Following the rows [base]
+Nei dati dell'esempio, quante righe restano dopo ciascuna clausola di `SELECT chi, COUNT(*) FROM osservazioni WHERE splendore < 0.5 GROUP BY chi`?
+@ In the data of the example, how many rows remain after each clause of `SELECT who, COUNT(*) FROM observations WHERE brightness < 0.5 GROUP BY who`?
+>>> soluzione
+**`FROM`.** $7$.
+@ **`FROM`.** $7$.
+---
+**`WHERE`.** $-1{,}4$, $0{,}2$, $0{,}0$, $0{,}1$: $4$. Il vuoto è scartato.
+@ **`WHERE`.** $-1.4$, $0.2$, $0.0$, $0.1$: $4$. The blank is discarded.
+---
+**`GROUP BY` e `SELECT`.** Tre gruppi: Ada $2$, Bruno $1$, Carla $1$.
+@ **`GROUP BY` and `SELECT`.** Three groups: Ada $2$, Bruno $1$, Carla $1$.
+:::
+::: esercizio Contare anche gli zeri ¦ Counting the zeros too [medio]
+Si vuole, per ogni stella, quante volte è stata osservata, compreso lo zero. Perché `COUNT(*)` con `LEFT JOIN` dà un risultato sbagliato per Altair? Scrivi la versione giusta.
+@ We want, for every star, how many times it has been observed, zero included. Why does `COUNT(*)` with `LEFT JOIN` give a wrong result for Altair? Write the right version.
+>>> soluzione
+**Il difetto.** Altair compare in una riga, con i vuoti dalla parte delle osservazioni: `COUNT(*)` conta quella riga e dà $1$.
+@ **The flaw.** Altair appears in one row, with blanks on the side of the observations: `COUNT(*)` counts that row and gives $1$.
+---
+**La versione giusta.** `SELECT nome, COUNT(stella) AS volte FROM stelle LEFT JOIN osservazioni ON stella = id GROUP BY nome`. Conta i valori presenti: Altair $0$, Sirio $1$, Vega $1$, Rigel $2$, Betelgeuse $3$.
+@ **The right version.** `SELECT name, COUNT(star) AS times FROM stars LEFT JOIN observations ON star = id GROUP BY name`. It counts the values present: Altair $0$, Sirius $1$, Vega $1$, Rigel $2$, Betelgeuse $3$.
+:::
+::: esercizio Il più brillante di ogni notte ¦ The brightest of every night [medio]
+Lo splendore è una magnitudine: più è **piccola**, più la stella brilla. Per ogni notte trova la stella più brillante fra quelle misurate. Perché `SELECT notte, stella, MIN(splendore) … GROUP BY notte` è ambigua? Come si aggira?
+@ Brightness is a magnitude: the **smaller** it is, the brighter the star. For every night find the brightest star among those measured. Why is `SELECT night, star, MIN(brightness) … GROUP BY night` ambiguous? How is it got round?
+>>> soluzione
+**L'ambiguità.** In un gruppo ci sono più stelle, e `stella` da sola non dice quale. Molti sistemi rifiutano la domanda.
+@ **The ambiguity.** In a group there are several stars, and `star` alone does not say which. Many systems reject the question.
+---
+**Il giro.** Si calcola prima il minimo di ogni notte, poi si uniscono le osservazioni a quella tabella: `SELECT o.notte, o.stella FROM osservazioni o JOIN (SELECT notte, MIN(splendore) AS m FROM osservazioni GROUP BY notte) b ON o.notte = b.notte AND o.splendore = b.m`.
+@ **The way round.** First calculate the minimum of every night, then join the observations to that table: `SELECT o.night, o.star FROM observations o JOIN (SELECT night, MIN(brightness) AS m FROM observations GROUP BY night) b ON o.night = b.night AND o.brightness = b.m`.
+---
+**Il risultato.** Notte $1$: Sirio. Notte $2$: Vega. Notte $3$: Rigel. Se due stelle fossero pari, comparirebbero entrambe.
+@ **The result.** Night $1$: Sirius. Night $2$: Vega. Night $3$: Rigel. If two stars were equal, both would appear.
+:::
+::: esercizio Chi le ha viste tutte ¦ Who has seen them all [avanzato]
+Trova chi ha osservato **tutte** le stelle di Orione. SQL non ha un «per ogni». Usa una doppia negazione, poi un conteggio, e spiega perché le due strade danno lo stesso risultato. Che cosa rispondono se la costellazione è priva di stelle?
+@ Find who has observed **all** the stars of Orion. SQL has no "for every". Use a double negation, then a count, and explain why the two roads give the same result. What do they answer if the constellation has no stars?
+>>> soluzione
+**Doppia negazione.** «Ha visto tutte» equivale a «nessuna stella di Orione gli è sfuggita», cioè a due `NOT EXISTS` annidati. È la legge $\forall x\,P\equiv\lnot\exists x\,\lnot P$.
+@ **Double negation.** "Has seen them all" is equivalent to "there is no star of Orion that they have not seen": two nested `NOT EXISTS`. It is the law $\forall x\,P\equiv\lnot\exists x\,\lnot P$.
+---
+**Il conteggio.** Si contano, per ogni persona, le stelle di Orione **distinte** osservate, e si confronta con quante sono: `HAVING COUNT(DISTINCT stella) = 2`. Le stelle viste sono un sottoinsieme finito di quelle di Orione, e un sottoinsieme con lo stesso numero di elementi è l'insieme intero.
+@ **The count.** Count, for every person, the **distinct** stars of Orion observed, and compare with how many there are: `HAVING COUNT(DISTINCT star) = 2`. The stars seen are a finite subset of those of Orion, and a subset with the same number of elements is the whole set.
+---
+**I dati.** Ada ha visto $4$ e $5$, Bruno $5$ e $4$, Carla soltanto $5$: Ada e Bruno.
+@ **The data.** Ada has seen $4$ and $5$, Bruno $5$ and $4$, Carla only $5$: Ada and Bruno.
+---
+**Nessuna stella.** La doppia negazione risponde «tutti», perché un «per ogni» sul vuoto è vero. Il conteggio risponde «nessuno»: senza righe da raggruppare i gruppi mancano. Sui casi estremi le due strade si separano. $\square$
+@ **No stars.** The double negation answers "everybody", because a "for every" over the empty set is true. The count answers "nobody": without rows to group there are no groups. In extreme cases the two roads part. $\square$
+:::
+
+# domande
+::: domanda L'ordine delle clausole ¦ The order of the clauses
+Perché in molti sistemi una colonna calcolata in `SELECT` è inutilizzabile in `WHERE`?
+@ Why in many systems is a column calculated in `SELECT` unusable in `WHERE`?
+( ) Per evitare confusione fra nomi uguali. | Il motivo è l'ordine in cui le clausole agiscono.
+@ To avoid confusion between equal names. | The reason is the order in which the clauses act.
+(x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
+@ Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
+( ) Perché `WHERE` accetta soltanto numeri. | Accetta ogni condizione sulle righe che riceve.
+@ Because `WHERE` accepts only numbers. | It accepts any condition on the rows it receives.
+:::
+::: domanda Unire e perdere ¦ Joining and losing
+Unendo clienti e ordini con `JOIN`, il numero di clienti nel risultato è minore di quello di partenza. Che cosa è successo?
+@ Joining customers and orders with `JOIN`, the number of customers in the result is smaller than at the start. What has happened?
+( ) Alcuni clienti sono stati cancellati. | Una domanda legge e lascia tutto com'era.
+@ Some customers have been deleted. | A question reads and leaves everything as it was.
+( ) I clienti con molti ordini sono stati uniti in uno. | Quelli compaiono più volte, una per ordine.
+@ Customers with many orders have been merged into one. | Those appear several times, once per order.
+(x) Quelli privi di ordini sono spariti. | Per tenerli serve `LEFT JOIN`.
+@ Those without orders have disappeared. | To keep them `LEFT JOIN` is needed.
+:::
+::: domanda Un vuoto in un elenco ¦ A blank in a list
+Dieci persone, due senza età registrata. `WHERE eta <> 30` restituisce sei righe. Quante hanno trent'anni?
+@ Ten people, two without a recorded age. `WHERE age <> 30` returns six rows. How many are thirty?
+( ) Quattro. | I due senza età mancano da entrambe le parti.
+@ Four. | The two without an age are missing from both sides.
+(x) Due, fra quelle con età nota. | $10-2-6=2$; per gli ignoti il confronto dà «ignoto», e la riga è scartata.
+@ Two, among those with a known age. | $10-2-6=2$; for the unknown the comparison gives "unknown", and the row is discarded.
+( ) È impossibile saperlo dai numeri dati. | Le righe con età nota sono otto, e il conto torna.
+@ It is impossible to know from the given numbers. | The rows with a known age are eight, and the sum works out.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- SQL descrive il risultato; la macchina sceglie come ottenerlo.
+@ SQL describes the result; the machine chooses how to get it.
+- L'ordine di lavoro: unire, scartare righe, raggruppare, scartare gruppi, calcolare, ordinare.
+@ The working order: join, discard rows, group, discard groups, calculate, sort.
+- `JOIN` perde chi è senza compagni, `LEFT JOIN` lo tiene con dei vuoti.
+@ `JOIN` loses whoever has no companion, `LEFT JOIN` keeps them with blanks.
+- Un vuoto rende ignoto ogni confronto: si cerca con `IS NULL`.
+@ A blank makes every comparison unknown: we look for it with `IS NULL`.
+:::
+**Prima di questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4), [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4), [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Progettare le tabelle](unit:basi-di-dati-2).
+@ **After this lesson**: [Designing the tables](unit:basi-di-dati-2).
+**Per approfondire**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; P. Atzeni e altri, *Basi di dati*.
+@ **Further reading**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

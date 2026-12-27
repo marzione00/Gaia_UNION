@@ -1,0 +1,16 @@
+{
+ "Un indice che resta basso": "An index that stays low",
+ "Chiavi inserite": "Keys inserted",
+ "chiavi per nodo": "keys per node",
+ "chiave da cercare": "key to search for",
+ "nodi letti per la ricerca": "nodes read by the search",
+ "chiavi da scorrere senza indice": "keys to scan without an index",
+ "chiavi possibili con tre piani": "keys possible with three levels",
+ "L’indice è vuoto. Vai avanti per inserire le chiavi una alla volta.": "The index is empty. Move forward to insert the keys one at a time.",
+ "La chiave {0} si trova leggendo {1} nodi, uno per piano: a ogni nodo si sceglie un figlio solo.": "Key {0} is found by reading {1} nodes, one per level: at every node a single child is chosen.",
+ "La chiave {0} non è ancora entrata: la ricerca arriva alla foglia in cui starebbe.": "Key {0} has not entered yet: the search reaches the leaf where it would be.",
+ "qui": null,
+ "trovata": null,
+ "nuova": null,
+ "!piani": "levels"
+}

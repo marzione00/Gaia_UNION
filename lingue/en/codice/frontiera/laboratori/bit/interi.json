@@ -1,0 +1,13 @@
+{
+ "Una fila di bit, due letture": "One row of bits, two readings",
+ "con il segno": "signed",
+ "Ribalta tutti": "Flip all",
+ "senza segno": "unsigned",
+ "in esadecimale": "in hexadecimal",
+ "valori possibili": "possible values",
+ "da −{0} a {1}": "from −{0} to {1}",
+ "da 0 a {0}": "from 0 to {0}",
+ "Il primo bit è acceso e pesa in negativo: tutti gli altri insieme non arrivano a compensarlo.": "The first bit is on and weighs negatively: all the others together cannot make up for it.",
+ "Il primo bit è spento: il numero è lo stesso nelle due letture.": "The first bit is off: the number is the same in both readings.",
+ "Tocca una casella per accenderla o spegnerla: ogni posto vale il doppio di quello alla sua destra.": "Touch a box to switch it on or off: every place is worth twice the one on its right."
+}

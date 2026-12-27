@@ -1,0 +1,284 @@
+unit: sistemi-operativi-4
+titolo: Dal comando al programma ¦ From the command to the program
+sottotitolo: Che cosa succede fra il tasto invio e il primo risultato, e come un file sopravvive a un'interruzione di corrente ¦ What happens between the enter key and the first result, and how a file survives a power cut
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un invio e mille passaggi ¦ One enter key and a thousand steps
+Scrivi `conta relazione.txt` in un terminale e premi invio. Dopo un attimo compare un numero. In mezzo un programma ha chiesto di farne partire un altro, qualcuno ha trovato un file per nome fra un milione, ha controllato che tu potessi leggerlo, e il risultato è arrivato sullo schermo. Chi ha fatto che cosa? E se a metà del salvataggio di quel file fosse mancata la corrente, che cosa avresti trovato alla riaccensione?
+@ You write `count report.txt` in a terminal and press enter. After a moment a number appears. In between a program asked for another to be started, somebody found a file by name among a million, checked that you could read it, and the result reached the screen. Who did what? And if halfway through saving that file the power had failed, what would you have found on switching on again?
+:::
+Nessuno di questi lavori lo può fare un programma da solo. Tutti passano da un gruppo ristretto di richieste al sistema operativo, qualche centinaio in tutto, quasi invariate dagli anni Settanta. Con una decina di loro si spiega l'intera scena.
+@ None of these jobs can be done by a program alone. They all go through a small group of requests to the operating system, a few hundred in all, almost unchanged since the Seventies. With about ten of them the whole scene is explained.
+
+# idea
+::: idea Uno sportello con il vetro ¦ A counter with a glass
+In una banca il denaro sta dietro un vetro. Il cliente compila un modulo, lo passa sotto, e aspetta. L'impiegato controlla firma e diritto, fa l'operazione, restituisce una ricevuta. Il cliente non entra mai nel caveau. Un programma è il cliente, il **nucleo** del sistema operativo è l'impiegato, il modulo è una **chiamata di sistema**.
+@ In a bank the money is behind a glass. The customer fills in a form, passes it underneath, and waits. The clerk checks signature and entitlement, carries out the operation, returns a receipt. The customer never enters the vault. A program is the customer, the **kernel** of the operating system is the clerk, the form is a **system call**.
+:::
+Il vetro è un bit dentro il processore. Quando è acceso si possono eseguire tutte le istruzioni e toccare i dispositivi. Quando è spento le istruzioni pericolose sono vietate. I programmi girano con il bit spento, e l'unico modo di accenderlo è l'istruzione `syscall`, che nello stesso tempo **salta** in un punto scelto dal nucleo. Si entra soltanto dalla porta con l'impiegato.
+@ The glass is a bit inside the processor. When it is on all the instructions can be executed and the devices can be touched. When it is off the dangerous instructions are forbidden. Programs run with the bit off, and the only way of switching it on is the instruction `syscall`, which at the same time **jumps** to a point chosen by the kernel. One can enter only through the door with the clerk.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'impiegato è una persona diversa dal cliente. Il nucleo lavora sullo stesso processore, al posto del programma, con una memoria che il programma non vede.
+@ The clerk is a different person from the customer. The kernel works on the same processor, in place of the program, with a memory that the program does not see.
+- Allo sportello si va di rado. Un programma fa migliaia di richieste al secondo, e ciascuna costa quanto qualche centinaio di addizioni: conviene raccoglierle.
+@ One goes to the counter rarely. A program makes thousands of requests per second, and each costs as much as a few hundred additions: it pays to gather them.
+
+# esperimento
+::: previsione Una funzione che ritorna due volte ¦ A function that returns twice
+La chiamata `fork` crea una copia del processo che la esegue. La copia ha la sua memoria e riprende dallo stesso punto. Un programma ha `x` uguale a $1$, chiama `fork`, e la copia aggiunge $41$ a `x`. Quanto vale `x` nel processo originale?
+@ The call `fork` creates a copy of the process that executes it. The copy has its own memory and resumes from the same point. A program has `x` equal to $1$, calls `fork`, and the copy adds $41$ to `x`. What is `x` worth in the original process?
+(x) $1$
+@ $1$
+( ) $42$
+@ $42$
+( ) Dipende da chi arriva prima.
+@ It depends on who gets there first.
+( ) `x` sparisce, perché appartiene alla copia.
+@ `x` disappears, because it belongs to the copy.
+>>> esito
+Dopo `fork` ci sono due processi, ciascuno con la propria casa: stesso indirizzo per `x`, due quadri diversi appena uno dei due scrive. La modifica della copia resta sua. Per comunicare i due devono chiedere al sistema un canale.
+@ After `fork` there are two processes, each with its own home: same address for `x`, two different frames as soon as one of the two writes. The copy's change stays its own. To communicate the two must ask the system for a channel.
+:::
+::: laboratorio processore
+{"codice":[".data","⟦saluto¦greeting⟧: .ascii \"⟦Ciao¦Hey!⟧\\n\"",".text","mov rax, 1  # ⟦servizio 1: scrivere¦service 1: write⟧","mov rdi, 1  # ⟦su quale canale¦on which channel⟧","lea rsi, ⟦saluto¦greeting⟧","mov rdx, 5  # ⟦quanti byte¦how many bytes⟧","syscall","mov rax, 60  # ⟦servizio 60: finire¦service 60: end⟧","mov rdi, 0  # ⟦codice: tutto bene¦code: all well⟧","syscall"],"registri":{}}
+---
+È il più piccolo programma che dica qualcosa. Avanza fino al primo `syscall`: prima di quella riga i registri si riempiono e fuori non accade nulla. Che cosa contiene `rax` subito dopo? Riduci il numero di byte: che cosa si vede? Togli le ultime tre righe: come finisce il programma?
+@ It is the smallest program that says something. Move forward to the first `syscall`: before that line the registers fill and nothing happens outside. What does `rax` contain right after? Reduce the number of bytes: what is seen? Remove the last three lines: how does the program end?
+:::
+La risposta del sistema arriva in `rax`: quanti byte sono stati scritti davvero. Un programma accurato la controlla sempre, perché il disco può essere pieno e il canale chiuso.
+@ The system's answer arrives in `rax`: how many bytes were really written. A careful program always checks it, because the disk may be full and the channel closed.
+
+# formalismo
+::: definizione Quattro chiamate per far nascere un programma ¦ Four calls to give birth to a program
+- `fork` crea una copia del processo. Al genitore restituisce il numero del figlio, al figlio restituisce $0$: è così che ciascuno sa chi è.
+@ `fork` creates a copy of the process. To the parent it returns the child's number, to the child it returns $0$: this is how each knows who it is.
+- `exec` sostituisce il programma dentro il processo: stessa casa, arredamento nuovo. Se riesce, il programma di prima è finito.
+@ `exec` replaces the program inside the process: same home, new furniture. If it succeeds, the previous program is over.
+- `exit` termina il processo e lascia un numero, $0$ se tutto è andato bene.
+@ `exit` ends the process and leaves a number, $0$ if all went well.
+- `wait` ferma il genitore finché un figlio finisce, e gli consegna quel numero.
+@ `wait` stops the parent until a child ends, and hands it that number.
+:::
+::: lettura Come nasce un programma ¦ How a program is born
+{{fig:nascita}}
+---
+$$\parte{f}{\texttt{fork}}\;\to\;\parte{e}{\texttt{exec}}\;\to\;\parte{x}{\texttt{exit}}\;\to\;\parte{w}{\texttt{wait}}$$
+[p] ⟦il terminale¦the terminal⟧ : un programma come gli altri, che legge comandi e ne avvia di nuovi
+@ a program like the others, which reads commands and starts new ones
+[f] $\texttt{fork}$ : da un processo se ne ottengono due; per un attimo sono identici
+@ from one process we get two; for a moment they are identical
+[e] $\texttt{exec}$ : la copia carica il programma richiesto e dimentica quello vecchio
+@ the copy loads the requested program and forgets the old one
+[w] $\texttt{wait}$ : il genitore dorme; un `&` in fondo al comando gli dice di proseguire senza aspettare
+@ the parent sleeps; an `&` at the end of the command tells it to go on without waiting
+[x] $\texttt{exit}$ : il codice di uscita sveglia il genitore, che mostra di nuovo il cursore
+@ the exit code wakes the parent, which shows the cursor again
+:::
+Fra `fork` ed `exec` la copia può preparare l'ambiente: per esempio aprire un file al posto dello schermo. È così che funziona `conta relazione.txt > esito.txt`, e il programma `conta` ne resta all'oscuro.
+@ Between `fork` and `exec` the copy can prepare the environment: for example open a file in place of the screen. This is how `count report.txt > result.txt` works, and the program `count` is unaware of it.
+**I file.** Per il sistema un file è una fila di byte con una **scheda**, detta *inode*: proprietario, permessi, lunghezza, date, e l'elenco dei blocchi del disco che lo contengono. Il nome nella scheda manca. I nomi stanno nelle **cartelle**, che sono file speciali con righe «nome, numero di scheda». Per trovare `/casa/ada/relazione.txt` si legge la cartella principale, vi si cerca `casa`, si legge quella, e così via.
+@ **Files.** For the system a file is a row of bytes with a **card**, called an *inode*: owner, permissions, length, dates, and the list of the disk blocks that contain it. The name is missing from the card. The names are in the **directories**, which are special files with rows "name, card number". To find `/home/ada/report.txt` the main directory is read, `home` is looked for in it, that one is read, and so on.
+La scheda contiene pochi indirizzi di blocchi, abbastanza per i file piccoli. Per quelli grandi contiene l'indirizzo di un blocco pieno di indirizzi, e poi di un blocco di blocchi di indirizzi. È la stessa idea delle tabelle di pagine: un albero che cresce soltanto dove serve.
+@ The card contains few block addresses, enough for small files. For large ones it contains the address of a block full of addresses, and then of a block of blocks of addresses. It is the same idea as page tables: a tree that grows only where needed.
+::: legge Sostituire un file senza rischi ¦ Replacing a file without risk
+Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente.
+@ To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all.
+:::
+::: approfondimento Contenitori ¦ Containers
+Un processo vede il mondo attraverso le chiamate di sistema: l'elenco dei file, dei processi, delle schede di rete. Se il nucleo risponde a quel processo con elenchi **diversi**, il processo crede di trovarsi su un'altra macchina. Su Linux questi elenchi separati si chiamano spazi dei nomi, e insieme ai limiti di memoria e di processore formano un contenitore. Dentro, il primo processo ha il numero $1$, la cartella principale è una cartella qualunque del vero disco, e la rete ha un indirizzo suo. Un contenitore parte in una frazione di secondo, perché è un processo come gli altri. Una **macchina virtuale** va più a fondo: finge un intero computer, su cui si avvia un nucleo suo. Isola di più e pesa di più. La gran parte dei servizi in rete gira oggi in contenitori, spesso dentro macchine virtuali.
+@ A process sees the world through system calls: the list of files, of processes, of network cards. If the kernel answers that process with **different** lists, the process believes it is on another machine. On Linux these separate lists are called namespaces, and together with limits on memory and processor they form a container. Inside, the first process has number $1$, the main directory is an ordinary directory of the real disk, and the network has an address of its own. A container starts in a fraction of a second, because it is a process like the others. A **virtual machine** goes deeper: it pretends to be a whole computer, on which its own kernel starts. It isolates more and weighs more. Most network services today run in containers, often inside virtual machines.
+:::
+
+# dimostrazione
+**Il salvataggio sicuro.** Si guardi che cosa trova chi apre il file dopo un'interruzione in un momento qualsiasi. **Prima** della rinomina il nome definitivo porta ancora alla vecchia scheda, intatta: si legge la versione vecchia, e avanza un file provvisorio da cancellare. **Dopo** la rinomina il nome porta alla scheda nuova, e il suo contenuto era già sul disco grazie a `fsync`: si legge la versione nuova. **Durante** la rinomina, per la garanzia, ci si trova in uno dei due casi. Una versione a metà è impossibile. $\square$
+@ **Saving safely.** Look at what is found by whoever opens the file after an interruption at any moment. **Before** the renaming the final name still leads to the old card, intact: the old version is read, and a temporary file is left over to be deleted. **After** the renaming the name leads to the new card, and its content was already on disk thanks to `fsync`: the new version is read. **During** the renaming, by the guarantee, we are in one of the two cases. A half-finished version is impossible. $\square$
+**Come fa il sistema a garantire «tutto o niente».** Prima di toccare le cartelle scrive in una zona apposita, il **giornale**, l'elenco completo delle modifiche, e in fondo un segno di chiusura. Poi le esegue. Alla riaccensione rilegge il giornale. Se il segno manca, scarta l'elenco: le cartelle non erano ancora state toccate. Se c'è, riesegue tutte le modifiche, anche quelle già fatte: scrivere due volte lo stesso valore nello stesso posto lascia lo stesso risultato. $\square$
+@ **How the system guarantees "all or nothing".** Before touching the directories it writes in a dedicated area, the **journal**, the complete list of the changes, and at the end a closing mark. Then it carries them out. On switching on again it rereads the journal. If the mark is missing, it discards the list: the directories had not been touched yet. If it is there, it carries out all the changes again, even those already done: writing twice the same value in the same place leaves the same result. $\square$
+
+# esempi
+::: esempio Due nomi per un file ¦ Two names for one file
+Nella cartella ci sono le righe «`a`, scheda $77$» e «`b`, scheda $77$». Si cancella `a`. Che cosa succede al contenuto?
+@ In the directory there are the rows "`a`, card $77$" and "`b`, card $77$". `a` is deleted. What happens to the content?
+**La cancellazione.** Si toglie la riga della cartella, e il contatore dei nomi nella scheda passa da $2$ a $1$.
+@ **The deletion.** The row of the directory is removed, and the counter of names in the card goes from $2$ to $1$.
+**Il contenuto.** Resta, raggiungibile come `b`. I blocchi si liberano quando il contatore arriva a zero e nessun processo tiene il file aperto. Per questo un registro cancellato può continuare a occupare il disco finché il programma che lo scrive non viene riavviato.
+@ **The content.** It stays, reachable as `b`. The blocks are freed when the counter reaches zero and no process keeps the file open. This is why a deleted log can go on occupying the disk until the program that writes it is restarted.
+:::
+::: esempio Quanto è grande un file al massimo ¦ How large a file can be at most
+Una scheda ha dodici indirizzi diretti, uno a un blocco di indirizzi, uno a due livelli, uno a tre livelli. I blocchi sono da $4$ KiB e un indirizzo occupa $4$ byte.
+@ A card has twelve direct addresses, one to a block of addresses, one with two levels, one with three levels. Blocks are of $4$ KiB and an address takes $4$ bytes.
+**Quanti per blocco.** $4096/4=1024$ indirizzi.
+@ **How many per block.** $4096/4=1024$ addresses.
+**I contributi.** Diretti: $48$ KiB. Un livello: $1024\cdot4$ KiB $=4$ MiB. Due livelli: $4$ GiB. Tre livelli: $4$ TiB.
+@ **The contributions.** Direct: $48$ KiB. One level: $1024\cdot4$ KiB $=4$ MiB. Two levels: $4$ GiB. Three levels: $4$ TiB.
+**La lezione.** Il tetto è poco sopra i $4$ TiB, e un file da una pagina si raggiunge senza intermediari. La maggior parte dei file è piccola, e il disegno li favorisce.
+@ **The lesson.** The ceiling is a little above $4$ TiB, and a one-page file is reached without intermediaries. Most files are small, and the design favours them.
+:::
+Il programma crea davvero un figlio, gli parla con un canale, poi mostra due nomi per la stessa scheda e un salvataggio sicuro.
+@ The program really creates a child, talks to it through a channel, then shows two names for the same card and a safe save.
+```python Padri, figli, schede ¦ Parents, children, cards
+import os
+import tempfile
+
+⟦leggo, scrivo¦reading, writing⟧ = os.pipe()
+x = 1
+⟦figlio¦child⟧ = os.fork()
+if ⟦figlio¦child⟧ == 0:
+    x += 41
+    os.write(⟦scrivo¦writing⟧, f"⟦nel figlio¦in the child⟧ x = {x}".encode())
+    os._exit(7)
+os.close(⟦scrivo¦writing⟧)
+print(os.read(⟦leggo¦reading⟧, 100).decode())
+_, ⟦stato¦status⟧ = os.waitpid(⟦figlio¦child⟧, 0)
+print("⟦nel genitore¦in the parent⟧ x =", x, "| ⟦codice di uscita¦exit code⟧", os.waitstatus_to_exitcode(⟦stato¦status⟧))
+
+with tempfile.TemporaryDirectory() as ⟦cartella¦directory⟧:
+    os.chdir(⟦cartella¦directory⟧)
+    with open("a", "w", encoding="utf-8") as f:
+        f.write("⟦vecchia¦old⟧")
+    os.link("a", "b")
+    print(os.stat("a").st_ino == os.stat("b").st_ino, os.stat("a").st_nlink)
+
+    with open("a.⟦prova¦tmp⟧", "w", encoding="utf-8") as f:
+        f.write("⟦nuova¦new⟧")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace("a.⟦prova¦tmp⟧", "a")
+    print(open("a").read(), open("b").read(), os.stat("b").st_nlink)
+    os.chdir("/")
+>>> uscita
+⟦nel figlio x = 42¦in the child x = 42⟧
+⟦nel genitore x = 1 | codice di uscita 7¦in the parent x = 1 | exit code 7⟧
+True 2
+⟦nuova vecchia 1¦new old 1⟧
+```
+Il figlio ha cambiato la sua `x` e lasciato intatta quella del genitore. Nella seconda parte la rinomina ha legato il nome `a` a una scheda nuova: chi legge `b` trova ancora la versione vecchia, rimasta con un nome solo.
+@ The child has changed its own `x` and left the parent's intact. In the second part the renaming has tied the name `a` to a new card: whoever reads `b` still finds the old version, left with a single name.
+
+# errori
+::: errore Credere scritto ciò che è soltanto affidato ¦ Believing written what has only been entrusted
+Quando `write` ritorna, i byte sono nella memoria del nucleo, che li porterà al disco con calma, anche dopo mezzo minuto. Se la corrente manca prima, si perdono. Per i dati importanti si chiede `fsync` e si aspetta la risposta.
+@ When `write` returns, the bytes are in the memory of the kernel, which will take them to disk at leisure, even after half a minute. If the power fails before, they are lost. For important data `fsync` is asked for and its answer awaited.
+:::
+::: errore Riscrivere un file al suo posto ¦ Rewriting a file in place
+Aprire un file in scrittura lo **svuota** subito. Fra quel momento e la fine del salvataggio, un errore lascia un file vuoto o a metà, e la versione vecchia è già andata. Il giro del file provvisorio costa una riga in più.
+@ Opening a file for writing **empties** it at once. Between that moment and the end of the save, an error leaves an empty or half-finished file, and the old version is already gone. Going through the temporary file costs one more line.
+:::
+::: errore Ignorare il codice di uscita ¦ Ignoring the exit code
+Un programma che fallisce lo dice con un numero diverso da zero, e spesso in silenzio. Una sequenza di comandi che prosegue comunque può cancellare gli originali dopo una copia mai riuscita.
+@ A program that fails says so with a number different from zero, and often in silence. A sequence of commands that goes on regardless can delete the originals after a copy that never succeeded.
+:::
+
+# esercizi
+::: esercizio Contare i processi ¦ Counting the processes [base]
+Un programma esegue `fork` tre volte di seguito, senza controllare il risultato. Quanti processi ci sono alla fine? E se poi ciascuno scrive una riga, quante righe compaiono, e in che ordine?
+@ A program executes `fork` three times in a row, without checking the result. How many processes are there at the end? And if each then writes one line, how many lines appear, and in what order?
+>>> soluzione
+**I processi.** Ogni chiamata è eseguita da tutti quelli presenti e li raddoppia: $2^3=8$.
+@ **The processes.** Every call is executed by all those present and doubles them: $2^3=8$.
+---
+**Le righe.** Otto. L'ordine lo decide chi distribuisce il processore, e può cambiare a ogni esecuzione.
+@ **The lines.** Eight. The order is decided by whoever hands out the processor, and can change at every run.
+:::
+::: esercizio Cercare per nome ¦ Looking up by name [base]
+Quante schede e quante cartelle si leggono, partendo dalla scheda della cartella principale, per arrivare alla scheda di `/casa/ada/relazione.txt`? Perché la seconda volta è quasi istantaneo?
+@ How many cards and how many directories are read, starting from the card of the main directory, to arrive at the card of `/home/ada/report.txt`? Why is the second time almost instantaneous?
+>>> soluzione
+**Il cammino.** Scheda e contenuto di `/`, di `casa`, di `ada`, poi la scheda del file: quattro schede e tre cartelle.
+@ **The path.** Card and content of `/`, of `home`, of `ada`, then the card of the file: four cards and three directories.
+---
+**La seconda volta.** Schede e cartelle lette da poco sono rimaste in memoria. È ancora una cache.
+@ **The second time.** Cards and directories read recently have stayed in memory. It is a cache again.
+:::
+::: esercizio Raccogliere le richieste ¦ Gathering the requests [medio]
+Una chiamata di sistema costa circa $200$ ns, e copiare un byte $0{,}1$ ns. Quanto dura scrivere un file di un milione di byte con una chiamata per byte? E a pezzi da $4096$? Con quale grandezza la chiamata costa quanto la copia?
+@ A system call costs about $200$ ns, and copying a byte $0.1$ ns. How long does it take to write a file of a million bytes with one call per byte? And in pieces of $4096$? At which size does the call cost as much as the copy?
+>>> soluzione
+**Un byte alla volta.** $10^6\cdot200{,}1$ ns $\approx0{,}2$ secondi.
+@ **One byte at a time.** $10^6\cdot200.1$ ns $\approx0.2$ seconds.
+---
+**A pezzi.** $245$ chiamate: $49\,000+100\,000$ ns, circa $0{,}15$ ms. Più di mille volte meno.
+@ **In pieces.** $245$ calls: $49\,000+100\,000$ ns, about $0.15$ ms. Over a thousand times less.
+---
+**Il pareggio.** $0{,}1\,n=200$: duemila byte. Le librerie raccolgono da sole qualche migliaio di byte prima di chiamare.
+@ **Breaking even.** $0.1\,n=200$: two thousand bytes. Libraries gather a few thousand bytes by themselves before calling.
+:::
+::: esercizio Un tubo fra due programmi ¦ A pipe between two programs [medio]
+Nel comando `genera | filtra` il sistema crea un canale con una memoria di $64$ KiB. Che cosa succede se `genera` è molto più veloce? E se `filtra` finisce subito? Che vantaggio c'è rispetto a scrivere un file provvisorio e leggerlo dopo?
+@ In the command `generate | filter` the system creates a channel with a memory of $64$ KiB. What happens if `generate` is much faster? And if `filter` ends at once? What is the advantage over writing a temporary file and reading it afterwards?
+>>> soluzione
+**Chi scrive è veloce.** Quando il canale è pieno `write` lo ferma, e lo sveglia appena si libera posto: i due vanno al passo del più lento.
+@ **The writer is fast.** When the channel is full `write` stops it, and wakes it as soon as room is freed: the two go at the pace of the slower.
+---
+**Chi legge finisce.** Alla scrittura seguente il primo riceve un avviso che nessuno ascolta, e di solito termina.
+@ **The reader ends.** At the next write the first receives a notice that nobody is listening, and usually ends.
+---
+**Il vantaggio.** Lavorano insieme, il primo risultato esce subito, e bastano $64$ KiB anche per dati infiniti.
+@ **The advantage.** They work together, the first result comes out at once, and $64$ KiB are enough even for infinite data.
+:::
+::: esercizio Un giornale che regge ¦ A journal that holds [avanzato]
+Il giornale contiene la riga «aggiungi $10$ alla lunghezza del file». La macchina si spegne a metà e alla riaccensione si riesegue tutto. Perché questa riga è pericolosa? Come va scritta? Dimostra che con la forma giusta il recupero funziona anche se la corrente manca **durante** il recupero, quante volte si vuole.
+@ The journal contains the row "add $10$ to the length of the file". The machine switches off halfway and on switching on again everything is carried out again. Why is this row dangerous? How should it be written? Prove that with the right form the recovery works even if the power fails **during** the recovery, as many times as we like.
+>>> soluzione
+**Il pericolo.** Se la modifica era già stata eseguita, rifarla aggiunge $10$ due volte.
+@ **The danger.** If the change had already been carried out, doing it again adds $10$ twice.
+---
+**La forma giusta.** «La lunghezza **è** $310$»: il valore finale al posto della differenza.
+@ **The right form.** "The length **is** $310$": the final value in place of the difference.
+---
+**La prova.** Ogni riga $r_i$ scrive valori fissi in posti fissi. Eseguire $r_1,\dots,r_m$ e poi ricominciare da $r_1$ dà alla fine, in ogni posto, il valore dell'ultima riga che lo riguarda, qualunque cosa contenesse prima. Un recupero interrotto lascia i posti in uno stato qualunque, e il giornale intatto; il recupero seguente li porta tutti allo stato finale. Vale per ogni numero di interruzioni, purché prima o poi un recupero arrivi in fondo. $\square$
+@ **The proof.** Every row $r_i$ writes fixed values in fixed places. Carrying out $r_1,\dots,r_m$ and then starting again from $r_1$ gives in the end, in every place, the value of the last row that concerns it, whatever it contained before. An interrupted recovery leaves the places in any state whatever, and the journal intact; the next recovery takes them all to the final state. It holds for any number of interruptions, provided sooner or later one recovery reaches the end. $\square$
+:::
+
+# domande
+::: domanda Dopo `exec` ¦ After `exec`
+Un processo chiama `exec` con successo. Che cosa resta del programma che ha fatto la chiamata?
+@ A process calls `exec` successfully. What is left of the program that made the call?
+(x) Nulla: il processo esegue il programma nuovo dall'inizio. | Restano il numero del processo e i file aperti.
+@ Nothing: the process executes the new program from the beginning. | The process number and the open files remain.
+( ) Riprende dalla riga seguente quando il nuovo finisce. | Per questo si usa prima `fork`, e aspetta il genitore.
+@ It resumes from the next line when the new one ends. | For this `fork` is used first, and the parent waits.
+( ) Continua in parallelo con quello nuovo. | Due programmi insieme richiedono due processi.
+@ It continues in parallel with the new one. | Two programs together require two processes.
+:::
+::: domanda Chi apre i file ¦ Who opens the files
+Un programma scritto male prova a leggere un file riservato. Dove viene fermato?
+@ A badly written program tries to read a confidential file. Where is it stopped?
+( ) Nella libreria del linguaggio. | Una libreria si può aggirare: gira con gli stessi poteri del programma.
+@ In the library of the language. | A library can be bypassed: it runs with the same powers as the program.
+( ) Nel disco, che riconosce l'utente. | Il disco obbedisce al nucleo e ignora gli utenti.
+@ In the disk, which recognises the user. | The disk obeys the kernel and ignores users.
+(x) Nel nucleo, che confronta la richiesta con i permessi sulla scheda. | È l'unica strada verso il disco.
+@ In the kernel, which compares the request with the permissions on the card. | It is the only road to the disk.
+:::
+::: domanda Il momento peggiore ¦ The worst moment
+Con il salvataggio per rinomina la corrente manca mentre si scrive il file provvisorio. Che cosa trova l'utente?
+@ With saving by renaming the power fails while the temporary file is being written. What does the user find?
+(x) La versione precedente, intera. | Il nome definitivo porta ancora alla vecchia scheda.
+@ The previous version, whole. | The final name still leads to the old card.
+( ) Nessun file con quel nome. | Il nome si sposta soltanto alla fine, in un colpo.
+@ No file with that name. | The name moves only at the end, in one stroke.
+( ) Un file mescolato, metà vecchio e metà nuovo. | I due contenuti stanno in blocchi diversi.
+@ A mixed file, half old and half new. | The two contents are in different blocks.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un programma chiede, il nucleo controlla ed esegue: `syscall` è l'unica porta.
+@ A program asks, the kernel checks and executes: `syscall` is the only door.
+- `fork` copia, `exec` sostituisce, `exit` finisce, `wait` aspetta.
+@ `fork` copies, `exec` replaces, `exit` ends, `wait` waits.
+- I nomi stanno nelle cartelle, i dati e i permessi nelle schede.
+@ Names are in the directories, data and permissions in the cards.
+- File provvisorio, `fsync`, rinomina: un salvataggio che regge a ogni interruzione.
+@ Temporary file, `fsync`, rename: a save that withstands any interruption.
+:::
+**Prima di questa lezione**: [Memoria a pagine](unit:sistemi-operativi-3), [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
+@ **Before this lesson**: [Memory in pages](unit:sistemi-operativi-3), [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**Dopo questa lezione**: [Buste dentro buste](unit:reti-1). Il giornale torna in [Transazioni](unit:basi-di-dati-4).
+@ **After this lesson**: [Envelopes inside envelopes](unit:reti-1). The journal comes back in [Transactions](unit:basi-di-dati-4).
+**Per approfondire**: W. Stevens e S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, la parte sulla persistenza.
+@ **Further reading**: W. Stevens and S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the part on persistence.

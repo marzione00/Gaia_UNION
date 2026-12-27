@@ -1,0 +1,277 @@
+unit: memoria-e-cache-1
+titolo: Vicino e lontano ¦ Near and far
+sottotitolo: Un processore passa buona parte del tempo ad aspettare la memoria, e tenere vicino ciò che servirà è metà del suo mestiere ¦ A processor spends much of its time waiting for memory, and keeping close what will be needed is half of its job
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La stessa somma, sedici volte più lenta ¦ The same sum, sixteen times slower
+Una tabella ha $4096$ righe e $4096$ colonne di numeri. La si somma due volte. La prima percorrendo una riga dopo l'altra, la seconda una colonna dopo l'altra. Le addizioni sono le stesse, circa diciassette milioni, e il risultato è identico. Su una macchina di prova la prima richiede $0{,}6$ nanosecondi per numero e la seconda $9{,}5$. Che cosa fa il processore in quel tempo?
+@ A table has $4096$ rows and $4096$ columns of numbers. It is added up twice. The first time going through one row after another, the second one column after another. The additions are the same, about seventeen million, and the result is identical. On a test machine the first takes $0.6$ nanoseconds per number and the second $9.5$. What does the processor do in that time?
+:::
+Aspetta. Un'addizione dura un terzo di nanosecondo, e andare a prendere un dato nella memoria principale ne costa cento. Fra il calcolo e i dati c'è una distanza, e nasconderla è l'impresa più riuscita di chi progetta i computer. Il secondo programma, senza volerlo, l'ha messa allo scoperto.
+@ It waits. An addition lasts a third of a nanosecond, and fetching a datum from main memory costs a hundred. Between calculation and data there is a distance, and hiding it is the most successful feat of those who design computers. The second program, without meaning to, has laid it bare.
+
+# idea
+::: idea La scrivania, lo scaffale, il magazzino ¦ The desk, the shelf, the storehouse
+Chi studia tiene sulla scrivania i due libri che sta usando. Sullo scaffale accanto ce ne sono cento, a un passo. In magazzino, a mezz'ora di strada, ce n'è un milione. Quando serve un libro del magazzino conviene portarne via una **scatola intera**, perché i vicini di quel libro serviranno presto, e conviene lasciarla sullo scaffale, perché lo stesso libro servirà ancora.
+@ Someone studying keeps on the desk the two books in use. On the shelf nearby there are a hundred, one step away. In the storehouse, half an hour away, there are a million. When a book from the storehouse is needed it pays to take away a **whole box**, because the neighbours of that book will be needed soon, and it pays to leave it on the shelf, because the same book will be needed again.
+:::
+Le due abitudini hanno un nome. Ciò che è stato usato da poco sarà riusato presto: è la **località nel tempo**. Ciò che sta vicino a un dato appena usato servirà presto: è la **località nello spazio**. Quasi tutti i programmi le rispettano senza saperlo, perché fanno cicli e scorrono elenchi.
+@ The two habits have a name. What has been used recently will be reused soon: it is **temporal locality**. What lies close to a datum just used will be needed soon: it is **spatial locality**. Almost all programs respect them without knowing, because they do loops and run through lists.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un lettore sceglie che cosa tenere vicino. Nel processore lo decide un circuito, con una regola fissa, e il programma può soltanto comportarsi in modo da farlo lavorare bene.
+@ A reader chooses what to keep close. In the processor a circuit decides, with a fixed rule, and the program can only behave in such a way as to make it work well.
+- Il libro preso dal magazzino ne esce. Qui se ne porta una **copia**, e quando la copia viene modificata bisogna ricordarsi di aggiornare l'originale.
+@ The book taken from the storehouse leaves it. Here a **copy** is brought, and when the copy is modified the original must be remembered and updated.
+
+# esperimento
+::: previsione Due strade sulla stessa tabella ¦ Two roads on the same table
+Una tabella $16\times16$ è scritta in memoria riga dopo riga. La memoria vicina contiene otto blocchi, e ogni blocco quattro valori consecutivi. Leggendo **per colonne**, quante delle $256$ letture trovano il valore già vicino?
+@ A $16\times16$ table is written in memory row after row. The near memory contains eight blocks, and every block four consecutive values. Reading **by columns**, how many of the $256$ reads find the value already close?
+( ) $192$, tre su quattro.
+@ $192$, three out of four.
+( ) $128$, la metà.
+@ $128$, half.
+(x) Nessuna.
+@ None.
+( ) $240$
+@ $240$
+>>> esito
+Scendendo lungo una colonna si toccano sedici blocchi diversi, uno per riga. Ce ne stanno otto: quando si torna alla prima riga, per la colonna seguente, il suo blocco è uscito da un pezzo. Si paga il viaggio ogni volta. Per righe ogni viaggio porta quattro valori, che si usano subito tutti: tre letture su quattro sono gratis.
+@ Going down a column sixteen different blocks are touched, one per row. Eight fit: when we return to the first row, for the next column, its block has long gone. The journey is paid every time. By rows every journey brings four values, which are all used at once: three reads out of four are free.
+:::
+::: laboratorio cache
+{"vista":"griglia","lato":16,"byte":4,"blocco":16,"blocchi":8,"scelte":[{"nome":"⟦per righe¦by rows⟧","ordine":"righe"},{"nome":"⟦per colonne¦by columns⟧","ordine":"colonne"},{"nome":"⟦a quadretti¦by tiles⟧","ordine":"quadretti"}]}
+---
+Premi «avanti» e guarda il disegno che si forma: verde se il valore era già vicino, rosso se si è dovuto aspettare. Che motivo si vede per righe? E per colonne? Poi raddoppia i blocchi nella cache, da $8$ a $16$: quale delle due strade cambia, e perché proprio a $16$?
+@ Press "forward" and watch the pattern that forms: green if the value was already close, red if we had to wait. Which pattern is seen by rows? And by columns? Then double the blocks in the cache, from $8$ to $16$: which of the two roads changes, and why exactly at $16$?
+:::
+Per righe si vede una colonna rossa ogni quattro. Per colonne è tutto rosso, finché nella cache entrano sedici blocchi, uno per riga: allora l'intera colonna resta vicina e le tre successive arrivano in regalo. Fra «tutto male» e «tutto bene» passa una soglia sottile.
+@ By rows one column in four is red. By columns everything is red, until sixteen blocks fit in the cache, one per row: then the whole column stays close and the next three come as a gift. Between "all bad" and "all good" lies a thin threshold.
+
+# formalismo
+La memoria di un computer è fatta di piani. Più un piano è vicino al processore, più è veloce, piccolo e caro.
+@ The memory of a computer is made of levels. The closer a level is to the processor, the faster, smaller and more expensive it is.
+::: lettura I piani della memoria ¦ The levels of memory
+{{fig:scaffali}}
+---
+$$\parte{r}{0{,}3}\;<\;\parte{c}{1,\,5,\,20}\;<\;\parte{m}{100}\;\ll\;\parte{d}{100\,000}\quad\text{ns}$$
+[r] $0{,}3$ : i registri: sedici numeri, disponibili subito
+@ the registers: sixteen numbers, available at once
+[c] $1,5,20$ : tre piani di **cache**, chiamati L1, L2, L3, gestiti dal processore
+@ three levels of **cache**, called L1, L2, L3, managed by the processor
+[m] $100$ : la memoria principale: in quel tempo si farebbero trecento addizioni
+@ main memory: in that time three hundred additions could be done
+[d] $100\,000$ : un disco a stato solido; uno meccanico impiega cento volte di più
+@ a solid-state disk; a mechanical one takes a hundred times longer
+:::
+I numeri sono ordini di grandezza, e cambiano da una macchina all'altra. I rapporti sono stabili da decenni.
+@ The numbers are orders of magnitude, and change from one machine to another. The ratios have been stable for decades.
+::: definizione Cache, blocco, a segno, mancato ¦ Cache, block, hit, miss
+Una **cache** è una memoria piccola e veloce che contiene copie di alcune parti di una più grande. I dati si spostano a **blocchi** di grandezza fissa, di solito $64$ byte. Una lettura va **a segno** se il blocco cercato è nella cache; altrimenti è un **mancato**, e il blocco intero viene portato dal piano di sotto, facendo uscire un altro blocco se manca posto.
+@ A **cache** is a small and fast memory that contains copies of some parts of a larger one. Data move in **blocks** of fixed size, usually $64$ bytes. A read is a **hit** if the block looked for is in the cache; otherwise it is a **miss**, and the whole block is brought from the level below, sending out another block if there is no room.
+:::
+::: legge Tempo medio di accesso ¦ Mean access time
+Se un piano risponde in un tempo $t$ e una frazione $m$ delle letture manca, il tempo medio è $T=t+m\cdot T_{\text{⟦sotto¦below⟧}}$, dove $T_{\text{⟦sotto¦below⟧}}$ è il tempo medio del piano di sotto.
+@ If a level answers in a time $t$ and a fraction $m$ of the reads misses, the mean time is $T=t+m\cdot T_{\text{below}}$, where $T_{\text{below}}$ is the mean time of the level below.
+:::
+La formula si applica dal fondo verso l'alto. Il suo messaggio è che pochi mancati pesano molto: con $t=1$ ns e memoria a $100$ ns, passare dal $5\%$ all'$1\%$ di mancati porta il tempo medio da $6$ a $2$ ns. Tre volte più veloce, cambiando quattro letture su cento.
+@ The formula is applied from the bottom up. Its message is that a few misses weigh a lot: with $t=1$ ns and memory at $100$ ns, going from $5\%$ to $1\%$ of misses takes the mean time from $6$ to $2$ ns. Three times faster, changing four reads out of a hundred.
+::: approfondimento Il muro della memoria ¦ The memory wall
+Verso il 1980 un processore e la sua memoria andavano allo stesso passo, e le cache erano una rarità. Nei vent'anni seguenti i processori diventarono più veloci di circa la metà ogni anno, le memorie di meno di un decimo. Due crescite esponenziali con basi diverse si allontanano esponenzialmente: nel 1995 William Wulf e Sally McKee pubblicarono poche pagine con un titolo che annunciava l'urto contro il muro della memoria. Da allora una parte crescente dei transistor è dedicata alle cache: nei processori di oggi occupano spesso più superficie dei circuiti che calcolano. Il motivo della lentezza è fisico. Una cella è un condensatore minuscolo: cede poca carica e va letta con pazienza, e un segnale che attraversa la scheda impiega già qualche nanosecondo.
+@ Around 1980 a processor and its memory went at the same pace, and caches were a rarity. In the following twenty years processors became faster by about a half every year, memories by less than a tenth. Two exponential growths with different bases move apart exponentially: in 1995 William Wulf and Sally McKee published a few pages with a title announcing the collision with the memory wall. Since then a growing share of transistors has been devoted to caches: in today's processors they often take more area than the circuits that calculate. The reason for the slowness is physical. A cell is a tiny capacitor: it gives up little charge and must be read with patience, and a signal crossing the board already takes a few nanoseconds.
+:::
+
+# dimostrazione
+**La formula del tempo medio.** Su $N$ letture, tutte pagano $t$ per guardare nel primo piano. Quelle mancate, $mN$, pagano in più il tempo medio del piano di sotto. In tutto $Nt+mN\,T_{\text{⟦sotto¦below⟧}}$; dividendo per $N$ si ha la legge. $\square$
+@ **The formula for the mean time.** Out of $N$ reads, all pay $t$ for looking in the first level. Those that miss, $mN$, also pay the mean time of the level below. In all $Nt+mN\,T_{\text{below}}$; dividing by $N$ we have the law. $\square$
+**Leggere per righe.** Una tabella di $n$ valori scritti di seguito occupa $n/B$ blocchi, se un blocco ne contiene $B$. Leggendola in ordine ogni blocco si carica una volta e i suoi $B$ valori si usano prima di passare oltre: i mancati sono $n/B$, qualunque sia la grandezza della cache, purché contenga un blocco. $\square$
+@ **Reading by rows.** A table of $n$ values written in sequence occupies $n/B$ blocks, if a block contains $B$ of them. Reading it in order every block is loaded once and its $B$ values are used before moving on: the misses are $n/B$, whatever the size of the cache, provided it contains one block. $\square$
+**Leggere per colonne.** Con $R$ righe, fra due letture dello stesso blocco si toccano altri $R-1$ blocchi. Se la cache ne contiene meno di $R$ e fa uscire quello usato meno di recente, al ritorno il blocco è già uscito: ogni lettura manca, $n$ in tutto. Il rapporto con il caso precedente è $B$. $\square$
+@ **Reading by columns.** With $R$ rows, between two reads of the same block $R-1$ other blocks are touched. If the cache contains fewer than $R$ and sends out the least recently used, on return the block has already gone: every read misses, $n$ in all. The ratio to the previous case is $B$. $\square$
+
+# esempi
+::: esempio Tre piani, un tempo solo ¦ Three levels, one time
+L1 risponde in $4$ colpi di orologio e manca il $5\%$ delle letture. L2 risponde in $12$ e manca il $20\%$ di quelle che riceve. L3 risponde in $40$ e ne manca la metà. La memoria costa $200$ colpi. Qual è il tempo medio?
+@ L1 answers in $4$ clock ticks and misses $5\%$ of the reads. L2 answers in $12$ and misses $20\%$ of those it receives. L3 answers in $40$ and misses half of them. Memory costs $200$ ticks. What is the mean time?
+**Dal basso.** Per chi arriva a L3: $40+0{,}5\cdot200=140$. Per chi arriva a L2: $12+0{,}2\cdot140=40$.
+@ **From the bottom.** For those reaching L3: $40+0.5\cdot200=140$. For those reaching L2: $12+0.2\cdot140=40$.
+**In cima.** $4+0{,}05\cdot40=6$ colpi. La memoria sta a duecento, e in media sembra vicina quasi quanto L1.
+@ **At the top.** $4+0.05\cdot40=6$ ticks. Memory is at two hundred, and on average it seems almost as close as L1.
+**Chi arriva in fondo.** $0{,}05\cdot0{,}2\cdot0{,}5=0{,}005$: cinque letture su mille raggiungono la memoria.
+@ **Who reaches the bottom.** $0.05\cdot0.2\cdot0.5=0.005$: five reads out of a thousand reach memory.
+:::
+::: esempio Il conto del problema ¦ The count of the problem
+Nella tabella del problema i numeri sono da $4$ byte e i blocchi da $64$. Quante letture mancano nei due ordini?
+@ In the table of the problem the numbers are of $4$ bytes and the blocks of $64$. How many reads miss in the two orders?
+**Per righe.** Un blocco contiene $16$ numeri: un mancato ogni $16$, circa un milione. Inoltre il processore si accorge che si sta andando in fila e chiede i blocchi seguenti in anticipo.
+@ **By rows.** A block contains $16$ numbers: one miss every $16$, about a million. Moreover the processor notices that we are going in order and asks for the next blocks in advance.
+**Per colonne.** Una colonna tocca $4096$ blocchi, $256$ KiB: troppi per L1, che ne tiene meno di mille. Mancano tutte e diciassette i milioni di letture, servite in parte da L2. Il rapporto misurato, sedici, coincide qui con i numeri per blocco; in generale dipende anche dagli altri piani.
+@ **By columns.** One column touches $4096$ blocks, $256$ KiB: too many for L1, which holds fewer than a thousand. All seventeen million reads miss, served in part by L2. The measured ratio, sixteen, here coincides with the numbers per block; in general it depends on the other levels too.
+:::
+Il programma simula una cache che fa uscire il blocco usato meno di recente, e conta i mancati per tre ordini di lettura e più grandezze.
+@ The program simulates a cache that sends out the least recently used block, and counts the misses for three reading orders and several sizes.
+```python Contare i mancati ¦ Counting the misses
+from collections import OrderedDict
+
+def ⟦mancati¦misses⟧(⟦posti¦places⟧, ⟦blocchi¦blocks⟧, ⟦per_blocco¦per_block⟧=4):
+    ⟦cache¦cache⟧, m = OrderedDict(), 0
+    for p in ⟦posti¦places⟧:
+        b = p // ⟦per_blocco¦per_block⟧
+        if b in ⟦cache¦cache⟧:
+            ⟦cache¦cache⟧.move_to_end(b)
+        else:
+            m += 1
+            ⟦cache¦cache⟧[b] = True
+            if len(⟦cache¦cache⟧) > ⟦blocchi¦blocks⟧:
+                ⟦cache¦cache⟧.popitem(last=False)
+    return m
+
+L = 16
+⟦righe¦rows⟧ = [i * L + j for i in range(L) for j in range(L)]
+⟦colonne¦columns⟧ = [i * L + j for j in range(L) for i in range(L)]
+⟦quadretti¦tiles⟧ = [i * L + j for r in range(0, L, 4) for c in range(0, L, 4)
+             for i in range(r, r + 4) for j in range(c, c + 4)]
+for ⟦blocchi¦blocks⟧ in (4, 8, 15, 16):
+    print(⟦blocchi¦blocks⟧, [⟦mancati¦misses⟧(o, ⟦blocchi¦blocks⟧) for o in (⟦righe¦rows⟧, ⟦colonne¦columns⟧, ⟦quadretti¦tiles⟧)])
+
+⟦tempo¦time⟧ = 200
+for t, m in ((40, 0.5), (12, 0.2), (4, 0.05)):
+    ⟦tempo¦time⟧ = t + m * ⟦tempo¦time⟧
+print("⟦tempo medio¦mean time⟧:", ⟦tempo¦time⟧)
+>>> uscita
+4 [64, 256, 64]
+8 [64, 256, 64]
+15 [64, 256, 64]
+16 [64, 64, 64]
+⟦tempo medio: 6.0¦mean time: 6.0⟧
+```
+Con quindici blocchi la strada per colonne manca sempre, con sedici fa bene quanto le altre: la soglia della dimostrazione. L'ordine a quadretti va bene già con quattro blocchi, e la terza lezione spiega a che cosa serve.
+@ With fifteen blocks the road by columns always misses, with sixteen it does as well as the others: the threshold of the proof. The order by tiles does well already with four blocks, and the third lesson explains what it is for.
+
+# errori
+::: errore Pensare che ogni lettura costi uguale ¦ Thinking that every read costs the same
+Contare le operazioni basta a confrontare algoritmi molto diversi fra loro. Fra due programmi che fanno le stesse operazioni il tempo può variare di dieci volte, e a decidere è l'ordine in cui toccano i dati.
+@ Counting the operations is enough to compare algorithms very different from one another. Between two programs that do the same operations the time can vary by ten times, and what decides is the order in which they touch the data.
+:::
+::: errore Credere che una cache più grande risolva tutto ¦ Believing that a larger cache solves everything
+Una cache più grande è anche più lenta, e più lontana. Per questo i piani sono molti. E un programma che salta a caso su un miliardo di dati manca quasi sempre, con qualunque cache.
+@ A larger cache is also slower, and further away. This is why the levels are many. And a program that jumps at random over a billion data misses almost always, with any cache.
+:::
+::: errore Guardare la percentuale di letture a segno ¦ Looking at the percentage of hits
+$97\%$ e $99\%$ sembrano quasi uguali. In mancati sono $3\%$ e $1\%$: tre volte tanto, e sono i mancati a costare. Conviene sempre ragionare sulla parte piccola.
+@ $97\%$ and $99\%$ look almost equal. In misses they are $3\%$ and $1\%$: three times as many, and it is the misses that cost. It always pays to reason on the small part.
+:::
+
+# esercizi
+::: esercizio Un tempo medio ¦ A mean time [base]
+Una cache risponde in $2$ ns e la memoria in $80$ ns. Quanto vale il tempo medio con il $4\%$ di mancati? Quale percentuale di mancati lo porterebbe a $3$ ns?
+@ A cache answers in $2$ ns and memory in $80$ ns. What is the mean time with $4\%$ of misses? What percentage of misses would take it to $3$ ns?
+>>> soluzione
+**Il tempo.** $2+0{,}04\cdot80=5{,}2$ ns.
+@ **The time.** $2+0.04\cdot80=5.2$ ns.
+---
+**La percentuale.** $2+80m=3$ dà $m=\tfrac1{80}=1{,}25\%$.
+@ **The percentage.** $2+80m=3$ gives $m=\tfrac1{80}=1.25\%$.
+:::
+::: esercizio Quanti blocchi si toccano ¦ How many blocks are touched [base]
+Un vettore di $1000$ interi da $8$ byte comincia all'inizio di un blocco da $64$ byte. Quanti mancati ci sono leggendolo tutto, partendo da una cache vuota? E leggendo un elemento ogni otto? E uno ogni sedici?
+@ An array of $1000$ integers of $8$ bytes begins at the start of a $64$-byte block. How many misses are there reading it all, starting from an empty cache? And reading one element in eight? And one in sixteen?
+>>> soluzione
+**Tutto.** $8000/64=125$ blocchi, $125$ mancati su $1000$ letture.
+@ **All.** $8000/64=125$ blocks, $125$ misses out of $1000$ reads.
+---
+**Uno ogni otto.** $125$ letture, ciascuna in un blocco nuovo: $125$ mancati. Un ottavo del lavoro, lo stesso viaggio.
+@ **One in eight.** $125$ reads, each in a new block: $125$ misses. An eighth of the work, the same journey.
+---
+**Uno ogni sedici.** Le letture sono $63$, e i mancati altrettanti.
+@ **One in sixteen.** The reads are $63$, and so are the misses.
+:::
+::: esercizio Riconoscere la località ¦ Recognising locality [medio]
+Il ciclo `for (i = 0; i < n; i++) s = s + v[i] * v[i];` tocca `s`, `i`, `v[i]` e le proprie istruzioni. Per ciascuno di' quale località sfrutta.
+@ The loop `for (i = 0; i < n; i++) s = s + v[i] * v[i];` touches `s`, `i`, `v[i]` and its own instructions. For each say which locality it exploits.
+>>> soluzione
+**`s` e `i`.** Nel tempo: gli stessi due valori a ogni giro. Un compilatore li tiene nei registri.
+@ **`s` and `i`.** In time: the same two values at every round. A compiler keeps them in registers.
+---
+**`v[i]`.** Nello spazio, perché gli elementi si visitano in fila; nel tempo per la seconda lettura dello stesso elemento.
+@ **`v[i]`.** In space, because the elements are visited in order; in time for the second read of the same element.
+---
+**Le istruzioni.** Tutte e due: sono in fila, e si rileggono a ogni giro. Anche per loro c'è una cache L1, separata da quella dei dati.
+@ **The instructions.** Both: they are in sequence, and are read again at every round. For them too there is an L1 cache, separate from that of the data.
+:::
+::: esercizio Quando conviene una cache più grande ¦ When a larger cache pays [medio]
+Oggi L1 risponde in $4$ colpi e manca il $5\%$; dopo L1 il tempo medio è $40$. Raddoppiandola i mancati scendono al $4\%$ e il tempo sale a $5$ colpi. Conviene? E se il piano di sotto costasse $140$ colpi?
+@ Today L1 answers in $4$ ticks and misses $5\%$; after L1 the mean time is $40$. Doubling it the misses go down to $4\%$ and the time goes up to $5$ ticks. Does it pay? And if the level below cost $140$ ticks?
+>>> soluzione
+**Oggi.** $4+0{,}05\cdot40=6$. Raddoppiata: $5+0{,}04\cdot40=6{,}6$. Peggiora.
+@ **Today.** $4+0.05\cdot40=6$. Doubled: $5+0.04\cdot40=6.6$. It gets worse.
+---
+**Con $140$.** $4+7=11$ contro $5+5{,}6=10{,}6$: conviene. Più il viaggio è lungo, più vale la pena di evitarlo.
+@ **With $140$.** $4+7=11$ against $5+5.6=10.6$: it pays. The longer the journey, the more it is worth avoiding.
+:::
+::: esercizio Il viaggio più lungo del dovuto ¦ The journey longer than necessary [avanzato]
+Una cache contiene $k$ blocchi e fa uscire quello usato meno di recente. Un programma visita in cerchio $k+1$ blocchi, molte volte. Dimostra che ogni visita manca. Quanti mancati farebbe chi conoscesse il futuro e scegliesse sempre l'uscita migliore?
+@ A cache contains $k$ blocks and sends out the least recently used. A program visits in a circle $k+1$ blocks, many times. Prove that every visit misses. How many misses would someone make who knew the future and always chose the best block to send out?
+>>> soluzione
+**Sempre mancato.** Quando si arriva a un blocco, dall'ultima sua visita se ne sono toccati altri $k$, tutti diversi. Sono i $k$ più recenti, riempiono la cache, e quello cercato ne è fuori. $\square$
+@ **Always a miss.** When a block is reached, since its last visit $k$ others have been touched, all different. They are the $k$ most recent, they fill the cache, and the one looked for is out of it. $\square$
+---
+**Conoscendo il futuro.** Conviene mandare via quello che servirà più tardi, cioè il **penultimo** arrivato in ordine di visita, quello appena prima dell'attuale. Dopo un mancato, i $k-1$ blocchi seguenti sono tutti presenti: si manca una volta ogni $k$ visite.
+@ **Knowing the future.** It pays to send away the one that will be needed latest, that is the one visited just before the current one. After a miss, the next $k-1$ blocks are all present: one miss every $k$ visits.
+---
+**La morale.** La regola «meno usato di recente» scommette che il passato somigli al futuro. Su un giro appena più grande della cache la scommessa è sempre persa.
+@ **The moral.** The rule "least recently used" bets that the past resembles the future. On a circle just larger than the cache the bet is always lost.
+:::
+
+# domande
+::: domanda Perché a blocchi ¦ Why in blocks
+Perché la memoria consegna $64$ byte anche quando ne è stato chiesto uno?
+@ Why does memory deliver $64$ bytes even when one has been asked for?
+( ) Per semplicità: un byte solo è troppo piccolo per essere trasportato. | Si potrebbe, e il viaggio costerebbe quasi uguale.
+@ For simplicity: a single byte is too small to be carried. | It could be done, and the journey would cost almost the same.
+(x) Perché è probabile che servano presto anche i suoi vicini. | È la località nello spazio, trasformata in circuito.
+@ Because its neighbours will probably be needed soon too. | It is spatial locality, turned into a circuit.
+( ) Per controllare che il byte sia giusto. | I controlli sugli errori esistono, e sono un'altra faccenda.
+@ To check that the byte is right. | Error checks exist, and are another matter.
+:::
+::: domanda Il dato riusato ¦ The reused datum
+Un programma rilegge lo stesso valore dopo un miliardo di altre letture, sparse in tutta la memoria. Lo trova in cache?
+@ A program rereads the same value after a billion other reads, scattered all over memory. Does it find it in the cache?
+(x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
+@ Almost certainly not. | Its block left a long time ago.
+( ) Sì, perché è già stato letto una volta. | Una cache conserva ciò che è recente, e nel frattempo si è riempita di altro.
+@ Yes, because it has already been read once. | A cache keeps what is recent, and in the meantime it has filled with other things.
+( ) Dipende dal valore. | Il contenuto è irrilevante: conta l'indirizzo.
+@ It depends on the value. | The content is irrelevant: the address counts.
+:::
+::: domanda Dove si guadagna di più ¦ Where the gain is greatest
+Un programma ha $98$ letture su $100$ a segno, a $1$ ns, e due mancate, a $100$ ns. Che cosa conviene migliorare?
+@ A program has $98$ reads out of $100$ that hit, at $1$ ns, and two that miss, at $100$ ns. What should be improved?
+( ) È indifferente. | I due pesi sono diversi: $98$ ns contro $200$ ogni cento letture.
+@ It makes no difference. | The two weights are different: $98$ ns against $200$ every hundred reads.
+(x) I mancati. | Due letture costano il doppio di tutte le altre insieme.
+@ The misses. | Two reads cost twice as much as all the others together.
+( ) Le letture a segno, che sono quasi tutte. | Dimezzarne il tempo farebbe guadagnare un sesto del totale; togliere i mancati, due terzi.
+@ The hits, which are almost all of them. | Halving their time would gain a sixth of the total; removing the misses, two thirds.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Dai registri alla memoria il tempo cresce di centinaia di volte: per questo ci sono i piani.
+@ From the registers to memory time grows hundreds of times: this is why there are levels.
+- Località nel tempo: si riusa. Località nello spazio: si usano i vicini.
+@ Temporal locality: reuse. Spatial locality: the neighbours are used.
+- $T=t+m\,T_{\text{⟦sotto¦below⟧}}$: contano i mancati, anche quando sono pochi.
+@ $T=t+m\,T_{\text{below}}$: the misses count, even when they are few.
+- Lo stesso calcolo in un altro ordine può costare dieci volte di meno.
+@ The same calculation in another order can cost ten times less.
+:::
+**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2).
+@ **Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2).
+**Dopo questa lezione**: [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
+@ **After this lesson**: [Blocks, sets, tags](unit:memoria-e-cache-2).
+**Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 6; W. Wulf e S. McKee, *Hitting the Memory Wall*, 1995.
+@ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 6; W. Wulf and S. McKee, *Hitting the Memory Wall*, 1995.

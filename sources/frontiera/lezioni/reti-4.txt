@@ -1,0 +1,289 @@
+unit: reti-4
+titolo: Dividersi un canale ¦ Sharing a channel
+sottotitolo: Milioni di programmi rallentano da soli quando la rete è piena, senza un capo che lo ordini, e una pagina arriva sullo schermo ¦ Millions of programs slow down by themselves when the network is full, with no chief to order it, and a page reaches the screen
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La rete che rallentò ottocento volte ¦ The network that slowed down eight hundredfold
+Nell'ottobre del 1986 il collegamento fra il Lawrence Berkeley Laboratory e l'università di Berkeley, distanti meno di quattrocento metri, passò da $32\,000$ bit al secondo a $40$. Le linee funzionavano, i computer erano accesi, e tutti stavano spedendo. Proprio questo era il guasto: ognuno, vedendo ritardare le conferme, rispediva più in fretta. Come si convincono milioni di macchine, che ignorano l'esistenza l'una dell'altra, a dividersi le linee in parti ragionevoli?
+@ In October 1986 the connection between the Lawrence Berkeley Laboratory and the University of Berkeley, less than four hundred metres apart, went from $32\,000$ bits per second to $40$. The lines worked, the computers were on, and everybody was sending. This was precisely the fault: each, seeing the acknowledgements delayed, resent faster. How can millions of machines, ignorant of one another's existence, be persuaded to share the lines in reasonable parts?
+:::
+Un vigile centrale sarebbe impossibile: nessuno conosce la mappa delle conversazioni in corso. La soluzione, trovata in due anni e ancora in servizio, è una regola di comportamento di una riga, che ciascuno applica per conto proprio guardando soltanto le sue perdite.
+@ A central traffic warden would be impossible: nobody knows the map of the conversations under way. The solution, found in two years and still in service, is a one-line rule of behaviour, which each applies on its own looking only at its own losses.
+
+# idea
+::: idea Alzare la voce piano, abbassarla di colpo ¦ Raising the voice slowly, lowering it at once
+In una sala piena di gente che conversa ciascuno alza un po' la voce per farsi sentire meglio. Quando il rumore diventa insopportabile tutti si accorgono di non capire più nulla, e tutti abbassano **molto** la voce. Poi ricominciano ad alzarla piano. Chi parlava forte ha rinunciato a molto, chi parlava piano a poco. Dopo qualche giro le voci si somigliano.
+@ In a room full of people talking each raises their voice a little to be heard better. When the noise becomes unbearable everybody realises they no longer understand anything, and everybody lowers their voice **a lot**. Then they start raising it slowly again. Whoever was speaking loudly has given up a lot, whoever was speaking softly a little. After a few rounds the voices are alike.
+:::
+Nella rete la voce è la finestra: quanti pacchetti si tengono in volo. Il rumore insopportabile è un pacchetto perso, segno che da qualche parte un nodo è pieno. La regola è: aggiungi uno a ogni giro, dimezza a ogni perdita.
+@ In the network the voice is the window: how many packets are kept in flight. The unbearable noise is a lost packet, a sign that somewhere a node is full. The rule is: add one at every round, halve at every loss.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In una sala il rumore lo sentono tutti nello stesso momento. In rete la perdita la nota soltanto chi ha perso, e dopo un'andata e ritorno.
+@ In a room everybody hears the noise at the same moment. In the network the loss is noticed only by the loser, and after a round trip.
+- Le persone educate si regolano da sole. Un programma maleducato può rispedire a tutta forza, e la rete per lo più glielo lascia fare: l'equilibrio si regge sul fatto che quasi tutti usano lo stesso codice.
+@ Polite people regulate themselves. A rude program can resend at full force, and the network mostly lets it: the balance rests on the fact that almost everybody uses the same code.
+
+# esperimento
+::: previsione Partenze disuguali ¦ Unequal starts
+Due trasferimenti si dividono un canale che regge $30$ pacchetti in volo. Il primo parte con una finestra di $2$, il secondo di $20$. Tutti e due aggiungono uno a giro, e dimezzano insieme quando la somma supera $30$. Come saranno le finestre dopo molti giri?
+@ Two transfers share a channel that holds $30$ packets in flight. The first starts with a window of $2$, the second of $20$. Both add one per round, and halve together when the sum exceeds $30$. What will the windows be like after many rounds?
+( ) Il secondo resta sempre dieci volte più grande.
+@ The second always stays ten times larger.
+( ) Il secondo conserva $18$ pacchetti di vantaggio.
+@ The second keeps an advantage of $18$ packets.
+(x) Quasi uguali.
+@ Almost equal.
+( ) Il primo finisce a zero.
+@ The first ends up at zero.
+>>> esito
+Mentre crescono, la differenza resta $18$. Al primo dimezzamento diventa $9$, al secondo $4{,}5$, poi $2{,}25$. Aggiungere conserva la differenza, dimezzare la dimezza. Nessuno dei due sa dell'altro, e finiscono per dividersi il canale a metà.
+@ While they grow, the difference stays $18$. At the first halving it becomes $9$, at the second $4.5$, then $2.25$. Adding keeps the difference, halving halves it. Neither of the two knows about the other, and they end up sharing the channel in half.
+:::
+::: laboratorio rete
+{"vista":"canale","giri":60,"scelte":[{"nome":"⟦partenze lontane¦starts far apart⟧","partenze":[2,20],"capienza":30},{"nome":"⟦partenze vicine¦starts close together⟧","partenze":[10,12],"capienza":30},{"nome":"⟦canale stretto¦narrow channel⟧","partenze":[1,14],"capienza":16}]}
+---
+Guarda i due denti di sega avvicinarsi. Quante perdite servono perché la differenza scenda sotto uno, partendo da $18$? Cambia la capienza: cambia il numero di perdite, o soltanto il tempo che passa fra l'una e l'altra? Quale parte del canale si usa in media?
+@ Watch the two sawtooth shapes draw closer. How many losses are needed for the difference to go below one, starting from $18$? Change the capacity: does the number of losses change, or only the time between one and the next? What share of the channel is used on average?
+:::
+Servono cinque dimezzamenti, perché $18/2^5\approx0{,}56$, qualunque sia la capienza. La somma oscilla fra metà canale e canale pieno, quindi in media se ne usano tre quarti. Le code nei nodi, che qui mancano, riempiono i vuoti.
+@ Five halvings are needed, because $18/2^5\approx0.56$, whatever the capacity. The sum swings between half channel and full channel, hence on average three quarters of it are used. The queues in the nodes, missing here, fill the gaps.
+
+# formalismo
+::: legge Aumentare piano, dimezzare ¦ Increase slowly, halve
+Sia $w$ la finestra di chi spedisce, in pacchetti. A ogni andata e ritorno senza perdite $w\leftarrow w+1$. A ogni perdita $w\leftarrow\tfrac w2$. La velocità è $\tfrac wR$ pacchetti al secondo, dove $R$ è il tempo di andata e ritorno.
+@ Let $w$ be the sender's window, in packets. At every round trip without losses $w\leftarrow w+1$. At every loss $w\leftarrow\tfrac w2$. The rate is $\tfrac wR$ packets per second, where $R$ is the round-trip time.
+:::
+All'inizio la finestra parte da pochi pacchetti e **raddoppia** a ogni giro, finché qualcosa si perde. Si chiama partenza lenta, e il nome si spiega perché prima si cominciava con la finestra intera. Da $10$ a $640$ bastano sei giri.
+@ At the beginning the window starts from a few packets and **doubles** at every round, until something is lost. It is called slow start, and the name is explained because previously one began with the whole window. From $10$ to $640$ six rounds are enough.
+::: lettura Verso le parti uguali ¦ Towards equal shares
+{{fig:pianoequo}}
+---
+$$\parte{t}{(x,y)\to(x{+}1,\,y{+}1)}\qquad\parte{c}{x+y=30}\;\Rightarrow\;\parte{t}{(x,y)\to\big(\tfrac x2,\tfrac y2\big)}\qquad\parte{e}{x=y}$$
+[t] $(x,y)$ : le due finestre come un punto; crescendo si muove in diagonale, dimezzando punta verso l'origine
+@ the two windows as a point; growing it moves diagonally, halving it heads for the origin
+[c] $x+y=30$ : il canale pieno: chi lo tocca perde un pacchetto e dimezza
+@ the full channel: whoever touches it loses a packet and halves
+[e] $x=y$ : la retta delle parti uguali: ogni dimezzamento avvicina il punto a lei
+@ the line of equal shares: every halving brings the point closer to it
+[q] $(15,15)$ : dove i due trasferimenti finiscono per incontrare il limite
+@ where the two transfers end up meeting the limit
+:::
+::: legge La velocità e le perdite ¦ Rate and losses
+Se si perde una frazione $p$ dei pacchetti, con $p$ piccolo, la velocità media in regime è circa $\dfrac1R\sqrt{\dfrac3{2p}}$ pacchetti al secondo.
+@ If a fraction $p$ of the packets is lost, with $p$ small, the mean steady rate is about $\dfrac1R\sqrt{\dfrac3{2p}}$ packets per second.
+:::
+Dalla formula si leggono due fatti. Per andare dieci volte più veloci servono perdite **cento** volte più rare. E chi ha un tempo di andata e ritorno lungo ottiene di meno, a parità di perdite. I TCP recenti correggono la regola: *Cubic*, usato quasi ovunque, cresce secondo una cubica del tempo; *BBR* misura la capienza invece di aspettare le perdite.
+@ Two facts can be read from the formula. To go ten times faster losses must be a **hundred** times rarer. And whoever has a long round-trip time gets less, with equal losses. Recent TCPs correct the rule: *Cubic*, used almost everywhere, grows according to a cubic in time; *BBR* measures the capacity instead of waiting for losses.
+**Che cosa succede quando apri una pagina.** Scrivi `example.org` e premi invio. Ogni riga costa un'andata e ritorno.
+@ **What happens when you open a page.** You write `example.org` and press enter. Every row costs one round trip.
+| Passo | Che cosa si chiede |
+@ | Step | What is asked |
+|---|---|
+| **DNS** | qual è l'indirizzo di questo nome? Risponde un elenco distribuito, a zone come gli indirizzi |
+@ | **DNS** | what is the address of this name? A distributed list answers, by zones like the addresses |
+| **TCP** | ci sei? Ci sono. Allora comincio: i primi numeri di sequenza |
+@ | **TCP** | are you there? I am. Then I begin: the first sequence numbers |
+| **TLS** | chi sei davvero, e con quale chiave parliamo in segreto? |
+@ | **TLS** | who are you really, and with which key do we speak in secret? |
+| **HTTP** | dammi la pagina: `GET /`; risposta `200`, e il contenuto |
+@ | **HTTP** | give me the page: `GET /`; answer `200`, and the content |
+Quattro andate e ritorno prima di vedere il primo byte. Con un server a $20$ ms sono $80$ ms, con uno oltreoceano quasi mezzo secondo. Per questo i siti molto visitati tengono copie delle pagine in centinaia di città, e i protocolli recenti fondono il secondo e il terzo passo in uno solo.
+@ Four round trips before seeing the first byte. With a server at $20$ ms they are $80$ ms, with one across the ocean almost half a second. This is why much visited sites keep copies of their pages in hundreds of cities, and recent protocols merge the second and third step into one.
+::: approfondimento Una regola che nessuno ha imposto ¦ A rule nobody imposed
+Van Jacobson lavorava a Berkeley quando la rete crollò, e con Michael Karels cercò la causa per due anni. L'articolo del 1988 parte da un principio preso dalla fisica: in regime un pacchetto nuovo deve entrare soltanto quando uno vecchio esce, come in un fluido in equilibrio. Il crollo avveniva perché il principio era violato in tre punti: all'avvio, nella stima della scadenza, e quando la capienza cambiava. Le tre correzioni erano poche righe di codice ciascuna, distribuite gratuitamente. Chi le installava vedeva migliorare la propria connessione, e così il resto del mondo le adottò senza che nessuno avesse il potere di imporle. L'anno dopo Dah-Ming Chiu e Raj Jain pubblicarono la prova, con il disegno qui sopra, che «aumentare aggiungendo e ridurre dividendo» porta alle parti uguali.
+@ Van Jacobson worked in Berkeley when the network collapsed, and with Michael Karels he looked for the cause for two years. The article of 1988 starts from a principle taken from physics: in a steady state a new packet must enter only when an old one leaves, as in a fluid in equilibrium. The collapse happened because the principle was violated in three places: at the start, in the estimate of the timeout, and when the capacity changed. The three corrections were a few lines of code each, distributed free of charge. Whoever installed them saw their own connection improve, and so the rest of the world adopted them without anybody having the power to impose them. The following year Dah-Ming Chiu and Raj Jain published the proof, with the drawing above, that "increasing by adding and decreasing by dividing" leads to equal shares.
+:::
+
+# dimostrazione
+**Verso le parti uguali.** Sia $d=y-x$ la differenza fra due finestre che crescono e dimezzano insieme. Nella crescita $(y+1)-(x+1)=d$. Nel dimezzamento $\tfrac y2-\tfrac x2=\tfrac d2$. Dopo $k$ perdite $d_k=\tfrac{d_0}{2^k}\to0$. Le perdite continuano ad arrivare, perché la somma cresce di due a ogni giro finché supera la capienza. $\square$
+@ **Towards equal shares.** Let $d=y-x$ be the difference between two windows that grow and halve together. In the growth $(y+1)-(x+1)=d$. In the halving $\tfrac y2-\tfrac x2=\tfrac d2$. After $k$ losses $d_k=\tfrac{d_0}{2^k}\to0$. The losses go on arriving, because the sum grows by two at every round until it exceeds the capacity. $\square$
+**Perché le altre combinazioni falliscono.** Aggiungendo per crescere e togliendo una quantità fissa per calare, la differenza resta $d$ per sempre. Moltiplicando in entrambi i casi resta fisso il **rapporto** $\tfrac yx$: chi partiva dieci volte avanti ci rimane. Soltanto aggiungere e poi dividere avvicina le due parti. $\square$
+@ **Why the other combinations fail.** Adding in order to grow and subtracting a fixed quantity in order to shrink, the difference stays $d$ for ever. Multiplying in both cases the **ratio** $\tfrac yx$ stays fixed: whoever started ten times ahead stays there. Only adding and then dividing brings the two shares closer. $\square$
+**La formula della velocità.** In regime la finestra sale da $\tfrac W2$ a $W$, un pacchetto a giro, quindi in $\tfrac W2$ giri. La finestra media è $\tfrac34W$, e i pacchetti spediti fra due perdite sono circa $\tfrac W2\cdot\tfrac34W=\tfrac38W^2$. Uno su questi si perde: $p=\tfrac8{3W^2}$, cioè $W=\sqrt{\tfrac8{3p}}$. La velocità è $\tfrac34\tfrac WR=\tfrac1R\sqrt{\tfrac9{16}\cdot\tfrac8{3p}}=\tfrac1R\sqrt{\tfrac3{2p}}$. $\square$
+@ **The formula for the rate.** In the steady state the window goes up from $\tfrac W2$ to $W$, one packet per round, hence in $\tfrac W2$ rounds. The mean window is $\tfrac34W$, and the packets sent between two losses are about $\tfrac W2\cdot\tfrac34W=\tfrac38W^2$. One of these is lost: $p=\tfrac8{3W^2}$, that is $W=\sqrt{\tfrac8{3p}}$. The rate is $\tfrac34\tfrac WR=\tfrac1R\sqrt{\tfrac9{16}\cdot\tfrac8{3p}}=\tfrac1R\sqrt{\tfrac3{2p}}$. $\square$
+
+# esempi
+::: esempio Una pagina da due megabyte ¦ A two-megabyte page
+La linea porta $100$ Mbit/s, l'andata e ritorno dura $50$ ms, la finestra parte da $10$ pacchetti da $1460$ byte. Quanto si aspetta per una pagina da $2$ MB, contando i tre giri iniziali prima della richiesta?
+@ The line carries $100$ Mbit/s, the round trip lasts $50$ ms, the window starts from $10$ packets of $1460$ bytes. How long do we wait for a $2$ MB page, counting the three initial rounds before the request?
+**I dati in volo.** $10^8\cdot0{,}05/8=625$ kB, cioè $428$ pacchetti.
+@ **The data in flight.** $10^8\cdot0.05/8=625$ kB, that is $428$ packets.
+**Il raddoppio.** I pacchetti da spedire sono $1370$. Nei primi giri ne partono $10,20,40,80,160,320$: in tutto $630$ dopo sei giri. Il settimo può contenerne $640$, e la linea ne regge $428$ per giro: i $740$ rimasti chiedono altri due giri scarsi.
+@ **The doubling.** The packets to be sent are $1370$. In the first rounds $10,20,40,80,160,320$ leave: $630$ in all after six rounds. The seventh may contain $640$, and the line holds $428$ per round: the remaining $740$ ask for almost two more rounds.
+**Il tempo.** Circa $3+6+2=11$ giri, poco più di mezzo secondo. A piena velocità i $2$ MB passerebbero in $0{,}16$ secondi: due terzi del tempo se ne vanno a scaldare i motori.
+@ **The time.** About $3+6+2=11$ rounds, a little more than half a second. At full rate the $2$ MB would pass in $0.16$ seconds: two thirds of the time go into warming up the engines.
+:::
+::: esempio Quanto pesa una perdita su mille ¦ How much one loss in a thousand weighs
+Pacchetti da $1460$ byte, $R=100$ ms, $p=0{,}001$. Che velocità dà la formula? E con $p=10^{-5}$?
+@ Packets of $1460$ bytes, $R=100$ ms, $p=0.001$. What rate does the formula give? And with $p=10^{-5}$?
+**La prima.** $\sqrt{1500}\approx38{,}7$ pacchetti per giro, $387$ al secondo: $4{,}5$ Mbit/s, qualunque sia la linea.
+@ **The first.** $\sqrt{1500}\approx38.7$ packets per round, $387$ per second: $4.5$ Mbit/s, whatever the line.
+**La seconda.** Cento volte meno perdite, dieci volte più veloce: $45$ Mbit/s. Una radio disturbata frena un trasferimento più di una linea lenta.
+@ **The second.** A hundred times fewer losses, ten times faster: $45$ Mbit/s. A noisy radio slows a transfer more than a slow line.
+:::
+Il programma confronta quattro regole di comportamento a partire da finestre lontane, poi verifica la formula della velocità con perdite casuali.
+@ The program compares four rules of behaviour starting from windows far apart, then checks the formula for the rate with random losses.
+```python Quattro caratteri, uno solo giusto ¦ Four characters, only one fair
+import random
+from math import sqrt
+
+⟦regole¦rules⟧ = {
+    "+1, /2": (lambda w: w + 1, lambda w: w / 2),
+    "+1, -5": (lambda w: w + 1, lambda w: max(w - 5, 1)),
+    "*1.1, /2": (lambda w: w * 1.1, lambda w: w / 2),
+    "*1.1, -5": (lambda w: w * 1.1, lambda w: max(w - 5, 1)),
+}
+for ⟦nome¦name⟧, (⟦sali, scendi¦up, down⟧) in ⟦regole¦rules⟧.items():
+    x, y = 2, 20
+    for _ in range(400):
+        x, y = (⟦scendi¦down⟧(x), ⟦scendi¦down⟧(y)) if x + y > 30 else (⟦sali¦up⟧(x), ⟦sali¦up⟧(y))
+    print(f"{⟦nome¦name⟧:9} {x / (x + y):.2f} {y / (x + y):.2f}")
+
+random.seed(1)
+for p in (0.01, 0.001, 0.0001):
+    w, ⟦spediti, giri¦sent, rounds⟧ = 10.0, 0, 0
+    while ⟦spediti¦sent⟧ < 5000 / p:
+        ⟦persi¦lost⟧ = random.random() < 1 - (1 - p) ** int(w)
+        ⟦spediti¦sent⟧ += int(w)
+        ⟦giri¦rounds⟧ += 1
+        w = max(w / 2, 1) if ⟦persi¦lost⟧ else w + 1
+    print(p, round(⟦spediti¦sent⟧ / ⟦giri¦rounds⟧, 1), round(sqrt(1.5 / p), 1))
+>>> uscita
++1, /2    0.50 0.50
++1, -5    0.20 0.80
+*1.1, /2  0.09 0.91
+*1.1, -5  0.04 0.96
+0.01 12.3 12.2
+0.001 41.4 38.7
+0.0001 131.8 122.5
+```
+Soltanto la prima regola porta alla metà ciascuno. Nella seconda parte la finestra media osservata sta poco sopra quella della formula, che era stata ricavata con perdite regolari: il legame con $\tfrac1{\sqrt p}$ regge su due ordini di grandezza.
+@ Only the first rule leads to half each. In the second part the mean window observed is a little above that of the formula, which had been derived with regular losses: the link with $\tfrac1{\sqrt p}$ holds over two orders of magnitude.
+
+# errori
+::: errore Pensare che ogni perdita sia un guasto ¦ Thinking that every loss is a fault
+In questa regola le perdite sono il **segnale**: si cresce finché qualcosa cade, per scoprire quanto regge la strada. Una rete senza nessuna perdita, di solito, è una rete poco usata.
+@ In this rule losses are the **signal**: one grows until something falls, to discover how much the road can hold. A network without any loss is usually a little used network.
+:::
+::: errore Aprire molti collegamenti per averne di più ¦ Opening many connections to get more
+Se ogni trasferimento riceve una parte uguale, chi ne apre dieci prende dieci parti. Funziona, a spese degli altri. Le parti sono uguali per collegamento, e chi parla di equità dovrebbe dire fra chi: collegamenti, persone, case.
+@ If every transfer gets an equal share, whoever opens ten takes ten shares. It works, at the expense of others. The shares are equal per connection, and whoever speaks of fairness should say among whom: connections, people, homes.
+:::
+::: errore Comprare più velocità per pagine lente ad aprirsi ¦ Buying more speed for pages slow to open
+Una pagina piccola passa il tempo in andate e ritorno. Raddoppiare i megabit la lascia quasi uguale; dimezzare la distanza dal server dimezza l'attesa.
+@ A small page spends its time in round trips. Doubling the megabits leaves it almost the same; halving the distance from the server halves the wait.
+:::
+
+# esercizi
+::: esercizio Il dente di sega ¦ The sawtooth [base]
+Un solo trasferimento, canale da $40$ pacchetti. La finestra si dimezza quando supera $40$. Fra quali valori oscilla in regime? Quanti giri passano fra due perdite? Quale quota del canale usa in media?
+@ A single transfer, a channel of $40$ packets. The window halves when it exceeds $40$. Between which values does it swing in the steady state? How many rounds pass between two losses? What share of the channel does it use on average?
+>>> soluzione
+**I valori.** Da $20{,}5$ a $41$ circa.
+@ **The values.** From about $20.5$ to $41$.
+---
+**I giri.** Una ventina, uno per ogni unità da riguadagnare.
+@ **The rounds.** About twenty, one for every unit to be regained.
+---
+**La quota.** La media è circa $30$ su $40$: tre quarti.
+@ **The share.** The mean is about $30$ out of $40$: three quarters.
+:::
+::: esercizio Contare i viaggi ¦ Counting the journeys [base]
+Una pagina piccola richiede quattro andate e ritorno. Quanto si aspetta con un server a $15$ ms di andata e ritorno e con uno a $180$? E se la risposta del DNS è già in memoria, e i passi TCP e TLS sono fusi?
+@ A small page requires four round trips. How long do we wait with a server at $15$ ms of round trip and with one at $180$? And if the DNS answer is already in memory, and the TCP and TLS steps are merged?
+>>> soluzione
+**Quattro giri.** $60$ ms e $720$ ms.
+@ **Four rounds.** $60$ ms and $720$ ms.
+---
+**Due giri.** $30$ ms e $360$ ms: resta il doppio passo saluto e richiesta.
+@ **Two rounds.** $30$ ms and $360$ ms: the double step of greeting and request remains.
+:::
+::: esercizio Tre trasferimenti ¦ Three transfers [medio]
+Tre trasferimenti partono con finestre $3$, $9$, $27$, crescono di uno a giro e dimezzano insieme. Quanto valgono le differenze dopo quattro perdite? Se il canale regge $60$ pacchetti, a quali valori tendono le finestre quando il canale è pieno?
+@ Three transfers start with windows $3$, $9$, $27$, grow by one per round and halve together. What are the differences after four losses? If the channel holds $60$ packets, to which values do the windows tend when the channel is full?
+>>> soluzione
+**Le differenze.** Da $6$ e $18$ a $\tfrac6{16}=0{,}375$ e $\tfrac{18}{16}=1{,}125$.
+@ **The differences.** From $6$ and $18$ to $\tfrac6{16}=0.375$ and $\tfrac{18}{16}=1.125$.
+---
+**I valori.** Uguali e con somma $60$: $20$ ciascuno.
+@ **The values.** Equal and with sum $60$: $20$ each.
+:::
+::: esercizio Lontano e vicino ¦ Far and near [medio]
+Due trasferimenti incontrano le stesse perdite, $p=0{,}0005$, con pacchetti da $1460$ byte. Il primo ha $R=20$ ms, il secondo $R=200$ ms. Che velocità danno le formule? Come si può pareggiare senza toccare la rete?
+@ Two transfers meet the same losses, $p=0.0005$, with packets of $1460$ bytes. The first has $R=20$ ms, the second $R=200$ ms. What rates do the formulas give? How can they be made equal without touching the network?
+>>> soluzione
+**La finestra media.** $\sqrt{1{,}5/0{,}0005}=\sqrt{3000}\approx54{,}8$ pacchetti, uguale per tutti e due.
+@ **The mean window.** $\sqrt{1.5/0.0005}=\sqrt{3000}\approx54.8$ packets, the same for both.
+---
+**Le velocità.** $54{,}8\cdot11\,680/0{,}02\approx32$ Mbit/s e $3{,}2$ Mbit/s.
+@ **The rates.** $54.8\cdot11\,680/0.02\approx32$ Mbit/s and $3.2$ Mbit/s.
+---
+**Il rimedio.** Una crescita misurata in secondi, al posto dei giri: è l'idea di Cubic. Oppure una copia dei dati più vicina.
+@ **The remedy.** A growth measured in seconds, in place of rounds: it is the idea of Cubic. Or a copy of the data closer by.
+:::
+::: esercizio Pendenze diverse ¦ Different slopes [avanzato]
+Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insieme quando la somma supera $C$. Dimostra che le finestre, contate subito dopo ogni dimezzamento, convergono, e trova in che proporzione si dividono il canale. Che cosa ne segue per due TCP con tempi di andata e ritorno $R$ e $2R$?
+@ The first transfer adds $1$ at every round, the second $a$; they halve together when the sum exceeds $C$. Prove that the windows, counted right after every halving, converge, and find in what proportion they share the channel. What follows for two TCPs with round-trip times $R$ and $2R$?
+>>> soluzione
+**Una quantità che si dimezza.** Sia $e=y-a\,x$. Nella crescita $(y+a)-a(x+1)=e$; nel dimezzamento $e\to\tfrac e2$. Quindi $e\to0$, cioè $y\to a\,x$.
+@ **A quantity that halves.** Let $e=y-a\,x$. In the growth $(y+a)-a(x+1)=e$; in the halving $e\to\tfrac e2$. Hence $e\to0$, that is $y\to a\,x$.
+---
+**Le parti.** A canale pieno $x+y=C$: $x\to\tfrac C{1+a}$ e $y\to\tfrac{aC}{1+a}$. Subito dopo, la metà. Le parti sono proporzionali alla crescita.
+@ **The shares.** With the channel full $x+y=C$: $x\to\tfrac C{1+a}$ and $y\to\tfrac{aC}{1+a}$. Right after, half. The shares are proportional to the growth.
+---
+**Tempi diversi.** Nello stesso secondo chi ha $2R$ fa la metà dei giri, quindi cresce la metà: finestra dimezzata. E la velocità è finestra diviso tempo: **un quarto**. Con perdite simultanee la distanza conta al quadrato. $\square$
+@ **Different times.** In the same second whoever has $2R$ makes half the rounds, hence grows half as much: half the window. And the rate is window divided by time: **a quarter**. With simultaneous losses the distance counts squared. $\square$
+:::
+
+# domande
+::: domanda Che cosa dice una perdita ¦ What a loss says
+Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola classica?
+@ A transfer well under way loses a packet. What does the classic rule deduce?
+(x) Che da qualche parte un nodo è pieno, e conviene rallentare. | Dimezza la finestra e riprende a salire.
+@ That somewhere a node is full, and it pays to slow down. | It halves the window and starts climbing again.
+( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
+@ That the line is broken. | It would wait for the timeout several times before thinking so.
+( ) Che bisogna rispedire più in fretta per recuperare. | È ciò che fece crollare la rete nel 1986.
+@ That it must resend faster to catch up. | It is what made the network collapse in 1986.
+:::
+::: domanda Perché le parti si pareggiano ¦ Why the shares even out
+Quale delle due fasi avvicina le finestre di due trasferimenti?
+@ Which of the two phases brings the windows of two transfers closer?
+( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
+@ Neither: the network decides. | The network merely throws packets away.
+(x) Il dimezzamento. | Chi ha di più perde di più.
+@ The halving. | Whoever has more loses more.
+( ) La crescita. | Aggiunge uno a entrambi, e la differenza resta.
+@ The growth. | It adds one to both, and the difference stays.
+:::
+::: domanda Una pagina lenta ¦ A slow page
+Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che cosa aiuta di più?
+@ A light site, with a distant server, takes half a second to open. What helps most?
+(x) Una copia della pagina in una città vicina. | Accorcia ogni andata e ritorno.
+@ A copy of the page in a nearby city. | It shortens every round trip.
+( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.
+@ A more powerful computer. | It is waiting, and the other would wait too.
+( ) Una linea di casa dieci volte più veloce. | La pagina è piccola, e il tempo passa in viaggio.
+@ A home line ten times faster. | The page is small, and the time is spent travelling.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Più uno a ogni giro, metà a ogni perdita: una regola locale che divide il canale in parti uguali.
+@ Plus one at every round, half at every loss: a local rule that divides the channel into equal shares.
+- Aggiungere conserva le differenze, dimezzare le dimezza.
+@ Adding keeps the differences, halving halves them.
+- La velocità in regime va come $\tfrac1{R\sqrt p}$.
+@ The steady rate goes like $\tfrac1{R\sqrt p}$.
+- Una pagina piccola costa andate e ritorno: contano la distanza e il numero di passi.
+@ A small page costs round trips: distance and number of steps count.
+:::
+**Prima di questa lezione**: [Consegna garantita](unit:reti-3).
+@ **Before this lesson**: [Guaranteed delivery](unit:reti-3).
+**Dopo questa lezione**: [Interrogare una tabella](unit:basi-di-dati-1).
+@ **After this lesson**: [Querying a table](unit:basi-di-dati-1).
+**Per approfondire**: V. Jacobson e M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu e R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.
+@ **Further reading**: V. Jacobson and M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu and R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.

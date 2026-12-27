@@ -1,0 +1,277 @@
+unit: logica-digitale-1
+titolo: Interruttori che decidono ¦ Switches that decide
+sottotitolo: Con pochi interruttori comandati da altri interruttori si costruisce qualunque decisione ¦ With a few switches controlled by other switches any decision can be built
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La luce delle scale ¦ The light on the stairs
+Una scala ha un interruttore in basso e uno in alto. Ognuno dei due deve accendere e spegnere la stessa lampada, comunque stia l'altro. Collegandoli uno dopo l'altro la lampada si accende soltanto se sono chiusi entrambi. Collegandoli affiancati si spegne soltanto se sono aperti entrambi. Come si fa?
+@ A staircase has a switch at the bottom and one at the top. Each of the two must turn the same lamp on and off, whatever the state of the other. Connecting them one after the other the lamp is lit only if both are closed. Connecting them side by side it goes off only if both are open. How is it done?
+:::
+Ogni elettricista conosce la soluzione. Dietro c'è una domanda più grande: quali decisioni si possono affidare a un groviglio di fili? La risposta è «tutte quelle che si possono scrivere in una tavola», e su questa risposta poggia ogni computer.
+@ Every electrician knows the solution. Behind it is a larger question: which decisions can be entrusted to a tangle of wires? The answer is "all those that can be written in a table", and on this answer every computer rests.
+
+# idea
+::: idea Un filo è una frase, vera o falsa ¦ A wire is a statement, true or false
+Un filo in tensione vuol dire «vero», un filo a zero vuol dire «falso». Un interruttore lascia passare o ferma. Due interruttori in fila lasciano passare se è chiuso il primo **e** il secondo. Due affiancati, se è chiuso il primo **o** il secondo. Le parole della logica diventano modi di disporre i fili.
+@ A live wire means "true", a wire at zero means "false". A switch lets through or stops. Two switches in a row let through if the first **and** the second are closed. Two side by side, if the first **or** the second is closed. The words of logic become ways of arranging wires.
+:::
+Il passo che trasforma un impianto elettrico in un calcolatore è uno solo: l'interruttore viene comandato da un altro filo, al posto di una mano. Così l'uscita di un circuito può azionare gli interruttori del successivo, e le decisioni si concatenano. L'interruttore comandato di oggi si chiama **transistor**, e un processore ne contiene miliardi.
+@ The step that turns an electrical installation into a computer is a single one: the switch is controlled by another wire, instead of a hand. So the output of one circuit can operate the switches of the next, and decisions are chained. Today's controlled switch is called a **transistor**, and a processor contains billions of them.
+L'analogia con le frasi ha due limiti.
+@ The analogy with statements has two limits.
+- Una frase è vera subito. Un filo impiega un tempo, piccolissimo, a cambiare stato, e quando le porte in fila sono molte il ritardo si sente.
+@ A statement is true at once. A wire takes a time, tiny, to change state, and when many gates are in a row the delay is felt.
+- Vero e falso sono due e basta. La tensione può stare a metà strada, e un buon circuito è fatto in modo da allontanarsi in fretta dalle posizioni di mezzo.
+@ True and false are two and no more. The voltage can be halfway, and a good circuit is made so as to move quickly away from the middle positions.
+
+# esperimento
+::: previsione Che cosa vede la lampada ¦ What the lamp sees
+Chiamiamo $a$ e $b$ le posizioni dei due interruttori della scala, $0$ giù e $1$ su. Muovendone uno qualsiasi la lampada deve cambiare. Con tutti e due giù è spenta. Quando è accesa?
+@ Call $a$ and $b$ the positions of the two staircase switches, $0$ down and $1$ up. Moving either one the lamp must change. With both down it is off. When is it on?
+( ) Quando almeno uno è su.
+@ When at least one is up.
+(x) Quando sono in posizioni diverse.
+@ When they are in different positions.
+( ) Quando sono tutti e due su.
+@ When both are up.
+( ) Quando sono in posizioni uguali.
+@ When they are in equal positions.
+>>> esito
+Da $00$, spenta, muoverne uno porta a $01$ o a $10$: accesa. Da lì muovere l'altro porta a $11$: di nuovo spenta. La lampada segue la frase «$a$ e $b$ sono diversi», che i progettisti chiamano **o esclusivo**. È diversa dalla «o» comune proprio nel caso $11$.
+@ From $00$, off, moving one leads to $01$ or $10$: on. From there moving the other leads to $11$: off again. The lamp follows the statement "$a$ and $b$ are different", which designers call **exclusive or**. It differs from the ordinary "or" precisely in the case $11$.
+:::
+::: laboratorio porte
+{"vista":"rete","scelte":[{"nome":"⟦la luce delle scale¦the light on the stairs⟧","rete":"nand","valori":[0,0]},{"nome":"⟦uno dei due passa¦one of the two gets through⟧","rete":"scelta","valori":[0,1,0]},{"nome":"⟦una lampada su quattro¦one lamp out of four⟧","rete":"decodificatore","valori":[1,0]}]}
+---
+Tocca gli ingressi e segui i fili accesi. Nel primo circuito le quattro porte sono tutte uguali: scopri che cosa fa ciascuna. Nel secondo, che cosa decide $s$? Nel terzo, quante uscite sono accese ogni volta, e quale?
+@ Touch the inputs and follow the wires that are on. In the first circuit the four gates are all the same: find out what each does. In the second, what does $s$ decide? In the third, how many outputs are on each time, and which one?
+:::
+Nel primo circuito ogni porta fa la stessa cosa: si spegne soltanto se i suoi due ingressi sono entrambi accesi. Quattro copie di quell'unico pezzo realizzano la luce delle scale. Il secondo è uno scambio ferroviario, il terzo traduce un numero in una scelta: due pezzi che incontreremo in ogni processore.
+@ In the first circuit every gate does the same thing: it goes off only if its two inputs are both on. Four copies of that single piece make the light on the stairs. The second is a railway switch, the third translates a number into a choice: two pieces that we shall meet in every processor.
+
+# formalismo
+::: definizione Porta logica ¦ Logic gate
+Una **porta** è un circuito con uno o più ingressi e un'uscita, tutti con valore $0$ o $1$, in cui l'uscita dipende soltanto dagli ingressi presenti. Una **rete combinatoria** collega uscite di porte a ingressi di altre porte, senza anelli.
+@ A **gate** is a circuit with one or more inputs and one output, all with value $0$ or $1$, in which the output depends only on the present inputs. A **combinational network** connects outputs of gates to inputs of other gates, without loops.
+:::
+| $a$ | $b$ | $a\land b$ | $a\lor b$ | $a\oplus b$ | $\overline{a\land b}$ | $\overline{a\lor b}$ |
+|---|---|---|---|---|---|---|
+| $0$ | $0$ | $0$ | $0$ | $0$ | $1$ | $1$ |
+| $0$ | $1$ | $0$ | $1$ | $1$ | $1$ | $0$ |
+| $1$ | $0$ | $0$ | $1$ | $1$ | $1$ | $0$ |
+| $1$ | $1$ | $1$ | $1$ | $0$ | $0$ | $0$ |
+In elettronica le colonne si chiamano AND, OR, XOR, NAND e NOR. La barra sopra una formula è la negazione: $\bar a=1-a$.
+@ In electronics the columns are called AND, OR, XOR, NAND and NOR. The bar over a formula is the negation: $\bar a=1-a$.
+::: lettura Due modi di disporre due interruttori ¦ Two ways of arranging two switches
+{{fig:interruttori}}
+---
+$$\parte{e}{a\land b}\qquad\qquad\parte{o}{a\lor b}\qquad\qquad a=1,\;b=0$$
+[e] $a\land b$ : in fila: basta un interruttore aperto e la corrente si ferma
+@ in a row: one open switch is enough to stop the current
+[o] $a\lor b$ : affiancati: basta un interruttore chiuso e la corrente passa
+@ side by side: one closed switch is enough for the current to pass
+:::
+::: legge Un pezzo solo per tutto ¦ One piece for everything
+Con la sola porta NAND si ottengono tutte le altre:
+@ With the NAND gate alone all the others are obtained:
+$$\bar a=\overline{a\land a}\qquad a\land b=\overline{\overline{a\land b}}\qquad a\lor b=\overline{\bar a\land\bar b}$$
+:::
+La terza uguaglianza è la legge di De Morgan, già incontrata in [Connettivi e quantificatori](unit:logica-2). Detta con i fili: negare gli ingressi trasforma due interruttori in fila in due affiancati.
+@ The third equality is De Morgan's law, already met in [Connectives and quantifiers](unit:logica-2). Said with wires: negating the inputs turns two switches in a row into two side by side.
+**Dentro la porta.** Nei circuiti moderni si usano due tipi di transistor: uno conduce quando il suo comando è acceso, l'altro quando è spento. Una NAND ne ha quattro. Due del primo tipo, **in fila**, portano l'uscita a zero quando $a$ e $b$ sono accesi. Due del secondo tipo, **affiancati**, la portano alla tensione di alimentazione quando almeno uno è spento. In ogni situazione conduce una metà sola, quindi a riposo la corrente è quasi nulla: si consuma soprattutto quando qualcosa cambia.
+@ **Inside the gate.** Modern circuits use two types of transistor: one conducts when its control is on, the other when it is off. A NAND has four. Two of the first type, **in a row**, take the output to zero when $a$ and $b$ are on. Two of the second type, **side by side**, take it to the supply voltage when at least one is off. In every situation only one half conducts, so at rest the current is almost zero: energy is spent mainly when something changes.
+Tre reti piccole tornano ovunque.
+@ Three small networks come back everywhere.
+- La **scelta**, o multiplexer: $y=(\bar s\land a)\lor(s\land b)$. Il segnale $s$ decide quale dei due ingressi passa.
+@ The **selector**, or multiplexer: $y=(\bar s\land a)\lor(s\land b)$. Signal $s$ decides which of the two inputs gets through.
+- Il **decodificatore**: $n$ ingressi, $2^n$ uscite, e se ne accende una sola, quella con il numero scritto dagli ingressi.
+@ The **decoder**: $n$ inputs, $2^n$ outputs, and only one lights up, the one with the number spelled by the inputs.
+- Il **confronto** di uguaglianza: un $\oplus$ negato per ogni coppia di bit, e una «e» che le raccoglie.
+@ The equality **comparator**: a negated $\oplus$ for every pair of bits, and an "and" that gathers them.
+::: approfondimento Una tesi di laurea magistrale ¦ A master's thesis
+Nel 1937 le centraline telefoniche erano stanze piene di relè, interruttori mossi da una calamita, e si progettavano a intuito. Claude Shannon aveva ventun anni e lavorava al Massachusetts Institute of Technology. Nella sua tesi mostrò che ogni circuito di relè corrisponde a una formula dell'algebra che George Boole aveva pubblicato nel secolo precedente per studiare il ragionamento. Semplificare la formula significa risparmiare relè, e due circuiti fanno la stessa cosa se le loro formule sono equivalenti. In fondo alla tesi c'è il disegno di un circuito che somma due numeri in base due. Undici anni dopo lo stesso Shannon avrebbe fondato la teoria dell'informazione.
+@ In 1937 telephone exchanges were rooms full of relays, switches moved by a magnet, and were designed by intuition. Claude Shannon was twenty-one and worked at the Massachusetts Institute of Technology. In his thesis he showed that every relay circuit corresponds to a formula of the algebra that George Boole had published in the previous century to study reasoning. Simplifying the formula means saving relays, and two circuits do the same thing if their formulas are equivalent. Towards the end of the thesis is the drawing of a circuit that adds two numbers in base two. Eleven years later the same Shannon was to found information theory.
+:::
+
+# dimostrazione
+**La luce delle scale con quattro NAND.** Sia $m=\overline{a\land b}$, poi $p=\overline{a\land m}$, $q=\overline{m\land b}$ e $y=\overline{p\land q}$. Per De Morgan $y=\bar p\lor\bar q=(a\land m)\lor(m\land b)=m\land(a\lor b)$. È vera quando almeno un ingresso è acceso, $a\lor b$, ed è falso che lo siano tutti e due, $m$. È proprio $a\oplus b$. $\square$
+@ **The light on the stairs with four NANDs.** Let $m=\overline{a\land b}$, then $p=\overline{a\land m}$, $q=\overline{m\land b}$ and $y=\overline{p\land q}$. By De Morgan $y=\bar p\lor\bar q=(a\land m)\lor(m\land b)=m\land(a\lor b)$. It is true when at least one input is on, $a\lor b$, and it is false that both are, $m$. It is precisely $a\oplus b$. $\square$
+**Tutto con una porta sola.** Ogni tavola si scrive con $\land$, $\lor$ e la negazione: una «e» per ogni riga accesa, e una «o» che le unisce. Le tre uguaglianze della legge sostituiscono ciascuna di queste con delle NAND. Dunque ogni rete combinatoria si può costruire con copie di un pezzo solo. $\square$
+@ **Everything with a single gate.** Every table can be written with $\land$, $\lor$ and negation: an "and" for every row that is on, and an "or" that joins them. The three equalities of the law replace each of these with NANDs. Hence every combinational network can be built with copies of a single piece. $\square$
+**Perché «e» e «o» non bastano.** Accendendo un ingresso in più, l'uscita di una rete fatta soltanto di $\land$ e $\lor$ può accendersi e mai spegnersi: vale per ciascuna porta, e quindi per la loro composizione. La negazione si spegne quando l'ingresso si accende, e resta irraggiungibile. $\square$
+@ **Why "and" and "or" are not enough.** Turning on one more input, the output of a network made only of $\land$ and $\lor$ may turn on and never off: it holds for each gate, and hence for their composition. Negation turns off when the input turns on, and remains out of reach. $\square$
+
+# esempi
+::: esempio Un allarme ragionevole ¦ A sensible alarm
+Una sirena deve suonare se il pulsante di emergenza $p$ è premuto, oppure se l'impianto è inserito, $i$, e si apre la porta $d$ o la finestra $f$. Scrivi la formula e conta le porte a due ingressi.
+@ A siren must sound if the emergency button $p$ is pressed, or if the system is armed, $i$, and the door $d$ or the window $f$ opens. Write the formula and count the two-input gates.
+**La formula.** $y=p\lor\big(i\land(d\lor f)\big)$.
+@ **The formula.** $y=p\lor\big(i\land(d\lor f)\big)$.
+**Le porte.** Due «o» e una «e»: tre. Distribuendo si otterrebbe $p\lor(i\land d)\lor(i\land f)$, equivalente, con quattro porte. Raccogliere un fattore comune fa risparmiare materiale.
+@ **The gates.** Two "or" and one "and": three. Distributing we would get $p\lor(i\land d)\lor(i\land f)$, equivalent, with four gates. Gathering a common factor saves material.
+**Una prova.** $p=0$, $i=1$, $d=0$, $f=1$: suona. Con $i=0$ tace, a meno che si prema $p$.
+@ **A test.** $p=0$, $i=1$, $d=0$, $f=1$: it sounds. With $i=0$ it is silent, unless $p$ is pressed.
+:::
+::: esempio La «o» con le sole NAND ¦ "Or" with NANDs only
+Quante NAND servono per $a\lor b$? E per $a\oplus b$ applicando meccanicamente le sostituzioni?
+@ How many NANDs are needed for $a\lor b$? And for $a\oplus b$ applying the replacements mechanically?
+**La «o».** $\bar a$ e $\bar b$ ne chiedono una ciascuna, e una terza le unisce: tre.
+@ **The "or".** $\bar a$ and $\bar b$ need one each, and a third joins them: three.
+**L'o esclusivo.** Da $(a\land\bar b)\lor(\bar a\land b)$ si contano due negazioni, due «e» da due NAND e una «o» da tre: nove. Due negazioni di seguito si cancellano, e si scende a cinque. La soluzione con quattro richiede un'idea in più, il filo $m$ usato due volte.
+@ **The exclusive or.** From $(a\land\bar b)\lor(\bar a\land b)$ we count two negations, two "and" of two NANDs and one "or" of three: nine. Two negations in a row cancel, and we go down to five. The solution with four needs one more idea, the wire $m$ used twice.
+:::
+Il programma cerca, per ogni decisione possibile su due ingressi, il minimo numero di NAND: prova tutti i circuiti con una porta, poi con due, e così via.
+@ The program searches, for every possible decision on two inputs, for the minimum number of NANDs: it tries all the circuits with one gate, then with two, and so on.
+```python Quante NAND per ogni funzione ¦ How many NANDs for every function
+⟦nomi¦names⟧ = {0b1100: "⟦non a¦not a⟧", 0b0001: "⟦a e b¦a and b⟧", 0b0111: "⟦a o b¦a or b⟧", 0b0110: "a ⟦diverso da¦different from⟧ b",
+        0b1001: "a ⟦uguale a¦equal to⟧ b", 0b1000: "⟦né a né b¦neither a nor b⟧", 0b1110: "nand"}
+a, b = 0b0011, 0b0101
+⟦costo¦cost⟧ = {a: 0, b: 0}
+⟦circuiti¦circuits⟧ = {frozenset([a, b])}
+⟦porte¦gates⟧ = 0
+while len(⟦costo¦cost⟧) < 16:
+    ⟦porte¦gates⟧ += 1
+    ⟦nuovi¦new⟧ = set()
+    for ⟦fili¦wires⟧ in ⟦circuiti¦circuits⟧:
+        for x in ⟦fili¦wires⟧:
+            for y in ⟦fili¦wires⟧:
+                z = 0b1111 & ~(x & y)
+                ⟦nuovi¦new⟧.add(⟦fili¦wires⟧ | {z})
+                ⟦costo¦cost⟧.setdefault(z, ⟦porte¦gates⟧)
+    ⟦circuiti¦circuits⟧ = ⟦nuovi¦new⟧
+for f, ⟦nome¦name⟧ in ⟦nomi¦names⟧.items():
+    print(format(f, "04b"), ⟦costo¦cost⟧[f], ⟦nome¦name⟧)
+print("⟦funzioni¦functions⟧:", len(⟦costo¦cost⟧), "⟦massimo¦maximum⟧:", max(⟦costo¦cost⟧.values()))
+>>> uscita
+⟦1100 1 non a¦1100 1 not a⟧
+⟦0001 2 a e b¦0001 2 a and b⟧
+⟦0111 3 a o b¦0111 3 a or b⟧
+⟦0110 4 a diverso da b¦0110 4 a different from b⟧
+⟦1001 5 a uguale a b¦1001 5 a equal to b⟧
+⟦1000 4 né a né b¦1000 4 neither a nor b⟧
+1110 1 nand
+⟦funzioni: 16 massimo: 5¦functions: 16 maximum: 5⟧
+```
+Ogni funzione è una colonna di quattro cifre, una per riga della tavola. Le decisioni possibili su due ingressi sono sedici, e la più costosa è «uguale», con cinque porte. La ricerca conferma che per la luce delle scale quattro è il minimo.
+@ Every function is a column of four digits, one per row of the table. The possible decisions on two inputs are sixteen, and the most expensive is "equal", with five gates. The search confirms that for the light on the stairs four is the minimum.
+
+# errori
+::: errore Prendere la «o» per esclusiva ¦ Taking "or" as exclusive
+Nel linguaggio di ogni giorno «caffè o tè» di solito esclude tutti e due. La porta OR è accesa anche con entrambi gli ingressi accesi. Quando il testo vuole l'esclusione serve $\oplus$, e conviene chiederlo a chi scrive la richiesta.
+@ In everyday language "coffee or tea" usually excludes both. The OR gate is on also with both inputs on. When the text wants the exclusion $\oplus$ is needed, and it pays to ask whoever writes the request.
+:::
+::: errore Spezzare la barra ¦ Breaking the bar
+$\overline{a\land b}$ e $\bar a\land\bar b$ sono diverse: con $a=1$, $b=0$ la prima vale $1$ e la seconda $0$. Quando la barra si divide, il segno sotto cambia: $\overline{a\land b}=\bar a\lor\bar b$.
+@ $\overline{a\land b}$ and $\bar a\land\bar b$ are different: with $a=1$, $b=0$ the first is $1$ and the second $0$. When the bar is divided, the sign beneath it changes: $\overline{a\land b}=\bar a\lor\bar b$.
+:::
+::: errore Lasciare un filo senza padrone ¦ Leaving a wire without an owner
+Un ingresso scollegato è indeciso: assume una tensione qualunque, e il circuito funziona a giorni alterni. Due uscite collegate allo stesso filo sono il guaio opposto, perché quando dicono cose diverse creano un corto circuito. Ogni filo ha esattamente una porta che lo comanda.
+@ A disconnected input is undecided: it takes any voltage whatever, and the circuit works one day and fails the next. Two outputs connected to the same wire are the opposite trouble, because when they say different things they create a short circuit. Every wire has exactly one gate that drives it.
+:::
+
+# esercizi
+::: esercizio Leggere una rete ¦ Reading a network [base]
+Calcola $y=\overline{(a\lor b)}\lor(a\land b)$ per i quattro casi. Come si descrive a parole?
+@ Calculate $y=\overline{(a\lor b)}\lor(a\land b)$ for the four cases. How is it described in words?
+>>> soluzione
+**I casi.** $00$: $1\lor0=1$. $\;01$: $0\lor0=0$. $\;10$: $0$. $\;11$: $0\lor1=1$.
+@ **The cases.** $00$: $1\lor0=1$. $\;01$: $0\lor0=0$. $\;10$: $0$. $\;11$: $0\lor1=1$.
+---
+**A parole.** È accesa quando $a$ e $b$ sono uguali: la negazione di $a\oplus b$.
+@ **In words.** It is on when $a$ and $b$ are equal: the negation of $a\oplus b$.
+:::
+::: esercizio Il forno e lo sportello ¦ The oven and the door [base]
+Un forno a microonde scalda se il timer è attivo, $t$, e lo sportello è chiuso, $c$. La lampada interna è accesa quando scalda oppure quando lo sportello è aperto. Scrivi le due formule e semplifica la seconda.
+@ A microwave oven heats if the timer is running, $t$, and the door is closed, $c$. The inner lamp is on when it heats or when the door is open. Write the two formulas and simplify the second.
+>>> soluzione
+**Le formule.** $r=t\land c$ e $\ell=(t\land c)\lor\bar c$.
+@ **The formulas.** $r=t\land c$ and $\ell=(t\land c)\lor\bar c$.
+---
+**La semplificazione.** Se $c=0$ vale $1$, se $c=1$ vale $t$: dunque $\ell=t\lor\bar c$. Una porta in meno, stessa tavola.
+@ **The simplification.** If $c=0$ it is $1$, if $c=1$ it is $t$: hence $\ell=t\lor\bar c$. One gate less, same table.
+:::
+::: esercizio Scegliere fra quattro ¦ Choosing among four [medio]
+Con le scelte a due ingressi, $y=(\bar s\land a)\lor(s\land b)$, costruisci una scelta fra quattro ingressi $x_0,x_1,x_2,x_3$ comandata da due bit $s_1s_0$. Quante ne servono? E fra $2^n$ ingressi?
+@ With two-input selectors, $y=(\bar s\land a)\lor(s\land b)$, build a selector among four inputs $x_0,x_1,x_2,x_3$ controlled by two bits $s_1s_0$. How many are needed? And among $2^n$ inputs?
+>>> soluzione
+**Il torneo.** Due scelte comandate da $s_0$: una fra $x_0$ e $x_1$, una fra $x_2$ e $x_3$. Una terza, comandata da $s_1$, sceglie fra le due uscite.
+@ **The tournament.** Two selectors controlled by $s_0$: one between $x_0$ and $x_1$, one between $x_2$ and $x_3$. A third, controlled by $s_1$, chooses between the two outputs.
+---
+**Quante.** Ogni scelta elimina un concorrente: ne servono $3$, e in generale $2^n-1$, disposte su $n$ livelli.
+@ **How many.** Every selector eliminates one competitor: $3$ are needed, and in general $2^n-1$, arranged on $n$ levels.
+:::
+::: esercizio Le scale con tre interruttori ¦ The stairs with three switches [medio]
+Una casa ha tre piani e un interruttore per piano; ognuno deve cambiare lo stato della lampada. Trova la formula. Quando è accesa la lampada con $n$ interruttori?
+@ A house has three floors and one switch per floor; each must change the state of the lamp. Find the formula. When is the lamp on with $n$ switches?
+>>> soluzione
+**La formula.** $y=a\oplus b\oplus c$. Cambiare un ingresso di un $\oplus$ ne cambia sempre l'uscita, e il cambio si trasmette fino in fondo.
+@ **The formula.** $y=a\oplus b\oplus c$. Changing one input of an $\oplus$ always changes its output, and the change is passed on to the end.
+---
+**Con $n$.** Partendo da tutti giù e lampada spenta, ogni interruttore alzato la fa cambiare: è accesa quando quelli su sono in numero **dispari**. Lo stesso circuito controlla se un byte è arrivato con un errore: è il bit di parità.
+@ **With $n$.** Starting from all down and lamp off, every switch raised makes it change: it is on when those up are **odd** in number. The same circuit checks whether a byte arrived with an error: it is the parity bit.
+:::
+::: esercizio Anche la NOR basta ¦ NOR is enough too [avanzato]
+Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni rete. Poi dimostra che $\oplus$ da sola, anche con le costanti $0$ e $1$ a disposizione, è insufficiente.
+@ Prove that the NOR gate, $\overline{a\lor b}$, is enough on its own to build every network. Then prove that $\oplus$ alone, even with the constants $0$ and $1$ available, is insufficient.
+>>> soluzione
+**La NOR.** $\bar a=\overline{a\lor a}$, $\;a\lor b=\overline{\overline{a\lor b}}$, $\;a\land b=\overline{\bar a\lor\bar b}$. Con negazione, «e», «o» si scrive ogni tavola.
+@ **NOR.** $\bar a=\overline{a\lor a}$, $\;a\lor b=\overline{\overline{a\lor b}}$, $\;a\land b=\overline{\bar a\lor\bar b}$. With negation, "and", "or" every table can be written.
+---
+**L'o esclusivo.** Componendo $\oplus$ e costanti si ottiene sempre un $\oplus$ di alcuni ingressi, più eventualmente $1$: aggiungerne un altro lascia la forma.
+@ **Exclusive or.** Composing $\oplus$ and constants we always get an $\oplus$ of some inputs, plus possibly $1$: adding another keeps the form.
+---
+**Che cosa manca.** Su due ingressi queste funzioni sono accese in $0$, $2$ oppure $4$ righe su quattro. La «e» è accesa in una riga sola, quindi è irraggiungibile. $\square$
+@ **What is missing.** On two inputs these functions are on in $0$, $2$ or $4$ rows out of four. "And" is on in one row only, hence it is out of reach. $\square$
+:::
+
+# domande
+::: domanda Un comando di sicurezza ¦ A safety control
+Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per mano. Quale porta li unisce?
+@ A press moves only if the worker presses two buttons far apart, one per hand. Which gate joins them?
+(x) AND | Serve che siano premuti il primo e il secondo.
+@ AND | Both the first and the second must be pressed.
+( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
+@ OR | With one button only the press would start, and the other hand would be in danger.
+( ) XOR | Partirebbe proprio quando ne è premuto uno solo.
+@ XOR | It would start precisely when only one is pressed.
+:::
+::: domanda Un ingresso fisso ¦ A fixed input
+In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all'altro?
+@ In an XOR gate one input is always connected to $1$. What does the gate do to the other?
+( ) L'uscita resta accesa. | Sarebbe il comportamento di una OR.
+@ The output stays on. | It would be the behaviour of an OR.
+( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
+@ It leaves it as it is. | It happens with the fixed input at $0$.
+(x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
+@ It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
+:::
+::: domanda Un pezzo universale ¦ A universal piece
+Che cosa vuol dire che la NAND è universale?
+@ What does it mean that NAND is universal?
+(x) Che con abbastanza copie si ottiene ogni tavola di verità. | Da lei nascono negazione, «e» e «o».
+@ That with enough copies every truth table is obtained. | Negation, "and" and "or" are born from it.
+( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.
+@ That a single NAND realises every function. | A single one realises one; the others need more copies.
+( ) Che ogni circuito fatto di NAND è il più piccolo possibile. | Con altre porte spesso ne servono meno.
+@ That every circuit made of NANDs is the smallest possible. | With other gates fewer are often needed.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In fila è «e», affiancati è «o»; un transistor è un interruttore comandato da un filo.
+@ In a row is "and", side by side is "or"; a transistor is a switch controlled by a wire.
+- L'uscita di una rete combinatoria dipende soltanto dagli ingressi presenti.
+@ The output of a combinational network depends only on the present inputs.
+- La NAND basta a costruire tutto; $\land$ e $\lor$ senza negazione no.
+@ NAND is enough to build everything; $\land$ and $\lor$ without negation are not.
+- Scelta e decodificatore sono i due pezzi con cui un processore smista i dati.
+@ Selector and decoder are the two pieces with which a processor routes data.
+:::
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1).
+@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2), [A row of zeros and ones](unit:rappresentazione-dellinformazione-1).
+**Dopo questa lezione**: [Dalle tavole ai circuiti](unit:logica-digitale-2).
+@ **After this lesson**: [From tables to circuits](unit:logica-digitale-2).
+**Per approfondire**: N. Nisan e S. Schocken, *The Elements of Computing Systems*, capitolo 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.
+@ **Further reading**: N. Nisan and S. Schocken, *The Elements of Computing Systems*, chapter 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.

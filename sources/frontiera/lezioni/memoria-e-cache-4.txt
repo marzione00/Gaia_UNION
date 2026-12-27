@@ -1,0 +1,291 @@
+unit: memoria-e-cache-4
+titolo: Quando la memoria decide il tempo ¦ When memory sets the pace
+sottotitolo: Elenchi, ricerche e ordinamenti misurati in viaggi, dalla cache fino ai dischi con migliaia di miliardi di byte ¦ Lists, searches and sorts measured in journeys, from the cache to disks with trillions of bytes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due elenchi con gli stessi numeri ¦ Two lists with the same numbers
+Dieci milioni di numeri si possono conservare in fila, uno accanto all'altro, oppure in una catena: ogni numero sta dove capita e porta con sé l'indirizzo del successivo. Sommarli richiede in entrambi i casi dieci milioni di passi. Su una macchina di prova il primo elenco costa $0{,}6$ nanosecondi per numero, il secondo $162$. Un conteggio delle operazioni li dichiarerebbe uguali. Che cosa bisogna contare?
+@ Ten million numbers can be kept in a row, one next to the other, or in a chain: every number is wherever it happens to be and carries with it the address of the next. Adding them up requires ten million steps in both cases. On a test machine the first list costs $0.6$ nanoseconds per number, the second $162$. A count of the operations would declare them equal. What should be counted?
+:::
+Vanno contati i **viaggi**, cioè i blocchi spostati da un piano all'altro. È un modo di misurare gli algoritmi nato per i dischi, quando un viaggio durava un centesimo di secondo, e che oggi serve a ogni piano della memoria.
+@ The **journeys** should be counted, that is the blocks moved from one level to another. It is a way of measuring algorithms born for disks, when a journey lasted a hundredth of a second, and which today serves at every level of memory.
+
+# idea
+::: idea Pagare il viaggio, regalare la visita ¦ Paying the journey, giving away the visit
+Immagina una biblioteca in cui consultare un libro è gratis e ogni richiesta al magazzino costa un euro, con una scatola da cento libri per volta. Chi legge i libri in fila paga un centesimo a libro. Chi segue i rimandi da un libro all'altro, sparsi ovunque, paga un euro ciascuno. Chi cerca un titolo in un catalogo ordinato può scegliere: aprire il catalogo a metà, poi a metà della metà, pagando una scatola per ogni salto, oppure usare un indice fatto apposta, in cui una sola scatola contiene cento cartelli stradali.
+@ Imagine a library in which consulting a book is free and every request to the storehouse costs one euro, with a box of a hundred books at a time. Whoever reads the books in order pays one cent per book. Whoever follows the references from one book to another, scattered everywhere, pays one euro each. Whoever looks for a title in a sorted catalogue can choose: opening the catalogue in the middle, then in the middle of the middle, paying a box for every jump, or using an index made for the purpose, in which a single box contains a hundred road signs.
+:::
+La lezione è sempre la stessa: ogni viaggio deve portare quante più informazioni utili è possibile.
+@ The lesson is always the same: every journey must bring as much useful information as possible.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In biblioteca la consultazione è gratis davvero. In un computer i calcoli costano poco, e per problemi piccoli tornano a contare più dei viaggi.
+@ In the library consulting is really free. In a computer calculations cost little, and for small problems they count more than the journeys again.
+- Qui c'è un magazzino solo. Le macchine vere ne hanno quattro o cinque uno dietro l'altro, con scatole e prezzi diversi.
+@ Here there is one storehouse only. Real machines have four or five one behind the other, with different boxes and prices.
+
+# esperimento
+::: previsione Trovare un numero fra un miliardo ¦ Finding a number among a billion
+Un miliardo di numeri ordinati sta su un disco, in blocchi da $512$ numeri. Dimezzando ogni volta l'intervallo servono circa trenta confronti. Con un indice in cui ogni blocco contiene $512$ cartelli, quanti blocchi si leggono?
+@ A billion sorted numbers are on a disk, in blocks of $512$ numbers. Halving the interval every time about thirty comparisons are needed. With an index in which every block contains $512$ signs, how many blocks are read?
+( ) $30$, uno per confronto.
+@ $30$, one per comparison.
+(x) $4$
+@ $4$
+( ) $512$
+@ $512$
+( ) $15$
+@ $15$
+>>> esito
+Un blocco con $512$ cartelli divide gli elementi in $513$ gruppi, e se ne sceglie uno. Dopo quattro scelte si distinguono $513^4$ elementi, quasi settanta miliardi. Tre sarebbero pochi: $513^3\approx1{,}35\cdot10^8$. I confronti dentro ogni blocco sono sempre una trentina in tutto, e sono gratis.
+@ A block with $512$ signs divides the elements into $513$ groups, and one is chosen. After four choices $513^4$ elements are told apart, almost seventy billion. Three would not be enough: $513^3\approx1.35\cdot10^8$. The comparisons within the blocks are still about thirty in all, and they are free.
+:::
+::: laboratorio cache
+{"vista":"accessi","blocco":16,"bit":8,"politica":"lru","insiemi":1,"vie":4,"scelte":[{"nome":"⟦scorrere in fila¦going in order⟧","indirizzi":[0,4,8,12,16,20,24,28,32,36]},{"nome":"⟦cercare dimezzando¦searching by halving⟧","indirizzi":[124,60,28,12,20,124,188,220,204,196,200]},{"nome":"⟦una catena sparsa¦a scattered chain⟧","indirizzi":[0,144,32,208,80,176,16,112]}]}
+---
+Il secondo esempio cerca due numeri in un elenco di $64$: ogni indirizzo è il centro dell'intervallo rimasto. Quando compaiono le prime letture a segno, e perché proprio lì? Nel terzo, cambia «Posti per blocco»: serve a qualcosa?
+@ The second example looks for two numbers in a list of $64$: every address is the centre of the remaining interval. When do the first hits appear, and why precisely there? In the third, change "Places per block": is it of any use?
+:::
+Dimezzando si salta lontano, e un blocco nuovo serve a ogni passo; soltanto gli ultimi confronti cadono nello stesso blocco. Dalla catena sparsa nessuna disposizione della cache può salvare: sono tutte prime visite.
+@ Halving we jump far, and a new block is needed at every step; only the last comparisons fall in the same block. From the scattered chain no arrangement of the cache can save us: they are all first visits.
+
+# formalismo
+::: definizione Il modello a due piani ¦ The two-level model
+Una memoria interna contiene $M$ elementi, una esterna quanti se ne vuole. I dati passano dall'una all'altra a blocchi di $B$ elementi. Il **costo** di un algoritmo è il numero di blocchi trasferiti; i calcoli in memoria interna sono gratuiti.
+@ An internal memory contains $M$ elements, an external one as many as we like. Data pass from one to the other in blocks of $B$ elements. The **cost** of an algorithm is the number of blocks transferred; calculations in internal memory are free.
+:::
+Il modello si applica a ogni coppia di piani: L1 e L2, memoria e disco, disco e rete. Cambiano soltanto $M$ e $B$.
+@ The model applies to every pair of levels: L1 and L2, memory and disk, disk and network. Only $M$ and $B$ change.
+| Problema su $N$ elementi | Operazioni | Viaggi |
+@ | Problem on $N$ elements | Operations | Journeys |
+|---|---|---|
+| scorrere in fila | $N$ | $N/B$ |
+@ | going in order | $N$ | $N/B$ |
+| seguire una catena sparsa | $N$ | $N$ |
+@ | following a scattered chain | $N$ | $N$ |
+| cercare dimezzando | $\log_2N$ | circa $\log_2(N/B)$ |
+@ | searching by halving | $\log_2N$ | about $\log_2(N/B)$ |
+| cercare con un indice a blocchi | $\log_2N$ | circa $\log_{B+1}N$ |
+@ | searching with a block index | $\log_2N$ | about $\log_{B+1}N$ |
+| ordinare | circa $N\log_2N$ | circa $\dfrac{2N}B\Big(1+\log_{M/B}\dfrac NM\Big)$ |
+@ | sorting | about $N\log_2N$ | about $\dfrac{2N}B\Big(1+\log_{M/B}\dfrac NM\Big)$ |
+**Ordinare ciò che non ci sta.** Si leggono $M$ elementi per volta, si ordinano in memoria e si riscrivono: si ottengono $N/M$ pezzi ordinati, detti **corse**. Poi si fondono. Di ogni corsa basta tenere in memoria un blocco: il più piccolo elemento rimasto è in testa a una di loro. Quando un blocco finisce si carica il seguente della stessa corsa.
+@ **Sorting what does not fit.** We read $M$ elements at a time, sort them in memory and write them back: $N/M$ sorted pieces are obtained, called **runs**. Then we merge them. Of every run it is enough to keep one block in memory: the smallest remaining element is at the head of one of them. When a block is used up the next of the same run is loaded.
+::: lettura Fondere pezzi già ordinati ¦ Merging pieces already sorted
+{{fig:fusione}}
+---
+$$\parte{d}{\tfrac NM\;\text{⟦corse¦runs⟧}}\;\to\;\parte{m}{\min}\big(\parte{t}{2,1,3}\big)=1\;\to\;\parte{u}{1,2,3,\dots}$$
+[d] $\tfrac NM$ : le corse sul disco, ciascuna in ordine crescente
+@ the runs on disk, each in increasing order
+[t] $2,1,3$ : le teste delle corse: il minimo di tutti è per forza uno di questi
+@ the heads of the runs: the minimum of all is necessarily one of these
+[m] $\min$ : in memoria si confrontano soltanto le teste
+@ in memory only the heads are compared
+[u] $1,2,3$ : l'uscita, scritta a blocchi interi
+@ the output, written in whole blocks
+:::
+In un passaggio si fondono circa $M/B$ corse insieme. Con memorie da gigabyte e blocchi da pochi megabyte sono migliaia, e un passaggio basta quasi sempre: i dati si leggono due volte e si scrivono due volte, qualunque sia la loro grandezza.
+@ In one pass about $M/B$ runs are merged together. With gigabytes of memory and blocks of a few megabytes they are thousands, and one pass is almost always enough: the data are read twice and written twice, whatever their size.
+::: approfondimento Anche la bolletta conta i viaggi ¦ The bill counts the journeys too
+Spostare un dato costa più energia che usarlo. Secondo una stima molto citata di Mark Horowitz, del 2014, sommare due interi di $32$ bit consuma circa $0{,}1$ picojoule, leggerli dalla cache più vicina qualche decina di volte tanto, leggerli dalla memoria principale migliaia di volte tanto. La gran parte dell'elettricità di un calcolo scientifico, o dell'addestramento di una rete neurale, serve a trasportare numeri. Da qui nascono i circuiti che mettono la memoria sopra il processore, incollata a strati, e quelli che fanno i conti dentro la memoria. Un algoritmo con meno viaggi è più veloce e consuma di meno, e per una volta i due obiettivi vanno d'accordo.
+@ Moving a datum costs more energy than using it. According to a much cited estimate by Mark Horowitz, of 2014, adding two $32$-bit integers uses about $0.1$ picojoules, reading them from the nearest cache a few dozen times as much, reading them from main memory thousands of times as much. Most of the electricity of a scientific calculation, or of the training of a neural network, serves to carry numbers. From here come the circuits that put the memory on top of the processor, glued in layers, and those that do the calculations inside the memory. An algorithm with fewer journeys is faster and uses less, and for once the two aims agree.
+:::
+
+# dimostrazione
+**La fusione è corretta.** Le corse sono ordinate, quindi la testa di ciascuna è il suo elemento più piccolo. Il minimo fra le teste è il minimo di tutti gli elementi rimasti. Lo si scrive, la sua corsa avanza, e la proprietà si conserva. Ogni elemento scritto è maggiore o uguale al precedente, che era il minimo di un insieme più grande. $\square$
+@ **The merging is correct.** The runs are sorted, hence the head of each is its smallest element. The minimum among the heads is the minimum of all the remaining elements. It is written, its run advances, and the property is preserved. Every element written is greater than or equal to the previous one, which was the minimum of a larger set. $\square$
+**Cercando per confronti, meno viaggi di così è impossibile.** All'inizio i posti possibili sono $N$. Un blocco porta $B$ elementi, e confrontandoli con quello cercato si scopre in quale dei $B+1$ intervalli cade: uno di loro contiene almeno una frazione $\tfrac1{B+1}$ dei posti rimasti, e nel caso peggiore è quello giusto. Dopo $v$ viaggi restano possibili almeno $N/(B+1)^v$ posti. Per arrivare a uno solo serve $v\ge\log_{B+1}N$. L'indice a blocchi raggiunge questo limite. $\square$
+@ **Searching by comparisons, fewer journeys than this is impossible.** At the beginning the possible places are $N$. A block brings $B$ elements, and comparing them with the one looked for we discover in which of the $B+1$ intervals it falls: one of them contains at least a fraction $\tfrac1{B+1}$ of the remaining places, and in the worst case it is the right one. After $v$ journeys at least $N/(B+1)^v$ places remain possible. To arrive at a single one $v\ge\log_{B+1}N$ is needed. The block index reaches this limit. $\square$
+
+# esempi
+::: esempio Un indice per un miliardo di schede ¦ An index for a billion cards
+Le schede sono ordinate per numero su un disco che consegna un blocco qualunque in $0{,}1$ ms. Quanto dura una ricerca dimezzando, e quanto con un indice da $512$ cartelli per blocco?
+@ The cards are sorted by number on a disk that delivers any block in $0.1$ ms. How long does a search by halving take, and how long with an index of $512$ signs per block?
+**Dimezzando.** $\log_2(10^9/512)\approx21$ viaggi: $2{,}1$ ms.
+@ **By halving.** $\log_2(10^9/512)\approx21$ journeys: $2.1$ ms.
+**Con l'indice.** Quattro viaggi, $0{,}4$ ms. I due piani più alti dell'indice hanno poche centinaia di blocchi e restano sempre in memoria: i viaggi veri sono due.
+@ **With the index.** Four journeys, $0.4$ ms. The two top levels of the index have a few hundred blocks and always stay in memory: the real journeys are two.
+**Al secondo.** Un programma solo passa da $480$ a $5000$ ricerche al secondo, con lo stesso disco.
+@ **Per second.** A single program goes from $480$ to $5000$ searches per second, with the same disk.
+:::
+::: esempio Ordinare un terabyte con sedici gigabyte ¦ Sorting a terabyte with sixteen gigabytes
+Un file da $10^{12}$ byte va ordinato con $16$ GiB di memoria e blocchi da $4$ MiB. Il disco legge e scrive $2$ GB al secondo. Quanto tempo serve?
+@ A file of $10^{12}$ bytes must be sorted with $16$ GiB of memory and blocks of $4$ MiB. The disk reads and writes $2$ GB per second. How much time is needed?
+**Le corse.** $10^{12}/(16\cdot2^{30})\approx58{,}2$: ne servono $59$.
+@ **The runs.** $10^{12}/(16\cdot2^{30})\approx58.2$: $59$ are needed.
+**La fusione.** In memoria stanno $4096$ blocchi, molti più di $59$: un passaggio solo.
+@ **The merging.** $4096$ blocks fit in memory, many more than $59$: a single pass.
+**Il tempo.** Due letture e due scritture del file: $4\cdot10^{12}/(2\cdot10^9)=2000$ secondi, poco più di mezz'ora. Con letture sparse da $0{,}1$ ms, una per ogni elemento da $100$ byte, dieci miliardi di letture richiederebbero undici giorni.
+@ **The time.** Two reads and two writes of the file: $4\cdot10^{12}/(2\cdot10^9)=2000$ seconds, a little more than half an hour. With scattered reads of $0.1$ ms, one for every $100$-byte element, ten billion reads would require eleven days.
+:::
+Il programma ordina $3840$ numeri con una memoria da $256$ e blocchi da $16$, contando ogni blocco letto o scritto, e confronta le due ricerche.
+@ The program sorts $3840$ numbers with a memory of $256$ and blocks of $16$, counting every block read or written, and compares the two searches.
+```python Ordinare e cercare contando i viaggi ¦ Sorting and searching counting the journeys
+import random
+from math import ceil, log
+
+N, M, B = 3840, 256, 16
+random.seed(1)
+⟦disco¦disk⟧ = [random.randrange(10**6) for _ in range(N)]
+⟦viaggi¦journeys⟧ = 0
+
+⟦corse¦runs⟧ = []
+for i in range(0, N, M):
+    ⟦corse¦runs⟧.append(sorted(⟦disco¦disk⟧[i : i + M]))
+    ⟦viaggi¦journeys⟧ += 2 * M // B
+print("⟦corse¦runs⟧:", len(⟦corse¦runs⟧), "⟦viaggi¦journeys⟧:", ⟦viaggi¦journeys⟧)
+
+⟦posto¦place⟧ = [0] * len(⟦corse¦runs⟧)
+⟦uscita¦output⟧ = []
+⟦viaggi¦journeys⟧ += len(⟦corse¦runs⟧)
+while len(⟦uscita¦output⟧) < N:
+    c = min((c for c in range(len(⟦corse¦runs⟧)) if ⟦posto¦place⟧[c] < M), key=lambda c: ⟦corse¦runs⟧[c][⟦posto¦place⟧[c]])
+    ⟦uscita¦output⟧.append(⟦corse¦runs⟧[c][⟦posto¦place⟧[c]])
+    ⟦posto¦place⟧[c] += 1
+    if ⟦posto¦place⟧[c] % B == 0 and ⟦posto¦place⟧[c] < M:
+        ⟦viaggi¦journeys⟧ += 1
+    if len(⟦uscita¦output⟧) % B == 0:
+        ⟦viaggi¦journeys⟧ += 1
+print(⟦uscita¦output⟧ == sorted(⟦disco¦disk⟧), ⟦viaggi¦journeys⟧, 4 * N // B)
+
+for n in (10**6, 10**9, 10**12):
+    print(n, ceil(log(n / 512, 2)), ceil(log(n, 513)))
+>>> uscita
+⟦corse: 15 viaggi: 480¦runs: 15 journeys: 480⟧
+True 960 960
+1000000 11 3
+1000000000 21 4
+1000000000000 31 5
+```
+I viaggi sono esattamente $4N/B$: due letture e due scritture di ogni blocco. Nelle ultime righe i dati crescono di un milione di volte e l'indice a blocchi passa da tre a cinque viaggi.
+@ The journeys are exactly $4N/B$: two reads and two writes of every block. In the last lines the data grow a million times and the block index goes from three to five journeys.
+
+# errori
+::: errore Scegliere la struttura contando soltanto le operazioni ¦ Choosing the structure counting only the operations
+Inserire in mezzo a una catena richiede due scritture, in un vettore lo spostamento di metà degli elementi. Per qualche migliaio di elementi il vettore vince lo stesso: sposta byte vicini a miliardi al secondo, mentre la catena paga un viaggio per ogni passo fatto a cercare il punto.
+@ Inserting in the middle of a chain requires two writes, in an array moving half of the elements. For a few thousand elements the array wins all the same: it moves neighbouring bytes at billions per second, while the chain pays a journey for every step made looking for the point.
+:::
+::: errore Leggere poco per volta ¦ Reading little at a time
+Chiedere a un disco un milione di letture da cento byte costa quasi quanto chiederne un milione da quattromila. Se i dati sono vicini si legge un pezzo grande e lo si consuma con calma; le librerie lo fanno da sole, purché si passi da loro.
+@ Asking a disk for a million reads of a hundred bytes costs almost as much as asking for a million of four thousand. If the data are close together we read a large piece and consume it at leisure; libraries do it by themselves, provided we go through them.
+:::
+::: errore Provare con pochi dati ¦ Testing with few data
+Con diecimila elementi tutto sta in cache, e la catena sparsa sembra buona quanto il vettore. Il crollo arriva quando i dati superano la cache, spesso soltanto in servizio. Una prova onesta usa dati della grandezza vera.
+@ With ten thousand elements everything fits in the cache, and the scattered chain looks as good as the array. The collapse comes when the data exceed the cache, often only in service. An honest test uses data of the real size.
+:::
+
+# esercizi
+::: esercizio Tempi a confronto ¦ Times compared [base]
+Un vettore si scorre a $0{,}6$ ns per elemento, una catena sparsa a $160$ ns. Quanto durano su $50$ milioni di elementi? Con quanti elementi la catena impiega un secondo?
+@ An array is traversed at $0.6$ ns per element, a scattered chain at $160$ ns. How long do they take on $50$ million elements? With how many elements does the chain take one second?
+>>> soluzione
+**I tempi.** $0{,}03$ secondi e $8$ secondi.
+@ **The times.** $0.03$ seconds and $8$ seconds.
+---
+**Un secondo.** $1/(160\cdot10^{-9})\approx6{,}25$ milioni.
+@ **One second.** $1/(160\cdot10^{-9})\approx6.25$ million.
+:::
+::: esercizio Quanti piani ha l'indice ¦ How many levels the index has [base]
+In un indice ogni blocco ha $99$ cartelli. Quanti viaggi servono, al più, per trovare un elemento fra $10^4$? E fra $10^8$? E fra $10^9$?
+@ In an index every block has $99$ signs. How many journeys are needed, at most, to find an element among $10^4$? And among $10^8$? And among $10^9$?
+>>> soluzione
+**La regola.** Con $99$ cartelli si sceglie fra $100$ rami: $v$ viaggi distinguono $100^v=10^{2v}$ elementi.
+@ **The rule.** With $99$ signs one chooses among $100$ branches: $v$ journeys tell $100^v=10^{2v}$ elements apart.
+---
+**I numeri.** $2$, poi $4$, poi $5$.
+@ **The numbers.** $2$, then $4$, then $5$.
+:::
+::: esercizio Saltare o scorrere ¦ Jumping or running through [medio]
+Un disco consegna un blocco qualunque in $0{,}1$ ms e legge in fila $2$ GB al secondo. Di un file da $10$ GB serve una piccola parte, sparsa in blocchi da $4$ kB. Fino a quale frazione dei blocchi conviene saltare, invece di leggere tutto?
+@ A disk delivers any block in $0.1$ ms and reads in order $2$ GB per second. Of a $10$ GB file a small part is needed, scattered in blocks of $4$ kB. Up to which fraction of the blocks does it pay to jump, instead of reading everything?
+>>> soluzione
+**Tutto.** $10/2=5$ secondi.
+@ **Everything.** $10/2=5$ seconds.
+---
+**A salti.** In $5$ secondi si fanno $50\,000$ salti. I blocchi sono $10^{10}/4000=2{,}5$ milioni.
+@ **By jumps.** In $5$ seconds $50\,000$ jumps are made. The blocks are $10^{10}/4000=2.5$ million.
+---
+**La soglia.** Il $2\%$. Oltre, leggere tutto e buttare il superfluo è più rapido. Le basi di dati fanno questo conto prima di decidere se usare un indice.
+@ **The threshold.** $2\%$. Beyond that, reading everything and throwing away the superfluous is quicker. Databases do this calculation before deciding whether to use an index.
+:::
+::: esercizio Quanti passaggi ¦ How many passes [medio]
+Si ordinano $N=10^{10}$ elementi con una memoria da $M=10^6$ e blocchi da $B=10^4$. Quante corse si formano? Quante se ne fondono insieme? Quanti passaggi di fusione servono, e quanti viaggi in tutto?
+@ We sort $N=10^{10}$ elements with a memory of $M=10^6$ and blocks of $B=10^4$. How many runs are formed? How many are merged together? How many merging passes are needed, and how many journeys in all?
+>>> soluzione
+**Le corse.** $10^{10}/10^6=10^4$.
+@ **The runs.** $10^{10}/10^6=10^4$.
+---
+**Insieme.** In memoria stanno $100$ blocchi; uno serve per l'uscita: $99$.
+@ **Together.** $100$ blocks fit in memory; one is needed for the output: $99$.
+---
+**I passaggi.** Dopo il primo restano $\lceil10^4/99\rceil=102$ corse, dopo il secondo $2$, dopo il terzo una: tre passaggi.
+@ **The passes.** After the first $\lceil10^4/99\rceil=102$ runs remain, after the second $2$, after the third one: three passes.
+---
+**I viaggi.** Ogni giro legge e scrive tutto, $2\cdot10^6$ blocchi; con la formazione delle corse sono quattro giri: $8\cdot10^6$. Con una memoria appena più grande i passaggi scenderebbero a due.
+@ **The journeys.** Every round reads and writes everything, $2\cdot10^6$ blocks; with the formation of the runs they are four rounds: $8\cdot10^6$. With a memory just a little larger the passes would go down to two.
+:::
+::: esercizio Una catena che va in fila ¦ A chain that goes in order [avanzato]
+Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che elementi consecutivi stiano vicini, con molti meno di $N$ viaggi. Supponi che ogni elemento conosca già la propria posizione $p$ nella catena. Come si fa, e quanto costa? Perché trovare $p$ è la parte difficile?
+@ A chain of $N$ elements is randomly scattered. We want to rewrite it so that consecutive elements are close together, with far fewer than $N$ journeys. Suppose that every element already knows its own position $p$ in the chain. How is it done, and how much does it cost? Why is finding $p$ the difficult part?
+>>> soluzione
+**Con le posizioni note.** Si ordinano gli elementi secondo $p$, a corse e fusioni: circa $\tfrac{4N}B$ viaggi quando basta un passaggio. Poi si scorre in fila.
+@ **With known positions.** Sort the elements by $p$, by runs and merging: about $\tfrac{4N}B$ journeys when one pass is enough. Then run through in order.
+---
+**Trovare $p$.** Seguendo la catena si paga un viaggio per passo, $N$ in tutto.
+@ **Finding $p$.** Following the chain one journey per step is paid, $N$ in all.
+---
+**Un'idea.** Si raddoppiano i passi. Ogni elemento conosce la distanza dal suo successore; accoppiando ogni elemento con il successore, con due ordinamenti, impara il successore del successore e la distanza da lui. Dopo $k$ turni vede a distanza $2^k$, e dopo $\log_2N$ turni conosce la propria distanza dalla fine. Il costo è un numero logaritmico di ordinamenti: conviene quando $B$ è più grande di $\log_2N$ per una costante, cioè quasi sempre su disco. $\square$
+@ **An idea.** The steps are doubled. Every element knows the distance to its successor; pairing every element with its successor, with two sorts, it learns the successor of the successor and the distance to it. After $k$ rounds it sees at distance $2^k$, and after $\log_2N$ rounds it knows its own distance from the end. The cost is a logarithmic number of sorts: it pays when $B$ is larger than $\log_2N$ times a constant, that is almost always on disk. $\square$
+:::
+
+# domande
+::: domanda Che cosa si conta ¦ What is counted
+Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti con $10^3$ blocchi letti e $10^6$ confronti con $10^6$ blocchi letti. Quale costa meno?
+@ In the two-level model, two algorithms make respectively $10^9$ comparisons with $10^3$ blocks read and $10^6$ comparisons with $10^6$ blocks read. Which costs less?
+( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
+@ They are equal. | They differ a thousandfold in the quantity that the model measures.
+( ) Il secondo, con mille volte meno confronti. | I confronti in memoria interna sono gratuiti nel modello.
+@ The second, with a thousand times fewer comparisons. | Comparisons in internal memory are free in the model.
+(x) Il primo. | Contano i blocchi. Su un disco sono $0{,}1$ secondi contro $100$, e il miliardo di confronti aggiunge qualche secondo.
+@ The first. | The blocks count. On a disk they are $0.1$ seconds against $100$, and the billion comparisons add a few seconds.
+:::
+::: domanda Perché un indice con tanti rami ¦ Why an index with many branches
+Perché ogni nodo di un indice su disco ha centinaia di rami, quando due basterebbero?
+@ Why does every node of an index on disk have hundreds of branches, when two would be enough?
+( ) Per occupare meno posto. | Lo spazio è simile; cambia l'altezza.
+@ To take less room. | The space is similar; the height changes.
+(x) Perché un blocco si paga intero, e conviene riempirlo di cartelli. | Ogni viaggio esclude così una frazione molto più grande dei dati.
+@ Because a block is paid for whole, and it pays to fill it with signs. | In this way every journey excludes a much larger fraction of the data.
+( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
+@ To make fewer comparisons. | The comparisons remain about $\log_2N$.
+:::
+::: domanda Fondere con poca memoria ¦ Merging with little memory
+Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
+@ To merge $50$ sorted runs, how much memory is needed at least?
+(x) Un blocco per corsa, più uno per l'uscita. | Basta conoscere la testa di ciascuna.
+@ One block per run, plus one for the output. | It is enough to know the head of each.
+( ) Abbastanza per la corsa più lunga. | La lunghezza delle corse è irrilevante: si caricano a pezzi.
+@ Enough for the longest run. | The length of the runs is irrelevant: they are loaded in pieces.
+( ) Abbastanza per tutte le corse intere. | Allora si potrebbe ordinare direttamente in memoria.
+@ Enough for all the whole runs. | Then we could sort directly in memory.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con dati grandi si contano i blocchi trasferiti, e i calcoli passano in secondo piano.
+@ With large data we count the blocks transferred, and calculations take second place.
+- In fila $N/B$ viaggi, a salti $N$: un fattore $B$ fra due programmi con le stesse operazioni.
+@ In order $N/B$ journeys, by jumps $N$: a factor $B$ between two programs with the same operations.
+- Un indice con $B$ cartelli per blocco trova in $\log_{B+1}N$ viaggi, ed è il minimo.
+@ An index with $B$ signs per block finds in $\log_{B+1}N$ journeys, and it is the minimum.
+- Corse e fusioni ordinano dati enormi leggendoli due volte.
+@ Runs and merging sort enormous data reading them twice.
+:::
+**Prima di questa lezione**: [Programmi amici della cache](unit:memoria-e-cache-3).
+@ **Before this lesson**: [Cache-friendly programs](unit:memoria-e-cache-3).
+**Dopo questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1). L'indice ad albero si costruisce in [Indici e piani di esecuzione](unit:basi-di-dati-3).
+@ **After this lesson**: [One processor, many processes](unit:sistemi-operativi-1). The tree index is built in [Indexes and query plans](unit:basi-di-dati-3).
+**Per approfondire**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal e J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.
+@ **Further reading**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal and J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.

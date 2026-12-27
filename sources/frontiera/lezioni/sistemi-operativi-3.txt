@@ -1,0 +1,293 @@
+unit: sistemi-operativi-3
+titolo: Memoria a pagine ¦ Memory in pages
+sottotitolo: Quando la memoria è piena qualche pagina deve uscire, e scegliere bene è un esercizio di previsione ¦ When memory is full some page must leave, and choosing well is an exercise in forecasting
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Più memoria, più attese ¦ More memory, more waiting
+Un tecnico aggiunge memoria a una macchina che ne ha poca, sicuro di accelerarla. Le pagine da caricare dal disco passano da nove a **dieci**. Rimisura: dieci. Il programma è lo stesso, le richieste sono le stesse, e lo spazio è aumentato di un terzo. Com'è possibile?
+@ A technician adds memory to a machine that has little, sure of speeding it up. The pages to be loaded from disk go from nine to **ten**. He measures again: ten. The program is the same, the requests are the same, and the room has increased by a third. How is it possible?
+:::
+La colpa è della regola che decide quale pagina mandare via. Alcune regole hanno un difetto nascosto, scoperto nel 1969, che si manifesta soltanto con certe successioni di richieste. Capire quali regole ne sono libere è il cuore della lezione.
+@ The rule that decides which page to send away is to blame. Some rules have a hidden flaw, discovered in 1969, which shows up only with certain sequences of requests. Understanding which rules are free of it is the heart of the lesson.
+
+# idea
+::: idea Un tavolo troppo piccolo ¦ A table too small
+Lavori a un tavolo in cui stanno tre libri. La libreria è in fondo al corridoio. Quando ne serve un quarto, uno dei tre va riportato indietro. Quale? Potendo leggere il futuro, quello che servirà **più tardi** di tutti. Il futuro è ignoto, e si ripiega sul passato: si riporta quello che non si apre da più tempo.
+@ You work at a table that holds three books. The bookcase is at the end of the corridor. When a fourth is needed, one of the three must be taken back. Which? Being able to read the future, the one that will be needed **latest** of all. The future is unknown, and we fall back on the past: we take back the one that has not been opened for the longest time.
+:::
+Il corridoio è lungo. Leggere una pagina dal disco dura circa mille volte più che leggerla dalla memoria. Per questo conviene spendere un po' di ragionamento sulla scelta, mentre in una cache, dove tutto si gioca in un nanosecondo, la regola deve essere semplicissima.
+@ The corridor is long. Reading a page from disk takes about a thousand times longer than reading it from memory. This is why it pays to spend some reasoning on the choice, while in a cache, where everything is decided in a nanosecond, the rule must be very simple.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un libro riportato è intatto. Una pagina modificata va riscritta sul disco prima di cedere il posto, e l'uscita costa due viaggi.
+@ A book taken back is intact. A modified page must be written back to disk before giving up its place, and leaving costs two journeys.
+- Chi lavora ricorda quando ha aperto ogni libro. Annotare l'ora di ogni accesso alla memoria costerebbe più dell'accesso, e il sistema si accontenta di un indizio.
+@ Whoever is working remembers when they opened each book. Noting the time of every memory access would cost more than the access, and the system makes do with a clue.
+
+# esperimento
+::: previsione Tre posti ¦ Three places
+La memoria ha tre quadri vuoti. Arrivano le richieste $1,2,3,4,1,2,5,1,2,3,4,5$, ed esce sempre la pagina **entrata da più tempo**. Le pagine mancate sono nove. Con quattro quadri, quante saranno?
+@ Memory has three empty frames. The requests $1,2,3,4,1,2,5,1,2,3,4,5$ arrive, and the page that **entered longest ago** always leaves. The page faults are nine. With four frames, how many will they be?
+( ) $5$, una per ogni pagina diversa.
+@ $5$, one for every different page.
+( ) $8$
+@ $8$
+( ) $9$, perché le richieste sono le stesse.
+@ $9$, because the requests are the same.
+(x) $10$
+@ $10$
+>>> esito
+Con quattro quadri le prime quattro richieste mancano, poi $1$ e $2$ si trovano. Arriva $5$ e fa uscire $1$, che serve subito dopo; $1$ fa uscire $2$, che serve subito dopo, e così via fino alla fine: sei mancate di fila. Il quadro in più ha cambiato **quando** le pagine escono, e le ha fatte uscire nel momento peggiore.
+@ With four frames the first four requests miss, then $1$ and $2$ are found. $5$ arrives and sends out $1$, which is needed right after; $1$ sends out $2$, which is needed right after, and so on to the end: six misses in a row. The extra frame has changed **when** the pages leave, and has made them leave at the worst moment.
+:::
+::: laboratorio sistema
+{"vista":"pagine","richieste":[1,2,3,4,1,2,5,1,2,3,4,5],"scelte":[{"nome":"⟦la più vecchia, tre quadri¦the oldest, three frames⟧","regola":"fifo","quadri":3},{"nome":"⟦la più vecchia, quattro quadri¦the oldest, four frames⟧","regola":"fifo","quadri":4},{"nome":"⟦la meno usata di recente¦the least recently used⟧","regola":"lru","quadri":4},{"nome":"⟦a orologio¦the clock⟧","regola":"orologio","quadri":4},{"nome":"⟦chi vede il futuro¦seeing the future⟧","regola":"ottima","quadri":4}]}
+---
+Confronta i primi due esempi e trova la richiesta in cui le due storie si separano. Poi guarda quante mancate fanno le altre regole con quattro quadri. Quanto è lontana la migliore regola realizzabile da quella che conosce il futuro?
+@ Compare the first two examples and find the request where the two stories part. Then see how many faults the other rules make with four frames. How far is the best feasible rule from the one that knows the future?
+:::
+Con quattro quadri: la più vecchia $10$, la meno usata di recente $8$, chi vede il futuro $6$. Le pagine diverse sono cinque, quindi cinque mancate sono inevitabili, e la sesta è il prezzo del quadro che manca.
+@ With four frames: the oldest $10$, the least recently used $8$, seeing the future $6$. The different pages are five, hence five faults are inevitable, and the sixth is the price of the missing frame.
+
+# formalismo
+Quando un processo tocca una pagina assente il sistema: cerca un quadro libero; se manca, sceglie una pagina da far uscire e, se è stata modificata, la scrive sul disco; carica la pagina richiesta; aggiorna le tabelle; fa ripetere l'istruzione che si era fermata. Nel frattempo il processore lavora per altri.
+@ When a process touches an absent page the system: looks for a free frame; if there is none, chooses a page to send out and, if it has been modified, writes it to disk; loads the requested page; updates the tables; has the instruction that had stopped repeated. In the meantime the processor works for others.
+::: definizione Quattro regole di uscita ¦ Four rules for leaving
+- **La più vecchia** (FIFO): esce chi è entrato da più tempo.
+@ **The oldest** (FIFO): whoever entered longest ago leaves.
+- **La meno usata di recente** (LRU): esce chi è stato richiesto più indietro nel tempo.
+@ **The least recently used** (LRU): whoever was requested furthest back in time leaves.
+- **A orologio**: una lancetta gira sui quadri; a chi ha il segno «usata da poco» lo cancella e passa oltre; manda via il primo che ne è privo.
+@ **The clock**: a hand goes round the frames; it erases the mark "used recently" from whoever has it and moves on; it sends away the first without one.
+- **Ottima**: esce chi sarà richiesto più tardi, oppure mai più. Richiede il futuro, e serve da metro per le altre.
+@ **Optimal**: whoever will be requested latest, or never again, leaves. It requires the future, and serves as a yardstick for the others.
+:::
+La regola a orologio imita LRU con un bit solo per quadro, che il processore accende da sé a ogni accesso. È quella che, con varianti, usano quasi tutti i sistemi.
+@ The clock rule imitates LRU with a single bit per frame, which the processor sets by itself at every access. It is the one that, with variations, almost all systems use.
+::: lettura Una lancetta che perdona una volta ¦ A hand that forgives once
+{{fig:lancetta}}
+---
+$$\parte{l}{\text{⟦lancetta¦hand⟧}}:\;\parte{p}{3}\to\parte{p}{7}\to\parte{x}{1}\qquad\parte{v}{1\to0}$$
+[l] ⟦lancetta¦hand⟧ : riprende da dove si era fermata l'ultima volta
+@ it resumes from where it stopped last time
+[v] $1\to0$ : la $3$ e la $7$ sono state usate da poco: perdono il segno e restano
+@ $3$ and $7$ have been used recently: they lose the mark and stay
+[x] $1$ : la prima senza segno: esce, e al suo posto entra la pagina nuova
+@ the first without a mark: it leaves, and the new page enters in its place
+[p] $3,7,9,4,6$ : se al giro seguente la $3$ è ancora senza segno, toccherà a lei
+@ if at the next round $3$ is still without a mark, its turn will come
+:::
+::: legge Quanto pesa una mancata ¦ How much a fault weighs
+Se la memoria risponde in $t$, una pagina dal disco costa $D$ e una frazione $p$ degli accessi manca, il tempo medio è $t+p\,D$. Con $t=100$ ns e $D=100\,000$ ns, per restare entro il $10\%$ serve $p\le10^{-4}$: una mancata ogni diecimila accessi.
+@ If memory answers in $t$, a page from disk costs $D$ and a fraction $p$ of the accesses misses, the mean time is $t+p\,D$. With $t=100$ ns and $D=100\,000$ ns, to stay within $10\%$ $p\le10^{-4}$ is needed: one fault every ten thousand accesses.
+:::
+Ogni programma in ogni fase usa un gruppo di pagine, il suo **insieme di lavoro**. Se ci sta tutto, le mancate sono rarissime. Se la somma degli insiemi di lavoro supera la memoria, ciascuno ruba quadri agli altri, tutti aspettano il disco, e la macchina sembra morta pur lavorando senza sosta. Il rimedio è fermarne qualcuno: con meno programmi si finisce prima.
+@ Every program in every phase uses a group of pages, its **working set**. If it all fits, faults are very rare. If the sum of the working sets exceeds memory, each steals frames from the others, all wait for the disk, and the machine seems dead while working without pause. The remedy is to stop some of them: with fewer programs we finish sooner.
+::: approfondimento Una sorpresa che nessuno cercava ¦ A surprise nobody was looking for
+László Bélády lavorava all'IBM negli anni Sessanta, quando far entrare un programma in memoria era un lavoro da specialisti. Nel 1966 pubblicò un confronto fra le regole di uscita, e dimostrò quanto fosse buona quella che conosce il futuro. Tre anni dopo, con Robert Nelson e Gerald Shedler, descrisse la successione che avete appena seguito. Fino a quel momento tutti davano per scontato che più memoria non potesse nuocere, e nessuno aveva pensato di dimostrarlo. In seguito si trovò la proprietà che mette al riparo: una regola è sicura se ciò che tiene in $k$ quadri è sempre contenuto in ciò che terrebbe in $k+1$. LRU ce l'ha, «la più vecchia» no.
+@ László Bélády worked at IBM in the Sixties, when making a program fit in memory was a job for specialists. In 1966 he published a comparison of the rules for leaving, and proved how good the one that knows the future is. Three years later, with Robert Nelson and Gerald Shedler, he described the sequence you have just followed. Up to then everybody took it for granted that more memory could do no harm, and nobody had thought of proving it. Later the property that gives shelter was found: a rule is safe if what it keeps in $k$ frames is always contained in what it would keep in $k+1$. LRU has it, "the oldest" does not.
+:::
+
+# dimostrazione
+**LRU è al riparo.** Con $k$ quadri LRU tiene sempre le $k$ pagine diverse richieste più di recente. Con $k+1$ quadri tiene quelle e un'altra. Una pagina trovata con $k$ quadri si trova anche con $k+1$: le mancate non possono aumentare. $\square$
+@ **LRU is safe.** With $k$ frames LRU always keeps the $k$ different pages requested most recently. With $k+1$ frames it keeps those and one more. A page found with $k$ frames is found with $k+1$ too: the faults cannot increase. $\square$
+**Mandare via chi serve più tardi è il meglio.** Si prenda una qualsiasi successione di scelte $S$, e il primo momento in cui si allontana dalla regola ottima: questa manderebbe via $f$, richiesta più tardi, e $S$ manda via $e$. Si costruisca $S'$, uguale a $S$ fino a lì, che manda via $f$ e tiene $e$. Da quel momento le due memorie differiscono per una pagina: $S'$ ha $e$ dove $S$ ha $f$. Si fa fare a $S'$ ciò che fa $S$, finché accade una di queste cose.
+@ **Sending away whoever is needed latest is the best.** Take any sequence of choices $S$, and the first moment in which it departs from the optimal rule: this would send away $f$, requested latest, and $S$ sends away $e$. Build $S'$, equal to $S$ up to there, which sends away $f$ and keeps $e$. From that moment the two memories differ by one page: $S'$ has $e$ where $S$ has $f$. Let $S'$ do what $S$ does, until one of these things happens.
+Se $S$ manda via $f$, $S'$ manda via $e$, e le memorie tornano uguali. Se viene richiesta $e$, $S$ ha una mancata e $S'$ no; anche se $S$ per caricarla facesse uscire un'altra pagina, $S'$ può rimettersi in pari caricando $f$ al suo posto, con una mancata al più. La richiesta di $f$ arriva dopo quella di $e$, per scelta di $f$. Dunque $S'$ ha al più le mancate di $S$. Ripetendo si arriva alla regola ottima senza mai peggiorare. $\square$
+@ If $S$ sends away $f$, $S'$ sends away $e$, and the memories are equal again. If $e$ is requested, $S$ has a fault and $S'$ does not; even if $S$ to load it sent out another page, $S'$ can catch up by loading $f$ in its place, with one fault at most. The request for $f$ comes after that for $e$, by the choice of $f$. Hence $S'$ has at most the faults of $S$. Repeating we arrive at the optimal rule without ever getting worse. $\square$
+
+# esempi
+::: esempio Seguire tre regole ¦ Following three rules
+Tre quadri, richieste $1,2,3,1,4,2,5,1,2,3$. Conta le mancate con la più vecchia, con LRU e con la regola ottima.
+@ Three frames, requests $1,2,3,1,4,2,5,1,2,3$. Count the faults with the oldest, with LRU and with the optimal rule.
+**La più vecchia.** $1,2,3$ entrano. $1$ c'è. $4$ caccia $1$; $2$ c'è; $5$ caccia $2$; $1$ caccia $3$; $2$ caccia $4$; $3$ caccia $5$. Mancate: $8$.
+@ **The oldest.** $1,2,3$ enter. $1$ is there. $4$ drives out $1$; $2$ is there; $5$ drives out $2$; $1$ drives out $3$; $2$ drives out $4$; $3$ drives out $5$. Faults: $8$.
+**LRU.** $4$ caccia $2$; $2$ caccia $3$; $5$ caccia $1$; $1$ caccia $4$; $2$ c'è; $3$ caccia $5$. Mancate: $8$.
+@ **LRU.** $4$ drives out $2$; $2$ drives out $3$; $5$ drives out $1$; $1$ drives out $4$; $2$ is there; $3$ drives out $5$. Faults: $8$.
+**Ottima.** $4$ caccia $3$, che serve per ultima; $2$ c'è; $5$ caccia $4$; $1$ e $2$ ci sono; $3$ entra. Mancate: $6$.
+@ **Optimal.** $4$ drives out $3$, which is needed last; $2$ is there; $5$ drives out $4$; $1$ and $2$ are there; $3$ enters. Faults: $6$.
+:::
+::: esempio Quando la macchina affonda ¦ When the machine sinks
+Un calcolo tocca in cerchio $1001$ pagine e i quadri sono $1000$, con LRU. Quante mancate ci sono per giro? E se i quadri fossero $1001$? Che cosa ne segue per il tempo, con cento accessi per pagina?
+@ A calculation touches in a circle $1001$ pages and the frames are $1000$, with LRU. How many faults are there per round? And if the frames were $1001$? What follows for the time, with a hundred accesses per page?
+**Un quadro in meno.** Esce sempre la pagina che servirà fra un momento: $1001$ mancate per giro.
+@ **One frame short.** The page that will be needed in a moment always leaves: $1001$ faults per round.
+**Tutte dentro.** Dopo il primo giro, nessuna.
+@ **All inside.** After the first round, none.
+**Il tempo.** Per pagina, cento accessi da $100$ ns sono $10$ microsecondi; una mancata ne aggiunge $100$. Un quadro in meno su mille rende il programma undici volte più lento.
+@ **The time.** Per page, a hundred accesses of $100$ ns are $10$ microseconds; a fault adds $100$. One frame less in a thousand makes the program eleven times slower.
+:::
+Il programma confronta le quattro regole sulla successione di Bélády, poi cerca a caso altri esempi in cui un quadro in più peggiora le cose.
+@ The program compares the four rules on Bélády's sequence, then looks at random for other examples in which one more frame makes things worse.
+```python Quattro regole a confronto ¦ Four rules compared
+import random
+
+def ⟦mancate¦faults⟧(⟦richieste¦requests⟧, k, ⟦regola¦rule⟧):
+    ⟦dentro, segno, m, l¦inside, mark, m, l⟧ = [], {}, 0, 0
+    for i, p in enumerate(⟦richieste¦requests⟧):
+        if p in ⟦dentro¦inside⟧:
+            if ⟦regola¦rule⟧ == "lru":
+                ⟦dentro¦inside⟧.remove(p)
+                ⟦dentro¦inside⟧.append(p)
+        else:
+            m += 1
+            if len(⟦dentro¦inside⟧) < k:
+                ⟦dentro¦inside⟧.append(p)
+            elif ⟦regola¦rule⟧ == "⟦orologio¦clock⟧":
+                while ⟦segno¦mark⟧[⟦dentro¦inside⟧[l]]:
+                    ⟦segno¦mark⟧[⟦dentro¦inside⟧[l]] = False
+                    l = (l + 1) % k
+                ⟦dentro¦inside⟧[l] = p
+                l = (l + 1) % k
+            else:
+                if ⟦regola¦rule⟧ == "⟦ottima¦optimal⟧":
+                    ⟦dopo¦later⟧ = ⟦richieste¦requests⟧[i + 1 :]
+                    ⟦dentro¦inside⟧.remove(max(⟦dentro¦inside⟧, key=lambda q: ⟦dopo¦later⟧.index(q) if q in ⟦dopo¦later⟧ else 999))
+                else:
+                    ⟦dentro¦inside⟧.pop(0)
+                ⟦dentro¦inside⟧.append(p)
+        ⟦segno¦mark⟧[p] = True
+    return m
+
+R = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+for ⟦regola¦rule⟧ in ("fifo", "⟦orologio¦clock⟧", "lru", "⟦ottima¦optimal⟧"):
+    print(⟦regola¦rule⟧, [⟦mancate¦faults⟧(R, k, ⟦regola¦rule⟧) for k in (3, 4, 5)])
+
+random.seed(1)
+⟦prove¦trials⟧ = [[random.randint(1, 6) for _ in range(20)] for _ in range(20000)]
+for ⟦regola¦rule⟧ in ("fifo", "lru"):
+    print(⟦regola¦rule⟧, sum(⟦mancate¦faults⟧(p, 4, ⟦regola¦rule⟧) > ⟦mancate¦faults⟧(p, 3, ⟦regola¦rule⟧) for p in ⟦prove¦trials⟧))
+>>> uscita
+fifo [9, 10, 5]
+⟦orologio [9, 10, 5]¦clock [9, 10, 5]⟧
+lru [10, 8, 5]
+⟦ottima [7, 6, 5]¦optimal [7, 6, 5]⟧
+fifo 13
+lru 0
+```
+Su questa successione anche l'orologio peggiora: qui ogni pagina ha sempre il segno, e la lancetta si riduce a «la più vecchia». Fra ventimila successioni a caso i casi sfortunati sono pochi ed esistono; per LRU sono zero, come dice la dimostrazione.
+@ On this sequence the clock gets worse too: here every page always has the mark, and the hand reduces to "the oldest". Among twenty thousand random sequences the unlucky cases are few and they exist; for LRU they are zero, as the proof says.
+
+# errori
+::: errore Confondere «entrata da più tempo» con «usata da più tempo» ¦ Confusing "entered longest ago" with "used longest ago"
+Una pagina caricata all'avvio e usata a ogni istante è la più vecchia e la più preziosa. FIFO la manda via, LRU la tiene. La differenza fra le due regole sta tutta qui.
+@ A page loaded at the start and used at every instant is the oldest and the most precious. FIFO sends it away, LRU keeps it. The difference between the two rules is all here.
+:::
+::: errore Leggere «memoria piena» come un problema ¦ Reading "memory full" as a problem
+Un sistema sano tiene la memoria quasi sempre piena: ciò che avanza ospita copie di file letti da poco, pronte a cedere il posto. Il sintomo da guardare è il numero di pagine che vanno e vengono dal disco.
+@ A healthy system keeps memory almost always full: what is left over hosts copies of files read recently, ready to give up their place. The symptom to watch is the number of pages going to and from the disk.
+:::
+::: errore Aprire altri programmi mentre la macchina affonda ¦ Opening more programs while the machine sinks
+Quando gli insiemi di lavoro superano la memoria il processore risulta quasi fermo, e viene la tentazione di dargli altro da fare. Ogni programma in più toglie quadri agli altri e aumenta le mancate.
+@ When the working sets exceed memory the processor appears almost idle, and there is a temptation to give it more to do. Every extra program takes frames away from the others and increases the faults.
+:::
+
+# esercizi
+::: esercizio Due regole a mano ¦ Two rules by hand [base]
+Con due quadri e richieste $1,2,1,3,1,2$, conta le mancate con la più vecchia e con LRU.
+@ With two frames and requests $1,2,1,3,1,2$, count the faults with the oldest and with LRU.
+>>> soluzione
+**La più vecchia.** $1$, $2$ entrano; $1$ c'è; $3$ caccia $1$; $1$ caccia $2$; $2$ caccia $3$. Cinque.
+@ **The oldest.** $1$, $2$ enter; $1$ is there; $3$ drives out $1$; $1$ drives out $2$; $2$ drives out $3$. Five.
+---
+**LRU.** $3$ caccia $2$, perché $1$ è più recente; $1$ c'è; $2$ caccia $3$. Quattro.
+@ **LRU.** $3$ drives out $2$, because $1$ is more recent; $1$ is there; $2$ drives out $3$. Four.
+:::
+::: esercizio Il prezzo di una mancata ¦ The price of a fault [base]
+La memoria risponde in $80$ ns, il disco in $0{,}2$ ms. Quanto dura in media un accesso con una mancata ogni $100\,000$? E una ogni $1000$?
+@ Memory answers in $80$ ns, the disk in $0.2$ ms. How long does an access last on average with one fault every $100\,000$? And one every $1000$?
+>>> soluzione
+**Rara.** $80+200\,000/100\,000=82$ ns.
+@ **Rare.** $80+200\,000/100\,000=82$ ns.
+---
+**Frequente.** $80+200=280$ ns: tre volte e mezzo più lento, con il $99{,}9\%$ di accessi riusciti.
+@ **Frequent.** $80+200=280$ ns: three and a half times slower, with $99.9\%$ of accesses successful.
+:::
+::: esercizio La lancetta ¦ The hand [medio]
+Tre quadri, regola a orologio, richieste $1,2,3,2,4,2,5$. Una pagina entra con il segno acceso. Segui quadri, segni e lancetta. Quante mancate ci sono?
+@ Three frames, clock rule, requests $1,2,3,2,4,2,5$. A page enters with its mark on. Follow frames, marks and hand. How many faults are there?
+>>> soluzione
+**Fino a $4$.** Entrano $1,2,3$, tutte con il segno; $2$ c'è. Arriva $4$: la lancetta cancella i segni di $1$, $2$, $3$, torna a $1$ e la caccia. Ora $4$ ha il segno, la lancetta è su $2$.
+@ **Up to $4$.** $1,2,3$ enter, all marked; $2$ is there. $4$ arrives: the hand erases the marks of $1$, $2$, $3$, comes back to $1$ and drives it out. Now $4$ is marked, the hand is on $2$.
+---
+**Poi.** $2$ c'è e riprende il segno. Arriva $5$: la lancetta perdona $2$, trova $3$ senza segno e la caccia.
+@ **Then.** $2$ is there and gets its mark back. $5$ arrives: the hand forgives $2$, finds $3$ without a mark and drives it out.
+---
+**Il conto.** Mancano $1,2,3,4,5$: cinque, il minimo possibile. «La più vecchia» avrebbe cacciato $2$.
+@ **The count.** $1,2,3,4,5$ miss: five, the minimum possible. "The oldest" would have driven out $2$.
+:::
+::: esercizio Quanti programmi tenere ¦ How many programs to keep [medio]
+Una macchina ha $16$ GiB. Il sistema ne usa $2$, e ogni programma ha un insieme di lavoro di $1{,}5$ GiB. Quanti se ne possono far girare insieme senza affondare? Se ne arrivano dodici uguali, da un'ora di lavoro ciascuno, conviene avviarli tutti?
+@ A machine has $16$ GiB. The system uses $2$ of them, and every program has a working set of $1.5$ GiB. How many can run together without sinking? If twelve equal ones arrive, of one hour of work each, does it pay to start them all?
+>>> soluzione
+**Il limite.** $14/1{,}5=9{,}3$: nove.
+@ **The limit.** $14/1.5=9.3$: nine.
+---
+**Dodici.** Servirebbero $18$ GiB: le mancate si moltiplicherebbero, e un accesso su mille basta a raddoppiare i tempi o peggio. Conviene avviarne nove e far partire gli altri man mano che finiscono.
+@ **Twelve.** $18$ GiB would be needed: the faults would multiply, and one access in a thousand is enough to double the times or worse. It pays to start nine and let the others begin as they finish.
+:::
+::: esercizio Quanto può sbagliare LRU ¦ How wrong LRU can be [avanzato]
+Con $k$ quadri, si dividano le richieste in tratti: un tratto finisce appena prima che compaia la $(k+1)$-esima pagina diversa dal suo inizio. Dimostra che in ogni tratto LRU ha al più $k$ mancate, e che qualunque regola, anche quella ottima, ne ha almeno una per ogni passaggio da un tratto al successivo. Che cosa se ne conclude?
+@ With $k$ frames, divide the requests into stretches: a stretch ends just before the $(k+1)$-th different page since its beginning appears. Prove that in every stretch LRU has at most $k$ faults, and that any rule, even the optimal one, has at least one for every passage from one stretch to the next. What is the conclusion?
+>>> soluzione
+**LRU.** Un tratto contiene al più $k$ pagine diverse. Una pagina richiesta nel tratto resta fra le $k$ più recenti fino alla fine del tratto, quindi manca al più una volta: al più $k$ mancate.
+@ **LRU.** A stretch contains at most $k$ different pages. A page requested in the stretch stays among the $k$ most recent until the end of the stretch, hence it misses at most once: at most $k$ faults.
+---
+**Chiunque.** Si guardi dalla seconda richiesta di un tratto alla prima del seguente. La prima pagina del tratto è in memoria, e in quell'intervallo se ne chiedono altre $k$ diverse da lei. In tutto sono $k+1$: almeno una manca.
+@ **Anybody.** Look from the second request of a stretch to the first of the next. The first page of the stretch is in memory, and in that interval $k$ others different from it are requested. In all they are $k+1$: at least one misses.
+---
+**La conclusione.** LRU fa al più circa $k$ volte le mancate della regola ottima. Il caso del giro da $k+1$ pagine raggiunge quel rapporto. Senza conoscere il futuro nessuna regola fissa può garantire di meglio. $\square$
+@ **The conclusion.** LRU makes at most about $k$ times the faults of the optimal rule. The case of the circle of $k+1$ pages reaches that ratio. Without knowing the future no fixed rule can guarantee better. $\square$
+:::
+
+# domande
+::: domanda La regola irraggiungibile ¦ The unattainable rule
+A che cosa serve la regola ottima, che nessuno può realizzare?
+@ What is the optimal rule for, which nobody can carry out?
+( ) A far girare i programmi molto importanti. | Anche per loro il futuro è ignoto.
+@ To run very important programs. | For them too the future is unknown.
+(x) A sapere quanto margine resta alle regole vere. | Se LRU ne è vicina, cercare di meglio è fatica sprecata.
+@ To know how much margin is left for the real rules. | If LRU is close to it, looking for better is wasted effort.
+( ) A nulla, è una curiosità. | Un minimo sicuro è un metro prezioso.
+@ Nothing, it is a curiosity. | A certain minimum is a precious yardstick.
+:::
+::: domanda Un quadro in più ¦ One more frame
+Con quale regola aggiungere un quadro può aumentare le mancate?
+@ With which rule can adding one frame increase the faults?
+( ) Ottima | È il minimo per ogni numero di quadri, e con più quadri può sempre comportarsi come con meno.
+@ Optimal | It is the minimum for every number of frames, and with more frames it can always behave as with fewer.
+( ) LRU | Ciò che tiene in $k$ quadri è contenuto in ciò che tiene in $k+1$.
+@ LRU | What it keeps in $k$ frames is contained in what it keeps in $k+1$.
+(x) La più vecchia | È l'anomalia di Bélády.
+@ The oldest | It is Bélády's anomaly.
+:::
+::: domanda Disco che lavora, processore fermo ¦ Disk at work, processor idle
+Il processore è usato al $5\%$, il disco lavora senza sosta e tutto è lentissimo. Che cosa conviene fare?
+@ The processor is $5\%$ used, the disk works without pause and everything is very slow. What should be done?
+(x) Chiudere qualche programma, o aggiungere memoria. | Gli insiemi di lavoro superano i quadri disponibili.
+@ Close some programs, or add memory. | The working sets exceed the available frames.
+( ) Comprare un processore più veloce. | Aspetterebbe il disco ancora più a lungo, in proporzione.
+@ Buy a faster processor. | It would wait for the disk even longer, in proportion.
+( ) Avviare altri programmi, visto che il processore è libero. | Toglierebbero altri quadri a chi ne ha già pochi.
+@ Start more programs, since the processor is free. | They would take more frames from those who already have few.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una pagina assente ferma l'istruzione, arriva dal disco, e l'istruzione si ripete.
+@ An absent page stops the instruction, arrives from the disk, and the instruction is repeated.
+- La regola ottima manda via chi serve più tardi; LRU scommette che il futuro somigli al passato recente.
+@ The optimal rule sends away whoever is needed latest; LRU bets that the future resembles the recent past.
+- Con «la più vecchia» più memoria può dare più mancate; con LRU mai.
+@ With "the oldest" more memory can give more faults; with LRU never.
+- Se gli insiemi di lavoro superano la memoria conviene far girare meno programmi.
+@ If the working sets exceed memory it pays to run fewer programs.
+:::
+**Prima di questa lezione**: [Ogni programma a casa sua](unit:sistemi-operativi-2).
+@ **Before this lesson**: [Every program in its own home](unit:sistemi-operativi-2).
+**Dopo questa lezione**: [Dal comando al programma](unit:sistemi-operativi-4).
+@ **After this lesson**: [From the command to the program](unit:sistemi-operativi-4).
+**Per approfondire**: L. Bélády, R. Nelson e G. Shedler, *An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine*, 1969; R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*.
+@ **Further reading**: L. Bélády, R. Nelson and G. Shedler, *An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine*, 1969; R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*.

@@ -1,7 +1,7 @@
 """Il sorgente di una lezione della frontiera: italiano e inglese affiancati, in un file di testo solo.
 
-In testa le voci `titolo`, `sottotitolo`, `applica`, `approfondisci`, `volume`, con le due lingue divise da « ¦ »;
-poi una riga vuota e il testo:
+In testa le voci `titolo`, `sottotitolo`, `applica`, `approfondisci`, con le due lingue divise da « ¦ »; la galassia si
+ricava dal registro. Poi una riga vuota e il testo:
 
     # problema                       una sezione, con il suo nome interno
     Un paragrafo italiano.
@@ -14,7 +14,10 @@ poi una riga vuota e il testo:
 Formule, tabelle di soli numeri, righe JSON e separatori valgono per entrambe le lingue, con ⟦it¦en⟧ dove cambia una
 parola; in inglese la virgola decimale delle formule diventa un punto. Il dialetto dei blocchi è descritto in docs/didattica/FRONTIERA.md."""
 
+import json
 import re
+from functools import cache
+from pathlib import Path
 
 SEZIONI = {
     'problema': ('Il problema', 'The problem'),
@@ -28,7 +31,15 @@ SEZIONI = {
     'domande': ('Hai capito?', 'Did you get it?'),
     'sintesi': ('Sintesi e legami', 'Summary and links'),
 }
-VOLUME = 'Numerantia, galassia della matematica ¦ Numerantia, galaxy of mathematics'
+# Ciò che si legge sopra il titolo di una lezione, secondo la galassia della sua stazione.
+VOLUMI = {
+    'matematica': ('Numerantia, galassia della matematica', 'Numerantia, galaxy of mathematics'),
+    'informatica': ("Logimachina, galassia dell'informatica", 'Logimachina, galaxy of computer science'),
+    'dati': ("Cogitastra, galassia dei dati e dell'IA", 'Cogitastra, galaxy of data and AI'),
+    'quantum': ('Quantumbra, galassia del quantum', 'Quantumbra, galaxy of quantum'),
+    'cybersecurity': ('Vallarcana, galassia della cybersecurity', 'Vallarcana, galaxy of cybersecurity'),
+}
+REGISTRO = Path(__file__).resolve().parents[2] / 'content/frontiera/index.json'
 DIVISA = re.compile(r'⟦([^¦⟧]*)¦([^⟧]*)⟧')
 
 TIPI = [
@@ -57,6 +68,13 @@ def lato(riga, lingua):
 
 def punto(testo):
     return testo.replace('{,}', '.')
+
+
+@cache
+def galassie():
+    """La galassia di ogni stazione."""
+    registro = json.loads(REGISTRO.read_text(encoding='utf8'))
+    return {x['id']: g['id'] for g in registro['galassie'] for s in g['settori'] for x in s['stazioni']}
 
 
 def due(testo):
@@ -88,7 +106,7 @@ def intestazione(nome, voci):
             f'unit: {nome}',
             f'titolo: {due(voci["titolo"])[lingua]}',
             f'sottotitolo: {due(voci["sottotitolo"])[lingua]}',
-            f'volume: {due(voci.get("volume", VOLUME))[lingua]}',
+            f'volume: {VOLUMI[galassie()[nome.rsplit("-", 1)[0]]][lingua]}',
             f'applica: {voci.get("applica", "formalismo esempi esercizi")}',
         ]
         if 'approfondisci' in voci:
@@ -144,7 +162,7 @@ def pezzi(righe, da, avvisi):
         elif t == 'formula':
             yield t, lato(riga, 0), punto(lato(riga, 1))
         elif riga.startswith('= '):
-            yield 'paragrafo', lato(riga[2:], 0), punto(lato(riga[2:], 1))
+            yield tipo(riga[2:]), lato(riga[2:], 0), punto(lato(riga[2:], 1))
         elif seguente.startswith('@ '):
             yield t, lato(riga, 0), versione_inglese(t, riga, seguente[2:])
             i += 1

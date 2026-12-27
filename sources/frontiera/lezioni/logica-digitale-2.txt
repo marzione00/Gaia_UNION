@@ -1,0 +1,293 @@
+unit: logica-digitale-2
+titolo: Dalle tavole ai circuiti ¦ From tables to circuits
+sottotitolo: Un metodo per passare da ciò che si vuole a un disegno di porte, e un circuito che sa sommare ¦ A method for going from what we want to a drawing of gates, and a circuit that can add
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Sommare senza sapere che cosa sono i numeri ¦ Adding without knowing what numbers are
+Una porta logica conosce due valori e ignora che cosa sia un numero. Eppure un processore somma due interi di sessantaquattro cifre in una frazione di miliardesimo di secondo. Come si insegna l'addizione a un mucchio di interruttori?
+@ A logic gate knows two values and ignores what a number is. And yet a processor adds two integers of sixty-four digits in a fraction of a billionth of a second. How is addition taught to a heap of switches?
+:::
+Allo stesso modo in cui l'abbiamo imparata noi: una colonna alla volta. In ogni colonna il conto è così piccolo che si può scrivere in una tavola di otto righe. E una tavola, qualunque cosa dica, si trasforma in un circuito con un procedimento che non richiede inventiva.
+@ In the same way we learned it ourselves: one column at a time. In every column the count is so small that it can be written in a table of eight rows. And a table, whatever it says, turns into a circuit by a procedure that requires no inventiveness.
+
+# idea
+::: idea Una lista di casi, poi un po' di pulizia ¦ A list of cases, then some cleaning
+Si scrive la tavola di ciò che si vuole. Per ogni riga in cui l'uscita è accesa si costruisce un «riconoscitore», che si accende per quella combinazione soltanto. Poi si uniscono i riconoscitori con una «o»: l'uscita è accesa se ne scatta almeno uno. Il circuito è già corretto. Resta da renderlo più piccolo, cercando righe che si possono riconoscere insieme.
+@ Write the table of what is wanted. For every row where the output is on, build a "recogniser", which lights up for that combination only. Then join the recognisers with an "or": the output is on if at least one of them fires. The circuit is already correct. It remains to make it smaller, looking for rows that can be recognised together.
+:::
+È come il portiere di un circolo con l'elenco degli ammessi. All'inizio l'elenco ha un nome per riga. Se nota che ci sono tutti i Rossi, quelli con la barba e quelli senza, scrive «tutti i Rossi» e cancella due righe.
+@ It is like the doorman of a club with the list of those admitted. At first the list has one name per row. If he notices that all the Smiths are there, those with a beard and those without, he writes "all the Smiths" and deletes two rows.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il portiere scorre l'elenco dall'alto. I riconoscitori lavorano tutti nello stesso momento, e il tempo dipende da quante porte stanno **in fila**.
+@ The doorman goes down the list from the top. The recognisers all work at the same moment, and the time depends on how many gates are **in a row**.
+- Un elenco di persone cresce poco. Con $n$ ingressi le righe sono $2^n$: per sommare due numeri di trentadue cifre la tavola intera avrebbe $2^{64}$ righe, e bisogna spezzare il problema.
+@ A list of people grows little. With $n$ inputs the rows are $2^n$: to add two numbers of thirty-two digits the whole table would have $2^{64}$ rows, and the problem must be split.
+
+# esperimento
+::: previsione Il riporto più lento ¦ The slowest carry
+Un sommatore a sessantaquattro cifre è fatto di sessantaquattro pezzi uguali, ognuno dei quali aspetta il riporto da quello alla sua destra. Per sommare $111\dots1$ e $000\dots01$, quante porte attraversa una dopo l'altra il segnale prima che l'ultima cifra sia giusta?
+@ A sixty-four-digit adder is made of sixty-four equal pieces, each of which waits for the carry from the one on its right. To add $111\dots1$ and $000\dots01$, how many gates does the signal cross one after the other before the last digit is right?
+( ) Tre, come in un pezzo solo, perché lavorano insieme.
+@ Three, as in a single piece, because they work together.
+( ) Sei, il logaritmo di sessantaquattro.
+@ Six, the logarithm of sixty-four.
+(x) Quasi centotrenta.
+@ Almost one hundred and thirty.
+( ) Dipende dalla temperatura.
+@ It depends on the temperature.
+>>> esito
+Il riporto nasce a destra e deve attraversare tutta la fila, due porte per pezzo. I pezzi lavorano insieme, e però quelli di sinistra producono risposte provvisorie finché il riporto non li raggiunge. In un circuito conta il cammino più lungo, perché l'orologio deve aspettare il caso peggiore.
+@ The carry is born on the right and must cross the whole row, two gates per piece. The pieces work together, and yet those on the left produce provisional answers until the carry reaches them. In a circuit what counts is the longest path, because the clock must wait for the worst case.
+:::
+::: laboratorio porte
+{"vista":"rete","ritardi":true,"scelte":[{"nome":"⟦due cifre¦two digits⟧","rete":"mezzo","valori":[1,1]},{"nome":"⟦due cifre e un riporto¦two digits and a carry⟧","rete":"sommatore","valori":[1,0,1]}]}
+---
+Nel primo circuito prova i quattro casi e leggi le due uscite come un numero in base due. Nel secondo si aggiunge $c$, il riporto che arriva da destra. Segui il filo del riporto: da $c$ all'uscita quante porte incontra? E da $a$?
+@ In the first circuit try the four cases and read the two outputs as a number in base two. In the second $c$ is added, the carry that arrives from the right. Follow the carry wire: from $c$ to the output how many gates does it meet? And from $a$?
+:::
+Il primo circuito è un **semisommatore**: la somma è un $\oplus$, il riporto una «e». Il secondo è un **sommatore completo**, e mette insieme due semisommatori. Il riporto incontra due porte arrivando da $c$ e tre arrivando da $a$: la prima, la più lunga, si percorre una volta sola.
+@ The first circuit is a **half adder**: the sum is an $\oplus$, the carry an "and". The second is a **full adder**, and puts two half adders together. The carry meets two gates arriving from $c$ and three arriving from $a$: the longer route is travelled once only.
+
+# formalismo
+::: legge Dalla tavola al circuito ¦ From the table to the circuit
+- **Tavola.** Si elencano tutte le combinazioni degli ingressi con l'uscita desiderata.
+@ **Table.** List all the combinations of the inputs with the desired output.
+- **Riconoscitori.** Per ogni riga con uscita $1$ si scrive la «e» degli ingressi, negando quelli che lì valgono $0$.
+@ **Recognisers.** For every row with output $1$ write the "and" of the inputs, negating those that are $0$ there.
+- **Unione.** Si uniscono con una «o».
+@ **Union.** Join them with an "or".
+- **Pulizia.** Due riconoscitori che differiscono in un solo ingresso si fondono: $(x\land b)\lor(x\land\bar b)=x$.
+@ **Cleaning.** Two recognisers that differ in a single input merge: $(x\land b)\lor(x\land\bar b)=x$.
+:::
+Applichiamolo a una colonna dell'addizione. Entrano le due cifre $a$, $b$ e il riporto $c$. Escono la cifra della somma, $s$, e il riporto nuovo, $r$, con $a+b+c=2r+s$.
+@ Let us apply it to one column of addition. The two digits $a$, $b$ and the carry $c$ come in. The digit of the sum, $s$, and the new carry, $r$, come out, with $a+b+c=2r+s$.
+| $a\,b\,c$ | $000$ | $001$ | $010$ | $011$ | $100$ | $101$ | $110$ | $111$ |
+|---|---|---|---|---|---|---|---|---|
+| $s$ | $0$ | $1$ | $1$ | $0$ | $1$ | $0$ | $0$ | $1$ |
+| $r$ | $0$ | $0$ | $0$ | $1$ | $0$ | $1$ | $1$ | $1$ |
+Il riporto è acceso in quattro righe. Il riconoscitore di $111$ si può usare più volte, e si fonde con ciascuno degli altri tre: $011$ e $111$ danno $b\land c$, $101$ e $111$ danno $a\land c$, $110$ e $111$ danno $a\land b$. Quindi $r=(a\land b)\lor(a\land c)\lor(b\land c)$: c'è riporto quando almeno due ingressi sono accesi. La somma ha uno $0$ e un $1$ alternati a ogni passo, nessuna fusione è possibile, e si riconosce $s=a\oplus b\oplus c$.
+@ The carry is on in four rows. The recogniser of $111$ can be used several times, and merges with each of the other three: $011$ and $111$ give $b\land c$, $101$ and $111$ give $a\land c$, $110$ and $111$ give $a\land b$. Hence $r=(a\land b)\lor(a\land c)\lor(b\land c)$: there is a carry when at least two inputs are on. The sum changes whenever one input changes, no merging is possible, and we recognise $s=a\oplus b\oplus c$.
+::: lettura Undici più sei, colonna per colonna ¦ Eleven plus six, column by column
+{{fig:riporti}}
+---
+$$\parte{a}{1011_2+0110_2}=\parte{s}{10001_2}\qquad\parte{c}{r_{i+1}=(a_i\land b_i)\lor\big(r_i\land(a_i\oplus b_i)\big)}$$
+[a] $1011_2,\;0110_2$ : le cifre dei due numeri entrano dall'alto, una coppia per colonna
+@ the digits of the two numbers enter from above, one pair per column
+[c] $r_{i+1}$ : il riporto passa da destra a sinistra: nasce se $a_i$ e $b_i$ sono accesi, si trasmette se lo è uno solo
+@ the carry passes from right to left: it is born if $a_i$ and $b_i$ are on, it is passed on if only one is
+[s] $10001_2$ : le cifre della somma escono in basso, e l'ultimo riporto fa la quinta: $17$
+@ the digits of the sum come out below, and the last carry makes the fifth: $17$
+:::
+Collegando $n$ sommatori completi in fila si ottiene il **sommatore a propagazione di riporto**. Con lo stesso circuito si sottrae: basta un segnale $m$ che entra in un $\oplus$ con ogni $b_i$ e fa anche da primo riporto. Con $m=1$ si calcola $a+\bar b+1$, cioè $a-b$ in complemento a due.
+@ Connecting $n$ full adders in a row we obtain the **ripple-carry adder**. The same circuit subtracts: a signal $m$ is enough, which enters an $\oplus$ with every $b_i$ and also acts as the first carry. With $m=1$ it calculates $a+\bar b+1$, that is $a-b$ in two's complement.
+Un circuito si giudica con due numeri: la **grandezza**, quante porte ha, e la **profondità**, quante ne incontra il segnale sul cammino più lungo. La prima si paga in superficie e in energia, la seconda in tempo.
+@ A circuit is judged by two numbers: its **size**, how many gates it has, and its **depth**, how many the signal meets on the longest path. The first is paid for in area and energy, the second in time.
+::: approfondimento Quasi tutte le funzioni sono difficili ¦ Almost all functions are hard
+Le tavole con $n$ ingressi hanno $2^n$ righe, e in ogni riga l'uscita può essere $0$ o $1$: le funzioni possibili sono $2^{2^n}$. Con sei ingressi sono già $2^{64}$, circa diciotto miliardi di miliardi. I circuiti con poche porte sono molti di meno, perché per descriverne uno basta dire per ogni porta il tipo e da dove arrivano i due ingressi. Confrontando i due numeri, Shannon dimostrò nel 1949 che **quasi tutte** le funzioni di $n$ ingressi richiedono circa $2^n/n$ porte. Il conto dice che le funzioni difficili abbondano, e lascia senza un esempio: di nessuna funzione interessante si sa dimostrare che richiede un numero enorme di porte. Colmare questa distanza è uno dei grandi problemi aperti dell'informatica teorica.
+@ Tables with $n$ inputs have $2^n$ rows, and in every row the output can be $0$ or $1$: the possible functions are $2^{2^n}$. With six inputs they are already $2^{64}$, about eighteen billion billion. Circuits with few gates are far fewer, because to describe one it is enough to say for every gate its type and where its two inputs come from. Comparing the two numbers, Shannon proved in 1949 that **almost all** functions of $n$ inputs require about $2^n/n$ gates. The count says that hard functions abound, and leaves us without an example: of no interesting function can we prove that it requires an enormous number of gates. Closing this distance is one of the great open problems of theoretical computer science.
+:::
+
+# dimostrazione
+**La catena somma davvero.** Sia $A_k$ il numero formato dalle ultime $k$ cifre di $a$, $B_k$ lo stesso per $b$, e $S_k$ per la somma. Si dimostra per induzione che $A_k+B_k=2^k\,r_k+S_k$. Per $k=0$ è $0=0$, con $r_0=0$. Passando a $k+1$ si aggiungono $2^ka_k$ e $2^kb_k$. A sinistra si trova $2^k(a_k+b_k+r_k)+S_k$. Il sommatore completo garantisce $a_k+b_k+r_k=2r_{k+1}+s_k$, quindi il totale è $2^{k+1}r_{k+1}+2^ks_k+S_k$, e gli ultimi due addendi sono $S_{k+1}$. $\square$
+@ **The chain really adds.** Let $A_k$ be the number formed by the last $k$ digits of $a$, $B_k$ the same for $b$, and $S_k$ for the sum. We prove by induction that $A_k+B_k=2^k\,r_k+S_k$. For $k=0$ it is $0=0$, with $r_0=0$. Going to $k+1$ we add $2^ka_k$ and $2^kb_k$. On the left we find $2^k(a_k+b_k+r_k)+S_k$. The full adder guarantees $a_k+b_k+r_k=2r_{k+1}+s_k$, hence the total is $2^{k+1}r_{k+1}+2^ks_k+S_k$, and the last two terms are $S_{k+1}$. $\square$
+**I riporti in poco tempo.** Una colonna **genera** un riporto se $g_i=a_i\land b_i$, e lo **trasmette** se $p_i=a_i\oplus b_i$. Per un gruppo di colonne valgono due segnali analoghi. Se il gruppo di sinistra ha $(g,p)$ e quello di destra $(g',p')$, l'unione ha $\big(g\lor(p\land g'),\;p\land p'\big)$: genera se genera la parte sinistra, oppure se genera la destra e la sinistra trasmette. L'operazione è associativa, quindi i gruppi si possono unire a coppie, come in un torneo. Per $n$ colonne bastano $\lceil\log_2n\rceil$ turni di due porte, più una porta all'inizio per $g_i$ e $p_i$ e una alla fine per la somma. $\square$
+@ **The carries in a short time.** A column **generates** a carry if $g_i=a_i\land b_i$, and **propagates** it if $p_i=a_i\oplus b_i$. For a group of columns two analogous signals hold. If the left group has $(g,p)$ and the right one $(g',p')$, the union has $\big(g\lor(p\land g'),\;p\land p'\big)$: it generates if the left part generates, or if the right one generates and the left propagates. The operation is associative, hence the groups can be joined in pairs, as in a tournament. For $n$ columns $\lceil\log_2n\rceil$ rounds of two gates are enough, plus one gate at the beginning for $g_i$ and $p_i$ and one at the end for the sum. $\square$
+
+# esempi
+::: esempio Il segmento di un display ¦ The segment of a display
+In un orologio digitale il segmento orizzontale in basso è acceso per le cifre $0,2,3,5,6,8$ e, secondo il disegno, per il $9$. Le cifre arrivano in quattro bit $a\,b\,c\,d$. Trova una formula breve.
+@ In a digital clock the bottom horizontal segment is on for the digits $0,2,3,5,6,8$ and, depending on the design, for $9$. The digits arrive in four bits $a\,b\,c\,d$. Find a short formula.
+**Le righe libere.** Le combinazioni da $10$ a $15$ sono impossibili, e lì l'uscita può valere ciò che conviene. Accendiamo anche il $9$.
+@ **The free rows.** The combinations from $10$ to $15$ never arrive: the output there can be whatever suits us. We light the $9$ too.
+**Le fusioni.** Con $a=1$ ci sono $8$, $9$ e righe libere: basta $a$. Le altre: $0$ e $2$ danno $\bar b\land\bar d$ (con l'aiuto di $8$ e $10$); $2$ e $3$ danno $\bar b\land c$; $2$ e $6$ danno $c\land\bar d$; resta $5$, $\;b\land\bar c\land d$.
+@ **The mergings.** With $a=1$ there are $8$, $9$ and free rows: $a$ is enough. The others: $0$ and $2$ give $\bar b\land\bar d$ (with the help of $8$ and $10$); $2$ and $3$ give $\bar b\land c$; $2$ and $6$ give $c\land\bar d$; there remains $5$, $\;b\land\bar c\land d$.
+**La formula.** $y=a\lor(\bar b\land\bar d)\lor(\bar b\land c)\lor(c\land\bar d)\lor(b\land\bar c\land d)$. La prova sulle cifre spente: $1=0001$, $4=0100$ e $7=0111$ danno $0$.
+@ **The formula.** $y=a\lor(\bar b\land\bar d)\lor(\bar b\land c)\lor(c\land\bar d)\lor(b\land\bar c\land d)$. The check on the digits that are off: $1=0001$, $4=0100$ and $7=0111$ give $0$.
+:::
+::: esempio Tredici porte invece di centoventinove ¦ Thirteen gates instead of one hundred and twenty-nine
+Quanto è profondo un sommatore a $64$ cifre costruito a catena, e quanto uno costruito a torneo?
+@ How deep is a $64$-digit adder built as a chain, and how deep one built as a tournament?
+**A catena.** Il primo riporto arriva dopo tre porte, ogni colonna successiva ne aggiunge due: $3+2\cdot63=129$.
+@ **As a chain.** The first carry arrives after three gates, every further column adds two: $3+2\cdot63=129$.
+**A torneo.** L'ultimo riporto arriva dopo $1+2\cdot\log_264=13$ porte, e il programma qui sotto conferma che nessuna cifra della somma arriva più tardi. Il prezzo sono più porte: la velocità si compra con la superficie.
+@ **As a tournament.** The last carry arrives after $1+2\cdot\log_264=13$ gates, and the program below confirms that no digit of the sum arrives later. The price is more gates: speed is bought with area.
+:::
+Il programma costruisce i due sommatori, porta con ogni segnale la sua profondità, controlla mille somme a caso e conta le porte.
+@ The program builds the two adders, carries with every signal its depth, checks a thousand random additions and counts the gates.
+```python Due sommatori a confronto ¦ Two adders compared
+import random
+
+⟦porte¦gates⟧ = 0
+
+def ⟦porta¦gate⟧(f, x, y):
+    global ⟦porte¦gates⟧
+    ⟦porte¦gates⟧ += 1
+    return f(x[0], y[0]), 1 + max(x[1], y[1])
+
+⟦E¦AND⟧, ⟦O¦OR⟧, ⟦DIVERSI¦XOR⟧ = (lambda x, y: x & y), (lambda x, y: x | y), (lambda x, y: x ^ y)
+
+def ⟦catena¦chain⟧(a, b):
+    ⟦somma¦total⟧, r = [], (0, 0)
+    for x, y in zip(a, b):
+        p, g = ⟦porta¦gate⟧(⟦DIVERSI¦XOR⟧, x, y), ⟦porta¦gate⟧(⟦E¦AND⟧, x, y)
+        ⟦somma¦total⟧.append(⟦porta¦gate⟧(⟦DIVERSI¦XOR⟧, p, r))
+        r = ⟦porta¦gate⟧(⟦O¦OR⟧, g, ⟦porta¦gate⟧(⟦E¦AND⟧, p, r))
+    return ⟦somma¦total⟧ + [r]
+
+def ⟦torneo¦tournament⟧(a, b):
+    p = [⟦porta¦gate⟧(⟦DIVERSI¦XOR⟧, x, y) for x, y in zip(a, b)]
+    G, P, d = [⟦porta¦gate⟧(⟦E¦AND⟧, x, y) for x, y in zip(a, b)], p[:], 1
+    while d < len(a):
+        G2, P2 = G[:], P[:]
+        for i in range(d, len(a)):
+            G2[i] = ⟦porta¦gate⟧(⟦O¦OR⟧, G[i], ⟦porta¦gate⟧(⟦E¦AND⟧, P[i], G[i - d]))
+            P2[i] = ⟦porta¦gate⟧(⟦E¦AND⟧, P[i], P[i - d])
+        G, P, d = G2, P2, 2 * d
+    return [p[0]] + [⟦porta¦gate⟧(⟦DIVERSI¦XOR⟧, p[i], G[i - 1]) for i in range(1, len(a))] + [G[-1]]
+
+⟦fili¦wires⟧ = lambda x, n: [(x >> i & 1, 0) for i in range(n)]
+⟦leggi¦read⟧ = lambda s: sum(v << i for i, (v, _) in enumerate(s))
+
+for n in (4, 16, 64):
+    for ⟦circuito¦circuit⟧ in (⟦catena¦chain⟧, ⟦torneo¦tournament⟧):
+        for _ in range(1000):
+            x, y = random.getrandbits(n), random.getrandbits(n)
+            assert ⟦leggi¦read⟧(⟦circuito¦circuit⟧(⟦fili¦wires⟧(x, n), ⟦fili¦wires⟧(y, n))) == x + y
+        ⟦porte¦gates⟧ = 0
+        s = ⟦circuito¦circuit⟧(⟦fili¦wires⟧(0, n), ⟦fili¦wires⟧(0, n))
+        print(n, ⟦circuito¦circuit⟧.__name__, "⟦porte¦gates⟧", ⟦porte¦gates⟧, "⟦profondità¦depth⟧", max(v[1] for v in s))
+>>> uscita
+⟦4 catena porte 20 profondità 9¦4 chain gates 20 depth 9⟧
+⟦4 torneo porte 26 profondità 5¦4 tournament gates 26 depth 5⟧
+⟦16 catena porte 80 profondità 33¦16 chain gates 80 depth 33⟧
+⟦16 torneo porte 194 profondità 9¦16 tournament gates 194 depth 9⟧
+⟦64 catena porte 320 profondità 129¦64 chain gates 320 depth 129⟧
+⟦64 torneo porte 1154 profondità 13¦64 tournament gates 1154 depth 13⟧
+```
+La catena resta la più economica e la profondità cresce insieme alle cifre. Il torneo usa più porte e diventa appena più profondo ogni volta che le cifre raddoppiano. I processori mescolano le due idee secondo lo spazio disponibile.
+@ The chain remains the cheapest and its depth grows along with the digits. The tournament uses more gates and becomes only slightly deeper every time the digits double. Processors mix the two ideas according to the available space.
+
+# errori
+::: errore Dimenticare il riporto in ingresso ¦ Forgetting the incoming carry
+Due cifre sole si sommano con un semisommatore. In mezzo a un numero le cose da sommare sono **tre**, e il riporto è una di loro. Un circuito provato soltanto su addizioni senza riporto sembra giusto e sbaglia alla prima che ne ha uno.
+@ Two digits alone are added with a half adder. In the middle of a number the things to be added are **three**, and the carry is one of them. A circuit tested only on additions without carries looks right and goes wrong at the first that has one.
+:::
+::: errore Contare le porte per misurare il tempo ¦ Counting the gates to measure the time
+Un circuito con mille porte affiancate risponde in fretta quanto uno con una porta sola. Il tempo dipende dalla profondità. Aggiungere porte può rendere un circuito **più veloce**, come mostra il torneo.
+@ A circuit with a thousand gates side by side answers as fast as one with a single gate. The time depends on the depth. Adding gates can make a circuit **faster**, as the tournament shows.
+:::
+::: errore Fondere righe che differiscono in due ingressi ¦ Merging rows that differ in two inputs
+$011$ e $101$ hanno in comune l'ultimo ingresso acceso. Fonderle in «$c$» accenderebbe anche $001$, dove l'uscita doveva restare spenta. La fusione è lecita quando a cambiare è un ingresso solo.
+@ $011$ and $101$ have in common the last input on. Merging them into "$c$" would also light $001$, where the output was meant to stay off. Merging is allowed when only one input changes.
+:::
+
+# esercizi
+::: esercizio Seguire i riporti ¦ Following the carries [base]
+Somma $0111$ e $0011$ colonna per colonna, scrivendo i riporti. Controlla in base dieci.
+@ Add $0111$ and $0011$ column by column, writing the carries. Check in base ten.
+>>> soluzione
+**Da destra.** $1+1=10$: $0$ e riporto $1$. $\;1+1+1=11$: $1$ e riporto $1$. $\;1+0+1=10$: $0$ e riporto $1$. $\;0+0+1=1$.
+@ **From the right.** $1+1=10$: $0$ and carry $1$. $\;1+1+1=11$: $1$ and carry $1$. $\;1+0+1=10$: $0$ and carry $1$. $\;0+0+1=1$.
+---
+**Il risultato.** $1010=10$, e infatti $7+3=10$.
+@ **The result.** $1010=10$, and indeed $7+3=10$.
+:::
+::: esercizio Una tavola, un circuito ¦ One table, one circuit [base]
+Un'uscita su tre ingressi $a\,b\,c$ è accesa per $010$, $011$ e $110$. Scrivi i riconoscitori, poi fondili.
+@ An output on three inputs $a\,b\,c$ is on for $010$, $011$ and $110$. Write the recognisers, then merge them.
+>>> soluzione
+**I riconoscitori.** $\bar a\land b\land\bar c$, $\;\bar a\land b\land c$, $\;a\land b\land\bar c$.
+@ **The recognisers.** $\bar a\land b\land\bar c$, $\;\bar a\land b\land c$, $\;a\land b\land\bar c$.
+---
+**Le fusioni.** $010$ e $011$ danno $\bar a\land b$; $010$ e $110$ danno $b\land\bar c$. In tutto $y=b\land(\bar a\lor\bar c)=b\land\overline{a\land c}$: due porte, una NAND e una «e».
+@ **The mergings.** $010$ and $011$ give $\bar a\land b$; $010$ and $110$ give $b\land\bar c$. In all $y=b\land(\bar a\lor\bar c)=b\land\overline{a\land c}$: two gates, a NAND and an "and".
+:::
+::: esercizio Il più grande dei due ¦ The larger of the two [medio]
+Due numeri di due cifre, $a_1a_0$ e $b_1b_0$. Trova una formula accesa quando il primo è maggiore del secondo.
+@ Two numbers of two digits, $a_1a_0$ and $b_1b_0$. Find a formula that is on when the first is greater than the second.
+>>> soluzione
+**Il ragionamento.** Decide la prima cifra in cui differiscono. $a>b$ se $a_1=1$ e $b_1=0$, oppure se $a_1=b_1$ e $a_0=1$, $b_0=0$.
+@ **The reasoning.** The first digit where they differ decides. $a>b$ if $a_1=1$ and $b_1=0$, or if $a_1=b_1$ and $a_0=1$, $b_0=0$.
+---
+**La formula.** $y=(a_1\land\bar b_1)\lor\big(\overline{a_1\oplus b_1}\land a_0\land\bar b_0\big)$. Accende $6$ righe su $16$: le coppie con $a>b$ sono $1+2+3=6$.
+@ **The formula.** $y=(a_1\land\bar b_1)\lor\big(\overline{a_1\oplus b_1}\land a_0\land\bar b_0\big)$. It lights $6$ rows out of $16$: the pairs with $a>b$ are $1+2+3=6$.
+:::
+::: esercizio Moltiplicare per tre ¦ Multiplying by three [medio]
+Come si calcola $3x$ con un solo sommatore? E $10x$ con due spostamenti e un sommatore? Quanti bit servono al risultato se $x$ ne ha otto?
+@ How is $3x$ calculated with a single adder? And $10x$ with two shifts and one adder? How many bits does the result need if $x$ has eight?
+>>> soluzione
+**Per tre.** $3x=2x+x$, e $2x$ è $x$ con i fili spostati di un posto: nessuna porta.
+@ **By three.** $3x=2x+x$, and $2x$ is $x$ with the wires moved by one place: no gate.
+---
+**Per dieci.** $10x=8x+2x$: spostamenti di tre posti e di uno, poi una somma.
+@ **By ten.** $10x=8x+2x$: shifts of three places and of one, then an addition.
+---
+**I bit.** $3\cdot255=765<1024$: dieci. $\;10\cdot255=2550<4096$: dodici.
+@ **The bits.** $3\cdot255=765<1024$: ten. $\;10\cdot255=2550<4096$: twelve.
+:::
+::: esercizio Un controllo gratuito sul traboccamento ¦ A free check on overflow [avanzato]
+In un sommatore a catena per numeri con il segno, sia $r_{n-1}$ il riporto che **entra** nell'ultima colonna e $r_n$ quello che ne **esce**. Dimostra che c'è traboccamento esattamente quando $r_{n-1}\oplus r_n=1$.
+@ In a ripple-carry adder for signed numbers, let $r_{n-1}$ be the carry that **enters** the last column and $r_n$ the one that **leaves** it. Prove that there is overflow exactly when $r_{n-1}\oplus r_n=1$.
+>>> soluzione
+**L'ultima colonna.** Le cifre di segno sono $a$, $b$, e la cifra di segno del risultato è $s=a\oplus b\oplus r_{n-1}$. Il traboccamento vuol dire $a=b$ e $s\neq a$.
+@ **The last column.** The sign digits are $a$, $b$, and the sign digit of the result is $s=a\oplus b\oplus r_{n-1}$. Overflow means $a=b$ and $s\neq a$.
+---
+**Se $a=b$.** Allora $s=r_{n-1}$. Il riporto in uscita è $r_n=a$, perché con due cifre uguali il riporto le copia. Dunque $s\neq a$ equivale a $r_{n-1}\neq r_n$.
+@ **If $a=b$.** Then $s=r_{n-1}$. The outgoing carry is $r_n=a$, because with two equal digits the carry copies them. Hence $s\neq a$ is equivalent to $r_{n-1}\neq r_n$.
+---
+**Se $a\neq b$.** Il riporto si trasmette, $r_n=r_{n-1}$, e il traboccamento è escluso. Le due condizioni coincidono in ogni caso. $\square$
+@ **If $a\neq b$.** The carry is propagated, $r_n=r_{n-1}$, and overflow is excluded. The two conditions coincide in every case. $\square$
+:::
+
+# domande
+::: domanda Quante righe ¦ How many rows
+Un circuito ha cinque ingressi e un'uscita. Quante righe ha la sua tavola?
+@ A circuit has five inputs and one output. How many rows does its table have?
+( ) $10$ | Sarebbero due per ingresso, contando ogni ingresso da solo.
+@ $10$ | It would be two per input, counting every input on its own.
+( ) $25$ | È il quadrato, che conta le coppie.
+@ $25$ | It is the square, which counts the pairs.
+(x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
+@ $32$ | Every input doubles the combinations: $2^5$.
+:::
+::: domanda Il cammino critico ¦ The critical path
+Un circuito ha due parti affiancate: una con dieci porte in fila, una con tre. Come si accelera?
+@ A circuit has two parts side by side: one with ten gates in a row, one with three. How is it made faster?
+(x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
+@ By shortening the row of ten. | The time of the circuit is that of the longest path.
+( ) Togliendo porte dalla parte con tre. | Quella parte ha già finito e aspetta l'altra.
+@ By removing gates from the part with three. | That part has already finished and waits for the other.
+( ) Riducendo il numero totale di porte. | Risparmia superficie, e il tempo dipende dalla fila più lunga.
+@ By reducing the total number of gates. | It saves area, and the time depends on the longest row.
+:::
+::: domanda La stessa macchina per sottrarre ¦ The same machine to subtract
+Per calcolare $a-b$ con un sommatore si ribaltano i bit di $b$ e si mette a $1$ il primo riporto. Perché?
+@ To calculate $a-b$ with an adder the bits of $b$ are flipped and the first carry is set to $1$. Why?
+( ) Perché così i riporti vanno da sinistra a destra. | Il verso dei riporti resta lo stesso.
+@ Because this way the carries go from left to right. | The direction of the carries stays the same.
+(x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.
+@ Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.
+( ) Perché il riporto segnala che il risultato è negativo. | Il segno si legge nella prima cifra del risultato.
+@ Because the carry signals that the result is negative. | The sign is read in the first digit of the result.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Tavola, riconoscitori, unione, fusioni: un metodo che funziona sempre.
+@ Table, recognisers, union, mergings: a method that always works.
+- Sommatore completo: $s=a\oplus b\oplus c$, riporto quando almeno due ingressi sono accesi.
+@ Full adder: $s=a\oplus b\oplus c$, carry when at least two inputs are on.
+- La grandezza si paga in superficie, la profondità in tempo.
+@ Size is paid for in area, depth in time.
+- A catena la profondità cresce come $n$, a torneo come $\log n$.
+@ As a chain the depth grows like $n$, as a tournament like $\log n$.
+:::
+**Prima di questa lezione**: [Interruttori che decidono](unit:logica-digitale-1), [Interi con il segno](unit:rappresentazione-dellinformazione-2).
+@ **Before this lesson**: [Switches that decide](unit:logica-digitale-1), [Integers with a sign](unit:rappresentazione-dellinformazione-2).
+**Dopo questa lezione**: [Circuiti che ricordano](unit:logica-digitale-3).
+@ **After this lesson**: [Circuits that remember](unit:logica-digitale-3).
+**Per approfondire**: D. Harris e S. Harris, *Digital Design and Computer Architecture*, capitoli 2 e 5.
+@ **Further reading**: D. Harris and S. Harris, *Digital Design and Computer Architecture*, chapters 2 and 5.

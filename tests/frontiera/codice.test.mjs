@@ -1,11 +1,14 @@
-// Il codice delle lezioni di frontiera (3.3.0) si esegue davvero, in Python e in C++, nelle due lingue: ciò che stampa è
-// ciò che la lezione scrive sotto «Uscita».
+// Il codice delle lezioni di frontiera (3.3.0) si esegue davvero, nelle due lingue: Python e C++ con i loro strumenti, SQL con
+// SQLite, assembly con il motore del laboratorio e con il processore della macchina. Ciò che stampa è ciò che la lezione scrive
+// sotto «Uscita».
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { registriDi, stampa } from '../../tools/lezioni/esegui_asm.mjs';
+import { haNativo, nativo } from './aiuti-asm.mjs';
 const cartelle = ['content/frontiera/lezioni', 'lingue/en/contenuti/frontiera/lezioni'].map(
     c => new URL('../../' + c + '/', import.meta.url)
 );
@@ -14,20 +17,20 @@ const programmi = cartelle.flatMap(c =>
         .readdirSync(c)
         .filter(f => f.endsWith('.md'))
         .flatMap(f =>
-            [...fs.readFileSync(new URL(f, c), 'utf8').matchAll(/^```(python|cpp)[^\n]*\n([\s\S]*?)^```$/gm)].map(
-                (m, i) => {
-                    const [codice, uscita] = m[2].split(/^>>> uscita\s*\n/m);
-                    return {
-                        nome: `${c.pathname.includes('/en/') ? 'en' : 'it'} ${f} ${i + 1}`,
-                        file: f,
-                        i,
-                        it: !c.pathname.includes('/en/'),
-                        lingua: m[1],
-                        codice,
-                        uscita
-                    };
-                }
-            )
+            [
+                ...fs.readFileSync(new URL(f, c), 'utf8').matchAll(/^```(python|cpp|asm|sql)[^\n]*\n([\s\S]*?)^```$/gm)
+            ].map((m, i) => {
+                const [codice, uscita] = m[2].split(/^>>> uscita\s*\n/m);
+                return {
+                    nome: `${c.pathname.includes('/en/') ? 'en' : 'it'} ${f} ${i + 1}`,
+                    file: f,
+                    i,
+                    it: !c.pathname.includes('/en/'),
+                    lingua: m[1],
+                    codice,
+                    uscita
+                };
+            })
         )
 );
 const c = (nome, ...args) => spawnSync(nome, args, { encoding: 'utf8', timeout: 60000 }),
@@ -59,6 +62,30 @@ test('ogni programma in C++ si compila senza avvisi e stampa ciò che la lezione
         }
     } finally {
         fs.rmSync(d, { recursive: true, force: true });
+    }
+});
+test('ogni programma in assembly dà ciò che la lezione dichiara, nel laboratorio e sul processore vero', () => {
+    for (const p of programmi.filter(p => p.lingua === 'asm')) {
+        assert.ok(p.uscita, p.nome + ': manca l’uscita');
+        assert.equal(righe(stampa(p.codice)), righe(p.uscita), p.nome);
+        if (!haNativo) continue;
+        const vero = nativo(p.codice, registriDi(p.codice)),
+            rax = `rax = ${BigInt.asIntN(64, vero.r.rax)}`;
+        assert.equal(righe(vero.uscita ? `${vero.uscita}\n${rax}` : rax), righe(p.uscita), `${p.nome}, sul processore`);
+    }
+});
+test('ogni blocco in SQL dà le righe che la lezione dichiara', { skip: !haPython }, () => {
+    const sql = programmi.filter(p => p.lingua === 'sql');
+    for (const chiave of new Set(sql.map(p => p.file + p.it))) {
+        const miei = sql.filter(p => p.file + p.it === chiave),
+            r = spawnSync('python3', ['tools/lezioni/esegui_sql.py'], {
+                input: JSON.stringify(miei.map(p => p.codice)),
+                encoding: 'utf8',
+                timeout: 60000,
+                cwd: new URL('../../', import.meta.url)
+            });
+        assert.equal(r.status, 0, r.stderr);
+        JSON.parse(r.stdout).forEach((stampe, k) => assert.equal(righe(stampe), righe(miei[k].uscita), miei[k].nome));
     }
 });
 test('le due lingue hanno gli stessi programmi', () => {

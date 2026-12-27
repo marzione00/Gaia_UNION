@@ -61,7 +61,7 @@ Il resto degli strumenti è descritto in [tools/lezioni](../tools/lezioni/LEGGIM
 1. I conti vanno in un modulo di `src/frontiera/`, come `src/frontiera/probabilita.js`: funzioni pure, con un test in `tests/frontiera/`.
 2. La parte che si tocca va in `src/frontiera/laboratori/`, un file per laboratorio, con gli aiuti di `src/frontiera/laboratori/comune.js`.
 3. La voce in `src/frontiera/laboratori/indice.js` gli dà nome, stazione e descrizione.
-4. In `tools/collaudo/frontiera_parti/laboratori.py` una funzione ne prova i numeri noti e i comandi.
+4. In `tools/collaudo/frontiera_parti/laboratori.py`, o nel file del suo settore, una funzione ne prova i numeri noti e i comandi.
 
 ### Una vista del sito 3D
 

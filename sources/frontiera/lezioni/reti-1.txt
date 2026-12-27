@@ -1,0 +1,290 @@
+unit: reti-1
+titolo: Buste dentro buste ¦ Envelopes inside envelopes
+sottotitolo: Un messaggio si spezza, si avvolge quattro volte e viaggia insieme a quelli di milioni di sconosciuti ¦ A message is broken up, wrapped four times and travels together with those of millions of strangers
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una sola strada per tutti ¦ A single road for everybody
+Mille persone vogliono parlare, scrivere e guardare film attraverso lo stesso cavo. La vecchia telefonia dava a ciascuno un filo tutto suo per la durata della chiamata, anche nei silenzi. Con mille persone e un cavo solo novecentonovantanove resterebbero fuori. Come può un cavo servire tutti, e come fa ogni parola ad arrivare alla persona giusta?
+@ A thousand people want to talk, write and watch films through the same cable. The old telephone system gave each a wire of their own for the length of the call, even during the silences. With a thousand people and a single cable nine hundred and ninety-nine would be left out. How can one cable serve everybody, and how does every word reach the right person?
+:::
+La risposta degli anni Sessanta fu di smettere di prestare il cavo e cominciare a prestare **istanti**. Ogni messaggio si taglia in pezzi piccoli, ogni pezzo porta scritto dove va, e i pezzi di tutti si mettono in fila uno dietro l'altro.
+@ The answer of the Sixties was to stop lending the cable and start lending **instants**. Every message is cut into small pieces, every piece carries written where it is going, and everybody's pieces line up one behind the other.
+
+# idea
+::: idea Una lettera in quattro buste ¦ A letter in four envelopes
+Scrivi una lettera a un'amica che lavora in un ufficio di un'altra città. Metti il foglio in una busta con scritto «per l'ufficio vendite, pagina 3 di 7». Quella busta va in una più grande, con la via e la città. Il corriere la infila in un sacco con l'etichetta della tappa di stanotte. A ogni tappa il sacco cambia, la busta con la città resta la stessa, e la lettera nessuno la apre.
+@ You write a letter to a friend who works in an office in another city. You put the sheet in an envelope marked "for the sales office, page 3 of 7". That envelope goes into a larger one, with the street and the city. The courier slips it into a sack with the label of tonight's stage. At every stage the sack changes, the envelope with the city stays the same, and nobody opens the letter.
+:::
+Ogni busta è compito di qualcuno, e ciascuno legge soltanto la propria. Chi trasporta i sacchi ignora che cosa siano le vendite. Chi scrive la lettera ignora per quali città passerà. Questo dividersi i compiti si chiama **stratificazione**, ed è la ragione per cui la rete ha potuto cambiare i cavi, le radio e i programmi senza mai ricominciare da capo.
+@ Every envelope is somebody's task, and each reads only their own. Whoever carries the sacks has no idea what sales are. Whoever writes the letter has no idea which cities it will pass through. This division of tasks is called **layering**, and it is the reason why the network has been able to change cables, radios and programs without ever starting from scratch.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una lettera è un foglio intero. Qui il messaggio si taglia, e i pezzi possono prendere strade diverse, arrivare in disordine o perdersi.
+@ A letter is a whole sheet. Here the message is cut, and the pieces can take different roads, arrive in disorder or get lost.
+- Le poste conservano le buste di carta. Le buste della rete sono byte in più davanti al messaggio, e occupano la linea quanto il resto.
+@ The post keeps paper envelopes. The envelopes of the network are extra bytes in front of the message, and occupy the line as much as the rest.
+
+# esperimento
+::: previsione Un byte da solo ¦ A single byte
+Le buste aggiungono in tutto $58$ byte. Un programma spedisce ogni lettera appena la digiti: un byte per volta, ciascuno nelle sue buste. Quale parte della linea trasporta davvero lettere?
+@ The envelopes add $58$ bytes in all. A program sends every letter as soon as you type it: one byte at a time, each in its envelopes. What share of the line really carries letters?
+( ) Circa il $98\%$
+@ About $98\%$
+( ) La metà
+@ Half
+(x) Meno del $2\%$
+@ Less than $2\%$
+( ) Il $58\%$
+@ $58\%$
+>>> esito
+$1/(1+58)\approx1{,}7\%$. Con un pezzo pieno da $1460$ byte la quota sale al $96\%$. Le buste costano sempre uguale, quindi conviene riempirle; e se si aspetta di riempirle le lettere arrivano in ritardo. È uno dei tanti compromessi della rete.
+@ $1/(1+58)\approx1.7\%$. With a full piece of $1460$ bytes the share goes up to $96\%$. The envelopes always cost the same, so it pays to fill them; and if we wait to fill them the letters arrive late. It is one of the many trade-offs of the network.
+:::
+::: laboratorio rete
+{"vista":"buste","massimo":1500,"passo":0,"scelte":[{"nome":"⟦mille byte¦a thousand bytes⟧","byte":1000},{"nome":"⟦un byte¦one byte⟧","byte":1},{"nome":"⟦un messaggio lungo¦a long message⟧","byte":5000}]}
+---
+Avvolgi il messaggio uno strato alla volta. Che cosa aggiunge ciascuno, e perché proprio quello? Poi muovi la lunghezza: a quale valore compare la seconda trama, e che cosa succede in quel punto alla quota utile?
+@ Wrap the message one layer at a time. What does each add, and why precisely that? Then move the length: at which value does the second frame appear, and what happens at that point to the useful share?
+:::
+Il salto è a $1461$ byte: un solo byte in più costa una trama intera, cinquantotto byte di buste. Un messaggio da un milione di byte parte in $685$ trame, e le buste ne aggiungono quasi quarantamila: il $4\%$.
+@ The jump is at $1461$ bytes: a single extra byte costs a whole frame, fifty-eight bytes of envelopes. A message of a million bytes leaves in $685$ frames, and the envelopes add almost forty thousand to it: $4\%$.
+
+# formalismo
+::: definizione Pacchetto, commutazione di pacchetto ¦ Packet, packet switching
+Un **pacchetto** è un pezzo di messaggio con un'intestazione che ne dice mittente e destinatario. In una rete a **commutazione di pacchetto** i nodi intermedi ricevono ogni pacchetto per intero, ne leggono l'intestazione, e lo rimandano verso la meta quando la linea giusta è libera.
+@ A **packet** is a piece of message with a header that states its sender and recipient. In a **packet-switched** network the intermediate nodes receive every packet whole, read its header, and send it on towards its goal when the right line is free.
+:::
+Le buste di Internet sono organizzate così.
+@ The envelopes of the Internet are organised like this.
+| Strato | Che cosa garantisce | Che cosa scrive sulla busta |
+@ | Layer | What it guarantees | What it writes on the envelope |
+|---|---|---|
+| **applicazione** | che i due programmi si capiscano | il messaggio: una pagina, una lettera |
+@ | **application** | that the two programs understand each other | the message: a page, a letter |
+| **trasporto**, TCP o UDP | la consegna al **programma** giusto, in ordine | le **porte** e il numero di sequenza |
+@ | **transport**, TCP or UDP | delivery to the right **program**, in order | the **ports** and the sequence number |
+| **rete**, IP | il viaggio fino al **computer** giusto | gli indirizzi dei due estremi |
+@ | **network**, IP | the journey to the right **computer** | the addresses of the two ends |
+| **collegamento**, Ethernet o Wi-Fi | il passaggio al **vicino** | gli indirizzi delle due schede e un controllo |
+@ | **link**, Ethernet or Wi-Fi | the handing over to the **neighbour** | the addresses of the two cards and a check |
+Ogni strato usa quello di sotto senza sapere come funziona, e offre un servizio a quello di sopra. Una pagina web viaggia uguale su una fibra e su una radio, perché cambia soltanto l'ultima busta.
+@ Every layer uses the one below without knowing how it works, and offers a service to the one above. A web page travels in the same way on a fibre and on a radio, because only the last envelope changes.
+::: lettura Quattro buste ¦ Four envelopes
+{{fig:matrioska}}
+---
+$$\parte{c}{14}+\parte{r}{20}+\parte{t}{20}+\parte{m}{1000}+\parte{c}{4}=1058\;\text{byte}$$
+[m] $1000$ : il messaggio, che nessuno lungo la strada ha bisogno di leggere
+@ the message, which nobody along the way needs to read
+[t] $20$ : trasporto: porta di partenza e di arrivo, numero di sequenza, conferma
+@ transport: source and destination ports, sequence number, acknowledgement
+[r] $20$ : rete: indirizzi di chi manda e di chi riceve, uguali per tutto il viaggio
+@ network: addresses of sender and receiver, the same for the whole journey
+[c] $14+4$ : collegamento: indirizzi delle due schede vicine davanti e un controllo in coda, rifatti a ogni tratto
+@ link: addresses of the two neighbouring cards in front and a check at the tail, redone at every hop
+:::
+**Quanto dura un viaggio.** Su ogni tratto un pacchetto paga due tempi diversi. Il tempo di **trasmissione**, $L/R$, serve a spingere gli $L$ bit sulla linea che ne porta $R$ al secondo. Il tempo di **propagazione**, $d/v$, serve al primo bit per percorrere la distanza $d$ alla velocità $v$, che nella fibra è circa $200\,000$ km al secondo. A questi si aggiungono le code nei nodi affollati.
+@ **How long a journey lasts.** On every hop a packet pays two different times. The **transmission** time, $L/R$, serves to push the $L$ bits onto the line that carries $R$ of them per second. The **propagation** time, $d/v$, serves the first bit to travel the distance $d$ at speed $v$, which in fibre is about $200\,000$ km per second. To these are added the queues in crowded nodes.
+::: legge Pacchetti attraverso più tratti ¦ Packets across several hops
+Un messaggio diviso in $k$ pacchetti da $L$ bit attraversa $n$ tratti uguali, ciascuno con velocità $R$, ritardo $p$ e nessuna coda, in un tempo
+@ A message divided into $k$ packets of $L$ bits crosses $n$ equal hops, each with rate $R$, delay $p$ and no queue, in a time
+$$T=(n+k-1)\,\frac LR+n\,p.$$
+:::
+::: approfondimento Due lettere ¦ Two letters
+La sera del 29 ottobre 1969, all'università della California a Los Angeles, uno studente di nome Charley Kline provò a collegarsi a un computer di Stanford, a cinquecento chilometri. Doveva scrivere «login». Al telefono confermarono la «l», poi la «o», e alla «g» il computer lontano si bloccò. Il primo messaggio di quella che sarebbe diventata Internet fu «lo». Un'ora dopo funzionò. L'idea di tagliare i messaggi era stata trovata indipendentemente da Paul Baran, che cercava una rete capace di sopravvivere alla distruzione di molti nodi, e da Donald Davies, nel laboratorio di fisica inglese, che cercava di far usare lo stesso computer a tante persone. Fu Davies a chiamare i pezzi «pacchetti», una parola scelta perché facile da tradurre.
+@ On the evening of 29 October 1969, at the University of California in Los Angeles, a student named Charley Kline tried to connect to a computer in Stanford, five hundred kilometres away. He had to write "login". Over the telephone they confirmed the "l", then the "o", and at the "g" the distant computer crashed. The first message of what was to become the Internet was "lo". An hour later it worked. The idea of cutting messages had been found independently by Paul Baran, who was looking for a network able to survive the destruction of many nodes, and by Donald Davies, at the English physics laboratory, who was trying to let many people use the same computer. It was Davies who called the pieces "packets", a word chosen because it was easy to translate.
+:::
+
+# dimostrazione
+**Il tempo su più tratti.** Il primo pacchetto deve essere ricevuto per intero prima di ripartire, quindi su ogni tratto paga $\tfrac LR+p$: arriva a $n\big(\tfrac LR+p\big)$. Gli altri lo seguono a distanza. Tutte le linee hanno la stessa velocità, e quando un pacchetto è pronto a ripartire il precedente ha appena liberato la linea: all'arrivo escono uno ogni $\tfrac LR$. L'ultimo arriva $(k-1)\tfrac LR$ dopo il primo. $\square$
+@ **The time over several hops.** The first packet must be received whole before leaving again, hence on every hop it pays $\tfrac LR+p$: it arrives at $n\big(\tfrac LR+p\big)$. The others follow it at a distance. All the lines have the same rate, and when a packet is ready to leave the previous one has just freed the line: at the arrival they come out one every $\tfrac LR$. The last arrives $(k-1)\tfrac LR$ after the first. $\square$
+**Perché tagliare conviene.** Un messaggio di $M$ bit in un pezzo solo richiede $n\tfrac MR+np$. Diviso in $k$ pezzi, con $L=\tfrac Mk$, richiede $\big(1+\tfrac{n-1}k\big)\tfrac MR+np$. Al crescere di $k$ il primo termine scende verso $\tfrac MR$, come se i nodi intermedi fossero scomparsi: tutti i tratti lavorano insieme. $\square$
+@ **Why cutting pays.** A message of $M$ bits in a single piece requires $n\tfrac MR+np$. Divided into $k$ pieces, with $L=\tfrac Mk$, it requires $\big(1+\tfrac{n-1}k\big)\tfrac MR+np$. As $k$ grows the first term goes down towards $\tfrac MR$, as if the intermediate nodes had disappeared: all the hops work together. $\square$
+
+# esempi
+::: esempio Da Milano a New York ¦ From Milan to New York
+Un cavo di $6500$ km unisce le due città, a $100$ Mbit/s per chi lo usa. Quanto impiega un pacchetto di $1500$ byte? E un file da $10$ MB? Che cosa cambia con una linea dieci volte più veloce?
+@ A cable of $6500$ km joins the two cities, at $100$ Mbit/s for the user. How long does a packet of $1500$ bytes take? And a $10$ MB file? What changes with a line ten times faster?
+**Un pacchetto.** Trasmissione: $12\,000/10^8=0{,}12$ ms. Propagazione: $6500/200\,000=32{,}5$ ms. Quasi tutto è distanza.
+@ **One packet.** Transmission: $12\,000/10^8=0.12$ ms. Propagation: $6500/200\,000=32.5$ ms. Almost all is distance.
+**Il file.** $8\cdot10^7/10^8=0{,}8$ s, più $32{,}5$ ms. Quasi tutto è trasmissione.
+@ **The file.** $8\cdot10^7/10^8=0.8$ s, plus $32.5$ ms. Almost all is transmission.
+**Dieci volte più veloce.** Il file scende a $0{,}11$ s, il pacchetto resta a $32{,}5$ ms. La velocità della luce è l'unico limite che nessun contratto migliora.
+@ **Ten times faster.** The file goes down to $0.11$ s, the packet stays at $32.5$ ms. The speed of light is the only limit that no contract improves.
+:::
+::: esempio Dividersi una linea ¦ Sharing a line
+Su una linea da $10$ Mbit/s ogni utente, quando è attivo, chiede $1$ Mbit/s, ed è attivo il $10\%$ del tempo. Con fili riservati se ne servono dieci. Quanti con i pacchetti?
+@ On a $10$ Mbit/s line every user, when active, asks for $1$ Mbit/s, and is active $10\%$ of the time. With reserved wires ten are served. How many with packets?
+**Con $35$ utenti.** La linea si riempie soltanto se ne sono attivi insieme più di dieci. Con attività indipendenti è una legge binomiale, e la probabilità è circa $0{,}0004$: quattro volte su diecimila.
+@ **With $35$ users.** The line fills only if more than ten are active together. With independent activities it is a binomial distribution, and the probability is about $0.0004$: four times in ten thousand.
+**Il guadagno.** Tre volte e mezzo più utenti sulla stessa linea, in cambio di rare attese. Quando la linea si riempie i pacchetti si mettono in coda, e nessuno viene cacciato.
+@ **The gain.** Three and a half times more users on the same line, in exchange for rare waits. When the line fills the packets queue, and nobody is turned away.
+:::
+Il programma avvolge e svolge davvero un messaggio, controlla che un errore venga scoperto, poi verifica i conti dei due esempi.
+@ The program really wraps and unwraps a message, checks that an error is discovered, then verifies the calculations of the two examples.
+```python Avvolgere, svolgere, contare ¦ Wrapping, unwrapping, counting
+import struct
+import zlib
+from math import comb
+
+def ⟦avvolgi¦wrap⟧(⟦messaggio¦message⟧, ⟦porte, indirizzi, schede¦ports, addresses, cards⟧, n):
+    ⟦segmento¦segment⟧ = struct.pack(">HHI12x", *⟦porte¦ports⟧, n) + ⟦messaggio¦message⟧
+    ⟦pacchetto¦packet⟧ = struct.pack(">12x4s4s", *⟦indirizzi¦addresses⟧) + ⟦segmento¦segment⟧
+    ⟦trama¦frame⟧ = struct.pack(">6s6s2x", *⟦schede¦cards⟧) + ⟦pacchetto¦packet⟧
+    return ⟦trama¦frame⟧ + struct.pack(">I", zlib.crc32(⟦trama¦frame⟧))
+
+def ⟦svolgi¦unwrap⟧(⟦trama¦frame⟧):
+    if zlib.crc32(⟦trama¦frame⟧[:-4]) != struct.unpack(">I", ⟦trama¦frame⟧[-4:])[0]:
+        return "⟦rovinata¦damaged⟧"
+    ⟦pacchetto¦packet⟧ = ⟦trama¦frame⟧[14:-4]
+    ⟦segmento¦segment⟧ = ⟦pacchetto¦packet⟧[20:]
+    ⟦porta¦port⟧ = struct.unpack(">H", ⟦segmento¦segment⟧[2:4])[0]
+    return ".".join(map(str, ⟦pacchetto¦packet⟧[16:20])), ⟦porta¦port⟧, ⟦segmento¦segment⟧[20:].decode()
+
+t = ⟦avvolgi¦wrap⟧("⟦ciao¦hello⟧".encode(), (50000, 80), (bytes([10, 0, 0, 7]), bytes([203, 0, 113, 34])), (b"\1" * 6, b"\2" * 6), 1)
+print(len(t), ⟦svolgi¦unwrap⟧(t))
+print(⟦svolgi¦unwrap⟧(t[:40] + bytes([t[40] ^ 1]) + t[41:]))
+
+T = lambda n, k, M, R, p: (n + k - 1) * M / k / R + n * p
+print([round(T(4, k, 8e6, 1e8, 0.005), 3) for k in (1, 10, 100, 1000)])
+print(round(sum(comb(35, i) * 0.1**i * 0.9 ** (35 - i) for i in range(11, 36)), 5))
+>>> uscita
+⟦62 ('203.0.113.34', 80, 'ciao')¦63 ('203.0.113.34', 80, 'hello')⟧
+⟦rovinata¦damaged⟧
+[0.34, 0.124, 0.102, 0.1]
+0.00042
+```
+La seconda riga mostra a che cosa serve la coda: basta un bit cambiato e la trama viene scartata. La terza segue un megabyte attraverso quattro tratti: tagliandolo in mille pezzi il tempo cala da un terzo di secondo a un decimo.
+@ The second line shows what the tail is for: one changed bit is enough and the frame is discarded. The third follows one megabyte across four hops: cutting it into a thousand pieces the time falls from a third of a second to a tenth.
+
+# errori
+::: errore Confondere velocità e ritardo ¦ Confusing speed and delay
+Una linea «veloce» porta molti bit al secondo. Il ritardo dice quanto impiega il primo ad arrivare. Un camion pieno di dischi ha una velocità enorme e un ritardo di giorni; per una telefonata servono pochi bit e un ritardo piccolissimo.
+@ A "fast" line carries many bits per second. The delay says how long the first takes to arrive. A lorry full of disks has an enormous rate and a delay of days; a phone call needs few bits and a very small delay.
+:::
+::: errore Confondere bit e byte al secondo ¦ Confusing bits and bytes per second
+Le linee si vendono in megabit, i programmi mostrano megabyte. Cento megabit al secondo sono al più dodici megabyte e mezzo, buste comprese.
+@ Lines are sold in megabits, programs show megabytes. A hundred megabits per second are at most twelve and a half megabytes, envelopes included.
+:::
+::: errore Credere che la rete garantisca la consegna ¦ Believing that the network guarantees delivery
+Lo strato di rete fa del suo meglio: se un nodo è pieno butta il pacchetto, in silenzio. Chi vuole la certezza la costruisce agli estremi, con conferme e ripetizioni: è il tema della terza lezione.
+@ The network layer does its best: if a node is full it throws the packet away, in silence. Whoever wants certainty builds it at the ends, with acknowledgements and repetitions: it is the theme of the third lesson.
+:::
+
+# esercizi
+::: esercizio Contare le trame ¦ Counting the frames [base]
+Con buste per $58$ byte e al più $1460$ byte di messaggio per trama, quante trame servono per $5000$ byte? Quanti byte passano sul filo? Quale quota è utile?
+@ With envelopes of $58$ bytes and at most $1460$ bytes of message per frame, how many frames are needed for $5000$ bytes? How many bytes pass on the wire? What share is useful?
+>>> soluzione
+**Le trame.** $5000/1460\approx3{,}4$: quattro, l'ultima con $5000-3\cdot1460=620$ byte.
+@ **The frames.** $5000/1460\approx3.4$: four, the last with $5000-3\cdot1460=620$ bytes.
+---
+**Il filo.** $5000+4\cdot58=5232$ byte, e $5000/5232\approx95{,}6\%$.
+@ **The wire.** $5000+4\cdot58=5232$ bytes, and $5000/5232\approx95.6\%$.
+:::
+::: esercizio Due tempi ¦ Two times [base]
+Un satellite geostazionario sta a $36\,000$ km, e il segnale viaggia a $300\,000$ km/s. Quanto impiega un pacchetto a salire e scendere? E una domanda con risposta? Una linea più veloce aiuterebbe in una telefonata?
+@ A geostationary satellite is at $36\,000$ km, and the signal travels at $300\,000$ km/s. How long does a packet take to go up and down? And a question with an answer? Would a faster line help in a phone call?
+>>> soluzione
+**Su e giù.** $72\,000/300\,000=0{,}24$ s.
+@ **Up and down.** $72\,000/300\,000=0.24$ s.
+---
+**Domanda e risposta.** $0{,}48$ s.
+@ **Question and answer.** $0.48$ s.
+---
+**La linea.** Una voce occupa poche decine di kilobit al secondo: il ritardo è tutto distanza, e la velocità non lo tocca. I satelliti a $550$ km lo riducono di sessantacinque volte.
+@ **The line.** A voice takes a few tens of kilobits per second: the delay is all distance, and speed does not touch it. Satellites at $550$ km reduce it sixty-five times.
+:::
+::: esercizio Tagliare quanto basta ¦ Cutting just enough [medio]
+Un messaggio di $10^6$ bit attraversa $5$ tratti da $10^7$ bit/s, senza ritardi. Quanto dura intero? E in $100$ pezzi? Con $k$ pezzi, ognuno con $400$ bit di buste, scrivi il tempo e trova il $k$ migliore.
+@ A message of $10^6$ bits crosses $5$ hops of $10^7$ bit/s, without delays. How long does it take whole? And in $100$ pieces? With $k$ pieces, each with $400$ bits of envelopes, write the time and find the best $k$.
+>>> soluzione
+**Intero e in cento.** $5\cdot0{,}1=0{,}5$ s. $(5+99)\cdot0{,}001=0{,}104$ s.
+@ **Whole and in a hundred.** $5\cdot0.1=0.5$ s. $(5+99)\cdot0.001=0.104$ s.
+---
+**Con le buste.** $T(k)=(k+4)\dfrac{10^6/k+400}{10^7}$. Sviluppando, il numeratore è $10^6+1600+400k+\dfrac{4\cdot10^6}k$.
+@ **With the envelopes.** $T(k)=(k+4)\dfrac{10^6/k+400}{10^7}$. Expanding, the numerator is $10^6+1600+400k+\dfrac{4\cdot10^6}k$.
+---
+**Il migliore.** Il minimo è dove $400=4\cdot10^6/k^2$, cioè $k=100$. Con pezzi troppo piccoli vincono le buste, con pezzi troppo grandi l'attesa nei nodi.
+@ **The best.** The minimum is where $400=4\cdot10^6/k^2$, that is $k=100$. With pieces too small the envelopes win, with pieces too large the wait in the nodes.
+:::
+::: esercizio Quale busta legge chi ¦ Who reads which envelope [medio]
+Un messaggio va dal tuo computer a un server attraverso due router. Quante volte viene rifatta la busta di collegamento? Quante quella di rete e quella di trasporto? Che cosa succede se un router vuole sapere a quale programma è diretto il messaggio?
+@ A message goes from your computer to a server through two routers. How many times is the link envelope redone? How many the network one and the transport one? What happens if a router wants to know for which program the message is meant?
+>>> soluzione
+**Collegamento.** Tre tratti: tre buste diverse.
+@ **Link.** Three hops: three different envelopes.
+---
+**Rete e trasporto.** Una sola ciascuna, preparata dal tuo computer e letta fino in fondo dal server. I router ritoccano soltanto un contatore nella busta di rete, che scende di uno a ogni tratto.
+@ **Network and transport.** Only one each, prepared by your computer and read to the end by the server. The routers touch up only a counter in the network envelope, which goes down by one at every hop.
+---
+**Il curioso.** Può aprire una busta che spetta ad altri: lo fanno i filtri di sicurezza e i router di casa. Funziona finché il formato della busta interna resta quello previsto, e per questo rende la rete più rigida.
+@ **The curious one.** It can open an envelope meant for others: security filters and home routers do so. It works as long as the format of the inner envelope stays the expected one, and for this reason it makes the network more rigid.
+:::
+::: esercizio Il tratto più lento ¦ The slowest hop [avanzato]
+Un messaggio di $k$ pacchetti attraversa tratti con velocità diverse $R_1,\dots,R_n$, senza ritardi di propagazione. Dimostra che il tempo totale è $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. Che cosa conviene migliorare per un file lungo?
+@ A message of $k$ packets crosses hops with different rates $R_1,\dots,R_n$, without propagation delays. Prove that the total time is $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. What should be improved for a long file?
+>>> soluzione
+**Il primo.** Trova sempre la via libera, e impiega $\sum_i\tfrac L{R_i}$.
+@ **The first.** It never finds queues: it takes $\sum_i\tfrac L{R_i}$.
+---
+**L'uscita dal tratto più lento.** Sia $m$ il primo tratto con la velocità minima. Prima di lui i pacchetti arrivano più fitti di quanto riesca a smaltirli, e quindi li trasmette uno dopo l'altro, uno ogni $\tfrac L{R_{\min}}$.
+@ **The exit from the slowest hop.** Let $m$ be the first hop with the minimum rate. Before it the packets arrive closer together than it can dispose of, and hence it transmits them one after another, one every $\tfrac L{R_{\min}}$.
+---
+**Dopo.** I tratti seguenti sono almeno altrettanto veloci: ogni pacchetto trova la linea libera, e la distanza fra i pacchetti resta $\tfrac L{R_{\min}}$ fino all'arrivo. L'ultimo segue il primo di $(k-1)\tfrac L{R_{\min}}$. $\square$
+@ **After.** The following hops are at least as fast: every packet finds the line free, and the distance between packets stays $\tfrac L{R_{\min}}$ until the arrival. The last follows the first by $(k-1)\tfrac L{R_{\min}}$. $\square$
+---
+**Che cosa migliorare.** Con $k$ grande conta soltanto il tratto più lento, il **collo di bottiglia**. Accelerare gli altri è inutile.
+@ **What to improve.** With $k$ large only the slowest hop counts, the **bottleneck**. Speeding up the others is useless.
+:::
+
+# domande
+::: domanda Il compito della porta ¦ The job of the port
+Sullo stesso computer girano un server web e uno di posta. Chi decide a quale dei due va un pacchetto in arrivo?
+@ On the same computer a web server and a mail server are running. Who decides which of the two an incoming packet goes to?
+( ) L'indirizzo di rete. | È lo stesso per tutti i programmi di quel computer.
+@ The network address. | It is the same for all the programs of that computer.
+(x) Il numero di porta nella busta di trasporto. | L'indirizzo trova il computer, la porta il programma.
+@ The port number in the transport envelope. | The address finds the computer, the port the program.
+( ) L'indirizzo della scheda. | Serve per il passaggio fra due vicini.
+@ The address of the card. | It serves for handing over between two neighbours.
+:::
+::: domanda Una linea più veloce ¦ A faster line
+Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta uguale?
+@ The rate of a line between two distant cities is doubled. What stays the same?
+( ) Il numero di pacchetti al secondo. | Raddoppia.
+@ The number of packets per second. | It doubles.
+( ) Il tempo per spedire un film. | È quasi tutto trasmissione, e si dimezza.
+@ The time to send a film. | It is almost all transmission, and it is halved.
+(x) Il tempo impiegato dal primo bit ad arrivare. | Dipende dalla distanza e dalla velocità del segnale.
+@ The time taken by the first bit to arrive. | It depends on the distance and on the speed of the signal.
+:::
+::: domanda A che servono gli strati ¦ What layers are for
+Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
+@ A network replaces its cables with a radio. Which programs must be rewritten?
+( ) Tutti, perché i dati viaggiano in modo diverso. | Il viaggio è nascosto dagli strati inferiori.
+@ All of them, because the data travel in a different way. | The journey is hidden by the lower layers.
+(x) Nessuno: cambia lo strato di collegamento. | Quelli di sopra continuano a chiedergli lo stesso servizio.
+@ None: the link layer changes. | Those above go on asking it for the same service.
+( ) Soltanto quelli che usano molta banda. | Anche loro vedono lo stesso strato di trasporto.
+@ Only those that use a lot of bandwidth. | They too see the same transport layer.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- I messaggi si tagliano in pacchetti, e i pacchetti di tutti si dividono le stesse linee.
+@ Messages are cut into packets, and everybody's packets share the same lines.
+- Quattro strati, quattro buste: programma, computer, vicino, e in mezzo il messaggio.
+@ Four layers, four envelopes: program, computer, neighbour, and in the middle the message.
+- Trasmissione $L/R$ e propagazione $d/v$ sono due tempi diversi.
+@ Transmission $L/R$ and propagation $d/v$ are two different times.
+- Per un file lungo conta il tratto più lento.
+@ For a long file the slowest hop counts.
+:::
+**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [Dal comando al programma](unit:sistemi-operativi-4).
+@ **Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [From the command to the program](unit:sistemi-operativi-4).
+**Dopo questa lezione**: [La strada di un pacchetto](unit:reti-2).
+@ **After this lesson**: [The route of a packet](unit:reti-2).
+**Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, capitolo 1.
+@ **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, chapter 1.

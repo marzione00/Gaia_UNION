@@ -13,6 +13,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from bilingue import componi, lato
@@ -105,21 +106,57 @@ def controlla(sorgente):
     return not diverse and not avvisi
 
 
+PROGRAMMA = re.compile(r'(```(python|cpp|asm|sql) [^\n]*\n)((?:(?!```).)*?)>>> uscita\n(?:(?!```).)*?```', re.S)
+
+
+def compila(programma):
+    """Compila un programma in C++ e restituisce ciò che stampa."""
+    with tempfile.TemporaryDirectory() as d:
+        file = Path(d) / 'p.cpp'
+        file.write_text(programma, encoding='utf8')
+        comandi = [['g++', '-std=c++17', '-Wall', '-Wextra', '-o', str(file.with_suffix('')), str(file)]]
+        comandi.append([str(file.with_suffix(''))])
+        for comando in comandi:
+            esito = subprocess.run(comando, capture_output=True, text=True)
+            if esito.returncode or esito.stderr:
+                sys.exit(esito.stderr)
+        return esito.stdout
+
+
+def stampe(lingua, programmi):
+    """Ciò che stampano i programmi di una lezione in un linguaggio; quelli in SQL lavorano sulla stessa base."""
+    if lingua == 'python':
+        comandi = [([sys.executable, '-c', p], None) for p in programmi]
+    elif lingua == 'cpp':
+        return [compila(p) for p in programmi]
+    else:
+        qui = Path(__file__).parent
+        comando = (
+            ['node', str(qui / 'esegui_asm.mjs')] if lingua == 'asm' else [sys.executable, str(qui / 'esegui_sql.py')]
+        )
+        comandi = [(comando, json.dumps(programmi))]
+    fuori = []
+    for comando, entra in comandi:
+        esito = subprocess.run(comando, input=entra, capture_output=True, text=True)
+        if esito.returncode:
+            sys.exit(esito.stderr)
+        fuori += [esito.stdout] if lingua == 'python' else json.loads(esito.stdout)
+    return fuori
+
+
 def uscite(sorgente):
-    """Mette dopo «>>> uscita» ciò che ogni programma Python stampa davvero, nelle due lingue."""
-
-    def esegui(m):
-        stampe = []
-        for lingua in (0, 1):
-            esito = subprocess.run([sys.executable, '-c', lato(m.group(2), lingua)], capture_output=True, text=True)
-            if esito.returncode:
-                sys.exit(f'{sorgente.stem}: {esito.stderr}')
-            stampe.append(esito.stdout.rstrip().split('\n'))
-        righe = [a if a == b else f'⟦{a}¦{b}⟧' for a, b in zip(*stampe, strict=True)]
-        return m.group(1) + m.group(2) + '>>> uscita\n' + '\n'.join(righe) + '\n```'
-
+    """Mette dopo «>>> uscita» ciò che ogni programma stampa davvero, nelle due lingue."""
     testo = leggi(sorgente)
-    nuovo = re.sub(r'(```python [^\n]*\n)((?:(?!```).)*?)>>> uscita\n(?:(?!```).)*?```', esegui, testo, flags=re.S)
+    trovati = [m.groups() for m in PROGRAMMA.finditer(testo)]
+    pronte = {}
+    for linguaggio in {g[1] for g in trovati}:
+        miei = [k for k, g in enumerate(trovati) if g[1] == linguaggio]
+        per_lingua = [stampe(linguaggio, [lato(trovati[k][2], lingua) for k in miei]) for lingua in (0, 1)]
+        for k, a, b in zip(miei, *per_lingua, strict=True):
+            righe = zip(a.rstrip().split('\n'), b.rstrip().split('\n'), strict=True)
+            pronte[k] = '\n'.join(x if x == y else f'⟦{x}¦{y}⟧' for x, y in righe)
+    ordine = iter(range(len(trovati)))
+    nuovo = PROGRAMMA.sub(lambda m: f'{m[1]}{m[3]}>>> uscita\n{pronte[next(ordine)]}\n```', testo)
     if nuovo != testo:
         sorgente.write_text(nuovo, encoding='utf8')
         print(f'{sorgente.stem}: uscite aggiornate')
