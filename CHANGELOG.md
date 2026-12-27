@@ -1,3 +1,12 @@
+# 3.13.0: statistica
+
+- Cogitastra, la galassia dei dati e dell'intelligenza artificiale, apre il suo primo settore, «Statistica»: sette stazioni nuove, dai riassunti di un gruppo di dati alle serie temporali, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.
+- Sette laboratori nuovi, con ventisette strumenti. «Dati» sposta un punto e mostra chi se ne accorge fra media e mediana, cambia la larghezza delle classi, accosta scatole con i baffi, svela quattro nuvole con gli stessi riassunti. «Stime» mette in gara ricette diverse per la stessa quantità, cerca la cima di una verosimiglianza, aggiorna un'idea di partenza.
+- «Intervalli» getta cento reti e conta quelle che prendono il valore vero, ripara gli intervalli delle quote, ripesca un campione da se stesso, riunisce più studi. «Verifica» rimescola le etichette di due gruppi, disegna falsi allarmi ed effetti mancati, cerca le caselle che pesano in una tabella, prova cento ipotesi insieme.
+- «Regressione» apre il ventaglio delle rette possibili, separa la fascia della media da quella di un dato nuovo, tiene ferma una causa, toglie un punto e misura quanto contava. «Varianza» avvicina e allontana gruppi, combina due fattori, sostituisce i numeri con i loro posti. «Serie» scompone una serie in tendenza, stagione e resto, ne misura la memoria, prevede un pezzo alla volta, fa vagare due passeggiate finché sembrano legate.
+- I dati sono in gran parte veri: le attese del geyser Old Faithful, i quattro gruppi di Anscombe, il Titanic, i piselli di Mendel, i denti delle cavie, il peso di trenta piante, il gas nel Regno Unito, i passeggeri aerei degli anni cinquanta.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova; ogni programma stampato è stato eseguito. Le leggi di Student, chi quadro ed $F$ sono confrontate con integrali calcolati a parte, le ricette con simulazioni.
+
 # 3.12.0: ingegneria del software
 
 - Logimachina è completa: il quarto e ultimo settore, «Software», ha quattro stazioni, dagli oggetti alla progettazione, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta. La galassia dell'informatica arriva così a ventidue stazioni e ottantotto lezioni.
