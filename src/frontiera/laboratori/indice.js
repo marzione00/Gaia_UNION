@@ -595,6 +595,98 @@ export const LABORATORI = {
         ],
         apri: () => import('./serie.js')
     },
+    validazione: {
+        nome: 'Validazione',
+        galassia: 'dati',
+        stazione: 'impostazione-e-validazione',
+        testo: 'Piega una curva finché impara a memoria, dividi l’errore in tre pezzi, fai ruotare le parti, scopri una risposta che trapela.',
+        banco: [
+            ['Quanto si piega', 'impostazione-e-validazione-1'],
+            ['Tre pezzi di errore', 'impostazione-e-validazione-2'],
+            ['Parti a rotazione', 'impostazione-e-validazione-3'],
+            ['La risposta trapela', 'impostazione-e-validazione-4']
+        ],
+        apri: () => import('./validazione.js')
+    },
+    classifica: {
+        nome: 'Classificazione',
+        galassia: 'dati',
+        stazione: 'classificazione',
+        testo: 'Fai votare i vicini, adatta una probabilità, sposta una soglia fra due errori, leggi duecento cifre scritte a mano.',
+        banco: [
+            ['Il voto dei vicini', 'classificazione-1'],
+            ['Una probabilità', 'classificazione-2'],
+            ['La soglia', 'classificazione-3'],
+            ['Dieci cifre', 'classificazione-4']
+        ],
+        apri: () => import('./classifica.js')
+    },
+    alberi: {
+        nome: 'Alberi ed ensemble',
+        galassia: 'dati',
+        stazione: 'alberi-ed-ensemble',
+        testo: 'Scegli una domanda, fai crescere un albero, chiedi il parere a cento, correggi gli errori uno strato alla volta.',
+        banco: [
+            ['Un taglio', 'alberi-ed-ensemble-2'],
+            ['Un albero', 'alberi-ed-ensemble-1'],
+            ['Una foresta', 'alberi-ed-ensemble-3'],
+            ['Correzioni in fila', 'alberi-ed-ensemble-4']
+        ],
+        apri: () => import('./alberi.js')
+    },
+    margine: {
+        nome: 'Margini e kernel',
+        galassia: 'dati',
+        stazione: 'metodi-kernel',
+        testo: 'Allarga la strada fra due classi, solleva i punti per separarli, scegli quanti errori ammettere, prevedi con un’incertezza.',
+        banco: [
+            ['La strada', 'metodi-kernel-1'],
+            ['La salita', 'metodi-kernel-2'],
+            ['Errori ammessi', 'metodi-kernel-3'],
+            ['Previsioni incerte', 'metodi-kernel-4']
+        ],
+        apri: () => import('./margine.js')
+    },
+    raggruppa: {
+        nome: 'Raggruppamento',
+        galassia: 'dati',
+        stazione: 'raggruppamento',
+        testo: 'Sposta i centri finché si fermano, sovrapponi campane, taglia un albero di fusioni, segui le zone fitte, conta i gruppi veri.',
+        banco: [
+            ['I centri', 'raggruppamento-1'],
+            ['Il miscuglio', 'raggruppamento-2'],
+            ['Le fusioni', 'raggruppamento-3'],
+            ['Le zone fitte', 'raggruppamento-3', 'densita'],
+            ['Quanti gruppi', 'raggruppamento-4']
+        ],
+        apri: () => import('./raggruppa.js')
+    },
+    componenti: {
+        nome: 'Componenti principali',
+        galassia: 'dati',
+        stazione: 'analisi-delle-componenti-principali',
+        testo: 'Cerca la direzione più larga, disegna una mappa di vini, rifai una cifra con pochi numeri, stendi una nuvola arrotolata.',
+        banco: [
+            ['L’ombra', 'analisi-delle-componenti-principali-1'],
+            ['La mappa dei vini', 'analisi-delle-componenti-principali-3'],
+            ['Rifare una cifra', 'analisi-delle-componenti-principali-2'],
+            ['Una nuvola arrotolata', 'analisi-delle-componenti-principali-4']
+        ],
+        apri: () => import('./componenti.js')
+    },
+    indizi: {
+        nome: 'Indizi e credenze',
+        galassia: 'dati',
+        stazione: 'reti-bayesiane',
+        testo: 'Accendi un indizio e guarda cambiare le altre probabilità, segui i cammini aperti, estrai casi, scopri uno stato nascosto.',
+        banco: [
+            ['Una rete', 'reti-bayesiane-1'],
+            ['I cammini', 'reti-bayesiane-2'],
+            ['Rispondere estraendo', 'reti-bayesiane-3'],
+            ['Stati nascosti', 'reti-bayesiane-4']
+        ],
+        apri: () => import('./indizi.js')
+    },
     bloch: {
         nome: 'Sfera di Bloch',
         galassia: 'quantum',

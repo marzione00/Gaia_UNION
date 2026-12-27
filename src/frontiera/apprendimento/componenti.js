@@ -3,7 +3,7 @@
 import { generatore } from '../probabilita.js';
 import { media, somma } from '../statistica/descrivi.js';
 import { mescola } from '../statistica/estrai.js';
-import { scalare } from './classifica.js';
+import { distanza, scalare } from './classifica.js';
 
 /** Autovalori e autovettori di una matrice simmetrica con le rotazioni di Jacobi, dal più grande. Ogni autovettore ha positiva
  * la sua coordinata più lunga. */
@@ -98,4 +98,51 @@ export function dalCaso(X, { volte = 40, seme = 1, livello = 0.95 } = {}) {
         const v = prove.map(p => p[k]).sort((a, b) => a - b);
         return v[Math.min(volte - 1, Math.ceil(livello * volte) - 1)];
     });
+}
+/** Punti sparsi lungo una striscia arrotolata, dall'interno verso l'esterno, con un poco di rumore. */
+export function rotolo(n, rumore = 0.06, seme = 1, giri = 1.5) {
+    const r = generatore(seme);
+    return Array.from({ length: n }, (_, k) => {
+        const t = (k + r()) / n,
+            a = 2 * Math.PI * giri * Math.sqrt(0.06 + 0.94 * t),
+            raggio = 0.5 + a / (2 * Math.PI);
+        return [raggio * Math.cos(a), raggio * Math.sin(a)].map(v => v + rumore * (r() + r() + r() - 1.5) * 2);
+    });
+}
+/** Distende una nuvola: ogni punto è unito ai suoi `vicini`, la distanza fra due punti è la strada più corta lungo i fili, e da
+ * queste distanze si ricava un posto su una retta. Restituisce i fili e i posti, o null se la nuvola è in pezzi staccati. */
+export function distendi(P, vicini = 4) {
+    const n = P.length,
+        D = P.map((_, i) => P.map((__, j) => (i === j ? 0 : Infinity))),
+        fili = [];
+    P.forEach((p, i) =>
+        P.map((q, j) => [distanza(p, q), j])
+            .sort((a, b) => a[0] - b[0])
+            .slice(1, vicini + 1)
+            .forEach(([d, j]) => {
+                if (D[i][j] === Infinity) fili.push([i, j]);
+                D[i][j] = D[j][i] = d;
+            })
+    );
+    for (let k = 0; k < n; k++)
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) D[i][j] = Math.min(D[i][j], D[i][k] + D[k][j]);
+    if (D.flat().includes(Infinity)) return { fili, posti: null };
+    // dalle distanze ai prodotti scalari, togliendo due volte la media
+    const Q = D.map(r => r.map(d => d * d)),
+        righe = Q.map(media),
+        tutto = media(righe),
+        [primo] = assiDi(Q.map((r, i) => r.map((v, j) => (righe[i] + righe[j] - v - tutto) / 2)));
+    return { fili, posti: primo.asse.map(v => v * Math.sqrt(primo.valore)) };
+}
+/** Quanto due ordini coincidono, da −1 a 1: la correlazione fra i posti in classifica. */
+export function ordineComune(a, b) {
+    const posti = v => {
+            const o = v.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]),
+                r = [];
+            o.forEach(([, i], k) => (r[i] = k));
+            return r;
+        },
+        [p, q] = [posti(a), posti(b)],
+        n = a.length;
+    return 1 - (6 * somma(p.map((v, i) => (v - q[i]) ** 2))) / (n * (n * n - 1));
 }

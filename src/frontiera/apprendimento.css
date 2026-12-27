@@ -1,0 +1,178 @@
+/* I laboratori sull'apprendimento automatico (3.14.0). Punti, quote e spezzate sono quelli di statistica.css; qui ci sono le
+ * zone dipinte, le strade, gli alberi e le reti. */
+.lab-piano .zona {
+    shape-rendering: crispedges;
+}
+.lab-piano .zona.uno {
+    fill: var(--t-uno);
+}
+.lab-piano .zona.due {
+    fill: var(--t-due);
+}
+.lab-piano .zona.tre {
+    fill: var(--t-tre);
+}
+.lab-piano .zona.quattro {
+    fill: var(--t-quattro);
+}
+.lab-piano .zona.cinque {
+    fill: var(--t-cinque);
+}
+.lab-apprendimento .nome-uno {
+    fill: var(--t-uno);
+}
+.lab-apprendimento .nome-due {
+    fill: var(--t-due);
+}
+.lab-apprendimento .nome-tre {
+    fill: var(--t-tre);
+}
+.lab-piano .curva-vera {
+    fill: none;
+    stroke: #aeb9cb;
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+}
+.lab-piano .media-curve {
+    fill: none;
+    stroke: var(--t-due);
+    stroke-width: 3;
+}
+.lab-apprendimento .migliore {
+    fill: none;
+}
+.lab-apprendimento .stecca {
+    fill: none;
+    opacity: 0.3;
+}
+.lab-piano .quota.spento {
+    fill: #4a5d82;
+}
+.lab-piano .quota.lieve {
+    opacity: 0.45;
+}
+.lab-piano .scarto-fuori {
+    stroke: var(--t-due);
+    stroke-width: 2;
+}
+/* vicini e cifre */
+.lab-piano .filo-voto {
+    stroke: #eef2f8;
+    stroke-width: 1;
+    opacity: 0.55;
+}
+.lab-piano .dato.votante {
+    stroke: #eef2f8;
+    stroke-width: 2.2;
+}
+.lab-piano .foglio-cifra {
+    fill: #0b1424;
+    stroke: #33476b;
+}
+.lab-piano .tono {
+    fill: #eef2f8;
+}
+.lab-piano text.tacca.scambio {
+    fill: #eef2f8;
+    font-weight: 600;
+}
+/* alberi */
+.lab-piano .meta-scelta {
+    fill: #9fe0bf1f;
+}
+.lab-piano .ramo {
+    stroke: #5d759f;
+    stroke-width: 1.4;
+}
+.lab-piano .ramo.vivo {
+    stroke: var(--t-tre);
+    stroke-width: 2.6;
+}
+.lab-piano .giunto {
+    fill: #5d759f;
+}
+.lab-piano .giunto.vivo {
+    fill: var(--t-tre);
+}
+.lab-piano text.domanda {
+    font-size: 11px;
+}
+.lab-piano text.domanda.viva {
+    fill: var(--t-tre);
+}
+.lab-piano .prossimo {
+    fill: none;
+    stroke: var(--t-due);
+    stroke-width: 2.4;
+}
+/* strade e somiglianze */
+.lab-piano .strada {
+    fill: #9fe0bf26;
+    stroke: #9fe0bf80;
+    stroke-width: 1.2;
+    stroke-dasharray: 5 4;
+}
+.lab-piano .quota.segnata {
+    stroke: #eef2f8;
+    stroke-width: 2;
+}
+.lab-piano .asta-attesa {
+    stroke: var(--t-due);
+    stroke-width: 3;
+}
+/* gruppi */
+.lab-piano .centro circle {
+    fill: #0b1424;
+    stroke: #eef2f8;
+    stroke-width: 2.4;
+}
+.lab-piano .centro path {
+    stroke: #eef2f8;
+    stroke-width: 2.4;
+}
+.lab-piano .centro.uno circle {
+    fill: #2a4f86;
+}
+.lab-piano .centro.due circle {
+    fill: #7a5316;
+}
+.lab-piano .centro.tre circle {
+    fill: #2f6b52;
+}
+.lab-piano .centro.quattro circle {
+    fill: #5f3a80;
+}
+.lab-piano .centro.cinque circle {
+    fill: #83392c;
+}
+.lab-piano .strada-centro {
+    fill: none;
+    stroke: #eef2f8;
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+}
+.lab-piano .vicinato {
+    fill: #9fe0bf26;
+    stroke: var(--t-tre);
+    stroke-width: 1.4;
+}
+.lab-piano .fusione {
+    fill: none;
+    stroke: #8093b5;
+    stroke-width: 1.8;
+}
+.lab-piano .fusione.uno {
+    stroke: var(--t-uno);
+}
+.lab-piano .fusione.due {
+    stroke: var(--t-due);
+}
+.lab-piano .fusione.tre {
+    stroke: var(--t-tre);
+}
+.lab-piano .fusione.quattro {
+    stroke: var(--t-quattro);
+}
+.lab-piano .fusione.cinque {
+    stroke: var(--t-cinque);
+}

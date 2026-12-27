@@ -465,3 +465,27 @@ test('stati nascosti: confronto con tutte le file possibili', () => {
     circa(H.finora[n - 1][1], H.tutti[n - 1][1], 1e-12);
     assert.deepEqual(H.strada, file.reduce((a, b) => (b.p > a.p ? b : a)).s);
 });
+test('una striscia arrotolata: la strada fra vicini ritrova l’ordine, l’ombra più lunga no', () => {
+    const P = A.rotolo(80, 0.05, 2),
+        vero = P.map((_, i) => i),
+        D = A.distendi(P, 5),
+        ombra = A.componenti(P).punteggi.map(s => s[0]);
+    assert.ok(Math.abs(A.ordineComune(D.posti, vero)) > 0.99);
+    assert.ok(Math.abs(A.ordineComune(ombra, vero)) < 0.8);
+    assert.equal(
+        A.distendi(
+            [
+                [0, 0],
+                [0, 1],
+                [1, 0],
+                [50, 50],
+                [50, 51],
+                [51, 50]
+            ],
+            2
+        ).posti,
+        null
+    );
+    assert.equal(A.ordineComune([1, 2, 3], [10, 20, 30]), 1);
+    assert.equal(A.ordineComune([1, 2, 3], [3, 2, 1]), -1);
+});

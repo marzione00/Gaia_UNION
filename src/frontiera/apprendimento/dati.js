@@ -169,6 +169,7 @@ export const CURVE = {
 };
 export function misure(curva, n, rumore, seme = 1, posti = null) {
     const r = generatore(seme),
-        x = posti ?? Array.from({ length: n }, () => r()).sort((a, b) => a - b);
+        // un posto a caso in ognuno degli n tratti uguali: sparsi, e senza grandi vuoti
+        x = posti ?? Array.from({ length: n }, (_, k) => (k + r()) / n);
     return { x, y: x.map(v => CURVE[curva](v) + estraiNormale(r, 0, rumore)) };
 }
