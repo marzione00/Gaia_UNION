@@ -1,0 +1,219 @@
+/* I laboratori di statistica (3.13.0): dati impilati, scatole, istogrammi, campane con le loro aree, fasce, barre di quote,
+ * serie. */
+.lab-statistica {
+    --t-uno: #8ab8ff;
+    --t-due: #f0b45c;
+    --t-tre: #9fe0bf;
+    --t-quattro: #d7a6ff;
+    --t-cinque: #ff9c8a;
+}
+.lab-statistica .lab-formula:empty {
+    display: none;
+}
+.lab-statistica .lab-piano.da-toccare {
+    cursor: crosshair;
+}
+.lab-statistica .lab-spunta {
+    display: block;
+    margin: 4px 0 12px;
+}
+.lab-piano .dato {
+    stroke: #0b1424;
+    stroke-width: 1.2;
+}
+.lab-piano :is(.dato.uno, .quota.uno) {
+    fill: var(--t-uno);
+}
+.lab-piano :is(.dato.due, .quota.due) {
+    fill: var(--t-due);
+}
+.lab-piano :is(.dato.tre, .quota.tre) {
+    fill: var(--t-tre);
+}
+.lab-piano :is(.dato.quattro, .quota.quattro) {
+    fill: var(--t-quattro);
+}
+.lab-piano :is(.dato.cinque, .quota.cinque) {
+    fill: var(--t-cinque);
+}
+.lab-piano .dato.forte {
+    fill: #eef2f8;
+    stroke: var(--t-due);
+    stroke-width: 2.4;
+}
+.lab-piano .dato.pallido {
+    opacity: 0.55;
+}
+.lab-piano .dato.spento {
+    fill: #33476b;
+}
+.lab-piano .perno-media {
+    fill: var(--t-due);
+}
+/* scatole */
+.lab-piano .baffo {
+    stroke: #aeb9cb;
+    stroke-width: 1.6;
+}
+.lab-piano .scatola {
+    fill: #8ab8ff2e;
+    stroke: #aeb9cb;
+    stroke-width: 1.6;
+}
+.lab-piano .mezzo {
+    stroke: var(--ok);
+    stroke-width: 3;
+}
+.lab-piano .isolato {
+    fill: none;
+    stroke: #aeb9cb;
+    stroke-width: 1.6;
+}
+/* modelli e verosimiglianza */
+.lab-piano .asta {
+    stroke: var(--t-uno);
+    stroke-width: 2.4;
+}
+.lab-piano .asta.interrotta {
+    stroke-dasharray: 3 3;
+    stroke: var(--t-quattro);
+}
+.lab-piano .tetto-modello {
+    stroke: var(--av);
+    stroke-width: 4;
+}
+.lab-piano .fascia-credibile {
+    fill: #9fe0bf24;
+}
+/* reti e studi */
+.lab-piano .rete-buona {
+    stroke: #6f93cc;
+    stroke-width: 1.7;
+}
+.lab-piano .rete-vuota {
+    stroke: var(--no);
+    stroke-width: 2.6;
+}
+.lab-piano .studio {
+    fill: var(--t-uno);
+}
+.lab-piano .rombo {
+    fill: var(--t-due);
+}
+.lab-piano :is(.baffo, .studio, text).spento {
+    opacity: 0.3;
+}
+/* verifiche */
+.lab-piano .media-uno {
+    stroke: var(--t-uno);
+    stroke-width: 2.4;
+}
+.lab-piano .media-due {
+    stroke: var(--t-due);
+    stroke-width: 2.4;
+}
+.lab-piano .area-potenza {
+    fill: #f0b45c42;
+}
+.lab-piano .area-errore {
+    fill: #ff9c8a8c;
+}
+.lab-piano text.tacca.chiara {
+    fill: #08111f;
+    font-weight: 700;
+}
+.lab-piano .quota.media-riga {
+    opacity: 0.72;
+}
+.lab-piano .ipotesi rect {
+    fill: #17233b;
+    stroke: #33476b;
+}
+.lab-piano .ipotesi text {
+    font:
+        700 13px Inter,
+        system-ui,
+        sans-serif;
+    fill: #08111f;
+}
+.lab-piano .ipotesi text.tacca {
+    font-weight: 400;
+    fill: #aeb9cb;
+}
+.lab-piano .ipotesi.giusta rect {
+    fill: var(--ok);
+    stroke: var(--ok);
+}
+.lab-piano .ipotesi.abbaglio rect {
+    fill: var(--no);
+    stroke: var(--no);
+}
+.lab-piano .ipotesi.sfuggita rect {
+    stroke: var(--ok);
+    stroke-width: 2;
+}
+/* regressione */
+.lab-piano .fascia-dato {
+    fill: #8ab8ff1c;
+}
+.lab-piano .fascia-media {
+    fill: #9fe0bf3d;
+}
+.lab-piano .stecca {
+    stroke: var(--t-uno);
+    stroke-width: 1;
+    opacity: 0.42;
+}
+.lab-piano .retta-gruppo {
+    stroke-width: 2.6;
+}
+.lab-piano .retta-gruppo.uno {
+    stroke: var(--t-uno);
+}
+.lab-piano .retta-gruppo.due {
+    stroke: var(--t-due);
+}
+.lab-piano .retta-senza {
+    stroke: var(--t-quattro);
+    stroke-width: 2.2;
+    stroke-dasharray: 7 5;
+}
+/* varianza */
+.lab-piano .media-gruppo {
+    stroke: #eef2f8;
+    stroke-width: 2.6;
+}
+.lab-piano .spezzata {
+    fill: none;
+    stroke-width: 2.6;
+}
+.lab-piano :is(.spezzata.uno, .filo-posto.uno) {
+    stroke: var(--t-uno);
+}
+.lab-piano :is(.spezzata.due, .filo-posto.due) {
+    stroke: var(--t-due);
+}
+.lab-piano .spezzata.tre {
+    stroke: var(--t-tre);
+}
+.lab-piano .filo-posto {
+    stroke-width: 1.3;
+    opacity: 0.65;
+}
+/* serie */
+.lab-piano .asticella {
+    stroke: #5d759f;
+    stroke-width: 4;
+}
+.lab-piano .asticella.forte {
+    stroke: var(--t-due);
+}
+.lab-piano .fascia-futuro {
+    fill: #9fe0bf14;
+}
+.lab-piano .futuro {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2.4;
+    stroke-dasharray: 6 4;
+}
