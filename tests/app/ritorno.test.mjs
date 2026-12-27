@@ -5,8 +5,10 @@ import assert from 'node:assert/strict';
 import { KEYS, buttonKey } from '../../src/navigation/tasti.js';
 import { connect } from '../../src/app/core/context.js';
 import { CRUISER_NAME } from '../../src/app/core/names.js';
-import { WORLD_SCENES } from '../../src/app/core/state.js';
+import { state, WORLD_SCENES } from '../../src/app/core/state.js';
+import { atEntrance, markEntrance, reopenEntrance } from '../../src/app/navigation/entrance.js';
 import { backName } from '../../src/app/navigation/history.js';
+import { fixture } from '../aiuti/atlas-fixture.mjs';
 import { compatto, sorgente } from '../aiuti/sorgenti.mjs';
 
 const app = sorgente('src/app');
@@ -112,4 +114,50 @@ test('ritorno: ogni pagina torna alla vista da cui è stata aperta, la nave e la
     assert.equal(backName({ scene: 'surface', flight: {} }), 'Volo');
     assert.equal(backName({ scene: 'system', cruise: true }), CRUISER_NAME);
     for (const [, what] of KEYS.pagina) for (const r of FORBIDDEN) assert.ok(!r.test(what), what);
+});
+
+test('ritorno: chi apre una pagina dall’ingresso ritrova l’ingresso, chi è passato alla mappa ritrova la mappa', async () => {
+    // Una cronologia finta: le voci, quella corrente e i due modi di scriverla.
+    const voci = [null],
+        prima = globalThis.location;
+    globalThis.location = { href: 'https://esempio.it/' };
+    globalThis.history = {
+        get state() {
+            return voci.at(-1);
+        },
+        replaceState: s => (voci[voci.length - 1] = s),
+        pushState: s => voci.push(s)
+    };
+    const f = fixture();
+    f.api.entrance = markEntrance;
+    connect({ atlas: f.A });
+    try {
+        f.A.open('welcome');
+        assert.ok(atEntrance());
+        // Una pagina aperta con lo stesso tocco: la voce dell'ingresso conserva il segno.
+        f.A.close();
+        globalThis.history.pushState(null);
+        await null;
+        assert.ok(!atEntrance());
+        voci.pop();
+        assert.ok(atEntrance());
+        state.scene = 'galaxy';
+        reopenEntrance();
+        assert.equal(f.A.sheet, 'welcome');
+        // Chi chiude l'ingresso e resta sulla mappa la ritrova.
+        f.A.close();
+        await null;
+        assert.ok(!atEntrance());
+        reopenEntrance();
+        assert.equal(f.A.sheet, null);
+        assert.equal(backName({ scene: 'galaxy', entrance: true }), 'Ingresso');
+        assert.equal(backName({ scene: 'galaxy' }), 'Galassia');
+    } finally {
+        connect({ atlas: null });
+        delete globalThis.history;
+        if (prima) globalThis.location = prima;
+        else delete globalThis.location;
+    }
+    assert.ok(app.funzione('backEntry').includes("if (state.scene === 'galaxy' && atEntrance()) e.entrance = true"));
+    assert.ok(app.funzione('goBack').includes("if (e.entrance) atlas?.open('welcome')"));
 });

@@ -353,6 +353,12 @@ export function mappa(galassia, { lato = 400, punti = 700, seme = 3, corpo = 11 
     };
 }
 
+/** Le stelle della mappa come tracciato SVG di punti: la forma di una galassia in piccolo, per gli elenchi. */
+export const tracciato = (galassia, lato = 160, punti = 900) =>
+    mappa(galassia, { lato, punti })
+        .stelle.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h.01`)
+        .join('');
+
 /** Quanto si estende ogni galassia vista da VISTE, in raggi, a destra e in alto; `gaia` è la prima galassia. */
 export const ESTESE = Object.freeze({
     anello: [0.92, 0.62],

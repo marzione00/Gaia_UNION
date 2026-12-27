@@ -1,3 +1,12 @@
+# 3.13.1: la frontiera in vista
+
+- Nell'ingresso del sito le cinque galassie della frontiera orbitano attorno a quella centrale: Logimachina in fondo, Numerantia e Cogitastra ai lati, Quantumbra e Vallarcana davanti. Sono fatte di stelle come la prima, stanno nello stesso spazio e sotto la stessa camera, e una scia di stelle segna l'orbita comune. Ognuna ha il suo nome e la sua materia; sotto il puntatore si accende.
+- Un tocco su una galassia fa volare la camera fin dentro di lei, dove compaiono settori e stazioni; tornando indietro lo stesso volo riporta all'ingresso. Con il movimento ridotto il passaggio è immediato.
+- L'orbita si vede anche sui telefoni bassi, dove i pulsanti si stringono in una fila per lasciarle posto. Il testo dell'ingresso presenta la frontiera, i nomi delle quattro discipline hanno il colore dei bracci e fanno da legenda.
+- Chi apre una pagina dall'ingresso e poi torna indietro ritrova l'ingresso; prima arrivava sulla mappa. Vale per il tasto del browser e per i pulsanti del sito, e la pagina riletta all'ingresso resta all'ingresso.
+- Correzione: da lontano una parte delle stelle della galassia spariva per un arrotondamento della profondità. Ora ci sono tutte, con la stessa luce su ogni schermo.
+- La prima pagina della versione leggera mostra le cinque galassie sotto l'elenco delle unità, con i loro disegni e un collegamento diretto.
+
 # 3.13.0: statistica
 
 - Cogitastra, la galassia dei dati e dell'intelligenza artificiale, apre il suo primo settore, «Statistica»: sette stazioni nuove, dai riassunti di un gruppo di dati alle serie temporali, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.

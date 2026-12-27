@@ -222,28 +222,38 @@ export function galaxyCamera(s, w, h) {
     let distance = s.distance * (map ? Math.max(1, (h * 0.72) / Math.max(100, map.w)) : 1),
         yaw = s.yaw,
         pitch = s.pitch,
-        mira = center;
+        mira = center,
+        lente = 0;
     // L'ingresso (2.8.0) mostra la galassia intera nella sua finestra: raggio 36, un poco oltre i bordi.
     const g = s.atlasIngresso;
     if (g?.u > 0) {
         const f = g.finestra,
             k = h / (2 * Math.tan(0.42)),
-            lontano = Math.min(
-                135,
-                Math.max(62, (36 * k) / (0.6 * f.w), (36 * Math.sin(g.pitch) * k) / (0.62 * Math.max(210, f.h)))
-            ),
+            lontano =
+                g.distanza ??
+                Math.min(
+                    135,
+                    Math.max(62, (36 * k) / (0.6 * f.w), (36 * Math.sin(g.pitch) * k) / (0.62 * Math.max(210, f.h)))
+                ),
             giro = ((((g.yaw - yaw) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
         distance += (lontano - distance) * g.u;
         yaw += giro * g.u;
         pitch += (g.pitch - pitch) * g.u;
         mira = center.map(v => v * (1 - g.u));
+        // Con le galassie in orbita la camera guarda dritto al centro, e l'obiettivo porta l'immagine nella finestra.
+        if (g.distanza) lente = g.u;
     }
     const direction = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     const right = [Math.cos(yaw), 0, -Math.sin(yaw)],
         up = [-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch)];
     const perPixel = (2 * distance * Math.tan(0.84 / 2)) / h,
-        dx = map ? (map.x + map.w / 2 - w / 2) * perPixel : 0,
-        dy = map ? (map.y + map.h / 2 - h / 2) * perPixel : 0;
+        [ox, oy] = map ? [map.x + map.w / 2 - w / 2, map.y + map.h / 2 - h / 2] : [0, 0],
+        dx = ox * perPixel * (1 - lente),
+        dy = oy * perPixel * (1 - lente);
     const target = mira.map((v, i) => v - right[i] * dx + up[i] * dy);
-    return { target, eye: target.map((v, i) => v + direction[i] * distance) };
+    return {
+        target,
+        eye: target.map((v, i) => v + direction[i] * distance),
+        lens: [(2 * ox * lente) / w, (-2 * oy * lente) / h]
+    };
 }

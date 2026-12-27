@@ -52,6 +52,18 @@ export function stars(count = 1000000, seed = 554412) {
     }
     return a;
 }
+/** How bright each star of the galaxy is drawn: less from very near, and less from far away, where a million of them share
+ * few pixels. From far away a star is one pixel of the image, whatever its resolution: `density`, the pixels of the image
+ * for each pixel of the page, keeps the same light on every screen. */
+export function starGain(distance, h, density = 1) {
+    const radius = (39 * h) / (2 * Math.tan(0.42)) / distance,
+        far = Math.min(1, Math.max(0, (distance - 60) / 90));
+    return (
+        (0.28 + 0.57 * Math.min(1, distance / 30)) *
+        Math.min(1, Math.max(0.3, (radius / 250) ** 1.1)) *
+        (1 + far * (Math.min(2.2, Math.max(0.35, density ** 2)) - 1))
+    );
+}
 export function planetPositions() {
     const r = random(610);
     const a = [];

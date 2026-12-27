@@ -12,6 +12,7 @@ import { failure } from './frame/failure.js';
 import { events } from './input/events.js';
 import { startLoop } from './loop.js';
 import { parseHash } from './navigation/address.js';
+import { reopenEntrance } from './navigation/entrance.js';
 import { banche } from './screens/console/bank.js';
 import { computeLab } from './screens/labs/model.js';
 import { loadCatalogue, loadGlyphs, loadLessons, loadPlanets, loadProgressIndexes } from './start/contents.js';
@@ -53,8 +54,9 @@ async function open() {
     atlas.onRoute(state.scene);
     // The register of the banks, 18 kilobytes, comes at once, so the welcome says how many questions there are (2.2.0).
     banche.register().catch(() => {});
-    // An address without a view opens the entrance.
+    // An address without a view opens the entrance, and so does a page read again at the entrance.
     if (state.scene === 'galaxy' && !/[a-z]/i.test(initialHash.replace(/^#\/?(galaxy)?/, ''))) atlas.open('welcome');
+    else reopenEntrance();
     followReducedMotion();
     if (state.courseStage !== null && state.courseStage !== undefined) education.setStage(state.courseStage);
     if (new URLSearchParams(location.search).has('diagnostica')) frames.panel = mountDiagnostics(document);

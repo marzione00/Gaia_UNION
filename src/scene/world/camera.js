@@ -81,14 +81,21 @@ function besideTheShip({ eye, P, target, near }) {
     }
 }
 
+/** The near plane in the measures of the galaxy: minute while the camera dives into a system, farther away as it leaves.
+ * With a fixed one the depth of distant stars rounds to the end of the scale, and part of them is lost (3.13.1). */
+export const nearOfGalaxy = (eye, target) =>
+    Math.max(0.00004, 0.0004 * Math.hypot(...eye.map((v, i) => v - target[i])));
+
 export const cameraMethods = {
     galacticCamera(camera) {
-        if (camera.space !== 'system') return { eye: camera.eye, target: camera.target, fov: camera.fov };
+        if (camera.space !== 'system')
+            return { eye: camera.eye, target: camera.target, fov: camera.fov, lens: camera.lens || [0, 0] };
         const origin = this.systemPosition(camera.system);
         return {
             eye: camera.eye.map((v, i) => origin[i] + v * SYSTEM_SCALE),
             target: camera.target.map((v, i) => origin[i] + v * SYSTEM_SCALE),
-            fov: camera.fov
+            fov: camera.fov,
+            lens: camera.lens || [0, 0]
         };
     },
 
@@ -299,8 +306,14 @@ export const cameraMethods = {
             research: () => ({ eye: [Math.sin(s.yaw * 0.12) * 3, 1, 37] }),
             lab: () => ({ eye: s.lab === 'daisyworld' ? [0, 4, 30] : [0, 5, 32] })
         };
-        const { eye, target = [0, 0, 0], fov = 0.84, space = 'other' } = views[scene]?.() ?? { eye: [0, 5, 32] };
-        return { eye, target, fov, space, system };
+        const {
+            eye,
+            target = [0, 0, 0],
+            fov = 0.84,
+            space = 'other',
+            lens = [0, 0]
+        } = views[scene]?.() ?? { eye: [0, 5, 32] };
+        return { eye, target, fov, space, system, lens };
     },
 
     camera(scene, s) {
@@ -317,6 +330,7 @@ export const cameraMethods = {
                       eye: [...this.eye],
                       target: [...this.target],
                       fov: this.fov,
+                      lens: this.lens,
                       space: this.cameraSpace,
                       system: this.cameraSystem
                   }
@@ -360,10 +374,12 @@ export const cameraMethods = {
             this.target = from.target.map((v, i) => v * (1 - targetT) + to.target[i] * targetT);
             this.eye = this.target.map((v, i) => v + direction[i] * distance);
             this.fov = from.fov * (1 - t) + to.fov * t;
+            this.lens = from.lens.map((v, i) => v + (to.lens[i] - v) * t);
         } else {
             this.eye = [...to.eye];
             this.target = [...to.target];
             this.fov = to.fov;
+            this.lens = to.lens;
         }
         this.cameraSpace = this.travelling ? 'galaxy' : desired.space;
         this.cameraSystem = this.travelling ? this.travelSystem : desired.system;
@@ -398,13 +414,14 @@ export const cameraMethods = {
                 this.fov,
                 this.R.w / this.R.h,
                 this.cameraSpace === 'galaxy'
-                    ? 0.00004
+                    ? nearOfGalaxy(this.eye, this.target)
                     : flying
                       ? Math.max(0.05, Math.min(2, over * 0.004))
                       : ground
                         ? 0.05
                         : 0.012,
-                flying ? FLIGHT_REACH * 2.4 : ground ? HORIZON * 2.2 : 400
+                flying ? FLIGHT_REACH * 2.4 : ground ? HORIZON * 2.2 : this.cameraSpace === 'galaxy' ? 900 : 400,
+                this.lens
             ),
             lookAt(this.eyeR, this.targetR, upR)
         );
@@ -412,13 +429,14 @@ export const cameraMethods = {
             eye: this.eye,
             target: this.target,
             fov: this.fov,
+            lens: this.lens,
             space: this.cameraSpace,
             system: this.cameraSystem
         });
         this.galaxyEye = cosmic.eye;
         this.galaxyTarget = cosmic.target;
         this.galaxyVP = mul(
-            perspective(this.fov, this.R.w / this.R.h, 0.00004, 500),
+            perspective(this.fov, this.R.w / this.R.h, nearOfGalaxy(cosmic.eye, cosmic.target), 900, this.lens),
             lookAt(cosmic.eye, cosmic.target)
         );
     }

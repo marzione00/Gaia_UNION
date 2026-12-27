@@ -23,7 +23,7 @@ import { failure } from './frame/failure.js';
 import { drawMathObjects } from './frame/math-objects.js';
 import { overlay } from './frame/overlay.js';
 import { scrim } from './frame/shades.js';
-import { drawFrontiera, frontieraUI, syncFrontiera } from './navigation/frontier.js';
+import { drawFrontiera, drawReturn, frontieraUI, frontierFrame, syncFrontiera } from './navigation/frontier.js';
 import { keyGuideUI } from './navigation/keys.js';
 import { syncBook, syncLibrary } from './navigation/library.js';
 import { trackActivity } from './navigation/resume.js';
@@ -116,14 +116,19 @@ function skipsBackdrop() {
 /** The scene behind the interface. The cluster and the maps of the frontier draw themselves; until their code arrives
  * the galaxy stays in view. Returns whether the frontier drew the frame. */
 function drawScene() {
-    if (state.scene === 'frontiera' && drawFrontiera()) return true;
+    if (state.scene === 'frontiera' ? drawFrontiera() : drawReturn()) return true;
     const behind =
         state.scene === 'frontiera' && !frontiera
             ? 'galaxy'
             : ['libro', 'moduli', 'frontiera'].includes(state.scene)
               ? 'orbit'
               : null;
-    world.draw(behind || state.scene, behind ? { ...state, scene: behind } : state, catalogue);
+    // A tap in the entrance may come before the page of the frontier: the entrance stays in view.
+    world.draw(
+        behind || state.scene,
+        behind ? { ...state, scene: behind, ...state.daIngresso?.vista } : state,
+        catalogue
+    );
     return false;
 }
 
@@ -140,6 +145,7 @@ function draw() {
     renderer.sceneQuality = state.graphics;
     renderer.hoverStarIndex =
         state.hoveredTarget?.type === 'system' ? world.systems[state.hoveredTarget.index]?.starIndex : -1;
+    frontierFrame();
     renderer.begin();
     atlas?.tick(performance.now());
     worldTick();

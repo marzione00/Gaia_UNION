@@ -35,7 +35,8 @@ export const welcomeMethods = {
             voci.push({
                 id: 'welcome-frontier',
                 nome: 'Università: la frontiera',
-                esteso: 'Università: le galassie della frontiera',
+                corto: 'Frontiera',
+                astri: this.api.satellites?.()?.corpi.map(g => g.colore) || [],
                 vai: () => {
                     this.close();
                     this.api.openFrontier();
@@ -44,6 +45,7 @@ export const welcomeMethods = {
         voci.push({
             id: 'welcome-search',
             nome: 'Cerca nel sito',
+            corto: 'Cerca',
             vai: () => {
                 this.close();
                 if (this.api.openSearch) this.api.openSearch();
@@ -54,6 +56,7 @@ export const welcomeMethods = {
             voci.push({
                 id: 'welcome-class',
                 nome: 'Per i docenti',
+                corto: 'Docenti',
                 esteso: 'Docenti: prepara una prova',
                 vai: () => this.api.openTeacher()
             });
@@ -70,12 +73,22 @@ export const welcomeMethods = {
         };
         // I nomi compaiono a camera arrivata: durante il passaggio dalla mappa scapperebbero da sotto il dito.
         this.nomiIngresso =
-            this.quota < 1
+            this.quota < 1 || this.S.rientro
                 ? []
-                : nomiDeiBracci(this.R, this.world.projections || [], D.finestra, D.sc, this.nomiIngresso);
+                : nomiDeiBracci(
+                      this.R,
+                      this.world.projections || [],
+                      D.finestra,
+                      D.sc,
+                      this.nomiIngresso,
+                      D.orbita ? [...D.posti.map(p => p.b), D.orbita.nucleo] : []
+                  );
+        this.sottoIlDito = U.hover || U.focus;
         disegnaIngresso(this.R, U, D, {
             voci: this.vociIngresso(),
             nomi: this.nomiIngresso,
+            // I nomi delle galassie aspettano le stelle, e il ritorno da una di loro.
+            galassie: this.quota < 1 || this.S.rientro ? [] : this.api.satellites?.()?.corpi || [],
             azioni: {
                 'welcome-map': () => {
                     this.close();
@@ -90,6 +103,10 @@ export const welcomeMethods = {
                         AREAS.findIndex(a => a.sector === k),
                         true
                     );
+                },
+                galassia: id => {
+                    this.close();
+                    this.api.openGalaxy(id);
                 },
                 visita: k => {
                     this.close();

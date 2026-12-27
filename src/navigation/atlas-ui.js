@@ -174,8 +174,14 @@ export class AtlasUI {
             root.classList?.toggle?.('gaia-contrasto', !!p.contrast);
         }
     }
-    open(sheet) {
+    /** The open sheet, or none: the history of the browser hears when the entrance opens and closes (3.13.1). */
+    show(sheet) {
+        const entrance = sheet === 'welcome';
+        if (entrance !== (this.sheet === 'welcome')) this.api.entrance?.(entrance);
         this.sheet = sheet;
+    }
+    open(sheet) {
+        this.show(sheet);
         this.page = 0;
         this.previewPage = 0;
         this.hoverId = null;
@@ -186,7 +192,7 @@ export class AtlasUI {
         this.api.invalidate?.();
     }
     close() {
-        this.sheet = null;
+        this.show(null);
         if (this.input) {
             this.input.blur();
             this.input.disabled = true;
@@ -251,7 +257,7 @@ export class AtlasUI {
             this.cancelFlight();
             this.routeTour = null;
         }
-        this.sheet = null;
+        this.show(null);
         this.hoverId = null;
         if (this.input) {
             this.input.disabled = true;

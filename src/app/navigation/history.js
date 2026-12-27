@@ -1,6 +1,6 @@
 /** The way back from a page to the view it was opened from. */
 import { AREAS } from '../../scene/systems.js';
-import { catalogue, education, siteSearch } from '../core/context.js';
+import { atlas, catalogue, education, siteSearch } from '../core/context.js';
 import { say } from '../core/messages.js';
 import { CRUISER_NAME } from '../core/names.js';
 import { state, WORLD_SCENES } from '../core/state.js';
@@ -10,6 +10,7 @@ import { route } from './routes.js';
 export function backName(e) {
     if (!e) return '';
     if (e.cruise) return CRUISER_NAME;
+    if (e.entrance) return 'Ingresso';
     const m = catalogue.modules[e.selected];
     if (e.scene === 'surface') return e.flight ? 'Volo' : e.explore ? 'Esplorazione' : 'Stazioni';
     return (
@@ -68,6 +69,7 @@ export function goBack() {
             state.back = [];
             crossfade();
             route(e.scene, { system: e.system, selected: e.selected, ...(walk ? { explore: true } : {}) });
+            if (e.entrance) atlas?.open('welcome');
             if (walk)
                 Object.assign(state, {
                     explore: true,
