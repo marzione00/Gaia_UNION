@@ -425,5 +425,8 @@
  "Il modello lineare": "The linear model",
  "Più cause insieme": "Several causes together",
  "Controllare un modello": "Checking a model",
- "Fra i gruppi e dentro i gruppi": "Between the groups and within the groups"
+ "Fra i gruppi e dentro i gruppi": "Between the groups and within the groups",
+ "La tavola della varianza": "The table of variance",
+ "Confronti, blocchi, interazioni": "Comparisons, blocks, interactions",
+ "Soltanto l’ordine": "Only the order"
 }
