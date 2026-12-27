@@ -71,7 +71,7 @@ Se $k$ studi indipendenti stimano la stessa quantità con stime $y_i$ ed errori 
 Quando $Q$ supera di molto $k-1$ gli studi misurano cose un po' diverse: altri pazienti, altre dosi. Allora si aggiunge a ogni $e_i^2$ una varianza $\tau^2$ fra gli studi. I pesi diventano più simili fra loro e l'intervallo si allarga. Nel secondo gruppo del laboratorio $Q=28{,}7$ con quattro gradi di libertà, e l'intervallo passa da $[-3{,}4;\,-1{,}4]$ a $[-5{,}5;\ 0{,}0]$.
 
 ::: approfondimento Quindici misure della stessa distanza
-Nel $1972$ lo statistico William Youden raccolse quindici misure della distanza media fra la Terra e il Sole, pubblicate fra il $1895$ e il $1961$. Ognuna dichiarava i propri limiti d'errore, e ognuna cadeva fuori dai limiti di quella che la precedeva. Gli autori erano ottimi astronomi. I loro margini descrivevano la ripetibilità del proprio strumento e ignoravano gli errori sistematici, che cambiavano da un metodo all'altro. Il rimedio proposto da Youden vale ancora: far misurare la stessa cosa a laboratori diversi e guardare quanto si contraddicono.
+In un articolo apparso nel $1972$, dopo la sua morte, lo statistico William Youden mise in fila quindici misure della distanza media fra la Terra e il Sole, pubblicate fra il $1895$ e il $1961$. Ognuna dichiarava i propri limiti d'errore, e ognuna cadeva fuori dai limiti di quella che la precedeva. Gli autori erano ottimi astronomi. I loro margini descrivevano la ripetibilità del proprio strumento e ignoravano gli errori sistematici, che cambiavano da un metodo all'altro. Il rimedio proposto da Youden vale ancora: far misurare la stessa cosa a laboratori diversi e guardare quanto si contraddicono.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

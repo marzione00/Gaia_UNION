@@ -83,7 +83,7 @@ Per $n$ grande, sotto condizioni che le leggi della tabella soddisfano, la stima
 - **Segue i cambi di variabile**: la stima di $g(\theta)$ è $g(\hat\theta)$. Se una lampada dura in media $7{,}7$ mesi, il tasso di guasto stimato è $\tfrac1{7{,}7}$ al mese.
 
 ::: approfondimento Gli aerei che mancavano
-Nel $1943$ Abraham Wald, matematico fuggito dall'Austria e consulente dell'aeronautica americana, affrontò un problema di dati incompleti. Si conoscevano i fori di proiettile sugli aerei rientrati, e nulla di quelli abbattuti. Wald scrisse la probabilità di tutto ciò che si vedeva, aerei mancanti compresi, e ne ricavò quanto era pericoloso un colpo in ogni zona. Le parti con pochi fori sugli aerei tornati erano le più vulnerabili: chi veniva colpito lì di solito non tornava. Il ragionamento è quello delle lampade ancora accese. Ciò che manca dai dati ha una probabilità, e quella probabilità entra nel conto.
+Nel $1943$ Abraham Wald, matematico fuggito dall'Austria, lavorava a New York in un gruppo di statistici al servizio delle forze armate americane e affrontò un problema di dati incompleti. Si conoscevano i fori di proiettile sugli aerei rientrati, e nulla di quelli abbattuti. Wald scrisse la probabilità di tutto ciò che si vedeva, aerei mancanti compresi, e ne ricavò quanto era pericoloso un colpo in ogni zona. Le parti con pochi fori sugli aerei tornati erano le più vulnerabili: chi veniva colpito lì di solito non tornava. Il ragionamento è quello delle lampade ancora accese. Ciò che manca dai dati ha una probabilità, e quella probabilità entra nel conto.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

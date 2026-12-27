@@ -103,7 +103,7 @@ Adding over the $m_0$ hypotheses without effect we obtain $\tfrac{m_0}m\,\alpha\
 ## Worked examples {#esempi}
 
 ::: esempio Ten p-values, three rules
-Ten tests give $p$ equal to $0.001;\ 0.008;\ 0.012;\ 0.030;\ 0.040;\ 0.20;\ 0.35;\ 0.50;\ 0.70;\ 0.90$. Which are declared with $\alpha=0.05$?
+Ten tests give $p$ equal to $0.001$; $0.008$; $0.012$; $0.030$; $0.040$; $0.20$; $0.35$; $0.50$; $0.70$; $0.90$. Which are declared with $\alpha=0.05$?
 
 **Without correction.** The first five.
 

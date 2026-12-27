@@ -83,7 +83,7 @@ For large $n$, under conditions that the laws of the table satisfy, the maximum 
 - It **follows changes of variable**: the estimate of $g(\theta)$ is $g(\hat\theta)$. If a lamp lasts $7.7$ months on average, the estimated failure rate is $\tfrac1{7.7}$ per month.
 
 ::: approfondimento The aircraft that were missing
-In $1943$ Abraham Wald, a mathematician who had fled Austria and was a consultant to the American air forces, faced a problem of incomplete data. The bullet holes on the aircraft that returned were known, and nothing about those shot down. Wald wrote the probability of everything that was seen, missing aircraft included, and derived from it how dangerous a hit was in each area. The parts with few holes on the returning aircraft were the most vulnerable: those hit there usually did not return. The reasoning is that of the lamps still on. What is missing from the data has a probability, and that probability enters the calculation.
+In $1943$ Abraham Wald, a mathematician who had fled Austria, was working in New York in a group of statisticians serving the American armed forces and faced a problem of incomplete data. The bullet holes on the aircraft that returned were known, and nothing about those shot down. Wald wrote the probability of everything that was seen, missing aircraft included, and derived from it how dangerous a hit was in each area. The parts with few holes on the returning aircraft were the most vulnerable: those hit there usually did not return. The reasoning is that of the lamps still on. What is missing from the data has a probability, and that probability enters the calculation.
 :::
 
 ## The proofs {#dimostrazione}

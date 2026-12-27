@@ -98,7 +98,9 @@ In $2013$ a group led by Katherine Button and Marcus Munafò examined dozens of 
 
 **The best test (Neyman and Pearson, 1933).** Two precise worlds, with densities $f_0$ and $f_1$. Among all the tests of level $\alpha$ the most powerful declares the effect in the region $R$ where $\tfrac{f_1(x)}{f_0(x)}>c$, with $c$ chosen so that $\int_Rf_0=\alpha$. Let $S$ be the region of another test with $\int_Sf_0\le\alpha$. Removing the common part, on $R\setminus S$ we have $f_1>cf_0$ and on $S\setminus R$ we have $f_1\le cf_0$:
 
-$$\int_Rf_1-\int_Sf_1=\int_{R\setminus S}f_1-\int_{S\setminus R}f_1\ \ge\ c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-\int_Sf_0\right)\ge 0.\qquad\square$$
+$$\int_Rf_1-\int_Sf_1=\int_{R\setminus S}f_1-\int_{S\setminus R}f_1$$
+
+$$\ge c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-\int_Sf_0\right)\ge 0.\qquad\square$$
 
 It is the likelihood, again: we fill the allowance of false alarms with the data that most favour the second world. For two bells of equal width the ratio increases with $x$, and the best region is everything to the right of a line.
 

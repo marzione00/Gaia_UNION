@@ -103,7 +103,7 @@ Sommando sulle $m_0$ ipotesi senza effetto si ottiene $\tfrac{m_0}m\,\alpha\le\a
 ## Esempi svolti {#esempi}
 
 ::: esempio Dieci valori p, tre regole
-Dieci test danno $p$ uguali a $0{,}001;\ 0{,}008;\ 0{,}012;\ 0{,}030;\ 0{,}040;\ 0{,}20;\ 0{,}35;\ 0{,}50;\ 0{,}70;\ 0{,}90$. Quali si dichiarano con $\alpha=0{,}05$?
+Dieci test danno $p$ uguali a $0{,}001$; $0{,}008$; $0{,}012$; $0{,}030$; $0{,}040$; $0{,}20$; $0{,}35$; $0{,}50$; $0{,}70$; $0{,}90$. Quali si dichiarano con $\alpha=0{,}05$?
 
 **Senza correzione.** I primi cinque.
 

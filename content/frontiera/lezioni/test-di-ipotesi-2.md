@@ -98,7 +98,9 @@ Nel $2013$ un gruppo guidato da Katherine Button e Marcus Munafò esaminò decin
 
 **Il test migliore (Neyman e Pearson, 1933).** Due mondi precisi, con densità $f_0$ e $f_1$. Fra tutti i test di livello $\alpha$ il più potente dichiara l'effetto nella regione $R$ dove $\tfrac{f_1(x)}{f_0(x)}>c$, con $c$ scelto perché $\int_Rf_0=\alpha$. Sia $S$ la regione di un altro test con $\int_Sf_0\le\alpha$. Togliendo la parte comune, su $R\setminus S$ vale $f_1>cf_0$ e su $S\setminus R$ vale $f_1\le cf_0$:
 
-$$\int_Rf_1-\int_Sf_1=\int_{R\setminus S}f_1-\int_{S\setminus R}f_1\ \ge\ c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-\int_Sf_0\right)\ge 0.\qquad\square$$
+$$\int_Rf_1-\int_Sf_1=\int_{R\setminus S}f_1-\int_{S\setminus R}f_1$$
+
+$$\ge c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-\int_Sf_0\right)\ge 0.\qquad\square$$
 
 È la verosimiglianza, ancora: si riempie la zona dei falsi allarmi permessi con i dati che più favoriscono il secondo mondo. Per due campane di uguale larghezza il rapporto cresce con $x$, e la regione migliore è tutto ciò che sta a destra di una riga.
 
