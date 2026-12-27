@@ -403,3 +403,121 @@ def milleipotesi(en):
         scritta(406, 184, T(en, '45 falsi allarmi', '45 false alarms'), 'force2', 15, a='end', parte='a'),
     ]
     return dict(w=430, h=196, items=it)
+
+
+def minimi(coppie):
+    """La retta dei minimi quadrati: intercetta e pendenza."""
+    n = len(coppie)
+    mx = sum(x for x, _ in coppie) / n
+    my = sum(y for _, y in coppie) / n
+    pendenza = sum((x - mx) * (y - my) for x, y in coppie) / sum((x - mx) ** 2 for x, _ in coppie)
+    return my - pendenza * mx, pendenza
+
+
+@fig
+def fasceretta(en):
+    # la retta del geyser con la fascia della media e quella di un dato nuovo
+    p = Piano(-20, 242, 84, 2.75)
+
+    def retta(x):
+        return 33.19 + 11.03 * x - 28
+
+    def larga(x, uno):
+        return 2.024 * 5.41 * math.sqrt(uno + 1 / 40 + (x - 3.297) ** 2 / 51.38)
+
+    def bordi(uno, c, parte):
+        return [p.curva(lambda x, k=k: retta(x) + k * larga(x, uno), 1.2, 5.1, c, 2.4, parte=parte) for k in (-1, 1)]
+
+    punti = ((3.6, 79), (1.8, 54), (3.33, 74), (2.28, 62), (4.53, 85), (2.88, 55), (4.7, 88), (1.95, 51), (4.35, 85))
+    punti += ((1.75, 47), (3.45, 78), (4.8, 84), (2.17, 52), (4.08, 76), (1.6, 52), (4.25, 79), (3.07, 69), (1.83, 59))
+    it = [
+        dict(t='line', p=[70, 212, 416, 212], c='muted', w=1.6),
+        dict(t='line', p=[76, 24, 76, 216], c='muted', w=1.6),
+        *bordi(1, 'force2', 'd'),
+        *bordi(0, 'force3', 'm'),
+        p.curva(retta, 1.2, 5.1, 'text', 2.4, parte='r'),
+    ]
+    it += [dict(t='circle', p=[p.X(x), p.Y(y - 28), 4], c='force', parte='p') for x, y in punti]
+    for x in (2, 3, 4, 5):
+        it.append(scritta(p.X(x), 230, str(x), 'muted', 13.5))
+    for y in (50, 70, 90):
+        it.append(scritta(68, p.Y(y - 28) + 5, str(y), 'muted', 13.5, a='end'))
+    it += [
+        scritta(244, 250, T(en, "durata dell'eruzione, minuti", 'length of the eruption, minutes'), 'muted', 14),
+        scritta(84, 20, T(en, 'attesa, minuti', 'wait, minutes'), 'muted', 14, a='start'),
+    ]
+    return dict(w=430, h=260, items=it)
+
+
+@fig
+def triangolodati(en):
+    # gli scarti dalla media, quelli spiegati e i residui formano un triangolo rettangolo
+    a, b, c = (44, 178), (330, 178), (330, 48)
+    return dict(
+        w=430,
+        h=212,
+        items=[
+            dict(t='poly', pts=[[60, 210], [22, 146], [366, 146], [410, 210]], close=True, fill=True, c='muted'),
+            dict(t='line', p=[*b, *c], c='force2', w=4, parte='e'),
+            dict(t='line', p=[*a, *b], c='force3', w=4, parte='m'),
+            dict(t='line', p=[*a, *c], c='force', w=4, parte='t'),
+            dict(t='poly', pts=[[316, 178], [316, 164], [330, 164]], c='text', w=1.8),
+            scritta(40, 72, T(en, 'scarti dalla media', 'deviations from the mean'), 'force', 15, a='start', parte='t'),
+            scritta(186, 199, T(en, 'parte spiegata', 'explained part'), 'force3', 15, parte='m'),
+            scritta(342, 118, T(en, 'residui', 'residuals'), 'force2', 15, a='start', parte='e'),
+        ],
+    )
+
+
+CAMPI = (
+    ((1, 6.1), (2, 6.9), (3, 7.2), (4, 8.1), (5, 8.6)),
+    ((5, 2.2), (6, 2.7), (7, 3.6), (8, 3.9), (9, 4.8)),
+)
+
+
+@fig
+def parallele(en):
+    # due campi: dentro ognuno il concime aiuta, insieme sembra nuocere
+    p = Piano(28, 196, 38, 18)
+    a, b = minimi(CAMPI[0] + CAMPI[1])
+    it = [
+        dict(t='line', p=[28, 196, 404, 196], c='muted', w=1.6),
+        dict(t='line', p=[28, 18, 28, 196], c='muted', w=1.6),
+    ]
+    it += [
+        dict(t='line', p=[*p.p(0.4, a + 0.4 * b), *p.p(9.6, a + 9.6 * b)], c='accent', w=2.4, dash=True, parte='s'),
+        dict(t='line', p=[*p.p(0.4, 5.742), *p.p(6, 9.27)], c='force', w=3, parte='c'),
+        dict(t='line', p=[*p.p(4, 1.55), *p.p(9.6, 5.078)], c='force2', w=3, parte='c'),
+        dict(t='arrow', p=[p.X(4.5), p.Y(8.2), p.X(4.5), p.Y(2.05)], c='force3', w=2.4, parte='g'),
+        scritta(p.X(4.5) - 8, p.Y(3.4), '−6.46' if en else '−6,46', 'force3', 15, a='end', parte='g'),
+        scritta(p.X(6.1), p.Y(9.1), T(en, 'campo ricco', 'rich field'), 'force', 15, a='start', parte='c'),
+        scritta(p.X(9.7), p.Y(1.9), T(en, 'campo povero', 'poor field'), 'force2', 15, a='end', parte='c'),
+        scritta(p.X(9.7), p.Y(6.3), T(en, 'tutti insieme', 'all together'), 'accent', 15, a='end', parte='s'),
+        scritta(216, 214, T(en, 'concime', 'fertiliser'), 'muted', 14),
+        scritta(34, 14, T(en, 'raccolto', 'harvest'), 'muted', 14, a='start'),
+    ]
+    for campo, c in zip(CAMPI, ('force', 'force2'), strict=True):
+        it += [dict(t='circle', p=[*p.p(x, y), 5], c=c) for x, y in campo]
+    return dict(w=430, h=222, items=it)
+
+
+@fig
+def treresidui(en):
+    # tre grafici dei residui: niente da vedere, una curva, un ventaglio
+    r = (
+        (-9, 14, -4, 10, -15, 5, 12, -10, 3),
+        (22, 8, -5, -13, -16, -12, -4, 8, 21),
+        (3, -4, 6, -9, 13, -15, 20, -25, 27),
+    )
+    nomi = T(en, ('in ordine', 'una curva', 'un ventaglio'), ('in order', 'a curve', 'a fan'))
+    it = []
+    for k, (valori, nome, parte) in enumerate(zip(r, nomi, 'ocv', strict=True)):
+        x0 = 14 + 140 * k
+        colore = 'force3' if k == 0 else 'force2'
+        it += [
+            dict(t='rect', vuoto=True, p=[x0, 14, 124, 96], c='muted', parte=parte),
+            dict(t='line', p=[x0 + 6, 62, x0 + 118, 62], c='muted', w=1.6, dash=True),
+        ]
+        it += [dict(t='circle', p=[x0 + 14 + 12 * i, 62 - v, 4.2], c=colore, parte=parte) for i, v in enumerate(valori)]
+        it.append(scritta(x0 + 62, 134, nome, colore, 15, parte=parte))
+    return dict(w=430, h=146, items=it)
