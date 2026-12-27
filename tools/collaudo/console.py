@@ -3,7 +3,7 @@ telefono."""
 
 import asyncio
 
-from comune import SCATTI, URL, avvia, check, fine, raccogli_errori, sito_pronto
+from comune import SCATTI, URL, attendi, avvia, check, fine, raccogli_errori, sito_pronto
 from playwright.async_api import async_playwright
 
 
@@ -74,7 +74,7 @@ async def main():
             ambito = await page.evaluate("[...GAIA.state.termScelta.scelte.Fisica].sort().join(',')")
             check(f'{label}: i tocchi prendono le unità di fisica', ambito == 'physics-02,physics-07', ambito)
             await tocca('scelta-avvia')
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             scelta = await page.evaluate(
                 '({ scope: GAIA.state.terminal.run.scope, n: GAIA.state.terminal.run.questions.length, unita: [...new Set(GAIA.state.terminal.run.questions.map(q => q.unita))].sort(), aperta: GAIA.state.termScelta.aperta })'
             )
@@ -100,7 +100,7 @@ async def main():
             righe = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
             check(f'{label}: AIUTO elenca i comandi', 'COMANDI' in righe and 'CONSEGNA' in righe)
             await type_line('SIM math-c04 5')
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             run = await page.evaluate(
                 '({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, scadenza: GAIA.state.terminal.run.deadline ?? null, indicativo: GAIA.state.terminal.run.indicativo })'
             )
@@ -146,14 +146,14 @@ async def main():
             await page.screenshot(path=SCATTI / f'terminale-{label}.png')
             # Una prova aperta deve riprendere dopo un ricaricamento, ricostruita dal seme.
             await type_line('SIM math-c09 6')
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             await type_line('C')
             prima = await page.evaluate(
                 '({ seed: GAIA.state.terminal.run.seed, id: GAIA.state.terminal.run.questions[1].id, index: GAIA.state.terminal.run.index })'
             )
             await page.goto(URL + '#/terminale', wait_until='domcontentloaded')
             await sito_pronto(page)
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             dopo = await page.evaluate(
                 '({ seed: GAIA.state.terminal.run.seed, id: GAIA.state.terminal.run.questions[1].id, index: GAIA.state.terminal.run.index, date: Object.keys(GAIA.state.terminal.run.answers).length })'
             )
@@ -174,7 +174,7 @@ async def main():
                 URL + f'#/terminale?ambito=math-c09&seme={prima["seed"]}&quesiti=6', wait_until='domcontentloaded'
             )
             await sito_pronto(page)
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             await wait(2500)
             check(
                 f'{label}: l’indirizzo della prova aperta la riprende con le risposte',
@@ -210,7 +210,7 @@ async def main():
             tutti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
             check(f'{label}: AVANZATI aggiunge la parte seconda della dispensa', 'math-p12' in tutti)
             await type_line('SIM Matematica 8')
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             avanzata = await page.evaluate(
                 '({ avanzati: GAIA.state.terminal.run.avanzati, unita: [...new Set(GAIA.state.terminal.run.questions.map(q => q.unita))] })'
             )
@@ -222,8 +222,10 @@ async def main():
             check(f'{label}: l’indirizzo segna gli avanzati', 'avanzati=1' in await page.evaluate('location.hash'))
             # La risposta si dà anche toccando l'alternativa nella console.
             # 3.1.0: il quesito sta in un foglio con le formule composte; le alternative sono pulsanti veri della pagina.
-            await page.wait_for_function(
-                "['pronte', 'riserva'].includes(GAIA.fogli.fogli.get('quesito')?.el.dataset.formule)", timeout=30000
+            await attendi(
+                page,
+                "['pronte', 'riserva'].includes(GAIA.fogli.fogli.get('quesito')?.el.dataset.formule)",
+                timeout=30000,
             )
             foglio = await page.evaluate(
                 "(() => { const e = GAIA.fogli.fogli.get('quesito').el; return { stato: e.dataset.formule, scelte: [...e.querySelectorAll('button[data-scelta]')].map(b => b.dataset.scelta).join(''), dollari: e.textContent.includes('$') }; })()"
@@ -483,7 +485,7 @@ async def main():
             await scatto('recupero')
             await page.reload(wait_until='domcontentloaded')
             await sito_pronto(page)
-            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
             await wait(1500)
             ripresa = await page.evaluate(
                 '(() => { const r = GAIA.state.terminal?.run; return r && { scope: r.scope, n: r.questions.length, ids: r.questions.map(q => q.id).join(), date: Object.keys(r.answers).length }; })()'

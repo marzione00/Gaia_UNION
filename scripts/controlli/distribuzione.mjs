@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { avvia } from '../serve.mjs';
 import { ESSENZIALI } from './sito-pubblicato.mjs';
+import { proteggi } from '../pubblica/politica.mjs';
 
 const dist = path.resolve(import.meta.dirname, '../../dist'),
     TIPI = {
@@ -25,6 +26,16 @@ const tutti = fs
     daProvare = tutti.filter((f, i) => path.extname(f) in TIPI || i % UNO_OGNI === 0);
 
 for (const file of ESSENZIALI) assert.ok(tutti.includes(file), 'manca dalla distribuzione: ' + file);
+
+/** Ogni pagina pubblicata porta la politica di sicurezza, calcolata sugli script che contiene davvero. */
+const POLITICA = /<meta http-equiv="Content-Security-Policy" content="[^"]+">/g,
+    pagine = tutti.filter(f => f.endsWith('.html') && !f.startsWith('vendor/'));
+assert.equal(pagine.length, 4, 'pagine: ' + pagine);
+for (const pagina of pagine) {
+    const testo = fs.readFileSync(path.join(dist, pagina), 'utf8');
+    assert.equal(testo.match(POLITICA)?.length, 1, pagina + ': una sola politica');
+    assert.ok(proteggi(testo.replace(POLITICA, '')) === testo, pagina + ': la politica non corrisponde alla pagina');
+}
 
 /** Ciò che una pagina apre dev'essere fra i file che annuncia, con lo stesso indirizzo: altrimenti il browser lo scarica
  * due volte. */

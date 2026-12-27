@@ -11,6 +11,7 @@ o quelli scelti (tools/collaudo/tutto.mjs). Le variabili d'ambiente che ascoltan
 
 import os
 import sys
+import time
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[2]
@@ -54,6 +55,49 @@ def raccogli_errori(pagina):
     return errori
 
 
+# Ogni quanti millisecondi si torna a guardare una condizione che si aspetta.
+PASSO = 80
+
+
+async def attendi(pagina, condizione, arg=None, timeout=30000):
+    """Aspetta che nella pagina sia vera una condizione, scritta in JavaScript.
+
+    Prende il posto di `wait_for_function`, che ripete la condizione con `eval` dentro la pagina: la politica di sicurezza
+    del sito lo vieta, e i collaudi devono girare con la politica accesa. Mentre la pagina cambia si riprova.
+    """
+    # Playwright si carica qui: il collaudo di WebKit usa questo modulo e lavora con Selenium.
+    from playwright.async_api import Error
+
+    scadenza = time.monotonic() + timeout / 1000
+    while True:
+        try:
+            if await pagina.evaluate(condizione, arg):
+                return
+            guasto = ''
+        except Error as errore:
+            guasto = f': {errore}'
+        if time.monotonic() > scadenza:
+            raise TimeoutError(f'{condizione}{guasto}')
+        await pagina.wait_for_timeout(PASSO)
+
+
+def attendi_ora(pagina, condizione, arg=None, timeout=30000):
+    """La stessa attesa, per i collaudi scritti con la versione sincrona di Playwright."""
+    from playwright.sync_api import Error
+
+    scadenza = time.monotonic() + timeout / 1000
+    while True:
+        try:
+            if pagina.evaluate(condizione, arg):
+                return
+            guasto = ''
+        except Error as errore:
+            guasto = f': {errore}'
+        if time.monotonic() > scadenza:
+            raise TimeoutError(f'{condizione}{guasto}')
+        pagina.wait_for_timeout(PASSO)
+
+
 async def sito_pronto(pagina):
     """Aspetta che il sito 3D abbia finito di caricarsi."""
-    await pagina.wait_for_function('Boolean(window.GAIA?.state.loaded)', timeout=60000)
+    await attendi(pagina, 'Boolean(window.GAIA?.state.loaded)', timeout=60000)

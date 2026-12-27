@@ -2,7 +2,7 @@
 tastiera, il tocco sul telefono, ciò che resta dopo una ricarica. Prova anche la grafica: il disegno del processore non
 certifica una scheda video vera né Safari."""
 
-from comune import SCATTI, URL, avvia, check, fine
+from comune import SCATTI, URL, attendi_ora, avvia, check, fine
 from playwright.sync_api import sync_playwright
 
 DIARIO = 'gaia.beyond-knowledge.v1'
@@ -25,21 +25,23 @@ class Mappa:
         pagina.on('response', lambda r: self.errori.append(f'{r.status} {r.url}') if r.status >= 400 else None)
 
     def pronta(self):
-        self.pagina.wait_for_function(
-            'window.GAIA && GAIA.atlas && GAIA.state.loaded && GAIA.diagnostics().frameCount > 2', timeout=150000
+        attendi_ora(
+            self.pagina,
+            'window.GAIA && GAIA.atlas && GAIA.state.loaded && GAIA.diagnostics().frameCount > 2',
+            timeout=150000,
         )
 
     def fotogramma(self):
         n = self.pagina.evaluate('GAIA.diagnostics().frameCount')
-        self.pagina.wait_for_function('n => GAIA.diagnostics().frameCount > n', arg=n, timeout=30000)
+        attendi_ora(self.pagina, 'n => GAIA.diagnostics().frameCount > n', arg=n, timeout=30000)
 
     def fai(self, istruzione):
         self.pagina.evaluate(istruzione)
         self.fotogramma()
 
     def premi(self, pulsante, dito=False):
-        self.pagina.wait_for_function(
-            'id => GAIA.buttons.some(b => b.id === id && !b.disabled)', arg=pulsante, timeout=30000
+        attendi_ora(
+            self.pagina, 'id => GAIA.buttons.some(b => b.id === id && !b.disabled)', arg=pulsante, timeout=30000
         )
         x, y = self.pagina.evaluate(
             'id => { const b = GAIA.buttons.find(b => b.id === id); return [b.x + b.w / 2, b.y + b.h / 2]; }', pulsante
@@ -68,7 +70,7 @@ def ingresso_e_ricerca(m):
             x => GAIA.buttons.some(b => b.id === 'atlas-welcome-' + x))""",
     )
     m.pagina.keyboard.press('Escape')
-    m.pagina.wait_for_function('GAIA.atlas.sheet === null && !GAIA.state.atlasIngresso', timeout=30000)
+    attendi_ora(m.pagina, 'GAIA.atlas.sheet === null && !GAIA.state.atlasIngresso', timeout=30000)
     m.fotogramma()
     m.check('la scena disegna un milione di stelle', 'GAIA.diagnostics().starsDrawn === 1000000')
     m.check(

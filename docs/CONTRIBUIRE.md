@@ -21,7 +21,7 @@ Le controlla `npm run lint`; dove basta il formato, `npm run format` corregge da
 - **Intestazione.** Ogni modulo di `src/` comincia con un commento che dice a che cosa serve. Un commento nel codice spiega un perché; il che cosa lo dicono i nomi.
 - **Misure.** Una funzione resta entro 150 righe proprie, un modulo entro 700. Fanno eccezione cinque cataloghi, elenchi di voci tutte uguali, dichiarati in `eslint.config.js`.
 - **Dipendenze.** Nessun giro di importazioni e nessun modulo dimenticato (`scripts/controlli/moduli.mjs`). Il sito pubblicato non usa librerie, a parte MathJax per le formule.
-- **Divieti.** Niente Canvas 2D, niente `eval`, nessun file di carattere: la verifica è in `npm run check`.
+- **Divieti.** Niente Canvas 2D, niente `eval`, nessun file di carattere: la verifica è in `npm run check`. Niente comandi negli attributi (`onclick="…"`) e niente risorse di altri siti: la politica di sicurezza li rifiuta ([ARCHITETTURA.md](ARCHITETTURA.md)), e `tests/app/politica.test.mjs` li trova prima.
 - **Lingua dei nomi.** Le parti nate prima della 2.1.0 hanno nomi inglesi, quelle successive italiani. Un file segue la lingua della sua cartella. I testi mostrati nascono sempre in italiano.
 
 Quando una funzione supera il limite conviene dividerla secondo ciò che fa: parti con un nome, che ricevono in un piccolo oggetto i dati comuni, oppure una tabella di funzioni al posto di una lunga catena di condizioni. Quando lo supera un modulo, le parti vanno in una cartella con il suo nome.
