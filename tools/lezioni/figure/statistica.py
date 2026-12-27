@@ -1,6 +1,7 @@
 """Le figure della statistica: riassunti, stime, intervalli, verifiche, modelli, gruppi, serie (3.13.0)."""
 
 import math
+import random
 
 from .base import Piano, T, fig
 
@@ -622,3 +623,104 @@ def postiinfila(en):
         ]
     it.append(scritta(p.X(20), 32, '20', 'force2', 15, parte='b'))
     return dict(w=430, h=200, items=it)
+
+
+GAS = (160.1, 129.7, 84.8, 120.1, 160.1, 124.9, 84.8, 116.9, 169.7, 140.9, 89.7, 123.3, 187.3, 144.1, 92.9, 120.1)
+GAS += (176.1, 147.3, 89.7, 123.3, 185.7, 155.3, 99.3, 131.3)
+
+
+@fig
+def gastrimestri(en):
+    # il gas a trimestri: la serie, la media mobile e lo scarto che si ripete ogni inverno
+    p = Piano(40, 196, 15.6, 0.86)
+    tendenza = [
+        None if i < 2 or i > 21 else (sum(GAS[i - 1 : i + 2]) + (GAS[i - 2] + GAS[i + 2]) / 2) / 4 for i in range(24)
+    ]
+    it = [dict(t='line', p=[40, 146, 410, 146], c='muted', w=1.6)]
+    it += [
+        dict(t='poly', pts=[p.p(i, v) for i, v in enumerate(GAS)], c='force', w=2.4, parte='s'),
+        dict(t='poly', pts=[p.p(i, v) for i, v in enumerate(tendenza) if v], c='force2', w=3.4, parte='t'),
+    ]
+    it += [dict(t='circle', p=[*p.p(i, v), 3.6], c='force', parte='s') for i, v in enumerate(GAS)]
+    for i in (4, 8, 12, 16, 20):
+        x = p.X(i)
+        it.append(
+            dict(t='line', p=[x, p.Y(tendenza[i]) - 3, x, p.Y(GAS[i]) + 5], c='force3', w=2.4, dash=True, parte='c')
+        )
+    for k in range(6):
+        it.append(scritta(p.X(4 * k), 165, str(1960 + k), 'muted', 13))
+    return dict(w=430, h=176, items=it)
+
+
+@fig
+def correlogramma(en):
+    # la memoria letta passo per passo: decrescente con φ = 0,8, alternata con φ = −0,7
+    it = []
+    for riga, (fi, c, parte, nome) in enumerate(
+        ((0.8, 'force', 'l', 'φ = 0.8' if en else 'φ = 0,8'), (-0.7, 'force2', 'a', 'φ = −0.7' if en else 'φ = −0,7'))
+    ):
+        y0 = 84 if riga == 0 else 178
+        it.append(dict(t='line', p=[40, y0, 410, y0], c='muted', w=1.6))
+        for k in range(9):
+            x, y = 58 + 40 * k, y0 - 60 * fi**k
+            if abs(y - y0) > 2:
+                it.append(dict(t='line', p=[x, y0, x, round(y, 1)], c=c, w=5, parte=parte))
+            it.append(dict(t='circle', p=[x, round(y, 1), 5], c=c, parte=parte))
+            if riga == 1:
+                it.append(scritta(x, 246, str(k), 'muted', 13.5))
+        it.append(scritta(408, y0 - 42, nome, c, 16, a='end', parte=parte))
+    it.append(scritta(222, 266, T(en, 'ritardo', 'lag'), 'muted', 14))
+    return dict(w=430, h=276, items=it)
+
+
+@fig
+def ventaglidate(en):
+    # due previsioni da oggi in avanti: chi torna verso la media e chi vaga
+    p = Piano(150, 142, 20, 9.6)
+    passato = (1.2, 0.4, 1.9, 1.1, 2.6, 4)
+    passi = range(13)
+
+    def raggio(h, fi):
+        return 1.96 * math.sqrt(sum(fi ** (2 * k) for k in range(h)))
+
+    it = [
+        dict(t='line', p=[30, 142, 414, 142], c='muted', w=1.6),
+        dict(t='line', p=[150, 14, 150, 206], c='muted', w=1.6, dash=True),
+        dict(t='poly', pts=[p.p(k - 5, v) for k, v in enumerate(passato)], c='text', w=2.6),
+        scritta(144, 204, T(en, 'oggi', 'today'), 'muted', 14, a='end'),
+    ]
+    for fi, c, parte in ((1, 'force2', 'v'), (0.8, 'force', 'm')):
+        centro = [4 * fi**h for h in passi]
+        it.append(dict(t='poly', pts=[p.p(h, centro[h]) for h in passi], c=c, w=2.6, parte=parte))
+        for segno in (-1, 1):
+            punti = [p.p(h, centro[h] + segno * raggio(h, fi)) for h in passi]
+            it.append(dict(t='poly', pts=punti, c=c, w=2, dash=True, parte=parte))
+    it += [
+        scritta(408, 22, T(en, 'una serie che vaga', 'a wandering series'), 'force2', 15, a='end', parte='v'),
+        scritta(408, 202, T(en, 'una serie con memoria', 'a series with memory'), 'force', 15, a='end', parte='m'),
+    ]
+    return dict(w=430, h=214, items=it)
+
+
+@fig
+def passeggiate(en):
+    # due serie nate da dadi diversi che salgono insieme per caso, e le loro variazioni
+    r = random.Random(13)
+    a, b = [0.0], [0.0]
+    for _ in range(80):
+        a.append(a[-1] + r.gauss(0, 1))
+        b.append(b[-1] + r.gauss(0, 1))
+    p = Piano(24, 140, 4.8, 7)
+    it = [
+        dict(t='line', p=[20, 160, 412, 160], c='muted', w=1.4),
+        dict(t='poly', pts=[p.p(k, round(v, 2)) for k, v in enumerate(a)], c='force', w=2.4, parte='v'),
+        dict(t='poly', pts=[p.p(k, round(v, 2)) for k, v in enumerate(b)], c='force2', w=2.4, parte='v'),
+        scritta(30, 30, T(en, 'i valori: r = 0,85', 'the values: r = 0.85'), 'force3', 15, a='start', parte='v'),
+        scritta(
+            30, 184, T(en, 'le variazioni: r = −0,03', 'the changes: r = −0.03'), 'accent', 15, a='start', parte='d'
+        ),
+    ]
+    for serie, y0, c in ((a, 214, 'force'), (b, 250, 'force2')):
+        punti = [[round(24 + 4.8 * (k + 1), 1), round(y0 - 6 * (serie[k + 1] - serie[k]), 1)] for k in range(80)]
+        it.append(dict(t='poly', pts=punti, c=c, w=1.8, parte='d'))
+    return dict(w=430, h=272, items=it)

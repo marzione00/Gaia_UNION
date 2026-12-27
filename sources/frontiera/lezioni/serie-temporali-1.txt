@@ -1,0 +1,274 @@
+unit: serie-temporali-1
+titolo: Dati in fila ¦ Data in a row
+sottotitolo: Separare ciò che cresce, ciò che torna e ciò che resta ¦ Separating what grows, what returns and what is left
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il consumo crolla, forse ¦ Consumption collapses, perhaps
+Nel terzo trimestre del $1967$ il Regno Unito consumò $112$ milioni di therm di gas, contro i $176$ del secondo: il $36\%$ in meno. Un titolo direbbe «crollo dei consumi». Eppure in quegli anni il consumo cresceva. Che cosa va tolto dal numero per sapere come andavano davvero le cose?
+@ In the third quarter of $1967$ the United Kingdom consumed $112$ million therms of gas, against $176$ in the second: $36\%$ less. A headline would say “consumption collapses”. And yet in those years consumption was growing. What must be removed from the number to know how things were really going?
+:::
+D'estate si scalda meno, ogni anno. Il confronto fra due trimestri vicini mescola il calendario con la notizia. Finora i dati di questo corso si potevano mescolare come carte senza perdere niente; qui l'ordine è metà dell'informazione. Una sequenza di misure nel tempo si chiama **serie temporale**.
+@ In summer there is less heating, every year. The comparison between two neighbouring quarters mixes the calendar with the news. So far the data of this course could be shuffled like cards without losing anything; here the order is half of the information. A sequence of measurements in time is called a **time series**.
+
+# idea
+::: idea Tre storie sovrapposte ¦ Three overlapping stories
+Una serie si può pensare come la somma di tre storie. Una lenta, la **tendenza**: dove si sta andando. Una che si ripete, la **stagione**: che cosa fa sempre l'inverno. Una imprevedibile, il **resto**: che cosa è successo questa volta. Separarle permette di rispondere a tre domande diverse, e di riconoscere la notizia vera, che di solito sta nel resto.
+@ A series can be thought of as the sum of three stories. A slow one, the **trend**: where we are going. One that repeats, the **season**: what winter always does. An unpredictable one, the **remainder**: what happened this time. Separating them allows us to answer three different questions, and to recognise the real news, which usually lies in the remainder.
+:::
+Un musicista fa lo stesso con una canzone: riconosce il basso che si muove lento, il ritmo che torna a ogni battuta, e sopra la voce che improvvisa.
+@ A musician does the same with a song: recognises the bass that moves slowly, the rhythm that returns at every bar, and above them the voice that improvises.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella canzone le parti sono state suonate davvero da tre persone. In una serie la separazione è una scelta di chi analizza, e un altro metodo la farebbe un po' diversa.
+@ In the song the parts were really played by three people. In a series the separation is a choice of the analyst, and another method would do it slightly differently.
+- Il ritmo di una canzone è costante. La stagione può cambiare con gli anni, per esempio quando il gas passa dai fornelli ai termosifoni.
+@ The rhythm of a song is constant. The season may change over the years, for example when gas passes from cookers to radiators.
+
+# esperimento
+::: previsione Quanti trimestri mediare ¦ How many quarters to average
+Per far emergere la tendenza si sostituisce ogni valore con la media dei suoi vicini. I dati sono trimestrali. Quanti trimestri conviene mediare?
+@ To bring out the trend every value is replaced with the mean of its neighbours. The data are quarterly. How many quarters is it best to average?
+( ) Due, per restare vicini ai dati.
+@ Two, to stay close to the data.
+( ) Tre, perché un numero dispari ha un centro.
+@ Three, because an odd number has a centre.
+(x) Quattro.
+@ Four.
+( ) Il più possibile.
+@ As many as possible.
+>>> esito
+Quattro: ogni finestra contiene un inverno, una primavera, un'estate e un autunno, e la stagione si cancella da sola. Con tre trimestri ne manca sempre uno, e la media continua a ondeggiare. Con moltissimi sparirebbe anche la tendenza.
+@ Four: every window contains one winter, one spring, one summer and one autumn, and the season cancels itself out. With three quarters one is always missing, and the mean goes on waving. With very many the trend would disappear too.
+:::
+::: laboratorio serie
+{"vista":"scomposta","valori":[160.1,129.7,84.8,120.1,160.1,124.9,84.8,116.9,169.7,140.9,89.7,123.3,187.3,144.1,92.9,120.1,176.1,147.3,89.7,123.3,185.7,155.3,99.3,131.3,200.1,161.7,102.5,136.1,204.9,176.1,112.1,140.9],"periodo":4,"massimo":14,"unita":"⟦milioni di therm¦million therms⟧"}
+---
+Sono trentadue trimestri, dal $1960$ al $1967$. Cambia il periodo da $4$ a $3$, poi a $5$, e guarda la tendenza e il resto. Con il periodo giusto, quale trimestre ha il resto più grande? Trovalo sulla serie originale: si vedeva?
+@ They are thirty-two quarters, from $1960$ to $1967$. Change the period from $4$ to $3$, then to $5$, and look at the trend and the remainder. With the right period, which quarter has the largest remainder? Find it in the original series: could it be seen?
+:::
+La stagione vale $+45$ d'inverno, $+11$ in primavera, $-43$ d'estate, $-13$ in autunno. Il resto, con deviazione $4{,}4$, è dieci volte più piccolo. Tolta la stagione, i due trimestri del titolo diventano $165$ e $156$: una flessione modesta, dopo un secondo trimestre insolitamente alto.
+@ The season is worth $+45$ in winter, $+11$ in spring, $-43$ in summer, $-13$ in autumn. The remainder, with standard deviation $4.4$, is ten times smaller. Once the season is removed, the two quarters of the headline become $165$ and $156$: a modest decline, after an unusually high second quarter.
+
+# formalismo
+Siano $y_1,\dots,y_n$ i valori in ordine e $s$ il **periodo**, il numero di osservazioni in un ciclo: $4$ per i trimestri, $12$ per i mesi, $7$ per i giorni della settimana.
+@ Let $y_1,\dots,y_n$ be the values in order and $s$ the **period**, the number of observations in a cycle: $4$ for quarters, $12$ for months, $7$ for the days of the week.
+::: definizione Scomposizione ¦ Decomposition
+**Additiva**: $y_t=T_t+S_t+R_t$. La tendenza $T_t$ è la **media mobile** centrata su un periodo. La stagione $S_t$ è la media degli scarti $y_t-T_t$ nello stesso posto del ciclo, corretta perché i suoi $s$ valori abbiano somma zero. Il resto è ciò che avanza.
+@ **Additive**: $y_t=T_t+S_t+R_t$. The trend $T_t$ is the **moving average** centred on one period. The season $S_t$ is the mean of the deviations $y_t-T_t$ in the same place of the cycle, corrected so that its $s$ values add up to zero. The remainder is what is left over.
+:::
+Con $s$ dispari la media mobile è quella dei vicini. Con $s$ pari una finestra di $s$ valori ha il centro fra due istanti: se ne prendono $s+1$ e si dà peso metà ai due estremi, che cadono nella stessa stagione. Per i trimestri
+@ With $s$ odd the moving average is that of the neighbours. With $s$ even a window of $s$ values has its centre between two instants: we take $s+1$ and give half weight to the two ends, which fall in the same season. For quarters
+= $$T_t=\tfrac14\left(\tfrac12y_{t-2}+y_{t-1}+y_t+y_{t+1}+\tfrac12y_{t+2}\right).$$
+::: lettura Il gas, trimestre per trimestre ¦ The gas, quarter by quarter
+{{fig:gastrimestri}}
+---
+$$\parte{s}{y_t}=\parte{t}{T_t}+\parte{c}{S_t}+R_t$$
+[s] $y_t$ : i consumi trimestrali, con un picco ogni inverno
+@ the quarterly consumption, with a peak every winter
+[t] $T_t$ : la media mobile su quattro trimestri; ai bordi mancano due valori per parte
+@ the moving average over four quarters; at the edges two values are missing on each side
+[c] $S_t$ : lo scarto dell'inverno, quasi uguale ogni anno: circa $45$
+@ the deviation of winter, almost the same every year: about $45$
+:::
+Il valore **destagionalizzato** è $y_t-S_t$. È quello che gli istituti di statistica pubblicano per l'occupazione e la produzione, perché due mesi vicini diventino confrontabili.
+@ The **seasonally adjusted** value is $y_t-S_t$. It is what statistical institutes publish for employment and production, so that two neighbouring months become comparable.
+**Quando l'onda cresce.** Se d'inverno si consuma sempre il $30\%$ in più, l'ampiezza della stagione cresce con il livello. Si usa la forma **moltiplicativa** $y_t=T_t\cdot S_t\cdot R_t$, che con i logaritmi torna una somma.
+@ **When the wave grows.** If in winter $30\%$ more is always consumed, the amplitude of the season grows with the level. We use the **multiplicative** form $y_t=T_t\cdot S_t\cdot R_t$, which with logarithms becomes a sum again.
+| Disegno della serie | Che cosa suggerisce |
+@ | Drawing of the series | What it suggests |
+|---|---|
+| onde di ampiezza costante | scomposizione additiva |
+@ | waves of constant amplitude | additive decomposition |
+| onde che crescono con il livello | logaritmi, poi additiva |
+@ | waves that grow with the level | logarithms, then additive |
+| un gradino improvviso | è cambiato qualcosa: metodo, legge, definizione |
+@ | a sudden step | something has changed: method, law, definition |
+| resto che ondeggia a lungo sopra e poi sotto zero | c'è [memoria](unit:serie-temporali-2) fra osservazioni vicine |
+@ | a remainder that waves for long above and then below zero | there is [memory](unit:serie-temporali-2) between neighbouring observations |
+::: approfondimento Il respiro del pianeta ¦ The breathing of the planet
+Nel marzo del $1958$ Charles David Keeling cominciò a misurare l'anidride carbonica nell'aria sul vulcano Mauna Loa, alle Hawaii. Il primo anno trovò un'onda: il valore scende da maggio a settembre, quando le foreste dell'emisfero nord crescono, e risale d'inverno. Il secondo anno l'onda era uguale e un po' più in alto. Da allora la stagione è rimasta di circa $6$ parti per milione, mentre la tendenza è passata da $315$ a oltre $420$. Una serie breve avrebbe mostrato soltanto il respiro delle foreste. Ne servì una lunga, tenuta in vita per decenni contro i tagli di bilancio, per vedere l'altra storia.
+@ In March $1958$ Charles David Keeling began to measure the carbon dioxide in the air on the volcano Mauna Loa, in Hawaii. The first year he found a wave: the value falls from May to September, when the forests of the northern hemisphere grow, and rises again in winter. The second year the wave was the same and slightly higher. Since then the season has stayed at about $6$ parts per million, while the trend has passed from $315$ to over $420$. A short series would have shown only the breathing of the forests. A long one was needed, kept alive for decades against budget cuts, to see the other story.
+:::
+
+# dimostrazione
+**La media mobile cancella la stagione.** Sia $S_t$ periodica con periodo $s$ e somma zero su un ciclo. Una finestra di $s$ valori consecutivi contiene ogni posto del ciclo una volta sola, e la somma è zero. Con la finestra di $s+1$ valori e pesi metà agli estremi, i due estremi sono lo stesso posto del ciclo e insieme contano uno: ancora zero. $\square$
+@ **The moving average cancels the season.** Let $S_t$ be periodic with period $s$ and sum zero over a cycle. A window of $s$ consecutive values contains every place of the cycle exactly once, and the sum is zero. With the window of $s+1$ values and half weights at the ends, the two ends are the same place of the cycle and together count as one: still zero. $\square$
+**E conserva le rette.** Se $T_t=a+bt$, la media pesata con pesi simmetrici attorno a $t$ è $a+bt$: i termini $bk$ e $-bk$ si annullano. Una curva invece viene un po' schiacciata: per $T_t=t^2$ resta in più $\sum_kw_kk^2$, che per i trimestri vale $\tfrac14(2+1+1+2)=1{,}5$. $\square$
+@ **And preserves lines.** If $T_t=a+bt$, the weighted mean with weights symmetric around $t$ is $a+bt$: the terms $bk$ and $-bk$ cancel. A curve instead is slightly flattened: for $T_t=t^2$ there remains in addition $\sum_kw_kk^2$, which for quarters is $\tfrac14(2+1+1+2)=1.5$. $\square$
+**Riduce il rumore.** Con resti indipendenti di varianza $\sigma^2$ la media mobile ha varianza $\sigma^2\sum w_k^2$: per i trimestri $\tfrac{1}{16}\left(\tfrac14+1+1+1+\tfrac14\right)\sigma^2\approx 0{,}22\,\sigma^2$. $\square$
+@ **It reduces the noise.** With independent remainders of variance $\sigma^2$ the moving average has variance $\sigma^2\sum w_k^2$: for quarters $\tfrac{1}{16}\left(\tfrac14+1+1+1+\tfrac14\right)\sigma^2\approx 0.22\,\sigma^2$. $\square$
+
+# esempi
+::: esempio Due anni a mano ¦ Two years by hand
+Scomporre la serie trimestrale $10,14,8,12,14,18,12,16$.
+@ Decompose the quarterly series $10,14,8,12,14,18,12,16$.
+**La tendenza.** Al terzo trimestre: $\tfrac14(5+14+8+12+7)=11{,}5$. Poi $12{,}5;\ 13{,}5;\ 14{,}5$: cresce di uno a trimestre.
+@ **The trend.** At the third quarter: $\tfrac14(5+14+8+12+7)=11.5$. Then $12.5;\ 13.5;\ 14.5$: it grows by one per quarter.
+**Gli scarti.** $8-11{,}5=-3{,}5$; $12-12{,}5=-0{,}5$; $14-13{,}5=0{,}5$; $18-14{,}5=3{,}5$. Hanno già somma zero: sono la stagione.
+@ **The deviations.** $8-11.5=-3.5$; $12-12.5=-0.5$; $14-13.5=0.5$; $18-14.5=3.5$. They already add up to zero: they are the season.
+**Il resto.** Zero ovunque: la serie era una retta più un ciclo.
+@ **The remainder.** Zero everywhere: the series was a line plus a cycle.
+:::
+::: esempio Il titolo da correggere ¦ The headline to be corrected
+Riscrivere la notizia del terzo trimestre $1967$ con i dati destagionalizzati, e confrontarla con lo stesso trimestre dell'anno prima, $102{,}5$.
+@ Rewrite the news of the third quarter of $1967$ with the seasonally adjusted data, and compare it with the same quarter of the year before, $102.5$.
+**Destagionalizzati.** $176{,}1-10{,}9=165{,}2$ e $112{,}1+43{,}4=155{,}5$: $-6\%$.
+@ **Seasonally adjusted.** $176.1-10.9=165.2$ and $112.1+43.4=155.5$: $-6\%$.
+**Su un anno.** $\tfrac{112{,}1}{102{,}5}\approx 1{,}094$: $+9\%$.
+@ **Over a year.** $\tfrac{112.1}{102.5}\approx 1.094$: $+9\%$.
+**La notizia.** «Consumi in crescita del $9\%$ su base annua, in lieve calo rispetto a una primavera eccezionale.»
+@ **The news.** “Consumption up $9\%$ on the year, slightly down from an exceptional spring.”
+:::
+Il programma scompone la serie del gas e cerca il trimestre più insolito.
+@ The program decomposes the gas series and looks for the most unusual quarter.
+```python Tendenza, stagione, resto ¦ Trend, season, remainder
+y = [160.1, 129.7, 84.8, 120.1, 160.1, 124.9, 84.8, 116.9,
+     169.7, 140.9, 89.7, 123.3, 187.3, 144.1, 92.9, 120.1,
+     176.1, 147.3, 89.7, 123.3, 185.7, 155.3, 99.3, 131.3,
+     200.1, 161.7, 102.5, 136.1, 204.9, 176.1, 112.1, 140.9]
+T = {t: (y[t - 2] / 2 + y[t - 1] + y[t] + y[t + 1] + y[t + 2] / 2) / 4
+     for t in range(2, len(y) - 2)}
+⟦grezza¦raw⟧ = []
+for q in range(4):
+    v = [y[t] - T[t] for t in T if t % 4 == q]
+    ⟦grezza¦raw⟧.append(sum(v) / len(v))
+S = [g - sum(⟦grezza¦raw⟧) / 4 for g in ⟦grezza¦raw⟧]
+print("⟦stagione¦season⟧", [round(s, 1) for s in S])
+R = {t: y[t] - T[t] - S[t % 4] for t in T}
+t = max(R, key=lambda t: abs(R[t]))
+print("⟦resto massimo¦largest remainder⟧", 1960 + t // 4, "⟦trimestre¦quarter⟧", t % 4 + 1, round(R[t], 1))
+print("⟦tendenza¦trend⟧", round(T[2], 1), "->", round(T[29], 1))
+>>> uscita
+⟦stagione [45.1, 10.9, -43.4, -12.6]¦season [45.1, 10.9, -43.4, -12.6]⟧
+⟦resto massimo 1960 trimestre 4 9.6¦largest remainder 1960 quarter 4 9.6⟧
+⟦tendenza 123.7 -> 157.9¦trend 123.7 -> 157.9⟧
+```
+Il resto più grande cade nei primi trimestri, quando la stagione era meno ampia di quella media: un segno che negli anni l'onda si stava allargando.
+@ The largest remainder falls in the first quarters, when the season was less wide than the average one: a sign that over the years the wave was widening.
+
+# errori
+::: errore Confrontare mesi vicini senza togliere la stagione ¦ Comparing neighbouring months without removing the season
+Vendite di gelati in calo a ottobre, disoccupazione in aumento a gennaio: succede ogni anno. Si confronta con lo stesso mese dell'anno prima, o si usano dati destagionalizzati.
+@ Ice cream sales down in October, unemployment up in January: it happens every year. We compare with the same month of the year before, or use seasonally adjusted data.
+:::
+::: errore Leggere la tendenza fino all'ultimo giorno ¦ Reading the trend up to the last day
+La media mobile centrata si ferma prima dei bordi. I metodi che la prolungano fino a oggi devono indovinare i dati mancanti, e la rivedono quando arrivano. La svolta annunciata sull'ultimo punto è spesso un effetto di questo.
+@ The centred moving average stops before the edges. The methods that extend it to today must guess the missing data, and revise it when they arrive. The turning point announced on the last point is often an effect of this.
+:::
+::: errore Vedere cicli nel rumore lisciato ¦ Seeing cycles in smoothed noise
+La media mobile di puro rumore produce onde lente e regolari. Prima di dare loro un nome si controlla se compaiono anche con un altro metodo.
+@ The moving average of pure noise produces slow and regular waves. Before giving them a name we check whether they also appear with another method.
+:::
+
+# esercizi
+::: esercizio Destagionalizzare due mesi ¦ Adjusting two months [base]
+Un negozio vende $240$ a dicembre e $150$ a gennaio. La stagione vale $+80$ a dicembre e $-20$ a gennaio. Le vendite, al netto del calendario, sono salite o scese?
+@ A shop sells $240$ in December and $150$ in January. The season is worth $+80$ in December and $-20$ in January. Net of the calendar, did sales rise or fall?
+>>> soluzione
+**I valori.** $240-80=160$ e $150+20=170$.
+@ **The values.** $240-80=160$ and $150+20=170$.
+---
+**La risposta.** Salite, di circa il $6\%$, mentre i numeri grezzi segnano un calo del $37\%$.
+@ **The answer.** They rose, by about $6\%$, while the raw numbers show a fall of $37\%$.
+:::
+::: esercizio Una settimana di visite ¦ A week of visits [base]
+Le visite giornaliere a un sito hanno un ciclo settimanale. Quanti giorni deve contenere la media mobile? Serve il trucco dei pesi metà? Quanti valori della tendenza mancano con $30$ giorni di dati?
+@ The daily visits to a site have a weekly cycle. How many days must the moving average contain? Is the trick of the half weights needed? How many values of the trend are missing with $30$ days of data?
+>>> soluzione
+**La finestra.** Sette giorni, numero dispari: niente pesi metà.
+@ **The window.** Seven days, an odd number: no half weights.
+---
+**I bordi.** Mancano tre valori all'inizio e tre alla fine: ne restano $24$.
+@ **The edges.** Three values are missing at the beginning and three at the end: $24$ remain.
+:::
+::: esercizio La differenza su un anno ¦ The difference over a year [medio]
+Sia $y_t=a+bt+S_t+R_t$ con $S$ di periodo $s$. Calcola $y_t-y_{t-s}$. Che cosa è sparito, che cosa resta, e che cosa succede alla varianza del rumore?
+@ Let $y_t=a+bt+S_t+R_t$ with $S$ of period $s$. Calculate $y_t-y_{t-s}$. What has disappeared, what remains, and what happens to the variance of the noise?
+>>> soluzione
+**Il calcolo.** $bs+(S_t-S_{t-s})+(R_t-R_{t-s})=bs+R_t-R_{t-s}$.
+@ **The calculation.** $bs+(S_t-S_{t-s})+(R_t-R_{t-s})=bs+R_t-R_{t-s}$.
+---
+**Che cosa resta.** La crescita di un ciclo intero. Livello e stagione sono spariti senza stimarli.
+@ **What remains.** The growth of a whole cycle. Level and season have disappeared without estimating them.
+---
+**Il rumore.** Con resti indipendenti la varianza raddoppia: è il prezzo del metodo, e spiega perché le variazioni annue saltellano.
+@ **The noise.** With independent remainders the variance doubles: it is the price of the method, and explains why yearly changes jump about.
+:::
+::: esercizio Additiva o moltiplicativa ¦ Additive or multiplicative [medio]
+Nel $1949$ i passeggeri dei voli internazionali vanno da $104$ a $148$ migliaia al mese, nel $1960$ da $390$ a $622$. Quale scomposizione conviene? Verifica con differenza e rapporto fra massimo e minimo.
+@ In $1949$ the passengers of international flights go from $104$ to $148$ thousand per month, in $1960$ from $390$ to $622$. Which decomposition is best? Check with the difference and the ratio between maximum and minimum.
+>>> soluzione
+**Le differenze.** $44$ e $232$: cinque volte tanto.
+@ **The differences.** $44$ and $232$: five times as much.
+---
+**I rapporti.** $1{,}42$ e $1{,}59$: molto più stabili.
+@ **The ratios.** $1.42$ and $1.59$: much more stable.
+---
+**La scelta.** Moltiplicativa, cioè additiva sui logaritmi. Il rapporto cresce anch'esso un poco: d'estate si viaggiava sempre di più.
+@ **The choice.** Multiplicative, that is additive on the logarithms. The ratio also grows a little: people travelled more and more in summer.
+:::
+::: esercizio Onde nate dal nulla ¦ Waves born of nothing [avanzato]
+Gli $e_t$ sono rumore indipendente con varianza $\sigma^2$, e $m_t=\tfrac{e_{t-1}+e_t+e_{t+1}}3$. Calcola la covarianza fra $m_t$ e $m_{t+1}$, $m_{t+2}$, $m_{t+3}$ e le correlazioni. Che cosa vede chi guarda il grafico di $m$?
+@ The $e_t$ are independent noise with variance $\sigma^2$, and $m_t=\tfrac{e_{t-1}+e_t+e_{t+1}}3$. Calculate the covariance between $m_t$ and $m_{t+1}$, $m_{t+2}$, $m_{t+3}$ and the correlations. What does someone looking at the chart of $m$ see?
+>>> soluzione
+**I termini comuni.** $m_t$ ed $m_{t+1}$ ne condividono due, $m_{t+2}$ uno, $m_{t+3}$ nessuno. Covarianze $\tfrac{2\sigma^2}9$, $\tfrac{\sigma^2}9$, $0$; varianza $\tfrac{3\sigma^2}9$.
+@ **The common terms.** $m_t$ and $m_{t+1}$ share two, $m_{t+2}$ one, $m_{t+3}$ none. Covariances $\tfrac{2\sigma^2}9$, $\tfrac{\sigma^2}9$, $0$; variance $\tfrac{3\sigma^2}9$.
+---
+**Le correlazioni.** $\tfrac23$, $\tfrac13$, $0$.
+@ **The correlations.** $\tfrac23$, $\tfrac13$, $0$.
+---
+**Il grafico.** Tratti che salgono e scendono con dolcezza, come un ciclo economico. Lo notarono Slutsky e Yule negli anni venti: lisciare crea somiglianza fra vicini, e l'occhio la chiama onda.
+@ **The chart.** Stretches that rise and fall gently, like an economic cycle. Slutsky and Yule noticed it in the nineteen-twenties: smoothing creates resemblance between neighbours, and the eye calls it a wave.
+:::
+
+# domande
+::: domanda Che cosa è una notizia ¦ What is news
+Un aeroporto annuncia il record di passeggeri ad agosto. La tendenza cresce da anni e agosto è sempre il mese più alto. In quale parte della scomposizione si cerca la notizia?
+@ An airport announces a record number of passengers in August. The trend has been growing for years and August is always the highest month. In which part of the decomposition do we look for the news?
+( ) Nella stagione. | Agosto è il massimo ogni anno.
+@ In the season. | August is the maximum every year.
+( ) Nella tendenza. | Se cresce da anni, il record di ogni agosto era atteso.
+@ In the trend. | If it has been growing for years, the record of every August was expected.
+(x) Nel resto. | È la parte che calendario e crescita abituale lasciano senza spiegazione.
+@ In the remainder. | It is the part that calendar and usual growth leave without explanation.
+:::
+::: domanda La finestra sbagliata ¦ The wrong window
+Con dati mensili e ciclo annuale si usa una media mobile di dieci mesi. Che cosa si vede nella tendenza?
+@ With monthly data and a yearly cycle a moving average of ten months is used. What do we see in the trend?
+( ) La stessa di dodici mesi, un po' più ruvida. | Mancherebbero sempre due mesi, ogni volta diversi.
+@ The same as with twelve months, slightly rougher. | Two months would always be missing, different ones each time.
+(x) Un'onda annuale residua. | La stagione si cancella soltanto se la finestra contiene cicli interi.
+@ A residual yearly wave. | The season cancels only if the window contains whole cycles.
+( ) Una retta. | Lo sarebbe se la serie non avesse curve.
+@ A line. | It would be if the series had no curves.
+:::
+::: domanda Mescolare le carte ¦ Shuffling the cards
+Che cosa resta uguale se i trentadue trimestri vengono rimescolati a caso?
+@ What stays the same if the thirty-two quarters are shuffled at random?
+( ) La stagione. | Ogni posto del ciclo riceverebbe trimestri qualsiasi.
+@ The season. | Every place of the cycle would receive any quarters.
+( ) La tendenza. | Diventerebbe una linea quasi piatta con ondulazioni casuali.
+@ The trend. | It would become an almost flat line with random undulations.
+(x) Media, deviazione e istogramma. | Ignorano l'ordine, e per questo da soli raccontano poco di una serie.
+@ Mean, standard deviation and histogram. | They ignore the order, and for this reason alone they say little about a series.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- In una serie l'ordine è informazione: tendenza, stagione, resto.
+@ In a series the order is information: trend, season, remainder.
+- La media mobile su un periodo intero cancella la stagione e conserva le rette.
+@ The moving average over a whole period cancels the season and preserves lines.
+- Per confrontare mesi vicini si toglie la stagione; oppure si confronta con un anno prima.
+@ To compare neighbouring months we remove the season; or we compare with a year before.
+- Onde che crescono con il livello chiedono i logaritmi.
+@ Waves that grow with the level call for logarithms.
+:::
+**Prima di questa lezione**: [Controllare un modello](unit:regressione-4); [Il modello lineare](unit:regressione-2).
+@ **Before this lesson**: [Checking a model](unit:regressione-4); [The linear model](unit:regressione-2).
+**Dopo questa lezione**: [La memoria di una serie](unit:serie-temporali-2).
+@ **After this lesson**: [The memory of a series](unit:serie-temporali-2).
+**Per approfondire**: R. J. Hyndman e G. Athanasopoulos, *Forecasting: Principles and Practice*, il capitolo 3; J. Durbin e S. J. Koopman, *Time Series Analysis by State Space Methods*, da cui vengono i dati sul gas.
+@ **Further reading**: R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, chapter 3; J. Durbin and S. J. Koopman, *Time Series Analysis by State Space Methods*, from which the gas data come.
