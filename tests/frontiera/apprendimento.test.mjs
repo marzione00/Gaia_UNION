@@ -466,12 +466,15 @@ test('stati nascosti: confronto con tutte le file possibili', () => {
     assert.deepEqual(H.strada, file.reduce((a, b) => (b.p > a.p ? b : a)).s);
 });
 test('una striscia arrotolata: la strada fra vicini ritrova l’ordine, l’ombra più lunga no', () => {
-    const P = A.rotolo(80, 0.05, 2),
+    const P = A.rotolo(120, 0.03, 1),
         vero = P.map((_, i) => i),
         D = A.distendi(P, 5),
         ombra = A.componenti(P).punteggi.map(s => s[0]);
     assert.ok(Math.abs(A.ordineComune(D.posti, vero)) > 0.99);
     assert.ok(Math.abs(A.ordineComune(ombra, vero)) < 0.8);
+    // Troppi vicini aprono scorciatoie fra un giro e l'altro, troppo pochi lasciano la striscia a pezzi.
+    assert.ok(Math.abs(A.ordineComune(A.distendi(P, 14).posti, vero)) < 0.9);
+    assert.equal(A.distendi(P, 1).posti, null);
     assert.equal(
         A.distendi(
             [

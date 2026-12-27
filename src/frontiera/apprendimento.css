@@ -176,3 +176,20 @@
 .lab-piano .fusione.cinque {
     stroke: var(--t-cinque);
 }
+/* componenti principali */
+.lab-piano .asse-ombra {
+    stroke: var(--t-due);
+    stroke-width: 2;
+}
+.lab-piano .filo-ombra {
+    stroke: #8093b5;
+    stroke-width: 0.8;
+    opacity: 0.6;
+}
+.lab-piano .tono.meno {
+    fill: var(--t-cinque);
+}
+.lab-piano .foglio-cifra.usato {
+    stroke: var(--t-tre);
+    stroke-width: 2;
+}
