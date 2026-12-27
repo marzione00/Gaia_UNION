@@ -60,7 +60,9 @@ export function apri(q) {
                     detto,
                     prove[i][estrazioni - 1] === null
                         ? 'ancora nessun caso'
-                        : `${percento(prove[i][estrazioni - 1], 2)}, come ${numero(contano[i].efficaci, 0)} casi buoni`
+                        : MODI[i][0] === 'cambia'
+                          ? `${percento(prove[i][estrazioni - 1], 2)}, da estrazioni legate fra loro`
+                          : `${percento(prove[i][estrazioni - 1], 2)}, come ${numero(contano[i].efficaci, 0)} casi buoni`
                 ]),
                 ['prodotti per la risposta esatta', `${ordinata.voci} eliminando, ${piena * R.length} elencando`]
             ]);

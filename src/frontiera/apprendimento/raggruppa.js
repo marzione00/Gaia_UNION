@@ -85,9 +85,11 @@ export function scartoDalCaso(P, massimo, { riferimenti = 20, seme = 1, tentativ
         return { k, scarto: m - w(P, k), incerto: s * Math.sqrt(1 + 1 / riferimenti) };
     });
 }
-/** Il più piccolo k che nessun gruppo in più migliora oltre l'incertezza. */
-export const quantiGruppi = S =>
-    (S.slice(0, -1).find((s, i) => s.scarto >= S[i + 1].scarto - S[i + 1].incerto) ?? S.at(-1)).k;
+/** Il più piccolo k il cui scarto dal caso raggiunge il più alto, a meno dell'incertezza di quello. */
+export const quantiGruppi = S => {
+    const alto = S.reduce((a, b) => (b.scarto > a.scarto ? b : a));
+    return S.find(s => s.scarto >= alto.scarto - alto.incerto).k;
+};
 
 /** Le coppie su cui due divisioni sono d'accordo, corrette per il caso: 1 se coincidono, circa 0 se una è a sorte. */
 export function accordo(g, h) {

@@ -18,12 +18,15 @@
 .lab-piano .zona.cinque {
     fill: var(--t-cinque);
 }
+.lab-apprendimento text.tacca.nome-uno,
 .lab-apprendimento .nome-uno {
     fill: var(--t-uno);
 }
+.lab-apprendimento text.tacca.nome-due,
 .lab-apprendimento .nome-due {
     fill: var(--t-due);
 }
+.lab-apprendimento text.tacca.nome-tre,
 .lab-apprendimento .nome-tre {
     fill: var(--t-tre);
 }
@@ -255,6 +258,9 @@
 }
 .lab-piano text.lancio.futuro {
     opacity: 0.3;
+}
+.lab-piano .spezzata.cinque {
+    stroke: var(--t-cinque);
 }
 .lab-piano .spezzata.sottile {
     stroke-width: 1.4;

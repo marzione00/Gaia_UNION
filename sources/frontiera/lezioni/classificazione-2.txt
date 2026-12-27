@@ -1,0 +1,288 @@
+unit: classificazione-2
+titolo: Dalla retta alla probabilità ¦ From the line to probability
+sottotitolo: La regressione logistica, e la sorpresa come errore ¦ Logistic regression, and surprise as error
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una probabilità di 1,3 ¦ A probability of 1.3
+Codifichi *versicolor* con $0$ e *virginica* con $1$, e adatti una retta alla larghezza del petalo. Per un petalo di $2{,}5$ cm la retta risponde $1{,}3$. Per uno di $1{,}0$ risponde $-0{,}16$. Che cosa vuol dire?
+@ You code *versicolor* as $0$ and *virginica* as $1$, and fit a line to the width of the petal. For a petal of $2.5$ cm the line answers $1.3$. For one of $1.0$ it answers $-0.16$. What does it mean?
+:::
+Nulla: una probabilità sta fra $0$ e $1$. Serve una funzione che prenda il punteggio di una retta, libero di andare ovunque, e lo trasformi in una probabilità. E serve un modo di misurare l'errore di chi dichiara «$70\%$» e poi scopre com'è andata.
+@ Nothing: a probability lies between $0$ and $1$. We need a function that takes the score of a line, free to go anywhere, and turns it into a probability. And we need a way of measuring the error of someone who declares “$70\%$” and then finds out what happened.
+
+# idea
+::: idea La bilancia degli indizi ¦ The scales of clues
+Ogni indizio aggiunge un peso su un piatto o sull'altro. Un petalo largo pesa per *virginica*, uno corto per *versicolor*. La lancetta segna la somma: può andare lontanissimo. Una scala curva, sotto la lancetta, traduce la somma in fiducia. Al centro un piccolo peso sposta molto, verso gli estremi non si nota quasi.
+@ Every clue adds a weight to one pan or the other. A wide petal weighs in favour of *virginica*, a short one of *versicolor*. The needle marks the sum: it can go very far. A curved scale, under the needle, translates the sum into confidence. In the centre a small weight shifts a lot, towards the ends it is hardly noticed.
+:::
+La somma dei pesi è una retta, o un piano. La scala curva è la **funzione logistica**.
+@ The sum of the weights is a line, or a plane. The curved scale is the **logistic function**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una bilancia somma pesi indipendenti. Due indizi che dicono la stessa cosa qui si dividono il peso, e i coefficienti vanno letti insieme.
+@ Scales add independent weights. Two clues that say the same thing here share the weight, and the coefficients must be read together.
+- I pesi veri nessuno li conosce: si stimano, e portano la loro incertezza.
+@ Nobody knows the true weights: they are estimated, and bring their uncertainty.
+
+# esperimento
+::: previsione Spostare la soglia di sicurezza ¦ Shifting the degree of confidence
+Il punteggio di un fiore passa da $0$ a $2$, e la sua probabilità di essere *virginica* da $0{,}50$ a $0{,}88$. Un altro fiore passa da $4$ a $6$. Di quanto cambia la sua probabilità?
+@ The score of one flower goes from $0$ to $2$, and its probability of being *virginica* from $0.50$ to $0.88$. Another flower goes from $4$ to $6$. How much does its probability change?
+( ) Anche lei di $0{,}38$, perché il passo è uguale.
+@ Also by $0.38$, because the step is the same.
+(x) Pochissimo: da $0{,}982$ a $0{,}998$.
+@ Very little: from $0.982$ to $0.998$.
+( ) Supera $1$.
+@ It exceeds $1$.
+( ) Si dimezza.
+@ It halves.
+>>> esito
+Lo stesso passo nel punteggio moltiplica sempre le **quote** $\tfrac p{1-p}$ per lo stesso numero, qui $e^2\approx 7{,}4$. Vicino a $1$ le quote possono crescere molto mentre la probabilità si muove appena.
+@ The same step in the score always multiplies the **odds** $\tfrac p{1-p}$ by the same number, here $e^2\approx 7.4$. Near $1$ the odds can grow a lot while the probability barely moves.
+:::
+::: laboratorio classifica
+{"vista":"logistica"}
+---
+Muovi la retta a mano e guarda la sorpresa media. Poi lasciala trovare al calcolo. Quali fiori restano dalla parte sbagliata?
+@ Move the line by hand and watch the mean surprise. Then let the calculation find it. Which flowers stay on the wrong side?
+:::
+Il calcolo trova il punteggio $-45{,}3+5{,}75\,\ell+10{,}4\,w$, con lunghezza $\ell$ e larghezza $w$ in centimetri. Il confine è la retta dove il punteggio vale zero. Tre *versicolor* e tre *virginica* restano dalla parte sbagliata: sei su cento, quanto il metodo dei vicini, con tre numeri al posto di cento fiori da ricordare.
+@ The calculation finds the score $-45.3+5.75\,\ell+10.4\,w$, with length $\ell$ and width $w$ in centimetres. The border is the line where the score is zero. Three *versicolor* and three *virginica* stay on the wrong side: six out of a hundred, as many as the nearest-neighbour method, with three numbers in place of a hundred flowers to remember.
+
+# formalismo
+::: definizione Regressione logistica ¦ Logistic regression
+$$P(y=1\mid x)=\sigma(z),\qquad \parte{z}{z=b_0+b_1x_1+\dots+b_px_p},\qquad \parte{s}{\sigma(z)=\frac1{1+e^{-z}}}$$
+[z] punteggio : una somma pesata delle misure, che può valere qualunque numero
+@ score : a weighted sum of the measurements, which can be any number
+[s] funzione logistica : porta il punteggio fra $0$ e $1$, con $\sigma(0)=\tfrac12$
+@ logistic function : it brings the score between $0$ and $1$, with $\sigma(0)=\tfrac12$
+:::
+Invertendo si trova $z=\ln\tfrac p{1-p}$: il punteggio è il logaritmo delle quote. Da qui il significato dei coefficienti: aumentando $x_j$ di uno, con le altre misure ferme, le quote si **moltiplicano** per $e^{b_j}$.
+@ Inverting we find $z=\ln\tfrac p{1-p}$: the score is the logarithm of the odds. Hence the meaning of the coefficients: increasing $x_j$ by one, with the other measurements fixed, the odds are **multiplied** by $e^{b_j}$.
+**La perdita.** Chi dichiara probabilità $p$ per ciò che poi accade paga la sorpresa $-\ln p$: zero se era sicuro e aveva ragione, tantissimo se era sicuro e aveva torto. Con $p_i=\sigma(z_i)$, si rende minima
+@ **The loss.** Whoever declares probability $p$ for what then happens pays the surprise $-\ln p$: zero if they were sure and right, a great deal if they were sure and wrong. With $p_i=\sigma(z_i)$, we minimise
+= $$S(b)=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big].$$
+È la massima verosimiglianza, con il segno cambiato. Si chiama anche **entropia incrociata**.
+@ It is maximum likelihood, with the sign changed. It is also called **cross-entropy**.
+::: legge La forma della salita ¦ The shape of the climb
+Il gradiente è $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, e la matrice delle derivate seconde è $\tfrac1nX^{\mathsf T}WX$ con $W$ diagonale di elementi $p_i(1-p_i)$. Quindi $S$ è convessa: un solo fondo, e scendendo lo si trova.
+@ The gradient is $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, and the matrix of second derivatives is $\tfrac1nX^{\mathsf T}WX$ with $W$ diagonal with elements $p_i(1-p_i)$. So $S$ is convex: a single bottom, and going down we find it.
+:::
+La formula del gradiente è identica a quella dei minimi quadrati, con $p$ al posto dei valori previsti. Una soluzione scritta in una riga manca, e si procede per passi. Il metodo di Newton ne chiede una decina.
+@ The formula of the gradient is identical to that of least squares, with $p$ in place of the predicted values. A solution written in one line is missing, and we proceed by steps. Newton's method takes about ten.
+**Quando i dati si lasciano dividere.** Se una retta separa del tutto le due classi, raddoppiare i coefficienti abbassa ancora la sorpresa: crescono senza fine, e la curva diventa un gradino. Un freno come quello della regressione li tiene finiti.
+@ **When the data can be divided.** If a line separates the two classes completely, doubling the coefficients lowers the surprise further: they grow without end, and the curve becomes a step. A brake like that of regression keeps them finite.
+**Quanto ci si può fidare.** Con molti dati le stime sono quasi normali, e l'inversa di $X^{\mathsf T}WX$, calcolata nel minimo, ne contiene le varianze. Per i petali i due coefficienti sono $5{,}75\pm2{,}31$ e $10{,}4\pm3{,}8$: entrambi lontani da zero più di due errori standard, e ancora molto incerti. Cento fiori fissano bene la posizione del confine e male la ripidità del passaggio, perché soltanto i pochi fiori vicini al confine parlano di quella.
+@ **How far we can trust it.** With many data the estimates are almost normal, and the inverse of $X^{\mathsf T}WX$, calculated at the minimum, contains their variances. For the petals the two coefficients are $5.75\pm2.31$ and $10.4\pm3.8$: both more than two standard errors away from zero, and still very uncertain. A hundred flowers fix the position of the border well and the steepness of the passage badly, because only the few flowers near the border speak of the latter.
+| | Minimi quadrati | Logistica |
+@ | | Least squares | Logistic |
+|---|---|---|
+| risposta | un numero | una probabilità |
+@ | answer | a number | a probability |
+| perdita | scarto al quadrato | sorpresa |
+@ | loss | squared deviation | surprise |
+| $+1$ in $x_j$ | aggiunge $b_j$ | moltiplica le quote per $e^{b_j}$ |
+@ | $+1$ in $x_j$ | adds $b_j$ | multiplies the odds by $e^{b_j}$ |
+| soluzione | in una riga | per passi |
+@ | solution | in one line | by steps |
+::: approfondimento Una curva nata dalle popolazioni ¦ A curve born from populations
+La curva logistica fu introdotta da Pierre-François Verhulst fra il $1838$ e il $1845$, per descrivere una popolazione che cresce in fretta e poi rallenta quando le risorse scarseggiano. Un secolo più tardi Joseph Berkson la propose per dosi e risposte dei farmaci, al posto della curva normale allora in uso, e coniò la parola *logit* per il logaritmo delle quote. Molti colleghi la trovarono un gioco di prestigio. Oggi è lo strato finale di gran parte delle reti neurali.
+@ The logistic curve was introduced by Pierre-François Verhulst between $1838$ and $1845$, to describe a population that grows fast and then slows down when resources run short. A century later Joseph Berkson proposed it for doses and responses of drugs, in place of the normal curve then in use, and coined the word *logit* for the logarithm of the odds. Many colleagues found it a conjuring trick. Today it is the final layer of most neural networks.
+:::
+
+# dimostrazione
+**Il gradiente.** Si parte da $\sigma'(z)=\sigma(z)(1-\sigma(z))$. Per un caso la perdita è $\ell=-y\ln p-(1-y)\ln(1-p)$, con derivata rispetto a $z$
+@ **The gradient.** We start from $\sigma'(z)=\sigma(z)(1-\sigma(z))$. For one case the loss is $\ell=-y\ln p-(1-y)\ln(1-p)$, with derivative with respect to $z$
+= $$\Big(-\frac yp+\frac{1-y}{1-p}\Big)p(1-p)=-y(1-p)+(1-y)p=p-y.$$
+Poiché $\tfrac{\partial z}{\partial b_j}=x_j$, sommando sui casi si trova $\tfrac1nX^{\mathsf T}(p-y)$. $\square$
+@ Since $\tfrac{\partial z}{\partial b_j}=x_j$, summing over the cases we find $\tfrac1nX^{\mathsf T}(p-y)$. $\square$
+**La convessità.** Derivando ancora, $\tfrac{\partial(p-y)}{\partial b_k}=p(1-p)x_k$, quindi la matrice è $\tfrac1n\sum_ip_i(1-p_i)x_ix_i^{\mathsf T}$. Per ogni vettore $v$ si ha $v^{\mathsf T}Hv=\tfrac1n\sum_ip_i(1-p_i)(x_i^{\mathsf T}v)^2\ge0$. $\square$
+@ **The convexity.** Differentiating again, $\tfrac{\partial(p-y)}{\partial b_k}=p(1-p)x_k$, so the matrix is $\tfrac1n\sum_ip_i(1-p_i)x_ix_i^{\mathsf T}$. For every vector $v$ we have $v^{\mathsf T}Hv=\tfrac1n\sum_ip_i(1-p_i)(x_i^{\mathsf T}v)^2\ge0$. $\square$
+**Due campane danno una logistica.** Se dentro ogni classe $x$ è normale con la stessa varianza $s^2$ e medie $\mu_0$, $\mu_1$, il logaritmo del rapporto fra le densità è $\tfrac{(\mu_1-\mu_0)x}{s^2}-\tfrac{\mu_1^2-\mu_0^2}{2s^2}$: una retta. Con il teorema di Bayes $P(1\mid x)$ è esattamente una logistica. $\square$
+@ **Two bells give a logistic.** If within every class $x$ is normal with the same variance $s^2$ and means $\mu_0$, $\mu_1$, the logarithm of the ratio between the densities is $\tfrac{(\mu_1-\mu_0)x}{s^2}-\tfrac{\mu_1^2-\mu_0^2}{2s^2}$: a line. By Bayes' theorem $P(1\mid x)$ is exactly a logistic. $\square$
+
+# esempi
+::: esempio Il fiore del problema ¦ The flower of the problem
+Con il punteggio $-45{,}272+5{,}7545\,\ell+10{,}4467\,w$, che probabilità ha di essere *virginica* un petalo di $5{,}0\times1{,}7$? E uno di $4{,}5\times1{,}5$?
+@ With the score $-45.272+5.7545\,\ell+10.4467\,w$, what probability does a petal of $5.0\times1.7$ have of being *virginica*? And one of $4.5\times1.5$?
+**Il primo.** $z=-45{,}272+28{,}773+17{,}759=1{,}26$, quindi $p=\sigma(1{,}26)\approx 0{,}78$.
+@ **The first.** $z=-45.272+28.773+17.759=1.26$, so $p=\sigma(1.26)\approx 0.78$.
+**Il secondo.** $z=-45{,}272+25{,}895+15{,}670=-3{,}71$, quindi $p\approx 0{,}024$.
+@ **The second.** $z=-45.272+25.895+15.670=-3.71$, so $p\approx 0.024$.
+**La lettura.** Il primo sta vicino al confine, e la risposta lo dice: «probabilmente *virginica*» è diverso da «*virginica*».
+@ **The reading.** The first lies near the border, and the answer says so: “probably *virginica*” is different from “*virginica*”.
+:::
+::: esempio Un millimetro in più ¦ One more millimetre
+Di quanto si moltiplicano le quote se il petalo si allarga di un millimetro? E se si allunga di un millimetro?
+@ By how much are the odds multiplied if the petal is one millimetre wider? And if it is one millimetre longer?
+**Largo.** $e^{10{,}4467\cdot0{,}1}\approx 2{,}84$.
+@ **Wider.** $e^{10.4467\cdot0.1}\approx 2.84$.
+**Lungo.** $e^{5{,}7545\cdot0{,}1}\approx 1{,}78$.
+@ **Longer.** $e^{5.7545\cdot0.1}\approx 1.78$.
+**La lettura.** Il confronto fra i due coefficienti vale perché le unità sono le stesse, centimetri. Con unità diverse direbbe poco.
+@ **The reading.** The comparison between the two coefficients holds because the units are the same, centimetres. With different units it would say little.
+:::
+::: esempio Il conto della sorpresa ¦ The bill of surprise
+Due previsori dicono la probabilità di pioggia per tre giorni: A dichiara $0{,}9$, $0{,}8$, $0{,}1$; B dichiara $0{,}99$, $0{,}99$, $0{,}30$. Piove i primi due giorni e anche il terzo. Chi paga meno?
+@ Two forecasters give the probability of rain for three days: A declares $0.9$, $0.8$, $0.1$; B declares $0.99$, $0.99$, $0.30$. It rains on the first two days and also on the third. Who pays less?
+**A.** $-\ln0{,}9-\ln0{,}8-\ln0{,}1\approx 0{,}105+0{,}223+2{,}303=2{,}63$.
+@ **A.** $-\ln0.9-\ln0.8-\ln0.1\approx 0.105+0.223+2.303=2.63$.
+**B.** $0{,}010+0{,}010+1{,}204=1{,}22$.
+@ **B.** $0.010+0.010+1.204=1.22$.
+**La lettura.** Quasi tutto il conto di A viene da un giorno solo. La sorpresa punisce la sicurezza sbagliata, molto più di quanto premi quella giusta.
+@ **The reading.** Almost all of A's bill comes from a single day. Surprise punishes misplaced confidence, far more than it rewards the right kind.
+:::
+```python Newton in poche righe ¦ Newton in a few lines
+from math import exp, log
+
+x = [1.0, 1.2, 1.3, 1.4, 1.5, 1.5, 1.6, 1.8, 1.8, 1.9, 2.0, 2.1, 2.3, 2.5]
+y = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1]
+a = b = 0.0
+for ⟦giro¦step⟧ in range(1, 9):
+    p = [1 / (1 + exp(-a - b * v)) for v in x]
+    w = [q * (1 - q) for q in p]
+    ga, gb = sum(q - t for q, t in zip(p, y)), sum((q - t) * v for q, t, v in zip(p, y, x))
+    h0, h1, h2 = sum(w), sum(u * v for u, v in zip(w, x)), sum(u * v * v for u, v in zip(w, x))
+    d = h0 * h2 - h1 * h1
+    a, b = a - (h2 * ga - h1 * gb) / d, b - (h0 * gb - h1 * ga) / d
+    p = [1 / (1 + exp(-a - b * v)) for v in x]
+    s = -sum(log(q if t else 1 - q) for q, t in zip(p, y)) / len(x)
+    if ⟦giro¦step⟧ in (1, 2, 4, 8):
+        print(⟦giro¦step⟧, f"{a:8.3f} {b:7.3f} {s:.5f}")
+print("⟦confine¦border⟧", f"{-a / b:.3f}")
+>>> uscita
+1   -6.145   3.599 0.37596
+2   -9.893   5.838 0.32177
+4  -13.289   7.873 0.31026
+8  -13.355   7.913 0.31026
+⟦confine 1.688¦border 1.688⟧
+```
+Dopo otto passi i coefficienti sono fermi. Ogni passo risolve un problema di minimi quadrati pesati, con pesi $p(1-p)$: contano di più i casi incerti.
+@ After eight steps the coefficients are still. Each step solves a weighted least-squares problem, with weights $p(1-p)$: the uncertain cases count more.
+
+La probabilità passa da $0{,}1$ a $0{,}9$ quando il punteggio va da $-2{,}2$ a $2{,}2$: con una pendenza di $7{,}9$ per centimetro bastano sei millimetri di petalo. Fuori da quella fascia la risposta è quasi una certezza, dentro conviene guardare un secondo indizio.
+@ The probability goes from $0.1$ to $0.9$ when the score goes from $-2.2$ to $2.2$: with a slope of $7.9$ per centimetre six millimetres of petal are enough. Outside that band the answer is almost a certainty, inside it pays to look at a second clue.
+
+# errori
+::: errore Leggere il coefficiente come una probabilità ¦ Reading the coefficient as a probability
+$b_j=0{,}7$ non vuol dire «settanta per cento in più». Le quote si moltiplicano per $e^{0{,}7}\approx 2$, e la probabilità cambia di una quantità che dipende dal punto di partenza.
+@ $b_j=0.7$ does not mean “seventy per cent more”. The odds are multiplied by $e^{0.7}\approx 2$, and the probability changes by an amount that depends on the starting point.
+:::
+::: errore Fidarsi di coefficienti enormi ¦ Trusting enormous coefficients
+Se il programma restituisce coefficienti di qualche migliaio, o avverte che non si è fermato, le classi sono separate da una retta. La regola divide bene, e le probabilità che dichiara sono quasi tutte $0$ o $1$, senza giustificazione.
+@ If the program returns coefficients of a few thousand, or warns that it has not stopped, the classes are separated by a line. The rule divides well, and the probabilities it declares are almost all $0$ or $1$, without justification.
+:::
+::: errore Credere che il confine sia una curva ¦ Believing that the border is a curve
+La curva a esse è quella della probabilità. Il confine, dove $p=\tfrac12$, è la retta $z=0$. Per un confine curvo servono colonne curve, come $x^2$.
+@ The S-shaped curve is that of the probability. The border, where $p=\tfrac12$, is the line $z=0$. For a curved border we need curved columns, such as $x^2$.
+:::
+
+# esercizi
+::: esercizio Quote e punteggi ¦ Odds and scores [base]
+Trova quote e punteggio per $p=0{,}5$, $0{,}8$, $0{,}99$. Che probabilità corrisponde a $z=-2$?
+@ Find odds and score for $p=0.5$, $0.8$, $0.99$. What probability corresponds to $z=-2$?
+>>> soluzione
+**Quote.** $1$, $4$, $99$. **Punteggi.** $0$, $\ln4\approx 1{,}39$, $\ln99\approx 4{,}60$.
+@ **Odds.** $1$, $4$, $99$. **Scores.** $0$, $\ln4\approx 1.39$, $\ln99\approx 4.60$.
+---
+**Il contrario.** $\sigma(-2)=\tfrac1{1+e^2}\approx 0{,}12$.
+@ **The other way.** $\sigma(-2)=\tfrac1{1+e^2}\approx 0.12$.
+:::
+::: esercizio Dove sta il confine ¦ Where the border lies [base]
+Un modello dà $z=-6+2x$. Trova il confine, la probabilità per $x=4$ e l'effetto di un'unità in più.
+@ A model gives $z=-6+2x$. Find the border, the probability for $x=4$ and the effect of one more unit.
+>>> soluzione
+**Il confine.** $x=3$.
+@ **The border.** $x=3$.
+---
+**In quattro.** $z=2$, $p\approx 0{,}88$. **Un'unità in più** moltiplica le quote per $e^2\approx 7{,}4$.
+@ **At four.** $z=2$, $p\approx 0.88$. **One more unit** multiplies the odds by $e^2\approx 7.4$.
+:::
+::: esercizio Il modello più povero ¦ The poorest model [medio]
+Con la sola costante $b_0$, mostra che il minimo della sorpresa si ha quando $\sigma(b_0)$ è la quota di uno fra i dati. Con $30$ uno su $100$, quanto valgono $b_0$ e la sorpresa media?
+@ With the constant $b_0$ alone, show that the smallest surprise is reached when $\sigma(b_0)$ is the share of ones among the data. With $30$ ones out of $100$, what are $b_0$ and the mean surprise?
+>>> soluzione
+**Il gradiente.** $\tfrac1n\sum(p-y_i)=p-\bar y=0$, quindi $p=\bar y$.
+@ **The gradient.** $\tfrac1n\sum(p-y_i)=p-\bar y=0$, so $p=\bar y$.
+---
+**I numeri.** $b_0=\ln\tfrac{0{,}3}{0{,}7}\approx -0{,}85$ e sorpresa $-0{,}3\ln0{,}3-0{,}7\ln0{,}7\approx 0{,}61$. È l'entropia di una moneta truccata, e il punteggio da battere.
+@ **The numbers.** $b_0=\ln\tfrac{0.3}{0.7}\approx -0.85$ and surprise $-0.3\ln0.3-0.7\ln0.7\approx 0.61$. It is the entropy of a loaded coin, and the score to beat.
+:::
+::: esercizio Un passo di discesa ¦ One step of descent [medio]
+Due casi: $x=1$ con $y=1$ e $x=-1$ con $y=0$, senza costante. Da $b=0$ fai un passo di discesa con lunghezza $1$ sulla sorpresa media. Quanto vale $b$, e quanto è calata la sorpresa?
+@ Two cases: $x=1$ with $y=1$ and $x=-1$ with $y=0$, without a constant. From $b=0$ take one step of descent of length $1$ on the mean surprise. What is $b$, and how much has the surprise fallen?
+>>> soluzione
+**Il gradiente.** Con $p=\tfrac12$ per entrambi, $\tfrac12\big[(\tfrac12-1)\cdot1+(\tfrac12-0)\cdot(-1)\big]=-\tfrac12$.
+@ **The gradient.** With $p=\tfrac12$ for both, $\tfrac12\big[(\tfrac12-1)\cdot1+(\tfrac12-0)\cdot(-1)\big]=-\tfrac12$.
+---
+**Il passo.** $b=0+\tfrac12=0{,}5$. La sorpresa passa da $\ln2\approx 0{,}693$ a $\ln(1+e^{-0{,}5})\approx 0{,}474$.
+@ **The step.** $b=0+\tfrac12=0.5$. The surprise goes from $\ln2\approx 0.693$ to $\ln(1+e^{-0.5})\approx 0.474$.
+---
+**Continuando.** I due casi sono separati da una retta: $b$ crescerebbe per sempre.
+@ **Going on.** The two cases are separated by a line: $b$ would grow forever.
+:::
+::: esercizio Perché proprio la sorpresa ¦ Why surprise [avanzato]
+La vera probabilità è $q$ e si dichiara $p$. Mostra che la sorpresa media $-q\ln p-(1-q)\ln(1-p)$ è minima per $p=q$. Vale lo stesso per $q(1-p)^2+(1-q)p^2$? E per la perdita $|y-p|$?
+@ The true probability is $q$ and we declare $p$. Show that the mean surprise $-q\ln p-(1-q)\ln(1-p)$ is smallest for $p=q$. Does the same hold for $q(1-p)^2+(1-q)p^2$? And for the loss $|y-p|$?
+>>> soluzione
+**La sorpresa.** La derivata $-\tfrac qp+\tfrac{1-q}{1-p}$ si annulla per $p=q$, ed è crescente.
+@ **The surprise.** The derivative $-\tfrac qp+\tfrac{1-q}{1-p}$ vanishes for $p=q$, and is increasing.
+---
+**Il quadrato.** La derivata $-2q(1-p)+2(1-q)p=2(p-q)$: ancora $p=q$.
+@ **The square.** The derivative $-2q(1-p)+2(1-q)p=2(p-q)$: again $p=q$.
+---
+**Il valore assoluto.** $q(1-p)+(1-q)p=q+p(1-2q)$ è una retta in $p$: conviene dichiarare $1$ se $q>\tfrac12$. Una perdita così insegna a mentire.
+@ **The absolute value.** $q(1-p)+(1-q)p=q+p(1-2q)$ is a line in $p$: it pays to declare $1$ if $q>\tfrac12$. Such a loss teaches us to lie.
+:::
+
+# domande
+::: domanda Un coefficiente negativo ¦ A negative coefficient
+In un modello sul rischio di guasto il coefficiente delle ore di manutenzione è $-0{,}5$. Che cosa dice?
+@ In a model of the risk of failure the coefficient of the hours of maintenance is $-0.5$. What does it say?
+(x) Ogni ora moltiplica le quote di guasto per circa $0{,}61$. | $e^{-0{,}5}\approx 0{,}607$.
+@ Every hour multiplies the odds of failure by about $0.61$. | $e^{-0.5}\approx 0.607$.
+( ) Metà dei guasti dipende dalla manutenzione. | Il coefficiente riguarda le quote, e da solo tace sulle cause.
+@ Half the failures depend on maintenance. | The coefficient concerns the odds, and alone it is silent about causes.
+( ) Ogni ora toglie il $50\%$ alla probabilità di guasto. | La probabilità cambia in modo diverso secondo il punto di partenza.
+@ Every hour takes $50\%$ off the probability of failure. | The probability changes in different ways according to the starting point.
+:::
+::: domanda La sicurezza sbagliata ¦ Misplaced confidence
+Un modello dichiara $p=0$ per qualcosa che poi accade. Quanto vale la sua sorpresa media sui mille casi della prova?
+@ A model declares $p=0$ for something that then happens. What is its mean surprise over the thousand cases of the test?
+(x) Infinita. | $-\ln0$ è infinito, e una media con un termine infinito è infinita.
+@ Infinite. | $-\ln0$ is infinite, and a mean with an infinite term is infinite.
+( ) Dipende dagli altri casi. | Gli altri possono essere perfetti: il conto resta infinito.
+@ It depends on the other cases. | The others may be perfect: the bill stays infinite.
+( ) Cresce di un millesimo. | Accadrebbe contando gli errori, che pesano tutti uguale.
+@ It grows by a thousandth. | It would happen if we counted the errors, which all weigh the same.
+:::
+::: domanda Un confine ad anello ¦ A ring-shaped border
+Una classe sta dentro un cerchio, l'altra fuori. Una regressione logistica su $x_1$ e $x_2$ sbaglia metà dei casi. Che cosa fai?
+@ One class lies inside a circle, the other outside. A logistic regression on $x_1$ and $x_2$ gets half the cases wrong. What do you do?
+(x) Aggiungi la colonna $x_1^2+x_2^2$. | Il punteggio diventa una funzione della distanza dal centro, e il confine un cerchio.
+@ You add the column $x_1^2+x_2^2$. | The score becomes a function of the distance from the centre, and the border a circle.
+( ) Rinunci alla logistica. | Basta darle le colonne giuste.
+@ You give up the logistic. | It is enough to give it the right columns.
+( ) Aumenti i passi di Newton. | Il minimo è già raggiunto: il migliore confine rettilineo è quello.
+@ You increase the Newton steps. | The minimum is already reached: that is the best straight border.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un punteggio lineare, passato per la logistica, diventa una probabilità; il confine resta una retta.
+@ A linear score, passed through the logistic, becomes a probability; the border stays a line.
+- $e^{b_j}$ dice per quanto si moltiplicano le quote a ogni unità in più.
+@ $e^{b_j}$ says by how much the odds are multiplied for every extra unit.
+- La sorpresa $-\ln p$ premia chi dichiara le probabilità vere e punisce la sicurezza sbagliata.
+@ Surprise $-\ln p$ rewards those who declare the true probabilities and punishes misplaced confidence.
+- Il minimo è uno solo e si raggiunge per passi, salvo classi del tutto separate.
+@ The minimum is unique and is reached by steps, unless the classes are completely separate.
+:::
+**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Il valore più credibile](unit:stima-3).
+@ **Before this lesson**: [A border between two species](unit:classificazione-1); [The most credible value](unit:stima-3).
+**Dopo questa lezione**: [Scegliere la soglia](unit:classificazione-3).
+@ **After this lesson**: [Choosing the threshold](unit:classificazione-3).
+**Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.
+@ **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.
