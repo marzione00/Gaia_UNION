@@ -6,6 +6,7 @@ from . import (  # noqa: F401
     algebra,
     algoritmi,
     analisi,
+    apprendimento,
     discreta,
     piu_variabili,
     probabilita,

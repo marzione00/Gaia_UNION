@@ -210,18 +210,18 @@
 .lab-piano .legame.reciso line {
     stroke-dasharray: 3 5;
 }
-.lab-piano .legame.aperto line {
+.lab-piano .legame.via-aperta line {
     stroke: var(--t-tre);
     stroke-width: 3;
 }
-.lab-piano .legame.aperto path {
+.lab-piano .legame.via-aperta path {
     fill: var(--t-tre);
 }
-.lab-piano .legame.chiuso line {
+.lab-piano .legame.via-chiusa line {
     stroke: var(--t-cinque);
     stroke-dasharray: 6 4;
 }
-.lab-piano .legame.chiuso path {
+.lab-piano .legame.via-chiusa path {
     fill: var(--t-cinque);
 }
 .lab-piano .credenza .cassa {

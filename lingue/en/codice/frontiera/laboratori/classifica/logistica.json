@@ -1,0 +1,17 @@
+{
+ "Classificazione: una probabilità che sale": "Classification: a probability that rises",
+ "larghezza del petalo (cm)": "petal width (cm)",
+ "dove vale metà": "where it is one half",
+ "Trova la curva migliore": "Find the best curve",
+ "sorpresa media": "mean surprise",
+ "la più piccola possibile": "the smallest possible",
+ "sbagliati con soglia a metà": "wrong with the threshold at one half",
+ "{0} su {1}": "{0} of {1}",
+ "{0} pallido": null,
+ "probabilità di «{0}»": "probability of “{0}”",
+ "Questa è la curva più credibile: metà a {0}, e nel punto più ripido la probabilità sale di {1} ogni decimo.": "This is the most credible curve: one half at {0}, and at the steepest point the probability rises by {1} every tenth.",
+ "Sorpresa media {0}. Ogni risposta pesa quanto era ritenuta improbabile: poche certezze sbagliate costano molto.": "Mean surprise {0}. Every answer weighs as much as it was thought improbable: a few wrong certainties cost a lot.",
+ "!ripidezza": "steepness",
+ "!due": null,
+ "!uno": null
+}

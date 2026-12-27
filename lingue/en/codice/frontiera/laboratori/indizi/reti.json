@@ -1,0 +1,22 @@
+{
+ "!nuvole": "clouds",
+ "!irrigatore": "sprinkler",
+ "!pioggia": "rain",
+ "erba bagnata": "wet grass",
+ "strada bagnata": "wet road",
+ "!intruso": "intruder",
+ "!temporale": "storm",
+ "!allarme": "alarm",
+ "chiama la vicina": "neighbour calls",
+ "chiama il custode": "caretaker calls",
+ "caso grave": "severe case",
+ "cura nuova": "new treatment",
+ "!guarigione": "recovery",
+ "legame {0} {1}": null,
+ "credenza {0} {1}": null,
+ "tacca destra": null,
+ "sì": "yes",
+ "!reciso": null,
+ "!si": null,
+ "!no": "no"
+}

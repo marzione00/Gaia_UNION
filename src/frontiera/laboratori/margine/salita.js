@@ -108,7 +108,7 @@ export function apri(q) {
                 },
                 frase: divisi
                     ? 'Sollevati abbastanza, i due gruppi si dividono con una linea. Riportata in basso, la linea diventa due tagli.'
-                    : 'Sulla retta un taglio solo non basta: un gruppo sta in mezzo all’altro. Solleva i punti.'
+                    : 'Sulla retta un taglio solo è insufficiente, perché un gruppo sta in mezzo all’altro. Solleva i punti.'
             };
         },
         tocca(dove) {

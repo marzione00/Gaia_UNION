@@ -108,7 +108,7 @@ export function apri(q) {
                 toccato: P,
                 frase:
                     qui.deviazione > 0.9 * conf.alta
-                        ? 'Qui i dati non dicono quasi nulla: la previsione torna al valore di partenza, con tutta la sua incertezza.'
+                        ? 'Qui i dati tacciono quasi del tutto, e la previsione torna al valore di partenza, con tutta la sua incertezza.'
                         : `In ${numero(guarda, 1)} il valore sta, con il 95% di fiducia, fra ${numero(qui.media - 1.96 * qui.deviazione, 2)} e ${numero(qui.media + 1.96 * qui.deviazione, 2)}. Tocca il piano per aggiungere una misura.`
             };
         },

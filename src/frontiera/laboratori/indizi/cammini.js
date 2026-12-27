@@ -80,7 +80,7 @@ export function apri(q) {
                 figura: disegnaRete(R, {
                     probabili,
                     veste: n => (n === da || n === a ? 'capo' : noti.includes(n) ? 'conosciuto' : ''),
-                    filo: (x, y) => (fili(aperti, x, y) ? 'aperto' : fili(tutti, x, y) ? 'chiuso' : '')
+                    filo: (x, y) => (fili(aperti, x, y) ? 'via-aperta' : fili(tutti, x, y) ? 'via-chiusa' : '')
                 }),
                 toccato: sottoIlDito(R),
                 bene: !aperti.length,

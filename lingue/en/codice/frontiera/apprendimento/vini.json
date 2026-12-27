@@ -1,0 +1,18 @@
+{
+ "Barolo": "Barolo",
+ "Grignolino": "Grignolino",
+ "Barbera": "Barbera",
+ "!alcol": "alcohol",
+ "acido malico": "malic acid",
+ "!ceneri": "ash",
+ "alcalinità delle ceneri": "alkalinity of ash",
+ "!magnesio": "magnesium",
+ "fenoli totali": "total phenols",
+ "!flavonoidi": "flavonoids",
+ "fenoli non flavonoidi": "nonflavonoid phenols",
+ "!proantocianine": "proanthocyanins",
+ "intensità del colore": "colour intensity",
+ "!tinta": "hue",
+ "assorbimento a 280 e 315 nm": "absorbance at 280 and 315 nm",
+ "!prolina": "proline"
+}

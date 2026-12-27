@@ -1,0 +1,18 @@
+{
+ "Indizi e credenze: chi sa qualcosa di chi": "Clues and beliefs: who knows something about whom",
+ "Nodi conosciuti": "Known nodes",
+ "Da": "From",
+ "conosco: {0}": "I know: {0}",
+ "cammino {0}": "path {0}",
+ "chiuso in {0}": "closed at {0}",
+ "quanto cambia uno sapendo l’altro": "how much one changes knowing the other",
+ "Fra questi due nodi manca qualunque cammino: sapere l’uno lascia l’altro com’era.": "Between these two nodes there is no path at all: knowing one leaves the other as it was.",
+ "{0}: sapere «{1}» sposta la probabilità di «{2}».": "{0}: knowing “{1}” moves the probability of “{2}”.",
+ "Un cammino è aperto": "One path is open",
+ "{0} cammini sono aperti": "{0} paths are open",
+ "Ogni cammino è chiuso: con ciò che si conosce, sapere «{0}» lascia «{1}» com’era.": "Every path is closed: with what is known, knowing “{0}” leaves “{1}” as it was.",
+ "!aperto": "open",
+ "!nulla": "nothing",
+ "!capo": null,
+ "!conosciuto": null
+}

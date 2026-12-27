@@ -1,0 +1,18 @@
+{
+ "Raggruppamento: centri che si spostano": "Clustering: centres that move",
+ "centro {0}": null,
+ "Mosse": "Moves",
+ "quanti centri": "how many centres",
+ "Partenza": "Start",
+ "da punti a caso": "from random points",
+ "da punti lontani fra loro": "from points far from each other",
+ "Un’altra partenza": "Another start",
+ "somma dei quadrati delle distanze": "sum of the squared distances",
+ "alla fine di questa partenza": "at the end of this start",
+ "la più bassa fra {0} partenze": "the lowest among {0} starts",
+ "punti per gruppo": "points per group",
+ "Fermi, a {0}: un’altra partenza era arrivata a {1}. Questo è un minimo soltanto locale.": "Still, at {0}: another start had reached {1}. This is only a local minimum.",
+ "Fermi: nessun punto cambia più gruppo. La somma è {0}.": "Still: no point changes group any more. The sum is {0}.",
+ "Ogni punto ha scelto il centro più vicino. Ora i centri si sposteranno in mezzo ai loro punti.": "Every point has chosen the nearest centre. Now the centres will move to the middle of their points.",
+ "Ogni centro è andato nella media dei suoi punti. Ora qualche punto cambierà gruppo.": "Every centre has gone to the mean of its points. Now some points will change group."
+}

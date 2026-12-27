@@ -1,0 +1,21 @@
+{
+ "Kernel: sollevare i punti": "Kernels: raising the points",
+ "prodotto: xy": "product: xy",
+ "quadrato: (xy + 1)²": "square: (xy + 1)²",
+ "campana: exp(−γ(x − y)²)": "bell: exp(−γ(x − y)²)",
+ "quanto si sollevano": "how much they rise",
+ "γ della campana": "γ of the bell",
+ "Somiglianza": "Likeness",
+ "coppia scelta": "pair chosen",
+ "la loro somiglianza": "their likeness",
+ "coppie nella tabella": "pairs in the table",
+ "quota {0}{1}": null,
+ "tacca sinistra": null,
+ "somiglianze fra le coppie": "likenesses between the pairs",
+ "Sollevati abbastanza, i due gruppi si dividono con una linea. Riportata in basso, la linea diventa due tagli.": "Raised enough, the two groups are divided by a line. Brought back down, the line becomes two cuts.",
+ "Sulla retta un taglio solo è insufficiente, perché un gruppo sta in mezzo all’altro. Solleva i punti.": "On the line a single cut is insufficient, because one group lies in the middle of the other. Raise the points.",
+ " votante": null,
+ "!cinque": null,
+ "!tre": null,
+ " segnata": null
+}
