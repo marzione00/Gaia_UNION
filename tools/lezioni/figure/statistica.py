@@ -521,3 +521,104 @@ def treresidui(en):
         it += [dict(t='circle', p=[x0 + 14 + 12 * i, 62 - v, 4.2], c=colore, parte=parte) for i, v in enumerate(valori)]
         it.append(scritta(x0 + 62, 134, nome, colore, 15, parte=parte))
     return dict(w=430, h=146, items=it)
+
+
+@fig
+def fradentro(en):
+    # tre gruppi: quanto distano le medie dalla media di tutti, quanto distano i dati dalla loro media
+    gruppi = ((4, 5, 6), (7, 8, 9), (7, 9, 11))
+    p = Piano(0, 226, 1, 18)
+    it = [
+        dict(t='line', p=[24, p.Y(7.33), 406, p.Y(7.33)], c='accent', w=2.2, dash=True, parte='g'),
+        scritta(20, p.Y(7.33) - 8, T(en, 'media di tutti', 'overall mean'), 'accent', 14, a='start', parte='g'),
+    ]
+    for k, g in enumerate(gruppi):
+        x, m = 92 + 124 * k, sum(g) / 3
+        it.append(dict(t='line', p=[x - 40, p.Y(m), x + 50, p.Y(m)], c='force2', w=3.4, parte='f'))
+        for i, v in enumerate(g):
+            px = x - 24 + 24 * i
+            if v != m:
+                it.append(dict(t='line', p=[px, p.Y(m), px, p.Y(v)], c='force', w=2, parte='d'))
+            it.append(dict(t='circle', p=[px, p.Y(v), 5.5], c='force', parte='d'))
+        it.append(dict(t='arrow', p=[x + 42, p.Y(7.33), x + 42, p.Y(m)], c='force2', w=2.6, parte='f'))
+        it.append(scritta(x, 188, 'ABC'[k], 'muted', 16))
+    return dict(w=430, h=200, items=it)
+
+
+@fig
+def leggef(en):
+    # la legge F con 2 e 27 gradi: la soglia al 5% e il rapporto osservato
+    p = Piano(40, 170, 54, 138)
+
+    def f(x):
+        return (1 + 2 * x / 27) ** (-14.5)
+
+    it = [
+        dict(t='line', p=[34, 170, 420, 170], c='muted', w=1.6),
+        riempi(p, f, 3.354, 6.8, 'accent', parte='s'),
+        riempi(p, f, 4.846, 6.8, 'force2', parte='v'),
+        p.curva(f, 0, 6.8, 'force', 2.8, parte='c'),
+        dict(t='line', p=[p.X(3.354), 110, p.X(3.354), 170], c='accent', w=2.2, dash=True, parte='s'),
+        dict(t='line', p=[p.X(4.846), 128, p.X(4.846), 170], c='force2', w=2.4, parte='v'),
+        scritta(p.X(3.354), 100, '3.35' if en else '3,35', 'accent', 16, parte='s'),
+        scritta(p.X(4.846), 118, '4.85' if en else '4,85', 'force2', 16, parte='v'),
+        scritta(p.X(1.3), 64, T(en, 'gruppi uguali', 'equal groups'), 'force', 15, a='start', parte='c'),
+    ]
+    for x in range(7):
+        it.append(scritta(p.X(x), 190, str(x), 'muted', 13.5))
+    return dict(w=430, h=200, items=it)
+
+
+@fig
+def interazione(en):
+    # denti di cavie: succo d'arancia e vitamina pura a tre dosi, le due spezzate si incontrano
+    p = Piano(0, 230, 1, 7)
+    arancia, pura = (13.23, 22.7, 26.06), (7.98, 16.77, 26.14)
+    xs = (86, 206, 326)
+    it = [
+        dict(t='line', p=[44, 192, 400, 192], c='muted', w=1.6),
+        dict(t='line', p=[44, 24, 44, 192], c='muted', w=1.6),
+    ]
+    for valori, c, parte in ((arancia, 'force', 'a'), (pura, 'force2', 'v')):
+        punti = [[x, p.Y(v)] for x, v in zip(xs, valori, strict=True)]
+        it.append(dict(t='poly', pts=punti, c=c, w=3, parte=parte))
+        it += [dict(t='circle', p=[*q, 5.5], c=c, parte=parte) for q in punti]
+    for x, sopra, sotto in zip(xs[:2], arancia[:2], pura[:2], strict=True):
+        it.append(dict(t='line', p=[x, p.Y(sopra) + 8, x, p.Y(sotto) - 8], c='force3', w=2.2, dash=True, parte='d'))
+    it += [
+        scritta(78, 160, '5.3' if en else '5,3', 'force3', 15, a='end', parte='d'),
+        scritta(199, 100, '5.9' if en else '5,9', 'force3', 15, a='end', parte='d'),
+        scritta(340, 66, '−0.1' if en else '−0,1', 'force3', 15, a='start', parte='d'),
+        scritta(140, 74, T(en, 'arancia', 'orange'), 'force', 15, a='end', parte='a'),
+        scritta(270, 128, T(en, 'vitamina pura', 'pure vitamin'), 'force2', 15, a='start', parte='v'),
+    ]
+    for x, dose in zip(xs, ('0,5', '1', '2'), strict=True):
+        it.append(scritta(x, 211, dose.replace(',', '.') if en else dose, 'muted', 14))
+    it.append(scritta(220, 232, T(en, 'dose, milligrammi al giorno', 'dose, milligrams per day'), 'muted', 14))
+    it.append(scritta(50, 20, T(en, 'lunghezza', 'length'), 'muted', 14, a='start'))
+    return dict(w=430, h=242, items=it)
+
+
+@fig
+def postiinfila(en):
+    # dai valori ai posti: il valore lontano occupa l'ultimo posto e niente di più
+    uno, due = (3.1, 4.2, 5.0, 6.4, 7.7), (5.6, 6.9, 8.1, 9.3, 20)
+    fila = sorted(uno + due)
+    p = Piano(8, 0, 19.8)
+    it = [
+        dict(t='line', p=[24, 48, 414, 48], c='muted', w=1.6),
+        dict(t='line', p=[24, 150, 414, 150], c='muted', w=1.6),
+        scritta(24, 24, T(en, 'i valori', 'the values'), 'muted', 14, a='start'),
+        scritta(24, 192, T(en, 'i posti', 'the ranks'), 'muted', 14, a='start'),
+    ]
+    for posto, v in enumerate(fila):
+        c, parte = ('force', 'a') if v in uno else ('force2', 'b')
+        x, x2 = p.X(v), 42 + 39.5 * posto
+        it += [
+            dict(t='line', p=[x, 54, x2, 144], c=c, w=1.8, parte=parte),
+            dict(t='circle', p=[x, 48, 5.5], c=c, parte=parte),
+            dict(t='circle', p=[x2, 150, 5.5], c=c, parte=parte),
+            scritta(x2, 172, str(posto + 1), c, 14.5, parte=parte),
+        ]
+    it.append(scritta(p.X(20), 32, '20', 'force2', 15, parte='b'))
+    return dict(w=430, h=200, items=it)
