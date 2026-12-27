@@ -51,18 +51,20 @@ Eseguiti il 27 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 728 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1240 test |
-| `npm run check` | 5714 controlli, nessun errore |
+| `npm run lint` | 783 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1267 test |
+| `npm run check` | 5824 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6660 indirizzi su 10002 file |
+| `npm run test:http` | 6741 indirizzi su 10082 file |
 | `npm run collaudo`, leggera | 87 verifiche |
 | … ingresso | 94 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parti `giri`, `sito` e `ammasso` | 2258 verifiche |
+| … frontiera, parte `giri`, tutti i laboratori | 2548 verifiche |
+| … frontiera, parti `sito` e `ammasso` | 48 verifiche |
+| … frontiera, parte `lezioni`, le sette stazioni nuove | 89 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
 
-Le lezioni e il libro sono quelli della 3.13.0, provati per intero prima della sua pubblicazione.
+Le lezioni degli altri settori e il libro sono quelli della 3.13.1, provati per intero prima della loro pubblicazione.

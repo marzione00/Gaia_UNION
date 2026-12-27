@@ -210,7 +210,10 @@ async def main():
             tutti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
             check(f'{label}: AVANZATI aggiunge la parte seconda della dispensa', 'math-p12' in tutti)
             await type_line('SIM Matematica 8')
-            await attendi(page, 'Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            # c'è già la prova di prima: si aspetta quella nuova
+            await attendi(
+                page, "String(window.GAIA?.state.terminal?.run?.scope).toLowerCase() === 'matematica'", timeout=30000
+            )
             avanzata = await page.evaluate(
                 '({ avanzati: GAIA.state.terminal.run.avanzati, unita: [...new Set(GAIA.state.terminal.run.questions.map(q => q.unita))] })'
             )
