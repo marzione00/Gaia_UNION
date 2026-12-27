@@ -1,0 +1,306 @@
+unit: analisi-delle-componenti-principali-4
+titolo: Mappe da molte dimensioni ¦ Maps from many dimensions
+sottotitolo: Distendere ciò che è arrotolato, e che cosa una mappa può inventare ¦ Unrolling what is rolled up, and what a map can invent
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una striscia arrotolata ¦ A rolled-up strip
+Arrotola una striscia di carta con sopra una fila di punti. Chi guarda il rotolo di taglio vede una spirale. L'ordine lungo la striscia è un numero solo per punto, eppure nessuna ombra lo mostra: due punti su giri vicini cadono uno accanto all'altro, anche se sulla carta sono lontani.
+@ Roll up a strip of paper with a row of points on it. Whoever looks at the roll edge-on sees a spiral. The order along the strip is a single number per point, yet no shadow shows it: two points on neighbouring turns fall next to each other, even if on the paper they are far apart.
+:::
+Le componenti principali cercano assi dritti. Se i dati stanno su una superficie curva dentro uno spazio grande, servono metodi che seguano la superficie. Restituiscono mappe bellissime, e vanno lette con prudenza.
+@ Principal components look for straight axes. If the data lie on a curved surface inside a large space, we need methods that follow the surface. They return beautiful maps, which must be read with caution.
+
+# idea
+::: idea La distanza di una formica ¦ The distance of an ant
+Una formica cammina sulla striscia arrotolata. Per lei due punti su giri vicini sono lontanissimi: deve percorrere tutto il giro. Se le chiedi le distanze, e costruisci una mappa che le rispetti, la striscia si distende da sola.
+@ An ant walks on the rolled-up strip. For it two points on neighbouring turns are very far apart: it must travel the whole turn. If you ask it for the distances, and build a map that respects them, the strip unrolls by itself.
+:::
+La formica conosce soltanto i passi corti, da un punto al vicino. Sommandoli si ottiene la strada lunga.
+@ The ant knows only the short steps, from one point to its neighbour. By adding them we obtain the long way.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Se i punti sono radi, la formica salta da un giro all'altro senza accorgersene, e la mappa si rompe.
+@ If the points are sparse, the ant jumps from one turn to the next without noticing, and the map breaks.
+- Una striscia si distende, una sfera no: per certe superfici una mappa piana fedele non esiste.
+@ A strip can be unrolled, a sphere cannot: for certain surfaces a faithful flat map is impossible.
+
+# esperimento
+::: previsione Quanti vicini per la formica ¦ How many neighbours for the ant
+Ogni punto viene unito ai suoi vicini più prossimi. Con due vicini la rete è in pezzi staccati. Con quattro l'ordine lungo la striscia si ritrova perfettamente. Che cosa succede con dieci?
+@ Every point is joined to its nearest neighbours. With two neighbours the network is in separate pieces. With four the order along the strip is found perfectly. What happens with ten?
+( ) Migliora ancora.
+@ It improves further.
+( ) Resta perfetto.
+@ It stays perfect.
+(x) Peggiora molto: compaiono scorciatoie fra un giro e l'altro.
+@ It gets much worse: shortcuts appear between one turn and the next.
+( ) La rete torna in pezzi.
+@ The network falls to pieces again.
+>>> esito
+Fra tre e sei vicini l'accordo con l'ordine vero è $1$. Con sette scende a $0{,}71$, con dieci a $0{,}53$. L'ombra più lunga si ferma a $0{,}61$. Basta un filo sbagliato per accorciare tutte le strade.
+@ Between three and six neighbours the agreement with the true order is $1$. With seven it falls to $0.71$, with ten to $0.53$. The longest shadow stops at $0.61$. One wrong thread is enough to shorten all the ways.
+:::
+::: laboratorio componenti
+{"vista":"striscia"}
+---
+Aumenta il numero dei vicini un passo alla volta e cerca il filo che rovina la mappa.
+@ Increase the number of neighbours one step at a time and look for the thread that ruins the map.
+:::
+
+# formalismo
+**Dalle distanze alle posizioni.** Spesso si conoscono soltanto le distanze: fra città, fra profili genetici, fra opinioni. Si possono ricostruire le posizioni, a meno di spostare, girare o riflettere tutto.
+@ **From distances to positions.** Often we know only the distances: between cities, between genetic profiles, between opinions. The positions can be rebuilt, up to moving, turning or reflecting everything.
+::: legge Dalle distanze ai prodotti scalari ¦ From distances to dot products
+Sia $d_{ij}$ la distanza fra i punti $i$ e $j$, e i punti siano centrati. Allora
+@ Let $d_{ij}$ be the distance between points $i$ and $j$, and let the points be centred. Then
+$$b_{ij}=x_i\cdot x_j=-\tfrac12\Big(d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot\cdot}^2}\Big),$$
+dove le barre sono medie di riga, di colonna e di tutta la tabella. Gli autovettori di $B$, moltiplicati per la radice degli autovalori, danno le posizioni.
+@ where the bars are means over the row, over the column and over the whole table. The eigenvectors of $B$, multiplied by the square root of the eigenvalues, give the positions.
+:::
+Questo procedimento si chiama **scalatura multidimensionale**. Con le distanze ordinarie ridà le componenti principali. Con altre distanze fa cose nuove.
+@ This procedure is called **multidimensional scaling**. With ordinary distances it gives back principal components. With other distances it does new things.
+**Distendere.** Il metodo **Isomap** ha tre passi: unire ogni punto ai suoi $m$ vicini; prendere come distanza la strada più corta sulla rete; applicare la scalatura a quelle distanze.
+@ **Unrolling.** The **Isomap** method has three steps: join every point to its $m$ neighbours; take as distance the shortest way on the network; apply the scaling to those distances.
+**Tenere soltanto i vicini.** Con dati molto complessi rispettare tutte le distanze su un foglio è impossibile. Il metodo **t-SNE** chiede meno: che i vicini restino vicini.
+@ **Keeping only the neighbours.** With very complex data respecting all the distances on a sheet is impossible. The **t-SNE** method asks for less: that neighbours stay neighbours.
+::: definizione Vicinanze da rispettare ¦ Closeness to respect
+$$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qquad \parte{q}{q_{ij}\propto\frac1{1+\lVert y_i-y_j\rVert^2}},\qquad \parte{c}{\min_y\ \sum_{i,j}p_{ij}\ln\frac{p_{ij}}{q_{ij}}}$$
+[p] vicinanza nei dati : una campana intorno a ogni punto; $\sigma_i$ si adatta perché ognuno abbia circa lo stesso numero di vicini
+@ closeness in the data : a bell around every point; $\sigma_i$ adapts so that each has about the same number of neighbours
+[q] vicinanza sulla mappa : cala più piano, per lasciare spazio ai punti lontani; $p_{ij}$ è la media delle due direzioni
+@ closeness on the map : it falls more slowly, to leave room for distant points; $p_{ij}$ is the mean of the two directions
+[c] sorpresa in eccesso : penalizza molto chi separa due vicini, poco chi avvicina due lontani
+@ excess surprise : it penalises heavily separating two neighbours, lightly bringing two distant points close
+:::
+**UMAP** è un parente più veloce, con una giustificazione diversa e avvertenze simili.
+@ **UMAP** is a faster relative, with a different justification and similar warnings.
+| sulla mappa di t-SNE | si può leggere? |
+@ | on the t-SNE map | can it be read? |
+|---|---|
+| due punti attaccati | sì: sono vicini anche nei dati |
+@ | two points stuck together | yes: they are close in the data too |
+| la distanza fra due isole | quasi mai |
+@ | the distance between two islands | almost never |
+| la grandezza di un'isola | no: ogni punto ha la sua scala |
+@ | the size of an island | no: every point has its own scale |
+| il numero di isole | da verificare con altri valori dei parametri |
+@ | the number of islands | to be checked with other values of the parameters |
+::: approfondimento Due articoli nello stesso numero ¦ Two articles in the same issue
+Nel dicembre del $2000$ la rivista *Science* pubblicò nello stesso numero due modi di distendere una superficie: Isomap, di Joshua Tenenbaum, Vin de Silva e John Langford, e un metodo di Sam Roweis e Lawrence Saul che chiede a ogni punto di restare la stessa mescolanza dei suoi vicini. Nel $2008$ Laurens van der Maaten e Geoffrey Hinton presentarono t-SNE, le cui mappe a isole colorate sono oggi ovunque, soprattutto in biologia. Sono così convincenti che molti articoli hanno dovuto elencare le letture sbagliate. Con i parametri scelti male, isole nette spuntano anche da una nuvola sola.
+@ In December $2000$ the journal *Science* published in the same issue two ways of unrolling a surface: Isomap, by Joshua Tenenbaum, Vin de Silva and John Langford, and a method by Sam Roweis and Lawrence Saul that asks every point to remain the same mixture of its neighbours. In $2008$ Laurens van der Maaten and Geoffrey Hinton presented t-SNE, whose maps of coloured islands are everywhere today, above all in biology. They are so convincing that many articles have had to list the wrong readings. With badly chosen parameters, sharp islands spring up even from a single cloud.
+:::
+
+# dimostrazione
+**Dalle distanze ai prodotti.** Con punti centrati, $d_{ij}^2=\lVert x_i\rVert^2+\lVert x_j\rVert^2-2x_i\cdot x_j$. Sia $s=\tfrac1n\sum_i\lVert x_i\rVert^2$. Facendo la media su $j$, e usando $\sum_jx_j=0$,
+@ **From distances to products.** With centred points, $d_{ij}^2=\lVert x_i\rVert^2+\lVert x_j\rVert^2-2x_i\cdot x_j$. Let $s=\tfrac1n\sum_i\lVert x_i\rVert^2$. Averaging over $j$, and using $\sum_jx_j=0$,
+= $$\overline{d_{i\cdot}^2}=\lVert x_i\rVert^2+s,\qquad \overline{d_{\cdot j}^2}=\lVert x_j\rVert^2+s,\qquad \overline{d_{\cdot\cdot}^2}=2s.$$
+Quindi $d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot\cdot}^2}=-2x_i\cdot x_j$. $\square$
+@ So $d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot\cdot}^2}=-2x_i\cdot x_j$. $\square$
+**Le posizioni.** $B=XX^{\mathsf T}$ è simmetrica con autovalori $\ge0$: $B=\sum_k\mu_ka_ka_k^{\mathsf T}$. Le coordinate $\sqrt{\mu_k}\,a_{ik}$ hanno gli stessi prodotti scalari, dunque le stesse distanze. Sono i punteggi delle componenti principali, perché $XX^{\mathsf T}$ e $X^{\mathsf T}X$ hanno gli stessi autovalori non nulli. $\square$
+@ **The positions.** $B=XX^{\mathsf T}$ is symmetric with eigenvalues $\ge0$: $B=\sum_k\mu_ka_ka_k^{\mathsf T}$. The coordinates $\sqrt{\mu_k}\,a_{ik}$ have the same dot products, hence the same distances. They are the scores of the principal components, because $XX^{\mathsf T}$ and $X^{\mathsf T}X$ have the same non-zero eigenvalues. $\square$
+**Perché il foglio non basta.** In $p$ dimensioni si possono mettere $p+1$ punti tutti alla stessa distanza. Sul piano al massimo tre: un quarto punto alla stessa distanza dai primi tre dovrebbe stare nel centro del loro triangolo, che dista meno del lato. Una mappa piana di dieci punti equidistanti deve per forza mentire su qualche distanza. $\square$
+@ **Why the sheet is not enough.** In $p$ dimensions we can place $p+1$ points all at the same distance. On the plane at most three: a fourth point at the same distance from the first three would have to be at the centre of their triangle, which is nearer than the side. A flat map of ten equidistant points must lie about some distance. $\square$
+
+# esempi
+::: esempio Tre paesi su una strada ¦ Three villages on a road
+Le distanze fra tre paesi sono $2$, $3$ e $5$. Ricostruisci le posizioni con il metodo.
+@ The distances between three villages are $2$, $3$ and $5$. Rebuild the positions with the method.
+**I quadrati.** Righe $(0,4,25)$, $(4,0,9)$, $(25,9,0)$: medie $\tfrac{29}3$, $\tfrac{13}3$, $\tfrac{34}3$, media generale $\tfrac{76}9$.
+@ **The squares.** Rows $(0,4,25)$, $(4,0,9)$, $(25,9,0)$: means $\tfrac{29}3$, $\tfrac{13}3$, $\tfrac{34}3$, overall mean $\tfrac{76}9$.
+**La diagonale di $B$.** $b_{11}=\tfrac{29}3-\tfrac{38}9=\tfrac{49}9$, $b_{22}=\tfrac19$, $b_{33}=\tfrac{64}9$: posizioni lunghe $\tfrac73$, $\tfrac13$, $\tfrac83$.
+@ **The diagonal of $B$.** $b_{11}=\tfrac{29}3-\tfrac{38}9=\tfrac{49}9$, $b_{22}=\tfrac19$, $b_{33}=\tfrac{64}9$: positions of length $\tfrac73$, $\tfrac13$, $\tfrac83$.
+**I segni.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ danno le distanze giuste: è la strada con i paesi in $0$, $2$, $5$, centrata in $\tfrac73$.
+@ **The signs.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ give the right distances: it is the road with the villages at $0$, $2$, $5$, centred at $\tfrac73$.
+:::
+::: esempio In linea retta o lungo l'arco ¦ In a straight line or along the arc
+Cento punti su una semicirconferenza di raggio $1$. Quanto distano gli estremi in linea retta e lungo la rete dei vicini? Che cosa restituisce Isomap?
+@ A hundred points on a semicircle of radius $1$. How far apart are the ends in a straight line and along the network of neighbours? What does Isomap return?
+**Le distanze.** In linea retta $2$. Lungo la rete circa $\pi\approx 3{,}14$: la somma di $99$ corde cortissime.
+@ **The distances.** In a straight line $2$. Along the network about $\pi\approx 3.14$: the sum of $99$ very short chords.
+**La mappa.** Un segmento lungo $3{,}14$, con i punti nell'ordine giusto: l'arco raddrizzato.
+@ **The map.** A segment $3.14$ long, with the points in the right order: the arc straightened.
+**La lettura.** L'ombra più lunga avrebbe dato un segmento lungo $2$, con i punti fitti agli estremi.
+@ **The reading.** The longest shadow would have given a segment $2$ long, with the points crowded at the ends.
+:::
+::: esempio Un'isola grande e una piccola ¦ A large island and a small one
+Una mappa t-SNE mostra due isole della stessa grandezza. Nei dati la prima ha deviazione $1$, la seconda $10$. C'è un errore?
+@ A t-SNE map shows two islands of the same size. In the data the first has deviation $1$, the second $10$. Is there an error?
+**Il motivo.** La larghezza $\sigma_i$ si adatta a ogni punto perché abbia, per esempio, trenta vicini. Un gruppo fitto e uno rado finiscono con vicinanze uguali, quindi con isole uguali.
+@ **The reason.** The width $\sigma_i$ adapts to every point so that it has, for example, thirty neighbours. A dense group and a sparse one end up with equal closeness, so with equal islands.
+**La lettura.** La grandezza di un'isola non dice quanto il gruppo sia vario. Per saperlo si torna ai dati.
+@ **The reading.** The size of an island does not say how varied the group is. To know it we go back to the data.
+:::
+```python Distendere una spirale ¦ Unrolling a spiral
+from math import cos, hypot, pi, sin, sqrt
+
+n = 80
+P = []
+for i in range(n):
+    a = 3 * pi * sqrt(0.06 + 0.94 * i / (n - 1))
+    r = 0.5 + a / (2 * pi)
+    P.append((r * cos(a), r * sin(a)))
+
+def ⟦primo_asse¦first_axis⟧(D):
+    Q = [[d * d for d in r] for r in D]
+    m = [sum(r) / n for r in Q]
+    t = sum(m) / n
+    B = [[(m[i] + m[j] - Q[i][j] - t) / 2 for j in range(n)] for i in range(n)]
+    v = [i - n / 2 + (i % 3) for i in range(n)]
+    for _ in range(300):
+        w = [sum(a * b for a, b in zip(r, v)) for r in B]
+        l = sqrt(sum(c * c for c in w))
+        v = [c / l for c in w]
+    return v
+
+def ⟦accordo¦agreement⟧(v):
+    ⟦ordine¦order⟧ = sorted(range(n), key=lambda i: v[i])
+    ⟦posto¦place⟧ = {i: k for k, i in enumerate(⟦ordine¦order⟧)}
+    return abs(1 - 6 * sum((⟦posto¦place⟧[i] - i) ** 2 for i in range(n)) / (n * (n * n - 1)))
+
+⟦dritte¦straight⟧ = [[hypot(p[0] - q[0], p[1] - q[1]) for q in P] for p in P]
+print("⟦ombra ¦shadow⟧", f"{⟦accordo¦agreement⟧(⟦primo_asse¦first_axis⟧(⟦dritte¦straight⟧)):.3f}")
+for m in (1, 2, 4, 6, 8, 12):
+    D = [[0 if i == j else 1e9 for j in range(n)] for i in range(n)]
+    for i in range(n):
+        for j in sorted(range(n), key=lambda j: ⟦dritte¦straight⟧[i][j])[1:m + 1]:
+            D[i][j] = D[j][i] = ⟦dritte¦straight⟧[i][j]
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                D[i][j] = min(D[i][j], D[i][k] + D[k][j])
+    if max(max(r) for r in D) >= 1e9:
+        print(m, "⟦rete in pezzi¦network in pieces⟧")
+    else:
+        print(m, f"{⟦accordo¦agreement⟧(⟦primo_asse¦first_axis⟧(D)):.3f} {max(max(r) for r in D):.2f}")
+>>> uscita
+⟦ombra  0.606¦shadow 0.606⟧
+1 1.000 10.26
+2 1.000 10.26
+4 1.000 10.23
+6 0.731 6.45
+8 0.646 6.14
+12 0.472 5.04
+```
+L'ultima colonna è la strada più lunga sulla rete. Quando compaiono le scorciatoie crolla, e l'ordine si perde.
+@ The last column is the longest way on the network. When the shortcuts appear it collapses, and the order is lost.
+
+# errori
+::: errore Misurare le distanze fra le isole ¦ Measuring the distances between the islands
+In una mappa t-SNE due isole vicine possono essere gruppi lontanissimi. Il metodo si occupa dei vicini, e sistema le isole dove c'è posto.
+@ In a t-SNE map two neighbouring islands may be very distant groups. The method takes care of neighbours, and settles the islands where there is room.
+:::
+::: errore Raggruppare sulla mappa ¦ Clustering on the map
+La mappa ha già deformato le densità. I gruppi si cercano nei dati, o nelle prime componenti, e la mappa serve a mostrarli.
+@ The map has already distorted the densities. Groups are looked for in the data, or in the first components, and the map serves to show them.
+:::
+::: errore Mostrare una mappa sola ¦ Showing a single map
+Il risultato dipende dal punto di partenza e dal numero di vicini. Se una forma sparisce cambiando questi numeri, era della mappa.
+@ The result depends on the starting point and on the number of neighbours. If a shape disappears when these numbers change, it belonged to the map.
+:::
+
+# esercizi
+::: esercizio Due punti ¦ Two points [base]
+Due punti distano $d$. Costruisci la tabella $B$ e ritrova le posizioni.
+@ Two points are $d$ apart. Build the table $B$ and find the positions.
+>>> soluzione
+**La tabella.** Ogni media di riga è $\tfrac{d^2}2$, come la media generale: $b_{11}=b_{22}=\tfrac{d^2}4$, $b_{12}=-\tfrac{d^2}4$.
+@ **The table.** Every row mean is $\tfrac{d^2}2$, like the overall mean: $b_{11}=b_{22}=\tfrac{d^2}4$, $b_{12}=-\tfrac{d^2}4$.
+---
+**Le posizioni.** $-\tfrac d2$ e $\tfrac d2$.
+@ **The positions.** $-\tfrac d2$ and $\tfrac d2$.
+:::
+::: esercizio La strada sulla rete ¦ The way on the network [base]
+Cinque punti sono uniti così: $A$–$B$ lungo $1$, $B$–$C$ lungo $2$, $C$–$D$ lungo $1$, $D$–$E$ lungo $2$. Trova la distanza fra $A$ ed $E$. Quanto diventa se si aggiunge un filo $A$–$D$ lungo $1{,}5$? Che cosa succede alla mappa?
+@ Five points are joined like this: $A$–$B$ of length $1$, $B$–$C$ of length $2$, $C$–$D$ of length $1$, $D$–$E$ of length $2$. Find the distance between $A$ and $E$. What does it become if we add a thread $A$–$D$ of length $1.5$? What happens to the map?
+>>> soluzione
+**Senza il filo.** $1+2+1+2=6$.
+@ **Without the thread.** $1+2+1+2=6$.
+---
+**Con il filo.** $1{,}5+2=3{,}5$. La catena si chiude in un anello con una coda: su una retta l'ordine si perde.
+@ **With the thread.** $1.5+2=3.5$. The chain closes into a ring with a tail: on a line the order is lost.
+:::
+::: esercizio Il numero di vicini efficace ¦ The effective number of neighbours [medio]
+In t-SNE si fissa la *perplessità*, $2^H$, dove $H$ è l'entropia in bit delle $p_{j|i}$. Quanto vale se il punto $i$ guarda $k$ vicini allo stesso modo? E se dà $\tfrac12$ a uno e $\tfrac18$ a quattro altri?
+@ In t-SNE we fix the *perplexity*, $2^H$, where $H$ is the entropy in bits of the $p_{j|i}$. What is it if point $i$ looks at $k$ neighbours equally? And if it gives $\tfrac12$ to one and $\tfrac18$ to four others?
+>>> soluzione
+**Alla pari.** $H=\log_2k$, perplessità $k$: è un numero efficace di vicini.
+@ **Equally.** $H=\log_2k$, perplexity $k$: it is an effective number of neighbours.
+---
+**Disuguali.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplessità $4$, meno dei cinque guardati.
+@ **Unequal.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplexity $4$, fewer than the five looked at.
+:::
+::: esercizio Chi paga di più ¦ Who pays more [medio]
+Nella somma $\sum p\ln\tfrac pq$ confronta due errori: due vicini, $p=0{,}1$, messi lontani, $q=0{,}001$; due lontani, $p=0{,}001$, messi vicini, $q=0{,}1$. Che cosa ne segue per le mappe?
+@ In the sum $\sum p\ln\tfrac pq$ compare two errors: two neighbours, $p=0.1$, placed far apart, $q=0.001$; two distant points, $p=0.001$, placed close, $q=0.1$. What follows for the maps?
+>>> soluzione
+**Il primo.** $0{,}1\ln100\approx 0{,}46$. **Il secondo.** $0{,}001\ln0{,}01\approx-0{,}005$.
+@ **The first.** $0.1\ln100\approx 0.46$. **The second.** $0.001\ln0.01\approx-0.005$.
+---
+**La conseguenza.** Separare i vicini costa cento volte di più. Il metodo cura la struttura locale, e su quella globale promette poco.
+@ **The consequence.** Separating neighbours costs a hundred times more. The method takes care of the local structure, and promises little about the global one.
+:::
+::: esercizio Un anello non si stende ¦ A ring cannot be flattened [avanzato]
+Quattro punti su un anello hanno distanze lungo l'anello $1$ fra vicini e $2$ fra opposti. Costruisci $B$ e trova i suoi autovalori. Che cosa significa quello negativo?
+@ Four points on a ring have distances along the ring $1$ between neighbours and $2$ between opposites. Build $B$ and find its eigenvalues. What does the negative one mean?
+>>> soluzione
+**La tabella.** I quadrati di ogni riga sono $0,1,4,1$, con media $\tfrac32$: $b=\tfrac12\big(\tfrac32-d^2\big)$, cioè $\tfrac34$ sulla diagonale, $\tfrac14$ fra vicini, $-\tfrac54$ fra opposti.
+@ **The table.** The squares of every row are $0,1,4,1$, with mean $\tfrac32$: $b=\tfrac12\big(\tfrac32-d^2\big)$, that is $\tfrac34$ on the diagonal, $\tfrac14$ between neighbours, $-\tfrac54$ between opposites.
+---
+**Gli autovalori.** Su $(1,1,1,1)$: $\tfrac34+\tfrac12-\tfrac54=0$. Su $(1,0,-1,0)$ e $(0,1,0,-1)$: $\tfrac34+\tfrac54=2$. Su $(1,-1,1,-1)$: $\tfrac34-\tfrac12-\tfrac54=-1$.
+@ **The eigenvalues.** On $(1,1,1,1)$: $\tfrac34+\tfrac12-\tfrac54=0$. On $(1,0,-1,0)$ and $(0,1,0,-1)$: $\tfrac34+\tfrac54=2$. On $(1,-1,1,-1)$: $\tfrac34-\tfrac12-\tfrac54=-1$.
+---
+**Il segno meno.** Una somma di quadrati negativa: nessuno spazio ordinario, di qualunque dimensione, contiene quattro punti con quelle distanze. La mappa migliore, con i due autovalori positivi, è un quadrato di diagonale $2$ e lato $\sqrt2$: i vicini sono finiti troppo lontani.
+@ **The minus sign.** A negative sum of squares: no ordinary space, of any dimension, contains four points with those distances. The best map, with the two positive eigenvalues, is a square of diagonal $2$ and side $\sqrt2$: the neighbours have ended up too far apart.
+:::
+
+# domande
+::: domanda Da dove cominciare ¦ Where to begin
+Hai cento misure per ognuno di diecimila casi e vuoi farti un'idea. Qual è il primo disegno?
+@ You have a hundred measurements for each of ten thousand cases and want to get an idea. Which is the first drawing?
+(x) Le prime due o tre componenti principali. | Sono rette, si ripetono uguali, e le distanze si leggono. Le mappe curve vengono dopo.
+@ The first two or three principal components. | They are straight, repeat identically, and distances can be read. Curved maps come later.
+( ) Una mappa t-SNE. | Mostra isole, e senza altro per controllarle non si sa quali siano vere.
+@ A t-SNE map. | It shows islands, and with nothing to check them we do not know which are real.
+( ) Cento istogrammi. | Utili per trovare errori nei dati, e muti sui legami fra le misure.
+@ A hundred histograms. | Useful for finding errors in the data, and silent on the ties between measurements.
+:::
+::: domanda Un punto nuovo ¦ A new point
+Hai una mappa t-SNE di mille casi. Arriva il caso mille e uno. Dove va?
+@ You have a t-SNE map of a thousand cases. Case one thousand and one arrives. Where does it go?
+(x) Il metodo tace: ha trovato mille posizioni, senza una regola per le altre. | Si rifà la mappa, che può cambiare, oppure si usa un metodo che impara una funzione.
+@ The method is silent: it has found a thousand positions, without a rule for the others. | We redo the map, which may change, or use a method that learns a function.
+( ) Al centro della mappa. | Nessuna ragione lo mette lì.
+@ In the centre of the map. | No reason puts it there.
+( ) Nel posto dato dagli stessi pesi. | Pesi ne hanno le componenti principali. Qui ogni punto è stato spostato per conto suo.
+@ In the place given by the same weights. | Principal components have weights. Here every point was moved on its own.
+:::
+::: domanda Isole da una nuvola ¦ Islands from a cloud
+Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t-SNE con due vicini efficaci. Che cosa vedi, probabilmente?
+@ You take a thousand points of a single bell in fifty dimensions and make a t-SNE map with two effective neighbours. What do you probably see?
+( ) Una nuvola tonda. | Succede con un numero di vicini ragionevole, qualche decina.
+@ A round cloud. | It happens with a reasonable number of neighbours, a few dozen.
+( ) Una linea. | Nulla spinge i punti lungo una linea.
+@ A line. | Nothing pushes the points along a line.
+(x) Tanti grumi piccoli, privi di significato. | Ogni punto tiene stretti i suoi due vicini, e la mappa si sbriciola.
+@ Many small clumps, without meaning. | Every point holds on to its two neighbours, and the map crumbles.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Dalle distanze si ricostruiscono le posizioni; con quelle ordinarie si ritrovano le componenti principali.
+@ From distances we rebuild positions; with ordinary ones we find principal components again.
+- Usando la strada lungo i vicini si distende una superficie arrotolata, se i vicini sono scelti bene.
+@ Using the way along the neighbours a rolled-up surface is unrolled, if the neighbours are chosen well.
+- t-SNE e UMAP tengono vicini i vicini; distanze fra isole e grandezze vanno ignorate.
+@ t-SNE and UMAP keep neighbours close; distances between islands and sizes should be ignored.
+- Una forma che sparisce cambiando i parametri apparteneva alla mappa.
+@ A shape that disappears when the parameters change belonged to the map.
+:::
+**Prima di questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3); [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3); [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [x](unit:reti-bayesiane-1).
+@ **After this lesson**: [x](unit:reti-bayesiane-1).
+**Per approfondire**: J. B. Tenenbaum, V. de Silva, J. C. Langford, «A Global Geometric Framework for Nonlinear Dimensionality Reduction», *Science*, 2000; L. van der Maaten, G. Hinton, «Visualizing Data Using t-SNE», *Journal of Machine Learning Research*, 2008.
+@ **Further reading**: J. B. Tenenbaum, V. de Silva, J. C. Langford, “A Global Geometric Framework for Nonlinear Dimensionality Reduction”, *Science*, 2000; L. van der Maaten, G. Hinton, “Visualizing Data Using t-SNE”, *Journal of Machine Learning Research*, 2008.
