@@ -294,4 +294,4 @@ Quale coppia di stati si può distinguere con certezza con una sola misura?
 
 **Dopo questa lezione**: [Misurare lungo un asse](unit:qubit-3).
 
-**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.2 e 2.1.
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.2 e 2.1.

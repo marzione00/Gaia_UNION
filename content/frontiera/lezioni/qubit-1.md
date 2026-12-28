@@ -65,6 +65,8 @@ dove le **ampiezze** $\alpha$ e $\beta$ sono numeri complessi che soddisfano $|\
 
 La condizione sulla somma dei quadrati dice che uno dei due risultati deve uscire. Quando entrambe le ampiezze sono diverse da zero si parla di **sovrapposizione**.
 
+**Dal bit al qubit.** Anche un bit ordinario si può scrivere così, e allora ha due stati soltanto, $\ket{0}$ e $\ket{1}$. Le operazioni reversibili su di lui sono due: lasciarlo com'è, oppure scambiare i due stati. Il qubit nasce allargando entrambi gli elenchi: come stati tutte le combinazioni con $|\alpha|^2+|\beta|^2=1$, come operazioni tutte le trasformazioni lineari che conservano questa somma.
+
 Un qubit è un sistema fisico, e chi lo costruisce sceglie quali due stati chiamare $\ket{0}$ e $\ket{1}$.
 
 | Sistema | $\ket{0}$ | $\ket{1}$ | Come si realizza $H$ |
@@ -281,8 +283,8 @@ Si riceve un solo qubit in uno stato sconosciuto e lo si misura: esce $0$. Che c
 - Una misura restituisce un solo bit e cambia lo stato.
 :::
 
-**Prima di questa lezione**: per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
+**Prima di questa lezione**: per i bit scritti come vettori, [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
 
 **Dopo questa lezione**: [La sfera degli stati](unit:qubit-2), dove ogni stato di un qubit diventa un punto.
 
-**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.2; R. Feynman, *La fisica di Feynman*, volume III, capitolo 1.
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.2; R. Feynman, *La fisica di Feynman*, volume III, capitolo 1.

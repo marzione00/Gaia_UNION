@@ -11,7 +11,7 @@
  "Circuiti quantistici: posa, esegui, misura": "Quantum circuits: place, run, measure",
  "Porte": "Gates",
  "Esecuzione del circuito": "Running the circuit",
- "Qiskit scrive i qubit da destra: il primo filo è l’ultima cifra del risultato": "Qiskit writes the qubits from the right: the first wire is the last digit of the result",
+ "Qiskit numera i qubit come qui; nei suoi disegni mette il qubit 0 in alto": "Qiskit numbers the qubits as here; in its drawings it puts qubit 0 at the top",
  "Togli la porta {0}, posto {1}": "Remove the gate {0}, place {1}",
  "Metti {0} sul qubit {1}": "Put {0} on qubit {1}",
  "Qubit {0}: scegli prima una porta": "Qubit {0}: choose a gate first",

@@ -40,7 +40,7 @@ Contando da destra e da zero, la cifra $4$ è l'$1$ che vale $2^4=16$. Rovescian
 :::
 
 ::: laboratorio circuiti
-{"qubit":3,"porte":"X 0; CNOT 0 1; CNOT 1 2","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":3,"porte":"X 2; CNOT 2 1; CNOT 1 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Il filo in alto porta la cifra più a sinistra, quella che vale $4$; il filo in basso quella che vale $1$. Avanza una porta alla volta e annota il numero scritto nel registro. Sostituisci poi la prima porta con $H$ e guarda quanti cassetti si accendono.
 :::

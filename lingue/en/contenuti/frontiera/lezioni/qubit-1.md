@@ -65,6 +65,8 @@ where the **amplitudes** $\alpha$ and $\beta$ are complex numbers that satisfy $
 
 The condition on the sum of the squares says that one of the two results must come out. When both amplitudes are different from zero we speak of **superposition**.
 
+**From the bit to the qubit.** An ordinary bit can be written in this way too, and then it has only two states, $\ket{0}$ and $\ket{1}$. The reversible operations on it are two: leaving it as it is, or swapping the two states. The qubit is born by widening both lists: as states all the combinations with $|\alpha|^2+|\beta|^2=1$, as operations all the linear transformations that preserve this sum.
+
 A qubit is a physical system, and whoever builds it chooses which two states to call $\ket{0}$ and $\ket{1}$.
 
 | System | $\ket{0}$ | $\ket{1}$ | How $H$ is realised |
@@ -281,8 +283,8 @@ We receive a single qubit in an unknown state and measure it: $0$ comes out. Wha
 - A measurement returns a single bit and changes the state.
 :::
 
-**Before this lesson**: for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
+**Before this lesson**: for bits written as vectors, [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
 
 **After this lesson**: [The sphere of states](unit:qubit-2), where every state of a qubit becomes a point.
 
-**Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.2; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1.
+**Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.2; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1.

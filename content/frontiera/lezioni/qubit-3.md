@@ -300,4 +300,4 @@ Che cosa distingue un qubit nello stato $\ket{+}$ da uno che è $\ket{0}$ oppure
 
 **Dopo questa lezione**: [Dalla fase alla misura](unit:qubit-4), con orologi atomici, polarizzazione e ricostruzione di uno stato.
 
-**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.3 e 4.2.
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.3 e 4.2.

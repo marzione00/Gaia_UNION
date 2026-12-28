@@ -1,5 +1,5 @@
-/** Il simulatore dei circuiti quantistici (3.2.0): il vettore di stato di al più otto qubit, una porta alla volta. Il primo
- * qubit è quello a sinistra nel ket, come in Nielsen-Chuang; Qiskit scrive l'ordine opposto, e `qiskit` lo ricorda. */
+/** Il simulatore dei circuiti quantistici (3.2.0): il vettore di stato di al più otto qubit, una porta alla volta. I qubit si
+ * contano da destra nel ket, a partire da zero, come in Mermin (3.16.0): il qubit q pesa 2^q, anche per Qiskit. */
 import { c, cx, complessoTeX, esatto, faseTeX } from './calcolo.js';
 
 export const MASSIMO = 8;
@@ -129,12 +129,12 @@ export function base(n, i = 0) {
     re[i] = 1;
     return { n, re, im };
 }
-/** Lo stato dopo una porta. Il qubit q pesa 2^(n−1−q), perché il primo sta a sinistra. */
+/** Lo stato dopo una porta. */
 export function applica(s, g) {
     const { n } = s,
         re = s.re.slice(),
         im = s.im.slice(),
-        bit = q => 1 << (n - 1 - q),
+        bit = q => 1 << q,
         acceso = i => g.con.every(q => i & bit(q));
     if (g.p === 'SWAP') {
         const a = bit(g.su[0]),
@@ -175,7 +175,7 @@ export const ampiezza = (s, i) => c(s.re[i], s.im[i]);
 export const etichetta = (n, i) => i.toString(2).padStart(n, '0');
 /** Il vettore di Bloch di un qubit, dalla matrice densità ridotta: lunghezza 1 per uno stato separato, meno se è intrecciato. */
 export function bloch(s, q) {
-    const m = 1 << (s.n - 1 - q);
+    const m = 1 << q;
     let x = 0,
         y = 0,
         z = 0;
@@ -256,7 +256,7 @@ export function colonne(C) {
     });
     return out;
 }
-/** Lo stesso circuito in Qiskit, con la nota sull'ordine dei qubit. */
+/** Lo stesso circuito in Qiskit: i numeri dei qubit sono gli stessi. */
 export function qiskit(C, nota = '') {
     const arg = a => {
         const f = faseTeX(a);

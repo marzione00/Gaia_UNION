@@ -40,7 +40,7 @@ $H(1,0)=\tfrac1{\sqrt2}(1,1)$, quindi il risultato è $\tfrac1{\sqrt2}(1,1)\otim
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"H 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"H 1; H 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Il filo in alto è il primo fattore. Avanza una porta alla volta e controlla la previsione. Poi togli le due porte, rimettile nell'ordine opposto e verifica che il risultato finale sia lo stesso.
 :::

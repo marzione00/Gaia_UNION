@@ -1321,6 +1321,12 @@
         serif;
     fill: #c6d0e0;
 }
+.lab-fili .numero-filo {
+    font:
+        12px Inter,
+        sans-serif;
+    fill: #8fa3c4;
+}
 .lab-fili .porta {
     cursor: pointer;
 }

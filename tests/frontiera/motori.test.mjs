@@ -240,8 +240,8 @@ test('circuiti: porte unitarie, stati noti, ordine dei qubit, misure', () => {
             vicino(s.im, 0, k);
         }
     }
-    assert.equal(ketTeX(finale(daTesto(2, 'H 0; CNOT 0 1'))), '\\frac{1}{\\sqrt{2}}\\left(\\ket{00}+\\ket{11}\\right)');
-    assert.equal(ketTeX(finale(daTesto(3, 'X 2'))), '\\ket{001}');
+    assert.equal(ketTeX(finale(daTesto(2, 'H 1; CNOT 1 0'))), '\\frac{1}{\\sqrt{2}}\\left(\\ket{00}+\\ket{11}\\right)');
+    assert.equal(ketTeX(finale(daTesto(3, 'X 2'))), '\\ket{100}');
     assert.equal(ketTeX(finale(daTesto(1, 'H 0; Z 0'))), '\\frac{1}{\\sqrt{2}}\\left(\\ket{0}-\\ket{1}\\right)');
     // Bernstein-Vazirani: la stringa nascosta esce con certezza.
     for (const s of ['101', '011', '111', '000']) {
@@ -249,12 +249,12 @@ test('circuiti: porte unitarie, stati noti, ordine dei qubit, misure', () => {
             C = daTesto(
                 4,
                 [
-                    'X 3',
+                    'X 0',
                     'H 0',
                     'H 1',
                     'H 2',
                     'H 3',
-                    ...[...s].flatMap((b, i) => (b === '1' ? [`CNOT ${i} 3`] : [])),
+                    ...[...s].flatMap((b, i) => (b === '1' ? [`CNOT ${3 - i} 0`] : [])),
                     'H 0',
                     'H 1',
                     'H 2',
@@ -268,7 +268,7 @@ test('circuiti: porte unitarie, stati noti, ordine dei qubit, misure', () => {
     // Grover su due qubit trova |11⟩ in un giro.
     vicino(probabilita(finale(daTesto(2, 'H 0; H 1; CZ 0 1; H 0; H 1; X 0; X 1; CZ 0 1; X 0; X 1; H 0; H 1')))[3], 1);
     // Trasformata di Fourier su tre qubit: ampiezze e^{2πi jk/8}/√8.
-    const F = 'H 0; CP(pi/2) 1 0; CP(pi/4) 2 0; H 1; CP(pi/2) 2 1; H 2; SWAP 0 2';
+    const F = 'H 2; CP(pi/2) 1 2; CP(pi/4) 0 2; H 1; CP(pi/2) 0 1; H 0; SWAP 2 0';
     for (let j = 0; j < 8; j++) {
         const s = finale(daTesto(3, F), j);
         for (let k = 0; k < 8; k++) {
