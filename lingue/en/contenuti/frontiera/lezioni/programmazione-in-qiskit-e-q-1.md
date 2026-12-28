@@ -167,7 +167,8 @@ state.seed(7)
 print("a thousand readings:", {str(k): int(v) for k, v in state.sample_counts(1000).items()})
 
 trip = chain(3).compose(chain(3).inverse())
-print("there and back:", {str(k): round(float(p), 6) for k, p in Statevector(trip).probabilities_dict().items() if p > 1e-9})
+back = Statevector(trip).probabilities()
+print("there and back, probability of 000:", round(float(back[0]), 6))
 >>> uscita
      ┌───┐          
 q_2: ┤ H ├──■───────
@@ -180,7 +181,7 @@ q_0: ──────────┤ X ├
 10 qubit: 10 gates, depth 10
 100 qubit: 100 gates, depth 100
 a thousand readings: {'000': 502, '111': 498}
-there and back: {'000': 1.0}
+there and back, probability of 000: 1.0
 ```
 
 The drawing puts qubit $2$ at the top, as in all the figures of this galaxy. Without `reverse_bits=True` Qiskit draws qubit $0$ at the top.

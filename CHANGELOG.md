@@ -1,3 +1,12 @@
+# 3.17.0: i circuiti quantistici
+
+- Quantumbra completa il suo secondo settore, «Circuiti»: quattro stazioni nuove, dalle porte su un qubit ai programmi in Qiskit e Q#, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta.
+- Quattro laboratori nuovi, con diciassette strumenti. «Giri» applica due volte la radice di NOT, ricava una matrice da un asse e un angolo, raggiunge una porta con tre manopole, corregge una spinta sbagliata con altre due. «Registro» segue ogni configurazione lungo un circuito, mostra il controllo che cambia al posto del bersaglio, dimentica uno scarto e ne paga il prezzo, scrive tutti i valori di una funzione per poi leggerne uno solo.
+- «Officina» si avvicina a una porta con parole di due lettere, smonta una porta controllata in tre pezzi, accorcia un circuito una mossa alla volta, lo porta su macchine con collegamenti diversi, segue poche righe di segni al posto di tante ampiezze finché una porta $T$ le spezza. «Esecuzioni» costruisce un circuito da un programma che si può riscrivere, lo mostra in tre linguaggi, conta quante ripetizioni servono, ripete il gioco delle due domande su una macchina con i suoi guasti.
+- Le lezioni contengono programmi in Qiskit e in Q#, eseguiti davvero a ogni prova come quelli negli altri linguaggi.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure degli esperimenti citati sono state controllate sulle fonti.
+- Correzione: in tre laboratori dell'edizione inglese gli elenchi di più voci erano uniti da una «e» italiana.
+
 # 3.16.0: i fondamenti quantistici
 
 - Quantumbra apre il suo primo settore, «Fondamenti»: quattro stazioni nuove accanto a quella sui qubit, dalle due fenditure all'entanglement, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta. La strada è quella che N. David Mermin ha tracciato per gli informatici: prima i bit scritti come vettori, poi i qubit, e la misura come porta di un circuito.

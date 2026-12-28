@@ -178,7 +178,7 @@ import Std.Measurement.*;
 operation Trasporta(dato : Qubit, arrivo : Qubit) : Unit {
     use mezzo = Qubit();
     H(mezzo);
-    CNOT(mezzo, arrivo);                    // una coppia intrecciata
+    CNOT(mezzo, arrivo);    // una coppia intrecciata
     CNOT(dato, mezzo);
     H(dato);
     if MResetZ(mezzo) == One { X(arrivo); }   // prima decisione
@@ -189,7 +189,7 @@ operation Prova(angolo : Double) : Bool {
     use (dato, arrivo) = (Qubit(), Qubit());
     Ry(angolo, dato);
     Trasporta(dato, arrivo);
-    Adjoint Ry(angolo, arrivo);             // se lo stato è arrivato, torna a zero
+    Adjoint Ry(angolo, arrivo);    // se è arrivato, torna a zero
     return MResetZ(arrivo) == Zero;
 }
 

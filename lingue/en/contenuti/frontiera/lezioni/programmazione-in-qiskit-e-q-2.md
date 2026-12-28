@@ -178,7 +178,7 @@ import Std.Measurement.*;
 operation Transport(data : Qubit, arrival : Qubit) : Unit {
     use middle = Qubit();
     H(middle);
-    CNOT(middle, arrival);                    // an entangled pair
+    CNOT(middle, arrival);    // an entangled pair
     CNOT(data, middle);
     H(data);
     if MResetZ(middle) == One { X(arrival); }   // first decision
@@ -189,7 +189,7 @@ operation Try(angle : Double) : Bool {
     use (data, arrival) = (Qubit(), Qubit());
     Ry(angle, data);
     Transport(data, arrival);
-    Adjoint Ry(angle, arrival);             // if the state has arrived, it returns to zero
+    Adjoint Ry(angle, arrival);    // if it has arrived, it returns to zero
     return MResetZ(arrival) == Zero;
 }
 

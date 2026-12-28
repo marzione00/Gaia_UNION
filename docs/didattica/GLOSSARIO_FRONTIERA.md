@@ -506,4 +506,21 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | accordo preso prima | agreement made beforehand |
 | scappatoia | loophole |
 | base computazionale | computational basis |
+| giro, asse, un quarto di giro | turn, axis, a quarter of a turn |
+| radice di NOT | square root of NOT |
+| colpo, impulso | pulse |
+| configurazione | configuration |
+| rinculo della fase | recoil of the phase (phase kickback) |
+| scarto, qubit di servizio | garbage, service qubit (ancilla) |
+| calcolare, copiare, disfare | compute, copy, undo |
+| lettera, parola | letter, word |
+| smontare, pezzo | take apart, piece |
+| scavalcare | pass (commute) |
+| instradare, scambio | route, swap |
+| profondità | depth |
+| riga, stabilizzare | row, stabilise |
+| stato magico | magic state |
+| esecuzione, conteggio | run (shot), count |
+| scarto tipico, scarti | typical deviation, deviations |
+| coppia intatta, guasto | intact pair, fault |
 | correzione degli errori, sindrome | error correction, syndrome |

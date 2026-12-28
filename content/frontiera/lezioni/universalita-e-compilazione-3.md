@@ -170,7 +170,9 @@ def esegui(l, x):
             s = [v * (exp(1j * pi * k / 4) if (i >> q[0]) & 1 else 1) for i, v in enumerate(s)]
         else:
             b = 1 << q[0]
-            s = [s[i ^ b] if nome == "x" else (s[i & ~b] + (-1 if i & b else 1) * s[i | b]) / 2 ** 0.5 for i in range(4)]
+            rovescia = [s[i ^ b] for i in range(4)]
+            somma = [(s[i & ~b] + (-1 if i & b else 1) * s[i | b]) / 2 ** 0.5 for i in range(4)]
+            s = rovescia if nome == "x" else somma
     return s
 
 circuito = partenza

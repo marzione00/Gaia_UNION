@@ -176,7 +176,7 @@ import Std.Measurement.*;
 operation ⟦Trasporta(dato¦Transport(data⟧ : Qubit, ⟦arrivo¦arrival⟧ : Qubit) : Unit {
     use ⟦mezzo¦middle⟧ = Qubit();
     H(⟦mezzo¦middle⟧);
-    CNOT(⟦mezzo, arrivo¦middle, arrival⟧);                    // ⟦una coppia intrecciata¦an entangled pair⟧
+    CNOT(⟦mezzo, arrivo¦middle, arrival⟧);    // ⟦una coppia intrecciata¦an entangled pair⟧
     CNOT(⟦dato, mezzo¦data, middle⟧);
     H(⟦dato¦data⟧);
     if MResetZ(⟦mezzo¦middle⟧) == One { X(⟦arrivo¦arrival⟧); }   // ⟦prima decisione¦first decision⟧
@@ -187,7 +187,7 @@ operation ⟦Prova(angolo¦Try(angle⟧ : Double) : Bool {
     use (⟦dato, arrivo¦data, arrival⟧) = (Qubit(), Qubit());
     Ry(⟦angolo, dato¦angle, data⟧);
     ⟦Trasporta(dato, arrivo¦Transport(data, arrival⟧);
-    Adjoint Ry(⟦angolo, arrivo¦angle, arrival⟧);             // ⟦se lo stato è arrivato, torna a zero¦if the state has arrived, it returns to zero⟧
+    Adjoint Ry(⟦angolo, arrivo¦angle, arrival⟧);    // ⟦se è arrivato, torna a zero¦if it has arrived, it returns to zero⟧
     return MResetZ(⟦arrivo¦arrival⟧) == Zero;
 }
 

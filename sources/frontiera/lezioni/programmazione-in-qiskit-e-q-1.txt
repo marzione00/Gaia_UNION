@@ -168,7 +168,8 @@ for n in (3, 10, 100):
 print("⟦mille letture:¦a thousand readings:⟧", {str(k): int(v) for k, v in ⟦stato¦state⟧.sample_counts(1000).items()})
 
 ⟦giro¦trip⟧ = ⟦catena¦chain⟧(3).compose(⟦catena¦chain⟧(3).inverse())
-print("⟦andata e ritorno:¦there and back:⟧", {str(k): round(float(p), 6) for k, p in Statevector(⟦giro¦trip⟧).probabilities_dict().items() if p > 1e-9})
+⟦ritorno¦back⟧ = Statevector(⟦giro¦trip⟧).probabilities()
+print("⟦andata e ritorno, probabilità di 000:¦there and back, probability of 000:⟧", round(float(⟦ritorno¦back⟧[0]), 6))
 >>> uscita
      ┌───┐          
 q_2: ┤ H ├──■───────
@@ -181,7 +182,7 @@ q_0: ──────────┤ X ├
 ⟦10 qubit: 10 porte, profondità 10¦10 qubit: 10 gates, depth 10⟧
 ⟦100 qubit: 100 porte, profondità 100¦100 qubit: 100 gates, depth 100⟧
 ⟦mille letture: {'000': 502, '111': 498}¦a thousand readings: {'000': 502, '111': 498}⟧
-⟦andata e ritorno: {'000': 1.0}¦there and back: {'000': 1.0}⟧
+⟦andata e ritorno, probabilità di 000: 1.0¦there and back, probability of 000: 1.0⟧
 ```
 Il disegno mette in alto il qubit $2$, come in tutte le figure di questa galassia. Senza `reverse_bits=True` Qiskit disegna in alto il qubit $0$.
 @ The drawing puts qubit $2$ at the top, as in all the figures of this galaxy. Without `reverse_bits=True` Qiskit draws qubit $0$ at the top.
