@@ -1,3 +1,12 @@
+# 3.15.0: reti neurali
+
+- Cogitastra è completa: il terzo e ultimo settore, «Reti neurali», ha sei stazioni, dal singolo neurone ai limiti dei modelli, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. La galassia dei dati arriva così a venti stazioni e ottanta lezioni.
+- Sei laboratori nuovi, con ventiquattro strumenti. «Neuroni» addestra una rete davanti agli occhi e ne mostra le rette, fa tornare indietro le derivate un passo alla volta, scende una valle stretta con tre metodi, segue il segnale attraverso trenta strati. «Filtri» fa scorrere una finestra su un'immagine, conta pesi e zone viste, sposta una cifra e mette a confronto due reti, spegne le mappe una alla volta.
+- «Attenzione» taglia le parole in pezzi, mostra chi ascolta chi in una frase, apre una rete che riconosce un motivo appena visto, scrive un testo una parola alla volta. «Genera» disegna una cifra per ogni punto di un piano, imita due gobbe con una sola campana, porta un rumore fino a una forma, insiste su una richiesta.
+- «Agenti» tira leve dal premio ignoto, allarga il valore di un traguardo dentro un labirinto, impara una strada lungo un precipizio, tiene in piedi un'asta. «Lente» chiede a un modello quali misure usa, divide il merito di una risposta, inganna una rete con un ritocco che l'occhio perdona, prova una soglia su due gruppi diversi.
+- Le reti sono vere: cinque sono state addestrate con gli strumenti del progetto, pesano poche decine di migliaia di byte e lavorano nella pagina, senza chiamare nessuno. Le altre imparano sul momento.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta.
+
 # 3.14.0: apprendimento automatico
 
 - Cogitastra apre il suo secondo settore, «Apprendimento»: sette stazioni nuove, dalla validazione alle reti bayesiane, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.

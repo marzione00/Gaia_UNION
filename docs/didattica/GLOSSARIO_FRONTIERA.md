@@ -441,6 +441,39 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | stato nascosto | hidden state |
 | osservare, imporre | to observe, to impose |
 
+## Reti neurali
+
+| Italiano | Inglese |
+|---|---|
+| neurone, peso, soglia | neuron, weight, threshold |
+| attivazione, rampa | activation, ramp |
+| strato nascosto | hidden layer |
+| conto all'indietro, retropropagazione | backward calculation, backpropagation |
+| lotto | batch |
+| inerzia, memoria | momentum, memory |
+| scorciatoia | shortcut |
+| filtro, mappa, foglio | filter, map, sheet |
+| zona vista | area seen |
+| pezzo, fusione | token, merge |
+| domanda, chiave, valore | query, key, value |
+| testa, blocco | head, block |
+| perplessità | perplexity |
+| clessidra, strettoia, codice | hourglass, bottleneck, code |
+| disegnatore, giudice | decoder, judge |
+| alone | halo |
+| richiesta, insistenza | request, insistence |
+| impronta | fingerprint |
+| leva, premio, rimpianto | lever, reward, regret |
+| sfruttare, esplorare | to exploit, to explore |
+| stato, mossa, strategia | state, move or action, policy |
+| attore e critico | actor and critic |
+| premio preso alla lettera | reward taken literally |
+| importanza, colonna rimescolata | importance, shuffled column |
+| misure gemelle | twin measurements |
+| merito | credit |
+| ritocco nel verso peggiore | retouch in the worst direction |
+| falso allarme, quota di fatti trovati | false alarm, share of events found |
+
 ## Quantum
 
 | Italiano | Inglese |
