@@ -86,7 +86,7 @@ async def elenco(v):
     await pg.goto(f'{v.leggera}#/frontiera?galassia=quantum')
     await pg.wait_for_selector('.fr-carta .viva')
     await v.scatto('mappa')
-    await pg.locator('.fr-carta .viva .tocco').click()
+    await pg.locator('.fr-carta .viva[href*="stazione=qubit"] .tocco').click()
     await pg.wait_for_selector('.fr-quattro')
     await pg.wait_for_timeout(700)
     await v.comune('stazione')
