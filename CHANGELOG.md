@@ -1,3 +1,13 @@
+# 3.19.0: rumore e hardware
+
+- Quantumbra completa il suo quarto settore, «Rumore e hardware»: tre stazioni nuove, dalle matrici densità alla correzione degli errori, passando per le macchine vere. Sono dodici lezioni in italiano e in inglese, con 60 esercizi svolti a passi e 36 domande che spiegano ogni risposta.
+- Tre laboratori nuovi, con dodici strumenti. «Miscele» riassume una ricetta in un punto dentro la sfera, guarda la metà di una coppia mentre l'altro sceglie come misurare, schiaccia la palla degli stati con quattro rumori, apre un ventaglio di lancette e lo richiude con un'eco.
+- «Macchine» confronta un salto di energia con il calore, calcola i livelli di un transmon e la fuga di un impulso troppo breve, avvicina due atomi finché si bloccano, conta gli errori di un circuito intero con i valori pubblicati di due processori.
+- «Sindromi» fa colpire i qubit di un codice e ne legge le domande: tre copie, i nove di Shor, i sette di Steane, una superficie con il suo decodificatore, che si può mettere alla prova duemila volte a tre distanze diverse.
+- L'ultima lezione mostra perché sotto una soglia conviene crescere, che cosa hanno misurato i laboratori fra il 2024 e il 2026 e quanti qubit fisici costa un qubit affidabile.
+- Le lezioni su interferenza, coppie, universalità, programmi, algoritmo di Shor e codice di Hamming portano ora a quelle nuove.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+
 # 3.18.0: gli algoritmi quantistici
 
 - Quantumbra completa il suo terzo settore, «Algoritmi quantistici»: cinque stazioni nuove, dalle scatole da interrogare di Deutsch, Jozsa, Bernstein, Vazirani e Simon fino all'algoritmo di Shor, passando per la ricerca di Grover, la trasformata di Fourier quantistica e la stima di fase. Sono venti lezioni in italiano e in inglese, con 100 esercizi svolti a passi e 60 domande che spiegano ogni risposta.

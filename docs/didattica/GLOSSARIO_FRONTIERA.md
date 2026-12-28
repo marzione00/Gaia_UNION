@@ -536,3 +536,18 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | lettura, qubit di controllo | reading, control qubit |
 | frazione continua, ridotta | continued fraction, convergent |
 | correzione degli errori, sindrome | error correction, syndrome |
+| miscela, ricetta | mixture, recipe |
+| matrice densità, purezza | density matrix, purity |
+| metà di una coppia, dimenticare | half of a pair, forget (partial trace) |
+| rumore, scambio, segno, perdita, caduta | noise, flip, sign, loss, decay |
+| tempo dell'energia, tempo del segno | time of the energy (T₁), time of the sign (T₂) |
+| eco, ventaglio | echo, fan |
+| salto, calore | jump, heat |
+| giunzione, anarmonia, fuga | junction, anharmonicity, escape (leakage) |
+| blocco, livello gigante | blockade, giant (Rydberg) level |
+| errori attesi, esecuzione pulita | expected errors, clean run |
+| domanda, luce, sindrome, rimedio | question (check), light, syndrome, remedy |
+| qubit logico, qubit fisico | logical qubit, physical qubit |
+| distanza, soglia | distance, threshold |
+| superficie, fila, bordo, decodificatore | surface, chain, edge, decoder |
+| porta trasversale | transversal gate |
