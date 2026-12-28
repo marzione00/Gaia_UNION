@@ -304,7 +304,7 @@ Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è 
 @ We defend ourselves by training on the worst case, checking the data, and leaving serious decisions to a person.
 :::
 **Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Dividere il merito](unit:spiegabilita-e-limiti-2).
-@ **Before this lesson**: [The backward calculation](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
+@ **Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
 **Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
 @ **After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
 **Per approfondire**: I. Goodfellow, J. Shlens, C. Szegedy, «Explaining and Harnessing Adversarial Examples», 2015; A. Madry e altri, «Towards Deep Learning Models Resistant to Adversarial Attacks», 2018; N. Carlini e altri, «On Evaluating Adversarial Robustness», 2019.

@@ -130,7 +130,7 @@ A model has $70$ billion weights and reads $1400$ billion tokens. For every toke
 
 **The operations.** $6\cdot7\cdot10^{10}\cdot1.4\cdot10^{12}=5.88\cdot10^{23}$.
 
-**The time.** $\tfrac{5.88\cdot10^{23}}{1000\cdot0.5\cdot10^{15}}=1.18\cdot10^6$ seconds, almost two weeks.
+**The time.** $\tfrac{5.88\cdot10^{23}}{1000\cdot0.5\cdot10^{15}}\approx 1.18\cdot10^6$ seconds, almost two weeks.
 
 **The reading.** That is why a complete training run is done once, and the later phases start from the ready-made model.
 :::

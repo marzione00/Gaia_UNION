@@ -136,8 +136,8 @@ Un modello ha $70$ miliardi di pesi e legge $1400$ miliardi di pezzi. Per ogni p
 @ A model has $70$ billion weights and reads $1400$ billion tokens. For every token about $6$ operations per weight are needed, forwards and backwards. How many operations in all? How long with a thousand cards of $10^{15}$ operations per second, used at half?
 **Le operazioni.** $6\cdot7\cdot10^{10}\cdot1{,}4\cdot10^{12}=5{,}88\cdot10^{23}$.
 @ **The operations.** $6\cdot7\cdot10^{10}\cdot1.4\cdot10^{12}=5.88\cdot10^{23}$.
-**Il tempo.** $\tfrac{5{,}88\cdot10^{23}}{1000\cdot0{,}5\cdot10^{15}}=1{,}18\cdot10^6$ secondi, quasi due settimane.
-@ **The time.** $\tfrac{5.88\cdot10^{23}}{1000\cdot0.5\cdot10^{15}}=1.18\cdot10^6$ seconds, almost two weeks.
+**Il tempo.** $\tfrac{5{,}88\cdot10^{23}}{1000\cdot0{,}5\cdot10^{15}}\approx 1{,}18\cdot10^6$ secondi, quasi due settimane.
+@ **The time.** $\tfrac{5.88\cdot10^{23}}{1000\cdot0.5\cdot10^{15}}\approx 1.18\cdot10^6$ seconds, almost two weeks.
 **La lettura.** Per questo un addestramento completo si fa una volta, e le fasi seguenti partono dal modello già pronto.
 @ **The reading.** That is why a complete training run is done once, and the later phases start from the ready-made model.
 :::

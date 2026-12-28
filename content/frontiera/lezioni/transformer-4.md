@@ -130,7 +130,7 @@ Un modello ha $70$ miliardi di pesi e legge $1400$ miliardi di pezzi. Per ogni p
 
 **Le operazioni.** $6\cdot7\cdot10^{10}\cdot1{,}4\cdot10^{12}=5{,}88\cdot10^{23}$.
 
-**Il tempo.** $\tfrac{5{,}88\cdot10^{23}}{1000\cdot0{,}5\cdot10^{15}}=1{,}18\cdot10^6$ secondi, quasi due settimane.
+**Il tempo.** $\tfrac{5{,}88\cdot10^{23}}{1000\cdot0{,}5\cdot10^{15}}\approx 1{,}18\cdot10^6$ secondi, quasi due settimane.
 
 **La lettura.** Per questo un addestramento completo si fa una volta, e le fasi seguenti partono dal modello già pronto.
 :::

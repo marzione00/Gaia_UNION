@@ -9,7 +9,7 @@ approfondisci: dimostrazione
 ## The problem {#problema}
 
 ::: problema The forger of digits
-A network can say that this drawing is a $7$. Now ask it the opposite: draw a $7$ that nobody has ever written. The grids of eight squares by eight with seventeen shades outnumber the atoms of a planet, and almost all of them look like fog. How do we find, among them all, those that look like a digit?
+A network can say that this drawing is a $7$. Now ask it the opposite: draw a $7$ that nobody has ever written. The grids of eight squares by eight with seventeen shades outnumber the atoms of a galaxy, and almost all of them look like fog. How do we find, among them all, those that look like a digit?
 :::
 
 The possible grids are $17^{64}$, about $10^{78}$. The digits occupy a tiny and well-shaped corner of them: from one $7$ we go to another $7$ by small deformations. If we find a **map** of that corner, inventing becomes easy: it is enough to point at a place.

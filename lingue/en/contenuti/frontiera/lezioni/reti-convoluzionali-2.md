@@ -45,7 +45,7 @@ It recognises $190$ out of two hundred, while at the centre they were $189$. The
 Move the same digit in every direction and compare the two columns of probabilities. Then push it all the way up: the filter network loses something too. Can you say why?
 :::
 
-With the digit against the upper margin the filter network falls to $162$ out of two hundred. In the centred digits there was black above the first stroke, and some filters had learned to look for it: at the margin that black is missing. The rule “the same everywhere” holds away from the edges.
+With the digit against the upper margin the filter network falls to $162$ out of two hundred. Some filters respond in the row just above the first stroke, where the black ends: with the digit against the margin that row is missing. The rule “the same everywhere” holds away from the edges.
 
 ## The formalism {#formalismo}
 
@@ -79,7 +79,7 @@ The laboratory's network has three layers, with $8$, $12$ and $20$ filters $3\ti
 A linear transformation that commutes with all shifts is a filter. Choosing filters means declaring, before seeing the data, that an object stays the same when it changes place.
 :::
 
-**The other road: showing more.** A dense network can learn shifts too, if we show them: every digit is presented in many positions. This is **data augmentation**, and it is used anyway for what filters alone do not give: small rotations, changes of light, crops. Every transformation added is another declaration, and it can be wrong: an upside-down $6$ is a $9$.
+**The other road: showing more.** A dense network can learn shifts too, if we show them: every digit is presented in many positions. This is **data augmentation**, and it is used anyway for what filters alone leave out, such as small rotations, changes of light, crops. Every transformation added is another declaration, and it can be wrong: an upside-down $6$ is a $9$.
 
 **The gradient of a shared weight** is the sum of the contributions of all the places where the weight has been used. A single example instructs the filter hundreds of times.
 

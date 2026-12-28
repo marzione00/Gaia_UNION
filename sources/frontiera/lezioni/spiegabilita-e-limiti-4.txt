@@ -1,0 +1,295 @@
+unit: spiegabilita-e-limiti-4
+titolo: Quando non fidarsi ¦ When not to trust
+sottotitolo: Gruppi diversi, casi mai visti, decisioni che cambiano i dati ¦ Different groups, cases never seen, decisions that change the data
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tutti e due hanno ragione ¦ Both of them are right
+Un programma aiuta i giudici a stimare chi commetterà un altro reato. Un giornale lo accusa: fra chi **non** lo ha commesso, un gruppo era stato segnalato quasi il doppio dell'altro. L'azienda risponde: fra i segnalati, la quota di chi lo ha commesso è uguale nei due gruppi. Controlli i numeri, e sono esatti tutti e due. Il programma è giusto o ingiusto?
+@ A program helps judges to estimate who will commit another crime. A newspaper accuses it: among those who did **not**, one group had been flagged almost twice as often as the other. The company replies: among those flagged, the share of those who did is equal in the two groups. You check the numbers, and both are exact. Is the program fair or unfair?
+:::
+Finora abbiamo cercato di capire un modello e di metterlo in difficoltà. Resta la domanda che viene prima: per questa decisione, su queste persone, conviene usarlo?
+@ So far we have tried to understand a model and to put it in difficulty. The question that comes first remains: for this decision, about these people, is it wise to use it?
+
+# idea
+::: idea La mappa di una città che cambia ¦ The map of a changing city
+Una mappa del $2010$ è ancora utile. Va bene in centro, e sbaglia nei quartieri nuovi. Tace quando la stai usando fuori dal suo bordo, perché dove finisce il foglio qualcuno ha disegnato strade verosimili. E se il comune la usa per decidere dove mettere gli autobus, le case nasceranno lungo quelle linee, e la mappa sembrerà aver avuto ragione.
+@ A map from $2010$ is still useful. It is fine in the centre, and wrong in the new districts. It is silent when you use it beyond its edge, because where the sheet ends someone has drawn plausible streets. And if the council uses it to decide where to put the buses, houses will be built along those lines, and the map will seem to have been right.
+:::
+Tre avvertenze in una: un modello è buono **dove** ha visto dati, risponde anche dove non ne ha visti, e può **produrre** il mondo che dice di descrivere.
+@ Three warnings in one: a model is good **where** it has seen data, it answers even where it has seen none, and it may **produce** the world it claims to describe.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una mappa sbagliata fa perdere tempo a chi la usa. Un modello sbagliato spesso fa pagare qualcun altro.
+@ A wrong map wastes the time of whoever uses it. A wrong model often makes someone else pay.
+- Una mappa si guarda con i propri occhi. Un numero su uno schermo sembra già una conclusione.
+@ A map is looked at with one's own eyes. A number on a screen already looks like a conclusion.
+
+# esperimento
+Due gruppi di persone. Nel gruppo A il fatto da prevedere riguarda il $25\%$, nel gruppo B il $43\%$. Il punteggio è perfetto: fra tutte le persone a cui dà $0{,}4$, in **entrambi** i gruppi, il fatto accade davvero $40$ volte su $100$. Si sceglie chi supera $0{,}4$.
+@ Two groups of people. In group A the event to be predicted concerns $25\%$, in group B $43\%$. The score is perfect: among all the people to whom it gives $0.4$, in **both** groups, the event really happens $40$ times out of $100$. We choose those above $0.4$.
+::: previsione Stesso punteggio, stessa soglia ¦ Same score, same threshold
+Fra le persone in cui il fatto **non** accadrà, quante vengono scelte per errore nei due gruppi?
+@ Among the people in whom the event will **not** happen, how many are chosen by mistake in the two groups?
+( ) La stessa quota: il punteggio è perfetto e la soglia è unica.
+@ The same share: the score is perfect and the threshold is one.
+( ) Nessuna.
+@ None.
+(x) $11\%$ in A e $42\%$ in B.
+@ $11\%$ in A and $42\%$ in B.
+( ) $42\%$ in A e $11\%$ in B.
+@ $42\%$ in A and $11\%$ in B.
+>>> esito
+In B molte più persone stanno vicino alla soglia, anche fra quelle a cui poi non succederà nulla. Nessun difetto del punteggio, nessuna cattiva intenzione: è aritmetica.
+@ In B many more people lie near the threshold, even among those to whom nothing will then happen. No defect in the score, no ill will: it is arithmetic.
+:::
+::: laboratorio lente
+{"vista":"soglie"}
+---
+Usa i pulsanti per pareggiare una riga alla volta. Ogni volta che una riga diventa uguale nei due gruppi, quali altre si allontanano? Che soglia serve in B per avere gli stessi falsi allarmi di A?
+@ Use the buttons to level one row at a time. Every time a row becomes equal in the two groups, which others move apart? What threshold does B need to have the same false alarms as A?
+:::
+Per pareggiare i falsi allarmi serve $0{,}59$ in B: due persone con lo **stesso** rischio, $0{,}5$, verrebbero trattate in modo diverso secondo il gruppo. Qualcosa si perde sempre.
+@ To level the false alarms B needs $0.59$: two people with the **same** risk, $0.5$, would be treated differently according to the group. Something is always lost.
+
+# formalismo
+::: lettura Una soglia, due folle ¦ One threshold, two crowds
+{{fig:ungruppoeunaltro}}
+---
+La somma delle due zone colorate è la quota di persone scelte. La parte azzurra è fatta di persone a cui il fatto non accadrà.
+@ The sum of the two coloured areas is the share of people chosen. The blue part is made of people to whom the event will not happen.
+[a] ⟦scelti in A¦chosen in A⟧ : pochi oltre la soglia, perché il fatto è più raro
+@ few beyond the threshold, because the event is rarer
+[b] ⟦scelti in B¦chosen in B⟧ : la folla è spostata verso destra, e molti la superano
+@ the crowd is shifted to the right, and many exceed it
+[f] ⟦scelti per errore¦chosen by mistake⟧ : in B sono di più in assoluto e in proporzione a chi non avrebbe dovuto esserci
+@ in B they are more in absolute terms and in proportion to those who should not have been there
+:::
+**Tre idee di giustizia**, tutte ragionevoli.
+@ **Three ideas of fairness**, all reasonable.
+- **Il numero vuol dire la stessa cosa** in ogni gruppo: $0{,}4$ è sempre $40$ su $100$.
+@ **The number means the same thing** in every group: $0.4$ is always $40$ out of $100$.
+- **Gli errori sono divisi alla pari**: stessi falsi allarmi, stessi casi mancati.
+@ **The errors are shared equally**: same false alarms, same missed cases.
+- **La stessa quota di scelti** in ogni gruppo.
+@ **The same share of people chosen** in every group.
+::: legge Non si può avere tutto ¦ We cannot have everything
+Se la frequenza $p$ del fatto è diversa nei due gruppi e il punteggio sbaglia qualche volta, precisione $V$, quota di fatti trovati $T$ e falsi allarmi $F$ non possono essere uguali tutti e tre, perché in ogni gruppo
+@ If the frequency $p$ of the event differs in the two groups and the score sometimes errs, precision $V$, share of events found $T$ and false alarms $F$ cannot all three be equal, because in every group
+= $$F=\frac p{1-p}\cdot\frac{1-V}V\cdot T.$$
+:::
+Quale delle tre conta di più è una domanda per chi subisce la decisione, per chi la prende e per la legge. La matematica mostra il prezzo di ogni scelta.
+@ Which of the three counts most is a question for those who undergo the decision, for those who take it and for the law. Mathematics shows the price of every choice.
+**Fuori dal bordo.** Una rete che distingue dieci cifre dà sempre una delle dieci. A mille immagini di puro rumore la rete del laboratorio risponde con sicurezza media dell'$83\%$, e su $528$ supera il $90\%$. A un foglio tutto acceso dice «sette», sicura al $100\%$. La sicurezza confronta le dieci cifre fra loro, e «nessuna di queste» manca dall'elenco.
+@ **Beyond the edge.** A network that distinguishes ten digits always gives one of the ten. To a thousand images of pure noise the laboratory's network answers with an average confidence of $83\%$, and on $528$ it exceeds $90\%$. To a sheet fully lit it says “seven”, $100\%$ confident. The confidence compares the ten digits with one another, and “none of these” is missing from the list.
+**Che cosa chiedere prima di usarlo.**
+@ **What to ask before using it.**
+- **Su chi è stato provato?** Luoghi, anni, gruppi, strumenti: vanno scritti in una scheda che accompagna il modello.
+@ **On whom was it tested?** Places, years, groups, instruments: they must be written on a card that accompanies the model.
+- **Che cosa misura davvero l'etichetta?** Un arresto è meno di un reato, una spesa medica è altro dalla salute.
+@ **What does the label really measure?** An arrest is less than a crime, a medical expense is other than health.
+- **Che cosa fa quando è incerto?** Deve potersi astenere, e passare il caso a una persona che abbia tempo e potere di decidere altrimenti.
+@ **What does it do when it is uncertain?** It must be able to abstain, and pass the case to a person who has the time and the power to decide otherwise.
+- **Chi può contestarlo, e chi ne risponde?**
+@ **Who can challenge it, and who answers for it?**
+- **E dopo?** Il mondo cambia: le prestazioni vanno misurate ogni mese, su casi nuovi.
+@ **And afterwards?** The world changes: performance must be measured every month, on new cases.
+::: approfondimento Il caso del $2016$ ¦ The case of $2016$
+Il programma dell'inizio è esistito. Nel $2016$ una redazione raccolse i punteggi di migliaia di imputati in una contea della Florida, e trovò che fra chi non era stato arrestato di nuovo i neri erano stati segnalati quasi il doppio delle volte dei bianchi. L'azienda mostrò che a parità di punteggio la quota dei nuovi arresti era simile. Nei mesi seguenti più gruppi di studiosi dimostrarono, ciascuno per conto proprio, che le due proprietà sono incompatibili quando le frequenze di partenza sono diverse. E le frequenze, a loro volta, contavano gli arresti, che dipendono anche da dove la polizia va a guardare. Nell'Unione europea una legge del $2024$ divide gli usi di questi sistemi per rischio: alcuni sono vietati, altri permessi con obblighi precisi.
+@ The program at the start really existed. In $2016$ a newsroom collected the scores of thousands of defendants in a county of Florida, and found that among those not arrested again Black defendants had been flagged almost twice as often as white ones. The company showed that for the same score the share of new arrests was similar. In the following months several groups of scholars proved, each independently, that the two properties are incompatible when the starting frequencies differ. And the frequencies, in turn, counted arrests, which also depend on where the police go to look. In the European Union a law of $2024$ divides the uses of these systems by risk: some are forbidden, others allowed with precise obligations.
+:::
+
+# dimostrazione
+**L'identità.** In un gruppo di $N$ persone il fatto riguarda $Np$. I trovati sono $NpT$, i falsi allarmi $N(1-p)F$. La precisione è $V=\tfrac{pT}{pT+(1-p)F}$, da cui $\tfrac{1-V}V=\tfrac{(1-p)F}{pT}$, e quindi la formula. $\square$
+@ **The identity.** In a group of $N$ people the event concerns $Np$. Those found are $NpT$, the false alarms $N(1-p)F$. The precision is $V=\tfrac{pT}{pT+(1-p)F}$, whence $\tfrac{1-V}V=\tfrac{(1-p)F}{pT}$, and so the formula. $\square$
+**L'incompatibilità.** Se $V$, $T$ e $F$ sono uguali nei due gruppi, con $T\ne0$ e $V<1$, allora $\tfrac p{1-p}$ è uguale, e quindi $p$. Con $p$ diversi restano due casi: $V=1$, cioè nessun falso allarme, oppure $T=0$, cioè nessuno trovato. Solo un oracolo o un sistema inutile evitano la scelta. $\square$
+@ **The incompatibility.** If $V$, $T$ and $F$ are equal in the two groups, with $T\ne0$ and $V<1$, then $\tfrac p{1-p}$ is equal, and so is $p$. With different $p$ two cases remain: $V=1$, that is no false alarms, or $T=0$, that is nobody found. Only an oracle or a useless system avoid the choice. $\square$
+**Perché il rumore riceve sicurezza.** La softmax dipende solo dalle differenze fra i punteggi: $\tfrac{p_a}{p_b}=e^{z_a-z_b}$. Una rete con pezzi rettilinei, lontano dai dati, è lineare lungo ogni direzione: allontanandosi di $t$ le differenze crescono in proporzione a $t$, e la probabilità più alta tende a $1$. Più un caso è lontano da tutto ciò che si è visto, più la rete può esserne sicura. $\square$
+@ **Why noise receives confidence.** The softmax depends only on the differences between the scores: $\tfrac{p_a}{p_b}=e^{z_a-z_b}$. A network with straight pieces, far from the data, is linear along every direction: moving away by $t$ the differences grow in proportion to $t$, and the highest probability tends to $1$. The further a case is from everything seen, the more confident the network may be about it. $\square$
+
+# esempi
+::: esempio I due conti del processo ¦ The two accounts of the trial
+Un sistema ha precisione $0{,}6$ e trova il $60\%$ dei fatti in entrambi i gruppi. Il fatto riguarda il $25\%$ in A e il $43\%$ in B. Quanti falsi allarmi ci sono?
+@ A system has precision $0.6$ and finds $60\%$ of the events in both groups. The event concerns $25\%$ in A and $43\%$ in B. How many false alarms are there?
+**In A.** $\tfrac{0{,}25}{0{,}75}\cdot\tfrac{0{,}4}{0{,}6}\cdot0{,}6\approx 0{,}133$.
+@ **In A.** $\tfrac{0.25}{0.75}\cdot\tfrac{0.4}{0.6}\cdot0.6\approx 0.133$.
+**In B.** $\tfrac{0{,}43}{0{,}57}\cdot\tfrac{0{,}4}{0{,}6}\cdot0{,}6\approx 0{,}302$.
+@ **In B.** $\tfrac{0.43}{0.57}\cdot\tfrac{0.4}{0.6}\cdot0.6\approx 0.302$.
+**La lettura.** Due volte e un quarto di più, senza che nessuno abbia truccato nulla. L'azienda cita il $60\%$, il giornale il $13\%$ contro il $30\%$.
+@ **The reading.** Two and a quarter times as many, with nobody having rigged anything. The company quotes the $60\%$, the newspaper the $13\%$ against the $30\%$.
+:::
+::: esempio Sapersi astenere ¦ Knowing how to abstain
+Un modello è sicuro su $800$ casi di $1000$, e lì ne indovina il $99\%$. Sugli altri $200$ ne indovina il $70\%$. Una persona, con calma, ne indovinerebbe il $95\%$. Quanto si guadagna passandole i casi incerti?
+@ A model is confident on $800$ cases out of $1000$, and there it guesses $99\%$. On the other $200$ it guesses $70\%$. A person, with time, would guess $95\%$ of them. How much is gained by passing them the uncertain cases?
+**Il modello da solo.** $0{,}8\cdot0{,}99+0{,}2\cdot0{,}70=93{,}2\%$.
+@ **The model alone.** $0.8\cdot0.99+0.2\cdot0.70=93.2\%$.
+**Insieme.** $0{,}8\cdot0{,}99+0{,}2\cdot0{,}95=98{,}2\%$.
+@ **Together.** $0.8\cdot0.99+0.2\cdot0.95=98.2\%$.
+**La lettura.** Meglio di entrambi, purché la persona guardi davvero. Con la risposta del modello già sullo schermo e dieci secondi a caso, molti la confermano e basta.
+@ **The reading.** Better than both, provided the person really looks. With the model's answer already on the screen and ten seconds per case, many simply confirm it.
+:::
+::: esempio Rumore in mezzo ai documenti ¦ Noise among the documents
+In un ufficio il $5\%$ delle immagini che arrivano al lettore di cifre è rumore: macchie, bordi di foglio. La rete supera $0{,}9$ di sicurezza sull'$86\%$ delle cifre vere e sul $53\%$ del rumore. Fra le risposte accettate, quante sono rumore? Basta alzare la soglia?
+@ In an office $5\%$ of the images reaching the digit reader are noise: stains, edges of sheets. The network exceeds $0.9$ confidence on $86\%$ of the true digits and on $53\%$ of the noise. Among the accepted answers, how many are noise? Is raising the threshold enough?
+**Il conto.** $\tfrac{0{,}05\cdot0{,}53}{0{,}05\cdot0{,}53+0{,}95\cdot0{,}86}\approx 3{,}1\%$.
+@ **The sum.** $\tfrac{0.05\cdot0.53}{0.05\cdot0.53+0.95\cdot0.86}\approx 3.1\%$.
+**La lettura.** Una risposta accettata su trenta è inventata. Alzare la soglia scarta anche cifre buone, e parte del rumore supera qualunque soglia. Serve un controllo diverso, che chieda se l'immagine somiglia a quelle dell'addestramento.
+@ **The reading.** One accepted answer in thirty is invented. Raising the threshold also discards good digits, and part of the noise exceeds any threshold. A different check is needed, one that asks whether the image resembles those of the training.
+:::
+```python Guardare dove si è già guardato ¦ Looking where we have already looked
+from random import Random
+
+def ⟦pattuglia¦patrol⟧(⟦regola¦rule⟧, ⟦seme¦seed⟧, ⟦giorni¦days⟧=2000):
+    r = Random(⟦seme¦seed⟧)
+    ⟦trovati¦found⟧, ⟦visite¦visits⟧ = [6, 4], [60, 40]
+    ⟦primo¦first⟧ = 0
+    for _ in range(⟦giorni¦days⟧):
+        if ⟦regola¦rule⟧ == "⟦dove ce ne sono di più¦where there are more⟧":
+            q = [⟦trovati¦found⟧[0] >= ⟦trovati¦found⟧[1], ⟦trovati¦found⟧[0] < ⟦trovati¦found⟧[1]]
+        elif ⟦regola¦rule⟧ == "⟦in proporzione¦in proportion⟧":
+            q = ⟦trovati¦found⟧
+        else:
+            q = [a / b for a, b in zip(⟦trovati¦found⟧, ⟦visite¦visits⟧)]
+        k = 0 if r.random() * sum(q) < q[0] else 1
+        ⟦primo¦first⟧ += k == 0
+        ⟦visite¦visits⟧[k] += 1
+        ⟦trovati¦found⟧[k] += r.random() < 0.1
+    return round(100 * ⟦primo¦first⟧ / ⟦giorni¦days⟧)
+
+for ⟦regola¦rule⟧ in ("⟦dove ce ne sono di più¦where there are more⟧", "⟦in proporzione¦in proportion⟧", "⟦trovati per visita¦found per visit⟧"):
+    print(f"{⟦regola¦rule⟧:24}", [⟦pattuglia¦patrol⟧(⟦regola¦rule⟧, k) for k in range(8)])
+>>> uscita
+⟦dove ce ne sono di più   [100, 100, 100, 100, 100, 100, 100, 100]¦where there are more     [100, 100, 100, 100, 100, 100, 100, 100]⟧
+⟦in proporzione           [46, 60, 73, 51, 50, 64, 54, 66]¦in proportion            [46, 60, 73, 51, 50, 64, 54, 66]⟧
+⟦trovati per visita       [45, 51, 53, 51, 47, 55, 49, 51]¦found per visit          [45, 51, 53, 51, 47, 55, 49, 51]⟧
+```
+Due quartieri identici, con un reato visibile ogni dieci visite. Per ogni regola, la percentuale di giorni passati nel primo in otto simulazioni. I dati raccolti confermano la scelta da cui sono nati, finché qualcuno divide per il numero di visite.
+@ Two identical districts, with one visible crime every ten visits. For every rule, the percentage of days spent in the first in eight simulations. The data collected confirm the choice from which they came, until someone divides by the number of visits.
+
+# errori
+::: errore Togliere la colonna e sentirsi a posto ¦ Removing the column and feeling fine
+Cancellare sesso o origine dai dati lascia le altre misure che li rivelano: quartiere, scuola, nome, orari. E senza quella colonna nessuno può più controllare se i gruppi sono trattati in modo diverso.
+@ Deleting sex or origin from the data leaves the other measurements that reveal them: district, school, name, hours. And without that column nobody can check any longer whether the groups are treated differently.
+:::
+::: errore «Alla fine decide una persona» ¦ “In the end a person decides”
+Vale se quella persona ha tempo, informazioni diverse da quelle del modello e il potere di dire no. Se deve giustificarsi soltanto quando lo contraddice, la decisione è già del modello.
+@ It holds if that person has time, information different from the model's and the power to say no. If they must justify themselves only when they contradict it, the decision already belongs to the model.
+:::
+::: errore Confrontare con la perfezione ¦ Comparing with perfection
+Un modello con difetti può essere peggiore o migliore di ciò che sostituisce: giudici stanchi, regole antiquate, il caso. La domanda utile è rispetto a che cosa, per chi, e con quale rimedio quando sbaglia.
+@ A model with defects may be worse or better than what it replaces: tired judges, antiquated rules, chance. The useful question is compared with what, for whom, and with what remedy when it errs.
+:::
+
+# esercizi
+::: esercizio Il numero mantiene la parola? ¦ Does the number keep its word? [base]
+Un modello dà rischio fra $0{,}6$ e $0{,}8$ a $250$ persone, e il fatto accade a $130$. Fra $0{,}1$ e $0{,}3$ stanno $400$ persone, e accade a $84$. È calibrato nelle due fasce? Che cosa rischia chi si fida del primo numero?
+@ A model gives a risk between $0.6$ and $0.8$ to $250$ people, and the event happens to $130$. Between $0.1$ and $0.3$ there are $400$ people, and it happens to $84$. Is it calibrated in the two bands? What does whoever trusts the first number risk?
+>>> soluzione
+**La fascia alta.** $\tfrac{130}{250}=52\%$, contro il $70\%$ promesso: troppo allarmista.
+@ **The high band.** $\tfrac{130}{250}=52\%$, against the $70\%$ promised: too alarmist.
+---
+**La fascia bassa.** $\tfrac{84}{400}=21\%$, in linea con $20\%$.
+@ **The low band.** $\tfrac{84}{400}=21\%$, in line with $20\%$.
+---
+**Il rischio** è intervenire su persone per le quali metà degli allarmi è ingiustificata.
+@ **The risk** is intervening on people for whom half the alarms are unjustified.
+:::
+::: esercizio Il prezzo dei falsi allarmi ¦ The price of false alarms [base]
+In due scuole un sistema segnala chi rischia di abbandonare. Precisione $0{,}5$ e quota di trovati $0{,}8$ in entrambe. Nella prima abbandona il $10\%$, nella seconda il $30\%$. Quanti studenti che non avrebbero abbandonato vengono segnalati, in percentuale? Se la segnalazione porta un aiuto, è un danno?
+@ In two schools a system flags those at risk of dropping out. Precision $0.5$ and share found $0.8$ in both. In the first $10\%$ drop out, in the second $30\%$. How many students who would not have dropped out are flagged, as a percentage? If the flag brings help, is it a harm?
+>>> soluzione
+**La prima.** $\tfrac{0{,}1}{0{,}9}\cdot1\cdot0{,}8\approx 8{,}9\%$. **La seconda.** $\tfrac{0{,}3}{0{,}7}\cdot0{,}8\approx 34{,}3\%$.
+@ **The first.** $\tfrac{0.1}{0.9}\cdot1\cdot0.8\approx 8.9\%$. **The second.** $\tfrac{0.3}{0.7}\cdot0.8\approx 34.3\%$.
+---
+**Dipende da che cosa segue.** Un colloquio in più è un falso allarme che costa poco. Un'etichetta che riduce le aspettative degli insegnanti costa molto. Il confronto fra errori va fatto sulle conseguenze.
+@ **It depends on what follows.** An extra interview is a false alarm that costs little. A label that lowers the teachers' expectations costs a lot. Errors must be compared by their consequences.
+:::
+::: esercizio Un anno dopo ¦ A year later [medio]
+Un modello indovina il $92\%$ dei casi. Ogni mese il $2\%$ dei casi cambia natura, e su quelli indovina il $50\%$. Dopo quanti mesi scende sotto l'$85\%$, se nessuno interviene? Quanti casi nuovi etichettati al mese servono per accorgersi di un calo di $5$ punti?
+@ A model guesses $92\%$ of the cases. Every month $2\%$ of the cases change nature, and on those it guesses $50\%$. After how many months does it fall below $85\%$, if nobody intervenes? How many new labelled cases a month are needed to notice a fall of $5$ points?
+>>> soluzione
+**Il calo.** Dopo $m$ mesi i casi cambiati sono $1-0{,}98^m$ e l'accuratezza $0{,}92-0{,}42(1-0{,}98^m)$. Scende sotto $0{,}85$ quando $1-0{,}98^m>\tfrac{0{,}07}{0{,}42}=\tfrac16$, cioè $m>\tfrac{\ln(5/6)}{\ln0{,}98}\approx 9{,}02$: al decimo mese.
+@ **The fall.** After $m$ months the changed cases are $1-0.98^m$ and the accuracy $0.92-0.42(1-0.98^m)$. It falls below $0.85$ when $1-0.98^m>\tfrac{0.07}{0.42}=\tfrac16$, that is $m>\tfrac{\ln(5/6)}{\ln0.98}\approx 9.02$: in the tenth month.
+---
+**I casi.** L'errore di una quota è circa $\sqrt{\tfrac{0{,}92\cdot0{,}08}n}$. Perché $5$ punti valgano due errori serve $n\approx\tfrac{0{,}0736}{0{,}025^2}\approx 118$.
+@ **The cases.** The error of a share is about $\sqrt{\tfrac{0.92\cdot0.08}n}$. For $5$ points to be two errors we need $n\approx\tfrac{0.0736}{0.025^2}\approx 118$.
+:::
+::: esercizio Il quartiere che si conferma da solo ¦ The district that confirms itself [medio]
+Due quartieri hanno lo stesso tasso di reati visibili per visita. Nel registro ce ne sono $60$ e $40$, e il giorno dopo le visite si dividono in proporzione al registro. Quanti reati ci si aspetta di aggiungere a ognuno con $1000$ visite e un reato ogni dieci? Come diventa la proporzione? Che cosa bisogna registrare per uscirne?
+@ Two districts have the same rate of visible crimes per visit. The register contains $60$ and $40$, and the next day the visits are divided in proportion to the register. How many crimes do we expect to add to each with $1000$ visits and one crime in ten? What does the proportion become? What must be recorded to get out of it?
+>>> soluzione
+**Aggiunti.** $600$ visite e $60$ reati, $400$ visite e $40$ reati. Il registro diventa $120$ e $80$.
+@ **Added.** $600$ visits and $60$ crimes, $400$ visits and $40$ crimes. The register becomes $120$ and $80$.
+---
+**La proporzione** resta $60\%$: i dati nuovi, per quanti siano, ripetono la situazione iniziale e sembrano confermarla.
+@ **The proportion** stays $60\%$: the new data, however many, repeat the initial situation and seem to confirm it.
+---
+**Per uscirne** si registrano le visite, e si confronta il numero di reati **per visita**: $0{,}1$ e $0{,}1$.
+@ **To get out of it** we record the visits, and compare the number of crimes **per visit**: $0.1$ and $0.1$.
+:::
+::: esercizio Che cosa si può pareggiare ¦ What can be levelled [avanzato]
+Con frequenze $p_A\ne p_B$, supponi di scegliere una regola con stesse quote di trovati $T$ e di falsi allarmi $F$ nei due gruppi. Scrivi la precisione in funzione di $p$ e mostra che cresce con $p$. Calcolala per $T=0{,}7$, $F=0{,}2$, $p_A=0{,}25$, $p_B=0{,}43$. Che cosa significa per una persona scelta nel gruppo A?
+@ With frequencies $p_A\ne p_B$, suppose we choose a rule with the same shares found $T$ and false alarms $F$ in the two groups. Write the precision as a function of $p$ and show that it grows with $p$. Compute it for $T=0.7$, $F=0.2$, $p_A=0.25$, $p_B=0.43$. What does it mean for a person chosen in group A?
+>>> soluzione
+**La precisione.** $V=\tfrac{pT}{pT+(1-p)F}=\tfrac1{1+\frac{1-p}p\cdot\frac FT}$. Al crescere di $p$ il termine $\tfrac{1-p}p$ cala, quindi $V$ cresce.
+@ **The precision.** $V=\tfrac{pT}{pT+(1-p)F}=\tfrac1{1+\frac{1-p}p\cdot\frac FT}$. As $p$ grows the term $\tfrac{1-p}p$ falls, so $V$ grows.
+---
+**I numeri.** $V_A=\tfrac{0{,}175}{0{,}175+0{,}15}\approx 0{,}54$; $V_B=\tfrac{0{,}301}{0{,}301+0{,}114}\approx 0{,}73$.
+@ **The numbers.** $V_A=\tfrac{0.175}{0.175+0.15}\approx 0.54$; $V_B=\tfrac{0.301}{0.301+0.114}\approx 0.73$.
+---
+**Per chi è scelto in A** la segnalazione vale meno: quasi una su due è sbagliata, contro una su quattro in B. Gli errori divisi alla pari hanno reso il segnale diverso.
+@ **For someone chosen in A** the flag is worth less: almost one in two is wrong, against one in four in B. Errors shared equally have made the signal different.
+:::
+
+# domande
+::: domanda La somma che non torna mai ¦ The sum that never works out
+Due gruppi hanno frequenze diverse del fatto. Un fornitore promette stessa precisione, stessi falsi allarmi e stessa quota di trovati. Che cosa pensi?
+@ Two groups have different frequencies of the event. A supplier promises the same precision, the same false alarms and the same share found. What do you think?
+( ) Che servono più dati. | Più dati migliorano il modello, e l'identità resta.
+@ That more data are needed. | More data improve the model, and the identity remains.
+(x) Che la promessa è impossibile, a meno di un sistema che non sbaglia mai. | Con frequenze diverse almeno una delle tre deve cambiare.
+@ That the promise is impossible, short of a system that never errs. | With different frequencies at least one of the three must change.
+( ) Che ha un modello molto avanzato. | La formula vale per qualunque modello.
+@ That they have a very advanced model. | The formula holds for any model.
+:::
+::: domanda Una radiografia di un gatto ¦ An X-ray of a cat
+Un modello addestrato su torace umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
+@ A model trained on human chests receives by mistake the X-ray of a cat, and answers “pneumonia, $97\%$”. What does that $97\%$ indicate?
+( ) Che il gatto quasi certamente è malato. | Il modello non ha mai visto un gatto.
+@ That the cat is almost certainly ill. | The model has never seen a cat.
+( ) Che il modello è mal calibrato sui pazienti. | Potrebbe essere calibratissimo su di loro.
+@ That the model is poorly calibrated on patients. | It could be very well calibrated on them.
+(x) Che, dovendo scegliere fra le sue voci, quella vince di molto. | Il numero confronta le voci fra loro, e tace sul fatto che il caso sia estraneo.
+@ That, having to choose among its entries, that one wins by far. | The number compares the entries with one another, and is silent about the case being alien.
+:::
+::: domanda Il dato che si produce da solo ¦ The datum that produces itself
+Una banca addestra il modello solo sui clienti a cui ha già concesso un prestito. Quale problema nasce?
+@ A bank trains the model only on the customers to whom it has already granted a loan. What problem arises?
+(x) Di chi fu rifiutato non sa nulla, e continuerà a non sapere se il rifiuto era giusto. | La scelta di ieri decide quali dati esisteranno domani.
+@ It knows nothing of those refused, and will go on not knowing whether the refusal was right. | Yesterday's choice decides which data will exist tomorrow.
+( ) Nessuno: sono i dati più affidabili. | Sono affidabili su chi è stato accettato.
+@ None: they are the most reliable data. | They are reliable about those who were accepted.
+( ) I dati sono troppo pochi. | Può averne milioni, e il problema resta.
+@ The data are too few. | It may have millions, and the problem remains.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con frequenze diverse nei gruppi, precisione, falsi allarmi e fatti trovati si pareggiano due alla volta, mai tutti insieme.
+@ With different frequencies in the groups, precision, false alarms and events found can be levelled two at a time, never all together.
+- Quale uguaglianza scegliere è una decisione delle persone, e va resa pubblica.
+@ Which equality to choose is a decision for people, and must be made public.
+- Un modello risponde anche fuori dal suo bordo, e lì la sicurezza che dichiara vale poco.
+@ A model answers even beyond its edge, and there the confidence it declares is worth little.
+- Una decisione automatica può creare i dati che la confermano.
+@ An automatic decision may create the data that confirm it.
+- Prima di usarlo: su chi è stato provato, che cosa misura, quando si astiene, chi può contestarlo.
+@ Before using it: on whom it was tested, what it measures, when it abstains, who can challenge it.
+:::
+**Prima di questa lezione**: [Cercare il punto debole](unit:spiegabilita-e-limiti-3); [Scegliere la soglia](unit:classificazione-3).
+@ **Before this lesson**: [Looking for the weak spot](unit:spiegabilita-e-limiti-3); [Choosing the threshold](unit:classificazione-3).
+**Dopo questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+@ **After this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Per approfondire**: A. Chouldechova, «Fair prediction with disparate impact», 2017; J. Kleinberg, S. Mullainathan, M. Raghavan, «Inherent Trade-Offs in the Fair Determination of Risk Scores», 2017; M. Mitchell e altri, «Model Cards for Model Reporting», 2019; S. Barocas, M. Hardt, A. Narayanan, *Fairness and Machine Learning*.
+@ **Further reading**: A. Chouldechova, “Fair prediction with disparate impact”, 2017; J. Kleinberg, S. Mullainathan, M. Raghavan, “Inherent Trade-Offs in the Fair Determination of Risk Scores”, 2017; M. Mitchell and others, “Model Cards for Model Reporting”, 2019; S. Barocas, M. Hardt, A. Narayanan, *Fairness and Machine Learning*.

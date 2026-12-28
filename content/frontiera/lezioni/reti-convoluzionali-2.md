@@ -45,7 +45,7 @@ Ne riconosce $190$ su duecento, mentre al centro erano $189$. La rete densa scen
 Muovi la stessa cifra in tutte le direzioni e confronta le due colonne di probabilità. Poi portala tutta in alto: anche la rete a filtri perde qualcosa. Sai dire perché?
 :::
 
-Con la cifra contro il margine alto la rete a filtri scende a $162$ su duecento. Nelle cifre centrate sopra il primo tratto c'era del nero, e alcuni filtri avevano imparato a cercarlo: al margine quel nero manca. La regola «ovunque lo stesso» vale lontano dagli orli.
+Con la cifra contro il margine alto la rete a filtri scende a $162$ su duecento. Alcuni filtri rispondono nella riga appena sopra il primo tratto, dove il nero finisce: con la cifra contro il margine quella riga manca. La regola «ovunque lo stesso» vale lontano dagli orli.
 
 ## Il formalismo {#formalismo}
 
@@ -79,7 +79,7 @@ La rete del laboratorio ha tre strati, con $8$, $12$ e $20$ filtri $3\times3$, e
 Una trasformazione lineare che commuta con tutti gli spostamenti è un filtro. Scegliere i filtri significa dichiarare, prima di vedere i dati, che un oggetto resta lo stesso quando cambia posto.
 :::
 
-**L'altra strada: mostrare di più.** Anche una rete densa può imparare gli spostamenti, se glieli si mostra: ogni cifra si presenta in molte posizioni. È l'**aumento dei dati**, e si usa comunque per ciò che i filtri da soli non danno: piccole rotazioni, cambi di luce, ritagli. Ogni trasformazione aggiunta è un'altra dichiarazione, e può essere sbagliata: un $6$ capovolto è un $9$.
+**L'altra strada: mostrare di più.** Anche una rete densa può imparare gli spostamenti, se glieli si mostra: ogni cifra si presenta in molte posizioni. È l'**aumento dei dati**, e si usa comunque per ciò che i filtri da soli lasciano fuori, come piccole rotazioni, cambi di luce, ritagli. Ogni trasformazione aggiunta è un'altra dichiarazione, e può essere sbagliata: un $6$ capovolto è un $9$.
 
 **Il gradiente di un peso condiviso** è la somma dei contributi di tutti i posti in cui il peso è stato usato. Un solo esempio istruisce il filtro centinaia di volte.
 

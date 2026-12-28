@@ -270,7 +270,7 @@ A company keeps the weights of its network secret, and feels protected. Why is i
 - We defend ourselves by training on the worst case, checking the data, and leaving serious decisions to a person.
 :::
 
-**Before this lesson**: [The backward calculation](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
+**Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
 
 **After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
 

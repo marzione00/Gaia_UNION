@@ -9,7 +9,7 @@ approfondisci: dimostrazione
 ## Il problema {#problema}
 
 ::: problema Il falsario di cifre
-Una rete sa dire che questo disegno è un $7$. Adesso chiedile il contrario: disegna un $7$ che nessuno ha mai scritto. Le stanze di otto quadretti per otto con diciassette toni sono più degli atomi di un pianeta, e quasi tutte sembrano nebbia. Come si trovano, fra tutte, quelle che sembrano una cifra?
+Una rete sa dire che questo disegno è un $7$. Adesso chiedile il contrario: disegna un $7$ che nessuno ha mai scritto. Le stanze di otto quadretti per otto con diciassette toni sono più degli atomi di una galassia, e quasi tutte sembrano nebbia. Come si trovano, fra tutte, quelle che sembrano una cifra?
 :::
 
 Le griglie possibili sono $17^{64}$, circa $10^{78}$. Le cifre ne occupano un angolo minuscolo e ben fatto: da un $7$ si passa a un altro $7$ con piccole deformazioni. Se si trova una **mappa** di quell'angolo, inventare diventa facile: basta indicare un punto.
