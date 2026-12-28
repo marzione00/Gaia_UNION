@@ -116,7 +116,7 @@ A $128$-bit key, steps at a million per second. How long do a million quantum ma
 
 **A million.** The gain is $\sqrt{10^6}=1000$: about $460$ years.
 
-**The reading.** To get down to one year $460\,000^2\approx2\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
+**The reading.** To get down to one year $460\,000^2\approx2.1\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
 :::
 
 ::: esempio Where break-even lies
@@ -196,7 +196,7 @@ A circuit succeeds with $p=0.04$. How many amplification steps are needed, and h
 ::: esercizio Shifting break-even [base]
 With $v=10^9$ and $w=10^3$ compute $N^*$ and the duration. What changes if the ordinary machine becomes a hundred times faster?
 >>> soluzione
-**Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.47\cdot10^{12}$, duration $\tfrac{2.47\cdot10^{12}}{2\cdot10^9}\approx1230$ seconds: twenty minutes.
+**Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.467\cdot10^{12}$, duration $\tfrac{2.467\cdot10^{12}}{2\cdot10^9}\approx1234$ seconds: twenty minutes.
 ---
 **A hundred times faster.** $N^*$ grows by $10^4$, the duration by $10^4/10^2=100$: about $34$ hours.
 :::
@@ -208,7 +208,7 @@ You want to find a solution among $2^{60}$ cases in one day, with quantum machin
 ---
 **The steps required by one alone.** $\tfrac\pi4\cdot2^{30}\approx8.43\cdot10^8$: a single machine just makes it, in a little over $23$ hours.
 ---
-**In one hour.** We must go $23.4$ times faster, and $23.4^2\approx549$ machines are needed. The deadline is paid for squared.
+**In one hour.** We must go $23.43$ times faster, and $23.43^2\approx549$ machines are needed. The deadline is paid for squared.
 :::
 
 ::: esercizio Half ordinary and half quantum [medio]

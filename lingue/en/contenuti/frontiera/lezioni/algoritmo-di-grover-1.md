@@ -9,7 +9,7 @@ approfondisci: dimostrazione
 ## The problem {#problema}
 
 ::: problema A name in the wrong directory
-You have a phone number and a directory sorted by surname, with a million entries. You want to know whose number it is. The order does not help you: every line is as likely as the others to be the right one. How many lines must you look at?
+You have a phone number and a directory sorted by surname, with a million entries. You want to know whose number it is. The order is of another kind, and every line is as likely as the others to be the right one. How many lines must you look at?
 :::
 
 On average half a million, and in the worst case almost all. Without clues each attempt rules out one line and nothing else. In 1996 Lov Grover found a quantum procedure that with a million cases asks about $785$ questions, and with a thousand billion cases about $785\,000$: the number of questions grows as the **square root** of the number of cases.
@@ -37,10 +37,10 @@ The laboratory shows the amplitudes of sixteen cases, one column per case. A ste
 With sixteen cases and one solution, after three steps we read the solution with probability $96\%$. What happens if we do three more?
 ( ) The probability rises a little more.
 ( ) It stays the same: the maximum has been reached.
-(x) It drops below $2\%$.
+(x) It drops to about $2\%$.
 ( ) It goes back to exactly $\tfrac1{16}$.
 >>> esito
-After six steps the probability is about $1.9\%$, less than drawing lots. The flip keeps doing the same thing, and when the solution is already high each new step lowers it. One must know in advance when to stop.
+After six steps the probability is about $2.0\%$, less than drawing lots. The flip keeps doing the same thing, and when the solution is already high each new step lowers it. One must know in advance when to stop.
 :::
 
 ::: laboratorio ricerca
@@ -164,7 +164,7 @@ for k in range(6):
 5 steps: P(101) = 0.5480   P(another case) = 0.0646
 ```
 
-The probabilities of the first steps are those of the example, $\tfrac{25}{32}$, $\tfrac{121}{128}$ and $\tfrac{169}{512}$. After five steps we are almost back at the maximum.
+The probabilities of the first steps are those of the example, $\tfrac{25}{32}$, $\tfrac{121}{128}$ and $\tfrac{169}{512}$. After four steps the solution has almost vanished, and at the fifth it starts rising again.
 
 ## Common mistakes {#errori}
 
@@ -187,7 +187,7 @@ The amplitudes are $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. What do they become 
 >>> soluzione
 **The average.** It is zero: each amplitude goes to its opposite, $-\tfrac12,-\tfrac12,\tfrac12,\tfrac12$.
 ---
-**Again.** The average is still zero, and we go back to the start. With half of the cases good the search gains nothing: the probability stays $\tfrac12$ at every step.
+**Again.** The average is still zero, and we go back to the start. With half of the cases good the search is useless, because the probability stays $\tfrac12$ at every step.
 :::
 
 ::: esercizio How many steps [base]

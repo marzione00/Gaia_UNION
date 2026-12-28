@@ -9,7 +9,7 @@ approfondisci: dimostrazione
 ## Il problema {#problema}
 
 ::: problema Un nome nell'elenco sbagliato
-Hai un numero di telefono e un elenco ordinato per cognome, con un milione di voci. Vuoi sapere di chi è il numero. L'ordine non ti aiuta: ogni riga può essere quella giusta quanto le altre. Quante righe devi guardare?
+Hai un numero di telefono e un elenco ordinato per cognome, con un milione di voci. Vuoi sapere di chi è il numero. L'ordine è di un altro tipo, e ogni riga può essere quella giusta quanto le altre. Quante righe devi guardare?
 :::
 
 In media mezzo milione, e nel caso peggiore quasi tutte. Senza indizi ogni tentativo esclude una riga e basta. Nel 1996 Lov Grover trovò un procedimento quantistico che con un milione di casi fa circa $785$ domande, e con mille miliardi di casi circa $785\,000$: il numero di domande cresce come la **radice quadrata** del numero di casi.
@@ -37,10 +37,10 @@ Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo
 Con sedici casi e una soluzione, dopo tre passi si legge la soluzione con probabilità $96\%$. Che cosa accade facendone altri tre?
 ( ) La probabilità sale ancora un po'.
 ( ) Resta uguale: il massimo è raggiunto.
-(x) Crolla sotto il $2\%$.
+(x) Crolla a circa il $2\%$.
 ( ) Torna esattamente a $\tfrac1{16}$.
 >>> esito
-Dopo sei passi la probabilità è circa $1{,}9\%$, meno che tirando a sorte. Il ribaltamento continua a fare la stessa cosa, e quando la soluzione è già alta ogni nuovo passo la abbassa. Bisogna sapere in anticipo quando fermarsi.
+Dopo sei passi la probabilità è circa $2{,}0\%$, meno che tirando a sorte. Il ribaltamento continua a fare la stessa cosa, e quando la soluzione è già alta ogni nuovo passo la abbassa. Bisogna sapere in anticipo quando fermarsi.
 :::
 
 ::: laboratorio ricerca
@@ -164,7 +164,7 @@ for k in range(6):
 5 passi: P(101) = 0.5480   P(un altro caso) = 0.0646
 ```
 
-Le probabilità dei primi passi sono quelle dell'esempio, $\tfrac{25}{32}$, $\tfrac{121}{128}$ e $\tfrac{169}{512}$. Dopo cinque passi si torna quasi al massimo.
+Le probabilità dei primi passi sono quelle dell'esempio, $\tfrac{25}{32}$, $\tfrac{121}{128}$ e $\tfrac{169}{512}$. Dopo quattro passi la soluzione è quasi sparita, e al quinto ricomincia a salire.
 
 ## Gli errori tipici {#errori}
 
@@ -187,7 +187,7 @@ Le ampiezze sono $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. Che cosa diventano dop
 >>> soluzione
 **La media.** È zero: ogni ampiezza va nella sua opposta, $-\tfrac12,-\tfrac12,\tfrac12,\tfrac12$.
 ---
-**Di nuovo.** La media è ancora zero, e si torna alla partenza. Con metà dei casi buoni la ricerca non guadagna nulla: la probabilità resta $\tfrac12$ a ogni passo.
+**Di nuovo.** La media è ancora zero, e si torna alla partenza. Con metà dei casi buoni la ricerca è inutile, perché la probabilità resta $\tfrac12$ a ogni passo.
 :::
 
 ::: esercizio Quanti passi [base]
@@ -205,7 +205,7 @@ Con $N=16$ e quattro soluzioni, calcola le ampiezze dopo un passo. Che cosa hann
 ---
 **Dopo il ribaltamento.** Gli altri vanno in $\tfrac14-\tfrac14=0$, le soluzioni in $\tfrac14+\tfrac14=\tfrac12$. La probabilità totale è $4\cdot\tfrac14=1$.
 ---
-**In comune.** La quota di soluzioni, un quarto. I passi dipendono da quella, e non da quanti casi ci sono.
+**In comune.** La quota di soluzioni, un quarto. I passi dipendono da quella, qualunque sia il numero di casi.
 :::
 
 ::: esercizio Leggere dopo ogni passo [medio]

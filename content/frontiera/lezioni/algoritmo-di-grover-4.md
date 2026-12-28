@@ -116,7 +116,7 @@ Una chiave di $128$ bit, passi a un milione al secondo. Quanto impiega un milion
 
 **Un milione.** Il guadagno è $\sqrt{10^6}=1000$: circa $460$ anni.
 
-**La lettura.** Per arrivare a un anno servirebbero $460\,000^2\approx2\cdot10^{11}$ macchine. E un milione di passi al secondo è già molto generoso: ogni passo contiene migliaia di porte Toffoli in fila.
+**La lettura.** Per arrivare a un anno servirebbero $460\,000^2\approx2{,}1\cdot10^{11}$ macchine. E un milione di passi al secondo è già molto generoso: ogni passo contiene migliaia di porte Toffoli in fila.
 :::
 
 ::: esempio Dove sta il pareggio
@@ -196,7 +196,7 @@ Un circuito riesce con $p=0{,}04$. Quanti passi di amplificazione servono, e qua
 ::: esercizio Spostare il pareggio [base]
 Con $v=10^9$ e $w=10^3$ calcola $N^*$ e la durata. Che cosa cambia se la macchina ordinaria diventa cento volte più veloce?
 >>> soluzione
-**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2{,}47\cdot10^{12}$, durata $\tfrac{2{,}47\cdot10^{12}}{2\cdot10^9}\approx1230$ secondi: venti minuti.
+**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2{,}467\cdot10^{12}$, durata $\tfrac{2{,}467\cdot10^{12}}{2\cdot10^9}\approx1234$ secondi: venti minuti.
 ---
 **Cento volte più veloce.** $N^*$ cresce di $10^4$, la durata di $10^4/10^2=100$: circa $34$ ore.
 :::
@@ -208,7 +208,7 @@ Vuoi trovare una soluzione fra $2^{60}$ casi in un giorno, con macchine quantist
 ---
 **I passi richiesti da una sola.** $\tfrac\pi4\cdot2^{30}\approx8{,}43\cdot10^8$: ce la fa appena una macchina, in poco più di $23$ ore.
 ---
-**In un'ora.** Bisogna andare $23{,}4$ volte più in fretta, e servono $23{,}4^2\approx549$ macchine. La scadenza si paga al quadrato.
+**In un'ora.** Bisogna andare $23{,}43$ volte più in fretta, e servono $23{,}43^2\approx549$ macchine. La scadenza si paga al quadrato.
 :::
 
 ::: esercizio Metà ordinaria e metà quantistica [medio]

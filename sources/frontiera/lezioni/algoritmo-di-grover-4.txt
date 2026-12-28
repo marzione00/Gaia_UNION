@@ -118,8 +118,8 @@ Una chiave di $128$ bit, passi a un milione al secondo. Quanto impiega un milion
 @ **One alone.** $\tfrac\pi4\cdot2^{64}\approx1.45\cdot10^{19}$ steps, that is $1.45\cdot10^{13}$ seconds: about $460\,000$ years.
 **Un milione.** Il guadagno è $\sqrt{10^6}=1000$: circa $460$ anni.
 @ **A million.** The gain is $\sqrt{10^6}=1000$: about $460$ years.
-**La lettura.** Per arrivare a un anno servirebbero $460\,000^2\approx2\cdot10^{11}$ macchine. E un milione di passi al secondo è già molto generoso: ogni passo contiene migliaia di porte Toffoli in fila.
-@ **The reading.** To get down to one year $460\,000^2\approx2\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
+**La lettura.** Per arrivare a un anno servirebbero $460\,000^2\approx2{,}1\cdot10^{11}$ macchine. E un milione di passi al secondo è già molto generoso: ogni passo contiene migliaia di porte Toffoli in fila.
+@ **The reading.** To get down to one year $460\,000^2\approx2.1\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
 :::
 ::: esempio Dove sta il pareggio ¦ Where break-even lies
 Un centro di calcolo fa $v=10^{12}$ domande al secondo, una macchina quantistica $w=10^4$. Quando conviene la seconda?
@@ -200,8 +200,8 @@ Un circuito riesce con $p=0{,}04$. Quanti passi di amplificazione servono, e qua
 Con $v=10^9$ e $w=10^3$ calcola $N^*$ e la durata. Che cosa cambia se la macchina ordinaria diventa cento volte più veloce?
 @ With $v=10^9$ and $w=10^3$ compute $N^*$ and the duration. What changes if the ordinary machine becomes a hundred times faster?
 >>> soluzione
-**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2{,}47\cdot10^{12}$, durata $\tfrac{2{,}47\cdot10^{12}}{2\cdot10^9}\approx1230$ secondi: venti minuti.
-@ **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.47\cdot10^{12}$, duration $\tfrac{2.47\cdot10^{12}}{2\cdot10^9}\approx1230$ seconds: twenty minutes.
+**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2{,}467\cdot10^{12}$, durata $\tfrac{2{,}467\cdot10^{12}}{2\cdot10^9}\approx1234$ secondi: venti minuti.
+@ **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.467\cdot10^{12}$, duration $\tfrac{2.467\cdot10^{12}}{2\cdot10^9}\approx1234$ seconds: twenty minutes.
 ---
 **Cento volte più veloce.** $N^*$ cresce di $10^4$, la durata di $10^4/10^2=100$: circa $34$ ore.
 @ **A hundred times faster.** $N^*$ grows by $10^4$, the duration by $10^4/10^2=100$: about $34$ hours.
@@ -216,8 +216,8 @@ Vuoi trovare una soluzione fra $2^{60}$ casi in un giorno, con macchine quantist
 **I passi richiesti da una sola.** $\tfrac\pi4\cdot2^{30}\approx8{,}43\cdot10^8$: ce la fa appena una macchina, in poco più di $23$ ore.
 @ **The steps required by one alone.** $\tfrac\pi4\cdot2^{30}\approx8.43\cdot10^8$: a single machine just makes it, in a little over $23$ hours.
 ---
-**In un'ora.** Bisogna andare $23{,}4$ volte più in fretta, e servono $23{,}4^2\approx549$ macchine. La scadenza si paga al quadrato.
-@ **In one hour.** We must go $23.4$ times faster, and $23.4^2\approx549$ machines are needed. The deadline is paid for squared.
+**In un'ora.** Bisogna andare $23{,}43$ volte più in fretta, e servono $23{,}43^2\approx549$ macchine. La scadenza si paga al quadrato.
+@ **In one hour.** We must go $23.43$ times faster, and $23.43^2\approx549$ machines are needed. The deadline is paid for squared.
 :::
 ::: esercizio Metà ordinaria e metà quantistica ¦ Half ordinary and half quantum [medio]
 Un problema ha $2^{80}$ casi. Un'analisi ordinaria, che dura un'ora, ne lascia $2^{50}$. Quanto dura la ricerca quantistica dopo l'analisi, a $10^4$ passi al secondo? E senza?
