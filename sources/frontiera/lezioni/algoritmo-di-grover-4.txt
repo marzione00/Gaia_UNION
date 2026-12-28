@@ -1,0 +1,297 @@
+unit: algoritmo-di-grover-4
+titolo: Dove conviene ¦ Where it pays
+sottotitolo: Il limite che nessuno può superare, e il conto fra domande in meno e porte più lente ¦ The limit nobody can cross, and the balance between fewer questions and slower gates
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una chiave da 128 bit ¦ A 128-bit key
+Un messaggio è cifrato con una chiave di $128$ bit. Provandole tutte servono in media $2^{127}$ tentativi. La ricerca di Grover ne chiede $\tfrac\pi4\cdot2^{64}$: un numero con diciannove zeri in meno. Bisogna cambiare tutti i cifrari?
+@ A message is encrypted with a key of $128$ bits. Trying them all takes on average $2^{127}$ attempts. Grover's search asks for $\tfrac\pi4\cdot2^{64}$: a number with nineteen fewer zeros. Must all ciphers be changed?
+:::
+Il conto delle domande è giusto e la conclusione è affrettata. I passi vanno eseguiti **uno dopo l'altro**, ciascuno contiene l'intero cifrario scritto due volte, e una porta quantistica corretta dagli errori è milioni di volte più lenta di un transistor. A un milione di passi al secondo servirebbero circa $460\,000$ anni.
+@ The count of the questions is right and the conclusion is hasty. The steps must be run **one after the other**, each contains the whole cipher written twice, and a quantum gate protected from errors is millions of times slower than a transistor. At a million steps per second about $460\,000$ years would be needed.
+Questa lezione risponde a tre domande: si può fare meglio di $\sqrt N$? Che cosa succede usando molte macchine insieme? Quando il guadagno ripaga la lentezza?
+@ This lesson answers three questions: can one do better than $\sqrt N$? What happens when many machines are used together? When does the gain pay for the slowness?
+
+# idea
+::: idea La scorciatoia di montagna ¦ The mountain shortcut
+Per andare da un paese all'altro c'è un'autostrada lunga e un sentiero molto più corto. Sul sentiero si cammina. Se i paesi sono vicini vince l'automobile, e se sono lontanissimi vince chi cammina, perché la sua strada cresce molto meno. In mezzo c'è una distanza di pareggio. La domanda utile è: quanto tempo si cammina, a quella distanza?
+@ To go from one village to another there is a long motorway and a much shorter path. On the path one walks. If the villages are near the car wins, and if they are very far apart the walker wins, because the path grows much less. In between there is a break-even distance. The useful question is: how long does one walk, at that distance?
+:::
+Se al punto di pareggio si cammina un'ora, il sentiero è prezioso. Se si cammina cento anni, esiste soltanto sulla carta.
+@ If at the break-even point one walks for an hour, the path is precious. If one walks for a hundred years, it exists only on paper.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Mille automobili portano mille persone nello stesso tempo. Mille macchine quantistiche che si dividono una ricerca la accelerano di $32$ volte soltanto.
+@ A thousand cars carry a thousand people in the same time. A thousand quantum machines sharing a search speed it up only $32$ times.
+- L'autostrada è una. Le macchine ordinarie migliorano anche con programmi più furbi, che accorciano la loro strada.
+@ There is one motorway. Ordinary machines also improve with cleverer programs, which shorten their road.
+
+# esperimento
+Il laboratorio confronta le durate delle due macchine al crescere dei casi. I cursori sono le velocità, in domande al secondo, su una scala in cui ogni tacca moltiplica per dieci.
+@ The laboratory compares the durations of the two machines as the cases grow. The sliders are the speeds, in questions per second, on a scale where each notch multiplies by ten.
+::: previsione Dieci volte più lenta ¦ Ten times slower
+La macchina quantistica rallenta di dieci volte. Di quanto si sposta il numero di casi oltre il quale conviene? E la durata del calcolo in quel punto?
+@ The quantum machine slows down ten times. By how much does the number of cases beyond which it pays shift? And the duration of the computation at that point?
+( ) Dieci volte più casi, stessa durata.
+@ Ten times more cases, same duration.
+( ) Dieci volte più casi, durata dieci volte maggiore.
+@ Ten times more cases, duration ten times longer.
+(x) Cento volte più casi, durata cento volte maggiore.
+@ A hundred times more cases, duration a hundred times longer.
+( ) Tre volte più casi, perché conta la radice.
+@ Three times more cases, because the root counts.
+>>> esito
+Il pareggio si ha quando $\sqrt N$ è proporzionale al rapporto fra le velocità, quindi $N$ cresce come il quadrato di quel rapporto. La macchina ordinaria è rimasta uguale, e con cento volte i casi impiega cento volte il tempo.
+@ Break-even happens when $\sqrt N$ is proportional to the ratio of the speeds, so $N$ grows as the square of that ratio. The ordinary machine has stayed the same, and with a hundred times the cases it takes a hundred times the time.
+:::
+::: laboratorio ricerca
+{"vista":"conviene","classiche":9,"quantistiche":4}
+---
+Trova una coppia di velocità con il pareggio sotto un'ora, e una con il pareggio oltre mille anni. Poi metti la macchina ordinaria a $10^{14}$ domande al secondo, come un grande centro di calcolo: quanto veloce deve essere quella quantistica perché il pareggio resti sotto un anno?
+@ Find a pair of speeds with break-even under an hour, and one with break-even beyond a thousand years. Then set the ordinary machine to $10^{14}$ questions per second, like a large computing centre: how fast must the quantum one be for break-even to stay under a year?
+:::
+Le due rette si incontrano sempre, perché una ha pendenza doppia dell'altra. La posizione dell'incontro decide se la ricerca quantistica è uno strumento o una curiosità.
+@ The two lines always meet, because one has twice the slope of the other. The position of the meeting point decides whether quantum search is a tool or a curiosity.
+
+# formalismo
+::: legge Il limite di Bennett, Bernstein, Brassard e Vazirani ¦ The limit of Bennett, Bernstein, Brassard and Vazirani
+Un metodo quantistico che decide se una scatola su $N$ casi ha una soluzione, sbagliando al più una volta su tre, fa almeno $\tfrac{\sqrt N}6$ domande. Nessun algoritmo può quindi migliorare la ricerca senza struttura di più di un fattore costante.
+@ A quantum method that decides whether a box on $N$ cases has a solution, erring at most once in three, asks at least $\tfrac{\sqrt N}6$ questions. No algorithm can therefore improve unstructured search by more than a constant factor.
+:::
+Christof Zalka ha poi dimostrato che i $\tfrac\pi4\sqrt N$ passi di Grover sono il minimo esatto per una risposta quasi certa. Il risultato chiude una strada: provare tutte le soluzioni di un problema NP-completo richiede anche alla macchina quantistica un tempo esponenziale, $2^{n/2}$ al posto di $2^n$.
+@ Christof Zalka then proved that Grover's $\tfrac\pi4\sqrt N$ steps are the exact minimum for an almost certain answer. The result closes a road: trying all the solutions of an NP-complete problem takes exponential time for the quantum machine too, $2^{n/2}$ in place of $2^n$.
+**Amplificare qualunque circuito.** Il ribaltamento attorno alla media parte dallo stato uniforme perché non si sa nulla. Se si conosce un circuito $A$ che trova una soluzione con probabilità $p$, si può partire da quello, e mettere $A$ e $A^\dagger$ al posto delle $H$. Tutto il ragionamento del [piano](unit:algoritmo-di-grover-2) resta valido, con $\sin^2\theta=p$.
+@ **Amplifying any circuit.** The flip about the mean starts from the uniform state because nothing is known. If we know a circuit $A$ that finds a solution with probability $p$, we can start from that, and put $A$ and $A^\dagger$ in place of the $H$. All the reasoning of the [plane](unit:algoritmo-di-grover-2) stays valid, with $\sin^2\theta=p$.
+::: legge Amplificazione dell'ampiezza ¦ Amplitude amplification
+Un circuito che riesce con probabilità $p$ va ripetuto in media $\tfrac1p$ volte. Amplificandolo bastano circa $\tfrac\pi{4\sqrt p}$ passi, ciascuno con un uso di $A$ e uno di $A^\dagger$.
+@ A circuit that succeeds with probability $p$ must be repeated $\tfrac1p$ times on average. By amplifying it about $\tfrac\pi{4\sqrt p}$ steps are enough, each with one use of $A$ and one of $A^\dagger$.
+:::
+È il modo in cui la ricerca entra negli algoritmi seri: prima un buon metodo ordinario, che usa la struttura del problema e alza $p$, poi l'amplificazione sul poco che resta da indovinare.
+@ This is how the search enters serious algorithms: first a good ordinary method, which uses the structure of the problem and raises $p$, then amplification on the little that is left to guess.
+::: lettura Quando le due durate si pareggiano ¦ When the two durations break even
+{{fig:duerettedaconfrontare}}
+---
+$$\underbrace{\parte{o}{\frac N{2v}}}_{\text{⟦ordinaria¦ordinary⟧}}=\underbrace{\parte{q}{\frac{\pi\sqrt N}{4w}}}_{\text{⟦quantistica¦quantum⟧}}\quad\Longrightarrow\quad\parte{p}{N^*=\Bigl(\frac{\pi v}{2w}\Bigr)^2}$$
+[o] $\tfrac N{2v}$ : metà dei casi, a $v$ domande al secondo
+@ half of the cases, at $v$ questions per second
+[q] $\tfrac{\pi\sqrt N}{4w}$ : i passi di Grover, a $w$ domande al secondo
+@ Grover's steps, at $w$ questions per second
+[p] $N^*$ : il pareggio: cresce come il **quadrato** del rapporto fra le velocità
+@ break-even: it grows as the **square** of the ratio of the speeds
+:::
+**Molte macchine insieme.** Con $p$ macchine ordinarie si dividono i casi in $p$ parti e si finisce $p$ volte prima. Con $p$ macchine quantistiche ogni parte ha $\tfrac Np$ casi e richiede $\tfrac\pi4\sqrt{\tfrac Np}$ passi: si finisce $\sqrt p$ volte prima. Anche questo è il meglio possibile.
+@ **Many machines together.** With $p$ ordinary machines the cases are divided into $p$ parts and we finish $p$ times earlier. With $p$ quantum machines each part has $\tfrac Np$ cases and needs $\tfrac\pi4\sqrt{\tfrac Np}$ steps: we finish $\sqrt p$ times earlier. This too is the best possible.
+::: approfondimento Le chiavi, in pratica ¦ Keys, in practice
+Le chiavi si attaccano con molte macchine in parallelo e con una scadenza, ed è proprio la situazione in cui la ricerca quantistica rende meno. Il NIST, l'istituto americano che fissa gli standard, ritiene che per una chiave di $128$ bit il vantaggio sarà piccolo o nullo, e che quelle chiavi resteranno sicure a lungo. Chi vuole un margine passa a $256$ bit, con una spesa minima. I cifrari a chiave pubblica come RSA sono in una condizione diversa, perché lì c'è una struttura da sfruttare: è l'argomento della [stazione su Shor](unit:algoritmo-di-shor-1).
+@ Keys are attacked with many machines in parallel and with a deadline, and this is exactly the situation in which quantum search yields least. NIST, the American institute that sets the standards, believes that for a $128$-bit key the advantage will be small or nil, and that those keys will stay secure for a long time. Whoever wants a margin moves to $256$ bits, at minimal expense. Public-key ciphers such as RSA are in a different condition, because there is a structure to exploit: it is the subject of the [station on Shor](unit:algoritmo-di-shor-1).
+:::
+
+# dimostrazione
+**Il limite inferiore.** Eseguiamo il metodo con la scatola vuota, $f=0$, e chiamiamo $q_t(x)$ la probabilità che la domanda numero $t$ riguardi il caso $x$. Sommando su tutti gli $x$ e sulle $T$ domande si ottiene $T$. Esiste quindi un caso $x$ poco interrogato:
+@ **The lower limit.** We run the method with the empty box, $f=0$, and call $q_t(x)$ the probability that question number $t$ concerns case $x$. Adding over all the $x$ and over the $T$ questions we get $T$. So there is a case $x$ that is questioned little:
+= $$\sum_{t=1}^Tq_t(x)\le\frac TN.$$
+Mettiamo la soluzione proprio lì. Cambiare la risposta alla domanda $t$ sposta lo stato di una lunghezza al più $2\sqrt{q_t(x)}$, perché cambia segno alla sola parte che interroga $x$. Le porte successive conservano le distanze, quindi gli spostamenti al più si sommano:
+@ We put the solution right there. Changing the answer to question $t$ moves the state by a length of at most $2\sqrt{q_t(x)}$, because it changes the sign only of the part that questions $x$. The gates that follow preserve distances, so the shifts at most add up:
+= $$\text{⟦distanza¦distance⟧}\le2\sum_t\sqrt{q_t(x)}\le2\sqrt T\,\sqrt{\sum_tq_t(x)}\le\frac{2T}{\sqrt N}.$$
+Nel secondo passaggio si è usato che la media dei quadrati supera il quadrato della media. Due stati a distanza $d$ danno, per qualunque misura, probabilità che differiscono al più di $d$. Il metodo deve dire «sì» almeno $\tfrac23$ delle volte in un caso e al più $\tfrac13$ nell'altro: $\tfrac{2T}{\sqrt N}\ge\tfrac13$, cioè $T\ge\tfrac{\sqrt N}6$. $\square$
+@ In the second step we used that the average of the squares exceeds the square of the average. Two states at distance $d$ give, for any measurement, probabilities that differ by at most $d$. The method must say “yes” at least $\tfrac23$ of the time in one case and at most $\tfrac13$ in the other: $\tfrac{2T}{\sqrt N}\ge\tfrac13$, that is $T\ge\tfrac{\sqrt N}6$. $\square$
+**L'amplificazione.** Sia $\ket a=A\ket{0\cdots0}=\sin\theta\ket B+\cos\theta\ket C$, dove $\ket B$ raccoglie le parti buone. Il circuito $A\bigl(2\ket{0\cdots0}\bra{0\cdots0}-I\bigr)A^\dagger$ vale $2\ket a\bra a-I$, la riflessione rispetto a $\ket a$. Con la scatola che cambia segno a $\ket B$ si hanno le stesse due riflessioni di prima, e quindi una rotazione di $2\theta$. $\square$
+@ **Amplification.** Let $\ket a=A\ket{0\cdots0}=\sin\theta\ket B+\cos\theta\ket C$, where $\ket B$ collects the good parts. The circuit $A\bigl(2\ket{0\cdots0}\bra{0\cdots0}-I\bigr)A^\dagger$ equals $2\ket a\bra a-I$, the reflection about $\ket a$. With the box that changes the sign of $\ket B$ we have the same two reflections as before, and hence a rotation by $2\theta$. $\square$
+
+# esempi
+::: esempio Un circuito che riesce una volta su cento ¦ A circuit that succeeds once in a hundred
+$p=0{,}01$. Quante volte si usa $A$, ripetendo o amplificando?
+@ $p=0.01$. How many times is $A$ used, by repeating or by amplifying?
+**Ripetendo.** In media $100$ volte.
+@ **Repeating.** $100$ times on average.
+**Amplificando.** $\sin\theta=0{,}1$, $\theta\approx5{,}74°$: $\tfrac{90°}{11{,}48°}-\tfrac12\approx7{,}3$, quindi $7$ passi. Contando la preparazione, $A$ e $A^\dagger$ si usano $15$ volte.
+@ **Amplifying.** $\sin\theta=0.1$, $\theta\approx5.74°$: $\tfrac{90°}{11.48°}-\tfrac12\approx7.3$, so $7$ steps. Counting the preparation, $A$ and $A^\dagger$ are used $15$ times.
+**La probabilità.** $\sin^2(15\cdot5{,}74°)\approx0{,}995$. Quasi sette volte meno lavoro.
+@ **The probability.** $\sin^2(15\cdot5.74°)\approx0.995$. Almost seven times less work.
+:::
+::: esempio Un milione di macchine contro una chiave ¦ A million machines against a key
+Una chiave di $128$ bit, passi a un milione al secondo. Quanto impiega un milione di macchine quantistiche?
+@ A $128$-bit key, steps at a million per second. How long do a million quantum machines take?
+**Una sola.** $\tfrac\pi4\cdot2^{64}\approx1{,}45\cdot10^{19}$ passi, cioè $1{,}45\cdot10^{13}$ secondi: circa $460\,000$ anni.
+@ **One alone.** $\tfrac\pi4\cdot2^{64}\approx1.45\cdot10^{19}$ steps, that is $1.45\cdot10^{13}$ seconds: about $460\,000$ years.
+**Un milione.** Il guadagno è $\sqrt{10^6}=1000$: circa $460$ anni.
+@ **A million.** The gain is $\sqrt{10^6}=1000$: about $460$ years.
+**La lettura.** Per arrivare a un anno servirebbero $460\,000^2\approx2\cdot10^{11}$ macchine. E un milione di passi al secondo è già molto generoso: ogni passo contiene migliaia di porte Toffoli in fila.
+@ **The reading.** To get down to one year $460\,000^2\approx2\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
+:::
+::: esempio Dove sta il pareggio ¦ Where break-even lies
+Un centro di calcolo fa $v=10^{12}$ domande al secondo, una macchina quantistica $w=10^4$. Quando conviene la seconda?
+@ A computing centre asks $v=10^{12}$ questions per second, a quantum machine $w=10^4$. When does the second pay?
+**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^8\bigr)^2\approx2{,}47\cdot10^{16}$, circa $2^{54}$ casi.
+@ **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^8\bigr)^2\approx2.47\cdot10^{16}$, about $2^{54}$ cases.
+**La durata.** $\tfrac{N^*}{2v}\approx12\,300$ secondi, tre ore e mezza.
+@ **The duration.** $\tfrac{N^*}{2v}\approx12\,300$ seconds, three and a half hours.
+**La lettura.** Con queste velocità esiste una zona utile, sopra i $2^{54}$ casi. Se la scatola richiede $10^8$ porte in fila e la macchina ne esegue $10^5$ al secondo, $w$ scende a $10^{-3}$ e il pareggio va a miliardi di anni.
+@ **The reading.** With these speeds there is a useful zone, above $2^{54}$ cases. If the box requires $10^8$ gates in a row and the machine runs $10^5$ per second, $w$ falls to $10^{-3}$ and break-even goes to billions of years.
+:::
+```python Pareggio, macchine in parallelo e amplificazione ¦ Break-even, parallel machines and amplification
+from math import asin, log2, pi, sin, sqrt
+
+⟦ANNO¦YEAR⟧ = 365.25 * 86400
+
+def ⟦pareggio¦break_even⟧(v, w):
+    ⟦"""Casi e secondi oltre i quali vince la macchina quantistica."""¦"""Cases and seconds beyond which the quantum machine wins."""⟧
+    N = (pi * v / (2 * w)) ** 2
+    return N, N / (2 * v)
+
+for v, w in ((1e9, 1e6), (1e12, 1e4), (1e12, 1e2), (1e14, 1e2)):
+    N, s = ⟦pareggio¦break_even⟧(v, w)
+    print(f"v = {v:.0e}  w = {w:.0e}   ⟦pareggio¦break-even⟧ 2^{log2(N):4.1f}   {s:9.3g} s = {s / ⟦ANNO¦YEAR⟧:.2g} ⟦anni¦years⟧")
+
+for p in (1, 1e3, 1e6, 1e9):
+    ⟦anni¦years⟧ = pi / 4 * sqrt(2**128 / p) / 1e6 / ⟦ANNO¦YEAR⟧
+    print(f"{p:8.0e} ⟦macchine quantistiche¦quantum machines⟧: {⟦anni¦years⟧:10.3g} ⟦anni¦years⟧")
+
+for p in (0.25, 0.04, 0.01, 1e-4, 1e-6):
+    t = asin(sqrt(p))
+    k = round(pi / (4 * t) - 0.5)
+    print(f"p = {p:<7g} ⟦ripetere¦repeat⟧ {1 / p:9.0f}   ⟦amplificare¦amplify⟧ {2 * k + 1:5}   ⟦riuscita¦success⟧ {sin((2 * k + 1) * t) ** 2:.4f}")
+>>> uscita
+⟦v = 1e+09  w = 1e+06   pareggio 2^21.2     0.00123 s = 3.9e-11 anni¦v = 1e+09  w = 1e+06   break-even 2^21.2     0.00123 s = 3.9e-11 years⟧
+⟦v = 1e+12  w = 1e+04   pareggio 2^54.5    1.23e+04 s = 0.00039 anni¦v = 1e+12  w = 1e+04   break-even 2^54.5    1.23e+04 s = 0.00039 years⟧
+⟦v = 1e+12  w = 1e+02   pareggio 2^67.7    1.23e+08 s = 3.9 anni¦v = 1e+12  w = 1e+02   break-even 2^67.7    1.23e+08 s = 3.9 years⟧
+⟦v = 1e+14  w = 1e+02   pareggio 2^81.0    1.23e+10 s = 3.9e+02 anni¦v = 1e+14  w = 1e+02   break-even 2^81.0    1.23e+10 s = 3.9e+02 years⟧
+⟦   1e+00 macchine quantistiche:   4.59e+05 anni¦   1e+00 quantum machines:   4.59e+05 years⟧
+⟦   1e+03 macchine quantistiche:   1.45e+04 anni¦   1e+03 quantum machines:   1.45e+04 years⟧
+⟦   1e+06 macchine quantistiche:        459 anni¦   1e+06 quantum machines:        459 years⟧
+⟦   1e+09 macchine quantistiche:       14.5 anni¦   1e+09 quantum machines:       14.5 years⟧
+⟦p = 0.25    ripetere         4   amplificare     3   riuscita 1.0000¦p = 0.25    repeat         4   amplify     3   success 1.0000⟧
+⟦p = 0.04    ripetere        25   amplificare     7   riuscita 0.9742¦p = 0.04    repeat        25   amplify     7   success 0.9742⟧
+⟦p = 0.01    ripetere       100   amplificare    15   riuscita 0.9953¦p = 0.01    repeat       100   amplify    15   success 0.9953⟧
+⟦p = 0.0001  ripetere     10000   amplificare   157   riuscita 1.0000¦p = 0.0001  repeat     10000   amplify   157   success 1.0000⟧
+⟦p = 1e-06   ripetere   1000000   amplificare  1571   riuscita 1.0000¦p = 1e-06   repeat   1000000   amplify  1571   success 1.0000⟧
+```
+La prima tabella dice quando conviene, la seconda perché l'attacco alle chiavi rende poco, la terza quanto si guadagna partendo da un circuito che riesce ogni tanto.
+@ The first table says when it pays, the second why the attack on keys yields little, the third how much is gained starting from a circuit that succeeds now and then.
+
+# errori
+::: errore Dire che la sicurezza delle chiavi si dimezza ¦ Saying that the security of keys is halved
+Si dimezza il numero di bit nel conto delle domande. Il tempo reale dipende dalla profondità del circuito, dalla velocità delle porte e da quante macchine si possono usare insieme, e tutte e tre sfavoriscono la ricerca quantistica.
+@ The number of bits is halved in the count of the questions. The real time depends on the depth of the circuit, on the speed of the gates and on how many machines can be used together, and all three are against quantum search.
+:::
+::: errore Confrontarsi con la forza bruta ¦ Comparing with brute force
+Il rivale vero è il miglior programma ordinario. Se quello prova $2^{0{,}4n}$ casi invece di $2^n$, la ricerca di Grover su tutti i casi, con $2^{0{,}5n}$, arriva seconda.
+@ The real rival is the best ordinary program. If that tries $2^{0.4n}$ cases instead of $2^n$, Grover's search over all the cases, with $2^{0.5n}$, comes second.
+:::
+::: errore Aspettarsi il guadagno moltiplicando le macchine ¦ Expecting the gain by multiplying the machines
+Ogni macchina in più rende meno della precedente. Con $p$ macchine il lavoro totale cresce di $\sqrt p$, e a un certo punto conviene usare quelle ordinarie, che si dividono il lavoro senza perdite.
+@ Each extra machine yields less than the previous one. With $p$ machines the total work grows by $\sqrt p$, and at some point it is better to use ordinary ones, which divide the work without losses.
+:::
+
+# esercizi
+::: esercizio Riuscire quattro volte su cento ¦ Succeeding four times in a hundred [base]
+Un circuito riesce con $p=0{,}04$. Quanti passi di amplificazione servono, e quante volte si usa $A$?
+@ A circuit succeeds with $p=0.04$. How many amplification steps are needed, and how many times is $A$ used?
+>>> soluzione
+**L'angolo.** $\sin\theta=0{,}2$, $\theta\approx11{,}54°$. $\tfrac{90°}{23{,}07°}-\tfrac12\approx3{,}4$: tre passi.
+@ **The angle.** $\sin\theta=0.2$, $\theta\approx11.54°$. $\tfrac{90°}{23.07°}-\tfrac12\approx3.4$: three steps.
+---
+**Il conto.** $2\cdot3+1=7$ usi di $A$ o $A^\dagger$, con probabilità $\sin^2(7\cdot11{,}54°)\approx0{,}97$. Ripetendo ne servirebbero $25$ in media.
+@ **The count.** $2\cdot3+1=7$ uses of $A$ or $A^\dagger$, with probability $\sin^2(7\cdot11.54°)\approx0.97$. Repeating would take $25$ on average.
+:::
+::: esercizio Spostare il pareggio ¦ Shifting break-even [base]
+Con $v=10^9$ e $w=10^3$ calcola $N^*$ e la durata. Che cosa cambia se la macchina ordinaria diventa cento volte più veloce?
+@ With $v=10^9$ and $w=10^3$ compute $N^*$ and the duration. What changes if the ordinary machine becomes a hundred times faster?
+>>> soluzione
+**Il pareggio.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2{,}47\cdot10^{12}$, durata $\tfrac{2{,}47\cdot10^{12}}{2\cdot10^9}\approx1230$ secondi: venti minuti.
+@ **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.47\cdot10^{12}$, duration $\tfrac{2.47\cdot10^{12}}{2\cdot10^9}\approx1230$ seconds: twenty minutes.
+---
+**Cento volte più veloce.** $N^*$ cresce di $10^4$, la durata di $10^4/10^2=100$: circa $34$ ore.
+@ **A hundred times faster.** $N^*$ grows by $10^4$, the duration by $10^4/10^2=100$: about $34$ hours.
+:::
+::: esercizio Una scadenza ¦ A deadline [medio]
+Vuoi trovare una soluzione fra $2^{60}$ casi in un giorno, con macchine quantistiche che fanno $10^4$ passi al secondo. Quante ne servono?
+@ You want to find a solution among $2^{60}$ cases in one day, with quantum machines that do $10^4$ steps per second. How many are needed?
+>>> soluzione
+**I passi possibili.** In un giorno $8{,}64\cdot10^8$.
+@ **The possible steps.** In one day $8.64\cdot10^8$.
+---
+**I passi richiesti da una sola.** $\tfrac\pi4\cdot2^{30}\approx8{,}43\cdot10^8$: ce la fa appena una macchina, in poco più di $23$ ore.
+@ **The steps required by one alone.** $\tfrac\pi4\cdot2^{30}\approx8.43\cdot10^8$: a single machine just makes it, in a little over $23$ hours.
+---
+**In un'ora.** Bisogna andare $23{,}4$ volte più in fretta, e servono $23{,}4^2\approx549$ macchine. La scadenza si paga al quadrato.
+@ **In one hour.** We must go $23.4$ times faster, and $23.4^2\approx549$ machines are needed. The deadline is paid for squared.
+:::
+::: esercizio Metà ordinaria e metà quantistica ¦ Half ordinary and half quantum [medio]
+Un problema ha $2^{80}$ casi. Un'analisi ordinaria, che dura un'ora, ne lascia $2^{50}$. Quanto dura la ricerca quantistica dopo l'analisi, a $10^4$ passi al secondo? E senza?
+@ A problem has $2^{80}$ cases. An ordinary analysis, which lasts an hour, leaves $2^{50}$. How long does the quantum search last after the analysis, at $10^4$ steps per second? And without it?
+>>> soluzione
+**Dopo l'analisi.** $\tfrac\pi4\cdot2^{25}\approx2{,}64\cdot10^7$ passi: $2640$ secondi, tre quarti d'ora.
+@ **After the analysis.** $\tfrac\pi4\cdot2^{25}\approx2.64\cdot10^7$ steps: $2640$ seconds, three quarters of an hour.
+---
+**Senza.** $\tfrac\pi4\cdot2^{40}\approx8{,}64\cdot10^{11}$ passi: $8{,}64\cdot10^7$ secondi, quasi tre anni.
+@ **Without.** $\tfrac\pi4\cdot2^{40}\approx8.64\cdot10^{11}$ steps: $8.64\cdot10^7$ seconds, almost three years.
+---
+**La lettura.** Un'ora di matematica vale più di mille giorni di macchina. La struttura si usa prima, la ricerca dopo.
+@ **The reading.** An hour of mathematics is worth more than a thousand days of machine. The structure is used first, the search afterwards.
+:::
+::: esercizio Due stati vicini ¦ Two nearby states [avanzato]
+Dimostra che due stati di lunghezza $1$ a distanza $d$ danno, per qualunque risultato di una misura nella base di partenza, probabilità complessive che differiscono al più di $2d$. (Il limite usato nella dimostrazione, $d$, è più fine e si ottiene in modo simile.)
+@ Prove that two states of length $1$ at distance $d$ give, for any set of outcomes of a measurement in the starting basis, total probabilities that differ by at most $2d$. (The limit used in the proof, $d$, is finer and is obtained in a similar way.)
+>>> soluzione
+**Una parte dello stato.** Sia $S$ l'insieme dei risultati, e $\ket{\psi_S}$, $\ket{\varphi_S}$ le parti dei due stati con le configurazioni in $S$. Le probabilità sono i quadrati delle loro lunghezze, $\ell^2$ e $\lambda^2$.
+@ **A part of the state.** Let $S$ be the set of outcomes, and $\ket{\psi_S}$, $\ket{\varphi_S}$ the parts of the two states with the configurations in $S$. The probabilities are the squares of their lengths, $\ell^2$ and $\lambda^2$.
+---
+**Le lunghezze.** Due vettori a distanza $d$ hanno lunghezze che differiscono al più di $d$, e le parti in $S$ sono vicine almeno quanto gli stati interi: $|\ell-\lambda|\le d$.
+@ **The lengths.** Two vectors at distance $d$ have lengths that differ by at most $d$, and the parts in $S$ are at least as close as the whole states: $|\ell-\lambda|\le d$.
+---
+**Le probabilità.** $|\ell^2-\lambda^2|=|\ell-\lambda|(\ell+\lambda)\le2d$, perché ogni parte ha lunghezza al più $1$. Con questo limite la dimostrazione darebbe $T\ge\tfrac{\sqrt N}{12}$. $\square$
+@ **The probabilities.** $|\ell^2-\lambda^2|=|\ell-\lambda|(\ell+\lambda)\le2d$, because each part has length at most $1$. With this limit the proof would give $T\ge\tfrac{\sqrt N}{12}$. $\square$
+:::
+
+# domande
+::: domanda Il senso del limite ¦ The meaning of the limit
+Qualcuno annuncia un algoritmo quantistico che cerca fra $N$ casi, senza nessuna struttura, in $\log N$ domande. Che cosa puoi dire?
+@ Someone announces a quantum algorithm that searches among $N$ cases, without any structure, in $\log N$ questions. What can you say?
+( ) Che servirà una macchina più grande per verificarlo. | Il limite vale per ogni macchina quantistica.
+@ That a bigger machine will be needed to verify it. | The limit holds for every quantum machine.
+( ) Che è plausibile, perché Simon ottiene un risultato simile. | Simon sfrutta una promessa molto forte.
+@ That it is plausible, because Simon obtains a similar result. | Simon exploits a very strong promise.
+(x) Che è sbagliato, oppure usa di nascosto una struttura. | Senza struttura servono almeno $\tfrac{\sqrt N}6$ domande.
+@ That it is wrong, or secretly uses a structure. | Without structure at least $\tfrac{\sqrt N}6$ questions are needed.
+:::
+::: domanda Cento macchine ¦ A hundred machines
+Una ricerca quantistica dura $100$ giorni su una macchina. Quanto dura dividendola fra $100$ macchine uguali?
+@ A quantum search lasts $100$ days on one machine. How long does it last divided among $100$ equal machines?
+( ) Un giorno. | Vale per la ricerca ordinaria.
+@ One day. | This holds for ordinary search.
+(x) Dieci giorni. | I casi si dividono per $100$, i passi per $\sqrt{100}$.
+@ Ten days. | The cases are divided by $100$, the steps by $\sqrt{100}$.
+( ) Cento giorni: i passi vanno in fila. | Ogni macchina ha meno casi, e quindi meno passi.
+@ A hundred days: the steps go in a row. | Each machine has fewer cases, and hence fewer steps.
+:::
+::: domanda Il posto della ricerca ¦ The place of the search
+In quale situazione la ricerca di Grover ha le migliori possibilità di servire?
+@ In which situation does Grover's search have the best chance of being useful?
+( ) Quando i casi sono poche migliaia. | Una macchina ordinaria finisce in un istante.
+@ When the cases are a few thousand. | An ordinary machine finishes in an instant.
+(x) Quando il controllo di un caso è breve, i casi sono tantissimi e nessun metodo ordinario li riduce. | Così la scatola costa poco e il guadagno pesa.
+@ When checking a case is short, the cases are very many and no ordinary method reduces them. | In this way the box costs little and the gain weighs.
+( ) Quando il controllo di un caso richiede ore di calcolo. | Ogni passo durerebbe molto di più, e vanno eseguiti in fila.
+@ When checking a case takes hours of computation. | Each step would last much longer, and they must be run in a row.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Senza struttura servono almeno dell'ordine di $\sqrt N$ domande: Grover è ottimo.
+@ Without structure at least of the order of $\sqrt N$ questions are needed: Grover is optimal.
+- Un circuito che riesce con probabilità $p$ si amplifica in circa $\tfrac\pi{4\sqrt p}$ passi.
+@ A circuit that succeeds with probability $p$ is amplified in about $\tfrac\pi{4\sqrt p}$ steps.
+- Il pareggio cresce come il quadrato del rapporto fra le velocità, e $p$ macchine rendono $\sqrt p$.
+@ Break-even grows as the square of the ratio of the speeds, and $p$ machines yield $\sqrt p$.
+- Prima si usa la struttura del problema, poi si cerca su ciò che resta.
+@ First the structure of the problem is used, then we search over what is left.
+:::
+**Prima di questa lezione**: [Costruire la scatola](unit:algoritmo-di-grover-3); [Il prezzo della T](unit:universalita-e-compilazione-4).
+@ **Before this lesson**: [Building the box](unit:algoritmo-di-grover-3); [The price of T](unit:universalita-e-compilazione-4).
+**Dopo questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), dove la struttura torna al centro.
+@ **After this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
+**Per approfondire**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, «Strengths and weaknesses of quantum computing», 1997; C. Zalka, «Grover's quantum searching algorithm is optimal», 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, «Quantum amplitude amplification and estimation», 2002; R. Babbush e altri, «Focus beyond quadratic speedups for error-corrected quantum advantage», 2021.
+@ **Further reading**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, “Strengths and weaknesses of quantum computing”, 1997; C. Zalka, “Grover's quantum searching algorithm is optimal”, 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, “Quantum amplitude amplification and estimation”, 2002; R. Babbush and others, “Focus beyond quadratic speedups for error-corrected quantum advantage”, 2021.
