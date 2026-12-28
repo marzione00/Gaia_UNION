@@ -66,8 +66,8 @@ export function apri(q) {
                 [a, b] = [vince(densa), vince(filtri)],
                 quota = rete => percento(GIUSTE[rete][dy + 2][dx + 2] / NUOVE.length);
             q.conti([
-                ['rete densa, su questa cifra', `${a}, sicura al ${percento(densa[a], 0)}`],
-                ['rete a filtri, su questa cifra', `${b}, sicura al ${percento(filtri[b], 0)}`],
+                ['rete densa, su questa cifra', `${a}, sicurezza ${percento(densa[a], 0)}`],
+                ['rete a filtri, su questa cifra', `${b}, sicurezza ${percento(filtri[b], 0)}`],
                 ['rete densa, su 200 cifre spostate così', quota('densa')],
                 ['rete a filtri, su 200 cifre spostate così', quota('filtri')]
             ]);

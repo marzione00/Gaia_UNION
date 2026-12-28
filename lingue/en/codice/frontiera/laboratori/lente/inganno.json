@@ -7,7 +7,6 @@
  "ritocco massimo di ogni quadretto": "largest change of each square",
  "cifra vera": "true digit",
  "prima del ritocco": "before the change",
- "{0}, sicura al {1}": "{0}, {1} sure",
  "dopo il ritocco": "after the change",
  "ritocco più piccolo che cambia la risposta": "smallest change that alters the answer",
  "oltre 60%": "over 60%",
@@ -21,5 +20,6 @@
  "tacca sinistra": null,
  "spezzata {0} {1}": null,
  "tacca sinistra nome-{0}": null,
- "pallida": null
+ "pallida": null,
+ "{0}, sicurezza {1}": "{0}, {1} sure"
 }

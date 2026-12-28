@@ -68,7 +68,7 @@ export function apri(q) {
                 capo = vince(spinge);
             q.conti([
                 ['cifra vera', String(vera)],
-                ['risposta della rete', `${detta}, sicura al ${percento(p[detta], 0)}`],
+                ['risposta della rete', `${detta}, sicurezza ${percento(p[detta], 0)}`],
                 strato === 3
                     ? ['mappa che spinge di più verso la risposta', String(capo + 1)]
                     : ['tono più alto dello strato', numero(forte, 2)],

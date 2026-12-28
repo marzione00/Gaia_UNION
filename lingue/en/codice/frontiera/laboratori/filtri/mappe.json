@@ -7,7 +7,6 @@
  "terzo, 20 mappe": "third, 20 maps",
  "cifra vera": "true digit",
  "risposta della rete": "answer of the network",
- "{0}, sicura al {1}": "{0}, {1} sure",
  "mappa che spinge di più verso la risposta": "map that pushes most towards the answer",
  "tono più alto dello strato": "highest tone of the layer",
  "mappe spente nel terzo strato": "maps switched off in the third layer",
@@ -16,5 +15,6 @@
  "Le mappe del secondo strato combinano i tratti del primo in pezzi di figura.": "The maps of the second layer combine the strokes of the first into pieces of a figure.",
  "tacca sinistra": null,
  "spento": null,
- "usato": null
+ "usato": null,
+ "{0}, sicurezza {1}": "{0}, {1} sure"
 }

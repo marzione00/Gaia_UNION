@@ -4,7 +4,6 @@
  "spostata a destra di": "shifted right by",
  "spostata in basso di": "shifted down by",
  "rete densa, su questa cifra": "dense network, on this digit",
- "{0}, sicura al {1}": "{0}, {1} sure",
  "rete a filtri, su questa cifra": "filter network, on this digit",
  "rete densa, su 200 cifre spostate così": "dense network, on 200 digits shifted like this",
  "rete a filtri, su 200 cifre spostate così": "filter network, on 200 digits shifted like this",
@@ -19,5 +18,6 @@
  "quota {0}": null,
  "tre": null,
  "cinque": null,
- "spento": null
+ "spento": null,
+ "{0}, sicurezza {1}": "{0}, {1} sure"
 }

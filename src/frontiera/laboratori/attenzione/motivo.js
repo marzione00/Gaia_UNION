@@ -68,7 +68,7 @@ export function apri(q) {
                 noti = i >= lungo;
             q.conti([
                 ['simbolo in questo posto', String(S[i])],
-                ['simbolo previsto', `${detto}, sicuro al ${percento(quote[detto], 0)}`],
+                ['simbolo previsto', `${detto}, sicurezza ${percento(quote[detto], 0)}`],
                 ['simbolo che arriva davvero', String(vero)],
                 [`lo strato ${strato} guarda soprattutto`, `${S[sguardo]}, al posto ${sguardo + 1}`]
             ]);

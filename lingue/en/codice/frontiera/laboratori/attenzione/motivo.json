@@ -7,7 +7,6 @@
  "Un altro motivo": "Another pattern",
  "simbolo in questo posto": "symbol in this place",
  "simbolo previsto": "predicted symbol",
- "{0}, sicuro al {1}": "{0}, {1} sure",
  "simbolo che arriva davvero": "symbol that really comes",
  "lo strato {0} guarda soprattutto": "layer {0} looks mostly at",
  "{0}, al posto {1}": "{0}, in place {1}",
@@ -25,5 +24,6 @@
  "tre": null,
  "cinque": null,
  "spento": null,
- "Il motivo passa per la prima volta: la rete scommette quasi sempre sul primo simbolo.": "The pattern goes by for the first time: the network almost always bets on the first symbol."
+ "Il motivo passa per la prima volta: la rete scommette quasi sempre sul primo simbolo.": "The pattern goes by for the first time: the network almost always bets on the first symbol.",
+ "{0}, sicurezza {1}": "{0}, {1} sure"
 }

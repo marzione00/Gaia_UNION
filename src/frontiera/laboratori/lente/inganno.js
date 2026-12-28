@@ -57,8 +57,8 @@ export function apri(q) {
                         : primaCaduta(reteDelleCifre(), x, vera, { passi: conf.modo === 'passi' ? 10 : 1 });
             q.conti([
                 ['cifra vera', String(vera)],
-                ['prima del ritocco', `${a}, sicura al ${percento(prima[a], 0)}`],
-                ['dopo il ritocco', `${b}, sicura al ${percento(poi[b], 0)}`],
+                ['prima del ritocco', `${a}, sicurezza ${percento(prima[a], 0)}`],
+                ['dopo il ritocco', `${b}, sicurezza ${percento(poi[b], 0)}`],
                 [
                     'ritocco più piccolo che cambia la risposta',
                     conf.modo === 'caso' ? '…' : cade ? percento(cade, 0) : 'oltre 60%'
