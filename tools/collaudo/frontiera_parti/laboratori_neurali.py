@@ -24,7 +24,7 @@ async def neuroni(v):
         await _legge(
             v,
             nome,
-            v.T('attraversano tutti gli strati', 'go through all the layers'),
+            v.T('attraversano tutti gli strati', 'cross all the layers'),
             'esito',
         )
 

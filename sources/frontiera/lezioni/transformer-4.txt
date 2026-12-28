@@ -258,9 +258,9 @@ Un modello ti dà una citazione con autore, titolo, anno e pagina. Che cosa ne s
 :::
 ::: domanda Temperatura zero ¦ Temperature zero
 Con la temperatura quasi nulla un modello diventa più affidabile?
-@ With almost null temperature does a model become more reliable?
+@ With almost zero temperature does a model become more reliable?
 ( ) No, perché sceglie a caso. | A temperatura quasi nulla il caso sparisce.
-@ No, because it chooses at random. | At almost null temperature chance vanishes.
+@ No, because it chooses at random. | At almost zero temperature chance vanishes.
 ( ) Sì, perché smette di inventare. | Se la continuazione più probabile è falsa, la ripete ogni volta.
 @ Yes, because it stops inventing. | If the most probable continuation is false, it repeats it every time.
 (x) Diventa ripetibile: dà sempre la risposta che ritiene più probabile, giusta o sbagliata. | La temperatura cambia la scelta, le quote restano quelle.

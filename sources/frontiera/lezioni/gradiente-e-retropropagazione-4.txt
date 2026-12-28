@@ -262,7 +262,7 @@ Aggiungi venti strati e l'errore cresce **sui dati di addestramento**. Qual è l
 :::
 ::: domanda Perché la scorciatoia aiuta ¦ Why the shortcut helps
 Che cosa garantisce la somma $a+F(a)$ quando i pesi di $F$ sono quasi nulli?
-@ What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost null?
+@ What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost zero?
 ( ) Il blocco smette di imparare. | Il gradiente arriva, e i pesi di $F$ possono crescere se serve.
 @ The block stops learning. | The gradient arrives, and the weights of $F$ can grow if needed.
 ( ) Il blocco produce zero. | Produce il suo ingresso: copiare è diverso da tacere.

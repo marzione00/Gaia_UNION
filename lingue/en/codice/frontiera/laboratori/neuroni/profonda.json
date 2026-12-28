@@ -9,7 +9,7 @@
  "!strato": "layer",
  "strato": "layer",
  "Segnale e gradiente attraversano tutti gli strati con un’ampiezza utile.": "Signal and gradient cross all the layers with a useful size.",
- "Il gradiente arriva ai primi strati quasi nullo: loro smettono di imparare.": "The gradient reaches the first layers almost null: they stop learning.",
+ "Il gradiente arriva ai primi strati quasi nullo: loro smettono di imparare.": "The gradient reaches the first layers almost at zero: they stop learning.",
  "Il gradiente cresce strato dopo strato: i primi pesi ricevono spinte enormi.": "The gradient grows layer after layer: the first weights receive huge pushes.",
  "Il segnale si spegne prima di arrivare in fondo.": "The signal dies out before reaching the end.",
  "fine": null,

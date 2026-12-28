@@ -237,8 +237,8 @@ A model gives you a quotation with author, title, year and page. What do you kno
 :::
 
 ::: domanda Temperature zero
-With almost null temperature does a model become more reliable?
-( ) No, because it chooses at random. | At almost null temperature chance vanishes.
+With almost zero temperature does a model become more reliable?
+( ) No, because it chooses at random. | At almost zero temperature chance vanishes.
 ( ) Yes, because it stops inventing. | If the most probable continuation is false, it repeats it every time.
 (x) It becomes repeatable: it always gives the answer it considers most probable, right or wrong. | The temperature changes the choice, the shares stay the same.
 :::

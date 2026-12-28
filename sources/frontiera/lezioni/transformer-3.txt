@@ -67,9 +67,12 @@ $$H=\parte{i}{X}+\parte{a}{\text{⟦Teste¦Heads⟧}\big(N(X)\big)},\qquad X'=\p
 @ the row of every place passes intact, and every part adds a correction
 [a] ⟦attenzione¦attention⟧ : l'unico momento in cui i posti si scambiano notizie
 @ the only moment when the places exchange news
-[d] ⟦strato denso¦dense layer⟧ : $F(x)=W_2\,\varphi(W_1x+b_1)+b_2$, di solito con uno strato di mezzo largo $4d$
-@ $F(x)=W_2\,\varphi(W_1x+b_1)+b_2$, usually with a middle layer $4d$ wide
+[d] ⟦strato denso¦dense layer⟧ : lavora su un posto alla volta, e di solito allarga la riga a $4d$ prima di richiuderla
+@ works on one place at a time, and usually widens the row to $4d$ before closing it again
 :::
+Lo strato denso ha due tabelle con un'attivazione in mezzo, le stesse in ogni posto:
+@ The dense layer has two tables with an activation in between, the same at every place:
+= $$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
 **La rete intera.** Pezzi e posti danno la prima tabella $n\times d$. Poi $L$ blocchi uguali per forma e diversi per pesi. Alla fine una matrice trasforma ogni riga in $V$ punteggi, uno per pezzo del vocabolario, e la softmax ne fa le quote del pezzo seguente.
 @ **The whole network.** Tokens and places give the first $n\times d$ table. Then $L$ blocks equal in shape and different in weights. At the end a matrix turns every row into $V$ scores, one per token of the vocabulary, and softmax makes them the shares of the next token.
 **I pesi di un blocco**, soglie comprese:

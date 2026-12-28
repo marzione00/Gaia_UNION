@@ -246,7 +246,7 @@ Le chiavi di una frase sono tutte lontane dalla domanda di una parola: i confron
 ( ) Il valore della parola più vicina nel testo. | La distanza conta solo se è scritta nelle domande e nelle chiavi.
 @ The value of the nearest word in the text. | Distance counts only if it is written in the queries and keys.
 (x) Circa la media di tutti i valori. | Contano le differenze fra i confronti, e qui sono quasi nulle.
-@ About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost null.
+@ About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost zero.
 :::
 ::: domanda Il doppio delle parole ¦ Twice the words
 Un testo passa da $500$ a $1000$ pezzi. Che cosa succede ai pesi da imparare e ai confronti da fare?

@@ -64,8 +64,12 @@ $$H=\parte{i}{X}+\parte{a}{\text{Teste}\big(N(X)\big)},\qquad X'=\parte{i}{H}+\p
 
 [i] scorciatoia : la riga di ogni posto passa intatta, e ogni parte aggiunge una correzione
 [a] attenzione : l'unico momento in cui i posti si scambiano notizie
-[d] strato denso : $F(x)=W_2\,\varphi(W_1x+b_1)+b_2$, di solito con uno strato di mezzo largo $4d$
+[d] strato denso : lavora su un posto alla volta, e di solito allarga la riga a $4d$ prima di richiuderla
 :::
+
+Lo strato denso ha due tabelle con un'attivazione in mezzo, le stesse in ogni posto:
+
+$$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
 
 **La rete intera.** Pezzi e posti danno la prima tabella $n\times d$. Poi $L$ blocchi uguali per forma e diversi per pesi. Alla fine una matrice trasforma ogni riga in $V$ punteggi, uno per pezzo del vocabolario, e la softmax ne fa le quote del pezzo seguente.
 

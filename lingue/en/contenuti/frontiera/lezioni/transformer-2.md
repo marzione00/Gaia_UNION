@@ -226,7 +226,7 @@ You have $n$ examples $(x_j,y_j)$ and a new point $x$. Take $x$ as query, the $x
 A word finds no key that matches its query: all the comparisons are very negative and almost equal. What does it receive?
 ( ) Zero: nobody answers. | The shares always add up to one, even among bad answers.
 ( ) The value of the nearest word in the text. | Distance counts only if it is written in the queries and keys.
-(x) About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost null.
+(x) About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost zero.
 :::
 
 ::: domanda Twice the words

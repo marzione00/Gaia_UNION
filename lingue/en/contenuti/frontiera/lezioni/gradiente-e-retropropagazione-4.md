@@ -242,7 +242,7 @@ You add twenty layers and the error grows **on the training data**. What is the 
 :::
 
 ::: domanda Why the shortcut helps
-What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost null?
+What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost zero?
 ( ) The block stops learning. | The gradient arrives, and the weights of $F$ can grow if needed.
 ( ) The block produces zero. | It produces its input: copying is different from being silent.
 (x) Signal and gradient pass almost intact. | The factor of the way back is $1+F'$, close to one.

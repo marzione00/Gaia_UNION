@@ -64,8 +64,12 @@ $$H=\parte{i}{X}+\parte{a}{\text{Heads}\big(N(X)\big)},\qquad X'=\parte{i}{H}+\p
 
 [i] shortcut : the row of every place passes intact, and every part adds a correction
 [a] attention : the only moment when the places exchange news
-[d] dense layer : $F(x)=W_2\,\varphi(W_1x+b_1)+b_2$, usually with a middle layer $4d$ wide
+[d] dense layer : works on one place at a time, and usually widens the row to $4d$ before closing it again
 :::
+
+The dense layer has two tables with an activation in between, the same at every place:
+
+$$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
 
 **The whole network.** Tokens and places give the first $n\times d$ table. Then $L$ blocks equal in shape and different in weights. At the end a matrix turns every row into $V$ scores, one per token of the vocabulary, and softmax makes them the shares of the next token.
 
