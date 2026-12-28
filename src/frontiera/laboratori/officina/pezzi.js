@@ -4,7 +4,7 @@ import { vettore } from '../../bloch.js';
 import { circuito } from '../../circuiti.js';
 import { numero } from '../../calcolo.js';
 import { catena, divario, giro, nota, porta, smonta, strada } from '../../quantistica.js';
-import { scelta, sv } from '../comune.js';
+import { el, scelta, sv } from '../comune.js';
 import { Palla } from '../giri/palla.js';
 import { schema } from '../registro/schema.js';
 
@@ -24,33 +24,30 @@ export function apri(q) {
     const { conf } = q;
     let { porta: quale, acceso } = conf;
     const P = q.passi({ nome: 'I cinque passi', ritmo: 1200 });
-    const menu = q.aggiungi(
-            scelta(
-                'Porta da controllare',
-                Object.entries(PORTE).map(([k, [nome]]) => [k, nome]),
-                quale,
-                v => {
-                    quale = v;
-                    P.nuovi(6, 0);
-                    q.mostra();
-                }
-            )
+    const menu = scelta(
+            'Porta da controllare',
+            Object.entries(PORTE).map(([k, [nome]]) => [k, nome]),
+            quale,
+            v => {
+                quale = v;
+                P.nuovi(6, 0);
+                q.mostra();
+            }
         ),
-        filo = q.aggiungi(
-            scelta(
-                'Qubit di controllo',
-                [
-                    ['1', 'a 1'],
-                    ['0', 'a 0']
-                ],
-                acceso ? '1' : '0',
-                v => {
-                    acceso = v === '1';
-                    P.nuovi(6, P.i);
-                    q.mostra();
-                }
-            )
+        filo = scelta(
+            'Qubit di controllo',
+            [
+                ['1', 'a 1'],
+                ['0', 'a 0']
+            ],
+            acceso ? '1' : '0',
+            v => {
+                acceso = v === '1';
+                P.nuovi(6, P.i);
+                q.mostra();
+            }
         );
+    q.aggiungi(el('div', { class: 'lab-riga' }, menu, filo));
     P.nuovi(6, conf.passo);
     const niente = [1, 0, 0, 0],
         passi = () => {

@@ -3,7 +3,7 @@
 import { ampiezza, applica } from '../../circuiti.js';
 import { numero } from '../../calcolo.js';
 import { coppiaDi, nomiDi } from '../../quantistica.js';
-import { scelta, sv } from '../comune.js';
+import { el, scelta, sv } from '../comune.js';
 
 export const titolo = 'Registro: chi cambia sotto un CNOT';
 export const predefiniti = { controllo: '+', bersaglio: '-', porta: 'CNOT' };
@@ -41,7 +41,7 @@ export function apri(q) {
             }
         )
     ];
-    menu.forEach(m => q.aggiungi(m));
+    q.aggiungi(el('div', { class: 'lab-riga' }, ...menu));
     const conto = () => {
         const prima = coppiaDi(controllo, bersaglio),
             dopo = applica(prima, { p: porta === 'CZ' ? 'Z' : 'X', con: [1], su: [0] });

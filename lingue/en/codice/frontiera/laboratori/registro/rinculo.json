@@ -16,5 +16,7 @@
  "Con questi due stati la porta lascia tutto com’era.": "With these two states the gate leaves everything as it was.",
  " meno": null,
  "tacca nome-tappa": null,
- "tacca cifre-q": null
+ "tacca cifre-q": null,
+ "!prima": "before",
+ "!dopo": "after"
 }

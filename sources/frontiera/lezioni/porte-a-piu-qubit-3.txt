@@ -71,7 +71,7 @@ Un circuito che calcola $f$ passo per passo lascia dietro di sé dei valori inte
 ::: lettura Calcola, copia, disfa ¦ Compute, copy, undo
 {{fig:calcolacopiadisfa}}
 ---
-$$\ket x\ket0\ket y\;\parte{v}{\to}\;\ket x\ket{f,g}\ket y\;\parte{c}{\to}\;\ket x\ket{f,g}\ket{y\oplus f}\;\parte{w}{\to}\;\ket x\ket0\ket{y\oplus f}$$
+$$\begin{aligned}\ket x\ket0\ket y&\;\parte{v}{\to}\;\ket x\ket{f,g}\ket y\\&\;\parte{c}{\to}\;\ket x\ket{f,g}\ket{y\oplus f}\\&\;\parte{w}{\to}\;\ket x\ket0\ket{y\oplus f}\end{aligned}$$
 [v] $V$ : il calcolo, che riempie i qubit di servizio con $f(x)$ e gli scarti $g(x)$
 @ the calculation, which fills the service qubits with $f(x)$ and the leftovers $g(x)$
 [c] ⟦copia¦copy⟧ : un CNOT per ogni bit di $f$, verso il registro di uscita

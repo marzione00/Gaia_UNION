@@ -51,7 +51,7 @@ export function apri(q) {
                 bene: fine && uguali(C, qui),
                 frase: fine
                     ? mosse.length
-                        ? `Nessuna regola si applica più. Il circuito fa la stessa cosa con ${b.porte} porte invece di ${a.porte}.`
+                        ? `Nessuna regola si applica più. Il circuito fa la stessa cosa con ${b.porte === 1 ? 'una porta sola' : `${b.porte} porte`} invece di ${a.porte}.`
                         : 'Queste regole non trovano nulla da togliere.'
                     : `Mossa ${P.i + 1} di ${mosse.length}. ${racconta(mosse[P.i])}`
             };

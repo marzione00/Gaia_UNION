@@ -62,7 +62,7 @@ $H^{\otimes n}$ è l'abbreviazione di «una $H$ su ognuno degli $n$ qubit». Bas
 ::: lettura Tutti i valori in uno stato ¦ All the values in one state
 {{fig:tuttiivaloriinunostato}}
 ---
-$$\ket0\ket0\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\ket0\;\parte{u}{\xrightarrow{\;U_f\;}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\parte{f}{\ket{f(x)}}$$
+$$\begin{aligned}\ket0\ket0&\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\ket0\\&\;\parte{u}{\xrightarrow{\;U_f\;}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\parte{f}{\ket{f(x)}}\end{aligned}$$
 [h] $H^{\otimes n}$ : $n$ porte, una per qubit di ingresso
 @ $n$ gates, one per input qubit
 [u] $U_f$ : una sola esecuzione del circuito che calcola $f$

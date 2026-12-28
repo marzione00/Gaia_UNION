@@ -3,6 +3,7 @@
 from .banco import banco, dopo, fine
 from .laboratori_algoritmi import TUTTI as SUGLI_ALGORITMI
 from .laboratori_apprendimento import TUTTI as DI_APPRENDIMENTO
+from .laboratori_circuiti import TUTTI as SUI_CIRCUITI
 from .laboratori_neurali import TUTTI as DI_NEURALI
 from .laboratori_quantistica import TUTTI as DI_QUANTISTICA
 from .laboratori_sistemi import TUTTI as SUI_SISTEMI
@@ -594,4 +595,5 @@ TUTTI = [
     *DI_APPRENDIMENTO,
     *DI_NEURALI,
     *DI_QUANTISTICA,
+    *SUI_CIRCUITI,
 ]

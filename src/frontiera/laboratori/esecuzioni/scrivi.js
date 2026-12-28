@@ -78,18 +78,19 @@ export function apri(q) {
                 s = finale(C),
                 P = probabilita(s),
                 conti = letto.misure.length ? misura(s, conf.colpi, seme) : null,
+                possibili = P.filter(p => p > 1e-9).length,
                 vive = P.map((p, i) => i)
                     .filter(i => P[i] > 1e-9)
                     .toSorted((a, b) => P[b] - P[a] || a - b)
                     .slice(0, 8)
                     .toSorted((a, b) => a - b),
                 passo = Math.min(34, 190 / C.n),
-                alto = Math.max(altezzaSchema(C.n, passo), 52 + 26 * vive.length);
+                alto = Math.max(altezzaSchema(C.n, passo), 52 + 26 * vive.length + (possibili > 8 ? 20 : 0));
             q.conti([
                 ['qubit', String(C.n)],
                 ['porte', String(C.porte.length)],
                 ['profondità', String(profondita(C))],
-                ['risultati possibili', String(P.filter(p => p > 1e-9).length)]
+                ['risultati possibili', String(possibili)]
             ]);
             return {
                 figura: [
@@ -107,7 +108,10 @@ export function apri(q) {
                                 conti ? `${percento(P[i], 0)}  ${conti[i]}` : percento(P[i], 0)
                             )
                         ];
-                    })
+                    }),
+                    possibili > 8
+                        ? sv('text', { x: 268, y: 258, class: 'tacca sinistra' }, `e altri ${possibili - 8}`)
+                        : null
                 ],
                 alto,
                 frase: conti
