@@ -1,0 +1,311 @@
+unit: spiegabilita-e-limiti-3
+titolo: Cercare il punto debole ¦ Looking for the weak spot
+sottotitolo: Quanto poco basta per ingannare una rete, e come renderla più solida ¦ How little it takes to deceive a network, and how to make it sturdier
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due adesivi su un cartello ¦ Two stickers on a sign
+Un cartello di stop ha due strisce di nastro adesivo sopra. Tu lo riconosci senza pensarci. Il sistema di un'auto legge un limite di velocità. Eppure sulle foto di prova aveva un'accuratezza altissima. Che cosa misurava quell'accuratezza, e che cosa dimenticava?
+@ A stop sign has two strips of tape on it. You recognise it without thinking. A car's system reads a speed limit. And yet on the test photos its accuracy was very high. What did that accuracy measure, and what did it forget?
+:::
+Una prova su casi presi a sorte dice come va **di solito**. Qualcuno che vuole farti sbagliare sceglie invece il caso peggiore. Sono due domande lontane, e una rete può essere eccellente nella prima e fragilissima nella seconda.
+@ A test on cases taken at random says how it goes **usually**. Someone who wants to make you err chooses the worst case instead. They are two distant questions, and a network may be excellent at the first and very fragile at the second.
+
+# idea
+::: idea Mille spinte leggere ¦ A thousand light pushes
+Un'automobile in panne pesa una tonnellata, e una persona sola fatica a spostarla. Mettine mille attorno, ognuna con un dito: se ciascuna spinge in una direzione a caso, l'auto resta dov'è. Se tutte spingono dalla stessa parte, parte come un razzo. Nessuna ha fatto uno sforzo visibile.
+@ A broken-down car weighs a tonne, and one person alone struggles to move it. Put a thousand around it, each with one finger: if everyone pushes in a random direction, the car stays where it is. If they all push the same way, it shoots off like a rocket. Nobody made a visible effort.
+:::
+Un'immagine ha migliaia di punti. Ritoccarli tutti di pochissimo, ognuno nel verso che dà più fastidio alla rete, somma migliaia di spinte minuscole. L'occhio vede la stessa immagine.
+@ An image has thousands of dots. Retouching them all very slightly, each in the direction that bothers the network most, adds up thousands of tiny pushes. The eye sees the same image.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le persone devono mettersi d'accordo. Qui la direzione giusta per ogni punto la dà la derivata, con un conto solo.
+@ People have to agree. Here the right direction for each dot is given by the derivative, with a single calculation.
+- Un'auto spinta si vede. Il ritocco resta invisibile, e la rete sbaglia con molta sicurezza.
+@ A pushed car can be seen. The retouch stays invisible, and the network errs with great confidence.
+
+# esperimento
+Una rete riconosce $192$ cifre su $200$ mai viste. Ogni cifra ha $64$ quadretti con un tono fra $0$ e $1$.
+@ A network recognises $192$ digits out of $200$ never seen. Every digit has $64$ squares with a tone between $0$ and $1$.
+::: previsione Lo stesso ritocco, due modi ¦ The same retouch, two ways
+Cambiamo ogni quadretto di $0{,}1$, in più o in meno. Quante delle $200$ cifre restano riconosciute se il segno è scelto a caso, e quante se è scelto nel verso peggiore?
+@ We change every square by $0.1$, up or down. How many of the $200$ digits are still recognised if the sign is chosen at random, and how many if it is chosen in the worst direction?
+( ) Circa $190$ in entrambi i casi.
+@ About $190$ in both cases.
+( ) Circa $100$ in entrambi i casi.
+@ About $100$ in both cases.
+(x) $189$ a caso, $101$ nel verso peggiore.
+@ $189$ at random, $101$ in the worst direction.
+( ) $101$ a caso, $0$ nel verso peggiore.
+@ $101$ at random, $0$ in the worst direction.
+>>> esito
+La grandezza del ritocco è identica. Con $0{,}2$ a caso ne restano $181$, nel verso peggiore $7$. A decidere è l'accordo fra i sessantaquattro piccoli cambiamenti.
+@ The size of the retouch is identical. With $0.2$ at random $181$ are left, in the worst direction $7$. What decides is the agreement among the sixty-four small changes.
+:::
+::: laboratorio lente
+{"vista":"inganno"}
+---
+Alza piano il ritocco finché la rete legge un'altra cifra. Guarda il disegno del ritocco da solo: somiglia a qualcosa? Cambia campione: ce ne sono di più robusti?
+@ Raise the retouch slowly until the network reads another digit. Look at the drawing of the retouch alone: does it resemble anything? Change sample: are some sturdier?
+:::
+::: laboratorio lente
+{"vista":"inganno","scelte":[{"nome":"⟦nel verso peggiore¦in the worst direction⟧","modo":"gradiente","forza":0.2},{"nome":"⟦a caso¦at random⟧","modo":"caso","forza":0.2},{"nome":"⟦a piccoli passi¦in small steps⟧","modo":"passi","forza":0.2}]}
+---
+Confronta i tre ritocchi con la stessa forza. Per quale dei tre le tue dita, disegnando, avrebbero mai prodotto qualcosa di simile?
+@ Compare the three retouches with the same strength. For which of the three would your fingers, drawing, ever have produced something similar?
+:::
+
+# formalismo
+::: lettura Il caso peggiore in un riquadro ¦ The worst case in a box
+{{fig:unpassoobliquo}}
+---
+Si ammette ogni ritocco che cambia ciascuna entrata al massimo di $\varepsilon$, e si cerca quello che fa crescere di più la perdita $L$.
+@ We allow every retouch that changes each input by at most $\varepsilon$, and look for the one that makes the loss $L$ grow most.
+$$\max_{\parte{e}{|\delta_i|\le\varepsilon}}L(x+\delta),\qquad\parte{g}{\delta=\varepsilon\,\text{⟦segno¦sign⟧}\big(\nabla_xL\big)}$$
+[e] ⟦il riquadro¦the box⟧ : tutte le immagini che un occhio direbbe uguali, almeno per $\varepsilon$ piccolo
+@ all the images an eye would call equal, at least for small $\varepsilon$
+[g] ⟦nel verso peggiore¦in the worst direction⟧ : ogni entrata si muove di $\varepsilon$ nel verso in cui la perdita sale; si arriva a uno spigolo del riquadro
+@ every input moves by $\varepsilon$ in the direction in which the loss rises; we arrive at a corner of the box
+[c] ⟦a caso¦at random⟧ : spinte in disaccordo, che si annullano quasi del tutto
+@ pushes in disagreement, which almost entirely cancel out
+:::
+La derivata è la stessa dell'addestramento, calcolata rispetto all'**entrata** invece che ai pesi. Ripetere in piccoli passi, rientrando ogni volta nel riquadro, trova casi ancora peggiori.
+@ The derivative is the same as in training, computed with respect to the **input** instead of the weights. Repeating in small steps, coming back into the box every time, finds even worse cases.
+::: legge Il disaccordo cresce con la radice, l'accordo con il numero ¦ Disagreement grows with the root, agreement with the number
+Per una risposta lineare $w\cdot x$ con $n$ entrate, un ritocco di grandezza $\varepsilon$ con segni a caso la sposta di circa $\varepsilon\lVert w\rVert$, quello peggiore di $\varepsilon\sum_i|w_i|$. Il rapporto cresce come $\sqrt n$: più entrate ci sono, più il caso peggiore si allontana dal caso medio.
+@ For a linear answer $w\cdot x$ with $n$ inputs, a retouch of size $\varepsilon$ with random signs shifts it by about $\varepsilon\lVert w\rVert$, the worst one by $\varepsilon\sum_i|w_i|$. The ratio grows like $\sqrt n$: the more inputs there are, the further the worst case moves from the average case.
+:::
+**L'inganno passa da una rete all'altra.** I ritocchi di $0{,}2$ costruiti sulla rete del laboratorio, provati su una rete a filtri mai vista, ne abbassano le cifre riconosciute da $189$ a $103$. Un ritocco a caso della stessa grandezza le lascia a $178$. Tenere segreti i pesi protegge poco.
+@ **The deception passes from one network to another.** The retouches of $0.2$ built on the laboratory's network, tried on a filter network never seen, lower its recognised digits from $189$ to $103$. A random retouch of the same size leaves them at $178$. Keeping the weights secret protects little.
+**Come ci si difende.**
+@ **How to defend ourselves.**
+- **Addestrarsi sul caso peggiore.** A ogni passo si sostituisce ogni esempio con la sua versione ritoccata, e si impara a riconoscere quella. È la difesa che ha resistito meglio, costa molto, e toglie qualche punto sui casi normali.
+@ **Training on the worst case.** At every step each example is replaced by its retouched version, and we learn to recognise that. It is the defence that has held up best, it is expensive, and it takes away a few points on normal cases.
+- **Dimostrare un raggio.** Per certe reti si calcola quanto può cambiare la risposta dentro il riquadro, e si garantisce che resti la stessa.
+@ **Proving a radius.** For certain networks we compute how much the answer may change inside the box, and guarantee that it stays the same.
+- **Non fidarsi di una sola lettura.** Più sensori, più fotogrammi, regole di buon senso: un limite di $80$ a un incrocio merita un dubbio.
+@ **Distrusting a single reading.** More sensors, more frames, common sense rules: a limit of $80$ at a crossroads deserves a doubt.
+**Altri punti deboli**, con la stessa logica.
+@ **Other weak spots**, with the same logic.
+- **I dati di addestramento.** Chi può inserire esempi truccati insegna alla rete ciò che vuole. Conta sapere da dove viene ogni dato.
+@ **The training data.** Whoever can insert doctored examples teaches the network what they want. It matters to know where every datum comes from.
+- **Le istruzioni nascoste.** Un modello che scrive legge una pagina in cui qualcuno ha nascosto un ordine, e può scambiarlo per una richiesta dell'utente. Il testo letto va trattato come dato, e le azioni importanti confermate da una persona.
+@ **Hidden instructions.** A writing model reads a page in which someone has hidden an order, and may mistake it for a request from the user. The text read must be treated as data, and important actions confirmed by a person.
+- **I segreti ricordati.** Una rete troppo adattata tradisce chi era fra i suoi esempi, perché su quelli è più sicura.
+@ **Remembered secrets.** A network fitted too closely betrays who was among its examples, because it is more confident on those.
+::: approfondimento Il panda che diventò un gibbone ¦ The panda that became a gibbon
+La scoperta è del $2013$: chi la fece cercava di capire che cosa vedono le reti, e trovò che ritocchi invisibili bastavano a rovesciarne la risposta. L'anno dopo un articolo mostrò la foto di un panda, riconosciuto con il $58\%$ di sicurezza. Aggiunto un disturbo che nessuno potrebbe notare, la rete disse «gibbone», sicura al $99\%$. La spiegazione proposta era quella di questa lezione: reti quasi lineari, con migliaia di entrate. In seguito si sono visti occhiali stampati che confondono il riconoscimento dei volti, e oggetti solidi scambiati per altri da ogni angolo.
+@ The discovery dates from $2013$: those who made it were trying to understand what networks see, and found that invisible retouches were enough to reverse their answer. The year after, an article showed the photo of a panda, recognised with $58\%$ confidence. After adding a disturbance nobody could notice, the network said “gibbon”, $99\%$ confident. The explanation proposed was that of this lesson: almost linear networks, with thousands of inputs. Later came printed glasses that confuse face recognition, and solid objects mistaken for others from every angle.
+:::
+
+# dimostrazione
+**Il ritocco peggiore di una funzione lineare.** Con $|\delta_i|\le\varepsilon$ si ha $w\cdot\delta=\sum_iw_i\delta_i\le\sum_i|w_i|\,\varepsilon$, e l'uguaglianza vale scegliendo $\delta_i$ con il segno di $w_i$. Per una rete si usa l'approssimazione $L(x+\delta)\approx L(x)+\nabla_xL\cdot\delta$: ecco perché compare il segno del gradiente. $\square$
+@ **The worst retouch of a linear function.** With $|\delta_i|\le\varepsilon$ we have $w\cdot\delta=\sum_iw_i\delta_i\le\sum_i|w_i|\,\varepsilon$, and equality holds by choosing $\delta_i$ with the sign of $w_i$. For a network we use the approximation $L(x+\delta)\approx L(x)+\nabla_xL\cdot\delta$: that is why the sign of the gradient appears. $\square$
+**Il ritocco a caso.** Con segni indipendenti $\sum_iw_i\delta_i$ ha media zero e varianza $\varepsilon^2\sum_iw_i^2$. Per la disuguaglianza di Cauchy e Schwarz $\sum_i|w_i|\le\sqrt n\,\lVert w\rVert$, e se i pesi hanno grandezze simili ci si arriva vicini: il rapporto fra i due effetti è dell'ordine di $\sqrt n$. Con $64$ entrate può arrivare a $8$, e sulla rete del laboratorio vale in media $5{,}9$. Una foto da un milione di punti può arrivare a mille. $\square$
+@ **The random retouch.** With independent signs $\sum_iw_i\delta_i$ has mean zero and variance $\varepsilon^2\sum_iw_i^2$. By the Cauchy and Schwarz inequality $\sum_i|w_i|\le\sqrt n\,\lVert w\rVert$, and if the weights have similar sizes we get close to it: the ratio between the two effects is of the order of $\sqrt n$. With $64$ inputs it may reach $8$, and on the laboratory's network it is $5.9$ on average. A photo of a million dots may reach a thousand. $\square$
+**Un raggio sicuro.** Se due punteggi differiscono di $m$ e la loro differenza cambia al massimo di $K$ per ogni unità di ritocco, nessun $\varepsilon<\tfrac mK$ può rovesciare la risposta. Per una funzione lineare $K=\sum_i|w_i|$, e il raggio è esatto. $\square$
+@ **A safe radius.** If two scores differ by $m$ and their difference changes by at most $K$ for every unit of retouch, no $\varepsilon<\tfrac mK$ can reverse the answer. For a linear function $K=\sum_i|w_i|$, and the radius is exact. $\square$
+
+# esempi
+::: esempio Cento spinte da un centesimo ¦ A hundred pushes of a hundredth
+Un classificatore lineare ha $100$ pesi, metà $+0{,}5$ e metà $-0{,}5$, e risponde «sì» quando $w\cdot x>0$. Per un caso $w\cdot x=1{,}2$. Quale $\varepsilon$ basta a rovesciare la risposta? Che effetto fa lo stesso ritocco con segni a caso?
+@ A linear classifier has $100$ weights, half $+0.5$ and half $-0.5$, and answers “yes” when $w\cdot x>0$. For one case $w\cdot x=1.2$. Which $\varepsilon$ is enough to reverse the answer? What effect does the same retouch have with random signs?
+**Il caso peggiore.** $\varepsilon\cdot100\cdot0{,}5=1{,}2$, quindi $\varepsilon=0{,}024$.
+@ **The worst case.** $\varepsilon\cdot100\cdot0.5=1.2$, so $\varepsilon=0.024$.
+**A caso.** Deviazione $0{,}024\cdot0{,}5\cdot\sqrt{100}=0{,}12$: un decimo di quanto serve.
+@ **At random.** Deviation $0.024\cdot0.5\cdot\sqrt{100}=0.12$: a tenth of what is needed.
+**La lettura.** Ogni entrata cambia di due centesimi e mezzo. Nessuna, da sola, avrebbe insospettito qualcuno.
+@ **The reading.** Every input changes by two and a half hundredths. None, on its own, would have made anyone suspicious.
+:::
+::: esempio Una prova contro le prove a caso ¦ A test against random tests
+Un'azienda prova il suo classificatore con un milione di ritocchi a caso e nessuno lo inganna. In $100$ dimensioni il caso peggiore dista $10$ deviazioni da quelli a caso. Che cosa ha dimostrato la prova?
+@ A company tests its classifier with a million random retouches and none deceives it. In $100$ dimensions the worst case is $10$ deviations away from the random ones. What has the test proved?
+**La probabilità** di arrivare a $10$ deviazioni per caso è minore di $e^{-50}\approx 2\cdot10^{-22}$.
+@ **The probability** of reaching $10$ deviations by chance is less than $e^{-50}\approx 2\cdot10^{-22}$.
+**In un milione di prove** se ne aspettano $2\cdot10^{-16}$.
+@ **In a million trials** we expect $2\cdot10^{-16}$.
+**La lettura.** La prova ha escluso i guasti casuali, e chi cerca il punto debole lo trova al primo colpo. La sicurezza si prova mettendosi nei panni di chi attacca.
+@ **The reading.** The test has ruled out random faults, and whoever looks for the weak spot finds it at the first attempt. Security is tested by putting oneself in the attacker's place.
+:::
+::: esempio Il prezzo della difesa ¦ The price of defence
+Una rete normale indovina il $96\%$ dei casi puliti e il $4\%$ di quelli ritoccati; una addestrata sul caso peggiore l'$87\%$ e il $55\%$. Se una quota $q$ dei casi è ritoccata, da quale $q$ conviene la seconda?
+@ A normal network guesses $96\%$ of the clean cases and $4\%$ of the retouched ones; one trained on the worst case $87\%$ and $55\%$. If a share $q$ of the cases is retouched, from which $q$ does the second pay?
+**L'uguaglianza.** $0{,}96-0{,}92q=0{,}87-0{,}32q$, quindi $q=\tfrac{0{,}09}{0{,}6}=15\%$.
+@ **The equality.** $0.96-0.92q=0.87-0.32q$, so $q=\tfrac{0.09}{0.6}=15\%$.
+**La lettura.** Il conto vale se tutti gli errori costano uguale. Per il cartello di un incrocio un solo inganno conta più di molti errori innocui, e la soglia scende.
+@ **The reading.** The sum holds if all errors cost the same. For the sign at a crossroads a single deception counts more than many harmless errors, and the threshold falls.
+:::
+```python Un segnale solido e cento fragili ¦ One sturdy signal and a hundred fragile ones
+from math import exp
+from random import Random
+
+r = Random(4)
+
+def ⟦esempio¦example⟧():
+    y = r.choice((-1, 1))
+    ⟦solido¦sturdy⟧ = y if r.random() < 0.9 else -y
+    return [⟦solido¦sturdy⟧] + [0.3 * y + r.gauss(0, 1) for _ in range(100)], y
+
+def ⟦segno¦sign⟧(v):
+    return (v > 0) - (v < 0)
+
+def ⟦ritocca¦retouch⟧(w, x, y, eps, ⟦modo¦mode⟧):
+    if ⟦modo¦mode⟧ == "⟦puliti¦clean⟧":
+        return x
+    if ⟦modo¦mode⟧ == "⟦a caso¦random⟧":
+        return [v + r.choice((-eps, eps)) for v in x]
+    return [v - eps * y * ⟦segno¦sign⟧(p) for v, p in zip(x, w)]
+
+def ⟦allena¦train⟧(⟦modo¦mode⟧, eps):
+    w = [0.0] * 101
+    for k in range(6000):
+        x, y = ⟦esempio¦example⟧()
+        x = ⟦ritocca¦retouch⟧(w, x, y, eps, ⟦modo¦mode⟧)
+        g = y / (1 + exp(y * sum(p * v for p, v in zip(w, x))))
+        ⟦passo¦step⟧ = 0.03 / (1 + k / 200)
+        w = [p + ⟦passo¦step⟧ * g * v for p, v in zip(w, x)]
+    return w
+
+⟦prova¦test⟧ = [⟦esempio¦example⟧() for _ in range(1000)]
+⟦modi¦modes⟧ = ("⟦puliti¦clean⟧", "⟦a caso¦random⟧", "⟦peggiore¦worst⟧")
+for ⟦nome¦name⟧, ⟦modo¦mode⟧ in (("⟦normale¦normal⟧", ⟦modi¦modes⟧[0]), ("⟦sul peggiore¦on the worst⟧", ⟦modi¦modes⟧[2])):
+    w = ⟦allena¦train⟧(⟦modo¦mode⟧, 0.6)
+    ⟦giuste¦right⟧ = [sum(sum(p * v for p, v in zip(w, ⟦ritocca¦retouch⟧(w, x, y, 0.6, m))) * y > 0 for x, y in ⟦prova¦test⟧)
+              for m in ⟦modi¦modes⟧]
+    print(f"{⟦nome¦name⟧:13}", ⟦giuste¦right⟧, f"{abs(w[0]) / sum(map(abs, w)):.0%}")
+>>> uscita
+⟦normale       [998, 997, 1] 3%¦normal        [998, 997, 1] 3%⟧
+⟦sul peggiore  [912, 912, 912] 93%¦on the worst  [912, 912, 912] 93%⟧
+```
+Per ogni addestramento: quante giuste su mille casi puliti, ritoccati a caso, ritoccati nel verso peggiore, e la quota di peso data al segnale solido. Il segnale solido dice il vero nove volte su dieci: la difesa costringe a fidarsi soltanto di quello, regge a ogni ritocco, e si paga con quasi nove errori in più ogni cento casi puliti.
+@ For every training: how many right out of a thousand clean cases, retouched at random, retouched in the worst direction, and the share of weight given to the sturdy signal. The sturdy signal tells the truth nine times in ten: the defence forces reliance on that one alone, holds up against every retouch, and is paid for with almost nine more errors in every hundred clean cases.
+
+# errori
+::: errore Provare una difesa contro l'attacco di ieri ¦ Testing a defence against yesterday's attack
+Molte difese pubblicate sono cadute in poche settimane, perché erano state provate contro attacchi che le ignoravano. Una difesa si giudica contro qualcuno che la conosce nei dettagli e cerca di aggirarla.
+@ Many published defences fell within a few weeks, because they had been tested against attacks that ignored them. A defence is judged against someone who knows it in detail and tries to get round it.
+:::
+::: errore Leggere la sicurezza come prova ¦ Reading confidence as proof
+Una risposta al $99\%$ può essere sbagliata, e il ritocco peggiore spesso produce risposte **più** sicure di quelle vere. Il numero misura la distanza da un confine, e la direzione giusta per attraversarlo può essere vicinissima.
+@ An answer at $99\%$ may be wrong, and the worst retouch often produces answers **more** confident than the true ones. The number measures the distance from a boundary, and the right direction for crossing it may be very close.
+:::
+::: errore Provare gli attacchi su sistemi altrui ¦ Trying attacks on other people's systems
+Cercare il punto debole è un mestiere utile, e si fa sui propri modelli o con un permesso scritto. Chi trova una falla in un sistema in uso avvisa chi lo gestisce, e gli dà il tempo di ripararla prima di parlarne.
+@ Looking for the weak spot is a useful trade, and it is practised on one's own models or with written permission. Whoever finds a flaw in a system in use tells those who run it, and gives them time to repair it before talking about it.
+:::
+
+# esercizi
+::: esercizio Un ritocco a mano ¦ A retouch by hand [base]
+$w=(2;-1;0{,}5)$ e $x=(0{,}3;0{,}2;0{,}4)$: la risposta è «sì» se $w\cdot x>0$. Trova $w\cdot x$, il ritocco peggiore con $\varepsilon=0{,}2$ e la risposta nuova. Qual è il più piccolo $\varepsilon$ che inganna?
+@ $w=(2;-1;0.5)$ and $x=(0.3;0.2;0.4)$: the answer is “yes” if $w\cdot x>0$. Find $w\cdot x$, the worst retouch with $\varepsilon=0.2$ and the new answer. What is the smallest $\varepsilon$ that deceives?
+>>> soluzione
+**Il punteggio.** $0{,}6-0{,}2+0{,}2=0{,}6$: sì.
+@ **The score.** $0.6-0.2+0.2=0.6$: yes.
+---
+**Il ritocco.** $\delta=(-0{,}2;+0{,}2;-0{,}2)$ toglie $0{,}2\cdot3{,}5=0{,}7$: il punteggio diventa $-0{,}1$, cioè no.
+@ **The retouch.** $\delta=(-0.2;+0.2;-0.2)$ removes $0.2\cdot3.5=0.7$: the score becomes $-0.1$, that is no.
+---
+**Il più piccolo.** $\tfrac{0{,}6}{3{,}5}\approx 0{,}171$.
+@ **The smallest.** $\tfrac{0.6}{3.5}\approx 0.171$.
+:::
+::: esercizio Quante entrate ¦ How many inputs [base]
+Tutti i pesi valgono $\pm1$. Quanto vale il rapporto fra effetto peggiore ed effetto tipico a caso con $16$, $784$ e $150\,528$ entrate? L'ultima è una foto $224\times224$ a tre colori.
+@ All the weights are $\pm1$. What is the ratio between the worst effect and the typical random effect with $16$, $784$ and $150\,528$ inputs? The last is a $224\times224$ photo in three colours.
+>>> soluzione
+**In generale.** $\tfrac{\varepsilon n}{\varepsilon\sqrt n}=\sqrt n$.
+@ **In general.** $\tfrac{\varepsilon n}{\varepsilon\sqrt n}=\sqrt n$.
+---
+**I numeri.** $4$, $28$ e circa $388$: più dettagli entrano, più lo spazio offre direzioni pericolose.
+@ **The numbers.** $4$, $28$ and about $388$: the more details come in, the more dangerous directions the space offers.
+:::
+::: esercizio Un'altra misura del ritocco ¦ Another measure of the retouch [medio]
+Supponi che il vincolo riguardi la lunghezza totale, $\lVert\delta\rVert\le\rho$, invece che ogni entrata. Qual è il ritocco peggiore per $w\cdot x$? E se si possono cambiare al massimo $k$ entrate, di quanto si vuole ciascuna fra $-1$ e $1$? Quale dei tre descrive meglio un adesivo?
+@ Suppose the constraint concerns the total length, $\lVert\delta\rVert\le\rho$, instead of every input. What is the worst retouch for $w\cdot x$? And if at most $k$ inputs can be changed, each by any amount between $-1$ and $1$? Which of the three best describes a sticker?
+>>> soluzione
+**Lunghezza totale.** Per Cauchy e Schwarz conviene $\delta=\rho\,\tfrac w{\lVert w\rVert}$, con effetto $\rho\lVert w\rVert$.
+@ **Total length.** By Cauchy and Schwarz the best is $\delta=\rho\,\tfrac w{\lVert w\rVert}$, with effect $\rho\lVert w\rVert$.
+---
+**Al massimo $k$ entrate.** Si scelgono le $k$ con $|w_i|$ più grande e si spostano di $1$ nel loro segno: l'effetto è la somma di quei $|w_i|$.
+@ **At most $k$ inputs.** We choose the $k$ with the largest $|w_i|$ and move them by $1$ in their sign: the effect is the sum of those $|w_i|$.
+---
+**L'adesivo** cambia molto pochi punti vicini fra loro: somiglia al terzo.
+@ **The sticker** changes few dots, near one another, by a lot: it resembles the third.
+:::
+::: esercizio Chi era nell'elenco ¦ Who was on the list [medio]
+Una rete dà sicurezza sopra $0{,}95$ al $90\%$ degli esempi visti in addestramento e al $30\%$ di quelli nuovi. Un curioso prova la cartella di una persona, che con probabilità $0{,}5$ era fra gli esempi, e ottiene $0{,}98$. Che probabilità le assegna adesso? Perché è un problema, se la rete riguarda una malattia? Come si riduce?
+@ A network gives confidence above $0.95$ to $90\%$ of the examples seen in training and to $30\%$ of the new ones. A snooper tries the file of a person, who with probability $0.5$ was among the examples, and gets $0.98$. What probability do they assign now? Why is it a problem, if the network concerns a disease? How is it reduced?
+>>> soluzione
+**Bayes.** $\tfrac{0{,}5\cdot0{,}9}{0{,}5\cdot0{,}9+0{,}5\cdot0{,}3}=75\%$.
+@ **Bayes.** $\tfrac{0.5\cdot0.9}{0.5\cdot0.9+0.5\cdot0.3}=75\%$.
+---
+**Il problema.** Essere fra gli esempi di uno studio su una malattia rivela qualcosa sulla salute di quella persona.
+@ **The problem.** Being among the examples of a study on a disease reveals something about that person's health.
+---
+**I rimedi.** Ridurre il sovradattamento, aggiungere un rumore calibrato durante l'addestramento, dare la risposta senza la sicurezza esatta.
+@ **The remedies.** Reducing overfitting, adding calibrated noise during training, giving the answer without the exact confidence.
+:::
+::: esercizio Addestrarsi sul peggiore, in formula ¦ Training on the worst, in a formula [avanzato]
+Per un classificatore lineare con perdita $\ln(1+e^{-m})$, dove $m=y\,(w\cdot x)$, mostra che addestrarsi sul caso peggiore entro $\varepsilon$ equivale a usare $m-\varepsilon\sum_i|w_i|$. A quale freno sui pesi somiglia? In che cosa è diverso? Che cosa succede ai pesi piccoli?
+@ For a linear classifier with loss $\ln(1+e^{-m})$, where $m=y\,(w\cdot x)$, show that training on the worst case within $\varepsilon$ is equivalent to using $m-\varepsilon\sum_i|w_i|$. Which brake on the weights does it resemble? How is it different? What happens to the small weights?
+>>> soluzione
+**La sostituzione.** La perdita cala con $m$, quindi il peggio è rendere $m$ minimo: $\min_\delta y\,w\cdot(x+\delta)=m-\varepsilon\sum_i|w_i|$.
+@ **The substitution.** The loss falls with $m$, so the worst is to make $m$ smallest: $\min_\delta y\,w\cdot(x+\delta)=m-\varepsilon\sum_i|w_i|$.
+---
+**Il freno.** Compare la somma dei valori assoluti, come nel lasso, dentro la perdita invece che accanto: quando un esempio è già riconosciuto con largo margine il freno quasi scompare.
+@ **The brake.** The sum of the absolute values appears, as in the lasso, inside the loss instead of next to it: when an example is already recognised with a wide margin the brake almost disappears.
+---
+**I pesi piccoli** su segnali deboli costano $\varepsilon|w_i|$ e rendono meno di così: vanno a zero. Restano i segnali che superano $\varepsilon$, quelli che il ritocco fatica a cancellare.
+@ **The small weights** on weak signals cost $\varepsilon|w_i|$ and yield less than that: they go to zero. What remains are the signals that exceed $\varepsilon$, those the retouch struggles to erase.
+:::
+
+# domande
+::: domanda Che cosa si deriva ¦ What is differentiated
+Nel calcolo del ritocco peggiore si deriva la perdita rispetto…
+@ In computing the worst retouch the loss is differentiated with respect to…
+( ) ai pesi, come in addestramento. | I pesi qui restano fermi.
+@ the weights, as in training. | The weights stay fixed here.
+(x) all'immagine in entrata, con i pesi fermi. | Si chiede quale punto conviene schiarire o scurire.
+@ the input image, with the weights fixed. | We ask which dot it pays to lighten or darken.
+( ) alla risposta giusta. | L'etichetta è un dato, uguale per tutto il conto.
+@ the right answer. | The label is given, the same throughout the calculation.
+:::
+::: domanda Una prova generosa ¦ A generous test
+Un sistema supera $10\,000$ prove con immagini sfocate, storte e rumorose. Che cosa si può affermare?
+@ A system passes $10\,000$ tests with blurred, crooked and noisy images. What can be stated?
+( ) È sicuro contro chi vuole ingannarlo. | Nessuna di quelle immagini cercava il punto debole.
+@ It is safe against those who want to deceive it. | None of those images was looking for the weak spot.
+(x) Regge bene a quei disturbi, se capitano per caso. | È già utile, ed è un'altra domanda rispetto a un attacco.
+@ It copes well with those disturbances, if they happen by chance. | It is already useful, and is another question from an attack.
+( ) Nulla: servono milioni di prove. | Anche milioni di prove a caso mancherebbero la direzione peggiore.
+@ Nothing: millions of tests are needed. | Even millions of random tests would miss the worst direction.
+:::
+::: domanda Pesi segreti ¦ Secret weights
+Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è una protezione debole?
+@ A company keeps the weights of its network secret, and feels protected. Why is it a weak protection?
+( ) Perché i pesi si indovinano facilmente. | Sono milioni di numeri, e indovinarli è impossibile.
+@ Because the weights are easily guessed. | They are millions of numbers, and guessing them is impossible.
+( ) Perché la rete sbaglia comunque qualche volta. | È vero di ogni rete, e il problema qui è un altro.
+@ Because the network errs sometimes anyway. | It is true of every network, and the problem here is another.
+(x) Perché i ritocchi preparati su un'altra rete funzionano spesso anche sulla sua. | Reti diverse, addestrate su dati simili, si appoggiano agli stessi segnali fragili.
+@ Because retouches prepared on another network often work on its own too. | Different networks, trained on similar data, lean on the same fragile signals.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'accuratezza su casi a sorte misura il caso medio, e chi vuole ingannare sceglie il peggiore.
+@ Accuracy on random cases measures the average case, and whoever wants to deceive chooses the worst.
+- Molti ritocchi minuscoli e d'accordo spostano la risposta $\sqrt n$ volte più di altrettanti a caso.
+@ Many tiny retouches in agreement shift the answer $\sqrt n$ times more than as many random ones.
+- L'inganno passa spesso da una rete a un'altra.
+@ The deception often passes from one network to another.
+- Ci si difende addestrandosi sul caso peggiore, controllando i dati, e lasciando a una persona le decisioni gravi.
+@ We defend ourselves by training on the worst case, checking the data, and leaving serious decisions to a person.
+:::
+**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Dividere il merito](unit:spiegabilita-e-limiti-2).
+@ **Before this lesson**: [The backward calculation](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
+**Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
+@ **After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
+**Per approfondire**: I. Goodfellow, J. Shlens, C. Szegedy, «Explaining and Harnessing Adversarial Examples», 2015; A. Madry e altri, «Towards Deep Learning Models Resistant to Adversarial Attacks», 2018; N. Carlini e altri, «On Evaluating Adversarial Robustness», 2019.
+@ **Further reading**: I. Goodfellow, J. Shlens, C. Szegedy, “Explaining and Harnessing Adversarial Examples”, 2015; A. Madry and others, “Towards Deep Learning Models Resistant to Adversarial Attacks”, 2018; N. Carlini and others, “On Evaluating Adversarial Robustness”, 2019.
