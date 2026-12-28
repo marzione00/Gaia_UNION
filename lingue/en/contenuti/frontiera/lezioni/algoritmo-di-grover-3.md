@@ -44,7 +44,7 @@ Two out of eight is a quarter, the lucky case: we start from $30°$ and one step
 :::
 
 ::: laboratorio ricerca
-{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"the meeting","cambia":{"clausole":["a b","¬a c","¬b ¬c"],"passi":1}},{"nome":"one more condition","cambia":{"clausole":["a b","¬a c","¬b ¬c","a ¬c"],"passi":1}},{"nome":"one condition fewer","cambia":{"clausole":["a b","¬a c"],"passi":1}}]}
+{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"the meeting","cambia":{"clausole":["a b","¬a c","¬b ¬c"],"passi":1}},{"nome":"one more condition","cambia":{"clausole":["a b","¬a c","¬b ¬c","a ¬b"],"passi":1}},{"nome":"one condition fewer","cambia":{"clausole":["a b","¬a c"],"passi":1}}]}
 ---
 Follow the three times of the box: computing, sign, undoing. Then add a condition: how many solutions are left, and why do the probabilities change even if the number of steps is the same? Finally remove one.
 :::

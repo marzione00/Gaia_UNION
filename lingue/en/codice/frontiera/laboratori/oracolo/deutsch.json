@@ -1,0 +1,19 @@
+{
+ "Oracolo: due risposte, una domanda": "Oracle: two answers, one question",
+ "Tempi": "Times",
+ "domande alla scatola": "questions to the box",
+ "probabilità di leggere 1 sul qubit 1": "probability of reading 1 on qubit 1",
+ "somma delle due risposte, modulo 2": "sum of the two answers, modulo 2",
+ "dentro la scatola": "inside the box",
+ "I due qubit partono da 0. L’uscita diventerà |−⟩, l’ingresso una sovrapposizione di 0 e 1.": "The two qubits start from 0. The output will become |−⟩, the input a superposition of 0 and 1.",
+ "Pronti: l’ingresso è 0 e 1 insieme, l’uscita è in |−⟩.": "Ready: the input is 0 and 1 together, the output is in |−⟩.",
+ "Una domanda: la scatola ha risposto allo stesso modo a 0 e a 1, e i due segni sono uguali.": "One question: the box has answered in the same way to 0 and to 1, and the two signs are equal.",
+ "Una domanda: la scatola ha cambiato segno a uno solo dei due ingressi.": "One question: the box has changed the sign of only one of the two inputs.",
+ "Si legge 0: le due risposte sono uguali. Quali siano resta ignoto.": "We read 0: the two answers are equal. What they are stays unknown.",
+ "Si legge 1: le due risposte sono diverse. Quali siano resta ignoto.": "We read 1: the two answers are different. What they are stays unknown.",
+ "tacca sinistra": null,
+ "tacca cifre-q": null,
+ "dopo": null,
+ "ritocco": null,
+ "qui": null
+}

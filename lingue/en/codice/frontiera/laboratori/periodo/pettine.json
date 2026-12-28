@@ -1,0 +1,21 @@
+{
+ "Periodo: dal pettine ai picchi": "Period: from the comb to the peaks",
+ "qubit del primo registro": "qubits of the first register",
+ "Leggi il secondo registro": "Read the second register",
+ "Trasforma e leggi il primo": "Transform and read the first",
+ "valore letto nel secondo registro": "value read in the second register",
+ "posti del primo registro": "places of the first register",
+ "probabilità di un posto accanto a un multiplo": "probability of a place next to a multiple",
+ "lettura del primo registro": "reading of the first register",
+ "{0} su {1}": "{0} out of {1}",
+ "gli x per cui {0} elevato a x dà {1}": "the x for which {0} to the power x gives {1}",
+ "che cosa si legge dopo la trasformata": "what is read after the transform",
+ "Il pettine ha passo {0}: cambiando il valore letto cambia la prima battuta, e i picchi restano fermi.": "The comb has step {0}: changing the value read changes the first beat, and the peaks stay still.",
+ "La lettura {0} è accanto a un multiplo di {1}/{2}: contiene il periodo, da estrarre.": "The reading {0} is next to a multiple of {1}/{2}: it contains the period, to be extracted.",
+ "La lettura {0} è lontana dai multipli di {1}/{2}: capita, e si ripete.": "The reading {0} is far from the multiples of {1}/{2}: it happens, and we repeat.",
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "limite-q vera": null,
+ "terzo": null,
+ "uno": null
+}

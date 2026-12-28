@@ -1,0 +1,21 @@
+{
+ "Ricerca: una freccia che gira": "Search: a turning arrow",
+ "casi possibili": "possible cases",
+ "angolo di partenza": "starting angle",
+ "ogni passo gira di": "each step turns by",
+ "probabilità di riuscire": "probability of success",
+ "passi consigliati": "recommended steps",
+ "tutto il resto": "all the rest",
+ "riuscita, secondo i passi": "success, against the steps",
+ "La freccia è vicina alla verticale: fermarsi qui dà la probabilità più alta.": "The arrow is close to the vertical: stopping here gives the highest probability.",
+ "La freccia ha passato la verticale: i passi in più allontanano dalle soluzioni.": "The arrow has passed the vertical: the extra steps move away from the solutions.",
+ "La freccia deve ancora salire: ogni passo la gira dello stesso angolo.": "The arrow still has to rise: each step turns it by the same angle.",
+ "soluzioni": "solutions",
+ "passi": "steps",
+ "tacca sinistra nome-due": null,
+ "tacca destra nome-uno": null,
+ "giro-q fatto": null,
+ "freccia-q totale": null,
+ "tacca destra": null,
+ "spezzata uno": null
+}

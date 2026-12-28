@@ -1,0 +1,21 @@
+{
+ "Oracolo: un periodo nascosto": "Oracle: a hidden period",
+ "Una lettura quantistica": "One quantum reading",
+ "Ricomincia": "Start again",
+ "valori chiesti uno alla volta": "values asked one at a time",
+ "letture quantistiche": "quantum readings",
+ "equazioni indipendenti": "independent equations",
+ "{0} su {1}": "{0} out of {1}",
+ "periodi ancora possibili": "periods still possible",
+ "i valori della funzione, da scoprire": "the values of the function, to be uncovered",
+ "le letture: ognuna ha parità zero con a": "the readings: each has parity zero with a",
+ "Resta un periodo solo: a = {0}, con {1} letture.": "Only one period is left: a = {0}, with {1} readings.",
+ "Due valori uguali: la distanza fra {0} e {1} è il periodo, {2}.": "Two equal values: the distance between {0} and {1} is the period, {2}.",
+ "Tocca una casella per chiedere un valore, oppure raccogli letture quantistiche.": "Tap a cell to ask for a value, or collect quantum readings.",
+ "tacca sinistra": null,
+ "tacca cifre-q spente": null,
+ "tacca segno-q": null,
+ "tacca sinistra cifre-q {0}": null,
+ "trovata": null,
+ "spente": null
+}

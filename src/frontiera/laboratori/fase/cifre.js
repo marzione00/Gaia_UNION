@@ -46,7 +46,10 @@ export function apri(q) {
                 valore = lette.reduce((s, g) => s + g.cifra / 2 ** (g.j + 1), 0);
             q.conti([
                 ['volte che la porta agisce in tutto', String(lette.reduce((s, g) => s + g.potenza, 0))],
-                ['cifre lette', `0,${Array.from({ length: m }, (_, j) => (j >= m - P.i ? L.cifre[j] : '?')).join('')}`],
+                [
+                    'cifre lette',
+                    `0${VIRGOLA}${Array.from({ length: m }, (_, j) => (j >= m - P.i ? L.cifre[j] : '?')).join('')}`
+                ],
                 ['valore', fine ? numero(valore, 4) : '?'],
                 ['probabilità di questa cifra', P.i ? percento(cheVinca(lette.at(-1))) : '?']
             ]);
@@ -99,4 +102,6 @@ export function apri(q) {
         stato: () => ({ fase, passo: P.i, cifre: [...L.cifre], valore: L.valore })
     };
 }
+/** Il segno dei decimali nella lingua della pagina. */
+const VIRGOLA = numero(0.5, 1)[1];
 const cheVinca = g => (g.cifra ? 1 - g.p0 : g.p0);

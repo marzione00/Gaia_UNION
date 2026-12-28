@@ -1,0 +1,17 @@
+{
+ "Fase: un angolo diventa una probabilità": "Phase: an angle becomes a probability",
+ "fase della porta, in giri": "phase of the gate, in turns",
+ "volte che si ripete la porta": "times the gate is repeated",
+ "gira prima di un quarto indietro": "first turn back by a quarter",
+ "angolo della lancetta": "angle of the hand",
+ "probabilità di leggere 0": "probability of reading 0",
+ "zeri su {0} esecuzioni": "zeros in {0} runs",
+ "altre fasi con la stessa probabilità": "other phases with the same probability",
+ "dopo una porta": "after one gate",
+ "dopo {0} porte": "after {0} gates",
+ "probabilità di 0, secondo la fase": "probability of 0, against the phase",
+ "La stessa probabilità viene da due fasi diverse, una per ogni verso di rotazione.": "The same probability comes from two different phases, one for each direction of rotation.",
+ "Con {0} porte una piccola differenza di fase si vede {1} volte meglio, ma le fasi compatibili si moltiplicano.": "With {0} gates a small difference of phase is seen {1} times better, but the compatible phases multiply.",
+ "tacca destra": null,
+ "spezzata uno": null
+}

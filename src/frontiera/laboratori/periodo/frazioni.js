@@ -29,13 +29,15 @@ export function apri(q) {
             const { n, base } = conf,
                 { r } = daPeriodo(n, base),
                 C = candidatoDa(y, Q, n, base),
+                // il denominatore 1 compare con le letture vicine a 0 e a Q, e va bene per qualunque periodo
+                trovato = C.q > 1 ? C.multiplo : null,
                 scelta = C.righe.indexOf(C.scelta),
                 F = new Piano([0, 1], [0, 1], { alto: 40, basso: 92, sinistra: 24, destra: 436 });
             q.conti([
                 ['y diviso Q', `${y}/${Q}, cioè ${numero(y / Q, 4)}`],
                 ['frazione scelta', `${C.scelta.p}/${C.q}`],
                 [`${base} elevato a ${C.q}, resto diviso ${n}`, String(C.vero ? 1 : 'diverso da 1')],
-                ['periodo trovato', C.multiplo ? String(C.multiplo) : 'non ancora']
+                ['periodo trovato', trovato ? String(trovato) : 'non ancora']
             ]);
             tavola.replaceChildren(
                 tabellina(
@@ -67,14 +69,15 @@ export function apri(q) {
                     sv('text', { x: F.X(y / Q), y: 112, class: 'tacca nome-due' }, 'y/Q')
                 ],
                 alto: 124,
-                bene: Boolean(C.multiplo),
-                frase: C.vero
-                    ? `La frazione ${C.scelta.p}/${C.q} dà il periodo: ${C.q}.`
-                    : C.multiplo
-                      ? `Il denominatore ${C.q} è solo un divisore del periodo: provando i suoi multipli si arriva a ${C.multiplo}.`
-                      : y === 0
-                        ? 'La lettura 0 non dice nulla sul periodo: si ripete.'
-                        : 'Da questa lettura il periodo non esce: è lontana dalle frazioni giuste, e si ripete.'
+                bene: Boolean(trovato),
+                frase:
+                    C.q === 1
+                        ? 'Il denominatore 1 non dice nulla sul periodo: la lettura è accanto a 0, e si ripete.'
+                        : C.vero
+                          ? `La frazione ${C.scelta.p}/${C.q} dà il periodo: ${C.q}.`
+                          : trovato
+                            ? `Il denominatore ${C.q} è solo un divisore del periodo: provando i suoi multipli si arriva a ${trovato}.`
+                            : 'Da questa lettura il periodo non esce: è lontana dalle frazioni giuste, e si ripete.'
             };
         },
         riparti() {

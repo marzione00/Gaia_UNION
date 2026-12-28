@@ -1,0 +1,21 @@
+{
+ "Fase: letture attorno al valore vero": "Phase: readings around the true value",
+ "fase, in giri": "phase, in turns",
+ "qubit di controllo": "control qubits",
+ "lettura più probabile": "most likely reading",
+ "{0} su {1}, cioè {2}": "{0} out of {1}, that is {2}",
+ "la sua probabilità": "its probability",
+ "entro un posto dalla fase vera": "within one place of the true phase",
+ "volte che la porta agisce": "times the gate acts",
+ "probabilità di ogni lettura": "probability of each reading",
+ "la fase vera": "the true phase",
+ "La fase si scrive esattamente con queste cifre: la lettura è certa.": "The phase is written exactly with these digits: the reading is certain.",
+ "La fase cade fra due posti: la lettura più vicina esce il {0} delle volte, mai meno del 40%.": "The phase falls between two places: the nearest reading comes out {0} of the time, never less than 40%.",
+ "tacca sinistra": null,
+ "limite-q vera": null,
+ "tacca {0}": null,
+ "uno": null,
+ "zero": null,
+ "destra": null,
+ "sinistra": null
+}

@@ -1,0 +1,21 @@
+{
+ "Oracolo: un numero segreto": "Oracle: a secret number",
+ "la tua domanda x": "your question x",
+ "Chiedi": "Ask",
+ "Una domanda quantistica": "One quantum question",
+ "Un altro segreto": "Another secret",
+ "apri la scatola": "open the box",
+ "rovescia i CNOT": "reverse the CNOTs",
+ "domande ordinarie": "ordinary questions",
+ "numeri ancora possibili": "numbers still possible",
+ "lettura dopo una domanda quantistica": "reading after one quantum question",
+ "la scatola": "the box",
+ "x, risposta": "x, answer",
+ "Con i CNOT rovesciati si vede perché basta una domanda: l’uscita, a 1, copia il segreto sui fili.": "With the CNOTs reversed we see why one question is enough: the output, at 1, copies the secret onto the wires.",
+ "Una domanda, e i quattro qubit dicono {0}: è il segreto.": "One question, and the four qubits say {0}: it is the secret.",
+ "Le tue {0} domande lasciano un numero solo: {1}.": "Your {0} questions leave a single number: {1}.",
+ "Ogni risposta dice se i bit accesi in comune fra x e il segreto sono pari o dispari.": "Each answer says whether the bits that x and the secret both have on are even or odd in number.",
+ "tacca nome-due": null,
+ "tacca sinistra": null,
+ "tacca sinistra cifre-q": null
+}

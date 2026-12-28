@@ -1,0 +1,19 @@
+{
+ "Periodo: quanto costa una chiave": "Period: how much a key costs",
+ "lunghezza della chiave, in bit": "length of the key, in bits",
+ "porte Toffoli al secondo": "Toffoli gates per second",
+ "qubit logici": "logical qubits",
+ "porte Toffoli": "Toffoli gates",
+ "durata, una Toffoli dopo l’altra": "duration, one Toffoli after the other",
+ "metodo ordinario, anni di un processore": "ordinary method, years of one processor",
+ "anni di lavoro, secondo i bit della chiave": "years of work, against the bits of the key",
+ "metodo ordinario": "ordinary method",
+ "periodo quantistico": "quantum period",
+ "Raddoppiando i bit il lavoro quantistico cresce circa otto volte, quello ordinario {0} volte.": "Doubling the bits the quantum work grows about eight times, the ordinary one {0} times.",
+ "tacca sinistra": null,
+ "tacca destra": null,
+ "spezzata uno": null,
+ "spezzata due": null,
+ "tacca destra nome-uno": null,
+ "tacca destra nome-due": null
+}

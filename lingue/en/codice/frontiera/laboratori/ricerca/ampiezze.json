@@ -1,0 +1,20 @@
+{
+ "Ricerca: ribaltarsi attorno alla media": "Search: flipping about the mean",
+ "Mezzi passi": "Half steps",
+ "passi completi": "complete steps",
+ "media delle ampiezze": "average of the amplitudes",
+ "probabilità di leggere una soluzione": "probability of reading a solution",
+ "passi consigliati": "recommended steps",
+ "la media prima di ribaltarsi": "the average before the flip",
+ "ampiezza di ogni caso": "amplitude of each case",
+ "Tutte le ampiezze sono uguali: per ora ogni caso vale quanto gli altri.": "All the amplitudes are equal: for now each case is worth as much as the others.",
+ "La scatola ha cambiato segno alle soluzioni. Le probabilità sono rimaste uguali, la media è scesa.": "The box has changed the sign of the solutions. The probabilities have stayed the same, the average has fallen.",
+ "Ribaltandosi attorno alla media quasi tutta l’ampiezza è finita sulle soluzioni: è il momento di leggere.": "By flipping about the mean almost all the amplitude has ended up on the solutions: it is time to read.",
+ "Un passo di troppo: le soluzioni hanno cominciato a perdere ampiezza.": "One step too many: the solutions have started to lose amplitude.",
+ "Ogni colonna si è ribaltata attorno alla media: le soluzioni salgono, le altre scendono.": "Each column has flipped about the mean: the solutions rise, the others fall.",
+ "limite-q due": null,
+ "tacca destra nome-due": null,
+ "tacca sinistra": null,
+ "uno": null,
+ "zero": null
+}
