@@ -1,0 +1,323 @@
+unit: universalita-e-compilazione-3
+titolo: Lo stesso con meno porte ¦ The same with fewer gates
+sottotitolo: Le regole per accorciare un circuito e per portarlo su una macchina vera ¦ The rules to shorten a circuit and to bring it onto a real machine
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Otto porte che ne valgono una ¦ Eight gates worth one
+Un programma produce questa fila su due qubit: $H_0$, $\mathrm{CNOT}_{10}$, $H_0$, $T_1$, $\mathrm{CZ}$, $T_1$, $H_1$, $H_1$. Ogni porta a due qubit sbaglia una volta su duecento. Prima di mandarla alla macchina, puoi scriverla in modo più corto? Quanto più corto?
+@ A program produces this row on two qubits: $H_0$, $\mathrm{CNOT}_{10}$, $H_0$, $T_1$, $\mathrm{CZ}$, $T_1$, $H_1$, $H_1$. Every two-qubit gate errs once in two hundred. Before sending it to the machine, can you write it in a shorter way? How much shorter?
+:::
+Una porta sola, $S$ sul qubit $1$. Nessuna porta a due qubit. Chi scrive programmi ragiona per blocchi, e fra un blocco e l'altro restano porte che si annullano. Su un calcolatore ordinario qualche istruzione inutile costa tempo; qui ogni porta in più è un'occasione di errore, e nessuna memoria la corregge.
+@ A single gate, $S$ on qubit $1$. No two-qubit gate. Whoever writes programs thinks in blocks, and between one block and the next there remain gates that cancel. On an ordinary computer a few useless instructions cost time; here every extra gate is an occasion for error, and no memory corrects it.
+
+# idea
+::: idea Riordinare per far incontrare ¦ Reordering to bring together
+In una fila di persone ci sono coppie che, se stessero vicine, uscirebbero insieme dalla fila. Fra loro c'è qualcuno in mezzo. Alcuni si lasciano scavalcare volentieri, altri no. Accorciare un circuito è lo stesso gioco: si cercano porte che si annullano o si fondono, e si guarda se quelle in mezzo si lasciano **scavalcare**.
+@ In a line of people there are pairs who, if they stood next to each other, would leave the line together. Between them there is someone. Some gladly let others pass, some do not. Shortening a circuit is the same game: one looks for gates that cancel or merge, and checks whether those in between can be **passed**.
+:::
+Due porte si lasciano scavalcare quando agiscono su qubit diversi, oppure quando, sul qubit in comune, girano attorno allo **stesso asse**.
+@ Two gates let each other pass when they act on different qubits, or when, on the qubit they share, they turn about the **same axis**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In una fila le persone restano le stesse. Una porta che ne attraversa un'altra a volte cambia: una $X$ sul controllo passa un CNOT e ne esce con una $X$ in più sul bersaglio.
+@ In a line people stay the same. A gate that crosses another sometimes changes: an $X$ on the control passes a CNOT and comes out with an extra $X$ on the target.
+- Una fila più corta è sempre migliore. Un circuito può avere meno porte e durare di più, se le porte rimaste devono aspettarsi a vicenda.
+@ A shorter line is always better. A circuit can have fewer gates and last longer, if the remaining gates have to wait for each other.
+
+# esperimento
+Nel laboratorio il circuito di partenza sta in alto, quello attuale in basso. A ogni passo si accendono le porte coinvolte nella mossa successiva.
+@ In the laboratory the starting circuit is at the top, the current one at the bottom. At each step the gates involved in the next move light up.
+::: previsione Due T lontane ¦ Two distant T
+Fra le due $T$ sul qubit $1$ c'è una CZ. Che cosa si può fare?
+@ Between the two $T$ on qubit $1$ there is a CZ. What can be done?
+( ) Nulla: la CZ le tiene separate.
+@ Nothing: the CZ keeps them apart.
+(x) Accostarle attraverso la CZ e fonderle in una $S$.
+@ Bring them together through the CZ and merge them into an $S$.
+( ) Annullarle fra loro.
+@ Cancel them with each other.
+( ) Spostarle sul qubit $0$.
+@ Move them to qubit $0$.
+>>> esito
+$T$ e la CZ girano entrambe attorno all'asse $z$, e quindi si lasciano scavalcare. Due $T$ vicine fanno $S$. Dopo questa mossa le due $H$ finali si toccano e spariscono, le prime tre porte diventano una CZ, e due CZ si annullano.
+@ $T$ and the CZ both turn about the $z$ axis, and so they let each other pass. Two adjacent $T$ make $S$. After this move the two final $H$ touch and disappear, the first three gates become a CZ, and two CZ cancel.
+:::
+::: laboratorio officina
+{"vista":"riscrivi","scelte":[{"nome":"le otto porte del problema","qubit":2,"porte":"H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1"},{"nome":"lo scambio con le CZ","qubit":2,"porte":"H 0; CZ 1 0; H 0; H 1; CZ 1 0; H 1; H 0; CZ 1 0; H 0"},{"nome":"dodici porte","qubit":2,"porte":"H 1; CNOT 1 0; H 1; H 0; S 1; CNOT 0 1; CNOT 0 1; H 0; H 1; X 1; H 1; Sdg 1"}]}
+---
+Avanza una mossa alla volta e nomina la regola prima di leggerla. Poi scegli «dodici porte»: quante ne restano? Riesci a immaginare un circuito più corto ancora, che le regole del laboratorio non trovano?
+@ Advance one move at a time and name the rule before reading it. Then choose “twelve gates”: how many are left? Can you imagine an even shorter circuit, which the rules of the laboratory do not find?
+:::
+Le regole sono poche e locali, e guardano due o tre porte per volta. Trovare il circuito più corto in assoluto è un problema molto più difficile, e in pratica ci si accontenta di uno corto.
+@ The rules are few and local, and look at two or three gates at a time. Finding the shortest circuit of all is a much harder problem, and in practice one is content with a short one.
+
+# formalismo
+Due circuiti sono **uguali** se danno la stessa uscita per ogni ingresso, a meno di una fase comune. Ogni regola sostituisce un pezzo con uno uguale.
+@ Two circuits are **equal** if they give the same output for every input, up to a common phase. Every rule replaces a piece with an equal one.
+= | ⟦Regola¦Rule⟧ | ⟦Esempi¦Examples⟧ |
+= |---|---|
+= | ⟦si annullano¦they cancel⟧ | $HH$, $XX$, $ZZ$, $TT^\dagger$, $\mathrm{CNOT}\,\mathrm{CNOT}$ |
+= | ⟦si fondono¦they merge⟧ | $TT=S$, $SS=Z$, $R_z(\alpha)R_z(\beta)=R_z(\alpha+\beta)$ |
+= | ⟦cambiano nome¦they change name⟧ | $HXH=Z$, $HZH=X$, ⟦$H$ intorno al bersaglio di un CNOT: CZ¦$H$ around the target of a CNOT: CZ⟧ |
+= | ⟦si scavalcano¦they pass each other⟧ | ⟦porte sullo stesso asse, porte su qubit diversi¦gates about the same axis, gates on different qubits⟧ |
+Il CNOT ha un asse per ogni filo: $z$ sul controllo e $x$ sul bersaglio.
+@ The CNOT has an axis for each wire: $z$ on the control and $x$ on the target.
+::: lettura Chi passa attraverso un CNOT ¦ Who passes through a CNOT
+{{fig:chipassaattraverso}}
+---
+$$\mathrm{CNOT}_{10}\;\parte{z}{T_1}=\parte{z}{T_1}\;\mathrm{CNOT}_{10}\qquad\mathrm{CNOT}_{10}\;\parte{x}{X_0}=\parte{x}{X_0}\;\mathrm{CNOT}_{10}$$
+[z] $T_1$ : sul controllo passano le porte attorno a $z$: $Z$, $S$, $T$, $R_z$, $P$
+@ on the control the gates about $z$ pass: $Z$, $S$, $T$, $R_z$, $P$
+[x] $X_0$ : sul bersaglio passano le porte attorno a $x$: $X$, $\sqrt X$, $R_x$
+@ on the target the gates about $x$ pass: $X$, $\sqrt X$, $R_x$
+[n] $H$ : una porta attorno a un altro asse resta bloccata
+@ a gate about another axis stays blocked
+:::
+**Due misure.** Il numero di porte a due qubit dice quanto si rischia. La **profondità**, cioè il numero di colonne quando si eseguono insieme le porte indipendenti, dice quanto si aspetta. Se ogni porta doppia riesce con probabilità $1-e$, un circuito con $g$ porte doppie riesce con probabilità circa $(1-e)^g$. Con $e=0{,}5\%$ e $100$ porte si ha il $61\%$, con $300$ il $22\%$.
+@ **Two measures.** The number of two-qubit gates says how much is at risk. The **depth**, that is the number of columns when independent gates are run together, says how long one waits. If every two-qubit gate succeeds with probability $1-e$, a circuit with $g$ two-qubit gates succeeds with probability about $(1-e)^g$. With $e=0.5\%$ and $100$ gates this is $61\%$, with $300$ it is $22\%$.
+**La mappa.** In molte macchine un qubit parla soltanto con i vicini. Per un CNOT fra due qubit lontani si inseriscono **scambi**, che costano tre CNOT ciascuno. Il lavoro si divide in fasi, come in un [compilatore](unit:compilatori-3) ordinario.
+@ **The map.** In many machines a qubit talks only to its neighbours. For a CNOT between two distant qubits one inserts **swaps**, which cost three CNOTs each. The work is divided into stages, as in an ordinary [compiler](unit:compilatori-3).
+= 1. ⟦**Tradurre** le porte del programma in quelle della macchina.¦**Translate** the gates of the program into those of the machine.⟧
+= 2. ⟦**Collocare** i qubit del programma sui posti della macchina.¦**Place** the qubits of the program on the sites of the machine.⟧
+= 3. ⟦**Instradare**, aggiungendo gli scambi che mancano.¦**Route**, adding the missing swaps.⟧
+= 4. ⟦**Accorciare**, con le regole di questa lezione, e ricominciare se conviene.¦**Shorten**, with the rules of this lesson, and start again if it pays.⟧
+::: laboratorio officina
+{"vista":"mappa","mappa":"linea","scelte":[{"nome":"tre coppie lontane","porte":"H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1"},{"nome":"uno verso tutti","porte":"H 0; CNOT 0 1; CNOT 0 2; CNOT 0 3"},{"nome":"una catena","porte":"H 3; CNOT 3 2; CNOT 2 1; CNOT 1 0"}]}
+---
+I numeri nei cerchi dicono quale qubit del programma si trova in ogni posto. Per ciascuno dei tre circuiti cerca la macchina più adatta. «Uno verso tutti» e «una catena» preparano lo stesso stato: quale scriveresti per una macchina in linea?
+@ The numbers in the circles say which qubit of the program is in each site. For each of the three circuits look for the most suitable machine. “One to all” and “a chain” prepare the same state: which would you write for a machine in a line?
+:::
+::: approfondimento Come si controlla che nulla sia cambiato ¦ How to check that nothing has changed
+Con pochi qubit si confrontano le uscite su tutte le configurazioni, fasi comprese. Con cinquanta qubit le configurazioni sono un milione di miliardi. Si esegue allora il circuito vecchio e poi il **contrario** del nuovo: se sono uguali ogni stato torna alla partenza. Bastano pochi stati scelti a caso per scoprire quasi sempre una differenza, e gli strumenti seri aggiungono una dimostrazione, regola per regola.
+@ With few qubits one compares the outputs on all configurations, phases included. With fifty qubits the configurations are a million billion. So one runs the old circuit and then the **inverse** of the new one: if they are equal every state returns to the start. A few states chosen at random are enough to discover a difference almost always, and serious tools add a proof, rule by rule.
+:::
+
+# dimostrazione
+**Che cosa passa attraverso un CNOT.** Nella lezione su [chi comanda chi](unit:porte-a-piu-qubit-2) il CNOT è scritto come $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. Contiene soltanto $Z_1$ e $X_0$. Una porta $R_z$ sul qubit $1$ è una combinazione di $I$ e $Z_1$, che si scambia con ogni termine; una $R_x$ sul qubit $0$ è una combinazione di $I$ e $X_0$, e si scambia anch'essa. $\square$
+@ **What passes through a CNOT.** In the lesson on [who controls whom](unit:porte-a-piu-qubit-2) the CNOT is written as $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. It contains only $Z_1$ and $X_0$. A gate $R_z$ on qubit $1$ is a combination of $I$ and $Z_1$, which commutes with every term; an $R_x$ on qubit $0$ is a combination of $I$ and $X_0$, and commutes too. $\square$
+**Che cosa succede a una X sul controllo.** $X_1$ si scambia con $X_0$ e cambia segno a $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. La parentesi vale $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, perché $X_0^2=I$. Quindi $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: la porta passa, e ne porta con sé una seconda. $\square$
+@ **What happens to an X on the control.** $X_1$ commutes with $X_0$ and changes the sign of $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. The bracket equals $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, because $X_0^2=I$. So $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: the gate passes, and carries a second one with it. $\square$
+**Il conto degli scambi.** In linea, un CNOT fra qubit distanti $d$ posti richiede $d-1$ scambi per avvicinarli. Uno scambio seguito da un CNOT fra gli stessi due posti si accorcia: $\mathrm{CNOT}\,\mathrm{CNOT}=I$ toglie due delle quattro porte, e ne restano due. $\square$
+@ **The count of swaps.** In a line, a CNOT between qubits $d$ sites apart requires $d-1$ swaps to bring them together. A swap followed by a CNOT between the same two sites can be shortened: $\mathrm{CNOT}\,\mathrm{CNOT}=I$ removes two of the four gates, and two are left. $\square$
+
+# esempi
+::: esempio Le otto porte, una mossa alla volta ¦ The eight gates, one move at a time
+Riduci $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
+@ Reduce $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
+**Le T.** La seconda scavalca la CZ e si fonde con la prima: $S_1$. Restano sette porte.
+@ **The T.** The second passes the CZ and merges with the first: $S_1$. Seven gates are left.
+**Le H in fondo.** Si annullano: cinque.
+@ **The H at the end.** They cancel: five.
+**Le prime tre.** $H_0\,\mathrm{CNOT}_{10}\,H_0=\mathrm{CZ}$: tre porte, cioè $\mathrm{CZ}$, $S_1$, $\mathrm{CZ}$.
+@ **The first three.** $H_0\,\mathrm{CNOT}_{10}\,H_0=\mathrm{CZ}$: three gates, that is $\mathrm{CZ}$, $S_1$, $\mathrm{CZ}$.
+**Le CZ.** $S_1$ si lascia scavalcare, e le due CZ si annullano: resta $S_1$.
+@ **The CZ.** $S_1$ lets them pass, and the two CZ cancel: $S_1$ is left.
+**La lettura.** Le due porte doppie erano sparse fra le altre, e nessuna delle due sembrava inutile. Il risultato si vede solo dopo due mosse che, da sole, guadagnano poco.
+@ **The reading.** The two two-qubit gates were scattered among the others, and neither looked useless. The result shows only after two moves which, by themselves, gain little.
+:::
+::: esempio Lo stesso stato, due circuiti ¦ The same state, two circuits
+Per preparare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ su otto qubit si può usare una catena di CNOT, oppure raddoppiare ogni volta i qubit raggiunti. Confronta porte e profondità.
+@ To prepare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ on eight qubits one can use a chain of CNOTs, or double at each step the qubits reached. Compare gates and depth.
+**La catena.** $7$ CNOT, ognuno aspetta il precedente: profondità $7$, più la $H$.
+@ **The chain.** $7$ CNOTs, each waits for the previous one: depth $7$, plus the $H$.
+**Il raddoppio.** Un CNOT porta a due qubit, due CNOT insieme a quattro, quattro insieme a otto: ancora $7$ CNOT, profondità $3$.
+@ **The doubling.** One CNOT leads to two qubits, two CNOTs together to four, four together to eight: again $7$ CNOTs, depth $3$.
+**La lettura.** Le porte sono le stesse, il tempo è meno della metà. Il secondo circuito però usa qubit lontani: su una macchina in linea gli scambi mangiano il guadagno.
+@ **The reading.** The gates are the same, the time is less than half. The second circuit, however, uses distant qubits: on a machine in a line the swaps eat up the gain.
+:::
+::: esempio Quanto vale accorciare ¦ What shortening is worth
+Un circuito con $60$ porte doppie, ciascuna con errore dello $0{,}5\%$, viene ridotto a $40$. Di quanto cresce la probabilità di riuscire? E quante esecuzioni si risparmiano per avere $1000$ risultati buoni?
+@ A circuit with $60$ two-qubit gates, each with an error of $0.5\%$, is reduced to $40$. By how much does the probability of success grow? And how many runs are saved to get $1000$ good results?
+**Le probabilità.** $0{,}995^{60}\approx74\%$ e $0{,}995^{40}\approx82\%$.
+@ **The probabilities.** $0.995^{60}\approx74\%$ and $0.995^{40}\approx82\%$.
+**Le esecuzioni.** $\tfrac{1000}{0{,}740}\approx1351$ contro $\tfrac{1000}{0{,}818}\approx1222$.
+@ **The runs.** $\tfrac{1000}{0.740}\approx1351$ against $\tfrac{1000}{0.818}\approx1222$.
+**La lettura.** Con pochi errori il guadagno è modesto. Con $300$ porte ridotte a $200$ la probabilità passa dal $22\%$ al $37\%$, e le esecuzioni quasi si dimezzano.
+@ **The reading.** With few errors the gain is modest. With $300$ gates reduced to $200$ the probability goes from $22\%$ to $37\%$, and the runs are almost halved.
+:::
+```python Un piccolo ottimizzatore, con la prova che non cambia nulla ¦ A small optimiser, with proof that nothing changes
+from cmath import exp, pi
+
+# ⟦una porta: nome, fili (per cx: controllo e bersaglio), numero di T per le fasi¦a gate: name, wires (for cx: control and target), number of T for phases⟧
+⟦partenza¦start⟧ = [("cx", (1, 0), 0), ("p", (1,), 1), ("x", (0,), 0), ("cx", (1, 0), 0), ("h", (0,), 0),
+            ("p", (1,), 1), ("h", (0,), 0), ("x", (0,), 0), ("p", (1,), 2)]
+
+def ⟦asse¦axis⟧(g, q):
+    return {"p": "z", "x": "x", "h": "h"}.get(g[0]) or ("z" if g[1][0] == q else "x")
+
+def ⟦passa¦passes⟧(a, b):
+    return all(⟦asse¦axis⟧(a, q) == ⟦asse¦axis⟧(b, q) != "h" for q in a[1] if q in b[1])
+
+def ⟦accorcia¦shorten⟧(l):
+    for i, a in enumerate(l):
+        for j in range(i + 1, len(l)):
+            b = l[j]
+            if a[:2] == b[:2]:                               # ⟦stessa porta, stessi fili¦same gate, same wires⟧
+                k = (a[2] + b[2]) % 8
+                ⟦nuova¦new⟧ = [("p", a[1], k)] if a[0] == "p" and k else []
+                return l[:i] + ⟦nuova¦new⟧ + l[i + 1:j] + l[j + 1:]
+            if not ⟦passa¦passes⟧(a, b):
+                break
+    return None
+
+def ⟦esegui¦run⟧(l, x):
+    s = [0j] * 4
+    s[x] = 1
+    for ⟦nome¦name⟧, q, k in l:
+        if ⟦nome¦name⟧ == "cx":
+            s = [s[i ^ (((i >> q[0]) & 1) << q[1])] for i in range(4)]
+        elif ⟦nome¦name⟧ == "p":
+            s = [v * (exp(1j * pi * k / 4) if (i >> q[0]) & 1 else 1) for i, v in enumerate(s)]
+        else:
+            b = 1 << q[0]
+            s = [s[i ^ b] if ⟦nome¦name⟧ == "x" else (s[i & ~b] + (-1 if i & b else 1) * s[i | b]) / 2 ** 0.5 for i in range(4)]
+    return s
+
+⟦circuito¦circuit⟧ = ⟦partenza¦start⟧
+while ⟦altro¦shorter⟧ := ⟦accorcia¦shorten⟧(⟦circuito¦circuit⟧):
+    ⟦circuito¦circuit⟧ = ⟦altro¦shorter⟧
+    print(len(⟦circuito¦circuit⟧), " ".join(n + (str(k) if n == "p" else "") + "".join(map(str, q)) for n, q, k in ⟦circuito¦circuit⟧))
+⟦scarto¦gap⟧ = max(abs(a - b) for x in range(4) for a, b in zip(⟦esegui¦run⟧(⟦partenza¦start⟧, x), ⟦esegui¦run⟧(⟦circuito¦circuit⟧, x)))
+print("⟦differenza massima fra le uscite:¦largest difference between the outputs:⟧", round(⟦scarto¦gap⟧, 12))
+>>> uscita
+7 p11 x0 h0 p11 h0 x0 p21
+6 p21 x0 h0 h0 x0 p21
+5 p41 x0 h0 h0 x0
+3 p41 x0 x0
+1 p41
+⟦differenza massima fra le uscite: 0.0¦largest difference between the outputs: 0.0⟧
+```
+Ogni riga è il circuito dopo una mossa, preceduto dal numero di porte. «p» è una fase con il numero di $T$ che contiene, seguito dal qubit. Nove porte diventano una sola, che contiene quattro $T$ ed è quindi $Z$ sul qubit $1$. L'ultima riga controlla che le uscite siano rimaste le stesse, fasi comprese.
+@ Each line is the circuit after a move, preceded by the number of gates. “p” is a phase with the number of $T$ it contains, followed by the qubit. Nine gates become a single one, which contains four $T$ and so is $Z$ on qubit $1$. The last line checks that the outputs have stayed the same, phases included.
+
+# errori
+::: errore Scavalcare guardando solo i fili ¦ Passing by looking only at the wires
+$T$ passa sul controllo di un CNOT e resta bloccata sul bersaglio. Conta l'asse su cui agisce l'altra porta, filo per filo.
+@ $T$ passes on the control of a CNOT and is blocked on the target. What counts is the axis on which the other gate acts, wire by wire.
+:::
+::: errore Contare tutte le porte allo stesso modo ¦ Counting all gates in the same way
+Dieci giri attorno a $z$ possono costare zero, un CNOT costa molto. Un circuito con più porte in totale e meno porte doppie è quasi sempre migliore.
+@ Ten turns about $z$ can cost nothing, a CNOT costs a lot. A circuit with more gates in total and fewer two-qubit gates is almost always better.
+:::
+::: errore Dimenticare dove sono finiti i qubit ¦ Forgetting where the qubits ended up
+Dopo gli scambi il qubit $3$ può trovarsi nel posto $1$. Chi legge il posto $3$ legge un altro qubit. Gli strumenti tengono un elenco aggiornato, e chi compila a mano deve fare altrettanto.
+@ After the swaps qubit $3$ may be in site $1$. Whoever reads site $3$ reads another qubit. Tools keep an updated list, and whoever compiles by hand must do the same.
+:::
+
+# esercizi
+::: esercizio Sei porte ¦ Six gates [base]
+Accorcia $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
+@ Shorten $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
+>>> soluzione
+**Le X.** Fra loro c'è una porta sull'altro qubit: si annullano.
+@ **The X.** Between them there is a gate on the other qubit: they cancel.
+---
+**I CNOT.** Fra loro resta $S_1$, che sta sul controllo e si lascia scavalcare: si annullano.
+@ **The CNOTs.** Between them $S_1$ is left, which is on the control and lets them pass: they cancel.
+---
+**Il resto.** $S_1S_1=Z_1$: una porta.
+@ **The rest.** $S_1S_1=Z_1$: one gate.
+:::
+::: esercizio Passa o non passa? ¦ Does it pass? [base]
+Quali di queste porte si lasciano scavalcare da $\mathrm{CNOT}_{10}$? $Z_1$, $Z_0$, $\sqrt X_0$, $H_1$, $\mathrm{CNOT}_{12}$, $\mathrm{CNOT}_{21}$.
+@ Which of these gates let $\mathrm{CNOT}_{10}$ pass? $Z_1$, $Z_0$, $\sqrt X_0$, $H_1$, $\mathrm{CNOT}_{12}$, $\mathrm{CNOT}_{21}$.
+>>> soluzione
+**Sì.** $Z_1$, sul controllo attorno a $z$; $\sqrt X_0$, sul bersaglio attorno a $x$; $\mathrm{CNOT}_{12}$, che ha lo stesso controllo.
+@ **Yes.** $Z_1$, on the control about $z$; $\sqrt X_0$, on the target about $x$; $\mathrm{CNOT}_{12}$, which has the same control.
+---
+**No.** $Z_0$, sul bersaglio attorno a $z$; $H_1$; $\mathrm{CNOT}_{21}$, il cui bersaglio è il controllo dell'altro.
+@ **No.** $Z_0$, on the target about $z$; $H_1$; $\mathrm{CNOT}_{21}$, whose target is the control of the other.
+:::
+::: esercizio Uno scambio che costa meno ¦ A swap that costs less [medio]
+Il circuito contiene $\mathrm{SWAP}$ fra i qubit $1$ e $0$ e subito dopo $\mathrm{CNOT}_{10}$. Quanti CNOT servono davvero? Scrivi il risultato e controllalo su $\ket{01}$.
+@ The circuit contains $\mathrm{SWAP}$ between qubits $1$ and $0$ and right after it $\mathrm{CNOT}_{10}$. How many CNOTs are really needed? Write the result and check it on $\ket{01}$.
+>>> soluzione
+**Lo scambio.** Si può scrivere $\mathrm{CNOT}_{10}$, $\mathrm{CNOT}_{01}$, $\mathrm{CNOT}_{10}$, nell'ordine di esecuzione. L'ultimo si annulla con quello che segue.
+@ **The swap.** It can be written $\mathrm{CNOT}_{10}$, $\mathrm{CNOT}_{01}$, $\mathrm{CNOT}_{10}$, in order of execution. The last one cancels with the one that follows.
+---
+**Il risultato.** $\mathrm{CNOT}_{10}$ e poi $\mathrm{CNOT}_{01}$: due.
+@ **The result.** $\mathrm{CNOT}_{10}$ and then $\mathrm{CNOT}_{01}$: two.
+---
+**La prova.** Con lo scambio: $01\to10\to11$. Con i due CNOT: $01\to01\to11$.
+@ **The test.** With the swap: $01\to10\to11$. With the two CNOTs: $01\to01\to11$.
+:::
+::: esercizio Scegliere i posti ¦ Choosing the sites [medio]
+Un circuito contiene CNOT fra le coppie $a$–$b$, $b$–$c$, $b$–$d$, una volta ciascuna. La macchina ha quattro posti in linea. Come disponi i qubit per usare meno scambi? E se la macchina fosse a stella?
+@ A circuit contains CNOTs between the pairs $a$–$b$, $b$–$c$, $b$–$d$, once each. The machine has four sites in a line. How do you arrange the qubits to use the fewest swaps? And if the machine were a star?
+>>> soluzione
+**In linea.** $b$ ha tre compagni e in linea al più due vicini. Con l'ordine $a\,b\,c\,d$ le prime due coppie sono vicine, e per $b$–$d$ basta uno scambio.
+@ **In a line.** $b$ has three partners and in a line at most two neighbours. With the order $a\,b\,c\,d$ the first two pairs are adjacent, and for $b$–$d$ one swap is enough.
+---
+**A stella.** $b$ al centro: nessuno scambio. La collocazione iniziale può valere più di tutte le regole messe insieme.
+@ **In a star.** $b$ at the centre: no swap. The initial placement can be worth more than all the rules together.
+:::
+::: esercizio Attraversare con una sorpresa ¦ Crossing with a surprise [avanzato]
+Usa $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ e la regola simile per $Z_0$ per spostare in fondo tutte le porte $X$ e $Z$ del circuito $X_1,\ \mathrm{CNOT}_{10},\ Z_0,\ H_0,\ \mathrm{CNOT}_{10}$. Perché è comodo avere tutte le $X$ e le $Z$ alla fine, se subito dopo si misura?
+@ Use $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ and the similar rule for $Z_0$ to move to the end all the $X$ and $Z$ gates of the circuit $X_1,\ \mathrm{CNOT}_{10},\ Z_0,\ H_0,\ \mathrm{CNOT}_{10}$. Why is it convenient to have all the $X$ and $Z$ at the end, if a measurement follows at once?
+>>> soluzione
+**Il primo CNOT.** $X_1$ lo attraversa e diventa $X_1X_0$. Il circuito è $\mathrm{CNOT}_{10}$, poi $X_1$, $X_0$, $Z_0$, $H_0$, $\mathrm{CNOT}_{10}$.
+@ **The first CNOT.** $X_1$ crosses it and becomes $X_1X_0$. The circuit is $\mathrm{CNOT}_{10}$, then $X_1$, $X_0$, $Z_0$, $H_0$, $\mathrm{CNOT}_{10}$.
+---
+**La H.** $X_0Z_0$ attraversa $H_0$ scambiando i nomi: $Z_0X_0$, a meno di un segno.
+@ **The H.** $X_0Z_0$ crosses $H_0$ swapping names: $Z_0X_0$, up to a sign.
+---
+**Il secondo CNOT.** $X_1$ diventa $X_1X_0$, $Z_0$ diventa $Z_1Z_0$, $X_0$ resta. In tutto $X_1\,X_0X_0\,Z_1Z_0=X_1Z_1Z_0$, a meno di un segno.
+@ **The second CNOT.** $X_1$ becomes $X_1X_0$, $Z_0$ becomes $Z_1Z_0$, $X_0$ stays. In all $X_1\,X_0X_0\,Z_1Z_0=X_1Z_1Z_0$, up to a sign.
+---
+**Prima di una misura.** Le $Z$ non cambiano le probabilità e si tolgono. La $X_1$ rovescia l'esito del qubit $1$, e si può rovesciare su carta. Il circuito da eseguire resta $\mathrm{CNOT}_{10}$, $H_0$, $\mathrm{CNOT}_{10}$.
+@ **Before a measurement.** The $Z$ do not change the probabilities and are removed. The $X_1$ flips the outcome of qubit $1$, and it can be flipped on paper. The circuit to run is just $\mathrm{CNOT}_{10}$, $H_0$, $\mathrm{CNOT}_{10}$.
+:::
+
+# domande
+::: domanda Meno porte, più tempo ¦ Fewer gates, more time
+Un circuito passa da $10$ a $8$ porte, e la sua profondità cresce da $4$ a $7$. Quando può convenire quello vecchio?
+@ A circuit goes from $10$ to $8$ gates, and its depth grows from $4$ to $7$. When can the old one be preferable?
+( ) Mai: meno porte sono sempre meglio. | I qubit che aspettano perdono il loro stato.
+@ Never: fewer gates are always better. | Qubits that wait lose their state.
+( ) Quando le porte sbagliano molto. | In quel caso conviene averne meno.
+@ When the gates err a lot. | In that case it is better to have fewer.
+(x) Quando i qubit perdono in fretta il loro stato, e le porte sbagliano poco. | L'attesa pesa allora più delle porte.
+@ When the qubits lose their state quickly, and the gates err little. | The waiting then weighs more than the gates.
+:::
+::: domanda La stessa regola, altrove ¦ The same rule, elsewhere
+Fra due CNOT uguali c'è una $T$ sul **bersaglio**. I due CNOT si annullano?
+@ Between two equal CNOTs there is a $T$ on the **target**. Do the two CNOTs cancel?
+(x) No: la $T$ agisce lungo $z$ e il CNOT, sul bersaglio, lungo $x$. | La fila CNOT, $T$, CNOT è una porta vera, che mette una fase sulla parità dei due bit.
+@ No: $T$ acts along $z$ and the CNOT, on the target, along $x$. | The row CNOT, $T$, CNOT is a real gate, which puts a phase on the parity of the two bits.
+( ) Sì, ma la $T$ diventa $T^\dagger$. | La regola vale per una $X$ che circonda un giro, e qui l'$X$ dipende dal controllo.
+@ Yes, but the $T$ becomes $T^\dagger$. | That rule holds for an $X$ surrounding a turn, and here the $X$ depends on the control.
+( ) Sì, come con la $T$ sul controllo. | Sul controllo gli assi coincidono, sul bersaglio no.
+@ Yes, as with the $T$ on the control. | On the control the axes coincide, on the target they do not.
+:::
+::: domanda Dove si guadagna di più ¦ Where the most is gained
+Un programma per una macchina in linea ha dieci CNOT fra qubit lontani. Da dove conviene cominciare?
+@ A program for a machine in a line has ten CNOTs between distant qubits. Where is it best to begin?
+(x) Dalla collocazione iniziale dei qubit. | Ogni scambio evitato vale tre CNOT.
+@ From the initial placement of the qubits. | Every swap avoided is worth three CNOTs.
+( ) Dalle $H$ che si annullano. | Tolgono porte quasi gratuite.
+@ From the $H$ that cancel. | They remove gates that are almost free.
+( ) Dall'ordine delle misure. | Le misure finali non cambiano il numero di scambi.
+@ From the order of the measurements. | The final measurements do not change the number of swaps.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due circuiti sono uguali se coincidono su ogni ingresso, a meno di una fase comune.
+@ Two circuits are equal if they coincide on every input, up to a common phase.
+- Si accorcia annullando, fondendo, cambiando nome e scavalcando lungo lo stesso asse.
+@ One shortens by cancelling, merging, renaming and passing along the same axis.
+- Attraverso un CNOT passano le porte attorno a $z$ sul controllo e quelle attorno a $x$ sul bersaglio.
+@ Through a CNOT pass the gates about $z$ on the control and those about $x$ on the target.
+- Si contano le porte doppie e la profondità; uno scambio costa tre CNOT.
+@ One counts the two-qubit gates and the depth; a swap costs three CNOTs.
+- La disposizione iniziale dei qubit è spesso la scelta più importante.
+@ The initial arrangement of the qubits is often the most important choice.
+:::
+**Prima di questa lezione**: [Smontare una porta](unit:universalita-e-compilazione-2); [Chi comanda chi](unit:porte-a-piu-qubit-2); per i compilatori ordinari, [Migliorare senza cambiare](unit:compilatori-3).
+@ **Before this lesson**: [Taking a gate apart](unit:universalita-e-compilazione-2); [Who controls whom](unit:porte-a-piu-qubit-2); for ordinary compilers, [Improving without changing](unit:compilatori-3).
+**Dopo questa lezione**: [Il prezzo della T](unit:universalita-e-compilazione-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3), dove un programma fa questo lavoro da solo.
+@ **After this lesson**: [The price of T](unit:universalita-e-compilazione-4); [How many times to run it](unit:programmazione-in-qiskit-e-q-3), where a program does this work by itself.
+**Per approfondire**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, «Quantum circuit simplification and level compaction», 2008; G. Li, Y. Ding, Y. Xie, «Tackling the qubit mapping problem for NISQ-era quantum devices», 2019.
+@ **Further reading**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, “Quantum circuit simplification and level compaction”, 2008; G. Li, Y. Ding, Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices”, 2019.

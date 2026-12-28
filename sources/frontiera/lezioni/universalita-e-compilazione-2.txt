@@ -1,0 +1,315 @@
+unit: universalita-e-compilazione-2
+titolo: Smontare una porta ¦ Taking a gate apart
+sottotitolo: Porte controllate con due CNOT, la Toffoli con sei, e quante porte serve avere ¦ Controlled gates with two CNOTs, the Toffoli with six, and how many gates are needed
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una sola porta per due qubit ¦ A single gate for two qubits
+La tua macchina sa fare qualunque giro su un qubit e, fra due qubit, soltanto il CNOT. Un algoritmo chiede una $\sqrt X$ controllata, un altro un giro di $7°$ controllato, un terzo una porta con due controlli. Riesci a costruirle tutte? E se il controllo è a $0$, come fai a garantire che non accada proprio nulla?
+@ Your machine can make any turn on one qubit and, between two qubits, only the CNOT. One algorithm asks for a controlled $\sqrt X$, another for a controlled turn of $7°$, a third for a gate with two controls. Can you build them all? And if the control is at $0$, how do you guarantee that nothing at all happens?
+:::
+I giri su un qubit agiscono sempre, qualunque sia il controllo. Il segreto è sceglierli in modo che, senza controllo, si annullino fra loro. Il CNOT, quando agisce, ne rovescia qualcuno, e l'annullamento diventa una somma.
+@ The turns on one qubit always act, whatever the control. The secret is to choose them so that, without the control, they cancel each other. The CNOT, when it acts, reverses some of them, and the cancellation becomes a sum.
+
+# idea
+::: idea Avanti e indietro, con uno specchio ¦ Forward and back, with a mirror
+Fai trenta passi avanti e trenta indietro: sei di nuovo alla partenza. Adesso qualcuno, a metà strada, ti gira di mezzo giro prima dei passi indietro, e ti rigira alla fine. I tuoi piedi hanno fatto gli stessi movimenti, e ti trovi **sessanta** passi più avanti. Chi ti gira è il controllo: se resta fermo i due pezzi si annullano, se interviene si sommano.
+@ Take thirty steps forward and thirty back: you are at the start again. Now someone, halfway, turns you round by half a turn before the steps back, and turns you again at the end. Your feet have made the same movements, and you are **sixty** steps ahead. The one who turns you is the control: if it stays still the two pieces cancel, if it intervenes they add.
+:::
+Il mezzo giro è una $X$, comandata da un CNOT. I passi sono giri attorno a $y$ o a $z$, che una $X$ rovescia.
+@ The half turn is an $X$, commanded by a CNOT. The steps are turns about $y$ or $z$, which an $X$ reverses.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Lungo una strada c'è una sola direzione. Una porta qualunque è fatta di giri attorno a due assi, e i pezzi diventano tre.
+@ Along a road there is a single direction. An arbitrary gate is made of turns about two axes, and the pieces become three.
+- Chi ti gira lo sa. Il controllo può essere in una sovrapposizione, e allora i passi si annullano e si sommano insieme, in due termini dello stesso stato.
+@ The one who turns you knows it. The control can be in a superposition, and then the steps cancel and add together, in two terms of the same state.
+
+# esperimento
+Nel laboratorio una porta controllata è smontata in tre pezzi, C, B e A, separati da due CNOT. Si avanza un passo alla volta. Il punto pieno segue il bersaglio, il cerchio segna dove lo manderebbe la porta intera.
+@ In the laboratory a controlled gate is taken apart into three pieces, C, B and A, separated by two CNOTs. One advances a step at a time. The filled dot follows the target, the circle marks where the whole gate would send it.
+::: previsione Il controllo a zero ¦ The control at zero
+Con il controllo a $0$ i CNOT tacciono. Dove si trova il bersaglio alla fine?
+@ With the control at $0$ the CNOTs are silent. Where is the target at the end?
+( ) Nel cerchio, come con il controllo a $1$.
+@ In the circle, as with the control at $1$.
+( ) A metà strada.
+@ Halfway.
+(x) Esattamente alla partenza.
+@ Exactly at the start.
+( ) Dipende dallo stato di partenza.
+@ It depends on the starting state.
+>>> esito
+I tre pezzi sono scelti perché il loro prodotto sia l'identità. Il bersaglio si muove, e poi torna indietro sulla stessa strada. È vero per ogni stato di partenza, e per questo vale anche dentro una sovrapposizione.
+@ The three pieces are chosen so that their product is the identity. The target moves, and then goes back along the same path. It is true for every starting state, and for this reason it holds inside a superposition too.
+:::
+::: laboratorio officina
+{"vista":"pezzi","porta":"RY","acceso":true}
+---
+Percorri i cinque passi con il controllo a $1$, poi a $0$. Con il giro di $60°$ attorno a $y$ i pezzi veri sono due: quale dei tre non fa nulla? Poi scegli $H$, che ha un asse obliquo, e guarda i tre pezzi lavorare.
+@ Go through the five steps with the control at $1$, then at $0$. With the turn of $60°$ about $y$ the real pieces are two: which of the three does nothing? Then choose $H$, which has an oblique axis, and watch the three pieces work.
+:::
+La stessa fila di cinque porte fa due cose diverse a seconda di un bit che nessuna di loro legge.
+@ The same row of five gates does two different things depending on a bit that none of them reads.
+
+# formalismo
+::: legge Tre pezzi e due CNOT ¦ Three pieces and two CNOTs
+Per ogni porta a un qubit $U$ esistono tre porte $A$, $B$, $C$ e una fase $\alpha$ con
+@ For every one-qubit gate $U$ there are three gates $A$, $B$, $C$ and a phase $\alpha$ with
+= $$ABC=I\qquad\text{⟦e¦and⟧}\qquad e^{i\alpha}\,A\,X\,B\,X\,C=U.$$
+La porta $U$ controllata si ottiene con $C$, un CNOT, $B$, un CNOT, $A$ sul bersaglio, e $P(\alpha)$ sul controllo.
+@ The controlled gate $U$ is obtained with $C$, a CNOT, $B$, a CNOT, $A$ on the target, and $P(\alpha)$ on the control.
+:::
+::: lettura Due storie nello stesso circuito ¦ Two stories in the same circuit
+{{fig:trepezziduecnot}}
+---
+$$\parte{z}{A\,B\,C=I}\qquad\qquad\parte{u}{A\,X\,B\,X\,C}=e^{-i\alpha}U$$
+[z] ⟦controllo a $0$¦control at $0$⟧ : i CNOT tacciono e i tre pezzi si annullano
+@ the CNOTs are silent and the three pieces cancel
+[u] ⟦controllo a $1$¦control at $1$⟧ : ogni CNOT diventa una $X$, che rovescia i giri di $B$
+@ every CNOT becomes an $X$, which reverses the turns of $B$
+[p] $P(\alpha)$ : la fase comune di $U$, che sotto un controllo si vede, va sul filo di controllo
+@ the common phase of $U$, which shows under a control, goes on the control wire
+:::
+I tre pezzi si leggono dai [tre angoli](unit:porte-a-un-qubit-3) di $U=e^{i\alpha}R_z(\varphi)R_y(\theta)R_z(\lambda)$:
+@ The three pieces are read from the [three angles](unit:porte-a-un-qubit-3) of $U=e^{i\alpha}R_z(\varphi)R_y(\theta)R_z(\lambda)$:
+= $$A=R_z(\varphi)R_y(\tfrac\theta2),\qquad B=R_y(-\tfrac\theta2)R_z(-\tfrac{\varphi+\lambda}2),\qquad C=R_z(\tfrac{\lambda-\varphi}2).$$
+**La Toffoli.** Per due controlli serve un'altra idea, che usa la [radice di NOT](unit:porte-a-un-qubit-1). Sia $V=\sqrt X$. Il circuito è: $V$ controllata da $b$; CNOT da $a$ a $b$; $V^\dagger$ controllata da $b$; CNOT da $a$ a $b$; $V$ controllata da $a$. Il bersaglio riceve $V$ se $b=1$, $V^\dagger$ se $a\oplus b=1$, $V$ se $a=1$.
+@ **The Toffoli.** For two controls another idea is needed, which uses the [square root of NOT](unit:porte-a-un-qubit-1). Let $V=\sqrt X$. The circuit is: $V$ controlled by $b$; CNOT from $a$ to $b$; $V^\dagger$ controlled by $b$; CNOT from $a$ to $b$; $V$ controlled by $a$. The target receives $V$ if $b=1$, $V^\dagger$ if $a\oplus b=1$, $V$ if $a=1$.
+= | $a$ | $b$ | ⟦Porte sul bersaglio¦Gates on the target⟧ | ⟦Risultato¦Result⟧ |
+= |---|---|---|---|
+= | $0$ | $0$ | ⟦nessuna¦none⟧ | $I$ |
+= | $0$ | $1$ | $V$, $V^\dagger$ | $I$ |
+= | $1$ | $0$ | $V^\dagger$, $V$ | $I$ |
+= | $1$ | $1$ | $V$, $V$ | $X$ |
+Sono cinque porte a due qubit. Smontando a loro volta le $V$ controllate e cancellando ciò che si annulla, si arriva a **sei CNOT e sette $T$**, e si è dimostrato che con meno di sei CNOT è impossibile.
+@ These are five two-qubit gates. Taking the controlled $V$ apart in turn and cancelling what annihilates, one arrives at **six CNOTs and seven $T$**, and it has been proved that with fewer than six CNOTs it is impossible.
+**Quante porte servono in generale.** Una porta su $n$ qubit ha $4^n-1$ parametri. Ogni CNOT permette di aggiungerne al più quattro. Contando si trova che, per quasi tutte le porte, i CNOT necessari sono almeno $\tfrac14(4^n-3n-1)$.
+@ **How many gates are needed in general.** A gate on $n$ qubits has $4^n-1$ parameters. Each CNOT allows at most four more to be added. By counting one finds that, for almost all gates, the CNOTs required are at least $\tfrac14(4^n-3n-1)$.
+= | $n$ | ⟦Parametri¦Parameters⟧ | ⟦CNOT, almeno¦CNOTs, at least⟧ |
+= |---|---|---|
+= | $2$ | $15$ | $3$ |
+= | $3$ | $63$ | $14$ |
+= | $5$ | $1023$ | $252$ |
+= | $10$ | $1\,048\,575$ | $262\,137$ |
+= | $20$ | ⟦circa¦about⟧ $1{,}1\cdot10^{12}$ | ⟦circa¦about⟧ $2{,}7\cdot10^{11}$ |
+Con venti qubit una porta scelta a caso è già fuori portata. Gli algoritmi utili sono le eccezioni, con circuiti corti per ragioni che vanno scoperte una per una.
+@ With twenty qubits a gate chosen at random is already out of reach. The useful algorithms are the exceptions, with short circuits for reasons that must be discovered one by one.
+::: approfondimento Gli errori si sommano e basta ¦ Errors just add up
+Sostituire molte porte con versioni approssimate fa temere una valanga. La [distanza](unit:universalita-e-compilazione-1) dà una garanzia: se ogni porta $V_k$ dista $\varepsilon_k$ da quella voluta $U_k$, il circuito intero dista al più $\varepsilon_1+\varepsilon_2+\cdots$. Nessuna porta successiva può ingrandire un errore, perché le porte conservano le lunghezze.
+@ Replacing many gates with approximate versions raises the fear of an avalanche. The [distance](unit:universalita-e-compilazione-1) gives a guarantee: if every gate $V_k$ is at distance $\varepsilon_k$ from the wanted one $U_k$, the whole circuit is at distance at most $\varepsilon_1+\varepsilon_2+\cdots$. No later gate can enlarge an error, because gates preserve lengths.
+:::
+
+# dimostrazione
+**I tre pezzi funzionano.** $ABC=R_z(\varphi)R_y(\tfrac\theta2)R_y(-\tfrac\theta2)R_z(-\tfrac{\varphi+\lambda}2)R_z(\tfrac{\lambda-\varphi}2)$. I due giri attorno a $y$ si annullano, e gli angoli attorno a $z$ fanno $\varphi-\tfrac{\varphi+\lambda}2+\tfrac{\lambda-\varphi}2=0$.
+@ **The three pieces work.** $ABC=R_z(\varphi)R_y(\tfrac\theta2)R_y(-\tfrac\theta2)R_z(-\tfrac{\varphi+\lambda}2)R_z(\tfrac{\lambda-\varphi}2)$. The two turns about $y$ cancel, and the angles about $z$ make $\varphi-\tfrac{\varphi+\lambda}2+\tfrac{\lambda-\varphi}2=0$.
+$X$ è mezzo giro attorno a $x$ e rovescia sia $y$ sia $z$: $X\,R_y(\beta)\,X=R_y(-\beta)$ e $X\,R_z(\beta)\,X=R_z(-\beta)$. Quindi $XBX=R_y(\tfrac\theta2)R_z(\tfrac{\varphi+\lambda}2)$, e
+@ $X$ is half a turn about $x$ and reverses both $y$ and $z$: $X\,R_y(\beta)\,X=R_y(-\beta)$ and $X\,R_z(\beta)\,X=R_z(-\beta)$. So $XBX=R_y(\tfrac\theta2)R_z(\tfrac{\varphi+\lambda}2)$, and
+= $$A\,(XBX)\,C=R_z(\varphi)\,R_y(\theta)\,R_z\bigl(\tfrac{\varphi+\lambda}2+\tfrac{\lambda-\varphi}2\bigr)=R_z(\varphi)R_y(\theta)R_z(\lambda).\quad\square$$
+**Gli errori si sommano.** Con due porte, $U_2U_1-V_2V_1=U_2(U_1-V_1)+(U_2-V_2)V_1$. $U_2$ e $V_1$ conservano le lunghezze, quindi la lunghezza del risultato su qualunque stato è al più $\varepsilon_1+\varepsilon_2$. Per più porte si ripete il ragionamento. $\square$
+@ **Errors add up.** With two gates, $U_2U_1-V_2V_1=U_2(U_1-V_1)+(U_2-V_2)V_1$. $U_2$ and $V_1$ preserve lengths, so the length of the result on any state is at most $\varepsilon_1+\varepsilon_2$. For more gates the argument is repeated. $\square$
+**Il conto dei CNOT.** All'inizio ogni qubit può ricevere un giro qualunque: $3n$ parametri. Dopo ogni CNOT si può aggiungere un giro su ciascuno dei due fili, cioè sei parametri. Due di questi sono sprecati: un giro attorno a $z$ sul controllo e uno attorno a $x$ sul bersaglio attraversano il CNOT, e si fondono con i giri precedenti. Con $k$ CNOT i parametri sono al più $3n+4k$, e devono essere almeno $4^n-1$. $\square$
+@ **The count of CNOTs.** At the beginning every qubit can receive an arbitrary turn: $3n$ parameters. After every CNOT a turn can be added on each of the two wires, that is six parameters. Two of these are wasted: a turn about $z$ on the control and one about $x$ on the target pass through the CNOT, and merge with the previous turns. With $k$ CNOTs the parameters are at most $3n+4k$, and they must be at least $4^n-1$. $\square$
+
+# esempi
+::: esempio Un giro attorno a y, controllato ¦ A controlled turn about y
+Scrivi $R_y(60°)$ controllata con CNOT e giri a un qubit.
+@ Write controlled $R_y(60°)$ with CNOTs and one-qubit turns.
+**Gli angoli.** $\varphi=\lambda=0$, $\theta=60°$, nessuna fase.
+@ **The angles.** $\varphi=\lambda=0$, $\theta=60°$, no phase.
+**I pezzi.** $A=R_y(30°)$, $B=R_y(-30°)$, $C=I$.
+@ **The pieces.** $A=R_y(30°)$, $B=R_y(-30°)$, $C=I$.
+**Il circuito.** CNOT, $R_y(-30°)$, CNOT, $R_y(30°)$: quattro porte.
+@ **The circuit.** CNOT, $R_y(-30°)$, CNOT, $R_y(30°)$: four gates.
+**Il controllo.** A $0$: $-30°+30°=0°$. A $1$ il primo giro si rovescia: $30°+30°=60°$.
+@ **The check.** At $0$: $-30°+30°=0°$. At $1$ the first turn is reversed: $30°+30°=60°$.
+:::
+::: esempio Una fase controllata ¦ A controlled phase
+$P(\alpha)$ controllata moltiplica per $e^{i\alpha}$ la sola configurazione $\ket{11}$. Scrivila con due CNOT e tre porte $P$.
+@ Controlled $P(\alpha)$ multiplies by $e^{i\alpha}$ only the configuration $\ket{11}$. Write it with two CNOTs and three gates $P$.
+**L'idea.** Per due bit vale $x+y-(x\oplus y)=2xy$. Una fase proporzionale a $xy$ si ottiene quindi da fasi su $x$, su $y$ e sulla loro differenza.
+@ **The idea.** For two bits $x+y-(x\oplus y)=2xy$ holds. So a phase proportional to $xy$ is obtained from phases on $x$, on $y$ and on their difference.
+**Il circuito.** $P(\tfrac\alpha2)$ su entrambi; CNOT; $P(-\tfrac\alpha2)$ sul bersaglio, che ora vale $x\oplus y$; CNOT.
+@ **The circuit.** $P(\tfrac\alpha2)$ on both; CNOT; $P(-\tfrac\alpha2)$ on the target, which is now $x\oplus y$; CNOT.
+**La lettura.** Con $\alpha=90°$ le tre porte sono $T$, $T$ e $T^\dagger$: una $S$ controllata costa tre $T$.
+@ **The reading.** With $\alpha=90°$ the three gates are $T$, $T$ and $T^\dagger$: a controlled $S$ costs three $T$.
+:::
+::: esempio Il preventivo di una somma ¦ The budget of an addition
+Un sommatore usa $60$ Toffoli e $100$ CNOT. Quanti CNOT e quante $T$ diventano?
+@ An adder uses $60$ Toffolis and $100$ CNOTs. How many CNOTs and how many $T$ do they become?
+**I CNOT.** $60\cdot6+100=460$.
+@ **The CNOTs.** $60\cdot6+100=460$.
+**Le T.** $60\cdot7=420$.
+@ **The T.** $60\cdot7=420$.
+**La lettura.** Quasi tutto il costo viene dalle Toffoli. Chi progetta circuiti aritmetici conta quelle, e poi controlla il resto.
+@ **The reading.** Almost all the cost comes from the Toffolis. Whoever designs arithmetic circuits counts those, and then checks the rest.
+:::
+```python La Toffoli con sei CNOT e sette T ¦ The Toffoli with six CNOTs and seven T
+from cmath import exp, pi
+
+⟦circuito¦circuit⟧ = """h 0; cx 1 0; tdg 0; cx 2 0; t 0; cx 1 0; tdg 0; cx 2 0;
+t 1; t 0; h 0; cx 2 1; t 2; tdg 1; cx 2 1"""
+⟦fasi¦phases⟧ = {"t": exp(1j * pi / 4), "tdg": exp(-1j * pi / 4)}
+
+def ⟦esegui¦run⟧(x):
+    ⟦stato¦state⟧ = [0j] * 8
+    ⟦stato¦state⟧[x] = 1
+    for ⟦porta¦gate⟧ in ⟦circuito¦circuit⟧.split(";"):
+        ⟦nome¦name⟧, *q = ⟦porta¦gate⟧.split()
+        q = [int(v) for v in q]
+        if ⟦nome¦name⟧ == "cx":
+            ⟦stato¦state⟧ = [⟦stato¦state⟧[i ^ (((i >> q[0]) & 1) << q[1])] for i in range(8)]
+        elif ⟦nome¦name⟧ == "h":
+            b = 1 << q[0]
+            ⟦stato¦state⟧ = [(⟦stato¦state⟧[i & ~b] + (-1 if i & b else 1) * ⟦stato¦state⟧[i | b]) / 2 ** 0.5 for i in range(8)]
+        else:
+            ⟦stato¦state⟧ = [v * (⟦fasi¦phases⟧[⟦nome¦name⟧] if (i >> q[0]) & 1 else 1) for i, v in enumerate(⟦stato¦state⟧)]
+    return ⟦stato¦state⟧
+
+⟦nomi¦names⟧ = [p.split()[0] for p in ⟦circuito¦circuit⟧.split(";")]
+print("CNOT:", ⟦nomi¦names⟧.count("cx"), " T:", ⟦nomi¦names⟧.count("t") + ⟦nomi¦names⟧.count("tdg"))
+for x in range(8):
+    ⟦stato¦state⟧ = ⟦esegui¦run⟧(x)
+    y = max(range(8), key=lambda i: abs(⟦stato¦state⟧[i]))
+    print(f"{x:03b} -> {y:03b}   ⟦ampiezza¦amplitude⟧ {⟦stato¦state⟧[y].real:.3f}")
+>>> uscita
+CNOT: 6  T: 7
+⟦000 -> 000   ampiezza 1.000¦000 -> 000   amplitude 1.000⟧
+⟦001 -> 001   ampiezza 1.000¦001 -> 001   amplitude 1.000⟧
+⟦010 -> 010   ampiezza 1.000¦010 -> 010   amplitude 1.000⟧
+⟦011 -> 011   ampiezza 1.000¦011 -> 011   amplitude 1.000⟧
+⟦100 -> 100   ampiezza 1.000¦100 -> 100   amplitude 1.000⟧
+⟦101 -> 101   ampiezza 1.000¦101 -> 101   amplitude 1.000⟧
+⟦110 -> 111   ampiezza 1.000¦110 -> 111   amplitude 1.000⟧
+⟦111 -> 110   ampiezza 1.000¦111 -> 110   amplitude 1.000⟧
+```
+L'ampiezza vale $1$ in tutte le righe, quindi il circuito è proprio la Toffoli, senza segni nascosti. Il controllo delle fasi è importante: esiste un circuito con tre soli CNOT che dà la stessa tabella di bit, con un segno meno su una riga.
+@ The amplitude is $1$ in every line, so the circuit is really the Toffoli, with no hidden signs. Checking the phases is important: there is a circuit with only three CNOTs that gives the same table of bits, with a minus sign on one row.
+
+# errori
+::: errore Controllare i pezzi invece dei CNOT ¦ Controlling the pieces instead of the CNOTs
+$A$, $B$ e $C$ agiscono sempre, senza bisogno del controllo. Chi li controlla tutti e tre si ritrova con tre porte controllate al posto di una.
+@ $A$, $B$ and $C$ always act, and have no need of the control. Whoever controls all three ends up with three controlled gates in place of one.
+:::
+::: errore Dimenticare la fase comune ¦ Forgetting the common phase
+Senza $P(\alpha)$ sul controllo il circuito realizza $e^{-i\alpha}U$ controllata. La tabella dei bit è uguale, le interferenze no. Per $H$ controllata, che ha $\alpha=90°$, manca una $S$.
+@ Without $P(\alpha)$ on the control the circuit realises controlled $e^{-i\alpha}U$. The table of bits is the same, the interferences are not. For controlled $H$, which has $\alpha=90°$, an $S$ is missing.
+:::
+::: errore Pensare che ogni porta abbia un circuito corto ¦ Thinking that every gate has a short circuit
+«Universale» promette un circuito e tace sulla lunghezza. Per quasi tutte le porte su $20$ qubit servirebbero centinaia di miliardi di CNOT.
+@ “Universal” promises a circuit and is silent about its length. For almost all gates on $20$ qubits hundreds of billions of CNOTs would be needed.
+:::
+
+# esercizi
+::: esercizio Un giro controllato attorno a z ¦ A controlled turn about z [base]
+Scrivi $R_z(80°)$ controllata con due CNOT e due giri. Verifica i due valori del controllo.
+@ Write controlled $R_z(80°)$ with two CNOTs and two turns. Check the two values of the control.
+>>> soluzione
+**Il circuito.** $R_z(40°)$, CNOT, $R_z(-40°)$, CNOT.
+@ **The circuit.** $R_z(40°)$, CNOT, $R_z(-40°)$, CNOT.
+---
+**La verifica.** Con il controllo a $0$: $40°-40°=0°$. A $1$ la $X$ rovescia il secondo giro: $40°+40°=80°$.
+@ **The check.** With the control at $0$: $40°-40°=0°$. At $1$ the $X$ reverses the second turn: $40°+40°=80°$.
+:::
+::: esercizio Un controllo a zero ¦ A control at zero [base]
+Vuoi un CNOT che agisca quando il controllo è a $0$. Come lo costruisci? E una Toffoli che agisca quando i controlli sono $a=1$ e $b=0$?
+@ You want a CNOT that acts when the control is at $0$. How do you build it? And a Toffoli that acts when the controls are $a=1$ and $b=0$?
+>>> soluzione
+**Il CNOT.** $X$ sul controllo, CNOT, $X$ sul controllo.
+@ **The CNOT.** $X$ on the control, CNOT, $X$ on the control.
+---
+**La Toffoli.** $X$ soltanto su $b$, prima e dopo.
+@ **The Toffoli.** $X$ on $b$ only, before and after.
+:::
+::: esercizio Una S controllata ¦ A controlled S [medio]
+Scrivi il circuito di $S$ controllata con due CNOT e tre porte fra $T$ e $T^\dagger$, e segui la fase per le quattro configurazioni.
+@ Write the circuit of controlled $S$ with two CNOTs and three gates among $T$ and $T^\dagger$, and follow the phase for the four configurations.
+>>> soluzione
+**Il circuito.** $T$ su entrambi; CNOT; $T^\dagger$ sul bersaglio; CNOT.
+@ **The circuit.** $T$ on both; CNOT; $T^\dagger$ on the target; CNOT.
+---
+**Le fasi, in unità di 45°.** Si sommano $x$, $y$ e $-(x\oplus y)$. Per $00$: $0$. Per $01$: $0+1-1=0$. Per $10$: $1+0-1=0$. Per $11$: $1+1-0=2$.
+@ **The phases, in units of 45°.** Add $x$, $y$ and $-(x\oplus y)$. For $00$: $0$. For $01$: $0+1-1=0$. For $10$: $1+0-1=0$. For $11$: $1+1-0=2$.
+---
+**Il risultato.** Solo $\ket{11}$ riceve $90°$, cioè il fattore $i$: è $S$ controllata.
+@ **The result.** Only $\ket{11}$ receives $90°$, that is the factor $i$: it is controlled $S$.
+:::
+::: esercizio Quanta precisione per ogni porta? ¦ How much precision per gate? [medio]
+Un circuito ha $2000$ porte approssimate, tutte con la stessa distanza $\varepsilon$ da quelle ideali. Si vuole che nessuna probabilità finale cambi più di $0{,}01$. Quale $\varepsilon$ è sufficiente?
+@ A circuit has $2000$ approximate gates, all with the same distance $\varepsilon$ from the ideal ones. We want no final probability to change by more than $0.01$. Which $\varepsilon$ is sufficient?
+>>> soluzione
+**Il circuito intero.** La distanza totale è al più $2000\,\varepsilon$, e la probabilità cambia al più del doppio: $4000\,\varepsilon$.
+@ **The whole circuit.** The total distance is at most $2000\,\varepsilon$, and the probability changes by at most twice that: $4000\,\varepsilon$.
+---
+**La soglia.** $4000\,\varepsilon\le0{,}01$ dà $\varepsilon\le2{,}5\cdot10^{-6}$.
+@ **The threshold.** $4000\,\varepsilon\le0.01$ gives $\varepsilon\le2.5\cdot10^{-6}$.
+---
+**L'osservazione.** È il caso peggiore, in cui tutti gli errori spingono dalla stessa parte. Di solito va molto meglio.
+@ **The remark.** This is the worst case, in which all the errors push the same way. Usually things go much better.
+:::
+::: esercizio Tre controlli ¦ Three controls [avanzato]
+Costruisci una porta $X$ con tre controlli $a$, $b$, $c$ in due modi: con un qubit di servizio a $\ket0$ e tre Toffoli; e senza qubit di servizio, imitando il circuito della Toffoli. Di quale porta hai bisogno nel secondo caso?
+@ Build a gate $X$ with three controls $a$, $b$, $c$ in two ways: with one service qubit at $\ket0$ and three Toffolis; and without service qubits, imitating the circuit of the Toffoli. Which gate do you need in the second case?
+>>> soluzione
+**Con il servizio.** Toffoli da $a,b$ a $s$; Toffoli da $s,c$ al bersaglio; Toffoli da $a,b$ a $s$, che lo ripulisce.
+@ **With the service qubit.** Toffoli from $a,b$ to $s$; Toffoli from $s,c$ to the target; Toffoli from $a,b$ to $s$, which cleans it.
+---
+**Senza.** Si riprende il circuito della Toffoli, e il suo primo controllo diventa la coppia $a,b$. In fila: $V$ controllata da $c$; Toffoli da $a,b$ a $c$; $V^\dagger$ controllata da $c$; Toffoli da $a,b$ a $c$; $V$ controllata da $a$ **e** $b$, con $V=\sqrt X$.
+@ **Without.** Take the circuit of the Toffoli again, and let its first control become the pair $a,b$. In a row: $V$ controlled by $c$; Toffoli from $a,b$ to $c$; $V^\dagger$ controlled by $c$; Toffoli from $a,b$ to $c$; $V$ controlled by $a$ **and** $b$, with $V=\sqrt X$.
+---
+**La porta nuova.** L'ultima è una $\sqrt X$ con due controlli, e per costruirla con lo stesso schema serve la radice quarta di $X$. A ogni controllo in più si dimezza un angolo: con un qubit di servizio il circuito è più corto.
+@ **The new gate.** The last one is a $\sqrt X$ with two controls, and to build it with the same scheme the fourth root of $X$ is needed. With every extra control an angle is halved: with a service qubit the circuit is shorter.
+:::
+
+# domande
+::: domanda Il ruolo delle due X ¦ The role of the two X
+Nel circuito con $A$, $B$ e $C$, che cosa succede se si toglie il secondo CNOT?
+@ In the circuit with $A$, $B$ and $C$, what happens if the second CNOT is removed?
+( ) Nulla: il primo ha già rovesciato $B$. | $B$ si rovescia solo se la $X$ compare da entrambe le parti.
+@ Nothing: the first has already reversed $B$. | $B$ is reversed only if the $X$ appears on both sides.
+(x) Con il controllo a $1$ resta una $X$ di troppo, e la porta è sbagliata. | $XBX$ rovescia i giri di $B$; $BX$ da sola aggiunge mezzo giro.
+@ With the control at $1$ an extra $X$ is left, and the gate is wrong. | $XBX$ reverses the turns of $B$; $BX$ alone adds half a turn.
+( ) Con il controllo a $0$ i pezzi smettono di annullarsi. | A $0$ i CNOT non agiscono, e $ABC=I$ resta vero.
+@ With the control at $0$ the pieces stop cancelling. | At $0$ the CNOTs do not act, and $ABC=I$ stays true.
+:::
+::: domanda La stessa tabella di bit ¦ The same table of bits
+Un circuito porta ogni configurazione dove la porta la Toffoli. Si può usare al suo posto dentro un algoritmo?
+@ A circuit takes every configuration where the Toffoli takes it. Can it be used in its place inside an algorithm?
+( ) Sì, sempre. | La tabella dei bit ignora i segni e le fasi.
+@ Yes, always. | The table of bits ignores signs and phases.
+(x) Solo dopo aver controllato anche le fasi. | Un segno su una riga cambia le interferenze.
+@ Only after checking the phases too. | A sign on one row changes the interferences.
+( ) No, mai. | Se anche le fasi sono uguali è la stessa porta.
+@ No, never. | If the phases are equal too it is the same gate.
+:::
+::: domanda Una porta a caso ¦ A random gate
+Qualcuno propone di realizzare una porta scelta a caso su $20$ qubit. Qual è l'ostacolo principale?
+@ Someone proposes to realise a gate chosen at random on $20$ qubits. What is the main obstacle?
+( ) Con CNOT e giri a un qubit alcune porte sono irraggiungibili. | L'insieme è universale: il circuito esiste.
+@ With CNOTs and one-qubit turns some gates are unreachable. | The set is universal: the circuit exists.
+(x) Servirebbe un numero smisurato di CNOT. | Almeno $2{,}7\cdot10^{11}$, contando i parametri.
+@ An immense number of CNOTs would be needed. | At least $2.7\cdot10^{11}$, by counting the parameters.
+( ) Gli errori si moltiplicherebbero fra loro. | Le distanze si sommano; il problema è quante sono.
+@ The errors would multiply each other. | The distances add up; the problem is how many there are.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una porta controllata si costruisce con due CNOT e tre pezzi che senza controllo si annullano.
+@ A controlled gate is built with two CNOTs and three pieces that cancel without the control.
+- La fase comune della porta va sul filo di controllo.
+@ The common phase of the gate goes on the control wire.
+- La Toffoli costa sei CNOT e sette $T$, e meno di sei CNOT è impossibile.
+@ The Toffoli costs six CNOTs and seven $T$, and fewer than six CNOTs is impossible.
+- Una porta qualunque su $n$ qubit chiede circa $4^{n-1}$ CNOT.
+@ An arbitrary gate on $n$ qubits asks for about $4^{n-1}$ CNOTs.
+- Le distanze fra porte vere e ideali al più si sommano.
+@ The distances between real and ideal gates at most add up.
+:::
+**Prima di questa lezione**: [Un alfabeto di due lettere](unit:universalita-e-compilazione-1); [Tre giri bastano](unit:porte-a-un-qubit-3); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+@ **Before this lesson**: [An alphabet of two letters](unit:universalita-e-compilazione-1); [Three turns are enough](unit:porte-a-un-qubit-3); [Compute, then undo](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Lo stesso con meno porte](unit:universalita-e-compilazione-3).
+@ **After this lesson**: [The same with fewer gates](unit:universalita-e-compilazione-3).
+**Per approfondire**: A. Barenco e altri, «Elementary gates for quantum computation», 1995; N. D. Mermin, *Quantum Computer Science*, sezione 2.6; V. Shende e I. Markov, «On the CNOT-cost of TOFFOLI gates», 2009.
+@ **Further reading**: A. Barenco and others, “Elementary gates for quantum computation”, 1995; N. D. Mermin, *Quantum Computer Science*, section 2.6; V. Shende and I. Markov, “On the CNOT-cost of TOFFOLI gates”, 2009.

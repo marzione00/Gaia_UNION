@@ -1,0 +1,319 @@
+unit: programmazione-in-qiskit-e-q-1
+titolo: Un programma che scrive un circuito ¦ A program that writes a circuit
+sottotitolo: Costruire, contare e rovesciare circuiti con Python e Qiskit ¦ Building, counting and reversing circuits with Python and Qiskit
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Cento qubit d'accordo ¦ A hundred qubits in agreement
+Vuoi mettere cento qubit nello stato $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$. Il circuito ha una $H$ e novantanove CNOT. Disegnarlo a mano è noioso, e domani ne servirà uno da duecento. Come si scrive una volta per tutte?
+@ You want to put a hundred qubits in the state $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$. The circuit has one $H$ and ninety-nine CNOTs. Drawing it by hand is tedious, and tomorrow one with two hundred will be needed. How does one write it once and for all?
+:::
+Si scrive un programma ordinario che **costruisce** il circuito. Con [cicli e funzioni](unit:fondamenti-di-programmazione-1) bastano quattro righe, qualunque sia il numero dei qubit. Il linguaggio più usato per farlo è Python, con la libreria Qiskit.
+@ One writes an ordinary program that **builds** the circuit. With [loops and functions](unit:fondamenti-di-programmazione-1) four lines are enough, whatever the number of qubits. The language most used for this is Python, with the Qiskit library.
+
+# idea
+::: idea Lo spartito e il concerto ¦ The score and the concert
+Un compositore scrive uno spartito, e può usare tutti i trucchi che vuole: copiare una battuta venti volte, trasporla, leggerla all'indietro. Mentre scrive non suona nulla. Il concerto viene dopo, e gli orchestrali eseguono le note scritte, una dopo l'altra. Un programma in Qiskit è il compositore. Il circuito è lo spartito.
+@ A composer writes a score, and can use all the tricks he likes: copy a bar twenty times, transpose it, read it backwards. While he writes nothing is played. The concert comes later, and the musicians perform the written notes, one after the other. A Qiskit program is the composer. The circuit is the score.
+:::
+Nella riga `qc.h(0)` nessun qubit si muove. Si aggiunge una voce a un elenco. I qubit entrano in scena quando il circuito finito viene consegnato a un simulatore o a una macchina.
+@ In the line `qc.h(0)` no qubit moves. An item is added to a list. The qubits come on stage when the finished circuit is handed to a simulator or a machine.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un'orchestra suona uno spartito una volta e il pubblico è contento. Un circuito si esegue migliaia di volte, e il risultato è una tabella di conteggi.
+@ An orchestra plays a score once and the audience is happy. A circuit is run thousands of times, and the result is a table of counts.
+- Lo spartito non cambia durante il concerto. Alcuni circuiti decidono le ultime porte leggendo una misura fatta a metà, e se ne parla nella [prossima lezione](unit:programmazione-in-qiskit-e-q-2).
+@ The score does not change during the concert. Some circuits decide the last gates by reading a measurement made halfway, and this is discussed in the [next lesson](unit:programmazione-in-qiskit-e-q-2).
+
+# esperimento
+Nel laboratorio il programma si può modificare. A sinistra appare il circuito che costruisce, a destra ciò che si legge eseguendolo mille volte.
+@ In the laboratory the program can be modified. On the left the circuit it builds appears, on the right what is read by running it a thousand times.
+::: previsione Un solo numero cambiato ¦ A single number changed
+Il programma ha `QuantumCircuit(3)`, una $H$ sul qubit $2$ e un ciclo di CNOT che scende dal $2$ allo $0$. Se si toglie la riga con la $H$, che cosa si legge?
+@ The program has `QuantumCircuit(3)`, an $H$ on qubit $2$ and a loop of CNOTs going down from $2$ to $0$. If the line with the $H$ is removed, what is read?
+(x) Sempre $000$.
+@ Always $000$.
+( ) $000$ e $111$, metà e metà.
+@ $000$ and $111$, half and half.
+( ) Tutte le configurazioni in parti uguali.
+@ All configurations in equal parts.
+( ) Un errore, perché i CNOT vogliono una sovrapposizione.
+@ An error, because the CNOTs want a superposition.
+>>> esito
+Con il controllo a $0$ i CNOT non fanno nulla. Il programma resta corretto, costruisce un circuito diverso, e il risultato è certo.
+@ With the control at $0$ the CNOTs do nothing. The program is still correct, builds a different circuit, and the result is certain.
+:::
+::: laboratorio esecuzioni
+{"vista":"scrivi","scelte":[{"nome":"un ciclo su tre qubit","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in (2, 1):","    qc.cx(k, k - 1)","qc.measure_all()"]},{"nome":"una funzione che raddoppia","codice":["def raddoppia(n):","    qc = QuantumCircuit(n)","    qc.h(0)","    fatti = 1","    while fatti < n:","        for k in range(min(fatti, n - fatti)):","            qc.cx(k, fatti + k)","        fatti = 2 * fatti","    return qc","","qc = raddoppia(5)","qc.measure_all()"]},{"nome":"uno sbaglio da trovare","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in range(3):","    qc.cx(k, k - 1)","qc.measure_all()"]}]}
+---
+Cambia il numero dei qubit nel primo programma e adatta il ciclo. Poi confronta «una funzione che raddoppia»: le porte sono tante quante prima, ma quante colonne occupano? Infine «uno sbaglio da trovare»: il programma gira senza proteste e dà $000$ e $110$. Perché?
+@ Change the number of qubits in the first program and adapt the loop. Then compare “a function that doubles”: the gates are as many as before, but how many columns do they take? Finally “a mistake to find”: the program runs without protest and gives $000$ and $110$. Why?
+:::
+Lo sbaglio sta nel ciclo che parte da $0$: la prima porta diventa `cx(0, -1)`, e in Python l'indice $-1$ indica l'ultimo elemento. Il programma è valido, il circuito è un altro.
+@ The mistake is in the loop that starts from $0$: the first gate becomes `cx(0, -1)`, and in Python the index $-1$ means the last element. The program is valid, the circuit is another one.
+
+# formalismo
+Un circuito, per un programma, è un **elenco di istruzioni**, e ogni istruzione dice quale porta e su quali qubit. Su un elenco si può lavorare.
+@ A circuit, for a program, is a **list of instructions**, and each instruction says which gate and on which qubits. On a list one can work.
+= | ⟦Comando¦Command⟧ | ⟦Che cosa fa¦What it does⟧ |
+= |---|---|
+= | `qc = QuantumCircuit(3)` | ⟦un circuito con tre qubit a $0$¦a circuit with three qubits at $0$⟧ |
+= | `qc.h(2)`, `qc.t(0)`, `qc.sx(1)` | ⟦aggiunge una porta a un qubit¦adds a one-qubit gate⟧ |
+= | `qc.cx(2, 0)`, `qc.ccx(2, 1, 0)` | ⟦controlli prima, bersaglio per ultimo¦controls first, target last⟧ |
+= | `qc.ry(pi/3, 0)`, `qc.cp(pi/4, 1, 0)` | ⟦l'angolo, in radianti, davanti a tutto¦the angle, in radians, before everything⟧ |
+= | `qc.h(range(3))` | ⟦la stessa porta su un elenco di qubit¦the same gate on a list of qubits⟧ |
+= | `a.compose(b)` | ⟦prima $a$, poi $b$¦first $a$, then $b$⟧ |
+= | `qc.inverse()` | ⟦il circuito che disfa¦the circuit that undoes⟧ |
+= | `qc.count_ops()`, `qc.depth()` | ⟦quante porte di ogni tipo, quante colonne¦how many gates of each kind, how many columns⟧ |
+= | `qc.measure_all()` | ⟦misura tutti i qubit alla fine¦measures all qubits at the end⟧ |
+::: lettura Due tempi diversi ¦ Two different times
+{{fig:programmaecircuito}}
+---
+$$\parte{h}{H_2}\,,\ \parte{c}{\mathrm{CNOT}_{21}}\,,\ \parte{c}{\mathrm{CNOT}_{10}}\ \longrightarrow\ \parte{e}{000,\ 111}$$
+[h] `qc.h(2)` : una riga, una porta
+@ one line, one gate
+[c] ⟦ciclo¦loop⟧ : due righe di programma, tante porte quanti sono i giri
+@ two lines of program, as many gates as there are passes
+[e] ⟦conteggi¦counts⟧ : appaiono soltanto quando il circuito viene eseguito
+@ they appear only when the circuit is run
+:::
+**Il tempo della costruzione.** Python gira, i cicli si srotolano, le `if` decidono quali porte aggiungere. Sono scelte classiche, fatte su numeri che il programma conosce.
+@ **The time of construction.** Python runs, the loops unroll, the `if` decide which gates to add. These are classical choices, made on numbers that the program knows.
+**Il tempo dell'esecuzione.** Python ha finito. La macchina percorre l'elenco e restituisce bit. Una variabile Python non può contenere «il valore del qubit $2$», perché quando la riga viene letta quel valore non esiste.
+@ **The time of execution.** Python has finished. The machine goes through the list and returns bits. A Python variable cannot contain “the value of qubit $2$”, because when the line is read that value does not exist.
+**Un circuito al contrario.** Per disfare si percorre l'elenco dall'ultima porta alla prima, sostituendo ogni porta con la sua inversa:
+@ **A circuit in reverse.** To undo, one goes through the list from the last gate to the first, replacing each gate with its inverse:
+= $$(U_k\cdots U_2U_1)^{-1}=U_1^{-1}U_2^{-1}\cdots U_k^{-1}.$$
+È il modo più semplice per collaudare un circuito: eseguirlo, disfarlo e controllare di essere tornati a $\ket{0\cdots0}$.
+@ It is the simplest way to test a circuit: run it, undo it and check that one is back at $\ket{0\cdots0}$.
+::: approfondimento Simulare con Python e simulare con una macchina ¦ Simulating with Python and simulating with a machine
+`Statevector(qc)` calcola tutte le ampiezze, e serve per capire. Ogni ampiezza occupa $16$ byte: trenta qubit chiedono $17$ gigabyte, quaranta diciassettemila. Una macchina vera fa il contrario: accetta centinaia di qubit e restituisce soltanto conteggi. Un programma ben scritto separa la costruzione dall'esecuzione, e lo stesso circuito si può consegnare all'uno o all'altra.
+@ `Statevector(qc)` computes all the amplitudes, and serves to understand. Every amplitude takes $16$ bytes: thirty qubits ask for $17$ gigabytes, forty for seventeen thousand. A real machine does the opposite: it accepts hundreds of qubits and returns only counts. A well-written program separates construction from execution, and the same circuit can be handed to one or to the other.
+:::
+
+# dimostrazione
+**La catena mette tutti d'accordo.** Per induzione sul numero $m$ di qubit già raggiunti. Dopo la $H$, con $m=1$, lo stato è $\tfrac1{\sqrt2}(\ket0+\ket1)\ket{0\cdots0}$. Se i primi $m$ qubit sono in $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$ e il successivo è a $0$, il CNOT dall'ultimo raggiunto al nuovo lascia il primo termine com'è e nel secondo rovescia il nuovo. I qubit d'accordo diventano $m+1$. $\square$
+@ **The chain puts everyone in agreement.** By induction on the number $m$ of qubits already reached. After the $H$, with $m=1$, the state is $\tfrac1{\sqrt2}(\ket0+\ket1)\ket{0\cdots0}$. If the first $m$ qubits are in $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$ and the next one is at $0$, the CNOT from the last one reached to the new one leaves the first term as it is and in the second flips the new one. The qubits in agreement become $m+1$. $\square$
+**Meno di così non si può, con i raddoppi.** Un CNOT raggiunge un solo qubit nuovo, quindi ne servono almeno $n-1$. In una colonna ogni qubit già raggiunto può comandarne uno nuovo: i raggiunti al più raddoppiano. Dopo $d$ colonne sono al più $2^d$, e per arrivare a $n$ servono almeno $\log_2n$ colonne. La funzione del laboratorio usa esattamente $\lceil\log_2n\rceil$ colonne di CNOT. $\square$
+@ **With doublings, less than this is impossible.** A CNOT reaches a single new qubit, so at least $n-1$ are needed. In one column every qubit already reached can control a new one: those reached at most double. After $d$ columns they are at most $2^d$, and to get to $n$ at least $\log_2n$ columns are needed. The function of the laboratory uses exactly $\lceil\log_2n\rceil$ columns of CNOTs. $\square$
+
+# esempi
+::: esempio Leggere un ciclo dentro un ciclo ¦ Reading a loop inside a loop
+Quante porte costruisce questo programma, in funzione di $n$?
+@ How many gates does this program build, as a function of $n$?
+```qiskit Due cicli, uno nell'altro ¦ Two loops, one inside the other
+from math import pi
+from qiskit import QuantumCircuit
+
+for n in (3, 10, 100):
+    qc = QuantumCircuit(n)
+    for q in range(n):
+        for k in range(q):
+            qc.cp(pi / 2 ** (q - k), k, q)
+        qc.h(q)
+    print(n, "qubit:", qc.size(), "⟦porte¦gates⟧")
+>>> uscita
+⟦3 qubit: 6 porte¦3 qubit: 6 gates⟧
+⟦10 qubit: 55 porte¦10 qubit: 55 gates⟧
+⟦100 qubit: 5050 porte¦100 qubit: 5050 gates⟧
+```
+**Il ciclo interno.** Per ogni $q$ fa $q$ giri: in tutto $0+1+\cdots+(n-1)=\tfrac{n(n-1)}2$.
+@ **The inner loop.** For each $q$ it makes $q$ passes: in all $0+1+\cdots+(n-1)=\tfrac{n(n-1)}2$.
+**Le H.** Una per qubit: $n$.
+@ **The H.** One per qubit: $n$.
+**Il totale.** $\tfrac{n(n+1)}2$: con $n=10$ sono $55$, con $n=100$ sono $5050$.
+@ **The total.** $\tfrac{n(n+1)}2$: with $n=10$ it is $55$, with $n=100$ it is $5050$.
+**La lettura.** Due cicli annidati, crescita quadratica, come negli [algoritmi classici](unit:costo-degli-algoritmi-1). Questo circuito tornerà: è l'ossatura della trasformata di Fourier quantistica.
+@ **The reading.** Two nested loops, quadratic growth, as in [classical algorithms](unit:costo-degli-algoritmi-1). This circuit will come back: it is the skeleton of the quantum Fourier transform.
+:::
+::: esempio Una funzione che restituisce un circuito ¦ A function that returns a circuit
+Scrivi una funzione che restituisca un circuito con $n$ qubit di dati e uno di risposta, il numero $n$, che riceve la somma modulo $2$ dei dati.
+@ Write a function that returns a circuit with $n$ data qubits and one answer qubit, number $n$, which receives the sum of the data modulo $2$.
+**Il corpo.** `qc = QuantumCircuit(n + 1)`, poi il ciclo `for q in range(n): qc.cx(q, n)`, infine `return qc`.
+@ **The body.** `qc = QuantumCircuit(n + 1)`, then the loop `for q in range(n): qc.cx(q, n)`, finally `return qc`.
+**La verifica.** Con $n=3$ e i dati $110$: due CNOT agiscono, e la risposta torna a $0$. Con $111$ ne agiscono tre, e vale $1$.
+@ **The check.** With $n=3$ and data $110$: two CNOTs act, and the answer returns to $0$. With $111$ three act, and it is $1$.
+**La lettura.** Restituire il circuito, invece di eseguirlo dentro la funzione, permette di comporlo con altri, invertirlo e contarne le porte.
+@ **The reading.** Returning the circuit, instead of running it inside the function, allows it to be composed with others, inverted and its gates counted.
+:::
+::: esempio Calcolare, usare, disfare ¦ Compute, use, undo
+Un circuito `andata` scrive un risultato sui qubit di servizio, un circuito `copia` lo usa. Poi bisogna [ripulire](unit:porte-a-piu-qubit-3).
+@ A circuit `forward` writes a result on the service qubits, a circuit `copy` uses it. Then one must [clean up](unit:porte-a-piu-qubit-3).
+**La riga.** `qc = andata.compose(copia).compose(andata.inverse())`.
+@ **The line.** `qc = forward.compose(copy).compose(forward.inverse())`.
+**Il conto.** Se `andata` ha $g$ porte e `copia` ne ha $c$, in tutto sono $2g+c$.
+@ **The count.** If `forward` has $g$ gates and `copy` has $c$, in all they are $2g+c$.
+**La lettura.** La parte più facile da sbagliare a mano, l'ordine rovesciato con le porte invertite, la scrive il programma.
+@ **The reading.** The part easiest to get wrong by hand, the reversed order with the inverted gates, is written by the program.
+:::
+```qiskit Una catena lunga quanto si vuole ¦ A chain as long as you like
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+def ⟦catena¦chain⟧(n):
+    qc = QuantumCircuit(n)
+    qc.h(n - 1)
+    for q in range(n - 1, 0, -1):
+        qc.cx(q, q - 1)
+    return qc
+
+print(⟦catena¦chain⟧(3).draw(reverse_bits=True))
+for n in (3, 10, 100):
+    qc = ⟦catena¦chain⟧(n)
+    print(n, "qubit:", qc.size(), "⟦porte, profondità¦gates, depth⟧", qc.depth())
+
+⟦stato¦state⟧ = Statevector(⟦catena¦chain⟧(3))
+⟦stato¦state⟧.seed(7)
+print("⟦mille letture:¦a thousand readings:⟧", {str(k): int(v) for k, v in ⟦stato¦state⟧.sample_counts(1000).items()})
+
+⟦giro¦trip⟧ = ⟦catena¦chain⟧(3).compose(⟦catena¦chain⟧(3).inverse())
+print("⟦andata e ritorno:¦there and back:⟧", {str(k): round(float(p), 6) for k, p in Statevector(⟦giro¦trip⟧).probabilities_dict().items() if p > 1e-9})
+>>> uscita
+     ┌───┐          
+q_2: ┤ H ├──■───────
+     └───┘┌─┴─┐     
+q_1: ─────┤ X ├──■──
+          └───┘┌─┴─┐
+q_0: ──────────┤ X ├
+               └───┘
+⟦3 qubit: 3 porte, profondità 3¦3 qubit: 3 gates, depth 3⟧
+⟦10 qubit: 10 porte, profondità 10¦10 qubit: 10 gates, depth 10⟧
+⟦100 qubit: 100 porte, profondità 100¦100 qubit: 100 gates, depth 100⟧
+⟦mille letture: {'000': 502, '111': 498}¦a thousand readings: {'000': 502, '111': 498}⟧
+⟦andata e ritorno: {'000': 1.0}¦there and back: {'000': 1.0}⟧
+```
+Il disegno mette in alto il qubit $2$, come in tutte le figure di questa galassia. Senza `reverse_bits=True` Qiskit disegna in alto il qubit $0$.
+@ The drawing puts qubit $2$ at the top, as in all the figures of this galaxy. Without `reverse_bits=True` Qiskit draws qubit $0$ at the top.
+
+# errori
+::: errore Interrogare un qubit mentre si costruisce ¦ Asking a qubit while building
+In una riga come `if qc.measure(0, 0) == 1:` il comando `measure` aggiunge una voce all'elenco, senza leggere nessun bit. La decisione va scritta dentro il circuito, con le istruzioni della prossima lezione.
+@ In a line such as `if qc.measure(0, 0) == 1:` the command `measure` adds an item to the list, and no bit is read. The decision must be written inside the circuit, with the instructions of the next lesson.
+:::
+::: errore Scambiare controllo e bersaglio ¦ Swapping control and target
+In `cx(a, b)` il primo è il controllo. Invertirli dà spesso un circuito che funziona sulle configurazioni provate e fallisce sulle altre.
+@ In `cx(a, b)` the first is the control. Inverting them often gives a circuit that works on the configurations tried and fails on the others.
+:::
+::: errore Fidarsi di un programma che gira ¦ Trusting a program that runs
+Un indice sbagliato di uno produce quasi sempre un circuito valido. Prima di passare a cento qubit si provano due e tre, si guarda il disegno e si controllano le ampiezze.
+@ An index off by one almost always produces a valid circuit. Before moving to a hundred qubits one tries two and three, looks at the drawing and checks the amplitudes.
+:::
+
+# esercizi
+::: esercizio Che cosa costruisce? ¦ What does it build? [base]
+Scrivi l'elenco delle porte prodotte da `for k in range(3): qc.cx(k, k + 1)` su quattro qubit, e di' che cosa accade a $\ket{0001}$, con il qubit $0$ a destra.
+@ Write the list of gates produced by `for k in range(3): qc.cx(k, k + 1)` on four qubits, and say what happens to $\ket{0001}$, with qubit $0$ on the right.
+>>> soluzione
+**Le porte.** `cx(0, 1)`, `cx(1, 2)`, `cx(2, 3)`.
+@ **The gates.** `cx(0, 1)`, `cx(1, 2)`, `cx(2, 3)`.
+---
+**Il percorso.** $0001\to0011\to0111\to1111$: il valore $1$ si propaga lungo la catena.
+@ **The path.** $0001\to0011\to0111\to1111$: the value $1$ propagates along the chain.
+:::
+::: esercizio Scrivere il contrario ¦ Writing the inverse [base]
+Un circuito è costruito con `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Scrivi a mano le righe di `qc.inverse()`.
+@ A circuit is built with `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Write by hand the lines of `qc.inverse()`.
+>>> soluzione
+**L'ordine.** Si parte dall'ultima.
+@ **The order.** Start from the last one.
+---
+**Le righe.** `qc.sdg(0)`, `qc.cx(1, 0)`, `qc.tdg(1)`, `qc.h(1)`. $H$ e CNOT sono inverse di se stesse.
+@ **The lines.** `qc.sdg(0)`, `qc.cx(1, 0)`, `qc.tdg(1)`, `qc.h(1)`. $H$ and CNOT are their own inverses.
+:::
+::: esercizio Quante porte, quante colonne ¦ How many gates, how many columns [medio]
+La funzione che raddoppia viene chiamata con $n=20$. Quante porte costruisce? Quante colonne occupa? E la catena?
+@ The function that doubles is called with $n=20$. How many gates does it build? How many columns does it take? And the chain?
+>>> soluzione
+**Le porte.** Una $H$ e $19$ CNOT in entrambi i casi: $20$.
+@ **The gates.** One $H$ and $19$ CNOTs in both cases: $20$.
+---
+**Il raddoppio.** I raggiunti sono $1,2,4,8,16,20$: cinque colonne di CNOT, più quella della $H$. In tutto $6$.
+@ **The doubling.** Those reached are $1,2,4,8,16,20$: five columns of CNOTs, plus the one of the $H$. In all $6$.
+---
+**La catena.** $19$ colonne più una: $20$.
+@ **The chain.** $19$ columns plus one: $20$.
+:::
+::: esercizio Trovare lo sbaglio ¦ Finding the mistake [medio]
+Il ciclo `for k in range(n): qc.swap(k, n - 1 - k)` dovrebbe scambiare i qubit in posizione simmetrica, il primo con l'ultimo e così via. Con $n=4$ il circuito lascia tutto com'era. Perché? Correggilo.
+@ The loop `for k in range(n): qc.swap(k, n - 1 - k)` should swap the qubits in symmetric positions, the first with the last and so on. With $n=4$ the circuit leaves everything as it was. Why? Correct it.
+>>> soluzione
+**I giri.** $k=0$ scambia $0$ e $3$; $k=1$ scambia $1$ e $2$; $k=2$ scambia di nuovo $2$ e $1$; $k=3$ di nuovo $3$ e $0$.
+@ **The passes.** $k=0$ swaps $0$ and $3$; $k=1$ swaps $1$ and $2$; $k=2$ swaps $2$ and $1$ again; $k=3$ swaps $3$ and $0$ again.
+---
+**La causa.** Ogni coppia viene scambiata due volte. Con $n$ dispari c'è anche uno scambio del qubit centrale con se stesso, che Qiskit rifiuta.
+@ **The cause.** Every pair is swapped twice. With $n$ odd there is also a swap of the central qubit with itself, which Qiskit refuses.
+---
+**La correzione.** `for k in range(n // 2):`.
+@ **The correction.** `for k in range(n // 2):`.
+:::
+::: esercizio Un sommatore scritto da un programma ¦ An adder written by a program [avanzato]
+Vuoi sommare $1$ al numero scritto su $n$ qubit, con il qubit $0$ meno significativo. Il qubit $k$ si rovescia quando tutti quelli sotto di lui valgono $1$. Scrivi il ciclo con `qc.mcx(controlli, bersaglio)`, che è una $X$ con un elenco di controlli. In quale ordine vanno i qubit?
+@ You want to add $1$ to the number written on $n$ qubits, with qubit $0$ the least significant. Qubit $k$ flips when all those below it are $1$. Write the loop with `qc.mcx(controls, target)`, which is an $X$ with a list of controls. In which order do the qubits go?
+>>> soluzione
+**La regola.** Ogni qubit deve guardare i valori vecchi di quelli sotto. Si comincia quindi dal più alto, finché gli altri sono ancora intatti.
+@ **The rule.** Every qubit must look at the old values of those below. So one starts from the highest, while the others are still untouched.
+---
+**Il ciclo.** `for k in range(n - 1, 0, -1): qc.mcx(list(range(k)), k)`, e alla fine `qc.x(0)`.
+@ **The loop.** `for k in range(n - 1, 0, -1): qc.mcx(list(range(k)), k)`, and at the end `qc.x(0)`.
+---
+**La prova.** Da $011$: il qubit $2$ vede $11$ e si rovescia, $111$; il qubit $1$ vede $1$ e si rovescia, $101$; il qubit $0$ si rovescia, $100$. $3+1=4$.
+@ **The test.** From $011$: qubit $2$ sees $11$ and flips, $111$; qubit $1$ sees $1$ and flips, $101$; qubit $0$ flips, $100$. $3+1=4$.
+---
+**Il contrario.** `qc.inverse()` sottrae $1$, gratis.
+@ **The inverse.** `qc.inverse()` subtracts $1$, for free.
+:::
+
+# domande
+::: domanda Quando si muovono i qubit ¦ When the qubits move
+Un programma costruisce un circuito con un ciclo di mille giri e poi lo esegue una volta. Quante volte viene eseguito il ciclo dalla macchina quantistica?
+@ A program builds a circuit with a loop of a thousand passes and then runs it once. How many times is the loop executed by the quantum machine?
+( ) Mille. | La macchina esegue porte, e il ciclo non c'è più.
+@ A thousand. | The machine executes gates, and the loop is no longer there.
+( ) Una. | Anche una volta sola sarebbe troppo: il ciclo appartiene al programma.
+@ Once. | Even once would be too many: the loop belongs to the program.
+(x) Nessuna: riceve l'elenco già srotolato. | Il ciclo si è svolto in Python, durante la costruzione.
+@ None: it receives the list already unrolled. | The loop took place in Python, during construction.
+:::
+::: domanda Una variabile per un qubit ¦ A variable for a qubit
+Uno studente vuole che, se il qubit $1$ vale $1$, venga aggiunta una $X$ sul qubit $0$, senza misurare nulla. Che cosa gli consigli?
+@ A student wants an $X$ to be added on qubit $0$ if qubit $1$ is $1$, without measuring anything. What do you advise?
+( ) Costruire due circuiti e scegliere quello giusto. | Per scegliere bisognerebbe conoscere il valore prima di cominciare.
+@ To build two circuits and choose the right one. | To choose one would have to know the value before starting.
+(x) `qc.cx(1, 0)`. | La decisione appartiene al circuito, e un controllo la prende anche in sovrapposizione.
+@ `qc.cx(1, 0)`. | The decision belongs to the circuit, and a control takes it even in superposition.
+( ) `if qc.data[1] == 1: qc.x(0)`. | Quella riga guarda l'elenco delle istruzioni, che ignora i valori.
+@ `if qc.data[1] == 1: qc.x(0)`. | That line looks at the list of instructions, which ignores the values.
+:::
+::: domanda Collaudare senza conoscere la risposta ¦ Testing without knowing the answer
+Il circuito `qc.compose(qc.inverse())` riporta sempre a $0\cdots0$. Che cosa dimostra?
+@ The circuit `qc.compose(qc.inverse())` always returns to $0\cdots0$. What does it prove?
+(x) Soltanto che macchina e strumenti funzionano su quel circuito. | Per sapere se è quello giusto servono casi con risposta nota.
+@ Only that machine and tools work on that circuit. | To know whether it is the right one, cases with a known answer are needed.
+( ) Che `qc` fa ciò che volevi. | Anche un circuito sbagliato si disfa perfettamente.
+@ That `qc` does what you wanted. | A wrong circuit undoes itself perfectly too.
+( ) Che `qc` non crea entanglement. | Il ritorno riesce con qualunque entanglement in mezzo.
+@ That `qc` creates no entanglement. | The return succeeds with any entanglement in between.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un programma in Qiskit costruisce un elenco di porte; i qubit entrano in scena dopo.
+@ A Qiskit program builds a list of gates; the qubits come on stage later.
+- Cicli e funzioni scrivono circuiti di qualunque misura, e si contano come nei programmi ordinari.
+@ Loops and functions write circuits of any size, and are counted as in ordinary programs.
+- Un circuito si compone, si inverte, si misura in porte e in colonne.
+@ A circuit is composed, inverted, measured in gates and in columns.
+- Una decisione che dipende da un qubit si scrive con un controllo dentro il circuito.
+@ A decision that depends on a qubit is written with a control inside the circuit.
+- Prima si collaudano i casi piccoli, con la risposta nota.
+@ First one tests small cases, with a known answer.
+:::
+**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); per cicli e funzioni, [Una riga alla volta](unit:fondamenti-di-programmazione-1).
+@ **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); for loops and functions, [One line at a time](unit:fondamenti-di-programmazione-1).
+**Dopo questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2).
+@ **After this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2).
+**Per esercitarsi**: i programmi in Python si possono provare in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+@ **To practise**: the programs in Python can be tried in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Per approfondire**: A. Javadi-Abhari e altri, «Quantum computing with Qiskit», 2024; la documentazione di Qiskit, *Construct circuits*.
+@ **Further reading**: A. Javadi-Abhari and others, “Quantum computing with Qiskit”, 2024; the Qiskit documentation, *Construct circuits*.

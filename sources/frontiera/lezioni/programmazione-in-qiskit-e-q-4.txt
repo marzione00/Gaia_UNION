@@ -1,0 +1,317 @@
+unit: programmazione-in-qiskit-e-q-4
+titolo: Un esperimento intero ¦ A whole experiment
+sottotitolo: Il gioco delle due domande su una macchina con i suoi guasti: progetto, conti, conclusioni ¦ The game of the two questions on a machine with its faults: plan, calculations, conclusions
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Convincere chi non si fida ¦ Convincing someone who does not trust you
+Un'azienda ti offre l'uso di una macchina e assicura che i suoi qubit si intrecciano davvero. Tu puoi soltanto spedirle circuiti e ricevere conteggi. Quali circuiti mandi, quante volte li fai eseguire, e quale risultato ti convincerebbe?
+@ A company offers you the use of a machine and assures you that its qubits really get entangled. You can only send it circuits and receive counts. Which circuits do you send, how many times do you have them run, and which result would convince you?
+:::
+Una domanda precisa esiste già: [il gioco delle due domande](unit:sistemi-composti-ed-entanglement-4). Nessun accordo preso in anticipo supera $S=2$, una coppia intrecciata arriva a $2\sqrt2\approx2{,}83$. In questa lezione lo si gioca per intero, con guasti, incertezze e un verdetto. È il modello di ogni esperimento su una macchina quantistica.
+@ A precise question already exists: [the game of the two questions](unit:sistemi-composti-ed-entanglement-4). No agreement made beforehand exceeds $S=2$, an entangled pair gets to $2\sqrt2\approx2.83$. In this lesson it is played in full, with faults, uncertainties and a verdict. It is the model of every experiment on a quantum machine.
+
+# idea
+::: idea Un processo in tribunale ¦ A trial in court
+In un processo si decide prima quali prove basterebbero, poi si raccolgono, e alla fine si chiede se un'altra spiegazione regge ancora. L'accusa deve mettere in conto testimoni distratti e misure imprecise. Un esperimento segue lo stesso ordine: la soglia si fissa **prima** di guardare i dati, e il verdetto riguarda le spiegazioni alternative.
+@ In a trial one decides first which evidence would be enough, then collects it, and at the end asks whether another explanation still holds. The prosecution must allow for distracted witnesses and imprecise measurements. An experiment follows the same order: the threshold is fixed **before** looking at the data, and the verdict concerns the alternative explanations.
+:::
+La soglia è $2$. La spiegazione alternativa è un accordo: ogni qubit ha già in tasca le risposte.
+@ The threshold is $2$. The alternative explanation is an agreement: every qubit already has the answers in its pocket.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un processo si fa una volta. L'esperimento si può rifare domani, da altri, su un'altra macchina.
+@ A trial takes place once. The experiment can be repeated tomorrow, by others, on another machine.
+- Un tribunale assolve se restano dubbi. Un esperimento che non supera la soglia lascia la domanda aperta, senza assolvere nessuno.
+@ A court acquits if doubts remain. An experiment that does not pass the threshold leaves the question open, and acquits nobody.
+
+# esperimento
+Nel laboratorio la macchina ha due difetti: alcune coppie si guastano e rispondono a caso, e ogni lettura sbaglia con una certa probabilità. In basso la somma misurata, con la sua barra d'errore.
+@ In the laboratory the machine has two defects: some pairs break down and answer at random, and every reading errs with a certain probability. At the bottom the measured sum, with its error bar.
+::: previsione Prima la qualità o la quantità? ¦ Quality or quantity first?
+Con metà delle coppie guaste e diecimila esecuzioni per circuito, la somma supererà $2$?
+@ With half of the pairs broken and ten thousand runs per circuit, will the sum exceed $2$?
+( ) Sì, perché le esecuzioni sono tantissime.
+@ Yes, because the runs are very many.
+( ) Sì, ma la barra d'errore sarà larga.
+@ Yes, but the error bar will be wide.
+( ) Dipende dalla fortuna.
+@ It depends on luck.
+(x) No: la barra sarà stretta, attorno a un valore sotto $2$.
+@ No: the bar will be narrow, around a value below $2$.
+>>> esito
+Le coppie guaste moltiplicano la somma per la quota di quelle buone: $\tfrac12\cdot2{,}83\approx1{,}41$. Le esecuzioni stringono la barra, e il centro resta dov'è.
+@ The broken pairs multiply the sum by the share of good ones: $\tfrac12\cdot2.83\approx1.41$. The runs narrow the bar, and the centre stays where it is.
+:::
+::: laboratorio esecuzioni
+{"vista":"esperimento","intatte":0.95,"lettura":0.02,"colpi":200}
+---
+Con le letture perfette, abbassa la quota di coppie intatte: dove la somma scende sotto $2$? Poi torna al $95\%$ e aumenta l'errore di lettura. Infine cerca il numero più piccolo di esecuzioni con cui la barra resta quasi sempre sopra $2$, ripetendo più volte.
+@ With perfect readings, lower the share of intact pairs: where does the sum fall below $2$? Then go back to $95\%$ and increase the reading error. Finally look for the smallest number of runs with which the bar almost always stays above $2$, repeating several times.
+:::
+Il confine per le coppie è circa il $71\%$. Sotto quella quota nessuna quantità di dati può convincere, con questo gioco.
+@ The boundary for the pairs is about $71\%$. Below that share no amount of data can convince, with this game.
+
+# formalismo
+**Il circuito.** $H$ e CNOT creano la coppia. Per interrogare un qubit lungo la direzione $a$ lo si gira di $-a$ attorno a $y$, e poi si legge. Le quattro scelte $a\in\{0°,90°\}$, $b\in\{45°,-45°\}$ danno quattro circuiti.
+@ **The circuit.** $H$ and CNOT create the pair. To question a qubit along the direction $a$ one turns it by $-a$ about $y$, and then reads. The four choices $a\in\{0°,90°\}$, $b\in\{45°,-45°\}$ give four circuits.
+::: lettura Dal circuito alla barra d'errore ¦ From the circuit to the error bar
+{{fig:giocosuunamacchina}}
+---
+$$\parte{s}{S}=E(0°,45°)+E(0°,-45°)+E(90°,45°)-E(90°,-45°)$$
+[c] $H$, CNOT : la coppia intrecciata, uguale in tutti e quattro i circuiti
+@ the entangled pair, the same in all four circuits
+[a] $R_y(-a)$, $R_y(-b)$ : la domanda, scelta per ogni circuito
+@ the question, chosen for each circuit
+[m] ⟦lettura¦reading⟧ : concordi vale $+1$, discordi vale $-1$; $E$ è la media
+@ agreeing counts $+1$, disagreeing counts $-1$; $E$ is the mean
+[s] $S\pm2\sigma$ : il verdetto è chiaro se tutta la barra sta sopra $2$
+@ the verdict is clear if the whole bar lies above $2$
+:::
+::: legge La somma di una macchina con guasti ¦ The sum of a machine with faults
+Se una quota $w$ delle coppie è intatta, le altre rispondono a caso e ogni lettura sbaglia con probabilità $r$, allora
+@ If a share $w$ of the pairs is intact, the others answer at random and every reading errs with probability $r$, then
+= $$E(a,b)=w\,(1-2r)^2\cos(a-b)\,,\qquad S=2\sqrt2\;w\,(1-2r)^2 .$$
+:::
+Con $w=0{,}95$ e $r=0{,}02$ si ha $S\approx2{,}48$. Per superare $2$ serve $w(1-2r)^2>\tfrac1{\sqrt2}\approx0{,}707$.
+@ With $w=0.95$ and $r=0.02$ one has $S\approx2.48$. To exceed $2$ one needs $w(1-2r)^2>\tfrac1{\sqrt2}\approx0.707$.
+**L'incertezza.** Ogni media ha varianza $\tfrac{1-E^2}N$, e le quattro si sommano:
+@ **The uncertainty.** Every mean has variance $\tfrac{1-E^2}N$, and the four add up:
+= $$\sigma_S=\sqrt{\textstyle\sum_k\frac{1-E_k^2}N}\ \approx\ \frac{1{,}57}{\sqrt N}\quad\text{⟦per¦for⟧ }S\approx2{,}48 .$$
+**Il piano, nell'ordine.**
+@ **The plan, in order.**
+= 1. ⟦Una domanda con due risposte possibili, e la soglia che le separa.¦A question with two possible answers, and the threshold that separates them.⟧
+= 2. ⟦I circuiti, provati su un simulatore senza guasti.¦The circuits, tried on a simulator without faults.⟧
+= 3. ⟦I difetti della macchina, misurati con circuiti dalla risposta nota.¦The defects of the machine, measured with circuits whose answer is known.⟧
+= 4. ⟦Il numero di esecuzioni, calcolato prima.¦The number of runs, calculated beforehand.⟧
+= 5. ⟦I dati, tutti, con le loro barre.¦The data, all of them, with their bars.⟧
+= 6. ⟦La conclusione, e ciò che resta escluso.¦The conclusion, and what remains out of its reach.⟧
+**Correggere le letture.** Preparando $00$ e contando quante volte si legge altro si trova $r$. Dividere ogni media per $(1-2r)^2$ dà il valore che si leggerebbe con strumenti perfetti, e **allarga** la barra dello stesso fattore. È utile per stimare un'energia. Per convincere uno scettico si presentano i dati senza correzione, perché la correzione presuppone di sapere come sbaglia la macchina.
+@ **Correcting the readings.** By preparing $00$ and counting how many times something else is read one finds $r$. Dividing every mean by $(1-2r)^2$ gives the value that would be read with perfect instruments, and **widens** the bar by the same factor. It is useful to estimate an energy. To convince a sceptic one presents the data without correction, because the correction presupposes knowing how the machine errs.
+::: approfondimento Che cosa resta possibile ¦ What remains possible
+Su un processore i due qubit distano meno di un millimetro, e un segnale potrebbe passare dall'uno all'altro durante la misura. Superare $2$ esclude quindi gli accordi, e lascia aperta la comunicazione nascosta. Per chiudere anche quella strada bisogna allontanare i qubit abbastanza da battere la luce. Un gruppo del Politecnico di Zurigo lo ha fatto nel $2023$ con due circuiti superconduttori collegati da un tubo freddo lungo $30$ metri: oltre un milione di prove, $S=2{,}0747\pm0{,}0033$.
+@ On a processor the two qubits are less than a millimetre apart, and a signal could pass from one to the other during the measurement. Exceeding $2$ therefore rules out agreements, and leaves hidden communication open. To close that road too the qubits must be moved far enough apart to beat light. A group at ETH Zurich did it in $2023$ with two superconducting circuits joined by a cold pipe $30$ metres long: over a million trials, $S=2.0747\pm0.0033$.
+:::
+
+# dimostrazione
+**La domanda lungo a.** Leggere $Z$ dopo $R_y(-a)$ equivale a misurare $R_y(a)\,Z\,R_y(-a)=\cos a\,Z+\sin a\,X$: il giro porta l'asse $z$ nella direzione $a$ del piano $xz$.
+@ **The question along a.** Reading $Z$ after $R_y(-a)$ is equivalent to measuring $R_y(a)\,Z\,R_y(-a)=\cos a\,Z+\sin a\,X$: the turn takes the $z$ axis to the direction $a$ of the $xz$ plane.
+**La correlazione della coppia.** Per $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$ si ha $\langle ZZ\rangle=\langle XX\rangle=1$ e $\langle ZX\rangle=\langle XZ\rangle=0$. Quindi $E=\cos a\cos b+\sin a\sin b=\cos(a-b)$. Con le quattro scelte: $\cos45°$ tre volte e $\cos135°$ con il segno meno, in tutto $4\cdot\tfrac{\sqrt2}2=2\sqrt2$.
+@ **The correlation of the pair.** For $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$ one has $\langle ZZ\rangle=\langle XX\rangle=1$ and $\langle ZX\rangle=\langle XZ\rangle=0$. So $E=\cos a\cos b+\sin a\sin b=\cos(a-b)$. With the four choices: $\cos45°$ three times and $\cos135°$ with the minus sign, in all $4\cdot\tfrac{\sqrt2}2=2\sqrt2$.
+**I guasti.** Una coppia che risponde a caso ha media $0$: la media complessiva è $w\cos(a-b)$. Un errore di lettura cambia segno al prodotto. Per una lettura il segno medio è $(1-r)-r=1-2r$, e per due letture indipendenti i fattori si moltiplicano: $(1-2r)^2$. $\square$
+@ **The faults.** A pair that answers at random has mean $0$: the overall mean is $w\cos(a-b)$. A reading error changes the sign of the product. For one reading the mean sign is $(1-r)-r=1-2r$, and for two independent readings the factors multiply: $(1-2r)^2$. $\square$
+
+# esempi
+::: esempio Quante esecuzioni ordinare ¦ How many runs to order
+Ci si aspetta $S\approx2{,}48$. Si vuole stare $5$ scarti sopra la soglia.
+@ One expects $S\approx2.48$. One wants to be $5$ deviations above the threshold.
+**La distanza.** $2{,}476-2=0{,}476$, quindi $\sigma_S\le0{,}095$.
+@ **The distance.** $2.476-2=0.476$, so $\sigma_S\le0.095$.
+**Il numero.** $N=\bigl(\tfrac{1{,}571}{0{,}0953}\bigr)^2\approx272$ per circuito, poco più di mille in tutto.
+@ **The number.** $N=\bigl(\tfrac{1.571}{0.0953}\bigr)^2\approx272$ per circuit, a little more than a thousand in all.
+**La prudenza.** Se la macchina fosse un po' peggiore del previsto, con $S=2{,}2$, ne servirebbero circa $1700$. Se ne ordinano $2000$ per circuito: in tutto costano due secondi.
+@ **The caution.** If the machine were a little worse than expected, with $S=2.2$, about $1700$ would be needed. One orders $2000$ per circuit: in all they cost two seconds.
+:::
+::: esempio Un collaudo prima del gioco ¦ A test before the game
+Preparando $00$ per $5000$ volte si legge $01$ $98$ volte, $10$ $104$ volte e $11$ $2$ volte. Quanto vale $r$? Quale $S$ massimo permettono le letture?
+@ Preparing $00$ for $5000$ times one reads $01$ $98$ times, $10$ $104$ times and $11$ twice. How much is $r$? What maximum $S$ do the readings allow?
+**Gli errori.** Il qubit $0$ sbaglia $98+2=100$ volte, il qubit $1$ $104+2=106$: in media $\tfrac{103}{5000}\approx2{,}1\%$.
+@ **The errors.** Qubit $0$ errs $98+2=100$ times, qubit $1$ $104+2=106$: on average $\tfrac{103}{5000}\approx2.1\%$.
+**Il limite.** $(1-2\cdot0{,}0206)^2\approx0{,}919$ e $S\le2{,}60$ anche con coppie perfette.
+@ **The limit.** $(1-2\cdot0.0206)^2\approx0.919$ and $S\le2.60$ even with perfect pairs.
+**La lettura.** Le due letture sbagliano insieme $2$ volte su $5000$, come ci si aspetta se gli errori sono indipendenti: $5000\cdot0{,}0206^2\approx2{,}1$.
+@ **The reading.** The two readings err together $2$ times in $5000$, as expected if the errors are independent: $5000\cdot0.0206^2\approx2.1$.
+:::
+::: esempio Scrivere la conclusione ¦ Writing the conclusion
+Con $2000$ esecuzioni per circuito si trova $S=2{,}44\pm0{,}04$. Che cosa si può scrivere?
+@ With $2000$ runs per circuit one finds $S=2.44\pm0.04$. What can be written?
+**Si può scrivere.** «La somma supera di undici scarti il limite degli accordi. I conteggi di questa macchina non si spiegano con risposte decise in anticipo da qubit isolati.»
+@ **One can write.** “The sum exceeds the limit of agreements by eleven deviations. The counts of this machine cannot be explained by answers decided in advance by isolated qubits.”
+**Non si può scrivere.** «I qubit comunicano più veloci della luce», né «La macchina eseguirà bene circuiti da cento qubit». La prova riguarda una coppia.
+@ **One cannot write.** “The qubits communicate faster than light”, nor “The machine will run hundred-qubit circuits well”. The test concerns one pair.
+:::
+```qiskit L'esperimento, dall'inizio alla fine ¦ The experiment, from beginning to end
+from math import pi, sqrt
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import DensityMatrix
+
+⟦INTATTE, LETTURA, COLPI¦INTACT, READING, SHOTS⟧ = 0.95, 0.02, 2000
+⟦caso¦rng⟧ = np.random.default_rng(7)
+
+def ⟦esegui¦run⟧(qc, ⟦colpi¦shots⟧):
+    ⟦"""Una macchina finta: coppie guaste, poi letture sbagliate. Restituisce i conteggi."""¦"""A mock machine: broken pairs, then wrong readings. Returns the counts."""⟧
+    w = ⟦INTATTE¦INTACT⟧ if qc.num_nonlocal_gates() else 1    # ⟦si guasta solo ciò che si intreccia¦only what gets entangled breaks down⟧
+    p = w * DensityMatrix(qc).probabilities() + (1 - w) / 4
+    ⟦veri¦true⟧ = ⟦caso¦rng⟧.choice(4, size=⟦colpi¦shots⟧, p=p / p.sum())
+    ⟦sbagli¦flips⟧ = ⟦caso¦rng⟧.random((⟦colpi¦shots⟧, 2)) < ⟦LETTURA¦READING⟧
+    ⟦letti¦read⟧ = ⟦veri¦true⟧ ^ ⟦sbagli¦flips⟧[:, 0] ^ (2 * ⟦sbagli¦flips⟧[:, 1])
+    return np.bincount(⟦letti¦read⟧, minlength=4)
+
+def ⟦gioco¦game⟧(a, b):
+    qc = QuantumCircuit(2)
+    qc.h(1)
+    qc.cx(1, 0)
+    qc.ry(-a * pi / 180, 1)
+    qc.ry(-b * pi / 180, 0)
+    return qc
+
+n = ⟦esegui¦run⟧(QuantumCircuit(2), 5000)                  # ⟦collaudo delle letture¦test of the readings⟧
+r = (n[1] + n[2] + 2 * n[3]) / 10_000
+print(f"⟦errore di lettura¦reading error⟧ {r:.4f}")
+S = ⟦varianza¦variance⟧ = 0
+for a, b, ⟦segno¦sign⟧ in ((0, 45, 1), (0, -45, 1), (90, 45, 1), (90, -45, -1)):
+    n = ⟦esegui¦run⟧(⟦gioco¦game⟧(a, b), ⟦COLPI¦SHOTS⟧)
+    E = (n[0] + n[3] - n[1] - n[2]) / ⟦COLPI¦SHOTS⟧
+    print(f"a = {a:2}°  b = {b:3}°  {n}  E = {E:+.3f}")
+    S += ⟦segno¦sign⟧ * E
+    ⟦varianza¦variance⟧ += (1 - E * E) / ⟦COLPI¦SHOTS⟧
+s = sqrt(⟦varianza¦variance⟧)
+print(f"S = {S:.3f} ± {s:.3f}, ⟦sopra 2 di¦above 2 by⟧ {(S - 2) / s:.0f} ⟦scarti¦deviations⟧")
+k = (1 - 2 * r) ** 2
+print(f"⟦senza errori di lettura sarebbe¦without reading errors it would be⟧ {S / k:.3f} ± {s / k:.3f}")
+>>> uscita
+⟦errore di lettura 0.0189¦reading error 0.0189⟧
+a =  0°  b =  45°  [837 180 183 800]  E = +0.637
+a =  0°  b = -45°  [805 191 191 813]  E = +0.618
+a = 90°  b =  45°  [819 193 198 790]  E = +0.609
+a = 90°  b = -45°  [177 806 821 196]  E = -0.627
+⟦S = 2.491 ± 0.035, sopra 2 di 14 scarti¦S = 2.491 ± 0.035, above 2 by 14 deviations⟧
+⟦senza errori di lettura sarebbe 2.691 ± 0.038¦without reading errors it would be 2.691 ± 0.038⟧
+```
+I conteggi sono nell'ordine $00$, $01$, $10$, $11$. La funzione che finge la macchina è l'unica da sostituire quando ne arriva una vera: il resto dell'esperimento rimane uguale.
+@ The counts are in the order $00$, $01$, $10$, $11$. The function that pretends to be the machine is the only one to replace when a real one arrives: the rest of the experiment stays the same.
+
+# errori
+::: errore Scegliere la soglia dopo ¦ Choosing the threshold afterwards
+Chi guarda i dati e poi decide quale combinazione sommare trova sempre qualcosa di notevole. Angoli, segni e numero di esecuzioni si scrivono prima.
+@ Whoever looks at the data and then decides which combination to add always finds something remarkable. Angles, signs and number of runs are written down beforehand.
+:::
+::: errore Scartare le esecuzioni strane ¦ Discarding the odd runs
+Togliere i risultati che non piacciono può far superare $2$ anche a un accordo. Se una parte dei dati va scartata, la regola non deve guardare le risposte.
+@ Removing the results one does not like can make even an agreement exceed $2$. If part of the data must be discarded, the rule must not look at the answers.
+:::
+::: errore Credere che la correzione crei informazione ¦ Believing that the correction creates information
+Dividere per $(1-2r)^2$ sposta il centro e allarga la barra: la distanza da zero, in scarti, resta la stessa. Con molti qubit il fattore diventa minuscolo, e la barra corretta così larga da non dire più nulla.
+@ Dividing by $(1-2r)^2$ moves the centre and widens the bar: the distance from zero, in deviations, stays the same. With many qubits the factor becomes tiny, and the corrected bar so wide that it no longer says anything.
+:::
+
+# esercizi
+::: esercizio Dai conteggi alla media ¦ From the counts to the mean [base]
+Per una scelta di angoli i conteggi di $00,01,10,11$ sono $410,95,85,410$. Quanto vale $E$, con la sua incertezza?
+@ For one choice of angles the counts of $00,01,10,11$ are $410,95,85,410$. How much is $E$, with its uncertainty?
+>>> soluzione
+**La media.** $\tfrac{410+410-95-85}{1000}=0{,}64$.
+@ **The mean.** $\tfrac{410+410-95-85}{1000}=0.64$.
+---
+**L'incertezza.** $\sqrt{\tfrac{1-0{,}64^2}{1000}}\approx0{,}024$.
+@ **The uncertainty.** $\sqrt{\tfrac{1-0.64^2}{1000}}\approx0.024$.
+:::
+::: esercizio Sopra la soglia? ¦ Above the threshold? [base]
+Tre macchine danno $2{,}30\pm0{,}20$, $2{,}12\pm0{,}03$ e $1{,}95\pm0{,}01$. Che cosa concludi per ognuna, chiedendo tre scarti?
+@ Three machines give $2.30\pm0.20$, $2.12\pm0.03$ and $1.95\pm0.01$. What do you conclude for each, asking for three deviations?
+>>> soluzione
+**La prima.** $\tfrac{0{,}30}{0{,}20}=1{,}5$ scarti: servono altri dati.
+@ **The first.** $\tfrac{0.30}{0.20}=1.5$ deviations: more data are needed.
+---
+**La seconda.** $\tfrac{0{,}12}{0{,}03}=4$ scarti: supera la prova.
+@ **The second.** $\tfrac{0.12}{0.03}=4$ deviations: it passes the test.
+---
+**La terza.** Sta sotto $2$, e il gioco tace. Anche una coppia intrecciata, con abbastanza guasti, dà quel valore.
+@ **The third.** It is below $2$, and the game is silent. Even an entangled pair, with enough faults, gives that value.
+:::
+::: esercizio Quanto può sbagliare la lettura ¦ How much the reading can err [medio]
+Con il $95\%$ di coppie intatte, quale errore di lettura $r$ porta $S$ esattamente a $2$?
+@ With $95\%$ of the pairs intact, which reading error $r$ brings $S$ exactly to $2$?
+>>> soluzione
+**La condizione.** $0{,}95\,(1-2r)^2=\tfrac1{\sqrt2}$, quindi $(1-2r)^2\approx0{,}744$.
+@ **The condition.** $0.95\,(1-2r)^2=\tfrac1{\sqrt2}$, so $(1-2r)^2\approx0.744$.
+---
+**Il conto.** $1-2r\approx0{,}863$ e $r\approx6{,}9\%$.
+@ **The count.** $1-2r\approx0.863$ and $r\approx6.9\%$.
+---
+**La verifica.** Nel laboratorio, al $7\%$ la somma tende a poco meno di $2$.
+@ **The check.** In the laboratory, at $7\%$ the sum tends to a little less than $2$.
+:::
+::: esercizio Dove finisce il tempo ¦ Where the time goes [medio]
+Due macchine hanno $S=2{,}5$ e $S=2{,}1$. Per stare $5$ scarti sopra $2$, quante volte più esecuzioni chiede la seconda? Usa $\sigma_S=\sqrt{\tfrac{4-S^2/4}N}$.
+@ Two machines have $S=2.5$ and $S=2.1$. To be $5$ deviations above $2$, how many times more runs does the second ask for? Use $\sigma_S=\sqrt{\tfrac{4-S^2/4}N}$.
+>>> soluzione
+**La formula.** $N=\tfrac{25\,(4-S^2/4)}{(S-2)^2}$.
+@ **The formula.** $N=\tfrac{25\,(4-S^2/4)}{(S-2)^2}$.
+---
+**I numeri.** $S=2{,}5$: $\tfrac{25\cdot2{,}4375}{0{,}25}\approx244$. $S=2{,}1$: $\tfrac{25\cdot2{,}8975}{0{,}01}\approx7244$.
+@ **The numbers.** $S=2.5$: $\tfrac{25\cdot2.4375}{0.25}\approx244$. $S=2.1$: $\tfrac{25\cdot2.8975}{0.01}\approx7244$.
+---
+**Il rapporto.** Circa trenta volte. Una macchina migliore risparmia più tempo di una macchina più veloce.
+@ **The ratio.** About thirty times. A better machine saves more time than a faster machine.
+:::
+::: esercizio Un progetto tuo ¦ A project of your own [avanzato]
+Vuoi verificare che una macchina prepari $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$ e non una mescolanza a metà di $000$ e $111$. Quali circuiti mandi? Quale numero separa i due casi? Quante esecuzioni servono per stare $5$ scarti dalla mescolanza, se la macchina ha qualità $0{,}8$?
+@ You want to verify that a machine prepares $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$ and not a half-and-half mixture of $000$ and $111$. Which circuits do you send? Which number separates the two cases? How many runs are needed to be $5$ deviations away from the mixture, if the machine has quality $0.8$?
+>>> soluzione
+**Leggere Z.** Entrambi danno $000$ e $111$ in parti uguali: è necessario, e insufficiente.
+@ **Reading Z.** Both give $000$ and $111$ in equal parts: it is necessary, and insufficient.
+---
+**Leggere X.** Un secondo circuito ha una $H$ su ogni qubit prima della lettura e dà $\langle XXX\rangle$: vale $1$ per la sovrapposizione e $0$ per la mescolanza.
+@ **Reading X.** A second circuit has an $H$ on every qubit before the reading and gives $\langle XXX\rangle$: it is $1$ for the superposition and $0$ for the mixture.
+---
+**Le esecuzioni.** Ci si aspetta $0{,}8$, con $\sigma=\sqrt{\tfrac{1-0{,}64}N}=\tfrac{0{,}6}{\sqrt N}$. $5\sigma\le0{,}8$ dà $\sqrt N\ge3{,}75$: bastano $15$ esecuzioni. La soglia netta fa risparmiare più dei dati.
+@ **The runs.** One expects $0.8$, with $\sigma=\sqrt{\tfrac{1-0.64}N}=\tfrac{0.6}{\sqrt N}$. $5\sigma\le0.8$ gives $\sqrt N\ge3.75$: $15$ runs are enough. A sharp threshold saves more than data does.
+---
+**La lettura.** Con così poche esecuzioni la campana è un'approssimazione grossolana, e un centinaio è una scelta più onesta.
+@ **The reading.** With so few runs the bell is a rough approximation, and a hundred or so is a more honest choice.
+:::
+
+# domande
+::: domanda Una barra sottile al posto sbagliato ¦ A thin bar in the wrong place
+Dopo un milione di esecuzioni una macchina dà $S=1{,}80\pm0{,}002$. L'azienda propone di farne altre dieci milioni. Che cosa rispondi?
+@ After a million runs a machine gives $S=1.80\pm0.002$. The company proposes another ten million. What do you answer?
+(x) Rifiuto: vanno ridotti i guasti. | Il valore a cui si tende dipende solo da coppie e letture.
+@ I refuse: the faults must be reduced. | The value approached depends only on pairs and readings.
+( ) Accetto: con più dati la somma salirà. | I dati stringono la barra e lasciano il centro dov'è.
+@ I accept: with more data the sum will rise. | The data narrow the bar and leave the centre where it is.
+( ) Rifiuto: è dimostrato che i qubit sono separabili. | Sotto $2$ il gioco tace, e altre prove potrebbero rivelare un legame.
+@ I refuse: it is proved that the qubits are separable. | Below $2$ the game is silent, and other tests could reveal a bond.
+:::
+::: domanda Il dato corretto ¦ The corrected datum
+Uno studente trova $S=1{,}95\pm0{,}03$, corregge gli errori di lettura e ottiene $2{,}25\pm0{,}035$. Può annunciare di avere escluso gli accordi?
+@ A student finds $S=1.95\pm0.03$, corrects the reading errors and gets $2.25\pm0.035$. Can he announce that he has ruled out agreements?
+( ) No, perché correggere i dati è sempre scorretto. | Per stimare una grandezza la correzione è lecita e utile, se dichiarata.
+@ No, because correcting data is always improper. | To estimate a quantity the correction is legitimate and useful, if declared.
+(x) Può dire che il dato è compatibile con coppie buone lette male. | L'esclusione vale solo con i conteggi che la macchina ha davvero restituito.
+@ He can say that the datum is compatible with good pairs badly read. | Ruling out holds only with the counts that the machine actually returned.
+( ) Sì: sono sette scarti sopra $2$. | Il numero è giusto se è giusto il modello degli errori, che uno scettico può contestare.
+@ Yes: it is seven deviations above $2$. | The number is right if the model of the errors is right, and a sceptic can dispute it.
+:::
+::: domanda Che cosa si è provato ¦ What has been proved
+Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazione è sostenuta dai dati?
+@ A machine with two qubits very close together gives $S=2.6\pm0.01$. Which statement is supported by the data?
+( ) I due qubit si scambiano messaggi. | Le letture di ognuno, da sole, restano monete: nessun messaggio passa.
+@ The two qubits exchange messages. | The readings of each, by themselves, remain coins: no message passes.
+(x) Senza uno scambio di segnali fra i qubit, nessun accordo spiega i conteggi. | È esattamente ciò che la soglia $2$ esclude.
+@ Without an exchange of signals between the qubits, no agreement explains the counts. | It is exactly what the threshold $2$ rules out.
+( ) La macchina è adatta a rompere le chiavi crittografiche. | Servono migliaia di qubit con errori molto più piccoli.
+@ The machine is suitable for breaking cryptographic keys. | Thousands of qubits with much smaller errors are needed.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un esperimento comincia da una domanda con una soglia, fissata prima dei dati.
+@ An experiment begins with a question with a threshold, fixed before the data.
+- I guasti spostano il risultato, le poche esecuzioni lo rendono incerto: sono due rimedi diversi.
+@ Faults shift the result, few runs make it uncertain: they need two different remedies.
+- $S=2\sqrt2\,w(1-2r)^2$: sotto il $71\%$ di qualità il gioco non può riuscire.
+@ $S=2\sqrt2\,w(1-2r)^2$: below $71\%$ quality the game cannot succeed.
+- Un collaudo con risposta nota misura gli errori di lettura, che si possono correggere pagando in incertezza.
+@ A test with a known answer measures the reading errors, which can be corrected by paying in uncertainty.
+- La conclusione dice che cosa è escluso, e anche che cosa rimane possibile.
+@ The conclusion says what is ruled out, and also what remains possible.
+:::
+**Prima di questa lezione**: [Il gioco delle due domande](unit:sistemi-composti-ed-entanglement-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3).
+@ **Before this lesson**: [The game of the two questions](unit:sistemi-composti-ed-entanglement-4); [How many times to run it](unit:programmazione-in-qiskit-e-q-3).
+**Dopo questa lezione**: gli algoritmi quantistici, dove gli stessi strumenti servono a risolvere problemi.
+@ **After this lesson**: quantum algorithms, where the same tools serve to solve problems.
+**Per approfondire**: J. Clauser, M. Horne, A. Shimony, R. Holt, «Proposed experiment to test local hidden-variable theories», 1969; S. Storz e altri, «Loophole-free Bell inequality violation with superconducting circuits», 2023.
+@ **Further reading**: J. Clauser, M. Horne, A. Shimony, R. Holt, “Proposed experiment to test local hidden-variable theories”, 1969; S. Storz and others, “Loophole-free Bell inequality violation with superconducting circuits”, 2023.

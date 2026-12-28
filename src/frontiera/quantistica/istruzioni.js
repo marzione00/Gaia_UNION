@@ -38,7 +38,9 @@ const METODI = {
     ccx: ['X', 2],
     ccz: ['Z', 2]
 };
-const elenco = x => (x instanceof Oggetto ? [...elementi(x)].map(Number) : [Number(x)]),
+/** I qubit indicati da un numero o da un elenco. Come in Python, −1 è l'ultimo. */
+const elenco = (x, n) =>
+        (x instanceof Oggetto ? [...elementi(x)] : [x]).map(Number).map(q => (q < 0 && q >= -n ? q + n : q)),
     controlla = (C, l) => {
         for (const q of l)
             if (!Number.isInteger(q) || q < 0 || q >= C.n)
@@ -55,7 +57,7 @@ function posa(nome, [p, k]) {
                 `${nome} vuole ${angolo ? 'un angolo e ' : ''}${quanti} qubit, e ne riceve ${v.length - angolo}`
             );
         if (C.misure.length) throw new Sbaglio('qui le porte vanno posate prima delle misure');
-        const file = v.slice(angolo).map(elenco),
+        const file = v.slice(angolo).map(x => elenco(x, C.n)),
             lunga = Math.max(...file.map(f => f.length));
         for (let i = 0; i < lunga; i++) {
             const q = file.map(f => f[f.length === 1 ? 0 : i]);
@@ -73,7 +75,7 @@ insegna('circuito', {
         return null;
     },
     measure: (o, q, b) => {
-        const [quali, bit] = [elenco(q), elenco(b ?? q)];
+        const [quali, bit] = [elenco(q, o.v.n), elenco(b ?? q, o.v.n)];
         controlla(o.v, quali);
         if (quali.length !== bit.length) throw new Sbaglio('measure vuole tanti bit quanti sono i qubit');
         o.v.misure.push(...quali.map((k, i) => [k, bit[i]]));

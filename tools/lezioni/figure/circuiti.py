@@ -302,3 +302,260 @@ def tuttiivaloriinunostato(en):
     it.append(scritta(398, 206, '1/8', 'muted', 14))
     it.append(scritta(330, 206, 'x, f(x)', 'muted', 14, i=True))
     return dict(w=436, h=216, items=it)
+
+
+# ----------------------------------------------------------------- universalità e compilazione
+
+
+@fig
+def scattichenonsiripetono(en):
+    # gli arrivi di HT ripetuta, e quante T servono per una certa distanza
+    cx, cy, r, scatto = 116, 118, 82, 148.6
+    dove = lambda k, m=1.0: (cx + m * r * math.cos(k * scatto * GRADI), cy - m * r * math.sin(k * scatto * GRADI))
+    it = [dict(t='circle', p=[cx, cy, r], c='body'), dict(t='poly', pts=tondo(cx, cy, r, 60), c='muted', w=1.4)]
+    for k in range(4):
+        a, b = dove(k), dove(k + 1)
+        it.append(freccia([*a, *(p + 0.94 * (q - p) for p, q in zip(a, b, strict=True))], 'muted', 1.4))
+    it += [dict(t='circle', p=[*dove(k), 4.4], c='accent', parte='p') for k in range(30)]
+    for k in range(5):
+        x, y = dove(k, 1.2)
+        it.append(scritta(x, y + 5, str(k), 'ax', 14, parte='p'))
+    p = Piano(286, 196, 17.4, 1.55)
+    it += p.assi(0, 10.6, 0, 106)
+    it += [
+        p.linea(0, 0, 10, 99.7, 'force', 3.2, parte='t'),
+        p.linea(6, 0, 6, 59.8, 'muted', 1.2, dash=True),
+        p.linea(0, 59.8, 6, 59.8, 'muted', 1.2, dash=True),
+        p.punto(6, 59.8, 'force', 5.5, parte='t'),
+        scritta(278, p.Y(59.8) + 5, '60', 'force', 14.5, a='end', parte='t'),
+        scritta(278, p.Y(100) + 5, 't', 'force', 17, a='end', i=True, parte='t'),
+    ]
+    for d, s in ((2, '10⁻²'), (6, '10⁻⁶'), (10, '10⁻¹⁰')):
+        it += [
+            tratto([p.X(d), p.Y(0) - 4, p.X(d), p.Y(0) + 4], 'muted', 1.4),
+            scritta(p.X(d), p.Y(0) + 21, s, 'force2', 14, parte='e'),
+        ]
+    it.append(scritta(p.X(5), 240, T(en, 'precisione ε', 'precision ε'), 'force2', 14.5, parte='e'))
+    it.append(scritta(cx, 240, T(en, 'gli arrivi di HT', 'the arrivals of HT'), 'accent', 14.5, parte='p'))
+    return dict(w=490, h=252, items=it)
+
+
+@fig
+def trepezziduecnot(en):
+    su, giu = 44, 104
+    xs = (92, 146, 200, 254, 308)
+    it = [*filo(44, 380, su, '1'), *filo(44, 380, giu, '0')]
+    for x, nome in zip(xs[::2], 'CBA', strict=True):
+        it += porta(x, giu, nome, 'force')
+    for x in xs[1::2]:
+        it += cnot(x, su, giu, 'accent', parte='u')
+    it += porta(346, su, 'P', 'force2', parte='p')
+    it.append(scritta(372, su - 12, 'α', 'force2', 16, i=True, parte='p'))
+    righe = (
+        (166, T(en, 'controllo a 0', 'control at 0'), 'C·B·A', T(en, 'nulla', 'nothing'), 'force', 'z'),
+        (206, T(en, 'controllo a 1', 'control at 1'), 'C·XBX·A', 'U', 'accent', 'u'),
+    )
+    for y, nome, dentro, esito, c, parte in righe:
+        passi = dentro.split('·')
+        it.append(scritta(20, y + 5, nome, c, 14.5, a='start', parte=parte))
+        for x, s in zip((150, 214, 278), passi, strict=True):
+            largo = 34 if len(s) == 1 else 58
+            it += [
+                riquadro(x - largo / 2, y - 15, largo, 30, c if len(s) > 1 or parte == 'z' else 'force', parte=parte),
+                scritta(x, y + 6, s, 'ax', 16, i=True, parte=parte),
+            ]
+        it += [
+            freccia([306, y, 334, y], c, 2.2, parte=parte),
+            scritta(344, y + 6, esito, c, 16, a='start', parte=parte),
+        ]
+    return dict(w=412, h=232, items=it)
+
+
+@fig
+def chipassaattraverso(en):
+    su, giu = 62, 122
+    it = []
+    scene = (
+        (0, su, 'T', 'force', 'z', T(en, 'passa', 'passes')),
+        (152, giu, 'X', 'force2', 'x', T(en, 'passa', 'passes')),
+        (304, su, 'H', 'muted', 'n', T(en, 'resta bloccata', 'stays blocked')),
+    )
+    for dx, y, nome, c, parte, esito in scene:
+        it += [*filo(dx + 18, dx + 142, su), *filo(dx + 18, dx + 142, giu)]
+        it += cnot(dx + 80, su, giu, 'accent')
+        it += porta(dx + 42, y, nome, c, parte=parte)
+        sopra = -1 if y == su else 1
+        if parte == 'n':
+            x, h = dx + 80, y - 38
+            it += [
+                freccia([dx + 46, h, dx + 70, h], c, 2.2, parte=parte),
+                tratto([x, h - 9, x, h + 9], c, 3, parte=parte),
+            ]
+        else:
+            punti = [
+                [round(dx + 42 + 76 * k / 16, 1), round(y + sopra * (22 + 18 * math.sin(math.pi * k / 16)), 1)]
+                for k in range(16)
+            ]
+            it += [
+                dict(t='poly', pts=punti, c=c, w=2.2, parte=parte),
+                freccia([*punti[-2], dx + 118, y + sopra * 20], c, 2.2, parte=parte),
+                dict(t='rect', p=[dx + 101, y - 16, 34, 32], c='body', r=5),
+                riquadro(dx + 101, y - 16, 34, 32, c, r=5, dash=True, parte=parte),
+                scritta(dx + 118, y + 6, nome, c, 16, i=True, parte=parte),
+            ]
+        it.append(scritta(dx + 80, 196, esito, c if parte != 'n' else 'ax', 14.5, parte=parte))
+    return dict(w=462, h=208, items=it)
+
+
+@fig
+def lariganonbasta(en):
+    # le lettere come frecce: S porta X su Y, T la lascia a metà
+    cx, cy, r = 122, 116, 72
+    dove = lambda g, m=1.0: (cx + m * r * math.cos(g * GRADI), cy - m * r * math.sin(g * GRADI))
+    it = [dict(t='circle', p=[cx, cy, r], c='body'), dict(t='poly', pts=tondo(cx, cy, r, 60), c='muted', w=1.4)]
+    for g, nome in ((0, 'X'), (90, 'Y'), (180, '−X'), (270, '−Y')):
+        x, y = dove(g, 1.33 if g == 180 else 1.27)
+        it += [
+            dict(t='circle', p=[*dove(g), 5], c='force', parte='s'),
+            scritta(x, y + 6, nome, 'force', 18, i=True, parte='s'),
+        ]
+    archetto = [[round(v, 1) for v in dove(5 + 74 * k / 20, 0.8)] for k in range(21)]
+    it += [
+        dict(t='poly', pts=archetto, c='force', w=2, parte='s'),
+        freccia([*archetto[-1], *dove(84, 0.8)], 'force', 2, parte='s'),
+        scritta(cx + 38, cy - 9, 'S', 'force', 17, i=True, parte='s'),
+        freccia([cx, cy, *dove(45, 0.97)], 'accent', 3.2, parte='t'),
+        scritta(*dove(45, 1.3), 'T', 'accent', 18, i=True, parte='t'),
+    ]
+    xs, passo = (262, 330, 398), 132
+    for livello, x in enumerate(xs):
+        quanti = 2**livello
+        for k in range(quanti):
+            y = 116 + (k - (quanti - 1) / 2) * passo / quanti
+            if livello:
+                prima = 116 + (k // 2 - (quanti / 2 - 1) / 2) * 2 * passo / quanti
+                it.append(tratto([xs[livello - 1] + 24, prima, x - 24, y], 'accent', 1.6, parte='r'))
+            it.append(riquadro(x - 24, y - 11, 48, 22, 'force2', r=4, parte='r'))
+            it += [tratto([x - 15 + 11 * j, y, x - 7 + 11 * j, y], 'force2', 2.4, parte='r') for j in range(3)]
+        it.append(scritta(x, 222, (T(en, 'nessuna T', 'no T'), '1 T', '2 T')[livello], 'muted', 14, parte='r'))
+    return dict(w=440, h=234, items=it)
+
+
+# ----------------------------------------------------------------- programmi ed esecuzioni
+
+
+def misuratore(x, y, c='force2', **altro):
+    """Il simbolo della misura: un quadrante con la sua lancetta."""
+    archetto = [
+        [round(x + 10 * math.cos(t), 1), round(y + 6 - 10 * math.sin(t), 1)]
+        for t in (k * math.pi / 12 for k in range(13))
+    ]
+    return [
+        dict(t='rect', p=[x - 17, y - 16, 34, 32], c='body', r=5),
+        riquadro(x - 17, y - 16, 34, 32, c, r=5, **altro),
+        dict(t='poly', pts=archetto, c=c, w=1.8, **altro),
+        tratto([x, y + 6, x + 8, y - 8], c, 1.8, **altro),
+    ]
+
+
+@fig
+def programmaecircuito(en):
+    it = [dict(t='rect', p=[10, 26, 150, 108], c='body', r=6), riquadro(10, 26, 150, 108, 'muted')]
+    righe = (
+        ('qc.h(2)', 'force', 'h', 22),
+        ('for k in (2, 1):', 'accent', 'c', 22),
+        ('qc.cx(k, k-1)', 'accent', 'c', 40),
+    )
+    for k, (s, c, parte, x) in enumerate(righe):
+        it.append(scritta(x, 56 + 28 * k, s, c, 14.5, a='start', parte=parte))
+    ys = (44, 84, 124)
+    for k, y in enumerate(ys):
+        it += filo(222, 344, y, str(2 - k))
+    it += porta(246, ys[0], 'H', 'force', parte='h')
+    it += cnot(288, ys[0], ys[1], parte='c') + cnot(322, ys[1], ys[2], parte='c')
+    for k, (s, alto) in enumerate((('000', 1), ('…', 0), ('111', 1))):
+        x = 404 + 34 * k
+        if alto:
+            it.append(dict(t='rect', p=[x - 10, 52, 20, 76], c='force2', r=3, parte='e'))
+        it.append(scritta(x, 146, s, 'muted', 13.5))
+    it += [
+        tratto([388, 128, 490, 128], 'muted', 1.4),
+        freccia([166, 80, 200, 80], 'muted', 2.4),
+        freccia([352, 80, 382, 80], 'muted', 2.4),
+        scritta(85, 178, T(en, 'il programma', 'the program'), 'ax', 14.5),
+        scritta(283, 178, T(en, 'il circuito', 'the circuit'), 'ax', 14.5),
+        scritta(438, 178, T(en, 'i conteggi', 'the counts'), 'force2', 14.5, parte='e'),
+    ]
+    return dict(w=500, h=192, items=it)
+
+
+@fig
+def ordinedellecifre(en):
+    ys = (40, 84, 128)
+    colori = ('force', 'accent', 'force2')
+    parti = ('a', 'b', 'c')
+    it = []
+    for k, y in enumerate(ys):
+        it += filo(46, 112, y)
+        it += [
+            scritta(28, y + 5, f'q{k}', colori[k], 16, i=True, parte=parti[k]),
+            *misuratore(112, y, colori[k], parte=parti[k]),
+        ]
+        it.append(scritta(146, y + 6, str((1, 1, 0)[k]), colori[k], 18, parte=parti[k]))
+    file = ((62, 'Qiskit', (2, 1, 0)), (134, 'Q#', (0, 1, 2)))
+    for y, nome, ordine in file:
+        it.append(scritta(222, y + 6, nome, 'ax', 16, a='start'))
+        for j, q in enumerate(ordine):
+            x = 304 + 44 * j
+            it += [
+                riquadro(x - 17, y - 18, 34, 36, colori[q], r=5, parte=parti[q]),
+                scritta(x, y + 7, str((1, 1, 0)[q]), colori[q], 19, parte=parti[q]),
+                scritta(x, y - 25, f'q{q}', colori[q], 13.5, i=True, parte=parti[q]),
+            ]
+    it += [freccia([162, 78, 210, 66], 'muted', 2), freccia([162, 96, 210, 126], 'muted', 2)]
+    return dict(w=426, h=166, items=it)
+
+
+@fig
+def campanechesistringono(en):
+    p = Piano(-14, 178, 640, 8.2)
+    media, prima, dopo = 0.3, math.sqrt(0.21 / 100), math.sqrt(0.21 / 400)
+    gauss = lambda s: lambda x: math.exp(-(((x - media) / s) ** 2) / 2) / (s * math.sqrt(2 * math.pi))
+    it = p.assi(0.12, 0.5)
+    it += [
+        p.linea(media, 0, media, 18.4, 'muted', 1.2, dash=True),
+        p.curva(gauss(prima), 0.14, 0.46, 'force', 3, 90, parte='n'),
+        p.curva(gauss(dopo), 0.2, 0.4, 'accent', 3, 90, parte='q'),
+        p.linea(
+            media, gauss(prima)(media + prima), media + prima, gauss(prima)(media + prima), 'force', 2.2, parte='n'
+        ),
+        p.linea(media, gauss(dopo)(media + dopo), media + dopo, gauss(dopo)(media + dopo), 'accent', 2.2, parte='q'),
+        scritta(p.X(0.37), p.Y(6.4), T(en, '100 esecuzioni', '100 runs'), 'force', 14.5, a='start', parte='n'),
+        scritta(p.X(0.335), p.Y(13.6), T(en, '400 esecuzioni', '400 runs'), 'accent', 14.5, a='start', parte='q'),
+        scritta(p.X(media), 18, 'p', 'ax', 17, i=True),
+        *tacche(p, (0.2, 0.3, 0.4), lambda v: f'{100 * v:.0f}%'),
+        scritta(p.X(0.31), 220, T(en, 'frequenza misurata', 'measured frequency'), 'muted', 14),
+    ]
+    return dict(w=360, h=232, items=it)
+
+
+@fig
+def giocosuunamacchina(en):
+    su, giu = 42, 98
+    it = [*filo(44, 318, su, '1'), *filo(44, 318, giu, '0')]
+    it += porta(74, su, 'H', 'accent', parte='c') + cnot(118, su, giu, 'accent', parte='c')
+    it += porta(186, su, 'Ry(−a)', 'force', 72, 15, parte='a') + porta(186, giu, 'Ry(−b)', 'force', 72, 15, parte='a')
+    it += misuratore(270, su, parte='m') + misuratore(270, giu, parte='m')
+    X = lambda v: 40 + 116 * v
+    y = 182
+    it += [
+        tratto([X(0), y, X(3.1), y], 'muted', 1.6),
+        *(tratto([X(v), y - 14, X(v), y + 14], c, 2.4) for v, c in ((2, 'force'), (2 * math.sqrt(2), 'force2'))),
+        scritta(X(2), y + 32, '2', 'force', 15),
+        scritta(X(2 * math.sqrt(2)), y + 32, '2√2', 'force2', 15),
+        scritta(X(0), y + 24, '0', 'muted', 14),
+        tratto([X(2.21), y, X(2.55), y], 'accent', 6, parte='s'),
+        dict(t='circle', p=[X(2.38), y, 6.5], c='accent', parte='s'),
+        scritta(X(2.38), y - 18, 'S ± 2σ', 'accent', 15, i=True, parte='s'),
+    ]
+    return dict(w=412, h=226, items=it)

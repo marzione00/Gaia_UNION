@@ -508,5 +508,13 @@
  "Una porta che decide": "A gate that decides",
  "Chi comanda chi": "Who controls whom",
  "Calcolare e poi disfare": "Compute, then undo",
- "Tutti i valori, una risposta": "All the values, one answer"
+ "Tutti i valori, una risposta": "All the values, one answer",
+ "Un alfabeto di due lettere": "An alphabet of two letters",
+ "Smontare una porta": "Taking a gate apart",
+ "Lo stesso con meno porte": "The same with fewer gates",
+ "Il prezzo della T": "The price of T",
+ "Un programma che scrive un circuito": "A program that writes a circuit",
+ "Qubit, bit, istruzioni": "Qubits, bits, instructions",
+ "Quante volte eseguirlo": "How many times to run it",
+ "Un esperimento intero": "A whole experiment"
 }

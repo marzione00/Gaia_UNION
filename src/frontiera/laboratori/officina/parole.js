@@ -9,7 +9,7 @@ import { Palla } from '../giri/palla.js';
 
 export const titolo = 'Officina: parole di H e T';
 export const predefiniti = { asse: [0, 0, 1], angolo: 30, lettere: 4 };
-const MASSIMO = 14,
+const MASSIMO = 12,
     /** Oltre questo numero di lettere i punti sulla sfera sarebbero troppi per distinguersi. */
     DISEGNATE = 5,
     X = [1, 0, 0];
@@ -77,16 +77,16 @@ export function apri(q) {
                         r: 5,
                         class: 'dato due'
                     }),
-                    ...assi(F, { segni: [0, 7, 14] }),
+                    ...assi(F, { segni: [0, 4, 8, 12] }),
                     sv('text', { x: 358, y: 274, class: 'tacca' }, 'lettere T')
                 ],
                 alto: 286,
-                bene: M.divario < 2,
+                bene: M.divario < 5,
                 frase:
                     M.divario < 1e-4
                         ? 'Questa porta si scrive esattamente con le lettere disponibili.'
-                        : M.divario < 2
-                          ? 'Mancano meno di due gradi: nessuna parola è esatta, e ce n’è sempre una migliore.'
+                        : M.divario < 5
+                          ? 'Mancano meno di cinque gradi: nessuna parola è esatta, e più avanti ce n’è sempre una migliore.'
                           : 'Aggiungi qualche T: le porte a disposizione raddoppiano a ogni lettera.'
             };
         },

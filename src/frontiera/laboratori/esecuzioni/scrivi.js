@@ -14,7 +14,7 @@ export const predefiniti = {
 
 export function apri(q) {
     const { conf } = q;
-    let letto,
+    let letto = leggiQiskit(['qc = QuantumCircuit(1)']),
         seme = 1;
     const campo = el('textarea', {
             class: 'lab-editor',

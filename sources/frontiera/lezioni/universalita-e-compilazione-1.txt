@@ -1,0 +1,317 @@
+unit: universalita-e-compilazione-1
+titolo: Un alfabeto di due lettere ¦ An alphabet of two letters
+sottotitolo: Come avvicinarsi a ogni porta con H e T ¦ How to get close to every gate with H and T
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due pulsanti ¦ Two buttons
+Una macchina ha due pulsanti per ogni qubit: $H$ e $T$. Nessun cursore, nessun angolo da regolare. Il tuo programma chiede un giro di $20°$ attorno a $z$. Premendo i due pulsanti in un ordine qualunque, quante volte vuoi, puoi ottenerlo?
+@ A machine has two buttons for each qubit: $H$ and $T$. No slider, no angle to adjust. Your program asks for a turn of $20°$ about $z$. By pressing the two buttons in any order, as many times as you like, can you get it?
+:::
+Esattamente no. Le file di pulsanti si possono elencare una dopo l'altra, gli angoli riempiono un intervallo, e un elenco non riempie mai un intervallo. Eppure per ogni precisione richiesta, un milionesimo di grado o meno, esiste una fila che ci arriva. La domanda utile diventa allora un'altra: **quanto è lunga**?
+@ Exactly, no. The rows of buttons can be listed one after the other, the angles fill an interval, and a list never fills an interval. Yet for every precision required, a millionth of a degree or less, there is a row that gets there. The useful question then becomes another one: **how long is it**?
+
+# idea
+::: idea L'orologio che non si ripete ¦ The clock that never repeats
+Una lancetta avanza sempre dello stesso scatto. Se lo scatto è un quarto di giro, visita quattro posizioni e ricomincia. Se è un angolo che non sta in nessuna frazione di giro, ogni scatto porta in un punto nuovo, e a lungo andare la lancetta passa vicino a **ogni** punto del quadrante, vicino quanto si vuole. Per fermarla dove serve basta saper contare gli scatti.
+@ A hand always advances by the same jump. If the jump is a quarter of a turn, it visits four positions and starts again. If it is an angle that is no fraction of a turn, every jump leads to a new point, and in the long run the hand passes close to **every** point of the dial, as close as one likes. To stop it where needed it is enough to know how to count the jumps.
+:::
+$T$ da sola è una lancetta con otto posizioni. $H$ ne ha due. Una dopo l'altra fanno un giro di circa $148{,}6°$, che è uno scatto del secondo tipo.
+@ $T$ alone is a hand with eight positions. $H$ has two. One after the other they make a turn of about $148.6°$, which is a jump of the second kind.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La lancetta si muove su un cerchio. Le porte di un qubit formano un insieme con tre dimensioni, e servono due lancette con assi diversi per visitarlo tutto.
+@ The hand moves on a circle. The gates of a qubit form a set with three dimensions, and two hands with different axes are needed to visit all of it.
+- Contare gli scatti di una sola lancetta è un modo lentissimo. Mescolando $H$ e $T$ senza un ordine fisso si arriva molto prima.
+@ Counting the jumps of a single hand is a very slow way. By mixing $H$ and $T$ without a fixed order one gets there much sooner.
+
+# esperimento
+Nel laboratorio i puntini sulla sfera sono i luoghi in cui le parole finora disponibili mandano $\ket+$. Il cerchio vuoto è l'arrivo voluto. A destra si legge quanto manca, con la parola migliore, al crescere delle lettere $T$.
+@ In the laboratory the small dots on the sphere are the places where the words available so far send $\ket+$. The empty circle is the wanted arrival. On the right one reads how much is missing, with the best word, as the number of $T$ letters grows.
+::: previsione Quante porte con dieci T? ¦ How many gates with ten T?
+Senza $T$ le porte diverse sono $24$. Con al più dieci lettere $T$ quante diventano?
+@ Without $T$ the different gates are $24$. With at most ten letters $T$ how many do they become?
+= ( ) $240$.
+= ( ) $1024$.
+( ) Circa settemila.
+@ About seven thousand.
+(x) Oltre settantamila.
+@ More than seventy thousand.
+>>> esito
+Ogni $T$ in più raddoppia le parole nuove. Con al più $t$ lettere $T$ le porte sono $24\,(3\cdot2^t-2)$, che per $t=10$ fa $73\,680$. Le porte si affollano, e la distanza fra una e la vicina si restringe.
+@ Every extra $T$ doubles the new words. With at most $t$ letters $T$ the gates are $24\,(3\cdot2^t-2)$, which for $t=10$ makes $73\,680$. The gates crowd together, and the distance between one and its neighbour shrinks.
+:::
+::: laboratorio officina
+{"vista":"parole","angolo":30,"lettere":4}
+---
+Aumenta le lettere $T$ una alla volta: la distanza cala a ogni passo o a scatti? Prova $45°$ e $90°$: perché bastano pochissime lettere? Infine prova $20°$, il giro del problema: con dodici $T$ quanto ci si avvicina?
+@ Increase the $T$ letters one at a time: does the distance fall at every step or in jumps? Try $45°$ and $90°$: why are very few letters enough? Finally try $20°$, the turn of the problem: with twelve $T$ how close does one get?
+:::
+Alcune porte sono fortunate e si scrivono esattamente. Per tutte le altre la distanza scende a gradini irregolari. In media, tre lettere $T$ in più la dimezzano.
+@ Some gates are lucky and are written exactly. For all the others the distance goes down in irregular steps. On average, three more $T$ letters halve it.
+
+# formalismo
+Serve una misura di quanto due porte differiscono.
+@ We need a measure of how much two gates differ.
+::: definizione Distanza fra porte ¦ Distance between gates
+La distanza $D(U,V)$ è il massimo, su tutti gli stati, della lunghezza di $U\ket\psi-e^{i\alpha}V\ket\psi$, con la fase $\alpha$ scelta nel modo migliore. Per un qubit, se il giro che porta da $V$ a $U$ è di un angolo $\delta$, vale $D=2\sin\tfrac\delta4$.
+@ The distance $D(U,V)$ is the maximum, over all states, of the length of $U\ket\psi-e^{i\alpha}V\ket\psi$, with the phase $\alpha$ chosen in the best way. For a qubit, if the turn leading from $V$ to $U$ is by an angle $\delta$, it equals $D=2\sin\tfrac\delta4$.
+:::
+Una distanza piccola garantisce risultati quasi uguali: la probabilità di qualunque lettura cambia al più di $2D$.
+@ A small distance guarantees almost equal results: the probability of any reading changes by at most $2D$.
+::: definizione Insieme universale ¦ Universal set
+Un insieme di porte è **universale** se, per ogni porta $U$ e ogni $\varepsilon>0$, un circuito fatto con quelle porte ha distanza da $U$ minore di $\varepsilon$.
+@ A set of gates is **universal** if, for every gate $U$ and every $\varepsilon>0$, a circuit made with those gates has distance from $U$ smaller than $\varepsilon$.
+:::
+::: legge Due lettere per un qubit, tre per tutti ¦ Two letters for one qubit, three for all
+$\{H,T\}$ è universale per le porte a un qubit. $\{H,T,\mathrm{CNOT}\}$ è universale per le porte su qualunque numero di qubit.
+@ $\{H,T\}$ is universal for one-qubit gates. $\{H,T,\mathrm{CNOT}\}$ is universal for gates on any number of qubits.
+:::
+Il confronto con il calcolo classico aiuta a orientarsi.
+@ The comparison with classical computing helps to get one's bearings.
+= | ⟦Calcolo¦Computing⟧ | ⟦Porte che bastano¦Gates that are enough⟧ | ⟦In che senso¦In what sense⟧ |
+= |---|---|---|
+= | ⟦classico¦classical⟧ | NAND | ⟦esatto¦exact⟧ |
+= | ⟦classico reversibile¦classical reversible⟧ | ⟦Toffoli, con bit di servizio¦Toffoli, with service bits⟧ | ⟦esatto¦exact⟧ |
+= | ⟦quantistico¦quantum⟧ | $H$, $T$, CNOT | ⟦vicino quanto si vuole¦as close as one likes⟧ |
+**Quanto è lunga la parola.** Contiamo soltanto le $T$: sono le porte costose, per ragioni che si vedranno nella [quarta lezione](unit:universalita-e-compilazione-4).
+@ **How long the word is.** We count only the $T$: they are the expensive gates, for reasons that will be seen in the [fourth lesson](unit:universalita-e-compilazione-4).
+::: lettura Riempire un cerchio a scatti ¦ Filling a circle in jumps
+{{fig:scattichenonsiripetono}}
+---
+$$\parte{t}{t}\approx3\log_2\frac1{\parte{e}{\varepsilon}}$$
+[t] $t$ : le lettere $T$ che servono in un caso tipico
+@ the $T$ letters needed in a typical case
+[e] $\varepsilon$ : la precisione voluta, come distanza fra porte
+@ the wanted precision, as a distance between gates
+[p] ⟦punti¦points⟧ : gli arrivi della stessa coppia di porte, ripetuta: ogni scatto cade in un posto nuovo
+@ the arrivals of the same pair of gates, repeated: every jump falls in a new place
+:::
+Il fattore $3$ si capisce contando. Le porte a un qubit formano uno spazio con tre dimensioni. Per coprirlo con palline di raggio $\varepsilon$ ne servono circa $\tfrac1{\varepsilon^3}$, e con $t$ lettere $T$ si hanno circa $2^t$ porte. Uguagliando, $2^t\approx\varepsilon^{-3}$. Un giro con precisione di un milionesimo costa circa $60$ lettere $T$, uno con precisione di un decimiliardesimo circa $100$. La lunghezza cresce con il logaritmo, e per questo il conto resta abbordabile.
+@ The factor $3$ is understood by counting. One-qubit gates form a space with three dimensions. To cover it with balls of radius $\varepsilon$ about $\tfrac1{\varepsilon^3}$ are needed, and with $t$ letters $T$ there are about $2^t$ gates. Equating, $2^t\approx\varepsilon^{-3}$. A turn with a precision of one millionth costs about $60$ letters $T$, one with a precision of one ten-billionth about $100$. The length grows with the logarithm, and this is why the bill stays affordable.
+::: approfondimento Trovare la parola giusta ¦ Finding the right word
+Sapere che la parola esiste è diverso dal trovarla. Provarle tutte raddoppia il lavoro a ogni lettera. Robert Solovay e Alexei Kitaev mostrarono negli anni Novanta che si può costruire in fretta, correggendo una prima parola con un'altra, a prezzo di una lunghezza maggiore. Dal $2014$ il metodo di Neil Ross e Peter Selinger, che usa la teoria dei numeri, trova per i giri attorno a $z$ parole quasi più corte possibile, con $3\log_2\tfrac1\varepsilon$ lettere $T$ nel caso tipico, in una frazione di secondo.
+@ Knowing that the word exists is different from finding it. Trying them all doubles the work at every letter. Robert Solovay and Alexei Kitaev showed in the nineties that it can be built quickly, by correcting a first word with another, at the price of a greater length. Since $2014$ the method of Neil Ross and Peter Selinger, which uses number theory, finds for turns about $z$ words that are almost as short as possible, with $3\log_2\tfrac1\varepsilon$ letters $T$ in the typical case, in a fraction of a second.
+:::
+
+# dimostrazione
+**Lo scatto di $HT$ non sta in nessuna frazione di giro.** Sia $\theta$ l'angolo del giro $HT$. Dalla traccia calcolata nella lezione su [asse e angolo](unit:porte-a-un-qubit-2) segue $x=2\bigl|\cos\tfrac\theta2\bigr|=\sqrt{1-\tfrac1{\sqrt2}}$, cioè
+@ **The jump of $HT$ is no fraction of a turn.** Let $\theta$ be the angle of the turn $HT$. From the trace computed in the lesson on [axis and angle](unit:porte-a-un-qubit-2) it follows that $x=2\bigl|\cos\tfrac\theta2\bigr|=\sqrt{1-\tfrac1{\sqrt2}}$, that is
+= $$2x^4-4x^2+1=0.$$
+Se $\theta$ fosse una frazione di giro, $e^{i\theta/2}$ sarebbe una radice dell'unità, e $2\cos\tfrac\theta2$ sarebbe una somma di due radici dell'unità. Un numero così risolve sempre un'equazione a coefficienti interi con **primo coefficiente** $1$. L'equazione più semplice di $x$ comincia invece con $2$, e nessuna fattorizzazione la abbassa. Quindi $\theta$ non è una frazione di giro. $\square$
+@ If $\theta$ were a fraction of a turn, $e^{i\theta/2}$ would be a root of unity, and $2\cos\tfrac\theta2$ would be a sum of two roots of unity. Such a number always solves an equation with integer coefficients and **leading coefficient** $1$. The simplest equation of $x$ begins instead with $2$, and no factorization lowers it. So $\theta$ is no fraction of a turn. $\square$
+**Dagli scatti a tutti gli angoli.** Dividiamo il cerchio in $N$ archi uguali. Fra i primi $N+1$ scatti due cadono nello stesso arco, e la loro differenza è un giro più corto di $\tfrac{360°}N$, diverso da zero. Ripetendo quel giro piccolo si passa vicino a ogni angolo, a meno di $\tfrac{360°}N$. $\square$
+@ **From jumps to all angles.** Divide the circle into $N$ equal arcs. Among the first $N+1$ jumps two fall in the same arc, and their difference is a turn shorter than $\tfrac{360°}N$, other than zero. By repeating that small turn one passes close to every angle, within $\tfrac{360°}N$. $\square$
+**Dai due assi a tutte le porte.** Le potenze di $HT$ danno quindi tutti i giri attorno al suo asse, vicino quanto si vuole. La fila $H(HT)H=TH$ ha lo stesso angolo e un asse diverso, spostato da $H$. Con giri qualunque attorno a due assi diversi si raggiunge ogni porta: con assi perpendicolari ne bastano [tre](unit:porte-a-un-qubit-3), con assi obliqui qualcuno in più. $\square$
+@ **From two axes to all gates.** The powers of $HT$ therefore give all turns about its axis, as close as one likes. The row $H(HT)H=TH$ has the same angle and a different axis, moved by $H$. With arbitrary turns about two different axes every gate is reached: with perpendicular axes [three](unit:porte-a-un-qubit-3) are enough, with oblique axes a few more. $\square$
+
+# esempi
+::: esempio Ventiquattro porte ¦ Twenty-four gates
+Con $H$ e $S=TT$ soltanto, quante porte diverse si ottengono? Perché proprio $24$?
+@ With $H$ and $S=TT$ only, how many different gates are obtained? Why exactly $24$?
+**Che cosa conservano.** $H$ e $S$ mandano i tre assi $x$, $y$, $z$ negli stessi tre assi, magari capovolti.
+@ **What they preserve.** $H$ and $S$ send the three axes $x$, $y$, $z$ to the same three axes, possibly flipped.
+**Il conto.** L'asse $z$ può finire in sei direzioni; per ciascuna l'asse $x$ ha quattro posti. In tutto $6\cdot4=24$, che sono i giri di un cubo su se stesso.
+@ **The count.** The axis $z$ can end up in six directions; for each the axis $x$ has four places. In all $6\cdot4=24$, which are the turns of a cube onto itself.
+**La lettura.** Senza $T$ ci si muove fra gli spigoli di un cubo, e il resto della sfera è irraggiungibile. Una sola lettera in più rompe la gabbia.
+@ **The reading.** Without $T$ one moves among the positions of a cube, and the rest of the sphere is out of reach. A single extra letter breaks the cage.
+:::
+::: esempio Quanto conviene contare gli scatti? ¦ Is counting jumps worthwhile?
+Ripetendo $HT$, quando si torna vicino alla partenza per la prima volta a meno di $1°$?
+@ Repeating $HT$, when does one first come back within $1°$ of the start?
+**Gli avvicinamenti.** Dopo $5$ scatti si è a $23°$, dopo $12$ a $16{,}8°$, dopo $17$ a $6{,}2°$, dopo $46$ a $4{,}4°$, dopo $63$ a $1{,}8°$, dopo $172$ a $0{,}75°$.
+@ **The approaches.** After $5$ jumps one is at $23°$, after $12$ at $16.8°$, after $17$ at $6.2°$, after $46$ at $4.4°$, after $63$ at $1.8°$, after $172$ at $0.75°$.
+**Il confronto.** $172$ scatti usano $172$ lettere $T$. Con parole mescolate bene, per la stessa precisione ne bastano circa $16$.
+@ **The comparison.** $172$ jumps use $172$ letters $T$. With well-mixed words, for the same precision about $16$ are enough.
+**La lettura.** La dimostrazione con la lancetta prova che la strada esiste. Per percorrerla si usa un'altra mappa.
+@ **The reading.** The proof with the hand shows that the road exists. To travel it another map is used.
+:::
+::: esempio Il preventivo di un algoritmo ¦ The budget of an algorithm
+Un programma contiene $1000$ giri di angoli diversi, e si vuole un errore complessivo sotto l'$1\%$. Quante $T$ servono, all'incirca?
+@ A program contains $1000$ turns by different angles, and an overall error below $1\%$ is wanted. Roughly how many $T$ are needed?
+**La precisione di ciascuno.** Le distanze si sommano al più: basta $\varepsilon=\tfrac{0{,}01}{1000}=10^{-5}$ per ogni giro.
+@ **The precision of each.** Distances add up at most: $\varepsilon=\tfrac{0.01}{1000}=10^{-5}$ for every turn is enough.
+**Le lettere.** $3\log_210^5\approx50$ per giro, e quindi circa $50\,000$ in tutto.
+@ **The letters.** $3\log_210^5\approx50$ per turn, and so about $50\,000$ in all.
+**La lettura.** Se i giri fossero mille volte di più la precisione dovrebbe crescere di mille volte, e ogni giro costerebbe solo $30$ lettere in più.
+@ **The reading.** If the turns were a thousand times more the precision would have to grow a thousandfold, and each turn would cost only $30$ letters more.
+:::
+```python Parole sempre più vicine ¦ Words ever closer
+from math import cos, degrees, acos, pi, sin
+
+def poi(a, b):      # ⟦prima a, dopo b: giri scritti come quattro numeri¦first a, then b: turns written as four numbers⟧
+    w, x, y, z = b
+    p, q, r, s = a
+    return (w*p - x*q - y*r - z*s, w*q + x*p + y*s - z*r, w*r - x*s + y*p + z*q, w*s + x*r - y*q + z*p)
+
+def ⟦chiave¦key⟧(g):          # ⟦un giro e il suo opposto di segno sono la stessa porta¦a turn and its negative are the same gate⟧
+    k = tuple(round(v, 6) + 0.0 for v in g)
+    return max(k, tuple(-v + 0.0 for v in k))
+
+c = 0.5 ** 0.5
+H, S, T = (0, c, 0, c), (c, 0, 0, c), (cos(pi / 8), 0, 0, sin(pi / 8))
+⟦senza_t¦no_t⟧ = {⟦chiave¦key⟧((1, 0, 0, 0)): (1, 0, 0, 0)}
+⟦nuove¦new⟧ = list(⟦senza_t¦no_t⟧.values())
+while ⟦nuove¦new⟧:
+    ⟦altre¦others⟧ = [poi(g, p) for g in ⟦nuove¦new⟧ for p in (H, S)]
+    ⟦nuove¦new⟧ = []
+    for g in ⟦altre¦others⟧:
+        if ⟦chiave¦key⟧(g) not in ⟦senza_t¦no_t⟧:
+            ⟦senza_t¦no_t⟧[⟦chiave¦key⟧(g)] = g
+            ⟦nuove¦new⟧.append(g)
+
+⟦meta¦goal⟧ = (cos(pi / 12), 0, 0, sin(pi / 12))                         # ⟦30 gradi attorno a z¦30 degrees about z⟧
+⟦viste¦seen⟧, ⟦strato¦layer⟧, ⟦meglio¦best⟧ = dict(⟦senza_t¦no_t⟧), list(⟦senza_t¦no_t⟧.values()), 180.0
+print("⟦ T   porte   mancano¦ T   gates   missing⟧")
+for t in range(8):
+    if t:
+        ⟦vecchio¦old⟧, ⟦strato¦layer⟧ = ⟦strato¦layer⟧, []
+        for g in ⟦vecchio¦old⟧:
+            for d in ⟦senza_t¦no_t⟧.values():
+                n = poi(poi(g, T), d)
+                if ⟦chiave¦key⟧(n) not in ⟦viste¦seen⟧:
+                    ⟦viste¦seen⟧[⟦chiave¦key⟧(n)] = n
+                    ⟦strato¦layer⟧.append(n)
+    for g in ⟦strato¦layer⟧:
+        w = min(1, abs(sum(u * v for u, v in zip(g, ⟦meta¦goal⟧))))
+        ⟦meglio¦best⟧ = min(⟦meglio¦best⟧, 2 * degrees(acos(w)))
+    print(f"{t:2} {len(⟦viste¦seen⟧):7} {⟦meglio¦best⟧:7.2f}°")
+>>> uscita
+⟦ T   porte   mancano¦ T   gates   missing⟧
+ 0      24   30.00°
+ 1      96   15.00°
+ 2     240   15.00°
+ 3     528   15.00°
+ 4    1104   15.00°
+ 5    2256   15.00°
+ 6    4560   15.00°
+ 7    9168   10.18°
+```
+La colonna «porte» segue la formula $24\,(3\cdot2^t-2)$. Il bersaglio è il giro di $30°$ del laboratorio. La prima lettera dimezza la distanza, le cinque seguenti lasciano tutto com'era, la settima migliora di nuovo. Con parole corte la fortuna conta molto.
+@ The column “gates” follows the formula $24\,(3\cdot2^t-2)$. The target is the turn of $30°$ of the laboratory. The first letter halves the distance, the next five leave everything as it was, the seventh improves again. With short words luck matters a lot.
+
+# errori
+::: errore Aspettarsi la porta esatta ¦ Expecting the exact gate
+Un insieme finito di porte costruisce soltanto porte che si possono elencare. Il giro di $20°$ resta sempre un poco più in là. Nessun esperimento può accorgersene, se la distanza è molto più piccola degli altri errori della macchina.
+@ A finite set of gates builds only gates that can be listed. The turn of $20°$ always stays a little further on. No experiment can notice, if the distance is much smaller than the other errors of the machine.
+:::
+::: errore Credere che H e S bastino ¦ Believing that H and S are enough
+Sono comodissime, e insieme fanno $24$ porte in tutto. Aggiungendo CNOT si ottengono molti stati intrecciati, e il calcolatore che ne risulta si può imitare in fretta con uno ordinario.
+@ They are very convenient, and together they make $24$ gates in all. Adding CNOT gives many entangled states, and the resulting computer can be imitated quickly with an ordinary one.
+:::
+::: errore Confondere l'esistenza con la convenienza ¦ Confusing existence with convenience
+Universale vuol dire che ogni porta si può avvicinare. Per una porta qualunque su molti qubit il circuito può essere lungo in modo smisurato, come mostra la [prossima lezione](unit:universalita-e-compilazione-2).
+@ Universal means that every gate can be approached. For an arbitrary gate on many qubits the circuit can be immensely long, as the [next lesson](unit:universalita-e-compilazione-2) shows.
+:::
+
+# esercizi
+::: esercizio Porte esatte ¦ Exact gates [base]
+Quali di questi giri attorno a $z$ si scrivono esattamente con $H$ e $T$, e con quante $T$: $90°$, $135°$, $180°$, $225°$? Puoi usare $S$ e $Z$ come se fossero gratuite.
+@ Which of these turns about $z$ can be written exactly with $H$ and $T$, and with how many $T$: $90°$, $135°$, $180°$, $225°$? You may use $S$ and $Z$ as if they were free.
+>>> soluzione
+**Multipli di novanta.** $90°$ è $S$, $180°$ è $Z$: nessuna $T$.
+@ **Multiples of ninety.** $90°$ is $S$, $180°$ is $Z$: no $T$.
+---
+**Gli altri due.** $135°=90°+45°$: $S$ e una $T$. $225°=180°+45°$: $Z$ e una $T$. Una $T$ ciascuno.
+@ **The other two.** $135°=90°+45°$: $S$ and one $T$. $225°=180°+45°$: $Z$ and one $T$. One $T$ each.
+:::
+::: esercizio Contare le parole ¦ Counting words [base]
+Quante porte si hanno con al più $5$ lettere $T$? Quante con **esattamente** $5$?
+@ How many gates are there with at most $5$ letters $T$? How many with **exactly** $5$?
+>>> soluzione
+**Al più cinque.** $24\,(3\cdot32-2)=24\cdot94=2256$.
+@ **At most five.** $24\,(3\cdot32-2)=24\cdot94=2256$.
+---
+**Esattamente cinque.** Si tolgono quelle con al più quattro: $24\,(3\cdot16-2)=1104$. Restano $1152$, più di metà del totale.
+@ **Exactly five.** Remove those with at most four: $24\,(3\cdot16-2)=1104$. What remains is $1152$, more than half of the total.
+:::
+::: esercizio Quanto pesa una cifra ¦ How much a digit costs [medio]
+Un giro è stato approssimato con precisione $10^{-4}$. Quante $T$ in più servono, nel caso tipico, per aggiungere una cifra decimale? E per passare a $10^{-12}$?
+@ A turn has been approximated with precision $10^{-4}$. How many more $T$ are needed, in the typical case, to add one decimal digit? And to go to $10^{-12}$?
+>>> soluzione
+**Una cifra.** $3\log_210\approx3\cdot3{,}32\approx10$.
+@ **One digit.** $3\log_210\approx3\cdot3.32\approx10$.
+---
+**Otto cifre.** Circa $80$ in più, da $40$ a $120$. La precisione è cresciuta di cento milioni di volte, il costo è triplicato.
+@ **Eight digits.** About $80$ more, from $40$ to $120$. The precision has grown a hundred million times, the cost has tripled.
+:::
+::: esercizio Un cubo e i suoi giri ¦ A cube and its turns [medio]
+Quale giro del cubo è la porta «$H$ e poi $S$»? Quante volte va ripetuta per tornare alla partenza?
+@ Which turn of the cube is the gate “$H$, then $S$”? How many times must it be repeated to return to the start?
+>>> soluzione
+**Gli assi.** $H$ porta $z$ in $x$, $x$ in $z$ e $y$ in $-y$. $S$ porta poi $x$ in $y$ e $y$ in $-x$. In fila: $z\to x\to y$, $x\to z\to z$, $y\to-y\to x$.
+@ **The axes.** $H$ takes $z$ to $x$, $x$ to $z$ and $y$ to $-y$. $S$ then takes $x$ to $y$ and $y$ to $-x$. In a row: $z\to x\to y$, $x\to z\to z$, $y\to-y\to x$.
+---
+**Il giro.** $x\to z\to y\to x$: i tre assi si scambiano in tondo. È un giro di $120°$ attorno alla diagonale del cubo.
+@ **The turn.** $x\to z\to y\to x$: the three axes change places in a circle. It is a turn of $120°$ about the diagonal of the cube.
+---
+**Le ripetizioni.** Tre.
+@ **The repetitions.** Three.
+:::
+::: esercizio Perché serve il logaritmo ¦ Why the logarithm is needed [avanzato]
+Qualcuno propone un alfabeto con $10$ porte e parole lunghe al più $L$. Mostra che, qualunque sia l'alfabeto, per raggiungere ogni porta con precisione $\varepsilon$ serve $L$ almeno proporzionale a $\log\tfrac1\varepsilon$. Che cosa succede con $n$ qubit?
+@ Someone proposes an alphabet with $10$ gates and words of length at most $L$. Show that, whatever the alphabet, to reach every gate with precision $\varepsilon$ one needs $L$ at least proportional to $\log\tfrac1\varepsilon$. What happens with $n$ qubits?
+>>> soluzione
+**Le parole.** Sono al più $10^{L+1}$.
+@ **The words.** There are at most $10^{L+1}$.
+---
+**Lo spazio da coprire.** Le porte hanno tre parametri: ogni parola copre una zona di volume proporzionale a $\varepsilon^3$, e ne servono almeno $\tfrac c{\varepsilon^3}$, con $c$ costante.
+@ **The space to cover.** Gates have three parameters: each word covers a region of volume proportional to $\varepsilon^3$, and at least $\tfrac c{\varepsilon^3}$ are needed, with $c$ constant.
+---
+**Il confronto.** $10^{L+1}\ge\tfrac c{\varepsilon^3}$ dà $L\ge3\log_{10}\tfrac1\varepsilon+$ costante. Un alfabeto più ricco cambia il fattore, mai il logaritmo.
+@ **The comparison.** $10^{L+1}\ge\tfrac c{\varepsilon^3}$ gives $L\ge3\log_{10}\tfrac1\varepsilon+$ constant. A richer alphabet changes the factor, never the logarithm.
+---
+**Con più qubit.** I parametri diventano $4^n-1$, e prendono il posto del $3$: la lunghezza cresce in modo esponenziale con il numero di qubit.
+@ **With more qubits.** The parameters become $4^n-1$, and take the place of the $3$: the length grows exponentially with the number of qubits.
+:::
+
+# domande
+::: domanda Una precisione più alta ¦ A higher precision
+Per approssimare un giro mille volte meglio, di quanto si allunga la parola nel caso tipico?
+@ To approximate a turn a thousand times better, by how much does the word get longer in the typical case?
+(x) Di circa trenta lettere $T$. | $3\log_21000\approx30$.
+@ By about thirty letters $T$. | $3\log_21000\approx30$.
+( ) Resta uguale, scegliendo le lettere giuste. | Con un numero fisso di lettere le porte sono in numero finito.
+@ It stays the same, by choosing the right letters. | With a fixed number of letters the gates are finite in number.
+( ) Diventa mille volte più lunga. | Succede contando gli scatti di una sola lancetta.
+@ It becomes a thousand times longer. | This happens when counting the jumps of a single hand.
+:::
+::: domanda La lettera che apre la gabbia ¦ The letter that opens the cage
+Perché aggiungere $T$ a $\{H,S\}$ cambia tutto, mentre aggiungere $X$ non cambia niente?
+@ Why does adding $T$ to $\{H,S\}$ change everything, while adding $X$ changes nothing?
+( ) Perché $T$ agisce su due qubit. | Agisce su uno, come $X$.
+@ Because $T$ acts on two qubits. | It acts on one, like $X$.
+(x) Perché $X$ è già una parola di $H$ e $S$, e $T$ porta fuori dai giri del cubo. | $X=HSSH$; un giro di $45°$ lascia gli assi a metà strada.
+@ Because $X$ is already a word of $H$ and $S$, and $T$ leads out of the turns of the cube. | $X=HSSH$; a turn of $45°$ leaves the axes halfway.
+( ) Perché $X$ è una porta classica. | Anche il CNOT lo è, e a più qubit è indispensabile.
+@ Because $X$ is a classical gate. | So is the CNOT, and with several qubits it is indispensable.
+:::
+::: domanda Il giro di venti gradi ¦ The turn of twenty degrees
+Un programma sostituisce un giro di $20°$ con una parola a distanza $10^{-6}$. Di quanto può cambiare, al più, la probabilità di una lettura?
+@ A program replaces a turn of $20°$ with a word at distance $10^{-6}$. By how much can the probability of a reading change, at most?
+( ) Di un millesimo di miliardesimo. | È il quadrato della distanza, che riguarda un altro confronto.
+@ By a thousandth of a billionth. | That is the square of the distance, which concerns another comparison.
+(x) Di circa due milionesimi. | Al più il doppio della distanza.
+@ By about two millionths. | At most twice the distance.
+( ) Di quanto si vuole, perché la porta è un'altra. | Una distanza piccola limita il cambiamento per ogni stato.
+@ By any amount, because the gate is a different one. | A small distance limits the change for every state.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $H$ e $T$ bastano ad avvicinare ogni porta a un qubit; con CNOT, ogni porta su più qubit.
+@ $H$ and $T$ are enough to approach every one-qubit gate; with CNOT, every gate on several qubits.
+- Quasi nessuna porta si ottiene esattamente, e una distanza piccola rende la differenza invisibile.
+@ Almost no gate is obtained exactly, and a small distance makes the difference invisible.
+- $H$ e $S$ da sole fanno $24$ porte; ogni $T$ in più raddoppia quelle disponibili.
+@ $H$ and $S$ alone make $24$ gates; every extra $T$ doubles those available.
+- Una precisione $\varepsilon$ costa circa $3\log_2\tfrac1\varepsilon$ lettere $T$ per giro.
+@ A precision $\varepsilon$ costs about $3\log_2\tfrac1\varepsilon$ letters $T$ per turn.
+:::
+**Prima di questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2); [Tre giri bastano](unit:porte-a-un-qubit-3); [Interruttori che decidono](unit:logica-digitale-1), per l'universalità della NAND.
+@ **Before this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2); [Three turns are enough](unit:porte-a-un-qubit-3); [Switches that decide](unit:logica-digitale-1), for the universality of NAND.
+**Dopo questa lezione**: [Smontare una porta](unit:universalita-e-compilazione-2).
+@ **After this lesson**: [Taking a gate apart](unit:universalita-e-compilazione-2).
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 4.5; N. J. Ross e P. Selinger, «Optimal ancilla-free Clifford+T approximation of z-rotations», 2016; K. Matsumoto e K. Amano, «Representation of Quantum Circuits with Clifford and π/8 Gates», 2008.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 4.5; N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations”, 2016; K. Matsumoto and K. Amano, “Representation of Quantum Circuits with Clifford and π/8 Gates”, 2008.
