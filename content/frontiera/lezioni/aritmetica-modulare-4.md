@@ -262,6 +262,6 @@ Una persona è nata di mercoledì. Al compimento dei $28$ anni, senza anni secol
 
 **Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
 
-**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4). Per il modo in cui una macchina quantistica attaccherebbe RSA: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1).
 
 **Per approfondire**: S. Singh, *Codici e segreti*; E. Reingold e N. Dershowitz, *Calendrical Calculations*.

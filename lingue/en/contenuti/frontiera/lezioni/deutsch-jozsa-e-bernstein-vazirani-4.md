@@ -269,7 +269,7 @@ You have solved the system and found $a$. How do you verify the result?
 - The quantum machine gives clues, the ordinary one puts them together and checks.
 :::
 
-**Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Eliminating one unknown at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Elimination, one move at a time](unit:sistemi-lineari-3).
 
 **After this lesson**: [Searching without clues](unit:algoritmo-di-grover-1), for the case without structure; [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
 

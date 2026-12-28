@@ -261,7 +261,7 @@ With $U^8$ the test says that $8\varphi$ has fractional part $0.4$. What is $\va
 - High powers see the details and forget the whole turns.
 :::
 
-**Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [Eigenvalues](unit:autovalori-1).
+**Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [The direction that stays](unit:autovalori-1).
 
 **After this lesson**: [Binary digits of a phase](unit:stima-di-fase-2).
 

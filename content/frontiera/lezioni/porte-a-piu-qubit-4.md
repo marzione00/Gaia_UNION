@@ -79,7 +79,7 @@ Altre $H$ sull'ingresso fanno interferire i termini. L'ampiezza di tornare a $\k
 
 $$\frac1{2^n}\sum_x(-1)^{f(x)}.$$
 
-Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra metà vale zero. Un'esecuzione distingue con certezza i due casi, e nessun valore di $f$ è stato letto. È il primo degli algoritmi del prossimo settore.
+Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra metà vale zero. Un'esecuzione distingue con certezza i due casi, e nessun valore di $f$ è stato letto. È [il primo degli algoritmi](unit:deutsch-jozsa-e-bernstein-vazirani-2) del prossimo settore.
 
 **Confrontare due stati.** Un'altra relazione che si legge in fretta è la somiglianza. Una porta **Fredkin** scambia due qubit quando il controllo è a $1$. Con il controllo fra due $H$ diventa un confronto.
 

@@ -261,7 +261,7 @@ Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale
 - Le potenze alte vedono i dettagli e dimenticano i giri interi.
 :::
 
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [Autovalori](unit:autovalori-1).
+**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [La direzione che resta](unit:autovalori-1).
 
 **Dopo questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2).
 

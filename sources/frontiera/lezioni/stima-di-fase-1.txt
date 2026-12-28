@@ -286,8 +286,8 @@ Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale
 - Le potenze alte vedono i dettagli e dimenticano i giri interi.
 @ High powers see the details and forget the whole turns.
 :::
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [Autovalori](unit:autovalori-1).
-@ **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [Eigenvalues](unit:autovalori-1).
+**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [La direzione che resta](unit:autovalori-1).
+@ **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [The direction that stays](unit:autovalori-1).
 **Dopo questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2).
 @ **After this lesson**: [Binary digits of a phase](unit:stima-di-fase-2).
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2; N. F. Ramsey, «A molecular beam resonance method with separated oscillating fields», 1950; E. Knill, R. Laflamme, «Power of one bit of quantum information», 1998.

@@ -80,8 +80,8 @@ Se subito dopo $U_f$ si misurano i due registri, il risultato ha la stessa distr
 Altre $H$ sull'ingresso fanno interferire i termini. L'ampiezza di tornare a $\ket{0\cdots0}$ è la **media dei segni**:
 @ Further $H$ on the input make the terms interfere. The amplitude of returning to $\ket{0\cdots0}$ is the **mean of the signs**:
 = $$\frac1{2^n}\sum_x(-1)^{f(x)}.$$
-Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra metà vale zero. Un'esecuzione distingue con certezza i due casi, e nessun valore di $f$ è stato letto. È il primo degli algoritmi del prossimo settore.
-@ If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is the first of the algorithms of the next sector.
+Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra metà vale zero. Un'esecuzione distingue con certezza i due casi, e nessun valore di $f$ è stato letto. È [il primo degli algoritmi](unit:deutsch-jozsa-e-bernstein-vazirani-2) del prossimo settore.
+@ If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is [the first of the algorithms](unit:deutsch-jozsa-e-bernstein-vazirani-2) of the next sector.
 **Confrontare due stati.** Un'altra relazione che si legge in fretta è la somiglianza. Una porta **Fredkin** scambia due qubit quando il controllo è a $1$. Con il controllo fra due $H$ diventa un confronto.
 @ **Comparing two states.** Another relation that can be read quickly is similarity. A **Fredkin** gate swaps two qubits when the control is at $1$. With the control between two $H$ it becomes a comparison.
 ::: legge La prova dello scambio ¦ The swap test

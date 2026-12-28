@@ -267,7 +267,7 @@ A $\mathrm{QFT}\ket5$, su quattro qubit, applichi di nuovo la QFT invece dell'in
 - L'inversa gira le lancette al contrario; due trasformate danno $x\to-x$.
 :::
 
-**Prima di questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1); [La bussola delle fasi](unit:qubit-2).
+**Prima di questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1); [La sfera degli stati](unit:qubit-2).
 
 **Dopo questa lezione**: [Costruirla con poche porte](unit:trasformata-di-fourier-quantistica-3).
 

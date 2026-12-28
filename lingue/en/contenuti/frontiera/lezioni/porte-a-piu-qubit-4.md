@@ -79,7 +79,7 @@ Further $H$ on the input make the terms interfere. The amplitude of returning to
 
 $$\frac1{2^n}\sum_x(-1)^{f(x)}.$$
 
-If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is the first of the algorithms of the next sector.
+If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is [the first of the algorithms](unit:deutsch-jozsa-e-bernstein-vazirani-2) of the next sector.
 
 **Comparing two states.** Another relation that can be read quickly is similarity. A **Fredkin** gate swaps two qubits when the control is at $1$. With the control between two $H$ it becomes a comparison.
 

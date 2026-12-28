@@ -267,7 +267,7 @@ To $\mathrm{QFT}\ket5$, on four qubits, you apply the QFT again instead of the i
 - The inverse turns the hands the other way; two transforms give $x\to-x$.
 :::
 
-**Before this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1); [The compass of the phases](unit:qubit-2).
+**Before this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1); [The sphere of states](unit:qubit-2).
 
 **After this lesson**: [Building it with few gates](unit:trasformata-di-fourier-quantistica-3).
 

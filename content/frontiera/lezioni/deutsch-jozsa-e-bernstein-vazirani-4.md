@@ -269,7 +269,7 @@ Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 - La macchina quantistica dà indizi, quella ordinaria li mette insieme e controlla.
 :::
 
-**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Eliminare una incognita alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
 
 **Dopo questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1), per il caso senza struttura; [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
 

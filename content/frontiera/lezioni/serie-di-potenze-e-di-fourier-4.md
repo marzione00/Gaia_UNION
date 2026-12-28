@@ -240,6 +240,6 @@ Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di tes
 
 **Prima di questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
 
-**Dopo questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4).
+**Dopo questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4). Per la stessa trasformata eseguita sulle ampiezze di uno stato: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1).
 
 **Per approfondire**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, i primi venti capitoli.

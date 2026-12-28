@@ -240,6 +240,6 @@ A photograph of a hazy sky compresses much better than a page of printed text, w
 
 **Before this lesson**: [Taking a wave apart](unit:serie-di-potenze-e-di-fourier-3).
 
-**After this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the same ideas used on data: [Compressing, recommending, distrusting](unit:decomposizione-ai-valori-singolari-4).
+**After this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the same ideas used on data: [Compressing, recommending, distrusting](unit:decomposizione-ai-valori-singolari-4). For the same transform run on the amplitudes of a state: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1).
 
 **Further reading**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, the first twenty chapters.

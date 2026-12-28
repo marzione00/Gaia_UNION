@@ -293,8 +293,8 @@ Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 - La macchina quantistica dà indizi, quella ordinaria li mette insieme e controlla.
 @ The quantum machine gives clues, the ordinary one puts them together and checks.
 :::
-**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Eliminare una incognita alla volta](unit:sistemi-lineari-3).
-@ **Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Eliminating one unknown at a time](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+@ **Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Elimination, one move at a time](unit:sistemi-lineari-3).
 **Dopo questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1), per il caso senza struttura; [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
 @ **After this lesson**: [Searching without clues](unit:algoritmo-di-grover-1), for the case without structure; [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.5; D. R. Simon, «On the power of quantum computation», 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, «Breaking symmetric cryptosystems using quantum period finding», 2016.
