@@ -47,7 +47,7 @@ Due su otto è un quarto, il caso fortunato: si parte da $30°$ e un passo porta
 @ Two out of eight is a quarter, the lucky case: we start from $30°$ and one step leads to $90°$. Each reading gives one of the two solutions, half of the time each.
 :::
 ::: laboratorio ricerca
-{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"⟦la riunione¦the meeting⟧","cambia":{"clausole":["a b","¬a c","¬b ¬c"],"passi":1}},{"nome":"⟦una condizione in più¦one more condition⟧","cambia":{"clausole":["a b","¬a c","¬b ¬c","a ¬b"],"passi":1}},{"nome":"⟦una condizione in meno¦one condition fewer⟧","cambia":{"clausole":["a b","¬a c"],"passi":1}}]}
+{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"⟦la riunione¦the meeting⟧","clausole":["a b","¬a c","¬b ¬c"],"passi":1},{"nome":"⟦una condizione in più¦one more condition⟧","clausole":["a b","¬a c","¬b ¬c","a ¬b"],"passi":1},{"nome":"⟦una condizione in meno¦one condition fewer⟧","clausole":["a b","¬a c"],"passi":1}]}
 ---
 Segui i tre tempi della scatola: calcolo, segno, disfacimento. Poi aggiungi una condizione: quante soluzioni restano, e perché le probabilità cambiano anche se il numero di passi è lo stesso? Infine togline una.
 @ Follow the three times of the box: computing, sign, undoing. Then add a condition: how many solutions are left, and why do the probabilities change even if the number of steps is the same? Finally remove one.

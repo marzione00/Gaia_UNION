@@ -44,7 +44,7 @@ La lettura ha proiettato il bersaglio sullo stato proprio corrispondente, e da l
 :::
 
 ::: laboratorio fase
-{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"tre livelli","cambia":{"casi":0,"buoni":0,"qubit":6}},{"nome":"contare le soluzioni","cambia":{"casi":64,"buoni":5,"qubit":7}}]}
+{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"tre livelli","casi":0,"buoni":0,"qubit":6},{"nome":"contare le soluzioni","casi":64,"buoni":5,"qubit":7}]}
 ---
 Riduci i qubit a tre: i tre livelli si distinguono ancora? Poi scegli dal menu il conteggio: le due righe sono i due versi di rotazione del passo di Grover. Cambia il numero di soluzioni e leggi la stima: quanti qubit servono perché sia quasi sempre giusta?
 :::

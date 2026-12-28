@@ -44,7 +44,7 @@ The reading has projected the target onto the corresponding eigenstate, and from
 :::
 
 ::: laboratorio fase
-{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"three levels","cambia":{"casi":0,"buoni":0,"qubit":6}},{"nome":"counting the solutions","cambia":{"casi":64,"buoni":5,"qubit":7}}]}
+{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"three levels","casi":0,"buoni":0,"qubit":6},{"nome":"counting the solutions","casi":64,"buoni":5,"qubit":7}]}
 ---
 Reduce the qubits to three: are the three levels still told apart? Then choose the counting from the menu: the two lines are the two directions of rotation of the Grover step. Change the number of solutions and read the estimate: how many qubits are needed for it to be almost always right?
 :::

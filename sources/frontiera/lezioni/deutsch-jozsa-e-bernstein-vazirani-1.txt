@@ -70,7 +70,7 @@ Con l'ingresso in $\ket+$ i due segni compaiono insieme, e un'ultima $H$ li conf
 ::: lettura Il confronto in una riga ¦ The comparison in one line
 {{fig:scatoladideutsch}}
 ---
-$$\ket0\;\parte{h}{\xrightarrow{\;H\;}}\;\ket+\;\parte{u}{\xrightarrow{\;U_f\;}}\;\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}\;\parte{h}{\xrightarrow{\;H\;}}\;\parte{l}{\pm\ket{f(0)\oplus f(1)}}$$
+$$\ket0\;\parte{h}{\xrightarrow{\;H\;}}\;\ket{+}\;\parte{u}{\xrightarrow{\;U_f\;}}\;\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}\;\parte{h}{\xrightarrow{\;H\;}}\;\parte{l}{\pm\ket{f(0)\oplus f(1)}}$$
 [h] $H$ : apre i due cammini, e alla fine li richiude
 @ it opens the two paths, and at the end closes them
 [u] $U_f$ : una sola esecuzione, con l'uscita in $\ket-$

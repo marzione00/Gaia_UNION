@@ -25,12 +25,13 @@ const cartelle = ['../../content/frontiera/lezioni/', '../../lingue/en/contenuti
     },
     somma = v => v.reduce((s, x) => s + x, 0);
 
-/** Le configurazioni di un laboratorio, una per scelta, complete dei valori predefiniti. */
+/** Le configurazioni di un laboratorio, una per scelta, complete dei valori predefiniti: le voci di una scelta stanno
+ * accanto al suo nome, come le legge quadro.js. */
 const varianti = (id, c) =>
-        (c.scelte || [{}]).map(({ cambia = {} }) => {
+        (c.scelte || [{}]).map(({ nome, ...proprie }) => {
             const { scelte, ...comune } = c;
-            assert.ok(!scelte || scelte.length > 1);
-            return completa(id, { ...comune, ...cambia });
+            assert.ok(!scelte || (scelte.length > 1 && nome));
+            return completa(id, { ...comune, ...proprie });
         }),
     esempi = lezione => {
         const [, id, riga] = [...testo(`${lezione}.md`).matchAll(LABORATORIO)].find(([, id]) =>

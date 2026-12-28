@@ -47,7 +47,7 @@ La lettura ha proiettato il bersaglio sullo stato proprio corrispondente, e da l
 @ The reading has projected the target onto the corresponding eigenstate, and from there the phase no longer changes. It is an important difference from measurements that destroy: here the control is read, and the target stays available.
 :::
 ::: laboratorio fase
-{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"⟦tre livelli¦three levels⟧","cambia":{"casi":0,"buoni":0,"qubit":6}},{"nome":"⟦contare le soluzioni¦counting the solutions⟧","cambia":{"casi":64,"buoni":5,"qubit":7}}]}
+{"vista":"livelli","qubit":6,"livelli":[[0.2,0.64],[0.55,0.28],[0.8,0.08]],"casi":0,"buoni":0,"seme":1,"scelte":[{"nome":"⟦tre livelli¦three levels⟧","casi":0,"buoni":0,"qubit":6},{"nome":"⟦contare le soluzioni¦counting the solutions⟧","casi":64,"buoni":5,"qubit":7}]}
 ---
 Riduci i qubit a tre: i tre livelli si distinguono ancora? Poi scegli dal menu il conteggio: le due righe sono i due versi di rotazione del passo di Grover. Cambia il numero di soluzioni e leggi la stima: quanti qubit servono perché sia quasi sempre giusta?
 @ Reduce the qubits to three: are the three levels still told apart? Then choose the counting from the menu: the two lines are the two directions of rotation of the Grover step. Change the number of solutions and read the estimate: how many qubits are needed for it to be almost always right?

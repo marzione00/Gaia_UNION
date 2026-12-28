@@ -44,7 +44,7 @@ Due su otto è un quarto, il caso fortunato: si parte da $30°$ e un passo porta
 :::
 
 ::: laboratorio ricerca
-{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"la riunione","cambia":{"clausole":["a b","¬a c","¬b ¬c"],"passi":1}},{"nome":"una condizione in più","cambia":{"clausole":["a b","¬a c","¬b ¬c","a ¬b"],"passi":1}},{"nome":"una condizione in meno","cambia":{"clausole":["a b","¬a c"],"passi":1}}]}
+{"vista":"clausole","lettere":3,"clausole":["a b","¬a c","¬b ¬c"],"passi":1,"passo":0,"scelte":[{"nome":"la riunione","clausole":["a b","¬a c","¬b ¬c"],"passi":1},{"nome":"una condizione in più","clausole":["a b","¬a c","¬b ¬c","a ¬b"],"passi":1},{"nome":"una condizione in meno","clausole":["a b","¬a c"],"passi":1}]}
 ---
 Segui i tre tempi della scatola: calcolo, segno, disfacimento. Poi aggiungi una condizione: quante soluzioni restano, e perché le probabilità cambiano anche se il numero di passi è lo stesso? Infine togline una.
 :::
