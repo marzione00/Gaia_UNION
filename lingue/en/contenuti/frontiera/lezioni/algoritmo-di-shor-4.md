@@ -264,6 +264,6 @@ A $256$-bit elliptic-curve key and a $3072$-bit RSA key are considered equivalen
 
 **Before this lesson**: [From the reading to the period](unit:algoritmo-di-shor-3); [The price of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [Adding amplitudes](unit:spazio-casualita-e-bqp-4), for the place of factoring in the map of the classes.
+**After this lesson**: [Adding amplitudes](unit:spazio-casualita-e-bqp-4), for the place of factoring in the map of the classes; [A surface of qubits](unit:correzione-degli-errori-4), for the machine that corrects its own faults.
 
 **Further reading**: C. Gidney, M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits”, 2021; C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, 2025; R. Babbush and others, “Securing elliptic curve cryptocurrencies against quantum vulnerabilities”, 2026; J. A. Smolin, G. Smith, A. Vargo, “Oversimplifying quantum factoring”, 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

@@ -1,0 +1,18 @@
+{
+ "Sindromi: una superficie di qubit": "Syndromes: a surface of qubits",
+ "probabilità di una X su ogni qubit": "probability of an X on each qubit",
+ "Errori a caso": "Random errors",
+ "Duemila prove": "Two thousand trials",
+ "qubit in tutto, con quelli che domandano": "qubits in all, with those that ask",
+ "errori che si correggono sempre": "errors always corrected",
+ "errori adesso": "errors now",
+ "luci accese": "lights on",
+ "il dato si rovescia": "the data flips",
+ "distanza {0}": "distance {0}",
+ "Tocca i qubit per colpirli con una X, oppure lasciane cadere qualcuna a caso.": "Touch the qubits to hit them with an X, or let some fall at random.",
+ "Il rimedio chiude ogni fila di errori dalla parte giusta: il dato è salvo.": "The remedy closes every chain of errors on the right side: the data is safe.",
+ "Errori e rimedio, insieme, formano una fila che attraversa la superficie da un bordo all’altro: il dato è cambiato.": "Errors and remedy together form a chain that crosses the surface from one edge to the other: the data has changed.",
+ "distanza": "distance",
+ "rimedio": "remedy",
+ "tacca sinistra": null
+}

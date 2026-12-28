@@ -1,0 +1,23 @@
+{
+ "Miscele: un rumore deforma la palla": "Mixtures: a noise deforms the ball",
+ "Lo scambio fra 0 e 1 schiaccia la palla verso l’asse orizzontale: |+⟩ e |−⟩ passano indenni.": "The flip between 0 and 1 squashes the ball towards the horizontal axis: |+⟩ and |−⟩ pass unharmed.",
+ "Il rovescio del segno schiaccia la palla verso l’asse verticale: 0 e 1 passano, l’accordo fra loro svanisce.": "The reversal of the sign squashes the ball towards the vertical axis: 0 and 1 pass, the agreement between them vanishes.",
+ "Chi perde lo stato rimpicciolisce tutto allo stesso modo, verso il centro.": "Losing the state shrinks everything in the same way, towards the centre.",
+ "Chi perde energia scivola verso |0⟩: è il solo di questi rumori che può rendere lo stato più certo.": "Losing energy slides towards |0⟩: it is the only one of these noises that can make the state more certain.",
+ "probabilità del guasto": "probability of the fault",
+ "volte di fila": "times in a row",
+ "stato di partenza, gradi dalla verticale": "starting state, degrees from the vertical",
+ "quanto resta, in orizzontale": "how much is left, horizontally",
+ "quanto resta, in verticale": "how much is left, vertically",
+ "fedeltà media": "average fidelity",
+ "lunghezza della freccia": "length of the arrow",
+ "da dove parte lo stato": "where the state starts",
+ "dove arriva": "where it arrives",
+ "dove arriva la sfera": "where the sphere arrives",
+ "Nessun guasto: la palla resta com’è.": "No fault: the ball stays as it is.",
+ "tacca sinistra": null,
+ "lancetta-q ombra": null,
+ "tacca sinistra nome-due": null,
+ "lancetta-q due": null,
+ "tacca sinistra nome-tre": null
+}

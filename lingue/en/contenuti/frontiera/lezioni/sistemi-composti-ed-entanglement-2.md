@@ -264,6 +264,6 @@ A pair has four amplitudes all different from zero. Can it be written with only 
 
 **Before this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
 
-**After this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [How many questions are needed](unit:entropia-e-informazione-1).
+**After this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [How many questions are needed](unit:entropia-e-informazione-1); [Half of a pair](unit:matrici-densita-e-canali-2).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.5; W. K. Wootters, “Entanglement of Formation of an Arbitrary State of Two Qubits”, 1998; R. Horodecki and others, “Quantum entanglement”, 2009.

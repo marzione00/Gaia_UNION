@@ -255,6 +255,6 @@ Un segnale è la somma di due note pure. In quale base ha meno coordinate divers
 
 **Prima di questa lezione**: [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
 
-**Dopo questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+**Dopo questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1); [Le tre carte del mago](unit:correzione-degli-errori-3), dove lo stesso codice protegge un qubit.
 
 **Per approfondire**: R. W. Hamming, «Error Detecting and Error Correcting Codes», *Bell System Technical Journal*, 1950; D. MacKay, *Information Theory, Inference, and Learning Algorithms*, il primo capitolo.

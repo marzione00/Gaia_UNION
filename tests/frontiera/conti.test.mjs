@@ -37,6 +37,7 @@ import { DI_NEURALI } from './aiuti-neurali.mjs';
 import { DI_QUANTISTICA } from './aiuti-quantistica.mjs';
 import { DI_CIRCUITI } from './aiuti-circuiti.mjs';
 import { DI_ALGORITMI_QUANTISTICI } from './aiuti-algoritmi-quantistici.mjs';
+import { DI_RUMORE } from './aiuti-rumore.mjs';
 import { DI_STATISTICA } from './aiuti-statistica.mjs';
 import { DI_TEORICA } from './aiuti-teorica.mjs';
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
@@ -160,7 +161,8 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
                         ...DI_NEURALI,
                         ...DI_QUANTISTICA,
                         ...DI_CIRCUITI,
-                        ...DI_ALGORITMI_QUANTISTICI
+                        ...DI_ALGORITMI_QUANTISTICI,
+                        ...DI_RUMORE
                     ].includes(id),
                     `${f}: laboratorio ${id}`
                 );

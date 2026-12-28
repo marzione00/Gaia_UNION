@@ -282,6 +282,6 @@ Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazion
 
 **Prima di questa lezione**: [Il gioco delle due domande](unit:sistemi-composti-ed-entanglement-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3).
 
-**Dopo questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi.
+**Dopo questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Leggere un annuncio](unit:piattaforme-fisiche-4), per gli errori delle macchine.
 
 **Per approfondire**: J. Clauser, M. Horne, A. Shimony, R. Holt, «Proposed experiment to test local hidden-variable theories», 1969; S. Storz e altri, «Loophole-free Bell inequality violation with superconducting circuits», 2023.

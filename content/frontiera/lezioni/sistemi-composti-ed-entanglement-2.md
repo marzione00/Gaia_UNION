@@ -264,6 +264,6 @@ Una coppia ha quattro ampiezze tutte diverse da zero. Si può scrivere con due s
 
 **Prima di questa lezione**: [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
 
-**Dopo questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Quante domande servono](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Quante domande servono](unit:entropia-e-informazione-1); [Metà di una coppia](unit:matrici-densita-e-canali-2).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.5; W. K. Wootters, «Entanglement of Formation of an Arbitrary State of Two Qubits», 1998; R. Horodecki e altri, «Quantum entanglement», 2009.

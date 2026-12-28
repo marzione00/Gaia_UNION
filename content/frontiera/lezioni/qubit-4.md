@@ -265,7 +265,7 @@ Si preparano tremila copie di uno stato sconosciuto. Come conviene usarle per ri
 
 **Prima di questa lezione**: [Misurare lungo un asse](unit:qubit-3).
 
-**Dopo questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1), dove cominciano i circuiti.
+**Dopo questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1), dove cominciano i circuiti; [Quanto dura un qubit](unit:matrici-densita-e-canali-4), quando le frange svaniscono.
 
 **Altrove nella prima galassia**: le stesse frange, ottenute con la luce, sono in [Interferenza e interferometri](unit:physics-28).
 

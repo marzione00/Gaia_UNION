@@ -286,6 +286,6 @@ A circuit for a machine with error correction has $400$ CNOTs and $300$ $T$. You
 
 **Before this lesson**: [The same with fewer gates](unit:universalita-e-compilazione-3); [Questions that disturb each other](unit:osservabili-e-autovalori-3).
 
-**After this lesson**: [A program that writes a circuit](unit:programmazione-in-qiskit-e-q-1).
+**After this lesson**: [A program that writes a circuit](unit:programmazione-in-qiskit-e-q-1); [The magician's three cards](unit:correzione-degli-errori-3), for gates protected from errors.
 
 **Further reading**: D. Gottesman, “The Heisenberg representation of quantum computers”, 1998; S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, 2004; C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, 2025.

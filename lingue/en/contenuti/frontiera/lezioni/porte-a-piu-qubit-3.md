@@ -264,6 +264,6 @@ What is lost by skipping the last stage, $V^\dagger$, in a program that measures
 
 **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3).
 
-**After this lesson**: [All the values, one answer](unit:porte-a-piu-qubit-4).
+**After this lesson**: [All the values, one answer](unit:porte-a-piu-qubit-4); [Half of a pair](unit:matrici-densita-e-canali-2), where the leftover becomes a matrix.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 2.1 and 2.3; C. H. Bennett, “Logical reversibility of computation”, 1973; R. Landauer, “Irreversibility and heat generation in the computing process”, 1961.

@@ -286,6 +286,6 @@ Un circuito per una macchina con correzione degli errori ha $400$ CNOT e $300$ $
 
 **Prima di questa lezione**: [Lo stesso con meno porte](unit:universalita-e-compilazione-3); [Domande che si disturbano](unit:osservabili-e-autovalori-3).
 
-**Dopo questa lezione**: [Un programma che scrive un circuito](unit:programmazione-in-qiskit-e-q-1).
+**Dopo questa lezione**: [Un programma che scrive un circuito](unit:programmazione-in-qiskit-e-q-1); [Le tre carte del mago](unit:correzione-degli-errori-3), per le porte protette dagli errori.
 
 **Per approfondire**: D. Gottesman, «The Heisenberg representation of quantum computers», 1998; S. Aaronson e D. Gottesman, «Improved simulation of stabilizer circuits», 2004; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025.

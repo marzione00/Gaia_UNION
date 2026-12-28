@@ -213,7 +213,7 @@ On one path the photon hits $n$ molecules, and each keeps a mark little differen
 ---
 **The halving.** $0.99^n=\tfrac12$ gives $n=\tfrac{\ln2}{-\ln0.99}\approx 69$.
 ---
-**The dust.** In air it receives billions of hits in an instant. Each carries away very little, and the product is zero before any interference can be seen. This process is called **decoherence**.
+**The dust.** In air it receives billions of hits in an instant. Each carries away very little, and the product is zero before any interference can be seen. This process is called **decoherence**, and on it depends [how long a qubit lasts](unit:matrici-densita-e-canali-4).
 :::
 
 ## Did you get it? {#domande}

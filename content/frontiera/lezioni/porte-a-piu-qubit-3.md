@@ -264,6 +264,6 @@ Che cosa si perde saltando l'ultimo tempo, $V^\dagger$, in un programma che misu
 
 **Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3).
 
-**Dopo questa lezione**: [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4).
+**Dopo questa lezione**: [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4); [Metà di una coppia](unit:matrici-densita-e-canali-2), dove lo scarto diventa una matrice.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 2.1 e 2.3; C. H. Bennett, «Logical reversibility of computation», 1973; R. Landauer, «Irreversibility and heat generation in the computing process», 1961.

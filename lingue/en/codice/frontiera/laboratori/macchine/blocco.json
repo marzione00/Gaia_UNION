@@ -1,0 +1,22 @@
+{
+ "Macchine: due atomi che si bloccano": "Machines: two atoms that block each other",
+ "distanza fra i due atomi": "distance between the two atoms",
+ "forza del laser": "strength of the laser",
+ "{0} MHz": "{0} MHz",
+ "raggio di blocco": "blockade radius",
+ "eccitati tutti e due, al massimo": "both excited, at most",
+ "il laser da solo muoverebbe un atomo in": "the laser alone would move an atom in",
+ "{0} ns": "{0} ns",
+ "quanto spesso si trovano eccitati": "how often they are found excited",
+ "uno solo": "only one",
+ "tutti e due": "both",
+ "Bloccati: se ne eccita uno solo, e nessuno sa quale. È uno stato intrecciato.": "Blocked: only one gets excited, and nobody knows which. It is an entangled state.",
+ "Troppo lontani: ognuno risponde al laser per conto suo.": "Too far apart: each answers the laser on its own.",
+ "Una via di mezzo: la repulsione disturba il secondo atomo senza fermarlo, e una porta fatta così sbaglia.": "A middle way: the repulsion disturbs the second atom without stopping it, and a gate made this way errs.",
+ "tacca sinistra": null,
+ "spezzata uno": null,
+ "spezzata due": null,
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "dentro": null
+}

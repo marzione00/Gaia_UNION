@@ -227,8 +227,8 @@ Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diver
 **Il dimezzamento.** $0{,}99^n=\tfrac12$ dà $n=\tfrac{\ln2}{-\ln0{,}99}\approx 69$.
 @ **The halving.** $0.99^n=\tfrac12$ gives $n=\tfrac{\ln2}{-\ln0.99}\approx 69$.
 ---
-**La polvere.** In aria riceve miliardi di urti in un istante. Ognuno porta via pochissimo, e il prodotto è zero prima che qualunque interferenza si possa vedere. Questo processo si chiama **decoerenza**.
-@ **The dust.** In air it receives billions of hits in an instant. Each carries away very little, and the product is zero before any interference can be seen. This process is called **decoherence**.
+**La polvere.** In aria riceve miliardi di urti in un istante. Ognuno porta via pochissimo, e il prodotto è zero prima che qualunque interferenza si possa vedere. Questo processo si chiama **decoerenza**, e da qui dipende [quanto dura un qubit](unit:matrici-densita-e-canali-4).
+@ **The dust.** In air it receives billions of hits in an instant. Each carries away very little, and the product is zero before any interference can be seen. This process is called **decoherence**, and on it depends [how long a qubit lasts](unit:matrici-densita-e-canali-4).
 :::
 
 # domande

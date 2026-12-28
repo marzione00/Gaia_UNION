@@ -265,7 +265,7 @@ Three thousand copies of an unknown state are prepared. How is it best to use th
 
 **Before this lesson**: [Measuring along an axis](unit:qubit-3).
 
-**After this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1), where circuits begin.
+**After this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1), where circuits begin; [How long a qubit lasts](unit:matrici-densita-e-canali-4), when the fringes fade.
 
 **Elsewhere in the first galaxy**: the same fringes, obtained with light, are in [Interference and interferometers](unit:physics-28).
 

@@ -264,6 +264,6 @@ Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate 
 
 **Prima di questa lezione**: [Dalla lettura al periodo](unit:algoritmo-di-shor-3); [Il prezzo della T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [Sommare ampiezze](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi.
+**Dopo questa lezione**: [Sommare ampiezze](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Una superficie di qubit](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti.
 
 **Per approfondire**: C. Gidney, M. Ekerå, «How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits», 2021; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025; R. Babbush e altri, «Securing elliptic curve cryptocurrencies against quantum vulnerabilities», 2026; J. A. Smolin, G. Smith, A. Vargo, «Oversimplifying quantum factoring», 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

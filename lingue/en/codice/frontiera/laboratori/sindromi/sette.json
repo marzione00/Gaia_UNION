@@ -1,0 +1,22 @@
+{
+ "Errore": "Error",
+ "X, scambio": "X, flip",
+ "Z, segno": "Z, sign",
+ "Y, tutti e due": "Y, both",
+ "che cosa resta sul qubit protetto": "what is left on the protected qubit",
+ "rimedio": "remedy",
+ "Sindromi: sette qubit e tre domande": "Syndromes: seven qubits and three questions",
+ "{0}, cioè {1}": "{0}, that is {1}",
+ "domande sugli scambi": "questions on flips",
+ "domande sui segni": "questions on signs",
+ "le tre domande": "the three questions",
+ "in ogni zona due luci:": "two lights in each area:",
+ "scambi, segni": "flips, signs",
+ "Tocca un qubit: le zone che lo contengono cambieranno risposta.": "Touch a qubit: the areas that contain it will change their answer.",
+ "Le risposte puntano al qubit sbagliato: con due errori dello stesso tipo il rimedio danneggia il dato.": "The answers point to the wrong qubit: with two errors of the same type the remedy damages the data.",
+ "Le tre risposte, lette in base due, sono il numero del qubit colpito.": "The three answers, read in base two, are the number of the qubit that was hit.",
+ "Scambi e segni si cercano separatamente: ciascuno dei due ha al più un colpevole, e il rimedio riesce.": "Flips and signs are looked for separately: each of the two has at most one culprit, and the remedy works.",
+ "tacca sinistra": null,
+ "tacca sinistra cifre-q": null,
+ "uno": null
+}
