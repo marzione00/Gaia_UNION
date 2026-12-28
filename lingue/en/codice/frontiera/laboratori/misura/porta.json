@@ -1,0 +1,22 @@
+{
+ "Misura: un qubit alla volta": "Measurement: one qubit at a time",
+ "RY(pi/3) 1; H 0": null,
+ "Qubit da misurare": "Qubit to measure",
+ "Misura": "Measure",
+ "Prepara di nuovo lo stato": "Prepare the state again",
+ "tacca sinistra {0}": null,
+ "tacca destra cifre-q{0}": null,
+ "probabilità di leggere 0 sul qubit {0}": "probability of reading 0 on qubit {0}",
+ "probabilità di leggere 1 sul qubit {0}": "probability of reading 1 on qubit {0}",
+ "misure già fatte": "measurements so far",
+ "se esce {0}": "if {0} comes out",
+ "{0} è impossibile": "{0} is impossible",
+ "Il qubit {0} risponderà {1} con certezza: misurarlo ancora non cambia nulla.": "Qubit {0} will answer {1} with certainty: measuring it again changes nothing.",
+ "Restano le configurazioni d’accordo con gli esiti già usciti, negli stessi rapporti di prima.": "What remains is the configurations that agree with the outcomes so far, in the same proportions as before.",
+ "La misura del qubit {0} terrà un mucchio e cancellerà l’altro.": "Measuring qubit {0} will keep one pile and wipe out the other.",
+ " spente": null,
+ "uno": null,
+ "zero": null,
+ "!nessuna": "none",
+ "!adesso": "now"
+}

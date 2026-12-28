@@ -1,0 +1,22 @@
+{
+ "Grandezze: due valori, una media": "Quantities: two values, one mean",
+ "direzione dello stato": "direction of the state",
+ "asse dello strumento": "axis of the instrument",
+ "copie misurate": "measured copies",
+ "valori possibili": "possible values",
+ "{0} e {1}": "{0} and {1}",
+ "probabilità del più alto": "probability of the higher one",
+ "media prevista": "predicted mean",
+ "media delle letture": "mean of the readings",
+ "deviazione prevista": "predicted deviation",
+ "tacca sinistra": null,
+ "lo stato e l’asse dello strumento": "the state and the axis",
+ "le letture": "the readings",
+ "tacca nome-tappa": null,
+ "Lo stato sta sull’asse dello strumento: ogni lettura dà lo stesso numero.": "The state lies on the axis of the instrument: every reading gives the same number.",
+ "Lo stato è perpendicolare all’asse: i due valori escono alla pari, e la media cade esattamente in mezzo.": "The state is perpendicular to the axis: the two values come out evenly, and the mean falls exactly halfway.",
+ "Escono soltanto due numeri. La media descrive il mucchio, e nessuna lettura la mostra.": "Only two numbers come out. The mean describes the pile, and no reading shows it.",
+ "uno": null,
+ "zero": null,
+ "!media": "mean"
+}

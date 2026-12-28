@@ -1,0 +1,217 @@
+/* I laboratori sui fondamenti della meccanica quantistica (3.16.0). Spezzate, assi e quote sono quelli di statistica.css; qui ci
+ * sono le frecce di probabilità, gli schermi, i filtri, le luci. */
+.lab-piano .schermo-q {
+    fill: #060b16;
+    stroke: #33476b;
+}
+.lab-piano .arrivo-q {
+    fill: #dff0ff;
+}
+.lab-quantistica .freccia-q line,
+.lab-quantistica .freccia-q path {
+    stroke: var(--t-uno);
+    stroke-width: 2.4;
+}
+.lab-quantistica .freccia-q path {
+    fill: var(--t-uno);
+}
+.lab-quantistica .freccia-q.totale line,
+.lab-quantistica .freccia-q.totale path {
+    stroke: var(--t-due);
+    stroke-width: 3.4;
+}
+.lab-quantistica .freccia-q.totale path {
+    fill: var(--t-due);
+}
+.lab-piano .raggio-q {
+    stroke: #ffd27a;
+    stroke-width: 2.6;
+}
+.lab-piano .raggio-q.spento {
+    stroke: #4a5874;
+    stroke-dasharray: 4 5;
+}
+.lab-piano .specchio-q {
+    stroke: #c6d6f2;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.lab-piano .specchio-q.meta {
+    stroke: #8ab8ff;
+    stroke-width: 3;
+    stroke-dasharray: 5 4;
+}
+.lab-piano .vetrino-q {
+    fill: #1b2f55;
+    stroke: var(--t-uno);
+}
+.lab-piano .ostacolo-q {
+    fill: #0b1120;
+    stroke: #f0a3a3;
+    stroke-width: 2;
+}
+.lab-piano .contatore-q {
+    fill: color-mix(in srgb, #ffd27a calc(var(--quanto) * 100%), #101a2e);
+    stroke: #ffd27a;
+    stroke-width: 1.6;
+}
+.lab-piano .arco-q,
+.lab-piano .piatto-q {
+    fill: #0c1424;
+    stroke: #3c5077;
+    stroke-width: 1.4;
+}
+.lab-piano .giro-q {
+    stroke: #33476b;
+    stroke-width: 1;
+}
+.lab-piano .giro-q.fatto {
+    stroke: var(--t-uno);
+}
+.lab-piano .vettore-q {
+    stroke: var(--t-due);
+    stroke-width: 3.2;
+}
+.lab-quantistica text.tacca.nome-quattro {
+    fill: var(--t-quattro);
+}
+.lab-piano .spezzata.quattro {
+    stroke: var(--t-quattro);
+    stroke-dasharray: 6 4;
+}
+/* colonne e corsie */
+.lab-piano :is(.corsia-q, .cella-q) {
+    fill: #101a2e;
+    stroke: #263754;
+}
+.lab-piano .barra-q.zero {
+    fill: var(--t-uno);
+}
+.lab-piano .barra-q.uno {
+    fill: var(--t-due);
+}
+.lab-piano .barra-q.terzo {
+    fill: var(--t-tre);
+}
+.lab-piano .barra-q.quarto {
+    fill: var(--t-quattro);
+}
+.lab-piano text.tacca.cifre-q {
+    font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+    fill: #dfe8f7;
+}
+.lab-piano text.tacca.cifre-q.spente {
+    fill: #7f90ad;
+}
+/* filtri polarizzatori */
+.lab-piano .fascio-q {
+    fill: #ffd27a66;
+}
+.lab-piano .luce-q {
+    stroke: #ffd27a;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+}
+.lab-piano .filtro-q {
+    fill: #14223cd9;
+    stroke: var(--t-uno);
+    stroke-width: 1.6;
+}
+.lab-piano .asse-filtro {
+    stroke: var(--t-uno);
+    stroke-width: 3;
+}
+/* assi e strumenti */
+.lab-piano .asse-misura {
+    stroke: #c6d6f2;
+    stroke-width: 1.4;
+    stroke-dasharray: 5 4;
+}
+.lab-piano .asse-misura.seconda {
+    stroke: var(--t-tre);
+}
+.lab-piano .fascia-media {
+    fill: #8ab8ff1c;
+}
+.lab-piano .ramo-q {
+    stroke: var(--t-uno);
+    stroke-width: var(--spesso);
+    opacity: var(--vivo);
+}
+.lab-piano .nodo-q {
+    fill: #17233b;
+    stroke: #c6d6f2;
+    stroke-width: 1.4;
+}
+.lab-piano .nodo-q.smentita {
+    fill: #4a2230;
+    stroke: #f0a3a3;
+}
+.lab-piano .nodo-q.spento {
+    stroke: #4a5874;
+}
+.lab-piano text.tacca.segno-q {
+    fill: #eef2f8;
+    font-weight: 600;
+}
+/* coppie */
+.lab-piano .ampiezza-q {
+    fill: #2f5fa3;
+    stroke: var(--t-uno);
+}
+.lab-piano .ampiezza-q.meno {
+    fill: #7a4a1c;
+    stroke: var(--t-due);
+}
+.lab-piano .palla-q {
+    fill: #8ab8ff40;
+    stroke: var(--t-uno);
+}
+.lab-piano .ago-q {
+    stroke-width: 3;
+}
+.lab-piano .ago-q.uno {
+    stroke: var(--t-uno);
+}
+.lab-piano .ago-q.due {
+    stroke: var(--t-due);
+}
+.lab-piano .punta-q.uno {
+    fill: var(--t-uno);
+}
+.lab-piano .punta-q.due {
+    fill: var(--t-due);
+}
+.lab-piano .limite-q {
+    stroke-width: 2.4;
+}
+.lab-piano .limite-q.uno {
+    stroke: var(--t-uno);
+}
+.lab-piano .limite-q.due {
+    stroke: var(--t-due);
+}
+.lab-piano .luce-tre {
+    stroke: #0b1120;
+    stroke-width: 1.6;
+}
+.lab-piano .luce-tre.rossa {
+    fill: #ff7d7d;
+}
+.lab-piano .luce-tre.verde {
+    fill: #7ee0a6;
+}
+.lab-piano text.sigla-luce {
+    fill: #0b1120;
+    font:
+        700 10px 'Inter',
+        system-ui,
+        sans-serif;
+    text-anchor: middle;
+}
+.lab-piano text.tacca.esito-si {
+    fill: #9fe0bf;
+}
+.lab-piano text.tacca.esito-no {
+    fill: #f0a3a3;
+}

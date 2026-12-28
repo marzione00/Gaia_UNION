@@ -1,0 +1,17 @@
+{
+ "Misura: una copia che non riesce": "Measurement: a copy that fails",
+ "angolo dello stato da |0⟩": "angle of the state from |0⟩",
+ "ampiezza di |0⟩": "amplitude of |0⟩",
+ "ampiezza di |1⟩": "amplitude of |1⟩",
+ "quanto il risultato somiglia a due copie": "how much the result resembles two copies",
+ "tacca sinistra nome-uno": null,
+ "ampiezze ottenute": "amplitudes obtained",
+ "tacca sinistra nome-due": null,
+ "ampiezze di due copie vere": "amplitudes of two real copies",
+ "tacca cifre-q": null,
+ "tacca sinistra": null,
+ "somiglianza, secondo lo stato di partenza": "resemblance, against the starting state",
+ "spezzata due": null,
+ "Su |0⟩ e su |1⟩ la copia è perfetta.": "On |0⟩ and on |1⟩ the copy is perfect.",
+ "Al posto di due copie nascono due qubit legati: mancano le configurazioni 01 e 10.": "In place of two copies come two linked qubits: configurations 01 and 10 are missing."
+}

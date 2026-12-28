@@ -1,0 +1,16 @@
+{
+ "Misura: filtri in fila": "Measurement: filters in a row",
+ "primo filtro": "first filter",
+ "secondo filtro": "second filter",
+ "terzo filtro": "third filter",
+ "togli il {0}": "remove the {0}",
+ "passano il {0}, di quelli che ci arrivano": "pass the {0}, of those that reach it",
+ "escono, di tutti i fotoni": "come out, of all the photons",
+ "tacca nome-tappa": null,
+ "tacca sinistra": null,
+ "fotoni polarizzati a {0}°": "photons polarized at {0}°",
+ "Senza filtri passano tutti.": "With no filters they all pass.",
+ "Buio completo: l’ultimo filtro è perpendicolare alla direzione con cui i fotoni ci arrivano.": "Complete darkness: the last filter is perpendicular to the direction of the photons that reach it.",
+ "Ogni filtro rimette i fotoni nella propria direzione: conta soltanto l’angolo con il filtro precedente.": "Each filter puts the photons back in its own direction: all that counts is the angle with the previous filter.",
+ "Passa una quota uguale al quadrato del coseno dell’angolo.": "The share that passes equals the squared cosine of the angle."
+}

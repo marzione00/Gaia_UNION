@@ -1,0 +1,23 @@
+{
+ "Coppie: una tabella di quattro ampiezze": "Pairs: a table of four amplitudes",
+ "ampiezza di |{0}⟩, prima di normalizzare": "amplitude of |{0}⟩, before normalizing",
+ "serve almeno un’ampiezza diversa da zero": "at least one amplitude must differ from zero",
+ "Quattro zeri non sono uno stato.": "Four zeros are not a state.",
+ "tacca nome-tappa": null,
+ "determinante a·d − b·c": "determinant a·d − b·c",
+ "legame, da 0 a 1": "bond, from 0 to 1",
+ "lunghezza della freccia di ogni qubit da solo": "length of the arrow of each qubit alone",
+ "qubit 1": "qubit 1",
+ "qubit 0": "qubit 0",
+ "tacca cifre-q": null,
+ "le righe: qubit 1": "the rows: qubit 1",
+ "qubit 1 da solo": "qubit 1 alone",
+ "qubit 0 da solo": "qubit 0 alone",
+ "barra-q uno": null,
+ "tacca sinistra": null,
+ "Le due righe sono in proporzione: lo stato è il prodotto di due qubit indipendenti.": "The two rows are proportional: the state is the product of two independent qubits.",
+ "I due qubit sono intrecciati: nessuna coppia di stati separati produce questa tabella.": "The two qubits are entangled: no pair of separate states produces this table.",
+ " meno": null,
+ "!legame": "bond",
+ "Legame massimo: la freccia di ogni qubit, preso da solo, si è ridotta a zero.": "Maximum bond: the arrow of each qubit, taken alone, has shrunk to zero."
+}

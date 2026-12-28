@@ -1,0 +1,20 @@
+{
+ "Strade: trovare un oggetto senza toccarlo": "Paths: finding an object without touching it",
+ "giri del fotone": "rounds of the photon",
+ "L’oggetto c’è": "The object is there",
+ "rotazione a ogni giro": "rotation at each round",
+ "trovato senza toccarlo": "found without touching it",
+ "!scoppiato": "exploded",
+ "salvi su {0} prove": "saved out of {0} trials",
+ "il fotone esce dall’altra parte": "the photon comes out on the other side",
+ "lato dell’oggetto": "object side",
+ "tacca sinistra": null,
+ "trovato intatto, secondo i giri": "found intact, against the rounds",
+ "spezzata due": null,
+ "Niente oggetto: le piccole rotazioni si sommano, e il fotone passa tutto dall’altra parte.": "No object: the small rotations add up, and the photon moves over completely.",
+ "Con un giro solo il fotone va dritto sull’oggetto: scoppia sempre.": "With a single round the photon goes straight to the object: it always explodes.",
+ "L’oggetto si trova quasi sempre, e quasi mai scoppia: a ogni giro il fotone viene rimandato indietro.": "The object is found almost always, and hardly ever explodes: at each round the photon is sent back.",
+ "A ogni giro l’oggetto interroga il fotone, e quasi sempre lo trova dal lato libero.": "At each round the object questions the photon, and almost always finds it on the free side.",
+ " fatto": null,
+ "!libero": "free"
+}
