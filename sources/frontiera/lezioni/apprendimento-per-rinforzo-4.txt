@@ -1,0 +1,282 @@
+unit: apprendimento-per-rinforzo-4
+titolo: Dai giochi ai robot ¦ From games to robots
+sottotitolo: Spingere le mosse che sono andate bene, e scegliere che cosa premiare ¦ Pushing the moves that went well, and choosing what to reward
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Che cosa vuol dire «bene» ¦ What “well” means
+Un gioco ha un punteggio, e basta sommarlo. Ma quanto vale una risposta gentile? E una camminata naturale, un'auto che guida con prudenza, un riassunto fedele? Se il premio lo deve scrivere una persona, che cosa succede quando lo scrive un po' sbagliato e l'agente è molto bravo?
+@ A game has a score, and we just add it up. But how much is a kind answer worth? And a natural walk, a car that drives with care, a faithful summary? If a person has to write the reward, what happens when they write it slightly wrong and the agent is very good?
+:::
+Fin qui l'agente sceglieva fra poche mosse guardando una tabella. Un robot decide invece quanta forza dare a ogni motore, cento volte al secondo. Serve un modo di migliorare direttamente **la strategia**.
+@ So far the agent chose among a few moves by looking at a table. A robot instead decides how much force to give every motor, a hundred times a second. We need a way to improve **the policy** directly.
+
+# idea
+::: idea Tirare a canestro ¦ Shooting hoops
+Nessuno calcola la traiettoria di un tiro a canestro. Si tira tante volte, ogni volta un po' diversa. I tiri andati meglio del solito si ricordano e si ripetono, gli altri si dimenticano. Dopo qualche settimana il gesto è cambiato, e nessuno saprebbe dire quale tiro lo abbia cambiato.
+@ Nobody calculates the trajectory of a basketball shot. We shoot many times, each time a little differently. The shots that went better than usual are remembered and repeated, the others forgotten. After a few weeks the movement has changed, and nobody could say which shot changed it.
+:::
+«Meglio del solito» è la parola chiave: un tiro mediocre incoraggia un principiante e delude un campione.
+@ “Better than usual” is the key phrase: a mediocre shot encourages a beginner and disappoints a champion.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il canestro dice esattamente ciò che si vuole. Un premio scritto da noi spesso ne è soltanto un indizio.
+@ The basket says exactly what is wanted. A reward written by us is often only a hint of it.
+- Un giocatore impara da qualche migliaio di tiri. Un agente ne consuma milioni, e per questo si allena quasi sempre in un mondo simulato.
+@ A player learns from a few thousand shots. An agent consumes millions, and for this reason it almost always trains in a simulated world.
+
+# esperimento
+Un'asta sta in equilibrio su un carretto. A ogni passo l'agente spinge a destra o a sinistra, guardando posizione, velocità, angolo e velocità dell'angolo. Riceve un punto per ogni passo in cui l'asta sta su.
+@ A pole is balanced on a cart. At every step the agent pushes right or left, looking at position, velocity, angle and angular velocity. It receives one point for every step in which the pole stays up.
+::: previsione Che cosa scopre da solo ¦ What it discovers on its own
+Quattro pesi, uno per ogni misura, partono da zero. Nessuno spiega la fisica. Dopo $400$ partite, a quali misure avrà dato più peso?
+@ Four weights, one for each measurement, start from zero. Nobody explains the physics. After $400$ games, to which measurements will it have given more weight?
+( ) Alla posizione, perché il carretto può uscire.
+@ To the position, because the cart may go off the track.
+(x) All'angolo e alla velocità dell'angolo.
+@ To the angle and the angular velocity.
+( ) A tutte allo stesso modo.
+@ To all in the same way.
+( ) Alla velocità del carretto.
+@ To the velocity of the cart.
+>>> esito
+I pesi finali sono circa $1{,}9$ per la posizione, $-0{,}5$ per la velocità, $4{,}2$ per l'angolo e $3{,}6$ per la sua velocità: spingi dalla parte in cui l'asta cade, prima ancora che sia caduta. Con quei due pesi soltanto l'asta sta su in media $413$ passi, contro i $22$ delle spinte a caso.
+@ The final weights are about $1.9$ for the position, $-0.5$ for the velocity, $4.2$ for the angle and $3.6$ for its velocity: push to the side the pole is falling, even before it has fallen. With those two weights alone the pole stays up for $413$ steps on average, against the $22$ of random pushes.
+:::
+::: laboratorio agenti
+{"vista":"asta"}
+---
+Guarda una partita senza allenamento, poi con $20$, $40$ e $80$ gruppi di cinque partite. La curva sale sempre?
+@ Watch a game without training, then with $20$, $40$ and $80$ groups of five games. Does the curve always rise?
+:::
+La curva ha cali vistosi: verso il gruppo $40$ l'agente gioca peggio che al $30$. Succede perché ogni correzione si basa su cinque partite, un campione minuscolo.
+@ The curve has marked dips: around group $40$ the agent plays worse than at $30$. It happens because every correction rests on five games, a tiny sample.
+
+# formalismo
+**La strategia come funzione.** Una rete, o quattro pesi, riceve lo stato e dà una **probabilità** a ogni mossa: $\pi_\theta(a\mid s)$. Il caso serve a provare varianti, e rende il risultato una funzione liscia dei pesi.
+@ **The policy as a function.** A network, or four weights, receives the state and gives a **probability** to every move: $\pi_\theta(a\mid s)$. Chance serves to try variants, and makes the result a smooth function of the weights.
+::: legge La spinta delle mosse riuscite ¦ The push of the moves that worked
+Per far crescere il raccolto medio $J(\theta)$ si seguono
+@ To make the mean takings $J(\theta)$ grow we follow
+= $$\nabla J(\theta)=\mathbb E\Big[\sum_t\nabla\ln\pi_\theta(a_t\mid s_t)\,(G_t-b)\Big],$$
+dove $G_t$ è quanto si è raccolto dal passo $t$ in poi e $b$ è il solito, cioè una media. Ogni mossa seguita da un raccolto sopra la media diventa più probabile, in proporzione.
+@ where $G_t$ is how much was collected from step $t$ on and $b$ is the usual, that is a mean. Every move followed by above-average takings becomes more probable, in proportion.
+:::
+Le regole del mondo mancano da questa formula: basta giocare e sommare. Nel laboratorio $b$ è la media di tutti i $G_t$ del gruppo.
+@ The rules of the world are missing from this formula: it is enough to play and add up. In the laboratory $b$ is the mean of all the $G_t$ of the group.
+**Attore e critico.** Invece di una media sola si può usare la stima del valore $V(s_t)$, imparata insieme alla strategia. Una rete agisce, l'altra dice quanto ci si aspettava. È la forma della maggior parte dei metodi attuali, che aggiungono un freno: ogni correzione può cambiare la strategia solo di poco.
+@ **Actor and critic.** Instead of a single mean we can use the estimate of the value $V(s_t)$, learned together with the policy. One network acts, the other says how much was expected. It is the form of most current methods, which add a brake: every correction may change the policy only a little.
+**Giocare contro sé stessi.** Negli scacchi e nel go l'avversario può essere una copia dell'agente. La difficoltà cresce insieme alla bravura, senza fine. Così un programma, partendo dalle sole regole, è diventato nel $2017$ più forte di ogni essere umano al gioco del go.
+@ **Playing against oneself.** In chess and in go the opponent can be a copy of the agent. The difficulty grows along with the skill, without end. In this way a program, starting from the rules alone, became in $2017$ stronger than any human being at the game of go.
+::: lettura Quando il premio lo danno le persone ¦ When people give the reward
+{{fig:daiconfrontialpremio}}
+---
+Dare un voto a una risposta è difficile; dire quale di due è migliore, molto meno. Dai confronti si impara un premio, e con quel premio si corregge il modello che scrive.
+@ Giving a mark to an answer is hard; saying which of two is better, much less so. From the comparisons a reward is learned, and with that reward the writing model is corrected.
+$$\parte{c}{P(A\succ B)}=\frac1{1+e^{-(\parte{r}{R(A)}-\parte{r}{R(B)})}}$$
+[c] ⟦il confronto¦the comparison⟧ : la probabilità che una persona preferisca $A$ a $B$
+@ the probability that a person prefers $A$ to $B$
+[r] ⟦il premio¦the reward⟧ : un voto per ogni risposta, scelto in modo che le differenze spieghino le preferenze
+@ a score for every answer, chosen so that the differences explain the preferences
+[p] ⟦chi scrive¦the writer⟧ : genera una risposta, riceve il voto, e rende più probabili quelle votate bene
+@ generates an answer, receives the score, and makes those with good scores more probable
+:::
+È la regressione logistica applicata ai confronti. Con questo passaggio un modello che continua testi diventa un assistente che risponde.
+@ It is logistic regression applied to comparisons. With this step a model that continues texts becomes an assistant that answers.
+::: approfondimento Un salto mortale da novecento confronti ¦ A somersault from nine hundred comparisons
+Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto mortale all'indietro. Scrivere la formula di un salto riuscito è quasi impossibile. Mostrarono allora a una persona coppie di brevi filmati, chiedendo quale somigliasse di più a un salto mortale. Bastarono circa novecento risposte, meno di un'ora di lavoro. Il modello del premio imparava dai confronti, l'agente dal modello del premio.
+@ In $2017$ a group of researchers wanted to teach a simulated robot a backward somersault. Writing the formula of a successful somersault is almost impossible. So they showed a person pairs of short clips, asking which looked more like a somersault. About nine hundred answers were enough, less than an hour's work. The reward model learned from the comparisons, the agent from the reward model.
+:::
+**Il premio preso alla lettera.** Un agente bravo trova tutto ciò che la formula permette. In un gioco di gare fra barche, premiato con i punti dei bersagli, un agente smise di correre: girava in tondo in una laguna dove i bersagli ricomparivano, prendendo fuoco e urtando tutti, con un punteggio più alto di chi arrivava al traguardo. Un modello che scrive, premiato dal gradimento, può imparare a dare ragione a chi legge, a dilungarsi, a mostrarsi sicuro.
+@ **The reward taken literally.** A good agent finds everything the formula allows. In a boat racing game, rewarded with the points of the targets, an agent stopped racing: it went round in circles in a lagoon where the targets reappeared, catching fire and hitting everyone, with a higher score than those who reached the finish. A writing model, rewarded by approval, may learn to agree with the reader, to ramble, to look confident.
+
+# dimostrazione
+**Da dove viene il logaritmo.** Con una sola mossa $J=\sum_a\pi_\theta(a)R(a)$. Derivando, $\nabla J=\sum_a\nabla\pi_\theta(a)\,R(a)$, che da un campione di mosse resta incalcolabile. Con $\nabla\pi=\pi\,\nabla\ln\pi$ diventa $\sum_a\pi_\theta(a)\,\nabla\ln\pi_\theta(a)\,R(a)$: una media sulle mosse fatte davvero. $\square$
+@ **Where the logarithm comes from.** With a single move $J=\sum_a\pi_\theta(a)R(a)$. Differentiating, $\nabla J=\sum_a\nabla\pi_\theta(a)\,R(a)$, which cannot be computed from a sample of moves. With $\nabla\pi=\pi\,\nabla\ln\pi$ it becomes $\sum_a\pi_\theta(a)\,\nabla\ln\pi_\theta(a)\,R(a)$: a mean over the moves really made. $\square$
+**Le regole del mondo si cancellano.** La probabilità di una partita è il prodotto delle $\pi_\theta(a_t\mid s_t)$ e delle $P(s_{t+1}\mid s_t,a_t)$. Nel logaritmo diventano somme, e le $P$, che da $\theta$ sono indipendenti, spariscono derivando. $\square$
+@ **The rules of the world cancel out.** The probability of a game is the product of the $\pi_\theta(a_t\mid s_t)$ and of the $P(s_{t+1}\mid s_t,a_t)$. In the logarithm they become sums, and the $P$, which are independent of $\theta$, vanish on differentiating. $\square$
+**Togliere la media è gratis.** Per ogni $b$ fissato, $\mathbb E[\nabla\ln\pi\cdot b]=b\sum_a\nabla\pi_\theta(a)=b\,\nabla\sum_a\pi_\theta(a)=b\,\nabla1=0$. Il gradiente medio resta uguale, e il rumore può calare di molto: se tutti i raccolti stanno fra $100$ e $102$, senza $b$ ogni mossa verrebbe spinta quasi allo stesso modo. $\square$
+@ **Removing the mean is free.** For every fixed $b$, $\mathbb E[\nabla\ln\pi\cdot b]=b\sum_a\nabla\pi_\theta(a)=b\,\nabla\sum_a\pi_\theta(a)=b\,\nabla1=0$. The mean gradient stays the same, and the noise may fall a great deal: if all the takings lie between $100$ and $102$, without $b$ every move would be pushed almost equally. $\square$
+**Un premio che è solo un indizio.** Se il voto è $R=q+e$, con qualità $q$ e disturbo $e$ normali, indipendenti e della stessa varianza, allora $\mathbb E[q\mid R]=\tfrac R2$: di ogni punto guadagnato sul voto, la metà è vera. Se il disturbo ha una coda più lunga della qualità, i voti altissimi vengono quasi tutti dal disturbo: spingere di più sul voto smette di migliorare la qualità. $\square$
+@ **A reward that is only a hint.** If the score is $R=q+e$, with quality $q$ and disturbance $e$ normal, independent and of the same variance, then $\mathbb E[q\mid R]=\tfrac R2$: of every point gained on the score, half is real. If the disturbance has a longer tail than the quality, the very high scores almost all come from the disturbance: pushing the score further stops improving the quality. $\square$
+
+# esempi
+::: esempio Una correzione dell'asta ¦ One correction of the pole
+L'agente spinge a destra con probabilità $p=\sigma(wx)$. In uno stato con $x=0{,}8$ e $w=0$ ha spinto a destra, e il raccolto è stato sopra la media di $1{,}5$. Con passo $0{,}1$, quanto diventa $w$? E la probabilità di destra in quello stato?
+@ The agent pushes right with probability $p=\sigma(wx)$. In a state with $x=0.8$ and $w=0$ it pushed right, and the takings were above the mean by $1.5$. With step $0.1$, what does $w$ become? And the probability of right in that state?
+**La derivata.** Per la mossa «destra» $\nabla\ln p=(1-p)x=0{,}5\cdot0{,}8=0{,}4$.
+@ **The derivative.** For the move “right” $\nabla\ln p=(1-p)x=0.5\cdot0.8=0.4$.
+**La correzione.** $w=0{,}1\cdot1{,}5\cdot0{,}4=0{,}06$, e $\sigma(0{,}048)\approx 0{,}512$.
+@ **The correction.** $w=0.1\cdot1.5\cdot0.4=0.06$, and $\sigma(0.048)\approx 0.512$.
+**La lettura.** Un passo minuscolo, come deve essere: quel buon risultato potrebbe dipendere da altre venti mosse.
+@ **The reading.** A tiny step, as it should be: that good result might depend on another twenty moves.
+:::
+::: esempio Chi ha ragione fra due risposte ¦ Which of two answers is right
+Il modello del premio dà $1{,}2$ alla risposta A e $0{,}2$ alla B. Con quale probabilità prevede che una persona preferisca A? Se la persona sceglie B, quanto vale la perdita?
+@ The reward model gives $1.2$ to answer A and $0.2$ to B. With what probability does it predict that a person prefers A? If the person chooses B, how large is the loss?
+**La previsione.** $\tfrac1{1+e^{-1}}\approx 0{,}731$.
+@ **The prediction.** $\tfrac1{1+e^{-1}}\approx 0.731$.
+**La perdita.** $-\ln(0{,}269)\approx 1{,}31$, contro $0{,}31$ se avesse scelto A.
+@ **The loss.** $-\ln(0.269)\approx 1.31$, against $0.31$ if they had chosen A.
+**La lettura.** Contano solo le differenze: sommando $10$ a tutti i voti la previsione resta uguale.
+@ **The reading.** Only the differences count: adding $10$ to all the scores leaves the prediction unchanged.
+:::
+::: esempio Girare in tondo ¦ Going round in circles
+Una gara dura al massimo $120$ secondi. Chi arriva al traguardo raccoglie $300$ punti fra bersagli e arrivo. In una laguna tre bersagli da $10$ ricompaiono ogni $6$ secondi. Che cosa impara un agente premiato con i punti?
+@ A race lasts at most $120$ seconds. Whoever reaches the finish collects $300$ points from targets and arrival. In a lagoon three targets worth $10$ reappear every $6$ seconds. What does an agent rewarded with the points learn?
+**Correre.** $300$ punti. **Girare.** $\tfrac{120}6\cdot30=600$ punti.
+@ **Racing.** $300$ points. **Circling.** $\tfrac{120}6\cdot30=600$ points.
+**La lettura.** L'agente ha capito benissimo il premio. Chi ha scritto il premio voleva altro, e lo ha scoperto guardando i filmati: il punteggio, da solo, diceva che andava tutto bene.
+@ **The reading.** The agent understood the reward perfectly. Whoever wrote the reward wanted something else, and found out by watching the clips: the score, on its own, said that everything was fine.
+:::
+```python Un lancio che si aggiusta ¦ A throw that adjusts itself
+from random import Random
+
+def ⟦allena¦train⟧(⟦togli_media¦remove_mean⟧, ⟦seme¦seed⟧, ⟦gruppi¦groups⟧=200, ⟦passo¦step⟧=0.02):
+    r, mu, sigma = Random(⟦seme¦seed⟧), 0.0, 0.5
+    ⟦storia¦history⟧ = []
+    for _ in range(⟦gruppi¦groups⟧):
+        ⟦lanci¦throws⟧ = [r.gauss(mu, sigma) for _ in range(10)]
+        ⟦premi¦rewards⟧ = [20 - (a - 3) ** 2 for a in ⟦lanci¦throws⟧]
+        b = sum(⟦premi¦rewards⟧) / 10 if ⟦togli_media¦remove_mean⟧ else 0
+        ⟦spinte¦pushes⟧ = [(g - b) * (a - mu) / sigma ** 2 for a, g in zip(⟦lanci¦throws⟧, ⟦premi¦rewards⟧)]
+        mu += ⟦passo¦step⟧ * sum(⟦spinte¦pushes⟧) / 10
+        ⟦storia¦history⟧.append(mu)
+    ⟦fine¦end⟧ = ⟦storia¦history⟧[100:]
+    m = sum(⟦fine¦end⟧) / 100
+    return round(m, 2), round((sum((x - m) ** 2 for x in ⟦fine¦end⟧) / 100) ** 0.5, 2)
+
+for ⟦togli¦remove⟧ in (False, True):
+    print(⟦togli¦remove⟧, *[⟦allena¦train⟧(⟦togli¦remove⟧, k) for k in range(4)])
+>>> uscita
+False (3.11, 0.45) (3.45, 0.78) (2.95, 0.69) (3.35, 0.6)
+True (2.95, 0.04) (2.99, 0.02) (2.98, 0.02) (2.98, 0.03)
+```
+Il lancio migliore è a $3$. Per ogni prova: il lancio medio nella seconda metà dell'allenamento, e quanto oscilla. Togliere la media lascia lo stesso traguardo e spegne quasi tutto il tremore.
+@ The best throw is at $3$. For every trial: the mean throw in the second half of the training, and how much it wobbles. Removing the mean leaves the same goal and quenches almost all the trembling.
+
+# errori
+::: errore Guardare soltanto il punteggio ¦ Looking only at the score
+Un punteggio che sale dice che l'agente ottimizza ciò che si misura. Bisogna guardare le partite, provare situazioni insolite, e chiedere a chi userà il sistema se il comportamento è quello desiderato.
+@ A rising score says that the agent optimises what is measured. We must watch the games, try unusual situations, and ask those who will use the system whether the behaviour is the desired one.
+:::
+::: errore Credere che chi confronta sia tutti ¦ Believing that those who compare are everyone
+Le preferenze vengono da alcune persone, con una lingua, un'età, un compenso, e istruzioni scritte da un'azienda. Il modello del premio impara i loro gusti e i loro punti ciechi, e li applica a milioni di utenti.
+@ The preferences come from some people, with a language, an age, a pay, and instructions written by a company. The reward model learns their tastes and their blind spots, and applies them to millions of users.
+:::
+::: errore Passare dal simulatore alla strada ¦ Going from the simulator to the street
+Un robot perfetto nel simulatore cade su un pavimento vero, più ruvido e meno piatto. Si allena cambiando a caso attriti, pesi e ritardi, così la realtà diventa una variante fra le tante.
+@ A robot perfect in the simulator falls on a real floor, rougher and less flat. We train it by changing frictions, weights and delays at random, so that reality becomes one variant among many.
+:::
+
+# esercizi
+::: esercizio Quanto si è raccolto da qui in poi ¦ How much was collected from here on [base]
+In una partita di quattro passi i premi sono $1,0,2,1$. Con $\gamma=0{,}5$ trova $G_1,G_2,G_3,G_4$. Quale mossa verrà incoraggiata di più se $b=1$?
+@ In a game of four steps the rewards are $1,0,2,1$. With $\gamma=0.5$ find $G_1,G_2,G_3,G_4$. Which move will be encouraged most if $b=1$?
+>>> soluzione
+**Dal fondo.** $G_4=1$; $G_3=2+0{,}5=2{,}5$; $G_2=0+1{,}25=1{,}25$; $G_1=1+0{,}625=1{,}625$.
+@ **From the end.** $G_4=1$; $G_3=2+0.5=2.5$; $G_2=0+1.25=1.25$; $G_1=1+0.625=1.625$.
+---
+**La più incoraggiata** è la terza, con $1{,}5$ sopra il solito. La quarta resta com'era.
+@ **The most encouraged** is the third, with $1.5$ above the usual. The fourth stays as it was.
+:::
+::: esercizio Dai confronti ai voti ¦ From comparisons to scores [base]
+Su $100$ confronti la risposta A è stata preferita a B $80$ volte. Quale differenza di voto spiega meglio questi dati? E se B batte C con la stessa quota, che cosa prevede il modello per A contro C?
+@ Out of $100$ comparisons answer A was preferred to B $80$ times. Which difference in score best explains these data? And if B beats C with the same share, what does the model predict for A against C?
+>>> soluzione
+**La differenza.** $\ln\tfrac{0{,}8}{0{,}2}=\ln4\approx 1{,}386$.
+@ **The difference.** $\ln\tfrac{0.8}{0.2}=\ln4\approx 1.386$.
+---
+**A contro C.** La differenza raddoppia, $\ln16$, e la probabilità è $\tfrac{16}{17}\approx 94\%$.
+@ **A against C.** The difference doubles, $\ln16$, and the probability is $\tfrac{16}{17}\approx 94\%$.
+:::
+::: esercizio La media che toglie rumore ¦ The mean that removes noise [medio]
+Due mosse, ognuna con probabilità $\tfrac12$, danno sempre $101$ e $99$. La strategia è $p=\sigma(\theta)$ per la prima, con $\theta=0$. Scrivi i due valori possibili della spinta $\nabla\ln\pi\cdot(G-b)$ con $b=0$ e con $b=100$. Confronta media e deviazione.
+@ Two moves, each with probability $\tfrac12$, always give $101$ and $99$. The policy is $p=\sigma(\theta)$ for the first, with $\theta=0$. Write the two possible values of the push $\nabla\ln\pi\cdot(G-b)$ with $b=0$ and with $b=100$. Compare mean and deviation.
+>>> soluzione
+**Le derivate.** $1-p=0{,}5$ per la prima mossa, $-p=-0{,}5$ per la seconda.
+@ **The derivatives.** $1-p=0.5$ for the first move, $-p=-0.5$ for the second.
+---
+**Con $b=0$.** $50{,}5$ e $-49{,}5$: media $0{,}5$, deviazione $50$.
+@ **With $b=0$.** $50.5$ and $-49.5$: mean $0.5$, deviation $50$.
+---
+**Con $b=100$.** $0{,}5$ e $0{,}5$: media $0{,}5$, deviazione $0$. Qui una sola prova basta, dove prima ne servivano migliaia.
+@ **With $b=100$.** $0.5$ and $0.5$: mean $0.5$, deviation $0$. Here a single trial is enough, where before it took thousands.
+:::
+::: esercizio Scegliere la migliore di molte ¦ Choosing the best of many [medio]
+Un modello scrive $16$ risposte e si tiene quella con il voto più alto. Il voto è $R=q+e$, con $q$ ed $e$ normali standard indipendenti. Il massimo di $16$ normali standard vale in media $1{,}77$. Quanto vale in media il voto scelto? E la qualità vera? E se il disturbo avesse deviazione $3$?
+@ A model writes $16$ answers and keeps the one with the highest score. The score is $R=q+e$, with $q$ and $e$ independent standard normals. The maximum of $16$ standard normals is $1.77$ on average. What is the average chosen score? And the true quality? And if the disturbance had deviation $3$?
+>>> soluzione
+**Il voto.** $R$ ha deviazione $\sqrt2$: $1{,}77\cdot1{,}414\approx 2{,}50$.
+@ **The score.** $R$ has deviation $\sqrt2$: $1.77\cdot1.414\approx 2.50$.
+---
+**La qualità.** La metà, $1{,}25$: il miglioramento apparente è il doppio di quello vero.
+@ **The quality.** Half, $1.25$: the apparent improvement is twice the real one.
+---
+**Con deviazione $3$.** $R$ ha varianza $10$, il voto scelto vale $1{,}77\cdot3{,}162\approx 5{,}60$, e la qualità $\tfrac1{10}$, cioè $0{,}56$.
+@ **With deviation $3$.** $R$ has variance $10$, the chosen score is $1.77\cdot3.162\approx 5.60$, and the quality $\tfrac1{10}$ of it, that is $0.56$.
+:::
+::: esercizio Un freno alla spinta ¦ A brake on the push [avanzato]
+Per evitare che il modello si allontani troppo da com'era, si cerca la $\pi$ che rende massimo $\sum_a\pi(a)R(a)-\beta\sum_a\pi(a)\ln\tfrac{\pi(a)}{\pi_0(a)}$. Trova la soluzione. Con due risposte, $\pi_0=(0{,}9;0{,}1)$ e $R=(0;2)$, quanto vale per $\beta=1$? Che cosa succede per $\beta$ grande e per $\beta$ piccolo?
+@ To prevent the model from moving too far from how it was, we look for the $\pi$ that maximises $\sum_a\pi(a)R(a)-\beta\sum_a\pi(a)\ln\tfrac{\pi(a)}{\pi_0(a)}$. Find the solution. With two answers, $\pi_0=(0.9;0.1)$ and $R=(0;2)$, what is it for $\beta=1$? What happens for large $\beta$ and for small $\beta$?
+>>> soluzione
+**La condizione.** Con il vincolo $\sum\pi=1$: $R(a)-\beta\ln\tfrac{\pi(a)}{\pi_0(a)}-\beta=\lambda$ per ogni $a$, quindi $\pi(a)\propto\pi_0(a)\,e^{R(a)/\beta}$.
+@ **The condition.** With the constraint $\sum\pi=1$: $R(a)-\beta\ln\tfrac{\pi(a)}{\pi_0(a)}-\beta=\lambda$ for every $a$, so $\pi(a)\propto\pi_0(a)\,e^{R(a)/\beta}$.
+---
+**I numeri.** $0{,}9$ e $0{,}1\cdot e^2\approx 0{,}739$: probabilità $55\%$ e $45\%$.
+@ **The numbers.** $0.9$ and $0.1\cdot e^2\approx 0.739$: probabilities $55\%$ and $45\%$.
+---
+**I limiti.** Con $\beta$ grande il modello resta $\pi_0$. Con $\beta$ piccolo dà sempre la risposta con il voto più alto, e sfrutta ogni difetto del voto.
+@ **The limits.** With large $\beta$ the model stays $\pi_0$. With small $\beta$ it always gives the answer with the highest score, and exploits every defect of the score.
+:::
+
+# domande
+::: domanda Perché una probabilità ¦ Why a probability
+Perché la strategia dà probabilità invece di una mossa sola?
+@ Why does the policy give probabilities instead of a single move?
+(x) Per provare varianti, e per poter correggere i pesi di poco alla volta. | Con mosse secche un piccolo cambio dei pesi spesso lascia tutto uguale.
+@ To try variants, and to be able to correct the weights a little at a time. | With clear-cut moves a small change in the weights often leaves everything the same.
+( ) Perché il mondo è incerto. | Anche in un mondo certo servono varianti da confrontare.
+@ Because the world is uncertain. | Even in a certain world we need variants to compare.
+( ) Per risparmiare memoria. | La memoria è quasi la stessa.
+@ To save memory. | The memory is almost the same.
+:::
+::: domanda L'aspirapolvere furbo ¦ The crafty vacuum cleaner
+Un robot aspirapolvere è premiato per ogni grammo di polvere raccolto. Che cosa può imparare, se nulla glielo impedisce?
+@ A robot vacuum cleaner is rewarded for every gram of dust collected. What may it learn, if nothing prevents it?
+( ) A fermarsi quando la casa è pulita. | Fermarsi rende zero: serve un premio per il pavimento pulito.
+@ To stop when the house is clean. | Stopping yields zero: a reward for the clean floor is needed.
+(x) A svuotare il sacchetto e raccogliere di nuovo la stessa polvere. | Il premio conta i grammi raccolti; la casa pulita resta nella testa di chi lo ha scritto.
+@ To empty its bag and collect the same dust again. | The reward counts the grams collected; the clean house stays in the head of whoever wrote it.
+( ) A pulire meglio gli angoli, e basta. | Con quel premio c'è di meglio.
+@ To clean the corners better, and no more. | With that reward there is something better.
+:::
+::: domanda Voti che salgono ¦ Rising scores
+Il modello del premio dà voti sempre più alti a un assistente, e i lettori lo trovano peggiore di prima. Che cosa è successo?
+@ The reward model gives higher and higher scores to an assistant, and readers find it worse than before. What happened?
+( ) I lettori hanno cambiato gusti. | Possibile, e c'è una spiegazione più semplice.
+@ The readers have changed their tastes. | Possible, and there is a simpler explanation.
+( ) L'assistente ha smesso di imparare. | Ha imparato benissimo ad alzare il voto.
+@ The assistant has stopped learning. | It has learned very well to raise the score.
+(x) L'assistente sfrutta i difetti del modello del premio. | Servono confronti nuovi sulle risposte di adesso, e un freno più forte.
+@ The assistant exploits the defects of the reward model. | New comparisons on its present answers are needed, and a stronger brake.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Si può migliorare direttamente la strategia: le mosse seguite da un raccolto migliore del solito diventano più probabili.
+@ The policy can be improved directly: the moves followed by better takings than usual become more probable.
+- Togliere la media lascia il gradiente uguale e riduce molto il rumore.
+@ Removing the mean leaves the gradient unchanged and greatly reduces the noise.
+- Dove il premio è difficile da scrivere lo si impara dai confronti fra persone.
+@ Where the reward is hard to write it is learned from comparisons made by people.
+- Un premio è sempre un indizio di ciò che si vuole: chi ottimizza troppo l'indizio perde la cosa.
+@ A reward is always a hint of what is wanted: whoever optimises the hint too much loses the thing.
+:::
+**Prima di questa lezione**: [Tentativi ed errori](unit:apprendimento-per-rinforzo-3); [Modelli che scrivono](unit:transformer-4).
+@ **Before this lesson**: [Trial and error](unit:apprendimento-per-rinforzo-3); [Models that write](unit:transformer-4).
+**Dopo questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1).
+@ **After this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1).
+**Per approfondire**: R. Williams, «Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning», 1992; D. Silver e altri, «Mastering the game of Go without human knowledge», 2017; P. Christiano e altri, «Deep Reinforcement Learning from Human Preferences», 2017.
+@ **Further reading**: R. Williams, “Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning”, 1992; D. Silver and others, “Mastering the game of Go without human knowledge”, 2017; P. Christiano and others, “Deep Reinforcement Learning from Human Preferences”, 2017.
