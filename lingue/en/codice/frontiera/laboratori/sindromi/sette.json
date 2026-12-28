@@ -18,5 +18,6 @@
  "Scambi e segni si cercano separatamente: ciascuno dei due ha al più un colpevole, e il rimedio riesce.": "Flips and signs are looked for separately: each of the two has at most one culprit, and the remedy works.",
  "tacca sinistra": null,
  "tacca sinistra cifre-q": null,
- "uno": null
+ "uno": null,
+ "!nulla": "nothing"
 }

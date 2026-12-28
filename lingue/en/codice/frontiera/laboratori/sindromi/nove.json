@@ -17,5 +17,6 @@
  "Un errore qualunque su un qubit solo: le otto risposte bastano per rimediare.": "Any error on a single qubit: the eight answers are enough to remedy it.",
  "Più di un errore, e il rimedio riesce lo stesso: questi colpi cadono in domande diverse o si annullano.": "More than one error, and the remedy works all the same: these hits fall in different questions or cancel.",
  "Il rimedio ha chiuso il danno in un errore del qubit protetto: le risposte tacciono, e il dato è cambiato.": "The remedy has sealed the damage into an error of the protected qubit: the answers are silent, and the data has changed.",
- "tacca sinistra": null
+ "tacca sinistra": null,
+ "!nulla": "nothing"
 }
