@@ -1,0 +1,300 @@
+unit: porte-a-piu-qubit-4
+titolo: Tutti i valori, una risposta ¦ All the values, one answer
+sottotitolo: Che cosa si guadagna calcolando su una sovrapposizione, e che cosa no ¦ What is gained by computing on a superposition, and what is not
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un miliardo di conti in un colpo ¦ A billion sums at one stroke
+Trenta qubit, una porta $H$ su ciascuno, e poi una sola esecuzione del circuito $U_f$. Lo stato che ne esce contiene il valore di $f$ per tutti gli ingressi di trenta bit: sono più di un miliardo. Quanti di quei valori riesci a leggere?
+@ Thirty qubits, a gate $H$ on each, and then a single run of the circuit $U_f$. The state that comes out contains the value of $f$ for all thirty-bit inputs: they are more than a billion. How many of those values can you read?
+:::
+Uno. E nemmeno a scelta: esce un ingresso a caso, con il suo valore. Per ottenere la stessa cosa bastava tirare trenta monete e calcolare $f$ una volta con carta e penna. Chi racconta che un calcolatore quantistico «prova tutte le possibilità insieme» si ferma prima di questa riga. Il guadagno esiste, e sta altrove: nelle porte che si applicano **fra** il calcolo e la lettura.
+@ One. And not even of your choice: a random input comes out, with its value. To get the same thing it was enough to toss thirty coins and compute $f$ once with pen and paper. Whoever says that a quantum computer “tries all possibilities at once” stops before this line. The gain exists, and it lies elsewhere: in the gates applied **between** the calculation and the reading.
+
+# idea
+::: idea Il coro e la domanda giusta ¦ The choir and the right question
+In una sala cantano mille persone, ognuna la sua nota. Se ti avvicini a una, senti la sua e perdi le altre. Se resti in fondo alla sala senti l'accordo: nessuna nota in particolare, e una proprietà di tutte insieme. Se le note sono d'accordo il suono è forte, se si contrastano è debole. Un algoritmo quantistico cerca il posto giusto in fondo alla sala.
+@ In a hall a thousand people sing, each their own note. If you go up to one, you hear theirs and lose the others. If you stay at the back of the hall you hear the chord: no note in particular, and a property of all of them together. If the notes agree the sound is loud, if they clash it is faint. A quantum algorithm looks for the right place at the back of the hall.
+:::
+Leggere subito equivale ad avvicinarsi a un cantante. Applicare altre porte prima di leggere equivale ad arretrare: si rinuncia ai singoli valori e si riceve in cambio una **relazione** fra i valori.
+@ Reading at once amounts to going up to one singer. Applying further gates before reading amounts to stepping back: one gives up the single values and receives in exchange a **relation** among the values.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In sala si può ascoltare a lungo e cambiare posto. Uno stato si legge una volta, e per un'altra domanda va preparato di nuovo.
+@ In the hall one can listen for a long time and change place. A state is read once, and for another question it must be prepared again.
+- Un accordo rivela sempre qualcosa. Le relazioni che si riescono a leggere in fretta da uno stato sono poche, e trovare quelle utili è la parte difficile.
+@ A chord always reveals something. The relations that can be read quickly from a state are few, and finding the useful ones is the hard part.
+
+# esperimento
+Nel laboratorio $f$ ha otto ingressi e valori $0$ o $1$. Ogni colonna è un ingresso, e il pallino dice qual è il valore. Toccando una casella si cambia la funzione.
+@ In the laboratory $f$ has eight inputs and values $0$ or $1$. Each column is an input, and the dot says what the value is. Touching a cell changes the function.
+::: previsione Leggerli tutti ¦ Reading them all
+A ogni preparazione si legge un ingresso a caso fra otto. Quante preparazioni servono, in media, per averli visti tutti almeno una volta?
+@ At each preparation a random input out of eight is read. How many preparations are needed, on average, to have seen them all at least once?
+( ) Otto.
+@ Eight.
+( ) Circa dodici.
+@ About twelve.
+(x) Circa ventidue.
+@ About twenty-two.
+( ) Una sola, se la macchina è perfetta.
+@ Just one, if the machine is perfect.
+>>> esito
+All'inizio ogni lettura è nuova, alla fine quasi tutte sono ripetizioni. In media servono $8\bigl(1+\tfrac12+\dots+\tfrac18\bigr)\approx21{,}7$ preparazioni. Una macchina ordinaria, che sceglie gli ingressi in ordine, ne usa otto. Chi vuole tutti i valori ci rimette.
+@ At the beginning every reading is new, at the end almost all are repetitions. On average $8\bigl(1+\tfrac12+\dots+\tfrac18\bigr)\approx21.7$ preparations are needed. An ordinary machine, which chooses the inputs in order, uses eight. Whoever wants all the values loses out.
+:::
+::: laboratorio registro
+{"vista":"valori","valori":[0,1,1,0,1,0,0,1]}
+---
+Prepara e misura fino a vedere tutti gli otto ingressi: quante volte hai dovuto ricominciare? Poi rendi la funzione costante: lo stato cambia, ma una singola lettura ti basta per accorgertene?
+@ Prepare and measure until you have seen all eight inputs: how many times did you have to start again? Then make the function constant: the state changes, but is a single reading enough for you to notice?
+:::
+Dopo ogni lettura rimane una colonna sola. Gli altri sette valori erano nello stato, e adesso sono perduti: per rivederli si ricomincia.
+@ After each reading a single column is left. The other seven values were in the state, and now they are lost: to see them again one starts over.
+
+# formalismo
+Una $H$ su ogni qubit di un registro a zero produce la somma di tutte le configurazioni, con ampiezze uguali:
+@ An $H$ on every qubit of a register at zero produces the sum of all configurations, with equal amplitudes:
+= $$H^{\otimes n}\ket{0\cdots0}=\frac1{\sqrt{2^n}}\sum_{x=0}^{2^n-1}\ket x.$$
+$H^{\otimes n}$ è l'abbreviazione di «una $H$ su ognuno degli $n$ qubit». Bastano $n$ porte per scrivere $2^n$ termini, perché $(\ket0+\ket1)\otimes(\ket0+\ket1)\otimes\cdots$, svolto, li contiene tutti.
+@ $H^{\otimes n}$ is short for “an $H$ on each of the $n$ qubits”. Only $n$ gates are needed to write $2^n$ terms, because $(\ket0+\ket1)\otimes(\ket0+\ket1)\otimes\cdots$, once expanded, contains them all.
+::: lettura Tutti i valori in uno stato ¦ All the values in one state
+{{fig:tuttiivaloriinunostato}}
+---
+$$\ket0\ket0\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\ket0\;\parte{u}{\xrightarrow{\;U_f\;}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\parte{f}{\ket{f(x)}}$$
+[h] $H^{\otimes n}$ : $n$ porte, una per qubit di ingresso
+@ $n$ gates, one per input qubit
+[u] $U_f$ : una sola esecuzione del circuito che calcola $f$
+@ a single run of the circuit that computes $f$
+[f] $f(x)$ : ogni ingresso porta con sé il proprio valore, con probabilità $2^{-n}$
+@ every input carries its own value, with probability $2^{-n}$
+:::
+::: legge Il calcolo in parallelo da solo è inutile ¦ Computing in parallel is useless by itself
+Se subito dopo $U_f$ si misurano i due registri, il risultato ha la stessa distribuzione di chi sceglie $x$ a caso e calcola $f(x)$ una volta.
+@ If the two registers are measured right after $U_f$, the result has the same distribution as choosing $x$ at random and computing $f(x)$ once.
+:::
+**Che cosa si può fare in più.** Se $f$ vale $0$ o $1$ e l'uscita parte in $\ket-$, il valore diventa un segno, per il [rinculo della fase](unit:porte-a-piu-qubit-2):
+@ **What more can be done.** If $f$ is $0$ or $1$ and the output starts in $\ket-$, the value becomes a sign, by the [recoil of the phase](unit:porte-a-piu-qubit-2):
+= $$\frac1{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x.$$
+Altre $H$ sull'ingresso fanno interferire i termini. L'ampiezza di tornare a $\ket{0\cdots0}$ è la **media dei segni**:
+@ Further $H$ on the input make the terms interfere. The amplitude of returning to $\ket{0\cdots0}$ is the **mean of the signs**:
+= $$\frac1{2^n}\sum_x(-1)^{f(x)}.$$
+Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra metà vale zero. Un'esecuzione distingue con certezza i due casi, e nessun valore di $f$ è stato letto. È il primo degli algoritmi del prossimo settore.
+@ If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is the first of the algorithms of the next sector.
+**Confrontare due stati.** Un'altra relazione che si legge in fretta è la somiglianza. Una porta **Fredkin** scambia due qubit quando il controllo è a $1$. Con il controllo fra due $H$ diventa un confronto.
+@ **Comparing two states.** Another relation that can be read quickly is similarity. A **Fredkin** gate swaps two qubits when the control is at $1$. With the control between two $H$ it becomes a comparison.
+::: legge La prova dello scambio ¦ The swap test
+Due qubit sono in $\ket a$ e $\ket b$, un controllo in $\ket0$. Si applicano $H$ al controllo, lo scambio controllato, $H$ al controllo. La lettura del controllo dà $0$ con probabilità
+@ Two qubits are in $\ket a$ and $\ket b$, a control in $\ket0$. We apply $H$ to the control, the controlled swap, $H$ to the control. The reading of the control gives $0$ with probability
+= $$P(0)=\frac{1+|\braket ab|^2}2.$$
+Stati uguali danno sempre $0$; stati perpendicolari danno $0$ o $1$ alla pari.
+@ Equal states always give $0$; perpendicular states give $0$ or $1$ evenly.
+:::
+La prova confronta due stati senza rivelare quali siano. Funziona anche con registri interi, con uno scambio controllato per ogni coppia di qubit: due stati di $1000$ qubit si confrontano con $1000$ porte e una sola lettura.
+@ The test compares two states without revealing which they are. It works with whole registers too, with one controlled swap for each pair of qubits: two states of $1000$ qubits are compared with $1000$ gates and a single reading.
+::: approfondimento Perché alcune relazioni e altre no ¦ Why some relations and not others
+Con $n$ qubit la lettura finale dà $n$ bit. Uno stato ha $2^n$ ampiezze, e da $n$ bit se ne possono conoscere ben poche proprietà. La domanda utile è quindi: quale trasformazione porta la proprietà cercata, da sparsa che era, su poche configurazioni con ampiezza grande? Per i periodi la trasformazione esiste, ed è quella di Fourier. Per «c'è un $x$ con $f(x)=1$?» esiste un procedimento che porta l'ampiezza dove serve in circa $\sqrt{2^n}$ passi, e si sa dimostrare che di più in fretta non si può.
+@ With $n$ qubits the final reading gives $n$ bits. A state has $2^n$ amplitudes, and from $n$ bits very few of its properties can be known. The useful question is therefore: which transformation takes the wanted property, spread out as it was, onto a few configurations with large amplitude? For periods the transformation exists, and it is Fourier's. For “is there an $x$ with $f(x)=1$?” there is a procedure that brings the amplitude where it is needed in about $\sqrt{2^n}$ steps, and it can be proved that no faster way exists.
+:::
+
+# dimostrazione
+**Leggere tutto equivale a scegliere a caso.** Lo stato è $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, e i termini sono configurazioni diverse, perché hanno ingressi diversi. La regola di Born assegna a ciascuna $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. Esce dunque una coppia $(x,f(x))$ con $x$ uniforme. $\square$
+@ **Reading everything amounts to choosing at random.** The state is $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, and the terms are different configurations, because they have different inputs. Born's rule assigns to each $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. So a pair $(x,f(x))$ comes out with $x$ uniform. $\square$
+**La prova dello scambio.** Dopo la prima $H$ e lo scambio controllato lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. La seconda $H$ sul controllo mette in $\ket0$ la parte $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. La sua lunghezza al quadrato è
+@ **The swap test.** After the first $H$ and the controlled swap the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. The second $H$ on the control puts in $\ket0$ the part $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. Its squared length is
+= $$\tfrac14\bigl(1+1+2\operatorname{Re}\braket ab\braket ba\bigr)=\tfrac12\bigl(1+|\braket ab|^2\bigr),$$
+perché $\braket ab\braket ba=|\braket ab|^2$. $\square$
+@ because $\braket ab\braket ba=|\braket ab|^2$. $\square$
+**La media dei segni.** Il bra di $H^{\otimes n}\ket{0\cdots0}$ è $\tfrac1{\sqrt{2^n}}\sum_x\bra x$. Il prodotto interno con $\tfrac1{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x$ raccoglie un termine per ogni $x$, e vale $2^{-n}\sum_x(-1)^{f(x)}$. $\square$
+@ **The mean of the signs.** The bra of $H^{\otimes n}\ket{0\cdots0}$ is $\tfrac1{\sqrt{2^n}}\sum_x\bra x$. The inner product with $\tfrac1{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x$ collects one term for every $x$, and equals $2^{-n}\sum_x(-1)^{f(x)}$. $\square$
+
+# esempi
+::: esempio Trenta qubit ¦ Thirty qubits
+Quante configurazioni ha un registro di $30$ qubit? Quante preparazioni servono in media per leggere tutti i valori di $f$?
+@ How many configurations does a register of $30$ qubits have? How many preparations are needed on average to read all the values of $f$?
+**Le configurazioni.** $2^{30}=1\,073\,741\,824$.
+@ **The configurations.** $2^{30}=1\,073\,741\,824$.
+**Le preparazioni.** Con $N$ casi servono circa $N(\ln N+0{,}58)$ prove: $\ln2^{30}\approx20{,}8$, quindi circa $23$ miliardi.
+@ **The preparations.** With $N$ cases about $N(\ln N+0.58)$ trials are needed: $\ln2^{30}\approx20.8$, so about $23$ billion.
+**La lettura.** Venti volte il lavoro di un calcolatore ordinario. Per questa domanda la sovrapposizione è uno svantaggio.
+@ **The reading.** Twenty times the work of an ordinary computer. For this question superposition is a disadvantage.
+:::
+::: esempio Costante o bilanciata, con due bit ¦ Constant or balanced, with two bits
+$f$ ha quattro ingressi di due bit e vale $f=(0,1,1,0)$. Con il metodo dei segni, quale probabilità ha la lettura $00$? E se fosse $f=(0,0,0,1)$?
+@ $f$ has four two-bit inputs and equals $f=(0,1,1,0)$. With the method of signs, what probability does the reading $00$ have? And if it were $f=(0,0,0,1)$?
+**La prima.** I segni sono $+,-,-,+$: la media è $0$, e $00$ non esce mai.
+@ **The first.** The signs are $+,-,-,+$: the mean is $0$, and $00$ never comes out.
+**La seconda.** Segni $+,+,+,-$: media $\tfrac24=\tfrac12$, probabilità $\tfrac14$.
+@ **The second.** Signs $+,+,+,-$: mean $\tfrac24=\tfrac12$, probability $\tfrac14$.
+**La lettura.** Se si sa in anticipo che $f$ è costante oppure divisa a metà, una lettura decide. Senza questa promessa la risposta diventa una probabilità.
+@ **The reading.** If it is known in advance that $f$ is either constant or split in half, one reading decides. Without this promise the answer becomes a probability.
+:::
+::: esempio Due sorgenti uguali? ¦ Two equal sources?
+Due sorgenti dichiarano di produrre lo stesso stato. In realtà i loro stati formano sulla sfera un angolo di $60°$. Quante prove dello scambio servono per scoprirlo con probabilità del $99\%$?
+@ Two sources claim to produce the same state. In fact their states form an angle of $60°$ on the sphere. How many swap tests are needed to find out with probability $99\%$?
+**Il ricoprimento.** Un angolo di $60°$ sulla sfera è $30°$ fra i vettori: $|\braket ab|^2=\cos^230°=0{,}75$.
+@ **The overlap.** An angle of $60°$ on the sphere is $30°$ between the vectors: $|\braket ab|^2=\cos^230°=0.75$.
+**Una prova.** $P(0)=\tfrac{1{,}75}2=0{,}875$. Un $1$, che smaschera la differenza, esce il $12{,}5\%$ delle volte.
+@ **One test.** $P(0)=\tfrac{1.75}2=0.875$. A $1$, which unmasks the difference, comes out $12.5\%$ of the time.
+**Quante.** $0{,}875^k<0{,}01$ dà $k>\tfrac{\ln0{,}01}{\ln0{,}875}\approx34{,}5$: servono $35$ coppie.
+@ **How many.** $0.875^k<0.01$ gives $k>\tfrac{\ln0.01}{\ln0.875}\approx34.5$: $35$ pairs are needed.
+**La lettura.** Un solo $1$ è una prova certa di diversità. Una lunga fila di $0$ è un indizio di somiglianza, che cresce con la lunghezza.
+@ **The reading.** A single $1$ is certain proof of difference. A long row of $0$ is a hint of similarity, which grows with the length.
+:::
+```python Una lettura per ogni stato, e la prova dello scambio ¦ One reading per state, and the swap test
+from math import cos, pi, sin
+from random import Random
+
+r = Random(3)
+N, ⟦prove¦trials⟧ = 8, 4000
+⟦totale¦total⟧ = 0
+for _ in range(⟦prove¦trials⟧):
+    ⟦visti¦seen⟧ = set()
+    while len(⟦visti¦seen⟧) < N:
+        ⟦visti¦seen⟧.add(r.randrange(N))      # ⟦una preparazione, una lettura¦one preparation, one reading⟧
+        ⟦totale¦total⟧ += 1
+⟦attesa¦expected⟧ = N * sum(1 / k for k in range(1, N + 1))
+print(f"⟦preparazioni per vedere 8 valori:¦preparations to see 8 values:⟧ {⟦totale¦total⟧ / ⟦prove¦trials⟧:.1f}  (⟦attese¦expected⟧ {⟦attesa¦expected⟧:.1f})")
+
+def ⟦scambio¦swap_test⟧(⟦gradi¦degrees⟧):
+    # ⟦stati |a> = |0> e |b>, a distanza «gradi» sulla sfera¦states |a> = |0> and |b>, at distance “degrees” on the sphere⟧
+    c, s = cos(⟦gradi¦degrees⟧ * pi / 360), sin(⟦gradi¦degrees⟧ * pi / 360)
+    ab, ba = [c, s, 0, 0], [c, 0, s, 0]
+    return sum(((u + v) / 2) ** 2 for u, v in zip(ab, ba))
+
+for g in (0, 60, 90, 180):
+    print(f"{g:4}° {⟦scambio¦swap_test⟧(g):.4f} {(1 + cos(g * pi / 360) ** 2) / 2:.4f}")
+>>> uscita
+⟦preparazioni per vedere 8 valori: 21.7  (attese 21.7)¦preparations to see 8 values: 21.7  (expected 21.7)⟧
+   0° 1.0000 1.0000
+  60° 0.8750 0.8750
+  90° 0.7500 0.7500
+ 180° 0.5000 0.5000
+```
+La simulazione conferma il conto delle ventidue preparazioni. Nella tabella la seconda colonna segue lo stato porta per porta, la terza è la formula.
+@ The simulation confirms the count of twenty-two preparations. In the table the second column follows the state gate by gate, the third is the formula.
+
+# errori
+::: errore «Prova tutte le risposte e sceglie quella giusta» ¦ “It tries all the answers and picks the right one”
+La seconda metà della frase nasconde tutto il lavoro. La lettura sceglie a caso. Perché esca la risposta giusta serve un'interferenza che ne ingrandisca l'ampiezza, e per molti problemi nessuno sa costruirla.
+@ The second half of the sentence hides all the work. The reading picks at random. For the right answer to come out an interference is needed that enlarges its amplitude, and for many problems nobody knows how to build it.
+:::
+::: errore Contare le ampiezze come memoria ¦ Counting amplitudes as memory
+Trenta qubit hanno un miliardo di ampiezze, ed è forte la tentazione di dire che conservano un miliardo di numeri. Da trenta qubit si estraggono al più trenta bit, qualunque cosa si faccia. È un teorema di Alexander Holevo, del $1973$.
+@ Thirty qubits have a billion amplitudes, and the temptation is strong to say that they store a billion numbers. From thirty qubits at most thirty bits can be extracted, whatever one does. It is a theorem of Alexander Holevo, from $1973$.
+:::
+::: errore Dimenticare i qubit di servizio ¦ Forgetting the service qubits
+La media dei segni si ottiene solo se $U_f$ restituisce puliti i suoi scarti. Con uno [scarto sporco](unit:porte-a-piu-qubit-3) i termini smettono di interferire, e si torna alla scelta a caso.
+@ The mean of the signs is obtained only if $U_f$ returns its leftovers clean. With a [dirty leftover](unit:porte-a-piu-qubit-3) the terms stop interfering, and one is back to the random choice.
+:::
+
+# esercizi
+::: esercizio Tre qubit ¦ Three qubits [base]
+Scrivi $H^{\otimes3}\ket{000}$ come somma. Quanto vale ogni ampiezza? Con quale probabilità il numero letto è pari?
+@ Write $H^{\otimes3}\ket{000}$ as a sum. What is each amplitude? With what probability is the number read even?
+>>> soluzione
+**La somma.** $\tfrac1{\sqrt8}(\ket{000}+\ket{001}+\dots+\ket{111})$: otto termini con ampiezza $\tfrac1{\sqrt8}\approx0{,}354$.
+@ **The sum.** $\tfrac1{\sqrt8}(\ket{000}+\ket{001}+\dots+\ket{111})$: eight terms with amplitude $\tfrac1{\sqrt8}\approx0.354$.
+---
+**I pari.** Sono quelli con il qubit $0$ a zero: quattro su otto, cioè $\tfrac12$.
+@ **The even ones.** They are those with qubit $0$ at zero: four out of eight, that is $\tfrac12$.
+:::
+::: esercizio Un valore e i suoi compagni ¦ A value and its companions [base]
+Dopo $U_f$ si misura **solo** il registro di uscita, con $f=(0,1,1,0,1,0,0,1)$ sugli ingressi da $000$ a $111$. Esce $1$. In quale stato resta l'ingresso?
+@ After $U_f$ **only** the output register is measured, with $f=(0,1,1,0,1,0,0,1)$ on the inputs from $000$ to $111$. The result is $1$. In which state is the input left?
+>>> soluzione
+**I compagni.** Restano gli ingressi con $f(x)=1$: $001$, $010$, $100$, $111$.
+@ **The companions.** What remains are the inputs with $f(x)=1$: $001$, $010$, $100$, $111$.
+---
+**Lo stato.** $\tfrac12(\ket{001}+\ket{010}+\ket{100}+\ket{111})$. Leggere un valore dell'uscita raccoglie insieme tutti gli ingressi che lo danno: gli algoritmi che cercano un periodo cominciano così.
+@ **The state.** $\tfrac12(\ket{001}+\ket{010}+\ket{100}+\ket{111})$. Reading a value of the output gathers together all the inputs that give it: the algorithms that look for a period begin like this.
+:::
+::: esercizio Uno su otto ¦ One in eight [medio]
+$f$ vale $1$ per un solo ingresso su otto. Quanto vale la media dei segni, e con quale probabilità si legge $000$ dopo le ultime $H$? Una lettura diversa da $000$ dice quale sia l'ingresso speciale?
+@ $f$ is $1$ for just one input out of eight. What is the mean of the signs, and with what probability is $000$ read after the last $H$? Does a reading other than $000$ say which input is the special one?
+>>> soluzione
+**La media.** $\tfrac{7-1}8=\tfrac34$, e la probabilità è $\tfrac9{16}\approx56\%$.
+@ **The mean.** $\tfrac{7-1}8=\tfrac34$, and the probability is $\tfrac9{16}\approx56\%$.
+---
+**Le altre letture.** Tolto $\tfrac9{16}$, i restanti $\tfrac7{16}$ si dividono in parti uguali fra le sette configurazioni: $\tfrac1{16}$ ciascuna. Esce un numero a caso, senza relazione con l'ingresso speciale: per trovarlo servono altre porte.
+@ **The other readings.** Once $\tfrac9{16}$ is removed, the remaining $\tfrac7{16}$ is shared equally among the seven configurations: $\tfrac1{16}$ each. A random number comes out, unrelated to the special input: to find it other gates are needed.
+:::
+::: esercizio Uguali o perpendicolari ¦ Equal or perpendicular [medio]
+Ti danno coppie di qubit. In ogni partita sono tutte uguali fra loro: o due copie dello stesso stato sconosciuto, o due stati perpendicolari. Quante prove dello scambio servono per sbagliare meno di una volta su mille?
+@ You are given pairs of qubits. In each round all the pairs are of the same kind: either two copies of the same unknown state, or two perpendicular states. How many swap tests are needed to err less than once in a thousand?
+>>> soluzione
+**Una prova.** Con stati uguali esce sempre $0$. Con stati perpendicolari esce $0$ metà delle volte.
+@ **One test.** With equal states $0$ always comes out. With perpendicular states $0$ comes out half of the time.
+---
+**In fila.** Si risponde «uguali» se escono tutti $0$. Si sbaglia solo se gli stati sono perpendicolari, con probabilità $\bigl(\tfrac12\bigr)^k$.
+@ **In a row.** Answer “equal” if all $0$ come out. One errs only if the states are perpendicular, with probability $\bigl(\tfrac12\bigr)^k$.
+---
+**Quante.** $2^{-10}\approx0{,}00098$: bastano dieci coppie.
+@ **How many.** $2^{-10}\approx0.00098$: ten pairs are enough.
+:::
+::: esercizio Il confronto con meno porte ¦ The comparison with fewer gates [avanzato]
+Per due qubit la prova dello scambio si può fare senza il controllo: un CNOT dal primo al secondo, una $H$ sul primo, e si leggono entrambi. Si risponde «scambio con segno meno» quando esce $11$. Dimostra che $11$ esce con probabilità $\tfrac{1-|\braket ab|^2}2$, usando la coppia $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$.
+@ For two qubits the swap test can be done without the control: a CNOT from the first to the second, an $H$ on the first, and both are read. The answer is “swap with a minus sign” when $11$ comes out. Prove that $11$ comes out with probability $\tfrac{1-|\braket ab|^2}2$, using the pair $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$.
+>>> soluzione
+**Che cosa diventa la coppia.** Il CNOT porta $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ in $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\ket-\ket1$, e la $H$ in $\ket{11}$. Leggere $11$ equivale quindi a chiedere «sei quella coppia?».
+@ **What the pair becomes.** The CNOT takes $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ to $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\ket-\ket1$, and the $H$ to $\ket{11}$. So reading $11$ amounts to asking “are you that pair?”.
+---
+**La probabilità.** Con $\ket a=(a_0,a_1)$ e $\ket b=(b_0,b_1)$ l'ampiezza è $\tfrac1{\sqrt2}(a_0b_1-a_1b_0)$.
+@ **The probability.** With $\ket a=(a_0,a_1)$ and $\ket b=(b_0,b_1)$ the amplitude is $\tfrac1{\sqrt2}(a_0b_1-a_1b_0)$.
+---
+**L'identità.** Per vettori di lunghezza $1$ vale $|a_0b_1-a_1b_0|^2+|\bar a_0b_0+\bar a_1b_1|^2=1$. Quindi la probabilità è $\tfrac12\bigl(1-|\braket ab|^2\bigr)$, la stessa di leggere $1$ sul controllo della prova dello scambio.
+@ **The identity.** For vectors of length $1$ we have $|a_0b_1-a_1b_0|^2+|\bar a_0b_0+\bar a_1b_1|^2=1$. So the probability is $\tfrac12\bigl(1-|\braket ab|^2\bigr)$, the same as reading $1$ on the control of the swap test.
+:::
+
+# domande
+::: domanda Dove sta il guadagno ¦ Where the gain lies
+Due programmi preparano $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. Il primo legge subito, il secondo applica altre porte e poi legge. Che cosa può avere in più il secondo?
+@ Two programs prepare $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. The first reads at once, the second applies further gates and then reads. What can the second have that the first lacks?
+(x) Una proprietà che lega fra loro molti valori di $f$. | L'interferenza somma le ampiezze di tutti gli ingressi.
+@ A property that ties together many values of $f$. | Interference adds the amplitudes of all the inputs.
+( ) Un valore di $f$ per un ingresso a scelta. | Per averlo basta un calcolo ordinario.
+@ A value of $f$ for an input of choice. | An ordinary calculation is enough for that.
+( ) Più valori di $f$ da una sola preparazione. | La lettura finale dà lo stesso numero di bit.
+@ More values of $f$ from a single preparation. | The final reading gives the same number of bits.
+:::
+::: domanda Una fila di zeri ¦ A row of zeros
+La prova dello scambio su cinque coppie dà cinque volte $0$. Che cosa si può concludere?
+@ The swap test on five pairs gives $0$ five times. What can be concluded?
+(x) Che è improbabile che siano perpendicolari. | La probabilità sarebbe $\bigl(\tfrac12\bigr)^5\approx3\%$.
+@ That they are unlikely to be perpendicular. | The probability would be $\bigl(\tfrac12\bigr)^5\approx3\%$.
+( ) Che i due stati sono uguali. | Stati perpendicolari danno cinque zeri una volta su trentadue, e stati simili molto più spesso.
+@ That the two states are equal. | Perpendicular states give five zeros once in thirty-two, and similar states much more often.
+( ) Che i due stati sono $\ket0$. | La prova non rivela quali siano gli stati.
+@ That the two states are $\ket0$. | The test does not reveal which states they are.
+:::
+::: domanda Quante porte per tutti gli ingressi ¦ How many gates for all inputs
+Quante porte $H$ servono per preparare la somma delle $2^{20}$ configurazioni di venti qubit?
+@ How many $H$ gates are needed to prepare the sum of the $2^{20}$ configurations of twenty qubits?
+( ) $400$. | Le porte agiscono su qubit singoli, una volta ciascuna.
+@ $400$. | The gates act on single qubits, once each.
+( ) $2^{20}$. | Ogni porta raddoppia i termini, quindi ne bastano poche.
+@ $2^{20}$. | Each gate doubles the terms, so a few are enough.
+(x) $20$. | Una per qubit: il prodotto di venti somme di due termini li contiene tutti.
+@ $20$. | One per qubit: the product of twenty sums of two terms contains them all.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $n$ porte $H$ e una $U_f$ scrivono tutti i valori di $f$ in uno stato.
+@ $n$ gates $H$ and one $U_f$ write all the values of $f$ in one state.
+- Letto subito, quello stato vale una scelta a caso: nessun guadagno.
+@ Read at once, that state is worth a random choice: no gain.
+- Il guadagno viene dall'interferenza, che trasforma relazioni fra i valori in ampiezze grandi o piccole.
+@ The gain comes from interference, which turns relations among the values into large or small amplitudes.
+- La prova dello scambio misura quanto due stati si somigliano senza rivelarli.
+@ The swap test measures how similar two states are without revealing them.
+- Da $n$ qubit si estraggono al più $n$ bit.
+@ From $n$ qubits at most $n$ bits can be extracted.
+:::
+**Prima di questa lezione**: [Calcolare e poi disfare](unit:porte-a-piu-qubit-3); [Sommare ampiezze](unit:spazio-casualita-e-bqp-4), per i limiti generali del calcolo quantistico.
+@ **Before this lesson**: [Compute, then undo](unit:porte-a-piu-qubit-3); [Adding amplitudes](unit:spazio-casualita-e-bqp-4), for the general limits of quantum computing.
+**Dopo questa lezione**: [Un alfabeto di due lettere](unit:universalita-e-compilazione-1).
+@ **After this lesson**: [An alphabet of two letters](unit:universalita-e-compilazione-1).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 2.1 e 2.2; H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, «Quantum fingerprinting», 2001; A. S. Holevo, «Bounds for the quantity of information transmitted by a quantum communication channel», 1973.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 2.1 and 2.2; H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, “Quantum fingerprinting”, 2001; A. S. Holevo, “Bounds for the quantity of information transmitted by a quantum communication channel”, 1973.

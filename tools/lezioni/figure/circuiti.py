@@ -206,3 +206,99 @@ def trecolpieunerrore(en):
         *tacche(p, (-0.2, -0.1, 0, 0.1, 0.2), lambda v: f'{100 * v:.0f}%'.replace('-', '−')),
     ]
     return dict(w=444, h=240, items=it)
+
+
+# ----------------------------------------------------------------- porte a più qubit
+
+
+@fig
+def trecnotescambio(en):
+    su, giu = 58, 128
+    xs = (110, 220, 330)
+    it = [*filo(44, 412, su, '1'), *filo(44, 412, giu, '0')]
+    it += cnot(xs[0], su, giu, parte='d') + cnot(xs[1], giu, su, parte='b') + cnot(xs[2], su, giu, parte='c')
+    alto = (('x', 'force', 'a'), ('x', 'force', 'a'), ('y', 'accent', 'b'), ('y', 'accent', 'b'))
+    basso = (('y', 'accent', 'a'), ('x⊕y', 'force2', 'd'), ('x⊕y', 'force2', 'd'), ('x', 'force', 'c'))
+    for k, x in enumerate((68, 165, 275, 385)):
+        it += [
+            scritta(x, su - 12, alto[k][0], alto[k][1], 18, i=True, parte=alto[k][2]),
+            scritta(x, giu + 26, basso[k][0], basso[k][1], 18, i=True, parte=basso[k][2]),
+        ]
+    it += [
+        scritta(68, 190, T(en, 'prima', 'before'), 'muted', 14),
+        scritta(385, 190, T(en, 'scambiati', 'swapped'), 'muted', 14),
+    ]
+    return dict(w=430, h=204, items=it)
+
+
+@fig
+def cnotrovesciato(en):
+    su, giu = 48, 122
+    it = [*filo(38, 222, su, '1'), *filo(38, 222, giu, '0')]
+    for x in (72, 188):
+        it += porta(x, su, 'H', 'force2', parte='h') + porta(x, giu, 'H', 'force2', parte='h')
+    it += cnot(130, su, giu, 'accent', parte='c')
+    it.append(scritta(252, 92, '=', 'ax', 26))
+    it += [*filo(298, 404, su, '1'), *filo(298, 404, giu, '0')]
+    it += cnot(351, giu, su, 'force', parte='r')
+    it += [
+        scritta(130, 168, T(en, 'comanda il qubit 1', 'qubit 1 controls'), 'accent', 14.5, parte='c'),
+        scritta(351, 168, T(en, 'comanda il qubit 0', 'qubit 0 controls'), 'force', 14.5, parte='r'),
+    ]
+    return dict(w=430, h=184, items=it)
+
+
+@fig
+def calcolacopiadisfa(en):
+    ys = (44, 100, 156)
+    nomi = ('x', '0', 'y')
+    it = []
+    for y, nome in zip(ys, nomi, strict=True):
+        it += filo(46, 392, y)
+        it.append(scritta(28, y + 6, f'|{nome}⟩', 'ax', 17))
+    for x, nome, c, parte in ((112, 'V', 'force', 'v'), (324, 'V†', 'force2', 'w')):
+        it += [
+            dict(t='rect', p=[x - 30, ys[0] - 22, 60, ys[1] - ys[0] + 44], c='body', r=6),
+            riquadro(x - 30, ys[0] - 22, 60, ys[1] - ys[0] + 44, c, parte=parte),
+            scritta(x, 78, nome, c, 22, i=True, parte=parte),
+        ]
+    it += cnot(218, ys[1], ys[2], 'accent', parte='c')
+    it += [
+        scritta(176, ys[1] - 10, 'f, g', 'force', 15, i=True, parte='v'),
+        scritta(266, ys[1] - 10, 'f, g', 'force', 15, i=True, parte='v'),
+        scritta(414, ys[0] + 6, '|x⟩', 'ax', 17),
+        scritta(414, ys[1] + 6, '|0⟩', 'force2', 17, parte='w'),
+        scritta(425, ys[2] + 6, '|y⊕f⟩', 'accent', 16, parte='c'),
+        scritta(112, 200, T(en, 'calcola', 'compute'), 'force', 14.5, parte='v'),
+        scritta(218, 200, T(en, 'copia', 'copy'), 'accent', 14.5, parte='c'),
+        scritta(324, 200, T(en, 'disfa', 'undo'), 'force2', 14.5, parte='w'),
+    ]
+    return dict(w=456, h=212, items=it)
+
+
+@fig
+def tuttiivaloriinunostato(en):
+    ys = (38, 78, 118, 172)
+    it = []
+    for y in ys:
+        it += filo(46, 268, y)
+        it.append(scritta(28, y + 6, '|0⟩', 'ax', 16))
+    for y in ys[:3]:
+        it += porta(86, y, 'H', 'force', parte='h')
+    it += [
+        dict(t='rect', p=[150, 18, 66, 174], c='body', r=6),
+        riquadro(150, 18, 66, 174, 'accent', parte='u'),
+        scritta(178, 112, 'U', 'accent', 24, i=True, parte='u'),
+        scritta(193, 118, 'f', 'accent', 15, i=True, parte='u'),
+    ]
+    valori = (0, 1, 1, 0, 1, 0, 0, 1)
+    for k, v in enumerate(valori):
+        y = 34 + 21.5 * k
+        it += [
+            scritta(296, y, f'|{k:03b}⟩', 'ax', 14.5, a='start'),
+            scritta(346, y, f'|{v}⟩', 'force2', 14.5, a='start', parte='f'),
+            tratto([382, y - 5, 414, y - 5], 'force2', 5, parte='f'),
+        ]
+    it.append(scritta(398, 206, '1/8', 'muted', 14))
+    it.append(scritta(330, 206, 'x, f(x)', 'muted', 14, i=True))
+    return dict(w=436, h=216, items=it)

@@ -1,0 +1,290 @@
+unit: porte-a-piu-qubit-1
+titolo: Una porta che decide ¦ A gate that decides
+sottotitolo: Il CNOT, le configurazioni che si scambiano di posto, i circuiti che si possono disfare ¦ The CNOT, configurations that change places, circuits that can be undone
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Scambiare senza un terzo posto ¦ Swapping without a third place
+Due caselle contengono un bit ciascuna. Vuoi scambiare i contenuti, e manca una terza casella in cui appoggiarne uno. L'unica mossa permessa è questa: se una casella contiene $1$, cambia il bit dell'altra. Ci riesci? Con quante mosse?
+@ Two boxes contain one bit each. You want to swap the contents, and you have no third box where one of them could be put down. The only move allowed is this: if one box contains $1$, change the bit in the other. Can you do it? In how many moves?
+:::
+La mossa ha un nome, **CNOT**, e su un calcolatore quantistico è la porta che fa parlare due qubit. Senza di essa ogni qubit resterebbe solo, e una macchina con mille qubit varrebbe quanto mille macchine da uno. Conoscere bene le poche cose che il CNOT sa fare ai bit è il modo più rapido per capire quelle, più strane, che fa agli stati.
+@ The move has a name, **CNOT**, and on a quantum computer it is the gate that makes two qubits talk. Without it every qubit would remain alone, and a machine with a thousand qubits would be worth a thousand machines with one. Knowing well the few things that the CNOT can do to bits is the quickest way to understand those, stranger, that it does to states.
+
+# idea
+::: idea La luce delle scale ¦ The light on the stairs
+Una lampada sulle scale ha due interruttori, uno in basso e uno in alto. Premendone uno qualunque la luce cambia: se era accesa si spegne, se era spenta si accende. La lampada dice se i due interruttori sono **in posizioni diverse**. Il CNOT fa lo stesso conto. Il **bersaglio** cambia quando il **controllo** è a $1$, e alla fine contiene la differenza fra i due bit di partenza.
+@ A lamp on the stairs has two switches, one at the bottom and one at the top. Pressing either of them changes the light: if it was on it goes off, if it was off it goes on. The lamp says whether the two switches are **in different positions**. The CNOT makes the same calculation. The **target** changes when the **control** is at $1$, and in the end it contains the difference between the two starting bits.
+:::
+Il controllo resta com'era. Per questo la mossa si può disfare: chi conosce il controllo e la differenza ritrova il bersaglio. E si disfa ripetendola, come premere due volte lo stesso interruttore.
+@ The control stays as it was. This is why the move can be undone: whoever knows the control and the difference finds the target again. And it is undone by repeating it, like pressing the same switch twice.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un relè, per decidere, legge il controllo. Il CNOT agisce senza che nessuno venga a sapere quanto valeva il controllo, ed è questo che gli permette di lavorare su una sovrapposizione.
+@ A relay, to decide, reads the control. The CNOT acts without anyone learning what the control was, and this is what allows it to work on a superposition.
+- Il controllo «resta com'era» soltanto se era $0$ oppure $1$. Con altri stati i ruoli si complicano, e a volte si invertono: lo racconta la [prossima lezione](unit:porte-a-piu-qubit-2).
+@ The control “stays as it was” only if it was $0$ or $1$. With other states the roles become more complicated, and sometimes reversed: this is told in the [next lesson](unit:porte-a-piu-qubit-2).
+
+# esperimento
+Nel laboratorio ogni riga è una configurazione dei due bit, scritta con il qubit $1$ a sinistra e il qubit $0$ a destra. Ogni porta sposta alcune configurazioni. «CNOT 1 0» vuol dire: controllo $1$, bersaglio $0$.
+@ In the laboratory each row is a configuration of the two bits, written with qubit $1$ on the left and qubit $0$ on the right. Every gate moves some configurations. “CNOT 1 0” means: control $1$, target $0$.
+::: previsione Quante mosse per lo scambio? ¦ How many moves for the swap?
+Lo scambio deve portare $01$ in $10$ e viceversa, e lasciare ferme $00$ e $11$. Con i soli CNOT, quanti ne servono almeno?
+@ The swap must take $01$ to $10$ and vice versa, and leave $00$ and $11$ where they are. With CNOTs only, how many are needed at least?
+( ) Uno, con il controllo giusto.
+@ One, with the right control.
+( ) Due, uno per verso.
+@ Two, one in each direction.
+(x) Tre.
+@ Three.
+( ) È impossibile senza un terzo bit.
+@ It is impossible without a third bit.
+>>> esito
+Tre, con i controlli alternati. Il primo scrive la differenza nella casella di destra. Il secondo usa la differenza per trasformare la casella di sinistra in quella che era a destra. Il terzo toglie la differenza e lascia il valore che era a sinistra.
+@ Three, with alternating controls. The first writes the difference in the right-hand box. The second uses the difference to turn the left-hand box into what was on the right. The third removes the difference and leaves the value that was on the left.
+:::
+::: laboratorio registro
+{"vista":"tabellone","qubit":2,"porte":"","meta":"SWAP 1 0","scelta":1,"scelte":[{"nome":"lo scambio","qubit":2,"meta":"SWAP 1 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":1},{"nome":"uno in più, a giro","qubit":2,"meta":"CNOT 0 1; X 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":0},{"nome":"la somma di tre bit nel qubit 0","qubit":3,"meta":"CNOT 2 0; CNOT 1 0","mosse":["X 2","X 1","X 0","CNOT 2 1","CNOT 2 0","CNOT 1 0"],"scelta":5}]}
+---
+Costruisci lo scambio. Poi scegli «uno in più, a giro»: ogni numero deve passare al successivo, e $11$ deve tornare a $00$. Quante porte ti servono? Tocca una riga per seguirne il filo.
+@ Build the swap. Then choose “one more, going round”: every number must go to the next, and $11$ must return to $00$. How many gates do you need? Touch a row to follow its thread.
+:::
+Nessun filo si perde e nessuno si divide. Un circuito fatto di queste porte rimescola le configurazioni come un mazzo di carte, e ogni rimescolamento si può rifare al contrario.
+@ No thread is lost and none splits. A circuit made of these gates shuffles the configurations like a deck of cards, and every shuffle can be done in reverse.
+
+# formalismo
+::: definizione CNOT ¦ CNOT
+La porta $\mathrm{CNOT}_{ij}$, con controllo $i$ e bersaglio $j$, agisce sulle configurazioni così: il bit $i$ resta $x$, il bit $j$ passa da $y$ a $y\oplus x$, dove $\oplus$ è la somma senza riporto ($1\oplus1=0$). Sugli altri stati agisce per linearità.
+@ The gate $\mathrm{CNOT}_{ij}$, with control $i$ and target $j$, acts on configurations like this: bit $i$ stays $x$, bit $j$ goes from $y$ to $y\oplus x$, where $\oplus$ is addition without carry ($1\oplus1=0$). On the other states it acts by linearity.
+:::
+I qubit si contano da destra, partendo da zero: in $\ket{10}$ il qubit $1$ vale $1$ e il qubit $0$ vale $0$. Con le configurazioni in ordine $00,01,10,11$ la porta $\mathrm{CNOT}_{10}$ scambia le ultime due.
+@ Qubits are counted from the right, starting from zero: in $\ket{10}$ qubit $1$ is $1$ and qubit $0$ is $0$. With the configurations in the order $00,01,10,11$ the gate $\mathrm{CNOT}_{10}$ swaps the last two.
+= $$\mathrm{CNOT}_{10}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$$
+::: lettura Tre differenze in fila ¦ Three differences in a row
+{{fig:trecnotescambio}}
+---
+$$\parte{a}{\ket{x}\ket{y}}\to\ket x\,\parte{d}{\ket{x\oplus y}}\to\parte{b}{\ket y}\,\ket{x\oplus y}\to\parte{c}{\ket y\ket x}$$
+[a] $\ket x\ket y$ : la partenza, con $x$ nel qubit $1$ e $y$ nel qubit $0$
+@ the start, with $x$ in qubit $1$ and $y$ in qubit $0$
+[d] $x\oplus y$ : il primo CNOT scrive in basso la differenza
+@ the first CNOT writes the difference below
+[b] $y$ : in alto resta $x\oplus(x\oplus y)=y$
+@ what is left above is $x\oplus(x\oplus y)=y$
+[c] $\ket y\ket x$ : in basso resta $(x\oplus y)\oplus y=x$, e lo scambio è fatto
+@ what is left below is $(x\oplus y)\oplus y=x$, and the swap is done
+:::
+**Quante tabelle esistono.** Un circuito reversibile su $n$ bit è un riordinamento delle $2^n$ configurazioni. I riordinamenti sono $(2^n)!$. Con $X$ e CNOT se ne raggiunge una parte.
+@ **How many tables there are.** A reversible circuit on $n$ bits is a reordering of the $2^n$ configurations. The reorderings are $(2^n)!$. With $X$ and CNOT a part of them is reached.
+= | ⟦Bit¦Bits⟧ | ⟦Tutti i riordinamenti¦All reorderings⟧ | ⟦Con X e CNOT¦With X and CNOT⟧ |
+= |---|---|---|
+= | $1$ | $2$ | $2$ |
+= | $2$ | $24$ | $24$ |
+= | $3$ | $40\,320$ | $1344$ |
+Con due bit si raggiunge tutto. Con tre bit manca qualcosa: per esempio la porta che cambia il bersaglio soltanto se **entrambi** i controlli sono a $1$. Si chiama **Toffoli**, e la si incontra fra [due lezioni](unit:porte-a-piu-qubit-3).
+@ With two bits everything is reached. With three bits something is missing: for example the gate that changes the target only if **both** controls are at $1$. It is called **Toffoli**, and it is met [two lessons](unit:porte-a-piu-qubit-3) from now.
+**Su una sovrapposizione.** Il controllo è in $\alpha\ket0+\beta\ket1$, il bersaglio in $\ket0$. La porta agisce su ogni termine:
+@ **On a superposition.** The control is in $\alpha\ket0+\beta\ket1$, the target in $\ket0$. The gate acts on each term:
+= $$\mathrm{CNOT}_{10}\,(\alpha\ket0+\beta\ket1)\ket0=\alpha\ket{00}+\beta\ket{11}.$$
+Il bersaglio è cambiato in un termine ed è rimasto fermo nell'altro. Il risultato, se $\alpha$ e $\beta$ sono entrambi diversi da zero, è uno stato [intrecciato](unit:sistemi-composti-ed-entanglement-2). La porta ha «deciso» in due modi insieme, e la decisione è rimasta scritta nel legame fra i due qubit.
+@ The target changed in one term and stayed still in the other. The result, if $\alpha$ and $\beta$ are both nonzero, is an [entangled](unit:sistemi-composti-ed-entanglement-2) state. The gate has “decided” in two ways together, and the decision has remained written in the bond between the two qubits.
+::: approfondimento Il filo che si sdoppia ¦ The wire that splits
+In un circuito elettrico un filo si divide in due, e il bit è copiato gratis. In un circuito quantistico i fili non si dividono, perché dividersi vorrebbe dire copiare. Un CNOT con il bersaglio a $0$ ne prende il posto: copia $\ket0$ e $\ket1$, e intreccia tutto il resto, come spiega la lezione su [copie e banconote](unit:misura-e-regola-di-born-4).
+@ In an electrical circuit a wire splits into two, and the bit is copied for free. In a quantum circuit wires do not split, because splitting would mean copying. A CNOT with the target at $0$ takes its place: it copies $\ket0$ and $\ket1$, and entangles everything else, as explained in the lesson on [copies and banknotes](unit:misura-e-regola-di-born-4).
+:::
+
+# dimostrazione
+**Due CNOT non fanno lo scambio.** Due CNOT con lo stesso controllo si annullano. Restano due CNOT con i controlli alternati, per esempio $\mathrm{CNOT}_{10}$ e poi $\mathrm{CNOT}_{01}$: portano $(x,y)$ in $(x,x\oplus y)$ e poi in $(y,x\oplus y)$. Con $x=1$, $y=0$ si trova $(0,1)$, che va bene. Con $x=1$, $y=1$ si trova $(1,0)$, e lo scambio dovrebbe lasciare $(1,1)$. L'altro ordine sbaglia allo stesso modo, e un solo CNOT lascia sempre fermo il controllo. $\square$
+@ **Two CNOTs do not make the swap.** Two CNOTs with the same control cancel. What remains is two CNOTs with alternating controls, for example $\mathrm{CNOT}_{10}$ and then $\mathrm{CNOT}_{01}$: they take $(x,y)$ to $(x,x\oplus y)$ and then to $(y,x\oplus y)$. With $x=1$, $y=0$ we find $(0,1)$, which is right. With $x=1$, $y=1$ we find $(1,0)$, and the swap should leave $(1,1)$. The other order errs in the same way, and a single CNOT always leaves the control still. $\square$
+**Che cosa resta fuori con X e CNOT.** Ogni CNOT sostituisce un bit con la somma di due bit. Ogni $X$ aggiunge $1$. Dopo qualunque fila di queste porte, ogni bit di uscita è la somma senza riporto di alcuni bit di ingresso, più eventualmente $1$. Una somma che dipende davvero dagli ingressi vale $1$ in metà dei casi. Il prodotto di due bit vale $1$ in un caso su quattro, quindi ha un'altra forma. La Toffoli scrive un prodotto, e resta fuori. $\square$
+@ **What stays out with X and CNOT.** Every CNOT replaces a bit by the sum of two bits. Every $X$ adds $1$. After any row of these gates, each output bit is the sum without carry of some input bits, plus possibly $1$. A sum that really depends on the inputs is $1$ in half the cases. The product of two bits is $1$ in one case out of four, so it has another form. The Toffoli writes a product, and stays out. $\square$
+
+# esempi
+::: esempio Contare in tondo ¦ Counting round
+Trova un circuito che porti $00\to01\to10\to11\to00$, cioè che aggiunga $1$ a un numero di due bit.
+@ Find a circuit that takes $00\to01\to10\to11\to00$, that is, one that adds $1$ to a two-bit number.
+**Il bit di sinistra.** Deve cambiare quando quello di destra è a $1$, perché allora c'è il riporto: $\mathrm{CNOT}_{01}$.
+@ **The left bit.** It must change when the right one is at $1$, because then there is a carry: $\mathrm{CNOT}_{01}$.
+**Il bit di destra.** Cambia sempre: $X$ sul qubit $0$.
+@ **The right bit.** It always changes: $X$ on qubit $0$.
+**L'ordine.** Prima il CNOT, perché il riporto dipende dal valore di partenza. Con l'ordine inverso si otterrebbe il conto alla rovescia.
+@ **The order.** First the CNOT, because the carry depends on the starting value. With the reverse order one would get the countdown.
+:::
+::: esempio Tre bit in uno solo ¦ Three bits into one
+Scrivi nel qubit $0$ la somma senza riporto dei tre bit $x_2$, $x_1$, $x_0$, senza cambiare gli altri due.
+@ Write in qubit $0$ the sum without carry of the three bits $x_2$, $x_1$, $x_0$, without changing the other two.
+**Il circuito.** $\mathrm{CNOT}_{20}$ e $\mathrm{CNOT}_{10}$, in qualunque ordine: il qubit $0$ diventa $x_0\oplus x_2\oplus x_1$.
+@ **The circuit.** $\mathrm{CNOT}_{20}$ and $\mathrm{CNOT}_{10}$, in either order: qubit $0$ becomes $x_0\oplus x_2\oplus x_1$.
+**La prova.** Per $101$ il primo CNOT porta a $100$, il secondo lascia com'è. La somma $1\oplus0\oplus1$ è $0$, e il qubit $0$ vale $0$.
+@ **The test.** For $101$ the first CNOT leads to $100$, the second leaves it as it is. The sum $1\oplus0\oplus1$ is $0$, and qubit $0$ is $0$.
+**La lettura.** Questa somma si chiama **parità**: dice se gli $1$ sono in numero dispari. Un solo bit riassume una proprietà di tutti, senza rivelarne nessuno: è lo strumento base per [scoprire gli errori](unit:gruppi-anelli-e-campi-finiti-4).
+@ **The reading.** This sum is called **parity**: it says whether the $1$s are odd in number. A single bit sums up a property of all of them, without revealing any: it is the basic tool to [detect errors](unit:gruppi-anelli-e-campi-finiti-4).
+:::
+::: esempio Una catena che propaga ¦ A chain that spreads
+Tre qubit partono da $\ket{000}$. Si applicano $H$ al qubit $2$, poi $\mathrm{CNOT}_{21}$ e $\mathrm{CNOT}_{10}$. Quale stato si ottiene?
+@ Three qubits start from $\ket{000}$. We apply $H$ to qubit $2$, then $\mathrm{CNOT}_{21}$ and $\mathrm{CNOT}_{10}$. Which state do we get?
+**Dopo H.** $\tfrac1{\sqrt2}(\ket{000}+\ket{100})$.
+@ **After H.** $\tfrac1{\sqrt2}(\ket{000}+\ket{100})$.
+**Dopo i due CNOT.** $\ket{000}$ resta fermo. $\ket{100}$ diventa $\ket{110}$ e poi $\ket{111}$. In tutto $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
+@ **After the two CNOTs.** $\ket{000}$ stays still. $\ket{100}$ becomes $\ket{110}$ and then $\ket{111}$. In all $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
+**La lettura.** Una sola porta ha creato la sovrapposizione, e due CNOT l'hanno estesa. Con altri $n$ qubit bastano altri $n$ CNOT.
+@ **The reading.** A single gate created the superposition, and two CNOTs extended it. With $n$ more qubits, $n$ more CNOTs are enough.
+:::
+```python Quante tabelle si raggiungono ¦ How many tables are reached
+from math import factorial
+
+def ⟦mosse¦moves⟧(n):
+    ⟦via¦out⟧ = [[x ^ (1 << q) for x in range(2 ** n)] for q in range(n)]                # X
+    for c in range(n):
+        for b in range(n):
+            if b != c:                                                       # CNOT
+                ⟦via¦out⟧.append([x ^ (((x >> c) & 1) << b) for x in range(2 ** n)])
+    return ⟦via¦out⟧
+
+for n in (1, 2, 3):
+    ⟦partenza¦start⟧ = tuple(range(2 ** n))
+    ⟦viste¦seen⟧, ⟦nuove¦new⟧ = {⟦partenza¦start⟧}, [⟦partenza¦start⟧]
+    while ⟦nuove¦new⟧:
+        ⟦altre¦others⟧ = []
+        for ⟦tabella¦table⟧ in ⟦nuove¦new⟧:
+            for m in ⟦mosse¦moves⟧(n):
+                t = tuple(m[x] for x in ⟦tabella¦table⟧)
+                if t not in ⟦viste¦seen⟧:
+                    ⟦viste¦seen⟧.add(t)
+                    ⟦altre¦others⟧.append(t)
+        ⟦nuove¦new⟧ = ⟦altre¦others⟧
+    print(n, len(⟦viste¦seen⟧), factorial(2 ** n))
+>>> uscita
+1 2 2
+2 24 24
+3 1344 40320
+```
+Ogni riga dà il numero di bit, le tabelle raggiunte e tutte quelle possibili. Il programma parte dalla tabella che non cambia nulla e prova ogni porta su ogni tabella nuova, finché non ne compaiono altre.
+@ Each line gives the number of bits, the tables reached and all the possible ones. The program starts from the table that changes nothing and tries every gate on every new table, until no others appear.
+
+# errori
+::: errore Credere che il CNOT legga il controllo ¦ Believing that the CNOT reads the control
+Se lo leggesse, il controllo passerebbe da $\alpha\ket0+\beta\ket1$ a uno dei due valori, e il risultato sarebbe $\ket{00}$ oppure $\ket{11}$. La porta conserva entrambi i termini, con le loro ampiezze.
+@ If it read it, the control would go from $\alpha\ket0+\beta\ket1$ to one of the two values, and the result would be $\ket{00}$ or $\ket{11}$. The gate keeps both terms, with their amplitudes.
+:::
+::: errore Scambiare controllo e bersaglio nel leggere i numeri ¦ Confusing control and target when reading the numbers
+In $\mathrm{CNOT}_{10}$ il primo indice è il controllo. Nei disegni il controllo è il pallino pieno, il bersaglio il cerchio con la croce. Con l'ordine opposto le configurazioni che si scambiano sono $01$ e $11$, invece di $10$ e $11$.
+@ In $\mathrm{CNOT}_{10}$ the first index is the control. In drawings the control is the filled dot, the target the circle with the cross. With the opposite order the configurations that get swapped are $01$ and $11$, instead of $10$ and $11$.
+:::
+::: errore Disfare un circuito nello stesso ordine ¦ Undoing a circuit in the same order
+Ogni CNOT è il contrario di se stesso. Un circuito di più CNOT si disfa dall'ultimo al primo, come si tolgono le scarpe prima dei calzini.
+@ Every CNOT is its own inverse. A circuit of several CNOTs is undone from the last to the first, as shoes come off before socks.
+:::
+
+# esercizi
+::: esercizio Seguire una configurazione ¦ Following a configuration [base]
+Un registro di tre qubit è in $\ket{110}$. Si applicano $\mathrm{CNOT}_{21}$ e poi $\mathrm{CNOT}_{10}$. Dove finisce? E se l'ordine delle porte fosse l'opposto?
+@ A register of three qubits is in $\ket{110}$. We apply $\mathrm{CNOT}_{21}$ and then $\mathrm{CNOT}_{10}$. Where does it end up? And if the order of the gates were the opposite?
+>>> soluzione
+**Nell'ordine dato.** Il qubit $2$ vale $1$: il qubit $1$ passa da $1$ a $0$, e si ha $\ket{100}$. Ora il qubit $1$ vale $0$: il secondo CNOT tace. Risultato $\ket{100}$.
+@ **In the given order.** Qubit $2$ is $1$: qubit $1$ goes from $1$ to $0$, giving $\ket{100}$. Now qubit $1$ is $0$: the second CNOT is silent. Result $\ket{100}$.
+---
+**Nell'ordine opposto.** Prima il qubit $1$, che vale $1$, cambia il qubit $0$: $\ket{111}$. Poi il qubit $2$ cambia il qubit $1$: $\ket{101}$.
+@ **In the opposite order.** First qubit $1$, which is $1$, changes qubit $0$: $\ket{111}$. Then qubit $2$ changes qubit $1$: $\ket{101}$.
+:::
+::: esercizio Una lettura e la sua conseguenza ¦ A reading and its consequence [base]
+Il controllo è in $\tfrac35\ket0+\tfrac45\ket1$ e il bersaglio in $\ket0$. Dopo un CNOT si misura il bersaglio. Con quale probabilità esce $1$? In quale stato resta il controllo?
+@ The control is in $\tfrac35\ket0+\tfrac45\ket1$ and the target in $\ket0$. After a CNOT the target is measured. With what probability does $1$ come out? In which state is the control left?
+>>> soluzione
+**Lo stato.** $\tfrac35\ket{00}+\tfrac45\ket{11}$.
+@ **The state.** $\tfrac35\ket{00}+\tfrac45\ket{11}$.
+---
+**La lettura.** $1$ esce con probabilità $\tfrac{16}{25}=64\%$, e allora il controllo è in $\ket1$. Con il restante $36\%$ è in $\ket0$. Leggere il bersaglio equivale a leggere il controllo.
+@ **The reading.** $1$ comes out with probability $\tfrac{16}{25}=64\%$, and then the control is in $\ket1$. In the remaining $36\%$ it is in $\ket0$. Reading the target amounts to reading the control.
+:::
+::: esercizio Il circuito contrario ¦ The inverse circuit [medio]
+Un circuito esegue $\mathrm{CNOT}_{10}$, poi $X$ sul qubit $1$, poi $\mathrm{CNOT}_{01}$. Scrivi il circuito che lo disfa, e controllalo sulla configurazione $00$.
+@ A circuit runs $\mathrm{CNOT}_{10}$, then $X$ on qubit $1$, then $\mathrm{CNOT}_{01}$. Write the circuit that undoes it, and check it on the configuration $00$.
+>>> soluzione
+**Il contrario.** Le tre porte sono il contrario di se stesse; si rovescia l'ordine: $\mathrm{CNOT}_{01}$, $X$ sul qubit $1$, $\mathrm{CNOT}_{10}$.
+@ **The inverse.** The three gates are their own inverses; the order is reversed: $\mathrm{CNOT}_{01}$, $X$ on qubit $1$, $\mathrm{CNOT}_{10}$.
+---
+**L'andata.** $00\to00\to10\to10$, perché alla fine il qubit $0$ vale $0$.
+@ **The way out.** $00\to00\to10\to10$, because at the end qubit $0$ is $0$.
+---
+**Il ritorno.** $10\to10\to00\to00$.
+@ **The way back.** $10\to10\to00\to00$.
+:::
+::: esercizio Quali CNOT si possono scambiare? ¦ Which CNOTs can be swapped? [medio]
+Due CNOT si applicano uno dopo l'altro. In quali di questi casi l'ordine è indifferente? (a) Stesso controllo, bersagli diversi. (b) Stesso bersaglio, controlli diversi. (c) Il bersaglio del primo è il controllo del secondo.
+@ Two CNOTs are applied one after the other. In which of these cases does the order not matter? (a) Same control, different targets. (b) Same target, different controls. (c) The target of the first is the control of the second.
+>>> soluzione
+**(a) e (b).** Nel primo caso il controllo non cambia mai, quindi le due decisioni sono indipendenti. Nel secondo al bersaglio si aggiungono due bit, e l'ordine di una somma è indifferente.
+@ **(a) and (b).** In the first case the control never changes, so the two decisions are independent. In the second two bits are added to the target, and the order of a sum does not matter.
+---
+**(c).** L'ordine conta: lo mostra il primo esercizio, dove $\ket{110}$ finisce in $\ket{100}$ oppure in $\ket{101}$.
+@ **(c).** The order matters: the first exercise shows it, where $\ket{110}$ ends in $\ket{100}$ or in $\ket{101}$.
+:::
+::: esercizio Da dove viene 1344 ¦ Where 1344 comes from [avanzato]
+Con i soli CNOT su tre bit ogni uscita è una somma di ingressi. Il circuito è descritto da tre righe di tre bit, che dicono quali ingressi entrano in ogni uscita. Quante scelte sono possibili, se il circuito si deve poter disfare? E aggiungendo $X$?
+@ With CNOTs only on three bits every output is a sum of inputs. The circuit is described by three rows of three bits, which say which inputs enter each output. How many choices are possible, if the circuit must be undoable? And adding $X$?
+>>> soluzione
+**La prima riga.** Qualunque riga diversa da $000$: $7$ scelte.
+@ **The first row.** Any row other than $000$: $7$ choices.
+---
+**La seconda.** Diversa da $000$ e dalla prima, altrimenti due uscite direbbero la stessa cosa: $6$ scelte.
+@ **The second.** Different from $000$ and from the first, otherwise two outputs would say the same thing: $6$ choices.
+---
+**La terza.** Diversa dalle quattro somme che si fanno con le prime due: $8-4=4$ scelte. In tutto $7\cdot6\cdot4=168$.
+@ **The third.** Different from the four sums that can be made with the first two: $8-4=4$ choices. In all $7\cdot6\cdot4=168$.
+---
+**Con X.** Ogni uscita può avere un $1$ in più: $2^3=8$ possibilità per ciascuna, e $168\cdot8=1344$.
+@ **With X.** Each output can have an extra $1$: $2^3=8$ possibilities for each, and $168\cdot8=1344$.
+:::
+
+# domande
+::: domanda Due volte la stessa porta ¦ Twice the same gate
+Si applica due volte di seguito lo stesso CNOT a uno stato qualunque di due qubit. Che cosa succede?
+@ The same CNOT is applied twice in a row to an arbitrary state of two qubits. What happens?
+( ) I due qubit si scambiano. | Per lo scambio servono tre CNOT con i controlli alternati.
+@ The two qubits are swapped. | The swap needs three CNOTs with alternating controls.
+(x) Lo stato torna quello di partenza. | Il bersaglio riceve due volte lo stesso bit, e $x\oplus x=0$; per linearità vale per ogni stato.
+@ The state returns to the starting one. | The target receives the same bit twice, and $x\oplus x=0$; by linearity it holds for every state.
+( ) I due qubit restano intrecciati. | Il secondo CNOT scioglie il legame creato dal primo.
+@ The two qubits stay entangled. | The second CNOT undoes the bond created by the first.
+:::
+::: domanda Le due righe della matrice ¦ The two rows of the matrix
+Con le configurazioni in ordine $00,01,10,11$, quali scambia $\mathrm{CNOT}_{01}$, cioè controllo $0$ e bersaglio $1$?
+@ With the configurations in the order $00,01,10,11$, which does $\mathrm{CNOT}_{01}$ swap, that is control $0$ and target $1$?
+( ) $01$ e $10$. | È lo scambio dei due qubit.
+@ $01$ and $10$. | That is the swap of the two qubits.
+(x) $01$ e $11$. | Il bit di destra vale $1$ in entrambe, e quello di sinistra cambia.
+@ $01$ and $11$. | The right bit is $1$ in both, and the left one changes.
+( ) $10$ e $11$. | È $\mathrm{CNOT}_{10}$, con il controllo a sinistra.
+@ $10$ and $11$. | That is $\mathrm{CNOT}_{10}$, with the control on the left.
+:::
+::: domanda Che cosa manca ¦ What is missing
+Con $X$ e CNOT, su tre bit, quale di questi compiti è impossibile?
+@ With $X$ and CNOT, on three bits, which of these tasks is impossible?
+( ) Cambiare il terzo bit quando i primi due sono diversi. | È la somma dei primi due: due CNOT.
+@ Changing the third bit when the first two are different. | It is the sum of the first two: two CNOTs.
+( ) Scambiare il primo bit con il terzo. | Bastano tre CNOT fra quei due.
+@ Swapping the first bit with the third. | Three CNOTs between those two are enough.
+(x) Cambiare il terzo bit solo quando i primi due sono entrambi $1$. | Serve un prodotto di bit, e queste porte fanno soltanto somme.
+@ Changing the third bit only when the first two are both $1$. | A product of bits is needed, and these gates make only sums.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il CNOT cambia il bersaglio quando il controllo è a $1$: $y$ diventa $y\oplus x$.
+@ The CNOT changes the target when the control is at $1$: $y$ becomes $y\oplus x$.
+- Un circuito reversibile riordina le configurazioni, e si disfa dall'ultima porta alla prima.
+@ A reversible circuit reorders the configurations, and is undone from the last gate to the first.
+- Tre CNOT con i controlli alternati scambiano due qubit.
+@ Three CNOTs with alternating controls swap two qubits.
+- Su una sovrapposizione il CNOT agisce su ogni termine, e di solito crea un legame.
+@ On a superposition the CNOT acts on every term, and usually creates a bond.
+- Con $X$ e CNOT si fanno tutte e sole le somme senza riporto. Per i prodotti serve la Toffoli.
+@ With $X$ and CNOT one gets all sums without carry, and nothing else. Products need the Toffoli.
+:::
+**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); per le porte classiche, [logica digitale](unit:logica-digitale-1).
+@ **Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); for classical gates, [digital logic](unit:logica-digitale-1).
+**Dopo questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2).
+@ **After this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.4; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.3.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.4; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.3.
