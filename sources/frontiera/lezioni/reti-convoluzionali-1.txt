@@ -1,0 +1,300 @@
+unit: reti-convoluzionali-1
+titolo: Una finestra che scorre ¦ A sliding window
+sottotitolo: Nove pesi soltanto, applicati in ogni punto di un'immagine ¦ Only nine weights, applied at every point of an image
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Dove finisce la tazza ¦ Where the cup ends
+In una fotografia riconosci subito il contorno di una tazza. Per il calcolatore la fotografia è una tabella di toni, uno per quadretto. Quali conti, fatti sui toni, dicono dove finisce la tazza e comincia il tavolo?
+@ In a photograph you recognise the outline of a cup at once. For the computer the photograph is a table of tones, one per square. Which calculations, done on the tones, say where the cup ends and the table begins?
+:::
+Un bordo è un posto in cui il tono **cambia** in poco spazio. Per accorgersene basta confrontare un quadretto con i suoi vicini, e ripetere lo stesso confronto dappertutto.
+@ An edge is a place where the tone **changes** in a short space. To notice it, it is enough to compare a square with its neighbours, and to repeat the same comparison everywhere.
+
+# idea
+::: idea La mascherina ¦ The stencil
+Ritaglia una mascherina di tre quadretti per tre e scrivi un numero in ogni foro. Appoggiala in un angolo dell'immagine, moltiplica ogni tono per il numero del suo foro, somma tutto e annota il risultato. Spostala di un quadretto e ripeti. Alla fine le annotazioni formano un'immagine nuova: è chiara dove la mascherina ha trovato ciò che cercava.
+@ Cut a stencil of three squares by three and write a number in every hole. Lay it on a corner of the image, multiply each tone by the number in its hole, add everything up and note the result. Move it by one square and repeat. At the end the notes form a new image: it is bright where the stencil has found what it was looking for.
+:::
+La mascherina si chiama **filtro**, i suoi numeri sono i pesi, l'immagine nuova è una **mappa**.
+@ The stencil is called a **filter**, its numbers are the weights, the new image is a **map**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una mascherina vera lascia passare o blocca. Un filtro ha pesi negativi, e può dire «qui c'è il contrario di ciò che cerco».
+@ A real stencil lets through or blocks. A filter has negative weights, and can say “here is the opposite of what I am looking for”.
+- Qui i numeri li scegliamo noi. In una rete si imparano dai dati, insieme a tutto il resto.
+@ Here we choose the numbers. In a network they are learned from the data, together with everything else.
+
+# esperimento
+::: previsione Un quadrato pieno ¦ A filled square
+Al centro del foglio c'è un quadrato tutto bianco su fondo nero. Il filtro ha una colonna di pesi negativi a sinistra, zeri al centro, una colonna di pesi positivi a destra. Dove la mappa è diversa da zero?
+@ At the centre of the sheet there is an all-white square on a black background. The filter has a column of negative weights on the left, zeros in the middle, a column of positive weights on the right. Where is the map different from zero?
+( ) Su tutto il quadrato.
+@ On the whole square.
+( ) Lungo i quattro lati.
+@ Along the four sides.
+(x) Lungo i lati sinistro e destro, con segni opposti.
+@ Along the left and right sides, with opposite signs.
+( ) Soltanto lungo il lato destro, dove i pesi sono positivi.
+@ Only along the right side, where the weights are positive.
+>>> esito
+Dentro il quadrato le due colonne vedono lo stesso bianco e si annullano. Al lato sinistro la colonna positiva vede bianco e quella negativa vede nero: la somma arriva a $4$. Al lato destro succede il contrario, e si ha $-4$. Lungo i lati orizzontali, lontano dagli angoli, sinistra e destra sono uguali: zero.
+@ Inside the square the two columns see the same white and cancel out. At the left side the positive column sees white and the negative one sees black: the sum reaches $4$. At the right side the opposite happens, and we have $-4$. Along the horizontal sides, away from the corners, left and right are equal: zero.
+:::
+::: laboratorio filtri
+{"vista":"scorri","scelte":[{"nome":"⟦quadrato¦square⟧","immagine":"quadrato","filtro":"verticali","posto":0},{"nome":"⟦croce¦cross⟧","immagine":"croce","filtro":"contorno","posto":0},{"nome":"⟦cifra scritta a mano¦handwritten digit⟧","immagine":"cifra","filtro":"orizzontali","posto":0},{"nome":"⟦bordo obliquo¦slanting edge⟧","immagine":"obliqua","filtro":"verticali","posto":0}]}
+---
+Premi il tasto di avvio e guarda la finestra scorrere. Poi cambia filtro sulla stessa immagine: quale risponde al bordo obliquo?
+@ Press the play button and watch the window slide. Then change the filter on the same image: which one responds to the slanting edge?
+:::
+Sul bordo obliquo rispondono sia il filtro dei bordi verticali sia quello dei bordi orizzontali, con forza $3$ invece di $4$: una direzione intermedia si legge nel confronto fra i due.
+@ On the slanting edge both the filter for vertical edges and the one for horizontal edges respond, with strength $3$ instead of $4$: an intermediate direction is read in the comparison between the two.
+
+# formalismo
+::: lettura Il filtro scorre ¦ The filter slides
+{{fig:finestrasulfoglio}}
+---
+Un filtro di lato $k$ si appoggia con l'angolo in $(r,c)$. I pesi $F$ moltiplicano i toni $I$ che stanno sotto, e la somma va nella mappa.
+@ A filter of side $k$ is laid with its corner at $(r,c)$. The weights $F$ multiply the tones $I$ that lie below, and the sum goes into the map.
+$$\parte{m}{M_{r,c}}=b+\sum_{i=0}^{k-1}\sum_{j=0}^{k-1}\parte{w}{F_{i,j}}\;\parte{f}{I_{r+i,\,c+j}}$$
+[f] ⟦finestra¦window⟧ : i toni coperti dal filtro; quando si sposta di uno, la finestra scorre di un quadretto
+@ the tones covered by the filter; when it moves by one, the window slides by one square
+[w] ⟦pesi¦weights⟧ : sempre gli stessi, in ogni posto dell'immagine
+@ always the same, at every place in the image
+[m] ⟦mappa¦map⟧ : un valore per ogni posto possibile, più una soglia $b$ comune a tutti
+@ one value for every possible place, plus a threshold $b$ shared by all
+:::
+Come in ogni neurone, dopo la somma arriva l'attivazione. Con la rampa restano soltanto le risposte positive.
+@ As in every neuron, after the sum comes the activation. With the ramp only the positive responses remain.
+**Le misure della mappa.** Su un lato lungo $n$ un filtro di lato $k$ ha $n-k+1$ posti. Si può aggiungere una **cornice** di $p$ zeri per parte, e avanzare con un **passo** $s$ maggiore di uno:
+@ **The size of the map.** Along a side of length $n$ a filter of side $k$ has $n-k+1$ places. We can add a **frame** of $p$ zeros on each side, and advance with a **stride** $s$ greater than one:
+= $$\text{⟦lato della mappa¦side of the map⟧}=\Big\lfloor\frac{n+2p-k}{s}\Big\rfloor+1.$$
+Con $k$ dispari, $p=\tfrac{k-1}2$ e $s=1$ la mappa ha le stesse misure dell'immagine.
+@ With $k$ odd, $p=\tfrac{k-1}2$ and $s=1$ the map has the same size as the image.
+**Più canali.** Un'immagine a colori ha tre fogli sovrapposti: rosso, verde, blu. Un filtro allora ha $3$ strati di pesi, uno per foglio, e somma su tutti: $k\cdot k\cdot3$ pesi e una mappa sola. Uno strato della rete usa molti filtri insieme e produce altrettante mappe, che diventano i canali dello strato seguente.
+@ **More channels.** A colour image has three sheets on top of each other: red, green, blue. A filter then has $3$ layers of weights, one per sheet, and sums over all of them: $k\cdot k\cdot3$ weights and a single map. One layer of the network uses many filters together and produces as many maps, which become the channels of the next layer.
+::: legge Sposta e filtra, filtra e sposta ¦ Shift and filter, filter and shift
+Lontano dai margini, se l'immagine si sposta di qualche quadretto la mappa si sposta degli stessi quadretti e i suoi valori restano uguali.
+@ Away from the margins, if the image shifts by some squares the map shifts by the same squares and its values stay the same.
+:::
+Questa proprietà si chiama **equivarianza** per spostamenti: ciò che un filtro impara a riconoscere in un angolo, lo riconosce ovunque.
+@ This property is called **equivariance** under shifts: what a filter learns to recognise in one corner, it recognises everywhere.
+**Filtri famosi.** Nove pesi uguali a $\tfrac19$ fanno la media dei vicini e sfumano l'immagine. Il filtro con $8$ al centro e $-1$ attorno risponde a ogni variazione, in qualunque direzione. Quello dell'esperimento prende il nome di Irwin Sobel. In tutti e due i cercatori di bordi la somma dei pesi è zero: su un tono uniforme tacciono.
+@ **Famous filters.** Nine weights equal to $\tfrac19$ average the neighbours and blur the image. The filter with $8$ in the centre and $-1$ around it responds to every change, in any direction. The one in the experiment is named after Irwin Sobel. In both edge finders the sum of the weights is zero: on a uniform tone they are silent.
+::: approfondimento Perché si chiama convoluzione ¦ Why it is called convolution
+In matematica la convoluzione di due funzioni scorre una delle due **rovesciata**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. È la somma che dà la distribuzione di due dadi, o il suono di una voce in una stanza con l'eco. Le reti saltano il rovesciamento, che sarebbe inutile: i pesi si imparano, e un filtro rovesciato è un altro filtro. A rigore il loro conto si chiama correlazione incrociata. Il nome più bello è rimasto.
+@ In mathematics the convolution of two functions slides one of them **reversed**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. It is the sum that gives the distribution of two dice, or the sound of a voice in a room with an echo. Networks skip the reversal, which would be useless: the weights are learned, and a reversed filter is just another filter. Strictly speaking their calculation is called cross-correlation. The more beautiful name has stuck.
+:::
+
+# dimostrazione
+**Le misure.** Con la cornice il lato è $n+2p$. Il bordo sinistro del filtro può stare in $0,s,2s,\dots$ finché il bordo destro resta dentro, cioè finché $qs+k\le n+2p$. I valori ammessi di $q$ vanno da $0$ a $\lfloor\tfrac{n+2p-k}s\rfloor$, e sono uno in più di questo numero. $\square$
+@ **The size.** With the frame the side is $n+2p$. The left edge of the filter can be at $0,s,2s,\dots$ as long as the right edge stays inside, that is as long as $qs+k\le n+2p$. The admissible values of $q$ go from $0$ to $\lfloor\tfrac{n+2p-k}s\rfloor$, and are one more than this number. $\square$
+**L'equivarianza.** Sia $I'_{r,c}=I_{r-u,c-v}$ l'immagine spostata. Allora
+@ **Equivariance.** Let $I'_{r,c}=I_{r-u,c-v}$ be the shifted image. Then
+= $$M'_{r,c}=b+\sum_{i,j}F_{i,j}\,I_{r-u+i,\,c-v+j}=M_{r-u,\,c-v}.\qquad\square$$
+**Un filtro che si divide.** Il filtro dei bordi verticali è il prodotto di una colonna per una riga:
+@ **A filter that splits.** The filter for vertical edges is the product of a column and a row:
+= $$\begin{pmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{pmatrix}=\begin{pmatrix}1\\2\\1\end{pmatrix}\begin{pmatrix}-1&0&1\end{pmatrix}.$$
+Quindi equivale a due passaggi: prima la differenza fra destra e sinistra, poi una media lungo la verticale, che smorza il disturbo. Per un filtro $k\times k$ di questo tipo le moltiplicazioni per posto scendono da $k^2$ a $2k$. $\square$
+@ So it is equivalent to two passes: first the difference between right and left, then a mean along the vertical, which damps the noise. For a $k\times k$ filter of this kind the multiplications per place fall from $k^2$ to $2k$. $\square$
+**La media spegne il disturbo.** Se ogni tono ha un errore indipendente di varianza $\sigma^2$, la media di nove ha varianza $9\cdot\tfrac{\sigma^2}{81}=\tfrac{\sigma^2}9$: l'errore tipico si divide per tre. In cambio i bordi si sfumano. $\square$
+@ **The mean damps the noise.** If every tone has an independent error of variance $\sigma^2$, the mean of nine has variance $9\cdot\tfrac{\sigma^2}{81}=\tfrac{\sigma^2}9$: the typical error is divided by three. In exchange the edges get blurred. $\square$
+
+# esempi
+::: esempio Una posizione a mano ¦ One place by hand
+La finestra copre i toni $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, riga per riga. Quanto risponde il filtro dei bordi verticali?
+@ The window covers the tones $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, row by row. How strongly does the filter for vertical edges respond?
+**I prodotti.** Conta la colonna destra: $1\cdot1+2\cdot1+1\cdot1=4$. La colonna sinistra dà zero e quella centrale ha pesi nulli.
+@ **The products.** The right column counts: $1\cdot1+2\cdot1+1\cdot1=4$. The left column gives zero and the middle one has null weights.
+**La lettura.** È la risposta massima possibile con toni fra $0$ e $1$. Il quadretto diverso al centro in basso è invisibile a questo filtro.
+@ **The reading.** It is the largest possible response with tones between $0$ and $1$. The different square at the bottom centre is invisible to this filter.
+:::
+::: esempio Quattro misure ¦ Four sizes
+Un'immagine ha lato $28$. Quanto è larga la mappa con $k=5$ senza cornice? Con $k=5$ e $p=2$? Con $k=3$, $p=1$ e $s=2$? Con $k=28$?
+@ An image has side $28$. How wide is the map with $k=5$ without a frame? With $k=5$ and $p=2$? With $k=3$, $p=1$ and $s=2$? With $k=28$?
+**I conti.** $28-5+1=24$; $28+4-5+1=28$; $\lfloor\tfrac{28+2-3}2\rfloor+1=13+1=14$; $28-28+1=1$.
+@ **The calculations.** $28-5+1=24$; $28+4-5+1=28$; $\lfloor\tfrac{28+2-3}2\rfloor+1=13+1=14$; $28-28+1=1$.
+**La lettura.** L'ultimo caso è un neurone qualunque: guarda tutta l'immagine una volta sola. Uno strato denso è un filtro grande quanto il foglio.
+@ **The reading.** The last case is an ordinary neuron: it looks at the whole image just once. A dense layer is a filter as large as the sheet.
+:::
+::: esempio Trentadue filtri a colori ¦ Thirty-two colour filters
+Il primo strato di una rete legge immagini $64\times64$ a tre canali con $32$ filtri $5\times5$ e cornice $2$. Quanti pesi ha? Quante moltiplicazioni fa?
+@ The first layer of a network reads $64\times64$ images with three channels using $32$ filters $5\times5$ and frame $2$. How many weights does it have? How many multiplications does it do?
+**I pesi.** Ogni filtro ne ha $5\cdot5\cdot3+1=76$; in tutto $32\cdot76=2432$.
+@ **The weights.** Every filter has $5\cdot5\cdot3+1=76$; in all $32\cdot76=2432$.
+**Le moltiplicazioni.** La mappa resta $64\times64$: $75\cdot32\cdot4096\approx 9{,}8$ milioni.
+@ **The multiplications.** The map stays $64\times64$: $75\cdot32\cdot4096\approx 9.8$ million.
+**La lettura.** Pochi pesi da imparare e molti conti da fare: è il segno di uno strato che riusa gli stessi numeri ovunque.
+@ **The reading.** Few weights to learn and many calculations to do: it is the mark of a layer that reuses the same numbers everywhere.
+:::
+```python Bordi in una lettera ¦ Edges in a letter
+⟦lettera¦letter⟧ = [
+    ".........",
+    ".........",
+    "..####...",
+    "..#......",
+    "..###....",
+    "..#......",
+    "..#......",
+    ".........",
+    ".........",
+]
+I = [[int(c == "#") for c in ⟦riga¦row⟧] for ⟦riga¦row⟧ in ⟦lettera¦letter⟧]
+⟦verticali¦vertical⟧ = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
+⟦orizzontali¦horizontal⟧ = [list(⟦colonna¦column⟧) for ⟦colonna¦column⟧ in zip(*⟦verticali¦vertical⟧)]
+
+def ⟦scorri¦slide⟧(I, F):
+    k = len(F)
+    return [[sum(F[i][j] * I[r + i][c + j] for i in range(k) for j in range(k))
+             for c in range(len(I[0]) - k + 1)] for r in range(len(I) - k + 1)]
+
+for ⟦nome¦name⟧, F in (("⟦verticali¦vertical⟧", ⟦verticali¦vertical⟧), ("⟦orizzontali¦horizontal⟧", ⟦orizzontali¦horizontal⟧)):
+    print(⟦nome¦name⟧)
+    for ⟦riga¦row⟧ in ⟦scorri¦slide⟧(I, F):
+        print("".join(f"{v:3}" for v in ⟦riga¦row⟧))
+>>> uscita
+⟦verticali¦vertical⟧
+  1  1  0  0 -1 -1  0
+  3  2 -1  0 -2 -2  0
+  4  2 -2 -1 -2 -1  0
+  4  2 -2 -2 -2  0  0
+  4  1 -3 -1 -1  0  0
+  3  0 -3  0  0  0  0
+  1  0 -1  0  0  0  0
+⟦orizzontali¦horizontal⟧
+  1  3  4  4  3  1  0
+  1  2  1  0  0  0  0
+  0  0  0 -1 -2 -1  0
+  0  0  0  0  0  0  0
+  0 -1 -3 -3 -1  0  0
+ -1 -2 -1  0  0  0  0
+ -1 -2 -1  0  0  0  0
+```
+L'asta della lettera F accende la prima colonna della mappa dei bordi verticali. Il braccio alto accende la prima riga dell'altra: positivo dove il bianco comincia, negativo due righe sotto, dove finisce.
+@ The stem of the letter F lights up the first column of the map of vertical edges. The upper arm lights up the first row of the other: positive where the white begins, negative two rows below, where it ends.
+
+# errori
+::: errore Confondere le misure della mappa e il numero delle mappe ¦ Confusing the size of the map and the number of maps
+Il lato della mappa dipende da filtro, cornice e passo. Quante mappe escono dipende da quanti filtri si sono messi. Il numero dei pesi dipende da filtri e canali, e il lato dell'immagine non c'entra.
+@ The side of the map depends on filter, frame and stride. How many maps come out depends on how many filters we have put in. The number of weights depends on filters and channels, and the side of the image has nothing to do with it.
+:::
+::: errore Dimenticare i canali in entrata ¦ Forgetting the incoming channels
+Un filtro «$3\times3$» sul secondo strato, dopo uno strato di $64$ mappe, ha $3\cdot3\cdot64$ pesi. La profondità del filtro è sempre quella di ciò che riceve.
+@ A “$3\times3$” filter on the second layer, after a layer of $64$ maps, has $3\cdot3\cdot64$ weights. The depth of the filter is always that of what it receives.
+:::
+::: errore Fidarsi dei margini ¦ Trusting the margins
+La cornice di zeri inventa un fondo nero attorno all'immagine. Vicino ai margini il filtro vede un bordo che nella scena manca, e la mappa mente per una striscia larga quanto la cornice.
+@ The frame of zeros invents a black background around the image. Near the margins the filter sees an edge that the scene lacks, and the map lies along a strip as wide as the frame.
+:::
+
+# esercizi
+::: esercizio Quanto è grande la mappa ¦ How large the map is [base]
+Un'immagine è $100\times60$. Trova le misure della mappa con un filtro $7\times7$ senza cornice, e con lo stesso filtro, cornice $3$ e passo $2$.
+@ An image is $100\times60$. Find the size of the map with a $7\times7$ filter without a frame, and with the same filter, frame $3$ and stride $2$.
+>>> soluzione
+**Senza cornice.** $94\times54$.
+@ **Without a frame.** $94\times54$.
+---
+**Con cornice e passo.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ e $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
+@ **With frame and stride.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ and $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
+:::
+::: esercizio Un filtro su misura ¦ A filter made to measure [base]
+Scrivi un filtro $3\times3$ che dia la risposta massima su un punto bianco isolato e zero su ogni tono uniforme. Quanto risponde al centro di una riga bianca orizzontale larga un quadretto?
+@ Write a $3\times3$ filter that gives its largest response on an isolated white dot and zero on every uniform tone. How strongly does it respond at the centre of a horizontal white line one square wide?
+>>> soluzione
+**Il filtro.** $8$ al centro e $-1$ negli altri otto fori: la somma è zero.
+@ **The filter.** $8$ in the centre and $-1$ in the other eight holes: the sum is zero.
+---
+**Sulla riga.** Il centro e i due vicini laterali sono bianchi: $8-1-1=6$. Sul punto isolato risponde $8$.
+@ **On the line.** The centre and the two side neighbours are white: $8-1-1=6$. On the isolated dot it responds $8$.
+:::
+::: esercizio Due filtri in fila ¦ Two filters in a row [medio]
+Applichi il filtro $(1,1)$, largo due, e poi di nuovo $(1,1)$ a una riga di toni. Quale filtro unico fa lo stesso lavoro? E tre volte? Che cosa succede ripetendo molte volte?
+@ You apply the filter $(1,1)$, two wide, and then $(1,1)$ again to a row of tones. Which single filter does the same job? And three times? What happens if we repeat many times?
+>>> soluzione
+**Due volte.** $(x_c+x_{c+1})+(x_{c+1}+x_{c+2})$: il filtro è $(1,2,1)$.
+@ **Twice.** $(x_c+x_{c+1})+(x_{c+1}+x_{c+2})$: the filter is $(1,2,1)$.
+---
+**Tre volte.** $(1,3,3,1)$: le righe del triangolo di Tartaglia.
+@ **Three times.** $(1,3,3,1)$: the rows of Pascal's triangle.
+---
+**Molte volte.** I coefficienti binomiali, divisi per la loro somma, si avvicinano a una campana: sfumare tante volte equivale a sfumare con una gaussiana.
+@ **Many times.** The binomial coefficients, divided by their sum, approach a bell: blurring many times is equivalent to blurring with a Gaussian.
+:::
+::: esercizio Il filtro come matrice ¦ The filter as a matrix [medio]
+Su una riga di cinque toni il filtro $(a,b,c)$ senza cornice dà tre uscite. Scrivi la matrice $3\times5$ che fa lo stesso conto. Quanti pesi diversi contiene, e quanti ne avrebbe uno strato denso?
+@ On a row of five tones the filter $(a,b,c)$ without a frame gives three outputs. Write the $3\times5$ matrix that does the same calculation. How many different weights does it contain, and how many would a dense layer have?
+>>> soluzione
+**La matrice.** Le righe sono $(a,b,c,0,0)$, $(0,a,b,c,0)$, $(0,0,a,b,c)$.
+@ **The matrix.** The rows are $(a,b,c,0,0)$, $(0,a,b,c,0)$, $(0,0,a,b,c)$.
+---
+**I pesi.** Tre diversi. Uno strato denso ne avrebbe $15$, tutti liberi.
+@ **The weights.** Three different ones. A dense layer would have $15$, all free.
+---
+**La lettura.** Un filtro è uno strato denso con due regole in più: molti pesi sono fissati a zero, e gli altri sono obbligati a essere uguali.
+@ **The reading.** A filter is a dense layer with two more rules: many weights are fixed at zero, and the others are forced to be equal.
+:::
+::: esercizio Leggere la direzione ¦ Reading the direction [avanzato]
+Un tono cresce lentamente: $I(x,y)=\alpha x+\beta y$, con $x$ verso destra e $y$ verso il basso. Quanto rispondono i filtri dei bordi verticali e orizzontali? Come ricavi dai due numeri la direzione e la rapidità della crescita?
+@ A tone grows slowly: $I(x,y)=\alpha x+\beta y$, with $x$ to the right and $y$ downwards. How strongly do the filters for vertical and horizontal edges respond? How do you recover the direction and the rate of growth from the two numbers?
+>>> soluzione
+**Il primo filtro.** Su ogni riga la differenza fra destra e sinistra è $2\alpha$; con i pesi $1,2,1$ si ottiene $8\alpha$, e la parte in $y$ si annulla.
+@ **The first filter.** On every row the difference between right and left is $2\alpha$; with the weights $1,2,1$ we get $8\alpha$, and the part in $y$ cancels.
+---
+**Il secondo**, per simmetria, dà $8\beta$.
+@ **The second**, by symmetry, gives $8\beta$.
+---
+**La direzione.** Il vettore dei due risultati è $8(\alpha,\beta)$, cioè otto volte il gradiente: l'angolo è quello di massima crescita e la lunghezza, divisa per otto, è la rapidità. Il bordo corre perpendicolare a quella direzione.
+@ **The direction.** The vector of the two results is $8(\alpha,\beta)$, that is eight times the gradient: the angle is that of steepest growth and the length, divided by eight, is the rate. The edge runs perpendicular to that direction.
+:::
+
+# domande
+::: domanda Una mappa tutta nera ¦ An all-black map
+Un filtro dà zero in tutti i punti di una parete dipinta di grigio uniforme. Che cosa si può concludere?
+@ A filter gives zero at every point of a wall painted in uniform grey. What can we conclude?
+(x) La somma dei suoi pesi è zero. | Su un tono costante la risposta è il tono per la somma dei pesi.
+@ The sum of its weights is zero. | On a constant tone the response is the tone times the sum of the weights.
+( ) Tutti i suoi pesi sono nulli. | Basta che si compensino, come nei cercatori di bordi.
+@ All its weights are null. | It is enough that they cancel out, as in edge finders.
+( ) La parete è troppo grande per il filtro. | Il filtro guarda solo la sua finestra, qualunque sia la parete.
+@ The wall is too large for the filter. | The filter looks only at its window, whatever the wall.
+:::
+::: domanda Un'immagine più grande ¦ A larger image
+Lo stesso strato di filtri viene usato su immagini di lato doppio. Che cosa cambia?
+@ The same layer of filters is used on images with twice the side. What changes?
+( ) Il numero dei pesi, che diventa quattro volte più grande. | Accadrebbe con uno strato denso.
+@ The number of weights, which becomes four times larger. | It would happen with a dense layer.
+( ) Nulla. | Le mappe raddoppiano il lato, e i conti diventano circa quattro volte tanti.
+@ Nothing. | The maps double their side, and the calculations become about four times as many.
+(x) Il numero dei conti e le misure delle mappe. | I pesi restano gli stessi: scorrono su più posti.
+@ The number of calculations and the size of the maps. | The weights stay the same: they slide over more places.
+:::
+::: domanda Pesi negativi ¦ Negative weights
+Perché un cercatore di bordi ha bisogno di pesi negativi?
+@ Why does an edge finder need negative weights?
+( ) Per rendere più scura l'immagine. | Conta la differenza fra due zone, il tono medio della mappa è una conseguenza.
+@ To make the image darker. | What counts is the difference between two areas, the mean tone of the map is a consequence.
+(x) Per confrontare: sommare da un lato e togliere dall'altro. | Con pesi tutti positivi risponderebbe anche a una zona chiara e uniforme.
+@ To compare: adding on one side and subtracting on the other. | With all positive weights it would also respond to a bright uniform area.
+( ) Per ridurre il disturbo. | Per quello serve una media, con pesi tutti positivi.
+@ To reduce the noise. | For that we need a mean, with all positive weights.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un filtro moltiplica e somma i toni di una piccola finestra, e ripete lo stesso conto in ogni posto.
+@ A filter multiplies and adds the tones of a small window, and repeats the same calculation at every place.
+- La mappa che ne esce è chiara dove l'immagine somiglia al disegno dei pesi.
+@ The resulting map is bright where the image resembles the pattern of the weights.
+- Lato della mappa: $\lfloor\tfrac{n+2p-k}s\rfloor+1$.
+@ Side of the map: $\lfloor\tfrac{n+2p-k}s\rfloor+1$.
+- Se l'immagine si sposta, la mappa si sposta con lei.
+@ If the image shifts, the map shifts with it.
+:::
+**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1).
+@ **Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1).
+**Dopo questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
+@ **After this lesson**: [Shared weights](unit:reti-convoluzionali-2).
+**Per approfondire**: V. Dumoulin, F. Visin, «A guide to convolution arithmetic for deep learning», 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, capitolo 9.
+@ **Further reading**: V. Dumoulin, F. Visin, “A guide to convolution arithmetic for deep learning”, 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, chapter 9.

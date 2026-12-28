@@ -1,0 +1,296 @@
+unit: reti-convoluzionali-3
+titolo: Strati su strati ¦ Layers upon layers
+sottotitolo: Vedere lontano mettendo in fila sguardi brevi ¦ Seeing far by lining up short glances
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un occhio grande tre quadretti ¦ An eye three squares wide
+Un filtro di lato tre vede tre quadretti per tre. In una foto un volto ne occupa centinaia. Come può una rete fatta di sguardi così corti riconoscere un volto intero, senza usare filtri enormi?
+@ A filter of side three sees three squares by three. In a photo a face takes up hundreds. How can a network made of such short glances recognise a whole face, without using huge filters?
+:::
+Il secondo strato guarda la mappa del primo. Ogni suo quadretto riassume già tre quadretti per tre, quindi una finestra di tre su quella mappa ne vede cinque dell'immagine. Il terzo strato ne vede sette. Lo sguardo si allarga strato dopo strato, e se ogni tanto si dimezza la mappa si allarga molto più in fretta.
+@ The second layer looks at the map of the first. Every one of its squares already summarises three squares by three, so a window of three on that map sees five of the image. The third layer sees seven. The glance widens layer after layer, and if now and then we halve the map it widens much faster.
+
+# idea
+::: idea Il rapporto della catena di comando ¦ Reports up the chain
+In un grande cantiere ogni capomastro controlla tre operai. Ogni ingegnere legge i rapporti di tre capimastri, ogni direttore quelli di tre ingegneri. Il direttore parla con tre persone soltanto, eppure le sue decisioni dipendono dal lavoro di ventisette. Nessuno ha guardato tutto, e insieme hanno visto tutto.
+@ On a large building site every foreman checks three workers. Every engineer reads the reports of three foremen, every director those of three engineers. The director talks to only three people, yet their decisions depend on the work of twenty-seven. Nobody has looked at everything, and together they have seen everything.
+:::
+Dimezzare la mappa vuol dire tenere un rapporto ogni due: chi sta sopra copre il doppio del cantiere con lo stesso sforzo.
+@ Halving the map means keeping one report in two: whoever is above covers twice the site with the same effort.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I capimastri si dividono gli operai. Le finestre invece si **sovrappongono**: gli operai di mezzo compaiono in più rapporti, e per questo tre strati vedono sette quadretti, meno di ventisette.
+@ The foremen divide the workers among themselves. Windows **overlap**: the workers in the middle appear in several reports, and that is why three layers see seven squares, fewer than twenty-seven.
+- Un rapporto si scrive in parole. Una mappa porta un solo tipo di notizia, e per dire cose diverse servono molte mappe.
+@ A report is written in words. A map carries a single kind of news, and to say different things we need many maps.
+
+# esperimento
+::: previsione Quanto vede l'ultimo strato ¦ How far the last layer sees
+Quattro strati di filtri $3\times3$, uno dopo l'altro, vedono una zona di $9\times9$ quadretti. Se fra uno strato e l'altro la mappa si dimezza, quanto diventa larga la zona vista dall'ultimo?
+@ Four layers of $3\times3$ filters, one after another, see an area of $9\times9$ squares. If between one layer and the next the map is halved, how wide does the area seen by the last one become?
+( ) $9$, come prima: i filtri sono gli stessi.
+@ $9$, as before: the filters are the same.
+( ) Circa $18$, il doppio.
+@ About $18$, twice as much.
+(x) Più di $30$.
+@ More than $30$.
+( ) Meno di $9$, perché la mappa è più piccola.
+@ Less than $9$, because the map is smaller.
+>>> esito
+Diventa $38$. Dopo ogni dimezzamento un passo sulla mappa vale il doppio dei quadretti di partenza: i quattro strati aggiungono $2$, poi $4$, poi $8$, poi $16$ quadretti. Con un'immagine di lato $32$ l'ultimo strato la vede tutta.
+@ It becomes $38$. After every halving one step on the map is worth twice as many starting squares: the four layers add $2$, then $4$, then $8$, then $16$ squares. With an image of side $32$ the last layer sees all of it.
+:::
+::: laboratorio filtri
+{"vista":"strati","scelte":[{"nome":"⟦foto piccola, 32¦small photo, 32⟧","lato":32,"strati":3,"k":3},{"nome":"⟦foto grande, 224¦large photo, 224⟧","lato":224,"strati":6,"k":3,"riduci":true}]}
+---
+Con l'immagine da $32$ cerca due modi diversi di vederla tutta. Poi confronta i pesi e le moltiplicazioni: quale costa meno?
+@ With the $32$ image look for two different ways of seeing all of it. Then compare the weights and the multiplications: which one costs less?
+:::
+Con filtri di lato $7$ bastano sei strati senza dimezzare, e servono milioni di pesi. Con filtri di lato $3$ e la mappa dimezzata a ogni passo bastano quattro strati e meno di centomila.
+@ With filters of side $7$ six layers are enough without halving, and millions of weights are needed. With filters of side $3$ and the map halved at every step four layers and fewer than a hundred thousand are enough.
+
+# formalismo
+::: lettura La zona vista ¦ The area seen
+{{fig:zonevistedaunpunto}}
+---
+La **zona vista** da un'uscita è l'insieme dei quadretti dell'immagine da cui dipende. Se lo strato $i$ ha finestra $k_i$ e passo $s_i$, la sua larghezza è
+@ The **receptive field** of an output is the set of squares of the image on which it depends. If layer $i$ has window $k_i$ and stride $s_i$, its width is
+$$\parte{v}{R_L}=1+\sum_{i=1}^L(k_i-1)\prod_{j<i}s_j$$
+[v] ⟦zona vista¦receptive field⟧ : cresce di $k_i-1$ per ogni strato, moltiplicato per i passi già fatti; nel disegno tutti i passi valgono $1$
+@ it grows by $k_i-1$ for every layer, multiplied by the strides already taken; in the drawing all the strides are $1$
+:::
+**Ridurre la mappa.** Il modo classico divide la mappa in riquadri $2\times2$ e tiene di ognuno il **massimo** oppure la **media**. Il lato si dimezza, i pesi da imparare sono zero. In alternativa si usa un filtro con passo $2$, che impara da solo come riassumere.
+@ **Shrinking the map.** The classic way divides the map into $2\times2$ blocks and keeps from each the **maximum** or the **mean** (*pooling*). The side is halved, the weights to learn are zero. Alternatively we use a filter with stride $2$, which learns on its own how to summarise.
+**Il costo.** Uno strato con $c$ canali in entrata, $m$ filtri di lato $k$ e una mappa $h\times l$ ha
+@ **The cost.** A layer with $c$ incoming channels, $m$ filters of side $k$ and an $h\times l$ map has
+= $$(k^2c+1)\,m\ \text{⟦pesi¦weights⟧},\qquad k^2\,c\,m\,h\,l\ \text{⟦moltiplicazioni¦multiplications⟧}.$$
+I pesi dipendono dal prodotto dei canali, le moltiplicazioni anche dalla superficie della mappa. Per questo si raddoppiano i filtri quando si dimezza il lato: la superficie si divide per quattro, il prodotto dei canali si moltiplica per quattro, e il lavoro per strato resta circa uguale.
+@ The weights depend on the product of the channels, the multiplications also on the area of the map. That is why we double the filters when we halve the side: the area is divided by four, the product of the channels is multiplied by four, and the work per layer stays about the same.
+**Filtri piccoli in fila.** Tre strati $3\times3$ vedono $7\times7$, come un solo strato $7\times7$. Con $c$ canali in entrata e in uscita costano $27c^2$ pesi contro $49c^2$, e fra uno e l'altro ci sono due attivazioni in più.
+@ **Small filters in a row.** Three $3\times3$ layers see $7\times7$, like a single $7\times7$ layer. With $c$ channels in and out they cost $27c^2$ weights against $49c^2$, and between them there are two more activations.
+**Filtri di lato uno.** Un filtro $1\times1$ guarda un quadretto solo e tutti i suoi canali: li mescola in combinazioni nuove. Serve a ridurre o ad aumentare il numero delle mappe spendendo poco.
+@ **Filters of side one.** A $1\times1$ filter looks at a single square and all its channels: it mixes them into new combinations. It serves to reduce or increase the number of maps at little cost.
+::: legge Una rete classica ¦ A classic network
+La rete con cui nel $1998$ si leggevano gli assegni, su immagini $32\times32$ a un canale:
+@ The network used in $1998$ to read cheques, on $32\times32$ images with one channel:
+| strato | uscita | pesi | vede |
+@ | layer | output | weights | sees |
+|---|---|---|---|
+| $6$ filtri $5\times5$ | $28\times28\times6$ | $156$ | $5$ |
+@ | $6$ filters $5\times5$ | $28\times28\times6$ | $156$ | $5$ |
+| dimezza | $14\times14\times6$ | $0$ | $6$ |
+@ | halve | $14\times14\times6$ | $0$ | $6$ |
+| $16$ filtri $5\times5$ | $10\times10\times16$ | $2416$ | $14$ |
+@ | $16$ filters $5\times5$ | $10\times10\times16$ | $2416$ | $14$ |
+| dimezza | $5\times5\times16$ | $0$ | $16$ |
+@ | halve | $5\times5\times16$ | $0$ | $16$ |
+| denso, $120$ | $120$ | $48\,120$ | tutto |
+@ | dense, $120$ | $120$ | $48\,120$ | everything |
+| denso, $84$ | $84$ | $10\,164$ | tutto |
+@ | dense, $84$ | $84$ | $10\,164$ | everything |
+| denso, $10$ | $10$ | $850$ | tutto |
+@ | dense, $10$ | $10$ | $850$ | everything |
+:::
+In tutto $61\,706$ pesi, e quasi tutti stanno negli strati densi. La versione originale collegava alcuni filtri soltanto a una parte delle mappe, e ne aveva un po' meno. Le reti più recenti sostituiscono gli strati densi con una media su ogni mappa.
+@ In all $61\,706$ weights, and almost all of them sit in the dense layers. The original version connected some filters to only part of the maps, and had slightly fewer. More recent networks replace the dense layers with a mean over every map.
+::: approfondimento Più profonde, anno dopo anno ¦ Deeper, year after year
+Nel $2012$ una rete di otto strati, di Alex Krizhevsky, Ilya Sutskever e Geoffrey Hinton, vinse la gara ImageNet con un errore del $15{,}3\%$ sulle prime cinque risposte, contro il $26{,}2\%$ della seconda classificata. Aveva imparato su due schede grafiche da gioco. Nel $2014$ Karen Simonyan e Andrew Zisserman mostrarono che conviene usare solo filtri $3\times3$, in reti di $16$ o $19$ strati. L'anno dopo, con le scorciatoie, si arrivò a $152$.
+@ In $2012$ an eight-layer network, by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, won the ImageNet contest with an error of $15.3\%$ on the top five answers, against $26.2\%$ for the runner-up. It had learned on two gaming graphics cards. In $2014$ Karen Simonyan and Andrew Zisserman showed that it pays to use only $3\times3$ filters, in networks of $16$ or $19$ layers. The year after, with shortcuts, they reached $152$.
+:::
+
+# dimostrazione
+**La zona vista.** Sia $S_i=\prod_{j\le i}s_j$ la distanza, in quadretti dell'immagine, fra due uscite vicine dello strato $i$. Un'uscita dello strato $i$ legge $k_i$ uscite vicine dello strato $i-1$. La prima e l'ultima distano $(k_i-1)S_{i-1}$ quadretti, e ognuna vede una zona larga $R_{i-1}$. L'unione è larga $R_i=R_{i-1}+(k_i-1)S_{i-1}$. Con $R_0=1$ si ottiene la somma. $\square$
+@ **The receptive field.** Let $S_i=\prod_{j\le i}s_j$ be the distance, in squares of the image, between two neighbouring outputs of layer $i$. An output of layer $i$ reads $k_i$ neighbouring outputs of layer $i-1$. The first and the last are $(k_i-1)S_{i-1}$ squares apart, and each sees an area $R_{i-1}$ wide. The union is $R_i=R_{i-1}+(k_i-1)S_{i-1}$ wide. With $R_0=1$ we get the sum. $\square$
+**Crescita lenta e crescita veloce.** Con $L$ strati uguali e passo $1$ si ha $R_L=1+L(k-1)$: crescita lineare. Se ogni strato è seguito da un dimezzamento, il termine dello strato $i$ si moltiplica per $2^{i-1}$, e la somma cresce come $2^L$. $\square$
+@ **Slow growth and fast growth.** With $L$ equal layers and stride $1$ we have $R_L=1+L(k-1)$: linear growth. If every layer is followed by a halving, the term of layer $i$ is multiplied by $2^{i-1}$, and the sum grows like $2^L$. $\square$
+**Vedere e contare.** Il quadretto centrale della zona vista raggiunge l'uscita per molte strade, quello all'angolo per una sola. Con filtri di lato $3$ e pesi simili, il numero delle strade a distanza $d$ dal centro segue i coefficienti dello sviluppo di $(1+x+x^2)^L$: una campana larga circa $\sqrt L$, mentre la zona cresce come $L$. In pratica un'uscita dipende soprattutto dal centro di ciò che vede. $\square$
+@ **Seeing and counting.** The central square of the receptive field reaches the output along many paths, the one at the corner along a single one. With filters of side $3$ and similar weights, the number of paths at distance $d$ from the centre follows the coefficients of the expansion of $(1+x+x^2)^L$: a bell about $\sqrt L$ wide, while the area grows like $L$. In practice an output depends mostly on the centre of what it sees. $\square$
+
+# esempi
+::: esempio Quattro strati, due modi ¦ Four layers, two ways
+Calcola la zona vista da quattro strati $3\times3$ di fila, e da quattro strati $3\times3$ con un dimezzamento $2\times2$ dopo ciascuno dei primi tre.
+@ Calculate the area seen by four $3\times3$ layers in a row, and by four $3\times3$ layers with a $2\times2$ halving after each of the first three.
+**Di fila.** $1+4\cdot2=9$.
+@ **In a row.** $1+4\cdot2=9$.
+**Con i dimezzamenti.** Filtro $+2$, riquadro $+1$; poi $+4$, $+2$; poi $+8$, $+4$; infine $+16$. In tutto $1+3+6+12+16=38$.
+@ **With the halvings.** Filter $+2$, block $+1$; then $+4$, $+2$; then $+8$, $+4$; finally $+16$. In all $1+3+6+12+16=38$.
+**La lettura.** Anche il riquadro del massimo allarga lo sguardo: legge due quadretti vicini della mappa.
+@ **The reading.** The block of the maximum also widens the glance: it reads two neighbouring squares of the map.
+:::
+::: esempio Raddoppiare i filtri quando si dimezza il lato ¦ Doubling the filters when halving the side
+Uno strato lavora su mappe $56\times56$ con $64$ canali in entrata e $64$ filtri $3\times3$. Il seguente su mappe $28\times28$ con $128$ e $128$. Confronta pesi e moltiplicazioni.
+@ One layer works on $56\times56$ maps with $64$ incoming channels and $64$ filters $3\times3$. The next one on $28\times28$ maps with $128$ and $128$. Compare weights and multiplications.
+**I pesi**, senza soglie: $9\cdot64\cdot64=36\,864$ e $9\cdot128\cdot128=147\,456$.
+@ **The weights**, without thresholds: $9\cdot64\cdot64=36\,864$ and $9\cdot128\cdot128=147\,456$.
+**Le moltiplicazioni.** $36\,864\cdot3136$ e $147\,456\cdot784$: lo stesso numero, circa $116$ milioni.
+@ **The multiplications.** $36\,864\cdot3136$ and $147\,456\cdot784$: the same number, about $116$ million.
+**La lettura.** La memoria per i pesi si concentra negli ultimi strati, quella per le mappe nei primi.
+@ **The reading.** The memory for the weights is concentrated in the last layers, that for the maps in the first.
+:::
+::: esempio Un imbuto da un quadretto ¦ A funnel one square wide
+Uno strato riceve $256$ mappe e deve produrne $256$ con filtri $3\times3$. Confronta la strada diretta con: ridurre a $64$ con filtri $1\times1$, lavorare con $64$ filtri $3\times3$, tornare a $256$ con filtri $1\times1$.
+@ A layer receives $256$ maps and must produce $256$ with $3\times3$ filters. Compare the direct road with: reduce to $64$ with $1\times1$ filters, work with $64$ filters $3\times3$, go back to $256$ with $1\times1$ filters.
+**Diretta.** $9\cdot256\cdot256=589\,824$ pesi.
+@ **Direct.** $9\cdot256\cdot256=589\,824$ weights.
+**Con l'imbuto.** $256\cdot64+9\cdot64\cdot64+64\cdot256=16\,384+36\,864+16\,384=69\,632$.
+@ **With the funnel.** $256\cdot64+9\cdot64\cdot64+64\cdot256=16\,384+36\,864+16\,384=69\,632$.
+**La lettura.** Otto volte e mezzo in meno, per la stessa zona vista. Le reti da $152$ strati sono fatte così.
+@ **The reading.** Eight and a half times fewer, for the same receptive field. The $152$-layer networks are built like this.
+:::
+```python Il registro di una rete ¦ The ledger of a network
+def ⟦registro¦ledger⟧(⟦lato¦side⟧, ⟦canali¦channels⟧, ⟦strati¦layers⟧):
+    ⟦vede¦sees⟧, ⟦salto¦jump⟧, ⟦totale¦total⟧ = 1, 1, 0
+    for ⟦nome¦name⟧, k, m, p, s in ⟦strati¦layers⟧:
+        if ⟦nome¦name⟧ == "⟦filtri¦filters⟧":
+            ⟦pesi¦weights⟧, ⟦canali¦channels⟧ = (k * k * ⟦canali¦channels⟧ + 1) * m, m
+        else:
+            ⟦pesi¦weights⟧ = 0
+        ⟦lato¦side⟧ = (⟦lato¦side⟧ + 2 * p - k) // s + 1
+        ⟦vede¦sees⟧ += (k - 1) * ⟦salto¦jump⟧
+        ⟦salto¦jump⟧ *= s
+        ⟦totale¦total⟧ += ⟦pesi¦weights⟧
+        print(f"{⟦nome¦name⟧:8} {⟦lato¦side⟧:3} x {⟦lato¦side⟧:3} x {⟦canali¦channels⟧:3} {⟦pesi¦weights⟧:7} {⟦vede¦sees⟧:4}")
+    print(⟦totale¦total⟧)
+
+⟦registro¦ledger⟧(64, 3, [
+    ("⟦filtri¦filters⟧", 3, 32, 1, 1), ("⟦filtri¦filters⟧", 3, 32, 1, 1), ("⟦dimezza¦halve⟧", 2, 0, 0, 2),
+    ("⟦filtri¦filters⟧", 3, 64, 1, 1), ("⟦filtri¦filters⟧", 3, 64, 1, 1), ("⟦dimezza¦halve⟧", 2, 0, 0, 2),
+    ("⟦filtri¦filters⟧", 3, 128, 1, 1), ("⟦dimezza¦halve⟧", 2, 0, 0, 2),
+])
+>>> uscita
+⟦filtri    64 x  64 x  32     896    3¦filters   64 x  64 x  32     896    3⟧
+⟦filtri    64 x  64 x  32    9248    5¦filters   64 x  64 x  32    9248    5⟧
+⟦dimezza   32 x  32 x  32       0    6¦halve     32 x  32 x  32       0    6⟧
+⟦filtri    32 x  32 x  64   18496   10¦filters   32 x  32 x  64   18496   10⟧
+⟦filtri    32 x  32 x  64   36928   14¦filters   32 x  32 x  64   36928   14⟧
+⟦dimezza   16 x  16 x  64       0   16¦halve     16 x  16 x  64       0   16⟧
+⟦filtri    16 x  16 x 128   73856   24¦filters   16 x  16 x 128   73856   24⟧
+⟦dimezza    8 x   8 x 128       0   28¦halve      8 x   8 x 128       0   28⟧
+139424
+```
+Per ogni strato: misure della mappa, pesi, larghezza della zona vista. Otto strati portano una foto di $64$ quadretti a mappe di $8$, e ogni quadretto finale ne vede $28$.
+@ For every layer: size of the map, weights, width of the receptive field. Eight layers take a photo of $64$ squares to maps of $8$, and every final square sees $28$.
+
+# errori
+::: errore Dimezzare troppo presto ¦ Halving too early
+Un oggetto di otto quadretti dopo tre dimezzamenti è un punto solo. Se la rete deve trovare cose piccole, le prime mappe vanno tenute grandi, oppure le si richiama in seguito accanto a quelle ridotte.
+@ An object eight squares wide is a single dot after three halvings. If the network must find small things, the first maps must be kept large, or called back later beside the reduced ones.
+:::
+::: errore Credere che la zona vista basti ¦ Believing that the receptive field is enough
+Che un'uscita possa dipendere da tutta l'immagine è necessario per riconoscere un oggetto grande. Che ne dipenda davvero lo decidono i pesi, e di solito il centro conta molto più dei margini.
+@ That an output can depend on the whole image is necessary to recognise a large object. Whether it really does is decided by the weights, and usually the centre counts much more than the margins.
+:::
+::: errore Contare i pesi e dimenticare le mappe ¦ Counting the weights and forgetting the maps
+Durante l'addestramento si conservano tutte le mappe, per il ritorno. Con foto grandi le prime mappe occupano più memoria di tutti i pesi insieme.
+@ During training all the maps are kept, for the way back. With large photos the first maps take up more memory than all the weights together.
+:::
+
+# esercizi
+::: esercizio Cinque strati ¦ Five layers [base]
+Quanto vedono cinque strati $3\times3$ con passo $1$? E due strati $5\times5$? Quanti strati $3\times3$ servono per vedere $21$ quadretti?
+@ How much do five $3\times3$ layers with stride $1$ see? And two $5\times5$ layers? How many $3\times3$ layers are needed to see $21$ squares?
+>>> soluzione
+**Cinque di lato tre.** $1+5\cdot2=11$. **Due di lato cinque.** $1+2\cdot4=9$.
+@ **Five of side three.** $1+5\cdot2=11$. **Two of side five.** $1+2\cdot4=9$.
+---
+**Per vedere $21$.** $1+2L=21$, quindi $L=10$.
+@ **To see $21$.** $1+2L=21$, so $L=10$.
+:::
+::: esercizio Riquadri a mano ¦ Blocks by hand [base]
+Riduci a riquadri $2\times2$, con il massimo e con la media, la mappa con righe $(1,3,0,0)$, $(5,7,0,4)$, $(2,2,1,1)$, $(2,2,1,9)$.
+@ Reduce by $2\times2$ blocks, with the maximum and with the mean, the map with rows $(1,3,0,0)$, $(5,7,0,4)$, $(2,2,1,1)$, $(2,2,1,9)$.
+>>> soluzione
+**Il massimo.** $(7,4)$ e $(2,9)$.
+@ **The maximum.** $(7,4)$ and $(2,9)$.
+---
+**La media.** $(4,1)$ e $(2,3)$. Il $9$ isolato resta intero nel primo caso, e nel secondo si diluisce.
+@ **The mean.** $(4,1)$ and $(2,3)$. The isolated $9$ stays whole in the first case, and is diluted in the second.
+:::
+::: esercizio Tre piccoli o uno grande ¦ Three small or one large [medio]
+Con $16$ canali in entrata e in uscita confronta pesi, soglie comprese, e moltiplicazioni per quadretto di tre strati $3\times3$ e di uno $7\times7$.
+@ With $16$ channels in and out compare the weights, thresholds included, and the multiplications per square of three $3\times3$ layers and one $7\times7$.
+>>> soluzione
+**I pesi.** Tre strati: $3\cdot16\cdot(9\cdot16+1)=6960$. Uno: $16\cdot(49\cdot16+1)=12\,560$.
+@ **The weights.** Three layers: $3\cdot16\cdot(9\cdot16+1)=6960$. One: $16\cdot(49\cdot16+1)=12\,560$.
+---
+**Le moltiplicazioni per quadretto.** $3\cdot9\cdot256=6912$ contro $49\cdot256=12\,544$: circa il $45\%$ in meno.
+@ **The multiplications per square.** $3\cdot9\cdot256=6912$ against $49\cdot256=12\,544$: about $45\%$ less.
+:::
+::: esercizio Progettare all'indietro ¦ Designing backwards [medio]
+Devi riconoscere segnali stradali che nelle foto sono larghi fra $16$ e $60$ quadretti. Usi blocchi formati da uno strato $3\times3$ e un dimezzamento. Quanti blocchi servono perché un'uscita veda un segnale intero? Quanto è largo allora sull'ultima mappa il segnale più piccolo?
+@ You must recognise road signs that in the photos are between $16$ and $60$ squares wide. You use blocks made of a $3\times3$ layer and a halving. How many blocks are needed for one output to see a whole sign? How wide then is the smallest sign on the last map?
+>>> soluzione
+**La zona vista.** Ogni blocco aggiunge $3\cdot2^{i-1}$: dopo $B$ blocchi $R=1+3(2^B-1)$, cioè $4$, $10$, $22$, $46$, $94$. Ne servono cinque.
+@ **The receptive field.** Every block adds $3\cdot2^{i-1}$: after $B$ blocks $R=1+3(2^B-1)$, that is $4$, $10$, $22$, $46$, $94$. Five are needed.
+---
+**Il segnale piccolo.** Su una mappa ridotta di $2^5=32$ volte il segnale largo $16$ occupa mezzo quadretto: rischia di sparire.
+@ **The small sign.** On a map reduced $2^5=32$ times the sign $16$ wide takes up half a square: it risks vanishing.
+---
+**Il rimedio.** Decidere su due mappe: quella dopo tre blocchi per i segnali piccoli, l'ultima per i grandi.
+@ **The remedy.** Decide on two maps: the one after three blocks for the small signs, the last for the large ones.
+:::
+::: esercizio Finestre bucate ¦ Windows with holes [avanzato]
+Un filtro **dilatato** di fattore $d$ legge tre quadretti distanti $d$ fra loro. Quanto vede uno strato? Quanto vedono $L$ strati con $d=1,2,4,\dots,2^{L-1}$ e passo $1$? Quale vantaggio ha rispetto al dimezzare?
+@ A **dilated** filter of factor $d$ reads three squares $d$ apart from each other. How much does one layer see? How much do $L$ layers with $d=1,2,4,\dots,2^{L-1}$ and stride $1$ see? What advantage does it have over halving?
+>>> soluzione
+**Uno strato.** Fra il primo e l'ultimo quadretto ci sono $2d$ passi: vede $2d+1$.
+@ **One layer.** Between the first and the last square there are $2d$ steps: it sees $2d+1$.
+---
+**$L$ strati.** Ognuno aggiunge $2d$: $1+2(1+2+\dots+2^{L-1})=2^{L+1}-1$. Con cinque strati, $63$.
+@ **$L$ layers.** Each adds $2d$: $1+2(1+2+\dots+2^{L-1})=2^{L+1}-1$. With five layers, $63$.
+---
+**Il vantaggio.** Lo sguardo cresce come nel dimezzare, e la mappa conserva tutti i suoi quadretti: utile quando si deve dare una risposta per ogni punto, o per ogni istante di un suono.
+@ **The advantage.** The glance grows as with halving, and the map keeps all its squares: useful when we must give an answer for every point, or for every instant of a sound.
+:::
+
+# domande
+::: domanda Un'uscita troppo miope ¦ An output that is too short-sighted
+Una rete ha tre strati $3\times3$ con passo $1$ e poi decide quadretto per quadretto. Riconosce bene i mattoni di un muro e mai le case. Perché?
+@ A network has three $3\times3$ layers with stride $1$ and then decides square by square. It recognises the bricks of a wall well and never the houses. Why?
+( ) Ha pochi filtri per strato. | Più filtri darebbero più tipi di notizie, sempre sulla stessa zona piccola.
+@ It has few filters per layer. | More filters would give more kinds of news, always about the same small area.
+(x) Ogni uscita vede solo sette quadretti per sette. | Un mattone ci sta, una casa no.
+@ Every output sees only seven squares by seven. | A brick fits, a house does not.
+( ) Mancano gli strati densi, senza i quali un oggetto intero resta invisibile. | Basta allargare la zona vista, con più strati o con dimezzamenti.
+@ The dense layers are missing, and without them a whole object stays invisible. | It is enough to widen the receptive field, with more layers or halvings.
+:::
+::: domanda Dove stanno i pesi ¦ Where the weights are
+Nella rete classica della tabella quale scelta ridurrebbe di più il numero dei pesi?
+@ In the classic network of the table, which choice would reduce the number of weights the most?
+(x) Una media su ogni mappa prima del primo strato denso. | I suoi ingressi passano da $400$ a $16$, e i $48\,120$ pesi diventano $2040$.
+@ A mean over every map before the first dense layer. | Its inputs go from $400$ to $16$, and the $48\,120$ weights become $2040$.
+( ) Immagini di partenza più grandi. | Aumenterebbero gli ingressi del primo strato denso, e i suoi pesi.
+@ Larger starting images. | They would increase the inputs of the first dense layer, and its weights.
+( ) Filtri $3\times3$ al posto dei $5\times5$. | I filtri hanno in tutto $2572$ pesi su più di sessantamila.
+@ $3\times3$ filters in place of the $5\times5$. | The filters have $2572$ weights in all out of more than sixty thousand.
+:::
+::: domanda Il filtro di lato uno ¦ The filter of side one
+A che cosa serve un filtro $1\times1$?
+@ What is a $1\times1$ filter for?
+( ) A nulla: moltiplicare ogni quadretto per un numero lascia la mappa com'era. | Accadrebbe con un canale solo; con molti canali li combina.
+@ Nothing: multiplying every square by a number leaves the map as it was. | It would be so with a single channel; with many channels it combines them.
+( ) Ad allargare la zona vista. | La sua finestra è di un quadretto: la zona resta uguale.
+@ To widen the receptive field. | Its window is one square: the area stays the same.
+(x) A mescolare i canali di ogni quadretto e a cambiarne il numero. | È un piccolo strato denso applicato in ogni posto.
+@ To mix the channels of every square and change their number. | It is a small dense layer applied at every place.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni strato guarda la mappa del precedente, e la zona vista cresce di $k-1$ per il prodotto dei passi già fatti.
+@ Every layer looks at the map of the one before, and the receptive field grows by $k-1$ times the product of the strides already taken.
+- Dimezzare la mappa fa crescere lo sguardo in modo esponenziale e riduce i conti.
+@ Halving the map makes the glance grow exponentially and reduces the calculations.
+- Molti filtri piccoli in fila costano meno di uno grande, e piegano di più.
+@ Many small filters in a row cost less than a large one, and bend more.
+- Le mappe si restringono e si moltiplicano: meno «dove», più «che cosa».
+@ The maps shrink and multiply: less “where”, more “what”.
+:::
+**Prima di questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
+@ **Before this lesson**: [Shared weights](unit:reti-convoluzionali-2).
+**Dopo questa lezione**: [Vedere per capire](unit:reti-convoluzionali-4).
+@ **After this lesson**: [Seeing to understand](unit:reti-convoluzionali-4).
+**Per approfondire**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, «Gradient-based learning applied to document recognition», *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, «Very Deep Convolutional Networks for Large-Scale Image Recognition», 2014; W. Luo e altri, «Understanding the Effective Receptive Field», 2016.
+@ **Further reading**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, “Gradient-based learning applied to document recognition”, *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, “Very Deep Convolutional Networks for Large-Scale Image Recognition”, 2014; W. Luo and others, “Understanding the Effective Receptive Field”, 2016.

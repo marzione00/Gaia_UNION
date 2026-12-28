@@ -1,0 +1,301 @@
+unit: reti-convoluzionali-4
+titolo: Vedere per capire ¦ Seeing to understand
+sottotitolo: Che cosa accende una rete, come riusarla, e quando guarda la cosa sbagliata ¦ What lights up a network, how to reuse it, and when it looks at the wrong thing
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Trenta foto di funghi ¦ Thirty photos of mushrooms
+Un'associazione di raccoglitori vuole un programma che distingua due funghi simili, uno buono e uno velenoso. Ha trenta foto per specie. Una rete per immagini ha milioni di pesi. Con sessanta foto si può imparare qualcosa? E se il programma funziona, sta guardando il fungo o il prato?
+@ An association of foragers wants a program that tells two similar mushrooms apart, one good and one poisonous. It has thirty photos per species. A network for images has millions of weights. Can anything be learned from sixty photos? And if the program works, is it looking at the mushroom or at the meadow?
+:::
+Le due domande hanno la stessa radice. Una rete addestrata costruisce passo dopo passo le proprie descrizioni dell'immagine. Se sono buone si possono **riusare** per un altro compito. Se sono sbagliate bisogna accorgersene, quindi guardarci dentro.
+@ The two questions share a root. A trained network builds its own descriptions of the image step by step. If they are good they can be **reused** for another task. If they are wrong we must notice it, so we must look inside.
+
+# idea
+::: idea Imparare a leggere una volta sola ¦ Learning to read only once
+Chi sa leggere impara una ricetta nuova in cinque minuti: lettere, parole e frasi le conosce già, e gli resta da capire la ricetta. Una rete che ha visto un milione di foto conosce già bordi, superfici, occhi, ruote, foglie. Per i funghi basta insegnarle l'ultimo passo: quali di quelle cose, insieme, indicano la specie velenosa.
+@ Whoever can read learns a new recipe in five minutes: letters, words and sentences they already know, and what remains is to understand the recipe. A network that has seen a million photos already knows edges, surfaces, eyes, wheels, leaves. For the mushrooms it is enough to teach it the last step: which of those things, together, point to the poisonous species.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le «parole» di una rete quasi mai coincidono con le nostre. Una mappa può accendersi per i musi dei cani e anche per certi copricerchi.
+@ A network's “words” hardly ever coincide with ours. A map may light up for dogs' muzzles and also for certain hubcaps.
+- Un lettore si accorge di una frase assurda. Una rete dà la sua risposta anche davanti a un'immagine che non c'entra nulla.
+@ A reader notices an absurd sentence. A network gives its answer even in front of an image that has nothing to do with the matter.
+
+# esperimento
+::: previsione Spegnere una mappa ¦ Switching off a map
+La rete a filtri del laboratorio riconosce $189$ cifre su duecento. Il suo ultimo strato ha venti mappe. Se se ne spegne **una**, quante cifre riconosce?
+@ The laboratory's filter network recognises $189$ digits out of two hundred. Its last layer has twenty maps. If we switch off **one**, how many digits does it recognise?
+( ) Circa $180$ in ogni caso: un ventesimo in meno.
+@ About $180$ in every case: one twentieth less.
+(x) Dipende dalla mappa: da $125$ a $191$.
+@ It depends on the map: from $125$ to $191$.
+( ) $189$: una mappa sola non cambia nulla.
+@ $189$: a single map changes nothing.
+( ) Quasi zero, perché le mappe lavorano insieme.
+@ Almost zero, because the maps work together.
+>>> esito
+Senza la numero $2$ si scende a $125$. Senza la numero $12$ si sale a $191$: su queste duecento cifre dava un po' di fastidio. Spegnendo insieme le cinque più importanti ne restano riconosciute $23$, poco più di una su dieci.
+@ Without number $2$ we fall to $125$. Without number $12$ we rise to $191$: on these two hundred digits it was a slight nuisance. Switching off the five most important together, only $23$ stay recognised, little more than one in ten.
+:::
+::: laboratorio filtri
+{"vista":"mappe","quale":0,"strato":1}
+---
+Passa dal primo al terzo strato con la stessa cifra. Nel terzo tocca le mappe una alla volta e cerca quella che fa cambiare la risposta.
+@ Go from the first to the third layer with the same digit. In the third tap the maps one at a time and look for the one that changes the answer.
+:::
+Per il primo zero della raccolta basta spegnere la mappa $3$ e la rete legge un'altra cifra. Per altri campioni ne servono di diverse: ogni risposta poggia su un piccolo gruppo di mappe.
+@ For the first zero of the collection it is enough to switch off map $3$ and the network reads another digit. For other samples different ones are needed: every answer rests on a small group of maps.
+
+# formalismo
+::: lettura Una descrizione che si costruisce ¦ A description that builds up
+{{fig:imbutodimappe}}
+---
+Gli strati a filtri trasformano l'immagine $x$ in un elenco di numeri $v(x)$, la **descrizione**. L'ultimo strato è una regressione su quell'elenco.
+@ The filter layers turn the image $x$ into a list of numbers $v(x)$, the **description**. The last layer is a regression on that list.
+$$\parte{p}{p}=\text{softmax}\big(W\,\parte{m}{v(x)}+b\big)$$
+[m] ⟦mappe¦maps⟧ : dalle più grandi e semplici alle più piccole e ricche; ognuna si riassume in un numero
+@ from the largest and simplest to the smallest and richest; each is summarised in one number
+[p] ⟦probabilità¦probabilities⟧ : una per classe, lette dalla descrizione con pochi pesi
+@ one per class, read from the description with few weights
+:::
+**Che cosa vede una mappa.** Si raccolgono le immagini, o i ritagli, che la accendono di più, e li si guarda insieme. Nelle reti addestrate su molte foto il primo strato contiene quasi sempre bordi e macchie di colore. Più avanti compaiono trame, poi parti, poi oggetti.
+@ **What a map sees.** We collect the images, or the cuttings, that light it up most, and look at them together. In networks trained on many photos the first layer almost always contains edges and patches of colour. Further on come textures, then parts, then objects.
+**Quanto serve una mappa.** Si spegne e si misura quante risposte giuste si perdono: è un'**ablazione**. Il risultato riguarda quella mappa **mentre le altre restano accese**. Due mappe che dicono la stessa cosa sembrano inutili, una alla volta, tutte e due.
+@ **How much a map is needed.** We switch it off and measure how many right answers are lost: it is an **ablation**. The result concerns that map **while the others stay on**. Two maps that say the same thing both seem useless, one at a time.
+**Riusare.** Il **trasferimento** prende una rete addestrata su un compito grande, tiene fermi i primi strati e addestra di nuovo soltanto l'ultimo, oppure gli ultimi con un passo piccolo. Con $d$ numeri nella descrizione e $K$ classi si imparano $K(d+1)$ pesi al posto di milioni.
+@ **Reusing.** **Transfer** takes a network trained on a large task, keeps the first layers still and trains again only the last, or the last few with a small step. With $d$ numbers in the description and $K$ classes we learn $K(d+1)$ weights instead of millions.
+**Oltre l'etichetta.** La stessa descrizione serve a domande più precise.
+@ **Beyond the label.** The same description serves for more precise questions.
+| domanda | uscita della rete |
+@ | question | output of the network |
+|---|---|
+| che cosa c'è? | una probabilità per classe |
+@ | what is there? | one probability per class |
+| dove? | quattro numeri per oggetto: un riquadro |
+@ | where? | four numbers per object: a box |
+| quali quadretti? | una classe per ogni quadretto |
+@ | which squares? | one class for every square |
+Per dare una risposta a ogni quadretto si riportano le mappe piccole alla grandezza dell'immagine, affiancando le prime mappe, che ricordano il «dove».
+@ To give an answer for every square we bring the small maps back to the size of the image, placing beside them the first maps, which remember the “where”.
+Due riquadri, o due macchie, si confrontano con il rapporto fra la parte comune e il totale coperto:
+@ Two boxes, or two patches, are compared by the ratio between the common part and the total covered:
+= $$\mathrm{IoU}=\frac{|A\cap B|}{|A\cup B|}.$$
+Vale $1$ se coincidono, $0$ se si ignorano. Di solito un oggetto si considera trovato da $0{,}5$ in su.
+@ It is $1$ if they coincide, $0$ if they ignore each other. Usually an object is considered found from $0.5$ upwards.
+::: legge Una scorciatoia vale quanto un indizio ¦ A shortcut is worth as much as a clue
+Una rete usa **qualunque** regolarità che nei dati di addestramento accompagni l'etichetta. Se i funghi velenosi sono stati fotografati tutti nel bosco e quelli buoni tutti in cucina, impara a distinguere il bosco dalla cucina.
+@ A network uses **any** regularity that accompanies the label in the training data. If the poisonous mushrooms were all photographed in the wood and the good ones all in the kitchen, it learns to tell the wood from the kitchen.
+:::
+L'errore su dati presi allo stesso modo resta bassissimo, e il guaio si vede solo su foto prese altrove. Per scoprirlo prima si copre una parte dell'immagine e si guarda se la risposta cambia: coprire il fungo deve contare più che coprire il prato.
+@ The error on data collected the same way stays very low, and the trouble shows only on photos taken elsewhere. To find out earlier we cover part of the image and see whether the answer changes: covering the mushroom must matter more than covering the meadow.
+::: approfondimento Tre occhi che guardavano altrove ¦ Three eyes that were looking elsewhere
+Nel $2018$ una rete che cercava la polmonite nelle radiografie funzionava bene negli ospedali da cui venivano i dati e peggio in altri: aveva imparato anche a riconoscere **da quale ospedale** veniva la lastra, perché gli ospedali avevano quote di malati diverse. Nel $2019$ Robert Geirhos e colleghi mostrarono a una rete addestrata su ImageNet un gatto con la pelle di un elefante: rispose «elefante». Per lei contava la trama più della forma. Nello stesso periodo si vide che tenere insieme foto dai contesti più vari, e trasformarle in tanti stili, riduce il difetto senza cancellarlo.
+@ In $2018$ a network looking for pneumonia in X-rays worked well in the hospitals the data came from and worse in others: it had also learned to recognise **which hospital** the plate came from, because the hospitals had different shares of patients. In $2019$ Robert Geirhos and colleagues showed a network trained on ImageNet a cat with an elephant's skin: it answered “elephant”. For it texture counted more than shape. In the same period it became clear that keeping together photos from the most varied contexts, and turning them into many styles, reduces the defect without erasing it.
+:::
+
+# dimostrazione
+**Perché il trasferimento funziona con pochi dati.** Con la descrizione fissata, l'ultimo strato è una regressione logistica con $K(d+1)$ coefficienti. La sua varianza cresce con il numero dei coefficienti e cala con quello degli esempi, qualunque sia la profondità degli strati fermi. Se la descrizione separa bene le classi, la distorsione è piccola: si scambia una grande varianza con una piccola distorsione. $\square$
+@ **Why transfer works with few data.** With the description fixed, the last layer is a logistic regression with $K(d+1)$ coefficients. Its variance grows with the number of coefficients and falls with that of the examples, whatever the depth of the still layers. If the description separates the classes well, the bias is small: we trade a large variance for a small bias. $\square$
+**L'ablazione vede solo le differenze.** Siano $v_1=v_2=v$ due mappe identiche, e il punteggio $wv_1+wv_2$ con una soglia larga: la risposta è giusta se il punteggio supera $\tfrac12wv$. Spegnendone una resta $wv$, sopra la soglia: nessun danno. Spegnendole entrambe resta zero. La somma dei danni presi uno alla volta è zero, il danno complessivo è totale. $\square$
+@ **Ablation sees only the differences.** Let $v_1=v_2=v$ be two identical maps, and the score $wv_1+wv_2$ with a wide threshold: the answer is right if the score exceeds $\tfrac12wv$. Switching one off leaves $wv$, above the threshold: no damage. Switching both off leaves zero. The sum of the damages taken one at a time is zero, the overall damage is total. $\square$
+**Il rapporto delle aree.** Due quadrati uguali di lato $1$, uno spostato di $t$ a destra: parte comune $1-t$, unione $1+t$, quindi $\mathrm{IoU}=\tfrac{1-t}{1+t}$. Vale $\tfrac12$ per $t=\tfrac13$: basta un terzo del lato per scendere al limite abituale. $\square$
+@ **The ratio of the areas.** Two equal squares of side $1$, one shifted by $t$ to the right: common part $1-t$, union $1+t$, so $\mathrm{IoU}=\tfrac{1-t}{1+t}$. It is $\tfrac12$ for $t=\tfrac13$: a third of the side is enough to fall to the usual limit. $\square$
+
+# esempi
+::: esempio I funghi con una rete già pronta ¦ The mushrooms with a ready-made network
+Una rete addestrata su un milione di foto descrive ogni immagine con $512$ numeri. Quanti pesi si imparano per distinguere due specie? Con sessanta foto basta?
+@ A network trained on a million photos describes every image with $512$ numbers. How many weights do we learn to tell two species apart? Are sixty photos enough?
+**I pesi.** Una logistica sola: $512+1=513$.
+@ **The weights.** A single logistic: $512+1=513$.
+**Il confronto.** Restano più pesi che foto. Serve un freno, e una prova a rotazione per scegliere quanto forte.
+@ **The comparison.** There are still more weights than photos. We need a brake, and a rotating test to choose how strong.
+**La lettura.** Con un freno adatto è un problema ordinario. Imparare da zero i milioni di pesi degli altri strati con le stesse foto sarebbe impossibile. Per una decisione da cui dipende un avvelenamento, comunque, il programma aiuta e un esperto decide.
+@ **The reading.** With a suitable brake it is an ordinary problem. Learning from scratch the millions of weights of the other layers with the same photos would be impossible. For a decision on which a poisoning depends, in any case, the program helps and an expert decides.
+:::
+::: esempio Due riquadri ¦ Two boxes
+Il riquadro vero va da $(2,2)$ a $(8,6)$, quello previsto da $(4,3)$ a $(10,7)$. L'oggetto è trovato?
+@ The true box goes from $(2,2)$ to $(8,6)$, the predicted one from $(4,3)$ to $(10,7)$. Has the object been found?
+**La parte comune** va da $(4,3)$ a $(8,6)$: $4\cdot3=12$.
+@ **The common part** goes from $(4,3)$ to $(8,6)$: $4\cdot3=12$.
+**L'unione.** $24+24-12=36$, quindi $\mathrm{IoU}=\tfrac{12}{36}\approx 0{,}33$.
+@ **The union.** $24+24-12=36$, so $\mathrm{IoU}=\tfrac{12}{36}\approx 0.33$.
+**La lettura.** Con la soglia di $0{,}5$ no, anche se a occhio i due riquadri si coprono per metà: metà di ciascuno, un terzo del totale.
+@ **The reading.** With the threshold of $0.5$ no, even if to the eye the two boxes cover each other by half: half of each, a third of the total.
+:::
+::: esempio Una prova sospetta ¦ A suspicious test
+Un modello distingue due specie di uccelli con il $98\%$ di risposte giuste. Coprendo l'uccello con un rettangolo grigio si scende al $91\%$. Che cosa se ne deduce?
+@ A model tells two species of birds apart with $98\%$ right answers. Covering the bird with a grey rectangle we fall to $91\%$. What do we deduce?
+**Il conto.** Con due specie ugualmente frequenti tirare a sorte dà il $50\%$. Senza uccello ci si aspetterebbe quello.
+@ **The count.** With two equally frequent species guessing gives $50\%$. Without the bird we would expect that.
+**La lettura.** Lo sfondo da solo permette il $91\%$: una specie vive sull'acqua, l'altra nel bosco, e le foto lo dicono. Il modello funziona finché gli uccelli stanno al loro posto.
+@ **The reading.** The background alone allows $91\%$: one species lives on the water, the other in the wood, and the photos say so. The model works as long as the birds stay where they belong.
+:::
+```python Coprire per capire ¦ Covering to understand
+⟦figura¦figure⟧ = [
+    "........",
+    ".#####..",
+    "...#....",
+    "...#....",
+    "...#..#.",
+    "......#.",
+    "........",
+    "........",
+]
+I = [[int(c == "#") for c in ⟦riga¦row⟧] for ⟦riga¦row⟧ in ⟦figura¦figure⟧]
+⟦incrocio¦junction⟧ = [[1, 1, 1], [-1, 1, -1], [-1, 1, -1]]
+
+def ⟦voto¦score⟧(I):
+    return max(sum(⟦incrocio¦junction⟧[i][j] * I[r + i][c + j] for i in range(3) for j in range(3))
+               for r in range(6) for c in range(6))
+
+⟦intero¦full⟧ = ⟦voto¦score⟧(I)
+print(⟦intero¦full⟧)
+for r in range(7):
+    ⟦riga¦row⟧ = ""
+    for c in range(7):
+        J = [x[:] for x in I]
+        for i in range(2):
+            for j in range(2):
+                J[r + i][c + j] = 0
+        ⟦riga¦row⟧ += f"{⟦intero¦full⟧ - ⟦voto¦score⟧(J):2}"
+    print(⟦riga¦row⟧)
+>>> uscita
+5
+ 0 1 2 2 1 0 0
+ 0 1 3 3 1 0 0
+ 0 0 2 2 0 0 0
+ 0 0 1 1 0 0 0
+ 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0
+```
+Il filtro cerca l'incrocio di una T. La tabella dice quanto cala il suo voto quando si copre un riquadro di due quadretti per due in ogni posto. I numeri si concentrano sull'incrocio; il segno in basso a destra, che non c'entra, resta a zero.
+@ The filter looks for the junction of a T. The table says how much its score falls when we cover a block of two squares by two at every place. The numbers gather around the junction; the mark at the bottom right, which has nothing to do with it, stays at zero.
+
+# errori
+::: errore Dare un nome umano a ogni mappa ¦ Giving every map a human name
+Guardando le dieci immagini che accendono di più una mappa viene spontaneo dire «è la mappa dei gatti». Le altre migliaia che la accendono un po' meno raccontano spesso un'altra storia. Il nome si verifica cercando le eccezioni.
+@ Looking at the ten images that light up a map most, it comes naturally to say “it is the cat map”. The thousands of others that light it up a little less often tell another story. The name is checked by looking for the exceptions.
+:::
+::: errore Trasferire verso un mondo troppo diverso ¦ Transferring to a world that is too different
+Una descrizione nata da foto di strada e di animali aiuta con i funghi, meno con le radiografie, poco con gli spettri di una stella. Si prova: se con pochi dati la descrizione riusata va peggio di un modello semplice, è quella sbagliata.
+@ A description born from photos of streets and animals helps with mushrooms, less with X-rays, little with the spectra of a star. We try it: if with few data the reused description does worse than a simple model, it is the wrong one.
+:::
+::: errore Fidarsi di una prova presa nello stesso modo ¦ Trusting a test collected in the same way
+Dividere a caso le stesse sessanta foto fra imparare e provare lascia in entrambi i gruppi lo stesso prato e la stessa macchina fotografica. La prova che conta usa foto di un altro luogo, di un altro giorno, di un'altra mano.
+@ Splitting the same sixty photos at random between learning and testing leaves in both groups the same meadow and the same camera. The test that counts uses photos from another place, another day, another hand.
+:::
+
+# esercizi
+::: esercizio L'ultimo strato ¦ The last layer [base]
+Una rete già pronta descrive un'immagine con $1280$ numeri. Quanti pesi si addestrano per riconoscere $5$ tipi di foglie? Quanti esempi per peso si hanno con $2000$ foto?
+@ A ready-made network describes an image with $1280$ numbers. How many weights do we train to recognise $5$ kinds of leaves? How many examples per weight do we have with $2000$ photos?
+>>> soluzione
+**I pesi.** $5\cdot1281=6405$.
+@ **The weights.** $5\cdot1281=6405$.
+---
+**Gli esempi per peso.** $\tfrac{2000}{6405}\approx 0{,}31$: serve un freno, e dopo la prova si può pensare di liberare qualche altro strato.
+@ **The examples per weight.** $\tfrac{2000}{6405}\approx 0.31$: we need a brake, and after the test we can think of freeing some other layer.
+:::
+::: esercizio Riquadri che si sovrappongono ¦ Overlapping boxes [base]
+Un riquadro previsto contiene interamente quello vero ed è grande il doppio. Quanto vale l'IoU? E se è grande la metà ed è contenuto in quello vero?
+@ A predicted box entirely contains the true one and is twice as large. What is the IoU? And if it is half as large and contained in the true one?
+>>> soluzione
+**Il doppio.** Parte comune $1$, unione $2$: $0{,}5$.
+@ **Twice.** Common part $1$, union $2$: $0.5$.
+---
+**La metà.** Parte comune $0{,}5$, unione $1$: ancora $0{,}5$. La misura punisce allo stesso modo l'eccesso e il difetto.
+@ **Half.** Common part $0.5$, union $1$: again $0.5$. The measure punishes excess and shortfall alike.
+:::
+::: esercizio Tre mappe, sette prove ¦ Three maps, seven tests [medio]
+Una rete con tre mappe riconosce $90$ immagini su $100$. Senza $A$ ne riconosce $88$, senza $B$ $87$, senza $C$ $70$. Senza $A$ e $B$ insieme $40$. Che cosa si può dire di $A$, $B$ e $C$? Quale prova manca per un quadro completo?
+@ A network with three maps recognises $90$ images out of $100$. Without $A$ it recognises $88$, without $B$ $87$, without $C$ $70$. Without $A$ and $B$ together $40$. What can we say about $A$, $B$ and $C$? Which test is missing for a complete picture?
+>>> soluzione
+**$A$ e $B$** perdono $2$ e $3$ da sole e $50$ insieme: dicono quasi la stessa cosa, e la rete ne ha bisogno almeno una.
+@ **$A$ and $B$** lose $2$ and $3$ alone and $50$ together: they say almost the same thing, and the network needs at least one.
+---
+**$C$** porta una notizia che le altre non hanno: $20$ immagini dipendono da lei.
+@ **$C$** carries news the others lack: $20$ images depend on it.
+---
+**Mancano** le coppie con $C$ e il caso senza nessuna, che dà il punto di partenza.
+@ **Missing** are the pairs with $C$ and the case with none, which gives the starting point.
+:::
+::: esercizio Scoprire la scorciatoia ¦ Uncovering the shortcut [medio]
+Un modello per i nei pericolosi va benissimo in prova. Un medico nota che in quasi tutte le foto dei nei pericolosi compare un righello. Proponi due prove, senza raccogliere foto nuove, per sapere se il modello guarda il righello. Poi proponi un rimedio.
+@ A model for dangerous moles does very well in testing. A doctor notices that a ruler appears in almost all the photos of dangerous moles. Propose two tests, without collecting new photos, to know whether the model looks at the ruler. Then propose a remedy.
+>>> soluzione
+**Prima prova.** Coprire il righello nelle foto che ce l'hanno: se la probabilità di pericolo scende molto, il modello lo usava.
+@ **First test.** Cover the ruler in the photos that have one: if the probability of danger falls a lot, the model was using it.
+---
+**Seconda prova.** Incollare un righello nelle foto di nei innocui e guardare se la probabilità sale.
+@ **Second test.** Paste a ruler into the photos of harmless moles and see whether the probability rises.
+---
+**Il rimedio.** Ritagliare le foto attorno al neo, oppure aggiungere righelli a caso in entrambe le classi, così che smettano di indicare la risposta. Poi riprovare, anche su foto di un altro ambulatorio.
+@ **The remedy.** Crop the photos around the mole, or add rulers at random in both classes, so that they stop pointing to the answer. Then test again, also on photos from another clinic.
+:::
+::: esercizio Una classe per quadretto ¦ One class per square [avanzato]
+Una foto $256\times256$ va divisa in «strada» e «altro». La strada occupa il $10\%$. Un modello risponde sempre «altro». Quanti quadretti indovina? Quanto vale l'IoU della strada? Un secondo modello trova l'$80\%$ della strada e segna come strada anche il $5\%$ del resto: calcola le stesse misure.
+@ A $256\times256$ photo must be divided into “road” and “other”. The road takes up $10\%$. A model always answers “other”. How many squares does it get right? What is the IoU of the road? A second model finds $80\%$ of the road and also marks as road $5\%$ of the rest: calculate the same measures.
+>>> soluzione
+**Il primo.** Indovina il $90\%$ dei quadretti, e l'IoU della strada è $0$: la quota di quadretti giusti qui inganna.
+@ **The first.** It gets $90\%$ of the squares right, and the IoU of the road is $0$: the share of right squares is misleading here.
+---
+**Il secondo.** Strada trovata $0{,}08$, falsi $0{,}05\cdot0{,}9=0{,}045$, strada persa $0{,}02$. Quadretti giusti: $1-0{,}045-0{,}02=93{,}5\%$.
+@ **The second.** Road found $0.08$, false $0.05\cdot0.9=0.045$, road missed $0.02$. Right squares: $1-0.045-0.02=93.5\%$.
+---
+**L'IoU.** $\tfrac{0{,}08}{0{,}08+0{,}045+0{,}02}=\tfrac{0{,}08}{0{,}145}\approx 0{,}55$. Fra i due modelli i quadretti giusti differiscono di poco, l'IoU li separa nettamente.
+@ **The IoU.** $\tfrac{0.08}{0.08+0.045+0.02}=\tfrac{0.08}{0.145}\approx 0.55$. Between the two models the right squares differ by little, the IoU separates them clearly.
+:::
+
+# domande
+::: domanda Quali strati riusare ¦ Which layers to reuse
+Hai duecento foto di conchiglie e una rete addestrata su foto di ogni genere. Da dove conviene cominciare?
+@ You have two hundred photos of shells and a network trained on photos of every kind. Where does it pay to start?
+(x) Tenere fermi gli strati a filtri e addestrare l'ultimo. | Bordi, trame e forme servono anche alle conchiglie; resta da imparare come leggerli.
+@ Keep the filter layers still and train the last. | Edges, textures and shapes serve for shells too; what remains is to learn how to read them.
+( ) Tenere fermo l'ultimo strato e addestrare i primi. | L'ultimo parla delle classi vecchie: è proprio quello da cambiare.
+@ Keep the last layer still and train the first ones. | The last one speaks of the old classes: it is precisely the one to change.
+( ) Riaddestrare tutto da pesi casuali. | Milioni di pesi con duecento foto: ricorderebbe tutto a memoria.
+@ Retrain everything from random weights. | Millions of weights with two hundred photos: it would learn everything by heart.
+:::
+::: domanda Una mappa inutile ¦ A useless map
+Spegnendo una mappa le risposte giuste restano le stesse. Che cosa si può concludere?
+@ Switching off a map the right answers stay the same. What can we conclude?
+(x) Su questi dati le altre bastano a sostituirla. | È una frase sulla mappa e sulle sue compagne, su questi casi.
+@ On these data the others are enough to replace it. | It is a statement about the map and its companions, on these cases.
+( ) La mappa si può cancellare insieme a tutte quelle con lo stesso risultato. | Più mappe possono coprirsi a vicenda: insieme contano.
+@ The map can be deleted together with all those with the same result. | Several maps may cover for each other: together they count.
+( ) La mappa si accende di rado. | Può accendersi spesso e ripetere ciò che dicono le altre.
+@ The map rarely lights up. | It may light up often and repeat what the others say.
+:::
+::: domanda Il novantanove per cento ¦ Ninety-nine per cent
+Una rete distingue foto di mucche e di cammelli con il $99\%$ di successo. Le mostri una mucca su una spiaggia e risponde «cammello». Qual è la spiegazione più probabile?
+@ A network tells photos of cows and camels apart with $99\%$ success. You show it a cow on a beach and it answers “camel”. What is the most likely explanation?
+( ) La rete ha troppi pochi strati. | Più strati userebbero la stessa scorciatoia, forse meglio.
+@ The network has too few layers. | More layers would use the same shortcut, perhaps better.
+( ) Un errore su cento è normale, e questo è capitato. | Può essere, e il tipo di errore suggerisce una causa da verificare.
+@ One error in a hundred is normal, and this one happened. | It may be, and the kind of error suggests a cause to check.
+(x) Ha imparato anche lo sfondo: erba per le mucche, sabbia per i cammelli. | Nei dati lo sfondo accompagnava l'etichetta, e la rete lo usa.
+@ It has also learned the background: grass for cows, sand for camels. | In the data the background accompanied the label, and the network uses it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Gli strati a filtri costruiscono una descrizione dell'immagine, da bordi a oggetti; l'ultimo strato la legge.
+@ The filter layers build a description of the image, from edges to objects; the last layer reads it.
+- Una descrizione buona si riusa: con pochi dati si addestra soltanto l'ultimo passo.
+@ A good description is reused: with few data we train only the last step.
+- Spegnere una mappa o coprire un pezzo di immagine dice da che cosa dipende una risposta.
+@ Switching off a map or covering a piece of the image says what an answer depends on.
+- Una rete sfrutta ogni regolarità dei dati, comprese quelle che non c'entrano.
+@ A network exploits every regularity in the data, including the irrelevant ones.
+:::
+**Prima di questa lezione**: [Strati su strati](unit:reti-convoluzionali-3); [Dati che tradiscono](unit:impostazione-e-validazione-4).
+@ **Before this lesson**: [Layers upon layers](unit:reti-convoluzionali-3); [Data that betray](unit:impostazione-e-validazione-4).
+**Dopo questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1); [Parole in numeri](unit:transformer-1).
+@ **After this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1); [Words into numbers](unit:transformer-1).
+**Per approfondire**: M. Zeiler, R. Fergus, «Visualizing and Understanding Convolutional Networks», 2013; J. Zech e altri, «Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs», *PLOS Medicine*, 2018; R. Geirhos e altri, «ImageNet-trained CNNs are biased towards texture», 2019.
+@ **Further reading**: M. Zeiler, R. Fergus, “Visualizing and Understanding Convolutional Networks”, 2013; J. Zech and others, “Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs”, *PLOS Medicine*, 2018; R. Geirhos and others, “ImageNet-trained CNNs are biased towards texture”, 2019.

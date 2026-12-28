@@ -22,6 +22,12 @@ def riquadro(x, y, w, h, c='force', **altro):
     return dict(t='rect', p=[x, y, w, h], c=c, r=altro.pop('r', 6), vuoto=altro.pop('vuoto', True), **altro)
 
 
+def cornice(x, y, w, h, c='accent', spesso=3, **altro):
+    """Un riquadro di sole righe, che lascia vedere ciò che contiene."""
+    angoli = ((x, y), (x + w, y), (x + w, y + h), (x, y + h))
+    return [tratto([*angoli[k], *angoli[(k + 1) % 4]], c, spesso, **altro) for k in range(4)]
+
+
 # ----------------------------------------------------------------- gradiente e retropropagazione
 
 
@@ -89,9 +95,9 @@ def treretteuntriangolo(en):
     it += [p.punto(x, y, 'ax', 5) for x, y in fuori]
     it += [
         scritta(262, 62, T(en, 'una retta per neurone', 'one line per neuron'), 'force2', 15, a='start', parte='n'),
-        scritta(286, 104, T(en, 'l’uscita accetta chi', 'the output accepts'), 'accent', 15, a='start', parte='u'),
+        scritta(262, 104, T(en, 'l’uscita accetta chi', 'the output accepts'), 'accent', 15, a='start', parte='u'),
         scritta(
-            262, 123, T(en, 'le soddisfa tutte e tre', 'who satisfies all three'), 'accent', 15, a='start', parte='u'
+            262, 123, T(en, 'le soddisfa tutte e tre', 'points good for all three'), 'accent', 15, a='start', parte='u'
         ),
     ]
     return dict(w=460, h=206, items=it)
@@ -248,3 +254,153 @@ def bloccoconscorciatoia(en):
         scritta(197, 30, T(en, 'l’ingresso, così com’è', 'the input, just as it is'), 'force2', 15, parte='i'),
     ]
     return dict(w=432, h=162, items=it)
+
+
+# ----------------------------------------------------------------- reti convoluzionali
+
+
+def griglia(x, y, valori, lato, bordo='muted'):
+    """Un foglio di quadretti: pieni dove il valore è diverso da zero, con un'altra tinta per i negativi."""
+    n, m = len(valori), len(valori[0])
+    it = [dict(t='rect', p=[x, y, m * lato, n * lato], c=bordo, r=2, vuoto=True)]
+    for i, r in enumerate(valori):
+        for j, v in enumerate(r):
+            if abs(v) > 0.02:
+                it.append(
+                    dict(
+                        t='rect',
+                        p=[x + j * lato + 1, y + i * lato + 1, lato - 2, lato - 2],
+                        c='force' if v > 0 else 'force2',
+                        r=1,
+                    )
+                )
+    return it
+
+
+@fig
+def finestrasulfoglio(en):
+    # un foglio di sette per sette, la finestra di tre per tre, il filtro, la mappa di cinque per cinque
+    foglio = [[1 if 1 <= r <= 5 and 3 <= c <= 6 else 0 for c in range(7)] for r in range(7)]
+    filtro = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
+    mappa = [
+        [sum(filtro[i][j] * foglio[r + i][c + j] for i in range(3) for j in range(3)) for c in range(5)]
+        for r in range(5)
+    ]
+    u, x0, y0 = 20, 18, 34
+    r, c = 2, 1
+    it = griglia(x0, y0, foglio, u)
+    it += [
+        *cornice(x0 + c * u, y0 + r * u, 3 * u, 3 * u, parte='f'),
+        scritta(x0 + 70, 24, T(en, 'immagine', 'image'), 'ax', 14.5),
+    ]
+    fx, fy = 188, 58
+    for i in range(3):
+        for j in range(3):
+            v = filtro[i][j]
+            it += [
+                dict(t='rect', vuoto=True, p=[fx + 28 * j, fy + 28 * i, 27, 27], c='force3', r=2, parte='w'),
+                scritta(fx + 28 * j + 13.5, fy + 28 * i + 19, str(v).replace('-', '−'), 'force3', 14.5, parte='w'),
+            ]
+    it += [
+        scritta(fx + 42, 48, T(en, 'filtro', 'filter'), 'force3', 14.5, parte='w'),
+        freccia([160, 104, 184, 104], 'ax', 2.2),
+        freccia([276, 104, 300, 104], 'ax', 2.2),
+        *griglia(306, 54, mappa, u),
+        *cornice(306 + c * u, 54 + r * u, u, u, parte='m'),
+        scritta(356, 44, T(en, 'mappa', 'map'), 'accent', 14.5, parte='m'),
+        scritta(88, 196, '7 × 7', 'muted', 14),
+        scritta(230, 196, '3 × 3', 'muted', 14),
+        scritta(356, 196, '5 × 5', 'muted', 14),
+    ]
+    return dict(w=424, h=206, items=it)
+
+
+@fig
+def primaospostaofiltra(en):
+    # spostare e poi filtrare dà lo stesso foglio di filtrare e poi spostare
+    a = [[1 if (r, c) in ((1, 1), (2, 1), (3, 1), (3, 2)) else 0 for c in range(6)] for r in range(6)]
+
+    def sposta(m):
+        return [[m[r][c - 2] if c >= 2 else 0 for c in range(6)] for r in range(6)]
+
+    def filtra(m):
+        return [[m[r][c] - (m[r][c - 1] if c else 0) for c in range(6)] for r in range(6)]
+
+    u = 13
+    posti = {'a': (40, 24), 'b': (300, 24), 'c': (40, 134), 'd': (300, 134)}
+    it = []
+    for k, m in (('a', a), ('b', sposta(a)), ('c', filtra(a)), ('d', filtra(sposta(a)))):
+        it += griglia(*posti[k], m, u)
+    it += [
+        freccia([128, 63, 290, 63], 'force3', 2.6, parte='s'),
+        freccia([128, 173, 290, 173], 'force3', 2.6, parte='s'),
+        freccia([79, 106, 79, 130], 'accent', 2.6, parte='f'),
+        freccia([339, 106, 339, 130], 'accent', 2.6, parte='f'),
+        scritta(209, 54, T(en, 'sposta di due', 'shift by two'), 'force3', 15, parte='s'),
+        scritta(209, 164, T(en, 'sposta di due', 'shift by two'), 'force3', 15, parte='s'),
+        scritta(92, 123, T(en, 'filtra', 'filter'), 'accent', 15, a='start', parte='f'),
+        scritta(326, 123, T(en, 'filtra', 'filter'), 'accent', 15, a='end', parte='f'),
+    ]
+    return dict(w=420, h=222, items=it)
+
+
+@fig
+def zonevistedaunpunto(en):
+    # tre strati di finestre larghe tre: un punto in cima vede 3, 5, 7 punti
+    it = []
+    ys = (30, 76, 122, 168)
+    for k, y in enumerate(ys):
+        for j in range(9):
+            x = 40 + 30 * j
+            vivo = abs(j - 4) <= k
+            it.append(
+                dict(
+                    t='circle',
+                    p=[x, y, 8],
+                    c=('accent', 'force3', 'force2', 'force')[k] if vivo else 'muted',
+                    **({} if vivo else {'vuoto': True}),
+                    parte='v',
+                )
+            )
+        if k:
+            for j in range(9):
+                if abs(j - 4) <= k - 1:
+                    for d in (-1, 0, 1):
+                        it.append(tratto([40 + 30 * j, ys[k - 1] + 9, 40 + 30 * (j + d), y - 9], 'muted', 1.2))
+    nomi = (
+        T(en, 'terzo strato', 'third layer'),
+        T(en, 'secondo: vede 3', 'second: sees 3'),
+        T(en, 'primo: vede 5', 'first: sees 5'),
+        T(en, 'immagine: vede 7', 'image: sees 7'),
+    )
+    for y, s, c in zip(ys, nomi, ('accent', 'force3', 'force2', 'force')):
+        it.append(scritta(306, y + 5, s, c, 14.5, a='start', parte='v'))
+    return dict(w=428, h=188, items=it)
+
+
+@fig
+def imbutodimappe(en):
+    # le mappe diventano più piccole e più numerose, poi un elenco di punteggi
+    it = []
+    strati = ((20, 88, 1, 'force'), (126, 62, 3, 'force2'), (232, 40, 5, 'force3'), (332, 24, 7, 'accent'))
+    for x, lato, quante, c in strati:
+        passo = 7
+        y = 100 - (lato + passo * (quante - 1)) / 2
+        for k in range(quante):
+            it.append(riquadro(x + passo * k, y + passo * k, lato, lato, c, r=3, parte='m'))
+    it += [
+        scritta(64, 184, T(en, 'toni', 'tones'), 'force', 14.5),
+        scritta(164, 184, T(en, 'bordi', 'edges'), 'force2', 14.5),
+        scritta(266, 184, T(en, 'pezzi', 'parts'), 'force3', 14.5),
+        scritta(366, 184, T(en, 'oggetti', 'objects'), 'accent', 14.5),
+        scritta(
+            30,
+            20,
+            T(en, 'il lato si riduce, le mappe aumentano', 'the side shrinks, the maps multiply'),
+            'muted',
+            14.5,
+            a='start',
+            parte='m',
+        ),
+    ]
+    return dict(w=420, h=196, items=it)

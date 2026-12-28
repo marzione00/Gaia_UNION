@@ -464,5 +464,9 @@
  "Un neurone, poi molti": "One neuron, then many",
  "Il conto all’indietro": "The computation backwards",
  "Addestrare una rete": "Training a network",
- "Andare in profondità": "Going deep"
+ "Andare in profondità": "Going deep",
+ "Una finestra che scorre": "A sliding window",
+ "Pesi condivisi": "Shared weights",
+ "Strati su strati": "Layers upon layers",
+ "Vedere per capire": "Seeing to understand"
 }
