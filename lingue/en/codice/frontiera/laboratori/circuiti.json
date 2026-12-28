@@ -56,10 +56,6 @@
  "Esecuzioni": "Runs",
  "Sfera di Bloch": "Bloch sphere",
  "Lo stesso circuito in Qiskit": "The same circuit in Qiskit",
- "H 0; CNOT 0 1": null,
- "H 0; CNOT 0 1; CNOT 1 2": null,
- "H 0; H 1; CZ 0 1; H 0; H 1; X 0; X 1; CZ 0 1; X 0; X 1; H 0; H 1": null,
- "X 0; X 2; H 0; CP(pi/2) 1 0; CP(pi/4) 2 0; H 1; CP(pi/2) 2 1; H 2; SWAP 0 2": null,
  "RX": null,
  "RY": null,
  "RZ": null,
@@ -80,7 +76,6 @@
  "CCX": null,
  "CNOT": null,
  "Toffoli": null,
- "X 3; H 0; H 1; H 2; H 3; CNOT 0 3; CNOT 2 3; H 0; H 1; H 2": null,
  "! e ": " and ",
  "porta": null,
  " qui": null,
@@ -92,5 +87,13 @@
  "px": null,
  "barra": null,
  " spenta": null,
- "vuoto": null
+ "vuoto": null,
+ "H 0": null,
+ "H 0; H 0": null,
+ "H 0; Z 0; H 0": null,
+ "H 1; CNOT 1 0": null,
+ "H 2; CNOT 2 1; CNOT 1 0": null,
+ "X 0; H 3; H 2; H 1; H 0; CNOT 3 0; CNOT 1 0; H 3; H 2; H 1": null,
+ "H 1; H 0; CZ 1 0; H 1; H 0; X 1; X 0; CZ 1 0; X 1; X 0; H 1; H 0": null,
+ "X 2; X 0; H 2; CP(pi/2) 1 2; CP(pi/4) 0 2; H 1; CP(pi/2) 0 1; H 0; SWAP 2 0": null
 }
