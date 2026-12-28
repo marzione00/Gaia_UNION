@@ -1,0 +1,304 @@
+unit: stima-di-fase-3
+titolo: Quando la fase cade fra due posti ¦ When the phase falls between two places
+sottotitolo: Le letture si addensano attorno al valore vero, e pochi qubit in più bastano a fidarsene ¦ The readings gather around the true value, and a few extra qubits are enough to trust them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un terzo di giro ¦ A third of a turn
+Una porta ha fase $\varphi=\tfrac13$. In base due è $0{,}010101\dots$, senza fine. Con tre qubit di controllo si possono leggere soltanto otto valori: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. Nessuno è $\tfrac13$. Che cosa esce?
+@ A gate has phase $\varphi=\tfrac13$. In base two it is $0.010101\dots$, without end. With three control qubits only eight values can be read: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. None is $\tfrac13$. What comes out?
+:::
+Nel $69\%$ dei casi $\tfrac38$, che è il valore più vicino, nel $17\%$ $\tfrac28$, dall'altra parte. Nel restante $14\%$ esce uno degli altri sei, anche lontano. Quasi tutte le fasi interessanti sono di questo tipo: l'energia di una molecola non ha nessuna ragione per essere una frazione con denominatore $2^t$.
+@ In $69\%$ of cases $\tfrac38$, which is the nearest value, in $17\%$ $\tfrac28$, on the other side. In the remaining $14\%$ one of the other six comes out, even a distant one. Almost all interesting phases are of this kind: the energy of a molecule has no reason to be a fraction with denominator $2^t$.
+Bisogna quindi sapere quanto spesso la lettura è buona, e che cosa fare perché lo sia quasi sempre.
+@ We must therefore know how often the reading is good, and what to do to make it so almost always.
+
+# idea
+::: idea Una nota fra due tasti ¦ A note between two keys
+Un cantante tiene una nota che sta fra due tasti del pianoforte. Un accordatore elettronico, che conosce soltanto i tasti, ne indica uno dei due: di solito il più vicino, qualche volta l'altro, di rado uno sbagliato di molto. Con uno strumento che divide ogni tasto in otto parti, un errore di qualche parte è ancora entro il tasto giusto.
+@ A singer holds a note that lies between two keys of the piano. An electronic tuner, which knows only the keys, points to one of the two: usually the nearer, sometimes the other, rarely one that is far off. With an instrument that divides each key into eight parts, an error of a few parts is still within the right key.
+:::
+È il rimedio che useremo: si leggono più cifre di quelle che servono, e poi si arrotonda. L'errore resta, e finisce nelle cifre che si buttano.
+@ This is the remedy we shall use: we read more digits than needed, and then round. The error is still there, and ends up in the digits thrown away.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'accordatore migliora ascoltando più a lungo la stessa nota. Qui ogni lettura chiude il conto, e per averne un'altra si riparte.
+@ The tuner improves by listening longer to the same note. Here each reading closes the account, and for another one we start again.
+- I tasti hanno un primo e un ultimo. Le fasi stanno su un cerchio: $0$ e $\tfrac78$ sono vicini, e una fase di $0{,}99$ può dare la lettura $0$.
+@ Keys have a first and a last. Phases lie on a circle: $0$ and $\tfrac78$ are neighbours, and a phase of $0.99$ can give the reading $0$.
+
+# esperimento
+Nel laboratorio si scelgono la fase e il numero di qubit di controllo. La linea tratteggiata è la fase vera, le colonne sono le probabilità delle letture.
+@ In the laboratory the phase and the number of control qubits are chosen. The dashed line is the true phase, the columns are the probabilities of the readings.
+::: previsione Il caso peggiore ¦ The worst case
+Per quale fase, con quattro qubit di controllo, la lettura più probabile ha la probabilità più bassa?
+@ For which phase, with four control qubits, does the most likely reading have the lowest probability?
+( ) Una fase vicinissima a un valore leggibile.
+@ A phase very close to a readable value.
+(x) Una fase esattamente a metà fra due valori leggibili.
+@ A phase exactly halfway between two readable values.
+( ) La fase $\tfrac12$.
+@ The phase $\tfrac12$.
+( ) È la stessa per tutte le fasi.
+@ It is the same for all phases.
+>>> esito
+A metà strada i due valori vicini si dividono la probabilità alla pari, circa $40{,}5\%$ ciascuno. Insieme fanno l'$81\%$. Il resto si disperde su tutte le altre letture, che diventano più rare allontanandosi.
+@ Halfway the two nearby values share the probability equally, about $40.5\%$ each. Together they make $81\%$. The rest is scattered over all the other readings, which become rarer further away.
+:::
+::: laboratorio fase
+{"vista":"picco","qubit":4,"fase":0.34}
+---
+Muovi la fase da $0{,}3125$ a $0{,}375$, cioè da un posto al successivo, e segui le due colonne più alte. Poi fissa $\varphi=0{,}34$ e aumenta i qubit: le colonne lontane scompaiono o si avvicinano soltanto alla linea? Che cosa accade con $\varphi=0{,}99$?
+@ Move the phase from $0.3125$ to $0.375$, that is from one place to the next, and follow the two highest columns. Then fix $\varphi=0.34$ and increase the qubits: do the distant columns disappear, or do they only get closer to the line? What happens with $\varphi=0.99$?
+:::
+Aumentando i qubit la forma del gruppo di colonne resta quasi la stessa, contata in posti. A restringersi è la larghezza di un posto, e con essa l'errore sulla fase.
+@ By increasing the qubits the shape of the group of columns stays almost the same, counted in places. What shrinks is the width of a place, and with it the error on the phase.
+
+# formalismo
+I controlli arrivano alla trasformata inversa nello stato $\tfrac1{\sqrt N}\sum_je^{2\pi i\,j\varphi}\ket j$, con $N=2^t$. L'ampiezza della lettura $y$ è la media di $N$ lancette, ciascuna avanzata di $\varphi-\tfrac yN$ rispetto alla precedente. Chiamiamo $\delta=N\varphi-y$ la distanza fra la fase e la lettura, misurata in posti.
+@ The controls arrive at the inverse transform in the state $\tfrac1{\sqrt N}\sum_je^{2\pi i\,j\varphi}\ket j$, with $N=2^t$. The amplitude of the reading $y$ is the average of $N$ hands, each advanced by $\varphi-\tfrac yN$ with respect to the previous one. We call $\delta=N\varphi-y$ the distance between the phase and the reading, measured in places.
+::: lettura La probabilità di una lettura ¦ The probability of a reading
+{{fig:duepostivicini}}
+---
+$$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{\delta=N\varphi-y}$$
+[f] $\delta$ : quanti posti separano la lettura dalla fase vera
+@ how many places separate the reading from the true phase
+[v] $|\delta|\le1$ : ⟦i due posti vicini¦the two neighbouring places⟧: insieme almeno l'$81\%$
+@ together at least $81\%$
+[r] $|\delta|>1$ : ⟦le code¦the tails⟧: scendono come $\tfrac1{\delta^2}$
+@ they fall as $\tfrac1{\delta^2}$
+:::
+Se la fase è un valore leggibile, $\delta$ è zero per quella lettura e un numero intero per tutte le altre: la prima esce con certezza, come nella [lezione precedente](unit:stima-di-fase-2).
+@ If the phase is a readable value, $\delta$ is zero for that reading and an integer for all the others: the first comes out with certainty, as in the [previous lesson](unit:stima-di-fase-2).
+::: legge Quanto spesso la lettura è buona ¦ How often the reading is good
+Il valore leggibile più vicino a $\varphi$ esce con probabilità almeno $\tfrac4{\pi^2}\approx40{,}5\%$. Uno dei due che racchiudono $\varphi$ esce con probabilità almeno $\tfrac8{\pi^2}\approx81\%$.
+@ The readable value nearest to $\varphi$ comes out with probability at least $\tfrac4{\pi^2}\approx40.5\%$. One of the two that enclose $\varphi$ comes out with probability at least $\tfrac8{\pi^2}\approx81\%$.
+:::
+**Qualche qubit in più.** Vogliamo $m$ cifre binarie, cioè un errore minore di $\tfrac1{2^m}$. Con $t=m+e$ controlli ogni posto è largo $\tfrac1{2^t}$, e si può sbagliare di $2^e$ posti restando entro l'errore voluto. Le code scendono abbastanza in fretta perché bastino pochi $e$.
+@ **A few extra qubits.** We want $m$ binary digits, that is an error smaller than $\tfrac1{2^m}$. With $t=m+e$ controls each place is $\tfrac1{2^t}$ wide, and one can be wrong by $2^e$ places while staying within the desired error. The tails fall fast enough for a few $e$ to suffice.
+::: legge Cifre sicure ¦ Safe digits
+Per avere $m$ cifre con probabilità di sbagliare al più $\varepsilon$ bastano
+@ To have $m$ digits with probability of error at most $\varepsilon$ it is enough to have
+= $$t=m+\Bigl\lceil\log_2\Bigl(2+\frac1{2\varepsilon}\Bigr)\Bigr\rceil$$
+qubit di controllo: tre in più per un rischio del $10\%$, sei per l'$1\%$, nove per l'uno per mille.
+@ control qubits: three more for a risk of $10\%$, six for $1\%$, nine for one in a thousand.
+:::
+Ogni qubit in più raddoppia però gli usi della porta. Esiste una strada più economica: ripetere una stima corta e prendere la **mediana**. Se ogni lettura è buona l'$81\%$ delle volte, la mediana di molte sbaglia soltanto quando più della metà sono cattive, e questo diventa rarissimo in fretta.
+@ Each extra qubit, however, doubles the uses of the gate. There is a cheaper road: repeating a short estimation and taking the **median**. If each reading is good $81\%$ of the time, the median of many errs only when more than half are bad, and this quickly becomes very rare.
+**Con un controllo solo.** Leggendo una cifra alla volta si ottengono esattamente le stesse probabilità, perché le due versioni del circuito differiscono soltanto nel momento in cui si misura.
+@ **With a single control.** Reading one digit at a time gives exactly the same probabilities, because the two versions of the circuit differ only in the moment of measurement.
+::: approfondimento Smorzare le code ¦ Damping the tails
+Le code nascono dai bordi: la somma sulle lancette comincia e finisce di colpo, come una nota attaccata e troncata. Chi analizza i suoni conosce il rimedio: far crescere e calare il volume con dolcezza. Qui vuol dire preparare i controlli in uno stato con ampiezze più grandi al centro del registro e quasi nulle ai bordi, invece che tutte uguali. Le letture lontane diventano rarissime, a prezzo di un picco un poco più largo. Le stime più accurate dei costi per la chimica usano questa variante.
+@ The tails arise from the edges: the sum over the hands starts and ends abruptly, like a note struck and cut off. Whoever analyses sounds knows the remedy: letting the volume rise and fall gently. Here it means preparing the controls in a state with larger amplitudes in the middle of the register and almost null at the edges, instead of all equal. Distant readings become very rare, at the price of a slightly wider peak. The most accurate cost estimates for chemistry use this variant.
+:::
+
+# dimostrazione
+**La formula.** L'ampiezza è $\tfrac1N\sum_{j=0}^{N-1}e^{2\pi i\,j\delta/N}$. È una somma geometrica, e vale $\tfrac1N\cdot\dfrac{e^{2\pi i\delta}-1}{e^{2\pi i\delta/N}-1}$. Poiché $|e^{i\alpha}-1|=2\bigl|\sin\tfrac\alpha2\bigr|$, il modulo è $\dfrac{|\sin\pi\delta|}{N|\sin(\pi\delta/N)|}$. $\square$
+@ **The formula.** The amplitude is $\tfrac1N\sum_{j=0}^{N-1}e^{2\pi i\,j\delta/N}$. It is a geometric sum, and equals $\tfrac1N\cdot\dfrac{e^{2\pi i\delta}-1}{e^{2\pi i\delta/N}-1}$. Since $|e^{i\alpha}-1|=2\bigl|\sin\tfrac\alpha2\bigr|$, the modulus is $\dfrac{|\sin\pi\delta|}{N|\sin(\pi\delta/N)|}$. $\square$
+**Il valore più vicino.** Ha $|\delta|\le\tfrac12$. Usando $\sin x\le x$ al denominatore il modulo è almeno $\tfrac{\sin\pi\delta}{\pi\delta}$, che decresce al crescere di $|\delta|$ e per $\tfrac12$ vale $\tfrac2\pi$. Il quadrato è $\tfrac4{\pi^2}$. Per i due valori che racchiudono $\varphi$ le distanze sono $\delta$ e $1-\delta$: la somma dei quadrati è minima quando sono uguali, e lì vale $\tfrac8{\pi^2}$. $\square$
+@ **The nearest value.** It has $|\delta|\le\tfrac12$. Using $\sin x\le x$ in the denominator the modulus is at least $\tfrac{\sin\pi\delta}{\pi\delta}$, which decreases as $|\delta|$ grows and for $\tfrac12$ equals $\tfrac2\pi$. The square is $\tfrac4{\pi^2}$. For the two values that enclose $\varphi$ the distances are $\delta$ and $1-\delta$: the sum of the squares is smallest when they are equal, and there it is $\tfrac8{\pi^2}$. $\square$
+**Le code.** Per $|\delta|\le\tfrac N2$ si ha $\sin(\pi|\delta|/N)\ge\tfrac{2|\delta|}N$, e quindi $P(y)\le\tfrac1{4\delta^2}$. Le letture che distano più di $k$ posti hanno, dalle due parti, $|\delta|>k,k+1,\dots$ La loro probabilità totale è al più
+@ **The tails.** For $|\delta|\le\tfrac N2$ we have $\sin(\pi|\delta|/N)\ge\tfrac{2|\delta|}N$, and so $P(y)\le\tfrac1{4\delta^2}$. The readings more than $k$ places away have, on the two sides, $|\delta|>k,k+1,\dots$ Their total probability is at most
+= $$2\sum_{l=k}^\infty\frac1{4l^2}\le\frac12\int_{k-1}^\infty\frac{dl}{l^2}=\frac1{2(k-1)}.$$
+Con $k=2^e-1$ si ottiene $\tfrac1{2(2^e-2)}\le\varepsilon$ quando $2^e\ge2+\tfrac1{2\varepsilon}$. $\square$
+@ With $k=2^e-1$ we get $\tfrac1{2(2^e-2)}\le\varepsilon$ when $2^e\ge2+\tfrac1{2\varepsilon}$. $\square$
+
+# esempi
+::: esempio Un terzo con tre qubit ¦ A third with three qubits
+$\varphi=\tfrac13$, $t=3$. Calcola la probabilità di leggere $3$ e quella di leggere $2$.
+@ $\varphi=\tfrac13$, $t=3$. Compute the probability of reading $3$ and that of reading $2$.
+**Le distanze.** $8\varphi=\tfrac83\approx2{,}667$: $\delta=-\tfrac13$ per $3$, $\delta=\tfrac23$ per $2$. In entrambi i casi $\sin^2\pi\delta=\tfrac34$.
+@ **The distances.** $8\varphi=\tfrac83\approx2.667$: $\delta=-\tfrac13$ for $3$, $\delta=\tfrac23$ for $2$. In both cases $\sin^2\pi\delta=\tfrac34$.
+**Le probabilità.** $\dfrac{0{,}75}{64\sin^27{,}5°}\approx0{,}688$ e $\dfrac{0{,}75}{64\sin^215°}\approx0{,}175$.
+@ **The probabilities.** $\dfrac{0.75}{64\sin^27.5°}\approx0.688$ and $\dfrac{0.75}{64\sin^215°}\approx0.175$.
+**La lettura.** Insieme fanno l'$86\%$, sopra il minimo dell'$81\%$, perché la fase è più vicina a uno dei due.
+@ **The reading.** Together they make $86\%$, above the minimum of $81\%$, because the phase is closer to one of the two.
+:::
+::: esempio Dieci cifre affidabili ¦ Ten reliable digits
+Vuoi dieci cifre binarie con un rischio dell'$1\%$. Quanti controlli e quanti usi della porta?
+@ You want ten binary digits with a risk of $1\%$. How many controls and how many uses of the gate?
+**I controlli.** $2+\tfrac1{0{,}02}=52$, e $\log_252\approx5{,}7$: sei in più, $t=16$.
+@ **The controls.** $2+\tfrac1{0.02}=52$, and $\log_252\approx5.7$: six more, $t=16$.
+**Gli usi.** $2^{16}-1=65\,535$, contro i $1023$ di una stima con dieci controlli.
+@ **The uses.** $2^{16}-1=65\,535$, against the $1023$ of an estimation with ten controls.
+**Un'altra strada.** Undici controlli costano $2047$ usi. Una lettura cade in uno dei due posti attorno alla fase almeno l'$81\%$ delle volte, e in quel caso l'errore è sotto $\tfrac1{2^{11}}$. La mediana di $15$ letture sbaglia al più nello $0{,}3\%$ dei casi, con $15\cdot2047=30\,705$ usi: meno della metà, e su circuiti $32$ volte più corti.
+@ **Another road.** Eleven controls cost $2047$ uses. A reading falls in one of the two places around the phase at least $81\%$ of the time, and in that case the error is below $\tfrac1{2^{11}}$. The median of $15$ readings errs in at most $0.3\%$ of cases, with $15\cdot2047=30\,705$ uses: less than half, and on circuits $32$ times shorter.
+:::
+::: esempio Vicino al giro intero ¦ Close to the full turn
+$\varphi=0{,}98$ e $t=4$. Quali letture escono più spesso? Quale media aritmetica darebbero?
+@ $\varphi=0.98$ and $t=4$. Which readings come out most often? What arithmetic mean would they give?
+**I posti.** $16\varphi=15{,}68$: i vicini sono $15$ e $16$, cioè $0$. Il più vicino è $0$.
+@ **The places.** $16\varphi=15.68$: the neighbours are $15$ and $16$, that is $0$. The nearest is $0$.
+**L'inganno.** Letture come $0,0,15,0,15$ hanno media $6$, cioè una fase $0{,}375$, che è assurda.
+@ **The deception.** Readings such as $0,0,15,0,15$ have mean $6$, that is a phase $0.375$, which is absurd.
+**Il rimedio.** Su un cerchio si sommano le lancette: la direzione della somma di $e^{2\pi iy/16}$ è la stima giusta.
+@ **The remedy.** On a circle we add the hands: the direction of the sum of the $e^{2\pi iy/16}$ is the right estimate.
+:::
+```python Letture attorno alla fase, qubit in più, mediana ¦ Readings around the phase, extra qubits, median
+from math import comb, pi, sin
+
+def ⟦quota¦share⟧(t, ⟦fase¦phase⟧, y):
+    N = 2**t
+    d = (⟦fase¦phase⟧ - y / N) % 1
+    s = sin(pi * d)
+    return 1.0 if abs(s) < 1e-12 else (sin(pi * d * N) / (N * s)) ** 2
+
+def ⟦lontano¦far⟧(a, b):
+    d = (a - b) % 1
+    return min(d, 1 - d)
+
+print("⟦un terzo, tre qubit:¦a third, three qubits:⟧", " ".join(f"{⟦quota¦share⟧(3, 1 / 3, y):.3f}" for y in range(8)))
+
+m = 4                                              # ⟦cifre volute¦digits wanted⟧
+print("⟦qubit in più, rischio nel caso peggiore, limite¦extra qubits, worst-case risk, bound⟧")
+for e in range(6):
+    t, ⟦peggio¦worst⟧ = m + e, 0
+    for k in range(200):
+        f = (5 + k / 200) / 2**m
+        ⟦fuori¦outside⟧ = sum(⟦quota¦share⟧(t, f, y) for y in range(2**t) if ⟦lontano¦far⟧(y / 2**t, f) >= 2**-m)
+        ⟦peggio¦worst⟧ = max(⟦peggio¦worst⟧, ⟦fuori¦outside⟧)
+    ⟦limite¦bound⟧ = f"{1 / (2 * (2**e - 2)):.3f}" if e > 1 else "  -"
+    print(f"{e:6} {⟦peggio¦worst⟧:.4f}   {⟦limite¦bound⟧}")
+
+for n in (1, 5, 15, 25):
+    ⟦sbaglia¦fails⟧ = sum(comb(n, k) * 0.19**k * 0.81 ** (n - k) for k in range((n + 1) // 2, n + 1))
+    print(f"⟦mediana di¦median of⟧ {n:2} ⟦letture: sbaglia al più nel¦readings: errs in at most⟧ {100 * ⟦sbaglia¦fails⟧:.3f}%")
+>>> uscita
+⟦un terzo, tre qubit: 0.016 0.032 0.175 0.688 0.047 0.019 0.013 0.012¦a third, three qubits: 0.016 0.032 0.175 0.688 0.047 0.019 0.013 0.012⟧
+⟦qubit in più, rischio nel caso peggiore, limite¦extra qubits, worst-case risk, bound⟧
+     0 0.1868     -
+     1 0.0981     -
+     2 0.0497   0.250
+     3 0.0249   0.083
+     4 0.0124   0.036
+     5 0.0062   0.017
+⟦mediana di  1 letture: sbaglia al più nel 19.000%¦median of  1 readings: errs in at most 19.000%⟧
+⟦mediana di  5 letture: sbaglia al più nel 5.053%¦median of  5 readings: errs in at most 5.053%⟧
+⟦mediana di 15 letture: sbaglia al più nel 0.303%¦median of 15 readings: errs in at most 0.303%⟧
+⟦mediana di 25 letture: sbaglia al più nel 0.022%¦median of 25 readings: errs in at most 0.022%⟧
+```
+Il rischio vero è circa tre volte più piccolo del limite. Aggiungere un qubit lo dimezza e raddoppia le porte; aggiungere letture lo riduce molto più in fretta.
+@ The true risk is about three times smaller than the bound. Adding a qubit halves it and doubles the gates; adding readings reduces it much faster.
+
+# errori
+::: errore Prendere una sola lettura per buona ¦ Taking a single reading as good
+Una lettura su cinque può cadere fuori dai due posti vicini, e qualche volta molto lontano. Servono qubit in più, oppure più letture.
+@ One reading in five can fall outside the two neighbouring places, and sometimes very far. Extra qubits are needed, or more readings.
+:::
+::: errore Fare la media delle letture ¦ Averaging the readings
+Una sola lettura lontana sposta la media di molto, e vicino allo zero la media perde ogni senso. La mediana, o la somma delle lancette, resiste.
+@ A single distant reading moves the average a lot, and near zero the average loses all meaning. The median, or the sum of the hands, holds.
+:::
+::: errore Credere che le cifre in più siano precise ¦ Believing that the extra digits are precise
+I qubit aggiunti servono a proteggere le prime $m$ cifre. Le ultime $e$ sono quelle in cui si accumula l'errore, e vanno buttate.
+@ The added qubits serve to protect the first $m$ digits. The last $e$ are those in which the error accumulates, and must be thrown away.
+:::
+
+# esercizi
+::: esercizio Quale lettura ¦ Which reading [base]
+$\varphi=0{,}3$ e $t=4$. Quale lettura è la più probabile? Quanto dista dalla fase vera?
+@ $\varphi=0.3$ and $t=4$. Which reading is the most likely? How far is it from the true phase?
+>>> soluzione
+**Il posto.** $16\cdot0{,}3=4{,}8$: la lettura $5$.
+@ **The place.** $16\cdot0.3=4.8$: the reading $5$.
+---
+**La distanza.** $\tfrac5{16}=0{,}3125$: l'errore è $0{,}0125$, un quinto di posto.
+@ **The distance.** $\tfrac5{16}=0.3125$: the error is $0.0125$, a fifth of a place.
+:::
+::: esercizio Contare i controlli ¦ Counting the controls [base]
+Quanti qubit di controllo servono per otto cifre con rischio del $5\%$? E con rischio dell'uno per mille?
+@ How many control qubits are needed for eight digits with a risk of $5\%$? And with a risk of one in a thousand?
+>>> soluzione
+**Cinque per cento.** $2+\tfrac1{0{,}1}=12$, $\log_212\approx3{,}6$: quattro in più, $t=12$.
+@ **Five per cent.** $2+\tfrac1{0.1}=12$, $\log_212\approx3.6$: four more, $t=12$.
+---
+**Uno per mille.** $2+500=502$, $\log_2502\approx8{,}97$: nove in più, $t=17$.
+@ **One in a thousand.** $2+500=502$, $\log_2502\approx8.97$: nine more, $t=17$.
+:::
+::: esercizio A metà strada ¦ Halfway [medio]
+Per $t$ grande e una fase esattamente a metà fra due posti, calcola la probabilità dei due posti a distanza $\tfrac32$ e quella dei due a distanza $\tfrac52$. Quanto resta fuori?
+@ For large $t$ and a phase exactly halfway between two places, compute the probability of the two places at distance $\tfrac32$ and that of the two at distance $\tfrac52$. How much is left out?
+>>> soluzione
+**La formula.** Per $N$ grande $P=\bigl(\tfrac{\sin\pi\delta}{\pi\delta}\bigr)^2$, e a metà strada $\sin^2\pi\delta=1$: $P=\tfrac1{\pi^2\delta^2}$.
+@ **The formula.** For large $N$ $P=\bigl(\tfrac{\sin\pi\delta}{\pi\delta}\bigr)^2$, and halfway $\sin^2\pi\delta=1$: $P=\tfrac1{\pi^2\delta^2}$.
+---
+**I valori.** Distanza $\tfrac12$: $40{,}5\%$ ciascuno. Distanza $\tfrac32$: $\tfrac4{9\pi^2}\approx4{,}5\%$. Distanza $\tfrac52$: $\tfrac4{25\pi^2}\approx1{,}6\%$.
+@ **The values.** Distance $\tfrac12$: $40.5\%$ each. Distance $\tfrac32$: $\tfrac4{9\pi^2}\approx4.5\%$. Distance $\tfrac52$: $\tfrac4{25\pi^2}\approx1.6\%$.
+---
+**Il resto.** $81{,}1+9{,}0+3{,}2=93{,}3$: fuori resta il $6{,}7\%$. Le code calano, e lentamente.
+@ **The rest.** $81.1+9.0+3.2=93.3$: $6.7\%$ is left out. The tails fall, and slowly.
+:::
+::: esercizio Due livelli da distinguere ¦ Two levels to tell apart [medio]
+Due fasi differiscono di $0{,}003$ giri. Quanti controlli servono perché distino almeno quattro posti? Quante volte agisce la porta?
+@ Two phases differ by $0.003$ turns. How many controls are needed for them to be at least four places apart? How many times does the gate act?
+>>> soluzione
+**I posti.** $0{,}003\cdot2^t\ge4$ chiede $2^t\ge1333$: $t=11$, con $2048$ posti, e distanza $6{,}1$.
+@ **The places.** $0.003\cdot2^t\ge4$ requires $2^t\ge1333$: $t=11$, with $2048$ places, and distance $6.1$.
+---
+**Gli usi.** $2047$. È dell'ordine di $\tfrac1{0{,}003}\approx333$, moltiplicato per la sicurezza voluta.
+@ **The uses.** $2047$. It is of the order of $\tfrac1{0.003}\approx333$, multiplied by the safety desired.
+:::
+::: esercizio La mediana sbaglia di rado ¦ The median rarely errs [avanzato]
+Ogni lettura è buona con probabilità $p>\tfrac12$. Dimostra che la mediana di $n$ letture, $n$ dispari, è buona se lo sono più della metà, e che la probabilità del contrario è al più $\bigl(4p(1-p)\bigr)^{n/2}$.
+@ Each reading is good with probability $p>\tfrac12$. Prove that the median of $n$ readings, $n$ odd, is good if more than half are, and that the probability of the contrary is at most $\bigl(4p(1-p)\bigr)^{n/2}$.
+>>> soluzione
+**La mediana.** Le letture buone stanno in un intervallo attorno alla fase. Se sono più della metà, a sinistra dell'intervallo ce ne sono meno di metà, e così a destra: quella di mezzo cade dentro.
+@ **The median.** The good readings lie in an interval around the phase. If they are more than half, to the left of the interval there are fewer than half, and so to the right: the middle one falls inside.
+---
+**Una successione cattiva.** Una successione con $k\ge\tfrac n2$ letture cattive ha probabilità $(1-p)^kp^{n-k}\le\bigl(p(1-p)\bigr)^{n/2}$, perché $1-p<p$ e aumentare $k$ la fa scendere.
+@ **A bad sequence.** A sequence with $k\ge\tfrac n2$ bad readings has probability $(1-p)^kp^{n-k}\le\bigl(p(1-p)\bigr)^{n/2}$, because $1-p<p$ and increasing $k$ makes it fall.
+---
+**Il totale.** Le successioni sono al più $2^n$: la somma è al più $2^n\bigl(p(1-p)\bigr)^{n/2}=\bigl(4p(1-p)\bigr)^{n/2}$. Con $p=0{,}81$ ogni coppia di letture moltiplica il rischio per $0{,}62$. $\square$
+@ **The total.** The sequences are at most $2^n$: the sum is at most $2^n\bigl(p(1-p)\bigr)^{n/2}=\bigl(4p(1-p)\bigr)^{n/2}$. With $p=0.81$ each pair of readings multiplies the risk by $0.62$. $\square$
+:::
+
+# domande
+::: domanda Perché la lettura è incerta ¦ Why the reading is uncertain
+La porta è perfetta e la fase è $\tfrac13$. Da dove viene l'incertezza della lettura?
+@ The gate is perfect and the phase is $\tfrac13$. Where does the uncertainty of the reading come from?
+( ) Dagli errori di arrotondamento della macchina. | La macchina è perfetta, e nessuno arrotonda.
+@ From the rounding errors of the machine. | The machine is perfect, and nobody rounds.
+(x) Dal fatto che lo stato dei controlli sta fra due configurazioni leggibili. | La trasformata inversa lo porta in una sovrapposizione di letture vicine.
+@ From the fact that the state of the controls lies between two readable configurations. | The inverse transform takes it to a superposition of nearby readings.
+( ) Dal bersaglio, che cambia durante il calcolo. | Lo stato proprio resta identico.
+@ From the target, which changes during the computation. | The eigenstate stays identical.
+:::
+::: domanda A che servono i qubit in più ¦ What the extra qubits are for
+Vuoi dieci cifre e usi quattordici controlli. Che cosa fai delle ultime quattro?
+@ You want ten digits and use fourteen controls. What do you do with the last four?
+( ) Le tengo: danno una precisione maggiore. | Sono le cifre in cui cade l'errore.
+@ I keep them: they give greater precision. | They are the digits in which the error falls.
+( ) Le uso per correggere le prime con un codice. | Nessun codice: basta arrotondare.
+@ I use them to correct the first ones with a code. | No code: rounding is enough.
+(x) Le butto dopo aver arrotondato. | Servivano ad assorbire le letture vicine a quella giusta.
+@ I throw them away after rounding. | They served to absorb the readings close to the right one.
+:::
+::: domanda La forma del picco ¦ The shape of the peak
+Passi da $t$ a $t+1$ controlli. Come cambia la probabilità di cadere in uno dei due posti che racchiudono la fase?
+@ You go from $t$ to $t+1$ controls. How does the probability of falling in one of the two places that enclose the phase change?
+(x) Resta fra l'$81\%$ e il $100\%$, e i posti sono larghi la metà. | La precisione raddoppia, la sicurezza no.
+@ It stays between $81\%$ and $100\%$, and the places are half as wide. | The precision doubles, the safety does not.
+( ) Raddoppia. | Una probabilità già sopra l'$81\%$ non può raddoppiare.
+@ It doubles. | A probability already above $81\%$ cannot double.
+( ) Si dimezza, perché le letture possibili sono il doppio. | Le letture si addensano comunque attorno alla fase.
+@ It is halved, because the possible readings are twice as many. | The readings gather around the phase anyway.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Se la fase ha infinite cifre, le letture si addensano attorno al valore vero: almeno $40{,}5\%$ sul posto più vicino, $81\%$ sui due vicini.
+@ If the phase has infinitely many digits, the readings gather around the true value: at least $40.5\%$ on the nearest place, $81\%$ on the two neighbours.
+- Le code scendono come $\tfrac1{\delta^2}$.
+@ The tails fall as $\tfrac1{\delta^2}$.
+- Con $\lceil\log_2(2+\tfrac1{2\varepsilon})\rceil$ controlli in più il rischio scende a $\varepsilon$.
+@ With $\lceil\log_2(2+\tfrac1{2\varepsilon})\rceil$ more controls the risk falls to $\varepsilon$.
+- La mediana di più letture corte costa meno di una lettura lunga.
+@ The median of several short readings costs less than one long reading.
+:::
+**Prima di questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2); [Periodi, spostamenti, somme](unit:trasformata-di-fourier-quantistica-4).
+@ **Before this lesson**: [Binary digits of a phase](unit:stima-di-fase-2); [Periods, shifts, sums](unit:trasformata-di-fourier-quantistica-4).
+**Dopo questa lezione**: [Energie, orologi, conteggi](unit:stima-di-fase-4).
+@ **After this lesson**: [Energies, clocks, counts](unit:stima-di-fase-4).
+**Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998; R. Babbush e altri, «Encoding electronic spectra in quantum circuits with linear T complexity», 2018.
+@ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.2.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998; R. Babbush and others, “Encoding electronic spectra in quantum circuits with linear T complexity”, 2018.
