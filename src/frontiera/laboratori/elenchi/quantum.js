@@ -183,5 +183,44 @@ export const QUANTUM = {
             ['La chiave', 'algoritmo-di-shor-4']
         ],
         apri: () => import('../periodo.js')
+    },
+    miscele: {
+        nome: 'Miscele',
+        galassia: 'quantum',
+        stazione: 'matrici-densita-e-canali',
+        testo: 'Mescola due stati in un punto solo, guarda la metà di una coppia mentre l’altro sceglie come misurare, schiaccia la sfera con un rumore, fai ritrovare le lancette con un’eco.',
+        banco: [
+            ['La ricetta', 'matrici-densita-e-canali-1'],
+            ['La metà', 'matrici-densita-e-canali-2'],
+            ['La palla', 'matrici-densita-e-canali-3'],
+            ['I tempi', 'matrici-densita-e-canali-4']
+        ],
+        apri: () => import('../miscele.js')
+    },
+    macchine: {
+        nome: 'Macchine',
+        galassia: 'quantum',
+        stazione: 'piattaforme-fisiche',
+        testo: 'Confronta un salto di energia con il calore, costruisci un atomo artificiale, avvicina due atomi finché si bloccano, conta gli errori di un circuito intero.',
+        banco: [
+            ['Il freddo', 'piattaforme-fisiche-1'],
+            ['Il transmon', 'piattaforme-fisiche-2'],
+            ['Il blocco', 'piattaforme-fisiche-3'],
+            ['Il conto', 'piattaforme-fisiche-4']
+        ],
+        apri: () => import('../macchine.js')
+    },
+    sindromi: {
+        nome: 'Sindromi',
+        galassia: 'quantum',
+        stazione: 'correzione-degli-errori',
+        testo: 'Colpisci i qubit di un codice e leggi le sue domande: tre copie, i nove di Shor, i sette di Steane, una superficie intera con il suo decodificatore.',
+        banco: [
+            ['Tre qubit', 'correzione-degli-errori-1'],
+            ['Nove qubit', 'correzione-degli-errori-2'],
+            ['Sette qubit', 'correzione-degli-errori-3'],
+            ['La superficie', 'correzione-degli-errori-4']
+        ],
+        apri: () => import('../sindromi.js')
     }
 };
