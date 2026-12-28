@@ -167,7 +167,7 @@ def ⟦contrasto¦contrast⟧(t, ⟦eco¦echo⟧, ⟦deriva¦drift⟧=0.0):
         else:
             ⟦fase¦phase⟧ = d * t + v * t * t / 2
         ⟦totale¦total⟧ += cos(⟦fase¦phase⟧)
-    return exp(-t / T2) * ⟦totale¦total⟧ / len(⟦scarti¦deviations⟧) + 1e-9
+    return exp(-t / T2) * abs(⟦totale¦total⟧) / len(⟦scarti¦deviations⟧)
 
 print("⟦   t   senza eco   con eco   eco e deriva¦   t   no echo     echo      echo and drift⟧")
 for t in (2, 5, 10, 20, 40):
@@ -183,7 +183,7 @@ print(f"⟦dispersione: ¦spread: ⟧{1000 * ⟦sigma¦sigma⟧ / (2 * pi):.0f} 
    5     0.355      0.945       0.945
   10     0.018      0.894       0.889
   20     0.000      0.799       0.735
-  40    -0.000      0.638       0.076
+  40     0.000      0.638       0.076
 ⟦T_phi = 258 microsecondi¦T_phi = 258 microseconds⟧
 ⟦porta: 1 - F = 1.55e-04¦gate: 1 - F = 1.55e-04⟧
 ⟦attesa: 1 - F = 3.09e-03¦wait: 1 - F = 3.09e-03⟧

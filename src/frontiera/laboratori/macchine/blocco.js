@@ -79,7 +79,7 @@ export function apri(q) {
                         ? 'Bloccati: se ne eccita uno solo, e nessuno sa quale. È uno stato intrecciato.'
                         : insieme > 0.9
                           ? 'Troppo lontani: ognuno risponde al laser per conto suo.'
-                          : 'Una via di mezzo: l’attrazione disturba il secondo atomo senza fermarlo, e una porta fatta così sbaglia.'
+                          : 'Una via di mezzo: la repulsione disturba il secondo atomo senza fermarlo, e una porta fatta così sbaglia.'
             };
         },
         riparti() {

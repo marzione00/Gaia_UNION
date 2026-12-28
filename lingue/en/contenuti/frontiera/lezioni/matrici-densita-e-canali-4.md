@@ -163,7 +163,7 @@ def contrast(t, echo, drift=0.0):
         else:
             phase = d * t + v * t * t / 2
         total += cos(phase)
-    return exp(-t / T2) * total / len(deviations) + 1e-9
+    return exp(-t / T2) * abs(total) / len(deviations)
 
 print("   t   no echo     echo      echo and drift")
 for t in (2, 5, 10, 20, 40):
@@ -179,7 +179,7 @@ print(f"spread: {1000 * sigma / (2 * pi):.0f} kHz")
    5     0.355      0.945       0.945
   10     0.018      0.894       0.889
   20     0.000      0.799       0.735
-  40    -0.000      0.638       0.076
+  40     0.000      0.638       0.076
 T_phi = 258 microseconds
 gate: 1 - F = 1.55e-04
 wait: 1 - F = 3.09e-03

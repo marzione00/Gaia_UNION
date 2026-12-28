@@ -163,7 +163,7 @@ def contrasto(t, eco, deriva=0.0):
         else:
             fase = d * t + v * t * t / 2
         totale += cos(fase)
-    return exp(-t / T2) * totale / len(scarti) + 1e-9
+    return exp(-t / T2) * abs(totale) / len(scarti)
 
 print("   t   senza eco   con eco   eco e deriva")
 for t in (2, 5, 10, 20, 40):
@@ -179,7 +179,7 @@ print(f"dispersione: {1000 * sigma / (2 * pi):.0f} kHz")
    5     0.355      0.945       0.945
   10     0.018      0.894       0.889
   20     0.000      0.799       0.735
-  40    -0.000      0.638       0.076
+  40     0.000      0.638       0.076
 T_phi = 258 microsecondi
 porta: 1 - F = 1.55e-04
 attesa: 1 - F = 3.09e-03

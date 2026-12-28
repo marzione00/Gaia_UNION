@@ -76,7 +76,7 @@ export function impulso(durata, anarmonia, passi = Math.max(400, Math.ceil(durat
     return [0, 2, 4].map(j => y[j] ** 2 + y[j + 1] ** 2);
 }
 
-/** Atomi di rubidio nel livello 70S: l'attrazione vale C6/r⁶, con r in micrometri e l'energia in megahertz. */
+/** Atomi di rubidio nel livello 70S: la repulsione vale C6/r⁶, con r in micrometri e l'energia in megahertz. */
 export const C6 = 862690;
 /** Fin dove un atomo eccitato impedisce all'altro di eccitarsi, con il laser di forza `omega` megahertz. */
 export const raggioBlocco = omega => (C6 / omega) ** (1 / 6);
@@ -85,7 +85,7 @@ export const raggioBlocco = omega => (C6 / omega) ** (1 / 6);
 export function coppiaAtomi(distanza, omega) {
     const V = C6 / distanza ** 6,
         g = omega * Math.SQRT1_2,
-        // oltre un certo valore l'attrazione è un muro, e il numero esatto conta poco
+        // oltre un certo valore la repulsione è un muro, e il numero esatto conta poco
         muro = Math.min(V, omega * 1e5),
         modi = assiDi([
             [0, g, 0],
