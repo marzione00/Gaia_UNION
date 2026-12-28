@@ -32,7 +32,7 @@ export function fondi(testo, giri) {
     }
     return fusioni;
 }
-function unisci(pezzi, a, b) {
+export function unisci(pezzi, a, b) {
     const o = [];
     for (let k = 0; k < pezzi.length; k++)
         if (pezzi[k] === a && pezzi[k + 1] === b) {

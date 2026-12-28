@@ -194,5 +194,70 @@ export const DATI = {
             ['Molti strati', 'gradiente-e-retropropagazione-4']
         ],
         apri: () => import('../neuroni.js')
+    },
+    filtri: {
+        nome: 'Filtri',
+        galassia: 'dati',
+        stazione: 'reti-convoluzionali',
+        testo: 'Fai scorrere una finestra su un’immagine, conta i pesi di una pila di strati, sposta una cifra, guarda che cosa accende una rete.',
+        banco: [
+            ['La finestra', 'reti-convoluzionali-1'],
+            ['La cifra spostata', 'reti-convoluzionali-2'],
+            ['La pila', 'reti-convoluzionali-3'],
+            ['Le mappe', 'reti-convoluzionali-4']
+        ],
+        apri: () => import('../filtri.js')
+    },
+    attenzione: {
+        nome: 'Attenzione',
+        galassia: 'dati',
+        stazione: 'transformer',
+        testo: 'Taglia le parole in pezzi, guarda una parola che interroga le altre, segui una rete che riconosce un motivo, scrivi un testo una parola alla volta.',
+        banco: [
+            ['Ogni parola interroga', 'transformer-2'],
+            ['I pezzi', 'transformer-1'],
+            ['Un motivo che torna', 'transformer-3'],
+            ['Una parola alla volta', 'transformer-4']
+        ],
+        apri: () => import('../attenzione.js')
+    },
+    genera: {
+        nome: 'Generare',
+        galassia: 'dati',
+        stazione: 'modelli-generativi',
+        testo: 'Tocca un piano e disegna una cifra mai scritta, imita due gobbe con una campana, fai tornare una forma dal rumore, insisti su una richiesta.',
+        banco: [
+            ['Il piano delle cifre', 'modelli-generativi-1'],
+            ['Coprire o scegliere', 'modelli-generativi-2'],
+            ['Dal rumore', 'modelli-generativi-3'],
+            ['La richiesta', 'modelli-generativi-4']
+        ],
+        apri: () => import('../genera.js')
+    },
+    agenti: {
+        nome: 'Agenti',
+        galassia: 'dati',
+        stazione: 'apprendimento-per-rinforzo',
+        testo: 'Tira leve dai premi sconosciuti, guarda il valore di un arrivo allargarsi in un labirinto, impara un sentiero cadendo, tieni un’asta in piedi.',
+        banco: [
+            ['Le leve', 'apprendimento-per-rinforzo-1'],
+            ['Il labirinto', 'apprendimento-per-rinforzo-2'],
+            ['Il precipizio', 'apprendimento-per-rinforzo-3'],
+            ['L’asta', 'apprendimento-per-rinforzo-4']
+        ],
+        apri: () => import('../agenti.js')
+    },
+    lente: {
+        nome: 'Lente',
+        galassia: 'dati',
+        stazione: 'spiegabilita-e-limiti',
+        testo: 'Chiedi a un modello quali misure usa, dividi il merito di una risposta, inganna una rete con un ritocco invisibile, prova una soglia su due gruppi.',
+        banco: [
+            ['Quali misure contano', 'spiegabilita-e-limiti-1'],
+            ['Dividere il merito', 'spiegabilita-e-limiti-2'],
+            ['Il ritocco', 'spiegabilita-e-limiti-3'],
+            ['Due gruppi', 'spiegabilita-e-limiti-4']
+        ],
+        apri: () => import('../lente.js')
     }
 };

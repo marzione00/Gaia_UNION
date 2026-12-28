@@ -29,6 +29,12 @@ export const altezze = (P, ny = 6) =>
         P.orizzontale(y, Math.abs(y) < 1e-9 ? 'asse' : 'fine'),
         sv('text', { x: P.sinistra - 6, y: (P.Y(y) + 4).toFixed(1), class: 'tacca destra' }, numero(y, 3))
     ]);
+/** Righe orizzontali alle altezze scelte, con il loro numero a sinistra. */
+export const quote = (P, valori, scrivi = v => numero(v, 3)) =>
+    valori.flatMap(v => [
+        P.orizzontale(v, 'fine'),
+        sv('text', { x: P.sinistra - 5, y: (P.Y(v) + 4).toFixed(1), class: 'tacca destra' }, scrivi(v))
+    ]);
 /** Un piano per una fila di dati: l'altezza conta poco, i valori stanno sull'asse orizzontale. */
 export const fila = (finestra, alto, basso, { sinistra = 16, destra = LARGO - 16 } = {}) =>
     new Piano(finestra, [0, 1], { alto, basso, sinistra, destra });

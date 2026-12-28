@@ -113,7 +113,7 @@ export function apri(q) {
                             vivo = ultima ? ultima.a === x.nome : cambia?.nome === x.nome;
                         return sv(
                             'g',
-                            { class: `tappa ${x.op ? '' : 'foglia'} ${vivo ? 'viva' : ''}` },
+                            { class: `tappa ${x.op ? '' : 'ingresso-conto'} ${vivo ? 'viva' : ''}` },
                             sv('rect', { x: cx - MX, y: cy - MY, width: 2 * MX, height: 2 * MY, rx: 8 }),
                             sv('text', { x: cx, y: cy - 4, class: 'tacca nome-tappa' }, x.scritta),
                             sv('text', { x: cx, y: cy + 12, class: 'tacca' }, calcolato(x) ? n(C.valore[x.nome]) : '…'),
