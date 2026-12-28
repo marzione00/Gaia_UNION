@@ -1,0 +1,281 @@
+unit: modelli-generativi-2
+titolo: Imparare una distribuzione ¦ Learning a distribution
+sottotitolo: Coprire tutto o scegliere il meglio: due modi di sbagliare ¦ Covering everything or choosing the best: two ways of being wrong
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due cuochi imitatori ¦ Two imitating cooks
+Un ristorante serve solo piatti molto dolci e piatti molto salati. Il primo imitatore assaggia tutto e cucina un piatto medio, né dolce né salato. Il secondo rifà alla perfezione un solo piatto dolce, sempre quello. Chi ha imitato meglio il ristorante?
+@ A restaurant serves only very sweet dishes and very salty dishes. The first imitator tastes everything and cooks an average dish, neither sweet nor salty. The second remakes a single sweet dish to perfection, always the same one. Who has imitated the restaurant better?
+:::
+Dipende dalla domanda. Se si vuole che ogni piatto servito sia credibile, vince il secondo. Se si vuole che ogni piatto del ristorante possa uscire dalla sua cucina, vince il primo, a fatica. Un modello che genera deve scegliere come contare i propri errori, e quella scelta decide il suo carattere.
+@ It depends on the question. If we want every dish served to be believable, the second wins. If we want every dish of the restaurant to be able to come out of their kitchen, the first wins, with some effort. A model that generates must choose how to count its own errors, and that choice decides its character.
+
+# idea
+::: idea Il falsario e il perito ¦ The forger and the expert
+Un falsario dipinge quadri nello stile di un maestro. Un perito, che ha davanti quadri veri e falsi mescolati, prova a riconoscerli. Ogni volta che il perito indovina, il falsario impara da che cosa è stato tradito. Ogni volta che il falsario lo inganna, il perito affina l'occhio. Se la gara dura abbastanza, alla fine il perito tira a sorte.
+@ A forger paints pictures in the style of a master. An expert, who has true and false pictures mixed together, tries to recognise them. Every time the expert guesses right, the forger learns what gave them away. Every time the forger fools them, the expert sharpens their eye. If the contest lasts long enough, in the end the expert is reduced to guessing.
+:::
+Sono due reti che si addestrano una contro l'altra. Il falsario lavora senza mai vedere un quadro vero. Riceve soltanto i giudizi del perito.
+@ They are two networks trained against each other. The forger never sees a true picture: they receive only the expert's judgements.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un falsario che trova un quadro capace di ingannare il perito può dipingere sempre quello. Nessuno, nella gara, gli chiede varietà.
+@ A forger who finds a picture able to fool the expert can keep painting that one. Nobody, in the contest, asks them for variety.
+- Fra persone la gara converge perché tutti e due sanno giudicare. Fra due reti può oscillare senza fine.
+@ Between people the contest converges because both can judge. Between two networks it may oscillate for ever.
+
+# esperimento
+::: previsione La campana migliore ¦ The best bell
+La forma da imitare ha due gobbe uguali, in $-2$ e in $2$, strette. Il modello può essere soltanto **una** campana, di centro e larghezza a scelta. Qual è la migliore?
+@ The shape to imitate has two equal humps, at $-2$ and at $2$, both narrow. The model can only be **one** bell, with centre and width of our choice. Which is the best?
+( ) Quella al centro, larga: copre tutte e due.
+@ The one in the middle, wide: it covers both.
+( ) Quella stretta sopra una delle due gobbe.
+@ The narrow one on top of one of the two humps.
+(x) Dipende da come si contano gli errori.
+@ It depends on how we count the errors.
+( ) Nessuna: una campana ha una gobba sola.
+@ There is none: a bell has a single hump.
+>>> esito
+Chi deve dare probabilità a **tutto ciò che accade** sceglie centro $0$ e larghezza $2{,}09$, e metà delle volte produce valori che nella forma vera quasi mancano. Chi deve produrre **soltanto cose credibili** sceglie centro $-2$ e larghezza $0{,}6$, oppure la gemella a destra, e ignora metà del mondo.
+@ Whoever must give probability to **everything that happens** chooses centre $0$ and width $2.09$, and half the time produces values that the true shape hardly has. Whoever must produce **only believable things** chooses centre $-2$ and width $0.6$, or its twin on the right, and ignores half the world.
+:::
+::: laboratorio genera
+{"vista":"copre","media":0,"larga":1}
+---
+Cerca a mano la campana che rende minimo il primo prezzo, poi quella che rende minimo il secondo. I due pulsanti danno le soluzioni.
+@ Look by hand for the bell that makes the first price smallest, then for the one that makes the second smallest. The two buttons give the solutions.
+:::
+I prezzi sono molto diversi. La campana stretta paga $0{,}69$ nel verso in cui è la migliore e più di $10$ nell'altro: per lei i valori della seconda gobba sono quasi impossibili, e quando arrivano la sorpresa è enorme.
+@ The prices are very different. The narrow bell pays $0.69$ in the direction in which it is the best and more than $10$ in the other: for it the values of the second hump are almost impossible, and when they arrive the surprise is enormous.
+
+# formalismo
+::: lettura Due versi, due prezzi ¦ Two directions, two prices
+{{fig:coprireoscegliere}}
+---
+Sia $p$ la forma vera e $q$ il modello. La divergenza si può calcolare nei due versi:
+@ Let $p$ be the true shape and $q$ the model. The divergence can be calculated in both directions:
+$$\parte{a}{D(p\Vert q)=\int p\,\ln\frac pq},\qquad \parte{b}{D(q\Vert p)=\int q\,\ln\frac qp}$$
+[p] ⟦forma vera¦true shape⟧ : ciò che si vuole imitare; di solito se ne conoscono soltanto esempi
+@ what we want to imitate; usually we know only examples of it
+[a] ⟦copre¦covers⟧ : cresce senza limite se $q$ è quasi zero dove $p$ mette probabilità; il modello si allarga
+@ it grows without limit if $q$ is almost zero where $p$ puts probability; the model widens
+[b] ⟦sceglie¦chooses⟧ : cresce senza limite se $q$ mette probabilità dove $p$ è quasi zero; il modello si restringe
+@ it grows without limit if $q$ puts probability where $p$ is almost zero; the model narrows
+:::
+**Massimizzare la verosimiglianza copre.** Con molti esempi, rendere massima la probabilità media che il modello dà ai dati equivale a rendere minima $D(p\Vert q)$. Lo fanno i modelli che scrivono testi e le clessidre variazionali. Il loro difetto tipico è dare un po' di probabilità anche a cose strane.
+@ **Maximising the likelihood covers.** With many examples, making largest the mean probability that the model gives to the data is equivalent to making $D(p\Vert q)$ smallest. This is what models that write texts and variational hourglasses do. Their typical defect is to give a little probability to strange things too.
+**La gara.** Un generatore $g$ trasforma rumore $z$ in esempi. Un giudice $d$ dà a ogni esempio la probabilità che sia vero. I due giocano
+@ **The contest.** A generator $g$ turns noise $z$ into examples. A judge $d$ gives every example the probability of being true. The two play
+= $$\min_g\;\max_d\;\;\mathbb E_{x\sim p}\big[\ln d(x)\big]+\mathbb E_z\big[\ln\big(1-d(g(z))\big)\big].$$
+Si alternano un passo del giudice e un passo del generatore, che riceve il gradiente **attraverso** il giudice. Questi modelli si chiamano *reti generative avversarie*. Il generatore produce esempi, e tace sulla loro probabilità.
+@ We alternate one step of the judge and one step of the generator, which receives the gradient **through** the judge. These models are called *generative adversarial networks*. The generator produces examples, and is silent about their probability.
+Il loro difetto tipico è il **crollo**: il generatore trova pochi esempi che ingannano il giudice e produce sempre quelli.
+@ Their typical defect is **collapse**: the generator finds a few examples that fool the judge and always produces those.
+| famiglia | come impara | punto forte | punto debole |
+@ | family | how it learns | strength | weakness |
+|---|---|---|---|
+| un pezzo alla volta | verosimiglianza esatta | copre, si misura bene | lenta: un passo per pezzo |
+@ | one token at a time | exact likelihood | covers, easy to measure | slow: one step per token |
+| clessidra variazionale | verosimiglianza approssimata | codice compatto | disegni sfocati |
+@ | variational hourglass | approximate likelihood | compact code | blurred drawings |
+| gara fra due reti | giudizio di un avversario | esempi nitidi, un passo solo | addestramento instabile, poca varietà |
+@ | contest between two networks | an adversary's judgement | sharp examples, a single step | unstable training, little variety |
+| dal rumore | molti piccoli compiti di pulizia | nitidi e vari | molti passi per esempio |
+@ | from noise | many small cleaning tasks | sharp and varied | many steps per example |
+::: legge Fedeltà e varietà ¦ Fidelity and variety
+Un generatore si giudica con due domande separate. Quanti dei suoi esempi sembrano veri? Quanti degli esempi veri potrebbe produrre? Un numero solo che le mescola nasconde quale delle due sta fallendo.
+@ A generator is judged with two separate questions. How many of its examples look true? How many of the true examples could it produce? A single number that mixes them hides which of the two is failing.
+:::
+::: approfondimento Un'idea al pub ¦ An idea at the pub
+Ian Goodfellow raccontò di aver avuto l'idea della gara una sera del $2014$, discutendo con colleghi in un locale di Montréal: tornò a casa, la programmò, e funzionò al primo tentativo. In pochi anni si passò da cifre sgranate a volti indistinguibili da fotografie. Intorno al $2021$ i metodi che partono dal rumore la superarono per varietà e stabilità. La gara resta utile dove serve un solo passo veloce, per esempio per ingrandire un'immagine mentre la si guarda.
+@ Ian Goodfellow told how he had the idea of the contest one evening in $2014$, arguing with colleagues in a Montréal bar: he went home, programmed it, and it worked at the first attempt. In a few years we went from grainy digits to faces indistinguishable from photographs. Around $2021$ the methods that start from noise overtook it for variety and stability. The contest is still useful where a single quick step is needed, for example to enlarge an image while we look at it.
+:::
+
+# dimostrazione
+**Verosimiglianza e divergenza.** Si ha $D(p\Vert q)=\int p\ln p-\int p\ln q$. Il primo termine non dipende dal modello, il secondo è la log-probabilità media che $q$ dà agli esempi veri, stimata da $\tfrac1n\sum_i\ln q(x_i)$. Minimizzare la divergenza e massimizzare la verosimiglianza sono la stessa cosa. $\square$
+@ **Likelihood and divergence.** We have $D(p\Vert q)=\int p\ln p-\int p\ln q$. The first term does not depend on the model, the second is the mean log-probability that $q$ gives to the true examples, estimated by $\tfrac1n\sum_i\ln q(x_i)$. Minimising the divergence and maximising the likelihood are the same thing. $\square$
+**La campana che copre.** Con $q$ di media $m$ e larghezza $s$: $-\mathbb E_p[\ln q]=\ln s+\tfrac12\ln2\pi+\tfrac{\mathbb E_p[(x-m)^2]}{2s^2}$. In $m$ è minima per $m=\mathbb E_p[x]$. Derivando in $s$ si trova $s^2=\mathbb E_p[(x-m)^2]$: media e varianza della forma vera. Per due gobbe in $\pm c$ larghe $\sigma$ si ottiene $s^2=c^2+\sigma^2$. $\square$
+@ **The bell that covers.** With $q$ of mean $m$ and width $s$: $-\mathbb E_p[\ln q]=\ln s+\tfrac12\ln2\pi+\tfrac{\mathbb E_p[(x-m)^2]}{2s^2}$. In $m$ it is smallest for $m=\mathbb E_p[x]$. Differentiating in $s$ we find $s^2=\mathbb E_p[(x-m)^2]$: mean and variance of the true shape. For two humps at $\pm c$ of width $\sigma$ we get $s^2=c^2+\sigma^2$. $\square$
+**La campana che sceglie paga al massimo $\ln2$.** Prendiamo $q$ uguale a una delle due gobbe. Dappertutto $p\ge\tfrac12q$, perché l'altra gobba aggiunge qualcosa di positivo. Quindi $\ln\tfrac qp\le\ln2$, e $D(q\Vert p)\le\ln2\approx 0{,}693$. $\square$
+@ **The bell that chooses pays at most $\ln2$.** Take $q$ equal to one of the two humps. Everywhere $p\ge\tfrac12q$, because the other hump adds something positive. So $\ln\tfrac qp\le\ln2$, and $D(q\Vert p)\le\ln2\approx 0.693$. $\square$
+**Il giudice migliore.** A generatore fisso, con distribuzione $q$, il guadagno del giudice è $\int\big(p\ln d+q\ln(1-d)\big)$. Punto per punto, la funzione $p\ln d+q\ln(1-d)$ è massima per $d=\tfrac p{p+q}$. Se $q=p$ il giudice risponde sempre $\tfrac12$, e il guadagno vale $-2\ln2$. In generale vale $-2\ln2+D\big(p\Vert\tfrac{p+q}2\big)+D\big(q\Vert\tfrac{p+q}2\big)$: il generatore vince soltanto quando $q=p$. $\square$
+@ **The best judge.** With the generator fixed, with distribution $q$, the judge's gain is $\int\big(p\ln d+q\ln(1-d)\big)$. Point by point, the function $p\ln d+q\ln(1-d)$ is largest for $d=\tfrac p{p+q}$. If $q=p$ the judge always answers $\tfrac12$, and the gain is $-2\ln2$. In general it is $-2\ln2+D\big(p\Vert\tfrac{p+q}2\big)+D\big(q\Vert\tfrac{p+q}2\big)$: the generator wins only when $q=p$. $\square$
+
+# esempi
+::: esempio La campana che copre ¦ The bell that covers
+Due gobbe uguali in $\pm2$, larghe $0{,}6$. Quale campana rende massima la verosimiglianza? Con quale probabilità produce un valore fra $-0{,}8$ e $0{,}8$, dove la forma vera quasi manca?
+@ Two equal humps at $\pm2$, of width $0.6$. Which bell makes the likelihood largest? With what probability does it produce a value between $-0.8$ and $0.8$, where the true shape is almost absent?
+**I parametri.** Media $0$, larghezza $\sqrt{4+0{,}36}\approx 2{,}088$.
+@ **The parameters.** Mean $0$, width $\sqrt{4+0.36}\approx 2.088$.
+**Il vuoto.** $\tfrac{0{,}8}{2{,}088}\approx 0{,}383$ deviazioni: probabilità circa $30\%$. Nella forma vera, $\tfrac{2-0{,}8}{0{,}6}=2$ deviazioni: circa il $2\%$.
+@ **The gap.** $\tfrac{0.8}{2.088}\approx 0.383$ deviations: probability about $30\%$. In the true shape, $\tfrac{2-0.8}{0.6}=2$ deviations: about $2\%$.
+**La lettura.** Quasi un esempio su tre cade dove i veri sono rarissimi. È il prezzo di coprire con uno strumento troppo semplice: con due campane il problema sparirebbe.
+@ **The reading.** Almost one example in three falls where true ones are very rare. It is the price of covering with too simple a tool: with two bells the problem would vanish.
+:::
+::: esempio Il giudice perfetto ¦ The perfect judge
+In una certa zona cadono il $6\%$ degli esempi veri e il $2\%$ di quelli generati. Che cosa risponde lì il giudice migliore? In quale verso spinge il generatore?
+@ In a certain area fall $6\%$ of the true examples and $2\%$ of the generated ones. What does the best judge answer there? In which direction does it push the generator?
+**La risposta.** $\tfrac{6}{6+2}=0{,}75$: più probabile vero.
+@ **The answer.** $\tfrac{6}{6+2}=0.75$: more likely true.
+**La spinta.** Il generatore cerca zone in cui il giudice è fiducioso: produrrà di più lì, finché la quota sale al $6\%$ e la risposta scende a $0{,}5$.
+@ **The push.** The generator looks for areas where the judge is trusting: it will produce more there, until the share rises to $6\%$ and the answer falls to $0.5$.
+:::
+::: esempio Due pagelle ¦ Two report cards
+Il generatore $A$ produce volti credibili nel $95\%$ dei casi, e fra i suoi volti si ritrova il $20\%$ dei tipi presenti nella raccolta. Il generatore $B$ ha $70\%$ e $85\%$. Quale scegli per illustrare un articolo? Quale per allenare un sistema di riconoscimento?
+@ Generator $A$ produces believable faces in $95\%$ of cases, and among its faces we find $20\%$ of the types present in the collection. Generator $B$ has $70\%$ and $85\%$. Which do you choose to illustrate an article? Which to train a recognition system?
+**L'articolo.** Serve un'immagine credibile alla volta: $A$.
+@ **The article.** We need one believable image at a time: $A$.
+**L'allenamento.** Serve la varietà: con $A$ il sistema vedrebbe sempre gli stessi tipi, e fallirebbe con gli altri. $B$, scartando a mano le immagini brutte.
+@ **The training.** We need variety: with $A$ the system would always see the same types, and would fail with the others. $B$, discarding the bad images by hand.
+**La lettura.** Le persone poco presenti nei dati sono le prime a sparire quando un generatore crolla.
+@ **The reading.** People scarcely present in the data are the first to vanish when a generator collapses.
+:::
+```python Il prezzo nei due versi ¦ The price in the two directions
+from math import exp, log, pi, sqrt
+
+def ⟦campana¦bell⟧(m, s):
+    return lambda x: exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
+
+a, b = ⟦campana¦bell⟧(-2, 0.6), ⟦campana¦bell⟧(2, 0.6)
+def ⟦vera¦true_shape⟧(x):
+    return (a(x) + b(x)) / 2
+
+def ⟦prezzo¦price⟧(p, q, h=0.01):
+    return sum(p(x) * log(p(x) / q(x)) * h for x in [k * h for k in range(-900, 901)])
+
+for m, s in ((0, 2.088), (0, 1), (-2, 0.6), (-2, 1.2)):
+    q = ⟦campana¦bell⟧(m, s)
+    print(f"{m:3} {s:5} {⟦prezzo¦price⟧(⟦vera¦true_shape⟧, q):7.3f} {⟦prezzo¦price⟧(q, ⟦vera¦true_shape⟧):6.3f}")
+>>> uscita
+  0 2.088   0.555  1.272
+  0     1   1.499  2.136
+ -2   0.6  10.419  0.692
+ -2   1.2   2.404  1.223
+```
+Colonne: centro, larghezza, prezzo di chi deve coprire, prezzo di chi può scegliere. La prima riga vince nella terza colonna, la terza riga vince nella quarta.
+@ Columns: centre, width, price for covering, price when free to choose. The first row wins in the third column, the third row wins in the fourth.
+
+# errori
+::: errore Guardare soltanto gli esempi più belli ¦ Looking only at the most beautiful examples
+Una vetrina di dieci immagini perfette dice che il generatore **può** produrle. Tace su quante ne ha scartate chi le ha scelte, e su quanto si somiglino le altre mille.
+@ A showcase of ten perfect images says that the generator **can** produce them. It is silent on how many were discarded by whoever chose them, and on how much the other thousand resemble each other.
+:::
+::: errore Pensare che la divergenza sia una distanza ¦ Thinking that the divergence is a distance
+$D(p\Vert q)$ e $D(q\Vert p)$ sono numeri diversi, qui $0{,}56$ e $1{,}27$ per la stessa coppia di curve. Prima di minimizzare si decide quale dei due errori costa di più.
+@ $D(p\Vert q)$ and $D(q\Vert p)$ are different numbers, here $0.56$ and $1.27$ for the same pair of curves. Before minimising we decide which of the two errors costs more.
+:::
+::: errore Addestrare un giudice troppo bravo ¦ Training too good a judge
+Se il giudice riconosce tutti i falsi con certezza, la sua risposta è quasi zero ovunque, e il suo gradiente anche: il generatore non sa da che parte migliorare. Si tengono i due alla pari.
+@ If the judge recognises all the fakes with certainty, its answer is almost zero everywhere, and its gradient too: the generator does not know which way to improve. The two are kept even.
+:::
+
+# esercizi
+::: esercizio Media e larghezza ¦ Mean and width [base]
+Una forma ha due gobbe strette: il $75\%$ in $0$ e il $25\%$ in $8$. Quale campana la copre meglio? Il suo centro cade in una zona popolata?
+@ A shape has two narrow humps: $75\%$ at $0$ and $25\%$ at $8$. Which bell covers it best? Does its centre fall in a populated area?
+>>> soluzione
+**La media.** $0{,}25\cdot8=2$. **La varianza.** $0{,}75\cdot4+0{,}25\cdot36=12$, larghezza $3{,}46$.
+@ **The mean.** $0.25\cdot8=2$. **The variance.** $0.75\cdot4+0.25\cdot36=12$, width $3.46$.
+---
+**Il centro** sta in $2$, dove non cade nessun esempio.
+@ **The centre** is at $2$, where no example falls.
+:::
+::: esercizio Risposte del giudice ¦ Answers of the judge [base]
+In tre zone le quote di esempi veri sono $0{,}5$, $0{,}3$, $0{,}2$, quelle dei generati $0{,}5$, $0{,}5$, $0$. Che cosa risponde il giudice migliore in ognuna? Quale difetto del generatore rivela la terza?
+@ In three areas the shares of true examples are $0.5$, $0.3$, $0.2$, those of the generated ones $0.5$, $0.5$, $0$. What does the best judge answer in each? Which defect of the generator does the third reveal?
+>>> soluzione
+**Le risposte.** $0{,}5$; $\tfrac{0{,}3}{0{,}8}=0{,}375$; $1$.
+@ **The answers.** $0.5$; $\tfrac{0.3}{0.8}=0.375$; $1$.
+---
+**Il difetto.** La terza specie manca del tutto: un quinto del mondo.
+@ **The defect.** The third kind is missing altogether: a fifth of the world.
+:::
+::: esercizio Il prezzo dello zero ¦ The price of zero [medio]
+Tre esiti hanno probabilità vere $(0{,}5;0{,}4;0{,}1)$. Il modello $q_1$ dice $(0{,}6;0{,}4;0)$, il modello $q_2$ dice $(0{,}4;0{,}3;0{,}3)$. Calcola le divergenze nei due versi. Quale modello preferisce chi copre? E chi sceglie?
+@ Three outcomes have true probabilities $(0.5;0.4;0.1)$. Model $q_1$ says $(0.6;0.4;0)$, model $q_2$ says $(0.4;0.3;0.3)$. Calculate the divergences in both directions. Which model does whoever covers prefer? And whoever chooses?
+>>> soluzione
+**Chi copre.** $D(p\Vert q_1)$ è infinita, perché $q_1$ dichiara impossibile un esito che accade. $D(p\Vert q_2)=0{,}5\ln1{,}25+0{,}4\ln1{,}333+0{,}1\ln0{,}333\approx 0{,}117$. Vince $q_2$.
+@ **Whoever covers.** $D(p\Vert q_1)$ is infinite, because $q_1$ declares impossible an outcome that happens. $D(p\Vert q_2)=0.5\ln1.25+0.4\ln1.333+0.1\ln0.333\approx 0.117$. $q_2$ wins.
+---
+**Chi sceglie.** $D(q_1\Vert p)=0{,}6\ln1{,}2+0\approx 0{,}109$. $D(q_2\Vert p)=0{,}4\ln0{,}8+0{,}3\ln0{,}75+0{,}3\ln3\approx 0{,}154$. Vince $q_1$.
+@ **Whoever chooses.** $D(q_1\Vert p)=0.6\ln1.2+0\approx 0.109$. $D(q_2\Vert p)=0.4\ln0.8+0.3\ln0.75+0.3\ln3\approx 0.154$. $q_1$ wins.
+:::
+::: esercizio Un generatore che ricorda ¦ A generator that remembers [medio]
+Un generatore ripete a caso una delle immagini di addestramento. Come va con la fedeltà? E con la varietà? Come va con immagini nuove tenute da parte? Quale misura aggiungeresti per smascherarlo?
+@ A generator repeats at random one of the training images. How does it do on fidelity? And on variety? How does it do with new images kept aside? Which measure would you add to unmask it?
+>>> soluzione
+**Fedeltà** perfetta: sono immagini vere. **Varietà** ottima rispetto alla raccolta.
+@ **Fidelity** perfect: they are true images. **Variety** excellent with respect to the collection.
+---
+**Con immagini nuove** la probabilità che assegna è zero: verosimiglianza pessima.
+@ **With new images** the probability it assigns is zero: terrible likelihood.
+---
+**La misura.** Per ogni immagine generata, la distanza dalla più vicina dell'addestramento, confrontata con la stessa distanza calcolata per immagini vere nuove. Se è molto più piccola, sta ricopiando.
+@ **The measure.** For every generated image, the distance from the nearest one in the training set, compared with the same distance calculated for new true images. If it is much smaller, it is copying.
+:::
+::: esercizio Oscillare per sempre ¦ Oscillating for ever [avanzato]
+Due giocatori scelgono $x$ e $y$. Il primo vuole minimizzare $xy$, il secondo massimizzarlo. Partono da $(1,0)$ e fanno insieme un passo di gradiente lungo $\eta$. Mostra che la distanza dall'equilibrio $(0,0)$ cresce a ogni passo. Che cosa insegna sull'addestramento della gara?
+@ Two players choose $x$ and $y$. The first wants to minimise $xy$, the second to maximise it. They start from $(1,0)$ and take together a gradient step of length $\eta$. Show that the distance from the equilibrium $(0,0)$ grows at every step. What does it teach about training the contest?
+>>> soluzione
+**Il passo.** $x'=x-\eta y$, $y'=y+\eta x$.
+@ **The step.** $x'=x-\eta y$, $y'=y+\eta x$.
+---
+**La distanza.** $x'^2+y'^2=x^2-2\eta xy+\eta^2y^2+y^2+2\eta xy+\eta^2x^2=(1+\eta^2)(x^2+y^2)$: cresce sempre, e i due girano in tondo allontanandosi.
+@ **The distance.** $x'^2+y'^2=x^2-2\eta xy+\eta^2y^2+y^2+2\eta xy+\eta^2x^2=(1+\eta^2)(x^2+y^2)$: it always grows, and the two go round in circles moving away.
+---
+**La lezione.** Scendere un gradiente porta a un minimo quando si gioca da soli. In due, la stessa regola può mancare l'equilibrio: per questo si aggiungono freni al giudice, passi diversi per i due, medie dei pesi nel tempo.
+@ **The lesson.** Descending a gradient leads to a minimum when we play alone. With two players the same rule may miss the equilibrium: that is why we add brakes to the judge, different steps for the two, means of the weights over time.
+:::
+
+# domande
+::: domanda Sempre lo stesso volto ¦ Always the same face
+Un generatore addestrato con la gara produce volti perfetti, e sono quasi tutti la stessa persona. Che cosa è successo?
+@ A generator trained with the contest produces perfect faces, and they are almost all the same person. What has happened?
+(x) È crollato su ciò che inganna meglio il giudice. | Nella gara la varietà non viene premiata in modo diretto.
+@ It has collapsed onto what fools the judge best. | In the contest variety is not directly rewarded.
+( ) Ha visto poche immagini. | Può capitare anche con milioni di volti.
+@ It has seen few images. | It can happen even with millions of faces.
+( ) Il giudice è troppo debole per riconoscere i volti. | I volti sono perfetti: per ognuno, da solo, il giudice ha ragione a esitare.
+@ The judge is too weak to recognise faces. | The faces are perfect: for each one, on its own, the judge is right to hesitate.
+:::
+::: domanda Massima verosimiglianza ¦ Maximum likelihood
+Un modello addestrato con la verosimiglianza deve descrivere dati con molti gruppi, ed è troppo semplice per farlo. Come sbaglia?
+@ A model trained by likelihood must describe data with many groups, and is too simple to do it. How does it go wrong?
+( ) Ne sceglie uno e lo imita bene. | È il comportamento dell'altra divergenza.
+@ It chooses one and imitates it well. | That is the behaviour of the other divergence.
+( ) Rifiuta i dati. | Dà sempre la soluzione migliore fra quelle che sa descrivere.
+@ It rejects the data. | It always gives the best solution among those it can describe.
+(x) Si allarga su tutti i gruppi, e dà probabilità anche al vuoto in mezzo. | Lasciare scoperto un gruppo gli costerebbe carissimo.
+@ It widens over all the groups, and gives probability to the gap between them too. | Leaving a group uncovered would cost it dearly.
+:::
+::: domanda Il giudice alla fine ¦ The judge at the end
+Se la gara raggiunge il suo equilibrio, che cosa risponde il giudice?
+@ If the contest reaches its equilibrium, what does the judge answer?
+( ) Dice sempre «vero». | Metà degli esempi sono falsi: sbaglierebbe metà delle volte con certezza, e pagherebbe caro.
+@ It always says “true”. | Half the examples are false: it would be wrong half the time with certainty, and would pay dearly.
+( ) Riconosce tutti i falsi. | Allora il generatore avrebbe ancora qualcosa da migliorare.
+@ It recognises all the fakes. | Then the generator would still have something to improve.
+(x) Un mezzo per ogni esempio. | Veri e generati hanno la stessa distribuzione, e nulla permette di distinguerli.
+@ One half for every example. | True and generated have the same distribution, and nothing allows telling them apart.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Imitare una distribuzione richiede di scegliere quale errore costa di più: dimenticare qualcosa, o inventare cose incredibili.
+@ Imitating a distribution requires choosing which error costs more: forgetting something, or inventing unbelievable things.
+- La verosimiglianza copre; l'altro verso della divergenza sceglie.
+@ Likelihood covers; the other direction of the divergence chooses.
+- Un falsario e un perito che gareggiano danno esempi nitidi, con il rischio di poca varietà.
+@ A forger and an expert in competition give sharp examples, with the risk of little variety.
+- Fedeltà e varietà si misurano separatamente.
+@ Fidelity and variety are measured separately.
+:::
+**Prima di questa lezione**: [Inventare un esempio nuovo](unit:modelli-generativi-1); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
+@ **Before this lesson**: [Inventing a new example](unit:modelli-generativi-1); [Entropy, divergence, information](unit:entropia-e-informazione-2).
+**Dopo questa lezione**: [Dal rumore alla forma](unit:modelli-generativi-3).
+@ **After this lesson**: [From noise to shape](unit:modelli-generativi-3).
+**Per approfondire**: I. Goodfellow e altri, «Generative Adversarial Nets», 2014; C. Bishop, *Pattern Recognition and Machine Learning*, capitolo 10; S. Prince, *Understanding Deep Learning*, capitoli 14 e 15.
+@ **Further reading**: I. Goodfellow and others, “Generative Adversarial Nets”, 2014; C. Bishop, *Pattern Recognition and Machine Learning*, chapter 10; S. Prince, *Understanding Deep Learning*, chapters 14 and 15.

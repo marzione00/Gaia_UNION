@@ -4,7 +4,7 @@ import math
 
 from .apprendimento import nodo
 from .base import Piano, T, fig
-from .statistica import scritta
+from .statistica import campana, riempi, scritta, tacche
 
 
 def tratto(p, c='muted', w=1.6, **altro):
@@ -548,3 +548,136 @@ def quotetagliate(en):
                 it.append(scritta(x + 4, y + 15, '×', 'muted', 15, a='start', parte=parte))
     it += [scritta(56, 49 + 30 * k, s, 'ax', 14.5, a='end') for k, s in enumerate(parole)]
     return dict(w=432, h=190, items=it)
+
+
+# ----------------------------------------------------------------- modelli che generano
+
+
+ZERO = (
+    (0, 0, 1, 1, 1, 1, 0, 0),
+    (0, 1, 1, 0, 0, 1, 1, 0),
+    (0, 1, 0, 0, 0, 0, 1, 0),
+    (0, 1, 0, 0, 0, 0, 1, 0),
+    (0, 1, 0, 0, 0, 0, 1, 0),
+    (0, 1, 0, 0, 0, 0, 1, 0),
+    (0, 1, 1, 0, 0, 1, 1, 0),
+    (0, 0, 1, 1, 1, 1, 0, 0),
+)
+
+
+def toni(x, y, valori, lato, c='force', **altro):
+    """Una figura a quadretti in cui il lato del quadretto pieno dice quanto è forte il tono."""
+    n, m = len(valori), len(valori[0])
+    it = [riquadro(x, y, m * lato, n * lato, 'muted', r=2)]
+    for i, r in enumerate(valori):
+        for j, v in enumerate(r):
+            u = (lato - 1) * max(0, min(1, v))
+            if u > 1.2:
+                it.append(
+                    dict(
+                        t='rect',
+                        p=[
+                            round(x + (j + 0.5) * lato - u / 2, 1),
+                            round(y + (i + 0.5) * lato - u / 2, 1),
+                            round(u, 1),
+                            round(u, 1),
+                        ],
+                        c=c,
+                        r=1,
+                        **altro,
+                    )
+                )
+    return it
+
+
+@fig
+def clessidradidue(en):
+    # sessantaquattro toni, due numeri, sessantaquattro toni
+    it = [
+        *toni(18, 48, ZERO, 11),
+        dict(t='poly', pts=[[118, 44], [184, 78], [184, 106], [118, 140]], close=True, c='force2', w=2.6, parte='c'),
+        scritta(148, 97, 'c', 'force2', 19, i=True, parte='c'),
+        dict(t='circle', p=[206, 80, 9], c='accent', parte='z'),
+        dict(t='circle', p=[206, 104, 9], c='accent', parte='z'),
+        dict(t='poly', pts=[[228, 78], [294, 44], [294, 140], [228, 106]], close=True, c='force3', w=2.6, parte='d'),
+        scritta(264, 97, 'g', 'force3', 19, i=True, parte='d'),
+        *toni(310, 48, [[0.85 * v + 0.08 for v in r] for r in ZERO], 11, 'force3', parte='d'),
+        scritta(62, 32, T(en, '64 toni', '64 tones'), 'force', 15),
+        scritta(206, 56, T(en, '2 numeri', '2 numbers'), 'accent', 15, parte='z'),
+        scritta(354, 32, T(en, 'rifatta', 'rebuilt'), 'force3', 15, parte='d'),
+        scritta(148, 166, T(en, 'codifica', 'encoder'), 'force2', 15, parte='c'),
+        scritta(264, 166, T(en, 'disegna', 'decoder'), 'force3', 15, parte='d'),
+    ]
+    return dict(w=416, h=178, items=it)
+
+
+@fig
+def coprireoscegliere(en):
+    # due gobbe, la campana larga che le copre, quella stretta che ne sceglie una
+    p = Piano(210, 162, 38, 180)
+
+    def due(x):
+        return 0.5 * campana(-2, 0.6)(x) + 0.5 * campana(2, 0.6)(x)
+
+    it = [
+        riempi(p, due, -5, 5, 'force', parte='p'),
+        *p.assi(-5.2, 5.2),
+        p.curva(due, -5, 5, 'force', 2.8, passi=120, parte='p'),
+        p.curva(campana(0, 2.088), -5, 5, 'force2', 3, passi=90, parte='a'),
+        p.curva(campana(-2, 0.605), -4.6, 0.6, 'accent', 3, passi=90, parte='b'),
+        *tacche(p, (-4, -2, 0, 2, 4), lambda v: str(v).replace('-', '−')),
+        scritta(306, 60, T(en, 'forma vera', 'true shape'), 'force', 15, a='start', parte='p'),
+        scritta(214, 114, T(en, 'copre', 'covers'), 'force2', 15, parte='a'),
+        scritta(152, 34, T(en, 'sceglie', 'chooses'), 'accent', 15, a='start', parte='b'),
+    ]
+    return dict(w=420, h=192, items=it)
+
+
+@fig
+def rumoreandataeritorno(en):
+    # una cifra che si riempie di rumore, e la strada del ritorno
+    from random import Random
+
+    it = []
+    for k, resta in enumerate((1.0, 0.7, 0.35, 0.0)):
+        r = Random(11)
+        v = [
+            [max(0, min(1, resta * a + math.sqrt(1 - resta**2) * (0.45 + 0.32 * r.gauss(0, 1)))) for a in riga]
+            for riga in ZERO
+        ]
+        x = 14 + 104 * k
+        it += toni(x, 52, v, 10.5, 'force' if k < 3 else 'muted')
+        nome = ('x₀', 'x₁', 'x₂', 'x₃')[k]
+        it.append(scritta(x + 42, 160, nome, 'ax', 16, i=True))
+        if k < 3:
+            it += [
+                freccia([x + 60, 38, x + 128, 38], 'force2', 2.4, parte='a'),
+                freccia([x + 128, 176, x + 60, 176], 'accent', 2.6, parte='r'),
+            ]
+    it += [
+        scritta(212, 24, T(en, 'si aggiunge rumore', 'noise is added'), 'force2', 15, parte='a'),
+        scritta(
+            212, 200, T(en, 'una rete impara a toglierlo', 'a network learns to remove it'), 'accent', 15, parte='r'
+        ),
+    ]
+    return dict(w=424, h=212, items=it)
+
+
+@fig
+def oltrelarichiesta(en):
+    # il passo senza richiesta, quello con la richiesta, e il passo che esagera la differenza
+    o, u, c = (40, 156), (150, 70), (222, 96)
+    g = (u[0] + 2.4 * (c[0] - u[0]), u[1] + 2.4 * (c[1] - u[1]))
+    it = [
+        freccia([*o, *u], 'force2', 2.8, parte='u'),
+        freccia([*o, *c], 'force', 2.8, parte='c'),
+        freccia([*u, c[0] - 4, c[1] - 1.5], 'muted', 1.8),
+        dict(t='line', p=[*c, *g], c='accent', w=1.8, dash=True, parte='g'),
+        freccia([*o, *g], 'accent', 3.2, parte='g'),
+        dict(t='circle', p=[*o, 5], c='ax'),
+        scritta(o[0] - 6, o[1] + 24, 'x', 'ax', 17, i=True),
+        scritta(120, 50, T(en, 'senza richiesta', 'without the request'), 'force2', 15, parte='u'),
+        scritta(236, 90, T(en, 'con la richiesta', 'with the request'), 'force', 15, a='start', parte='c'),
+        scritta(240, 172, T(en, 'insistendo', 'insisting'), 'accent', 15.5, a='start', parte='g'),
+    ]
+    return dict(w=420, h=190, items=it)

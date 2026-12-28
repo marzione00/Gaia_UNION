@@ -1,0 +1,295 @@
+unit: modelli-generativi-1
+titolo: Inventare un esempio nuovo ¦ Inventing a new example
+sottotitolo: Comprimere una cifra in due numeri, e poi scegliere i numeri a piacere ¦ Compressing a digit into two numbers, and then choosing the numbers at will
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il falsario di cifre ¦ The forger of digits
+Una rete sa dire che questo disegno è un $7$. Adesso chiedile il contrario: disegna un $7$ che nessuno ha mai scritto. Le stanze di otto quadretti per otto con diciassette toni sono più degli atomi di una galassia, e quasi tutte sembrano nebbia. Come si trovano, fra tutte, quelle che sembrano una cifra?
+@ A network can say that this drawing is a $7$. Now ask it the opposite: draw a $7$ that nobody has ever written. The grids of eight squares by eight with seventeen shades outnumber the atoms of a galaxy, and almost all of them look like fog. How do we find, among them all, those that look like a digit?
+:::
+Le griglie possibili sono $17^{64}$, circa $10^{78}$. Le cifre ne occupano un angolo minuscolo e ben fatto: da un $7$ si passa a un altro $7$ con piccole deformazioni. Se si trova una **mappa** di quell'angolo, inventare diventa facile: basta indicare un punto.
+@ The possible grids are $17^{64}$, about $10^{78}$. The digits occupy a tiny and well-shaped corner of them: from one $7$ we go to another $7$ by small deformations. If we find a **map** of that corner, inventing becomes easy: it is enough to point at a place.
+
+# idea
+::: idea La descrizione al telefono ¦ The description over the phone
+Devi far disegnare una cifra a un amico al telefono, e puoi dirgli soltanto **due numeri**. Vi accordate prima, provando con centinaia di cifre: tu impari quali due numeri dire, lui che cosa disegnare quando li sente. Con due numeri soli siete costretti a dirvi l'essenziale: «alta o bassa, aperta o chiusa». Quando l'accordo funziona, lui può farne a meno di te: gli basta scegliere due numeri a caso e disegnare.
+@ You must get a friend to draw a digit over the phone, and you may tell them only **two numbers**. You agree beforehand, practising on hundreds of digits: you learn which two numbers to say, they learn what to draw when they hear them. With only two numbers you are forced to say the essential: “tall or short, open or closed”. When the agreement works, they can do without you: it is enough to choose two numbers at random and draw.
+:::
+La tua parte si chiama **codificatore**, la sua **disegnatore**. I due numeri sono il **codice**.
+@ Your part is called the **encoder**, theirs the **decoder**. The two numbers are the **code**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Due persone userebbero parole. Qui il significato dei due numeri nasce dall'addestramento, e quasi mai corrisponde a una qualità con un nome.
+@ Two people would use words. Here the meaning of the two numbers is born from the training, and hardly ever corresponds to a quality with a name.
+- L'amico si accorgerebbe di un messaggio senza senso. Il disegnatore disegna qualcosa per **qualunque** coppia di numeri, anche lontana da tutte quelle sentite.
+@ The friend would notice a senseless message. The decoder draws something for **any** pair of numbers, even far from all those heard.
+
+# esperimento
+::: previsione A metà strada ¦ Halfway
+Nel piano dei codici il centro degli $1$ e il centro dei $7$ sono due punti distinti. Se si chiede al disegnatore il punto a metà del segmento che li unisce, che cosa disegna?
+@ In the plane of the codes the centre of the $1$s and the centre of the $7$s are two distinct points. If we ask the decoder for the point halfway along the segment joining them, what does it draw?
+( ) Un $1$ e un $7$ sovrapposti, con toni dimezzati.
+@ A $1$ and a $7$ superimposed, with halved tones.
+( ) Un $4$, che è a metà fra $1$ e $7$.
+@ A $4$, which is halfway between $1$ and $7$.
+(x) Una figura intermedia, che somiglia a ciò che sta in quel punto del piano.
+@ An intermediate figure, resembling whatever sits at that point of the plane.
+( ) Nebbia.
+@ Fog.
+>>> esito
+La striscia in basso nel laboratorio mostra otto passi del cammino: l'asta si inclina, compare il tratto in alto. Lungo la strada si attraversa la zona di un'altra cifra, l'$8$, e se ne vede la traccia. Il piano è una mappa di forme, e fra due città si passa per i paesi che ci sono.
+@ The strip at the bottom of the laboratory shows eight steps of the way: the stem tilts, the stroke at the top appears. Along the road we cross the area of another digit, the $8$, and we see its trace. The plane is a map of shapes, and between two cities we pass through whatever villages there are.
+:::
+::: laboratorio genera
+{"vista":"piano","x":0.4,"y":0.9,"da":1,"a":7}
+---
+Tocca il piano dove le cifre sono fitte, poi in una zona vuota, poi molto lontano dal centro. Quando smetti di riconoscere una cifra?
+@ Tap the plane where the digits are thick, then in an empty area, then very far from the centre. When do you stop recognising a digit?
+:::
+Con due numeri si perde molto. Su duecento cifre nuove l'errore medio per quadretto è $0{,}037$; chi disegna sempre la cifra media sbaglia di $0{,}073$. Metà strada, con $64$ toni ridotti a $2$.
+@ With two numbers much is lost. On two hundred new digits the mean error per square is $0.037$; whoever always draws the average digit is wrong by $0.073$. Halfway, with $64$ tones reduced to $2$.
+
+# formalismo
+::: lettura Una clessidra ¦ An hourglass
+{{fig:clessidradidue}}
+---
+Il codificatore $c$ riduce $x$ a un codice $z$ con pochi numeri, il disegnatore $g$ lo riapre. Si addestrano insieme, chiedendo che l'uscita somigli all'ingresso.
+@ The encoder $c$ reduces $x$ to a code $z$ with few numbers, the decoder $g$ opens it up again. They are trained together, asking that the output resemble the input.
+$$\min\;\frac1n\sum_i\big\lVert x_i-\parte{d}{g}\big(\parte{c}{c}(x_i)\big)\big\rVert^2,\qquad \parte{z}{z=c(x)}$$
+[c] ⟦codifica¦encoder⟧ : una rete che si stringe, da $64$ a $2$ numeri
+@ a network that narrows, from $64$ to $2$ numbers
+[z] ⟦codice¦code⟧ : il collo della clessidra; più è stretto, più la rete deve scegliere che cosa conservare
+@ the neck of the hourglass; the narrower it is, the more the network must choose what to keep
+[d] ⟦disegna¦decoder⟧ : una rete che si allarga, da $2$ a $64$; da sola è già una macchina che inventa
+@ a network that widens, from $2$ to $64$; on its own it is already a machine that invents
+:::
+Nessuna etichetta: la risposta giusta è l'ingresso stesso. Se $c$ e $g$ sono lineari si ritrova la proiezione sulle prime componenti principali. Con le attivazioni il piano può essere curvo.
+@ No labels: the right answer is the input itself. If $c$ and $g$ are linear we find again the projection onto the first principal components. With activations the plane can be curved.
+**Un modello che genera** ha bisogno di un'altra cosa: sapere quali codici scegliere. La clessidra lascia nel piano buchi in cui nessuno ha controllato che cosa venga disegnato. Il rimedio è chiedere che i codici si dispongano come una distribuzione nota, da cui sia facile estrarre.
+@ **A model that generates** needs one more thing: knowing which codes to choose. The hourglass leaves holes in the plane where nobody has checked what gets drawn. The remedy is to ask that the codes be arranged like a known distribution, easy to draw from.
+**La clessidra variazionale** codifica ogni esempio con una piccola **campana**, di centro $\mu(x)$ e larghezza $\sigma(x)$, estrae $z$ da lì, e paga una multa se quelle campane si allontanano da una sola campana standard:
+@ **The variational hourglass** encodes every example with a small **bell**, of centre $\mu(x)$ and width $\sigma(x)$, draws $z$ from there, and pays a fine if those bells move away from a single standard bell:
+= $$\lVert x-g(z)\rVert^2+\beta\,\sum_j\tfrac12\big(\mu_j^2+\sigma_j^2-1-\ln\sigma_j^2\big),\qquad z=\mu+\sigma\,\epsilon.$$
+La multa è la divergenza fra due campane. Il primo termine vuole codici ben separati, il secondo li stringe attorno all'origine: ne esce un piano senza buchi, in cui punti vicini danno disegni simili. Per inventare si estrae $z$ dalla campana standard e si calcola $g(z)$.
+@ The fine is the divergence between two bells. The first term wants well-separated codes, the second squeezes them around the origin: what comes out is a plane without holes, in which nearby points give similar drawings. To invent we draw $z$ from the standard bell and calculate $g(z)$.
+::: legge Due modi di avere un modello dei dati ¦ Two ways of having a model of the data
+Un modello che **distingue** impara $P(y\mid x)$: data l'immagine, la classe. Un modello che **genera** impara $P(x)$, oppure $P(x\mid y)$: quali immagini esistono, e con quale frequenza. Con il secondo e la regola di Bayes si ottiene anche il primo.
+@ A model that **discriminates** learns $P(y\mid x)$: given the image, the class. A model that **generates** learns $P(x)$, or $P(x\mid y)$: which images exist, and how often. With the second and Bayes' rule we obtain the first as well.
+:::
+Generare è molto più difficile. Per distinguere due specie di fiori basta un confine; per disegnarne uno bisogna sapere tutto ciò che un fiore può essere.
+@ Generating is much harder. To tell two species of flowers apart a boundary is enough; to draw one we must know everything a flower can be.
+::: approfondimento Comprimere per capire ¦ Compressing to understand
+Reti che copiano il proprio ingresso passando per una strettoia furono studiate già negli anni Ottanta. Nel $2006$ Geoffrey Hinton e Ruslan Salakhutdinov mostrarono che, con molti strati, riassumono immagini e documenti meglio delle componenti principali. La versione con le campane è del $2013$, di Diederik Kingma e Max Welling: collegava le reti alla statistica bayesiana, e dava per la prima volta un modo semplice di addestrare generatori con la retropropagazione. Una clessidra del genere sta ancora oggi dentro molti programmi che creano immagini.
+@ Networks that copy their own input through a bottleneck were studied already in the eighties. In $2006$ Geoffrey Hinton and Ruslan Salakhutdinov showed that, with many layers, they summarise images and documents better than principal components. The version with the bells is from $2013$, by Diederik Kingma and Max Welling: it connected networks to Bayesian statistics, and gave for the first time a simple way of training generators with backpropagation. An hourglass of this kind still sits inside many programs that create images.
+:::
+
+# dimostrazione
+**La multa fra due campane.** In una dimensione, con $q$ di media $\mu$ e larghezza $\sigma$, e $p$ standard:
+@ **The fine between two bells.** In one dimension, with $q$ of mean $\mu$ and width $\sigma$, and $p$ standard:
+= $$D(q\Vert p)=\mathbb E_q\Big[-\ln\sigma-\frac{(z-\mu)^2}{2\sigma^2}+\frac{z^2}2\Big]=-\ln\sigma-\frac12+\frac{\mu^2+\sigma^2}2,$$
+perché $\mathbb E_q[(z-\mu)^2]=\sigma^2$ e $\mathbb E_q[z^2]=\mu^2+\sigma^2$. È zero soltanto se $\mu=0$ e $\sigma=1$. $\square$
+@ because $\mathbb E_q[(z-\mu)^2]=\sigma^2$ and $\mathbb E_q[z^2]=\mu^2+\sigma^2$. It is zero only if $\mu=0$ and $\sigma=1$. $\square$
+**Far passare il gradiente attraverso il caso.** Se $z$ si estraesse da una campana con parametri $\mu,\sigma$, la derivata rispetto a loro non avrebbe senso lungo un'estrazione. Scrivendo $z=\mu+\sigma\epsilon$, con $\epsilon$ estratto da una campana fissa, si ha $\tfrac{\partial z}{\partial\mu}=1$ e $\tfrac{\partial z}{\partial\sigma}=\epsilon$: il caso è un ingresso come gli altri, e il gradiente gli passa accanto. $\square$
+@ **Letting the gradient pass through chance.** If $z$ were drawn from a bell with parameters $\mu,\sigma$, the derivative with respect to them would make no sense along a draw. Writing $z=\mu+\sigma\epsilon$, with $\epsilon$ drawn from a fixed bell, we have $\tfrac{\partial z}{\partial\mu}=1$ and $\tfrac{\partial z}{\partial\sigma}=\epsilon$: chance is an input like the others, and the gradient passes beside it. $\square$
+**Clessidra lineare e componenti principali.** Con $c$ e $g$ lineari e codice di $k$ numeri, $g(c(x))$ sta in un sottospazio di dimensione $k$. Fra i punti di un sottospazio il più vicino a $x$ è la sua proiezione, e il sottospazio che rende minima la somma delle distanze al quadrato è quello delle prime $k$ componenti principali. La rete trova quel sottospazio, con assi in genere diversi. $\square$
+@ **Linear hourglass and principal components.** With $c$ and $g$ linear and a code of $k$ numbers, $g(c(x))$ lies in a subspace of dimension $k$. Among the points of a subspace the nearest to $x$ is its projection, and the subspace that makes the sum of the squared distances smallest is that of the first $k$ principal components. The network finds that subspace, with axes that are in general different. $\square$
+
+# esempi
+::: esempio Quante griglie ¦ How many grids
+Quante cifre diverse di otto quadretti per otto si possono scrivere con diciassette toni? E con immagini di $256\times256$ punti a tre colori e $256$ toni, quante cifre decimali ha il numero delle possibilità?
+@ How many different grids of eight squares by eight can be written with seventeen shades? And with images of $256\times256$ dots in three colours and $256$ shades, how many decimal digits does the number of possibilities have?
+**Le piccole.** $17^{64}=10^{64\cdot\log_{10}17}=10^{64\cdot1{,}230}\approx 10^{78{,}7}$.
+@ **The small ones.** $17^{64}=10^{64\cdot\log_{10}17}=10^{64\cdot1.230}\approx 10^{78.7}$.
+**Le grandi.** $256^{196\,608}$, cioè $196\,608\cdot2{,}408\approx 473\,000$ cifre.
+@ **The large ones.** $256^{196\,608}$, that is $196\,608\cdot2.408\approx 473\,000$ digits.
+**La lettura.** Pescare un volto a caso fra queste è impossibile. Un generatore restringe la ricerca a poche centinaia di numeri ben disposti.
+@ **The reading.** Drawing a face at random from these is impossible. A generator narrows the search to a few hundred well-arranged numbers.
+:::
+::: esempio Il prezzo di un codice ¦ The price of a code
+Un esempio è codificato con $\mu=(1{,}2;-0{,}5)$ e $\sigma=(0{,}4;1)$. Quanto vale la multa, con $\beta=1$?
+@ An example is encoded with $\mu=(1.2;-0.5)$ and $\sigma=(0.4;1)$. What is the fine, with $\beta=1$?
+**Prima coordinata.** $\tfrac12(1{,}44+0{,}16-1-\ln0{,}16)=\tfrac12(0{,}6+1{,}833)\approx 1{,}216$.
+@ **First coordinate.** $\tfrac12(1.44+0.16-1-\ln0.16)=\tfrac12(0.6+1.833)\approx 1.216$.
+**Seconda.** $\tfrac12(0{,}25+1-1-0)=0{,}125$. **In tutto** $1{,}34$ nat.
+@ **Second.** $\tfrac12(0.25+1-1-0)=0.125$. **In all** $1.34$ nats.
+**La lettura.** La prima coordinata porta un'informazione precisa e lontana dal centro, e la paga. La seconda dice poco e costa poco.
+@ **The reading.** The first coordinate carries precise information far from the centre, and pays for it. The second says little and costs little.
+:::
+::: esempio Riconoscere con un generatore ¦ Recognising with a generator
+Un generatore per ogni classe dà a un'immagine $P(x\mid\text{⟦gatto¦cat⟧})=2\cdot10^{-6}$ e $P(x\mid\text{⟦lince¦lynx⟧})=5\cdot10^{-6}$. Nel parco i gatti sono venti volte più delle linci. Che cosa si conclude?
+@ A generator for each class gives an image $P(x\mid\text{cat})=2\cdot10^{-6}$ and $P(x\mid\text{lynx})=5\cdot10^{-6}$. In the park cats are twenty times more than lynxes. What do we conclude?
+**Bayes.** I pesi sono $2\cdot20=40$ e $5\cdot1=5$: gatto con probabilità $\tfrac{40}{45}\approx 89\%$.
+@ **Bayes.** The weights are $2\cdot20=40$ and $5\cdot1=5$: cat with probability $\tfrac{40}{45}\approx 89\%$.
+**La lettura.** L'immagine somiglia più a una lince. La rarità delle linci pesa di più.
+@ **The reading.** The image looks more like a lynx. The rarity of lynxes weighs more.
+:::
+```python Una clessidra da un numero solo ¦ An hourglass with a single number
+from random import Random
+
+r = Random(7)
+⟦dati¦data⟧ = []
+for _ in range(300):
+    t = r.gauss(0, 1)
+    ⟦dati¦data⟧.append([2 * t + r.gauss(0, 0.1), -t + r.gauss(0, 0.1), 0.5 * t + r.gauss(0, 0.1)])
+
+c = [0.1, 0.1, 0.1]
+g = [0.1, 0.2, 0.1]
+
+def ⟦errore¦error⟧():
+    s = 0
+    for x in ⟦dati¦data⟧:
+        z = sum(a * b for a, b in zip(c, x))
+        s += sum((b * z - v) ** 2 for b, v in zip(g, x))
+    return s / len(⟦dati¦data⟧)
+
+print(f"{⟦errore¦error⟧():.3f}")
+for ⟦giro¦step⟧ in range(2000):
+    dc, dg = [0.0] * 3, [0.0] * 3
+    for x in ⟦dati¦data⟧:
+        z = sum(a * b for a, b in zip(c, x))
+        e = [b * z - v for b, v in zip(g, x)]
+        s = sum(p * q for p, q in zip(e, g))
+        dg = [d + 2 * p * z for d, p in zip(dg, e)]
+        dc = [d + 2 * s * v for d, v in zip(dc, x)]
+    c = [a - 0.02 * d / 300 for a, d in zip(c, dc)]
+    g = [a - 0.02 * d / 300 for a, d in zip(g, dg)]
+print(f"{⟦errore¦error⟧():.3f}")
+print([round(v / g[1], 2) for v in g])
+print([round(b * 1.0, 2) for b in g], "<- ⟦codice¦code⟧ 1")
+>>> uscita
+5.470
+0.020
+[-1.99, 1.0, -0.5]
+⟦[0.88, -0.44, 0.22] <- codice 1¦[0.88, -0.44, 0.22] <- code 1⟧
+```
+Tre numeri per esempio, uno solo nel codice. La rete trova la direzione $(2,-1,0{,}5)$ lungo la quale i dati variano davvero: la terza riga la mostra divisa per la seconda coordinata. L'ultima riga è un esempio inventato, quello con codice $1$.
+@ Three numbers per example, only one in the code. The network finds the direction $(2,-1,0.5)$ along which the data really vary: the third line shows it divided by the second coordinate. The last line is an invented example, the one with code $1$.
+
+# errori
+::: errore Credere che la clessidra generi da sola ¦ Believing that the hourglass generates on its own
+Una clessidra semplice sa riaprire i codici che ha visto. In mezzo possono esserci zone mai provate, dove il disegno è privo di senso. Per generare serve una regola su quali codici estrarre, e un addestramento che riempia i buchi.
+@ A plain hourglass can open up again the codes it has seen. In between there may be areas never tried, where the drawing makes no sense. To generate we need a rule about which codes to draw, and a training that fills the holes.
+:::
+::: errore Dare un nome agli assi ¦ Naming the axes
+Nel piano delle cifre viene voglia di dire «il primo numero è l'inclinazione». Riaddestrando con altri pesi di partenza il piano può ruotare, riflettersi, deformarsi. Contano le vicinanze.
+@ In the plane of the digits it is tempting to say “the first number is the slant”. Retraining with other starting weights the plane may rotate, be reflected, be deformed. What counts is who is near whom.
+:::
+::: errore Confondere sfocato e sbagliato ¦ Confusing blurred and wrong
+Chi rende minimo l'errore quadratico disegna la **media** delle possibilità compatibili col codice, e una media di molte cifre è sfocata. Il difetto viene dalla misura dell'errore, più che dalla rete.
+@ Whoever minimises the squared error draws the **mean** of the possibilities compatible with the code, and a mean of many digits is blurred. The defect comes from the measure of the error, more than from the network.
+:::
+
+# esercizi
+::: esercizio Contare la clessidra ¦ Counting the hourglass [base]
+La rete del laboratorio ha strati $64$, $40$, $2$, $40$, $64$. Quanti pesi ha, soglie comprese? Quanti ne usa chi vuole soltanto inventare?
+@ The laboratory's network has layers $64$, $40$, $2$, $40$, $64$. How many weights does it have, thresholds included? How many does somebody use who only wants to invent?
+>>> soluzione
+**Il codificatore.** $40\cdot65+2\cdot41=2682$. **Il disegnatore.** $40\cdot3+64\cdot41=2744$.
+@ **The encoder.** $40\cdot65+2\cdot41=2682$. **The decoder.** $40\cdot3+64\cdot41=2744$.
+---
+**In tutto** $5426$. Per inventare basta il disegnatore.
+@ **In all** $5426$. To invent, the decoder is enough.
+:::
+::: esercizio Multa zero ¦ Zero fine [base]
+Quale codice paga multa zero? Quanto si paga per $\mu=0$ e $\sigma=0{,}1$? E per $\mu=3$, $\sigma=1$?
+@ Which code pays zero fine? How much do we pay for $\mu=0$ and $\sigma=0.1$? And for $\mu=3$, $\sigma=1$?
+>>> soluzione
+**Zero** per $\mu=0$, $\sigma=1$: un codice uguale per tutti, che non racconta nulla.
+@ **Zero** for $\mu=0$, $\sigma=1$: a code equal for everyone, which tells nothing.
+---
+**Stretto.** $\tfrac12(0{,}01-1+4{,}605)\approx 1{,}81$. **Lontano.** $\tfrac12\cdot9=4{,}5$.
+@ **Narrow.** $\tfrac12(0.01-1+4.605)\approx 1.81$. **Far.** $\tfrac12\cdot9=4.5$.
+:::
+::: esercizio Regolare la multa ¦ Adjusting the fine [medio]
+Che cosa succede ai disegni e al piano se $\beta$ è quasi zero? E se è enorme? Come sceglieresti $\beta$?
+@ What happens to the drawings and to the plane if $\beta$ is almost zero? And if it is enormous? How would you choose $\beta$?
+>>> soluzione
+**Quasi zero.** Le campane si stringono a punti e si allontanano: disegni fedeli, buchi nel piano, invenzioni cattive.
+@ **Almost zero.** The bells shrink to points and move apart: faithful drawings, holes in the plane, bad inventions.
+---
+**Enorme.** Tutti i codici diventano la stessa campana standard: il disegnatore non riceve notizie e disegna sempre la cifra media.
+@ **Enormous.** All the codes become the same standard bell: the decoder receives no news and always draws the average digit.
+---
+**La scelta.** Si guardano entrambe le cose su dati tenuti da parte: quanto bene si ricostruisce, e quanto sono credibili i disegni nati da codici estratti.
+@ **The choice.** We look at both things on data kept aside: how well we rebuild, and how believable are the drawings born from drawn codes.
+:::
+::: esercizio Trovare gli intrusi ¦ Finding the intruders [medio]
+Una clessidra è addestrata su suoni di un motore sano. Come la useresti per accorgerti di un guasto, senza aver mai registrato un guasto? Quale rischio corri se la strettoia è troppo larga?
+@ An hourglass is trained on sounds of a healthy engine. How would you use it to notice a fault, without ever having recorded one? What risk do you run if the bottleneck is too wide?
+>>> soluzione
+**L'uso.** Si fa passare il suono nuovo e si misura l'errore di ricostruzione. Un motore sano si rifà bene; un guasto contiene forme mai viste, e l'errore cresce. La soglia si sceglie su suoni sani tenuti da parte.
+@ **The use.** We pass the new sound through and measure the reconstruction error. A healthy engine is rebuilt well; a fault contains shapes never seen, and the error grows. The threshold is chosen on healthy sounds kept aside.
+---
+**Il rischio.** Con una strettoia larga la rete impara a copiare qualunque cosa, guasti compresi, e l'errore resta basso.
+@ **The risk.** With a wide bottleneck the network learns to copy anything, faults included, and the error stays low.
+:::
+::: esercizio Media di due possibilità ¦ Mean of two possibilities [avanzato]
+Dato un codice $z$, metà delle immagini compatibili ha un certo quadretto a $1$ e metà a $0$. Quale valore disegna una rete che rende minimo l'errore quadratico? E una che rende minimo l'errore assoluto? E una che deve dare una **probabilità** per ogni valore? Che cosa insegna sulle immagini sfocate?
+@ Given a code $z$, half of the compatible images have a certain square at $1$ and half at $0$. What value does a network that minimises the squared error draw? And one that minimises the absolute error? And one that must give a **probability** for every value? What does it teach about blurred images?
+>>> soluzione
+**Quadratico.** $\tfrac12(v-1)^2+\tfrac12v^2$ è minimo in $v=\tfrac12$: grigio, che nessuna immagine vera ha.
+@ **Squared.** $\tfrac12(v-1)^2+\tfrac12v^2$ is smallest at $v=\tfrac12$: grey, which no true image has.
+---
+**Assoluto.** $\tfrac12|v-1|+\tfrac12|v|=\tfrac12$ per ogni $v$ fra $0$ e $1$: indifferente.
+@ **Absolute.** $\tfrac12|v-1|+\tfrac12|v|=\tfrac12$ for every $v$ between $0$ and $1$: indifferent.
+---
+**Con le probabilità** la risposta è «metà e metà», e **estraendo** si ottiene un quadretto nitido, $0$ oppure $1$.
+@ **With probabilities** the answer is “half and half”, and by **drawing** we get a sharp square, $0$ or $1$.
+---
+**La lezione.** La nitidezza torna quando il modello descrive una distribuzione e ne estrae un caso, al posto di darne la media.
+@ **The lesson.** Sharpness comes back when the model describes a distribution and draws a case from it, instead of giving its mean.
+:::
+
+# domande
+::: domanda Il codice più stretto ¦ The narrowest code
+Che cosa costringe la clessidra a imparare qualcosa di utile, invece di copiare l'ingresso?
+@ What forces the hourglass to learn something useful, instead of copying the input?
+(x) La strettoia. | Con pochi numeri a disposizione sopravvive soltanto ciò che serve a distinguere gli esempi.
+@ The bottleneck. | With few numbers available only what serves to tell the examples apart survives.
+( ) Le etichette degli esempi. | Qui le etichette mancano: la risposta è l'ingresso.
+@ The labels of the examples. | Here there are no labels: the answer is the input.
+( ) Il numero degli strati. | Una rete profonda senza strettoia può comunque copiare.
+@ The number of layers. | A deep network without a bottleneck can still copy.
+:::
+::: domanda Un punto lontano ¦ A far point
+Chiedi al disegnatore il codice $(9,-9)$, mentre tutti gli esempi stanno fra $-3$ e $3$. Che cosa ottieni?
+@ You ask the decoder for the code $(9,-9)$, while all the examples lie between $-3$ and $3$. What do you get?
+( ) La cifra più vicina a quel punto. | Il disegnatore ignora gli esempi: calcola e basta.
+@ The digit nearest to that point. | The decoder ignores the examples: it simply calculates.
+(x) Un disegno qualunque, su cui nessuno ha mai controllato la rete. | La rete dà sempre un'uscita; lontano dagli esempi manca ogni garanzia.
+@ Some drawing or other, on which nobody has ever checked the network. | The network always gives an output; far from the examples there is no guarantee at all.
+( ) Un errore: il punto è fuori dalla mappa. | La funzione $g$ è definita ovunque.
+@ An error: the point is off the map. | The function $g$ is defined everywhere.
+:::
+::: domanda Distinguere e generare ¦ Discriminating and generating
+Un modello distingue perfettamente fotografie di gatti e di cani. Se ne può ricavare un generatore di gatti?
+@ A model perfectly tells photographs of cats and dogs apart. Can we get a cat generator out of it?
+( ) Sì, invertendo la rete. | Moltissime immagini, quasi tutte nebbia, ricevono «gatto» con sicurezza alta.
+@ Yes, by inverting the network. | A great many images, almost all fog, receive “cat” with high confidence.
+( ) Sì, scegliendo l'immagine con la probabilità più alta. | Si ottengono spesso trame strane, che convincono solo la rete.
+@ Yes, by choosing the image with the highest probability. | We often get strange textures, which convince only the network.
+(x) No: conosce il confine fra le due classi, e ignora come sono fatte le immagini vere. | Per generare serve un modello di $P(x)$, molto più ricco di un confine.
+@ No: it knows the boundary between the two classes, and ignores what true images are like. | To generate we need a model of $P(x)$, much richer than a boundary.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una clessidra comprime un esempio in pochi numeri e lo rifà; il disegnatore, da solo, inventa.
+@ An hourglass compresses an example into a few numbers and rebuilds it; the decoder, on its own, invents.
+- Codici vicini danno disegni simili, e fra due esempi si cammina.
+@ Nearby codes give similar drawings, and between two examples we can walk.
+- Per estrarre codici buoni li si spinge a disporsi come una campana, senza buchi.
+@ To draw good codes we push them to arrange themselves like a bell, without holes.
+- Generare chiede di sapere com'è fatto tutto il mondo degli esempi, molto più di un confine.
+@ Generating requires knowing what the whole world of the examples is like, much more than a boundary.
+:::
+**Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
+@ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
+**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+@ **Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1); [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Imparare una distribuzione](unit:modelli-generativi-2).
+@ **After this lesson**: [Learning a distribution](unit:modelli-generativi-2).
+**Per approfondire**: D. Kingma, M. Welling, «Auto-Encoding Variational Bayes», 2013; G. Hinton, R. Salakhutdinov, «Reducing the Dimensionality of Data with Neural Networks», *Science*, 2006; S. Prince, *Understanding Deep Learning*, capitoli 14 e 17.
+@ **Further reading**: D. Kingma, M. Welling, “Auto-Encoding Variational Bayes”, 2013; G. Hinton, R. Salakhutdinov, “Reducing the Dimensionality of Data with Neural Networks”, *Science*, 2006; S. Prince, *Understanding Deep Learning*, chapters 14 and 17.
