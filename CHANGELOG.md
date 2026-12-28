@@ -7,6 +7,7 @@
 - L'ultima lezione mostra perché sotto una soglia conviene crescere, che cosa hanno misurato i laboratori fra il 2024 e il 2026 e quanti qubit fisici costa un qubit affidabile.
 - Le lezioni su interferenza, coppie, universalità, programmi, algoritmo di Shor e codice di Hamming portano ora a quelle nuove.
 - Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+- Una prova nuova confronta riga per riga i numeri delle due lingue. Ha trovato una somma di quadrati sbagliata nell'edizione inglese della lezione su Gram e Schmidt, 3,33 al posto di 3,22, e alcune legende inglesi più corte di quelle italiane: sono corrette.
 
 # 3.18.0: gli algoritmi quantistici
 

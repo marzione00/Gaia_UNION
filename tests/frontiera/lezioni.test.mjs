@@ -404,3 +404,32 @@ test('i conti della prima lezione tornano', () => {
         ]
     );
 });
+
+test('riga per riga, l’inglese riporta gli stessi numeri con la virgola e le stesse formule nelle legende', () => {
+    const cartelle = ['../../content/frontiera/lezioni/', '../../lingue/en/contenuti/frontiera/lezioni/'].map(
+            c => new URL(c, import.meta.url)
+        ),
+        formule = r => r.match(/\$[^$]+\$/g) || [],
+        decimali = (r, che) => formule(r).flatMap(f => f.match(che) || []),
+        legenda = /^\[[a-z]\] .*? : (.*)$/i;
+    let righe = 0;
+    for (const f of fs.readdirSync(cartelle[0]).filter(f => f.endsWith('.md'))) {
+        const [it, en] = cartelle.map(c => fs.readFileSync(new URL(f, c), 'utf8').split('\n'));
+        assert.equal(it.length, en.length, `${f}: le righe sono in numero diverso`);
+        let codice = false;
+        it.forEach((r, i) => {
+            if (r.startsWith('```')) codice = !codice;
+            if (codice) return;
+            const nota = `${f}, riga ${i + 1}: ${r.slice(0, 120)}`,
+                ci = decimali(en[i], /\d+\.\d+/g);
+            for (const n of decimali(r, /\d+\{,\}\d+/g).map(n => n.replace('{,}', '.'))) {
+                assert.ok(ci.includes(n), `${nota}: manca ${n}`);
+                ci.splice(ci.indexOf(n), 1);
+                righe++;
+            }
+            const [, voce] = legenda.exec(r) || [];
+            if (voce) assert.equal(formule(legenda.exec(en[i])?.[1] ?? '').length, formule(voce).length, nota);
+        });
+    }
+    assert.ok(righe > 5000, `soltanto ${righe} numeri confrontati`);
+});

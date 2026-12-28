@@ -71,10 +71,10 @@ Ogni addendo è una storia possibile. Se qualcuno sapesse quale è avvenuta, res
 {{fig:trepalleschiacciate}}
 ---
 $$\parte{x}{(x,\ qy,\ qz)},\qquad\parte{z}{(qx,\ qy,\ z)},\qquad\parte{c}{(\sqrt{1-\gamma}\,x,\ \sqrt{1-\gamma}\,y,\ (1-\gamma)z+\gamma)}$$
-[x] ⟦scambio¦flip⟧ : $K=\sqrt{1-p}\,I,\ \sqrt p\,X$, ⟦con¦with⟧ $q=1-2p$. L'asse $x$ resta intatto
-@ the $x$ axis stays intact
+[x] ⟦scambio¦flip⟧ : $K=\sqrt{1-p}\,I,\ \sqrt p\,X$, con $q=1-2p$. L'asse $x$ resta intatto
+@ $K=\sqrt{1-p}\,I,\ \sqrt p\,X$, with $q=1-2p$. The $x$ axis stays intact
 [z] ⟦segno¦sign⟧ : $K=\sqrt{1-p}\,I,\ \sqrt p\,Z$. Restano $0$ e $1$, svanisce l'accordo
-@ $0$ and $1$ remain, the agreement vanishes
+@ $K=\sqrt{1-p}\,I,\ \sqrt p\,Z$. $0$ and $1$ remain, the agreement vanishes
 [c] ⟦caduta¦decay⟧ : con probabilità $\gamma$ chi sta in $\ket1$ finisce in $\ket0$, e la palla si sposta
 @ with probability $\gamma$ whatever is in $\ket1$ ends up in $\ket0$, and the ball moves
 :::

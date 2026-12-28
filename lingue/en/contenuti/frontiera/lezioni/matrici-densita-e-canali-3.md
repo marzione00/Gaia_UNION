@@ -70,8 +70,8 @@ Each term is a possible story. If someone knew which one took place, a definite 
 ---
 $$\parte{x}{(x,\ qy,\ qz)},\qquad\parte{z}{(qx,\ qy,\ z)},\qquad\parte{c}{(\sqrt{1-\gamma}\,x,\ \sqrt{1-\gamma}\,y,\ (1-\gamma)z+\gamma)}$$
 
-[x] flip : the $x$ axis stays intact
-[z] sign : $0$ and $1$ remain, the agreement vanishes
+[x] flip : $K=\sqrt{1-p}\,I,\ \sqrt p\,X$, with $q=1-2p$. The $x$ axis stays intact
+[z] sign : $K=\sqrt{1-p}\,I,\ \sqrt p\,Z$. $0$ and $1$ remain, the agreement vanishes
 [c] decay : with probability $\gamma$ whatever is in $\ket1$ ends up in $\ket0$, and the ball moves
 :::
 

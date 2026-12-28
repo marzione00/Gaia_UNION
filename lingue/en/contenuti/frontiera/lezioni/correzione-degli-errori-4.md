@@ -61,8 +61,8 @@ The questions alternate as on a chessboard. Half are products of four $Z$s and d
 $$\parte{l}{s_k}=\Bigl(\parte{x}{\textstyle\sum_{q\in k}e_q}\Bigr)\bmod2\qquad\parte{d}{k=\{q_1,q_2,q_3,q_4\}}$$
 
 [d] the questions : each looks at the four qubits at its corners
-[x] $e_q$ : $1$ if qubit $q$ has undergone an $X$
-[l] $s_k$ : the chain touches the tiles in the middle twice, and only once those at the ends
+[x] $e_q$ : the errors: $1$ if qubit $q$ has undergone an $X$
+[l] $s_k$ : the lights: the chain touches the tiles in the middle twice, and only once those at the ends
 :::
 
 **The data.** $\bar X$ is a column of $X$s from the top edge to the bottom one; $\bar Z$ a row of $Z$s from left to right. A column and a row meet at one qubit, so they anticommute, as they must. The shortest crossing counts $d$ qubits: that is the distance.

@@ -66,12 +66,12 @@ Le tre carte passano l'esame: due carte diverse hanno in comune due numeri, e ci
 {{fig:triangolodisette}}
 ---
 $$\parte{a}{Z_4Z_5Z_6Z_7,\ X_4X_5X_6X_7}\quad\parte{b}{Z_2Z_3Z_6Z_7,\ X_2X_3X_6X_7}\quad\parte{c}{Z_1Z_3Z_5Z_7,\ X_1X_3X_5X_7}$$
-[a] $1\cdot\cdot$ : ⟦la cifra dei quattro¦the digit of the fours⟧: accesa se il colpevole è $4,5,6$ o $7$
-@ on if the culprit is $4,5,6$ or $7$
-[b] $\cdot1\cdot$ : ⟦la cifra dei due¦the digit of the twos⟧: accesa per $2,3,6,7$
-@ on for $2,3,6,7$
-[c] $\cdot\cdot1$ : ⟦la cifra degli uni¦the digit of the ones⟧: accesa per i numeri dispari
-@ on for the odd numbers
+[a] $1\cdot\cdot$ : la cifra dei quattro: accesa se il colpevole è $4,5,6$ o $7$
+@ the digit of the fours: on if the culprit is $4,5,6$ or $7$
+[b] $\cdot1\cdot$ : la cifra dei due: accesa per $2,3,6,7$
+@ the digit of the twos: on for $2,3,6,7$
+[c] $\cdot\cdot1$ : la cifra degli uni: accesa per i numeri dispari
+@ the digit of the ones: on for the odd numbers
 :::
 ::: definizione Stabilizzatori ¦ Stabilizers
 Le domande di un codice, con tutti i loro prodotti, si chiamano **stabilizzatori**: lo stato protetto dà sempre $+1$, cioè resta stabile. Ogni domanda indipendente dimezza lo spazio. Con $n$ qubit e $n-k$ domande restano $k$ qubit protetti.

@@ -67,7 +67,7 @@ $$\frac{p_m}{q_m}=\frac{c_m\,p_{m-1}+p_{m-2}}{c_m\,q_{m-1}+q_{m-2}},\qquad\parte
 [y] $\tfrac yQ$ : the reading divided by the number of places, $\tfrac{427}{512}$
 [p] $\tfrac01,\tfrac11$ : the first convergents, one on each side
 [r] $\tfrac56$ : the last with denominator smaller than $n$: the candidate
-[a] $\tfrac j6$ : at distance $\tfrac16$
+[a] $\tfrac j6$ : the other possible fractions, at distance $\tfrac16$
 :::
 
 ::: legge When the fraction is a convergent

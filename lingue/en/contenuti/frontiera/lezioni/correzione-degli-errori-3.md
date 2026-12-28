@@ -64,9 +64,9 @@ The three cards pass the exam: two different cards have two numbers in common, a
 ---
 $$\parte{a}{Z_4Z_5Z_6Z_7,\ X_4X_5X_6X_7}\quad\parte{b}{Z_2Z_3Z_6Z_7,\ X_2X_3X_6X_7}\quad\parte{c}{Z_1Z_3Z_5Z_7,\ X_1X_3X_5X_7}$$
 
-[a] $1\cdot\cdot$ : on if the culprit is $4,5,6$ or $7$
-[b] $\cdot1\cdot$ : on for $2,3,6,7$
-[c] $\cdot\cdot1$ : on for the odd numbers
+[a] $1\cdot\cdot$ : the digit of the fours: on if the culprit is $4,5,6$ or $7$
+[b] $\cdot1\cdot$ : the digit of the twos: on for $2,3,6,7$
+[c] $\cdot\cdot1$ : the digit of the ones: on for the odd numbers
 :::
 
 ::: definizione Stabilizers

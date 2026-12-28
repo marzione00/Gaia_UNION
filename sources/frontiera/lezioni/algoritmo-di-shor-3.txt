@@ -71,8 +71,8 @@ $$\frac{p_m}{q_m}=\frac{c_m\,p_{m-1}+p_{m-2}}{c_m\,q_{m-1}+q_{m-2}},\qquad\parte
 @ the first convergents, one on each side
 [r] $\tfrac56$ : l'ultima con denominatore minore di $n$: il candidato
 @ the last with denominator smaller than $n$: the candidate
-[a] $\tfrac j6$ : ⟦le altre frazioni possibili¦the other possible fractions⟧, a distanza $\tfrac16$
-@ at distance $\tfrac16$
+[a] $\tfrac j6$ : le altre frazioni possibili, a distanza $\tfrac16$
+@ the other possible fractions, at distance $\tfrac16$
 :::
 ::: legge Quando la frazione è una ridotta ¦ When the fraction is a convergent
 Se $\Bigl|\dfrac yQ-\dfrac kr\Bigr|<\dfrac1{2r^2}$, allora $\dfrac kr$, ridotta ai minimi termini, è una delle ridotte di $\dfrac yQ$.

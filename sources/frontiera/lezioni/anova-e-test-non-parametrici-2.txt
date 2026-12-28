@@ -117,7 +117,7 @@ Si prevedono tre medie $10$, $10$, $12$ con $\sigma=3$. Quanti dati per gruppo s
 @ **The calculation.** $\tfrac{9+1.33\,n}9=5$ gives $n=27$. With ten per group we expect $F\approx 2.5$, below the threshold: the experiment would very probably be inconclusive.
 :::
 Il programma scrive la tavola delle piante e poi mette alla prova la soglia $3{,}35$ in tre mondi senza differenze: varianze uguali, varianze diverse con gruppi uguali, varianze diverse con gruppi di grandezza diversa.
-@ The program writes the table of the plants and then tests the threshold in three worlds without differences: equal variances, different variances with equal groups, different variances with groups of different size.
+@ The program writes the table of the plants and then tests the threshold $3.35$ in three worlds without differences: equal variances, different variances with equal groups, different variances with groups of different size.
 ```python Quando fidarsi della soglia ¦ When to trust the threshold
 import random
 

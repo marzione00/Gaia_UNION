@@ -64,10 +64,10 @@ I controlli arrivano alla trasformata inversa nello stato $\tfrac1{\sqrt N}\sum_
 $$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{\delta=N\varphi-y}$$
 [f] $\delta$ : quanti posti separano la lettura dalla fase vera
 @ how many places separate the reading from the true phase
-[v] $|\delta|\le1$ : ⟦i due posti vicini¦the two neighbouring places⟧: insieme almeno l'$81\%$
-@ together at least $81\%$
-[r] $|\delta|>1$ : ⟦le code¦the tails⟧: scendono come $\tfrac1{\delta^2}$
-@ they fall as $\tfrac1{\delta^2}$
+[v] $|\delta|\le1$ : i due posti vicini: insieme almeno l'$81\%$
+@ the two neighbouring places: together at least $81\%$
+[r] $|\delta|>1$ : le code: scendono come $\tfrac1{\delta^2}$
+@ the tails: they fall as $\tfrac1{\delta^2}$
 :::
 Se la fase è un valore leggibile, $\delta$ è zero per quella lettura e un numero intero per tutte le altre: la prima esce con certezza, come nella [lezione precedente](unit:stima-di-fase-2).
 @ If the phase is a readable value, $\delta$ is zero for that reading and an integer for all the others: the first comes out with certainty, as in the [previous lesson](unit:stima-di-fase-2).

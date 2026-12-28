@@ -61,8 +61,8 @@ The controls arrive at the inverse transform in the state $\tfrac1{\sqrt N}\sum_
 $$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{\delta=N\varphi-y}$$
 
 [f] $\delta$ : how many places separate the reading from the true phase
-[v] $|\delta|\le1$ : together at least $81\%$
-[r] $|\delta|>1$ : they fall as $\tfrac1{\delta^2}$
+[v] $|\delta|\le1$ : the two neighbouring places: together at least $81\%$
+[r] $|\delta|>1$ : the tails: they fall as $\tfrac1{\delta^2}$
 :::
 
 If the phase is a readable value, $\delta$ is zero for that reading and an integer for all the others: the first comes out with certainty, as in the [previous lesson](unit:stima-di-fase-2).

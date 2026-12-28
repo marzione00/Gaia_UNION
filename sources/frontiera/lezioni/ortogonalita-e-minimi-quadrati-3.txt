@@ -40,7 +40,7 @@ Per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, quale retta rende minima la somm
 @ $y=2.75$, the mean of the values.
 >>> esito
 Con $q=0$ e $m=1{,}1$ gli scarti sono $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$, e la somma dei quadrati è $2{,}7$. La retta per gli estremi dà circa $3{,}22$, $y=x$ dà $3$, la media dà $8{,}75$. La retta migliore manca tutti e quattro i punti, come accade quasi sempre, perché accontenta l'insieme.
-@ With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.33$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
+@ With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.22$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
 :::
 ::: laboratorio minimi
 {"punti":[[1,1],[2,3],[3,2],[4,5]],"retta":[2,0]}

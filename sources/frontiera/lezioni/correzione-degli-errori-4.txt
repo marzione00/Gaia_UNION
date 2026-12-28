@@ -64,10 +64,10 @@ Le domande si alternano come su una scacchiera. Metà sono prodotti di quattro $
 $$\parte{l}{s_k}=\Bigl(\parte{x}{\textstyle\sum_{q\in k}e_q}\Bigr)\bmod2\qquad\parte{d}{k=\{q_1,q_2,q_3,q_4\}}$$
 [d] ⟦le domande¦the questions⟧ : ognuna guarda i quattro qubit ai suoi angoli
 @ each looks at the four qubits at its corners
-[x] $e_q$ : ⟦gli errori¦the errors⟧: $1$ se il qubit $q$ ha subito una $X$
-@ $1$ if qubit $q$ has undergone an $X$
-[l] $s_k$ : ⟦le luci¦the lights⟧: la fila tocca due volte le caselle di mezzo, e una volta sola quelle ai capi
-@ the chain touches the tiles in the middle twice, and only once those at the ends
+[x] $e_q$ : gli errori: $1$ se il qubit $q$ ha subito una $X$
+@ the errors: $1$ if qubit $q$ has undergone an $X$
+[l] $s_k$ : le luci: la fila tocca due volte le caselle di mezzo, e una volta sola quelle ai capi
+@ the lights: the chain touches the tiles in the middle twice, and only once those at the ends
 :::
 **Il dato.** $\bar X$ è una colonna di $X$ dal bordo di sopra a quello di sotto; $\bar Z$ una riga di $Z$ da sinistra a destra. Una colonna e una riga si incontrano in un qubit, quindi anticommutano, come devono. Il più corto attraversamento conta $d$ qubit: ecco la distanza.
 @ **The data.** $\bar X$ is a column of $X$s from the top edge to the bottom one; $\bar Z$ a row of $Z$s from left to right. A column and a row meet at one qubit, so they anticommute, as they must. The shortest crossing counts $d$ qubits: that is the distance.
