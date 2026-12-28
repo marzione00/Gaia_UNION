@@ -217,8 +217,8 @@ Una rete con tre mappe riconosce $90$ immagini su $100$. Senza $A$ ne riconosce 
 **$A$ e $B$** perdono $2$ e $3$ da sole e $50$ insieme: dicono quasi la stessa cosa, e la rete ne ha bisogno almeno una.
 @ **$A$ and $B$** lose $2$ and $3$ alone and $50$ together: they say almost the same thing, and the network needs at least one.
 ---
-**$C$** porta una notizia che le altre non hanno: $20$ immagini dipendono da lei.
-@ **$C$** carries news the others lack: $20$ images depend on it.
+**$C$** porta una notizia tutta sua, da cui dipendono $20$ immagini.
+@ **$C$** carries news of its own, on which $20$ images depend.
 ---
 **Mancano** le coppie con $C$ e il caso senza nessuna, che dà il punto di partenza.
 @ **Missing** are the pairs with $C$ and the case with none, which gives the starting point.

@@ -131,7 +131,7 @@ export function apri(q) {
                 alto: 332,
                 bene: noti && detto === vero,
                 frase: !noti
-                    ? 'Il motivo passa per la prima volta: la rete può soltanto tirare a indovinare.'
+                    ? 'Il motivo passa per la prima volta: la rete scommette quasi sempre sul primo simbolo.'
                     : detto === vero
                       ? `La rete ha già visto passare ${S[i]}, e ricorda che dopo veniva ${vero}.`
                       : 'La rete ha già visto questo simbolo, e questa volta sbaglia la continuazione.'

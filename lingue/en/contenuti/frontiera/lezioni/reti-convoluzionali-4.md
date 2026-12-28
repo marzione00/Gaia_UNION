@@ -207,7 +207,7 @@ A network with three maps recognises $90$ images out of $100$. Without $A$ it re
 >>> soluzione
 **$A$ and $B$** lose $2$ and $3$ alone and $50$ together: they say almost the same thing, and the network needs at least one.
 ---
-**$C$** carries news the others lack: $20$ images depend on it.
+**$C$** carries news of its own, on which $20$ images depend.
 ---
 **Missing** are the pairs with $C$ and the case with none, which gives the starting point.
 :::

@@ -404,3 +404,147 @@ def imbutodimappe(en):
         ),
     ]
     return dict(w=420, h=196, items=it)
+
+
+# ----------------------------------------------------------------- transformer
+
+
+@fig
+def pezzoepostosommati(en):
+    # un pezzo di parola pesca la sua riga da una tabella, il posto porta il suo segno, i due si sommano
+    pezzi = ('re', 'sam', 'pling_') if en else ('cam', 'pion', 'ato_')
+    it = []
+    for k, s in enumerate(pezzi):
+        x = 26 + 74 * k
+        vivo = k == 1
+        it += [
+            riquadro(x, 24, 68, 32, 'force' if vivo else 'muted', **({'parte': 'e'} if vivo else {})),
+            scritta(x + 34, 46, s, 'force' if vivo else 'muted', 16, **({'parte': 'e'} if vivo else {})),
+            scritta(x + 34, 16, str(k + 1), 'force2' if vivo else 'muted', 13.5, **({'parte': 'p'} if vivo else {})),
+        ]
+    e = (0.7, 0.2, 0.9, 0.4, 0.6, 0.1)
+    q = (0.3, 0.8, 0.5, 0.6, 0.2, 0.9)
+
+    def riga(x, y, v, c, parte):
+        out = []
+        for j, a in enumerate(v):
+            out += [
+                riquadro(x + 24 * j, y, 23, 30, c, r=2, parte=parte),
+                dict(t='rect', p=[x + 24 * j + 4, y + 26 - 21 * min(a, 1), 15, 21 * min(a, 1)], c=c, r=1, parte=parte),
+            ]
+        return out
+
+    it += [
+        freccia([134, 58, 134, 84], 'force', 2.2, parte='e'),
+        *riga(62, 88, e, 'force', 'e'),
+        scritta(134, 142, '+', 'ax', 20),
+        *riga(62, 152, q, 'force2', 'p'),
+        freccia([212, 135, 252, 135], 'ax', 2.4),
+        *riga(260, 120, [(a + b) / 2 for a, b in zip(e, q)], 'accent', 's'),
+        scritta(332, 106, T(en, 'ingresso della rete', 'input of the network'), 'accent', 15, parte='s'),
+        scritta(230, 84, T(en, 'riga del pezzo', 'row of the piece'), 'force', 15, a='start', parte='e'),
+        scritta(230, 196, T(en, 'segno del posto', 'mark of the place'), 'force2', 15, a='start', parte='p'),
+    ]
+    return dict(w=424, h=208, items=it)
+
+
+@fig
+def domandachiavevalore(en):
+    # una parola fa una domanda, le altre rispondono con le chiavi, i contenuti si sommano in proporzione
+    parole = ('the cat', 'saw', 'an apple') if en else ('la gatta', 'vide', 'una mela')
+    pesi = (0.09, 0.05, 0.86)
+    it = [
+        *nodo(66, 112, T(en, '«la»', '“it”'), 'force', 74, parte='q'),
+        scritta(66, 86, T(en, 'domanda q', 'query q'), 'force', 15, parte='q'),
+    ]
+    for k, (s, w) in enumerate(zip(parole, pesi)):
+        y = 44 + 68 * k
+        it += [
+            freccia([104, 112 + 10 * (k - 1), 172, y + 6 * (1 - k)], 'force', 1 + 4 * w, parte='q'),
+            riquadro(176, y - 17, 92, 34, 'force2', parte='k'),
+            scritta(222, y + 5, s, 'force2', 15, parte='k'),
+            scritta(300, y + 5, f'{round(100 * w)}%', 'ax', 15.5, parte='a'),
+            freccia([326, y, 366, 112 + 9 * (k - 1)], 'accent', 1 + 4 * w, parte='v'),
+        ]
+    it += [
+        scritta(222, 18, T(en, 'chiavi k', 'keys k'), 'force2', 15, parte='k'),
+        scritta(300, 18, T(en, 'pesi', 'weights'), 'ax', 15, parte='a'),
+        dict(t='circle', p=[386, 112, 17], c='accent', vuoto=True, w=2.4, parte='v'),
+        scritta(386, 119, '+', 'accent', 22, parte='v'),
+        scritta(386, 152, T(en, 'valori v', 'values v'), 'accent', 15, parte='v'),
+    ]
+    return dict(w=428, h=206, items=it)
+
+
+@fig
+def unbloccoditrasformatore(en):
+    # un blocco: attenzione, poi strato denso, ognuno con la sua normalizzazione e la sua scorciatoia
+    y = 112
+    it = [freccia([14, y, 46, y], 'force2', 2.4, parte='i')]
+    x = 46
+    for nome, c, parte in (
+        (T(en, 'attenzione', 'attention'), 'force', 'a'),
+        (T(en, 'strato denso', 'dense layer'), 'force3', 'd'),
+    ):
+        it += [
+            riquadro(x + 22, y - 24, 102, 48, c, parte=parte),
+            scritta(x + 73, y + 5, nome, c, 15, parte=parte),
+            freccia([x, y, x + 20, y], 'force2', 2.4, parte='i'),
+            freccia([x + 126, y, x + 142, y], c, 2.4, parte=parte),
+            dict(t='circle', p=[x + 154, y, 11], c='accent', vuoto=True, w=2.2),
+            scritta(x + 154, y + 6, '+', 'accent', 18),
+            dict(
+                t='poly', pts=[[x + 8, y], [x + 8, 60], [x + 154, 60], [x + 154, y - 18]], c='force2', w=2.4, parte='i'
+            ),
+            freccia([x + 154, 80, x + 154, y - 12], 'force2', 2.4, parte='i'),
+        ]
+        x += 166
+    it += [
+        freccia([x, y, x + 34, y], 'force2', 2.4, parte='i'),
+        scritta(
+            210,
+            40,
+            T(
+                en,
+                'le scorciatoie portano avanti la riga di ogni posto',
+                'the shortcuts carry forward the row of every place',
+            ),
+            'force2',
+            14.5,
+            parte='i',
+        ),
+        scritta(119, 162, T(en, 'fra posti diversi', 'between places'), 'force', 14.5, parte='a'),
+        scritta(285, 162, T(en, 'dentro ogni posto', 'inside each place'), 'force3', 14.5, parte='d'),
+    ]
+    return dict(w=424, h=176, items=it)
+
+
+@fig
+def quotetagliate(en):
+    # le quote delle parole possibili: come sono, più fredde, tagliate alle prime
+    parole = ('mean', 'line', 'curve', 'road', 'cat') if en else ('media', 'retta', 'curva', 'strada', 'gatta')
+    p = [0.4, 0.25, 0.18, 0.12, 0.05]
+    freddo = [v**2 for v in p]
+    freddo = [v / sum(freddo) for v in freddo]
+    tenute = [v / sum(p[:3]) if k < 3 else 0 for k, v in enumerate(p)]
+    it = []
+    for j, (nome, v, c, parte) in enumerate(
+        (
+            (T(en, 'come sono', 'as they are'), p, 'force', 'o'),
+            (T(en, 'temperatura ½', 'temperature ½'), freddo, 'force2', 't'),
+            (T(en, 'prime tre', 'top three'), tenute, 'accent', 'k'),
+        )
+    ):
+        x = 66 + 122 * j
+        it.append(scritta(x + 46, 20, nome, c, 15, parte=parte))
+        for k, a in enumerate(v):
+            y = 34 + 30 * k
+            if a:
+                it += [
+                    dict(t='rect', p=[x, y, round(100 * a, 1), 20], c=c, r=2, parte=parte),
+                    scritta(x + 100 * a + 6, y + 15, f'{round(100 * a)}%', c, 13.5, a='start', parte=parte),
+                ]
+            else:
+                it.append(scritta(x + 4, y + 15, '×', 'muted', 15, a='start', parte=parte))
+    it += [scritta(56, 49 + 30 * k, s, 'ax', 14.5, a='end') for k, s in enumerate(parole)]
+    return dict(w=432, h=190, items=it)

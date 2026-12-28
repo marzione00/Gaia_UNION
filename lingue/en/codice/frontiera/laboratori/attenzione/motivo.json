@@ -13,7 +13,6 @@
  "{0}, al posto {1}": "{0}, in place {1}",
  "chi guarda chi: riga il posto che chiede": "who looks at whom: row, the place that asks",
  "quote del prossimo": "shares of the next one",
- "Il motivo passa per la prima volta: la rete può soltanto tirare a indovinare.": "The pattern goes by for the first time: the network can only guess.",
  "La rete ha già visto passare {0}, e ricorda che dopo veniva {1}.": "The network has already seen {0} go by, and remembers that {1} came next.",
  "La rete ha già visto questo simbolo, e questa volta sbaglia la continuazione.": "The network has already seen this symbol, and this time it gets the continuation wrong.",
  "tessera {0} {1}": null,
@@ -25,5 +24,6 @@
  "guardato": null,
  "tre": null,
  "cinque": null,
- "spento": null
+ "spento": null,
+ "Il motivo passa per la prima volta: la rete scommette quasi sempre sul primo simbolo.": "The pattern goes by for the first time: the network almost always bets on the first symbol."
 }

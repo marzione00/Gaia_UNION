@@ -1,0 +1,296 @@
+unit: transformer-1
+titolo: Parole in numeri ¦ Words into numbers
+sottotitolo: Pezzi di parola, righe di una tabella, e un segno per ogni posto ¦ Pieces of words, rows of a table, and a mark for every place
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La parola che manca nel dizionario ¦ The word missing from the dictionary
+Una rete lavora con i numeri. Per farle leggere un testo si può dare un numero a ogni parola: «casa» è la $1$, «gatto» la $2$. Poi arriva «gattini», che nel dizionario manca. E anche se ci fosse, perché il $2$ dovrebbe somigliare più al $3$ che al $4817$?
+@ A network works with numbers. To make it read a text we can give every word a number: “house” is $1$, “cat” is $2$. Then “kittenish” arrives, which is missing from the dictionary. And even if it were there, why should $2$ resemble $3$ more than $4817$?
+:::
+Sono due problemi. Il primo: con quali **mattoni** scrivere qualunque testo, compresi nomi, errori e parole nuove. Il secondo: come rappresentare un mattone in modo che significati vicini diano numeri vicini.
+@ These are two problems. The first: with which **bricks** to write any text, including names, mistakes and new words. The second: how to represent a brick so that close meanings give close numbers.
+
+# idea
+::: idea Il tipografo pigro ¦ The lazy typesetter
+Un tipografo compone i testi una lettera alla volta. Dopo qualche giorno nota che «c» e «h» gli servono quasi sempre insieme, e si fa fondere un blocchetto «ch». Poi uno per «che», poi uno per «zione». Ogni volta sceglie la coppia che gli capita più spesso. Dopo qualche centinaio di blocchetti compone le parole comuni con un gesto solo, e quelle rare ancora a pezzi: nessuna gli è impossibile.
+@ A typesetter composes texts one letter at a time. After a few days they notice that “t” and “h” are almost always needed together, and have a block cast for “th”. Then one for “the”, then one for “ing”. Each time they choose the pair that comes up most often. After a few hundred blocks they compose the common words with a single gesture, and the rare ones still in pieces: none is impossible.
+:::
+I blocchetti sono i **pezzi**, in inglese *token*. Ogni pezzo ha una scheda con qualche centinaio di numeri, e la rete impara da sola che cosa scriverci.
+@ The blocks are the **tokens**. Every token has a card with a few hundred numbers, and the network learns on its own what to write there.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il tipografo sa leggere. Le fusioni si scelgono contando, e i pezzi che ne escono ignorano sillabe e radici: a volte tagliano una parola in punti assurdi.
+@ The typesetter can read. The merges are chosen by counting, and the resulting tokens are neither syllables nor roots: at times they cut a word at absurd points.
+- Un blocchetto pesa sempre uguale. Il numero dei pezzi cambia molto da una lingua all'altra: chi scrive in una lingua poco presente nei testi di partenza spende più pezzi per dire la stessa cosa.
+@ A block always weighs the same. The number of tokens varies a lot from one language to another: those who write in a language scarce in the starting texts spend more tokens to say the same thing.
+
+# esperimento
+::: previsione Sessanta fusioni ¦ Sixty merges
+Le fusioni si imparano sul testo di ventiquattro lezioni di questo sito, circa quindicimila parole. Si parte dalle lettere: in un testo nuovo servono più di cinque pezzi per parola, contando il segno che la chiude. Dopo le prime $60$ fusioni, quanti ne servono?
+@ The merges are learned on the text of twenty-four lessons of this site, about fifteen thousand words. We start from the letters: in a new text more than five tokens per word are needed, counting the sign that closes it. After the first $60$ merges, how many are needed?
+( ) Quasi cinque: sessanta coppie sono poche rispetto a migliaia di parole.
+@ Almost five: sixty pairs are few compared with thousands of words.
+(x) Poco più di tre.
+@ A little more than three.
+( ) Circa due e mezzo.
+@ About two and a half.
+( ) Uno: ogni parola diventa un pezzo.
+@ One: every word becomes a token.
+>>> esito
+Si scende da 5,4 a 3,2 pezzi per parola. Le prime coppie valgono molto più delle altre: la più frequente compare più di tremila volte, la sessantesima meno di duecento. Per arrivare a 2,1 servono $400$ fusioni.
+@ We fall from 5.2 to 3.1 tokens per word. The first pairs are worth far more than the others: the most frequent occurs more than three thousand times, the sixtieth fewer than two hundred. To reach 2.1 it takes $400$ merges.
+:::
+::: laboratorio attenzione
+{"vista":"pezzi","fusioni":0}
+---
+Scrivi una parola comune e una inventata, poi aumenta le fusioni. Quale delle due diventa un pezzo solo?
+@ Write a common word and an invented one, then increase the merges. Which of the two becomes a single token?
+:::
+Con $400$ fusioni «mediana» è un pezzo solo, perché in quelle lezioni si ripete spesso. «Zebra», assente da quelle pagine, resta in quattro pezzi: si scrive lo stesso.
+@ With $400$ merges “median” is a single token, because it is repeated often in those lessons. “Zebra”, which is never there, stays in several tokens: it can be written all the same.
+
+# formalismo
+**Le fusioni.** Si parte dal testo scritto in lettere, con un segno che chiude ogni parola. Si contano le coppie di vicini, si fonde la più frequente in un pezzo nuovo, e si ricomincia, per un numero di giri deciso in anticipo. Il **vocabolario** è formato dalle lettere e dalle fusioni. Una parola nuova si taglia ripetendo le stesse fusioni nello stesso ordine.
+@ **The merges.** We start from the text written in letters, with a sign closing every word. We count the pairs of neighbours, merge the most frequent into a new token, and start again, for a number of rounds decided in advance. The **vocabulary** is made of the letters and the merges. A new word is cut by repeating the same merges in the same order.
+::: lettura L'ingresso della rete ¦ The input of the network
+{{fig:pezzoepostosommati}}
+---
+Ogni pezzo $t$ pesca la sua riga da una tabella $E$ con $V$ righe e $d$ colonne. Il posto $i$ aggiunge il suo segno.
+@ Every token $t$ picks its row from a table $E$ with $V$ rows and $d$ columns. The place $i$ adds its mark.
+$$\parte{s}{x_i}=\parte{e}{E_{t_i}}+\parte{p}{P_i}$$
+[e] ⟦riga del pezzo¦row of the token⟧ : $d$ numeri imparati insieme al resto della rete, uguali ovunque il pezzo compaia
+@ $d$ numbers learned together with the rest of the network, the same wherever the token appears
+[p] ⟦segno del posto¦mark of the place⟧ : senza di lui «il cane morde l'uomo» e «l'uomo morde il cane» sarebbero lo stesso mucchio di pezzi
+@ without it “the dog bites the man” and “the man bites the dog” would be the same heap of tokens
+[s] ⟦ingresso¦input⟧ : una riga per posto; un testo di $n$ pezzi diventa una tabella $n\times d$
+@ one row per place; a text of $n$ tokens becomes an $n\times d$ table
+:::
+Prendere una riga equivale a moltiplicare $E$ per un vettore con un solo $1$: la tabella è un normale strato denso senza attivazione, e i suoi pesi ricevono il gradiente come tutti gli altri.
+@ Picking a row is equivalent to multiplying $E$ by a vector with a single $1$: the table is an ordinary dense layer without an activation, and its weights receive the gradient like all the others.
+**Vicini nel significato.** Le righe si imparano mentre la rete prova a indovinare parole. Due pezzi che compaiono in contesti simili ricevono correzioni simili e finiscono vicini. La vicinanza si misura con l'angolo:
+@ **Close in meaning.** The rows are learned while the network tries to guess words. Two tokens that appear in similar contexts receive similar corrections and end up close. Closeness is measured by the angle:
+= $$\cos(u,v)=\frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}.$$
+Vale $1$ se le righe hanno la stessa direzione, $0$ se sono perpendicolari.
+@ It is $1$ if the rows have the same direction, $0$ if they are perpendicular.
+**Il segno del posto.** Può essere un'altra tabella da imparare, con una riga per posto. Oppure una formula fissa, fatta di onde sempre più lunghe:
+@ **The mark of the place.** It can be another table to learn, with one row per place. Or a fixed formula, made of longer and longer waves:
+= $$P_{i,2k}=\sin\frac{i}{10000^{2k/d}},\qquad P_{i,2k+1}=\cos\frac{i}{10000^{2k/d}}.$$
+Le prime colonne oscillano in fretta e distinguono posti vicini, le ultime variano lentamente e dicono in che parte del testo ci si trova: come le lancette di un orologio.
+@ The first columns oscillate quickly and tell neighbouring places apart, the last vary slowly and say which part of the text we are in: like the hands of a clock.
+::: legge Una parola dalle sue compagnie ¦ A word from the company it keeps
+Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'ipotesi su cui poggiano tutte le tabelle imparate dai testi.
+@ The meaning of a word can largely be recovered from the words around it. It is the hypothesis on which all tables learned from texts rest.
+:::
+::: approfondimento Da una compressione a un vocabolario ¦ From a compression to a vocabulary
+Le fusioni successive nacquero nel $1994$ per tutt'altro: Philip Gage le propose per **comprimere** i file, sostituendo la coppia di byte più frequente con un byte libero. Nel $2015$ Rico Sennrich, Barry Haddow e Alexandra Birch le usarono per tradurre le parole rare. L'idea del significato dalle compagnie è dei linguisti: «conoscerai una parola dalla compagnia che tiene», scrisse John Firth nel $1957$. Nel $2013$ Tomas Mikolov e colleghi impararono tabelle da miliardi di parole, e videro che alcune differenze fra righe si ripetono: da «Parigi» a «Francia» si va quasi nella stessa direzione che da «Roma» a «Italia».
+@ Successive merges were born in $1994$ for something else entirely: Philip Gage proposed them to **compress** files, replacing the most frequent pair of bytes with a free byte. In $2015$ Rico Sennrich, Barry Haddow and Alexandra Birch used them to translate rare words. The idea of meaning from company belongs to linguists: John Firth stated it in $1957$ in a famous line. In $2013$ Tomas Mikolov and colleagues learned tables from billions of words, and saw that some differences between rows repeat: from “Paris” to “France” we go in almost the same direction as from “Rome” to “Italy”.
+:::
+
+# dimostrazione
+**Prendere una riga è un prodotto.** Sia $u_t$ il vettore riga con $1$ al posto $t$ e zero altrove. Allora $(u_tE)_j=\sum_s(u_t)_sE_{sj}=E_{tj}$. Il gradiente della perdita rispetto a $E$ è nullo in tutte le righe dei pezzi assenti dal lotto: un pezzo raro si corregge di rado, e la sua riga resta vicina al caso da cui è partita. $\square$
+@ **Picking a row is a product.** Let $u_t$ be the row vector with $1$ at place $t$ and zero elsewhere. Then $(u_tE)_j=\sum_s(u_t)_sE_{sj}=E_{tj}$. The gradient of the loss with respect to $E$ is null in all the rows of tokens absent from the batch: a rare token is corrected rarely, and its row stays close to the chance it started from. $\square$
+**Le onde e le distanze.** Per una coppia di colonne con frequenza $\omega$ il segno del posto $i$ è $(\sin\omega i,\cos\omega i)$. Dalle formule di addizione
+@ **The waves and the distances.** For a pair of columns with frequency $\omega$ the mark of place $i$ is $(\sin\omega i,\cos\omega i)$. From the addition formulas
+= $$\begin{pmatrix}\sin\omega(i+h)\\\cos\omega(i+h)\end{pmatrix}=\begin{pmatrix}\cos\omega h&\sin\omega h\\-\sin\omega h&\cos\omega h\end{pmatrix}\begin{pmatrix}\sin\omega i\\\cos\omega i\end{pmatrix}.$$
+Spostarsi di $h$ posti è una rotazione, sempre la stessa qualunque sia $i$: con una matrice sola la rete può imparare «guarda $h$ posti indietro». Inoltre $P_i\cdot P_{i+h}=\sum_\omega\cos\omega h$ dipende soltanto dalla distanza. $\square$
+@ Moving by $h$ places is a rotation, always the same whatever $i$ is: with a single matrix the network can learn “look $h$ places back”. Moreover $P_i\cdot P_{i+h}=\sum_\omega\cos\omega h$ depends only on the distance. $\square$
+**Ogni fusione accorcia il testo.** Se la coppia scelta compare $q$ volte senza sovrapporsi, il testo perde esattamente $q$ pezzi e il vocabolario ne guadagna uno. Le frequenze delle coppie scelte possono soltanto calare o restare uguali. Una coppia nuova contiene il pezzo appena nato, e compare al massimo quante volte compare lui. $\square$
+@ **Every merge shortens the text.** If the chosen pair occurs $q$ times without overlapping, the text loses exactly $q$ tokens and the vocabulary gains one. The frequencies of the chosen pairs never grow: a new pair contains the token just born, and occurs at most as many times as it does. $\square$
+
+# esempi
+::: esempio Tre fusioni a mano ¦ Three merges by hand
+Il testo contiene «oro» cinque volte, «ora» tre, «orso» due. Il segno _ chiude ogni parola. Trova le prime tre fusioni.
+@ The text contains “oro” five times, “ora” three, “orso” two. The sign _ closes every word. Find the first three merges.
+**La prima.** La coppia o+r compare $5+3+2=10$ volte: è la più frequente, e nasce «or».
+@ **The first.** The pair o+r occurs $5+3+2=10$ times: it is the most frequent, and “or” is born.
+**La seconda.** Ora le parole sono or·o·_, or·a·_, or·s·o·_. La coppia o+_ compare $5+2=7$ volte: nasce «o_».
+@ **The second.** Now the words are or·o·_, or·a·_, or·s·o·_. The pair o+_ occurs $5+2=7$ times: “o_” is born.
+**La terza.** or+o_ compare $5$ volte: nasce «oro_», un pezzo per la parola intera.
+@ **The third.** or+o_ occurs $5$ times: “oro_” is born, one token for the whole word.
+**La lettura.** In tutto si passa da $42$ pezzi a $42-10-7-5=20$.
+@ **The reading.** In all we go from $42$ tokens to $42-10-7-5=20$.
+:::
+::: esempio Vicini e lontani ¦ Near and far
+Tre pezzi hanno righe $u=(2,1,0)$, $v=(4,2,0{,}5)$, $w=(-1,2,3)$. Quali sono più simili?
+@ Three tokens have rows $u=(2,1,0)$, $v=(4,2,0.5)$, $w=(-1,2,3)$. Which are more alike?
+**Gli angoli.** $\cos(u,v)=\tfrac{10}{\sqrt5\,\sqrt{20{,}25}}\approx 0{,}994$. $\cos(u,w)=\tfrac{0}{\sqrt5\,\sqrt{14}}=0$.
+@ **The angles.** $\cos(u,v)=\tfrac{10}{\sqrt5\,\sqrt{20.25}}\approx 0.994$. $\cos(u,w)=\tfrac{0}{\sqrt5\,\sqrt{14}}=0$.
+**La lettura.** $u$ e $v$ hanno quasi la stessa direzione e lunghezze diverse. La lunghezza dipende spesso da quanto un pezzo è frequente, la direzione dal suo uso.
+@ **The reading.** $u$ and $v$ have almost the same direction and different lengths. The length often depends on how frequent a token is, the direction on its use.
+:::
+::: esempio Quanto pesa la tabella ¦ How much the table weighs
+Un modello ha $50\,257$ pezzi e righe di $768$ numeri. Quanti pesi stanno nella tabella? Quanti in quella dei posti, se il testo può arrivare a $1024$ pezzi?
+@ A model has $50\,257$ tokens and rows of $768$ numbers. How many weights sit in the table? How many in that of the places, if the text can reach $1024$ tokens?
+**La tabella dei pezzi.** $50\,257\cdot768=38\,597\,376$.
+@ **The table of tokens.** $50\,257\cdot768=38\,597\,376$.
+**Quella dei posti.** $1024\cdot768=786\,432$.
+@ **That of the places.** $1024\cdot768=786\,432$.
+**La lettura.** Sono le misure del modello GPT-2 più piccolo, del $2019$. Quasi un terzo dei suoi $124$ milioni di pesi serve a dare un volto ai pezzi.
+@ **The reading.** These are the sizes of the smallest GPT-2 model, from $2019$. Almost a third of its $124$ million weights serves to give the tokens a face.
+:::
+```python Le fusioni, contate davvero ¦ The merges, actually counted
+from collections import Counter
+
+⟦testo¦text⟧ = ("⟦la casa della zia e la casa della nonna sono case di sasso¦the house of the baker and the house of the weaver are other houses⟧ "
+         "⟦la nonna passa dalla zia e la zia passa dalla nonna¦the weaver bakes there and the baker weaves there⟧")
+⟦parole¦words⟧ = Counter(⟦testo¦text⟧.split())
+⟦pezzi¦tokens⟧ = {p: [*p, "_"] for p in ⟦parole¦words⟧}
+
+def ⟦unisci¦merge⟧(v, a, b):
+    o, k = [], 0
+    while k < len(v):
+        if v[k:k + 2] == [a, b]:
+            o.append(a + b)
+            k += 2
+        else:
+            o.append(v[k])
+            k += 1
+    return o
+
+for ⟦giro¦round⟧ in range(8):
+    ⟦conta¦count⟧ = Counter()
+    for p, n in ⟦parole¦words⟧.items():
+        for a, b in zip(⟦pezzi¦tokens⟧[p], ⟦pezzi¦tokens⟧[p][1:]):
+            ⟦conta¦count⟧[a, b] += n
+    (a, b), q = max(⟦conta¦count⟧.items(), key=lambda x: (x[1], x[0]))
+    ⟦pezzi¦tokens⟧ = {p: ⟦unisci¦merge⟧(v, a, b) for p, v in ⟦pezzi¦tokens⟧.items()}
+    ⟦totale¦total⟧ = sum(n * len(⟦pezzi¦tokens⟧[p]) for p, n in ⟦parole¦words⟧.items())
+    print(f"{a}+{b}", q, ⟦totale¦total⟧)
+print(⟦pezzi¦tokens⟧["⟦dalla¦there⟧"], ⟦pezzi¦tokens⟧["⟦sasso¦other⟧"])
+>>> uscita
+⟦a+_ 18 93¦e+_ 11 107⟧
+⟦l+a_ 8 85¦t+h 9 98⟧
+⟦a+s 6 79¦e+r 7 91⟧
+⟦o+n 4 75¦th+e_ 6 85⟧
+⟦l+la_ 4 71¦er+_ 5 80⟧
+⟦z+i 3 68¦w+e 3 77⟧
+⟦zi+a_ 3 65¦we+a 3 74⟧
+⟦on+n 3 62¦wea+v 3 71⟧
+⟦['d', 'a', 'lla_'] ['s', 'as', 's', 'o', '_']¦['th', 'er', 'e_'] ['o', 'th', 'er_']⟧
+```
+A ogni giro il programma scrive la coppia, quante volte compare e quanti pezzi restano in tutto il testo. L'ultima riga mostra come vengono tagliate due parole.
+@ At every round the program writes the pair, how often it occurs and how many tokens remain in the whole text. The last line shows how two words are cut.
+
+# errori
+::: errore Pensare che la rete veda le lettere ¦ Thinking that the network sees the letters
+Se «gatto» è un pezzo solo, la rete riceve la riga numero $8213$, e nessuno le ha detto che contiene due t. Per questo un modello che scrive bene può sbagliare a contare le lettere di una parola.
+@ If “letter” is a single token, the network receives row number $8213$, and nobody has told it that it contains two t's. That is why a model that writes well may miscount the letters of a word.
+:::
+::: errore Dimenticare il posto ¦ Forgetting the place
+La somma delle righe di un insieme di pezzi è la stessa in qualunque ordine. Un modello che confronta soltanto i pezzi, senza segno del posto, tratta una frase come un sacchetto di parole.
+@ The sum of the rows of a set of tokens is the same in any order. A model that compares only the tokens, without a mark for the place, treats a sentence as a bag of words.
+:::
+::: errore Prendere per buone le compagnie ¦ Taking the company at face value
+Le righe riflettono i testi, compresi i loro pregiudizi: se nei testi «infermiera» è quasi sempre femminile e «chirurgo» maschile, le righe lo registrano, e chi le usa per scegliere fra due candidati lo ripete.
+@ The rows reflect the texts, prejudices included: if in the texts “nurse” is almost always a woman and “surgeon” a man, the rows record it, and whoever uses them to choose between two candidates repeats it.
+:::
+
+# esercizi
+::: esercizio Contare le coppie ¦ Counting the pairs [base]
+Il testo contiene «rana» quattro volte e «tana» sei. Quante volte compare ogni coppia di lettere, contando il segno di fine? Quali fusioni sono possibili al primo giro?
+@ The text contains “rana” four times and “tana” six. How many times does each pair of letters occur, counting the end sign? Which merges are possible in the first round?
+>>> soluzione
+**Le coppie.** r+a: $4$; t+a: $6$; a+n: $10$; n+a: $10$; a+_: $10$.
+@ **The pairs.** r+a: $4$; t+a: $6$; a+n: $10$; n+a: $10$; a+_: $10$.
+---
+**La scelta.** Tre coppie sono alla pari con $10$: serve una regola fissa, per esempio l'ordine alfabetico, sempre la stessa per imparare e per tagliare.
+@ **The choice.** Three pairs are tied with $10$: we need a fixed rule, for example alphabetical order, always the same for learning and for cutting.
+:::
+::: esercizio Righe e pesi ¦ Rows and weights [base]
+Un vocabolario di $8000$ pezzi ha righe di $256$ numeri. Quanti pesi ha la tabella? Un testo di $500$ pezzi in quale tabella si trasforma?
+@ A vocabulary of $8000$ tokens has rows of $256$ numbers. How many weights does the table have? Into what table does a text of $500$ tokens turn?
+>>> soluzione
+**I pesi.** $8000\cdot256=2\,048\,000$.
+@ **The weights.** $8000\cdot256=2\,048\,000$.
+---
+**Il testo** diventa una tabella $500\times256$. Se un pezzo compare dieci volte, dieci righe partono uguali e il segno del posto le distingue.
+@ **The text** becomes a $500\times256$ table. If a token appears ten times, ten rows start out equal and the mark of the place tells them apart.
+:::
+::: esercizio Vocabolario piccolo o grande ¦ Small or large vocabulary [medio]
+Un modello può leggere $2000$ pezzi alla volta. Con un vocabolario piccolo servono $2{,}5$ pezzi per parola, con uno grande $1{,}25$. Quante parole vede nei due casi? Che cosa si paga con quello grande?
+@ A model can read $2000$ tokens at a time. With a small vocabulary it takes $2.5$ tokens per word, with a large one $1.25$. How many words does it see in the two cases? What do we pay with the large one?
+>>> soluzione
+**Le parole.** $\tfrac{2000}{2{,}5}=800$ e $\tfrac{2000}{1{,}25}=1600$.
+@ **The words.** $\tfrac{2000}{2.5}=800$ and $\tfrac{2000}{1.25}=1600$.
+---
+**Il prezzo.** Una tabella più grande all'ingresso e all'uscita, e molti pezzi rari, con righe corrette poche volte. Oltre un certo punto le parole rare peggiorano.
+@ **The price.** A larger table at the input and at the output, and many rare tokens, with rows corrected few times. Beyond a certain point rare words get worse.
+:::
+::: esercizio Una proporzione fra parole ¦ A proportion between words [medio]
+In una tabella con due colonne Roma è $(3,1)$, Italia $(4,4)$, Parigi $(6,2)$. Dove ti aspetti Francia, se il passaggio da capitale a paese è lo stesso? Quale di queste righe sceglieresti con l'angolo: $(7,5)$, $(8,1)$, $(2,6)$? Che cosa può andare storto?
+@ In a table with two columns Rome is $(3,1)$, Italy $(4,4)$, Paris $(6,2)$. Where do you expect France, if the step from capital to country is the same? Which of these rows would you choose by the angle: $(7,5)$, $(8,1)$, $(2,6)$? What can go wrong?
+>>> soluzione
+**La previsione.** $(6,2)+(4,4)-(3,1)=(7,5)$.
+@ **The prediction.** $(6,2)+(4,4)-(3,1)=(7,5)$.
+---
+**La scelta.** $(7,5)$ ha coseno $1$; le altre $\tfrac{61}{\sqrt{74}\sqrt{65}}\approx 0{,}88$ e $\tfrac{44}{\sqrt{74}\sqrt{40}}\approx 0{,}81$.
+@ **The choice.** $(7,5)$ has cosine $1$; the others $\tfrac{61}{\sqrt{74}\sqrt{65}}\approx 0.88$ and $\tfrac{44}{\sqrt{74}\sqrt{40}}\approx 0.81$.
+---
+**I rischi.** Nelle tabelle vere la differenza è solo approssimata, e la riga più vicina è spesso quella di partenza: di solito la si esclude dal confronto, e il risultato sembra più bello di quanto sia.
+@ **The risks.** In real tables the difference is only approximate, and the nearest row is often the starting one: usually it is excluded from the comparison, and the result looks better than it is.
+:::
+::: esercizio Il prodotto dei segni ¦ The product of the marks [avanzato]
+Con $d=4$ e due frequenze $\omega_1=1$, $\omega_2=0{,}1$, calcola $P_i\cdot P_{i+h}$ per $h=0,1,3$. Dipende da $i$? Con la sola $\omega_1$, quali distanze si confonderebbero?
+@ With $d=4$ and two frequencies $\omega_1=1$, $\omega_2=0.1$, calculate $P_i\cdot P_{i+h}$ for $h=0,1,3$. Does it depend on $i$? With $\omega_1$ alone, which distances would be confused?
+>>> soluzione
+**La formula.** $\cos h+\cos0{,}1h$, senza $i$.
+@ **The formula.** $\cos h+\cos0.1h$, without $i$.
+---
+**I valori.** $h=0$: $2$. $h=1$: $0{,}540+0{,}995=1{,}535$. $h=3$: $-0{,}990+0{,}955\approx -0{,}035$.
+@ **The values.** $h=0$: $2$. $h=1$: $0.540+0.995=1.535$. $h=3$: $-0.990+0.955\approx -0.035$.
+---
+**Con $\omega_1$ sola** il periodo è $2\pi\approx 6{,}28$: due posti a distanza $44$ sono quasi indistinguibili, perché $44\approx 7\cdot2\pi$. La seconda onda, dieci volte più lunga, li separa.
+@ **With $\omega_1$ alone** the period is $2\pi\approx 6.28$: two places at distance $44$ are almost indistinguishable, because $44\approx 7\cdot2\pi$. The second wave, ten times longer, separates them.
+:::
+
+# domande
+::: domanda Una parola mai vista ¦ A word never seen
+Un modello incontra un cognome che non era nei suoi testi. Che cosa succede?
+@ A model meets a surname that was not in its texts. What happens?
+( ) Lo salta. | Nessun carattere conosciuto si perde: la parola si scrive con pezzi più corti.
+@ It skips it. | No known character is lost: the word is written with shorter tokens.
+( ) Crea una riga nuova nella tabella. | La tabella è fissa dopo l'addestramento.
+@ It creates a new row in the table. | The table is fixed after training.
+(x) Lo taglia in pezzi più piccoli, fino alle singole lettere se occorre. | Le lettere stanno nel vocabolario, quindi qualunque parola è scrivibile.
+@ It cuts it into smaller tokens, down to single letters if necessary. | The letters are in the vocabulary, so any word can be written.
+:::
+::: domanda Perché sommare il posto ¦ Why add the place
+Che cosa perderebbe un modello a cui si toglie il segno del posto?
+@ What would a model lose if we removed the mark of the place?
+( ) Il significato delle parole. | Quello sta nella riga del pezzo.
+@ The meaning of the words. | That is in the row of the token.
+(x) L'ordine delle parole. | Le stesse righe in un altro ordine sarebbero lo stesso insieme.
+@ The order of the words. | The same rows in another order would be the same set.
+( ) La lunghezza del testo. | Si può ancora contare quante righe arrivano.
+@ The length of the text. | We can still count how many rows arrive.
+:::
+::: domanda Righe vicine ¦ Close rows
+Dopo l'addestramento le righe di «lunedì» e «martedì» sono quasi uguali. Come mai?
+@ After training the rows of “Monday” and “Tuesday” are almost equal. Why?
+( ) Perché si scrivono in modo simile. | La rete vede due numeri di riga; la grafia resta fuori.
+@ Because they are spelled in a similar way. | The network sees two row numbers; the spelling stays outside.
+( ) Perché qualcuno le ha messe vicine a mano. | Le righe partono a caso e si correggono da sole con i testi.
+@ Because somebody placed them close by hand. | The rows start at random and are corrected on their own by the texts.
+(x) Perché compaiono nelle stesse frasi, e ricevono le stesse correzioni. | Contesti simili danno gradienti simili.
+@ Because they appear in the same sentences, and receive the same corrections. | Similar contexts give similar gradients.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un testo si taglia in pezzi: parole comuni intere, parole rare a frammenti, nessuna impossibile.
+@ A text is cut into tokens: common words whole, rare words in fragments, none impossible.
+- Ogni pezzo ha una riga di numeri, imparata; usi simili danno righe vicine.
+@ Every token has a row of numbers, learned; similar uses give close rows.
+- Al pezzo si somma il segno del suo posto, altrimenti l'ordine si perde.
+@ To the token we add the mark of its place, otherwise the order is lost.
+- La rete vede numeri di riga: lettere e pregiudizi le arrivano solo attraverso i testi.
+@ The network sees row numbers: letters and prejudices reach it only through the texts.
+:::
+**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1); [Scrivere con meno bit](unit:entropia-e-informazione-3).
+@ **Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1); [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Dopo questa lezione**: [L'attenzione](unit:transformer-2).
+@ **After this lesson**: [Attention](unit:transformer-2).
+**Per approfondire**: R. Sennrich, B. Haddow, A. Birch, «Neural Machine Translation of Rare Words with Subword Units», 2015; T. Mikolov e altri, «Efficient Estimation of Word Representations in Vector Space», 2013; D. Jurafsky, J. Martin, *Speech and Language Processing*, capitoli 2 e 6.
+@ **Further reading**: R. Sennrich, B. Haddow, A. Birch, “Neural Machine Translation of Rare Words with Subword Units”, 2015; T. Mikolov and others, “Efficient Estimation of Word Representations in Vector Space”, 2013; D. Jurafsky, J. Martin, *Speech and Language Processing*, chapters 2 and 6.

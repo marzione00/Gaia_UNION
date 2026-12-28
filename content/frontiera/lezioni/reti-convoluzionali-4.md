@@ -207,7 +207,7 @@ Una rete con tre mappe riconosce $90$ immagini su $100$. Senza $A$ ne riconosce 
 >>> soluzione
 **$A$ e $B$** perdono $2$ e $3$ da sole e $50$ insieme: dicono quasi la stessa cosa, e la rete ne ha bisogno almeno una.
 ---
-**$C$** porta una notizia che le altre non hanno: $20$ immagini dipendono da lei.
+**$C$** porta una notizia tutta sua, da cui dipendono $20$ immagini.
 ---
 **Mancano** le coppie con $C$ e il caso senza nessuna, che dà il punto di partenza.
 :::
