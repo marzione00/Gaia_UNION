@@ -10,6 +10,7 @@ from . import (  # noqa: F401
     circuiti,
     discreta,
     neurali,
+    oracoli,
     piu_variabili,
     probabilita,
     quantistica,

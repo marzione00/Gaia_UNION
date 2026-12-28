@@ -516,5 +516,9 @@
  "Un programma che scrive un circuito": "A program that writes a circuit",
  "Qubit, bit, istruzioni": "Qubits, bits, instructions",
  "Quante volte eseguirlo": "How many times to run it",
- "Un esperimento intero": "A whole experiment"
+ "Un esperimento intero": "A whole experiment",
+ "Una sola domanda": "A single question",
+ "Costante o divisa a metà": "Constant or split in half",
+ "Un segreto in un colpo solo": "A secret at one stroke",
+ "Il periodo nascosto di Simon": "Simon’s hidden period"
 }
