@@ -523,4 +523,16 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | esecuzione, conteggio | run (shot), count |
 | scarto tipico, scarti | typical deviation, deviations |
 | coppia intatta, guasto | intact pair, fault |
+| scatola, domanda | box (oracle), question (query) |
+| costante, divisa a metà | constant, split in half (balanced) |
+| segreto, periodo nascosto | secret, hidden period |
+| ribaltamento attorno alla media | flip about the mean |
+| clausola, soluzione | clause, solution |
+| conviene, pareggio | pays, break-even |
+| ritmo, pettine, picco | rhythm, comb, peak |
+| lancetta, giro | hand, turn |
+| spostamento | shift |
+| stima di fase | phase estimation |
+| lettura, qubit di controllo | reading, control qubit |
+| frazione continua, ridotta | continued fraction, convergent |
 | correzione degli errori, sindrome | error correction, syndrome |

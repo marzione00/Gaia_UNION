@@ -1,3 +1,14 @@
+# 3.18.0: gli algoritmi quantistici
+
+- Quantumbra completa il suo terzo settore, «Algoritmi quantistici»: cinque stazioni nuove, dalle scatole da interrogare di Deutsch, Jozsa, Bernstein, Vazirani e Simon fino all'algoritmo di Shor, passando per la ricerca di Grover, la trasformata di Fourier quantistica e la stima di fase. Sono venti lezioni in italiano e in inglese, con 100 esercizi svolti a passi e 60 domande che spiegano ogni risposta.
+- Cinque laboratori nuovi, con venti strumenti. «Oracolo» distingue due funzioni con una domanda sola, cancella segni fra loro, legge un segreto intero in un colpo, ricava un periodo da poche letture. «Ricerca» ribalta le ampiezze attorno alla media, gira una freccia fino alla verticale e la fa andare oltre, trasforma una formula in una scatola, calcola da che punto in poi conviene.
+- «Trasformata» ascolta un ritmo, muove le lancette dei qubit, monta il circuito una porta alla volta e ne taglia una parte, somma due numeri con le fasi. «Fase» trasforma un angolo in una probabilità, ne legge le cifre una alla volta, mostra che cosa succede quando cade fra due posti, separa più livelli di uno stesso stato.
+- «Periodo» cerca una base che spezzi un numero, sposta un pettine di picchi, passa da una lettura al periodo con le frazioni continue, conta qubit e ore per una chiave vera.
+- L'ultima lezione dice quanto costa rompere una chiave secondo le stime pubblicate fino al 2026, quali record di fattorizzazione valgono poco e quali regole sono già in vigore.
+- Le lezioni sull'aritmetica modulare, sulle serie di Fourier, sulla classe BQP e sui circuiti portano ora a quelle nuove.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+- Una prova nuova controlla che ogni esempio di ogni laboratorio cambi davvero ciò che lo strumento legge.
+
 # 3.17.0: i circuiti quantistici
 
 - Quantumbra completa il suo secondo settore, «Circuiti»: quattro stazioni nuove, dalle porte su un qubit ai programmi in Qiskit e Q#, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta.
