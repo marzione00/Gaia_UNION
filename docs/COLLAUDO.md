@@ -45,26 +45,26 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.17.0
+## Risultati della 3.18.0
 
 Eseguiti il 28 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 883 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1360 test |
-| `npm run check` | 6024 controlli, nessun errore |
+| `npm run lint` | 916 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1385 test |
+| `npm run check` | 6090 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6904 indirizzi su 10246 file |
+| `npm run test:http` | 6962 indirizzi su 10304 file |
 | `npm run collaudo`, leggera | 87 verifiche |
 | … ingresso | 94 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parte `giri`, tutti i laboratori | 3284 verifiche |
+| … frontiera, parte `giri`, tutti i laboratori | 3572 verifiche |
 | … frontiera, parti `sito` e `ammasso` | 48 verifiche |
-| … frontiera, parte `lezioni`, le quattro stazioni sui circuiti e una di programmazione | 65 verifiche |
+| … frontiera, parte `lezioni`, le cinque stazioni sugli algoritmi quantistici | 65 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
 
-Le lezioni degli altri settori e il libro sono quelli della 3.16.0, già provati per intero.
+Le lezioni degli altri settori e il libro sono quelli della 3.17.0, già provati per intero.
