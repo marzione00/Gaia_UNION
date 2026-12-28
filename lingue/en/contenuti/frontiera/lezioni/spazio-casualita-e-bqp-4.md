@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-4
-titolo: Adding amplitudes
+titolo: The class BQP
 sottotitolo: What a quantum computer can really do, and why "it tries everything at once" is a wrong explanation
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 A newspaper article explains: "a quantum computer with forty qubits tries a thousand billion solutions **at the same time**". If this were so, it would be enough to write all the possible certificates, check them together and read the good one: every problem of NP would be solved. And yet those who design them say the opposite. Where is the mistake?
 :::
 
-In the lesson [The coin that interferes](unit:qubit-1) we saw that a qubit has **amplitudes**, numbers with a sign, and that measurement gives a result with probability equal to the square of the modulus. Here we look at an entire computation as a sum of paths.
+In the lesson [Amplitudes and interference](unit:qubit-1) we saw that a qubit has **amplitudes**, numbers with a sign, and that measurement gives a result with probability equal to the square of the modulus. Here we look at an entire computation as a sum of paths.
 
 ## The idea in words {#idea}
 
@@ -242,8 +242,8 @@ Why do the probabilities of a coin never give destructive interference?
 - For NP-complete problems no exponential advantage is known.
 :::
 
-**Before this lesson**: [The map of the classes](unit:spazio-casualita-e-bqp-3), [The coin that interferes](unit:qubit-1).
+**Before this lesson**: [The hierarchy of complexity classes](unit:spazio-casualita-e-bqp-3), [Amplitudes and interference](unit:qubit-1).
 
-**After this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1). For the circuits that exploit interference: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1).
+**After this lesson**: [Terms and Church numerals](unit:lambda-calcolo-tipi-e-correttezza-1). For the circuits that exploit interference: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1).
 
 **Further reading**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.

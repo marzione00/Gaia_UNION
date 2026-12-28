@@ -265,9 +265,9 @@ Perché nel punto di massimo $A\vect{q}_1$ è parallelo a $\vect{q}_1$?
 - Senza simmetria tutto questo può mancare.
 @ Without symmetry all this can be missing.
 :::
-**Prima di questa lezione**: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1) e [Diagonalizzare, passo per passo](unit:autovalori-3).
-@ **Before this lesson**: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1) and [Diagonalising, step by step](unit:autovalori-3).
-**Dopo questa lezione**: [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3), con il procedimento completo e le coniche.
-@ **After this lesson**: [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3), with the complete procedure and the conics.
+**Prima di questa lezione**: [Forme quadratiche in due variabili](unit:teorema-spettrale-e-forme-quadratiche-1) e [Procedimento di diagonalizzazione](unit:autovalori-3).
+@ **Before this lesson**: [Quadratic forms in two variables](unit:teorema-spettrale-e-forme-quadratiche-1) and [The diagonalisation procedure](unit:autovalori-3).
+**Dopo questa lezione**: [Assi principali, inerzia, criterio di Sylvester](unit:teorema-spettrale-e-forme-quadratiche-3), con il procedimento completo e le coniche.
+@ **After this lesson**: [Principal axes, inertia, Sylvester's criterion](unit:teorema-spettrale-e-forme-quadratiche-3), with the complete procedure and the conics.
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sul teorema spettrale; P. Halmos, *Finite-Dimensional Vector Spaces*.
 @ **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on the spectral theorem; P. Halmos, *Finite-Dimensional Vector Spaces*.

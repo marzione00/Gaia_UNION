@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-4
-titolo: Quando la memoria decide il tempo
+titolo: Memoria e limiti di prestazione
 sottotitolo: Elenchi, ricerche e ordinamenti misurati in viaggi, dalla cache fino ai dischi con migliaia di miliardi di byte
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 - Corse e fusioni ordinano dati enormi leggendoli due volte.
 :::
 
-**Prima di questa lezione**: [Programmi amici della cache](unit:memoria-e-cache-3).
+**Prima di questa lezione**: [Ottimizzazione degli accessi alla memoria](unit:memoria-e-cache-3).
 
-**Dopo questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1). L'indice ad albero si costruisce in [Indici e piani di esecuzione](unit:basi-di-dati-3).
+**Dopo questa lezione**: [Processi e cambio di contesto](unit:sistemi-operativi-1). L'indice ad albero si costruisce in [Indici e piani di esecuzione](unit:basi-di-dati-3).
 
 **Per approfondire**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal e J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.

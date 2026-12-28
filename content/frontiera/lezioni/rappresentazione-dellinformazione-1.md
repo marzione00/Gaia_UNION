@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-1
-titolo: Una fila di zeri e uno
+titolo: Numerazione binaria
 sottotitolo: Quattro caselle accese o spente possono essere un numero, una parola, un colore: tutto dipende da come si leggono
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi sen
 - Il significato di una fila di bit sta nella convenzione con cui la si legge.
 :::
 
-**Prima di questa lezione**: potenze di due, logaritmi, e il modo di sommarle con [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
+**Prima di questa lezione**: potenze di due, logaritmi, e il modo di sommarle con [Principio di induzione](unit:induzione-e-ricorrenze-1).
 
-**Dopo questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2). Quanto si può accorciare un messaggio lo spiega [Quante domande servono](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2). Quanto si può accorciare un messaggio lo spiega [Sorpresa ed entropia](unit:entropia-e-informazione-1).
 
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 2.

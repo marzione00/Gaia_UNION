@@ -1,5 +1,5 @@
 unit: successioni-e-serie-numeriche-4
-titolo: Somme al lavoro ¦ Sums at work
+titolo: Somme notevoli e teorema delle contrazioni ¦ Standard sums and the contraction theorem
 sottotitolo: Mutui, memorie che crescono, algoritmi che si dividono, calcoli che si correggono da soli ¦ Mortgages, growing memories, algorithms that split, calculations that correct themselves
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -270,9 +270,9 @@ Una lista cresce di mille posti ogni volta che è piena. Per un milione di eleme
 - L'errore si stima dall'ultimo passo, moltiplicato per $\tfrac q{1-q}$.
 @ The error is estimated from the last step, multiplied by $\tfrac q{1-q}$.
 :::
-**Prima di questa lezione**: [Riconoscere una serie che converge](unit:successioni-e-serie-numeriche-3).
-@ **Before this lesson**: [Recognising a convergent series](unit:successioni-e-serie-numeriche-3).
-**Dopo questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1).
-@ **After this lesson**: [Looking near a point](unit:limiti-e-continuita-1).
+**Prima di questa lezione**: [Criteri di convergenza](unit:successioni-e-serie-numeriche-3).
+@ **Before this lesson**: [Convergence tests](unit:successioni-e-serie-numeriche-3).
+**Dopo questa lezione**: [Nozione di limite e di continuità](unit:limiti-e-continuita-1).
+@ **After this lesson**: [The notions of limit and continuity](unit:limiti-e-continuita-1).
 **Per approfondire**: T. H. Cormen, C. E. Leiserson, R. L. Rivest e C. Stein, *Introduzione agli algoritmi e strutture dati*, i capitoli sulle ricorrenze e sull'analisi ammortizzata; R. L. Graham, D. E. Knuth e O. Patashnik, *Matematica concreta*, il capitolo 2.
 @ **Further reading**: T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, *Introduction to Algorithms*, the chapters on recurrences and on amortised analysis; R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 2.

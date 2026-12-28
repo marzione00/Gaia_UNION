@@ -1,5 +1,5 @@
 unit: equazioni-differenziali-1
-titolo: Leggi scritte come pendenze ¦ Laws written as slopes
+titolo: Equazioni differenziali e problema di Cauchy ¦ Differential equations and the initial value problem
 sottotitolo: Quando si conosce il ritmo di una grandezza e si cerca la grandezza ¦ When we know the rate of a quantity and look for the quantity
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,9 +274,9 @@ $y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
 - Un bilancio fra entrate e uscite è il modo più sicuro di scriverne una.
 @ A balance between inputs and outputs is the safest way to write one.
 :::
-**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
-@ **Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
-**Dopo questa lezione**: [Una soluzione, una sola](unit:equazioni-differenziali-2).
-@ **After this lesson**: [One solution, only one](unit:equazioni-differenziali-2).
+**Prima di questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
+@ **Before this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
+**Dopo questa lezione**: [Esistenza e unicità della soluzione](unit:equazioni-differenziali-2).
+@ **After this lesson**: [Existence and uniqueness of the solution](unit:equazioni-differenziali-2).
 **Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 2 e 3; V. I. Arnold, *Equazioni differenziali ordinarie*, il primo capitolo.
 @ **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 2 and 3; V. I. Arnold, *Ordinary Differential Equations*, the first chapter.

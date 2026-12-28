@@ -1,6 +1,6 @@
 ---
 unit: metodi-kernel-1
-titolo: The widest road
+titolo: Maximum-margin classifiers
 sottotitolo: Among all the borders that divide, the one with most space around it
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -262,7 +262,7 @@ A single positive point, perhaps badly transcribed, lies very close to the negat
 - The data enter the calculations only through dot products.
 :::
 
-**Before this lesson**: [From the line to probability](unit:classificazione-2); [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3).
+**Before this lesson**: [Logistic regression](unit:classificazione-2); [Lagrange multipliers](unit:ottimizzazione-libera-e-vincolata-3).
 
 **After this lesson**: [The kernel trick](unit:metodi-kernel-2).
 

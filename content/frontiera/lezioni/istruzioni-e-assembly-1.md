@@ -55,7 +55,7 @@ Usiamo i processori della famiglia **x86-64**, quelli di quasi tutti i portatili
 Lo stato è formato da sedici **registri** di $64$ bit, chiamati `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` e da `r8` a `r15`; dal registro `rip`, che contiene l'indirizzo della prossima istruzione; da alcuni bit detti **segnalatori**; e dalla **memoria**, una fila di byte numerati. Un'**istruzione** è una funzione che trasforma uno stato in un altro.
 :::
 
-Il processore ripete per sempre lo stesso giro. **Legge** i byte all'indirizzo `rip`. Li **decifra**: quale operazione, su quali registri. **Esegue**. Porta `rip` all'istruzione seguente. Il giro è una macchina a stati, come quelle di [Costruire una macchina](unit:logica-digitale-4).
+Il processore ripete per sempre lo stesso giro. **Legge** i byte all'indirizzo `rip`. Li **decifra**: quale operazione, su quali registri. **Esegue**. Porta `rip` all'istruzione seguente. Il giro è una macchina a stati, come quelle di [Macchine a stati finiti](unit:logica-digitale-4).
 
 | Istruzione | Effetto |
 |---|---|
@@ -220,7 +220,7 @@ Che cosa fa `lea rax, [rbx + 4*rcx]`?
 - L'architettura è il contratto fra i byte di un programma e chi li esegue.
 :::
 
-**Prima di questa lezione**: [Costruire una macchina](unit:logica-digitale-4), [Interi con il segno](unit:rappresentazione-dellinformazione-2).
+**Prima di questa lezione**: [Macchine a stati finiti](unit:logica-digitale-4), [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2).
 
 **Dopo questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2). Per scrivere programmi più lunghi c'è il laboratorio di assembly di [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
 

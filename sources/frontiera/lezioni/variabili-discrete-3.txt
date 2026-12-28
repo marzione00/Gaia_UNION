@@ -1,5 +1,5 @@
 unit: variabili-discrete-3
-titolo: Riconoscere la legge ¦ Recognising the distribution
+titolo: Scelta del modello probabilistico ¦ Choice of the probability model
 sottotitolo: Scomporre un conteggio in domande da sì o no ¦ Breaking a count into yes or no questions
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Manca una sola figurina su sei. Si sono già comprati dieci pacchi inutili. Quan
 - Completare una raccolta di $n$ oggetti richiede $n\left(1+\tfrac12+\dots+\tfrac1n\right)$ prove in media.
 @ Completing a collection of $n$ objects takes $n\left(1+\tfrac12+\dots+\tfrac1n\right)$ trials on average.
 :::
-**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
-@ **Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
-**Dopo questa lezione**: [Code, copie, collisioni](unit:variabili-discrete-4).
-@ **After this lesson**: [Queues, copies, collisions](unit:variabili-discrete-4).
+**Prima di questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
+@ **Before this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4).
+@ **After this lesson**: [Occupancy, attempts, collisions](unit:variabili-discrete-4).
 **Per approfondire**: M. Mitzenmacher ed E. Upfal, *Probability and Computing*, il capitolo 2; R. L. Graham, D. E. Knuth e O. Patashnik, *Matematica discreta*, il capitolo sulla probabilità.
 @ **Further reading**: M. Mitzenmacher and E. Upfal, *Probability and Computing*, chapter 2; R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, the chapter on discrete probability.

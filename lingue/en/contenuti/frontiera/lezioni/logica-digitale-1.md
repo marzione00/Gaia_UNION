@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-1
-titolo: Switches that decide
+titolo: Logic gates
 sottotitolo: With a few switches controlled by other switches any decision can be built
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ What does it mean that NAND is universal?
 - Selector and decoder are the two pieces with which a processor routes data.
 :::
 
-**Before this lesson**: [Connectives and quantifiers](unit:logica-2), [A row of zeros and ones](unit:rappresentazione-dellinformazione-1).
+**Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Binary notation](unit:rappresentazione-dellinformazione-1).
 
-**After this lesson**: [From tables to circuits](unit:logica-digitale-2).
+**After this lesson**: [Truth tables and circuit synthesis](unit:logica-digitale-2).
 
 **Further reading**: N. Nisan and S. Schocken, *The Elements of Computing Systems*, chapter 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.

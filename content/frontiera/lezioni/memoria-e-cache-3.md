@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-3
-titolo: Programmi amici della cache
+titolo: Ottimizzazione degli accessi alla memoria
 sottotitolo: Cambiare l'ordine dei cicli, lavorare a quadretti, disporre i dati: tre mosse che lasciano uguale il risultato e cambiano il tempo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -252,6 +252,6 @@ Un programma apre un cliente alla volta, scelto dall'utente, e ne mostra tutti i
 
 **Prima di questa lezione**: [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
 
-**Dopo questa lezione**: [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
 
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 6; U. Drepper, *What Every Programmer Should Know About Memory*, 2007.

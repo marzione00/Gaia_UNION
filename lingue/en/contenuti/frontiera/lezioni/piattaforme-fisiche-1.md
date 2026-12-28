@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-1
-titolo: Two levels in a warm world
+titolo: Temperature and state preparation
 sottotitolo: What it takes for a piece of matter to act as a qubit, starting with the cold
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -112,7 +112,7 @@ A chip at $5$ gigahertz sits in a refrigerator at $20$ millikelvin, but the qubi
 
 **All together.** $0.9918^{100}\approx0.44$: more than half the time at least one is already wrong.
 
-**The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [energy, time, pushes](unit:osservabili-e-autovalori-4), the problem would vanish.
+**The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [Rabi oscillations](unit:osservabili-e-autovalori-4), the problem would vanish.
 :::
 
 ::: esempio Preparing an atom with light
@@ -268,8 +268,8 @@ Why would a perfectly isolated qubit be useless?
 - Isolating and commanding are opposite needs, and every machine chooses a compromise.
 :::
 
-**Before this lesson**: [How long a qubit lasts](unit:matrici-densita-e-canali-4); [Energy, time, pushes](unit:osservabili-e-autovalori-4).
+**Before this lesson**: [Relaxation and decoherence](unit:matrici-densita-e-canali-4); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4).
 
-**After this lesson**: [An atom made of metal](unit:piattaforme-fisiche-2).
+**After this lesson**: [The transmon qubit](unit:piattaforme-fisiche-2).
 
 **Further reading**: D. P. DiVincenzo, “The physical implementation of quantum computation”, 2000; T. D. Ladd and others, “Quantum computers”, 2010; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, chapter 7.

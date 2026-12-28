@@ -1,5 +1,5 @@
 unit: rappresentazione-dellinformazione-3
-titolo: La virgola che si sposta ¦ The point that moves
+titolo: Numeri in virgola mobile ¦ Floating-point numbers
 sottotitolo: Come si scrive un numero con la virgola in poche caselle, e quali numeri restano fuori ¦ How to write a number with a fractional part in a few boxes, and which numbers are left out
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -98,8 +98,8 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 - **Ritocco.** Se $f$ è arrivato a $2^m$, si mette $f=0$ e l'esponente sale di uno.
 @ **Touch-up.** If $f$ has reached $2^m$, set $f=0$ and the exponent goes up by one.
 :::
-L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
-@ Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
+L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
+@ Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
 ::: approfondimento Sedici bit per imparare ¦ Sixteen bits for learning
 Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Con la mezza precisione la memoria si dimezza rispetto a trentadue bit, e i valori sopra $65\,504$ diventano infiniti: durante l'apprendimento capita. Un formato alternativo, chiamato bfloat16, taglia semplicemente a metà la singola precisione: tiene il segno, tutti gli otto bit di esponente e sette di frazione. Ha lo stesso intervallo della singola precisione, fino a $10^{38}$, e meno di tre cifre decimali. La scelta è fra ampiezza e finezza, e chi progetta un formato sposta il confine fra i due gruppi di caselle. Oggi si usano anche formati a otto bit, molto simili a quello di questa lezione.
 @ Neural networks do billions of multiplications and tolerate small errors. With half precision the memory is halved with respect to thirty-two bits, and the values above $65\,504$ become infinite: during training it happens. An alternative format, called bfloat16, simply cuts single precision in half: it keeps the sign, all eight exponent bits and seven of fraction. It has the same range as single precision, up to $10^{38}$, and fewer than three decimal digits. The choice is between width and fineness, and whoever designs a format moves the border between the two groups of boxes. Today eight-bit formats are used as well, very similar to the one of this lesson.
@@ -283,9 +283,9 @@ In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$.
 - Esponente tutto spento: subnormali e zero. Tutto acceso: infinito e NaN.
 @ Exponent all off: subnormals and zero. All on: infinity and NaN.
 :::
-**Prima di questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2).
-@ **Before this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2).
-**Dopo questa lezione**: [Testi, immagini, suoni](unit:rappresentazione-dellinformazione-4), [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4).
-@ **After this lesson**: [Texts, images, sounds](unit:rappresentazione-dellinformazione-4), [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4).
+**Prima di questa lezione**: [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2).
+@ **Before this lesson**: [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
+**Dopo questa lezione**: [Codifica di testi, immagini, suoni](unit:rappresentazione-dellinformazione-4), [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4).
+@ **After this lesson**: [Encoding of texts, images, sounds](unit:rappresentazione-dellinformazione-4), [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4).
 **Per approfondire**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.
 @ **Further reading**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.

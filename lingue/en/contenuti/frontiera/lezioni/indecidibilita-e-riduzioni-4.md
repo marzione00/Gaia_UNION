@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-4
-titolo: Living with the impossible
+titolo: Soundness and completeness of analysers
 sottotitolo: How real tools work: staying silent when in doubt, being wrong on one side only, setting a deadline
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Why are languages in which every program halts used for certain tasks?
 - Checking a proof is decidable: whoever writes the program can help the machine.
 :::
 
-**Before this lesson**: [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Before this lesson**: [Reductions and Rice's theorem](unit:indecidibilita-e-riduzioni-3), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
 
-**After this lesson**: [Easy to check](unit:p-np-e-np-completezza-1), [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**After this lesson**: [The classes P and NP](unit:p-np-e-np-completezza-1), [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 
 **Further reading**: F. Nielson, H. R. Nielson, C. Hankin, *Principles of Program Analysis*, 1999; F. Cohen, *Computer Viruses: Theory and Experiments*, 1984.

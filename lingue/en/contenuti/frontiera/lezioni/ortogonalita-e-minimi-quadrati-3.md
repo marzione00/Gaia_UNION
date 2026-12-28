@@ -1,7 +1,7 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-3
-titolo: Straightening a basis, solving least squares
-sottotitolo: Gram-Schmidt, the QR factorisation, the normal equations
+titolo: The Gram-Schmidt process and least squares
+sottotitolo: Straightening a basis, the QR factorisation, the normal equations
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,8 +280,8 @@ For which model can the normal equations in the unknowns $a$ and $b$ be written 
 - The model can contain curves of every kind, as long as it is linear in the unknowns.
 :::
 
-**Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) and [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 
-**After this lesson**: [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**After this lesson**: [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 
 **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on QR and least squares; Å. Björck, *Numerical Methods for Least Squares Problems*.

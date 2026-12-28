@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-3
-titolo: Recognising a convergent series
+titolo: Convergence tests
 sottotitolo: Four tests to be done in the right order, and an estimate of what is left out
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ When can a series be freely rearranged without changing its sum?
 - Absolute convergence: the order is irrelevant. Conditional: the order matters.
 :::
 
-**Before this lesson**: [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Before this lesson**: [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 
-**After this lesson**: [Sums at work](unit:successioni-e-serie-numeriche-4).
+**After this lesson**: [Standard sums and the contraction theorem](unit:successioni-e-serie-numeriche-4).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 23; G. H. Hardy, *A Course of Pure Mathematics*, chapter VIII.

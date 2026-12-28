@@ -1,6 +1,6 @@
 ---
 unit: intervalli-di-confidenza-4
-titolo: Leggere un margine d'errore
+titolo: Interpretazione del margine d'errore
 sottotitolo: Sondaggi, barrette che si accavallano e molti studi sulla stessa domanda
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ Otto studi danno $Q=41$ con sette gradi di libertà. Che cosa conviene fare?
 - Più studi si uniscono pesando con l'inverso della varianza, dopo aver guardato quanto si contraddicono.
 :::
 
-**Prima di questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3); [Simulare, sondare, diffidare](unit:teoremi-limite-4).
+**Prima di questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3); [Metodo Monte Carlo e distorsione dei campioni](unit:teoremi-limite-4).
 
-**Dopo questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
 
 **Per approfondire**: W. J. Youden, «Enduring Values», *Technometrics*, 1972; G. Cumming, *Understanding the New Statistics*, i capitoli 2 e 6.

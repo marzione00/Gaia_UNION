@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-4
-titolo: Networks, reactions and curves
+titolo: Networks, balancing of reactions, interpolation
 sottotitolo: From the problem to the system, and from the system to the answer
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ We want a parabola through five points chosen at random. What should we expect?
 - The solution of the system must be compared with the constraints of the problem.
 :::
 
-**Before this lesson**: [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 
-**After this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), for systems with too many equations, and the station on [matrices and determinants](unit:matrici-e-determinanti-1).
+**After this lesson**: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1), for systems with too many equations, and the station on [matrices and determinants](unit:matrici-e-determinanti-1).
 
 **Further reading**: G. Strang, *Introduction to Applied Mathematics*, on networks and equilibrium equations; for reactions, the chemistry units of the first galaxy.

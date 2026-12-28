@@ -268,10 +268,10 @@ A new method solves the tower of $n$ discs in $2^n-2$ moves, according to its au
 - Halving the problem leads to logarithmic costs; reducing it by one with two calls leads to exponential costs.
 :::
 
-**Before this lesson**: [A function that calls itself](unit:ricorsione-1).
+**Before this lesson**: [Recursive definition of a function](unit:ricorsione-1).
 
-**After this lesson**: [Designing with recursion](unit:ricorsione-3), where counting steps guides the choices.
+**After this lesson**: [Recursive design of algorithms](unit:ricorsione-3), where counting steps guides the choices.
 
-**Elsewhere in the cluster**: the Fibonacci recurrence is also solved with eigenvalues, in [Where eigenvalues lead](unit:autovalori-4).
+**Elsewhere in the cluster**: the Fibonacci recurrence is also solved with eigenvalues, in [Dynamical systems and stochastic matrices](unit:autovalori-4).
 
 **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, first chapter, devoted to the tower of Hanoi itself; T. Cormen and others, *Introduction to Algorithms*, the chapter on recurrences.

@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-4
-titolo: Correlazioni di fantasia
+titolo: Correlazioni spurie
 sottotitolo: Due serie che vagano trovano quasi sempre qualcosa in comune
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Fra il $1866$ e il $1911$, in Inghilterra e Galles, la quota di matrimoni celebrati nella Chiesa anglicana e il tasso di mortalità ebbero una correlazione di $0{,}95$. Quarantasei anni di dati, un legame quasi perfetto. Per vivere più a lungo conviene sposarsi altrove?
 :::
 
-L'esempio è di George Udny Yule, che nel $1926$ lo presentò ai colleghi con una domanda: perché otteniamo a volte correlazioni assurde fra serie temporali? «Sono entrambe calate» è metà della risposta. L'altra metà è più sorprendente: anche serie prive di qualunque tendenza, nate da dadi diversi, mostrano di continuo correlazioni forti, purché ognuna ricordi il proprio passato.
+L'esempio è di George Udny Yule, che nel $1926$ lo presentò ai colleghi con una domanda: perché otteniamo a volte correlazioni assurde fra serie temporali? «Sono entrambe calate» è metà della risposta. L'altra metà è più sorprendente: anche serie prive di qualunque tendenza, nate da dadi diversi, mostrano di continuo correlazioni forti, purché ognuna ricordi il proprio passato. Oggi si chiamano **correlazioni spurie**.
 
 ## L'idea in parole {#idea}
 
@@ -245,6 +245,6 @@ Come si spiega la correlazione $0{,}95$ fra matrimoni in chiesa e mortalità?
 - Due serie possono anche vagare insieme, legate da una distanza stazionaria.
 :::
 
-**Prima di questa lezione**: [Prevedere il prossimo valore](unit:serie-temporali-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Previsione e lisciamento esponenziale](unit:serie-temporali-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
 **Per approfondire**: G. U. Yule, «Why Do We Sometimes Get Nonsense-Correlations between Time-Series?», *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger e P. Newbold, «Spurious Regressions in Econometrics», *Journal of Econometrics*, 1974.

@@ -1,6 +1,6 @@
 ---
 unit: universalita-e-compilazione-1
-titolo: Un alfabeto di due lettere
+titolo: Insiemi universali di porte
 sottotitolo: Come avvicinarsi a ogni porta con H e T
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -285,8 +285,8 @@ Un programma sostituisce un giro di $20°$ con una parola a distanza $10^{-6}$. 
 - Una precisione $\varepsilon$ costa circa $3\log_2\tfrac1\varepsilon$ lettere $T$ per giro.
 :::
 
-**Prima di questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2); [Tre giri bastano](unit:porte-a-un-qubit-3); [Interruttori che decidono](unit:logica-digitale-1), per l'universalità della NAND.
+**Prima di questa lezione**: [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2); [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3); [Porte logiche](unit:logica-digitale-1), per l'universalità della NAND.
 
-**Dopo questa lezione**: [Smontare una porta](unit:universalita-e-compilazione-2).
+**Dopo questa lezione**: [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 4.5; N. J. Ross e P. Selinger, «Optimal ancilla-free Clifford+T approximation of z-rotations», 2016; K. Matsumoto e K. Amano, «Representation of Quantum Circuits with Clifford and π/8 Gates», 2008.

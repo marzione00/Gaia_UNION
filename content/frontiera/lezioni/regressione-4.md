@@ -1,6 +1,6 @@
 ---
 unit: regressione-4
-titolo: Controllare un modello
+titolo: Diagnostica del modello
 sottotitolo: Che cosa raccontano i residui, e quanto conta un punto solo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -245,8 +245,8 @@ Perché nel caso del Challenger era importante mostrare anche i voli andati bene
 - Un punto influente si indaga e si dichiara; toglierlo in silenzio è falsificare.
 :::
 
-**Prima di questa lezione**: [Più cause insieme](unit:regressione-3).
+**Prima di questa lezione**: [Regressione multipla](unit:regressione-3).
 
-**Dopo questa lezione**: [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
+**Dopo questa lezione**: [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
 
 **Per approfondire**: S. R. Dalal, E. B. Fowlkes e B. Hoadley, «Risk Analysis of the Space Shuttle», *Journal of the American Statistical Association*, 1989; J. Fox, *Applied Regression Analysis and Generalized Linear Models*, i capitoli 11 e 12.

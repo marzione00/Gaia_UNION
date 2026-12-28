@@ -264,8 +264,8 @@ A hundred very rigid rules all err in the same direction. What do we get by taki
 - The mean of many free rules removes variance, the more so the less they resemble one another.
 :::
 
-**Before this lesson**: [By heart or for real](unit:impostazione-e-validazione-1); [Bias, variance, likelihood](unit:stima-2).
+**Before this lesson**: [Generalisation and overfitting](unit:impostazione-e-validazione-1); [Bias, variance, likelihood](unit:stima-2).
 
-**After this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3).
+**After this lesson**: [Cross-validation](unit:impostazione-e-validazione-3).
 
 **Further reading**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapters 3 and 7; B. Efron, C. Morris, “Stein's Paradox in Statistics”, *Scientific American*, 1977.

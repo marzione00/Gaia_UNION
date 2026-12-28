@@ -1,6 +1,6 @@
 ---
 unit: reti-3
-titolo: Consegna garantita
+titolo: Trasmissione affidabile
 sottotitolo: Costruire un canale sicuro sopra uno che perde, con conferme, numeri e un po' di pazienza
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si 
 - La certezza reciproca è impossibile: si progettano operazioni che si possono ripetere.
 :::
 
-**Prima di questa lezione**: [La strada di un pacchetto](unit:reti-2).
+**Prima di questa lezione**: [Indirizzamento e instradamento](unit:reti-2).
 
-**Dopo questa lezione**: [Dividersi un canale](unit:reti-4). La divisione fra polinomi, su cui si basano i controlli più severi, è in [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
+**Dopo questa lezione**: [Controllo della congestione](unit:reti-4). La divisione fra polinomi, su cui si basano i controlli più severi, è in [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
 
 **Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, il capitolo sullo strato di trasporto.

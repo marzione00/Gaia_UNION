@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-1
-titolo: Una finestra che scorre
+titolo: Convoluzione discreta
 sottotitolo: Nove pesi soltanto, applicati in ogni punto di un'immagine
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Perché un cercatore di bordi ha bisogno di pesi negativi?
 - Se l'immagine si sposta, la mappa si sposta con lei.
 :::
 
-**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1).
+**Prima di questa lezione**: [Neurone artificiale e approssimazione universale](unit:gradiente-e-retropropagazione-1).
 
-**Dopo questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
+**Dopo questa lezione**: [Condivisione dei pesi](unit:reti-convoluzionali-2).
 
 **Per approfondire**: V. Dumoulin, F. Visin, «A guide to convolution arithmetic for deep learning», 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, capitolo 9.

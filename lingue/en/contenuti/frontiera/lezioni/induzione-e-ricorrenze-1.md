@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-1
-titolo: One layer at a time
+titolo: The principle of induction
 sottotitolo: Proving infinitely many cases with two checks: the first one, and the passage from each to the next
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ What does the sequence $1,2,4,8,16,31$ teach?
 - Induction proves. To find the formula we need examples, drawings and prudence.
 :::
 
-**Before this lesson**: [Proving](unit:logica-3).
+**Before this lesson**: [Proof techniques](unit:logica-3).
 
-**After this lesson**: [The principle and its forms](unit:induzione-e-ricorrenze-2); for programs, [Recursion and induction](unit:ricorsione-2).
+**After this lesson**: [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2); for programs, [Recursion and induction](unit:ricorsione-2).
 
 **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 1; G. Pólya, *Mathematical Discovery*.

@@ -1,6 +1,6 @@
 ---
 unit: entropia-e-informazione-1
-titolo: How many questions are needed
+titolo: Surprise and entropy
 sottotitolo: Measuring surprise, and finding out that it is measured in yes-or-no questions
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -231,7 +231,7 @@ Two people are waiting for the same result. One knows last month's data, the oth
 - It describes the knowledge of the observer, and ignores meaning.
 :::
 
-**Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Before this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
 **After this lesson**: [Entropy, divergence, information](unit:entropia-e-informazione-2).
 

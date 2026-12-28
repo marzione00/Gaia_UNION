@@ -1,7 +1,7 @@
 ---
 unit: reti-bayesiane-2
-titolo: Chi sa qualcosa di chi
-sottotitolo: Cammini aperti e chiusi: leggere le indipendenze sulla mappa
+titolo: Cammini aperti e indipendenza
+sottotitolo: Leggere le indipendenze sulla mappa
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,8 +262,8 @@ Sulla mappa un cammino fra due nodi è aperto. Che cosa si può concludere?
 - Scegliere chi guardare può creare legami: ogni filtro è uno scontro osservato.
 :::
 
-**Prima di questa lezione**: [Una mappa di cause e indizi](unit:reti-bayesiane-1); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Struttura di una rete bayesiana](unit:reti-bayesiane-1); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
-**Dopo questa lezione**: [Calcolare una risposta](unit:reti-bayesiane-3).
+**Dopo questa lezione**: [Calcolo esatto ed estrazioni casuali](unit:reti-bayesiane-3).
 
 **Per approfondire**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016.

@@ -1,6 +1,6 @@
 unit: programmazione-in-qiskit-e-q-1
-titolo: Un programma che scrive un circuito ¦ A program that writes a circuit
-sottotitolo: Costruire, contare e rovesciare circuiti con Python e Qiskit ¦ Building, counting and reversing circuits with Python and Qiskit
+titolo: Costruzione di circuiti in Qiskit ¦ Construction of circuits in Qiskit
+sottotitolo: Comporre, contare e rovesciare circuiti con un programma ¦ Composing, counting and reversing circuits with a program
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -310,8 +310,8 @@ Il circuito `qc.compose(qc.inverse())` riporta sempre a $0\cdots0$. Che cosa dim
 - Prima si collaudano i casi piccoli, con la risposta nota.
 @ First one tests small cases, with a known answer.
 :::
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); per cicli e funzioni, [Una riga alla volta](unit:fondamenti-di-programmazione-1).
-@ **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); for loops and functions, [One line at a time](unit:fondamenti-di-programmazione-1).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); per cicli e funzioni, [Stato, assegnamento, strutture di controllo](unit:fondamenti-di-programmazione-1).
+@ **Before this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2); for loops and functions, [State, assignment, control structures](unit:fondamenti-di-programmazione-1).
 **Dopo questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2).
 @ **After this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2).
 **Per esercitarsi**: i programmi in Python si possono provare in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).

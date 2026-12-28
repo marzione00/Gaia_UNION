@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-4
-titolo: Filtri, guasti, tribunali
+titolo: Classificazione bayesiana e soglie di decisione
 sottotitolo: Molti indizi deboli, una decisione, e il modo in cui un conto giusto diventa ingiusto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
 - La rarità di un fatto prova qualcosa soltanto nel confronto fra due spiegazioni.
 :::
 
-**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1), dove gli esiti diventano numeri.
+**Dopo questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1), dove gli esiti diventano numeri.
 
 **Per approfondire**: L. Schneps e C. Colmez, *Math on Trial*, sui numeri usati male nei processi; C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, il capitolo 13.

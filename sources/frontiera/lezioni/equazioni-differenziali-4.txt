@@ -280,9 +280,9 @@ In un circuito RLC quale grandezza ha il ruolo dell'attrito?
 - Un modello spiega e confronta; per prevedere servono dati e un'idea dei suoi limiti.
 @ A model explains and compares; to forecast we need data and an idea of its limits.
 :::
-**Prima di questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
-@ **Before this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
-**Dopo questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1). Per i sistemi lineari di equazioni: [Dove portano gli autovalori](unit:autovalori-4).
-@ **After this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1). For linear systems of equations: [Where eigenvalues lead](unit:autovalori-4).
+**Prima di questa lezione**: [Metodi risolutivi](unit:equazioni-differenziali-3).
+@ **Before this lesson**: [Solution methods](unit:equazioni-differenziali-3).
+**Dopo questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1). Per i sistemi lineari di equazioni: [Sistemi dinamici e matrici stocastiche](unit:autovalori-4).
+@ **After this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1). For linear systems of equations: [Dynamical systems and stochastic matrices](unit:autovalori-4).
 **Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 5 e 6; K. Y. Billah e R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.
 @ **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 5 and 6; K. Y. Billah and R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.

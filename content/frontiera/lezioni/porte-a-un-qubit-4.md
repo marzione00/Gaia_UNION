@@ -1,6 +1,6 @@
 ---
 unit: porte-a-un-qubit-4
-titolo: Errori che si annullano
+titolo: Impulsi composti
 sottotitolo: Spinte sbagliate, colpi composti ed echi
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Un qubit deriva con velocità costante per la prima metà dell'attesa; durante l
 - Lunghe file di porte uguali misurano errori che una porta sola nasconde.
 :::
 
-**Prima di questa lezione**: [Tre giri bastano](unit:porte-a-un-qubit-3); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4), per ciò che fa un impulso.
+**Prima di questa lezione**: [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4), per ciò che fa un impulso.
 
-**Dopo questa lezione**: [Una porta che decide](unit:porte-a-piu-qubit-1).
+**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1).
 
 **Per approfondire**: M. H. Levitt e R. Freeman, «NMR population inversion using a composite pulse», 1979; E. L. Hahn, «Spin Echoes», 1950; L. M. K. Vandersypen e I. L. Chuang, «NMR techniques for quantum control and computation», 2004.

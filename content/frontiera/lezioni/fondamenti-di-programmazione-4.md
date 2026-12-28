@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-4
-titolo: Programmi che leggono il mondo
+titolo: Interpretazione e convalida dei dati
 sottotitolo: Testi da interpretare, dogane da presidiare, guasti da annunciare: il codice che incontra dati veri
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ Perché una funzione che riceve un importo illeggibile solleva un'eccezione?
 - Un dizionario associa a ogni chiave un valore, e serve a contare e a raggruppare.
 :::
 
-**Prima di questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3). Perché $0{,}1$ è approssimato lo spiega [La virgola che si sposta](unit:rappresentazione-dellinformazione-3).
+**Prima di questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3). Perché $0{,}1$ è approssimato lo spiega [Numeri in virgola mobile](unit:rappresentazione-dellinformazione-3).
 
-**Dopo questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [La casella si calcola](unit:strutture-dati-2).
+**Dopo questa lezione**: [Array, liste, pile e code](unit:strutture-dati-1), [Tabelle hash](unit:strutture-dati-2).
 
 **Per approfondire**: Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, 1999; A. Hunt e D. Thomas, *The Pragmatic Programmer*, i capitoli sui contratti e sugli errori.

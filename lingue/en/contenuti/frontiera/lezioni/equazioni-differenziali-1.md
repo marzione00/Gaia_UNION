@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-1
-titolo: Laws written as slopes
+titolo: Differential equations and the initial value problem
 sottotitolo: When we know the rate of a quantity and look for the quantity
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ $y'=3-y$ with $y(0)=10$. For $x\to\infty$ the solution tends to:
 - A balance between inputs and outputs is the safest way to write one.
 :::
 
-**Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Before this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
 
-**After this lesson**: [One solution, only one](unit:equazioni-differenziali-2).
+**After this lesson**: [Existence and uniqueness of the solution](unit:equazioni-differenziali-2).
 
 **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 2 and 3; V. I. Arnold, *Ordinary Differential Equations*, the first chapter.

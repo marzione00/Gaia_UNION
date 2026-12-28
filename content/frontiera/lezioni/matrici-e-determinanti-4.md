@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-4
-titolo: Aree, orientamento e messaggi cifrati
+titolo: Aree, orientamento e cifrario di Hill
 sottotitolo: Il determinante al lavoro nella geometria, nella grafica e nella crittografia
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ Una matrice intera ha determinante $2$. Quale affermazione è corretta?
 - Un cifrario lineare si rompe risolvendo un sistema lineare.
 :::
 
-**Prima di questa lezione**: [Calcolare un determinante e un'inversa](unit:matrici-e-determinanti-3).
+**Prima di questa lezione**: [Calcolo di determinanti e inverse](unit:matrici-e-determinanti-3).
 
-**Dopo questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1), sulle direzioni che bastano per raggiungere ogni punto.
+**Dopo questa lezione**: [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1), sulle direzioni che bastano per raggiungere ogni punto.
 
 **Per approfondire**: L. S. Hill, «Cryptography in an Algebraic Alphabet», *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, il primo capitolo.

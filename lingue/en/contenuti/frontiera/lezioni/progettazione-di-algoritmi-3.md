@@ -275,8 +275,8 @@ In which case does a single pass over the edges give the right distances?
 - To get there one must be able to send back what has already been sent.
 :::
 
-**Before this lesson**: [Remembering the subproblems](unit:progettazione-di-algoritmi-2), [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Before this lesson**: [Dynamic programming](unit:progettazione-di-algoritmi-2), [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 
-**After this lesson**: [When the optimum costs too much](unit:progettazione-di-algoritmi-4).
+**After this lesson**: [Approximation algorithms](unit:progettazione-di-algoritmi-4).
 
 **Further reading**: L. R. Ford and D. R. Fulkerson, *Flows in Networks*, 1962; A. Schrijver, *On the History of the Transportation and Maximum Flow Problems*, 2002.

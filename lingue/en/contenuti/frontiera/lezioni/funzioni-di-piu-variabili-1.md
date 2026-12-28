@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-1
-titolo: A landscape to read
+titolo: Partial derivatives and gradient
 sottotitolo: A quantity that depends on two others, its level curves, the steepest climb
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ $f_x(2,3)=0$. What does it mean?
 - It is local information: alone it does not find the highest summit.
 :::
 
-**Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1). For the dot product: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1).
+**Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1). For the dot product: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1).
 
-**After this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**After this lesson**: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2).
 
 **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*, chapter IV; E. Danson, *Weighing the World*.

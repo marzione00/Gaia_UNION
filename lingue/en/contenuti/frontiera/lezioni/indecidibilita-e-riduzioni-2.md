@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-2
-titolo: The diagonal
+titolo: The diagonal argument and incompleteness
 sottotitolo: How many problems are left without a program, which have at least a sentry, and what mathematical truth has to do with it
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ How is incompleteness obtained from the halting problem?
 - From the impossibility of the judge it follows that every rich enough formal theory leaves out some truth.
 :::
 
-**Before this lesson**: [A program that judges the others](unit:indecidibilita-e-riduzioni-1), [How many infinities there are](unit:insiemi-e-relazioni-3).
+**Before this lesson**: [The halting problem](unit:indecidibilita-e-riduzioni-1), [Cardinality of infinite sets](unit:insiemi-e-relazioni-3).
 
-**After this lesson**: [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3).
+**After this lesson**: [Reductions and Rice's theorem](unit:indecidibilita-e-riduzioni-3).
 
 **Further reading**: D. R. Hofstadter, *Gödel, Escher, Bach*, 1979; T. Franzén, *Gödel's Theorem: An Incomplete Guide to Its Use and Abuse*, 2005.

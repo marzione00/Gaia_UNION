@@ -1,5 +1,5 @@
 unit: p-np-e-np-completezza-1
-titolo: Facile da controllare ¦ Easy to check
+titolo: Le classi P e NP ¦ The classes P and NP
 sottotitolo: Certi problemi hanno soluzioni che si verificano in un attimo e che nessuno sa trovare in fretta ¦ Certain problems have solutions that are verified in a moment and that nobody can find quickly
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -287,9 +287,9 @@ Perché si sceglie il tempo polinomiale come confine di «trattabile»?
 - Se trovare sia sempre facile quanto controllare è la domanda aperta $P=NP$.
 @ Whether finding is always as easy as checking is the open question $P=NP$.
 :::
-**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
-@ **Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Deciding, or only recognising](unit:macchine-di-turing-2).
-**Dopo questa lezione**: [Riduzioni veloci](unit:p-np-e-np-completezza-2).
-@ **After this lesson**: [Fast reductions](unit:p-np-e-np-completezza-2).
+**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidibilità e riconoscibilità](unit:macchine-di-turing-2).
+@ **Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidability and recognisability](unit:macchine-di-turing-2).
+**Dopo questa lezione**: [Riduzioni polinomiali](unit:p-np-e-np-completezza-2).
+@ **After this lesson**: [Polynomial reductions](unit:p-np-e-np-completezza-2).
 **Per approfondire**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.
 @ **Further reading**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.

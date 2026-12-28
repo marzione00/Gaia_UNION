@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-1
-titolo: Guardare vicino a un punto
+titolo: Nozione di limite e di continuità
 sottotitolo: Che cosa fa una funzione dove smette di essere calcolabile, e perché la risposta a volte è un numero
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -243,7 +243,7 @@ Perché $x\sin\tfrac1x$ ha limite in zero, mentre $\sin\tfrac1x$ no?
 - $\tfrac{\sin x}x\to1$ con $x$ in radianti.
 :::
 
-**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1).
+**Prima di questa lezione**: [Serie e somme parziali](unit:successioni-e-serie-numeriche-1).
 
 **Dopo questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
 

@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-1
-titolo: Fra i gruppi e dentro i gruppi
+titolo: Variabilità fra i gruppi ed entro i gruppi
 sottotitolo: Come un confronto fra varianze decide se le medie sono diverse
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Quale violazione rovina di più l'analisi?
 - $F$ dice se c'è una differenza; quali gruppi e quanto vanno cercati dopo.
 :::
 
-**Prima di questa lezione**: [Controllare un modello](unit:regressione-4); [Quale test per quali dati](unit:test-di-ipotesi-3).
+**Prima di questa lezione**: [Diagnostica del modello](unit:regressione-4); [Scelta del test](unit:test-di-ipotesi-3).
 
-**Dopo questa lezione**: [La tavola della varianza](unit:anova-e-test-non-parametrici-2).
+**Dopo questa lezione**: [Tavola della varianza e legge F](unit:anova-e-test-non-parametrici-2).
 
 **Per approfondire**: R. A. Fisher, *Statistical Methods for Research Workers*, il capitolo 7; A. J. Dobson e A. G. Barnett, *An Introduction to Generalized Linear Models*, da cui vengono i pesi delle piante.

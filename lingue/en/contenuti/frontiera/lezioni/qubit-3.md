@@ -1,6 +1,6 @@
 ---
 unit: qubit-3
-titolo: Measuring along an axis
+titolo: Measurement along an axis
 sottotitolo: Predicting every result with projections and rotations
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -119,7 +119,7 @@ The sum is $\tfrac12\left[1+\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\var
 Along $z$ we have $\theta'=0$, and we find $\tfrac{1+\cos\theta}{2}=\cos^2\tfrac{\theta}{2}=|\alpha|^2$ again.
 
 ::: approfondimento The link with eigenvalues
-The measurement along $z$ is represented by the matrix $Z$, which has eigenvectors $\ket{0}$ and $\ket{1}$ with eigenvalues $+1$ and $-1$. The eigenvectors are the states with a certain answer, the eigenvalues are the numbers written on the instrument. The mean value of the readings is $\bra{\psi}Z\ket{\psi}=p_+-p_-$, that is, the coordinate $z$ of the point. The same holds for $X$ and $Y$ with the other two coordinates. The geometric meaning of eigenvectors is in the lesson [The direction that stays](unit:autovalori-1).
+The measurement along $z$ is represented by the matrix $Z$, which has eigenvectors $\ket{0}$ and $\ket{1}$ with eigenvalues $+1$ and $-1$. The eigenvectors are the states with a certain answer, the eigenvalues are the numbers written on the instrument. The mean value of the readings is $\bra{\psi}Z\ket{\psi}=p_+-p_-$, that is, the coordinate $z$ of the point. The same holds for $X$ and $Y$ with the other two coordinates. The geometric meaning of eigenvectors is in the lesson [Eigenvectors and eigenvalues](unit:autovalori-1).
 :::
 
 ## Worked examples {#esempi}
@@ -296,8 +296,8 @@ What distinguishes a qubit in the state $\ket{+}$ from one that is $\ket{0}$ or 
 - A superposition is a definite state, with at least one question that it answers with certainty.
 :::
 
-**Before this lesson**: [The sphere of states](unit:qubit-2).
+**Before this lesson**: [The Bloch sphere](unit:qubit-2).
 
-**After this lesson**: [From phase to measurement](unit:qubit-4), with atomic clocks, polarisation and the reconstruction of a state; [The gate that answers](unit:misura-e-regola-di-born-1), to measure just one qubit of a register.
+**After this lesson**: [Phase interferometry](unit:qubit-4), with atomic clocks, polarisation and the reconstruction of a state; [The measurement gate](unit:misura-e-regola-di-born-1), to measure just one qubit of a register.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.3 and 4.2.

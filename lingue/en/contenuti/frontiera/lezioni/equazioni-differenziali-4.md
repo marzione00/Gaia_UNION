@@ -252,8 +252,8 @@ In an RLC circuit which quantity plays the role of friction?
 - A model explains and compares; to forecast we need data and an idea of its limits.
 :::
 
-**Before this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
+**Before this lesson**: [Solution methods](unit:equazioni-differenziali-3).
 
-**After this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1). For linear systems of equations: [Where eigenvalues lead](unit:autovalori-4).
+**After this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1). For linear systems of equations: [Dynamical systems and stochastic matrices](unit:autovalori-4).
 
 **Further reading**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, chapters 5 and 6; K. Y. Billah and R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.

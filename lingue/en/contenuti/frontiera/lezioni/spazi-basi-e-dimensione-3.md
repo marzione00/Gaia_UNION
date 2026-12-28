@@ -1,6 +1,6 @@
 ---
 unit: spazi-basi-e-dimensione-3
-titolo: Finding a basis and changing it
+titolo: Construction and change of basis
 sottotitolo: Columns, rows, solutions and change-of-basis matrices
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -277,7 +277,7 @@ The matrix $P$ goes from the coordinates in the basis $\mathcal B$ to the usual 
 - To obtain the new coordinates we solve $P\vect{y}=\vect{x}$.
 :::
 
-**Before this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2) and [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 
 **After this lesson**: [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
 

@@ -1,5 +1,5 @@
 unit: fondamenti-di-programmazione-4
-titolo: Programmi che leggono il mondo ¦ Programs that read the world
+titolo: Interpretazione e convalida dei dati ¦ Parsing and validation of data
 sottotitolo: Testi da interpretare, dogane da presidiare, guasti da annunciare: il codice che incontra dati veri ¦ Texts to interpret, customs posts to man, faults to announce: code that meets real data
 applica: formalismo esempi esercizi
 
@@ -276,9 +276,9 @@ Perché una funzione che riceve un importo illeggibile solleva un'eccezione?
 - Un dizionario associa a ogni chiave un valore, e serve a contare e a raggruppare.
 @ A dictionary associates a value with every key, and serves to count and to group.
 :::
-**Prima di questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3). Perché $0{,}1$ è approssimato lo spiega [La virgola che si sposta](unit:rappresentazione-dellinformazione-3).
-@ **Before this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3). Why $0.1$ is approximated is explained by [The point that moves](unit:rappresentazione-dellinformazione-3).
-**Dopo questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [La casella si calcola](unit:strutture-dati-2).
-@ **After this lesson**: [Where to put things](unit:strutture-dati-1), [The box is calculated](unit:strutture-dati-2).
+**Prima di questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3). Perché $0{,}1$ è approssimato lo spiega [Numeri in virgola mobile](unit:rappresentazione-dellinformazione-3).
+@ **Before this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3). Why $0.1$ is approximated is explained by [Floating-point numbers](unit:rappresentazione-dellinformazione-3).
+**Dopo questa lezione**: [Array, liste, pile e code](unit:strutture-dati-1), [Tabelle hash](unit:strutture-dati-2).
+@ **After this lesson**: [Arrays, lists, stacks and queues](unit:strutture-dati-1), [Hash tables](unit:strutture-dati-2).
 **Per approfondire**: Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, 1999; A. Hunt e D. Thomas, *The Pragmatic Programmer*, i capitoli sui contratti e sugli errori.
 @ **Further reading**: Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, 1999; A. Hunt and D. Thomas, *The Pragmatic Programmer*, the chapters on contracts and on errors.

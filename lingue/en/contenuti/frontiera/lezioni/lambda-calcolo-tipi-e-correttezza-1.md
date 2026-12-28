@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-1
-titolo: Only functions
+titolo: Terms and Church numerals
 sottotitolo: A language without numbers, without loops and without "if", where numbers, loops and "if" can be built all the same
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ $\text{PLUS}\;2$, with only one argument, is
 - It computes everything that a Turing machine computes.
 :::
 
-**Before this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2), [A function that calls itself](unit:ricorsione-1).
+**Before this lesson**: [Decidability and recognisability](unit:macchine-di-turing-2), [Recursive definition of a function](unit:ricorsione-1).
 
-**After this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2).
+**After this lesson**: [Substitution, reduction, normal form](unit:lambda-calcolo-tipi-e-correttezza-2).
 
 **Further reading**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.

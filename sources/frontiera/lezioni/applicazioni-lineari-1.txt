@@ -1,5 +1,5 @@
 unit: applicazioni-lineari-1
-titolo: Che cosa fa una matrice ¦ What a matrix does
+titolo: Applicazioni lineari e matrici ¦ Linear maps and matrices
 sottotitolo: Dalla tabella di numeri al movimento del piano ¦ From the table of numbers to the movement of the plane
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -277,9 +277,9 @@ Un'applicazione lineare porta vettori con cinque componenti in vettori con due. 
 - Una matrice $m\times n$ prende $n$ numeri e ne restituisce $m$.
 @ An $m\times n$ matrix takes $n$ numbers and returns $m$.
 :::
-**Prima di questa lezione**: [Fare una cosa, poi un'altra](unit:matrici-e-determinanti-1) e [Quante direzioni servono](unit:spazi-basi-e-dimensione-1).
-@ **Before this lesson**: [Doing one thing, then another](unit:matrici-e-determinanti-1) and [How many directions are needed](unit:spazi-basi-e-dimensione-1).
-**Dopo questa lezione**: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
-@ **After this lesson**: [Null space, image and what is lost](unit:applicazioni-lineari-2).
+**Prima di questa lezione**: [Composizione di trasformazioni](unit:matrici-e-determinanti-1) e [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1).
+@ **Before this lesson**: [Composition of transformations](unit:matrici-e-determinanti-1) and [Linear combinations and independence](unit:spazi-basi-e-dimensione-1).
+**Dopo questa lezione**: [Nucleo, immagine e teorema del rango](unit:applicazioni-lineari-2).
+@ **After this lesson**: [Null space, image and the rank theorem](unit:applicazioni-lineari-2).
 **Per approfondire**: S. Lang, *Algebra lineare*, il capitolo sulle applicazioni lineari; T. Needham, *Visual Complex Analysis*, per lo sguardo geometrico sulle trasformazioni del piano.
 @ **Further reading**: S. Lang, *Linear Algebra*, the chapter on linear maps; T. Needham, *Visual Complex Analysis*, for the geometric view of the transformations of the plane.

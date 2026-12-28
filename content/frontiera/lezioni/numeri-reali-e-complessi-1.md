@@ -1,6 +1,6 @@
 ---
 unit: numeri-reali-e-complessi-1
-titolo: Una retta senza buchi
+titolo: Completezza dei numeri reali
 sottotitolo: Perché le frazioni non bastano a misurare, e che cosa si aggiunge per passare ai numeri reali
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -238,6 +238,6 @@ $|x-2|<0{,}1$ e $|y-2|<0{,}1$. Quanto possono distare al massimo $x$ e $y$?
 - $|x-a|<\varepsilon$ è la fascia attorno ad $a$, il mattone di tutta l'analisi.
 :::
 
-**Dopo questa lezione**: [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
+**Dopo questa lezione**: [Estremo superiore e assioma di completezza](unit:numeri-reali-e-complessi-2).
 
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 2; T. Dantzig, *Il numero, linguaggio della scienza*.

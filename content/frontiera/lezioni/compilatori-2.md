@@ -1,6 +1,6 @@
 ---
 unit: compilatori-2
-titolo: Tradurre un albero
+titolo: Generazione del codice
 sottotitolo: Da un'espressione a una fila di istruzioni, con una pila di valori e la prova che il risultato è lo stesso
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ Mentre si traduce un ciclo, perché il primo salto resta per un po' senza destin
 - Che la traduzione conservi il valore si dimostra per induzione sull'albero.
 :::
 
-**Prima di questa lezione**: [Dal testo all'albero](unit:compilatori-1), [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1).
+**Prima di questa lezione**: [Fasi della compilazione](unit:compilatori-1), [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1).
 
-**Dopo questa lezione**: [Migliorare senza cambiare](unit:compilatori-3).
+**Dopo questa lezione**: [Ottimizzazione del codice](unit:compilatori-3).
 
 **Per approfondire**: R. Nystrom, *Crafting Interpreters*, 2021; J. McCarthy, J. Painter, *Correctness of a Compiler for Arithmetic Expressions*, 1967.

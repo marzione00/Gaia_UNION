@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-1
-titolo: Due numeri insieme
+titolo: Leggi congiunte e condizionate
 sottotitolo: Padri e figli, pioggia e ritardi: che cosa dice un numero su un altro
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -218,7 +218,7 @@ In una tabella congiunta tutte le righe, divise per il proprio margine, sono ide
 - La media di $Y$ è la media, pesata, delle medie condizionate.
 :::
 
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1).
 
 **Dopo questa lezione**: [Covarianza e indipendenza](unit:variabili-congiunte-2).
 

@@ -264,8 +264,8 @@ A subgroup $H$ has $6$ elements in a group of $24$. Its cosets are:
 - $\mathbb Z_n$ is a field if and only if $n$ is prime.
 :::
 
-**Before this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Before this lesson**: [Symmetry groups](unit:gruppi-anelli-e-campi-finiti-1), [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 
-**After this lesson**: [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3).
+**After this lesson**: [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3).
 
 **Further reading**: I. N. Herstein, *Topics in Algebra*; M. Artin, *Algebra*.

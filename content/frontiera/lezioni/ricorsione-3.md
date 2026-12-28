@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-3
-titolo: Progettare con la ricorsione
+titolo: Progettazione ricorsiva degli algoritmi
 sottotitolo: Quattro domande, divide et impera, risultati da ricordare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -316,7 +316,7 @@ Una funzione divide i dati in due metà, le risolve entrambe e poi combina i ris
 
 **Prima di questa lezione**: [Ricorsione e induzione](unit:ricorsione-2).
 
-**Dopo questa lezione**: [La ricorsione al lavoro](unit:ricorsione-4), con espressioni, labirinti e figure che si ripetono.
+**Dopo questa lezione**: [Strutture e linguaggi ricorsivi](unit:ricorsione-4), con espressioni, labirinti e figure che si ripetono.
 
 **Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

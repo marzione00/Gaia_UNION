@@ -1,7 +1,7 @@
 ---
 unit: statistica-descrittiva-3
-titolo: Disegnare una distribuzione
-sottotitolo: Istogrammi, curve di densità, ripartizioni: la forma e chi la disegna
+titolo: Istogrammi e stima della densità
+sottotitolo: La forma di una distribuzione, e chi la disegna
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -249,8 +249,8 @@ Le quaranta attese del geyser vengono disegnate con una scatola con i baffi. Che
 - La ripartizione empirica è l'unico disegno senza scelte, e da lei si leggono i quantili.
 :::
 
-**Prima di questa lezione**: [Quantili, scarti, forme](unit:statistica-descrittiva-2); [La probabilità come area](unit:variabili-continue-1).
+**Prima di questa lezione**: [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2); [Densità di probabilità](unit:variabili-continue-1).
 
-**Dopo questa lezione**: [Grafici che dicono, grafici che ingannano](unit:statistica-descrittiva-4).
+**Dopo questa lezione**: [Rappresentazione grafica dei dati](unit:statistica-descrittiva-4).
 
 **Per approfondire**: A. Azzalini e A. W. Bowman, «A look at some data on the Old Faithful geyser», *Applied Statistics*, 1990, da cui vengono i dati; B. W. Silverman, *Density Estimation for Statistics and Data Analysis*.

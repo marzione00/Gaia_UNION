@@ -1,6 +1,6 @@
 ---
 unit: analisi-delle-componenti-principali-1
-titolo: L'ombra più lunga
+titolo: Direzione di massima varianza
 sottotitolo: Ridurre due numeri a uno perdendo il meno possibile
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Il tuo programma dà l'asse $(0{,}91;\,0{,}42)$, quello di un collega $(-0{,}91;
 - Dipende dalle unità di misura e ignora le etichette.
 :::
 
-**Prima di questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4); [Covarianza e indipendenza](unit:variabili-congiunte-2).
+**Prima di questa lezione**: [Modi normali, inerzia, covarianza](unit:teorema-spettrale-e-forme-quadratiche-4); [Covarianza e indipendenza](unit:variabili-congiunte-2).
 
-**Dopo questa lezione**: [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Componenti principali e autovettori](unit:analisi-delle-componenti-principali-2).
 
 **Per approfondire**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, «Interpreting Principal Component Analyses of Spatial Population Genetic Variation», *Nature Genetics*, 2008.

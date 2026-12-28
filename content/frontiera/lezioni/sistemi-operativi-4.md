@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-4
-titolo: Dal comando al programma
+titolo: Creazione dei processi e scrittura sicura dei file
 sottotitolo: Che cosa succede fra il tasto invio e il primo risultato, e come un file sopravvive a un'interruzione di corrente
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Con il salvataggio per rinomina la corrente manca mentre si scrive il file provv
 - File provvisorio, `fsync`, rinomina: un salvataggio che regge a ogni interruzione.
 :::
 
-**Prima di questa lezione**: [Memoria a pagine](unit:sistemi-operativi-3), [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
+**Prima di questa lezione**: [Regole di sostituzione delle pagine](unit:sistemi-operativi-3), [Analisi del codice compilato](unit:istruzioni-e-assembly-4).
 
-**Dopo questa lezione**: [Buste dentro buste](unit:reti-1). Il giornale torna in [Transazioni](unit:basi-di-dati-4).
+**Dopo questa lezione**: [Protocolli a strati e commutazione di pacchetto](unit:reti-1). Il giornale torna in [Transazioni](unit:basi-di-dati-4).
 
 **Per approfondire**: W. Stevens e S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, la parte sulla persistenza.

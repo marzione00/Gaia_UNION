@@ -1,5 +1,5 @@
 unit: porte-a-un-qubit-4
-titolo: Errori che si annullano ¦ Errors that cancel
+titolo: Impulsi composti ¦ Composite pulses
 sottotitolo: Spinte sbagliate, colpi composti ed echi ¦ Faulty pushes, composite pulses and echoes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Un qubit deriva con velocità costante per la prima metà dell'attesa; durante l
 - Lunghe file di porte uguali misurano errori che una porta sola nasconde.
 @ Long rows of equal gates measure errors that a single gate hides.
 :::
-**Prima di questa lezione**: [Tre giri bastano](unit:porte-a-un-qubit-3); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4), per ciò che fa un impulso.
-@ **Before this lesson**: [Three turns are enough](unit:porte-a-un-qubit-3); [Energy, time, pushes](unit:osservabili-e-autovalori-4), for what a pulse does.
-**Dopo questa lezione**: [Una porta che decide](unit:porte-a-piu-qubit-1).
-@ **After this lesson**: [A gate that decides](unit:porte-a-piu-qubit-1).
+**Prima di questa lezione**: [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4), per ciò che fa un impulso.
+@ **Before this lesson**: [Decomposition into Euler angles](unit:porte-a-un-qubit-3); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4), for what a pulse does.
+**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1).
+@ **After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1).
 **Per approfondire**: M. H. Levitt e R. Freeman, «NMR population inversion using a composite pulse», 1979; E. L. Hahn, «Spin Echoes», 1950; L. M. K. Vandersypen e I. L. Chuang, «NMR techniques for quantum control and computation», 2004.
 @ **Further reading**: M. H. Levitt and R. Freeman, “NMR population inversion using a composite pulse”, 1979; E. L. Hahn, “Spin Echoes”, 1950; L. M. K. Vandersypen and I. L. Chuang, “NMR techniques for quantum control and computation”, 2004.

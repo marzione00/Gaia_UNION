@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-1
-titolo: Between the groups and within the groups
+titolo: Variability between and within groups
 sottotitolo: How a comparison of variances decides whether means are different
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Which violation damages the analysis the most?
 - $F$ says whether there is a difference; which groups and how much must be sought afterwards.
 :::
 
-**Before this lesson**: [Checking a model](unit:regressione-4); [Which test for which data](unit:test-di-ipotesi-3).
+**Before this lesson**: [Model diagnostics](unit:regressione-4); [Choice of the test](unit:test-di-ipotesi-3).
 
-**After this lesson**: [The table of variance](unit:anova-e-test-non-parametrici-2).
+**After this lesson**: [The analysis of variance table and the F distribution](unit:anova-e-test-non-parametrici-2).
 
 **Further reading**: R. A. Fisher, *Statistical Methods for Research Workers*, chapter 7; A. J. Dobson and A. G. Barnett, *An Introduction to Generalized Linear Models*, from which the weights of the plants come.

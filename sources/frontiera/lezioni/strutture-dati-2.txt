@@ -1,6 +1,6 @@
 unit: strutture-dati-2
-titolo: La casella si calcola ¦ The box is calculated
-sottotitolo: Trovare un nome fra dieci milioni senza cercarlo: la tabella hash, le sue collisioni e il loro prezzo esatto ¦ Finding a name among ten million without looking for it: the hash table, its collisions and their exact price
+titolo: Tabelle hash ¦ Hash tables
+sottotitolo: Trovare un nome fra dieci milioni senza cercarlo, e il prezzo esatto delle collisioni ¦ Finding a name among ten million without looking for it, and the exact price of collisions
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -276,9 +276,9 @@ Rispetto a un elenco ordinato, che cosa una tabella hash fa **peggio**?
 - Si perde l'ordine: per gli intervalli serve un'altra struttura.
 @ Order is lost: for intervals another structure is needed.
 :::
-**Prima di questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1). Il conto dei compleanni è in [Code, copie, collisioni](unit:variabili-discrete-4).
-@ **Before this lesson**: [Where to put things](unit:strutture-dati-1), [Clock arithmetic](unit:aritmetica-modulare-1). The birthday calculation is in [Queues, copies, collisions](unit:variabili-discrete-4).
-**Dopo questa lezione**: [Alberi che restano bassi](unit:strutture-dati-3).
-@ **After this lesson**: [Trees that stay low](unit:strutture-dati-3).
+**Prima di questa lezione**: [Array, liste, pile e code](unit:strutture-dati-1), [Aritmetica delle classi di resto](unit:aritmetica-modulare-1). Il conto dei compleanni è in [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4).
+@ **Before this lesson**: [Arrays, lists, stacks and queues](unit:strutture-dati-1), [Arithmetic of residue classes](unit:aritmetica-modulare-1). The birthday calculation is in [Occupancy, attempts, collisions](unit:variabili-discrete-4).
+**Dopo questa lezione**: [Alberi di ricerca bilanciati](unit:strutture-dati-3).
+@ **After this lesson**: [Balanced search trees](unit:strutture-dati-3).
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, il capitolo sull'hashing; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sulle tabelle hash.
 @ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the chapter on hashing; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on hash tables.

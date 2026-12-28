@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-1
-titolo: Soltanto funzioni
+titolo: Termini e numeri di Church
 sottotitolo: Un linguaggio senza numeri, senza cicli e senza «se», dove numeri, cicli e «se» si costruiscono lo stesso
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ $\text{PIU}\;2$, con un argomento soltanto, è
 - Calcola tutto ciò che calcola una macchina di Turing.
 :::
 
-**Prima di questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
+**Prima di questa lezione**: [Decidibilità e riconoscibilità](unit:macchine-di-turing-2), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
 
-**Dopo questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2).
+**Dopo questa lezione**: [Sostituzione, riduzione, forma normale](unit:lambda-calcolo-tipi-e-correttezza-2).
 
 **Per approfondire**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.

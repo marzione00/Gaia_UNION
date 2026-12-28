@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-3
-titolo: Visitare, collegare, colorare
+titolo: Visite, alberi di copertura, colorazioni
 sottotitolo: Due modi di esplorare una rete, uno di collegarla spendendo il meno possibile, uno di dividerla senza conflitti
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -297,8 +297,8 @@ Il procedimento goloso colora un grafo con $6$ colori. Che cosa si sa del numero
 - Colorare in modo goloso garantisce $\Delta+1$ colori; il minimo può essere molto più basso.
 :::
 
-**Prima di questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+**Prima di questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2), [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
 
-**Dopo questa lezione**: [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+**Dopo questa lezione**: [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
 
 **Per approfondire**: T. Cormen, C. Leiserson, R. Rivest e C. Stein, *Introduzione agli algoritmi e strutture dati*, la parte sui grafi; R. Wilson, *Four Colors Suffice*.

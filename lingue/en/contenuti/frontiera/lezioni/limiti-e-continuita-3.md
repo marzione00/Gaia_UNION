@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-3
-titolo: Calculating limits
+titolo: Calculation of limits
 sottotitolo: Simplify, compare speeds, replace with something simpler
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -269,6 +269,6 @@ What is $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 
 **Before this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
 
-**After this lesson**: [Guaranteed solutions and dangerous jumps](unit:limiti-e-continuita-4).
+**After this lesson**: [The intermediate value and Weierstrass theorems](unit:limiti-e-continuita-4).
 
 **Further reading**: G. H. Hardy, *A Course of Pure Mathematics*, chapter IV; J. Stewart, *Calculus*, chapter 2.

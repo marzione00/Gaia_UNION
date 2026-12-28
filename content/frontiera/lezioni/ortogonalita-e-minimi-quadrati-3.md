@@ -1,7 +1,7 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-3
-titolo: Raddrizzare una base, risolvere i minimi quadrati
-sottotitolo: Gram e Schmidt, la fattorizzazione QR, le equazioni normali
+titolo: Procedimento di Gram-Schmidt e minimi quadrati
+sottotitolo: Raddrizzare una base, la fattorizzazione QR, le equazioni normali
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,8 +280,8 @@ Per quale modello si possono scrivere direttamente le equazioni normali nelle in
 - Il modello può avere curve di ogni tipo, purché sia lineare nelle incognite.
 :::
 
-**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) e [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
 
-**Dopo questa lezione**: [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+**Dopo questa lezione**: [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
 
 **Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni su QR e minimi quadrati; Å. Björck, *Numerical Methods for Least Squares Problems*.

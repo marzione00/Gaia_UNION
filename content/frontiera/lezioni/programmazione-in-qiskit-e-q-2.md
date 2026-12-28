@@ -208,7 +208,7 @@ stati arrivati intatti: 200 su 200
 elenco di Q#: [One, Zero, Zero]
 ```
 
-Il testo in OpenQASM spiega anche che cosa sia la porta `cs`, con due CNOT e tre porte fra $T$ e $T^\dagger$: è la costruzione vista in [Smontare una porta](unit:universalita-e-compilazione-2). Nel secondo programma lo stato di `dato` passa a un qubit lontano, senza alcun contatto fra i due, e al resto pensano due bit classici.
+Il testo in OpenQASM spiega anche che cosa sia la porta `cs`, con due CNOT e tre porte fra $T$ e $T^\dagger$: è la costruzione vista in [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2). Nel secondo programma lo stato di `dato` passa a un qubit lontano, senza alcun contatto fra i due, e al resto pensano due bit classici.
 
 ## Gli errori tipici {#errori}
 
@@ -303,8 +303,8 @@ Hai scritto in Q# un'operazione `Prepara` di venti righe, fatta soltanto di port
 - `Adjoint` e `Controlled` trasformano un'operazione nella sua inversa e nella sua versione controllata.
 :::
 
-**Prima di questa lezione**: [Un programma che scrive un circuito](unit:programmazione-in-qiskit-e-q-1); [La regola di Born](unit:misura-e-regola-di-born-2).
+**Prima di questa lezione**: [Costruzione di circuiti in Qiskit](unit:programmazione-in-qiskit-e-q-1); [La regola di Born](unit:misura-e-regola-di-born-2).
 
-**Dopo questa lezione**: [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3).
+**Dopo questa lezione**: [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3).
 
 **Per approfondire**: la documentazione di Q#, *The Q# language guide*; A. Cross e altri, «OpenQASM 3: a broader and deeper quantum assembly language», 2022.

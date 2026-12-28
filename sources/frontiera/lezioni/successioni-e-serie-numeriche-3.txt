@@ -1,5 +1,5 @@
 unit: successioni-e-serie-numeriche-3
-titolo: Riconoscere una serie che converge ¦ Recognising a convergent series
+titolo: Criteri di convergenza ¦ Convergence tests
 sottotitolo: Quattro prove da fare nell'ordine giusto, e la stima di ciò che resta fuori ¦ Four tests to be done in the right order, and an estimate of what is left out
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -296,9 +296,9 @@ Quando si può riordinare liberamente una serie senza cambiarne la somma?
 - Convergenza assoluta: l'ordine è indifferente. Semplice: l'ordine conta.
 @ Absolute convergence: the order is irrelevant. Conditional: the order matters.
 :::
-**Prima di questa lezione**: [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
-@ **Before this lesson**: [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
-**Dopo questa lezione**: [Somme al lavoro](unit:successioni-e-serie-numeriche-4).
-@ **After this lesson**: [Sums at work](unit:successioni-e-serie-numeriche-4).
+**Prima di questa lezione**: [Limite di una successione](unit:successioni-e-serie-numeriche-2).
+@ **Before this lesson**: [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
+**Dopo questa lezione**: [Somme notevoli e teorema delle contrazioni](unit:successioni-e-serie-numeriche-4).
+@ **After this lesson**: [Standard sums and the contraction theorem](unit:successioni-e-serie-numeriche-4).
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 23; G. H. Hardy, *A Course of Pure Mathematics*, il capitolo VIII.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 23; G. H. Hardy, *A Course of Pure Mathematics*, chapter VIII.

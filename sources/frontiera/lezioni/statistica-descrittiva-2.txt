@@ -1,5 +1,5 @@
 unit: statistica-descrittiva-2
-titolo: Quantili, scarti, forme ¦ Quantiles, deviations, shapes
+titolo: Quantili, scarti, asimmetria ¦ Quantiles, deviations, skewness
 sottotitolo: Descrivere una distribuzione intera con pochi numeri che resistono ¦ Describing a whole distribution with a few numbers that withstand
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,9 +262,9 @@ Un sensore dà ogni tanto valori assurdi, al massimo in un caso su dieci. Quale 
 - Per grandezze che nascono da moltiplicazioni si usano logaritmi e media geometrica.
 @ For quantities that arise from multiplications we use logarithms and the geometric mean.
 :::
-**Prima di questa lezione**: [Un mucchio di numeri](unit:statistica-descrittiva-1).
-@ **Before this lesson**: [A heap of numbers](unit:statistica-descrittiva-1).
-**Dopo questa lezione**: [Disegnare una distribuzione](unit:statistica-descrittiva-3).
-@ **After this lesson**: [Drawing a distribution](unit:statistica-descrittiva-3).
+**Prima di questa lezione**: [Indici di posizione e di dispersione](unit:statistica-descrittiva-1).
+@ **Before this lesson**: [Measures of location and spread](unit:statistica-descrittiva-1).
+**Dopo questa lezione**: [Istogrammi e stima della densità](unit:statistica-descrittiva-3).
+@ **After this lesson**: [Histograms and density estimation](unit:statistica-descrittiva-3).
 **Per approfondire**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin e V. J. Yohai, *Robust Statistics*, il capitolo introduttivo.
 @ **Further reading**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin and V. J. Yohai, *Robust Statistics*, the introductory chapter.

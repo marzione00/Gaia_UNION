@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-4
-titolo: Towards qubits
+titolo: Qubit registers and the Hadamard gate
 sottotitolo: Bits written as vectors, gates written as matrices, and a numbering to be fixed once and for all
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ Which operation on a register is possible with qubits and impossible with ordina
 - $H^{\otimes n}$ and the Fourier matrix are the two fundamental mixers.
 :::
 
-**Before this lesson**: [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Before this lesson**: [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**After this lesson**: the Quantumbra galaxy, starting from [The coin that interferes](unit:qubit-1).
+**After this lesson**: the Quantumbra galaxy, starting from [Amplitudes and interference](unit:qubit-1).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, the first chapter; N. D. Mermin, “From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics”, *American Journal of Physics*, 2003.

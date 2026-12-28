@@ -247,8 +247,8 @@ For animals we find $\ln(\text{consumption})=b_0+0.75\,\ln(\text{mass})$. If the
 - $R^2$ grows with every column: alone it is a bad judge.
 :::
 
-**Before this lesson**: [A line with its doubt](unit:regressione-1); [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Before this lesson**: [Simple linear regression](unit:regressione-1); [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 
-**After this lesson**: [Several causes together](unit:regressione-3).
+**After this lesson**: [Multiple regression](unit:regressione-3).
 
 **Further reading**: J. J. Faraway, *Linear Models with R*, chapters 2 to 4; F. Dyson, “A Meeting with Enrico Fermi”, *Nature*, 2004.

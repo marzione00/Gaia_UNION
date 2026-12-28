@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-4
-titolo: Periods, shifts, sums
+titolo: Periods, shifts, addition
 sottotitolo: What can be done with phases, and what stays unreadable
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ A colleague wants to use the $\mathrm{QFT}$ to compute the spectrum of a recordi
 - The whole spectrum stays in the state: we receive one frequency per reading.
 :::
 
-**Before this lesson**: [Building it with few gates](unit:trasformata-di-fourier-quantistica-3); [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**Before this lesson**: [Circuit implementation](unit:trasformata-di-fourier-quantistica-3); [The Bernstein-Vazirani algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-3).
 
-**After this lesson**: [Reading a turning angle](unit:stima-di-fase-1).
+**After this lesson**: [The Hadamard test](unit:stima-di-fase-1).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 3.7; T. G. Draper, “Addition on a quantum computer”, 2000; W. van Dam, S. Hallgren, L. Ip, “Quantum algorithms for some hidden shift problems”, 2006.

@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-2
-titolo: Imparare una distribuzione
+titolo: Apprendimento di una distribuzione
 sottotitolo: Coprire tutto o scegliere il meglio: due modi di sbagliare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Se la gara raggiunge il suo equilibrio, che cosa risponde il giudice?
 - Fedeltà e varietà si misurano separatamente.
 :::
 
-**Prima di questa lezione**: [Inventare un esempio nuovo](unit:modelli-generativi-1); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
+**Prima di questa lezione**: [Modelli generativi e classificatori](unit:modelli-generativi-1); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 
-**Dopo questa lezione**: [Dal rumore alla forma](unit:modelli-generativi-3).
+**Dopo questa lezione**: [Modelli di diffusione](unit:modelli-generativi-3).
 
 **Per approfondire**: I. Goodfellow e altri, «Generative Adversarial Nets», 2014; C. Bishop, *Pattern Recognition and Machine Learning*, capitolo 10; S. Prince, *Understanding Deep Learning*, capitoli 14 e 15.

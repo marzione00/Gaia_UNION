@@ -1,6 +1,6 @@
 ---
 unit: analisi-delle-componenti-principali-2
-titolo: The axes of a cloud
+titolo: Principal components and eigenvectors
 sottotitolo: Sixty-four squares, twenty numbers: rebuilding with few doses
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -77,7 +77,7 @@ Among all the ways of writing the examples with $q$ pictures and $q$ doses, the 
 
 The pictures found on three hundred digits rebuild almost equally well two hundred digits never seen. They are pictures of digits in general.
 
-**How they are calculated.** The singular value decomposition $X=U\Sigma V^{\mathsf T}$, which has a [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2), gives everything at one stroke: the columns of $V$ are the axes, $U\Sigma$ the scores, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. It is also the most precise way, because it avoids squaring the data. If we need a few components of an enormous table we use the **power method**: we start from any vector and multiply it by $S$ many times, bringing it back to length one.
+**How they are calculated.** The singular value decomposition $X=U\Sigma V^{\mathsf T}$, which has a [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2), gives everything at one stroke: the columns of $V$ are the axes, $U\Sigma$ the scores, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. It is also the most precise way, because it avoids squaring the data. If we need a few components of an enormous table we use the **power method**: we start from any vector and multiply it by $S$ many times, bringing it back to length one.
 
 **How many at most.** The components with variance are at most $\min(p,\,n-1)$. For the digits seven eigenvalues are zero: there are squares that are always white.
 
@@ -258,8 +258,8 @@ Twenty doses keep $90\%$ of the variance of the digits. What does it reveal abou
 
 **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
 
-**Before this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1); [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Before this lesson**: [Direction of maximum variance](unit:analisi-delle-componenti-principali-1); [Principal axes, inertia, Sylvester's criterion](unit:teorema-spettrale-e-forme-quadratiche-3).
 
-**After this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3).
+**After this lesson**: [Choice of the number of components](unit:analisi-delle-componenti-principali-3).
 
 **Further reading**: M. Turk, A. Pentland, “Eigenfaces for Recognition”, *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.

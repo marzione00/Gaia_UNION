@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-2
-titolo: Any region
+titolo: Integration over general regions
 sottotitolo: Slices that change length, and the right order to avoid getting stuck
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ $\iint_D1\,dA$ with $D$ the disc of radius $3$ is:
 - The choice of the order can turn an impossible integral into an easy one.
 :::
 
-**Before this lesson**: [Volumes in slices](unit:integrali-multipli-1).
+**Before this lesson**: [The double integral and Fubini's theorem](unit:integrali-multipli-1).
 
-**After this lesson**: [Made-to-measure coordinates](unit:integrali-multipli-3).
+**After this lesson**: [Change of variables](unit:integrali-multipli-3).
 
 **Further reading**: M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*, the chapter on multiple integrals; W. Rudin, *Real and Complex Analysis*, chapter 8.

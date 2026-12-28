@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-3
-titolo: Distant instruments
+titolo: Correlations at a distance and Bell's inequality
 sottotitolo: Answers that agree in every direction, and no message
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ An astronaut rushing by sees Bruno measure before Ada. The probabilities of the 
 - Answers already written and no influence at a distance: at least one of the two ideas is false.
 :::
 
-**Before this lesson**: [Separable or entangled](unit:sistemi-composti-ed-entanglement-2); [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
+**Before this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2); [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
 
-**After this lesson**: [The game of the two questions](unit:sistemi-composti-ed-entanglement-4).
+**After this lesson**: [The CHSH inequality](unit:sistemi-composti-ed-entanglement-4).
 
 **Further reading**: J. S. Bell, “On the Einstein Podolsky Rosen Paradox”, 1964; N. D. Mermin, “Is the moon there when nobody looks? Reality and the quantum theory”, 1985; J. S. Bell, *Speakable and Unspeakable in Quantum Mechanics*.

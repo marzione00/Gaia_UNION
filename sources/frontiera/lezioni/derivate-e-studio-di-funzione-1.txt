@@ -1,5 +1,5 @@
 unit: derivate-e-studio-di-funzione-1
-titolo: La pendenza in un punto ¦ The slope at a point
+titolo: Derivata in un punto ¦ The derivative at a point
 sottotitolo: Ingrandire una curva finché diventa una retta, e leggere quanto è inclinata ¦ Magnifying a curve until it becomes a line, and reading how steep it is
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,9 +284,9 @@ $T(h)$ è la temperatura in gradi alla quota $h$ in metri. $T'(1000)=-0{,}0065$ 
 - L'unità di misura è quella di $f$ divisa per quella di $x$.
 @ The unit of measurement is that of $f$ divided by that of $x$.
 :::
-**Prima di questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1); [Calcolare i limiti](unit:limiti-e-continuita-3).
-@ **Before this lesson**: [Looking near a point](unit:limiti-e-continuita-1); [Calculating limits](unit:limiti-e-continuita-3).
-**Dopo questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
-@ **After this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Prima di questa lezione**: [Nozione di limite e di continuità](unit:limiti-e-continuita-1); [Calcolo dei limiti](unit:limiti-e-continuita-3).
+@ **Before this lesson**: [The notions of limit and continuity](unit:limiti-e-continuita-1); [Calculation of limits](unit:limiti-e-continuita-3).
+**Dopo questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
+@ **After this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
 **Per approfondire**: S. Strogatz, *Infinite Powers*; M. Spivak, *Calculus*, il capitolo 9.
 @ **Further reading**: S. Strogatz, *Infinite Powers*; M. Spivak, *Calculus*, chapter 9.

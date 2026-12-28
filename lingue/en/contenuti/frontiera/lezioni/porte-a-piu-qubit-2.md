@@ -1,6 +1,6 @@
 ---
 unit: porte-a-piu-qubit-2
-titolo: Who controls whom
+titolo: Phase kickback
 sottotitolo: The sign that comes back, and controlled gates seen from another basis
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ Why is CZ often drawn with two equal dots, one per wire?
 - The common phase of a gate becomes visible when the gate is controlled.
 :::
 
-**Before this lesson**: [A gate that decides](unit:porte-a-piu-qubit-1); [An axis and an angle](unit:porte-a-un-qubit-2); [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Before this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1); [Gates as rotations of the sphere](unit:porte-a-un-qubit-2); [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**After this lesson**: [Compute, then undo](unit:porte-a-piu-qubit-3).
+**After this lesson**: [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.4 and 2.2; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998.

@@ -260,9 +260,9 @@ Un bersaglio si colpisce con probabilità $0{,}2$ a ogni tiro, indipendentemente
 - La formula della probabilità totale divide un problema in casi e li pesa.
 @ The total probability formula divides a problem into cases and weighs them.
 :::
-**Prima di questa lezione**: [Quanto vale un indizio](unit:probabilita-e-teorema-di-bayes-1).
-@ **Before this lesson**: [What a clue is worth](unit:probabilita-e-teorema-di-bayes-1).
-**Dopo questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
-@ **After this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Probabilità condizionata e teorema di Bayes](unit:probabilita-e-teorema-di-bayes-1).
+@ **Before this lesson**: [Conditional probability and Bayes' theorem](unit:probabilita-e-teorema-di-bayes-1).
+**Dopo questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
+@ **After this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 **Per approfondire**: P. Baldi, *Calcolo delle probabilità*, il primo capitolo; G. Grimmett e D. Stirzaker, *Probability and Random Processes*, il capitolo iniziale.
 @ **Further reading**: G. Grimmett and D. Stirzaker, *Probability and Random Processes*, the opening chapter; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1.

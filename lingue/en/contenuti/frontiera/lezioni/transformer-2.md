@@ -1,6 +1,6 @@
 ---
 unit: transformer-2
-titolo: Attention
+titolo: The attention mechanism
 sottotitolo: Every word asks a question and gathers answers from the others
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ In a model that writes, every place can look only at itself and those before it.
 - Any two words are one step apart; in exchange the comparisons grow with the square of the text.
 :::
 
-**Before this lesson**: [Words into numbers](unit:transformer-1); [Ten classes, written by hand](unit:classificazione-4).
+**Before this lesson**: [Tokens and word vectors](unit:transformer-1); [Multiclass classification](unit:classificazione-4).
 
-**After this lesson**: [One block, many times](unit:transformer-3).
+**After this lesson**: [Block architecture](unit:transformer-3).
 
 **Further reading**: A. Vaswani and others, “Attention Is All You Need”, 2017; D. Bahdanau, K. Cho, Y. Bengio, “Neural Machine Translation by Jointly Learning to Align and Translate”, 2014.

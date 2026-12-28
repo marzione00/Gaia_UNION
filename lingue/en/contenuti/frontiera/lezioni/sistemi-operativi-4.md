@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-4
-titolo: From the command to the program
+titolo: Process creation and safe file writing
 sottotitolo: What happens between the enter key and the first result, and how a file survives a power cut
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ With saving by renaming the power fails while the temporary file is being writte
 - Temporary file, `fsync`, rename: a save that withstands any interruption.
 :::
 
-**Before this lesson**: [Memory in pages](unit:sistemi-operativi-3), [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**Before this lesson**: [Page replacement policies](unit:sistemi-operativi-3), [Analysis of compiled code](unit:istruzioni-e-assembly-4).
 
-**After this lesson**: [Envelopes inside envelopes](unit:reti-1). The journal comes back in [Transactions](unit:basi-di-dati-4).
+**After this lesson**: [Layered protocols and packet switching](unit:reti-1). The journal comes back in [Transactions](unit:basi-di-dati-4).
 
 **Further reading**: W. Stevens and S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the part on persistence.

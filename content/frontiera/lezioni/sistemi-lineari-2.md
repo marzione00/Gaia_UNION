@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-2
-titolo: Gradini, rango e parametri liberi
+titolo: Riduzione a gradini, rango e parametri liberi
 sottotitolo: Matrici a gradini, teorema di Rouché-Capelli, struttura delle soluzioni
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -239,8 +239,8 @@ $\vect{p}$ e $\vect{q}$ risolvono $A\vect{x}=\vect{b}$, con $\vect{b}\neq\vect{0
 - Ogni soluzione è una soluzione particolare più una soluzione del sistema omogeneo.
 :::
 
-**Prima di questa lezione**: [Un punto che accontenta tutti](unit:sistemi-lineari-1).
+**Prima di questa lezione**: [Equazioni lineari e insieme delle soluzioni](unit:sistemi-lineari-1).
 
-**Dopo questa lezione**: [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3), con l'algoritmo completo e il suo costo; [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove il numero di parametri liberi diventa una dimensione.
+**Dopo questa lezione**: [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3), con l'algoritmo completo e il suo costo; [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove il numero di parametri liberi diventa una dimensione.
 
 **Per approfondire**: S. Lang, *Algebra lineare*, i capitoli sui sistemi e sul rango; G. Strang, *Introduction to Linear Algebra*, sulle colonne libere e sulla soluzione completa.

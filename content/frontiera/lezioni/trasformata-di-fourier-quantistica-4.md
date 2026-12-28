@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-4
-titolo: Periodi, spostamenti, somme
+titolo: Periodi, traslazioni, addizione
 sottotitolo: Che cosa si riesce a fare con le fasi, e che cosa resta illeggibile
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ Un collega vuole usare la $\mathrm{QFT}$ per calcolare più in fretta lo spettro
 - Lo spettro intero resta nello stato: si riceve una frequenza per lettura.
 :::
 
-**Prima di questa lezione**: [Costruirla con poche porte](unit:trasformata-di-fourier-quantistica-3); [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**Prima di questa lezione**: [Realizzazione circuitale](unit:trasformata-di-fourier-quantistica-3); [Algoritmo di Bernstein-Vazirani](unit:deutsch-jozsa-e-bernstein-vazirani-3).
 
-**Dopo questa lezione**: [Leggere un angolo che gira](unit:stima-di-fase-1).
+**Dopo questa lezione**: [Prova di Hadamard](unit:stima-di-fase-1).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 3.7; T. G. Draper, «Addition on a quantum computer», 2000; W. van Dam, S. Hallgren, L. Ip, «Quantum algorithms for some hidden shift problems», 2006.

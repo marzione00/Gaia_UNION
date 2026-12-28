@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-1
-titolo: Two qubits, four amplitudes
+titolo: States of two qubits
 sottotitolo: A table that says everything about the pair
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ On the sheet is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. What can Ada predict with c
 - Describing $n$ entangled qubits costs $2^n$ amplitudes, a product costs $2n$.
 :::
 
-**Before this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1); [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**After this lesson**: [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; A. Einstein, B. Podolsky, N. Rosen, “Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?”, 1935; E. Schrödinger, “Discussion of Probability Relations between Separated Systems”, 1935.

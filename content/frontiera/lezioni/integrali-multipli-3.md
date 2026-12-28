@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-3
-titolo: Coordinate su misura
+titolo: Cambio di variabili
 sottotitolo: Quanto vale una cella quando la griglia si piega, e l'area della campana
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -253,7 +253,7 @@ Il volume sotto $e^{-x^2-y^2}$ su tutto il piano è $\pi$. L'area sotto $e^{-x^2
 - $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, passando per il piano.
 :::
 
-**Prima di questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
+**Prima di questa lezione**: [Integrazione su regioni generali](unit:integrali-multipli-2).
 
 **Dopo questa lezione**: [Masse, baricentri, probabilità](unit:integrali-multipli-4).
 

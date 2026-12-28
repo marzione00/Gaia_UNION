@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-4
-titolo: Seeing without touching
+titolo: Interaction-free measurement
 sottotitolo: A bomb to test, a trace to erase, molecules that make fringes
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Doubling the rounds also doubles the chances of touching the object. Why does th
 - So far no size has stopped interference; the environment stops it.
 :::
 
-**Before this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Before this lesson**: [The Mach-Zehnder interferometer](unit:doppia-fenditura-e-ampiezze-3); [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
 
-**After this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1).
+**After this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1).
 
 **Further reading**: A. Elitzur, L. Vaidman, “Quantum mechanical interaction-free measurements”, 1993; P. Kwiat and others, “High-efficiency quantum interrogation measurements via the quantum Zeno effect”, 1999; Y. Fein and others, “Quantum superposition of molecules beyond 25 kDa”, 2019.

@@ -1,6 +1,6 @@
 unit: alberi-ed-ensemble-3
-titolo: Il parere di molti ¦ The opinion of many
-sottotitolo: Foreste casuali: perché conviene che gli alberi siano in disaccordo ¦ Random forests: why it pays for the trees to disagree
+titolo: Foreste casuali ¦ Random forests
+sottotitolo: Perché conviene che gli alberi siano in disaccordo ¦ Why it pays for the trees to disagree
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -276,9 +276,9 @@ Mescolando la colonna «altezza in cm» l'errore resta uguale. Nei dati c'è anc
 - I casi non ripescati, circa il $37\%$, danno una prova senza altri dati.
 @ The cases left out, about $37\%$, give a test without extra data.
 :::
-**Prima di questa lezione**: [Quanto vale una domanda](unit:alberi-ed-ensemble-2); [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2).
-@ **Before this lesson**: [What a question is worth](unit:alberi-ed-ensemble-2); [Bias, variance, noise](unit:impostazione-e-validazione-2).
-**Dopo questa lezione**: [Imparare dagli errori](unit:alberi-ed-ensemble-4).
-@ **After this lesson**: [Learning from errors](unit:alberi-ed-ensemble-4).
+**Prima di questa lezione**: [Criteri di suddivisione](unit:alberi-ed-ensemble-2); [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2).
+@ **Before this lesson**: [Splitting criteria](unit:alberi-ed-ensemble-2); [Bias, variance, noise](unit:impostazione-e-validazione-2).
+**Dopo questa lezione**: [Boosting del gradiente](unit:alberi-ed-ensemble-4).
+@ **After this lesson**: [Gradient boosting](unit:alberi-ed-ensemble-4).
 **Per approfondire**: L. Breiman, «Random Forests», *Machine Learning*, 2001; F. Galton, «Vox Populi», *Nature*, 1907.
 @ **Further reading**: L. Breiman, “Random Forests”, *Machine Learning*, 2001; F. Galton, “Vox Populi”, *Nature*, 1907.

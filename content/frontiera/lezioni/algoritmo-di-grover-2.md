@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-2
-titolo: Una rotazione alla volta
+titolo: Interpretazione geometrica
 sottotitolo: Tutta la ricerca sta in un piano, e ogni passo è lo stesso angolo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ Per $N=10^6$ il numero giusto è $785$. Che cosa accade fermandosi a $786$?
 - Con un quarto di soluzioni un passo basta; con metà la ricerca è inutile.
 :::
 
-**Prima di questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1); [Un asse e un angolo](unit:porte-a-un-qubit-2).
+**Prima di questa lezione**: [Ricerca non strutturata](unit:algoritmo-di-grover-1); [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
 
-**Dopo questa lezione**: [Costruire la scatola](unit:algoritmo-di-grover-3).
+**Dopo questa lezione**: [Costruzione dell'oracolo](unit:algoritmo-di-grover-3).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 4.2 e 4.4; M. Boyer, G. Brassard, P. Høyer, A. Tapp, «Tight bounds on quantum searching», 1998.

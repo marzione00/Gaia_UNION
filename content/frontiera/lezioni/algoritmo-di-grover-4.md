@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-4
-titolo: Dove conviene
+titolo: Ottimalità e punto di pareggio
 sottotitolo: Il limite che nessuno può superare, e il conto fra domande in meno e porte più lente
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ In quale situazione la ricerca di Grover ha le migliori possibilità di servire?
 - Prima si usa la struttura del problema, poi si cerca su ciò che resta.
 :::
 
-**Prima di questa lezione**: [Costruire la scatola](unit:algoritmo-di-grover-3); [Il prezzo della T](unit:universalita-e-compilazione-4).
+**Prima di questa lezione**: [Costruzione dell'oracolo](unit:algoritmo-di-grover-3); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), dove la struttura torna al centro.
+**Dopo questa lezione**: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1), dove la struttura torna al centro.
 
 **Per approfondire**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, «Strengths and weaknesses of quantum computing», 1997; C. Zalka, «Grover's quantum searching algorithm is optimal», 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, «Quantum amplitude amplification and estimation», 2002; R. Babbush e altri, «Focus beyond quadratic speedups for error-corrected quantum advantage», 2021.

@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-4
-titolo: Building a machine
+titolo: Finite-state machines
 sottotitolo: Gates and registers together make a traffic light, a counter, a memory, and the heart of a processor
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -20,7 +20,7 @@ A traffic light must know two things: where it is now and what comes next. The f
 Think of a board game with few squares. The piece stands on a square, and a sheet says for every square where to go, depending on the die. The square is the **state**, the sheet is a truth table, the die is the input. At every clock tick the piece makes one move.
 :::
 
-To build it, number the squares, write the numbers in base two, and put every digit in a flip-flop. The sheet of rules becomes a network of gates with the method of the lesson [From tables to circuits](unit:logica-digitale-2). The game is ready.
+To build it, number the squares, write the numbers in base two, and put every digit in a flip-flop. The sheet of rules becomes a network of gates with the method of the lesson [Truth tables and circuit synthesis](unit:logica-digitale-2). The game is ready.
 
 The analogy has two limits.
 
@@ -247,7 +247,7 @@ One address wire is added to a memory. What changes?
 - A code chooses the operation: the idea of program is born here.
 :::
 
-**Before this lesson**: [Circuits that remember](unit:logica-digitale-3), [Machines with little memory](unit:automi-1).
+**Before this lesson**: [Synchronous memories and the clock signal](unit:logica-digitale-3), [Deterministic finite automata](unit:automi-1).
 
 **After this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1).
 

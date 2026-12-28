@@ -1,6 +1,6 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-4
-titolo: Vibrazioni, inerzia, nuvole di dati
+titolo: Modi normali, inerzia, covarianza
 sottotitolo: Gli stessi assi principali in tre mondi diversi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Gli autovalori di una covarianza $4\times 4$ sono $12,\,6,\,1{,}5,\,0{,}5$. Quan
 - Autovalori quasi uguali: assi poco affidabili.
 :::
 
-**Prima di questa lezione**: [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Prima di questa lezione**: [Assi principali, inerzia, criterio di Sylvester](unit:teorema-spettrale-e-forme-quadratiche-3).
 
-**Dopo questa lezione**: [Dal cerchio all'ellisse](unit:decomposizione-ai-valori-singolari-1), che porta le stesse idee a matrici di ogni forma.
+**Dopo questa lezione**: [Valori e vettori singolari](unit:decomposizione-ai-valori-singolari-1), che porta le stesse idee a matrici di ogni forma.
 
 **Per approfondire**: K. Pearson, «On Lines and Planes of Closest Fit», *Philosophical Magazine*, 1901; H. Goldstein, *Classical Mechanics*, i capitoli su oscillazioni e corpo rigido.

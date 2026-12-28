@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-2
-titolo: Quanto vale il resto
+titolo: Resto di Lagrange
 sottotitolo: Sapere quanto si sbaglia senza conoscere il valore vero
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Qualcuno trova il tetto $0{,}5$ per un errore che in realtà è $0{,}001$. Che c
 - Seno, coseno ed esponenziale sono la somma delle loro serie ovunque.
 :::
 
-**Prima di questa lezione**: [Copiare una funzione con un polinomio](unit:formula-di-taylor-1).
+**Prima di questa lezione**: [Polinomio di Taylor](unit:formula-di-taylor-1).
 
-**Dopo questa lezione**: [Calcolare con gli sviluppi](unit:formula-di-taylor-3).
+**Dopo questa lezione**: [Calcolo con gli sviluppi](unit:formula-di-taylor-3).
 
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 20; D. Swade, *The Difference Engine*.

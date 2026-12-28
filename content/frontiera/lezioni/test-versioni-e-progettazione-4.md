@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-4
-titolo: Parti che si possono cambiare
+titolo: Coesione, accoppiamento, dipendenze
 sottotitolo: Dividere un progetto perché un cambiamento resti piccolo, e misurare quanto lontano arriva
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -236,6 +236,6 @@ La libreria che usi passa da $2.9.4$ a $3.0.0$. Che cosa ti dice?
 - Tre numeri dicono che cosa è successo alle promesse, e unire spesso tiene piccoli i cambiamenti.
 :::
 
-**Prima di questa lezione**: [La storia di un progetto](unit:test-versioni-e-progettazione-3), [Oggetti che mantengono una promessa](unit:oggetti-e-funzioni-1).
+**Prima di questa lezione**: [Controllo di versione](unit:test-versioni-e-progettazione-3), [Incapsulamento e invarianti](unit:oggetti-e-funzioni-1).
 
 **Per approfondire**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.

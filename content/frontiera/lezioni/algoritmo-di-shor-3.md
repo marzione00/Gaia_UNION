@@ -1,7 +1,7 @@
 ---
 unit: algoritmo-di-shor-3
-titolo: Dalla lettura al periodo
-sottotitolo: Le frazioni continue riconoscono un denominatore nascosto, e l'algoritmo si chiude
+titolo: Frazioni continue ed estrazione del periodo
+sottotitolo: Come si riconosce un denominatore nascosto, e come l'algoritmo si chiude
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,8 +284,8 @@ Nell'algoritmo completo, quale parte richiede la macchina quantistica?
 - Se la frazione si è semplificata si provano i multipli, o si uniscono due letture; poi si controlla sempre.
 :::
 
-**Prima di questa lezione**: [Il periodo in uno stato](unit:algoritmo-di-shor-2); [Congruenze e inversi](unit:aritmetica-modulare-2).
+**Prima di questa lezione**: [Preparazione dello stato periodico](unit:algoritmo-di-shor-2); [Congruenze e inversi](unit:aritmetica-modulare-2).
 
-**Dopo questa lezione**: [Quanto costa rompere una chiave](unit:algoritmo-di-shor-4).
+**Dopo questa lezione**: [Stima delle risorse per RSA](unit:algoritmo-di-shor-4).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 3.7 e appendice K; G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, capitolo X; M. Ekerå, «On completely factoring any integer efficiently in a single run of an order-finding algorithm», 2021.

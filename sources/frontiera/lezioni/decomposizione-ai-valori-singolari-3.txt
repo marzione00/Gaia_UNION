@@ -1,5 +1,5 @@
 unit: decomposizione-ai-valori-singolari-3
-titolo: Calcolare la decomposizione, invertire l'impossibile ¦ Calculating the decomposition, inverting the impossible
+titolo: Calcolo della decomposizione e pseudoinversa ¦ Computation of the decomposition and pseudoinverse
 sottotitolo: Il procedimento a mano, la pseudoinversa, la soluzione più corta ¦ The procedure by hand, the pseudoinverse, the shortest solution
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -326,9 +326,9 @@ $A$ è $2\times 100$. Quale conviene diagonalizzare?
 - Con dati reali serve una soglia per decidere quali valori sono zero.
 @ With real data a threshold is needed to decide which values are zero.
 :::
-**Prima di questa lezione**: [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2) e [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
-@ **Before this lesson**: [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2) and [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
-**Dopo questa lezione**: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4).
-@ **After this lesson**: [Compressing, recommending, distrusting](unit:decomposizione-ai-valori-singolari-4).
+**Prima di questa lezione**: [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2) e [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+@ **Before this lesson**: [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2) and [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Dopo questa lezione**: [Compressione, raccomandazione, condizionamento](unit:decomposizione-ai-valori-singolari-4).
+@ **After this lesson**: [Compression, recommendation, conditioning](unit:decomposizione-ai-valori-singolari-4).
 **Per approfondire**: R. Penrose, «A Generalized Inverse for Matrices», *Mathematical Proceedings of the Cambridge Philosophical Society*, 1955; G. Golub e C. Van Loan, *Matrix Computations*.
 @ **Further reading**: R. Penrose, “A Generalized Inverse for Matrices”, *Mathematical Proceedings of the Cambridge Philosophical Society*, 1955; G. Golub and C. Van Loan, *Matrix Computations*.

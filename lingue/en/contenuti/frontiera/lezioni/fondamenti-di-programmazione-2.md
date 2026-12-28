@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-2
-titolo: What a program promises
+titolo: Specification and correctness of a program
 sottotitolo: Conditions before and after, a sentence true at every round, a quantity that decreases: proving that a loop is right
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Of a loop it has been proved that it preserves $I$ and that $I\wedge\lnot c$ giv
 - Starting from the sentence that must stay true helps to **write** the loop.
 :::
 
-**Before this lesson**: [One line at a time](unit:fondamenti-di-programmazione-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Before this lesson**: [State, assignment, control structures](unit:fondamenti-di-programmazione-1), [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
 
-**After this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3).
+**After this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3).
 
 **Further reading**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, the chapter on correctness; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.

@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 La luce che esce da uno schermo è polarizzata in verticale, e la vorresti orizzontale. Hai soltanto filtri polarizzatori, che sanno fare una cosa sola: togliere luce. Un filtro orizzontale la toglie tutta. Con un filtro a $45°$ davanti ne passa un quarto. Quanti filtri servono per ruotarla di $90°$ perdendone meno del dieci per cento?
 @ The light coming out of a screen is polarized vertically, and you would like it horizontal. You have only polarizing filters, which can do just one thing: take light away. A horizontal filter takes it all away. With a filter at $45°$ in front a quarter gets through. How many filters are needed to rotate it by $90°$ losing less than ten per cent?
 :::
-Il trucco dei due filtri compare già in [Dalla fase alla misura](unit:qubit-4). Qui lo prendiamo sul serio: ogni filtro fa una domanda, e chi passa non è più quello di prima. La regola che dice quanto passa e in che stato è la stessa per i fotoni, per gli spin e per i registri di qubit.
-@ The trick of the two filters already appears in [From phase to measurement](unit:qubit-4). Here we take it seriously: every filter asks a question, and whatever passes is no longer what it was. The rule that says how much passes and in what state is the same for photons, for spins and for registers of qubits.
+Il trucco dei due filtri compare già in [Interferometria di fase](unit:qubit-4). Qui lo prendiamo sul serio: ogni filtro fa una domanda, e chi passa non è più quello di prima. La regola che dice quanto passa e in che stato è la stessa per i fotoni, per gli spin e per i registri di qubit.
+@ The trick of the two filters already appears in [Phase interferometry](unit:qubit-4). Here we take it seriously: every filter asks a question, and whatever passes is no longer what it was. The rule that says how much passes and in what state is the same for photons, for spins and for registers of qubits.
 
 # idea
 ::: idea L'ombra su due muri ¦ The shadow on two walls
@@ -47,8 +47,8 @@ Ogni passo è di $30°$ e lo supera il $\cos^230°=75\%$ dei fotoni. Tre passi: 
 Togli il filtro di mezzo: sale o scende la luce in uscita? Toglili tutti e due i primi. Poi cerca, con tre filtri, la disposizione che ne fa passare di più senza cambiare l'ultimo.
 @ Remove the middle filter: does the outgoing light rise or fall? Remove the first two. Then look, with three filters, for the arrangement that lets the most through without changing the last one.
 :::
-Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quota $\left(\cos^2\tfrac{90°}n\right)^n$: è il conto di [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4), e il $90\%$ si raggiunge con $24$ filtri.
-@ The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
+Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quota $\left(\cos^2\tfrac{90°}n\right)^n$: è il conto di [Misura senza interazione](unit:doppia-fenditura-e-ampiezze-4), e il $90\%$ si raggiunge con $24$ filtri.
+@ The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Interaction-free measurement](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
 
 # formalismo
 ::: definizione Una domanda è una base ¦ A question is a basis
@@ -290,9 +290,9 @@ Un proiettore ha rango $2$ su uno spazio di dimensione $4$. Se la risposta è qu
 - Le domande parziali, con proiettori di rango maggiore, disturbano meno.
 @ Partial questions, with projectors of higher rank, disturb less.
 :::
-**Prima di questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
-@ **Before this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
-**Dopo questa lezione**: [Distinguere due stati](unit:misura-e-regola-di-born-3).
-@ **After this lesson**: [Telling two states apart](unit:misura-e-regola-di-born-3).
+**Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
+@ **Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
+**Dopo questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3).
+@ **After this lesson**: [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3).
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2; J. J. Sakurai, *Meccanica quantistica moderna*, capitolo 1; M. Born, «Zur Quantenmechanik der Stoßvorgänge», 1926.
 @ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2; J. J. Sakurai, *Modern Quantum Mechanics*, chapter 1; M. Born, “Zur Quantenmechanik der Stoßvorgänge”, 1926.

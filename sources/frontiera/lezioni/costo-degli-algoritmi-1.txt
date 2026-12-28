@@ -1,5 +1,5 @@
 unit: costo-degli-algoritmi-1
-titolo: Quanto cresce ¦ How much it grows
+titolo: Ordine di crescita ¦ Order of growth
 sottotitolo: Che cosa succede al tempo quando i dati raddoppiano: la domanda che separa i programmi che reggono da quelli che si fermano ¦ What happens to the time when the data double: the question that separates programs that hold from those that stop
 applica: formalismo esempi esercizi
 
@@ -283,8 +283,8 @@ Su assi logaritmici le misure di un programma stanno su una retta di pendenza $3
 - I giri si contano sommando, senza fidarsi dell'aspetto del codice.
 @ Rounds are counted by adding, without trusting the look of the code.
 :::
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
-@ **Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Limite di una successione](unit:successioni-e-serie-numeriche-2).
+@ **Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 **Dopo questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2).
 @ **After this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2).
 **Per approfondire**: J. Bentley, *Programming Pearls*, i capitoli sulle prestazioni; J. Edmonds, *Paths, Trees, and Flowers*, 1965.

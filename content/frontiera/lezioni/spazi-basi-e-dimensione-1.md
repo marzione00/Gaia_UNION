@@ -1,6 +1,6 @@
 ---
 unit: spazi-basi-e-dimensione-1
-titolo: Quante direzioni servono
+titolo: Combinazioni lineari e indipendenza
 sottotitolo: Combinazioni di vettori, direzioni superflue e coordinate
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -232,7 +232,7 @@ Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali son
 - Le coordinate hanno senso soltanto insieme alla base in cui sono scritte.
 :::
 
-**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+**Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
 
 **Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi.
 

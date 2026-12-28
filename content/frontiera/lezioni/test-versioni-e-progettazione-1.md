@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-1
-titolo: Provare per trovare errori
+titolo: Progettazione dei test e copertura
 sottotitolo: Scegliere pochi casi che facciano cadere molti programmi sbagliati, e misurare quanto le prove guardano davvero
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -224,8 +224,8 @@ Una tariffa cambia a $100$ chilometri: «oltre i $100$ si paga di più». Hai gi
 - Le prove trovano errori; la loro assenza chiede una dimostrazione.
 :::
 
-**Prima di questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3), [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Prima di questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3), [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
 
-**Dopo questa lezione**: [Prove che si scrivono da sole](unit:test-versioni-e-progettazione-2).
+**Dopo questa lezione**: [Test basati su proprietà](unit:test-versioni-e-progettazione-2).
 
 **Per approfondire**: G. J. Myers, *The Art of Software Testing*, 1979; R. A. DeMillo, R. J. Lipton, F. G. Sayward, *Hints on Test Data Selection*, 1978.

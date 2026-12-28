@@ -272,7 +272,7 @@ A transaction has modified three rows and at the fourth meets an error. What doe
 - Two-phase locks or versions for isolation, a journal for durability.
 :::
 
-**Before this lesson**: [Indexes and query plans](unit:basi-di-dati-3), [From the command to the program](unit:sistemi-operativi-4).
+**Before this lesson**: [Indexes and query plans](unit:basi-di-dati-3), [Process creation and safe file writing](unit:sistemi-operativi-4).
 
 **After this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2) for graphs without cycles, [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4) for putting them in order.
 

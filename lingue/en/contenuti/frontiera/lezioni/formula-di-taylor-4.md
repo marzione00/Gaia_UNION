@@ -1,7 +1,7 @@
 ---
 unit: formula-di-taylor-4
-titolo: Taylor at work
-sottotitolo: Numerical derivatives, small oscillations, horizons and digits lost along the way
+titolo: Numerical derivatives and rounding errors
+sottotitolo: Small oscillations, horizons, and the step below which a calculation gets worse
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -226,8 +226,8 @@ One method has error $h$, another $h^2$, with similar constants. Halving the ste
 - Subtractions between almost equal numbers are rewritten.
 :::
 
-**Before this lesson**: [Calculating with expansions](unit:formula-di-taylor-3).
+**Before this lesson**: [Calculation with expansions](unit:formula-di-taylor-3).
 
-**After this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1).
+**After this lesson**: [The definite integral](unit:integrali-propri-e-impropri-1).
 
 **Further reading**: N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, the first chapter; R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, volume 1, chapter 21.

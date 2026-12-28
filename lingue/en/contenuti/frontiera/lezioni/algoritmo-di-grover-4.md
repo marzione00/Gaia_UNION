@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-4
-titolo: Where it pays
+titolo: Optimality and break-even point
 sottotitolo: The limit nobody can cross, and the balance between fewer questions and slower gates
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ In which situation does Grover's search have the best chance of being useful?
 - First the structure of the problem is used, then we search over what is left.
 :::
 
-**Before this lesson**: [Building the box](unit:algoritmo-di-grover-3); [The price of T](unit:universalita-e-compilazione-4).
+**Before this lesson**: [Construction of the oracle](unit:algoritmo-di-grover-3); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
+**After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
 
 **Further reading**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, “Strengths and weaknesses of quantum computing”, 1997; C. Zalka, “Grover's quantum searching algorithm is optimal”, 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, “Quantum amplitude amplification and estimation”, 2002; R. Babbush and others, “Focus beyond quadratic speedups for error-corrected quantum advantage”, 2021.

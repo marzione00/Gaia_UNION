@@ -1,6 +1,6 @@
 ---
 unit: universalita-e-compilazione-4
-titolo: The price of T
+titolo: The Gottesman-Knill theorem and the cost of T
 sottotitolo: Why without T an ordinary computer is enough, and why the machines of tomorrow count them one by one
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -284,8 +284,8 @@ A circuit for a machine with error correction has $400$ CNOTs and $300$ $T$. You
 - With error correction $T$ is the expensive gate, and algorithms are measured by counting them.
 :::
 
-**Before this lesson**: [The same with fewer gates](unit:universalita-e-compilazione-3); [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**Before this lesson**: [Circuit optimisation and routing](unit:universalita-e-compilazione-3); [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 
-**After this lesson**: [A program that writes a circuit](unit:programmazione-in-qiskit-e-q-1); [The magician's three cards](unit:correzione-degli-errori-3), for gates protected from errors.
+**After this lesson**: [Construction of circuits in Qiskit](unit:programmazione-in-qiskit-e-q-1); [The Steane code and stabilizers](unit:correzione-degli-errori-3), for gates protected from errors.
 
 **Further reading**: D. Gottesman, “The Heisenberg representation of quantum computers”, 1998; S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, 2004; C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, 2025.

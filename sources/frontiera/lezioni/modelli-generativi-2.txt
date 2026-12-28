@@ -1,5 +1,5 @@
 unit: modelli-generativi-2
-titolo: Imparare una distribuzione ¦ Learning a distribution
+titolo: Apprendimento di una distribuzione ¦ Learning of a distribution
 sottotitolo: Coprire tutto o scegliere il meglio: due modi di sbagliare ¦ Covering everything or choosing the best: two ways of being wrong
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -273,9 +273,9 @@ Se la gara raggiunge il suo equilibrio, che cosa risponde il giudice?
 - Fedeltà e varietà si misurano separatamente.
 @ Fidelity and variety are measured separately.
 :::
-**Prima di questa lezione**: [Inventare un esempio nuovo](unit:modelli-generativi-1); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
-@ **Before this lesson**: [Inventing a new example](unit:modelli-generativi-1); [Entropy, divergence, information](unit:entropia-e-informazione-2).
-**Dopo questa lezione**: [Dal rumore alla forma](unit:modelli-generativi-3).
-@ **After this lesson**: [From noise to shape](unit:modelli-generativi-3).
+**Prima di questa lezione**: [Modelli generativi e classificatori](unit:modelli-generativi-1); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
+@ **Before this lesson**: [Generative models and classifiers](unit:modelli-generativi-1); [Entropy, divergence, information](unit:entropia-e-informazione-2).
+**Dopo questa lezione**: [Modelli di diffusione](unit:modelli-generativi-3).
+@ **After this lesson**: [Diffusion models](unit:modelli-generativi-3).
 **Per approfondire**: I. Goodfellow e altri, «Generative Adversarial Nets», 2014; C. Bishop, *Pattern Recognition and Machine Learning*, capitolo 10; S. Prince, *Understanding Deep Learning*, capitoli 14 e 15.
 @ **Further reading**: I. Goodfellow and others, “Generative Adversarial Nets”, 2014; C. Bishop, *Pattern Recognition and Machine Learning*, chapter 10; S. Prince, *Understanding Deep Learning*, chapters 14 and 15.

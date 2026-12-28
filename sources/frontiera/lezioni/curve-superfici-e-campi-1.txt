@@ -1,5 +1,5 @@
 unit: curve-superfici-e-campi-1
-titolo: Il moto lungo una curva ¦ Motion along a curve
+titolo: Curve parametriche e curvatura ¦ Parametric curves and curvature
 sottotitolo: Velocità, strada percorsa e quanto si piega il cammino ¦ Velocity, distance travelled and how much the path bends
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,9 +262,9 @@ In un certo tratto l'accelerazione è sempre perpendicolare alla velocità. Allo
 - L'accelerazione si divide in una parte lungo la strada e una di traverso, $\tfrac{v^2}R$.
 @ Acceleration splits into a part along the road and one across it, $\tfrac{v^2}R$.
 :::
-**Prima di questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
-@ **Before this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
-**Dopo questa lezione**: [Superfici e frecce](unit:curve-superfici-e-campi-2).
-@ **After this lesson**: [Surfaces and arrows](unit:curve-superfici-e-campi-2).
+**Prima di questa lezione**: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2).
+@ **Before this lesson**: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2).
+**Dopo questa lezione**: [Superfici e flusso di un campo](unit:curve-superfici-e-campi-2).
+@ **After this lesson**: [Surfaces and the flux of a field](unit:curve-superfici-e-campi-2).
 **Per approfondire**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, il capitolo 1; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*.
 @ **Further reading**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, chapter 1; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*.

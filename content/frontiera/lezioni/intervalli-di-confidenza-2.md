@@ -1,6 +1,6 @@
 ---
 unit: intervalli-di-confidenza-2
-titolo: Student e la deviazione sconosciuta
+titolo: Distribuzione t di Student
 sottotitolo: Quando anche la larghezza della rete va indovinata
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ Con $12$ redditi, molto asimmetrici, si calcola un intervallo di Student al $95\
 - L'intervallo per la media si stringe con i dati; quello di previsione si ferma alla varietà dei singoli.
 :::
 
-**Prima di questa lezione**: [Una rete per un numero fisso](unit:intervalli-di-confidenza-1).
+**Prima di questa lezione**: [Significato di un intervallo di confidenza](unit:intervalli-di-confidenza-1).
 
 **Dopo questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 

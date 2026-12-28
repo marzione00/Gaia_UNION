@@ -1,6 +1,6 @@
 unit: sistemi-lineari-3
-titolo: L'eliminazione, una mossa alla volta ¦ Elimination, one move at a time
-sottotitolo: L'algoritmo di Gauss, la sostituzione all'indietro, i pivot e il costo ¦ Gauss's algorithm, back substitution, pivots and cost
+titolo: Algoritmo di eliminazione di Gauss ¦ The Gaussian elimination algorithm
+sottotitolo: La sostituzione all'indietro, i pivot e il costo ¦ Back substitution, pivots and cost
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -306,9 +306,9 @@ Durante l'eliminazione gli zeri della prima colonna restano zeri anche quando si
 - Con numeri arrotondati si sceglie il pivot più grande della colonna.
 @ With rounded numbers choose the largest pivot of the column.
 :::
-**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
-@ **Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
-**Dopo questa lezione**: [Reti, reazioni e curve](unit:sistemi-lineari-4), dove i sistemi si costruiscono a partire da un problema.
-@ **After this lesson**: [Networks, reactions and curves](unit:sistemi-lineari-4), where systems are built starting from a problem.
+**Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+@ **Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
+**Dopo questa lezione**: [Reti, bilanciamento di reazioni, interpolazione](unit:sistemi-lineari-4), dove i sistemi si costruiscono a partire da un problema.
+@ **After this lesson**: [Networks, balancing of reactions, interpolation](unit:sistemi-lineari-4), where systems are built starting from a problem.
 **Per approfondire**: G. Golub e C. Van Loan, *Matrix Computations*, sull'eliminazione e sul pivoting; L. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni sulla stabilità.
 @ **Further reading**: G. Golub and C. Van Loan, *Matrix Computations*, on elimination and pivoting; L. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on stability.

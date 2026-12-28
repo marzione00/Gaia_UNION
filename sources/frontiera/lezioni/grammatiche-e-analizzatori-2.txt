@@ -1,5 +1,5 @@
 unit: grammatiche-e-analizzatori-2
-titolo: Due alberi, due significati ¦ Two trees, two meanings
+titolo: Ambiguità delle grammatiche ¦ Ambiguity of grammars
 sottotitolo: Quando la stessa parola ha due letture, e come si scrivono regole che ne lasciano una sola ¦ When the same word has two readings, and how to write rules that leave only one
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,9 +271,9 @@ Per la sottrazione si usa $E\to E-T\mid T$. Che cosa cambierebbe con $E\to T-E\m
 - Certi linguaggi sono ambigui per natura, e nessun programma riconosce l'ambiguità in generale.
 @ Certain languages are ambiguous by nature, and no program recognises ambiguity in general.
 :::
-**Prima di questa lezione**: [Regole che generano frasi](unit:grammatiche-e-analizzatori-1), [La ricorsione al lavoro](unit:ricorsione-4).
-@ **Before this lesson**: [Rules that generate sentences](unit:grammatiche-e-analizzatori-1), [Recursion at work](unit:ricorsione-4).
-**Dopo questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3).
-@ **After this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3).
+**Prima di questa lezione**: [Grammatiche libere dal contesto](unit:grammatiche-e-analizzatori-1), [Strutture e linguaggi ricorsivi](unit:ricorsione-4).
+@ **Before this lesson**: [Context-free grammars](unit:grammatiche-e-analizzatori-1), [Recursive structures and languages](unit:ricorsione-4).
+**Dopo questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3).
+@ **After this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3).
 **Per approfondire**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, capitolo 4.
 @ **Further reading**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, chapter 4.

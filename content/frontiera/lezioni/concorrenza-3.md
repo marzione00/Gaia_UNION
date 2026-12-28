@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-3
-titolo: Scambiarsi messaggi
+titolo: Passaggio di messaggi
 sottotitolo: Invece di dividere un dato, consegnarlo: code con un numero di posti, e un filo solo che aspetta molte cose insieme
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -230,8 +230,8 @@ Un filo mette una lista in coda. Che cosa può farne dopo?
 - Anche le code possono formare un giro di attese.
 :::
 
-**Prima di questa lezione**: [Aspettare il proprio turno](unit:concorrenza-2), [Funzioni che ricordano](unit:oggetti-e-funzioni-3).
+**Prima di questa lezione**: [Mutua esclusione e stallo](unit:concorrenza-2), [Chiusure e funzioni pure](unit:oggetti-e-funzioni-3).
 
-**Dopo questa lezione**: [Fare insieme per davvero](unit:concorrenza-4).
+**Dopo questa lezione**: [Parallelismo e limiti di accelerazione](unit:concorrenza-4).
 
 **Per approfondire**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.

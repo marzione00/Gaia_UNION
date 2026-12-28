@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-4
-titolo: Going deep
+titolo: Deep networks and gradient stability
 sottotitolo: Why thirty layers stop learning, and three remedies that changed everything
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ You double the number of neurons in every layer and leave the deviation of the s
 - If the error grows on the data seen, the problem is the training.
 :::
 
-**Before this lesson**: [Training a network](unit:gradiente-e-retropropagazione-3).
+**Before this lesson**: [Training algorithms](unit:gradiente-e-retropropagazione-3).
 
-**After this lesson**: [A sliding window](unit:reti-convoluzionali-1); [One block, many times](unit:transformer-3).
+**After this lesson**: [Discrete convolution](unit:reti-convoluzionali-1); [Block architecture](unit:transformer-3).
 
 **Further reading**: K. He, X. Zhang, S. Ren, J. Sun, “Deep Residual Learning for Image Recognition”, 2015; X. Glorot, Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks”, 2010; N. Srivastava and others, “Dropout”, *JMLR*, 2014.

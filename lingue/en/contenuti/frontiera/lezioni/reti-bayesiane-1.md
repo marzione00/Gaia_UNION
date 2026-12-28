@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-1
-titolo: A map of causes and clues
+titolo: Structure of a Bayesian network
 sottotitolo: A few arrows and a few tables to reason about many uncertain things
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Why can a network describe forty variables with a few hundred numbers?
 - Once an effect is observed, a cause found takes strength away from the others.
 :::
 
-**Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3); [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Before this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3); [Degrees, paths, trees](unit:grafi-e-alberi-2).
 
-**After this lesson**: [Who knows something about whom](unit:reti-bayesiane-2).
+**After this lesson**: [Open paths and independence](unit:reti-bayesiane-2).
 
 **Further reading**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.

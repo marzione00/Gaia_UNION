@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-1
-titolo: One processor, many processes
+titolo: Processes and context switching
 sottotitolo: How a machine that does one thing at a time gives the impression of doing a hundred, and who decides whose turn it is
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ A process has asked for a file from the disk, which will arrive in a millisecond
 - The right rule depends on which measure matters.
 :::
 
-**Before this lesson**: [Calling a function](unit:istruzioni-e-assembly-3), [Near and far](unit:memoria-e-cache-1).
+**Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3), [The principle of locality](unit:memoria-e-cache-1).
 
-**After this lesson**: [Every program in its own home](unit:sistemi-operativi-2).
+**After this lesson**: [Virtual memory](unit:sistemi-operativi-2).
 
 **Further reading**: R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the chapters on scheduling.

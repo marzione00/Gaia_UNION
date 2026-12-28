@@ -1,5 +1,5 @@
 unit: formula-di-taylor-1
-titolo: Copiare una funzione con un polinomio ¦ Copying a function with a polynomial
+titolo: Polinomio di Taylor ¦ The Taylor polynomial
 sottotitolo: Valore, pendenza, curvatura: ogni dettaglio in più è un grado in più ¦ Value, slope, curvature: every extra detail is one more degree
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -277,9 +277,9 @@ Perché nel polinomio del coseno in zero mancano le potenze dispari?
 - L'errore somiglia al primo termine lasciato fuori.
 @ The error resembles the first term left out.
 :::
-**Prima di questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
-@ **Before this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
-**Dopo questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
-@ **After this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Prima di questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
+@ **Before this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Dopo questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
+@ **After this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
 **Per approfondire**: S. Strogatz, *Infinite Powers*; G. G. Joseph, *The Crest of the Peacock*.
 @ **Further reading**: S. Strogatz, *Infinite Powers*; G. G. Joseph, *The Crest of the Peacock*.

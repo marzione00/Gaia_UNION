@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-1
-titolo: Learning from consequences
+titolo: Exploration and exploitation
 sottotitolo: Trying, winning, losing, and deciding when to stop trying
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ A lever was pulled twice without prizes, and never again since. Its mean is zero
 - The best strategies try what is still uncertain, more and more rarely.
 :::
 
-**Before this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1).
+**Before this lesson**: [Greedy algorithms](unit:progettazione-di-algoritmi-1).
 
-**After this lesson**: [The value of a state](unit:apprendimento-per-rinforzo-2).
+**After this lesson**: [The value function and Bellman's equation](unit:apprendimento-per-rinforzo-2).
 
 **Further reading**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 1 and 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, “Finite-time Analysis of the Multiarmed Bandit Problem”, 2002.

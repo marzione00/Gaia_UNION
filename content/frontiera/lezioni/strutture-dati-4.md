@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-4
-titolo: Una struttura per ogni lavoro
+titolo: Mucchi e strutture unisci e trova
 sottotitolo: Il più urgente, il gruppo di appartenenza, l'ultimo usato, il prefisso: quattro domande e quattro forme su misura
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ Nella memoria delle ultime pagine, che cosa succede togliendo la tabella hash e 
 - Prima si scrive l'elenco delle operazioni frequenti, poi si sceglie.
 :::
 
-**Prima di questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [Alberi che restano bassi](unit:strutture-dati-3).
+**Prima di questa lezione**: [Array, liste, pile e code](unit:strutture-dati-1), [Alberi di ricerca bilanciati](unit:strutture-dati-3).
 
-**Dopo questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1). I gruppi servono all'algoritmo di Kruskal, in [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1). I gruppi servono all'algoritmo di Kruskal, in [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
 
 **Per approfondire**: R. Sedgewick e K. Wayne, *Algorithms*, le sezioni su code di priorità e unione di insiemi; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sugli insiemi disgiunti.

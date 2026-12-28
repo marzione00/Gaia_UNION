@@ -1,7 +1,7 @@
 ---
 unit: qubit-1
-titolo: La moneta che interferisce
-sottotitolo: Ampiezze, segni e probabilità, prima dei vettori
+titolo: Ampiezze e interferenza
+sottotitolo: Segni e probabilità, prima dei vettori
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,8 +283,8 @@ Si riceve un solo qubit in uno stato sconosciuto e lo si misura: esce $0$. Che c
 - Una misura restituisce un solo bit e cambia lo stato.
 :::
 
-**Prima di questa lezione**: per le ampiezze viste all'opera, [Un elettrone alla volta](unit:doppia-fenditura-e-ampiezze-1); per i bit scritti come vettori, [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
+**Prima di questa lezione**: per le ampiezze viste all'opera, [Interferenza di singoli elettroni](unit:doppia-fenditura-e-ampiezze-1); per i bit scritti come vettori, [Registri di qubit e porta di Hadamard](unit:spazi-complessi-e-prodotto-tensoriale-4); per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
 
-**Dopo questa lezione**: [La sfera degli stati](unit:qubit-2), dove ogni stato di un qubit diventa un punto.
+**Dopo questa lezione**: [Sfera di Bloch](unit:qubit-2), dove ogni stato di un qubit diventa un punto.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.2; R. Feynman, *La fisica di Feynman*, volume III, capitolo 1.

@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-2
-titolo: Deciding, or only recognising
+titolo: Decidability and recognisability
 sottotitolo: A machine that always answers and one that at times stays silent, two tapes instead of one, many roads together
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ To imitate a non-deterministic machine we visit the tree of the choices by level
 - Imitating non-determinism costs, as far as we know, an exponential time.
 :::
 
-**Before this lesson**: [A tape and a table](unit:macchine-di-turing-1), [Five ingredients](unit:automi-2).
+**Before this lesson**: [Definition of a Turing machine](unit:macchine-di-turing-1), [Formal definition and nondeterminism](unit:automi-2).
 
-**After this lesson**: [The machine that runs them all](unit:macchine-di-turing-3).
+**After this lesson**: [The universal machine and the Church-Turing thesis](unit:macchine-di-turing-3).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, chapter 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.

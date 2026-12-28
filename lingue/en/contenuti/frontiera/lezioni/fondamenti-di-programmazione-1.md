@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-1
-titolo: One line at a time
+titolo: State, assignment, control structures
 sottotitolo: Names, values, choices and repetitions: how a machine follows a program, and how to follow it with a pencil
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -25,7 +25,7 @@ The sign `=` is therefore an **order**: on the right we calculate, on the left w
 The analogy has two limits.
 
 - The clerk sees the whole whiteboard. A line sees only the names it mentions, and whoever reads a program must reconstruct the rest.
-- On the whiteboard every name has its own space. In a program two names can point to the **same** object, and then whoever changes one changes the other too: this is discussed in [Breaking up a problem](unit:fondamenti-di-programmazione-3).
+- On the whiteboard every name has its own space. In a program two names can point to the **same** object, and then whoever changes one changes the other too: this is discussed in [Functions and problem decomposition](unit:fondamenti-di-programmazione-3).
 
 ## The guided experiment {#esperimento}
 
@@ -85,7 +85,7 @@ The two lines `a = b`, `b = a` alone fail: the first erases $\alpha$, and no nam
 
 **The change program ends and gives everything.** For every coin $m$, the inner loop takes away $m$ as long as `rest` $\ge m$. At every round `rest` decreases by at least $1$ and stays greater than or equal to zero: the rounds are at most as many as the initial cents. When the loop of $m$ ends, `rest` $<m$. The last coin is $1$, hence at the end `rest` $<1$, that is zero. $\square$
 
-Whether the coins are also **few** is another question, and depends on their values: it is discussed in [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1).
+Whether the coins are also **few** is another question, and depends on their values: it is discussed in [Greedy algorithms](unit:progettazione-di-algoritmi-1).
 
 ## Worked examples {#esempi}
 
@@ -248,6 +248,6 @@ A program finds the maximum of a list. Which test says more, after one with rand
 
 **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), for those who want to know what lies underneath.
 
-**After this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Further reading**: C. Böhm and G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, first chapters.

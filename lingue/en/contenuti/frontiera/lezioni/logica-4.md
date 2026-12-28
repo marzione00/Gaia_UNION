@@ -1,6 +1,6 @@
 ---
 unit: logica-4
-titolo: Circuits, programs, puzzles
+titolo: Circuits, constraints and satisfiability
 sottotitolo: Writing a problem as a formula and letting a machine look for the right values
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ For a formula with $300$ letters a solver answers "unsatisfiable" in one second.
 - From every table we obtain a formula, and from the formula a circuit.
 :::
 
-**Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Proving](unit:logica-3).
+**Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Proof techniques](unit:logica-3).
 
-**After this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1), [Maps, networks, pages](unit:grafi-e-alberi-4).
+**After this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1), [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 
 **Further reading**: R. Smullyan, *What Is the Name of This Book?*; D. Knuth, *The Art of Computer Programming*, volume 4B, on satisfiability.

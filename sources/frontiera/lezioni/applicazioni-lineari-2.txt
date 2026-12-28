@@ -1,5 +1,5 @@
 unit: applicazioni-lineari-2
-titolo: Nucleo, immagine e ciò che si perde ¦ Null space, image and what is lost
+titolo: Nucleo, immagine e teorema del rango ¦ Null space, image and the rank theorem
 sottotitolo: Il teorema che bilancia informazione conservata e informazione perduta ¦ The theorem that balances information kept and information lost
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -279,9 +279,9 @@ $A$ è $4\times 4$ e $A\vect{x}=\vect{b}$ ha soluzione per ogni $\vect{b}$. Che 
 - Fra spazi di uguale dimensione finita, iniettiva e suriettiva coincidono.
 @ Between spaces of equal finite dimension, injective and surjective coincide.
 :::
-**Prima di questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1) e [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
-@ **Before this lesson**: [What a matrix does](unit:applicazioni-lineari-1) and [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
-**Dopo questa lezione**: [Dalla trasformazione alla matrice](unit:applicazioni-lineari-3).
-@ **After this lesson**: [From the transformation to the matrix](unit:applicazioni-lineari-3).
+**Prima di questa lezione**: [Applicazioni lineari e matrici](unit:applicazioni-lineari-1) e [Costruzione e cambiamento di base](unit:spazi-basi-e-dimensione-3).
+@ **Before this lesson**: [Linear maps and matrices](unit:applicazioni-lineari-1) and [Construction and change of basis](unit:spazi-basi-e-dimensione-3).
+**Dopo questa lezione**: [Matrice associata e cambiamento di base](unit:applicazioni-lineari-3).
+@ **After this lesson**: [Associated matrix and change of basis](unit:applicazioni-lineari-3).
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sulle applicazioni lineari; G. Strang, *Introduction to Linear Algebra*.
 @ **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on linear maps; G. Strang, *Introduction to Linear Algebra*.

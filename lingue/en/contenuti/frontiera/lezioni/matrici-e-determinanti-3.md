@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-3
-titolo: Calculating a determinant and an inverse
+titolo: Calculation of determinants and inverses
 sottotitolo: Laplace expansion, elimination, Gauss-Jordan and Cramer's rule
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -292,8 +292,8 @@ While reducing $(A\mid I)$ a row of zeros appears on the left. What does it mean
 - Every result is checked: $AA^{-1}=I$, or the determinant in two ways.
 :::
 
-**Before this lesson**: [Product, inverse, determinant](unit:matrici-e-determinanti-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [Product, inverse, determinant](unit:matrici-e-determinanti-2) and [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 
-**After this lesson**: [Areas, orientation and secret messages](unit:matrici-e-determinanti-4).
+**After this lesson**: [Areas, orientation and the Hill cipher](unit:matrici-e-determinanti-4).
 
 **Further reading**: G. Golub and C. Van Loan, *Matrix Computations*, on the cost of the procedures; C. Meyer, *Matrix Analysis and Applied Linear Algebra*, the chapter on determinants.

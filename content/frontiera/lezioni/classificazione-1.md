@@ -1,6 +1,6 @@
 ---
 unit: classificazione-1
-titolo: Un confine fra due specie
+titolo: Regola di Bayes e vicini più prossimi
 sottotitolo: Chiedere ai vicini, e il limite che nessuno supera
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ In un problema $R^*=0{,}12$. Una regola ottiene il $9\%$ di errori su cento casi
 - La distanza dipende dalle unità, e in molte dimensioni tutti sono lontani.
 :::
 
-**Prima di questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+**Prima di questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2); [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
 
-**Dopo questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2).
+**Dopo questa lezione**: [Regressione logistica](unit:classificazione-2).
 
 **Per approfondire**: T. Cover, P. Hart, «Nearest Neighbor Pattern Classification», *IEEE Transactions on Information Theory*, 1967; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 2.

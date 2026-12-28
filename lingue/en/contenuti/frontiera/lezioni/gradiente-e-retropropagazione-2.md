@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-2
-titolo: The computation backwards
+titolo: The backpropagation algorithm
 sottotitolo: One pass forwards, one backwards, and every weight knows its share of the blame
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ For a certain example the derivative with respect to all the weights of a ramp n
 - The simplest check is to move a few weights slightly and compare.
 :::
 
-**Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1); [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Before this lesson**: [The artificial neuron and universal approximation](unit:gradiente-e-retropropagazione-1); [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
 
-**After this lesson**: [Training a network](unit:gradiente-e-retropropagazione-3).
+**After this lesson**: [Training algorithms](unit:gradiente-e-retropropagazione-3).
 
 **Further reading**: D. E. Rumelhart, G. E. Hinton, R. J. Williams, “Learning representations by back-propagating errors”, *Nature*, 1986; A. Griewank, A. Walther, *Evaluating Derivatives*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, chapter 6.

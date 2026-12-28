@@ -1,6 +1,6 @@
 ---
 unit: stima-3
-titolo: The most credible value
+titolo: Maximum likelihood estimation
 sottotitolo: Finding the maximum of the likelihood and reading how sharp it is
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -244,6 +244,6 @@ The maximum likelihood estimate of an area is $\hat A=49$ square metres. What is
 
 **Before this lesson**: [Bias, variance, likelihood](unit:stima-2).
 
-**After this lesson**: [Estimates at work](unit:stima-4).
+**After this lesson**: [Bayesian estimation and the Cramér-Rao bound](unit:stima-4).
 
 **Further reading**: M. Mangel and F. J. Samaniego, “Abraham Wald's Work on Aircraft Survivability”, *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, chapters 2 and 11.

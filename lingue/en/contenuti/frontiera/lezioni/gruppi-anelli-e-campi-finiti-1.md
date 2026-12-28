@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-1
-titolo: Symmetries that combine
+titolo: Symmetry groups
 sottotitolo: Turning a square, flipping a mattress, swapping three objects: different moves with the same grammar
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -251,7 +251,7 @@ First $a$ is applied, then $b$, then $c$. Which sequence returns to the start?
 - To undo a sequence start from the last move: $(ab)^{-1}=b^{-1}a^{-1}$.
 :::
 
-**Before this lesson**: [Clock arithmetic](unit:aritmetica-modulare-1).
+**Before this lesson**: [Arithmetic of residue classes](unit:aritmetica-modulare-1).
 
 **After this lesson**: [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
 

@@ -1,5 +1,5 @@
 unit: raggruppamento-3
-titolo: Alberi e densità ¦ Trees and density
+titolo: Metodi gerarchici e metodi di densità ¦ Hierarchical and density-based methods
 sottotitolo: Fondere i vicini, o seguire le zone fitte: gruppi di ogni forma ¦ Merging neighbours, or following the dense zones: groups of any shape
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Vuoi trovare i paesi a partire dalla posizione delle case. I paesi seguono valli
 - Ogni metodo contiene una definizione di gruppo: si sceglie guardando la forma dei dati.
 @ Every method contains a definition of group: we choose by looking at the shape of the data.
 :::
-**Prima di questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
-@ **Before this lesson**: [Two moves that repeat](unit:raggruppamento-2).
-**Dopo questa lezione**: [Quanti gruppi ci sono davvero](unit:raggruppamento-4).
-@ **After this lesson**: [How many groups there really are](unit:raggruppamento-4).
+**Prima di questa lezione**: [Algoritmo delle k medie e modelli a miscuglio](unit:raggruppamento-2).
+@ **Before this lesson**: [The k-means algorithm and mixture models](unit:raggruppamento-2).
+**Dopo questa lezione**: [Scelta del numero di gruppi](unit:raggruppamento-4).
+@ **After this lesson**: [Choice of the number of clusters](unit:raggruppamento-4).
 **Per approfondire**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, «A Density-Based Algorithm for Discovering Clusters», *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.
 @ **Further reading**: M. Ester, H.-P. Kriegel, J. Sander, X. Xu, “A Density-Based Algorithm for Discovering Clusters”, *KDD*, 1996; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.

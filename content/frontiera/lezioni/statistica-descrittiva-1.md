@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-1
-titolo: Un mucchio di numeri
+titolo: Indici di posizione e di dispersione
 sottotitolo: Media, mediana e dispersione: che cosa resta di molti dati
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ Vuoi informare chi entra in un ufficio in cui le attese sono spesso brevi e a vo
 - Per unire gruppi diversi si pesano le medie con le numerosità.
 :::
 
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1), per il valore atteso di una variabile; [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), dove la media è una proiezione.
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1), per il valore atteso di una variabile; [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1), dove la media è una proiezione.
 
-**Dopo questa lezione**: [Quantili, scarti, forme](unit:statistica-descrittiva-2).
+**Dopo questa lezione**: [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2).
 
 **Per approfondire**: D. Spiegelhalter, *L'arte della statistica*, i primi due capitoli; D. Freedman, R. Pisani e R. Purves, *Statistica*, i capitoli su media e deviazione standard.

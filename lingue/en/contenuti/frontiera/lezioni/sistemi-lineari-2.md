@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-2
-titolo: Steps, rank and free parameters
+titolo: Echelon form, rank and free parameters
 sottotitolo: Echelon matrices, the Rouché-Capelli theorem, the structure of the solutions
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -239,8 +239,8 @@ $\vect{p}$ and $\vect{q}$ solve $A\vect{x}=\vect{b}$, with $\vect{b}\neq\vect{0}
 - Every solution is a particular solution plus a solution of the homogeneous system.
 :::
 
-**Before this lesson**: [One point that satisfies everyone](unit:sistemi-lineari-1).
+**Before this lesson**: [Linear equations and their solution set](unit:sistemi-lineari-1).
 
-**After this lesson**: [Elimination, one move at a time](unit:sistemi-lineari-3), with the complete algorithm and its cost; [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the number of free parameters becomes a dimension.
+**After this lesson**: [The Gaussian elimination algorithm](unit:sistemi-lineari-3), with the complete algorithm and its cost; [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the number of free parameters becomes a dimension.
 
 **Further reading**: S. Lang, *Linear Algebra*, the chapters on systems and rank; G. Strang, *Introduction to Linear Algebra*, on free columns and the complete solution.

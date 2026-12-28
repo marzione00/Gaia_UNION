@@ -239,8 +239,8 @@ Le misure di uno strumento sono di solito precise, e una volta su dieci danno un
 - Media, mediana e punto di mezzo sono le stime giuste per tre leggi diverse.
 :::
 
-**Prima di questa lezione**: [Indovinare un parametro](unit:stima-1).
+**Prima di questa lezione**: [Stimatori ed errore quadratico medio](unit:stima-1).
 
-**Dopo questa lezione**: [Il valore più credibile](unit:stima-3).
+**Dopo questa lezione**: [Stima di massima verosimiglianza](unit:stima-3).
 
 **Per approfondire**: R. A. Fisher, «On the Mathematical Foundations of Theoretical Statistics», *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, i capitoli 1 e 2.

@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-3
-titolo: Il meglio, con un vincolo
+titolo: Moltiplicatori di Lagrange
 sottotitolo: Cercare il punto più alto restando su una strada, e il significato del moltiplicatore
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Si cerca il minimo di una funzione di $5$ variabili con $2$ vincoli di uguaglian
 - Un vincolo di disuguaglianza è attivo, oppure ha prezzo zero.
 :::
 
-**Prima di questa lezione**: [Riconoscere un minimo](unit:ottimizzazione-libera-e-vincolata-2).
+**Prima di questa lezione**: [Condizioni sufficienti e convessità](unit:ottimizzazione-libera-e-vincolata-2).
 
-**Dopo questa lezione**: [Addestrare, dosare, progettare](unit:ottimizzazione-libera-e-vincolata-4).
+**Dopo questa lezione**: [Discesa del gradiente e condizionamento](unit:ottimizzazione-libera-e-vincolata-4).
 
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, il capitolo 5; E. T. Jaynes, *Information Theory and Statistical Mechanics*, 1957.

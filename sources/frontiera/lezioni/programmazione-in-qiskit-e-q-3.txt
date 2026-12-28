@@ -1,5 +1,5 @@
 unit: programmazione-in-qiskit-e-q-3
-titolo: Quante volte eseguirlo ¦ How many times to run it
+titolo: Numero di esecuzioni e incertezza ¦ Number of shots and uncertainty
 sottotitolo: Dalle letture alle probabilità, con la loro incertezza, e che cosa succede al circuito prima di partire ¦ From readings to probabilities, with their uncertainty, and what happens to the circuit before it starts
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -95,8 +95,8 @@ Attenzione quando i confronti sono molti: guardando cento esiti diversi, cinque 
 @ **One circuit, many questions.** The counts of ten qubits contain the frequency of every qubit, of every pair and of every parity: the same runs serve all these questions. A question along another axis, such as $X$ in place of $Z$, wants another circuit and other runs. Questions that [can be measured together](unit:osservabili-e-autovalori-3) are grouped, and the bill gets shorter.
 **Quando basta poco.** Molti algoritmi cercano una risposta che si può **controllare**, come un divisore di un numero. Lì contare è inutile: si ripete finché una risposta supera il controllo. Se ogni esecuzione riesce con probabilità $p$, dopo $k$ tentativi si è fallito sempre con probabilità $(1-p)^k$, che scende in fretta.
 @ **When little is enough.** Many algorithms look for an answer that can be **checked**, such as a divisor of a number. There counting is useless: one repeats until an answer passes the check. If every run succeeds with probability $p$, after $k$ attempts one has always failed with probability $(1-p)^k$, which falls quickly.
-**Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Lo stesso con meno porte](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
-@ **Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [The same with fewer gates](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
+**Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
+@ **Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [Circuit optimisation and routing](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
 ::: approfondimento Contare in modo quantistico ¦ Counting in a quantum way
 La legge $\tfrac1{\sqrt N}$ vale quando ogni esecuzione è separata dalle altre. Se invece si ripete il circuito $N$ volte **prima** di misurare, le ampiezze si accumulano, e l'errore può scendere come $\tfrac1N$. È la stima di ampiezza, parente stretta della ricerca di Grover, che si incontrerà fra gli algoritmi. Il prezzo è un circuito $N$ volte più lungo, e quindi più esposto ai guasti.
 @ The law $\tfrac1{\sqrt N}$ holds when every run is separate from the others. If instead the circuit is repeated $N$ times **before** measuring, the amplitudes accumulate, and the error can fall as $\tfrac1N$. It is amplitude estimation, a close relative of Grover's search, which will be met among the algorithms. The price is a circuit $N$ times longer, and so more exposed to faults.
@@ -312,9 +312,9 @@ Un algoritmo restituisce un fattore di un numero con probabilità $\tfrac13$ a o
 - Prima dell'esecuzione il circuito viene tradotto: il numero di porte doppie dopo la traduzione è quello che conta.
 @ Before running the circuit is translated: the number of two-qubit gates after the translation is the one that counts.
 :::
-**Prima di questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2); per le incertezze, [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
-@ **Before this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2); for uncertainties, [Reading a margin of error](unit:intervalli-di-confidenza-4).
-**Dopo questa lezione**: [Un esperimento intero](unit:programmazione-in-qiskit-e-q-4).
-@ **After this lesson**: [A whole experiment](unit:programmazione-in-qiskit-e-q-4).
+**Prima di questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2); per le incertezze, [Interpretazione del margine d'errore](unit:intervalli-di-confidenza-4).
+@ **Before this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2); for uncertainties, [Interpretation of the margin of error](unit:intervalli-di-confidenza-4).
+**Dopo questa lezione**: [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4).
+@ **After this lesson**: [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, capitolo 1; la documentazione di Qiskit, *Transpiler stages*.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, chapter 1; the Qiskit documentation, *Transpiler stages*.

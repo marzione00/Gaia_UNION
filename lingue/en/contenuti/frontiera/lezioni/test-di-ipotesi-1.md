@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-1
-titolo: How strange it is
+titolo: The null hypothesis and the p-value
 sottotitolo: A cup of tea, a supposition to put in difficulty and the meaning of p
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ A newspaper writes: “Significant result: the probability that it is due to cha
 - Significant means hard to attribute to chance; how much it matters is told by the interval.
 :::
 
-**Before this lesson**: [Reading a margin of error](unit:intervalli-di-confidenza-4).
+**Before this lesson**: [Interpretation of the margin of error](unit:intervalli-di-confidenza-4).
 
-**After this lesson**: [Errors of two kinds](unit:test-di-ipotesi-2).
+**After this lesson**: [Type I and type II errors](unit:test-di-ipotesi-2).
 
 **Further reading**: R. A. Fisher, *The Design of Experiments*, chapter 2; R. L. Wasserstein and N. A. Lazar, “The ASA Statement on p-Values”, *The American Statistician*, 2016.

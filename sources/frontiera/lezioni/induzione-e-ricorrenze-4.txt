@@ -1,5 +1,5 @@
 unit: induzione-e-ricorrenze-4
-titolo: Rate, piastrelle, conigli ¦ Instalments, tiles, rabbits
+titolo: Ammortamenti, tassellazioni, popolazioni ¦ Loan repayment, tilings, populations
 sottotitolo: Scrivere una ricorrenza guardando l'ultimo passo, e lasciare che dica quanto si paga, quanti modi ci sono, quanto si cresce ¦ Writing a recurrence by looking at the last step, and letting it say how much is paid, how many ways there are, how fast things grow
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -289,9 +289,9 @@ Con tasso mensile dello $0{,}5\%$ e rata di $600$ euro, quale debito resterebbe 
 - Se l'indice si divide, si pone $n=2^k$ e si torna a una ricorrenza nota.
 @ If the index is divided, set $n=2^k$ and go back to a known recurrence.
 :::
-**Prima di questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
-@ **Before this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3).
-**Dopo questa lezione**: [Contare senza elencare](unit:combinatoria-1), [Dove portano gli autovalori](unit:autovalori-4).
-@ **After this lesson**: [Counting without listing](unit:combinatoria-1), [Where eigenvalues lead](unit:autovalori-4).
+**Prima di questa lezione**: [Ricorrenze lineari](unit:induzione-e-ricorrenze-3).
+@ **Before this lesson**: [Linear recurrences](unit:induzione-e-ricorrenze-3).
+**Dopo questa lezione**: [Principi del conteggio](unit:combinatoria-1), [Sistemi dinamici e matrici stocastiche](unit:autovalori-4).
+@ **After this lesson**: [Principles of counting](unit:combinatoria-1), [Dynamical systems and stochastic matrices](unit:autovalori-4).
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*, il capitolo 7; H. Caswell, *Matrix Population Models*.
 @ **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 7; H. Caswell, *Matrix Population Models*.

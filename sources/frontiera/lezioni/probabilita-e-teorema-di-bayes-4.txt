@@ -1,5 +1,5 @@
 unit: probabilita-e-teorema-di-bayes-4
-titolo: Filtri, guasti, tribunali ¦ Filters, faults, courtrooms
+titolo: Classificazione bayesiana e soglie di decisione ¦ Bayesian classification and decision thresholds
 sottotitolo: Molti indizi deboli, una decisione, e il modo in cui un conto giusto diventa ingiusto ¦ Many weak clues, one decision, and how a right calculation becomes unjust
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,9 +283,9 @@ Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
 - La rarità di un fatto prova qualcosa soltanto nel confronto fra due spiegazioni.
 @ The rarity of a fact proves something only in the comparison between two explanations.
 :::
-**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
-@ **Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
-**Dopo questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1), dove gli esiti diventano numeri.
-@ **After this lesson**: [A number decided by chance](unit:variabili-discrete-1), where outcomes become numbers.
+**Prima di questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
+@ **Before this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1), dove gli esiti diventano numeri.
+@ **After this lesson**: [Random variables and expected value](unit:variabili-discrete-1), where outcomes become numbers.
 **Per approfondire**: L. Schneps e C. Colmez, *Math on Trial*, sui numeri usati male nei processi; C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, il capitolo 13.
 @ **Further reading**: L. Schneps and C. Colmez, *Math on Trial*, on numbers misused in trials; C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, chapter 13.

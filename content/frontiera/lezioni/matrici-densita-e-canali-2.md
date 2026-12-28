@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-2
-titolo: Metà di una coppia
+titolo: Traccia parziale e stati ridotti
 sottotitolo: Di uno stato si può sapere tutto, e delle sue parti niente
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -281,8 +281,8 @@ Un qubit che dovrebbe essere in $\ket+$ ha matrice densità $\tfrac12I$. Quale s
 - Una miscela si può sempre leggere come un legame con qualcosa che è rimasto fuori dal conto.
 :::
 
-**Prima di questa lezione**: [Quando manca una notizia](unit:matrici-densita-e-canali-1); [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+**Prima di questa lezione**: [Stati misti e matrice densità](unit:matrici-densita-e-canali-1); [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
 
-**Dopo questa lezione**: [Il rumore ha una forma](unit:matrici-densita-e-canali-3).
+**Dopo questa lezione**: [Canali quantistici](unit:matrici-densita-e-canali-3).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.4.3 e 2.5; D. N. Page, «Average entropy of a subsystem», 1993; N. D. Mermin, *Quantum Computer Science*, capitolo 1.

@@ -1,6 +1,6 @@
 ---
 unit: metodi-kernel-1
-titolo: La strada più larga
+titolo: Classificatori a massimo margine
 sottotitolo: Fra tutti i confini che dividono, quello con più spazio intorno
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -262,7 +262,7 @@ Un solo punto positivo, forse trascritto male, sta vicinissimo al gruppo negativ
 - I dati entrano nei calcoli soltanto con i prodotti scalari.
 :::
 
-**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3).
+**Prima di questa lezione**: [Regressione logistica](unit:classificazione-2); [Moltiplicatori di Lagrange](unit:ottimizzazione-libera-e-vincolata-3).
 
 **Dopo questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2).
 

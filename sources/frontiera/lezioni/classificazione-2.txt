@@ -1,6 +1,6 @@
 unit: classificazione-2
-titolo: Dalla retta alla probabilità ¦ From the line to probability
-sottotitolo: La regressione logistica, e la sorpresa come errore ¦ Logistic regression, and surprise as error
+titolo: Regressione logistica ¦ Logistic regression
+sottotitolo: Una curva che trasforma un punteggio in probabilità, e la sorpresa come errore ¦ A curve that turns a score into a probability, and surprise as error
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -284,9 +284,9 @@ Una classe sta dentro un cerchio, l'altra fuori. Una regressione logistica su $x
 - Il minimo è uno solo e si raggiunge per passi, salvo classi del tutto separate.
 @ The minimum is unique and is reached by steps, unless the classes are completely separate.
 :::
-**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Il valore più credibile](unit:stima-3).
-@ **Before this lesson**: [A border between two species](unit:classificazione-1); [The most credible value](unit:stima-3).
-**Dopo questa lezione**: [Scegliere la soglia](unit:classificazione-3).
-@ **After this lesson**: [Choosing the threshold](unit:classificazione-3).
+**Prima di questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1); [Stima di massima verosimiglianza](unit:stima-3).
+@ **Before this lesson**: [The Bayes rule and nearest neighbours](unit:classificazione-1); [Maximum likelihood estimation](unit:stima-3).
+**Dopo questa lezione**: [Scelta della soglia e curva ROC](unit:classificazione-3).
+@ **After this lesson**: [Choice of the threshold and the ROC curve](unit:classificazione-3).
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.
 @ **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.

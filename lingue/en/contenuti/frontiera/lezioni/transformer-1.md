@@ -1,6 +1,6 @@
 ---
 unit: transformer-1
-titolo: Words into numbers
+titolo: Tokens and word vectors
 sottotitolo: Pieces of words, rows of a table, and a mark for every place
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ After training the rows of “Monday” and “Tuesday” are almost equal. Why?
 - The network sees row numbers: letters and prejudices reach it only through the texts.
 :::
 
-**Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1); [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Before this lesson**: [The artificial neuron and universal approximation](unit:gradiente-e-retropropagazione-1); [Lossless coding](unit:entropia-e-informazione-3).
 
-**After this lesson**: [Attention](unit:transformer-2).
+**After this lesson**: [The attention mechanism](unit:transformer-2).
 
 **Further reading**: R. Sennrich, B. Haddow, A. Birch, “Neural Machine Translation of Rare Words with Subword Units”, 2015; T. Mikolov and others, “Efficient Estimation of Word Representations in Vector Space”, 2013; D. Jurafsky, J. Martin, *Speech and Language Processing*, chapters 2 and 6.

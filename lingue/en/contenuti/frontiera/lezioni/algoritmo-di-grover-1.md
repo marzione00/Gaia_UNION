@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-1
-titolo: Searching without clues
+titolo: Unstructured search
 sottotitolo: A minus sign and a flip, repeated, bring out the solution
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -258,8 +258,8 @@ For which task is Grover's search suitable?
 - Beyond the maximum the probability falls: we stop at the computed step.
 :::
 
-**Before this lesson**: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Compute, then undo](unit:porte-a-piu-qubit-3).
+**Before this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
 
-**After this lesson**: [One rotation at a time](unit:algoritmo-di-grover-2).
+**After this lesson**: [Geometric interpretation](unit:algoritmo-di-grover-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 4.1 and 4.2; L. K. Grover, “Quantum mechanics helps in searching for a needle in a haystack”, 1997.

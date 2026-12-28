@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-1
-titolo: Ascoltare un ritmo
+titolo: Periodicità e trasformata di Fourier
 sottotitolo: Uno stato che si ripete a intervalli fissi, e la porta che ne trova il passo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ In che senso la trasformata quantistica è più veloce di quella ordinaria?
 - Le ampiezze trasformate restano nello stato, e ogni lettura ne consegna una frequenza sola.
 :::
 
-**Prima di questa lezione**: [Il periodo nascosto di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4), per la trasformata sui numeri.
+**Prima di questa lezione**: [Algoritmo di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4), per la trasformata sui numeri.
 
-**Dopo questa lezione**: [La matrice delle radici](unit:trasformata-di-fourier-quantistica-2).
+**Dopo questa lezione**: [Matrice e forma a prodotto](unit:trasformata-di-fourier-quantistica-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.4 e 3.5; D. Coppersmith, «An approximate Fourier transform useful in quantum factoring», 1994.

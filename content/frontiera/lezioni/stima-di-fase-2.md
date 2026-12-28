@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-2
-titolo: Cifre binarie di una fase
+titolo: Algoritmo di stima di fase
 sottotitolo: Ogni qubit di controllo ascolta una potenza della porta, e la trasformata inversa scrive il numero
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Quando si può usare un solo qubit di controllo al posto di $t$?
 - Senza scorciatoie servono $2^t-1$ porte; quando le potenze si calcolano prima, ne bastano $t$.
 :::
 
-**Prima di questa lezione**: [Leggere un angolo che gira](unit:stima-di-fase-1); [Costruirla con poche porte](unit:trasformata-di-fourier-quantistica-3).
+**Prima di questa lezione**: [Prova di Hadamard](unit:stima-di-fase-1); [Realizzazione circuitale](unit:trasformata-di-fourier-quantistica-3).
 
-**Dopo questa lezione**: [Quando la fase cade fra due posti](unit:stima-di-fase-3).
+**Dopo questa lezione**: [Precisione della stima](unit:stima-di-fase-3).
 
 **Per approfondire**: A. Y. Kitaev, «Quantum measurements and the Abelian stabilizer problem», 1995; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2.

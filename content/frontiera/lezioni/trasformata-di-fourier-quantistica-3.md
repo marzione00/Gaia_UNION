@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-3
-titolo: Costruirla con poche porte
+titolo: Realizzazione circuitale
 sottotitolo: Una H e qualche rotazione controllata per ogni qubit, e quali rotazioni si possono buttare via
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ La trasformata è l'ultima operazione prima di leggere. Che cosa permette di tog
 - Prima di una misura i controlli diventano decisioni ordinarie.
 :::
 
-**Prima di questa lezione**: [La matrice delle radici](unit:trasformata-di-fourier-quantistica-2); [Una porta che decide](unit:porte-a-piu-qubit-1).
+**Prima di questa lezione**: [Matrice e forma a prodotto](unit:trasformata-di-fourier-quantistica-2); [La porta CNOT](unit:porte-a-piu-qubit-1).
 
-**Dopo questa lezione**: [Periodi, spostamenti, somme](unit:trasformata-di-fourier-quantistica-4).
+**Dopo questa lezione**: [Periodi, traslazioni, addizione](unit:trasformata-di-fourier-quantistica-4).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.5, 3.6 e 3.9; D. Coppersmith, «An approximate Fourier transform useful in quantum factoring», 1994; R. B. Griffiths, C.-S. Niu, «Semiclassical Fourier transform for quantum computation», 1996.

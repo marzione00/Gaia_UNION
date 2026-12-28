@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-4
-titolo: Searching among billions of pages
+titolo: Search engines and the inverted index
 sottotitolo: How a search engine answers before you have finished waiting
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -275,8 +275,8 @@ The two fingers are on $30$ in the first list and on $45$ in the second. What ca
 - For the best $k$ a heap of $k$ places is enough.
 :::
 
-**Before this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3), [A structure for every job](unit:strutture-dati-4).
+**Before this lesson**: [Quicksort and counting sort](unit:ordinamento-e-ricerca-3), [Heaps and union-find structures](unit:strutture-dati-4).
 
-**After this lesson**: [How much it grows](unit:costo-degli-algoritmi-1). How a page is marked by looking at who cites it is in [Maps, networks, pages](unit:grafi-e-alberi-4).
+**After this lesson**: [Order of growth](unit:costo-degli-algoritmi-1). How a page is marked by looking at who cites it is in [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 
 **Further reading**: C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, the first chapters; S. Brin and L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.

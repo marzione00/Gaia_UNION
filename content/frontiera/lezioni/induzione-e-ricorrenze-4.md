@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-4
-titolo: Rate, piastrelle, conigli
+titolo: Ammortamenti, tassellazioni, popolazioni
 sottotitolo: Scrivere una ricorrenza guardando l'ultimo passo, e lasciare che dica quanto si paga, quanti modi ci sono, quanto si cresce
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ Con tasso mensile dello $0{,}5\%$ e rata di $600$ euro, quale debito resterebbe 
 - Se l'indice si divide, si pone $n=2^k$ e si torna a una ricorrenza nota.
 :::
 
-**Prima di questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
+**Prima di questa lezione**: [Ricorrenze lineari](unit:induzione-e-ricorrenze-3).
 
-**Dopo questa lezione**: [Contare senza elencare](unit:combinatoria-1), [Dove portano gli autovalori](unit:autovalori-4).
+**Dopo questa lezione**: [Principi del conteggio](unit:combinatoria-1), [Sistemi dinamici e matrici stocastiche](unit:autovalori-4).
 
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*, il capitolo 7; H. Caswell, *Matrix Population Models*.

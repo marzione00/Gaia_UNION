@@ -1,5 +1,5 @@
 unit: entropia-e-informazione-3
-titolo: Scrivere con meno bit ¦ Writing with fewer bits
+titolo: Codifica senza perdite ¦ Lossless coding
 sottotitolo: Dai codici che si leggono da soli al limite che nessuna compressione può superare ¦ From codes that read themselves to the limit that no compression can beat
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -302,7 +302,7 @@ Perché comprimere di nuovo un archivio già compresso serve a poco?
 :::
 **Prima di questa lezione**: [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 @ **Before this lesson**: [Entropy, divergence, information](unit:entropia-e-informazione-2).
-**Dopo questa lezione**: [Password, modelli, canali](unit:entropia-e-informazione-4).
-@ **After this lesson**: [Passwords, models, channels](unit:entropia-e-informazione-4).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
+@ **After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
 **Per approfondire**: T. M. Cover e J. A. Thomas, *Elements of Information Theory*, i capitoli 3 e 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli da 4 a 6.
 @ **Further reading**: T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapters 3 and 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 4 to 6.

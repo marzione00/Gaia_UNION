@@ -1,5 +1,5 @@
 unit: reti-convoluzionali-3
-titolo: Strati su strati ¦ Layers upon layers
+titolo: Architetture convoluzionali ¦ Convolutional architectures
 sottotitolo: Vedere lontano mettendo in fila sguardi brevi ¦ Seeing far by lining up short glances
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -288,9 +288,9 @@ A che cosa serve un filtro $1\times1$?
 - Le mappe si restringono e si moltiplicano: meno «dove», più «che cosa».
 @ The maps shrink and multiply: less “where”, more “what”.
 :::
-**Prima di questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
-@ **Before this lesson**: [Shared weights](unit:reti-convoluzionali-2).
-**Dopo questa lezione**: [Vedere per capire](unit:reti-convoluzionali-4).
-@ **After this lesson**: [Seeing to understand](unit:reti-convoluzionali-4).
+**Prima di questa lezione**: [Condivisione dei pesi](unit:reti-convoluzionali-2).
+@ **Before this lesson**: [Weight sharing](unit:reti-convoluzionali-2).
+**Dopo questa lezione**: [Interpretazione delle mappe e trasferimento](unit:reti-convoluzionali-4).
+@ **After this lesson**: [Interpretation of maps and transfer learning](unit:reti-convoluzionali-4).
 **Per approfondire**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, «Gradient-based learning applied to document recognition», *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, «Very Deep Convolutional Networks for Large-Scale Image Recognition», 2014; W. Luo e altri, «Understanding the Effective Receptive Field», 2016.
 @ **Further reading**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, “Gradient-based learning applied to document recognition”, *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, “Very Deep Convolutional Networks for Large-Scale Image Recognition”, 2014; W. Luo and others, “Understanding the Effective Receptive Field”, 2016.

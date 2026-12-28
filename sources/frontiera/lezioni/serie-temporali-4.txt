@@ -1,5 +1,5 @@
 unit: serie-temporali-4
-titolo: Correlazioni di fantasia ¦ Imaginary correlations
+titolo: Correlazioni spurie ¦ Spurious correlations
 sottotitolo: Due serie che vagano trovano quasi sempre qualcosa in comune ¦ Two wandering series almost always find something in common
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 Fra il $1866$ e il $1911$, in Inghilterra e Galles, la quota di matrimoni celebrati nella Chiesa anglicana e il tasso di mortalità ebbero una correlazione di $0{,}95$. Quarantasei anni di dati, un legame quasi perfetto. Per vivere più a lungo conviene sposarsi altrove?
 @ Between $1866$ and $1911$, in England and Wales, the share of marriages celebrated in the Church of England and the mortality rate had a correlation of $0.95$. Forty-six years of data, an almost perfect link. To live longer is it better to marry elsewhere?
 :::
-L'esempio è di George Udny Yule, che nel $1926$ lo presentò ai colleghi con una domanda: perché otteniamo a volte correlazioni assurde fra serie temporali? «Sono entrambe calate» è metà della risposta. L'altra metà è più sorprendente: anche serie prive di qualunque tendenza, nate da dadi diversi, mostrano di continuo correlazioni forti, purché ognuna ricordi il proprio passato.
-@ The example is by George Udny Yule, who in $1926$ presented it to his colleagues with a question: why do we sometimes get absurd correlations between time series? “Both have fallen” is half of the answer. The other half is more surprising: even series without any trend, born of different dice, continually show strong correlations, provided each remembers its own past.
+L'esempio è di George Udny Yule, che nel $1926$ lo presentò ai colleghi con una domanda: perché otteniamo a volte correlazioni assurde fra serie temporali? «Sono entrambe calate» è metà della risposta. L'altra metà è più sorprendente: anche serie prive di qualunque tendenza, nate da dadi diversi, mostrano di continuo correlazioni forti, purché ognuna ricordi il proprio passato. Oggi si chiamano **correlazioni spurie**.
+@ The example is by George Udny Yule, who in $1926$ presented it to his colleagues with a question: why do we sometimes get absurd correlations between time series? “Both have fallen” is half of the answer. The other half is more surprising: even series without any trend, born of different dice, continually show strong correlations, provided each remembers its own past. Today they are called **spurious correlations**.
 
 # idea
 ::: idea Due escursionisti che non si conoscono ¦ Two hikers who do not know each other
@@ -276,7 +276,7 @@ Come si spiega la correlazione $0{,}95$ fra matrimoni in chiesa e mortalità?
 - Due serie possono anche vagare insieme, legate da una distanza stazionaria.
 @ Two series can also wander together, tied by a stationary distance.
 :::
-**Prima di questa lezione**: [Prevedere il prossimo valore](unit:serie-temporali-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
-@ **Before this lesson**: [Predicting the next value](unit:serie-temporali-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Previsione e lisciamento esponenziale](unit:serie-temporali-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
+@ **Before this lesson**: [Forecasting and exponential smoothing](unit:serie-temporali-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 **Per approfondire**: G. U. Yule, «Why Do We Sometimes Get Nonsense-Correlations between Time-Series?», *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger e P. Newbold, «Spurious Regressions in Econometrics», *Journal of Econometrics*, 1974.
 @ **Further reading**: G. U. Yule, “Why Do We Sometimes Get Nonsense-Correlations between Time-Series?”, *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger and P. Newbold, “Spurious Regressions in Econometrics”, *Journal of Econometrics*, 1974.

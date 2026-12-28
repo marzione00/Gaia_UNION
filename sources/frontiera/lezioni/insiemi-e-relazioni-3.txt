@@ -1,5 +1,5 @@
 unit: insiemi-e-relazioni-3
-titolo: Quanti sono gli infiniti ¦ How many infinities
+titolo: Cardinalità degli insiemi infiniti ¦ Cardinality of infinite sets
 sottotitolo: Confrontare insiemi infiniti con le frecce, e scoprire che hanno grandezze diverse ¦ Comparing infinite sets with arrows, and discovering that they have different sizes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,8 +280,8 @@ Esiste un insieme più grande di tutti?
 - $|A|<|\mathcal P(A)|$ sempre: gli infiniti sono senza un massimo.
 @ $|A|<|\mathcal P(A)|$ always: the infinities have no maximum.
 :::
-**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Dimostrare](unit:logica-3).
-@ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Proving](unit:logica-3).
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Tecniche di dimostrazione](unit:logica-3).
+@ **Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Proof techniques](unit:logica-3).
 **Dopo questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4).
 @ **After this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4).
 **Per approfondire**: E. Nagel e J. R. Newman, *La prova di Gödel*; M. Aigner e G. Ziegler, *Proofs from THE BOOK*, il capitolo sugli insiemi e l'ipotesi del continuo.

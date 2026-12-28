@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-3
-titolo: Memoria a pagine
+titolo: Regole di sostituzione delle pagine
 sottotitolo: Quando la memoria è piena qualche pagina deve uscire, e scegliere bene è un esercizio di previsione
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ Il processore è usato al $5\%$, il disco lavora senza sosta e tutto è lentissi
 - Se gli insiemi di lavoro superano la memoria conviene far girare meno programmi.
 :::
 
-**Prima di questa lezione**: [Ogni programma a casa sua](unit:sistemi-operativi-2).
+**Prima di questa lezione**: [Memoria virtuale](unit:sistemi-operativi-2).
 
-**Dopo questa lezione**: [Dal comando al programma](unit:sistemi-operativi-4).
+**Dopo questa lezione**: [Creazione dei processi e scrittura sicura dei file](unit:sistemi-operativi-4).
 
 **Per approfondire**: L. Bélády, R. Nelson e G. Shedler, *An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine*, 1969; R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*.

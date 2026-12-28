@@ -1,5 +1,5 @@
 unit: variabili-discrete-2
-titolo: Media, varianza e tre leggi ¦ Mean, variance and three distributions
+titolo: Varianza e principali leggi discrete ¦ Variance and the main discrete distributions
 sottotitolo: Contare i successi, aspettare il primo, contare gli arrivi ¦ Counting successes, waiting for the first, counting arrivals
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -261,9 +261,9 @@ In cento minuti le chiamate hanno media $4$ e varianza $12$. Che cosa suggerisce
 - Molte occasioni rare portano alla legge di Poisson, con varianza uguale alla media.
 @ Many rare occasions lead to the Poisson distribution, with variance equal to the mean.
 :::
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
-@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
-**Dopo questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
-@ **After this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1).
+@ **Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1).
+**Dopo questa lezione**: [Scelta del modello probabilistico](unit:variabili-discrete-3).
+@ **After this lesson**: [Choice of the probability model](unit:variabili-discrete-3).
 **Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili discrete; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, i capitoli 3 e 4.
 @ **Further reading**: S. Ross, *A First Course in Probability*, the chapter on discrete variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapters 3 and 4.

@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-3
-titolo: When the phase falls between two places
+titolo: Precision of the estimate
 sottotitolo: The readings gather around the true value, and a few extra qubits are enough to trust them
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -271,8 +271,8 @@ You go from $t$ to $t+1$ controls. How does the probability of falling in one of
 - The median of several short readings costs less than one long reading.
 :::
 
-**Before this lesson**: [Binary digits of a phase](unit:stima-di-fase-2); [Periods, shifts, sums](unit:trasformata-di-fourier-quantistica-4).
+**Before this lesson**: [The phase estimation algorithm](unit:stima-di-fase-2); [Periods, shifts, addition](unit:trasformata-di-fourier-quantistica-4).
 
-**After this lesson**: [Energies, clocks, counts](unit:stima-di-fase-4).
+**After this lesson**: [Energy spectra and quantum counting](unit:stima-di-fase-4).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.2.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998; R. Babbush and others, “Encoding electronic spectra in quantum circuits with linear T complexity”, 2018.

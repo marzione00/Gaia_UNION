@@ -1,6 +1,6 @@
 unit: spazi-complessi-e-prodotto-tensoriale-2
-titolo: Angoli e unioni negli spazi complessi ¦ Angles and unions in complex spaces
-sottotitolo: Prodotto hermitiano, matrici unitarie, prodotto tensoriale di matrici ¦ Hermitian product, unitary matrices, tensor product of matrices
+titolo: Prodotto hermitiano e matrici unitarie ¦ Hermitian product and unitary matrices
+sottotitolo: Angoli negli spazi complessi, e azioni separate su due sistemi ¦ Angles in complex spaces, and separate actions on two systems
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -264,9 +264,9 @@ Sulla diagonale di una matrice compare $2+i$. Può essere hermitiana?
 - Alcune unitarie collegano i due sistemi e sfuggono alla forma $A\otimes B$.
 @ Some unitary matrices link the two systems and escape the form $A\otimes B$.
 :::
-**Prima di questa lezione**: [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1) e [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
-@ **Before this lesson**: [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1) and [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
-**Dopo questa lezione**: [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
-@ **After this lesson**: [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Prima di questa lezione**: [Numeri complessi e prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1) e [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+@ **Before this lesson**: [Complex numbers and the tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1) and [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Dopo questa lezione**: [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
+@ **After this lesson**: [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 **Per approfondire**: P. Halmos, *Finite-Dimensional Vector Spaces*, le sezioni sui prodotti tensoriali; S. Axler, *Linear Algebra Done Right*, il capitolo sugli operatori autoaggiunti.
 @ **Further reading**: P. Halmos, *Finite-Dimensional Vector Spaces*, the sections on tensor products; S. Axler, *Linear Algebra Done Right*, the chapter on self-adjoint operators.

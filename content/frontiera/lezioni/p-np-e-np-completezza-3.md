@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-3
-titolo: Dal 3-SAT ai grafi
+titolo: Teorema di Cook e Levin
 sottotitolo: Un disegno di triangoli che pensa come una formula, e il primo problema a cui si riducono tutti gli altri
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Un collega riduce il suo problema di orari a SAT in tempo polinomiale. Che cosa 
 - Con due letterali per clausola il problema è facile, con tre è difficile quanto tutto NP.
 :::
 
-**Prima di questa lezione**: [Riduzioni veloci](unit:p-np-e-np-completezza-2), [Circuiti, programmi, rompicapi](unit:logica-4), [Un nastro e una tabella](unit:macchine-di-turing-1).
+**Prima di questa lezione**: [Riduzioni polinomiali](unit:p-np-e-np-completezza-2), [Circuiti, vincoli e soddisfacibilità](unit:logica-4), [Definizione di macchina di Turing](unit:macchine-di-turing-1).
 
-**Dopo questa lezione**: [Vivere con i problemi difficili](unit:p-np-e-np-completezza-4).
+**Dopo questa lezione**: [Strategie per problemi intrattabili](unit:p-np-e-np-completezza-4).
 
 **Per approfondire**: S. A. Cook, *The Complexity of Theorem-Proving Procedures*, 1971; L. A. Levin, *Universal Search Problems*, 1973.

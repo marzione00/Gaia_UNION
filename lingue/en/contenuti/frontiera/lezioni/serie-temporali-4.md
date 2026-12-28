@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-4
-titolo: Imaginary correlations
+titolo: Spurious correlations
 sottotitolo: Two wandering series almost always find something in common
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Between $1866$ and $1911$, in England and Wales, the share of marriages celebrated in the Church of England and the mortality rate had a correlation of $0.95$. Forty-six years of data, an almost perfect link. To live longer is it better to marry elsewhere?
 :::
 
-The example is by George Udny Yule, who in $1926$ presented it to his colleagues with a question: why do we sometimes get absurd correlations between time series? “Both have fallen” is half of the answer. The other half is more surprising: even series without any trend, born of different dice, continually show strong correlations, provided each remembers its own past.
+The example is by George Udny Yule, who in $1926$ presented it to his colleagues with a question: why do we sometimes get absurd correlations between time series? “Both have fallen” is half of the answer. The other half is more surprising: even series without any trend, born of different dice, continually show strong correlations, provided each remembers its own past. Today they are called **spurious correlations**.
 
 ## The idea in words {#idea}
 
@@ -245,6 +245,6 @@ How is the correlation $0.95$ between church weddings and mortality explained?
 - Two series can also wander together, tied by a stationary distance.
 :::
 
-**Before this lesson**: [Predicting the next value](unit:serie-temporali-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Before this lesson**: [Forecasting and exponential smoothing](unit:serie-temporali-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
 **Further reading**: G. U. Yule, “Why Do We Sometimes Get Nonsense-Correlations between Time-Series?”, *Journal of the Royal Statistical Society*, 1926; C. W. J. Granger and P. Newbold, “Spurious Regressions in Econometrics”, *Journal of Econometrics*, 1974.

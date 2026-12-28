@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-1
-titolo: Una mappa di cause e indizi
+titolo: Struttura di una rete bayesiana
 sottotitolo: Poche frecce e poche tabelle per ragionare su molte cose incerte
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Perché una rete può descrivere quaranta variabili con poche centinaia di numer
 - Osservato un effetto, una causa trovata toglie forza alle altre.
 :::
 
-**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3); [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+**Prima di questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3); [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
 
-**Dopo questa lezione**: [Chi sa qualcosa di chi](unit:reti-bayesiane-2).
+**Dopo questa lezione**: [Cammini aperti e indipendenza](unit:reti-bayesiane-2).
 
 **Per approfondire**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.

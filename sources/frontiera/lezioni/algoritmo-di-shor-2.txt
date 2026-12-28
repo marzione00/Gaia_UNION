@@ -1,5 +1,5 @@
 unit: algoritmo-di-shor-2
-titolo: Il periodo in uno stato ¦ The period in a state
+titolo: Preparazione dello stato periodico ¦ Preparation of the periodic state
 sottotitolo: Due registri, una lettura che lascia un pettine, e la trasformata che lo ascolta ¦ Two registers, a reading that leaves a comb, and the transform that listens to it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -289,9 +289,9 @@ In due esecuzioni il secondo registro dà valori diversi, e il primo dà $85$ e 
 - La velocità viene dalle costanti $a^{2^k}$, calcolate prima: le porte crescono come il cubo dei bit.
 @ The speed comes from the constants $a^{2^k}$, computed beforehand: the gates grow as the cube of the bits.
 :::
-**Prima di questa lezione**: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1); [Cifre binarie di una fase](unit:stima-di-fase-2).
-@ **Before this lesson**: [Factoring by looking for a period](unit:algoritmo-di-shor-1); [Binary digits of a phase](unit:stima-di-fase-2).
-**Dopo questa lezione**: [Dalla lettura al periodo](unit:algoritmo-di-shor-3).
-@ **After this lesson**: [From the reading to the period](unit:algoritmo-di-shor-3).
+**Prima di questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1); [Algoritmo di stima di fase](unit:stima-di-fase-2).
+@ **Before this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1); [The phase estimation algorithm](unit:stima-di-fase-2).
+**Dopo questa lezione**: [Frazioni continue ed estrazione del periodo](unit:algoritmo-di-shor-3).
+@ **After this lesson**: [Continued fractions and period extraction](unit:algoritmo-di-shor-3).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.4, 3.7 e 3.8; S. Beauregard, «Circuit for Shor's algorithm using 2n+3 qubits», 2003.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.4, 3.7 and 3.8; S. Beauregard, “Circuit for Shor's algorithm using 2n+3 qubits”, 2003.

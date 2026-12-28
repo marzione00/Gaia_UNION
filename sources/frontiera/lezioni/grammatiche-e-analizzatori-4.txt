@@ -1,5 +1,5 @@
 unit: grammatiche-e-analizzatori-4
-titolo: Una pila, e i suoi confini ¦ A stack, and its boundaries
+titolo: Automi a pila e lemma di iterazione ¦ Pushdown automata and the pumping lemma
 sottotitolo: La macchina che riconosce le grammatiche, un algoritmo che le legge tutte, e tre cose da contare che sono troppe ¦ The machine that recognises grammars, an algorithm that reads them all, and three things to count that are too many
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -287,9 +287,9 @@ Nel lemma di iterazione i due pezzi $v$ e $y$ si ripetono insieme. Da dove viene
 - Oltre le grammatiche libere dal contesto c'è una scala che finisce nelle macchine di Turing.
 @ Beyond context-free grammars there is a ladder that ends in Turing machines.
 :::
-**Prima di questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3), [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
-@ **Before this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3), [Remembering subproblems](unit:progettazione-di-algoritmi-2).
-**Dopo questa lezione**: [Un nastro e una tabella](unit:macchine-di-turing-1).
-@ **After this lesson**: [A tape and a table](unit:macchine-di-turing-1).
+**Prima di questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3), [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
+@ **Before this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3), [Dynamic programming](unit:progettazione-di-algoritmi-2).
+**Dopo questa lezione**: [Definizione di macchina di Turing](unit:macchine-di-turing-1).
+@ **After this lesson**: [Definition of a Turing machine](unit:macchine-di-turing-1).
 **Per approfondire**: J. E. Hopcroft, R. Motwani, J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*, capitoli 6 e 7.
 @ **Further reading**: J. E. Hopcroft, R. Motwani, J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*, chapters 6 and 7.

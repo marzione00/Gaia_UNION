@@ -1,6 +1,6 @@
 ---
 unit: regressione-3
-titolo: Più cause insieme
+titolo: Regressione multipla
 sottotitolo: Che cosa vuol dire «a parità del resto», e quando si può dire
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Si studia se un corso migliora i voti finali. Quale colonna conviene lasciare fu
 - Quali colonne mettere lo decide la conoscenza del fenomeno.
 :::
 
-**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
-**Dopo questa lezione**: [Controllare un modello](unit:regressione-4).
+**Dopo questa lezione**: [Diagnostica del modello](unit:regressione-4).
 
 **Per approfondire**: G. U. Yule, «An Investigation into the Causes of Changes in Pauperism in England», *Journal of the Royal Statistical Society*, 1899; D. A. Freedman, *Statistical Models: Theory and Practice*, i capitoli 1 e 6.

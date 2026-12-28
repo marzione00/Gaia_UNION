@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-3
-titolo: Finding an antiderivative
+titolo: Determination of antiderivatives
 sottotitolo: Reading the rules of differentiation backwards, and knowing when to stop
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ We need $\int_0^1\cos(x^2)\,dx$. What is it best to do?
 - An antiderivative is checked by differentiating it; if there is none, numerical calculation is enough.
 :::
 
-**Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Before this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
 
-**After this lesson**: [Endless areas](unit:integrali-propri-e-impropri-4).
+**After this lesson**: [Improper integrals](unit:integrali-propri-e-impropri-4).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 19; P. J. Nahin, *Inside Interesting Integrals*.

@@ -1,6 +1,6 @@
 unit: teoremi-limite-2
-titolo: Due teoremi e le loro ipotesi ¦ Two theorems and their assumptions
-sottotitolo: Che cosa affermano la legge dei grandi numeri e il teorema del limite centrale, e quando tacciono ¦ What the law of large numbers and the central limit theorem state, and when they are silent
+titolo: Legge dei grandi numeri e limite centrale ¦ The law of large numbers and the central limit
+sottotitolo: Che cosa affermano, sotto quali ipotesi, e quando tacciono ¦ What they state, under which assumptions, and when they are silent
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -260,9 +260,9 @@ Per una legge sconosciuta si vuole una garanzia sulla probabilità di allontanar
 - La velocità dipende dall'asimmetria di partenza, e le code sono le ultime ad adeguarsi.
 @ The speed depends on the starting asymmetry, and the tails are the last to conform.
 :::
-**Prima di questa lezione**: [La media che si ferma](unit:teoremi-limite-1).
-@ **Before this lesson**: [The mean that settles](unit:teoremi-limite-1).
-**Dopo questa lezione**: [Quanti dati servono](unit:teoremi-limite-3).
-@ **After this lesson**: [How much data is needed](unit:teoremi-limite-3).
+**Prima di questa lezione**: [Stabilità della media campionaria](unit:teoremi-limite-1).
+@ **Before this lesson**: [Stability of the sample mean](unit:teoremi-limite-1).
+**Dopo questa lezione**: [Numerosità del campione](unit:teoremi-limite-3).
+@ **After this lesson**: [Sample size](unit:teoremi-limite-3).
 **Per approfondire**: G. Grimmett e D. Stirzaker, *Probability and Random Processes*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, i capitoli VII e X.
 @ **Further reading**: G. Grimmett and D. Stirzaker, *Probability and Random Processes*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapters VII and X.

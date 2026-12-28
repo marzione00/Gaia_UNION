@@ -1,6 +1,6 @@
 ---
 unit: stima-3
-titolo: Il valore più credibile
+titolo: Stima di massima verosimiglianza
 sottotitolo: Cercare il massimo della verosimiglianza e leggere quanto è appuntito
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -244,6 +244,6 @@ La stima di massima verosimiglianza di un'area è $\hat A=49$ metri quadri. Qual
 
 **Prima di questa lezione**: [Distorsione, varianza, verosimiglianza](unit:stima-2).
 
-**Dopo questa lezione**: [Stime al lavoro](unit:stima-4).
+**Dopo questa lezione**: [Stima bayesiana e limite di Cramér e Rao](unit:stima-4).
 
 **Per approfondire**: M. Mangel e F. J. Samaniego, «Abraham Wald's Work on Aircraft Survivability», *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, i capitoli 2 e 11.

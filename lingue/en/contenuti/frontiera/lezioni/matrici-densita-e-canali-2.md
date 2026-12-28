@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-2
-titolo: Half of a pair
+titolo: Partial trace and reduced states
 sottotitolo: One can know everything about a state, and nothing about its parts
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -281,8 +281,8 @@ A qubit that should be in $\ket+$ has density matrix $\tfrac12I$. Which explanat
 - A mixture can always be read as a bond with something left out of the account.
 :::
 
-**Before this lesson**: [When a piece of news is missing](unit:matrici-densita-e-canali-1); [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**Before this lesson**: [Mixed states and the density matrix](unit:matrici-densita-e-canali-1); [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
 
-**After this lesson**: [Noise has a shape](unit:matrici-densita-e-canali-3).
+**After this lesson**: [Quantum channels](unit:matrici-densita-e-canali-3).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 2.4.3 and 2.5; D. N. Page, “Average entropy of a subsystem”, 1993; N. D. Mermin, *Quantum Computer Science*, chapter 1.

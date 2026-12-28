@@ -1,5 +1,5 @@
 unit: spazio-casualita-e-bqp-3
-titolo: La mappa delle classi ¦ The map of the classes
+titolo: Gerarchia delle classi di complessità ¦ The hierarchy of complexity classes
 sottotitolo: Quali confini fra i problemi sono dimostrati, quali soltanto sospettati, e il trucco per tracciarne uno ¦ Which borders between problems are proved, which only suspected, and the trick for tracing one
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -301,9 +301,9 @@ Perché il metodo di Savitch usa poca memoria?
 - La diagonale da sola è incapace di separare P da NP.
 @ The diagonal on its own is unable to separate P from NP.
 :::
-**Prima di questa lezione**: [Tirare una moneta](unit:spazio-casualita-e-bqp-2), [La diagonale](unit:indecidibilita-e-riduzioni-2).
-@ **Before this lesson**: [Tossing a coin](unit:spazio-casualita-e-bqp-2), [The diagonal](unit:indecidibilita-e-riduzioni-2).
-**Dopo questa lezione**: [Sommare ampiezze](unit:spazio-casualita-e-bqp-4).
-@ **After this lesson**: [Adding amplitudes](unit:spazio-casualita-e-bqp-4).
+**Prima di questa lezione**: [Algoritmi probabilistici e classe BPP](unit:spazio-casualita-e-bqp-2), [Argomento diagonale e incompletezza](unit:indecidibilita-e-riduzioni-2).
+@ **Before this lesson**: [Probabilistic algorithms and the class BPP](unit:spazio-casualita-e-bqp-2), [The diagonal argument and incompleteness](unit:indecidibilita-e-riduzioni-2).
+**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4).
+@ **After this lesson**: [The class BQP](unit:spazio-casualita-e-bqp-4).
 **Per approfondire**: J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965; W. J. Savitch, *Relationships between Nondeterministic and Deterministic Tape Complexities*, 1970.
 @ **Further reading**: J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965; W. J. Savitch, *Relationships between Nondeterministic and Deterministic Tape Complexities*, 1970.

@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-2
-titolo: How large the remainder is
+titolo: The Lagrange remainder
 sottotitolo: Knowing how wrong we are without knowing the true value
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Someone finds the ceiling $0.5$ for an error that is really $0.001$. What can be
 - Sine, cosine and exponential are the sum of their series everywhere.
 :::
 
-**Before this lesson**: [Copying a function with a polynomial](unit:formula-di-taylor-1).
+**Before this lesson**: [The Taylor polynomial](unit:formula-di-taylor-1).
 
-**After this lesson**: [Calculating with expansions](unit:formula-di-taylor-3).
+**After this lesson**: [Calculation with expansions](unit:formula-di-taylor-3).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 20; D. Swade, *The Difference Engine*.

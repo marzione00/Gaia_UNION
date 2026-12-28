@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-2
-titolo: The table of variance
+titolo: The analysis of variance table and the F distribution
 sottotitolo: Reading a table, knowing the F law, knowing when to trust it
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -238,7 +238,7 @@ A group of four observations is much more spread than the other two, of thirty. 
 - The danger lies in small, widely spread groups.
 :::
 
-**Before this lesson**: [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**Before this lesson**: [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
 
 **After this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3).
 

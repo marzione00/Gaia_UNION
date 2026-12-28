@@ -1,5 +1,5 @@
 unit: ottimizzazione-libera-e-vincolata-1
-titolo: Il punto più basso ¦ The lowest point
+titolo: Minimi e punti critici ¦ Minima and critical points
 sottotitolo: Conche, selle e valli strette: come cercare un minimo quando le variabili sono molte ¦ Bowls, saddles and narrow valleys: how to look for a minimum when the variables are many
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -270,9 +270,9 @@ $f$ è liscia su un disco chiuso. I candidati al minimo globale sono:
 - La valle raggiunta dipende dalla partenza.
 @ The valley reached depends on the start.
 :::
-**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
-@ **Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
-**Dopo questa lezione**: [Riconoscere un minimo](unit:ottimizzazione-libera-e-vincolata-2).
-@ **After this lesson**: [Recognising a minimum](unit:ottimizzazione-libera-e-vincolata-2).
+**Prima di questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Condizioni sufficienti e convessità](unit:ottimizzazione-libera-e-vincolata-2).
+@ **After this lesson**: [Sufficient conditions and convexity](unit:ottimizzazione-libera-e-vincolata-2).
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, il capitolo 9; I. Goodfellow, Y. Bengio e A. Courville, *Deep Learning*, il capitolo 4.
 @ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapter 9; I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, chapter 4.

@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-2
-titolo: Matrici che contengono domande
+titolo: Matrici associate alle grandezze
 sottotitolo: Una base e i suoi valori, scritti in una tabella sola
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -282,8 +282,8 @@ Vuoi soltanto la media di una grandezza su uno stato noto, con una matrice $1000
 - $A\ket\psi$ è un conto, la misura è una proiezione.
 :::
 
-**Prima di questa lezione**: [Numeri scritti sullo strumento](unit:osservabili-e-autovalori-1); [L'equazione che trova gli autovalori](unit:autovalori-2); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Prima di questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1); [Polinomio caratteristico e autospazi](unit:autovalori-2); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**Dopo questa lezione**: [Domande che si disturbano](unit:osservabili-e-autovalori-3).
+**Dopo questa lezione**: [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.1 e 2.2; J. J. Sakurai, *Meccanica quantistica moderna*, capitolo 1; W. Heisenberg, *Fisica e oltre*.

@@ -1,5 +1,5 @@
 unit: matrici-densita-e-canali-4
-titolo: Quanto dura un qubit ¦ How long a qubit lasts
+titolo: Rilassamento e decoerenza ¦ Relaxation and decoherence
 sottotitolo: Due tempi, uno per l'energia e uno per il segno, e un impulso che ne fa recuperare uno ¦ Two times, one for the energy and one for the sign, and a pulse that recovers one of them
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -58,8 +58,8 @@ Una caduta con probabilità piccola $\gamma$ a ogni istante, ripetuta senza sost
 @ A decay with small probability $\gamma$ at each instant, repeated without pause, gives an exponential decay. The same holds for the reversals of the sign. The point $(x,y,z)$ of the state follows
 = $$x(t)=x\,e^{-t/T_2},\qquad y(t)=y\,e^{-t/T_2},\qquad z(t)=1-(1-z)\,e^{-t/T_1}.$$
 ::: definizione I due tempi ¦ The two times
-$T_1$ è il tempo di **rilassamento**: quanto dura l'energia di $\ket1$ prima di finire nell'ambiente. $T_2$ è il tempo di **coerenza**: quanto dura l'accordo fra $\ket0$ e $\ket1$ in una sovrapposizione.
-@ $T_1$ is the **relaxation** time: how long the energy of $\ket1$ lasts before ending up in the environment. $T_2$ is the **coherence** time: how long the agreement between $\ket0$ and $\ket1$ lasts in a superposition.
+$T_1$ è il tempo di **rilassamento**: quanto dura l'energia di $\ket1$ prima di finire nell'ambiente. $T_2$ è il tempo di **coerenza**: quanto dura l'accordo fra $\ket0$ e $\ket1$ in una sovrapposizione. La perdita di quest'accordo si chiama **decoerenza**.
+@ $T_1$ is the **relaxation** time: how long the energy of $\ket1$ lasts before ending up in the environment. $T_2$ is the **coherence** time: how long the agreement between $\ket0$ and $\ket1$ lasts in a superposition. The loss of this agreement is called **decoherence**.
 :::
 Dopo un tempo $T$ resta il $37\%$, dopo $3T$ il $5\%$. (La formula di $z$ suppone un ambiente freddo, che porta ogni cosa in $\ket0$.)
 @ After a time $T$ $37\%$ remains, after $3T$ $5\%$. (The formula for $z$ assumes a cold environment, which takes everything to $\ket0$.)
@@ -304,9 +304,9 @@ Due macchine hanno gli stessi $T_1$ e $T_2$. Nella prima le porte durano $20$ na
 - Un'attesa $t$ costa $\tfrac t{6T_1}+\tfrac t{3T_2}$ di fedeltà: conta il rapporto fra durata delle porte e coerenza.
 @ A wait $t$ costs $\tfrac t{6T_1}+\tfrac t{3T_2}$ of fidelity: what counts is the ratio of gate duration to coherence.
 :::
-**Prima di questa lezione**: [Il rumore ha una forma](unit:matrici-densita-e-canali-3); [Dalla fase alla misura](unit:qubit-4).
-@ **Before this lesson**: [Noise has a shape](unit:matrici-densita-e-canali-3); [From phase to measurement](unit:qubit-4).
-**Dopo questa lezione**: [Due livelli in un mondo caldo](unit:piattaforme-fisiche-1).
-@ **After this lesson**: [Two levels in a warm world](unit:piattaforme-fisiche-1).
+**Prima di questa lezione**: [Canali quantistici](unit:matrici-densita-e-canali-3); [Interferometria di fase](unit:qubit-4).
+@ **Before this lesson**: [Quantum channels](unit:matrici-densita-e-canali-3); [Phase interferometry](unit:qubit-4).
+**Dopo questa lezione**: [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1).
+@ **After this lesson**: [Temperature and state preparation](unit:piattaforme-fisiche-1).
 **Per approfondire**: E. L. Hahn, «Spin echoes», 1950; P. Krantz e altri, «A quantum engineer's guide to superconducting qubits», 2019; M. P. Bland e altri, «Millisecond lifetimes and coherence times in 2D transmon qubits», 2025; H. J. Manetsch e altri, «A tweezer array with 6100 highly coherent atomic qubits», 2025.
 @ **Further reading**: E. L. Hahn, “Spin echoes”, 1950; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019; M. P. Bland and others, “Millisecond lifetimes and coherence times in 2D transmon qubits”, 2025; H. J. Manetsch and others, “A tweezer array with 6100 highly coherent atomic qubits”, 2025.

@@ -231,8 +231,8 @@ Perché nel punto di massimo $A\vect{q}_1$ è parallelo a $\vect{q}_1$?
 - Senza simmetria tutto questo può mancare.
 :::
 
-**Prima di questa lezione**: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1) e [Diagonalizzare, passo per passo](unit:autovalori-3).
+**Prima di questa lezione**: [Forme quadratiche in due variabili](unit:teorema-spettrale-e-forme-quadratiche-1) e [Procedimento di diagonalizzazione](unit:autovalori-3).
 
-**Dopo questa lezione**: [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3), con il procedimento completo e le coniche.
+**Dopo questa lezione**: [Assi principali, inerzia, criterio di Sylvester](unit:teorema-spettrale-e-forme-quadratiche-3), con il procedimento completo e le coniche.
 
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sul teorema spettrale; P. Halmos, *Finite-Dimensional Vector Spaces*.

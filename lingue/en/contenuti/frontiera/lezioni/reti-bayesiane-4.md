@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-4
-titolo: Hidden sequences and interventions
+titolo: Hidden Markov models and causal interventions
 sottotitolo: The same map in time, and the difference between seeing and doing
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -275,6 +275,6 @@ You know age, severity, and the blood pressure measured **after** the treatment.
 - With the causal map and the right variables we calculate the effect of an action never performed.
 :::
 
-**Before this lesson**: [Calculating an answer](unit:reti-bayesiane-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Before this lesson**: [Exact calculation and random sampling](unit:reti-bayesiane-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
 **Further reading**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, “A Tutorial on Hidden Markov Models”, *Proceedings of the IEEE*, 1989.

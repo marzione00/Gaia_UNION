@@ -257,8 +257,8 @@ On a set with $12$ elements there is an equivalence, and one class has $5$ eleme
 - More objects than drawers: in one there are at least two.
 :::
 
-**Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1).
+**Before this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1).
 
-**After this lesson**: [How many infinities](unit:insiemi-e-relazioni-3), [Clock arithmetic](unit:aritmetica-modulare-1).
+**After this lesson**: [Cardinality of infinite sets](unit:insiemi-e-relazioni-3), [Arithmetic of residue classes](unit:aritmetica-modulare-1).
 
 **Further reading**: P. Halmos, *Naive Set Theory*, sections 6 to 8; K. Rosen, *Discrete Mathematics and Its Applications*.

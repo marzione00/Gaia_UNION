@@ -1,5 +1,5 @@
 unit: fondamenti-di-programmazione-3
-titolo: Spezzare un problema ¦ Breaking up a problem
+titolo: Funzioni e scomposizione dei problemi ¦ Functions and problem decomposition
 sottotitolo: Funzioni con un compito solo, nomi che indicano oggetti, e una caccia agli errori che si dimezza a ogni passo ¦ Functions with a single task, names that point to objects, and a hunt for mistakes that is halved at every step
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,9 +271,9 @@ Quale descrizione indica un pezzo tagliato bene?
 - Un errore si cerca dimezzando fra un punto giusto e uno sbagliato.
 @ A mistake is looked for by halving between a right point and a wrong one.
 :::
-**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2). Sotto il cofano, una chiamata è spiegata in [Chiamare una funzione](unit:istruzioni-e-assembly-3).
-@ **Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2). Under the bonnet, a call is explained in [Calling a function](unit:istruzioni-e-assembly-3).
-**Dopo questa lezione**: [Programmi che leggono il mondo](unit:fondamenti-di-programmazione-4), [Una funzione che chiama sé stessa](unit:ricorsione-1).
-@ **After this lesson**: [Programs that read the world](unit:fondamenti-di-programmazione-4), [A function that calls itself](unit:ricorsione-1).
+**Prima di questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Sotto il cofano, una chiamata è spiegata in [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
+@ **Before this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). Under the bonnet, a call is explained in [The stack and calling conventions](unit:istruzioni-e-assembly-3).
+**Dopo questa lezione**: [Interpretazione e convalida dei dati](unit:fondamenti-di-programmazione-4), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
+@ **After this lesson**: [Parsing and validation of data](unit:fondamenti-di-programmazione-4), [Recursive definition of a function](unit:ricorsione-1).
 **Per approfondire**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; H. Abelson e G. J. Sussman, *Structure and Interpretation of Computer Programs*, primo capitolo.
 @ **Further reading**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; H. Abelson and G. J. Sussman, *Structure and Interpretation of Computer Programs*, first chapter.

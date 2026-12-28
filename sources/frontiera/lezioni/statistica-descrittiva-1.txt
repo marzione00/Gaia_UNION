@@ -1,5 +1,5 @@
 unit: statistica-descrittiva-1
-titolo: Un mucchio di numeri ¦ A heap of numbers
+titolo: Indici di posizione e di dispersione ¦ Measures of location and spread
 sottotitolo: Media, mediana e dispersione: che cosa resta di molti dati ¦ Mean, median and spread: what remains of many data
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -266,9 +266,9 @@ Vuoi informare chi entra in un ufficio in cui le attese sono spesso brevi e a vo
 - Per unire gruppi diversi si pesano le medie con le numerosità.
 @ To join different groups we weight the means with the sizes.
 :::
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1), per il valore atteso di una variabile; [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), dove la media è una proiezione.
-@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1), for the expected value of a variable; [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), where the mean is a projection.
-**Dopo questa lezione**: [Quantili, scarti, forme](unit:statistica-descrittiva-2).
-@ **After this lesson**: [Quantiles, deviations, shapes](unit:statistica-descrittiva-2).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1), per il valore atteso di una variabile; [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1), dove la media è una proiezione.
+@ **Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1), for the expected value of a variable; [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1), where the mean is a projection.
+**Dopo questa lezione**: [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2).
+@ **After this lesson**: [Quantiles, deviations, skewness](unit:statistica-descrittiva-2).
 **Per approfondire**: D. Spiegelhalter, *L'arte della statistica*, i primi due capitoli; D. Freedman, R. Pisani e R. Purves, *Statistica*, i capitoli su media e deviazione standard.
 @ **Further reading**: D. Spiegelhalter, *The Art of Statistics*, the first two chapters; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapters on mean and standard deviation.

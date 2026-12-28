@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-3
-titolo: Atomi, ioni e un laser
+titolo: Ioni intrappolati e atomi neutri
 sottotitolo: Qubit identici per natura, e due modi di farli parlare fra loro
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -279,8 +279,8 @@ Aumenti $\Omega$ di $64$ volte per avere porte più veloci. Che cosa succede al 
 - Si possono spostare: ogni coppia può incontrarsi, al prezzo del tempo.
 :::
 
-**Prima di questa lezione**: [Un atomo fatto di metallo](unit:piattaforme-fisiche-2); [Chi comanda chi](unit:porte-a-piu-qubit-2).
+**Prima di questa lezione**: [Il qubit transmon](unit:piattaforme-fisiche-2); [Rinculo di fase](unit:porte-a-piu-qubit-2).
 
-**Dopo questa lezione**: [Leggere un annuncio](unit:piattaforme-fisiche-4).
+**Dopo questa lezione**: [Metriche di prestazione](unit:piattaforme-fisiche-4).
 
 **Per approfondire**: J. I. Cirac, P. Zoller, «Quantum computations with cold trapped ions», 1995; D. Jaksch e altri, «Fast quantum gates for neutral atoms», 2000; M. Saffman, T. G. Walker, K. Mølmer, «Quantum information with Rydberg atoms», 2010; A. Ransford e altri, «A 98-qubit trapped-ion quantum computer with all-to-all connectivity», 2026; S. J. Evered e altri, «High-fidelity entangling gates and nonlocal circuits with neutral atoms», 2026.

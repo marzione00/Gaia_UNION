@@ -1,6 +1,6 @@
 ---
 unit: porte-a-piu-qubit-2
-titolo: Chi comanda chi
+titolo: Rinculo di fase
 sottotitolo: Il segno che torna indietro, e le porte controllate viste da un'altra base
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ Perché nel disegno della CZ si mettono spesso due pallini uguali, uno per filo?
 - La fase comune di una porta diventa visibile quando la porta è controllata.
 :::
 
-**Prima di questa lezione**: [Una porta che decide](unit:porte-a-piu-qubit-1); [Un asse e un angolo](unit:porte-a-un-qubit-2); [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Prima di questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1); [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2); [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**Dopo questa lezione**: [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.4 e 2.2; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998.

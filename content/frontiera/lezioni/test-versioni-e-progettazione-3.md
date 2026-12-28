@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-3
-titolo: La storia di un progetto
+titolo: Controllo di versione
 sottotitolo: Fotografie legate una all'altra, due strade che si riuniscono, e un nome che cambia se cambia un solo carattere
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Qualcuno cambia una virgola nella prima di cento versioni. Quanti nomi cambiano?
 - Il nome di una versione è un'impronta di tutto il suo passato.
 :::
 
-**Prima di questa lezione**: [Prove che si scrivono da sole](unit:test-versioni-e-progettazione-2), [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
+**Prima di questa lezione**: [Test basati su proprietà](unit:test-versioni-e-progettazione-2), [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
 
-**Dopo questa lezione**: [Parti che si possono cambiare](unit:test-versioni-e-progettazione-4).
+**Dopo questa lezione**: [Coesione, accoppiamento, dipendenze](unit:test-versioni-e-progettazione-4).
 
 **Per approfondire**: S. Chacon, B. Straub, *Pro Git*, 2014; S. Khanna, K. Kunal, B. C. Pierce, *A Formal Investigation of Diff3*, 2007.

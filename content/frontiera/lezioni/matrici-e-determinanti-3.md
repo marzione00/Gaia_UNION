@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-3
-titolo: Calcolare un determinante e un'inversa
+titolo: Calcolo di determinanti e inverse
 sottotitolo: Sviluppo di Laplace, eliminazione, Gauss-Jordan e regola di Cramer
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -292,8 +292,8 @@ Riducendo $(A\mid I)$ a sinistra compare una riga di zeri. Che cosa significa?
 - Ogni risultato si controlla: $AA^{-1}=I$, oppure il determinante in due modi.
 :::
 
-**Prima di questa lezione**: [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2) e [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
 
-**Dopo questa lezione**: [Aree, orientamento e messaggi cifrati](unit:matrici-e-determinanti-4).
+**Dopo questa lezione**: [Aree, orientamento e cifrario di Hill](unit:matrici-e-determinanti-4).
 
 **Per approfondire**: G. Golub e C. Van Loan, *Matrix Computations*, sul costo dei procedimenti; C. Meyer, *Matrix Analysis and Applied Linear Algebra*, il capitolo sui determinanti.

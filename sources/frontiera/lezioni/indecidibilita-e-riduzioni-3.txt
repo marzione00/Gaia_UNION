@@ -1,5 +1,5 @@
 unit: indecidibilita-e-riduzioni-3
-titolo: Trasportare un'impossibilità ¦ Transporting an impossibility
+titolo: Riduzioni e teorema di Rice ¦ Reductions and Rice's theorem
 sottotitolo: Se sapessi risolvere questo, saprei risolvere anche quello: il ragionamento che collega fra loro i problemi impossibili ¦ If I could solve this, I could solve that too: the argument that links impossible problems together
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -290,9 +290,9 @@ Un programma prova tutte le file fino a cento tessere e non trova soluzioni. Che
 - Anche problemi senza programmi, come le tessere o le grammatiche ambigue, cadono con lo stesso metodo.
 @ Problems without programs too, such as the tiles or ambiguous grammars, fall with the same method.
 :::
-**Prima di questa lezione**: [La diagonale](unit:indecidibilita-e-riduzioni-2), [Due alberi, due significati](unit:grammatiche-e-analizzatori-2).
-@ **Before this lesson**: [The diagonal](unit:indecidibilita-e-riduzioni-2), [Two trees, two meanings](unit:grammatiche-e-analizzatori-2).
-**Dopo questa lezione**: [Convivere con l'impossibile](unit:indecidibilita-e-riduzioni-4), [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
-@ **After this lesson**: [Living with the impossible](unit:indecidibilita-e-riduzioni-4), [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
+**Prima di questa lezione**: [Argomento diagonale e incompletezza](unit:indecidibilita-e-riduzioni-2), [Ambiguità delle grammatiche](unit:grammatiche-e-analizzatori-2).
+@ **Before this lesson**: [The diagonal argument and incompleteness](unit:indecidibilita-e-riduzioni-2), [Ambiguity of grammars](unit:grammatiche-e-analizzatori-2).
+**Dopo questa lezione**: [Correttezza e completezza degli analizzatori](unit:indecidibilita-e-riduzioni-4), [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3).
+@ **After this lesson**: [Soundness and completeness of analysers](unit:indecidibilita-e-riduzioni-4), [The Cook-Levin theorem](unit:p-np-e-np-completezza-3).
 **Per approfondire**: E. L. Post, *A Variant of a Recursively Unsolvable Problem*, 1946; M. Sipser, *Introduction to the Theory of Computation*, capitolo 5.
 @ **Further reading**: E. L. Post, *A Variant of a Recursively Unsolvable Problem*, 1946; M. Sipser, *Introduction to the Theory of Computation*, chapter 5.

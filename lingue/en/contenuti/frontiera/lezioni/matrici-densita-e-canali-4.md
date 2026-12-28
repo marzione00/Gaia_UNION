@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-4
-titolo: How long a qubit lasts
+titolo: Relaxation and decoherence
 sottotitolo: Two times, one for the energy and one for the sign, and a pulse that recovers one of them
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -56,7 +56,7 @@ A decay with small probability $\gamma$ at each instant, repeated without pause,
 $$x(t)=x\,e^{-t/T_2},\qquad y(t)=y\,e^{-t/T_2},\qquad z(t)=1-(1-z)\,e^{-t/T_1}.$$
 
 ::: definizione The two times
-$T_1$ is the **relaxation** time: how long the energy of $\ket1$ lasts before ending up in the environment. $T_2$ is the **coherence** time: how long the agreement between $\ket0$ and $\ket1$ lasts in a superposition.
+$T_1$ is the **relaxation** time: how long the energy of $\ket1$ lasts before ending up in the environment. $T_2$ is the **coherence** time: how long the agreement between $\ket0$ and $\ket1$ lasts in a superposition. The loss of this agreement is called **decoherence**.
 :::
 
 After a time $T$ $37\%$ remains, after $3T$ $5\%$. (The formula for $z$ assumes a cold environment, which takes everything to $\ket0$.)
@@ -278,8 +278,8 @@ Two machines have the same $T_1$ and $T_2$. In the first the gates last $20$ nan
 - A wait $t$ costs $\tfrac t{6T_1}+\tfrac t{3T_2}$ of fidelity: what counts is the ratio of gate duration to coherence.
 :::
 
-**Before this lesson**: [Noise has a shape](unit:matrici-densita-e-canali-3); [From phase to measurement](unit:qubit-4).
+**Before this lesson**: [Quantum channels](unit:matrici-densita-e-canali-3); [Phase interferometry](unit:qubit-4).
 
-**After this lesson**: [Two levels in a warm world](unit:piattaforme-fisiche-1).
+**After this lesson**: [Temperature and state preparation](unit:piattaforme-fisiche-1).
 
 **Further reading**: E. L. Hahn, “Spin echoes”, 1950; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019; M. P. Bland and others, “Millisecond lifetimes and coherence times in 2D transmon qubits”, 2025; H. J. Manetsch and others, “A tweezer array with 6100 highly coherent atomic qubits”, 2025.

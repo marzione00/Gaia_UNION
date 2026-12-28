@@ -1,6 +1,6 @@
 ---
 unit: logica-4
-titolo: Circuiti, programmi, rompicapi
+titolo: Circuiti, vincoli e soddisfacibilità
 sottotitolo: Scrivere un problema come formula e lasciare che sia una macchina a cercare i valori giusti
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Per una formula con $300$ lettere un risolutore risponde in un secondo «insoddi
 - Da ogni tavola si ricava una formula, e da questa un circuito.
 :::
 
-**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Dimostrare](unit:logica-3).
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Tecniche di dimostrazione](unit:logica-3).
 
-**Dopo questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+**Dopo questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1), [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
 
 **Per approfondire**: R. Smullyan, *Qual è il titolo di questo libro?*; D. Knuth, *The Art of Computer Programming*, volume 4B, sulla soddisfacibilità.

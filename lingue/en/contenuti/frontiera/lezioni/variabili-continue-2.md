@@ -1,7 +1,7 @@
 ---
 unit: variabili-continue-2
-titolo: Waits and bells
-sottotitolo: The exponential distribution, the normal distribution and why they turn up everywhere
+titolo: Exponential and normal distributions
+sottotitolo: Why two curves, one for waits and one for sums, turn up everywhere
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -231,8 +231,8 @@ What part of the exponential waits is shorter than the mean?
 - We standardise: $z=\tfrac{x-\mu}\sigma$ makes different quantities comparable.
 :::
 
-**Before this lesson**: [Probability as area](unit:variabili-continue-1).
+**Before this lesson**: [Probability density](unit:variabili-continue-1).
 
-**After this lesson**: [Transforming and generating](unit:variabili-continue-3).
+**After this lesson**: [Transformation and generation of variables](unit:variabili-continue-3).
 
 **Further reading**: J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5; S. M. Stigler, *The History of Statistics*, on the birth of the normal curve.

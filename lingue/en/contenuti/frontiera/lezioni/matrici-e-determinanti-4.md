@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-4
-titolo: Areas, orientation and secret messages
+titolo: Areas, orientation and the Hill cipher
 sottotitolo: The determinant at work in geometry, graphics and cryptography
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ A whole matrix has determinant $2$. Which statement is correct?
 - A linear cipher is broken by solving a linear system.
 :::
 
-**Before this lesson**: [Calculating a determinant and an inverse](unit:matrici-e-determinanti-3).
+**Before this lesson**: [Calculation of determinants and inverses](unit:matrici-e-determinanti-3).
 
-**After this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1), on the directions that are enough to reach every point.
+**After this lesson**: [Linear combinations and independence](unit:spazi-basi-e-dimensione-1), on the directions that are enough to reach every point.
 
 **Further reading**: L. S. Hill, “Cryptography in an Algebraic Alphabet”, *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, the first chapter.

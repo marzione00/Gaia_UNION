@@ -1,5 +1,5 @@
 unit: variabili-continue-1
-titolo: La probabilità come area ¦ Probability as area
+titolo: Densità di probabilità ¦ Probability density
 sottotitolo: Quando i valori possibili sono infiniti, ogni punto pesa zero e un tratto pesa qualcosa ¦ When the possible values are infinite, every point weighs zero and a stretch weighs something
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,9 +268,9 @@ La curva $F$ è molto ripida attorno a $x=5$. Che cosa significa?
 - La densità ha un'unità di misura, e può superare uno.
 @ The density has a unit of measurement, and can exceed one.
 :::
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
-@ **Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
-**Dopo questa lezione**: [Attese e campane](unit:variabili-continue-2).
-@ **After this lesson**: [Waits and bells](unit:variabili-continue-2).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1).
+@ **Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1).
+**Dopo questa lezione**: [Legge esponenziale e legge normale](unit:variabili-continue-2).
+@ **After this lesson**: [Exponential and normal distributions](unit:variabili-continue-2).
 **Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili continue; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5.
 @ **Further reading**: S. Ross, *A First Course in Probability*, the chapter on continuous variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5.

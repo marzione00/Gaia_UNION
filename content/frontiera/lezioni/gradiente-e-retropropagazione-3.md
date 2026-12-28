@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-3
-titolo: Addestrare una rete
+titolo: Algoritmi di addestramento
 sottotitolo: Pochi esempi alla volta, un po' di memoria, un passo su misura per ogni peso
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ In quale situazione l'inerzia porta il vantaggio più grande?
 - Il passo si accorcia col tempo, e ci si ferma guardando dati mai usati per imparare.
 :::
 
-**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Addestrare, dosare, progettare](unit:ottimizzazione-libera-e-vincolata-4).
+**Prima di questa lezione**: [Algoritmo di retropropagazione](unit:gradiente-e-retropropagazione-2); [Discesa del gradiente e condizionamento](unit:ottimizzazione-libera-e-vincolata-4).
 
-**Dopo questa lezione**: [Andare in profondità](unit:gradiente-e-retropropagazione-4).
+**Dopo questa lezione**: [Reti profonde e stabilità del gradiente](unit:gradiente-e-retropropagazione-4).
 
 **Per approfondire**: L. Bottou, F. Curtis, J. Nocedal, «Optimization Methods for Large-Scale Machine Learning», *SIAM Review*, 2018; D. Kingma, J. Ba, «Adam: A Method for Stochastic Optimization», 2014.

@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-4
-titolo: Maps, networks, pages
+titolo: Shortest paths, networks, PageRank
 sottotitolo: The fastest road, the links on which everything depends, and how the importance of a page is measured
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -285,8 +285,8 @@ A page receives a reference from $P$, importance $0.10$ with two outgoing refere
 - First choose what to minimise, then the algorithm.
 :::
 
-**Before this lesson**: [Visiting, connecting, colouring](unit:grafi-e-alberi-3), [Circuits, programs, puzzles](unit:logica-4).
+**Before this lesson**: [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3), [Circuits, constraints and satisfiability](unit:logica-4).
 
-**After this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4), [Passwords, card hands, networks](unit:combinatoria-4).
+**After this lesson**: [Normal modes, inertia, covariance](unit:teorema-spettrale-e-forme-quadratiche-4), [Probability, security, testing](unit:combinatoria-4).
 
 **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*; A. Langville and C. Meyer, *Google's PageRank and Beyond*.

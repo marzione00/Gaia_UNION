@@ -1,6 +1,6 @@
 ---
 unit: metodi-kernel-3
-titolo: Errors allowed
+titolo: Soft margin
 sottotitolo: When the groups mix: the price of every wrong
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ A *versicolor* has been recorded with enormous measurements, deep in the *virgin
 - With the bell, $C$ and $\gamma$ are chosen together, with cross-validation.
 :::
 
-**Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Exams in rotation](unit:impostazione-e-validazione-3).
+**Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Cross-validation](unit:impostazione-e-validazione-3).
 
-**After this lesson**: [Predicting with an uncertainty](unit:metodi-kernel-4).
+**After this lesson**: [Gaussian processes](unit:metodi-kernel-4).
 
 **Further reading**: C. Cortes, V. Vapnik, “Support-Vector Networks”, *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 9.

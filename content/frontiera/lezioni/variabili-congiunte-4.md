@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-4
-titolo: Correlazione, causa, confusione
+titolo: Correlazione, causalità, confondimento
 sottotitolo: Come due numeri possono andare insieme per la ragione sbagliata
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Uno strumento rumoroso misura $X$. Rispetto alla correlazione vera, in media que
 - La correlazione è un indizio da interpretare con un'idea di come i dati sono nati.
 :::
 
-**Prima di questa lezione**: [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
+**Prima di questa lezione**: [Somme, previsione, media condizionata](unit:variabili-congiunte-3).
 
-**Dopo questa lezione**: [La media che si ferma](unit:teoremi-limite-1).
+**Dopo questa lezione**: [Stabilità della media campionaria](unit:teoremi-limite-1).
 
 **Per approfondire**: J. Pearl e D. Mackenzie, *The Book of Why*; C. R. Charig e altri, «Comparison of treatment of renal calculi», *British Medical Journal*, 1986, da cui vengono i dati sui calcoli.

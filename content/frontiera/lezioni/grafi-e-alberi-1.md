@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-1
-titolo: Ponti, amicizie, percorsi
+titolo: Grafi e cammini euleriani
 sottotitolo: Disegnare soltanto chi è collegato con chi, e scoprire che basta contare i collegamenti di ciascuno
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -263,7 +263,7 @@ Perché in media gli amici di una persona hanno più amici di lei?
 - Contare per nodi e contare per amicizie dà medie diverse.
 :::
 
-**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1), [Contare due volte](unit:combinatoria-3).
+**Prima di questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1), [Inclusione ed esclusione](unit:combinatoria-3).
 
 **Dopo questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
 

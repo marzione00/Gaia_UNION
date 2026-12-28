@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-3
-titolo: Calculating with expansions
+titolo: Calculation with expansions
 sottotitolo: Adding, multiplying and composing polynomials to solve limits and recognise shapes
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Around zero $f(x)=3-2x^5+o(x^5)$. At zero $f$ has:
 - The first power that survives tells the shape: even an extremum, odd an inflection.
 :::
 
-**Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Before this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
 
-**After this lesson**: [Taylor at work](unit:formula-di-taylor-4).
+**After this lesson**: [Numerical derivatives and rounding errors](unit:formula-di-taylor-4).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 20; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, where the opening comparison appears together with the inverse functions.

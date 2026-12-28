@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-4
-titolo: Really doing it together
+titolo: Parallelism and limits of speed-up
 sottotitolo: How much is gained with more processors, and why a small part of work in line decides for everyone
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ A program with two threads is slower than with one. Which explanation is plausib
 - In a fixed time much more work can be done: it is another question, with another answer.
 :::
 
-**Before this lesson**: [Exchanging messages](unit:concorrenza-3), [When memory sets the pace](unit:memoria-e-cache-4).
+**Before this lesson**: [Message passing](unit:concorrenza-3), [Memory and performance limits](unit:memoria-e-cache-4).
 
-**After this lesson**: [From text to tree](unit:compilatori-1).
+**After this lesson**: [Phases of compilation](unit:compilatori-1).
 
 **Further reading**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.

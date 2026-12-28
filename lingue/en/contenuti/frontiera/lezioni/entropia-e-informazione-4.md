@@ -1,6 +1,6 @@
 ---
 unit: entropia-e-informazione-4
-titolo: Passwords, models, channels
+titolo: Passwords, models, transmission channels
 sottotitolo: The same unit of measurement for those who defend a secret, train a network and speak through noise
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -234,6 +234,6 @@ A line has capacity $0.5$. An engineer wants to transmit at rate $0.6$ with extr
 - Below capacity the errors can be made as rare as we like.
 :::
 
-**Before this lesson**: [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Before this lesson**: [Lossless coding](unit:entropia-e-informazione-3).
 
 **Further reading**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 1, 9 and 10; T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapter 7.

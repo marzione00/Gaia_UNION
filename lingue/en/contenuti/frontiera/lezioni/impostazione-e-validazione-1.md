@@ -1,6 +1,6 @@
 ---
 unit: impostazione-e-validazione-1
-titolo: By heart or for real
+titolo: Generalisation and overfitting
 sottotitolo: How to recognise a machine that has learned
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -265,7 +265,7 @@ A rule errs $30\%$ of the time on the data seen and $31\%$ on the new ones. You 
 - The first opponent of every rule is the fixed answer, the one that ignores the case.
 :::
 
-**Before this lesson**: [The linear model](unit:regressione-2); [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Before this lesson**: [The linear model](unit:regressione-2); [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 
 **After this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2).
 

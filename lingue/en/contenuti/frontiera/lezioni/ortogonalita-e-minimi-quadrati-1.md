@@ -1,6 +1,6 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-1
-titolo: The nearest point
+titolo: Orthogonal projection
 sottotitolo: Right angles, minimum distances and what to do when a system is impossible
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -234,7 +234,7 @@ In what sense is the mean of $n$ numbers the best choice?
 - An impossible system still has an answer that is better than the others.
 :::
 
-**Before this lesson**: [One point that satisfies everyone](unit:sistemi-lineari-1) and [What a matrix does](unit:applicazioni-lineari-1).
+**Before this lesson**: [Linear equations and their solution set](unit:sistemi-lineari-1) and [Linear maps and matrices](unit:applicazioni-lineari-1).
 
 **After this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
 

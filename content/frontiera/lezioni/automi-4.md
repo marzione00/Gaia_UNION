@@ -1,6 +1,6 @@
 ---
 unit: automi-4
-titolo: Automi al lavoro nei testi
+titolo: Automi per la ricerca nei testi
 sottotitolo: Cercare, dividere in pezzi, convalidare, controllare un protocollo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -318,9 +318,9 @@ L'analizzatore dell'esempio legge `12.5.3`. Come lo divide?
 - Lo stesso linguaggio si può descrivere con espressioni di costo molto diverso: conviene evitare ripetizioni dentro ripetizioni.
 :::
 
-**Prima di questa lezione**: [Progettare e conoscere i limiti](unit:automi-3).
+**Prima di questa lezione**: [Espressioni regolari e limiti degli automi](unit:automi-3).
 
-**Altrove nell'ammasso**: gli alberi delle espressioni, che cominciano dove finisce l'analisi lessicale, sono in [La ricorsione al lavoro](unit:ricorsione-4).
+**Altrove nell'ammasso**: gli alberi delle espressioni, che cominciano dove finisce l'analisi lessicale, sono in [Strutture e linguaggi ricorsivi](unit:ricorsione-4).
 
 **Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

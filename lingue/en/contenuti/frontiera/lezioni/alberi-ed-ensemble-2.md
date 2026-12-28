@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-2
-titolo: What a question is worth
+titolo: Splitting criteria
 sottotitolo: Measuring disorder, and choosing the cut that reduces it most
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -273,8 +273,8 @@ The first question of the tree is sex. What can we conclude?
 
 **Data**: R. J. Dawson, “The ‘Unusual Episode' Data Revisited”, *Journal of Statistics Education*, 1995.
 
-**Before this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [How many questions are needed](unit:entropia-e-informazione-1).
+**Before this lesson**: [Decision trees](unit:alberi-ed-ensemble-1); [Surprise and entropy](unit:entropia-e-informazione-1).
 
-**After this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3).
+**After this lesson**: [Random forests](unit:alberi-ed-ensemble-3).
 
 **Further reading**: J. R. Quinlan, “Induction of Decision Trees”, *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 9.

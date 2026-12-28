@@ -1,6 +1,6 @@
 ---
 unit: transformer-2
-titolo: L'attenzione
+titolo: Meccanismo di attenzione
 sottotitolo: Ogni parola fa una domanda e raccoglie risposte dalle altre
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ In un modello che scrive, ogni posto può guardare soltanto sé stesso e quelli 
 - Due parole qualsiasi sono a un passo; in cambio i confronti crescono con il quadrato del testo.
 :::
 
-**Prima di questa lezione**: [Parole in numeri](unit:transformer-1); [Dieci classi, scritte a mano](unit:classificazione-4).
+**Prima di questa lezione**: [Token e vettori delle parole](unit:transformer-1); [Classificazione a più classi](unit:classificazione-4).
 
-**Dopo questa lezione**: [Un blocco, molte volte](unit:transformer-3).
+**Dopo questa lezione**: [Architettura a blocchi](unit:transformer-3).
 
 **Per approfondire**: A. Vaswani e altri, «Attention Is All You Need», 2017; D. Bahdanau, K. Cho, Y. Bengio, «Neural Machine Translation by Jointly Learning to Align and Translate», 2014.

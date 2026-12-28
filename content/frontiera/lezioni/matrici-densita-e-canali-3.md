@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-3
-titolo: Il rumore ha una forma
+titolo: Canali quantistici
 sottotitolo: Ogni guasto deforma la palla degli stati, e la forma dice che cosa si perde
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
 - La fedeltà media, $\tfrac12+\tfrac{k_x+k_y+k_z}6$, riassume e nasconde la direzione.
 :::
 
-**Prima di questa lezione**: [Metà di una coppia](unit:matrici-densita-e-canali-2); [Un asse e un angolo](unit:porte-a-un-qubit-2).
+**Prima di questa lezione**: [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2); [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
 
-**Dopo questa lezione**: [Quanto dura un qubit](unit:matrici-densita-e-canali-4).
+**Dopo questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 8.2 e 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, «Optimal manipulations with qubits: universal-NOT gate», 1999.

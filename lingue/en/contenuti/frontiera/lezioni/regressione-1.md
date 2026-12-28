@@ -1,6 +1,6 @@
 ---
 unit: regressione-1
-titolo: A line with its doubt
+titolo: Simple linear regression
 sottotitolo: How uncertain a slope is, and how far we can predict
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -232,7 +232,7 @@ Why is the band of the mean narrowest above $\bar x$?
 - Beyond the data the formulas go on giving numbers, and the model stops guaranteeing them.
 :::
 
-**Before this lesson**: [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4); [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**Before this lesson**: [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4); [Student's t distribution](unit:intervalli-di-confidenza-2).
 
 **After this lesson**: [The linear model](unit:regressione-2).
 

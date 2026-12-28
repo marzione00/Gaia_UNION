@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-3
-titolo: Which test for which data
+titolo: Choice of the test
 sottotitolo: Measurements, pairs and counts: the question chooses the calculation
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -233,8 +233,8 @@ Forty people are weighed before and after a month of walking. A colleague uses t
 - With small expected counts we use the exact calculation.
 :::
 
-**Before this lesson**: [Errors of two kinds](unit:test-di-ipotesi-2).
+**Before this lesson**: [Type I and type II errors](unit:test-di-ipotesi-2).
 
-**After this lesson**: [Many tests, many traps](unit:test-di-ipotesi-4).
+**After this lesson**: [Multiple comparisons](unit:test-di-ipotesi-4).
 
 **Further reading**: R. A. Fisher, “Has Mendel's Work Been Rediscovered?”, *Annals of Science*, 1936; R. J. M. Dawson, “The ‘Unusual Episode’ Data Revisited”, *Journal of Statistics Education*, 1995.

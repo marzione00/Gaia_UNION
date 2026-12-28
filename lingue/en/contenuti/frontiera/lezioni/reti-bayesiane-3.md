@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-3
-titolo: Calculating an answer
+titolo: Exact calculation and random sampling
 sottotitolo: Summing in the right order, or drawing at random
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ Two runs of Gibbs' method, from different starts, give $0.15$ and $0.82$ after t
 - Next to every estimate we must say how many cases really count.
 :::
 
-**Before this lesson**: [Who knows something about whom](unit:reti-bayesiane-2); [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
+**Before this lesson**: [Open paths and independence](unit:reti-bayesiane-2); [The Cook-Levin theorem](unit:p-np-e-np-completezza-3).
 
-**After this lesson**: [Hidden sequences and interventions](unit:reti-bayesiane-4).
+**After this lesson**: [Hidden Markov models and causal interventions](unit:reti-bayesiane-4).
 
 **Further reading**: D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009, chapters 9 and 12; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, 2003, available online.

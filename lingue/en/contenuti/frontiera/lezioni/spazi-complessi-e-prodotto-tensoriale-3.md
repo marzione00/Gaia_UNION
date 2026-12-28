@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-3
-titolo: Calculating with tensor products
+titolo: Factorisation and the Schmidt decomposition
 sottotitolo: From the list to the table and back, and how to recognise a product
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ In the table of a state the second row is $i$ times the first, which is non-zero
 - Separate actions on the two systems leave the link unchanged.
 :::
 
-**Before this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2) and [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Before this lesson**: [Hermitian product and unitary matrices](unit:spazi-complessi-e-prodotto-tensoriale-2) and [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2).
 
-**After this lesson**: [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4).
+**After this lesson**: [Qubit registers and the Hadamard gate](unit:spazi-complessi-e-prodotto-tensoriale-4).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, the section on the Schmidt decomposition; G. Golub and C. Van Loan, *Matrix Computations*, on the Kronecker product.

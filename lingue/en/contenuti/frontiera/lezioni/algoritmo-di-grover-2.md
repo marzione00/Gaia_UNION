@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-2
-titolo: One rotation at a time
+titolo: Geometric interpretation
 sottotitolo: The whole search lies in a plane, and every step is the same angle
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ For $N=10^6$ the right number is $785$. What happens if we stop at $786$?
 - With a quarter of solutions one step is enough; with half the search is useless.
 :::
 
-**Before this lesson**: [Searching without clues](unit:algoritmo-di-grover-1); [An axis and an angle](unit:porte-a-un-qubit-2).
+**Before this lesson**: [Unstructured search](unit:algoritmo-di-grover-1); [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
 
-**After this lesson**: [Building the box](unit:algoritmo-di-grover-3).
+**After this lesson**: [Construction of the oracle](unit:algoritmo-di-grover-3).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 4.2 and 4.4; M. Boyer, G. Brassard, P. Høyer, A. Tapp, “Tight bounds on quantum searching”, 1998.

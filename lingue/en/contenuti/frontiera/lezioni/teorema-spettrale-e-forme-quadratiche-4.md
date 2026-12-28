@@ -1,6 +1,6 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-4
-titolo: Vibrations, inertia, clouds of data
+titolo: Normal modes, inertia, covariance
 sottotitolo: The same principal axes in three different worlds
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ The eigenvalues of a $4\times 4$ covariance are $12,\,6,\,1.5,\,0.5$. How much v
 - Almost equal eigenvalues: unreliable axes.
 :::
 
-**Before this lesson**: [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Before this lesson**: [Principal axes, inertia, Sylvester's criterion](unit:teorema-spettrale-e-forme-quadratiche-3).
 
-**After this lesson**: [From circle to ellipse](unit:decomposizione-ai-valori-singolari-1), which takes the same ideas to matrices of every shape.
+**After this lesson**: [Singular values and vectors](unit:decomposizione-ai-valori-singolari-1), which takes the same ideas to matrices of every shape.
 
 **Further reading**: K. Pearson, “On Lines and Planes of Closest Fit”, *Philosophical Magazine*, 1901; H. Goldstein, *Classical Mechanics*, the chapters on oscillations and the rigid body.

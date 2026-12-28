@@ -1,5 +1,5 @@
 unit: integrali-propri-e-impropri-4
-titolo: Aree senza fine ¦ Endless areas
+titolo: Integrali impropri ¦ Improper integrals
 sottotitolo: Regioni infinite con area finita, dalla fuga di un razzo alla vita media di un atomo ¦ Infinite regions with finite area, from the escape of a rocket to the mean life of an atom
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,9 +271,9 @@ Sapendo che $\int_2^\infty\tfrac{dx}{x\ln x}$ diverge, che cosa si conclude su $
 - Prima di calcolare si cercano i punti cattivi, anche dentro l'intervallo.
 @ Before calculating we look for the bad points, inside the interval too.
 :::
-**Prima di questa lezione**: [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
-@ **Before this lesson**: [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
-**Dopo questa lezione**: [Funzioni fatte di potenze](unit:serie-di-potenze-e-di-fourier-1).
-@ **After this lesson**: [Functions made of powers](unit:serie-di-potenze-e-di-fourier-1).
+**Prima di questa lezione**: [Ricerca delle primitive](unit:integrali-propri-e-impropri-3).
+@ **Before this lesson**: [Determination of antiderivatives](unit:integrali-propri-e-impropri-3).
+**Dopo questa lezione**: [Serie di potenze](unit:serie-di-potenze-e-di-fourier-1).
+@ **After this lesson**: [Power series](unit:serie-di-potenze-e-di-fourier-1).
 **Per approfondire**: P. Mancosu, *Philosophy of Mathematics and Mathematical Practice in the Seventeenth Century*, sulla tromba di Torricelli; M. Spivak, *Calculus*, il capitolo 19.
 @ **Further reading**: P. Mancosu, *Philosophy of Mathematics and Mathematical Practice in the Seventeenth Century*, on Torricelli's trumpet; M. Spivak, *Calculus*, chapter 19.

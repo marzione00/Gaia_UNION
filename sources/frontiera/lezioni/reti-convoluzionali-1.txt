@@ -1,5 +1,5 @@
 unit: reti-convoluzionali-1
-titolo: Una finestra che scorre ¦ A sliding window
+titolo: Convoluzione discreta ¦ Discrete convolution
 sottotitolo: Nove pesi soltanto, applicati in ogni punto di un'immagine ¦ Only nine weights, applied at every point of an image
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Perché un cercatore di bordi ha bisogno di pesi negativi?
 - Se l'immagine si sposta, la mappa si sposta con lei.
 @ If the image shifts, the map shifts with it.
 :::
-**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1).
-@ **Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1).
-**Dopo questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
-@ **After this lesson**: [Shared weights](unit:reti-convoluzionali-2).
+**Prima di questa lezione**: [Neurone artificiale e approssimazione universale](unit:gradiente-e-retropropagazione-1).
+@ **Before this lesson**: [The artificial neuron and universal approximation](unit:gradiente-e-retropropagazione-1).
+**Dopo questa lezione**: [Condivisione dei pesi](unit:reti-convoluzionali-2).
+@ **After this lesson**: [Weight sharing](unit:reti-convoluzionali-2).
 **Per approfondire**: V. Dumoulin, F. Visin, «A guide to convolution arithmetic for deep learning», 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, capitolo 9.
 @ **Further reading**: V. Dumoulin, F. Visin, “A guide to convolution arithmetic for deep learning”, 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, chapter 9.

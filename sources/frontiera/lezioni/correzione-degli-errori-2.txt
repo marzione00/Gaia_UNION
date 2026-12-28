@@ -1,5 +1,5 @@
 unit: correzione-degli-errori-2
-titolo: Ogni errore è fatto di due ¦ Every error is made of two
+titolo: Codice di Shor ¦ The Shor code
 sottotitolo: Chi ripara gli scambi e i segni ripara qualunque cosa, e nove qubit bastano ¦ Whoever repairs flips and signs repairs anything, and nine qubits are enough
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -307,9 +307,9 @@ Il codice con nove qubit ha un errore finale di circa $16p^2$. Quando peggiora l
 - Il numero minimo di qubit per riparare un errore qualunque è cinque.
 @ The minimum number of qubits for repairing any one error is five.
 :::
-**Prima di questa lezione**: [Tre qubit per uno](unit:correzione-degli-errori-1); [Il rumore ha una forma](unit:matrici-densita-e-canali-3).
-@ **Before this lesson**: [Three qubits for one](unit:correzione-degli-errori-1); [Noise has a shape](unit:matrici-densita-e-canali-3).
-**Dopo questa lezione**: [Le tre carte del mago](unit:correzione-degli-errori-3).
-@ **After this lesson**: [The magician's three cards](unit:correzione-degli-errori-3).
+**Prima di questa lezione**: [Codice a ripetizione](unit:correzione-degli-errori-1); [Canali quantistici](unit:matrici-densita-e-canali-3).
+@ **Before this lesson**: [The repetition code](unit:correzione-degli-errori-1); [Quantum channels](unit:matrici-densita-e-canali-3).
+**Dopo questa lezione**: [Codice di Steane e stabilizzatori](unit:correzione-degli-errori-3).
+@ **After this lesson**: [The Steane code and stabilizers](unit:correzione-degli-errori-3).
 **Per approfondire**: P. W. Shor, «Scheme for reducing decoherence in quantum computer memory», 1995; R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, «Perfect quantum error correcting code», 1996; E. Knill, R. Laflamme, «Theory of quantum error-correcting codes», 1997; N. D. Mermin, *Quantum Computer Science*, capitolo 5.
 @ **Further reading**: P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, 1995; R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, “Perfect quantum error correcting code”, 1996; E. Knill, R. Laflamme, “Theory of quantum error-correcting codes”, 1997; N. D. Mermin, *Quantum Computer Science*, chapter 5.

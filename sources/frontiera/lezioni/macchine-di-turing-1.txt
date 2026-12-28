@@ -1,5 +1,5 @@
 unit: macchine-di-turing-1
-titolo: Un nastro e una tabella ¦ A tape and a table
+titolo: Definizione di macchina di Turing ¦ Definition of a Turing machine
 sottotitolo: Leggere un quadretto, scriverne uno, spostarsi di uno: basta per ogni calcolo che sappiamo immaginare ¦ Read one square, write one, move by one: enough for every computation we can imagine
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Una macchina legge una parola. Quali sono gli esiti possibili?
 - Gli esiti sono tre, e uno è continuare per sempre.
 @ There are three outcomes, and one is going on for ever.
 :::
-**Prima di questa lezione**: [Macchine con poca memoria](unit:automi-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
-@ **Before this lesson**: [Machines with little memory](unit:automi-1), [What a program promises](unit:fondamenti-di-programmazione-2).
-**Dopo questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
-@ **After this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2).
+**Prima di questa lezione**: [Automi finiti deterministici](unit:automi-1), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
+@ **Before this lesson**: [Deterministic finite automata](unit:automi-1), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
+**Dopo questa lezione**: [Decidibilità e riconoscibilità](unit:macchine-di-turing-2).
+@ **After this lesson**: [Decidability and recognisability](unit:macchine-di-turing-2).
 **Per approfondire**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.
 @ **Further reading**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.

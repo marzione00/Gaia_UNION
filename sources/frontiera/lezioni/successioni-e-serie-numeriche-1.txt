@@ -1,5 +1,5 @@
 unit: successioni-e-serie-numeriche-1
-titolo: Avvicinarsi senza arrivare ¦ Drawing near without arriving
+titolo: Serie e somme parziali ¦ Series and partial sums
 sottotitolo: Elenchi infiniti che puntano a un numero, e somme infinite che a volte danno un risultato ¦ Infinite lists that aim at a number, and infinite sums that sometimes give a result
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -273,9 +273,9 @@ Quale serie geometrica ha per somma $4$, con primo termine $1$?
 - Gli addendi devono tendere a zero, e abbastanza in fretta: la serie armonica diverge.
 @ The terms must tend to zero, and fast enough: the harmonic series diverges.
 :::
-**Prima di questa lezione**: [Una retta senza buchi](unit:numeri-reali-e-complessi-1).
-@ **Before this lesson**: [A line without holes](unit:numeri-reali-e-complessi-1).
-**Dopo questa lezione**: [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
-@ **After this lesson**: [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Prima di questa lezione**: [Completezza dei numeri reali](unit:numeri-reali-e-complessi-1).
+@ **Before this lesson**: [Completeness of the real numbers](unit:numeri-reali-e-complessi-1).
+**Dopo questa lezione**: [Limite di una successione](unit:successioni-e-serie-numeriche-2).
+@ **After this lesson**: [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; W. Dunham, *Viaggio attraverso il genio*.
 @ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; W. Dunham, *Journey through Genius*.

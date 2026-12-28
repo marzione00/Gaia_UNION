@@ -1,5 +1,5 @@
 unit: logica-digitale-1
-titolo: Interruttori che decidono ¦ Switches that decide
+titolo: Porte logiche ¦ Logic gates
 sottotitolo: Con pochi interruttori comandati da altri interruttori si costruisce qualunque decisione ¦ With a few switches controlled by other switches any decision can be built
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -269,9 +269,9 @@ Che cosa vuol dire che la NAND è universale?
 - Scelta e decodificatore sono i due pezzi con cui un processore smista i dati.
 @ Selector and decoder are the two pieces with which a processor routes data.
 :::
-**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1).
-@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2), [A row of zeros and ones](unit:rappresentazione-dellinformazione-1).
-**Dopo questa lezione**: [Dalle tavole ai circuiti](unit:logica-digitale-2).
-@ **After this lesson**: [From tables to circuits](unit:logica-digitale-2).
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Numerazione binaria](unit:rappresentazione-dellinformazione-1).
+@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Binary notation](unit:rappresentazione-dellinformazione-1).
+**Dopo questa lezione**: [Tavole di verità e sintesi dei circuiti](unit:logica-digitale-2).
+@ **After this lesson**: [Truth tables and circuit synthesis](unit:logica-digitale-2).
 **Per approfondire**: N. Nisan e S. Schocken, *The Elements of Computing Systems*, capitolo 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.
 @ **Further reading**: N. Nisan and S. Schocken, *The Elements of Computing Systems*, chapter 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.

@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-2
-titolo: Riduzioni veloci
+titolo: Riduzioni polinomiali
 sottotitolo: Tre problemi sullo stesso grafo si trasformano l'uno nell'altro, e alcuni portano dentro di sé tutti gli altri
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ Il tuo capo ti chiede un metodo veloce ed esatto per un problema, e tu dimostri 
 - Risolverne uno in fretta vorrebbe dire $P=NP$.
 :::
 
-**Prima di questa lezione**: [Facile da controllare](unit:p-np-e-np-completezza-1), [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3).
+**Prima di questa lezione**: [Le classi P e NP](unit:p-np-e-np-completezza-1), [Riduzioni e teorema di Rice](unit:indecidibilita-e-riduzioni-3).
 
-**Dopo questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
+**Dopo questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3).
 
 **Per approfondire**: M. R. Garey, D. S. Johnson, *Computers and Intractability*, 1979; R. M. Karp, *Reducibility among Combinatorial Problems*, 1972.

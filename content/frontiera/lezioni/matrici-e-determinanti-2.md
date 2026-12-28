@@ -222,7 +222,7 @@ Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)
 ---
 **L'ultima mossa.** Sottraendo la seconda dalla terza: $(0,0,c-b)$. La matrice è triangolare, con $1$, $1$, $c-b$ sulla diagonale.
 ---
-**Il senso.** Il determinante si annulla quando due dei tre numeri coincidono. È la matrice del sistema che cerca una parabola per tre punti: con ascisse diverse la soluzione è unica, come nella lezione [Reti, reazioni e curve](unit:sistemi-lineari-4#dimostrazione).
+**Il senso.** Il determinante si annulla quando due dei tre numeri coincidono. È la matrice del sistema che cerca una parabola per tre punti: con ascisse diverse la soluzione è unica, come nella lezione [Reti, bilanciamento di reazioni, interpolazione](unit:sistemi-lineari-4#dimostrazione).
 :::
 
 ## Hai capito? {#domande}
@@ -258,8 +258,8 @@ $A$ e $B$ sono invertibili. Che cosa è vero per $A+B$?
 - $\det(kA)=k^n\det A$.
 :::
 
-**Prima di questa lezione**: [Fare una cosa, poi un'altra](unit:matrici-e-determinanti-1) e [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+**Prima di questa lezione**: [Composizione di trasformazioni](unit:matrici-e-determinanti-1) e [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
 
-**Dopo questa lezione**: [Calcolare un determinante e un'inversa](unit:matrici-e-determinanti-3), con i procedimenti e il loro costo.
+**Dopo questa lezione**: [Calcolo di determinanti e inverse](unit:matrici-e-determinanti-3), con i procedimenti e il loro costo.
 
 **Per approfondire**: S. Lang, *Algebra lineare*, il capitolo sui determinanti; S. Axler, *Linear Algebra Done Right*, per un punto di vista che li introduce alla fine.

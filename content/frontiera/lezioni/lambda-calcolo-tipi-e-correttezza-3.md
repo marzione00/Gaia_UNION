@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-3
-titolo: Il tipo di ogni cosa
+titolo: Sistemi di tipi
 sottotitolo: Un'etichetta su ogni pezzo di programma, dedotta da sola, che impedisce di infilare la spina sbagliata
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ Nella lettura logica dei tipi, che cosa corrisponde a un programma di tipo $A\to
 - Un tipo si può leggere come una frase, e un programma come la sua dimostrazione.
 :::
 
-**Prima di questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2), [Connettivi e quantificatori](unit:logica-2).
+**Prima di questa lezione**: [Sostituzione, riduzione, forma normale](unit:lambda-calcolo-tipi-e-correttezza-2), [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Dopo questa lezione**: [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
 
 **Per approfondire**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.

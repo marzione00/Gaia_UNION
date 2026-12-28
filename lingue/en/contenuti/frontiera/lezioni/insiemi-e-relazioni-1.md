@@ -1,7 +1,7 @@
 ---
 unit: insiemi-e-relazioni-1
-titolo: Gathering and comparing
-sottotitolo: Sets, subsets and operations: the vocabulary in which all of mathematics is written
+titolo: Sets and operations
+sottotitolo: The vocabulary in which all of mathematics is written
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -251,6 +251,6 @@ By adding one element to a finite set, the number of its subsets:
 
 **Before this lesson**: [Connectives and quantifiers](unit:logica-2).
 
-**After this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Counting without listing](unit:combinatoria-1).
+**After this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Principles of counting](unit:combinatoria-1).
 
 **Further reading**: P. Halmos, *Naive Set Theory*; H. Enderton, *Elements of Set Theory*.

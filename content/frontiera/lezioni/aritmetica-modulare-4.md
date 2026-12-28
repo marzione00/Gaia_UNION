@@ -1,6 +1,6 @@
 ---
 unit: aritmetica-modulare-4
-titolo: Codici, chiavi, calendari
+titolo: Codici di controllo e sistema RSA
 sottotitolo: Resti che scoprono errori di battitura, resti che nascondono messaggi, resti che dicono il giorno della settimana
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Una persona è nata di mercoledì. Al compimento dei $28$ anni, senza anni secol
 - Il giorno della settimana avanza di $1$ per anno, di $2$ se si attraversa un $29$ febbraio.
 :::
 
-**Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+**Prima di questa lezione**: [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
 
-**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4). Per il modo in cui una macchina quantistica attaccherebbe RSA: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1).
+**Dopo questa lezione**: [Gruppi di simmetria](unit:gruppi-anelli-e-campi-finiti-1), [Codici di Reed-Solomon e scambio di chiavi](unit:gruppi-anelli-e-campi-finiti-4). Per il modo in cui una macchina quantistica attaccherebbe RSA: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1).
 
 **Per approfondire**: S. Singh, *Codici e segreti*; E. Reingold e N. Dershowitz, *Calendrical Calculations*.

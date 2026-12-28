@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-4
-titolo: Guaranteed solutions and dangerous jumps
+titolo: The intermediate value and Weierstrass theorems
 sottotitolo: What continuity ensures before a single calculation, and what happens where it is missing
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Bisection returns $x=1.5708$ for the function $\tan x$ between $1$ and $2$. Is i
 - Near a jump a tiny error changes the decision.
 :::
 
-**Before this lesson**: [Calculating limits](unit:limiti-e-continuita-3).
+**Before this lesson**: [Calculation of limits](unit:limiti-e-continuita-3).
 
-**After this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**After this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
 
 **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; M. Spivak, *Calculus*, chapters 7 and 8.

@@ -1,6 +1,6 @@
 ---
 unit: impostazione-e-validazione-3
-titolo: Exams in rotation
+titolo: Cross-validation
 sottotitolo: Every data point learns and every data point judges, in turn
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Making the division into five parts again, the best recipe goes from degree $4$ 
 - People, places and time decide how to divide.
 :::
 
-**Before this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2); [Checking a model](unit:regressione-4).
+**Before this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2); [Model diagnostics](unit:regressione-4).
 
-**After this lesson**: [Data that betray](unit:impostazione-e-validazione-4).
+**After this lesson**: [Data leakage and distribution shift](unit:impostazione-e-validazione-4).
 
 **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 5; M. Stone, “Cross-Validatory Choice and Assessment of Statistical Predictions”, *Journal of the Royal Statistical Society B*, 1974.

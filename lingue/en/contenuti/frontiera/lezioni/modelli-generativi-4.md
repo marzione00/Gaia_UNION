@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-4
-titolo: Images, texts, fingerprints
+titolo: Guided generation and text fingerprints
 sottotitolo: Following a request, recognising an invention, knowing where it comes from
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ You look for the fingerprint of a certain model in an article, and $z=0.3$. What
 - For important things we look for the provenance.
 :::
 
-**Before this lesson**: [From noise to shape](unit:modelli-generativi-3); [Choosing the threshold](unit:classificazione-3).
+**Before this lesson**: [Diffusion models](unit:modelli-generativi-3); [Choice of the threshold and the ROC curve](unit:classificazione-3).
 
-**After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
+**After this lesson**: [Fairness and reliability of models](unit:spiegabilita-e-limiti-4).
 
 **Further reading**: J. Ho, T. Salimans, “Classifier-Free Diffusion Guidance”, 2022; R. Rombach and others, “High-Resolution Image Synthesis with Latent Diffusion Models”, 2022; J. Kirchenbauer and others, “A Watermark for Large Language Models”, 2023.

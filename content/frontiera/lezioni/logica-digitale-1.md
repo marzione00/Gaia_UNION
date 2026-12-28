@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-1
-titolo: Interruttori che decidono
+titolo: Porte logiche
 sottotitolo: Con pochi interruttori comandati da altri interruttori si costruisce qualunque decisione
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Che cosa vuol dire che la NAND è universale?
 - Scelta e decodificatore sono i due pezzi con cui un processore smista i dati.
 :::
 
-**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1).
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Numerazione binaria](unit:rappresentazione-dellinformazione-1).
 
-**Dopo questa lezione**: [Dalle tavole ai circuiti](unit:logica-digitale-2).
+**Dopo questa lezione**: [Tavole di verità e sintesi dei circuiti](unit:logica-digitale-2).
 
 **Per approfondire**: N. Nisan e S. Schocken, *The Elements of Computing Systems*, capitolo 1; C. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938.

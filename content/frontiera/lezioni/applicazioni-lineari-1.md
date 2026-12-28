@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-1
-titolo: Che cosa fa una matrice
+titolo: Applicazioni lineari e matrici
 sottotitolo: Dalla tabella di numeri al movimento del piano
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Un'applicazione lineare porta vettori con cinque componenti in vettori con due. 
 - Una matrice $m\times n$ prende $n$ numeri e ne restituisce $m$.
 :::
 
-**Prima di questa lezione**: [Fare una cosa, poi un'altra](unit:matrici-e-determinanti-1) e [Quante direzioni servono](unit:spazi-basi-e-dimensione-1).
+**Prima di questa lezione**: [Composizione di trasformazioni](unit:matrici-e-determinanti-1) e [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1).
 
-**Dopo questa lezione**: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
+**Dopo questa lezione**: [Nucleo, immagine e teorema del rango](unit:applicazioni-lineari-2).
 
 **Per approfondire**: S. Lang, *Algebra lineare*, il capitolo sulle applicazioni lineari; T. Needham, *Visual Complex Analysis*, per lo sguardo geometrico sulle trasformazioni del piano.

@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-3
-titolo: Prevedere il prossimo valore
+titolo: Previsione e lisciamento esponenziale
 sottotitolo: Metodi semplici, prove oneste sul passato e fasce che si allargano
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -231,8 +231,8 @@ Per una serie stazionaria la fascia di previsione smette di allargarsi. Perché?
 - La fascia di una serie con memoria si ferma, quella di una passeggiata cresce come $\sqrt h$.
 :::
 
-**Prima di questa lezione**: [La memoria di una serie](unit:serie-temporali-2).
+**Prima di questa lezione**: [Autocorrelazione e modelli autoregressivi](unit:serie-temporali-2).
 
-**Dopo questa lezione**: [Correlazioni di fantasia](unit:serie-temporali-4).
+**Dopo questa lezione**: [Correlazioni spurie](unit:serie-temporali-4).
 
 **Per approfondire**: S. Makridakis e altri, «The Accuracy of Extrapolation (Time Series) Methods: Results of a Forecasting Competition», *Journal of Forecasting*, 1982; R. J. Hyndman e G. Athanasopoulos, *Forecasting: Principles and Practice*, i capitoli 5 e 8.

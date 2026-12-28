@@ -1,5 +1,5 @@
 unit: ordinamento-e-ricerca-1
-titolo: Mettere in ordine ¦ Putting in order
+titolo: Ordinamenti elementari e inversioni ¦ Elementary sorts and inversions
 sottotitolo: Due metodi che tutti conoscono, e il numero che misura quanto un elenco è disordinato ¦ Two methods that everybody knows, and the number that measures how disordered a list is
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -296,9 +296,9 @@ Perché un metodo che scambia soltanto elementi vicini è lento su dati a caso?
 - Per andare più veloci bisogna spostare lontano.
 @ To go faster one must move far.
 :::
-**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2), [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
-@ **Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2), [Arrangements, combinations, coefficients](unit:combinatoria-2).
-**Dopo questa lezione**: [Il minimo dei confronti](unit:ordinamento-e-ricerca-2). L'ordinamento per fusione è in [Progettare con la ricorsione](unit:ricorsione-3).
-@ **After this lesson**: [The minimum of comparisons](unit:ordinamento-e-ricerca-2). Merge sort is in [Designing with recursion](unit:ricorsione-3).
+**Prima di questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2), [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
+@ **Before this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2), [Arrangements, combinations, coefficients](unit:combinatoria-2).
+**Dopo questa lezione**: [Limite inferiore dei confronti](unit:ordinamento-e-ricerca-2). L'ordinamento per fusione è in [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
+@ **After this lesson**: [The lower bound on comparisons](unit:ordinamento-e-ricerca-2). Merge sort is in [Recursive design of algorithms](unit:ricorsione-3).
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, le prime sezioni sull'ordinamento; S. de Gouw e altri, *OpenJDK's java.utils.Collection.sort() Is Broken*, 2015.
 @ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the first sections on sorting; S. de Gouw and others, *OpenJDK's java.utils.Collection.sort() Is Broken*, 2015.

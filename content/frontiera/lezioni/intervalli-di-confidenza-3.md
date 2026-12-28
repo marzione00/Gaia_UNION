@@ -242,8 +242,8 @@ Con otto dati e $B=1000$ l'errore standard ripescato è $3{,}1$. Con $B=1\,000\,
 - Ripescare dal campione misura l'errore di quasi ogni statistica; l'informazione resta quella dei dati.
 :::
 
-**Prima di questa lezione**: [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
+**Prima di questa lezione**: [Distribuzione t di Student](unit:intervalli-di-confidenza-2).
 
-**Dopo questa lezione**: [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
+**Dopo questa lezione**: [Interpretazione del margine d'errore](unit:intervalli-di-confidenza-4).
 
 **Per approfondire**: B. Efron, «Bootstrap Methods: Another Look at the Jackknife», *The Annals of Statistics*, 1979; L. D. Brown, T. T. Cai e A. DasGupta, «Interval Estimation for a Binomial Proportion», *Statistical Science*, 2001.

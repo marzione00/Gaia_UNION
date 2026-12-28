@@ -224,8 +224,8 @@ A target is hit with probability $0.2$ at each shot, independently. How likely i
 - The total probability formula divides a problem into cases and weighs them.
 :::
 
-**Before this lesson**: [What a clue is worth](unit:probabilita-e-teorema-di-bayes-1).
+**Before this lesson**: [Conditional probability and Bayes' theorem](unit:probabilita-e-teorema-di-bayes-1).
 
-**After this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**After this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 
 **Further reading**: G. Grimmett and D. Stirzaker, *Probability and Random Processes*, the opening chapter; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1.

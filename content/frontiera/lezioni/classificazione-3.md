@@ -1,6 +1,6 @@
 ---
 unit: classificazione-3
-titolo: Scegliere la soglia
+titolo: Scelta della soglia e curva ROC
 sottotitolo: Falsi allarmi, casi mancati e quanto costano
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Abbassando la soglia, che cosa si può dire con certezza?
 - Con probabilità attendibili si dà l'allarme sopra $\tfrac{c_A}{c_A+c_M}$.
 :::
 
-**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Regressione logistica](unit:classificazione-2); [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [Dieci classi, scritte a mano](unit:classificazione-4).
+**Dopo questa lezione**: [Classificazione a più classi](unit:classificazione-4).
 
 **Per approfondire**: T. Fawcett, «An Introduction to ROC Analysis», *Pattern Recognition Letters*, 2006; D. M. Green, J. A. Swets, *Signal Detection Theory and Psychophysics*, 1966.

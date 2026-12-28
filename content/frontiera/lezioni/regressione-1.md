@@ -1,6 +1,6 @@
 ---
 unit: regressione-1
-titolo: Una retta con il suo dubbio
+titolo: Regressione lineare semplice
 sottotitolo: Quanto è incerta una pendenza, e fin dove si può prevedere
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -232,7 +232,7 @@ Perché la fascia della media è più stretta sopra $\bar x$?
 - Oltre i dati le formule continuano a dare numeri, e il modello smette di garantirli.
 :::
 
-**Prima di questa lezione**: [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4); [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
+**Prima di questa lezione**: [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4); [Distribuzione t di Student](unit:intervalli-di-confidenza-2).
 
 **Dopo questa lezione**: [Il modello lineare](unit:regressione-2).
 

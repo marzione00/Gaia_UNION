@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-2
-titolo: Un atomo fatto di metallo
+titolo: Il qubit transmon
 sottotitolo: Un circuito elettrico con livelli di energia, e il trucco che ne isola due
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ Hai un generatore perfetto, capace di impulsi brevissimi. Perché non usi una po
 - L'anarmonia fissa la velocità delle porte: qualche volta $\tfrac1{|\alpha|}$, cioè una ventina di nanosecondi.
 :::
 
-**Prima di questa lezione**: [Due livelli in un mondo caldo](unit:piattaforme-fisiche-1); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4).
+**Prima di questa lezione**: [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4).
 
-**Dopo questa lezione**: [Atomi, ioni e un laser](unit:piattaforme-fisiche-3).
+**Dopo questa lezione**: [Ioni intrappolati e atomi neutri](unit:piattaforme-fisiche-3).
 
 **Per approfondire**: J. Koch e altri, «Charge-insensitive qubit design derived from the Cooper pair box», 2007; Y. Nakamura, Y. A. Pashkin, J. S. Tsai, «Coherent control of macroscopic quantum states in a single-Cooper-pair box», 1999; F. Motzoi e altri, «Simple pulses for elimination of leakage in weakly nonlinear qubits», 2009; Accademia reale svedese delle scienze, *The Nobel Prize in Physics 2025*.

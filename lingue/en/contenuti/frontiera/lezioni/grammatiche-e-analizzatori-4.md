@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-4
-titolo: A stack, and its boundaries
+titolo: Pushdown automata and the pumping lemma
 sottotitolo: The machine that recognises grammars, an algorithm that reads them all, and three things to count that are too many
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ In the pumping lemma the two pieces $v$ and $y$ are repeated together. Where doe
 - Beyond context-free grammars there is a ladder that ends in Turing machines.
 :::
 
-**Before this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3), [Remembering subproblems](unit:progettazione-di-algoritmi-2).
+**Before this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3), [Dynamic programming](unit:progettazione-di-algoritmi-2).
 
-**After this lesson**: [A tape and a table](unit:macchine-di-turing-1).
+**After this lesson**: [Definition of a Turing machine](unit:macchine-di-turing-1).
 
 **Further reading**: J. E. Hopcroft, R. Motwani, J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*, chapters 6 and 7.

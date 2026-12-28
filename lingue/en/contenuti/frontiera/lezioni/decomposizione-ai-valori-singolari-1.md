@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-1
-titolo: From circle to ellipse
+titolo: Singular values and vectors
 sottotitolo: Every matrix stretches along perpendicular directions and then rotates
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -226,8 +226,8 @@ How do the singular values of $A^{\mathsf T}$ compare with those of $A$?
 - Eigenvalues speak of the long run, singular values of a single step.
 :::
 
-**Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [What a matrix does](unit:applicazioni-lineari-1).
+**Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [Linear maps and matrices](unit:applicazioni-lineari-1).
 
-**After this lesson**: [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**After this lesson**: [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2).
 
 **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, lectures 4 and 5; G. Strang, *Introduction to Linear Algebra*, the chapter on singular values.

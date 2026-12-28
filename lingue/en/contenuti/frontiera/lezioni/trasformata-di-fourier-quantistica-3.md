@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-3
-titolo: Building it with few gates
+titolo: Circuit implementation
 sottotitolo: One H and a few controlled rotations for each qubit, and which rotations can be thrown away
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ The transform is the last operation before reading. What allows the two-qubit ga
 - Before a measurement the controls become ordinary decisions.
 :::
 
-**Before this lesson**: [The matrix of the roots](unit:trasformata-di-fourier-quantistica-2); [A gate that decides](unit:porte-a-piu-qubit-1).
+**Before this lesson**: [Matrix and product form](unit:trasformata-di-fourier-quantistica-2); [The CNOT gate](unit:porte-a-piu-qubit-1).
 
-**After this lesson**: [Periods, shifts, sums](unit:trasformata-di-fourier-quantistica-4).
+**After this lesson**: [Periods, shifts, addition](unit:trasformata-di-fourier-quantistica-4).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.5, 3.6 and 3.9; D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, 1994; R. B. Griffiths, C.-S. Niu, “Semiclassical Fourier transform for quantum computation”, 1996.

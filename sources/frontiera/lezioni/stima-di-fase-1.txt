@@ -1,5 +1,5 @@
 unit: stima-di-fase-1
-titolo: Leggere un angolo che gira ¦ Reading a turning angle
+titolo: Prova di Hadamard ¦ The Hadamard test
 sottotitolo: Una fase invisibile diventa una probabilità, se la si confronta con chi è rimasto fermo ¦ An invisible phase becomes a probability, when compared with one who stayed still
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale
 - Le potenze alte vedono i dettagli e dimenticano i giri interi.
 @ High powers see the details and forget the whole turns.
 :::
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [La direzione che resta](unit:autovalori-1).
-@ **Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [The direction that stays](unit:autovalori-1).
-**Dopo questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2).
-@ **After this lesson**: [Binary digits of a phase](unit:stima-di-fase-2).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); [Autovettori e autovalori](unit:autovalori-1).
+@ **Before this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2); [Eigenvectors and eigenvalues](unit:autovalori-1).
+**Dopo questa lezione**: [Algoritmo di stima di fase](unit:stima-di-fase-2).
+@ **After this lesson**: [The phase estimation algorithm](unit:stima-di-fase-2).
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2; N. F. Ramsey, «A molecular beam resonance method with separated oscillating fields», 1950; E. Knill, R. Laflamme, «Power of one bit of quantum information», 1998.
 @ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.2; N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields”, 1950; E. Knill, R. Laflamme, “Power of one bit of quantum information”, 1998.

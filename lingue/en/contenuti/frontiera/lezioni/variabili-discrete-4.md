@@ -1,7 +1,7 @@
 ---
 unit: variabili-discrete-4
-titolo: Queues, copies, collisions
-sottotitolo: How much space, how many attempts and how much luck a computer needs
+titolo: Occupancy, attempts, collisions
+sottotitolo: How much space and how much luck a computer needs
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -248,8 +248,8 @@ With a mean of three calls a minute and three lines, how often does the traffic 
 - We design on the tail of the distribution, after checking that the events really are independent.
 :::
 
-**Before this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
+**Before this lesson**: [Choice of the probability model](unit:variabili-discrete-3).
 
-**After this lesson**: [Probability as area](unit:variabili-continue-1).
+**After this lesson**: [Probability density](unit:variabili-continue-1).
 
 **Further reading**: M. Mitzenmacher and E. Upfal, *Probability and Computing*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapter VI.

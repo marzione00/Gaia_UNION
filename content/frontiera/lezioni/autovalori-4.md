@@ -1,6 +1,6 @@
 ---
 unit: autovalori-4
-titolo: Dove portano gli autovalori
+titolo: Sistemi dinamici e matrici stocastiche
 sottotitolo: Popolazioni, pagine web, successioni, oscillazioni
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -276,7 +276,7 @@ Nell'esempio delle pagine web, che cosa rappresenta l'autovettore con autovalore
 - Nei sistemi che oscillano gli autovettori sono i modi di vibrare, gli autovalori danno le frequenze.
 :::
 
-**Prima di questa lezione**: [Diagonalizzare, passo per passo](unit:autovalori-3).
+**Prima di questa lezione**: [Procedimento di diagonalizzazione](unit:autovalori-3).
 
 **Altrove nell'ammasso**: la stessa idea torna nell'analisi delle componenti principali, dove gli autovettori della matrice di covarianza indicano le direzioni in cui i dati variano di più; e in Quantumbra, dove gli autovalori di un'osservabile sono i risultati possibili della misura.
 

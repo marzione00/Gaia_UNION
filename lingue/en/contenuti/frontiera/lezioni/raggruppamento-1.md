@@ -1,6 +1,6 @@
 ---
 unit: raggruppamento-1
-titolo: Groups nobody has named
+titolo: Variability within and between clusters
 sottotitolo: Learning without answers: dividing a cloud into compact parts
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -256,8 +256,8 @@ Clustering families, a centre has $1.7$ children. Is there an error?
 - It always returns $k$ groups: that they exist must be shown by other evidence.
 :::
 
-**Before this lesson**: [A border between two species](unit:classificazione-1); [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**Before this lesson**: [The Bayes rule and nearest neighbours](unit:classificazione-1); [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
 
-**After this lesson**: [Two moves that repeat](unit:raggruppamento-2).
+**After this lesson**: [The k-means algorithm and mixture models](unit:raggruppamento-2).
 
 **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 12; C. Kouveliotou and others, “Identification of Two Classes of Gamma-Ray Bursts”, *Astrophysical Journal Letters*, 1993.

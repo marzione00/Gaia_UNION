@@ -1,7 +1,7 @@
 ---
 unit: progettazione-di-algoritmi-1
-titolo: Scegliere il meglio, un passo alla volta
-sottotitolo: Gli algoritmi golosi: quando prendere subito l'occasione migliore porta all'ottimo, e come dimostrarlo
+titolo: Algoritmi golosi
+sottotitolo: Quando prendere subito l'occasione migliore porta all'ottimo, e come dimostrarlo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -247,8 +247,8 @@ Qualcuno propone: «scegli l'impegno che si sovrappone a meno altri». Come lo v
 - Un controesempio piccolo basta a smentirlo.
 :::
 
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
 
-**Dopo questa lezione**: [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2). Altri golosi: l'albero di costo minimo in [Visitare, collegare, colorare](unit:grafi-e-alberi-3) e il codice di Huffman in [Scrivere con meno bit](unit:entropia-e-informazione-3).
+**Dopo questa lezione**: [Programmazione dinamica](unit:progettazione-di-algoritmi-2). Altri golosi: l'albero di costo minimo in [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3) e il codice di Huffman in [Codifica senza perdite](unit:entropia-e-informazione-3).
 
 **Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*, il capitolo sugli algoritmi golosi; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.

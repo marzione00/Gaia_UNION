@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-2
-titolo: Quantiles, deviations, shapes
+titolo: Quantiles, deviations, skewness
 sottotitolo: Describing a whole distribution with a few numbers that withstand
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ A sensor now and then gives absurd values, at most in one case out of ten. Which
 - For quantities that arise from multiplications we use logarithms and the geometric mean.
 :::
 
-**Before this lesson**: [A heap of numbers](unit:statistica-descrittiva-1).
+**Before this lesson**: [Measures of location and spread](unit:statistica-descrittiva-1).
 
-**After this lesson**: [Drawing a distribution](unit:statistica-descrittiva-3).
+**After this lesson**: [Histograms and density estimation](unit:statistica-descrittiva-3).
 
 **Further reading**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin and V. J. Yohai, *Robust Statistics*, the introductory chapter.

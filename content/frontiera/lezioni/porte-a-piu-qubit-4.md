@@ -1,6 +1,6 @@
 ---
 unit: porte-a-piu-qubit-4
-titolo: Tutti i valori, una risposta
+titolo: Parallelismo quantistico
 sottotitolo: Che cosa si guadagna calcolando su una sovrapposizione, e che cosa no
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Quante porte $H$ servono per preparare la somma delle $2^{20}$ configurazioni di
 - Da $n$ qubit si estraggono al più $n$ bit.
 :::
 
-**Prima di questa lezione**: [Calcolare e poi disfare](unit:porte-a-piu-qubit-3); [Sommare ampiezze](unit:spazio-casualita-e-bqp-4), per i limiti generali del calcolo quantistico.
+**Prima di questa lezione**: [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3); [La classe BQP](unit:spazio-casualita-e-bqp-4), per i limiti generali del calcolo quantistico.
 
-**Dopo questa lezione**: [Un alfabeto di due lettere](unit:universalita-e-compilazione-1).
+**Dopo questa lezione**: [Insiemi universali di porte](unit:universalita-e-compilazione-1).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 2.1 e 2.2; H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, «Quantum fingerprinting», 2001; A. S. Holevo, «Bounds for the quantity of information transmitted by a quantum communication channel», 1973.

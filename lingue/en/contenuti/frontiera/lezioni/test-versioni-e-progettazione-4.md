@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-4
-titolo: Parts that can be changed
+titolo: Cohesion, coupling, dependencies
 sottotitolo: Dividing a project so that a change stays small, and measuring how far it reaches
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -236,6 +236,6 @@ The library you use goes from $2.9.4$ to $3.0.0$. What does it tell you?
 - Three numbers say what has happened to the promises, and merging often keeps the changes small.
 :::
 
-**Before this lesson**: [The history of a project](unit:test-versioni-e-progettazione-3), [Objects that keep a promise](unit:oggetti-e-funzioni-1).
+**Before this lesson**: [Version control](unit:test-versioni-e-progettazione-3), [Encapsulation and invariants](unit:oggetti-e-funzioni-1).
 
 **Further reading**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.

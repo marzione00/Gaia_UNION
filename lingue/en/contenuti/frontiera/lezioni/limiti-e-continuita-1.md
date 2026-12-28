@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-1
-titolo: Looking near a point
+titolo: The notions of limit and continuity
 sottotitolo: What a function does where it can no longer be calculated, and why the answer is sometimes a number
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -243,7 +243,7 @@ Why does $x\sin\tfrac1x$ have a limit at zero, while $\sin\tfrac1x$ does not?
 - $\tfrac{\sin x}x\to1$ with $x$ in radians.
 :::
 
-**Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1).
+**Before this lesson**: [Series and partial sums](unit:successioni-e-serie-numeriche-1).
 
 **After this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
 

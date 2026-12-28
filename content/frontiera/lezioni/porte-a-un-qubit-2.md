@@ -1,6 +1,6 @@
 ---
 unit: porte-a-un-qubit-2
-titolo: Un asse e un angolo
+titolo: Porte come rotazioni della sfera
 sottotitolo: Leggere un giro dentro una matrice, e scrivere la matrice di un giro
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -274,8 +274,8 @@ Una porta lascia fermi $\ket+$ e $\ket-$, e porta $\ket0$ in $\ket{-i}$. Quale p
 - Un giro di $360°$ vale $-I$: servono $720°$ per tornare a $I$.
 :::
 
-**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Matrici che contengono domande](unit:osservabili-e-autovalori-2); per gli autovettori complessi, [autovalori e diagonalizzazione](unit:autovalori-2).
+**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Matrici associate alle grandezze](unit:osservabili-e-autovalori-2); per gli autovettori complessi, [autovalori e diagonalizzazione](unit:autovalori-2).
 
-**Dopo questa lezione**: [Tre giri bastano](unit:porte-a-un-qubit-3).
+**Dopo questa lezione**: [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 4.2; H. Rauch e altri, «Verification of coherent spinor rotation of fermions», 1975; S. Werner e altri, «Observation of the phase shift of a neutron due to precession in a magnetic field», 1975.

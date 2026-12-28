@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-4
-titolo: Copie, prove, banconote
+titolo: Teorema di non clonazione
 sottotitolo: Che cosa è vietato copiare, e quante volte bisogna ripetere
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -52,7 +52,7 @@ Mancano sempre $01$ e $10$. La macchina produce due qubit d'accordo fra loro, e 
 ## Il formalismo {#formalismo}
 
 ::: legge Nessuna copia
-Nessuna porta unitaria $U$ soddisfa $U\ket\psi\ket0=\ket\psi\ket\psi$ per ogni stato $\ket\psi$. Se due stati si possono copiare con la stessa macchina, sono uguali oppure perpendicolari.
+Nessuna porta unitaria $U$ soddisfa $U\ket\psi\ket0=\ket\psi\ket\psi$ per ogni stato $\ket\psi$. Se due stati si possono copiare con la stessa macchina, sono uguali oppure perpendicolari. È il **teorema di non clonazione**.
 :::
 
 ::: lettura Ciò che esce e ciò che si voleva
@@ -262,8 +262,8 @@ Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per di
 - Un buon algoritmo fa uscire la risposta intera, e la ripete finché il rischio è trascurabile.
 :::
 
-**Prima di questa lezione**: [Distinguere due stati](unit:misura-e-regola-di-born-3); [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
+**Prima di questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3); [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 
-**Dopo questa lezione**: [Numeri scritti sullo strumento](unit:osservabili-e-autovalori-1).
+**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1).
 
 **Per approfondire**: W. K. Wootters, W. H. Zurek, «A single quantum cannot be cloned», 1982; S. Wiesner, «Conjugate coding», 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, capitoli 1 e 6.

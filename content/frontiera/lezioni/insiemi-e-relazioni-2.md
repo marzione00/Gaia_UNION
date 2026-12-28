@@ -257,8 +257,8 @@ Su un insieme con $12$ elementi c'è un'equivalenza, e una classe ha $5$ element
 - Più oggetti che cassetti: in uno ce ne sono almeno due.
 :::
 
-**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1).
+**Prima di questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1).
 
-**Dopo questa lezione**: [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
+**Dopo questa lezione**: [Cardinalità degli insiemi infiniti](unit:insiemi-e-relazioni-3), [Aritmetica delle classi di resto](unit:aritmetica-modulare-1).
 
 **Per approfondire**: P. Halmos, *Teoria elementare degli insiemi*, i capitoli da 6 a 8; K. Rosen, *Discrete Mathematics and Its Applications*.

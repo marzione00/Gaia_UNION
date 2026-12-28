@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-3
-titolo: Dal rumore alla forma
+titolo: Modelli di diffusione
 sottotitolo: Imparare a pulire un poco, e farlo molte volte
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Usi la versione senza caso aggiunto e parti due volte dallo stesso rumore. Che c
 - Uno stimatore perfetto ricopia gli esempi; le immagini nuove vengono da un'imprecisione regolare.
 :::
 
-**Prima di questa lezione**: [Imparare una distribuzione](unit:modelli-generativi-2); [L'attenzione](unit:transformer-2).
+**Prima di questa lezione**: [Apprendimento di una distribuzione](unit:modelli-generativi-2); [Meccanismo di attenzione](unit:transformer-2).
 
-**Dopo questa lezione**: [Immagini, testi, impronte](unit:modelli-generativi-4).
+**Dopo questa lezione**: [Generazione guidata e impronte nei testi](unit:modelli-generativi-4).
 
 **Per approfondire**: J. Ho, A. Jain, P. Abbeel, «Denoising Diffusion Probabilistic Models», 2020; J. Song, C. Meng, S. Ermon, «Denoising Diffusion Implicit Models», 2020; S. Prince, *Understanding Deep Learning*, capitolo 18.

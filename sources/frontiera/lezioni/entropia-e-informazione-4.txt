@@ -1,5 +1,5 @@
 unit: entropia-e-informazione-4
-titolo: Password, modelli, canali ¦ Passwords, models, channels
+titolo: Password, modelli, canali di trasmissione ¦ Passwords, models, transmission channels
 sottotitolo: La stessa unità di misura per chi difende un segreto, chi addestra una rete e chi parla nel rumore ¦ The same unit of measurement for those who defend a secret, train a network and speak through noise
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -264,7 +264,7 @@ Una linea ha capacità $0{,}5$. Un ingegnere vuole trasmettere a velocità $0{,}
 - Sotto la capacità gli errori si possono rendere rari quanto si vuole.
 @ Below capacity the errors can be made as rare as we like.
 :::
-**Prima di questa lezione**: [Scrivere con meno bit](unit:entropia-e-informazione-3).
-@ **Before this lesson**: [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Prima di questa lezione**: [Codifica senza perdite](unit:entropia-e-informazione-3).
+@ **Before this lesson**: [Lossless coding](unit:entropia-e-informazione-3).
 **Per approfondire**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli 1, 9 e 10; T. M. Cover e J. A. Thomas, *Elements of Information Theory*, il capitolo 7.
 @ **Further reading**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 1, 9 and 10; T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapter 7.

@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-2
-titolo: Waiting one's turn
+titolo: Mutual exclusion and deadlock
 sottotitolo: A lock puts in line those who want to pass; two locks taken in the wrong order stop everyone
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ A program stops responding, with the processor at zero per cent. What does it su
 - A short critical section is worth more than many threads.
 :::
 
-**Before this lesson**: [Two hands on the same sheet](unit:concorrenza-1), [Transactions](unit:basi-di-dati-4).
+**Before this lesson**: [Race conditions](unit:concorrenza-1), [Transactions](unit:basi-di-dati-4).
 
-**After this lesson**: [Exchanging messages](unit:concorrenza-3).
+**After this lesson**: [Message passing](unit:concorrenza-3).
 
 **Further reading**: E. W. Dijkstra, *Cooperating Sequential Processes*, 1965; E. G. Coffman, M. J. Elphick, A. Shoshani, *System Deadlocks*, 1971.

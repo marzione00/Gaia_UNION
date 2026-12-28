@@ -262,8 +262,8 @@ What allows $\sqrt X$ to exist on a qubit, when no machine with coins can imitat
 - Probabilities only add up. Amplitudes can also cancel, and this is the difference.
 :::
 
-**Before this lesson**: [The sphere of states](unit:qubit-2); [The gate that answers](unit:misura-e-regola-di-born-1), for the difference between gates and measurements.
+**Before this lesson**: [The Bloch sphere](unit:qubit-2); [The measurement gate](unit:misura-e-regola-di-born-1), for the difference between gates and measurements.
 
-**After this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2).
+**After this lesson**: [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.6; D. Deutsch, A. Ekert, R. Lupacchini, “Machines, Logic and Quantum Physics”, 2000.

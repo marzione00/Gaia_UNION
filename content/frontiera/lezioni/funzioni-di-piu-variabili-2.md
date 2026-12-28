@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-2
-titolo: Un piano che tocca la superficie
+titolo: Differenziabilità e piano tangente
 sottotitolo: Quando le derivate parziali bastano a descrivere una funzione da vicino
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ Il periodo di un pendolo è $T=2\pi\sqrt{\tfrac\ell g}$. Un errore dell'$1\%$ su
 - Il differenziale $f_x\,\Delta x+f_y\,\Delta y$ stima gli errori e dice quale misura conta di più.
 :::
 
-**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+**Prima di questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
 
-**Dopo questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3).
+**Dopo questa lezione**: [Regola della catena e derivate seconde](unit:funzioni-di-piu-variabili-3).
 
 **Per approfondire**: J. H. Hubbard e B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, il capitolo 1; N. Fusco, P. Marcellini e C. Sbordone, *Lezioni di analisi matematica due*.

@@ -255,8 +255,8 @@ Sui numeri reali, quale frase è vera?
 - Negando, $\forall$ diventa $\exists$ e viceversa. Lo stesso $y$ per tutti è più di un $y$ per ciascuno.
 :::
 
-**Prima di questa lezione**: [Che cosa segue da che cosa](unit:logica-1).
+**Prima di questa lezione**: [Proposizioni condizionali e conseguenza logica](unit:logica-1).
 
-**Dopo questa lezione**: [Dimostrare](unit:logica-3); la definizione di limite è in [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+**Dopo questa lezione**: [Tecniche di dimostrazione](unit:logica-3); la definizione di limite è in [Limite di una successione](unit:successioni-e-serie-numeriche-2).
 
 **Per approfondire**: D. Velleman, *How to Prove It*, i capitoli 1 e 2; G. Lolli, *Introduzione alla logica formale*.

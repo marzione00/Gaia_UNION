@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-4
-titolo: Energia, tempo, spinte
+titolo: Evoluzione temporale e oscillazioni di Rabi
 sottotitolo: Come evolve un qubit, e come si comanda con un'onda
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -64,7 +64,7 @@ In forma compatta $\ket{\psi(t)}=U(t)\ket{\psi(0)}$, con $U(t)=e^{-iHt/\hbar}$ u
 Tre conseguenze si leggono subito.
 
 - I livelli sono **stazionari**: una fase comune è invisibile.
-- In una sovrapposizione conta la differenza: lo stato gira attorno all'asse $z$ della sfera con frequenza $f=\tfrac{E_1-E_0}h$. È la lancetta degli orologi di [Dalla fase alla misura](unit:qubit-4).
+- In una sovrapposizione conta la differenza: lo stato gira attorno all'asse $z$ della sfera con frequenza $f=\tfrac{E_1-E_0}h$. È la lancetta degli orologi di [Interferometria di fase](unit:qubit-4).
 - Le probabilità di $E_0$ ed $E_1$ restano ferme, e con loro l'energia media.
 
 **Con una spinta.** Per passare da un livello all'altro serve un'onda. Chiamiamo $\Omega$ la sua forza, misurata in andate e ritorni al secondo, e $\Delta$ l'errore di frequenza.
@@ -259,8 +259,8 @@ Un'onda sbaglia frequenza di $2$ megahertz. Con quale forza disturba di più un 
 - Spinte lunghe e deboli distinguono frequenze vicine; spinte brevi e forti sono rapide e meno selettive.
 :::
 
-**Prima di questa lezione**: [Domande che si disturbano](unit:osservabili-e-autovalori-3); [Dalla fase alla misura](unit:qubit-4).
+**Prima di questa lezione**: [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3); [Interferometria di fase](unit:qubit-4).
 
-**Dopo questa lezione**: [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); [Errori che si annullano](unit:porte-a-un-qubit-4), per le spinte sbagliate; [Due livelli in un mondo caldo](unit:piattaforme-fisiche-1), per le macchine vere.
+**Dopo questa lezione**: [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Impulsi composti](unit:porte-a-un-qubit-4), per le spinte sbagliate; [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1), per le macchine vere.
 
 **Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitoli 8 e 9; J. J. Sakurai, *Meccanica quantistica moderna*, sezioni 2.1 e 5.5; P. Krantz e altri, «A quantum engineer's guide to superconducting qubits», 2019.

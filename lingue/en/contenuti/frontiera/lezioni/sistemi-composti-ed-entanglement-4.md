@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-4
-titolo: The game of the two questions
+titolo: The CHSH inequality
 sottotitolo: A score that no agreement reaches, and three impossible lights
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -65,7 +65,7 @@ The angles are those of the instruments on the sphere, for the pair $\tfrac{\ket
 [g] $135°$ : between $a_1$ and $b_1$, which must give different answers
 :::
 
-Physicists use the same quantity written with correlations. In $1969$ John Clauser, Michael Horne, Abner Shimony and Richard Holt defined
+Physicists use the same quantity written with correlations. In $1969$ John Clauser, Michael Horne, Abner Shimony and Richard Holt, hence the acronym **CHSH**, defined
 
 $$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)=8P-4.$$
 
@@ -264,8 +264,8 @@ What does the experiment with three qubits add to the game with two?
 - A score above $75\%$ certifies entanglement, with no need to trust the maker of the device.
 :::
 
-**Before this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**Before this lesson**: [Correlations at a distance and Bell's inequality](unit:sistemi-composti-ed-entanglement-3); [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 
-**After this lesson**: [A gate that decides](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A whole experiment](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [How strange it is](unit:test-di-ipotesi-1).
+**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 6; N. D. Mermin, “Quantum mysteries revisited”, 1990; J. F. Clauser and others, “Proposed Experiment to Test Local Hidden-Variable Theories”, 1969; B. Hensen and others, “Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres”, 2015.

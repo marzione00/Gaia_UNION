@@ -1,6 +1,6 @@
 ---
 unit: numeri-reali-e-complessi-1
-titolo: A line without holes
+titolo: Completeness of the real numbers
 sottotitolo: Why fractions are not enough for measuring, and what is added to reach the real numbers
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -238,6 +238,6 @@ $|x-2|<0.1$ and $|y-2|<0.1$. How far apart can $x$ and $y$ be at most?
 - $|x-a|<\varepsilon$ is the band around $a$, the brick of the whole of analysis.
 :::
 
-**After this lesson**: [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**After this lesson**: [Least upper bound and completeness axiom](unit:numeri-reali-e-complessi-2).
 
 **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 2; T. Dantzig, *Number: The Language of Science*.

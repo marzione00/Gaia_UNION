@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-4
-titolo: Dai giochi ai robot
+titolo: Gradiente della strategia e premi appresi
 sottotitolo: Spingere le mosse che sono andate bene, e scegliere che cosa premiare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Il modello del premio dà voti sempre più alti a un assistente, e i lettori lo 
 - Un premio è sempre un indizio di ciò che si vuole: chi ottimizza troppo l'indizio perde la cosa.
 :::
 
-**Prima di questa lezione**: [Tentativi ed errori](unit:apprendimento-per-rinforzo-3); [Modelli che scrivono](unit:transformer-4).
+**Prima di questa lezione**: [Q-learning e SARSA](unit:apprendimento-per-rinforzo-3); [Modelli linguistici generativi](unit:transformer-4).
 
-**Dopo questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1).
+**Dopo questa lezione**: [Importanza delle variabili e spiegazioni](unit:spiegabilita-e-limiti-1).
 
 **Per approfondire**: R. Williams, «Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning», 1992; D. Silver e altri, «Mastering the game of Go without human knowledge», 2017; P. Christiano e altri, «Deep Reinforcement Learning from Human Preferences», 2017.

@@ -1,5 +1,5 @@
 unit: decomposizione-ai-valori-singolari-1
-titolo: Dal cerchio all'ellisse ¦ From circle to ellipse
+titolo: Valori e vettori singolari ¦ Singular values and vectors
 sottotitolo: Ogni matrice allunga lungo direzioni perpendicolari e poi ruota ¦ Every matrix stretches along perpendicular directions and then rotates
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,9 +262,9 @@ Come sono i valori singolari di $A^{\mathsf T}$ rispetto a quelli di $A$?
 - Gli autovalori parlano del lungo periodo, i valori singolari di un passo solo.
 @ Eigenvalues speak of the long run, singular values of a single step.
 :::
-**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
-@ **Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [What a matrix does](unit:applicazioni-lineari-1).
-**Dopo questa lezione**: [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
-@ **After this lesson**: [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
+@ **Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [Linear maps and matrices](unit:applicazioni-lineari-1).
+**Dopo questa lezione**: [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2).
+@ **After this lesson**: [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2).
 **Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni 4 e 5; G. Strang, *Introduction to Linear Algebra*, il capitolo sui valori singolari.
 @ **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, lectures 4 and 5; G. Strang, *Introduction to Linear Algebra*, the chapter on singular values.

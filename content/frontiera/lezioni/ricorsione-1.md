@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-1
-titolo: Una funzione che chiama sé stessa
+titolo: Definizione ricorsiva di una funzione
 sottotitolo: Delegare un problema più piccolo dello stesso tipo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi

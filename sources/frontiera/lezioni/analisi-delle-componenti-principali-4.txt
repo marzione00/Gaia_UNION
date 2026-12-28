@@ -1,5 +1,5 @@
 unit: analisi-delle-componenti-principali-4
-titolo: Mappe da molte dimensioni ¦ Maps from many dimensions
+titolo: Riduzione non lineare della dimensione ¦ Nonlinear dimensionality reduction
 sottotitolo: Distendere ciò che è arrotolato, e che cosa una mappa può inventare ¦ Unrolling what is rolled up, and what a map can invent
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -302,9 +302,9 @@ Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t
 - Una forma che sparisce cambiando i parametri apparteneva alla mappa.
 @ A shape that disappears when the parameters change belonged to the map.
 :::
-**Prima di questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3); [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
-@ **Before this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3); [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
-**Dopo questa lezione**: [Una mappa di cause e indizi](unit:reti-bayesiane-1).
-@ **After this lesson**: [A map of causes and clues](unit:reti-bayesiane-1).
+**Prima di questa lezione**: [Scelta del numero di componenti](unit:analisi-delle-componenti-principali-3); [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [Choice of the number of components](unit:analisi-delle-componenti-principali-3); [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Struttura di una rete bayesiana](unit:reti-bayesiane-1).
+@ **After this lesson**: [Structure of a Bayesian network](unit:reti-bayesiane-1).
 **Per approfondire**: J. B. Tenenbaum, V. de Silva, J. C. Langford, «A Global Geometric Framework for Nonlinear Dimensionality Reduction», *Science*, 2000; L. van der Maaten, G. Hinton, «Visualizing Data Using t-SNE», *Journal of Machine Learning Research*, 2008.
 @ **Further reading**: J. B. Tenenbaum, V. de Silva, J. C. Langford, “A Global Geometric Framework for Nonlinear Dimensionality Reduction”, *Science*, 2000; L. van der Maaten, G. Hinton, “Visualizing Data Using t-SNE”, *Journal of Machine Learning Research*, 2008.

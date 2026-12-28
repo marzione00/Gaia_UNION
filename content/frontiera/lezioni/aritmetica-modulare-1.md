@@ -1,6 +1,6 @@
 ---
 unit: aritmetica-modulare-1
-titolo: L'aritmetica dell'orologio
+titolo: Aritmetica delle classi di resto
 sottotitolo: Contare in tondo: sommare e moltiplicare badando soltanto al resto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi

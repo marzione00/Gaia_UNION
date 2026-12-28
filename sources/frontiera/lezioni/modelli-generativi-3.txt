@@ -1,5 +1,5 @@
 unit: modelli-generativi-3
-titolo: Dal rumore alla forma ¦ From noise to shape
+titolo: Modelli di diffusione ¦ Diffusion models
 sottotitolo: Imparare a pulire un poco, e farlo molte volte ¦ Learning to clean a little, and doing it many times
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Usi la versione senza caso aggiunto e parti due volte dallo stesso rumore. Che c
 - Uno stimatore perfetto ricopia gli esempi; le immagini nuove vengono da un'imprecisione regolare.
 @ A perfect estimator copies the examples; new images come from a regular imprecision.
 :::
-**Prima di questa lezione**: [Imparare una distribuzione](unit:modelli-generativi-2); [L'attenzione](unit:transformer-2).
-@ **Before this lesson**: [Learning a distribution](unit:modelli-generativi-2); [Attention](unit:transformer-2).
-**Dopo questa lezione**: [Immagini, testi, impronte](unit:modelli-generativi-4).
-@ **After this lesson**: [Images, texts, fingerprints](unit:modelli-generativi-4).
+**Prima di questa lezione**: [Apprendimento di una distribuzione](unit:modelli-generativi-2); [Meccanismo di attenzione](unit:transformer-2).
+@ **Before this lesson**: [Learning of a distribution](unit:modelli-generativi-2); [The attention mechanism](unit:transformer-2).
+**Dopo questa lezione**: [Generazione guidata e impronte nei testi](unit:modelli-generativi-4).
+@ **After this lesson**: [Guided generation and text fingerprints](unit:modelli-generativi-4).
 **Per approfondire**: J. Ho, A. Jain, P. Abbeel, «Denoising Diffusion Probabilistic Models», 2020; J. Song, C. Meng, S. Ermon, «Denoising Diffusion Implicit Models», 2020; S. Prince, *Understanding Deep Learning*, capitolo 18.
 @ **Further reading**: J. Ho, A. Jain, P. Abbeel, “Denoising Diffusion Probabilistic Models”, 2020; J. Song, C. Meng, S. Ermon, “Denoising Diffusion Implicit Models”, 2020; S. Prince, *Understanding Deep Learning*, chapter 18.

@@ -1,6 +1,6 @@
 ---
 unit: analisi-delle-componenti-principali-2
-titolo: Gli assi di una nuvola
+titolo: Componenti principali e autovettori
 sottotitolo: Sessantaquattro quadretti, venti numeri: ricostruire con poche dosi
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -77,7 +77,7 @@ Fra tutti i modi di scrivere gli esempi con $q$ figure e $q$ dosi, i primi $q$ a
 
 Le figure trovate su trecento cifre ricostruiscono quasi altrettanto bene duecento cifre mai viste. Sono figure delle cifre in generale.
 
-**Come si calcolano.** La decomposizione ai valori singolari $X=U\Sigma V^{\mathsf T}$, che ha una [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2), dà ogni cosa in un colpo: le colonne di $V$ sono gli assi, $U\Sigma$ i punteggi, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. È anche il modo più preciso, perché evita di elevare al quadrato i dati. Se servono poche componenti di una tabella enorme si usa il **metodo delle potenze**: si parte da un vettore qualunque e lo si moltiplica per $S$ molte volte, riportandolo a lunghezza uno.
+**Come si calcolano.** La decomposizione ai valori singolari $X=U\Sigma V^{\mathsf T}$, che ha una [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2), dà ogni cosa in un colpo: le colonne di $V$ sono gli assi, $U\Sigma$ i punteggi, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. È anche il modo più preciso, perché evita di elevare al quadrato i dati. Se servono poche componenti di una tabella enorme si usa il **metodo delle potenze**: si parte da un vettore qualunque e lo si moltiplica per $S$ molte volte, riportandolo a lunghezza uno.
 
 **Quante al massimo.** Le componenti con varianza sono al più $\min(p,\,n-1)$. Per le cifre sette autovalori sono nulli: ci sono quadretti sempre bianchi.
 
@@ -258,8 +258,8 @@ Venti dosi tengono il $90\%$ della varianza delle cifre. Che cosa rivela sui ses
 
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1); [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Prima di questa lezione**: [Direzione di massima varianza](unit:analisi-delle-componenti-principali-1); [Assi principali, inerzia, criterio di Sylvester](unit:teorema-spettrale-e-forme-quadratiche-3).
 
-**Dopo questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3).
+**Dopo questa lezione**: [Scelta del numero di componenti](unit:analisi-delle-componenti-principali-3).
 
 **Per approfondire**: M. Turk, A. Pentland, «Eigenfaces for Recognition», *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.

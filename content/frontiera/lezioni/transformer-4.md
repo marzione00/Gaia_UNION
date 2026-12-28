@@ -1,6 +1,6 @@
 ---
 unit: transformer-4
-titolo: Modelli che scrivono
+titolo: Modelli linguistici generativi
 sottotitolo: Prevedere il prossimo pezzo, sceglierlo, e ricominciare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Perché un transformer prevede bene dopo un inizio di cento parole mai visto, me
 - Plausibile e vero sono due cose diverse: ciò che conta si verifica.
 :::
 
-**Prima di questa lezione**: [Un blocco, molte volte](unit:transformer-3); [Password, modelli, canali](unit:entropia-e-informazione-4).
+**Prima di questa lezione**: [Architettura a blocchi](unit:transformer-3); [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
 
-**Dopo questa lezione**: [Inventare un esempio nuovo](unit:modelli-generativi-1); [Dai giochi ai robot](unit:apprendimento-per-rinforzo-4).
+**Dopo questa lezione**: [Modelli generativi e classificatori](unit:modelli-generativi-1); [Gradiente della strategia e premi appresi](unit:apprendimento-per-rinforzo-4).
 
 **Per approfondire**: A. Holtzman e altri, «The Curious Case of Neural Text Degeneration», 2019; J. Hoffmann e altri, «Training Compute-Optimal Large Language Models», 2022; L. Ouyang e altri, «Training language models to follow instructions with human feedback», 2022.

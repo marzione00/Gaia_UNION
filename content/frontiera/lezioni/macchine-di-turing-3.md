@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-3
-titolo: La macchina che le esegue tutte
+titolo: Macchina universale e tesi di Church-Turing
 sottotitolo: Una tabella è un testo, un testo sta su un nastro, e una macchina sola può leggere quelle delle altre
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Quale scoperta metterebbe in crisi la tesi di Church e Turing?
 - La tesi di Church e Turing dice che questa definizione cattura ogni procedimento; un programma può ricevere anche sé stesso.
 :::
 
-**Prima di questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2), [Costruire una macchina](unit:logica-digitale-4).
+**Prima di questa lezione**: [Decidibilità e riconoscibilità](unit:macchine-di-turing-2), [Macchine a stati finiti](unit:logica-digitale-4).
 
-**Dopo questa lezione**: [Macchine dove meno te le aspetti](unit:macchine-di-turing-4), [Un programma che giudica gli altri](unit:indecidibilita-e-riduzioni-1).
+**Dopo questa lezione**: [Automi cellulari e castoro operoso](unit:macchine-di-turing-4), [Il problema dell'arresto](unit:indecidibilita-e-riduzioni-1).
 
 **Per approfondire**: M. Davis, *The Universal Computer: The Road from Leibniz to Turing*, 2000; A. M. Turing, *On Computable Numbers*, 1936, sezioni 6 e 7.

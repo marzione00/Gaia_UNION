@@ -1,7 +1,7 @@
 ---
 unit: reti-bayesiane-2
-titolo: Who knows something about whom
-sottotitolo: Open and closed paths: reading the independences on the map
+titolo: Open paths and independence
+sottotitolo: Reading the independences on the map
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,8 +262,8 @@ On the map a path between two nodes is open. What can we conclude?
 - Choosing whom to look at may create ties: every filter is an observed collision.
 :::
 
-**Before this lesson**: [A map of causes and clues](unit:reti-bayesiane-1); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Before this lesson**: [Structure of a Bayesian network](unit:reti-bayesiane-1); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
-**After this lesson**: [Calculating an answer](unit:reti-bayesiane-3).
+**After this lesson**: [Exact calculation and random sampling](unit:reti-bayesiane-3).
 
 **Further reading**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016.

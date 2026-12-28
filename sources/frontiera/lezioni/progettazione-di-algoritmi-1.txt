@@ -1,6 +1,6 @@
 unit: progettazione-di-algoritmi-1
-titolo: Scegliere il meglio, un passo alla volta ¦ Choosing the best, one step at a time
-sottotitolo: Gli algoritmi golosi: quando prendere subito l'occasione migliore porta all'ottimo, e come dimostrarlo ¦ Greedy algorithms: when taking the best chance at once leads to the optimum, and how to prove it
+titolo: Algoritmi golosi ¦ Greedy algorithms
+sottotitolo: Quando prendere subito l'occasione migliore porta all'ottimo, e come dimostrarlo ¦ When taking the best chance at once leads to the optimum, and how to prove it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -275,9 +275,9 @@ Qualcuno propone: «scegli l'impegno che si sovrappone a meno altri». Come lo v
 - Un controesempio piccolo basta a smentirlo.
 @ A small counterexample is enough to refute it.
 :::
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
-@ **Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [What a program promises](unit:fondamenti-di-programmazione-2).
-**Dopo questa lezione**: [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2). Altri golosi: l'albero di costo minimo in [Visitare, collegare, colorare](unit:grafi-e-alberi-3) e il codice di Huffman in [Scrivere con meno bit](unit:entropia-e-informazione-3).
-@ **After this lesson**: [Remembering the subproblems](unit:progettazione-di-algoritmi-2). Other greedy methods: the minimum-cost tree in [Visiting, connecting, colouring](unit:grafi-e-alberi-3) and Huffman's code in [Writing with fewer bits](unit:entropia-e-informazione-3).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
+@ **Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
+**Dopo questa lezione**: [Programmazione dinamica](unit:progettazione-di-algoritmi-2). Altri golosi: l'albero di costo minimo in [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3) e il codice di Huffman in [Codifica senza perdite](unit:entropia-e-informazione-3).
+@ **After this lesson**: [Dynamic programming](unit:progettazione-di-algoritmi-2). Other greedy methods: the minimum-cost tree in [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3) and Huffman's code in [Lossless coding](unit:entropia-e-informazione-3).
 **Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*, il capitolo sugli algoritmi golosi; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.
 @ **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*, the chapter on greedy algorithms; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.

@@ -1,5 +1,5 @@
 unit: entropia-e-informazione-1
-titolo: Quante domande servono ¦ How many questions are needed
+titolo: Sorpresa ed entropia ¦ Surprise and entropy
 sottotitolo: Misurare la sorpresa, e scoprire che si misura in domande da sì o no ¦ Measuring surprise, and finding out that it is measured in yes-or-no questions
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -264,8 +264,8 @@ Due persone aspettano lo stesso risultato. Una conosce i dati dell'ultimo mese, 
 - Descrive la conoscenza di chi osserva, e ignora il significato.
 @ It describes the knowledge of the observer, and ignores meaning.
 :::
-**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
-@ **Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Prima di questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
+@ **Before this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
 **Dopo questa lezione**: [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 @ **After this lesson**: [Entropy, divergence, information](unit:entropia-e-informazione-2).
 **Per approfondire**: J. Gleick, *L'informazione*; C. E. Shannon e W. Weaver, *La teoria matematica delle comunicazioni*.

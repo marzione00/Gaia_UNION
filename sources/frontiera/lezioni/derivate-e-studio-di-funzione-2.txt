@@ -1,5 +1,5 @@
 unit: derivate-e-studio-di-funzione-2
-titolo: Regole di calcolo e valor medio ¦ Rules of calculation and the mean value theorem
+titolo: Regole di derivazione e teorema del valor medio ¦ Differentiation rules and the mean value theorem
 sottotitolo: Derivare qualunque formula con quattro regole, e dedurre il comportamento intero da quello locale ¦ Differentiating any formula with four rules, and deducing overall behaviour from local behaviour
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -294,9 +294,9 @@ $f'=g'$ su un intervallo. Allora:
 - Su un intervallo, il segno di $f'$ decide se $f$ sale o scende.
 @ On an interval, the sign of $f'$ decides whether $f$ goes up or down.
 :::
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
-@ **Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
-**Dopo questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
-@ **After this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
+**Dopo questa lezione**: [Studio di funzione](unit:derivate-e-studio-di-funzione-3).
+@ **After this lesson**: [Analysis of a function](unit:derivate-e-studio-di-funzione-3).
 **Per approfondire**: M. Spivak, *Calculus*, i capitoli 10 e 11; A. Griewank e A. Walther, *Evaluating Derivatives*.
 @ **Further reading**: M. Spivak, *Calculus*, chapters 10 and 11; A. Griewank and A. Walther, *Evaluating Derivatives*.

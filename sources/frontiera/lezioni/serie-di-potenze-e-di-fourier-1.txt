@@ -1,5 +1,5 @@
 unit: serie-di-potenze-e-di-fourier-1
-titolo: Funzioni fatte di potenze ¦ Functions made of powers
+titolo: Serie di potenze ¦ Power series
 sottotitolo: Un polinomio che continua senza fine, e la zona in cui ha senso ¦ A polynomial that goes on without end, and the zone in which it makes sense
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -291,8 +291,8 @@ Dentro il raggio di convergenza una serie di potenze si può derivare termine pe
 - Più il punto è vicino al centro, meno termini servono.
 @ The closer the point is to the centre, the fewer terms are needed.
 :::
-**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
-@ **Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Prima di questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
+@ **Before this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
 **Dopo questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2).
 @ **After this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2).
 **Per approfondire**: E. Hairer e G. Wanner, *Analysis by Its History*, il capitolo I; H. S. Wilf, *generatingfunctionology*.

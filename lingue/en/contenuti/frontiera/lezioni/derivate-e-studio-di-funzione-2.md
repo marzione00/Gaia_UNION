@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-2
-titolo: Rules of calculation and the mean value theorem
+titolo: Differentiation rules and the mean value theorem
 sottotitolo: Differentiating any formula with four rules, and deducing overall behaviour from local behaviour
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ $f'=g'$ on an interval. Then:
 - On an interval, the sign of $f'$ decides whether $f$ goes up or down.
 :::
 
-**Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
 
-**After this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
+**After this lesson**: [Analysis of a function](unit:derivate-e-studio-di-funzione-3).
 
 **Further reading**: M. Spivak, *Calculus*, chapters 10 and 11; A. Griewank and A. Walther, *Evaluating Derivatives*.

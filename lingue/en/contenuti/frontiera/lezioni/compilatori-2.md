@@ -1,6 +1,6 @@
 ---
 unit: compilatori-2
-titolo: Translating a tree
+titolo: Code generation
 sottotitolo: From an expression to a row of instructions, with a stack of values and the proof that the result is the same
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ While a loop is being translated, why does the first jump stay without a destina
 - That the translation preserves the value is proved by induction on the tree.
 :::
 
-**Before this lesson**: [From text to tree](unit:compilatori-1), [From the program to the instructions](unit:istruzioni-e-assembly-1).
+**Before this lesson**: [Phases of compilation](unit:compilatori-1), [From the program to the instructions](unit:istruzioni-e-assembly-1).
 
-**After this lesson**: [Improving without changing](unit:compilatori-3).
+**After this lesson**: [Code optimisation](unit:compilatori-3).
 
 **Further reading**: R. Nystrom, *Crafting Interpreters*, 2021; J. McCarthy, J. Painter, *Correctness of a Compiler for Arithmetic Expressions*, 1967.

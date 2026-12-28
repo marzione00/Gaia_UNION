@@ -1,5 +1,5 @@
 unit: transformer-2
-titolo: L'attenzione ¦ Attention
+titolo: Meccanismo di attenzione ¦ The attention mechanism
 sottotitolo: Ogni parola fa una domanda e raccoglie risposte dalle altre ¦ Every word asks a question and gathers answers from the others
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ In un modello che scrive, ogni posto può guardare soltanto sé stesso e quelli 
 - Due parole qualsiasi sono a un passo; in cambio i confronti crescono con il quadrato del testo.
 @ Any two words are one step apart; in exchange the comparisons grow with the square of the text.
 :::
-**Prima di questa lezione**: [Parole in numeri](unit:transformer-1); [Dieci classi, scritte a mano](unit:classificazione-4).
-@ **Before this lesson**: [Words into numbers](unit:transformer-1); [Ten classes, written by hand](unit:classificazione-4).
-**Dopo questa lezione**: [Un blocco, molte volte](unit:transformer-3).
-@ **After this lesson**: [One block, many times](unit:transformer-3).
+**Prima di questa lezione**: [Token e vettori delle parole](unit:transformer-1); [Classificazione a più classi](unit:classificazione-4).
+@ **Before this lesson**: [Tokens and word vectors](unit:transformer-1); [Multiclass classification](unit:classificazione-4).
+**Dopo questa lezione**: [Architettura a blocchi](unit:transformer-3).
+@ **After this lesson**: [Block architecture](unit:transformer-3).
 **Per approfondire**: A. Vaswani e altri, «Attention Is All You Need», 2017; D. Bahdanau, K. Cho, Y. Bengio, «Neural Machine Translation by Jointly Learning to Align and Translate», 2014.
 @ **Further reading**: A. Vaswani and others, “Attention Is All You Need”, 2017; D. Bahdanau, K. Cho, Y. Bengio, “Neural Machine Translation by Jointly Learning to Align and Translate”, 2014.

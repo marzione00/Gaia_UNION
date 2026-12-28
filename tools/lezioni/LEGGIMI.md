@@ -23,7 +23,7 @@ I sorgenti sono in `sources/frontiera/lezioni/`, uno per lezione. In testa il no
 
 ```text
 unit: sistemi-lineari-3
-titolo: L'eliminazione, una mossa alla volta ¦ Elimination, one move at a time
+titolo: Algoritmo di eliminazione di Gauss ¦ The Gaussian elimination algorithm
 sottotitolo: L'algoritmo di Gauss e il suo costo ¦ Gauss's algorithm and its cost
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

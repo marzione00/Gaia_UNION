@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-4
-titolo: Simulating, surveying, distrusting
+titolo: The Monte Carlo method and sample bias
 sottotitolo: Chance as a tool of calculation, and the cases in which the mean deceives
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ After a thousand observations the mean of the losses is stable; the thousand and
 - With heavy tails the mean can be extremely slow, or have no limit.
 :::
 
-**Before this lesson**: [How much data is needed](unit:teoremi-limite-3); [Transforming and generating](unit:variabili-continue-3).
+**Before this lesson**: [Sample size](unit:teoremi-limite-3); [Transformation and generation of variables](unit:variabili-continue-3).
 
-**After this lesson**: [How many questions are needed](unit:entropia-e-informazione-1).
+**After this lesson**: [Surprise and entropy](unit:entropia-e-informazione-1).
 
 **Further reading**: A. B. Owen, *Monte Carlo Theory, Methods and Examples*, the first two chapters; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapter on sample surveys.

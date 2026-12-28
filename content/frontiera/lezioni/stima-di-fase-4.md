@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-4
-titolo: Energie, orologi, conteggi
+titolo: Spettri di energia e conteggio quantistico
 sottotitolo: Che cosa si legge quando lo stato di partenza mescola più fasi, e tre modi di usarlo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -272,8 +272,8 @@ Vuoi dimezzare l'errore su un'energia. Che cosa deve raddoppiare?
 - Serve una buona partenza: il livello cercato deve avere un peso decente.
 :::
 
-**Prima di questa lezione**: [Quando la fase cade fra due posti](unit:stima-di-fase-3); [Una rotazione alla volta](unit:algoritmo-di-grover-2).
+**Prima di questa lezione**: [Precisione della stima](unit:stima-di-fase-3); [Interpretazione geometrica](unit:algoritmo-di-grover-2).
 
-**Dopo questa lezione**: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1).
+**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1).
 
 **Per approfondire**: D. S. Abrams, S. Lloyd, «Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors», 1999; G. Brassard, P. Høyer, A. Tapp, «Quantum counting», 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, «Simulated quantum computation of molecular energies», 2005.

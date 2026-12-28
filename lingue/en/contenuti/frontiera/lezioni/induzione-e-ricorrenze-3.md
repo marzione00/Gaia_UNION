@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-3
-titolo: Solving a recurrence
+titolo: Linear recurrences
 sottotitolo: From the rule "each term from the previous ones" to a formula that gets straight to the desired term
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -278,8 +278,8 @@ $a_n=1.2\,a_{n-1}-10$, with fixed point $50$. Starting from $51$:
 - $a_n=qa_{n-1}+c$ is read as a deviation from the fixed point, multiplied by $q$ at every step.
 :::
 
-**Before this lesson**: [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Before this lesson**: [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
 
-**After this lesson**: [Instalments, tiles, rabbits](unit:induzione-e-ricorrenze-4), [Oscillations, epidemics, circuits](unit:equazioni-differenziali-4).
+**After this lesson**: [Loan repayment, tilings, populations](unit:induzione-e-ricorrenze-4), [Oscillations, epidemics, circuits](unit:equazioni-differenziali-4).
 
 **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, chapters 1 and 6; M. Livio, *The Golden Ratio*.

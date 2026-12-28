@@ -1,5 +1,5 @@
 unit: misura-e-regola-di-born-3
-titolo: Distinguere due stati ¦ Telling two states apart
+titolo: Distinguibilità di stati e limite di Helstrom ¦ State distinguishability and the Helstrom bound
 sottotitolo: Quanto si può sbagliare di meno, e quanto costa essere sicuri ¦ How little one can err, and what it costs to be certain
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -289,9 +289,9 @@ Con due stati a $60°$, su $1000$ fotoni lo strumento a tre risposte dà $500$ �
 - Nessuna porta, e nessun rivelatore, può allontanare due stati fra loro.
 @ No gate, and no detector, can move two states further apart.
 :::
-**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
-@ **Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
-**Dopo questa lezione**: [Copie, prove, banconote](unit:misura-e-regola-di-born-4); [Scegliere la soglia](unit:classificazione-3).
-@ **After this lesson**: [Copies, trials, banknotes](unit:misura-e-regola-di-born-4); [Choosing the threshold](unit:classificazione-3).
+**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
+@ **Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Teorema di non clonazione](unit:misura-e-regola-di-born-4); [Scelta della soglia e curva ROC](unit:classificazione-3).
+@ **After this lesson**: [The no-cloning theorem](unit:misura-e-regola-di-born-4); [Choice of the threshold and the ROC curve](unit:classificazione-3).
 **Per approfondire**: C. W. Helstrom, *Quantum Detection and Estimation Theory*, 1976; S. M. Barnett, S. Croke, «Quantum state discrimination», 2009; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2.
 @ **Further reading**: C. W. Helstrom, *Quantum Detection and Estimation Theory*, 1976; S. M. Barnett, S. Croke, “Quantum state discrimination”, 2009; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2.

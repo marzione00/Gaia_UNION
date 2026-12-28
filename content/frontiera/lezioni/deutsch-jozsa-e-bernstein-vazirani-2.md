@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-2
-titolo: Costante o divisa a metà
-sottotitolo: Che cosa fanno molte H insieme, e l'algoritmo di Deutsch e Jozsa
+titolo: Algoritmo di Deutsch-Jozsa
+sottotitolo: Che cosa fanno molte H insieme, e una certezza con una domanda sola
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -258,8 +258,8 @@ Due funzioni su tre bit valgono $1$ in quattro ingressi, ma in posti diversi. Ch
 - Ogni lettura $y$ misura la somiglianza fra $f$ e la parità $x\cdot y$.
 :::
 
-**Prima di questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4).
+**Prima di questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Parallelismo quantistico](unit:porte-a-piu-qubit-4).
 
-**Dopo questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**Dopo questa lezione**: [Algoritmo di Bernstein-Vazirani](unit:deutsch-jozsa-e-bernstein-vazirani-3).
 
 **Per approfondire**: D. Deutsch, R. Jozsa, «Rapid solution of problems by quantum computation», 1992; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 1.4.

@@ -1,6 +1,6 @@
 ---
 unit: insiemi-e-relazioni-3
-titolo: Quanti sono gli infiniti
+titolo: Cardinalità degli insiemi infiniti
 sottotitolo: Confrontare insiemi infiniti con le frecce, e scoprire che hanno grandezze diverse
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ Esiste un insieme più grande di tutti?
 - $|A|<|\mathcal P(A)|$ sempre: gli infiniti sono senza un massimo.
 :::
 
-**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Dimostrare](unit:logica-3).
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Tecniche di dimostrazione](unit:logica-3).
 
 **Dopo questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4).
 

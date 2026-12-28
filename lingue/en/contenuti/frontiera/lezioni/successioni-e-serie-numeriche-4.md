@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-4
-titolo: Sums at work
+titolo: Standard sums and the contraction theorem
 sottotitolo: Mortgages, growing memories, algorithms that split, calculations that correct themselves
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ A list grows by a thousand places every time it is full. For a million elements 
 - The error is estimated from the last step, multiplied by $\tfrac q{1-q}$.
 :::
 
-**Before this lesson**: [Recognising a convergent series](unit:successioni-e-serie-numeriche-3).
+**Before this lesson**: [Convergence tests](unit:successioni-e-serie-numeriche-3).
 
-**After this lesson**: [Looking near a point](unit:limiti-e-continuita-1).
+**After this lesson**: [The notions of limit and continuity](unit:limiti-e-continuita-1).
 
 **Further reading**: T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, *Introduction to Algorithms*, the chapters on recurrences and on amortised analysis; R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 2.

@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-3
-titolo: Memory in pages
+titolo: Page replacement policies
 sottotitolo: When memory is full some page must leave, and choosing well is an exercise in forecasting
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ The processor is $5\%$ used, the disk works without pause and everything is very
 - If the working sets exceed memory it pays to run fewer programs.
 :::
 
-**Before this lesson**: [Every program in its own home](unit:sistemi-operativi-2).
+**Before this lesson**: [Virtual memory](unit:sistemi-operativi-2).
 
-**After this lesson**: [From the command to the program](unit:sistemi-operativi-4).
+**After this lesson**: [Process creation and safe file writing](unit:sistemi-operativi-4).
 
 **Further reading**: L. Bélády, R. Nelson and G. Shedler, *An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine*, 1969; R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*.

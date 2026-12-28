@@ -1,5 +1,5 @@
 unit: raggruppamento-4
-titolo: Quanti gruppi ci sono davvero ¦ How many groups there really are
+titolo: Scelta del numero di gruppi ¦ Choice of the number of clusters
 sottotitolo: Confrontarsi con il caso, con sé stessi e con chi conosce il campo ¦ Comparing with chance, with oneself and with those who know the field
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ Tre criteri consigliano quattro gruppi. Che cosa manca per sostenere che i grupp
 - Un raggruppamento è un'ipotesi: la conferma viene da misure che non ha usato.
 @ A clustering is a hypothesis: confirmation comes from measurements it has not used.
 :::
-**Prima di questa lezione**: [Alberi e densità](unit:raggruppamento-3); [Esami a rotazione](unit:impostazione-e-validazione-3).
-@ **Before this lesson**: [Trees and density](unit:raggruppamento-3); [Exams in rotation](unit:impostazione-e-validazione-3).
-**Dopo questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1).
-@ **After this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1).
+**Prima di questa lezione**: [Metodi gerarchici e metodi di densità](unit:raggruppamento-3); [Validazione incrociata](unit:impostazione-e-validazione-3).
+@ **Before this lesson**: [Hierarchical and density-based methods](unit:raggruppamento-3); [Cross-validation](unit:impostazione-e-validazione-3).
+**Dopo questa lezione**: [Direzione di massima varianza](unit:analisi-delle-componenti-principali-1).
+@ **After this lesson**: [Direction of maximum variance](unit:analisi-delle-componenti-principali-1).
 **Per approfondire**: R. Tibshirani, G. Walther, T. Hastie, «Estimating the Number of Clusters in a Data Set via the Gap Statistic», *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, «Silhouettes», *Journal of Computational and Applied Mathematics*, 1987.
 @ **Further reading**: R. Tibshirani, G. Walther, T. Hastie, “Estimating the Number of Clusters in a Data Set via the Gap Statistic”, *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, “Silhouettes”, *Journal of Computational and Applied Mathematics*, 1987.

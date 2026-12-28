@@ -1,6 +1,6 @@
 ---
 unit: programmazione-in-qiskit-e-q-4
-titolo: Un esperimento intero
+titolo: Esperimento di Bell con guasti e incertezze
 sottotitolo: Il gioco delle due domande su una macchina con i suoi guasti: progetto, conti, conclusioni
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazion
 - La conclusione dice che cosa è escluso, e anche che cosa rimane possibile.
 :::
 
-**Prima di questa lezione**: [Il gioco delle due domande](unit:sistemi-composti-ed-entanglement-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3).
+**Prima di questa lezione**: [Disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4); [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3).
 
-**Dopo questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Leggere un annuncio](unit:piattaforme-fisiche-4), per gli errori delle macchine.
+**Dopo questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Metriche di prestazione](unit:piattaforme-fisiche-4), per gli errori delle macchine.
 
 **Per approfondire**: J. Clauser, M. Horne, A. Shimony, R. Holt, «Proposed experiment to test local hidden-variable theories», 1969; S. Storz e altri, «Loophole-free Bell inequality violation with superconducting circuits», 2023.

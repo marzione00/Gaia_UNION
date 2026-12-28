@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-2
-titolo: Recognising a minimum
+titolo: Sufficient conditions and convexity
 sottotitolo: The second derivative test, the cases in which a minimum surely exists, the functions that have only one
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ Which continuous function certainly has a global minimum?
 - In a convex function every local minimum is global.
 :::
 
-**Before this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1). For the eigenvalues of a form: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Before this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1). For the eigenvalues of a form: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**After this lesson**: [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3).
+**After this lesson**: [Lagrange multipliers](unit:ottimizzazione-libera-e-vincolata-3).
 
 **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 2 and 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.

@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-3
-titolo: Studiare una funzione
+titolo: Studio di funzione
 sottotitolo: Ricostruire l'intero grafico da pochi segni: crescita, punti stazionari, curvatura, comportamento lontano
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ Perché in ottimizzazione si cercano funzioni convesse?
 - Convessa: un minimo locale è assoluto.
 :::
 
-**Prima di questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
+**Prima di questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
 
-**Dopo questa lezione**: [Scegliere il meglio](unit:derivate-e-studio-di-funzione-4).
+**Dopo questa lezione**: [Problemi di ottimo e propagazione degli errori](unit:derivate-e-studio-di-funzione-4).
 
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 11 e la sua appendice; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.

@@ -252,8 +252,8 @@ In un circuito RLC quale grandezza ha il ruolo dell'attrito?
 - Un modello spiega e confronta; per prevedere servono dati e un'idea dei suoi limiti.
 :::
 
-**Prima di questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
+**Prima di questa lezione**: [Metodi risolutivi](unit:equazioni-differenziali-3).
 
-**Dopo questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1). Per i sistemi lineari di equazioni: [Dove portano gli autovalori](unit:autovalori-4).
+**Dopo questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1). Per i sistemi lineari di equazioni: [Sistemi dinamici e matrici stocastiche](unit:autovalori-4).
 
 **Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 5 e 6; K. Y. Billah e R. H. Scanlan, *Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks*, 1991.

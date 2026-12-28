@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-1
-titolo: When a piece of news is missing
+titolo: Mixed states and the density matrix
 sottotitolo: Mixtures and superpositions give the same answers to one question and different answers to another
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -276,8 +276,8 @@ The point of a mixture is at distance $0.1$ from the centre. What can you say ab
 - Different recipes with the same point are the same thing for anyone who measures.
 :::
 
-**Before this lesson**: [The sphere of states](unit:qubit-2); [Matrices that contain questions](unit:osservabili-e-autovalori-2).
+**Before this lesson**: [The Bloch sphere](unit:qubit-2); [Matrices associated with observables](unit:osservabili-e-autovalori-2).
 
-**After this lesson**: [Half of a pair](unit:matrici-densita-e-canali-2).
+**After this lesson**: [Partial trace and reduced states](unit:matrici-densita-e-canali-2).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 2.4.1 and 2.4.2; E. Schrödinger, “Probability relations between separated systems”, 1936; L. P. Hughston, R. Jozsa, W. K. Wootters, “A complete classification of quantum ensembles having a given density matrix”, 1993.

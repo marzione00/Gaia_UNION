@@ -1,5 +1,5 @@
 unit: osservabili-e-autovalori-2
-titolo: Matrici che contengono domande ¦ Matrices that contain questions
+titolo: Matrici associate alle grandezze ¦ Matrices associated with observables
 sottotitolo: Una base e i suoi valori, scritti in una tabella sola ¦ A basis and its values, written in a single table
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -306,9 +306,9 @@ Vuoi soltanto la media di una grandezza su uno stato noto, con una matrice $1000
 - $A\ket\psi$ è un conto, la misura è una proiezione.
 @ $A\ket\psi$ is a calculation, the measurement is a projection.
 :::
-**Prima di questa lezione**: [Numeri scritti sullo strumento](unit:osservabili-e-autovalori-1); [L'equazione che trova gli autovalori](unit:autovalori-2); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
-@ **Before this lesson**: [Numbers written on the instrument](unit:osservabili-e-autovalori-1); [The equation that finds the eigenvalues](unit:autovalori-2); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
-**Dopo questa lezione**: [Domande che si disturbano](unit:osservabili-e-autovalori-3).
-@ **After this lesson**: [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**Prima di questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1); [Polinomio caratteristico e autospazi](unit:autovalori-2); [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+@ **Before this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1); [Characteristic polynomial and eigenspaces](unit:autovalori-2); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Dopo questa lezione**: [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3).
+@ **After this lesson**: [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.1 e 2.2; J. J. Sakurai, *Meccanica quantistica moderna*, capitolo 1; W. Heisenberg, *Fisica e oltre*.
 @ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 2.1 and 2.2; J. J. Sakurai, *Modern Quantum Mechanics*, chapter 1; W. Heisenberg, *Physics and Beyond*.

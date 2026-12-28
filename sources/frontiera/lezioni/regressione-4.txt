@@ -1,5 +1,5 @@
 unit: regressione-4
-titolo: Controllare un modello ¦ Checking a model
+titolo: Diagnostica del modello ¦ Model diagnostics
 sottotitolo: Che cosa raccontano i residui, e quanto conta un punto solo ¦ What the residuals tell, and how much a single point counts
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -278,9 +278,9 @@ Perché nel caso del Challenger era importante mostrare anche i voli andati bene
 - Un punto influente si indaga e si dichiara; toglierlo in silenzio è falsificare.
 @ An influential point is investigated and declared; removing it in silence is falsifying.
 :::
-**Prima di questa lezione**: [Più cause insieme](unit:regressione-3).
-@ **Before this lesson**: [Several causes together](unit:regressione-3).
-**Dopo questa lezione**: [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
-@ **After this lesson**: [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**Prima di questa lezione**: [Regressione multipla](unit:regressione-3).
+@ **Before this lesson**: [Multiple regression](unit:regressione-3).
+**Dopo questa lezione**: [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
+@ **After this lesson**: [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
 **Per approfondire**: S. R. Dalal, E. B. Fowlkes e B. Hoadley, «Risk Analysis of the Space Shuttle», *Journal of the American Statistical Association*, 1989; J. Fox, *Applied Regression Analysis and Generalized Linear Models*, i capitoli 11 e 12.
 @ **Further reading**: S. R. Dalal, E. B. Fowlkes and B. Hoadley, “Risk Analysis of the Space Shuttle”, *Journal of the American Statistical Association*, 1989; J. Fox, *Applied Regression Analysis and Generalized Linear Models*, chapters 11 and 12.

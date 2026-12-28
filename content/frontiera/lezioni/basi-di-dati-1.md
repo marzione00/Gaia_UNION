@@ -1,6 +1,6 @@
 ---
 unit: basi-di-dati-1
-titolo: Interrogare una tabella
+titolo: Interrogazioni in SQL
 sottotitolo: Si descrive ciò che si vuole, e la macchina trova come ottenerlo: il linguaggio delle domande ai dati
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -255,6 +255,6 @@ Dieci persone, due senza età registrata. `WHERE eta <> 30` restituisce sei righ
 
 **Prima di questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4), [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Progettare le tabelle](unit:basi-di-dati-2).
+**Dopo questa lezione**: [Dipendenze funzionali e forme normali](unit:basi-di-dati-2).
 
 **Per approfondire**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; P. Atzeni e altri, *Basi di dati*.

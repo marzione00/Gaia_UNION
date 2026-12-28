@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-1
-titolo: La porta che risponde
+titolo: La porta di misura
 sottotitolo: Misurare un qubit solo, e che cosa resta degli altri
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -121,7 +121,7 @@ Lo stato è $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt
 
 **Lo stato dell'altro.** In entrambi i casi è $\tfrac{\ket0+\ket1}{\sqrt2}$.
 
-**La lettura.** I due stati $\ket{\phi_0}$ e $\ket{\phi_1}$ coincidono: il registro è un prodotto, e la risposta di un qubit non insegna nulla sull'altro. Quando invece sono diversi, i due qubit sono **intrecciati**, e se ne occupa la stazione [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1).
+**La lettura.** I due stati $\ket{\phi_0}$ e $\ket{\phi_1}$ coincidono: il registro è un prodotto, e la risposta di un qubit non insegna nulla sull'altro. Quando invece sono diversi, i due qubit sono **intrecciati**, e se ne occupa la stazione [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1).
 :::
 
 ::: esempio Un segno che sopravvive
@@ -258,7 +258,7 @@ Due persone hanno un qubit ciascuna dello stesso registro e misurano quando vogl
 - La misura è l'unica porta irreversibile, e serve anche a preparare gli stati.
 :::
 
-**Prima di questa lezione**: [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); [Misurare lungo un asse](unit:qubit-3).
+**Prima di questa lezione**: [Registri di qubit e porta di Hadamard](unit:spazi-complessi-e-prodotto-tensoriale-4); [Misura lungo un asse](unit:qubit-3).
 
 **Dopo questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2).
 

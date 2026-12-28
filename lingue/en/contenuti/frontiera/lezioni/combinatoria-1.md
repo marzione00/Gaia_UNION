@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-1
-titolo: Counting without listing
+titolo: Principles of counting
 sottotitolo: How many number plates, how many routes, how many handshakes: getting to the number without writing the list
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -250,7 +250,7 @@ A count by quotient gives $\tfrac{25}2$. What does it mean?
 - On small cases we list, and the comparison reveals the mistakes.
 :::
 
-**Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1).
+**Before this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1).
 
 **After this lesson**: [Arrangements, combinations, coefficients](unit:combinatoria-2).
 

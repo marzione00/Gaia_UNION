@@ -1,6 +1,6 @@
 ---
 unit: compilatori-3
-titolo: Improving without changing
+titolo: Code optimisation
 sottotitolo: How a compiler removes useless work, and why it must first prove that it is useless
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Why did adding a print make the computing time reappear?
 - The perfect compiler is impossible, the good one repeats as long as it pays.
 :::
 
-**Before this lesson**: [Translating a tree](unit:compilatori-2), [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**Before this lesson**: [Code generation](unit:compilatori-2), [Analysis of compiled code](unit:istruzioni-e-assembly-4).
 
-**After this lesson**: [Registers, interpreters and memory](unit:compilatori-4); for quantum circuits, [The same with fewer gates](unit:universalita-e-compilazione-3).
+**After this lesson**: [Register assignment and just-in-time translation](unit:compilatori-4); for quantum circuits, [Circuit optimisation and routing](unit:universalita-e-compilazione-3).
 
 **Further reading**: F. E. Allen, *Control Flow Analysis*, 1970; K. D. Cooper, L. Torczon, *Engineering a Compiler*, 2022.

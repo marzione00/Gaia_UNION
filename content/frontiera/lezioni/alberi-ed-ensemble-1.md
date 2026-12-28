@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-1
-titolo: Venti domande ai dati
+titolo: Alberi di decisione
 sottotitolo: Un modello che si legge come una serie di domande
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Una foglia contiene un solo dato, di classe A. Per un caso nuovo che ci cade den
 - È leggibile e instabile: pochi dati diversi possono cambiare la prima domanda.
 :::
 
-**Prima di questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3); [Un confine fra due specie](unit:classificazione-1).
+**Prima di questa lezione**: [Validazione incrociata](unit:impostazione-e-validazione-3); [Regola di Bayes e vicini più prossimi](unit:classificazione-1).
 
-**Dopo questa lezione**: [Quanto vale una domanda](unit:alberi-ed-ensemble-2).
+**Dopo questa lezione**: [Criteri di suddivisione](unit:alberi-ed-ensemble-2).
 
 **Per approfondire**: L. Breiman, J. Friedman, R. Olshen, C. Stone, *Classification and Regression Trees*, 1984; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 8.

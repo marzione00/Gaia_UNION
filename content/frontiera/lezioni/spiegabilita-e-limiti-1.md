@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-1
-titolo: Perché hai deciso così?
+titolo: Importanza delle variabili e spiegazioni
 sottotitolo: Interrogare un modello che nessuno riesce a leggere
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ Una persona a cui è stato negato un prestito chiede perché. Quale risposta le 
 - Dove la posta è alta, un modello che si legge è la prima scelta da provare.
 :::
 
-**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Più cause insieme](unit:regressione-3).
+**Prima di questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3); [Regressione multipla](unit:regressione-3).
 
-**Dopo questa lezione**: [Dividere il merito](unit:spiegabilita-e-limiti-2).
+**Dopo questa lezione**: [Valori di Shapley](unit:spiegabilita-e-limiti-2).
 
 **Per approfondire**: C. Molnar, *Interpretable Machine Learning*; R. Caruana e altri, «Intelligible Models for HealthCare», 2015; S. Wachter, B. Mittelstadt, C. Russell, «Counterfactual Explanations without Opening the Black Box», 2017; C. Rudin, «Stop Explaining Black Box Machine Learning Models for High Stakes Decisions», 2019.

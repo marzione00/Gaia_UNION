@@ -235,8 +235,8 @@ $X$ and $Y$ have variance $1$, and $\operatorname{Var}(X+Y)=1$. What is the corr
 - $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
 :::
 
-**Before this lesson**: [Two numbers together](unit:variabili-congiunte-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) for the geometric reading.
+**Before this lesson**: [Joint and conditional distributions](unit:variabili-congiunte-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) for the geometric reading.
 
-**After this lesson**: [Adding, predicting, conditioning](unit:variabili-congiunte-3).
+**After this lesson**: [Sums, prediction, conditional mean](unit:variabili-congiunte-3).
 
 **Further reading**: S. Ross, *A First Course in Probability*, the chapter on jointly distributed variables; G. Grimmett and D. Stirzaker, *Probability and Random Processes*, chapters 3 and 4.

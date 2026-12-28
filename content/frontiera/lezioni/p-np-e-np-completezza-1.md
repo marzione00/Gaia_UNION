@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-1
-titolo: Facile da controllare
+titolo: Le classi P e NP
 sottotitolo: Certi problemi hanno soluzioni che si verificano in un attimo e che nessuno sa trovare in fretta
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Perché si sceglie il tempo polinomiale come confine di «trattabile»?
 - Se trovare sia sempre facile quanto controllare è la domanda aperta $P=NP$.
 :::
 
-**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
+**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidibilità e riconoscibilità](unit:macchine-di-turing-2).
 
-**Dopo questa lezione**: [Riduzioni veloci](unit:p-np-e-np-completezza-2).
+**Dopo questa lezione**: [Riduzioni polinomiali](unit:p-np-e-np-completezza-2).
 
 **Per approfondire**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.

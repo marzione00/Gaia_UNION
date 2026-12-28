@@ -1,6 +1,6 @@
 ---
 unit: stima-4
-titolo: Estimates at work
+titolo: Bayesian estimation and the Cramér-Rao bound
 sottotitolo: Counting what hides and using what was already known
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -236,8 +236,8 @@ In the lake a third of the marks came off before the second catch. The estimate 
 - To count a hidden population we compare two independent catches.
 :::
 
-**Before this lesson**: [The most credible value](unit:stima-3); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [Maximum likelihood estimation](unit:stima-3); [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [A net for a fixed number](unit:intervalli-di-confidenza-1).
+**After this lesson**: [Meaning of a confidence interval](unit:intervalli-di-confidenza-1).
 
 **Further reading**: B. Efron and C. Morris, “Stein's Paradox in Statistics”, *Scientific American*, 1977; C. R. Rao, “Information and the Accuracy Attainable in the Estimation of Statistical Parameters”, *Bulletin of the Calcutta Mathematical Society*, 1945.

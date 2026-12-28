@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-2
-titolo: Binary digits of a phase
+titolo: The phase estimation algorithm
 sottotitolo: Each control qubit listens to a power of the gate, and the inverse transform writes the number
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ When can a single control qubit be used in place of $t$?
 - Without shortcuts $2^t-1$ gates are needed; when the powers are computed beforehand, $t$ are enough.
 :::
 
-**Before this lesson**: [Reading a turning angle](unit:stima-di-fase-1); [Building it with few gates](unit:trasformata-di-fourier-quantistica-3).
+**Before this lesson**: [The Hadamard test](unit:stima-di-fase-1); [Circuit implementation](unit:trasformata-di-fourier-quantistica-3).
 
-**After this lesson**: [When the phase falls between two places](unit:stima-di-fase-3).
+**After this lesson**: [Precision of the estimate](unit:stima-di-fase-3).
 
 **Further reading**: A. Y. Kitaev, “Quantum measurements and the Abelian stabilizer problem”, 1995; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.2.

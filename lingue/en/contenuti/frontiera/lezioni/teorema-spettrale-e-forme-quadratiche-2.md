@@ -231,8 +231,8 @@ Why is $A\vect{q}_1$ parallel to $\vect{q}_1$ at the maximum point?
 - Without symmetry all this can be missing.
 :::
 
-**Before this lesson**: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1) and [Diagonalising, step by step](unit:autovalori-3).
+**Before this lesson**: [Quadratic forms in two variables](unit:teorema-spettrale-e-forme-quadratiche-1) and [The diagonalisation procedure](unit:autovalori-3).
 
-**After this lesson**: [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3), with the complete procedure and the conics.
+**After this lesson**: [Principal axes, inertia, Sylvester's criterion](unit:teorema-spettrale-e-forme-quadratiche-3), with the complete procedure and the conics.
 
 **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on the spectral theorem; P. Halmos, *Finite-Dimensional Vector Spaces*.

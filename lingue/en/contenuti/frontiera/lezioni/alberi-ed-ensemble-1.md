@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-1
-titolo: Twenty questions to the data
+titolo: Decision trees
 sottotitolo: A model that reads like a series of questions
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ A leaf contains a single datum, of class A. For a new case that falls into it th
 - It is readable and unstable: a few different data may change the first question.
 :::
 
-**Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [A border between two species](unit:classificazione-1).
+**Before this lesson**: [Cross-validation](unit:impostazione-e-validazione-3); [The Bayes rule and nearest neighbours](unit:classificazione-1).
 
-**After this lesson**: [What a question is worth](unit:alberi-ed-ensemble-2).
+**After this lesson**: [Splitting criteria](unit:alberi-ed-ensemble-2).
 
 **Further reading**: L. Breiman, J. Friedman, R. Olshen, C. Stone, *Classification and Regression Trees*, 1984; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 8.

@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-3
-titolo: From the transformation to the matrix
+titolo: Associated matrix and change of basis
 sottotitolo: A procedure for every starting and arrival basis
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -246,8 +246,8 @@ You know $M$, the simple matrix in the basis of the columns of $P$. How do you o
 - Always check by applying the matrix to a vector whose fate is known.
 :::
 
-**Before this lesson**: [Null space, image and what is lost](unit:applicazioni-lineari-2) and [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
+**Before this lesson**: [Null space, image and the rank theorem](unit:applicazioni-lineari-2) and [Construction and change of basis](unit:spazi-basi-e-dimensione-3).
 
-**After this lesson**: [Moving images and robots](unit:applicazioni-lineari-4). For the bases that make a matrix diagonal: [Diagonalising, step by step](unit:autovalori-3).
+**After this lesson**: [Homogeneous coordinates, images, robotics](unit:applicazioni-lineari-4). For the bases that make a matrix diagonal: [The diagonalisation procedure](unit:autovalori-3).
 
 **Further reading**: S. Lang, *Linear Algebra*, the chapter on matrices and linear maps; S. Axler, *Linear Algebra Done Right*.

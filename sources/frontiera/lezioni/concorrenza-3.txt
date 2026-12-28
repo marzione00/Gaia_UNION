@@ -1,5 +1,5 @@
 unit: concorrenza-3
-titolo: Scambiarsi messaggi ¦ Exchanging messages
+titolo: Passaggio di messaggi ¦ Message passing
 sottotitolo: Invece di dividere un dato, consegnarlo: code con un numero di posti, e un filo solo che aspetta molte cose insieme ¦ Instead of sharing a piece of data, handing it over: queues with a number of places, and a single thread waiting for many things at once
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -256,9 +256,9 @@ Un filo mette una lista in coda. Che cosa può farne dopo?
 - Anche le code possono formare un giro di attese.
 @ Queues too can form a loop of waits.
 :::
-**Prima di questa lezione**: [Aspettare il proprio turno](unit:concorrenza-2), [Funzioni che ricordano](unit:oggetti-e-funzioni-3).
-@ **Before this lesson**: [Waiting one's turn](unit:concorrenza-2), [Functions that remember](unit:oggetti-e-funzioni-3).
-**Dopo questa lezione**: [Fare insieme per davvero](unit:concorrenza-4).
-@ **After this lesson**: [Really doing it together](unit:concorrenza-4).
+**Prima di questa lezione**: [Mutua esclusione e stallo](unit:concorrenza-2), [Chiusure e funzioni pure](unit:oggetti-e-funzioni-3).
+@ **Before this lesson**: [Mutual exclusion and deadlock](unit:concorrenza-2), [Closures and pure functions](unit:oggetti-e-funzioni-3).
+**Dopo questa lezione**: [Parallelismo e limiti di accelerazione](unit:concorrenza-4).
+@ **After this lesson**: [Parallelism and limits of speed-up](unit:concorrenza-4).
 **Per approfondire**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.
 @ **Further reading**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.

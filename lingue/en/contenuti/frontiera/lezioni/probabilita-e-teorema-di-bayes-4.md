@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-4
-titolo: Filters, faults, courtrooms
+titolo: Bayesian classification and decision thresholds
 sottotitolo: Many weak clues, one decision, and how a right calculation becomes unjust
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ The cost of losing a good message doubles. What changes?
 - The rarity of a fact proves something only in the comparison between two explanations.
 :::
 
-**Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [A number decided by chance](unit:variabili-discrete-1), where outcomes become numbers.
+**After this lesson**: [Random variables and expected value](unit:variabili-discrete-1), where outcomes become numbers.
 
 **Further reading**: L. Schneps and C. Colmez, *Math on Trial*, on numbers misused in trials; C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, chapter 13.

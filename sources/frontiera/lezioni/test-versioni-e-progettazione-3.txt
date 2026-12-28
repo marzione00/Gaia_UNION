@@ -1,5 +1,5 @@
 unit: test-versioni-e-progettazione-3
-titolo: La storia di un progetto ¦ The history of a project
+titolo: Controllo di versione ¦ Version control
 sottotitolo: Fotografie legate una all'altra, due strade che si riuniscono, e un nome che cambia se cambia un solo carattere ¦ Snapshots tied to one another, two roads that come back together, and a name that changes if a single character changes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,9 +271,9 @@ Qualcuno cambia una virgola nella prima di cento versioni. Quanti nomi cambiano?
 - Il nome di una versione è un'impronta di tutto il suo passato.
 @ The name of a version is a fingerprint of its whole past.
 :::
-**Prima di questa lezione**: [Prove che si scrivono da sole](unit:test-versioni-e-progettazione-2), [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
-@ **Before this lesson**: [Tests that write themselves](unit:test-versioni-e-progettazione-2), [Remembering the subproblems](unit:progettazione-di-algoritmi-2).
-**Dopo questa lezione**: [Parti che si possono cambiare](unit:test-versioni-e-progettazione-4).
-@ **After this lesson**: [Parts that can be changed](unit:test-versioni-e-progettazione-4).
+**Prima di questa lezione**: [Test basati su proprietà](unit:test-versioni-e-progettazione-2), [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
+@ **Before this lesson**: [Property-based testing](unit:test-versioni-e-progettazione-2), [Dynamic programming](unit:progettazione-di-algoritmi-2).
+**Dopo questa lezione**: [Coesione, accoppiamento, dipendenze](unit:test-versioni-e-progettazione-4).
+@ **After this lesson**: [Cohesion, coupling, dependencies](unit:test-versioni-e-progettazione-4).
 **Per approfondire**: S. Chacon, B. Straub, *Pro Git*, 2014; S. Khanna, K. Kunal, B. C. Pierce, *A Formal Investigation of Diff3*, 2007.
 @ **Further reading**: S. Chacon, B. Straub, *Pro Git*, 2014; S. Khanna, K. Kunal, B. C. Pierce, *A Formal Investigation of Diff3*, 2007.

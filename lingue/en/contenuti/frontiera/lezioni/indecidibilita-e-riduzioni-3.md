@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-3
-titolo: Transporting an impossibility
+titolo: Reductions and Rice's theorem
 sottotitolo: If I could solve this, I could solve that too: the argument that links impossible problems together
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -258,8 +258,8 @@ A program tries all the rows up to a hundred tiles and finds no solutions. What 
 - Problems without programs too, such as the tiles or ambiguous grammars, fall with the same method.
 :::
 
-**Before this lesson**: [The diagonal](unit:indecidibilita-e-riduzioni-2), [Two trees, two meanings](unit:grammatiche-e-analizzatori-2).
+**Before this lesson**: [The diagonal argument and incompleteness](unit:indecidibilita-e-riduzioni-2), [Ambiguity of grammars](unit:grammatiche-e-analizzatori-2).
 
-**After this lesson**: [Living with the impossible](unit:indecidibilita-e-riduzioni-4), [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
+**After this lesson**: [Soundness and completeness of analysers](unit:indecidibilita-e-riduzioni-4), [The Cook-Levin theorem](unit:p-np-e-np-completezza-3).
 
 **Further reading**: E. L. Post, *A Variant of a Recursively Unsolvable Problem*, 1946; M. Sipser, *Introduction to the Theory of Computation*, chapter 5.

@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-shor-2
-titolo: Il periodo in uno stato
+titolo: Preparazione dello stato periodico
 sottotitolo: Due registri, una lettura che lascia un pettine, e la trasformata che lo ascolta
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ In due esecuzioni il secondo registro dà valori diversi, e il primo dà $85$ e 
 - La velocità viene dalle costanti $a^{2^k}$, calcolate prima: le porte crescono come il cubo dei bit.
 :::
 
-**Prima di questa lezione**: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1); [Cifre binarie di una fase](unit:stima-di-fase-2).
+**Prima di questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1); [Algoritmo di stima di fase](unit:stima-di-fase-2).
 
-**Dopo questa lezione**: [Dalla lettura al periodo](unit:algoritmo-di-shor-3).
+**Dopo questa lezione**: [Frazioni continue ed estrazione del periodo](unit:algoritmo-di-shor-3).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.4, 3.7 e 3.8; S. Beauregard, «Circuit for Shor's algorithm using 2n+3 qubits», 2003.

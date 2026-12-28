@@ -1,6 +1,6 @@
 ---
 unit: autovalori-4
-titolo: Where eigenvalues lead
+titolo: Dynamical systems and stochastic matrices
 sottotitolo: Populations, web pages, sequences, oscillations
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -276,7 +276,7 @@ In the example of the web pages, what does the eigenvector with eigenvalue $1$ r
 - In systems that oscillate the eigenvectors are the modes of vibration, and the eigenvalues give the frequencies.
 :::
 
-**Before this lesson**: [Diagonalising, step by step](unit:autovalori-3).
+**Before this lesson**: [The diagonalisation procedure](unit:autovalori-3).
 
 **Elsewhere in the cluster**: the same idea returns in principal component analysis, where the eigenvectors of the covariance matrix point to the directions in which the data vary most; and in Quantumbra, where the eigenvalues of an observable are the possible outcomes of the measurement.
 

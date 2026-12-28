@@ -1,6 +1,6 @@
 ---
 unit: spazi-basi-e-dimensione-1
-titolo: How many directions are needed
+titolo: Linear combinations and independence
 sottotitolo: Combinations of vectors, superfluous directions and coordinates
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -232,7 +232,7 @@ With respect to the arrows $(1,0)$ and $(0,1)$ a point has coordinates $(4,2)$. 
 - Coordinates make sense only together with the basis in which they are written.
 :::
 
-**Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
 
 **After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages.
 

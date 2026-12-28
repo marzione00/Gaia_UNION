@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-2
-titolo: Il minimo dei confronti
+titolo: Limite inferiore dei confronti
 sottotitolo: Perché nessuno, mai, ordinerà un elenco qualunque con meno di log₂ n! domande
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Un elenco è ordinato per data. Lo si riordina per cliente con un metodo stabile
 - Un ordinamento stabile conserva l'ordine degli uguali.
 :::
 
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Quante domande servono](unit:entropia-e-informazione-1).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Sorpresa ed entropia](unit:entropia-e-informazione-1).
 
-**Dopo questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3).
+**Dopo questa lezione**: [Ordinamento rapido e ordinamento per conteggio](unit:ordinamento-e-ricerca-3).
 
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, la sezione sull'ordinamento con il minimo numero di confronti; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sull'ordinamento in tempo lineare.

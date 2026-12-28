@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-1
-titolo: Vicino e lontano
+titolo: Principio di località
 sottotitolo: Un processore passa buona parte del tempo ad aspettare la memoria, e tenere vicino ciò che servirà è metà del suo mestiere
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi

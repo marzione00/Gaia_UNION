@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-2
-titolo: Quanto vale una domanda
+titolo: Criteri di suddivisione
 sottotitolo: Misurare il disordine, e scegliere il taglio che lo riduce di più
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -273,8 +273,8 @@ La prima domanda dell'albero è il sesso. Che cosa si può concludere?
 
 **Dati**: R. J. Dawson, «The “Unusual Episode” Data Revisited», *Journal of Statistics Education*, 1995.
 
-**Prima di questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Quante domande servono](unit:entropia-e-informazione-1).
+**Prima di questa lezione**: [Alberi di decisione](unit:alberi-ed-ensemble-1); [Sorpresa ed entropia](unit:entropia-e-informazione-1).
 
-**Dopo questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3).
+**Dopo questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3).
 
 **Per approfondire**: J. R. Quinlan, «Induction of Decision Trees», *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 9.

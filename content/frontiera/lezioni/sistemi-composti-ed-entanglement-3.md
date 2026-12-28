@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-3
-titolo: Strumenti lontani
+titolo: Correlazioni a distanza e disuguaglianza di Bell
 sottotitolo: Risposte d'accordo in ogni direzione, e nessun messaggio
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Un astronauta in corsa vede Bruno misurare prima di Ada. Le probabilità delle r
 - Risposte già scritte e nessuna influenza a distanza: almeno una delle due idee è falsa.
 :::
 
-**Prima di questa lezione**: [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2); [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
+**Prima di questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2); [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
 
-**Dopo questa lezione**: [Il gioco delle due domande](unit:sistemi-composti-ed-entanglement-4).
+**Dopo questa lezione**: [Disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4).
 
 **Per approfondire**: J. S. Bell, «On the Einstein Podolsky Rosen Paradox», 1964; N. D. Mermin, «Is the moon there when nobody looks? Reality and the quantum theory», 1985; J. S. Bell, *Dicibile e indicibile in meccanica quantistica*.

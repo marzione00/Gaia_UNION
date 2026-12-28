@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-1
-titolo: Arrows that turn, systems that join
+titolo: Complex numbers and the tensor product
 sottotitolo: Numbers with a direction, and the way to describe two things together
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ Two pairs of coins have the same probabilities for every single coin. Do the two
 - Almost all the vectors of the composite system escape the products; for two two-state systems $c_{11}c_{22}=c_{12}c_{21}$ decides.
 :::
 
-**Before this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1) and [What a matrix does](unit:applicazioni-lineari-1).
+**Before this lesson**: [Linear combinations and independence](unit:spazi-basi-e-dimensione-1) and [Linear maps and matrices](unit:applicazioni-lineari-1).
 
-**After this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2).
+**After this lesson**: [Hermitian product and unitary matrices](unit:spazi-complessi-e-prodotto-tensoriale-2).
 
 **Further reading**: T. Needham, *Visual Complex Analysis*, the first chapter; R. Feynman, *QED: The Strange Theory of Light and Matter*, where amplitudes are told as clock hands.

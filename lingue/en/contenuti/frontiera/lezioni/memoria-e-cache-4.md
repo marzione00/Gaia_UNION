@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-4
-titolo: When memory sets the pace
+titolo: Memory and performance limits
 sottotitolo: Lists, searches and sorts measured in journeys, from the cache to disks with trillions of bytes
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ To merge $50$ sorted runs, how much memory is needed at least?
 - Runs and merging sort enormous data reading them twice.
 :::
 
-**Before this lesson**: [Cache-friendly programs](unit:memoria-e-cache-3).
+**Before this lesson**: [Optimisation of memory accesses](unit:memoria-e-cache-3).
 
-**After this lesson**: [One processor, many processes](unit:sistemi-operativi-1). The tree index is built in [Indexes and query plans](unit:basi-di-dati-3).
+**After this lesson**: [Processes and context switching](unit:sistemi-operativi-1). The tree index is built in [Indexes and query plans](unit:basi-di-dati-3).
 
 **Further reading**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal and J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.

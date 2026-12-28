@@ -1,6 +1,6 @@
 ---
 unit: reti-2
-titolo: La strada di un pacchetto
+titolo: Indirizzamento e instradamento
 sottotitolo: Nessuno conosce il percorso intero: ogni nodo sceglie soltanto il passo successivo, con una tabella di poche righe
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -73,7 +73,7 @@ $$\parte{z}{/0}\supset\parte{o}{/8}\supset\parte{s}{/16}\supset\parte{v}{/20}\ni
 
 La regola rende le tabelle **corte**: cento reti che stanno dalla stessa parte si annunciano con un prefisso solo. E permette le eccezioni: una filiale che si è spostata altrove riceve una riga più precisa, che vince sulla regola generale.
 
-**Chi riempie le tabelle.** Dentro un'organizzazione i router si scambiano informazioni e ne ricavano i cammini più corti. In un metodo ogni router racconta a tutti lo stato delle **proprie** linee; ciascuno ricostruisce la mappa intera e applica l'algoritmo di Dijkstra, visto in [Mappe, reti, pagine](unit:grafi-e-alberi-4). In un altro ognuno dice ai **vicini** quanto dista da ogni meta, e nessuno possiede la mappa.
+**Chi riempie le tabelle.** Dentro un'organizzazione i router si scambiano informazioni e ne ricavano i cammini più corti. In un metodo ogni router racconta a tutti lo stato delle **proprie** linee; ciascuno ricostruisce la mappa intera e applica l'algoritmo di Dijkstra, visto in [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4). In un altro ognuno dice ai **vicini** quanto dista da ogni meta, e nessuno possiede la mappa.
 
 ::: legge La distanza raccontata dai vicini
 Sia $c(x,v)$ il costo della linea fra $x$ e il vicino $v$, e $D_v(y)$ la distanza da $v$ a $y$ che $v$ dichiara. Il router $x$ aggiorna $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ e annota il vicino che dà il minimo. Con linee stabili le distanze diventano corrette in un numero finito di scambi.
@@ -244,8 +244,8 @@ Ogni router toglie uno a un contatore nella busta, e a zero butta il pacchetto. 
 - Un contatore nella busta impedisce i giri infiniti.
 :::
 
-**Prima di questa lezione**: [Buste dentro buste](unit:reti-1), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+**Prima di questa lezione**: [Protocolli a strati e commutazione di pacchetto](unit:reti-1), [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
 
-**Dopo questa lezione**: [Consegna garantita](unit:reti-3).
+**Dopo questa lezione**: [Trasmissione affidabile](unit:reti-3).
 
 **Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, i capitoli sullo strato di rete.

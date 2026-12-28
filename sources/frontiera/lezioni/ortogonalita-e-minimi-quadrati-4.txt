@@ -1,5 +1,5 @@
 unit: ortogonalita-e-minimi-quadrati-4
-titolo: Prevedere, tarare, dubitare ¦ Predicting, calibrating, doubting
+titolo: Regressione, taratura, incertezza ¦ Regression, calibration, uncertainty
 sottotitolo: La retta di regressione al lavoro, e i modi in cui può ingannare ¦ The regression line at work, and the ways in which it can deceive
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -301,9 +301,9 @@ Gli scarti di una retta sono $+3,0,-1,-2,-2,-1,0,+3$, nell'ordine delle $x$. Che
 - Un modello si giudica su dati che non ha visto.
 @ A model is judged on data it has not seen.
 :::
-**Prima di questa lezione**: [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
-@ **Before this lesson**: [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
-**Dopo questa lezione**: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1).
-@ **After this lesson**: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1).
+**Prima di questa lezione**: [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+@ **Before this lesson**: [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Dopo questa lezione**: [Forme quadratiche in due variabili](unit:teorema-spettrale-e-forme-quadratiche-1).
+@ **After this lesson**: [Quadratic forms in two variables](unit:teorema-spettrale-e-forme-quadratiche-1).
 **Per approfondire**: F. J. Anscombe, «Graphs in Statistical Analysis», *The American Statistician*, 1973, quattro gruppi di dati con la stessa retta e forme diversissime; G. James e altri, *An Introduction to Statistical Learning*, il capitolo sulla regressione.
 @ **Further reading**: F. J. Anscombe, “Graphs in Statistical Analysis”, *The American Statistician*, 1973, four data sets with the same line and very different shapes; G. James et al., *An Introduction to Statistical Learning*, the chapter on regression.

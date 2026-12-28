@@ -1,6 +1,6 @@
 ---
 unit: reti-4
-titolo: Sharing a channel
+titolo: Congestion control
 sottotitolo: Millions of programs slow down by themselves when the network is full, with no chief to order it, and a page reaches the screen
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -17,7 +17,7 @@ A central traffic warden would be impossible: nobody knows the map of the conver
 ## The idea in words {#idea}
 
 ::: idea Raising the voice slowly, lowering it at once
-In a room full of people talking each raises their voice a little to be heard better. When the noise becomes unbearable everybody realises they no longer understand anything, and everybody lowers their voice **a lot**. Then they start raising it slowly again. Whoever was speaking loudly has given up a lot, whoever was speaking softly a little. After a few rounds the voices are alike.
+In a room full of people talking each raises their voice a little to be heard better. When the noise becomes unbearable everybody realises they no longer understand anything, and everybody lowers their voice **a lot**. Then they start raising it slowly again. Whoever was speaking loudly has given up a lot, whoever was speaking softly a little. After a few rounds the voices are alike. In networks this balance is called **congestion control**.
 :::
 
 In the network the voice is the window: how many packets are kept in flight. The unbearable noise is a lost packet, a sign that somewhere a node is full. The rule is: add one at every round, halve at every loss.
@@ -248,8 +248,8 @@ A light site, with a distant server, takes half a second to open. What helps mos
 - A small page costs round trips: distance and number of steps count.
 :::
 
-**Before this lesson**: [Guaranteed delivery](unit:reti-3).
+**Before this lesson**: [Reliable transmission](unit:reti-3).
 
-**After this lesson**: [Querying a table](unit:basi-di-dati-1).
+**After this lesson**: [Queries in SQL](unit:basi-di-dati-1).
 
 **Further reading**: V. Jacobson and M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu and R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.

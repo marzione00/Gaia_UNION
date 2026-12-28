@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-1
-titolo: A program that judges the others
+titolo: The halting problem
 sottotitolo: Saying whether a program will halt: the most useful question that no program can always settle
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ A judge runs $P$ and answers "it halts" as soon as $P$ halts. Why is it only a s
 - For individual programs a proof can be sought, and often found.
 :::
 
-**Before this lesson**: [The machine that runs them all](unit:macchine-di-turing-3), [How many infinities there are](unit:insiemi-e-relazioni-3).
+**Before this lesson**: [The universal machine and the Church-Turing thesis](unit:macchine-di-turing-3), [Cardinality of infinite sets](unit:insiemi-e-relazioni-3).
 
-**After this lesson**: [The diagonal](unit:indecidibilita-e-riduzioni-2).
+**After this lesson**: [The diagonal argument and incompleteness](unit:indecidibilita-e-riduzioni-2).
 
 **Further reading**: C. Strachey, *An Impossible Program*, 1965; D. Harel, *Computers Ltd.: What They Really Can't Do*, 2000.

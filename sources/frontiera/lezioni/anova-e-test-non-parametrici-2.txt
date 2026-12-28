@@ -1,5 +1,5 @@
 unit: anova-e-test-non-parametrici-2
-titolo: La tavola della varianza ¦ The table of variance
+titolo: Tavola della varianza e legge F ¦ The analysis of variance table and the F distribution
 sottotitolo: Leggere una tavola, conoscere la legge F, sapere quando fidarsi ¦ Reading a table, knowing the F law, knowing when to trust it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -270,8 +270,8 @@ Un gruppo di quattro osservazioni è molto più disperso degli altri due, da tre
 - Il pericolo sta nei gruppi piccoli e molto dispersi.
 @ The danger lies in small, widely spread groups.
 :::
-**Prima di questa lezione**: [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
-@ **Before this lesson**: [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**Prima di questa lezione**: [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
+@ **Before this lesson**: [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
 **Dopo questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3).
 @ **After this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3).
 **Per approfondire**: G. W. Snedecor e W. G. Cochran, *Statistical Methods*, il capitolo 12; H. A. David, «First (?) Occurrence of Common Terms in Mathematical Statistics», *The American Statistician*, 1995.

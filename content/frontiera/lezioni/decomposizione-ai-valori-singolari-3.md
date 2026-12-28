@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-3
-titolo: Calcolare la decomposizione, invertire l'impossibile
+titolo: Calcolo della decomposizione e pseudoinversa
 sottotitolo: Il procedimento a mano, la pseudoinversa, la soluzione più corta
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ $A$ è $2\times 100$. Quale conviene diagonalizzare?
 - Con dati reali serve una soglia per decidere quali valori sono zero.
 :::
 
-**Prima di questa lezione**: [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2) e [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+**Prima di questa lezione**: [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2) e [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
 
-**Dopo questa lezione**: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4).
+**Dopo questa lezione**: [Compressione, raccomandazione, condizionamento](unit:decomposizione-ai-valori-singolari-4).
 
 **Per approfondire**: R. Penrose, «A Generalized Inverse for Matrices», *Mathematical Proceedings of the Cambridge Philosophical Society*, 1955; G. Golub e C. Van Loan, *Matrix Computations*.

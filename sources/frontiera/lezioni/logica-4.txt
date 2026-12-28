@@ -1,5 +1,5 @@
 unit: logica-4
-titolo: Circuiti, programmi, rompicapi ¦ Circuits, programs, puzzles
+titolo: Circuiti, vincoli e soddisfacibilità ¦ Circuits, constraints and satisfiability
 sottotitolo: Scrivere un problema come formula e lasciare che sia una macchina a cercare i valori giusti ¦ Writing a problem as a formula and letting a machine look for the right values
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ Per una formula con $300$ lettere un risolutore risponde in un secondo «insoddi
 - Da ogni tavola si ricava una formula, e da questa un circuito.
 @ From every table we obtain a formula, and from the formula a circuit.
 :::
-**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Dimostrare](unit:logica-3).
-@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Proving](unit:logica-3).
-**Dopo questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
-@ **After this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1), [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2), [Tecniche di dimostrazione](unit:logica-3).
+@ **Before this lesson**: [Connectives and quantifiers](unit:logica-2), [Proof techniques](unit:logica-3).
+**Dopo questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1), [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
+@ **After this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1), [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 **Per approfondire**: R. Smullyan, *Qual è il titolo di questo libro?*; D. Knuth, *The Art of Computer Programming*, volume 4B, sulla soddisfacibilità.
 @ **Further reading**: R. Smullyan, *What Is the Name of This Book?*; D. Knuth, *The Art of Computer Programming*, volume 4B, on satisfiability.

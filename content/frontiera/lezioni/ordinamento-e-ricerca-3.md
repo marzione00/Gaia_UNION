@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-3
-titolo: Attorno a un perno
+titolo: Ordinamento rapido e ordinamento per conteggio
 sottotitolo: Dividere con una scelta a caso, trovare la mediana senza ordinare, ordinare senza confrontare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ Quale elenco conviene ordinare per conteggio?
 - Con chiavi piccole si conta, senza confronti.
 :::
 
-**Prima di questa lezione**: [Il minimo dei confronti](unit:ordinamento-e-ricerca-2), [Media, varianza e tre leggi](unit:variabili-discrete-2). Lo stesso conto compare negli alberi a caso di [Alberi che restano bassi](unit:strutture-dati-3).
+**Prima di questa lezione**: [Limite inferiore dei confronti](unit:ordinamento-e-ricerca-2), [Varianza e principali leggi discrete](unit:variabili-discrete-2). Lo stesso conto compare negli alberi a caso di [Alberi di ricerca bilanciati](unit:strutture-dati-3).
 
-**Dopo questa lezione**: [Cercare fra miliardi di pagine](unit:ordinamento-e-ricerca-4).
+**Dopo questa lezione**: [Motori di ricerca e indice inverso](unit:ordinamento-e-ricerca-4).
 
 **Per approfondire**: C. A. R. Hoare, *Quicksort*, 1962; R. Sedgewick e K. Wayne, *Algorithms*, le sezioni sull'ordinamento rapido e sulle cifre.

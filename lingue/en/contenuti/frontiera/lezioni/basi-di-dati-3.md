@@ -68,7 +68,7 @@ $$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\math
 If every internal node has at least $b$ children, a tree with $h$ levels and $N$ keys satisfies about $h\le1+\log_b\!\big(\tfrac N2\big)$. With $b=200$, four levels are enough for over a billion keys.
 :::
 
-**When an index pays.** Finding the rows is cheap, fetching them is not: they are scattered in the table, and each may cost a journey. If the question concerns few of them the index wins. If it concerns $10\%$, reading the whole table in order is quicker, as was seen in [When memory sets the pace](unit:memoria-e-cache-4). The fraction of rows chosen is called **selectivity**. And every index slows down insertions, because it must be updated.
+**When an index pays.** Finding the rows is cheap, fetching them is not: they are scattered in the table, and each may cost a journey. If the question concerns few of them the index wins. If it concerns $10\%$, reading the whole table in order is quicker, as was seen in [Memory and performance limits](unit:memoria-e-cache-4). The fraction of rows chosen is called **selectivity**. And every index slows down insertions, because it must be updated.
 
 **Joining two tables.** The join is the most expensive operation, and has three classic realisations. With $R$ and $S$ rows in the two tables:
 
@@ -268,7 +268,7 @@ Two equivalent questions take very different times. What should be looked at fir
 - The machine estimates, compares equivalent plans and chooses; `EXPLAIN` shows it.
 :::
 
-**Before this lesson**: [Designing the tables](unit:basi-di-dati-2), [When memory sets the pace](unit:memoria-e-cache-4).
+**Before this lesson**: [Functional dependencies and normal forms](unit:basi-di-dati-2), [Memory and performance limits](unit:memoria-e-cache-4).
 
 **After this lesson**: [Transactions](unit:basi-di-dati-4).
 

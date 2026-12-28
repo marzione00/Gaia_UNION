@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-3
-titolo: Made-to-measure coordinates
+titolo: Change of variables
 sottotitolo: What a cell is worth when the grid bends, and the area under the bell
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -253,7 +253,7 @@ The volume under $e^{-x^2-y^2}$ over the whole plane is $\pi$. The area under $e
 - $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, going through the plane.
 :::
 
-**Before this lesson**: [Any region](unit:integrali-multipli-2).
+**Before this lesson**: [Integration over general regions](unit:integrali-multipli-2).
 
 **After this lesson**: [Masses, centroids, probabilities](unit:integrali-multipli-4).
 

@@ -1,5 +1,5 @@
 unit: spazi-basi-e-dimensione-3
-titolo: Trovare una base e cambiarla ¦ Finding a basis and changing it
+titolo: Costruzione e cambiamento di base ¦ Construction and change of basis
 sottotitolo: Colonne, righe, soluzioni e matrici di passaggio ¦ Columns, rows, solutions and change-of-basis matrices
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -312,8 +312,8 @@ La matrice $P$ porta dalle coordinate nella base $\mathcal B$ a quelle consuete.
 - Per ottenere le nuove coordinate si risolve $P\vect{y}=\vect{x}$.
 @ To obtain the new coordinates we solve $P\vect{y}=\vect{x}$.
 :::
-**Prima di questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
-@ **Before this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2) e [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
+@ **Before this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2) and [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 **Dopo questa lezione**: [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
 @ **After this lesson**: [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sui quattro sottospazi fondamentali; C. Meyer, *Matrix Analysis and Applied Linear Algebra*.

@@ -1,7 +1,7 @@
 ---
 unit: strutture-dati-2
-titolo: The box is calculated
-sottotitolo: Finding a name among ten million without looking for it: the hash table, its collisions and their exact price
+titolo: Hash tables
+sottotitolo: Finding a name among ten million without looking for it, and the exact price of collisions
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -249,8 +249,8 @@ Compared with a sorted list, what does a hash table do **worse**?
 - Order is lost: for intervals another structure is needed.
 :::
 
-**Before this lesson**: [Where to put things](unit:strutture-dati-1), [Clock arithmetic](unit:aritmetica-modulare-1). The birthday calculation is in [Queues, copies, collisions](unit:variabili-discrete-4).
+**Before this lesson**: [Arrays, lists, stacks and queues](unit:strutture-dati-1), [Arithmetic of residue classes](unit:aritmetica-modulare-1). The birthday calculation is in [Occupancy, attempts, collisions](unit:variabili-discrete-4).
 
-**After this lesson**: [Trees that stay low](unit:strutture-dati-3).
+**After this lesson**: [Balanced search trees](unit:strutture-dati-3).
 
 **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the chapter on hashing; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on hash tables.

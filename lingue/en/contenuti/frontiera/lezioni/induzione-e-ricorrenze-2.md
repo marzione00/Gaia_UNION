@@ -1,7 +1,7 @@
 ---
 unit: induzione-e-ricorrenze-2
-titolo: The principle and its forms
-sottotitolo: Strong induction, several steps back, the smallest failing case: when leaning on the previous one alone is not enough
+titolo: Strong induction and the least element principle
+sottotitolo: When leaning on the previous case alone is not enough
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -253,8 +253,8 @@ Let $m$ be the smallest number for which a sentence fails. What do we know about
 - An invariant, with induction on the moves, gives conclusions valid for every strategy.
 :::
 
-**Before this lesson**: [One layer at a time](unit:induzione-e-ricorrenze-1).
+**Before this lesson**: [The principle of induction](unit:induzione-e-ricorrenze-1).
 
-**After this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3), [Congruences and inverses](unit:aritmetica-modulare-2).
+**After this lesson**: [Linear recurrences](unit:induzione-e-ricorrenze-3), [Congruences and inverses](unit:aritmetica-modulare-2).
 
 **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*; A. Engel, *Problem-Solving Strategies*, the chapter on invariants.

@@ -1,5 +1,5 @@
 unit: formula-di-taylor-3
-titolo: Calcolare con gli sviluppi ¦ Calculating with expansions
+titolo: Calcolo con gli sviluppi ¦ Calculation with expansions
 sottotitolo: Sommare, moltiplicare e comporre polinomi per risolvere limiti e riconoscere forme ¦ Adding, multiplying and composing polynomials to solve limits and recognise shapes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -296,9 +296,9 @@ Attorno a zero $f(x)=3-2x^5+o(x^5)$. In zero $f$ ha:
 - La prima potenza che sopravvive dice la forma: pari un estremo, dispari un flesso.
 @ The first power that survives tells the shape: even an extremum, odd an inflection.
 :::
-**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
-@ **Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
-**Dopo questa lezione**: [Taylor al lavoro](unit:formula-di-taylor-4).
-@ **After this lesson**: [Taylor at work](unit:formula-di-taylor-4).
+**Prima di questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
+@ **Before this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
+**Dopo questa lezione**: [Derivate numeriche ed errori di arrotondamento](unit:formula-di-taylor-4).
+@ **After this lesson**: [Numerical derivatives and rounding errors](unit:formula-di-taylor-4).
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sulla formula di Taylor; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, dove compare, insieme alle funzioni inverse, il confronto di apertura.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 20; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, where the opening comparison appears together with the inverse functions.

@@ -268,10 +268,10 @@ Un nuovo metodo risolve la torre di $n$ dischi in $2^n-2$ mosse, secondo il suo 
 - Dimezzare il problema porta a costi logaritmici; ridurlo di uno con due chiamate porta a costi esponenziali.
 :::
 
-**Prima di questa lezione**: [Una funzione che chiama sé stessa](unit:ricorsione-1).
+**Prima di questa lezione**: [Definizione ricorsiva di una funzione](unit:ricorsione-1).
 
-**Dopo questa lezione**: [Progettare con la ricorsione](unit:ricorsione-3), dove il conto dei passi guida le scelte.
+**Dopo questa lezione**: [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3), dove il conto dei passi guida le scelte.
 
-**Altrove nell'ammasso**: la ricorrenza di Fibonacci si risolve anche con gli autovalori, in [Dove portano gli autovalori](unit:autovalori-4).
+**Altrove nell'ammasso**: la ricorrenza di Fibonacci si risolve anche con gli autovalori, in [Sistemi dinamici e matrici stocastiche](unit:autovalori-4).
 
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Concrete Mathematics*, primo capitolo, dedicato proprio alla torre di Hanoi; T. Cormen e altri, *Introduction to Algorithms*, il capitolo sulle ricorrenze.

@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-1
-titolo: A tape and a table
+titolo: Definition of a Turing machine
 sottotitolo: Read one square, write one, move by one: enough for every computation we can imagine
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ A machine reads a word. What are the possible outcomes?
 - There are three outcomes, and one is going on for ever.
 :::
 
-**Before this lesson**: [Machines with little memory](unit:automi-1), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Before this lesson**: [Deterministic finite automata](unit:automi-1), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
 
-**After this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2).
+**After this lesson**: [Decidability and recognisability](unit:macchine-di-turing-2).
 
 **Further reading**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.

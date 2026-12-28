@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-2
-titolo: Separabile o intrecciato
+titolo: Stati separabili e stati intrecciati
 sottotitolo: Riconoscere un legame, misurarlo, scioglierlo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ Una coppia ha quattro ampiezze tutte diverse da zero. Si può scrivere con due s
 - Creare un legame richiede un incontro; per romperlo basta una misura.
 :::
 
-**Prima di questa lezione**: [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+**Prima di questa lezione**: [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2).
 
-**Dopo questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Quante domande servono](unit:entropia-e-informazione-1); [Metà di una coppia](unit:matrici-densita-e-canali-2).
+**Dopo questa lezione**: [Correlazioni a distanza e disuguaglianza di Bell](unit:sistemi-composti-ed-entanglement-3); [Sorpresa ed entropia](unit:entropia-e-informazione-1); [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.5; W. K. Wootters, «Entanglement of Formation of an Arbitrary State of Two Qubits», 1998; R. Horodecki e altri, «Quantum entanglement», 2009.

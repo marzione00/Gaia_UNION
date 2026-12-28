@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-1
-titolo: Tre qubit per uno
+titolo: Codice a ripetizione
 sottotitolo: Scoprire un errore senza guardare il dato che ha colpito
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ Un qubit è girato di un grado attorno a $x$. Come lo corregge il codice?
 - La misura trasforma gli errori continui in errori interi.
 :::
 
-**Prima di questa lezione**: [Leggere un annuncio](unit:piattaforme-fisiche-4); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+**Prima di questa lezione**: [Metriche di prestazione](unit:piattaforme-fisiche-4); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
 
-**Dopo questa lezione**: [Ogni errore è fatto di due](unit:correzione-degli-errori-2).
+**Dopo questa lezione**: [Codice di Shor](unit:correzione-degli-errori-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, capitolo 5; P. W. Shor, «Scheme for reducing decoherence in quantum computer memory», 1995; S. J. Devitt, W. J. Munro, K. Nemoto, «Quantum error correction for beginners», 2013.

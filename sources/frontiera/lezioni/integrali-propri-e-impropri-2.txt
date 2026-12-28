@@ -1,5 +1,5 @@
 unit: integrali-propri-e-impropri-2
-titolo: Il teorema fondamentale ¦ The fundamental theorem
+titolo: Teorema fondamentale del calcolo ¦ The fundamental theorem of calculus
 sottotitolo: Accumulare e misurare la velocità sono operazioni inverse ¦ Accumulating and measuring speed are inverse operations
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -269,9 +269,9 @@ Una popolazione cresce al ritmo $r(t)$ individui all'anno. Che cosa rappresenta 
 - La continuità su tutto l'intervallo è una condizione da verificare.
 @ Continuity over the whole interval is a condition to be checked.
 :::
-**Prima di questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1).
-@ **Before this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1).
-**Dopo questa lezione**: [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
-@ **After this lesson**: [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
+**Prima di questa lezione**: [Integrale definito](unit:integrali-propri-e-impropri-1).
+@ **Before this lesson**: [The definite integral](unit:integrali-propri-e-impropri-1).
+**Dopo questa lezione**: [Ricerca delle primitive](unit:integrali-propri-e-impropri-3).
+@ **After this lesson**: [Determination of antiderivatives](unit:integrali-propri-e-impropri-3).
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 14; E. Hairer e G. Wanner, *Analysis by Its History*, il capitolo II.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 14; E. Hairer and G. Wanner, *Analysis by Its History*, chapter II.

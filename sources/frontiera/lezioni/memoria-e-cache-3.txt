@@ -1,5 +1,5 @@
 unit: memoria-e-cache-3
-titolo: Programmi amici della cache ¦ Cache-friendly programs
+titolo: Ottimizzazione degli accessi alla memoria ¦ Optimisation of memory accesses
 sottotitolo: Cambiare l'ordine dei cicli, lavorare a quadretti, disporre i dati: tre mosse che lasciano uguale il risultato e cambiano il tempo ¦ Changing the order of the loops, working by tiles, arranging the data: three moves that leave the result the same and change the time
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,7 +286,7 @@ Un programma apre un cliente alla volta, scelto dall'utente, e ne mostra tutti i
 :::
 **Prima di questa lezione**: [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
 @ **Before this lesson**: [Blocks, sets, tags](unit:memoria-e-cache-2).
-**Dopo questa lezione**: [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
-@ **After this lesson**: [When memory sets the pace](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
+@ **After this lesson**: [Memory and performance limits](unit:memoria-e-cache-4).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 6; U. Drepper, *What Every Programmer Should Know About Memory*, 2007.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 6; U. Drepper, *What Every Programmer Should Know About Memory*, 2007.

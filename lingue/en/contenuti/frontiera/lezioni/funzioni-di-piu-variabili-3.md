@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-3
-titolo: Chains and second derivatives
+titolo: The chain rule and second derivatives
 sottotitolo: Differentiating composite functions, curves hidden in an equation, surfaces that bend
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ For the curve $F(x,y)=0$, at a point $F_y=0$ and $F_x\neq0$. Then:
 - At second order a function is a number, a gradient and a quadratic form.
 :::
 
-**Before this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2). For quadratic forms: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1).
+**Before this lesson**: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2). For quadratic forms: [Quadratic forms in two variables](unit:teorema-spettrale-e-forme-quadratiche-1).
 
-**After this lesson**: [Errors, networks, temperatures](unit:funzioni-di-piu-variabili-4).
+**After this lesson**: [Propagation of uncertainties and backpropagation](unit:funzioni-di-piu-variabili-4).
 
 **Further reading**: J. H. Hubbard and B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, chapters 1 and 2; H. B. Callen, *Thermodynamics*, on Maxwell's relations.

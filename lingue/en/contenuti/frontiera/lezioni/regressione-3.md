@@ -1,6 +1,6 @@
 ---
 unit: regressione-3
-titolo: Several causes together
+titolo: Multiple regression
 sottotitolo: What “all else being equal” means, and when it can be said
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ We study whether a course improves the final marks. Which column is it better to
 - Which columns to put in is decided by knowledge of the phenomenon.
 :::
 
-**Before this lesson**: [The linear model](unit:regressione-2); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Before this lesson**: [The linear model](unit:regressione-2); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
-**After this lesson**: [Checking a model](unit:regressione-4).
+**After this lesson**: [Model diagnostics](unit:regressione-4).
 
 **Further reading**: G. U. Yule, “An Investigation into the Causes of Changes in Pauperism in England”, *Journal of the Royal Statistical Society*, 1899; D. A. Freedman, *Statistical Models: Theory and Practice*, chapters 1 and 6.

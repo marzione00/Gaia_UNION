@@ -1,5 +1,5 @@
 unit: indecidibilita-e-riduzioni-4
-titolo: Convivere con l'impossibile ¦ Living with the impossible
+titolo: Correttezza e completezza degli analizzatori ¦ Soundness and completeness of analysers
 sottotitolo: Come lavorano gli strumenti veri: tacere nel dubbio, sbagliare da una parte sola, mettere una scadenza ¦ How real tools work: staying silent when in doubt, being wrong on one side only, setting a deadline
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -290,9 +290,9 @@ Perché per certi compiti si usano linguaggi in cui ogni programma si ferma?
 - Controllare una dimostrazione è decidibile: chi scrive il programma può aiutare la macchina.
 @ Checking a proof is decidable: whoever writes the program can help the machine.
 :::
-**Prima di questa lezione**: [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
-@ **Before this lesson**: [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3), [What a program promises](unit:fondamenti-di-programmazione-2).
-**Dopo questa lezione**: [Facile da controllare](unit:p-np-e-np-completezza-1), [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
-@ **After this lesson**: [Easy to check](unit:p-np-e-np-completezza-1), [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Prima di questa lezione**: [Riduzioni e teorema di Rice](unit:indecidibilita-e-riduzioni-3), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
+@ **Before this lesson**: [Reductions and Rice's theorem](unit:indecidibilita-e-riduzioni-3), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
+**Dopo questa lezione**: [Le classi P e NP](unit:p-np-e-np-completezza-1), [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
+@ **After this lesson**: [The classes P and NP](unit:p-np-e-np-completezza-1), [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 **Per approfondire**: F. Nielson, H. R. Nielson, C. Hankin, *Principles of Program Analysis*, 1999; F. Cohen, *Computer Viruses: Theory and Experiments*, 1984.
 @ **Further reading**: F. Nielson, H. R. Nielson, C. Hankin, *Principles of Program Analysis*, 1999; F. Cohen, *Computer Viruses: Theory and Experiments*, 1984.

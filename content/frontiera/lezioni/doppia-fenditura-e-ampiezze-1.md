@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-1
-titolo: Un elettrone alla volta
+titolo: Interferenza di singoli elettroni
 sottotitolo: Ogni arrivo è un punto, la figura è di tutti
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -273,6 +273,6 @@ Vicino a una fenditura un gas viene urtato soltanto dagli elettroni che passano 
 
 **Prima di questa lezione**: [Interferenza e interferometri](unit:physics-28); [Complessi, aritmetica e polinomi](unit:math-p03).
 
-**Dopo questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
+**Dopo questa lezione**: [Somma delle ampiezze](unit:doppia-fenditura-e-ampiezze-2); [Ampiezze e interferenza](unit:qubit-1).
 
 **Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitolo 1; P. G. Merli, G. F. Missiroli, G. Pozzi, «On the statistical aspect of electron interference phenomena», 1976; R. Bach e altri, «Controlled double-slit electron diffraction», 2013.

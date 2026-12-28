@@ -1,5 +1,5 @@
 unit: derivate-e-studio-di-funzione-3
-titolo: Studiare una funzione ¦ Studying a function
+titolo: Studio di funzione ¦ Analysis of a function
 sottotitolo: Ricostruire l'intero grafico da pochi segni: crescita, punti stazionari, curvatura, comportamento lontano ¦ Rebuilding the whole graph from a few signs: growth, stationary points, curvature, behaviour far away
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,9 +285,9 @@ Perché in ottimizzazione si cercano funzioni convesse?
 - Convessa: un minimo locale è assoluto.
 @ Convex: a local minimum is absolute.
 :::
-**Prima di questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
-@ **Before this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
-**Dopo questa lezione**: [Scegliere il meglio](unit:derivate-e-studio-di-funzione-4).
-@ **After this lesson**: [Choosing the best](unit:derivate-e-studio-di-funzione-4).
+**Prima di questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
+@ **Before this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Dopo questa lezione**: [Problemi di ottimo e propagazione degli errori](unit:derivate-e-studio-di-funzione-4).
+@ **After this lesson**: [Optimisation problems and error propagation](unit:derivate-e-studio-di-funzione-4).
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 11 e la sua appendice; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 11 and its appendix; J. Stewart, *Calculus*, chapter 4.

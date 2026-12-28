@@ -1,7 +1,7 @@
 ---
 unit: insiemi-e-relazioni-1
-titolo: Raccogliere e confrontare
-sottotitolo: Insiemi, sottoinsiemi e operazioni: il vocabolario con cui è scritta tutta la matematica
+titolo: Insiemi e operazioni
+sottotitolo: Il vocabolario con cui è scritta tutta la matematica
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -251,6 +251,6 @@ Aggiungendo un elemento a un insieme finito, il numero dei suoi sottoinsiemi:
 
 **Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Contare senza elencare](unit:combinatoria-1).
+**Dopo questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Principi del conteggio](unit:combinatoria-1).
 
 **Per approfondire**: P. Halmos, *Teoria elementare degli insiemi*; G. Lolli, *Guida alla teoria degli insiemi*.

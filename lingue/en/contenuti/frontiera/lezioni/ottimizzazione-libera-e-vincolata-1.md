@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-1
-titolo: The lowest point
+titolo: Minima and critical points
 sottotitolo: Bowls, saddles and narrow valleys: how to look for a minimum when the variables are many
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ $f$ is smooth on a closed disc. The candidates for the global minimum are:
 - The valley reached depends on the start.
 :::
 
-**Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Before this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
 
-**After this lesson**: [Recognising a minimum](unit:ottimizzazione-libera-e-vincolata-2).
+**After this lesson**: [Sufficient conditions and convexity](unit:ottimizzazione-libera-e-vincolata-2).
 
 **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapter 9; I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, chapter 4.

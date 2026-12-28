@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-1
-titolo: Volumes in slices
+titolo: The double integral and Fubini's theorem
 sottotitolo: From strips to columns, and from columns to sections
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ If $f=5$ is constant and both sides of the rectangle are doubled, the integral:
 - Divided by the area of the base, the integral is the average.
 :::
 
-**Before this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1), [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Before this lesson**: [The definite integral](unit:integrali-propri-e-impropri-1), [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
 
-**After this lesson**: [Any region](unit:integrali-multipli-2).
+**After this lesson**: [Integration over general regions](unit:integrali-multipli-2).
 
 **Further reading**: Archimedes, *The Method*; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*, the chapter on multiple integrals.

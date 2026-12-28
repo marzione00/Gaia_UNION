@@ -1,5 +1,5 @@
 unit: spazio-casualita-e-bqp-4
-titolo: Sommare ampiezze ¦ Adding amplitudes
+titolo: La classe BQP ¦ The class BQP
 sottotitolo: Che cosa può fare davvero un calcolatore quantistico, e perché «prova tutto insieme» è una spiegazione sbagliata ¦ What a quantum computer can really do, and why "it tries everything at once" is a wrong explanation
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 Un articolo di giornale spiega: «un calcolatore quantistico con quaranta qubit prova mille miliardi di soluzioni **contemporaneamente**». Se fosse così, basterebbe scrivere tutti i certificati possibili, controllarli insieme e leggere quello buono: ogni problema di NP sarebbe risolto. Eppure chi li progetta dice il contrario. Dov'è l'errore?
 @ A newspaper article explains: "a quantum computer with forty qubits tries a thousand billion solutions **at the same time**". If this were so, it would be enough to write all the possible certificates, check them together and read the good one: every problem of NP would be solved. And yet those who design them say the opposite. Where is the mistake?
 :::
-Nella lezione [La moneta che interferisce](unit:qubit-1) abbiamo visto che un qubit ha **ampiezze**, numeri con un segno, e che la misura dà un risultato con probabilità uguale al quadrato del modulo. Qui guardiamo un intero calcolo come una somma di cammini.
-@ In the lesson [The coin that interferes](unit:qubit-1) we saw that a qubit has **amplitudes**, numbers with a sign, and that measurement gives a result with probability equal to the square of the modulus. Here we look at an entire computation as a sum of paths.
+Nella lezione [Ampiezze e interferenza](unit:qubit-1) abbiamo visto che un qubit ha **ampiezze**, numeri con un segno, e che la misura dà un risultato con probabilità uguale al quadrato del modulo. Qui guardiamo un intero calcolo come una somma di cammini.
+@ In the lesson [Amplitudes and interference](unit:qubit-1) we saw that a qubit has **amplitudes**, numbers with a sign, and that measurement gives a result with probability equal to the square of the modulus. Here we look at an entire computation as a sum of paths.
 
 # idea
 ::: idea Silenzio ovunque, tranne in un posto ¦ Silence everywhere, except in one place
@@ -273,9 +273,9 @@ Perché le probabilità di una moneta non danno mai interferenza distruttiva?
 - Per i problemi NP-completi nessun vantaggio esponenziale è noto.
 @ For NP-complete problems no exponential advantage is known.
 :::
-**Prima di questa lezione**: [La mappa delle classi](unit:spazio-casualita-e-bqp-3), [La moneta che interferisce](unit:qubit-1).
-@ **Before this lesson**: [The map of the classes](unit:spazio-casualita-e-bqp-3), [The coin that interferes](unit:qubit-1).
-**Dopo questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1). Per i circuiti che sfruttano le interferenze: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1).
-@ **After this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1). For the circuits that exploit interference: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1).
+**Prima di questa lezione**: [Gerarchia delle classi di complessità](unit:spazio-casualita-e-bqp-3), [Ampiezze e interferenza](unit:qubit-1).
+@ **Before this lesson**: [The hierarchy of complexity classes](unit:spazio-casualita-e-bqp-3), [Amplitudes and interference](unit:qubit-1).
+**Dopo questa lezione**: [Termini e numeri di Church](unit:lambda-calcolo-tipi-e-correttezza-1). Per i circuiti che sfruttano le interferenze: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1).
+@ **After this lesson**: [Terms and Church numerals](unit:lambda-calcolo-tipi-e-correttezza-1). For the circuits that exploit interference: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1).
 **Per approfondire**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.
 @ **Further reading**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.

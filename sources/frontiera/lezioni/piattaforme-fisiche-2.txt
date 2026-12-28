@@ -1,5 +1,5 @@
 unit: piattaforme-fisiche-2
-titolo: Un atomo fatto di metallo ¦ An atom made of metal
+titolo: Il qubit transmon ¦ The transmon qubit
 sottotitolo: Un circuito elettrico con livelli di energia, e il trucco che ne isola due ¦ An electrical circuit with energy levels, and the trick that isolates two of them
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -305,9 +305,9 @@ Hai un generatore perfetto, capace di impulsi brevissimi. Perché non usi una po
 - L'anarmonia fissa la velocità delle porte: qualche volta $\tfrac1{|\alpha|}$, cioè una ventina di nanosecondi.
 @ The anharmonicity sets the speed of the gates: a few times $\tfrac1{|\alpha|}$, that is some twenty nanoseconds.
 :::
-**Prima di questa lezione**: [Due livelli in un mondo caldo](unit:piattaforme-fisiche-1); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4).
-@ **Before this lesson**: [Two levels in a warm world](unit:piattaforme-fisiche-1); [Energy, time, pushes](unit:osservabili-e-autovalori-4).
-**Dopo questa lezione**: [Atomi, ioni e un laser](unit:piattaforme-fisiche-3).
-@ **After this lesson**: [Atoms, ions and a laser](unit:piattaforme-fisiche-3).
+**Prima di questa lezione**: [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4).
+@ **Before this lesson**: [Temperature and state preparation](unit:piattaforme-fisiche-1); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4).
+**Dopo questa lezione**: [Ioni intrappolati e atomi neutri](unit:piattaforme-fisiche-3).
+@ **After this lesson**: [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3).
 **Per approfondire**: J. Koch e altri, «Charge-insensitive qubit design derived from the Cooper pair box», 2007; Y. Nakamura, Y. A. Pashkin, J. S. Tsai, «Coherent control of macroscopic quantum states in a single-Cooper-pair box», 1999; F. Motzoi e altri, «Simple pulses for elimination of leakage in weakly nonlinear qubits», 2009; Accademia reale svedese delle scienze, *The Nobel Prize in Physics 2025*.
 @ **Further reading**: J. Koch and others, “Charge-insensitive qubit design derived from the Cooper pair box”, 2007; Y. Nakamura, Y. A. Pashkin, J. S. Tsai, “Coherent control of macroscopic quantum states in a single-Cooper-pair box”, 1999; F. Motzoi and others, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, 2009; Royal Swedish Academy of Sciences, *The Nobel Prize in Physics 2025*.

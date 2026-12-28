@@ -1,6 +1,6 @@
 ---
 unit: reti-1
-titolo: Buste dentro buste
+titolo: Protocolli a strati e commutazione di pacchetto
 sottotitolo: Un messaggio si spezza, si avvolge quattro volte e viaggia insieme a quelli di milioni di sconosciuti
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 - Per un file lungo conta il tratto più lento.
 :::
 
-**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [Dal comando al programma](unit:sistemi-operativi-4).
+**Prima di questa lezione**: [Numerazione binaria](unit:rappresentazione-dellinformazione-1), [Creazione dei processi e scrittura sicura dei file](unit:sistemi-operativi-4).
 
-**Dopo questa lezione**: [La strada di un pacchetto](unit:reti-2).
+**Dopo questa lezione**: [Indirizzamento e instradamento](unit:reti-2).
 
 **Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, capitolo 1.

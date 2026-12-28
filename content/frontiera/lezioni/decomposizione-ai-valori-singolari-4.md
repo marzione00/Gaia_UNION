@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-4
-titolo: Comprimere, consigliare, diffidare
+titolo: Compressione, raccomandazione, condizionamento
 sottotitolo: Immagini, gusti nascosti e sistemi che ingigantiscono gli errori
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ In un sistema di raccomandazione il terzo fattore latente ha valori alti per fil
 - Troncare e regolarizzare rinunciano a ciò che i dati non sanno dire.
 :::
 
-**Prima di questa lezione**: [Calcolare la decomposizione, invertire l'impossibile](unit:decomposizione-ai-valori-singolari-3).
+**Prima di questa lezione**: [Calcolo della decomposizione e pseudoinversa](unit:decomposizione-ai-valori-singolari-3).
 
-**Dopo questa lezione**: [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**Dopo questa lezione**: [Numeri complessi e prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1).
 
 **Per approfondire**: Y. Koren, R. Bell e C. Volinsky, «Matrix Factorization Techniques for Recommender Systems», *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.

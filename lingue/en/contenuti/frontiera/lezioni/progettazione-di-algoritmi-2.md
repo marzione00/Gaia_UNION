@@ -1,7 +1,7 @@
 ---
 unit: progettazione-di-algoritmi-2
-titolo: Remembering the subproblems
-sottotitolo: Dynamic programming: a table in which every box is calculated only once, and the last is the answer
+titolo: Dynamic programming
+sottotitolo: A table in which every box is calculated only once, and the last is the answer
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,7 +275,7 @@ What does the principle of optimality say?
 - Climbing back up the table we rebuild the choices.
 :::
 
-**Before this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1), [Designing with recursion](unit:ricorsione-3).
+**Before this lesson**: [Greedy algorithms](unit:progettazione-di-algoritmi-1), [Recursive design of algorithms](unit:ricorsione-3).
 
 **After this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3).
 

@@ -1,5 +1,5 @@
 unit: istruzioni-e-assembly-3
-titolo: Chiamare una funzione ¦ Calling a function
+titolo: Pila e convenzioni di chiamata ¦ The stack and calling conventions
 sottotitolo: La pila ricorda dove tornare, e un accordo dice a chi appartengono i registri ¦ The stack remembers where to return, and an agreement says to whom the registers belong
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,9 +285,9 @@ Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne
 - Una chiamata in fondo alla funzione può diventare un salto.
 @ A call at the bottom of the function can become a jump.
 :::
-**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
-@ **Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2), [A function that calls itself](unit:ricorsione-1).
-**Dopo questa lezione**: [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
-@ **After this lesson**: [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
+@ **Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2), [Recursive definition of a function](unit:ricorsione-1).
+**Dopo questa lezione**: [Analisi del codice compilato](unit:istruzioni-e-assembly-4).
+@ **After this lesson**: [Analysis of compiled code](unit:istruzioni-e-assembly-4).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3.

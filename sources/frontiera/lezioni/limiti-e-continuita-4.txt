@@ -1,5 +1,5 @@
 unit: limiti-e-continuita-4
-titolo: Soluzioni garantite e salti pericolosi ¦ Guaranteed solutions and dangerous jumps
+titolo: Teorema degli zeri e teorema di Weierstrass ¦ The intermediate value and Weierstrass theorems
 sottotitolo: Che cosa la continuità assicura prima di fare un solo conto, e che cosa succede dove manca ¦ What continuity ensures before a single calculation, and what happens where it is missing
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,9 +284,9 @@ La bisezione restituisce $x=1{,}5708$ per la funzione $\tan x$ fra $1$ e $2$. È
 - Vicino a un salto un errore minuscolo cambia la decisione.
 @ Near a jump a tiny error changes the decision.
 :::
-**Prima di questa lezione**: [Calcolare i limiti](unit:limiti-e-continuita-3).
-@ **Before this lesson**: [Calculating limits](unit:limiti-e-continuita-3).
-**Dopo questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
-@ **After this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Prima di questa lezione**: [Calcolo dei limiti](unit:limiti-e-continuita-3).
+@ **Before this lesson**: [Calculation of limits](unit:limiti-e-continuita-3).
+**Dopo questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **After this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; M. Spivak, *Calculus*, i capitoli 7 e 8.
 @ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; M. Spivak, *Calculus*, chapters 7 and 8.

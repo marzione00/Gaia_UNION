@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-3
-titolo: Cercare il punto debole
+titolo: Esempi avversari
 sottotitolo: Quanto poco basta per ingannare una rete, e come renderla più solida
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Un cartello di stop ha due strisce di nastro adesivo sopra. Tu lo riconosci senza pensarci. Il sistema di un'auto legge un limite di velocità. Eppure sulle foto di prova aveva un'accuratezza altissima. Che cosa misurava quell'accuratezza, e che cosa dimenticava?
 :::
 
-Una prova su casi presi a sorte dice come va **di solito**. Qualcuno che vuole farti sbagliare sceglie invece il caso peggiore. Sono due domande lontane, e una rete può essere eccellente nella prima e fragilissima nella seconda.
+Una prova su casi presi a sorte dice come va **di solito**. Qualcuno che vuole farti sbagliare sceglie invece il caso peggiore. Sono due domande lontane, e una rete può essere eccellente nella prima e fragilissima nella seconda. I casi costruiti apposta per ingannare una rete si chiamano **esempi avversari**.
 
 ## L'idea in parole {#idea}
 
@@ -270,8 +270,8 @@ Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è 
 - Ci si difende addestrandosi sul caso peggiore, controllando i dati, e lasciando a una persona le decisioni gravi.
 :::
 
-**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Dividere il merito](unit:spiegabilita-e-limiti-2).
+**Prima di questa lezione**: [Algoritmo di retropropagazione](unit:gradiente-e-retropropagazione-2); [Valori di Shapley](unit:spiegabilita-e-limiti-2).
 
-**Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
+**Dopo questa lezione**: [Equità e affidabilità dei modelli](unit:spiegabilita-e-limiti-4).
 
 **Per approfondire**: I. Goodfellow, J. Shlens, C. Szegedy, «Explaining and Harnessing Adversarial Examples», 2015; A. Madry e altri, «Towards Deep Learning Models Resistant to Adversarial Attacks», 2018; N. Carlini e altri, «On Evaluating Adversarial Robustness», 2019.

@@ -264,8 +264,8 @@ Un sottogruppo $H$ ha $6$ elementi in un gruppo di $24$. Le sue classi laterali 
 - $\mathbb Z_n$ è un campo se e solo se $n$ è primo.
 :::
 
-**Prima di questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+**Prima di questa lezione**: [Gruppi di simmetria](unit:gruppi-anelli-e-campi-finiti-1), [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
 
-**Dopo questa lezione**: [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
+**Dopo questa lezione**: [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
 
 **Per approfondire**: I. N. Herstein, *Algebra*; M. Artin, *Algebra*.

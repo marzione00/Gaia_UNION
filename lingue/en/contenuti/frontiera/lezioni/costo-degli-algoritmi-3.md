@@ -276,8 +276,8 @@ When does a logarithm appear in the solution?
 - A small saving repeated at every level changes the exponent.
 :::
 
-**Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Designing with recursion](unit:ricorsione-3).
+**Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Recursive design of algorithms](unit:ricorsione-3).
 
-**After this lesson**: [Measuring for real](unit:costo-degli-algoritmi-4). Recurrences that go down by one are in [Solving a recurrence](unit:induzione-e-ricorrenze-3).
+**After this lesson**: [Experimental measurement of performance](unit:costo-degli-algoritmi-4). Recurrences that go down by one are in [Linear recurrences](unit:induzione-e-ricorrenze-3).
 
 **Further reading**: V. Strassen, *Gaussian Elimination is not Optimal*, 1969; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on divide and conquer.

@@ -74,7 +74,7 @@ How many bytes are read is told by the register: `rax` asks for $8$, `eax` $4$, 
 | jump if $a<b$, if $a\le b$ | `jl`, `jle` | `jb`, `jbe` |
 | jump if $a>b$, if $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
 
-The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Integers with a sign](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
+The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
 
 ::: legge Choices and loops with jumps
 - A **choice** jumps over the lines to be avoided: comparison, jump with the **opposite** condition, lines of the true case, exit label.
@@ -231,8 +231,8 @@ A program checks `cmp rdi, 18` and then `jb` to reject minors. Somebody passes $
 - An invariant and a decreasing quantity prove that a loop is correct.
 :::
 
-**Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
 
-**After this lesson**: [Calling a function](unit:istruzioni-e-assembly-3).
+**After this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3; J. Bentley, *Programming Pearls*, the chapter on the correctness of programs.

@@ -245,7 +245,7 @@ Quale cambio di base modifica la crescita?
 - Il costo ammortizzato è un totale garantito; una singola operazione può essere cara.
 :::
 
-**Prima di questa lezione**: [Quanto cresce](unit:costo-degli-algoritmi-1), [Dove mettere le cose](unit:strutture-dati-1).
+**Prima di questa lezione**: [Ordine di crescita](unit:costo-degli-algoritmi-1), [Array, liste, pile e code](unit:strutture-dati-1).
 
 **Dopo questa lezione**: [Ricorrenze e teorema principale](unit:costo-degli-algoritmi-3).
 

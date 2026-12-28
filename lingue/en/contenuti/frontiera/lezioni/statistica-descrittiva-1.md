@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-1
-titolo: A heap of numbers
+titolo: Measures of location and spread
 sottotitolo: Mean, median and spread: what remains of many data
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ You want to inform those who enter an office where waits are often short and som
 - To join different groups we weight the means with the sizes.
 :::
 
-**Before this lesson**: [A number decided by chance](unit:variabili-discrete-1), for the expected value of a variable; [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), where the mean is a projection.
+**Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1), for the expected value of a variable; [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1), where the mean is a projection.
 
-**After this lesson**: [Quantiles, deviations, shapes](unit:statistica-descrittiva-2).
+**After this lesson**: [Quantiles, deviations, skewness](unit:statistica-descrittiva-2).
 
 **Further reading**: D. Spiegelhalter, *The Art of Statistics*, the first two chapters; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapters on mean and standard deviation.

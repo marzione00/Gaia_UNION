@@ -1,7 +1,7 @@
 ---
 unit: intervalli-di-confidenza-1
-titolo: Una rete per un numero fisso
-sottotitolo: Che cosa promette davvero un intervallo di confidenza al 95%
+titolo: Significato di un intervallo di confidenza
+sottotitolo: Che cosa promette davvero il 95%
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -225,8 +225,8 @@ Perché nessuno usa intervalli per la media al $100\%$?
 - Più confidenza allarga; quadruplicare i dati dimezza.
 :::
 
-**Prima di questa lezione**: [Stime al lavoro](unit:stima-4); [Quanti dati servono](unit:teoremi-limite-3).
+**Prima di questa lezione**: [Stima bayesiana e limite di Cramér e Rao](unit:stima-4); [Numerosità del campione](unit:teoremi-limite-3).
 
-**Dopo questa lezione**: [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
+**Dopo questa lezione**: [Distribuzione t di Student](unit:intervalli-di-confidenza-2).
 
 **Per approfondire**: J. Neyman, «On the Two Different Aspects of the Representative Method», *Journal of the Royal Statistical Society*, 1934; L. Wasserman, *All of Statistics*, il capitolo 6.

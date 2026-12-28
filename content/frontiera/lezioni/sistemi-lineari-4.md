@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-4
-titolo: Reti, reazioni e curve
+titolo: Reti, bilanciamento di reazioni, interpolazione
 sottotitolo: Dal problema al sistema, e dal sistema alla risposta
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ Si vuole una parabola che passi per cinque punti scelti a caso. Che cosa ci si a
 - La soluzione del sistema va confrontata con i vincoli del problema.
 :::
 
-**Prima di questa lezione**: [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
 
-**Dopo questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), per i sistemi con troppe equazioni, e la stazione su [matrici e determinanti](unit:matrici-e-determinanti-1).
+**Dopo questa lezione**: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1), per i sistemi con troppe equazioni, e la stazione su [matrici e determinanti](unit:matrici-e-determinanti-1).
 
 **Per approfondire**: G. Strang, *Introduction to Applied Mathematics*, sulle reti e sulle equazioni di equilibrio; per le reazioni, le unità di chimica della prima galassia.

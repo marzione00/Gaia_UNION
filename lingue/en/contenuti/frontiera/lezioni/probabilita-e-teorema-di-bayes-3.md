@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-3
-titolo: Trees, tables, ratios
+titolo: Trees, tables, likelihood ratios
 sottotitolo: Three ways of writing the same calculation, and one that can be done in the head
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -251,6 +251,6 @@ Two witnesses tell the same version. When is it legitimate to multiply their lik
 
 **Before this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
 
-**After this lesson**: [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**After this lesson**: [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
 
 **Further reading**: S. B. McGrayne, *The Theory That Would Not Die*, the history of the theorem; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapter 3.

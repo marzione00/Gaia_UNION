@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-3
-titolo: Costruire la scatola
+titolo: Costruzione dell'oracolo
 sottotitolo: Dalle condizioni scritte a parole al segno meno, e che cosa fare se le soluzioni sono in numero ignoto
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Anna, Bruno e Carla decidono chi viene alla riunione. Deve esserci almeno uno fra Anna e Bruno. Se viene Anna deve venire anche Carla. Bruno e Carla insieme litigano, e quindi al più uno dei due. Chi può venire? E come si spiega tutto questo a una porta quantistica?
 :::
 
-Finora la scatola era data: riconosceva le soluzioni e basta. In un caso vero la scatola va costruita, porta per porta, a partire dalle condizioni. È il pezzo più lungo del circuito, e di solito decide quanto costa l'intera ricerca.
+Finora la scatola era data: riconosceva le soluzioni e basta. In un caso vero la scatola va costruita, porta per porta, a partire dalle condizioni. È il pezzo più lungo del circuito, e di solito decide quanto costa l'intera ricerca. Nei libri la scatola si chiama **oracolo**.
 
 Resta poi una domanda che la [formula del numero di passi](unit:algoritmo-di-grover-2) lascia aperta: di solito nessuno sa in anticipo quante siano le soluzioni.
 
@@ -270,8 +270,8 @@ Raddoppi il numero di clausole e lasci uguali le lettere e le soluzioni. Che cos
 - Se $M$ è ignoto si tira a sorte il numero di passi sotto un tetto crescente, e si controlla ogni lettura.
 :::
 
-**Prima di questa lezione**: [Una rotazione alla volta](unit:algoritmo-di-grover-2); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+**Prima di questa lezione**: [Interpretazione geometrica](unit:algoritmo-di-grover-2); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
 
-**Dopo questa lezione**: [Dove conviene](unit:algoritmo-di-grover-4).
+**Dopo questa lezione**: [Ottimalità e punto di pareggio](unit:algoritmo-di-grover-4).
 
 **Per approfondire**: M. Boyer, G. Brassard, P. Høyer, A. Tapp, «Tight bounds on quantum searching», 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 6.1 e 6.4.

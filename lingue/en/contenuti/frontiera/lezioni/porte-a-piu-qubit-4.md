@@ -1,6 +1,6 @@
 ---
 unit: porte-a-piu-qubit-4
-titolo: All the values, one answer
+titolo: Quantum parallelism
 sottotitolo: What is gained by computing on a superposition, and what is not
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ How many $H$ gates are needed to prepare the sum of the $2^{20}$ configurations 
 - From $n$ qubits at most $n$ bits can be extracted.
 :::
 
-**Before this lesson**: [Compute, then undo](unit:porte-a-piu-qubit-3); [Adding amplitudes](unit:spazio-casualita-e-bqp-4), for the general limits of quantum computing.
+**Before this lesson**: [Reversible computation and service qubits](unit:porte-a-piu-qubit-3); [The class BQP](unit:spazio-casualita-e-bqp-4), for the general limits of quantum computing.
 
-**After this lesson**: [An alphabet of two letters](unit:universalita-e-compilazione-1).
+**After this lesson**: [Universal gate sets](unit:universalita-e-compilazione-1).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 2.1 and 2.2; H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, “Quantum fingerprinting”, 2001; A. S. Holevo, “Bounds for the quantity of information transmitted by a quantum communication channel”, 1973.

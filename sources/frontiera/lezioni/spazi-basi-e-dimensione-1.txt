@@ -1,5 +1,5 @@
 unit: spazi-basi-e-dimensione-1
-titolo: Quante direzioni servono ¦ How many directions are needed
+titolo: Combinazioni lineari e indipendenza ¦ Linear combinations and independence
 sottotitolo: Combinazioni di vettori, direzioni superflue e coordinate ¦ Combinations of vectors, superfluous directions and coordinates
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,8 +268,8 @@ Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali son
 - Le coordinate hanno senso soltanto insieme alla base in cui sono scritte.
 @ Coordinates make sense only together with the basis in which they are written.
 :::
-**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
-@ **Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+@ **Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
 **Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi.
 @ **After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages.
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sugli spazi vettoriali; S. Lang, *Algebra lineare*.

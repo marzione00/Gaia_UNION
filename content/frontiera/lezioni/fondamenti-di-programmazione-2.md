@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-2
-titolo: Che cosa promette un programma
+titolo: Specifica e correttezza di un programma
 sottotitolo: Condizioni prima e dopo, una frase vera a ogni giro, una quantità che cala: dimostrare che un ciclo è giusto
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Di un ciclo si è dimostrato che conserva $I$ e che $I\wedge\lnot c$ dà il risu
 - Partire dalla frase che deve restare vera aiuta a **scrivere** il ciclo.
 :::
 
-**Prima di questa lezione**: [Una riga alla volta](unit:fondamenti-di-programmazione-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+**Prima di questa lezione**: [Stato, assegnamento, strutture di controllo](unit:fondamenti-di-programmazione-1), [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
 
-**Dopo questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3).
+**Dopo questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3).
 
 **Per approfondire**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.

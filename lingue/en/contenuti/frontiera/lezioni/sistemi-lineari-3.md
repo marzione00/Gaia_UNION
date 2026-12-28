@@ -1,7 +1,7 @@
 ---
 unit: sistemi-lineari-3
-titolo: Elimination, one move at a time
-sottotitolo: Gauss's algorithm, back substitution, pivots and cost
+titolo: The Gaussian elimination algorithm
+sottotitolo: Back substitution, pivots and cost
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,8 +268,8 @@ During elimination the zeros of the first column stay zeros even while working o
 - With rounded numbers choose the largest pivot of the column.
 :::
 
-**Before this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2).
+**Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
 
-**After this lesson**: [Networks, reactions and curves](unit:sistemi-lineari-4), where systems are built starting from a problem.
+**After this lesson**: [Networks, balancing of reactions, interpolation](unit:sistemi-lineari-4), where systems are built starting from a problem.
 
 **Further reading**: G. Golub and C. Van Loan, *Matrix Computations*, on elimination and pivoting; L. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on stability.

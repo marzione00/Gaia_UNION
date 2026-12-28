@@ -1,6 +1,6 @@
 unit: aritmetica-modulare-3
-titolo: Calcolare con numeri enormi ¦ Calculating with huge numbers
-sottotitolo: Potenze per quadrati, i teoremi di Fermat e di Eulero, il teorema cinese dei resti ¦ Powers by squaring, the theorems of Fermat and Euler, the Chinese remainder theorem
+titolo: Potenze modulari e teorema cinese dei resti ¦ Modular powers and the Chinese remainder theorem
+sottotitolo: Potenze per quadrati, i teoremi di Fermat e di Eulero ¦ Powers by squaring, the theorems of Fermat and Euler
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -298,7 +298,7 @@ Di un numero si conoscono i resti modulo $4$ e modulo $6$. Il teorema cinese gar
 :::
 **Prima di questa lezione**: [Congruenze e inversi](unit:aritmetica-modulare-2).
 @ **Before this lesson**: [Congruences and inverses](unit:aritmetica-modulare-2).
-**Dopo questa lezione**: [Codici, chiavi, calendari](unit:aritmetica-modulare-4), [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
-@ **After this lesson**: [Codes, keys, calendars](unit:aritmetica-modulare-4), [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
+**Dopo questa lezione**: [Codici di controllo e sistema RSA](unit:aritmetica-modulare-4), [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
+@ **After this lesson**: [Check codes and the RSA system](unit:aritmetica-modulare-4), [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
 **Per approfondire**: H. Davenport, *Aritmetica superiore*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.
 @ **Further reading**: H. Davenport, *The Higher Arithmetic*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.

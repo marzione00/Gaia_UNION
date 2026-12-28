@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-3
-titolo: Around a pivot
+titolo: Quicksort and counting sort
 sottotitolo: Dividing with a random choice, finding the median without sorting, sorting without comparing
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ Which list is it best to sort by counting?
 - With small keys we count, without comparisons.
 :::
 
-**Before this lesson**: [The minimum of comparisons](unit:ordinamento-e-ricerca-2), [Mean, variance and three distributions](unit:variabili-discrete-2). The same calculation appears in the random trees of [Trees that stay low](unit:strutture-dati-3).
+**Before this lesson**: [The lower bound on comparisons](unit:ordinamento-e-ricerca-2), [Variance and the main discrete distributions](unit:variabili-discrete-2). The same calculation appears in the random trees of [Balanced search trees](unit:strutture-dati-3).
 
-**After this lesson**: [Searching among billions of pages](unit:ordinamento-e-ricerca-4).
+**After this lesson**: [Search engines and the inverted index](unit:ordinamento-e-ricerca-4).
 
 **Further reading**: C. A. R. Hoare, *Quicksort*, 1962; R. Sedgewick and K. Wayne, *Algorithms*, the sections on quicksort and on radix sort.

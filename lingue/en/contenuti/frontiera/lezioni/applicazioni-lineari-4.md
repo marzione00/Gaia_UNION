@@ -1,7 +1,7 @@
 ---
 unit: applicazioni-lineari-4
-titolo: Moving images and robots
-sottotitolo: Homogeneous coordinates, chains of transformations, filters
+titolo: Homogeneous coordinates, images, robotics
+sottotitolo: Translations written as matrices, chains of transformations, filters
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,8 +267,8 @@ Is the translation of the plane by $(3,0)$, without homogeneous coordinates, a l
 - Blurring an image or looking for its edges are linear maps too.
 :::
 
-**Before this lesson**: [From the transformation to the matrix](unit:applicazioni-lineari-3).
+**Before this lesson**: [Associated matrix and change of basis](unit:applicazioni-lineari-3).
 
-**After this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), where angles and distances come into play.
+**After this lesson**: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1), where angles and distances come into play.
 
 **Further reading**: J. Hughes et al., *Computer Graphics: Principles and Practice*, the chapters on transformations; J. Craig, *Introduction to Robotics*, on the kinematics of arms.

@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-1
-titolo: Doing one thing, then another
+titolo: Composition of transformations
 sottotitolo: Matrices as actions, the product as a sequence, the determinant as an area
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -250,7 +250,7 @@ Two reflections are applied one after the other. What can be said of the result?
 - $\det(BA)=\det B\,\det A$.
 :::
 
-**Before this lesson**: vectors in the plane and [One point that satisfies everyone](unit:sistemi-lineari-1).
+**Before this lesson**: vectors in the plane and [Linear equations and their solution set](unit:sistemi-lineari-1).
 
 **After this lesson**: [Product, inverse, determinant](unit:matrici-e-determinanti-2), with matrices of every size.
 

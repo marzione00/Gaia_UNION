@@ -1,6 +1,6 @@
 ---
 unit: raggruppamento-2
-titolo: Two moves that repeat
+titolo: The k-means algorithm and mixture models
 sottotitolo: Assigning and moving: the algorithm of the means and that of the bells
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ A large wide group stands next to a small narrow one. Which method tells them ap
 - $k$-means is the limit of equal, very narrow bells.
 :::
 
-**Before this lesson**: [Groups nobody has named](unit:raggruppamento-1); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [Variability within and between clusters](unit:raggruppamento-1); [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [Trees and density](unit:raggruppamento-3).
+**After this lesson**: [Hierarchical and density-based methods](unit:raggruppamento-3).
 
 **Further reading**: S. P. Lloyd, “Least Squares Quantization in PCM”, *IEEE Transactions on Information Theory*, 1982; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapters 8 and 14.

@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-1
-titolo: Probability as area
+titolo: Probability density
 sottotitolo: When the possible values are infinite, every point weighs zero and a stretch weighs something
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ The curve $F$ is very steep around $x=5$. What does it mean?
 - The density has a unit of measurement, and can exceed one.
 :::
 
-**Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1).
 
-**After this lesson**: [Waits and bells](unit:variabili-continue-2).
+**After this lesson**: [Exponential and normal distributions](unit:variabili-continue-2).
 
 **Further reading**: S. Ross, *A First Course in Probability*, the chapter on continuous variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5.

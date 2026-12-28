@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-1
-titolo: One neuron, then many
+titolo: The artificial neuron and universal approximation
 sottotitolo: Blurred lines that combine into a curved boundary
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ A ramp neuron has negative weights and a negative threshold, and all its inputs 
 - One layer is enough in theory; more layers can do the same with far fewer neurons.
 :::
 
-**Before this lesson**: [From the line to probability](unit:classificazione-2); [The widest road](unit:metodi-kernel-1).
+**Before this lesson**: [Logistic regression](unit:classificazione-2); [Maximum-margin classifiers](unit:metodi-kernel-1).
 
-**After this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2).
+**After this lesson**: [The backpropagation algorithm](unit:gradiente-e-retropropagazione-2).
 
 **Further reading**: I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, chapter 6; M. Minsky, S. Papert, *Perceptrons*, 1969; M. Telgarsky, “Benefits of depth in neural networks”, 2016.

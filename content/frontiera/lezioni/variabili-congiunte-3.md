@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-3
-titolo: Sommare, prevedere, condizionare
+titolo: Somme, previsione, media condizionata
 sottotitolo: Tre strumenti per fare i conti quando le variabili sono più di una
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -255,6 +255,6 @@ Il negozio passa agli appuntamenti: i clienti sono esattamente $40$ ogni giorno,
 
 **Prima di questa lezione**: [Covarianza e indipendenza](unit:variabili-congiunte-2).
 
-**Dopo questa lezione**: [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Dopo questa lezione**: [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
 **Per approfondire**: J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 9; S. Ross, *Introduction to Probability Models*, il capitolo sul condizionamento.

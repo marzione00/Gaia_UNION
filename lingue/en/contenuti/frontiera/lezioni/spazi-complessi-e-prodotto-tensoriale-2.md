@@ -1,7 +1,7 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-2
-titolo: Angles and unions in complex spaces
-sottotitolo: Hermitian product, unitary matrices, tensor product of matrices
+titolo: Hermitian product and unitary matrices
+sottotitolo: Angles in complex spaces, and separate actions on two systems
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -229,8 +229,8 @@ On the diagonal of a matrix we find $2+i$. Can it be Hermitian?
 - Some unitary matrices link the two systems and escape the form $A\otimes B$.
 :::
 
-**Before this lesson**: [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1) and [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Before this lesson**: [Complex numbers and the tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1) and [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**After this lesson**: [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**After this lesson**: [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
 **Further reading**: P. Halmos, *Finite-Dimensional Vector Spaces*, the sections on tensor products; S. Axler, *Linear Algebra Done Right*, the chapter on self-adjoint operators.

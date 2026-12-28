@@ -1,7 +1,7 @@
 ---
 unit: variabili-discrete-4
-titolo: Code, copie, collisioni
-sottotitolo: Quanto spazio, quanti tentativi e quanta fortuna servono a un calcolatore
+titolo: Occupazioni, tentativi, collisioni
+sottotitolo: Quanto spazio e quanta fortuna servono a un calcolatore
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -248,8 +248,8 @@ Con una media di tre chiamate al minuto e tre linee, quanto spesso il traffico d
 - Si progetta sulla coda della distribuzione, dopo aver controllato che gli eventi siano davvero indipendenti.
 :::
 
-**Prima di questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
+**Prima di questa lezione**: [Scelta del modello probabilistico](unit:variabili-discrete-3).
 
-**Dopo questa lezione**: [La probabilità come area](unit:variabili-continue-1).
+**Dopo questa lezione**: [Densità di probabilità](unit:variabili-continue-1).
 
 **Per approfondire**: M. Mitzenmacher ed E. Upfal, *Probability and Computing*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, il capitolo VI.

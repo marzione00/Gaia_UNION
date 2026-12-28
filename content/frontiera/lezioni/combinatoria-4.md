@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-4
-titolo: Password, mani di carte, reti
+titolo: Probabilità, sicurezza, collaudo
 sottotitolo: Il contare al lavoro: quanto è rara una mano, quanto costa una regola, come provare dieci opzioni con sei collaudi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Con otto collaudi la costruzione della lezione copre le coppie fra al più:
 - Per coprire tutte le coppie bastano pochi collaudi: crescono come un logaritmo.
 :::
 
-**Prima di questa lezione**: [Contare due volte](unit:combinatoria-3).
+**Prima di questa lezione**: [Inclusione ed esclusione](unit:combinatoria-3).
 
-**Dopo questa lezione**: [Code, copie, collisioni](unit:variabili-discrete-4), [Password, modelli, canali](unit:entropia-e-informazione-4).
+**Dopo questa lezione**: [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4), [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
 
 **Per approfondire**: D. R. Kuhn, R. Kacker e Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer e P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.

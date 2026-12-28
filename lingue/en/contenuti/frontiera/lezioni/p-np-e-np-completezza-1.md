@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-1
-titolo: Easy to check
+titolo: The classes P and NP
 sottotitolo: Certain problems have solutions that are verified in a moment and that nobody can find quickly
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Why is polynomial time chosen as the boundary of "tractable"?
 - Whether finding is always as easy as checking is the open question $P=NP$.
 :::
 
-**Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Deciding, or only recognising](unit:macchine-di-turing-2).
+**Before this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Decidability and recognisability](unit:macchine-di-turing-2).
 
-**After this lesson**: [Fast reductions](unit:p-np-e-np-completezza-2).
+**After this lesson**: [Polynomial reductions](unit:p-np-e-np-completezza-2).
 
 **Further reading**: L. Fortnow, *The Golden Ticket: P, NP, and the Search for the Impossible*, 2013; M. Sipser, *The History and Status of the P versus NP Question*, 1992.

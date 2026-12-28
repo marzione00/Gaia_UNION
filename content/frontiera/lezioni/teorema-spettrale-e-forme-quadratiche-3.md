@@ -1,7 +1,7 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-3
-titolo: Trovare gli assi
-sottotitolo: Diagonalizzazione ortogonale, coniche, criterio di Sylvester
+titolo: Assi principali, inerzia, criterio di Sylvester
+sottotitolo: Diagonalizzazione ortogonale e classificazione delle coniche
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -266,8 +266,8 @@ Un'ellisse $\vect{x}^{\mathsf T}A\vect{x}=1$ ha autovalori $\tfrac1{25}$ e $\tfr
 - Tutti i determinanti $\Delta_k$ positivi: forma definita positiva.
 :::
 
-**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
 
-**Dopo questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4).
+**Dopo questa lezione**: [Modi normali, inerzia, covarianza](unit:teorema-spettrale-e-forme-quadratiche-4).
 
 **Per approfondire**: C. Meyer, *Matrix Analysis and Applied Linear Algebra*, il capitolo su autovalori e forme quadratiche; G. Golub e C. Van Loan, *Matrix Computations*, sul metodo di Jacobi.

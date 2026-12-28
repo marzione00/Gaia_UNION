@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-3
-titolo: Risolvere una ricorrenza
+titolo: Ricorrenze lineari
 sottotitolo: Dalla regola «ogni termine dai precedenti» a una formula che arriva subito al termine voluto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -278,8 +278,8 @@ $a_n=1{,}2\,a_{n-1}-10$, con punto fisso $50$. Partendo da $51$:
 - $a_n=qa_{n-1}+c$ si legge come scarto dal punto fisso, moltiplicato per $q$ a ogni passo.
 :::
 
-**Prima di questa lezione**: [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+**Prima di questa lezione**: [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
 
-**Dopo questa lezione**: [Rate, piastrelle, conigli](unit:induzione-e-ricorrenze-4), [Oscillazioni, epidemie, circuiti](unit:equazioni-differenziali-4).
+**Dopo questa lezione**: [Ammortamenti, tassellazioni, popolazioni](unit:induzione-e-ricorrenze-4), [Oscillazioni, epidemie, circuiti](unit:equazioni-differenziali-4).
 
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*, i capitoli 1 e 6; M. Livio, *La sezione aurea*.

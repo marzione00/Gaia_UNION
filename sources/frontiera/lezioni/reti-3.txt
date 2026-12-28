@@ -1,5 +1,5 @@
 unit: reti-3
-titolo: Consegna garantita ¦ Guaranteed delivery
+titolo: Trasmissione affidabile ¦ Reliable transmission
 sottotitolo: Costruire un canale sicuro sopra uno che perde, con conferme, numeri e un po' di pazienza ¦ Building a reliable channel on top of one that loses, with acknowledgements, numbers and a little patience
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,9 +274,9 @@ Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si 
 - La certezza reciproca è impossibile: si progettano operazioni che si possono ripetere.
 @ Mutual certainty is impossible: we design operations that can be repeated.
 :::
-**Prima di questa lezione**: [La strada di un pacchetto](unit:reti-2).
-@ **Before this lesson**: [The route of a packet](unit:reti-2).
-**Dopo questa lezione**: [Dividersi un canale](unit:reti-4). La divisione fra polinomi, su cui si basano i controlli più severi, è in [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
-@ **After this lesson**: [Sharing a channel](unit:reti-4). The division between polynomials, on which the stricter checks rest, is in [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3).
+**Prima di questa lezione**: [Indirizzamento e instradamento](unit:reti-2).
+@ **Before this lesson**: [Addressing and routing](unit:reti-2).
+**Dopo questa lezione**: [Controllo della congestione](unit:reti-4). La divisione fra polinomi, su cui si basano i controlli più severi, è in [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3).
+@ **After this lesson**: [Congestion control](unit:reti-4). The division between polynomials, on which the stricter checks rest, is in [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3).
 **Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, il capitolo sullo strato di trasporto.
 @ **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, the chapter on the transport layer.

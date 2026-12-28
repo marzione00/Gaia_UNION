@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-3
-titolo: Designing with recursion
+titolo: Recursive design of algorithms
 sottotitolo: Four questions, divide and conquer, results worth remembering
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -316,7 +316,7 @@ A function divides the data into two halves, solves them both and then combines 
 
 **Before this lesson**: [Recursion and induction](unit:ricorsione-2).
 
-**After this lesson**: [Recursion at work](unit:ricorsione-4), with expressions, mazes and figures that repeat.
+**After this lesson**: [Recursive structures and languages](unit:ricorsione-4), with expressions, mazes and figures that repeat.
 
 **To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

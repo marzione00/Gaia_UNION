@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 La luce che esce da uno schermo è polarizzata in verticale, e la vorresti orizzontale. Hai soltanto filtri polarizzatori, che sanno fare una cosa sola: togliere luce. Un filtro orizzontale la toglie tutta. Con un filtro a $45°$ davanti ne passa un quarto. Quanti filtri servono per ruotarla di $90°$ perdendone meno del dieci per cento?
 :::
 
-Il trucco dei due filtri compare già in [Dalla fase alla misura](unit:qubit-4). Qui lo prendiamo sul serio: ogni filtro fa una domanda, e chi passa non è più quello di prima. La regola che dice quanto passa e in che stato è la stessa per i fotoni, per gli spin e per i registri di qubit.
+Il trucco dei due filtri compare già in [Interferometria di fase](unit:qubit-4). Qui lo prendiamo sul serio: ogni filtro fa una domanda, e chi passa non è più quello di prima. La regola che dice quanto passa e in che stato è la stessa per i fotoni, per gli spin e per i registri di qubit.
 
 ## L'idea in parole {#idea}
 
@@ -47,7 +47,7 @@ Ogni passo è di $30°$ e lo supera il $\cos^230°=75\%$ dei fotoni. Tre passi: 
 Togli il filtro di mezzo: sale o scende la luce in uscita? Toglili tutti e due i primi. Poi cerca, con tre filtri, la disposizione che ne fa passare di più senza cambiare l'ultimo.
 :::
 
-Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quota $\left(\cos^2\tfrac{90°}n\right)^n$: è il conto di [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4), e il $90\%$ si raggiunge con $24$ filtri.
+Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quota $\left(\cos^2\tfrac{90°}n\right)^n$: è il conto di [Misura senza interazione](unit:doppia-fenditura-e-ampiezze-4), e il $90\%$ si raggiunge con $24$ filtri.
 
 ## Il formalismo {#formalismo}
 
@@ -262,8 +262,8 @@ Un proiettore ha rango $2$ su uno spazio di dimensione $4$. Se la risposta è qu
 - Le domande parziali, con proiettori di rango maggiore, disturbano meno.
 :::
 
-**Prima di questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
+**Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
 
-**Dopo questa lezione**: [Distinguere due stati](unit:misura-e-regola-di-born-3).
+**Dopo questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2; J. J. Sakurai, *Meccanica quantistica moderna*, capitolo 1; M. Born, «Zur Quantenmechanik der Stoßvorgänge», 1926.

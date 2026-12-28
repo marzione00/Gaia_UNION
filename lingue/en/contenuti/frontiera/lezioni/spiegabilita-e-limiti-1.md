@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-1
-titolo: Why did you decide that?
+titolo: Variable importance and explanations
 sottotitolo: Questioning a model that nobody can read
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ A person who has been refused a loan asks why. Which answer is most useful to th
 - Where the stakes are high, a model that can be read is the first choice to try.
 :::
 
-**Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [Several causes together](unit:regressione-3).
+**Before this lesson**: [Random forests](unit:alberi-ed-ensemble-3); [Multiple regression](unit:regressione-3).
 
-**After this lesson**: [Sharing the credit](unit:spiegabilita-e-limiti-2).
+**After this lesson**: [Shapley values](unit:spiegabilita-e-limiti-2).
 
 **Further reading**: C. Molnar, *Interpretable Machine Learning*; R. Caruana and others, “Intelligible Models for HealthCare”, 2015; S. Wachter, B. Mittelstadt, C. Russell, “Counterfactual Explanations without Opening the Black Box”, 2017; C. Rudin, “Stop Explaining Black Box Machine Learning Models for High Stakes Decisions”, 2019.

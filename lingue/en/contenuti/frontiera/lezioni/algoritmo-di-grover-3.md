@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-3
-titolo: Building the box
+titolo: Construction of the oracle
 sottotitolo: From conditions written in words to the minus sign, and what to do when the number of solutions is unknown
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Anna, Bruno and Carla decide who comes to the meeting. There must be at least one of Anna and Bruno. If Anna comes Carla must come too. Bruno and Carla quarrel when together, so at most one of the two. Who can come? And how is all this explained to a quantum gate?
 :::
 
-So far the box was given: it recognised the solutions and that was all. In a real case the box must be built, gate by gate, from the conditions. It is the longest piece of the circuit, and usually it decides how much the whole search costs.
+So far the box was given: it recognised the solutions and that was all. In a real case the box must be built, gate by gate, from the conditions. It is the longest piece of the circuit, and usually it decides how much the whole search costs. In books the box is called an **oracle**.
 
 There remains then a question that the [formula for the number of steps](unit:algoritmo-di-grover-2) leaves open: usually nobody knows in advance how many solutions there are.
 
@@ -270,8 +270,8 @@ You double the number of clauses and leave the letters and the solutions the sam
 - If $M$ is unknown we draw lots for the number of steps below a growing ceiling, and check every reading.
 :::
 
-**Before this lesson**: [One rotation at a time](unit:algoritmo-di-grover-2); [Compute, then undo](unit:porte-a-piu-qubit-3).
+**Before this lesson**: [Geometric interpretation](unit:algoritmo-di-grover-2); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
 
-**After this lesson**: [Where it pays](unit:algoritmo-di-grover-4).
+**After this lesson**: [Optimality and break-even point](unit:algoritmo-di-grover-4).
 
 **Further reading**: M. Boyer, G. Brassard, P. Høyer, A. Tapp, “Tight bounds on quantum searching”, 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 6.1 and 6.4.

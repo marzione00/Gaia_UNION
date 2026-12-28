@@ -248,8 +248,8 @@ In $\mathcal{P}_3$ consider the polynomials with $p(0)=0$ and $p(1)=0$. What is 
 - Every independent linear condition lowers the dimension by one.
 :::
 
-**Before this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1).
+**Before this lesson**: [Linear combinations and independence](unit:spazi-basi-e-dimensione-1).
 
-**After this lesson**: [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3), with the procedures for each case.
+**After this lesson**: [Construction and change of basis](unit:spazi-basi-e-dimensione-3), with the procedures for each case.
 
 **Further reading**: S. Axler, *Linear Algebra Done Right*, the first two chapters; P. Halmos, *Finite-Dimensional Vector Spaces*.

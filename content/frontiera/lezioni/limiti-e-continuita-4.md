@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-4
-titolo: Soluzioni garantite e salti pericolosi
+titolo: Teorema degli zeri e teorema di Weierstrass
 sottotitolo: Che cosa la continuità assicura prima di fare un solo conto, e che cosa succede dove manca
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ La bisezione restituisce $x=1{,}5708$ per la funzione $\tan x$ fra $1$ e $2$. È
 - Vicino a un salto un errore minuscolo cambia la decisione.
 :::
 
-**Prima di questa lezione**: [Calcolare i limiti](unit:limiti-e-continuita-3).
+**Prima di questa lezione**: [Calcolo dei limiti](unit:limiti-e-continuita-3).
 
-**Dopo questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+**Dopo questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
 
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; M. Spivak, *Calculus*, i capitoli 7 e 8.

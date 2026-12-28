@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-3
-titolo: The magician's three cards
+titolo: The Steane code and stabilizers
 sottotitolo: Seven qubits, six questions that get along, and the gates that can be made while staying protected
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ In Steane's code $H$, $S$ and CNOT are made qubit by qubit. Why not look for a c
 - Transversal gates compute without undressing the data, and the $T$ always stays out.
 :::
 
-**Before this lesson**: [Every error is made of two](unit:correzione-degli-errori-2); [The price of T](unit:universalita-e-compilazione-4).
+**Before this lesson**: [The Shor code](unit:correzione-degli-errori-2); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [A surface of qubits](unit:correzione-degli-errori-4).
+**After this lesson**: [Surface codes](unit:correzione-degli-errori-4).
 
 **Further reading**: A. M. Steane, “Error correcting codes in quantum theory”, 1996; D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, 1997; B. Eastin, E. Knill, “Restrictions on transversal encoded quantum gate sets”, 2009; Quantinuum, “Quantum error correction well below the color code threshold”, 2026.

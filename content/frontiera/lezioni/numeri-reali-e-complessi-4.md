@@ -1,6 +1,6 @@
 ---
 unit: numeri-reali-e-complessi-4
-titolo: Numeri in macchina, segnali che girano
+titolo: Aritmetica in virgola mobile e fasori
 sottotitolo: Che cosa resta dei numeri reali dentro un calcolatore, e come un numero complesso descrive un'onda
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -244,6 +244,6 @@ Un'onda ha fasore $Z$. Il fasore della sua derivata è:
 
 **Prima di questa lezione**: [Potenze, radici, esponenziali complessi](unit:numeri-reali-e-complessi-3).
 
-**Dopo questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1).
+**Dopo questa lezione**: [Serie e somme parziali](unit:successioni-e-serie-numeriche-1).
 
 **Per approfondire**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*; A. Quarteroni, R. Sacco, F. Saleri e P. Gervasio, *Matematica numerica*, il capitolo 2.

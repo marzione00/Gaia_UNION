@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-3
-titolo: Un segreto in un colpo solo
-sottotitolo: Il problema di Bernstein e Vazirani, e perché visto da un'altra base è quasi ovvio
+titolo: Algoritmo di Bernstein-Vazirani
+sottotitolo: Un segreto letto con una domanda, e perché visto da un'altra base è quasi ovvio
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -253,8 +253,8 @@ Una risposta ordinaria porta un bit. Come può una sola esecuzione della scatola
 - Il guadagno è da $n$ domande a una, ed è esatto.
 :::
 
-**Prima di questa lezione**: [Costante o divisa a metà](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Chi comanda chi](unit:porte-a-piu-qubit-2).
+**Prima di questa lezione**: [Algoritmo di Deutsch-Jozsa](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Rinculo di fase](unit:porte-a-piu-qubit-2).
 
-**Dopo questa lezione**: [Il periodo nascosto di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+**Dopo questa lezione**: [Algoritmo di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.4; E. Bernstein, U. Vazirani, «Quantum complexity theory», 1997; A. W. Cross, G. Smith, J. A. Smolin, «Quantum learning robust against noise», 2015.

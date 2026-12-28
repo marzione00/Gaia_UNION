@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-3
-titolo: Distinguere due stati
+titolo: Distinguibilità di stati e limite di Helstrom
 sottotitolo: Quanto si può sbagliare di meno, e quanto costa essere sicuri
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ Con due stati a $60°$, su $1000$ fotoni lo strumento a tre risposte dà $500$ �
 - Nessuna porta, e nessun rivelatore, può allontanare due stati fra loro.
 :::
 
-**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [Copie, prove, banconote](unit:misura-e-regola-di-born-4); [Scegliere la soglia](unit:classificazione-3).
+**Dopo questa lezione**: [Teorema di non clonazione](unit:misura-e-regola-di-born-4); [Scelta della soglia e curva ROC](unit:classificazione-3).
 
 **Per approfondire**: C. W. Helstrom, *Quantum Detection and Estimation Theory*, 1976; S. M. Barnett, S. Croke, «Quantum state discrimination», 2009; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2.

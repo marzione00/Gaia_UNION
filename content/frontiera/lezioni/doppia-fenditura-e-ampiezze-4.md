@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-4
-titolo: Vedere senza toccare
+titolo: Misura senza interazione
 sottotitolo: Una bomba da provare, una traccia da cancellare, molecole che fanno frange
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Raddoppiando i giri si raddoppiano anche le occasioni di toccare l'oggetto. Perc
 - Finora nessuna dimensione ha fermato l'interferenza; la ferma l'ambiente.
 :::
 
-**Prima di questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+**Prima di questa lezione**: [Interferometro di Mach-Zehnder](unit:doppia-fenditura-e-ampiezze-3); [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
 
-**Dopo questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1).
+**Dopo questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1).
 
 **Per approfondire**: A. Elitzur, L. Vaidman, «Quantum mechanical interaction-free measurements», 1993; P. Kwiat e altri, «High-efficiency quantum interrogation measurements via the quantum Zeno effect», 1999; Y. Fein e altri, «Quantum superposition of molecules beyond 25 kDa», 2019.

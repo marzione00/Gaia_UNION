@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-2
-titolo: La matrice delle radici
+titolo: Matrice e forma a prodotto
 sottotitolo: Una tabella di fasi con una sorpresa: ogni sua colonna è fatta di qubit indipendenti
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ A $\mathrm{QFT}\ket5$, su quattro qubit, applichi di nuovo la QFT invece dell'in
 - L'inversa gira le lancette al contrario; due trasformate danno $x\to-x$.
 :::
 
-**Prima di questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1); [La sfera degli stati](unit:qubit-2).
+**Prima di questa lezione**: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1); [Sfera di Bloch](unit:qubit-2).
 
-**Dopo questa lezione**: [Costruirla con poche porte](unit:trasformata-di-fourier-quantistica-3).
+**Dopo questa lezione**: [Realizzazione circuitale](unit:trasformata-di-fourier-quantistica-3).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998.

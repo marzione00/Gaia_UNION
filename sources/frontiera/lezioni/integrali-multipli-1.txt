@@ -1,5 +1,5 @@
 unit: integrali-multipli-1
-titolo: Volumi a fette ¦ Volumes in slices
+titolo: Integrale doppio e teorema di Fubini ¦ The double integral and Fubini's theorem
 sottotitolo: Dalle strisce alle colonne, e dalle colonne alle sezioni ¦ From strips to columns, and from columns to sections
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ Se $f=5$ è costante e si raddoppiano entrambi i lati del rettangolo, l'integral
 - Diviso per l'area della base, l'integrale è la media.
 @ Divided by the area of the base, the integral is the average.
 :::
-**Prima di questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1), [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
-@ **Before this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1), [A landscape to read](unit:funzioni-di-piu-variabili-1).
-**Dopo questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
-@ **After this lesson**: [Any region](unit:integrali-multipli-2).
+**Prima di questa lezione**: [Integrale definito](unit:integrali-propri-e-impropri-1), [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [The definite integral](unit:integrali-propri-e-impropri-1), [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Integrazione su regioni generali](unit:integrali-multipli-2).
+@ **After this lesson**: [Integration over general regions](unit:integrali-multipli-2).
 **Per approfondire**: Archimede, *Il metodo*; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*, il capitolo sugli integrali multipli.
 @ **Further reading**: Archimedes, *The Method*; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*, the chapter on multiple integrals.

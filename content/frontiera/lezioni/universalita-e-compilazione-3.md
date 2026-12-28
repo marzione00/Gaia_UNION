@@ -1,6 +1,6 @@
 ---
 unit: universalita-e-compilazione-3
-titolo: Lo stesso con meno porte
+titolo: Ottimizzazione e instradamento dei circuiti
 sottotitolo: Le regole per accorciare un circuito e per portarlo su una macchina vera
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -93,7 +93,7 @@ Con pochi qubit si confrontano le uscite su tutte le configurazioni, fasi compre
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Che cosa passa attraverso un CNOT.** Nella lezione su [chi comanda chi](unit:porte-a-piu-qubit-2) il CNOT è scritto come $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. Contiene soltanto $Z_1$ e $X_0$. Una porta $R_z$ sul qubit $1$ è una combinazione di $I$ e $Z_1$, che si scambia con ogni termine; una $R_x$ sul qubit $0$ è una combinazione di $I$ e $X_0$, e si scambia anch'essa. $\square$
+**Che cosa passa attraverso un CNOT.** Nella lezione sul [rinculo di fase](unit:porte-a-piu-qubit-2) il CNOT è scritto come $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. Contiene soltanto $Z_1$ e $X_0$. Una porta $R_z$ sul qubit $1$ è una combinazione di $I$ e $Z_1$, che si scambia con ogni termine; una $R_x$ sul qubit $0$ è una combinazione di $I$ e $X_0$, e si scambia anch'essa. $\square$
 
 **Che cosa succede a una X sul controllo.** $X_1$ si scambia con $X_0$ e cambia segno a $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. La parentesi vale $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, perché $X_0^2=I$. Quindi $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: la porta passa, e ne porta con sé una seconda. $\square$
 
@@ -289,8 +289,8 @@ Un programma per una macchina in linea ha dieci CNOT fra qubit lontani. Da dove 
 - La disposizione iniziale dei qubit è spesso la scelta più importante.
 :::
 
-**Prima di questa lezione**: [Smontare una porta](unit:universalita-e-compilazione-2); [Chi comanda chi](unit:porte-a-piu-qubit-2); per i compilatori ordinari, [Migliorare senza cambiare](unit:compilatori-3).
+**Prima di questa lezione**: [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2); [Rinculo di fase](unit:porte-a-piu-qubit-2); per i compilatori ordinari, [Ottimizzazione del codice](unit:compilatori-3).
 
-**Dopo questa lezione**: [Il prezzo della T](unit:universalita-e-compilazione-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3), dove un programma fa questo lavoro da solo.
+**Dopo questa lezione**: [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4); [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3), dove un programma fa questo lavoro da solo.
 
 **Per approfondire**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, «Quantum circuit simplification and level compaction», 2008; G. Li, Y. Ding, Y. Xie, «Tackling the qubit mapping problem for NISQ-era quantum devices», 2019.

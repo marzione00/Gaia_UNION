@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-1
-titolo: Copiare una funzione con un polinomio
+titolo: Polinomio di Taylor
 sottotitolo: Valore, pendenza, curvatura: ogni dettaglio in più è un grado in più
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Perché nel polinomio del coseno in zero mancano le potenze dispari?
 - L'errore somiglia al primo termine lasciato fuori.
 :::
 
-**Prima di questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
+**Prima di questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
 
-**Dopo questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
+**Dopo questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
 
 **Per approfondire**: S. Strogatz, *Infinite Powers*; G. G. Joseph, *The Crest of the Peacock*.

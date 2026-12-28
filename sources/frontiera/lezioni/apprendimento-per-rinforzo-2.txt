@@ -1,5 +1,5 @@
 unit: apprendimento-per-rinforzo-2
-titolo: Il valore di uno stato ¦ The value of a state
+titolo: Funzione valore ed equazione di Bellman ¦ The value function and Bellman's equation
 sottotitolo: Stimare un posto da ciò che promettono i vicini ¦ Estimating a place from what its neighbours promise
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ Un agente addestrato bene si butta nella trappola appena può. Da dove conviene 
 - L'agente ottimizza ciò che gli si chiede: costi, premi e pazienza ne decidono il carattere.
 @ The agent optimises what it is asked: costs, rewards and patience decide its character.
 :::
-**Prima di questa lezione**: [Imparare dalle conseguenze](unit:apprendimento-per-rinforzo-1); [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
-@ **Before this lesson**: [Learning from consequences](unit:apprendimento-per-rinforzo-1); [Remembering the subproblems](unit:progettazione-di-algoritmi-2).
-**Dopo questa lezione**: [Tentativi ed errori](unit:apprendimento-per-rinforzo-3).
-@ **After this lesson**: [Trial and error](unit:apprendimento-per-rinforzo-3).
+**Prima di questa lezione**: [Esplorazione e sfruttamento](unit:apprendimento-per-rinforzo-1); [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
+@ **Before this lesson**: [Exploration and exploitation](unit:apprendimento-per-rinforzo-1); [Dynamic programming](unit:progettazione-di-algoritmi-2).
+**Dopo questa lezione**: [Q-learning e SARSA](unit:apprendimento-per-rinforzo-3).
+@ **After this lesson**: [Q-learning and SARSA](unit:apprendimento-per-rinforzo-3).
 **Per approfondire**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 3 e 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, capitolo sulle decisioni in sequenza.
 @ **Further reading**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 3 and 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, chapter on sequential decisions.

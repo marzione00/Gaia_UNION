@@ -1,6 +1,6 @@
 ---
 unit: limiti-e-continuita-3
-titolo: Calcolare i limiti
+titolo: Calcolo dei limiti
 sottotitolo: Semplificare, confrontare le velocità, sostituire con qualcosa di più semplice
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -269,6 +269,6 @@ Quanto vale $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 
 **Prima di questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
 
-**Dopo questa lezione**: [Soluzioni garantite e salti pericolosi](unit:limiti-e-continuita-4).
+**Dopo questa lezione**: [Teorema degli zeri e teorema di Weierstrass](unit:limiti-e-continuita-4).
 
 **Per approfondire**: G. H. Hardy, *A Course of Pure Mathematics*, il capitolo IV; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.

@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-2
-titolo: The value of a state
+titolo: The value function and Bellman's equation
 sottotitolo: Estimating a place from what its neighbours promise
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ A well trained agent jumps into the trap as soon as it can. Where is it best to 
 - The agent optimises what it is asked: costs, rewards and patience decide its character.
 :::
 
-**Before this lesson**: [Learning from consequences](unit:apprendimento-per-rinforzo-1); [Remembering the subproblems](unit:progettazione-di-algoritmi-2).
+**Before this lesson**: [Exploration and exploitation](unit:apprendimento-per-rinforzo-1); [Dynamic programming](unit:progettazione-di-algoritmi-2).
 
-**After this lesson**: [Trial and error](unit:apprendimento-per-rinforzo-3).
+**After this lesson**: [Q-learning and SARSA](unit:apprendimento-per-rinforzo-3).
 
 **Further reading**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 3 and 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, chapter on sequential decisions.

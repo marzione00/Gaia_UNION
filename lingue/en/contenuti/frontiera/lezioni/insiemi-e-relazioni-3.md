@@ -1,6 +1,6 @@
 ---
 unit: insiemi-e-relazioni-3
-titolo: How many infinities
+titolo: Cardinality of infinite sets
 sottotitolo: Comparing infinite sets with arrows, and discovering that they have different sizes
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ Is there a set larger than all others?
 - $|A|<|\mathcal P(A)|$ always: the infinities have no maximum.
 :::
 
-**Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Proving](unit:logica-3).
+**Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Proof techniques](unit:logica-3).
 
 **After this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4).
 

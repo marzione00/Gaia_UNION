@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-1
-titolo: Dove mettere le cose
+titolo: Array, liste, pile e code
 sottotitolo: Lo stesso contenuto, disposto in modi diversi, rende un'operazione istantanea e un'altra lentissima
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -238,8 +238,8 @@ Una coda usa $8$ caselle, la testa è in $6$ e gli elementi sono $3$. Dove entra
 - Un array usato in tondo fa una coda senza spostare nessuno.
 :::
 
-**Prima di questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3). Il prezzo dei salti in memoria è misurato in [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+**Prima di questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3). Il prezzo dei salti in memoria è misurato in [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
 
-**Dopo questa lezione**: [La casella si calcola](unit:strutture-dati-2).
+**Dopo questa lezione**: [Tabelle hash](unit:strutture-dati-2).
 
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 1, il capitolo sulle strutture di informazione; R. Sedgewick e K. Wayne, *Algorithms*, le sezioni su pile e code.

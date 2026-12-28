@@ -1,5 +1,5 @@
 unit: probabilita-e-teorema-di-bayes-3
-titolo: Alberi, tabelle, rapporti ¦ Trees, tables, ratios
+titolo: Alberi, tabelle, rapporti di verosimiglianza ¦ Trees, tables, likelihood ratios
 sottotitolo: Tre modi di scrivere lo stesso conto, e uno che si fa a mente ¦ Three ways of writing the same calculation, and one that can be done in the head
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -288,7 +288,7 @@ Due testimoni raccontano la stessa versione. Quando è lecito moltiplicare i lor
 :::
 **Prima di questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
 @ **Before this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
-**Dopo questa lezione**: [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
-@ **After this lesson**: [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Dopo questa lezione**: [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
+@ **After this lesson**: [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
 **Per approfondire**: S. B. McGrayne, *The Theory That Would Not Die*, la storia del teorema; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, il capitolo 3.
 @ **Further reading**: S. B. McGrayne, *The Theory That Would Not Die*, the history of the theorem; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapter 3.

@@ -1,5 +1,5 @@
 unit: oggetti-e-funzioni-3
-titolo: Funzioni che ricordano ¦ Functions that remember
+titolo: Chiusure e funzioni pure ¦ Closures and pure functions
 sottotitolo: Consegnare una funzione a un'altra, comporre trasformazioni, calcolare soltanto ciò che serve ¦ Handing one function to another, composing transformations, computing only what is needed
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -264,9 +264,9 @@ Da tutti gli interi, uno per volta, si filtrano i quadrati perfetti e se ne pren
 - Un calcolo pigro lavora un elemento per volta e si ferma quando il risultato è pronto.
 @ A lazy computation works on one element at a time and stops when the result is ready.
 :::
-**Prima di questa lezione**: [Chi risponde alla chiamata](unit:oggetti-e-funzioni-2), [Spezzare un problema](unit:fondamenti-di-programmazione-3).
-@ **Before this lesson**: [Who answers the call](unit:oggetti-e-funzioni-2), [Breaking up a problem](unit:fondamenti-di-programmazione-3).
-**Dopo questa lezione**: [Due modi di crescere](unit:oggetti-e-funzioni-4).
-@ **After this lesson**: [Two ways to grow](unit:oggetti-e-funzioni-4).
+**Prima di questa lezione**: [Polimorfismo e principio di sostituzione](unit:oggetti-e-funzioni-2), [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3).
+@ **Before this lesson**: [Polymorphism and the substitution principle](unit:oggetti-e-funzioni-2), [Functions and problem decomposition](unit:fondamenti-di-programmazione-3).
+**Dopo questa lezione**: [Estensibilità dei programmi](unit:oggetti-e-funzioni-4).
+@ **After this lesson**: [Extensibility of programs](unit:oggetti-e-funzioni-4).
 **Per approfondire**: H. Abelson, G. J. Sussman, *Structure and Interpretation of Computer Programs*, 1996; J. Hughes, *Why Functional Programming Matters*, 1989.
 @ **Further reading**: H. Abelson, G. J. Sussman, *Structure and Interpretation of Computer Programs*, 1996; J. Hughes, *Why Functional Programming Matters*, 1989.

@@ -1,7 +1,7 @@
 ---
 unit: autovalori-1
-titolo: La direzione che resta
-sottotitolo: Autovettori e autovalori prima delle formule
+titolo: Autovettori e autovalori
+sottotitolo: Le direzioni che una trasformazione conserva, prima delle formule
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

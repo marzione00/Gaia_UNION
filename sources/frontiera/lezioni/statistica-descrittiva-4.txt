@@ -1,5 +1,5 @@
 unit: statistica-descrittiva-4
-titolo: Grafici che dicono, grafici che ingannano ¦ Charts that tell, charts that deceive
+titolo: Rappresentazione grafica dei dati ¦ Graphical representation of data
 sottotitolo: Assi, aree, tassi e confronti equi ¦ Axes, areas, rates and fair comparisons
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,9 +275,9 @@ In una classifica di mille scuole per voto medio, le prime venti sono quasi tutt
 - Agli estremi di una classifica di tassi stanno i gruppi piccoli, anche quando il rischio è uguale per tutti.
 @ At the extremes of a ranking of rates lie the small groups, even when the risk is the same for all.
 :::
-**Prima di questa lezione**: [Disegnare una distribuzione](unit:statistica-descrittiva-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
-@ **Before this lesson**: [Drawing a distribution](unit:statistica-descrittiva-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
-**Dopo questa lezione**: [Indovinare un parametro](unit:stima-1).
-@ **After this lesson**: [Guessing a parameter](unit:stima-1).
+**Prima di questa lezione**: [Istogrammi e stima della densità](unit:statistica-descrittiva-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
+@ **Before this lesson**: [Histograms and density estimation](unit:statistica-descrittiva-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
+**Dopo questa lezione**: [Stimatori ed errore quadratico medio](unit:stima-1).
+@ **After this lesson**: [Estimators and mean squared error](unit:stima-1).
 **Per approfondire**: E. R. Tufte, *The Visual Display of Quantitative Information*; F. J. Anscombe, «Graphs in Statistical Analysis», *The American Statistician*, 1973; H. Wainer, «The Most Dangerous Equation», *American Scientist*, 2007.
 @ **Further reading**: E. R. Tufte, *The Visual Display of Quantitative Information*; F. J. Anscombe, “Graphs in Statistical Analysis”, *The American Statistician*, 1973; H. Wainer, “The Most Dangerous Equation”, *American Scientist*, 2007.

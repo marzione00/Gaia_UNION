@@ -260,8 +260,8 @@ Quanto vale $i^{2026}$?
 - La trigonometria sta tutta in $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
 :::
 
-**Prima di questa lezione**: [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
+**Prima di questa lezione**: [Estremo superiore e assioma di completezza](unit:numeri-reali-e-complessi-2).
 
-**Dopo questa lezione**: [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4); [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**Dopo questa lezione**: [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4); [Numeri complessi e prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1).
 
 **Per approfondire**: T. Needham, *Visual Complex Analysis*, il capitolo 1; R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 2.

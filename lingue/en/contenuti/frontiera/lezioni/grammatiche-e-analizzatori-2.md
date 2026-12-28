@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-2
-titolo: Two trees, two meanings
+titolo: Ambiguity of grammars
 sottotitolo: When the same word has two readings, and how to write rules that leave only one
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ For subtraction we use $E\to E-T\mid T$. What would change with $E\to T-E\mid T$
 - Certain languages are ambiguous by nature, and no program recognises ambiguity in general.
 :::
 
-**Before this lesson**: [Rules that generate sentences](unit:grammatiche-e-analizzatori-1), [Recursion at work](unit:ricorsione-4).
+**Before this lesson**: [Context-free grammars](unit:grammatiche-e-analizzatori-1), [Recursive structures and languages](unit:ricorsione-4).
 
-**After this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3).
+**After this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3).
 
 **Further reading**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, chapter 4.

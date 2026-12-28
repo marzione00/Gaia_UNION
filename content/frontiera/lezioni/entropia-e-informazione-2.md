@@ -245,8 +245,8 @@ Sugli stessi dati il modello A ha entropia incrociata $1{,}9$ bit, il modello B 
 - Tutto discende da $D\ge 0$.
 :::
 
-**Prima di questa lezione**: [Quante domande servono](unit:entropia-e-informazione-1); [Due numeri insieme](unit:variabili-congiunte-1).
+**Prima di questa lezione**: [Sorpresa ed entropia](unit:entropia-e-informazione-1); [Leggi congiunte e condizionate](unit:variabili-congiunte-1).
 
-**Dopo questa lezione**: [Scrivere con meno bit](unit:entropia-e-informazione-3).
+**Dopo questa lezione**: [Codifica senza perdite](unit:entropia-e-informazione-3).
 
 **Per approfondire**: T. M. Cover e J. A. Thomas, *Elements of Information Theory*, il capitolo 2; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli 2 e 8.

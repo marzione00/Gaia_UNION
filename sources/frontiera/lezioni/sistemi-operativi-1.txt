@@ -1,5 +1,5 @@
 unit: sistemi-operativi-1
-titolo: Un processore, molti processi ¦ One processor, many processes
+titolo: Processi e cambio di contesto ¦ Processes and context switching
 sottotitolo: Come una macchina che fa una cosa alla volta dà l'impressione di farne cento, e chi decide a chi tocca ¦ How a machine that does one thing at a time gives the impression of doing a hundred, and who decides whose turn it is
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -295,9 +295,9 @@ Un processo ha chiesto un file dal disco, che arriverà fra un millisecondo. In 
 - La regola giusta dipende da quale misura interessa.
 @ The right rule depends on which measure matters.
 :::
-**Prima di questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3), [Vicino e lontano](unit:memoria-e-cache-1).
-@ **Before this lesson**: [Calling a function](unit:istruzioni-e-assembly-3), [Near and far](unit:memoria-e-cache-1).
-**Dopo questa lezione**: [Ogni programma a casa sua](unit:sistemi-operativi-2).
-@ **After this lesson**: [Every program in its own home](unit:sistemi-operativi-2).
+**Prima di questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3), [Principio di località](unit:memoria-e-cache-1).
+@ **Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3), [The principle of locality](unit:memoria-e-cache-1).
+**Dopo questa lezione**: [Memoria virtuale](unit:sistemi-operativi-2).
+@ **After this lesson**: [Virtual memory](unit:sistemi-operativi-2).
 **Per approfondire**: R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, i capitoli sulla pianificazione.
 @ **Further reading**: R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the chapters on scheduling.

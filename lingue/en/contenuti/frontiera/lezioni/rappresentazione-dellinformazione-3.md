@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-3
-titolo: The point that moves
+titolo: Floating-point numbers
 sottotitolo: How to write a number with a fractional part in a few boxes, and which numbers are left out
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -85,7 +85,7 @@ The formats in common use follow the IEEE 754 standard, of 1985.
 - **Touch-up.** If $f$ has reached $2^m$, set $f=0$ and the exponent goes up by one.
 :::
 
-Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
+Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
 
 ::: approfondimento Sixteen bits for learning
 Neural networks do billions of multiplications and tolerate small errors. With half precision the memory is halved with respect to thirty-two bits, and the values above $65\,504$ become infinite: during training it happens. An alternative format, called bfloat16, simply cuts single precision in half: it keeps the sign, all eight exponent bits and seven of fraction. It has the same range as single precision, up to $10^{38}$, and fewer than three decimal digits. The choice is between width and fineness, and whoever designs a format moves the border between the two groups of boxes. Today eight-bit formats are used as well, very similar to the one of this lesson.
@@ -247,8 +247,8 @@ In single precision, near $10$ million two consecutive numbers are $1$ apart. Ho
 - Exponent all off: subnormals and zero. All on: infinity and NaN.
 :::
 
-**Before this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2).
+**Before this lesson**: [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
 
-**After this lesson**: [Texts, images, sounds](unit:rappresentazione-dellinformazione-4), [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4).
+**After this lesson**: [Encoding of texts, images, sounds](unit:rappresentazione-dellinformazione-4), [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4).
 
 **Further reading**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.

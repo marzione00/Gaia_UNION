@@ -1,5 +1,5 @@
 unit: test-di-ipotesi-2
-titolo: Errori di due specie ¦ Errors of two kinds
+titolo: Errori di prima e di seconda specie ¦ Type I and type II errors
 sottotitolo: Falsi allarmi, effetti mancati e quanti dati servono per vedere ¦ False alarms, missed effects and how many data are needed to see
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -272,9 +272,9 @@ Quando va calcolata la potenza di uno studio?
 - Con poca potenza gli effetti dichiarati sono gonfiati.
 @ With little power the declared effects are inflated.
 :::
-**Prima di questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
-@ **Before this lesson**: [How strange it is](unit:test-di-ipotesi-1).
-**Dopo questa lezione**: [Quale test per quali dati](unit:test-di-ipotesi-3).
-@ **After this lesson**: [Which test for which data](unit:test-di-ipotesi-3).
+**Prima di questa lezione**: [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
+@ **Before this lesson**: [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [Scelta del test](unit:test-di-ipotesi-3).
+@ **After this lesson**: [Choice of the test](unit:test-di-ipotesi-3).
 **Per approfondire**: K. S. Button e altri, «Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience», *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, i capitoli 1 e 2.
 @ **Further reading**: K. S. Button and others, “Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience”, *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, chapters 1 and 2.

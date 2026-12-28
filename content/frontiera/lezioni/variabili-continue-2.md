@@ -1,7 +1,7 @@
 ---
 unit: variabili-continue-2
-titolo: Attese e campane
-sottotitolo: La legge esponenziale, la legge normale e perché compaiono ovunque
+titolo: Legge esponenziale e legge normale
+sottotitolo: Perché due curve, una per le attese e una per le somme, compaiono ovunque
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -231,8 +231,8 @@ Quale parte delle attese esponenziali è più breve della media?
 - Si standardizza: $z=\tfrac{x-\mu}\sigma$ rende confrontabili grandezze diverse.
 :::
 
-**Prima di questa lezione**: [La probabilità come area](unit:variabili-continue-1).
+**Prima di questa lezione**: [Densità di probabilità](unit:variabili-continue-1).
 
-**Dopo questa lezione**: [Trasformare e generare](unit:variabili-continue-3).
+**Dopo questa lezione**: [Trasformazione e generazione di variabili](unit:variabili-continue-3).
 
 **Per approfondire**: J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5; S. M. Stigler, *The History of Statistics*, sulla nascita della curva normale.

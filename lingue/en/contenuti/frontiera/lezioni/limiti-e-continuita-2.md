@@ -248,8 +248,8 @@ A function has an enormous slope at a point. Is it discontinuous?
 - The Lipschitz constant says how much an error is amplified.
 :::
 
-**Before this lesson**: [Looking near a point](unit:limiti-e-continuita-1); [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Before this lesson**: [The notions of limit and continuity](unit:limiti-e-continuita-1); [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 
-**After this lesson**: [Calculating limits](unit:limiti-e-continuita-3).
+**After this lesson**: [Calculation of limits](unit:limiti-e-continuita-3), with four limits to remember.
 
 **Further reading**: M. Spivak, *Calculus*, chapters 5 and 6; W. Rudin, *Principles of Mathematical Analysis*, chapter 4.

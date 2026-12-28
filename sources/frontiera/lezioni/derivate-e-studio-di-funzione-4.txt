@@ -1,6 +1,6 @@
 unit: derivate-e-studio-di-funzione-4
-titolo: Scegliere il meglio ¦ Choosing the best
-sottotitolo: Problemi di ottimo, errori che si propagano, e due metodi con cui un programma usa la derivata per cercare ¦ Optimisation problems, errors that propagate, and two methods by which a program uses the derivative to search
+titolo: Problemi di ottimo e propagazione degli errori ¦ Optimisation problems and error propagation
+sottotitolo: Ricerca del valore migliore, misure inesatte, e due metodi con cui un programma usa la derivata per cercare ¦ Search for the best value, inexact measurements, and two methods by which a program uses the derivative to search
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -274,9 +274,9 @@ La discesa del gradiente con passi piccoli si ferma in un punto. Quel punto è d
 - Newton raddoppia le cifre, e vuole una buona partenza. La discesa vuole il passo giusto.
 @ Newton doubles the digits, and wants a good start. Descent wants the right step.
 :::
-**Prima di questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
-@ **Before this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
-**Dopo questa lezione**: [Copiare una funzione con un polinomio](unit:formula-di-taylor-1).
-@ **After this lesson**: [Copying a function with a polynomial](unit:formula-di-taylor-1).
+**Prima di questa lezione**: [Studio di funzione](unit:derivate-e-studio-di-funzione-3).
+@ **Before this lesson**: [Analysis of a function](unit:derivate-e-studio-di-funzione-3).
+**Dopo questa lezione**: [Polinomio di Taylor](unit:formula-di-taylor-1).
+@ **After this lesson**: [The Taylor polynomial](unit:formula-di-taylor-1).
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 1 e 9; A. Quarteroni, R. Sacco, F. Saleri e P. Gervasio, *Matematica numerica*, il capitolo 6.
 @ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 1 and 9; A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, chapter 6.

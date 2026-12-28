@@ -262,8 +262,8 @@ Sei caramelle uguali si distribuiscono fra tre bambini, qualcuno può restare se
 - Ogni casella del triangolo è la somma delle due che la sovrastano.
 :::
 
-**Prima di questa lezione**: [Contare senza elencare](unit:combinatoria-1).
+**Prima di questa lezione**: [Principi del conteggio](unit:combinatoria-1).
 
-**Dopo questa lezione**: [Contare due volte](unit:combinatoria-3), [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Inclusione ed esclusione](unit:combinatoria-3), [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*, il capitolo 5; A. W. F. Edwards, *Pascal's Arithmetical Triangle*.

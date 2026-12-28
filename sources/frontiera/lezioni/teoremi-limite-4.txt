@@ -1,5 +1,5 @@
 unit: teoremi-limite-4
-titolo: Simulare, sondare, diffidare ¦ Simulating, surveying, distrusting
+titolo: Metodo Monte Carlo e distorsione dei campioni ¦ The Monte Carlo method and sample bias
 sottotitolo: Il caso come strumento di calcolo, e i casi in cui la media inganna ¦ Chance as a tool of calculation, and the cases in which the mean deceives
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Dopo mille osservazioni la media delle perdite è stabile; la millesima e una la
 - Con code pesanti la media può essere lentissima, o priva di un limite.
 @ With heavy tails the mean can be extremely slow, or have no limit.
 :::
-**Prima di questa lezione**: [Quanti dati servono](unit:teoremi-limite-3); [Trasformare e generare](unit:variabili-continue-3).
-@ **Before this lesson**: [How much data is needed](unit:teoremi-limite-3); [Transforming and generating](unit:variabili-continue-3).
-**Dopo questa lezione**: [Quante domande servono](unit:entropia-e-informazione-1).
-@ **After this lesson**: [How many questions are needed](unit:entropia-e-informazione-1).
+**Prima di questa lezione**: [Numerosità del campione](unit:teoremi-limite-3); [Trasformazione e generazione di variabili](unit:variabili-continue-3).
+@ **Before this lesson**: [Sample size](unit:teoremi-limite-3); [Transformation and generation of variables](unit:variabili-continue-3).
+**Dopo questa lezione**: [Sorpresa ed entropia](unit:entropia-e-informazione-1).
+@ **After this lesson**: [Surprise and entropy](unit:entropia-e-informazione-1).
 **Per approfondire**: A. B. Owen, *Monte Carlo Theory, Methods and Examples*, i primi due capitoli; D. Freedman, R. Pisani e R. Purves, *Statistica*, il capitolo sui sondaggi.
 @ **Further reading**: A. B. Owen, *Monte Carlo Theory, Methods and Examples*, the first two chapters; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapter on sample surveys.

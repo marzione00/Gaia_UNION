@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-1
-titolo: Quanto vale un indizio
+titolo: Probabilità condizionata e teorema di Bayes
 sottotitolo: Un esame quasi perfetto, una malattia rara e una fiducia da ricalcolare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi

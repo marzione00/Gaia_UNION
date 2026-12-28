@@ -1,5 +1,5 @@
 unit: misura-e-regola-di-born-1
-titolo: La porta che risponde ¦ The gate that answers
+titolo: La porta di misura ¦ The measurement gate
 sottotitolo: Misurare un qubit solo, e che cosa resta degli altri ¦ Measuring just one qubit, and what is left of the others
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -122,8 +122,8 @@ Lo stato è $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt
 @ **The piles.** $0$ comes out with probability $\tfrac38+\tfrac38=\tfrac34$, and $1$ with $\tfrac14$.
 **Lo stato dell'altro.** In entrambi i casi è $\tfrac{\ket0+\ket1}{\sqrt2}$.
 @ **The state of the other.** In both cases it is $\tfrac{\ket0+\ket1}{\sqrt2}$.
-**La lettura.** I due stati $\ket{\phi_0}$ e $\ket{\phi_1}$ coincidono: il registro è un prodotto, e la risposta di un qubit non insegna nulla sull'altro. Quando invece sono diversi, i due qubit sono **intrecciati**, e se ne occupa la stazione [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1).
-@ **The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1) deals with that.
+**La lettura.** I due stati $\ket{\phi_0}$ e $\ket{\phi_1}$ coincidono: il registro è un prodotto, e la risposta di un qubit non insegna nulla sull'altro. Quando invece sono diversi, i due qubit sono **intrecciati**, e se ne occupa la stazione [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1).
+@ **The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [States of two qubits](unit:sistemi-composti-ed-entanglement-1) deals with that.
 :::
 ::: esempio Un segno che sopravvive ¦ A sign that survives
 Da $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$ si misura il qubit $1$. In quale stato è il qubit $0$ nei due casi? Si può scoprire il segno?
@@ -284,8 +284,8 @@ Due persone hanno un qubit ciascuna dello stesso registro e misurano quando vogl
 - La misura è l'unica porta irreversibile, e serve anche a preparare gli stati.
 @ Measurement is the only irreversible gate, and it also serves to prepare states.
 :::
-**Prima di questa lezione**: [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); [Misurare lungo un asse](unit:qubit-3).
-@ **Before this lesson**: [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); [Measuring along an axis](unit:qubit-3).
+**Prima di questa lezione**: [Registri di qubit e porta di Hadamard](unit:spazi-complessi-e-prodotto-tensoriale-4); [Misura lungo un asse](unit:qubit-3).
+@ **Before this lesson**: [Qubit registers and the Hadamard gate](unit:spazi-complessi-e-prodotto-tensoriale-4); [Measurement along an axis](unit:qubit-3).
 **Dopo questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2).
 @ **After this lesson**: [The Born rule](unit:misura-e-regola-di-born-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; N. D. Mermin, «From Cbits to Qbits: Teaching computer scientists quantum mechanics», 2003.

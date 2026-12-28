@@ -1,5 +1,5 @@
 unit: combinatoria-1
-titolo: Contare senza elencare ¦ Counting without listing
+titolo: Principi del conteggio ¦ Principles of counting
 sottotitolo: Quante targhe, quanti percorsi, quante strette di mano: arrivare al numero senza scrivere l'elenco ¦ How many number plates, how many routes, how many handshakes: getting to the number without writing the list
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -289,8 +289,8 @@ Un conto per quoziente dà $\tfrac{25}2$. Che cosa significa?
 - Su casi piccoli si elenca, e il confronto scopre gli errori.
 @ On small cases we list, and the comparison reveals the mistakes.
 :::
-**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1).
-@ **Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1).
+**Prima di questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1).
+@ **Before this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1).
 **Dopo questa lezione**: [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
 @ **After this lesson**: [Arrangements, combinations, coefficients](unit:combinatoria-2).
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*; M. Bóna, *A Walk Through Combinatorics*.

@@ -1,6 +1,6 @@
 ---
 unit: classificazione-1
-titolo: A border between two species
+titolo: The Bayes rule and nearest neighbours
 sottotitolo: Asking the neighbours, and the limit nobody beats
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ In a problem $R^*=0.12$. A rule obtains $9\%$ of errors on a hundred cases never
 - Distance depends on the units, and in many dimensions everyone is far away.
 :::
 
-**Before this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Before this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2); [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
 
-**After this lesson**: [From the line to probability](unit:classificazione-2).
+**After this lesson**: [Logistic regression](unit:classificazione-2).
 
 **Further reading**: T. Cover, P. Hart, “Nearest Neighbor Pattern Classification”, *IEEE Transactions on Information Theory*, 1967; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 2.

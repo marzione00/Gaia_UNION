@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-1
-titolo: Three qubits for one
+titolo: The repetition code
 sottotitolo: Discovering an error without looking at the data it hit
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ A qubit has been turned by one degree about $x$. How does the code correct it?
 - The measurement turns continuous errors into whole ones.
 :::
 
-**Before this lesson**: [Reading an announcement](unit:piattaforme-fisiche-4); [Compute, then undo](unit:porte-a-piu-qubit-3).
+**Before this lesson**: [Performance metrics](unit:piattaforme-fisiche-4); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
 
-**After this lesson**: [Every error is made of two](unit:correzione-degli-errori-2).
+**After this lesson**: [The Shor code](unit:correzione-degli-errori-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, chapter 5; P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, 1995; S. J. Devitt, W. J. Munro, K. Nemoto, “Quantum error correction for beginners”, 2013.

@@ -1,7 +1,7 @@
 ---
 unit: porte-a-piu-qubit-1
-titolo: A gate that decides
-sottotitolo: The CNOT, configurations that change places, circuits that can be undone
+titolo: The CNOT gate
+sottotitolo: Configurations that swap places, circuits that can be undone
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -255,8 +255,8 @@ With $X$ and CNOT, on three bits, which of these tasks is impossible?
 - With $X$ and CNOT one gets all sums without carry, and nothing else. Products need the Toffoli.
 :::
 
-**Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); for classical gates, [digital logic](unit:logica-digitale-1).
+**Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [States of two qubits](unit:sistemi-composti-ed-entanglement-1); for classical gates, [digital logic](unit:logica-digitale-1).
 
-**After this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2).
+**After this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.4; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.3.

@@ -1,5 +1,5 @@
 unit: lambda-calcolo-tipi-e-correttezza-1
-titolo: Soltanto funzioni ¦ Only functions
+titolo: Termini e numeri di Church ¦ Terms and Church numerals
 sottotitolo: Un linguaggio senza numeri, senza cicli e senza «se», dove numeri, cicli e «se» si costruiscono lo stesso ¦ A language without numbers, without loops and without "if", where numbers, loops and "if" can be built all the same
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ $\text{PIU}\;2$, con un argomento soltanto, è
 - Calcola tutto ciò che calcola una macchina di Turing.
 @ It computes everything that a Turing machine computes.
 :::
-**Prima di questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
-@ **Before this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2), [A function that calls itself](unit:ricorsione-1).
-**Dopo questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2).
-@ **After this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2).
+**Prima di questa lezione**: [Decidibilità e riconoscibilità](unit:macchine-di-turing-2), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
+@ **Before this lesson**: [Decidability and recognisability](unit:macchine-di-turing-2), [Recursive definition of a function](unit:ricorsione-1).
+**Dopo questa lezione**: [Sostituzione, riduzione, forma normale](unit:lambda-calcolo-tipi-e-correttezza-2).
+@ **After this lesson**: [Substitution, reduction, normal form](unit:lambda-calcolo-tipi-e-correttezza-2).
 **Per approfondire**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.
 @ **Further reading**: A. Church, *An Unsolvable Problem of Elementary Number Theory*, 1936; H. Barendregt, *The Lambda Calculus: Its Syntax and Semantics*, 1984.

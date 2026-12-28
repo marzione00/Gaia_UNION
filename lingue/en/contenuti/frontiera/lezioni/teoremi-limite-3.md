@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-3
-titolo: How much data is needed
+titolo: Sample size
 sottotitolo: Intervals, approximations and guarantees to calculate before starting
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Out of $50\,000$ people $4$ cases of a disease are observed. Why is the formula 
 - With fewer than about ten expected events we leave the bell and use the exact distribution.
 :::
 
-**Before this lesson**: [Two theorems and their assumptions](unit:teoremi-limite-2).
+**Before this lesson**: [The law of large numbers and the central limit](unit:teoremi-limite-2).
 
-**After this lesson**: [Simulating, surveying, distrusting](unit:teoremi-limite-4).
+**After this lesson**: [The Monte Carlo method and sample bias](unit:teoremi-limite-4).
 
 **Further reading**: L. Wasserman, *All of Statistics*, chapters 4, 5 and 6; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapters on confidence intervals.

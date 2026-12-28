@@ -1,7 +1,7 @@
 ---
 unit: intervalli-di-confidenza-1
-titolo: A net for a fixed number
-sottotitolo: What a 95% confidence interval really promises
+titolo: Meaning of a confidence interval
+sottotitolo: What the 95% really promises
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -225,8 +225,8 @@ Why does nobody use $100\%$ intervals for the mean?
 - More confidence widens; quadrupling the data halves.
 :::
 
-**Before this lesson**: [Estimates at work](unit:stima-4); [How much data is needed](unit:teoremi-limite-3).
+**Before this lesson**: [Bayesian estimation and the Cramér-Rao bound](unit:stima-4); [Sample size](unit:teoremi-limite-3).
 
-**After this lesson**: [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**After this lesson**: [Student's t distribution](unit:intervalli-di-confidenza-2).
 
 **Further reading**: J. Neyman, “On the Two Different Aspects of the Representative Method”, *Journal of the Royal Statistical Society*, 1934; L. Wasserman, *All of Statistics*, chapter 6.

@@ -269,8 +269,8 @@ Un grafo ha $50$ nodi e $49$ archi. Che cosa si può concludere?
 - Bipartito equivale a «nessun ciclo dispari».
 :::
 
-**Prima di questa lezione**: [Ponti, amicizie, percorsi](unit:grafi-e-alberi-1), [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2).
+**Prima di questa lezione**: [Grafi e cammini euleriani](unit:grafi-e-alberi-1), [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2).
 
-**Dopo questa lezione**: [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
 
 **Per approfondire**: R. Diestel, *Graph Theory*, il capitolo 1; M. Aigner e G. Ziegler, *Proofs from THE BOOK*, le quattro dimostrazioni della formula di Cayley.

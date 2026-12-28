@@ -1,5 +1,5 @@
 unit: lambda-calcolo-tipi-e-correttezza-3
-titolo: Il tipo di ogni cosa ¦ The type of everything
+titolo: Sistemi di tipi ¦ Type systems
 sottotitolo: Un'etichetta su ogni pezzo di programma, dedotta da sola, che impedisce di infilare la spina sbagliata ¦ A label on every piece of a program, deduced automatically, that stops the wrong plug from going in
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -297,9 +297,9 @@ Nella lettura logica dei tipi, che cosa corrisponde a un programma di tipo $A\to
 - Un tipo si può leggere come una frase, e un programma come la sua dimostrazione.
 @ A type can be read as a statement, and a program as its proof.
 :::
-**Prima di questa lezione**: [Ridurre con cura](unit:lambda-calcolo-tipi-e-correttezza-2), [Connettivi e quantificatori](unit:logica-2).
-@ **Before this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2), [Connectives and quantifiers](unit:logica-2).
-**Dopo questa lezione**: [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
-@ **After this lesson**: [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Prima di questa lezione**: [Sostituzione, riduzione, forma normale](unit:lambda-calcolo-tipi-e-correttezza-2), [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [Substitution, reduction, normal form](unit:lambda-calcolo-tipi-e-correttezza-2), [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
+@ **After this lesson**: [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 **Per approfondire**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.
 @ **Further reading**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.

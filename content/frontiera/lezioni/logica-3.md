@@ -1,6 +1,6 @@
 ---
 unit: logica-3
-titolo: Dimostrare
+titolo: Tecniche di dimostrazione
 sottotitolo: Quattro strade per arrivare a una certezza che nessun esperimento può dare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -249,6 +249,6 @@ Si moltiplicano i primi $k$ numeri primi e si aggiunge $1$. Il numero $N$ ottenu
 
 **Prima di questa lezione**: [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Circuiti, programmi, rompicapi](unit:logica-4), [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Circuiti, vincoli e soddisfacibilità](unit:logica-4), [Principio di induzione](unit:induzione-e-ricorrenze-1).
 
 **Per approfondire**: M. Aigner e G. Ziegler, *Proofs from THE BOOK*; G. Pólya, *Come risolvere i problemi di matematica*.

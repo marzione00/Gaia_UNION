@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-3
-titolo: Calcolare una risposta
+titolo: Calcolo esatto ed estrazioni casuali
 sottotitolo: Sommare nell'ordine giusto, oppure estrarre a sorte
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ Due esecuzioni del metodo di Gibbs, da partenze diverse, danno $0{,}15$ e $0{,}8
 - Accanto a ogni stima va detto quanti casi contano davvero.
 :::
 
-**Prima di questa lezione**: [Chi sa qualcosa di chi](unit:reti-bayesiane-2); [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
+**Prima di questa lezione**: [Cammini aperti e indipendenza](unit:reti-bayesiane-2); [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3).
 
-**Dopo questa lezione**: [Sequenze nascoste e interventi](unit:reti-bayesiane-4).
+**Dopo questa lezione**: [Modelli di Markov nascosti e interventi causali](unit:reti-bayesiane-4).
 
 **Per approfondire**: D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009, capitoli 9 e 12; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, 2003, disponibile in rete.

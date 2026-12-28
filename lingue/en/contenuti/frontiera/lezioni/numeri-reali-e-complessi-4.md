@@ -1,6 +1,6 @@
 ---
 unit: numeri-reali-e-complessi-4
-titolo: Machine numbers, turning signals
+titolo: Floating-point arithmetic and phasors
 sottotitolo: What is left of the real numbers inside a computer, and how a complex number describes a wave
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -244,6 +244,6 @@ A wave has phasor $Z$. The phasor of its derivative is:
 
 **Before this lesson**: [Powers, roots, complex exponentials](unit:numeri-reali-e-complessi-3).
 
-**After this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1).
+**After this lesson**: [Series and partial sums](unit:successioni-e-serie-numeriche-1).
 
 **Further reading**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*; A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, chapter 2.

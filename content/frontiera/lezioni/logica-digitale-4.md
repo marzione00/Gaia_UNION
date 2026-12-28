@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-4
-titolo: Costruire una macchina
+titolo: Macchine a stati finiti
 sottotitolo: Porte e registri insieme fanno un semaforo, un contatore, una memoria, e il cuore di un processore
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -20,7 +20,7 @@ Un semaforo deve sapere due cose: dov'è adesso e che cosa viene dopo. La prima 
 Pensa a un gioco da tavolo con poche caselle. La pedina sta su una casella, e un foglio dice per ogni casella dove si va, secondo il dado. La casella è lo **stato**, il foglio è una tavola di verità, il dado è l'ingresso. A ogni colpo di orologio la pedina si muove di una mossa.
 :::
 
-Per costruirlo si danno numeri alle caselle, si scrivono in base due, e ogni cifra finisce in una memoria. Il foglio delle regole diventa una rete di porte con il metodo della lezione [Dalle tavole ai circuiti](unit:logica-digitale-2). Il gioco è pronto.
+Per costruirlo si danno numeri alle caselle, si scrivono in base due, e ogni cifra finisce in una memoria. Il foglio delle regole diventa una rete di porte con il metodo della lezione [Tavole di verità e sintesi dei circuiti](unit:logica-digitale-2). Il gioco è pronto.
 
 L'analogia ha due limiti.
 
@@ -247,7 +247,7 @@ A una memoria si aggiunge un filo di indirizzo. Che cosa cambia?
 - Un codice sceglie l'operazione: da qui nasce l'idea di programma.
 :::
 
-**Prima di questa lezione**: [Circuiti che ricordano](unit:logica-digitale-3), [Macchine con poca memoria](unit:automi-1).
+**Prima di questa lezione**: [Memorie sincrone e segnale di orologio](unit:logica-digitale-3), [Automi finiti deterministici](unit:automi-1).
 
 **Dopo questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1).
 

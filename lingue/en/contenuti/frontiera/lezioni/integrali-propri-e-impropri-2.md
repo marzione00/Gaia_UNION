@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-2
-titolo: The fundamental theorem
+titolo: The fundamental theorem of calculus
 sottotitolo: Accumulating and measuring speed are inverse operations
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ A population grows at the rate $r(t)$ individuals per year. What does $\int_0^{1
 - Continuity over the whole interval is a condition to be checked.
 :::
 
-**Before this lesson**: [Adding thin strips](unit:integrali-propri-e-impropri-1).
+**Before this lesson**: [The definite integral](unit:integrali-propri-e-impropri-1).
 
-**After this lesson**: [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
+**After this lesson**: [Determination of antiderivatives](unit:integrali-propri-e-impropri-3).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 14; E. Hairer and G. Wanner, *Analysis by Its History*, chapter II.

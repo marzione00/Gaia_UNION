@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-3
-titolo: Building a finite field
+titolo: Construction of a finite field
 sottotitolo: Polynomials in place of numbers, an irreducible polynomial in place of a prime: this is how any byte can be divided by another
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -265,6 +265,6 @@ Why must the polynomial $f$ be irreducible?
 
 **Before this lesson**: [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
 
-**After this lesson**: [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**After this lesson**: [Reed-Solomon codes and key exchange](unit:gruppi-anelli-e-campi-finiti-4).
 
 **Further reading**: R. Lidl and H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen and V. Rijmen, *The Design of Rijndael*.

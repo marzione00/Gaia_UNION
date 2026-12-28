@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-4
-titolo: Compressing, recommending, distrusting
+titolo: Compression, recommendation, conditioning
 sottotitolo: Images, hidden tastes and systems that magnify errors
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ In a recommendation system the third latent factor has high values for very diff
 - Truncating and regularising give up what the data cannot tell.
 :::
 
-**Before this lesson**: [Calculating the decomposition, inverting the impossible](unit:decomposizione-ai-valori-singolari-3).
+**Before this lesson**: [Computation of the decomposition and pseudoinverse](unit:decomposizione-ai-valori-singolari-3).
 
-**After this lesson**: [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**After this lesson**: [Complex numbers and the tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1).
 
 **Further reading**: Y. Koren, R. Bell and C. Volinsky, “Matrix Factorization Techniques for Recommender Systems”, *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.

@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-3
-titolo: Contare due volte
+titolo: Inclusione ed esclusione
 sottotitolo: Lo stesso insieme contato in due modi dà un'identità; insiemi che si sovrappongono chiedono di togliere e rimettere
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -249,6 +249,6 @@ $\binom n0+\binom n1+\dots+\binom nn=2^n$ perché:
 
 **Prima di questa lezione**: [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
 
-**Dopo questa lezione**: [Password, mani di carte, reti](unit:combinatoria-4), [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+**Dopo questa lezione**: [Probabilità, sicurezza, collaudo](unit:combinatoria-4), [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
 
 **Per approfondire**: A. Benjamin e J. Quinn, *Proofs that Really Count*; M. Aigner e G. Ziegler, *Proofs from THE BOOK*.

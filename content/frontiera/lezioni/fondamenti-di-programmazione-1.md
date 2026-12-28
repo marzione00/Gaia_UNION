@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-1
-titolo: Una riga alla volta
+titolo: Stato, assegnamento, strutture di controllo
 sottotitolo: Nomi, valori, scelte e ripetizioni: come una macchina segue un programma, e come seguirlo con la matita
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -25,7 +25,7 @@ Il segno `=` è quindi un **ordine**: a destra si calcola, a sinistra si scrive.
 L'analogia ha due limiti.
 
 - L'impiegato vede tutta la lavagna. Una riga vede soltanto i nomi che cita, e chi legge un programma deve ricostruire il resto.
-- Sulla lavagna ogni nome ha il suo spazio. In un programma due nomi possono indicare lo **stesso** oggetto, e allora chi cambia l'uno cambia anche l'altro: se ne parla in [Spezzare un problema](unit:fondamenti-di-programmazione-3).
+- Sulla lavagna ogni nome ha il suo spazio. In un programma due nomi possono indicare lo **stesso** oggetto, e allora chi cambia l'uno cambia anche l'altro: se ne parla in [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3).
 
 ## L'esperimento guidato {#esperimento}
 
@@ -85,7 +85,7 @@ Le sole due righe `a = b`, `b = a` falliscono: la prima cancella $\alpha$, e nes
 
 **Il programma del resto finisce e dà tutto.** Per ogni moneta $m$, il ciclo interno toglie $m$ finché `resto` $\ge m$. A ogni giro `resto` cala di almeno $1$ e resta maggiore o uguale a zero: i giri sono al più quanti i centesimi di partenza. Quando il ciclo di $m$ termina, `resto` $<m$. L'ultima moneta è $1$, quindi alla fine `resto` $<1$, cioè zero. $\square$
 
-Che le monete siano anche **poche** è un'altra questione, e dipende dai loro valori: se ne parla in [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1).
+Che le monete siano anche **poche** è un'altra questione, e dipende dai loro valori: se ne parla in [Algoritmi golosi](unit:progettazione-di-algoritmi-1).
 
 ## Esempi svolti {#esempi}
 
@@ -248,6 +248,6 @@ Un programma trova il massimo di una lista. Quale prova dice di più, dopo avern
 
 **Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), per chi vuole sapere che cosa c'è sotto.
 
-**Dopo questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 
 **Per approfondire**: C. Böhm e G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, primi capitoli.

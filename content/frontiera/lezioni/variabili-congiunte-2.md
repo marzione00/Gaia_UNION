@@ -235,8 +235,8 @@ $X$ e $Y$ hanno varianza $1$, e $\operatorname{Var}(X+Y)=1$. Quanto vale la corr
 - $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
 :::
 
-**Prima di questa lezione**: [Due numeri insieme](unit:variabili-congiunte-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) per la lettura geometrica.
+**Prima di questa lezione**: [Leggi congiunte e condizionate](unit:variabili-congiunte-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) per la lettura geometrica.
 
-**Dopo questa lezione**: [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
+**Dopo questa lezione**: [Somme, previsione, media condizionata](unit:variabili-congiunte-3).
 
 **Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle leggi congiunte; G. Grimmett e D. Stirzaker, *Probability and Random Processes*, i capitoli 3 e 4.

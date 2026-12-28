@@ -1,5 +1,5 @@
 unit: reti-bayesiane-1
-titolo: Una mappa di cause e indizi ¦ A map of causes and clues
+titolo: Struttura di una rete bayesiana ¦ Structure of a Bayesian network
 sottotitolo: Poche frecce e poche tabelle per ragionare su molte cose incerte ¦ A few arrows and a few tables to reason about many uncertain things
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -295,9 +295,9 @@ Perché una rete può descrivere quaranta variabili con poche centinaia di numer
 - Osservato un effetto, una causa trovata toglie forza alle altre.
 @ Once an effect is observed, a cause found takes strength away from the others.
 :::
-**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3); [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
-@ **Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3); [Degrees, paths, trees](unit:grafi-e-alberi-2).
-**Dopo questa lezione**: [Chi sa qualcosa di chi](unit:reti-bayesiane-2).
-@ **After this lesson**: [Who knows something about whom](unit:reti-bayesiane-2).
+**Prima di questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3); [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+@ **Before this lesson**: [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3); [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Dopo questa lezione**: [Cammini aperti e indipendenza](unit:reti-bayesiane-2).
+@ **After this lesson**: [Open paths and independence](unit:reti-bayesiane-2).
 **Per approfondire**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.
 @ **Further reading**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.

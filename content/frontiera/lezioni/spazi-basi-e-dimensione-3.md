@@ -1,6 +1,6 @@
 ---
 unit: spazi-basi-e-dimensione-3
-titolo: Trovare una base e cambiarla
+titolo: Costruzione e cambiamento di base
 sottotitolo: Colonne, righe, soluzioni e matrici di passaggio
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -277,7 +277,7 @@ La matrice $P$ porta dalle coordinate nella base $\mathcal B$ a quelle consuete.
 - Per ottenere le nuove coordinate si risolve $P\vect{y}=\vect{x}$.
 :::
 
-**Prima di questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2) e [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
 
 **Dopo questa lezione**: [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
 

@@ -1,6 +1,6 @@
 ---
 unit: impostazione-e-validazione-3
-titolo: Esami a rotazione
+titolo: Validazione incrociata
 sottotitolo: Ogni dato impara e ogni dato giudica, a turno
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Rifacendo la divisione in cinque parti, la ricetta migliore passa dal grado $4$ 
 - Persone, luoghi e tempo decidono come dividere.
 :::
 
-**Prima di questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2); [Controllare un modello](unit:regressione-4).
+**Prima di questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2); [Diagnostica del modello](unit:regressione-4).
 
-**Dopo questa lezione**: [Dati che tradiscono](unit:impostazione-e-validazione-4).
+**Dopo questa lezione**: [Fuga di informazione e cambi di distribuzione](unit:impostazione-e-validazione-4).
 
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 5; M. Stone, «Cross-Validatory Choice and Assessment of Statistical Predictions», *Journal of the Royal Statistical Society B*, 1974.

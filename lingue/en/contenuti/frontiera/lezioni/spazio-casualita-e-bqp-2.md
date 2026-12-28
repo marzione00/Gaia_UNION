@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-2
-titolo: Tossing a coin
+titolo: Probabilistic algorithms and the class BPP
 sottotitolo: An algorithm that is sometimes wrong, and is worth it all the same: it is enough to ask it the same thing twice
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ In the definition we replace $\tfrac23$ with $0.51$. What happens to the class?
 - It is believed that $P=BPP$, and nobody has proved it.
 :::
 
-**Before this lesson**: [Counting the cells](unit:spazio-casualita-e-bqp-1), [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Before this lesson**: [Space complexity](unit:spazio-casualita-e-bqp-1), [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
-**After this lesson**: [The map of the classes](unit:spazio-casualita-e-bqp-3).
+**After this lesson**: [The hierarchy of complexity classes](unit:spazio-casualita-e-bqp-3).
 
 **Further reading**: M. Mitzenmacher, E. Upfal, *Probability and Computing*, 2017; M. O. Rabin, *Probabilistic Algorithm for Testing Primality*, 1980.

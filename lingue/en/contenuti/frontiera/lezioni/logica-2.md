@@ -255,8 +255,8 @@ On the real numbers, which sentence is true?
 - Under negation, $\forall$ becomes $\exists$ and vice versa. The same $y$ for all is more than a $y$ for each.
 :::
 
-**Before this lesson**: [What follows from what](unit:logica-1).
+**Before this lesson**: [Conditional statements and logical consequence](unit:logica-1).
 
-**After this lesson**: [Proving](unit:logica-3); the definition of limit is in [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**After this lesson**: [Proof techniques](unit:logica-3); the definition of limit is in [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 
 **Further reading**: D. Velleman, *How to Prove It*, chapters 1 and 2; H. Enderton, *A Mathematical Introduction to Logic*, chapter 1.

@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-1
-titolo: Data in a row
+titolo: Decomposition of a series
 sottotitolo: Separating what grows, what returns and what is left
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ What stays the same if the thirty-two quarters are shuffled at random?
 - Waves that grow with the level call for logarithms.
 :::
 
-**Before this lesson**: [Checking a model](unit:regressione-4); [The linear model](unit:regressione-2).
+**Before this lesson**: [Model diagnostics](unit:regressione-4); [The linear model](unit:regressione-2).
 
-**After this lesson**: [The memory of a series](unit:serie-temporali-2).
+**After this lesson**: [Autocorrelation and autoregressive models](unit:serie-temporali-2).
 
 **Further reading**: R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, chapter 3; J. Durbin and S. J. Koopman, *Time Series Analysis by State Space Methods*, from which the gas data come.

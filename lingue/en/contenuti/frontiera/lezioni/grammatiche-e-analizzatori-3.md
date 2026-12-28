@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-3
-titolo: Writing a parser
+titolo: Parsers for LL(1) grammars
 sottotitolo: One function for every variable, one symbol looked at in advance, and the tree is built while reading
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -281,8 +281,8 @@ On `2+*3` the calculator protests at the second sign. Why right there?
 - Recursive descent gives every variable a function.
 :::
 
-**Before this lesson**: [Two trees, two meanings](unit:grammatiche-e-analizzatori-2), [Where to put things](unit:strutture-dati-1).
+**Before this lesson**: [Ambiguity of grammars](unit:grammatiche-e-analizzatori-2), [Arrays, lists, stacks and queues](unit:strutture-dati-1).
 
-**After this lesson**: [A stack, and its boundaries](unit:grammatiche-e-analizzatori-4).
+**After this lesson**: [Pushdown automata and the pumping lemma](unit:grammatiche-e-analizzatori-4).
 
 **Further reading**: R. Nystrom, *Crafting Interpreters*, 2021, the first part; A. V. Aho and others, *Compilers: Principles, Techniques, and Tools*, chapter 4.

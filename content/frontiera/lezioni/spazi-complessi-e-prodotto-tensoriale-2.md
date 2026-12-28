@@ -1,7 +1,7 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-2
-titolo: Angoli e unioni negli spazi complessi
-sottotitolo: Prodotto hermitiano, matrici unitarie, prodotto tensoriale di matrici
+titolo: Prodotto hermitiano e matrici unitarie
+sottotitolo: Angoli negli spazi complessi, e azioni separate su due sistemi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -229,8 +229,8 @@ Sulla diagonale di una matrice compare $2+i$. Può essere hermitiana?
 - Alcune unitarie collegano i due sistemi e sfuggono alla forma $A\otimes B$.
 :::
 
-**Prima di questa lezione**: [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1) e [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Prima di questa lezione**: [Numeri complessi e prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1) e [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**Dopo questa lezione**: [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Dopo questa lezione**: [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
 **Per approfondire**: P. Halmos, *Finite-Dimensional Vector Spaces*, le sezioni sui prodotti tensoriali; S. Axler, *Linear Algebra Done Right*, il capitolo sugli operatori autoaggiunti.

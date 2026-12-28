@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-3
-titolo: Riconoscere la legge
+titolo: Scelta del modello probabilistico
 sottotitolo: Scomporre un conteggio in domande da sì o no
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ Manca una sola figurina su sei. Si sono già comprati dieci pacchi inutili. Quan
 - Completare una raccolta di $n$ oggetti richiede $n\left(1+\tfrac12+\dots+\tfrac1n\right)$ prove in media.
 :::
 
-**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Prima di questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
-**Dopo questa lezione**: [Code, copie, collisioni](unit:variabili-discrete-4).
+**Dopo questa lezione**: [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4).
 
 **Per approfondire**: M. Mitzenmacher ed E. Upfal, *Probability and Computing*, il capitolo 2; R. L. Graham, D. E. Knuth e O. Patashnik, *Matematica discreta*, il capitolo sulla probabilità.

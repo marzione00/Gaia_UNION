@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-4
-titolo: Errori, reti, temperature
+titolo: Propagazione delle incertezze e retropropagazione
 sottotitolo: Il gradiente nei laboratori di misura, nelle reti neurali e nelle equazioni della fisica
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ La retropropagazione conviene rispetto alla catena in avanti quando:
 - Un gradiente scritto a mano si controlla sempre con le differenze finite.
 :::
 
-**Prima di questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3). Per le incertezze: [Covarianza e indipendenza](unit:variabili-congiunte-2).
+**Prima di questa lezione**: [Regola della catena e derivate seconde](unit:funzioni-di-piu-variabili-3). Per le incertezze: [Covarianza e indipendenza](unit:variabili-congiunte-2).
 
-**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
+**Dopo questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1).
 
 **Per approfondire**: J. R. Taylor, *Introduzione all'analisi degli errori*; D. E. Rumelhart, G. E. Hinton e R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.

@@ -1,7 +1,7 @@
 ---
 unit: teoremi-limite-2
-titolo: Two theorems and their assumptions
-sottotitolo: What the law of large numbers and the central limit theorem state, and when they are silent
+titolo: The law of large numbers and the central limit
+sottotitolo: What they state, under which assumptions, and when they are silent
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -226,8 +226,8 @@ For an unknown distribution we want a guarantee on the probability of straying b
 - The speed depends on the starting asymmetry, and the tails are the last to conform.
 :::
 
-**Before this lesson**: [The mean that settles](unit:teoremi-limite-1).
+**Before this lesson**: [Stability of the sample mean](unit:teoremi-limite-1).
 
-**After this lesson**: [How much data is needed](unit:teoremi-limite-3).
+**After this lesson**: [Sample size](unit:teoremi-limite-3).
 
 **Further reading**: G. Grimmett and D. Stirzaker, *Probability and Random Processes*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapters VII and X.

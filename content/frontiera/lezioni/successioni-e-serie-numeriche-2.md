@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-2
-titolo: Epsilon, N e le regole del limite
+titolo: Limite di una successione
 sottotitolo: La definizione che toglie ogni ambiguità, e i teoremi che permettono di usarla poco
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 - Nelle successioni definite da se stesse, prima l'esistenza, poi l'equazione.
 :::
 
-**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1); [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
+**Prima di questa lezione**: [Serie e somme parziali](unit:successioni-e-serie-numeriche-1); [Estremo superiore e assioma di completezza](unit:numeri-reali-e-complessi-2).
 
-**Dopo questa lezione**: [Riconoscere una serie che converge](unit:successioni-e-serie-numeriche-3).
+**Dopo questa lezione**: [Criteri di convergenza](unit:successioni-e-serie-numeriche-3).
 
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 22; W. Rudin, *Principi di analisi matematica*, il capitolo 3.

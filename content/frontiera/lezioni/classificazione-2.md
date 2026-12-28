@@ -1,7 +1,7 @@
 ---
 unit: classificazione-2
-titolo: Dalla retta alla probabilità
-sottotitolo: La regressione logistica, e la sorpresa come errore
+titolo: Regressione logistica
+sottotitolo: Una curva che trasforma un punteggio in probabilità, e la sorpresa come errore
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -255,8 +255,8 @@ Una classe sta dentro un cerchio, l'altra fuori. Una regressione logistica su $x
 - Il minimo è uno solo e si raggiunge per passi, salvo classi del tutto separate.
 :::
 
-**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Il valore più credibile](unit:stima-3).
+**Prima di questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1); [Stima di massima verosimiglianza](unit:stima-3).
 
-**Dopo questa lezione**: [Scegliere la soglia](unit:classificazione-3).
+**Dopo questa lezione**: [Scelta della soglia e curva ROC](unit:classificazione-3).
 
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.

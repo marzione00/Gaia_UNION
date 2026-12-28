@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-3
-titolo: Predicting the next value
+titolo: Forecasting and exponential smoothing
 sottotitolo: Simple methods, honest tests on the past and bands that widen
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -231,8 +231,8 @@ For a stationary series the forecast band stops widening. Why?
 - The band of a series with memory stops, that of a walk grows like $\sqrt h$.
 :::
 
-**Before this lesson**: [The memory of a series](unit:serie-temporali-2).
+**Before this lesson**: [Autocorrelation and autoregressive models](unit:serie-temporali-2).
 
-**After this lesson**: [Imaginary correlations](unit:serie-temporali-4).
+**After this lesson**: [Spurious correlations](unit:serie-temporali-4).
 
 **Further reading**: S. Makridakis and others, “The Accuracy of Extrapolation (Time Series) Methods: Results of a Forecasting Competition”, *Journal of Forecasting*, 1982; R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, chapters 5 and 8.

@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-3
-titolo: A secret at one stroke
-sottotitolo: The problem of Bernstein and Vazirani, and why seen from another basis it is almost obvious
+titolo: The Bernstein-Vazirani algorithm
+sottotitolo: A secret read with one question, and why seen from another basis it is almost obvious
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -253,8 +253,8 @@ An ordinary answer carries one bit. How can a single run of the box reveal $n$?
 - The gain is from $n$ questions to one, and it is exact.
 :::
 
-**Before this lesson**: [Constant or split in half](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Who controls whom](unit:porte-a-piu-qubit-2).
+**Before this lesson**: [The Deutsch-Jozsa algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Phase kickback](unit:porte-a-piu-qubit-2).
 
-**After this lesson**: [Simon's hidden period](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+**After this lesson**: [Simon's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.4; E. Bernstein, U. Vazirani, “Quantum complexity theory”, 1997; A. W. Cross, G. Smith, J. A. Smolin, “Quantum learning robust against noise”, 2015.

@@ -1,6 +1,6 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-1
-titolo: Hills, valleys and saddles
+titolo: Quadratic forms in two variables
 sottotitolo: The shape of a surface near a point, read in a symmetric matrix
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi

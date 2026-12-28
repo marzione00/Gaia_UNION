@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-1
-titolo: Quando manca una notizia
+titolo: Stati misti e matrice densità
 sottotitolo: Miscele e sovrapposizioni danno le stesse risposte a una domanda e risposte diverse a un'altra
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -276,8 +276,8 @@ Il punto di una miscela è a distanza $0{,}1$ dal centro. Che cosa puoi dire del
 - Ricette diverse con lo stesso punto sono la stessa cosa per chiunque misuri.
 :::
 
-**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2); [Matrici che contengono domande](unit:osservabili-e-autovalori-2).
+**Prima di questa lezione**: [Sfera di Bloch](unit:qubit-2); [Matrici associate alle grandezze](unit:osservabili-e-autovalori-2).
 
-**Dopo questa lezione**: [Metà di una coppia](unit:matrici-densita-e-canali-2).
+**Dopo questa lezione**: [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.4.1 e 2.4.2; E. Schrödinger, «Probability relations between separated systems», 1936; L. P. Hughston, R. Jozsa, W. K. Wootters, «A complete classification of quantum ensembles having a given density matrix», 1993.

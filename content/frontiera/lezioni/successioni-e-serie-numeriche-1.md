@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-1
-titolo: Avvicinarsi senza arrivare
+titolo: Serie e somme parziali
 sottotitolo: Elenchi infiniti che puntano a un numero, e somme infinite che a volte danno un risultato
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -239,8 +239,8 @@ Quale serie geometrica ha per somma $4$, con primo termine $1$?
 - Gli addendi devono tendere a zero, e abbastanza in fretta: la serie armonica diverge.
 :::
 
-**Prima di questa lezione**: [Una retta senza buchi](unit:numeri-reali-e-complessi-1).
+**Prima di questa lezione**: [Completezza dei numeri reali](unit:numeri-reali-e-complessi-1).
 
-**Dopo questa lezione**: [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+**Dopo questa lezione**: [Limite di una successione](unit:successioni-e-serie-numeriche-2).
 
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; W. Dunham, *Viaggio attraverso il genio*.

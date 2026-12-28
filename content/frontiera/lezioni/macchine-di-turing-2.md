@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-2
-titolo: Decidere, oppure soltanto riconoscere
+titolo: Decidibilità e riconoscibilità
 sottotitolo: Una macchina che risponde sempre e una che a volte tace, due nastri al posto di uno, tante strade insieme
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Per imitare una macchina non deterministica si visita l'albero delle scelte per 
 - Imitare il non determinismo costa, per quanto si sa, un tempo esponenziale.
 :::
 
-**Prima di questa lezione**: [Un nastro e una tabella](unit:macchine-di-turing-1), [Cinque ingredienti](unit:automi-2).
+**Prima di questa lezione**: [Definizione di macchina di Turing](unit:macchine-di-turing-1), [Definizione formale e non determinismo](unit:automi-2).
 
-**Dopo questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3).
+**Dopo questa lezione**: [Macchina universale e tesi di Church-Turing](unit:macchine-di-turing-3).
 
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, capitolo 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.

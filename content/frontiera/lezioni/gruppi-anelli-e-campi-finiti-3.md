@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-3
-titolo: Costruire un campo finito
+titolo: Costruzione di un campo finito
 sottotitolo: Polinomi al posto dei numeri, un polinomio irriducibile al posto di un primo: così ogni byte si può dividere per un altro
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -265,6 +265,6 @@ Perché il polinomio $f$ deve essere irriducibile?
 
 **Prima di questa lezione**: [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
 
-**Dopo questa lezione**: [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+**Dopo questa lezione**: [Codici di Reed-Solomon e scambio di chiavi](unit:gruppi-anelli-e-campi-finiti-4).
 
 **Per approfondire**: R. Lidl e H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen e V. Rijmen, *The Design of Rijndael*.

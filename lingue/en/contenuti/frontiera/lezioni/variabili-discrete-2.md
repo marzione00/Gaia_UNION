@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-2
-titolo: Mean, variance and three distributions
+titolo: Variance and the main discrete distributions
 sottotitolo: Counting successes, waiting for the first, counting arrivals
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ In a hundred minutes the calls have mean $4$ and variance $12$. What does the co
 - Many rare occasions lead to the Poisson distribution, with variance equal to the mean.
 :::
 
-**Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1).
 
-**After this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
+**After this lesson**: [Choice of the probability model](unit:variabili-discrete-3).
 
 **Further reading**: S. Ross, *A First Course in Probability*, the chapter on discrete variables; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapters 3 and 4.

@@ -1,6 +1,6 @@
 ---
 unit: qubit-3
-titolo: Misurare lungo un asse
+titolo: Misura lungo un asse
 sottotitolo: Prevedere ogni risultato con proiezioni e rotazioni
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -119,7 +119,7 @@ La somma è $\tfrac12\left[1+\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\va
 Lungo $z$ si ha $\theta'=0$, e si ritrova $\tfrac{1+\cos\theta}{2}=\cos^2\tfrac{\theta}{2}=|\alpha|^2$.
 
 ::: approfondimento Il legame con gli autovalori
-La misura lungo $z$ si rappresenta con la matrice $Z$, che ha autovettori $\ket{0}$ e $\ket{1}$ con autovalori $+1$ e $-1$. Gli autovettori sono gli stati con risposta sicura, gli autovalori sono i numeri scritti sullo strumento. Il valore medio delle letture è $\bra{\psi}Z\ket{\psi}=p_+-p_-$, cioè la coordinata $z$ del punto. Lo stesso vale per $X$ e $Y$ con le altre due coordinate. Il significato geometrico degli autovettori è nella lezione [La direzione che resta](unit:autovalori-1).
+La misura lungo $z$ si rappresenta con la matrice $Z$, che ha autovettori $\ket{0}$ e $\ket{1}$ con autovalori $+1$ e $-1$. Gli autovettori sono gli stati con risposta sicura, gli autovalori sono i numeri scritti sullo strumento. Il valore medio delle letture è $\bra{\psi}Z\ket{\psi}=p_+-p_-$, cioè la coordinata $z$ del punto. Lo stesso vale per $X$ e $Y$ con le altre due coordinate. Il significato geometrico degli autovettori è nella lezione [Autovettori e autovalori](unit:autovalori-1).
 :::
 
 ## Esempi svolti {#esempi}
@@ -296,8 +296,8 @@ Che cosa distingue un qubit nello stato $\ket{+}$ da uno che è $\ket{0}$ oppure
 - Una sovrapposizione è uno stato preciso, con almeno una domanda a cui risponde con certezza.
 :::
 
-**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2).
+**Prima di questa lezione**: [Sfera di Bloch](unit:qubit-2).
 
-**Dopo questa lezione**: [Dalla fase alla misura](unit:qubit-4), con orologi atomici, polarizzazione e ricostruzione di uno stato; [La porta che risponde](unit:misura-e-regola-di-born-1), per misurare un qubit solo di un registro.
+**Dopo questa lezione**: [Interferometria di fase](unit:qubit-4), con orologi atomici, polarizzazione e ricostruzione di uno stato; [La porta di misura](unit:misura-e-regola-di-born-1), per misurare un qubit solo di un registro.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.3 e 4.2.

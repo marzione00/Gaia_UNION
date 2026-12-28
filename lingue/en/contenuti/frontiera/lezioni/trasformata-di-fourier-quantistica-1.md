@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-1
-titolo: Listening to a rhythm
+titolo: Periodicity and the Fourier transform
 sottotitolo: A state that repeats at fixed intervals, and the gate that finds its step
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ In what sense is the quantum transform faster than the ordinary one?
 - The transformed amplitudes stay in the state, and each reading delivers a single frequency.
 :::
 
-**Before this lesson**: [Simon's hidden period](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4), for the transform on numbers.
+**Before this lesson**: [Simon's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4), for the transform on numbers.
 
-**After this lesson**: [The matrix of the roots](unit:trasformata-di-fourier-quantistica-2).
+**After this lesson**: [Matrix and product form](unit:trasformata-di-fourier-quantistica-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.4 and 3.5; D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, 1994.

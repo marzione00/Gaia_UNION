@@ -1,5 +1,5 @@
 unit: doppia-fenditura-e-ampiezze-2
-titolo: Sommare prima di elevare ¦ Adding before squaring
+titolo: Somma delle ampiezze ¦ Sum of amplitudes
 sottotitolo: Tre regole per qualunque numero di strade ¦ Three rules for any number of paths
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Perché due lampadine sullo stesso muro non fanno strisce?
 - Sommare sulle stazioni intermedie è fare un prodotto di matrici.
 @ Adding over the intermediate stations is doing a product of matrices.
 :::
-**Prima di questa lezione**: [Un elettrone alla volta](unit:doppia-fenditura-e-ampiezze-1); [La moneta che interferisce](unit:qubit-1).
-@ **Before this lesson**: [One electron at a time](unit:doppia-fenditura-e-ampiezze-1); [The coin that interferes](unit:qubit-1).
-**Dopo questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3).
-@ **After this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3).
+**Prima di questa lezione**: [Interferenza di singoli elettroni](unit:doppia-fenditura-e-ampiezze-1); [Ampiezze e interferenza](unit:qubit-1).
+@ **Before this lesson**: [Interference of single electrons](unit:doppia-fenditura-e-ampiezze-1); [Amplitudes and interference](unit:qubit-1).
+**Dopo questa lezione**: [Interferometro di Mach-Zehnder](unit:doppia-fenditura-e-ampiezze-3).
+@ **After this lesson**: [The Mach-Zehnder interferometer](unit:doppia-fenditura-e-ampiezze-3).
 **Per approfondire**: R. Feynman, *QED. La strana teoria della luce e della materia*; R. Feynman, *La fisica di Feynman*, volume III, capitolo 3.
 @ **Further reading**: R. Feynman, *QED: The Strange Theory of Light and Matter*; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 3.

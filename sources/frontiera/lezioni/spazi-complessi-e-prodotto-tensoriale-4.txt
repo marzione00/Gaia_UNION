@@ -1,5 +1,5 @@
 unit: spazi-complessi-e-prodotto-tensoriale-4
-titolo: Verso i qubit ¦ Towards qubits
+titolo: Registri di qubit e porta di Hadamard ¦ Qubit registers and the Hadamard gate
 sottotitolo: Bit scritti come vettori, porte scritte come matrici, e una numerazione da fissare una volta ¦ Bits written as vectors, gates written as matrices, and a numbering to be fixed once and for all
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -320,9 +320,9 @@ Quale operazione su un registro è possibile con i qubit e impossibile con i bit
 - $H^{\otimes n}$ e la matrice di Fourier sono i due mescolatori fondamentali.
 @ $H^{\otimes n}$ and the Fourier matrix are the two fundamental mixers.
 :::
-**Prima di questa lezione**: [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
-@ **Before this lesson**: [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
-**Dopo questa lezione**: la galassia Quantumbra, a partire da [La moneta che interferisce](unit:qubit-1).
-@ **After this lesson**: the Quantumbra galaxy, starting from [The coin that interferes](unit:qubit-1).
+**Prima di questa lezione**: [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
+@ **Before this lesson**: [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Dopo questa lezione**: la galassia Quantumbra, a partire da [Ampiezze e interferenza](unit:qubit-1).
+@ **After this lesson**: the Quantumbra galaxy, starting from [Amplitudes and interference](unit:qubit-1).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, il primo capitolo; N. D. Mermin, «From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics», *American Journal of Physics*, 2003.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, the first chapter; N. D. Mermin, “From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics”, *American Journal of Physics*, 2003.

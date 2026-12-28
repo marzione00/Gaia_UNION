@@ -1,7 +1,7 @@
 ---
 unit: progettazione-di-algoritmi-1
-titolo: Choosing the best, one step at a time
-sottotitolo: Greedy algorithms: when taking the best chance at once leads to the optimum, and how to prove it
+titolo: Greedy algorithms
+sottotitolo: When taking the best chance at once leads to the optimum, and how to prove it
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -247,8 +247,8 @@ Someone proposes: "choose the engagement that overlaps the fewest others". How d
 - A small counterexample is enough to refute it.
 :::
 
-**Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
 
-**After this lesson**: [Remembering the subproblems](unit:progettazione-di-algoritmi-2). Other greedy methods: the minimum-cost tree in [Visiting, connecting, colouring](unit:grafi-e-alberi-3) and Huffman's code in [Writing with fewer bits](unit:entropia-e-informazione-3).
+**After this lesson**: [Dynamic programming](unit:progettazione-di-algoritmi-2). Other greedy methods: the minimum-cost tree in [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3) and Huffman's code in [Lossless coding](unit:entropia-e-informazione-3).
 
 **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*, the chapter on greedy algorithms; J. Edmonds, *Matroids and the Greedy Algorithm*, 1971.

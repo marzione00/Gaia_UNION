@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-4
-titolo: Simulare, sondare, diffidare
+titolo: Metodo Monte Carlo e distorsione dei campioni
 sottotitolo: Il caso come strumento di calcolo, e i casi in cui la media inganna
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ Dopo mille osservazioni la media delle perdite è stabile; la millesima e una la
 - Con code pesanti la media può essere lentissima, o priva di un limite.
 :::
 
-**Prima di questa lezione**: [Quanti dati servono](unit:teoremi-limite-3); [Trasformare e generare](unit:variabili-continue-3).
+**Prima di questa lezione**: [Numerosità del campione](unit:teoremi-limite-3); [Trasformazione e generazione di variabili](unit:variabili-continue-3).
 
-**Dopo questa lezione**: [Quante domande servono](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Sorpresa ed entropia](unit:entropia-e-informazione-1).
 
 **Per approfondire**: A. B. Owen, *Monte Carlo Theory, Methods and Examples*, i primi due capitoli; D. Freedman, R. Pisani e R. Purves, *Statistica*, il capitolo sui sondaggi.

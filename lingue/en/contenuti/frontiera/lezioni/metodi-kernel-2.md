@@ -281,8 +281,8 @@ After training, what must be kept to classify new cases with a Gaussian kernel?
 - We save on the columns and pay on the rows: the table has $n^2$ numbers.
 :::
 
-**Before this lesson**: [The widest road](unit:metodi-kernel-1); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Before this lesson**: [Maximum-margin classifiers](unit:metodi-kernel-1); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**After this lesson**: [Errors allowed](unit:metodi-kernel-3).
+**After this lesson**: [Soft margin](unit:metodi-kernel-3).
 
 **Further reading**: B. Schölkopf, A. J. Smola, *Learning with Kernels*, 2002; C. Leslie, E. Eskin, W. S. Noble, “The Spectrum Kernel”, *Pacific Symposium on Biocomputing*, 2002.

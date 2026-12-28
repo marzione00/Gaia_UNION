@@ -1,7 +1,7 @@
 ---
 unit: compilatori-1
-titolo: From text to tree
-sottotitolo: The phases of a translation, and who notices which mistake
+titolo: Phases of compilation
+sottotitolo: Who notices which mistake, and when
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -241,8 +241,8 @@ A program passes all the phases. What do we know?
 - A middle language turns $M\cdot N$ translators into $M+N$ halves.
 :::
 
-**Before this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3), [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Before this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3), [Type systems](unit:lambda-calcolo-tipi-e-correttezza-3).
 
-**After this lesson**: [Translating a tree](unit:compilatori-2).
+**After this lesson**: [Code generation](unit:compilatori-2).
 
 **Further reading**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, 2007; C. Lattner, V. Adve, *LLVM*, 2004.

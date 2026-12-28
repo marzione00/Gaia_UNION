@@ -1,5 +1,5 @@
 unit: impostazione-e-validazione-4
-titolo: Dati che tradiscono ¦ Data that betray
+titolo: Fuga di informazione e cambi di distribuzione ¦ Data leakage and distribution shift
 sottotitolo: Risposte che trapelano, mondi che cambiano ¦ Answers that leak, worlds that change
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,9 +284,9 @@ La frequenza dei positivi scende da metà a un decimo, e il resto è uguale. Che
 - Un risultato troppo bello è un invito a cercare la fuga.
 @ A result that is too good is an invitation to look for the leak.
 :::
-**Prima di questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3); [Molti test, molte trappole](unit:test-di-ipotesi-4).
-@ **Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [Many tests, many traps](unit:test-di-ipotesi-4).
-**Dopo questa lezione**: [Un confine fra due specie](unit:classificazione-1).
-@ **After this lesson**: [A border between two species](unit:classificazione-1).
+**Prima di questa lezione**: [Validazione incrociata](unit:impostazione-e-validazione-3); [Confronti multipli](unit:test-di-ipotesi-4).
+@ **Before this lesson**: [Cross-validation](unit:impostazione-e-validazione-3); [Multiple comparisons](unit:test-di-ipotesi-4).
+**Dopo questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1).
+@ **After this lesson**: [The Bayes rule and nearest neighbours](unit:classificazione-1).
 **Per approfondire**: S. Kapoor, A. Narayanan, «Leakage and the Reproducibility Crisis in Machine-Learning-Based Science», *Patterns*, 2023; J. R. Zech e altri, «Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs», *PLOS Medicine*, 2018.
 @ **Further reading**: S. Kapoor, A. Narayanan, “Leakage and the Reproducibility Crisis in Machine-Learning-Based Science”, *Patterns*, 2023; J. R. Zech and others, “Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs”, *PLOS Medicine*, 2018.

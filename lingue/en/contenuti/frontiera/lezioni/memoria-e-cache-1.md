@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-1
-titolo: Near and far
+titolo: The principle of locality
 sottotitolo: A processor spends much of its time waiting for memory, and keeping close what will be needed is half of its job
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi

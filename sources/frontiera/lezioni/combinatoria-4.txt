@@ -1,5 +1,5 @@
 unit: combinatoria-4
-titolo: Password, mani di carte, reti ¦ Passwords, card hands, networks
+titolo: Probabilità, sicurezza, collaudo ¦ Probability, security, testing
 sottotitolo: Il contare al lavoro: quanto è rara una mano, quanto costa una regola, come provare dieci opzioni con sei collaudi ¦ Counting at work: how rare a hand is, how much a rule costs, how to test ten options with six trials
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -293,9 +293,9 @@ Con otto collaudi la costruzione della lezione copre le coppie fra al più:
 - Per coprire tutte le coppie bastano pochi collaudi: crescono come un logaritmo.
 @ To cover all the pairs few trials are enough: they grow like a logarithm.
 :::
-**Prima di questa lezione**: [Contare due volte](unit:combinatoria-3).
-@ **Before this lesson**: [Counting twice](unit:combinatoria-3).
-**Dopo questa lezione**: [Code, copie, collisioni](unit:variabili-discrete-4), [Password, modelli, canali](unit:entropia-e-informazione-4).
-@ **After this lesson**: [Queues, copies, collisions](unit:variabili-discrete-4), [Passwords, models, channels](unit:entropia-e-informazione-4).
+**Prima di questa lezione**: [Inclusione ed esclusione](unit:combinatoria-3).
+@ **Before this lesson**: [Inclusion and exclusion](unit:combinatoria-3).
+**Dopo questa lezione**: [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4), [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
+@ **After this lesson**: [Occupancy, attempts, collisions](unit:variabili-discrete-4), [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
 **Per approfondire**: D. R. Kuhn, R. Kacker e Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer e P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.
 @ **Further reading**: D. R. Kuhn, R. Kacker and Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer and P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.

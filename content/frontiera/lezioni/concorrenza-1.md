@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-1
-titolo: Due mani sullo stesso foglio
+titolo: Corse critiche
 sottotitolo: Quando due parti di un programma avanzano insieme, il risultato può dipendere da chi arriva prima
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -230,8 +230,8 @@ Due clienti comprano insieme l'ultimo biglietto, e il programma controlla `if po
 - Le prove ne guardano poche: una corsa si esclude ragionando.
 :::
 
-**Prima di questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1), [Oggetti che mantengono una promessa](unit:oggetti-e-funzioni-1).
+**Prima di questa lezione**: [Processi e cambio di contesto](unit:sistemi-operativi-1), [Incapsulamento e invarianti](unit:oggetti-e-funzioni-1).
 
-**Dopo questa lezione**: [Aspettare il proprio turno](unit:concorrenza-2).
+**Dopo questa lezione**: [Mutua esclusione e stallo](unit:concorrenza-2).
 
 **Per approfondire**: M. Ben-Ari, *Principles of Concurrent and Distributed Programming*, 2006; M. Herlihy, N. Shavit, *The Art of Multiprocessor Programming*, 2020.

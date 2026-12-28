@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-4
-titolo: Quanto dura un qubit
+titolo: Rilassamento e decoerenza
 sottotitolo: Due tempi, uno per l'energia e uno per il segno, e un impulso che ne fa recuperare uno
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -56,7 +56,7 @@ Una caduta con probabilità piccola $\gamma$ a ogni istante, ripetuta senza sost
 $$x(t)=x\,e^{-t/T_2},\qquad y(t)=y\,e^{-t/T_2},\qquad z(t)=1-(1-z)\,e^{-t/T_1}.$$
 
 ::: definizione I due tempi
-$T_1$ è il tempo di **rilassamento**: quanto dura l'energia di $\ket1$ prima di finire nell'ambiente. $T_2$ è il tempo di **coerenza**: quanto dura l'accordo fra $\ket0$ e $\ket1$ in una sovrapposizione.
+$T_1$ è il tempo di **rilassamento**: quanto dura l'energia di $\ket1$ prima di finire nell'ambiente. $T_2$ è il tempo di **coerenza**: quanto dura l'accordo fra $\ket0$ e $\ket1$ in una sovrapposizione. La perdita di quest'accordo si chiama **decoerenza**.
 :::
 
 Dopo un tempo $T$ resta il $37\%$, dopo $3T$ il $5\%$. (La formula di $z$ suppone un ambiente freddo, che porta ogni cosa in $\ket0$.)
@@ -278,8 +278,8 @@ Due macchine hanno gli stessi $T_1$ e $T_2$. Nella prima le porte durano $20$ na
 - Un'attesa $t$ costa $\tfrac t{6T_1}+\tfrac t{3T_2}$ di fedeltà: conta il rapporto fra durata delle porte e coerenza.
 :::
 
-**Prima di questa lezione**: [Il rumore ha una forma](unit:matrici-densita-e-canali-3); [Dalla fase alla misura](unit:qubit-4).
+**Prima di questa lezione**: [Canali quantistici](unit:matrici-densita-e-canali-3); [Interferometria di fase](unit:qubit-4).
 
-**Dopo questa lezione**: [Due livelli in un mondo caldo](unit:piattaforme-fisiche-1).
+**Dopo questa lezione**: [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1).
 
 **Per approfondire**: E. L. Hahn, «Spin echoes», 1950; P. Krantz e altri, «A quantum engineer's guide to superconducting qubits», 2019; M. P. Bland e altri, «Millisecond lifetimes and coherence times in 2D transmon qubits», 2025; H. J. Manetsch e altri, «A tweezer array with 6100 highly coherent atomic qubits», 2025.

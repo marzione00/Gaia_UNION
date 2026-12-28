@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-1
-titolo: Un paesaggio da leggere
+titolo: Derivate parziali e gradiente
 sottotitolo: Una grandezza che dipende da due altre, le sue curve di livello, la salita più ripida
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ $f_x(2,3)=0$. Che cosa significa?
 - È un'informazione locale: da sola non trova la cima più alta.
 :::
 
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1). Per il prodotto scalare: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1). Per il prodotto scalare: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1).
 
-**Dopo questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
+**Dopo questa lezione**: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2).
 
 **Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*, il capitolo IV; E. Danson, *Weighing the World*.

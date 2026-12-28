@@ -1,5 +1,5 @@
 unit: logica-1
-titolo: Che cosa segue da che cosa ¦ What follows from what
+titolo: Proposizioni condizionali e conseguenza logica ¦ Conditional statements and logical consequence
 sottotitolo: Quattro carte da voltare, e la differenza fra una frase vera e un ragionamento valido ¦ Four cards to turn over, and the difference between a true sentence and a valid argument
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

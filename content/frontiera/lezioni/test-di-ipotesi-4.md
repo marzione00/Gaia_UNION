@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-4
-titolo: Molti test, molte trappole
+titolo: Confronti multipli
 sottotitolo: Perché tante scoperte pubblicate svaniscono, e come difendersi
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ Un collega dice: «A $60$ osservazioni $p$ era $0{,}08$, ne ho aggiunte $20$ ed 
 - Analisi, soglie e momento di fermarsi si decidono prima di guardare.
 :::
 
-**Prima di questa lezione**: [Quale test per quali dati](unit:test-di-ipotesi-3); [Quanto vale un indizio](unit:probabilita-e-teorema-di-bayes-1).
+**Prima di questa lezione**: [Scelta del test](unit:test-di-ipotesi-3); [Probabilità condizionata e teorema di Bayes](unit:probabilita-e-teorema-di-bayes-1).
 
-**Dopo questa lezione**: [Una retta con il suo dubbio](unit:regressione-1).
+**Dopo questa lezione**: [Regressione lineare semplice](unit:regressione-1).
 
 **Per approfondire**: Y. Benjamini e Y. Hochberg, «Controlling the False Discovery Rate», *Journal of the Royal Statistical Society B*, 1995; J. P. A. Ioannidis, «Why Most Published Research Findings Are False», *PLoS Medicine*, 2005.

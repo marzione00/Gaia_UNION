@@ -1,7 +1,7 @@
 ---
 unit: sistemi-lineari-3
-titolo: L'eliminazione, una mossa alla volta
-sottotitolo: L'algoritmo di Gauss, la sostituzione all'indietro, i pivot e il costo
+titolo: Algoritmo di eliminazione di Gauss
+sottotitolo: La sostituzione all'indietro, i pivot e il costo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,8 +268,8 @@ Durante l'eliminazione gli zeri della prima colonna restano zeri anche quando si
 - Con numeri arrotondati si sceglie il pivot più grande della colonna.
 :::
 
-**Prima di questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2).
+**Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
 
-**Dopo questa lezione**: [Reti, reazioni e curve](unit:sistemi-lineari-4), dove i sistemi si costruiscono a partire da un problema.
+**Dopo questa lezione**: [Reti, bilanciamento di reazioni, interpolazione](unit:sistemi-lineari-4), dove i sistemi si costruiscono a partire da un problema.
 
 **Per approfondire**: G. Golub e C. Van Loan, *Matrix Computations*, sull'eliminazione e sul pivoting; L. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni sulla stabilità.

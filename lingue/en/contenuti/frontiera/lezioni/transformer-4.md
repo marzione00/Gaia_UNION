@@ -1,6 +1,6 @@
 ---
 unit: transformer-4
-titolo: Models that write
+titolo: Generative language models
 sottotitolo: Predicting the next token, choosing it, and starting again
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Why does a transformer predict well after a beginning of a hundred words never s
 - Plausible and true are two different things: what matters gets checked.
 :::
 
-**Before this lesson**: [One block, many times](unit:transformer-3); [Passwords, models, channels](unit:entropia-e-informazione-4).
+**Before this lesson**: [Block architecture](unit:transformer-3); [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
 
-**After this lesson**: [Inventing a new example](unit:modelli-generativi-1); [From games to robots](unit:apprendimento-per-rinforzo-4).
+**After this lesson**: [Generative models and classifiers](unit:modelli-generativi-1); [Policy gradient and learned rewards](unit:apprendimento-per-rinforzo-4).
 
 **Further reading**: A. Holtzman and others, “The Curious Case of Neural Text Degeneration”, 2019; J. Hoffmann and others, “Training Compute-Optimal Large Language Models”, 2022; L. Ouyang and others, “Training language models to follow instructions with human feedback”, 2022.

@@ -1,5 +1,5 @@
 unit: funzioni-di-piu-variabili-1
-titolo: Un paesaggio da leggere ¦ A landscape to read
+titolo: Derivate parziali e gradiente ¦ Partial derivatives and gradient
 sottotitolo: Una grandezza che dipende da due altre, le sue curve di livello, la salita più ripida ¦ A quantity that depends on two others, its level curves, the steepest climb
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -281,9 +281,9 @@ $f_x(2,3)=0$. Che cosa significa?
 - È un'informazione locale: da sola non trova la cima più alta.
 @ It is local information: alone it does not find the highest summit.
 :::
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1). Per il prodotto scalare: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1).
-@ **Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1). For the dot product: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1).
-**Dopo questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
-@ **After this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1). Per il prodotto scalare: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1).
+@ **Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1). For the dot product: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1).
+**Dopo questa lezione**: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2).
+@ **After this lesson**: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2).
 **Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*, il capitolo IV; E. Danson, *Weighing the World*.
 @ **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*, chapter IV; E. Danson, *Weighing the World*.

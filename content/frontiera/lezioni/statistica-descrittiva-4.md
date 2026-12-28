@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-4
-titolo: Grafici che dicono, grafici che ingannano
+titolo: Rappresentazione grafica dei dati
 sottotitolo: Assi, aree, tassi e confronti equi
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ In una classifica di mille scuole per voto medio, le prime venti sono quasi tutt
 - Agli estremi di una classifica di tassi stanno i gruppi piccoli, anche quando il rischio è uguale per tutti.
 :::
 
-**Prima di questa lezione**: [Disegnare una distribuzione](unit:statistica-descrittiva-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Istogrammi e stima della densità](unit:statistica-descrittiva-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
-**Dopo questa lezione**: [Indovinare un parametro](unit:stima-1).
+**Dopo questa lezione**: [Stimatori ed errore quadratico medio](unit:stima-1).
 
 **Per approfondire**: E. R. Tufte, *The Visual Display of Quantitative Information*; F. J. Anscombe, «Graphs in Statistical Analysis», *The American Statistician*, 1973; H. Wainer, «The Most Dangerous Equation», *American Scientist*, 2007.

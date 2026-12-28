@@ -1,5 +1,5 @@
 unit: universalita-e-compilazione-3
-titolo: Lo stesso con meno porte ¦ The same with fewer gates
+titolo: Ottimizzazione e instradamento dei circuiti ¦ Circuit optimisation and routing
 sottotitolo: Le regole per accorciare un circuito e per portarlo su una macchina vera ¦ The rules to shorten a circuit and to bring it onto a real machine
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -95,8 +95,8 @@ Con pochi qubit si confrontano le uscite su tutte le configurazioni, fasi compre
 :::
 
 # dimostrazione
-**Che cosa passa attraverso un CNOT.** Nella lezione su [chi comanda chi](unit:porte-a-piu-qubit-2) il CNOT è scritto come $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. Contiene soltanto $Z_1$ e $X_0$. Una porta $R_z$ sul qubit $1$ è una combinazione di $I$ e $Z_1$, che si scambia con ogni termine; una $R_x$ sul qubit $0$ è una combinazione di $I$ e $X_0$, e si scambia anch'essa. $\square$
-@ **What passes through a CNOT.** In the lesson on [who controls whom](unit:porte-a-piu-qubit-2) the CNOT is written as $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. It contains only $Z_1$ and $X_0$. A gate $R_z$ on qubit $1$ is a combination of $I$ and $Z_1$, which commutes with every term; an $R_x$ on qubit $0$ is a combination of $I$ and $X_0$, and commutes too. $\square$
+**Che cosa passa attraverso un CNOT.** Nella lezione sul [rinculo di fase](unit:porte-a-piu-qubit-2) il CNOT è scritto come $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. Contiene soltanto $Z_1$ e $X_0$. Una porta $R_z$ sul qubit $1$ è una combinazione di $I$ e $Z_1$, che si scambia con ogni termine; una $R_x$ sul qubit $0$ è una combinazione di $I$ e $X_0$, e si scambia anch'essa. $\square$
+@ **What passes through a CNOT.** In the lesson on [phase kickback](unit:porte-a-piu-qubit-2) the CNOT is written as $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. It contains only $Z_1$ and $X_0$. A gate $R_z$ on qubit $1$ is a combination of $I$ and $Z_1$, which commutes with every term; an $R_x$ on qubit $0$ is a combination of $I$ and $X_0$, and commutes too. $\square$
 **Che cosa succede a una X sul controllo.** $X_1$ si scambia con $X_0$ e cambia segno a $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. La parentesi vale $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, perché $X_0^2=I$. Quindi $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: la porta passa, e ne porta con sé una seconda. $\square$
 @ **What happens to an X on the control.** $X_1$ commutes with $X_0$ and changes the sign of $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. The bracket equals $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, because $X_0^2=I$. So $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: the gate passes, and carries a second one with it. $\square$
 **Il conto degli scambi.** In linea, un CNOT fra qubit distanti $d$ posti richiede $d-1$ scambi per avvicinarli. Uno scambio seguito da un CNOT fra gli stessi due posti si accorcia: $\mathrm{CNOT}\,\mathrm{CNOT}=I$ toglie due delle quattro porte, e ne restano due. $\square$
@@ -317,9 +317,9 @@ Un programma per una macchina in linea ha dieci CNOT fra qubit lontani. Da dove 
 - La disposizione iniziale dei qubit è spesso la scelta più importante.
 @ The initial arrangement of the qubits is often the most important choice.
 :::
-**Prima di questa lezione**: [Smontare una porta](unit:universalita-e-compilazione-2); [Chi comanda chi](unit:porte-a-piu-qubit-2); per i compilatori ordinari, [Migliorare senza cambiare](unit:compilatori-3).
-@ **Before this lesson**: [Taking a gate apart](unit:universalita-e-compilazione-2); [Who controls whom](unit:porte-a-piu-qubit-2); for ordinary compilers, [Improving without changing](unit:compilatori-3).
-**Dopo questa lezione**: [Il prezzo della T](unit:universalita-e-compilazione-4); [Quante volte eseguirlo](unit:programmazione-in-qiskit-e-q-3), dove un programma fa questo lavoro da solo.
-@ **After this lesson**: [The price of T](unit:universalita-e-compilazione-4); [How many times to run it](unit:programmazione-in-qiskit-e-q-3), where a program does this work by itself.
+**Prima di questa lezione**: [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2); [Rinculo di fase](unit:porte-a-piu-qubit-2); per i compilatori ordinari, [Ottimizzazione del codice](unit:compilatori-3).
+@ **Before this lesson**: [Decomposition of controlled gates](unit:universalita-e-compilazione-2); [Phase kickback](unit:porte-a-piu-qubit-2); for ordinary compilers, [Code optimisation](unit:compilatori-3).
+**Dopo questa lezione**: [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4); [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3), dove un programma fa questo lavoro da solo.
+@ **After this lesson**: [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4); [Number of shots and uncertainty](unit:programmazione-in-qiskit-e-q-3), where a program does this work by itself.
 **Per approfondire**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, «Quantum circuit simplification and level compaction», 2008; G. Li, Y. Ding, Y. Xie, «Tackling the qubit mapping problem for NISQ-era quantum devices», 2019.
 @ **Further reading**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, “Quantum circuit simplification and level compaction”, 2008; G. Li, Y. Ding, Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices”, 2019.

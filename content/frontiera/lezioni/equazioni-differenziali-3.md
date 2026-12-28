@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-3
-titolo: Metodi per risolvere
+titolo: Metodi risolutivi
 sottotitolo: Separare, moltiplicare per il fattore giusto, provare un esponenziale, calcolare a passi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -271,7 +271,7 @@ Per $y''+4y=\sin2x$ quale forma conviene provare?
 - Le altre: Runge e Kutta, con due passi diversi per stimare l'errore.
 :::
 
-**Prima di questa lezione**: [Una soluzione, una sola](unit:equazioni-differenziali-2) e [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
+**Prima di questa lezione**: [Esistenza e unicità della soluzione](unit:equazioni-differenziali-2) e [Ricerca delle primitive](unit:integrali-propri-e-impropri-3).
 
 **Dopo questa lezione**: [Oscillazioni, epidemie, circuiti](unit:equazioni-differenziali-4).
 

@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-4
-titolo: Seeing to understand
+titolo: Interpretation of maps and transfer learning
 sottotitolo: What lights up a network, how to reuse it, and when it looks at the wrong thing
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ A network tells photos of cows and camels apart with $99\%$ success. You show it
 - A network exploits every regularity in the data, including the irrelevant ones.
 :::
 
-**Before this lesson**: [Layers upon layers](unit:reti-convoluzionali-3); [Data that betray](unit:impostazione-e-validazione-4).
+**Before this lesson**: [Convolutional architectures](unit:reti-convoluzionali-3); [Data leakage and distribution shift](unit:impostazione-e-validazione-4).
 
-**After this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1); [Words into numbers](unit:transformer-1).
+**After this lesson**: [Variable importance and explanations](unit:spiegabilita-e-limiti-1); [Tokens and word vectors](unit:transformer-1).
 
 **Further reading**: M. Zeiler, R. Fergus, “Visualizing and Understanding Convolutional Networks”, 2013; J. Zech and others, “Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs”, *PLOS Medicine*, 2018; R. Geirhos and others, “ImageNet-trained CNNs are biased towards texture”, 2019.

@@ -1,5 +1,5 @@
 unit: indecidibilita-e-riduzioni-2
-titolo: La diagonale ¦ The diagonal
+titolo: Argomento diagonale e incompletezza ¦ The diagonal argument and incompleteness
 sottotitolo: Quanti problemi restano senza programma, quali hanno almeno una sentinella, e che cosa c'entra la verità matematica ¦ How many problems are left without a program, which have at least a sentry, and what mathematical truth has to do with it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -290,9 +290,9 @@ Come si ricava l'incompletezza dal problema dell'arresto?
 - Dall'impossibilità del giudice segue che ogni teoria formale abbastanza ricca lascia fuori qualche verità.
 @ From the impossibility of the judge it follows that every rich enough formal theory leaves out some truth.
 :::
-**Prima di questa lezione**: [Un programma che giudica gli altri](unit:indecidibilita-e-riduzioni-1), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
-@ **Before this lesson**: [A program that judges the others](unit:indecidibilita-e-riduzioni-1), [How many infinities there are](unit:insiemi-e-relazioni-3).
-**Dopo questa lezione**: [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3).
-@ **After this lesson**: [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3).
+**Prima di questa lezione**: [Il problema dell'arresto](unit:indecidibilita-e-riduzioni-1), [Cardinalità degli insiemi infiniti](unit:insiemi-e-relazioni-3).
+@ **Before this lesson**: [The halting problem](unit:indecidibilita-e-riduzioni-1), [Cardinality of infinite sets](unit:insiemi-e-relazioni-3).
+**Dopo questa lezione**: [Riduzioni e teorema di Rice](unit:indecidibilita-e-riduzioni-3).
+@ **After this lesson**: [Reductions and Rice's theorem](unit:indecidibilita-e-riduzioni-3).
 **Per approfondire**: D. R. Hofstadter, *Gödel, Escher, Bach*, 1979; T. Franzén, *Gödel's Theorem: An Incomplete Guide to Its Use and Abuse*, 2005.
 @ **Further reading**: D. R. Hofstadter, *Gödel, Escher, Bach*, 1979; T. Franzén, *Gödel's Theorem: An Incomplete Guide to Its Use and Abuse*, 2005.

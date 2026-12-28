@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-2
-titolo: Every program in its own home
+titolo: Virtual memory
 sottotitolo: The addresses a program uses are fictitious, and a table turns them into the real ones: so nobody can enter somebody else's home
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Why is the page table divided into levels?
 - The levels save space, the TLB saves time.
 :::
 
-**Before this lesson**: [One processor, many processes](unit:sistemi-operativi-1), [Blocks, sets, tags](unit:memoria-e-cache-2).
+**Before this lesson**: [Processes and context switching](unit:sistemi-operativi-1), [Blocks, sets, tags](unit:memoria-e-cache-2).
 
-**After this lesson**: [Memory in pages](unit:sistemi-operativi-3).
+**After this lesson**: [Page replacement policies](unit:sistemi-operativi-3).
 
 **Further reading**: R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the chapters on virtual memory.

@@ -1,6 +1,6 @@
 ---
 unit: costo-degli-algoritmi-4
-titolo: Measuring for real
+titolo: Experimental measurement of performance
 sottotitolo: From the stopwatch to the exponent: experiments that double, hidden squares, and the point where it pays to stop
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ A part that takes $20\%$ of the time becomes instantaneous. The program speeds u
 - First a correct and clear program, then the measurements, then the changes.
 :::
 
-**Before this lesson**: [Recurrences and the master theorem](unit:costo-degli-algoritmi-3), [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Before this lesson**: [Recurrences and the master theorem](unit:costo-degli-algoritmi-3), [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 
-**After this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1). The effect of memory is measured in [When memory sets the pace](unit:memoria-e-cache-4).
+**After this lesson**: [Greedy algorithms](unit:progettazione-di-algoritmi-1). The effect of memory is measured in [Memory and performance limits](unit:memoria-e-cache-4).
 
 **Further reading**: T0ST, *How I cut GTA Online loading times by 70%*, 2021; R. Sedgewick and K. Wayne, *Algorithms*, the section on the analysis of algorithms.

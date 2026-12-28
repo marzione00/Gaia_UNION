@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-3
-titolo: Tentativi ed errori
+titolo: Q-learning e SARSA
 sottotitolo: Imparare le mosse giuste senza conoscere le regole
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ Un agente con Q-learning ha imparato la strada più corta, e il raccolto durante
 - Con molti stati la tabella diventa una rete, e il massimo di stime rumorose rende troppo ottimisti.
 :::
 
-**Prima di questa lezione**: [Il valore di uno stato](unit:apprendimento-per-rinforzo-2).
+**Prima di questa lezione**: [Funzione valore ed equazione di Bellman](unit:apprendimento-per-rinforzo-2).
 
-**Dopo questa lezione**: [Dai giochi ai robot](unit:apprendimento-per-rinforzo-4).
+**Dopo questa lezione**: [Gradiente della strategia e premi appresi](unit:apprendimento-per-rinforzo-4).
 
 **Per approfondire**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitolo 6; C. Watkins, P. Dayan, «Q-learning», 1992; V. Mnih e altri, «Human-level control through deep reinforcement learning», 2015.

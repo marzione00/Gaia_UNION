@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-4
-titolo: Learning from errors
+titolo: Gradient boosting
 sottotitolo: Small trees in a row, each on the errors left
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -272,8 +272,8 @@ After eighty trees the residuals on the data seen look like pure noise, and the 
 - The forest reduces the variance, boosting the bias: and boosting can learn the noise.
 :::
 
-**Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
+**Before this lesson**: [Random forests](unit:alberi-ed-ensemble-3); [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1).
 
-**After this lesson**: [The widest road](unit:metodi-kernel-1).
+**After this lesson**: [Maximum-margin classifiers](unit:metodi-kernel-1).
 
 **Further reading**: J. H. Friedman, “Greedy Function Approximation: A Gradient Boosting Machine”, *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

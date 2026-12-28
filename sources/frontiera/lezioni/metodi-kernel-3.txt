@@ -1,5 +1,5 @@
 unit: metodi-kernel-3
-titolo: Errori ammessi ¦ Errors allowed
+titolo: Margine morbido ¦ Soft margin
 sottotitolo: Quando i gruppi si mescolano: il prezzo di ogni torto ¦ When the groups mix: the price of every wrong
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -277,9 +277,9 @@ Una *versicolor* è stata registrata con misure enormi, in piena zona *virginica
 - Con la campana, $C$ e $\gamma$ si scelgono insieme, con la validazione incrociata.
 @ With the bell, $C$ and $\gamma$ are chosen together, with cross-validation.
 :::
-**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Esami a rotazione](unit:impostazione-e-validazione-3).
-@ **Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Exams in rotation](unit:impostazione-e-validazione-3).
-**Dopo questa lezione**: [Prevedere con un'incertezza](unit:metodi-kernel-4).
-@ **After this lesson**: [Predicting with an uncertainty](unit:metodi-kernel-4).
+**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Validazione incrociata](unit:impostazione-e-validazione-3).
+@ **Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Cross-validation](unit:impostazione-e-validazione-3).
+**Dopo questa lezione**: [Processi gaussiani](unit:metodi-kernel-4).
+@ **After this lesson**: [Gaussian processes](unit:metodi-kernel-4).
 **Per approfondire**: C. Cortes, V. Vapnik, «Support-Vector Networks», *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 9.
 @ **Further reading**: C. Cortes, V. Vapnik, “Support-Vector Networks”, *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 9.

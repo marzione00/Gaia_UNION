@@ -262,8 +262,8 @@ Six equal sweets are distributed among three children, and someone may get none.
 - Every box of the triangle is the sum of the two above it.
 :::
 
-**Before this lesson**: [Counting without listing](unit:combinatoria-1).
+**Before this lesson**: [Principles of counting](unit:combinatoria-1).
 
-**After this lesson**: [Counting twice](unit:combinatoria-3), [Mean, variance and three distributions](unit:variabili-discrete-2).
+**After this lesson**: [Inclusion and exclusion](unit:combinatoria-3), [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
 **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 5; A. W. F. Edwards, *Pascal's Arithmetical Triangle*.

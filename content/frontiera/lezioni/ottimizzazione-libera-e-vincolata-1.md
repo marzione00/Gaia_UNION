@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-1
-titolo: Il punto più basso
+titolo: Minimi e punti critici
 sottotitolo: Conche, selle e valli strette: come cercare un minimo quando le variabili sono molte
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ $f$ è liscia su un disco chiuso. I candidati al minimo globale sono:
 - La valle raggiunta dipende dalla partenza.
 :::
 
-**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+**Prima di questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
 
-**Dopo questa lezione**: [Riconoscere un minimo](unit:ottimizzazione-libera-e-vincolata-2).
+**Dopo questa lezione**: [Condizioni sufficienti e convessità](unit:ottimizzazione-libera-e-vincolata-2).
 
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, il capitolo 9; I. Goodfellow, Y. Bengio e A. Courville, *Deep Learning*, il capitolo 4.

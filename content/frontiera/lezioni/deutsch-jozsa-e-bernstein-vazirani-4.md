@@ -1,6 +1,6 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-4
-titolo: Il periodo nascosto di Simon
+titolo: Algoritmo di Simon
 sottotitolo: Poche letture e un sistema di equazioni, dove una macchina ordinaria si perde
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 - La macchina quantistica dà indizi, quella ordinaria li mette insieme e controlla.
 :::
 
-**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+**Prima di questa lezione**: [Algoritmo di Bernstein-Vazirani](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
 
-**Dopo questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1), per il caso senza struttura; [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
+**Dopo questa lezione**: [Ricerca non strutturata](unit:algoritmo-di-grover-1), per il caso senza struttura; [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.5; D. R. Simon, «On the power of quantum computation», 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, «Breaking symmetric cryptosystems using quantum period finding», 2016.

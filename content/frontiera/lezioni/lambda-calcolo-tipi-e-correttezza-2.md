@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-2
-titolo: Ridurre con cura
+titolo: Sostituzione, riduzione, forma normale
 sottotitolo: Nomi che si scontrano, ordini che finiscono e ordini che girano per sempre, e un termine che si richiama da solo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ Che cosa permette di fare il termine $Y$?
 - $Y$ costruisce la ricorsione dal nulla.
 :::
 
-**Prima di questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1).
+**Prima di questa lezione**: [Termini e numeri di Church](unit:lambda-calcolo-tipi-e-correttezza-1).
 
-**Dopo questa lezione**: [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Dopo questa lezione**: [Sistemi di tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
 
 **Per approfondire**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.

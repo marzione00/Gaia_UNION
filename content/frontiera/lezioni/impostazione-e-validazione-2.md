@@ -264,8 +264,8 @@ Cento regole molto rigide sbagliano tutte nello stesso verso. Che cosa si ottien
 - La media di molte regole libere toglie varianza, tanto di più quanto meno si somigliano.
 :::
 
-**Prima di questa lezione**: [A memoria o per davvero](unit:impostazione-e-validazione-1); [Distorsione, varianza, verosimiglianza](unit:stima-2).
+**Prima di questa lezione**: [Generalizzazione e sovradattamento](unit:impostazione-e-validazione-1); [Distorsione, varianza, verosimiglianza](unit:stima-2).
 
-**Dopo questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3).
+**Dopo questa lezione**: [Validazione incrociata](unit:impostazione-e-validazione-3).
 
 **Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitoli 3 e 7; B. Efron, C. Morris, «Stein's Paradox in Statistics», *Scientific American*, 1977.

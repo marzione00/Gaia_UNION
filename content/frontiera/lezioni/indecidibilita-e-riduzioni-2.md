@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-2
-titolo: La diagonale
+titolo: Argomento diagonale e incompletezza
 sottotitolo: Quanti problemi restano senza programma, quali hanno almeno una sentinella, e che cosa c'entra la verità matematica
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Come si ricava l'incompletezza dal problema dell'arresto?
 - Dall'impossibilità del giudice segue che ogni teoria formale abbastanza ricca lascia fuori qualche verità.
 :::
 
-**Prima di questa lezione**: [Un programma che giudica gli altri](unit:indecidibilita-e-riduzioni-1), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
+**Prima di questa lezione**: [Il problema dell'arresto](unit:indecidibilita-e-riduzioni-1), [Cardinalità degli insiemi infiniti](unit:insiemi-e-relazioni-3).
 
-**Dopo questa lezione**: [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3).
+**Dopo questa lezione**: [Riduzioni e teorema di Rice](unit:indecidibilita-e-riduzioni-3).
 
 **Per approfondire**: D. R. Hofstadter, *Gödel, Escher, Bach*, 1979; T. Franzén, *Gödel's Theorem: An Incomplete Guide to Its Use and Abuse*, 2005.

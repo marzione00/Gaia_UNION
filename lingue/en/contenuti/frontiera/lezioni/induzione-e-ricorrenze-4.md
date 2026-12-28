@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-4
-titolo: Instalments, tiles, rabbits
+titolo: Loan repayment, tilings, populations
 sottotitolo: Writing a recurrence by looking at the last step, and letting it say how much is paid, how many ways there are, how fast things grow
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ With a monthly rate of $0.5\%$ and an instalment of $600$ euros, which debt woul
 - If the index is divided, set $n=2^k$ and go back to a known recurrence.
 :::
 
-**Before this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3).
+**Before this lesson**: [Linear recurrences](unit:induzione-e-ricorrenze-3).
 
-**After this lesson**: [Counting without listing](unit:combinatoria-1), [Where eigenvalues lead](unit:autovalori-4).
+**After this lesson**: [Principles of counting](unit:combinatoria-1), [Dynamical systems and stochastic matrices](unit:autovalori-4).
 
 **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*, chapter 7; H. Caswell, *Matrix Population Models*.

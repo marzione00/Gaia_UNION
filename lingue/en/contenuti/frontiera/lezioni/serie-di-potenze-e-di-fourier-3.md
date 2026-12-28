@@ -1,6 +1,6 @@
 ---
 unit: serie-di-potenze-e-di-fourier-3
-titolo: Taking a wave apart
+titolo: Fourier series
 sottotitolo: How much of each frequency there is in a signal, and how an integral measures it
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -253,6 +253,6 @@ We want to approximate $f$ with $\alpha+\beta\sin x$ making the mean squared err
 
 **Before this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2). For projections: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
 
-**After this lesson**: [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**After this lesson**: [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4).
 
 **Further reading**: T. W. Körner, *Fourier Analysis*; E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*, chapters 1 and 2.

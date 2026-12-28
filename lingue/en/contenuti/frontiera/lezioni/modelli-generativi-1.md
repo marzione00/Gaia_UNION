@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-1
-titolo: Inventing a new example
+titolo: Generative models and classifiers
 sottotitolo: Compressing a digit into two numbers, and then choosing the numbers at will
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ A model perfectly tells photographs of cats and dogs apart. Can we get a cat gen
 
 **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
 
-**Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1); [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**Before this lesson**: [The artificial neuron and universal approximation](unit:gradiente-e-retropropagazione-1); [Principal components and eigenvectors](unit:analisi-delle-componenti-principali-2).
 
-**After this lesson**: [Learning a distribution](unit:modelli-generativi-2).
+**After this lesson**: [Learning of a distribution](unit:modelli-generativi-2).
 
 **Further reading**: D. Kingma, M. Welling, “Auto-Encoding Variational Bayes”, 2013; G. Hinton, R. Salakhutdinov, “Reducing the Dimensionality of Data with Neural Networks”, *Science*, 2006; S. Prince, *Understanding Deep Learning*, chapters 14 and 17.

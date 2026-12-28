@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-1
-titolo: Testing to find errors
+titolo: Test design and coverage
 sottotitolo: Choosing a few cases that bring down many wrong programs, and measuring how closely the tests really look
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -224,8 +224,8 @@ A fare changes at $100$ kilometres: "over $100$ one pays more". You have already
 - Tests find errors; their absence calls for a proof.
 :::
 
-**Before this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3), [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Before this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3), [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 
-**After this lesson**: [Tests that write themselves](unit:test-versioni-e-progettazione-2).
+**After this lesson**: [Property-based testing](unit:test-versioni-e-progettazione-2).
 
 **Further reading**: G. J. Myers, *The Art of Software Testing*, 1979; R. A. DeMillo, R. J. Lipton, F. G. Sayward, *Hints on Test Data Selection*, 1978.

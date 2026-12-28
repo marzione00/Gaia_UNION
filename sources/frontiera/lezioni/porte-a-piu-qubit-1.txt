@@ -1,6 +1,6 @@
 unit: porte-a-piu-qubit-1
-titolo: Una porta che decide ¦ A gate that decides
-sottotitolo: Il CNOT, le configurazioni che si scambiano di posto, i circuiti che si possono disfare ¦ The CNOT, configurations that change places, circuits that can be undone
+titolo: La porta CNOT ¦ The CNOT gate
+sottotitolo: Le configurazioni che si scambiano di posto, i circuiti che si possono disfare ¦ Configurations that swap places, circuits that can be undone
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -282,9 +282,9 @@ Con $X$ e CNOT, su tre bit, quale di questi compiti è impossibile?
 - Con $X$ e CNOT si fanno tutte e sole le somme senza riporto. Per i prodotti serve la Toffoli.
 @ With $X$ and CNOT one gets all sums without carry, and nothing else. Products need the Toffoli.
 :::
-**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); per le porte classiche, [logica digitale](unit:logica-digitale-1).
-@ **Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); for classical gates, [digital logic](unit:logica-digitale-1).
-**Dopo questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2).
-@ **After this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2).
+**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); per le porte classiche, [logica digitale](unit:logica-digitale-1).
+@ **Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [States of two qubits](unit:sistemi-composti-ed-entanglement-1); for classical gates, [digital logic](unit:logica-digitale-1).
+**Dopo questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2).
+@ **After this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.4; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.3.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.4; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.3.

@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-4
-titolo: Copies, trials, banknotes
+titolo: The no-cloning theorem
 sottotitolo: What cannot be copied, and how many times one must repeat
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -52,7 +52,7 @@ $01$ and $10$ are always missing. The machine produces two qubits in agreement w
 ## The formalism {#formalismo}
 
 ::: legge No cloning
-No unitary gate $U$ satisfies $U\ket\psi\ket0=\ket\psi\ket\psi$ for every state $\ket\psi$. If two states can be copied by the same machine, they are equal or perpendicular.
+No unitary gate $U$ satisfies $U\ket\psi\ket0=\ket\psi\ket\psi$ for every state $\ket\psi$. If two states can be copied by the same machine, they are equal or perpendicular. This is the **no-cloning theorem**.
 :::
 
 ::: lettura What comes out and what was wanted
@@ -262,8 +262,8 @@ To estimate a probability you used $10\,000$ trials. How many are needed to halv
 - A good algorithm makes the answer come out whole, and repeats until the risk is negligible.
 :::
 
-**Before this lesson**: [Telling two states apart](unit:misura-e-regola-di-born-3); [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
+**Before this lesson**: [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3); [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
 
-**After this lesson**: [Numbers written on the instrument](unit:osservabili-e-autovalori-1).
+**After this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1).
 
 **Further reading**: W. K. Wootters, W. H. Zurek, “A single quantum cannot be cloned”, 1982; S. Wiesner, “Conjugate coding”, 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, chapters 1 and 6.

@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-4
-titolo: Energy, time, pushes
+titolo: Time evolution and Rabi oscillations
 sottotitolo: How a qubit evolves, and how it is commanded with a wave
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -64,7 +64,7 @@ In compact form $\ket{\psi(t)}=U(t)\ket{\psi(0)}$, with $U(t)=e^{-iHt/\hbar}$ un
 Three consequences can be read at once.
 
 - The levels are **stationary**: a common phase is invisible.
-- In a superposition the difference counts: the state turns around the $z$ axis of the sphere with frequency $f=\tfrac{E_1-E_0}h$. It is the hand of the clocks of [From phase to measurement](unit:qubit-4).
+- In a superposition the difference counts: the state turns around the $z$ axis of the sphere with frequency $f=\tfrac{E_1-E_0}h$. It is the hand of the clocks of [Phase interferometry](unit:qubit-4).
 - The probabilities of $E_0$ and $E_1$ stay still, and with them the mean energy.
 
 **With a push.** To go from one level to the other a wave is needed. Let $\Omega$ be its strength, measured in round trips a second, and $\Delta$ the frequency error.
@@ -259,8 +259,8 @@ A wave has a frequency wrong by $2$ megahertz. With what strength does it distur
 - Long, weak pushes tell close frequencies apart; short, strong ones are fast and less selective.
 :::
 
-**Before this lesson**: [Questions that disturb each other](unit:osservabili-e-autovalori-3); [From phase to measurement](unit:qubit-4).
+**Before this lesson**: [Commutators and uncertainty](unit:osservabili-e-autovalori-3); [Phase interferometry](unit:qubit-4).
 
-**After this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); [Errors that cancel](unit:porte-a-un-qubit-4), for wrong pushes; [Two levels in a warm world](unit:piattaforme-fisiche-1), for real machines.
+**After this lesson**: [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Composite pulses](unit:porte-a-un-qubit-4), for wrong pushes; [Temperature and state preparation](unit:piattaforme-fisiche-1), for real machines.
 
 **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 8 and 9; J. J. Sakurai, *Modern Quantum Mechanics*, sections 2.1 and 5.5; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019.

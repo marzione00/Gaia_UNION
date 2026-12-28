@@ -1,5 +1,5 @@
 unit: basi-di-dati-1
-titolo: Interrogare una tabella ¦ Querying a table
+titolo: Interrogazioni in SQL ¦ Queries in SQL
 sottotitolo: Si descrive ciò che si vuole, e la macchina trova come ottenerlo: il linguaggio delle domande ai dati ¦ We describe what we want, and the machine finds how to get it: the language of questions to data
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -290,7 +290,7 @@ Dieci persone, due senza età registrata. `WHERE eta <> 30` restituisce sei righ
 :::
 **Prima di questa lezione**: [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4), [Connettivi e quantificatori](unit:logica-2).
 @ **Before this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4), [Connectives and quantifiers](unit:logica-2).
-**Dopo questa lezione**: [Progettare le tabelle](unit:basi-di-dati-2).
-@ **After this lesson**: [Designing the tables](unit:basi-di-dati-2).
+**Dopo questa lezione**: [Dipendenze funzionali e forme normali](unit:basi-di-dati-2).
+@ **After this lesson**: [Functional dependencies and normal forms](unit:basi-di-dati-2).
 **Per approfondire**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; P. Atzeni e altri, *Basi di dati*.
 @ **Further reading**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

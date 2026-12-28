@@ -1,5 +1,5 @@
 unit: limiti-e-continuita-1
-titolo: Guardare vicino a un punto ¦ Looking near a point
+titolo: Nozione di limite e di continuità ¦ The notions of limit and continuity
 sottotitolo: Che cosa fa una funzione dove smette di essere calcolabile, e perché la risposta a volte è un numero ¦ What a function does where it can no longer be calculated, and why the answer is sometimes a number
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,8 +275,8 @@ Perché $x\sin\tfrac1x$ ha limite in zero, mentre $\sin\tfrac1x$ no?
 - $\tfrac{\sin x}x\to1$ con $x$ in radianti.
 @ $\tfrac{\sin x}x\to1$ with $x$ in radians.
 :::
-**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1).
-@ **Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1).
+**Prima di questa lezione**: [Serie e somme parziali](unit:successioni-e-serie-numeriche-1).
+@ **Before this lesson**: [Series and partial sums](unit:successioni-e-serie-numeriche-1).
 **Dopo questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
 @ **After this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 6; S. Strogatz, *Infinite Powers*.

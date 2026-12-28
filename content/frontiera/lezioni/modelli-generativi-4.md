@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-4
-titolo: Immagini, testi, impronte
+titolo: Generazione guidata e impronte nei testi
 sottotitolo: Seguire una richiesta, riconoscere un'invenzione, sapere da dove viene
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ Cerchi l'impronta di un certo modello in un articolo, e $z=0{,}3$. Che cosa conc
 - Per le cose importanti si cerca la provenienza.
 :::
 
-**Prima di questa lezione**: [Dal rumore alla forma](unit:modelli-generativi-3); [Scegliere la soglia](unit:classificazione-3).
+**Prima di questa lezione**: [Modelli di diffusione](unit:modelli-generativi-3); [Scelta della soglia e curva ROC](unit:classificazione-3).
 
-**Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
+**Dopo questa lezione**: [Equità e affidabilità dei modelli](unit:spiegabilita-e-limiti-4).
 
 **Per approfondire**: J. Ho, T. Salimans, «Classifier-Free Diffusion Guidance», 2022; R. Rombach e altri, «High-Resolution Image Synthesis with Latent Diffusion Models», 2022; J. Kirchenbauer e altri, «A Watermark for Large Language Models», 2023.

@@ -91,7 +91,7 @@ Un processore di oggi contiene più unità di calcolo, ciascuna con la propria L
 
 **Con LRU una cache libera più grande non fa mai peggio.** Dopo ogni lettura una cache libera da $k$ blocchi contiene i $k$ blocchi diversi usati più di recente. Quella da $k+1$ contiene quegli stessi e uno in più. Dunque ogni lettura a segno nella prima lo è anche nella seconda. $\square$
 
-Sembra ovvio, e per altre regole è falso: con «esce il più vecchio» una memoria più grande può mancare di più, come si vedrà in [Memoria a pagine](unit:sistemi-operativi-3).
+Sembra ovvio, e per altre regole è falso: con «esce il più vecchio» una memoria più grande può mancare di più, come si vedrà in [Regole di sostituzione delle pagine](unit:sistemi-operativi-3).
 
 **Quando i conflitti sono impossibili.** Se un programma usa al più $E$ blocchi per insieme, dopo la prima visita nessuno di loro esce più, perché l'insieme li contiene tutti. In particolare $S\cdot E$ blocchi **consecutivi** in memoria riempiono la cache con precisione, $E$ per insieme. $\square$
 
@@ -259,8 +259,8 @@ Una cache ha $128$ insiemi. In quale va il blocco numero $1000$?
 - Un passo multiplo di $S\cdot B$ usa un insieme solo.
 :::
 
-**Prima di questa lezione**: [Vicino e lontano](unit:memoria-e-cache-1), [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1).
+**Prima di questa lezione**: [Principio di località](unit:memoria-e-cache-1), [Numerazione binaria](unit:rappresentazione-dellinformazione-1).
 
-**Dopo questa lezione**: [Programmi amici della cache](unit:memoria-e-cache-3).
+**Dopo questa lezione**: [Ottimizzazione degli accessi alla memoria](unit:memoria-e-cache-3).
 
 **Per approfondire**: J. Hennessy e D. Patterson, *Computer Architecture: A Quantitative Approach*, capitolo 2.

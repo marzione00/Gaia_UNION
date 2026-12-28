@@ -1,5 +1,5 @@
 unit: apprendimento-per-rinforzo-1
-titolo: Imparare dalle conseguenze ¦ Learning from consequences
+titolo: Esplorazione e sfruttamento ¦ Exploration and exploitation
 sottotitolo: Provare, vincere, perdere, e decidere quando smettere di provare ¦ Trying, winning, losing, and deciding when to stop trying
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -298,9 +298,9 @@ Una leva è stata tirata due volte senza premi, e da allora mai più. La sua med
 - Le strategie migliori provano ciò che è ancora incerto, sempre più di rado.
 @ The best strategies try what is still uncertain, more and more rarely.
 :::
-**Prima di questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1).
-@ **Before this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1).
-**Dopo questa lezione**: [Il valore di uno stato](unit:apprendimento-per-rinforzo-2).
-@ **After this lesson**: [The value of a state](unit:apprendimento-per-rinforzo-2).
+**Prima di questa lezione**: [Algoritmi golosi](unit:progettazione-di-algoritmi-1).
+@ **Before this lesson**: [Greedy algorithms](unit:progettazione-di-algoritmi-1).
+**Dopo questa lezione**: [Funzione valore ed equazione di Bellman](unit:apprendimento-per-rinforzo-2).
+@ **After this lesson**: [The value function and Bellman's equation](unit:apprendimento-per-rinforzo-2).
 **Per approfondire**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 1 e 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, «Finite-time Analysis of the Multiarmed Bandit Problem», 2002.
 @ **Further reading**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 1 and 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, “Finite-time Analysis of the Multiarmed Bandit Problem”, 2002.

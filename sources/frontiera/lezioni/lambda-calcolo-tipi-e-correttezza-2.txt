@@ -1,5 +1,5 @@
 unit: lambda-calcolo-tipi-e-correttezza-2
-titolo: Ridurre con cura ¦ Reducing with care
+titolo: Sostituzione, riduzione, forma normale ¦ Substitution, reduction, normal form
 sottotitolo: Nomi che si scontrano, ordini che finiscono e ordini che girano per sempre, e un termine che si richiama da solo ¦ Names that clash, orders that finish and orders that run forever, and a term that calls itself
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -313,9 +313,9 @@ Che cosa permette di fare il termine $Y$?
 - $Y$ costruisce la ricorsione dal nulla.
 @ $Y$ builds recursion out of nothing.
 :::
-**Prima di questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1).
-@ **Before this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1).
-**Dopo questa lezione**: [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3).
-@ **After this lesson**: [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Prima di questa lezione**: [Termini e numeri di Church](unit:lambda-calcolo-tipi-e-correttezza-1).
+@ **Before this lesson**: [Terms and Church numerals](unit:lambda-calcolo-tipi-e-correttezza-1).
+**Dopo questa lezione**: [Sistemi di tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
+@ **After this lesson**: [Type systems](unit:lambda-calcolo-tipi-e-correttezza-3).
 **Per approfondire**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.
 @ **Further reading**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.

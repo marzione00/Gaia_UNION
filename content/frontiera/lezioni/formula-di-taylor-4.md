@@ -1,7 +1,7 @@
 ---
 unit: formula-di-taylor-4
-titolo: Taylor al lavoro
-sottotitolo: Derivate numeriche, piccole oscillazioni, orizzonti e cifre perse per strada
+titolo: Derivate numeriche ed errori di arrotondamento
+sottotitolo: Piccole oscillazioni, orizzonti, e il passo sotto il quale un calcolo peggiora
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -226,8 +226,8 @@ Un metodo ha errore $h$, un altro $h^2$, con costanti simili. Dimezzando il pass
 - Le sottrazioni fra numeri quasi uguali si riscrivono.
 :::
 
-**Prima di questa lezione**: [Calcolare con gli sviluppi](unit:formula-di-taylor-3).
+**Prima di questa lezione**: [Calcolo con gli sviluppi](unit:formula-di-taylor-3).
 
-**Dopo questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1).
+**Dopo questa lezione**: [Integrale definito](unit:integrali-propri-e-impropri-1).
 
 **Per approfondire**: N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, il primo capitolo; R. P. Feynman, R. B. Leighton e M. Sands, *La fisica di Feynman*, volume 1, il capitolo 21.

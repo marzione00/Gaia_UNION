@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-1
-titolo: Leggere un angolo che gira
+titolo: Prova di Hadamard
 sottotitolo: Una fase invisibile diventa una probabilità, se la si confronta con chi è rimasto fermo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale
 - Le potenze alte vedono i dettagli e dimenticano i giri interi.
 :::
 
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [La direzione che resta](unit:autovalori-1).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); [Autovettori e autovalori](unit:autovalori-1).
 
-**Dopo questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2).
+**Dopo questa lezione**: [Algoritmo di stima di fase](unit:stima-di-fase-2).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2; N. F. Ramsey, «A molecular beam resonance method with separated oscillating fields», 1950; E. Knill, R. Laflamme, «Power of one bit of quantum information», 1998.

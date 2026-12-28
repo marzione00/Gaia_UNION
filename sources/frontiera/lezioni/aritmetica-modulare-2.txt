@@ -287,9 +287,9 @@ Da $5x\equiv5y\pmod{12}$ si può concludere $x\equiv y\pmod{12}$?
 - $ax\equiv b\pmod n$ ha $d$ soluzioni se $d=\operatorname{MCD}(a,n)$ divide $b$, altrimenti nessuna.
 @ $ax\equiv b\pmod n$ has $d$ solutions if $d=\gcd(a,n)$ divides $b$, otherwise none.
 :::
-**Prima di questa lezione**: [L'aritmetica dell'orologio](unit:aritmetica-modulare-1); per l'algoritmo come programma, [Ricorsione e induzione](unit:ricorsione-2).
-@ **Before this lesson**: [Clock arithmetic](unit:aritmetica-modulare-1); for the algorithm as a program, [Recursion and induction](unit:ricorsione-2).
-**Dopo questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
-@ **After this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Prima di questa lezione**: [Aritmetica delle classi di resto](unit:aritmetica-modulare-1); per l'algoritmo come programma, [Ricorsione e induzione](unit:ricorsione-2).
+@ **Before this lesson**: [Arithmetic of residue classes](unit:aritmetica-modulare-1); for the algorithm as a program, [Recursion and induction](unit:ricorsione-2).
+**Dopo questa lezione**: [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
+@ **After this lesson**: [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 **Per approfondire**: H. Davenport, *Aritmetica superiore*, i capitoli 1 e 2; D. Knuth, *The Art of Computer Programming*, volume 2.
 @ **Further reading**: H. Davenport, *The Higher Arithmetic*, chapters 1 and 2; D. Knuth, *The Art of Computer Programming*, volume 2.

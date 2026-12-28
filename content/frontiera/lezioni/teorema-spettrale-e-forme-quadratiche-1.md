@@ -1,6 +1,6 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-1
-titolo: Colline, valli e selle
+titolo: Forme quadratiche in due variabili
 sottotitolo: La forma di una superficie vicino a un punto, letta in una matrice simmetrica
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi

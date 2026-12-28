@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-4
-titolo: Machines where you least expect them
+titolo: Cellular automata and the busy beaver
 sottotitolo: Five states that work for forty-seven million steps, and eight rules that can compute everything
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Why does $BB$ exceed, from a certain point on, every computable function?
 - Small rules can hide behaviours that are known only by running them.
 :::
 
-**Before this lesson**: [The machine that runs them all](unit:macchine-di-turing-3), [How fast it grows](unit:costo-degli-algoritmi-1).
+**Before this lesson**: [The universal machine and the Church-Turing thesis](unit:macchine-di-turing-3), [Order of growth](unit:costo-degli-algoritmi-1).
 
-**After this lesson**: [A program that judges the others](unit:indecidibilita-e-riduzioni-1).
+**After this lesson**: [The halting problem](unit:indecidibilita-e-riduzioni-1).
 
 **Further reading**: S. Aaronson, *The Busy Beaver Frontier*, 2020; S. Wolfram, *A New Kind of Science*, 2002; M. Cook, *Universality in Elementary Cellular Automata*, 2004.

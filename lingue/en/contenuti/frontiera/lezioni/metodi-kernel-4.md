@@ -1,7 +1,7 @@
 ---
 unit: metodi-kernel-4
-titolo: Predicting with an uncertainty
-sottotitolo: Gaussian processes: a curve and the band of what it does not know
+titolo: Gaussian processes
+sottotitolo: A curve and the band of what it does not know
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -253,8 +253,8 @@ Model A gives $0.2\pm0.4$ and credibility $-20$; model B gives $0.2\pm1.6$ and c
 - Length, amplitude and noise are chosen with the credibility, which already contains the brake.
 :::
 
-**Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Adding, predicting, conditioning](unit:variabili-congiunte-3).
+**Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Sums, prediction, conditional mean](unit:variabili-congiunte-3).
 
-**After this lesson**: [Groups nobody has named](unit:raggruppamento-1).
+**After this lesson**: [Variability within and between clusters](unit:raggruppamento-1).
 
 **Further reading**: C. E. Rasmussen, C. K. I. Williams, *Gaussian Processes for Machine Learning*, 2006, available online; D. G. Krige, “A Statistical Approach to Some Basic Mine Valuation Problems on the Witwatersrand”, 1951.

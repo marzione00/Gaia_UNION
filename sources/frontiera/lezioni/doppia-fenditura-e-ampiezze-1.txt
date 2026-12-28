@@ -1,5 +1,5 @@
 unit: doppia-fenditura-e-ampiezze-1
-titolo: Un elettrone alla volta ¦ One electron at a time
+titolo: Interferenza di singoli elettroni ¦ Interference of single electrons
 sottotitolo: Ogni arrivo è un punto, la figura è di tutti ¦ Every arrival is a dot, the pattern belongs to them all
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -297,7 +297,7 @@ Vicino a una fenditura un gas viene urtato soltanto dagli elettroni che passano 
 :::
 **Prima di questa lezione**: [Interferenza e interferometri](unit:physics-28); [Complessi, aritmetica e polinomi](unit:math-p03).
 @ **Before this lesson**: [Interference and interferometers](unit:physics-28); [Complex numbers, arithmetic and polynomials](unit:math-p03).
-**Dopo questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
-@ **After this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
+**Dopo questa lezione**: [Somma delle ampiezze](unit:doppia-fenditura-e-ampiezze-2); [Ampiezze e interferenza](unit:qubit-1).
+@ **After this lesson**: [Sum of amplitudes](unit:doppia-fenditura-e-ampiezze-2); [Amplitudes and interference](unit:qubit-1).
 **Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitolo 1; P. G. Merli, G. F. Missiroli, G. Pozzi, «On the statistical aspect of electron interference phenomena», 1976; R. Bach e altri, «Controlled double-slit electron diffraction», 2013.
 @ **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1; P. G. Merli, G. F. Missiroli, G. Pozzi, “On the statistical aspect of electron interference phenomena”, 1976; R. Bach and others, “Controlled double-slit electron diffraction”, 2013.

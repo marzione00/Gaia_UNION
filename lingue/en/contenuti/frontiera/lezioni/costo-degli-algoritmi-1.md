@@ -1,6 +1,6 @@
 ---
 unit: costo-degli-algoritmi-1
-titolo: How much it grows
+titolo: Order of growth
 sottotitolo: What happens to the time when the data double: the question that separates programs that hold from those that stop
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ On logarithmic axes the measurements of a program lie on a straight line of slop
 - Rounds are counted by adding, without trusting the look of the code.
 :::
 
-**Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 
 **After this lesson**: [O, Omega, Theta](unit:costo-degli-algoritmi-2).
 

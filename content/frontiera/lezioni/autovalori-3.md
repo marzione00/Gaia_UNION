@@ -1,6 +1,6 @@
 ---
 unit: autovalori-3
-titolo: Diagonalizzare, passo per passo
+titolo: Procedimento di diagonalizzazione
 sottotitolo: Cambiare base per rendere facile una matrice
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -264,9 +264,9 @@ Una matrice $2\times 2$ si scrive $PDP^{-1}$ con $D=\begin{pmatrix}1&0\\0&\tfrac
 - Il controllo da fare sempre è $AP=PD$.
 :::
 
-**Prima di questa lezione**: [L'equazione che trova gli autovalori](unit:autovalori-2).
+**Prima di questa lezione**: [Polinomio caratteristico e autospazi](unit:autovalori-2).
 
-**Dopo questa lezione**: [Dove portano gli autovalori](unit:autovalori-4), con popolazioni, pagine web, successioni e oscillazioni.
+**Dopo questa lezione**: [Sistemi dinamici e matrici stocastiche](unit:autovalori-4), con popolazioni, pagine web, successioni e oscillazioni.
 
 **Altrove nell'ammasso**: quando la matrice è simmetrica gli autovettori si possono scegliere perpendicolari fra loro e lunghi $1$, e $P^{-1}$ si ottiene scambiando righe e colonne. È il teorema spettrale, che ha una stazione propria.
 

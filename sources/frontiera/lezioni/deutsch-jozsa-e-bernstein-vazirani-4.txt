@@ -1,5 +1,5 @@
 unit: deutsch-jozsa-e-bernstein-vazirani-4
-titolo: Il periodo nascosto di Simon ¦ Simon's hidden period
+titolo: Algoritmo di Simon ¦ Simon's algorithm
 sottotitolo: Poche letture e un sistema di equazioni, dove una macchina ordinaria si perde ¦ A few readings and a system of equations, where an ordinary machine gets lost
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -293,9 +293,9 @@ Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 - La macchina quantistica dà indizi, quella ordinaria li mette insieme e controlla.
 @ The quantum machine gives clues, the ordinary one puts them together and checks.
 :::
-**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
-@ **Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Elimination, one move at a time](unit:sistemi-lineari-3).
-**Dopo questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1), per il caso senza struttura; [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
-@ **After this lesson**: [Searching without clues](unit:algoritmo-di-grover-1), for the case without structure; [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
+**Prima di questa lezione**: [Algoritmo di Bernstein-Vazirani](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
+@ **Before this lesson**: [The Bernstein-Vazirani algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-3); [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
+**Dopo questa lezione**: [Ricerca non strutturata](unit:algoritmo-di-grover-1), per il caso senza struttura; [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
+@ **After this lesson**: [Unstructured search](unit:algoritmo-di-grover-1), for the case without structure; [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.5; D. R. Simon, «On the power of quantum computation», 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, «Breaking symmetric cryptosystems using quantum period finding», 2016.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.5; D. R. Simon, “On the power of quantum computation”, 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, “Breaking symmetric cryptosystems using quantum period finding”, 2016.
