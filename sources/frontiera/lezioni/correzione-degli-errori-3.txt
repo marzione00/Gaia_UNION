@@ -1,0 +1,302 @@
+unit: correzione-degli-errori-3
+titolo: Le tre carte del mago ¦ The magician's three cards
+sottotitolo: Sette qubit, sei domande che vanno d'accordo, e le porte che si possono fare restando protetti ¦ Seven qubits, six questions that get along, and the gates that can be made while staying protected
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Domande che litigano ¦ Questions that quarrel
+I nove qubit di Shor usano due famiglie di domande molto diverse, sei piccole e due grandi. Vorresti un codice più corto e più ordinato. Le domande, però, vanno scelte con cura. Per esempio $Z_1$ e $X_1$ si [disturbano](unit:osservabili-e-autovalori-3), e la risposta della seconda cancella quella della prima. Come si costruisce un gruppo di domande che si possano fare tutte insieme?
+@ Shor's nine qubits use two very different families of questions, six small and two large. You would like a shorter and tidier code. The questions, however, must be chosen with care. For example $Z_1$ and $X_1$ [disturb each other](unit:osservabili-e-autovalori-3), and the answer to the second erases that of the first. How does one build a group of questions that can all be asked together?
+:::
+C'è poi una seconda richiesta. Un dato protetto che resta fermo è una memoria. Per calcolare bisogna fare porte sul dato **senza** toglierlo dalla protezione, e senza che un guasto su una porta si allarghi a tutto il blocco.
+@ There is then a second requirement. Protected data that stays still is a memory. To compute one must make gates on the data **without** taking it out of the protection, and without a fault on one gate spreading to the whole block.
+
+# idea
+::: idea Un numero da uno a sette ¦ A number from one to seven
+Un mago ti mostra tre carte. Sulla prima ci sono $4,5,6,7$; sulla seconda $2,3,6,7$; sulla terza $1,3,5,7$. Pensa un numero e di' su quali carte compare. Il mago lo indovina subito: somma $4$, $2$ e $1$ per ogni sì. Ogni numero ha la sua combinazione di risposte, perché le carte contengono le cifre binarie.
+@ A magician shows you three cards. On the first are $4,5,6,7$; on the second $2,3,6,7$; on the third $1,3,5,7$. Think of a number and say on which cards it appears. The magician guesses it at once: he adds $4$, $2$ and $1$ for each yes. Each number has its own combination of answers, because the cards contain the binary digits.
+:::
+I numeri sono i qubit, e le carte le domande: «quante cifre sono rovesciate fra $4,5,6,7$, pari o dispari?». Se un solo qubit è stato colpito, le tre risposte sono il suo numero. È il [codice di Richard Hamming](unit:spazi-basi-e-dimensione-4), del $1950$, e Andrew Steane lo portò nel mondo quantistico usando le stesse carte due volte.
+@ The numbers are the qubits, and the cards the questions: “how many digits are flipped among $4,5,6,7$, even or odd?”. If a single qubit was hit, the three answers are its number. It is [Richard Hamming's code](unit:spazi-basi-e-dimensione-4), of $1950$, and Andrew Steane brought it into the quantum world by using the same cards twice.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il mago suppone che tu abbia pensato un numero solo. Con due qubit colpiti le carte danno la somma binaria dei due, che è un terzo qubit innocente.
+@ The magician assumes you thought of a single number. With two qubits hit the cards give the binary sum of the two, which is a third innocent qubit.
+- Le carte non cambiano se le guardi. Per i qubit serve che le sei domande siano compatibili, e per fortuna queste lo sono.
+@ The cards do not change if you look at them. For the qubits the six questions must be compatible, and luckily these are.
+
+# esperimento
+Nel laboratorio i sette qubit stanno su un triangolo, e ogni carta è una zona colorata con quattro qubit. In ogni zona ci sono due luci: la prima cerca gli scambi, la seconda i segni.
+@ In the laboratory the seven qubits lie on a triangle, and each card is a coloured area with four qubits. In each area there are two lights: the first looks for flips, the second for signs.
+::: previsione Due scambi ¦ Two flips
+Vengono colpiti con una $X$ i qubit $3$ e $5$. Quale qubit indicano le tre risposte?
+@ Qubits $3$ and $5$ are hit with an $X$. Which qubit do the three answers point to?
+( ) Il $3$.
+@ $3$.
+( ) Il $5$.
+@ $5$.
+(x) Il $6$.
+@ $6$.
+( ) Nessuno: due errori si annullano.
+@ None: two errors cancel.
+>>> esito
+$3=011$ e $5=101$: la carta dell'uno li contiene entrambi, e resta spenta; le altre due si accendono. Si legge $110=6$. Il rimedio colpisce anche il $6$, e i tre insieme formano un errore completo sul dato.
+@ $3=011$ and $5=101$: the card of the ones contains both, and stays off; the other two go on. We read $110=6$. The remedy hits $6$ as well, and the three together form a complete error on the data.
+:::
+::: laboratorio sindromi
+{"vista":"sette","x":[5],"z":[2],"tipo":"X"}
+---
+Controlla che ogni qubit, colpito da solo, si annunci con il suo numero. Poi metti una $X$ su un qubit e una $Z$ su un altro: perché due errori, questa volta, si riparano? Infine colpisci i tre qubit di un lato del triangolo con la stessa lettera: quali luci si accendono?
+@ Check that each qubit, hit alone, announces itself with its number. Then put an $X$ on one qubit and a $Z$ on another: why are two errors, this time, repaired? Finally hit the three qubits of one side of the triangle with the same letter: which lights go on?
+:::
+Un lato intero, per esempio $1,3,2$, lascia tutto spento: ogni zona ne contiene due oppure nessuno. È il più piccolo errore invisibile, ed è lungo tre.
+@ A whole side, for example $1,3,2$, leaves everything off: each area contains two of them or none. It is the smallest invisible error, and it is three long.
+
+# formalismo
+**Quando due domande vanno d'accordo.** $X$ e $Z$ sullo stesso qubit anticommutano: scambiarle costa un segno meno. Un prodotto di $X$ e un prodotto di $Z$ ne accumulano uno per ogni qubit in comune.
+@ **When two questions get along.** $X$ and $Z$ on the same qubit anticommute: swapping them costs a minus sign. A product of $X$ and a product of $Z$ accumulate one for each qubit in common.
+::: legge La regola dei pari ¦ The rule of evens
+Un prodotto di $X$ sull'insieme $A$ e un prodotto di $Z$ sull'insieme $B$ commutano se e solo se $A$ e $B$ hanno in comune un numero **pari** di qubit.
+@ A product of $X$ on the set $A$ and a product of $Z$ on the set $B$ commute if and only if $A$ and $B$ have an **even** number of qubits in common.
+:::
+Le tre carte passano l'esame: due carte diverse hanno in comune due numeri, e ciascuna ne ha quattro in comune con sé stessa. Si possono quindi usare le stesse tre per gli scambi, con le $Z$, e per i segni, con le $X$.
+@ The three cards pass the exam: two different cards have two numbers in common, and each has four in common with itself. The same three can therefore be used for flips, with $Z$s, and for signs, with $X$s.
+::: lettura Tre zone, sei domande ¦ Three areas, six questions
+{{fig:triangolodisette}}
+---
+$$\parte{a}{Z_4Z_5Z_6Z_7,\ X_4X_5X_6X_7}\quad\parte{b}{Z_2Z_3Z_6Z_7,\ X_2X_3X_6X_7}\quad\parte{c}{Z_1Z_3Z_5Z_7,\ X_1X_3X_5X_7}$$
+[a] $1\cdot\cdot$ : ⟦la cifra dei quattro¦the digit of the fours⟧: accesa se il colpevole è $4,5,6$ o $7$
+@ on if the culprit is $4,5,6$ or $7$
+[b] $\cdot1\cdot$ : ⟦la cifra dei due¦the digit of the twos⟧: accesa per $2,3,6,7$
+@ on for $2,3,6,7$
+[c] $\cdot\cdot1$ : ⟦la cifra degli uni¦the digit of the ones⟧: accesa per i numeri dispari
+@ on for the odd numbers
+:::
+::: definizione Stabilizzatori ¦ Stabilizers
+Le domande di un codice, con tutti i loro prodotti, si chiamano **stabilizzatori**: lo stato protetto dà sempre $+1$, cioè resta stabile. Ogni domanda indipendente dimezza lo spazio. Con $n$ qubit e $n-k$ domande restano $k$ qubit protetti.
+@ The questions of a code, with all their products, are called **stabilizers**: the protected state always gives $+1$, that is it stays stable. Each independent question halves the space. With $n$ qubits and $n-k$ questions $k$ protected qubits remain.
+:::
+Qui $7-6=1$. Conoscere le domande vuol dire conoscere il codice: gli stati si ricavano. È lo stesso linguaggio delle [righe di segni](unit:universalita-e-compilazione-4) incontrate parlando della porta $T$.
+@ Here $7-6=1$. Knowing the questions means knowing the code: the states can be worked out. It is the same language as the [rows of signs](unit:universalita-e-compilazione-4) met when talking about the gate $T$.
+::: definizione Distanza ¦ Distance
+La **distanza** $d$ di un codice è il numero più piccolo di qubit che un errore deve colpire per cambiare il dato senza accendere nessuna luce. Un codice di distanza $d$ ripara $\tfrac{d-1}2$ errori qualunque, arrotondando per difetto.
+@ The **distance** $d$ of a code is the smallest number of qubits an error must hit to change the data without lighting any light. A code of distance $d$ repairs $\tfrac{d-1}2$ arbitrary errors, rounding down.
+:::
+I codici di Shor e di Steane hanno distanza tre. Si scrive $[[n,k,d]]$: $[[9,1,3]]$ e $[[7,1,3]]$.
+@ Shor's and Steane's codes have distance three. One writes $[[n,k,d]]$: $[[9,1,3]]$ and $[[7,1,3]]$.
+**Calcolare restando protetti.** Applicare $H$ a tutti e sette i qubit scambia ogni domanda di $Z$ con la gemella di $X$: l'elenco resta lo stesso, e sul dato avviene una $H$. Un CNOT fra due blocchi si fa accoppiando i qubit con lo stesso numero, sette CNOT in parallelo.
+@ **Computing while staying protected.** Applying $H$ to all seven qubits swaps each question of $Z$ with its twin of $X$: the list stays the same, and on the data an $H$ takes place. A CNOT between two blocks is made by pairing the qubits with the same number, seven CNOTs in parallel.
+::: legge Porte una per una ¦ Gates one by one
+Una porta **trasversale** agisce separatamente su ogni posto. Se una delle sue parti si guasta, in ogni blocco si rovina al più un qubit, e la correzione successiva lo ripara.
+@ A **transversal** gate acts separately on each place. If one of its parts fails, in each block at most one qubit is spoiled, and the next correction repairs it.
+:::
+Il codice di Steane ha trasversali $H$, $S$ e CNOT. Manca la $T$, e [senza $T$](unit:universalita-e-compilazione-4) il calcolo non è universale. Nessun codice sfugge: un teorema del $2009$, di Bryan Eastin ed Emanuel Knill, dice che le porte trasversali di un codice non bastano mai per tutte le altre. La $T$ si ottiene consumando stati preparati a parte, ed è per questo che costa tanto.
+@ Steane's code has $H$, $S$ and CNOT transversal. The $T$ is missing, and [without $T$](unit:universalita-e-compilazione-4) the computation is not universal. No code escapes: a theorem of $2009$, by Bryan Eastin and Emanuel Knill, says that the transversal gates of a code never suffice for all the others. The $T$ is obtained by consuming states prepared separately, and that is why it costs so much.
+::: approfondimento Il triangolo cresce ¦ The triangle grows
+Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a colori**: con $19$ qubit la distanza è cinque, con $37$ è sette. Nel $2021$ un gruppo di Quantinuum ripeté la correzione più volte di seguito sul codice a sette, mentre il calcolo era in corso. Nell'ottobre del $2026$ lo stesso gruppo ha pubblicato la prova sui tre triangoli, con ioni di bario: l'errore per giro di domande scende da $5{,}5\cdot10^{-4}$ a $3{,}8\cdot10^{-5}$ e poi a circa $5\cdot10^{-6}$. Ogni allargamento lo divide in media per dodici, a patto di accettare un giro molto più lento di quello dei circuiti superconduttori.
+@ The triangle of seven qubits is the smallest of a family, the **colour codes**: with $19$ qubits the distance is five, with $37$ it is seven. In $2021$ a Quantinuum group repeated the correction several times in a row on the code of seven, while the computation was in progress. In October $2026$ the same group published the test on the three triangles, with barium ions: the error per round of questions falls from $5.5\cdot10^{-4}$ to $3.8\cdot10^{-5}$ and then to about $5\cdot10^{-6}$. Each enlargement divides it by twelve on average, provided one accepts a round much slower than that of superconducting circuits.
+:::
+
+# dimostrazione
+**La regola dei pari.** Per portare il prodotto di $Z$ davanti a quello di $X$ si scambiano $X$ e $Z$ su ogni qubit comune, e ogni scambio dà $-1$. Con un numero pari di scambi il segno è $+1$. $\square$
+@ **The rule of evens.** To bring the product of $Z$ in front of that of $X$ we swap $X$ and $Z$ on each common qubit, and each swap gives $-1$. With an even number of swaps the sign is $+1$. $\square$
+**La distanza è tre.** Una $X$ sull'insieme $A$ sfugge alle domande se la somma binaria dei numeri in $A$ è zero. Un numero solo è diverso da zero; due numeri diversi hanno somma diversa da zero; tre possono farcela, come $1,2,3$. Gli insiemi con somma zero e quattro elementi sono prodotti delle carte, che lo stato non sente; quelli con tre scambiano il dato. $\square$
+@ **The distance is three.** An $X$ on the set $A$ escapes the questions if the binary sum of the numbers in $A$ is zero. A single number is different from zero; two different numbers have a sum different from zero; three can make it, like $1,2,3$. The sets with sum zero and four elements are products of the cards, which the state does not feel; those with three flip the data. $\square$
+**$H$ su tutti.** $HXH=Z$ e $HZH=X$: $H^{\otimes7}$ trasforma l'elenco delle domande in sé stesso, quindi porta stati protetti in stati protetti. I comandi sul dato, $\bar X=X^{\otimes7}$ e $\bar Z=Z^{\otimes7}$, si scambiano fra loro: è ciò che fa una $H$. $\square$
+@ **$H$ on all.** $HXH=Z$ and $HZH=X$: $H^{\otimes7}$ transforms the list of questions into itself, so it takes protected states to protected states. The commands on the data, $\bar X=X^{\otimes7}$ and $\bar Z=Z^{\otimes7}$, swap with each other: that is what an $H$ does. $\square$
+
+# esempi
+::: esempio Una lettura completa ¦ A complete reading
+Le domande sugli scambi rispondono $101$, quelle sui segni $011$. Che cosa è successo, secondo il codice?
+@ The questions on flips answer $101$, those on signs $011$. What happened, according to the code?
+**Gli scambi.** $101=5$: una $X$ sul qubit $5$.
+@ **The flips.** $101=5$: an $X$ on qubit $5$.
+**I segni.** $011=3$: una $Z$ sul qubit $3$.
+@ **The signs.** $011=3$: a $Z$ on qubit $3$.
+**La lettura.** Due errori su qubit diversi, uno per tipo, si riparano entrambi. Se le due letture coincidono, il colpevole è una $Y$.
+@ **The reading.** Two errors on different qubits, one per type, are both repaired. If the two readings coincide, the culprit is a $Y$.
+:::
+::: esempio Come sono fatti gli stati ¦ How the states are made
+Scrivi $\ket{0_L}$ e $\ket{1_L}$ del codice di Steane.
+@ Write $\ket{0_L}$ and $\ket{1_L}$ of Steane's code.
+**Lo zero.** Le domande di $X$ mescolano fra loro le configurazioni che si ottengono da $0000000$ rovesciando i qubit delle carte. Sono otto: quella nulla, le tre carte, le loro somme.
+@ **The zero.** The questions of $X$ mix together the configurations obtained from $0000000$ by flipping the qubits of the cards. They are eight: the null one, the three cards, their sums.
+**L'elenco.** Ciascuna delle sette non nulle ha quattro uni. $\ket{0_L}$ è la loro somma, con ampiezza $\tfrac1{\sqrt8}$.
+@ **The list.** Each of the seven nonzero ones has four ones. $\ket{0_L}$ is their sum, with amplitude $\tfrac1{\sqrt8}$.
+**L'uno.** Si rovesciano tutte le cifre: $1111111$ e sette configurazioni con tre uni. Per distinguere $0$ da $1$ si leggono tutti i qubit e si guarda se gli uni sono pari o dispari, anche dopo aver corretto un errore.
+@ **The one.** All the digits are flipped: $1111111$ and seven configurations with three ones. To tell $0$ from $1$ all the qubits are read and one looks at whether the ones are even or odd, even after correcting one error.
+:::
+::: esempio Quando conviene ¦ When it pays
+Ogni qubit si rovescia con probabilità $p$. Quanto vale l'errore finale per $p$ piccolo? Fino a quale $p$ conviene?
+@ Each qubit is flipped with probability $p$. What is the final error for small $p$? Up to what $p$ does it pay?
+**Le coppie.** $\tfrac{7\cdot6}2=21$, e tutte ingannano: $21p^2$.
+@ **The pairs.** $\tfrac{7\cdot6}2=21$, and all deceive: $21p^2$.
+**Due valori.** Con $p=1\%$ si trova $0{,}20\%$, cinque volte meglio; con $p=0{,}1\%$, $2{,}1\cdot10^{-5}$, quarantotto volte.
+@ **Two values.** With $p=1\%$ we find $0.20\%$, five times better; with $p=0.1\%$, $2.1\cdot10^{-5}$, forty-eight times.
+**Il pareggio.** Il conto completo dà $6{,}5\%$. Se sbagliano anche le domande il limite scende di molto, e per questo servono porte sotto l'uno per mille.
+@ **Break-even.** The full count gives $6.5\%$. If the questions err too the limit falls a lot, and that is why gates below one in a thousand are needed.
+:::
+```python Le carte, gli stati, il conto degli errori ¦ The cards, the states, the count of errors
+from itertools import combinations
+
+⟦CARTE¦CARDS⟧ = ((4, 5, 6, 7), (2, 3, 6, 7), (1, 3, 5, 7))
+
+⟦comuni¦common⟧ = {len(set(a) & set(b)) for a in ⟦CARTE¦CARDS⟧ for b in ⟦CARTE¦CARDS⟧}
+print("⟦numeri in comune fra due carte:¦numbers two cards have in common:⟧", sorted(⟦comuni¦common⟧))
+
+⟦zero¦zero⟧ = {frozenset()}
+for ⟦carta¦card⟧ in ⟦CARTE¦CARDS⟧:
+    ⟦zero¦zero⟧ |= {w ^ frozenset(⟦carta¦card⟧) for w in ⟦zero¦zero⟧}
+⟦uno¦one⟧ = {frozenset(range(1, 8)) - w for w in ⟦zero¦zero⟧}
+print("⟦uni in 0_L:¦ones in 0_L:⟧", sorted(map(len, ⟦zero¦zero⟧)), " ⟦uni in 1_L:¦ones in 1_L:⟧", sorted(map(len, ⟦uno¦one⟧)))
+
+def ⟦ripara¦repair⟧(⟦colpiti¦hit⟧):
+    """⟦Il numero letto sulle carte, e se il dato è salvo dopo il rimedio.¦The number read on the cards, and whether the data is safe after the remedy.⟧"""
+    ⟦numero¦number⟧ = 0
+    for q in ⟦colpiti¦hit⟧:
+        ⟦numero¦number⟧ ^= q
+    ⟦resto¦rest⟧ = set(⟦colpiti¦hit⟧) ^ ({⟦numero¦number⟧} if ⟦numero¦number⟧ else set())
+    return ⟦numero¦number⟧, len(⟦resto¦rest⟧) % 2 == 0
+
+⟦guasti¦failures⟧ = [sum(not ⟦ripara¦repair⟧(c)[1] for c in combinations(range(1, 8), k)) for k in range(8)]
+print("⟦casi che ingannano, per numero di errori:¦cases that deceive, by number of errors:⟧", ⟦guasti¦failures⟧)
+print("⟦3 e 5 colpiti:¦3 and 5 hit:⟧", ⟦ripara¦repair⟧((3, 5)))
+for p in (0.001, 0.01, 0.05, 0.065, 0.1):
+    ⟦fine¦final⟧ = sum(n * p**k * (1 - p) ** (7 - k) for k, n in enumerate(⟦guasti¦failures⟧))
+    print(f"p = {p:.3f}: {⟦fine¦final⟧:.2e}  ⟦rapporto¦ratio⟧ {p / ⟦fine¦final⟧:.1f}")
+>>> uscita
+⟦numeri in comune fra due carte: [2, 4]¦numbers two cards have in common: [2, 4]⟧
+⟦uni in 0_L: [0, 4, 4, 4, 4, 4, 4, 4]  uni in 1_L: [3, 3, 3, 3, 3, 3, 3, 7]¦ones in 0_L: [0, 4, 4, 4, 4, 4, 4, 4]  ones in 1_L: [3, 3, 3, 3, 3, 3, 3, 7]⟧
+⟦casi che ingannano, per numero di errori: [0, 0, 21, 7, 28, 0, 7, 1]¦cases that deceive, by number of errors: [0, 0, 21, 7, 28, 0, 7, 1]⟧
+⟦3 e 5 colpiti: (6, False)¦3 and 5 hit: (6, False)⟧
+⟦p = 0.001: 2.09e-05  rapporto 47.8¦p = 0.001: 2.09e-05  ratio 47.8⟧
+⟦p = 0.010: 2.00e-03  rapporto 5.0¦p = 0.010: 2.00e-03  ratio 5.0⟧
+⟦p = 0.050: 4.15e-02  rapporto 1.2¦p = 0.050: 4.15e-02  ratio 1.2⟧
+⟦p = 0.065: 6.53e-02  rapporto 1.0¦p = 0.065: 6.53e-02  ratio 1.0⟧
+⟦p = 0.100: 1.31e-01  rapporto 0.8¦p = 0.100: 1.31e-01  ratio 0.8⟧
+```
+Gli uni in $\ket{0_L}$ sono $0$ o $4$, quelli in $\ket{1_L}$ $3$ o $7$. Una $S$ su ogni qubit moltiplica il primo per $i^0=i^4=1$ e il secondo per $i^3=i^7=-i$: sul dato è $S^\dagger$, un'altra porta trasversale.
+@ The ones in $\ket{0_L}$ are $0$ or $4$, those in $\ket{1_L}$ $3$ or $7$. An $S$ on every qubit multiplies the first by $i^0=i^4=1$ and the second by $i^3=i^7=-i$: on the data it is $S^\dagger$, another transversal gate.
+
+# errori
+::: errore Scegliere domande qualunque ¦ Choosing arbitrary questions
+Se due domande hanno in comune un numero dispari di qubit, una con $X$ e una con $Z$, la seconda risposta rimescola la prima. Lo stato non è più protetto da nessuna delle due.
+@ If two questions, one with $X$ and one with $Z$, have an odd number of qubits in common, the second answer reshuffles the first. The state is no longer protected by either.
+:::
+::: errore Togliere la protezione per fare una porta ¦ Removing the protection to make a gate
+Decodificare, calcolare e codificare di nuovo lascia il dato scoperto proprio mentre lo si tocca. Un errore in quel momento passa inosservato. Le porte si fanno sul dato vestito.
+@ Decoding, computing and encoding again leaves the data uncovered precisely while it is being touched. An error at that moment goes unnoticed. The gates are made on the data with its clothes on.
+:::
+::: errore Usare lo stesso qubit di servizio per tutto ¦ Using the same service qubit for everything
+Una domanda da quattro qubit si raccoglie con quattro CNOT su un qubit di servizio. Se questo si guasta a metà, l'errore può risalire su più qubit del blocco. I circuiti veri usano accorgimenti, un secondo qubit di guardia o un ordine studiato, perché un guasto resti un guasto solo.
+@ A four-qubit question is collected with four CNOTs onto a service qubit. If this fails halfway, the error can travel back to several qubits of the block. Real circuits use precautions, a second guard qubit or a carefully chosen order, so that one fault stays one fault.
+:::
+
+# esercizi
+::: esercizio Tre letture ¦ Three readings [base]
+Quale sindrome degli scambi danno $X_6$, $X_4$ e $X_7$? Quale qubit indica $001$?
+@ What flip syndrome do $X_6$, $X_4$ and $X_7$ give? Which qubit does $001$ point to?
+>>> soluzione
+**Le sindromi.** I numeri in base due: $110$, $100$, $111$.
+@ **The syndromes.** The numbers in base two: $110$, $100$, $111$.
+---
+**Il qubit.** $001=1$: il qubit $1$, che sta soltanto sulla terza carta.
+@ **The qubit.** $001=1$: qubit $1$, which is only on the third card.
+:::
+::: esercizio Pari o dispari ¦ Even or odd [base]
+$Z_1Z_2Z_3$ e $X_3X_4X_5$ commutano? E $Z_1Z_2Z_3Z_4$ con $X_3X_4X_5X_6$?
+@ Do $Z_1Z_2Z_3$ and $X_3X_4X_5$ commute? And $Z_1Z_2Z_3Z_4$ with $X_3X_4X_5X_6$?
+>>> soluzione
+**La prima coppia.** In comune soltanto il $3$: no, anticommutano.
+@ **The first pair.** Only $3$ in common: no, they anticommute.
+---
+**La seconda.** In comune $3$ e $4$: sì.
+@ **The second.** $3$ and $4$ in common: yes.
+:::
+::: esercizio Il lato invisibile ¦ The invisible side [medio]
+Mostra che $X_1X_2X_3$ non accende nessuna luce e scambia $\ket{0_L}$ con $\ket{1_L}$.
+@ Show that $X_1X_2X_3$ lights no light and swaps $\ket{0_L}$ with $\ket{1_L}$.
+>>> soluzione
+**Le luci.** Sulla prima carta non c'è nessuno dei tre, sulla seconda ci sono $2$ e $3$, sulla terza $1$ e $3$: sempre un numero pari.
+@ **The lights.** On the first card there is none of the three, on the second there are $2$ and $3$, on the third $1$ and $3$: always an even number.
+---
+**L'effetto.** $\{1,2,3\}$ è il complemento della carta $4,5,6,7$. Rovesciare tutti i qubit e poi quelli della carta equivale a rovesciare $1,2,3$. La carta non ha effetto, quindi resta $X^{\otimes7}$, lo scambio del dato.
+@ **The effect.** $\{1,2,3\}$ is the complement of the card $4,5,6,7$. Flipping all the qubits and then those of the card is the same as flipping $1,2,3$. The card has no effect, so what remains is $X^{\otimes7}$, the flip of the data.
+:::
+::: esercizio Contare i qubit protetti ¦ Counting the protected qubits [medio]
+Un codice con otto qubit ha queste domande: $X$ su tutti e otto, e quattro prodotti di quattro $Z$ indipendenti e compatibili. Quanti qubit protegge? Quante sindromi ha?
+@ A code with eight qubits has these questions: $X$ on all eight, and four independent and compatible products of four $Z$. How many qubits does it protect? How many syndromes does it have?
+>>> soluzione
+**I qubit.** $8-5=3$.
+@ **The qubits.** $8-5=3$.
+---
+**Le sindromi.** $2^5=32$.
+@ **The syndromes.** $2^5=32$.
+---
+**La lettura.** Con una sola domanda di $X$ i segni si scoprono, e nessuno può dire dove: per i segni la distanza è due. In compenso il codice ammette una porta con la $T$ su tutti i qubit, ed è usato per preparare gli stati magici.
+@ **The reading.** With a single question of $X$ the signs are discovered, and nobody can say where: for signs the distance is two. In return the code allows a gate with $T$ on all the qubits, and is used for preparing magic states.
+:::
+::: esercizio Un CNOT fra due blocchi ¦ A CNOT between two blocks [avanzato]
+Due blocchi di Steane contengono due dati. Fai sette CNOT, dal qubit $k$ del primo al qubit $k$ del secondo. Dimostra che sul dato avviene un CNOT.
+@ Two Steane blocks contain two data. Make seven CNOTs, from qubit $k$ of the first to qubit $k$ of the second. Prove that a CNOT takes place on the data.
+>>> soluzione
+**Le configurazioni.** Se il primo blocco è nella configurazione $u$ e il secondo in $v$, i sette CNOT danno $u$ e $u\oplus v$.
+@ **The configurations.** If the first block is in configuration $u$ and the second in $v$, the seven CNOTs give $u$ and $u\oplus v$.
+---
+**Le famiglie.** Gli insiemi di $\ket{0_L}$ sono chiusi per somma. Se $u$ sta in $\ket{0_L}$, sommarlo riordina gli elementi della famiglia di $v$, e la somma uguale su tutti resta com'era. Se sta in $\ket{1_L}$, $v$ passa all'altra famiglia.
+@ **The families.** The sets of $\ket{0_L}$ are closed under addition. If $u$ is in $\ket{0_L}$, adding it reorders the elements of the family of $v$, and the equal sum over all stays as it was. If it is in $\ket{1_L}$, $v$ goes to the other family.
+---
+**La conclusione.** Il secondo dato cambia se e solo se il primo è $1$. Un CNOT guasto rovina al più un qubit per blocco, e ogni blocco si ripara da solo. $\square$
+@ **The conclusion.** The second datum changes if and only if the first is $1$. A faulty CNOT spoils at most one qubit per block, and each block repairs itself. $\square$
+:::
+
+# domande
+::: domanda Perché vanno d'accordo ¦ Why they get along
+Perché le stesse tre carte si possono usare per le $X$ e per le $Z$?
+@ Why can the same three cards be used for the $X$s and for the $Z$s?
+(x) Perché due carte hanno sempre in comune un numero pari di qubit. | Quattro con sé stessa, due con ognuna delle altre: i segni meno si annullano.
+@ Because two cards always have an even number of qubits in common. | Four with itself, two with each of the others: the minus signs cancel.
+( ) Perché $X$ e $Z$ commutano sempre. | Sullo stesso qubit anticommutano.
+@ Because $X$ and $Z$ always commute. | On the same qubit they anticommute.
+( ) Perché le domande di $X$ si fanno dopo quelle di $Z$. | L'ordine non aiuterebbe domande incompatibili.
+@ Because the questions of $X$ are asked after those of $Z$. | The order would not help incompatible questions.
+:::
+::: domanda La distanza ¦ The distance
+Un codice ha distanza $7$. Quanti errori qualunque ripara?
+@ A code has distance $7$. How many arbitrary errors does it repair?
+( ) Sette. | Sette errori ben disposti possono cambiare il dato senza farsi vedere.
+@ Seven. | Seven well-placed errors can change the data without being seen.
+(x) Tre. | Quattro errori somigliano di più a tre errori dall'altra parte.
+@ Three. | Four errors look more like three errors on the other side.
+( ) Sei. | Fino a sei si scoprono; per ripararli bisogna anche riconoscerli.
+@ Six. | Up to six are discovered; to repair them they must also be recognized.
+:::
+::: domanda La porta che manca ¦ The missing gate
+Nel codice di Steane $H$, $S$ e CNOT si fanno qubit per qubit. Perché non si cerca un codice in cui si possa fare così anche la $T$?
+@ In Steane's code $H$, $S$ and CNOT are made qubit by qubit. Why not look for a code in which the $T$ can be made that way as well?
+( ) Perché servirebbero meno di sette qubit. | Il divieto vale per ogni codice, con qualunque numero di qubit.
+@ Because fewer than seven qubits would be needed. | The ban holds for every code, with any number of qubits.
+(x) Perché un teorema vieta di averle tutte: chi guadagna la $T$ perde un'altra. | È il risultato di Eastin e Knill.
+@ Because a theorem forbids having them all: whoever gains the $T$ loses another. | It is the result of Eastin and Knill.
+( ) Perché la $T$ serve di rado. | Serve in ogni calcolo che un computer ordinario non sappia imitare.
+@ Because the $T$ is rarely needed. | It is needed in every computation an ordinary computer cannot imitate.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Domande di $X$ e di $Z$ sono compatibili se hanno in comune un numero pari di qubit.
+@ Questions of $X$ and of $Z$ are compatible if they have an even number of qubits in common.
+- Con le tre carte di Hamming, usate due volte, sette qubit ne proteggono uno: la sindrome è il numero del colpevole.
+@ With Hamming's three cards, used twice, seven qubits protect one: the syndrome is the number of the culprit.
+- La distanza è l'errore invisibile più corto, e un codice ripara fino a $\tfrac{d-1}2$ errori.
+@ The distance is the shortest invisible error, and a code repairs up to $\tfrac{d-1}2$ errors.
+- Le porte trasversali calcolano senza spogliare il dato, e la $T$ resta sempre fuori.
+@ Transversal gates compute without undressing the data, and the $T$ always stays out.
+:::
+**Prima di questa lezione**: [Ogni errore è fatto di due](unit:correzione-degli-errori-2); [Il prezzo della T](unit:universalita-e-compilazione-4).
+@ **Before this lesson**: [Every error is made of two](unit:correzione-degli-errori-2); [The price of T](unit:universalita-e-compilazione-4).
+**Dopo questa lezione**: [Una superficie di qubit](unit:correzione-degli-errori-4).
+@ **After this lesson**: [A surface of qubits](unit:correzione-degli-errori-4).
+**Per approfondire**: A. M. Steane, «Error correcting codes in quantum theory», 1996; D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, 1997; B. Eastin, E. Knill, «Restrictions on transversal encoded quantum gate sets», 2009; Quantinuum, «Quantum error correction well below the color code threshold», 2026.
+@ **Further reading**: A. M. Steane, “Error correcting codes in quantum theory”, 1996; D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, 1997; B. Eastin, E. Knill, “Restrictions on transversal encoded quantum gate sets”, 2009; Quantinuum, “Quantum error correction well below the color code threshold”, 2026.

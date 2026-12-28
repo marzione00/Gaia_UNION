@@ -1,0 +1,315 @@
+unit: correzione-degli-errori-2
+titolo: Ogni errore è fatto di due ¦ Every error is made of two
+sottotitolo: Chi ripara gli scambi e i segni ripara qualunque cosa, e nove qubit bastano ¦ Whoever repairs flips and signs repairs anything, and nine qubits are enough
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un rimedio che peggiora ¦ A remedy that makes things worse
+Il codice con tre qubit ripara gli scambi. Un rovescio del segno, $Z$, su uno qualunque dei tre porta $\alpha\ket{000}+\beta\ket{111}$ in $\alpha\ket{000}-\beta\ket{111}$, e nessuna domanda se ne accorge. I qubit esposti sono tre, e il danno è tre volte più probabile. E poi ci sono le rotazioni di ogni angolo, le cadute di energia, i qubit persi. Serve un codice per ognuno?
+@ The code with three qubits repairs flips. A sign reversal, $Z$, on any one of the three takes $\alpha\ket{000}+\beta\ket{111}$ to $\alpha\ket{000}-\beta\ket{111}$, and no question notices. The exposed qubits are three, and the damage is three times more likely. And then there are rotations by any angle, losses of energy, lost qubits. Is a code needed for each?
+:::
+No. Bastano gli scambi e i segni. Un codice che ripara $X$ e $Z$ su un qubit ripara **tutto** ciò che può succedere a quel qubit, senza che nessuno abbia fatto l'elenco dei guasti possibili. È il fatto più sorprendente dell'intera teoria, e la ragione per cui una macchina quantistica affidabile è pensabile.
+@ No. Flips and signs are enough. A code that repairs $X$ and $Z$ on a qubit repairs **everything** that can happen to that qubit, without anyone having listed the possible faults. It is the most surprising fact of the whole theory, and the reason why a reliable quantum machine is conceivable.
+
+# idea
+::: idea Righe e colonne ¦ Rows and columns
+Un quaderno ha tre pagine, e su ogni pagina la stessa parola è scritta tre volte. Se una lettera è macchiata si confrontano le tre scritte della pagina. Se una pagina intera è capovolta si confrontano le pagine fra loro. Due confronti diversi, uno dentro la pagina e uno fra le pagine, scoprono due guasti diversi.
+@ A notebook has three pages, and on each page the same word is written three times. If a letter is stained one compares the three writings on the page. If a whole page is upside down one compares the pages with one another. Two different comparisons, one inside the page and one between pages, discover two different faults.
+:::
+Così lavorano i nove qubit di Peter Shor. Dentro ogni blocco di tre si cercano gli scambi, con le due domande che conosci. Fra i blocchi si confrontano i segni, con altre due.
+@ This is how Peter Shor's nine qubits work. Inside each block of three one looks for flips, with the two questions you know. Between the blocks one compares the signs, with two more.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una pagina capovolta si vede guardandola. Il segno di un blocco è invisibile a chi guarda i suoi qubit: si trova soltanto confrontando due blocchi interi.
+@ A page upside down can be seen by looking at it. The sign of a block is invisible to whoever looks at its qubits: it is found only by comparing two whole blocks.
+- Sul quaderno macchie e capovolgimenti sono due incidenti separati. Un errore quantistico è di solito una sovrapposizione di entrambi, e saranno le domande a separarli.
+@ In the notebook stains and reversals are two separate accidents. A quantum error is usually a superposition of both, and it will be the questions that separate them.
+
+# esperimento
+Nel laboratorio si sceglie un tipo di errore e si toccano i qubit. Le luci dentro i blocchi confrontano le cifre dei vicini, le due a destra confrontano i segni di due blocchi.
+@ In the laboratory a type of error is chosen and the qubits are touched. The lights inside the blocks compare the digits of neighbours, the two on the right compare the signs of two blocks.
+::: previsione Il colpevole introvabile ¦ The culprit who cannot be found
+Una $Z$ colpisce il qubit $7$. Le domande sanno dire quale dei tre qubit del primo blocco è stato colpito?
+@ A $Z$ hits qubit $7$. Can the questions tell which of the three qubits of the first block was hit?
+( ) Sì, con le luci dentro il blocco.
+@ Yes, with the lights inside the block.
+( ) Sì, con le due luci a destra.
+@ Yes, with the two lights on the right.
+(x) No, ed è indifferente.
+@ No, and it makes no difference.
+( ) No, e quindi l'errore resta.
+@ No, and so the error remains.
+>>> esito
+Una $Z$ su $8$, su $7$ o su $6$ ha lo stesso effetto: rovescia il segno del blocco. Il rimedio ne applica una su $8$, e il segno torna giusto. Due errori con lo stesso effetto hanno lo stesso rimedio, e il nome del colpevole è superfluo.
+@ A $Z$ on $8$, on $7$ or on $6$ has the same effect: it reverses the sign of the block. The remedy applies one on $8$, and the sign is right again. Two errors with the same effect have the same remedy, and the name of the culprit is superfluous.
+:::
+::: laboratorio sindromi
+{"vista":"nove","x":[],"z":[7],"tipo":"X"}
+---
+Aggiungi una $X$ sul qubit $4$: il codice ripara i due errori insieme? Prova poi una $Y$ da sola. Infine cerca due errori che lo ingannano: due $X$ nello stesso blocco, due in blocchi diversi, due $Z$ nello stesso blocco, due in blocchi diversi. Quali coppie sopravvivono?
+@ Add an $X$ on qubit $4$: does the code repair the two errors together? Then try a $Y$ alone. Finally look for two errors that deceive it: two $X$ in the same block, two in different blocks, two $Z$ in the same block, two in different blocks. Which pairs survive?
+:::
+Due $X$ ingannano soltanto se stanno nello stesso blocco, due $Z$ soltanto se stanno in blocchi diversi. Nello stesso blocco due $Z$ si annullano: rovesciano il segno due volte.
+@ Two $X$ deceive only if they are in the same block, two $Z$ only if they are in different blocks. In the same block two $Z$ cancel: they reverse the sign twice.
+
+# formalismo
+**Guardare di fianco.** La porta $H$ scambia i ruoli: $HZH=X$. Un rovescio del segno, visto nella base $\ket+,\ket-$, è uno scambio. Il codice $\alpha\ket{+++}+\beta\ket{---}$ ripara quindi i segni con lo stesso ragionamento della [lezione precedente](unit:correzione-degli-errori-1).
+@ **Looking from the side.** The gate $H$ swaps the roles: $HZH=X$. A sign reversal, seen in the basis $\ket+,\ket-$, is a flip. The code $\alpha\ket{+++}+\beta\ket{---}$ therefore repairs signs with the same reasoning as the [previous lesson](unit:correzione-degli-errori-1).
+**Uno dentro l'altro.** Si parte dal codice per i segni e si protegge ognuno dei suoi tre qubit con il codice per gli scambi. $\ket\pm$ diventa $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$, e
+@ **One inside the other.** Start from the code for signs and protect each of its three qubits with the code for flips. $\ket\pm$ becomes $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$, and
+= $$\ket{0_L}=\Bigl(\tfrac{\ket{000}+\ket{111}}{\sqrt2}\Bigr)^{\otimes3},\qquad\ket{1_L}=\Bigl(\tfrac{\ket{000}-\ket{111}}{\sqrt2}\Bigr)^{\otimes3}.$$
+La $L$ sta per **logico**: il qubit protetto, distinto dai nove **fisici** che lo contengono.
+@ The $L$ stands for **logical**: the protected qubit, as distinct from the nine **physical** ones that contain it.
+::: lettura Otto domande ¦ Eight questions
+{{fig:treblocchiditre}}
+---
+$$\parte{i}{Z_8Z_7,\ Z_7Z_6,\ Z_5Z_4,\ Z_4Z_3,\ Z_2Z_1,\ Z_1Z_0}\qquad\parte{f}{X_8X_7X_6X_5X_4X_3,\ \ X_5X_4X_3X_2X_1X_0}$$
+[i] ⟦sei domande¦six questions⟧ : le cifre dei vicini, dentro ogni blocco. Trovano una $X$
+@ the digits of neighbours, inside each block. They find an $X$
+[f] ⟦due domande¦two questions⟧ : i segni di due blocchi vicini. Una $Z$ in un blocco li rende diversi
+@ the signs of two neighbouring blocks. A $Z$ in a block makes them different
+:::
+$X_8X_7X_6$ scambia $\ket{000}$ e $\ket{111}$: vale $+1$ sul blocco con il più, $-1$ su quello con il meno. Il prodotto su due blocchi è $+1$ se i segni sono uguali, e tace su quale sia: di nuovo, una domanda sull'errore che ignora il dato.
+@ $X_8X_7X_6$ swaps $\ket{000}$ and $\ket{111}$: it is $+1$ on the block with the plus, $-1$ on the one with the minus. The product over two blocks is $+1$ if the signs are equal, and is silent about which it is: again, a question about the error that ignores the data.
+::: legge Due errori bastano ¦ Two errors are enough
+Qualunque operazione su un qubit si scrive come
+@ Any operation on a qubit is written as
+= $$E=a\,I+b\,X+c\,Y+d\,Z,\qquad Y=iXZ.$$
+Un codice che ripara $X$ e $Z$ su un qubit ripara ogni $E$ su quel qubit.
+@ A code that repairs $X$ and $Z$ on a qubit repairs every $E$ on that qubit.
+:::
+Il motivo è lo stesso delle rotazioni della lezione precedente. Dopo $E$ lo stato è una sovrapposizione di quattro casi, con quattro sindromi diverse. La misura ne sceglie uno, e da quel momento l'errore **è** $I$, $X$, $Y$ oppure $Z$. I numeri $a,b,c,d$ decidono soltanto con quale probabilità.
+@ The reason is the same as for the rotations of the previous lesson. After $E$ the state is a superposition of four cases, with four different syndromes. The measurement chooses one, and from that moment the error **is** $I$, $X$, $Y$ or $Z$. The numbers $a,b,c,d$ decide only with what probability.
+**Quanti qubit servono, al minimo.** Con $n$ qubit gli errori da distinguere sono $1+3n$: nessuno, oppure uno dei tre tipi su uno degli $n$. Ognuno ha bisogno di uno spazio suo, di due dimensioni, per ospitare il dato.
+@ **How many qubits are needed, at least.** With $n$ qubits the errors to be told apart are $1+3n$: none, or one of the three types on one of the $n$. Each needs a space of its own, of two dimensions, to host the data.
+::: legge Il minimo è cinque ¦ The minimum is five
+Se a ogni errore corrisponde una sindrome diversa, serve
+@ If a different syndrome corresponds to each error, we need
+= $$2\,(1+3n)\le2^n,$$
+che è falso fino a $n=4$ e diventa un'uguaglianza a $n=5$.
+@ which is false up to $n=4$ and becomes an equality at $n=5$.
+:::
+Un codice con cinque qubit esiste, e riempie lo spazio esattamente. I nove di Shor sono più del necessario, e in cambio hanno domande semplici. Quelli della prossima lezione sono sette.
+@ A code with five qubits exists, and fills the space exactly. Shor's nine are more than necessary, and in exchange have simple questions. Those of the next lesson are seven.
+::: metodo Correggere con i nove qubit ¦ Correcting with the nine qubits
+1. Leggi le due domande di ogni blocco: $10$, $11$, $01$ indicano il primo, il secondo, il terzo qubit. Applica $X$.
+@ Read the two questions of each block: $10$, $11$, $01$ point to the first, second, third qubit. Apply $X$.
+2. Leggi le due domande fra i blocchi: con la stessa regola indicano un blocco. Applica $Z$ su un suo qubit qualunque.
+@ Read the two questions between the blocks: by the same rule they point to a block. Apply $Z$ on any of its qubits.
+3. Una $Y$ accende entrambi i tipi di domande, e si ripara da sola con i due passi.
+@ A $Y$ lights both types of questions, and is repaired by itself with the two steps.
+:::
+::: approfondimento Un articolo di quattro pagine ¦ A four-page article
+Nel $1995$ l'algoritmo di Shor aveva un anno, e molti lo consideravano un esercizio elegante: il rumore avrebbe distrutto ogni calcolo prima della fine. Rolf Landauer proponeva di aggiungere agli articoli sull'argomento un'avvertenza: l'apparato aveva poche speranze di funzionare. Lo stesso Shor rispose con lo schema dei nove qubit. L'anno dopo Andrew Steane ne trovò uno con sette, e altri due gruppi quello con cinque. In diciotto mesi una fisica ritenuta fragile era diventata, almeno sulla carta, riparabile.
+@ In $1995$ Shor's algorithm was a year old, and many considered it an elegant exercise: noise would destroy any computation before the end. Rolf Landauer suggested that articles on the subject carry a warning: the apparatus had little hope of working. Shor himself answered with the scheme of nine qubits. The next year Andrew Steane found one with seven, and two other groups the one with five. In eighteen months a physics thought fragile had become, at least on paper, repairable.
+:::
+
+# dimostrazione
+**Le quattro matrici bastano.** $I,X,Y,Z$ sono quattro matrici $2\times2$ indipendenti, e lo spazio di quelle matrici ha dimensione quattro: ogni $E$ è una loro combinazione. $\square$
+@ **The four matrices are enough.** $I,X,Y,Z$ are four independent $2\times2$ matrices, and the space of those matrices has dimension four: every $E$ is a combination of them. $\square$
+**La misura separa i quattro casi.** Siano $\ket\Psi$ lo stato protetto e $E$ un errore sul qubit $q$. $E\ket\Psi=a\ket\Psi+bX_q\ket\Psi+cY_q\ket\Psi+dZ_q\ket\Psi$. Ogni addendo è un autostato di tutte le otto domande, con risposte diverse dagli altri: nessuna luce, solo quelle nel blocco, tutte e due i tipi, solo quelle fra i blocchi. Misurare le domande proietta su uno di essi, senza toccare $\alpha$ e $\beta$, e il rimedio lo riporta a $\ket\Psi$. $\square$
+@ **The measurement separates the four cases.** Let $\ket\Psi$ be the protected state and $E$ an error on qubit $q$. $E\ket\Psi=a\ket\Psi+bX_q\ket\Psi+cY_q\ket\Psi+dZ_q\ket\Psi$. Each term is an eigenstate of all eight questions, with answers different from the others: no lights, only those in the block, both types, only those between the blocks. Measuring the questions projects onto one of them, without touching $\alpha$ and $\beta$, and the remedy brings it back to $\ket\Psi$. $\square$
+**Anche i rumori.** Un [canale](unit:matrici-densita-e-canali-3) è una somma di operatori $K_k$, e ognuno è un $E$. Se ogni addendo si ripara, si ripara la somma. $\square$
+@ **Noises too.** A [channel](unit:matrici-densita-e-canali-3) is a sum of operators $K_k$, and each is an $E$. If each term is repaired, the sum is repaired. $\square$
+**Le due domande miste sono compatibili.** $X_8\cdots X_3$ e $Z_8Z_7$ hanno in comune i qubit $8$ e $7$. Su ognuno $XZ=-ZX$, e i due segni si annullano: si possono misurare insieme. $\square$
+@ **The two kinds of question are compatible.** $X_8\cdots X_3$ and $Z_8Z_7$ share the qubits $8$ and $7$. On each $XZ=-ZX$, and the two signs cancel: they can be measured together. $\square$
+
+# esempi
+::: esempio Una Y sul qubit quattro ¦ A Y on qubit four
+Scrivi le otto risposte e il rimedio per $Y_4$.
+@ Write the eight answers and the remedy for $Y_4$.
+**La parte $X$.** Il qubit $4$ è in mezzo al secondo blocco: risposte $00\ 11\ 00$.
+@ **The $X$ part.** Qubit $4$ is in the middle of the second block: answers $00\ 11\ 00$.
+**La parte $Z$.** Il secondo blocco ha il segno rovesciato, diverso dal primo e dal terzo: $11$.
+@ **The $Z$ part.** The second block has its sign reversed, different from the first and from the third: $11$.
+**Il rimedio.** $X_4$, e $Z$ su un qubit del secondo blocco, per esempio $Z_5$. L'errore $Y_4$ e il rimedio insieme fanno $Z_4Z_5$, che su $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$ non ha effetto.
+@ **The remedy.** $X_4$, and $Z$ on a qubit of the second block, for example $Z_5$. The error $Y_4$ and the remedy together make $Z_4Z_5$, which on $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$ has no effect.
+:::
+::: esempio Un qubit rubato ¦ A stolen qubit
+Qualcuno toglie il qubit $4$ e ne mette al suo posto uno qualunque, senza dirlo. Il dato si salva?
+@ Someone removes qubit $4$ and puts any other in its place, without saying so. Is the data saved?
+**Il rumore.** Sostituire un qubit con uno a caso equivale ad applicare $I$, $X$, $Y$ o $Z$ con probabilità $\tfrac14$ ciascuno.
+@ **The noise.** Replacing a qubit with a random one is equivalent to applying $I$, $X$, $Y$ or $Z$ with probability $\tfrac14$ each.
+**La correzione.** Ognuno dei quattro casi si ripara, quindi il dato torna perfetto.
+@ **The correction.** Each of the four cases is repaired, so the data comes back perfect.
+**La lettura.** Se si può perdere un qubit intero, nessun qubit da solo contiene informazione sul dato: la sua [matrice densità](unit:matrici-densita-e-canali-2) è $\tfrac12I$ per ogni $\alpha$ e $\beta$.
+@ **The reading.** If a whole qubit can be lost, no qubit by itself contains information about the data: its [density matrix](unit:matrici-densita-e-canali-2) is $\tfrac12I$ for every $\alpha$ and $\beta$.
+:::
+::: esempio Quanto conviene ¦ How much it pays
+Ogni qubit subisce un errore con probabilità $p$, che è $X$, $Y$ o $Z$ alla pari. Le coppie di errori possibili sono $36\cdot9=324$, e $144$ ingannano il codice. Quanto vale l'errore finale per $p=1\%$?
+@ Each qubit suffers an error with probability $p$, which is $X$, $Y$ or $Z$ equally often. The possible pairs of errors are $36\cdot9=324$, and $144$ deceive the code. What is the final error for $p=1\%$?
+**Il conto.** Una coppia precisa di errori ha probabilità $\bigl(\tfrac p3\bigr)^2$: in tutto $144\cdot\tfrac{p^2}9=16p^2$.
+@ **The count.** A given pair of errors has probability $\bigl(\tfrac p3\bigr)^2$: in all $144\cdot\tfrac{p^2}9=16p^2$.
+**Il valore.** $0{,}16\%$, sei volte meno dell'errore di partenza. Con $p=0{,}1\%$ il guadagno sale a sessanta volte.
+@ **The value.** $0.16\%$, six times less than the starting error. With $p=0.1\%$ the gain rises to sixty times.
+**Il confine.** Il quadrato da solo metterebbe il pareggio a $\tfrac1{16}$. Contando anche i casi con tre errori e più, sta attorno all'$8{,}5\%$: oltre, proteggere costa più di quanto rende.
+@ **The boundary.** The square alone would put break-even at $\tfrac1{16}$. Counting also the cases with three or more errors, it lies around $8.5\%$: beyond it, protecting costs more than it yields.
+:::
+```python Tutte le coppie di errori sui nove qubit ¦ All the pairs of errors on the nine qubits
+from itertools import combinations, product
+
+⟦BLOCCHI¦BLOCKS⟧ = ((8, 7, 6), (5, 4, 3), (2, 1, 0))
+⟦INDICA¦POINTS_TO⟧ = {(1, 0): 0, (1, 1): 1, (0, 1): 2}
+⟦TIPI¦TYPES⟧ = {"X": (1, 0), "Z": (0, 1), "Y": (1, 1)}
+
+def ⟦resta¦remains⟧(⟦errori¦errors⟧):
+    """⟦Che cosa resta sul dato dopo il rimedio: scambio, segno.¦What is left on the data after the remedy: flip, sign.⟧"""
+    x, z = [0] * 9, [0] * 9
+    for q, t in ⟦errori¦errors⟧:
+        x[q] ^= ⟦TIPI¦TYPES⟧[t][0]
+        z[q] ^= ⟦TIPI¦TYPES⟧[t][1]
+    for b in ⟦BLOCCHI¦BLOCKS⟧:
+        s = (x[b[0]] ^ x[b[1]], x[b[1]] ^ x[b[2]])
+        if any(s):
+            x[b[⟦INDICA¦POINTS_TO⟧[s]]] ^= 1
+    ⟦segni¦signs⟧ = [z[a] ^ z[b] ^ z[c] for a, b, c in ⟦BLOCCHI¦BLOCKS⟧]
+    s = (⟦segni¦signs⟧[0] ^ ⟦segni¦signs⟧[1], ⟦segni¦signs⟧[1] ^ ⟦segni¦signs⟧[2])
+    if any(s):
+        ⟦segni¦signs⟧[⟦INDICA¦POINTS_TO⟧[s]] ^= 1
+    # ⟦tre segni rovesciati scambiano il dato; un blocco tutto rovesciato ne cambia il segno¦three reversed signs flip the data; a block all flipped changes its sign⟧
+    return ⟦segni¦signs⟧[0], sum(x[b[0]] for b in ⟦BLOCCHI¦BLOCKS⟧) % 2
+
+⟦singoli¦singles⟧ = [((q, t),) for q in range(9) for t in ⟦TIPI¦TYPES⟧]
+print("⟦errori singoli riparati:¦single errors repaired:⟧", sum(⟦resta¦remains⟧(e) == (0, 0) for e in ⟦singoli¦singles⟧), "/", len(⟦singoli¦singles⟧))
+⟦guasti¦failures⟧ = {}
+for a, b in combinations(range(9), 2):
+    for t, u in product(⟦TIPI¦TYPES⟧, repeat=2):
+        ⟦chiave¦key⟧ = "".join(sorted(t + u))
+        ⟦male¦bad⟧, ⟦tutti¦all_pairs⟧ = ⟦guasti¦failures⟧.get(⟦chiave¦key⟧, (0, 0))
+        ⟦guasti¦failures⟧[⟦chiave¦key⟧] = (⟦male¦bad⟧ + (⟦resta¦remains⟧(((a, t), (b, u))) != (0, 0)), ⟦tutti¦all_pairs⟧ + 1)
+for ⟦chiave¦key⟧, (⟦male¦bad⟧, ⟦tutti¦all_pairs⟧) in sorted(⟦guasti¦failures⟧.items()):
+    print(f"{⟦chiave¦key⟧}: {⟦male¦bad⟧:3} ⟦su¦out of⟧ {⟦tutti¦all_pairs⟧}")
+⟦totale¦total⟧ = sum(⟦male¦bad⟧ for ⟦male¦bad⟧, _ in ⟦guasti¦failures⟧.values())
+print("⟦coppie che ingannano:¦pairs that deceive:⟧", ⟦totale¦total⟧, "⟦coefficiente¦coefficient⟧", ⟦totale¦total⟧ / 9)
+>>> uscita
+⟦errori singoli riparati: 27 / 27¦single errors repaired: 27 / 27⟧
+⟦XX:   9 su 36¦XX:   9 out of 36⟧
+⟦XY:  18 su 72¦XY:  18 out of 72⟧
+⟦XZ:   0 su 72¦XZ:   0 out of 72⟧
+⟦YY:  36 su 36¦YY:  36 out of 36⟧
+⟦YZ:  54 su 72¦YZ:  54 out of 72⟧
+⟦ZZ:  27 su 36¦ZZ:  27 out of 36⟧
+⟦coppie che ingannano: 144 coefficiente 16.0¦pairs that deceive: 144 coefficient 16.0⟧
+```
+Uno scambio e un segno insieme, su qubit diversi, si riparano sempre: i due tipi di domande lavorano in modo indipendente. Le coppie di segni falliscono tre volte più spesso di quelle di scambi.
+@ A flip and a sign together, on different qubits, are always repaired: the two types of questions work independently. Pairs of signs fail three times more often than pairs of flips.
+
+# errori
+::: errore Aspettarsi di conoscere l'errore ¦ Expecting to know the error
+Il codice restituisce il dato giusto. Il nome del guasto, a volte, resta sconosciuto. Errori diversi con lo stesso effetto condividono la sindrome e il rimedio. Un codice così si dice *degenere*, ed è un vantaggio.
+@ The code gives back the right data. The name of the fault, at times, stays unknown. Different errors with the same effect share the syndrome and the remedy. Such a code is called *degenerate*, and it is an advantage.
+:::
+::: errore Pensare che nove qubit resistano a nove errori ¦ Thinking that nine qubits withstand nine errors
+Il codice ripara **un** errore qualunque. Alcune coppie si riparano per fortuna, altre no. Per resistere a due errori qualunque serve un codice più grande.
+@ The code repairs **one** arbitrary error. Some pairs are repaired by luck, others are not. To withstand two arbitrary errors a larger code is needed.
+:::
+::: errore Correggere una volta sola ¦ Correcting only once
+La correzione ripara gli errori avvenuti fino a quel momento, e un secondo dopo ne arrivano altri. Le domande si ripetono di continuo, per tutto il calcolo, e bisogna farle prima che gli errori diventino due.
+@ The correction repairs the errors that have happened up to that moment, and a second later others arrive. The questions are repeated continuously, for the whole computation, and must be asked before the errors become two.
+:::
+
+# esercizi
+::: esercizio Leggere le luci ¦ Reading the lights [base]
+Le risposte sono $00\ 00\ 01$ dentro i blocchi e $00$ fra i blocchi. Quale rimedio applichi?
+@ The answers are $00\ 00\ 01$ inside the blocks and $00$ between the blocks. What remedy do you apply?
+>>> soluzione
+**Il blocco.** Il terzo, con i qubit $2,1,0$: $2$ e $1$ uguali, $1$ e $0$ diversi.
+@ **The block.** The third, with qubits $2,1,0$: $2$ and $1$ equal, $1$ and $0$ different.
+---
+**Il rimedio.** $X_0$. Nessun segno da correggere.
+@ **The remedy.** $X_0$. No sign to correct.
+:::
+::: esercizio Un segno nel terzo blocco ¦ A sign in the third block [base]
+Avviene $Z_2$. Quali luci si accendono? Quale rimedio?
+@ $Z_2$ takes place. Which lights go on? What remedy?
+>>> soluzione
+**Le luci.** Nessuna dentro i blocchi. Fra i blocchi: primo e secondo uguali, secondo e terzo diversi, cioè $01$.
+@ **The lights.** None inside the blocks. Between the blocks: first and second equal, second and third different, that is $01$.
+---
+**Il rimedio.** Una $Z$ su $2$, su $1$ o su $0$: l'effetto è lo stesso.
+@ **The remedy.** A $Z$ on $2$, on $1$ or on $0$: the effect is the same.
+:::
+::: esercizio Il conto delle dimensioni ¦ The count of dimensions [medio]
+Verifica la disuguaglianza $2(1+3n)\le2^n$ per $n=3,4,5,7$. Quante sindromi restano inutilizzate con sette qubit?
+@ Check the inequality $2(1+3n)\le2^n$ for $n=3,4,5,7$. How many syndromes are left unused with seven qubits?
+>>> soluzione
+**I casi.** $n=3$: $20>8$. $n=4$: $26>16$. $n=5$: $32=32$. $n=7$: $44<128$.
+@ **The cases.** $n=3$: $20>8$. $n=4$: $26>16$. $n=5$: $32=32$. $n=7$: $44<128$.
+---
+**Le sindromi.** Con sette qubit e un dato ci sono $\tfrac{128}2=64$ sindromi, e gli errori singoli ne usano $22$. Le altre $42$ corrispondono a coppie, uno scambio e un segno, che si riparano lo stesso.
+@ **The syndromes.** With seven qubits and one datum there are $\tfrac{128}2=64$ syndromes, and single errors use $22$. The other $42$ correspond to pairs, a flip and a sign, which are repaired all the same.
+:::
+::: esercizio Una rotazione qualunque ¦ An arbitrary rotation [medio]
+Il qubit $3$ subisce $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Scrivila come $aI+dZ$. Con quale probabilità le domande segnalano un errore?
+@ Qubit $3$ undergoes $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Write it as $aI+dZ$. With what probability do the questions signal an error?
+>>> soluzione
+**I coefficienti.** $a+d=1$ e $a-d=i$: $a=\tfrac{1+i}2$, $d=\tfrac{1-i}2$.
+@ **The coefficients.** $a+d=1$ and $a-d=i$: $a=\tfrac{1+i}2$, $d=\tfrac{1-i}2$.
+---
+**La probabilità.** $|d|^2=\tfrac12$. Metà delle volte la misura annulla $S$, metà la completa in $Z$, che si ripara. Uno spostamento di fase di un quarto di giro è sparito in ogni caso.
+@ **The probability.** $|d|^2=\tfrac12$. Half the time the measurement cancels $S$, half it completes it to $Z$, which is repaired. A phase shift of a quarter of a turn has disappeared in every case.
+:::
+::: esercizio Comandare il dato protetto ¦ Commanding the protected data [avanzato]
+Dimostra che $\bar Z=X_8X_7X_6$ e $\bar X=Z_8Z_5Z_2$ agiscono sul qubit logico come $Z$ e $X$, commutano con tutte le domande e fra loro anticommutano.
+@ Prove that $\bar Z=X_8X_7X_6$ and $\bar X=Z_8Z_5Z_2$ act on the logical qubit as $Z$ and $X$, commute with all the questions and anticommute with each other.
+>>> soluzione
+**L'azione.** $X_8X_7X_6$ vale $+1$ su $\ket{0_L}$ e $-1$ su $\ket{1_L}$: è $Z$. $Z_8Z_5Z_2$ rovescia il segno di tutti e tre i blocchi, e scambia $\ket{0_L}$ con $\ket{1_L}$: è $X$.
+@ **The action.** $X_8X_7X_6$ is $+1$ on $\ket{0_L}$ and $-1$ on $\ket{1_L}$: it is $Z$. $Z_8Z_5Z_2$ reverses the sign of all three blocks, and swaps $\ket{0_L}$ with $\ket{1_L}$: it is $X$.
+---
+**Con le domande.** $\bar Z$ incontra le $ZZ$ del primo blocco su due qubit: due segni meno, che si annullano. $\bar X$ incontra ogni domanda di sei $X$ su due qubit, uno per blocco: lo stesso.
+@ **With the questions.** $\bar Z$ meets the $ZZ$ of the first block on two qubits: two minus signs, which cancel. $\bar X$ meets each question of six $X$ on two qubits, one per block: the same.
+---
+**Fra loro.** Hanno in comune soltanto il qubit $8$: un segno meno, quindi $\bar X\bar Z=-\bar Z\bar X$. $\square$
+@ **With each other.** They share only qubit $8$: one minus sign, so $\bar X\bar Z=-\bar Z\bar X$. $\square$
+:::
+
+# domande
+::: domanda Quanti tipi di errore ¦ How many types of error
+Un qubit può essere girato di qualunque angolo, perdere energia, sparire. Quanti tipi di errore deve saper riparare un codice?
+@ A qubit can be turned by any angle, lose energy, disappear. How many types of error must a code be able to repair?
+( ) Tre, uno per ogni asse, con tre codici separati. | Riparati $X$ e $Z$, $Y$ si ripara da sola.
+@ Three, one for each axis, with three separate codes. | Once $X$ and $Z$ are repaired, $Y$ is repaired by itself.
+(x) Due, scambio e segno. | $Y$ è il loro prodotto, e tutto il resto una combinazione.
+@ Two, flip and sign. | $Y$ is their product, and all the rest a combination.
+( ) Infiniti, uno per ogni angolo. | Ogni errore è una combinazione di quattro, e la misura ne sceglie una.
+@ Infinitely many, one for each angle. | Every error is a combination of four, and the measurement chooses one.
+:::
+::: domanda Due segni nello stesso blocco ¦ Two signs in the same block
+Avvengono $Z_8$ e $Z_7$. Che cosa fa il codice?
+@ $Z_8$ and $Z_7$ take place. What does the code do?
+( ) Segnala un errore e lo ripara male. | Nessuna luce si accende: i due segni si annullano.
+@ It signals an error and repairs it badly. | No light goes on: the two signs cancel.
+(x) Non vede nulla, e il dato è intatto. | $Z_8Z_7$ è proprio una delle domande: lo stato protetto non la sente.
+@ It sees nothing, and the data is intact. | $Z_8Z_7$ is precisely one of the questions: the protected state does not feel it.
+( ) Non vede nulla, e il dato è rovinato. | Il dato è intatto, perché il segno del blocco è tornato quello di prima.
+@ It sees nothing, and the data is spoiled. | The data is intact, because the sign of the block is back to what it was.
+:::
+::: domanda Il prezzo della protezione ¦ The price of protection
+Il codice con nove qubit ha un errore finale di circa $16p^2$. Quando peggiora le cose?
+@ The code with nine qubits has a final error of about $16p^2$. When does it make things worse?
+( ) Quando $p$ è molto piccolo, perché la protezione è inutile. | Proprio lì il guadagno è più grande.
+@ When $p$ is very small, because protection is useless. | Precisely there the gain is greatest.
+( ) Mai: più qubit vuol dire più protezione. | I qubit in più sono anche bersagli in più.
+@ Never: more qubits means more protection. | The extra qubits are also extra targets.
+(x) Quando $p$ supera qualche per cento. | $16p^2$ raggiunge $p$ a $\tfrac1{16}$, e il conto completo all'$8{,}5\%$: oltre, i qubit in più portano più errori di quanti ne riparano.
+@ When $p$ exceeds a few per cent. | $16p^2$ reaches $p$ at $\tfrac1{16}$, and the full count at $8.5\%$: beyond it, the extra qubits bring more errors than they repair.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un rovescio del segno è uno scambio visto nella base $\ket+,\ket-$.
+@ A sign reversal is a flip seen in the basis $\ket+,\ket-$.
+- Ogni errore su un qubit è una combinazione di $I,X,Y,Z$, e la misura della sindrome ne lascia uno.
+@ Every error on a qubit is a combination of $I,X,Y,Z$, and the measurement of the syndrome leaves one.
+- I nove qubit di Shor riparano un errore qualunque con otto domande: sei dentro i blocchi, due fra i blocchi.
+@ Shor's nine qubits repair any one error with eight questions: six inside the blocks, two between the blocks.
+- Il numero minimo di qubit per riparare un errore qualunque è cinque.
+@ The minimum number of qubits for repairing any one error is five.
+:::
+**Prima di questa lezione**: [Tre qubit per uno](unit:correzione-degli-errori-1); [Il rumore ha una forma](unit:matrici-densita-e-canali-3).
+@ **Before this lesson**: [Three qubits for one](unit:correzione-degli-errori-1); [Noise has a shape](unit:matrici-densita-e-canali-3).
+**Dopo questa lezione**: [Le tre carte del mago](unit:correzione-degli-errori-3).
+@ **After this lesson**: [The magician's three cards](unit:correzione-degli-errori-3).
+**Per approfondire**: P. W. Shor, «Scheme for reducing decoherence in quantum computer memory», 1995; R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, «Perfect quantum error correcting code», 1996; E. Knill, R. Laflamme, «Theory of quantum error-correcting codes», 1997; N. D. Mermin, *Quantum Computer Science*, capitolo 5.
+@ **Further reading**: P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, 1995; R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, “Perfect quantum error correcting code”, 1996; E. Knill, R. Laflamme, “Theory of quantum error-correcting codes”, 1997; N. D. Mermin, *Quantum Computer Science*, chapter 5.
