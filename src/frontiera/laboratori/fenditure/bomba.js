@@ -35,7 +35,7 @@ export function apri(q) {
                 curva = Array.from({ length: 60 }, (_, k) => [k + 1, interroga(k + 1).trovato]),
                 [fx, fy] = presente ? punta(0) : punta(Math.PI / 2);
             q.conti([
-                ['rotazione a ogni giro', `${numero(90 / giri, 1)}°`],
+                ['rotazione a ogni giro', `${numero(90 / giri, 2)}°`],
                 ...(presente
                     ? [
                           ['trovato senza toccarlo', percento(trovato)],
@@ -60,7 +60,7 @@ export function apri(q) {
                     pallino({ x: fx, y: fy, r: 6 }, 'due'),
                     sv('text', { x: CX, y: CY - R - 12, class: 'tacca' }, 'libero'),
                     sv('text', { x: CX + R + 6, y: CY + 20, class: 'tacca' }, 'lato dell’oggetto'),
-                    sv('text', { x: 286, y: 42, class: 'tacca sinistra' }, 'trovato intatto, secondo i giri'),
+                    sv('text', { x: 446, y: 42, class: 'tacca destra' }, 'trovato intatto, secondo i giri'),
                     ...quote(F, [0.5, 1], v => percento(v, 0)),
                     F.spezzata(curva, 'spezzata due'),
                     ...assi(F, { segni: [1, 20, 40, 60] }),

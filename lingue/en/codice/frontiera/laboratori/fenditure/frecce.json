@@ -10,11 +10,11 @@
  "una freccia per strada": "one arrow per path",
  "tacca sinistra nome-due": null,
  "la loro somma": "their sum",
- "tacca sinistra": null,
  "probabilità, secondo la fase": "probability, against the phase",
  "spezzata due": null,
  "Le frecce sono allineate: la probabilità è la più alta possibile.": "The arrows are aligned: the probability is as high as it can be.",
  "Le frecce tornano al punto di partenza: qui non arriva nulla, anche se le strade sono tutte aperte.": "The arrows come back to the starting point: nothing arrives here, even with all the paths open.",
  "Le strade si rinforzano: insieme valgono più della somma di ciascuna.": "The paths reinforce each other: together they are worth more than the sum of each.",
- "Le strade si ostacolano: insieme valgono meno della somma di ciascuna.": "The paths hinder each other: together they are worth less than the sum of each."
+ "Le strade si ostacolano: insieme valgono meno della somma di ciascuna.": "The paths hinder each other: together they are worth less than the sum of each.",
+ "tacca destra": null
 }

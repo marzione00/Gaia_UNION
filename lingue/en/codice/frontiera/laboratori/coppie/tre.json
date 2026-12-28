@@ -24,5 +24,7 @@
  "!dispari": "odd",
  "!pari": "even",
  "!rispettata": "satisfied",
- "!smentita": "contradicted"
+ "!smentita": "contradicted",
+ "!R": "R",
+ "!V": "G"
 }

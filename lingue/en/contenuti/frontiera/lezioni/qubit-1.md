@@ -283,7 +283,7 @@ We receive a single qubit in an unknown state and measure it: $0$ comes out. Wha
 - A measurement returns a single bit and changes the state.
 :::
 
-**Before this lesson**: for bits written as vectors, [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
+**Before this lesson**: for amplitudes seen at work, [One electron at a time](unit:doppia-fenditura-e-ampiezze-1); for bits written as vectors, [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
 
 **After this lesson**: [The sphere of states](unit:qubit-2), where every state of a qubit becomes a point.
 

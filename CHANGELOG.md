@@ -1,3 +1,11 @@
+# 3.16.0: i fondamenti quantistici
+
+- Quantumbra apre il suo primo settore, «Fondamenti»: quattro stazioni nuove accanto a quella sui qubit, dalle due fenditure all'entanglement, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta. La strada è quella che N. David Mermin ha tracciato per gli informatici: prima i bit scritti come vettori, poi i qubit, e la misura come porta di un circuito.
+- Quattro laboratori nuovi, con sedici strumenti. «Strade» manda elettroni verso due fenditure uno alla volta, con le misure di un esperimento vero, mette in fila una freccia per ogni strada, chiude un braccio di un interferometro, trova un oggetto che scoppierebbe al primo contatto. «Misura» interroga un qubit solo di un registro, gira la luce con una fila di filtri, cerca la croce che distingue due stati vicini, prova a copiare uno stato e mostra che cosa esce.
+- «Grandezze» raccoglie duecento letture attorno a una media che nessuna di loro raggiunge, mette tre strumenti in fila e conta le risposte smentite, confronta due scarti con il limite di Heisenberg, spinge un qubit con un'onda alla frequenza giusta o sbagliata. «Coppie» piega quattro ampiezze in una tabella e ne misura il legame, gira due strumenti lontani, gioca contro il limite del settantacinque per cento, cerca sei colori che nessuno può scrivere in anticipo.
+- Il laboratorio dei circuiti numera i qubit da destra partendo da zero, come fanno Mermin e le etichette di Qiskit: il numero compare accanto a ogni filo, e in alto sta quello più grande. Le lezioni che lo usavano sono state riviste.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure degli esperimenti citati sono state controllate sulle fonti.
+
 # 3.15.0: reti neurali
 
 - Cogitastra è completa: il terzo e ultimo settore, «Reti neurali», ha sei stazioni, dal singolo neurone ai limiti dei modelli, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. La galassia dei dati arriva così a venti stazioni e ottanta lezioni.

@@ -112,7 +112,7 @@ export function apri(q) {
                       : `La misura del qubit ${quale} terrà un mucchio e cancellerà l’altro.`
             };
         },
-        scritta: () => `\\ket{\\psi}=${ketTeX(stato, 8)}`,
+        scritta: () => ketTeX(stato, 8),
         riparti() {
             ricomincia();
             rifaiMenu();

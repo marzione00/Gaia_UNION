@@ -48,7 +48,7 @@ export function apri(q) {
                     pallino({ x: a[0], y: a[1], r: 4 }, 'forte'),
                     sv('text', { x: 24, y: 24, class: 'tacca sinistra nome-uno' }, 'una freccia per strada'),
                     sv('text', { x: 24, y: 42, class: 'tacca sinistra nome-due' }, 'la loro somma'),
-                    sv('text', { x: 284, y: 42, class: 'tacca sinistra' }, 'probabilità, secondo la fase'),
+                    sv('text', { x: 446, y: 42, class: 'tacca destra' }, 'probabilità, secondo la fase'),
                     ...quote(F, [0.5, 1], v => percento(v, 0)),
                     F.orizzontale(senza, 'livella'),
                     F.spezzata(curva, 'spezzata due'),

@@ -283,7 +283,7 @@ Si riceve un solo qubit in uno stato sconosciuto e lo si misura: esce $0$. Che c
 - Una misura restituisce un solo bit e cambia lo stato.
 :::
 
-**Prima di questa lezione**: per i bit scritti come vettori, [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
+**Prima di questa lezione**: per le ampiezze viste all'opera, [Un elettrone alla volta](unit:doppia-fenditura-e-ampiezze-1); per i bit scritti come vettori, [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4); per i numeri complessi, [Complessi, aritmetica e polinomi](unit:math-p03); per le onde che si annullano, [Interferenza e interferometri](unit:physics-28).
 
 **Dopo questa lezione**: [La sfera degli stati](unit:qubit-2), dove ogni stato di un qubit diventa un punto.
 
