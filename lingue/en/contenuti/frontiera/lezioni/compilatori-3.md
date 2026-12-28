@@ -253,6 +253,6 @@ Why did adding a print make the computing time reappear?
 
 **Before this lesson**: [Translating a tree](unit:compilatori-2), [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
 
-**After this lesson**: [Registers, interpreters and memory](unit:compilatori-4).
+**After this lesson**: [Registers, interpreters and memory](unit:compilatori-4); for quantum circuits, [The same with fewer gates](unit:universalita-e-compilazione-3).
 
 **Further reading**: F. E. Allen, *Control Flow Analysis*, 1970; K. D. Cooper, L. Torczon, *Engineering a Compiler*, 2022.

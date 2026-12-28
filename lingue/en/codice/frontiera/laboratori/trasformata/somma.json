@@ -1,0 +1,16 @@
+{
+ "Trasformata: sommare con le fasi": "Transform: adding with phases",
+ "numero x nel registro": "number x in the register",
+ "numero b da aggiungere": "number b to add",
+ "x trasformato": "x transformed",
+ "di quanto si gira": "how much it turns",
+ "x + b trasformato": "x + b transformed",
+ "resto dopo {0}": "remainder after {0}",
+ "{0}, cioè {1}": "{0}, that is {1}",
+ "rotazioni, una per qubit": "rotations, one per qubit",
+ "Ogni qubit gira per conto suo di un angolo che dipende solo da b. La trasformata inversa legge x + b.": "Each qubit turns on its own by an angle that depends only on b. The inverse transform reads x + b.",
+ "La somma supera {0}: le lancette ricominciano da capo, e si legge il resto, {1}.": "The sum exceeds {0}: the hands start again from the beginning, and the remainder, {1}, is read.",
+ "riporti": "carries",
+ "tacca sinistra": null,
+ "!nessuno": "none"
+}

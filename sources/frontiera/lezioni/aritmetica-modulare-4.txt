@@ -297,7 +297,7 @@ Una persona è nata di mercoledì. Al compimento dei $28$ anni, senza anni secol
 :::
 **Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
 @ **Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
-**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
-@ **After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**Dopo questa lezione**: [Simmetrie che si compongono](unit:gruppi-anelli-e-campi-finiti-1), [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4). Per il modo in cui una macchina quantistica attaccherebbe RSA: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1).
+@ **After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4). For the way a quantum machine would attack RSA: [Factoring by looking for a period](unit:algoritmo-di-shor-1).
 **Per approfondire**: S. Singh, *Codici e segreti*; E. Reingold e N. Dershowitz, *Calendrical Calculations*.
 @ **Further reading**: S. Singh, *The Code Book*; E. Reingold and N. Dershowitz, *Calendrical Calculations*.

@@ -1,0 +1,22 @@
+{
+ "Registro: chi cambia sotto un CNOT": "Register: who changes under a CNOT",
+ "CNOT": null,
+ "CZ": null,
+ "Qubit 1, controllo": "Qubit 1, control",
+ "Qubit 0, bersaglio": "Qubit 0, target",
+ "Porta": "Gate",
+ "nessuno stato suo": "no state of its own",
+ "qubit 1, il controllo": "qubit 1, the control",
+ "qubit 0, il bersaglio": "qubit 0, the target",
+ "righe: qubit 1, colonne: qubit 0": "rows: qubit 1, columns: qubit 0",
+ "I due qubit sono intrecciati: dopo la porta nessuno dei due ha più uno stato suo.": "The two qubits are entangled: after the gate neither has a state of its own any more.",
+ "Sono cambiati entrambi.": "Both have changed.",
+ "È cambiato il controllo, e il bersaglio è rimasto com’era: il segno è tornato indietro.": "The control has changed, and the target has stayed as it was: the sign has come back.",
+ "È cambiato il bersaglio: la porta si comporta come dice il suo nome.": "The target has changed: the gate behaves as its name says.",
+ "Con questi due stati la porta lascia tutto com’era.": "With these two states the gate leaves everything as it was.",
+ " meno": null,
+ "tacca nome-tappa": null,
+ "tacca cifre-q": null,
+ "!prima": "before",
+ "!dopo": "after"
+}

@@ -1,7 +1,7 @@
 /** Un conto disegnato: prima i valori vanno avanti, poi le derivate tornano indietro, freccia per freccia. */
 import { numero } from '../../calcolo.js';
 import { calcola } from '../../neurali.js';
-import { freccia, sv } from '../comune.js';
+import { aParole, freccia, sv } from '../comune.js';
 
 export const titolo = 'Neuroni: le derivate tornano indietro';
 export const predefiniti = { conto: 'neurone' };
@@ -129,7 +129,7 @@ export function apri(q) {
                     : i === conti.length
                       ? 'Il risultato è pronto. La sua derivata rispetto a sé stesso vale 1: da qui si torna indietro.'
                       : i
-                        ? `Avanti: «${cambia.scritta}» riceve ${cambia.da.map(d => n(C.valore[d])).join(' e ')} e dà ${n(C.valore[cambia.nome])}.`
+                        ? `Avanti: «${cambia.scritta}» riceve ${aParole(cambia.da.map(d => n(C.valore[d])))} e dà ${n(C.valore[cambia.nome])}.`
                         : 'Prima i valori vanno avanti, da sinistra a destra. Poi le derivate tornano indietro.'
             };
         },

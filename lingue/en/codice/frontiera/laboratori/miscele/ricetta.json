@@ -1,0 +1,23 @@
+{
+ "Miscele: una ricetta, un punto": "Mixtures: one recipe, one point",
+ "quanto spesso arriva il primo": "how often the first arrives",
+ "primo stato, gradi dalla verticale": "first state, degrees from the vertical",
+ "secondo stato, gradi dalla verticale": "second state, degrees from the vertical",
+ "{0} bit": "{0} bits",
+ "lunghezza della freccia": "length of the arrow",
+ "matrice densità": "density matrix",
+ "che cosa si legge": "what is read",
+ "primo stato": "first state",
+ "secondo stato": "second state",
+ "Il punto è sul bordo: si sa tutto, e lungo la sua direzione la risposta è certa.": "The point is on the edge: everything is known, and along its direction the answer is certain.",
+ "Il punto è al centro: qualunque misura dà una risposta a caso. Altre ricette portano nello stesso posto.": "The point is at the centre: any measurement gives a random answer. Other recipes lead to the same place.",
+ "Il punto sta sul segmento, tanto più vicino a uno stato quanto più spesso quello arriva.": "The point lies on the segment, the closer to a state the more often that one arrives.",
+ "purezza": "purity",
+ "entropia": "entropy",
+ "miscela": "mixture",
+ "tacca cifre-q": null,
+ "tacca sinistra": null,
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "tacca sinistra nome-tre": null
+}

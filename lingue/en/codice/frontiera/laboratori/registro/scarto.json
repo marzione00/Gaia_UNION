@@ -1,0 +1,16 @@
+{
+ "Registro: uno scarto dimenticato": "Register: forgotten garbage",
+ "i due bit sono diversi": "the two bits are different",
+ "i due bit sono entrambi 1": "the two bits are both 1",
+ "il bit di sinistra": "the left bit",
+ "Che cosa si calcola": "What is computed",
+ "disfa lo scarto": "undo the garbage",
+ "scarto trovato acceso alla fine": "garbage found lit at the end",
+ "risposta con lo scarto disfatto": "answer with the garbage undone",
+ "Lo scarto è tornato a 0: i due ingressi rispondono come se il calcolo fosse passato in silenzio.": "The garbage is back at 0: the two inputs answer as if the computation had passed in silence.",
+ "Lo scarto ricorda qualcosa degli ingressi: una parte dell’interferenza è perduta.": "The garbage remembers something about the inputs: part of the interference is lost.",
+ "tacca cifre-q": null,
+ "barra-q uno": null,
+ "qui": null,
+ "ritocco": null
+}

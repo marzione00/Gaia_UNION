@@ -1,0 +1,22 @@
+{
+ "Officina: parole di H e T": "Workshop: words of H and T",
+ "angolo della porta voluta": "angle of the wanted gate",
+ "lettere T, al massimo": "letters T, at most",
+ "porte diverse a disposizione": "different gates available",
+ "giro che manca, con la parola migliore": "turn still missing, with the best word",
+ "errore nel caso peggiore": "error in the worst case",
+ "la parola": "the word",
+ "nessuna porta": "no gate",
+ "dove va |+⟩": "where |+⟩ goes",
+ "giro che manca, in gradi": "turn still missing, in degrees",
+ "lettere T": "letters T",
+ "Questa porta si scrive esattamente con le lettere disponibili.": "This gate is written exactly with the letters available.",
+ "Mancano meno di cinque gradi: nessuna parola è esatta, e più avanti ce n’è sempre una migliore.": "Less than five degrees are missing: no word is exact, and further on there is always a better one.",
+ "Aggiungi qualche T: le porte a disposizione raddoppiano a ogni lettera.": "Add a few T: the gates available double with every letter.",
+ "R_z\\left({0}\\right)": null,
+ "anello-giro due": null,
+ "punta-q due": null,
+ "tacca sinistra": null,
+ "spezzata uno": null,
+ "dato due": null
+}

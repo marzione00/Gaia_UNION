@@ -1,0 +1,22 @@
+{
+ "Errore": "Error",
+ "X, scambio": "X, flip",
+ "Z, segno": "Z, sign",
+ "Y, tutti e due": "Y, both",
+ "che cosa resta sul qubit protetto": "what is left on the protected qubit",
+ "rimedio": "remedy",
+ "nessuno": "none",
+ "Sindromi: nove qubit contro ogni errore": "Syndromes: nine qubits against every error",
+ "X su {0}": "X on {0}",
+ "Z su {0}": "Z on {0}",
+ "risposte dentro i blocchi": "answers inside the blocks",
+ "risposte fra i blocchi": "answers between the blocks",
+ "risposta 0": "answer 0",
+ "risposta 1": "answer 1",
+ "Tocca un qubit per colpirlo con l’errore scelto in alto.": "Touch a qubit to hit it with the error chosen above.",
+ "Un errore qualunque su un qubit solo: le otto risposte bastano per rimediare.": "Any error on a single qubit: the eight answers are enough to remedy it.",
+ "Più di un errore, e il rimedio riesce lo stesso: questi colpi cadono in domande diverse o si annullano.": "More than one error, and the remedy works all the same: these hits fall in different questions or cancel.",
+ "Il rimedio ha chiuso il danno in un errore del qubit protetto: le risposte tacciono, e il dato è cambiato.": "The remedy has sealed the damage into an error of the protected qubit: the answers are silent, and the data has changed.",
+ "tacca sinistra": null,
+ "!nulla": "nothing"
+}

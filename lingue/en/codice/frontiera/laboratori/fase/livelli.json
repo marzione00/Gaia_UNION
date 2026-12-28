@@ -1,0 +1,20 @@
+{
+ "Fase: più livelli in uno stato": "Phase: several levels in one state",
+ "qubit di controllo": "control qubits",
+ "soluzioni fra i casi": "solutions among the cases",
+ "Prepara e leggi": "Prepare and read",
+ "passo fra due letture vicine": "step between two neighbouring readings",
+ "ultima lettura": "last reading",
+ "{0} su {1}, cioè {2}": "{0} out of {1}, that is {2}",
+ "soluzioni stimate": "estimated solutions",
+ "livelli presenti": "levels present",
+ "probabilità di ogni lettura": "probability of each reading",
+ "Il passo di ricerca gira di un angolo che dipende dal numero di soluzioni: le due righe sono i due versi.": "The search step turns by an angle that depends on the number of solutions: the two lines are the two directions.",
+ "Ogni livello ha il suo gruppo di letture, alto quanto il suo peso nello stato.": "Each level has its group of readings, as high as its weight in the state.",
+ "La lettura dice circa {0} soluzioni su {1}, senza averne trovata nessuna.": "The reading says about {0} solutions out of {1}, without having found any.",
+ "Una preparazione, una lettura: è uscito uno solo dei livelli, e lo stato è rimasto quello.": "One preparation, one reading: only one of the levels came out, and the state has stayed in it.",
+ "tacca sinistra": null,
+ "limite-q vera": null,
+ "uno": null,
+ "zero": null
+}

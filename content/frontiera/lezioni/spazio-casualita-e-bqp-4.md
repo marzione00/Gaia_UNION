@@ -244,6 +244,6 @@ Perché le probabilità di una moneta non danno mai interferenza distruttiva?
 
 **Prima di questa lezione**: [La mappa delle classi](unit:spazio-casualita-e-bqp-3), [La moneta che interferisce](unit:qubit-1).
 
-**Dopo questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1).
+**Dopo questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1). Per i circuiti che sfruttano le interferenze: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1).
 
 **Per approfondire**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.

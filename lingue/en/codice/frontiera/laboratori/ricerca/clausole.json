@@ -1,0 +1,21 @@
+{
+ "Ricerca: una formula dentro la scatola": "Search: a formula inside the box",
+ "Tempi della scatola": "Times of the box",
+ "passi di ricerca": "search steps",
+ "{0} su {1}": "{0} out of {1}",
+ "qubit di servizio": "service qubits",
+ "porte della scatola": "gates of the box",
+ "profondità": "depth",
+ "probabilità di leggere una soluzione": "probability of reading a solution",
+ "La formula chiede che siano vere tutte: {0}.": "The formula asks that all be true: {0}.",
+ "Ogni clausola scrive se è vera sul proprio qubit di servizio.": "Each clause writes whether it is true on its own service qubit.",
+ "Un segno meno, soltanto se tutti i qubit di servizio sono a 1.": "A minus sign, only if all the service qubits are at 1.",
+ "Le stesse porte al contrario riportano a 0 i qubit di servizio: la scatola è pronta per un altro passo.": "The same gates in reverse bring the service qubits back to 0: the box is ready for another step.",
+ "soluzioni": "solutions",
+ "! o ": " or ",
+ "dopo": null,
+ "ritocco": null,
+ "qui": null,
+ "uno": null,
+ "zero": null
+}

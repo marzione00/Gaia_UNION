@@ -213,7 +213,7 @@ Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diver
 ---
 **Il dimezzamento.** $0{,}99^n=\tfrac12$ dà $n=\tfrac{\ln2}{-\ln0{,}99}\approx 69$.
 ---
-**La polvere.** In aria riceve miliardi di urti in un istante. Ognuno porta via pochissimo, e il prodotto è zero prima che qualunque interferenza si possa vedere. Questo processo si chiama **decoerenza**.
+**La polvere.** In aria riceve miliardi di urti in un istante. Ognuno porta via pochissimo, e il prodotto è zero prima che qualunque interferenza si possa vedere. Questo processo si chiama **decoerenza**, e da qui dipende [quanto dura un qubit](unit:matrici-densita-e-canali-4).
 :::
 
 ## Hai capito? {#domande}

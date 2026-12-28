@@ -215,3 +215,275 @@
 .lab-piano text.tacca.esito-no {
     fill: #f0a3a3;
 }
+/* giri (3.17.0) */
+.lab-piano .palla-giro {
+    fill: #0c1424;
+    stroke: #4a6088;
+    stroke-width: 1.4;
+}
+.lab-piano .cerchio-giro {
+    fill: none;
+    stroke: #263754;
+    stroke-width: 1.2;
+}
+.lab-piano .asse-giro {
+    stroke: #c6d6f2;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+}
+.lab-piano .perno-giro {
+    fill: #c6d6f2;
+}
+.lab-piano .traccia-giro {
+    fill: none;
+    stroke: var(--t-uno);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.8;
+}
+.lab-piano .traccia-giro.seconda {
+    stroke: var(--t-due);
+}
+.lab-piano .anello-giro {
+    fill: none;
+    stroke-width: 2.4;
+}
+.lab-piano .anello-giro.uno {
+    stroke: var(--t-uno);
+}
+.lab-piano .anello-giro.due {
+    stroke: var(--t-due);
+}
+/* circuiti fermi, fili delle configurazioni (3.17.0) */
+.lab-quantistica .lab-fili.fermo {
+    --v: #8ab8ff;
+}
+.lab-fili.fermo .porta {
+    cursor: default;
+}
+.lab-fili.fermo .porta text {
+    font-size: 14px;
+}
+.lab-fili.fermo .porta .angolo {
+    font-size: 9.5px;
+}
+.lab-fili.fermo .ritocco rect {
+    fill: #4d3411;
+    stroke: var(--t-due);
+}
+.lab-fili.fermo .ritocco :is(.legame, .bersaglio) {
+    stroke: var(--t-due);
+}
+.lab-fili.fermo .ritocco .controllo {
+    fill: var(--t-due);
+}
+.lab-piano .filo-c {
+    fill: none;
+    stroke: #4a6088;
+    stroke-width: 2;
+}
+.lab-piano .filo-c.scelto {
+    stroke: var(--t-due);
+    stroke-width: 4;
+}
+.lab-piano .capo-c {
+    fill: #8fa3c4;
+}
+.lab-piano .capo-c.scelto {
+    fill: var(--t-due);
+}
+.lab-piano .freccia-schema {
+    fill: none;
+    stroke: #c6d6f2;
+    stroke-width: 2;
+}
+.lab-piano text.tacca.riga-segni {
+    font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+    font-size: 18px;
+    fill: #dfe8f7;
+}
+.lab-piano text.tacca.riga-segni.spenta {
+    fill: #6d7f9f;
+}
+.lab-piano text.tacca.riga-segni.nuova:not(.spenta) {
+    fill: var(--t-due);
+}
+.lab-piano .corsa-f {
+    fill: none;
+    stroke: #6f8fc4;
+    stroke-width: 1;
+    opacity: 0.55;
+}
+.lab-piano .errore-e {
+    stroke: #eef2f8;
+    stroke-width: 2.4;
+}
+.lab-piano .errore-e.grosso {
+    stroke: var(--t-tre);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+/* algoritmi: scatole, quadranti, cifre (3.18.0) */
+.lab-piano .scatola-q {
+    fill: #14223cf2;
+    stroke: var(--t-due);
+    stroke-width: 1.8;
+}
+.lab-piano .cella-q.trovata {
+    fill: #17382c;
+    stroke: #7ee0a6;
+}
+.lab-piano .quadrante-q {
+    fill: #0c1424;
+    stroke: #3c5077;
+    stroke-width: 1.4;
+}
+.lab-piano .zero-q {
+    stroke: #8fa3c4;
+    stroke-width: 1.6;
+}
+.lab-piano .lancetta-q {
+    stroke-linecap: round;
+    stroke: var(--t-uno);
+}
+.lab-piano .lancetta-q.due {
+    stroke: var(--t-due);
+}
+.lab-piano .lancetta-q.tre {
+    stroke: var(--t-tre);
+}
+.lab-piano .lancetta-q.ombra {
+    stroke: #6d7f9f;
+}
+.lab-piano .punta-q.tre {
+    fill: var(--t-tre);
+}
+.lab-piano .punta-q.ombra {
+    fill: #6d7f9f;
+}
+.lab-piano .scelto-q {
+    fill: #1b2f55;
+}
+.lab-piano text.tacca.cifra-q {
+    font-size: 26px;
+    font-weight: 600;
+}
+.lab-piano text.tacca.cifra-q.spenta {
+    fill: #6d7f9f;
+}
+.lab-piano .limite-q.vera {
+    stroke: #c6d6f2;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+.lab-quantistica .dato.vuoto {
+    fill: #0c1424;
+    stroke: #c6d6f2;
+    stroke-width: 1.6;
+}
+
+/* miscele, macchine, codici (3.19.0) */
+.lab-quantistica .freccia-q.ombra line,
+.lab-quantistica .freccia-q.ombra path {
+    stroke: #6d7f9f;
+}
+.lab-quantistica .freccia-q.ombra path {
+    fill: #6d7f9f;
+}
+.lab-piano .ellisse-q {
+    fill: #7ee0a622;
+    stroke: var(--t-tre);
+    stroke-width: 2;
+}
+.lab-piano .lancetta-q.sottile {
+    stroke-width: 1.4;
+    opacity: 0.75;
+}
+.lab-piano .calore-q {
+    fill: #f7c06a55;
+    stroke: var(--t-due);
+}
+.lab-piano .livello-q {
+    stroke: #7f90ad;
+    stroke-width: 2;
+}
+.lab-piano .livello-q.uno {
+    stroke: var(--t-uno);
+    stroke-width: 3;
+}
+.lab-piano .raggio-blocco {
+    fill: #f7c06a1f;
+    stroke: var(--t-due);
+    stroke-dasharray: 5 4;
+}
+.lab-piano .atomo-q {
+    fill: #17233b;
+    stroke: #c6d6f2;
+    stroke-width: 2;
+}
+.lab-piano .atomo-q.dentro {
+    fill: #7a4a1c;
+    stroke: var(--t-due);
+}
+.lab-piano .fondo-q {
+    fill: #0a1222;
+}
+.lab-piano .qubit-s {
+    fill: #17233b;
+    stroke: #c6d6f2;
+    stroke-width: 1.8;
+}
+.lab-piano .qubit-s.colpito {
+    fill: #5a2331;
+    stroke: #f0a3a3;
+}
+.lab-piano text.tacca.colpo-s {
+    fill: #ffd9d9;
+    font-weight: 700;
+    font-size: 15px;
+}
+.lab-piano .anello-s {
+    fill: none;
+    stroke: var(--t-tre);
+    stroke-width: 2.6;
+}
+.lab-piano .luce-s {
+    fill: #0b1120;
+    stroke: #6d7f9f;
+    stroke-width: 1.6;
+}
+.lab-piano .luce-s.accesa {
+    fill: #ffd27a;
+    stroke: #fff1cf;
+}
+.lab-piano .blocco-s {
+    fill: #101a2e;
+    stroke: #33476b;
+}
+.lab-piano .filo-s {
+    fill: none;
+    stroke: #33476b;
+    stroke-width: 1.6;
+}
+.lab-piano .zona-s {
+    stroke: #0b1120;
+    stroke-width: 2;
+}
+.lab-piano .zona-s.uno {
+    fill: #2f5fa3;
+}
+.lab-piano .zona-s.due {
+    fill: #7a4a1c;
+}
+.lab-piano .zona-s.tre {
+    fill: #1f5a40;
+}
+.lab-piano .piastra-s {
+    fill: #24426f;
+    stroke: #0b1120;
+    stroke-width: 1.2;
+}
+.lab-piano .piastra-s.altra {
+    fill: #16213a;
+}

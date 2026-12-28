@@ -1,0 +1,281 @@
+unit: algoritmo-di-grover-2
+titolo: Una rotazione alla volta ¦ One rotation at a time
+sottotitolo: Tutta la ricerca sta in un piano, e ogni passo è lo stesso angolo ¦ The whole search lies in a plane, and every step is the same angle
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quando fermarsi ¦ When to stop
+La ricerca di Grover su $64$ casi va fermata dopo $6$ passi: a quel punto la soluzione esce il $99{,}7\%$ delle volte. Dopo $12$ passi esce meno di una volta su mille. Come si calcola il numero giusto, senza simulare lo stato intero, che per $60$ qubit non entrerebbe in nessun calcolatore?
+@ Grover's search on $64$ cases must be stopped after $6$ steps: at that point the solution comes out $99.7\%$ of the time. After $12$ steps it comes out less than once in a thousand. How is the right number computed, without simulating the whole state, which for $60$ qubits would not fit in any computer?
+:::
+Basta accorgersi che lo stato non esplora mai lo spazio enorme in cui vive. Tutte le soluzioni hanno sempre la stessa ampiezza, e così tutti gli altri casi: due numeri descrivono ogni istante della ricerca. Due numeri i cui quadrati, pesati, danno $1$ sono un punto su una circonferenza, e ogni passo sposta quel punto dello stesso angolo.
+@ It is enough to notice that the state never explores the huge space in which it lives. All the solutions always have the same amplitude, and so do all the other cases: two numbers describe every instant of the search. Two numbers whose weighted squares give $1$ are a point on a circle, and each step moves that point by the same angle.
+
+# idea
+::: idea Due specchi ¦ Two mirrors
+Fra due specchi verticali che formano un angolo di $10°$, metti una candela. L'immagine nel primo specchio, riflessa poi nel secondo, risulta girata di $20°$: il doppio dell'angolo fra gli specchi, da qualunque punto si parta. Ripetendo la coppia di riflessioni si gira ancora di $20°$, sempre nello stesso verso.
+@ Between two vertical mirrors forming an angle of $10°$, place a candle. The image in the first mirror, reflected again in the second, turns out rotated by $20°$: twice the angle between the mirrors, from whatever point one starts. Repeating the pair of reflections rotates by another $20°$, always in the same direction.
+:::
+I due tempi di un passo di ricerca sono due riflessioni. La scatola riflette rispetto alla direzione «nessuna soluzione», il ribaltamento attorno alla media riflette rispetto allo stato uniforme. Insieme sono una rotazione.
+@ The two times of a search step are two reflections. The box reflects about the direction “no solution”, the flip about the mean reflects about the uniform state. Together they are a rotation.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le immagini negli specchi si vedono tutte insieme. Lo stato è uno solo, e di volta in volta sta in una posizione.
+@ The images in the mirrors are all seen together. The state is only one, and at each time it is in one position.
+- Gli specchi stanno nello spazio ordinario. Qui il piano è immerso in uno spazio con $2^n$ dimensioni, e lo stato ne occupa due.
+@ The mirrors are in ordinary space. Here the plane is immersed in a space with $2^n$ dimensions, and the state occupies two of them.
+
+# esperimento
+Nel laboratorio la freccia è lo stato. L'asse orizzontale raccoglie i casi sbagliati, quello verticale le soluzioni. A destra la probabilità di riuscire, passo dopo passo.
+@ In the laboratory the arrow is the state. The horizontal axis collects the wrong cases, the vertical one the solutions. On the right the probability of success, step after step.
+::: previsione Quattro volte le soluzioni ¦ Four times the solutions
+Con $64$ casi e una soluzione servono $6$ passi. Se le soluzioni diventano quattro, quanti passi servono per arrivare al massimo?
+@ With $64$ cases and one solution $6$ steps are needed. If the solutions become four, how many steps are needed to reach the maximum?
+( ) Sei: la soluzione da trovare è sempre una.
+@ Six: the solution to be found is always one.
+(x) Tre.
+@ Three.
+( ) Uno e mezzo, quindi due.
+@ One and a half, hence two.
+( ) Ventiquattro.
+@ Twenty-four.
+>>> esito
+L'angolo di partenza raddoppia, perché dipende dalla radice della quota di soluzioni, e la freccia arriva in cima in metà dei passi: tre, con probabilità del $96\%$. Ricorda il numero $\sqrt{N/M}$: quadruplicare $M$ dimezza il lavoro.
+@ The starting angle doubles, because it depends on the root of the share of solutions, and the arrow reaches the top in half the steps: three, with probability $96\%$. Remember the number $\sqrt{N/M}$: quadrupling $M$ halves the work.
+:::
+::: laboratorio ricerca
+{"vista":"piano","qubit":6,"buoni":1,"passi":2}
+---
+Porta la freccia il più vicino possibile alla verticale, poi continua: dopo quanti passi torna quasi orizzontale? Aumenta le soluzioni fino a $16$ su $64$: che cosa ha di speciale quel caso? E con $32$?
+@ Bring the arrow as close as possible to the vertical, then go on: after how many steps is it almost horizontal again? Increase the solutions to $16$ out of $64$: what is special about that case? And with $32$?
+:::
+La freccia si ferma soltanto a multipli dispari dell'angolo di partenza. Può quindi saltare la verticale senza toccarla, e la probabilità massima è di solito vicina a $1$ senza raggiungerlo.
+@ The arrow stops only at odd multiples of the starting angle. It can therefore jump over the vertical without touching it, and the maximum probability is usually close to $1$ without reaching it.
+
+# formalismo
+Fra $N$ casi ce ne sono $M$ buoni. Raccogliamo le due famiglie in due stati:
+@ Among $N$ cases $M$ are good. We collect the two families in two states:
+= $$\ket B=\frac1{\sqrt M}\sum_{f(x)=1}\ket x,\qquad\ket C=\frac1{\sqrt{N-M}}\sum_{f(x)=0}\ket x.$$
+Sono perpendicolari, e lo stato uniforme è una loro combinazione, $\ket u=\sin\theta\,\ket B+\cos\theta\,\ket C$, con
+@ They are perpendicular, and the uniform state is a combination of them, $\ket u=\sin\theta\,\ket B+\cos\theta\,\ket C$, with
+= $$\sin\theta=\sqrt{\frac MN}.$$
+**La scatola** cambia segno a $\ket B$ e lascia $\ket C$: è la riflessione rispetto all'asse orizzontale, e porta un angolo $\alpha$ in $-\alpha$. **Il ribaltamento** $2\ket u\bra u-I$ è la riflessione rispetto a $\ket u$, che sta all'angolo $\theta$: porta $\beta$ in $2\theta-\beta$. Uno dopo l'altro: $\alpha\to-\alpha\to2\theta+\alpha$.
+@ **The box** changes the sign of $\ket B$ and leaves $\ket C$: it is the reflection about the horizontal axis, and takes an angle $\alpha$ to $-\alpha$. **The flip** $2\ket u\bra u-I$ is the reflection about $\ket u$, which is at the angle $\theta$: it takes $\beta$ to $2\theta-\beta$. One after the other: $\alpha\to-\alpha\to2\theta+\alpha$.
+::: lettura La freccia dopo k passi ¦ The arrow after k steps
+{{fig:frecciachesale}}
+---
+$$\ket{\psi_k}=\parte{b}{\sin\bigl((2k+1)\theta\bigr)\ket B}+\cos\bigl((2k+1)\theta\bigr)\ket C$$
+[t] $\theta$ : l'angolo di partenza: piccolo, se le soluzioni sono poche
+@ the starting angle: small, if the solutions are few
+[g] $2\theta$ : quanto gira ogni passo, sempre uguale
+@ how much each step turns, always the same
+[b] $\sin\bigl((2k+1)\theta\bigr)$ : l'ampiezza sulle soluzioni: il suo quadrato è la probabilità di riuscire
+@ the amplitude on the solutions: its square is the probability of success
+:::
+::: legge Probabilità e numero di passi ¦ Probability and number of steps
+Dopo $k$ passi la lettura è una soluzione con probabilità $P_k=\sin^2\bigl((2k+1)\theta\bigr)$, dove $\sin^2\theta=\tfrac MN$. Il massimo si raggiunge per il $k$ intero più vicino a $\tfrac\pi{4\theta}-\tfrac12$. Se $M$ è molto più piccolo di $N$, sono circa $\tfrac\pi4\sqrt{\tfrac NM}$ passi.
+@ After $k$ steps the reading is a solution with probability $P_k=\sin^2\bigl((2k+1)\theta\bigr)$, where $\sin^2\theta=\tfrac MN$. The maximum is reached for the integer $k$ closest to $\tfrac\pi{4\theta}-\tfrac12$. If $M$ is much smaller than $N$, it is about $\tfrac\pi4\sqrt{\tfrac NM}$ steps.
+:::
+La soluzione letta è una delle $M$, scelta a caso. Per averle tutte bisogna ripetere, oppure escludere dalla scatola quelle già trovate.
+@ The solution read is one of the $M$, chosen at random. To have them all one must repeat, or exclude from the box those already found.
+**Tre casi particolari.** Con $\tfrac MN=\tfrac14$ l'angolo è $30°$, e un passo porta esattamente a $90°$: la risposta è certa. Con $\tfrac MN=\tfrac12$ l'angolo è $45°$ e ogni passo salta di $90°$: la probabilità resta $\tfrac12$. Oltre la metà conviene tirare a sorte, oppure aggiungere un qubit che raddoppia $N$ con casi tutti sbagliati.
+@ **Three special cases.** With $\tfrac MN=\tfrac14$ the angle is $30°$, and one step leads exactly to $90°$: the answer is certain. With $\tfrac MN=\tfrac12$ the angle is $45°$ and every step jumps by $90°$: the probability stays $\tfrac12$. Beyond a half it is better to draw lots, or to add a qubit that doubles $N$ with all wrong cases.
+**Quanto deve essere precisa la macchina.** Con un milione di casi e una soluzione ogni passo gira di poco più di un decimo di grado. Se le porte sbagliano ogni volta di un millesimo di grado, dopo $785$ passi la freccia è fuori posto di meno di un grado, e la probabilità ne risente appena. Un qubit che perde la sua fase fa molto peggio: porta lo stato fuori dal piano, e nessun passo successivo ve lo riporta.
+@ **How precise the machine must be.** With a million cases and one solution each step turns by a little more than a tenth of a degree. If the gates err each time by a thousandth of a degree, after $785$ steps the arrow is out of place by less than a degree, and the probability is barely affected. A qubit that loses its phase does much worse: it takes the state out of the plane, and no later step brings it back.
+::: approfondimento Arrivare a cento per cento ¦ Reaching one hundred per cent
+Se si conosce $M$, l'ultimo passo si può accorciare. Al posto dei due segni meno si usano due fasi $e^{i\varphi}$ scelte in modo che la rotazione finale copra esattamente l'angolo che manca. La certezza costa al più una domanda in più. Per una singola soluzione il guadagno è minimo: già con mille casi la probabilità di sbagliare è sotto uno su mille, e i guasti della macchina pesano molto di più.
+@ If $M$ is known, the last step can be shortened. In place of the two minus signs we use two phases $e^{i\varphi}$ chosen so that the final rotation covers exactly the missing angle. Certainty costs at most one extra question. For a single solution the gain is minimal: already with a thousand cases the probability of error is below one in a thousand, and the faults of the machine weigh much more.
+:::
+
+# dimostrazione
+**Il piano è chiuso.** La scatola porta $\ket B$ in $-\ket B$ e $\ket C$ in $\ket C$. Il ribaltamento porta uno stato $\ket\psi$ in $2\braket u\psi\ket u-\ket\psi$, che è una combinazione di $\ket u$ e $\ket\psi$. Il piano di $\ket B$ e $\ket C$ contiene $\ket u$, quindi nessuno dei due tempi ne porta fuori. $\square$
+@ **The plane is closed.** The box takes $\ket B$ to $-\ket B$ and $\ket C$ to $\ket C$. The flip takes a state $\ket\psi$ to $2\braket u\psi\ket u-\ket\psi$, which is a combination of $\ket u$ and $\ket\psi$. The plane of $\ket B$ and $\ket C$ contains $\ket u$, so neither of the two times leads out of it. $\square$
+**L'angolo.** Scriviamo $\ket\psi=\sin\alpha\,\ket B+\cos\alpha\,\ket C$. Dopo la scatola l'angolo è $-\alpha$. Il ribaltamento lascia fermo $\ket u$ e cambia segno alla direzione perpendicolare: è la riflessione rispetto alla retta all'angolo $\theta$, che porta $\beta$ in $2\theta-\beta$. Con $\beta=-\alpha$ si ottiene $\alpha+2\theta$. Si parte da $\theta$, quindi dopo $k$ passi l'angolo è $(2k+1)\theta$. $\square$
+@ **The angle.** We write $\ket\psi=\sin\alpha\,\ket B+\cos\alpha\,\ket C$. After the box the angle is $-\alpha$. The flip leaves $\ket u$ still and changes the sign of the perpendicular direction: it is the reflection about the line at the angle $\theta$, which takes $\beta$ to $2\theta-\beta$. With $\beta=-\alpha$ we get $\alpha+2\theta$. We start from $\theta$, so after $k$ steps the angle is $(2k+1)\theta$. $\square$
+**La garanzia.** Fra gli angoli $(2k+1)\theta$, distanti $2\theta$ uno dall'altro, ce n'è uno che dista da $90°$ al più $\theta$. In quel punto l'ampiezza su $\ket C$ vale al più $\sin\theta$, e la probabilità di sbagliare al più $\sin^2\theta=\tfrac MN$. Con una sola soluzione si ritrova $1-\tfrac1N$. $\square$
+@ **The guarantee.** Among the angles $(2k+1)\theta$, which are $2\theta$ apart, there is one whose distance from $90°$ is at most $\theta$. At that point the amplitude on $\ket C$ is at most $\sin\theta$, and the probability of error at most $\sin^2\theta=\tfrac MN$. With a single solution we recover $1-\tfrac1N$. $\square$
+
+# esempi
+::: esempio Sessantaquattro casi ¦ Sixty-four cases
+$N=64$, $M=1$. Trova l'angolo, il numero di passi e la probabilità.
+@ $N=64$, $M=1$. Find the angle, the number of steps and the probability.
+**L'angolo.** $\sin\theta=\tfrac18$: $\theta\approx7{,}18°$.
+@ **The angle.** $\sin\theta=\tfrac18$: $\theta\approx7.18°$.
+**I passi.** $\tfrac{90°}{2\theta}-\tfrac12\approx6{,}27-0{,}5=5{,}77$: si arrotonda a $6$.
+@ **The steps.** $\tfrac{90°}{2\theta}-\tfrac12\approx6.27-0.5=5.77$: we round to $6$.
+**La probabilità.** $13\cdot7{,}18°\approx93{,}4°$, e $\sin^293{,}4°\approx0{,}997$. Con $12$ passi l'angolo è circa $179{,}5°$: la freccia è di nuovo orizzontale.
+@ **The probability.** $13\cdot7.18°\approx93.4°$, and $\sin^293.4°\approx0.997$. With $12$ steps the angle is about $179.5°$: the arrow is horizontal again.
+:::
+::: esempio Sbagliare il numero di soluzioni ¦ Getting the number of solutions wrong
+Prepari la ricerca per una soluzione su $1024$ casi, e in realtà sono quattro. Che cosa succede?
+@ You prepare the search for one solution in $1024$ cases, and in fact there are four. What happens?
+**I passi previsti.** $\tfrac\pi4\cdot32\approx25$.
+@ **The planned steps.** $\tfrac\pi4\cdot32\approx25$.
+**L'angolo vero.** $\sin\theta=\tfrac{2}{32}=\tfrac1{16}$: $\theta\approx3{,}583°$.
+@ **The true angle.** $\sin\theta=\tfrac{2}{32}=\tfrac1{16}$: $\theta\approx3.583°$.
+**Il risultato.** $51\cdot3{,}583°\approx182{,}7°$, e $\sin^2182{,}7°\approx0{,}002$. La macchina ha lavorato bene e la freccia è passata oltre, fino a terra. Con dodici passi si aveva quasi la certezza.
+@ **The result.** $51\cdot3.583°\approx182.7°$, and $\sin^2182.7°\approx0.002$. The machine worked well and the arrow went past, down to the ground. With twelve steps it was almost certain.
+:::
+::: esempio Tre soluzioni da trovare tutte ¦ Three solutions, all to be found
+Fra $4096$ casi ci sono $3$ soluzioni, e le vuoi tutte. Quante domande, escludendo di volta in volta quelle trovate?
+@ Among $4096$ cases there are $3$ solutions, and you want them all. How many questions, excluding each time those already found?
+**La prima.** $\tfrac\pi4\sqrt{4096/3}\approx29$ passi.
+@ **The first.** $\tfrac\pi4\sqrt{4096/3}\approx29$ steps.
+**La seconda e la terza.** $\tfrac\pi4\sqrt{4096/2}\approx36$ e $\tfrac\pi4\sqrt{4096}\approx50$.
+@ **The second and the third.** $\tfrac\pi4\sqrt{4096/2}\approx36$ and $\tfrac\pi4\sqrt{4096}\approx50$.
+**La lettura.** In tutto circa $115$ domande, contro le $4096$ di una ricerca ordinaria completa. L'ultima è la più cara.
+@ **The reading.** In all about $115$ questions, against the $4096$ of a complete ordinary search. The last is the most expensive.
+:::
+```python La formula contro lo stato intero ¦ The formula against the whole state
+from math import asin, pi, sin, sqrt
+
+def ⟦stato¦state⟧(N, M, k):
+    ⟦"""Segue tutte le ampiezze, passo per passo."""¦"""Follows all the amplitudes, step by step."""⟧
+    a = [1 / sqrt(N)] * N
+    for _ in range(k):
+        a = [-x if i < M else x for i, x in enumerate(a)]      # ⟦le prime M sono le soluzioni¦the first M are the solutions⟧
+        m = sum(a) / N
+        a = [2 * m - x for x in a]
+    return sum(x * x for x in a[:M])
+
+print("     N   M  ⟦passi  formula  stato intero¦steps  formula  whole state⟧")
+for N, M in ((64, 1), (64, 4), (64, 16), (1024, 1), (4096, 3), (65536, 1)):
+    ⟦angolo¦angle⟧ = asin(sqrt(M / N))
+    k = round(pi / (4 * ⟦angolo¦angle⟧) - 0.5)
+    p = sin((2 * k + 1) * ⟦angolo¦angle⟧) ** 2
+    print(f"{N:6} {M:3} {k:6}  {p:.5f}  {⟦stato¦state⟧(N, M, k):.5f}")
+
+⟦angolo¦angle⟧ = asin(2 / 32)
+print(f"⟦25 passi con 4 soluzioni invece di 1¦25 steps with 4 solutions instead of 1⟧: {sin(51 * ⟦angolo¦angle⟧) ** 2:.4f}")
+>>> uscita
+⟦     N   M  passi  formula  stato intero¦     N   M  steps  formula  whole state⟧
+    64   1      6  0.99659  0.99659
+    64   4      3  0.96132  0.96132
+    64  16      1  1.00000  1.00000
+  1024   1     25  0.99946  0.99946
+  4096   3     29  0.99932  0.99932
+ 65536   1    201  0.99999  0.99999
+⟦25 passi con 4 soluzioni invece di 1: 0.0023¦25 steps with 4 solutions instead of 1: 0.0023⟧
+```
+La formula e lo stato intero coincidono. L'ultima riga è l'esempio del numero di soluzioni sbagliato.
+@ The formula and the whole state coincide. The last line is the example of the wrong number of solutions.
+
+# errori
+::: errore Usare l'angolo fra gli stati al posto del suo doppio ¦ Using the angle between the states instead of its double
+Ogni passo gira di $2\theta$, e si parte da $\theta$. Chi divide $90°$ per $\theta$ trova il doppio dei passi, e la freccia torna a terra.
+@ Each step turns by $2\theta$, and we start from $\theta$. Whoever divides $90°$ by $\theta$ finds twice the steps, and the arrow goes back to the ground.
+:::
+::: errore Arrotondare sempre per eccesso ¦ Always rounding up
+Conta la distanza da $90°$. Con $N=8$ il valore calcolato è $1{,}67$ e due passi vanno bene; con $N=5$ è $1{,}19$, e un passo dà il $97\%$ contro il $54\%$ di due.
+@ What counts is the distance from $90°$. With $N=8$ the computed value is $1.67$ and two steps are fine; with $N=5$ it is $1.19$, and one step gives $97\%$ against the $54\%$ of two.
+:::
+::: errore Credere che più soluzioni complichino la ricerca ¦ Believing that more solutions complicate the search
+La accorciano, purché si sappia quante sono. Il guaio nasce quando il numero è diverso da quello previsto, come nel secondo esempio.
+@ They shorten it, provided one knows how many there are. The trouble arises when the number differs from the one expected, as in the second example.
+:::
+
+# esercizi
+::: esercizio Un passo esatto ¦ An exact step [base]
+Con $N=256$ quante soluzioni devono esserci perché un solo passo dia la certezza? E quale quota di soluzioni la dà con due passi?
+@ With $N=256$ how many solutions must there be for a single step to give certainty? And which share of solutions gives it with two steps?
+>>> soluzione
+**Un passo.** $3\theta=90°$, quindi $\sin^230°=\tfrac14$: $64$ soluzioni.
+@ **One step.** $3\theta=90°$, so $\sin^230°=\tfrac14$: $64$ solutions.
+---
+**Due passi.** $5\theta=90°$: $\sin^218°\approx0{,}0955$, circa il $9{,}5\%$. Su $256$ casi nessun numero intero lo realizza esattamente; con $24$ ci si va molto vicino.
+@ **Two steps.** $5\theta=90°$: $\sin^218°\approx0.0955$, about $9.5\%$. With $256$ cases no integer achieves it exactly; with $24$ we get very close.
+:::
+::: esercizio Il numero di passi ¦ The number of steps [base]
+Calcola i passi giusti per $N=10^6$ con $M=1$, $M=4$, $M=100$.
+@ Compute the right steps for $N=10^6$ with $M=1$, $M=4$, $M=100$.
+>>> soluzione
+**La formula.** $\tfrac\pi4\sqrt{N/M}$, con radici $1000$, $500$, $100$.
+@ **The formula.** $\tfrac\pi4\sqrt{N/M}$, with roots $1000$, $500$, $100$.
+---
+**I valori.** Circa $785$, $392$ e $78$, sottraendo il mezzo passo di partenza.
+@ **The values.** About $785$, $392$ and $78$, subtracting the starting half step.
+:::
+::: esercizio Metà strada due volte ¦ Halfway twice [medio]
+Per $N$ grande e una soluzione, confronta due piani: una ricerca completa di $\tfrac\pi4\sqrt N$ passi, oppure ricerche più corte che arrivano a $45°$, ripetute finché una riesce. Quale fa meno domande in media?
+@ For large $N$ and one solution, compare two plans: one complete search of $\tfrac\pi4\sqrt N$ steps, or shorter searches that reach $45°$, repeated until one succeeds. Which asks fewer questions on average?
+>>> soluzione
+**Le corte.** A $45°$ si arriva con metà dei passi, $\tfrac\pi8\sqrt N$, e la probabilità è $\tfrac12$: in media due ricerche, cioè $\tfrac\pi4\sqrt N$. È lo stesso costo.
+@ **The short ones.** We reach $45°$ with half the steps, $\tfrac\pi8\sqrt N$, and the probability is $\tfrac12$: two searches on average, that is $\tfrac\pi4\sqrt N$. It is the same cost.
+---
+**Meglio ancora.** Fermandosi all'angolo $\varphi$ il costo medio è $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, minimo per $\tan\varphi=2\varphi$, cioè $\varphi\approx66{,}8°$. Vale circa $0{,}69\sqrt N$: il $12\%$ in meno di $0{,}785\sqrt N$.
+@ **Even better.** Stopping at the angle $\varphi$ the average cost is $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, smallest for $\tan\varphi=2\varphi$, that is $\varphi\approx66.8°$. It is about $0.69\sqrt N$: $12\%$ less than $0.785\sqrt N$.
+:::
+::: esercizio Quasi tutte soluzioni ¦ Almost all solutions [medio]
+Il $90\%$ dei casi va bene. Che cosa succede con un passo di Grover? E se si aggiunge un qubit, chiamando buone soltanto le soluzioni con quel qubit a $1$?
+@ $90\%$ of the cases are fine. What happens with one Grover step? And if we add a qubit, calling good only the solutions with that qubit at $1$?
+>>> soluzione
+**Un passo.** $\sin^2\theta=0{,}9$ dà $\theta\approx71{,}6°$, e $3\theta\approx214{,}7°$: probabilità $\sin^2214{,}7°\approx0{,}32$. Si peggiora molto rispetto a zero passi.
+@ **One step.** $\sin^2\theta=0.9$ gives $\theta\approx71.6°$, and $3\theta\approx214.7°$: probability $\sin^2214.7°\approx0.32$. It is much worse than zero steps.
+---
+**Con un qubit in più.** La quota diventa $0{,}45$, l'angolo $42{,}1°$, e $3\theta\approx126{,}4°$: probabilità $0{,}65$. Il metodo diventa utilizzabile, e tirare a sorte resta migliore.
+@ **With one more qubit.** The share becomes $0.45$, the angle $42.1°$, and $3\theta\approx126.4°$: probability $0.65$. The method becomes usable, and drawing lots is still better.
+:::
+::: esercizio Il passo come matrice ¦ The step as a matrix [avanzato]
+Scrivi la matrice di $G$ nella base $\ket B,\ket C$ e verifica che è una rotazione di $2\theta$. Quali sono i suoi autovalori?
+@ Write the matrix of $G$ in the basis $\ket B,\ket C$ and check that it is a rotation by $2\theta$. What are its eigenvalues?
+>>> soluzione
+**Le due riflessioni.** La scatola è $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$. Con $s=\sin\theta$ e $c=\cos\theta$ il ribaltamento è $\begin{pmatrix}2s^2-1&2sc\\2sc&2c^2-1\end{pmatrix}=\begin{pmatrix}-\cos2\theta&\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix}$.
+@ **The two reflections.** The box is $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$. With $s=\sin\theta$ and $c=\cos\theta$ the flip is $\begin{pmatrix}2s^2-1&2sc\\2sc&2c^2-1\end{pmatrix}=\begin{pmatrix}-\cos2\theta&\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix}$.
+---
+**Il prodotto.** $G=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}$, che è una rotazione.
+@ **The product.** $G=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}$, which is a rotation.
+---
+**Gli autovalori.** $e^{\pm2i\theta}$. Chi riesce a misurare quell'angolo conosce $\theta$, e quindi **quante** sono le soluzioni, senza trovarne nessuna. È un'applicazione della [stima di fase](unit:stima-di-fase-4). $\square$
+@ **The eigenvalues.** $e^{\pm2i\theta}$. Whoever manages to measure that angle knows $\theta$, and therefore **how many** solutions there are, without finding any. It is an application of [phase estimation](unit:stima-di-fase-4). $\square$
+:::
+
+# domande
+::: domanda Il piano della ricerca ¦ The plane of the search
+Perché bastano due numeri per descrivere lo stato di $n$ qubit durante la ricerca?
+@ Why are two numbers enough to describe the state of $n$ qubits during the search?
+(x) Perché i casi della stessa famiglia hanno sempre ampiezze uguali. | Scatola e ribaltamento li trattano allo stesso modo.
+@ Because cases of the same family always have equal amplitudes. | Box and flip treat them in the same way.
+( ) Perché ci sono soltanto due qubit che cambiano. | Cambiano le ampiezze di tutte le configurazioni.
+@ Because only two qubits change. | The amplitudes of all the configurations change.
+( ) Perché gli altri numeri sono troppo piccoli per contare. | Sono piccoli, e tutti insieme portano quasi tutta la probabilità all'inizio.
+@ Because the other numbers are too small to matter. | They are small, and all together they carry almost all the probability at the start.
+:::
+::: domanda Quando la risposta è certa ¦ When the answer is certain
+In quale caso un solo passo trova una soluzione con certezza?
+@ In which case does a single step find a solution with certainty?
+( ) Quando metà dei casi sono soluzioni. | La probabilità resta $\tfrac12$.
+@ When half of the cases are solutions. | The probability stays $\tfrac12$.
+(x) Quando un quarto dei casi sono soluzioni. | Si parte da $30°$ e si arriva a $90°$.
+@ When a quarter of the cases are solutions. | We start from $30°$ and arrive at $90°$.
+( ) Quando c'è una sola soluzione. | Con una soluzione su mille un passo serve a poco.
+@ When there is only one solution. | With one solution in a thousand a step is of little use.
+:::
+::: domanda Un passo di troppo ¦ One step too many
+Per $N=10^6$ il numero giusto è $785$. Che cosa accade fermandosi a $786$?
+@ For $N=10^6$ the right number is $785$. What happens if we stop at $786$?
+( ) La probabilità torna a un milionesimo. | Per quello servono circa altri $785$ passi.
+@ The probability goes back to one millionth. | That takes about another $785$ steps.
+( ) La probabilità si dimezza. | Si dimezza dopo circa $390$ passi in più.
+@ The probability is halved. | It is halved after about $390$ more steps.
+(x) Quasi nulla: l'angolo in più è circa un decimo di grado. | Vicino al massimo il seno cambia pochissimo.
+@ Almost nothing: the extra angle is about a tenth of a degree. | Near the maximum the sine changes very little.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lo stato resta in un piano, con gli assi «soluzioni» e «il resto».
+@ The state stays in a plane, with axes “solutions” and “the rest”.
+- Si parte dall'angolo $\theta$, con $\sin^2\theta=\tfrac MN$, e ogni passo aggiunge $2\theta$.
+@ We start from the angle $\theta$, with $\sin^2\theta=\tfrac MN$, and each step adds $2\theta$.
+- $P_k=\sin^2\bigl((2k+1)\theta\bigr)$, con il massimo dopo circa $\tfrac\pi4\sqrt{N/M}$ passi.
+@ $P_k=\sin^2\bigl((2k+1)\theta\bigr)$, with the maximum after about $\tfrac\pi4\sqrt{N/M}$ steps.
+- Con un quarto di soluzioni un passo basta; con metà la ricerca è inutile.
+@ With a quarter of solutions one step is enough; with half the search is useless.
+:::
+**Prima di questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1); [Un asse e un angolo](unit:porte-a-un-qubit-2).
+@ **Before this lesson**: [Searching without clues](unit:algoritmo-di-grover-1); [An axis and an angle](unit:porte-a-un-qubit-2).
+**Dopo questa lezione**: [Costruire la scatola](unit:algoritmo-di-grover-3).
+@ **After this lesson**: [Building the box](unit:algoritmo-di-grover-3).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 4.2 e 4.4; M. Boyer, G. Brassard, P. Høyer, A. Tapp, «Tight bounds on quantum searching», 1998.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 4.2 and 4.4; M. Boyer, G. Brassard, P. Høyer, A. Tapp, “Tight bounds on quantum searching”, 1998.

@@ -506,4 +506,48 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | accordo preso prima | agreement made beforehand |
 | scappatoia | loophole |
 | base computazionale | computational basis |
+| giro, asse, un quarto di giro | turn, axis, a quarter of a turn |
+| radice di NOT | square root of NOT |
+| colpo, impulso | pulse |
+| configurazione | configuration |
+| rinculo della fase | recoil of the phase (phase kickback) |
+| scarto, qubit di servizio | garbage, service qubit (ancilla) |
+| calcolare, copiare, disfare | compute, copy, undo |
+| lettera, parola | letter, word |
+| smontare, pezzo | take apart, piece |
+| scavalcare | pass (commute) |
+| instradare, scambio | route, swap |
+| profondità | depth |
+| riga, stabilizzare | row, stabilise |
+| stato magico | magic state |
+| esecuzione, conteggio | run (shot), count |
+| scarto tipico, scarti | typical deviation, deviations |
+| coppia intatta, guasto | intact pair, fault |
+| scatola, domanda | box (oracle), question (query) |
+| costante, divisa a metà | constant, split in half (balanced) |
+| segreto, periodo nascosto | secret, hidden period |
+| ribaltamento attorno alla media | flip about the mean |
+| clausola, soluzione | clause, solution |
+| conviene, pareggio | pays, break-even |
+| ritmo, pettine, picco | rhythm, comb, peak |
+| lancetta, giro | hand, turn |
+| spostamento | shift |
+| stima di fase | phase estimation |
+| lettura, qubit di controllo | reading, control qubit |
+| frazione continua, ridotta | continued fraction, convergent |
 | correzione degli errori, sindrome | error correction, syndrome |
+| miscela, ricetta | mixture, recipe |
+| matrice densità, purezza | density matrix, purity |
+| metà di una coppia, dimenticare | half of a pair, forget (partial trace) |
+| rumore, scambio, segno, perdita, caduta | noise, flip, sign, loss, decay |
+| tempo dell'energia, tempo del segno | time of the energy (T₁), time of the sign (T₂) |
+| eco, ventaglio | echo, fan |
+| salto, calore | jump, heat |
+| giunzione, anarmonia, fuga | junction, anharmonicity, escape (leakage) |
+| blocco, livello gigante | blockade, giant (Rydberg) level |
+| errori attesi, esecuzione pulita | expected errors, clean run |
+| domanda, luce, sindrome, rimedio | question (check), light, syndrome, remedy |
+| qubit logico, qubit fisico | logical qubit, physical qubit |
+| distanza, soglia | distance, threshold |
+| superficie, fila, bordo, decodificatore | surface, chain, edge, decoder |
+| porta trasversale | transversal gate |

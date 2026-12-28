@@ -18,7 +18,7 @@ import {
 } from '../circuiti.js';
 import { proietta } from '../bloch.js';
 import { cx, faseTeX, matriceTeX, numero } from '../calcolo.js';
-import { el, sv, formula, pulsante, scelta, cornice, passi } from './comune.js';
+import { aParole, el, sv, formula, pulsante, scelta, cornice, passi } from './comune.js';
 
 export const CIRCUITI = {
     vuoto: ['Da costruire', 2, ''],
@@ -45,7 +45,7 @@ const TAVOLA = ['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'RX', 'RY', 'RZ', 'SWAP'],
         ['-pi/4', -Math.PI / 4],
         ['-pi/2', -Math.PI / 2]
     ];
-const NOMI = { RX: 'Rx', RY: 'Ry', RZ: 'Rz', SWAP: '×', Sdg: 'S†', Tdg: 'T†' },
+const NOMI = { SX: '√X', SXdg: '√X†', RX: 'Rx', RY: 'Ry', RZ: 'Rz', SWAP: '×', Sdg: 'S†', Tdg: 'T†' },
     colore = f => `hsl(${((f / Math.PI) * 180 + 570) % 360} 82% 70%)`;
 const pigreco = a => (faseTeX(a) || numero(a)).replace('\\pi', 'π').replace('-', '−');
 
@@ -404,7 +404,7 @@ export function crea(
             t =
                 i === 0
                     ? `Stato iniziale: ${s.n === 1 ? 'il qubit è in |0⟩' : `tutti i ${s.n} qubit sono in |0⟩`}.`
-                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${g.con.join(' e ')}` : ''} sul qubit ${g.su.join(' e ')}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
+                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${aParole(g.con)}` : ''} sul qubit ${aParole(g.su)}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
         nota.className = 'lab-esito';
         nota.textContent = t;
         L.di(t);

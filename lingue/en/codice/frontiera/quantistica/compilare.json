@@ -1,0 +1,17 @@
+{
+ "HT": null,
+ "SHT": null,
+ "CSX 1 0; CNOT 2 1; CSXdg 1 0; CNOT 2 1; CSX 2 0": null,
+ "H 0; CNOT 1 0; Tdg 0; CNOT 2 0; T 0; CNOT 1 0; Tdg 0; CNOT 2 0; T 1; T 0; H 0; CNOT 2 1; T 2; Tdg 1; CNOT 2 1": null,
+ "RY(pi/4) 0; CNOT 1 0; RY(pi/4) 0; CNOT 2 0; RY(-pi/4) 0; CNOT 1 0; RY(-pi/4) 0": null,
+ "Tdg": null,
+ "Sdg": null,
+ "SXdg": null,
+ "SX": null,
+ "RX": null,
+ "RY": null,
+ "RZ": null,
+ "SWAP": null,
+ "vicine": null,
+ "scambio": null
+}

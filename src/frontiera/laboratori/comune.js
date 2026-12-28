@@ -278,6 +278,8 @@ export function cornice(radice, titolo, classe) {
         }
     };
 }
+/** Un elenco detto a parole: «a», «a e b», «a, b e c». */
+export const aParole = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l.join(''));
 /** Una freccia nel disegno, dalla coda alla punta, con la testa proporzionata. */
 export function freccia(x1, y1, x2, y2, { classe = '', testa = 9 } = {}) {
     const d = Math.hypot(x2 - x1, y2 - y1);

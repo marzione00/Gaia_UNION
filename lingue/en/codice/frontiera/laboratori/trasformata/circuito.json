@@ -1,0 +1,22 @@
+{
+ "Trasformata: il circuito, una porta alla volta": "Transform: the circuit, one gate at a time",
+ "Porte eseguite": "Gates run",
+ "numero x nel registro": "number x in the register",
+ "{0}, cioè {1}": "{0}, that is {1}",
+ "controlli tenuti, a distanza minore di": "controls kept, at distance smaller than",
+ "porte H": "H gates",
+ "rotazioni controllate": "controlled rotations",
+ "scambi alla fine": "swaps at the end",
+ "errore del taglio, al più": "error of the cut, at most",
+ "Il registro contiene un numero: ogni qubit vale 0 o 1, e nessuna lancetta gira.": "The register contains a number: each qubit is 0 or 1, and no hand turns.",
+ "Una H porta il qubit {0} sull’equatore: la sua lancetta segna 0 o mezzo giro.": "An H takes qubit {0} to the equator: its hand shows 0 or half a turn.",
+ "Il qubit {0} vale 1, e aggiunge {1} di giro al qubit {2}.": "Qubit {0} is 1, and adds {1} of a turn to qubit {2}.",
+ "Il qubit {0} vale 0: la lancetta del qubit {1} resta dov’è.": "Qubit {0} is 0: the hand of qubit {1} stays where it is.",
+ "Le lancette erano nell’ordine opposto: gli scambi le mettono a posto.": "The hands were in the opposite order: the swaps put them in place.",
+ "tacca cifre-q {0}": null,
+ "qui": null,
+ "dopo": null,
+ "due": null,
+ "uno": null,
+ "destra": null
+}

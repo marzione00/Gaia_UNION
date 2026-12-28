@@ -109,7 +109,7 @@ Three means $10$, $10$, $12$ with $\sigma=3$ are foreseen. How many data per gro
 **The calculation.** $\tfrac{9+1.33\,n}9=5$ gives $n=27$. With ten per group we expect $F\approx 2.5$, below the threshold: the experiment would very probably be inconclusive.
 :::
 
-The program writes the table of the plants and then tests the threshold in three worlds without differences: equal variances, different variances with equal groups, different variances with groups of different size.
+The program writes the table of the plants and then tests the threshold $3.35$ in three worlds without differences: equal variances, different variances with equal groups, different variances with groups of different size.
 
 ```python When to trust the threshold
 import random

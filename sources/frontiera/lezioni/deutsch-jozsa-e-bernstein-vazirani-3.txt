@@ -1,0 +1,288 @@
+unit: deutsch-jozsa-e-bernstein-vazirani-3
+titolo: Un segreto in un colpo solo ¦ A secret at one stroke
+sottotitolo: Il problema di Bernstein e Vazirani, e perché visto da un'altra base è quasi ovvio ¦ The problem of Bernstein and Vazirani, and why seen from another basis it is almost obvious
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La cassaforte che risponde pari o dispari ¦ The safe that answers even or odd
+Una cassaforte contiene un numero segreto $a$ di $n$ bit. Le si può mostrare un numero $x$, e lei risponde con un bit solo: quanti dei posti accesi in $x$ sono accesi anche in $a$, pari o dispari? Quante domande servono per conoscere $a$?
+@ A safe contains a secret number $a$ of $n$ bits. You can show it a number $x$, and it answers with a single bit: how many of the places that are on in $x$ are on in $a$ too, even or odd? How many questions are needed to know $a$?
+:::
+Con una macchina ordinaria ne servono $n$. Si accende un posto alla volta, e ogni risposta dà un bit del segreto. Farne meno è impossibile: ogni risposta è un bit, e con $n-1$ bit di risposte si distinguono al più $2^{n-1}$ segreti, la metà di quelli possibili. Eppure, una macchina quantistica legge $a$ per intero dopo una sola domanda, con certezza.
+@ With an ordinary machine $n$ are needed. We switch on one place at a time, and each answer gives one bit of the secret. Fewer is impossible: each answer is a bit, and with $n-1$ bits of answers at most $2^{n-1}$ secrets can be told apart, half of the possible ones. And yet a quantum machine reads the whole of $a$ after a single question, with certainty.
+La spiegazione usuale parla di tutti gli $x$ interrogati insieme. Ne esiste una seconda, molto più semplice, che N. David Mermin ha messo in evidenza: guardato dalla base giusta, il circuito copia il segreto sui fili di ingresso.
+@ The usual explanation speaks of all the $x$ questioned together. There is a second one, much simpler, that N. David Mermin has highlighted: seen from the right basis, the circuit copies the secret onto the input wires.
+
+# idea
+::: idea Interruttori collegati al contrario ¦ Switches wired backwards
+In un corridoio ci sono $n$ interruttori e una lampada. Alcuni interruttori la comandano, altri sono finti. Per scoprire quali siano quelli veri li provi uno alla volta. Ora immagina di poter invertire il verso dei collegamenti: la lampada comanda gli interruttori. L'accendi, e tutti quelli veri scattano nello stesso istante.
+@ In a corridor there are $n$ switches and a lamp. Some switches control it, others are fake. To find out which are the real ones you try them one at a time. Now imagine being able to reverse the direction of the wiring: the lamp controls the switches. You turn it on, and all the real ones click at the same instant.
+:::
+La scatola che calcola la parità è fatta di CNOT, uno per ogni bit acceso del segreto, tutti con lo stesso bersaglio. Quattro porte $H$ [scambiano controllo e bersaglio](unit:porte-a-piu-qubit-2) di un CNOT: sono le $H$ a girare i collegamenti.
+@ The box that computes the parity is made of CNOT gates, one for each bit of the secret that is on, all with the same target. Four $H$ gates [swap control and target](unit:porte-a-piu-qubit-2) of a CNOT: it is the $H$ that turn the wiring around.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I collegamenti di un corridoio hanno un verso e basta. Un CNOT funziona nei due versi, a seconda della base in cui si guarda.
+@ The wiring of a corridor has one direction only. A CNOT works both ways, depending on the basis from which we look.
+- Aprire il muro e vedere i fili risolverebbe tutto. Qui la scatola resta chiusa: il ragionamento sui CNOT serve a capire, e il metodo vale anche se dentro c'è altro.
+@ Opening the wall and seeing the wires would solve everything. Here the box stays closed: the reasoning about CNOT gates serves to understand, and the method works even if there is something else inside.
+
+# esperimento
+Il laboratorio tiene un segreto di quattro bit. A sinistra si fanno le domande ordinarie, scegliendo $x$ e guardando la risposta: l'elenco dei segreti ancora possibili si accorcia. Poi si chiede una volta con la macchina quantistica.
+@ The laboratory keeps a secret of four bits. On the left the ordinary questions are asked, choosing $x$ and looking at the answer: the list of secrets still possible gets shorter. Then we ask once with the quantum machine.
+::: previsione Dimezzare ogni volta ¦ Halving each time
+I segreti possibili sono $16$. Con domande ordinarie ben scelte, quanti ne restano dopo tre risposte?
+@ The possible secrets are $16$. With well-chosen ordinary questions, how many are left after three answers?
+( ) Nessuno, con un po' di fortuna.
+@ None, with a little luck.
+( ) Uno, se si scelgono bene gli $x$.
+@ One, if the $x$ are chosen well.
+(x) Due, comunque si scelga.
+@ Two, whatever the choice.
+( ) Dipende dal segreto.
+@ It depends on the secret.
+>>> esito
+Ogni domanda utile divide i candidati in due gruppi uguali: $16\to8\to4\to2$. Una domanda già coperta dalle precedenti ne scarta zero. Per arrivare a uno servono quattro domande, qualunque sia il segreto.
+@ Each useful question divides the candidates into two equal groups: $16\to8\to4\to2$. A question already covered by the previous ones discards none. To get down to one, four questions are needed, whatever the secret.
+:::
+::: laboratorio oracolo
+{"vista":"segreto","segreto":11,"domanda":1,"aperta":false,"rovescia":false}
+---
+Trova il segreto con le domande ordinarie, scegliendo $x$ con più bit accesi: funziona altrettanto bene? Poi apri la scatola e gira i CNOT: su quali fili finisce il bersaglio? Confronta quei fili con il segreto.
+@ Find the secret with the ordinary questions, choosing $x$ with several bits on: does it work just as well? Then open the box and turn the CNOTs around: on which wires does the target end up? Compare those wires with the secret.
+:::
+Con i CNOT girati la scatola smette di «calcolare». Parte dall'uscita, che vale $1$, e accende un ingresso per ogni bit del segreto. La copia avviene in un passaggio.
+@ With the CNOT gates turned around the box stops “computing”. It starts from the output, which is $1$, and switches on one input for each bit of the secret. The copy happens in one pass.
+
+# formalismo
+La funzione è $f(x)=a\cdot x$, la parità dei bit che $a$ e $x$ hanno in comune, [definita nella lezione precedente](unit:deutsch-jozsa-e-bernstein-vazirani-2).
+@ The function is $f(x)=a\cdot x$, the parity of the bits that $a$ and $x$ share, [defined in the previous lesson](unit:deutsch-jozsa-e-bernstein-vazirani-2).
+**Prima spiegazione: le ampiezze.** Dopo le $H$ e la scatola i segni sono $(-1)^{a\cdot x}$. Sono esattamente quelli che $H^{\otimes n}$ produce partendo da $\ket a$. Poiché ogni $H$ disfa sé stessa, le ultime $H$ riportano a $\ket a$:
+@ **First explanation: the amplitudes.** After the $H$ gates and the box the signs are $(-1)^{a\cdot x}$. They are exactly those that $H^{\otimes n}$ produces starting from $\ket a$. Since every $H$ undoes itself, the last $H$ gates lead back to $\ket a$:
+= $$\ket{0\cdots0}\;\xrightarrow{H^{\otimes n}}\;\frac1{\sqrt{2^n}}\sum_x\ket x\;\xrightarrow{\;U_f\;}\;\frac1{\sqrt{2^n}}\sum_x(-1)^{a\cdot x}\ket x\;\xrightarrow{H^{\otimes n}}\;\ket a.$$
+**Seconda spiegazione: i CNOT.** La scatola si può costruire con un CNOT dal qubit $k$ all'uscita per ogni posto $k$ in cui $a_k=1$. L'intero circuito mette una $H$ su ogni filo prima e dopo.
+@ **Second explanation: the CNOT gates.** The box can be built with one CNOT from qubit $k$ to the output for every place $k$ where $a_k=1$. The whole circuit puts an $H$ on every wire before and after.
+::: lettura I collegamenti si girano ¦ The wiring turns around
+{{fig:segretocopiato}}
+---
+$$\parte{h}{H^{\otimes(n+1)}}\;\parte{c}{\Bigl(\prod_{k:\,a_k=1}\mathrm{CNOT}_{k,\,u}\Bigr)}\;\parte{h}{H^{\otimes(n+1)}}=\parte{r}{\prod_{k:\,a_k=1}\mathrm{CNOT}_{u,\,k}}$$
+[h] $H^{\otimes(n+1)}$ : una $H$ per ogni filo, uscita compresa
+@ one $H$ for every wire, output included
+[c] $\mathrm{CNOT}_{k,\,u}$ : il qubit $k$ comanda, l'uscita $u$ riceve
+@ qubit $k$ controls, the output $u$ receives
+[r] $\mathrm{CNOT}_{u,\,k}$ : comanda l'uscita: se vale $1$, si accendono i fili $k$ con $a_k=1$
+@ the output controls: if it is $1$, the wires $k$ with $a_k=1$ switch on
+:::
+::: legge L'algoritmo di Bernstein e Vazirani ¦ The algorithm of Bernstein and Vazirani
+Se $f(x)=a\cdot x$, il circuito $H^{\otimes n}$, $U_f$ con l'uscita in $\ket-$, $H^{\otimes n}$ dà $a$ con certezza, con una sola domanda. Una macchina ordinaria ne deve fare $n$.
+@ If $f(x)=a\cdot x$, the circuit $H^{\otimes n}$, $U_f$ with the output in $\ket-$, $H^{\otimes n}$ gives $a$ with certainty, with a single question. An ordinary machine must ask $n$.
+:::
+Le due spiegazioni parlano dello stesso circuito. La prima fa pensare a $2^n$ calcoli simultanei, la seconda a $n$ interruttori che scattano. Nessuna delle due è più vera; la seconda ha il merito di ricordare che la porta era lineare e semplice fin dall'inizio.
+@ The two explanations speak of the same circuit. The first suggests $2^n$ simultaneous computations, the second $n$ switches that click. Neither is truer; the second has the merit of recalling that the gate was linear and simple from the start.
+**Una costante in più.** Se $f(x)=a\cdot x\oplus b$, il bit $b$ aggiunge un segno comune. La lettura è ancora $a$, e $b$ resta sconosciuto. Con una domanda ordinaria in $x=0$ si trova anche quello.
+@ **An extra constant.** If $f(x)=a\cdot x\oplus b$, the bit $b$ adds a common sign. The reading is still $a$, and $b$ stays unknown. With one ordinary question at $x=0$ we find that too.
+::: approfondimento Imparare con risposte sbagliate ¦ Learning with wrong answers
+Se la cassaforte sbaglia ogni tanto, il problema ordinario diventa durissimo: ricostruire $a$ da parità di domande casuali, alcune false, è alla base di cifrari pensati per resistere anche alle macchine quantistiche. Chi può invece interrogare la scatola in sovrapposizione se la cava ancora con poche domande, perché gli errori lasciano comunque su $\ket a$ un'ampiezza grande. La differenza sta nel **modo di accesso**: una raccolta di risposte già scritte su carta non si può interrogare in sovrapposizione.
+@ If the safe errs now and then, the ordinary problem becomes very hard: rebuilding $a$ from parities of random questions, some of them false, is the basis of ciphers designed to resist quantum machines too. Whoever can question the box in superposition, on the other hand, still manages with few questions, because the errors leave a large amplitude on $\ket a$ anyway. The difference lies in the **mode of access**: a collection of answers already written on paper cannot be questioned in superposition.
+:::
+
+# dimostrazione
+**Il segreto dalle ampiezze.** L'ampiezza finale di $\ket y$ è $2^{-n}\sum_x(-1)^{a\cdot x}(-1)^{x\cdot y}=2^{-n}\sum_x(-1)^{x\cdot(a\oplus y)}$. Se $y=a$ l'esponente è sempre $0$ e la media vale $1$. Se $y\neq a$ c'è un posto $k$ in cui $a\oplus y$ ha un $1$. Gli $x$ si dividono in coppie che differiscono soltanto in quel posto, e ogni coppia ha segni opposti: la somma è $0$. $\square$
+@ **The secret from the amplitudes.** The final amplitude of $\ket y$ is $2^{-n}\sum_x(-1)^{a\cdot x}(-1)^{x\cdot y}=2^{-n}\sum_x(-1)^{x\cdot(a\oplus y)}$. If $y=a$ the exponent is always $0$ and the average is $1$. If $y\neq a$ there is a place $k$ where $a\oplus y$ has a $1$. The $x$ divide into pairs that differ only in that place, and each pair has opposite signs: the sum is $0$. $\square$
+**Il segreto dai CNOT.** Fra due CNOT consecutivi si possono inserire due $H$ su ogni filo, che si annullano. Ogni CNOT resta così chiuso fra quattro $H$ e si rovescia. I fili che un CNOT non tocca hanno coppie di $H$ che spariscono. Alla fine restano $\mathrm{CNOT}_{u,k}$ per i posti accesi di $a$. L'uscita era partita da $\ket1$, e quindi ciascuno di loro scatta: gli ingressi passano da $\ket{0\cdots0}$ a $\ket a$. $\square$
+@ **The secret from the CNOT gates.** Between two consecutive CNOT gates we can insert two $H$ on every wire, which cancel. Each CNOT is thus enclosed by four $H$ and is reversed. The wires a CNOT does not touch have pairs of $H$ that vanish. In the end $\mathrm{CNOT}_{u,k}$ is left for the places of $a$ that are on. The output had started from $\ket1$, and so each of them clicks: the inputs go from $\ket{0\cdots0}$ to $\ket a$. $\square$
+**Il limite ordinario.** Un metodo che fa $k$ domande e poi risponde dipende soltanto dalle $k$ risposte. Le successioni di $k$ bit sono $2^k$, quindi i segreti che il metodo può dichiarare sono al più $2^k$. Per averne $2^n$ serve $k\ge n$. Con le scelte casuali e un segreto scelto a caso, $k$ domande indovinano con probabilità al più $2^{k-n}$. $\square$
+@ **The ordinary limit.** A method that asks $k$ questions and then answers depends only on the $k$ answers. The sequences of $k$ bits are $2^k$, so the secrets the method can declare are at most $2^k$. To have $2^n$ of them we need $k\ge n$. With random choices and a secret chosen at random, $k$ questions guess with probability at most $2^{k-n}$. $\square$
+
+# esempi
+::: esempio Tre bit a mano ¦ Three bits by hand
+Il segreto è $a=110$. Scrivi i segni dopo la scatola e controlla l'ampiezza di $\ket{110}$ e di $\ket{100}$.
+@ The secret is $a=110$. Write the signs after the box and check the amplitudes of $\ket{110}$ and $\ket{100}$.
+**I segni.** $a\cdot x=x_2\oplus x_1$: meno per $010,011,100,101$, più per $000,001,110,111$.
+@ **The signs.** $a\cdot x=x_2\oplus x_1$: minus for $010,011,100,101$, plus for $000,001,110,111$.
+**Verso $110$.** I segni aggiunti dalle ultime $H$ sono gli stessi: ogni prodotto vale $+1$, e la media è $1$.
+@ **Towards $110$.** The signs added by the last $H$ are the same: every product is $+1$, and the average is $1$.
+**Verso $100$.** Le ultime $H$ cambiano segno agli $x$ con $x_2=1$. I prodotti sono $+,+,-,-,+,+,-,-$: media $0$.
+@ **Towards $100$.** The last $H$ change the sign of the $x$ with $x_2=1$. The products are $+,+,-,-,+,+,-,-$: average $0$.
+:::
+::: esempio Domande ordinarie qualunque ¦ Any ordinary questions
+Per un segreto di tre bit hai le risposte $f(110)=1$, $f(011)=1$, $f(111)=0$. Quanto vale $a$?
+@ For a secret of three bits you have the answers $f(110)=1$, $f(011)=1$, $f(111)=0$. What is $a$?
+**Le equazioni.** $a_2\oplus a_1=1$, $a_1\oplus a_0=1$, $a_2\oplus a_1\oplus a_0=0$.
+@ **The equations.** $a_2\oplus a_1=1$, $a_1\oplus a_0=1$, $a_2\oplus a_1\oplus a_0=0$.
+**La soluzione.** Dalla prima e dalla terza $a_0=1$; dalla seconda $a_1=0$; dalla prima $a_2=1$. Il segreto è $101$.
+@ **The solution.** From the first and the third $a_0=1$; from the second $a_1=0$; from the first $a_2=1$. The secret is $101$.
+**La lettura.** Conta che le domande siano indipendenti, cioè che nessuna sia la somma senza riporto delle altre. È il solito [sistema lineare](unit:sistemi-lineari-3), con due sole cifre.
+@ **The reading.** What matters is that the questions are independent, that is that none is the sum without carry of the others. It is the usual [linear system](unit:sistemi-lineari-3), with only two digits.
+:::
+::: esempio Quanto è grande il circuito ¦ How big the circuit is
+Un segreto di $100$ bit ha $50$ posti accesi. Quante porte ha il circuito quantistico? E quante ne servono, in tutto, a chi fa le domande ordinarie con la stessa scatola?
+@ A secret of $100$ bits has $50$ places on. How many gates does the quantum circuit have? And how many are needed, in all, by someone asking ordinary questions with the same box?
+**Quantistico.** $101$ porte $H$ prima, $100$ dopo, una $X$, $50$ CNOT: $252$ porte.
+@ **Quantum.** $101$ gates $H$ before, $100$ after, one $X$, $50$ CNOT: $252$ gates.
+**Ordinario.** Cento esecuzioni della scatola: $5000$ CNOT, più le $X$ che preparano gli ingressi.
+@ **Ordinary.** A hundred runs of the box: $5000$ CNOT, plus the $X$ that prepare the inputs.
+**La lettura.** Il guadagno è un fattore $n$ sul numero di domande. È reale e resta modesto: un calcolatore ordinario fa cinquemila operazioni in pochi milionesimi di secondo.
+@ **The reading.** The gain is a factor $n$ in the number of questions. It is real and stays modest: an ordinary computer does five thousand operations in a few millionths of a second.
+:::
+```qsharp Il segreto, letto una volta ¦ The secret, read once
+import Std.Measurement.*;
+
+operation ⟦Scatola(segreto¦Box(secret⟧ : Result[], ⟦ingressi¦inputs⟧ : Qubit[], ⟦uscita¦output⟧ : Qubit) : Unit {
+    for k in 0..Length(⟦segreto¦secret⟧) - 1 {
+        if ⟦segreto¦secret⟧[k] == One { CNOT(⟦ingressi[k], uscita¦inputs[k], output⟧); }
+    }
+}
+
+operation ⟦Leggi(segreto¦Read(secret⟧ : Result[]) : Result[] {
+    use ⟦ingressi¦inputs⟧ = Qubit[Length(⟦segreto¦secret⟧)];
+    use ⟦uscita¦output⟧ = Qubit();
+    X(⟦uscita¦output⟧);
+    H(⟦uscita¦output⟧);
+    for q in ⟦ingressi¦inputs⟧ { H(q); }
+    ⟦Scatola(segreto, ingressi, uscita¦Box(secret, inputs, output⟧);     // ⟦una sola domanda¦a single question⟧
+    for q in ⟦ingressi¦inputs⟧ { H(q); }
+    Reset(⟦uscita¦output⟧);
+    return MResetEachZ(⟦ingressi¦inputs⟧);
+}
+
+operation Main() : Unit {
+    let ⟦segreti¦secrets⟧ = [[One, Zero, One, One], [Zero, Zero, Zero, One], [One, One, One, One, Zero, One, Zero, One]];
+    for ⟦s¦s⟧ in ⟦segreti¦secrets⟧ {
+        let ⟦letto¦read⟧ = ⟦Leggi¦Read⟧(s);
+        Message($"⟦letto¦read⟧ {⟦letto¦read⟧}  ⟦giusto¦right⟧: {⟦letto¦read⟧ == s}");
+    }
+}
+>>> uscita
+⟦letto [One, Zero, One, One]  giusto: true¦read [One, Zero, One, One]  right: true⟧
+⟦letto [Zero, Zero, Zero, One]  giusto: true¦read [Zero, Zero, Zero, One]  right: true⟧
+⟦letto [One, One, One, One, Zero, One, Zero, One]  giusto: true¦read [One, One, One, One, Zero, One, Zero, One]  right: true⟧
+```
+La scatola riceve il segreto e gli altri passi no: il programma `Leggi` lo ritrova con una chiamata, per quattro bit e per otto.
+@ The box receives the secret and the other steps do not: the program `Read` finds it again with one call, for four bits and for eight.
+
+# errori
+::: errore Dimenticare le H sull'uscita ¦ Forgetting the H on the output
+Con l'uscita in $\ket1$ la scatola intreccia ingressi e uscita. Dopo le ultime $H$ si legge $a$ metà delle volte, e $0\cdots0$ l'altra metà. Il programma sembra guasto a intermittenza, e la causa è una porta mancante.
+@ With the output in $\ket1$ the box entangles inputs and output. After the last $H$ we read $a$ half of the time, and $0\cdots0$ the other half. The program seems to fail intermittently, and the cause is a missing gate.
+:::
+::: errore Applicare il metodo a una funzione qualunque ¦ Applying the method to any function
+La lettura è un segreto soltanto se $f$ è una parità. Per una funzione diversa escono stringhe varie, con le probabilità della trasformata di Walsh, e nessuna è «la» risposta.
+@ The reading is a secret only if $f$ is a parity. For a different function various strings come out, with the probabilities of the Walsh transform, and none is “the” answer.
+:::
+::: errore Leggere il segreto nell'ordine sbagliato ¦ Reading the secret in the wrong order
+Il qubit $0$ porta il bit meno significativo. I conteggi di Qiskit lo scrivono a destra, gli elenchi di Q# lo mettono per primo. Con un segreto palindromo come $1001$ l'errore passa inosservato: conviene provare con uno asimmetrico.
+@ Qubit $0$ carries the least significant bit. Qiskit's counts write it on the right, Q# lists put it first. With a palindromic secret such as $1001$ the error goes unnoticed: it is wise to try with an asymmetric one.
+:::
+
+# esercizi
+::: esercizio Parità a mano ¦ Parity by hand [base]
+Il segreto è $a=1011$. Quanto vale $f$ per $x=1111$, $x=0110$, $x=1010$?
+@ The secret is $a=1011$. What is $f$ for $x=1111$, $x=0110$, $x=1010$?
+>>> soluzione
+**I posti in comune.** $1111$: tre, quindi $1$. $0110$: uno solo, quindi $1$. $1010$: due, quindi $0$.
+@ **The shared places.** $1111$: three, so $1$. $0110$: only one, so $1$. $1010$: two, so $0$.
+---
+**Un controllo.** $1111\oplus0110=1001$, e $f(1001)=1\oplus1=0$: i posti in comune sono infatti due.
+@ **A check.** $1111\oplus0110=1001$, and $f(1001)=1\oplus1=0$: the shared places are in fact two.
+:::
+::: esercizio Disegnare la scatola ¦ Drawing the box [base]
+Quali CNOT compongono la scatola di $a=10010$, con l'uscita sul qubit $u$? E la scatola di $f(x)=a\cdot x\oplus1$?
+@ Which CNOT gates make up the box of $a=10010$, with the output on qubit $u$? And the box of $f(x)=a\cdot x\oplus1$?
+>>> soluzione
+**La parità.** I bit accesi sono in posizione $4$ e $1$: $\mathrm{CNOT}_{4,u}$ e $\mathrm{CNOT}_{1,u}$, in qualunque ordine.
+@ **The parity.** The bits that are on are in positions $4$ and $1$: $\mathrm{CNOT}_{4,u}$ and $\mathrm{CNOT}_{1,u}$, in any order.
+---
+**Con la costante.** Si aggiunge una $X$ sull'uscita. Su $\ket-$ produce soltanto un segno comune, e la lettura è ancora $10010$.
+@ **With the constant.** We add an $X$ on the output. On $\ket-$ it only produces a common sign, and the reading is still $10010$.
+:::
+::: esercizio Due segreti a scelta ¦ One of two secrets [medio]
+Sai che il segreto di sei bit è uno fra $a=110100$ e $b=011100$. Quante domande ordinarie bastano? Quali $x$ vanno bene?
+@ You know that the six-bit secret is either $a=110100$ or $b=011100$. How many ordinary questions suffice? Which $x$ are suitable?
+>>> soluzione
+**La differenza.** $a\oplus b=101000$. Le due risposte sono diverse se $x\cdot(a\oplus b)=1$.
+@ **The difference.** $a\oplus b=101000$. The two answers differ if $x\cdot(a\oplus b)=1$.
+---
+**Gli $x$ adatti.** Devono avere acceso esattamente uno fra il posto $5$ e il posto $3$: per esempio $x=100000$. Sono metà di tutti gli $x$, cioè $32$.
+@ **The suitable $x$.** They must have exactly one of the places $5$ and $3$ on: for example $x=100000$. They are half of all the $x$, that is $32$.
+---
+**Il conto.** Una domanda basta. Il limite di $n$ domande vale quando tutti i $2^n$ segreti sono possibili.
+@ **The count.** One question is enough. The limit of $n$ questions holds when all the $2^n$ secrets are possible.
+:::
+::: esercizio Una scatola che dorme ¦ A box that sleeps [medio]
+Con probabilità $q=0{,}3$ la scatola non agisce affatto. Che cosa si legge in quel caso? Quante esecuzioni servono, per un segreto diverso da zero, perché la probabilità di non averlo mai letto scenda sotto l'$1\%$?
+@ With probability $q=0.3$ the box does not act at all. What do we read in that case? How many runs are needed, for a nonzero secret, for the probability of never having read it to fall below $1\%$?
+>>> soluzione
+**Se dorme.** Le $H$ si annullano e si legge $0\cdots0$.
+@ **If it sleeps.** The $H$ cancel and we read $0\cdots0$.
+---
+**Quante.** Il segreto manca in tutte con probabilità $0{,}3^k$. $0{,}3^3=0{,}027$ e $0{,}3^4=0{,}0081$: bastano quattro.
+@ **How many.** The secret is missing in all with probability $0.3^k$. $0.3^3=0.027$ and $0.3^4=0.0081$: four are enough.
+---
+**La regola.** Appena esce una stringa diversa da zero, quella è il segreto. Se escono soltanto zeri, o il segreto è zero o la scatola ha dormito sempre.
+@ **The rule.** As soon as a nonzero string comes out, that is the secret. If only zeros come out, either the secret is zero or the box has slept every time.
+:::
+::: esercizio Sette bit da otto? ¦ Seven bits out of eight? [avanzato]
+Un metodo ordinario fa $k$ domande a un segreto di $n$ bit scelto a caso e poi dichiara una stringa. Dimostra che indovina con probabilità al più $2^{k-n}$. Quanto vale per $n=8$ e $k=7$?
+@ An ordinary method asks $k$ questions about a secret of $n$ bits chosen at random and then declares a string. Prove that it guesses with probability at most $2^{k-n}$. What is it for $n=8$ and $k=7$?
+>>> soluzione
+**Una strategia fissata.** Ogni successione di risposte porta a una dichiarazione. Le successioni sono al più $2^k$, e quindi al più $2^k$ segreti vengono dichiarati correttamente.
+@ **A fixed strategy.** Each sequence of answers leads to one declaration. The sequences are at most $2^k$, and so at most $2^k$ secrets are declared correctly.
+---
+**La probabilità.** I segreti sono $2^n$ e ugualmente probabili: si indovina con probabilità al più $2^k/2^n$. Una strategia che tira monete è una media di strategie fissate, e una media non supera il massimo.
+@ **The probability.** The secrets are $2^n$ and equally likely: we guess with probability at most $2^k/2^n$. A strategy that tosses coins is an average of fixed strategies, and an average does not exceed the maximum.
+---
+**Il caso.** $2^{-1}=\tfrac12$: manca un bit, e lo si tira a sorte. $\square$
+@ **The case.** $2^{-1}=\tfrac12$: one bit is missing, and it is drawn by lot. $\square$
+:::
+
+# domande
+::: domanda Il ruolo delle H ¦ The role of the H
+Nella spiegazione con i CNOT, che cosa fanno le porte $H$?
+@ In the explanation with the CNOT gates, what do the $H$ gates do?
+(x) Scambiano i ruoli di controllo e bersaglio in ogni CNOT. | L'uscita, che vale $1$, accende i fili giusti.
+@ They swap the roles of control and target in every CNOT. | The output, which is $1$, switches on the right wires.
+( ) Correggono gli errori della scatola. | Una scatola che sbaglia dà letture sbagliate.
+@ They correct the errors of the box. | A box that errs gives wrong readings.
+( ) Provano tutti i segreti possibili. | I segreti stanno nella scatola, e gli ingressi sono altri numeri.
+@ They try all the possible secrets. | The secrets are in the box, and the inputs are other numbers.
+:::
+::: domanda Una costante nascosta ¦ A hidden constant
+Per $f(x)=a\cdot x\oplus1$ l'algoritmo dà la lettura $a$. Dove finisce l'$1$?
+@ For $f(x)=a\cdot x\oplus1$ the algorithm gives the reading $a$. Where does the $1$ end up?
+( ) In un errore, che si presenta metà delle volte. | La lettura è $a$ sempre.
+@ In an error, which shows up half of the time. | The reading is $a$ every time.
+( ) Sul qubit di uscita, che si può leggere. | L'uscita è in $\ket-$ in ogni caso.
+@ On the output qubit, which can be read. | The output is in $\ket-$ in any case.
+(x) In un segno meno davanti a tutto lo stato. | Una fase comune è invisibile.
+@ In a minus sign in front of the whole state. | A common phase is invisible.
+:::
+::: domanda Una domanda, n bit ¦ One question, n bits
+Una risposta ordinaria porta un bit. Come può una sola esecuzione della scatola rivelarne $n$?
+@ An ordinary answer carries one bit. How can a single run of the box reveal $n$?
+( ) La macchina esegue la scatola $n$ volte di nascosto. | La esegue una volta sola.
+@ The machine secretly runs the box $n$ times. | It runs it only once.
+(x) La scatola agisce su $n+1$ qubit, e il segno tornato sugli ingressi ne interessa molti insieme. | Si leggono gli $n$ ingressi, invece dell'unico bit di uscita.
+@ The box acts on $n+1$ qubits, and the sign that comes back to the inputs involves many together. | The $n$ inputs are read, instead of the single output bit.
+( ) Legge le $2^n$ risposte e poi risolve il sistema. | Le risposte singole restano illeggibili.
+@ It reads the $2^n$ answers and then solves the system. | The single answers stay unreadable.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La scatola risponde $a\cdot x$; una domanda in sovrapposizione restituisce $a$ intero.
+@ The box answers $a\cdot x$; one question in superposition returns the whole of $a$.
+- I segni $(-1)^{a\cdot x}$ sono quelli di $H^{\otimes n}\ket a$, e altre $H$ riportano a $\ket a$.
+@ The signs $(-1)^{a\cdot x}$ are those of $H^{\otimes n}\ket a$, and more $H$ lead back to $\ket a$.
+- Con le $H$ intorno i CNOT si rovesciano: l'uscita copia il segreto sugli ingressi.
+@ With the $H$ around them the CNOT gates are reversed: the output copies the secret onto the inputs.
+- Il guadagno è da $n$ domande a una, ed è esatto.
+@ The gain is from $n$ questions to one, and it is exact.
+:::
+**Prima di questa lezione**: [Costante o divisa a metà](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Chi comanda chi](unit:porte-a-piu-qubit-2).
+@ **Before this lesson**: [Constant or split in half](unit:deutsch-jozsa-e-bernstein-vazirani-2); [Who controls whom](unit:porte-a-piu-qubit-2).
+**Dopo questa lezione**: [Il periodo nascosto di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+@ **After this lesson**: [Simon's hidden period](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.4; E. Bernstein, U. Vazirani, «Quantum complexity theory», 1997; A. W. Cross, G. Smith, J. A. Smolin, «Quantum learning robust against noise», 2015.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.4; E. Bernstein, U. Vazirani, “Quantum complexity theory”, 1997; A. W. Cross, G. Smith, J. A. Smolin, “Quantum learning robust against noise”, 2015.

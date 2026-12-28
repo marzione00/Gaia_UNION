@@ -262,6 +262,6 @@ A person was born on a Wednesday. On turning $28$, with no century years in betw
 
 **Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
 
-**After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4). For the way a quantum machine would attack RSA: [Factoring by looking for a period](unit:algoritmo-di-shor-1).
 
 **Further reading**: S. Singh, *The Code Book*; E. Reingold and N. Dershowitz, *Calendrical Calculations*.

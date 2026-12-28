@@ -244,6 +244,6 @@ Why do the probabilities of a coin never give destructive interference?
 
 **Before this lesson**: [The map of the classes](unit:spazio-casualita-e-bqp-3), [The coin that interferes](unit:qubit-1).
 
-**After this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1).
+**After this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1). For the circuits that exploit interference: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1).
 
 **Further reading**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.

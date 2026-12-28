@@ -1,0 +1,305 @@
+unit: matrici-densita-e-canali-1
+titolo: Quando manca una notizia ¦ When a piece of news is missing
+sottotitolo: Miscele e sovrapposizioni danno le stesse risposte a una domanda e risposte diverse a un'altra ¦ Mixtures and superpositions give the same answers to one question and different answers to another
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tre scatole ¦ Three boxes
+Tre scatole emettono qubit. La prima lancia una moneta e manda $\ket0$ oppure $\ket1$. La seconda lancia una moneta e manda $\ket+$ oppure $\ket-$. La terza manda sempre $\ket+$. Chiedi a ogni qubit «zero o uno?»: tutte e tre rispondono a metà. Le scatole sono uguali?
+@ Three boxes emit qubits. The first tosses a coin and sends $\ket0$ or $\ket1$. The second tosses a coin and sends $\ket+$ or $\ket-$. The third always sends $\ket+$. Ask each qubit “zero or one?”: all three answer half and half. Are the boxes the same?
+:::
+La terza si smaschera cambiando domanda: con la misura lungo $\ket+,\ket-$ risponde sempre $\ket+$, mentre la prima continua a rispondere a caso. La seconda sembra una via di mezzo fra le due, e qui arriva la sorpresa: **nessuna** misura, per quanto ripetuta, la distingue dalla prima.
+@ The third is unmasked by changing question: measured along $\ket+,\ket-$ it always answers $\ket+$, while the first goes on answering at random. The second looks like something in between, and here comes the surprise: **no** measurement, however often repeated, tells it from the first.
+Finora uno stato era un vettore. Per dire che cosa esce dalla prima scatola un vettore è troppo e troppo poco: serve un oggetto che contenga ciò che si sa e lasci fuori la storia che nessuno potrà mai verificare.
+@ So far a state was a vector. To say what comes out of the first box a vector is too much and too little: we need an object that contains what is known and leaves out the story that nobody will ever be able to check.
+
+# idea
+::: idea Due luci bianche ¦ Two white lights
+Una lampada mescola tutti i colori dell'arcobaleno, uno schermo soltanto rosso, verde e blu. L'occhio vede lo stesso bianco. Le ricette sono diverse, l'effetto è uno, perché l'occhio fa della luce soltanto tre domande.
+@ A lamp mixes all the colours of the rainbow, a screen only red, green and blue. The eye sees the same white. The recipes are different, the effect is one, because the eye asks only three questions about light.
+:::
+Un qubit si comporta così. Ogni misura possibile dipende da tre numeri soltanto, le medie di $X$, $Y$ e $Z$. Due preparazioni che danno gli stessi tre numeri sono, per chiunque le riceva, la stessa cosa.
+@ A qubit behaves this way. Every possible measurement depends on three numbers only, the means of $X$, $Y$ and $Z$. Two preparations that give the same three numbers are, for whoever receives them, the same thing.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un prisma separa i due bianchi: la differenza c'è, ed è l'occhio che la ignora. Per le due scatole il prisma non esiste.
+@ A prism separates the two whites: the difference is there, and it is the eye that ignores it. For the two boxes there is no prism.
+- Il bianco è un colore come gli altri. Il punto in cui cadono le due scatole è invece il più povero di tutti, quello in cui ogni domanda riceve una risposta a caso.
+@ White is a colour like the others. The point where the two boxes fall is instead the poorest of all, the one where every question gets a random answer.
+
+# esperimento
+Nel laboratorio una ricetta ha due stati, ciascuno con il suo angolo dalla verticale, e la frequenza con cui arriva il primo. Il punto verde è la miscela.
+@ In the laboratory a recipe has two states, each with its angle from the vertical, and the frequency with which the first arrives. The green point is the mixture.
+::: previsione Metà zero, metà più ¦ Half zero, half plus
+Il primo stato è $\ket0$, il secondo $\ket+$, e arrivano alla pari. Quanto dista il punto dal centro, se il raggio vale $1$?
+@ The first state is $\ket0$, the second $\ket+$, and they arrive equally often. How far is the point from the centre, if the radius is $1$?
+= ( ) $0$
+= ( ) $0{,}5$
+= (x) $0{,}71$
+= ( ) $1$
+>>> esito
+Il punto è a metà del segmento fra $(0,1)$ e $(1,0)$, cioè in $(0{,}5;0{,}5)$. La distanza dal centro è $\sqrt{0{,}5}\approx0{,}71$. Una misura lungo quella direzione dà la risposta più probabile l'$85\%$ delle volte.
+@ The point is halfway along the segment between $(0,1)$ and $(1,0)$, that is at $(0.5,0.5)$. The distance from the centre is $\sqrt{0.5}\approx0.71$. A measurement along that direction gives the more likely answer $85\%$ of the time.
+:::
+::: laboratorio miscele
+{"vista":"ricetta","primo":0,"secondo":180,"peso":0.5,"scelte":[{"nome":"⟦0 oppure 1¦0 or 1⟧","primo":0,"secondo":180,"peso":0.5},{"nome":"⟦+ oppure −¦+ or −⟧","primo":90,"secondo":270,"peso":0.5},{"nome":"⟦0 oppure +¦0 or +⟧","primo":0,"secondo":90,"peso":0.5}]}
+---
+Confronta le prime due ricette: la matrice cambia? Poi parti da $\ket0$ e $\ket1$, porta la quota del primo al $75\%$ e cerca un'altra ricetta, alla pari, che cada nello stesso punto. Quali angoli servono?
+@ Compare the first two recipes: does the matrix change? Then start from $\ket0$ and $\ket1$, take the share of the first to $75\%$ and look for another recipe, half and half, that falls on the same point. What angles are needed?
+:::
+Gli angoli sono $60°$ e $300°$: due stati alla stessa altezza, uno a destra e uno a sinistra, si compensano in orizzontale. Ogni corda che passa per il punto è una ricetta, e ce ne sono infinite.
+@ The angles are $60°$ and $300°$: two states at the same height, one on the right and one on the left, balance out horizontally. Every chord through the point is a recipe, and there are infinitely many.
+
+# formalismo
+La probabilità di leggere $\ket m$ dallo stato $\ket\psi$ è $|\braket m\psi|^2=\braket m\psi\braket\psi m$. Se lo stato è $\ket{\psi_i}$ con probabilità $p_i$, si fa la media:
+@ The probability of reading $\ket m$ from the state $\ket\psi$ is $|\braket m\psi|^2=\braket m\psi\braket\psi m$. If the state is $\ket{\psi_i}$ with probability $p_i$, we take the average:
+= $$P(m)=\sum_ip_i\braket m{\psi_i}\braket{\psi_i}m=\bra m\Bigl(\sum_ip_i\ket{\psi_i}\bra{\psi_i}\Bigr)\ket m.$$
+La ricetta entra soltanto attraverso la parentesi.
+@ The recipe enters only through the bracket.
+::: definizione Matrice densità ¦ Density matrix
+La **matrice densità** di una ricetta è
+@ The **density matrix** of a recipe is
+= $$\rho=\sum_ip_i\,\ket{\psi_i}\bra{\psi_i}.$$
+Uno stato **puro** ha un solo termine. Gli altri si chiamano **miscele**.
+@ A **pure** state has a single term. The others are called **mixtures**.
+:::
+$\ket\psi\bra\psi$ è la tabella dei prodotti fra le ampiezze. Per le prime due scatole e per la terza si ha
+@ $\ket\psi\bra\psi$ is the table of the products of the amplitudes. For the first two boxes and for the third we have
+= $$\rho_{1,2}=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad\rho_3=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.$$
+Sulla diagonale ci sono le probabilità di $0$ e di $1$, uguali in tutti i casi. Fuori dalla diagonale sta l'**accordo** fra i due termini, che i libri chiamano *coerenza*: è ciò che distingue una sovrapposizione da una moneta.
+@ On the diagonal are the probabilities of $0$ and of $1$, equal in all cases. Off the diagonal lies the **agreement** between the two terms, which books call *coherence*: it is what distinguishes a superposition from a coin.
+::: lettura Due ricette, un punto ¦ Two recipes, one point
+{{fig:duericetteunpunto}}
+---
+$$\parte{a}{\tfrac12\ket{a}\bra{a}+\tfrac12\ket{b}\bra{b}}=\parte{b}{\tfrac34\ket0\bra0+\tfrac14\ket1\bra1}=\parte{r}{\tfrac12\bigl(I+\tfrac12Z\bigr)}$$
+[a] ⟦corda orizzontale¦horizontal chord⟧ : due stati a $\pm60°$ dalla verticale, alla pari
+@ two states at $\pm60°$ from the vertical, half and half
+[b] ⟦corda verticale¦vertical chord⟧ : $\ket0$ tre volte su quattro, $\ket1$ una
+@ $\ket0$ three times out of four, $\ket1$ once
+[r] ⟦il punto¦the point⟧ : sta in $z=\tfrac12$, e nessuna misura dice quale corda sia stata usata
+@ it lies at $z=\tfrac12$, and no measurement tells which chord was used
+:::
+::: legge Il punto dentro la sfera ¦ The point inside the sphere
+Ogni matrice densità di un qubit si scrive in un modo solo come
+@ Every density matrix of a qubit is written in one way only as
+= $$\rho=\tfrac12\bigl(I+xX+yY+zZ\bigr),\qquad x^2+y^2+z^2\le1.$$
+I tre numeri sono le medie di $X$, $Y$, $Z$, e il punto di una ricetta è la media, pesata, dei punti dei suoi stati.
+@ The three numbers are the means of $X$, $Y$, $Z$, and the point of a recipe is the weighted average of the points of its states.
+:::
+La [sfera degli stati](unit:qubit-2) diventa così una palla piena: sulla superficie gli stati puri, dentro le miscele, al centro il caso completo.
+@ The [sphere of states](unit:qubit-2) thus becomes a solid ball: on the surface the pure states, inside the mixtures, at the centre complete chance.
+::: metodo Usare una matrice densità ¦ Using a density matrix
+1. La probabilità di leggere $\ket m$ è $\bra m\rho\ket m$.
+@ The probability of reading $\ket m$ is $\bra m\rho\ket m$.
+2. La media di una grandezza $A$ è $\operatorname{Tr}(\rho A)$, la somma degli elementi sulla diagonale del prodotto.
+@ The mean of a quantity $A$ is $\operatorname{Tr}(\rho A)$, the sum of the elements on the diagonal of the product.
+3. Una porta $U$ trasforma $\rho$ in $U\rho U^\dagger$.
+@ A gate $U$ transforms $\rho$ into $U\rho U^\dagger$.
+4. La **purezza** $\operatorname{Tr}\rho^2=\tfrac{1+\ell^2}2$, con $\ell$ distanza dal centro, va da $\tfrac12$ a $1$ e vale $1$ solo per gli stati puri.
+@ The **purity** $\operatorname{Tr}\rho^2=\tfrac{1+\ell^2}2$, with $\ell$ the distance from the centre, goes from $\tfrac12$ to $1$ and equals $1$ only for pure states.
+:::
+**Quanto manca.** Gli autovalori di $\rho$ sono $\tfrac{1\pm\ell}2$. La loro [entropia](unit:entropia-e-informazione-1), in bit, misura la notizia che manca: zero sulla superficie, un bit intero al centro. Per la ricetta «metà $\ket0$, metà $\ket+$» fa $0{,}60$ bit, meno del bit usato per lanciare la moneta: i due stati si somigliano, e una parte del segreto è già persa.
+@ **How much is missing.** The eigenvalues of $\rho$ are $\tfrac{1\pm\ell}2$. Their [entropy](unit:entropia-e-informazione-1), in bits, measures the missing news: zero on the surface, a whole bit at the centre. For the recipe “half $\ket0$, half $\ket+$” it is $0.60$ bits, less than the bit used to toss the coin: the two states resemble each other, and part of the secret is already lost.
+::: approfondimento Tutte le ricette dello stesso piatto ¦ All the recipes for the same dish
+Quante ricette ha una miscela? Per un qubit si vedono: ogni corda che passa per il punto ne dà una con due stati, e poligoni e corpi inscritti nella sfera ne danno con tre, quattro, mille. Erwin Schrödinger lo osservò nel $1936$, e la regola generale dice che due ricette danno la stessa $\rho$ esattamente quando i loro vettori, moltiplicati per $\sqrt{p_i}$, si ottengono gli uni dagli altri con una matrice unitaria. Una sola ricetta è speciale, quella fatta di stati perpendicolari: sono gli autovettori di $\rho$, con gli autovalori come pesi. Al centro anche lei smette di essere speciale, e ogni base va bene.
+@ How many recipes does a mixture have? For a qubit we can see them: every chord through the point gives one with two states, and polygons and solids inscribed in the sphere give others with three, four, a thousand. Erwin Schrödinger noticed it in $1936$, and the general rule says that two recipes give the same $\rho$ exactly when their vectors, multiplied by $\sqrt{p_i}$, are obtained from one another by a unitary matrix. Only one recipe is special, the one made of perpendicular states: they are the eigenvectors of $\rho$, with the eigenvalues as weights. At the centre even that one stops being special, and any basis will do.
+:::
+
+# dimostrazione
+**Il punto è la media.** Per uno stato puro nella direzione $(x,y,z)$ si ha $\ket\psi\bra\psi=\tfrac12(I+xX+yY+zZ)$: è il proiettore sul valore $+1$ della [grandezza lungo quella direzione](unit:osservabili-e-autovalori-2). L'espressione è di primo grado in $x,y,z$, quindi la media delle matrici è la matrice del punto medio. Una media di punti della sfera cade dentro la sfera. $\square$
+@ **The point is the average.** For a pure state in the direction $(x,y,z)$ we have $\ket\psi\bra\psi=\tfrac12(I+xX+yY+zZ)$: it is the projector on the value $+1$ of the [quantity along that direction](unit:osservabili-e-autovalori-2). The expression is of first degree in $x,y,z$, so the average of the matrices is the matrix of the average point. An average of points of the sphere falls inside the sphere. $\square$
+**I tre numeri sono medie.** $\operatorname{Tr}(X^2)=2$, e le tracce di $X$, $XY$, $XZ$ sono nulle. Allora $\operatorname{Tr}(\rho X)=\tfrac12\cdot2x=x$, e così per $Y$ e $Z$. $\square$
+@ **The three numbers are means.** $\operatorname{Tr}(X^2)=2$, and the traces of $X$, $XY$, $XZ$ are zero. Then $\operatorname{Tr}(\rho X)=\tfrac12\cdot2x=x$, and likewise for $Y$ and $Z$. $\square$
+**La purezza.** Nel prodotto $\rho\rho$ i termini misti fra matrici di Pauli diverse hanno traccia nulla, e restano $\tfrac14\operatorname{Tr}(I)(1+x^2+y^2+z^2)=\tfrac{1+\ell^2}2$. $\square$
+@ **The purity.** In the product $\rho\rho$ the mixed terms between different Pauli matrices have zero trace, and what remains is $\tfrac14\operatorname{Tr}(I)(1+x^2+y^2+z^2)=\tfrac{1+\ell^2}2$. $\square$
+**Gli autovalori.** La loro somma è $\operatorname{Tr}\rho=1$, la somma dei quadrati $\tfrac{1+\ell^2}2$. Solo $\tfrac{1+\ell}2$ e $\tfrac{1-\ell}2$ soddisfano entrambe. Sono probabilità, quindi $\ge0$: di nuovo $\ell\le1$. $\square$
+@ **The eigenvalues.** Their sum is $\operatorname{Tr}\rho=1$, the sum of the squares $\tfrac{1+\ell^2}2$. Only $\tfrac{1+\ell}2$ and $\tfrac{1-\ell}2$ satisfy both. They are probabilities, hence $\ge0$: again $\ell\le1$. $\square$
+
+# esempi
+::: esempio Zero oppure più ¦ Zero or plus
+Una sorgente manda $\ket0$ o $\ket+$ alla pari. Scrivi $\rho$, calcola la purezza e trova la misura con la risposta più prevedibile.
+@ A source sends $\ket0$ or $\ket+$ equally often. Write $\rho$, compute the purity and find the measurement with the most predictable answer.
+**La matrice.** $\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$.
+@ **The matrix.** $\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$.
+**Il punto.** $x=2\cdot\tfrac14=\tfrac12$ e $z=\tfrac34-\tfrac14=\tfrac12$: $\ell^2=\tfrac12$, purezza $\tfrac34$.
+@ **The point.** $x=2\cdot\tfrac14=\tfrac12$ and $z=\tfrac34-\tfrac14=\tfrac12$: $\ell^2=\tfrac12$, purity $\tfrac34$.
+**La misura.** Lungo la direzione del punto, a $45°$ dalla verticale: la risposta più probabile esce con probabilità $\tfrac{1+0{,}707}2\approx0{,}854$.
+@ **The measurement.** Along the direction of the point, $45°$ from the vertical: the more likely answer comes out with probability $\tfrac{1+0.707}2\approx0.854$.
+:::
+::: esempio Una sorgente con un difetto ¦ A source with a defect
+Un laboratorio vorrebbe $\ket+$. Nel $6\%$ dei casi esce un qubit completamente a caso. Che cosa si legge lungo $\ket+,\ket-$? E nella base $0,1$?
+@ A laboratory would like $\ket+$. In $6\%$ of cases a completely random qubit comes out. What is read along $\ket+,\ket-$? And in the basis $0,1$?
+**Il punto.** $0{,}94\cdot(1,0,0)+0{,}06\cdot(0,0,0)=(0{,}94;0;0)$.
+@ **The point.** $0.94\cdot(1,0,0)+0.06\cdot(0,0,0)=(0.94,0,0)$.
+**Le letture.** Lungo $x$: $\ket+$ con probabilità $\tfrac{1{,}94}2=0{,}97$. Nella base $0,1$: metà e metà, come per una sorgente perfetta.
+@ **The readings.** Along $x$: $\ket+$ with probability $\tfrac{1.94}2=0.97$. In the basis $0,1$: half and half, as for a perfect source.
+**La lettura.** Il difetto si vede soltanto facendo la domanda giusta. Un collaudo nella sola base $0,1$ promuoverebbe anche una sorgente che lancia monete.
+@ **The reading.** The defect is seen only by asking the right question. A test in the basis $0,1$ alone would pass even a source that tosses coins.
+:::
+::: esempio Indovinare la scatola ¦ Guessing the box
+Ricevi un solo qubit, dalla prima scatola oppure dalla terza, con uguale probabilità. Quanto spesso puoi indovinare?
+@ You receive a single qubit, from the first box or from the third, with equal probability. How often can you guess right?
+**I punti.** La prima sta nel centro, la terza in $(1,0,0)$: distano $1$.
+@ **The points.** The first lies at the centre, the third at $(1,0,0)$: they are $1$ apart.
+**La regola.** Al meglio si indovina con probabilità $\tfrac12\bigl(1+\tfrac d2\bigr)$, dove $d$ è la distanza fra i punti: $75\%$. È la regola dei [due stati vicini](unit:misura-e-regola-di-born-3), che vale anche per le miscele.
+@ **The rule.** At best one guesses with probability $\tfrac12\bigl(1+\tfrac d2\bigr)$, where $d$ is the distance between the points: $75\%$. It is the rule of the [two close states](unit:misura-e-regola-di-born-3), which holds for mixtures as well.
+**La strategia.** Si misura lungo $\ket+,\ket-$. Con $\ket-$ si è sicuri che è la prima; con $\ket+$ si dice la terza.
+@ **The strategy.** Measure along $\ket+,\ket-$. With $\ket-$ it is certainly the first; with $\ket+$ say the third.
+**Fra la prima e la seconda** la distanza è zero, e si indovina una volta su due, come tirando a caso.
+@ **Between the first and the second** the distance is zero, and one guesses once in two, as by tossing a coin.
+:::
+```python Tre scatole, due domande, un punto ¦ Three boxes, two questions, one point
+from math import cos, hypot, log2, radians, sin
+
+def ⟦matrice¦matrix⟧(⟦ricetta¦recipe⟧):
+    """⟦Somma di p |psi><psi|, con psi a un certo angolo dalla verticale.¦Sum of p |psi><psi|, with psi at a certain angle from the vertical.⟧"""
+    m = [[0.0, 0.0], [0.0, 0.0]]
+    for p, ⟦gradi¦degrees⟧ in ⟦ricetta¦recipe⟧:
+        v = (cos(radians(⟦gradi¦degrees⟧) / 2), sin(radians(⟦gradi¦degrees⟧) / 2))
+        for i in range(2):
+            for j in range(2):
+                m[i][j] += p * v[i] * v[j]
+    return m
+
+⟦scatole¦boxes⟧ = {
+    "⟦0 oppure 1¦0 or 1⟧": [(0.5, 0), (0.5, 180)],
+    "⟦+ oppure -¦+ or -⟧": [(0.5, 90), (0.5, 270)],
+    "⟦sempre +¦always +⟧": [(1, 90)],
+    "⟦0 oppure +¦0 or +⟧": [(0.5, 0), (0.5, 90)],
+}
+print("⟦scatola      P(0)   P(+)   purezza  bit¦box          P(0)   P(+)   purity   bits⟧")
+for ⟦nome¦name⟧, ⟦ricetta¦recipe⟧ in ⟦scatole¦boxes⟧.items():
+    (a, b), (_, d) = ⟦matrice¦matrix⟧(⟦ricetta¦recipe⟧)
+    x, z = 2 * b, a - d
+    ⟦lunga¦length⟧ = hypot(x, z)
+    bit = -sum(q * log2(q) for q in ((1 + ⟦lunga¦length⟧) / 2, (1 - ⟦lunga¦length⟧) / 2) if q > 1e-12)
+    print(f"{⟦nome¦name⟧:12} {a:.3f}  {(1 + x) / 2:.3f}  {(1 + ⟦lunga¦length⟧**2) / 2:.3f}   {abs(bit):.3f}")
+>>> uscita
+⟦scatola      P(0)   P(+)   purezza  bit¦box          P(0)   P(+)   purity   bits⟧
+⟦0 oppure 1   0.500  0.500  0.500   1.000¦0 or 1       0.500  0.500  0.500   1.000⟧
+⟦+ oppure -   0.500  0.500  0.500   1.000¦+ or -       0.500  0.500  0.500   1.000⟧
+⟦sempre +     0.500  1.000  1.000   0.000¦always +     0.500  1.000  1.000   0.000⟧
+⟦0 oppure +   0.750  0.750  0.750   0.601¦0 or +       0.750  0.750  0.750   0.601⟧
+```
+Le prime due righe sono identiche in ogni colonna, e lo sarebbero per qualunque altra domanda. La terza ha la stessa prima colonna e una purezza piena.
+@ The first two rows are identical in every column, and would be so for any other question. The third has the same first column and full purity.
+
+# errori
+::: errore Chiamare miscela una sovrapposizione ¦ Calling a superposition a mixture
+$\ket+$ risponde a caso alla domanda «zero o uno?», e per questo si dice a volte che è «metà zero e metà uno». Una moneta lo è davvero; $\ket+$ è uno stato preciso, che a un'altra domanda dà sempre la stessa risposta.
+@ $\ket+$ answers at random to the question “zero or one?”, and so it is sometimes said to be “half zero and half one”. A coin really is; $\ket+$ is a definite state, which gives another question always the same answer.
+:::
+::: errore Sommare i vettori ¦ Adding the vectors
+La media di $\ket0$ e $\ket1$, come vettori, darebbe $\tfrac12\ket0+\tfrac12\ket1$, che normalizzato è $\ket+$: un altro stato. Si mescolano le tabelle $\ket\psi\bra\psi$, mai i vettori.
+@ The average of $\ket0$ and $\ket1$, as vectors, would give $\tfrac12\ket0+\tfrac12\ket1$, which normalized is $\ket+$: another state. We mix the tables $\ket\psi\bra\psi$, never the vectors.
+:::
+::: errore Cercare la ricetta vera ¦ Looking for the true recipe
+Chi ha costruito la scatola conosce la ricetta. Chi riceve i qubit può ricostruire $\rho$ con molte misure e lì si ferma: la domanda «quale corda?» resta senza risposta, anche con infiniti qubit.
+@ Whoever built the box knows the recipe. Whoever receives the qubits can reconstruct $\rho$ with many measurements and stops there: the question “which chord?” stays without an answer, even with infinitely many qubits.
+:::
+
+# esercizi
+::: esercizio Tre matrici ¦ Three matrices [base]
+Scrivi le matrici densità di $\ket1$, di $\ket-$ e di una moneta truccata che manda $\ket0$ nell'$80\%$ dei casi e $\ket1$ negli altri.
+@ Write the density matrices of $\ket1$, of $\ket-$ and of a loaded coin that sends $\ket0$ in $80\%$ of cases and $\ket1$ in the others.
+>>> soluzione
+**Gli stati puri.** $\begin{pmatrix}0&0\\0&1\end{pmatrix}$ e $\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
+@ **The pure states.** $\begin{pmatrix}0&0\\0&1\end{pmatrix}$ and $\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
+---
+**La moneta.** $\begin{pmatrix}0{,}8&0\\0&0{,}2\end{pmatrix}$: il punto è in $z=0{,}6$.
+@ **The coin.** $\begin{pmatrix}0.8&0\\0&0.2\end{pmatrix}$: the point is at $z=0.6$.
+:::
+::: esercizio Dalla matrice alle letture ¦ From the matrix to the readings [base]
+$\rho=\begin{pmatrix}0{,}6&0{,}3\\0{,}3&0{,}4\end{pmatrix}$. Con quale probabilità si legge $0$? E $\ket+$? Qual è la purezza?
+@ $\rho=\begin{pmatrix}0.6&0.3\\0.3&0.4\end{pmatrix}$. With what probability do we read $0$? And $\ket+$? What is the purity?
+>>> soluzione
+**Le letture.** $P(0)=0{,}6$. $x=2\cdot0{,}3=0{,}6$, quindi $P(+)=\tfrac{1{,}6}2=0{,}8$.
+@ **The readings.** $P(0)=0.6$. $x=2\cdot0.3=0.6$, so $P(+)=\tfrac{1.6}2=0.8$.
+---
+**La purezza.** $z=0{,}2$ e $\ell^2=0{,}36+0{,}04=0{,}4$: la purezza è $0{,}7$.
+@ **The purity.** $z=0.2$ and $\ell^2=0.36+0.04=0.4$: the purity is $0.7$.
+:::
+::: esercizio Un'altra ricetta ¦ Another recipe [medio]
+Il punto di una miscela è $(0{,}6;0;0)$. Trova una ricetta con $\ket+$ e $\ket-$ e una con due stati alla pari.
+@ The point of a mixture is $(0.6,0,0)$. Find a recipe with $\ket+$ and $\ket-$ and one with two states half and half.
+>>> soluzione
+**Lungo l'asse.** $p-(1-p)=0{,}6$ dà $p=0{,}8$: $\ket+$ nell'$80\%$ dei casi.
+@ **Along the axis.** $p-(1-p)=0.6$ gives $p=0.8$: $\ket+$ in $80\%$ of cases.
+---
+**Alla pari.** Due punti con $x=0{,}6$ e $z$ opposti: $z=\pm\sqrt{1-0{,}36}=\pm0{,}8$. Sono gli stati a circa $37°$ e $143°$ dalla verticale.
+@ **Half and half.** Two points with $x=0.6$ and opposite $z$: $z=\pm\sqrt{1-0.36}=\pm0.8$. They are the states at about $37°$ and $143°$ from the vertical.
+:::
+::: esercizio Tre stati a stella ¦ Three states in a star [medio]
+Una sorgente manda, con uguale probabilità, tre stati a $0°$, $120°$ e $240°$ dalla verticale. Qual è la matrice densità? Quanta notizia manca?
+@ A source sends, with equal probability, three states at $0°$, $120°$ and $240°$ from the vertical. What is the density matrix? How much news is missing?
+>>> soluzione
+**Il punto.** Tre frecce uguali a $120°$ si annullano: il centro.
+@ **The point.** Three equal arrows at $120°$ cancel: the centre.
+---
+**La matrice.** $\tfrac12I$, con un bit di entropia, come lanciare una moneta fra $\ket0$ e $\ket1$. Chi sceglie fra i tre usa $\log_23\approx1{,}58$ bit, e un qubit solo ne può restituire al più uno.
+@ **The matrix.** $\tfrac12I$, with one bit of entropy, like tossing a coin between $\ket0$ and $\ket1$. Whoever chooses among the three uses $\log_23\approx1.58$ bits, and a single qubit can give back at most one.
+:::
+::: esercizio La regola della distanza ¦ The distance rule [avanzato]
+Ricevi con uguale probabilità $\rho$ o $\sigma$, con punti $\vect r$ e $\vect s$. Misuri lungo una direzione $\vers n$ di lunghezza $1$ e rispondi $\rho$ se esce $+$. Dimostra che la probabilità migliore di indovinare è $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
+@ You receive with equal probability $\rho$ or $\sigma$, with points $\vect r$ and $\vect s$. You measure along a direction $\vers n$ of length $1$ and answer $\rho$ if $+$ comes out. Prove that the best probability of guessing right is $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
+>>> soluzione
+**Le due letture.** Con $\rho$ esce $+$ con probabilità $\tfrac{1+\vers n\cdot\vect r}2$, con $\sigma$ esce $-$ con probabilità $\tfrac{1-\vers n\cdot\vect s}2$.
+@ **The two readings.** With $\rho$, $+$ comes out with probability $\tfrac{1+\vers n\cdot\vect r}2$, with $\sigma$, $-$ comes out with probability $\tfrac{1-\vers n\cdot\vect s}2$.
+---
+**La media.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vect r}2+\tfrac{1-\vers n\cdot\vect s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vect r-\vect s)}2\Bigr)$.
+@ **The average.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vect r}2+\tfrac{1-\vers n\cdot\vect s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vect r-\vect s)}2\Bigr)$.
+---
+**La direzione migliore.** Il prodotto scalare è massimo quando $\vers n$ è allineato con $\vect r-\vect s$, e vale $|\vect r-\vect s|$. Se i due punti coincidono, ogni direzione dà $\tfrac12$. $\square$
+@ **The best direction.** The scalar product is largest when $\vers n$ is aligned with $\vect r-\vect s$, and equals $|\vect r-\vect s|$. If the two points coincide, every direction gives $\tfrac12$. $\square$
+:::
+
+# domande
+::: domanda Due scatole indistinguibili ¦ Two indistinguishable boxes
+Una scatola lancia una moneta fra $\ket0$ e $\ket1$, l'altra fra $\ket+$ e $\ket-$. Hai un milione di qubit di ciascuna. Come le distingui?
+@ One box tosses a coin between $\ket0$ and $\ket1$, the other between $\ket+$ and $\ket-$. You have a million qubits from each. How do you tell them apart?
+( ) Con un milione di qubit le piccole differenze emergono. | Le differenze sono esattamente zero: nessun numero di prove le ingrandisce.
+@ With a million qubits the small differences emerge. | The differences are exactly zero: no number of trials enlarges them.
+(x) In nessun modo. | La matrice densità è la stessa, e ogni probabilità dipende soltanto da lei.
+@ In no way. | The density matrix is the same, and every probability depends on it alone.
+( ) Misurando metà dei qubit in una base e metà nell'altra. | In entrambe le basi le due scatole danno metà e metà.
+@ By measuring half the qubits in one basis and half in the other. | In both bases the two boxes give half and half.
+:::
+::: domanda Fuori dalla diagonale ¦ Off the diagonal
+Due sorgenti hanno la stessa diagonale $\tfrac12,\tfrac12$. La prima ha zero fuori dalla diagonale, la seconda $\tfrac12$. Che cosa le separa?
+@ Two sources have the same diagonal $\tfrac12,\tfrac12$. The first has zero off the diagonal, the second $\tfrac12$. What separates them?
+( ) Il numero di qubit emessi al secondo. | La matrice descrive un qubit, qualunque sia il ritmo.
+@ The number of qubits emitted per second. | The matrix describes one qubit, whatever the rate.
+(x) La risposta lungo $\ket+,\ket-$: a caso per la prima, sempre $\ket+$ per la seconda. | I termini fuori dalla diagonale danno la media di $X$.
+@ The answer along $\ket+,\ket-$: random for the first, always $\ket+$ for the second. | The terms off the diagonal give the mean of $X$.
+( ) La probabilità di leggere $0$. | È sulla diagonale, ed è la stessa.
+@ The probability of reading $0$. | It is on the diagonal, and it is the same.
+:::
+::: domanda Vicino al centro ¦ Near the centre
+Il punto di una miscela è a distanza $0{,}1$ dal centro. Che cosa puoi dire delle sue misure?
+@ The point of a mixture is at distance $0.1$ from the centre. What can you say about its measurements?
+( ) Esiste comunque una direzione in cui la risposta è certa. | Vale per i punti sulla superficie, gli stati puri.
+@ There is still a direction in which the answer is certain. | That holds for points on the surface, the pure states.
+(x) Nessuna domanda ha una risposta con probabilità superiore al $55\%$. | La migliore è lungo il punto: $\tfrac{1{,}1}2$.
+@ No question has an answer with probability above $55\%$. | The best is along the point: $\tfrac{1.1}2$.
+( ) È stata fatta mescolando due stati vicini fra loro. | Due stati vicini danno un punto vicino alla superficie.
+@ It was made by mixing two states close to each other. | Two close states give a point near the surface.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La matrice densità $\rho=\sum p_i\ket{\psi_i}\bra{\psi_i}$ contiene tutto ciò che una misura può rivelare, e niente di più.
+@ The density matrix $\rho=\sum p_i\ket{\psi_i}\bra{\psi_i}$ contains everything a measurement can reveal, and nothing more.
+- Sulla diagonale le probabilità, fuori l'accordo fra i termini di una sovrapposizione.
+@ On the diagonal the probabilities, off it the agreement between the terms of a superposition.
+- Per un qubit è un punto nella palla: puro sulla superficie, a caso nel centro.
+@ For a qubit it is a point in the ball: pure on the surface, random at the centre.
+- Ricette diverse con lo stesso punto sono la stessa cosa per chiunque misuri.
+@ Different recipes with the same point are the same thing for anyone who measures.
+:::
+**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2); [Matrici che contengono domande](unit:osservabili-e-autovalori-2).
+@ **Before this lesson**: [The sphere of states](unit:qubit-2); [Matrices that contain questions](unit:osservabili-e-autovalori-2).
+**Dopo questa lezione**: [Metà di una coppia](unit:matrici-densita-e-canali-2).
+@ **After this lesson**: [Half of a pair](unit:matrici-densita-e-canali-2).
+**Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.4.1 e 2.4.2; E. Schrödinger, «Probability relations between separated systems», 1936; L. P. Hughston, R. Jozsa, W. K. Wootters, «A complete classification of quantum ensembles having a given density matrix», 1993.
+@ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 2.4.1 and 2.4.2; E. Schrödinger, “Probability relations between separated systems”, 1936; L. P. Hughston, R. Jozsa, W. K. Wootters, “A complete classification of quantum ensembles having a given density matrix”, 1993.

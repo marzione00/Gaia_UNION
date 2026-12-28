@@ -1,0 +1,23 @@
+{
+ "Registro: dove va ogni configurazione": "Register: where each configuration goes",
+ "CNOT 1 0": null,
+ "CNOT 0 1": null,
+ "SWAP 1 0": null,
+ "CNOT": null,
+ "Annulla l’ultima": "Undo the last",
+ "Ricomincia": "Start again",
+ "porte usate": "gates used",
+ "configurazioni al posto cercato": "configurations in the wanted place",
+ "{0} su {1}": "{0} of {1}",
+ "filo-c scelto": null,
+ "tacca sinistra cifre-q {0}": null,
+ "Ogni configurazione arriva dove deve: il circuito cercato è questo.": "Every configuration arrives where it should: this is the circuit to find.",
+ "Il circuito cercato lascia tutto al suo posto.": "The circuit to find leaves everything in its place.",
+ "Otto porte bastano e avanzano: togline qualcuna.": "Eight gates are more than enough: remove a few.",
+ "Verdi le righe a posto, rosse le altre. Tocca una riga per seguirne il filo.": "Green the rows in place, red the others. Tap a row to follow its thread.",
+ "cercato": "wanted",
+ "tacca nome-tappa": null,
+ "tacca destra cifre-q": null,
+ "tacca sinistra": null,
+ "scelto": null
+}

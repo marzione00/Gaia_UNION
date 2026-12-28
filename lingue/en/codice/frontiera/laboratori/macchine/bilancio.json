@@ -1,0 +1,21 @@
+{
+ "Macchine: il conto degli errori": "Machines: the count of errors",
+ "porte su un qubit": "gates on one qubit",
+ "porte su due qubit": "gates on two qubits",
+ "qubit usati": "qubits used",
+ "strati del circuito": "layers of the circuit",
+ "errore di una porta su due qubit": "error of a gate on two qubits",
+ "esecuzioni senza un guasto": "runs without a fault",
+ "esecuzioni per averne una pulita, in media": "runs to get a clean one, on average",
+ "più di 10¹⁵": "more than 10¹⁵",
+ "strati per scendere a metà": "layers to fall to one half",
+ "esecuzioni senza guasti, secondo gli strati": "runs without faults, against the layers",
+ "quanto sopravvive a ciascuna parte": "how much survives each part",
+ "La maggior parte delle esecuzioni finisce pulita: il risultato si legge quasi direttamente.": "Most runs end clean: the result is read almost directly.",
+ "Quasi ogni esecuzione contiene un guasto. Il risultato è ancora lì, sotto il rumore, e si ricostruisce con molte ripetizioni.": "Almost every run contains a fault. The result is still there, under the noise, and is rebuilt with many repetitions.",
+ "Il rumore ha coperto tutto: servono porte migliori, un circuito più corto, oppure la correzione degli errori.": "The noise has covered everything: better gates are needed, or a shorter circuit, or error correction.",
+ "tacca sinistra": null,
+ "spezzata uno": null,
+ "tacca destra": null,
+ "!letture": "readings"
+}

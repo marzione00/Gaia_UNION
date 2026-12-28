@@ -1,0 +1,21 @@
+{
+ "Trasformata: sedici lancette, o quattro": "Transform: sixteen hands, or four",
+ "{0}, cioè {1}": "{0}, that is {1}",
+ "numero x nel registro": "number x in the register",
+ "termine y da controllare": "term y to check",
+ "fase del termine y": "phase of the term y",
+ "{0} di giro": "{0} of a turn",
+ "lancette dei qubit accesi in y": "hands of the qubits that are on in y",
+ "da un termine al seguente si avanza di": "from one term to the next we advance by",
+ "una lancetta per ogni termine, da 0 a 15": "one hand for each term, from 0 to 15",
+ "una lancetta per ogni qubit": "one hand for each qubit",
+ "qubit {0}": null,
+ "Con x = 0 nessuna lancetta gira: tutti i termini hanno lo stesso segno.": "With x = 0 no hand turns: all the terms have the same sign.",
+ "La lancetta del termine y è la somma di quelle dei qubit che in y valgono 1.": "The hand of the term y is the sum of those of the qubits that are 1 in y.",
+ "In y = 0 nessun qubit è acceso, e la fase è zero per ogni x.": "In y = 0 no qubit is on, and the phase is zero for every x.",
+ "nessuna": "none",
+ "tacca sinistra": null,
+ "tacca {0}": null,
+ "due": null,
+ "uno": null
+}

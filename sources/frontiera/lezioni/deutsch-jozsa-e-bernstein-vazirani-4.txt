@@ -1,0 +1,301 @@
+unit: deutsch-jozsa-e-bernstein-vazirani-4
+titolo: Il periodo nascosto di Simon ¦ Simon's hidden period
+sottotitolo: Poche letture e un sistema di equazioni, dove una macchina ordinaria si perde ¦ A few readings and a system of equations, where an ordinary machine gets lost
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Trovare la coppia ¦ Finding the pair
+Una funzione $f$ prende $n$ bit e assegna a ogni ingresso un'etichetta. Le etichette vanno a coppie: ogni valore compare due volte, e i due ingressi di una coppia differiscono sempre per la stessa stringa $a$. Trova $a$.
+@ A function $f$ takes $n$ bits and assigns a label to each input. The labels come in pairs: each value appears twice, and the two inputs of a pair always differ by the same string $a$. Find $a$.
+:::
+Basta vedere **una** coppia: se $f(x)=f(z)$, allora $a=x\oplus z$. La difficoltà è incontrarla. Per $n=100$ gli ingressi sono $2^{100}$, le etichette tutte diverse finché la coppia non compare, e un'etichetta sola non aiuta a indovinare dove si trovi la gemella. Una macchina ordinaria deve fare circa $2^{50}$ domande, un milione di miliardi. Nel 1994 Daniel Simon mostrò che a una macchina quantistica ne bastano poco più di cento.
+@ Seeing **one** pair is enough: if $f(x)=f(z)$, then $a=x\oplus z$. The difficulty is meeting it. For $n=100$ the inputs are $2^{100}$, the labels are all different until the pair appears, and a single label does not help to guess where its twin is. An ordinary machine must ask about $2^{50}$ questions, a million billion. In 1994 Daniel Simon showed that a quantum machine needs little more than a hundred.
+È il primo problema in cui la distanza è esponenziale anche se la macchina ordinaria può tirare monete. Peter Shor lesse quel lavoro, e pochi mesi dopo ne trasse l'algoritmo che scompone i numeri in fattori.
+@ It is the first problem in which the distance is exponential even if the ordinary machine can toss coins. Peter Shor read that work, and a few months later drew from it the algorithm that factors numbers.
+
+# idea
+::: idea La trama di un tessuto ¦ The weave of a fabric
+Un tessuto ha un motivo che si ripete a distanza fissa. Guardandolo con un tubo sottile vedi un punto alla volta, e per trovare la distanza devi incontrare due volte lo stesso disegno. Illuminandolo da dietro, la trama proietta su uno schermo poche macchie luminose. Da nessuna macchia si ricava un punto del tessuto; dalla loro posizione si ricava la distanza.
+@ A fabric has a pattern that repeats at a fixed distance. Looking at it through a thin tube you see one point at a time, and to find the distance you must meet the same design twice. Lit from behind, the weave casts a few bright spots on a screen. From no spot can you work out a point of the fabric; from their position you work out the distance.
+:::
+Ogni lettura quantistica è una macchia: una stringa $y$ legata ad $a$ dalla condizione $y\cdot a=0$. Una sola dice poco. Raccogliendone abbastanza si ottiene un sistema di equazioni, che si risolve con carta e penna.
+@ Each quantum reading is a spot: a string $y$ tied to $a$ by the condition $y\cdot a=0$. One alone says little. By collecting enough of them we get a system of equations, which is solved with pen and paper.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Lo schermo mostra tutte le macchie insieme. Una misura ne dà una a caso, e per la successiva si ricomincia.
+@ The screen shows all the spots together. A measurement gives one at random, and for the next one we start again.
+- Nel tessuto la distanza è una lunghezza. Qui è una stringa di bit, e «spostarsi di $a$» vuol dire cambiare i bit accesi in $a$.
+@ In the fabric the distance is a length. Here it is a string of bits, and “moving by $a$” means flipping the bits that are on in $a$.
+
+# esperimento
+Nel laboratorio $f$ ha sedici ingressi, coperti. Toccando una casella si chiede il suo valore, e si può cercare una coppia. Il pulsante dà invece una lettura quantistica: l'elenco a destra dice quali periodi sono ancora possibili.
+@ In the laboratory $f$ has sixteen inputs, covered. Touching a cell asks for its value, and one can look for a pair. The button gives a quantum reading instead: the list on the right says which periods are still possible.
+::: previsione Quanto dice una lettura ¦ How much a reading says
+I periodi possibili, esclusa la stringa nulla, sono $15$. Arriva una prima lettura $y$, diversa da zero. Quanti ne restano?
+@ The possible periods, leaving out the null string, are $15$. A first reading $y$ arrives, different from zero. How many are left?
+( ) $14$: se ne esclude uno.
+@ $14$: one is ruled out.
+(x) $7$: quasi la metà.
+@ $7$: almost half.
+( ) $1$: la lettura è il periodo.
+@ $1$: the reading is the period.
+( ) $15$: una lettura sola non dice nulla.
+@ $15$: a single reading says nothing.
+>>> esito
+Delle $16$ stringhe, esattamente $8$ hanno $y\cdot a=0$; togliendo quella nulla ne restano $7$. Ogni lettura nuova dimezza le stringhe rimaste, e con tre letture indipendenti ne resta una sola oltre allo zero.
+@ Of the $16$ strings, exactly $8$ have $y\cdot a=0$; leaving out the null one $7$ are left. Each new reading halves the remaining strings, and with three independent readings only one is left besides zero.
+:::
+::: laboratorio oracolo
+{"vista":"simon","qubit":4,"periodo":9,"seme":2}
+---
+Cerca prima una coppia toccando le caselle, e conta quante te ne servono. Poi ricomincia con le letture quantistiche: quante ne occorrono? Che cosa succede quando esce una lettura che si può ottenere sommando quelle già avute?
+@ First look for a pair by touching the cells, and count how many you need. Then start again with the quantum readings: how many are needed? What happens when a reading comes out that can be obtained by adding those already collected?
+:::
+Con sedici ingressi i due metodi si equivalgono. La differenza nasce crescendo: ogni bit in più moltiplica per circa $1{,}4$ le domande ordinarie, e aggiunge una lettura a quelle quantistiche.
+@ With sixteen inputs the two methods are equivalent. The difference appears with growth: each extra bit multiplies the ordinary questions by about $1.4$, and adds one reading to the quantum ones.
+
+# formalismo
+::: definizione Il problema di Simon ¦ Simon's problem
+$f$ va da $n$ bit a $m\ge n-1$ bit. Esiste una stringa $a\neq0$ tale che $f(x)=f(z)$ se e solo se $z=x$ oppure $z=x\oplus a$. Si chiede $a$, usando $f$ come scatola chiusa.
+@ $f$ goes from $n$ bits to $m\ge n-1$ bits. There is a string $a\neq0$ such that $f(x)=f(z)$ if and only if $z=x$ or $z=x\oplus a$. We ask for $a$, using $f$ as a closed box.
+:::
+Questa volta il valore di $f$ ha molti bit, e l'uscita parte da $\ket{0\cdots0}$. Il circuito è $H$ sugli $n$ ingressi, la scatola, $H$ sugli $n$ ingressi, lettura degli ingressi.
+@ This time the value of $f$ has many bits, and the output starts from $\ket{0\cdots0}$. The circuit is $H$ on the $n$ inputs, the box, $H$ on the $n$ inputs, reading of the inputs.
+**Dopo la scatola.** Lo stato è $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. Immaginiamo di leggere l'uscita, e che esca un certo valore. Gli ingressi compatibili sono due, $x_0$ e $x_0\oplus a$, e il registro resta in
+@ **After the box.** The state is $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. Imagine reading the output, and that a certain value comes out. The compatible inputs are two, $x_0$ and $x_0\oplus a$, and the register is left in
+= $$\frac1{\sqrt2}\bigl(\ket{x_0}+\ket{x_0\oplus a}\bigr).$$
+Ecco $a$, scritto nella distanza fra i due termini. Leggere subito darebbe uno dei due a caso, con $x_0$ diverso ogni volta: nessuna informazione. Le $H$ eliminano $x_0$.
+@ Here is $a$, written in the distance between the two terms. Reading at once would give one of the two at random, with a different $x_0$ each time: no information. The $H$ gates remove $x_0$.
+::: lettura Che cosa sopravvive ¦ What survives
+{{fig:coppiedisimon}}
+---
+$$H^{\otimes n}\,\frac{\ket{x_0}+\ket{x_0\oplus a}}{\sqrt2}=\frac1{\sqrt{2^{n+1}}}\sum_y\parte{f}{(-1)^{x_0\cdot y}}\,\parte{a}{\bigl(1+(-1)^{a\cdot y}\bigr)}\ket y$$
+[f] $(-1)^{x_0\cdot y}$ : dipende dalla coppia uscita, ed è un segno: le probabilità lo ignorano
+@ it depends on the pair that came out, and it is a sign: probabilities ignore it
+[a] $1+(-1)^{a\cdot y}$ : vale $2$ se $a\cdot y=0$, e $0$ se $a\cdot y=1$: escono soltanto le $y$ del primo tipo
+@ it is $2$ if $a\cdot y=0$, and $0$ if $a\cdot y=1$: only the $y$ of the first type come out
+:::
+::: legge L'algoritmo di Simon ¦ Simon's algorithm
+Ogni esecuzione dà una stringa $y$ scelta a caso, in modo uniforme, fra le $2^{n-1}$ con $a\cdot y=0$. Con $n-1$ letture indipendenti il sistema $y_1\cdot a=0,\dots,y_{n-1}\cdot a=0$ ha una sola soluzione diversa da zero, ed è il periodo. In media bastano meno di $n+1$ esecuzioni.
+@ Each run gives a string $y$ chosen at random, uniformly, among the $2^{n-1}$ with $a\cdot y=0$. With $n-1$ independent readings the system $y_1\cdot a=0,\dots,y_{n-1}\cdot a=0$ has only one nonzero solution, and it is the period. On average fewer than $n+1$ runs suffice.
+:::
+Il lavoro si divide fra due macchine. Quella quantistica produce equazioni, quella ordinaria le risolve con l'eliminazione, la stessa dei [sistemi lineari](unit:sistemi-lineari-3), usando la somma senza riporto. Alla fine si controlla con due domande: se $f(0)=f(a)$ il periodo è giusto.
+@ The work is divided between two machines. The quantum one produces equations, the ordinary one solves them by elimination, the same as for [linear systems](unit:sistemi-lineari-3), using addition without carry. In the end we check with two questions: if $f(0)=f(a)$ the period is right.
+**L'uscita si può lasciare stare.** Leggere l'uscita serviva al ragionamento. Se nessuno la legge, le probabilità sugli ingressi sono le stesse, perché ciò che si fa su un registro lascia intatte le statistiche dell'altro.
+@ **The output can be left alone.** Reading the output served the argument. If nobody reads it, the probabilities on the inputs are the same, because what is done on one register leaves the statistics of the other intact.
+::: approfondimento Quanto costa la strada ordinaria ¦ How much the ordinary road costs
+Dopo $k$ domande con etichette tutte diverse, le coppie controllate sono $\tfrac{k(k-1)}2$, e ciascuna esclude un valore di $a$. I valori sono $2^n-1$: per arrivare a metà servono circa $k\approx2^{n/2}$ domande. È lo stesso conto dei compleanni che dice quante persone servono perché due festeggino lo stesso giorno. Il vantaggio quantistico viene dalla promessa, che è una struttura rigida. Se le coppie fossero assortite a caso, senza un $a$ comune, il guadagno si ridurrebbe a una potenza: da $2^{n/2}$ a circa $2^{n/3}$.
+@ After $k$ questions with all different labels, the pairs checked are $\tfrac{k(k-1)}2$, and each rules out one value of $a$. The values are $2^n-1$: to get halfway about $k\approx2^{n/2}$ questions are needed. It is the same birthday calculation that says how many people are needed for two to celebrate on the same day. The quantum advantage comes from the promise, which is a rigid structure. If the pairs were matched at random, without a common $a$, the gain would shrink to a power: from $2^{n/2}$ to about $2^{n/3}$.
+:::
+
+# dimostrazione
+**Le letture possibili.** L'ampiezza di $\ket y$ è $\tfrac1{\sqrt{2^{n+1}}}\bigl((-1)^{x_0\cdot y}+(-1)^{(x_0\oplus a)\cdot y}\bigr)$. Poiché $(x_0\oplus a)\cdot y=x_0\cdot y\oplus a\cdot y$, si raccoglie $(-1)^{x_0\cdot y}$ e resta $1+(-1)^{a\cdot y}$. Se $a\cdot y=0$ la probabilità è $\tfrac4{2^{n+1}}=\tfrac1{2^{n-1}}$, uguale per tutte; altrimenti è zero. $\square$
+@ **The possible readings.** The amplitude of $\ket y$ is $\tfrac1{\sqrt{2^{n+1}}}\bigl((-1)^{x_0\cdot y}+(-1)^{(x_0\oplus a)\cdot y}\bigr)$. Since $(x_0\oplus a)\cdot y=x_0\cdot y\oplus a\cdot y$, we collect $(-1)^{x_0\cdot y}$ and $1+(-1)^{a\cdot y}$ is left. If $a\cdot y=0$ the probability is $\tfrac4{2^{n+1}}=\tfrac1{2^{n-1}}$, the same for all; otherwise it is zero. $\square$
+**Quante esecuzioni.** Quando si hanno $j$ letture indipendenti, quelle che se ne ricavano per somma sono $2^j$. Una nuova lettura cade fra queste con probabilità $2^j/2^{n-1}$, e allora è inutile. L'attesa per passare da $j$ a $j+1$ è $\dfrac1{1-2^{j-n+1}}$. Sommando per $j=0,\dots,n-2$ si trova
+@ **How many runs.** When we have $j$ independent readings, those obtained from them by addition are $2^j$. A new reading falls among these with probability $2^j/2^{n-1}$, and then it is useless. The wait to go from $j$ to $j+1$ is $\dfrac1{1-2^{j-n+1}}$. Adding for $j=0,\dots,n-2$ we find
+= $$\sum_{i=1}^{n-1}\frac1{1-2^{-i}}=(n-1)+\sum_{i=1}^{n-1}\frac1{2^i-1}<n-1+1{,}61.$$
+La somma $1+\tfrac13+\tfrac17+\tfrac1{15}+\cdots$ vale infatti circa $1{,}607$. $\square$
+@ The sum $1+\tfrac13+\tfrac17+\tfrac1{15}+\cdots$ is in fact about $1.607$. $\square$
+**Il limite ordinario.** Prima di incontrare una coppia, le etichette sono tutte diverse e scelte a caso, quindi dicono soltanto quali $a$ sono esclusi. Dopo $k$ domande sono al più $\tfrac{k(k-1)}2$. Se $a$ è uniforme fra $2^n-1$ valori, la probabilità di aver incontrato la coppia è al più $\dfrac{k(k-1)}{2(2^n-1)}$: per farla arrivare a $\tfrac12$ serve $k(k-1)\ge2^n-1$. $\square$
+@ **The ordinary limit.** Before meeting a pair, the labels are all different and chosen at random, so they only say which $a$ are ruled out. After $k$ questions these are at most $\tfrac{k(k-1)}2$. If $a$ is uniform among $2^n-1$ values, the probability of having met the pair is at most $\dfrac{k(k-1)}{2(2^n-1)}$: to bring it to $\tfrac12$ we need $k(k-1)\ge2^n-1$. $\square$
+
+# esempi
+::: esempio Tre bit, due letture ¦ Three bits, two readings
+Con $n=3$ sono uscite $y=101$ e $y=111$. Qual è il periodo?
+@ With $n=3$ the readings $y=101$ and $y=111$ came out. What is the period?
+**Le equazioni.** $a_2\oplus a_0=0$ e $a_2\oplus a_1\oplus a_0=0$.
+@ **The equations.** $a_2\oplus a_0=0$ and $a_2\oplus a_1\oplus a_0=0$.
+**La soluzione.** Dalla prima $a_2=a_0$; sostituendo nella seconda $a_1=0$. L'unica stringa diversa da zero è $101$.
+@ **The solution.** From the first $a_2=a_0$; substituting in the second $a_1=0$. The only nonzero string is $101$.
+**Il controllo.** È il periodo della figura: $f(000)=f(101)=A$.
+@ **The check.** It is the period of the figure: $f(000)=f(101)=A$.
+:::
+::: esempio Una lettura di troppo ¦ One reading too many
+Con $n=4$ escono nell'ordine $0110$, $1001$, $1111$, $0000$, $0010$. Quali servono? Quanto vale $a$?
+@ With $n=4$ the readings come out in the order $0110$, $1001$, $1111$, $0000$, $0010$. Which are useful? What is $a$?
+**Quelle utili.** $0110$ e $1001$ sono indipendenti. $1111$ è la loro somma, $0000$ è sempre vera: nessuna delle due aggiunge condizioni. $0010$ è nuova.
+@ **The useful ones.** $0110$ and $1001$ are independent. $1111$ is their sum, $0000$ is always true: neither adds conditions. $0010$ is new.
+**Il sistema.** $a_1=0$, poi $a_2\oplus a_1=0$ dà $a_2=0$, e $a_3\oplus a_0=0$ dà $a_3=a_0=1$. Il periodo è $1001$.
+@ **The system.** $a_1=0$, then $a_2\oplus a_1=0$ gives $a_2=0$, and $a_3\oplus a_0=0$ gives $a_3=a_0=1$. The period is $1001$.
+**La lettura.** Cinque esecuzioni per tre equazioni utili: poco più della media, che per $n=4$ è $4{,}48$.
+@ **The reading.** Five runs for three useful equations: a little more than the average, which for $n=4$ is $4.48$.
+:::
+::: esempio Cento bit ¦ A hundred bits
+Con $n=100$ una macchina ordinaria fa un miliardo di domande al secondo, una quantistica mille. Quanto impiegano?
+@ With $n=100$ an ordinary machine asks a billion questions per second, a quantum one a thousand. How long do they take?
+**L'ordinaria.** Circa $2^{50}\approx1{,}13\cdot10^{15}$ domande: $1{,}13\cdot10^6$ secondi, tredici giorni.
+@ **The ordinary one.** About $2^{50}\approx1.13\cdot10^{15}$ questions: $1.13\cdot10^6$ seconds, thirteen days.
+**La quantistica.** Circa $101$ esecuzioni: un decimo di secondo, più il sistema da risolvere.
+@ **The quantum one.** About $101$ runs: a tenth of a second, plus the system to be solved.
+**La lettura.** Raddoppiando $n$ la prima passa a circa quarantamila miliardi di anni, la seconda a due decimi di secondo. È una distanza che nessuna differenza di velocità può colmare.
+@ **The reading.** Doubling $n$ the first goes to about forty thousand billion years, the second to two tenths of a second. It is a distance that no difference in speed can bridge.
+:::
+```python Letture ed equazioni, contro la ricerca di una coppia ¦ Readings and equations, against the search for a pair
+from random import Random
+
+r = Random(5)
+
+def ⟦parità¦parity⟧(x):
+    return bin(x).count("1") % 2
+
+def ⟦quantistica¦quantum⟧(n, a):
+    ⟦"""Raccoglie letture finché ne ha n-1 indipendenti; poi cerca l'unica stringa compatibile."""¦"""Collects readings until n-1 are independent; then looks for the only compatible string."""⟧
+    ⟦righe, volte¦rows, runs⟧ = [], 0
+    while len(⟦righe¦rows⟧) < n - 1:
+        ⟦volte¦runs⟧ += 1
+        y = r.getrandbits(n)
+        while ⟦parità¦parity⟧(y & a):                 # ⟦l'interferenza cancella le y con a·y = 1¦interference cancels the y with a·y = 1⟧
+            y = r.getrandbits(n)
+        for ⟦riga¦row⟧ in ⟦righe¦rows⟧:
+            y = min(y, y ^ ⟦riga¦row⟧)
+        if y:
+            ⟦righe¦rows⟧ = sorted([*⟦righe¦rows⟧, y], reverse=True)
+    ⟦trovato¦found⟧ = next(s for s in range(1, 2**n) if not any(⟦parità¦parity⟧(s & y) for y in ⟦righe¦rows⟧))
+    return ⟦volte, trovato¦runs, found⟧
+
+def ⟦ordinaria¦ordinary⟧(n, a):
+    ⟦"""Domande a caso, tutte diverse, finché due etichette coincidono."""¦"""Random questions, all different, until two labels coincide."""⟧
+    ⟦viste¦seen⟧ = set()
+    for k, x in enumerate(r.sample(range(2**n), 2**n), 1):
+        if min(x, x ^ a) in ⟦viste¦seen⟧:
+            return k
+        ⟦viste¦seen⟧.add(min(x, x ^ a))
+
+for n in (4, 8, 12):
+    q, o, ⟦giusti¦right⟧ = 0, 0, 0
+    for _ in range(300):
+        a = r.randrange(1, 2**n)
+        k, s = ⟦quantistica¦quantum⟧(n, a)
+        q, o, ⟦giusti¦right⟧ = q + k, o + ⟦ordinaria¦ordinary⟧(n, a), ⟦giusti¦right⟧ + (s == a)
+    ⟦attesa¦expected⟧ = sum(1 / (1 - 2.0**-i) for i in range(1, n))
+    print(f"n = {n:2}  ⟦letture¦readings⟧ {q / 300:5.2f} (⟦attese¦expected⟧ {⟦attesa¦expected⟧:5.2f})  ⟦domande ordinarie¦ordinary questions⟧ {o / 300:6.1f}  ⟦giusti¦right⟧ {⟦giusti¦right⟧}/300")
+>>> uscita
+⟦n =  4  letture  4.49 (attese  4.48)  domande ordinarie    5.0  giusti 300/300¦n =  4  readings  4.49 (expected  4.48)  ordinary questions    5.0  right 300/300⟧
+⟦n =  8  letture  8.71 (attese  8.60)  domande ordinarie   19.6  giusti 300/300¦n =  8  readings  8.71 (expected  8.60)  ordinary questions   19.6  right 300/300⟧
+⟦n = 12  letture 12.61 (attese 12.61)  domande ordinarie   78.8  giusti 300/300¦n = 12  readings 12.61 (expected 12.61)  ordinary questions   78.8  right 300/300⟧
+```
+La macchina quantistica è simulata usando la legge delle letture. Passando da $8$ a $12$ bit le letture crescono di quattro, le domande ordinarie si moltiplicano per circa quattro.
+@ The quantum machine is simulated using the law of the readings. Going from $8$ to $12$ bits the readings grow by four, the ordinary questions are multiplied by about four.
+
+# errori
+::: errore Prendere una lettura per il periodo ¦ Taking a reading for the period
+Una lettura $y$ soddisfa $a\cdot y=0$, e di solito è diversa da $a$. Può perfino coincidere con $a$, quando $a$ ha un numero pari di uno. Il periodo esce dal sistema.
+@ A reading $y$ satisfies $a\cdot y=0$, and is usually different from $a$. It may even coincide with $a$, when $a$ has an even number of ones. The period comes out of the system.
+:::
+::: errore Mettere insieme letture e coppie ¦ Mixing readings and pairs
+Dopo la scatola il registro contiene una coppia $x_0$, $x_0\oplus a$. In ogni esecuzione la coppia è diversa: sommare gli ingressi letti in due esecuzioni dà una stringa qualunque.
+@ After the box the register contains a pair $x_0$, $x_0\oplus a$. In every run the pair is different: adding the inputs read in two runs gives an arbitrary string.
+:::
+::: errore Fermarsi dopo n−1 esecuzioni ¦ Stopping after n−1 runs
+Le esecuzioni possono dare letture ripetute o nulle. Conta il numero di equazioni **indipendenti**, e la probabilità che le prime $n-1$ lo siano tutte è vicina al $29\%$.
+@ The runs may give repeated or null readings. What counts is the number of **independent** equations, and the probability that the first $n-1$ all are is close to $29\%$.
+:::
+
+# esercizi
+::: esercizio Compatibile o no ¦ Compatible or not [base]
+Il periodo è $a=0110$. Quali di queste letture possono uscire: $1001$, $0100$, $1111$, $0111$?
+@ The period is $a=0110$. Which of these readings can come out: $1001$, $0100$, $1111$, $0111$?
+>>> soluzione
+**I prodotti.** $1001$: nessun posto in comune, $0$. $0100$: uno, $1$. $1111$: due, $0$. $0111$: due, $0$.
+@ **The products.** $1001$: no shared place, $0$. $0100$: one, $1$. $1111$: two, $0$. $0111$: two, $0$.
+---
+**La risposta.** Tutte tranne $0100$.
+@ **The answer.** All except $0100$.
+:::
+::: esercizio Risolvere il sistema ¦ Solving the system [base]
+Con $n=4$ sono uscite $1100$, $0110$, $0011$. Quanto vale $a$?
+@ With $n=4$ the readings $1100$, $0110$, $0011$ came out. What is $a$?
+>>> soluzione
+**Le equazioni.** $a_3=a_2$, $a_2=a_1$, $a_1=a_0$.
+@ **The equations.** $a_3=a_2$, $a_2=a_1$, $a_1=a_0$.
+---
+**La soluzione.** Tutti uguali e diversi da zero: $a=1111$.
+@ **The solution.** All equal and nonzero: $a=1111$.
+:::
+::: esercizio Le prime tre letture ¦ The first three readings [medio]
+Con $n=4$ le letture possibili sono $8$. Qual è la probabilità che le prime tre siano indipendenti, e quindi bastino?
+@ With $n=4$ the possible readings are $8$. What is the probability that the first three are independent, and therefore enough?
+>>> soluzione
+**Una alla volta.** La prima deve essere diversa da zero: $\tfrac78$. La seconda deve stare fuori da $\{0,y_1\}$: $\tfrac68$. La terza fuori dalle quattro stringhe generate: $\tfrac48$.
+@ **One at a time.** The first must be nonzero: $\tfrac78$. The second must lie outside $\{0,y_1\}$: $\tfrac68$. The third outside the four strings generated: $\tfrac48$.
+---
+**Il prodotto.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0{,}33$. Al crescere di $n$ il prodotto $\prod(1-2^{-i})$ scende verso $0{,}289$ e lì si ferma.
+@ **The product.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0.33$. As $n$ grows the product $\prod(1-2^{-i})$ falls towards $0.289$ and stops there.
+:::
+::: esercizio E se il periodo non c'è? ¦ And if there is no period? [medio]
+Ti dicono che $f$ ha un periodo $a\neq0$ oppure che ha tutte le etichette diverse. Quali letture escono nel secondo caso? Come distingui i due casi?
+@ You are told that $f$ has a period $a\neq0$ or that all its labels are different. Which readings come out in the second case? How do you tell the two cases apart?
+>>> soluzione
+**Etichette tutte diverse.** Dopo la scatola resta un ingresso solo, $\ket{x_0}$. Le $H$ lo portano in tutte le $2^n$ stringhe con la stessa probabilità.
+@ **All different labels.** After the box a single input is left, $\ket{x_0}$. The $H$ gates take it to all the $2^n$ strings with the same probability.
+---
+**La differenza.** Con un periodo le letture stanno in una metà delle stringhe, e le indipendenti sono al più $n-1$. Se se ne trovano $n$ indipendenti, il periodo non esiste.
+@ **The difference.** With a period the readings lie in half of the strings, and the independent ones are at most $n-1$. If $n$ independent ones are found, the period does not exist.
+---
+**Il rischio.** Se dopo $n+10$ letture le indipendenti sono ancora $n-1$, si risolve il sistema e si controlla $f(0)=f(a)$. Due domande tolgono ogni dubbio.
+@ **The risk.** If after $n+10$ readings the independent ones are still $n-1$, we solve the system and check $f(0)=f(a)$. Two questions remove every doubt.
+:::
+::: esercizio Un cifrario che cade ¦ A cipher that falls [avanzato]
+Un cifrario di prova usa due chiavi segrete $k_1,k_2$ di $n$ bit e una permutazione nota $P$: cifra $x$ in $E(x)=P(x\oplus k_1)\oplus k_2$. Mostra che $f(x)=E(x)\oplus P(x)$ soddisfa $f(x)=f(x\oplus k_1)$. Che cosa ne segue, per chi può interrogare $E$ in sovrapposizione?
+@ A test cipher uses two secret keys $k_1,k_2$ of $n$ bits and a known permutation $P$: it encrypts $x$ as $E(x)=P(x\oplus k_1)\oplus k_2$. Show that $f(x)=E(x)\oplus P(x)$ satisfies $f(x)=f(x\oplus k_1)$. What follows, for someone who can question $E$ in superposition?
+>>> soluzione
+**Il conto.** $f(x\oplus k_1)=P(x\oplus k_1\oplus k_1)\oplus k_2\oplus P(x\oplus k_1)=P(x)\oplus k_2\oplus P(x\oplus k_1)$.
+@ **The calculation.** $f(x\oplus k_1)=P(x\oplus k_1\oplus k_1)\oplus k_2\oplus P(x\oplus k_1)=P(x)\oplus k_2\oplus P(x\oplus k_1)$.
+---
+**Il confronto.** $f(x)=P(x\oplus k_1)\oplus k_2\oplus P(x)$: sono gli stessi tre addendi. Il periodo nascosto è $k_1$.
+@ **The comparison.** $f(x)=P(x\oplus k_1)\oplus k_2\oplus P(x)$: they are the same three addends. The hidden period is $k_1$.
+---
+**La conseguenza.** Con circa $n$ letture si trova $k_1$, e poi $k_2=E(0)\oplus P(k_1)$. L'attacco richiede che il dispositivo cifri sovrapposizioni. Chi possiede soltanto messaggi già cifrati, scritti su un disco, ne resta escluso. $\square$
+@ **The consequence.** With about $n$ readings we find $k_1$, and then $k_2=E(0)\oplus P(k_1)$. The attack requires the device to encrypt superpositions. Whoever only has messages already encrypted, written on a disk, cannot carry it out. $\square$
+:::
+
+# domande
+::: domanda Una lettura ripetuta ¦ A repeated reading
+Esce due volte la stessa $y$. Che cosa fai?
+@ The same $y$ comes out twice. What do you do?
+( ) Concludi che $y$ è il periodo. | $y$ è legata ad $a$ da $a\cdot y=0$, e di solito è diversa.
+@ You conclude that $y$ is the period. | $y$ is tied to $a$ by $a\cdot y=0$, and is usually different.
+( ) Ricominci da capo, perché la macchina ha sbagliato. | Le ripetizioni sono previste: le letture sono estratte a caso.
+@ You start over, because the machine has erred. | Repetitions are expected: the readings are drawn at random.
+(x) La ignori e fai un'altra esecuzione. | Un'equazione già scritta non restringe i periodi possibili.
+@ You ignore it and do another run. | An equation already written does not narrow the possible periods.
+:::
+::: domanda Da dove viene il vantaggio ¦ Where the advantage comes from
+Che cosa rende il problema di Simon tanto più facile per una macchina quantistica?
+@ What makes Simon's problem so much easier for a quantum machine?
+(x) Tutte le coppie hanno la stessa distanza, e l'interferenza la fa emergere. | Con coppie assortite a caso il guadagno sarebbe molto minore.
+@ All the pairs have the same distance, and interference brings it out. | With pairs matched at random the gain would be much smaller.
+( ) La macchina legge tutte le etichette insieme. | Ne può leggere una per esecuzione.
+@ The machine reads all the labels together. | It can read one per run.
+( ) Le porte quantistiche sono più veloci. | Il conto riguarda il numero di domande, qualunque sia la velocità.
+@ Quantum gates are faster. | The count concerns the number of questions, whatever the speed.
+:::
+::: domanda Il controllo finale ¦ The final check
+Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
+@ You have solved the system and found $a$. How do you verify the result?
+(x) Chiedendo $f(0)$ e $f(a)$, e controllando che siano uguali. | Per la promessa due etichette uguali distano esattamente $a$.
+@ By asking $f(0)$ and $f(a)$, and checking that they are equal. | By the promise two equal labels are exactly $a$ apart.
+( ) È impossibile: il segreto resta soltanto probabile. | Una coppia con la stessa etichetta è una prova.
+@ It cannot be done: the secret stays probable. | A pair with the same label is a proof.
+( ) Ripetendo tutto molte volte. | Funziona, e costa cento volte tanto.
+@ By repeating everything many times. | It works, and costs a hundred times as much.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Dopo la scatola il registro contiene due ingressi a distanza $a$; le $H$ tolgono la posizione e lasciano la distanza.
+@ After the box the register contains two inputs at distance $a$; the $H$ gates remove the position and leave the distance.
+- Ogni lettura è un'equazione $a\cdot y=0$: con $n-1$ indipendenti si trova $a$.
+@ Each reading is an equation $a\cdot y=0$: with $n-1$ independent ones we find $a$.
+- Circa $n$ esecuzioni contro circa $2^{n/2}$: la distanza è esponenziale anche per chi tira monete.
+@ About $n$ runs against about $2^{n/2}$: the distance is exponential even for those who toss coins.
+- La macchina quantistica dà indizi, quella ordinaria li mette insieme e controlla.
+@ The quantum machine gives clues, the ordinary one puts them together and checks.
+:::
+**Prima di questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3); [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
+@ **Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Dopo questa lezione**: [Cercare senza indizi](unit:algoritmo-di-grover-1), per il caso senza struttura; [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), per i periodi fra numeri interi.
+@ **After this lesson**: [Searching without clues](unit:algoritmo-di-grover-1), for the case without structure; [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.5; D. R. Simon, «On the power of quantum computation», 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, «Breaking symmetric cryptosystems using quantum period finding», 2016.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.5; D. R. Simon, “On the power of quantum computation”, 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, “Breaking symmetric cryptosystems using quantum period finding”, 2016.

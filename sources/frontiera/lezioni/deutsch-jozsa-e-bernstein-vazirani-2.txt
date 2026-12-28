@@ -1,0 +1,290 @@
+unit: deutsch-jozsa-e-bernstein-vazirani-2
+titolo: Costante o divisa a metà ¦ Constant or split in half
+sottotitolo: Che cosa fanno molte H insieme, e l'algoritmo di Deutsch e Jozsa ¦ What many H do together, and the algorithm of Deutsch and Jozsa
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Quante domande per esserne sicuri? ¦ How many questions to be sure?
+Una funzione $f$ prende $20$ bit e restituisce $0$ o $1$. Ti garantiscono che appartiene a uno di due tipi: vale lo stesso per tutti gli ingressi, oppure vale $0$ esattamente per metà e $1$ per l'altra metà. Chiedi il valore in $500\,000$ ingressi, e trovi sempre $0$. Puoi concludere che è costante?
+@ A function $f$ takes $20$ bits and returns $0$ or $1$. You are guaranteed that it belongs to one of two types: it is the same for all inputs, or it is $0$ for exactly half and $1$ for the other half. You ask for the value at $500\,000$ inputs, and always find $0$. Can you conclude that it is constant?
+:::
+Con certezza, no. Gli ingressi sono $2^{20}=1\,048\,576$, e la metà è $524\,288$: tutti gli $0$ visti finora potrebbero stare in quella metà. Serve una domanda in più della metà, cioè $524\,289$, per escludere ogni dubbio. L'algoritmo di Deutsch e Jozsa, del 1992, ne usa una.
+@ With certainty, no. The inputs are $2^{20}=1\,048\,576$, and half is $524\,288$: all the $0$ seen so far could lie in that half. One question more than half is needed, that is $524\,289$, to rule out every doubt. The algorithm of Deutsch and Jozsa, from 1992, uses one.
+
+# idea
+::: idea Mille persone su una pedana ¦ A thousand people on a platform
+Mille persone stanno su una pedana appoggiata al centro. Se tutte si spostano di un passo dalla stessa parte la pedana si inclina con violenza. Se metà va a destra e metà a sinistra resta in equilibrio perfetto. Per sapere quale dei due casi si è verificato basta guardare la pedana, senza seguire nessuno.
+@ A thousand people stand on a platform resting on its centre. If all move one step to the same side the platform tilts violently. If half go right and half go left it stays in perfect balance. To know which of the two cases has occurred it is enough to look at the platform, without following anyone.
+:::
+I passi sono i segni $(-1)^{f(x)}$, la pedana è l'ampiezza di una sola configurazione, quella con tutti zeri. Se i segni sono concordi l'ampiezza vale $\pm1$; se si pareggiano vale esattamente zero.
+@ The steps are the signs $(-1)^{f(x)}$, the platform is the amplitude of a single configuration, the one with all zeros. If the signs agree the amplitude is $\pm1$; if they balance it is exactly zero.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una pedana quasi in equilibrio si inclina poco, e lo si vede. Un'ampiezza piccola si manifesta soltanto come un risultato raro.
+@ A platform almost in balance tilts a little, and one sees it. A small amplitude shows only as a rare result.
+- Sulla pedana ci sono mille persone. Qui i segni sono $2^n$, e li portano $n$ qubit.
+@ On the platform there are a thousand people. Here the signs are $2^n$, and $n$ qubits carry them.
+
+# esperimento
+Il laboratorio ha tre qubit di ingresso e quindi otto valori di $f$. In alto si scelgono i valori toccando le caselle, sotto si vede che cosa si legge alla fine, con la sua probabilità.
+@ The laboratory has three input qubits and hence eight values of $f$. At the top the values are chosen by touching the cells, below we see what is read at the end, with its probability.
+::: previsione Un solo uno ¦ A single one
+Questa $f$ vale $1$ in un ingresso solo degli otto, quindi non mantiene la promessa. Con quale probabilità si legge $000$?
+@ This $f$ is $1$ at only one of the eight inputs, so it does not keep the promise. With what probability do we read $000$?
+( ) Zero, perché $f$ è diversa da una costante.
+@ Zero, because $f$ differs from a constant.
+( ) $\tfrac78$, cioè la quota degli zeri.
+@ $\tfrac78$, that is the share of zeros.
+(x) $\tfrac9{16}$.
+@ $\tfrac9{16}$.
+( ) Uno, perché $f$ è quasi costante.
+@ One, because $f$ is almost constant.
+>>> esito
+Sette segni sono $+$ e uno è $-$: la media vale $\tfrac{7-1}8=\tfrac34$, e la probabilità è il suo quadrato, $\tfrac9{16}$. Una lettura diversa da $000$ smaschera la funzione, e può richiedere qualche tentativo.
+@ Seven signs are $+$ and one is $-$: the average is $\tfrac{7-1}8=\tfrac34$, and the probability is its square, $\tfrac9{16}$. A reading other than $000$ unmasks the function, and it may take a few attempts.
+:::
+::: laboratorio oracolo
+{"vista":"jozsa","valori":[0,1,1,0,1,0,0,1]}
+---
+Parti dalla funzione proposta, che è divisa a metà: si legge sempre la stessa terna? Trova un'altra funzione divisa a metà che dia più letture possibili. Poi prova con due, tre e quattro valori a $1$ e segui la probabilità di $000$.
+@ Start from the function given, which is split in half: do we always read the same triple? Find another function split in half that gives several possible readings. Then try with two, three and four values at $1$ and follow the probability of $000$.
+:::
+La casella $000$ sente soltanto **quanti** segni sono negativi. Le altre sette caselle sentono anche **dove** sono.
+@ The cell $000$ only feels **how many** signs are negative. The other seven cells also feel **where** they are.
+
+# formalismo
+Una $H$ su un qubit porta $\ket x$ in $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^x\ket1\bigr)$, cioè dà il segno meno alla sola coppia in cui si parte da $1$ e si arriva a $1$. Con $n$ qubit i segni si moltiplicano, uno per filo.
+@ An $H$ on a qubit takes $\ket x$ to $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^x\ket1\bigr)$, that is it gives a minus sign only to the pair that starts from $1$ and arrives at $1$. With $n$ qubits the signs multiply, one per wire.
+::: definizione La parità dei bit in comune ¦ The parity of the shared bits
+Per due stringhe di $n$ bit, $x\cdot y=x_{n-1}y_{n-1}\oplus\dots\oplus x_0y_0$. Vale $0$ se i posti in cui entrambe hanno un $1$ sono in numero pari, $1$ se sono in numero dispari.
+@ For two strings of $n$ bits, $x\cdot y=x_{n-1}y_{n-1}\oplus\dots\oplus x_0y_0$. It is $0$ if the places where both have a $1$ are even in number, $1$ if they are odd in number.
+:::
+Per esempio $110\cdot011=1$, perché soltanto il posto centrale è acceso in entrambe. Con questa scrittura una $H$ per filo si riassume in una formula:
+@ For example $110\cdot011=1$, because only the middle place is on in both. With this notation one $H$ per wire is summed up in a formula:
+= $$H^{\otimes n}\ket x=\frac1{\sqrt{2^n}}\sum_y(-1)^{x\cdot y}\ket y.$$
+Il circuito di Deutsch e Jozsa è quello della [lezione precedente](unit:deutsch-jozsa-e-bernstein-vazirani-1), con $n$ fili di ingresso al posto di uno: $H$ su tutti, la scatola una volta, $H$ su tutti, lettura.
+@ The circuit of Deutsch and Jozsa is the one of the [previous lesson](unit:deutsch-jozsa-e-bernstein-vazirani-1), with $n$ input wires in place of one: $H$ on all, the box once, $H$ on all, reading.
+::: lettura La somma dei segni ¦ The sum of the signs
+{{fig:segnichesicancellano}}
+---
+$$P(0\cdots0)=\parte{s}{\Bigl(\frac1{2^n}\sum_x(-1)^{f(x)}\Bigr)^2}=\begin{cases}\parte{c}{1}&\parte{c}{f\text{ ⟦costante¦constant⟧}}\\\parte{b}{0}&\parte{b}{f\text{ ⟦divisa a metà¦split in half⟧}}\end{cases}$$
+[c] $f$ ⟦costante¦constant⟧ : segni tutti concordi, e si legge sempre $0\cdots0$
+@ all the signs agree, and we always read $0\cdots0$
+[b] $f$ ⟦divisa a metà¦split in half⟧ : tanti segni più quanti meno, e $0\cdots0$ non esce mai
+@ as many plus signs as minus signs, and $0\cdots0$ never comes out
+[s] ⟦la somma¦the sum⟧ : la sola quantità che si legge, uguale per tutti gli ordini dei valori
+@ the only quantity that is read, the same for every order of the values
+:::
+::: legge L'algoritmo di Deutsch e Jozsa ¦ The algorithm of Deutsch and Jozsa
+Si sa che $f$, su $n$ bit, è costante oppure divisa a metà. Una domanda alla scatola e $2n+2$ altre porte decidono con certezza. Senza porte quantistiche, per avere la certezza servono nel caso peggiore $2^{n-1}+1$ domande.
+@ It is known that $f$, on $n$ bits, is constant or split in half. One question to the box and $2n+2$ other gates decide with certainty. Without quantum gates, certainty requires in the worst case $2^{n-1}+1$ questions.
+:::
+**Il resto delle letture.** Le altre configurazioni hanno ciascuna la propria somma, con segni in più:
+@ **The rest of the readings.** The other configurations each have their own sum, with extra signs:
+= $$\widehat f(y)=\frac1{2^n}\sum_x(-1)^{f(x)\oplus x\cdot y},\qquad P(y)=\widehat f(y)^2.$$
+Il numero $\widehat f(y)$ misura quanto $f$ somiglia alla parità $x\cdot y$: vale $\pm1$ se coincidono sempre o mai, $0$ se coincidono metà delle volte. L'insieme di questi $2^n$ numeri è la **trasformata di Walsh** di $f$, usata da decenni nella teoria dei codici e nei cifrari.
+@ The number $\widehat f(y)$ measures how much $f$ resembles the parity $x\cdot y$: it is $\pm1$ if they always or never coincide, $0$ if they coincide half of the time. The set of these $2^n$ numbers is the **Walsh transform** of $f$, used for decades in coding theory and in ciphers.
+::: approfondimento Un vantaggio che svanisce con una moneta ¦ An advantage that vanishes with a coin
+Il confronto fra $1$ e $2^{n-1}+1$ riguarda chi pretende la certezza. Accettando un piccolo rischio, una macchina ordinaria sceglie ingressi a caso. Se $f$ è divisa a metà, dopo $k$ domande le risposte sono tutte uguali con probabilità di circa $2^{1-k}$: con $k=21$ il rischio è uno su un milione, qualunque sia $n$. Venti domande contro una sono un guadagno modesto. Il risultato di Deutsch e Jozsa separa le macchine quantistiche da quelle che non sbagliano mai; per separarle da quelle che possono tirare monete serve il problema di Simon, [due lezioni più avanti](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+@ The comparison between $1$ and $2^{n-1}+1$ concerns those who demand certainty. Accepting a small risk, an ordinary machine chooses random inputs. If $f$ is split in half, after $k$ questions the answers are all equal with probability about $2^{1-k}$: with $k=21$ the risk is one in a million, whatever $n$ is. Twenty questions against one are a modest gain. The result of Deutsch and Jozsa separates quantum machines from those that never err; to separate them from those that can toss coins we need Simon's problem, [two lessons ahead](unit:deutsch-jozsa-e-bernstein-vazirani-4).
+:::
+
+# dimostrazione
+**Molte H.** Per un qubit $H\ket{x_k}=\tfrac1{\sqrt2}\sum_{y_k}(-1)^{x_ky_k}\ket{y_k}$, dove $y_k$ vale $0$ o $1$. Il prodotto degli $n$ stati, svolto, contiene ogni stringa $y$ una volta. Il suo coefficiente è $\tfrac1{\sqrt{2^n}}$ per il prodotto dei segni $(-1)^{x_ky_k}$, che è $(-1)^{x\cdot y}$ perché conta soltanto se gli esponenti accesi sono pari o dispari. $\square$
+@ **Many H.** For one qubit $H\ket{x_k}=\tfrac1{\sqrt2}\sum_{y_k}(-1)^{x_ky_k}\ket{y_k}$, where $y_k$ is $0$ or $1$. The product of the $n$ states, expanded, contains each string $y$ once. Its coefficient is $\tfrac1{\sqrt{2^n}}$ times the product of the signs $(-1)^{x_ky_k}$, which is $(-1)^{x\cdot y}$ because it only matters whether the exponents that are on are even or odd in number. $\square$
+**L'algoritmo.** Dopo la scatola l'ingresso è $\tfrac1{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x$. Applicando la formula a ogni $\ket x$ si trova
+@ **The algorithm.** After the box the input is $\tfrac1{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x$. Applying the formula to each $\ket x$ we find
+= $$\frac1{2^n}\sum_y\Bigl(\sum_x(-1)^{f(x)}(-1)^{x\cdot y}\Bigr)\ket y.$$
+Per $y=0\cdots0$ il prodotto $x\cdot y$ è sempre $0$ e resta la somma dei segni: $\pm2^n$ se $f$ è costante, $0$ se è divisa a metà. $\square$
+@ For $y=0\cdots0$ the product $x\cdot y$ is always $0$ and the sum of the signs is left: $\pm2^n$ if $f$ is constant, $0$ if it is split in half. $\square$
+**Il limite ordinario.** Supponiamo che un metodo sicuro si fermi dopo $2^{n-1}$ domande. Un avversario risponde sempre $0$. Le risposte sono compatibili con $f=0$, e anche con la funzione che vale $0$ sugli ingressi chiesti e $1$ su tutti gli altri, che è divisa a metà. Il metodo dà la stessa conclusione nei due casi, e in uno sbaglia. $\square$
+@ **The ordinary limit.** Suppose a certain method stops after $2^{n-1}$ questions. An adversary always answers $0$. The answers are compatible with $f=0$, and also with the function that is $0$ on the inputs asked and $1$ on all the others, which is split in half. The method gives the same conclusion in both cases, and in one it is wrong. $\square$
+
+# esempi
+::: esempio Quattro ingressi, a mano ¦ Four inputs, by hand
+$f$ ha due bit e valori $f=(0,1,1,0)$ per $x=00,01,10,11$. Quale coppia si legge?
+@ $f$ has two bits and values $f=(0,1,1,0)$ for $x=00,01,10,11$. Which pair is read?
+**I segni.** $+,-,-,+$.
+@ **The signs.** $+,-,-,+$.
+**Le somme.** Per $y=00$: $1-1-1+1=0$. Per $y=01$ si cambia segno a $x=01$ e $x=11$: $1+1-1-1=0$. Per $y=10$ si cambia a $x=10$ e $11$: $1-1+1-1=0$. Per $y=11$ si cambia a $x=01$ e $10$: $1+1+1+1=4$.
+@ **The sums.** For $y=00$: $1-1-1+1=0$. For $y=01$ the sign changes at $x=01$ and $x=11$: $1+1-1-1=0$. For $y=10$ it changes at $x=10$ and $11$: $1-1+1-1=0$. For $y=11$ it changes at $x=01$ and $10$: $1+1+1+1=4$.
+**La lettura.** Si legge sempre $11$. La funzione è infatti $x_1\oplus x_0=x\cdot11$, e la lettura la nomina.
+@ **The reading.** We always read $11$. The function is in fact $x_1\oplus x_0=x\cdot11$, and the reading names it.
+:::
+::: esempio Un controllo di qualità ¦ A quality check
+Un circuito dovrebbe dare sempre $0$ su $30$ bit. Il guasto che si teme lo fa sbagliare su esattamente metà degli ingressi. Con quante prove a caso, su una macchina ordinaria, il rischio di non accorgersene scende sotto uno su un miliardo?
+@ A circuit should always give $0$ on $30$ bits. The fault we fear makes it wrong on exactly half of the inputs. With how many random tests, on an ordinary machine, does the risk of not noticing fall below one in a billion?
+**Una prova.** Un ingresso a caso rivela il guasto metà delle volte.
+@ **One test.** A random input reveals the fault half of the time.
+**Molte prove.** Dopo $k$ prove il guasto è sfuggito con probabilità $2^{-k}$, e $2^{-30}\approx0{,}93\cdot10^{-9}$: bastano $30$.
+@ **Many tests.** After $k$ tests the fault has escaped with probability $2^{-k}$, and $2^{-30}\approx0.93\cdot10^{-9}$: $30$ are enough.
+**La lettura.** Trenta prove di una scatola ordinaria sono poca cosa. Nella pratica nessuno sceglierebbe qui una macchina quantistica.
+@ **The reading.** Thirty tests of an ordinary box are little work. In practice nobody would choose a quantum machine here.
+:::
+::: esempio Fuori dalla promessa ¦ Outside the promise
+Su $n$ bit, $f$ vale $1$ in $m$ ingressi. Quale probabilità ha la lettura $0\cdots0$? Che cosa si sa se la si legge, senza nessuna promessa?
+@ On $n$ bits, $f$ is $1$ at $m$ inputs. What probability does the reading $0\cdots0$ have? What do we know if we read it, with no promise?
+**La somma.** $(2^n-m)-m=2^n-2m$, quindi $P=\Bigl(1-\dfrac{2m}{2^n}\Bigr)^2$.
+@ **The sum.** $(2^n-m)-m=2^n-2m$, so $P=\Bigl(1-\dfrac{2m}{2^n}\Bigr)^2$.
+**Un valore.** Con un quarto di uno, $m=2^n/4$ e $P=\tfrac14$.
+@ **One value.** With a quarter of ones, $m=2^n/4$ and $P=\tfrac14$.
+**La lettura.** Leggere $0\cdots0$ esclude soltanto il caso $m=2^{n-1}$. La promessa fa parte del problema, e senza di essa la risposta cambia significato.
+@ **The reading.** Reading $0\cdots0$ rules out only the case $m=2^{n-1}$. The promise is part of the problem, and without it the answer changes meaning.
+:::
+```python Tutte le letture di una funzione, e il metodo con le monete ¦ All the readings of a function, and the method with coins
+from random import Random
+
+def ⟦letture¦readings⟧(f):
+    ⟦"""Probabilità di ogni lettura: trasformata di Walsh dei segni, al quadrato."""¦"""Probability of each reading: Walsh transform of the signs, squared."""⟧
+    a, d = [(-1) ** v / len(f) for v in f], 1
+    while d < len(a):
+        for i in range(len(a)):
+            if not i & d:                      # ⟦una H sul qubit di peso d¦an H on the qubit of weight d⟧
+                a[i], a[i | d] = a[i] + a[i | d], a[i] - a[i | d]
+        d *= 2
+    return [x * x for x in a]
+
+⟦casi¦cases⟧ = {"⟦costante¦constant⟧": [1] * 8, "⟦parità¦parity⟧": [0, 1, 1, 0, 1, 0, 0, 1],
+        "⟦mezzi a caso¦random halves⟧": [0, 0, 0, 1, 0, 1, 1, 1], "⟦un solo uno¦a single one⟧": [0, 0, 0, 0, 0, 1, 0, 0]}
+for ⟦nome¦name⟧, f in ⟦casi¦cases⟧.items():
+    print(f"{⟦nome¦name⟧:15}", " ".join(f"{p:.4f}" for p in ⟦letture¦readings⟧(f)))
+
+r = Random(1)
+f = [k % 2 for k in range(1024)]              # ⟦divisa a metà, dieci bit¦split in half, ten bits⟧
+for k in (2, 5, 10):
+    ⟦sviste¦misses⟧ = sum(len({f[r.randrange(1024)] for _ in range(k)}) == 1 for _ in range(100_000))
+    print(f"{k:2} ⟦domande a caso: scambiata per costante¦random questions: mistaken for constant⟧ {⟦sviste¦misses⟧ / 1e5:.4f}, ⟦attesa¦expected⟧ {2 ** (1 - k):.4f}")
+>>> uscita
+⟦costante        1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000¦constant        1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000⟧
+⟦parità          0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 1.0000¦parity          0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 1.0000⟧
+⟦mezzi a caso    0.0000 0.2500 0.2500 0.0000 0.2500 0.0000 0.0000 0.2500¦random halves   0.0000 0.2500 0.2500 0.0000 0.2500 0.0000 0.0000 0.2500⟧
+⟦un solo uno     0.5625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625¦a single one    0.5625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625 0.0625⟧
+⟦ 2 domande a caso: scambiata per costante 0.5001, attesa 0.5000¦ 2 random questions: mistaken for constant 0.5001, expected 0.5000⟧
+⟦ 5 domande a caso: scambiata per costante 0.0626, attesa 0.0625¦ 5 random questions: mistaken for constant 0.0626, expected 0.0625⟧
+⟦10 domande a caso: scambiata per costante 0.0018, attesa 0.0020¦10 random questions: mistaken for constant 0.0018, expected 0.0020⟧
+```
+La prima colonna è la probabilità di leggere $000$: uno per la costante, zero per le due funzioni divise a metà. Ogni riga ha somma $1$.
+@ The first column is the probability of reading $000$: one for the constant, zero for the two functions split in half. Each row adds up to $1$.
+
+# errori
+::: errore Dire che è esponenzialmente più veloce di ogni macchina ordinaria ¦ Saying that it is exponentially faster than any ordinary machine
+Lo è rispetto alle macchine a cui è vietato sbagliare. Una macchina ordinaria che sceglie ingressi a caso risponde con venti domande e un rischio trascurabile.
+@ It is, compared with machines that are forbidden to err. An ordinary machine that chooses random inputs answers with twenty questions and a negligible risk.
+:::
+::: errore Leggere un solo qubit ¦ Reading only one qubit
+La risposta «costante» richiede che siano a zero **tutti** gli $n$ qubit. Una funzione divisa a metà può lasciare a zero molti di essi, come $f(x)=x_0$, che dà sempre $0\cdots01$.
+@ The answer “constant” requires **all** the $n$ qubits to be at zero. A function split in half may leave many of them at zero, like $f(x)=x_0$, which always gives $0\cdots01$.
+:::
+::: errore Usare l'algoritmo senza la promessa ¦ Using the algorithm without the promise
+Se $f$ può essere qualunque, leggere $0\cdots0$ dice poco: capita spesso con le funzioni quasi costanti. Una lettura diversa, invece, dimostra sempre che $f$ è variabile.
+@ If $f$ can be anything, reading $0\cdots0$ says little: it often happens with almost constant functions. A different reading, on the other hand, always proves that $f$ varies.
+:::
+
+# esercizi
+::: esercizio I segni di uno stato ¦ The signs of a state [base]
+Scrivi $H^{\otimes3}\ket{101}$. Quali configurazioni hanno il segno meno?
+@ Write $H^{\otimes3}\ket{101}$. Which configurations have the minus sign?
+>>> soluzione
+**La regola.** Il segno è $(-1)^{101\cdot y}=(-1)^{y_2+y_0}$: conta soltanto se il primo e l'ultimo bit di $y$ sono diversi.
+@ **The rule.** The sign is $(-1)^{101\cdot y}=(-1)^{y_2+y_0}$: it only matters whether the first and the last bit of $y$ differ.
+---
+**L'elenco.** Meno per $001$, $011$, $100$, $110$; più per $000$, $010$, $101$, $111$. Ogni termine ha modulo $\tfrac1{\sqrt8}$.
+@ **The list.** Minus for $001$, $011$, $100$, $110$; plus for $000$, $010$, $101$, $111$. Each term has modulus $\tfrac1{\sqrt8}$.
+:::
+::: esercizio Tre uno su otto ¦ Three ones out of eight [base]
+$f$ su tre bit vale $1$ in tre ingressi. Con quale probabilità si legge $000$? E se gli uno sono cinque?
+@ $f$ on three bits is $1$ at three inputs. With what probability do we read $000$? And if the ones are five?
+>>> soluzione
+**Tre.** La media dei segni è $\tfrac{5-3}8=\tfrac14$: probabilità $\tfrac1{16}$.
+@ **Three.** The average of the signs is $\tfrac{5-3}8=\tfrac14$: probability $\tfrac1{16}$.
+---
+**Cinque.** La media è $\tfrac{3-5}8=-\tfrac14$: la probabilità è la stessa. Scambiare gli $0$ con gli $1$ cambia un segno comune.
+@ **Five.** The average is $\tfrac{3-5}8=-\tfrac14$: the probability is the same. Swapping the $0$ with the $1$ changes a common sign.
+:::
+::: esercizio Il prodotto di due bit ¦ The product of two bits [medio]
+Sia $f(x_1,x_0)=x_1x_0$. Calcola la probabilità delle quattro letture. A quale parità somiglia di più questa funzione?
+@ Let $f(x_1,x_0)=x_1x_0$. Compute the probability of the four readings. Which parity does this function resemble most?
+>>> soluzione
+**I segni.** $+,+,+,-$.
+@ **The signs.** $+,+,+,-$.
+---
+**Le somme.** $y=00$: $2$. $y=01$: $1-1+1+1=2$. $y=10$: $1+1-1+1=2$. $y=11$: $1-1-1-1=-2$.
+@ **The sums.** $y=00$: $2$. $y=01$: $1-1+1+1=2$. $y=10$: $1+1-1+1=2$. $y=11$: $1-1-1-1=-2$.
+---
+**La risposta.** Ogni lettura ha probabilità $\tfrac14$: $f$ è alla stessa distanza da tutte le parità. Funzioni di questo tipo sono preziose nei cifrari, perché nessuna regola lineare le approssima bene.
+@ **The answer.** Each reading has probability $\tfrac14$: $f$ is at the same distance from all the parities. Functions of this kind are precious in ciphers, because no linear rule approximates them well.
+:::
+::: esercizio Rischio e domande ¦ Risk and questions [medio]
+Una macchina ordinaria fa $k$ domande a caso a una funzione divisa a metà e dichiara «costante» se le risposte sono tutte uguali. Dimostra che sbaglia con probabilità $2^{1-k}$, se gli ingressi possono ripetersi. Con quante domande il rischio scende sotto l'$1\%$?
+@ An ordinary machine asks $k$ random questions to a function split in half and declares “constant” if the answers are all equal. Prove that it errs with probability $2^{1-k}$, if inputs may repeat. With how many questions does the risk fall below $1\%$?
+>>> soluzione
+**Il conto.** La prima risposta è qualunque. Ognuna delle altre $k-1$ è uguale a quella con probabilità $\tfrac12$: in tutto $\left(\tfrac12\right)^{k-1}=2^{1-k}$.
+@ **The calculation.** The first answer is anything. Each of the other $k-1$ equals it with probability $\tfrac12$: in all $\left(\tfrac12\right)^{k-1}=2^{1-k}$.
+---
+**L'un per cento.** $2^{1-k}<0{,}01$ chiede $2^{k-1}>100$, cioè $k-1\ge7$: bastano $8$ domande, con rischio $\tfrac1{128}\approx0{,}8\%$.
+@ **One per cent.** $2^{1-k}<0.01$ requires $2^{k-1}>100$, that is $k-1\ge7$: $8$ questions are enough, with risk $\tfrac1{128}\approx0.8\%$.
+:::
+::: esercizio Letture certe ¦ Certain readings [avanzato]
+Dimostra che la somma di tutte le $\widehat f(y)^2$ è $1$. Poi mostra che se una stringa $y$ esce con certezza, allora $f(x)=x\cdot y$ per tutti gli $x$, oppure $f(x)=x\cdot y\oplus1$ per tutti gli $x$.
+@ Prove that the sum of all the $\widehat f(y)^2$ is $1$. Then show that if a string $y$ comes out with certainty, then $f(x)=x\cdot y$ for all $x$, or $f(x)=x\cdot y\oplus1$ for all $x$.
+>>> soluzione
+**La somma.** $\widehat f(y)$ sono le ampiezze finali, e le porte conservano la lunghezza dello stato: la somma dei quadrati è $1$.
+@ **The sum.** $\widehat f(y)$ are the final amplitudes, and gates preserve the length of the state: the sum of the squares is $1$.
+---
+**La certezza.** $|\widehat f(y)|=1$ significa che la media di $2^n$ numeri uguali a $\pm1$ vale $\pm1$. Succede soltanto se sono tutti uguali fra loro.
+@ **Certainty.** $|\widehat f(y)|=1$ means that the average of $2^n$ numbers equal to $\pm1$ is $\pm1$. It happens only if they are all equal to each other.
+---
+**La conclusione.** $f(x)\oplus x\cdot y$ è quindi costante: vale $0$ sempre, oppure $1$ sempre. Con $y=0\cdots0$ si ritrova il caso di $f$ costante. $\square$
+@ **The conclusion.** $f(x)\oplus x\cdot y$ is therefore constant: it is always $0$, or always $1$. With $y=0\cdots0$ we recover the case of constant $f$. $\square$
+:::
+
+# domande
+::: domanda Dopo la lettura ¦ After the reading
+Sai che $f$ è costante oppure divisa a metà, e leggi $0100$. Che cosa concludi?
+@ You know that $f$ is constant or split in half, and you read $0100$. What do you conclude?
+(x) Che $f$ è divisa a metà, con certezza. | Una costante dà sempre $0000$.
+@ That $f$ is split in half, with certainty. | A constant always gives $0000$.
+( ) Che $f$ vale $1$ nell'ingresso $0100$. | La stringa nasce dalle ultime $H$, e nessuno l'ha scelta come ingresso.
+@ That $f$ is $1$ at the input $0100$. | The string is born from the last $H$, and nobody chose it as an input.
+( ) Che $f$ è probabilmente divisa a metà. | Una costante dà $0100$ con probabilità zero, e la conclusione è certa.
+@ That $f$ is probably split in half. | A constant gives $0100$ with probability zero, and the conclusion is certain.
+:::
+::: domanda Un confronto onesto ¦ An honest comparison
+Qual è il modo corretto di descrivere il vantaggio?
+@ What is the correct way to describe the advantage?
+(x) Una domanda contro $2^{n-1}+1$ per avere la certezza, poche decine se si accetta un piccolo rischio. | I due confronti rispondono a pretese diverse.
+@ One question against $2^{n-1}+1$ for certainty, a few dozen if a small risk is accepted. | The two comparisons answer different demands.
+( ) Nessun vantaggio, perché le macchine ordinarie possono tirare monete. | Resta la certezza con una domanda sola.
+@ No advantage, because ordinary machines can toss coins. | Certainty with a single question remains.
+( ) Una domanda contro $2^{n-1}+1$, per qualunque macchina ordinaria. | Con le scelte casuali ne bastano poche decine.
+@ One question against $2^{n-1}+1$, for any ordinary machine. | With random choices a few dozen are enough.
+:::
+::: domanda Che cosa sente la casella 000 ¦ What the cell 000 feels
+Due funzioni su tre bit valgono $1$ in quattro ingressi, ma in posti diversi. Che cosa hanno in comune le loro letture?
+@ Two functions on three bits are $1$ at four inputs, but in different places. What do their readings have in common?
+( ) Nulla, perché ogni funzione ha letture sue. | La casella $000$ dipende soltanto da quanti sono gli uno.
+@ Nothing, because each function has its own readings. | The cell $000$ depends only on how many ones there are.
+(x) $000$ non esce per nessuna delle due. | La somma dei segni è zero in entrambi i casi.
+@ $000$ comes out for neither. | The sum of the signs is zero in both cases.
+( ) Le probabilità di tutte le terne. | Le altre somme dipendono dai posti.
+@ The probabilities of all the triples. | The other sums depend on the places.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $H$ su ogni filo dà a $\ket y$ il segno $(-1)^{x\cdot y}$, la parità dei bit in comune.
+@ $H$ on every wire gives $\ket y$ the sign $(-1)^{x\cdot y}$, the parity of the shared bits.
+- L'ampiezza di $0\cdots0$ è la media dei segni: $\pm1$ per una costante, $0$ per una funzione divisa a metà.
+@ The amplitude of $0\cdots0$ is the average of the signs: $\pm1$ for a constant, $0$ for a function split in half.
+- Una domanda contro $2^{n-1}+1$ per avere la certezza; con le monete il distacco si riduce a poche decine.
+@ One question against $2^{n-1}+1$ for certainty; with coins the gap shrinks to a few dozen.
+- Ogni lettura $y$ misura la somiglianza fra $f$ e la parità $x\cdot y$.
+@ Each reading $y$ measures the resemblance between $f$ and the parity $x\cdot y$.
+:::
+**Prima di questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4).
+@ **Before this lesson**: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1); [All the values, one answer](unit:porte-a-piu-qubit-4).
+**Dopo questa lezione**: [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+@ **After this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**Per approfondire**: D. Deutsch, R. Jozsa, «Rapid solution of problems by quantum computation», 1992; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 1.4.
+@ **Further reading**: D. Deutsch, R. Jozsa, “Rapid solution of problems by quantum computation”, 1992; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 1.4.

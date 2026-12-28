@@ -253,6 +253,6 @@ Perché aggiungere una stampa ha fatto ricomparire il tempo di calcolo?
 
 **Prima di questa lezione**: [Tradurre un albero](unit:compilatori-2), [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
 
-**Dopo questa lezione**: [Registri, interpreti e memoria](unit:compilatori-4).
+**Dopo questa lezione**: [Registri, interpreti e memoria](unit:compilatori-4); per i circuiti quantistici, [Lo stesso con meno porte](unit:universalita-e-compilazione-3).
 
 **Per approfondire**: F. E. Allen, *Control Flow Analysis*, 1970; K. D. Cooper, L. Torczon, *Engineering a Compiler*, 2022.

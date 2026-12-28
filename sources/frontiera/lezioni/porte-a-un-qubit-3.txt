@@ -1,0 +1,315 @@
+unit: porte-a-un-qubit-3
+titolo: Tre giri bastano ¦ Three turns are enough
+sottotitolo: Comporre due giri, e raggiungere qualunque porta con due assi ¦ Composing two turns, and reaching any gate with two axes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una macchina con due manopole ¦ A machine with two knobs
+Una macchina sa girare la sfera attorno a due soli assi, $z$ e $y$, di angoli a scelta. Ti chiedono la porta $H$, che gira attorno a una direzione obliqua, e poi una porta qualunque, mai vista prima. Si può fare? E quante mosse servono?
+@ A machine can turn the sphere about two axes only, $z$ and $y$, by angles of your choice. You are asked for the gate $H$, which turns about an oblique direction, and then for an arbitrary gate, never seen before. Can it be done? And how many moves are needed?
+:::
+È la situazione di chi programma. Un programma nomina porte di ogni genere, e la macchina ne possiede due o tre. Fra i due c'è un traduttore, che per ogni porta deve trovare gli angoli. La ricetta sta in una riga, e questa lezione spiega da dove viene.
+@ This is the situation of anyone who programs. A program names gates of every kind, and the machine has two or three. Between them there is a translator, which must find the angles for every gate. The recipe fits in one line, and this lesson explains where it comes from.
+
+# idea
+::: idea Prima il polo, poi tutto il resto ¦ First the pole, then all the rest
+Vuoi appoggiare un mappamondo su un tavolo in una posizione precisa. Basta decidere due cose: dove finisce il polo nord, e quanto il mappamondo è girato attorno a quel polo. Il polo si sistema con un'inclinazione e una rotazione. L'ultimo dettaglio si sistema **prima** di inclinare, girando il mappamondo su se stesso, quando il polo è ancora in alto e non si sposta.
+@ You want to place a globe on a table in a precise position. Two things need deciding: where the north pole ends up, and how far the globe is turned about that pole. The pole is set with a tilt and a rotation. The last detail is set **before** tilting, by turning the globe on itself, when the pole is still at the top and does not move.
+:::
+In totale tre giri: su se stesso, inclinazione, rotazione. Gli assi sono due, perché il primo e il terzo giro sono entrambi attorno alla verticale.
+@ In all three turns: on itself, tilt, rotation. The axes are two, because the first and third turns are both about the vertical.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un mappamondo si può guardare mentre si gira, e correggere. Gli angoli di una porta si calcolano prima, con esattezza.
+@ A globe can be looked at while it turns, and corrected. The angles of a gate are computed beforehand, exactly.
+- Per il mappamondo conta l'ordine delle mani. Nelle formule l'ordine si legge da destra a sinistra: la matrice più vicina allo stato agisce per prima.
+@ For the globe the order of the hands matters. In formulas the order is read from right to left: the matrix closest to the state acts first.
+
+# esperimento
+Nel laboratorio i due cerchi vuoti dicono dove la porta voluta manda $\ket0$ e $\ket+$. I pallini pieni dicono dove li mandano le tre manopole.
+@ In the laboratory the two empty circles say where the wanted gate sends $\ket0$ and $\ket+$. The filled dots say where the three knobs send them.
+::: previsione Quale manopola sistema il polo? ¦ Which knob sets the pole?
+Si vuole portare $\ket0$ nel suo cerchio. Quale manopola è inutile per questo scopo?
+@ We want to bring $\ket0$ into its circle. Which knob is useless for this purpose?
+(x) La prima, attorno a $z$.
+@ The first, about $z$.
+( ) La seconda, attorno a $y$.
+@ The second, about $y$.
+( ) La terza, attorno a $z$.
+@ The third, about $z$.
+( ) Servono tutte e tre.
+@ All three are needed.
+>>> esito
+Quando agisce il primo giro, $\ket0$ è ancora sull'asse $z$ e resta fermo. L'inclinazione decide l'altezza di arrivo, il terzo giro la longitudine. La prima manopola serve al secondo pallino, che parte dall'equatore.
+@ When the first turn acts, $\ket0$ is still on the $z$ axis and stays put. The tilt decides the height of arrival, the third turn the longitude. The first knob serves the second dot, which starts from the equator.
+:::
+::: laboratorio giri
+{"vista":"tregiri","meta":[[1,0,1],180],"angoli":[0,0,0]}
+---
+La porta voluta è $H$. Sistema prima il pallino di $\ket0$ con la seconda e la terza manopola, poi quello di $\ket+$ con la prima. Ripeti con un'altra porta: l'ordine del ragionamento funziona ancora? Quando sei soddisfatto, confronta con i tre angoli mostrati dal pulsante.
+@ The wanted gate is $H$. First set the dot of $\ket0$ with the second and third knobs, then that of $\ket+$ with the first. Repeat with another gate: does the order of the reasoning still work? When you are satisfied, compare with the three angles shown by the button.
+:::
+Due punti al loro posto fissano l'intera sfera, come due spilli fissano un foglio. E due punti si sistemano sempre con tre manopole.
+@ Two points in their place fix the whole sphere, as two pins fix a sheet of paper. And two points can always be set with three knobs.
+
+# formalismo
+**Comporre due giri.** Prima si gira di $\alpha$ attorno a $\hat a$, poi di $\beta$ attorno a $\hat b$. Il risultato è un giro solo, di un angolo $\gamma$ che si trova moltiplicando le due formule.
+@ **Composing two turns.** First we turn by $\alpha$ about $\hat a$, then by $\beta$ about $\hat b$. The result is a single turn, by an angle $\gamma$ found by multiplying the two formulas.
+::: legge L'angolo di due giri in fila ¦ The angle of two turns in a row
+= $$\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2-\sin\tfrac\alpha2\sin\tfrac\beta2\;\hat a\cdot\hat b.$$
+Se gli assi coincidono, $\hat a\cdot\hat b=1$ e gli angoli si sommano. Se sono perpendicolari, resta $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
+@ If the axes coincide, $\hat a\cdot\hat b=1$ and the angles add. If they are perpendicular, what remains is $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
+:::
+Scambiando l'ordine l'angolo resta uguale, e cambia l'asse. Un quarto di giro attorno a $x$ e poi uno attorno a $z$ danno $120°$ attorno alla diagonale $(1,1,1)$. Nell'ordine opposto si hanno ancora $120°$, attorno a $(1,-1,1)$.
+@ Swapping the order leaves the angle equal, and changes the axis. A quarter turn about $x$ and then one about $z$ give $120°$ about the diagonal $(1,1,1)$. In the opposite order we still have $120°$, about $(1,-1,1)$.
+**Raggiungere una porta.** La ricetta del mappamondo, scritta in formule, è una fattorizzazione.
+@ **Reaching a gate.** The recipe of the globe, written in formulas, is a factorization.
+::: legge Tre giri attorno a due assi ¦ Three turns about two axes
+Ogni porta a un qubit si scrive, a meno di una fase comune, come
+@ Every one-qubit gate can be written, up to a common phase, as
+= $$U=R_z(\varphi)\,R_y(\theta)\,R_z(\lambda),$$
+con $\theta$ fra $0°$ e $180°$. Lo stesso vale per qualunque altra coppia di assi perpendicolari.
+@ with $\theta$ between $0°$ and $180°$. The same holds for any other pair of perpendicular axes.
+:::
+Moltiplicando le tre matrici e scegliendo la fase in modo che il primo numero sia positivo si ottiene una forma da cui gli angoli si leggono a occhio.
+@ Multiplying the three matrices and choosing the phase so that the first number is positive gives a form from which the angles are read at a glance.
+::: lettura Quale angolo sta in quale posto ¦ Which angle sits in which place
+{{fig:trepassidelmappamondo}}
+---
+$$U(\parte{t}{\theta},\parte{f}{\varphi},\parte{l}{\lambda})=\begin{pmatrix}\cos\tfrac{\parte{t}{\theta}}2&-e^{i\parte{l}{\lambda}}\sin\tfrac{\parte{t}{\theta}}2\\e^{i\parte{f}{\varphi}}\sin\tfrac{\parte{t}{\theta}}2&e^{i(\parte{f}{\varphi}+\parte{l}{\lambda})}\cos\tfrac{\parte{t}{\theta}}2\end{pmatrix}$$
+[l] $\lambda$ : primo giro, su se stesso: $\ket0$ non lo sente
+@ first turn, on itself: $\ket0$ does not feel it
+[t] $\theta$ : secondo giro, l'inclinazione: decide i moduli
+@ second turn, the tilt: it decides the moduli
+[f] $\varphi$ : terzo giro, la longitudine di arrivo di $\ket0$
+@ third turn, the longitude where $\ket0$ arrives
+:::
+Il metodo per una matrice qualunque è in tre passi.
+@ The method for an arbitrary matrix has three steps.
+= 1. ⟦Si trova $\theta$ dal modulo del primo numero: $\cos\tfrac\theta2=|u_{00}|$.¦Find $\theta$ from the modulus of the first number: $\cos\tfrac\theta2=|u_{00}|$.⟧
+= 2. ⟦Si trova $\varphi$ dalla prima colonna: fase di $u_{10}$ meno fase di $u_{00}$.¦Find $\varphi$ from the first column: phase of $u_{10}$ minus phase of $u_{00}$.⟧
+= 3. ⟦Si trova $\lambda$ dalla prima riga: fase di $-u_{01}$ meno fase di $u_{00}$.¦Find $\lambda$ from the first row: phase of $-u_{01}$ minus phase of $u_{00}$.⟧
+Se $\theta=0$ l'inclinazione manca, e i due giri attorno a $z$ si fondono: conta soltanto $\varphi+\lambda$.
+@ If $\theta=0$ the tilt is missing, and the two turns about $z$ merge: only $\varphi+\lambda$ matters.
+**Con le porte di una macchina vera.** Nei processori superconduttori un giro attorno a $z$ si fa senza toccare il qubit: si cambia la fase degli impulsi successivi, come chi sposta l'origine degli angoli invece di spostare l'oggetto. Costa zero tempo ed è praticamente esatto. L'altra porta disponibile è $\sqrt X$. Le due insieme bastano:
+@ **With the gates of a real machine.** In superconducting processors a turn about $z$ is made without touching the qubit: the phase of the following pulses is changed, as one who moves the origin of the angles instead of moving the object. It takes no time and is practically exact. The other available gate is $\sqrt X$. The two together are enough:
+= $$U(\theta,\varphi,\lambda)=R_z(\varphi+\pi)\;\sqrt X\;R_z(\theta+\pi)\;\sqrt X\;R_z(\lambda)\qquad\text{⟦a meno di una fase¦up to a phase⟧}.$$
+Ogni porta a un qubit costa quindi due impulsi al massimo. L'angolo $\theta$, che nella ricetta era un'inclinazione, è diventato un ritardo di fase fra due impulsi sempre uguali. Una macchina che deve calibrare un impulso solo è più facile da tenere precisa di una che ne deve calibrare infiniti.
+@ Every one-qubit gate thus costs two pulses at most. The angle $\theta$, which in the recipe was a tilt, has become a phase delay between two pulses that are always the same. A machine that has to calibrate one pulse only is easier to keep precise than one that has to calibrate infinitely many.
+::: approfondimento Quando due giri non bastano ¦ When two turns are not enough
+Due manopole danno due numeri, e una porta ne chiede tre. Con $R_y(\theta)R_z(\lambda)$, per esempio, lo stato $\ket0$ finisce sempre sul cerchio che passa per $\ket0$, $\ket+$, $\ket1$ e $\ket-$. Le porte che lo mandano altrove restano fuori. Per preparare uno **stato** a partire da $\ket0$, invece, due giri bastano: uno stato è un punto, e di numeri ne chiede due.
+@ Two knobs give two numbers, and a gate asks for three. With $R_y(\theta)R_z(\lambda)$, for example, the state $\ket0$ always ends on the circle through $\ket0$, $\ket+$, $\ket1$ and $\ket-$. The gates that send it elsewhere stay out. To prepare a **state** starting from $\ket0$, instead, two turns are enough: a state is a point, and asks for two numbers.
+:::
+
+# dimostrazione
+**L'angolo della composizione.** Scriviamo i due giri con $\Sigma_a=\hat a\cdot\vec\sigma$ e $\Sigma_b=\hat b\cdot\vec\sigma$. Il prodotto è
+@ **The angle of the composition.** Write the two turns with $\Sigma_a=\hat a\cdot\vec\sigma$ and $\Sigma_b=\hat b\cdot\vec\sigma$. The product is
+= $$\cos\tfrac\alpha2\cos\tfrac\beta2\,I-\sin\tfrac\alpha2\sin\tfrac\beta2\,\Sigma_b\Sigma_a-i\bigl(\cdots\bigr),$$
+dove i puntini contengono $\Sigma_a$ e $\Sigma_b$, che hanno traccia zero. La traccia di $\Sigma_b\Sigma_a$ vale $2\,\hat a\cdot\hat b$, perché i prodotti di due matrici di Pauli diverse hanno traccia zero e i quadrati valgono $I$. La metà della traccia di un giro è il coseno di mezzo angolo, e si ottiene la formula. Scambiando i due giri la traccia non cambia. $\square$
+@ where the dots contain $\Sigma_a$ and $\Sigma_b$, which have zero trace. The trace of $\Sigma_b\Sigma_a$ is $2\,\hat a\cdot\hat b$, because the products of two different Pauli matrices have zero trace and the squares equal $I$. Half the trace of a turn is the cosine of half the angle, and the formula follows. Swapping the two turns leaves the trace unchanged. $\square$
+**Tre giri bastano.** Sia $U$ la porta voluta, e sia $P$ il punto in cui manda $\ket0$. Scegliamo $\theta$ e $\varphi$ in modo che $V=R_z(\varphi)R_y(\theta)$ porti $\ket0$ in $P$: l'inclinazione dà l'altezza, il giro attorno a $z$ la longitudine. La porta $V^\dagger U$ porta allora $\ket0$ in $P$ e poi di nuovo in $\ket0$. Un giro che lascia fermo $\ket0$ ha $z$ come asse, quindi $V^\dagger U=R_z(\lambda)$ per un certo $\lambda$, e $U=V\,R_z(\lambda)$. $\square$
+@ **Three turns are enough.** Let $U$ be the wanted gate, and let $P$ be the point where it sends $\ket0$. Choose $\theta$ and $\varphi$ so that $V=R_z(\varphi)R_y(\theta)$ takes $\ket0$ to $P$: the tilt gives the height, the turn about $z$ the longitude. The gate $V^\dagger U$ then takes $\ket0$ to $P$ and back to $\ket0$. A turn that leaves $\ket0$ still has $z$ as its axis, so $V^\dagger U=R_z(\lambda)$ for some $\lambda$, and $U=V\,R_z(\lambda)$. $\square$
+
+# esempi
+::: esempio Gli angoli di H ¦ The angles of H
+Trova $\theta$, $\varphi$ e $\lambda$ per $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+@ Find $\theta$, $\varphi$ and $\lambda$ for $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+**Il primo passo.** $\cos\tfrac\theta2=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
+@ **The first step.** $\cos\tfrac\theta2=\tfrac1{\sqrt2}$, so $\theta=90°$.
+**Il secondo.** $u_{10}$ e $u_{00}$ sono entrambi positivi: $\varphi=0°$.
+@ **The second.** $u_{10}$ and $u_{00}$ are both positive: $\varphi=0°$.
+**Il terzo.** $-u_{01}$ è negativo: $\lambda=180°$.
+@ **The third.** $-u_{01}$ is negative: $\lambda=180°$.
+**Il controllo.** $H=R_y(90°)\,Z$: prima $Z$, poi un quarto di giro attorno a $y$. $\ket0$ resta fermo e poi scende in $\ket+$. $\ket+$ diventa $\ket-$ e poi sale in $\ket0$.
+@ **The check.** $H=R_y(90°)\,Z$: first $Z$, then a quarter turn about $y$. $\ket0$ stays put and then goes down to $\ket+$. $\ket+$ becomes $\ket-$ and then goes up to $\ket0$.
+:::
+::: esempio Gli angoli della radice di X ¦ The angles of the square root of X
+Fai lo stesso con $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, che ha una fase anche nel primo numero.
+@ Do the same with $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, which has a phase in the first number too.
+**Il modulo.** $|u_{00}|=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
+@ **The modulus.** $|u_{00}|=\tfrac1{\sqrt2}$, so $\theta=90°$.
+**Le fasi.** $u_{00}$ ha fase $45°$, $u_{10}$ ha fase $-45°$, $-u_{01}=\tfrac{-1+i}2$ ha fase $135°$.
+@ **The phases.** $u_{00}$ has phase $45°$, $u_{10}$ has phase $-45°$, $-u_{01}=\tfrac{-1+i}2$ has phase $135°$.
+**Gli angoli.** $\varphi=-45°-45°=-90°$ e $\lambda=135°-45°=90°$.
+@ **The angles.** $\varphi=-45°-45°=-90°$ and $\lambda=135°-45°=90°$.
+**La lettura.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: si gira la sfera in modo che $x$ prenda il posto di $y$, si fa il quarto di giro attorno a $y$, si rimette a posto. È il modo generale per cambiare l'asse di un giro.
+@ **The reading.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: we turn the sphere so that $x$ takes the place of $y$, make the quarter turn about $y$, and put it back. It is the general way to change the axis of a turn.
+:::
+::: esempio Due quarti di giro diversi ¦ Two different quarter turns
+Si fa un quarto di giro attorno a $x$ e poi uno attorno a $z$. Di quanto gira il risultato?
+@ We make a quarter turn about $x$ and then one about $z$. By how much does the result turn?
+**La formula.** Gli assi sono perpendicolari: $\cos\tfrac\gamma2=\cos45°\cos45°=\tfrac12$, quindi $\gamma=120°$.
+@ **The formula.** The axes are perpendicular: $\cos\tfrac\gamma2=\cos45°\cos45°=\tfrac12$, so $\gamma=120°$.
+**Il controllo.** Un giro di $120°$ ripetuto tre volte riporta tutto al suo posto. La coppia «$\sqrt X$, poi $S$», ripetuta tre volte, lascia quindi ogni stato com'era.
+@ **The check.** A turn of $120°$ repeated three times puts everything back in place. The pair “$\sqrt X$, then $S$”, repeated three times, thus leaves every state as it was.
+**La lettura.** Due giri di $90°$ non danno mai $180°$ se gli assi sono perpendicolari. Gli angoli si sommano soltanto attorno allo stesso asse.
+@ **The reading.** Two turns of $90°$ never give $180°$ if the axes are perpendicular. Angles add only about the same axis.
+:::
+```python Dalla matrice agli angoli, e ritorno con la radice di X ¦ From the matrix to the angles, and back with the square root of X
+from cmath import exp, phase, pi
+from math import acos, cos, degrees, sin
+
+RX = [[(1 + 1j) / 2, (1 - 1j) / 2], [(1 - 1j) / 2, (1 + 1j) / 2]]
+
+def per(*⟦matrici¦matrices⟧):
+    r = [[1, 0], [0, 1]]
+    for m in ⟦matrici¦matrices⟧:
+        r = [[sum(r[i][k] * m[k][j] for k in (0, 1)) for j in (0, 1)] for i in (0, 1)]
+    return r
+
+def rz(a):
+    return [[exp(-1j * a / 2), 0], [0, exp(1j * a / 2)]]
+
+def ry(a):
+    return [[cos(a / 2), -sin(a / 2)], [sin(a / 2), cos(a / 2)]]
+
+def ⟦angoli¦angles⟧(u):
+    t = 2 * acos(min(1, abs(u[0][0])))
+    return t, phase(u[1][0]) - phase(u[0][0]), phase(-u[0][1]) - phase(u[0][0])
+
+def ⟦uguali¦same⟧(a, b):
+    # ⟦stessa porta a meno di una fase: il prodotto interno ha modulo massimo¦same gate up to a phase: the inner product has the largest modulus⟧
+    return abs(sum(a[i][j].conjugate() * b[i][j] for i in (0, 1) for j in (0, 1))) > 2 - 1e-9
+
+h = [[0.5 ** 0.5, 0.5 ** 0.5], [0.5 ** 0.5, -(0.5 ** 0.5)]]
+⟦strana¦odd⟧ = per(rz(0.3), RX, rz(1.1), h, rz(2.0))
+for ⟦nome¦name⟧, u in (("H", h), ("⟦radice di X¦root of X⟧", RX), ("⟦una qualunque¦any gate⟧", ⟦strana¦odd⟧)):
+    t, f, l = ⟦angoli¦angles⟧(u)
+    ⟦tre¦three⟧ = per(rz(f), ry(t), rz(l))
+    ⟦vera¦real⟧ = per(rz(f + pi), RX, rz(t + pi), RX, rz(l))
+    print(f"{⟦nome¦name⟧:14}" + "".join(f"{degrees(v) % 360:7.1f}" for v in (t, f, l)), ⟦uguali¦same⟧(u, ⟦tre¦three⟧), ⟦uguali¦same⟧(u, ⟦vera¦real⟧))
+>>> uscita
+H                90.0    0.0  180.0 True True
+⟦radice di X      90.0  270.0   90.0 True True¦root of X        90.0  270.0   90.0 True True⟧
+⟦una qualunque    27.0   17.2   24.6 True True¦any gate         27.0   17.2   24.6 True True⟧
+```
+Le tre colonne sono $\theta$, $\varphi$ e $\lambda$ in gradi, fra $0$ e $360$. I due «True» dicono che la porta si ricostruisce sia con tre giri attorno a $z$ e $y$, sia con due $\sqrt X$ e tre giri attorno a $z$.
+@ The three columns are $\theta$, $\varphi$ and $\lambda$ in degrees, between $0$ and $360$. The two “True” say that the gate is rebuilt both with three turns about $z$ and $y$, and with two $\sqrt X$ and three turns about $z$.
+
+# errori
+::: errore Leggere il prodotto da sinistra ¦ Reading the product from the left
+In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ agisce per primo $R_z(\lambda)$, che è scritto per ultimo. Nel disegno di un circuito accade il contrario: la prima porta sta a sinistra. Chi copia una formula in un circuito deve rovesciare l'ordine.
+@ In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ the first to act is $R_z(\lambda)$, which is written last. In the drawing of a circuit the opposite happens: the first gate is on the left. Whoever copies a formula into a circuit must reverse the order.
+:::
+::: errore Sommare gli angoli di assi diversi ¦ Adding angles of different axes
+$R_x(30°)$ e poi $R_y(30°)$ fanno un giro di circa $42°$, e l'asse è obliquo. La somma vale per giri attorno allo stesso asse; con angoli molto piccoli i giri si compongono quasi come vettori.
+@ $R_x(30°)$ and then $R_y(30°)$ make a turn of about $42°$, about an oblique axis. The sum holds for turns about the same axis; with very small angles turns compose almost like vectors.
+:::
+::: errore Contare le porte invece degli impulsi ¦ Counting gates instead of pulses
+Un circuito con dieci porte attorno a $z$ e una $\sqrt X$ dura quanto una $\sqrt X$. Per stimare il tempo su una macchina superconduttrice si contano gli impulsi.
+@ A circuit with ten gates about $z$ and one $\sqrt X$ lasts as long as one $\sqrt X$. To estimate the time on a superconducting machine one counts the pulses.
+:::
+
+# esercizi
+::: esercizio Preparare uno stato ¦ Preparing a state [base]
+Partendo da $\ket0$ vuoi arrivare in $\ket i$, che sta sull'equatore a $90°$ da $\ket+$. Quali giri attorno a $y$ e a $z$ usi, e in quale ordine?
+@ Starting from $\ket0$ you want to reach $\ket i$, which is on the equator at $90°$ from $\ket+$. Which turns about $y$ and $z$ do you use, and in which order?
+>>> soluzione
+**L'inclinazione.** $R_y(90°)$ porta $\ket0$ in $\ket+$.
+@ **The tilt.** $R_y(90°)$ takes $\ket0$ to $\ket+$.
+---
+**La longitudine.** $R_z(90°)$, cioè $S$, porta $\ket+$ in $\ket i$. Nell'ordine inverso il giro attorno a $z$ sarebbe sprecato, perché $\ket0$ sta sull'asse.
+@ **The longitude.** $R_z(90°)$, that is $S$, takes $\ket+$ to $\ket i$. In the reverse order the turn about $z$ would be wasted, because $\ket0$ is on the axis.
+:::
+::: esercizio Tre angoli per X ¦ Three angles for X [base]
+Trova $\theta$, $\varphi$ e $\lambda$ per $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Il primo numero è zero: quale fase gli dai?
+@ Find $\theta$, $\varphi$ and $\lambda$ for $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The first number is zero: which phase do you give it?
+>>> soluzione
+**L'inclinazione.** $\cos\tfrac\theta2=0$, quindi $\theta=180°$.
+@ **The tilt.** $\cos\tfrac\theta2=0$, so $\theta=180°$.
+---
+**Le fasi.** Uno zero può avere la fase che si preferisce. Con $0°$ si ha $\varphi=0°$, perché $u_{10}=1$, e $\lambda=180°$, perché $-u_{01}=-1$. Quindi $X=R_y(180°)R_z(180°)$, a meno di una fase.
+@ **The phases.** A zero can have whichever phase one prefers. With $0°$ we get $\varphi=0°$, because $u_{10}=1$, and $\lambda=180°$, because $-u_{01}=-1$. So $X=R_y(180°)R_z(180°)$, up to a phase.
+---
+**L'osservazione.** Quando $\theta=180°$ conta soltanto la differenza $\varphi-\lambda$: anche $\varphi=90°$, $\lambda=-90°$ va bene.
+@ **The remark.** When $\theta=180°$ only the difference $\varphi-\lambda$ matters: $\varphi=90°$, $\lambda=-90°$ works too.
+:::
+::: esercizio Cambiare asse ¦ Changing axis [medio]
+La macchina gira soltanto attorno a $z$ e fa la porta $H$. Scrivi un circuito per un giro di $40°$ attorno a $x$, e uno per lo stesso giro attorno a $y$ se hai anche $S$ e $S^\dagger$.
+@ The machine turns only about $z$ and can do the gate $H$. Write a circuit for a turn of $40°$ about $x$, and one for the same turn about $y$ if you also have $S$ and $S^\dagger$.
+>>> soluzione
+**Attorno a x.** $H$ scambia $z$ e $x$: $R_x(40°)=H\,R_z(40°)\,H$.
+@ **About x.** $H$ swaps $z$ and $x$: $R_x(40°)=H\,R_z(40°)\,H$.
+---
+**Attorno a y.** $S$ porta l'asse $x$ nell'asse $y$: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. Nel circuito si parte da $S^\dagger$.
+@ **About y.** $S$ takes the $x$ axis to the $y$ axis: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. In the circuit we start from $S^\dagger$.
+:::
+::: esercizio Quanto dura? ¦ How long does it take? [medio]
+Su una macchina $\sqrt X$ dura $30$ nanosecondi e un giro attorno a $z$ non dura nulla. Quanto dura al massimo una porta a un qubit qualunque? E $T$? E $H$? Suggerimento: con $\theta=90°$ basta un impulso, perché $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
+@ On a machine $\sqrt X$ lasts $30$ nanoseconds and a turn about $z$ takes no time. How long does an arbitrary one-qubit gate take at most? And $T$? And $H$? Hint: with $\theta=90°$ one pulse is enough, because $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
+>>> soluzione
+**Il massimo.** Due impulsi: $60$ nanosecondi.
+@ **The maximum.** Two pulses: $60$ nanoseconds.
+---
+**T.** È un giro attorno a $z$: zero.
+@ **T.** It is a turn about $z$: zero.
+---
+**H.** $H=R_y(90°)Z$, e $R_y(90°)$ chiede un impulso solo: $30$ nanosecondi. Per lo stesso motivo costa un impulso ogni porta che manda $\ket0$ sull'equatore.
+@ **H.** $H=R_y(90°)Z$, and $R_y(90°)$ needs a single pulse: $30$ nanoseconds. For the same reason every gate that sends $\ket0$ to the equator costs one pulse.
+:::
+::: esercizio Con assi obliqui ¦ With oblique axes [avanzato]
+Una macchina gira attorno a due assi che formano un angolo di $30°$. Con tre giri si può ancora portare $\ket0$, che sta sul primo asse, in qualunque punto? Se no, come si rimedia?
+@ A machine turns about two axes that form an angle of $30°$. With three turns can $\ket0$, which lies on the first axis, still be taken to any point? If not, what is the remedy?
+>>> soluzione
+**Quanto si inclina.** Il primo giro lascia $\ket0$ fermo. Il secondo, attorno a un asse a $30°$, lo fa correre su un cerchio che si allontana dal polo al massimo di $60°$. Il terzo cambia la longitudine.
+@ **How far it tilts.** The first turn leaves $\ket0$ still. The second, about an axis at $30°$, makes it run on a circle that gets at most $60°$ away from the pole. The third changes the longitude.
+---
+**La risposta.** Si raggiungono i punti fino a $60°$ dal polo, e gli altri restano fuori.
+@ **The answer.** Points up to $60°$ from the pole are reached, and the others stay out.
+---
+**Il rimedio.** Si alternano altri giri: ogni coppia in più allontana di altri $60°$. Con tre inclinazioni si arriva a $180°$, quindi a qualunque punto, e servono sette giri invece di tre.
+@ **The remedy.** Alternate further turns: every extra pair goes another $60°$ away. With three tilts one gets to $180°$, hence to any point, and seven turns are needed instead of three.
+:::
+
+# domande
+::: domanda L'ordine che conta ¦ The order that matters
+Quale coppia di porte dà la stessa trasformazione della sfera nei due ordini?
+@ Which pair of gates gives the same transformation of the sphere in both orders?
+(x) $S$ e $T$. | Girano entrambe attorno a $z$, e gli angoli si sommano in ogni ordine.
+@ $S$ and $T$. | Both turn about $z$, and the angles add in either order.
+( ) $\sqrt X$ e $S$. | Due quarti di giro attorno ad assi perpendicolari: l'asse del risultato cambia.
+@ $\sqrt X$ and $S$. | Two quarter turns about perpendicular axes: the axis of the result changes.
+( ) $H$ e $T$. | Gli assi sono diversi, e gli angoli sono diversi da mezzo giro.
+@ $H$ and $T$. | The axes are different, and one angle differs from half a turn.
+:::
+::: domanda La manopola che non si vede ¦ The knob that does not show
+Un circuito comincia da $\ket0$, applica $R_z(\varphi)R_y(\theta)R_z(\lambda)$ e misura subito, nella base $\ket0$, $\ket1$. Quali angoli influenzano le probabilità?
+@ A circuit starts from $\ket0$, applies $R_z(\varphi)R_y(\theta)R_z(\lambda)$ and measures at once, in the basis $\ket0$, $\ket1$. Which angles affect the probabilities?
+( ) Tutti e tre. | Due agiscono attorno all'asse della misura o della preparazione.
+@ All three. | Two act about the axis of the measurement or of the preparation.
+(x) Soltanto $\theta$. | $\lambda$ agisce quando lo stato è sull'asse, $\varphi$ appena prima di una misura lungo $z$.
+@ Only $\theta$. | $\lambda$ acts when the state is on the axis, $\varphi$ just before a measurement along $z$.
+( ) $\theta$ e $\varphi$. | $\varphi$ cambia la longitudine, che questa misura ignora.
+@ $\theta$ and $\varphi$. | $\varphi$ changes the longitude, which this measurement ignores.
+:::
+::: domanda Perché due impulsi uguali ¦ Why two equal pulses
+Nella ricetta con $\sqrt X$ l'angolo $\theta$ può essere qualunque, eppure gli impulsi sono sempre due e sempre uguali. Dove si trova $\theta$?
+@ In the recipe with $\sqrt X$ the angle $\theta$ can be anything, yet the pulses are always two and always equal. Where is $\theta$?
+(x) Nella differenza di fase fra i due impulsi. | Il giro attorno a $z$ messo in mezzo decide quanto il secondo impulso aggiunge o toglie al primo.
+@ In the phase difference between the two pulses. | The turn about $z$ placed in between decides how much the second pulse adds to or takes from the first.
+( ) Nell'altezza degli impulsi. | Anche l'altezza è calibrata una volta per tutte.
+@ In the height of the pulses. | The height too is calibrated once and for all.
+( ) Nella durata del secondo impulso. | La durata è fissa: è il vantaggio della ricetta.
+@ In the duration of the second pulse. | The duration is fixed: this is the advantage of the recipe.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Due giri in fila sono un giro solo: l'angolo si trova con $\cos\tfrac\gamma2$, l'asse dipende dall'ordine.
+@ Two turns in a row are a single turn: the angle is found with $\cos\tfrac\gamma2$, the axis depends on the order.
+- Ogni porta a un qubit è $R_z(\varphi)R_y(\theta)R_z(\lambda)$, a meno di una fase comune.
+@ Every one-qubit gate is $R_z(\varphi)R_y(\theta)R_z(\lambda)$, up to a common phase.
+- $\theta$ si legge dai moduli della matrice, $\varphi$ e $\lambda$ dalle fasi.
+@ $\theta$ is read from the moduli of the matrix, $\varphi$ and $\lambda$ from the phases.
+- Le macchine superconduttrici usano due impulsi $\sqrt X$ e tre giri attorno a $z$, che sono gratuiti.
+@ Superconducting machines use two $\sqrt X$ pulses and three turns about $z$, which are free.
+- Per girare attorno a un altro asse: si porta l'asse al posto giusto, si gira, si torna indietro.
+@ To turn about another axis: bring the axis to the right place, turn, go back.
+:::
+**Prima di questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2).
+@ **Before this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2).
+**Dopo questa lezione**: [Errori che si annullano](unit:porte-a-un-qubit-4); [Smontare una porta](unit:universalita-e-compilazione-2), che usa questi tre angoli per le porte controllate.
+@ **After this lesson**: [Errors that cancel](unit:porte-a-un-qubit-4); [Taking a gate apart](unit:universalita-e-compilazione-2), which uses these three angles for controlled gates.
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, teorema 4.1; D. McKay e altri, «Efficient Z gates for quantum computing», 2017.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, theorem 4.1; D. McKay and others, “Efficient Z gates for quantum computing”, 2017.

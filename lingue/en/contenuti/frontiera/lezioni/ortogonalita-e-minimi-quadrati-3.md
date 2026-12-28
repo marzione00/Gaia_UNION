@@ -36,7 +36,7 @@ For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum 
 ( ) $y=x$
 ( ) $y=2.75$, the mean of the values.
 >>> esito
-With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.33$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
+With $q=0$ and $m=1.1$ the residuals are $-0.1$; $0.8$; $-1.3$; $0.6$, and the sum of the squares is $2.7$. The line through the extremes gives about $3.22$, $y=x$ gives $3$, the mean gives $8.75$. The best line misses all four points, as almost always happens, because it satisfies the group.
 :::
 
 ::: laboratorio minimi

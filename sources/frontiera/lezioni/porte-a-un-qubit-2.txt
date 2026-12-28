@@ -1,0 +1,310 @@
+unit: porte-a-un-qubit-2
+titolo: Un asse e un angolo ¦ An axis and an angle
+sottotitolo: Leggere un giro dentro una matrice, e scrivere la matrice di un giro ¦ Reading a turn inside a matrix, and writing the matrix of a turn
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Otto numeri per tre ¦ Eight numbers for three
+Una matrice due per due con numeri complessi contiene otto numeri reali. Un giro di una sfera ne chiede tre: due per dire dove punta l'asse, uno per l'angolo. Se una porta è un giro, che cosa fanno gli altri cinque? E dalla matrice come si ricavano l'asse e l'angolo?
+@ A two by two matrix with complex numbers contains eight real numbers. A turn of a sphere asks for three: two to say where the axis points, one for the angle. If a gate is a turn, what are the other five doing? And how are the axis and the angle obtained from the matrix?
+:::
+La domanda è pratica. I manuali e i programmi danno le porte come matrici. Chi costruisce la macchina ha bisogno dell'asse e dell'angolo, perché sono le due cose che un impulso può regolare: la sua fase e la sua durata.
+@ The question is a practical one. Textbooks and programs give gates as matrices. Whoever builds the machine needs the axis and the angle, because those are the two things a pulse can adjust: its phase and its duration.
+
+# idea
+::: idea Che cosa resta fermo ¦ What stays still
+Gira un mappamondo e guardalo: quasi tutti i luoghi si spostano, e due stanno fermi, i poli del suo asse. Per scoprire l'asse di un giro si cercano i punti fermi. Per scoprire l'angolo si sceglie un punto lontano dall'asse e si misura quanta strada ha fatto.
+@ Turn a globe and look at it: almost every place moves, and two stay still, the poles of its axis. To find the axis of a turn we look for the still points. To find the angle we choose a point far from the axis and measure how far it went.
+:::
+Nel linguaggio delle matrici i punti fermi sono gli **autovettori**: gli stati che la porta lascia come sono, a parte una fase. La fase che ricevono contiene l'angolo.
+@ In the language of matrices the still points are the **eigenvectors**: the states that the gate leaves as they are, apart from a phase. The phase they receive contains the angle.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un mappamondo girato di $360°$ è identico a prima. La matrice di un giro di $360°$ è $-I$, e il segno si può vedere quando la porta è controllata da un altro qubit.
+@ A globe turned by $360°$ is identical to before. The matrix of a turn by $360°$ is $-I$, and the sign can be seen when the gate is controlled by another qubit.
+- L'asse di un mappamondo è un ferro nello spazio. Quello di una porta è una direzione sulla sfera degli stati: per $Z$ passa per $\ket0$ e $\ket1$, ovunque si trovi il qubit nella macchina.
+@ The axis of a globe is a rod in space. That of a gate is a direction on the sphere of states: for $Z$ it passes through $\ket0$ and $\ket1$, wherever the qubit is in the machine.
+
+# esperimento
+Nel laboratorio due cursori orientano l'asse e il terzo sceglie l'angolo. Sotto la sfera compare la matrice.
+@ In the laboratory two sliders orient the axis and the third chooses the angle. The matrix appears below the sphere.
+::: previsione Dove si nasconde H? ¦ Where is H hiding?
+La porta $H$ porta $\ket0$ in $\ket+$ e riporta $\ket+$ in $\ket0$. Qual è il suo giro?
+@ The gate $H$ takes $\ket0$ to $\ket+$ and brings $\ket+$ back to $\ket0$. Which turn is it?
+( ) Un quarto di giro attorno a $y$.
+@ A quarter turn about $y$.
+(x) Mezzo giro attorno alla direzione a metà fra $x$ e $z$.
+@ Half a turn about the direction halfway between $x$ and $z$.
+( ) Mezzo giro attorno a $y$.
+@ Half a turn about $y$.
+( ) Un quarto di giro attorno a $z$.
+@ A quarter turn about $z$.
+>>> esito
+Un quarto di giro attorno a $y$ porta davvero $\ket0$ in $\ket+$. La seconda volta però prosegue, e porta $\ket+$ in $\ket1$. $H$ torna indietro, quindi il suo angolo è $180°$, e l'asse sta a metà strada fra i due punti che scambia.
+@ A quarter turn about $y$ does take $\ket0$ to $\ket+$. The second time, though, it goes on, and takes $\ket+$ to $\ket1$. $H$ comes back, so its angle is $180°$, and the axis is halfway between the two points it swaps.
+:::
+::: laboratorio giri
+{"vista":"matrice","teta":90,"fi":0,"angolo":90}
+---
+Si parte da un quarto di giro attorno a $x$. Porta l'angolo a $180°$, poi a $360°$: che matrice compare? Poi cerca $H$ con i cursori, senza usare il pulsante. Quanto vale la traccia, cioè la somma dei due numeri sulla diagonale, per ogni mezzo giro?
+@ The start is a quarter turn about $x$. Take the angle to $180°$, then to $360°$: which matrix appears? Then look for $H$ with the sliders, without using the button. What is the trace, that is the sum of the two numbers on the diagonal, for every half turn?
+:::
+Ogni mezzo giro ha traccia zero, qualunque sia l'asse. La traccia dipende soltanto dall'angolo: è il primo dei due segreti della matrice.
+@ Every half turn has zero trace, whatever the axis. The trace depends only on the angle: this is the first of the two secrets of the matrix.
+
+# formalismo
+Una porta conserva la lunghezza di ogni vettore. Per una matrice questo equivale a una condizione sola.
+@ A gate preserves the length of every vector. For a matrix this amounts to a single condition.
+::: definizione Matrice unitaria ¦ Unitary matrix
+Una matrice $U$ è **unitaria** quando $U^\dagger U=I$, dove $U^\dagger$ si ottiene scambiando righe e colonne e coniugando ogni numero. In altre parole, le colonne di $U$ hanno lunghezza $1$ e sono perpendicolari fra loro.
+@ A matrix $U$ is **unitary** when $U^\dagger U=I$, where $U^\dagger$ is obtained by swapping rows and columns and conjugating every number. In other words, the columns of $U$ have length $1$ and are perpendicular to each other.
+:::
+La condizione toglie quattro degli otto numeri: due lunghezze fissate, e un prodotto interno, complesso, uguale a zero. Ne restano quattro. Tre sono il giro, e il quarto è una **fase comune** a tutta la matrice, che nessuna misura sul qubit può vedere.
+@ The condition removes four of the eight numbers: two fixed lengths, and one inner product, complex, equal to zero. Four are left. Three are the turn, and the fourth is a **common phase** of the whole matrix, which no measurement on the qubit can see.
+::: legge La formula di un giro ¦ The formula of a turn
+Il giro di un angolo $\theta$ attorno all'asse $\hat n=(n_x,n_y,n_z)$, di lunghezza $1$, è la matrice
+@ The turn by an angle $\theta$ about the axis $\hat n=(n_x,n_y,n_z)$, of length $1$, is the matrix
+= $$R_{\hat n}(\theta)=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,\bigl(n_xX+n_yY+n_zZ\bigr).$$
+Ogni porta a un qubit è $e^{i\alpha}R_{\hat n}(\theta)$ per qualche asse, angolo e fase $\alpha$.
+@ Every one-qubit gate is $e^{i\alpha}R_{\hat n}(\theta)$ for some axis, angle and phase $\alpha$.
+:::
+$X$, $Y$ e $Z$ sono le matrici di Pauli, le stesse che descrivono le [domande](unit:osservabili-e-autovalori-2) lungo i tre assi. Qui compaiono come mattoni di un giro.
+@ $X$, $Y$ and $Z$ are the Pauli matrices, the same that describe the [questions](unit:osservabili-e-autovalori-2) along the three axes. Here they appear as building blocks of a turn.
+::: lettura Asse, angolo, metà dell'angolo ¦ Axis, angle, half the angle
+{{fig:assedelgiro}}
+---
+$$R_{\parte{n}{\hat n}}(\parte{t}{\theta})=\cos\tfrac{\parte{t}{\theta}}2\,I-i\sin\tfrac{\parte{t}{\theta}}2\;\parte{n}{\hat n\cdot\vec\sigma}$$
+[n] $\hat n$ : l'asse; $\hat n\cdot\vec\sigma$ è l'abbreviazione di $n_xX+n_yY+n_zZ$
+@ the axis; $\hat n\cdot\vec\sigma$ is short for $n_xX+n_yY+n_zZ$
+[t] $\theta$ : l'angolo del giro sulla sfera; nella matrice entra dimezzato, come già nelle ampiezze
+@ the angle of the turn on the sphere; it enters the matrix halved, as it already did in the amplitudes
+[p] ⟦punto¦point⟧ : ogni stato percorre un arco di cerchio attorno all'asse
+@ every state travels along an arc of a circle about the axis
+:::
+Dalla formula si leggono subito i due segreti.
+@ The two secrets can be read off the formula at once.
+- **L'angolo.** $X$, $Y$ e $Z$ hanno traccia zero e $I$ ha traccia $2$, quindi $\operatorname{tr}R=2\cos\tfrac\theta2$. Con una fase comune si usa il modulo: $|\operatorname{tr}U|=2\,\bigl|\cos\tfrac\theta2\bigr|$.
+@ **The angle.** $X$, $Y$ and $Z$ have zero trace and $I$ has trace $2$, so $\operatorname{tr}R=2\cos\tfrac\theta2$. With a common phase one uses the modulus: $|\operatorname{tr}U|=2\,\bigl|\cos\tfrac\theta2\bigr|$.
+- **L'asse.** Ogni componente si estrae con un prodotto: $\operatorname{tr}(XR)=-2i\,n_x\sin\tfrac\theta2$, e così per $Y$ e $Z$.
+@ **The axis.** Each component is extracted with a product: $\operatorname{tr}(XR)=-2i\,n_x\sin\tfrac\theta2$, and likewise for $Y$ and $Z$.
+I punti fermi sono i due stati agli estremi dell'asse. Il primo riceve la fase $e^{-i\theta/2}$, il secondo $e^{i\theta/2}$. La differenza fra le due fasi è $\theta$: un giro è, in fondo, una **differenza di fase fra due stati opposti**.
+@ The still points are the two states at the ends of the axis. The first receives the phase $e^{-i\theta/2}$, the second $e^{i\theta/2}$. The difference between the two phases is $\theta$: a turn is, at bottom, a **phase difference between two opposite states**.
+Le porte con un nome portano quasi tutte una fase comune, scelta per avere matrici semplici.
+@ The gates with a name almost all carry a common phase, chosen to give simple matrices.
+= | ⟦Porta¦Gate⟧ | ⟦Giro puro¦Pure turn⟧ | ⟦Fase comune¦Common phase⟧ |
+= |---|---|---|
+= | $X=iR_x(180°)$ | $\begin{pmatrix}0&-i\\-i&0\end{pmatrix}$ | $90°$ |
+= | $Z=iR_z(180°)$ | $\begin{pmatrix}-i&0\\0&i\end{pmatrix}$ | $90°$ |
+= | $S=e^{i\pi/4}R_z(90°)$ | $\begin{pmatrix}e^{-i\pi/4}&0\\0&e^{i\pi/4}\end{pmatrix}$ | $45°$ |
+La fase è innocua finché la porta agisce da sola. Quando un altro qubit decide se eseguirla, la fase comune diventa una differenza fra «eseguita» e «lasciata stare», e si vede. Se ne parla nella stazione sulle [porte a più qubit](unit:porte-a-piu-qubit-2).
+@ The phase is harmless as long as the gate acts alone. When another qubit decides whether to run it, the common phase becomes a difference between “run” and “left alone”, and it shows. This is discussed in the station on [gates on several qubits](unit:porte-a-piu-qubit-2).
+::: approfondimento Due giri per tornare davvero ¦ Two turns to really come back
+$R_{\hat n}(360°)=-I$, e soltanto $R_{\hat n}(720°)=I$. Nel $1975$ due gruppi, uno al reattore di Grenoble e uno negli Stati Uniti, divisero un fascio di neutroni in due strade e fecero girare con un campo magnetico lo spin di chi passava per una delle due. Dopo $360°$ le frange erano rovesciate, e tornavano al loro posto dopo $720°$. Il segno che sulla sfera è invisibile compare nel confronto con una strada che non ha girato.
+@ $R_{\hat n}(360°)=-I$, and only $R_{\hat n}(720°)=I$. In $1975$ two groups, one at the Grenoble reactor and one in the United States, split a beam of neutrons into two paths and used a magnetic field to turn the spin of those going along one of the two. After $360°$ the fringes were reversed, and they returned to their place after $720°$. The sign that is invisible on the sphere appears in the comparison with a path that has not turned.
+:::
+
+# dimostrazione
+**La formula dà matrici unitarie.** Poniamo $\Sigma=n_xX+n_yY+n_zZ$. Le matrici di Pauli hanno quadrato $I$ e anticommutano a due a due, per esempio $XY=-YX$. Nel quadrato di $\Sigma$ i termini misti si cancellano, e resta $\Sigma^2=(n_x^2+n_y^2+n_z^2)I=I$. Inoltre $\Sigma^\dagger=\Sigma$. Allora
+@ **The formula gives unitary matrices.** Let $\Sigma=n_xX+n_yY+n_zZ$. The Pauli matrices have square $I$ and anticommute in pairs, for example $XY=-YX$. In the square of $\Sigma$ the mixed terms cancel, and what remains is $\Sigma^2=(n_x^2+n_y^2+n_z^2)I=I$. Moreover $\Sigma^\dagger=\Sigma$. Then
+= $$R^\dagger R=\bigl(\cos\tfrac\theta2 I+i\sin\tfrac\theta2\Sigma\bigr)\bigl(\cos\tfrac\theta2 I-i\sin\tfrac\theta2\Sigma\bigr)=\bigl(\cos^2\tfrac\theta2+\sin^2\tfrac\theta2\bigr)I=I.\quad\square$$
+**Ogni unitaria si scrive così.** Una matrice unitaria ha due autovettori perpendicolari, $\ket a$ e $\ket b$, con autovalori di modulo $1$, che scriviamo $e^{i\lambda}$ ed $e^{i\mu}$. Poniamo $\alpha=\tfrac{\lambda+\mu}2$ e $\theta=\mu-\lambda$: gli autovalori diventano $e^{i\alpha}e^{-i\theta/2}$ ed $e^{i\alpha}e^{i\theta/2}$. Due stati perpendicolari sono due punti opposti della sfera; chiamiamo $\hat n$ la direzione di $\ket a$. La matrice $\Sigma$ costruita con $\hat n$ vale $+1$ su $\ket a$ e $-1$ su $\ket b$. Quindi $e^{i\alpha}R_{\hat n}(\theta)$ e la matrice di partenza hanno gli stessi autovettori e gli stessi autovalori, e coincidono. $\square$
+@ **Every unitary can be written this way.** A unitary matrix has two perpendicular eigenvectors, $\ket a$ and $\ket b$, with eigenvalues of modulus $1$, which we write $e^{i\lambda}$ and $e^{i\mu}$. Let $\alpha=\tfrac{\lambda+\mu}2$ and $\theta=\mu-\lambda$: the eigenvalues become $e^{i\alpha}e^{-i\theta/2}$ and $e^{i\alpha}e^{i\theta/2}$. Two perpendicular states are two opposite points of the sphere; call $\hat n$ the direction of $\ket a$. The matrix $\Sigma$ built with $\hat n$ equals $+1$ on $\ket a$ and $-1$ on $\ket b$. So $e^{i\alpha}R_{\hat n}(\theta)$ and the original matrix have the same eigenvectors and the same eigenvalues, and they coincide. $\square$
+**La sfera gira davvero di $\theta$.** Basta il caso $\hat n=\hat z$, perché ogni asse si può portare lì cambiando i nomi degli stati. $R_z(\theta)$ moltiplica l'ampiezza di $\ket0$ per $e^{-i\theta/2}$ e quella di $\ket1$ per $e^{i\theta/2}$. I moduli restano uguali, quindi l'altezza del punto pure. La fase relativa cresce di $\theta$, e la fase relativa è la longitudine. $\square$
+@ **The sphere really turns by $\theta$.** The case $\hat n=\hat z$ is enough, because every axis can be brought there by renaming the states. $R_z(\theta)$ multiplies the amplitude of $\ket0$ by $e^{-i\theta/2}$ and that of $\ket1$ by $e^{i\theta/2}$. The moduli stay equal, and so does the height of the point. The relative phase grows by $\theta$, and the relative phase is the longitude. $\square$
+
+# esempi
+::: esempio Da una matrice al suo giro ¦ From a matrix to its turn
+Trova asse e angolo di $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
+@ Find the axis and angle of $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
+**L'angolo.** La traccia è $\tfrac2{\sqrt2}=\sqrt2$, quindi $\cos\tfrac\theta2=\tfrac1{\sqrt2}$ e $\theta=90°$.
+@ **The angle.** The trace is $\tfrac2{\sqrt2}=\sqrt2$, so $\cos\tfrac\theta2=\tfrac1{\sqrt2}$ and $\theta=90°$.
+**L'asse.** $U=\tfrac1{\sqrt2}(I-iY)$, perché $-iY=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Il confronto con la formula dà $\hat n=\hat y$.
+@ **The axis.** $U=\tfrac1{\sqrt2}(I-iY)$, because $-iY=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Comparison with the formula gives $\hat n=\hat y$.
+**La lettura.** È un quarto di giro attorno a $y$. La matrice assomiglia a quella di $H$, con un segno in un altro posto, e la somiglianza inganna: $H$ è mezzo giro attorno a un altro asse.
+@ **The reading.** It is a quarter turn about $y$. The matrix resembles that of $H$, with a sign in another place, and the resemblance is deceptive: $H$ is half a turn about another axis.
+:::
+::: esempio Il giro nascosto in due porte ¦ The turn hidden in two gates
+Si applica $T$ e poi $H$. Il risultato è un giro solo: di quale angolo?
+@ We apply $T$ and then $H$. The result is a single turn: by which angle?
+**La matrice.** $HT=\tfrac1{\sqrt2}\begin{pmatrix}1&e^{i\pi/4}\\1&-e^{i\pi/4}\end{pmatrix}$, con traccia $\tfrac{1-e^{i\pi/4}}{\sqrt2}$.
+@ **The matrix.** $HT=\tfrac1{\sqrt2}\begin{pmatrix}1&e^{i\pi/4}\\1&-e^{i\pi/4}\end{pmatrix}$, with trace $\tfrac{1-e^{i\pi/4}}{\sqrt2}$.
+**Il modulo.** $\bigl|1-e^{i\pi/4}\bigr|=2\sin22{,}5°\approx0{,}765$, quindi $|\operatorname{tr}|\approx0{,}541$ e $\bigl|\cos\tfrac\theta2\bigr|\approx0{,}271$.
+@ **The modulus.** $\bigl|1-e^{i\pi/4}\bigr|=2\sin22.5°\approx0.765$, so $|\operatorname{tr}|\approx0.541$ and $\bigl|\cos\tfrac\theta2\bigr|\approx0.271$.
+**L'angolo.** $\tfrac\theta2\approx74{,}3°$, cioè $\theta\approx148{,}6°$.
+@ **The angle.** $\tfrac\theta2\approx74.3°$, that is $\theta\approx148.6°$.
+**La lettura.** Due porte con angoli semplici ne danno una con un angolo che nessuna frazione di giro esprime. Ripetendo la coppia ogni arrivo è un punto nuovo, e da questo fatto nasce la possibilità di avvicinarsi a [qualunque porta](unit:universalita-e-compilazione-1).
+@ **The reading.** Two gates with simple angles give one whose angle is no fraction of a turn. When the pair is repeated every arrival is a new point, and from this fact comes the possibility of getting close to [any gate](unit:universalita-e-compilazione-1).
+:::
+::: esempio La fase comune, tolta e rimessa ¦ The common phase, removed and put back
+Scrivi $H$ come fase per giro puro.
+@ Write $H$ as a phase times a pure turn.
+**La traccia.** $\operatorname{tr}H=0$, quindi $\theta=180°$ e il giro è $-i\Sigma$.
+@ **The trace.** $\operatorname{tr}H=0$, so $\theta=180°$ and the turn is $-i\Sigma$.
+**L'asse.** $H=\tfrac1{\sqrt2}(X+Z)$, dunque $\Sigma=H$ con $\hat n=\bigl(\tfrac1{\sqrt2},0,\tfrac1{\sqrt2}\bigr)$.
+@ **The axis.** $H=\tfrac1{\sqrt2}(X+Z)$, hence $\Sigma=H$ with $\hat n=\bigl(\tfrac1{\sqrt2},0,\tfrac1{\sqrt2}\bigr)$.
+**La fase.** $H=i\cdot(-iH)$: la fase comune è $90°$.
+@ **The phase.** $H=i\cdot(-iH)$: the common phase is $90°$.
+:::
+```python Asse e angolo di qualunque matrice ¦ Axis and angle of any matrix
+from cmath import exp, pi, sqrt
+from math import acos, degrees
+
+X, Y, Z = [[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]
+H = [[1 / sqrt(2), 1 / sqrt(2)], [1 / sqrt(2), -1 / sqrt(2)]]
+T = [[1, 0], [0, exp(1j * pi / 4)]]
+
+def per(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in (0, 1)) for j in (0, 1)] for i in (0, 1)]
+
+def ⟦giro¦turn⟧(u):
+    det = u[0][0] * u[1][1] - u[0][1] * u[1][0]
+    u = [[v / sqrt(det) for v in ⟦riga¦row⟧] for ⟦riga¦row⟧ in u]      # ⟦via la fase comune¦the common phase goes away⟧
+    ⟦tracce¦traces⟧ = [per(s, u) for s in (X, Y, Z)]
+    n = [(1j * (t[0][0] + t[1][1]) / 2).real for t in ⟦tracce¦traces⟧]
+    ⟦lungo¦length⟧ = sum(v * v for v in n) ** 0.5
+    ⟦angolo¦angle⟧ = 2 * degrees(acos((u[0][0] + u[1][1]).real / 2))
+    return ⟦angolo¦angle⟧, [round(v / ⟦lungo¦length⟧, 9) + 0.0 for v in n]
+
+for ⟦nome¦name⟧, u in (("X", X), ("H", H), ("T", T), ("H T", per(H, T)), ("H T H", per(per(H, T), H))):
+    ⟦angolo¦angle⟧, n = ⟦giro¦turn⟧(u)
+    print(f"{⟦nome¦name⟧:6} {⟦angolo¦angle⟧:6.1f}  " + " ".join(f"{v:6.3f}" for v in n))
+>>> uscita
+X       180.0   1.000  0.000  0.000
+H       180.0   0.707  0.000  0.707
+T        45.0   0.000  0.000  1.000
+H T     148.6  -0.679  0.281 -0.679
+H T H    45.0   1.000  0.000  0.000
+```
+Ogni riga dà l'angolo e le tre componenti dell'asse. $HT$ gira di $148{,}6°$, come nell'esempio, attorno a un asse obliquo. $HTH$ è un giro di $45°$ attorno a $x$, perché $H$ scambia gli assi $x$ e $z$.
+@ Each line gives the angle and the three components of the axis. $HT$ turns by $148.6°$, as in the example, about an oblique axis. $HTH$ is a turn by $45°$ about $x$, because $H$ swaps the axes $x$ and $z$.
+
+# errori
+::: errore Leggere l'angolo intero nella matrice ¦ Reading the full angle in the matrix
+$R_x(\theta)$ contiene $\cos\tfrac\theta2$. Chi vede $\cos30°$ in una matrice e conclude «giro di $30°$» sbaglia di un fattore due: il giro è di $60°$.
+@ $R_x(\theta)$ contains $\cos\tfrac\theta2$. Whoever sees $\cos30°$ in a matrix and concludes “a turn of $30°$” is wrong by a factor of two: the turn is $60°$.
+:::
+::: errore Dire che due matrici diverse sono due porte diverse ¦ Saying that two different matrices are two different gates
+$Z$ e $R_z(180°)$ hanno numeri diversi e fanno lo stesso giro. Prima di confrontare due porte si toglie la fase comune, dividendo una matrice per l'altra: se tutti i rapporti sono uguali, sul qubit da solo sono la stessa porta.
+@ $Z$ and $R_z(180°)$ have different numbers and make the same turn. Before comparing two gates the common phase is removed, by dividing one matrix by the other: if all ratios are equal, on the qubit alone they are the same gate.
+:::
+::: errore Cercare un asse unico ¦ Looking for a unique axis
+Il giro di $\theta$ attorno a $\hat n$ e quello di $-\theta$ attorno a $-\hat n$ coincidono. Due programmi possono dare risposte diverse ed essere entrambi corretti.
+@ The turn by $\theta$ about $\hat n$ and that by $-\theta$ about $-\hat n$ coincide. Two programs can give different answers and both be right.
+:::
+
+# esercizi
+::: esercizio È una porta? ¦ Is it a gate? [base]
+Quali di queste matrici sono unitarie? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}0&i\\i&0\end{pmatrix}$, $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+@ Which of these matrices are unitary? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}0&i\\i&0\end{pmatrix}$, $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+>>> soluzione
+**A.** La seconda colonna ha lunghezza $\sqrt2$: no.
+@ **A.** The second column has length $\sqrt2$: no.
+---
+**B.** Colonne di lunghezza $1$ e perpendicolari: sì. È $iX$, cioè lo stesso giro di $X$.
+@ **B.** Columns of length $1$ and perpendicular: yes. It is $iX$, that is the same turn as $X$.
+---
+**C.** Le colonne hanno lunghezza $\tfrac1{\sqrt2}$: no. Con $\tfrac1{\sqrt2}$ al posto di $\tfrac12$ sarebbe $H$.
+@ **C.** The columns have length $\tfrac1{\sqrt2}$: no. With $\tfrac1{\sqrt2}$ in place of $\tfrac12$ it would be $H$.
+:::
+::: esercizio Un giro di sessanta gradi ¦ A turn of sixty degrees [base]
+Scrivi la matrice di $R_x(60°)$, e calcola la probabilità di leggere $1$ partendo da $\ket0$.
+@ Write the matrix of $R_x(60°)$, and compute the probability of reading $1$ starting from $\ket0$.
+>>> soluzione
+**La matrice.** $\cos30°\,I-i\sin30°\,X=\tfrac12\begin{pmatrix}\sqrt3&-i\\-i&\sqrt3\end{pmatrix}$.
+@ **The matrix.** $\cos30°\,I-i\sin30°\,X=\tfrac12\begin{pmatrix}\sqrt3&-i\\-i&\sqrt3\end{pmatrix}$.
+---
+**La probabilità.** Il numero in basso a sinistra è $-\tfrac i2$, e il suo modulo al quadrato è $\tfrac14$.
+@ **The probability.** The number at the bottom left is $-\tfrac i2$, and its squared modulus is $\tfrac14$.
+:::
+::: esercizio Il giro di una porta sconosciuta ¦ The turn of an unknown gate [medio]
+Trova angolo e asse di $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatrix}$. Controlla dove finisce $\ket0$.
+@ Find the angle and axis of $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatrix}$. Check where $\ket0$ ends up.
+>>> soluzione
+**L'angolo.** La traccia è $\tfrac12(1-i+1+i)=1$, quindi $\cos\tfrac\theta2=\tfrac12$ e $\theta=120°$.
+@ **The angle.** The trace is $\tfrac12(1-i+1+i)=1$, so $\cos\tfrac\theta2=\tfrac12$ and $\theta=120°$.
+---
+**L'asse.** Resta $U-\tfrac12I=\tfrac12\begin{pmatrix}-i&-1-i\\1-i&i\end{pmatrix}=-\tfrac i2(X+Y+Z)$. Le tre componenti sono uguali: l'asse è la diagonale fra $x$, $y$ e $z$.
+@ **The axis.** What remains is $U-\tfrac12I=\tfrac12\begin{pmatrix}-i&-1-i\\1-i&i\end{pmatrix}=-\tfrac i2(X+Y+Z)$. The three components are equal: the axis is the diagonal between $x$, $y$ and $z$.
+---
+**Il controllo.** $U\ket0=\tfrac{1-i}2(\ket0+\ket1)$, cioè $\ket+$ a meno di una fase. Un terzo di giro attorno alla diagonale manda l'asse $z$ in $x$, $x$ in $y$, $y$ in $z$.
+@ **The check.** $U\ket0=\tfrac{1-i}2(\ket0+\ket1)$, that is $\ket+$ up to a phase. A third of a turn about the diagonal sends the axis $z$ to $x$, $x$ to $y$, $y$ to $z$.
+:::
+::: esercizio Dove si vede il segno ¦ Where the sign shows [medio]
+Un fascio si divide in due strade con ampiezze uguali. Sulla prima lo stato gira di un angolo $\theta$ attorno a un asse, sull'altra resta fermo, e poi le strade si ricongiungono. All'inizio lo spin è lungo quell'asse. Quanto vale la probabilità di uscire dalla porta che, senza giro, raccoglie tutto? Per quale angolo è zero?
+@ A beam splits into two paths with equal amplitudes. On the first the state turns by an angle $\theta$ about an axis, on the other it stays still, and then the paths rejoin. At the start the spin is along that axis. What is the probability of leaving through the exit that, without the turn, collects everything? For which angle is it zero?
+>>> soluzione
+**Le ampiezze.** Chi gira riceve $e^{-i\theta/2}$, chi sta fermo riceve $1$. La somma è $\tfrac12(1+e^{-i\theta/2})$.
+@ **The amplitudes.** Whoever turns receives $e^{-i\theta/2}$, whoever stays still receives $1$. The sum is $\tfrac12(1+e^{-i\theta/2})$.
+---
+**La probabilità.** Il modulo al quadrato è $\cos^2\tfrac\theta4$.
+@ **The probability.** The squared modulus is $\cos^2\tfrac\theta4$.
+---
+**Lo zero.** Si annulla per $\theta=360°$, e torna a $1$ per $720°$: è ciò che si vide con i neutroni.
+@ **The zero.** It vanishes for $\theta=360°$, and returns to $1$ for $720°$: this is what was seen with the neutrons.
+:::
+::: esercizio Porte che si possono scambiare ¦ Gates that can be swapped [avanzato]
+Due giri si eseguono uno dopo l'altro, in un ordine oppure nell'altro. Dimostra che il risultato è lo stesso giro della sfera se gli assi coincidono, e che c'è un altro caso, con due mezzi giri attorno ad assi perpendicolari.
+@ Two turns are carried out one after the other, in one order or in the other. Prove that the result is the same turn of the sphere if the axes coincide, and that there is another case, with two half turns about perpendicular axes.
+>>> soluzione
+**Stesso asse.** Le due matrici sono combinazioni di $I$ e della stessa $\Sigma$, e quindi si scambiano. Gli angoli si sommano, e la somma non dipende dall'ordine.
+@ **Same axis.** The two matrices are combinations of $I$ and of the same $\Sigma$, and so they can be swapped. The angles add, and the sum does not depend on the order.
+---
+**Assi perpendicolari.** Se $\Sigma_1$ e $\Sigma_2$ sono costruite con assi perpendicolari, il calcolo del quadrato visto nella dimostrazione dà $\Sigma_1\Sigma_2=-\Sigma_2\Sigma_1$. I due mezzi giri sono $-i\Sigma_1$ e $-i\Sigma_2$: invertendo l'ordine la matrice cambia segno, e la sfera fa lo stesso giro.
+@ **Perpendicular axes.** If $\Sigma_1$ and $\Sigma_2$ are built with perpendicular axes, the calculation of the square seen in the proof gives $\Sigma_1\Sigma_2=-\Sigma_2\Sigma_1$. The two half turns are $-i\Sigma_1$ and $-i\Sigma_2$: reversing the order changes the sign of the matrix, and the sphere makes the same turn.
+---
+**Un esempio.** $XZ=-ZX$. Come giri sono uguali, e valgono entrambi mezzo giro attorno a $y$.
+@ **An example.** $XZ=-ZX$. As turns they are equal, and both amount to half a turn about $y$.
+:::
+
+# domande
+::: domanda Traccia zero ¦ Zero trace
+Una porta ha una matrice con traccia zero. Che cosa si può dire con certezza?
+@ A gate has a matrix with zero trace. What can be said with certainty?
+(x) Che è mezzo giro, attorno a un asse ancora da trovare. | $\cos\tfrac\theta2=0$ vuol dire $\theta=180°$; per l'asse servono gli altri numeri.
+@ That it is half a turn, about an axis still to be found. | $\cos\tfrac\theta2=0$ means $\theta=180°$; the axis requires the other numbers.
+( ) Che è la porta che non fa nulla. | Quella ha traccia $2$, il valore più grande.
+@ That it is the gate that does nothing. | That one has trace $2$, the largest value.
+( ) Che il suo asse è $z$. | $X$ e $H$ hanno traccia zero e assi diversi.
+@ That its axis is $z$. | $X$ and $H$ have zero trace and different axes.
+:::
+::: domanda Due matrici opposte ¦ Two opposite matrices
+Le matrici $U$ e $-U$ agiscono su un qubit isolato. Quale esperimento, su quel qubit, le distingue?
+@ The matrices $U$ and $-U$ act on an isolated qubit. Which experiment, on that qubit, tells them apart?
+( ) Una misura dopo una $H$. | $H$ agisce sullo stato, e il segno resta davanti a tutto.
+@ A measurement after an $H$. | $H$ acts on the state, and the sign stays in front of everything.
+(x) Nessuno. | Il segno è una fase comune e scompare da ogni probabilità.
+@ None. | The sign is a common phase and disappears from every probability.
+( ) Una misura lungo l'asse della porta. | Le probabilità sono uguali lungo qualunque asse.
+@ A measurement along the axis of the gate. | The probabilities are equal along any axis.
+:::
+::: domanda I punti fermi ¦ The still points
+Una porta lascia fermi $\ket+$ e $\ket-$, e porta $\ket0$ in $\ket{-i}$. Quale porta può essere?
+@ A gate leaves $\ket+$ and $\ket-$ still, and takes $\ket0$ to $\ket{-i}$. Which gate can it be?
+(x) $\sqrt X$. | L'asse passa per $\ket+$ e $\ket-$, quindi è $x$; dal polo all'equatore c'è un quarto di giro.
+@ $\sqrt X$. | The axis passes through $\ket+$ and $\ket-$, so it is $x$; from the pole to the equator is a quarter turn.
+( ) $X$. | L'asse è giusto, e l'angolo porterebbe $\ket0$ in $\ket1$.
+@ $X$. | The axis is right, and the angle would take $\ket0$ to $\ket1$.
+( ) $S$. | $S$ lascia fermi $\ket0$ e $\ket1$.
+@ $S$. | $S$ leaves $\ket0$ and $\ket1$ still.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le matrici che descrivono porte sono unitarie: colonne di lunghezza $1$, perpendicolari.
+@ The matrices that describe gates are unitary: columns of length $1$, perpendicular.
+- Ogni porta a un qubit è $e^{i\alpha}\bigl(\cos\tfrac\theta2I-i\sin\tfrac\theta2\,\hat n\cdot\vec\sigma\bigr)$.
+@ Every one-qubit gate is $e^{i\alpha}\bigl(\cos\tfrac\theta2I-i\sin\tfrac\theta2\,\hat n\cdot\vec\sigma\bigr)$.
+- La traccia dà l'angolo; gli stati che restano fermi danno l'asse.
+@ The trace gives the angle; the states that stay still give the axis.
+- La fase comune è invisibile su un qubit solo, e si vede appena la porta è controllata.
+@ The common phase is invisible on a single qubit, and shows as soon as the gate is controlled.
+- Un giro di $360°$ vale $-I$: servono $720°$ per tornare a $I$.
+@ A turn of $360°$ equals $-I$: $720°$ are needed to return to $I$.
+:::
+**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Matrici che contengono domande](unit:osservabili-e-autovalori-2); per gli autovettori complessi, [autovalori e diagonalizzazione](unit:autovalori-2).
+@ **Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Matrices that contain questions](unit:osservabili-e-autovalori-2); for complex eigenvectors, [eigenvalues and diagonalisation](unit:autovalori-2).
+**Dopo questa lezione**: [Tre giri bastano](unit:porte-a-un-qubit-3).
+@ **After this lesson**: [Three turns are enough](unit:porte-a-un-qubit-3).
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 4.2; H. Rauch e altri, «Verification of coherent spinor rotation of fermions», 1975; S. Werner e altri, «Observation of the phase shift of a neutron due to precession in a magnetic field», 1975.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 4.2; H. Rauch and others, “Verification of coherent spinor rotation of fermions”, 1975; S. Werner and others, “Observation of the phase shift of a neutron due to precession in a magnetic field”, 1975.

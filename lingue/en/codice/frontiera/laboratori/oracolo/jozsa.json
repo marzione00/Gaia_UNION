@@ -1,0 +1,17 @@
+{
+ "Oracolo: costante o divisa a metà": "Oracle: constant or split in half",
+ "ingressi con valore 1": "inputs with value 1",
+ "{0} su 8": "{0} out of 8",
+ "probabilità di leggere 000": "probability of reading 000",
+ "domande, una alla volta, nel caso peggiore": "questions, one at a time, in the worst case",
+ "domande al circuito quantistico": "questions to the quantum circuit",
+ "il segno che la scatola dà a ogni ingresso": "the sign the box gives to each input",
+ "probabilità di ogni lettura": "probability of each reading",
+ "Funzione costante: i segni sono tutti uguali, e si legge sempre 000.": "Constant function: the signs are all equal, and we always read 000.",
+ "Funzione divisa a metà: i segni si cancellano in 000, che non esce mai.": "Function split in half: the signs cancel in 000, which never comes out.",
+ "Né costante né divisa a metà: 000 esce qualche volta, e una lettura non decide.": "Neither constant nor split in half: 000 comes out sometimes, and one reading does not decide.",
+ "totale": null,
+ "tacca sinistra": null,
+ "zero": null,
+ "terzo": null
+}

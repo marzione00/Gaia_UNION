@@ -1,0 +1,300 @@
+unit: porte-a-un-qubit-4
+titolo: Errori che si annullano ¦ Errors that cancel
+sottotitolo: Spinte sbagliate, colpi composti ed echi ¦ Faulty pushes, composite pulses and echoes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una manopola tarata male ¦ A badly calibrated knob
+La tua macchina fa la porta $X$ con un impulso che dovrebbe girare di $180°$. L'altezza dell'impulso è troppo alta del $5\%$, e nessuno te lo ha detto. Una sola porta sbaglia sei volte su mille: quasi non si nota. Il tuo programma ne contiene venti di seguito, che dovrebbero annullarsi a coppie. Che cosa leggi alla fine?
+@ Your machine makes the gate $X$ with a pulse that should turn by $180°$. The height of the pulse is $5\%$ too large, and nobody has told you. A single gate errs six times in a thousand: it is hardly noticeable. Your program contains twenty of them in a row, which should cancel in pairs. What do you read at the end?
+:::
+Leggi $1$, sempre, quando dovresti leggere $0$. Un errore minuscolo, ripetuto con ostinazione, è diventato completo. Lo stesso meccanismo ha un lato buono: ciò che si somma si può anche far sottrarre. Con tre impulsi sbagliati al posto di uno si ottiene una porta quasi perfetta, senza sapere di quanto si sta sbagliando.
+@ You read $1$, always, when you should read $0$. A tiny error, repeated stubbornly, has become complete. The same mechanism has a good side: what adds up can also be made to subtract. With three faulty pulses in place of one we get an almost perfect gate, without knowing how large the error is.
+
+# idea
+::: idea Il passo troppo lungo ¦ The step that is too long
+Un viaggiatore fa passi troppo lunghi del $5\%$ e lo ignora. Se cammina sempre a nord sbaglia ogni giorno di più. Se cammina a nord e poi a sud torna esattamente dove era, con qualunque lunghezza dei passi. L'errore è rimasto, e la strada lo ha cancellato.
+@ A traveller takes steps that are $5\%$ too long and does not know it. Always walking north, the error grows by the day. Walking north and then south, the traveller returns exactly to the start, whatever the length of the steps. The error is still there, and the route has cancelled it.
+:::
+Un errore che si ripete uguale si chiama **coerente**: ha una direzione, e una strada scelta bene lo rivolge contro se stesso. Un errore che cambia a caso ogni volta non ha una direzione da sfruttare.
+@ An error that repeats itself identically is called **coherent**: it has a direction, and a well-chosen route turns it against itself. An error that changes at random each time has no direction to exploit.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il viaggiatore torna indietro e ha viaggiato per nulla. Con i giri si può arrivare a destinazione **e** correggere, perché sulla sfera ci sono due direzioni perpendicolari in cui muoversi.
+@ The traveller goes back and has travelled for nothing. With turns one can reach the destination **and** correct, because on the sphere there are two perpendicular directions to move in.
+- Sul terreno i passi si sommano. Sulla sfera i giri si compongono, e una correzione funziona bene soltanto per errori piccoli.
+@ On the ground steps add up. On the sphere turns compose, and a correction works well only for small errors.
+
+# esperimento
+Nel laboratorio un cursore cambia l'errore della spinta. La strada blu è il mezzo giro in un colpo, quella arancione lo stesso mezzo giro in tre colpi: un quarto di giro attorno a $x$, mezzo giro attorno a $y$, un altro quarto attorno a $x$. L'errore è lo stesso per tutti gli impulsi.
+@ In the laboratory a slider changes the error of the push. The blue path is the half turn in one pulse, the orange one the same half turn in three pulses: a quarter turn about $x$, half a turn about $y$, another quarter about $x$. The error is the same for all pulses.
+::: previsione Più impulsi, più errori? ¦ More pulses, more errors?
+Ogni impulso gira il $10\%$ di troppo. Un mezzo giro in un colpo fallisce il $2{,}4\%$ delle volte. E quello in tre colpi?
+@ Every pulse turns $10\%$ too far. A half turn in one pulse fails $2.4\%$ of the time. And the one in three pulses?
+( ) Circa il triplo: tre impulsi, tre errori.
+@ About three times as much: three pulses, three errors.
+( ) Circa il doppio, perché l'angolo totale è doppio.
+@ About twice as much, because the total angle is double.
+( ) Lo stesso.
+@ The same.
+(x) Quaranta volte di meno.
+@ Forty times less.
+>>> esito
+Il primo quarto di giro scende un poco oltre l'equatore. Il mezzo giro attorno a $y$ rovescia la sfera, e l'eccesso diventa un difetto: il punto si trova un poco sopra l'equatore. L'ultimo quarto, che è di nuovo troppo lungo, colma la differenza. Fallisce lo $0{,}06\%$ delle volte.
+@ The first quarter turn goes a little beyond the equator. The half turn about $y$ flips the sphere, and the excess becomes a deficit: the point is a little above the equator. The last quarter, which is again too long, makes up the difference. It fails $0.06\%$ of the time.
+:::
+::: laboratorio giri
+{"vista":"impulsi","errore":10}
+---
+Porta l'errore a $5\%$, poi a $20\%$, e annota le due probabilità. Che relazione c'è fra la prima e la seconda? Che cosa cambia con un errore negativo, cioè con spinte troppo deboli?
+@ Take the error to $5\%$, then to $20\%$, and write down the two probabilities. What is the relation between the first and the second? What changes with a negative error, that is with pushes that are too weak?
+:::
+La seconda probabilità è il **quadrato** della prima. Un fallimento su cento diventa uno su diecimila. Le strade di andata sono diverse per ogni errore, e quasi tutte finiscono nello stesso punto.
+@ The second probability is the **square** of the first. One failure in a hundred becomes one in ten thousand. The outward paths differ for every error, and almost all end at the same point.
+
+# formalismo
+Chiamiamo $\epsilon$ la frazione di giro in eccesso: $0{,}05$ per il problema iniziale. Un mezzo giro diventa un giro di $180°(1+\epsilon)$.
+@ Let $\epsilon$ be the excess fraction of a turn: $0.05$ for the initial problem. A half turn becomes a turn of $180°(1+\epsilon)$.
+::: legge Errori in fila ¦ Errors in a row
+Sia $\delta$ l'angolo in eccesso di ogni porta, piccolo. Dopo $N$ porte la probabilità di sbagliare è circa
+@ Let $\delta$ be the small excess angle of each gate. After $N$ gates the probability of error is about
+= - $\Bigl(\dfrac{N\delta}2\Bigr)^2$ ⟦se l'eccesso è sempre lo stesso, attorno allo stesso asse;¦if the excess is always the same, about the same axis;⟧
+= - $N\Bigl(\dfrac\delta2\Bigr)^2$ ⟦se il segno dell'eccesso cambia a caso ogni volta.¦if the sign of the excess changes at random each time.⟧
+:::
+Nel primo caso si sommano gli **angoli**, nel secondo le **probabilità**. Cento errori coerenti pesano come diecimila errori a caso. È lo stesso confronto fra ampiezze e probabilità che si incontra con le [strade di un elettrone](unit:doppia-fenditura-e-ampiezze-2).
+@ In the first case the **angles** add, in the second the **probabilities**. A hundred coherent errors weigh as much as ten thousand random ones. It is the same comparison between amplitudes and probabilities met with the [paths of an electron](unit:doppia-fenditura-e-ampiezze-2).
+**Il colpo composto.** La fila «quarto di giro attorno a $x$, mezzo giro attorno a $y$, quarto di giro attorno a $x$» fu proposta da Malcolm Levitt e Ray Freeman nel $1979$ per la risonanza magnetica. Là il problema è inevitabile: in un campione grande il campo è più forte da una parte che dall'altra, e nessuna taratura può andare bene per tutti gli atomi.
+@ **The composite pulse.** The row “quarter turn about $x$, half turn about $y$, quarter turn about $x$” was proposed by Malcolm Levitt and Ray Freeman in $1979$ for magnetic resonance. There the problem is unavoidable: in a large sample the field is stronger on one side than on the other, and no calibration can suit all the atoms.
+::: lettura L'errore che si eleva al quadrato ¦ The error that gets squared
+{{fig:trecolpieunerrore}}
+---
+$$P_{\parte{u}{1}}=\sin^2\frac{\pi\,\parte{e}{\epsilon}}2\qquad P_{\parte{t}{3}}=\sin^4\frac{\pi\,\parte{e}{\epsilon}}2=P_{\parte{u}{1}}^{\,2}$$
+[e] $\epsilon$ : la frazione di giro in eccesso o in difetto, uguale per tutti gli impulsi
+@ the excess or missing fraction of a turn, equal for all pulses
+[u] ⟦un colpo¦one pulse⟧ : la probabilità di non arrivare in $\ket1$ cresce subito
+@ the probability of not reaching $\ket1$ grows at once
+[t] ⟦tre colpi¦three pulses⟧ : la curva resta piatta attorno allo zero
+@ the curve stays flat around zero
+:::
+C'è un prezzo. I tre colpi durano il doppio, e funzionano bene per chi parte da $\ket0$. Partendo da uno stato dell'equatore la fila lascia un piccolo errore di fase. Esistono file più lunghe che correggono ogni partenza.
+@ There is a price. The three pulses last twice as long, and they work well for whoever starts from $\ket0$. Starting from a state of the equator the row leaves a small phase error. Longer rows exist that correct every start.
+**L'eco.** Un altro errore coerente è la **deriva**: mentre aspetta, il qubit gira da solo attorno a $z$, perché la frequenza della macchina è un poco diversa dalla sua. Se si attende un tempo $t$, si applica $X$ e si attende un altro tempo $t$, la seconda deriva cancella la prima, perché $X$ ha rovesciato la sfera:
+@ **The echo.** Another coherent error is **drift**: while it waits, the qubit turns by itself about $z$, because the frequency of the machine differs a little from its own. If one waits a time $t$, applies $X$, and waits another time $t$, the second drift cancels the first, because $X$ has flipped the sphere:
+= $$R_z(\varphi)\,X\,R_z(\varphi)=X.$$
+L'angolo $\varphi$ è sparito, qualunque fosse. Erwin Hahn scoprì l'effetto nel $1950$, sempre con la risonanza magnetica: dopo il segnale iniziale, ormai spento, ne compariva un secondo dal nulla. Per questo lo chiamò eco.
+@ The angle $\varphi$ is gone, whatever it was. Erwin Hahn discovered the effect in $1950$, again with magnetic resonance: after the initial signal, by then extinguished, a second one appeared out of nowhere. For this reason he called it an echo.
+::: approfondimento Come si misura un errore che non si vede ¦ How to measure an error that does not show
+Un eccesso dello $0{,}1\%$ su una porta sola cambia le probabilità di circa due milionesimi, e servirebbero centinaia di migliaia di prove per accorgersene. Si fanno allora lunghe file: dopo cento $X$ l'eccesso è di $18°$, e la probabilità cambia del $2{,}4\%$. Lo stesso accumulo che rovina i programmi rende precisa la taratura.
+@ An excess of $0.1\%$ on a single gate changes the probabilities by about two millionths, and hundreds of thousands of trials would be needed to notice it. So long rows are made: after a hundred $X$ the excess is $18°$, and the probability changes by $2.4\%$. The same accumulation that ruins programs makes calibration precise.
+Per avere un solo numero che riassuma tutti gli errori si eseguono file di porte scelte a sorte, che in teoria riportano a $\ket0$, e si guarda quanto spesso ci riescono al crescere della lunghezza. Le direzioni casuali mescolano gli errori coerenti, e la discesa diventa regolare.
+@ To have a single number that sums up all the errors one runs rows of gates drawn at random, which in theory lead back to $\ket0$, and looks at how often they succeed as the length grows. The random directions mix the coherent errors, and the decline becomes regular.
+:::
+
+# dimostrazione
+**Un colpo.** Da $\ket0$ un giro di $180°+2\eta$ attorno a $x$, con $\eta=90°\cdot\epsilon$, porta il punto all'altezza $\cos(180°+2\eta)=-\cos2\eta$. La probabilità di leggere $0$ è $\tfrac12(1-\cos2\eta)=\sin^2\eta$.
+@ **One pulse.** From $\ket0$ a turn of $180°+2\eta$ about $x$, with $\eta=90°\cdot\epsilon$, takes the point to the height $\cos(180°+2\eta)=-\cos2\eta$. The probability of reading $0$ is $\tfrac12(1-\cos2\eta)=\sin^2\eta$.
+**Tre colpi.** Seguiamo il punto $(x,y,z)$.
+@ **Three pulses.** Let us follow the point $(x,y,z)$.
+Il primo impulso gira di $90°+\eta$ attorno a $x$, e porta $(0,0,1)$ in $(0,-\cos\eta,-\sin\eta)$: appena sotto l'equatore.
+@ The first pulse turns by $90°+\eta$ about $x$, and takes $(0,0,1)$ to $(0,-\cos\eta,-\sin\eta)$: just below the equator.
+Il secondo gira di $180°+2\eta$ attorno a $y$. La $y$ resta com'era, e $z$ diventa $-\sin\eta\cdot\cos(180°+2\eta)=\sin\eta\cos2\eta$: appena sopra.
+@ The second turns by $180°+2\eta$ about $y$. The $y$ stays as it was, and $z$ becomes $-\sin\eta\cdot\cos(180°+2\eta)=\sin\eta\cos2\eta$: just above.
+Il terzo gira ancora di $90°+\eta$ attorno a $x$. L'altezza finale è
+@ The third turns again by $90°+\eta$ about $x$. The final height is
+= $$z=-\cos\eta\cos\eta-\sin\eta\cos2\eta\,\sin\eta=-\cos^2\eta-\sin^2\eta\,(1-2\sin^2\eta)=-1+2\sin^4\eta.$$
+La probabilità di leggere $0$ è $\tfrac12(1+z)=\sin^4\eta$, il quadrato della precedente. $\square$
+@ The probability of reading $0$ is $\tfrac12(1+z)=\sin^4\eta$, the square of the previous one. $\square$
+**L'eco.** $X$ è mezzo giro attorno a $x$ e rovescia l'asse $z$, quindi $X\,R_z(\varphi)\,X=R_z(-\varphi)$. Moltiplicando a destra per $X$ si ha $X\,R_z(\varphi)=R_z(-\varphi)\,X$, e
+@ **The echo.** $X$ is half a turn about $x$ and flips the axis $z$, so $X\,R_z(\varphi)\,X=R_z(-\varphi)$. Multiplying on the right by $X$ gives $X\,R_z(\varphi)=R_z(-\varphi)\,X$, and
+= $$R_z(\varphi)\,X\,R_z(\varphi)=R_z(\varphi)\,R_z(-\varphi)\,X=X.\quad\square$$
+
+# esempi
+::: esempio Le venti porte del problema ¦ The twenty gates of the problem
+Ogni $X$ gira di $189°$ invece di $180°$. Dopo venti porte su $\ket0$, che cosa si legge? E se gli eccessi avessero segni a caso?
+@ Every $X$ turns by $189°$ instead of $180°$. After twenty gates on $\ket0$, what is read? And if the excesses had random signs?
+**L'eccesso.** $20\cdot9°=180°$: mezzo giro intero di troppo. Venti mezzi giri giusti riporterebbero a $\ket0$, l'eccesso porta in $\ket1$.
+@ **The excess.** $20\cdot9°=180°$: a whole half turn too many. Twenty correct half turns would lead back to $\ket0$, the excess leads to $\ket1$.
+**Con segni a caso.** Ogni porta aggiunge $\sin^24{,}5°\approx0{,}62\%$: in tutto circa il $12\%$.
+@ **With random signs.** Each gate adds $\sin^24.5°\approx0.62\%$: in all about $12\%$.
+**La lettura.** La stessa porta, con lo stesso errore, può dare il $12\%$ o il $100\%$ di sbagli. Oltre a quanto sbaglia una porta sola, bisogna dire se gli errori vanno d'accordo fra loro.
+@ **The reading.** The same gate, with the same error, can give $12\%$ or $100\%$ of mistakes. Besides how much a single gate errs, one must say whether the errors agree with each other.
+:::
+::: esempio Alternare i versi ¦ Alternating directions
+Il programmatore può scegliere se fare $X$ girando in avanti o all'indietro, cioè $R_x(180°)$ o $R_x(-180°)$. Che cosa succede alternandoli?
+@ The programmer can choose whether to make $X$ by turning forwards or backwards, that is $R_x(180°)$ or $R_x(-180°)$. What happens when they alternate?
+**Una coppia.** $+189°$ e poi $-189°$: zero, con qualunque eccesso.
+@ **A pair.** $+189°$ and then $-189°$: zero, whatever the excess.
+**Venti porte.** Dieci coppie, dieci zeri: si legge $0$ con certezza.
+@ **Twenty gates.** Ten pairs, ten zeros: $0$ is read with certainty.
+**La lettura.** Sulla sfera i due mezzi giri sono la stessa porta. La scelta fra i due è gratuita, e vale la differenza fra il $100\%$ e lo $0\%$ di errore.
+@ **The reading.** On the sphere the two half turns are the same gate. The choice between them is free, and it is worth the difference between $100\%$ and $0\%$ error.
+:::
+::: esempio Un'eco con cinque atomi ¦ An echo with five atoms
+Cinque atomi partono da $\ket+$ e derivano di $-70°$, $-30°$, $10°$, $40°$ e $80°$ in un certo tempo. Quanto vale la media di $x$, cioè il segnale, dopo due di questi tempi? E con un'eco a metà?
+@ Five atoms start from $\ket+$ and drift by $-70°$, $-30°$, $10°$, $40°$ and $80°$ in a certain time. What is the mean of $x$, that is the signal, after two such times? And with an echo halfway?
+**Senza eco.** Gli angoli raddoppiano, e la media dei coseni è $\tfrac15(-0{,}766+0{,}5+0{,}940+0{,}174-0{,}940)\approx-0{,}02$: il segnale è scomparso.
+@ **Without an echo.** The angles double, and the mean of the cosines is $\tfrac15(-0.766+0.5+0.940+0.174-0.940)\approx-0.02$: the signal has vanished.
+**Con l'eco.** Ogni atomo torna in $\ket+$: il segnale vale $1$.
+@ **With the echo.** Every atom returns to $\ket+$: the signal is $1$.
+**La lettura.** Nel primo caso l'informazione era ancora tutta presente, sparsa fra gli atomi. L'eco funziona perché ogni atomo deriva sempre alla stessa velocità. Se la velocità cambia nel frattempo, una parte del segnale è perduta davvero.
+@ **The reading.** In the first case the information was still all there, scattered among the atoms. The echo works because every atom always drifts at the same speed. If the speed changes in the meantime, part of the signal is truly lost.
+:::
+```python Quanto si guadagna con tre colpi ¦ How much three pulses gain
+from math import cos, pi, sin
+
+def ⟦gira¦turn⟧(⟦punto¦point⟧, ⟦asse¦axis⟧, a):
+    x, y, z = ⟦punto¦point⟧
+    if ⟦asse¦axis⟧ == "x":
+        return x, y * cos(a) - z * sin(a), y * sin(a) + z * cos(a)
+    return z * sin(a) + x * cos(a), y, z * cos(a) - x * sin(a)
+
+def ⟦fallisce¦fails⟧(⟦fila¦row⟧, ⟦errore¦error⟧):
+    p = (0.0, 0.0, 1.0)
+    for ⟦asse¦axis⟧, ⟦quanto¦amount⟧ in ⟦fila¦row⟧:
+        p = ⟦gira¦turn⟧(p, ⟦asse¦axis⟧, ⟦quanto¦amount⟧ * (1 + ⟦errore¦error⟧))
+    return (1 + p[2]) / 2
+
+⟦uno¦one⟧ = [("x", pi)]
+⟦tre¦three⟧ = [("x", pi / 2), ("y", pi), ("x", pi / 2)]
+print("⟦errore    un colpo   tre colpi   20 porte uguali¦error    one pulse   3 pulses    20 equal gates⟧")
+for e in (0.01, 0.02, 0.05, 0.10, 0.20):
+    ⟦venti¦twenty⟧ = abs(round(1 - ⟦fallisce¦fails⟧(⟦uno¦one⟧ * 20, e), 9))
+    print(f"{e:6.0%} {⟦fallisce¦fails⟧(⟦uno¦one⟧, e):11.4%} {⟦fallisce¦fails⟧(⟦tre¦three⟧, e):11.6%} {⟦venti¦twenty⟧:14.1%}")
+>>> uscita
+⟦errore    un colpo   tre colpi   20 porte uguali¦error    one pulse   3 pulses    20 equal gates⟧
+    1%     0.0247%   0.000006%           9.5%
+    2%     0.0987%   0.000097%          34.5%
+    5%     0.6156%   0.003789%         100.0%
+   10%     2.4472%   0.059887%           0.0%
+   20%     9.5492%   0.911863%           0.0%
+```
+La terza colonna è il quadrato della seconda. L'ultima dice quanto spesso venti $X$ in fila, che dovrebbero annullarsi, finiscono in $\ket1$: con il $5\%$ di errore sempre, con il $10\%$ mai, perché l'eccesso ha fatto un giro completo.
+@ The third column is the square of the second. The last says how often twenty $X$ in a row, which should cancel, end in $\ket1$: with a $5\%$ error always, with $10\%$ never, because the excess has made a complete turn.
+
+# errori
+::: errore Moltiplicare l'errore per il numero di porte ¦ Multiplying the error by the number of gates
+La stima «$0{,}6\%$ per venti fa $12\%$» vale per errori a caso. Con errori coerenti la crescita iniziale è quadratica, e la stima sbaglia di molto. Un preventivo prudente somma gli angoli, poi eleva al quadrato.
+@ The estimate “$0.6\%$ times twenty makes $12\%$” holds for random errors. With coherent errors the initial growth is quadratic, and the estimate is far off. A cautious budget adds the angles, then squares.
+:::
+::: errore Credere che più impulsi facciano sempre peggio ¦ Believing that more pulses always do worse
+Vale per gli errori a caso, che ogni impulso aggiunge ai precedenti. Per gli errori coerenti conta la strada. Le macchine hanno entrambi i tipi, e la fila migliore è un compromesso: abbastanza lunga da correggere, abbastanza corta da finire in tempo.
+@ It holds for random errors, which every pulse adds to the previous ones. For coherent errors the route matters. Machines have both kinds, and the best row is a compromise: long enough to correct, short enough to finish in time.
+:::
+::: errore Aspettarsi che l'eco ripari tutto ¦ Expecting the echo to repair everything
+L'eco cancella una deriva costante. Un salto casuale avvenuto dopo l'impulso centrale resta, e così l'energia che il qubit ha ceduto all'ambiente. Per questi errori serve un'altra idea, la [correzione](unit:misura-e-regola-di-born-4) con più qubit, che deve fare i conti con il divieto di copiare.
+@ The echo cancels a constant drift. A random jump that happened after the central pulse stays, and so does the energy that the qubit has given to the environment. For these errors another idea is needed, [correction](unit:misura-e-regola-di-born-4) with several qubits, which has to reckon with the ban on copying.
+:::
+
+# esercizi
+::: esercizio Un impulso troppo corto ¦ A pulse that is too short [base]
+Un mezzo giro è più corto del dovuto del $4\%$. Con quale probabilità il qubit resta in $\ket0$, in un colpo solo? E con i tre colpi?
+@ A half turn is $4\%$ too short. With what probability does the qubit stay in $\ket0$, in a single pulse? And with the three pulses?
+>>> soluzione
+**Un colpo.** $\eta=90°\cdot0{,}04=3{,}6°$, e $\sin^23{,}6°\approx0{,}0039=0{,}39\%$. Il segno dell'errore non conta.
+@ **One pulse.** $\eta=90°\cdot0.04=3.6°$, and $\sin^23.6°\approx0.0039=0.39\%$. The sign of the error does not matter.
+---
+**Tre colpi.** Il quadrato: $0{,}0016\%$, circa una volta su sessantaquattromila.
+@ **Three pulses.** The square: $0.0016\%$, about once in sixty-four thousand.
+:::
+::: esercizio Trovare l'errore con una fila ¦ Finding the error with a row [base]
+Dopo $50$ porte $X$ uguali su $\ket0$ si legge $1$ nel $25\%$ dei casi. Di quanto gira in più ogni porta, se l'eccesso è piccolo?
+@ After $50$ equal $X$ gates on $\ket0$ one reads $1$ in $25\%$ of cases. By how much does each gate turn too far, if the excess is small?
+>>> soluzione
+**L'eccesso totale.** $\sin^2\tfrac\Delta2=\tfrac14$ dà $\Delta=60°$.
+@ **The total excess.** $\sin^2\tfrac\Delta2=\tfrac14$ gives $\Delta=60°$.
+---
+**Per porta.** $\tfrac{60°}{50}=1{,}2°$, cioè lo $0{,}67\%$ di $180°$. Potrebbe essere anche un difetto: da questa sola misura il segno resta ignoto.
+@ **Per gate.** $\tfrac{60°}{50}=1.2°$, that is $0.67\%$ of $180°$. It could also be a deficit: from this measurement alone the sign stays unknown.
+:::
+::: esercizio Scoprire il segno ¦ Finding the sign [medio]
+Come si modifica la fila dell'esercizio precedente per sapere se l'angolo è in eccesso o in difetto?
+@ How do we change the row of the previous exercise to know whether the angle is in excess or in deficit?
+>>> soluzione
+**L'idea.** La curva $\sin^2\tfrac\Delta2$ è simmetrica attorno a zero. Bisogna spostarsi in un punto dove sale da una parte e scende dall'altra.
+@ **The idea.** The curve $\sin^2\tfrac\Delta2$ is symmetric about zero. One must move to a point where it rises on one side and falls on the other.
+---
+**Il modo.** Si aggiunge un quarto di giro attorno a $x$. La probabilità diventa $\sin^2\bigl(45°+\tfrac\Delta2\bigr)$, più grande di $\tfrac12$ se c'è un eccesso e più piccola se c'è un difetto.
+@ **The way.** Add a quarter turn about $x$. The probability becomes $\sin^2\bigl(45°+\tfrac\Delta2\bigr)$, larger than $\tfrac12$ if there is an excess and smaller if there is a deficit.
+---
+**Con i numeri.** Per $\Delta=60°$ si legge $1$ nel $93{,}3\%$ dei casi, per $\Delta=-60°$ nel $6{,}7\%$.
+@ **With numbers.** For $\Delta=60°$ one reads $1$ in $93.3\%$ of cases, for $\Delta=-60°$ in $6.7\%$.
+:::
+::: esercizio Quanto conviene? ¦ Is it worth it? [medio]
+Ogni impulso, oltre all'errore coerente $\epsilon$, porta una probabilità di errore casuale proporzionale alla durata: $0{,}02\%$ per ogni mezzo giro. Per quali $\epsilon$ i tre colpi sono migliori di uno?
+@ Every pulse, besides the coherent error $\epsilon$, carries a probability of random error proportional to its duration: $0.02\%$ for every half turn. For which $\epsilon$ are three pulses better than one?
+>>> soluzione
+**Il conto.** Un colpo: $P+0{,}02\%$, con $P=\sin^2\tfrac{\pi\epsilon}2$. Tre colpi durano due mezzi giri: $P^2+0{,}04\%$.
+@ **The calculation.** One pulse: $P+0.02\%$, with $P=\sin^2\tfrac{\pi\epsilon}2$. Three pulses last two half turns: $P^2+0.04\%$.
+---
+**Il confronto.** Trascurando $P^2$, i tre colpi vincono quando $P>0{,}02\%$.
+@ **The comparison.** Neglecting $P^2$, three pulses win when $P>0.02\%$.
+---
+**La soglia.** $\sin\tfrac{\pi\epsilon}2>0{,}0141$, cioè $\epsilon>0{,}9\%$. Con una taratura migliore dell'uno per cento conviene il colpo singolo.
+@ **The threshold.** $\sin\tfrac{\pi\epsilon}2>0.0141$, that is $\epsilon>0.9\%$. With a calibration better than one per cent the single pulse is preferable.
+:::
+::: esercizio Un'eco per la spinta ¦ An echo for the push [avanzato]
+Si vuole un giro di $\theta$ attorno a $z$ ottenuto dalla deriva, e intanto cancellare una deriva parassita $\varphi$, sconosciuta e costante, attorno allo stesso asse. L'eco semplice cancella entrambe. Come si salva il giro voluto, se il verso della spinta voluta si può scegliere?
+@ We want a turn of $\theta$ about $z$ and meanwhile we want to cancel a parasitic drift $\varphi$, unknown and constant, about the same axis. The simple echo cancels both. How is the wanted turn saved, if the direction of the wanted push can be chosen?
+>>> soluzione
+**L'idea.** $X$ rovescia l'effetto di ciò che segue. Se dopo $X$ si inverte anche la spinta voluta, le due inversioni si compensano.
+@ **The idea.** $X$ reverses the effect of what follows. If after $X$ the wanted push is inverted too, the two inversions compensate.
+---
+**La fila.** Metà del giro con deriva, $R_z(\tfrac\theta2+\varphi)$; poi $X$; poi metà del giro nel verso opposto con la stessa deriva, $R_z(-\tfrac\theta2+\varphi)$; poi $X$.
+@ **The row.** Half the turn with drift, $R_z(\tfrac\theta2+\varphi)$; then $X$; then half the turn in the opposite direction with the same drift, $R_z(-\tfrac\theta2+\varphi)$; then $X$.
+---
+**Il risultato.** $X\,R_z(-\tfrac\theta2+\varphi)\,X=R_z(\tfrac\theta2-\varphi)$, e il prodotto con il primo pezzo dà $R_z(\theta)$. La deriva è sparita. Le porte a due qubit di alcune macchine si fanno con questo schema.
+@ **The result.** $X\,R_z(-\tfrac\theta2+\varphi)\,X=R_z(\tfrac\theta2-\varphi)$, and the product with the first piece gives $R_z(\theta)$. The drift is gone. The two-qubit gates of some machines are made with this scheme.
+:::
+
+# domande
+::: domanda Dieci volte più porte ¦ Ten times more gates
+Un errore coerente, piccolo e sempre uguale, dà lo $0{,}01\%$ di sbagli su una porta. Quanti ne dà su dieci porte uguali in fila?
+@ A coherent error, small and always equal, gives $0.01\%$ of mistakes on one gate. How many does it give on ten equal gates in a row?
+( ) Circa lo $0{,}1\%$. | È la risposta per errori a caso.
+@ About $0.1\%$. | This is the answer for random errors.
+( ) Circa il $10\%$. | Sarebbe una crescita con il cubo del numero di porte.
+@ About $10\%$. | That would be a growth with the cube of the number of gates.
+(x) Circa l'$1\%$. | L'angolo è dieci volte più grande, e la probabilità cresce con il suo quadrato.
+@ About $1\%$. | The angle is ten times larger, and the probability grows with its square.
+:::
+::: domanda Che cosa serve sapere ¦ What must be known
+Per usare i tre colpi, che cosa bisogna conoscere dell'errore?
+@ To use the three pulses, what must be known about the error?
+(x) Soltanto che è lo stesso per i tre impulsi. | La fila funziona per ogni valore piccolo, di qualunque segno.
+@ Only that it is the same for the three pulses. | The row works for every small value, of either sign.
+( ) Il suo segno. | La probabilità $\sin^4\tfrac{\pi\epsilon}2$ è uguale per $\epsilon$ e $-\epsilon$.
+@ Its sign. | The probability $\sin^4\tfrac{\pi\epsilon}2$ is equal for $\epsilon$ and $-\epsilon$.
+( ) Il suo valore esatto. | Con il valore esatto basterebbe correggere l'impulso.
+@ Its exact value. | With the exact value it would be enough to correct the pulse.
+:::
+::: domanda Quando l'eco fallisce ¦ When the echo fails
+Un qubit deriva con velocità costante per la prima metà dell'attesa; durante l'impulso centrale la velocità raddoppia e resta doppia. Che cosa trova l'eco?
+@ A qubit drifts at a constant speed for the first half of the wait; during the central pulse the speed doubles and stays doubled. What does the echo find?
+( ) Lo stato di partenza: l'eco cancella ogni deriva. | Cancella solo derive uguali nelle due metà.
+@ The initial state: the echo cancels every drift. | It cancels only drifts that are equal in the two halves.
+(x) Lo stato di partenza girato di un angolo pari alla prima deriva. | La seconda metà vale il doppio: tolta la prima, ne resta una.
+@ The initial state turned by an angle equal to the first drift. | The second half counts double: once the first is removed, one is left.
+( ) Uno stato del tutto casuale. | L'angolo rimasto è preciso, e a conoscerlo si potrebbe correggere.
+@ A completely random state. | The remaining angle is definite, and knowing it one could correct.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Errori coerenti in fila sommano gli angoli: la probabilità di sbagliare cresce con il quadrato del numero di porte.
+@ Coherent errors in a row add their angles: the probability of error grows with the square of the number of gates.
+- Errori a caso sommano le probabilità, e crescono in proporzione.
+@ Random errors add their probabilities, and grow in proportion.
+- Tre colpi, $90°_x\,180°_y\,90°_x$, elevano al quadrato la probabilità di fallire, senza conoscere l'errore.
+@ Three pulses, $90°_x\,180°_y\,90°_x$, square the probability of failure, without knowing the error.
+- Un'eco cancella una deriva costante: $R_z(\varphi)XR_z(\varphi)=X$.
+@ An echo cancels a constant drift: $R_z(\varphi)XR_z(\varphi)=X$.
+- Lunghe file di porte uguali misurano errori che una porta sola nasconde.
+@ Long rows of equal gates measure errors that a single gate hides.
+:::
+**Prima di questa lezione**: [Tre giri bastano](unit:porte-a-un-qubit-3); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4), per ciò che fa un impulso.
+@ **Before this lesson**: [Three turns are enough](unit:porte-a-un-qubit-3); [Energy, time, pushes](unit:osservabili-e-autovalori-4), for what a pulse does.
+**Dopo questa lezione**: [Una porta che decide](unit:porte-a-piu-qubit-1).
+@ **After this lesson**: [A gate that decides](unit:porte-a-piu-qubit-1).
+**Per approfondire**: M. H. Levitt e R. Freeman, «NMR population inversion using a composite pulse», 1979; E. L. Hahn, «Spin Echoes», 1950; L. M. K. Vandersypen e I. L. Chuang, «NMR techniques for quantum control and computation», 2004.
+@ **Further reading**: M. H. Levitt and R. Freeman, “NMR population inversion using a composite pulse”, 1979; E. L. Hahn, “Spin Echoes”, 1950; L. M. K. Vandersypen and I. L. Chuang, “NMR techniques for quantum control and computation”, 2004.

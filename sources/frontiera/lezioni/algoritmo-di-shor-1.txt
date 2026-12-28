@@ -1,0 +1,304 @@
+unit: algoritmo-di-shor-1
+titolo: Fattorizzare cercando un periodo ¦ Factoring by looking for a period
+sottotitolo: Il pezzo di matematica ordinaria che trasforma un problema difficile nella ricerca di un ritmo ¦ The piece of ordinary mathematics that turns a hard problem into the search for a rhythm
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due numeri nascosti in uno ¦ Two numbers hidden in one
+$391$ è il prodotto di due numeri primi. Quali? Con qualche tentativo si trovano. Per un numero di seicento cifre i tentativi non finirebbero mai, e anche i metodi migliori conosciuti richiederebbero più tempo dell'età dell'universo. Su questa difficoltà poggiano le [chiavi RSA](unit:aritmetica-modulare-4) che proteggono buona parte delle comunicazioni.
+@ $391$ is the product of two prime numbers. Which? With a few attempts they are found. For a number of six hundred digits the attempts would never end, and even the best known methods would take longer than the age of the universe. On this difficulty rest the [RSA keys](unit:aritmetica-modulare-4) that protect a good part of communications.
+:::
+Nel 1994 Peter Shor mostrò che una macchina quantistica può scomporre un numero in un tempo che cresce poco più in fretta del cubo delle sue cifre. L'idea ha due metà. La prima è aritmetica, ed era nota da decenni: scomporre $n$ equivale a trovare il **periodo** di una successione di potenze. La seconda è quantistica: i periodi si leggono con la [trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1).
+@ In 1994 Peter Shor showed that a quantum machine can factor a number in a time that grows little faster than the cube of its digits. The idea has two halves. The first is arithmetic, and had been known for decades: factoring $n$ is equivalent to finding the **period** of a sequence of powers. The second is quantum: periods are read with the [Fourier transform](unit:trasformata-di-fourier-quantistica-1).
+Questa lezione è dedicata alla prima metà, e si può seguire con carta e penna.
+@ This lesson is devoted to the first half, and can be followed with pen and paper.
+
+# idea
+::: idea Un giro su due giostre ¦ A ride on two carousels
+Due giostre partono insieme. Una fa un giro in $4$ minuti, l'altra in $6$. Tornano entrambe alla partenza dopo $12$ minuti. A metà, dopo $6$ minuti, la seconda è di nuovo alla partenza e la prima è esattamente dalla parte opposta. In quell'istante, e solo guardandole, si capisce che le giostre sono due.
+@ Two carousels start together. One makes a turn in $4$ minutes, the other in $6$. Both are back at the start after $12$ minutes. Halfway, after $6$ minutes, the second is back at the start and the first is exactly on the opposite side. At that instant, just by looking at them, one realises that there are two carousels.
+:::
+Le due giostre sono i resti modulo i due fattori di $n$. Moltiplicando più volte per $a$ si gira su entrambe insieme. A metà del periodo comune, se si è fortunati, su una si legge $1$ e sull'altra $-1$: un numero così separa i due fattori.
+@ The two carousels are the remainders modulo the two factors of $n$. Multiplying repeatedly by $a$ we turn on both together. Halfway through the common period, if we are lucky, on one we read $1$ and on the other $-1$: such a number separates the two factors.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le giostre si vedono. I resti modulo i fattori sono nascosti: si vede soltanto il resto modulo $n$, e a dividerli pensa un massimo comun divisore.
+@ The carousels can be seen. The remainders modulo the factors are hidden: we only see the remainder modulo $n$, and a greatest common divisor takes care of separating them.
+- Due giostre con lo stesso passo sono dalla parte opposta nello stesso istante, e il trucco fallisce. Accade anche qui, e allora si cambia $a$.
+@ Two carousels with the same pace are on the opposite side at the same instant, and the trick fails. It happens here too, and then we change $a$.
+
+# esperimento
+Nel laboratorio si sceglie un numero da scomporre e una base $a$. Il disegno mostra il resto di $a^x$ diviso $n$ al crescere di $x$. Le linee tratteggiate cadono dove il resto torna a $1$.
+@ In the laboratory a number to factor and a base $a$ are chosen. The drawing shows the remainder of $a^x$ divided by $n$ as $x$ grows. The dashed lines fall where the remainder is $1$ again.
+::: previsione Metà delle basi ¦ Half of the bases
+Con $n=21$ le basi senza fattori in comune con $21$ sono dodici. Quante portano ai fattori?
+@ With $n=21$ the bases with no factors in common with $21$ are twelve. How many lead to the factors?
+( ) Tutte: il metodo è esatto.
+@ All: the method is exact.
+( ) Nessuna, se non per caso.
+@ None, except by chance.
+(x) Sei.
+@ Six.
+( ) Una sola, quella giusta.
+@ Only one, the right one.
+>>> esito
+Falliscono $1$, $4$ e $16$, che hanno periodo dispari, e $5$, $17$ e $20$, che a metà periodo danno $20$, cioè $-1$. Le altre sei danno $3$ e $7$. Nessuna base si sa buona in anticipo: si tira a sorte, e in media bastano due tentativi.
+@ $1$, $4$ and $16$ fail, because they have an odd period, and $5$, $17$ and $20$, which halfway through the period give $20$, that is $-1$. The other six give $3$ and $7$. No base is known to be good in advance: we draw lots, and on average two attempts are enough.
+:::
+::: laboratorio periodo
+{"vista":"potenze","n":15,"base":7}
+---
+Con $15$ prova tutte le basi: quale periodo è il più lungo? Quale base fallisce? Poi passa a $21$ e a $35$, e guarda la quota di basi che funzionano. Che cosa succede scegliendo una base che ha un fattore in comune con il numero?
+@ With $15$ try all the bases: which period is the longest? Which base fails? Then move to $21$ and $35$, and look at the share of bases that work. What happens if you choose a base that has a factor in common with the number?
+:::
+Il disegno è irregolare dentro un periodo e perfettamente regolare da un periodo all'altro. È la stessa situazione del tamburo: i singoli valori sembrano a caso, il ritmo no.
+@ The drawing is irregular within a period and perfectly regular from one period to the next. It is the same situation as the drum: the single values seem random, the rhythm does not.
+
+# formalismo
+Sia $n$ il numero da scomporre e $a$ una base senza fattori in comune con $n$. Le potenze $1,a,a^2,\dots$ modulo $n$ sono in numero finito e prima o poi tornano a $1$.
+@ Let $n$ be the number to factor and $a$ a base with no factors in common with $n$. The powers $1,a,a^2,\dots$ modulo $n$ are finite in number and sooner or later return to $1$.
+::: definizione Il periodo di una base ¦ The period of a base
+Il **periodo**, o ordine, di $a$ modulo $n$ è il più piccolo $r>0$ con $a^r\equiv1\pmod n$. La funzione $f(x)=a^x\bmod n$ soddisfa $f(x+r)=f(x)$, e assume valori tutti diversi dentro un periodo.
+@ The **period**, or order, of $a$ modulo $n$ is the smallest $r>0$ with $a^r\equiv1\pmod n$. The function $f(x)=a^x\bmod n$ satisfies $f(x+r)=f(x)$, and takes all different values within a period.
+:::
+Supponiamo che $r$ sia pari, e chiamiamo $b=a^{r/2}\bmod n$ il valore a metà strada. Allora $b^2\equiv1$, cioè
+@ Suppose that $r$ is even, and call $b=a^{r/2}\bmod n$ the value halfway. Then $b^2\equiv1$, that is
+= $$(b-1)(b+1)\equiv0\pmod n.$$
+Il prodotto è multiplo di $n$. Se nessuno dei due fattori lo è da solo, i divisori di $n$ si sono divisi fra $b-1$ e $b+1$, e un massimo comun divisore li recupera.
+@ The product is a multiple of $n$. If neither of the two factors is one by itself, the divisors of $n$ have been shared between $b-1$ and $b+1$, and a greatest common divisor recovers them.
+::: lettura Quindici, con la base sette ¦ Fifteen, with base seven
+{{fig:potenzeincerchio}}
+---
+$$\parte{u}{7^4\equiv1}\pmod{15},\qquad\parte{m}{b=7^2\equiv4},\qquad\parte{f}{⟦\operatorname{MCD}¦\gcd⟧(b-1,15)=3,\ \ ⟦\operatorname{MCD}¦\gcd⟧(b+1,15)=5}$$
+[u] $7^4\equiv1$ : le potenze $1,7,4,13$ e poi di nuovo $1$: periodo $4$
+@ the powers $1,7,4,13$ and then $1$ again: period $4$
+[g] $1,7,4,13$ : ogni tappa è la precedente moltiplicata per $7$
+@ each stop is the previous one multiplied by $7$
+[m] $b=4$ : il valore a metà periodo: $4^2=16\equiv1$
+@ the value halfway through the period: $4^2=16\equiv1$
+[f] $⟦\operatorname{MCD}¦\gcd⟧(b\pm1,15)$ : $3$ e $5$ dividono uno $b-1$ e l'altro $b+1$
+@ $3$ and $5$ divide one $b-1$ and the other $b+1$
+:::
+::: legge Dal periodo ai fattori ¦ From the period to the factors
+Se $r$ è pari e $a^{r/2}\not\equiv-1\pmod n$, i numeri $\operatorname{MCD}\bigl(a^{r/2}-1,n\bigr)$ e $\operatorname{MCD}\bigl(a^{r/2}+1,n\bigr)$ sono divisori propri di $n$. Se $n$ è dispari e ha almeno due fattori primi diversi, almeno metà delle basi soddisfa le due condizioni.
+@ If $r$ is even and $a^{r/2}\not\equiv-1\pmod n$, the numbers $\gcd\bigl(a^{r/2}-1,n\bigr)$ and $\gcd\bigl(a^{r/2}+1,n\bigr)$ are proper divisors of $n$. If $n$ is odd and has at least two different prime factors, at least half of the bases satisfy the two conditions.
+:::
+**Che cosa resta difficile.** Il massimo comun divisore e le potenze modulo $n$ si calcolano in un attimo anche con seicento cifre, con l'algoritmo di Euclide e con i [quadrati ripetuti](unit:aritmetica-modulare-3). Il periodo no: può essere lungo quasi quanto $n$, e per trovarlo elencando le potenze servirebbero $10^{600}$ passi. Tutta la difficoltà si è raccolta in un punto solo, ed è lì che entra la macchina quantistica.
+@ **What remains hard.** The greatest common divisor and the powers modulo $n$ are computed in an instant even with six hundred digits, with Euclid's algorithm and with [repeated squaring](unit:aritmetica-modulare-3). The period is not: it can be almost as long as $n$, and finding it by listing the powers would take $10^{600}$ steps. All the difficulty has gathered at a single point, and that is where the quantum machine comes in.
+::: approfondimento Leggere il messaggio senza scomporre ¦ Reading the message without factoring
+Mermin osserva che per RSA i fattori non sono nemmeno necessari. Chi intercetta il messaggio cifrato $c\equiv m^e$ può cercare il periodo $r$ di $c$ modulo $n$. Il messaggio $m$ è una potenza di $c$, e $c$ una potenza di $m$, quindi hanno lo stesso periodo. Basta allora trovare $d'$ con $ed'\equiv1\pmod r$: $c^{d'}\equiv m^{ed'}\equiv m$. Con la chiave della lezione su RSA, $n=391$, $e=3$ e $c=189$, il periodo di $189$ è $88$; l'inverso di $3$ modulo $88$ è $59$, e $189^{59}\equiv42$, il messaggio. La macchina quantistica ha lavorato una volta, sul testo cifrato, e la chiave segreta resta ignota.
+@ Mermin observes that for RSA the factors are not even needed. Whoever intercepts the encrypted message $c\equiv m^e$ can look for the period $r$ of $c$ modulo $n$. The message $m$ is a power of $c$, and $c$ a power of $m$, so they have the same period. It is then enough to find $d'$ with $ed'\equiv1\pmod r$: $c^{d'}\equiv m^{ed'}\equiv m$. With the key of the lesson on RSA, $n=391$, $e=3$ and $c=189$, the period of $189$ is $88$; the inverse of $3$ modulo $88$ is $59$, and $189^{59}\equiv42$, the message. The quantum machine has worked once, on the encrypted text, and the secret key remains unknown.
+:::
+
+# dimostrazione
+**I divisori sono propri.** $n$ divide $(b-1)(b+1)$. Non divide $b-1$, perché altrimenti $a^{r/2}\equiv1$ e il periodo sarebbe più corto di $r$. Per ipotesi non divide $b+1$. Se $\operatorname{MCD}(b-1,n)$ fosse $1$, $n$ dovrebbe dividere $b+1$; se fosse $n$, dividerebbe $b-1$. Quindi è un divisore compreso strettamente fra $1$ e $n$, e lo stesso vale per $\operatorname{MCD}(b+1,n)$. $\square$
+@ **The divisors are proper.** $n$ divides $(b-1)(b+1)$. It does not divide $b-1$, because otherwise $a^{r/2}\equiv1$ and the period would be shorter than $r$. By hypothesis it does not divide $b+1$. If $\gcd(b-1,n)$ were $1$, $n$ would have to divide $b+1$; if it were $n$, it would divide $b-1$. So it is a divisor strictly between $1$ and $n$, and the same holds for $\gcd(b+1,n)$. $\square$
+**Almeno metà delle basi, per $n=pq$.** Per il teorema cinese dei resti scegliere $a$ equivale a scegliere, in modo indipendente, un resto modulo $p$ e uno modulo $q$. Siano $r_p$ e $r_q$ i loro periodi: $r$ è il minimo comune multiplo. Contiamo quante volte $2$ divide ciascuno.
+@ **At least half of the bases, for $n=pq$.** By the Chinese remainder theorem choosing $a$ amounts to choosing, independently, a remainder modulo $p$ and one modulo $q$. Let $r_p$ and $r_q$ be their periods: $r$ is the least common multiple. We count how many times $2$ divides each.
+Se i due numeri di volte sono diversi, per esempio più grande per $r_p$, allora $\tfrac r2$ è multiplo di $r_q$ e di $r_p$ no: $b\equiv1$ modulo $q$, mentre modulo $p$ vale $-1$, perché il suo quadrato è $1$ e lui è diverso da $1$. La base è buona. Se i due numeri sono uguali la base fallisce: $r$ è dispari, oppure $b\equiv-1$ su entrambi.
+@ If the two numbers of times differ, for example larger for $r_p$, then $\tfrac r2$ is a multiple of $r_q$ and not of $r_p$: $b\equiv1$ modulo $q$, while modulo $p$ it equals $-1$, because its square is $1$ and it differs from $1$. The base is good. If the two numbers are equal the base fails: $r$ is odd, or $b\equiv-1$ on both.
+Resta da vedere che l'uguaglianza capita al più metà delle volte. I resti modulo $p$ sono le potenze di un solo elemento $g$, e $p-1=2^sp'$ con $p'$ dispari. $g^k$ ha periodo divisibile per $2^s$ se e solo se $k$ è dispari, cioè metà delle volte. Nessun numero di volte ha quindi probabilità maggiore di $\tfrac12$, e la probabilità di coincidere con quello dell'altro primo è al più $\tfrac12$. $\square$
+@ It remains to see that equality happens at most half of the time. The remainders modulo $p$ are the powers of a single element $g$, and $p-1=2^sp'$ with $p'$ odd. $g^k$ has a period divisible by $2^s$ if and only if $k$ is odd, that is half of the time. So no number of times has probability greater than $\tfrac12$, and the probability of coinciding with that of the other prime is at most $\tfrac12$. $\square$
+
+# esempi
+::: esempio Ventuno con la base due ¦ Twenty-one with base two
+Scomponi $21$ usando $a=2$.
+@ Factor $21$ using $a=2$.
+**Le potenze.** $1,2,4,8,16,11$ e poi $22\equiv1$: periodo $6$.
+@ **The powers.** $1,2,4,8,16,11$ and then $22\equiv1$: period $6$.
+**A metà.** $b=2^3=8$, e $8^2=64=3\cdot21+1$.
+@ **Halfway.** $b=2^3=8$, and $8^2=64=3\cdot21+1$.
+**I fattori.** $\operatorname{MCD}(7,21)=7$ e $\operatorname{MCD}(9,21)=3$.
+@ **The factors.** $\gcd(7,21)=7$ and $\gcd(9,21)=3$.
+:::
+::: esempio Due basi che falliscono ¦ Two bases that fail
+Perché con $n=21$ le basi $4$ e $5$ non danno nulla?
+@ Why do the bases $4$ and $5$ give nothing with $n=21$?
+**Quattro.** $4,16,64\equiv1$: periodo $3$, dispari. A metà strada non c'è nessuna potenza.
+@ **Four.** $4,16,64\equiv1$: period $3$, odd. Halfway there is no power.
+**Cinque.** Periodo $6$, e $5^3=125=6\cdot21-1\equiv-1$. Allora $b+1$ è multiplo di $21$ e $\operatorname{MCD}(b-1,21)=\operatorname{MCD}(19,21)=1$.
+@ **Five.** Period $6$, and $5^3=125=6\cdot21-1\equiv-1$. Then $b+1$ is a multiple of $21$ and $\gcd(b-1,21)=\gcd(19,21)=1$.
+**La lettura.** Si butta la base e se ne prende un'altra. Il periodo trovato era giusto, e del tutto inutile.
+@ **The reading.** We throw away the base and take another. The period found was right, and entirely useless.
+:::
+::: esempio Trecentonovantuno ¦ Three hundred and ninety-one
+Con $n=391$ e $a=2$ il periodo è $88$, e $2^{44}\equiv254$. Trova i fattori.
+@ With $n=391$ and $a=2$ the period is $88$, and $2^{44}\equiv254$. Find the factors.
+**Il controllo.** $254^2=64\,516=165\cdot391+1$.
+@ **The check.** $254^2=64\,516=165\cdot391+1$.
+**I divisori.** $\operatorname{MCD}(253,391)=23$ e $\operatorname{MCD}(255,391)=17$.
+@ **The divisors.** $\gcd(253,391)=23$ and $\gcd(255,391)=17$.
+**La lettura.** $23\cdot17=391$. Euclide ha impiegato pochi passi; il periodo, elencando, ne avrebbe chiesti $88$.
+@ **The reading.** $23\cdot17=391$. Euclid took a few steps; the period, by listing, would have taken $88$.
+:::
+```python Scomporre con il periodo, e leggere un messaggio ¦ Factoring with the period, and reading a message
+from math import gcd
+
+def ⟦periodo¦period⟧(a, n):
+    ⟦"""Il periodo per elenco: è il passo che la macchina quantistica sostituirà."""¦"""The period by listing: it is the step the quantum machine will replace."""⟧
+    x, r = a % n, 1
+    while x != 1:
+        x, r = x * a % n, r + 1
+    return r
+
+def ⟦scomponi¦factor⟧(n, a):
+    if gcd(a, n) > 1:
+        return ⟦"fattore in comune"¦"common factor"⟧
+    r = ⟦periodo¦period⟧(a, n)
+    b = pow(a, r // 2, n)
+    if r % 2:
+        return f"r = {r} ⟦dispari¦odd⟧"
+    if b == n - 1:
+        return f"r = {r}, ⟦metà = -1¦half = -1⟧"
+    return f"r = {r}, {gcd(b - 1, n)} x {gcd(b + 1, n)}"
+
+for n, a in ((15, 7), (21, 2), (21, 4), (21, 5), (391, 2), (1147, 2)):
+    print(f"n = {n:4}  a = {a}: {⟦scomponi¦factor⟧(n, a)}")
+
+for n in (15, 21, 35, 391, 1147):
+    ⟦basi¦bases⟧ = [a for a in range(1, n) if gcd(a, n) == 1]
+    ⟦buone¦good⟧ = sum(" x " in ⟦scomponi¦factor⟧(n, a) for a in ⟦basi¦bases⟧)
+    print(f"n = {n:4}: ⟦basi buone¦good bases⟧ {⟦buone¦good⟧} ⟦su¦out of⟧ {len(⟦basi¦bases⟧)}, {100 * ⟦buone¦good⟧ / len(⟦basi¦bases⟧):.1f}%")
+
+n, e, c = 391, 3, 189                              # ⟦una chiave pubblica e un messaggio cifrato¦a public key and an encrypted message⟧
+r = ⟦periodo¦period⟧(c, n)
+print("⟦periodo del testo cifrato¦period of the encrypted text⟧", r, "  ⟦messaggio¦message⟧", pow(c, pow(e, -1, r), n))
+>>> uscita
+n =   15  a = 7: r = 4, 3 x 5
+n =   21  a = 2: r = 6, 7 x 3
+⟦n =   21  a = 4: r = 3 dispari¦n =   21  a = 4: r = 3 odd⟧
+⟦n =   21  a = 5: r = 6, metà = -1¦n =   21  a = 5: r = 6, half = -1⟧
+n =  391  a = 2: r = 88, 23 x 17
+n = 1147  a = 2: r = 180, 31 x 37
+⟦n =   15: basi buone 6 su 8, 75.0%¦n =   15: good bases 6 out of 8, 75.0%⟧
+⟦n =   21: basi buone 6 su 12, 50.0%¦n =   21: good bases 6 out of 12, 50.0%⟧
+⟦n =   35: basi buone 18 su 24, 75.0%¦n =   35: good bases 18 out of 24, 75.0%⟧
+⟦n =  391: basi buone 330 su 352, 93.8%¦n =  391: good bases 330 out of 352, 93.8%⟧
+⟦n = 1147: basi buone 810 su 1080, 75.0%¦n = 1147: good bases 810 out of 1080, 75.0%⟧
+⟦periodo del testo cifrato 88   messaggio 42¦period of the encrypted text 88   message 42⟧
+```
+Le basi buone sono sempre almeno la metà. L'ultima riga legge il messaggio usando soltanto dati pubblici e un periodo.
+@ The good bases are always at least half. The last line reads the message using only public data and a period.
+
+# errori
+::: errore Usare un periodo dispari dividendolo comunque ¦ Using an odd period by dividing it anyway
+$a^{r/2}$ con $r$ dispari non esiste fra i resti interi. Arrotondare $\tfrac r2$ dà un numero il cui quadrato non è $1$, e il massimo comun divisore sarà quasi sempre $1$.
+@ $a^{r/2}$ with $r$ odd does not exist among the integer remainders. Rounding $\tfrac r2$ gives a number whose square is not $1$, and the greatest common divisor will almost always be $1$.
+:::
+::: errore Credere che un fallimento riguardi il numero ¦ Believing that a failure concerns the number
+Un tentativo andato male riguarda la base scelta. Con dieci basi a caso la probabilità di fallire sempre è sotto uno su mille.
+@ A failed attempt concerns the base chosen. With ten random bases the probability of always failing is below one in a thousand.
+:::
+::: errore Dimenticare i casi facili ¦ Forgetting the easy cases
+Se $n$ è pari, o è la potenza di un solo primo, il metodo può non funzionare con nessuna base. Sono casi che si riconoscono in un istante con metodi ordinari, e si controllano prima.
+@ If $n$ is even, or a power of a single prime, the method may work with no base. These are cases recognised in an instant with ordinary methods, and are checked beforehand.
+:::
+
+# esercizi
+::: esercizio Quindici con la base due ¦ Fifteen with base two [base]
+Trova il periodo di $2$ modulo $15$ e i fattori. Che cosa succede con $a=14$?
+@ Find the period of $2$ modulo $15$ and the factors. What happens with $a=14$?
+>>> soluzione
+**La base due.** $2,4,8,16\equiv1$: $r=4$, $b=4$, e $\operatorname{MCD}(3,15)=3$, $\operatorname{MCD}(5,15)=5$.
+@ **Base two.** $2,4,8,16\equiv1$: $r=4$, $b=4$, and $\gcd(3,15)=3$, $\gcd(5,15)=5$.
+---
+**La base quattordici.** $14\equiv-1$: $r=2$ e $b=14\equiv-1$. Fallisce, ed è l'unica base fra $2$ e $14$ a farlo.
+@ **Base fourteen.** $14\equiv-1$: $r=2$ and $b=14\equiv-1$. It fails, and it is the only base between $2$ and $14$ to do so.
+:::
+::: esercizio Trentacinque ¦ Thirty-five [base]
+$8$ modulo $35$ ha periodo $4$. Trova i fattori.
+@ $8$ modulo $35$ has period $4$. Find the factors.
+>>> soluzione
+**A metà.** $8^2=64\equiv29$. Controllo: $29\equiv-6$ e $36\equiv1$.
+@ **Halfway.** $8^2=64\equiv29$. Check: $29\equiv-6$ and $36\equiv1$.
+---
+**I divisori.** $\operatorname{MCD}(28,35)=7$ e $\operatorname{MCD}(30,35)=5$.
+@ **The divisors.** $\gcd(28,35)=7$ and $\gcd(30,35)=5$.
+:::
+::: esercizio Decifrare con il periodo ¦ Decrypting with the period [medio]
+La chiave pubblica è $n=55$, $e=3$, e il messaggio cifrato è $c=13$. Trova il periodo di $13$ modulo $55$, e poi il messaggio.
+@ The public key is $n=55$, $e=3$, and the encrypted message is $c=13$. Find the period of $13$ modulo $55$, and then the message.
+>>> soluzione
+**Le potenze.** $13^2=169\equiv4$, $13^4\equiv16$, $13^5\equiv208\equiv43$, $13^{10}\equiv43^2=1849\equiv34$, $13^{20}\equiv34^2=1156\equiv1$. Nessun divisore più piccolo di $20$ dà $1$: $r=20$.
+@ **The powers.** $13^2=169\equiv4$, $13^4\equiv16$, $13^5\equiv208\equiv43$, $13^{10}\equiv43^2=1849\equiv34$, $13^{20}\equiv34^2=1156\equiv1$. No smaller divisor of $20$ gives $1$: $r=20$.
+---
+**L'esponente.** $3d'\equiv1\pmod{20}$: $d'=7$.
+@ **The exponent.** $3d'\equiv1\pmod{20}$: $d'=7$.
+---
+**Il messaggio.** $13^7=13^4\cdot13^2\cdot13\equiv16\cdot4\cdot13=832\equiv7$. Controllo: $7^3=343\equiv13$.
+@ **The message.** $13^7=13^4\cdot13^2\cdot13\equiv16\cdot4\cdot13=832\equiv7$. Check: $7^3=343\equiv13$.
+:::
+::: esercizio Quanti tentativi ¦ How many attempts [medio]
+Una base è buona con probabilità almeno $\tfrac12$. Quante basi servono perché la probabilità di fallire scenda sotto uno su un milione? E con $n=391$, dove la quota è il $93{,}75\%$?
+@ A base is good with probability at least $\tfrac12$. How many bases are needed for the probability of failing to fall below one in a million? And with $n=391$, where the share is $93.75\%$?
+>>> soluzione
+**Nel caso peggiore.** $2^{-k}<10^{-6}$: $k=20$.
+@ **In the worst case.** $2^{-k}<10^{-6}$: $k=20$.
+---
+**Con 391.** $0{,}0625^k=2^{-4k}<10^{-6}$: $k=5$. La quota è alta perché $16$ contiene quattro volte il $2$ e $22$ una volta sola.
+@ **With 391.** $0.0625^k=2^{-4k}<10^{-6}$: $k=5$. The share is high because $16$ contains $2$ four times and $22$ only once.
+:::
+::: esercizio Una potenza di un primo ¦ A power of a prime [avanzato]
+Sia $n=p^2$ con $p$ primo dispari. Dimostra che se $b^2\equiv1\pmod n$ allora $b\equiv\pm1$. Che cosa ne segue per il metodo?
+@ Let $n=p^2$ with $p$ an odd prime. Prove that if $b^2\equiv1\pmod n$ then $b\equiv\pm1$. What follows for the method?
+>>> soluzione
+**Un fattore solo.** $p^2$ divide $(b-1)(b+1)$. I due numeri differiscono di $2$, e $p$ è dispari: $p$ ne divide uno solo.
+@ **One factor only.** $p^2$ divides $(b-1)(b+1)$. The two numbers differ by $2$, and $p$ is odd: $p$ divides only one of them.
+---
+**La conclusione.** Quell'uno è divisibile per tutto $p^2$, quindi $b\equiv1$ oppure $b\equiv-1$.
+@ **The conclusion.** That one is divisible by the whole of $p^2$, so $b\equiv1$ or $b\equiv-1$.
+---
+**Il metodo.** Con $r$ pari si ha sempre $b\equiv-1$, e nessuna base funziona. Per queste $n$ basta però estrarre la radice quadrata: $\sqrt n=p$. $\square$
+@ **The method.** With $r$ even we always have $b\equiv-1$, and no base works. For these $n$, however, it is enough to take the square root: $\sqrt n=p$. $\square$
+:::
+
+# domande
+::: domanda Il passo difficile ¦ The hard step
+Nel metodo del periodo, quale passo una macchina ordinaria non sa fare in fretta per numeri di seicento cifre?
+@ In the method of the period, which step can an ordinary machine not do quickly for numbers of six hundred digits?
+( ) Il massimo comun divisore. | L'algoritmo di Euclide impiega qualche migliaio di passi.
+@ The greatest common divisor. | Euclid's algorithm takes a few thousand steps.
+( ) Calcolare $a^x$ per $x$ enormi. | Con i quadrati ripetuti bastano poche migliaia di moltiplicazioni.
+@ Computing $a^x$ for huge $x$. | With repeated squaring a few thousand multiplications are enough.
+(x) Trovare il periodo. | Può essere lungo quasi quanto il numero stesso.
+@ Finding the period. | It can be almost as long as the number itself.
+:::
+::: domanda Il valore a metà ¦ The value halfway
+Perché il valore $b$ a metà periodo rivela i fattori?
+@ Why does the value $b$ halfway through the period reveal the factors?
+( ) Perché $b$ è la metà di $n$. | Metà si riferisce all'esponente.
+@ Because $b$ is half of $n$. | Half refers to the exponent.
+( ) Perché $b$ è uno dei fattori. | Nel caso di $15$ vale $4$.
+@ Because $b$ is one of the factors. | In the case of $15$ it is $4$.
+(x) Perché $b^2\equiv1$ senza che $b$ sia $\pm1$, e questo è possibile soltanto se $n$ ha più fattori. | Vale $1$ rispetto a uno e $-1$ rispetto all'altro.
+@ Because $b^2\equiv1$ without $b$ being $\pm1$, and this is possible only if $n$ has several factors. | It is $1$ with respect to one and $-1$ with respect to the other.
+:::
+::: domanda Una base sfortunata ¦ An unlucky base
+Hai trovato $r=10$, e $a^5\equiv-1\pmod n$. Che cosa fai?
+@ You have found $r=10$, and $a^5\equiv-1\pmod n$. What do you do?
+( ) Concludi che $n$ è primo. | Accade anche con numeri composti, come $21$ con la base $5$.
+@ You conclude that $n$ is prime. | It also happens with composite numbers, like $21$ with base $5$.
+( ) Provi con $a^{2}$ modulo $n$. | Dà divisori soltanto per caso.
+@ You try with $a^{2}$ modulo $n$. | It gives divisors only by chance.
+(x) Scegli un'altra base e ricominci. | Almeno metà delle basi funziona.
+@ You choose another base and start again. | At least half of the bases work.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le potenze di $a$ modulo $n$ si ripetono con un periodo $r$, il più piccolo con $a^r\equiv1$.
+@ The powers of $a$ modulo $n$ repeat with a period $r$, the smallest with $a^r\equiv1$.
+- Se $r$ è pari e $a^{r/2}\not\equiv-1$, i massimi comuni divisori di $a^{r/2}\pm1$ con $n$ sono fattori.
+@ If $r$ is even and $a^{r/2}\not\equiv-1$, the greatest common divisors of $a^{r/2}\pm1$ with $n$ are factors.
+- Almeno metà delle basi funziona: qualche tentativo basta.
+@ At least half of the bases work: a few attempts are enough.
+- Il solo passo lento è trovare $r$. Con il periodo del testo cifrato si legge un messaggio RSA anche senza i fattori.
+@ The only slow step is finding $r$. With the period of the encrypted text one reads an RSA message even without the factors.
+:::
+**Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3); [Codici, chiavi, calendari](unit:aritmetica-modulare-4).
+@ **Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3); [Codes, keys, calendars](unit:aritmetica-modulare-4).
+**Dopo questa lezione**: [Il periodo in uno stato](unit:algoritmo-di-shor-2).
+@ **After this lesson**: [The period in a state](unit:algoritmo-di-shor-2).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.1, 3.2, 3.3 e 3.10; P. W. Shor, «Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer», 1997; G. L. Miller, «Riemann's hypothesis and tests for primality», 1976.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.1, 3.2, 3.3 and 3.10; P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer”, 1997; G. L. Miller, “Riemann's hypothesis and tests for primality”, 1976.

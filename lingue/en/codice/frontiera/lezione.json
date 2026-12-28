@@ -42,5 +42,7 @@
  "Assembly x86-64": "x86-64 assembly",
  "SQL": null,
  "mov movzx movsx lea add sub imul mul div idiv cqo inc dec neg not and or xor cmp test shl shr sar push pop call ret jmp je jne jz jnz jl jle jg jge jb jbe ja jae js jns cmove cmovne cmovl cmovle cmovg cmovge sete setne setl setle setg setge leave syscall nop qword dword word byte ptr": null,
- "select distinct from join left on where group by having order asc desc limit and or not is null as in create table primary key foreign references insert into values update set delete begin commit rollback index integer text real check unique count sum avg min max exists explain query plan with": null
+ "select distinct from join left on where group by having order asc desc limit and or not is null as in create table primary key foreign references insert into values update set delete begin commit rollback index integer text real check unique count sum avg min max exists explain query plan with": null,
+ "Python con Qiskit": "Python with Qiskit",
+ "operation function use let mutable set return for in while repeat until fixup within apply if elif else and or not is Adj Ctl Adjoint Controlled Unit Qubit Result Int Double Bool String Zero One true false import internal borrow fail": null
 }

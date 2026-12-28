@@ -1,3 +1,34 @@
+# 3.19.0: rumore e hardware
+
+- Quantumbra completa il suo quarto settore, «Rumore e hardware»: tre stazioni nuove, dalle matrici densità alla correzione degli errori, passando per le macchine vere. Sono dodici lezioni in italiano e in inglese, con 60 esercizi svolti a passi e 36 domande che spiegano ogni risposta.
+- Tre laboratori nuovi, con dodici strumenti. «Miscele» riassume una ricetta in un punto dentro la sfera, guarda la metà di una coppia mentre l'altro sceglie come misurare, schiaccia la palla degli stati con quattro rumori, apre un ventaglio di lancette e lo richiude con un'eco.
+- «Macchine» confronta un salto di energia con il calore, calcola i livelli di un transmon e la fuga di un impulso troppo breve, avvicina due atomi finché si bloccano, conta gli errori di un circuito intero con i valori pubblicati di due processori.
+- «Sindromi» fa colpire i qubit di un codice e ne legge le domande: tre copie, i nove di Shor, i sette di Steane, una superficie con il suo decodificatore, che si può mettere alla prova duemila volte a tre distanze diverse.
+- L'ultima lezione mostra perché sotto una soglia conviene crescere, che cosa hanno misurato i laboratori fra il 2024 e il 2026 e quanti qubit fisici costa un qubit affidabile.
+- Le lezioni su interferenza, coppie, universalità, programmi, algoritmo di Shor e codice di Hamming portano ora a quelle nuove.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+- Una prova nuova confronta riga per riga i numeri delle due lingue. Ha trovato una somma di quadrati sbagliata nell'edizione inglese della lezione sui minimi quadrati, 3,33 al posto di 3,22, e alcune legende inglesi più corte di quelle italiane: sono corrette.
+
+# 3.18.0: gli algoritmi quantistici
+
+- Quantumbra completa il suo terzo settore, «Algoritmi quantistici»: cinque stazioni nuove, dalle scatole da interrogare di Deutsch, Jozsa, Bernstein, Vazirani e Simon fino all'algoritmo di Shor, passando per la ricerca di Grover, la trasformata di Fourier quantistica e la stima di fase. Sono venti lezioni in italiano e in inglese, con 100 esercizi svolti a passi e 60 domande che spiegano ogni risposta.
+- Cinque laboratori nuovi, con venti strumenti. «Oracolo» distingue due funzioni con una domanda sola, cancella segni fra loro, legge un segreto intero in un colpo, ricava un periodo da poche letture. «Ricerca» ribalta le ampiezze attorno alla media, gira una freccia fino alla verticale e la fa andare oltre, trasforma una formula in una scatola, calcola da che punto in poi conviene.
+- «Trasformata» ascolta un ritmo, muove le lancette dei qubit, monta il circuito una porta alla volta e ne taglia una parte, somma due numeri con le fasi. «Fase» trasforma un angolo in una probabilità, ne legge le cifre una alla volta, mostra che cosa succede quando cade fra due posti, separa più livelli di uno stesso stato.
+- «Periodo» cerca una base che spezzi un numero, sposta un pettine di picchi, passa da una lettura al periodo con le frazioni continue, conta qubit e ore per una chiave vera.
+- L'ultima lezione dice quanto costa rompere una chiave secondo le stime pubblicate fino al 2026, quali record di fattorizzazione valgono poco e quali regole sono già in vigore.
+- Le lezioni sull'aritmetica modulare, sulle serie di Fourier, sulla classe BQP e sui circuiti portano ora a quelle nuove.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+- Una prova nuova controlla che ogni esempio di ogni laboratorio cambi davvero ciò che lo strumento legge.
+
+# 3.17.0: i circuiti quantistici
+
+- Quantumbra completa il suo secondo settore, «Circuiti»: quattro stazioni nuove, dalle porte su un qubit ai programmi in Qiskit e Q#, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta.
+- Quattro laboratori nuovi, con diciassette strumenti. «Giri» applica due volte la radice di NOT, ricava una matrice da un asse e un angolo, raggiunge una porta con tre manopole, corregge una spinta sbagliata con altre due. «Registro» segue ogni configurazione lungo un circuito, mostra il controllo che cambia al posto del bersaglio, dimentica uno scarto e ne paga il prezzo, scrive tutti i valori di una funzione per poi leggerne uno solo.
+- «Officina» si avvicina a una porta con parole di due lettere, smonta una porta controllata in tre pezzi, accorcia un circuito una mossa alla volta, lo porta su macchine con collegamenti diversi, segue poche righe di segni al posto di tante ampiezze finché una porta $T$ le spezza. «Esecuzioni» costruisce un circuito da un programma che si può riscrivere, lo mostra in tre linguaggi, conta quante ripetizioni servono, ripete il gioco delle due domande su una macchina con i suoi guasti.
+- Le lezioni contengono programmi in Qiskit e in Q#, eseguiti davvero a ogni prova come quelli negli altri linguaggi.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure degli esperimenti citati sono state controllate sulle fonti.
+- Correzione: in tre laboratori dell'edizione inglese gli elenchi di più voci erano uniti da una «e» italiana.
+
 # 3.16.0: i fondamenti quantistici
 
 - Quantumbra apre il suo primo settore, «Fondamenti»: quattro stazioni nuove accanto a quella sui qubit, dalle due fenditure all'entanglement, con sedici lezioni in italiano e in inglese, 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta. La strada è quella che N. David Mermin ha tracciato per gli informatici: prima i bit scritti come vettori, poi i qubit, e la misura come porta di un circuito.

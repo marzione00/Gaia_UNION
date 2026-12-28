@@ -1,0 +1,319 @@
+unit: universalita-e-compilazione-4
+titolo: Il prezzo della T ¦ The price of T
+sottotitolo: Perché senza T un calcolatore ordinario basta, e perché le macchine di domani le contano una per una ¦ Why without T an ordinary computer is enough, and why the machines of tomorrow count them one by one
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Mille qubit su un portatile ¦ A thousand qubits on a laptop
+Un circuito usa mille qubit, migliaia di $H$, $S$ e CNOT, e finisce con mille misure. Il suo stato intermedio ha $2^{1000}$ ampiezze, un numero di $302$ cifre. Eppure un portatile ne simula le misure in pochi secondi, senza approssimare nulla. Dove sono finite tutte quelle ampiezze?
+@ A circuit uses a thousand qubits, thousands of $H$, $S$ and CNOT, and ends with a thousand measurements. Its intermediate state has $2^{1000}$ amplitudes, a number with $302$ digits. And yet a laptop simulates its measurements in a few seconds, without approximating anything. Where have all those amplitudes gone?
+:::
+Nessuno le ha mai scritte. Lo stato si può descrivere in un altro modo, con mille righe di lettere, e quelle tre porte trasformano una riga in un'altra riga. Basta aggiungere qualche decina di porte $T$ perché la scorciatoia si chiuda.
+@ Nobody ever wrote them. The state can be described in another way, with a thousand rows of letters, and those three gates turn one row into another row. Adding a few dozen $T$ gates is enough to close the shortcut.
+
+# idea
+::: idea Il cubo descritto dalle sue simmetrie ¦ The cube described by its symmetries
+Per dire com'è messo un cubo su un tavolo si possono dare le coordinate di tutti i suoi punti, oppure dire: «si vede uguale se lo ribalto così, e così, e così». Tre frasi bastano, e se il cubo viene girato di un quarto di giro si aggiornano le tre frasi. Uno stato si può descrivere allo stesso modo: con le **misure che danno sempre lo stesso esito**.
+@ To say how a cube is placed on a table one can give the coordinates of all its points, or say: “it looks the same if I turn it over like this, and this, and this”. Three sentences are enough, and if the cube is turned by a quarter of a turn the three sentences are updated. A state can be described in the same way: with the **measurements that always give the same outcome**.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Tutti gli oggetti hanno coordinate, e pochi hanno simmetrie. La descrizione a righe esiste soltanto per una parte degli stati.
+@ All objects have coordinates, and few have symmetries. The description by rows exists only for a part of the states.
+- Un cubo girato di un ottavo di giro resta un cubo. Dopo una $T$, che è un ottavo di giro, le righe della descrizione si spezzano in somme.
+@ A cube turned by an eighth of a turn is still a cube. After a $T$, which is an eighth of a turn, the rows of the description break into sums.
+
+# esperimento
+Nel laboratorio ogni riga è una misura di gruppo con esito certo. Una lettera per qubit: $Z$, $X$, $Y$, oppure $I$ se quel qubit non partecipa. Il segno è l'esito.
+@ In the laboratory every row is a group measurement with a certain outcome. One letter per qubit: $Z$, $X$, $Y$, or $I$ if that qubit takes no part. The sign is the outcome.
+::: previsione Quante righe per tre qubit? ¦ How many rows for three qubits?
+Lo stato di tre qubit ha otto ampiezze. Quante righe servono per individuarlo, se una descrizione a righe esiste?
+@ The state of three qubits has eight amplitudes. How many rows are needed to identify it, if a description by rows exists?
+( ) Otto, una per ampiezza.
+@ Eight, one per amplitude.
+( ) Sei, due per qubit.
+@ Six, two per qubit.
+(x) Tre, una per qubit.
+@ Three, one per qubit.
+( ) Una sola.
+@ A single one.
+>>> esito
+Ogni riga indipendente dimezza le possibilità rimaste, come una domanda a cui si risponde sì o no. Dopo $n$ righe resta un solo stato. Per tre qubit sono dodici simboli contro otto ampiezze, e il vantaggio sembra una beffa; per cinquanta sono $2550$ contro un milione di miliardi.
+@ Every independent row halves the possibilities left, like a question with a yes or no answer. After $n$ rows a single state is left. For three qubits it is twelve symbols against eight amplitudes, and the advantage looks like a joke; for fifty it is $2550$ against a million billion.
+:::
+::: laboratorio officina
+{"vista":"segni","scelte":[{"nome":"⟦solo H, S e CNOT¦only H, S and CNOT⟧","qubit":3,"porte":"H 2; CNOT 2 1; CNOT 1 0; S 0; H 0"},{"nome":"⟦con una T in mezzo¦with a T in the middle⟧","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 1 0; H 0"},{"nome":"⟦con una T sull'orlo¦with a T on the edge⟧","qubit":3,"porte":"T 2; H 2; CNOT 2 1; CNOT 1 0"}]}
+---
+Esegui una porta alla volta e prova a dire in anticipo quali righe cambiano. Negli altri due circuiti compare una $T$: uno dei due mantiene le righe fino in fondo. Quale, e perché?
+@ Run one gate at a time and try to say in advance which rows change. In the other two circuits a $T$ appears: one of the two keeps its rows to the end. Which one, and why?
+:::
+Una $T$ su un qubit che vale ancora $0$ è innocua. Conta dove si trova la porta, oltre a quante sono.
+@ A $T$ on a qubit that is still $0$ is harmless. Where the gate is matters, besides how many there are.
+
+# formalismo
+Una riga come $+XXI$ **stabilizza** $\ket\psi$ se $X_2X_1\ket\psi=\ket\psi$: la misura di gruppo dà sempre $+1$. Con $n$ righe indipendenti, che si scambiano fra loro, lo stato è individuato.
+@ A row such as $+XXI$ **stabilises** $\ket\psi$ if $X_2X_1\ket\psi=\ket\psi$: the group measurement always gives $+1$. With $n$ independent rows, which commute with each other, the state is identified.
+Una porta $U$ porta $\ket\psi$ in $U\ket\psi$ e la riga $P$ in $UPU^\dagger$. Per tre porte il risultato è ancora una riga.
+@ A gate $U$ takes $\ket\psi$ to $U\ket\psi$ and the row $P$ to $UPU^\dagger$. For three gates the result is still a row.
+= | ⟦Porta¦Gate⟧ | ⟦Che cosa diventano le lettere¦What the letters become⟧ |
+= |---|---|
+= | $H$ | $X\to Z$, $Z\to X$, $Y\to-Y$ |
+= | $S$ | $X\to Y$, $Y\to-X$, $Z\to Z$ |
+= | $\mathrm{CNOT}$ | $XI\to XX$, $IX\to IX$, $ZI\to ZI$, $IZ\to ZZ$ |
+= | $T$ | $X\to\tfrac1{\sqrt2}(X+Y)$, $Y\to\tfrac1{\sqrt2}(Y-X)$, $Z\to Z$ |
+::: lettura Una riga che si sdoppia ¦ A row that splits in two
+{{fig:lariganonbasta}}
+---
+$$\parte{s}{S X S^\dagger=Y}\qquad\qquad\parte{t}{T X T^\dagger=\tfrac1{\sqrt2}(X+Y)}$$
+[s] $S$ : un quarto di giro porta una lettera su un'altra lettera
+@ a quarter of a turn takes one letter to another letter
+[t] $T$ : un ottavo di giro si ferma a metà strada, dove non ci sono lettere
+@ an eighth of a turn stops halfway, where there are no letters
+[r] ⟦righe¦rows⟧ : ogni $T$ può raddoppiare le righe da tenere a mente
+@ every $T$ can double the rows to keep in mind
+:::
+::: legge Il teorema di Gottesman e Knill ¦ The Gottesman–Knill theorem
+Un circuito che parte da $\ket{0\cdots0}$, usa soltanto $H$, $S$ e CNOT e misura ogni qubit si simula esattamente su un calcolatore ordinario, con circa $2n^2$ bit di memoria e un tempo che cresce come una potenza di $n$.
+@ A circuit that starts from $\ket{0\cdots0}$, uses only $H$, $S$ and CNOT and measures every qubit can be simulated exactly on an ordinary computer, with about $2n^2$ bits of memory and a time that grows as a power of $n$.
+:::
+Il teorema dice qualcosa di sorprendente. Questi circuiti creano sovrapposizioni enormi e l'[entanglement](unit:sistemi-composti-ed-entanglement-2) più forte che esista. Da soli, quindi, sovrapposizione ed entanglement **non bastano** a superare un calcolatore ordinario. Manca un ingrediente, e la $T$ è il più semplice.
+@ The theorem says something surprising. These circuits create huge superpositions and the strongest [entanglement](unit:sistemi-composti-ed-entanglement-2) there is. So by themselves superposition and entanglement are **not enough** to surpass an ordinary computer. An ingredient is missing, and $T$ is the simplest one.
+**Quante T prima che diventi difficile.** Nel caso peggiore ogni $T$ raddoppia le righe. I metodi migliori fanno crescere il lavoro all'incirca come $2^{0{,}4\,t}$, con $t$ porte $T$. Un circuito su cento qubit con venti $T$ resta facile. Con mille $T$ è fuori portata.
+@ **How many T before it becomes hard.** In the worst case every $T$ doubles the rows. The best methods make the work grow roughly as $2^{0.4\,t}$, with $t$ gates $T$. A circuit on a hundred qubits with twenty $T$ is still easy. With a thousand $T$ it is out of reach.
+**Il conto delle T.** Ecco i costi delle porte già incontrate.
+@ **The T count.** Here are the costs of the gates already met.
+= | ⟦Porta¦Gate⟧ | ⟦Porte $T$¦$T$ gates⟧ |
+= |---|---|
+= | $H$, $S$, CNOT, CZ, SWAP | $0$ |
+= | ⟦$S$ controllata¦controlled $S$⟧ | $3$ |
+= | Toffoli | $7$ |
+= | ⟦Toffoli, con un qubit di servizio e una misura a metà circuito¦Toffoli, with a service qubit and a measurement halfway through⟧ | $4$ |
+= | ⟦giro qualunque, a meno di $10^{-10}$¦arbitrary turn, to within $10^{-10}$⟧ | ⟦circa¦about⟧ $100$ |
+::: approfondimento Perché una T corretta costa tanto ¦ Why a corrected T costs so much
+Per proteggere un calcolo ogni qubit viene scritto su molti qubit fisici. Bryan Eastin ed Emanuel Knill hanno dimostrato nel $2009$ che nessun codice di questo tipo permette di eseguire **tutte** le porte nel modo più semplice e sicuro, agendo su ogni qubit fisico per conto suo. Nei codici più usati la porta che resta fuori è la $T$.
+@ To protect a computation every qubit is written on many physical qubits. Bryan Eastin and Emanuel Knill proved in $2009$ that no code of this kind allows **all** the gates to be performed in the simplest and safest way, acting on each physical qubit by itself. In the codes most used the gate left out is $T$.
+La si ottiene consumando uno stato preparato a parte, detto **stato magico**, che va raffinato: Sergey Bravyi e Alexei Kitaev mostrarono nel $2005$ come ricavare da $15$ copie con errore $p$ una copia con errore circa $35\,p^3$. Per anni la fabbrica degli stati magici ha occupato gran parte della macchina immaginata. Metodi più recenti la rimpiccioliscono, e per questo le stime scendono: per rompere una chiave RSA da $2048$ bit si parlava nel $2019$ di venti milioni di qubit per otto ore, e nel $2025$ di meno di un milione per meno di una settimana.
+@ It is obtained by consuming a state prepared separately, called a **magic state**, which has to be refined: Sergey Bravyi and Alexei Kitaev showed in $2005$ how to get from $15$ copies with error $p$ one copy with error about $35\,p^3$. For years the magic state factory took up a large part of the imagined machine. More recent methods shrink it, and this is why the estimates come down: to break a $2048$-bit RSA key the talk in $2019$ was of twenty million qubits for eight hours, and in $2025$ of less than a million for less than a week.
+:::
+
+# dimostrazione
+**Le righe seguono lo stato.** Se $P\ket\psi=\ket\psi$, allora $(UPU^\dagger)\,U\ket\psi=UP\ket\psi=U\ket\psi$: la riga nuova stabilizza lo stato nuovo. $\square$
+@ **The rows follow the state.** If $P\ket\psi=\ket\psi$, then $(UPU^\dagger)\,U\ket\psi=UP\ket\psi=U\ket\psi$: the new row stabilises the new state. $\square$
+**La T spezza la riga.** $T$ è un giro di $45°$ attorno a $z$, e porta l'asse $x$ a metà fra $x$ e $y$: $TXT^\dagger=\cos45°\,X+\sin45°\,Y=\tfrac1{\sqrt2}(X+Y)$. $S$ gira di $90°$ e arriva esattamente su $Y$. $\square$
+@ **T breaks the row.** $T$ is a turn of $45°$ about $z$, and takes the $x$ axis halfway between $x$ and $y$: $TXT^\dagger=\cos45°\,X+\sin45°\,Y=\tfrac1{\sqrt2}(X+Y)$. $S$ turns by $90°$ and arrives exactly on $Y$. $\square$
+**Che cosa succede quando si misura.** Si misura $Z$ su un qubit $q$. Se $Z_q$ si scambia con tutte le righe, è una loro combinazione, e l'esito è già scritto. Altrimenti c'è una riga $P$ che cambia segno scambiandosi con $Z_q$. Allora
+@ **What happens when one measures.** Measure $Z$ on a qubit $q$. If $Z_q$ commutes with all the rows, it is a combination of them, and the outcome is already written. Otherwise there is a row $P$ that changes sign when exchanged with $Z_q$. Then
+= $$\langle\psi|Z_q|\psi\rangle=\langle\psi|Z_qP|\psi\rangle=-\langle\psi|PZ_q|\psi\rangle=-\langle\psi|Z_q|\psi\rangle=0,$$
+e i due esiti hanno probabilità $\tfrac12$ ciascuno: si lancia una moneta, e la riga $P$ viene sostituita da $\pm Z_q$. Ogni passo chiede al più di rivedere $n$ righe di $n$ lettere. $\square$
+@ and the two outcomes have probability $\tfrac12$ each: a coin is tossed, and the row $P$ is replaced by $\pm Z_q$. Each step requires at most going over $n$ rows of $n$ letters. $\square$
+Ne segue che in questi circuiti ogni bit letto è o certo o una moneta equa. Una probabilità come $\cos^2\tfrac\pi8\approx85\%$ rivela che da qualche parte c'era una $T$, o qualcosa di simile.
+@ It follows that in these circuits every bit read is either certain or a fair coin. A probability such as $\cos^2\tfrac\pi8\approx85\%$ reveals that somewhere there was a $T$, or something like it.
+
+# esempi
+::: esempio Seguire tre qubit ¦ Following three qubits
+Parti da $\ket{000}$ e applica $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
+@ Start from $\ket{000}$ and apply $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
+**La partenza.** $ZII$, $IZI$, $IIZ$.
+@ **The start.** $ZII$, $IZI$, $IIZ$.
+**Dopo la H.** Cambia la prima: $XII$.
+@ **After the H.** The first one changes: $XII$.
+**Dopo il primo CNOT.** $XII\to XXI$, $IZI\to ZZI$.
+@ **After the first CNOT.** $XII\to XXI$, $IZI\to ZZI$.
+**Dopo il secondo.** $XXI\to XXX$, $ZZI$ resta, $IIZ\to IZZ$.
+@ **After the second.** $XXI\to XXX$, $ZZI$ stays, $IIZ\to IZZ$.
+**La lettura.** $ZZI$ e $IZZ$ dicono che i tre bit sono sempre uguali, $XXX$ che la somma dei due casi ha il segno più: è $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
+@ **The reading.** $ZZI$ and $IZZ$ say that the three bits are always equal, $XXX$ that the sum of the two cases has a plus sign: it is $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
+:::
+::: esempio Una fabbrica di stati magici ¦ A magic state factory
+Le $T$ fisiche sbagliano una volta su mille. Un calcolo ne richiede $10^{9}$, e si accetta un errore complessivo dell'$1\%$. Quanti giri di raffinazione servono? Quante copie si consumano?
+@ The physical $T$ err once in a thousand. A computation requires $10^{9}$ of them, and an overall error of $1\%$ is accepted. How many rounds of refining are needed? How many copies are consumed?
+**L'errore ammesso.** $\tfrac{0{,}01}{10^9}=10^{-11}$ per ogni $T$.
+@ **The error allowed.** $\tfrac{0.01}{10^9}=10^{-11}$ for each $T$.
+**Un giro.** $35\cdot(10^{-3})^3=3{,}5\cdot10^{-8}$: troppo.
+@ **One round.** $35\cdot(10^{-3})^3=3.5\cdot10^{-8}$: too much.
+**Due giri.** $35\cdot(3{,}5\cdot10^{-8})^3\approx1{,}5\cdot10^{-21}$: basta, e avanza.
+@ **Two rounds.** $35\cdot(3.5\cdot10^{-8})^3\approx1.5\cdot10^{-21}$: enough, and to spare.
+**Il costo.** $15\cdot15=225$ copie per ogni $T$ buona. Si capisce perché chi scrive algoritmi le conta.
+@ **The cost.** $15\cdot15=225$ copies for every good $T$. One sees why whoever writes algorithms counts them.
+:::
+::: esempio Riconoscere un circuito facile ¦ Recognising an easy circuit
+Il circuito che crea la coppia più intrecciata, e poi la usa per trasportare uno stato, contiene $H$, CNOT e correzioni $X$ e $Z$. Si può simulare con le righe?
+@ The circuit that creates the most entangled pair, and then uses it to transport a state, contains $H$, CNOT and corrections $X$ and $Z$. Can it be simulated with the rows?
+**Le porte.** $Z=SS$ e $X=HZH$: tutte appartengono all'elenco.
+@ **The gates.** $Z=SS$ and $X=HZH$: all of them belong to the list.
+**Lo stato trasportato.** Se è uno dei sei stati sugli assi della sfera, le righe bastano. Per uno stato qualunque la partenza è già fuori elenco.
+@ **The transported state.** If it is one of the six states on the axes of the sphere, the rows are enough. For an arbitrary state the start is already off the list.
+**La lettura.** Un protocollo può essere prezioso anche se si simula facilmente: qui il valore sta nello spedire uno stato, e nessun calcolo viene accelerato.
+@ **The reading.** A protocol can be precious even if it is easily simulated: here the value lies in sending a state, and no computation is sped up.
+:::
+```python Mille qubit con le righe ¦ A thousand qubits with rows
+# ⟦una riga: i bit delle X, i bit delle Z, il segno; la Y li ha tutti e due¦a row: the bits of the X, the bits of the Z, the sign; Y has both⟧
+def ⟦passa¦update⟧(⟦riga¦row⟧, ⟦porta¦gate⟧, a, b=0):
+    x, z, ⟦meno¦minus⟧ = ⟦riga¦row⟧
+    xa, za, xb, zb = x >> a & 1, z >> a & 1, x >> b & 1, z >> b & 1
+    if ⟦porta¦gate⟧ == "H":
+        return x ^ (xa ^ za) << a, z ^ (xa ^ za) << a, ⟦meno¦minus⟧ ^ xa & za
+    if ⟦porta¦gate⟧ == "S":
+        return x, z ^ xa << a, ⟦meno¦minus⟧ ^ xa & za
+    return x ^ xa << b, z ^ zb << a, ⟦meno¦minus⟧ ^ (xa & zb & (xb ^ za ^ 1))   # CNOT
+
+def ⟦esegui¦run⟧(n, ⟦porte¦gates⟧):
+    ⟦righe¦rows⟧ = [(0, 1 << q, 0) for q in reversed(range(n))]
+    for g in ⟦porte¦gates⟧:
+        ⟦righe¦rows⟧ = [⟦passa¦update⟧(r, *g) for r in ⟦righe¦rows⟧]
+    return ⟦righe¦rows⟧
+
+def ⟦scritta¦text⟧(r, n):
+    return "+-"[r[2]] + "".join("IXZY"[(r[0] >> q & 1) + 2 * (r[1] >> q & 1)] for q in reversed(range(n)))
+
+def ⟦certa¦certain⟧(⟦righe¦rows⟧, z):
+    ⟦"""La misura delle Z indicate ha esito certo se si scambia con tutte le righe."""¦"""Measuring the given Z has a certain outcome if it commutes with every row."""⟧
+    return all((r[0] & z).bit_count() % 2 == 0 for r in ⟦righe¦rows⟧)
+
+⟦righe¦rows⟧ = ⟦esegui¦run⟧(3, [("H", 2), ("CNOT", 2, 1), ("CNOT", 1, 0), ("S", 0), ("H", 0)])
+print(" ".join(⟦scritta¦text⟧(r, 3) for r in ⟦righe¦rows⟧))
+
+n = 1000
+⟦righe¦rows⟧ = ⟦esegui¦run⟧(n, [("H", n - 1)] + [("CNOT", q, q - 1) for q in range(n - 1, 0, -1)])
+print("⟦simboli da ricordare:¦symbols to remember:⟧", n * (n + 1), " ⟦cifre del numero di ampiezze:¦digits in the number of amplitudes:⟧", len(str(2**n)))
+print("⟦il qubit 0 da solo è certo:¦qubit 0 alone is certain:⟧", ⟦certa¦certain⟧(⟦righe¦rows⟧, 1))
+print("⟦l'accordo fra 0 e 999 è certo:¦the agreement between 0 and 999 is certain:⟧", ⟦certa¦certain⟧(⟦righe¦rows⟧, 1 | 1 << 999))
+>>> uscita
+-XXY +ZZI +IZX
+⟦simboli da ricordare: 1001000  cifre del numero di ampiezze: 302¦symbols to remember: 1001000  digits in the number of amplitudes: 302⟧
+⟦il qubit 0 da solo è certo: False¦qubit 0 alone is certain: False⟧
+⟦l'accordo fra 0 e 999 è certo: True¦the agreement between 0 and 999 is certain: True⟧
+```
+La prima riga è l'elenco del laboratorio. Le altre riguardano mille qubit in catena: ognuno, letto da solo, è una moneta, e tutti insieme danno sempre lo stesso risultato.
+@ The first line is the list of the laboratory. The others concern a thousand qubits in a chain: each, read alone, is a coin, and all together always give the same result.
+
+# errori
+::: errore Pensare che la forza venga solo dall'entanglement ¦ Thinking that the power comes only from entanglement
+I circuiti di $H$, $S$ e CNOT ne producono quanto se ne vuole, e si simulano facilmente. L'entanglement è necessario, e da solo è insufficiente.
+@ Circuits of $H$, $S$ and CNOT produce as much of it as one likes, and are easily simulated. Entanglement is necessary, and insufficient by itself.
+:::
+::: errore Contare la T come le altre porte ¦ Counting T like the other gates
+Sulle macchine di oggi, senza correzione, un giro attorno a $z$ è quasi gratuito e il costo sta nelle porte doppie. Sulle macchine corrette il conto si capovolge. Prima di accorciare un circuito bisogna sapere per quale macchina.
+@ On today's machines, without correction, a turn about $z$ is almost free and the cost lies in the two-qubit gates. On corrected machines the bill is turned upside down. Before shortening a circuit one must know for which machine.
+:::
+::: errore Leggere le stime come date ¦ Reading estimates as dates
+«Meno di un milione di qubit» descrive una macchina che si potrebbe costruire se ogni parte funzionasse come previsto. Le stime sono scese di molto in pochi anni, e dicono quanto è grande il problema; il giorno in cui sarà risolto resta un'altra domanda.
+@ “Less than a million qubits” describes a machine that could be built if every part worked as expected. The estimates have come down a lot in a few years, and say how big the problem is; the day it will be solved remains another question.
+:::
+
+# esercizi
+::: esercizio Aggiornare le righe ¦ Updating the rows [base]
+Parti da $\ket{00}$, con le righe $ZI$ e $IZ$. Applica $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Quali righe ottieni?
+@ Start from $\ket{00}$, with the rows $ZI$ and $IZ$. Apply $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Which rows do you get?
+>>> soluzione
+**Dopo la H.** $XI$, $IZ$.
+@ **After the H.** $XI$, $IZ$.
+---
+**Dopo il CNOT.** $XX$, $ZZ$.
+@ **After the CNOT.** $XX$, $ZZ$.
+---
+**Dopo la S.** Sul qubit $1$ la $X$ diventa $Y$ e la $Z$ resta: $YX$, $ZZ$.
+@ **After the S.** On qubit $1$ the $X$ becomes $Y$ and the $Z$ stays: $YX$, $ZZ$.
+:::
+::: esercizio Che cosa si legge ¦ What is read [base]
+Uno stato di due qubit ha le righe $-ZZ$ e $+XX$. Che cosa si legge misurando i due qubit? E il primo da solo?
+@ A two-qubit state has the rows $-ZZ$ and $+XX$. What is read when measuring the two qubits? And the first one alone?
+>>> soluzione
+**I due insieme.** $-ZZ$ dice che i bit sono sempre diversi: $01$ o $10$.
+@ **The two together.** $-ZZ$ says that the bits are always different: $01$ or $10$.
+---
+**Il primo da solo.** $ZI$ cambia segno scambiandosi con $XX$: è una moneta equa.
+@ **The first alone.** $ZI$ changes sign when exchanged with $XX$: it is a fair coin.
+:::
+::: esercizio Il preventivo di un sommatore ¦ The budget of an adder [medio]
+Un algoritmo esegue mille somme di numeri da $64$ bit. Ogni somma usa circa $64$ Toffoli. Quante $T$ servono con la Toffoli da sette? E con quella da quattro? A una $T$ ogni microsecondo, quanto dura il calcolo nei due casi?
+@ An algorithm performs a thousand additions of $64$-bit numbers. Each addition uses about $64$ Toffolis. How many $T$ are needed with the seven-$T$ Toffoli? And with the four-$T$ one? At one $T$ per microsecond, how long does the computation last in the two cases?
+>>> soluzione
+**Le Toffoli.** $1000\cdot64=64\,000$.
+@ **The Toffolis.** $1000\cdot64=64\,000$.
+---
+**Le T.** $7\cdot64\,000=448\,000$ e $4\cdot64\,000=256\,000$.
+@ **The T.** $7\cdot64\,000=448\,000$ and $4\cdot64\,000=256\,000$.
+---
+**Il tempo.** $0{,}45$ secondi e $0{,}26$ secondi. Il confronto con un processore ordinario, che fa mille somme in meno di un milionesimo di secondo, ricorda che il vantaggio va cercato altrove.
+@ **The time.** $0.45$ seconds and $0.26$ seconds. The comparison with an ordinary processor, which does a thousand additions in less than a millionth of a second, is a reminder that the advantage must be sought elsewhere.
+:::
+::: esercizio Righe che non possono stare insieme ¦ Rows that cannot stand together [medio]
+Può esistere uno stato con le righe $+ZI$ e $+XI$? E uno con $+XX$ e $+ZZ$ e $+YY$?
+@ Can there be a state with the rows $+ZI$ and $+XI$? And one with $+XX$ and $+ZZ$ and $+YY$?
+>>> soluzione
+**Il primo caso.** $X$ e $Z$ sullo stesso qubit cambiano segno scambiandosi. Se fossero vere entrambe si avrebbe $\ket\psi=XZ\ket\psi=-ZX\ket\psi=-\ket\psi$: impossibile.
+@ **The first case.** $X$ and $Z$ on the same qubit change sign when exchanged. If both were true one would have $\ket\psi=XZ\ket\psi=-ZX\ket\psi=-\ket\psi$: impossible.
+---
+**Il secondo.** $XX$ e $ZZ$ si scambiano, e il loro prodotto è $(XZ)(XZ)=(-iY)(-iY)=-YY$. La terza riga è quindi obbligata: deve essere $-YY$, e $+YY$ è impossibile.
+@ **The second.** $XX$ and $ZZ$ commute, and their product is $(XZ)(XZ)=(-iY)(-iY)=-YY$. So the third row is forced: it must be $-YY$, and $+YY$ is impossible.
+:::
+::: esercizio Una T che si può spostare ¦ A T that can be moved [avanzato]
+Vuoi applicare $T$ a un qubit nello stato $a\ket0+b\ket1$ usando soltanto $H$, $S$, CNOT, una misura e un secondo qubit già preparato in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Applica un CNOT dal qubit dei dati a quello preparato, e misura quest'ultimo. Che cosa resta sul primo nei due casi? Come si rimedia?
+@ You want to apply $T$ to a qubit in the state $a\ket0+b\ket1$ using only $H$, $S$, CNOT, a measurement and a second qubit already prepared in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Apply a CNOT from the data qubit to the prepared one, and measure the latter. What is left on the first in the two cases? How is it put right?
+>>> soluzione
+**Dopo il CNOT.** Con $\omega=e^{i\pi/4}$: $\tfrac1{\sqrt2}\bigl(a\ket{00}+a\omega\ket{01}+b\ket{11}+b\omega\ket{10}\bigr)$.
+@ **After the CNOT.** With $\omega=e^{i\pi/4}$: $\tfrac1{\sqrt2}\bigl(a\ket{00}+a\omega\ket{01}+b\ket{11}+b\omega\ket{10}\bigr)$.
+---
+**Si legge 0.** Resta $a\ket0+\omega b\ket1$: è già $T$ applicata allo stato.
+@ **One reads 0.** What is left is $a\ket0+\omega b\ket1$: it is already $T$ applied to the state.
+---
+**Si legge 1.** Resta $\omega a\ket0+b\ket1$, cioè $a\ket0+\omega^{-1}b\ket1$ a meno di una fase comune. Manca il fattore $\omega^2=i$ sul secondo termine: si applica $S$.
+@ **One reads 1.** What is left is $\omega a\ket0+b\ket1$, that is $a\ket0+\omega^{-1}b\ket1$ up to a common phase. The factor $\omega^2=i$ is missing on the second term: apply $S$.
+---
+**La lettura.** Il difficile è stato spostato nella preparazione di $\ket A$, che si può rifare finché riesce bene. È lo stato magico di cui parla la lezione.
+@ **The reading.** The difficult part has been moved into the preparation of $\ket A$, which can be repeated until it comes out well. It is the magic state the lesson talks about.
+:::
+
+# domande
+::: domanda Mille qubit e un vantaggio ¦ A thousand qubits and an advantage
+Un'azienda annuncia un calcolo su mille qubit, fatto di sole porte $H$, $S$ e CNOT, e sostiene che nessun calcolatore ordinario potrebbe rifarlo. Che cosa rispondi?
+@ A company announces a computation on a thousand qubits, made only of $H$, $S$ and CNOT gates, and claims that no ordinary computer could repeat it. What do you answer?
+(x) È falso: bastano mille righe di lettere, aggiornate porta per porta. | È il teorema di Gottesman e Knill.
+@ It is false: a thousand rows of letters are enough, updated gate by gate. | It is the Gottesman–Knill theorem.
+( ) È vero: le ampiezze sono $2^{1000}$. | Le ampiezze sono tante, e una descrizione breve ne fa a meno.
+@ It is true: there are $2^{1000}$ amplitudes. | The amplitudes are many, and a short description does without them.
+( ) Dipende da quanto entanglement si crea. | Con queste porte si simula facilmente anche il più forte.
+@ It depends on how much entanglement is created. | With these gates even the strongest is easily simulated.
+:::
+::: domanda Una probabilità rivelatrice ¦ A revealing probability
+Un circuito con partenza a zero legge $1$ su un qubit nel $15\%$ dei casi. Che cosa si può concludere, se la macchina è perfetta?
+@ A circuit starting from zero reads $1$ on a qubit in $15\%$ of the cases. What can be concluded, if the machine is perfect?
+( ) Usa molti CNOT. | I CNOT da soli producono certezze o monete eque.
+@ It uses many CNOTs. | CNOTs by themselves produce certainties or fair coins.
+( ) Le esecuzioni sono poche. | La domanda riguarda la probabilità vera, che non dipende da quante volte si prova.
+@ The runs are few. | The question concerns the true probability, which does not depend on how many times one tries.
+(x) Contiene porte oltre a $H$, $S$ e CNOT. | Con quelle sole le probabilità di un bit sono $0$, $\tfrac12$ e $1$.
+@ It contains gates other than $H$, $S$ and CNOT. | With those alone the probabilities of a bit are $0$, $\tfrac12$ and $1$.
+:::
+::: domanda Dove risparmiare ¦ Where to save
+Un circuito per una macchina con correzione degli errori ha $400$ CNOT e $300$ $T$. Puoi scegliere fra togliere $200$ CNOT e togliere $100$ $T$. Che cosa scegli?
+@ A circuit for a machine with error correction has $400$ CNOTs and $300$ $T$. You can choose between removing $200$ CNOTs and removing $100$ $T$. What do you choose?
+(x) Togliere le $T$. | Ognuna consuma uno stato magico raffinato, e i CNOT sono relativamente economici.
+@ Removing the $T$. | Each consumes a refined magic state, and the CNOTs are relatively cheap.
+( ) Togliere i CNOT, che sono di più. | Il numero conta insieme al costo di ciascuna porta.
+@ Removing the CNOTs, which are more. | The number counts together with the cost of each gate.
+( ) È indifferente: la profondità decide tutto. | Anche la profondità, su queste macchine, è dettata soprattutto dalle $T$.
+@ It makes no difference: the depth decides everything. | On these machines the depth too is dictated mainly by the $T$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Alcuni stati si descrivono con le misure che danno un esito certo: una riga di lettere per qubit.
+@ Some states are described by the measurements that give a certain outcome: one row of letters per qubit.
+- $H$, $S$ e CNOT trasformano righe in righe, e un calcolatore ordinario le segue senza fatica.
+@ $H$, $S$ and CNOT turn rows into rows, and an ordinary computer follows them without effort.
+- Una $T$ spezza la riga in due: con molte $T$ la scorciatoia si chiude.
+@ A $T$ breaks the row in two: with many $T$ the shortcut closes.
+- Sovrapposizione ed entanglement da soli non danno un vantaggio di calcolo.
+@ Superposition and entanglement by themselves give no computational advantage.
+- Con la correzione degli errori la $T$ è la porta cara, e gli algoritmi si misurano contandole.
+@ With error correction $T$ is the expensive gate, and algorithms are measured by counting them.
+:::
+**Prima di questa lezione**: [Lo stesso con meno porte](unit:universalita-e-compilazione-3); [Domande che si disturbano](unit:osservabili-e-autovalori-3).
+@ **Before this lesson**: [The same with fewer gates](unit:universalita-e-compilazione-3); [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**Dopo questa lezione**: [Un programma che scrive un circuito](unit:programmazione-in-qiskit-e-q-1); [Le tre carte del mago](unit:correzione-degli-errori-3), per le porte protette dagli errori.
+@ **After this lesson**: [A program that writes a circuit](unit:programmazione-in-qiskit-e-q-1); [The magician's three cards](unit:correzione-degli-errori-3), for gates protected from errors.
+**Per approfondire**: D. Gottesman, «The Heisenberg representation of quantum computers», 1998; S. Aaronson e D. Gottesman, «Improved simulation of stabilizer circuits», 2004; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025.
+@ **Further reading**: D. Gottesman, “The Heisenberg representation of quantum computers”, 1998; S. Aaronson and D. Gottesman, “Improved simulation of stabilizer circuits”, 2004; C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, 2025.
