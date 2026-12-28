@@ -1,0 +1,19 @@
+{
+ "Officina: lo stesso circuito con meno porte": "Workshop: the same circuit with fewer gates",
+ "H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1": null,
+ "{0}: fra due H una X diventa Z, e una Z diventa X.": "{0}: between two H an X becomes Z, and a Z becomes X.",
+ "Le porte in mezzo si lasciano scavalcare, perché agiscono lungo lo stesso asse: ": "The gates in between can be passed, because they act along the same axis: ",
+ "si annullano": "cancel each other",
+ "si fondono in una porta sola": "merge into a single gate",
+ "Mosse": "Moves",
+ "porte su due o più qubit": "gates on two or more qubits",
+ "alla partenza": "at the start",
+ "Nessuna regola si applica più. Il circuito fa la stessa cosa con {0} porte invece di {1}.": "No rule applies any more. The circuit does the same thing with {0} gates instead of {1}.",
+ "Queste regole non trovano nulla da togliere.": "These rules find nothing to remove.",
+ "Mossa {0} di {1}. {2}": "Move {0} of {1}. {2}",
+ "porte": "gates",
+ "adesso": "now",
+ "tacca sinistra": null,
+ "ritocco": null,
+ "profondità": "depth"
+}

@@ -215,6 +215,8 @@ Zero times out of a thousand means “probably less than three in a thousand”.
 An outcome has probability $0.2$. What is the typical deviation with $1600$ runs?
 >>> soluzione
 **The count.** $\sqrt{\tfrac{0.2\cdot0.8}{1600}}=\tfrac{0.4}{40}=0.01$.
+---
+**The reading.** Two times out of three the frequency falls between $0.19$ and $0.21$, and almost always between $0.18$ and $0.22$.
 :::
 
 ::: esercizio The price of a digit [base]

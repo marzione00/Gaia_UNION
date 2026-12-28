@@ -261,6 +261,6 @@ A wave has a frequency wrong by $2$ megahertz. With what strength does it distur
 
 **Before this lesson**: [Questions that disturb each other](unit:osservabili-e-autovalori-3); [From phase to measurement](unit:qubit-4).
 
-**After this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1).
+**After this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); [Errors that cancel](unit:porte-a-un-qubit-4), for wrong pushes.
 
 **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 8 and 9; J. J. Sakurai, *Modern Quantum Mechanics*, sections 2.1 and 5.5; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019.

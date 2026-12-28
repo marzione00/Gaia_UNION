@@ -42,7 +42,7 @@ $T$ and the CZ both turn about the $z$ axis, and so they let each other pass. Tw
 :::
 
 ::: laboratorio officina
-{"vista":"riscrivi","scelte":[{"nome":"le otto porte del problema","qubit":2,"porte":"H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1"},{"nome":"lo scambio con le CZ","qubit":2,"porte":"H 0; CZ 1 0; H 0; H 1; CZ 1 0; H 1; H 0; CZ 1 0; H 0"},{"nome":"dodici porte","qubit":2,"porte":"H 1; CNOT 1 0; H 1; H 0; S 1; CNOT 0 1; CNOT 0 1; H 0; H 1; X 1; H 1; Sdg 1"}]}
+{"vista":"riscrivi","scelte":[{"nome":"the eight gates of the problem","qubit":2,"porte":"H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1"},{"nome":"the swap with the CZ","qubit":2,"porte":"H 0; CZ 1 0; H 0; H 1; CZ 1 0; H 1; H 0; CZ 1 0; H 0"},{"nome":"twelve gates","qubit":2,"porte":"H 1; CNOT 1 0; H 1; H 0; S 1; CNOT 0 1; CNOT 0 1; H 0; H 1; X 1; H 1; Sdg 1"}]}
 ---
 Advance one move at a time and name the rule before reading it. Then choose “twelve gates”: how many are left? Can you imagine an even shorter circuit, which the rules of the laboratory do not find?
 :::
@@ -82,7 +82,7 @@ $$\mathrm{CNOT}_{10}\;\parte{z}{T_1}=\parte{z}{T_1}\;\mathrm{CNOT}_{10}\qquad\ma
 4. **Shorten**, with the rules of this lesson, and start again if it pays.
 
 ::: laboratorio officina
-{"vista":"mappa","mappa":"linea","scelte":[{"nome":"tre coppie lontane","porte":"H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1"},{"nome":"uno verso tutti","porte":"H 0; CNOT 0 1; CNOT 0 2; CNOT 0 3"},{"nome":"una catena","porte":"H 3; CNOT 3 2; CNOT 2 1; CNOT 1 0"}]}
+{"vista":"mappa","mappa":"linea","scelte":[{"nome":"three distant pairs","porte":"H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1"},{"nome":"one to all","porte":"H 0; CNOT 0 1; CNOT 0 2; CNOT 0 3"},{"nome":"a chain","porte":"H 3; CNOT 3 2; CNOT 2 1; CNOT 1 0"}]}
 ---
 The numbers in the circles say which qubit of the program is in each site. For each of the three circuits look for the most suitable machine. “One to all” and “a chain” prepare the same state: which would you write for a machine in a line?
 :::

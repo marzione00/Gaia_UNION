@@ -1,0 +1,21 @@
+{
+ "Giri: tre manopole per una porta": "Turns: three knobs for a gate",
+ "primo giro, attorno a z": "first turn, about z",
+ "secondo giro, attorno a y": "second turn, about y",
+ "terzo giro, attorno a z": "third turn, about z",
+ "Mostra i tre angoli": "Show the three angles",
+ "Un’altra porta": "Another gate",
+ "giro che manca per arrivare": "turn still missing",
+ "errore nel caso peggiore": "error in the worst case",
+ "arrivo di |0⟩": "arrival of |0⟩",
+ "arrivo di |+⟩": "arrival of |+⟩",
+ "vuoto: la porta voluta": "empty: the wanted gate",
+ "pieno: le tue manopole": "filled: your knobs",
+ "Le tre manopole fanno la porta voluta: due punti al loro posto bastano a fissare tutto il giro.": "The three knobs make the wanted gate: two points in place are enough to fix the whole turn.",
+ "Le manopole sono a zero: scegli il secondo giro guardando l’altezza dell’arrivo di |0⟩.": "The knobs are at zero: choose the second turn by looking at the height of the arrival of |0⟩.",
+ "I due pallini pieni devono entrare nei loro cerchi vuoti.": "The two filled dots must enter their empty circles.",
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "tacca sinistra": null,
+ "seconda": null
+}

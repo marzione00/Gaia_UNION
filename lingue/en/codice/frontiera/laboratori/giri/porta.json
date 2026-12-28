@@ -1,0 +1,19 @@
+{
+ "Giri: la stessa porta più volte": "Turns: the same gate several times",
+ "SX": null,
+ "Porta": "Gate",
+ "Applica la porta": "Apply the gate",
+ "Ricomincia": "Start again",
+ "giro di questa porta": "turn of this gate",
+ "{0}° attorno a {1}": "{0}° about {1}",
+ "porte applicate": "gates applied",
+ "probabilità di leggere 1": "probability of reading 1",
+ "L’asse tratteggiato è quello di {0}: ogni applicazione gira di {1}°.": "The dashed axis is that of {0}: every application turns by {1}°.",
+ "Dopo {0} lo stato è quello di partenza.": "After {0} the state is the starting one.",
+ "una porta": "one gate",
+ "{0} porte": "{0} gates",
+ "Dopo {0} lo stato è quello opposto alla partenza.": "After {0} the state is opposite to the start.",
+ "La traccia mostra la strada dell’ultima porta.": "The trail shows the path of the last gate.",
+ "nessuna": "none",
+ "freccia-q totale": null
+}

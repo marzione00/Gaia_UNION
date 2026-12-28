@@ -215,6 +215,8 @@ Zero volte su mille significa «probabilmente meno di tre su mille». Per l'ince
 Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni?
 >>> soluzione
 **Il conto.** $\sqrt{\tfrac{0{,}2\cdot0{,}8}{1600}}=\tfrac{0{,}4}{40}=0{,}01$.
+---
+**La lettura.** Due volte su tre la frequenza cade fra $0{,}19$ e $0{,}21$, e quasi sempre fra $0{,}18$ e $0{,}22$.
 :::
 
 ::: esercizio Il prezzo di una cifra [base]

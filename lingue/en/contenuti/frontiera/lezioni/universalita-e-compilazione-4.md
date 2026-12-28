@@ -40,7 +40,7 @@ Every independent row halves the possibilities left, like a question with a yes 
 :::
 
 ::: laboratorio officina
-{"vista":"segni","scelte":[{"nome":"solo H, S e CNOT","qubit":3,"porte":"H 2; CNOT 2 1; CNOT 1 0; S 0; H 0"},{"nome":"con una T in mezzo","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 1 0; H 0"},{"nome":"con una T sull'orlo","qubit":3,"porte":"T 2; H 2; CNOT 2 1; CNOT 1 0"}]}
+{"vista":"segni","scelte":[{"nome":"only H, S and CNOT","qubit":3,"porte":"H 2; CNOT 2 1; CNOT 1 0; S 0; H 0"},{"nome":"with a T in the middle","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 1 0; H 0"},{"nome":"with a T on the edge","qubit":3,"porte":"T 2; H 2; CNOT 2 1; CNOT 1 0"}]}
 ---
 Run one gate at a time and try to say in advance which rows change. In the other two circuits a $T$ appears: one of the two keeps its rows to the end. Which one, and why?
 :::

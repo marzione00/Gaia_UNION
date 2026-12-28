@@ -1,7 +1,7 @@
 /** Un programma con i comandi di Qiskit che si riscrive e si esegue qui: a sinistra il circuito che costruisce, a destra che cosa
  * si legge misurandolo. */
 import { etichetta, finale, misura, probabilita } from '../../circuiti.js';
-import { leggiQiskit } from '../../quantistica.js';
+import { leggiQiskit, profondita } from '../../quantistica.js';
 import { el, pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
@@ -88,6 +88,7 @@ export function apri(q) {
             q.conti([
                 ['qubit', String(C.n)],
                 ['porte', String(C.porte.length)],
+                ['profondità', String(profondita(C))],
                 ['risultati possibili', String(P.filter(p => p > 1e-9).length)]
             ]);
             return {

@@ -43,7 +43,7 @@ Ogni riga indipendente dimezza le possibilità rimaste, come una domanda a cui s
 @ Every independent row halves the possibilities left, like a question with a yes or no answer. After $n$ rows a single state is left. For three qubits it is twelve symbols against eight amplitudes, and the advantage looks like a joke; for fifty it is $2550$ against a million billion.
 :::
 ::: laboratorio officina
-{"vista":"segni","scelte":[{"nome":"solo H, S e CNOT","qubit":3,"porte":"H 2; CNOT 2 1; CNOT 1 0; S 0; H 0"},{"nome":"con una T in mezzo","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 1 0; H 0"},{"nome":"con una T sull'orlo","qubit":3,"porte":"T 2; H 2; CNOT 2 1; CNOT 1 0"}]}
+{"vista":"segni","scelte":[{"nome":"⟦solo H, S e CNOT¦only H, S and CNOT⟧","qubit":3,"porte":"H 2; CNOT 2 1; CNOT 1 0; S 0; H 0"},{"nome":"⟦con una T in mezzo¦with a T in the middle⟧","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 1 0; H 0"},{"nome":"⟦con una T sull'orlo¦with a T on the edge⟧","qubit":3,"porte":"T 2; H 2; CNOT 2 1; CNOT 1 0"}]}
 ---
 Esegui una porta alla volta e prova a dire in anticipo quali righe cambiano. Negli altri due circuiti compare una $T$: uno dei due mantiene le righe fino in fondo. Quale, e perché?
 @ Run one gate at a time and try to say in advance which rows change. In the other two circuits a $T$ appears: one of the two keeps its rows to the end. Which one, and why?

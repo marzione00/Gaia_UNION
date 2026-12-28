@@ -216,6 +216,9 @@ Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni
 >>> soluzione
 **Il conto.** $\sqrt{\tfrac{0{,}2\cdot0{,}8}{1600}}=\tfrac{0{,}4}{40}=0{,}01$.
 @ **The count.** $\sqrt{\tfrac{0.2\cdot0.8}{1600}}=\tfrac{0.4}{40}=0.01$.
+---
+**La lettura.** Due volte su tre la frequenza cade fra $0{,}19$ e $0{,}21$, e quasi sempre fra $0{,}18$ e $0{,}22$.
+@ **The reading.** Two times out of three the frequency falls between $0.19$ and $0.21$, and almost always between $0.18$ and $0.22$.
 :::
 ::: esercizio Il prezzo di una cifra ¦ The price of a digit [base]
 Con $500$ esecuzioni l'incertezza è del $2\%$. Quante ne servono per arrivare allo $0{,}5\%$?

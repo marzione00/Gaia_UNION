@@ -42,7 +42,7 @@ Three, with alternating controls. The first writes the difference in the right-h
 :::
 
 ::: laboratorio registro
-{"vista":"tabellone","qubit":2,"porte":"","meta":"SWAP 1 0","scelta":1,"scelte":[{"nome":"lo scambio","qubit":2,"meta":"SWAP 1 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":1},{"nome":"uno in più, a giro","qubit":2,"meta":"CNOT 0 1; X 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":0},{"nome":"la somma di tre bit nel qubit 0","qubit":3,"meta":"CNOT 2 0; CNOT 1 0","mosse":["X 2","X 1","X 0","CNOT 2 1","CNOT 2 0","CNOT 1 0"],"scelta":5}]}
+{"vista":"tabellone","qubit":2,"porte":"","meta":"SWAP 1 0","scelta":1,"scelte":[{"nome":"the swap","qubit":2,"meta":"SWAP 1 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":1},{"nome":"one more, going round","qubit":2,"meta":"CNOT 0 1; X 0","mosse":["X 1","X 0","CNOT 1 0","CNOT 0 1"],"scelta":0},{"nome":"the sum of three bits in qubit 0","qubit":3,"meta":"CNOT 2 0; CNOT 1 0","mosse":["X 2","X 1","X 0","CNOT 2 1","CNOT 2 0","CNOT 1 0"],"scelta":5}]}
 ---
 Build the swap. Then choose “one more, going round”: every number must go to the next, and $11$ must return to $00$. How many gates do you need? Touch a row to follow its thread.
 :::

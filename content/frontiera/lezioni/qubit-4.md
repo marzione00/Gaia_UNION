@@ -265,6 +265,8 @@ Si preparano tremila copie di uno stato sconosciuto. Come conviene usarle per ri
 
 **Prima di questa lezione**: [Misurare lungo un asse](unit:qubit-3).
 
+**Dopo questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1), dove cominciano i circuiti.
+
 **Altrove nella prima galassia**: le stesse frange, ottenute con la luce, sono in [Interferenza e interferometri](unit:physics-28).
 
 **Per approfondire**: N. Ramsey, *A Molecular Beam Resonance Method with Separated Oscillating Fields* (1950); M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 8.4.2 per la tomografia.

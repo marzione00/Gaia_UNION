@@ -6,6 +6,7 @@ import * as Q from '../../src/frontiera/quantistica.js';
 import {
     applica,
     CON_ANGOLO,
+    colonne,
     daTesto,
     finale,
     ketTeX,
@@ -222,6 +223,16 @@ test('compilare: l’elenco dei segni descrive lo stato dopo ogni porta', () => 
         });
     }
     assert.equal(Q.elenchi(daTesto(1, 'H 0; T 0; H 0')).at(-1), null);
+    // una T su un qubit fermo sull'asse z lascia le righe al loro posto
+    assert.deepEqual(
+        Q.elenchi(daTesto(2, 'T 1; Tdg 0; H 1; CNOT 1 0')).at(-1),
+        Q.elenchi(daTesto(2, 'H 1; CNOT 1 0')).at(-1)
+    );
+    // la profondità conta i turni, il disegno ha bisogno di più colonne
+    const doppio = daTesto(8, 'CNOT 0 1; CNOT 0 2; CNOT 1 3; CNOT 0 4; CNOT 1 5; CNOT 2 6; CNOT 3 7');
+    assert.equal(Q.profondita(doppio), 3);
+    assert.ok(colonne(doppio).length > 3);
+    assert.equal(Q.profondita(daTesto(3, '')), 0);
 });
 
 test('programmi: Qiskit letto dal piccolo Python, con i suoi errori spiegati', () => {

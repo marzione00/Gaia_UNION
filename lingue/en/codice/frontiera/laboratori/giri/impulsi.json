@@ -1,0 +1,21 @@
+{
+ "Giri: una spinta sbagliata": "Turns: a wrong push",
+ "errore della spinta": "error of the push",
+ "un colpo: il qubit resta in 0": "one pulse: the qubit stays in 0",
+ "tre colpi: il qubit resta in 0": "three pulses: the qubit stays in 0",
+ "angolo di ogni mezzo giro": "angle of each half turn",
+ "un colpo": "one pulse",
+ "tre colpi": "three pulses",
+ "probabilità di fallire": "probability of failing",
+ "Con la spinta esatta le due strade arrivano entrambe in |1⟩.": "With the exact push both paths arrive at |1⟩.",
+ "I tre colpi arrivano quasi in fondo: il secondo colpo rovescia l’errore del primo.": "The three pulses get almost all the way: the second pulse reverses the error of the first.",
+ "Con una spinta così sbagliata anche i tre colpi si allontanano.": "With such a wrong push the three pulses drift away too.",
+ "traccia-giro seconda": null,
+ "punta-q uno": null,
+ "punta-q due": null,
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "tacca sinistra": null,
+ "spezzata uno": null,
+ "spezzata due": null
+}

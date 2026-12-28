@@ -44,7 +44,7 @@ Con il controllo a $0$ i CNOT non fanno nulla. Il programma resta corretto, cost
 ::: laboratorio esecuzioni
 {"vista":"scrivi","scelte":[{"nome":"un ciclo su tre qubit","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in (2, 1):","    qc.cx(k, k - 1)","qc.measure_all()"]},{"nome":"una funzione che raddoppia","codice":["def raddoppia(n):","    qc = QuantumCircuit(n)","    qc.h(0)","    fatti = 1","    while fatti < n:","        for k in range(min(fatti, n - fatti)):","            qc.cx(k, fatti + k)","        fatti = 2 * fatti","    return qc","","qc = raddoppia(5)","qc.measure_all()"]},{"nome":"uno sbaglio da trovare","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in range(3):","    qc.cx(k, k - 1)","qc.measure_all()"]}]}
 ---
-Cambia il numero dei qubit nel primo programma e adatta il ciclo. Poi confronta «una funzione che raddoppia»: le porte sono tante quante prima, ma quante colonne occupano? Infine «uno sbaglio da trovare»: il programma gira senza proteste e dà $000$ e $110$. Perché?
+Cambia il numero dei qubit nel primo programma e adatta il ciclo. Poi confronta «una funzione che raddoppia»: con lo stesso numero di qubit, porte e profondità come cambiano? Infine «uno sbaglio da trovare»: il programma gira senza proteste e dà $000$ e $110$. Perché?
 :::
 
 Lo sbaglio sta nel ciclo che parte da $0$: la prima porta diventa `cx(0, -1)`, e in Python l'indice $-1$ indica l'ultimo elemento. Il programma è valido, il circuito è un altro.

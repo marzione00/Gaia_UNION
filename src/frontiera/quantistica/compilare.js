@@ -1,7 +1,7 @@
 /** Dalle porte che si vogliono a quelle che ci sono (3.17.0): parole di H e T sempre più vicine a una porta, una porta
  * controllata smontata in tre pezzi, circuiti riscritti con meno porte, scambi per avvicinare due qubit lontani, e il
  * piccolo elenco di segni che basta a seguire i circuiti senza T. */
-import { circuito, colonne, finale } from '../circuiti.js';
+import { circuito, finale } from '../circuiti.js';
 import { cx } from '../calcolo.js';
 import { divario, giro, catena, nota, poi, treGiri } from './giri.js';
 
@@ -103,12 +103,22 @@ export function uguali(A, B) {
     }
     return true;
 }
-/** Il conto di un circuito: porte, CNOT e simili, lettere T, colonne. */
+/** Quanti turni servono, se le porte senza qubit in comune agiscono insieme: la profondità di un circuito. */
+export function profondita(C) {
+    const turno = new Array(C.n).fill(0);
+    for (const g of C.porte) {
+        const q = [...g.con, ...g.su],
+            t = 1 + Math.max(...q.map(k => turno[k]));
+        for (const k of q) turno[k] = t;
+    }
+    return Math.max(...turno);
+}
+/** Il conto di un circuito: porte, CNOT e simili, lettere T, profondità. */
 export const conta = C => ({
     porte: C.porte.length,
     doppie: C.porte.filter(g => g.con.length + g.su.length > 1).length,
     t: C.porte.filter(g => g.p === 'T' || g.p === 'Tdg').length,
-    colonne: colonne(C).length
+    turni: profondita(C)
 });
 
 const INVERSE = { S: 'Sdg', Sdg: 'S', T: 'Tdg', Tdg: 'T', SX: 'SXdg', SXdg: 'SX' },
@@ -228,8 +238,8 @@ export function instrada(C, archi, dove = Array.from({ length: C.n }, (_, q) => 
     return { porte, posto, scambi: porte.filter(g => g.aggiunta).length };
 }
 
-/** Un segno e una lettera per qubit, per esempio +XZ: si trasforma sotto le porte senza T. `x` e `z` sono maschere di bit;
- * Y ha entrambi. Restituisce null se la porta esce dall'elenco. */
+/** Un segno e una lettera per qubit, per esempio +XZ: si trasforma sotto H, S, CNOT e le porte che ne nascono. `x` e `z`
+ * sono maschere di bit; Y ha entrambi. Restituisce null se la riga diventa una somma di righe. */
 export function trasforma({ x, z, meno }, g) {
     const b = q => 1 << q,
         [q] = g.su,
@@ -261,6 +271,10 @@ export function trasforma({ x, z, meno }, g) {
                 z: ax ? z | b(q) : z & ~b(q),
                 meno: segno !== (ax && az)
             };
+        case 'T':
+        case 'Tdg':
+            // un ottavo di giro attorno a z lascia ferme I e Z, e porta X e Y fuori elenco
+            return ax ? null : { x, z, meno };
         case 'S':
             return { x, z: ax ? z ^ b(q) : z, meno: segno !== (ax && az) };
         case 'Sdg':

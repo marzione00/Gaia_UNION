@@ -18,7 +18,7 @@ import {
 } from '../circuiti.js';
 import { proietta } from '../bloch.js';
 import { cx, faseTeX, matriceTeX, numero } from '../calcolo.js';
-import { el, sv, formula, pulsante, scelta, cornice, passi } from './comune.js';
+import { aParole, el, sv, formula, pulsante, scelta, cornice, passi } from './comune.js';
 
 export const CIRCUITI = {
     vuoto: ['Da costruire', 2, ''],
@@ -404,7 +404,7 @@ export function crea(
             t =
                 i === 0
                     ? `Stato iniziale: ${s.n === 1 ? 'il qubit è in |0⟩' : `tutti i ${s.n} qubit sono in |0⟩`}.`
-                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${g.con.join(' e ')}` : ''} sul qubit ${g.su.join(' e ')}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
+                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${aParole(g.con)}` : ''} sul qubit ${aParole(g.su)}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
         nota.className = 'lab-esito';
         nota.textContent = t;
         L.di(t);

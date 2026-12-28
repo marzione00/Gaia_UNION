@@ -1,6 +1,6 @@
 // Il codice delle lezioni di frontiera (3.3.0) si esegue davvero, nelle due lingue: Python e C++ con i loro strumenti, SQL con
-// SQLite, assembly con il motore del laboratorio e con il processore della macchina, Qiskit e Q# con i loro simulatori. Ciò che stampa è ciò che la lezione scrive
-// sotto «Uscita».
+// SQLite, assembly con il motore del laboratorio e con il processore della macchina, Qiskit e Q# con i loro simulatori. Ciò
+// che stampa è ciò che la lezione scrive sotto «Uscita».
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -38,8 +38,11 @@ const programmi = cartelle.flatMap(c =>
 const c = (nome, ...args) => spawnSync(nome, args, { encoding: 'utf8', timeout: 60000 }),
     haPython = c('python3', '--version').status === 0,
     haCpp = c('g++', '--version').status === 0,
-    haQiskit = c('python3', '-c', 'import qiskit').status === 0,
-    haQsharp = c('python3', '-c', 'import qdk').status === 0;
+    // si guarda se il pacchetto c'è, senza caricarlo
+    ha = nome =>
+        c('python3', '-c', `import sys, importlib.util as u; sys.exit(u.find_spec("${nome}") is None)`).status === 0,
+    haQiskit = ha('qiskit'),
+    haQsharp = ha('qdk');
 const righe = s => s.replace(/[ \t]+$/gm, '').trimEnd();
 function provaPython(lingua) {
     for (const p of programmi.filter(p => p.lingua === lingua)) {

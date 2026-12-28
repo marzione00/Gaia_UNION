@@ -1,7 +1,7 @@
 /** Laboratorio «Macchina di Turing» (3.2.0): il nastro, la testina, la tabella delle regole e l'esecuzione a passi. La macchina
  * si può riscrivere come testo, e la storia del nastro si vede tutta insieme (3.11.0). */
 import { macchina, esegui, scritto, VUOTO } from '../automi.js';
-import { casella, el, pulsante, scelta, cornice, passi, sv } from './comune.js';
+import { aParole, casella, el, pulsante, scelta, cornice, passi, sv } from './comune.js';
 import { alfabetoDi, leggiMacchina, MACCHINE, scriviMacchina } from './turing/macchine.js';
 
 const MASSIMO = 600,
@@ -100,7 +100,7 @@ export function crea(
     const mossa = m => (m > 0 ? 'destra' : m < 0 ? 'sinistra' : 'ferma');
     function lancia() {
         const buoni = [...p].filter(x => alfabeto.includes(x)).join('');
-        avviso.textContent = buoni === p ? '' : `Questa macchina legge soltanto ${[...alfabeto].join(' e ')}.`;
+        avviso.textContent = buoni === p ? '' : `Questa macchina legge soltanto ${aParole([...alfabeto])}.`;
         T = esegui(M, buoni, MASSIMO);
         comandi.nuovi(T.passi.length);
     }

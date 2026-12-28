@@ -45,7 +45,7 @@ $T$ e la CZ girano entrambe attorno all'asse $z$, e quindi si lasciano scavalcar
 @ $T$ and the CZ both turn about the $z$ axis, and so they let each other pass. Two adjacent $T$ make $S$. After this move the two final $H$ touch and disappear, the first three gates become a CZ, and two CZ cancel.
 :::
 ::: laboratorio officina
-{"vista":"riscrivi","scelte":[{"nome":"le otto porte del problema","qubit":2,"porte":"H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1"},{"nome":"lo scambio con le CZ","qubit":2,"porte":"H 0; CZ 1 0; H 0; H 1; CZ 1 0; H 1; H 0; CZ 1 0; H 0"},{"nome":"dodici porte","qubit":2,"porte":"H 1; CNOT 1 0; H 1; H 0; S 1; CNOT 0 1; CNOT 0 1; H 0; H 1; X 1; H 1; Sdg 1"}]}
+{"vista":"riscrivi","scelte":[{"nome":"⟦le otto porte del problema¦the eight gates of the problem⟧","qubit":2,"porte":"H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1"},{"nome":"⟦lo scambio con le CZ¦the swap with the CZ⟧","qubit":2,"porte":"H 0; CZ 1 0; H 0; H 1; CZ 1 0; H 1; H 0; CZ 1 0; H 0"},{"nome":"⟦dodici porte¦twelve gates⟧","qubit":2,"porte":"H 1; CNOT 1 0; H 1; H 0; S 1; CNOT 0 1; CNOT 0 1; H 0; H 1; X 1; H 1; Sdg 1"}]}
 ---
 Avanza una mossa alla volta e nomina la regola prima di leggerla. Poi scegli «dodici porte»: quante ne restano? Riesci a immaginare un circuito più corto ancora, che le regole del laboratorio non trovano?
 @ Advance one move at a time and name the rule before reading it. Then choose “twelve gates”: how many are left? Can you imagine an even shorter circuit, which the rules of the laboratory do not find?
@@ -84,7 +84,7 @@ $$\mathrm{CNOT}_{10}\;\parte{z}{T_1}=\parte{z}{T_1}\;\mathrm{CNOT}_{10}\qquad\ma
 = 3. ⟦**Instradare**, aggiungendo gli scambi che mancano.¦**Route**, adding the missing swaps.⟧
 = 4. ⟦**Accorciare**, con le regole di questa lezione, e ricominciare se conviene.¦**Shorten**, with the rules of this lesson, and start again if it pays.⟧
 ::: laboratorio officina
-{"vista":"mappa","mappa":"linea","scelte":[{"nome":"tre coppie lontane","porte":"H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1"},{"nome":"uno verso tutti","porte":"H 0; CNOT 0 1; CNOT 0 2; CNOT 0 3"},{"nome":"una catena","porte":"H 3; CNOT 3 2; CNOT 2 1; CNOT 1 0"}]}
+{"vista":"mappa","mappa":"linea","scelte":[{"nome":"⟦tre coppie lontane¦three distant pairs⟧","porte":"H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1"},{"nome":"⟦uno verso tutti¦one to all⟧","porte":"H 0; CNOT 0 1; CNOT 0 2; CNOT 0 3"},{"nome":"⟦una catena¦a chain⟧","porte":"H 3; CNOT 3 2; CNOT 2 1; CNOT 1 0"}]}
 ---
 I numeri nei cerchi dicono quale qubit del programma si trova in ogni posto. Per ciascuno dei tre circuiti cerca la macchina più adatta. «Uno verso tutti» e «una catena» preparano lo stesso stato: quale scriveresti per una macchina in linea?
 @ The numbers in the circles say which qubit of the program is in each site. For each of the three circuits look for the most suitable machine. “One to all” and “a chain” prepare the same state: which would you write for a machine in a line?

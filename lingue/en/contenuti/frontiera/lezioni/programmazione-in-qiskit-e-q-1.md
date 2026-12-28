@@ -42,9 +42,9 @@ With the control at $0$ the CNOTs do nothing. The program is still correct, buil
 :::
 
 ::: laboratorio esecuzioni
-{"vista":"scrivi","scelte":[{"nome":"un ciclo su tre qubit","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in (2, 1):","    qc.cx(k, k - 1)","qc.measure_all()"]},{"nome":"una funzione che raddoppia","codice":["def raddoppia(n):","    qc = QuantumCircuit(n)","    qc.h(0)","    fatti = 1","    while fatti < n:","        for k in range(min(fatti, n - fatti)):","            qc.cx(k, fatti + k)","        fatti = 2 * fatti","    return qc","","qc = raddoppia(5)","qc.measure_all()"]},{"nome":"uno sbaglio da trovare","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in range(3):","    qc.cx(k, k - 1)","qc.measure_all()"]}]}
+{"vista":"scrivi","scelte":[{"nome":"a loop on three qubits","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in (2, 1):","    qc.cx(k, k - 1)","qc.measure_all()"]},{"nome":"a function that doubles","codice":["def double(n):","    qc = QuantumCircuit(n)","    qc.h(0)","    done = 1","    while done < n:","        for k in range(min(done, n - done)):","            qc.cx(k, done + k)","        done = 2 * done","    return qc","","qc = double(5)","qc.measure_all()"]},{"nome":"a mistake to find","codice":["qc = QuantumCircuit(3)","qc.h(2)","for k in range(3):","    qc.cx(k, k - 1)","qc.measure_all()"]}]}
 ---
-Change the number of qubits in the first program and adapt the loop. Then compare “a function that doubles”: the gates are as many as before, but how many columns do they take? Finally “a mistake to find”: the program runs without protest and gives $000$ and $110$. Why?
+Change the number of qubits in the first program and adapt the loop. Then compare “a function that doubles”: with the same number of qubits, how do gates and depth change? Finally “a mistake to find”: the program runs without protest and gives $000$ and $110$. Why?
 :::
 
 The mistake is in the loop that starts from $0$: the first gate becomes `cx(0, -1)`, and in Python the index $-1$ means the last element. The program is valid, the circuit is another one.

@@ -1,5 +1,5 @@
 /** Lo stesso circuito descritto in due modi: con tutte le ampiezze, e con una riga di segni per qubit. Finché ci sono solo H, S e
- * CNOT le righe bastano; alla prima T smettono di bastare. */
+ * CNOT le righe bastano; alla prima T che incontra una X o una Y smettono di bastare. */
 import { daTesto, ketTeX, stati } from '../../circuiti.js';
 import { elenchi, rigaDi } from '../../quantistica.js';
 import { sv } from '../comune.js';
@@ -62,7 +62,9 @@ export function apri(q) {
                 frase: !P.i
                     ? 'Alla partenza ogni qubit è in |0⟩: ogni riga ha una Z sola.'
                     : qui
-                      ? `Dopo ${nomeDi(g.p)}${g.con.length ? ' controllata' : ''} cambiano le righe accese. Ogni riga è una misura che darebbe sempre +1.`
+                      ? qui.every((r, k) => rigaDi(r, C.n) === rigaDi(prima[k], C.n))
+                          ? `Dopo ${nomeDi(g.p)} le righe restano com’erano: questa porta gira attorno a un asse che lo stato ha già.`
+                          : `Dopo ${nomeDi(g.p)}${g.con.length ? ' controllata' : ''} cambiano le righe accese. Ogni riga è una misura che darebbe sempre +1.`
                       : 'La T porta fuori dall’elenco: da qui in avanti servono le ampiezze.'
             };
         },

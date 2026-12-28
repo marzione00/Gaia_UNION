@@ -1,8 +1,8 @@
 /** Lo stesso circuito su macchine con collegamenti diversi: due qubit agiscono insieme soltanto se sono vicini, e per
  * avvicinarli si aggiungono scambi. */
-import { circuito, colonne, daTesto } from '../../circuiti.js';
-import { instrada } from '../../quantistica.js';
-import { scelta, sv } from '../comune.js';
+import { circuito, daTesto } from '../../circuiti.js';
+import { instrada, profondita } from '../../quantistica.js';
+import { aParole, scelta, sv } from '../comune.js';
 import { schema } from '../registro/schema.js';
 
 export const titolo = 'Officina: un circuito sulla mappa di una macchina';
@@ -113,7 +113,7 @@ export function apri(q) {
             q.conti([
                 ['scambi aggiunti', String(fatto.scambi)],
                 ['CNOT, contandone tre per scambio', `${doppie + 3 * fatto.scambi}, invece di ${doppie}`],
-                ['colonne', String(colonne(C).length)]
+                ['profondità', String(profondita(C))]
             ]);
             return {
                 figura: [
@@ -154,9 +154,9 @@ export function apri(q) {
                         ? `Su questa macchina servono ${fatto.scambi === 1 ? 'uno scambio' : `${fatto.scambi} scambi`}. Avanza per vedere dove finiscono i qubit.`
                         : 'Su questa macchina tutte le coppie del circuito sono già vicine.'
                     : qui.aggiunta
-                      ? `Scambio fra i posti ${qui.su.join(' e ')}: due qubit si avvicinano di un passo.`
+                      ? `Scambio fra i posti ${aParole(qui.su)}: due qubit si avvicinano di un passo.`
                       : usati.length > 1
-                        ? `I due qubit sono vicini, e la porta fra i posti ${usati.join(' e ')} può agire.`
+                        ? `I due qubit sono vicini, e la porta fra i posti ${aParole(usati)} può agire.`
                         : 'Una porta su un qubit solo agisce in qualunque posto.'
             };
         },

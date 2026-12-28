@@ -2,7 +2,7 @@
  * cambiano; il risultato resta lo stesso. */
 import { daTesto } from '../../circuiti.js';
 import { conta, semplifica, uguali } from '../../quantistica.js';
-import { sv } from '../comune.js';
+import { aParole, sv } from '../comune.js';
 import { altezzaSchema, nomeDi, schema } from '../registro/schema.js';
 
 export const titolo = 'Officina: lo stesso circuito con meno porte';
@@ -15,7 +15,7 @@ function racconta({ regola, quali, prima, dopo }) {
     if (regola === 'panino') return `${nomi.join(', ')}: fra due H una X diventa Z, e una Z diventa X.`;
     const come =
         regola === 'scambio' ? 'Le porte in mezzo si lasciano scavalcare, perché agiscono lungo lo stesso asse: ' : '';
-    return `${come}${nomi.join(' e ')} ${tolte === 2 ? 'si annullano' : 'si fondono in una porta sola'}.`;
+    return `${come}${aParole(nomi)} ${tolte === 2 ? 'si annullano' : 'si fondono in una porta sola'}.`;
 }
 
 export function apri(q) {
@@ -38,7 +38,7 @@ export function apri(q) {
             q.conti([
                 ['porte', `${a.porte} → ${b.porte}`],
                 ['porte su due o più qubit', `${a.doppie} → ${b.doppie}`],
-                ['colonne', `${a.colonne} → ${b.colonne}`]
+                ['profondità', `${a.turni} → ${b.turni}`]
             ]);
             return {
                 figura: [

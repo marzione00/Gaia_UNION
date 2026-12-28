@@ -1,0 +1,22 @@
+{
+ "Officina: poche righe al posto di tante ampiezze": "Workshop: a few rows in place of many amplitudes",
+ "H 2; CNOT 2 1; CNOT 1 0; S 0; H 0": null,
+ "Porte eseguite": "Gates run",
+ "ampiezze dello stato": "amplitudes of the state",
+ "segni e lettere delle righe": "signs and letters of the rows",
+ "le righe non bastano più": "the rows are no longer enough",
+ "con cinquanta qubit": "with fifty qubits",
+ "2550 segni al posto di un milione di miliardi di ampiezze": "2550 signs in place of a million billion amplitudes",
+ "tacca riga-segni {0} {1}": null,
+ "dopo una T ogni riga diventa una somma di righe": "after a T every row becomes a sum of rows",
+ "Alla partenza ogni qubit è in |0⟩: ogni riga ha una Z sola.": "At the start every qubit is in |0⟩: each row has a single Z.",
+ "Dopo {0}{1} cambiano le righe accese. Ogni riga è una misura che darebbe sempre +1.": "After {0}{1} the lit rows change. Each row is a measurement that would always give +1.",
+ "La T porta fuori dall’elenco: da qui in avanti servono le ampiezze.": "The T leads off the list: from here on the amplitudes are needed.",
+ "nuova": null,
+ "spenta": null,
+ " controllata": " with a control",
+ "tacca nome-due": null,
+ "qui": null,
+ "dopo": null,
+ "Dopo {0} le righe restano com’erano: questa porta gira attorno a un asse che lo stato ha già.": "After {0} the rows stay as they were: this gate turns about an axis that the state already has."
+}

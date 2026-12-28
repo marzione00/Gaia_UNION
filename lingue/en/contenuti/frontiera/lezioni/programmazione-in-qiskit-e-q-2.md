@@ -42,7 +42,7 @@ In all three the control comes first and the target last: `qc.cx(1, 0)`, `CNOT(q
 :::
 
 ::: laboratorio esecuzioni
-{"vista":"lingue","scelte":[{"nome":"una coppia con due ritocchi","qubit":2,"porte":"H 1; CNOT 1 0; Sdg 0; CP(pi/4) 1 0"},{"nome":"tre qubit e porte inverse","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 2 0; CNOT 0 1; Tdg 1; H 2"},{"nome":"controlli su giri e scambi","qubit":3,"porte":"RY(pi/2) 2; CRY(pi/2) 2 1; CSWAP 2 1 0; CCX 2 1 0"}]}
+{"vista":"lingue","scelte":[{"nome":"a pair with two touches","qubit":2,"porte":"H 1; CNOT 1 0; Sdg 0; CP(pi/4) 1 0"},{"nome":"three qubits and inverse gates","qubit":3,"porte":"H 2; CNOT 2 1; T 1; CNOT 2 0; CNOT 0 1; Tdg 1; H 2"},{"nome":"controls on turns and swaps","qubit":3,"porte":"RY(pi/2) 2; CRY(pi/2) 2 1; CSWAP 2 1 0; CCX 2 1 0"}]}
 ---
 Go through the gates and change language while staying on the same one. How does each write the inverse of $S$? And a turn with a control? Find the line in which Q# uses two words instead of a new name.
 :::
