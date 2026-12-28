@@ -532,5 +532,8 @@
  "Leggere un angolo che gira": "Reading a turning angle",
  "Cifre binarie di una fase": "Binary digits of a phase",
  "Quando la fase cade fra due posti": "When the phase falls between two places",
- "Energie, orologi, conteggi": "Energies, clocks, counts"
+ "Energie, orologi, conteggi": "Energies, clocks, counts",
+ "Fattorizzare cercando un periodo": "Factoring by looking for a period",
+ "Il periodo in uno stato": "The period in a state",
+ "Dalla lettura al periodo": "From the reading to the period"
 }

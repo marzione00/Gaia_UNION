@@ -1,0 +1,297 @@
+unit: algoritmo-di-shor-2
+titolo: Il periodo in uno stato ¦ The period in a state
+sottotitolo: Due registri, una lettura che lascia un pettine, e la trasformata che lo ascolta ¦ Two registers, a reading that leaves a comb, and the transform that listens to it
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una successione troppo lunga da scrivere ¦ A sequence too long to write
+Per scomporre un numero di seicento cifre [basta conoscere il periodo](unit:algoritmo-di-shor-1) delle potenze di una base. Il periodo può avere quasi seicento cifre anche lui: nessuna memoria potrebbe contenere l'elenco delle potenze, e nessuna vita basterebbe a scorrerlo. Come si trova la distanza fra due ripetizioni senza vederne nemmeno una?
+@ To factor a number of six hundred digits [it is enough to know the period](unit:algoritmo-di-shor-1) of the powers of a base. The period may have almost six hundred digits too: no memory could contain the list of the powers, and no lifetime would be enough to go through it. How is the distance between two repetitions found without seeing even one?
+:::
+Un registro di qualche migliaio di qubit può tenere tutte le potenze insieme, come termini di un solo stato. Leggerle una per una è impossibile, e per fortuna inutile. Serve soltanto il ritmo, che è una proprietà dell'insieme, e la trasformata di Fourier lo porta in superficie.
+@ A register of a few thousand qubits can hold all the powers together, as terms of a single state. Reading them one by one is impossible, and luckily useless. We only need the rhythm, which is a property of the whole, and the Fourier transform brings it to the surface.
+
+# idea
+::: idea La lampada stroboscopica ¦ The strobe light
+Una ruota gira nel buio, e una lampada manda un lampo ogni volta che una certa tacca passa in alto. Dai lampi non sai quale tacca sia stata scelta, né quando la ruota è partita. Sai che arrivano a intervalli uguali, e l'intervallo è la durata di un giro.
+@ A wheel turns in the dark, and a lamp flashes every time a certain notch passes at the top. From the flashes you do not know which notch was chosen, nor when the wheel started. You know that they come at equal intervals, and the interval is the duration of a turn.
+:::
+Leggere il secondo registro equivale a scegliere una tacca: restano soltanto gli esponenti $x$ per cui $a^x$ ha quel valore, e distano fra loro di un periodo esatto. Quale tacca sia uscita non conta.
+@ Reading the second register amounts to choosing a notch: only the exponents $x$ for which $a^x$ has that value are left, and they are exactly one period apart. Which notch came out does not matter.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I lampi arrivano uno dopo l'altro, e basta aspettarne due. Gli esponenti sono termini di uno stato, e una lettura ne dà uno solo.
+@ The flashes come one after the other, and it is enough to wait for two. The exponents are terms of a state, and a reading gives only one.
+- La lampada è stata puntata da qualcuno. Qui la tacca la sceglie il caso, e a ogni esecuzione è diversa.
+@ The lamp was aimed by someone. Here the notch is chosen by chance, and is different at every run.
+
+# esperimento
+Nel laboratorio $n=21$ e la base è $2$, con periodo $6$. In alto ci sono gli esponenti rimasti dopo aver letto il secondo registro, in basso le probabilità di leggere il primo dopo la trasformata.
+@ In the laboratory $n=21$ and the base is $2$, with period $6$. At the top there are the exponents left after reading the second register, at the bottom the probabilities of reading the first after the transform.
+::: previsione Cambia la tacca ¦ The notch changes
+Ripeti la lettura del secondo registro, ed esce un valore diverso. Che cosa cambia nel disegno in basso?
+@ You repeat the reading of the second register, and a different value comes out. What changes in the drawing below?
+( ) I picchi si spostano di quanto si è spostato il pettine.
+@ The peaks move by as much as the comb has moved.
+( ) Cambia il numero dei picchi.
+@ The number of peaks changes.
+(x) Quasi nulla: i picchi restano nello stesso posto.
+@ Almost nothing: the peaks stay in the same place.
+( ) I picchi si scambiano fra loro.
+@ The peaks swap with one another.
+>>> esito
+Lo spostamento del pettine diventa una fase, e le probabilità la ignorano. Può cambiare di uno il numero dei denti, e con esso l'altezza dei picchi, di pochissimo. Per questo le letture di esecuzioni diverse si possono mettere insieme.
+@ The shift of the comb becomes a phase, and probabilities ignore it. The number of teeth may change by one, and with it the height of the peaks, very slightly. This is why the readings of different runs can be put together.
+:::
+::: laboratorio periodo
+{"vista":"pettine","n":21,"base":2,"qubit":7,"seme":1}
+---
+Leggi più volte il secondo registro e segui il pettine. Poi trasforma e leggi il primo: quali valori escono, e a quali multipli di $\tfrac{128}6$ sono vicini? Aumenta i qubit fino a $9$: i picchi si stringono? La loro probabilità totale cresce?
+@ Read the second register several times and follow the comb. Then transform and read the first: which values come out, and to which multiples of $\tfrac{128}6$ are they close? Increase the qubits to $9$: do the peaks get narrower? Does their total probability grow?
+:::
+Il numero dei picchi è il periodo. Non si possono contare, perché ogni esecuzione ne mostra uno solo; la posizione di quell'uno, però, è già un indizio preciso.
+@ The number of peaks is the period. They cannot be counted, because each run shows only one; the position of that one, however, is already a precise clue.
+
+# formalismo
+Servono due registri. Il primo ha $t$ qubit e contiene l'esponente $x$, da $0$ a $Q-1$ con $Q=2^t$. Il secondo contiene il resto $a^x\bmod n$, e gli bastano i bit di $n$.
+@ Two registers are needed. The first has $t$ qubits and contains the exponent $x$, from $0$ to $Q-1$ with $Q=2^t$. The second contains the remainder $a^x\bmod n$, and the bits of $n$ are enough for it.
+::: lettura I tre tempi del circuito ¦ The three times of the circuit
+{{fig:dueregistri}}
+---
+$$\begin{aligned}\parte{h}{\ket0\ket0}&\to\frac1{\sqrt Q}\sum_x\ket x\parte{u}{\ket{a^x\bmod n}}\\&\to\sqrt{\frac rQ}\sum_j\ket{x_0+jr}\,\parte{s}{\ket{a^{x_0}}}\;\parte{q}{\xrightarrow{\ \mathrm{QFT}\ }}\;\text{⟦picchi vicino a¦peaks near⟧ }k\tfrac Qr\end{aligned}$$
+[h] $\ket0\ket0$ : una $H$ su ogni qubit del primo registro mette tutti gli esponenti
+@ an $H$ on each qubit of the first register puts in all the exponents
+[u] $\ket{a^x\bmod n}$ : l'elevamento a potenza, la parte lunga del circuito
+@ the raising to a power, the long part of the circuit
+[s] $\ket{a^{x_0}}$ : una lettura del secondo registro lascia un pettine di passo $r$
+@ a reading of the second register leaves a comb of step $r$
+[q] $\mathrm{QFT}$ : il pettine diventa picchi, a distanza $\tfrac Qr$
+@ the comb becomes peaks, at distance $\tfrac Qr$
+:::
+**Elevare a potenza in modo reversibile.** Scrivendo $x$ in base due, $a^x$ è un prodotto:
+@ **Raising to a power reversibly.** Writing $x$ in base two, $a^x$ is a product:
+= $$a^x=\prod_{k=0}^{t-1}\bigl(a^{2^k}\bigr)^{x_k}.$$
+Il qubit $k$ del primo registro comanda una moltiplicazione per il numero $a^{2^k}\bmod n$. Questi $t$ numeri si calcolano prima, su un calcolatore ordinario, elevando ogni volta al quadrato il precedente. La macchina quantistica esegue quindi $t$ moltiplicazioni controllate, ciascuna per una costante nota.
+@ Qubit $k$ of the first register commands a multiplication by the number $a^{2^k}\bmod n$. These $t$ numbers are computed beforehand, on an ordinary computer, squaring the previous one each time. The quantum machine thus performs $t$ controlled multiplications, each by a known constant.
+::: legge Il cuore dell'algoritmo di Shor ¦ The heart of Shor's algorithm
+Con $Q\ge n^2$ una lettura del primo registro è, con probabilità almeno del $40\%$, l'intero più vicino a $k\tfrac Qr$ per qualche $k$ fra $0$ e $r-1$, tutti ugualmente probabili o quasi. Le porte crescono come il cubo del numero di bit di $n$, con l'aritmetica elementare.
+@ With $Q\ge n^2$ a reading of the first register is, with probability at least $40\%$, the integer nearest to $k\tfrac Qr$ for some $k$ between $0$ and $r-1$, all equally likely or almost. The gates grow as the cube of the number of bits of $n$, with elementary arithmetic.
+:::
+**Lo stesso circuito, visto come stima di fase.** Sia $U$ la moltiplicazione per $a$: $U\ket y=\ket{ay\bmod n}$. Applicandola $r$ volte si torna alla partenza, quindi le sue fasi sono multipli di $\tfrac1r$. Il primo registro comanda le potenze $U^{2^k}$: è la [stima di fase](unit:stima-di-fase-2) di $U$, e la lettura dà una fase $\tfrac kr$. Il secondo registro parte da $\ket1$, che contiene tutti gli stati propri con lo stesso peso.
+@ **The same circuit, seen as phase estimation.** Let $U$ be the multiplication by $a$: $U\ket y=\ket{ay\bmod n}$. Applying it $r$ times we return to the start, so its phases are multiples of $\tfrac1r$. The first register commands the powers $U^{2^k}$: it is the [phase estimation](unit:stima-di-fase-2) of $U$, and the reading gives a phase $\tfrac kr$. The second register starts from $\ket1$, which contains all the eigenstates with the same weight.
+In questa veste si vede da dove viene la velocità: le potenze $U^{2^k}$ costano tutte uguale, perché il calcolatore ordinario ha già preparato le costanti.
+@ In this guise one sees where the speed comes from: the powers $U^{2^k}$ all cost the same, because the ordinary computer has already prepared the constants.
+::: approfondimento La lettura che si può omettere ¦ The reading that can be omitted
+La lettura del secondo registro aiuta a ragionare e il circuito ne può fare a meno. Se nessuno lo legge, il primo registro si trova in una miscela di pettini con inizi diversi, e ognuno dà gli stessi picchi. La statistica finale è identica. Anche il primo registro si può ridurre: leggendo le cifre una alla volta, come nella [stima con un controllo solo](unit:stima-di-fase-2), i suoi $t$ qubit diventano uno, riusato $t$ volte. Il conto dei qubit è allora dominato dal secondo registro e dallo spazio per moltiplicare.
+@ The reading of the second register helps to reason, and the circuit can do without it. If nobody reads it, the first register is in a mixture of combs with different starts, and each gives the same peaks. The final statistics are identical. The first register can be reduced too: reading the digits one at a time, as in the [estimation with a single control](unit:stima-di-fase-2), its $t$ qubits become one, reused $t$ times. The count of the qubits is then dominated by the second register and by the space for multiplying.
+:::
+
+# dimostrazione
+**Che cosa resta dopo la lettura.** Lo stato è $\tfrac1{\sqrt Q}\sum_x\ket x\ket{a^x}$. Se il secondo registro dà il valore $w$, restano gli $x$ con $a^x\equiv w$. Dentro un periodo le potenze sono tutte diverse, quindi c'è un solo $x_0<r$, e gli altri sono $x_0+jr$. $\square$
+@ **What is left after the reading.** The state is $\tfrac1{\sqrt Q}\sum_x\ket x\ket{a^x}$. If the second register gives the value $w$, the $x$ with $a^x\equiv w$ are left. Within a period the powers are all different, so there is a single $x_0<r$, and the others are $x_0+jr$. $\square$
+**Gli stati propri della moltiplicazione.** Per $k=0,\dots,r-1$ poniamo
+@ **The eigenstates of the multiplication.** For $k=0,\dots,r-1$ we set
+= $$\ket{u_k}=\frac1{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i\,kj/r}\ket{a^j\bmod n}.$$
+$U$ porta $\ket{a^j}$ in $\ket{a^{j+1}}$. Rinominando l'indice si raccoglie un fattore: $U\ket{u_k}=e^{2\pi i\,k/r}\ket{u_k}$. Il termine $j=r$ coincide con $j=0$, perché $a^r\equiv1$ e la fase ha fatto $k$ giri interi. $\square$
+@ $U$ takes $\ket{a^j}$ to $\ket{a^{j+1}}$. Renaming the index we collect a factor: $U\ket{u_k}=e^{2\pi i\,k/r}\ket{u_k}$. The term $j=r$ coincides with $j=0$, because $a^r\equiv1$ and the phase has made $k$ whole turns. $\square$
+**La partenza giusta.** Sommando, $\tfrac1{\sqrt r}\sum_k\ket{u_k}=\tfrac1r\sum_j\Bigl(\sum_ke^{-2\pi i\,kj/r}\Bigr)\ket{a^j}$. La somma fra parentesi vale $r$ per $j=0$ e zero per gli altri: resta $\ket{a^0}=\ket1$. Il secondo registro in $\ket1$ è quindi una somma di tutti gli stati propri con peso $\tfrac1r$. $\square$
+@ **The right start.** Adding, $\tfrac1{\sqrt r}\sum_k\ket{u_k}=\tfrac1r\sum_j\Bigl(\sum_ke^{-2\pi i\,kj/r}\Bigr)\ket{a^j}$. The sum in brackets is $r$ for $j=0$ and zero for the others: $\ket{a^0}=\ket1$ is left. The second register in $\ket1$ is therefore a sum of all the eigenstates with weight $\tfrac1r$. $\square$
+
+# esempi
+::: esempio Quindici, dall'inizio alla fine ¦ Fifteen, from beginning to end
+$n=15$, $a=7$, otto qubit nel primo registro. Il secondo registro dà $4$. Che cosa resta, e che cosa si può leggere?
+@ $n=15$, $a=7$, eight qubits in the first register. The second register gives $4$. What is left, and what can be read?
+**Il pettine.** Le potenze di $7$ sono $1,7,4,13,1,\dots$: il valore $4$ esce per $x=2,6,10,\dots,254$, cioè $64$ esponenti.
+@ **The comb.** The powers of $7$ are $1,7,4,13,1,\dots$: the value $4$ comes out for $x=2,6,10,\dots,254$, that is $64$ exponents.
+**I picchi.** $\tfrac{256}4=64$: si legge $0$, $64$, $128$ o $192$, ognuno con probabilità $\tfrac14$.
+@ **The peaks.** $\tfrac{256}4=64$: we read $0$, $64$, $128$ or $192$, each with probability $\tfrac14$.
+**La lettura.** $\tfrac{64}{256}=\tfrac14$ e $\tfrac{192}{256}=\tfrac34$ danno $r=4$. Con $128$ si ha $\tfrac12$, e con $0$ nulla: metà delle esecuzioni basta.
+@ **The reading.** $\tfrac{64}{256}=\tfrac14$ and $\tfrac{192}{256}=\tfrac34$ give $r=4$. With $128$ we have $\tfrac12$, and with $0$ nothing: half of the runs are enough.
+:::
+::: esempio Le costanti da preparare ¦ The constants to prepare
+Per $n=21$, $a=2$ e nove qubit di controllo, scrivi i numeri $a^{2^k}\bmod21$.
+@ For $n=21$, $a=2$ and nine control qubits, write the numbers $a^{2^k}\bmod21$.
+**I primi.** $2$, $4$, $16$, poi $16^2=256\equiv4$.
+@ **The first.** $2$, $4$, $16$, then $16^2=256\equiv4$.
+**Gli altri.** $4^2=16$, $16^2\equiv4$, e così via: $2,4,16,4,16,4,16,4,16$.
+@ **The others.** $4^2=16$, $16^2\equiv4$, and so on: $2,4,16,4,16,4,16,4,16$.
+**La lettura.** Otto elevamenti al quadrato, a mano. Per una chiave di $2048$ bit sono qualche migliaio, e un telefono li fa in un istante.
+@ **The reading.** Eight squarings, by hand. For a key of $2048$ bits they are a few thousand, and a phone does them in an instant.
+:::
+::: esempio Quanti qubit, secondo il manuale ¦ How many qubits, by the book
+Una chiave ha $2048$ bit. Quanti qubit servono con la ricetta di questa lezione?
+@ A key has $2048$ bits. How many qubits are needed with the recipe of this lesson?
+**Il primo registro.** $Q\ge n^2$ chiede $4096$ qubit.
+@ **The first register.** $Q\ge n^2$ asks for $4096$ qubits.
+**Il secondo.** $2048$, più altrettanti o poco più per moltiplicare in modo reversibile.
+@ **The second.** $2048$, plus as many or a few more to multiply reversibly.
+**La lettura.** Circa ottomila, di cui metà si risparmia con un controllo riusato. Sono qubit **perfetti**: ciascuno richiede centinaia o migliaia di qubit reali, come si vedrà nella [quarta lezione](unit:algoritmo-di-shor-4).
+@ **The reading.** About eight thousand, half of which are saved with a reused control. They are **perfect** qubits: each requires hundreds or thousands of real qubits, as we shall see in the [fourth lesson](unit:algoritmo-di-shor-4).
+:::
+```qiskit Il circuito intero per quindici ¦ The whole circuit for fifteen
+from fractions import Fraction
+from math import gcd
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import QFTGate
+from qiskit.quantum_info import Statevector
+
+T = 6                                      # ⟦qubit dell'esponente: 0..5; il resto sta in 6..9¦qubits of the exponent: 0..5; the remainder is in 6..9⟧
+R = [T, T + 1, T + 2, T + 3]
+
+def ⟦per_due¦times_two⟧(qc, c):
+    ⟦"""Raddoppiare modulo 15 fa scorrere i quattro bit di un posto."""¦"""Doubling modulo 15 shifts the four bits by one place."""⟧
+    for a, b in ((2, 3), (1, 2), (0, 1)):
+        qc.cswap(c, R[a], R[b])
+
+def ⟦per_quattro¦times_four⟧(qc, c):
+    for a, b in ((0, 2), (1, 3)):
+        qc.cswap(c, R[a], R[b])
+
+qc = QuantumCircuit(T + 4)
+qc.h(range(T))
+qc.x(R[0])                                 # ⟦il secondo registro parte da 1¦the second register starts from 1⟧
+⟦per_due¦times_two⟧(qc, 0)                             # 2^1 = 2
+⟦per_quattro¦times_four⟧(qc, 1)                         # ⟦2^2 = 4; da 2^4 in poi si moltiplica per 1¦2^2 = 4; from 2^4 on we multiply by 1⟧
+qc.append(QFTGate(T).inverse(), range(T))
+
+p = Statevector(qc).probabilities(range(T))
+for y, v in enumerate(p):
+    if v > 1e-9:
+        f = Fraction(y, 2**T)
+        r = f.denominator
+        b = pow(2, r // 2, 15)
+        ⟦esito¦outcome⟧ = f"{gcd(b - 1, 15)} x {gcd(b + 1, 15)}" if pow(2, r, 15) == 1 else "⟦si riprova¦try again⟧"
+        print(f"⟦lettura¦reading⟧ {y:2}  ⟦probabilità¦probability⟧ {v:.3f}  {y}/{2**T} = {f}  r = {r}: {⟦esito¦outcome⟧}")
+print("⟦porte a tre qubit:¦three-qubit gates:⟧", qc.count_ops()["cswap"])
+>>> uscita
+⟦lettura  0  probabilità 0.250  0/64 = 0  r = 1: si riprova¦reading  0  probability 0.250  0/64 = 0  r = 1: try again⟧
+⟦lettura 16  probabilità 0.250  16/64 = 1/4  r = 4: 3 x 5¦reading 16  probability 0.250  16/64 = 1/4  r = 4: 3 x 5⟧
+⟦lettura 32  probabilità 0.250  32/64 = 1/2  r = 2: si riprova¦reading 32  probability 0.250  32/64 = 1/2  r = 2: try again⟧
+⟦lettura 48  probabilità 0.250  48/64 = 3/4  r = 4: 3 x 5¦reading 48  probability 0.250  48/64 = 3/4  r = 4: 3 x 5⟧
+⟦porte a tre qubit: 5¦three-qubit gates: 5⟧
+```
+Con $15$ il circuito si riduce a cinque scambi controllati, perché le potenze di $2$ tornano subito a $1$. Per numeri veri nessuna moltiplicazione si semplifica così, e una dimostrazione su $15$ dice poco su ciò che viene dopo.
+@ With $15$ the circuit reduces to five controlled swaps, because the powers of $2$ return to $1$ at once. For real numbers no multiplication simplifies like this, and a demonstration on $15$ says little about what comes next.
+
+# errori
+::: errore Leggere il primo registro subito ¦ Reading the first register at once
+Dopo l'elevamento a potenza si leggerebbe un esponente a caso e la sua potenza. È ciò che si ottiene con un dado e una calcolatrice.
+@ After the raising to a power we would read a random exponent and its power. It is what one gets with a die and a calculator.
+:::
+::: errore Lasciare tracce nei qubit di servizio ¦ Leaving traces in the service qubits
+Le moltiplicazioni usano qubit in più per i riporti. Se alla fine contengono qualcosa che dipende da $x$, gli esponenti smettono di interferire e il pettine non si vede. Vanno [disfatti](unit:porte-a-piu-qubit-3) dopo ogni moltiplicazione.
+@ Multiplications use extra qubits for the carries. If at the end they contain something that depends on $x$, the exponents stop interfering and the comb is not seen. They must be [undone](unit:porte-a-piu-qubit-3) after each multiplication.
+:::
+::: errore Partire con il secondo registro a zero ¦ Starting with the second register at zero
+Per la moltiplicazione lo zero è un punto morto: $a\cdot0=0$, e nessuna potenza compare. Il registro parte da $1$, cioè da $a^0$.
+@ For multiplication zero is a dead point: $a\cdot0=0$, and no power appears. The register starts from $1$, that is from $a^0$.
+:::
+
+# esercizi
+::: esercizio Un altro valore ¦ Another value [base]
+Nel caso $n=15$, $a=7$ il secondo registro dà $13$. Quali esponenti restano? Cambiano le letture possibili alla fine?
+@ In the case $n=15$, $a=7$ the second register gives $13$. Which exponents are left? Do the possible final readings change?
+>>> soluzione
+**Gli esponenti.** $7^3\equiv13$: restano $3,7,11,\dots,255$.
+@ **The exponents.** $7^3\equiv13$: $3,7,11,\dots,255$ are left.
+---
+**Le letture.** Ancora $0,64,128,192$ con probabilità $\tfrac14$. L'inizio $3$ è finito nelle fasi.
+@ **The readings.** Still $0,64,128,192$ with probability $\tfrac14$. The start $3$ has ended up in the phases.
+:::
+::: esercizio Quanti denti ¦ How many teeth [base]
+Con $n=21$, $a=2$ e $Q=512$ il secondo registro dà $8$. Quanti esponenti restano? Vicino a quali letture sono i picchi?
+@ With $n=21$, $a=2$ and $Q=512$ the second register gives $8$. How many exponents are left? Near which readings are the peaks?
+>>> soluzione
+**I denti.** $2^3=8$: $x=3,9,15,\dots,507$, cioè $85$ esponenti.
+@ **The teeth.** $2^3=8$: $x=3,9,15,\dots,507$, that is $85$ exponents.
+---
+**I picchi.** $\tfrac{512}6\approx85{,}33$: $0$, $85$, $171$, $256$, $341$, $427$.
+@ **The peaks.** $\tfrac{512}6\approx85.33$: $0$, $85$, $171$, $256$, $341$, $427$.
+:::
+::: esercizio Contare le moltiplicazioni ¦ Counting the multiplications [medio]
+Un numero ha $b$ bit. Il primo registro ne ha $2b$, e una moltiplicazione modulare controllata costa circa $c\,b^2$ porte. Quante porte in tutto? Di quanto cresce il lavoro raddoppiando i bit?
+@ A number has $b$ bits. The first register has $2b$, and a controlled modular multiplication costs about $c\,b^2$ gates. How many gates in all? By how much does the work grow when the bits are doubled?
+>>> soluzione
+**Il totale.** $2b$ moltiplicazioni da $c\,b^2$: $2c\,b^3$. La trasformata, con circa $\tfrac{(2b)^2}2$ porte, è trascurabile.
+@ **The total.** $2b$ multiplications of $c\,b^2$: $2c\,b^3$. The transform, with about $\tfrac{(2b)^2}2$ gates, is negligible.
+---
+**Il doppio dei bit.** Otto volte. Con il migliore metodo ordinario conosciuto, passare da $1024$ a $2048$ bit moltiplica il lavoro per circa un miliardo.
+@ **Twice the bits.** Eight times. With the best known ordinary method, going from $1024$ to $2048$ bits multiplies the work by about a billion.
+:::
+::: esercizio Metà periodo dentro lo stato ¦ Half a period inside the state [medio]
+Il periodo è pari. Dopo aver letto il secondo registro applichi al primo una sola $H$, sul qubit meno significativo, e lo leggi. Che cosa impari? Perché non basta?
+@ The period is even. After reading the second register you apply to the first a single $H$, on the least significant qubit, and read it. What do you learn? Why is it not enough?
+>>> soluzione
+**Lo stato.** Con $r$ pari gli esponenti $x_0+jr$ hanno tutti la stessa parità: il qubit $0$ è in $\ket0$ oppure in $\ket1$, separato dagli altri.
+@ **The state.** With $r$ even the exponents $x_0+jr$ all have the same parity: qubit $0$ is in $\ket0$ or in $\ket1$, separate from the others.
+---
+**La lettura.** Dopo la $H$ esce $0$ o $1$ alla pari, sempre. Senza la $H$ esce la parità di $x_0$, che è a caso.
+@ **The reading.** After the $H$ $0$ or $1$ comes out evenly, always. Without the $H$ the parity of $x_0$ comes out, which is random.
+---
+**La lezione.** Il periodo riguarda i rapporti fra tutti i termini. Serve una trasformazione che coinvolga l'intero registro.
+@ **The lesson.** The period concerns the relations among all the terms. A transformation involving the whole register is needed.
+:::
+::: esercizio La moltiplicazione è una porta ¦ Multiplication is a gate [avanzato]
+Dimostra che $\ket y\to\ket{ay\bmod n}$ è una trasformazione permessa se $a$ non ha fattori in comune con $n$, e che non lo è altrimenti. Che cosa si fa con le configurazioni $y\ge n$?
+@ Prove that $\ket y\to\ket{ay\bmod n}$ is an allowed transformation if $a$ has no factors in common with $n$, and that it is not otherwise. What is done with the configurations $y\ge n$?
+>>> soluzione
+**Con $a$ invertibile.** Se $ay\equiv az$, moltiplicando per $a^{-1}$ si ha $y\equiv z$: la funzione scambia fra loro i resti senza sovrapporli. È una permutazione delle configurazioni, quindi unitaria.
+@ **With $a$ invertible.** If $ay\equiv az$, multiplying by $a^{-1}$ we have $y\equiv z$: the function swaps the remainders with one another without overlapping. It is a permutation of the configurations, hence unitary.
+---
+**Con un fattore comune $d$.** $a\cdot\tfrac nd\equiv0=a\cdot0$: due configurazioni diverse finirebbero nella stessa, e l'informazione andrebbe perduta.
+@ **With a common factor $d$.** $a\cdot\tfrac nd\equiv0=a\cdot0$: two different configurations would end up in the same one, and information would be lost.
+---
+**Le altre.** Si lasciano ferme: $\ket y\to\ket y$ per $y\ge n$. La permutazione resta una permutazione, e quei casi non compaiono mai partendo da $1$. $\square$
+@ **The others.** They are left still: $\ket y\to\ket y$ for $y\ge n$. The permutation stays a permutation, and those cases never appear starting from $1$. $\square$
+:::
+
+# domande
+::: domanda Il ruolo della lettura intermedia ¦ The role of the intermediate reading
+Dopo l'elevamento a potenza si legge il secondo registro. Che cosa si ottiene?
+@ After the raising to a power the second register is read. What is obtained?
+(x) Un primo registro con esponenti equidistanti, a distanza $r$. | Sono quelli che danno la stessa potenza.
+@ A first register with equally spaced exponents, at distance $r$. | They are those that give the same power.
+( ) Il periodo. | Si ottiene una potenza a caso, che da sola dice poco.
+@ The period. | We get a random power, which alone says little.
+( ) L'esponente corrispondente a quella potenza. | Ne restano molti, tutti insieme.
+@ The exponent corresponding to that power. | Many are left, all together.
+:::
+::: domanda Da dove viene la velocità ¦ Where the speed comes from
+Un registro di $4096$ controlli comanda potenze fino a $a^{2^{4095}}$. Perché il circuito non è infinitamente lungo?
+@ A register of $4096$ controls commands powers up to $a^{2^{4095}}$. Why is the circuit not endlessly long?
+( ) Perché la macchina esegue tutte le potenze insieme. | Le moltiplicazioni sono $4096$, una dopo l'altra.
+@ Because the machine runs all the powers together. | The multiplications are $4096$, one after the other.
+( ) Perché le potenze alte sono sempre $1$. | Accade per $15$, e per numeri grandi quasi mai.
+@ Because the high powers are always $1$. | It happens for $15$, and for large numbers almost never.
+(x) Perché ogni potenza è una sola moltiplicazione per una costante calcolata prima. | I quadrati ripetuti la trovano su un calcolatore ordinario.
+@ Because each power is a single multiplication by a constant computed beforehand. | Repeated squaring finds it on an ordinary computer.
+:::
+::: domanda Due esecuzioni diverse ¦ Two different runs
+In due esecuzioni il secondo registro dà valori diversi, e il primo dà $85$ e $341$. Si possono usare insieme?
+@ In two runs the second register gives different values, and the first gives $85$ and $341$. Can they be used together?
+(x) Sì: entrambe sono vicine a multipli di $\tfrac Qr$. | La posizione dei picchi dipende soltanto dal periodo.
+@ Yes: both are close to multiples of $\tfrac Qr$. | The position of the peaks depends only on the period.
+( ) No: i pettini erano diversi. | Il passo era lo stesso, e la partenza sparisce dalle probabilità.
+@ No: the combs were different. | The step was the same, and the start disappears from the probabilities.
+( ) Soltanto se i due valori del secondo registro coincidono. | Accadrebbe una volta su $r$, e per numeri grandi mai.
+@ Only if the two values of the second register coincide. | It would happen once in $r$, and for large numbers never.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il primo registro tiene tutti gli esponenti, il secondo le potenze modulo $n$.
+@ The first register holds all the exponents, the second the powers modulo $n$.
+- Leggere il secondo lascia un pettine di passo $r$; la trasformata lo cambia in picchi vicini a $k\tfrac Qr$.
+@ Reading the second leaves a comb of step $r$; the transform changes it into peaks near $k\tfrac Qr$.
+- È la stima di fase della moltiplicazione per $a$, che ha fasi $\tfrac kr$.
+@ It is the phase estimation of the multiplication by $a$, which has phases $\tfrac kr$.
+- La velocità viene dalle costanti $a^{2^k}$, calcolate prima: le porte crescono come il cubo dei bit.
+@ The speed comes from the constants $a^{2^k}$, computed beforehand: the gates grow as the cube of the bits.
+:::
+**Prima di questa lezione**: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1); [Cifre binarie di una fase](unit:stima-di-fase-2).
+@ **Before this lesson**: [Factoring by looking for a period](unit:algoritmo-di-shor-1); [Binary digits of a phase](unit:stima-di-fase-2).
+**Dopo questa lezione**: [Dalla lettura al periodo](unit:algoritmo-di-shor-3).
+@ **After this lesson**: [From the reading to the period](unit:algoritmo-di-shor-3).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.4, 3.7 e 3.8; S. Beauregard, «Circuit for Shor's algorithm using 2n+3 qubits», 2003.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.4, 3.7 and 3.8; S. Beauregard, “Circuit for Shor's algorithm using 2n+3 qubits”, 2003.

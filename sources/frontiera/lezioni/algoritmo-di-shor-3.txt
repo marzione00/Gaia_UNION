@@ -1,0 +1,320 @@
+unit: algoritmo-di-shor-3
+titolo: Dalla lettura al periodo ¦ From the reading to the period
+sottotitolo: Le frazioni continue riconoscono un denominatore nascosto, e l'algoritmo si chiude ¦ Continued fractions recognise a hidden denominator, and the algorithm is complete
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un numero e nient'altro ¦ A number and nothing else
+La macchina quantistica ha lavorato su $n=21$ con nove qubit di controllo, e ha dato una lettura: $427$. Il periodo che cerchi è scritto lì dentro. Dove?
+@ The quantum machine has worked on $n=21$ with nine control qubits, and has given one reading: $427$. The period you are looking for is written in there. Where?
+:::
+[Sappiamo](unit:algoritmo-di-shor-2) che $427$ è vicino a un multiplo di $\tfrac{512}r$, cioè che $\tfrac{427}{512}$ è vicino a una frazione $\tfrac kr$ con un denominatore piccolo. Il denominatore è il periodo, il numeratore è uscito a caso. Bisogna dunque risolvere un problema antico: data una frazione con numeri grandi, trovare quella semplice che le sta accanto.
+@ [We know](unit:algoritmo-di-shor-2) that $427$ is close to a multiple of $\tfrac{512}r$, that is that $\tfrac{427}{512}$ is close to a fraction $\tfrac kr$ with a small denominator. The denominator is the period, the numerator came out at random. We must therefore solve an ancient problem: given a fraction with large numbers, find the simple one next to it.
+Lo strumento ha più di tre secoli, si chiama frazione continua, ed è del tutto ordinario. Sono le stesse divisioni dell'algoritmo di Euclide.
+@ The tool is more than three centuries old, is called a continued fraction, and is entirely ordinary. It consists of the same divisions as Euclid's algorithm.
+
+# idea
+::: idea Gli ingranaggi dell'orologiaio ¦ The clockmaker's gears
+Un orologiaio deve costruire due ruote che girino nel rapporto $\tfrac{427}{512}$. Nessuno taglia ruote con $512$ denti. Cerca allora due numeri piccoli con un rapporto quasi uguale, e trova $\tfrac56$: l'errore è meno di uno su mille. Nel Seicento Christiaan Huygens progettò così il suo planetario, con le frazioni continue.
+@ A clockmaker must build two wheels that turn in the ratio $\tfrac{427}{512}$. Nobody cuts wheels with $512$ teeth. He then looks for two small numbers with an almost equal ratio, and finds $\tfrac56$: the error is less than one in a thousand. In the seventeenth century Christiaan Huygens designed his planetarium this way, with continued fractions.
+:::
+Per l'orologiaio $\tfrac56$ è un compromesso. Per noi è la verità, e $\tfrac{427}{512}$ è la sua approssimazione, costretta dal numero finito di qubit.
+@ For the clockmaker $\tfrac56$ is a compromise. For us it is the truth, and $\tfrac{427}{512}$ is its approximation, forced by the finite number of qubits.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'orologiaio può scegliere fra molte frazioni, secondo la precisione che vuole. Qui il denominatore deve essere minore di $n$, e con un registro abbastanza lungo la frazione buona è una sola.
+@ The clockmaker can choose among many fractions, according to the precision wanted. Here the denominator must be smaller than $n$, and with a long enough register the good fraction is only one.
+- Nessuna ruota nasconde qualcosa. Se il numeratore $k$ ha un fattore in comune con $r$, la frazione si semplifica e mostra soltanto un divisore del periodo.
+@ No wheel hides anything. If the numerator $k$ has a factor in common with $r$, the fraction simplifies and shows only a divisor of the period.
+
+# esperimento
+Nel laboratorio si sceglie la lettura $y$. La tabella mostra le frazioni che si ottengono fermando le divisioni a ogni riga, e quella scelta è l'ultima con denominatore minore di $21$.
+@ In the laboratory the reading $y$ is chosen. The table shows the fractions obtained by stopping the divisions at each row, and the one chosen is the last with denominator smaller than $21$.
+::: previsione La lettura centosettantuno ¦ The reading one hundred and seventy-one
+Esce $y=171$. $\tfrac{171}{512}\approx0{,}334$. Che cosa propone il metodo?
+@ $y=171$ comes out. $\tfrac{171}{512}\approx0.334$. What does the method propose?
+( ) Il periodo $6$.
+@ The period $6$.
+(x) Il denominatore $3$, che è un divisore del periodo.
+@ The denominator $3$, which is a divisor of the period.
+( ) Nulla: la lettura è troppo lontana.
+@ Nothing: the reading is too far away.
+( ) Il denominatore $512$.
+@ The denominator $512$.
+>>> esito
+$\tfrac{171}{512}$ è vicina a $\tfrac26$, che si semplifica in $\tfrac13$. Il metodo trova $3$, e $2^3=8$ è diverso da $1$ modulo $21$: il controllo smaschera l'errore. Provando il doppio si ha $2^6\equiv1$, e il periodo è trovato.
+@ $\tfrac{171}{512}$ is close to $\tfrac26$, which simplifies to $\tfrac13$. The method finds $3$, and $2^3=8$ differs from $1$ modulo $21$: the check unmasks the error. Trying the double we have $2^6\equiv1$, and the period is found.
+:::
+::: laboratorio periodo
+{"vista":"frazioni","n":21,"base":2,"qubit":9,"lettura":427,"seme":1}
+---
+Prova le letture vicine a $427$: fino a quale distanza la frazione resta $\tfrac56$? Poi prova $256$ e $0$. Infine estrai alcune letture a sorte: quante danno subito il periodo, quante un suo divisore, quante nulla?
+@ Try the readings close to $427$: up to what distance does the fraction stay $\tfrac56$? Then try $256$ and $0$. Finally draw a few readings at random: how many give the period at once, how many a divisor of it, how many nothing?
+:::
+Nella tabella c'è quasi sempre una riga in cui la parte intera diventa di colpo grande. La frazione della riga precedente è quella buona: un numero grande vuol dire che l'approssimazione era già ottima.
+@ In the table there is almost always a row in which the whole part suddenly becomes large. The fraction of the previous row is the good one: a large number means that the approximation was already excellent.
+
+# formalismo
+Una **frazione continua** si ottiene separando la parte intera e rovesciando il resto, più volte:
+@ A **continued fraction** is obtained by separating the whole part and inverting the rest, several times:
+= $$\frac{427}{512}=0+\cfrac1{1+\cfrac1{5+\cfrac1{42+\cfrac12}}}.$$
+I numeri $0,1,5,42,2$ sono i quozienti delle divisioni di Euclide fra $427$ e $512$. Fermandosi a ogni livello si hanno le **ridotte**: $0$, $1$, $\tfrac56$, $\tfrac{211}{253}$, e infine la frazione di partenza.
+@ The numbers $0,1,5,42,2$ are the quotients of Euclid's divisions between $427$ and $512$. Stopping at each level we have the **convergents**: $0$, $1$, $\tfrac56$, $\tfrac{211}{253}$, and finally the starting fraction.
+::: lettura Le ridotte si avvicinano ¦ The convergents get closer
+{{fig:frazionivicine}}
+---
+$$\frac{p_m}{q_m}=\frac{c_m\,p_{m-1}+p_{m-2}}{c_m\,q_{m-1}+q_{m-2}},\qquad\parte{y}{\frac yQ}:\quad\parte{p}{\frac01,\ \frac11},\ \parte{r}{\frac56},\ \dots$$
+[y] $\tfrac yQ$ : la lettura divisa per il numero dei posti, $\tfrac{427}{512}$
+@ the reading divided by the number of places, $\tfrac{427}{512}$
+[p] $\tfrac01,\tfrac11$ : le prime ridotte, una da una parte e una dall'altra
+@ the first convergents, one on each side
+[r] $\tfrac56$ : l'ultima con denominatore minore di $n$: il candidato
+@ the last with denominator smaller than $n$: the candidate
+[a] $\tfrac j6$ : ⟦le altre frazioni possibili¦the other possible fractions⟧, a distanza $\tfrac16$
+@ at distance $\tfrac16$
+:::
+::: legge Quando la frazione è una ridotta ¦ When the fraction is a convergent
+Se $\Bigl|\dfrac yQ-\dfrac kr\Bigr|<\dfrac1{2r^2}$, allora $\dfrac kr$, ridotta ai minimi termini, è una delle ridotte di $\dfrac yQ$.
+@ If $\Bigl|\dfrac yQ-\dfrac kr\Bigr|<\dfrac1{2r^2}$, then $\dfrac kr$, in lowest terms, is one of the convergents of $\dfrac yQ$.
+:::
+Una lettura vicina a un picco dista da $k\tfrac Qr$ al più mezzo posto, quindi $\tfrac yQ$ dista da $\tfrac kr$ al più $\tfrac1{2Q}$. Con $Q\ge n^2>r^2$ la condizione è soddisfatta: ecco perché il primo registro ha il doppio dei bit di $n$.
+@ A reading close to a peak is at most half a place away from $k\tfrac Qr$, so $\tfrac yQ$ is at most $\tfrac1{2Q}$ away from $\tfrac kr$. With $Q\ge n^2>r^2$ the condition is satisfied: this is why the first register has twice the bits of $n$.
+**Quanto lavoro è.** Per una chiave di $2048$ bit la lettura ha $4096$ bit. Le divisioni sono in media circa $2400$, e un calcolatore ordinario le esegue in pochi millesimi di secondo. Ogni riga si ottiene dalle due precedenti, quindi in memoria bastano pochi numeri.
+@ **How much work it is.** For a key of $2048$ bits the reading has $4096$ bits. The divisions are on average about $2400$, and an ordinary computer runs them in a few thousandths of a second. Each row is obtained from the two previous ones, so a few numbers in memory are enough.
+**Se la frazione si è semplificata.** Il denominatore trovato è $\tfrac r{\operatorname{MCD}(k,r)}$. Tre rimedi, tutti ordinari:
+@ **If the fraction has been simplified.** The denominator found is $\tfrac r{\gcd(k,r)}$. Three remedies, all ordinary:
+- provare i primi multipli del denominatore, controllando ogni volta se $a^{q}\equiv1$;
+@ try the first multiples of the denominator, checking each time whether $a^{q}\equiv1$;
+- fare un'altra lettura, e prendere il minimo comune multiplo dei due denominatori;
+@ make another reading, and take the least common multiple of the two denominators;
+- cambiare base, se il numero è piccolo e il tentativo costa poco.
+@ change base, if the number is small and the attempt costs little.
+::: legge L'algoritmo di Shor, per intero ¦ Shor's algorithm, in full
+Per scomporre $n$, dispari e con almeno due fattori primi diversi: si sceglie $a$ a caso e si controlla $\operatorname{MCD}(a,n)=1$; si eseguono una o più letture quantistiche; le frazioni continue danno $r$; se $r$ è pari e $a^{r/2}\not\equiv-1$, i fattori sono $\operatorname{MCD}(a^{r/2}\pm1,n)$. Altrimenti si ricomincia. In media bastano pochi giri, e il risultato si verifica con una moltiplicazione.
+@ To factor $n$, odd and with at least two different prime factors: choose $a$ at random and check $\gcd(a,n)=1$; make one or more quantum readings; the continued fractions give $r$; if $r$ is even and $a^{r/2}\not\equiv-1$, the factors are $\gcd(a^{r/2}\pm1,n)$. Otherwise start again. On average a few rounds are enough, and the result is verified with a multiplication.
+:::
+::: approfondimento Un caso peggiore molto raro ¦ A very rare worst case
+La probabilità che $k$ non abbia fattori in comune con $r$ è $\tfrac{\varphi(r)}r$, dove $\varphi$ è la funzione di Eulero. Scende molto lentamente al crescere di $r$, come l'inverso di un logaritmo di un logaritmo: anche nel caso peggiore, per numeri di seicento cifre resta sopra uno su quindici. Con due letture il minimo comune multiplo è $r$ con probabilità sempre maggiore di $\tfrac6{\pi^2}\approx61\%$, qualunque sia $r$. Versioni più recenti dell'algoritmo, dovute a Martin Ekerå, ricavano i fattori da una sola esecuzione quasi sempre, con un lavoro ordinario un poco più lungo alla fine.
+@ The probability that $k$ has no factors in common with $r$ is $\tfrac{\varphi(r)}r$, where $\varphi$ is Euler's function. It falls very slowly as $r$ grows, like the inverse of a logarithm of a logarithm: even in the worst case, for numbers of six hundred digits it stays above one in fifteen. With two readings the least common multiple is $r$ with probability always greater than $\tfrac6{\pi^2}\approx61\%$, whatever $r$ is. More recent versions of the algorithm, due to Martin Ekerå, obtain the factors from a single run almost always, with slightly longer ordinary work at the end.
+:::
+
+# dimostrazione
+**Nessuna frazione con denominatore piccolo batte una ridotta.** Sia $x=\tfrac yQ$, con ridotte $\tfrac{p_m}{q_m}$. Prendiamo una frazione $\tfrac pq$ con $q_m\le q<q_{m+1}$. Dimostriamo che $|qx-p|\ge|q_mx-p_m|$. Due ridotte successive soddisfano $p_{m+1}q_m-p_mq_{m+1}=\pm1$, quindi esistono interi $u,v$ con $p=up_m+vp_{m+1}$ e $q=uq_m+vq_{m+1}$. Se $v=0$ la disuguaglianza è ovvia. Se $v\neq0$, da $q<q_{m+1}$ segue che $u$ è diverso da zero e ha segno opposto a $v$. Anche $q_mx-p_m$ e $q_{m+1}x-p_{m+1}$ hanno segni opposti, perché le ridotte si alternano ai due lati di $x$. I due addendi di $qx-p=u(q_mx-p_m)+v(q_{m+1}x-p_{m+1})$ hanno allora lo stesso segno, e la somma è grande almeno quanto il primo.
+@ **No fraction with a small denominator beats a convergent.** Let $x=\tfrac yQ$, with convergents $\tfrac{p_m}{q_m}$. We take a fraction $\tfrac pq$ with $q_m\le q<q_{m+1}$. We prove that $|qx-p|\ge|q_mx-p_m|$. Two successive convergents satisfy $p_{m+1}q_m-p_mq_{m+1}=\pm1$, so there are integers $u,v$ with $p=up_m+vp_{m+1}$ and $q=uq_m+vq_{m+1}$. If $v=0$ the inequality is obvious. If $v\neq0$, from $q<q_{m+1}$ it follows that $u$ is nonzero and has sign opposite to $v$. Also $q_mx-p_m$ and $q_{m+1}x-p_{m+1}$ have opposite signs, because the convergents alternate on the two sides of $x$. The two addends of $qx-p=u(q_mx-p_m)+v(q_{m+1}x-p_{m+1})$ then have the same sign, and the sum is at least as large as the first.
+**La legge.** Sia $\tfrac pq=\tfrac kr$ ai minimi termini, con $\bigl|x-\tfrac pq\bigr|<\tfrac1{2q^2}$, e supponiamo che sia diversa da $\tfrac{p_m}{q_m}$. Allora
+@ **The law.** Let $\tfrac pq=\tfrac kr$ be in lowest terms, with $\bigl|x-\tfrac pq\bigr|<\tfrac1{2q^2}$, and suppose it differs from $\tfrac{p_m}{q_m}$. Then
+= $$\frac1{q\,q_m}\le\Bigl|\frac pq-\frac{p_m}{q_m}\Bigr|\le\Bigl|x-\frac pq\Bigr|+\frac{|q_mx-p_m|}{q_m}<\frac1{2q^2}+\frac1{2q\,q_m}.$$
+Ne segue $\tfrac1{q_m}<\tfrac1q$, cioè $q<q_m$, contro l'ipotesi. $\square$
+@ It follows that $\tfrac1{q_m}<\tfrac1q$, that is $q<q_m$, against the hypothesis. $\square$
+
+# esempi
+::: esempio Le divisioni di 427 su 512 ¦ The divisions of 427 over 512
+Trova le ridotte e il periodo per $n=21$, $a=2$.
+@ Find the convergents and the period for $n=21$, $a=2$.
+**Le divisioni.** $427=0\cdot512+427$; $512=1\cdot427+85$; $427=5\cdot85+2$; $85=42\cdot2+1$; $2=2\cdot1$.
+@ **The divisions.** $427=0\cdot512+427$; $512=1\cdot427+85$; $427=5\cdot85+2$; $85=42\cdot2+1$; $2=2\cdot1$.
+**Le ridotte.** $\tfrac01$, $\tfrac11$, $\tfrac{5\cdot1+0}{5\cdot1+1}=\tfrac56$, $\tfrac{42\cdot5+1}{42\cdot6+1}=\tfrac{211}{253}$.
+@ **The convergents.** $\tfrac01$, $\tfrac11$, $\tfrac{5\cdot1+0}{5\cdot1+1}=\tfrac56$, $\tfrac{42\cdot5+1}{42\cdot6+1}=\tfrac{211}{253}$.
+**Il controllo.** $2^6=64\equiv1$: $r=6$. Poi $2^3=8$, e i fattori sono $\operatorname{MCD}(7,21)=7$ e $\operatorname{MCD}(9,21)=3$.
+@ **The check.** $2^6=64\equiv1$: $r=6$. Then $2^3=8$, and the factors are $\gcd(7,21)=7$ and $\gcd(9,21)=3$.
+:::
+::: esempio Due letture sfortunate ¦ Two unlucky readings
+Sempre con $r=6$ ignoto, escono $171$ e $256$. Che cosa si ricava?
+@ Again with $r=6$ unknown, $171$ and $256$ come out. What is obtained?
+**La prima.** $\tfrac{171}{512}$ ha ridotte $0,\tfrac12,\tfrac13,\dots$: denominatore $3$.
+@ **The first.** $\tfrac{171}{512}$ has convergents $0,\tfrac12,\tfrac13,\dots$: denominator $3$.
+**La seconda.** $\tfrac{256}{512}=\tfrac12$: denominatore $2$.
+@ **The second.** $\tfrac{256}{512}=\tfrac12$: denominator $2$.
+**Insieme.** Il periodo è multiplo di $3$ e di $2$: il più piccolo candidato è $6$, e il controllo lo conferma. Due indizi parziali ne fanno uno completo.
+@ **Together.** The period is a multiple of $3$ and of $2$: the smallest candidate is $6$, and the check confirms it. Two partial clues make a complete one.
+:::
+::: esempio Una lettura per trecentonovantuno ¦ A reading for three hundred and ninety-one
+$n=391$, $a=2$, diciotto controlli, $Q=262\,144$. Esce $y=110\,220$. Quale periodo?
+@ $n=391$, $a=2$, eighteen controls, $Q=262\,144$. $y=110\,220$ comes out. Which period?
+**I quozienti.** $0,2,2,1,1,1,4,92,\dots$: il $92$ dice di fermarsi prima.
+@ **The quotients.** $0,2,2,1,1,1,4,92,\dots$: the $92$ says to stop before it.
+**Le ridotte.** $\tfrac12,\tfrac25,\tfrac37,\tfrac5{12},\tfrac8{19},\tfrac{37}{88}$. Il candidato è $88$.
+@ **The convergents.** $\tfrac12,\tfrac25,\tfrac37,\tfrac5{12},\tfrac8{19},\tfrac{37}{88}$. The candidate is $88$.
+**I fattori.** $2^{88}\equiv1$ e $2^{44}\equiv254$: come [nella prima lezione](unit:algoritmo-di-shor-1), $23$ e $17$.
+@ **The factors.** $2^{88}\equiv1$ and $2^{44}\equiv254$: as [in the first lesson](unit:algoritmo-di-shor-1), $23$ and $17$.
+:::
+```python L'algoritmo intero, con le letture estratte a sorte ¦ The whole algorithm, with the readings drawn at random
+from math import ceil, gcd, lcm, pi, sin
+from random import Random
+
+⟦caso¦rng⟧ = Random(11)
+
+def ⟦lettura¦reading⟧(Q, r):
+    ⟦"""Una lettura del primo registro: la macchina quantistica, sostituita dalla sua legge."""¦"""One reading of the first register: the quantum machine, replaced by its law."""⟧
+    ⟦inizio¦start⟧ = ⟦caso¦rng⟧.randrange(r)
+    m, u = ceil((Q - ⟦inizio¦start⟧) / r), ⟦caso¦rng⟧.random()
+    for y in range(Q):
+        t = pi * (r * y % Q) / Q
+        u -= m / Q if t == 0 else sin(m * t) ** 2 / (m * Q * sin(t) ** 2)
+        if u < 0:
+            return y
+    return Q - 1
+
+def ⟦denominatore¦denominator⟧(y, Q, n):
+    ⟦"""L'ultima ridotta di y/Q con denominatore minore di n."""¦"""The last convergent of y/Q with denominator smaller than n."""⟧
+    a, b, q0, q1 = y, Q, 1, 0
+    while b:
+        c = a // b
+        if c * q1 + q0 >= n:
+            break
+        a, b, q0, q1 = b, a - c * b, q1, c * q1 + q0
+    return q1
+
+def ⟦scomponi¦factor⟧(n):
+    Q, ⟦letture¦readings⟧ = 2 ** (n * n - 1).bit_length(), 0
+    while True:
+        a, r = ⟦caso¦rng⟧.randrange(2, n - 1), 1
+        if gcd(a, n) > 1:
+            continue
+        ⟦vero¦true⟧ = next(k for k in range(1, n) if pow(a, k, n) == 1)       # ⟦serve solo a simulare¦needed only to simulate⟧
+        while pow(a, r, n) != 1:
+            ⟦letture¦readings⟧ += 1
+            r = lcm(r, ⟦denominatore¦denominator⟧(⟦lettura(Q, vero¦reading(Q, true⟧), Q, n))
+            if r > n:                                  # ⟦una lettura lontana ha rovinato il conto¦a distant reading has spoiled the count⟧
+                r = 1
+        b = pow(a, r // 2, n)
+        if r % 2 == 0 and b != n - 1:
+            return ⟦letture, a, r¦readings, a, r⟧, sorted((gcd(b - 1, n), gcd(b + 1, n)))
+
+for n in (15, 21, 35, 77, 91):
+    ⟦prove¦trials⟧ = [⟦scomponi¦factor⟧(n) for _ in range(40)]
+    ⟦letture, a, r, f¦readings, a, r, f⟧ = ⟦prove¦trials⟧[0]
+    ⟦media¦mean⟧ = sum(p[0] for p in ⟦prove¦trials⟧) / 40
+    print(f"n = {n}: a = {a:2}, r = {r:2}, {f[0]} x {f[1]:2}   ⟦letture in media¦readings on average⟧ {⟦media¦mean⟧:.1f}")
+>>> uscita
+⟦n = 15: a = 11, r =  2, 3 x  5   letture in media 1.9¦n = 15: a = 11, r =  2, 3 x  5   readings on average 1.9⟧
+⟦n = 21: a = 19, r =  6, 3 x  7   letture in media 2.9¦n = 21: a = 19, r =  6, 3 x  7   readings on average 2.9⟧
+⟦n = 35: a = 13, r =  4, 5 x  7   letture in media 2.4¦n = 35: a = 13, r =  4, 5 x  7   readings on average 2.4⟧
+⟦n = 77: a =  3, r = 30, 7 x 11   letture in media 3.9¦n = 77: a =  3, r = 30, 7 x 11   readings on average 3.9⟧
+⟦n = 91: a = 73, r = 12, 7 x 13   letture in media 2.9¦n = 91: a = 73, r = 12, 7 x 13   readings on average 2.9⟧
+```
+Il numero medio di letture resta di poche unità anche quando $n$ cresce. Quello che cresce è il lavoro dentro ciascuna.
+@ The average number of readings stays at a few units even as $n$ grows. What grows is the work inside each one.
+
+# errori
+::: errore Fidarsi del denominatore senza controllarlo ¦ Trusting the denominator without checking it
+Una lettura lontana dai picchi, o un numeratore sfortunato, danno un numero sbagliato con l'aria di quello giusto. Il controllo $a^q\equiv1\pmod n$ costa un istante.
+@ A reading far from the peaks, or an unlucky numerator, give a wrong number that looks like the right one. The check $a^q\equiv1\pmod n$ costs an instant.
+:::
+::: errore Prendere l'ultima ridotta ¦ Taking the last convergent
+L'ultima è $\tfrac yQ$ stessa, con denominatore una potenza di $2$. Quella utile è l'ultima con denominatore minore di $n$.
+@ The last is $\tfrac yQ$ itself, with a power of $2$ as denominator. The useful one is the last with denominator smaller than $n$.
+:::
+::: errore Risparmiare sui qubit di controllo ¦ Saving on the control qubits
+Con $Q$ più piccolo di $n^2$ possono esserci due frazioni compatibili con la stessa lettura, e il metodo sceglie a caso. Esistono varianti con registri più corti, e combinano più letture con un calcolo ordinario più pesante.
+@ With $Q$ smaller than $n^2$ there can be two fractions compatible with the same reading, and the method chooses at random. Variants with shorter registers exist, and they combine several readings with heavier ordinary computation.
+:::
+
+# esercizi
+::: esercizio Ottantacinque ¦ Eighty-five [base]
+Trova le ridotte di $\tfrac{85}{512}$ e il periodo proposto, con $n=21$.
+@ Find the convergents of $\tfrac{85}{512}$ and the proposed period, with $n=21$.
+>>> soluzione
+**Le divisioni.** $512=6\cdot85+2$, $85=42\cdot2+1$, $2=2\cdot1$: quozienti $0,6,42,2$.
+@ **The divisions.** $512=6\cdot85+2$, $85=42\cdot2+1$, $2=2\cdot1$: quotients $0,6,42,2$.
+---
+**Le ridotte.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. L'ultima con denominatore minore di $21$ è $\tfrac16$: periodo $6$.
+@ **The convergents.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. The last with denominator smaller than $21$ is $\tfrac16$: period $6$.
+:::
+::: esercizio Trecentoquarantuno ¦ Three hundred and forty-one [base]
+Esce $341$ su $512$. Che denominatore si trova? Come si arriva al periodo?
+@ $341$ out of $512$ comes out. Which denominator is found? How do we get to the period?
+>>> soluzione
+**Le ridotte.** Quozienti $0,1,1,1,170,\dots$: $0,1,\tfrac12,\tfrac23$. Denominatore $3$.
+@ **The convergents.** Quotients $0,1,1,1,170,\dots$: $0,1,\tfrac12,\tfrac23$. Denominator $3$.
+---
+**Il controllo.** $2^3=8\not\equiv1$. Con il doppio, $2^6\equiv1$. La lettura era vicina a $\tfrac46$.
+@ **The check.** $2^3=8\not\equiv1$. With the double, $2^6\equiv1$. The reading was close to $\tfrac46$.
+:::
+::: esercizio Una o due letture ¦ One or two readings [medio]
+Per $r=6$ e letture tutte sui picchi, con $k$ uniforme fra $0$ e $5$: con quale probabilità una lettura dà $6$? E il minimo comune multiplo di due denominatori?
+@ For $r=6$ and readings all on the peaks, with $k$ uniform between $0$ and $5$: with what probability does one reading give $6$? And the least common multiple of two denominators?
+>>> soluzione
+**Una.** I denominatori per $k=0,\dots,5$ sono $1,6,3,2,3,6$: due su sei, $\tfrac13$.
+@ **One.** The denominators for $k=0,\dots,5$ are $1,6,3,2,3,6$: two out of six, $\tfrac13$.
+---
+**Due.** Il fattore $2$ manca se entrambi i $k$ sono pari: $\tfrac14$. Il fattore $3$ manca se entrambi sono multipli di $3$: $\tfrac19$. Sono indipendenti: $\bigl(1-\tfrac14\bigr)\bigl(1-\tfrac19\bigr)=\tfrac34\cdot\tfrac89=\tfrac23$.
+@ **Two.** The factor $2$ is missing if both $k$ are even: $\tfrac14$. The factor $3$ is missing if both are multiples of $3$: $\tfrac19$. They are independent: $\bigl(1-\tfrac14\bigr)\bigl(1-\tfrac19\bigr)=\tfrac34\cdot\tfrac89=\tfrac23$.
+---
+**La lettura.** Una lettura in più raddoppia la probabilità. In generale il prodotto $\prod\bigl(1-\tfrac1{p^2}\bigr)$ sui primi che dividono $r$ resta sempre sopra $\tfrac6{\pi^2}$.
+@ **The reading.** One more reading doubles the probability. In general the product $\prod\bigl(1-\tfrac1{p^2}\bigr)$ over the primes dividing $r$ always stays above $\tfrac6{\pi^2}$.
+:::
+::: esercizio Un qubit in più ¦ One more qubit [medio]
+Con $Q\ge2n^2$ dimostra che anche una lettura a distanza di un posto intero da $k\tfrac Qr$ porta alla frazione giusta. Come cambia la probabilità garantita?
+@ With $Q\ge2n^2$ prove that even a reading one whole place away from $k\tfrac Qr$ leads to the right fraction. How does the guaranteed probability change?
+>>> soluzione
+**La distanza.** $\bigl|\tfrac yQ-\tfrac kr\bigr|\le\tfrac1Q\le\tfrac1{2n^2}<\tfrac1{2r^2}$: la legge si applica.
+@ **The distance.** $\bigl|\tfrac yQ-\tfrac kr\bigr|\le\tfrac1Q\le\tfrac1{2n^2}<\tfrac1{2r^2}$: the law applies.
+---
+**La probabilità.** Diventano buoni entrambi i posti attorno a ogni picco. Per la [stima di fase](unit:stima-di-fase-3) insieme escono almeno l'$81\%$ delle volte, il doppio del $40\%$ di prima. Un qubit in più vale un'esecuzione risparmiata su due.
+@ **The probability.** Both places around each peak become good. By [phase estimation](unit:stima-di-fase-3) together they come out at least $81\%$ of the time, twice the $40\%$ of before. One more qubit is worth one run saved in two.
+:::
+::: esercizio Ridotte successive ¦ Successive convergents [avanzato]
+Dimostra per induzione che $p_{m+1}q_m-p_mq_{m+1}=\pm1$, usando le formule $p_{m+1}=c\,p_m+p_{m-1}$ e $q_{m+1}=c\,q_m+q_{m-1}$. Che cosa ne segue per le ridotte?
+@ Prove by induction that $p_{m+1}q_m-p_mq_{m+1}=\pm1$, using the formulas $p_{m+1}=c\,p_m+p_{m-1}$ and $q_{m+1}=c\,q_m+q_{m-1}$. What follows for the convergents?
+>>> soluzione
+**Il passo.** $p_{m+1}q_m-p_mq_{m+1}=(cp_m+p_{m-1})q_m-p_m(cq_m+q_{m-1})=-(p_mq_{m-1}-p_{m-1}q_m)$: cambia il segno e il valore resta.
+@ **The step.** $p_{m+1}q_m-p_mq_{m+1}=(cp_m+p_{m-1})q_m-p_m(cq_m+q_{m-1})=-(p_mq_{m-1}-p_{m-1}q_m)$: the sign changes and the value stays.
+---
+**La partenza.** Con $\tfrac{p_{-1}}{q_{-1}}=\tfrac10$ e $\tfrac{p_0}{q_0}=\tfrac{c_0}1$ si ha $c_0\cdot0-1\cdot1=-1$.
+@ **The start.** With $\tfrac{p_{-1}}{q_{-1}}=\tfrac10$ and $\tfrac{p_0}{q_0}=\tfrac{c_0}1$ we have $c_0\cdot0-1\cdot1=-1$.
+---
+**Le conseguenze.** Le ridotte sono già ai minimi termini, perché un divisore comune di $p_m$ e $q_m$ dividerebbe $1$. Due ridotte successive distano $\tfrac1{q_mq_{m+1}}$, sempre meno. $\square$
+@ **The consequences.** The convergents are already in lowest terms, because a common divisor of $p_m$ and $q_m$ would divide $1$. Two successive convergents are $\tfrac1{q_mq_{m+1}}$ apart, less and less. $\square$
+:::
+
+# domande
+::: domanda Il numero grande nella tabella ¦ The large number in the table
+Nelle divisioni di una lettura compaiono i quozienti $0,3,1,2,97,\dots$ Dove ci si ferma?
+@ In the divisions of a reading the quotients $0,3,1,2,97,\dots$ appear. Where do we stop?
+( ) Dopo il $97$, che è il più importante. | Il denominatore diventerebbe enorme.
+@ After the $97$, which is the most important. | The denominator would become huge.
+(x) Prima del $97$. | Un quoziente grande segnala che la ridotta precedente era già vicinissima.
+@ Before the $97$. | A large quotient signals that the previous convergent was already very close.
+( ) Al primo quoziente diverso da zero. | Si avrebbe una frazione troppo grossolana.
+@ At the first nonzero quotient. | We would have too coarse a fraction.
+:::
+::: domanda Una lettura zero ¦ A reading of zero
+La macchina dà $y=0$. Che cosa si impara sul periodo?
+@ The machine gives $y=0$. What is learned about the period?
+( ) Che il periodo divide $Q$. | Lo zero esce anche quando non lo divide.
+@ That the period divides $Q$. | Zero comes out even when it does not divide it.
+(x) Nulla: zero è un picco per qualunque periodo. | Corrisponde a $k=0$, e la frazione perde il denominatore.
+@ Nothing: zero is a peak for any period. | It corresponds to $k=0$, and the fraction loses its denominator.
+( ) Che il periodo è $1$. | Lo sarebbe soltanto per $a=1$.
+@ That the period is $1$. | It would be only for $a=1$.
+:::
+::: domanda Quale macchina fa che cosa ¦ Which machine does what
+Nell'algoritmo completo, quale parte richiede la macchina quantistica?
+@ In the complete algorithm, which part requires the quantum machine?
+( ) Le frazioni continue. | Sono divisioni fra interi.
+@ The continued fractions. | They are divisions between integers.
+(x) Soltanto la lettura vicina a un multiplo di $\tfrac Qr$. | Tutto il resto si fa su un calcolatore ordinario in un istante.
+@ Only the reading close to a multiple of $\tfrac Qr$. | All the rest is done on an ordinary computer in an instant.
+( ) Il controllo dei fattori. | È una moltiplicazione.
+@ The check of the factors. | It is a multiplication.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La lettura divisa per $Q$ è vicina a $\tfrac kr$: il periodo è il denominatore.
+@ The reading divided by $Q$ is close to $\tfrac kr$: the period is the denominator.
+- Le frazioni continue lo trovano con le divisioni di Euclide: si prende l'ultima ridotta con denominatore minore di $n$.
+@ Continued fractions find it with Euclid's divisions: we take the last convergent with denominator smaller than $n$.
+- Con $Q\ge n^2$ la frazione buona è una sola.
+@ With $Q\ge n^2$ the good fraction is only one.
+- Se la frazione si è semplificata si provano i multipli, o si uniscono due letture; poi si controlla sempre.
+@ If the fraction has been simplified we try the multiples, or combine two readings; then we always check.
+:::
+**Prima di questa lezione**: [Il periodo in uno stato](unit:algoritmo-di-shor-2); [Congruenze e inversi](unit:aritmetica-modulare-2).
+@ **Before this lesson**: [The period in a state](unit:algoritmo-di-shor-2); [Congruences and inverses](unit:aritmetica-modulare-2).
+**Dopo questa lezione**: [Quanto costa rompere una chiave](unit:algoritmo-di-shor-4).
+@ **After this lesson**: [How much it costs to break a key](unit:algoritmo-di-shor-4).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 3.7 e appendice K; G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, capitolo X; M. Ekerå, «On completely factoring any integer efficiently in a single run of an order-finding algorithm», 2021.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 3.7 and appendix K; G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, chapter X; M. Ekerå, “On completely factoring any integer efficiently in a single run of an order-finding algorithm”, 2021.

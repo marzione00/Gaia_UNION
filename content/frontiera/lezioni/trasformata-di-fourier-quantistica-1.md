@@ -195,7 +195,7 @@ $N=128$, passo $r=16$, inizio $9$. Quali letture sono possibili, e con quale pro
 ::: esercizio Tre letture [base]
 Con $N=256$ escono $96$, $160$ e $32$. Qual è il passo più probabile?
 >>> soluzione
-**Il divisore comune.** $\gcd(96,160,32,256)=32$.
+**Il divisore comune.** $\operatorname{MCD}(96,160,32,256)=32$.
 ---
 **Il passo.** $\tfrac{256}{32}=8$. Potrebbe essere anche un multiplo di $8$, se le letture fossero state tutte sfortunate; un'altra lettura lo chiarisce.
 :::
