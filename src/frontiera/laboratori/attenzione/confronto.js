@@ -7,7 +7,7 @@ import { toccato } from '../piano.js';
 import { percento } from '../punti.js';
 
 export const titolo = 'Attenzione: ogni parola interroga le altre';
-export const predefiniti = { testa: 'oggetto', chi: 6, forza: 1, cieca: false };
+export const predefiniti = { testa: 'oggetto', chi: 'rimando', forza: 1, cieca: false };
 export const FRASE = 'la gatta vide una mela e la mangiò';
 /** Che parte fa ogni parola della frase, nello stesso ordine. */
 export const PARTI = 'altro animale azione altro cosa altro rimando azione';
@@ -66,9 +66,12 @@ export function apri(q) {
     const { conf } = q,
         parola = FRASE.split(' '),
         n = parola.length,
+        /** La configurazione nomina la parte, perché nelle due lingue le parole stanno in posti diversi. */
+        posto = () => PARTI.split(' ').lastIndexOf(conf.chi),
         LATO = 25,
         [X0, Y0] = [70, 84];
-    let { chi, forza, cieca } = conf;
+    let { forza, cieca } = conf,
+        chi = posto();
     const cf = q.corsa('forza delle domande', forza, {
             min: 0,
             max: 3,
@@ -166,7 +169,8 @@ export function apri(q) {
         },
         tocca: ([riga]) => cc.scrivi((chi = riga)),
         riparti() {
-            ({ chi, forza, cieca } = conf);
+            ({ forza, cieca } = conf);
+            chi = posto();
             cf.scrivi(forza);
             cc.scrivi(chi);
             spunta.querySelector('input').checked = cieca;

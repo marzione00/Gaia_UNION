@@ -1,0 +1,19 @@
+{
+ "Neuroni: una rete che impara un confine": "Neurons: a network that learns a boundary",
+ "neuroni in ogni strato nascosto": "neurons in each hidden layer",
+ "strati nascosti": "hidden layers",
+ "Attivazione": "Activation",
+ "tangente iperbolica": "hyperbolic tangent",
+ "!rampa": "ramp",
+ "!nessuna": "none",
+ "pesi da imparare": "weights to learn",
+ "giri sui dati": "passes over the data",
+ "errori sui punti visti": "errors on the points seen",
+ "errori sui punti nuovi": "errors on new points",
+ "sorpresa media sui visti": "mean surprise on those seen",
+ "punti visti": "points seen",
+ "punti nuovi": "new points",
+ "Senza attivazione gli strati si riducono a uno solo, e il confine resta una retta.": "Without an activation the layers collapse into one, and the boundary stays a straight line.",
+ "Prima di imparare le rette stanno dove le ha messe il caso.": "Before learning, the lines are wherever chance has put them.",
+ "Ogni neurone porta la sua retta e l’uscita le combina: sui punti nuovi la rete sbaglia il {0}.": "Each neuron brings its own line and the output combines them: on new points the network gets {0} wrong."
+}

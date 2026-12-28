@@ -1,0 +1,14 @@
+{
+ "Generare: una cifra per ogni punto del piano": "Generating: a digit for every point of the plane",
+ "primo numero": "first number",
+ "secondo numero": "second number",
+ "esempio imparato più vicino": "nearest learnt example",
+ "distanza da quell’esempio": "distance from that example",
+ "fra i nove più vicini, quanti {0}": "among the nine nearest, how many are {0}",
+ "cifra disegnata qui": "digit drawn here",
+ "lungo il tratteggio, dal centro di {0} al centro di {1}": "along the dashes, from the centre of {0} to the centre of {1}",
+ "Qui la rete si trova lontano da ogni esempio: disegna lo stesso, e il risultato può essere illeggibile.": "Here the network is far from every example: it draws all the same, and the result may be unreadable.",
+ "Zona della cifra {0}: il disegno segue i suoi vicini.": "Area of the digit {0}: the drawing follows its neighbours.",
+ "Zona di confine fra cifre diverse: ne esce una via di mezzo.": "Border area between different digits: a halfway shape comes out.",
+ "tacca sinistra": null
+}

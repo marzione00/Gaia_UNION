@@ -1,0 +1,22 @@
+{
+ "Neuroni: attraversare molti strati": "Neurons: crossing many layers",
+ "larghezza dei pesi all’inizio": "spread of the weights at the start",
+ "Scorciatoie attorno a ogni strato": "Shortcuts around every layer",
+ "ampiezza del segnale all’ultimo strato": "size of the signal at the last layer",
+ "ampiezza del gradiente al primo strato": "size of the gradient at the first layer",
+ "segnale, da sinistra a destra": "signal, from left to right",
+ "gradiente, da destra a sinistra": "gradient, from right to left",
+ "!strato": "layer",
+ "strato": "layer",
+ "Segnale e gradiente attraversano tutti gli strati con un’ampiezza utile.": "Signal and gradient cross all the layers with a useful size.",
+ "Il gradiente arriva ai primi strati quasi nullo: loro smettono di imparare.": "The gradient reaches the first layers almost null: they stop learning.",
+ "Il gradiente cresce strato dopo strato: i primi pesi ricevono spinte enormi.": "The gradient grows layer after layer: the first weights receive huge pushes.",
+ "Il segnale si spegne prima di arrivare in fondo.": "The signal dies out before reaching the end.",
+ "fine": null,
+ "asse": null,
+ "tacca destra": null,
+ "spezzata uno": null,
+ "spezzata due": null,
+ "tacca sinistra nome-uno": null,
+ "tacca destra nome-due": null
+}

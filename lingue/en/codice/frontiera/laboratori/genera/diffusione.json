@@ -1,0 +1,16 @@
+{
+ "Generare: dal rumore alla forma": "Generating: from noise to shape",
+ "alone attorno a ogni esempio": "halo around each example",
+ "segno che resta della forma": "trace left of the shape",
+ "punti inventati": "invented points",
+ "distanza media dall’esempio più vicino": "mean distance from the nearest example",
+ "esempi visti": "examples seen",
+ "punti che nascono dal rumore": "points born from noise",
+ "Si parte da rumore puro: nessun punto sa ancora dove andrà.": "We start from pure noise: no point knows yet where it will go.",
+ "A ogni passo ogni punto si sposta verso la stima del suo punto pulito.": "At each step every point moves towards the estimate of its clean point.",
+ "Senza alone ogni punto finisce sopra un esempio già visto: il modello ricopia.": "Without a halo every point ends up on an example already seen: the model copies.",
+ "L’alone è così largo che la forma si perde.": "The halo is so wide that the shape gets lost.",
+ "I punti nuovi stanno sulla forma, e quasi nessuno coincide con un esempio.": "The new points lie on the shape, and hardly any coincides with an example.",
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null
+}

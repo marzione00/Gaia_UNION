@@ -1,0 +1,18 @@
+{
+ "Agenti: tenere un’asta in equilibrio": "Agents: balancing a pole",
+ "gruppi di partite usati per imparare": "batches of games used for learning",
+ "Un’altra partita": "Another game",
+ "durata di questa partita": "length of this game",
+ "{0} passi": "{0} steps",
+ "passo mostrato": "step shown",
+ "peso della posizione": "weight of the position",
+ "peso della velocità": "weight of the velocity",
+ "peso dell’angolo": "weight of the angle",
+ "peso della velocità dell’angolo": "weight of the angular velocity",
+ "durata media, gruppo dopo gruppo": "mean length, batch after batch",
+ "L’asta resta in piedi fino alla fine della partita.": "The pole stays up until the end of the game.",
+ "Con i pesi a zero le spinte sono a caso: l’asta cade dopo {0} passi.": "With the weights at zero the pushes are random: the pole falls after {0} steps.",
+ "L’asta cade, oppure il carretto esce, dopo {0} passi.": "The pole falls, or the cart runs off, after {0} steps.",
+ "tacca sinistra": null,
+ "spezzata due": null
+}
