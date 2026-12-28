@@ -1,0 +1,290 @@
+unit: gradiente-e-retropropagazione-3
+titolo: Addestrare una rete ¦ Training a network
+sottotitolo: Pochi esempi alla volta, un po' di memoria, un passo su misura per ogni peso ¦ A few examples at a time, a little memory, a step made to measure for every weight
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un passo ogni ora ¦ One step an hour
+Hai un milione di fotografie. Il gradiente dell'errore è una media su tutte: per calcolarlo la rete deve guardarle una per una, e ci mette un'ora. Poi fai **un** passo di discesa. Ne servono decine di migliaia. Che cosa cambieresti?
+@ You have a million photographs. The gradient of the error is a mean over all of them: to calculate it the network must look at them one by one, and it takes an hour. Then you take **one** step of descent. Tens of thousands are needed. What would you change?
+:::
+C'è un secondo guaio. L'errore di una rete, come funzione dei pesi, somiglia spesso a una valle lunga e stretta: ripidissima di lato, quasi piana lungo il fondo. Un passo adatto alle pareti è minuscolo per il fondo.
+@ There is a second trouble. The error of a network, as a function of the weights, often resembles a long and narrow valley: very steep sideways, almost flat along the floor. A step suited to the walls is tiny for the floor.
+
+# idea
+::: idea Un sondaggio e una palla pesante ¦ A poll and a heavy ball
+Per sapere come vota un paese basta intervistare mille persone. La risposta è imprecisa e arriva subito. Allo stesso modo si stima il gradiente su cento foto scelte a caso: diecimila passi imprecisi, al prezzo di uno esatto, portano molto più lontano.
+@ To know how a country votes it is enough to interview a thousand people. The answer is imprecise and arrives at once. In the same way we estimate the gradient on a hundred photos chosen at random: ten thousand imprecise steps, at the price of one exact step, take us much further.
+Per la valle stretta serve una palla pesante. Una palla leggera rimbalza da una parete all'altra. Una pesante conserva la velocità: gli urti laterali si annullano fra loro, la spinta lungo il fondo si accumula.
+@ For the narrow valley we need a heavy ball. A light ball bounces from wall to wall. A heavy one keeps its speed: the sideways knocks cancel out, the push along the floor builds up.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un sondaggio si fa una volta. Qui a ogni passo si estrae un gruppo nuovo, e gli errori di stima si compensano lungo il cammino.
+@ A poll is done once. Here a new group is drawn at every step, and the errors of estimation make up for each other along the way.
+- La palla obbedisce alla fisica. L'inerzia di un addestramento si regola a piacere, e troppa memoria fa oltrepassare il fondo molte volte.
+@ The ball obeys physics. The momentum of a training run is adjusted at will, and too much memory makes it overshoot the bottom many times.
+
+# esperimento
+::: previsione Aggiungere la memoria ¦ Adding the memory
+In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
+@ In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
+( ) Circa $180$: si risparmia un quinto.
+@ About $180$: we save a fifth.
+(x) Meno di $50$.
+@ Fewer than $50$.
+( ) Di più: la palla oltrepassa il fondo e deve tornare.
+@ More: the ball overshoots the bottom and has to come back.
+( ) Lo stesso numero, perché il passo è uguale.
+@ The same number, because the step is the same.
+>>> esito
+Ne bastano $45$. Lungo il fondo le spinte vanno tutte nello stesso verso e si sommano: con memoria $\beta$ la velocità arriva a $\tfrac1{1-\beta}$ volte quella semplice, qui cinque volte. Sulle pareti le spinte cambiano segno e si compensano.
+@ It takes only $45$. Along the floor the pushes all go the same way and add up: with memory $\beta$ the speed reaches $\tfrac1{1-\beta}$ times the plain one, here five times. On the walls the pushes change sign and compensate.
+:::
+::: laboratorio neuroni
+{"vista":"discesa","scelte":[{"nome":"⟦passo semplice¦plain step⟧","moto":"semplice","passo":0.02},{"nome":"⟦inerzia¦momentum⟧","moto":"inerzia","passo":0.02,"memoria":0.8},{"nome":"Adam","moto":"adam","passo":0.1}]}
+---
+Con il passo semplice cerca il valore oltre il quale tutto esplode. Poi aggiungi il disturbo, che imita la stima su pochi esempi, e guarda quale metodo si calma prima.
+@ With the plain step look for the value beyond which everything blows up. Then add the noise, which imitates the estimate on few examples, and see which method settles first.
+:::
+Il passo semplice esplode oltre $\tfrac{2}{64}\approx 0{,}031$: a decidere è la direzione più ripida, anche se lì c'è poco da guadagnare.
+@ The plain step blows up beyond $\tfrac{2}{64}\approx 0.031$: what decides is the steepest direction, even if there is little to gain there.
+
+# formalismo
+**Il gradiente su un lotto.** La perdita è una media su $n$ esempi. A ogni passo si estrae un **lotto** di $m$ esempi e si usa la media dei loro gradienti:
+@ **The gradient on a batch.** The loss is a mean over $n$ examples. At every step we draw a **batch** of $m$ examples and use the mean of their gradients:
+= $$g=\frac1m\sum_{i\in\text{⟦lotto¦batch⟧}}\nabla\ell_i(w),\qquad w\leftarrow w-\eta\,g.$$
+In media $g$ è il gradiente vero, con un errore che si riduce come $\tfrac1{\sqrt m}$. Un **giro** è una passata completa sui dati, cioè $\tfrac nm$ passi. Il numero $\eta$ è il **passo**.
+@ On average $g$ is the true gradient, with an error that shrinks like $\tfrac1{\sqrt m}$. An **epoch** is one complete pass over the data, that is $\tfrac nm$ steps. The number $\eta$ is the **learning rate**.
+::: lettura L'inerzia ¦ Momentum
+{{fig:vallestretta}}
+---
+La velocità $v$ raccoglie i gradienti passati, sempre più scontati. Il punto si muove con la velocità.
+@ The velocity $v$ gathers the past gradients, more and more discounted. The point moves with the velocity.
+$$v\leftarrow\parte{b}{\beta}\,v+g,\qquad w\leftarrow w-\parte{h}{\eta}\,v$$
+[s] ⟦passo semplice¦plain step⟧ : rimbalza fra le pareti e avanza poco lungo il fondo
+@ it bounces between the walls and advances little along the floor
+[i] ⟦con l'inerzia¦with momentum⟧ : le spinte laterali si compensano, quelle lungo il fondo si sommano
+@ the sideways pushes compensate, those along the floor add up
+[b] ⟦memoria¦memory⟧ : da $0$ a poco meno di $1$; con $0{,}9$ contano circa gli ultimi dieci gradienti
+@ from $0$ to a little less than $1$; with $0.9$ roughly the last ten gradients count
+[h] ⟦passo¦learning rate⟧ : quanto si dà retta alla velocità
+@ how far we heed the velocity
+:::
+**Adam** tiene due medie scontate per ogni peso, quella dei gradienti e quella dei loro quadrati, e divide la prima per la radice della seconda:
+@ **Adam** keeps two discounted means for every weight, that of the gradients and that of their squares, and divides the first by the root of the second:
+= $$m\leftarrow\beta_1m+(1-\beta_1)g,\qquad q\leftarrow\beta_2q+(1-\beta_2)g^2,$$
+= $$w\leftarrow w-\eta\,\frac{\hat m}{\sqrt{\hat q}+\varepsilon},\qquad \hat m=\frac{m}{1-\beta_1^t},\quad \hat q=\frac{q}{1-\beta_2^t}.$$
+Così ogni peso si muove di circa $\eta$ a ogni passo, che i suoi gradienti siano enormi o minuscoli. I valori abituali sono $\beta_1=0{,}9$, $\beta_2=0{,}999$ ed $\varepsilon=10^{-8}$; le due divisioni finali correggono la partenza da zero.
+@ In this way every weight moves by about $\eta$ at every step, whether its gradients are huge or tiny. The usual values are $\beta_1=0.9$, $\beta_2=0.999$ and $\varepsilon=10^{-8}$; the two final divisions correct for starting from zero.
+::: legge Valli quadratiche ¦ Quadratic valleys
+Sia $f$ quadratica con curvature fra $\lambda$ e $\kappa\lambda$. Con il passo semplice migliore la distanza dal minimo si moltiplica a ogni passo per $\tfrac{\kappa-1}{\kappa+1}$. Con l'inerzia migliore il fattore diventa, alla lunga, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
+@ Let $f$ be quadratic with curvatures between $\lambda$ and $\kappa\lambda$. With the best plain step the distance from the minimum is multiplied at every step by $\tfrac{\kappa-1}{\kappa+1}$. With the best momentum the factor becomes, in the long run, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
+:::
+Con $\kappa=64$ i due fattori sono $\tfrac{63}{65}\approx 0{,}969$ e $\tfrac79\approx 0{,}778$. Per ridurre la distanza di mille volte servono circa $221$ passi nel primo caso e $28$ nel secondo.
+@ With $\kappa=64$ the two factors are $\tfrac{63}{65}\approx 0.969$ and $\tfrac79\approx 0.778$. To reduce the distance a thousand times it takes about $221$ steps in the first case and $28$ in the second.
+**Ridurre il passo.** Con un passo fisso il disturbo dei lotti tiene i pesi in movimento attorno al minimo. Si parte con un passo lungo, per arrivare in fretta nella zona giusta, e lo si accorcia col tempo.
+@ **Shrinking the step.** With a fixed step the noise of the batches keeps the weights moving around the minimum. We start with a long step, to reach the right area quickly, and shorten it over time.
+**Quando fermarsi.** Si segue l'errore su dati tenuti da parte. Finché scende si continua; quando risale, mentre quello sui dati visti scende ancora, la rete ha cominciato a ricordare a memoria. Un freno che accorcia i pesi a ogni passo ritarda quel momento.
+@ **When to stop.** We follow the error on data kept aside. As long as it falls we go on; when it rises again, while that on the data seen still falls, the network has begun to learn by heart. A brake that shortens the weights at every step delays that moment.
+::: approfondimento Imparare da stime sbagliate ¦ Learning from wrong estimates
+Nel $1951$ Herbert Robbins e Sutton Monro dimostrarono che si può trovare lo zero di una funzione conoscendone soltanto misure disturbate, purché i passi si accorcino né troppo né troppo poco: la loro somma deve essere infinita, quella dei loro quadrati finita. Come $\tfrac1k$, per esempio. L'inerzia è del $1964$, di Boris Poljak, che pensava proprio a una palla pesante. Adam è del $2014$, di Diederik Kingma e Jimmy Ba. Tre idee nate in tre epoche, e ogni addestramento di oggi le usa insieme.
+@ In $1951$ Herbert Robbins and Sutton Monro proved that we can find the zero of a function knowing only noisy measurements of it, provided the steps shrink neither too much nor too little: their sum must be infinite, that of their squares finite. Like $\tfrac1k$, for example. Momentum is from $1964$, by Boris Polyak, who was thinking precisely of a heavy ball. Adam is from $2014$, by Diederik Kingma and Jimmy Ba. Three ideas born in three eras, and every training run today uses them together.
+:::
+
+# dimostrazione
+**Il lotto non inganna in media.** Ogni esempio del lotto è estratto a caso fra gli $n$, quindi $\mathbb E[\nabla\ell_i]$ è la media su tutti, cioè il gradiente vero; lo stesso vale per la media di $m$ estrazioni. Se le estrazioni sono indipendenti la varianza di ogni componente è $\tfrac{\sigma^2}m$, dove $\sigma^2$ è quella di un esempio solo. $\square$
+@ **The batch does not deceive on average.** Every example of the batch is drawn at random among the $n$, so $\mathbb E[\nabla\ell_i]$ is the mean over all of them, that is the true gradient; the same holds for the mean of $m$ draws. If the draws are independent the variance of every component is $\tfrac{\sigma^2}m$, where $\sigma^2$ is that of a single example. $\square$
+**Il passo semplice su una valle.** In una direzione di curvatura $\lambda_i$ il passo dà $x_i\leftarrow(1-\eta\lambda_i)x_i$. Si resta limitati se $|1-\eta\lambda_i|<1$ per ogni $i$, cioè se $\eta<\tfrac2{\lambda_{\max}}$. Il fattore peggiore è il più grande fra $|1-\eta\lambda_{\min}|$ e $|1-\eta\lambda_{\max}|$: è minimo quando i due sono uguali, con $\eta=\tfrac2{\lambda_{\min}+\lambda_{\max}}$, e vale $\tfrac{\lambda_{\max}-\lambda_{\min}}{\lambda_{\max}+\lambda_{\min}}=\tfrac{\kappa-1}{\kappa+1}$. $\square$
+@ **The plain step on a valley.** In a direction of curvature $\lambda_i$ the step gives $x_i\leftarrow(1-\eta\lambda_i)x_i$. We stay bounded if $|1-\eta\lambda_i|<1$ for every $i$, that is if $\eta<\tfrac2{\lambda_{\max}}$. The worst factor is the larger of $|1-\eta\lambda_{\min}|$ and $|1-\eta\lambda_{\max}|$: it is smallest when the two are equal, with $\eta=\tfrac2{\lambda_{\min}+\lambda_{\max}}$, and is worth $\tfrac{\lambda_{\max}-\lambda_{\min}}{\lambda_{\max}+\lambda_{\min}}=\tfrac{\kappa-1}{\kappa+1}$. $\square$
+**L'inerzia.** Eliminando la velocità si trova $x^{+}=(1+\beta-\eta\lambda)x-\beta x^{-}$, una ricorrenza lineare. Le soluzioni sono potenze delle radici di $r^2-(1+\beta-\eta\lambda)r+\beta=0$. Se le radici sono complesse coniugate il loro prodotto è $\beta$, quindi il modulo è $\sqrt\beta$, **qualunque** sia $\lambda$. Accade quando $(1-\sqrt\beta)^2\le\eta\lambda\le(1+\sqrt\beta)^2$. Perché valga da $\lambda_{\min}$ a $\lambda_{\max}$ serve $\tfrac{1+\sqrt\beta}{1-\sqrt\beta}=\sqrt\kappa$, cioè $\sqrt\beta=\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$. $\square$
+@ **Momentum.** Eliminating the velocity we find $x^{+}=(1+\beta-\eta\lambda)x-\beta x^{-}$, a linear recurrence. The solutions are powers of the roots of $r^2-(1+\beta-\eta\lambda)r+\beta=0$. If the roots are complex conjugates their product is $\beta$, so the modulus is $\sqrt\beta$, **whatever** $\lambda$ is. This happens when $(1-\sqrt\beta)^2\le\eta\lambda\le(1+\sqrt\beta)^2$. For it to hold from $\lambda_{\min}$ to $\lambda_{\max}$ we need $\tfrac{1+\sqrt\beta}{1-\sqrt\beta}=\sqrt\kappa$, that is $\sqrt\beta=\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$. $\square$
+**La nuvola attorno al minimo.** Con un disturbo di varianza $s^2$ sul gradiente, $x\leftarrow(1-\eta\lambda)x-\eta\epsilon$. A regime la varianza $V$ soddisfa $V=(1-\eta\lambda)^2V+\eta^2s^2$, da cui $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$. Con $\eta$ piccolo è proporzionale a $\eta$: accorciando il passo la nuvola si stringe. $\square$
+@ **The cloud around the minimum.** With noise of variance $s^2$ on the gradient, $x\leftarrow(1-\eta\lambda)x-\eta\epsilon$. In the steady state the variance $V$ satisfies $V=(1-\eta\lambda)^2V+\eta^2s^2$, hence $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$. With small $\eta$ it is proportional to $\eta$: shortening the step tightens the cloud. $\square$
+
+# esempi
+::: esempio Quanto è affidabile un lotto ¦ How reliable a batch is
+Una componente del gradiente vero vale $0{,}5$. Fra un esempio e l'altro varia con deviazione $5$. Con lotti di $100$ e di $400$, con quale probabilità la stima ha il segno giusto?
+@ One component of the true gradient is $0.5$. From one example to another it varies with deviation $5$. With batches of $100$ and of $400$, with what probability does the estimate have the right sign?
+**Gli errori standard.** $\tfrac5{\sqrt{100}}=0{,}5$ e $\tfrac5{\sqrt{400}}=0{,}25$.
+@ **The standard errors.** $\tfrac5{\sqrt{100}}=0.5$ and $\tfrac5{\sqrt{400}}=0.25$.
+**Le probabilità.** Il segno è giusto se lo scarto resta sopra $-1$ oppure $-2$ deviazioni: circa $84\%$ e $98\%$.
+@ **The probabilities.** The sign is right if the deviation stays above $-1$ or $-2$ standard errors: about $84\%$ and $98\%$.
+**La lettura.** Quattro volte il lavoro per dimezzare l'errore. Quattro passi con lotti piccoli costano lo stesso, e di solito portano più avanti.
+@ **The reading.** Four times the work to halve the error. Four steps with small batches cost the same, and usually take us further.
+:::
+::: esempio Due passi con la memoria ¦ Two steps with memory
+Il peso parte da $1$, il gradiente vale $2$ in entrambi i passi, $\eta=0{,}1$ e $\beta=0{,}9$. Dove si arriva? E senza memoria?
+@ The weight starts from $1$, the gradient is $2$ at both steps, $\eta=0.1$ and $\beta=0.9$. Where do we get to? And without memory?
+**La velocità.** $v=2$, poi $0{,}9\cdot2+2=3{,}8$.
+@ **The velocity.** $v=2$, then $0.9\cdot2+2=3.8$.
+**Il peso.** $1-0{,}2=0{,}8$, poi $0{,}8-0{,}38=0{,}42$. Senza memoria si arriva a $0{,}6$.
+@ **The weight.** $1-0.2=0.8$, then $0.8-0.38=0.42$. Without memory we get to $0.6$.
+**La lettura.** Se il gradiente resta uguale la velocità tende a $\tfrac2{1-0{,}9}=20$: il passo diventa dieci volte più lungo.
+@ **The reading.** If the gradient stays the same the velocity tends to $\tfrac2{1-0.9}=20$: the step becomes ten times longer.
+:::
+::: esempio Il primo passo di Adam ¦ Adam's first step
+Due pesi hanno gradienti $100$ e $0{,}001$. Quanto si spostano al primo passo, con $\eta=0{,}01$?
+@ Two weights have gradients $100$ and $0.001$. How far do they move at the first step, with $\eta=0.01$?
+**Le medie corrette.** Al passo $1$ si ha $\hat m=g$ e $\hat q=g^2$, quindi il rapporto è $\tfrac{g}{|g|}=1$ per entrambi.
+@ **The corrected means.** At step $1$ we have $\hat m=g$ and $\hat q=g^2$, so the ratio is $\tfrac{g}{|g|}=1$ for both.
+**Lo spostamento.** $0{,}01$ tutti e due.
+@ **The move.** $0.01$ for both.
+**La lettura.** Con il passo semplice sarebbero $1$ e $0{,}00001$. Adam cancella le scale: comodo quando gli strati ricevono gradienti molto diversi.
+@ **The reading.** With the plain step they would be $1$ and $0.00001$. Adam erases the scales: handy when the layers receive very different gradients.
+:::
+```python Lo stesso lavoro, speso in due modi ¦ The same work, spent in two ways
+from random import Random
+
+⟦caso¦chance⟧ = Random(3)
+⟦dati¦data⟧ = []
+for _ in range(1000):
+    x = ⟦caso¦chance⟧.gauss(0, 1)
+    ⟦dati¦data⟧.append((x, 3 * x - 1 + ⟦caso¦chance⟧.gauss(0, 0.5)))
+
+def ⟦perdita¦loss⟧(w, b):
+    return sum((w * x + b - y) ** 2 for x, y in ⟦dati¦data⟧) / len(⟦dati¦data⟧)
+
+def ⟦allena¦train⟧(⟦lotto¦batch⟧, ⟦letti¦read⟧, ⟦passo¦rate⟧=0.05):
+    w = b = 0.0
+    for _ in range(⟦letti¦read⟧ // ⟦lotto¦batch⟧):
+        g = [⟦caso¦chance⟧.choice(⟦dati¦data⟧) for _ in range(⟦lotto¦batch⟧)] if ⟦lotto¦batch⟧ < 1000 else ⟦dati¦data⟧
+        e = [(w * x + b - y, x) for x, y in g]
+        w -= ⟦passo¦rate⟧ * 2 * sum(r * x for r, x in e) / len(g)
+        b -= ⟦passo¦rate⟧ * 2 * sum(r for r, _ in e) / len(g)
+    return w, b
+
+for ⟦lotto¦batch⟧ in (1000, 100, 10, 1):
+    w, b = ⟦allena¦train⟧(⟦lotto¦batch⟧, 10000)
+    print(f"{⟦lotto¦batch⟧:4} {10000 // ⟦lotto¦batch⟧:5} {w:6.3f} {b:6.3f} {⟦perdita¦loss⟧(w, b):.4f}")
+>>> uscita
+1000    10  1.892 -0.659 1.5194
+ 100   100  2.972 -0.984 0.2571
+  10  1000  3.061 -1.003 0.2619
+   1 10000  2.799 -1.107 0.3025
+```
+Ogni riga ha letto diecimila esempi. Con il lotto intero si fanno dieci passi e la retta è ancora lontana da pendenza $3$ e quota $-1$. Con lotti di $100$ e di $10$ ci si arriva. Con un esempio alla volta il passo è troppo lungo per il disturbo, e la perdita resta più alta.
+@ Every row has read ten thousand examples. With the full batch we take ten steps and the line is still far from slope $3$ and intercept $-1$. With batches of $100$ and $10$ we get there. With one example at a time the step is too long for the noise, and the loss stays higher.
+
+# errori
+::: errore Dare la colpa alla rete quando il passo è sbagliato ¦ Blaming the network when the step is wrong
+Una perdita che cresce o diventa infinita chiede un passo più corto. Una che scende lentissima ne chiede uno più lungo. Prima di cambiare la forma della rete si prova il passo, a salti di tre o dieci volte.
+@ A loss that grows or becomes infinite asks for a shorter step. One that falls very slowly asks for a longer one. Before changing the shape of the network we try the step, in jumps of three or ten times.
+:::
+::: errore Lotti tutti uguali fra loro ¦ Batches that are all alike
+Se i dati sono ordinati per classe, un lotto contiene solo gatti e il seguente solo cani: la stima del gradiente è distorta a ogni passo. Prima di ogni giro si rimescolano gli esempi.
+@ If the data are sorted by class, one batch contains only cats and the next only dogs: the estimate of the gradient is biased at every step. Before every epoch we shuffle the examples.
+:::
+::: errore Guardare soltanto la perdita sui dati visti ¦ Watching only the loss on the data seen
+Quella scende quasi sempre. Il momento in cui conviene fermarsi si vede sull'altra curva, quella dei dati tenuti da parte.
+@ That one almost always falls. The moment to stop is seen on the other curve, that of the data kept aside.
+:::
+
+# esercizi
+::: esercizio Contare i passi ¦ Counting the steps [base]
+Hai $50\,000$ esempi e lotti di $128$. Quanti passi fa un giro, contando anche l'ultimo lotto incompleto? Quanti ne fanno dieci giri?
+@ You have $50\,000$ examples and batches of $128$. How many steps does an epoch take, counting the last incomplete batch too? How many do ten epochs take?
+>>> soluzione
+**Un giro.** $\tfrac{50\,000}{128}=390{,}625$: sono $390$ lotti pieni e uno di $80$ esempi, $391$ passi.
+@ **One epoch.** $\tfrac{50\,000}{128}=390.625$: that is $390$ full batches and one of $80$ examples, $391$ steps.
+---
+**Dieci giri**: $3910$ passi.
+@ **Ten epochs**: $3910$ steps.
+:::
+::: esercizio Il passo più lungo ¦ The longest step [base]
+$f(x,y)=\tfrac12(x^2+25y^2)$. Quale passo semplice fa esplodere la discesa? Qual è il migliore, e quale fattore dà?
+@ $f(x,y)=\tfrac12(x^2+25y^2)$. Which plain step makes the descent blow up? Which is the best, and what factor does it give?
+>>> soluzione
+**Il limite.** $\tfrac2{25}=0{,}08$.
+@ **The limit.** $\tfrac2{25}=0.08$.
+---
+**Il migliore.** $\tfrac2{1+25}\approx 0{,}077$, con fattore $\tfrac{24}{26}\approx 0{,}923$.
+@ **The best.** $\tfrac2{1+25}\approx 0.077$, with factor $\tfrac{24}{26}\approx 0.923$.
+:::
+::: esercizio Con l'inerzia migliore ¦ With the best momentum [medio]
+Per la valle dell'esercizio precedente trova $\beta$ e il fattore dell'inerzia migliore. Quanti passi servono, circa, per ridurre la distanza di mille volte con i due metodi?
+@ For the valley of the previous exercise find $\beta$ and the factor of the best momentum. How many steps does it take, roughly, to reduce the distance a thousand times with the two methods?
+>>> soluzione
+**Il fattore.** $\sqrt\kappa=5$, quindi $\tfrac{5-1}{5+1}=\tfrac23$, e $\beta=\tfrac49\approx 0{,}44$.
+@ **The factor.** $\sqrt\kappa=5$, so $\tfrac{5-1}{5+1}=\tfrac23$, and $\beta=\tfrac49\approx 0.44$.
+---
+**I passi.** $\tfrac{\ln1000}{-\ln(24/26)}\approx 86$ contro $\tfrac{\ln1000}{-\ln(2/3)}\approx 17$.
+@ **The steps.** $\tfrac{\ln1000}{-\ln(24/26)}\approx 86$ against $\tfrac{\ln1000}{-\ln(2/3)}\approx 17$.
+:::
+::: esercizio Spinte uguali e spinte alterne ¦ Equal pushes and alternating pushes [medio]
+Con memoria $\beta$, a quale velocità si arriva se il gradiente vale sempre $g$? E se alterna $g$, $-g$, $g$, $-g$? Calcola i due valori con $\beta=0{,}9$ e interpretali nella valle.
+@ With memory $\beta$, what velocity do we reach if the gradient is always $g$? And if it alternates $g$, $-g$, $g$, $-g$? Calculate the two values with $\beta=0.9$ and interpret them in the valley.
+>>> soluzione
+**Sempre uguale.** $v=\beta v+g$ dà $v=\tfrac g{1-\beta}=10g$.
+@ **Always equal.** $v=\beta v+g$ gives $v=\tfrac g{1-\beta}=10g$.
+---
+**Alterno.** A regime la velocità cambia segno a ogni passo: $v=-\beta v+g$, quindi $v=\tfrac g{1+\beta}\approx 0{,}53g$.
+@ **Alternating.** In the steady state the velocity changes sign at every step: $v=-\beta v+g$, so $v=\tfrac g{1+\beta}\approx 0.53g$.
+---
+**Nella valle.** Lungo il fondo si va dieci volte più in fretta; fra le pareti gli urti si dimezzano.
+@ **In the valley.** Along the floor we go ten times faster; between the walls the knocks are halved.
+:::
+::: esercizio Quanto è larga la nuvola ¦ How wide the cloud is [avanzato]
+Nella valle con curvature $1$ e $64$ il gradiente ha un disturbo di deviazione $2$ per componente. Con passo semplice $0{,}02$, quanto vale a regime l'altezza media $\tfrac12(x^2+64y^2)$? Che cosa succede dimezzando il passo?
+@ In the valley with curvatures $1$ and $64$ the gradient has noise of deviation $2$ per component. With plain step $0.02$, what is the mean height $\tfrac12(x^2+64y^2)$ in the steady state? What happens if we halve the step?
+>>> soluzione
+**Le varianze.** $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$: per $\lambda=1$ si ha $\tfrac{0{,}08}{1{,}98}\approx 0{,}0404$; per $\lambda=64$ si ha $\tfrac{0{,}08}{64\cdot0{,}72}\approx 0{,}00174$.
+@ **The variances.** $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$: for $\lambda=1$ we have $\tfrac{0.08}{1.98}\approx 0.0404$; for $\lambda=64$ we have $\tfrac{0.08}{64\cdot0.72}\approx 0.00174$.
+---
+**L'altezza.** $\tfrac12(0{,}0404+64\cdot0{,}00174)\approx 0{,}076$.
+@ **The height.** $\tfrac12(0.0404+64\cdot0.00174)\approx 0.076$.
+---
+**Con $0{,}01$**: $\tfrac{0{,}04}{1{,}99}\approx 0{,}0201$ e $\tfrac{0{,}04}{64\cdot1{,}36}\approx 0{,}00046$, altezza circa $0{,}025$. La nuvola è tre volte più bassa, e per arrivarci lungo il fondo serve il doppio dei passi.
+@ **With $0.01$**: $\tfrac{0.04}{1.99}\approx 0.0201$ and $\tfrac{0.04}{64\cdot1.36}\approx 0.00046$, height about $0.025$. The cloud is three times lower, and to get there along the floor takes twice the steps.
+:::
+
+# domande
+::: domanda Lotti più grandi ¦ Larger batches
+Passi da lotti di $32$ a lotti di $128$ esempi. Che cosa succede all'errore di stima del gradiente?
+@ You go from batches of $32$ to batches of $128$ examples. What happens to the error in estimating the gradient?
+( ) Sparisce, perché $128$ sono tanti. | Resta finché il lotto è più piccolo dei dati.
+@ It vanishes, because $128$ is a lot. | It stays as long as the batch is smaller than the data.
+(x) Si dimezza. | Quattro volte gli esempi, radice di quattro volte meno errore.
+@ It halves. | Four times the examples, the square root of four times less error.
+( ) Diventa un quarto. | Un quarto diventa la varianza; l'errore tipico ne è la radice.
+@ It becomes a quarter. | What becomes a quarter is the variance; the typical error is its root.
+:::
+::: domanda La perdita esplode ¦ The loss blows up
+Dopo pochi passi la perdita diventa enorme. Qual è la prima cosa da provare?
+@ After a few steps the loss becomes enormous. What is the first thing to try?
+( ) Aspettare: il disturbo dei lotti si calmerà. | Un passo oltre il limite amplifica gli errori a ogni giro.
+@ Wait: the noise of the batches will calm down. | A step beyond the limit amplifies the errors every time.
+( ) Aggiungere strati. | La rete più grande avrebbe lo stesso problema di passo.
+@ Add layers. | The larger network would have the same problem with the step.
+(x) Accorciare il passo. | Se supera due diviso la curvatura massima, ogni rimbalzo è più alto del precedente.
+@ Shorten the step. | If it exceeds two divided by the largest curvature, every bounce is higher than the one before.
+:::
+::: domanda Che cosa fa la memoria ¦ What memory does
+In quale situazione l'inerzia porta il vantaggio più grande?
+@ In which situation does momentum bring the greatest advantage?
+( ) Quando la valle è rotonda. | Lì il passo semplice va già dritto al minimo.
+@ When the valley is round. | There the plain step already goes straight to the minimum.
+( ) Quando il gradiente è nullo. | Se il gradiente resta nullo la velocità si spegne da sola.
+@ When the gradient is null. | If the gradient stays null the velocity dies out on its own.
+(x) Quando la valle è molto più ripida in una direzione. | Il numero di passi cresce come $\kappa$ senza inerzia e come $\sqrt\kappa$ con l'inerzia.
+@ When the valley is much steeper in one direction. | The number of steps grows like $\kappa$ without momentum and like $\sqrt\kappa$ with momentum.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il gradiente si stima su un lotto di esempi scelti a caso: impreciso, e molto più economico.
+@ The gradient is estimated on a batch of examples chosen at random: imprecise, and much cheaper.
+- Il passo ha un limite, deciso dalla direzione più ripida.
+@ The step has a limit, decided by the steepest direction.
+- L'inerzia somma le spinte concordi e compensa quelle alterne; Adam dà a ogni peso il suo passo.
+@ Momentum adds up the pushes that agree and compensates the alternating ones; Adam gives every weight its own step.
+- Il passo si accorcia col tempo, e ci si ferma guardando dati mai usati per imparare.
+@ The step is shortened over time, and we stop by looking at data never used for learning.
+:::
+**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Addestrare, dosare, progettare](unit:ottimizzazione-libera-e-vincolata-4).
+@ **Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Training, dosing, designing](unit:ottimizzazione-libera-e-vincolata-4).
+**Dopo questa lezione**: [Andare in profondità](unit:gradiente-e-retropropagazione-4).
+@ **After this lesson**: [Going deep](unit:gradiente-e-retropropagazione-4).
+**Per approfondire**: L. Bottou, F. Curtis, J. Nocedal, «Optimization Methods for Large-Scale Machine Learning», *SIAM Review*, 2018; D. Kingma, J. Ba, «Adam: A Method for Stochastic Optimization», 2014.
+@ **Further reading**: L. Bottou, F. Curtis, J. Nocedal, “Optimization Methods for Large-Scale Machine Learning”, *SIAM Review*, 2018; D. Kingma, J. Ba, “Adam: A Method for Stochastic Optimization”, 2014.

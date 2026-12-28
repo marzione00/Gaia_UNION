@@ -176,8 +176,8 @@ export const copia = rete => ({
 
 /** Il cammino di un punto che scende una superficie `f` con gradiente `g`, partendo da `da`; `rumore` disturba il gradiente
  * come fa un gruppo piccolo di esempi. Si ferma se scappa lontano. */
-export function scendi(g, da, { moto = 'semplice', passo = 0.1, passi = 60, rumore = 0, seme = 1 } = {}) {
-    const muovi = MOTI[moto](),
+export function scendi(g, da, { moto = 'semplice', passo = 0.1, passi = 60, rumore = 0, seme = 1, ...altro } = {}) {
+    const muovi = MOTI[moto](altro),
         r = generatore(seme),
         via = [da];
     for (let k = 0; k < passi; k++) {
@@ -189,10 +189,10 @@ export function scendi(g, da, { moto = 'semplice', passo = 0.1, passi = 60, rumo
     }
     return via;
 }
-/** Una valle stretta: ripida in una direzione, quasi piana nell'altra. */
+/** Una valle stretta: in una direzione la parete è sessantaquattro volte più ripida che nell'altra. */
 export const VALLE = {
-    f: ([a, b]) => 0.5 * (a * a + 16 * b * b),
-    g: ([a, b]) => [a, 16 * b],
+    f: ([a, b]) => 0.5 * (a * a + 64 * b * b),
+    g: ([a, b]) => [a, 64 * b],
     minimo: [0, 0]
 };
 

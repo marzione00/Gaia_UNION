@@ -35,9 +35,7 @@ def frasi(testo):
 if __name__ == '__main__':
     for cartella in ('content/frontiera', 'lingue/en/contenuti/frontiera'):
         base = RADICE / cartella
-        righe = [
-            ' '.join(frasi((base / f'lezioni/{s}-{k}.md').read_text())) for s in STAZIONI for k in range(1, 5)
-        ]
+        righe = [' '.join(frasi((base / f'lezioni/{s}-{k}.md').read_text())) for s in STAZIONI for k in range(1, 5)]
         fuori = base / 'testi/statistica.md'
         fuori.parent.mkdir(exist_ok=True)
         fuori.write_text('\n\n'.join(righe) + '\n')

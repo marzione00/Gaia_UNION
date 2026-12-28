@@ -241,7 +241,9 @@ def induzione():
         if giro % 1000 == 999:
             z = avanti(S[:, :-1]).v
             print('  giro', giro + 1, 'giuste oltre la metà', round(giuste(z[:, 13:], S[:, 14:]), 3))
-    scrivi('induzione', 'Due strati di sola attenzione, una testa ciascuno: 10 simboli, 24 posti, vettori di 32 numeri.', p)
+    scrivi(
+        'induzione', 'Due strati di sola attenzione, una testa ciascuno: 10 simboli, 24 posti, vettori di 32 numeri.', p
+    )
     S = prove(np.random.default_rng(99), 400)
     z = avanti(S[:, :-1]).v
     print('  dopo i pesi arrotondati', round(giuste(z[:, 13:], S[:, 14:]), 3))

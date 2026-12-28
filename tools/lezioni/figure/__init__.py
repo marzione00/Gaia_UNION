@@ -8,6 +8,7 @@ from . import (  # noqa: F401
     analisi,
     apprendimento,
     discreta,
+    neurali,
     piu_variabili,
     probabilita,
     sistemi,

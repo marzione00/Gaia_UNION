@@ -78,9 +78,14 @@ test('grafo di un conto: derivate uguali alle differenze, e le strade doppie si 
     for (const n of ['w', 'x']) circa(derivata[n], prova[n], 1e-8, n);
 });
 test('movimenti: sulla valle il passo semplice rimpicciolisce ogni lato di un fattore fisso', () => {
-    const via = N.scendi(N.VALLE.g, [-4, 1.2], { moto: 'semplice', passo: 0.05, passi: 10 });
-    circa(via.at(-1)[0], -4 * 0.95 ** 10, 1e-9);
-    circa(via.at(-1)[1], 1.2 * 0.2 ** 10, 1e-9);
+    const via = N.scendi(N.VALLE.g, [-4, 0.6], { moto: 'semplice', passo: 0.02, passi: 10 });
+    circa(via.at(-1)[0], -4 * 0.98 ** 10, 1e-9);
+    circa(via.at(-1)[1], 0.6 * 0.28 ** 10, 1e-9);
+    // con l'inerzia giusta ogni passo toglie un fattore vicino a sette noni, contro sessantatré sessantacinquesimi
+    const fine = o => N.VALLE.f(N.scendi(N.VALLE.g, [-4, 0.6], { passi: 100, ...o }).at(-1));
+    assert.ok(
+        fine({ moto: 'inerzia', passo: 4 / 81, beta: 49 / 81 }) < 1e-6 * fine({ moto: 'semplice', passo: 2 / 65 })
+    );
     const h = 1e-6,
         [a, b] = [0.4, -0.7];
     tutti(
