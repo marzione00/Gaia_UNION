@@ -45,7 +45,7 @@ const TAVOLA = ['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'RX', 'RY', 'RZ', 'SWAP'],
         ['-pi/4', -Math.PI / 4],
         ['-pi/2', -Math.PI / 2]
     ];
-const NOMI = { RX: 'Rx', RY: 'Ry', RZ: 'Rz', SWAP: '×', Sdg: 'S†', Tdg: 'T†' },
+const NOMI = { SX: '√X', SXdg: '√X†', RX: 'Rx', RY: 'Ry', RZ: 'Rz', SWAP: '×', Sdg: 'S†', Tdg: 'T†' },
     colore = f => `hsl(${((f / Math.PI) * 180 + 570) % 360} 82% 70%)`;
 const pigreco = a => (faseTeX(a) || numero(a)).replace('\\pi', 'π').replace('-', '−');
 

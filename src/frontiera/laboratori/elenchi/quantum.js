@@ -65,5 +65,58 @@ export const QUANTUM = {
             ['Tre risposte', 'sistemi-composti-ed-entanglement-4', 'tre']
         ],
         apri: () => import('../coppie.js')
+    },
+    giri: {
+        nome: 'Giri',
+        galassia: 'quantum',
+        stazione: 'porte-a-un-qubit',
+        testo: 'Applica la stessa porta più volte, costruisci una matrice da un asse e un angolo, raggiungi una porta con tre manopole, correggi una spinta sbagliata.',
+        banco: [
+            ['La porta ripetuta', 'porte-a-un-qubit-1'],
+            ['Asse e angolo', 'porte-a-un-qubit-2'],
+            ['Tre manopole', 'porte-a-un-qubit-3'],
+            ['La spinta sbagliata', 'porte-a-un-qubit-4']
+        ],
+        apri: () => import('../giri.js')
+    },
+    registro: {
+        nome: 'Registro',
+        galassia: 'quantum',
+        stazione: 'porte-a-piu-qubit',
+        testo: 'Segui otto configurazioni attraverso un circuito, guarda chi cambia sotto un CNOT, dimentica uno scarto, scrivi tutti i valori di una funzione.',
+        banco: [
+            ['Le configurazioni', 'porte-a-piu-qubit-1'],
+            ['Chi cambia', 'porte-a-piu-qubit-2'],
+            ['Lo scarto', 'porte-a-piu-qubit-3'],
+            ['Tutti i valori', 'porte-a-piu-qubit-4']
+        ],
+        apri: () => import('../registro.js')
+    },
+    officina: {
+        nome: 'Officina',
+        galassia: 'quantum',
+        stazione: 'universalita-e-compilazione',
+        testo: 'Avvicinati a una porta con parole di H e T, smonta una porta controllata, accorcia un circuito, portalo su una macchina vera, segui i segni finché si può.',
+        banco: [
+            ['Le parole', 'universalita-e-compilazione-1'],
+            ['I tre pezzi', 'universalita-e-compilazione-2'],
+            ['Riscrivere', 'universalita-e-compilazione-3'],
+            ['La mappa', 'universalita-e-compilazione-3', 'mappa'],
+            ['I segni', 'universalita-e-compilazione-4']
+        ],
+        apri: () => import('../officina.js')
+    },
+    esecuzioni: {
+        nome: 'Esecuzioni',
+        galassia: 'quantum',
+        stazione: 'programmazione-in-qiskit-e-q',
+        testo: 'Scrivi un programma e guarda il circuito che costruisce, confronta tre linguaggi, conta quante esecuzioni servono, ripeti un esperimento con i suoi guasti.',
+        banco: [
+            ['Il programma', 'programmazione-in-qiskit-e-q-1'],
+            ['Tre linguaggi', 'programmazione-in-qiskit-e-q-2'],
+            ['Le frequenze', 'programmazione-in-qiskit-e-q-3'],
+            ['L’esperimento', 'programmazione-in-qiskit-e-q-4']
+        ],
+        apri: () => import('../esecuzioni.js')
     }
 };
