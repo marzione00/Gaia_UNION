@@ -14,6 +14,7 @@ from . import (  # noqa: F401
     piu_variabili,
     probabilita,
     quantistica,
+    rumore,
     sistemi,
     software,
     statistica,

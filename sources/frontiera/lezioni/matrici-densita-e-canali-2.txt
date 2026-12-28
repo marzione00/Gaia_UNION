@@ -1,0 +1,317 @@
+unit: matrici-densita-e-canali-2
+titolo: Metà di una coppia ¦ Half of a pair
+sottotitolo: Di uno stato si può sapere tutto, e delle sue parti niente ¦ One can know everything about a state, and nothing about its parts
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un segreto ben tenuto ¦ A well-kept secret
+Ada e Bruno hanno due qubit nello stato $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Dello stato si sa tutto: è scritto qui, senza monete né sorgenti difettose. Ada ha soltanto il suo qubit. Quale stato ha?
+@ Ada and Bruno have two qubits in the state $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Everything is known about the state: it is written here, with no coins and no faulty sources. Ada has only her own qubit. What state does it have?
+:::
+Nessun vettore funziona. Qualunque domanda Ada faccia al suo qubit, la risposta è a caso, mentre un vettore ha sempre almeno una domanda con risposta certa. La lezione precedente ha preparato lo strumento: ad Ada spetta una matrice densità, anche se nessuno ha lanciato monete.
+@ No vector works. Whatever question Ada asks her qubit, the answer is random, while a vector always has at least one question with a certain answer. The previous lesson prepared the tool: Ada is entitled to a density matrix, even though nobody has tossed any coin.
+E c'è una seconda domanda. Bruno, lontano, può misurare il suo qubit, girarlo, distruggerlo. Che cosa cambia per Ada, finché lui tace?
+@ And there is a second question. Bruno, far away, can measure his qubit, turn it, destroy it. What changes for Ada, as long as he says nothing?
+
+# idea
+::: idea Il confronto e le colonne ¦ The comparison and the columns
+Due colonne di cifre, ciascuna riempita con una moneta, possono essere uguali riga per riga. Chi vede soltanto la prima ha un elenco qualunque. La regola sta nel confronto, e strappando il foglio in due si perde tutta.
+@ Two columns of digits, each filled with a coin, can be equal row by row. Whoever sees only the first has an ordinary list. The rule lies in the comparison, and tearing the sheet in two loses it all.
+:::
+Per ottenere ciò che resta ad Ada si fa quello che fa chi strappa il foglio: si considerano tutti i modi in cui l'altra parte può essere andata, e si sommano le probabilità. L'operazione si chiama **traccia parziale**.
+@ To obtain what is left to Ada one does what the person tearing the sheet does: consider all the ways in which the other part may have gone, and add the probabilities. The operation is called **partial trace**.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nelle due colonne le cifre erano già scritte. In una coppia intrecciata nessuna risposta è decisa prima, come mostra il [gioco delle due domande](unit:sistemi-composti-ed-entanglement-4).
+@ In the two columns the digits were already written. In an entangled pair no answer is decided beforehand, as the [game of the two questions](unit:sistemi-composti-ed-entanglement-4) shows.
+- Il foglio si può rincollare. Due qubit separati si ricongiungono soltanto se si incontrano di nuovo, oppure se Bruno comunica ciò che ha letto.
+@ The sheet can be glued back together. Two separated qubits are rejoined only if they meet again, or if Bruno communicates what he has read.
+
+# esperimento
+Nel laboratorio la coppia è $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno sceglie una direzione e misura: le due frecce sono gli stati che restano ad Ada, uno per ogni risposta. Il punto verde è ciò che Ada ha finché Bruno tace.
+@ In the laboratory the pair is $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno chooses a direction and measures: the two arrows are the states left to Ada, one for each answer. The green point is what Ada has as long as Bruno says nothing.
+::: previsione Bruno cambia strumento ¦ Bruno changes instrument
+Con il legame al massimo, Bruno passa dalla direzione $0°$ alla direzione $90°$. Come cambia la quota di $0$ che legge Ada?
+@ With the bond at its maximum, Bruno goes from direction $0°$ to direction $90°$. How does the share of $0$ read by Ada change?
+( ) Passa dal $100\%$ al $50\%$.
+@ It goes from $100\%$ to $50\%$.
+( ) Dipende da che cosa ha letto Bruno, e quindi cambia ogni volta.
+@ It depends on what Bruno read, and so it changes every time.
+(x) Resta il $50\%$.
+@ It stays $50\%$.
+( ) Scende un poco, perché la misura disturba anche il suo qubit.
+@ It falls a little, because the measurement disturbs her qubit too.
+>>> esito
+Cambiano le due frecce: prima $\ket0$ e $\ket1$, poi $\ket+$ e $\ket-$. La loro media è sempre il centro. Bruno decide con quale ricetta si prepara lo stato di Ada, e la ricetta è proprio ciò che nessuna misura rivela.
+@ The two arrows change: first $\ket0$ and $\ket1$, then $\ket+$ and $\ket-$. Their average is always the centre. Bruno decides by which recipe Ada's state is prepared, and the recipe is precisely what no measurement reveals.
+:::
+::: laboratorio miscele
+{"vista":"meta","legame":60,"misura":0}
+---
+Con il legame all'$87\%$ gira la direzione di Bruno da $0°$ a $180°$ e segui il punto verde. Poi ferma Bruno e cambia il legame: quando l'entropia di Ada vale mezzo bit? Che cosa succede alle due frecce quando il legame è zero?
+@ With the bond at $87\%$ turn Bruno's direction from $0°$ to $180°$ and follow the green point. Then stop Bruno and change the bond: when is Ada's entropy half a bit? What happens to the two arrows when the bond is zero?
+:::
+Il punto sta fermo, mentre le frecce cambiano direzione e frequenza. Mezzo bit si ha con un legame vicino al $63\%$. Senza legame le due frecce coincidono: Ada ha un vettore tutto suo, e Bruno può fare quello che vuole.
+@ The point stays still, while the arrows change direction and frequency. Half a bit is reached with a bond close to $63\%$. Without a bond the two arrows coincide: Ada has a vector all her own, and Bruno can do whatever he wants.
+
+# formalismo
+Scriviamo le ampiezze della coppia nella [tabella](unit:sistemi-composti-ed-entanglement-1) $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$: la riga è il qubit di Ada, la colonna quello di Bruno. Se Bruno legge $0$ ad Ada resta la prima colonna, se legge $1$ la seconda. Dimenticando la risposta si sommano le due tabelle:
+@ We write the amplitudes of the pair in the [table](unit:sistemi-composti-ed-entanglement-1) $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$: the row is Ada's qubit, the column Bruno's. If Bruno reads $0$ Ada is left with the first column, if he reads $1$ with the second. Forgetting the answer we add the two tables:
+= $$\rho_A=\begin{pmatrix}a\\c\end{pmatrix}\begin{pmatrix}a^*&c^*\end{pmatrix}+\begin{pmatrix}b\\d\end{pmatrix}\begin{pmatrix}b^*&d^*\end{pmatrix}=MM^\dagger.$$
+::: definizione Traccia parziale ¦ Partial trace
+La **matrice densità ridotta** di Ada è
+@ Ada's **reduced density matrix** is
+= $$\rho_A=\operatorname{Tr}_B\ket\Psi\bra\Psi=\sum_k\bra{k}_B\,\ket\Psi\bra\Psi\,\ket{k}_B,$$
+dove $k$ corre su una base qualunque del qubit di Bruno.
+@ where $k$ runs over any basis of Bruno's qubit.
+:::
+::: lettura Le righe si moltiplicano ¦ The rows are multiplied
+{{fig:righechesimoltiplicano}}
+---
+$$\rho_A=\begin{pmatrix}\parte{u}{a^2+b^2}&\parte{m}{ac+bd}\\\parte{m}{ac+bd}&\parte{v}{c^2+d^2}\end{pmatrix}$$
+[u] ⟦la prima riga¦the first row⟧ : la probabilità che Ada legga $0$
+@ the probability that Ada reads $0$
+[v] ⟦la seconda riga¦the second row⟧ : la probabilità che legga $1$
+@ the probability that she reads $1$
+[m] ⟦riga per riga¦row times row⟧ : quanto le due righe sono allineate. Se sono perpendicolari l'accordo è zero
+@ how much the two rows are aligned. If they are perpendicular the agreement is zero
+:::
+(Le ampiezze della figura sono reali; con quelle complesse la seconda riga va coniugata.)
+@ (The amplitudes in the figure are real; with complex ones the second row must be conjugated.)
+::: legge Chi è lontano non si fa sentire ¦ Whoever is far away goes unheard
+Le probabilità di Ada dipendono soltanto da $\rho_A$. Qualunque porta o misura Bruno applichi al proprio qubit, finché non comunica il risultato $\rho_A$ resta uguale.
+@ Ada's probabilities depend only on $\rho_A$. Whatever gate or measurement Bruno applies to his own qubit, as long as he does not communicate the result $\rho_A$ stays the same.
+:::
+L'intreccio quindi **non trasporta messaggi**. Il legame si vede soltanto confrontando i due elenchi di risposte, e il confronto viaggia per vie ordinarie.
+@ Entanglement therefore **does not carry messages**. The bond is seen only by comparing the two lists of answers, and the comparison travels by ordinary means.
+**Quanto manca ad Ada.** Per una coppia in uno stato puro la lunghezza $\ell$ del punto di Ada e il [legame](unit:sistemi-composti-ed-entanglement-2) $C$ soddisfano $\ell^2+C^2=1$. Gli autovalori di $\rho_A$ sono i pesi $\tfrac{1\pm\ell}2$ della forma di Schmidt, e quelli di $\rho_B$ sono gli stessi.
+@ **How much Ada is missing.** For a pair in a pure state the length $\ell$ of Ada's point and the [bond](unit:sistemi-composti-ed-entanglement-2) $C$ satisfy $\ell^2+C^2=1$. The eigenvalues of $\rho_A$ are the weights $\tfrac{1\pm\ell}2$ of the Schmidt form, and those of $\rho_B$ are the same.
+::: legge Ignoranza alla pari ¦ Equal ignorance
+Se la coppia è in uno stato puro, le due metà hanno la stessa entropia: $S(\rho_A)=S(\rho_B)$. È un bit per una coppia di Bell, zero per un prodotto.
+@ If the pair is in a pure state, the two halves have the same entropy: $S(\rho_A)=S(\rho_B)$. It is one bit for a Bell pair, zero for a product.
+:::
+Con le monete ordinarie accade il contrario: chi sa tutto della coppia sa tutto di ogni moneta. Qui le parti possono essere **più** ignote dell'intero.
+@ With ordinary coins the opposite happens: whoever knows everything about the pair knows everything about each coin. Here the parts can be **more** unknown than the whole.
+**Il cammino inverso.** Ogni matrice densità si può leggere come metà di uno stato puro più grande. Se $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, basta la coppia $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$. Si dice che la si è **purificata**. Una sorgente difettosa e una metà di coppia sono, per chi le riceve, la stessa cosa: spesso il difetto è proprio questo, un legame con qualcosa che nessuno sta guardando.
+@ **The reverse path.** Every density matrix can be read as half of a larger pure state. If $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, the pair $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$ is enough. We say it has been **purified**. A faulty source and half of a pair are, for whoever receives them, the same thing: often the defect is precisely this, a bond with something nobody is looking at.
+::: metodo Trovare lo stato di una parte ¦ Finding the state of a part
+1. Metti le ampiezze in una tabella, con la parte che interessa sulle righe.
+@ Put the amplitudes in a table, with the part of interest on the rows.
+2. Moltiplica ogni riga per ogni riga, coniugando la seconda: sono gli elementi di $\rho$.
+@ Multiply each row by each row, conjugating the second: these are the elements of $\rho$.
+3. Controlla che la diagonale sommi a $1$.
+@ Check that the diagonal adds up to $1$.
+4. Ricava il punto, la lunghezza $\ell$ e i pesi $\tfrac{1\pm\ell}2$.
+@ Obtain the point, the length $\ell$ and the weights $\tfrac{1\pm\ell}2$.
+:::
+::: approfondimento Metà di venti qubit ¦ Half of twenty qubits
+Prendi venti qubit in uno stato puro scelto a caso e guardane dieci. Quanto sono ignoti? Al massimo dieci bit. Don Page calcolò nel $1993$ la media: circa $9{,}28$ bit, cioè il massimo meno $0{,}72$. Più il sistema è grande, più ogni sua metà somiglia al puro caso, anche se l'intero è uno stato preciso. È uno dei modi in cui si spiega perché un pezzo di materia isolato appaia caldo e disordinato a chi ne osserva una parte.
+@ Take twenty qubits in a pure state chosen at random and look at ten of them. How unknown are they? At most ten bits. Don Page computed the average in $1993$: about $9.28$ bits, that is the maximum minus $0.72$. The larger the system, the more each half of it resembles pure chance, even though the whole is a definite state. It is one of the ways of explaining why an isolated piece of matter looks hot and disordered to whoever observes a part of it.
+:::
+
+# dimostrazione
+**Le probabilità di Ada.** Ada legge $m$ e Bruno $k$ con probabilità $|\bra m\bra k\Psi\rangle|^2$. La probabilità di $m$, qualunque cosa legga Bruno, è la somma su $k$: $\sum_k\bra m\braket k\Psi\braket\Psi k\ket m=\bra m\rho_A\ket m$. $\square$
+@ **Ada's probabilities.** Ada reads $m$ and Bruno $k$ with probability $|\bra m\bra k\Psi\rangle|^2$. The probability of $m$, whatever Bruno reads, is the sum over $k$: $\sum_k\bra m\braket k\Psi\braket\Psi k\ket m=\bra m\rho_A\ket m$. $\square$
+**Bruno gira il suo qubit.** Una porta $U$ su Bruno trasforma la tabella in $MU^{\mathsf T}$. Allora $\rho_A$ diventa $MU^{\mathsf T}(MU^{\mathsf T})^\dagger=M\,U^{\mathsf T}U^*M^\dagger=MM^\dagger$, perché $U^{\mathsf T}U^*=(U^\dagger U)^{\mathsf T}=I$. $\square$
+@ **Bruno turns his qubit.** A gate $U$ on Bruno transforms the table into $MU^{\mathsf T}$. Then $\rho_A$ becomes $MU^{\mathsf T}(MU^{\mathsf T})^\dagger=M\,U^{\mathsf T}U^*M^\dagger=MM^\dagger$, because $U^{\mathsf T}U^*=(U^\dagger U)^{\mathsf T}=I$. $\square$
+**Bruno misura.** Misurare in una base diversa equivale a girare prima di misurare, e la somma sulle risposte è la stessa di prima. Per questo la base della traccia parziale è a piacere. $\square$
+@ **Bruno measures.** Measuring in a different basis amounts to turning before measuring, and the sum over the answers is the same as before. That is why the basis of the partial trace is free. $\square$
+**Entropie uguali.** Con i valori singolari $M=\sigma_0u_0v_0^{\mathsf T}+\sigma_1u_1v_1^{\mathsf T}$. Allora $MM^\dagger$ ha autovalori $\sigma_0^2,\sigma_1^2$, e la matrice di Bruno, $M^{\mathsf T}M^*$, gli stessi. $\square$
+@ **Equal entropies.** With the singular values $M=\sigma_0u_0v_0^{\mathsf T}+\sigma_1u_1v_1^{\mathsf T}$. Then $MM^\dagger$ has eigenvalues $\sigma_0^2,\sigma_1^2$, and Bruno's matrix, $M^{\mathsf T}M^*$, the same ones. $\square$
+
+# esempi
+::: esempio Una coppia sbilanciata ¦ An unbalanced pair
+La coppia è $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Trova $\rho_A$ e l'entropia. Poi Bruno misura lungo $\ket+,\ket-$: che cosa riceve Ada?
+@ The pair is $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Find $\rho_A$ and the entropy. Then Bruno measures along $\ket+,\ket-$: what does Ada receive?
+**La metà.** Righe $(\tfrac{\sqrt3}2,0)$ e $(0,\tfrac12)$: $\rho_A=\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$, entropia $0{,}81$ bit.
+@ **The half.** Rows $(\tfrac{\sqrt3}2,0)$ and $(0,\tfrac12)$: $\rho_A=\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$, entropy $0.81$ bits.
+**La misura di Bruno.** Ognuna delle due risposte esce metà delle volte, e lascia ad Ada $\tfrac{\sqrt3}2\ket0\pm\tfrac12\ket1$.
+@ **Bruno's measurement.** Each of the two answers comes out half the time, and leaves Ada $\tfrac{\sqrt3}2\ket0\pm\tfrac12\ket1$.
+**La lettura.** Sono i due stati a $\pm60°$, che alla pari danno $z=\tfrac12$: di nuovo $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. Sono le due ricette della lezione precedente, e Bruno sceglie quale usare.
+@ **The reading.** They are the two states at $\pm60°$, which half and half give $z=\tfrac12$: again $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. They are the two recipes of the previous lesson, and Bruno chooses which to use.
+:::
+::: esempio Tre termini ¦ Three terms
+$\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Trova $\rho_A$, la lunghezza e il legame.
+@ $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Find $\rho_A$, the length and the bond.
+**La matrice.** Righe $\tfrac1{\sqrt3}(1,1)$ e $\tfrac1{\sqrt3}(1,0)$: $\rho_A=\tfrac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
+@ **The matrix.** Rows $\tfrac1{\sqrt3}(1,1)$ and $\tfrac1{\sqrt3}(1,0)$: $\rho_A=\tfrac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
+**Il punto.** $x=\tfrac23$ e $z=\tfrac13$: $\ell=\tfrac{\sqrt5}3\approx0{,}745$.
+@ **The point.** $x=\tfrac23$ and $z=\tfrac13$: $\ell=\tfrac{\sqrt5}3\approx0.745$.
+**Il legame.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, e $\tfrac59+\tfrac49=1$. L'entropia è $0{,}55$ bit.
+@ **The bond.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, and $\tfrac59+\tfrac49=1$. The entropy is $0.55$ bits.
+:::
+::: esempio Uno scarto dimenticato ¦ Forgotten garbage
+Un circuito porta $\ket+$ in $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, dove $s$ è un qubit di servizio che nessuno guarda più, e $\braket{s_0}{s_1}=\tfrac12$. Che cosa resta del qubit principale?
+@ A circuit takes $\ket+$ to $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, where $s$ is a service qubit nobody looks at any more, and $\braket{s_0}{s_1}=\tfrac12$. What remains of the main qubit?
+**La matrice.** Diagonale $\tfrac12,\tfrac12$, e fuori $\tfrac12\braket{s_1}{s_0}=\tfrac14$.
+@ **The matrix.** Diagonal $\tfrac12,\tfrac12$, and off it $\tfrac12\braket{s_1}{s_0}=\tfrac14$.
+**L'effetto.** $x=\tfrac12$: una misura lungo $\ket+,\ket-$ dà $\ket+$ nel $75\%$ dei casi, contro il $100\%$ di prima.
+@ **The effect.** $x=\tfrac12$: a measurement along $\ket+,\ket-$ gives $\ket+$ in $75\%$ of cases, against the $100\%$ of before.
+**La lettura.** È il prezzo dello [scarto lasciato in giro](unit:porte-a-piu-qubit-3), scritto con una matrice densità. Se i due stati di servizio fossero uguali il danno sarebbe nullo, se fossero perpendicolari sarebbe completo.
+@ **The reading.** It is the price of [garbage left lying around](unit:porte-a-piu-qubit-3), written with a density matrix. If the two service states were equal the damage would be zero, if they were perpendicular it would be complete.
+:::
+```python Metà di una coppia, mentre l'altra viene misurata ¦ Half of a pair, while the other is measured
+from math import cos, log2, radians, sin, sqrt
+
+def ⟦meta¦half⟧(a, b, c, d):
+    """⟦Il punto (x, z) della parte di sinistra, per ampiezze reali.¦The point (x, z) of the left part, for real amplitudes.⟧"""
+    return 2 * (a * c + b * d), a * a + b * b - c * c - d * d
+
+def ⟦entropia¦entropy⟧(x, z):
+    l = sqrt(x * x + z * z)
+    return abs(sum(p * log2(p) for p in ((1 + l) / 2, (1 - l) / 2) if p > 1e-12))
+
+⟦stati¦states⟧ = {"Bell": (1, 0, 0, 1), "⟦sbilanciata¦unbalanced⟧": (sqrt(3), 0, 0, 1), "⟦tre termini¦three terms⟧": (1, 1, 1, 0)}
+for ⟦nome¦name⟧, v in ⟦stati¦states⟧.items():
+    n = sqrt(sum(k * k for k in v))
+    a, b, c, d = (k / n for k in v)
+    x, z = ⟦meta¦half⟧(a, b, c, d)
+    print(f"{⟦nome¦name⟧:12} x = {x:.3f}, z = {z:.3f}, {⟦entropia¦entropy⟧(x, z):.3f} bit")
+    for ⟦gradi¦degrees⟧ in (0, 60, 90):
+        u, w = cos(radians(⟦gradi¦degrees⟧ / 2)), sin(radians(⟦gradi¦degrees⟧ / 2))
+        ⟦media¦mean⟧, ⟦quote¦shares⟧ = [0, 0], []
+        for p, q in ((u, w), (-w, u)):             # ⟦le due risposte di Bruno¦Bruno's two answers⟧
+            ⟦su¦up⟧, ⟦giu¦down⟧ = a * p + b * q, c * p + d * q
+            ⟦quote¦shares⟧.append(⟦su¦up⟧**2 + ⟦giu¦down⟧**2)
+            ⟦media¦mean⟧[0] += 2 * ⟦su¦up⟧ * ⟦giu¦down⟧     # ⟦già pesata con la quota¦already weighted with the share⟧
+            ⟦media¦mean⟧[1] += ⟦su¦up⟧**2 - ⟦giu¦down⟧**2
+        print(f"   ⟦Bruno a¦Bruno at⟧ {⟦gradi¦degrees⟧:2}°: {⟦quote¦shares⟧[0]:.3f} {⟦quote¦shares⟧[1]:.3f}  ⟦media¦average⟧ {⟦media¦mean⟧[0] + 1e-9:.3f} {⟦media¦mean⟧[1] + 1e-9:.3f}")
+>>> uscita
+Bell         x = 0.000, z = 0.000, 1.000 bit
+⟦   Bruno a  0°: 0.500 0.500  media 0.000 0.000¦   Bruno at  0°: 0.500 0.500  average 0.000 0.000⟧
+⟦   Bruno a 60°: 0.500 0.500  media 0.000 0.000¦   Bruno at 60°: 0.500 0.500  average 0.000 0.000⟧
+⟦   Bruno a 90°: 0.500 0.500  media 0.000 0.000¦   Bruno at 90°: 0.500 0.500  average 0.000 0.000⟧
+⟦sbilanciata  x = 0.000, z = 0.500, 0.811 bit¦unbalanced   x = 0.000, z = 0.500, 0.811 bit⟧
+⟦   Bruno a  0°: 0.750 0.250  media 0.000 0.500¦   Bruno at  0°: 0.750 0.250  average 0.000 0.500⟧
+⟦   Bruno a 60°: 0.625 0.375  media 0.000 0.500¦   Bruno at 60°: 0.625 0.375  average 0.000 0.500⟧
+⟦   Bruno a 90°: 0.500 0.500  media 0.000 0.500¦   Bruno at 90°: 0.500 0.500  average 0.000 0.500⟧
+⟦tre termini  x = 0.667, z = 0.333, 0.550 bit¦three terms  x = 0.667, z = 0.333, 0.550 bit⟧
+⟦   Bruno a  0°: 0.667 0.333  media 0.667 0.333¦   Bruno at  0°: 0.667 0.333  average 0.667 0.333⟧
+⟦   Bruno a 60°: 0.872 0.128  media 0.667 0.333¦   Bruno at 60°: 0.872 0.128  average 0.667 0.333⟧
+⟦   Bruno a 90°: 0.833 0.167  media 0.667 0.333¦   Bruno at 90°: 0.833 0.167  average 0.667 0.333⟧
+```
+Le quote delle due risposte cambiano con la direzione di Bruno. La media resta, riga dopo riga, quella scritta in alto.
+@ The shares of the two answers change with Bruno's direction. The average stays, row after row, the one written above.
+
+# errori
+::: errore Usare l'intreccio per telefonare ¦ Using entanglement to make a phone call
+«Bruno misura e all'istante lo stato di Ada diventa $\ket0$ oppure $\ket1$.» Vero per chi conosce la risposta di Bruno. Ada, che la ignora, ha la stessa matrice densità di prima, e nessuna misura le dice che è successo qualcosa.
+@ “Bruno measures and at once Ada's state becomes $\ket0$ or $\ket1$.” True for whoever knows Bruno's answer. Ada, who does not, has the same density matrix as before, and no measurement tells her that anything has happened.
+:::
+::: errore Assegnare un vettore a ogni qubit ¦ Assigning a vector to each qubit
+In un registro intrecciato la domanda «in quale $\ket\psi$ è il qubit $3$?» ha risposta soltanto se quel qubit è separato da tutti gli altri. Negli altri casi la risposta è una matrice densità.
+@ In an entangled register the question “in which $\ket\psi$ is qubit $3$?” has an answer only if that qubit is separate from all the others. In the other cases the answer is a density matrix.
+:::
+::: errore Ricostruire l'intero dalle parti ¦ Rebuilding the whole from the parts
+$\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ hanno le stesse due metà, entrambe $\tfrac12I$, e sono stati perpendicolari. Le matrici ridotte dicono tutto delle parti e tacciono sul confronto.
+@ $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ have the same two halves, both $\tfrac12I$, and are perpendicular states. The reduced matrices say everything about the parts and keep silent about the comparison.
+:::
+
+# esercizi
+::: esercizio Righe e righe ¦ Rows and rows [base]
+$\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, nell'ordine $00,01,10,11$. Trova $\rho_A$.
+@ $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, in the order $00,01,10,11$. Find $\rho_A$.
+>>> soluzione
+**Le righe.** $\tfrac1{\sqrt{10}}(2,1)$ e $\tfrac1{\sqrt{10}}(1,2)$.
+@ **The rows.** $\tfrac1{\sqrt{10}}(2,1)$ and $\tfrac1{\sqrt{10}}(1,2)$.
+---
+**La matrice.** Diagonale $\tfrac5{10},\tfrac5{10}$, fuori $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0{,}5&0{,}4\\0{,}4&0{,}5\end{pmatrix}$.
+@ **The matrix.** Diagonal $\tfrac5{10},\tfrac5{10}$, off it $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0.5&0.4\\0.4&0.5\end{pmatrix}$.
+:::
+::: esercizio Che cosa legge Ada ¦ What Ada reads [base]
+Per lo stato dell'esercizio precedente, con quale probabilità Ada legge $\ket+$? Quanto vale il legame?
+@ For the state of the previous exercise, with what probability does Ada read $\ket+$? What is the bond?
+>>> soluzione
+**La lettura.** $x=0{,}8$: $\tfrac{1{,}8}2=0{,}9$.
+@ **The reading.** $x=0.8$: $\tfrac{1.8}2=0.9$.
+---
+**Il legame.** $z=0$ e $\ell=0{,}8$, quindi $C=\sqrt{1-0{,}64}=0{,}6$. Con il determinante: $2\cdot\tfrac{4-1}{10}=0{,}6$.
+@ **The bond.** $z=0$ and $\ell=0.8$, so $C=\sqrt{1-0.64}=0.6$. With the determinant: $2\cdot\tfrac{4-1}{10}=0.6$.
+:::
+::: esercizio Purificare una moneta ¦ Purifying a coin [medio]
+Una sorgente manda $\ket0$ nel $90\%$ dei casi e $\ket1$ negli altri. Scrivi una coppia in uno stato puro di cui il suo qubit sia una metà. Quanto è legata?
+@ A source sends $\ket0$ in $90\%$ of cases and $\ket1$ in the others. Write a pair in a pure state of which its qubit is one half. How bound is it?
+>>> soluzione
+**La coppia.** $\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$: le righe sono perpendicolari, e la diagonale è $0{,}9;0{,}1$.
+@ **The pair.** $\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$: the rows are perpendicular, and the diagonal is $0.9,0.1$.
+---
+**Il legame.** $2\sqrt{0{,}09}=0{,}6$.
+@ **The bond.** $2\sqrt{0.09}=0.6$.
+---
+**Altre risposte.** Girando il secondo qubit con una porta qualunque si ottengono altre purificazioni, tutte con la stessa metà.
+@ **Other answers.** By turning the second qubit with any gate we get other purifications, all with the same half.
+:::
+::: esercizio Tre qubit ¦ Three qubits [medio]
+Nello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ si perde il qubit di destra. Quale matrice densità resta agli altri due? È uno stato intrecciato?
+@ In the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ the right-hand qubit is lost. What density matrix is left to the other two? Is it an entangled state?
+>>> soluzione
+**La somma.** Il qubit perso valeva $0$ con $\ket{00}$ davanti, o $1$ con $\ket{11}$: $\rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket{11}\bra{11}$.
+@ **The sum.** The lost qubit was $0$ with $\ket{00}$ in front, or $1$ with $\ket{11}$: $\rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket{11}\bra{11}$.
+---
+**L'intreccio.** È svanito. Una moneta e due copie del suo risultato danno la stessa matrice: i due qubit sono concordi, come due fotocopie.
+@ **The entanglement.** It has vanished. A coin and two copies of its result give the same matrix: the two qubits agree, like two photocopies.
+:::
+::: esercizio Il punto sta fermo ¦ The point stays still [avanzato]
+Bruno misura la sua metà di $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ lungo una direzione a $\beta$ gradi dalla verticale. Trova le quote delle due risposte e gli stati di Ada, e verifica che la media è $(0,\cos\theta)$ nel piano $x,z$.
+@ Bruno measures his half of $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ along a direction $\beta$ degrees from the vertical. Find the shares of the two answers and Ada's states, and check that the average is $(0,\cos\theta)$ in the $x,z$ plane.
+>>> soluzione
+**Gli stati.** La risposta $+$ lascia, senza normalizzare, $\bigl(\cos\tfrac\theta2\cos\tfrac\beta2,\ \sin\tfrac\theta2\sin\tfrac\beta2\bigr)$; la risposta $-$ lascia $\bigl(-\cos\tfrac\theta2\sin\tfrac\beta2,\ \sin\tfrac\theta2\cos\tfrac\beta2\bigr)$.
+@ **The states.** The answer $+$ leaves, without normalizing, $\bigl(\cos\tfrac\theta2\cos\tfrac\beta2,\ \sin\tfrac\theta2\sin\tfrac\beta2\bigr)$; the answer $-$ leaves $\bigl(-\cos\tfrac\theta2\sin\tfrac\beta2,\ \sin\tfrac\theta2\cos\tfrac\beta2\bigr)$.
+---
+**Le quote.** Sono i quadrati delle lunghezze: $\tfrac{1\pm\cos\theta\cos\beta}2$.
+@ **The shares.** They are the squares of the lengths: $\tfrac{1\pm\cos\theta\cos\beta}2$.
+---
+**La media.** Per $z$ si sommano le differenze dei quadrati: $\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta$, perché $\cos^2\tfrac\beta2+\sin^2\tfrac\beta2=1$. Per $x$ i due doppi prodotti sono opposti: $0$. L'angolo $\beta$ è sparito. $\square$
+@ **The average.** For $z$ we add the differences of the squares: $\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta$, because $\cos^2\tfrac\beta2+\sin^2\tfrac\beta2=1$. For $x$ the two double products are opposite: $0$. The angle $\beta$ has disappeared. $\square$
+:::
+
+# domande
+::: domanda Sapere tutto e niente ¦ Knowing everything and nothing
+Una coppia di Bell è in uno stato puro. Quanti bit mancano a chi conosce l'intera coppia? E a chi ha soltanto una metà?
+@ A Bell pair is in a pure state. How many bits are missing to whoever knows the whole pair? And to whoever has only one half?
+(x) Zero, e uno. | L'intero ha entropia nulla, ogni metà è nel centro della palla.
+@ Zero, and one. | The whole has zero entropy, each half is at the centre of the ball.
+( ) Zero, e zero: chi sa tutto dell'intero sa tutto delle parti. | Vale per gli oggetti ordinari. Qui la notizia sta nel confronto.
+@ Zero, and zero: whoever knows everything about the whole knows everything about the parts. | That holds for ordinary objects. Here the news lies in the comparison.
+( ) Due, e uno. | Due bit mancherebbero se le due metà fossero monete indipendenti.
+@ Two, and one. | Two bits would be missing if the two halves were independent coins.
+:::
+::: domanda Un segnale da Bruno ¦ A signal from Bruno
+Bruno vuole mandare un bit ad Ada. Hanno mille coppie di Bell. Per dire «uno» misura tutte le sue metà lungo $z$, per dire «zero» lungo $x$. Funziona?
+@ Bruno wants to send Ada a bit. They have a thousand Bell pairs. To say “one” he measures all his halves along $z$, to say “zero” along $x$. Does it work?
+( ) Sì, con un numero di coppie più grande. | La differenza è zero, qualunque sia il numero.
+@ Yes, with a larger number of pairs. | The difference is zero, whatever the number.
+( ) Sì: nel primo caso Ada trova $\ket0$ e $\ket1$, nel secondo $\ket+$ e $\ket-$. | Sono due ricette della stessa matrice densità, e nessuna misura le separa.
+@ Yes: in the first case Ada finds $\ket0$ and $\ket1$, in the second $\ket+$ and $\ket-$. | They are two recipes for the same density matrix, and no measurement separates them.
+(x) No: in entrambi i casi ogni qubit di Ada è a caso. | $\rho_A=\tfrac12I$ resta uguale qualunque cosa faccia Bruno.
+@ No: in both cases each of Ada's qubits is random. | $\rho_A=\tfrac12I$ stays the same whatever Bruno does.
+:::
+::: domanda Il difetto nascosto ¦ The hidden defect
+Un qubit che dovrebbe essere in $\ket+$ ha matrice densità $\tfrac12I$. Quale spiegazione è compatibile?
+@ A qubit that should be in $\ket+$ has density matrix $\tfrac12I$. Which explanation is compatible?
+(x) Si è intrecciato al massimo con qualcosa che non controlliamo. | Metà di una coppia di Bell ha proprio questa matrice.
+@ It has become maximally entangled with something we do not control. | Half of a Bell pair has precisely this matrix.
+( ) Ha perso un poco di accordo, circa metà. | Metà dell'accordo lascerebbe $\tfrac14$ fuori dalla diagonale.
+@ It has lost some agreement, about half. | Half the agreement would leave $\tfrac14$ off the diagonal.
+( ) È stato girato per errore in $\ket0$. | $\ket0$ è puro, e la sua matrice ha un $1$ sulla diagonale.
+@ It was turned by mistake into $\ket0$. | $\ket0$ is pure, and its matrix has a $1$ on the diagonal.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lo stato di una parte è $\rho_A=MM^\dagger$: le righe della tabella, moltiplicate fra loro.
+@ The state of a part is $\rho_A=MM^\dagger$: the rows of the table, multiplied together.
+- Le due metà di una coppia pura hanno la stessa entropia, da zero a un bit.
+@ The two halves of a pure pair have the same entropy, from zero to one bit.
+- Bruno sceglie la ricetta, mai il punto: con l'intreccio non si trasmettono messaggi.
+@ Bruno chooses the recipe, never the point: entanglement transmits no messages.
+- Una miscela si può sempre leggere come un legame con qualcosa che è rimasto fuori dal conto.
+@ A mixture can always be read as a bond with something left out of the account.
+:::
+**Prima di questa lezione**: [Quando manca una notizia](unit:matrici-densita-e-canali-1); [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+@ **Before this lesson**: [When a piece of news is missing](unit:matrici-densita-e-canali-1); [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Il rumore ha una forma](unit:matrici-densita-e-canali-3).
+@ **After this lesson**: [Noise has a shape](unit:matrici-densita-e-canali-3).
+**Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 2.4.3 e 2.5; D. N. Page, «Average entropy of a subsystem», 1993; N. D. Mermin, *Quantum Computer Science*, capitolo 1.
+@ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 2.4.3 and 2.5; D. N. Page, “Average entropy of a subsystem”, 1993; N. D. Mermin, *Quantum Computer Science*, chapter 1.

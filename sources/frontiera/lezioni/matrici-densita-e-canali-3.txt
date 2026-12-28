@@ -1,0 +1,325 @@
+unit: matrici-densita-e-canali-3
+titolo: Il rumore ha una forma ¦ Noise has a shape
+sottotitolo: Ogni guasto deforma la palla degli stati, e la forma dice che cosa si perde ¦ Every fault deforms the ball of states, and the shape says what is lost
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un cavo capriccioso ¦ A capricious cable
+Un cavo trasporta qubit. Una volta su dieci, senza avvertire, applica una $X$ e scambia $\ket0$ con $\ket1$. Chi spedisce zeri e uni trova un errore ogni dieci. Un'amica spedisce $\ket+$ e $\ket-$, e giura che il cavo è perfetto. Ha ragione?
+@ A cable carries qubits. One time in ten, without warning, it applies an $X$ and swaps $\ket0$ with $\ket1$. Whoever sends zeros and ones finds one error in ten. A friend sends $\ket+$ and $\ket-$, and swears the cable is perfect. Is she right?
+:::
+Ha ragione: $X\ket+=\ket+$ e $X\ket-=-\ket-$, e un segno davanti a tutto non si vede. Lo stesso guasto è grave per uno stato e innocuo per un altro.
+@ She is right: $X\ket+=\ket+$ and $X\ket-=-\ket-$, and a sign in front of everything cannot be seen. The same fault is serious for one state and harmless for another.
+Per descrivere un rumore non basta quindi un numero. Serve sapere che cosa fa a ogni stato, cioè a un'infinità di punti. La buona notizia è che per un qubit solo l'infinità si riassume in una figura.
+@ To describe a noise one number is therefore not enough. We need to know what it does to every state, that is to infinitely many points. The good news is that for a single qubit the infinity is summed up in one figure.
+
+# idea
+::: idea Una palla fra le dita ¦ A ball between the fingers
+Prendi una palla di argilla e stringila fra due dita: diventa una lenticchia. Stringila da tutte le parti: si fa più piccola. Guardando la forma si capisce dove hanno premuto le dita. Un rumore fa così con la palla degli stati: ogni punto va in un altro punto, e l'immagine della palla intera è un ellissoide, che sta dentro la palla di partenza.
+@ Take a ball of clay and squeeze it between two fingers: it becomes a lentil. Squeeze it from every side: it gets smaller. Looking at the shape one understands where the fingers pressed. A noise does this to the ball of states: every point goes to another point, and the image of the whole ball is an ellipsoid, which lies inside the original ball.
+:::
+Dove la palla resta larga gli stati sopravvivono. Dove si schiaccia si perdono le differenze fra gli stati, e con loro l'informazione.
+@ Where the ball stays wide the states survive. Where it is flattened the differences between states are lost, and with them the information.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'argilla si può rimodellare. Una palla schiacciata dal rumore resta tale: per riportare i punti lontani fra loro servirebbe sapere che cosa è successo.
+@ Clay can be remodelled. A ball flattened by noise stays that way: to bring the points apart again one would need to know what happened.
+- Con le dita si ottiene qualunque forma. I rumori veri ne ammettono soltanto alcune: una frittella larga quanto la palla, per esempio, è impossibile.
+@ With fingers any shape can be obtained. Real noises allow only some: a pancake as wide as the ball, for example, is impossible.
+
+# esperimento
+Nel laboratorio si sceglie un rumore, la probabilità del guasto e quante volte di fila agisce. Il contorno verde è l'immagine della sfera, la freccia gialla l'immagine dello stato scelto.
+@ In the laboratory a noise is chosen, with the probability of the fault and how many times in a row it acts. The green outline is the image of the sphere, the yellow arrow the image of the chosen state.
+::: previsione Dieci piccoli guasti ¦ Ten small faults
+Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $10\%$, per dieci volte di fila. Quanto resta della freccia di $\ket+$?
+@ The sign between $\ket0$ and $\ket1$ is reversed with probability $10\%$, ten times in a row. How much is left of the arrow of $\ket+$?
+( ) Zero: dieci volte il dieci per cento fa cento.
+@ Zero: ten times ten per cent makes a hundred.
+(x) Circa un decimo.
+@ About a tenth.
+( ) Circa un terzo, cioè $0{,}9^{10}$.
+@ About a third, that is $0.9^{10}$.
+( ) Quasi tutta, perché i rovesci si annullano a coppie.
+@ Almost all of it, because the reversals cancel in pairs.
+>>> esito
+Ogni passaggio moltiplica la freccia per $1-2\cdot0{,}1=0{,}8$, e $0{,}8^{10}\approx0{,}107$. Il fattore è più piccolo di $0{,}9$ perché chi si rovescia passa dalla parte opposta: toglie un decimo e aggiunge un decimo contrario.
+@ Each pass multiplies the arrow by $1-2\cdot0.1=0.8$, and $0.8^{10}\approx0.107$. The factor is smaller than $0.9$ because whatever is reversed goes to the opposite side: it removes a tenth and adds a contrary tenth.
+:::
+::: laboratorio miscele
+{"vista":"palla","rumore":"scambio","p":0.1,"volte":1,"stato":60,"scelte":[{"nome":"⟦scambio, X¦flip, X⟧","rumore":"scambio","p":0.1,"stato":60},{"nome":"⟦segno, Z¦sign, Z⟧","rumore":"segno","p":0.1,"stato":60},{"nome":"⟦perdita dello stato¦loss of the state⟧","rumore":"perdita","p":0.2,"stato":60},{"nome":"⟦caduta in 0¦decay to 0⟧","rumore":"caduta","p":0.2,"stato":150}]}
+---
+Per ogni rumore cerca lo stato che ne esce meglio. Poi scegli lo scambio e porta la probabilità al $50\%$: che cosa resta della palla? E al $100\%$? Infine scegli la caduta, falla agire venti volte e guarda dove finisce ogni stato.
+@ For each noise look for the state that comes out best. Then choose the flip and take the probability to $50\%$: what is left of the ball? And at $100\%$? Finally choose the decay, let it act twenty times and see where every state ends up.
+:::
+Al $50\%$ lo scambio riduce la palla a un segmento, quello fra $\ket+$ e $\ket-$. Al $100\%$ la palla torna intera: uno scambio sicuro è una porta, e si può disfare. Il danno viene dal non sapere.
+@ At $50\%$ the flip reduces the ball to a segment, the one between $\ket+$ and $\ket-$. At $100\%$ the ball is whole again: a certain flip is a gate, and can be undone. The damage comes from not knowing.
+
+# formalismo
+Il cavo applica $I$ con probabilità $1-p$ e $X$ con probabilità $p$. La matrice densità diventa la miscela dei due casi: $\rho\mapsto(1-p)\,\rho+p\,X\rho X$. Ogni rumore ha questa forma, con operazioni qualunque al posto di $I$ e $X$.
+@ The cable applies $I$ with probability $1-p$ and $X$ with probability $p$. The density matrix becomes the mixture of the two cases: $\rho\mapsto(1-p)\,\rho+p\,X\rho X$. Every noise has this form, with arbitrary operations in place of $I$ and $X$.
+::: definizione Canale ¦ Channel
+Un **canale** trasforma le matrici densità con una somma
+@ A **channel** transforms density matrices with a sum
+= $$\mathcal E(\rho)=\sum_kK_k\,\rho\,K_k^\dagger,\qquad\sum_kK_k^\dagger K_k=I.$$
+Le $K_k$ si chiamano operatori di Kraus. La condizione a destra garantisce che le probabilità sommino ancora a $1$.
+@ The $K_k$ are called Kraus operators. The condition on the right ensures that the probabilities still add up to $1$.
+:::
+Ogni addendo è una storia possibile. Se qualcuno sapesse quale è avvenuta, resterebbe uno stato preciso; la somma dice che nessuno lo sa.
+@ Each term is a possible story. If someone knew which one took place, a definite state would remain; the sum says that nobody knows.
+::: lettura Tre rumori, tre forme ¦ Three noises, three shapes
+{{fig:trepalleschiacciate}}
+---
+$$\parte{x}{(x,\ qy,\ qz)},\qquad\parte{z}{(qx,\ qy,\ z)},\qquad\parte{c}{(\sqrt{1-\gamma}\,x,\ \sqrt{1-\gamma}\,y,\ (1-\gamma)z+\gamma)}$$
+[x] ⟦scambio¦flip⟧ : $K=\sqrt{1-p}\,I,\ \sqrt p\,X$, ⟦con¦with⟧ $q=1-2p$. L'asse $x$ resta intatto
+@ the $x$ axis stays intact
+[z] ⟦segno¦sign⟧ : $K=\sqrt{1-p}\,I,\ \sqrt p\,Z$. Restano $0$ e $1$, svanisce l'accordo
+@ $0$ and $1$ remain, the agreement vanishes
+[c] ⟦caduta¦decay⟧ : con probabilità $\gamma$ chi sta in $\ket1$ finisce in $\ket0$, e la palla si sposta
+@ with probability $\gamma$ whatever is in $\ket1$ ends up in $\ket0$, and the ball moves
+:::
+Il quarto rumore del laboratorio, la **perdita dello stato**, sostituisce il qubit con uno a caso con probabilità $p$: ogni direzione si accorcia di $1-p$. Nei libri si chiama *depolarizzazione*, e si usa quando di un guasto si sa poco.
+@ The fourth noise in the laboratory, the **loss of the state**, replaces the qubit with a random one with probability $p$: every direction shrinks by $1-p$. In books it is called *depolarization*, and it is used when little is known about a fault.
+::: legge Il rumore è un legame dimenticato ¦ Noise is a forgotten bond
+Ogni canale si ottiene così: il qubit incontra un sistema esterno, una porta li lega, e poi il sistema esterno esce di scena. Gli operatori di Kraus sono ciò che la porta fa al qubit per ogni stato finale dell'esterno.
+@ Every channel is obtained this way: the qubit meets an outside system, a gate binds them, and then the outside system leaves the stage. The Kraus operators are what the gate does to the qubit for each final state of the outside.
+:::
+È la [traccia parziale](unit:matrici-densita-e-canali-2) applicata a un'evoluzione. Il «rumore» quindi è una faccenda di confini: per chi potesse seguire anche l'esterno, tutto sarebbe una porta reversibile.
+@ It is the [partial trace](unit:matrici-densita-e-canali-2) applied to an evolution. “Noise” is thus a matter of borders: for whoever could follow the outside as well, everything would be a reversible gate.
+**Un numero solo, quando serve.** Per riassumere si usa la **fedeltà media**: si manda uno stato a caso, si controlla con quale probabilità esce uguale, si fa la media. Se le tre direzioni si accorciano di $k_x,k_y,k_z$,
+@ **A single number, when needed.** To summarize one uses the **average fidelity**: send a random state, check with what probability it comes out the same, take the average. If the three directions shrink by $k_x,k_y,k_z$,
+= $$F=\frac12+\frac{k_x+k_y+k_z}6.$$
+Lo scambio al $10\%$ ha $F\approx93{,}3\%$. Anche una perdita al $13{,}3\%$ ha la stessa fedeltà, e un effetto del tutto diverso su $\ket+$.
+@ The flip at $10\%$ has $F\approx93.3\%$. A loss at $13.3\%$ has the same fidelity too, and an entirely different effect on $\ket+$.
+::: metodo Disegnare un rumore ¦ Drawing a noise
+1. Applica il canale al centro, $\tfrac12I$: l'immagine è il centro dell'ellissoide.
+@ Apply the channel to the centre, $\tfrac12I$: the image is the centre of the ellipsoid.
+2. Applicalo a $\ket0$, $\ket+$ e allo stato lungo $y$: danno la lunghezza dei tre semiassi.
+@ Apply it to $\ket0$, $\ket+$ and the state along $y$: they give the length of the three semiaxes.
+3. Se il rumore agisce $n$ volte, i fattori si elevano a $n$.
+@ If the noise acts $n$ times, the factors are raised to the power $n$.
+4. Cerca la direzione che si accorcia meno: è lì che conviene scrivere l'informazione.
+@ Look for the direction that shrinks least: that is where it pays to write the information.
+:::
+**Le forme proibite.** Per i rumori che lasciano fermo il centro le tre lunghezze devono soddisfare $|k_x\pm k_y|\le|1\pm k_z|$. La frittella $(1,1,0)$ è esclusa: $2\le1$ è falso. È escluso anche $(-1,-1,-1)$, la macchina che rovescerebbe **ogni** stato nel suo opposto.
+@ **The forbidden shapes.** For noises that leave the centre fixed the three lengths must satisfy $|k_x\pm k_y|\le|1\pm k_z|$. The pancake $(1,1,0)$ is excluded: $2\le1$ is false. Also excluded is $(-1,-1,-1)$, the machine that would turn **every** state into its opposite.
+::: approfondimento Fotografare un rumore sconosciuto ¦ Photographing an unknown noise
+Davanti a una porta vera non si sa quale rumore l'accompagni. Lo si può ricostruire: si preparano quattro stati, come $\ket0$, $\ket1$, $\ket+$ e quello lungo $y$, si fanno passare, e di ognuno si misurano le tre medie. Dodici numeri fissano tutto, tre per lo spostamento e nove per la deformazione. Con due qubit i numeri sono $240$, con tre $4032$: il metodo, che si chiama tomografia di processo, diventa presto impraticabile. Per questo le macchine si valutano con prove più furbe, che danno un numero solo e che vedremo nella [stazione sulle piattaforme](unit:piattaforme-fisiche-4).
+@ Faced with a real gate one does not know which noise accompanies it. It can be reconstructed: prepare four states, such as $\ket0$, $\ket1$, $\ket+$ and the one along $y$, send them through, and for each measure the three means. Twelve numbers fix everything, three for the shift and nine for the deformation. With two qubits the numbers are $240$, with three $4032$: the method, called process tomography, soon becomes impractical. That is why machines are assessed with cleverer tests, which give a single number and which we shall see in the [station on platforms](unit:piattaforme-fisiche-4).
+:::
+
+# dimostrazione
+**Dall'esterno alla somma.** L'esterno parte da $\ket{e_0}$. Una porta $W$ dà $W\ket\psi\ket{e_0}=\sum_kK_k\ket\psi\ket{e_k}$, dove $K_k$ è la parte di $W$ che porta l'esterno da $e_0$ a $e_k$. La lunghezza si conserva per ogni $\ket\psi$: $\sum_k\bra\psi K_k^\dagger K_k\ket\psi=1$, cioè $\sum K_k^\dagger K_k=I$. Dimenticando l'esterno si sommano i casi: $\sum_kK_k\ket\psi\bra\psi K_k^\dagger$. $\square$
+@ **From the outside to the sum.** The outside starts from $\ket{e_0}$. A gate $W$ gives $W\ket\psi\ket{e_0}=\sum_kK_k\ket\psi\ket{e_k}$, where $K_k$ is the part of $W$ that takes the outside from $e_0$ to $e_k$. The length is preserved for every $\ket\psi$: $\sum_k\bra\psi K_k^\dagger K_k\ket\psi=1$, that is $\sum K_k^\dagger K_k=I$. Forgetting the outside we add the cases: $\sum_kK_k\ket\psi\bra\psi K_k^\dagger$. $\square$
+**L'immagine è un ellissoide.** $\mathcal E$ è lineare in $\rho$, quindi il punto $\vect r$ va in $T\vect r+\vect t$, con $T$ una matrice $3\times3$ di numeri reali. Una trasformazione di questo tipo porta una sfera in un ellissoide, eventualmente schiacciato. $\square$
+@ **The image is an ellipsoid.** $\mathcal E$ is linear in $\rho$, so the point $\vect r$ goes to $T\vect r+\vect t$, with $T$ a $3\times3$ matrix of real numbers. A transformation of this kind takes a sphere to an ellipsoid, possibly flattened. $\square$
+**I fattori dello scambio.** $XXX=X$, $XYX=-Y$, $XZX=-Z$. Allora $(1-p)\rho+pX\rho X$ lascia $x$ com'è e moltiplica $y$ e $z$ per $(1-p)-p=1-2p$. $\square$
+@ **The factors of the flip.** $XXX=X$, $XYX=-Y$, $XZX=-Z$. Then $(1-p)\rho+pX\rho X$ leaves $x$ as it is and multiplies $y$ and $z$ by $(1-p)-p=1-2p$. $\square$
+**La fedeltà media.** Uno stato puro $\vect r$ esce uguale a sé stesso con probabilità $\tfrac{1+\vect r\cdot(T\vect r+\vect t)}2$. Sulla sfera la media di $\vect r\cdot\vect t$ è zero, quella di $x^2$, $y^2$, $z^2$ è $\tfrac13$: resta $\tfrac12+\tfrac{k_x+k_y+k_z}6$. $\square$
+@ **The average fidelity.** A pure state $\vect r$ comes out equal to itself with probability $\tfrac{1+\vect r\cdot(T\vect r+\vect t)}2$. Over the sphere the average of $\vect r\cdot\vect t$ is zero, that of $x^2$, $y^2$, $z^2$ is $\tfrac13$: what remains is $\tfrac12+\tfrac{k_x+k_y+k_z}6$. $\square$
+
+# esempi
+::: esempio Il cavo del problema ¦ The cable of the problem
+Scambio al $10\%$. Trova che cosa esce per $\ket0$, per $\ket+$ e per lo stato a $60°$ dalla verticale.
+@ Flip at $10\%$. Find what comes out for $\ket0$, for $\ket+$ and for the state $60°$ from the vertical.
+**I fattori.** $(1;0{,}8;0{,}8)$.
+@ **The factors.** $(1,0.8,0.8)$.
+**Gli stati.** $\ket0$ va in $z=0{,}8$: si legge $0$ nel $90\%$ dei casi. $\ket+$ resta $\ket+$. Lo stato a $60°$, $(0{,}866;0;0{,}5)$, va in $(0{,}866;0;0{,}4)$, lungo $0{,}954$.
+@ **The states.** $\ket0$ goes to $z=0.8$: we read $0$ in $90\%$ of cases. $\ket+$ stays $\ket+$. The state at $60°$, $(0.866,0,0.5)$, goes to $(0.866,0,0.4)$, of length $0.954$.
+**La lettura.** L'amica del problema ha trovato la direzione protetta. Un codice correttore, come vedremo, costruisce una direzione protetta anche quando la natura non ne offre.
+@ **The reading.** The friend in the problem found the protected direction. A correcting code, as we shall see, builds a protected direction even when nature offers none.
+:::
+::: esempio Una misura che nessuno legge ¦ A measurement nobody reads
+Qualcuno misura il qubit nella base $0,1$ e butta il risultato. Che rumore è?
+@ Someone measures the qubit in the basis $0,1$ and throws away the result. What noise is it?
+**Gli operatori.** $K_0=\ket0\bra0$ e $K_1=\ket1\bra1$: $\rho$ perde gli elementi fuori dalla diagonale.
+@ **The operators.** $K_0=\ket0\bra0$ and $K_1=\ket1\bra1$: $\rho$ loses the elements off the diagonal.
+**I fattori.** $(0,0,1)$. È lo stesso rumore del segno rovesciato con $p=\tfrac12$.
+@ **The factors.** $(0,0,1)$. It is the same noise as the sign reversed with $p=\tfrac12$.
+**La lettura.** Due storie diverse, una spia che guarda e un segno che cambia a caso, producono lo stesso canale. Anche i rumori, come le miscele, hanno molte ricette.
+@ **The reading.** Two different stories, a spy who looks and a sign that changes at random, produce the same channel. Noises too, like mixtures, have many recipes.
+:::
+::: esempio Tre guasti dello stesso peso? ¦ Three faults of the same weight?
+Confronta la fedeltà media di scambio, perdita e caduta, tutti con probabilità $10\%$.
+@ Compare the average fidelity of flip, loss and decay, all with probability $10\%$.
+**Lo scambio.** $\tfrac12+\tfrac{1+0{,}8+0{,}8}6\approx0{,}933$.
+@ **The flip.** $\tfrac12+\tfrac{1+0.8+0.8}6\approx0.933$.
+**La perdita.** $\tfrac12+\tfrac{2{,}7}6=0{,}95$.
+@ **The loss.** $\tfrac12+\tfrac{2.7}6=0.95$.
+**La caduta.** $\tfrac12+\tfrac{0{,}949+0{,}949+0{,}9}6\approx0{,}966$.
+@ **The decay.** $\tfrac12+\tfrac{0.949+0.949+0.9}6\approx0.966$.
+**La lettura.** «Un guasto al dieci per cento» ha senso soltanto dopo aver detto quale. Per questo si dichiara la fedeltà, e si specifica che è una media.
+@ **The reading.** “A ten per cent fault” makes sense only after saying which one. That is why the fidelity is stated, specifying that it is an average.
+:::
+```python Quattro canali e le loro forme ¦ Four channels and their shapes
+from math import sqrt
+
+I, X = ((1, 0), (0, 1)), ((0, 1), (1, 0))
+Y, Z = ((0, -1j), (1j, 0)), ((1, 0), (0, -1))
+
+def ⟦per¦times⟧(A, B):
+    return tuple(tuple(sum(A[i][k] * B[k][j] for k in (0, 1)) for j in (0, 1)) for i in (0, 1))
+
+def ⟦scala¦scale⟧(c, A):
+    return tuple(tuple(c * v for v in ⟦riga¦row⟧) for ⟦riga¦row⟧ in A)
+
+def ⟦canale¦channel⟧(K, A):
+    ⟦fine¦end⟧ = [[0, 0], [0, 0]]
+    for k in K:
+        ⟦aggiunta¦dagger⟧ = tuple(tuple(complex(k[j][i]).conjugate() for j in (0, 1)) for i in (0, 1))
+        P = ⟦per¦times⟧(⟦per¦times⟧(k, A), ⟦aggiunta¦dagger⟧)
+        for i in (0, 1):
+            for j in (0, 1):
+                ⟦fine¦end⟧[i][j] += P[i][j]
+    return ⟦fine¦end⟧
+
+def ⟦coordinata¦coordinate⟧(A, P):
+    M = ⟦per¦times⟧(A, P)
+    return (M[0][0] + M[1][1]).real
+
+p, a, b = 0.1, sqrt(0.9), sqrt(0.1)
+⟦rumori¦noises⟧ = {
+    "⟦scambio¦flip⟧": [⟦scala¦scale⟧(a, I), ⟦scala¦scale⟧(b, X)],
+    "⟦segno¦sign⟧": [⟦scala¦scale⟧(a, I), ⟦scala¦scale⟧(b, Z)],
+    "⟦perdita¦loss⟧": [⟦scala¦scale⟧(sqrt(1 - 3 * p / 4), I)] + [⟦scala¦scale⟧(sqrt(p / 4), P) for P in (X, Y, Z)],
+    "⟦caduta¦decay⟧": [((1, 0), (0, a)), ((0, b), (0, 0))],
+}
+print("⟦rumore     kx     ky     kz  centro  fedeltà¦noise      kx     ky     kz  centre  fidelity⟧")
+for ⟦nome¦name⟧, K in ⟦rumori¦noises⟧.items():
+    ⟦mezzo¦centre⟧ = ⟦canale¦channel⟧(K, ⟦scala¦scale⟧(0.5, I))
+    k = [⟦coordinata¦coordinate⟧(⟦canale¦channel⟧(K, ⟦scala¦scale⟧(0.5, P)), P) for P in (X, Y, Z)]
+    ⟦alto¦up⟧ = ⟦coordinata¦coordinate⟧(⟦mezzo¦centre⟧, Z)
+    print(f"{⟦nome¦name⟧:8} {k[0]:.3f}  {k[1]:.3f}  {k[2]:.3f}   {⟦alto¦up⟧:.3f}   {0.5 + sum(k) / 6:.4f}")
+print("⟦dieci volte il segno:¦ten times the sign:⟧", round(0.8**10, 3))
+>>> uscita
+⟦rumore     kx     ky     kz  centro  fedeltà¦noise      kx     ky     kz  centre  fidelity⟧
+⟦scambio  1.000  0.800  0.800   0.000   0.9333¦flip     1.000  0.800  0.800   0.000   0.9333⟧
+⟦segno    0.800  0.800  1.000   0.000   0.9333¦sign     0.800  0.800  1.000   0.000   0.9333⟧
+⟦perdita  0.900  0.900  0.900   0.000   0.9500¦loss     0.900  0.900  0.900   0.000   0.9500⟧
+⟦caduta   0.949  0.949  0.900   0.100   0.9662¦decay    0.949  0.949  0.900   0.100   0.9662⟧
+⟦dieci volte il segno: 0.107¦ten times the sign: 0.107⟧
+```
+Soltanto la caduta sposta il centro: verso $\ket0$, perché è l'unico di questi rumori che preferisce uno stato.
+@ Only the decay moves the centre: towards $\ket0$, because it is the only one of these noises that prefers one state.
+
+# errori
+::: errore Sommare le probabilità dei guasti ¦ Adding the probabilities of the faults
+Dieci guasti al $10\%$ non portano al $100\%$. I fattori si moltiplicano, e il risultato si avvicina al caso senza raggiungerlo.
+@ Ten faults at $10\%$ do not lead to $100\%$. The factors multiply, and the result approaches chance without reaching it.
+:::
+::: errore Provare una macchina con zeri e uni ¦ Testing a machine with zeros and ones
+Il rumore del segno lascia passare $\ket0$ e $\ket1$ senza un graffio, e distrugge ogni sovrapposizione. Un collaudo nella sola base $0,1$ lo dichiara assente.
+@ The sign noise lets $\ket0$ and $\ket1$ through without a scratch, and destroys every superposition. A test in the basis $0,1$ alone declares it absent.
+:::
+::: errore Credere che ogni rumore renda più confusi ¦ Believing that every noise makes things more confused
+Uno stato al centro della palla, dopo molte cadute, è $\ket0$, puro. Perdere energia mette ordine: è il modo più semplice di preparare un qubit, basta aspettare. Il prezzo è che $\ket1$ e ogni altro stato finiscono nello stesso punto.
+@ A state at the centre of the ball, after many decays, is $\ket0$, pure. Losing energy creates order: it is the simplest way of preparing a qubit, one just has to wait. The price is that $\ket1$ and every other state end up at the same point.
+:::
+
+# esercizi
+::: esercizio I tre fattori ¦ The three factors [base]
+Il segno si rovescia con probabilità $15\%$. Dove finisce lo stato $(0{,}6;0;0{,}8)$? Con quale probabilità si legge $0$?
+@ The sign is reversed with probability $15\%$. Where does the state $(0.6,0,0.8)$ end up? With what probability is $0$ read?
+>>> soluzione
+**I fattori.** $(0{,}7;0{,}7;1)$: il punto va in $(0{,}42;0;0{,}8)$.
+@ **The factors.** $(0.7,0.7,1)$: the point goes to $(0.42,0,0.8)$.
+---
+**La lettura.** $\tfrac{1{,}8}2=0{,}9$, come prima del rumore.
+@ **The reading.** $\tfrac{1.8}2=0.9$, as before the noise.
+:::
+::: esercizio Quante volte ¦ How many times [base]
+Una porta perde lo stato con probabilità $1\%$. Dopo quante porte la freccia è lunga la metà?
+@ A gate loses the state with probability $1\%$. After how many gates is the arrow half as long?
+>>> soluzione
+**L'equazione.** $0{,}99^n=\tfrac12$.
+@ **The equation.** $0.99^n=\tfrac12$.
+---
+**Il numero.** $n=\tfrac{\ln0{,}5}{\ln0{,}99}\approx69$.
+@ **The number.** $n=\tfrac{\ln0.5}{\ln0.99}\approx69$.
+:::
+::: esercizio L'ordine conta ¦ The order matters [medio]
+Uno scambio al $10\%$ e una caduta con $\gamma=0{,}2$ agiscono uno dopo l'altro su $\ket1$. Calcola $z$ alla fine nei due ordini.
+@ A flip at $10\%$ and a decay with $\gamma=0.2$ act one after the other on $\ket1$. Compute the final $z$ in the two orders.
+>>> soluzione
+**Prima lo scambio.** $z=-1\to-0{,}8\to0{,}8\cdot(-0{,}8)+0{,}2=-0{,}44$.
+@ **Flip first.** $z=-1\to-0.8\to0.8\cdot(-0.8)+0.2=-0.44$.
+---
+**Prima la caduta.** $z=-1\to-0{,}8+0{,}2=-0{,}6\to-0{,}48$.
+@ **Decay first.** $z=-1\to-0.8+0.2=-0.6\to-0.48$.
+---
+**Perché.** Lo spostamento $+0{,}2$ viene accorciato dallo scambio soltanto se è già avvenuto. Fra rumori che lasciano fermo il centro, con gli stessi assi, l'ordine è indifferente.
+@ **Why.** The shift $+0.2$ is shortened by the flip only if it has already happened. Among noises that leave the centre fixed, with the same axes, the order is indifferent.
+:::
+::: esercizio Un rumore da una porta ¦ A noise from a gate [medio]
+Un qubit esterno è in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ e comanda un CNOT sul tuo qubit. Poi si perde. Dimostra che subisci uno scambio con probabilità $p$.
+@ An outside qubit is in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ and controls a CNOT on your qubit. Then it is lost. Prove that you undergo a flip with probability $p$.
+>>> soluzione
+**Lo stato.** $\sqrt{1-p}\,\ket0_e\ket\psi+\sqrt p\,\ket1_eX\ket\psi$.
+@ **The state.** $\sqrt{1-p}\,\ket0_e\ket\psi+\sqrt p\,\ket1_eX\ket\psi$.
+---
+**La somma.** Dimenticando l'esterno: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. Gli operatori sono $\sqrt{1-p}\,I$ e $\sqrt p\,X$. $\square$
+@ **The sum.** Forgetting the outside: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. The operators are $\sqrt{1-p}\,I$ and $\sqrt p\,X$. $\square$
+:::
+::: esercizio La macchina impossibile ¦ The impossible machine [avanzato]
+Una macchina che porta ogni stato nel suo opposto avrebbe fattori $(-1,-1,-1)$. Mescolando $X$, $Y$ e $Z$ con uguale probabilità, quali fattori si ottengono? Con quale probabilità lo stato in uscita è l'opposto di quello in entrata?
+@ A machine that takes every state to its opposite would have factors $(-1,-1,-1)$. Mixing $X$, $Y$ and $Z$ with equal probability, what factors are obtained? With what probability is the outgoing state the opposite of the incoming one?
+>>> soluzione
+**I fattori.** $X$ dà $(1,-1,-1)$, $Y$ dà $(-1,1,-1)$, $Z$ dà $(-1,-1,1)$. La media è $\bigl(-\tfrac13,-\tfrac13,-\tfrac13\bigr)$.
+@ **The factors.** $X$ gives $(1,-1,-1)$, $Y$ gives $(-1,1,-1)$, $Z$ gives $(-1,-1,1)$. The average is $\bigl(-\tfrac13,-\tfrac13,-\tfrac13\bigr)$.
+---
+**La probabilità.** Il punto va in $-\tfrac13\vect r$, e si trova l'opposto con probabilità $\tfrac{1+1/3}2=\tfrac23$.
+@ **The probability.** The point goes to $-\tfrac13\vect r$, and the opposite is found with probability $\tfrac{1+1/3}2=\tfrac23$.
+---
+**Il limite.** Con tre fattori uguali a $-k$ la condizione $|k_x+k_y|\le|1+k_z|$ dà $2k\le1-k$, cioè $k\le\tfrac13$. Meglio di così la natura non concede. $\square$
+@ **The limit.** With three factors equal to $-k$ the condition $|k_x+k_y|\le|1+k_z|$ gives $2k\le1-k$, that is $k\le\tfrac13$. Nature grants no better than this. $\square$
+:::
+
+# domande
+::: domanda Un segno a caso ¦ A random sign
+Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $\tfrac12$. Che cosa resta di $\ket+$?
+@ The sign between $\ket0$ and $\ket1$ is reversed with probability $\tfrac12$. What remains of $\ket+$?
+( ) $\ket+$ metà delle volte, quindi metà della freccia. | Le altre volte è $\ket-$, che punta dalla parte opposta e cancella.
+@ $\ket+$ half the time, hence half the arrow. | The other times it is $\ket-$, which points the opposite way and cancels.
+(x) Il centro della palla, una moneta. | Il fattore è $1-2\cdot\tfrac12=0$.
+@ The centre of the ball, a coin. | The factor is $1-2\cdot\tfrac12=0$.
+( ) Uno zero, perché il segno è sparito. | $z$ resta nullo: lo stato è al centro.
+@ A zero, because the sign has disappeared. | $z$ stays zero: the state is at the centre.
+:::
+::: domanda Dove scrivere un bit ¦ Where to write a bit
+Un cavo ha fattori $(0{,}3;0{,}3;0{,}95)$. Devi mandare un bit ordinario. Quali stati usi?
+@ A cable has factors $(0.3,0.3,0.95)$. You must send an ordinary bit. Which states do you use?
+( ) È uguale: conta la fedeltà media. | La fedeltà media tace sulla direzione, ed è la direzione che decide.
+@ It is the same: what counts is the average fidelity. | The average fidelity says nothing about the direction, and it is the direction that decides.
+(x) $\ket0$ e $\ket1$. | Restano a distanza $1{,}9$, e si sbaglia il $2{,}5\%$ delle volte.
+@ $\ket0$ and $\ket1$. | They stay at distance $1.9$, and one errs $2.5\%$ of the time.
+( ) $\ket+$ e $\ket-$. | Lungo $x$ la distanza scende a $0{,}6$.
+@ $\ket+$ and $\ket-$. | Along $x$ the distance falls to $0.6$.
+:::
+::: domanda Uno scambio certo ¦ A certain flip
+Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
+@ The cable applies $X$ with probability $100\%$. How noisy is it?
+( ) È il peggiore possibile. | Il peggiore è al $50\%$, dove due direzioni si annullano.
+@ It is the worst possible. | The worst is at $50\%$, where two directions vanish.
+( ) Quanto uno al $90\%$, più o meno. | Al $90\%$ resta un fattore $0{,}8$ in modulo, un danno vero.
+@ About as much as one at $90\%$. | At $90\%$ a factor of modulus $0.8$ remains, a real damage.
+(x) Per niente: è una porta, e si disfa con un'altra $X$. | I fattori hanno modulo uno, e la palla resta intera.
+@ Not at all: it is a gate, and is undone with another $X$. | The factors have modulus one, and the ball stays whole.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un rumore è un canale: $\rho\mapsto\sum K_k\rho K_k^\dagger$, una somma di storie che nessuno ha visto.
+@ A noise is a channel: $\rho\mapsto\sum K_k\rho K_k^\dagger$, a sum of stories nobody has seen.
+- Per un qubit deforma la palla in un ellissoide: scambio, segno, perdita, caduta hanno ciascuno la propria forma.
+@ For a qubit it deforms the ball into an ellipsoid: flip, sign, loss, decay each have their own shape.
+- Ripetendo il rumore i fattori si moltiplicano.
+@ Repeating the noise the factors multiply.
+- La fedeltà media, $\tfrac12+\tfrac{k_x+k_y+k_z}6$, riassume e nasconde la direzione.
+@ The average fidelity, $\tfrac12+\tfrac{k_x+k_y+k_z}6$, summarizes and hides the direction.
+:::
+**Prima di questa lezione**: [Metà di una coppia](unit:matrici-densita-e-canali-2); [Un asse e un angolo](unit:porte-a-un-qubit-2).
+@ **Before this lesson**: [Half of a pair](unit:matrici-densita-e-canali-2); [An axis and an angle](unit:porte-a-un-qubit-2).
+**Dopo questa lezione**: [Quanto dura un qubit](unit:matrici-densita-e-canali-4).
+@ **After this lesson**: [How long a qubit lasts](unit:matrici-densita-e-canali-4).
+**Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 8.2 e 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, «Optimal manipulations with qubits: universal-NOT gate», 1999.
+@ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 8.2 and 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, “Optimal manipulations with qubits: universal-NOT gate”, 1999.
