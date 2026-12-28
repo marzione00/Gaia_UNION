@@ -254,7 +254,7 @@ Due gruppi hanno frequenze diverse del fatto. Un fornitore promette stessa preci
 @ That they have a very advanced model. | The formula holds for any model.
 :::
 ::: domanda Una radiografia di un gatto ¦ An X-ray of a cat
-Un modello addestrato su torace umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
+Un modello addestrato su toraci umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
 @ A model trained on human chests receives by mistake the X-ray of a cat, and answers “pneumonia, $97\%$”. What does that $97\%$ indicate?
 ( ) Che il gatto quasi certamente è malato. | Il modello non ha mai visto un gatto.
 @ That the cat is almost certainly ill. | The model has never seen a cat.

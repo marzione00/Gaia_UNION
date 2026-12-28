@@ -228,7 +228,7 @@ Due gruppi hanno frequenze diverse del fatto. Un fornitore promette stessa preci
 :::
 
 ::: domanda Una radiografia di un gatto
-Un modello addestrato su torace umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
+Un modello addestrato su toraci umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
 ( ) Che il gatto quasi certamente è malato. | Il modello non ha mai visto un gatto.
 ( ) Che il modello è mal calibrato sui pazienti. | Potrebbe essere calibratissimo su di loro.
 (x) Che, dovendo scegliere fra le sue voci, quella vince di molto. | Il numero confronta le voci fra loro, e tace sul fatto che il caso sia estraneo.

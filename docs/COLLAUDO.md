@@ -45,26 +45,26 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.13.1
+## Risultati della 3.15.0
 
-Eseguiti il 27 dicembre 2026 con Node.js 22, prima della richiesta di unione.
+Eseguiti il 28 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 783 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1267 test |
-| `npm run check` | 5824 controlli, nessun errore |
+| `npm run lint` | 830 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1299 test |
+| `npm run check` | 5918 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6741 indirizzi su 10082 file |
+| `npm run test:http` | 6814 indirizzi su 10156 file |
 | `npm run collaudo`, leggera | 87 verifiche |
 | … ingresso | 94 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parte `giri`, tutti i laboratori | 2548 verifiche |
+| … frontiera, parte `giri`, tutti i laboratori | 2824 verifiche |
 | … frontiera, parti `sito` e `ammasso` | 48 verifiche |
-| … frontiera, parte `lezioni`, le sette stazioni nuove | 89 verifiche |
+| … frontiera, parte `lezioni`, le sei stazioni nuove | 77 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
 
-Le lezioni degli altri settori e il libro sono quelli della 3.13.1, provati per intero prima della loro pubblicazione.
+Le lezioni degli altri settori e il libro sono quelli della 3.14.0, già provati per intero.
