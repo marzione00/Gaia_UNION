@@ -17,9 +17,9 @@ def freccia(p, c='force', w=2.6, **altro):
     return dict(t='arrow', p=p, c=c, w=w, **altro)
 
 
-def riquadro(x, y, w, h, c='force', **altro):
+def riquadro(x, y, largo, alto, c='force', **altro):
     """Un rettangolo con gli angoli smussati, vuoto se non si dice altro."""
-    return dict(t='rect', p=[x, y, w, h], c=c, r=altro.pop('r', 6), vuoto=altro.pop('vuoto', True), **altro)
+    return dict(t='rect', p=[x, y, largo, alto], c=c, r=altro.pop('r', 6), vuoto=altro.pop('vuoto', True), **altro)
 
 
 def cornice(x, y, w, h, c='accent', spesso=3, **altro):
@@ -681,3 +681,116 @@ def oltrelarichiesta(en):
         scritta(240, 172, T(en, 'insistendo', 'insisting'), 'accent', 15.5, a='start', parte='g'),
     ]
     return dict(w=420, h=190, items=it)
+
+
+# ----------------------------------------------------------------- apprendimento per rinforzo
+
+
+@fig
+def girodellagente(en):
+    # l'agente sceglie una mossa, l'ambiente risponde con un premio e un nuovo stato
+    it = [
+        riquadro(40, 72, 116, 52, 'force', w=2.6),
+        scritta(98, 104, T(en, 'agente', 'agent'), 'force', 17),
+        riquadro(268, 72, 116, 52, 'force3', w=2.6),
+        scritta(326, 104, T(en, 'ambiente', 'environment'), 'force3', 16),
+        dict(t='poly', pts=[[98, 71], [98, 40], [326, 40]], c='force2', w=2.6, parte='a'),
+        freccia([326, 40, 326, 70], 'force2', 2.6, parte='a'),
+        scritta(212, 30, T(en, 'mossa a', 'action a'), 'force2', 15.5, parte='a'),
+        dict(t='poly', pts=[[300, 125], [300, 156], [118, 156]], c='accent', w=2.8, parte='r'),
+        freccia([118, 156, 118, 126], 'accent', 2.8, parte='r'),
+        scritta(209, 148, T(en, 'premio r', 'reward r'), 'accent', 15.5, parte='r'),
+        dict(t='poly', pts=[[352, 125], [352, 188], [70, 188]], c='ax', w=2.2, parte='s'),
+        freccia([70, 188, 70, 126], 'ax', 2.2, parte='s'),
+        scritta(209, 206, T(en, 'stato nuovo s′', 'new state s′'), 'ax', 15.5, parte='s'),
+    ]
+    return dict(w=424, h=216, items=it)
+
+
+@fig
+def valoredaivicini(en):
+    # una casella, la mossa voluta e le due scivolate, con i valori delle caselle di arrivo
+    u, cx, cy = 62, 208, 146
+    it = []
+
+    def casella(x, y, s, c='muted', w=1.6, size=17, **altro):
+        return [
+            riquadro(x - u / 2, y - u / 2, u, u, c, w=w, **altro),
+            scritta(x, y + 6, s, 'ax' if c == 'muted' else c, size, **altro),
+        ]
+
+    it += casella(cx, cy - 104, '0.92' if en else '0,92')
+    it += casella(cx + 118, cy, '−1')
+    it += casella(cx - 118, cy, T(en, 'muro', 'wall'), size=15)
+    it += casella(cx, cy, 'V', 'accent', 3, 21, parte='v')
+    it += [
+        freccia([cx, cy - 33, cx, cy - 71], 'force2', 4.4, parte='p'),
+        freccia([cx + 33, cy, cx + 85, cy], 'force2', 2, parte='p'),
+        freccia([cx - 33, cy, cx - 85, cy], 'force2', 2, parte='p'),
+        scritta(cx + 12, cy - 46, '80%', 'force2', 15.5, a='start', parte='p'),
+        scritta(cx + 58, cy - 9, '10%', 'force2', 14.5, parte='p'),
+        scritta(cx - 58, cy - 9, '10%', 'force2', 14.5, parte='p'),
+        scritta(270, 34, T(en, 'mossa voluta: su', 'chosen move: up'), 'force2', 15, a='start', parte='p'),
+        scritta(270, 54, T(en, 'una volta su cinque', 'one time in five'), 'force2', 15, a='start', parte='p'),
+        scritta(270, 73, T(en, 'si scivola di lato', 'we slip sideways'), 'force2', 15, a='start', parte='p'),
+    ]
+    return dict(w=424, h=188, items=it)
+
+
+@fig
+def duestradesullorlo(en):
+    # la griglia del precipizio, la strada corta sull'orlo e quella larga
+    u = 32
+    x0, y0 = 20, 36
+    it = []
+    for r in range(4):
+        for c in range(12):
+            x, y = x0 + c * u, y0 + r * u
+            orlo = r == 3 and 0 < c < 11
+            it.append(riquadro(x, y, u - 2, u - 2, 'force2' if orlo else 'muted', r=3, w=1.2, vuoto=not orlo))
+
+    def centro(r, c):
+        return [x0 + c * u + u / 2 - 1, y0 + r * u + u / 2 - 1]
+
+    corta = [(3, 0), (2, 0), (2, 11), (3, 11)]
+    larga = [(3, 0), (0, 0), (0, 11), (3, 11)]
+    for via, c, parte, d in ((larga, 'force3', 'f', -4), (corta, 'accent', 'm', 4)):
+        pts = [[p[0] + d, p[1]] for p in (centro(*q) for q in via)]
+        it += [
+            dict(t='poly', pts=pts, c=c, w=3.4, parte=parte),
+            freccia([*pts[-2], pts[-1][0], pts[-1][1] + 6], c, 3.4, parte=parte),
+        ]
+    it += [
+        scritta(60, 24, T(en, 'al largo: 17 passi', 'keeping clear: 17 steps'), 'force3', 15, a='start', parte='f'),
+        scritta(236, 24, T(en, 'sull’orlo: 13 passi', 'along the edge: 13 steps'), 'accent', 15, a='start', parte='m'),
+        scritta(212, 184, T(en, 'precipizio: −100 e si riparte', 'cliff: −100 and back to the start'), 'force2', 15),
+    ]
+    return dict(w=424, h=196, items=it)
+
+
+@fig
+def daiconfrontialpremio(en):
+    # coppie di risposte confrontate da persone, un modello del premio, un modello che scrive e si corregge
+    it = []
+    for k, (alto, nome) in enumerate(((True, 'A'), (False, 'B'))):
+        y = 44 + 62 * k
+        c = 'accent' if alto else 'muted'
+        it += [riquadro(16, y, 92, 48, c, w=2.4 if alto else 1.6, parte='c')]
+        for j, largo in enumerate((66, 72, 44)):
+            it.append(tratto([28, y + 14 + 10 * j, 28 + largo * 0.92, y + 14 + 10 * j], c, 3, parte='c'))
+        it.append(scritta(122, y + 30, '✓' if alto else '', 'accent', 18, parte='c'))
+    it += [
+        freccia([134, 98, 172, 98], 'ax', 2.4),
+        riquadro(176, 70, 94, 56, 'force2', w=2.4, parte='r'),
+        scritta(223, 94, T(en, 'modello', 'reward'), 'force2', 15, parte='r'),
+        scritta(223, 113, T(en, 'del premio', 'model'), 'force2', 15, parte='r'),
+        freccia([272, 86, 316, 86], 'force2', 2.6, parte='r'),
+        freccia([316, 112, 272, 112], 'force', 2.6, parte='p'),
+        riquadro(320, 70, 92, 56, 'force', w=2.4, parte='p'),
+        scritta(366, 94, T(en, 'modello', 'writing'), 'force', 15, parte='p'),
+        scritta(366, 113, T(en, 'che scrive', 'model'), 'force', 15, parte='p'),
+        scritta(16, 28, T(en, 'una persona sceglie', 'a person chooses'), 'accent', 14.5, a='start', parte='c'),
+        scritta(294, 60, T(en, 'voto', 'score'), 'force2', 14.5, parte='r'),
+        scritta(294, 146, T(en, 'risposta', 'answer'), 'force', 14.5, parte='p'),
+    ]
+    return dict(w=428, h=176, items=it)
