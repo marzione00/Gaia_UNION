@@ -36,6 +36,7 @@ import { REGOLE as SOFTWARE } from './aiuti-software.mjs';
 import { REGOLE as STATISTICHE } from './aiuti-statistica.mjs';
 import { REGOLE as APPRENDIMENTO } from './aiuti-apprendimento.mjs';
 import { REGOLE as NEURALI } from './aiuti-neurali.mjs';
+import { REGOLE as QUANTISTICHE } from './aiuti-quantistica.mjs';
 import { REGOLE as TEORICHE } from './aiuti-teorica.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
@@ -225,7 +226,8 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         ...SOFTWARE,
         ...STATISTICHE,
         ...APPRENDIMENTO,
-        ...NEURALI
+        ...NEURALI,
+        ...QUANTISTICHE
     };
     let quanti = 0;
     for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
@@ -238,5 +240,5 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 190);
+    assert.equal(quanti, 206);
 });

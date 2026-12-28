@@ -41,7 +41,8 @@ export function apri(q) {
                 [dA, dB] = [A, B].map(g => letture(g.A, n).devia),
                 { prodotto, limite } = incertezza(A.A, B.A, n),
                 F = new Piano([0, 180], [0, 1.05], { alto: 176, basso: 292, sinistra: 44, destra: 444 }),
-                curva = voce => Array.from({ length: 91 }, (_, k) => [2 * k, incertezza(A.A, B.A, stato(2 * k))[voce]]),
+                curva = quale =>
+                    Array.from({ length: 91 }, (_, k) => [2 * k, quale(incertezza(A.A, B.A, stato(2 * k)))]),
                 barre = [
                     [`scarto di ${A.nome}`, dA, 'zero'],
                     [`scarto di ${B.nome}`, dB, 'uno'],
@@ -77,8 +78,14 @@ export function apri(q) {
                     sv('text', { x: 44, y: 166, class: 'tacca sinistra nome-tre' }, 'prodotto'),
                     sv('text', { x: 116, y: 166, class: 'tacca sinistra nome-quattro' }, 'limite'),
                     ...quote(F, [0.5, 1]),
-                    F.spezzata(curva('limite'), 'spezzata quattro'),
-                    F.spezzata(curva('prodotto'), 'spezzata tre'),
+                    F.spezzata(
+                        curva(v => v.limite),
+                        'spezzata quattro'
+                    ),
+                    F.spezzata(
+                        curva(v => v.prodotto),
+                        'spezzata tre'
+                    ),
                     ...assi(F, { segni: [0, 45, 90, 135, 180], scrivi: v => `${v}°` }),
                     pallino({ x: F.X(teta), y: F.Y(prodotto), r: 5 }, 'tre')
                 ],

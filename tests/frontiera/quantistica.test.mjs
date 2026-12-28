@@ -85,12 +85,8 @@ test('interferometro: due specchi e una fase sono H, P, H; una strada chiusa tog
 test('interrogare senza toccare: simulazione giro per giro', () => {
     circa(Q.interroga(1).trovato, 0, 1e-12);
     for (const n of [2, 6, 20]) {
-        let vivo = 1,
-            ampio = 1;
-        for (let k = 0; k < n; k++) {
-            ampio = Math.cos(Math.PI / (2 * n));
-            vivo *= ampio * ampio;
-        }
+        let vivo = 1;
+        for (let k = 0; k < n; k++) vivo *= Math.cos(Math.PI / (2 * n)) ** 2;
         circa(Q.interroga(n).trovato, vivo, 1e-12);
     }
     assert.ok(Q.interroga(200).trovato > 0.98);
