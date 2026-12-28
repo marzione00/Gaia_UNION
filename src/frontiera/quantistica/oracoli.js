@@ -55,6 +55,10 @@ export function circuitoSegreto(n, segreto, rovescio = false) {
     ]);
 }
 
+/** I numeri d'accordo con tutte le risposte ricevute: ognuna è una domanda x con la parità di x e del segreto. */
+export const candidatiSegreto = (n, risposte) =>
+    Array.from({ length: 2 ** n }, (_, a) => a).filter(a => risposte.every(([x, r]) => paritaDi(x, a) === r));
+
 /** Una funzione su n bit che prende ogni valore due volte: in x e in x ⊕ a. I valori si distribuiscono a sorte. */
 export function conPeriodo(n, a, seme = 1) {
     const N = 2 ** n,

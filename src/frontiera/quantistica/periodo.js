@@ -37,14 +37,15 @@ export function quotaPicco(Q, r, y, inizio = 0) {
     return Math.abs(s) < 1e-12 ? denti / Q : Math.sin(denti * t) ** 2 / (denti * Q * s * s);
 }
 export const quotePicchi = (Q, r, inizio = 0) => Array.from({ length: Q }, (_, y) => quotaPicco(Q, r, y, inizio));
-/** Una lettura estratta a sorte, con il pettine che parte da un punto a caso. */
-export function lettura(Q, r, caso) {
-    const quote = quotePicchi(Q, r, Math.floor(caso() * r));
+/** Una lettura estratta a sorte da un elenco di probabilità; `caso` dà numeri fra 0 e 1. */
+export function estrai(quote, caso) {
     let u = caso(),
         y = 0;
-    while (y < Q - 1 && u >= quote[y]) u -= quote[y++];
+    while (y < quote.length - 1 && u >= quote[y]) u -= quote[y++];
     return y;
 }
+/** Una lettura del primo registro, con il pettine che parte da un punto a caso. */
+export const lettura = (Q, r, caso) => estrai(quotePicchi(Q, r, Math.floor(caso() * r)), caso);
 
 /** Le frazioni continue di y/Q: a ogni riga la parte intera, e la frazione ridotta che se ne ottiene fermandosi lì. */
 export function ridotte(y, Q) {

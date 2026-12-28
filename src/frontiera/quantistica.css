@@ -323,3 +323,62 @@
     stroke-width: 5;
     stroke-linecap: round;
 }
+
+/* algoritmi: scatole, quadranti, cifre (3.18.0) */
+.lab-piano .scatola-q {
+    fill: #14223cf2;
+    stroke: var(--t-due);
+    stroke-width: 1.8;
+}
+.lab-piano .cella-q.trovata {
+    fill: #17382c;
+    stroke: #7ee0a6;
+}
+.lab-piano .quadrante-q {
+    fill: #0c1424;
+    stroke: #3c5077;
+    stroke-width: 1.4;
+}
+.lab-piano .zero-q {
+    stroke: #8fa3c4;
+    stroke-width: 1.6;
+}
+.lab-piano .lancetta-q {
+    stroke-linecap: round;
+    stroke: var(--t-uno);
+}
+.lab-piano .lancetta-q.due {
+    stroke: var(--t-due);
+}
+.lab-piano .lancetta-q.tre {
+    stroke: var(--t-tre);
+}
+.lab-piano .lancetta-q.ombra {
+    stroke: #6d7f9f;
+}
+.lab-piano .punta-q.tre {
+    fill: var(--t-tre);
+}
+.lab-piano .punta-q.ombra {
+    fill: #6d7f9f;
+}
+.lab-piano .scelto-q {
+    fill: #1b2f55;
+}
+.lab-piano text.tacca.cifra-q {
+    font-size: 26px;
+    font-weight: 600;
+}
+.lab-piano text.tacca.cifra-q.spenta {
+    fill: #6d7f9f;
+}
+.lab-piano .limite-q.vera {
+    stroke: #c6d6f2;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+.lab-quantistica .dato.vuoto {
+    fill: #0c1424;
+    stroke: #c6d6f2;
+    stroke-width: 1.6;
+}

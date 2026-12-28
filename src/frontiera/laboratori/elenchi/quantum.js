@@ -118,5 +118,70 @@ export const QUANTUM = {
             ['L’esperimento', 'programmazione-in-qiskit-e-q-4']
         ],
         apri: () => import('../esecuzioni.js')
+    },
+    oracolo: {
+        nome: 'Oracolo',
+        galassia: 'quantum',
+        stazione: 'deutsch-jozsa-e-bernstein-vazirani',
+        testo: 'Interroga una scatola chiusa: scopri con una domanda se due risposte sono uguali, se una funzione è costante, qual è un numero segreto, e con poche letture un periodo nascosto.',
+        banco: [
+            ['Una domanda', 'deutsch-jozsa-e-bernstein-vazirani-1'],
+            ['Otto segni', 'deutsch-jozsa-e-bernstein-vazirani-2'],
+            ['Il numero segreto', 'deutsch-jozsa-e-bernstein-vazirani-3'],
+            ['Il periodo nascosto', 'deutsch-jozsa-e-bernstein-vazirani-4']
+        ],
+        apri: () => import('../oracolo.js')
+    },
+    ricerca: {
+        nome: 'Ricerca',
+        galassia: 'quantum',
+        stazione: 'algoritmo-di-grover',
+        testo: 'Ribalta le ampiezze attorno alla media, gira una freccia fino alla verticale, trasforma una formula in una scatola, cerca il punto in cui conviene.',
+        banco: [
+            ['Le ampiezze', 'algoritmo-di-grover-1'],
+            ['La freccia', 'algoritmo-di-grover-2'],
+            ['La formula', 'algoritmo-di-grover-3'],
+            ['Il pareggio', 'algoritmo-di-grover-4']
+        ],
+        apri: () => import('../ricerca.js')
+    },
+    trasformata: {
+        nome: 'Trasformata',
+        galassia: 'quantum',
+        stazione: 'trasformata-di-fourier-quantistica',
+        testo: 'Trasforma un ritmo in un pettine di picchi, leggi le lancette di sedici termini e di quattro qubit, percorri il circuito una porta alla volta, somma due numeri con le fasi.',
+        banco: [
+            ['Il ritmo', 'trasformata-di-fourier-quantistica-1'],
+            ['Le lancette', 'trasformata-di-fourier-quantistica-2'],
+            ['Il circuito', 'trasformata-di-fourier-quantistica-3'],
+            ['La somma', 'trasformata-di-fourier-quantistica-4']
+        ],
+        apri: () => import('../trasformata.js')
+    },
+    fase: {
+        nome: 'Fase',
+        galassia: 'quantum',
+        stazione: 'stima-di-fase',
+        testo: 'Trasforma un angolo in una probabilità, leggine le cifre una alla volta, guarda le letture addensarsi attorno al valore vero, separa più livelli in uno stato.',
+        banco: [
+            ['La prova', 'stima-di-fase-1'],
+            ['Le cifre', 'stima-di-fase-2'],
+            ['Il picco', 'stima-di-fase-3'],
+            ['I livelli', 'stima-di-fase-4']
+        ],
+        apri: () => import('../fase.js')
+    },
+    periodo: {
+        nome: 'Periodo',
+        galassia: 'quantum',
+        stazione: 'algoritmo-di-shor',
+        testo: 'Guarda le potenze di un numero ripetersi, leggi i picchi che il periodo lascia nella trasformata, ricavalo con le frazioni continue, misura quanto costa una chiave vera.',
+        banco: [
+            ['Le potenze', 'algoritmo-di-shor-1'],
+            ['Il pettine', 'algoritmo-di-shor-2'],
+            ['Le frazioni', 'algoritmo-di-shor-3'],
+            ['La chiave', 'algoritmo-di-shor-4']
+        ],
+        apri: () => import('../periodo.js')
     }
 };
