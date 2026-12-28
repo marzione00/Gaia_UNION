@@ -104,7 +104,7 @@ La si ottiene consumando uno stato preparato a parte, detto **stato magico**, ch
 @ **T breaks the row.** $T$ is a turn of $45°$ about $z$, and takes the $x$ axis halfway between $x$ and $y$: $TXT^\dagger=\cos45°\,X+\sin45°\,Y=\tfrac1{\sqrt2}(X+Y)$. $S$ turns by $90°$ and arrives exactly on $Y$. $\square$
 **Che cosa succede quando si misura.** Si misura $Z$ su un qubit $q$. Se $Z_q$ si scambia con tutte le righe, è una loro combinazione, e l'esito è già scritto. Altrimenti c'è una riga $P$ che cambia segno scambiandosi con $Z_q$. Allora
 @ **What happens when one measures.** Measure $Z$ on a qubit $q$. If $Z_q$ commutes with all the rows, it is a combination of them, and the outcome is already written. Otherwise there is a row $P$ that changes sign when exchanged with $Z_q$. Then
-= $$\braket{\psi|Z_q|\psi}=\braket{\psi|Z_qP|\psi}=-\braket{\psi|PZ_q|\psi}=-\braket{\psi|Z_q|\psi}=0,$$
+= $$\langle\psi|Z_q|\psi\rangle=\langle\psi|Z_qP|\psi\rangle=-\langle\psi|PZ_q|\psi\rangle=-\langle\psi|Z_q|\psi\rangle=0,$$
 e i due esiti hanno probabilità $\tfrac12$ ciascuno: si lancia una moneta, e la riga $P$ viene sostituita da $\pm Z_q$. Ogni passo chiede al più di rivedere $n$ righe di $n$ lettere. $\square$
 @ and the two outcomes have probability $\tfrac12$ each: a coin is tossed, and the row $P$ is replaced by $\pm Z_q$. Each step requires at most going over $n$ rows of $n$ letters. $\square$
 Ne segue che in questi circuiti ogni bit letto è o certo o una moneta equa. Una probabilità come $\cos^2\tfrac\pi8\approx85\%$ rivela che da qualche parte c'era una $T$, o qualcosa di simile.

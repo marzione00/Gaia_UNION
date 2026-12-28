@@ -237,6 +237,7 @@
     background: #121d31;
     padding: 1px 5px;
     border-radius: 4px;
+    overflow-wrap: break-word;
 }
 .libro-formula {
     margin: 18px 0 22px;

@@ -97,7 +97,7 @@ $$\mathrm{CNOT}_{10}=\tfrac12(I+Z_1)+\tfrac12(I-Z_1)X_0=\tfrac12\bigl(I+Z_1+X_0-
 
 **CZ is symmetric.** With the $H$ only on qubit $0$ we have $\tfrac12\bigl(I+Z_1+Z_0-Z_1Z_0\bigr)$, which stays the same when the names are swapped. On $\ket{11}$ it equals $\tfrac12(1-1-1-1)=-1$, on the other configurations $+1$. $\square$
 
-**The recoil.** The controlled gate takes $\alpha\ket0\ket u+\beta\ket1\ket u$ to $\alpha\ket0\ket u+\beta\ket1\,U\ket u=\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. The factor $\ket u$ is collected, and the state stays a product. $\square$
+**The recoil.** The controlled gate takes $\alpha\ket0\ket u+\beta\ket1\ket u$ to $\alpha\ket0\ket u+\beta\ket1\,U\ket u$, that is to $\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. The factor $\ket u$ is collected, and the state stays a product. $\square$
 
 ## Worked examples {#esempi}
 

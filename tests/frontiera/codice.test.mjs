@@ -44,10 +44,13 @@ const c = (nome, ...args) => spawnSync(nome, args, { encoding: 'utf8', timeout: 
     haQiskit = ha('qiskit'),
     haQsharp = ha('qdk');
 const righe = s => s.replace(/[ \t]+$/gm, '').trimEnd();
+/** I programmi in Python girano isolati. Quelli con Qiskit vedono anche i pacchetti installati per un utente solo, dove pip
+ * li mette quando la cartella di sistema è protetta. */
 function provaPython(lingua) {
+    const come = lingua === 'qiskit' ? ['-E', '-P', '-'] : ['-I', '-'];
     for (const p of programmi.filter(p => p.lingua === lingua)) {
         assert.ok(p.uscita, p.nome + ': manca l’uscita');
-        const r = spawnSync('python3', ['-I', '-'], { input: p.codice, encoding: 'utf8', timeout: 60000 });
+        const r = spawnSync('python3', come, { input: p.codice, encoding: 'utf8', timeout: 60000 });
         assert.equal(r.status, 0, p.nome + '\n' + r.stderr);
         assert.equal(righe(r.stdout), righe(p.uscita), p.nome);
     }

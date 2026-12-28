@@ -102,7 +102,7 @@ La si ottiene consumando uno stato preparato a parte, detto **stato magico**, ch
 
 **Che cosa succede quando si misura.** Si misura $Z$ su un qubit $q$. Se $Z_q$ si scambia con tutte le righe, è una loro combinazione, e l'esito è già scritto. Altrimenti c'è una riga $P$ che cambia segno scambiandosi con $Z_q$. Allora
 
-$$\braket{\psi|Z_q|\psi}=\braket{\psi|Z_qP|\psi}=-\braket{\psi|PZ_q|\psi}=-\braket{\psi|Z_q|\psi}=0,$$
+$$\langle\psi|Z_q|\psi\rangle=\langle\psi|Z_qP|\psi\rangle=-\langle\psi|PZ_q|\psi\rangle=-\langle\psi|Z_q|\psi\rangle=0,$$
 
 e i due esiti hanno probabilità $\tfrac12$ ciascuno: si lancia una moneta, e la riga $P$ viene sostituita da $\pm Z_q$. Ogni passo chiede al più di rivedere $n$ righe di $n$ lettere. $\square$
 

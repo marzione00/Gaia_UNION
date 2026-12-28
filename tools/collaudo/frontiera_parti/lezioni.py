@@ -56,6 +56,8 @@ async def prova(v, lezione):
     await pg.wait_for_timeout(700)
     testo = await pg.evaluate(TESTO)
     # un dollaro da solo è il segno di fine parola degli analizzatori; attaccato a qualcosa è una formula sfuggita
+    # (e in Q# il dollaro apre un testo con dei valori dentro)
+    testo = testo.replace('$"', '"')
     sfuggita = re.search(r'\$(?=\S)|(?<=\S)\$', testo)
     problemi = {
         'errori': await pg.locator('mjx-merror,[data-mjx-error],.lab-guasto').count(),

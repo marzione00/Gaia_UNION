@@ -97,7 +97,7 @@ $$\mathrm{CNOT}_{10}=\tfrac12(I+Z_1)+\tfrac12(I-Z_1)X_0=\tfrac12\bigl(I+Z_1+X_0-
 
 **La CZ è simmetrica.** Con le $H$ solo sul qubit $0$ si ha $\tfrac12\bigl(I+Z_1+Z_0-Z_1Z_0\bigr)$, che resta uguale scambiando i nomi. Su $\ket{11}$ vale $\tfrac12(1-1-1-1)=-1$, sulle altre configurazioni $+1$. $\square$
 
-**Il rinculo.** La porta controllata porta $\alpha\ket0\ket u+\beta\ket1\ket u$ in $\alpha\ket0\ket u+\beta\ket1\,U\ket u=\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. Il fattore $\ket u$ si raccoglie, e lo stato resta un prodotto. $\square$
+**Il rinculo.** La porta controllata porta $\alpha\ket0\ket u+\beta\ket1\ket u$ in $\alpha\ket0\ket u+\beta\ket1\,U\ket u$, cioè in $\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. Il fattore $\ket u$ si raccoglie, e lo stato resta un prodotto. $\square$
 
 ## Esempi svolti {#esempi}
 

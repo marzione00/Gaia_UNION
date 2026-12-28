@@ -102,7 +102,7 @@ It is obtained by consuming a state prepared separately, called a **magic state*
 
 **What happens when one measures.** Measure $Z$ on a qubit $q$. If $Z_q$ commutes with all the rows, it is a combination of them, and the outcome is already written. Otherwise there is a row $P$ that changes sign when exchanged with $Z_q$. Then
 
-$$\braket{\psi|Z_q|\psi}=\braket{\psi|Z_qP|\psi}=-\braket{\psi|PZ_q|\psi}=-\braket{\psi|Z_q|\psi}=0,$$
+$$\langle\psi|Z_q|\psi\rangle=\langle\psi|Z_qP|\psi\rangle=-\langle\psi|PZ_q|\psi\rangle=-\langle\psi|Z_q|\psi\rangle=0,$$
 
 and the two outcomes have probability $\tfrac12$ each: a coin is tossed, and the row $P$ is replaced by $\pm Z_q$. Each step requires at most going over $n$ rows of $n$ letters. $\square$
 

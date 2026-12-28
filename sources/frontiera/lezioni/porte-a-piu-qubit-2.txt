@@ -98,8 +98,8 @@ Il rovesciamento vale anche per gli errori. Se il controllo subisce un $X$ accid
 @ **The reversal.** An $H$ before and one after turn $Z$ into $X$ and $X$ into $Z$. With an $H$ on every wire the expression becomes $\tfrac12\bigl(I+X_1+Z_0-X_1Z_0\bigr)$. It is the previous one with the names $1$ and $0$ swapped, that is $\mathrm{CNOT}_{01}$. $\square$
 **La CZ è simmetrica.** Con le $H$ solo sul qubit $0$ si ha $\tfrac12\bigl(I+Z_1+Z_0-Z_1Z_0\bigr)$, che resta uguale scambiando i nomi. Su $\ket{11}$ vale $\tfrac12(1-1-1-1)=-1$, sulle altre configurazioni $+1$. $\square$
 @ **CZ is symmetric.** With the $H$ only on qubit $0$ we have $\tfrac12\bigl(I+Z_1+Z_0-Z_1Z_0\bigr)$, which stays the same when the names are swapped. On $\ket{11}$ it equals $\tfrac12(1-1-1-1)=-1$, on the other configurations $+1$. $\square$
-**Il rinculo.** La porta controllata porta $\alpha\ket0\ket u+\beta\ket1\ket u$ in $\alpha\ket0\ket u+\beta\ket1\,U\ket u=\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. Il fattore $\ket u$ si raccoglie, e lo stato resta un prodotto. $\square$
-@ **The recoil.** The controlled gate takes $\alpha\ket0\ket u+\beta\ket1\ket u$ to $\alpha\ket0\ket u+\beta\ket1\,U\ket u=\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. The factor $\ket u$ is collected, and the state stays a product. $\square$
+**Il rinculo.** La porta controllata porta $\alpha\ket0\ket u+\beta\ket1\ket u$ in $\alpha\ket0\ket u+\beta\ket1\,U\ket u$, cioè in $\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. Il fattore $\ket u$ si raccoglie, e lo stato resta un prodotto. $\square$
+@ **The recoil.** The controlled gate takes $\alpha\ket0\ket u+\beta\ket1\ket u$ to $\alpha\ket0\ket u+\beta\ket1\,U\ket u$, that is to $\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. The factor $\ket u$ is collected, and the state stays a product. $\square$
 
 # esempi
 ::: esempio Una scatola da interrogare una volta ¦ A box to question once
