@@ -794,3 +794,151 @@ def daiconfrontialpremio(en):
         scritta(294, 146, T(en, 'risposta', 'answer'), 'force', 14.5, parte='p'),
     ]
     return dict(w=428, h=176, items=it)
+
+
+# ----------------------------------------------------------------- spiegabilità e limiti
+
+
+@fig
+def colonnamescolata(en):
+    # una tabella con una colonna rimescolata, il modello fermo, la quota di giuste prima e dopo
+    toni_ = [[0.9, 0.3, 0.6], [0.2, 0.8, 0.4], [0.6, 0.5, 0.95], [0.35, 0.15, 0.7], [0.75, 0.65, 0.2]]
+    giro = [2, 4, 0, 1, 3]
+    u, x0, y0 = 28, 26, 46
+    it = []
+    for r in range(5):
+        for c in range(3):
+            v = toni_[giro[r] if c == 1 else r][c]
+            col = 'accent' if c == 1 else 'force3'
+            it.append(
+                riquadro(
+                    x0 + c * (u + 12), y0 + r * u, u - 4, u - 4, 'muted', w=1, **({'parte': 'm'} if c == 1 else {})
+                )
+            )
+            q = (u - 8) * v
+            m = (u - 4 - q) / 2
+            it.append(
+                dict(
+                    t='rect',
+                    p=[x0 + c * (u + 12) + m, y0 + r * u + m, q, q],
+                    c=col,
+                    r=2,
+                    **({'parte': 'm'} if c == 1 else {}),
+                )
+            )
+    it += [
+        scritta(78, 32, T(en, 'rimescolata', 'shuffled'), 'accent', 15, parte='m'),
+        freccia([150, 116, 186, 116], 'ax', 2.6),
+        riquadro(190, 90, 96, 52, 'force', w=2.6, parte='f'),
+        scritta(238, 113, T(en, 'modello', 'model'), 'force', 15.5, parte='f'),
+        scritta(238, 132, T(en, 'fermo', 'unchanged'), 'force', 15.5, parte='f'),
+        freccia([288, 116, 324, 116], 'ax', 2.6),
+        dict(t='rect', p=[334, 60, 24, 126], c='force3', r=3),
+        dict(t='rect', p=[376, 88, 24, 98], c='accent', r=3, parte='d'),
+        scritta(346, 50, '97%', 'force3', 15),
+        scritta(394, 78, '75%', 'accent', 15, parte='d'),
+        scritta(346, 204, T(en, 'prima', 'before'), 'force3', 14.5),
+        scritta(394, 204, T(en, 'dopo', 'after'), 'accent', 14.5, parte='d'),
+    ]
+    return dict(w=428, h=214, items=it)
+
+
+@fig
+def unoallavolta(en):
+    # dalla media di tutti alla risposta: tre misure entrano in un ordine, ognuna sposta il valore
+    P = Piano(50, 176, 81, 1.72)
+    v = [32.3, 75.4, 45.4, 44.9]
+    nomi = [
+        T(en, 'media', 'mean'),
+        T(en, 'donna', 'woman'),
+        T(en, 'terza cl.', 'third cl.'),
+        T(en, 'adulta', 'adult'),
+        T(en, 'risposta', 'answer'),
+    ]
+    it = []
+
+    def barra(k, a, b, c, **altro):
+        x = P.X(k) - 26
+        y = P.Y(max(a, b))
+        return dict(t='rect', p=[x, y, 52, max(3, abs(P.Y(a) - P.Y(b)))], c=c, r=2, **altro)
+
+    it += [
+        barra(0, 0, v[0], 'muted', parte='b'),
+        barra(1, v[0], v[1], 'force3', parte='s'),
+        barra(2, v[1], v[2], 'force2', parte='s'),
+        barra(3, v[2], v[3], 'force2', parte='s'),
+        barra(4, 0, v[3], 'accent', parte='r'),
+    ]
+    for k in range(4):
+        h = P.Y(v[k])
+        it.append(tratto([P.X(k) + 26, h, P.X(k + 1) - 26, h], 'ax', 1.4, dash=True))
+    scritti = [
+        ('32,3', 0, v[0], 'ax', 'b'),
+        ('+43,1', 1, v[1], 'force3', 's'),
+        ('−30,0', 2, v[1], 'force2', 's'),
+        ('−0,5', 3, v[2], 'force2', 's'),
+        ('44,9', 4, v[3], 'accent', 'r'),
+    ]
+    for t, k, alto, c, parte in scritti:
+        it.append(scritta(P.X(k), P.Y(alto) - 7, t.replace(',', '.') if en else t, c, 15.5, parte=parte))
+    for k, n in enumerate(nomi):
+        it.append(scritta(P.X(k), 196, n, 'ax', 14.5))
+    return dict(w=424, h=206, items=it)
+
+
+@fig
+def unpassoobliquo(en):
+    # un esempio dentro la sua zona: a caso resta dentro, nel verso peggiore esce, con lo stesso riquadro
+    it = [
+        dict(t='line', p=[262, 14, 146, 200], c='ax', w=2.6),
+        scritta(70, 34, T(en, 'è un gatto', 'it is a cat'), 'force3', 15.5),
+        scritta(348, 34, T(en, 'è un cane', 'it is a dog'), 'force2', 15.5),
+        *cornice(92, 64, 104, 104, 'muted', 2, parte='e'),
+        freccia([144, 116, 108, 80], 'force3', 2.6, parte='c'),
+        freccia([144, 116, 116, 156], 'force3', 2.6, parte='c'),
+        freccia([144, 116, 195, 167], 'accent', 3.8, parte='g'),
+        dict(t='circle', p=[144, 116, 6], c='force', fill=True),
+        scritta(48, 118, T(en, 'a caso', 'at random'), 'force3', 15, parte='c'),
+        scritta(206, 178, T(en, 'nel verso peggiore', 'in the worst direction'), 'accent', 15, a='start', parte='g'),
+        freccia([120, 182, 144, 182], 'muted', 1.8, parte='e'),
+        freccia([120, 182, 92, 182], 'muted', 1.8, parte='e'),
+        scritta(118, 200, 'ε', 'muted', 16, i=True, parte='e'),
+    ]
+    return dict(w=424, h=208, items=it)
+
+
+@fig
+def ungruppoeunaltro(en):
+    # due gruppi con frequenze diverse, la stessa soglia: a destra si sceglie, in azzurro i falsi allarmi
+    it = []
+    for k, (a, b, B, nome) in enumerate(((2, 6, 42, 'A'), (3, 4, 60, 'B'))):
+        p = Piano(34, 96 + 94 * k, 352, 24)
+
+        def f(x, a=a, b=b, B=B):
+            return B * x ** (a - 1) * (1 - x) ** (b - 1)
+
+        def falsi(x, f=f):
+            return f(x) * (1 - x)
+
+        it += [
+            riempi(p, f, 0.4, 1, 'force3', parte='a' if k == 0 else 'b'),
+            riempi(p, falsi, 0.4, 1, 'force2', parte='f'),
+            p.curva(f, 0, 1, 'ax', 2.4),
+            p.linea(0, 0, 1, 0, 'ax', 1.6),
+            p.linea(0.4, 0, 0.4, 2.9, 'accent', 2.8),
+            scritta(16, p.Y(0) - 4, nome, 'ax', 17),
+        ]
+    it += [
+        scritta(182, 24, T(en, 'soglia 0,4', 'threshold 0.4'), 'accent', 14.5, a='start'),
+        scritta(290, 64, T(en, 'scelti: 16%', 'chosen: 16%'), 'force3', 15, a='start', parte='a'),
+        scritta(312, 140, T(en, 'scelti: 54%', 'chosen: 54%'), 'force3', 15, a='start', parte='b'),
+        scritta(
+            212,
+            212,
+            T(en, 'in azzurro chi viene scelto per errore', 'in blue those chosen by mistake'),
+            'force2',
+            14.5,
+            parte='f',
+        ),
+    ]
+    return dict(w=424, h=222, items=it)
