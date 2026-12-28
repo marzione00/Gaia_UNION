@@ -2,8 +2,8 @@
  * scoppiare. Le lunghezze d'onda sono in picometri, le fenditure in nanometri, lo schermo in micrometri. */
 import { generatore } from '../probabilita.js';
 
-/** L'apparato di partenza: elettroni da 600 elettronvolt, due fenditure larghe 62 nm a 272 nm una dall'altra, lo schermo a
- * 240 mm. Sono le misure di R. Bach e colleghi, 2013. */
+/** L'apparato di partenza: elettroni da 600 elettronvolt e due fenditure larghe 62 nm a 272 nm una dall'altra, le misure di
+ * R. Bach e colleghi (2013); lo schermo si mette a 240 mm. */
 export const APPARATO = { onda: 50, distanza: 272, larga: 62, lontano: 240 };
 /** Quanti giri di fase separano le due strade che arrivano in x. */
 export const giri = ({ onda, distanza, lontano }, x) => (distanza * x) / (onda * lontano);

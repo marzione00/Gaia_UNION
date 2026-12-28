@@ -1,0 +1,297 @@
+unit: sistemi-composti-ed-entanglement-4
+titolo: Il gioco delle due domande ¦ The game of the two questions
+sottotitolo: Un punteggio che nessun accordo raggiunge, e tre luci impossibili ¦ A score that no agreement reaches, and three impossible lights
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un quiz per due complici ¦ A quiz for two accomplices
+Ada e Bruno partecipano a un quiz. Prima possono accordarsi quanto vogliono; poi vengono chiusi in due studi lontani. A ognuno arriva una domanda, $0$ o $1$, scelta con una moneta, e ognuno risponde $0$ o $1$ senza sapere nulla dell'altro. Vincono se le risposte sono **uguali**, tranne quando le domande sono $1$ e $1$: allora devono essere **diverse**. Qual è la strategia migliore?
+@ Ada and Bruno take part in a quiz. Beforehand they can agree as much as they like; then they are shut in two distant studios. To each comes a question, $0$ or $1$, chosen with a coin, and each answers $0$ or $1$ knowing nothing about the other. They win if the answers are **equal**, except when the questions are $1$ and $1$: then they must be **different**. What is the best strategy?
+:::
+Rispondere sempre $0$ vince tre volte su quattro. Sembra soltanto un indovinello. È l'esperimento di Bell trasformato in un gioco, e la domanda «si può fare meglio?» ha una risposta che si misura: sì, se i due portano con sé una coppia intrecciata.
+@ Always answering $0$ wins three times out of four. It looks like a mere puzzle. It is Bell's experiment turned into a game, and the question “can one do better?” has an answer that can be measured: yes, if the two bring along an entangled pair.
+
+# idea
+::: idea Quattro posti a tavola ¦ Four seats at the table
+Metti a tavola quattro persone: Ada con la domanda $0$, Ada con la domanda $1$, Bruno con $0$, Bruno con $1$. Tre coppie vogliono sedere vicine, una coppia vuole stare lontana. Se ognuno ha un posto fisso è impossibile accontentare tutti: le prime tre richieste costringono la quarta coppia a stare vicina. Ma se le posizioni sono **direzioni su un cerchio**, si può sistemare tutti a metà strada: tre coppie a $45°$, la quarta a $135°$. Nessuno è contento del tutto, e la somma delle soddisfazioni è più alta.
+@ Seat four people at a table: Ada with question $0$, Ada with question $1$, Bruno with $0$, Bruno with $1$. Three pairs want to sit close, one pair wants to be far apart. If each has a fixed seat it is impossible to please everyone: the first three requests force the fourth pair to be close. But if the positions are **directions on a circle**, everyone can be placed halfway: three pairs at $45°$, the fourth at $135°$. Nobody is fully happy, and the total satisfaction is higher.
+:::
+Le risposte già scritte sono posti fissi. Una coppia di qubit misurata con quattro strumenti usa il cerchio.
+@ Answers already written are fixed seats. A pair of qubits measured with four instruments uses the circle.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- A tavola le quattro persone ci sono tutte. Nel gioco, a ogni turno, si fa una sola delle quattro domande doppie, e le altre tre restano senza risposta.
+@ At the table all four people are present. In the game, at each round, only one of the four double questions is asked, and the other three stay unanswered.
+- Sul cerchio la soddisfazione potrebbe avere qualunque legge. Qui è il coseno a decidere, e fissa un massimo anche per i qubit.
+@ On the circle the satisfaction could follow any law. Here it is the cosine that decides, and it sets a maximum for qubits too.
+
+# esperimento
+::: previsione Il meglio di un accordo ¦ The best of an agreement
+Con un accordo preso prima, anche tirando a sorte fra molte strategie, qual è la quota massima di vittorie?
+@ With an agreement made beforehand, even drawing lots among many strategies, what is the largest share of wins?
+= ( ) $100\%$
+= ( ) $85{,}4\%$
+= (x) $75\%$
+= ( ) $50\%$
+>>> esito
+Ci sono sedici strategie fisse: ognuna vince in un numero dispari di casi su quattro, quindi in uno o in tre. Tirare a sorte fa una media di queste, e la media non supera il massimo.
+@ There are sixteen fixed strategies: each wins in an odd number of cases out of four, so in one or in three. Drawing lots makes an average of these, and the average does not exceed the maximum.
+:::
+::: laboratorio coppie
+{"vista":"gioco","modo":"coppia","angoli":[0,90,45,90]}
+---
+Passa a «un accordo preso prima» e cerca una strategia che vinca sempre. Poi torna alla coppia e sistema i quattro angoli a mano, prima di premere «Angoli migliori». Fin dove arrivi?
+@ Switch to “an agreement made beforehand” and look for a strategy that always wins. Then go back to the pair and set the four angles by hand, before pressing “Best angles”. How far do you get?
+:::
+Con gli angoli $0°$ e $90°$ per Ada, $45°$ e $-45°$ per Bruno, ogni domanda si vince con la stessa probabilità, $85{,}4\%$. È il massimo che la meccanica quantistica permette.
+@ With the angles $0°$ and $90°$ for Ada, $45°$ and $-45°$ for Bruno, every question is won with the same probability, $85.4\%$. It is the most that quantum mechanics allows.
+
+# formalismo
+::: legge Il limite degli accordi ¦ The limit of agreements
+Se le risposte dipendono solo dalla propria domanda e da ciò che si è deciso prima, la quota di vittorie è al più $\tfrac34$.
+@ If the answers depend only on one's own question and on what was decided beforehand, the share of wins is at most $\tfrac34$.
+:::
+::: lettura Quattro direzioni a ventaglio ¦ Four directions fanned out
+{{fig:quattroassiaventaglio}}
+---
+$$P=\frac34\cdot\frac{1+\cos\parte{t}{45°}}2+\frac14\cdot\frac{1-\cos\parte{g}{135°}}2=\cos^2 22{,}5°\approx⟦0{,}854¦0.854⟧$$
+Gli angoli sono quelli degli strumenti sulla sfera, per la coppia $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$.
+@ The angles are those of the instruments on the sphere, for the pair $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$.
+[a] $a_0,\,a_1$ : gli strumenti di Ada per le due domande
+@ Ada's instruments for the two questions
+[b] $b_0,\,b_1$ : quelli di Bruno
+@ Bruno's
+[t] $45°$ : fra le tre coppie di strumenti che devono dare risposte uguali
+@ between the three pairs of instruments that must give equal answers
+[g] $135°$ : fra $a_1$ e $b_1$, che devono dare risposte diverse
+@ between $a_1$ and $b_1$, which must give different answers
+:::
+I fisici usano la stessa quantità scritta con le correlazioni. Nel $1969$ John Clauser, Michael Horne, Abner Shimony e Richard Holt definirono
+@ Physicists use the same quantity written with correlations. In $1969$ John Clauser, Michael Horne, Abner Shimony and Richard Holt defined
+= $$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)=8P-4.$$
+= | | $P$ | $S$ |
+= |---|---|---|
+= | ⟦accordi presi prima¦agreements made beforehand⟧ | ⟦al più¦at most⟧ $75\%$ | ⟦al più¦at most⟧ $2$ |
+= | ⟦una coppia intrecciata¦an entangled pair⟧ | ⟦al più $85{,}4\%$¦at most $85.4\%$⟧ | ⟦al più¦at most⟧ $2\sqrt2$ |
+= | ⟦vincere sempre¦always winning⟧ | $100\%$ | $4$ |
+La terza riga è vietata da entrambe le teorie, e nessuno sa dire con una frase sola perché la natura si fermi a $2\sqrt2$.
+@ The third row is forbidden by both theories, and nobody can say in a single sentence why nature stops at $2\sqrt2$.
+**Tre luci, nessuna statistica.** Con tre qubit la contraddizione diventa totale. L'idea è di Daniel Greenberger, Michael Horne e Anton Zeilinger, $1989$; la versione con le luci è di Mermin. Tre strumenti lontani, ciascuno con un interruttore su $1$ o su $2$ e una luce rossa o verde. La sorgente manda a ognuno un qubit dello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$. L'interruttore $1$ misura $X$, il $2$ misura $Y$; rosso è la risposta $-1$. Si osservano **sempre** due regole.
+@ **Three lights, no statistics.** With three qubits the contradiction becomes total. The idea is due to Daniel Greenberger, Michael Horne and Anton Zeilinger, $1989$; the version with lights is Mermin's. Three distant instruments, each with a switch on $1$ or on $2$ and a light, red or green. The source sends to each one qubit of the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$. Switch $1$ measures $X$, switch $2$ measures $Y$; red is the answer $-1$. Two rules are **always** observed.
+- Con un interruttore su $1$ e due su $2$ le luci rosse sono in numero **dispari**.
+@ With one switch on $1$ and two on $2$ the number of red lights is **odd**.
+- Con tutti e tre su $1$ le luci rosse sono in numero **pari**.
+@ With all three on $1$ the number of red lights is **even**.
+::: laboratorio coppie
+{"vista":"tre"}
+---
+Decidi sei colori, uno per ogni strumento e per ogni interruttore, in modo che tutte e quattro le prove siano rispettate. A quante arrivi? Prova a capire perché la quarta si guasta ogni volta che le prime tre vanno a posto.
+@ Decide six colours, one for each instrument and each switch, so that all four runs are satisfied. How many do you reach? Try to understand why the fourth breaks whenever the first three fall into place.
+:::
+Sei colori scritti in anticipo rispettano al massimo tre prove. Con i qubit le rispettano tutte, a ogni tentativo. Una sola prova riuscita male basterebbe a smentire la teoria, una sola serie riuscita bene smentisce gli accordi.
+@ Six colours written beforehand satisfy at most three runs. With the qubits all are satisfied, at every attempt. A single failed run would be enough to refute the theory, a single successful series refutes the agreements.
+::: approfondimento Le scappatoie, chiuse una a una ¦ The loopholes, closed one by one
+Stuart Freedman e John Clauser fecero il primo esperimento nel $1972$; Alain Aspect, nel $1982$, cambiò gli strumenti mentre i fotoni erano in volo. Restavano due obiezioni: i rivelatori ne perdevano molti, e forse i persi erano speciali; oppure gli strumenti erano troppo vicini, e un segnale poteva passare. Nel $2015$ un gruppo di Delft le chiuse insieme, con due elettroni in due edifici distanti $1{,}3$ chilometri. Nel $2022$ Aspect, Clauser e Zeilinger ricevettero il premio Nobel.
+@ Stuart Freedman and John Clauser did the first experiment in $1972$; Alain Aspect, in $1982$, changed the instruments while the photons were in flight. Two objections remained: the detectors missed many of them, and perhaps those missed were special; or the instruments were too close, and a signal could pass. In $2015$ a group in Delft closed both together, with two electrons in two buildings $1.3$ kilometres apart. In $2022$ Aspect, Clauser and Zeilinger received the Nobel prize.
+:::
+
+# dimostrazione
+**Il limite di tre quarti.** Una strategia fissa è fatta di quattro bit, $a_0,a_1,b_0,b_1$. Vincere sempre vuol dire $a_0\oplus b_0=0$, $a_0\oplus b_1=0$, $a_1\oplus b_0=0$, $a_1\oplus b_1=1$. Sommando le quattro, ogni bit compare due volte e il totale a sinistra è $0$; a destra è $1$. Almeno una è falsa: al massimo tre su quattro. Una strategia a sorte è una media di strategie fisse. $\square$
+@ **The limit of three quarters.** A fixed strategy is made of four bits, $a_0,a_1,b_0,b_1$. Always winning means $a_0\oplus b_0=0$, $a_0\oplus b_1=0$, $a_1\oplus b_0=0$, $a_1\oplus b_1=1$. Adding the four, every bit appears twice and the total on the left is $0$; on the right it is $1$. At least one is false: at most three out of four. A random strategy is an average of fixed strategies. $\square$
+**Il punteggio dei qubit.** Dalla lezione precedente le risposte sono uguali con probabilità $\tfrac{1+\cos\theta}2$. A $45°$ vale $\cos^222{,}5°$; a $135°$ le risposte **diverse** hanno probabilità $\tfrac{1-\cos135°}2$, lo stesso numero. $\square$
+@ **The score of the qubits.** From the previous lesson the answers are equal with probability $\tfrac{1+\cos\theta}2$. At $45°$ it is $\cos^222.5°$; at $135°$ **different** answers have probability $\tfrac{1-\cos135°}2$, the same number. $\square$
+**Perché di più è impossibile**, per la coppia di Bell e strumenti nel piano. Siano $\vers a_0,\vers a_1,\vers b_0,\vers b_1$ le direzioni. $S=\vers a_0\cdot(\vers b_0+\vers b_1)+\vers a_1\cdot(\vers b_0-\vers b_1)\le|\vers b_0+\vers b_1|+|\vers b_0-\vers b_1|$. I due vettori sono le diagonali di un rombo di lato $1$, lunghe $2\cos\gamma$ e $2\sin\gamma$: la somma è al più $2\sqrt2$. Boris Tsirelson lo dimostrò nel $1980$ per qualunque stato. $\square$
+@ **Why more is impossible**, for the Bell pair and instruments in the plane. Let $\vers a_0,\vers a_1,\vers b_0,\vers b_1$ be the directions. $S=\vers a_0\cdot(\vers b_0+\vers b_1)+\vers a_1\cdot(\vers b_0-\vers b_1)\le|\vers b_0+\vers b_1|+|\vers b_0-\vers b_1|$. The two vectors are the diagonals of a rhombus of side $1$, of lengths $2\cos\gamma$ and $2\sin\gamma$: the sum is at most $2\sqrt2$. Boris Tsirelson proved it in $1980$ for any state. $\square$
+**Le tre luci.** $X$ scambia $\ket0$ e $\ket1$; $Y\ket0=i\ket1$ e $Y\ket1=-i\ket0$. Su $\ket{000}+\ket{111}$: $XXX$ scambia i due termini, quindi vale $+1$. $XYY$ manda $\ket{000}$ in $i^2\ket{111}=-\ket{111}$ e $\ket{111}$ in $(-i)^2\ket{000}=-\ket{000}$, quindi vale $-1$, e così le altre due. Con risposte già scritte $x_k,y_k=\pm1$ avremmo $x_1y_2y_3=y_1x_2y_3=y_1y_2x_3=-1$. Il loro prodotto è $x_1x_2x_3\,(y_1y_2y_3)^2=x_1x_2x_3=-1$, mentre l'esperimento dà $+1$. $\square$
+@ **The three lights.** $X$ swaps $\ket0$ and $\ket1$; $Y\ket0=i\ket1$ and $Y\ket1=-i\ket0$. On $\ket{000}+\ket{111}$: $XXX$ swaps the two terms, so it is $+1$. $XYY$ sends $\ket{000}$ to $i^2\ket{111}=-\ket{111}$ and $\ket{111}$ to $(-i)^2\ket{000}=-\ket{000}$, so it is $-1$, and likewise the other two. With answers already written $x_k,y_k=\pm1$ we would have $x_1y_2y_3=y_1x_2y_3=y_1y_2x_3=-1$. Their product is $x_1x_2x_3\,(y_1y_2y_3)^2=x_1x_2x_3=-1$, while the experiment gives $+1$. $\square$
+
+# esempi
+::: esempio Il punteggio di Delft ¦ The score of Delft
+Nel $2015$ il gruppo di Delft giocò $245$ turni e trovò $S=2{,}42$. A quale quota di vittorie corrisponde? Quante vittorie sono, e quante se ne aspetterebbero al massimo da un accordo?
+@ In $2015$ the Delft group played $245$ rounds and found $S=2.42$. To what share of wins does it correspond? How many wins are they, and how many would be expected at most from an agreement?
+**La quota.** $P=\tfrac{4+2{,}42}8\approx 80{,}3\%$, cioè circa $197$ vittorie.
+@ **The share.** $P=\tfrac{4+2.42}8\approx 80.3\%$, that is about $197$ wins.
+**Un accordo.** In media $0{,}75\cdot245\approx184$, con un errore tipico di $\sqrt{245\cdot0{,}75\cdot0{,}25}\approx 6{,}8$.
+@ **An agreement.** On average $0.75\cdot245\approx184$, with a typical error of $\sqrt{245\cdot0.75\cdot0.25}\approx 6.8$.
+**La lettura.** Quasi due errori tipici: gli autori calcolarono una probabilità del $3{,}9\%$ di un colpo di fortuna. Ogni turno richiedeva quasi un'ora, e valeva la pena giocarne così pochi perché, per la prima volta, nessuna scappatoia restava aperta. Altri esperimenti, con fotoni e milioni di turni, tolsero ogni dubbio pochi mesi dopo.
+@ **The reading.** Almost two typical errors: the authors computed a probability of $3.9\%$ of a stroke of luck. Each round took almost an hour, and it was worth playing so few because, for the first time, no loophole was left open. Other experiments, with photons and millions of rounds, removed all doubt a few months later.
+:::
+::: esempio Una sorgente imperfetta ¦ An imperfect source
+Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubit a caso. Per quale $w$ si batte ogni accordo?
+@ A source emits the right pair with probability $w$, and otherwise two random qubits. For what $w$ is every agreement beaten?
+**Il punteggio.** Le correlazioni si moltiplicano per $w$: $S=2\sqrt2\,w$.
+@ **The score.** The correlations are multiplied by $w$: $S=2\sqrt2\,w$.
+**La soglia.** $S>2$ dà $w>\tfrac1{\sqrt2}\approx 0{,}71$.
+@ **The threshold.** $S>2$ gives $w>\tfrac1{\sqrt2}\approx 0.71$.
+**La lettura.** Il gioco misura la qualità di una coppia. Chi costruisce reti quantistiche lo usa così: se il punteggio supera $75\%$, la coppia è intrecciata, qualunque cosa dica il costruttore dell'apparecchio.
+@ **The reading.** The game measures the quality of a pair. Builders of quantum networks use it like this: if the score exceeds $75\%$, the pair is entangled, whatever the maker of the device says.
+:::
+::: esempio Le tre luci con rivelatori veri ¦ The three lights with real detectors
+Nel $2000$ un gruppo di Vienna trovò che i tre fotoni rispettavano ciascuna delle quattro regole nell'$85\%$ dei casi. Sei colori scritti in anticipo, scegliendo a caso la prova, quante volte le rispettano al massimo?
+@ In $2000$ a group in Vienna found that the three photons satisfied each of the four rules in $85\%$ of cases. Six colours written beforehand, choosing the run at random, how often do they satisfy them at most?
+**Il limite.** Tre prove su quattro: $75\%$.
+@ **The limit.** Three runs out of four: $75\%$.
+**La lettura.** L'argomento ideale chiede la perfezione, e nessun laboratorio la offre. Con gli errori di mezzo si torna a contare, e $85\%$ è più di $75\%$.
+@ **The reading.** The ideal argument asks for perfection, and no laboratory offers it. With errors in the way one goes back to counting, and $85\%$ is more than $75\%$.
+:::
+```python Tutte le strategie, una per una ¦ All the strategies, one by one
+from itertools import product
+from math import cos, pi
+
+⟦domande¦questions⟧ = list(product((0, 1), repeat=2))
+
+def ⟦vinte¦wins⟧(a0, a1, b0, b1):
+    return sum(((a0, a1)[x] ^ (b0, b1)[y]) == (x & y) for x, y in ⟦domande¦questions⟧)
+
+⟦punti¦scores⟧ = [⟦vinte¦wins⟧(*s) for s in product((0, 1), repeat=4)]
+print("⟦accordi per numero di vittorie:¦agreements by number of wins:⟧", {k: ⟦punti¦scores⟧.count(k) for k in sorted(set(⟦punti¦scores⟧))})
+
+def ⟦coppia¦pair⟧(a0, a1, b0, b1):
+    ⟦totale¦total⟧ = 0
+    for x, y in ⟦domande¦questions⟧:
+        e = cos(((a0, a1)[x] - (b0, b1)[y]) * pi / 180)
+        ⟦totale¦total⟧ += (1 - e if x & y else 1 + e) / 2
+    return ⟦totale¦total⟧ / 4
+
+⟦gradi¦degrees⟧ = range(-180, 180, 15)
+⟦migliore¦best⟧ = max(((⟦coppia¦pair⟧(0, a, b, c), (0, a, b, c)) for a, b, c in product(⟦gradi¦degrees⟧, repeat=3)), key=lambda t: round(t[0], 9))
+print(f"⟦coppia intrecciata¦entangled pair⟧: {⟦migliore¦best⟧[0]:.4f}")
+
+⟦prove¦runs⟧ = (((0, 0, 0), 0), ((0, 1, 1), 1), ((1, 0, 1), 1), ((1, 1, 0), 1))
+⟦luci¦lights⟧ = [
+    sum(sum(c[2 * j + i] for j, i in enumerate(⟦prova¦run⟧)) % 2 == ⟦resto¦rest⟧ for ⟦prova¦run⟧, ⟦resto¦rest⟧ in ⟦prove¦runs⟧)
+    for c in product((0, 1), repeat=6)
+]
+print("⟦tre luci, prove rispettate:¦three lights, runs satisfied:⟧", {k: ⟦luci¦lights⟧.count(k) for k in sorted(set(⟦luci¦lights⟧))})
+>>> uscita
+⟦accordi per numero di vittorie: {1: 8, 3: 8}¦agreements by number of wins: {1: 8, 3: 8}⟧
+⟦coppia intrecciata: 0.8536¦entangled pair: 0.8536⟧
+⟦tre luci, prove rispettate: {1: 32, 3: 32}¦three lights, runs satisfied: {1: 32, 3: 32}⟧
+```
+Sedici accordi per il gioco, sessantaquattro per le tre luci: l'elenco completo sta in una riga. In entrambi il numero di successi è sempre dispari, per la stessa ragione di parità.
+@ Sixteen agreements for the game, sixty-four for the three lights: the complete list fits in one line. In both the number of successes is always odd, for the same reason of parity.
+
+# errori
+::: errore «Quindi Einstein aveva torto su tutto» ¦ “So Einstein was wrong about everything”
+Einstein vide per primo che la teoria aveva questa conseguenza, e la prese sul serio quando altri la ignoravano. Sbagliata si è rivelata la conclusione che ne traeva. Senza quell'articolo oggi mancherebbero la crittografia quantistica e il teletrasporto.
+@ Einstein was the first to see that the theory had this consequence, and took it seriously when others ignored it. What proved wrong is the conclusion he drew from it. Without that article quantum cryptography and teleportation would be missing today.
+:::
+::: errore Vincere all'85% vuol dire comunicare ¦ Winning 85% means communicating
+Ada, dalla propria risposta, ricava zero informazioni sulla domanda di Bruno, e da sola vede sempre una moneta. Il vantaggio sta nel confronto, che si fa dopo, con mezzi ordinari.
+@ Ada learns nothing about Bruno's question from her own answer: alone she always sees a coin. The advantage lies in the comparison, which is made afterwards, by ordinary means.
+:::
+::: errore Scegliere le domande in anticipo ¦ Choosing the questions beforehand
+Se le domande sono note, o prevedibili, un accordo vince sempre. L'esperimento ha valore solo se la scelta è imprevedibile e avviene quando i due non possono più parlarsi.
+@ If the questions are known, or predictable, an agreement always wins. The experiment has value only if the choice is unpredictable and is made when the two can no longer talk.
+:::
+
+# esercizi
+::: esercizio Una strategia qualunque ¦ An arbitrary strategy [base]
+Ada risponde sempre $0$; Bruno risponde come la domanda che riceve. In quali casi vincono? Quanto vale $S$?
+@ Ada always answers $0$; Bruno answers the same as the question he receives. In which cases do they win? What is $S$?
+>>> soluzione
+**I casi.** Con $(0,0)$ e $(1,0)$ le risposte sono $0$ e $0$: vinte. Con $(0,1)$ sono $0$ e $1$: persa. Con $(1,1)$ sono $0$ e $1$, diverse: vinta.
+@ **The cases.** With $(0,0)$ and $(1,0)$ the answers are $0$ and $0$: won. With $(0,1)$ they are $0$ and $1$: lost. With $(1,1)$ they are $0$ and $1$, different: won.
+---
+**Il punteggio.** $P=\tfrac34$ e $S=8\cdot\tfrac34-4=2$.
+@ **The score.** $P=\tfrac34$ and $S=8\cdot\tfrac34-4=2$.
+:::
+::: esercizio Angoli sbagliati ¦ Wrong angles [base]
+Con la coppia della lezione Ada usa $0°$ e $90°$, Bruno $0°$ e $90°$. Calcola la probabilità di vincere per ciascuna coppia di domande, e la media.
+@ With the pair of the lesson Ada uses $0°$ and $90°$, Bruno $0°$ and $90°$. Compute the probability of winning for each pair of questions, and the mean.
+>>> soluzione
+**Le quattro.** $(0,0)$: strumenti paralleli, $100\%$. $(0,1)$ e $(1,0)$: a $90°$, $50\%$. $(1,1)$: paralleli, risposte uguali, $0\%$.
+@ **The four.** $(0,0)$: parallel instruments, $100\%$. $(0,1)$ and $(1,0)$: at $90°$, $50\%$. $(1,1)$: parallel, equal answers, $0\%$.
+---
+**La media.** $50\%$. L'intreccio da solo è inutile, senza gli angoli giusti.
+@ **The mean.** $50\%$. Entanglement alone is useless, without the right angles.
+:::
+::: esercizio Quanti turni per convincersi? ¦ How many rounds to be convinced? [medio]
+Con la coppia ideale quanti turni servono perché la quota attesa di vittorie superi $75\%$ di tre errori tipici? Con una coppia che vince l'$80\%$?
+@ With the ideal pair how many rounds are needed for the expected share of wins to exceed $75\%$ by three typical errors? With a pair that wins $80\%$?
+>>> soluzione
+**La coppia ideale.** L'errore è $\sqrt{\tfrac{0{,}854\cdot0{,}146}n}$. Serve $0{,}104>3\cdot\tfrac{0{,}353}{\sqrt n}$, cioè $n>\left(\tfrac{1{,}06}{0{,}104}\right)^2\approx 104$.
+@ **The ideal pair.** The error is $\sqrt{\tfrac{0.854\cdot0.146}n}$. We need $0.104>3\cdot\tfrac{0.353}{\sqrt n}$, that is $n>\left(\tfrac{1.06}{0.104}\right)^2\approx 104$.
+---
+**Con l'$80\%$.** $0{,}05>3\cdot\tfrac{0{,}4}{\sqrt n}$ dà $n>576$.
+@ **With $80\%$.** $0.05>3\cdot\tfrac{0.4}{\sqrt n}$ gives $n>576$.
+:::
+::: esercizio Il caso delle tre luci ¦ The case of the three lights [medio]
+Scrivi sei colori che rispettino le tre prove con due interruttori su $2$. Che cosa prevedono per la prova con tutti su $1$? Quanti dei sessantaquattro modi rispettano quelle tre?
+@ Write six colours that satisfy the three runs with two switches on $2$. What do they predict for the run with all on $1$? How many of the sixty-four ways satisfy those three?
+>>> soluzione
+**Un esempio.** Interruttore $2$ sempre verde, interruttore $1$ sempre rosso: ogni prova con due $2$ ha una luce rossa, dispari.
+@ **An example.** Switch $2$ always green, switch $1$ always red: every run with two $2$s has one red light, odd.
+---
+**La quarta.** Tre rosse: dispari, mentre i qubit danno sempre un numero pari.
+@ **The fourth.** Three red: odd, whereas the qubits always give an even number.
+---
+**Quanti.** I tre colori dell'interruttore $2$ si scelgono come si vuole, e ognuna delle tre prove fissa un colore dell'interruttore $1$: $8$ modi, tutti con la quarta sbagliata.
+@ **How many.** The three colours of switch $2$ are chosen freely, and each of the three runs fixes one colour of switch $1$: $8$ ways, all with the fourth wrong.
+:::
+::: esercizio Il gioco con una coppia sbilanciata ¦ The game with an unbalanced pair [avanzato]
+Con $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ le correlazioni nel piano sono $E=\cos\alpha\cos\beta+C\sin\alpha\sin\beta$, con $C=\sin2\gamma$. Ada usa $0°$ e $90°$, Bruno $\beta$ e $-\beta$. Scrivi $S$, trova il $\beta$ migliore e mostra che ogni coppia pura intrecciata batte il limite degli accordi.
+@ With $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ the correlations in the plane are $E=\cos\alpha\cos\beta+C\sin\alpha\sin\beta$, with $C=\sin2\gamma$. Ada uses $0°$ and $90°$, Bruno $\beta$ and $-\beta$. Write $S$, find the best $\beta$ and show that every pure entangled pair beats the limit of agreements.
+>>> soluzione
+**Le correlazioni.** Con $\alpha=0°$: $\cos\beta$ per entrambe le domande di Bruno. Con $\alpha=90°$: $C\sin\beta$ e $-C\sin\beta$.
+@ **The correlations.** With $\alpha=0°$: $\cos\beta$ for both of Bruno's questions. With $\alpha=90°$: $C\sin\beta$ and $-C\sin\beta$.
+---
+**Il punteggio.** $S=2\cos\beta+2C\sin\beta$, massimo per $\tan\beta=C$, dove vale $2\sqrt{1+C^2}$.
+@ **The score.** $S=2\cos\beta+2C\sin\beta$, largest for $\tan\beta=C$, where it is $2\sqrt{1+C^2}$.
+---
+**La conclusione.** Per $C>0$ è più di $2$; per $C=1$ è $2\sqrt2$. Ogni legame, anche debole, si può smascherare con il gioco.
+@ **The conclusion.** For $C>0$ it is more than $2$; for $C=1$ it is $2\sqrt2$. Every bond, even a weak one, can be exposed by the game.
+:::
+
+# domande
+::: domanda Un complice in più ¦ One more accomplice
+Ada e Bruno, prima del gioco, tirano a sorte ogni turno fra mille strategie diverse, d'accordo fra loro. Possono superare il $75\%$?
+@ Ada and Bruno, before the game, draw lots at every round among a thousand different strategies, in agreement with each other. Can they exceed $75\%$?
+(x) No: una media di strategie che vincono al più tre volte su quattro resta sotto quel valore. | Il caso condiviso non aiuta.
+@ No: an average of strategies that win at most three times out of four stays below that value. | Shared chance does not help.
+( ) Sì, se il sorteggio è davvero casuale. | Il limite vale per qualunque sorteggio fatto prima.
+@ Yes, if the draw is truly random. | The limit holds for any draw made beforehand.
+( ) Sì, con abbastanza strategie. | Il loro numero è indifferente.
+@ Yes, with enough strategies. | Their number does not matter.
+:::
+::: domanda Punteggi impossibili ¦ Impossible scores
+Una ditta vende due scatole che, dice, vincono il gioco nel $95\%$ dei casi, a qualunque distanza. Che cosa concludi?
+@ A company sells two boxes that, it claims, win the game in $95\%$ of cases, at any distance. What do you conclude?
+( ) Che usano un accordo molto astuto. | Un accordo si ferma al $75\%$.
+@ That they use a very clever agreement. | An agreement stops at $75\%$.
+(x) Che le scatole comunicano fra loro, o conoscono le domande in anticipo. | Oltre l'$85{,}4\%$ nessun altro meccanismo noto arriva.
+@ That the boxes communicate, or know the questions beforehand. | No other known mechanism gets beyond $85.4\%$.
+( ) Che contengono coppie intrecciate eccellenti. | Il massimo per le coppie è l'$85{,}4\%$.
+@ That they contain excellent entangled pairs. | The maximum for pairs is $85.4\%$.
+:::
+::: domanda La forza delle tre luci ¦ The strength of the three lights
+Che cosa aggiunge l'esperimento con tre qubit rispetto al gioco con due?
+@ What does the experiment with three qubits add to the game with two?
+( ) Un punteggio più alto nello stesso gioco. | È un esperimento diverso, con regole proprie.
+@ A higher score in the same game. | It is a different experiment, with its own rules.
+(x) Una contraddizione fra certezze: gli accordi prevedono dispari dove si osserva sempre pari. | Nel caso ideale nessuna statistica è necessaria.
+@ A contradiction between certainties: agreements predict odd where even is always observed. | In the ideal case no statistics are needed.
+( ) La possibilità di mandare messaggi. | Resta esclusa con qualunque numero di qubit.
+@ The possibility of sending messages. | It stays excluded with any number of qubits.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Nel gioco delle due domande un accordo vince al più il $75\%$ delle volte, una coppia intrecciata l'$85{,}4\%$.
+@ In the game of the two questions an agreement wins at most $75\%$ of the time, an entangled pair $85.4\%$.
+- In termini di correlazioni: $S\le2$ per gli accordi, $S\le2\sqrt2$ per i qubit.
+@ In terms of correlations: $S\le2$ for agreements, $S\le2\sqrt2$ for qubits.
+- Con tre qubit la smentita avviene senza statistica: pari contro dispari.
+@ With three qubits the refutation needs no statistics: even against odd.
+- Gli esperimenti, dal $2015$ senza scappatoie, danno ragione ai qubit.
+@ Experiments, since $2015$ without loopholes, side with the qubits.
+- Un punteggio sopra il $75\%$ certifica l'intreccio, senza fidarsi di chi ha costruito l'apparecchio.
+@ A score above $75\%$ certifies entanglement, with no need to trust the maker of the device.
+:::
+**Prima di questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Domande che si disturbano](unit:osservabili-e-autovalori-3).
+@ **Before this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**Dopo questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
+@ **After this lesson**: [How strange it is](unit:test-di-ipotesi-1).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 6; N. D. Mermin, «Quantum mysteries revisited», 1990; J. F. Clauser e altri, «Proposed Experiment to Test Local Hidden-Variable Theories», 1969; B. Hensen e altri, «Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres», 2015.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 6; N. D. Mermin, “Quantum mysteries revisited”, 1990; J. F. Clauser and others, “Proposed Experiment to Test Local Hidden-Variable Theories”, 1969; B. Hensen and others, “Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres”, 2015.

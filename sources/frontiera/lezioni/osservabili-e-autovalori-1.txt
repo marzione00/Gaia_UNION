@@ -1,0 +1,285 @@
+unit: osservabili-e-autovalori-1
+titolo: Numeri scritti sullo strumento ¦ Numbers written on the instrument
+sottotitolo: Due valori possibili, e una media che nessuno legge mai ¦ Two possible values, and a mean that nobody ever reads
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due macchie invece di una striscia ¦ Two spots instead of a stripe
+A Francoforte, nel $1922$, Otto Stern e Walther Gerlach mandano atomi d'argento attraverso un magnete e li raccolgono su una lastra. Ogni atomo è una piccola calamita, puntata in una direzione qualunque. Il magnete devia di più chi punta in su, meno chi è inclinato, al contrario chi punta in giù. Ci si aspetta una striscia continua. Sulla lastra compaiono due segni separati, e in mezzo niente. Dove sono finiti gli atomi inclinati?
+@ In Frankfurt, in $1922$, Otto Stern and Walther Gerlach send silver atoms through a magnet and collect them on a plate. Each atom is a small magnet, pointing in any direction. The magnet deflects more those that point up, less those that are tilted, the other way those that point down. A continuous stripe is expected. On the plate two separate marks appear, and nothing in between. What became of the tilted atoms?
+:::
+Finora le nostre misure rispondevano con un nome: $0$ o $1$, più o meno, passa o si ferma. Un fisico vuole numeri: un'energia, un campo, una posizione. In questa stazione attacchiamo un numero a ogni risposta. Sembra poco. Ne escono la media, l'incertezza, e la ragione per cui le grandezze quantistiche si scrivono come matrici.
+@ So far our measurements have answered with a name: $0$ or $1$, plus or minus, passes or stops. A physicist wants numbers: an energy, a field, a position. In this station we attach a number to every answer. It seems little. Out of it come the mean, the uncertainty, and the reason why quantum quantities are written as matrices.
+
+# idea
+::: idea Una bilancia con due tacche ¦ A scale with two marks
+Una bilancia difettosa segna soltanto $0$ chili oppure $1$ chilo. Ci metti sopra mezzo chilo di farina: a volte segna $0$, a volte $1$, metà e metà. Con un quarto di chilo segna $1$ una volta su quattro. Una lettura sola non dice quasi nulla. La **media** di molte letture dà il peso giusto, che è un numero mai apparso sul quadrante.
+@ A faulty scale shows only $0$ kilograms or $1$ kilogram. You put half a kilo of flour on it: sometimes it shows $0$, sometimes $1$, half and half. With a quarter of a kilo it shows $1$ one time in four. A single reading says almost nothing. The **mean** of many readings gives the right weight, which is a number that never appeared on the dial.
+:::
+Il magnete di Stern e Gerlach è quella bilancia. L'inclinazione dell'atomo decide **quanto spesso** va in su, e la deviazione, quando accade, è sempre la stessa.
+@ The magnet of Stern and Gerlach is that scale. The tilt of the atom decides **how often** it goes up, and the deflection, when it happens, is always the same.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La farina pesa mezzo chilo anche senza bilancia. Per l'atomo inclinato, prima della misura, un valore lungo quell'asse manca.
+@ The flour weighs half a kilo even without the scale. For the tilted atom, before the measurement, a value along that axis is missing.
+- La farina si può ripesare. L'atomo, dopo la lettura, punta nella direzione della risposta: per la media servono atomi nuovi.
+@ The flour can be weighed again. The atom, after the reading, points in the direction of the answer: for the mean new atoms are needed.
+
+# esperimento
+Uno strumento scrive $+1$ quando il qubit risponde lungo il suo asse, $-1$ quando risponde dalla parte opposta. Lo stato è a $60°$ dall'asse, sulla sfera di Bloch.
+@ An instrument writes $+1$ when the qubit answers along its axis, $-1$ when it answers on the opposite side. The state is at $60°$ from the axis, on the Bloch sphere.
+::: previsione Duecento letture ¦ Two hundred readings
+Quanto vale, più o meno, la media di duecento letture?
+@ What, more or less, is the mean of two hundred readings?
+( ) $1$, perché lo stato è più vicino a $+1$.
+@ $1$, because the state is closer to $+1$.
+= (x) $0{,}5$
+= ( ) $0{,}75$
+= ( ) $0$
+>>> esito
+Il $75\%$ delle letture dà $+1$ e il $25\%$ dà $-1$: $0{,}75-0{,}25=0{,}5$. È il coseno di $60°$. Su duecento letture se ne contano circa $150$ e $50$, con qualche unità di scarto.
+@ $75\%$ of the readings give $+1$ and $25\%$ give $-1$: $0.75-0.25=0.5$. It is the cosine of $60°$. Out of two hundred readings about $150$ and $50$ are counted, give or take a few.
+:::
+::: laboratorio grandezze
+{"vista":"letture","stato":60,"asse":0,"quante":200}
+---
+Gira l'asse dello strumento finché la deviazione prevista è zero: dove si trova? Poi portalo a $90°$ dallo stato. Aumenta le copie misurate: che cosa si avvicina alla media prevista, e che cosa resta uguale?
+@ Turn the axis of the instrument until the predicted deviation is zero: where is it? Then bring it to $90°$ from the state. Increase the measured copies: what gets closer to the predicted mean, and what stays the same?
+:::
+Sull'asse compaiono sempre e soltanto due colonne. Cambia la loro altezza. La linea della media scorre nel vuoto fra le due.
+@ On the axis there are always and only two columns. What changes is their height. The line of the mean moves in the empty space between the two.
+
+# formalismo
+::: definizione Grandezza ¦ Quantity
+Una **grandezza**, o osservabile, è una domanda completa con un numero reale scritto su ogni risposta: una base ortonormale $\ket{b_1},\ket{b_2},\dots$ e i valori $a_1,a_2,\dots$. Lo strumento risponde $a_k$ con probabilità $p_k=|\braket{b_k}\psi|^2$, e lascia il sistema in $\ket{b_k}$.
+@ A **quantity**, or observable, is a complete question with a real number written on every answer: an orthonormal basis $\ket{b_1},\ket{b_2},\dots$ and the values $a_1,a_2,\dots$. The instrument answers $a_k$ with probability $p_k=|\braket{b_k}\psi|^2$, and leaves the system in $\ket{b_k}$.
+:::
+::: lettura L'esperimento di Stern e Gerlach ¦ The experiment of Stern and Gerlach
+{{fig:duemacchie}}
+---
+$$\parte{d}{a}\in\{+1,-1\},\qquad p_\pm=\frac{1\pm\cos\theta}2$$
+[m] ⟦magnete¦magnet⟧ : un campo più intenso da una parte, che spinge le calamite
+@ a field stronger on one side, which pushes the magnets
+[d] ⟦le due macchie¦the two spots⟧ : le sole posizioni trovate, qualunque fosse l'inclinazione
+@ the only positions found, whatever the tilt was
+[a] ⟦striscia attesa¦expected stripe⟧ : ciò che avrebbero disegnato calamite ordinarie
+@ what ordinary magnets would have drawn
+:::
+Molti sistemi a due stati portano numeri diversi sulle stesse due risposte.
+@ Many two-state systems carry different numbers on the same two answers.
+= | ⟦grandezza¦quantity⟧ | ⟦su¦on⟧ $\ket0$ | ⟦su¦on⟧ $\ket1$ |
+= |---|---|---|
+= | ⟦$Z$, la direzione¦$Z$, the direction⟧ | $+1$ | $-1$ |
+= | ⟦il bit¦the bit⟧ | $0$ | $1$ |
+= | ⟦l'energia di un circuito¦the energy of a circuit⟧ | $0$ | $hf$ |
+= | ⟦il momento di uno spin¦the momentum of a spin⟧ | $+\tfrac\hbar2$ | $-\tfrac\hbar2$ |
+Sono la stessa domanda con unità diverse: ogni riga si ottiene dalla prima con una moltiplicazione e una somma. Per esempio, il bit vale $\tfrac{1-Z}2$.
+@ They are the same question with different units: each row is obtained from the first with a multiplication and a sum. For instance, the bit is $\tfrac{1-Z}2$.
+**Media e deviazione.** Di tante letture interessano due numeri.
+@ **Mean and deviation.** Of many readings two numbers matter.
+= $$\langle A\rangle=\sum_kp_k\,a_k,\qquad \Delta A=\sqrt{\sum_kp_k\,(a_k-\langle A\rangle)^2}.$$
+La media dice dove sta il centro, la deviazione quanto le letture se ne allontanano. Sono le definizioni consuete della statistica; di quantistico c'è l'origine delle probabilità.
+@ The mean says where the centre is, the deviation how far the readings stray from it. They are the usual definitions of statistics; what is quantum is the origin of the probabilities.
+::: legge Con due valori opposti ¦ With two opposite values
+Se i valori sono $+1$ e $-1$ e lo stato forma sulla sfera un angolo $\theta$ con l'asse,
+@ If the values are $+1$ and $-1$ and the state forms an angle $\theta$ with the axis on the sphere,
+= $$\langle A\rangle=\cos\theta,\qquad \Delta A=\sin\theta.$$
+:::
+Quando $\theta=0$ la risposta è certa, e $\Delta A=0$. Quando $\theta=90°$ l'incertezza è massima. La media è la proiezione dello stato sull'asse: ciò che la fisica di prima pensava di leggere in un colpo solo.
+@ When $\theta=0$ the answer is certain, and $\Delta A=0$. When $\theta=90°$ the uncertainty is largest. The mean is the projection of the state onto the axis: what earlier physics thought it was reading in a single go.
+Uno stato in cui $\Delta A=0$ si chiama **autostato** di $A$, e il valore che dà sempre è il suo **autovalore**. I nomi vengono dall'algebra lineare, e la prossima lezione spiega perché.
+@ A state in which $\Delta A=0$ is called an **eigenstate** of $A$, and the value it always gives is its **eigenvalue**. The names come from linear algebra, and the next lesson explains why.
+::: approfondimento Un risultato capito tre anni dopo ¦ A result understood three years later
+Stern e Gerlach volevano mettere alla prova una regola dell'atomo di Bohr, e pensarono di averla confermata. L'argento, però, secondo quella regola avrebbe dovuto dare un numero diverso di macchie. Nel $1925$ George Uhlenbeck e Samuel Goudsmit proposero che ogni elettrone avesse un momento proprio, lo **spin**, con due soli valori lungo qualunque asse. Le due macchie erano la prima fotografia di un qubit.
+@ Stern and Gerlach wanted to test a rule of Bohr's atom, and thought they had confirmed it. Silver, however, according to that rule should have given a different number of spots. In $1925$ George Uhlenbeck and Samuel Goudsmit proposed that every electron had a momentum of its own, the **spin**, with only two values along any axis. The two spots were the first photograph of a qubit.
+:::
+
+# dimostrazione
+**La media è un coseno.** Con $p_\pm=\tfrac{1\pm\cos\theta}2$ si ha $\langle A\rangle=p_+-p_-=\cos\theta$. Poiché $a_k^2=1$ sempre, la media dei quadrati è $1$, e $(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2=1-\cos^2\theta=\sin^2\theta$. $\square$
+@ **The mean is a cosine.** With $p_\pm=\tfrac{1\pm\cos\theta}2$ we have $\langle A\rangle=p_+-p_-=\cos\theta$. Since $a_k^2=1$ always, the mean of the squares is $1$, and $(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2=1-\cos^2\theta=\sin^2\theta$. $\square$
+**Due valori qualunque.** Se i valori sono $a>b$ e la media è $\mu$, allora $(\Delta A)^2=(a-\mu)(\mu-b)$. Infatti $p_a=\tfrac{\mu-b}{a-b}$ e $p_b=\tfrac{a-\mu}{a-b}$, quindi
+@ **Any two values.** If the values are $a>b$ and the mean is $\mu$, then $(\Delta A)^2=(a-\mu)(\mu-b)$. Indeed $p_a=\tfrac{\mu-b}{a-b}$ and $p_b=\tfrac{a-\mu}{a-b}$, so
+= $$p_a(a-\mu)^2+p_b(\mu-b)^2=\frac{(a-\mu)(\mu-b)\bigl[(a-\mu)+(\mu-b)\bigr]}{a-b}=(a-\mu)(\mu-b).\qquad\square$$
+**Deviazione zero vuol dire autostato.** La somma $\sum_kp_k(a_k-\langle A\rangle)^2$ ha termini mai negativi. È zero solo se ogni risposta possibile ha lo stesso valore, cioè se lo strumento scrive sempre lo stesso numero. $\square$
+@ **Zero deviation means eigenstate.** The sum $\sum_kp_k(a_k-\langle A\rangle)^2$ has terms that are never negative. It is zero only if every possible answer has the same value, that is if the instrument always writes the same number. $\square$
+
+# esempi
+::: esempio L'energia di un qubit ¦ The energy of a qubit
+Un circuito superconduttore ha due livelli separati da $hf$ con $f=5$ gigahertz. Il qubit è in $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$. Quali energie si leggono? Quanto valgono la media e la deviazione?
+@ A superconducting circuit has two levels separated by $hf$ with $f=5$ gigahertz. The qubit is in $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$. What energies are read? What are the mean and the deviation?
+**Le letture.** $0$ nel $75\%$ dei casi, $hf=6{,}63\cdot10^{-34}\cdot5\cdot10^9\approx 3{,}3\cdot10^{-24}$ joule nel $25\%$.
+@ **The readings.** $0$ in $75\%$ of cases, $hf=6.63\cdot10^{-34}\cdot5\cdot10^9\approx 3.3\cdot10^{-24}$ joules in $25\%$.
+**La media.** $0{,}25\,hf$. **La deviazione.** $\sqrt{0{,}75\cdot0{,}25}\,hf\approx 0{,}43\,hf$, più grande della media.
+@ **The mean.** $0.25\,hf$. **The deviation.** $\sqrt{0.75\cdot0.25}\,hf\approx 0.43\,hf$, larger than the mean.
+**La lettura.** Chi legge $hf$ ne trova il quadruplo della media. L'energia in più viene dallo strumento, che con il qubit scambia energia a ogni misura.
+@ **The reading.** Whoever reads $hf$ finds four times the mean. The extra energy comes from the instrument, which exchanges energy with the qubit at every measurement.
+:::
+::: esempio Quante letture per una media? ¦ How many readings for a mean?
+Con lo stato a $60°$ si vuole la media di $Z$ con errore tipico $0{,}01$. Quante copie servono? E con lo stato a $5°$?
+@ With the state at $60°$ the mean of $Z$ is wanted with typical error $0.01$. How many copies are needed? And with the state at $5°$?
+**La regola.** L'errore della media di $n$ letture è $\tfrac{\Delta A}{\sqrt n}$, quindi $n=\tfrac{(\Delta A)^2}{\varepsilon^2}$.
+@ **The rule.** The error of the mean of $n$ readings is $\tfrac{\Delta A}{\sqrt n}$, so $n=\tfrac{(\Delta A)^2}{\varepsilon^2}$.
+**A $60°$.** $(\Delta A)^2=\sin^260°=0{,}75$: $7500$ copie.
+@ **At $60°$.** $(\Delta A)^2=\sin^260°=0.75$: $7500$ copies.
+**A $5°$.** $\sin^25°\approx0{,}0076$: ne bastano $76$. Vicino a un autostato le letture sono quasi tutte uguali.
+@ **At $5°$.** $\sin^25°\approx0.0076$: $76$ are enough. Close to an eigenstate the readings are almost all equal.
+:::
+::: esempio Uno strumento con numeri scomodi ¦ An instrument with awkward numbers
+Uno strumento scrive $5$ o $-1$, e il suo asse sta a $20°$ dallo stato, sulla sfera. Quali sono media e deviazione?
+@ An instrument writes $5$ or $-1$, and its axis is at $20°$ from the state, on the sphere. What are the mean and the deviation?
+**Le probabilità.** $\tfrac{1+\cos20°}2\approx 0{,}970$ e $0{,}030$.
+@ **The probabilities.** $\tfrac{1+\cos20°}2\approx 0.970$ and $0.030$.
+**La media.** Il centro dei due valori è $2$ e la metà della distanza $3$: $2+3\cos20°\approx 4{,}82$.
+@ **The mean.** The centre of the two values is $2$ and half their distance is $3$: $2+3\cos20°\approx 4.82$.
+**La deviazione.** $3\sin20°\approx 1{,}03$. Con l'altra formula: $\sqrt{(5-4{,}82)(4{,}82+1)}\approx1{,}02$, a meno degli arrotondamenti.
+@ **The deviation.** $3\sin20°\approx 1.03$. With the other formula: $\sqrt{(5-4.82)(4.82+1)}\approx1.02$, up to rounding.
+:::
+```python La media che si avvicina ¦ The mean closing in
+from math import cos, pi, sin, sqrt
+from random import Random
+
+⟦valori¦values⟧, ⟦angolo¦angle⟧ = (1, -1), 60 * pi / 180
+p = (1 + cos(⟦angolo¦angle⟧)) / 2
+r = Random(3)
+
+print("⟦letture    media  errore tipico¦readings   mean  typical error⟧")
+for n in (10, 100, 1000, 100000):
+    x = [⟦valori¦values⟧[0] if r.random() < p else ⟦valori¦values⟧[1] for _ in range(n)]
+    print(f"{n:7} {sum(x) / n:8.3f} {sin(⟦angolo¦angle⟧) / sqrt(n):14.3f}   {sorted(set(x))}")
+>>> uscita
+⟦letture    media  errore tipico¦readings   mean  typical error⟧
+     10    0.800          0.274   [-1, 1]
+    100    0.380          0.087   [-1, 1]
+   1000    0.510          0.027   [-1, 1]
+ 100000    0.503          0.003   [-1, 1]
+```
+L'ultima colonna elenca i valori comparsi: due, con dieci letture come con centomila. La media converge a $0{,}5$ al ritmo di uno su radice di $n$.
+@ The last column lists the values that appeared: two, with ten readings as with a hundred thousand. The mean converges to $0.5$ at the rate of one over the square root of $n$.
+
+# errori
+::: errore Chiamare la media «il valore» ¦ Calling the mean “the value”
+Dire che $Z$ vale $0{,}5$ è comodo e fuorviante. Nessuna lettura dà $0{,}5$, e un conto che la usasse come valore di un singolo atomo sbaglierebbe tutto: per esempio $Z^2$ vale sempre $1$, mentre $0{,}5^2=0{,}25$.
+@ Saying that $Z$ is $0.5$ is handy and misleading. No reading gives $0.5$, and a calculation using it as the value of a single atom would get everything wrong: for instance $Z^2$ is always $1$, while $0.5^2=0.25$.
+:::
+::: errore Attribuire la deviazione allo strumento ¦ Blaming the instrument for the deviation
+$\Delta A$ resta anche con uno strumento perfetto. Un difetto dello strumento si aggiunge, e si riconosce misurando un autostato: lì la dispersione dovrebbe essere zero.
+@ $\Delta A$ remains even with a perfect instrument. A defect of the instrument comes on top, and is recognized by measuring an eigenstate: there the spread should be zero.
+:::
+::: errore Contare come copie le letture ripetute ¦ Counting repeated readings as copies
+Rileggere cento volte lo stesso qubit dà cento volte lo stesso numero, con deviazione zero. La media di quelle letture è la prima risposta, ripetuta.
+@ Reading the same qubit a hundred times gives the same number a hundred times, with zero deviation. The mean of those readings is the first answer, repeated.
+:::
+
+# esercizi
+::: esercizio Dall'altra parte ¦ On the other side [base]
+Uno stato è a $120°$ dall'asse. Con quale probabilità si legge $+1$? Quanto valgono media e deviazione?
+@ A state is at $120°$ from the axis. With what probability is $+1$ read? What are the mean and the deviation?
+>>> soluzione
+**La probabilità.** $\tfrac{1+\cos120°}2=\tfrac14$.
+@ **The probability.** $\tfrac{1+\cos120°}2=\tfrac14$.
+---
+**La media** è $\cos120°=-0{,}5$, la deviazione $\sin120°\approx 0{,}866$, la stessa di $60°$.
+@ **The mean** is $\cos120°=-0.5$, the deviation $\sin120°\approx 0.866$, the same as at $60°$.
+:::
+::: esercizio Risalire all'angolo ¦ Back to the angle [base]
+Su $1000$ letture $+1$ è comparso $640$ volte. Stima la media, l'angolo sulla sfera e l'errore tipico della media.
+@ Out of $1000$ readings $+1$ appeared $640$ times. Estimate the mean, the angle on the sphere and the typical error of the mean.
+>>> soluzione
+**La media.** $0{,}64-0{,}36=0{,}28$.
+@ **The mean.** $0.64-0.36=0.28$.
+---
+**L'angolo.** $\arccos0{,}28\approx 73{,}7°$.
+@ **The angle.** $\arccos0.28\approx 73.7°$.
+---
+**L'errore.** $\Delta A=\sqrt{1-0{,}28^2}=0{,}96$, e $\tfrac{0{,}96}{\sqrt{1000}}\approx 0{,}03$.
+@ **The error.** $\Delta A=\sqrt{1-0.28^2}=0.96$, and $\tfrac{0.96}{\sqrt{1000}}\approx 0.03$.
+:::
+::: esercizio Contare gli uno ¦ Counting the ones [medio]
+Dieci qubit indipendenti sono tutti a $60°$ da $\ket0$. La grandezza «numero di uno» è la somma dei dieci bit. Quali valori può assumere? Quanto valgono media e deviazione?
+@ Ten independent qubits are all at $60°$ from $\ket0$. The quantity “number of ones” is the sum of the ten bits. What values can it take? What are the mean and the deviation?
+>>> soluzione
+**I valori.** Gli interi da $0$ a $10$.
+@ **The values.** The integers from $0$ to $10$.
+---
+**La media.** Ogni bit vale $1$ con probabilità $0{,}25$: $10\cdot0{,}25=2{,}5$.
+@ **The mean.** Each bit is $1$ with probability $0.25$: $10\cdot0.25=2.5$.
+---
+**La deviazione.** Le varianze di qubit indipendenti si sommano: $\sqrt{10\cdot0{,}25\cdot0{,}75}\approx 1{,}37$.
+@ **The deviation.** The variances of independent qubits add up: $\sqrt{10\cdot0.25\cdot0.75}\approx 1.37$.
+:::
+::: esercizio Quando la deviazione è massima? ¦ When is the deviation largest? [medio]
+Uno strumento scrive $a$ o $b$, con $a>b$. Per quale media la deviazione è più grande, e quanto vale? Applica il risultato a $a=5$ e $b=-1$.
+@ An instrument writes $a$ or $b$, with $a>b$. For what mean is the deviation largest, and what is it? Apply the result to $a=5$ and $b=-1$.
+>>> soluzione
+**Il massimo.** $(a-\mu)(\mu-b)$ è una parabola in $\mu$ con zeri in $a$ e $b$: è massima in mezzo, $\mu=\tfrac{a+b}2$.
+@ **The maximum.** $(a-\mu)(\mu-b)$ is a parabola in $\mu$ with zeros at $a$ and $b$: it is largest halfway, $\mu=\tfrac{a+b}2$.
+---
+**Il valore.** $\Delta A=\tfrac{a-b}2$. Con $5$ e $-1$: media $2$, deviazione $3$.
+@ **The value.** $\Delta A=\tfrac{a-b}2$. With $5$ and $-1$: mean $2$, deviation $3$.
+:::
+::: esercizio Una media che inganna ¦ A misleading mean [avanzato]
+Due sorgenti danno entrambe media zero per $Z$. La prima emette sempre $\ket+$. La seconda lancia una moneta ed emette $\ket0$ o $\ket1$. Mostra che le letture di $Z$ hanno la stessa media e la stessa deviazione. Quale altra grandezza le separa, e con quali medie?
+@ Two sources both give mean zero for $Z$. The first always emits $\ket+$. The second tosses a coin and emits $\ket0$ or $\ket1$. Show that the readings of $Z$ have the same mean and the same deviation. What other quantity separates them, and with what means?
+>>> soluzione
+**$Z$.** In entrambi i casi $+1$ e $-1$ sono ugualmente probabili: media $0$, deviazione $1$.
+@ **$Z$.** In both cases $+1$ and $-1$ are equally probable: mean $0$, deviation $1$.
+---
+**$X$**, che scrive $+1$ su $\ket+$ e $-1$ su $\ket-$. Sulla prima sorgente è sempre $+1$: media $1$, deviazione $0$.
+@ **$X$**, which writes $+1$ on $\ket+$ and $-1$ on $\ket-$. On the first source it is always $+1$: mean $1$, deviation $0$.
+---
+**Sulla seconda** sia $\ket0$ sia $\ket1$ stanno a $90°$ dall'asse $x$: media $0$, deviazione $1$. Una grandezza sola descrive uno stato in modo incompleto.
+@ **On the second** both $\ket0$ and $\ket1$ are at $90°$ from the $x$ axis: mean $0$, deviation $1$. A single quantity describes a state incompletely.
+:::
+
+# domande
+::: domanda Una lettura impossibile ¦ An impossible reading
+Uno strumento ha valori $+1$ e $-1$, e la media prevista è $0{,}2$. In una lettura può comparire $0{,}2$?
+@ An instrument has values $+1$ and $-1$, and the predicted mean is $0.2$. Can $0.2$ appear in a reading?
+( ) Sì, è il valore più probabile. | Ha probabilità zero.
+@ Yes, it is the most probable value. | It has probability zero.
+( ) Sì, ma solo con uno strumento preciso. | La precisione non aggiunge risposte possibili.
+@ Yes, but only with a precise instrument. | Precision adds no possible answers.
+(x) No: compaiono solo $+1$, nel $60\%$ dei casi, e $-1$. | La media nasce dopo, sommando.
+@ No: only $+1$ appears, in $60\%$ of cases, and $-1$. | The mean is born afterwards, by adding.
+:::
+::: domanda Girare il magnete ¦ Turning the magnet
+Si ruota il magnete di Stern e Gerlach di $90°$. Quante macchie si vedono, con gli stessi atomi usciti dal forno?
+@ The magnet of Stern and Gerlach is turned by $90°$. How many spots are seen, with the same atoms from the oven?
+( ) Quattro. | Le due risposte precedenti non sono state chieste.
+@ Four. | The two previous answers were not asked for.
+(x) Ancora due, allineate lungo il nuovo asse. | Due è il numero di risposte per qualunque asse.
+@ Still two, lined up along the new axis. | Two is the number of answers for any axis.
+( ) Una sola, al centro. | Vorrebbe dire una media letta in un colpo solo.
+@ Only one, in the centre. | It would mean a mean read in a single go.
+:::
+::: domanda Deviazione zero ¦ Zero deviation
+Mille copie danno tutte la stessa lettura $-1$. Che cosa si conclude sullo stato, rispetto a quell'asse?
+@ A thousand copies all give the same reading $-1$. What is concluded about the state, with respect to that axis?
+(x) Che è, a meno di errori piccolissimi, l'autostato di valore $-1$. | Una deviazione zero caratterizza gli autostati.
+@ That it is, up to tiny errors, the eigenstate of value $-1$. | Zero deviation characterizes eigenstates.
+( ) Che la media è zero. | La media è $-1$.
+@ That the mean is zero. | The mean is $-1$.
+( ) Che lo strumento è guasto. | Su un autostato è il comportamento giusto.
+@ That the instrument is broken. | On an eigenstate this is the right behaviour.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una grandezza è una base con un numero reale su ogni risposta.
+@ A quantity is a basis with a real number on every answer.
+- Le letture sono sempre uno di quei numeri; la media è un'altra cosa.
+@ The readings are always one of those numbers; the mean is something else.
+- Con valori $\pm1$ la media è $\cos\theta$ e la deviazione $\sin\theta$.
+@ With values $\pm1$ the mean is $\cos\theta$ and the deviation $\sin\theta$.
+- Deviazione zero significa autostato: la risposta è certa.
+@ Zero deviation means eigenstate: the answer is certain.
+- L'errore della media di $n$ letture è $\tfrac{\Delta A}{\sqrt n}$.
+@ The error of the mean of $n$ readings is $\tfrac{\Delta A}{\sqrt n}$.
+:::
+**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Media, varianza e tre leggi](unit:variabili-discrete-2).
+@ **Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Matrici che contengono domande](unit:osservabili-e-autovalori-2).
+@ **After this lesson**: [Matrices that contain questions](unit:osservabili-e-autovalori-2).
+**Per approfondire**: J. J. Sakurai, *Meccanica quantistica moderna*, sezione 1.1; R. Feynman, *La fisica di Feynman*, volume III, capitolo 5; B. Friedrich, D. Herschbach, «Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics», 2003.
+@ **Further reading**: J. J. Sakurai, *Modern Quantum Mechanics*, section 1.1; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 5; B. Friedrich, D. Herschbach, “Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics”, 2003.

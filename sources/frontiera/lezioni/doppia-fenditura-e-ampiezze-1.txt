@@ -1,0 +1,303 @@
+unit: doppia-fenditura-e-ampiezze-1
+titolo: Un elettrone alla volta ¦ One electron at a time
+sottotitolo: Ogni arrivo è un punto, la figura è di tutti ¦ Every arrival is a dot, the pattern belongs to them all
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Uno solo nella macchina ¦ Alone in the machine
+A Bologna, nel $1974$, tre fisici mandano elettroni verso uno schermo attraverso un dispositivo che offre due strade. Il fascio è così debole che nel microscopio c'è un elettrone alla volta. Ognuno lascia un puntino. I primi puntini sembrano sparsi a caso. Dopo qualche migliaio compaiono strisce regolari, piene e vuote. Con chi si è messo d'accordo ciascun elettrone?
+@ In Bologna, in $1974$, three physicists send electrons towards a screen through a device that offers two paths. The beam is so weak that there is one electron at a time in the microscope. Each leaves a dot. The first dots look scattered at random. After a few thousand, regular stripes appear, full and empty. With whom has each electron come to an agreement?
+:::
+Le strisce sono la firma delle onde: due onde che partono da due aperture vicine si rinforzano in certi posti e si annullano in altri. I puntini sono la firma delle particelle: un colpo solo, in un posto solo. Questa lezione tiene insieme le due cose, con una regola che regge tutta la galassia.
+@ The stripes are the signature of waves: two waves leaving two nearby openings reinforce each other in some places and cancel out in others. The dots are the signature of particles: a single hit, in a single place. This lesson holds the two things together, with a rule that supports the whole galaxy.
+
+# idea
+::: idea Un teatro che si riempie a file ¦ A theatre that fills in rows
+In un teatro gli spettatori entrano uno per volta e si siedono al buio, senza vedersi. Di nessuno si può dire prima dove si siederà. A luci accese si scopre che certe file sono piene e altre vuote, sempre le stesse, ogni sera. Nessuno spettatore conosce la figura, eppure ciascuno rispetta la stessa tabella di probabilità.
+@ In a theatre the spectators come in one at a time and sit down in the dark, without seeing one another. Of nobody can it be said beforehand where they will sit. When the lights go up some rows turn out full and others empty, always the same ones, every evening. No spectator knows the pattern, and yet each respects the same table of probabilities.
+:::
+La tabella esiste già per il primo arrivato. È scritta nell'esperimento: quali aperture ci sono, quanto distano, a che velocità si viaggia. Gli arrivi la rendono visibile un punto alla volta, come i lanci di un dado rendono visibile che è truccato.
+@ The table already exists for the first to arrive. It is written into the experiment: which openings there are, how far apart, at what speed one travels. The arrivals make it visible one dot at a time, as the throws of a die make it visible that it is loaded.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Chiudere una porta del teatro cambia poco la disposizione nelle file. Chiudere una fenditura riempie strisce che erano vuote.
+@ Closing one door of the theatre changes little about how the rows fill. Closing one slit fills stripes that were empty.
+- Uno spettatore è entrato da una porta precisa, anche se nessuno guardava. Per un elettrone questa frase, come vedremo, porta a previsioni sbagliate.
+@ A spectator came in through a definite door, even if nobody was looking. For an electron this sentence, as we shall see, leads to wrong predictions.
+
+# esperimento
+Le misure del laboratorio sono quelle di un esperimento del $2013$: due fenditure larghe $62$ nanometri, a $272$ nanometri una dall'altra, ed elettroni con lunghezza d'onda di $50$ picometri. Lo schermo sta a $24$ centimetri.
+@ The measurements in the laboratory are those of an experiment of $2013$: two slits $62$ nanometres wide, $272$ nanometres apart, and electrons with a wavelength of $50$ picometres. The screen is $24$ centimetres away.
+::: previsione Aprire una porta in più ¦ Opening one more door
+In un punto a $22$ micrometri dal centro, con la sola fenditura sinistra aperta, arrivano $96$ elettroni al minuto. Con la sola destra ne arrivano altri $96$. Si aprono tutte e due. Quanti ne arrivano?
+@ At a point $22$ micrometres from the centre, with only the left slit open, $96$ electrons a minute arrive. With only the right one, another $96$. Both are opened. How many arrive?
+= ( ) $192$
+= ( ) $96$
+(x) Quasi nessuno.
+@ Hardly any.
+= ( ) $384$
+>>> esito
+In quel punto le due strade si annullano. Aggiungere un modo per arrivarci ha tolto gli arrivi. Al centro accade l'opposto: con una fenditura ne arrivano $100$, con due $400$, il doppio della somma. In media sullo schermo il conto torna, perché ciò che manca nelle strisce vuote si trova in quelle piene.
+@ At that point the two paths cancel out. Adding a way to get there has taken the arrivals away. At the centre the opposite happens: with one slit $100$ arrive, with two $400$, twice the sum. Averaged over the screen the total is right, because what is missing from the empty stripes is found in the full ones.
+:::
+::: laboratorio fenditure
+{"vista":"schermo","momento":1}
+---
+Avanza un passo alla volta: a quanti arrivi cominci a riconoscere le strisce? Poi chiudi una fenditura. Riaprila e avvicina le due fenditure: le strisce si stringono o si allargano?
+@ Go forward one step at a time: at how many arrivals do you begin to recognize the stripes? Then close one slit. Open it again and bring the two slits closer: do the stripes shrink or widen?
+:::
+Con dieci arrivi si vede solo disordine. Con cinquemila la figura è netta, e nei sei micrometri attorno al primo punto buio, da una parte e dall'altra del centro, cadono $12$ elettroni in tutto. Con una fenditura sola, nelle stesse due zone, ne cadono $314$.
+@ With ten arrivals only disorder is seen. With five thousand the pattern is sharp, and in the six micrometres around the first dark point, on either side of the centre, $12$ electrons fall in all. With a single slit, in the same two zones, $314$ fall.
+
+# formalismo
+Confrontiamo tre esperimenti con lo stesso apparato, ingrandito quanto serve.
+@ Let us compare three experiments with the same apparatus, enlarged as much as needed.
+= | | ⟦sabbia¦sand⟧ | ⟦onde sull'acqua¦waves on water⟧ | ⟦elettroni¦electrons⟧ |
+= |---|---|---|---|
+= | ⟦come arrivano¦how they arrive⟧ | ⟦un granello alla volta¦one grain at a time⟧ | ⟦dappertutto insieme¦everywhere at once⟧ | ⟦uno alla volta, in un punto¦one at a time, at a point⟧ |
+= | ⟦con due aperture¦with two openings⟧ | ⟦la somma delle due figure¦the sum of the two patterns⟧ | ⟦frange¦fringes⟧ | ⟦frange, fatte di punti¦fringes, made of dots⟧ |
+= | ⟦che cosa si somma¦what is added⟧ | ⟦le probabilità¦the probabilities⟧ | ⟦le altezze dell'onda¦the heights of the wave⟧ | ⟦le ampiezze¦the amplitudes⟧ |
+::: definizione Ampiezza di arrivo ¦ Amplitude of arrival
+A ogni punto $x$ dello schermo e a ogni strada si associa un numero complesso, l'**ampiezza** di arrivare in $x$ per quella strada: $\psi_1(x)$ dalla prima fenditura, $\psi_2(x)$ dalla seconda. Se nulla registra la strada percorsa, la probabilità di arrivare vicino a $x$ è proporzionale a
+@ With every point $x$ of the screen and with every path we associate a complex number, the **amplitude** for arriving at $x$ along that path: $\psi_1(x)$ from the first slit, $\psi_2(x)$ from the second. If nothing records the path taken, the probability of arriving near $x$ is proportional to
+= $$P(x)=|\psi_1(x)+\psi_2(x)|^2.$$
+:::
+Con la sabbia varrebbe $P=P_1+P_2$, dove $P_1=|\psi_1|^2$ e $P_2=|\psi_2|^2$. La differenza fra le due regole è tutta nell'ordine: prima si somma, poi si eleva al quadrato.
+@ With sand it would be $P=P_1+P_2$, where $P_1=|\psi_1|^2$ and $P_2=|\psi_2|^2$. The difference between the two rules is all in the order: first we add, then we square.
+Le due ampiezze hanno quasi la stessa grandezza e differiscono per la direzione nel piano complesso, cioè per la **fase**. La fase fa un giro completo ogni volta che la strada si allunga di una **lunghezza d'onda** $\lambda$. Louis de Broglie propose nel $1924$ quanto vale per qualunque particella di massa $m$ e velocità $v$:
+@ The two amplitudes have almost the same size and differ in their direction in the complex plane, that is in their **phase**. The phase makes a full turn every time the path gets longer by one **wavelength** $\lambda$. In $1924$ Louis de Broglie proposed its value for any particle of mass $m$ and speed $v$:
+= $$\lambda=\frac h{m\,v},\qquad h\approx6{,}63\cdot10^{-34}\ \text{J s}.$$
+::: lettura Dove cadono le strisce ¦ Where the stripes fall
+{{fig:duefenditureunoschermo}}
+---
+$$\parte{s}{s}=\frac{\lambda\,L}{\parte{d}{d}}$$
+Lo schermo è molto più lontano di quanto la figura possa mostrare: $L$ vale quasi un milione di volte $d$.
+@ The screen is much further away than the figure can show: $L$ is almost a million times $d$.
+[u] ⟦le due strade¦the two paths⟧ : per arrivare in quel punto una è più lunga dell'altra
+@ to reach that point one is longer than the other
+[d] $d$ : la distanza fra le fenditure, da centro a centro
+@ the distance between the slits, from centre to centre
+[p] $P(x)$ : quanto è probabile arrivare a ogni altezza
+@ how probable it is to arrive at each height
+[s] $s$ : la distanza fra due strisce piene vicine
+@ the distance between two neighbouring full stripes
+:::
+Con i numeri del laboratorio $s=\tfrac{50\ \text{pm}\cdot0{,}24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, meno dello spessore di un capello. Un'onda più lunga o due fenditure più vicine allargano la figura.
+@ With the laboratory's numbers $s=\tfrac{50\ \text{pm}\cdot0.24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, less than the thickness of a hair. A longer wave or two closer slits widen the pattern.
+::: legge Se la strada resta scritta ¦ If the path is written down
+Se qualcosa, dentro o fuori dall'apparato, conserva una traccia completa di quale fenditura è stata attraversata, le strisce spariscono e la probabilità torna a essere $P_1(x)+P_2(x)$. Una traccia incompleta le sbiadisce in proporzione.
+@ If anything, inside or outside the apparatus, keeps a complete trace of which slit was crossed, the stripes disappear and the probability goes back to being $P_1(x)+P_2(x)$. An incomplete trace makes them fade in proportion.
+:::
+Conta che la traccia **esista**, anche se nessuno la legge. Il cursore «quanto si sa della strada» del laboratorio fa passare con continuità da una figura all'altra; la regola precisa arriva fra due lezioni.
+@ What counts is that the trace **exists**, even if nobody reads it. The slider “how much is known about the path” in the laboratory moves continuously from one pattern to the other; the precise rule comes two lessons from now.
+::: approfondimento Chi lo ha fatto davvero ¦ Who really did it
+Per decenni questo fu un esperimento mentale. Claus Jönsson, a Tubinga, vide nel $1961$ le frange di elettroni con vere fenditure. Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi, a Bologna, osservarono nel $1974$, e misero in un film, la figura che si forma con un elettrone alla volta; Akira Tonomura e colleghi ne registrarono nel $1989$ una sequenza diventata celebre. Entrambi usavano, al posto delle fenditure, un filo sottilissimo carico che divide il fascio in due. L'esperimento completo, con due fenditure da aprire e chiudere e gli arrivi contati uno per uno, è del $2013$.
+@ For decades this was a thought experiment. Claus Jönsson, in Tübingen, saw the fringes of electrons with real slits in $1961$. Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi, in Bologna, observed in $1974$, and put into a film, the pattern that forms with one electron at a time; Akira Tonomura and colleagues recorded in $1989$ a sequence that became famous. Both used, in place of the slits, a very thin charged wire that splits the beam in two. The complete experiment, with two slits to open and close and the arrivals counted one by one, dates from $2013$.
+:::
+
+# dimostrazione
+**La distanza fra le strisce.** Lo schermo è lontano $L$, molto più di $d$ e di $x$. Le due strade verso $x$ sono lunghe $\sqrt{L^2+(x-\tfrac d2)^2}$ e $\sqrt{L^2+(x+\tfrac d2)^2}$. Per $u$ piccolo rispetto a $L$ vale $\sqrt{L^2+u^2}\approx L+\tfrac{u^2}{2L}$, quindi la differenza è
+@ **The distance between the stripes.** The screen is at distance $L$, much larger than $d$ and $x$. The two paths to $x$ have lengths $\sqrt{L^2+(x-\tfrac d2)^2}$ and $\sqrt{L^2+(x+\tfrac d2)^2}$. For $u$ small compared with $L$ we have $\sqrt{L^2+u^2}\approx L+\tfrac{u^2}{2L}$, so the difference is
+= $$\frac{(x+\frac d2)^2-(x-\frac d2)^2}{2L}=\frac{d\,x}L.$$
+Le due strade si rinforzano quando la differenza è un numero intero di lunghezze d'onda: $x=k\,\tfrac{\lambda L}d$. Due posti vicini distano $\tfrac{\lambda L}d$. $\square$
+@ The two paths reinforce each other when the difference is a whole number of wavelengths: $x=k\,\tfrac{\lambda L}d$. Two neighbouring places are $\tfrac{\lambda L}d$ apart. $\square$
+**Il termine in più.** Scriviamo $\psi_1=\sqrt{P_1}\,e^{i\alpha}$ e $\psi_2=\sqrt{P_2}\,e^{i\beta}$, con $\varphi=\beta-\alpha$. Allora
+@ **The extra term.** Let us write $\psi_1=\sqrt{P_1}\,e^{i\alpha}$ and $\psi_2=\sqrt{P_2}\,e^{i\beta}$, with $\varphi=\beta-\alpha$. Then
+= $$|\psi_1+\psi_2|^2=P_1+P_2+2\sqrt{P_1P_2}\,\cos\varphi.$$
+Con $P_1=P_2$ il totale va da $0$ a $4P_1$. L'ultimo termine è l'**interferenza**. Facendo la media su un giro completo di $\varphi$ si annulla: per questo il numero totale di arrivi è quello previsto con la sabbia. $\square$
+@ With $P_1=P_2$ the total goes from $0$ to $4P_1$. The last term is the **interference**. Averaged over a full turn of $\varphi$ it vanishes: this is why the total number of arrivals is the one predicted with sand. $\square$
+**Perché «è passato da una delle due» non funziona.** Se ogni elettrone passasse da una fenditura precisa, e si comportasse come quando l'altra è chiusa, gli arrivi in $x$ sarebbero la somma di due gruppi, e quindi almeno tanti quanti ne arrivano con una fenditura sola. Nel primo punto buio ne arrivano molti meno. Una delle due ipotesi va lasciata cadere. $\square$
+@ **Why “it went through one of the two” does not work.** If every electron went through a definite slit, and behaved as when the other is closed, the arrivals at $x$ would be the sum of two groups, and so at least as many as arrive with one slit alone. At the first dark point far fewer arrive. One of the two assumptions must be dropped. $\square$
+
+# esempi
+::: esempio Dalla tensione alla lunghezza d'onda ¦ From the voltage to the wavelength
+Un elettrone, di massa $9{,}11\cdot10^{-31}\ \text{kg}$, viene accelerato con $600$ volt. Quanto corre e quale lunghezza d'onda ha?
+@ An electron, of mass $9.11\cdot10^{-31}\ \text{kg}$, is accelerated with $600$ volts. How fast does it go and what wavelength does it have?
+**La velocità.** L'energia è $600\cdot1{,}6\cdot10^{-19}=9{,}6\cdot10^{-17}\ \text{J}$, e da $\tfrac12mv^2$ si ricava $v\approx1{,}45\cdot10^7\ \text{m/s}$, un ventesimo della velocità della luce.
+@ **The speed.** The energy is $600\cdot1.6\cdot10^{-19}=9.6\cdot10^{-17}\ \text{J}$, and from $\tfrac12mv^2$ we get $v\approx1.45\cdot10^7\ \text{m/s}$, one twentieth of the speed of light.
+**La lunghezza d'onda.** $\lambda=\tfrac{6{,}63\cdot10^{-34}}{9{,}11\cdot10^{-31}\cdot1{,}45\cdot10^7}\approx 5{,}0\cdot10^{-11}\ \text{m}$, cioè $50$ picometri.
+@ **The wavelength.** $\lambda=\tfrac{6.63\cdot10^{-34}}{9.11\cdot10^{-31}\cdot1.45\cdot10^7}\approx 5.0\cdot10^{-11}\ \text{m}$, that is $50$ picometres.
+**La lettura.** È la metà del diametro di un atomo di idrogeno. Per questo servono fenditure da nanotecnologia.
+@ **The reading.** It is half the diameter of a hydrogen atom. This is why slits made by nanotechnology are needed.
+:::
+::: esempio Quanto è solo l'elettrone? ¦ How alone is the electron?
+Con quella velocità, quanto impiega dalle fenditure allo schermo? Se ne parte uno al secondo, quanto distano due elettroni consecutivi?
+@ At that speed, how long does it take from the slits to the screen? If one leaves every second, how far apart are two consecutive electrons?
+**Il volo.** $\tfrac{0{,}24}{1{,}45\cdot10^7}\approx 1{,}7\cdot10^{-8}$ secondi, diciassette miliardesimi.
+@ **The flight.** $\tfrac{0.24}{1.45\cdot10^7}\approx 1.7\cdot10^{-8}$ seconds, seventeen billionths.
+**La distanza.** In un secondo il primo percorrerebbe $14\,500$ chilometri. Quando parte il secondo, il primo è un segno sullo schermo da tempo.
+@ **The distance.** In one second the first would travel $14\,500$ kilometres. When the second one leaves, the first has long been a mark on the screen.
+**La lettura.** Le frange non possono nascere da urti fra elettroni. Ogni elettrone interferisce con le proprie strade.
+@ **The reading.** The fringes cannot come from collisions between electrons. Every electron interferes with its own paths.
+:::
+::: esempio Perché una pallina non lo fa ¦ Why a ball does not do it
+Una pallina da tennis di $58$ grammi va a $30$ metri al secondo verso due porte larghe, lontane un metro. Il muro sta a cento metri. Quanto distano le strisce?
+@ A tennis ball of $58$ grams goes at $30$ metres a second towards two wide doors, one metre apart. The wall is a hundred metres away. How far apart are the stripes?
+**La lunghezza d'onda.** $\lambda=\tfrac{6{,}63\cdot10^{-34}}{0{,}058\cdot30}\approx 3{,}8\cdot10^{-34}\ \text{m}$.
+@ **The wavelength.** $\lambda=\tfrac{6.63\cdot10^{-34}}{0.058\cdot30}\approx 3.8\cdot10^{-34}\ \text{m}$.
+**Le strisce.** $s=\tfrac{3{,}8\cdot10^{-34}\cdot100}1=3{,}8\cdot10^{-32}\ \text{m}$: miliardi di miliardi di volte più strette di un atomo.
+@ **The stripes.** $s=\tfrac{3.8\cdot10^{-34}\cdot100}1=3.8\cdot10^{-32}\ \text{m}$: billions of billions of times narrower than an atom.
+**La lettura.** La regola è la stessa per tutti. Per la pallina la figura è troppo fitta per qualunque rivelatore, e la media fra pieni e vuoti riproduce la somma della sabbia. In più l'aria e la luce portano via ovunque la traccia della sua strada.
+@ **The reading.** The rule is the same for everyone. For the ball the pattern is too fine for any detector, and the average between full and empty reproduces the sum of the sand. Moreover air and light carry the trace of its path away everywhere.
+:::
+```python Una figura che nasce dal numero ¦ A pattern born of numbers
+from math import cos, pi, sin
+from random import Random
+
+⟦onda¦wave⟧, d, ⟦larga¦width⟧, L = 50e-12, 272e-9, 62e-9, 0.24
+
+def p(x):
+    u = pi * ⟦larga¦width⟧ * x / (⟦onda¦wave⟧ * L)
+    ⟦una¦one⟧ = (sin(u) / u) ** 2 if u else 1
+    return ⟦una¦one⟧ * cos(pi * d * x / (⟦onda¦wave⟧ * L)) ** 2
+
+def ⟦arrivi¦arrivals⟧(⟦quanti¦how_many⟧, r):
+    ⟦colonne¦columns⟧ = [0] * 21
+    while ⟦quanti¦how_many⟧:
+        x = r.uniform(-105e-6, 105e-6)
+        if r.random() < p(x):
+            ⟦colonne¦columns⟧[int((x + 105e-6) / 10e-6)] += 1
+            ⟦quanti¦how_many⟧ -= 1
+    return ⟦colonne¦columns⟧
+
+for n in (20, 200, 20000):
+    c = ⟦arrivi¦arrivals⟧(n, Random(4))
+    print(f"{n:6}", "".join(" .:-=+*#%@"[min(9, 10 * v // max(c))] for v in c))
+>>> uscita
+    20 :+  +:@  #++    : +  
+   200 .=: :=@. +@+ .#:. +=:
+ 20000 .=- .*%: +@+ :#*. ==.
+```
+Ogni carattere raccoglie gli arrivi di una fascia larga dieci micrometri. Con venti elettroni è rumore, con ventimila si contano le strisce. Fra le due righe la regola è rimasta uguale: è cambiato soltanto il numero.
+@ Every character collects the arrivals of a band ten micrometres wide. With twenty electrons it is noise, with twenty thousand the stripes can be counted. Between the two lines the rule stayed the same: only the number changed.
+
+# errori
+::: errore L'elettrone si divide in due metà ¦ The electron splits into two halves
+Nessuno ha mai trovato mezzo elettrone. Ogni rivelatore, sullo schermo o vicino a una fenditura, ne registra uno intero oppure zero. A dividersi sulle due strade sono le ampiezze, che servono a calcolare le probabilità.
+@ Nobody has ever found half an electron. Every detector, on the screen or near a slit, records a whole one or none. What divides between the two paths is the amplitudes, which serve to calculate the probabilities.
+:::
+::: errore Le strisce vengono dagli urti ¦ The stripes come from collisions
+Se nascessero da elettroni che si disturbano a vicenda, sparirebbero mandandoli uno per volta. Restano identiche, e serve solo più pazienza.
+@ If they came from electrons disturbing one another, they would vanish on sending them one at a time. They stay identical, and only more patience is needed.
+:::
+::: errore Guardare vuol dire una persona che guarda ¦ Looking means a person who looks
+Le strisce sbiadiscono quando la strada lascia una traccia in qualcosa: una molecola di gas urtata, un fotone deviato, un rivelatore acceso. La coscienza di chi osserva non entra in nessuna formula.
+@ The stripes fade when the path leaves a trace in something: a gas molecule that was hit, a deflected photon, a detector switched on. The awareness of the observer enters no formula.
+:::
+
+# esercizi
+::: esercizio Strisce più larghe ¦ Wider stripes [base]
+Con $\lambda=50\ \text{pm}$ e $L=0{,}24\ \text{m}$, a che distanza vanno messe le fenditure per avere strisce ogni $100\ \mu\text{m}$? E quanto diventano larghe le strisce se, con $d=272\ \text{nm}$, la lunghezza d'onda raddoppia?
+@ With $\lambda=50\ \text{pm}$ and $L=0.24\ \text{m}$, how far apart must the slits be to have stripes every $100\ \mu\text{m}$? And how wide do the stripes become if, with $d=272\ \text{nm}$, the wavelength doubles?
+>>> soluzione
+**La distanza.** Da $s=\tfrac{\lambda L}d$ si ha $d=\tfrac{\lambda L}s=\tfrac{50\cdot10^{-12}\cdot0{,}24}{100\cdot10^{-6}}=1{,}2\cdot10^{-7}\ \text{m}$, cioè $120$ nanometri.
+@ **The distance.** From $s=\tfrac{\lambda L}d$ we have $d=\tfrac{\lambda L}s=\tfrac{50\cdot10^{-12}\cdot0.24}{100\cdot10^{-6}}=1.2\cdot10^{-7}\ \text{m}$, that is $120$ nanometres.
+---
+**L'onda raddoppiata.** $s$ è proporzionale a $\lambda$: da $44$ a $88$ micrometri.
+@ **The doubled wave.** $s$ is proportional to $\lambda$: from $44$ to $88$ micrometres.
+:::
+::: esercizio Sommare in due modi ¦ Adding in two ways [base]
+In un punto le due strade hanno ampiezze $0{,}6$ e $-0{,}4$, in un'unità comoda. Quanto vale la probabilità, nella stessa scala, se la strada è ignota? E se è registrata? In un altro punto le ampiezze sono $0{,}6$ e $0{,}4$: rispondi di nuovo.
+@ At one point the two paths have amplitudes $0.6$ and $-0.4$, in a convenient unit. What is the probability, on the same scale, if the path is unknown? And if it is recorded? At another point the amplitudes are $0.6$ and $0.4$: answer again.
+>>> soluzione
+**Strada ignota.** $(0{,}6-0{,}4)^2=0{,}04$ nel primo punto, $(0{,}6+0{,}4)^2=1$ nel secondo.
+@ **Unknown path.** $(0.6-0.4)^2=0.04$ at the first point, $(0.6+0.4)^2=1$ at the second.
+---
+**Strada registrata.** $0{,}36+0{,}16=0{,}52$ in tutti e due.
+@ **Recorded path.** $0.36+0.16=0.52$ at both.
+---
+**La media** fra $0{,}04$ e $1$ è ancora $0{,}52$: l'interferenza sposta gli arrivi da un punto all'altro.
+@ **The average** of $0.04$ and $1$ is again $0.52$: interference moves the arrivals from one point to another.
+:::
+::: esercizio Quanti elettroni per vedere la figura? ¦ How many electrons to see the pattern? [medio]
+In una striscia piena cade il $3\%$ degli elettroni, in una vuota della stessa larghezza lo $0{,}3\%$. Quanti elettroni in tutto servono perché la differenza attesa superi cinque volte l'errore casuale del conteggio più grande?
+@ In a full stripe $3\%$ of the electrons fall, in an empty one of the same width $0.3\%$. How many electrons in all are needed for the expected difference to exceed five times the random error of the larger count?
+>>> soluzione
+**I conteggi.** Con $n$ elettroni se ne aspettano $0{,}03n$ e $0{,}003n$: la differenza è $0{,}027n$.
+@ **The counts.** With $n$ electrons we expect $0.03n$ and $0.003n$: the difference is $0.027n$.
+---
+**L'errore.** Un conteggio di eventi rari oscilla circa della sua radice: $\sqrt{0{,}03n}$.
+@ **The error.** A count of rare events fluctuates by about its square root: $\sqrt{0.03n}$.
+---
+**La condizione.** $0{,}027n>5\sqrt{0{,}03n}$, cioè $\sqrt n>\tfrac{5\sqrt{0{,}03}}{0{,}027}\approx32$, e $n$ poco più di mille.
+@ **The condition.** $0.027n>5\sqrt{0.03n}$, that is $\sqrt n>\tfrac{5\sqrt{0.03}}{0.027}\approx32$, and $n$ a little over a thousand.
+:::
+::: esercizio Il microscopio elettronico ¦ The electron microscope [medio]
+Un microscopio accelera gli elettroni con una tensione $V$ molto maggiore. Trascurando la relatività, mostra che $\lambda$ è proporzionale a $\tfrac1{\sqrt V}$. Quanto vale a $60\,000$ volt, partendo dai $50$ picometri a $600$ volt? Perché conviene una lunghezza d'onda piccola?
+@ A microscope accelerates the electrons with a much larger voltage $V$. Neglecting relativity, show that $\lambda$ is proportional to $\tfrac1{\sqrt V}$. What is it at $60\,000$ volts, starting from the $50$ picometres at $600$ volts? Why is a small wavelength useful?
+>>> soluzione
+**La dipendenza.** L'energia $eV=\tfrac12mv^2$ dà $v$ proporzionale a $\sqrt V$, e $\lambda=\tfrac h{mv}$ va come $\tfrac1{\sqrt V}$.
+@ **The dependence.** The energy $eV=\tfrac12mv^2$ gives $v$ proportional to $\sqrt V$, and $\lambda=\tfrac h{mv}$ goes as $\tfrac1{\sqrt V}$.
+---
+**Il valore.** La tensione è cento volte più grande, la lunghezza d'onda dieci volte più piccola: $5$ picometri. La relatività la corregge di qualche percento.
+@ **The value.** The voltage is a hundred times larger, the wavelength ten times smaller: $5$ picometres. Relativity corrects it by a few per cent.
+---
+**L'utilità.** Un'onda allarga ogni dettaglio più piccolo di lei. Con la luce visibile, a $500$ nanometri, gli atomi restano invisibili.
+@ **The use.** A wave blurs every detail smaller than itself. With visible light, at $500$ nanometres, atoms stay invisible.
+:::
+::: esercizio Fenditure diverse ¦ Unequal slits [avanzato]
+Una fenditura lascia passare meno elettroni, e nel punto centrale $P_1=1$ e $P_2=\tfrac14$. Quanto valgono il massimo e il minimo della figura? Si chiama **nitidezza** il rapporto $V=\tfrac{P_{\max}-P_{\min}}{P_{\max}+P_{\min}}$: calcolala, e scrivila in generale con $P_1$ e $P_2$.
+@ One slit lets fewer electrons through, and at the central point $P_1=1$ and $P_2=\tfrac14$. What are the maximum and the minimum of the pattern? The ratio $V=\tfrac{P_{\max}-P_{\min}}{P_{\max}+P_{\min}}$ is called **sharpness**: compute it, and write it in general with $P_1$ and $P_2$.
+>>> soluzione
+**Massimo e minimo.** Le ampiezze valgono $1$ e $\tfrac12$: $(1+\tfrac12)^2=\tfrac94$ e $(1-\tfrac12)^2=\tfrac14$.
+@ **Maximum and minimum.** The amplitudes are $1$ and $\tfrac12$: $(1+\tfrac12)^2=\tfrac94$ and $(1-\tfrac12)^2=\tfrac14$.
+---
+**La nitidezza.** $V=\tfrac{9/4-1/4}{9/4+1/4}=\tfrac2{5/2}=0{,}8$.
+@ **The sharpness.** $V=\tfrac{9/4-1/4}{9/4+1/4}=\tfrac2{5/2}=0.8$.
+---
+**In generale.** $V=\tfrac{2\sqrt{P_1P_2}}{P_1+P_2}$, che vale $1$ solo se $P_1=P_2$. Una strada quattro volte meno battuta toglie appena un quinto della nitidezza.
+@ **In general.** $V=\tfrac{2\sqrt{P_1P_2}}{P_1+P_2}$, which is $1$ only if $P_1=P_2$. A path four times less travelled takes away barely a fifth of the sharpness.
+:::
+
+# domande
+::: domanda Il millesimo elettrone ¦ The thousandth electron
+Novecentonovantanove elettroni hanno già disegnato le strisce. Che cosa cambia per il millesimo?
+@ Nine hundred and ninety-nine electrons have already drawn the stripes. What changes for the thousandth?
+( ) Deve cadere dove mancano punti. | Sarebbe l'errore di chi aspetta un numero in ritardo al lotto.
+@ It must fall where dots are missing. | That would be the mistake of someone waiting for an overdue number in a lottery.
+(x) Nulla: ha la stessa tabella di probabilità del primo. | La figura era già scritta nell'apparato, prima del primo arrivo.
+@ Nothing: it has the same table of probabilities as the first. | The pattern was already written in the apparatus, before the first arrival.
+( ) È attirato dalle strisce più piene. | Gli arrivi precedenti non esercitano nessuna forza su di lui.
+@ It is drawn to the fullest stripes. | The previous arrivals exert no force on it.
+:::
+::: domanda Il punto buio ¦ The dark point
+In un punto dove con due fenditure non arriva nessuno, si chiude la fenditura destra. Che cosa accade lì?
+@ At a point where with two slits nobody arrives, the right slit is closed. What happens there?
+(x) Cominciano ad arrivare elettroni. | Manca l'ampiezza che annullava l'altra.
+@ Electrons begin to arrive. | The amplitude that cancelled the other is missing.
+( ) Arriva la metà degli elettroni del centro di prima. | Il paragone giusto è con la figura di una fenditura sola.
+@ Half the electrons of the former centre arrive. | The right comparison is with the pattern of a single slit.
+( ) Resta buio, perché passano meno elettroni. | Passano meno elettroni in tutto, e lì ne arrivano di più.
+@ It stays dark, because fewer electrons get through. | Fewer electrons get through in all, and more of them arrive there.
+:::
+::: domanda Una traccia che nessuno legge ¦ A trace that nobody reads
+Vicino a una fenditura un gas viene urtato soltanto dagli elettroni che passano di lì. Nessuno controlla il gas. Che figura si forma?
+@ Near one slit a gas is hit only by the electrons passing there. Nobody checks the gas. What pattern forms?
+( ) Strisce spostate di mezzo passo. | Uno spostamento verrebbe da una fase uguale per tutti, qui invece resta una traccia.
+@ Stripes shifted by half a step. | A shift would come from a phase equal for all, whereas here a trace remains.
+( ) Le strisce, perché nessuno ha guardato. | Le formule non chiedono se qualcuno guarda.
+@ The stripes, because nobody looked. | The formulas do not ask whether anyone is looking.
+(x) Due macchie sovrapposte, senza strisce. | La traccia della strada esiste nel gas, e basta questo.
+@ Two overlapping patches, without stripes. | The trace of the path exists in the gas, and that is enough.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni elettrone arriva intero, in un punto che nessuno può prevedere; le strisce appartengono alla probabilità.
+@ Every electron arrives whole, at a point that nobody can predict; the stripes belong to the probability.
+- A ogni strada si associa un'ampiezza. Se la strada resta ignota si sommano le ampiezze, poi si eleva al quadrato.
+@ With every path goes an amplitude. If the path stays unknown we add the amplitudes, then square.
+- Aprire una strada in più può togliere arrivi: è l'interferenza.
+@ Opening one more path can take arrivals away: this is interference.
+- Le strisce distano $\tfrac{\lambda L}d$, con $\lambda=\tfrac h{mv}$ per qualunque particella.
+@ The stripes are $\tfrac{\lambda L}d$ apart, with $\lambda=\tfrac h{mv}$ for any particle.
+- Una traccia della strada, anche mai letta, cancella le strisce.
+@ A trace of the path, even if never read, wipes out the stripes.
+:::
+**Prima di questa lezione**: [Interferenza e interferometri](unit:physics-28); [Complessi, aritmetica e polinomi](unit:math-p03).
+@ **Before this lesson**: [Interference and interferometers](unit:physics-28); [Complex numbers, arithmetic and polynomials](unit:math-p03).
+**Dopo questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
+@ **After this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
+**Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitolo 1; P. G. Merli, G. F. Missiroli, G. Pozzi, «On the statistical aspect of electron interference phenomena», 1976; R. Bach e altri, «Controlled double-slit electron diffraction», 2013.
+@ **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1; P. G. Merli, G. F. Missiroli, G. Pozzi, “On the statistical aspect of electron interference phenomena”, 1976; R. Bach and others, “Controlled double-slit electron diffraction”, 2013.

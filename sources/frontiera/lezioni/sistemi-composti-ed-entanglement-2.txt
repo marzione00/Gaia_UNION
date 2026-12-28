@@ -1,0 +1,292 @@
+unit: sistemi-composti-ed-entanglement-2
+titolo: Separabile o intrecciato ¦ Separable or entangled
+sottotitolo: Riconoscere un legame, misurarlo, scioglierlo ¦ Recognizing a bond, measuring it, undoing it
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Due stati quasi uguali ¦ Two almost equal states
+Due laboratori ti mandano le loro coppie. La prima è $\tfrac1{\sqrt7}(2,1,-1,1)$, la seconda $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: le quattro ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$. I numeri si somigliano. Una delle due coppie è fatta di due qubit che non si conoscono, l'altra di due qubit legati quasi quanto è possibile. Quale? E quanto?
+@ Two laboratories send you their pairs. The first is $\tfrac1{\sqrt7}(2,1,-1,1)$, the second $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: the four amplitudes of $\ket{00},\ket{01},\ket{10},\ket{11}$. The numbers look alike. One of the two pairs is made of two qubits that do not know each other, the other of two qubits bound almost as much as possible. Which one? And how much?
+:::
+La lezione precedente ha dato la definizione. Qui la si trasforma in un conto di dieci secondi, che in più misura **quanto** i due sono legati, e mostra che ogni coppia, anche la più complicata, è una versione girata di un caso semplicissimo.
+@ The previous lesson gave the definition. Here we turn it into a ten-second calculation, which moreover measures **how much** the two are bound, and shows that every pair, even the most complicated, is a turned version of a very simple case.
+
+# idea
+::: idea L'area fra due frecce ¦ The area between two arrows
+Disegna le due righe della tabella come due frecce nel piano. Se sono allineate, il parallelogramma che formano è schiacciato e ha area zero: prodotto. Se sono perpendicolari e lunghe uguali, l'area è la più grande possibile: legame massimo. In mezzo, l'area misura il legame. Quell'area ha un nome vecchio di secoli, **determinante**.
+@ Draw the two rows of the table as two arrows in the plane. If they are aligned, the parallelogram they form is flat and has zero area: product. If they are perpendicular and equally long, the area is the largest possible: maximum bond. In between, the area measures the bond. That area has a name centuries old, **determinant**.
+:::
+Girare il qubit di destra gira insieme le due frecce, e l'area resta uguale. Girare quello di sinistra le mescola, ma con una rotazione, e l'area resta ancora uguale. Ada e Bruno possono fare ciò che vogliono, ciascuno al proprio qubit: il legame non cambia.
+@ Turning the right-hand qubit turns the two arrows together, and the area stays the same. Turning the left-hand one mixes them, though with a rotation, and the area again stays the same. Ada and Bruno can do what they like, each to their own qubit: the bond does not change.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le frecce si disegnano nel piano solo se le ampiezze sono reali. Con ampiezze complesse il determinante funziona allo stesso modo, il disegno meno.
+@ The arrows can be drawn in the plane only if the amplitudes are real. With complex amplitudes the determinant works the same way, the drawing less so.
+- Un'area si calcola guardando la tabella. In laboratorio la tabella va ricostruita con molte misure, oppure si guarda quanto sono casuali i singoli qubit.
+@ An area is computed by looking at the table. In the laboratory the table must be reconstructed with many measurements, or one looks at how random the single qubits are.
+
+# esperimento
+Nel laboratorio la prima coppia del problema. Le quattro ampiezze si scrivono prima di normalizzare, e il laboratorio divide per la lunghezza.
+@ In the laboratory the first pair of the problem. The four amplitudes are written before normalizing, and the laboratory divides by the length.
+::: previsione Quanto è lunga la freccia? ¦ How long is the arrow?
+Le righe sono $(2,1)$ e $(-1,1)$, quasi perpendicolari. Quanto è lunga, sulla sfera, la freccia che resta a ogni qubit da solo? Lunghezza $1$ vuol dire uno stato pieno, $0$ una moneta in ogni direzione.
+@ The rows are $(2,1)$ and $(-1,1)$, almost perpendicular. How long, on the sphere, is the arrow left to each qubit alone? Length $1$ means a full state, $0$ a coin in every direction.
+= ( ) $1$
+= (x) $0{,}52$
+= ( ) $0$
+= ( ) $0{,}86$
+>>> esito
+Il legame vale $\tfrac67\approx0{,}857$, e la lunghezza è ciò che manca per completare il cerchio: $\sqrt{1-0{,}857^2}\approx0{,}515$. Più i due sono legati, meno ciascuno possiede da solo.
+@ The bond is $\tfrac67\approx0.857$, and the length is what is missing to complete the circle: $\sqrt{1-0.857^2}\approx0.515$. The more the two are bound, the less each possesses alone.
+:::
+::: laboratorio coppie
+{"vista":"tabella","ampiezze":[2,1,-1,1]}
+---
+Scrivi la seconda coppia, $2,1,-2,-1$, e leggi i due fattori. Poi, partendo dalla prima, cambia una sola ampiezza fino ad annullare il legame. Quale valore serve al posto dell'ultimo $1$?
+@ Write the second pair, $2,1,-2,-1$, and read the two factors. Then, starting from the first, change a single amplitude until the bond vanishes. What value is needed in place of the last $1$?
+:::
+La seconda coppia è $\tfrac{\ket0-\ket1}{\sqrt2}$ per $\tfrac{2\ket0+\ket1}{\sqrt5}$: due qubit che non si conoscono. Per la prima serve $d=-\tfrac12$, perché $2\cdot(-\tfrac12)=1\cdot(-1)$.
+@ The second pair is $\tfrac{\ket0-\ket1}{\sqrt2}$ times $\tfrac{2\ket0+\ket1}{\sqrt5}$: two qubits that do not know each other. For the first $d=-\tfrac12$ is needed, because $2\cdot(-\tfrac12)=1\cdot(-1)$.
+
+# formalismo
+::: legge La prova del determinante ¦ The determinant test
+Lo stato $a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11}$ è separabile se e solo se
+@ The state $a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11}$ is separable if and only if
+= $$ad-bc=0.$$
+:::
+Il **legame** della coppia, che nei libri si chiama *concurrence*, è
+@ The **bond** of the pair, which in the books is called *concurrence*, is
+= $$C=2\,|ad-bc|,\qquad 0\le C\le1.$$
+Vale $0$ per i prodotti e $1$ per gli stati di Bell.
+@ It is $0$ for products and $1$ for Bell states.
+::: lettura Due tabelle a confronto ¦ Two tables compared
+{{fig:duetavoleaconfronto}}
+---
+$$\parte{p}{\tfrac12\cdot\tfrac12-\tfrac12\cdot\tfrac12=0},\qquad \parte{e}{\tfrac1{\sqrt2}\cdot\tfrac1{\sqrt2}-0=\tfrac12}$$
+[p] $C=0$ : ogni qubit è in $\ket+$, e ciascuno ha la sua freccia intera
+@ each qubit is in $\ket+$, and each has its full arrow
+[e] $C=1$ : una coppia di Bell: nessuna freccia, tutto sta nel confronto
+@ a Bell pair: no arrows, everything lies in the comparison
+:::
+**Che cosa resta a ciascuno.** Per ogni qubit della coppia si possono misurare le tre medie $\langle X\rangle,\langle Y\rangle,\langle Z\rangle$, e formano una freccia. Se la coppia è in uno stato puro, le due frecce hanno la stessa lunghezza $\ell$, e
+@ **What is left to each.** For each qubit of the pair the three means $\langle X\rangle,\langle Y\rangle,\langle Z\rangle$ can be measured, and they form an arrow. If the pair is in a pure state, the two arrows have the same length $\ell$, and
+= $$\ell^2+C^2=1.$$
+È un modo pratico di scoprire l'intreccio senza guardare la coppia: se un qubit preparato con cura risponde a caso in **ogni** direzione, il resto della sua informazione è legato a qualcos'altro.
+@ It is a practical way of discovering entanglement without looking at the pair: if a carefully prepared qubit answers at random in **every** direction, the rest of its information is bound to something else.
+::: legge La forma di Schmidt ¦ The Schmidt form
+Ogni stato di una coppia si scrive, scegliendo una base adatta per ciascun qubit, con **due** soli termini:
+@ Every state of a pair can be written, by choosing a suitable basis for each qubit, with only **two** terms:
+= $$\ket\Psi=\sqrt{p}\,\ket{e_0}\ket{f_0}+\sqrt{1-p}\,\ket{e_1}\ket{f_1},\qquad p=\frac{1+\ell}2.$$
+:::
+Il numero di termini è il **rango** della tabella: uno per i prodotti, due per gli intrecciati. È la scomposizione ai valori singolari, applicata a una tabella di ampiezze. E dice come fabbricare qualunque coppia: si parte da $\sqrt p\,\ket{00}+\sqrt{1-p}\,\ket{11}$, che chiede **una** porta controllata, e poi ognuno gira il proprio qubit.
+@ The number of terms is the **rank** of the table: one for products, two for entangled states. It is the singular value decomposition, applied to a table of amplitudes. And it says how to build any pair: start from $\sqrt p\,\ket{00}+\sqrt{1-p}\,\ket{11}$, which takes **one** controlled gate, and then each turns their own qubit.
+::: metodo Esaminare una coppia ¦ Examining a pair
+1. Scrivi la tabella e calcola $ad-bc$.
+@ Write the table and compute $ad-bc$.
+2. Se è zero, una riga non nulla dà il qubit $0$, e i coefficienti che la moltiplicano danno il qubit $1$.
+@ If it is zero, a nonzero row gives qubit $0$, and the coefficients that multiply it give qubit $1$.
+3. Se è diverso da zero, calcola $C$, poi $\ell=\sqrt{1-C^2}$, poi i pesi $\tfrac{1\pm\ell}2$.
+@ If it is nonzero, compute $C$, then $\ell=\sqrt{1-C^2}$, then the weights $\tfrac{1\pm\ell}2$.
+4. Per contarlo in bit: $S=-p\log_2p-(1-p)\log_2(1-p)$, l'entropia dei due pesi, che va da $0$ a $1$.
+@ To count it in bits: $S=-p\log_2p-(1-p)\log_2(1-p)$, the entropy of the two weights, which goes from $0$ to $1$.
+:::
+::: approfondimento Un legame geloso ¦ A jealous bond
+Con tre qubit compare una regola nuova. Se il primo e il secondo sono legati al massimo, il terzo resta fuori: il loro stato è puro, quindi un prodotto con tutto il resto. Più in generale, i quadrati dei legami che un qubit ha con gli altri sommano a non più di $1$. Si chiama **monogamia** dell'intreccio. Una spia che volesse legarsi al qubit di Ada dovrebbe indebolire il legame con quello di Bruno, e i due se ne accorgerebbero confrontando qualche risposta.
+@ With three qubits a new rule appears. If the first and the second are bound to the maximum, the third is left out: their state is pure, hence a product with everything else. More generally, the squares of the bonds a qubit has with the others add up to no more than $1$. This is called the **monogamy** of entanglement. A spy wanting to bind to Ada's qubit would have to weaken its bond with Bruno's, and the two would notice by comparing a few answers.
+:::
+
+# dimostrazione
+**Il determinante.** Se lo stato è un prodotto, $ad-bc=\alpha\gamma\cdot\beta\delta-\alpha\delta\cdot\beta\gamma=0$. Al contrario, se $ad=bc$ le due righe sono proporzionali: la tabella è una colonna di coefficienti per una riga, cioè un prodotto. $\square$
+@ **The determinant.** If the state is a product, $ad-bc=\alpha\gamma\cdot\beta\delta-\alpha\delta\cdot\beta\gamma=0$. Conversely, if $ad=bc$ the two rows are proportional: the table is a column of coefficients times a row, that is a product. $\square$
+**Le porte locali conservano il legame.** $A\otimes B$ trasforma la tabella $M$ in $A\,M\,B^{\mathsf T}$, e il determinante di un prodotto è il prodotto dei determinanti. Una matrice unitaria ha determinante di modulo $1$, quindi $|\det M|$ resta uguale. $\square$
+@ **Local gates preserve the bond.** $A\otimes B$ transforms the table $M$ into $A\,M\,B^{\mathsf T}$, and the determinant of a product is the product of the determinants. A unitary matrix has determinant of modulus $1$, so $|\det M|$ stays the same. $\square$
+**La forma di Schmidt e la regola del cerchio.** La scomposizione ai valori singolari scrive $M=\sigma_0\,u_0v_0^{\mathsf T}+\sigma_1\,u_1v_1^{\mathsf T}$, con $u_k$ ortonormali e $v_k$ ortonormali. La lunghezza dello stato dà $\sigma_0^2+\sigma_1^2=1$, e $|\det M|=\sigma_0\sigma_1$. Con $p=\sigma_0^2$ il qubit $1$, misurato nella base $u_0,u_1$, dà le due risposte con probabilità $p$ e $1-p$; in ogni base perpendicolare a quell'asse le dà alla pari, perché i termini misti si annullano. La sua freccia è lunga $\ell=2p-1$. Infine
+@ **The Schmidt form and the circle rule.** The singular value decomposition writes $M=\sigma_0\,u_0v_0^{\mathsf T}+\sigma_1\,u_1v_1^{\mathsf T}$, with orthonormal $u_k$ and orthonormal $v_k$. The length of the state gives $\sigma_0^2+\sigma_1^2=1$, and $|\det M|=\sigma_0\sigma_1$. With $p=\sigma_0^2$ qubit $1$, measured in the basis $u_0,u_1$, gives the two answers with probabilities $p$ and $1-p$; in any basis perpendicular to that axis it gives them evenly, because the mixed terms vanish. Its arrow has length $\ell=2p-1$. Finally
+= $$\ell^2+C^2=(2p-1)^2+4p(1-p)=1.\qquad\square$$
+
+# esempi
+::: esempio I due laboratori ¦ The two laboratories
+Esamina con il metodo le due coppie del problema.
+@ Examine the two pairs of the problem with the method.
+**La prima.** $ad-bc=\tfrac{2\cdot1-1\cdot(-1)}7=\tfrac37$. $C=\tfrac67\approx 0{,}857$, $\ell=\tfrac{\sqrt{13}}7\approx 0{,}515$, pesi $0{,}758$ e $0{,}242$. In bit, $S\approx0{,}80$.
+@ **The first.** $ad-bc=\tfrac{2\cdot1-1\cdot(-1)}7=\tfrac37$. $C=\tfrac67\approx 0.857$, $\ell=\tfrac{\sqrt{13}}7\approx 0.515$, weights $0.758$ and $0.242$. In bits, $S\approx0.80$.
+**La seconda.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. La prima riga dà $\tfrac{2\ket0+\ket1}{\sqrt5}$, i coefficienti $1$ e $-1$ danno $\tfrac{\ket0-\ket1}{\sqrt2}$.
+@ **The second.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. The first row gives $\tfrac{2\ket0+\ket1}{\sqrt5}$, the coefficients $1$ and $-1$ give $\tfrac{\ket0-\ket1}{\sqrt2}$.
+:::
+::: esempio Una coppia sbilanciata ¦ An unbalanced pair
+La coppia $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$ dà quasi sempre $00$. Quanto è legata? Che cosa vede Ada misurando nella base $\ket+,\ket-$?
+@ The pair $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$ gives $00$ almost always. How bound is it? What does Ada see measuring in the basis $\ket+,\ket-$?
+**Il legame.** $C=2\sqrt{0{,}9\cdot0{,}1}=0{,}6$, $\ell=0{,}8$, $S\approx0{,}47$ bit.
+@ **The bond.** $C=2\sqrt{0.9\cdot0.1}=0.6$, $\ell=0.8$, $S\approx0.47$ bits.
+**La base $\ket+,\ket-$.** La freccia punta lungo $z$, quindi lungo $x$ le risposte sono alla pari.
+@ **The basis $\ket+,\ket-$.** The arrow points along $z$, so along $x$ the answers are even.
+**La lettura.** Un qubit da solo, in $\sqrt{0{,}9}\ket0+\sqrt{0{,}1}\ket1$, lungo $x$ darebbe $\ket+$ nell'$80\%$ dei casi. L'intreccio ha cancellato la fase.
+@ **The reading.** A single qubit, in $\sqrt{0.9}\ket0+\sqrt{0.1}\ket1$, along $x$ would give $\ket+$ in $80\%$ of cases. Entanglement has wiped out the phase.
+:::
+::: esempio Sciogliere un legame ¦ Undoing a bond
+Ada e Bruno hanno $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e vogliono tornare a due qubit indipendenti senza misurare. Ci riescono da lontano? E se Bruno misura?
+@ Ada and Bruno have $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and want to go back to two independent qubits without measuring. Can they do it from afar? And if Bruno measures?
+**Con porte locali** no: $C$ resta $1$. Serve una porta controllata, quindi i due qubit devono incontrarsi.
+@ **With local gates** no: $C$ stays $1$. A controlled gate is needed, so the two qubits must meet.
+**Con una misura** il legame si spezza subito: dopo la risposta lo stato è $\ket{00}$ oppure $\ket{11}$, due prodotti. Ada, che non conosce la risposta, continua a vedere una moneta.
+@ **With a measurement** the bond breaks at once: after the answer the state is $\ket{00}$ or $\ket{11}$, two products. Ada, who does not know the answer, goes on seeing a coin.
+**La lettura.** Distruggere un legame è facile, e l'ambiente lo fa di continuo. Crearlo richiede un incontro e una porta ben fatta.
+@ **The reading.** Destroying a bond is easy, and the environment does it all the time. Creating one requires a meeting and a well-made gate.
+:::
+```python Il referto di una coppia ¦ The report on a pair
+from math import hypot, log2, sqrt
+
+def ⟦referto¦report⟧(a, b, c, d):
+    n = sqrt(a * a + b * b + c * c + d * d)
+    a, b, c, d = (v / n for v in (a, b, c, d))
+    ⟦legame¦bond⟧ = min(1.0, 2 * abs(a * d - b * c))
+    # ⟦le medie di Z e di X sul qubit 1, dalle righe della tabella¦the means of Z and X on qubit 1, from the rows of the table⟧
+    z, x = a * a + b * b - c * c - d * d, 2 * (a * c + b * d)
+    p = (1 + hypot(z, x)) / 2
+    bit = -sum(q * log2(q) for q in (p, 1 - p) if q > 1e-12)
+    return ⟦legame¦bond⟧, hypot(z, x), abs(bit)
+
+print("⟦ampiezze            legame  freccia   bit¦amplitudes            bond    arrow  bits⟧")
+for ⟦stato¦state⟧ in ((1, 1, 1, 1), (1, 1, 1, -1), (2, 1, -1, 1), (2, 1, -2, -1), (3, 0, 0, 1)):
+    c, f, s = ⟦referto¦report⟧(*⟦stato¦state⟧)
+    print(f"{str(⟦stato¦state⟧):18} {c:7.3f} {f:8.3f} {s:5.2f}   {c * c + f * f:.3f}")
+>>> uscita
+⟦ampiezze            legame  freccia   bit¦amplitudes            bond    arrow  bits⟧
+(1, 1, 1, 1)         0.000    1.000  0.00   1.000
+(1, 1, 1, -1)        1.000    0.000  1.00   1.000
+(2, 1, -1, 1)        0.857    0.515  0.80   1.000
+(2, 1, -2, -1)       0.000    1.000  0.00   1.000
+(3, 0, 0, 1)         0.600    0.800  0.47   1.000
+```
+Legame e freccia sono calcolati per strade diverse, il primo dal determinante e la seconda dalle medie di un qubit solo. L'ultima colonna, somma dei quadrati, vale sempre $1$.
+@ Bond and arrow are computed along different routes, the first from the determinant and the second from the means of a single qubit. The last column, the sum of the squares, is always $1$.
+
+# errori
+::: errore Tanti termini, tanto legame ¦ Many terms, much bond
+$\ket+\ket+$ ha quattro termini ed è un prodotto; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ ne ha due ed è intrecciato al massimo. Il numero di termini dipende dalla base in cui si scrive. Quello che conta è il rango della tabella.
+@ $\ket+\ket+$ has four terms and is a product; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ has two and is maximally entangled. The number of terms depends on the basis in which it is written. What counts is the rank of the table.
+:::
+::: errore Usare la prova su una miscela ¦ Using the test on a mixture
+Il determinante vale per una coppia in uno stato puro, scritto con quattro ampiezze. Una sorgente difettosa che emette a volte uno stato e a volte un altro chiede strumenti diversi, che arriveranno con le matrici densità.
+@ The determinant holds for a pair in a pure state, written with four amplitudes. A faulty source that emits sometimes one state and sometimes another calls for different tools, which will come with density matrices.
+:::
+::: errore Credere che un qubit intrecciato sia «rotto» ¦ Believing that an entangled qubit is “broken”
+Da solo risponde a caso, e sembra guasto. Insieme al compagno le sue risposte seguono una regola perfetta. Per distinguere un guasto da un legame bisogna confrontare i due elenchi.
+@ Alone it answers at random, and looks faulty. Together with its partner its answers follow a perfect rule. To tell a fault from a bond the two lists must be compared.
+:::
+
+# esercizi
+::: esercizio Tre verdetti ¦ Three verdicts [base]
+Per ciascuno stato, a meno della normalizzazione, calcola $ad-bc$ e di' se è separabile: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
+@ For each state, up to normalization, compute $ad-bc$ and say whether it is separable: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
+>>> soluzione
+**Il primo.** $4-4=0$: separabile. **Il secondo.** $-4-4=-8$: intrecciato.
+@ **The first.** $4-4=0$: separable. **The second.** $-4-4=-8$: entangled.
+---
+**Il terzo.** $0-0=0$: separabile, il qubit $0$ è in $\ket1$ e il qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
+@ **The third.** $0-0=0$: separable, qubit $0$ is in $\ket1$ and qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
+:::
+::: esercizio Quanto è forte? ¦ How strong is it? [base]
+Per lo stato $(1,2,2,-4)$ dell'esercizio precedente calcola $C$, $\ell$ e i due pesi.
+@ For the state $(1,2,2,-4)$ of the previous exercise compute $C$, $\ell$ and the two weights.
+>>> soluzione
+**La normalizzazione.** $1+4+4+16=25$.
+@ **The normalization.** $1+4+4+16=25$.
+---
+**Il legame.** $C=\tfrac{2\cdot8}{25}=0{,}64$ e $\ell=\sqrt{1-0{,}4096}\approx 0{,}768$.
+@ **The bond.** $C=\tfrac{2\cdot8}{25}=0.64$ and $\ell=\sqrt{1-0.4096}\approx 0.768$.
+---
+**I pesi.** $\tfrac{1\pm0{,}768}2$: $0{,}884$ e $0{,}116$.
+@ **The weights.** $\tfrac{1\pm0.768}2$: $0.884$ and $0.116$.
+:::
+::: esercizio Scegliere un angolo ¦ Choosing an angle [medio]
+Un circuito applica al qubit $1$, in $\ket0$, una rotazione che dà $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, e poi $C_{10}$ su $\ket0$. Quanto vale il legame in funzione di $\theta$? Per quale $\theta$ è massimo? E per quale vale $\tfrac12$?
+@ A circuit applies to qubit $1$, in $\ket0$, a rotation giving $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, and then $C_{10}$ onto $\ket0$. What is the bond as a function of $\theta$? For what $\theta$ is it largest? And for what $\theta$ is it $\tfrac12$?
+>>> soluzione
+**Lo stato.** $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$.
+@ **The state.** $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$.
+---
+**Il legame.** $C=2\cos\tfrac\theta2\sin\tfrac\theta2=\sin\theta$: massimo a $90°$, la coppia di Bell.
+@ **The bond.** $C=2\cos\tfrac\theta2\sin\tfrac\theta2=\sin\theta$: largest at $90°$, the Bell pair.
+---
+**La metà.** $\sin\theta=\tfrac12$ a $30°$, e di nuovo a $150°$.
+@ **One half.** $\sin\theta=\tfrac12$ at $30°$, and again at $150°$.
+:::
+::: esercizio Una fase nascosta ¦ A hidden phase [medio]
+Quanto vale il legame di $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? Per quali fasi è separabile, per quali è massimo? Quale porta su due qubit produce questa fase?
+@ What is the bond of $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? For which phases is it separable, for which is it largest? Which two-qubit gate produces this phase?
+>>> soluzione
+**Il conto.** $C=2\cdot\tfrac14|e^{i\varphi}-1|=\left|\sin\tfrac\varphi2\right|$.
+@ **The calculation.** $C=2\cdot\tfrac14|e^{i\varphi}-1|=\left|\sin\tfrac\varphi2\right|$.
+---
+**I casi.** Separabile per $\varphi=0$, massimo per $\varphi=180°$, come nel laboratorio della lezione precedente.
+@ **The cases.** Separable for $\varphi=0$, largest for $\varphi=180°$, as in the laboratory of the previous lesson.
+---
+**La porta** è una fase controllata: moltiplica per $e^{i\varphi}$ la sola configurazione $\ket{11}$. Con fasi piccole crea legami deboli, e molte piattaforme la costruiscono così, lasciando interagire due qubit per un tempo scelto.
+@ **The gate** is a controlled phase: it multiplies only the configuration $\ket{11}$ by $e^{i\varphi}$. With small phases it creates weak bonds, and many platforms build it like this, letting two qubits interact for a chosen time.
+:::
+::: esercizio Nessuna porta locale aiuta ¦ No local gate helps [avanzato]
+Una coppia ha legame $C=0{,}6$. Ada fa passare il suo qubit in un filtro che attenua l'ampiezza di $\ket0$ di un fattore $\kappa$ e lascia intatta quella di $\ket1$; se il qubit si ferma, si butta la coppia. Per $\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$ trova $\kappa$ che rende massimo il legame di ciò che passa, e la frequenza con cui passa. Perché questo non contraddice il teorema?
+@ A pair has bond $C=0.6$. Ada passes her qubit through a filter that weakens the amplitude of $\ket0$ by a factor $\kappa$ and leaves that of $\ket1$ intact; if the qubit is stopped, the pair is thrown away. For $\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$ find the $\kappa$ that makes the bond of what passes largest, and how often it passes. Why does this not contradict the theorem?
+>>> soluzione
+**Il filtro.** Passa $\kappa\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$. Le due ampiezze sono uguali per $\kappa=\tfrac13$, e il legame diventa $1$.
+@ **The filter.** What passes is $\kappa\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$. The two amplitudes are equal for $\kappa=\tfrac13$, and the bond becomes $1$.
+---
+**La frequenza.** $\tfrac19\cdot0{,}9+0{,}1=0{,}2$: una coppia su cinque.
+@ **The frequency.** $\tfrac19\cdot0.9+0.1=0.2$: one pair in five.
+---
+**Nessuna contraddizione.** Il filtro è una misura, e una porta unitaria conserva sempre ogni coppia. In media il legame cala: $0{,}2\cdot1$ è meno di $0{,}6$. Si concentra in poche coppie ciò che era diluito in molte.
+@ **No contradiction.** The filter is a measurement, whereas a unitary gate always keeps every pair. On average the bond falls: $0.2\cdot1$ is less than $0.6$. What was diluted in many pairs is concentrated in a few.
+:::
+
+# domande
+::: domanda La freccia accorciata ¦ The shortened arrow
+Misuri le tre medie di un qubit che fa parte di una coppia pura e trovi una freccia lunga $0{,}6$. Che cosa sai del legame?
+@ You measure the three means of a qubit belonging to a pure pair and find an arrow of length $0.6$. What do you know about the bond?
+( ) Nulla: serve anche l'altro qubit. | Per una coppia pura basta uno dei due.
+@ Nothing: the other qubit is needed too. | For a pure pair one of the two is enough.
+(x) Vale $0{,}8$. | $0{,}6^2+0{,}8^2=1$.
+@ It is $0.8$. | $0.6^2+0.8^2=1$.
+( ) Vale $0{,}4$. | A sommare a uno sono i quadrati.
+@ It is $0.4$. | It is the squares that add up to one.
+:::
+::: domanda Una porta per Ada ¦ A gate for Ada
+Ada applica una $H$ al suo qubit di una coppia con legame $0{,}5$. Quanto vale il legame dopo?
+@ Ada applies an $H$ to her qubit of a pair with bond $0.5$. What is the bond afterwards?
+( ) $1$ | $H$ crea sovrapposizioni, e da sola non lega nulla.
+@ $1$ | $H$ creates superpositions, and alone binds nothing.
+( ) $0$ | Solo una misura o una porta su entrambi può scioglierlo.
+@ $0$ | Only a measurement or a gate on both can undo it.
+= (x) $0{,}5$ | ⟦Il modulo del determinante resta uguale.¦The modulus of the determinant stays the same.⟧
+:::
+::: domanda Due termini bastano ¦ Two terms are enough
+Una coppia ha quattro ampiezze tutte diverse da zero. Si può scrivere con due soli termini, in basi scelte apposta?
+@ A pair has four amplitudes all different from zero. Can it be written with only two terms, in specially chosen bases?
+( ) Solo se è separabile. | In quel caso ne basta uno.
+@ Only if it is separable. | In that case one is enough.
+( ) No, i termini sono quattro. | Quattro è il numero nella base $\ket0,\ket1$.
+@ No, there are four terms. | Four is the number in the basis $\ket0,\ket1$.
+(x) Sì, sempre. | È la forma di Schmidt, cioè la scomposizione ai valori singolari.
+@ Yes, always. | It is the Schmidt form, that is the singular value decomposition.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una coppia è separabile se e solo se $ad-bc=0$.
+@ A pair is separable if and only if $ad-bc=0$.
+- Il legame è $C=2|ad-bc|$, da $0$ a $1$, e le porte locali lo conservano.
+@ The bond is $C=2|ad-bc|$, from $0$ to $1$, and local gates preserve it.
+- Più legame, meno freccia: $\ell^2+C^2=1$ per ciascuno dei due qubit.
+@ More bond, less arrow: $\ell^2+C^2=1$ for each of the two qubits.
+- Ogni coppia, nelle basi giuste, ha due termini soltanto.
+@ Every pair, in the right bases, has only two terms.
+- Creare un legame richiede un incontro; per romperlo basta una misura.
+@ Creating a bond requires a meeting; to break it a measurement is enough.
+:::
+**Prima di questa lezione**: [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+@ **Before this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Dopo questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Quante domande servono](unit:entropia-e-informazione-1).
+@ **After this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [How many questions are needed](unit:entropia-e-informazione-1).
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.5; W. K. Wootters, «Entanglement of Formation of an Arbitrary State of Two Qubits», 1998; R. Horodecki e altri, «Quantum entanglement», 2009.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.5; W. K. Wootters, “Entanglement of Formation of an Arbitrary State of Two Qubits”, 1998; R. Horodecki and others, “Quantum entanglement”, 2009.

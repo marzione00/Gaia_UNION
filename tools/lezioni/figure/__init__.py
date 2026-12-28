@@ -11,6 +11,7 @@ from . import (  # noqa: F401
     neurali,
     piu_variabili,
     probabilita,
+    quantistica,
     sistemi,
     software,
     statistica,

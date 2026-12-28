@@ -51,7 +51,7 @@ I conti stanno in moduli puri, provati da `tests/frontiera/motori.test.mjs`:
 
 - `calcolo.js`: frazioni e radici esatte, numeri complessi, matrici, autovalori 2×2, eliminazione di Gauss, scrittura in LaTeX;
 - `automi.js`: automi finiti anche con ε, trasformazione in deterministico, automa minimo, macchine di Turing;
-- `circuiti.js`: circuiti fino a otto qubit, ampiezze, sfera di Bloch, misure con seme, codice Qiskit. Il primo qubit è quello a sinistra nel ket, come in Nielsen-Chuang; Qiskit usa l'ordine opposto e il codice generato lo dice;
+- `circuiti.js`: circuiti fino a otto qubit, ampiezze, sfera di Bloch, misure con seme, codice Qiskit. I qubit si contano da destra partendo da zero, come in Mermin e nelle etichette di Qiskit: il qubit `q` pesa `2^q` nell'indice dell'ampiezza, e il filo in alto è quello con il numero più grande;
 - `bloch.js`: la sfera di Bloch, con le porte come rotazioni, le probabilità lungo un asse e la proiezione sullo schermo;
 - `tracce.js`: sette funzioni ricorsive eseguite una mossa alla volta;
 - `probabilita.js`: teorema di Bayes, sei leggi con densità e ripartizione, estrazioni ripetibili con un seme, tabelle congiunte, entropia, divergenza e codice di Huffman;
