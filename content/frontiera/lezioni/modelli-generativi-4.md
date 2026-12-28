@@ -85,7 +85,7 @@ Senza un'impronta, dire «questo lo ha scritto una macchina» è una diagnosi, c
 - **Specchio.** «Un medico», «una persona che pulisce»: senza altre indicazioni il generatore restituisce ciò che era più frequente nei dati, stereotipi compresi, e con l'insistenza li esagera.
 
 ::: approfondimento Firmare l'origine
-Invece di cercare i falsi si può certificare il vero. Una fotocamera può firmare ogni scatto con una chiave crittografica, e ogni programma che lo modifica può aggiungere una riga firmata: ritaglio, luminosità, elemento generato. Chi guarda legge la storia dell'immagine. Uno standard aperto per queste storie è stato pubblicato nel $2022$ da un gruppo di aziende e testate giornalistiche. Una foto senza storia resta possibile: significa soltanto che nessuno la garantisce.
+Invece di cercare i falsi si può certificare il vero. Una fotocamera può firmare ogni scatto con una chiave crittografica, e ogni programma che lo modifica può aggiungere una riga firmata: ritaglio, luminosità, elemento generato. Chi guarda legge la storia dell'immagine. Uno standard aperto per queste storie è stato pubblicato nel $2022$ da un gruppo di aziende ed emittenti. Una foto senza storia resta possibile: significa soltanto che nessuno la garantisce.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

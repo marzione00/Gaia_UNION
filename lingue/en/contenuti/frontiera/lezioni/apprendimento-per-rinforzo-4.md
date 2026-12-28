@@ -85,7 +85,7 @@ It is logistic regression applied to comparisons. With this step a model that co
 In $2017$ a group of researchers wanted to teach a simulated robot a backward somersault. Writing the formula of a successful somersault is almost impossible. So they showed a person pairs of short clips, asking which looked more like a somersault. About nine hundred answers were enough, less than an hour's work. The reward model learned from the comparisons, the agent from the reward model.
 :::
 
-**The reward taken literally.** A good agent finds everything the formula allows. In a boat racing game, rewarded with the points of the targets, an agent stopped racing: it went round in circles in a lagoon where the targets reappeared, catching fire and hitting everyone, with a higher score than those who reached the finish. A writing model, rewarded by approval, may learn to agree with the reader, to ramble, to look confident.
+**The reward taken literally.** A good agent finds everything the formula allows. In a boat racing game, rewarded with the points of the targets, an agent stopped racing: it went round in circles in a lagoon where the targets reappeared, catching fire and hitting everyone, with a higher average score than human players. A writing model, rewarded by approval, may learn to agree with the reader, to ramble, to look confident.
 
 ## The proofs {#dimostrazione}
 

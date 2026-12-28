@@ -85,7 +85,7 @@ Sono gli stessi pesi dell'attenzione: il punto rumoroso è la domanda, gli esemp
 **Da dove viene la novità.** Lo scultore perfetto ricopia. Una rete vera sbaglia un poco: ha meno pesi di quanti ne servirebbero per ricordare tutto, e le sue stime **raccordano** esempi vicini. Quell'imprecisione regolare, simile all'alone del laboratorio, è ciò che chiamiamo generalizzare.
 
 ::: approfondimento Dalla termodinamica alle immagini
-L'idea è di Jascha Sohl-Dickstein e colleghi, nel $2015$, ispirata alla fisica dei sistemi lontani dall'equilibrio: rovinare lentamente e invertire. Nello stesso periodo Yang Song e Stefano Ermon imparavano una quantità parente, la direzione in cui la probabilità cresce. Nel $2020$ Jonathan Ho, Ajay Jain e Pieter Abbeel mostrarono che prevedere il rumore con un semplice errore quadratico dà immagini di grande qualità. Due anni dopo il metodo era dentro i programmi che trasformano una frase in un'immagine.
+L'idea è di Jascha Sohl-Dickstein e colleghi, nel $2015$, ispirata alla fisica dei sistemi lontani dall'equilibrio: rovinare lentamente e invertire. Nel $2019$ Yang Song e Stefano Ermon impararono una quantità parente, la direzione in cui la probabilità cresce. Nel $2020$ Jonathan Ho, Ajay Jain e Pieter Abbeel mostrarono che prevedere il rumore con un semplice errore quadratico dà immagini di grande qualità. Due anni dopo il metodo era dentro i programmi che trasformano una frase in un'immagine.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

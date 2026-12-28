@@ -82,7 +82,7 @@ The best possible value $V^*$ is the only solution of the equation with $\gamma<
 
 **The weight of the future.** With $\gamma=0.9$ a reward ten steps away is worth $39\%$ of an immediate one, with $\gamma=0.99$ it is $90\%$. The number $\tfrac1{1-\gamma}$ is the horizon: ten steps in the first case, a hundred in the second.
 
-::: approfondimento The name of dynamic programming
+::: approfondimento A relative of the shortest path
 Richard Bellman formulated the equation in the nineteen fifties, studying decisions in several stages. It is the same idea as remembered subproblems: the value of a state is computed once and reused in all the roads that pass through it. Without slips and with $\gamma=1$ the equation becomes that of the shortest path in a graph. Chance adds a mean, and choice a maximum.
 :::
 

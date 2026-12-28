@@ -85,7 +85,7 @@ Without a fingerprint, saying “a machine wrote this” is a diagnosis, with fa
 - **Mirror.** “A doctor”, “a person cleaning”: without other indications the generator gives back what was most frequent in the data, stereotypes included, and with insistence exaggerates them.
 
 ::: approfondimento Signing the origin
-Instead of looking for fakes we can certify what is true. A camera can sign every shot with a cryptographic key, and every program that modifies it can add a signed line: crop, brightness, generated element. Whoever looks reads the story of the image. An open standard for these stories was published in $2022$ by a group of companies and news organisations. A photo without a story remains possible: it only means that nobody vouches for it.
+Instead of looking for fakes we can certify what is true. A camera can sign every shot with a cryptographic key, and every program that modifies it can add a signed line: crop, brightness, generated element. Whoever looks reads the story of the image. An open standard for these stories was published in $2022$ by a group of companies and broadcasters. A photo without a story remains possible: it only means that nobody vouches for it.
 :::
 
 ## The proofs {#dimostrazione}

@@ -84,7 +84,7 @@ Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gam
 @ **How it is found.** We start from any values, for example zero, and apply the equation to all the squares, again and again. Every round carries the news one step further, and the error falls at least by the factor $\gamma$.
 **Il peso del futuro.** Con $\gamma=0{,}9$ un premio fra dieci passi vale il $39\%$ di uno immediato, con $\gamma=0{,}99$ il $90\%$. Il numero $\tfrac1{1-\gamma}$ è l'orizzonte: dieci passi nel primo caso, cento nel secondo.
 @ **The weight of the future.** With $\gamma=0.9$ a reward ten steps away is worth $39\%$ of an immediate one, with $\gamma=0.99$ it is $90\%$. The number $\tfrac1{1-\gamma}$ is the horizon: ten steps in the first case, a hundred in the second.
-::: approfondimento Il nome della programmazione dinamica ¦ The name of dynamic programming
+::: approfondimento Parente del cammino più breve ¦ A relative of the shortest path
 Richard Bellman formulò l'equazione negli anni cinquanta, studiando decisioni a più stadi. È la stessa idea dei sottoproblemi ricordati: il valore di uno stato si calcola una volta e si riusa in tutte le strade che passano di lì. Senza scivolate e con $\gamma=1$ l'equazione diventa quella del cammino più breve in un grafo. Il caso aggiunge una media, e la scelta un massimo.
 @ Richard Bellman formulated the equation in the nineteen fifties, studying decisions in several stages. It is the same idea as remembered subproblems: the value of a state is computed once and reused in all the roads that pass through it. Without slips and with $\gamma=1$ the equation becomes that of the shortest path in a graph. Chance adds a mean, and choice a maximum.
 :::

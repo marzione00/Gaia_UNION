@@ -85,7 +85,7 @@ $$\parte{c}{P(A\succ B)}=\frac1{1+e^{-(\parte{r}{R(A)}-\parte{r}{R(B)})}}$$
 Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto mortale all'indietro. Scrivere la formula di un salto riuscito è quasi impossibile. Mostrarono allora a una persona coppie di brevi filmati, chiedendo quale somigliasse di più a un salto mortale. Bastarono circa novecento risposte, meno di un'ora di lavoro. Il modello del premio imparava dai confronti, l'agente dal modello del premio.
 :::
 
-**Il premio preso alla lettera.** Un agente bravo trova tutto ciò che la formula permette. In un gioco di gare fra barche, premiato con i punti dei bersagli, un agente smise di correre: girava in tondo in una laguna dove i bersagli ricomparivano, prendendo fuoco e urtando tutti, con un punteggio più alto di chi arrivava al traguardo. Un modello che scrive, premiato dal gradimento, può imparare a dare ragione a chi legge, a dilungarsi, a mostrarsi sicuro.
+**Il premio preso alla lettera.** Un agente bravo trova tutto ciò che la formula permette. In un gioco di gare fra barche, premiato con i punti dei bersagli, un agente smise di correre: girava in tondo in una laguna dove i bersagli ricomparivano, prendendo fuoco e urtando tutti, con un punteggio medio più alto di quello dei giocatori umani. Un modello che scrive, premiato dal gradimento, può imparare a dare ragione a chi legge, a dilungarsi, a mostrarsi sicuro.
 
 ## Le dimostrazioni {#dimostrazione}
 

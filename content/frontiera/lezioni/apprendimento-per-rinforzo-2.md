@@ -82,7 +82,7 @@ Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gam
 
 **Il peso del futuro.** Con $\gamma=0{,}9$ un premio fra dieci passi vale il $39\%$ di uno immediato, con $\gamma=0{,}99$ il $90\%$. Il numero $\tfrac1{1-\gamma}$ è l'orizzonte: dieci passi nel primo caso, cento nel secondo.
 
-::: approfondimento Il nome della programmazione dinamica
+::: approfondimento Parente del cammino più breve
 Richard Bellman formulò l'equazione negli anni cinquanta, studiando decisioni a più stadi. È la stessa idea dei sottoproblemi ricordati: il valore di uno stato si calcola una volta e si riusa in tutte le strade che passano di lì. Senza scivolate e con $\gamma=1$ l'equazione diventa quella del cammino più breve in un grafo. Il caso aggiunge una media, e la scelta un massimo.
 :::
 

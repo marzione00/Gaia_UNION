@@ -85,7 +85,7 @@ They are the same weights as attention: the noisy point is the query, the exampl
 **Where novelty comes from.** The perfect sculptor copies. A real network is slightly wrong: it has fewer weights than would be needed to remember everything, and its estimates **smooth together** nearby examples. That regular imprecision, similar to the laboratory's halo, is what we call generalising.
 
 ::: approfondimento From thermodynamics to images
-The idea is by Jascha Sohl-Dickstein and colleagues, in $2015$, inspired by the physics of systems far from equilibrium: ruin slowly and reverse. In the same period Yang Song and Stefano Ermon were learning a related quantity, the direction in which probability grows. In $2020$ Jonathan Ho, Ajay Jain and Pieter Abbeel showed that predicting the noise with a simple squared error gives images of great quality. Two years later the method was inside the programs that turn a sentence into an image.
+The idea is by Jascha Sohl-Dickstein and colleagues, in $2015$, inspired by the physics of systems far from equilibrium: ruin slowly and reverse. In $2019$ Yang Song and Stefano Ermon learned a related quantity, the direction in which probability grows. In $2020$ Jonathan Ho, Ajay Jain and Pieter Abbeel showed that predicting the noise with a simple squared error gives images of great quality. Two years later the method was inside the programs that turn a sentence into an image.
 :::
 
 ## The proofs {#dimostrazione}
