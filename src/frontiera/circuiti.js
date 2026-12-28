@@ -43,6 +43,15 @@ export const PORTE = {
         [c(1), c(0)],
         [c(0), cis(-Math.PI / 4)]
     ],
+    /** La radice di X: due volte di seguito fanno X. */
+    SX: () => [
+        [c(0.5, 0.5), c(0.5, -0.5)],
+        [c(0.5, -0.5), c(0.5, 0.5)]
+    ],
+    SXdg: () => [
+        [c(0.5, -0.5), c(0.5, 0.5)],
+        [c(0.5, 0.5), c(0.5, -0.5)]
+    ],
     P: a => [
         [c(1), c(0)],
         [c(0), cis(a)]
@@ -86,8 +95,17 @@ const NOMI = {
     CNOT: ['X', 1],
     CX: ['X', 1],
     CZ: ['Z', 1],
+    CY: ['Y', 1],
     CH: ['H', 1],
+    CS: ['S', 1],
+    CT: ['T', 1],
+    CSX: ['SX', 1],
+    CSXdg: ['SXdg', 1],
     CP: ['P', 1],
+    CRX: ['RX', 1],
+    CRY: ['RY', 1],
+    CRZ: ['RZ', 1],
+    CSWAP: ['SWAP', 1],
     CCX: ['X', 2],
     TOFFOLI: ['X', 2],
     CCZ: ['Z', 2]
@@ -110,7 +128,7 @@ export function daTesto(n, testo) {
             .map(r => {
                 const m = /^([A-Za-z]+)(?:\(([^)]+)\))?((?:\s+\d+)+)$/.exec(r);
                 if (!m) throw Error('Istruzione non valida: ' + r);
-                const nome = m[1] === 'Sdg' || m[1] === 'Tdg' ? m[1] : m[1].toUpperCase(),
+                const nome = m[1].endsWith('dg') ? m[1] : m[1].toUpperCase(),
                     q = m[3].trim().split(/\s+/).map(Number),
                     [p, k] = NOMI[nome] || [nome, 0];
                 return {
@@ -240,7 +258,16 @@ export function ketTeX(s, massimo = 8) {
     return f === '1' ? termini : `${f ?? complessoTeX(c(mod))}\\left(${termini}\\right)`;
 }
 /** Il nome di una porta come si scrive sul circuito e nelle formule. */
-export const nomePorta = g => ({ Sdg: 'S^\\dagger', Tdg: 'T^\\dagger', RX: 'R_x', RY: 'R_y', RZ: 'R_z' })[g.p] || g.p;
+export const nomePorta = g =>
+    ({
+        Sdg: 'S^\\dagger',
+        Tdg: 'T^\\dagger',
+        SX: '\\sqrt X',
+        SXdg: '\\sqrt X^\\dagger',
+        RX: 'R_x',
+        RY: 'R_y',
+        RZ: 'R_z'
+    })[g.p] || g.p;
 /** Il circuito a colonne: porte su qubit diversi e senza sovrapposizioni stanno nella stessa colonna. */
 export function colonne(C) {
     const libero = new Array(C.n).fill(0),
@@ -256,19 +283,24 @@ export function colonne(C) {
     });
     return out;
 }
+/** Le porte con un controllo che in Qiskit hanno un metodo tutto loro. */
+const UN_CONTROLLO = ['x', 'y', 'z', 'h', 's', 'sdg', 'sx', 'p', 'rx', 'ry', 'rz', 'swap'];
+/** Un angolo scritto per un programma: «pi/4», «3*pi/2», oppure il numero. */
+export const angoloPython = a => {
+    const f = faseTeX(a);
+    return f && f !== '0' ? f.replace(/(\d)\\pi/, '$1*pi').replace('\\pi', 'pi') : String(Number(a.toFixed(6)));
+};
 /** Lo stesso circuito in Qiskit: i numeri dei qubit sono gli stessi. */
 export function qiskit(C, nota = '') {
-    const arg = a => {
-        const f = faseTeX(a);
-        return f && f !== '0' ? f.replace(/(\d)\\pi/, '$1*pi').replace('\\pi', 'pi') : String(Number(a.toFixed(6)));
-    };
+    const arg = angoloPython;
     const righe = C.porte.map(g => {
-        const p = { Sdg: 'sdg', Tdg: 'tdg' }[g.p] || g.p.toLowerCase(),
+        const p = g.p.toLowerCase(),
             q = [...g.con, ...g.su].join(', '),
             a = 'a' in g ? arg(g.a) + ', ' : '',
             k = g.con.length;
-        if (k <= 1 || (g.p === 'X' && k === 2)) return `qc.${'c'.repeat(k) + p}(${a}${q})`;
-        return `qc.append(${{ X: 'XGate()', Z: 'ZGate()', H: 'HGate()' }[g.p] || g.p + 'Gate(' + ('a' in g ? arg(g.a) : '') + ')'}.control(${k}), [${q}])`;
+        if (!k || (k === 1 && UN_CONTROLLO.includes(p)) || (g.p === 'X' && k === 2))
+            return `qc.${'c'.repeat(k) + p}(${a}${q})`;
+        return `qc.append(${{ P: 'PhaseGate', SWAP: 'SwapGate' }[g.p] || g.p + 'Gate'}(${'a' in g ? arg(g.a) : ''}).control(${k}), [${q}])`;
     });
     return [
         'from math import pi',

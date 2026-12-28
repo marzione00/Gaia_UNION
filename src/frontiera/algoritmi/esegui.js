@@ -66,7 +66,8 @@ class Esecuzione {
     // ── Ricordare un passo ──
     /** Un valore da mostrare: la sua scritta, oppure il numero dell'oggetto a cui punta. */
     mostra(x, oggetti) {
-        if (!(x instanceof Oggetto) || x.tipo === 'funzione' || x.tipo === 'intervallo') return { s: scritto(x, true) };
+        if (!(x instanceof Oggetto) || !['lista', 'tupla', 'dizionario'].includes(x.tipo))
+            return { s: scritto(x, true) };
         if (!this.numeri.has(x)) this.numeri.set(x, this.numeri.size + 1);
         const id = this.numeri.get(x);
         if (!oggetti.has(id)) {

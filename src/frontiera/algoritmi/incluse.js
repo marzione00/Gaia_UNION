@@ -114,6 +114,10 @@ const METODI = {
         isalpha: s => /^\p{L}+$/u.test(s)
     }
 };
+/** Aggiunge un tipo di oggetti con i loro metodi: così un laboratorio può dare al piccolo Python cose nuove da comandare. */
+export const insegna = (tipo, metodi) => {
+    METODI[tipo] = metodi;
+};
 export function metodo(x, nome) {
     const tipo = eTesto(x) ? 'testo' : x instanceof Oggetto ? x.tipo : null,
         f = tipo && Object.hasOwn(METODI[tipo] ?? {}, nome) ? METODI[tipo][nome] : null;

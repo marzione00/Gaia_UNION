@@ -299,7 +299,7 @@ test('circuiti: porte unitarie, stati noti, ordine dei qubit, misure', () => {
             z = applica(z, {
                 ...g,
                 ...(g.a !== undefined ? { a: -g.a } : {}),
-                p: { S: 'Sdg', Sdg: 'S', T: 'Tdg', Tdg: 'T' }[g.p] || g.p
+                p: { S: 'Sdg', Sdg: 'S', T: 'Tdg', Tdg: 'T', SX: 'SXdg', SXdg: 'SX' }[g.p] || g.p
             });
         vicino(z.re[0], 1, 'inverso', 1e-8);
     }
