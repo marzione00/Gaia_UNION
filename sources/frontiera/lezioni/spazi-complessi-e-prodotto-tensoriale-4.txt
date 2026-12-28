@@ -43,7 +43,7 @@ Contando da destra e da zero, la cifra $4$ è l'$1$ che vale $2^4=16$. Rovescian
 @ Counting from the right and from zero, digit $4$ is the $1$ worth $2^4=16$. Flipping it leaves $000011$, that is $19-16=3$. With this numbering the index of a digit is the exponent of its power of two: this is why it is convenient, and why we adopt it.
 :::
 ::: laboratorio circuiti
-{"qubit":3,"porte":"X 0; CNOT 0 1; CNOT 1 2","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":3,"porte":"X 2; CNOT 2 1; CNOT 1 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Il filo in alto porta la cifra più a sinistra, quella che vale $4$; il filo in basso quella che vale $1$. Avanza una porta alla volta e annota il numero scritto nel registro. Sostituisci poi la prima porta con $H$ e guarda quanti cassetti si accendono.
 @ The top wire carries the leftmost digit, the one worth $4$; the bottom wire the one worth $1$. Advance one gate at a time and note the number written in the register. Then replace the first gate with $H$ and see how many drawers light up.

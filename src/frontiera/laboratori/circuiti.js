@@ -1,5 +1,5 @@
 /** Laboratorio «Circuiti quantistici» (3.2.0): si posano le porte sui fili e si seguono ampiezze, fasi, sfera di Bloch e
- * misure. Il primo qubit è in alto nel disegno e a sinistra nel ket. */
+ * misure. I qubit si contano da destra nel ket, a partire da zero, e dal basso nel disegno. */
 import {
     circuito,
     daTesto,
@@ -25,14 +25,14 @@ export const CIRCUITI = {
     moneta: ['Una sovrapposizione', 1, 'H 0'],
     interferenza: ['Interferenza: H due volte', 1, 'H 0; H 0'],
     fase: ['Interferenza con una fase', 1, 'H 0; Z 0; H 0'],
-    bell: ['Coppia di Bell', 2, 'H 0; CNOT 0 1'],
-    ghz: ['Stato GHZ', 3, 'H 0; CNOT 0 1; CNOT 1 2'],
-    nascosta: ['Bernstein-Vazirani, stringa 101', 4, 'X 3; H 0; H 1; H 2; H 3; CNOT 0 3; CNOT 2 3; H 0; H 1; H 2'],
-    grover: ['Grover su due qubit', 2, 'H 0; H 1; CZ 0 1; H 0; H 1; X 0; X 1; CZ 0 1; X 0; X 1; H 0; H 1'],
+    bell: ['Coppia di Bell', 2, 'H 1; CNOT 1 0'],
+    ghz: ['Stato GHZ', 3, 'H 2; CNOT 2 1; CNOT 1 0'],
+    nascosta: ['Bernstein-Vazirani, stringa 101', 4, 'X 0; H 3; H 2; H 1; H 0; CNOT 3 0; CNOT 1 0; H 3; H 2; H 1'],
+    grover: ['Grover su due qubit', 2, 'H 1; H 0; CZ 1 0; H 1; H 0; X 1; X 0; CZ 1 0; X 1; X 0; H 1; H 0'],
     fourier: [
         'Trasformata di Fourier su |101⟩',
         3,
-        'X 0; X 2; H 0; CP(pi/2) 1 0; CP(pi/4) 2 0; H 1; CP(pi/2) 2 1; H 2; SWAP 0 2'
+        'X 2; X 0; H 2; CP(pi/2) 1 2; CP(pi/4) 0 2; H 1; CP(pi/2) 0 1; H 0; SWAP 2 0'
     ]
 };
 const TAVOLA = ['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'RX', 'RY', 'RZ', 'SWAP'],
@@ -199,7 +199,7 @@ export function crea(
         S = stati(C);
         scelto = Math.min(scelto, C.n - 1);
         comandi.nuovi(S.length, alla ?? S.length - 1);
-        testo.textContent = qiskit(C, 'Qiskit scrive i qubit da destra: il primo filo è l’ultima cifra del risultato');
+        testo.textContent = qiskit(C, 'Qiskit numera i qubit come qui; nei suoi disegni mette il qubit 0 in alto');
         meno.disabled = C.n <= 1;
         piu.disabled = C.n >= MASSIMO;
         annulla.disabled = svuota.disabled = !C.porte.length;
@@ -215,15 +215,16 @@ export function crea(
         const dx = 52,
             dy = 50,
             n = Math.max(col.length + (modifica ? 1 : 0), 4),
-            W = 66 + n * dx,
+            W = 78 + n * dx,
             H = C.n * dy + 12,
-            X = k => 66 + (k + 0.5) * dx,
-            Y = q => 6 + (q + 0.5) * dy,
+            X = k => 78 + (k + 0.5) * dx,
+            Y = q => 6 + (C.n - q - 0.5) * dy,
             g = [];
         for (let q = 0; q < C.n; q++)
             g.push(
-                sv('line', { x1: 44, y1: Y(q), x2: W, y2: Y(q), class: 'filo' }),
-                sv('text', { x: 6, y: Y(q) + 5, class: 'ket' }, '|0⟩')
+                sv('line', { x1: 58, y1: Y(q), x2: W, y2: Y(q), class: 'filo' }),
+                sv('text', { x: 4, y: Y(q) + 5, class: 'numero-filo' }, String(q)),
+                sv('text', { x: 22, y: Y(q) + 5, class: 'ket' }, '|0⟩')
             );
         C.porte.forEach((p, k) => {
             const x = X(dove[k]),
@@ -276,7 +277,7 @@ export function crea(
         });
         // I posti liberi: un bersaglio per filo, in fondo al circuito.
         if (modifica)
-            for (let q = 0; q < C.n; q++)
+            for (let q = C.n - 1; q >= 0; q--)
                 g.push(
                     sv(
                         'g',
@@ -285,8 +286,8 @@ export function crea(
                             tabindex: presa ? 0 : -1,
                             role: 'button',
                             'aria-label': presa
-                                ? `Metti ${presa} sul qubit ${q + 1}`
-                                : `Qubit ${q + 1}: scegli prima una porta`,
+                                ? `Metti ${presa} sul qubit ${q}`
+                                : `Qubit ${q}: scegli prima una porta`,
                             onclick: () => posa(q),
                             onkeydown: e => {
                                 if (['Enter', ' '].includes(e.key)) {
@@ -403,7 +404,7 @@ export function crea(
             t =
                 i === 0
                     ? `Stato iniziale: ${s.n === 1 ? 'il qubit è in |0⟩' : `tutti i ${s.n} qubit sono in |0⟩`}.`
-                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${g.con.map(q => q + 1).join(' e ')}` : ''} sul qubit ${g.su.map(q => q + 1).join(' e ')}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
+                    : `Dopo ${i === 1 ? 'la prima porta' : `${i} porte`}, ${NOMI[g.p] || g.p}${g.con.length ? ` controllata dal qubit ${g.con.join(' e ')}` : ''} sul qubit ${g.su.join(' e ')}: ${vivi.length === 1 ? 'un solo risultato possibile' : `${vivi.length} risultati possibili`}.`;
         nota.className = 'lab-esito';
         nota.textContent = t;
         L.di(t);
@@ -452,17 +453,17 @@ export function crea(
                 : l < 0.001
                   ? 'il punto sta al centro: da solo il qubit è del tutto casuale, l’informazione sta nel legame con gli altri'
                   : 'il punto sta all’interno: il qubit è in parte intrecciato con gli altri';
-        diSfera.textContent = `Qubit ${scelto + 1}: ${t}. x = ${numero(x)}, y = ${numero(y)}, z = ${numero(z)}.`;
-        sfera.setAttribute('aria-label', `Sfera di Bloch del qubit ${scelto + 1}`);
+        diSfera.textContent = `Qubit ${scelto}: ${t}. x = ${numero(x)}, y = ${numero(y)}, z = ${numero(z)}.`;
+        sfera.setAttribute('aria-label', `Sfera di Bloch del qubit ${scelto}`);
         qubitScelto.replaceChildren(
-            ...Array.from({ length: C.n }, (_, q) =>
+            ...Array.from({ length: C.n }, (_, k) => C.n - 1 - k).map(q =>
                 pulsante(
-                    String(q + 1),
+                    String(q),
                     () => {
                         scelto = q;
                         disegnaSfera(S[comandi.i]);
                     },
-                    { 'aria-pressed': q === scelto, 'aria-label': `Qubit ${q + 1}` }
+                    { 'aria-pressed': q === scelto, 'aria-label': `Qubit ${q}` }
                 )
             )
         );

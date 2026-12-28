@@ -43,7 +43,7 @@ $H(1,0)=\tfrac1{\sqrt2}(1,1)$, quindi il risultato è $\tfrac1{\sqrt2}(1,1)\otim
 @ $H(1,0)=\tfrac1{\sqrt2}(1,1)$, so the result is $\tfrac1{\sqrt2}(1,1)\otimes(1,0)=\tfrac1{\sqrt2}(1,0,1,0)$. The second system stays in $(1,0)$: the non-zero cells are the first and the third, those in which the second is in its first state. The first answer would be the right one if $H$ acted on the second.
 :::
 ::: laboratorio circuiti
-{"qubit":2,"porte":"H 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"H 1; H 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Il filo in alto è il primo fattore. Avanza una porta alla volta e controlla la previsione. Poi togli le due porte, rimettile nell'ordine opposto e verifica che il risultato finale sia lo stesso.
 @ The top wire is the first factor. Advance one gate at a time and check the prediction. Then remove the two gates, put them back in the opposite order and verify that the final result is the same.

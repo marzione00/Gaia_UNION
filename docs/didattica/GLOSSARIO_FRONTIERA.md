@@ -484,6 +484,26 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | porta, circuito, filo | gate, circuit, wire |
 | misura, regola di Born | measurement, Born rule |
 | controllo, bersaglio | control, target |
-| stato separabile, entanglement | product state, entanglement |
+| stato separabile, stato prodotto | separable state, product state |
+| entanglement, intrecciato | entanglement, entangled |
+| legame, peso di Schmidt | bond (concurrence), Schmidt weight |
+| strada, freccia | path, arrow |
+| fenditura, frangia, striscia | slit, fringe, stripe |
+| nitidezza, conoscenza della strada | sharpness, knowledge of the path |
+| specchio semiriflettente | half-silvered mirror |
+| gomma quantistica | quantum eraser |
+| porta di misura, esito, mucchio | measurement gate, outcome, pile |
+| proiettore, ombra | projector, shadow |
+| ricoprimento | overlap |
+| nessuna copia | no cloning |
+| grandezza, osservabile | quantity, observable |
+| autostato, livello | eigenstate, level |
+| media, deviazione | mean, deviation |
+| commutatore, compatibili | commutator, compatible |
+| indeterminazione | uncertainty |
+| spinta, errore di frequenza | push, frequency error |
+| correlazione | correlation |
+| accordo preso prima | agreement made beforehand |
+| scappatoia | loophole |
 | base computazionale | computational basis |
 | correzione degli errori, sindrome | error correction, syndrome |

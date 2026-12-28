@@ -294,4 +294,4 @@ Which pair of states can be told apart with certainty by a single measurement?
 
 **After this lesson**: [Measuring along an axis](unit:qubit-3).
 
-**Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.2 and 2.1.
+**Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.2 and 2.1.

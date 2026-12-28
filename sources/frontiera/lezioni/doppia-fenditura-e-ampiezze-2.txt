@@ -1,0 +1,290 @@
+unit: doppia-fenditura-e-ampiezze-2
+titolo: Sommare prima di elevare ¦ Adding before squaring
+sottotitolo: Tre regole per qualunque numero di strade ¦ Three rules for any number of paths
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema La macchia nera della bolla ¦ The black patch of the bubble
+Una bolla di sapone diventa sottile in cima, e un attimo prima di scoppiare lì compare una macchia nera. L'acqua saponata c'è ancora: la bolla è intera. Eppure in quel punto non riflette più nulla. Ognuna delle due facce della pellicola, da sola, riflette il $2\%$ della luce. Come fanno due specchi deboli, messi insieme, a diventare nessuno specchio?
+@ A soap bubble grows thin at the top, and a moment before bursting a black patch appears there. The soapy water is still there: the bubble is whole. And yet at that point it no longer reflects anything. Each of the two faces of the film, alone, reflects $2\%$ of the light. How can two weak mirrors, put together, become no mirror at all?
+:::
+La luce che torna indietro ha due strade: la faccia davanti e la faccia dietro. Sono strade che portano allo stesso finale, e nella lezione precedente abbiamo visto che cosa succede in questi casi. Qui scriviamo le regole una volta per tutte, per due strade, per otto, per diecimila.
+@ The light that comes back has two paths: the front face and the back face. They are paths leading to the same ending, and in the previous lesson we saw what happens in such cases. Here we write the rules once and for all, for two paths, for eight, for ten thousand.
+
+# idea
+::: idea Un passo per ogni strada ¦ One step for every path
+Immagina di camminare in un campo. Per ogni strada possibile fai un passo, lungo quanto è facile quella strada, nella direzione indicata da una lancetta che gira mentre la strada si allunga. Alla fine guardi quanto sei lontano dal punto di partenza. La probabilità è il **quadrato** di quella distanza. Se i passi vanno tutti nella stessa direzione arrivi lontano. Se girano in tondo ti ritrovi dov'eri, con tutta la fatica fatta.
+@ Imagine walking in a field. For every possible path you take a step, as long as that path is easy, in the direction shown by a hand that turns as the path gets longer. At the end you look at how far you are from the starting point. The probability is the **square** of that distance. If the steps all go in the same direction you get far. If they go round in a circle you find yourself where you were, with all the effort made.
+:::
+Ogni passo è una freccia nel piano: è l'immagine che Richard Feynman scelse per spiegare la luce a chi non conosce i numeri complessi, e i numeri complessi sono esattamente queste frecce.
+@ Each step is an arrow in the plane: it is the image Richard Feynman chose to explain light to people who do not know complex numbers, and complex numbers are exactly these arrows.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Chi cammina percorre i passi uno dopo l'altro. Le strade contribuiscono tutte insieme, e l'ordine in cui si mettono in fila le frecce è indifferente.
+@ A walker takes the steps one after another. The paths all contribute together, and the order in which the arrows are lined up does not matter.
+- Di un camminatore si vede dove si trova a metà. Le frecce intermedie servono al conto, e nessuno strumento le mostra.
+@ A walker can be seen halfway. The intermediate arrows serve the calculation, and no instrument shows them.
+
+# esperimento
+Ogni strada ha una freccia della stessa lunghezza, e ognuna è girata di un angolo $\varphi$ rispetto alla precedente. Le lunghezze sono scelte in modo che, con le frecce tutte allineate, la probabilità sia $1$.
+@ Each path has an arrow of the same length, and each is turned by an angle $\varphi$ with respect to the previous one. The lengths are chosen so that, with all the arrows aligned, the probability is $1$.
+::: previsione Tre strade a un terzo di giro ¦ Three paths a third of a turn apart
+Le strade sono tre, e la fase fra una e la seguente è $120°$. Da sola, ogni strada darebbe $\tfrac19$. Quanto danno insieme?
+@ There are three paths, and the phase between one and the next is $120°$. Alone, each path would give $\tfrac19$. What do they give together?
+= ( ) $\tfrac13$
+= ( ) $1$
+= ( ) $\tfrac19$
+= (x) $0$
+>>> esito
+Tre passi uguali, girando ogni volta di un terzo di giro, disegnano un triangolo e riportano alla partenza. Lo stesso vale per otto strade a $45°$, che disegnano un ottagono.
+@ Three equal steps, turning by a third of a turn each time, draw a triangle and lead back to the start. The same holds for eight paths at $45°$, which draw an octagon.
+:::
+::: laboratorio fenditure
+{"vista":"frecce","strade":3,"fase":60}
+---
+Porta la fase a $120°$ e verifica il triangolo. Poi aumenta il numero di strade: il picco attorno a $0°$ si allarga o si stringe? Per quale fase quattro strade si annullano la prima volta?
+@ Bring the phase to $120°$ and check the triangle. Then increase the number of paths: does the peak around $0°$ widen or shrink? At what phase do four paths first cancel out?
+:::
+Con molte strade basta una fase piccola per annullare tutto. Otto strade si spengono già a $45°$, due soltanto a $180°$. È il motivo per cui un reticolo di migliaia di righe separa i colori molto meglio di due fenditure.
+@ With many paths a small phase is enough to cancel everything. Eight paths are dark already at $45°$, two only at $180°$. This is why a grating of thousands of lines separates colours much better than two slits.
+
+# formalismo
+::: legge Tre regole per le strade ¦ Three rules for paths
+**Prima.** Lungo una strada fatta di tappe, le ampiezze delle tappe si **moltiplicano**.
+@ **First.** Along a path made of stages, the amplitudes of the stages are **multiplied**.
+**Seconda.** Se più strade portano allo stesso finale, e nulla registra quale è stata percorsa, le loro ampiezze si **sommano**, e la probabilità è il quadrato del modulo della somma.
+@ **Second.** If several paths lead to the same ending, and nothing records which was taken, their amplitudes are **added**, and the probability is the squared modulus of the sum.
+**Terza.** Finali che si possono distinguere, anche solo in linea di principio, si trattano come eventi separati: si sommano le **probabilità**.
+@ **Third.** Endings that can be told apart, even only in principle, are treated as separate events: we add the **probabilities**.
+:::
+::: lettura Dalla coda alla punta ¦ Tail to tip
+{{fig:freccedicammini}}
+---
+$$\parte{q}{P}=\Bigl|\parte{s}{\sum_k}\,\parte{a}{a_k}\Bigr|^2,\qquad a_k=|a_k|\,e^{i\parte{f}{\varphi_k}}$$
+[a] $a_k$ : una strada: la lunghezza dice quanto è facile, la direzione è la fase
+@ one path: the length says how easy it is, the direction is the phase
+[f] $\varphi$ : quanto gira la lancetta fra una strada e la seguente
+@ how much the hand turns between one path and the next
+[s] ⟦la somma¦the sum⟧ : dalla partenza all'arrivo, saltando le tappe
+@ from start to finish, skipping the stages
+[q] $P$ : l'area del quadrato costruito sulla somma
+@ the area of the square built on the sum
+:::
+La fase di una strada lunga $\ell$ è $\varphi=2\pi\tfrac\ell\lambda$: un giro per ogni lunghezza d'onda. Una riflessione contro un mezzo in cui la luce va più lenta aggiunge mezzo giro; contro un mezzo in cui va più veloce la fase resta uguale.
+@ The phase of a path of length $\ell$ is $\varphi=2\pi\tfrac\ell\lambda$: one turn for each wavelength. A reflection against a medium in which light goes slower adds half a turn; against a medium in which it goes faster the phase stays the same.
+**Le tappe sono un prodotto di matrici.** Se fra la partenza e l'arrivo ci sono più stazioni intermedie $m$, le prime due regole insieme danno
+@ **Stages are a product of matrices.** If between the start and the finish there are several intermediate stations $m$, the first two rules together give
+= $$\braket{f}{i}=\sum_m\braket{f}{m}\braket{m}{i}.$$
+È la formula del prodotto riga per colonna. Una successione di apparati è una successione di matrici, e un circuito quantistico è una somma su tutte le strade che i bit potrebbero percorrere.
+@ It is the row-by-column product formula. A succession of apparatuses is a succession of matrices, and a quantum circuit is a sum over all the paths that the bits could take.
+**Molte strade.** Con $N$ strade uguali, di ampiezza $\tfrac1N$ ciascuna e fase $\varphi$ fra vicine,
+@ **Many paths.** With $N$ equal paths, of amplitude $\tfrac1N$ each and phase $\varphi$ between neighbours,
+= $$P=\left(\frac{\sin(N\varphi/2)}{N\sin(\varphi/2)}\right)^2.$$
+= | | $\varphi=0°$ | $\varphi=45°$ | $\varphi=90°$ | ⟦primo zero¦first zero⟧ |
+= |---|---|---|---|---|
+= | $N=2$ | $1$ | ⟦$0{,}854$¦$0.854$⟧ | ⟦$0{,}5$¦$0.5$⟧ | $180°$ |
+= | $N=4$ | $1$ | ⟦$0{,}427$¦$0.427$⟧ | $0$ | $90°$ |
+= | $N=8$ | $1$ | $0$ | $0$ | $45°$ |
+**Fasi in disordine.** Se le fasi cambiano a caso da una prova all'altra, le frecce formano una passeggiata senza meta. In media il quadrato della distanza è la somma dei quadrati dei passi, cioè la somma delle probabilità. Le regole della probabilità ordinaria tornano da sole, ogni volta che le fasi vengono rimescolate. Questo è il mondo di ogni giorno.
+@ **Phases in disorder.** If the phases change at random from one run to the next, the arrows form an aimless walk. On average the square of the distance is the sum of the squares of the steps, that is the sum of the probabilities. The rules of ordinary probability come back by themselves, whenever the phases are shuffled. This is the everyday world.
+::: approfondimento Quale strada è la più breve? ¦ Which path is the shortest?
+Fra una lampada e l'occhio la luce ha infinite strade, comprese quelle che fanno giri assurdi. Attorno alla strada più rapida, però, quelle vicine hanno quasi la stessa durata, e quindi quasi la stessa fase: le frecce si allineano. Lontano da lì strade vicine hanno fasi molto diverse, e le frecce girano in tondo. Resta il contributo della strada più rapida e delle sue vicine. Che la luce «scelga» il percorso più veloce, come diceva Fermat, è il risultato di questa somma.
+@ Between a lamp and the eye light has infinitely many paths, including those that make absurd detours. Around the fastest path, however, the nearby ones take almost the same time, and so have almost the same phase: the arrows line up. Far from there nearby paths have very different phases, and the arrows go round in circles. What remains is the contribution of the fastest path and its neighbours. That light “chooses” the quickest route, as Fermat said, is the result of this sum.
+:::
+
+# dimostrazione
+**La formula delle $N$ strade.** Poniamo $z=e^{i\varphi}$. La somma $1+z+\dots+z^{N-1}$ è geometrica e vale $\tfrac{z^N-1}{z-1}$. Per qualunque angolo $|e^{i\alpha}-1|=2|\sin\tfrac\alpha2|$, perché è la corda di un arco $\alpha$ sul cerchio di raggio $1$. Quindi il modulo della somma è $\left|\tfrac{\sin(N\varphi/2)}{\sin(\varphi/2)}\right|$; dividendo per $N$ ed elevando al quadrato si ha la formula. Si annulla la prima volta per $\tfrac{N\varphi}2=180°$, cioè $\varphi=\tfrac{360°}N$. $\square$
+@ **The formula for $N$ paths.** Let $z=e^{i\varphi}$. The sum $1+z+\dots+z^{N-1}$ is geometric and equals $\tfrac{z^N-1}{z-1}$. For any angle $|e^{i\alpha}-1|=2|\sin\tfrac\alpha2|$, because it is the chord of an arc $\alpha$ on the circle of radius $1$. So the modulus of the sum is $\left|\tfrac{\sin(N\varphi/2)}{\sin(\varphi/2)}\right|$; dividing by $N$ and squaring gives the formula. It vanishes for the first time at $\tfrac{N\varphi}2=180°$, that is $\varphi=\tfrac{360°}N$. $\square$
+**La media con fasi a caso.** Il quadrato della somma è
+@ **The mean with random phases.** The square of the sum is
+= $$\Bigl|\sum_ka_k\Bigr|^2=\sum_k|a_k|^2+\sum_{j\ne k}|a_j||a_k|\cos(\varphi_j-\varphi_k).$$
+Se le fasi sono indipendenti e uniformi sul cerchio, ogni coseno ha media zero. Resta $\sum_k|a_k|^2$. $\square$
+@ If the phases are independent and uniform on the circle, every cosine has mean zero. What remains is $\sum_k|a_k|^2$. $\square$
+**La pellicola di sapone.** La riflessione sulla faccia davanti va dall'aria all'acqua e aggiunge mezzo giro; quella sulla faccia dietro va dall'acqua all'aria e non aggiunge nulla. La seconda strada attraversa due volte lo spessore $e$, dove la lunghezza d'onda è $\tfrac\lambda n$, e accumula $\delta=\tfrac{4\pi ne}\lambda$. Con due frecce lunghe $r$ e il segno meno della prima, $P=r^2|e^{i\delta}-1|^2=4r^2\sin^2\tfrac\delta2$. Per $e$ che tende a zero anche $P$ tende a zero. $\square$
+@ **The soap film.** The reflection at the front face goes from air to water and adds half a turn; the one at the back face goes from water to air and adds nothing. The second path crosses the thickness $e$ twice, where the wavelength is $\tfrac\lambda n$, and accumulates $\delta=\tfrac{4\pi ne}\lambda$. With two arrows of length $r$ and the minus sign of the first, $P=r^2|e^{i\delta}-1|^2=4r^2\sin^2\tfrac\delta2$. As $e$ tends to zero so does $P$. $\square$
+
+# esempi
+::: esempio La bolla, con i numeri ¦ The bubble, with numbers
+Ogni faccia riflette il $2\%$, e l'acqua ha indice $n=1{,}33$. Quanta luce verde, $\lambda=550$ nanometri, può tornare indietro al massimo? Per quale spessore? E per quale ne torna zero?
+@ Each face reflects $2\%$, and water has index $n=1.33$. How much green light, $\lambda=550$ nanometres, can come back at most? For what thickness? And for what thickness does none come back?
+**Il massimo.** Le due frecce sono lunghe $r=\sqrt{0{,}02}\approx0{,}141$. Allineate danno $(2r)^2=4\cdot0{,}02=0{,}08$: l'$8\%$, il doppio della somma.
+@ **The maximum.** The two arrows have length $r=\sqrt{0.02}\approx0.141$. Aligned they give $(2r)^2=4\cdot0.02=0.08$: $8\%$, twice the sum.
+**Lo spessore.** Serve $\tfrac\delta2=\tfrac{2\pi ne}\lambda=90°$, cioè $e=\tfrac\lambda{4n}=\tfrac{550}{5{,}32}\approx 103$ nanometri.
+@ **The thickness.** We need $\tfrac\delta2=\tfrac{2\pi ne}\lambda=90°$, that is $e=\tfrac\lambda{4n}=\tfrac{550}{5.32}\approx 103$ nanometres.
+**Gli zeri.** Per $e=\tfrac\lambda{2n}\approx207$ nanometri, e per $e$ vicino a zero. Nel secondo caso si spengono tutti i colori insieme: è la macchia nera.
+@ **The zeros.** For $e=\tfrac\lambda{2n}\approx207$ nanometres, and for $e$ close to zero. In the second case all the colours go dark together: it is the black patch.
+:::
+::: esempio Due tappe, due finali ¦ Two stages, two endings
+Da una sorgente si raggiungono due stazioni con ampiezze $0{,}6$ e $0{,}8$. Dalla prima si va al finale $X$ con ampiezza $0{,}8$ e al finale $Y$ con $0{,}6$; dalla seconda a $X$ con $-0{,}6$ e a $Y$ con $0{,}8$. Quanto sono probabili i due finali? E se una spia annota la stazione?
+@ From a source two stations are reached with amplitudes $0.6$ and $0.8$. From the first one goes to ending $X$ with amplitude $0.8$ and to ending $Y$ with $0.6$; from the second to $X$ with $-0.6$ and to $Y$ with $0.8$. How probable are the two endings? And if a spy notes the station?
+**Senza spia.** Per $X$: $0{,}6\cdot0{,}8-0{,}8\cdot0{,}6=0$. Per $Y$: $0{,}6\cdot0{,}6+0{,}8\cdot0{,}8=1$. Si arriva sempre in $Y$.
+@ **Without a spy.** For $X$: $0.6\cdot0.8-0.8\cdot0.6=0$. For $Y$: $0.6\cdot0.6+0.8\cdot0.8=1$. One always arrives at $Y$.
+**Con la spia.** Per $X$: $0{,}36\cdot0{,}64+0{,}64\cdot0{,}36=0{,}4608$. Per $Y$ resta $0{,}5392$.
+@ **With the spy.** For $X$: $0.36\cdot0.64+0.64\cdot0.36=0.4608$. For $Y$ what remains is $0.5392$.
+**La lettura.** Nel primo caso si sono moltiplicate due matrici, nel secondo si sono moltiplicate le tabelle dei quadrati. Danno risultati diversi perché il quadrato di una somma è diverso dalla somma dei quadrati.
+@ **The reading.** In the first case two matrices were multiplied, in the second the tables of the squares. They give different results because the square of a sum differs from the sum of the squares.
+:::
+::: esempio I colori di un disco ¦ The colours of a disc
+Le piste di un compact disc distano $1{,}6$ micrometri. A quale angolo dalla perpendicolare si rinforzano tutte, per la luce rossa di $650$ nanometri e per quella blu di $450$?
+@ The tracks of a compact disc are $1.6$ micrometres apart. At what angle from the perpendicular do they all reinforce each other, for red light of $650$ nanometres and for blue light of $450$?
+**La condizione.** Piste vicine hanno strade che differiscono di $g\sin\vartheta$, con $g=1{,}6\ \mu\text{m}$. Le frecce si allineano quando la differenza vale $\lambda$.
+@ **The condition.** Neighbouring tracks have paths that differ by $g\sin\vartheta$, with $g=1.6\ \mu\text{m}$. The arrows line up when the difference is $\lambda$.
+**Gli angoli.** $\sin\vartheta=\tfrac{650}{1600}\approx0{,}406$, cioè $24°$ per il rosso; $\tfrac{450}{1600}\approx0{,}281$, cioè $16°$ per il blu.
+@ **The angles.** $\sin\vartheta=\tfrac{650}{1600}\approx0.406$, that is $24°$ for red; $\tfrac{450}{1600}\approx0.281$, that is $16°$ for blue.
+**La lettura.** Un raggio largo un millimetro copre $625$ piste. Il picco è largo circa $\tfrac{360°}{625}$ di fase, e i colori restano ben separati.
+@ **The reading.** A beam one millimetre wide covers $625$ tracks. The peak is about $\tfrac{360°}{625}$ of phase wide, and the colours stay well separated.
+:::
+```python Quali colori tornano indietro ¦ Which colours come back
+from cmath import exp, pi
+
+⟦colori¦colours⟧ = {"⟦rosso¦red⟧": 650, "⟦verde¦green⟧": 530, "⟦blu¦blue⟧": 450}
+r, n = 0.02 ** 0.5, 1.33
+
+def ⟦torna¦comes_back⟧(⟦spessore¦thickness⟧, ⟦onda¦wave⟧):
+    ⟦davanti¦front⟧ = -r
+    ⟦dietro¦back⟧ = r * exp(2j * pi * 2 * n * ⟦spessore¦thickness⟧ / ⟦onda¦wave⟧)
+    return abs(⟦davanti¦front⟧ + ⟦dietro¦back⟧) ** 2
+
+print("  nm", *(f"{c:>6}" for c in ⟦colori¦colours⟧))
+for ⟦spessore¦thickness⟧ in (5, 50, 100, 170, 200, 245):
+    ⟦quote¦shares⟧ = [f"{100 * ⟦torna¦comes_back⟧(⟦spessore¦thickness⟧, o):5.1f}%" for o in ⟦colori¦colours⟧.values()]
+    print(f"{⟦spessore¦thickness⟧:4}", *⟦quote¦shares⟧)
+>>> uscita
+⟦  nm  rosso  verde    blu¦  nm    red  green   blue⟧
+   5   0.0%   0.0%   0.1%
+  50   2.9%   4.0%   5.1%
+ 100   7.4%   8.0%   7.4%
+ 170   5.3%   1.6%   0.0%
+ 200   2.3%   0.0%   2.3%
+ 245   0.0%   3.5%   7.8%
+```
+A $5$ nanometri la pellicola è nera per tutti i colori. A $100$ li riflette quasi tutti, e appare bianca. A $170$ manca il blu e torna il rosso, a $200$ manca il verde, a $245$ manca il rosso: le tinte di una bolla sono luce bianca a cui è stato tolto un colore.
+@ At $5$ nanometres the film is black for every colour. At $100$ it reflects almost all of them, and looks white. At $170$ blue is missing and red comes back, at $200$ green is missing, at $245$ red is missing: the tints of a bubble are white light from which one colour has been taken away.
+
+# errori
+::: errore Elevare al quadrato troppo presto ¦ Squaring too soon
+Calcolare la probabilità di ogni strada e poi sommare è la terza regola, che vale per finali distinguibili. Prima di fare il conto conviene chiedersi: potrei sapere, guardando ovunque, quale strada è stata percorsa? Se la risposta è no, si sommano le ampiezze.
+@ Calculating the probability of each path and then adding is the third rule, which holds for endings that can be told apart. Before doing the sum it pays to ask: could I know, by looking everywhere, which path was taken? If the answer is no, the amplitudes are added.
+:::
+::: errore Sommare le lunghezze delle frecce ¦ Adding the lengths of the arrows
+Due frecce lunghe $0{,}3$ e $0{,}4$ possono dare una somma di qualunque lunghezza fra $0{,}1$ e $0{,}7$. A metà strada, se sono perpendicolari, dà $0{,}5$: lì la probabilità coincide con quella ordinaria.
+@ Two arrows of length $0.3$ and $0.4$ can give a sum of any length between $0.1$ and $0.7$. If they are perpendicular it gives $0.5$: there the probability coincides with the ordinary one.
+:::
+::: errore Dove finisce la luce che manca? ¦ Where does the missing light go?
+Quando la pellicola riflette lo $0\%$, tutta la luce passa oltre. L'interferenza sposta la probabilità da un finale all'altro, e la somma su tutti i finali resta $1$. Un conto che dà un totale diverso ha dimenticato una strada o un segno.
+@ When the film reflects $0\%$, all the light goes through. Interference moves probability from one ending to another, and the sum over all the endings stays $1$. A calculation giving a different total has forgotten a path or a sign.
+:::
+
+# esercizi
+::: esercizio Due frecce ¦ Two arrows [base]
+Due strade hanno ampiezze di modulo $0{,}3$ ciascuna. Quanto vale la probabilità se la fase fra le due è $0°$, $90°$, $180°$? In quale caso coincide con quella ordinaria?
+@ Two paths have amplitudes of modulus $0.3$ each. What is the probability if the phase between the two is $0°$, $90°$, $180°$? In which case does it coincide with the ordinary one?
+>>> soluzione
+**A $0°$** la somma è lunga $0{,}6$: $P=0{,}36$. **A $180°$** è zero.
+@ **At $0°$** the sum has length $0.6$: $P=0.36$. **At $180°$** it is zero.
+---
+**A $90°$**, per Pitagora, $P=0{,}3^2+0{,}3^2=0{,}18$: è il valore ordinario.
+@ **At $90°$**, by Pythagoras, $P=0.3^2+0.3^2=0.18$: it is the ordinary value.
+:::
+::: esercizio Quante strade ci sono? ¦ How many paths are there? [base]
+Fra la sorgente e lo schermo si mettono due pareti, la prima con due fenditure e la seconda con tre. Quante strade portano a un punto dello schermo? Quanti prodotti di ampiezze servono, se ogni strada ha tre tappe? E con dieci pareti da due fenditure?
+@ Between the source and the screen two walls are placed, the first with two slits and the second with three. How many paths lead to a point of the screen? How many amplitudes are multiplied along each path? And how many paths are there with ten walls of two slits?
+>>> soluzione
+**Le strade** sono $2\cdot3=6$. Ognuna moltiplica tre ampiezze: sorgente e prima parete, prima e seconda, seconda e schermo.
+@ **The paths** are $2\cdot3=6$. Each multiplies three amplitudes: source to first wall, first to second, second to screen.
+---
+**Con dieci pareti** le strade sono $2^{10}=1024$. Il prodotto di matrici evita di elencarle: tiene due numeri per volta, uno per fenditura.
+@ **With ten walls** the paths are $2^{10}=1024$. The product of matrices avoids listing them: it keeps two numbers at a time, one per slit.
+:::
+::: esercizio Occhiali senza riflessi ¦ Glasses without reflections [medio]
+Su una lente si deposita uno strato di indice $1{,}38$, compreso fra quello dell'aria e quello del vetro. Le due riflessioni aggiungono entrambe mezzo giro. Quale spessore minimo spegne i riflessi verdi, $\lambda=550$ nanometri? Perché le lenti trattate hanno un riflesso violaceo?
+@ On a lens a layer is deposited with index $1.38$, between that of air and that of glass. The two reflections both add half a turn. What minimum thickness turns off green reflections, $\lambda=550$ nanometres? Why do treated lenses have a purplish reflection?
+>>> soluzione
+**La condizione.** I due mezzi giri si compensano: conta solo la strada in più, $2ne$. Per annullare serve mezza lunghezza d'onda: $2ne=\tfrac\lambda2$.
+@ **The condition.** The two half turns compensate: only the extra path counts, $2ne$. To cancel we need half a wavelength: $2ne=\tfrac\lambda2$.
+---
+**Lo spessore.** $e=\tfrac\lambda{4n}=\tfrac{550}{5{,}52}\approx 99{,}6$ nanometri.
+@ **The thickness.** $e=\tfrac\lambda{4n}=\tfrac{550}{5.52}\approx 99.6$ nanometres.
+---
+**Il colore.** Per il rosso e per il blu l'annullamento è incompleto. Insieme danno il viola.
+@ **The colour.** For red and for blue the cancellation is incomplete. Together they give purple.
+:::
+::: esercizio Cento lampadine o un laser ¦ A hundred bulbs or a laser [medio]
+Cento sorgenti uguali mandano ciascuna un'ampiezza di modulo $a$ sullo stesso punto. Quanto è intensa la luce, rispetto a una sola, se le fasi sono tutte uguali? E se cambiano a caso? Che cosa accade altrove, nel primo caso?
+@ A hundred equal sources each send an amplitude of modulus $a$ to the same point. How intense is the light, compared with a single one, if the phases are all equal? And if they change at random? What happens elsewhere, in the first case?
+>>> soluzione
+**Fasi uguali.** $(100a)^2=10\,000\,a^2$: diecimila volte.
+@ **Equal phases.** $(100a)^2=10\,000\,a^2$: ten thousand times.
+---
+**Fasi a caso.** In media $100\,a^2$: cento volte.
+@ **Random phases.** On average $100\,a^2$: a hundred times.
+---
+**Altrove** la luce manca: l'energia totale è la stessa, concentrata in un'area cento volte più piccola. È ciò che rende sottile un raggio laser.
+@ **Elsewhere** light is missing: the total energy is the same, concentrated in an area a hundred times smaller. This is what makes a laser beam thin.
+:::
+::: esercizio Due strade dentro una matrice ¦ Two paths inside a matrix [avanzato]
+Un apparato trasforma le ampiezze di due stazioni con $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Partendo dalla prima stazione, calcola la probabilità di trovarsi nella seconda dopo un apparato e dopo due. Confrontala, per $\alpha=30°$, con quella che si otterrebbe registrando la stazione fra i due. Per quale numero di apparati si arriva alla seconda con certezza?
+@ An apparatus transforms the amplitudes of two stations with $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Starting from the first station, compute the probability of being in the second after one apparatus and after two. Compare it, for $\alpha=30°$, with the one obtained by recording the station between the two. For what number of apparatuses is the second reached with certainty?
+>>> soluzione
+**Le ampiezze.** $M^2$ è la rotazione di $2\alpha$. Le probabilità sono $\sin^2\alpha$ e $\sin^22\alpha$: a $30°$ valgono $\tfrac14$ e $\tfrac34$.
+@ **The amplitudes.** $M^2$ is the rotation by $2\alpha$. The probabilities are $\sin^2\alpha$ and $\sin^22\alpha$: at $30°$ they are $\tfrac14$ and $\tfrac34$.
+---
+**Registrando in mezzo.** $\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac38$, la metà.
+@ **Recording in between.** $\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac38$, half as much.
+---
+**La certezza.** Serve $k\alpha=90°$: tre apparati. Con la registrazione a ogni passo la probabilità tende invece a $\tfrac12$ e la certezza resta fuori portata.
+@ **Certainty.** We need $k\alpha=90°$: three apparatuses. With a recording at each step the probability tends instead to $\tfrac12$ and certainty stays out of reach.
+:::
+
+# domande
+::: domanda Che cosa si somma? ¦ What is added?
+Un fotone può arrivare a un rivelatore per due strade di pari lunghezza. Su una delle due un filtro gli cambia la polarizzazione, che il rivelatore ignora. Come si calcola la probabilità?
+@ A photon can reach a detector along two paths of equal length. On one of the two a filter changes its polarization, which the detector ignores. How is the probability calculated?
+(x) Sommando le probabilità, se le due polarizzazioni sono perpendicolari. | I due finali si potrebbero distinguere con un altro strumento.
+@ By adding the probabilities, if the two polarizations are perpendicular. | The two endings could be told apart with another instrument.
+( ) Moltiplicando le ampiezze delle due strade. | Si moltiplicano le tappe di una stessa strada.
+@ By multiplying the amplitudes of the two paths. | It is the stages of one same path that are multiplied.
+( ) Sommando le ampiezze, perché il rivelatore non distingue. | La polarizzazione porta la traccia, anche se quel rivelatore la ignora.
+@ By adding the amplitudes, because the detector does not distinguish. | The polarization carries the trace, even if that detector ignores it.
+:::
+::: domanda Più strade, meno luce ¦ More paths, less light
+Con due strade aperte un punto è illuminato. Se ne apre una terza e diventa buio. È possibile?
+@ With two paths open a point is lit. A third is opened and it goes dark. Is this possible?
+( ) No, una strada in più aggiunge sempre probabilità. | Vale per finali distinguibili.
+@ No, an extra path always adds probability. | This holds for endings that can be told apart.
+( ) Sì, ma solo se la terza strada assorbe luce. | Basta la fase giusta, senza alcun assorbimento.
+@ Yes, but only if the third path absorbs light. | The right phase is enough, with no absorption.
+(x) Sì, se la terza freccia riporta le prime due alla partenza. | Accade con tre frecce uguali a $120°$.
+@ Yes, if the third arrow brings the first two back to the start. | It happens with three equal arrows at $120°$.
+:::
+::: domanda Il mondo di ogni giorno ¦ The everyday world
+Perché due lampadine sullo stesso muro non fanno strisce?
+@ Why do two light bulbs on the same wall make no stripes?
+(x) Perché la fase fra le due cambia di continuo, e in media le strisce si cancellano. | Resta la somma delle due luci.
+@ Because the phase between the two keeps changing, and on average the stripes wash out. | What remains is the sum of the two lights.
+( ) Perché sono troppo deboli. | Le strisce si formano anche con un fotone alla volta.
+@ Because they are too weak. | Stripes form even with one photon at a time.
+( ) Perché la luce delle lampadine è fatta di particelle. | Tutta la luce lo è, laser compreso.
+@ Because the light of bulbs is made of particles. | All light is, lasers included.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Le tappe di una strada si moltiplicano, le strade indistinguibili si sommano, i finali distinguibili sommano le probabilità.
+@ The stages of a path are multiplied, indistinguishable paths are added, distinguishable endings add their probabilities.
+- Un'ampiezza è una freccia: lunghezza e direzione. La direzione gira con la lunghezza della strada.
+@ An amplitude is an arrow: length and direction. The direction turns with the length of the path.
+- Con $N$ strade regolari il picco si stringe come $\tfrac{360°}N$.
+@ With $N$ regular paths the peak narrows as $\tfrac{360°}N$.
+- Fasi a caso riportano alla probabilità ordinaria.
+@ Random phases lead back to ordinary probability.
+- Sommare sulle stazioni intermedie è fare un prodotto di matrici.
+@ Adding over the intermediate stations is doing a product of matrices.
+:::
+**Prima di questa lezione**: [Un elettrone alla volta](unit:doppia-fenditura-e-ampiezze-1); [La moneta che interferisce](unit:qubit-1).
+@ **Before this lesson**: [One electron at a time](unit:doppia-fenditura-e-ampiezze-1); [The coin that interferes](unit:qubit-1).
+**Dopo questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3).
+@ **After this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3).
+**Per approfondire**: R. Feynman, *QED. La strana teoria della luce e della materia*; R. Feynman, *La fisica di Feynman*, volume III, capitolo 3.
+@ **Further reading**: R. Feynman, *QED: The Strange Theory of Light and Matter*; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 3.

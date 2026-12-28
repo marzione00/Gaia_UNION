@@ -40,7 +40,7 @@ Con probabilità $(p,1-p)$ e $(q,1-q)$ la casella testa-croce vale $p(1-q)$, e d
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"RY(pi/3) 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"RY(pi/3) 1; H 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Due sistemi quantistici, uno per filo, con due possibilità ciascuno. Le quattro barre sono le quattro caselle della tabella. Avanza una porta alla volta e osserva come i numeri del primo si dividono fra le possibilità del secondo.
 :::

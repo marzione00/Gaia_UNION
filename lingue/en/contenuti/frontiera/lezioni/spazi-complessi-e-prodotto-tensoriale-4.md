@@ -40,7 +40,7 @@ Counting from the right and from zero, digit $4$ is the $1$ worth $2^4=16$. Flip
 :::
 
 ::: laboratorio circuiti
-{"qubit":3,"porte":"X 0; CNOT 0 1; CNOT 1 2","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":3,"porte":"X 2; CNOT 2 1; CNOT 1 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 The top wire carries the leftmost digit, the one worth $4$; the bottom wire the one worth $1$. Advance one gate at a time and note the number written in the register. Then replace the first gate with $H$ and see how many drawers light up.
 :::

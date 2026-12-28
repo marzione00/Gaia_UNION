@@ -1,0 +1,293 @@
+unit: doppia-fenditura-e-ampiezze-4
+titolo: Vedere senza toccare ¦ Seeing without touching
+sottotitolo: Una bomba da provare, una traccia da cancellare, molecole che fanno frange ¦ A bomb to test, a trace to erase, molecules that make fringes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un magazzino di detonatori ¦ A warehouse of detonators
+In un magazzino ci sono detonatori così sensibili che un solo fotone li fa scoppiare. Alcuni sono difettosi: hanno perso il sensore, e i fotoni li attraversano senza conseguenze. Bisogna trovarne almeno uno buono, intero. Per sapere se un detonatore funziona l'unico modo sembra illuminarlo, e illuminarlo lo distrugge. C'è un altro modo?
+@ In a warehouse there are detonators so sensitive that a single photon makes them explode. Some are faulty: they have lost the sensor, and photons go through them with no consequence. At least one good one must be found, intact. To know whether a detonator works the only way seems to be to light it, and lighting it destroys it. Is there another way?
+:::
+Fu proposto nel $1993$ da Avshalom Elitzur e Lev Vaidman, e da allora si fa davvero, con oggetti meno pericolosi. Basta ricordare il contatore muto della lezione precedente: un ostacolo su una strada cambia ciò che accade all'uscita anche quando il fotone è passato dall'altra.
+@ It was proposed in $1993$ by Avshalom Elitzur and Lev Vaidman, and since then it has really been done, with less dangerous objects. It is enough to recall the silent counter of the previous lesson: an obstacle on one path changes what happens at the exit even when the photon went the other way.
+
+# idea
+::: idea Un silenzio che si rompe ¦ A silence that breaks
+Una stanza è costruita in modo che la sua eco si annulli in un punto. Finché la stanza è vuota, lì non si sente nulla. Se qualcuno sposta un mobile, in quel punto si torna a sentire l'eco. Chi ascolta scopre che c'è un mobile, e il suono che ha sentito può non averlo mai sfiorato.
+@ A room is built so that its echo cancels out at one point. As long as the room is empty, nothing is heard there. If someone moves in a piece of furniture, at that point the echo is heard again. The listener discovers that there is furniture, and the sound heard may never have grazed it.
+:::
+Il contatore $B$ è quel punto. Se scatta, qualcosa ha rotto l'equilibrio: un detonatore funzionante sta su una strada. E se il fotone è arrivato in $B$, il detonatore è ancora intero.
+@ Counter $B$ is that point. If it clicks, something has broken the balance: a working detonator is on one path. And if the photon arrived at $B$, the detonator is still whole.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il suono riempie la stanza e tocca sempre un poco il mobile. Un fotone arrivato in $B$ è uno solo, e ha lasciato il detonatore com'era.
+@ Sound fills the room and always touches the furniture a little. A photon that arrived at $B$ is a single one, and has left the detonator as it was.
+- L'eco racconta tutto con certezza. Qui a volte il detonatore scoppia, e la bravura sta nel ridurre quei casi.
+@ The echo tells everything with certainty. Here the detonator sometimes explodes, and the skill lies in reducing those cases.
+
+# esperimento
+Prima versione: l'interferometro equilibrato, con il detonatore sulla strada bassa e un fotone solo.
+@ First version: the balanced interferometer, with the detonator on the lower path and a single photon.
+::: previsione Un fotone, un detonatore buono ¦ One photon, one good detonator
+Con quale probabilità si scopre che il detonatore è buono senza farlo scoppiare?
+@ With what probability is the detonator found to be good without making it explode?
+= ( ) $0\%$
+= ( ) $50\%$
+= (x) $25\%$
+= ( ) $75\%$
+>>> esito
+Metà delle volte scoppia. Nell'altra metà il fotone ha percorso la strada alta, e al secondo specchio esce in $A$ o in $B$ con pari probabilità. Lo scatto di $B$, una volta su quattro, è la prova cercata. Lo scatto di $A$ non dice nulla, perché accade anche con un detonatore difettoso.
+@ Half of the time it explodes. In the other half the photon took the upper path, and at the second mirror it comes out at $A$ or at $B$ with equal probability. The click of $B$, one time in four, is the proof we wanted. The click of $A$ says nothing, because it also happens with a faulty detonator.
+:::
+Seconda versione, molto migliore: invece di un bivio alla pari, tanti giri in cui il fotone passa appena un poco verso il lato dell'oggetto.
+@ Second version, much better: instead of an even fork, many rounds in which the photon moves only slightly towards the side of the object.
+::: laboratorio fenditure
+{"vista":"bomba","giri":6}
+---
+Togli l'oggetto e metti i giri a $6$: dove finisce il fotone? Rimettilo e aumenta i giri: da quanti giri in poi lo trovi intatto almeno $9$ volte su $10$?
+@ Remove the object and set the rounds to $6$: where does the photon end up? Put it back and increase the rounds: from how many rounds on do you find it intact at least $9$ times out of $10$?
+:::
+Con $6$ giri l'oggetto si trova intatto nel $66\%$ dei casi, con $24$ nel $90\%$, con $60$ nel $96\%$. Più numerose sono le occasioni di toccarlo, meno spesso accade.
+@ With $6$ rounds the object is found intact in $66\%$ of cases, with $24$ in $90\%$, with $60$ in $96\%$. The more numerous the chances of touching it, the less often it happens.
+
+# formalismo
+**Un fotone, un giro.** Tutto sta in una tabella.
+@ **One photon, one round.** Everything fits in a table.
+= | | ⟦scoppio¦explosion⟧ | $A$ | $B$ |
+= |---|---|---|---|
+= | ⟦difettoso¦faulty⟧ | $0$ | $1$ | $0$ |
+= | ⟦buono¦good⟧ | $\tfrac12$ | $\tfrac14$ | $\tfrac14$ |
+Quando scatta $A$ il detonatore è intero e la questione è aperta: si manda un altro fotone. Alla lunga un detonatore buono viene trovato una volta su tre e scoppia le altre due.
+@ When $A$ clicks the detonator is whole and the question is open: another photon is sent. In the long run a good detonator is found one time in three and explodes the other two.
+**Molti giri.** Il fotone parte tutto dal lato libero, lo stato $\ket0$. A ogni giro uno specchio lo sposta di un angolo $\tfrac{90°}n$ verso il lato dell'oggetto, $\ket1$.
+@ **Many rounds.** The photon starts entirely on the free side, the state $\ket0$. At each round a mirror moves it by an angle $\tfrac{90°}n$ towards the side of the object, $\ket1$.
+::: lettura Un passo avanti, e di nuovo al via ¦ One step forward, and back to the start
+{{fig:giricherimandanoindietro}}
+---
+$$P_{\text{⟦intatto¦intact⟧}}=\Bigl(\parte{v}{\cos^2\parte{r}{\tfrac{90°}n}}\Bigr)^n,\qquad \parte{o}{\sin^2\tfrac{90°}n}\ \text{⟦per giro¦per round⟧}$$
+[r] $\tfrac{90°}n$ : la rotazione di un giro, piccola se $n$ è grande
+@ the rotation of one round, small if $n$ is large
+[o] ⟦verso l'oggetto¦towards the object⟧ : la componente che rischia di farlo scoppiare
+@ the component that risks making it explode
+[v] ⟦lo stato¦the state⟧ : se l'oggetto tace, il fotone è di nuovo tutto dal lato libero, e la rotazione è perduta
+@ if the object is silent, the photon is again entirely on the free side, and the rotation is lost
+:::
+Senza oggetto le rotazioni si sommano: dopo $n$ giri il fotone è passato dall'altra parte. Con l'oggetto ogni giro ricomincia da capo, e alla fine il fotone è ancora al suo posto. Basta guardare da che lato esce.
+@ With no object the rotations add up: after $n$ rounds the photon has moved to the other side. With the object every round starts afresh, and in the end the photon is still in its place. It is enough to see on which side it comes out.
+::: legge Interrogare spesso, disturbare poco ¦ Question often, disturb little
+Con $n$ giri l'oggetto viene trovato intatto con probabilità almeno $1-\tfrac{\pi^2}{4n}$. Il rischio diventa piccolo quanto si vuole.
+@ With $n$ rounds the object is found intact with probability at least $1-\tfrac{\pi^2}{4n}$. The risk becomes as small as desired.
+:::
+**Cancellare una traccia.** Torniamo alle due strade con due segni perpendicolari $\ket{m_0}$ e $\ket{m_1}$: niente frange. Si può misurare il segno in due modi.
+@ **Erasing a trace.** Let us go back to the two paths with two perpendicular marks $\ket{m_0}$ and $\ket{m_1}$: no fringes. The mark can be measured in two ways.
+- **Leggerlo.** La risposta è $m_0$ o $m_1$, e dice la strada.
+@ **Reading it.** The answer is $m_0$ or $m_1$, and it tells the path.
+- **Cancellarlo.** Si misura lungo i due assi intermedi, $\tfrac{\ket{m_0}\pm\ket{m_1}}{\sqrt2}$. La risposta è «più» o «meno», e la strada resta ignota per sempre.
+@ **Erasing it.** We measure along the two intermediate axes, $\tfrac{\ket{m_0}\pm\ket{m_1}}{\sqrt2}$. The answer is “plus” or “minus”, and the path stays unknown for ever.
+Nel secondo caso, fra i fotoni che hanno dato «più» le frange ricompaiono, $\tfrac{1+\cos\varphi}2$. Fra quelli che hanno dato «meno» ci sono le frange opposte, $\tfrac{1-\cos\varphi}2$. Insieme fanno $\tfrac12$ ovunque, come prima della cancellazione. Si parla di **gomma quantistica**.
+@ In the second case, among the photons that gave “plus” the fringes reappear, $\tfrac{1+\cos\varphi}2$. Among those that gave “minus” there are the opposite fringes, $\tfrac{1-\cos\varphi}2$. Together they make $\tfrac12$ everywhere, as before the erasure. This is called a **quantum eraser**.
+**Quanto può essere grande ciò che interferisce?** Nessuna formula pone un limite. Elettroni, neutroni, atomi; nel $1999$ molecole di sessanta atomi di carbonio; nel $2019$ molecole di duemila atomi, pesanti $25\,000$ volte un atomo di idrogeno; nel $2026$ grani di sodio oltre i $170\,000$. Ogni volta la difficoltà è la stessa: impedire che gas, calore e luce portino via una traccia della strada.
+@ **How large can something be and still interfere?** No formula sets a limit. Electrons, neutrons, atoms; in $1999$ molecules of sixty carbon atoms; in $2019$ molecules of two thousand atoms, weighing $25\,000$ times a hydrogen atom; in $2026$ grains of sodium beyond $170\,000$. Each time the difficulty is the same: preventing gas, heat and light from carrying away a trace of the path.
+::: approfondimento Da un gioco a uno strumento ¦ From a game to an instrument
+Nel $1995$ un gruppo di Innsbruck realizzò la prima versione con singoli fotoni, e nel $1999$ la versione a più giri arrivò al $73\%$ di oggetti trovati senza assorbire luce. L'idea interessa chi osserva campioni che la radiazione rovina, come le cellule sotto un microscopio elettronico. In un calcolatore quantistico lo stesso effetto, chiamato **Zeno quantistico**, serve a tenere fermo uno stato interrogandolo spesso.
+@ In $1995$ a group in Innsbruck realized the first version with single photons, and in $1999$ the version with several rounds reached $73\%$ of objects found without absorbing light. The idea interests those who observe samples that radiation spoils, such as cells under an electron microscope. In a quantum computer the same effect, called the **quantum Zeno effect**, serves to hold a state still by questioning it often.
+:::
+
+# dimostrazione
+**Una volta su tre.** Un detonatore buono, a ogni fotone, viene trovato con probabilità $\tfrac14$, scoppia con $\tfrac12$, e con $\tfrac14$ si ricomincia. La probabilità $p$ di trovarlo prima o poi soddisfa $p=\tfrac14+\tfrac14p$, quindi $p=\tfrac13$. $\square$
+@ **One time in three.** A good detonator, at each photon, is found with probability $\tfrac14$, explodes with $\tfrac12$, and with $\tfrac14$ we start again. The probability $p$ of finding it sooner or later satisfies $p=\tfrac14+\tfrac14p$, so $p=\tfrac13$. $\square$
+**Il limite con molti giri.** A ogni giro il rischio è $\sin^2\tfrac\pi{2n}\le\tfrac{\pi^2}{4n^2}$, perché il seno di un angolo è minore dell'angolo. In $n$ giri il rischio totale è al più la somma dei rischi, $n\cdot\tfrac{\pi^2}{4n^2}=\tfrac{\pi^2}{4n}$. $\square$
+@ **The limit with many rounds.** At each round the risk is $\sin^2\tfrac\pi{2n}\le\tfrac{\pi^2}{4n^2}$, because the sine of an angle is smaller than the angle. In $n$ rounds the total risk is at most the sum of the risks, $n\cdot\tfrac{\pi^2}{4n^2}=\tfrac{\pi^2}{4n}$. $\square$
+**La gomma.** Lo stato all'uscita $A$ è il vettore $\tfrac12(\ket{m_0}+e^{i\varphi}\ket{m_1})$. La sua componente lungo $\tfrac{\ket{m_0}\pm\ket{m_1}}{\sqrt2}$ vale $\tfrac1{2\sqrt2}(1\pm e^{i\varphi})$, con quadrato $\tfrac{1\pm\cos\varphi}4$. Le due risposte sono ugualmente probabili, quindi fra i «più» la quota di $A$ è $\tfrac{1+\cos\varphi}2$ e fra i «meno» $\tfrac{1-\cos\varphi}2$. La media dei due gruppi è $\tfrac12$: chi guarda solo l'uscita non può sapere se la gomma è stata usata. $\square$
+@ **The eraser.** The state at exit $A$ is the vector $\tfrac12(\ket{m_0}+e^{i\varphi}\ket{m_1})$. Its component along $\tfrac{\ket{m_0}\pm\ket{m_1}}{\sqrt2}$ is $\tfrac1{2\sqrt2}(1\pm e^{i\varphi})$, with square $\tfrac{1\pm\cos\varphi}4$. The two answers are equally probable, so among the “plus” the share of $A$ is $\tfrac{1+\cos\varphi}2$ and among the “minus” $\tfrac{1-\cos\varphi}2$. The average of the two groups is $\tfrac12$: whoever looks only at the exit cannot know whether the eraser was used. $\square$
+
+# esempi
+::: esempio Sessanta detonatori buoni ¦ Sixty good detonators
+Si provano $60$ detonatori buoni con un interferometro equilibrato, un fotone ciascuno. Quanti ne restano di sicuramente buoni? E insistendo sugli incerti? E con la versione a $20$ giri?
+@ $60$ good detonators are tested with a balanced interferometer, one photon each. How many remain certainly good? And insisting on the uncertain ones? And with the version with $20$ rounds?
+**Un fotone.** $30$ scoppiano, $15$ sono riconosciuti, $15$ restano incerti.
+@ **One photon.** $30$ explode, $15$ are recognized, $15$ stay uncertain.
+**Insistendo.** Se ne salvano in media $60\cdot\tfrac13=20$.
+@ **Insisting.** On average $60\cdot\tfrac13=20$ are saved.
+**Venti giri.** $\left(\cos^24{,}5°\right)^{20}\approx0{,}884$: se ne salvano $53$.
+@ **Twenty rounds.** $\left(\cos^24.5°\right)^{20}\approx0.884$: $53$ are saved.
+:::
+::: esempio La lunghezza d'onda di una molecola ¦ The wavelength of a molecule
+Una molecola pesa $25\,000$ unità atomiche, cioè $4{,}15\cdot10^{-23}$ chili, e vola a $300$ metri al secondo. Quanto vale $\lambda$? Che distanza hanno le frange dietro un reticolo di passo $266$ nanometri, a un metro?
+@ A molecule weighs $25\,000$ atomic units, that is $4.15\cdot10^{-23}$ kilograms, and flies at $300$ metres a second. What is $\lambda$? How far apart are the fringes behind a grating of pitch $266$ nanometres, at one metre?
+**L'onda.** $\lambda=\tfrac{6{,}63\cdot10^{-34}}{4{,}15\cdot10^{-23}\cdot300}\approx 5{,}3\cdot10^{-14}$ metri: centomila volte meno del diametro della molecola.
+@ **The wave.** $\lambda=\tfrac{6.63\cdot10^{-34}}{4.15\cdot10^{-23}\cdot300}\approx 5.3\cdot10^{-14}$ metres: a hundred thousand times less than the diameter of the molecule.
+**Le frange.** $s=\tfrac{\lambda L}d=\tfrac{5{,}3\cdot10^{-14}\cdot1}{266\cdot10^{-9}}\approx 2\cdot10^{-7}$ metri, due decimi di micrometro.
+@ **The fringes.** $s=\tfrac{\lambda L}d=\tfrac{5.3\cdot10^{-14}\cdot1}{266\cdot10^{-9}}\approx 2\cdot10^{-7}$ metres, two tenths of a micrometre.
+**La lettura.** Si vedono, con reticoli e vibrazioni controllati al nanometro. Per dieci volte la massa servono dieci volte più precisione, o molecole dieci volte più lente.
+@ **The reading.** They can be seen, with gratings and vibrations controlled to the nanometre. For ten times the mass one needs ten times the precision, or molecules ten times slower.
+:::
+::: esempio Lo scatto di $A$ ¦ The click of $A$
+Metà dei detonatori del magazzino è difettosa. Se ne prova uno con un fotone e scatta $A$. Con quale probabilità è buono?
+@ Half of the detonators in the warehouse are faulty. One is tested with a photon and $A$ clicks. With what probability is it good?
+**Il conto.** Con Bayes: $\tfrac{\frac12\cdot\frac14}{\frac12\cdot\frac14+\frac12\cdot1}=\tfrac{1/8}{5/8}=\tfrac15$.
+@ **The sum.** With Bayes: $\tfrac{\frac12\cdot\frac14}{\frac12\cdot\frac14+\frac12\cdot1}=\tfrac{1/8}{5/8}=\tfrac15$.
+**La lettura.** Dal $50\%$ si scende al $20\%$: anche il contatore che «non dice nulla» sposta un poco il giudizio. Dopo due scatti di $A$ si scende a $\tfrac1{17}$.
+@ **The reading.** From $50\%$ we go down to $20\%$: even the counter that “says nothing” shifts the judgement a little. After two clicks of $A$ we go down to $\tfrac1{17}$.
+:::
+```python La gomma, contando i fotoni ¦ The eraser, counting the photons
+from cmath import exp, pi
+from random import Random
+
+def ⟦prova¦run⟧(⟦fase¦phase⟧, ⟦quanti¦how_many⟧, r):
+    # ⟦chiave: uscita e risposta della gomma¦key: exit and answer of the eraser⟧
+    ⟦quote¦shares⟧ = {}
+    for ⟦uscita¦exit_⟧, s in (("A", 1), ("B", -1)):
+        for ⟦gomma¦eraser⟧, g in (("+", 1), ("-", -1)):
+            ⟦quote¦shares⟧[⟦uscita¦exit_⟧ + ⟦gomma¦eraser⟧] = abs(1 + s * g * exp(1j * ⟦fase¦phase⟧)) ** 2 / 8
+    ⟦esiti¦outcomes⟧ = r.choices(list(⟦quote¦shares⟧), list(⟦quote¦shares⟧.values()), k=⟦quanti¦how_many⟧)
+    return {k: ⟦esiti¦outcomes⟧.count(k) for k in ⟦quote¦shares⟧}
+
+r = Random(6)
+print("⟦fase   A su tutti   A fra i +   A fra i -¦phase   A of all   A among +   A among -⟧")
+for ⟦gradi¦degrees⟧ in (0, 60, 120, 180):
+    c = ⟦prova¦run⟧(⟦gradi¦degrees⟧ * pi / 180, 10000, r)
+    ⟦tutti¦total⟧ = (c["A+"] + c["A-"]) / 10000
+    ⟦piu¦plus⟧ = c["A+"] / (c["A+"] + c["B+"])
+    ⟦meno¦minus⟧ = c["A-"] / (c["A-"] + c["B-"])
+    print(f"{⟦gradi¦degrees⟧:4} {⟦tutti¦total⟧:11.3f} {⟦piu¦plus⟧:11.3f} {⟦meno¦minus⟧:11.3f}")
+>>> uscita
+⟦fase   A su tutti   A fra i +   A fra i -¦phase   A of all   A among +   A among -⟧
+   0       0.504       1.000       0.000
+  60       0.501       0.752       0.257
+ 120       0.498       0.249       0.747
+ 180       0.508       0.000       1.000
+```
+La prima colonna resta attorno a un mezzo per qualunque fase: nessuna frangia. Dividendo gli stessi fotoni secondo la risposta della gomma, ne compaiono due serie, una il rovescio dell'altra.
+@ The first column stays around one half for any phase: no fringes. Dividing the same photons according to the answer of the eraser, two series appear, one the reverse of the other.
+
+# errori
+::: errore Nessun fotone assorbito, nessuna interazione ¦ No photon absorbed, no interaction
+Il detonatore buono ha un effetto anche quando tace: senza di lui le ampiezze sarebbero diverse. Il nome «misura senza interazione» descrive il risultato, cioè un oggetto intatto. Un apparato in cui l'oggetto non può influire su nulla darebbe sempre la stessa uscita.
+@ A good detonator has an effect even when it is silent: without it the amplitudes would be different. The name “interaction-free measurement” describes the result, that is an intact object. An apparatus in which the object cannot affect anything would always give the same exit.
+:::
+::: errore La gomma cambia il passato ¦ The eraser changes the past
+Si può cancellare la traccia dopo che il fotone è già arrivato, e sembra che la scelta agisca all'indietro. Il totale degli arrivi, però, è sempre lo stesso. La gomma dà un'etichetta a ogni arrivo già avvenuto, e le frange si vedono soltanto dopo aver confrontato i due elenchi.
+@ The trace can be erased after the photon has already arrived, and the choice seems to act backwards. The total of the arrivals, however, is always the same. The eraser gives a label to each arrival that has already happened, and the fringes are seen only after comparing the two lists.
+:::
+::: errore Il mondo grande segue altre leggi ¦ The large world follows other laws
+Finora ogni esperimento con oggetti più grandi ha dato ragione alle stesse regole. Una sedia non fa frange perché la sua lunghezza d'onda è minuscola e perché l'ambiente ne registra la posizione in ogni istante. Se esista una soglia vera, è una domanda che questi esperimenti stanno mettendo alla prova.
+@ So far every experiment with larger objects has agreed with the same rules. A chair makes no fringes because its wavelength is tiny and because the environment records its position at every instant. Whether a true threshold exists is a question that these experiments are putting to the test.
+:::
+
+# esercizi
+::: esercizio Quattro giri ¦ Four rounds [base]
+Con $n=4$ di quanto ruota il fotone a ogni giro? Con quale probabilità supera un giro senza scoppio, e con quale tutti e quattro? E senza oggetto dove esce?
+@ With $n=4$ by how much does the photon turn at each round? With what probability does it pass one round without explosion, and with what probability all four? And with no object where does it come out?
+>>> soluzione
+**Un giro.** $\tfrac{90°}4=22{,}5°$ e $\cos^222{,}5°\approx 0{,}854$.
+@ **One round.** $\tfrac{90°}4=22.5°$ and $\cos^222.5°\approx 0.854$.
+---
+**Quattro giri.** $0{,}854^4\approx 0{,}53$: meglio del $25\%$ e del $33\%$ di prima.
+@ **Four rounds.** $0.854^4\approx 0.53$: better than the previous $25\%$ and $33\%$.
+---
+**Senza oggetto** le rotazioni si sommano, $4\cdot22{,}5°=90°$: esce sempre dal lato opposto.
+@ **With no object** the rotations add up, $4\cdot22.5°=90°$: it always comes out on the opposite side.
+:::
+::: esercizio Frange e antifrange ¦ Fringes and antifringes [base]
+Con due segni perpendicolari e la gomma, a fase $60°$ arrivano $1000$ fotoni. Quanti ci si aspetta in $A$ fra i «più», quanti fra i «meno», quanti in tutto?
+@ With two perpendicular marks and the eraser, at phase $60°$ $1000$ photons arrive. How many are expected at $A$ among the “plus”, how many among the “minus”, how many in all?
+>>> soluzione
+**I gruppi.** «Più» e «meno» sono circa $500$ ciascuno.
+@ **The groups.** “Plus” and “minus” are about $500$ each.
+---
+**In $A$.** $500\cdot0{,}75=375$ e $500\cdot0{,}25=125$, in tutto $500$, la metà.
+@ **At $A$.** $500\cdot0.75=375$ and $500\cdot0.25=125$, in all $500$, half.
+:::
+::: esercizio Quanti giri per stare tranquilli? ¦ How many rounds to feel safe? [medio]
+Usa la stima $\tfrac{\pi^2}{4n}$ per trovare quanti giri bastano ad avere un rischio sotto l'$1\%$. Se a ogni giro lo $0{,}1\%$ dei fotoni si perde per i difetti degli specchi, quanti fotoni arrivano in fondo? Che cosa consiglia questo sul numero di giri?
+@ Use the estimate $\tfrac{\pi^2}{4n}$ to find how many rounds are enough to have a risk below $1\%$. If at each round $0.1\%$ of the photons is lost to defects of the mirrors, how many photons reach the end? What does this suggest about the number of rounds?
+>>> soluzione
+**I giri.** $\tfrac{\pi^2}{4n}<0{,}01$ dà $n>\tfrac{\pi^2}{0{,}04}\approx247$.
+@ **The rounds.** $\tfrac{\pi^2}{4n}<0.01$ gives $n>\tfrac{\pi^2}{0.04}\approx247$.
+---
+**Le perdite.** $0{,}999^{247}\approx 0{,}78$: più di un fotone su cinque sparisce.
+@ **The losses.** $0.999^{247}\approx 0.78$: more than one photon in five disappears.
+---
+**Il consiglio.** Oltre un certo numero i giri in più costano più di quanto rendono. Il massimo cercato è un compromesso.
+@ **The advice.** Beyond a certain number extra rounds cost more than they yield. The optimum is a compromise.
+:::
+::: esercizio Sessanta atomi di carbonio ¦ Sixty carbon atoms [medio]
+Una molecola di $60$ atomi di carbonio pesa $720$ unità, $1{,}2\cdot10^{-24}$ chili, e vola a $220$ metri al secondo. Quanto vale la lunghezza d'onda? Quante volte sta nel diametro della molecola, $0{,}7$ nanometri? A quale angolo cade la prima frangia dietro un reticolo di passo $100$ nanometri?
+@ A molecule of $60$ carbon atoms weighs $720$ units, $1.2\cdot10^{-24}$ kilograms, and flies at $220$ metres a second. What is the wavelength? How many times does it fit into the diameter of the molecule, $0.7$ nanometres? At what angle does the first fringe fall behind a grating of pitch $100$ nanometres?
+>>> soluzione
+**L'onda.** $\tfrac{6{,}63\cdot10^{-34}}{1{,}2\cdot10^{-24}\cdot220}\approx 2{,}5\cdot10^{-12}$ metri, $2{,}5$ picometri.
+@ **The wave.** $\tfrac{6.63\cdot10^{-34}}{1.2\cdot10^{-24}\cdot220}\approx 2.5\cdot10^{-12}$ metres, $2.5$ picometres.
+---
+**Il confronto.** $\tfrac{700}{2{,}5}=280$ volte.
+@ **The comparison.** $\tfrac{700}{2.5}=280$ times.
+---
+**L'angolo.** $\tfrac{2{,}5\cdot10^{-12}}{10^{-7}}=2{,}5\cdot10^{-5}$ radianti: due centesimi e mezzo di millimetro dopo un metro.
+@ **The angle.** $\tfrac{2.5\cdot10^{-12}}{10^{-7}}=2.5\cdot10^{-5}$ radians: two and a half hundredths of a millimetre after one metre.
+:::
+::: esercizio Specchi sbilanciati ¦ Unbalanced mirrors [avanzato]
+Il primo specchio manda verso il detonatore solo una quota $R$ dei fotoni, e il secondo è scelto in modo che $B$ taccia quando il detonatore è difettoso: chi arriva dalla strada libera esce in $B$ con probabilità $R$. Calcola le probabilità di scoppio e di trovarlo con un fotone. Quale quota di detonatori buoni si salva, insistendo? Quanto può valere al massimo?
+@ The first mirror sends only a share $R$ of the photons towards the detonator, and the second is chosen so that $B$ is silent when the detonator is faulty: whoever arrives from the free path comes out at $B$ with probability $R$. Compute the probabilities of explosion and of finding it with one photon. What share of good detonators is saved, by insisting? How large can it be at most?
+>>> soluzione
+**Un fotone.** Scoppio $R$; trovato $(1-R)R$.
+@ **One photon.** Explosion $R$; found $(1-R)R$.
+---
+**Insistendo** contano solo i casi decisivi: $\tfrac{(1-R)R}{(1-R)R+R}=\tfrac{1-R}{2-R}$.
+@ **By insisting** only the decisive cases count: $\tfrac{(1-R)R}{(1-R)R+R}=\tfrac{1-R}{2-R}$.
+---
+**Il massimo.** Per $R=\tfrac12$ si ritrova $\tfrac13$. Per $R$ vicino a zero tende a $\tfrac12$, usando moltissimi fotoni. Per superare la metà serve la versione a più giri.
+@ **The maximum.** For $R=\tfrac12$ we find $\tfrac13$ again. For $R$ close to zero it tends to $\tfrac12$, using a great many photons. To go beyond one half the version with several rounds is needed.
+:::
+
+# domande
+::: domanda Che cosa prova lo scatto di $B$? ¦ What does the click of $B$ prove?
+In un interferometro equilibrato con un detonatore su una strada scatta $B$. Che cosa si può concludere?
+@ In a balanced interferometer with a detonator on one path $B$ clicks. What can be concluded?
+(x) Che il detonatore è buono, e intero. | Con uno difettoso verso $B$ le ampiezze si annullano.
+@ That the detonator is good, and whole. | With a faulty one the amplitudes towards $B$ cancel out.
+( ) Che il detonatore è probabilmente difettoso. | Con uno difettoso $B$ non scatta mai.
+@ That the detonator is probably faulty. | With a faulty one $B$ never clicks.
+( ) Che il fotone ha sfiorato il detonatore. | Se lo avesse toccato, il detonatore sarebbe scoppiato.
+@ That the photon grazed the detonator. | Had it touched it, the detonator would have exploded.
+:::
+::: domanda Due elenchi separati ¦ Two separate lists
+Il fotone è già arrivato e il suo segno viaggia verso un laboratorio lontano, dove si sceglie se leggerlo o cancellarlo. Chi ha l'elenco degli arrivi può scoprire, da solo, la scelta?
+@ The photon has already arrived and its mark is travelling to a distant laboratory, where someone chooses whether to read it or to erase it. Can the holder of the list of arrivals discover the choice, alone?
+( ) Sì, se ricompaiono le frange. | Nell'elenco completo non ricompaiono mai.
+@ Yes, if the fringes reappear. | In the complete list they never reappear.
+(x) No: le frange compaiono solo mettendo insieme i due elenchi. | Da solo l'elenco è identico nei due casi.
+@ No: the fringes appear only by putting the two lists together. | Alone the list is identical in the two cases.
+( ) Sì, ma solo con molti fotoni. | Il numero non cambia la media dei due gruppi.
+@ Yes, but only with many photons. | The number does not change the average of the two groups.
+:::
+::: domanda Perché più giri è più sicuro ¦ Why more rounds are safer
+Raddoppiando i giri si raddoppiano anche le occasioni di toccare l'oggetto. Perché il rischio totale cala?
+@ Doubling the rounds also doubles the chances of touching the object. Why does the total risk fall?
+( ) Perché il fotone perde energia. | L'energia del fotone resta la stessa.
+@ Because the photon loses energy. | The energy of the photon stays the same.
+( ) Perché l'oggetto si abitua. | L'oggetto è uguale a ogni giro.
+@ Because the object gets used to it. | The object is the same at every round.
+(x) Perché il rischio di ogni giro diventa quattro volte più piccolo. | Va con il quadrato dell'angolo, che si dimezza.
+@ Because the risk of each round becomes four times smaller. | It goes with the square of the angle, which is halved.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un'uscita muta che si accende rivela un oggetto anche quando nessun fotone lo ha toccato.
+@ A silent exit that lights up reveals an object even when no photon has touched it.
+- Con un interferometro equilibrato si salva un detonatore su tre; con molti giri il rischio scende sotto qualunque valore.
+@ With a balanced interferometer one detonator in three is saved; with many rounds the risk falls below any value.
+- Interrogare spesso uno stato che cambia piano lo tiene fermo: è l'effetto Zeno.
+@ Questioning often a state that changes slowly holds it still: this is the Zeno effect.
+- Cancellare una traccia fa ritrovare le frange solo dividendo i fotoni in due gruppi.
+@ Erasing a trace brings the fringes back only by dividing the photons into two groups.
+- Finora nessuna dimensione ha fermato l'interferenza; la ferma l'ambiente.
+@ So far no size has stopped interference; the environment stops it.
+:::
+**Prima di questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+@ **Before this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**Dopo questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1).
+@ **After this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1).
+**Per approfondire**: A. Elitzur, L. Vaidman, «Quantum mechanical interaction-free measurements», 1993; P. Kwiat e altri, «High-efficiency quantum interrogation measurements via the quantum Zeno effect», 1999; Y. Fein e altri, «Quantum superposition of molecules beyond 25 kDa», 2019.
+@ **Further reading**: A. Elitzur, L. Vaidman, “Quantum mechanical interaction-free measurements”, 1993; P. Kwiat and others, “High-efficiency quantum interrogation measurements via the quantum Zeno effect”, 1999; Y. Fein and others, “Quantum superposition of molecules beyond 25 kDa”, 2019.

@@ -1,0 +1,284 @@
+unit: doppia-fenditura-e-ampiezze-3
+titolo: Due specchi e un fotone ¦ Two mirrors and a photon
+sottotitolo: Gli interferometri, e il prezzo di sapere la strada ¦ Interferometers, and the price of knowing the path
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il contatore che non scatta mai ¦ The counter that never clicks
+Un fotone alla volta entra in una scatola con due specchi semiriflettenti, due specchi normali e due contatori. Il contatore $B$ tace da ore: scatta sempre $A$. Allora metti una mano su una delle due strade. Metà dei fotoni si ferma sulla mano, com'è ovvio. E $B$ comincia a scattare. Come può un ostacolo far arrivare luce dove prima non arrivava?
+@ One photon at a time enters a box with two half-silvered mirrors, two ordinary mirrors and two counters. Counter $B$ has been silent for hours: it is always $A$ that clicks. Then you put a hand on one of the two paths. Half of the photons stop on the hand, as is obvious. And $B$ starts clicking. How can an obstacle make light arrive where none arrived before?
+:::
+Le due fenditure sono belle da vedere, ma scomode: strade infinite, uno schermo intero, frange da contare. Un **interferometro** riduce tutto all'osso. Due strade, due finali, una fase da regolare. È il modo migliore di vedere all'opera le tre regole, ed è lo strumento con cui si misurano le distanze più piccole mai misurate.
+@ The two slits are beautiful to look at and awkward to use: infinitely many paths, a whole screen, fringes to count. An **interferometer** strips everything to the bone. Two paths, two endings, one phase to adjust. It is the best way to see the three rules at work, and it is the instrument with which the smallest distances ever measured are measured.
+
+# idea
+::: idea Un bivio e una riunione ¦ A fork and a reunion
+Il primo specchio semiriflettente è un bivio: il fotone va dritto o viene riflesso, metà e metà. Il secondo è una riunione: lì le due strade si incontrano, e da lì partono due uscite. Verso ogni uscita vanno due frecce, una per strada. Verso $A$ sono allineate, verso $B$ sono opposte. Chi cancella una strada cancella una freccia per uscita, e quella rimasta verso $B$ non ha più nulla che la annulli.
+@ The first half-silvered mirror is a fork: the photon goes straight on or is reflected, half and half. The second is a reunion: there the two paths meet, and from there two exits leave. Towards each exit go two arrows, one per path. Towards $A$ they are aligned, towards $B$ they are opposite. Whoever removes a path removes one arrow per exit, and the one left towards $B$ no longer has anything to cancel it.
+:::
+Il silenzio di $B$ era un equilibrio fra due contributi. L'ostacolo lo rompe.
+@ The silence of $B$ was a balance between two contributions. The obstacle breaks it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- A un bivio stradale ogni auto prende una via. Qui, finché nulla registra la scelta, vanno considerate entrambe.
+@ At a road fork every car takes one way. Here, as long as nothing records the choice, both must be considered.
+- Due strade possono riunirsi in tanti modi. Uno specchio semiriflettente ha un vincolo: se verso un'uscita le frecce si sommano, verso l'altra devono annullarsi, altrimenti le probabilità supererebbero il cento per cento.
+@ Two roads can merge in many ways. A half-silvered mirror has a constraint: if towards one exit the arrows add up, towards the other they must cancel, or else the probabilities would exceed one hundred per cent.
+
+# esperimento
+Un vetrino sulla strada bassa aggiunge una fase, regolabile con il cursore. Con fase zero tutti i fotoni escono in $A$.
+@ A glass plate on the lower path adds a phase, adjustable with the slider. With zero phase all the photons come out at $A$.
+::: previsione La mano sulla strada bassa ¦ A hand on the lower path
+Con fase zero si chiude la strada bassa e si mandano $1000$ fotoni. Quanti ne conterà in media $B$?
+@ With zero phase the lower path is closed and $1000$ photons are sent. How many will $B$ count on average?
+= ( ) $0$
+= ( ) $500$
+= (x) $250$
+= ( ) $1000$
+>>> esito
+Circa $500$ si fermano sull'ostacolo. Gli altri percorrono la strada alta, e al secondo specchio si dividono a metà fra $A$ e $B$. Da quel momento la fase del vetrino è indifferente: per interferire servono due strade.
+@ About $500$ stop on the obstacle. The others take the upper path, and at the second mirror they split evenly between $A$ and $B$. From that moment the phase of the plate no longer matters: two paths are needed to interfere.
+:::
+::: laboratorio fenditure
+{"vista":"interferometro","fase":0}
+---
+Muovi la fase di un giro intero: per quale valore tace $A$? Poi chiudi una strada e muovi ancora la fase. Che cosa è cambiato nelle due curve?
+@ Move the phase through a full turn: for what value does $A$ fall silent? Then close one path and move the phase again. What has changed in the two curves?
+:::
+Fra $0°$ e $180°$ la luce passa con continuità da un'uscita all'altra. A $180°$ corrisponde mezza lunghezza d'onda di strada in più, circa trecento nanometri con luce rossa: un interferometro trasforma uno spostamento di quella misura in un segnale che si vede a occhio nudo.
+@ Between $0°$ and $180°$ the light moves continuously from one exit to the other. $180°$ corresponds to half a wavelength of extra path, about three hundred nanometres with red light: an interferometer turns a displacement of that size into a signal that can be seen with the naked eye.
+
+# formalismo
+La strada è un qubit: $\ket0$ quella alta, $\ket1$ quella bassa. Ogni specchio semiriflettente agisce come la porta $H$, il vetrino come una porta che moltiplica $\ket1$ per $e^{i\varphi}$.
+@ The path is a qubit: $\ket0$ the upper one, $\ket1$ the lower one. Each half-silvered mirror acts as the gate $H$, the plate as a gate that multiplies $\ket1$ by $e^{i\varphi}$.
+::: lettura L'interferometro, pezzo per pezzo ¦ The interferometer, piece by piece
+{{fig:interferometroaduestrade}}
+---
+$$\parte{u}{P_A}=\Bigl|\parte{a}{\tfrac12}+\parte{b}{\tfrac12}\,e^{i\parte{f}{\varphi}}\Bigr|^2=\frac{1+\cos\parte{f}{\varphi}}2,\qquad \parte{u}{P_B}=\Bigl|\parte{a}{\tfrac12}-\parte{b}{\tfrac12}\,e^{i\parte{f}{\varphi}}\Bigr|^2=\frac{1-\cos\parte{f}{\varphi}}2$$
+[h] ⟦specchi a metà¦half mirrors⟧ : ognuno vale $\tfrac1{\sqrt2}$ per ogni strada, con un segno meno su una sola delle quattro combinazioni
+@ each counts $\tfrac1{\sqrt2}$ for every path, with a minus sign on just one of the four combinations
+[a] ⟦strada alta¦upper path⟧ : due specchi a metà, quindi $\tfrac1{\sqrt2}\cdot\tfrac1{\sqrt2}=\tfrac12$
+@ two half mirrors, so $\tfrac1{\sqrt2}\cdot\tfrac1{\sqrt2}=\tfrac12$
+[b] ⟦strada bassa¦lower path⟧ : lo stesso valore, girato dalla fase
+@ the same value, turned by the phase
+[f] $\varphi$ : la fase in più: $2\pi$ per ogni lunghezza d'onda di differenza
+@ the extra phase: $2\pi$ for each wavelength of difference
+[u] $P_A,\,P_B$ : le due uscite, che insieme fanno sempre $1$
+@ the two exits, which together always make $1$
+:::
+::: metodo Prevedere un interferometro ¦ Predicting an interferometer
+1. Elenca le strade dalla sorgente a ogni uscita.
+@ List the paths from the source to each exit.
+2. Per ogni strada moltiplica le ampiezze degli specchi e la fase accumulata.
+@ For each path multiply the amplitudes of the mirrors and the accumulated phase.
+3. Chiediti se qualcosa registra la strada. Se no, somma le ampiezze ed eleva al quadrato. Se sì, somma i quadrati.
+@ Ask yourself whether anything records the path. If not, add the amplitudes and square. If so, add the squares.
+4. Controlla che le uscite, più ciò che si è fermato per via, facciano $1$.
+@ Check that the exits, plus whatever stopped on the way, make $1$.
+:::
+**Una traccia parziale.** Mettiamo sulla strada bassa un filtro che ruota la polarizzazione del fotone di un angolo $\vartheta$. Chi misurasse la polarizzazione in uscita potrebbe indovinare la strada, tanto meglio quanto più $\vartheta$ è vicino a $90°$. Lo stato completo è $\tfrac1{\sqrt2}\bigl(\ket0\ket{m_0}+e^{i\varphi}\ket1\ket{m_1}\bigr)$, dove $\ket{m_0}$ e $\ket{m_1}$ sono i due segni lasciati dalle strade.
+@ **A partial trace.** Let us put on the lower path a filter that rotates the polarization of the photon by an angle $\vartheta$. Whoever measured the polarization at the exit could guess the path, the better the closer $\vartheta$ is to $90°$. The complete state is $\tfrac1{\sqrt2}\bigl(\ket0\ket{m_0}+e^{i\varphi}\ket1\ket{m_1}\bigr)$, where $\ket{m_0}$ and $\ket{m_1}$ are the two marks left by the paths.
+::: legge Il prezzo di sapere ¦ The price of knowing
+Chiamiamo $V$ la **nitidezza**, cioè l'ampiezza dell'oscillazione: $P_A=\tfrac{1+V\cos\varphi}2$. Chiamiamo $K$ la **conoscenza della strada**: chi guarda il segno nel modo migliore indovina la strada con probabilità $\tfrac{1+K}2$. Allora
+@ Let $V$ be the **sharpness**, that is the size of the oscillation: $P_A=\tfrac{1+V\cos\varphi}2$. Let $K$ be the **knowledge of the path**: whoever looks at the mark in the best way guesses the path with probability $\tfrac{1+K}2$. Then
+= $$V=|\braket{m_0}{m_1}|,\qquad V^2+K^2=1.$$
+:::
+Con due segni uguali $V=1$ e $K=0$; con due segni perpendicolari $V=0$ e $K=1$. In mezzo si può avere un po' di tutti e due: con $K=0{,}6$ le frange conservano nitidezza $0{,}8$. Se il segno è rovinato dal disturbo dell'ambiente si perde da entrambe le parti, e la somma dei quadrati scende sotto $1$.
+@ With two equal marks $V=1$ and $K=0$; with two perpendicular marks $V=0$ and $K=1$. In between one can have a little of both: with $K=0.6$ the fringes keep a sharpness of $0.8$. If the mark is spoiled by disturbance from the environment something is lost on both sides, and the sum of the squares falls below $1$.
+::: approfondimento Un fotone è davvero uno solo? ¦ Is one photon really alone?
+Un raggio molto debole contiene in media meno di un fotone, ma ogni tanto due insieme. Per essere certi, Philippe Grangier, Gérard Roger e Alain Aspect usarono nel $1986$ atomi che ne emettono uno per volta. Prima misero due contatori dopo un solo specchio semiriflettente: scattavano quasi sempre uno alla volta, segno che il fotone è indivisibile. Poi aggiunsero il secondo specchio, e con gli stessi fotoni comparvero le frange.
+@ A very weak beam contains on average less than one photon, though now and then two together. To be certain, Philippe Grangier, Gérard Roger and Alain Aspect used in $1986$ atoms that emit one at a time. First they put two counters after a single half-silvered mirror: these clicked almost always one at a time, a sign that the photon is indivisible. Then they added the second mirror, and with the same photons the fringes appeared.
+:::
+
+# dimostrazione
+**La nitidezza è un prodotto interno.** Dopo il secondo specchio l'ampiezza di uscire in $A$ con il segno in uno stato qualunque è il vettore $\tfrac12\bigl(\ket{m_0}+e^{i\varphi}\ket{m_1}\bigr)$. La probabilità di $A$ è il quadrato della sua lunghezza:
+@ **The sharpness is an inner product.** After the second mirror the amplitude for coming out at $A$, together with the mark, is the vector $\tfrac12\bigl(\ket{m_0}+e^{i\varphi}\ket{m_1}\bigr)$. The probability of $A$ is the square of its length:
+= $$P_A=\tfrac14\bigl(1+1+2\,\mathrm{Re}\,e^{i\varphi}\braket{m_0}{m_1}\bigr).$$
+Se $\braket{m_0}{m_1}=V e^{i\gamma}$, si ottiene $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. La nitidezza è $V$, e un eventuale $\gamma$ sposta soltanto le frange. $\square$
+@ If $\braket{m_0}{m_1}=V e^{i\gamma}$, we get $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. The sharpness is $V$, and any $\gamma$ merely shifts the fringes. $\square$
+**La conoscenza.** Due vettori unitari che formano un angolo $\vartheta$ hanno prodotto interno $\cos\vartheta$. Il modo migliore di distinguerli sbaglia con probabilità $\tfrac{1-\sin\vartheta}2$: lo dimostreremo in [Distinguere due stati](unit:misura-e-regola-di-born-3). Quindi $K=\sin\vartheta$, $V=\cos\vartheta$, e la somma dei quadrati è $1$ per Pitagora. $\square$
+@ **The knowledge.** Two unit vectors forming an angle $\vartheta$ have inner product $\cos\vartheta$. The best way of telling them apart errs with probability $\tfrac{1-\sin\vartheta}2$: we shall prove it in [Telling two states apart](unit:misura-e-regola-di-born-3). So $K=\sin\vartheta$, $V=\cos\vartheta$, and the sum of the squares is $1$ by Pythagoras. $\square$
+**Perché le due uscite sono opposte.** Le ampiezze verso $A$ e verso $B$ formano una matrice che conserva la lunghezza di ogni vettore, perché un fotone che entra deve uscire. Le sue righe sono allora perpendicolari: se la prima è $\tfrac1{\sqrt2}(1,1)$, la seconda è $\tfrac1{\sqrt2}(1,-1)$ a meno di una fase. Il segno meno è obbligato. $\square$
+@ **Why the two exits are opposite.** The amplitudes towards $A$ and towards $B$ form a matrix that preserves the length of every vector, because a photon that enters must come out. Its rows are then perpendicular: if the first is $\tfrac1{\sqrt2}(1,1)$, the second is $\tfrac1{\sqrt2}(1,-1)$ up to a phase. The minus sign is forced. $\square$
+
+# esempi
+::: esempio Pesare l'aria con la luce ¦ Weighing air with light
+Su una strada c'è un tubo di vetro lungo $10$ centimetri, pieno d'aria. Lo si svuota piano con una pompa e si contano $44$ frange che scorrono, con luce di $633$ nanometri. Quanto vale l'indice di rifrazione dell'aria?
+@ On one path there is a glass tube $10$ centimetres long, full of air. It is slowly emptied with a pump and $44$ fringes are counted going by, with light of $633$ nanometres. What is the refractive index of air?
+**La strada in più.** L'aria rallenta la luce, e il tubo pieno vale $(n-1)\cdot0{,}10$ metri più del tubo vuoto. Sono $44$ lunghezze d'onda: $44\cdot633\cdot10^{-9}\approx 2{,}79\cdot10^{-5}$ metri.
+@ **The extra path.** Air slows light down, and the full tube counts $(n-1)\cdot0.10$ metres more than the empty one. These are $44$ wavelengths: $44\cdot633\cdot10^{-9}\approx 2.79\cdot10^{-5}$ metres.
+**L'indice.** $n-1\approx\tfrac{2{,}79\cdot10^{-5}}{0{,}10}=2{,}79\cdot10^{-4}$, cioè $n\approx1{,}000279$.
+@ **The index.** $n-1\approx\tfrac{2.79\cdot10^{-5}}{0.10}=2.79\cdot10^{-4}$, that is $n\approx1.000279$.
+**La lettura.** Un effetto di tre parti su diecimila, misurato contando frange a occhio.
+@ **The reading.** An effect of three parts in ten thousand, measured by counting fringes by eye.
+:::
+::: esempio Un'onda che muove lo spazio ¦ A wave that moves space
+Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chilometri. Un'onda tipica li allunga di una parte su $10^{21}$. La luce, di $1064$ nanometri, percorre ogni braccio circa trecento volte. Quanto vale la fase? Quanti fotoni servono per vederla?
+@ A gravitational-wave detector is an interferometer with arms $4$ kilometres long. A typical wave lengthens them by one part in $10^{21}$. The light, of $1064$ nanometres, runs along each arm about three hundred times. What is the phase? How many photons are needed to see it?
+**L'allungamento.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metri, duecento volte meno del raggio di un protone.
+@ **The lengthening.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metres, two hundred times less than the radius of a proton.
+**La fase.** Trecento passaggi lo portano a $1{,}2\cdot10^{-15}$ metri: $\varphi=2\pi\cdot\tfrac{1{,}2\cdot10^{-15}}{1{,}064\cdot10^{-6}}\approx 7{,}1\cdot10^{-9}$ radianti.
+@ **The phase.** Three hundred passages bring it to $1.2\cdot10^{-15}$ metres: $\varphi=2\pi\cdot\tfrac{1.2\cdot10^{-15}}{1.064\cdot10^{-6}}\approx 7.1\cdot10^{-9}$ radians.
+**I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Dalla fase alla misura](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
+@ **The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [From phase to measurement](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
+:::
+::: esempio Metà informazione, quasi tutte le frange ¦ Half the information, almost all the fringes
+Un filtro sulla strada bassa ruota la polarizzazione di $30°$. Quanto restano nitide le frange, e quanto bene si può indovinare la strada?
+@ A filter on the lower path rotates the polarization by $30°$. How sharp do the fringes stay, and how well can the path be guessed?
+**La nitidezza.** $V=\cos30°\approx 0{,}866$.
+@ **The sharpness.** $V=\cos30°\approx 0.866$.
+**La conoscenza.** $K=\sin30°=0{,}5$, e si indovina con probabilità $\tfrac{1+0{,}5}2=75\%$.
+@ **The knowledge.** $K=\sin30°=0.5$, and one guesses with probability $\tfrac{1+0.5}2=75\%$.
+**La lettura.** Tre volte su quattro si sa da dove è passato, e le frange hanno perso appena il $13\%$. Lo scambio è molto conveniente all'inizio, e diventa caro verso la fine.
+@ **The reading.** Three times out of four one knows where it went, and the fringes have lost barely $13\%$. The exchange is very favourable at first, and grows expensive towards the end.
+:::
+```python La strada e il suo segno ¦ The path and its mark
+from cmath import exp, pi
+from math import cos, sin, sqrt
+
+def ⟦uscita_a¦exit_a⟧(⟦fase¦phase⟧, ⟦angolo¦angle⟧):
+    # ⟦una lista per strada: le due ampiezze del segno¦one list per path: the two amplitudes of the mark⟧
+    ⟦alta¦upper⟧ = [1 / sqrt(2), 0]
+    ⟦bassa¦lower⟧ = [exp(1j * ⟦fase¦phase⟧) * v / sqrt(2) for v in (cos(⟦angolo¦angle⟧), sin(⟦angolo¦angle⟧))]
+    return sum(abs(a + b) ** 2 / 2 for a, b in zip(⟦alta¦upper⟧, ⟦bassa¦lower⟧))
+
+print("⟦gradi  nitidezza  strada indovinata¦degrees  sharpness  path guessed⟧")
+for ⟦gradi¦degrees⟧ in (0, 30, 45, 60, 90):
+    t = ⟦gradi¦degrees⟧ * pi / 180
+    v = ⟦uscita_a¦exit_a⟧(0, t) - ⟦uscita_a¦exit_a⟧(pi, t)
+    print(f"{⟦gradi¦degrees⟧:5} {v:10.3f} {100 * (1 + sin(t)) / 2:14.1f}%")
+>>> uscita
+⟦gradi  nitidezza  strada indovinata¦degrees  sharpness  path guessed⟧
+    0      1.000           50.0%
+   30      0.866           75.0%
+   45      0.707           85.4%
+   60      0.500           93.3%
+   90      0.000          100.0%
+```
+La nitidezza è calcolata dalle uscite, senza usare la formula: è la differenza fra i conteggi di $A$ a fase zero e a mezzo giro. Coincide con il coseno dell'angolo fra i due segni.
+@ The sharpness is computed from the exits, without using the formula: it is the difference between the counts of $A$ at zero phase and at half a turn. It coincides with the cosine of the angle between the two marks.
+
+# errori
+::: errore Il fotone sente l'ostacolo da lontano ¦ The photon feels the obstacle from afar
+Con la strada bassa chiusa, un fotone arrivato in $B$ è passato dall'alta. Nulla lo ha avvertito. È cambiata la somma: verso $B$ è rimasta una freccia sola. Le ampiezze descrivono l'apparato intero, ostacolo compreso.
+@ With the lower path closed, a photon that arrived at $B$ went along the upper one. Nothing warned it. It is the sum that has changed: towards $B$ a single arrow is left. The amplitudes describe the whole apparatus, obstacle included.
+:::
+::: errore Rivelare la strada è sempre dare un colpo ¦ Revealing the path always means a kick
+A volte un rivelatore spinge la particella, e si dà la colpa a quella spinta. Nel caso della polarizzazione nessuna spinta cambia la strada: basta che i due segni siano diversi. A cancellare le frange è il legame fra strada e segno.
+@ Sometimes a detector pushes the particle, and the push is blamed. In the case of polarization no push changes the path: it is enough that the two marks differ. What cancels the fringes is the bond between path and mark.
+:::
+::: errore O onda o particella ¦ Either wave or particle
+Con $K=0{,}6$ e $V=0{,}8$ lo stesso fotone mostra frange abbastanza nitide e una strada abbastanza nota. Le due immagini sono i casi estremi di una regola unica.
+@ With $K=0.6$ and $V=0.8$ the same photon shows fairly sharp fringes and a fairly well-known path. The two pictures are the extreme cases of a single rule.
+:::
+
+# esercizi
+::: esercizio Contare le uscite ¦ Counting the exits [base]
+Con una fase di $120°$ si mandano $2000$ fotoni. Quanti ne contano in media $A$ e $B$? E se la strada alta è chiusa?
+@ With a phase of $120°$ $2000$ photons are sent. How many do $A$ and $B$ count on average? And if the upper path is closed?
+>>> soluzione
+**Due strade.** $P_A=\tfrac{1+\cos120°}2=\tfrac{1-0{,}5}2=0{,}25$: $500$ in $A$ e $1500$ in $B$.
+@ **Two paths.** $P_A=\tfrac{1+\cos120°}2=\tfrac{1-0.5}2=0.25$: $500$ in $A$ and $1500$ in $B$.
+---
+**Una sola.** $1000$ fermati, $500$ in $A$ e $500$ in $B$, qualunque sia la fase.
+@ **Only one.** $1000$ stopped, $500$ in $A$ and $500$ in $B$, whatever the phase.
+:::
+::: esercizio Quanto si può sapere ¦ How much can be known [base]
+In un esperimento i conteggi di $A$ oscillano fra il $20\%$ e l'$80\%$. Quanto vale la nitidezza? Con quale probabilità, al massimo, qualcuno potrebbe indovinare la strada di ogni fotone?
+@ In an experiment the counts of $A$ oscillate between $20\%$ and $80\%$. What is the sharpness? With what probability, at most, could someone guess the path of each photon?
+>>> soluzione
+**La nitidezza.** $\tfrac{1+V}2=0{,}8$, quindi $V=0{,}6$.
+@ **The sharpness.** $\tfrac{1+V}2=0.8$, so $V=0.6$.
+---
+**La conoscenza.** $K\le\sqrt{1-0{,}36}=0{,}8$, e la probabilità è al massimo $\tfrac{1+0{,}8}2=90\%$.
+@ **The knowledge.** $K\le\sqrt{1-0.36}=0.8$, and the probability is at most $\tfrac{1+0.8}2=90\%$.
+:::
+::: esercizio Un ostacolo mezzo trasparente ¦ A half-transparent obstacle [medio]
+Sulla strada bassa si mette un filtro scuro che lascia passare un fotone su quattro. Con fase zero, quanto valgono $P_A$, $P_B$ e la probabilità di fermarsi?
+@ On the lower path a dark filter is placed that lets one photon in four through. With zero phase, what are $P_A$, $P_B$ and the probability of stopping?
+>>> soluzione
+**L'ampiezza.** Passa un quarto delle volte, quindi l'ampiezza è moltiplicata per $\sqrt{\tfrac14}=\tfrac12$.
+@ **The amplitude.** It passes a quarter of the time, so the amplitude is multiplied by $\sqrt{\tfrac14}=\tfrac12$.
+---
+**Le uscite.** $P_A=(\tfrac12+\tfrac14)^2=\tfrac9{16}$ e $P_B=(\tfrac12-\tfrac14)^2=\tfrac1{16}$.
+@ **The exits.** $P_A=(\tfrac12+\tfrac14)^2=\tfrac9{16}$ and $P_B=(\tfrac12-\tfrac14)^2=\tfrac1{16}$.
+---
+**Il controllo.** Si ferma $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$, e $9+1+6=16$.
+@ **The check.** $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$ stops, and $9+1+6=16$.
+:::
+::: esercizio Il vetrino che si inclina ¦ The tilting plate [medio]
+Un vetrino spesso $0{,}1$ millimetri, di indice $1{,}5$, viene inserito su una strada. Di quante lunghezze d'onda, a $633$ nanometri, si allunga la strada ottica? Perché, per lavorare vicino a una fase precisa, serve uno spessore controllato al centesimo di micrometro?
+@ A plate $0.1$ millimetres thick, of index $1.5$, is inserted on one path. By how many wavelengths, at $633$ nanometres, does the optical path grow? Why, to work near a precise phase, must the thickness be controlled to a hundredth of a micrometre?
+>>> soluzione
+**L'allungamento.** $(1{,}5-1)\cdot0{,}1\ \text{mm}=50\ \mu\text{m}$, cioè $\tfrac{50\,000}{633}\approx 79$ lunghezze d'onda.
+@ **The growth.** $(1.5-1)\cdot0.1\ \text{mm}=50\ \mu\text{m}$, that is $\tfrac{50\,000}{633}\approx 79$ wavelengths.
+---
+**La sensibilità.** Contano solo le frazioni di giro. Un errore di $0{,}01\ \mu\text{m}$ sullo spessore cambia la strada di $5$ nanometri, cioè la fase di $\tfrac5{633}\cdot360°\approx 2{,}8°$.
+@ **The sensitivity.** Only the fractions of a turn count. An error of $0.01\ \mu\text{m}$ in the thickness changes the path by $5$ nanometres, that is the phase by $\tfrac5{633}\cdot360°\approx 2.8°$.
+:::
+::: esercizio Molte tracce deboli ¦ Many weak traces [avanzato]
+Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diverso da quello che avrebbe avuto senza urto: il prodotto interno fra i due stati di una molecola è $c<1$. Quanto vale la nitidezza delle frange? Con $c=0{,}99$, dopo quanti urti si dimezza? Che cosa insegna su una particella di polvere?
+@ On one path the photon hits $n$ molecules, and each keeps a mark little different from the one it would have had without the hit: the inner product between the two states of a molecule is $c<1$. What is the sharpness of the fringes? With $c=0.99$, after how many hits is it halved? What does this teach about a speck of dust?
+>>> soluzione
+**Il segno complessivo** è un prodotto tensoriale di $n$ stati, e il prodotto interno di due prodotti tensoriali è il prodotto dei prodotti interni: $V=c^n$.
+@ **The overall mark** is a tensor product of $n$ states, and the inner product of two tensor products is the product of the inner products: $V=c^n$.
+---
+**Il dimezzamento.** $0{,}99^n=\tfrac12$ dà $n=\tfrac{\ln2}{-\ln0{,}99}\approx 69$.
+@ **The halving.** $0.99^n=\tfrac12$ gives $n=\tfrac{\ln2}{-\ln0.99}\approx 69$.
+---
+**La polvere.** In aria riceve miliardi di urti in un istante. Ognuno porta via pochissimo, e il prodotto è zero prima che qualunque interferenza si possa vedere. Questo processo si chiama **decoerenza**.
+@ **The dust.** In air it receives billions of hits in an instant. Each carries away very little, and the product is zero before any interference can be seen. This process is called **decoherence**.
+:::
+
+# domande
+::: domanda Il contatore muto ¦ The silent counter
+In un interferometro equilibrato $B$ non scatta mai. Chiudendo la strada **alta** invece di quella bassa, che cosa fa $B$?
+@ In a balanced interferometer $B$ never clicks. Closing the **upper** path instead of the lower one, what does $B$ do?
+(x) Scatta per un quarto dei fotoni. | Qualunque strada si chiuda, verso $B$ resta una freccia lunga $\tfrac12$.
+@ It clicks for a quarter of the photons. | Whichever path is closed, towards $B$ an arrow of length $\tfrac12$ is left.
+( ) Resta muto: dipende dalla strada bassa. | Le due strade hanno lo stesso ruolo.
+@ It stays silent: it depends on the lower path. | The two paths play the same role.
+( ) Scatta per metà dei fotoni. | Metà si ferma prima, e i restanti si dividono fra $A$ e $B$.
+@ It clicks for half of the photons. | Half stop earlier, and the rest split between $A$ and $B$.
+:::
+::: domanda Un segno illeggibile ¦ An unreadable mark
+Le due strade lasciano segni perpendicolari in un cristallo, che subito dopo viene buttato via senza essere letto. Le frange ci sono?
+@ The two paths leave perpendicular marks in a crystal, which is thrown away right afterwards without being read. Are there fringes?
+(x) No: conta quanto i due segni differiscono, letti o no. | Con prodotto interno zero la nitidezza è zero.
+@ No: what counts is how much the two marks differ, read or not. | With inner product zero the sharpness is zero.
+( ) Sì, ma spostate. | Uno spostamento viene da una fase, qui la nitidezza è zero.
+@ Yes, but shifted. | A shift comes from a phase, here the sharpness is zero.
+( ) Sì, perché l'informazione è persa. | È persa per noi, e nel cristallo esiste ancora.
+@ Yes, because the information is lost. | It is lost to us, and it still exists in the crystal.
+:::
+::: domanda Un segno meno obbligato ¦ A forced minus sign
+Un inventore propone uno specchio semiriflettente che somma le due strade in entrambe le uscite. Che cosa non va?
+@ An inventor proposes a half-silvered mirror that adds the two paths at both exits. What is wrong?
+( ) Funzionerebbe solo con molta luce. | Il vincolo riguarda il singolo fotone.
+@ It would work only with a lot of light. | The constraint concerns the single photon.
+(x) Le probabilità farebbero $2$: ogni fotone uscirebbe due volte. | Con due frecce da $\tfrac12$ allineate ovunque si ha $1+1$.
+@ The probabilities would make $2$: every photon would come out twice. | With two arrows of $\tfrac12$ aligned everywhere we get $1+1$.
+( ) Nulla, basta un vetro di qualità. | Il limite vale per qualunque dispositivo che non perda fotoni.
+@ Nothing, a good quality glass is enough. | The limit holds for any device that loses no photons.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un interferometro ha due strade e due uscite: $P_A=\tfrac{1+\cos\varphi}2$, $P_B=\tfrac{1-\cos\varphi}2$.
+@ An interferometer has two paths and two exits: $P_A=\tfrac{1+\cos\varphi}2$, $P_B=\tfrac{1-\cos\varphi}2$.
+- Chiudere una strada accende l'uscita che era muta.
+@ Closing a path switches on the exit that was silent.
+- La nitidezza è il prodotto interno fra i segni lasciati dalle due strade.
+@ The sharpness is the inner product between the marks left by the two paths.
+- Nitidezza e conoscenza della strada pagano l'una per l'altra: $V^2+K^2=1$.
+@ Sharpness and knowledge of the path pay for each other: $V^2+K^2=1$.
+- Tante tracce deboli cancellano le frange come una forte.
+@ Many weak traces wipe out the fringes as one strong trace does.
+:::
+**Prima di questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
+@ **Before this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
+**Dopo questa lezione**: [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4); [Dalla fase alla misura](unit:qubit-4).
+@ **After this lesson**: [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4); [From phase to measurement](unit:qubit-4).
+**Per approfondire**: P. Grangier, G. Roger, A. Aspect, «Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter», 1986; B.-G. Englert, «Fringe Visibility and Which-Way Information: An Inequality», 1996; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, capitolo 7.
+@ **Further reading**: P. Grangier, G. Roger, A. Aspect, “Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter”, 1986; B.-G. Englert, “Fringe Visibility and Which-Way Information: An Inequality”, 1996; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, chapter 7.

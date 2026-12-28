@@ -298,6 +298,6 @@ What distinguishes a qubit in the state $\ket{+}$ from one that is $\ket{0}$ or 
 
 **Before this lesson**: [The sphere of states](unit:qubit-2).
 
-**After this lesson**: [From phase to measurement](unit:qubit-4), with atomic clocks, polarisation and the reconstruction of a state.
+**After this lesson**: [From phase to measurement](unit:qubit-4), with atomic clocks, polarisation and the reconstruction of a state; [The gate that answers](unit:misura-e-regola-di-born-1), to measure just one qubit of a register.
 
-**Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.3 and 4.2.
+**Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.3 and 4.2.

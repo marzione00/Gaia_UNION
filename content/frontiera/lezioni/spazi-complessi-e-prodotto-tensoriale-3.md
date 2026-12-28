@@ -40,7 +40,7 @@ Piegata, la lista è $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$, con 
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"H 0; CNOT 0 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"H 1; CNOT 1 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Avanza una porta alla volta e piega mentalmente le quattro barre in una tabella due per due. Dopo quale porta le righe smettono di essere proporzionali? Aggiungi poi una porta su un filo solo e controlla se la risposta cambia.
 :::

@@ -40,7 +40,7 @@ $H(1,0)=\tfrac1{\sqrt2}(1,1)$, so the result is $\tfrac1{\sqrt2}(1,1)\otimes(1,0
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"H 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"H 1; H 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 The top wire is the first factor. Advance one gate at a time and check the prediction. Then remove the two gates, put them back in the opposite order and verify that the final result is the same.
 :::

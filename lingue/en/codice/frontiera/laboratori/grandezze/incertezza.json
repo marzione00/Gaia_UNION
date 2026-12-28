@@ -1,0 +1,20 @@
+{
+ "Grandezze: due domande in disaccordo": "Quantities: two questions that disagree",
+ "θ, dal polo |0⟩": "θ, from the pole |0⟩",
+ "φ, attorno all’asse": "φ, around the axis",
+ "scarto di {0}": "spread of {0}",
+ "media di {0}": "mean of {0}",
+ "prodotto degli scarti": "product of the spreads",
+ "limite per questo stato": "limit for this state",
+ "tacca destra": null,
+ "tacca sinistra": null,
+ "tacca sinistra nome-tre": null,
+ "tacca sinistra nome-quattro": null,
+ "spezzata quattro": null,
+ "spezzata tre": null,
+ "Una delle due è sicura, e il limite scende a zero: l’altra è incerta al massimo.": "One of the two is certain, and the limit drops to zero: the other is as uncertain as it can be.",
+ "Il prodotto tocca il limite: per questo stato non si può chiedere di meglio.": "The product touches the limit: for this state nothing better can be asked.",
+ "Il prodotto degli scarti resta sopra il limite, come per ogni stato.": "The product of the spreads stays above the limit, as for every state.",
+ "!prodotto": "product",
+ "!limite": "limit"
+}

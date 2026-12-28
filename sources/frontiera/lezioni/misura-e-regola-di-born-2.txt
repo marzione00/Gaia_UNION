@@ -1,0 +1,298 @@
+unit: misura-e-regola-di-born-2
+titolo: La regola di Born ¦ The Born rule
+sottotitolo: Una domanda è una base, una risposta è una proiezione ¦ A question is a basis, an answer is a projection
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Ruotare la luce con dei buchi ¦ Rotating light with holes
+La luce che esce da uno schermo è polarizzata in verticale, e la vorresti orizzontale. Hai soltanto filtri polarizzatori, che sanno fare una cosa sola: togliere luce. Un filtro orizzontale la toglie tutta. Con un filtro a $45°$ davanti ne passa un quarto. Quanti filtri servono per ruotarla di $90°$ perdendone meno del dieci per cento?
+@ The light coming out of a screen is polarized vertically, and you would like it horizontal. You have only polarizing filters, which can do just one thing: take light away. A horizontal filter takes it all away. With a filter at $45°$ in front a quarter gets through. How many filters are needed to rotate it by $90°$ losing less than ten per cent?
+:::
+Il trucco dei due filtri compare già in [Dalla fase alla misura](unit:qubit-4). Qui lo prendiamo sul serio: ogni filtro fa una domanda, e chi passa non è più quello di prima. La regola che dice quanto passa e in che stato è la stessa per i fotoni, per gli spin e per i registri di qubit.
+@ The trick of the two filters already appears in [From phase to measurement](unit:qubit-4). Here we take it seriously: every filter asks a question, and whatever passes is no longer what it was. The rule that says how much passes and in what state is the same for photons, for spins and for registers of qubits.
+
+# idea
+::: idea L'ombra su due muri ¦ The shadow on two walls
+Un'asta lunga un metro sta in un angolo della stanza, appoggiata dove capita. Fa un'ombra sul muro di sinistra e una su quello di destra. Per il teorema di Pitagora i quadrati delle due ombre sommano sempre a uno. Lo stato è l'asta, la domanda è la coppia di muri, le probabilità delle due risposte sono i **quadrati delle ombre**.
+@ A rod one metre long stands in a corner of the room, leaning wherever it happens. It casts a shadow on the left wall and one on the right wall. By the theorem of Pythagoras the squares of the two shadows always add up to one. The state is the rod, the question is the pair of walls, the probabilities of the two answers are the **squares of the shadows**.
+:::
+Cambiare domanda vuol dire girare la stanza attorno all'asta: ombre diverse, stessa somma. Ed è per questo che la probabilità è un quadrato. Nessun'altra potenza sommerebbe a uno per ogni orientazione.
+@ Changing the question means turning the room around the rod: different shadows, same sum. And this is why the probability is a square. No other power would add up to one for every orientation.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'asta resta ferma mentre se ne guardano le ombre. Lo stato, dopo la risposta, è il muro che ha risposto.
+@ The rod stays still while its shadows are looked at. The state, after the answer, is the wall that answered.
+- Le ombre si vedono tutte e due. Una misura dà una risposta sola, e i quadrati si riconoscono dalle frequenze.
+@ Both shadows can be seen. A measurement gives just one answer, and the squares are recognized from the frequencies.
+
+# esperimento
+Fotoni polarizzati a $0°$ incontrano filtri a $30°$, $60°$ e $90°$, in quest'ordine.
+@ Photons polarized at $0°$ meet filters at $30°$, $60°$ and $90°$, in this order.
+::: previsione Tre filtri invece di due ¦ Three filters instead of two
+Con due filtri, a $45°$ e a $90°$, esce il $25\%$ dei fotoni. Con i tre filtri quanti ne escono?
+@ With two filters, at $45°$ and at $90°$, $25\%$ of the photons come out. With the three filters how many come out?
+( ) Meno del $25\%$, perché c'è un ostacolo in più.
+@ Less than $25\%$, because there is one more obstacle.
+= ( ) $25\%$
+= (x) $42\%$
+= ( ) $75\%$
+>>> esito
+Ogni passo è di $30°$ e lo supera il $\cos^230°=75\%$ dei fotoni. Tre passi: $0{,}75^3\approx42\%$. Passi più piccoli costano molto meno, perché per angoli piccoli il coseno è quasi uno.
+@ Each step is $30°$ and $\cos^230°=75\%$ of the photons pass it. Three steps: $0.75^3\approx42\%$. Smaller steps cost much less, because for small angles the cosine is almost one.
+:::
+::: laboratorio misura
+{"vista":"filtri","stato":0,"filtri":[30,60,90]}
+---
+Togli il filtro di mezzo: sale o scende la luce in uscita? Toglili tutti e due i primi. Poi cerca, con tre filtri, la disposizione che ne fa passare di più senza cambiare l'ultimo.
+@ Remove the middle filter: does the outgoing light rise or fall? Remove the first two. Then look, with three filters, for the arrangement that lets the most through without changing the last one.
+:::
+Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quota $\left(\cos^2\tfrac{90°}n\right)^n$: è il conto di [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4), e il $90\%$ si raggiunge con $24$ filtri.
+@ The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
+
+# formalismo
+::: definizione Una domanda è una base ¦ A question is a basis
+Una misura completa su un sistema con $N$ stati di base si descrive con $N$ vettori $\ket{b_1},\dots,\ket{b_N}$ di lunghezza $1$ e perpendicolari a due a due. Ogni vettore è una risposta possibile.
+@ A complete measurement on a system with $N$ basis states is described by $N$ vectors $\ket{b_1},\dots,\ket{b_N}$ of length $1$ and pairwise perpendicular. Each vector is a possible answer.
+:::
+::: legge La regola di Born ¦ The Born rule
+Se il sistema è nello stato $\ket\psi$, la risposta $k$ esce con probabilità
+@ If the system is in the state $\ket\psi$, the answer $k$ comes out with probability
+= $$p_k=|\braket{b_k}{\psi}|^2,$$
+e subito dopo il sistema è nello stato $\ket{b_k}$.
+@ and right afterwards the system is in the state $\ket{b_k}$.
+:::
+::: lettura Due ombre e un triangolo rettangolo ¦ Two shadows and a right triangle
+{{fig:ombresudueassi}}
+---
+$$\parte{v}{\ket\psi}=\parte{b}{\braket{b_0}{\psi}}\,\ket{b_0}+\parte{c}{\braket{b_1}{\psi}}\,\ket{b_1},\qquad \parte{b}{p_0}+\parte{c}{p_1}=1$$
+[v] $\ket\psi$ : lo stato, un vettore di lunghezza $1$
+@ the state, a vector of length $1$
+[b] $\braket{b_0}{\psi}$ : l'ombra sul primo asse; il suo quadrato è la probabilità della prima risposta
+@ the shadow on the first axis; its square is the probability of the first answer
+[c] $\braket{b_1}{\psi}$ : l'ombra sul secondo, qui negativa: il segno sparisce nel quadrato
+@ the shadow on the second, here negative: the sign vanishes in the square
+:::
+Con la base $\ket0,\ket1$ si ritrova la porta di misura della lezione precedente. Con un'altra base serve uno strumento diverso, oppure lo stesso strumento e una porta prima.
+@ With the basis $\ket0,\ket1$ we recover the measurement gate of the previous lesson. With another basis a different instrument is needed, or the same instrument and a gate before it.
+::: metodo Misurare in una base qualunque ¦ Measuring in any basis
+1. Trova la porta unitaria $U$ che manda $\ket{b_k}$ in $\ket k$. Le sue righe sono i vettori $\bra{b_k}$.
+@ Find the unitary gate $U$ that sends $\ket{b_k}$ to $\ket k$. Its rows are the vectors $\bra{b_k}$.
+2. Applica $U$ allo stato.
+@ Apply $U$ to the state.
+3. Misura con la porta di misura: esce $k$ con probabilità $|\braket{b_k}{\psi}|^2$.
+@ Measure with the measurement gate: $k$ comes out with probability $|\braket{b_k}{\psi}|^2$.
+4. Se serve anche lo stato $\ket{b_k}$, applica la porta inversa $U^\dagger$.
+@ If the state $\ket{b_k}$ is also needed, apply the inverse gate $U^\dagger$.
+:::
+Per la base $\ket+,\ket-$ la porta è $H$. Per la polarizzazione inclinata di $\vartheta$ è una rotazione.
+@ For the basis $\ket+,\ket-$ the gate is $H$. For polarization tilted by $\vartheta$ it is a rotation.
+**Proiettori.** La matrice $P_k=\ket{b_k}\bra{b_k}$ prende un vettore e ne restituisce l'ombra lungo $\ket{b_k}$. Applicarla due volte è come applicarla una: $P_k^2=P_k$. Con i proiettori la regola prende la forma più generale.
+@ **Projectors.** The matrix $P_k=\ket{b_k}\bra{b_k}$ takes a vector and returns its shadow along $\ket{b_k}$. Applying it twice is the same as applying it once: $P_k^2=P_k$. With projectors the rule takes its most general form.
+= $$p_k=\bra\psi P_k\ket\psi,\qquad \ket\psi\ \longrightarrow\ \frac{P_k\ket\psi}{\sqrt{p_k}},\qquad \sum_kP_k=I.$$
+Ora un proiettore può anche avere rango maggiore di uno, cioè proiettare su un piano intero. Misurare il qubit di sinistra di una coppia significa usare $P_0=\ket0\bra0\otimes I$ e $P_1=\ket1\bra1\otimes I$: sono i due mucchi di carte. Una domanda così è meno indiscreta, e lascia intatto tutto ciò che non chiede.
+@ Now a projector may also have rank greater than one, that is project onto a whole plane. Measuring the left qubit of a pair means using $P_0=\ket0\bra0\otimes I$ and $P_1=\ket1\bra1\otimes I$: these are the two piles of cards. Such a question is less indiscreet, and leaves intact everything it does not ask.
+::: approfondimento Una nota a piè di pagina ¦ A footnote
+Max Born propose nel $1926$ che la funzione d'onda desse la probabilità di un urto. Nel testo scrisse che la probabilità era l'ampiezza stessa. In una nota aggiunta mentre correggeva le bozze precisò: il suo quadrato. Quella nota gli valse il premio Nobel del $1954$. Trent'anni dopo l'articolo di Born, Andrew Gleason dimostrò che, dalle tre dimensioni in su, il quadrato è l'unica regola che assegna probabilità coerenti a tutte le basi.
+@ Max Born proposed in $1926$ that the wave function gave the probability of a collision. In the text he wrote that the probability was the amplitude itself. In a note added while correcting the proofs he specified: its square. That note earned him the Nobel prize of $1954$. Thirty years after Born's article, Andrew Gleason proved that, from three dimensions up, the square is the only rule that assigns consistent probabilities to all bases.
+:::
+
+# dimostrazione
+**Le probabilità sommano a uno.** I vettori $\ket{b_k}$ sono una base ortonormale, quindi $\ket\psi=\sum_kc_k\ket{b_k}$ con $c_k=\braket{b_k}{\psi}$. Il quadrato della lunghezza è $\braket\psi\psi=\sum_{j,k}\bar c_jc_k\braket{b_j}{b_k}=\sum_k|c_k|^2=1$. $\square$
+@ **The probabilities add up to one.** The vectors $\ket{b_k}$ are an orthonormal basis, so $\ket\psi=\sum_kc_k\ket{b_k}$ with $c_k=\braket{b_k}{\psi}$. The square of the length is $\braket\psi\psi=\sum_{j,k}\bar c_jc_k\braket{b_j}{b_k}=\sum_k|c_k|^2=1$. $\square$
+**Il metodo con la porta.** Se $U=\sum_k\ket k\bra{b_k}$, allora $\bra kU\ket\psi=\braket{b_k}\psi$: la porta di misura, applicata a $U\ket\psi$, dà $k$ con la probabilità voluta. $U$ è unitaria perché manda una base ortonormale in una base ortonormale. $\square$
+@ **The method with the gate.** If $U=\sum_k\ket k\bra{b_k}$, then $\bra kU\ket\psi=\braket{b_k}\psi$: the measurement gate, applied to $U\ket\psi$, gives $k$ with the required probability. $U$ is unitary because it sends an orthonormal basis to an orthonormal basis. $\square$
+**I passi uguali sono i migliori.** Con due filtri intermedi agli angoli $x$ e $90°$, la quota che passa è $\cos^2x\,\cos^2(90°-x)=\tfrac14\sin^22x$, massima per $x=45°$. In una fila più lunga, se due passi consecutivi fossero diversi, spostare il filtro fra i due a metà farebbe passare più luce, per lo stesso conto: $\cos a\cos b=\tfrac{\cos(a+b)+\cos(a-b)}2$ cresce quando $a$ e $b$ si avvicinano. Quindi nella fila migliore i passi sono tutti uguali. $\square$
+@ **Equal steps are the best.** With two filters at the angles $x$ and $90°$, the share that passes is $\cos^2x\,\cos^2(90°-x)=\tfrac14\sin^22x$, largest for $x=45°$. In a longer row, if two consecutive steps were different, moving the filter between them halfway would let more light through, by the same calculation: $\cos a\cos b=\tfrac{\cos(a+b)+\cos(a-b)}2$ grows as $a$ and $b$ get closer. So in the best row the steps are all equal. $\square$
+
+# esempi
+::: esempio La stessa moneta, due domande ¦ The same coin, two questions
+Lo stato è $\ket\psi=0{,}6\ket0+0{,}8\ket1$. Quali sono le probabilità nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$? E se il segno del secondo termine fosse meno?
+@ The state is $\ket\psi=0.6\ket0+0.8\ket1$. What are the probabilities in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$? And if the sign of the second term were minus?
+**Prima base.** $0{,}36$ e $0{,}64$: molta incertezza.
+@ **First basis.** $0.36$ and $0.64$: a lot of uncertainty.
+**Seconda base.** $\braket+\psi=\tfrac{0{,}6+0{,}8}{\sqrt2}$, e $p_+=\tfrac{1{,}96}2=0{,}98$. Quasi certezza.
+@ **Second basis.** $\braket+\psi=\tfrac{0.6+0.8}{\sqrt2}$, and $p_+=\tfrac{1.96}2=0.98$. Almost certainty.
+**Con il segno meno.** Nella prima base nulla cambia. Nella seconda $p_+=\tfrac{0{,}04}2=0{,}02$: la risposta si capovolge.
+@ **With the minus sign.** In the first basis nothing changes. In the second $p_+=\tfrac{0.04}2=0.02$: the answer is turned upside down.
+:::
+::: esempio Occhiali da sole davanti a uno schermo ¦ Sunglasses in front of a screen
+Gli occhiali polarizzati lasciano passare la luce verticale. Uno schermo emette luce polarizzata a $45°$, un altro luce orizzontale. Quanta ne arriva agli occhi? E inclinando la testa di $20°$ davanti al secondo?
+@ Polarized sunglasses let vertical light through. One screen emits light polarized at $45°$, another horizontal light. How much reaches the eyes? And on tilting the head by $20°$ in front of the second?
+**Il primo.** $\cos^245°=50\%$: lo schermo si vede, più scuro.
+@ **The first.** $\cos^245°=50\%$: the screen can be seen, darker.
+**Il secondo.** $\cos^290°=0$: nero. Con la testa inclinata l'angolo diventa $70°$, e passa $\cos^270°\approx 12\%$.
+@ **The second.** $\cos^290°=0$: black. With the head tilted the angle becomes $70°$, and $\cos^270°\approx 12\%$ passes.
+**La lettura.** Per questo alcuni schermi da usare all'aperto emettono luce a $45°$: restano leggibili con gli occhiali in verticale e in orizzontale.
+@ **The reading.** This is why some screens meant for outdoors emit light at $45°$: they stay readable with sunglasses both upright and sideways.
+:::
+::: esempio Una domanda sulla parità ¦ A question about parity
+Due qubit sono in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. Si chiede soltanto se le due cifre sono uguali, senza chiedere quali sono. Con quale probabilità la risposta è sì, e che cosa resta?
+@ Two qubits are in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. We ask only whether the two digits are equal, without asking what they are. With what probability is the answer yes, and what is left?
+**Il proiettore.** $P=\ket{00}\bra{00}+\ket{11}\bra{11}$ tiene due configurazioni: $\tfrac14+\tfrac14=\tfrac12$.
+@ **The projector.** $P=\ket{00}\bra{00}+\ket{11}\bra{11}$ keeps two configurations: $\tfrac14+\tfrac14=\tfrac12$.
+**Lo stato.** $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: una coppia intrecciata, nata da una domanda.
+@ **The state.** $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: an entangled pair, born from a question.
+**La lettura.** Misurando i due qubit separatamente si sarebbe saputo di più, e il legame sarebbe andato perduto. La correzione degli errori vive di domande come questa.
+@ **The reading.** By measuring the two qubits separately more would have been known, and the bond would have been lost. Error correction lives on questions like this one.
+:::
+```python Una fila di filtri ¦ A row of filters
+from math import cos, pi
+from random import Random
+
+def ⟦passa¦passes⟧(⟦angoli¦angles⟧, r):
+    ⟦direzione¦direction⟧ = 0
+    for ⟦filtro¦filter_⟧ in ⟦angoli¦angles⟧:
+        if r.random() >= cos((⟦filtro¦filter_⟧ - ⟦direzione¦direction⟧) * pi / 180) ** 2:
+            return False
+        ⟦direzione¦direction⟧ = ⟦filtro¦filter_⟧
+    return True
+
+r = Random(8)
+print("⟦filtri  contati  previsti¦filters  counted  predicted⟧")
+for n in (1, 2, 3, 9, 24, 90):
+    ⟦angoli¦angles⟧ = [90 * k / n for k in range(1, n + 1)]
+    ⟦contati¦counted⟧ = sum(⟦passa¦passes⟧(⟦angoli¦angles⟧, r) for _ in range(10000))
+    ⟦previsti¦predicted⟧ = 10000 * cos(pi / 2 / n) ** (2 * n)
+    print(f"{n:6} {⟦contati¦counted⟧:8} {⟦previsti¦predicted⟧:9.0f}")
+>>> uscita
+⟦filtri  contati  previsti¦filters  counted  predicted⟧
+     1        0         0
+     2     2587      2500
+     3     4185      4219
+     9     7603      7591
+    24     9059      9022
+    90     9733      9730
+```
+Ogni filtro dimentica la direzione di prima: nel programma basta una riga, `direzione = filtro`. È il passaggio «lo stato diventa la risposta» scritto in Python.
+@ Every filter forgets the former direction: in the program one line is enough, `direction = filter_`. It is the step “the state becomes the answer” written in Python.
+
+# errori
+::: errore Elevare al quadrato prima di proiettare ¦ Squaring before projecting
+Dalle probabilità $0{,}36$ e $0{,}64$ nella base $\ket0,\ket1$ è impossibile ricavare quelle nella base $\ket+,\ket-$: servono le ampiezze, con i segni. L'esempio dà $98\%$ oppure $2\%$ secondo il segno.
+@ From the probabilities $0.36$ and $0.64$ in the basis $\ket0,\ket1$ it is impossible to derive those in the basis $\ket+,\ket-$: the amplitudes are needed, with their signs. The example gives $98\%$ or $2\%$ depending on the sign.
+:::
+::: errore Confondere l'angolo della luce e quello della sfera ¦ Confusing the angle of light with that of the sphere
+Due polarizzazioni perpendicolari formano $90°$ nello spazio e $180°$ sulla sfera di Bloch. Nella formula $\cos^2\vartheta$ l'angolo è quello fra i vettori; con l'angolo sulla sfera si scrive $\cos^2\tfrac\theta2$.
+@ Two perpendicular polarizations form $90°$ in space and $180°$ on the Bloch sphere. In the formula $\cos^2\vartheta$ the angle is the one between the vectors; with the angle on the sphere we write $\cos^2\tfrac\theta2$.
+:::
+::: errore Credere che un filtro lasci passare i fotoni «già giusti» ¦ Believing that a filter lets through the photons that are “already right”
+Se fosse una selezione, dopo un filtro a $45°$ nessuno di quelli verticali potrebbe superarne uno orizzontale. Invece ne passa metà. Il filtro dà una direzione nuova a chi lo attraversa.
+@ If it were a selection, after a filter at $45°$ none of the vertical ones could pass a horizontal one. Instead half pass. The filter gives a new direction to whatever crosses it.
+:::
+
+# esercizi
+::: esercizio Uno su cinque ¦ One in five [base]
+Lo stato è $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Calcola le probabilità nella base $\ket0,\ket1$ e nella base $\ket+,\ket-$. Quale delle due domande ha la risposta più prevedibile?
+@ The state is $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Compute the probabilities in the basis $\ket0,\ket1$ and in the basis $\ket+,\ket-$. Which of the two questions has the more predictable answer?
+>>> soluzione
+**Prima base.** $\tfrac15$ e $\tfrac45$.
+@ **First basis.** $\tfrac15$ and $\tfrac45$.
+---
+**Seconda base.** $\braket+\psi=\tfrac{1+2}{\sqrt{10}}$, quindi $p_+=\tfrac9{10}$ e $p_-=\tfrac1{10}$.
+@ **Second basis.** $\braket+\psi=\tfrac{1+2}{\sqrt{10}}$, so $p_+=\tfrac9{10}$ and $p_-=\tfrac1{10}$.
+---
+**Il confronto.** La seconda: si indovina nove volte su dieci contro otto.
+@ **The comparison.** The second: one guesses right nine times out of ten against eight.
+:::
+::: esercizio Quattro filtri ¦ Four filters [base]
+Fotoni a $0°$ attraversano filtri a $20°$, $40°$, $60°$ e $90°$. Quale passaggio ne ferma di più? Quanti ne escono, in percentuale?
+@ Photons at $0°$ cross filters at $20°$, $40°$, $60°$ and $90°$. Which step stops the most? How many come out, as a percentage?
+>>> soluzione
+**I passi.** $20°$, $20°$, $20°$ e $30°$. Con $\cos^220°\approx0{,}883$ e $\cos^230°=0{,}75$, l'ultimo è il più severo.
+@ **The steps.** $20°$, $20°$, $20°$ and $30°$. With $\cos^220°\approx0.883$ and $\cos^230°=0.75$, the last is the strictest.
+---
+**In uscita.** $0{,}883^3\cdot0{,}75\approx 0{,}516$, il $52\%$. Con quattro passi uguali di $22{,}5°$ sarebbe $53\%$.
+@ **At the exit.** $0.883^3\cdot0.75\approx 0.516$, $52\%$. With four equal steps of $22.5°$ it would be $53\%$.
+:::
+::: esercizio Un proiettore scritto per esteso ¦ A projector written out [medio]
+Scrivi la matrice $P=\ket+\bra+$, verifica che $P^2=P$, applicala a $\ket0$ e ricava da lì probabilità e stato finale. Che cosa dà $I-P$?
+@ Write the matrix $P=\ket+\bra+$, check that $P^2=P$, apply it to $\ket0$ and derive from it the probability and the final state. What does $I-P$ give?
+>>> soluzione
+**La matrice.** $P=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, e $P^2=\tfrac14\begin{pmatrix}2&2\\2&2\end{pmatrix}=P$.
+@ **The matrix.** $P=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, and $P^2=\tfrac14\begin{pmatrix}2&2\\2&2\end{pmatrix}=P$.
+---
+**Su $\ket0$.** $P\ket0=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}$, di lunghezza al quadrato $\tfrac12$: è la probabilità. Dividendo per $\sqrt{\tfrac12}$ si ha $\ket+$.
+@ **On $\ket0$.** $P\ket0=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}$, whose squared length is $\tfrac12$: this is the probability. Dividing by $\sqrt{\tfrac12}$ gives $\ket+$.
+---
+**$I-P$** è $\ket-\bra-$, il proiettore dell'altra risposta.
+@ **$I-P$** is $\ket-\bra-$, the projector of the other answer.
+:::
+::: esercizio Tre risposte ¦ Three answers [medio]
+Un sistema con tre stati di base è in $\tfrac13(2,-1,2)$. Si misura nella base $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Verifica che è una base ortonormale e calcola le tre probabilità.
+@ A system with three basis states is in $\tfrac13(2,-1,2)$. It is measured in the basis $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Check that it is an orthonormal basis and compute the three probabilities.
+>>> soluzione
+**La base.** Le lunghezze sono $1$; i prodotti sono $\tfrac12(1-1)=0$, $0$ e $0$.
+@ **The basis.** The lengths are $1$; the products are $\tfrac12(1-1)=0$, $0$ and $0$.
+---
+**Le ombre.** $\tfrac{2-1}{3\sqrt2}$, $\tfrac{2+1}{3\sqrt2}$, $\tfrac23$.
+@ **The shadows.** $\tfrac{2-1}{3\sqrt2}$, $\tfrac{2+1}{3\sqrt2}$, $\tfrac23$.
+---
+**Le probabilità.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. La somma è $1$.
+@ **The probabilities.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. The sum is $1$.
+:::
+::: esercizio Un circuito per la parità ¦ A circuit for parity [avanzato]
+Ai due qubit dell'esempio se ne aggiunge un terzo, a destra, nello stato $\ket0$. Si applicano due porte controllate con bersaglio il terzo, una con controllo il primo e una con controllo il secondo, e si misura solo il terzo. Mostra che la risposta è la parità, e che gli altri due restano nello stato previsto dal proiettore. Perché misurare i due qubit e poi confrontare le risposte è diverso?
+@ To the two qubits of the example a third is added, on the right, in the state $\ket0$. Two controlled gates are applied with the third as target, one with the first as control and one with the second, and only the third is measured. Show that the answer is the parity, and that the other two stay in the state predicted by the projector. Why is measuring the two qubits and then comparing the answers different?
+>>> soluzione
+**Le porte.** Mandano $\ket{xy}\ket0$ in $\ket{xy}\ket{x\oplus y}$. Lo stato diventa $\tfrac12\bigl(\ket{00}+\ket{11}\bigr)\ket0+\tfrac12\bigl(\ket{01}+\ket{10}\bigr)\ket1$.
+@ **The gates.** They send $\ket{xy}\ket0$ to $\ket{xy}\ket{x\oplus y}$. The state becomes $\tfrac12\bigl(\ket{00}+\ket{11}\bigr)\ket0+\tfrac12\bigl(\ket{01}+\ket{10}\bigr)\ket1$.
+---
+**La misura del terzo** dà $0$ con probabilità $\tfrac12$ e lascia $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: è ciò che prescrive $P$.
+@ **The measurement of the third** gives $0$ with probability $\tfrac12$ and leaves $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: this is what $P$ prescribes.
+---
+**La differenza.** Misurando entrambi si ottiene la stessa parità, ma lo stato finale è $\ket{00}$ oppure $\ket{11}$: una traccia del valore è uscita dal registro, e il legame è rotto.
+@ **The difference.** Measuring both gives the same parity, while the final state is $\ket{00}$ or $\ket{11}$: a trace of the value has left the register, and the bond is broken.
+:::
+
+# domande
+::: domanda Togliere un ostacolo ¦ Removing an obstacle
+Luce verticale attraversa un filtro a $45°$ e uno orizzontale. Si toglie il primo. Che cosa accade alla luce in uscita?
+@ Vertical light crosses a filter at $45°$ and a horizontal one. The first is removed. What happens to the outgoing light?
+( ) Raddoppia, perché il filtro a $45°$ ne fermava metà. | Quel filtro fermava metà della luce, e rendeva passabile l'altra metà.
+@ It doubles, because the filter at $45°$ stopped half of it. | That filter stopped half of the light, and made the other half able to pass.
+(x) Sparisce del tutto. | Il filtro orizzontale incontra ora luce verticale, perpendicolare.
+@ It disappears completely. | The horizontal filter now meets vertical light, perpendicular to it.
+( ) Resta la stessa. | Da un quarto si passa a zero.
+@ It stays the same. | It goes from a quarter to zero.
+:::
+::: domanda Due basi per lo stesso stato ¦ Two bases for the same state
+Uno stato dà $50\%$ e $50\%$ nella base $\ket0,\ket1$. Che cosa darà nella base $\ket+,\ket-$?
+@ A state gives $50\%$ and $50\%$ in the basis $\ket0,\ket1$. What will it give in the basis $\ket+,\ket-$?
+( ) Ancora $50\%$ e $50\%$. | Vale per $\ket i$, e altri stati danno risposte diverse.
+@ Again $50\%$ and $50\%$. | It holds for $\ket i$, and other states give different answers.
+(x) Dipende dalla fase fra le due ampiezze. | Le probabilità in una base non la rivelano.
+@ It depends on the phase between the two amplitudes. | The probabilities in one basis do not reveal it.
+( ) Certamente $\ket+$. | Vale per $\ket+$, e $\ket-$ dà il contrario.
+@ Certainly $\ket+$. | It holds for $\ket+$, and $\ket-$ gives the opposite.
+:::
+::: domanda Chiedere meno ¦ Asking less
+Un proiettore ha rango $2$ su uno spazio di dimensione $4$. Se la risposta è quella, che cosa si sa dello stato dopo?
+@ A projector has rank $2$ on a space of dimension $4$. If that is the answer, what is known about the state afterwards?
+( ) È completamente determinato dalla risposta. | Vale per un proiettore di rango $1$.
+@ It is completely determined by the answer. | This holds for a projector of rank $1$.
+( ) Nulla, perché la misura è incompleta. | Due delle quattro dimensioni sono state escluse.
+@ Nothing, because the measurement is incomplete. | Two of the four dimensions have been excluded.
+(x) Che sta in un certo piano; dentro il piano dipende da com'era prima. | Una domanda parziale conserva ciò che non chiede.
+@ That it lies in a certain plane; inside the plane it depends on what it was before. | A partial question preserves what it does not ask.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una domanda completa è una base ortonormale; la risposta $k$ ha probabilità $|\braket{b_k}\psi|^2$.
+@ A complete question is an orthonormal basis; the answer $k$ has probability $|\braket{b_k}\psi|^2$.
+- Dopo la risposta lo stato è la proiezione, riportata a lunghezza $1$.
+@ After the answer the state is the projection, brought back to length $1$.
+- Per misurare in un'altra base si applica una porta e poi la misura consueta.
+@ To measure in another basis we apply a gate and then the usual measurement.
+- Un filtro è una misura: tanti passi piccoli ruotano la luce quasi senza perderne.
+@ A filter is a measurement: many small steps rotate the light with almost no loss.
+- Le domande parziali, con proiettori di rango maggiore, disturbano meno.
+@ Partial questions, with projectors of higher rank, disturb less.
+:::
+**Prima di questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1); [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
+@ **Before this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
+**Dopo questa lezione**: [Distinguere due stati](unit:misura-e-regola-di-born-3).
+@ **After this lesson**: [Telling two states apart](unit:misura-e-regola-di-born-3).
+**Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2; J. J. Sakurai, *Meccanica quantistica moderna*, capitolo 1; M. Born, «Zur Quantenmechanik der Stoßvorgänge», 1926.
+@ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2; J. J. Sakurai, *Modern Quantum Mechanics*, chapter 1; M. Born, “Zur Quantenmechanik der Stoßvorgänge”, 1926.

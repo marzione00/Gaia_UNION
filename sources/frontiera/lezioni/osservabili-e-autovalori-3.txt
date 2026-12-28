@@ -1,0 +1,297 @@
+unit: osservabili-e-autovalori-3
+titolo: Domande che si disturbano ¦ Questions that disturb each other
+sottotitolo: Quando l'ordine conta, e il principio di indeterminazione ¦ When the order matters, and the uncertainty principle
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una risposta che non vale più ¦ An answer that no longer holds
+Un fascio di atomi attraversa un magnete verticale. Tieni solo quelli andati in su: se li rimandi in un secondo magnete verticale, vanno tutti in su. Adesso fra i due ne metti uno orizzontale. Gli atomi si dividono a destra e a sinistra, come previsto. Al terzo magnete, verticale, metà va in giù. Erano tutti «su» un momento prima. Chi ha cancellato la risposta?
+@ A beam of atoms crosses a vertical magnet. You keep only those that went up: if you send them into a second vertical magnet, they all go up. Now between the two you put a horizontal one. The atoms split right and left, as expected. At the third magnet, vertical, half go down. They were all “up” a moment before. Who wiped out the answer?
+:::
+Con gli oggetti di ogni giorno una misura si aggiunge alle altre: so il peso, poi misuro la lunghezza, e il peso lo so ancora. Con le grandezze quantistiche alcune coppie si comportano così, e altre si escludono. Una moltiplicazione fra matrici dice quali.
+@ With everyday objects one measurement adds to the others: I know the weight, then I measure the length, and I still know the weight. With quantum quantities some pairs behave like this, and others exclude each other. A multiplication of matrices says which.
+
+# idea
+::: idea Allineare le righe di un foglio ¦ Aligning the lines on a sheet
+Hai un foglio trasparente con delle righe, e lo appoggi su un tavolo a quadretti. Puoi girarlo finché le righe seguono la direzione nord-sud. Poi qualcuno ti chiede di allinearle a nord-est. Lo fai, e l'allineamento di prima è perduto, perché il foglio è uno solo. Se invece ti chiedono di allineare le righe a nord-sud e di mettere il foglio a sinistra, le due richieste vanno d'accordo.
+@ You have a transparent sheet with lines on it, and you lay it on a squared table. You can turn it until the lines follow the north-south direction. Then someone asks you to align them north-east. You do so, and the former alignment is lost, because there is only one sheet. If instead you are asked to align the lines north-south and to put the sheet on the left, the two requests get along.
+:::
+Ogni misura allinea lo stato a una delle sue risposte. Due domande con gli stessi assi possono convivere. Due domande con assi diversi si rubano lo stato a vicenda.
+@ Every measurement aligns the state with one of its answers. Two questions with the same axes can live together. Two questions with different axes steal the state from each other.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il foglio, prima che lo si tocchi, ha una direzione precisa per entrambe le richieste. Uno stato può avere una risposta certa per una sola delle due.
+@ The sheet, before it is touched, has a definite direction for both requests. A state can have a certain answer for only one of the two.
+- Il foglio si gira con la mano, e si potrebbe annotare di quanto. La nuova direzione dello stato è scelta dal caso.
+@ The sheet is turned by hand, and one could note by how much. The new direction of the state is chosen by chance.
+
+# esperimento
+Tre strumenti in fila: $A$, $B$, ancora $A$. L'asse di $B$ forma un angolo con quello di $A$, sulla sfera.
+@ Three instruments in a row: $A$, $B$, again $A$. The axis of $B$ forms an angle with that of $A$, on the sphere.
+::: previsione Un disturbo a sessanta gradi ¦ A disturbance at sixty degrees
+Con $B$ a $90°$ da $A$ la terza risposta smentisce la prima metà delle volte. Con $B$ a $60°$?
+@ With $B$ at $90°$ from $A$ the third answer contradicts the first half of the time. With $B$ at $60°$?
+= ( ) $50\%$
+= ( ) $25\%$
+= (x) $37{,}5\%$
+= ( ) $0\%$
+>>> esito
+Dopo una risposta di $A$, lo strumento $B$ risponde dalla sua parte con probabilità $\tfrac{1+\cos60°}2=\tfrac34$, e dall'altra con $\tfrac14$. Per smentire la prima, $A$ deve poi scegliere l'altro lato: $\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac38$.
+@ After an answer of $A$, the instrument $B$ answers on its side with probability $\tfrac{1+\cos60°}2=\tfrac34$, and on the other with $\tfrac14$. To contradict the first, $A$ must then choose the other side: $\tfrac34\cdot\tfrac14+\tfrac14\cdot\tfrac34=\tfrac38$.
+:::
+::: laboratorio grandezze
+{"vista":"fila","stato":60,"mezzo":60}
+---
+Cambia la direzione dello stato: la quota di smentite si muove? Poi cerca gli angoli di $B$ per cui è zero. Che cosa hanno in comune, in quei casi, le due domande?
+@ Change the direction of the state: does the share of contradictions move? Then look for the angles of $B$ at which it is zero. What do the two questions have in common, in those cases?
+:::
+La quota di smentite dipende soltanto dall'angolo fra gli assi. È una proprietà delle due domande, e lo stato di partenza non c'entra.
+@ The share of contradictions depends only on the angle between the axes. It is a property of the two questions, and the initial state has nothing to do with it.
+Ora guardiamo due grandezze sullo stesso stato, senza metterle in fila: metà delle copie allo strumento $X$, metà allo strumento $Y$.
+@ Now let us look at two quantities on the same state, without putting them in a row: half of the copies to the instrument $X$, half to the instrument $Y$.
+::: laboratorio grandezze
+{"vista":"incertezza","coppia":"xy","teta":60,"fi":30}
+---
+Cerca uno stato in cui $X$ è sicura: che cosa fa $Y$? Poi porta $\theta$ a zero: quanto vale il prodotto degli scarti, e quanto il limite?
+@ Look for a state in which $X$ is certain: what does $Y$ do? Then bring $\theta$ to zero: what is the product of the spreads, and what is the limit?
+:::
+
+# formalismo
+Il **commutatore** di due matrici è $[A,B]=AB-BA$. È zero quando l'ordine è indifferente.
+@ The **commutator** of two matrices is $[A,B]=AB-BA$. It is zero when the order does not matter.
+::: legge Domande compatibili ¦ Compatible questions
+Due grandezze hanno una base di autovettori in comune se e solo se $[A,B]=0$. In quel caso si possono conoscere insieme: misurare l'una lascia certa la risposta già ottenuta dall'altra.
+@ Two quantities have a common basis of eigenvectors if and only if $[A,B]=0$. In that case they can be known together: measuring one leaves certain the answer already obtained from the other.
+:::
+Per un qubit le grandezze sono frecce $\vers r$ e $\vers s$, e il commutatore è una freccia perpendicolare a entrambe:
+@ For a qubit the quantities are arrows $\vers r$ and $\vers s$, and the commutator is an arrow perpendicular to both:
+= $$[\,\vers r\cdot\sigma,\ \vers s\cdot\sigma\,]=2i\,(\vers r\times\vers s)\cdot\sigma,\qquad [X,Y]=2iZ,$$
+dove $\vers r\cdot\sigma$ sta per $r_xX+r_yY+r_zZ$. Si annulla solo se le frecce sono parallele. Su un qubit solo, quindi, due domande diverse si disturbano sempre. Le coppie compatibili interessanti cominciano con due qubit: $Z\otimes I$ e $I\otimes X$ commutano, perché toccano parti diverse.
+@ where $\vers r\cdot\sigma$ stands for $r_xX+r_yY+r_zZ$. It vanishes only if the arrows are parallel. On a single qubit, then, two different questions always disturb each other. The interesting compatible pairs begin with two qubits: $Z\otimes I$ and $I\otimes X$ commute, because they touch different parts.
+::: lettura Una risposta dimenticata ¦ A forgotten answer
+{{fig:tredomandeinfila}}
+---
+$$P(\text{⟦la terza smentisce la prima¦the third contradicts the first⟧})=\frac{\sin^2\theta}2$$
+[a] $A$ : la prima misura mette lo stato sul proprio asse
+@ the first measurement puts the state on its own axis
+[b] $B$ : lo sposta sull'asse di $B$, a un angolo $\theta$, con una risposta a caso
+@ it moves it onto the axis of $B$, at an angle $\theta$, with a random answer
+[c] $A$ : interroga uno stato che di $A$ ricorda poco, o nulla se $\theta=90°$
+@ it questions a state that remembers little of $A$, or nothing if $\theta=90°$
+:::
+::: legge La relazione di indeterminazione ¦ The uncertainty relation
+Per ogni stato e ogni coppia di grandezze
+@ For every state and every pair of quantities
+= $$\Delta A\;\Delta B\ \ge\ \tfrac12\,\bigl|\langle[A,B]\rangle\bigr|.$$
+:::
+Per posizione e quantità di moto il commutatore è un numero fisso, $i\hbar$, e il limite diventa quello di Heisenberg: $\Delta x\,\Delta p\ge\tfrac\hbar2$, con $\hbar\approx1{,}05\cdot10^{-34}\ \text{J s}$. Vale uguale per ogni stato. Per i qubit il limite cambia da stato a stato, e può anche scendere a zero.
+@ For position and momentum the commutator is a fixed number, $i\hbar$, and the limit becomes Heisenberg's: $\Delta x\,\Delta p\ge\tfrac\hbar2$, with $\hbar\approx1.05\cdot10^{-34}\ \text{J s}$. It holds equally for every state. For qubits the limit changes from state to state, and may even drop to zero.
+Conviene tenere separate due affermazioni, che spesso si confondono.
+@ It pays to keep apart two statements that are often confused.
+- **Preparazione.** Nessuno stato rende piccole insieme le deviazioni di due grandezze incompatibili, misurate su **copie diverse**. È la relazione qui sopra.
+@ **Preparation.** No state makes the deviations of two incompatible quantities small together, measured on **different copies**. This is the relation above.
+- **Disturbo.** Misurare $B$ su una copia cambia la risposta che $A$ darebbe dopo, sulla **stessa** copia. È la fila di tre strumenti.
+@ **Disturbance.** Measuring $B$ on one copy changes the answer $A$ would give afterwards, on the **same** copy. This is the row of three instruments.
+::: approfondimento Perché gli atomi non crollano ¦ Why atoms do not collapse
+Un elettrone attratto dal nucleo dovrebbe cadergli addosso. Ma se lo si chiude in uno spazio piccolo, $\Delta x$ è piccolo, $\Delta p$ grande, e l'energia di movimento cresce come $\tfrac1{\Delta x^2}$. L'attrazione guadagna solo come $\tfrac1{\Delta x}$. C'è una dimensione in cui il conto totale è minimo, ed è quella dell'atomo di idrogeno. La solidità di un tavolo comincia da qui.
+@ An electron attracted by the nucleus should fall onto it. But if it is shut in a small space, $\Delta x$ is small, $\Delta p$ large, and the energy of motion grows as $\tfrac1{\Delta x^2}$. The attraction gains only as $\tfrac1{\Delta x}$. There is a size at which the total is smallest, and it is that of the hydrogen atom. The solidity of a table begins here.
+:::
+
+# dimostrazione
+**La quota di smentite.** Dopo la prima risposta lo stato è un estremo dell'asse di $A$. $B$ risponde dal suo lato con probabilità $c=\cos^2\tfrac\theta2$ e dall'altro con $s=\sin^2\tfrac\theta2$. Poi $A$ torna al punto di partenza con le stesse probabilità. La smentita vale $cs+sc=2\cos^2\tfrac\theta2\sin^2\tfrac\theta2=\tfrac12\sin^2\theta$. $\square$
+@ **The share of contradictions.** After the first answer the state is one end of the axis of $A$. $B$ answers on its side with probability $c=\cos^2\tfrac\theta2$ and on the other with $s=\sin^2\tfrac\theta2$. Then $A$ goes back to the starting point with the same probabilities. The contradiction is $cs+sc=2\cos^2\tfrac\theta2\sin^2\tfrac\theta2=\tfrac12\sin^2\theta$. $\square$
+**L'indeterminazione su un qubit, con un disegno.** Sia $\vers n$ lo stato. Dalla lezione precedente $\Delta A=|\vers r_\perp|$ e $\Delta B=|\vers s_\perp|$, dove $\vers r_\perp$ e $\vers s_\perp$ sono le parti di $\vers r$ e $\vers s$ perpendicolari a $\vers n$. Il prodotto di due lunghezze è almeno l'area del parallelogramma, $|\vers r_\perp\times\vers s_\perp|$. Quel prodotto vettoriale è parallelo a $\vers n$, e vale $(\vers r\times\vers s)\cdot\vers n$, perché le parti lungo $\vers n$ non contribuiscono. Dal commutatore, $\tfrac12|\langle[A,B]\rangle|=|(\vers r\times\vers s)\cdot\vers n|$: è la stessa quantità. $\square$
+@ **Uncertainty on a qubit, with a drawing.** Let $\vers n$ be the state. From the previous lesson $\Delta A=|\vers r_\perp|$ and $\Delta B=|\vers s_\perp|$, where $\vers r_\perp$ and $\vers s_\perp$ are the parts of $\vers r$ and $\vers s$ perpendicular to $\vers n$. The product of two lengths is at least the area of the parallelogram, $|\vers r_\perp\times\vers s_\perp|$. That vector product is parallel to $\vers n$, and equals $(\vers r\times\vers s)\cdot\vers n$, because the parts along $\vers n$ do not contribute. From the commutator, $\tfrac12|\langle[A,B]\rangle|=|(\vers r\times\vers s)\cdot\vers n|$: it is the same quantity. $\square$
+**Base comune e commutatore.** Se $A$ e $B$ sono diagonali nella stessa base, i loro prodotti lo sono pure, e $AB=BA$. Al contrario, se $AB=BA$ e $A\ket b=a\ket b$, allora $A(B\ket b)=aB\ket b$: $B$ manda ogni spazio di autovettori di $A$ in se stesso, e lì dentro si può diagonalizzare. $\square$
+@ **Common basis and commutator.** If $A$ and $B$ are diagonal in the same basis, so are their products, and $AB=BA$. Conversely, if $AB=BA$ and $A\ket b=a\ket b$, then $A(B\ket b)=aB\ket b$: $B$ sends every space of eigenvectors of $A$ into itself, and inside it can be diagonalized. $\square$
+
+# esempi
+::: esempio Un limite raggiunto e uno banale ¦ A limit reached and a trivial one
+Sullo stato $\ket0$ calcola $\Delta X$, $\Delta Y$, il loro prodotto e il limite. Fai lo stesso per $X$ e $Z$.
+@ On the state $\ket0$ compute $\Delta X$, $\Delta Y$, their product and the limit. Do the same for $X$ and $Z$.
+**$X$ e $Y$.** Entrambi gli assi sono perpendicolari allo stato: $\Delta X=\Delta Y=1$. Il limite è $|\langle Z\rangle|=1$. È raggiunto.
+@ **$X$ and $Y$.** Both axes are perpendicular to the state: $\Delta X=\Delta Y=1$. The limit is $|\langle Z\rangle|=1$. It is reached.
+**$X$ e $Z$.** $\Delta Z=0$, il prodotto è zero. Il limite è $|\langle Y\rangle|=0$: vero, e poco istruttivo.
+@ **$X$ and $Z$.** $\Delta Z=0$, the product is zero. The limit is $|\langle Y\rangle|=0$: true, and not very instructive.
+**La lettura.** Per i qubit dice di più la somma: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ per qualunque stato puro.
+@ **The reading.** For qubits the sum says more: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ for any pure state.
+:::
+::: esempio La fenditura che allarga il fascio ¦ The slit that widens the beam
+Gli elettroni della prima lezione hanno $\lambda=50$ picometri e passano da una fenditura di $62$ nanometri. Quanto si allarga il fascio dopo $24$ centimetri, secondo Heisenberg?
+@ The electrons of the first lesson have $\lambda=50$ picometres and go through a slit of $62$ nanometres. How much does the beam widen after $24$ centimetres, according to Heisenberg?
+**La posizione.** Distribuita alla pari su $62$ nanometri ha deviazione $\tfrac{62}{\sqrt{12}}\approx 17{,}9$ nanometri.
+@ **The position.** Evenly spread over $62$ nanometres it has deviation $\tfrac{62}{\sqrt{12}}\approx 17.9$ nanometres.
+**La spinta di lato.** $\Delta p\ge\tfrac{1{,}05\cdot10^{-34}}{2\cdot1{,}79\cdot10^{-8}}\approx 2{,}9\cdot10^{-27}\ \text{kg m/s}$. In avanti è $p=\tfrac h\lambda\approx 1{,}3\cdot10^{-23}$.
+@ **The sideways push.** $\Delta p\ge\tfrac{1.05\cdot10^{-34}}{2\cdot1.79\cdot10^{-8}}\approx 2.9\cdot10^{-27}\ \text{kg m/s}$. Forwards it is $p=\tfrac h\lambda\approx 1.3\cdot10^{-23}$.
+**L'allargamento.** L'angolo è $2{,}2\cdot10^{-4}$ radianti, e dopo $0{,}24$ metri fa almeno $53$ micrometri: mille volte la fenditura. Una fenditura più stretta farebbe una macchia più larga.
+@ **The widening.** The angle is $2.2\cdot10^{-4}$ radians, and after $0.24$ metres it makes at least $53$ micrometres: a thousand times the slit. A narrower slit would make a wider patch.
+:::
+::: esempio Due domande in disaccordo, i loro prodotti d'accordo ¦ Two questions that disagree, their products that agree
+$X$ e $Z$ non commutano. Che cosa si può dire di $X\otimes X$ e $Z\otimes Z$ su due qubit?
+@ $X$ and $Z$ do not commute. What can be said of $X\otimes X$ and $Z\otimes Z$ on two qubits?
+**Il conto.** $ZX=-XZ$. Quindi $(Z\otimes Z)(X\otimes X)=ZX\otimes ZX=(-XZ)\otimes(-XZ)=(X\otimes X)(Z\otimes Z)$.
+@ **The calculation.** $ZX=-XZ$. So $(Z\otimes Z)(X\otimes X)=ZX\otimes ZX=(-XZ)\otimes(-XZ)=(X\otimes X)(Z\otimes Z)$.
+**La lettura.** Due segni meno si compensano. Esistono stati in cui **entrambe** le domande sulla coppia sono certe: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ dà $+1$ e $+1$. Sono gli stati intrecciati, e la prossima stazione comincia da loro.
+@ **The reading.** Two minus signs compensate. There are states in which **both** questions about the pair are certain: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ gives $+1$ and $+1$. They are the entangled states, and the next station begins with them.
+:::
+```python Tre strumenti in fila ¦ Three instruments in a row
+from math import cos, pi, sin
+from random import Random
+
+def ⟦misura¦measure⟧(⟦stato¦state⟧, ⟦asse¦axis⟧, r):
+    # ⟦angoli sulla sfera, in gradi; restituisce la risposta e il nuovo stato¦angles on the sphere, in degrees; returns the answer and the new state⟧
+    if r.random() < (1 + cos((⟦stato¦state⟧ - ⟦asse¦axis⟧) * pi / 180)) / 2:
+        return 1, ⟦asse¦axis⟧
+    return -1, ⟦asse¦axis⟧ + 180
+
+r = Random(5)
+print("⟦angolo  senza B  con B  previsto¦angle  without B  with B  predicted⟧")
+for ⟦teta¦theta⟧ in (0, 30, 60, 90, 120):
+    ⟦smentite¦contradictions⟧ = [0, 0]
+    for ⟦con_b¦with_b⟧ in (0, 1):
+        for _ in range(20000):
+            ⟦prima¦first⟧, s = ⟦misura¦measure⟧(60, 0, r)
+            if ⟦con_b¦with_b⟧:
+                _, s = ⟦misura¦measure⟧(s, ⟦teta¦theta⟧, r)
+            ⟦terza¦third⟧, s = ⟦misura¦measure⟧(s, 0, r)
+            ⟦smentite¦contradictions⟧[⟦con_b¦with_b⟧] += ⟦prima¦first⟧ != ⟦terza¦third⟧
+    a, b = (v / 20000 for v in ⟦smentite¦contradictions⟧)
+    print(f"{⟦teta¦theta⟧:5} {a:8.3f} {b:8.3f} {sin(⟦teta¦theta⟧ * pi / 180) ** 2 / 2:8.3f}")
+>>> uscita
+⟦angolo  senza B  con B  previsto¦angle  without B  with B  predicted⟧
+    0    0.000    0.000    0.000
+   30    0.000    0.125    0.125
+   60    0.000    0.378    0.375
+   90    0.000    0.501    0.500
+  120    0.000    0.375    0.375
+```
+Senza $B$ le smentite sono zero, come per qualunque domanda ripetuta. Con $B$ compaiono anche se la sua risposta viene ignorata: nel programma finisce in una variabile che nessuno legge.
+@ Without $B$ the contradictions are zero, as for any repeated question. With $B$ they appear even if its answer is ignored: in the program it ends up in a variable that nobody reads.
+
+# errori
+::: errore Dare la colpa a strumenti maldestri ¦ Blaming clumsy instruments
+Heisenberg illustrò la sua idea con un microscopio che urta l'elettrone. L'immagine è utile, e nasconde l'essenziale: anche misurando le due grandezze su copie diverse, senza che nessuna disturbi l'altra, le due deviazioni rispettano il limite. È lo stato a mancare di due valori precisi.
+@ Heisenberg illustrated his idea with a microscope that knocks the electron. The image is useful, and hides the essential point: even measuring the two quantities on different copies, with neither disturbing the other, the two deviations respect the limit. It is the state that lacks two precise values.
+:::
+::: errore «Tutto è incerto» ¦ “Everything is uncertain”
+Una grandezza sola può essere nota con precisione assoluta: basta prepararne un autostato. E grandezze compatibili, come l'energia di un atomo e una componente del suo momento, si conoscono insieme.
+@ A single quantity can be known with absolute precision: it is enough to prepare an eigenstate of it. And compatible quantities, such as the energy of an atom and one component of its momentum, are known together.
+:::
+::: errore Confondere compatibili e indipendenti ¦ Confusing compatible and independent
+Due domande compatibili possono dare risposte legate. Su $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ le grandezze $Z\otimes I$ e $I\otimes Z$ commutano, e danno sempre lo stesso numero.
+@ Two compatible questions may give linked answers. On $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ the quantities $Z\otimes I$ and $I\otimes Z$ commute, and always give the same number.
+:::
+
+# esercizi
+::: esercizio Quarantacinque gradi ¦ Forty-five degrees [base]
+Gli assi di $A$ e $B$ formano $45°$ sulla sfera. Quanto spesso, nella fila $A$, $B$, $A$, la terza risposta smentisce la prima? E se fra le due $A$ ci sono due strumenti $B$ uguali?
+@ The axes of $A$ and $B$ form $45°$ on the sphere. How often, in the row $A$, $B$, $A$, does the third answer contradict the first? And if between the two $A$ there are two equal instruments $B$?
+>>> soluzione
+**La quota.** $\tfrac12\sin^245°=\tfrac14$.
+@ **The share.** $\tfrac12\sin^245°=\tfrac14$.
+---
+**Due $B$.** La seconda ripete la prima e lascia lo stato com'è: ancora $\tfrac14$.
+@ **Two $B$.** The second repeats the first and leaves the state as it is: again $\tfrac14$.
+:::
+::: esercizio Chi va d'accordo con chi? ¦ Who gets along with whom? [base]
+Quali coppie commutano: $Z$ e $3Z+7I$; $X$ e $Z$; $Z\otimes I$ e $I\otimes Z$; $Z\otimes I$ e $X\otimes I$; $X\otimes I$ e $X\otimes Z$?
+@ Which pairs commute: $Z$ and $3Z+7I$; $X$ and $Z$; $Z\otimes I$ and $I\otimes Z$; $Z\otimes I$ and $X\otimes I$; $X\otimes I$ and $X\otimes Z$?
+>>> soluzione
+**Commutano** la prima, perché hanno gli stessi autovettori; la terza, perché toccano qubit diversi; la quinta, perché sul primo qubit agiscono entrambe con $X$ e sul secondo una non fa nulla.
+@ **Commuting** are the first, because they have the same eigenvectors; the third, because they touch different qubits; the fifth, because on the first qubit both act with $X$ and on the second one does nothing.
+---
+**Si disturbano** la seconda e la quarta, dove $X$ e $Z$ agiscono sullo stesso qubit.
+@ **Disturbing each other** are the second and the fourth, where $X$ and $Z$ act on the same qubit.
+:::
+::: esercizio La biglia incerta ¦ The uncertain marble [medio]
+Una biglia di un grammo è localizzata entro un micrometro. Quale incertezza minima ha la sua velocità? Quanto tempo impiegherebbe, a quella velocità, a spostarsi di un atomo, $10^{-10}$ metri?
+@ A marble of one gram is located within one micrometre. What is the minimum uncertainty of its speed? How long would it take, at that speed, to move by one atom, $10^{-10}$ metres?
+>>> soluzione
+**La velocità.** $\Delta v\ge\tfrac\hbar{2m\,\Delta x}=\tfrac{1{,}05\cdot10^{-34}}{2\cdot10^{-3}\cdot10^{-6}}\approx 5{,}3\cdot10^{-26}\ \text{m/s}$.
+@ **The speed.** $\Delta v\ge\tfrac\hbar{2m\,\Delta x}=\tfrac{1.05\cdot10^{-34}}{2\cdot10^{-3}\cdot10^{-6}}\approx 5.3\cdot10^{-26}\ \text{m/s}$.
+---
+**Il tempo.** $\tfrac{10^{-10}}{5{,}3\cdot10^{-26}}\approx 1{,}9\cdot10^{15}$ secondi: sessanta milioni di anni.
+@ **The time.** $\tfrac{10^{-10}}{5.3\cdot10^{-26}}\approx 1.9\cdot10^{15}$ seconds: sixty million years.
+:::
+::: esercizio Il prezzo di stringere un elettrone ¦ The price of squeezing an electron [medio]
+Un elettrone sta in una regione con $\Delta x=5\cdot10^{-11}$ metri. Stima $\Delta p$ e l'energia di movimento $\tfrac{(\Delta p)^2}{2m}$, con $m=9{,}1\cdot10^{-31}\ \text{kg}$, in elettronvolt. Che cosa accade all'energia dimezzando $\Delta x$?
+@ An electron is in a region with $\Delta x=5\cdot10^{-11}$ metres. Estimate $\Delta p$ and the energy of motion $\tfrac{(\Delta p)^2}{2m}$, with $m=9.1\cdot10^{-31}\ \text{kg}$, in electronvolts. What happens to the energy on halving $\Delta x$?
+>>> soluzione
+**La quantità di moto.** $\Delta p\ge\tfrac{1{,}05\cdot10^{-34}}{10^{-10}}=1{,}05\cdot10^{-24}\ \text{kg m/s}$.
+@ **The momentum.** $\Delta p\ge\tfrac{1.05\cdot10^{-34}}{10^{-10}}=1.05\cdot10^{-24}\ \text{kg m/s}$.
+---
+**L'energia.** $\tfrac{(1{,}05\cdot10^{-24})^2}{2\cdot9{,}1\cdot10^{-31}}\approx 6{,}1\cdot10^{-19}\ \text{J}$, circa $3{,}8$ elettronvolt per ogni direzione dello spazio: l'ordine di grandezza delle energie chimiche.
+@ **The energy.** $\tfrac{(1.05\cdot10^{-24})^2}{2\cdot9.1\cdot10^{-31}}\approx 6.1\cdot10^{-19}\ \text{J}$, about $3.8$ electronvolts for each direction of space: the order of magnitude of chemical energies.
+---
+**Dimezzando** $\Delta x$, $\Delta p$ raddoppia e l'energia diventa quattro volte più grande.
+@ **On halving** $\Delta x$, $\Delta p$ doubles and the energy becomes four times larger.
+:::
+::: esercizio Quattro stati per due domande ¦ Four states for two questions [avanzato]
+Trova i quattro stati di due qubit in cui sia $X\otimes X$ sia $Z\otimes Z$ hanno una risposta certa. Scrivi per ciascuno i due valori. Perché formano una base? Quanto è incerta $Z\otimes I$ in ognuno?
+@ Find the four states of two qubits in which both $X\otimes X$ and $Z\otimes Z$ have a certain answer. Write the two values for each. Why do they form a basis? How uncertain is $Z\otimes I$ in each?
+>>> soluzione
+**$Z\otimes Z=+1$** richiede combinazioni di $\ket{00}$ e $\ket{11}$. $X\otimes X$ li scambia, quindi i suoi autovettori sono $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$, con valori $\pm1$.
+@ **$Z\otimes Z=+1$** requires combinations of $\ket{00}$ and $\ket{11}$. $X\otimes X$ swaps them, so its eigenvectors are $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$, with values $\pm1$.
+---
+**$Z\otimes Z=-1$**: allo stesso modo $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$, con $X\otimes X=\pm1$.
+@ **$Z\otimes Z=-1$**: in the same way $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$, with $X\otimes X=\pm1$.
+---
+**La base.** Autovettori di una grandezza con valori diversi sono perpendicolari, e le quattro coppie di valori sono tutte diverse. Sono gli **stati di Bell**.
+@ **The basis.** Eigenvectors of a quantity with different values are perpendicular, and the four pairs of values are all different. These are the **Bell states**.
+---
+**Il singolo qubit.** In ognuno $Z\otimes I$ dà $+1$ e $-1$ alla pari: deviazione $1$. Tutta la certezza sta nelle domande sulla coppia.
+@ **The single qubit.** In each $Z\otimes I$ gives $+1$ and $-1$ evenly: deviation $1$. All the certainty lies in the questions about the pair.
+:::
+
+# domande
+::: domanda Il magnete di mezzo ¦ The magnet in the middle
+Nella fila verticale, orizzontale, verticale, si toglie la lastra che registra le risposte del magnete orizzontale, lasciando che i due rami si ricombinino perfettamente. Che cosa succede al terzo?
+@ In the row vertical, horizontal, vertical, the plate recording the answers of the horizontal magnet is removed, letting the two branches recombine perfectly. What happens at the third?
+( ) Escono tutti in giù. | Nulla ha capovolto lo stato.
+@ They all come out down. | Nothing has flipped the state.
+(x) Gli atomi tornano a uscire tutti in su. | Senza traccia nessuna misura è avvenuta, e lo stato si ricompone.
+@ The atoms all come out up again. | With no trace no measurement took place, and the state recomposes.
+( ) Metà esce ancora in giù. | Servirebbe una traccia del ramo percorso.
+@ Half still come out down. | A trace of the branch taken would be needed.
+:::
+::: domanda Precisione a volontà ¦ Precision at will
+È possibile preparare un elettrone con $\Delta x$ piccolo quanto si vuole?
+@ Is it possible to prepare an electron with $\Delta x$ as small as desired?
+( ) No, il principio di indeterminazione lo vieta. | Vieta solo che siano piccoli tutti e due.
+@ No, the uncertainty principle forbids it. | It only forbids both from being small.
+( ) Sì, senza conseguenze. | La quantità di moto diventa molto incerta.
+@ Yes, with no consequences. | The momentum becomes very uncertain.
+(x) Sì, pagando con una $\Delta p$ grande. | Il limite riguarda il prodotto.
+@ Yes, paying with a large $\Delta p$. | The limit concerns the product.
+:::
+::: domanda Commutatore zero ¦ Zero commutator
+Due grandezze commutano. Quale frase è vera?
+@ Two quantities commute. Which statement is true?
+(x) Esiste una base di stati in cui sono certe entrambe. | Gli autovettori comuni.
+@ There is a basis of states in which both are certain. | The common eigenvectors.
+( ) Danno sempre lo stesso numero. | Possono avere valori del tutto diversi.
+@ They always give the same number. | They may have completely different values.
+( ) Ogni stato le rende certe entrambe. | Vale solo per gli autovettori comuni.
+@ Every state makes both certain. | This holds only for the common eigenvectors.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una misura mette lo stato sul proprio asse, e cancella le risposte di domande con assi diversi.
+@ A measurement puts the state on its own axis, and wipes out the answers of questions with different axes.
+- Nella fila $A$, $B$, $A$ la terza risposta smentisce la prima con probabilità $\tfrac12\sin^2\theta$.
+@ In the row $A$, $B$, $A$ the third answer contradicts the first with probability $\tfrac12\sin^2\theta$.
+- Due grandezze si conoscono insieme quando $AB=BA$.
+@ Two quantities can be known together when $AB=BA$.
+- Altrimenti le deviazioni hanno un prodotto minimo: $\Delta x\,\Delta p\ge\tfrac\hbar2$.
+@ Otherwise the deviations have a minimum product: $\Delta x\,\Delta p\ge\tfrac\hbar2$.
+- Il limite riguarda ciò che uno stato può possedere, prima ancora di qualunque disturbo.
+@ The limit concerns what a state can possess, before any disturbance.
+:::
+**Prima di questa lezione**: [Matrici che contengono domande](unit:osservabili-e-autovalori-2); [Misurare lungo un asse](unit:qubit-3).
+@ **Before this lesson**: [Matrices that contain questions](unit:osservabili-e-autovalori-2); [Measuring along an axis](unit:qubit-3).
+**Dopo questa lezione**: [Energia, tempo, spinte](unit:osservabili-e-autovalori-4); [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+@ **After this lesson**: [Energy, time, pushes](unit:osservabili-e-autovalori-4); [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**Per approfondire**: J. J. Sakurai, *Meccanica quantistica moderna*, sezioni 1.4 e 1.6; R. Feynman, *La fisica di Feynman*, volume III, capitoli 2 e 5; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2.
+@ **Further reading**: J. J. Sakurai, *Modern Quantum Mechanics*, sections 1.4 and 1.6; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 2 and 5; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2.

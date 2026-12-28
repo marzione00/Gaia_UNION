@@ -40,7 +40,7 @@ With probabilities $(p,1-p)$ and $(q,1-q)$ the heads-tails cell equals $p(1-q)$,
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"RY(pi/3) 0; H 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"RY(pi/3) 1; H 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Two quantum systems, one per wire, with two possibilities each. The four bars are the four cells of the table. Advance one gate at a time and observe how the numbers of the first are shared among the possibilities of the second.
 :::

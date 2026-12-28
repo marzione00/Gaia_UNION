@@ -1,0 +1,297 @@
+unit: osservabili-e-autovalori-4
+titolo: Energia, tempo, spinte ¦ Energy, time, pushes
+sottotitolo: Come evolve un qubit, e come si comanda con un'onda ¦ How a qubit evolves, and how it is commanded with a wave
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un'onda debole che capovolge un qubit ¦ A weak wave that flips a qubit
+In un processore quantistico cento qubit stanno sullo stesso pezzo di silicio, a pochi centimetri da un cavo. Dal cavo parte un'onda radio debolissima, per venti miliardesimi di secondo. Il qubit numero $17$ passa da $\ket0$ a $\ket1$. Gli altri novantanove restano dove sono. Che cosa ha di speciale, per loro, quell'onda?
+@ In a quantum processor a hundred qubits sit on the same piece of silicon, a few centimetres from a cable. From the cable comes a very weak radio wave, for twenty billionths of a second. Qubit number $17$ goes from $\ket0$ to $\ket1$. The other ninety-nine stay where they are. What is special, for them, about that wave?
+:::
+Una porta quantistica, sulla carta, è una matrice. In laboratorio è energia che agisce per un certo tempo. La stessa fisica fa funzionare la risonanza magnetica negli ospedali e gli orologi atomici, e si riassume in una curva sola.
+@ A quantum gate, on paper, is a matrix. In the laboratory it is energy acting for a certain time. The same physics makes magnetic resonance in hospitals and atomic clocks work, and it is summed up in a single curve.
+
+# idea
+::: idea Un'altalena e chi la spinge ¦ A swing and whoever pushes it
+Un bambino sull'altalena oscilla con il suo ritmo. Chi spinge piano, ma ogni volta al momento giusto, lo porta sempre più in alto. Chi spinge con la stessa forza a un ritmo sbagliato a volte aiuta e a volte frena, e l'altalena fa movimenti piccoli e confusi. Conta il ritmo molto più della forza.
+@ A child on a swing oscillates at its own rhythm. Someone pushing gently, but each time at the right moment, takes the child higher and higher. Someone pushing with the same force at the wrong rhythm sometimes helps and sometimes brakes, and the swing makes small, confused movements. The rhythm counts much more than the force.
+:::
+Il ritmo di un qubit è la differenza di energia fra i suoi due livelli, divisa per la costante di Planck. Un'onda con quella frequenza lo sposta; un'onda diversa lo fa tremare appena.
+@ The rhythm of a qubit is the energy difference between its two levels, divided by Planck's constant. A wave with that frequency moves it; a different wave barely makes it tremble.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'altalena può salire quanto si vuole. Il qubit arriva a $\ket1$, e se la spinta continua torna indietro.
+@ The swing can go as high as one likes. The qubit reaches $\ket1$, and if the push goes on it comes back.
+- L'altezza dell'altalena si vede in ogni istante. Per il qubit cresce la **probabilità** di trovarlo in $\ket1$, che si legge solo misurando.
+@ The height of the swing can be seen at every instant. For the qubit what grows is the **probability** of finding it in $\ket1$, which is read only by measuring.
+
+# esperimento
+L'onda ha forza $1$ megahertz: vuol dire che, con la frequenza giusta, il qubit fa un'andata e ritorno in un microsecondo.
+@ The wave has strength $1$ megahertz: this means that, with the right frequency, the qubit makes a round trip in one microsecond.
+::: previsione Sbagliare di poco la frequenza ¦ Getting the frequency slightly wrong
+La frequenza del qubit è $5000$ megahertz, quella dell'onda $5001{,}5$. Qual è, più o meno, la probabilità più alta che si riesce a raggiungere?
+@ The frequency of the qubit is $5000$ megahertz, that of the wave $5001.5$. What, more or less, is the highest probability that can be reached?
+( ) $100\%$, basta aspettare un po' di più.
+@ $100\%$, it is enough to wait a little longer.
+( ) Quasi il $100\%$: l'errore è di tre parti su diecimila.
+@ Almost $100\%$: the error is three parts in ten thousand.
+= (x) $31\%$
+= ( ) $0\%$
+>>> esito
+L'errore va confrontato con la forza dell'onda, e qui è una volta e mezza più grande: $\tfrac{1^2}{1^2+1{,}5^2}\approx0{,}31$. La frequenza del qubit, cinquemila volte maggiore, resta fuori dal conto.
+@ The error must be compared with the strength of the wave, and here it is one and a half times larger: $\tfrac{1^2}{1^2+1.5^2}\approx0.31$. The frequency of the qubit, five thousand times larger, stays out of the calculation.
+:::
+::: laboratorio grandezze
+{"vista":"spinta","spinta":1,"scarto":1.5,"tempo":0.28}
+---
+Porta l'errore di frequenza a zero e trova la durata che dà il $100\%$. Raddoppia la forza: come cambia quella durata? Poi osserva la curva in basso: con una spinta più lunga la gobba centrale si allarga o si stringe?
+@ Bring the frequency error to zero and find the length that gives $100\%$. Double the strength: how does that length change? Then watch the lower curve: with a longer push does the central hump widen or shrink?
+:::
+Una spinta lunga e debole è più selettiva: la gobba centrale si stringe, e i qubit con frequenza un poco diversa vengono ignorati. Una spinta breve e forte è più rapida e meno precisa.
+@ A long, weak push is more selective: the central hump shrinks, and qubits with a slightly different frequency are ignored. A short, strong push is faster and less precise.
+
+# formalismo
+**Senza spinte.** L'energia è una grandezza come le altre, con la sua matrice, che per tradizione si chiama $H$, da Hamilton. Attenzione: è la stessa lettera della porta di Hadamard, e il contesto le distingue. I suoi autovettori sono i **livelli**, i suoi autovalori le energie $E_0$ ed $E_1$.
+@ **Without pushes.** Energy is a quantity like the others, with its matrix, which by tradition is called $H$, from Hamilton. Beware: it is the same letter as the Hadamard gate, and the context tells them apart. Its eigenvectors are the **levels**, its eigenvalues the energies $E_0$ and $E_1$.
+::: legge L'energia comanda il tempo ¦ Energy commands time
+Uno stato di energia certa $E$ acquista soltanto una fase: dopo un tempo $t$ è moltiplicato per $e^{-iEt/\hbar}$. Per linearità
+@ A state of definite energy $E$ acquires only a phase: after a time $t$ it is multiplied by $e^{-iEt/\hbar}$. By linearity
+= $$\alpha\ket0+\beta\ket1\ \longrightarrow\ \alpha\,e^{-iE_0t/\hbar}\ket0+\beta\,e^{-iE_1t/\hbar}\ket1.$$
+In forma compatta $\ket{\psi(t)}=U(t)\ket{\psi(0)}$, con $U(t)=e^{-iHt/\hbar}$ unitaria.
+@ In compact form $\ket{\psi(t)}=U(t)\ket{\psi(0)}$, with $U(t)=e^{-iHt/\hbar}$ unitary.
+:::
+Tre conseguenze si leggono subito.
+@ Three consequences can be read at once.
+- I livelli sono **stazionari**: una fase comune è invisibile.
+@ The levels are **stationary**: a common phase is invisible.
+- In una sovrapposizione conta la differenza: lo stato gira attorno all'asse $z$ della sfera con frequenza $f=\tfrac{E_1-E_0}h$. È la lancetta degli orologi di [Dalla fase alla misura](unit:qubit-4).
+@ In a superposition the difference counts: the state turns around the $z$ axis of the sphere with frequency $f=\tfrac{E_1-E_0}h$. It is the hand of the clocks of [From phase to measurement](unit:qubit-4).
+- Le probabilità di $E_0$ ed $E_1$ restano ferme, e con loro l'energia media.
+@ The probabilities of $E_0$ and $E_1$ stay still, and with them the mean energy.
+**Con una spinta.** Per passare da un livello all'altro serve un'onda. Chiamiamo $\Omega$ la sua forza, misurata in andate e ritorni al secondo, e $\Delta$ l'errore di frequenza.
+@ **With a push.** To go from one level to the other a wave is needed. Let $\Omega$ be its strength, measured in round trips a second, and $\Delta$ the frequency error.
+::: lettura Le oscillazioni di Rabi ¦ Rabi oscillations
+{{fig:spintegiusteesbagliate}}
+---
+$$P_1(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\ \sin^2\!\Bigl(\pi\sqrt{\Omega^2+\Delta^2}\;t\Bigr)$$
+[g] $\Delta=0$ : frequenza giusta: arriva fino a $1$ e torna indietro
+@ right frequency: it reaches $1$ and comes back
+[s] $\Delta\ne0$ : frequenza sbagliata: più veloce e più bassa
+@ wrong frequency: faster and lower
+[x] $t=\tfrac1{2\Omega}$ : la spinta che realizza la porta $X$
+@ the push that produces the gate $X$
+:::
+::: metodo Fabbricare una porta ¦ Building a gate
+1. Misura la frequenza del qubit e accorda l'onda, in modo che $\Delta=0$.
+@ Measure the frequency of the qubit and tune the wave, so that $\Delta=0$.
+2. Scegli la forza $\Omega$. Una spinta di durata $t$ ruota lo stato di un angolo $360°\cdot\Omega t$ sulla sfera.
+@ Choose the strength $\Omega$. A push of length $t$ rotates the state by an angle $360°\cdot\Omega t$ on the sphere.
+3. Per una $X$ servono $180°$: $t=\tfrac1{2\Omega}$. Per una sovrapposizione alla pari $90°$: $t=\tfrac1{4\Omega}$.
+@ For an $X$ $180°$ are needed: $t=\tfrac1{2\Omega}$. For an even superposition $90°$: $t=\tfrac1{4\Omega}$.
+4. Sposta la fase iniziale dell'onda per cambiare l'asse di rotazione, fra $x$ e $y$.
+@ Shift the initial phase of the wave to change the axis of rotation, between $x$ and $y$.
+:::
+Rotazioni attorno a $x$ e a $y$, più le rotazioni attorno a $z$ che si ottengono aspettando, bastano per qualunque porta su un qubit. La stazione sulle porte a un qubit partirà da qui.
+@ Rotations around $x$ and $y$, plus the rotations around $z$ obtained by waiting, are enough for any gate on one qubit. The station on single-qubit gates will start from here.
+::: approfondimento Da Rabi all'ospedale ¦ From Rabi to the hospital
+Nel $1938$ Isidor Rabi capovolse i nuclei di un fascio di molecole con un'onda radio, e vide la probabilità salire e scendere al variare del campo. Otto anni dopo la stessa risonanza fu trovata nell'acqua e nella paraffina. In una macchina per risonanza magnetica il campo cambia un poco da punto a punto, e quindi cambia la frequenza dei nuclei di idrogeno: ogni frequenza racconta un posto diverso del corpo. L'onda usata ha fotoni più di cento miliardi di volte meno energetici dei raggi X.
+@ In $1938$ Isidor Rabi flipped the nuclei of a beam of molecules with a radio wave, and saw the probability rise and fall as the field varied. Eight years later the same resonance was found in water and in paraffin. In a magnetic resonance machine the field changes slightly from point to point, and so does the frequency of the hydrogen nuclei: every frequency tells of a different place in the body. The wave used has photons more than a hundred billion times less energetic than X-rays.
+:::
+
+# dimostrazione
+**L'evoluzione è unitaria.** Nella base dei livelli $U(t)$ è diagonale, con elementi di modulo $1$: conserva i prodotti interni. Con una matrice lineare qualunque le probabilità smetterebbero di sommare a uno. Derivando rispetto al tempo si trova $i\hbar\tfrac{\mathrm d}{\mathrm dt}\ket\psi=H\ket\psi$, l'**equazione di Schrödinger**. $\square$
+@ **The evolution is unitary.** In the basis of the levels $U(t)$ is diagonal, with entries of modulus $1$: it preserves inner products. With an arbitrary linear matrix the probabilities would stop adding up to one. Differentiating with respect to time we find $i\hbar\tfrac{\mathrm d}{\mathrm dt}\ket\psi=H\ket\psi$, the **Schrödinger equation**. $\square$
+**La formula di Rabi, con una rotazione.** Guardiamo il qubit da una giostra che gira con la frequenza dell'onda. Lì l'onda è ferma, e spinge attorno all'asse $x$ con frequenza $\Omega$. Il qubit, che gira quasi alla stessa velocità, conserva una rotazione residua $\Delta$ attorno a $z$. Le due insieme sono una rotazione sola, di frequenza $\Omega'=\sqrt{\Omega^2+\Delta^2}$, attorno a un asse inclinato di un angolo $\alpha$ da $z$, con $\sin\alpha=\tfrac\Omega{\Omega'}$.
+@ **The Rabi formula, with a rotation.** Let us watch the qubit from a merry-go-round turning with the frequency of the wave. There the wave is still, and pushes around the $x$ axis with frequency $\Omega$. The qubit, which turns at almost the same speed, keeps a residual rotation $\Delta$ around $z$. The two together are a single rotation, of frequency $\Omega'=\sqrt{\Omega^2+\Delta^2}$, around an axis tilted by an angle $\alpha$ from $z$, with $\sin\alpha=\tfrac\Omega{\Omega'}$.
+Il punto parte dal polo nord e percorre un cerchio attorno a quell'asse. Dopo un angolo $\beta=2\pi\Omega't$ la sua altezza è $z=\cos^2\alpha+\sin^2\alpha\cos\beta$. Quindi
+@ The point starts from the north pole and follows a circle around that axis. After an angle $\beta=2\pi\Omega't$ its height is $z=\cos^2\alpha+\sin^2\alpha\cos\beta$. So
+= $$P_1=\frac{1-z}2=\sin^2\alpha\;\frac{1-\cos\beta}2=\frac{\Omega^2}{\Omega'^2}\sin^2(\pi\Omega't).\qquad\square$$
+Con l'asse inclinato il cerchio manca il polo sud, e per questo con la frequenza sbagliata $\ket1$ resta fuori portata.
+@ With a tilted axis the circle misses the south pole: this is why with the wrong frequency $\ket1$ stays out of reach.
+
+# esempi
+::: esempio Una porta in venti nanosecondi ¦ A gate in twenty nanoseconds
+Si vuole una porta $X$ lunga $20$ nanosecondi. Quale forza serve? Un qubit vicino ha frequenza diversa di $200$ megahertz: quanto lo disturba, al massimo, la stessa onda?
+@ A gate $X$ lasting $20$ nanoseconds is wanted. What strength is needed? A neighbouring qubit has a frequency different by $200$ megahertz: how much, at most, does the same wave disturb it?
+**La forza.** $\Omega=\tfrac1{2t}=\tfrac1{4\cdot10^{-8}}=25$ megahertz.
+@ **The strength.** $\Omega=\tfrac1{2t}=\tfrac1{4\cdot10^{-8}}=25$ megahertz.
+**Il vicino.** $\tfrac{25^2}{25^2+200^2}=\tfrac{625}{40\,625}\approx 1{,}5\%$.
+@ **The neighbour.** $\tfrac{25^2}{25^2+200^2}=\tfrac{625}{40\,625}\approx 1.5\%$.
+**La lettura.** Troppo, per un calcolo lungo. I rimedi sono spinte che salgono e scendono dolcemente, frequenze più distanti, porte più lente. Ognuno costa qualcosa.
+@ **The reading.** Too much, for a long computation. The remedies are pushes that rise and fall gently, frequencies further apart, slower gates. Each costs something.
+:::
+::: esempio Perché così freddo? ¦ Why so cold?
+Un circuito superconduttore ha $f=5$ gigahertz. A quale temperatura il calore ha l'energia $hf$ di un salto? Quanto spesso il qubit sarebbe in $\ket1$ da solo, a $20$ millikelvin e a temperatura ambiente? La costante di Boltzmann è $1{,}38\cdot10^{-23}\ \text{J/K}$.
+@ A superconducting circuit has $f=5$ gigahertz. At what temperature does heat have the energy $hf$ of a jump? How often would the qubit be in $\ket1$ by itself, at $20$ millikelvin and at room temperature? Boltzmann's constant is $1.38\cdot10^{-23}\ \text{J/K}$.
+**La temperatura.** $\tfrac{6{,}63\cdot10^{-34}\cdot5\cdot10^9}{1{,}38\cdot10^{-23}}\approx 0{,}24$ kelvin.
+@ **The temperature.** $\tfrac{6.63\cdot10^{-34}\cdot5\cdot10^9}{1.38\cdot10^{-23}}\approx 0.24$ kelvin.
+**A $20$ millikelvin.** Il rapporto è $12$, e la probabilità circa $e^{-12}\approx 6\cdot10^{-6}$. **A $300$ kelvin** è praticamente $50\%$.
+@ **At $20$ millikelvin.** The ratio is $12$, and the probability about $e^{-12}\approx 6\cdot10^{-6}$. **At $300$ kelvin** it is practically $50\%$.
+**La lettura.** I frigoriferi dei processori quantistici servono a cominciare ogni calcolo da $\ket0$.
+@ **The reading.** The refrigerators of quantum processors serve to begin every computation from $\ket0$.
+:::
+::: esempio Ascoltare l'acqua del corpo ¦ Listening to the water of the body
+Un nucleo di idrogeno in un campo di $1$ tesla ha frequenza $42{,}6$ megahertz. In una macchina da $1{,}5$ tesla, quale onda serve? Se il campo cresce di $10$ millitesla per metro, quanto differiscono le frequenze di due punti distanti un millimetro?
+@ A hydrogen nucleus in a field of $1$ tesla has frequency $42.6$ megahertz. In a machine of $1.5$ teslas, what wave is needed? If the field grows by $10$ milliteslas per metre, how much do the frequencies of two points one millimetre apart differ?
+**L'onda.** $42{,}6\cdot1{,}5\approx 63{,}9$ megahertz, poco sotto le radio in modulazione di frequenza.
+@ **The wave.** $42.6\cdot1.5\approx 63.9$ megahertz, a little below FM radio.
+**La differenza.** Il campo cambia di $10^{-5}$ tesla: $42{,}6\cdot10^6\cdot10^{-5}=426$ hertz.
+@ **The difference.** The field changes by $10^{-5}$ teslas: $42.6\cdot10^6\cdot10^{-5}=426$ hertz.
+**La lettura.** Per separarli serve una spinta debole e lunga, con $\Omega$ minore di $426$ hertz: qualche millisecondo. La nitidezza dell'immagine si paga in tempo.
+@ **The reading.** To separate them a weak, long push is needed, with $\Omega$ smaller than $426$ hertz: a few milliseconds. The sharpness of the image is paid for in time.
+:::
+```python Tanti passi piccoli ¦ Many small steps
+from math import hypot, pi, sin
+
+def ⟦simula¦simulate⟧(⟦forza¦strength⟧, ⟦scarto¦error⟧, t, ⟦passi¦steps⟧=20000):
+    # ⟦equazione di Schrödinger vista dalla giostra, un passo alla volta¦Schrödinger equation seen from the merry-go-round, one step at a time⟧
+    a, b, dt = 1 + 0j, 0j, t / ⟦passi¦steps⟧
+    for _ in range(⟦passi¦steps⟧):
+        ⟦meta_a¦half_a⟧ = a - 0.5j * dt * pi * (⟦scarto¦error⟧ * a + ⟦forza¦strength⟧ * b)
+        ⟦meta_b¦half_b⟧ = b - 0.5j * dt * pi * (⟦forza¦strength⟧ * a - ⟦scarto¦error⟧ * b)
+        a -= 1j * dt * pi * (⟦scarto¦error⟧ * ⟦meta_a¦half_a⟧ + ⟦forza¦strength⟧ * ⟦meta_b¦half_b⟧)
+        b -= 1j * dt * pi * (⟦forza¦strength⟧ * ⟦meta_a¦half_a⟧ - ⟦scarto¦error⟧ * ⟦meta_b¦half_b⟧)
+    return abs(b) ** 2
+
+print("⟦forza  scarto  tempo  simulata  formula¦strength  error  time  simulated  formula⟧")
+for f, d, t in ((1, 0, 0.5), (1, 0, 0.25), (1, 1.5, 0.28), (1, 1.5, 0.5), (3, 1.5, 0.15)):
+    w = hypot(f, d)
+    print(f"{f:5} {d:7} {t:6} {⟦simula¦simulate⟧(f, d, t):9.4f} {(f / w * sin(pi * w * t)) ** 2:8.4f}")
+>>> uscita
+⟦forza  scarto  tempo  simulata  formula¦strength  error  time  simulated  formula⟧
+    1       0    0.5    1.0000   1.0000
+    1       0   0.25    0.5000   0.5000
+    1     1.5   0.28    0.3076   0.3076
+    1     1.5    0.5    0.0286   0.0286
+    3     1.5   0.15    0.7999   0.7999
+```
+Il programma conosce soltanto l'equazione: a ogni passo aggiorna le due ampiezze di pochissimo. La formula di Rabi salta tutti i passi con un'idea, la giostra.
+@ The program knows only the equation: at each step it updates the two amplitudes by very little. The Rabi formula skips all the steps with one idea, the merry-go-round.
+
+# errori
+::: errore Un qubit lasciato in pace resta fermo ¦ A qubit left alone stays still
+Resta fermo in $\ket0$ o in $\ket1$. In una sovrapposizione gira attorno all'asse $z$ miliardi di volte al secondo. Chi programma non lo nota, perché l'elettronica conta i giri e regola la fase di ogni onda seguente.
+@ It stays still in $\ket0$ or in $\ket1$. In a superposition it turns around the $z$ axis billions of times a second. The programmer does not notice, because the electronics counts the turns and adjusts the phase of every following wave.
+:::
+::: errore Aumentare la forza per correggere la frequenza ¦ Raising the strength to correct the frequency
+Con $\Omega$ molto maggiore di $\Delta$ l'errore pesa meno, ed è vero. Ma la gobba si allarga, e l'onda comincia a muovere anche i qubit vicini. Accordare la frequenza costa meno.
+@ With $\Omega$ much larger than $\Delta$ the error weighs less, and this is true. But the hump widens, and the wave begins to move the neighbouring qubits too. Tuning the frequency costs less.
+:::
+::: errore Più a lungo, più lontano ¦ Longer means further
+Una spinta doppia di quella giusta riporta il qubit in $\ket0$. La probabilità oscilla, e il tempo va dosato: un errore del $5\%$ sulla durata lascia lo $0{,}6\%$ di probabilità nel posto sbagliato.
+@ A push twice as long as the right one brings the qubit back to $\ket0$. The probability oscillates, and the time must be measured out: an error of $5\%$ in the length leaves $0.6\%$ of probability in the wrong place.
+:::
+
+# esercizi
+::: esercizio Mezza spinta ¦ Half a push [base]
+Con $\Omega=2$ megahertz e frequenza giusta, quanto dura una porta $X$? Dopo un terzo di quel tempo, quanto vale $P_1$?
+@ With $\Omega=2$ megahertz and the right frequency, how long does a gate $X$ last? After a third of that time, what is $P_1$?
+>>> soluzione
+**La durata.** $\tfrac1{2\cdot2}=0{,}25$ microsecondi.
+@ **The length.** $\tfrac1{2\cdot2}=0.25$ microseconds.
+---
+**A un terzo.** La rotazione è di $60°$ sulla sfera, e $P_1=\sin^230°=0{,}25$.
+@ **At one third.** The rotation is $60°$ on the sphere, and $P_1=\sin^230°=0.25$.
+:::
+::: esercizio Errore uguale alla forza ¦ Error equal to the strength [base]
+Se $\Delta=\Omega=1$ megahertz, qual è la massima $P_1$? Dopo quanto tempo la si raggiunge la prima volta?
+@ If $\Delta=\Omega=1$ megahertz, what is the largest $P_1$? After how long is it first reached?
+>>> soluzione
+**Il massimo.** $\tfrac1{1+1}=0{,}5$.
+@ **The maximum.** $\tfrac1{1+1}=0.5$.
+---
+**Il tempo.** $\Omega'=\sqrt2$, e il seno vale $1$ per $t=\tfrac1{2\sqrt2}\approx 0{,}354$ microsecondi, prima che con la frequenza giusta.
+@ **The time.** $\Omega'=\sqrt2$, and the sine is $1$ at $t=\tfrac1{2\sqrt2}\approx 0.354$ microseconds, earlier than with the right frequency.
+:::
+::: esercizio Trovare la frequenza di un qubit ¦ Finding the frequency of a qubit [medio]
+Un qubit appena costruito ha frequenza ignota. Si mandano spinte di forza $0{,}1$ megahertz e durata $5$ microsecondi, cambiando la frequenza a ogni serie. Che cosa si osserva? Quanto è larga la gobba, a metà altezza, più o meno? E con spinte dieci volte più deboli e più lunghe?
+@ A newly built qubit has unknown frequency. Pushes of strength $0.1$ megahertz and length $5$ microseconds are sent, changing the frequency at every series. What is observed? How wide is the hump, at half height, more or less? And with pushes ten times weaker and longer?
+>>> soluzione
+**Il segnale.** $P_1$ resta vicina a zero tranne vicino alla frequenza del qubit, dove sale fino a $1$, perché $\Omega t=\tfrac12$.
+@ **The signal.** $P_1$ stays near zero except near the frequency of the qubit, where it rises to $1$, because $\Omega t=\tfrac12$.
+---
+**La larghezza.** Per $\Delta=\Omega$ il massimo possibile è già $\tfrac12$, e con questa durata $P_1=\tfrac12\sin^2(\pi\sqrt2\cdot0{,}5)\approx 0{,}32$. La metà altezza cade a $\Delta\approx0{,}8\,\Omega$: la gobba è larga circa $0{,}16$ megahertz.
+@ **The width.** For $\Delta=\Omega$ the largest possible value is already $\tfrac12$, and with this length $P_1=\tfrac12\sin^2(\pi\sqrt2\cdot0.5)\approx 0.32$. Half height falls at $\Delta\approx0.8\,\Omega$: the hump is about $0.16$ megahertz wide.
+---
+**Dieci volte più lunghe** la stringono di dieci volte. Conviene cominciare con spinte forti, per trovare la zona, e poi indebolirle.
+@ **Ten times longer** pushes make it ten times narrower. It pays to begin with strong pushes, to find the region, and then weaken them.
+:::
+::: esercizio Girare aspettando ¦ Turning by waiting [medio]
+Un qubit con $f=5$ gigahertz è in $\ket+$. In quale stato si trova dopo $50$ picosecondi? E dopo $100$? Quanto deve essere preciso un orologio per sapere la fase entro un grado?
+@ A qubit with $f=5$ gigahertz is in $\ket+$. In which state is it after $50$ picoseconds? And after $100$? How precise must a clock be to know the phase within one degree?
+>>> soluzione
+**Il giro.** Un giro completo dura $\tfrac1{5\cdot10^9}=200$ picosecondi.
+@ **The turn.** A full turn takes $\tfrac1{5\cdot10^9}=200$ picoseconds.
+---
+**Gli stati.** Dopo $50$ picosecondi ha girato di $90°$ attorno a $z$: $\tfrac{\ket0-i\ket1}{\sqrt2}$, con i segni della nostra convenzione. Dopo $100$ è in $\ket-$.
+@ **The states.** After $50$ picoseconds it has turned by $90°$ around $z$: $\tfrac{\ket0-i\ket1}{\sqrt2}$, with the signs of our convention. After $100$ it is in $\ket-$.
+---
+**L'orologio.** $\tfrac{200}{360}\approx0{,}56$ picosecondi per grado.
+@ **The clock.** $\tfrac{200}{360}\approx0.56$ picoseconds per degree.
+:::
+::: esercizio Una piccola imprecisione sulla durata ¦ A small error in the length [avanzato]
+Con frequenza giusta una spinta dura $(1+\varepsilon)$ volte il tempo della porta $X$. Mostra che la probabilità di restare in $\ket0$ è circa $\tfrac{\pi^2\varepsilon^2}4$. Quanto vale per $\varepsilon=1\%$? Quante porte così si possono mettere in fila prima che l'errore, sommandosi in ampiezza sempre nello stesso verso, arrivi al $10\%$?
+@ With the right frequency a push lasts $(1+\varepsilon)$ times the time of the gate $X$. Show that the probability of staying in $\ket0$ is about $\tfrac{\pi^2\varepsilon^2}4$. What is it for $\varepsilon=1\%$? How many such gates can be put in a row before the error, adding up in amplitude always in the same direction, reaches $10\%$?
+>>> soluzione
+**La probabilità.** $P_0=\cos^2\bigl(\tfrac\pi2(1+\varepsilon)\bigr)=\sin^2\tfrac{\pi\varepsilon}2\approx\tfrac{\pi^2\varepsilon^2}4$.
+@ **The probability.** $P_0=\cos^2\bigl(\tfrac\pi2(1+\varepsilon)\bigr)=\sin^2\tfrac{\pi\varepsilon}2\approx\tfrac{\pi^2\varepsilon^2}4$.
+---
+**Con l'uno per cento.** $2{,}5\cdot10^{-4}$: sembra trascurabile.
+@ **With one per cent.** $2.5\cdot10^{-4}$: it looks negligible.
+---
+**In fila** gli angoli si sommano: dopo $k$ porte l'errore è $\tfrac{\pi^2k^2\varepsilon^2}4$. Arriva a $0{,}1$ per $k=\tfrac{2\sqrt{0{,}1}}{\pi\varepsilon}\approx 20$. Gli errori sistematici crescono con il quadrato del numero di porte, quelli casuali solo in proporzione.
+@ **In a row** the angles add up: after $k$ gates the error is $\tfrac{\pi^2k^2\varepsilon^2}4$. It reaches $0.1$ for $k=\tfrac{2\sqrt{0.1}}{\pi\varepsilon}\approx 20$. Systematic errors grow with the square of the number of gates, random ones only in proportion.
+:::
+
+# domande
+::: domanda Una fase per tutti ¦ A phase for all
+Si aumentano di $1$ joule entrambi i livelli di un qubit. Che cosa cambia nei suoi esperimenti?
+@ Both levels of a qubit are raised by $1$ joule. What changes in its experiments?
+(x) Nulla: conta soltanto la differenza fra i livelli. | Si aggiunge una fase comune, invisibile.
+@ Nothing: only the difference between the levels counts. | A common, invisible phase is added.
+( ) Passa in $\ket1$ da solo. | Un livello stazionario resta dov'è.
+@ It goes to $\ket1$ by itself. | A stationary level stays where it is.
+( ) Gira più in fretta. | La frequenza è la differenza delle energie, che resta uguale.
+@ It turns faster. | The frequency is the difference of the energies, which stays the same.
+:::
+::: domanda Spinta doppia ¦ Double push
+Una spinta lunga $t$ porta $\ket0$ in $\ket1$. Che cosa fa una spinta lunga $2t$?
+@ A push of length $t$ takes $\ket0$ to $\ket1$. What does a push of length $2t$ do?
+( ) Porta in $\ket1$ con più sicurezza. | A $t$ la sicurezza era già completa.
+@ It takes it to $\ket1$ more surely. | At $t$ it was already complete.
+(x) Riporta in $\ket0$. | È un giro completo sulla sfera.
+@ It brings it back to $\ket0$. | It is a full turn on the sphere.
+( ) Distrugge il qubit. | L'energia in gioco è quella di un fotone di microonde.
+@ It destroys the qubit. | The energy involved is that of a microwave photon.
+:::
+::: domanda Il ritmo e la forza ¦ Rhythm and strength
+Un'onda sbaglia frequenza di $2$ megahertz. Con quale forza disturba di più un qubit?
+@ A wave has a frequency wrong by $2$ megahertz. With what strength does it disturb a qubit most?
+(x) Con $10$ megahertz. | $\tfrac{100}{100+4}$, cioè il $96\%$.
+@ With $10$ megahertz. | $\tfrac{100}{100+4}$, that is $96\%$.
+( ) La forza è indifferente: conta solo la frequenza. | Conta il rapporto fra le due.
+@ The strength does not matter: only the frequency counts. | What counts is the ratio of the two.
+( ) Con $0{,}1$ megahertz, perché agisce più a lungo. | Il massimo raggiungibile sarebbe $0{,}25\%$, per qualunque durata.
+@ With $0.1$ megahertz, because it acts longer. | The most it could reach is $0.25\%$, for any length.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Uno stato di energia certa acquista solo una fase; una sovrapposizione gira con frequenza $\tfrac{E_1-E_0}h$.
+@ A state of definite energy acquires only a phase; a superposition turns with frequency $\tfrac{E_1-E_0}h$.
+- L'evoluzione di un sistema isolato è unitaria: $U(t)=e^{-iHt/\hbar}$.
+@ The evolution of an isolated system is unitary: $U(t)=e^{-iHt/\hbar}$.
+- Un'onda accordata porta da $\ket0$ a $\ket1$ e ritorno, con frequenza $\Omega$.
+@ A tuned wave takes the qubit from $\ket0$ to $\ket1$ and back, with frequency $\Omega$.
+- Con un errore $\Delta$ la probabilità si ferma a $\tfrac{\Omega^2}{\Omega^2+\Delta^2}$.
+@ With an error $\Delta$ the probability stops at $\tfrac{\Omega^2}{\Omega^2+\Delta^2}$.
+- Spinte lunghe e deboli distinguono frequenze vicine; spinte brevi e forti sono rapide e meno selettive.
+@ Long, weak pushes tell close frequencies apart; short, strong ones are fast and less selective.
+:::
+**Prima di questa lezione**: [Domande che si disturbano](unit:osservabili-e-autovalori-3); [Dalla fase alla misura](unit:qubit-4).
+@ **Before this lesson**: [Questions that disturb each other](unit:osservabili-e-autovalori-3); [From phase to measurement](unit:qubit-4).
+**Dopo questa lezione**: [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1).
+@ **After this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1).
+**Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitoli 8 e 9; J. J. Sakurai, *Meccanica quantistica moderna*, sezioni 2.1 e 5.5; P. Krantz e altri, «A quantum engineer's guide to superconducting qubits», 2019.
+@ **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 8 and 9; J. J. Sakurai, *Modern Quantum Mechanics*, sections 2.1 and 5.5; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019.

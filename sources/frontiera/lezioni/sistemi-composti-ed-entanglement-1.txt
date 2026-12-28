@@ -1,0 +1,304 @@
+unit: sistemi-composti-ed-entanglement-1
+titolo: Due qubit, quattro ampiezze ¦ Two qubits, four amplitudes
+sottotitolo: Una tabella che dice tutto della coppia ¦ A table that says everything about the pair
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una coppia descritta, due singoli no ¦ A pair described, two singles not
+Ada e Bruno hanno un qubit ciascuno. Un amico fidato scrive su un foglio lo stato della coppia, completo: quattro numeri, nessun dubbio. Ada chiede: «E il mio, da solo, in che stato è?». L'amico guarda il foglio a lungo e risponde: «Nessuno». Che cosa può voler dire conoscere tutto di una coppia e nulla delle sue parti?
+@ Ada and Bruno have one qubit each. A trusted friend writes on a sheet the state of the pair, complete: four numbers, no doubt. Ada asks: “And mine, alone, what state is it in?”. The friend looks at the sheet for a long while and answers: “None”. What can it mean to know everything about a pair and nothing about its parts?
+:::
+Con gli oggetti di ogni giorno è impossibile: sapere tutto di una coppia di guanti significa sapere tutto del destro e del sinistro. Erwin Schrödinger, nel $1935$, scrisse che questa è la caratteristica che separa la meccanica quantistica da ogni idea precedente, e le diede un nome: intreccio, *entanglement*.
+@ With everyday objects this is impossible: knowing everything about a pair of gloves means knowing everything about the right one and the left one. Erwin Schrödinger, in $1935$, wrote that this is the feature that separates quantum mechanics from every earlier idea, and gave it a name: *entanglement*.
+
+# idea
+::: idea Un calendario di appuntamenti ¦ A calendar of appointments
+Pensa a una tabella con le mattine di Ada nelle righe e quelle di Bruno nelle colonne: ogni casella dice quanto è probabile che lei faccia una cosa e lui un'altra. Se i due vivono ognuno per conto proprio, la tabella si riempie moltiplicando le abitudini dell'una per quelle dell'altro, e tutte le righe si somigliano. Se si sono messi d'accordo, le caselle seguono un disegno che nessuna moltiplicazione produce.
+@ Think of a table with Ada's mornings in the rows and Bruno's in the columns: each cell says how probable it is that she does one thing and he another. If the two live each on their own, the table is filled by multiplying the habits of one by those of the other, and all the rows look alike. If they have made arrangements, the cells follow a pattern that no multiplication produces.
+:::
+Per due qubit la tabella contiene ampiezze, con segno e fase. È sempre due per due, è sempre completa, e a volte si scompone, a volte no.
+@ For two qubits the table contains amplitudes, with sign and phase. It is always two by two, it is always complete, and sometimes it can be taken apart, sometimes not.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nel calendario ognuno ha comunque un'abitudine sua, che si ricava sommando le caselle. Per un qubit intrecciato quella somma dà probabilità, e nessuno stato $\alpha\ket0+\beta\ket1$ la riproduce per tutte le misure.
+@ In the calendar everyone still has a habit of their own, obtained by adding the cells. For an entangled qubit that sum gives probabilities, and no state $\alpha\ket0+\beta\ket1$ reproduces it for all measurements.
+- Un accordo si prende parlando. Qui il legame sta nello stato, e resta anche quando i due sono lontani e zitti.
+@ An arrangement is made by talking. Here the bond lies in the state, and stays even when the two are far apart and silent.
+
+# esperimento
+La tabella ha le cifre del qubit $1$, a sinistra nel ket, sulle righe, e quelle del qubit $0$ sulle colonne. Con quattro ampiezze uguali i due qubit sono indipendenti: ognuno è in $\ket+$.
+@ The table has the digits of qubit $1$, on the left in the ket, on the rows, and those of qubit $0$ on the columns. With four equal amplitudes the two qubits are independent: each is in $\ket+$.
+::: previsione Cambiare un segno ¦ Changing one sign
+Si cambia soltanto il segno dell'ultima ampiezza, quella di $\ket{11}$. Le quattro probabilità restano $25\%$. Che cosa diventa la coppia?
+@ Only the sign of the last amplitude is changed, that of $\ket{11}$. The four probabilities stay $25\%$. What becomes of the pair?
+( ) Resta un prodotto: le probabilità sono uguali.
+@ It stays a product: the probabilities are equal.
+( ) Un prodotto di $\ket+$ e $\ket-$.
+@ A product of $\ket+$ and $\ket-$.
+(x) Una coppia intrecciata al massimo.
+@ A maximally entangled pair.
+( ) Uno stato impossibile.
+@ An impossible state.
+>>> esito
+Le due righe sono ora $(1,1)$ e $(1,-1)$: puntano in direzioni perpendicolari. Se fosse un prodotto sarebbero proporzionali. $\ket+\ket-$ avrebbe invece due segni meno, nelle caselle $01$ e $11$.
+@ The two rows are now $(1,1)$ and $(1,-1)$: they point in perpendicular directions. Were it a product they would be proportional. $\ket+\ket-$ would have two minus signs instead, in the cells $01$ and $11$.
+:::
+::: laboratorio coppie
+{"vista":"tabella","ampiezze":[1,1,1,1]}
+---
+Cambia un segno, poi un altro: quanti segni meno rendono intrecciata la tabella, e quanti no? Poi costruisci uno stato in cui il qubit $1$ dà sempre $0$. È un prodotto?
+@ Change one sign, then another: how many minus signs make the table entangled, and how many do not? Then build a state in which qubit $1$ always gives $0$. Is it a product?
+:::
+Con un numero dispari di segni meno le righe sono perpendicolari, con un numero pari sono proporzionali. Le due sfere a destra raccontano ciò che ogni qubit sa da solo: una freccia piena, oppure una freccia accorciata fino a sparire.
+@ With an odd number of minus signs the rows are perpendicular, with an even number they are proportional. The two spheres on the right tell what each qubit knows alone: a full arrow, or an arrow shortened until it vanishes.
+
+# formalismo
+::: definizione Stato di due qubit ¦ State of two qubits
+Lo stato di una coppia è
+@ The state of a pair is
+= $$\ket\Psi=a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11},\qquad |a|^2+|b|^2+|c|^2+|d|^2=1.$$
+Le due cifre del ket sono il qubit $1$ e il qubit $0$, da sinistra.
+@ The two digits of the ket are qubit $1$ and qubit $0$, from the left.
+:::
+::: lettura Le ampiezze piegate in tabella ¦ The amplitudes folded into a table
+{{fig:tavoladiquattro}}
+---
+$$C=\begin{pmatrix}\parte{r}{a}&\parte{r}{b}\\c&d\end{pmatrix},\qquad P(\text{⟦qubit 1 dà 0¦qubit 1 gives 0⟧})=\parte{r}{|a|^2+|b|^2}$$
+[s] ⟦righe¦rows⟧ : la cifra del qubit $1$
+@ the digit of qubit $1$
+[d] ⟦colonne¦columns⟧ : la cifra del qubit $0$
+@ the digit of qubit $0$
+[r] ⟦prima riga¦first row⟧ : ciò che resta, dopo aver riscalato, se il qubit $1$ dà $0$: lo stato del qubit $0$ in quel caso
+@ what is left, after rescaling, if qubit $1$ gives $0$: the state of qubit $0$ in that case
+:::
+**Stati prodotto.** Se il qubit $1$ è in $\alpha\ket0+\beta\ket1$ e il qubit $0$ in $\gamma\ket0+\delta\ket1$, la tabella è fatta di prodotti:
+@ **Product states.** If qubit $1$ is in $\alpha\ket0+\beta\ket1$ and qubit $0$ in $\gamma\ket0+\delta\ket1$, the table is made of products:
+= $$\begin{pmatrix}\alpha\gamma&\alpha\delta\\\beta\gamma&\beta\delta\end{pmatrix}.$$
+Ogni riga è un multiplo di $(\gamma,\delta)$. Misurare un qubit, allora, lascia l'altro com'era.
+@ Every row is a multiple of $(\gamma,\delta)$. Measuring one qubit, then, leaves the other as it was.
+::: definizione Entanglement ¦ Entanglement
+Uno stato che si può scrivere come prodotto si dice **separabile**. Tutti gli altri sono **intrecciati**.
+@ A state that can be written as a product is called **separable**. All the others are **entangled**.
+:::
+Quanti sono gli uni e gli altri? Uno stato di un qubit ha due numeri liberi, i due angoli della sfera, quindi una coppia separabile ne ha quattro. Uno stato qualunque della coppia ne ha sei: otto parti reali e immaginarie, meno la lunghezza e la fase comune. I prodotti sono una superficie sottile in uno spazio più grande, e una tabella scelta a caso è quasi sempre intrecciata.
+@ How many are there of each? A state of one qubit has two free numbers, the two angles of the sphere, so a separable pair has four. A general state of the pair has six: eight real and imaginary parts, minus the length and the common phase. Products are a thin surface in a larger space, and a table chosen at random is almost always entangled.
+**Come nasce un legame.** Le porte su un qubit solo mandano prodotti in prodotti. Ne serve una che tocchi entrambi:
+@ **How a bond is born.** Gates on a single qubit send products to products. One that touches both is needed:
+= $$\ket{00}\ \xrightarrow{\ H_1\ }\ \tfrac{\ket{00}+\ket{10}}{\sqrt2}\ \xrightarrow{\ C_{10}\ }\ \tfrac{\ket{00}+\ket{11}}{\sqrt2}.$$
+::: laboratorio circuiti
+{"qubit":2,"porte":"H 1; CNOT 1 0","esempi":false}
+---
+Avanza una porta alla volta e guarda le sfere dei due qubit: dopo quale porta le frecce spariscono? Poi aggiungi una $Z$ sul qubit $1$ e una $X$ sul qubit $0$: le quattro probabilità cambiano? Le frecce tornano?
+@ Go forward one gate at a time and watch the spheres of the two qubits: after which gate do the arrows vanish? Then add a $Z$ on qubit $1$ and an $X$ on qubit $0$: do the four probabilities change? Do the arrows come back?
+:::
+Partendo dai quattro stati $\ket{00},\ket{01},\ket{10},\ket{11}$ lo stesso circuito produce i quattro **stati di Bell**, $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ e $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$: una base della coppia fatta solo di stati intrecciati.
+@ Starting from the four states $\ket{00},\ket{01},\ket{10},\ket{11}$ the same circuit produces the four **Bell states**, $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ and $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$: a basis of the pair made only of entangled states.
+::: approfondimento Un articolo scritto per criticare ¦ An article written to criticize
+Nel maggio del $1935$ Albert Einstein, Boris Podolsky e Nathan Rosen pubblicarono un esempio di due particelle con questa proprietà, per sostenere che la meccanica quantistica fosse incompleta: se misurando la prima si può prevedere con certezza la seconda, lontana, la seconda doveva avere già un valore, e la teoria lo ignorava. Schrödinger rispose pochi mesi dopo coniando la parola. Per trent'anni sembrò una discussione filosofica. Nell'ultima lezione di questa stazione diventerà un esperimento, con un punteggio.
+@ In May $1935$ Albert Einstein, Boris Podolsky and Nathan Rosen published an example of two particles with this property, to argue that quantum mechanics was incomplete: if by measuring the first one can predict the second with certainty, far away, the second must already have had a value, and the theory ignored it. Schrödinger replied a few months later by coining the word. For thirty years it seemed a philosophical discussion. In the last lesson of this station it will become an experiment, with a score.
+:::
+
+# dimostrazione
+**La coppia di Bell è priva di fattori.** Se $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ fosse un prodotto, avremmo $\alpha\delta=0$ e $\beta\gamma=0$, ma anche $\alpha\gamma\ne0$ e $\beta\delta\ne0$. Le ultime due dicono che nessuno dei quattro numeri è zero, le prime due che almeno uno lo è. $\square$
+@ **The Bell pair has no factors.** If $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ were a product, we would have $\alpha\delta=0$ and $\beta\gamma=0$, and also $\alpha\gamma\ne0$ and $\beta\delta\ne0$. The last two say that none of the four numbers is zero, the first two that at least one is. $\square$
+**Nessuno stato proprio.** Nella coppia di Bell supponiamo che il qubit $1$, da solo, si comporti come uno stato $\ket\chi$. Misurandolo nella base che contiene $\ket\chi$ darebbe quella risposta con certezza. Ma in qualunque base $\ket e,\ket f$ le due risposte sono alla pari: se $\ket e=\alpha\ket0+\beta\ket1$, la parte della coppia che risponde $\ket e$ è $\tfrac1{\sqrt2}(\bar\alpha\ket0+\bar\beta\ket1)$, di quadrato $\tfrac12$. Quindi $\ket\chi$ manca. $\square$
+@ **No state of its own.** In the Bell pair suppose that qubit $1$, alone, behaves like a state $\ket\chi$. Measuring it in the basis containing $\ket\chi$ would give that answer with certainty. But in any basis $\ket e,\ket f$ the two answers are even: if $\ket e=\alpha\ket0+\beta\ket1$, the part of the pair answering $\ket e$ is $\tfrac1{\sqrt2}(\bar\alpha\ket0+\bar\beta\ket1)$, with square $\tfrac12$. So $\ket\chi$ is missing. $\square$
+**Porte locali e prodotti.** $(U\otimes V)(\ket\chi\ket\phi)=(U\ket\chi)(V\ket\phi)$: un prodotto resta un prodotto. E poiché $U$ e $V$ si possono invertire, uno stato intrecciato resta intrecciato. $\square$
+@ **Local gates and products.** $(U\otimes V)(\ket\chi\ket\phi)=(U\ket\chi)(V\ket\phi)$: a product stays a product. And since $U$ and $V$ can be inverted, an entangled state stays entangled. $\square$
+
+# esempi
+::: esempio Da due qubit alla tabella e ritorno ¦ From two qubits to the table and back
+Il qubit $1$ è in $0{,}6\ket0+0{,}8\ket1$, il qubit $0$ in $\tfrac{\ket0-\ket1}{\sqrt2}$. Scrivi la tabella. Quanto è probabile che le due cifre siano uguali?
+@ Qubit $1$ is in $0.6\ket0+0.8\ket1$, qubit $0$ in $\tfrac{\ket0-\ket1}{\sqrt2}$. Write the table. How probable is it that the two digits are equal?
+**La tabella.** $\tfrac1{\sqrt2}\begin{pmatrix}0{,}6&-0{,}6\\0{,}8&-0{,}8\end{pmatrix}$. La seconda riga è la prima moltiplicata per $\tfrac43$.
+@ **The table.** $\tfrac1{\sqrt2}\begin{pmatrix}0.6&-0.6\\0.8&-0.8\end{pmatrix}$. The second row is the first multiplied by $\tfrac43$.
+**Cifre uguali.** $\tfrac{0{,}36}2+\tfrac{0{,}64}2=0{,}5$.
+@ **Equal digits.** $\tfrac{0.36}2+\tfrac{0.64}2=0.5$.
+**La lettura.** Tornando indietro: la direzione di una riga dà il qubit $0$, le lunghezze delle due righe, $0{,}6$ e $0{,}8$, il qubit $1$.
+@ **The reading.** Going back: the direction of a row gives qubit $0$, the lengths of the two rows, $0.6$ and $0.8$, qubit $1$.
+:::
+::: esempio Che cosa vede Ada ¦ What Ada sees
+La coppia è $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ e Ada ha il qubit $1$. Che cosa ottiene misurando nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$? Che cosa può dire di Bruno nei due casi?
+@ The pair is $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ and Ada has qubit $1$. What does she get measuring in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$? What can she say about Bruno in the two cases?
+**Prima base.** $0$ o $1$ alla pari. Se le esce $0$, Bruno ha $\ket1$, e viceversa.
+@ **First basis.** $0$ or $1$ evenly. If she gets $0$, Bruno has $\ket1$, and vice versa.
+**Seconda base.** Lo stato si riscrive $\tfrac{\ket{++}-\ket{--}}{\sqrt2}$: ancora alla pari, e se le esce $+$ anche Bruno ha $\ket+$.
+@ **Second basis.** The state can be rewritten $\tfrac{\ket{++}-\ket{--}}{\sqrt2}$: again evenly, and if she gets $+$ Bruno also has $\ket+$.
+**La lettura.** Da sola Ada vede sempre una moneta. Il disegno sta nel confronto fra i due elenchi: opposti nella prima base, uguali nella seconda.
+@ **The reading.** Alone Ada always sees a coin. The pattern lies in the comparison of the two lists: opposite in the first basis, equal in the second.
+:::
+::: esempio Quanto pesa un registro ¦ How much a register weighs
+Quanta memoria serve per scrivere uno stato qualunque di $50$ qubit, a $16$ byte per ampiezza? E per uno stato prodotto?
+@ How much memory is needed to write a general state of $50$ qubits, at $16$ bytes per amplitude? And for a product state?
+**Qualunque.** $2^{50}\cdot16\approx 1{,}8\cdot10^{16}$ byte: diciotto milioni di miliardi, la memoria di centinaia di migliaia di calcolatori.
+@ **General.** $2^{50}\cdot16\approx 1.8\cdot10^{16}$ bytes: eighteen million billion, the memory of hundreds of thousands of computers.
+**Prodotto.** Due ampiezze per qubit: $50\cdot2\cdot16=1600$ byte.
+@ **Product.** Two amplitudes per qubit: $50\cdot2\cdot16=1600$ bytes.
+**La lettura.** Tutta la differenza fra un calcolatore quantistico e uno ordinario passa dall'intreccio. Un circuito che ne crea poco si simula facilmente su un portatile.
+@ **The reading.** The whole difference between a quantum computer and an ordinary one goes through entanglement. A circuit that creates little of it is easily simulated on a laptop.
+:::
+```python La tabella di una coppia ¦ The table of a pair
+from math import sqrt
+
+def ⟦prodotto¦product⟧(q1, q0):
+    return [[x * y for y in q0] for x in q1]
+
+def ⟦porta_h¦gate_h⟧(t):
+    # ⟦H sul qubit 1: combina le righe¦H on qubit 1: combines the rows⟧
+    return [[(a + s * b) / sqrt(2) for a, b in zip(*t)] for s in (1, -1)]
+
+def ⟦controllata¦controlled⟧(t):
+    # ⟦se il qubit 1 vale 1, scambia le due colonne¦if qubit 1 is 1, swap the two columns⟧
+    return [t[0], t[1][::-1]]
+
+def ⟦mostra¦show⟧(⟦nome¦name⟧, t):
+    det = t[0][0] * t[1][1] - t[0][1] * t[1][0]
+    print(f"{⟦nome¦name⟧:12}", [[round(v, 2) + 0.0 for v in r] for r in t], "⟦intrecciata¦entangled⟧" if abs(det) > 1e-9 else "⟦separabile¦separable⟧")
+
+s = 1 / sqrt(2)
+t = ⟦prodotto¦product⟧((1, 0), (1, 0))
+⟦mostra¦show⟧("⟦partenza¦start⟧", t)
+t = ⟦porta_h¦gate_h⟧(t)
+⟦mostra¦show⟧("⟦dopo H¦after H⟧", t)
+t = ⟦controllata¦controlled⟧(t)
+⟦mostra¦show⟧("⟦dopo C¦after C⟧", t)
+⟦mostra¦show⟧("⟦un prodotto¦a product⟧", ⟦prodotto¦product⟧((0.6, 0.8), (s, -s)))
+>>> uscita
+⟦partenza     [[1.0, 0.0], [0.0, 0.0]] separabile¦start        [[1.0, 0.0], [0.0, 0.0]] separable⟧
+⟦dopo H       [[0.71, 0.0], [0.71, 0.0]] separabile¦after H      [[0.71, 0.0], [0.71, 0.0]] separable⟧
+⟦dopo C       [[0.71, 0.0], [0.0, 0.71]] intrecciata¦after C      [[0.71, 0.0], [0.0, 0.71]] entangled⟧
+⟦un prodotto  [[0.42, -0.42], [0.57, -0.57]] separabile¦a product    [[0.42, -0.42], [0.57, -0.57]] separable⟧
+```
+Le porte sono operazioni sulle righe e sulle colonne. Il controllo finale, il determinante, è l'argomento della prossima lezione.
+@ The gates are operations on the rows and on the columns. The final check, the determinant, is the subject of the next lesson.
+
+# errori
+::: errore Intrecciato vuol dire correlato ¦ Entangled means correlated
+Due buste con dentro lo stesso biglietto sono correlate e del tutto ordinarie. L'intreccio dà correlazioni in **ogni** base, più forti di quelle che due buste possono avere. La terza lezione misura la differenza.
+@ Two envelopes with the same note inside are correlated and entirely ordinary. Entanglement gives correlations in **every** basis, stronger than those two envelopes can have. The third lesson measures the difference.
+:::
+::: errore Quattro probabilità uguali, quindi indipendenti ¦ Four equal probabilities, hence independent
+Con segni diversi le stesse probabilità possono venire da un prodotto o da una coppia intrecciata al massimo. Per saperlo servono le ampiezze, oppure misure in più basi.
+@ With different signs the same probabilities may come from a product or from a maximally entangled pair. To know which, the amplitudes are needed, or measurements in several bases.
+:::
+::: errore Scambiare righe e colonne ¦ Swapping rows and columns
+Il qubit $1$ sta a sinistra nel ket e sulle righe. Con la numerazione opposta la tabella diventa la sua trasposta: l'essere separabile resta, mentre $\ket{01}$ e $\ket{10}$ si scambiano. Prima di copiare un conto conviene controllare la convenzione su $\ket{01}$.
+@ Qubit $1$ is on the left in the ket and on the rows. With the opposite numbering the table becomes its transpose: being separable stays, while $\ket{01}$ and $\ket{10}$ swap. Before copying a calculation it pays to check the convention on $\ket{01}$.
+:::
+
+# esercizi
+::: esercizio Riempire la tabella ¦ Filling the table [base]
+Scrivi le tabelle di $\ket1\ket+$, di $\ket+\ket1$ e di $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. Quali sono separabili?
+@ Write the tables of $\ket1\ket+$, of $\ket+\ket1$ and of $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. Which are separable?
+>>> soluzione
+**Le tabelle.** $\tfrac1{\sqrt2}\begin{pmatrix}0&0\\1&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}0&1\\0&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+@ **The tables.** $\tfrac1{\sqrt2}\begin{pmatrix}0&0\\1&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}0&1\\0&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+---
+**Separabili** le prime due. Nella terza le righe sono perpendicolari.
+@ **Separable** are the first two. In the third the rows are perpendicular.
+:::
+::: esercizio Probabilità dai bordi ¦ Probabilities from the margins [base]
+Lo stato è $0{,}5\ket{00}+0{,}1\ket{01}+0{,}7\ket{10}+0{,}5\ket{11}$. Verifica che è normalizzato. Con quale probabilità il qubit $1$ dà $1$? E il qubit $0$ dà $0$?
+@ The state is $0.5\ket{00}+0.1\ket{01}+0.7\ket{10}+0.5\ket{11}$. Check that it is normalized. With what probability does qubit $1$ give $1$? And qubit $0$ give $0$?
+>>> soluzione
+**La somma.** $0{,}25+0{,}01+0{,}49+0{,}25=1$.
+@ **The sum.** $0.25+0.01+0.49+0.25=1$.
+---
+**Il qubit $1$.** Seconda riga: $0{,}49+0{,}25=0{,}74$.
+@ **Qubit $1$.** Second row: $0.49+0.25=0.74$.
+---
+**Il qubit $0$.** Prima colonna: $0{,}25+0{,}49=0{,}74$.
+@ **Qubit $0$.** First column: $0.25+0.49=0.74$.
+:::
+::: esercizio Il circuito a rovescio ¦ The circuit backwards [medio]
+Quale circuito porta $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ in $\ket{00}$? Che cosa dà, applicato agli altri tre stati di Bell? A che cosa può servire?
+@ Which circuit takes $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ to $\ket{00}$? What does it give, applied to the other three Bell states? What can it be used for?
+>>> soluzione
+**Il circuito.** Le stesse porte nell'ordine opposto: prima $C_{10}$, poi $H_1$, perché ognuna è l'inversa di se stessa.
+@ **The circuit.** The same gates in the opposite order: first $C_{10}$, then $H_1$, because each is its own inverse.
+---
+**Gli altri.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
+@ **The others.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
+---
+**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del teletrasporto e della codifica superdensa.
+@ **The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of teleportation and of superdense coding.
+:::
+::: esercizio Mandare due bit con un qubit ¦ Sending two bits with one qubit [medio]
+Ada e Bruno condividono $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applica al suo qubit una fra $I$, $Z$, $X$, $ZX$. Quale stato produce ciascuna? Se poi manda il suo qubit a Bruno, quanti bit gli comunica?
+@ Ada and Bruno share $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applies to her qubit one of $I$, $Z$, $X$, $ZX$. Which state does each produce? If she then sends her qubit to Bruno, how many bits does she communicate?
+>>> soluzione
+**Gli stati.** $I$: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. $Z$: $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. $X$: $\tfrac{\ket{10}+\ket{01}}{\sqrt2}$. $ZX$: $\tfrac{-\ket{10}+\ket{01}}{\sqrt2}$.
+@ **The states.** $I$: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. $Z$: $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. $X$: $\tfrac{\ket{10}+\ket{01}}{\sqrt2}$. $ZX$: $\tfrac{-\ket{10}+\ket{01}}{\sqrt2}$.
+---
+**I bit.** I quattro stati sono perpendicolari, e Bruno, con entrambi i qubit in mano, li distingue senza errori: due bit.
+@ **The bits.** The four states are perpendicular, and Bruno, with both qubits in hand, tells them apart without errors: two bits.
+---
+**Il conto è onesto**: i qubit usati sono due, ma uno era già da Bruno prima che Ada scegliesse il messaggio.
+@ **The account is honest**: two qubits are used, though one was already with Bruno before Ada chose the message.
+:::
+::: esercizio Tre qubit ¦ Three qubits [avanzato]
+Quanti numeri reali liberi ha uno stato di $n$ qubit? E uno stato prodotto? Confrontali per $n=3$ e $n=10$. Lo stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ resta intrecciato se si misura il qubit $0$ nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$?
+@ How many free real numbers does a state of $n$ qubits have? And a product state? Compare them for $n=3$ and $n=10$. Does the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ stay entangled if qubit $0$ is measured in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$?
+>>> soluzione
+**I numeri.** $2\cdot2^n-2$ contro $2n$: $14$ contro $6$, e $2046$ contro $20$.
+@ **The numbers.** $2\cdot2^n-2$ against $2n$: $14$ against $6$, and $2046$ against $20$.
+---
+**Prima base.** Resta $\ket{00}$ oppure $\ket{11}$ per gli altri due: separabile.
+@ **First basis.** What remains is $\ket{00}$ or $\ket{11}$ for the other two: separable.
+---
+**Seconda base.** Con $\ket0=\tfrac{\ket++\ket-}{\sqrt2}$ e $\ket1=\tfrac{\ket+-\ket-}{\sqrt2}$, la risposta $\pm$ lascia $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$: intrecciato al massimo. Il modo in cui si interroga il terzo decide il destino degli altri due.
+@ **Second basis.** With $\ket0=\tfrac{\ket++\ket-}{\sqrt2}$ and $\ket1=\tfrac{\ket+-\ket-}{\sqrt2}$, the answer $\pm$ leaves $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$: maximally entangled. The way the third is questioned decides the fate of the other two.
+:::
+
+# domande
+::: domanda Quale tabella è un prodotto? ¦ Which table is a product?
+Quale di questi stati, a meno della normalizzazione, è separabile?
+@ Which of these states, up to normalization, is separable?
+(x) $\ket{00}+2\ket{01}+3\ket{10}+6\ket{11}$ | La seconda riga è tre volte la prima.
+@ $\ket{00}+2\ket{01}+3\ket{10}+6\ket{11}$ | The second row is three times the first.
+( ) $\ket{00}+\ket{01}+\ket{10}$ | Le righe sono $(1,1)$ e $(1,0)$.
+@ $\ket{00}+\ket{01}+\ket{10}$ | The rows are $(1,1)$ and $(1,0)$.
+( ) $\ket{01}+\ket{10}$ | Le righe sono $(0,1)$ e $(1,0)$.
+@ $\ket{01}+\ket{10}$ | The rows are $(0,1)$ and $(1,0)$.
+:::
+::: domanda Creare intreccio da lontano ¦ Creating entanglement from afar
+Ada e Bruno, lontani, partono da un prodotto e applicano ciascuno le porte che vogliono al proprio qubit. Possono ottenere una coppia intrecciata?
+@ Ada and Bruno, far apart, start from a product and each apply whatever gates they like to their own qubit. Can they obtain an entangled pair?
+( ) Sì, se entrambi applicano $H$. | Ottengono $\ket+\ket+$, un prodotto.
+@ Yes, if both apply $H$. | They obtain $\ket+\ket+$, a product.
+( ) Sì, scegliendo le porte giuste per telefono. | Coordinarsi cambia quale prodotto ottengono.
+@ Yes, by choosing the right gates over the telephone. | Coordinating changes which product they obtain.
+(x) No: serve una porta che tocchi entrambi i qubit. | $U\otimes V$ manda prodotti in prodotti.
+@ No: a gate touching both qubits is needed. | $U\otimes V$ sends products to products.
+:::
+::: domanda Il foglio dell'amico ¦ The friend's sheet
+Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada con certezza?
+@ On the sheet is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. What can Ada predict with certainty?
+(x) Che nella base $\ket0,\ket1$ la sua risposta sarà uguale a quella di Bruno. | È una certezza che riguarda la coppia.
+@ That in the basis $\ket0,\ket1$ her answer will equal Bruno's. | It is a certainty about the pair.
+( ) Nulla. | Il confronto fra le due risposte è prevedibile.
+@ Nothing. | The comparison of the two answers is predictable.
+( ) La propria risposta, scegliendo la base adatta. | In ogni base è una moneta.
+@ Her own answer, by choosing a suitable basis. | In every basis it is a coin.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lo stato di due qubit è una tabella due per due di ampiezze.
+@ The state of two qubits is a two-by-two table of amplitudes.
+- Se le righe sono proporzionali lo stato è un prodotto, e ogni qubit ha il suo.
+@ If the rows are proportional the state is a product, and each qubit has its own.
+- Altrimenti è intrecciato: la coppia ha uno stato, i singoli no.
+@ Otherwise it is entangled: the pair has a state, the singles do not.
+- Le porte locali non possono creare né distruggere l'intreccio; una porta controllata sì.
+@ Local gates can neither create nor destroy entanglement; a controlled gate can.
+- Descrivere $n$ qubit intrecciati costa $2^n$ ampiezze, un prodotto ne costa $2n$.
+@ Describing $n$ entangled qubits costs $2^n$ amplitudes, a product costs $2n$.
+:::
+**Prima di questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1); [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+@ **Before this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1); [Calculating with tensor products](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Dopo questa lezione**: [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+@ **After this lesson**: [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; A. Einstein, B. Podolsky, N. Rosen, «Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?», 1935; E. Schrödinger, «Discussion of Probability Relations between Separated Systems», 1935.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; A. Einstein, B. Podolsky, N. Rosen, “Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?”, 1935; E. Schrödinger, “Discussion of Probability Relations between Separated Systems”, 1935.

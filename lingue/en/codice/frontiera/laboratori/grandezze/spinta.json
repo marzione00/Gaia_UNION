@@ -1,0 +1,19 @@
+{
+ "Grandezze: spingere un qubit al ritmo giusto": "Quantities: pushing a qubit at the right pace",
+ "{0} MHz": "{0} MHz",
+ "forza dell’onda": "strength of the wave",
+ "errore di frequenza": "frequency error",
+ "durata della spinta": "length of the push",
+ "probabilità di trovarlo in |1⟩": "probability of finding it in |1⟩",
+ "altezza massima raggiungibile": "greatest height within reach",
+ "durata di un’andata e ritorno": "time for a round trip",
+ "tacca sinistra": null,
+ "probabilità di |1⟩, secondo la durata in microsecondi": "probability of |1⟩, against the length in microseconds",
+ "spezzata due": null,
+ "la stessa durata, secondo l’errore di frequenza in MHz": "the same length, against the frequency error in MHz",
+ "spezzata uno": null,
+ "Durata e frequenza giuste: il qubit è passato tutto in |1⟩. È la porta X.": "Right length and right frequency: the qubit has moved over to |1⟩ completely. This is the X gate.",
+ "A metà strada, con la frequenza giusta: una sovrapposizione alla pari.": "Halfway, with the right frequency: an even superposition.",
+ "La frequenza è sbagliata: l’oscillazione è più rapida e più bassa.": "The frequency is wrong: the oscillation is faster and lower.",
+ "La frequenza è giusta: con la durata adatta si arriva fino in cima.": "The frequency is right: with a suitable length the top is within reach."
+}

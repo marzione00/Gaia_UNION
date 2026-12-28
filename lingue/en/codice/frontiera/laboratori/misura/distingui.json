@@ -1,0 +1,23 @@
+{
+ "Misura: due stati troppo vicini": "Measurement: two states too close",
+ "angolo fra i due stati": "angle between the two states",
+ "asse della misura": "axis of the measurement",
+ "quanto spesso arriva il primo": "how often the first one arrives",
+ "Trova l’asse migliore": "Find the best axis",
+ "tacca {0}": null,
+ "errore con questo asse": "error with this axis",
+ "errore più piccolo possibile": "smallest possible error",
+ "errore di chi tira a indovinare": "error of a guess",
+ "risposte sicure, per chi preferisce tacere invece di sbagliare": "certain answers, for whoever would rather stay silent than be wrong",
+ "freccia-q totale": null,
+ "tacca sinistra nome-uno": null,
+ "primo stato": "first state",
+ "tacca sinistra nome-due": null,
+ "secondo stato": "second state",
+ "tacca sinistra": null,
+ "errore, secondo l’asse": "error, against the axis",
+ "spezzata due": null,
+ "È l’asse migliore: nessuna misura sbaglia di meno.": "This is the best axis: no measurement errs less.",
+ "Con questo asse si sbaglia più spesso che a indovinare: converrebbe rispondere il contrario.": "With this axis errors are more frequent than with a guess: it would pay to answer the opposite.",
+ "Si può fare meglio girando l’asse.": "Turning the axis can do better."
+}

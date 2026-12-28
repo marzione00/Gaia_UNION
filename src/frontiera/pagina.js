@@ -56,7 +56,8 @@ export class Frontiera {
             'software',
             'statistica',
             'apprendimento',
-            'neurali'
+            'neurali',
+            'quantistica'
         ].map(nome => {
             const foglio = document.createElement('link');
             foglio.rel = 'stylesheet';

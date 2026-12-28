@@ -40,7 +40,7 @@ Folded, the list is $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$, with 
 :::
 
 ::: laboratorio circuiti
-{"qubit":2,"porte":"H 0; CNOT 0 1","esempi":false,"strumenti":["ampiezze"]}
+{"qubit":2,"porte":"H 1; CNOT 1 0","esempi":false,"strumenti":["ampiezze"]}
 ---
 Advance one gate at a time and mentally fold the four bars into a two by two table. After which gate do the rows cease to be proportional? Then add a gate on a single wire and check whether the answer changes.
 :::
