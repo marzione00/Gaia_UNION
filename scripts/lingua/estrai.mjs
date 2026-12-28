@@ -5,8 +5,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pezzi, visita, parolaMostrata } from './lettore.mjs';
 export const radice = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-/** I file che portano da sé le due lingue: le formule in TeX, con le loro parole nelle due forme. */
-export const DUE_LINGUE = new Set(['src/models/formule.js']);
+/** I file che si copiano come sono: le formule in TeX, che portano da sé le due lingue, e i pesi delle reti addestrate, che
+ * sono soltanto numeri. */
+export const DUE_LINGUE = new Set([
+    'src/models/formule.js',
+    ...['cifre', 'codice', 'densa', 'filtri', 'induzione'].map(n => `src/frontiera/neurali/pesi/${n}.js`)
+]);
 export const sorgenti = (d = 'src') =>
     fs
         .readdirSync(path.join(radice, d), { withFileTypes: true })
@@ -26,6 +30,8 @@ export function mostrabile(t) {
     const n = (t.replace(/<[^>]*>/g, ' ') + (letti ? ' ' + letti : ''))
         .replace(/\{\d+\}/g, ' ')
         .replace(/&[a-z]+;/g, ' ');
+    // Due valori uniti da una parola di una lettera sola, come «{0} e {1}» o «{0} a {1}°», sono un testo.
+    if (/\{\d+\}[%°)]? [aeoè] \{\d+\}/.test(t)) return true;
     if (!/[A-Za-zÀ-ÿ]{2}/.test(n)) return false;
     if (/gl_|\bvec[234]\b|precision (high|medium)p|#version|void main/.test(t)) return false;
     if (/^(#|\.\/|\.\.\/|https?:|assets\/|content\/|materials\/|vendor\/|data:|M[\d. -]+)/.test(t.trim())) return false;

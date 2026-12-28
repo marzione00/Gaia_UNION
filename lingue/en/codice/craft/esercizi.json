@@ -25,5 +25,6 @@
  "Uno scarto entro circa 2 deviazioni standard, in valore assoluto, è compatibile con il caso: la previsione regge.": "A deviation within about 2 standard deviations, in absolute value, is compatible with chance: the forecast holds.",
  "della ": "of ",
  "respinta": "repelled",
- "conversione": "conversion"
+ "conversione": "conversion",
+ "{0} {1} e {2}": "{0} {1} and {2}"
 }

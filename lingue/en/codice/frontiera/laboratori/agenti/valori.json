@@ -1,0 +1,20 @@
+{
+ "Agenti: quanto vale ogni casella": "Agents: how much each square is worth",
+ "probabilità di scivolare di lato": "probability of slipping sideways",
+ "costo di ogni passo": "cost of each step",
+ "peso del futuro": "weight of the future",
+ "giri fatti": "rounds done",
+ "giri che servono per fermarsi": "rounds needed to settle",
+ "valore della partenza": "value of the start",
+ "mossa migliore dalla partenza": "best move from the start",
+ "All’inizio nessuno sa nulla: ogni casella vale zero.": "At the start nobody knows anything: every square is worth zero.",
+ "I valori si sono fermati: ogni casella vale quanto promette la sua mossa migliore.": "The values have settled: each square is worth what its best move promises.",
+ "Ogni casella guarda le vicine e prende ciò che promette la mossa migliore, passo compreso.": "Each square looks at its neighbours and takes what the best move promises, step included.",
+ "muro": null,
+ "arrivo": null,
+ "pericolo": null,
+ "partenza": null,
+ "meno": null,
+ "stanza {0}": null,
+ "tacca nome-tappa": null
+}

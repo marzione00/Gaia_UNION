@@ -1,0 +1,16 @@
+{
+ "Agenti: imparare lungo un precipizio": "Agents: learning along a cliff",
+ "peso di ogni correzione": "weight of each correction",
+ "mosse a caso": "random moves",
+ "partite giocate": "games played",
+ "raccolto medio delle ultime 50": "mean collected over the last 50",
+ "passi della strada preferita": "steps of the preferred path",
+ "si perde": "it gets lost",
+ "raccolto medio, partita dopo partita": "mean collected, game after game",
+ "Nessuna partita giocata: le strade si equivalgono tutte.": "No game played: all paths are equivalent.",
+ "La strada preferita gira ancora in tondo: servono altre partite.": "The preferred path still goes round in circles: more games are needed.",
+ "La strada preferita gira al largo dell’orlo, {0} passi.": "The preferred path keeps clear of the edge, {0} steps.",
+ "La strada preferita corre lungo l’orlo: 13 passi, la più breve.": "The preferred path runs along the edge: 13 steps, the shortest.",
+ "tacca sinistra": null,
+ "spezzata due": null
+}

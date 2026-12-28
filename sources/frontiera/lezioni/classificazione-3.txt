@@ -1,0 +1,280 @@
+unit: classificazione-3
+titolo: Scegliere la soglia ¦ Choosing the threshold
+sottotitolo: Falsi allarmi, casi mancati e quanto costano ¦ False alarms, missed cases and what they cost
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un allarme troppo prudente ¦ An alarm that is too cautious
+Un controllo dà a ogni persona un punteggio: più è alto, più la malattia è probabile. Con una soglia bassa trovi quasi tutti i malati e richiami centinaia di sani. Con una soglia alta richiami pochi sani e lasci andare molti malati. Qual è la soglia giusta?
+@ A screening gives every person a score: the higher it is, the more likely the disease. With a low threshold you find almost all the ill and call back hundreds of healthy people. With a high one you call back few healthy people and let many ill ones go. Which is the right threshold?
+:::
+I dati da soli tacciono. La risposta dipende da quanto costano i due errori, e questo lo decide chi userà il controllo. La statistica può fare due cose: mostrare tutti gli scambi possibili, e trovare quello migliore una volta detti i costi.
+@ The data alone are silent. The answer depends on how much the two errors cost, and that is decided by whoever will use the screening. Statistics can do two things: show all the possible trades, and find the best one once the costs are stated.
+
+# idea
+::: idea La rete da pesca ¦ The fishing net
+Una rete a maglie strette prende tutti i pesci grandi e tantissimi piccoli da ributtare. Una a maglie larghe prende solo pesci grandi e se ne lascia scappare metà. Nessuna maglia è giusta in assoluto. Dipende da quanto vale un pesce grande e da quanta fatica costa ributtare i piccoli.
+@ A net with a fine mesh catches all the large fish and very many small ones to throw back. One with a wide mesh catches only large fish and lets half of them escape. No mesh is right in absolute terms. It depends on how much a large fish is worth and how much effort it takes to throw back the small ones.
+:::
+Una rete migliore, fatta di un altro materiale, può prendere più grandi **e** meno piccoli. Cambiare maglia è spostare la soglia. Cambiare materiale è migliorare il punteggio.
+@ A better net, made of another material, can catch more large ones **and** fewer small ones. Changing the mesh is moving the threshold. Changing the material is improving the score.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il pescatore vede che cosa ha preso. Chi usa un controllo spesso non saprà mai chi è sfuggito.
+@ The fisherman sees what he has caught. Whoever uses a screening often will never know who escaped.
+- In mare i pesci grandi sono sempre in proporzione simile. La frequenza di una malattia cambia da un luogo all'altro, e con lei cambia il senso di un allarme.
+@ In the sea the large fish are always in similar proportion. The frequency of a disease changes from place to place, and with it the meaning of an alarm.
+
+# esperimento
+::: previsione Un malato mancato costa venti ¦ A missed case costs twenty
+Nel laboratorio ci sono cento malati e quattrocento sani. Se un caso mancato costa come un falso allarme, la soglia migliore è $1{,}63$. Che cosa succede se costa venti volte tanto?
+@ In the laboratory there are a hundred ill people and four hundred healthy ones. If a missed case costs as much as a false alarm, the best threshold is $1.63$. What happens if it costs twenty times as much?
+( ) Sale, per essere più sicuri di ogni allarme.
+@ It rises, to be surer of every alarm.
+( ) Resta uguale: il punteggio è lo stesso.
+@ It stays the same: the score is the same.
+(x) Scende molto, e si accettano tanti falsi allarmi in più.
+@ It falls a lot, and we accept many more false alarms.
+( ) Scende appena, perché i malati sono pochi.
+@ It falls slightly, because the ill are few.
+>>> esito
+Scende a $0{,}11$. I malati mancati passano da $49$ a $3$, i falsi allarmi da $12$ a $186$: con quei costi è un buon affare.
+@ It falls to $0.11$. The missed cases go from $49$ to $3$, the false alarms from $12$ to $186$: at those costs it is a good bargain.
+:::
+::: laboratorio classifica
+{"vista":"soglia"}
+---
+Sposta la soglia e segui il punto sulla curva. Poi cambia il costo di un caso mancato e fatti trovare la soglia che costa meno. A che costo conviene dichiarare malati quasi tutti?
+@ Move the threshold and follow the point on the curve. Then change the cost of a missed case and have the cheapest threshold found for you. At what cost does it pay to declare almost everyone ill?
+:::
+
+# formalismo
+Con una soglia $t$ si dichiara positivo chi ha punteggio $s\ge t$. Ogni caso finisce in una di quattro caselle.
+@ With a threshold $t$ we declare positive whoever has score $s\ge t$. Every case falls into one of four boxes.
+| | dichiarato positivo | dichiarato negativo |
+@ | | declared positive | declared negative |
+|---|---|---|
+| **positivo** | veri positivi, $VP$ | falsi negativi, $FN$ |
+@ | **positive** | true positives, $VP$ | false negatives, $FN$ |
+| **negativo** | falsi positivi, $FP$ | veri negativi, $VN$ |
+@ | **negative** | false positives, $FP$ | true negatives, $VN$ |
+::: lettura Tre domande, tre quote ¦ Three questions, three shares
+{{fig:sogliafradue}}
+---
+Un valore misurato nei sani e nei malati. A destra della soglia suona l'allarme: sotto la campana dei malati si contano quelli trovati, sotto quella dei sani i disturbati.
+@ A value measured in the healthy and in the ill. To the right of the threshold the alarm goes off: under the bell of the ill we count those found, under that of the healthy those disturbed.
+$$\parte{r}{\text{⟦richiamo¦recall⟧}=\frac{VP}{VP+FN}}\qquad \parte{f}{\text{⟦falsi allarmi¦false alarms⟧}=\frac{FP}{FP+VN}}\qquad \parte{p}{\text{⟦precisione¦precision⟧}=\frac{VP}{VP+FP}}$$
+[r] ⟦richiamo¦recall⟧ : fra i malati, quanti ne trovo
+@ among the ill, how many I find
+[f] ⟦falsi allarmi¦false alarms⟧ : fra i sani, quanti ne disturbo
+@ among the healthy, how many I disturb
+[p] ⟦precisione¦precision⟧ : fra gli allarmi, quanti sono veri
+@ among the alarms, how many are true
+:::
+Richiamo e falsi allarmi si calcolano dentro un gruppo solo, quindi restano uguali se cambia la frequenza dei malati. La precisione mescola i due gruppi e ne risente molto, come già insegnava il teorema di Bayes.
+@ Recall and false alarms are calculated inside a single group, so they stay the same if the frequency of the ill changes. Precision mixes the two groups and is strongly affected by it, as Bayes' theorem already taught.
+**La curva di tutti gli scambi.** Abbassando la soglia da $+\infty$ a $-\infty$, il punto (falsi allarmi, richiamo) sale da $(0,0)$ a $(1,1)$. Il tracciato si chiama curva **ROC**. Un punteggio inutile dà la diagonale. Uno perfetto passa per l'angolo $(0,1)$.
+@ **The curve of all the trades.** Lowering the threshold from $+\infty$ to $-\infty$, the point (false alarms, recall) climbs from $(0,0)$ to $(1,1)$. The path is called the **ROC** curve. A useless score gives the diagonal. A perfect one passes through the corner $(0,1)$.
+::: legge L'area sotto la curva è una probabilità ¦ The area under the curve is a probability
+L'area sotto la curva ROC è la probabilità che un positivo preso a caso abbia un punteggio più alto di un negativo preso a caso, contando mezzo i pareggi.
+@ The area under the ROC curve is the probability that a positive taken at random has a higher score than a negative taken at random, counting ties as one half.
+:::
+::: legge La soglia che costa meno ¦ The cheapest threshold
+Sia $p$ la probabilità che un caso sia positivo, $c_M$ il costo di un caso mancato, $c_A$ quello di un falso allarme. Conviene dare l'allarme quando $p>\tfrac{c_A}{c_A+c_M}$.
+@ Let $p$ be the probability that a case is positive, $c_M$ the cost of a missed case, $c_A$ that of a false alarm. It pays to raise the alarm when $p>\tfrac{c_A}{c_A+c_M}$.
+:::
+Con costi uguali la soglia è $\tfrac12$. Se mancare costa nove volte tanto, è $\tfrac1{10}$. La regola chiede probabilità attendibili; se si ha soltanto un punteggio, si prova ogni soglia sui dati di scelta e si tiene quella con il costo totale più basso.
+@ With equal costs the threshold is $\tfrac12$. If missing costs nine times as much, it is $\tfrac1{10}$. The rule asks for reliable probabilities; if we have only a score, we try every threshold on the choosing data and keep the one with the lowest total cost.
+**Un numero solo?** L'area riassume tutte le soglie, anche quelle che nessuno userebbe. La media armonica di precisione e richiamo, $F_1=\tfrac{2VP}{2VP+FP+FN}$, ignora i veri negativi e dà lo stesso peso alle due quote. Entrambe servono a confrontare in fretta. Per decidere si torna ai costi.
+@ **A single number?** The area summarises all the thresholds, even those nobody would use. The harmonic mean of precision and recall, $F_1=\tfrac{2VP}{2VP+FP+FN}$, ignores the true negatives and gives the same weight to the two shares. Both are useful for a quick comparison. To decide we go back to the costs.
+::: approfondimento Una curva nata per ascoltare gli aerei ¦ A curve born to listen for aircraft
+Durante la Seconda guerra mondiale chi sedeva davanti a un radar doveva decidere se una macchia sullo schermo era un aereo o un disturbo. Negli anni cinquanta gli ingegneri formalizzarono il problema come rivelazione di un segnale nel rumore, e la curva prese il nome di *receiver operating characteristic*, caratteristica operativa del ricevitore. Gli psicologi la usarono subito per separare due cose che si confondevano: quanto una persona sente bene un suono debole, e quanto è incline a dire «l'ho sentito». La prima è la curva, la seconda è il punto scelto su di essa.
+@ During the Second World War whoever sat in front of a radar had to decide whether a blob on the screen was an aircraft or a disturbance. In the fifties engineers formalised the problem as the detection of a signal in noise, and the curve took the name of *receiver operating characteristic*. Psychologists used it at once to separate two things that were being confused: how well a person hears a faint sound, and how inclined they are to say “I heard it”. The first is the curve, the second is the point chosen on it.
+:::
+
+# dimostrazione
+**L'area.** Siano $n_1$ i positivi e $n_0$ i negativi, con punteggi tutti diversi. Scorrendo i casi dal punteggio più alto, a ogni positivo la curva sale di $\tfrac1{n_1}$, a ogni negativo avanza di $\tfrac1{n_0}$. L'area è la somma delle strisce create dai negativi: ognuna è larga $\tfrac1{n_0}$ e alta quanto la quota di positivi già incontrati, cioè con punteggio maggiore. In tutto si ha $\tfrac{1}{n_0n_1}$ per il numero di coppie in cui il positivo supera il negativo. $\square$
+@ **The area.** Let $n_1$ be the positives and $n_0$ the negatives, with all scores different. Going through the cases from the highest score, at every positive the curve rises by $\tfrac1{n_1}$, at every negative it advances by $\tfrac1{n_0}$. The area is the sum of the strips created by the negatives: each is $\tfrac1{n_0}$ wide and as high as the share of positives already met, that is with a higher score. In all we have $\tfrac{1}{n_0n_1}$ times the number of pairs in which the positive exceeds the negative. $\square$
+**La soglia.** Dare l'allarme costa in media $(1-p)c_A$, tacere costa $p\,c_M$. L'allarme conviene se $(1-p)c_A<p\,c_M$, cioè $p>\tfrac{c_A}{c_A+c_M}$. $\square$
+@ **The threshold.** Raising the alarm costs on average $(1-p)c_A$, staying silent costs $p\,c_M$. The alarm pays if $(1-p)c_A<p\,c_M$, that is $p>\tfrac{c_A}{c_A+c_M}$. $\square$
+**La pendenza giusta.** Con una quota $\pi$ di positivi, il costo per caso è $c_M\pi(1-R)+c_A(1-\pi)F$, dove $R$ è il richiamo e $F$ la quota di falsi allarmi. I punti di uguale costo stanno su rette di pendenza $\tfrac{c_A(1-\pi)}{c_M\pi}$: il punto migliore è quello in cui la curva tocca la più alta di esse. $\square$
+@ **The right slope.** With a share $\pi$ of positives, the cost per case is $c_M\pi(1-R)+c_A(1-\pi)F$, where $R$ is the recall and $F$ the share of false alarms. The points of equal cost lie on lines of slope $\tfrac{c_A(1-\pi)}{c_M\pi}$: the best point is the one where the curve touches the highest of them. $\square$
+
+# esempi
+::: esempio Leggere le quattro caselle ¦ Reading the four boxes
+Con soglia $1$, fra cento malati e quattrocento sani, il controllo del laboratorio dà $77$ veri positivi, $62$ falsi positivi, $23$ falsi negativi, $338$ veri negativi. Quanto valgono le tre quote?
+@ With threshold $1$, among a hundred ill people and four hundred healthy ones, the laboratory's screening gives $77$ true positives, $62$ false positives, $23$ false negatives, $338$ true negatives. What are the three shares?
+**Richiamo.** $\tfrac{77}{100}=77\%$. **Falsi allarmi.** $\tfrac{62}{400}=15{,}5\%$.
+@ **Recall.** $\tfrac{77}{100}=77\%$. **False alarms.** $\tfrac{62}{400}=15.5\%$.
+**Precisione.** $\tfrac{77}{139}\approx 55\%$: quasi metà degli allarmi è falsa.
+@ **Precision.** $\tfrac{77}{139}\approx 55\%$: almost half the alarms are false.
+**La lettura.** Le risposte giuste sono l'$83\%$. Dire «sano» a tutti ne darebbe l'$80\%$ senza trovare nessun malato.
+@ **The reading.** The right answers are $83\%$. Telling everyone “healthy” would give $80\%$ without finding a single ill person.
+:::
+::: esempio Lo stesso controllo, altrove ¦ The same screening, elsewhere
+Con quelle stesse quote, $77\%$ e $15{,}5\%$, il controllo si usa dove i malati sono $1$ su $200$. Quanto vale la precisione?
+@ With those same shares, $77\%$ and $15.5\%$, the screening is used where the ill are $1$ in $200$. What is the precision?
+**Su mille persone.** Cinque malati, di cui $3{,}85$ trovati. Dei $995$ sani, $154$ allarmati.
+@ **Out of a thousand people.** Five ill, of whom $3.85$ are found. Of the $995$ healthy ones, $154$ are alarmed.
+**La precisione.** $\tfrac{3{,}85}{158}\approx 2{,}4\%$.
+@ **The precision.** $\tfrac{3.85}{158}\approx 2.4\%$.
+**La lettura.** Il controllo è lo stesso. Un allarme, qui, chiede quasi sempre soltanto un secondo esame.
+@ **The reading.** The screening is the same. An alarm, here, almost always asks only for a second test.
+:::
+::: esempio L'area contando le coppie ¦ The area by counting pairs
+Tre positivi hanno punteggi $0{,}9$, $0{,}6$, $0{,}4$. Quattro negativi hanno $0{,}7$, $0{,}4$, $0{,}3$, $0{,}1$. Quanto vale l'area?
+@ Three positives have scores $0.9$, $0.6$, $0.4$. Four negatives have $0.7$, $0.4$, $0.3$, $0.1$. What is the area?
+**Le vittorie.** $0{,}9$ ne batte quattro, $0{,}6$ ne batte tre, $0{,}4$ ne batte due e pareggia con uno.
+@ **The wins.** $0.9$ beats four, $0.6$ beats three, $0.4$ beats two and ties with one.
+**L'area.** $\tfrac{4+3+2{,}5}{12}\approx 0{,}79$.
+@ **The area.** $\tfrac{4+3+2.5}{12}\approx 0.79$.
+**La lettura.** Il conto è lo stesso di Mann e Whitney per confrontare due gruppi: la curva e quella prova misurano la stessa cosa.
+@ **The reading.** The count is the same as that of Mann and Whitney for comparing two groups: the curve and that test measure the same thing.
+:::
+```python La soglia che costa meno ¦ The cheapest threshold
+from random import Random
+
+⟦caso¦chance⟧ = Random(4)
+⟦malati¦ill⟧ = [⟦caso¦chance⟧.gauss(1.8, 1) for _ in range(100)]
+⟦sani¦healthy⟧ = [⟦caso¦chance⟧.gauss(0, 1) for _ in range(400)]
+
+⟦vittorie¦wins⟧ = sum(m > s for m in ⟦malati¦ill⟧ for s in ⟦sani¦healthy⟧)
+print("⟦area¦area⟧", f"{⟦vittorie¦wins⟧ / 40000:.3f}")
+for ⟦costo¦cost⟧ in (1, 5, 20):
+    def ⟦conto¦bill⟧(t):
+        return ⟦costo¦cost⟧ * sum(m < t for m in ⟦malati¦ill⟧) + sum(s >= t for s in ⟦sani¦healthy⟧)
+    t = min(⟦malati¦ill⟧ + ⟦sani¦healthy⟧, key=⟦conto¦bill⟧)
+    ⟦mancati¦missed⟧ = sum(m < t for m in ⟦malati¦ill⟧)
+    ⟦allarmi¦alarms⟧ = sum(s >= t for s in ⟦sani¦healthy⟧)
+    print(f"{⟦costo¦cost⟧:2} -> {t:5.2f}   {⟦mancati¦missed⟧:3} {⟦allarmi¦alarms⟧:4}")
+>>> uscita
+area 0.887
+ 1 ->  1.53    36   36
+ 5 ->  0.77    11   96
+20 ->  0.21     4  171
+```
+Per ogni costo il programma prova tutte le soglie possibili: fra un punteggio e il successivo le quattro caselle restano uguali, quindi basta provare i punteggi stessi.
+@ For every cost the program tries all the possible thresholds: between one score and the next the four boxes stay the same, so it is enough to try the scores themselves.
+
+# errori
+::: errore Giudicare con la quota di risposte giuste ¦ Judging by the share of right answers
+Se i positivi sono l'$1\%$, dire sempre «negativo» è giusto il $99\%$ delle volte. Con gruppi così diversi quella quota va letta accanto a richiamo e precisione.
+@ If the positives are $1\%$, always saying “negative” is right $99\%$ of the time. With groups this different that share must be read next to recall and precision.
+:::
+::: errore Confondere richiamo e precisione ¦ Confusing recall and precision
+«Trova il $95\%$ dei malati» e «il $95\%$ di chi riceve l'allarme è malato» sono frasi diverse. La prima ha i malati al denominatore, la seconda gli allarmi.
+@ “It finds $95\%$ of the ill” and “$95\%$ of those who receive the alarm are ill” are different sentences. The first has the ill in the denominator, the second the alarms.
+:::
+::: errore Lasciare la soglia a un mezzo ¦ Leaving the threshold at one half
+Molti programmi dichiarano positivo chi supera $0{,}5$. È la scelta giusta soltanto se i due errori costano uguale e le probabilità sono attendibili.
+@ Many programs declare positive whoever exceeds $0.5$. It is the right choice only if the two errors cost the same and the probabilities are reliable.
+:::
+
+# esercizi
+::: esercizio Dalle caselle alle quote ¦ From the boxes to the shares [base]
+$VP=40$, $FN=10$, $FP=30$, $VN=120$. Calcola richiamo, falsi allarmi, precisione e $F_1$.
+@ $VP=40$, $FN=10$, $FP=30$, $VN=120$. Calculate recall, false alarms, precision and $F_1$.
+>>> soluzione
+**Le prime.** Richiamo $\tfrac{40}{50}=0{,}80$; falsi allarmi $\tfrac{30}{150}=0{,}20$.
+@ **The first ones.** Recall $\tfrac{40}{50}=0.80$; false alarms $\tfrac{30}{150}=0.20$.
+---
+**Le altre.** Precisione $\tfrac{40}{70}\approx 0{,}57$; $F_1=\tfrac{80}{120}\approx 0{,}67$.
+@ **The others.** Precision $\tfrac{40}{70}\approx 0.57$; $F_1=\tfrac{80}{120}\approx 0.67$.
+:::
+::: esercizio Soglie dai costi ¦ Thresholds from costs [base]
+Trova la soglia sulla probabilità quando (a) i due errori costano uguale; (b) mancare costa $4$ volte un falso allarme; (c) un falso allarme costa $9$ volte mancare.
+@ Find the threshold on the probability when (a) the two errors cost the same; (b) missing costs $4$ times a false alarm; (c) a false alarm costs $9$ times missing.
+>>> soluzione
+**(a)** $0{,}5$. **(b)** $\tfrac1{1+4}=0{,}2$.
+@ **(a)** $0.5$. **(b)** $\tfrac1{1+4}=0.2$.
+---
+**(c)** $\tfrac9{9+1}=0{,}9$. È il caso di chi blocca un pagamento: si vuole quasi la certezza.
+@ **(c)** $\tfrac9{9+1}=0.9$. It is the case of someone blocking a payment: we want near certainty.
+:::
+::: esercizio Due curve che si incrociano ¦ Two curves that cross [medio]
+Il controllo A passa per $(0{,}05;\,0{,}60)$ e $(0{,}30;\,0{,}80)$, il controllo B per $(0{,}05;\,0{,}40)$ e $(0{,}30;\,0{,}95)$. I positivi sono il $20\%$. Quale scegli se mancare costa come un falso allarme? E se costa $10$ volte tanto?
+@ Screening A passes through $(0.05,\,0.60)$ and $(0.30,\,0.80)$, screening B through $(0.05,\,0.40)$ and $(0.30,\,0.95)$. The positives are $20\%$. Which do you choose if missing costs as much as a false alarm? And if it costs $10$ times as much?
+>>> soluzione
+**Il costo per caso.** $c_M\cdot0{,}2(1-R)+0{,}8F$.
+@ **The cost per case.** $c_M\cdot0.2(1-R)+0.8F$.
+---
+**Costi uguali.** A: $0{,}08+0{,}04=0{,}12$ e $0{,}04+0{,}24=0{,}28$. B: $0{,}12+0{,}04=0{,}16$ e $0{,}01+0{,}24=0{,}25$. Vince A al primo punto.
+@ **Equal costs.** A: $0.08+0.04=0.12$ and $0.04+0.24=0.28$. B: $0.12+0.04=0.16$ and $0.01+0.24=0.25$. A wins at the first point.
+---
+**Dieci a uno.** A: $0{,}84$ e $0{,}64$. B: $1{,}24$ e $0{,}34$. Vince B al secondo punto. Il controllo migliore dipende dall'uso.
+@ **Ten to one.** A: $0.84$ and $0.64$. B: $1.24$ and $0.34$. B wins at the second point. The better screening depends on the use.
+:::
+::: esercizio Un punteggio qualunque ¦ Any score at all [medio]
+Al posto del punteggio $s$ si usa $s^3$, oppure $\sigma(s)$, oppure $-s$. Che cosa succede alla curva e all'area?
+@ In place of the score $s$ we use $s^3$, or $\sigma(s)$, or $-s$. What happens to the curve and to the area?
+>>> soluzione
+**I primi due** sono crescenti: l'ordine dei casi resta, e con lui la curva e l'area. Cambiano soltanto i valori delle soglie.
+@ **The first two** are increasing: the order of the cases stays, and with it the curve and the area. Only the values of the thresholds change.
+---
+**Il terzo** rovescia l'ordine: l'area diventa $1$ meno quella di prima. Un'area di $0{,}2$ indica un punteggio buono letto al contrario.
+@ **The third** reverses the order: the area becomes $1$ minus the previous one. An area of $0.2$ points to a good score read the wrong way round.
+:::
+::: esercizio Due campane e la loro area ¦ Two bells and their area [avanzato]
+I punteggi dei negativi sono $N(0,1)$, quelli dei positivi $N(d,1)$. Mostra che l'area è $\Phi\big(\tfrac d{\sqrt2}\big)$ e calcolala per $d=1{,}8$. Quale $d$ serve per arrivare a $0{,}95$?
+@ The scores of the negatives are $N(0,1)$, those of the positives $N(d,1)$. Show that the area is $\Phi\big(\tfrac d{\sqrt2}\big)$ and calculate it for $d=1.8$. Which $d$ is needed to reach $0.95$?
+>>> soluzione
+**La differenza.** Positivo meno negativo è normale con media $d$ e varianza $2$, quindi è positiva con probabilità $\Phi\big(\tfrac d{\sqrt2}\big)$.
+@ **The difference.** Positive minus negative is normal with mean $d$ and variance $2$, so it is positive with probability $\Phi\big(\tfrac d{\sqrt2}\big)$.
+---
+**Il valore.** $\Phi(1{,}273)\approx 0{,}898$. I cinquecento casi del laboratorio danno $0{,}900$.
+@ **The value.** $\Phi(1.273)\approx 0.898$. The laboratory's five hundred cases give $0.900$.
+---
+**Il contrario.** $\Phi^{-1}(0{,}95)\approx 1{,}645$, quindi $d\approx 2{,}33$.
+@ **The other way.** $\Phi^{-1}(0.95)\approx 1.645$, so $d\approx 2.33$.
+:::
+
+# domande
+::: domanda Che cosa cambia con la frequenza ¦ What changes with the frequency
+Lo stesso controllo, con la stessa soglia, passa da un ospedale a un esame per tutti, dove i malati sono molto più rari. Quale quota cambia di più?
+@ The same screening, with the same threshold, moves from a hospital to a test for everyone, where the ill are much rarer. Which share changes most?
+( ) Il richiamo. | Si calcola fra i soli malati, quindi il numero dei sani lo lascia uguale.
+@ Recall. | It is calculated among the ill alone, and is not affected by how many are healthy.
+( ) La quota di falsi allarmi fra i sani. | Riguarda i soli sani: resta la stessa.
+@ The share of false alarms among the healthy. | It concerns the healthy alone: it stays the same.
+(x) La precisione. | Con pochi malati, gli allarmi vengono quasi tutti dai sani.
+@ Precision. | With few ill people, almost all the alarms come from the healthy.
+:::
+::: domanda Un'area di un mezzo ¦ An area of one half
+Un punteggio ha area $0{,}5$. Che cosa vuol dire?
+@ A score has area $0.5$. What does it mean?
+( ) Indovina metà dei casi, quindi va bene per la metà della gente. | L'area riguarda coppie di casi, e un mezzo è ciò che dà la sorte.
+@ It gets half the cases right, so it is fine for half the people. | The area concerns pairs of cases, and one half is what chance gives.
+(x) Mette un positivo davanti a un negativo una volta su due, come una moneta. | Un punteggio diverso può funzionare; questo non ordina.
+@ It puts a positive ahead of a negative one time in two, like a coin. | A different score may work; this one does not order.
+( ) La soglia è sbagliata. | L'area guarda tutte le soglie insieme.
+@ The threshold is wrong. | The area looks at all the thresholds together.
+:::
+::: domanda Abbassare la soglia ¦ Lowering the threshold
+Abbassando la soglia, che cosa si può dire con certezza?
+@ Lowering the threshold, what can we say with certainty?
+(x) Il richiamo e i falsi allarmi salgono, oppure restano uguali. | Chi era già dichiarato positivo lo resta, e se ne aggiungono altri.
+@ Recall and false alarms rise, or stay the same. | Whoever was already declared positive stays so, and others are added.
+( ) La precisione scende. | Di solito sì, e può salire se i nuovi dichiarati sono quasi tutti malati.
+@ Precision falls. | Usually yes, and it may rise if almost all the newly declared are ill.
+( ) L'area sotto la curva cresce. | La curva resta la stessa: ci si sposta lungo di essa.
+@ The area under the curve grows. | The curve stays the same: we move along it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un punteggio diventa una decisione con una soglia, e la soglia dipende dai costi.
+@ A score becomes a decision with a threshold, and the threshold depends on the costs.
+- Richiamo e falsi allarmi descrivono il controllo; la precisione dipende anche da quanti malati ci sono.
+@ Recall and false alarms describe the screening; precision also depends on how many ill people there are.
+- La curva ROC mostra tutti gli scambi; la sua area è la probabilità di ordinare bene una coppia.
+@ The ROC curve shows all the trades; its area is the probability of ordering a pair correctly.
+- Con probabilità attendibili si dà l'allarme sopra $\tfrac{c_A}{c_A+c_M}$.
+@ With reliable probabilities we raise the alarm above $\tfrac{c_A}{c_A+c_M}$.
+:::
+**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+@ **Before this lesson**: [From the line to probability](unit:classificazione-2); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Dieci classi, scritte a mano](unit:classificazione-4).
+@ **After this lesson**: [Ten classes, written by hand](unit:classificazione-4).
+**Per approfondire**: T. Fawcett, «An Introduction to ROC Analysis», *Pattern Recognition Letters*, 2006; D. M. Green, J. A. Swets, *Signal Detection Theory and Psychophysics*, 1966.
+@ **Further reading**: T. Fawcett, “An Introduction to ROC Analysis”, *Pattern Recognition Letters*, 2006; D. M. Green, J. A. Swets, *Signal Detection Theory and Psychophysics*, 1966.

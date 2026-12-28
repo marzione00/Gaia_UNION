@@ -1,0 +1,292 @@
+unit: impostazione-e-validazione-4
+titolo: Dati che tradiscono ¦ Data that betray
+sottotitolo: Risposte che trapelano, mondi che cambiano ¦ Answers that leak, worlds that change
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Troppo bello ¦ Too good
+Un gruppo misura mille sostanze nel sangue di cinquanta persone, metà malate. Tiene le venti che distinguono meglio i due gruppi, poi giudica la regola con cinque parti a rotazione: indovina il $93\%$. In un altro ospedale la stessa regola indovina una volta su due. Dov'è l'errore?
+@ A group measures a thousand substances in the blood of fifty people, half of them ill. It keeps the twenty that best distinguish the two groups, then judges the rule with five parts in rotation: it gets $93\%$ right. In another hospital the same rule is right one time in two. Where is the mistake?
+:::
+Le parti a rotazione erano corrette. L'errore è avvenuto prima: le venti sostanze sono state scelte guardando le risposte di tutte e cinquanta le persone, comprese quelle che poi avrebbero fatto da esaminatrici. Questa lezione raccoglie i modi in cui una risposta trapela, e quelli in cui un mondo cambia sotto una regola onesta.
+@ The parts in rotation were correct. The mistake happened earlier: the twenty substances were chosen by looking at the answers of all fifty people, including those who would later act as examiners. This lesson gathers the ways in which an answer leaks, and those in which a world changes underneath an honest rule.
+
+# idea
+::: idea Il foglietto nell'astuccio ¦ The note in the pencil case
+Uno studente trova nell'astuccio un foglietto con alcune risposte dell'esame. Prende un ottimo voto senza sapere nulla, e nemmeno sa di aver copiato. Una macchina fa lo stesso ogni volta che, durante la preparazione, passa un'informazione che al momento dell'uso mancherà.
+@ A student finds in the pencil case a note with some of the exam answers. They get an excellent mark without knowing anything, and do not even know they have copied. A machine does the same every time that, during preparation, some information gets through that will be missing at the moment of use.
+:::
+La domanda da farsi è sempre la stessa: **al momento di rispondere, questa informazione l'avrei?**
+@ The question to ask is always the same: **at the moment of answering, would I have this information?**
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un insegnante può scoprire il foglietto con un'occhiata. In una tabella con mille colonne la risposta può essere nascosta in un numero di pratica o in una data.
+@ A teacher can discover the note at a glance. In a table with a thousand columns the answer may be hidden in a file number or in a date.
+- Chi copia lo fa apposta. Qui di solito nessuno se ne accorge, e il primo segnale è un risultato sorprendente.
+@ Whoever copies does so on purpose. Here usually nobody notices, and the first signal is a surprising result.
+
+# esperimento
+::: previsione Mille colonne di rumore ¦ A thousand columns of noise
+Nel laboratorio le mille colonne sono numeri a caso e le etichette sono tirate a sorte: nessuna regola può fare meglio di una moneta. Si tengono le venti colonne che separano meglio i due gruppi, poi si fanno cinque parti a rotazione. Quale quota di risposte giuste risulta?
+@ In the laboratory the thousand columns are random numbers and the labels are drawn by lot: no rule can do better than a coin. We keep the twenty columns that best separate the two groups, then hold five parts in rotation. What share of right answers results?
+( ) Circa il $50\%$, perché le parti a rotazione smascherano il caso.
+@ About $50\%$, because the parts in rotation unmask chance.
+( ) Circa il $60\%$.
+@ About $60\%$.
+(x) Più del $90\%$.
+@ More than $90\%$.
+( ) Meno del $50\%$.
+@ Less than $50\%$.
+>>> esito
+Fra mille colonne a caso ce ne sono sempre venti che, su questi cinquanta casi, vanno d'accordo con le etichette. Sono state scelte per questo, anche grazie ai casi che poi giudicano.
+@ Among a thousand random columns there are always twenty that, on these fifty cases, agree with the labels. They were chosen for this, thanks also to the cases that later judge.
+:::
+::: laboratorio validazione
+{"vista":"fuga","n":50,"colonne":1000,"tenute":20,"k":5,"volte":8}
+---
+Confronta le due righe. Poi scendi da mille colonne a dieci: la fuga si vede ancora? E se tieni una colonna sola?
+@ Compare the two rows. Then go down from a thousand columns to ten: is the leak still visible? And if you keep a single column?
+:::
+Rifacendo la scelta delle colonne dentro ogni giro, senza guardare la parte esclusa, si torna vicino al $50\%$. Il calcolo in più è modesto, e il risultato passa da trionfale a onesto.
+@ Making the choice of the columns again inside every round, without looking at the part left out, we go back to about $50\%$. The extra calculation is modest, and the result goes from triumphant to honest.
+
+# formalismo
+Una **ricetta** è tutto ciò che, dai dati, porta alla regola: riempire i vuoti, portare le colonne alla stessa scala, sceglierle, girare le manopole, adattare. Ogni passo che guarda i dati ne fa parte.
+@ A **recipe** is everything that, from the data, leads to the rule: filling gaps, bringing the columns to the same scale, choosing them, turning the knobs, fitting. Every step that looks at the data belongs to it.
+::: definizione Fuga di informazione ¦ Information leak
+C'è una fuga quando la ricetta usa, per i casi su cui verrà giudicata, un'informazione che dipende dalle loro risposte o che sarà assente al momento dell'uso.
+@ There is a leak when the recipe uses, for the cases on which it will be judged, some information that depends on their answers or that will be absent at the moment of use.
+:::
+| Fuga | Esempio | Rimedio |
+@ | Leak | Example | Remedy |
+|---|---|---|
+| scelta fatta su tutto | colonne scelte prima di dividere | la scelta entra nel giro |
+@ | choice made on everything | columns chosen before dividing | the choice goes inside the round |
+| doppioni | la stessa foto in due parti | dividere per persona, luogo, documento |
+@ | duplicates | the same photo in two parts | divide by person, place, document |
+| futuro nel passato | la media dell'anno usata a marzo | solo dati anteriori alla previsione |
+@ | future in the past | the year's mean used in March | only data earlier than the prediction |
+| la risposta travestita | la colonna «reparto» quando si prevede il ricovero | togliere ciò che nasce dopo l'esito |
+@ | the answer in disguise | the “ward” column when predicting admission | remove what is born after the outcome |
+::: lettura Quanto è facile sbagliare ¦ How easy it is to go wrong
+{{fig:almenouna}}
+---
+Con $m$ colonne di rumore e una prova al livello $5\%$, ci si aspettano $0{,}05\,m$ colonne «significative». Se sono indipendenti, la probabilità di trovarne almeno una è
+@ With $m$ columns of noise and a test at level $5\%$, we expect $0.05\,m$ “significant” columns. If they are independent, the probability of finding at least one is
+$$\parte{t}{P_m}=1-(1-\parte{u}{0{,}05})^m$$
+[u] ⟦una colonna sola¦a single column⟧ : inganna una volta su venti
+@ it deceives one time in twenty
+[t] ⟦almeno una fra $m$¦at least one among $m$⟧ : con quattordici colonne si supera la metà, con cento il $99\%$
+@ with fourteen columns it exceeds one half, with a hundred $99\%$
+:::
+**Il mondo cambia.** Una regola senza fughe vale per la popolazione da cui viene. Se quella d'uso è diversa, tre cose possono essere cambiate: la distribuzione delle $x$, la frequenza delle risposte, oppure il legame fra $x$ e $y$. Al secondo caso c'è un rimedio esatto.
+@ **The world changes.** A rule without leaks holds for the population it comes from. If the one of use is different, three things may have changed: the distribution of the $x$, the frequency of the answers, or the link between $x$ and $y$. For the second case there is an exact remedy.
+::: legge Correggere una frequenza cambiata ¦ Correcting a changed frequency
+Se cambia la sola quota di casi positivi, da $\pi$ a $\pi'$, e la legge di $x$ dentro ogni gruppo resta uguale, allora le probabilità giuste si ottengono da quelle imparate moltiplicando le quote $\tfrac{p}{1-p}$ per $\tfrac{\pi'/(1-\pi')}{\pi/(1-\pi)}$.
+@ If only the share of positive cases changes, from $\pi$ to $\pi'$, and the law of $x$ within each group stays the same, then the right probabilities are obtained from the learned ones by multiplying the odds $\tfrac{p}{1-p}$ by $\tfrac{\pi'/(1-\pi')}{\pi/(1-\pi)}$.
+:::
+Negli altri due casi servono dati nuovi del posto nuovo. Vale la pena di metterne da parte alcuni fin dall'inizio, raccolti altrove o più tardi.
+@ In the other two cases we need new data from the new place. It is worth setting some aside from the start, collected elsewhere or later.
+::: approfondimento La macchina che leggeva l'ospedale ¦ The machine that read the hospital
+Nel $2018$ John Zech e altri addestrarono una rete neurale a riconoscere la polmonite in più di centocinquantamila radiografie del torace, raccolte in tre istituzioni americane. Dentro gli ospedali di provenienza andava bene, altrove peggio. Cercando perché, scoprirono che la rete sapeva dire quasi senza errori in quale ospedale era stata fatta la lastra, da dettagli estranei ai polmoni, come le targhette metalliche appoggiate dai tecnici. Dove la polmonite era più frequente, riconoscere l'ospedale aiutava a indovinare. Nessuna divisione dei dati di un solo gruppo di ospedali avrebbe rivelato il trucco.
+@ In $2018$ John Zech and others trained a neural network to recognise pneumonia in more than a hundred and fifty thousand chest X-rays, collected in three American institutions. Within the hospitals of origin it did well, elsewhere worse. Looking for the reason, they discovered that the network could say almost without error in which hospital the image had been taken, from details foreign to the lungs, such as the metal tokens placed by the technicians. Where pneumonia was more frequent, recognising the hospital helped to guess. No division of the data of a single group of hospitals would have revealed the trick.
+:::
+
+# dimostrazione
+**La correzione delle quote.** Per il teorema di Bayes, $\tfrac{P(1\mid x)}{P(0\mid x)}=\tfrac{\pi}{1-\pi}\cdot\tfrac{p(x\mid 1)}{p(x\mid 0)}$. Il secondo fattore resta uguale per ipotesi. Dividendo la formula con $\pi'$ per quella con $\pi$, il secondo fattore si semplifica e resta il rapporto fra le quote iniziali. $\square$
+@ **The correction of the odds.** By Bayes' theorem, $\tfrac{P(1\mid x)}{P(0\mid x)}=\tfrac{\pi}{1-\pi}\cdot\tfrac{p(x\mid 1)}{p(x\mid 0)}$. The second factor stays the same by hypothesis. Dividing the formula with $\pi'$ by the one with $\pi$, the second factor cancels and the ratio of the initial odds remains. $\square$
+**Perché la scelta anticipata inganna.** Con etichette indipendenti dalle colonne, qualunque regola costruita senza le risposte della parte $j$ le indovina con probabilità $\tfrac12$ ciascuna. Se invece le colonne sono scelte anche con le risposte della parte $j$, la regola dipende da quelle risposte e l'argomento cade: si tengono proprio le colonne in cui la parte $j$ va d'accordo con le altre. $\square$
+@ **Why an early choice deceives.** With labels independent of the columns, any rule built without the answers of part $j$ guesses them with probability $\tfrac12$ each. If instead the columns are chosen also with the answers of part $j$, the rule depends on those answers and the argument fails: we keep precisely the columns in which part $j$ agrees with the others. $\square$
+
+# esempi
+::: esempio Foto doppie ¦ Duplicate photos
+In una raccolta il $20\%$ delle foto d'esame compare anche fra quelle da cui si è imparato, e lì la macchina risponde sempre bene. L'errore misurato è il $12\%$. Quanto vale sulle foto davvero nuove?
+@ In a collection $20\%$ of the exam photos also appear among those learned from, and there the machine always answers well. The measured error is $12\%$. What is it on the truly new photos?
+**Il conto.** Sia $e$ l'errore sulle nuove. Allora $0{,}8\,e+0{,}2\cdot0=0{,}12$.
+@ **The calculation.** Let $e$ be the error on the new ones. Then $0.8\,e+0.2\cdot0=0.12$.
+**Il risultato.** $e=15\%$.
+@ **The result.** $e=15\%$.
+**La lettura.** Un quarto in più di quanto dichiarato. Confrontando due macchine, i doppioni premiano quella che memorizza meglio.
+@ **The reading.** A quarter more than declared. When comparing two machines, duplicates reward the one that memorises better.
+:::
+::: esempio Dal laboratorio alla strada ¦ From the laboratory to the street
+Una regola è stata imparata con metà casi positivi e metà negativi. Nella vita i positivi sono $1$ su $100$. Per un caso la regola dichiara $p=0{,}90$. Qual è la probabilità giusta?
+@ A rule was learned with half positive and half negative cases. In life the positives are $1$ in $100$. For one case the rule declares $p=0.90$. What is the right probability?
+**Le quote dichiarate.** $\tfrac{0{,}90}{0{,}10}=9$.
+@ **The declared odds.** $\tfrac{0.90}{0.10}=9$.
+**Il fattore.** $\tfrac{0{,}01/0{,}99}{1}=\tfrac1{99}$.
+@ **The factor.** $\tfrac{0.01/0.99}{1}=\tfrac1{99}$.
+**Il risultato.** Quote $\tfrac9{99}=\tfrac1{11}$, cioè $p=\tfrac1{12}\approx 0{,}083$.
+@ **The result.** Odds $\tfrac9{99}=\tfrac1{11}$, that is $p=\tfrac1{12}\approx 0.083$.
+**La lettura.** La regola ordina ancora bene i casi, dal meno al più sospetto. I numeri che dichiara vanno tradotti.
+@ **The reading.** The rule still orders the cases well, from the least to the most suspicious. The numbers it declares must be translated.
+:::
+::: esempio Una colonna sospetta ¦ A suspicious column
+Per prevedere chi disdirà un abbonamento, una regola indovina il $99\%$ e usa quasi soltanto la colonna «numero di telefonate all'ufficio disdette». Che cosa non va?
+@ To predict who will cancel a subscription, a rule gets $99\%$ right and uses almost only the column “number of calls to the cancellations office”. What is wrong?
+**Il tempo.** Le telefonate avvengono quando la decisione è già presa.
+@ **Time.** The calls happen when the decision has already been taken.
+**L'uso.** Il servizio vuole sapere chi disdirà fra un mese, e per quei clienti la colonna vale zero.
+@ **The use.** The service wants to know who will cancel in a month, and for those customers the column is zero.
+**La lettura.** La colonna più importante di un modello troppo bravo è il primo posto in cui guardare.
+@ **The reading.** The most important column of a model that is too good is the first place to look.
+:::
+```python Una fuga, misurata ¦ A leak, measured
+from random import Random
+
+⟦caso¦chance⟧ = Random(11)
+n, m, k = 40, 400, 5
+y = [i % 2 for i in range(n)]
+⟦caso¦chance⟧.shuffle(y)
+X = [[⟦caso¦chance⟧.gauss(0, 1) for _ in range(m)] for _ in range(n)]
+
+def ⟦medie¦means⟧(⟦chi¦who⟧, j):
+    g = [[X[i][j] for i in ⟦chi¦who⟧ if y[i] == c] for c in (0, 1)]
+    return [sum(v) / len(v) for v in g]
+
+def ⟦scegli¦choose⟧(⟦chi¦who⟧):
+    d = {j: abs(⟦medie¦means⟧(⟦chi¦who⟧, j)[0] - ⟦medie¦means⟧(⟦chi¦who⟧, j)[1]) for j in range(m)}
+    return sorted(d, key=d.get)[-10:]
+
+def ⟦voto¦mark⟧(⟦scelta¦choice⟧):
+    ⟦giuste¦right⟧ = 0
+    for p in range(k):
+        ⟦dentro¦inside⟧ = [i for i in range(n) if i % k != p]
+        c = {j: ⟦medie¦means⟧(⟦dentro¦inside⟧, j) for j in ⟦scelta¦choice⟧(⟦dentro¦inside⟧)}
+        for i in range(p, n, k):
+            d = [sum((X[i][j] - c[j][g]) ** 2 for j in c) for g in (0, 1)]
+            ⟦giuste¦right⟧ += (d[1] < d[0]) == (y[i] == 1)
+    return ⟦giuste¦right⟧ / n
+
+⟦tutti¦all⟧ = ⟦scegli¦choose⟧(range(n))
+print("⟦scelta su tutti¦chosen on everyone⟧", ⟦voto¦mark⟧(lambda _: ⟦tutti¦all⟧))
+print("⟦scelta nel giro¦chosen in the round⟧", ⟦voto¦mark⟧(⟦scegli¦choose⟧))
+>>> uscita
+⟦scelta su tutti 0.825¦chosen on everyone 0.825⟧
+⟦scelta nel giro 0.4¦chosen in the round 0.4⟧
+```
+Le due righe usano lo stesso classificatore e gli stessi numeri a caso. Cambia soltanto il momento in cui si scelgono le dieci colonne.
+@ The two lines use the same classifier and the same random numbers. Only the moment when the ten columns are chosen changes.
+
+# errori
+::: errore Portare alla stessa scala prima di dividere ¦ Rescaling before dividing
+Media e deviazione calcolate su tutti i dati contengono anche quelli d'esame. L'effetto di solito è piccolo, e l'abitudine è cattiva: con la scelta delle colonne lo stesso gesto rovina tutto.
+@ Mean and deviation calculated on all the data also contain the exam ones. The effect is usually small, and the habit is bad: with the choice of columns the same gesture ruins everything.
+:::
+::: errore Festeggiare un risultato strano ¦ Celebrating a strange result
+Un problema difficile risolto al $99\%$ da un pomeriggio di lavoro contiene quasi sempre una fuga. Prima di pubblicarlo si cerca la colonna che sa troppo.
+@ A difficult problem solved at $99\%$ by an afternoon's work almost always contains a leak. Before publishing it we look for the column that knows too much.
+:::
+::: errore Fidarsi di una regola per sempre ¦ Trusting a rule forever
+Prezzi, malattie e modi di scrivere cambiano. Una regola in uso va misurata di nuovo a intervalli regolari, su casi recenti con risposta nota.
+@ Prices, diseases and ways of writing change. A rule in use must be measured again at regular intervals, on recent cases with a known answer.
+:::
+
+# esercizi
+::: esercizio Prima o dopo ¦ Before or after [base]
+Per prevedere, all'arrivo in pronto soccorso, chi verrà ricoverato, quali colonne puoi usare? (a) età; (b) ora d'arrivo; (c) letto assegnato; (d) temperatura misurata all'ingresso; (e) durata totale della visita.
+@ To predict, on arrival at the emergency room, who will be admitted, which columns can you use? (a) age; (b) time of arrival; (c) bed assigned; (d) temperature measured on entry; (e) total duration of the visit.
+>>> soluzione
+**Si possono usare** (a), (b) e (d): esistono al momento della previsione.
+@ **You can use** (a), (b) and (d): they exist at the moment of the prediction.
+---
+**Tradiscono** (c), che si assegna a chi è ricoverato, ed (e), che si conosce solo alla fine.
+@ **The ones that betray** are (c), assigned to those admitted, and (e), known only at the end.
+:::
+::: esercizio Venti sostanze per caso ¦ Twenty substances by chance [base]
+Su mille colonne di puro rumore fai mille prove al livello $5\%$. Quante risultano significative in media? Se una vera scoperta ce ne fosse, dieci colonne utili tutte individuate, quale quota delle significative sarebbe falsa?
+@ On a thousand columns of pure noise you make a thousand tests at level $5\%$. How many turn out significant on average? If there were a real discovery, ten useful columns all identified, what share of the significant ones would be false?
+>>> soluzione
+**Solo rumore.** $0{,}05\cdot1000=50$.
+@ **Only noise.** $0.05\cdot1000=50$.
+---
+**Con dieci utili.** Le false sono $0{,}05\cdot990\approx 49{,}5$ su $59{,}5$: circa l'$83\%$.
+@ **With ten useful ones.** The false ones are $0.05\cdot990\approx 49.5$ out of $59.5$: about $83\%$.
+:::
+::: esercizio Tradurre una probabilità ¦ Translating a probability [medio]
+Una regola imparata con il $30\%$ di positivi dichiara $p=0{,}60$. Nel nuovo posto i positivi sono il $10\%$. Quanto vale la probabilità corretta?
+@ A rule learned with $30\%$ of positives declares $p=0.60$. In the new place the positives are $10\%$. What is the corrected probability?
+>>> soluzione
+**Il fattore.** $\tfrac{0{,}1/0{,}9}{0{,}3/0{,}7}=\tfrac{0{,}1111}{0{,}4286}\approx 0{,}259$.
+@ **The factor.** $\tfrac{0.1/0.9}{0.3/0.7}=\tfrac{0.1111}{0.4286}\approx 0.259$.
+---
+**Le quote.** $1{,}5\cdot0{,}259\approx 0{,}389$.
+@ **The odds.** $1.5\cdot0.259\approx 0.389$.
+---
+**La probabilità.** $\tfrac{0{,}389}{1{,}389}=0{,}28$.
+@ **The probability.** $\tfrac{0.389}{1.389}=0.28$.
+:::
+::: esercizio Dieci foto per animale ¦ Ten photos per animal [medio]
+Hai mille foto di cento cani, dieci per cane, e vuoi riconoscere la razza. Dividendo a caso in cinque parti, qual è la probabilità che un cane d'esame abbia almeno una foto fra quelle da cui si impara? Come dividi?
+@ You have a thousand photos of a hundred dogs, ten per dog, and want to recognise the breed. Dividing at random into five parts, what is the probability that an exam dog has at least one photo among those learned from? How do you divide?
+>>> soluzione
+**A caso.** Le altre nove foto restano tutte nella parte d'esame con probabilità circa $0{,}2^9$, mezzo milionesimo. Praticamente ogni cane è già noto.
+@ **At random.** The other nine photos all stay in the exam part with probability about $0.2^9$, half a millionth. Practically every dog is already known.
+---
+**Per cane.** Venti cani per parte, con tutte le loro foto insieme, e le razze distribuite in modo simile.
+@ **By dog.** Twenty dogs per part, with all their photos together, and the breeds spread in a similar way.
+:::
+::: esercizio Quanto pesa ciascun caso ¦ How much each case weighs [avanzato]
+Le $x$ d'uso hanno densità $q(x)$ al posto di $p(x)$, e il legame $P(y\mid x)$ è lo stesso. Mostra che il rischio nel mondo d'uso è la media, sui dati vecchi, delle perdite moltiplicate per $w(x)=\tfrac{q(x)}{p(x)}$. Quando questa correzione funziona male?
+@ The $x$ of use have density $q(x)$ in place of $p(x)$, and the link $P(y\mid x)$ is the same. Show that the risk in the world of use is the mean, over the old data, of the losses multiplied by $w(x)=\tfrac{q(x)}{p(x)}$. When does this correction work badly?
+>>> soluzione
+**Il conto.** $\int q(x)\,E[L\mid x]\,dx=\int p(x)\,\tfrac{q(x)}{p(x)}E[L\mid x]\,dx=E_p[w(x)L]$.
+@ **The calculation.** $\int q(x)\,E[L\mid x]\,dx=\int p(x)\,\tfrac{q(x)}{p(x)}E[L\mid x]\,dx=E_p[w(x)L]$.
+---
+**Dove cede.** Se $p(x)=0$ dove $q(x)>0$, i dati vecchi tacciono su quella zona e nessun peso li fa parlare.
+@ **Where it fails.** If $p(x)=0$ where $q(x)>0$, the old data are silent about that zone and no weight makes them speak.
+---
+**Dove trema.** Se $p(x)$ è piccolissima, pochi casi ricevono pesi enormi, e la stima dipende da loro soltanto.
+@ **Where it trembles.** If $p(x)$ is tiny, a few cases receive enormous weights, and the estimate depends on them alone.
+:::
+
+# domande
+::: domanda Il momento giusto ¦ The right moment
+Vuoi tenere le dieci colonne più legate alla risposta e poi giudicare con parti a rotazione. Quando scegli le colonne?
+@ You want to keep the ten columns most linked to the answer and then judge with parts in rotation. When do you choose the columns?
+( ) Una volta sola, all'inizio, su tutti i dati. | Le parti che giudicano avrebbero già aiutato a scegliere.
+@ Only once, at the start, on all the data. | The parts that judge would already have helped to choose.
+( ) Alla fine, sulla parte esclusa. | Sarebbe la fuga più grande di tutte.
+@ At the end, on the part left out. | It would be the biggest leak of all.
+(x) A ogni giro, senza la parte esclusa. | Le dieci colonne possono cambiare da un giro all'altro, ed è normale.
+@ At every round, without the part left out. | The ten columns may change from one round to the next, and that is normal.
+:::
+::: domanda Una regola che invecchia ¦ A rule that ages
+Una regola contro la posta indesiderata funziona bene per un anno, poi peggiora. I dati erano divisi in modo impeccabile. Qual è la spiegazione più probabile?
+@ A rule against unwanted mail works well for a year, then gets worse. The data were divided impeccably. What is the most likely explanation?
+(x) Il legame fra parole e intenzioni è cambiato, anche perché chi scrive si adatta alla regola. | Serve imparare di nuovo, da messaggi recenti.
+@ The link between words and intentions has changed, also because those who write adapt to the rule. | We need to learn again, from recent messages.
+( ) Il sovradattamento, che si manifesta con il tempo. | Un sovradattamento si vede subito sui casi nuovi.
+@ Overfitting, which shows up over time. | Overfitting is visible at once on new cases.
+( ) La sorte della divisione iniziale. | Peserebbe dal primo giorno.
+@ The luck of the initial division. | It would weigh from the first day.
+:::
+::: domanda Probabilità spostate ¦ Shifted probabilities
+La frequenza dei positivi scende da metà a un decimo, e il resto è uguale. Che cosa resta valido della vecchia regola?
+@ The frequency of the positives falls from one half to one tenth, and the rest is the same. What remains valid of the old rule?
+(x) L'ordine dei casi, dal meno al più probabile. | La correzione moltiplica tutte le quote per lo stesso numero, e l'ordine resta.
+@ The order of the cases, from the least to the most likely. | The correction multiplies all the odds by the same number, and the order stays.
+( ) Nulla: bisogna rifare tutto. | Il rapporto fra le leggi dei due gruppi è lo stesso, e la correzione è esatta.
+@ Nothing: everything must be redone. | The ratio between the laws of the two groups is the same, and the correction is exact.
+( ) Le probabilità dichiarate. | Sono tutte troppo alte.
+@ The declared probabilities. | They are all too high.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni passo che guarda le risposte fa parte della ricetta, e va rifatto dentro ogni giro.
+@ Every step that looks at the answers belongs to the recipe, and must be done again inside every round.
+- La prova di una colonna: al momento di rispondere, l'avrei?
+@ The test of a column: at the moment of answering, would I have it?
+- Se cambia soltanto la frequenza dei casi, una moltiplicazione corregge le quote.
+@ If only the frequency of the cases changes, a multiplication corrects the odds.
+- Un risultato troppo bello è un invito a cercare la fuga.
+@ A result that is too good is an invitation to look for the leak.
+:::
+**Prima di questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3); [Molti test, molte trappole](unit:test-di-ipotesi-4).
+@ **Before this lesson**: [Exams in rotation](unit:impostazione-e-validazione-3); [Many tests, many traps](unit:test-di-ipotesi-4).
+**Dopo questa lezione**: [Un confine fra due specie](unit:classificazione-1).
+@ **After this lesson**: [A border between two species](unit:classificazione-1).
+**Per approfondire**: S. Kapoor, A. Narayanan, «Leakage and the Reproducibility Crisis in Machine-Learning-Based Science», *Patterns*, 2023; J. R. Zech e altri, «Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs», *PLOS Medicine*, 2018.
+@ **Further reading**: S. Kapoor, A. Narayanan, “Leakage and the Reproducibility Crisis in Machine-Learning-Based Science”, *Patterns*, 2023; J. R. Zech and others, “Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs”, *PLOS Medicine*, 2018.

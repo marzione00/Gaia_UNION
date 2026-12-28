@@ -1,0 +1,294 @@
+unit: apprendimento-per-rinforzo-2
+titolo: Il valore di uno stato ¦ The value of a state
+sottotitolo: Stimare un posto da ciò che promettono i vicini ¦ Estimating a place from what its neighbours promise
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una mossa che pare inutile ¦ A move that seems useless
+Una partita a scacchi dura quaranta mosse, e il premio arriva alla fine: uno se vinci, zero se perdi. Alla dodicesima mossa sposti un pedone. Quanto ha contribuito al risultato? Nessuno te lo dirà. Eppure un buon giocatore, guardando la scacchiera, sente se la posizione è buona. Da dove gli viene quel giudizio?
+@ A chess game lasts forty moves, and the reward comes at the end: one if you win, zero if you lose. At the twelfth move you push a pawn. How much did it contribute to the result? Nobody will tell you. And yet a good player, looking at the board, feels whether the position is good. Where does that judgement come from?
+:::
+Quel giudizio è un numero attaccato a ogni situazione: quanto ci si può aspettare **da qui in poi**. Se lo si possiede, ogni mossa si valuta subito, guardando dove porta. Questa lezione mostra come calcolarlo quando si conoscono le regole del gioco.
+@ That judgement is a number attached to every situation: how much can be expected **from here on**. If we have it, every move is evaluated at once, by looking at where it leads. This lesson shows how to compute it when the rules of the game are known.
+
+# idea
+::: idea Il prezzo delle case lungo la strada ¦ House prices along the road
+In fondo a una strada c'è una piazza bellissima. La casa sulla piazza vale molto. Quella accanto vale quasi altrettanto, perché con un passo ci si arriva. Quella dopo un po' meno, e così via. Nessun abitante conosce tutta la strada: ognuno guarda le case vicine, toglie la fatica di arrivarci, e così stabilisce il prezzo della propria. Dopo abbastanza chiacchiere fra vicini i prezzi smettono di cambiare, e la notizia della piazza è arrivata ovunque.
+@ At the end of a road there is a beautiful square. The house on the square is worth a lot. The one next to it is worth almost as much, because one step takes you there. The next a little less, and so on. No inhabitant knows the whole road: each looks at the neighbouring houses, subtracts the effort of getting there, and so sets the price of their own. After enough talk between neighbours the prices stop changing, and the news of the square has reached everywhere.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un prezzo vero dipende da molti gusti. Qui conta un solo numero, la somma dei premi attesi.
+@ A true price depends on many tastes. Here only one number matters, the sum of the expected rewards.
+- Per strada si va dove si vuole. Nel mondo di un agente una mossa può finire altrove, e la casa accanto a un burrone vale meno anche se la piazza è vicina.
+@ In a road you go where you like. In an agent's world a move may end up elsewhere, and the house next to a ravine is worth less even if the square is near.
+
+# esperimento
+Un robot attraversa dodici caselle. L'uscita dà $+1$, la trappola $-1$, ogni passo costa qualcosa. Il pavimento è scivoloso: una volta su cinque il robot finisce di lato rispetto a dove voleva andare.
+@ A robot crosses twelve squares. The exit gives $+1$, the trap $-1$, every step costs something. The floor is slippery: one time in five the robot ends up to the side of where it wanted to go.
+::: laboratorio agenti
+{"vista":"valori"}
+---
+Fai avanzare un giro alla volta. Da dove partono i valori? Quando cambia per la prima volta quello della partenza? A valori fermi, leggi la strada che consigliano le frecce.
+@ Advance one round at a time. Where do the values start from? When does that of the start change for the first time? With the values settled, read the road the arrows recommend.
+:::
+::: previsione Se ogni passo è faticosissimo ¦ If every step is exhausting
+Adesso ogni passo costa $2$, e l'uscita continua a dare $+1$. Che cosa consiglia il conto nella casella accanto alla trappola?
+@ Now every step costs $2$, and the exit still gives $+1$. What does the calculation recommend in the square next to the trap?
+( ) Fermarsi lì.
+@ To stop there.
+( ) Correre verso l'uscita.
+@ To run towards the exit.
+(x) Buttarsi nella trappola.
+@ To jump into the trap.
+( ) Tornare alla partenza.
+@ To go back to the start.
+>>> esito
+Verso l'uscita servono almeno due passi, e le scivolate ne aggiungono altri: ci si aspetta $-3{,}84$. Con la trappola finisce tutto prima, e in media si perde $3{,}57$. L'agente ha ragione, dato ciò che gli è stato chiesto. Se il risultato non piace, è la domanda che va cambiata.
+@ Towards the exit it takes at least two steps, and the slips add more: we expect $-3.84$. With the trap it is all over sooner, and on average we lose $3.57$. The agent is right, given what it was asked. If we do not like the result, it is the question that must be changed.
+:::
+::: laboratorio agenti
+{"vista":"valori","giro":5}
+---
+Porta il costo a $2$, poi quasi a zero, e guarda la casella accanto alla trappola. Con un costo di $0{,}02$ la freccia punta contro il muro: perché conviene?
+@ Bring the cost to $2$, then almost to zero, and look at the square next to the trap. With a cost of $0.02$ the arrow points at the wall: why does it pay?
+:::
+Spingendo contro il muro si resta fermi, oppure si scivola in alto o in basso. Mai a destra, nella trappola. Quando il tempo costa pochissimo, la prudenza assoluta diventa la scelta migliore.
+@ By pushing against the wall we stay put, or slip up or down. Never to the right, into the trap. When time costs very little, absolute caution becomes the best choice.
+
+# formalismo
+**Il mondo dell'agente.** Uno stato $s$, le mosse $a$, la probabilità $P(s'\mid s,a)$ di finire in $s'$, e il premio $r$ che si raccoglie. Il futuro dipende dallo stato presente e basta: come ci si è arrivati è indifferente. È l'ipotesi di **Markov**, e dice che cosa deve contenere lo stato.
+@ **The agent's world.** A state $s$, the actions $a$, the probability $P(s'\mid s,a)$ of ending up in $s'$, and the reward $r$ that is collected. The future depends on the present state alone: how we got there makes no difference. It is the **Markov** assumption, and it says what the state must contain.
+**La strategia** $\pi$ dice quale mossa fare in ogni stato. **Il valore** di uno stato è la somma attesa dei premi da lì in poi, con quelli lontani pesati meno:
+@ **The policy** $\pi$ says which move to make in every state. **The value** of a state is the expected sum of the rewards from there on, with distant ones weighted less:
+= $$V^\pi(s)=\mathbb E\big[r_1+\gamma r_2+\gamma^2r_3+\cdots\big],\qquad 0\le\gamma\le1.$$
+::: lettura Guardare un passo avanti ¦ Looking one step ahead
+{{fig:valoredaivicini}}
+---
+Il valore di una casella si ricava da quelli delle caselle dove si può finire.
+@ The value of a square is obtained from those of the squares where we may end up.
+$$\parte{v}{V(s)}=\max_a\sum_{s'}\parte{p}{P(s'\mid s,a)}\,\big(r+\gamma V(s')\big)$$
+[v] ⟦valore¦value⟧ : lo stesso per chiunque arrivi lì, qualunque strada abbia fatto
+@ the same for whoever gets there, whatever road they took
+[p] ⟦dove si finisce¦where we end up⟧ : si fa la media fra gli esiti possibili di ogni mossa, e poi si prende la mossa migliore
+@ we average over the possible outcomes of every move, and then take the best move
+:::
+È l'**equazione di Bellman**. Un problema lungo quanto una vita si riduce a uno di un passo solo, purché si conosca il valore di ciò che viene dopo.
+@ It is the **Bellman equation**. A problem as long as a lifetime is reduced to one of a single step, provided we know the value of what comes next.
+::: legge Dai valori alle mosse ¦ From values to moves
+Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gamma<1$. Chi lo conosce gioca in modo ottimo senza pianificare: in ogni stato sceglie la mossa che rende massima la media di $r+\gamma V^*(s')$.
+@ The best possible value $V^*$ is the only solution of the equation with $\gamma<1$. Whoever knows it plays optimally without planning: in every state they choose the move that maximises the mean of $r+\gamma V^*(s')$.
+:::
+**Come si trova.** Si parte da valori qualunque, per esempio zero, e si applica l'equazione a tutte le caselle, ancora e ancora. Ogni giro porta la notizia un passo più lontano, e l'errore cala almeno del fattore $\gamma$.
+@ **How it is found.** We start from any values, for example zero, and apply the equation to all the squares, again and again. Every round carries the news one step further, and the error falls at least by the factor $\gamma$.
+**Il peso del futuro.** Con $\gamma=0{,}9$ un premio fra dieci passi vale il $39\%$ di uno immediato, con $\gamma=0{,}99$ il $90\%$. Il numero $\tfrac1{1-\gamma}$ è l'orizzonte: dieci passi nel primo caso, cento nel secondo.
+@ **The weight of the future.** With $\gamma=0.9$ a reward ten steps away is worth $39\%$ of an immediate one, with $\gamma=0.99$ it is $90\%$. The number $\tfrac1{1-\gamma}$ is the horizon: ten steps in the first case, a hundred in the second.
+::: approfondimento Parente del cammino più breve ¦ A relative of the shortest path
+Richard Bellman formulò l'equazione negli anni cinquanta, studiando decisioni a più stadi. È la stessa idea dei sottoproblemi ricordati: il valore di uno stato si calcola una volta e si riusa in tutte le strade che passano di lì. Senza scivolate e con $\gamma=1$ l'equazione diventa quella del cammino più breve in un grafo. Il caso aggiunge una media, e la scelta un massimo.
+@ Richard Bellman formulated the equation in the nineteen fifties, studying decisions in several stages. It is the same idea as remembered subproblems: the value of a state is computed once and reused in all the roads that pass through it. Without slips and with $\gamma=1$ the equation becomes that of the shortest path in a graph. Chance adds a mean, and choice a maximum.
+:::
+**Quando gli stati sono troppi.** Dodici caselle si elencano. Le posizioni degli scacchi sono più di $10^{40}$: si usa una rete che riceve lo stato e stima il valore, e l'equazione di Bellman fornisce il bersaglio su cui addestrarla.
+@ **When there are too many states.** Twelve squares can be listed. The positions of chess are more than $10^{40}$: we use a network that receives the state and estimates the value, and the Bellman equation provides the target on which to train it.
+
+# dimostrazione
+**L'equazione.** Si separa il primo premio: $V^\pi(s)=\mathbb E[r_1]+\gamma\,\mathbb E\big[r_2+\gamma r_3+\cdots\big]$. Per l'ipotesi di Markov, dato $s'$, la seconda media è $V^\pi(s')$. Una strategia ottima deve comportarsi in modo ottimo anche da $s'$ in poi, altrimenti cambiandola da lì si migliorerebbe: resta da scegliere la prima mossa, e si prende il massimo. $\square$
+@ **The equation.** We separate the first reward: $V^\pi(s)=\mathbb E[r_1]+\gamma\,\mathbb E\big[r_2+\gamma r_3+\cdots\big]$. By the Markov assumption, given $s'$, the second mean is $V^\pi(s')$. An optimal policy must behave optimally also from $s'$ on, otherwise changing it from there would improve it: it remains to choose the first move, and we take the maximum. $\square$
+**L'errore si restringe.** Sia $T$ l'operazione di un giro. Per due tabelle di valori $U$ e $V$, e per ogni mossa, le medie di $r+\gamma U$ e $r+\gamma V$ differiscono al massimo di $\gamma\max_s|U(s)-V(s)|$. Il massimo di due elenchi vicini cambia al massimo quanto cambiano gli elenchi, quindi
+@ **The error shrinks.** Let $T$ be the operation of one round. For two tables of values $U$ and $V$, and for every move, the means of $r+\gamma U$ and $r+\gamma V$ differ by at most $\gamma\max_s|U(s)-V(s)|$. The maximum of two nearby lists changes at most as much as the lists change, so
+= $$\max_s|TU-TV|\le\gamma\max_s|U-V|.$$
+Con $\gamma<1$ due tabelle qualunque si avvicinano a ogni giro. Ne segue che la soluzione è unica, e che dopo $k$ giri l'errore iniziale si è ridotto almeno di $\gamma^k$. $\square$
+@ With $\gamma<1$ any two tables come closer at every round. It follows that the solution is unique, and that after $k$ rounds the initial error has shrunk at least by $\gamma^k$. $\square$
+**Con $\gamma=1$** l'argomento cade, e serve che ogni strada prima o poi finisca. Nel labirinto lo garantiscono il costo dei passi e le scivolate. Con costo zero un agente potrebbe spingere contro un muro per sempre senza rimetterci nulla.
+@ **With $\gamma=1$** the argument fails, and every road must sooner or later end. In the maze the cost of the steps and the slips guarantee it. With zero cost an agent could push against a wall for ever without losing anything.
+
+# esempi
+::: esempio Una casella, tre esiti ¦ One square, three outcomes
+La casella accanto alla trappola: sopra vale $0{,}92$, a destra c'è la trappola, a sinistra un muro che fa restare sul posto. Il passo costa $0{,}04$ e $\gamma=1$. Quanto vale, se la mossa migliore è «su»?
+@ The square next to the trap: above is worth $0.92$, to the right there is the trap, to the left a wall that makes us stay put. The step costs $0.04$ and $\gamma=1$. How much is it worth, if the best move is “up”?
+**L'equazione.** $V=-0{,}04+0{,}8\cdot0{,}92+0{,}1\cdot(-1)+0{,}1\,V$.
+@ **The equation.** $V=-0.04+0.8\cdot0.92+0.1\cdot(-1)+0.1\,V$.
+**La soluzione.** $0{,}9V=0{,}596$, quindi $V\approx 0{,}66$.
+@ **The solution.** $0.9V=0.596$, so $V\approx 0.66$.
+**La lettura.** Due caselle dall'uscita, e vale meno della casella in alto a sinistra, che ne dista tre: il rischio di scivolare pesa più di un passo.
+@ **The reading.** Two squares from the exit, and it is worth less than the square at the top left, which is three away: the risk of slipping weighs more than a step.
+:::
+::: esempio Subito poco o dopo tanto ¦ A little now or a lot later
+A sinistra, a un passo, c'è un premio di $4$. A destra, a otto passi, uno di $10$. Il premio raccolto al passo $k$ pesa $\gamma^{k-1}$. Dove si va con $\gamma=0{,}9$? E con $\gamma=0{,}8$?
+@ To the left, one step away, there is a reward of $4$. To the right, eight steps away, one of $10$. The reward collected at step $k$ weighs $\gamma^{k-1}$. Where do we go with $\gamma=0.9$? And with $\gamma=0.8$?
+**Con $0{,}9$.** $10\cdot0{,}9^7\approx 4{,}78>4$: a destra.
+@ **With $0.9$.** $10\cdot0.9^7\approx 4.78>4$: to the right.
+**Con $0{,}8$.** $10\cdot0{,}8^7\approx 2{,}10<4$: a sinistra.
+@ **With $0.8$.** $10\cdot0.8^7\approx 2.10<4$: to the left.
+**La lettura.** $\gamma$ è una scelta di chi progetta: descrive quanta pazienza ha l'agente, e cambia ciò che è «ottimo».
+@ **The reading.** $\gamma$ is a choice of the designer: it describes how patient the agent is, and changes what is “optimal”.
+:::
+::: esempio Quanti giri servono ¦ How many rounds are needed
+Con $\gamma=0{,}9$ i valori iniziali sono sbagliati al massimo di $1$. Dopo quanti giri l'errore è sicuramente sotto $0{,}01$? E con $\gamma=0{,}99$?
+@ With $\gamma=0.9$ the initial values are wrong by at most $1$. After how many rounds is the error certainly below $0.01$? And with $\gamma=0.99$?
+**Il conto.** $0{,}9^k<0{,}01$ dà $k>\tfrac{\ln0{,}01}{\ln0{,}9}\approx 43{,}7$, quindi $44$.
+@ **The calculation.** $0.9^k<0.01$ gives $k>\tfrac{\ln0.01}{\ln0.9}\approx 43.7$, so $44$.
+**Con $0{,}99$** ne servono $459$.
+@ **With $0.99$** it takes $459$.
+**La lettura.** È una garanzia per il caso peggiore: nel labirinto, con $0{,}9$, bastano dieci giri. Guardare più lontano costa comunque più conti.
+@ **The reading.** It is a guarantee for the worst case: in the maze, with $0.9$, ten rounds are enough. Looking further ahead costs more calculation all the same.
+:::
+```python Il labirinto, giro dopo giro ¦ The maze, round after round
+⟦mappa¦grid⟧ = ["...+", ".#.-", "P..."]
+⟦mosse¦moves⟧ = {"^": (-1, 0), ">": (0, 1), "v": (1, 0), "<": (0, -1)}
+
+def ⟦risolvi¦solve⟧(⟦costo¦cost⟧, ⟦scivola¦slip⟧=0.2):
+    V = {(r, c): {"+": 1, "-": -1}.get(⟦mappa¦grid⟧[r][c], 0)
+         for r in range(3) for c in range(4) if ⟦mappa¦grid⟧[r][c] != "#"}
+    ⟦libere¦free⟧ = [p for p in V if ⟦mappa¦grid⟧[p[0]][p[1]] in ".P"]
+
+    def ⟦promette¦promises⟧(p, m):
+        def ⟦verso¦towards⟧(d):
+            q = (p[0] + d[0], p[1] + d[1])
+            return V.get(q, V[p])
+        a, b = ⟦mosse¦moves⟧[m]
+        return (-⟦costo¦cost⟧ + (1 - ⟦scivola¦slip⟧) * ⟦verso¦towards⟧((a, b))
+                + ⟦scivola¦slip⟧ / 2 * (⟦verso¦towards⟧((b, a)) + ⟦verso¦towards⟧((-b, -a))))
+
+    for ⟦giri¦rounds⟧ in range(1000):
+        ⟦nuovi¦new⟧ = {p: max(⟦promette¦promises⟧(p, m) for m in ⟦mosse¦moves⟧) for p in ⟦libere¦free⟧}
+        ⟦scarto¦change⟧ = max(abs(⟦nuovi¦new⟧[p] - V[p]) for p in ⟦libere¦free⟧)
+        V.update(⟦nuovi¦new⟧)
+        if ⟦scarto¦change⟧ < 5e-4:
+            break
+    ⟦frecce¦arrows⟧ = {p: max(⟦mosse¦moves⟧, key=lambda m: ⟦promette¦promises⟧(p, m)) for p in ⟦libere¦free⟧}
+    ⟦righe¦rows⟧ = ["".join(⟦frecce¦arrows⟧.get((r, c), ⟦mappa¦grid⟧[r][c]) for c in range(4)) for r in range(3)]
+    return ⟦giri¦rounds⟧, round(V[2, 0], 3), ⟦righe¦rows⟧
+
+for ⟦costo¦cost⟧ in (0.02, 0.04, 0.5, 2):
+    print(⟦costo¦cost⟧, *⟦risolvi¦solve⟧(⟦costo¦cost⟧))
+>>> uscita
+0.02 40 0.846 ['>>>+', '^#<-', '^<<v']
+0.04 19 0.705 ['>>>+', '^#^-', '^<<<']
+0.5 11 -2.235 ['>>>+', '^#^-', '^>^^']
+2 15 -10.815 ['>>>+', '^#>-', '>>>^']
+```
+Una riga per ogni costo: giri, valore della partenza, frecce della mappa. Quattro caratteri diversi escono dalla stessa equazione, dal prudente al disperato.
+@ One line for every cost: rounds, value of the start, arrows of the map. Four different characters come out of the same equation, from the cautious to the desperate.
+
+# errori
+::: errore Confondere premio e valore ¦ Confusing reward and value
+Il premio è ciò che si riceve adesso, il valore ciò che ci si aspetta da qui in poi. Una mossa con premio nullo può portare in uno stato di grande valore: sacrificare un pezzo agli scacchi, studiare.
+@ The reward is what we receive now, the value what we expect from here on. A move with no reward may lead to a state of great value: sacrificing a piece in chess, studying.
+:::
+::: errore Dimenticare qualcosa nello stato ¦ Forgetting something in the state
+Un agente che vede solo la posizione di una palla, e ignora la velocità, sta usando uno stato incompleto. L'ipotesi di Markov è falsa, e lo stesso «stato» richiede mosse diverse. Si rimedia aggiungendo la velocità, o le ultime immagini.
+@ An agent that sees only the position of a ball, and ignores its velocity, is using an incomplete state. The Markov assumption is false, and the same “state” calls for different moves. The remedy is to add the velocity, or the last few images.
+:::
+::: errore Prendere il massimo prima della media ¦ Taking the maximum before the mean
+La mossa si sceglie prima di sapere se si scivolerà. Chi calcola $\sum P\max$ invece di $\max\sum P$ suppone di conoscere il caso in anticipo, e ottiene valori troppo alti.
+@ The move is chosen before knowing whether we shall slip. Whoever computes $\sum P\max$ instead of $\max\sum P$ assumes knowledge of chance in advance, and gets values that are too high.
+:::
+
+# esercizi
+::: esercizio Una strada diritta ¦ A straight road [base]
+Cinque caselle in fila, senza scivolate. Entrando nella quinta si riceve $10$ e si finisce; ogni altro passo dà $0$. Con $\gamma=0{,}9$ quanto valgono le prime quattro? Quanti giri servono, partendo da zero?
+@ Five squares in a row, without slips. Entering the fifth gives $10$ and ends; every other step gives $0$. With $\gamma=0.9$ how much are the first four worth? How many rounds are needed, starting from zero?
+>>> soluzione
+**I valori.** Dalla quarta $10$; dalla terza $9$; dalla seconda $8{,}1$; dalla prima $7{,}29$.
+@ **The values.** From the fourth $10$; from the third $9$; from the second $8.1$; from the first $7.29$.
+---
+**I giri.** Quattro: ogni giro porta la notizia indietro di una casella.
+@ **The rounds.** Four: every round carries the news back by one square.
+:::
+::: esercizio Un giro a mano ¦ One round by hand [base]
+Uno stato ha due mosse. La prima dà premio $2$ e porta in $A$ con certezza. La seconda dà $0$ e porta in $A$ con probabilità $0{,}25$, in $B$ con $0{,}75$. Se $V(A)=4$, $V(B)=8$ e $\gamma=0{,}5$, quanto vale lo stato e quale mossa conviene? E con $\gamma=0{,}9$?
+@ A state has two moves. The first gives reward $2$ and leads to $A$ for certain. The second gives $0$ and leads to $A$ with probability $0.25$, to $B$ with $0.75$. If $V(A)=4$, $V(B)=8$ and $\gamma=0.5$, how much is the state worth and which move pays? And with $\gamma=0.9$?
+>>> soluzione
+**Con $0{,}5$.** Prima: $2+0{,}5\cdot4=4$. Seconda: $0{,}5\,(1+6)=3{,}5$. Vale $4$, si sceglie la prima.
+@ **With $0.5$.** First: $2+0.5\cdot4=4$. Second: $0.5\,(1+6)=3.5$. It is worth $4$, the first is chosen.
+---
+**Con $0{,}9$.** $2+3{,}6=5{,}6$ contro $0{,}9\cdot7=6{,}3$: la seconda.
+@ **With $0.9$.** $2+3.6=5.6$ against $0.9\cdot7=6.3$: the second.
+:::
+::: esercizio Una rete di sicurezza ¦ A safety net [medio]
+Un lavoro frutta $1$ al mese, e ogni mese c'è una probabilità $p=0{,}02$ di perderlo per sempre. Con $\gamma=0{,}99$, quanto vale lo stato «ho il lavoro»? Quanto varrebbe senza rischio? A quale sconto equivale il rischio?
+@ A job yields $1$ a month, and every month there is a probability $p=0.02$ of losing it for ever. With $\gamma=0.99$, how much is the state “I have the job” worth? How much would it be worth without risk? To what discount is the risk equivalent?
+>>> soluzione
+**L'equazione.** $V=1+\gamma(1-p)V$, quindi $V=\tfrac1{1-0{,}99\cdot0{,}98}=\tfrac1{0{,}0298}\approx 33{,}6$.
+@ **The equation.** $V=1+\gamma(1-p)V$, so $V=\tfrac1{1-0.99\cdot0.98}=\tfrac1{0.0298}\approx 33.6$.
+---
+**Senza rischio.** $\tfrac1{0{,}01}=100$: due punti di rischio tolgono due terzi del valore.
+@ **Without risk.** $\tfrac1{0.01}=100$: two points of risk take away two thirds of the value.
+---
+**Lo sconto equivalente** è $0{,}99\cdot0{,}98=0{,}9702$: lo sconto si può leggere come probabilità di essere ancora in gioco.
+@ **The equivalent discount** is $0.99\cdot0.98=0.9702$: the discount can be read as the probability of still being in the game.
+:::
+::: esercizio Sommare un premio a tutto ¦ Adding a reward to everything [medio]
+Ogni premio viene aumentato di una costante $c$. In un mondo che non finisce mai, con $\gamma<1$, come cambiano i valori? Cambia la strategia ottima? E nel labirinto, dove si può finire?
+@ Every reward is increased by a constant $c$. In a world that never ends, with $\gamma<1$, how do the values change? Does the optimal policy change? And in the maze, where it can end?
+>>> soluzione
+**Senza fine.** Ogni valore cresce di $c(1+\gamma+\gamma^2+\cdots)=\tfrac c{1-\gamma}$. La quantità è uguale per tutti gli stati e le mosse, quindi la strategia resta la stessa.
+@ **Without end.** Every value grows by $c(1+\gamma+\gamma^2+\cdots)=\tfrac c{1-\gamma}$. The amount is equal for all states and moves, so the policy stays the same.
+---
+**Nel labirinto** le strade hanno lunghezze diverse, e una più lunga riceve $c$ più volte. Con $c$ grande e positivo conviene girare in tondo, con $c$ molto negativo conviene uscire in fretta, anche dalla trappola.
+@ **In the maze** the roads have different lengths, and a longer one receives $c$ more times. With $c$ large and positive it pays to go round in circles, with $c$ very negative it pays to get out quickly, even through the trap.
+:::
+::: esercizio Guidare senza cambiare la meta ¦ Guiding without changing the goal [avanzato]
+Per aiutare l'agente aggiungi a ogni passo da $s$ a $s'$ il premio $\gamma\Phi(s')-\Phi(s)$, dove $\Phi$ è una funzione a tua scelta, nulla negli stati finali. Mostra che la strategia ottima resta la stessa. Che cosa succede invece se dai un premio fisso ogni volta che si passa da una certa casella?
+@ To help the agent you add to every step from $s$ to $s'$ the reward $\gamma\Phi(s')-\Phi(s)$, where $\Phi$ is a function of your choice, zero in the final states. Show that the optimal policy stays the same. What happens instead if you give a fixed reward every time a certain square is passed?
+>>> soluzione
+**La somma si accorcia.** Lungo una strada $s_0,s_1,\dots,s_n$ i premi aggiunti valgono $\sum_k\gamma^k\big(\gamma\Phi(s_{k+1})-\Phi(s_k)\big)$: i termini si cancellano a due a due e resta $\gamma^n\Phi(s_n)-\Phi(s_0)=-\Phi(s_0)$.
+@ **The sum telescopes.** Along a road $s_0,s_1,\dots,s_n$ the added rewards are worth $\sum_k\gamma^k\big(\gamma\Phi(s_{k+1})-\Phi(s_k)\big)$: the terms cancel in pairs and what remains is $\gamma^n\Phi(s_n)-\Phi(s_0)=-\Phi(s_0)$.
+---
+**La conclusione.** Ogni strada che parte da $s_0$ cambia della stessa quantità: l'ordine fra le strategie resta quello di prima. Un buon $\Phi$, per esempio la distanza dall'uscita cambiata di segno, fa imparare prima.
+@ **The conclusion.** Every road starting from $s_0$ changes by the same amount: the order among the policies stays as before. A good $\Phi$, for example minus the distance from the exit, speeds up learning.
+---
+**Il premio fisso** si può raccogliere più volte: conviene passare e ripassare di lì, e l'uscita può restare dimenticata.
+@ **The fixed reward** can be collected several times: it pays to pass there over and over, and the exit may be forgotten.
+:::
+
+# domande
+::: domanda Che cosa contiene un valore ¦ What a value contains
+Due robot arrivano nella stessa casella, uno dopo $3$ passi e uno dopo $30$. Il valore della casella…
+@ Two robots arrive in the same square, one after $3$ steps and one after $30$. The value of the square…
+( ) dipende da quale strategia hanno usato per arrivarci. | Dipende dalla strategia che useranno dopo.
+@ depends on which policy they used to get there. | It depends on the policy they will use afterwards.
+( ) è più basso per il secondo, che ha speso di più. | La spesa passata è uguale per ogni scelta futura, e nel valore non compare.
+@ is lower for the second, which has spent more. | Past spending is equal for every future choice, and does not appear in the value.
+(x) è lo stesso per entrambi. | Conta ciò che si può raccogliere da lì in poi.
+@ is the same for both. | What can be collected from there on is what counts.
+:::
+::: domanda Il primo giro ¦ The first round
+Partendo da valori nulli, senza scivolate, dopo un giro quali caselle «sanno» dell'uscita?
+@ Starting from zero values, without slips, after one round which squares “know” about the exit?
+( ) Tutte. | La notizia viaggia di un passo per giro.
+@ All of them. | The news travels one step per round.
+( ) Soltanto la partenza. | La partenza è di solito l'ultima a saperlo.
+@ Only the start. | The start is usually the last to know.
+(x) Quelle da cui l'uscita si raggiunge con una mossa. | Le altre guardano vicine che valgono ancora zero.
+@ Those from which the exit is reached with one move. | The others look at neighbours still worth zero.
+:::
+::: domanda Un comportamento assurdo ¦ An absurd behaviour
+Un agente addestrato bene si butta nella trappola appena può. Da dove conviene cominciare a cercare l'errore?
+@ A well trained agent jumps into the trap as soon as it can. Where is it best to start looking for the error?
+(x) Dai premi: forse, sommando i costi, quella è davvero la scelta migliore. | L'agente fa ciò che i numeri chiedono.
+@ From the rewards: perhaps, adding up the costs, that really is the best choice. | The agent does what the numbers ask.
+( ) Dal numero dei giri di calcolo. | Con pochi giri i valori sono incompleti, e un comportamento così netto fa pensare ad altro.
+@ From the number of rounds of calculation. | With few rounds the values are incomplete, and such a clear-cut behaviour suggests something else.
+( ) Dal caso. | Il caso muove l'agente di lato, e «appena può» è una scelta.
+@ From chance. | Chance moves the agent sideways, and “as soon as it can” is a choice.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il valore di uno stato è la somma attesa dei premi da lì in poi.
+@ The value of a state is the expected sum of the rewards from there on.
+- L'equazione di Bellman lo ricava dai vicini: premio di adesso più valore di dove si finisce.
+@ The Bellman equation obtains it from the neighbours: present reward plus the value of where we end up.
+- Ripetendo il conto i valori si fermano, e la strategia migliore si legge guardando un passo avanti.
+@ By repeating the calculation the values settle, and the best policy is read by looking one step ahead.
+- L'agente ottimizza ciò che gli si chiede: costi, premi e pazienza ne decidono il carattere.
+@ The agent optimises what it is asked: costs, rewards and patience decide its character.
+:::
+**Prima di questa lezione**: [Imparare dalle conseguenze](unit:apprendimento-per-rinforzo-1); [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
+@ **Before this lesson**: [Learning from consequences](unit:apprendimento-per-rinforzo-1); [Remembering the subproblems](unit:progettazione-di-algoritmi-2).
+**Dopo questa lezione**: [Tentativi ed errori](unit:apprendimento-per-rinforzo-3).
+@ **After this lesson**: [Trial and error](unit:apprendimento-per-rinforzo-3).
+**Per approfondire**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 3 e 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, capitolo sulle decisioni in sequenza.
+@ **Further reading**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 3 and 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, chapter on sequential decisions.

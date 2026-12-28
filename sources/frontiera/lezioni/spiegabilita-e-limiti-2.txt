@@ -1,0 +1,288 @@
+unit: spiegabilita-e-limiti-2
+titolo: Dividere il merito ¦ Sharing the credit
+sottotitolo: Quanto ha pesato ogni misura nella risposta per una persona ¦ How much each measurement counted in the answer for one person
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il conto del taxi ¦ The taxi bill
+Tre amiche tornano a casa con lo stesso taxi. Una abita vicino, una a metà strada, la terza lontano. Alla fine il tassametro segna $42$ euro. Quanto deve pagare ognuna, perché nessuna si senta imbrogliata?
+@ Three friends go home in the same taxi. One lives nearby, one halfway, the third far away. At the end the meter says $42$ euros. How much should each pay, so that none feels cheated?
+:::
+È la stessa domanda che si fa a un modello: la risposta per questa persona è diversa dalla media, tre misure vi hanno contribuito insieme, e vogliamo dire quanto tocca a ognuna. Le parti si aiutano o si ostacolano, e dividere diventa una scelta.
+@ It is the same question we ask a model: the answer for this person differs from the average, three measurements contributed to it together, and we want to say how much belongs to each. The parts help or hinder each other, and dividing becomes a choice.
+
+# idea
+::: idea Salire una alla volta ¦ Getting in one at a time
+Facciamo salire le amiche una alla volta, e facciamo pagare a ognuna l'**aumento** che provoca. Se chi abita lontano sale per prima paga tutto, e le altre viaggiano gratis. Se sale per ultima paga meno. L'ordine decide, e nessun ordine è più giusto degli altri. Allora li proviamo tutti, e facciamo la media.
+@ Let the friends get in one at a time, and let each pay the **increase** she causes. If the one who lives far away gets in first she pays everything, and the others travel free. If she gets in last she pays less. The order decides, and no order is fairer than the others. So we try them all, and take the mean.
+:::
+Per un modello le «amiche» sono le misure. Chi è ancora fuori dal taxi è una misura di cui non si sa il valore, e al suo posto si usa quello di una persona qualunque.
+@ For a model the “friends” are the measurements. Whoever is still outside the taxi is a measurement whose value is unknown, and in its place we use that of any person.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il costo di una corsa può solo crescere. Una misura può spingere la risposta in basso, e allora il suo merito è negativo.
+@ The cost of a ride can only grow. A measurement may push the answer down, and then its credit is negative.
+- Sul «posto vuoto» nel taxi siamo tutti d'accordo. Per una misura ignota bisogna scegliere con chi confrontare, e la scelta cambia i numeri.
+@ On the “empty seat” in the taxi we all agree. For an unknown measurement we must choose whom to compare with, and the choice changes the numbers.
+
+# esperimento
+Un modello stima la probabilità di salvarsi per ognuna delle $2201$ persone a bordo del Titanic, da classe, sesso ed età. In media risponde $32{,}3\%$. Per una donna adulta di terza classe risponde $44{,}9\%$.
+@ A model estimates the probability of surviving for each of the $2201$ people aboard the Titanic, from class, sex and age. On average it answers $32.3\%$. For an adult woman in third class it answers $44.9\%$.
+::: previsione Quanto toglie la terza classe ¦ How much third class takes away
+Se la prima cosa che si viene a sapere è «terza classe», la stima scende di $9{,}3$ punti. E se si sa già che è una donna, di quanto scende sapendo la classe?
+@ If the first thing we learn is “third class”, the estimate falls by $9.3$ points. And if we already know she is a woman, by how much does it fall on learning the class?
+( ) Ancora di $9{,}3$: la classe è la stessa.
+@ Again by $9.3$: the class is the same.
+( ) Di meno, perché le donne si salvarono.
+@ By less, because the women survived.
+(x) Di $30$.
+@ By $30$.
+( ) Sale.
+@ It rises.
+>>> esito
+Il peso della classe dipende da ciò che si sa già. Per gli uomini la classe spostava poco, perché morirono quasi ovunque. Fra le donne separò chi si salvò quasi sempre, in prima, da chi si salvò meno di una volta su due, in terza.
+@ The weight of the class depends on what we already know. For men the class shifted little, because they died almost everywhere. Among women it separated those who almost always survived, in first class, from those who survived less than one time in two, in third.
+:::
+::: laboratorio lente
+{"vista":"merito"}
+---
+Parti dalla media dei sei ordini, poi scegli un ordine alla volta. Quale misura cambia di più? Prova anche una donna di prima classe: quanto merita la classe, adesso?
+@ Start from the mean of the six orders, then choose one order at a time. Which measurement changes most? Try a first-class woman too: how much credit does the class get, now?
+:::
+
+# formalismo
+**Il valore di un gruppo di misure.** Per un insieme $S$ di misure note, $v(S)$ è la risposta media del modello quando quelle misure sono fissate ai valori della persona e le altre vengono, tutte insieme, da persone prese a caso. Così $v(\varnothing)$ è la risposta media e $v(\text{tutte})$ quella per la persona.
+@ **The value of a group of measurements.** For a set $S$ of known measurements, $v(S)$ is the average answer of the model when those measurements are fixed at the person's values and the others come, all together, from people taken at random. So $v(\varnothing)$ is the average answer and $v(\text{all})$ the one for the person.
+::: lettura Dalla media alla persona ¦ From the mean to the person
+{{fig:unoallavolta}}
+---
+Un ordine di arrivo: sesso, classe, età. Ogni gradino è il merito che tocca a una misura **in quell'ordine**.
+@ One order of arrival: sex, class, age. Every step is the credit that goes to a measurement **in that order**.
+$$\parte{b}{v(\varnothing)}+\parte{s}{\phi_1+\phi_2+\phi_3}=\parte{r}{f(x)}$$
+[b] ⟦da dove si parte¦where we start⟧ : la risposta media su tutte le persone di confronto
+@ the average answer over all the people of comparison
+[s] ⟦i gradini¦the steps⟧ : cambiano con l'ordine, e la loro somma è sempre la stessa
+@ they change with the order, and their sum is always the same
+[r] ⟦dove si arriva¦where we get to⟧ : la risposta per questa persona
+@ the answer for this person
+:::
+Il **valore di Shapley** è la media dei gradini su tutti gli ordini. Raccogliendo gli ordini in cui prima di $j$ è già arrivato l'insieme $S$:
+@ The **Shapley value** is the mean of the steps over all the orders. Collecting the orders in which the set $S$ has already arrived before $j$:
+= $$\phi_j=\sum_{S\not\ni j}\frac{|S|!\,(n-|S|-1)!}{n!}\,\big(v(S\cup\{j\})-v(S)\big).$$
+::: legge L'unica divisione con queste regole ¦ The only division with these rules
+C'è un solo modo di dividere $v(\text{tutte})-v(\varnothing)$ che rispetti insieme quattro richieste: la somma torna; chi contribuisce allo stesso modo riceve lo stesso; chi non aggiunge mai nulla riceve zero; sommando due giochi si sommano i meriti.
+@ There is only one way of dividing $v(\text{all})-v(\varnothing)$ that respects four requirements together: the sum adds up; those who contribute equally receive the same; whoever never adds anything receives zero; adding two games adds the credits.
+:::
+**Quanto costa.** Gli insiemi sono $2^n$: con tre misure $8$, con trenta più di un miliardo. Si estraggono allora ordini a caso e si fa la media, con un errore che cala come $\tfrac1{\sqrt m}$. Per gli alberi esiste un calcolo esatto e veloce.
+@ **What it costs.** There are $2^n$ sets: with three measurements $8$, with thirty more than a billion. So we draw orders at random and take the mean, with an error that falls like $\tfrac1{\sqrt m}$. For trees there is an exact and fast calculation.
+**Altre spiegazioni per un caso solo.**
+@ **Other explanations for a single case.**
+- **Una retta lì vicino.** Si prova il modello su tanti casi simili a quello dato e si adatta una retta a quelle risposte: i suoi coefficienti sono la spiegazione.
+@ **A straight line nearby.** We try the model on many cases similar to the given one and fit a line to those answers: its coefficients are the explanation.
+- **La derivata.** Per una rete si calcola quanto cambierebbe la risposta muovendo appena ogni entrata, e su un'immagine se ne fa una mappa.
+@ **The derivative.** For a network we compute how much the answer would change by moving every input slightly, and on an image we draw a map of it.
+::: approfondimento Da un gioco alle macchine ¦ From a game to machines
+Il matematico Lloyd Shapley trovò la formula nel $1953$, studiando giochi in cui i partecipanti si alleano. Nel $2012$ ricevette il premio Nobel per l'economia, per un altro lavoro, quello sugli abbinamenti stabili. L'idea di usare il suo valore per spiegare i modelli si è diffusa dopo il $2017$. Nel frattempo era servita a dividere i costi di una pista fra aerei di grandezza diversa, e a misurare il potere di uno stato in un consiglio che vota.
+@ The mathematician Lloyd Shapley found the formula in $1953$, studying games in which the participants form alliances. In $2012$ he received the Nobel prize in economics, for another work, the one on stable matching. The idea of using his value to explain models spread after $2017$. In the meantime it had served to divide the costs of a runway among aircraft of different sizes, and to measure the power of a state in a voting council.
+:::
+
+# dimostrazione
+**La somma torna.** In un ordine fissato i gradini sono $v(S_1)-v(\varnothing)$, $v(S_2)-v(S_1)$, e così via: si cancellano a due a due e resta $v(\text{tutte})-v(\varnothing)$. È vero per ogni ordine, quindi anche per la media. $\square$
+@ **The sum adds up.** In a fixed order the steps are $v(S_1)-v(\varnothing)$, $v(S_2)-v(S_1)$, and so on: they cancel in pairs and what remains is $v(\text{all})-v(\varnothing)$. It is true for every order, so also for the mean. $\square$
+**I pesi della formula.** Gli ordini in cui gli elementi di $S$ arrivano per primi, poi $j$, poi gli altri, sono $|S|!\,(n-|S|-1)!$ su $n!$. La somma dei pesi su tutti gli $S$ vale $1$: per ogni grandezza $k$ gli insiemi sono $\binom{n-1}k$, e $\binom{n-1}k\tfrac{k!\,(n-k-1)!}{n!}=\tfrac1n$, per $n$ grandezze possibili. $\square$
+@ **The weights of the formula.** The orders in which the elements of $S$ arrive first, then $j$, then the others, are $|S|!\,(n-|S|-1)!$ out of $n!$. The sum of the weights over all $S$ is $1$: for every size $k$ there are $\binom{n-1}k$ sets, and $\binom{n-1}k\tfrac{k!\,(n-k-1)!}{n!}=\tfrac1n$, for $n$ possible sizes. $\square$
+**Perché è l'unica.** Consideriamo il gioco che vale $1$ se sono presenti tutti i membri di un gruppo $T$, e $0$ altrimenti. Chi sta fuori da $T$ non aggiunge mai nulla e riceve zero; chi sta dentro contribuisce come gli altri, quindi $\tfrac1{|T|}$. Ogni gioco è una combinazione di questi, e la quarta regola obbliga a combinare anche i meriti. $\square$
+@ **Why it is the only one.** Consider the game worth $1$ if all the members of a group $T$ are present, and $0$ otherwise. Whoever is outside $T$ never adds anything and receives zero; those inside contribute like the others, so $\tfrac1{|T|}$. Every game is a combination of these, and the fourth rule obliges us to combine the credits too. $\square$
+**Un modello lineare.** Se $f(x)=b_0+\sum_jb_jx_j$, sapere $x_j$ cambia la risposta media di $b_j(x_j-\bar x_j)$, qualunque cosa si sappia già. Tutti i gradini di $j$ sono uguali, e $\phi_j=b_j(x_j-\bar x_j)$. $\square$
+@ **A linear model.** If $f(x)=b_0+\sum_jb_jx_j$, knowing $x_j$ changes the average answer by $b_j(x_j-\bar x_j)$, whatever is already known. All the steps of $j$ are equal, and $\phi_j=b_j(x_j-\bar x_j)$. $\square$
+
+# esempi
+::: esempio Il taxi, finalmente ¦ The taxi, at last
+Da sole le tre amiche pagherebbero $6$, $12$ e $42$ euro, e le case stanno sulla stessa strada. Come si divide il conto di $42$?
+@ On their own the three friends would pay $6$, $12$ and $42$ euros, and the houses are on the same road. How is the bill of $42$ divided?
+**A pezzi di strada.** Il primo tratto, da $6$, serve a tutte e tre: $2$ a testa. Il secondo, altri $6$, serve a due: $3$ a testa. L'ultimo, da $30$, a una sola.
+@ **By stretches of road.** The first stretch, worth $6$, serves all three: $2$ each. The second, another $6$, serves two: $3$ each. The last, worth $30$, only one.
+**Il conto.** $2$, $5$ e $35$, che fanno $42$.
+@ **The bill.** $2$, $5$ and $35$, which make $42$.
+**La lettura.** La media sui sei ordini dà gli stessi numeri. Ognuna paga in parti uguali ciò che usa.
+@ **The reading.** The mean over the six orders gives the same numbers. Each pays an equal share of what she uses.
+:::
+::: esempio La classe, dagli otto valori ¦ The class, from the eight values
+Per la donna di terza classe: $v(\varnothing)=32{,}3$; solo classe $23{,}0$; solo sesso $75{,}4$; classe e sesso $45{,}4$; solo età $31{,}4$; classe ed età $22{,}6$; sesso ed età $74{,}9$; tutto $44{,}9$. Quanto merita la classe?
+@ For the third-class woman: $v(\varnothing)=32.3$; class only $23.0$; sex only $75.4$; class and sex $45.4$; age only $31.4$; class and age $22.6$; sex and age $74.9$; everything $44.9$. How much credit does the class get?
+**I gradini della classe.** $-9{,}3$ se entra per prima; $-30{,}0$ dopo il sesso; $-8{,}8$ dopo l'età; $-30{,}0$ per ultima.
+@ **The steps of the class.** $-9.3$ if it comes first; $-30.0$ after the sex; $-8.8$ after the age; $-30.0$ last.
+**I pesi** sono $\tfrac13,\tfrac16,\tfrac16,\tfrac13$: $\phi=\tfrac{-9{,}3\cdot2-30{,}0-8{,}8-30{,}0\cdot2}6\approx-19{,}6$.
+@ **The weights** are $\tfrac13,\tfrac16,\tfrac16,\tfrac13$: $\phi=\tfrac{-9.3\cdot2-30.0-8.8-30.0\cdot2}6\approx-19.6$.
+**La lettura.** Al sesso toccano $+32{,}8$ punti e all'età $-0{,}6$: la somma, $12{,}6$, porta da $32{,}3$ a $44{,}9$.
+@ **The reading.** The sex gets $+32.8$ points and the age $-0.6$: the sum, $12.6$, takes us from $32.3$ to $44.9$.
+:::
+::: esempio Nessuno dei due da solo ¦ Neither of the two alone
+Un allarme suona solo se c'è fumo **e** calore. Il modello vale $1$ con entrambi, $0$ altrimenti, e di solito mancano tutti e due. Oggi ci sono entrambi: come si divide il merito?
+@ An alarm rings only if there is smoke **and** heat. The model is $1$ with both, $0$ otherwise, and usually both are missing. Today there are both: how is the credit divided?
+**I valori.** $v(\varnothing)=0$, fumo $0$, calore $0$, insieme $1$.
+@ **The values.** $v(\varnothing)=0$, smoke $0$, heat $0$, together $1$.
+**Il merito.** $\phi=\tfrac{0+1}2=\tfrac12$ a ciascuno.
+@ **The credit.** $\phi=\tfrac{0+1}2=\tfrac12$ each.
+**La lettura.** Chi legge «mezzo e mezzo» può credere a due effetti che si sommano. I due numeri nascondono l'**e**: per vederla serve guardare i valori dei gruppi.
+@ **The reading.** Whoever reads “half and half” may believe in two effects that add up. The two numbers hide the **and**: to see it we need to look at the values of the groups.
+:::
+```python Tutti gli ordini, o qualcuno a caso ¦ All the orders, or a few at random
+from itertools import permutations
+from random import Random
+
+def ⟦gradini¦steps⟧(v, ⟦ordine¦order⟧):
+    S, ⟦merito¦credit⟧ = frozenset(), {}
+    for j in ⟦ordine¦order⟧:
+        ⟦merito¦credit⟧[j] = v(S | {j}) - v(S)
+        S |= {j}
+    return ⟦merito¦credit⟧
+
+def ⟦media¦mean⟧(v, n, ⟦elenco¦orders⟧):
+    ⟦tutti¦all_steps⟧ = [⟦gradini¦steps⟧(v, o) for o in ⟦elenco¦orders⟧]
+    return [round(sum(m[j] for m in ⟦tutti¦all_steps⟧) / len(⟦tutti¦all_steps⟧), 2) for j in range(n)]
+
+⟦corse¦rides⟧ = [6, 12, 42]
+print(⟦media¦mean⟧(lambda S: max((⟦corse¦rides⟧[j] for j in S), default=0), 3, permutations(range(3))))
+
+⟦nave¦ship⟧ = {(): 32.3, (0,): 23.0, (1,): 75.4, (0, 1): 45.4, (2,): 31.4, (0, 2): 22.6, (1, 2): 74.9, (0, 1, 2): 44.9}
+print(⟦media¦mean⟧(lambda S: ⟦nave¦ship⟧[tuple(sorted(S))], 3, permutations(range(3))))
+
+⟦lunghe¦long_rides⟧ = [5 * k for k in range(1, 13)]
+r = Random(3)
+for m in (10, 100, 10000):
+    ⟦sorte¦drawn⟧ = [r.sample(range(12), 12) for _ in range(m)]
+    f = ⟦media¦mean⟧(lambda S: max((⟦lunghe¦long_rides⟧[j] for j in S), default=0), 12, ⟦sorte¦drawn⟧)
+    print(m, f[0], f[5], f[11])
+>>> uscita
+[2.0, 5.0, 35.0]
+[-19.57, 32.78, -0.62]
+10 0.0 0.0 20.0
+100 0.65 4.4 15.3
+10000 0.4 3.4 15.45
+```
+Le prime due righe sono esatte. Le ultime stimano la quota della prima, della sesta e della dodicesima di dodici amiche. Tutti gli ordini sarebbero $479$ milioni; i valori giusti sono $0{,}42$, $3{,}27$ e $15{,}52$.
+@ The first two lines are exact. The last ones estimate the share of the first, sixth and twelfth of twelve friends. All the orders would be $479$ million; the right values are $0.42$, $3.27$ and $15.52$.
+
+# errori
+::: errore Prendere il merito per una causa ¦ Taking credit for a cause
+Un merito di $+32{,}8$ al sesso dice come il modello è passato dalla media alla risposta. Perché le donne si salvarono lo dice la storia: l'ordine di far salire prima donne e bambini, e chi lo fece rispettare.
+@ A credit of $+32.8$ to the sex says how the model went from the mean to the answer. Why the women survived is told by history: the order to board women and children first, and those who enforced it.
+:::
+::: errore Dimenticare con chi si confronta ¦ Forgetting whom we compare with
+I meriti misurano la distanza da una media. Se la media è fatta su tutti i passeggeri il sesso conta molto; se è fatta sulle sole donne il suo merito è zero. Un grafico di meriti senza il gruppo di confronto è incompleto.
+@ Credits measure the distance from a mean. If the mean is over all passengers the sex counts a lot; if it is over the women alone its credit is zero. A chart of credits without the comparison group is incomplete.
+:::
+::: errore Credere innocente ciò che ha merito zero ¦ Believing innocent what has zero credit
+Un modello che ignora l'origine di una persona e usa il quartiere darà merito zero all'origine. Se nel quartiere abita quasi solo un gruppo, la decisione dipende dall'origine lo stesso.
+@ A model that ignores a person's origin and uses the neighbourhood will give zero credit to origin. If almost only one group lives in the neighbourhood, the decision depends on origin all the same.
+:::
+
+# esercizi
+::: esercizio Due soci ¦ Two partners [base]
+Da soli due artigiani guadagnano $10$ e $20$ al giorno, insieme $50$. Come si divide il guadagno secondo Shapley? Perché dividere in proporzione a ciò che guadagnano da soli dà un risultato diverso?
+@ On their own two craftspeople earn $10$ and $20$ a day, together $50$. How are the earnings divided according to Shapley? Why does dividing in proportion to what they earn alone give a different result?
+>>> soluzione
+**I gradini.** Per il primo $10$ se arriva prima, $50-20=30$ se arriva dopo: media $20$. Per il secondo $20$ e $40$: media $30$.
+@ **The steps.** For the first $10$ if they arrive first, $50-20=30$ if they arrive second: mean $20$. For the second $20$ and $40$: mean $30$.
+---
+**In proporzione** sarebbero $16{,}7$ e $33{,}3$. Shapley divide a metà i $20$ in più che nascono solo dallo stare insieme.
+@ **In proportion** it would be $16.7$ and $33.3$. Shapley splits in half the extra $20$ that arise only from being together.
+:::
+::: esercizio Un modello lineare ¦ A linear model [base]
+$f(x)=2+3x_1-x_2$, con medie $\bar x_1=1$ e $\bar x_2=4$. Per il caso $(3;2)$ trova la risposta media, i due meriti e la risposta. La somma torna?
+@ $f(x)=2+3x_1-x_2$, with means $\bar x_1=1$ and $\bar x_2=4$. For the case $(3;2)$ find the average answer, the two credits and the answer. Does the sum add up?
+>>> soluzione
+**La media.** $2+3-4=1$. **I meriti.** $3(3-1)=6$ e $-1(2-4)=2$.
+@ **The mean.** $2+3-4=1$. **The credits.** $3(3-1)=6$ and $-1(2-4)=2$.
+---
+**La risposta.** $2+9-2=9=1+6+2$.
+@ **The answer.** $2+9-2=9=1+6+2$.
+:::
+::: esercizio Quattro sulla stessa strada ¦ Four on the same road [medio]
+Quattro persone, da sole, pagherebbero $4$, $8$, $14$ e $20$. Quanto paga ognuna? Verifica la somma. Che cosa succede se una quinta persona abita accanto alla prima?
+@ Four people, on their own, would pay $4$, $8$, $14$ and $20$. How much does each pay? Check the sum. What happens if a fifth person lives next to the first?
+>>> soluzione
+**A tratti.** $\tfrac44=1$; poi $1+\tfrac43\approx 2{,}33$; poi $2{,}33+\tfrac62=5{,}33$; infine $5{,}33+6=11{,}33$. La somma è $20$.
+@ **By stretches.** $\tfrac44=1$; then $1+\tfrac43\approx 2.33$; then $2.33+\tfrac62=5.33$; finally $5.33+6=11.33$. The sum is $20$.
+---
+**La quinta** divide il primo tratto in cinque: paga $0{,}8$ come la prima, e tutte le altre pagano $0{,}2$ in meno.
+@ **The fifth** divides the first stretch in five: they pay $0.8$ like the first, and all the others pay $0.2$ less.
+:::
+::: esercizio Con chi ti confronti ¦ Whom you compare with [medio]
+Un modello dà $f=20+50s-20c$, con $s=1$ per una donna e $c=1$ per la terza classe. Fra tutti i passeggeri $\bar s=0{,}2$ e $\bar c=0{,}5$; fra le sole donne $\bar s=1$ e $\bar c=0{,}4$. Trova base e meriti per una donna di terza classe nei due confronti.
+@ A model gives $f=20+50s-20c$, with $s=1$ for a woman and $c=1$ for third class. Among all passengers $\bar s=0.2$ and $\bar c=0.5$; among women alone $\bar s=1$ and $\bar c=0.4$. Find base and credits for a third-class woman in the two comparisons.
+>>> soluzione
+**Con tutti.** Base $20+10-10=20$; sesso $50\cdot0{,}8=40$; classe $-20\cdot0{,}5=-10$. Totale $50$.
+@ **With everyone.** Base $20+10-10=20$; sex $50\cdot0.8=40$; class $-20\cdot0.5=-10$. Total $50$.
+---
+**Con le donne.** Base $20+50-8=62$; sesso $0$; classe $-20\cdot0{,}6=-12$. Totale $50$.
+@ **With women.** Base $20+50-8=62$; sex $0$; class $-20\cdot0.6=-12$. Total $50$.
+---
+**La lettura.** La risposta è la stessa, e la storia raccontata è un'altra: «si è salvata perché donna» oppure «rischiò più delle altre perché in terza classe».
+@ **The reading.** The answer is the same, and the story told is another: “she survived because she was a woman” or “she was at greater risk than the others because she was in third class”.
+:::
+::: esercizio Quanti ordini bastano ¦ How many orders are enough [avanzato]
+Con $n=20$ misure quanti insiemi ci sono? Se i gradini di una misura hanno deviazione $10$ punti fra gli ordini, quanti ordini a caso servono per un errore tipico di $0{,}5$ punti? Quante risposte del modello costano, se ogni $v(S)$ richiede $100$ persone di confronto? Come si riduce il numero per le misure che contano poco?
+@ With $n=20$ measurements how many sets are there? If the steps of a measurement have deviation $10$ points among the orders, how many random orders are needed for a typical error of $0.5$ points? How many answers of the model does that cost, if every $v(S)$ requires $100$ people of comparison? How is the number reduced for measurements that count little?
+>>> soluzione
+**Gli insiemi.** $2^{20}=1\,048\,576$.
+@ **The sets.** $2^{20}=1\,048\,576$.
+---
+**Gli ordini.** $\tfrac{10}{\sqrt m}=0{,}5$ dà $m=400$. Ogni ordine valuta $20$ insiemi nuovi: $400\cdot20\cdot100=800\,000$ risposte per una sola persona.
+@ **The orders.** $\tfrac{10}{\sqrt m}=0.5$ gives $m=400$. Every order evaluates $20$ new sets: $400\cdot20\cdot100=800\,000$ answers for a single person.
+---
+**Le misure deboli** hanno gradini piccoli e poco variabili, quindi un errore piccolo già con pochi ordini: si può smettere prima, e spendere di più su quelle forti.
+@ **The weak measurements** have small steps that vary little, so a small error already with few orders: we can stop earlier, and spend more on the strong ones.
+:::
+
+# domande
+::: domanda Che cosa somma a che cosa ¦ What adds up to what
+I meriti di tutte le misure per una persona, sommati, danno…
+@ The credits of all the measurements for one person, added up, give…
+(x) la differenza fra la sua risposta e la risposta media. | Si parte dalla media e si arriva alla persona.
+@ the difference between their answer and the average answer. | We start from the mean and arrive at the person.
+( ) la risposta del modello per quella persona. | Manca il punto di partenza.
+@ the answer of the model for that person. | The starting point is missing.
+( ) uno. | Sono punti della risposta, e possono essere negativi.
+@ one. | They are points of the answer, and may be negative.
+:::
+::: domanda Merito negativo ¦ Negative credit
+L'età ha merito $-0{,}6$ per la donna di terza classe. Vuol dire che…
+@ The age has credit $-0.6$ for the third-class woman. It means that…
+( ) l'età conta poco per tutti. | Per una bambina della stessa classe il merito è $+16{,}7$.
+@ age counts little for everyone. | For a girl of the same class the credit is $+16.7$.
+( ) se fosse più giovane si salverebbe di certo. | Il merito parla di questa persona rispetto alla media, e di un effetto minuscolo.
+@ if she were younger she would certainly survive. | The credit speaks of this person compared with the mean, and of a tiny effect.
+(x) sapere che è adulta abbassa di pochissimo la stima, in media sugli ordini. | Quasi tutti a bordo erano adulti: la notizia sposta poco.
+@ knowing that she is an adult lowers the estimate very slightly, on average over the orders. | Almost everyone aboard was an adult: the news shifts little.
+:::
+::: domanda Perché la media degli ordini ¦ Why the mean of the orders
+Perché non scegliere un ordine solo, per esempio dalla misura più importante alla meno importante?
+@ Why not choose a single order, for example from the most important measurement to the least important?
+( ) Perché la somma sarebbe sbagliata. | La somma torna in ogni ordine.
+@ Because the sum would be wrong. | The sum adds up in every order.
+( ) Perché costa di più. | Costerebbe molto meno.
+@ Because it costs more. | It would cost much less.
+(x) Perché due misure con lo stesso ruolo riceverebbero meriti diversi solo per il turno. | La media tratta allo stesso modo chi contribuisce allo stesso modo.
+@ Because two measurements with the same role would receive different credits just because of the turn. | The mean treats equally those who contribute equally.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Spiegare un caso vuol dire dividere fra le misure la distanza dalla media.
+@ Explaining a case means dividing among the measurements the distance from the mean.
+- In un ordine fissato ogni misura riceve il gradino che provoca; Shapley fa la media di tutti gli ordini.
+@ In a fixed order every measurement receives the step it causes; Shapley takes the mean of all the orders.
+- È l'unica divisione che rispetta insieme quattro richieste ragionevoli.
+@ It is the only division that respects four reasonable requirements together.
+- I numeri dipendono dal gruppo di confronto, nascondono gli effetti combinati e parlano del modello.
+@ The numbers depend on the comparison group, hide the combined effects and speak about the model.
+:::
+**Prima di questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1).
+@ **Before this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1).
+**Dopo questa lezione**: [Cercare il punto debole](unit:spiegabilita-e-limiti-3).
+@ **After this lesson**: [Looking for the weak spot](unit:spiegabilita-e-limiti-3).
+**Per approfondire**: L. Shapley, «A Value for n-Person Games», 1953; S. Lundberg, S.-I. Lee, «A Unified Approach to Interpreting Model Predictions», 2017; M. Ribeiro, S. Singh, C. Guestrin, «Why Should I Trust You?», 2016.
+@ **Further reading**: L. Shapley, “A Value for n-Person Games”, 1953; S. Lundberg, S.-I. Lee, “A Unified Approach to Interpreting Model Predictions”, 2017; M. Ribeiro, S. Singh, C. Guestrin, “Why Should I Trust You?”, 2016.

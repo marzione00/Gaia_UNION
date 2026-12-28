@@ -1,0 +1,14 @@
+{
+ "Margine: la strada più larga": "Margin: the widest road",
+ "direzione, in gradi": "direction, in degrees",
+ "Trova la strada più larga": "Find the widest road",
+ "larghezza della strada": "width of the road",
+ "la più larga possibile": "the widest possible",
+ "punti dalla parte sbagliata": "points on the wrong side",
+ "La strada è larga {0} e poggia su {1} punti: spostare gli altri non la cambierebbe.": "The road is {0} wide and rests on {1} points: moving the others would not change it.",
+ "Questa retta lascia almeno un punto dalla parte sbagliata: la strada manca.": "This line leaves at least one point on the wrong side: there is no road.",
+ "La retta divide i gruppi, con {0} di spazio per lato. Si può fare di meglio.": "The line divides the groups, with {0} of room on each side. It can be done better.",
+ "!spostamento": "shift",
+ "!nessuna": "none",
+ " votante": null
+}

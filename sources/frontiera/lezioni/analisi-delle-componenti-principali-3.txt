@@ -1,0 +1,318 @@
+unit: analisi-delle-componenti-principali-3
+titolo: Quante componenti tenere ¦ How many components to keep
+sottotitolo: Centosettantotto vini, tredici misure, e il confronto con il caso ¦ A hundred and seventy-eight wines, thirteen measurements, and the comparison with chance
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tredici analisi per ogni bottiglia ¦ Thirteen analyses for every bottle
+Di centosettantotto vini piemontesi, fatti con uve di tre vitigni, un laboratorio ha misurato alcol, acidi, fenoli, colore, prolina: tredici numeri per bottiglia. Vuoi disegnarli su un foglio. Quante dimensioni nuove servono, e che cosa succede se le misure hanno unità diversissime?
+@ Of a hundred and seventy-eight wines from Piedmont, made with grapes of three varieties, a laboratory measured alcohol, acids, phenols, colour, proline: thirteen numbers per bottle. You want to draw them on a sheet. How many new dimensions are needed, and what happens if the measurements have very different units?
+:::
+La prolina si misura in centinaia, i fenoli in decimi. Prima di scegliere **quante** componenti tenere bisogna decidere in che scala guardare. Poi serve un modo di distinguere una componente vera da quella che comparirebbe anche in dati senza alcun legame.
+@ Proline is measured in hundreds, phenols in tenths. Before choosing **how many** components to keep we must decide on which scale to look. Then we need a way of telling a real component from one that would appear even in data without any relation.
+
+# idea
+::: idea Una giuria di tredici persone ¦ A jury of thirteen people
+Tredici giudici danno un voto a ogni vino. Uno usa voti da $300$ a $1700$, gli altri da $0$ a $20$. Se sommi i voti, decide lui solo. Per dare a tutti lo stesso peso si riporta ogni giudice alla stessa scala: quanto si è scostato dalla **sua** media, in unità della **sua** variabilità.
+@ Thirteen judges give a mark to every wine. One uses marks from $300$ to $1700$, the others from $0$ to $20$. If you add the marks, that one decides alone. To give everyone the same weight every judge is brought to the same scale: how far they moved from **their** mean, in units of **their** variability.
+:::
+Ora ogni giudice porta un'unità di varianza. Una componente che ne raccoglie quasi cinque parla per molti giudici insieme. Una che ne raccoglie mezza dice meno di un giudice solo.
+@ Now every judge brings one unit of variance. A component that gathers almost five speaks for many judges together. One that gathers half says less than a single judge.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Mettere tutti alla pari è una scelta. Se le misure hanno già la stessa unità, come i quadretti di un'immagine, può essere sbagliata.
+@ Putting everyone on a par is a choice. If the measurements already have the same unit, like the squares of an image, it may be wrong.
+- Anche tredici giudici che votano a caso, su pochi vini, ogni tanto sembrano d'accordo.
+@ Even thirteen judges voting at random, on few wines, now and then seem to agree.
+
+# esperimento
+::: previsione Senza cambiare scala ¦ Without changing the scale
+Calcoli le componenti sui numeri così come sono. Quanta varianza tiene la prima, e che cosa rappresenta?
+@ You calculate the components on the numbers as they are. How much variance does the first keep, and what does it represent?
+( ) Circa il $36\%$: la ricchezza di fenoli.
+@ About $36\%$: the richness in phenols.
+( ) Circa l'$8\%$, un tredicesimo.
+@ About $8\%$, one thirteenth.
+(x) Il $99{,}8\%$: la prolina.
+@ $99.8\%$: proline.
+( ) Il $100\%$: i vini sono tutti uguali.
+@ $100\%$: the wines are all the same.
+>>> esito
+La prolina ha una deviazione di $315$, l'alcol di $0{,}8$. Sui numeri grezzi il primo asse è la prolina con un altro nome, e le altre dodici misure spariscono.
+@ Proline has a deviation of $315$, alcohol of $0.8$. On the raw numbers the first axis is proline under another name, and the other twelve measurements disappear.
+:::
+::: laboratorio componenti
+{"vista":"vini"}
+---
+Togli e rimetti la scala comune, e guarda i tre vitigni separarsi. Quante componenti superano quelle nate dal caso?
+@ Remove and restore the common scale, and watch the three varieties separate. How many components exceed those born from chance?
+:::
+Con la scala comune le prime due componenti tengono il $55\%$ della varianza, e nel disegno i tre vitigni formano tre nuvole quasi separate. Il metodo non sapeva della loro esistenza.
+@ With the common scale the first two components keep $55\%$ of the variance, and in the drawing the three varieties form three almost separate clouds. The method was unaware of their existence.
+
+# formalismo
+**La scala comune.** Ogni misura diventa $z_{ij}=\tfrac{x_{ij}-\bar x_j}{s_j}$. Le covarianze delle $z$ sono le **correlazioni** delle misure, e la varianza totale è $p$, il numero delle misure.
+@ **The common scale.** Every measurement becomes $z_{ij}=\tfrac{x_{ij}-\bar x_j}{s_j}$. The covariances of the $z$ are the **correlations** of the measurements, and the total variance is $p$, the number of measurements.
+Quando conviene? Se le unità sono diverse, quasi sempre. Se sono le stesse e le differenze di varianza hanno un significato, è meglio lasciarle.
+@ When is it worth it? If the units are different, almost always. If they are the same and the differences in variance have a meaning, it is better to leave them.
+::: definizione Tre regole per fermarsi ¦ Three rules for stopping
+Con autovalori $\lambda_1\ge\lambda_2\ge\dots$ si tengono
+@ With eigenvalues $\lambda_1\ge\lambda_2\ge\dots$ we keep
+1. abbastanza componenti da arrivare a una quota fissata, per esempio l'$80\%$;
+@ 1. enough components to reach a fixed share, for example $80\%$;
+2. quelle con $\lambda_k>1$, sulla scala comune: più lunghe di una misura sola;
+@ 2. those with $\lambda_k>1$, on the common scale: longer than a single measurement;
+3. quelle con $\lambda_k$ maggiore di ciò che si ottiene **mescolando** ogni colonna per conto suo.
+@ 3. those with $\lambda_k$ larger than what is obtained by **shuffling** every column on its own.
+:::
+La terza si chiama **analisi parallela**. Mescolando una colonna i suoi valori restano gli stessi, e ogni legame con le altre si rompe. Gli autovalori di quella tabella mostrano quanto può fare la sorte con questi $n$ e $p$.
+@ The third is called **parallel analysis**. Shuffling a column its values stay the same, and every tie with the others is broken. The eigenvalues of that table show how much chance can do with these $n$ and $p$.
+::: lettura La prova sui vini ¦ The test on the wines
+{{fig:rigadelcaso}}
+---
+Le tredici misure danno tredici autovalori. Si tiene la componente $k$ finché
+@ The thirteen measurements give thirteen eigenvalues. We keep component $k$ as long as
+$$\parte{l}{\lambda_k}>\parte{c}{\lambda_k^{\text{⟦caso¦chance⟧}}}$$
+[l] ⟦autovalore dei vini¦eigenvalue of the wines⟧ : la varianza raccolta dalla componente; le prime tre stanno sopra la riga
+@ the variance gathered by the component; the first three lie above the line
+[c] ⟦autovalore dal caso¦eigenvalue from chance⟧ : superato soltanto nel $5\%$ delle tabelle con le colonne mescolate
+@ exceeded in only $5\%$ of the tables with shuffled columns
+:::
+| componente | autovalore | dal caso, al $95\%$ | quota raccolta |
+@ | component | eigenvalue | from chance, at $95\%$ | share gathered |
+|---|---|---|---|
+= | $1$ | $⟦4{,}71¦4.71⟧$ | $⟦1{,}58¦1.58⟧$ | $36\%$ |
+= | $2$ | $⟦2{,}50¦2.50⟧$ | $⟦1{,}43¦1.43⟧$ | $55\%$ |
+= | $3$ | $⟦1{,}45¦1.45⟧$ | $⟦1{,}34¦1.34⟧$ | $67\%$ |
+= | $4$ | $⟦0{,}92¦0.92⟧$ | $⟦1{,}23¦1.23⟧$ | $74\%$ |
+= | $5$ | $⟦0{,}85¦0.85⟧$ | $⟦1{,}17¦1.17⟧$ | $80\%$ |
+Le ultime due regole dicono tre. La prima, con l'$80\%$, ne vuole cinque. Quale seguire dipende dallo scopo. Per un disegno bastano due; per dire quante cose diverse raccontano i dati si usa la terza; per preparare un altro modello si sceglie con la validazione incrociata, come ogni manopola.
+@ The last two rules say three. The first, with $80\%$, wants five. Which to follow depends on the purpose. For a drawing two are enough; to say how many different things the data tell we use the third; to prepare another model we choose with cross-validation, like every knob.
+::: legge Leggere un asse ¦ Reading an axis
+Sulla scala comune la correlazione fra la misura $j$ e la componente $k$ è $\sqrt{\lambda_k}\,u_{jk}$. Il suo quadrato è la quota della varianza di quella misura raccontata da quella componente.
+@ On the common scale the correlation between measurement $j$ and component $k$ is $\sqrt{\lambda_k}\,u_{jk}$. Its square is the share of the variance of that measurement told by that component.
+:::
+Nel primo asse pesano flavonoidi ($0{,}42$), fenoli totali ($0{,}40$) e assorbimento ($0{,}38$): si può leggere come ricchezza di fenoli. Nel secondo colore ($0{,}53$), alcol ($0{,}48$) e prolina ($0{,}37$): un vino robusto. Il Barolo è alto in entrambi, il Barbera basso nel primo e alto nel secondo, il Grignolino basso nel secondo.
+@ On the first axis flavonoids ($0.42$), total phenols ($0.40$) and absorbance ($0.38$) weigh: it can be read as richness in phenols. On the second colour ($0.53$), alcohol ($0.48$) and proline ($0.37$): a sturdy wine. Barolo is high on both, Barbera low on the first and high on the second, Grignolino low on the second.
+::: approfondimento Otto o due intelligenze ¦ Eight intelligences or two
+Nel $1904$ Charles Spearman notò che i ragazzi bravi in una prova scolastica tendono a esserlo nelle altre, e propose un fattore comune. Da allora la domanda «quanti fattori?» ha diviso la psicologia: due, sette, otto. Il punto delicato è che i conti non lo decidono da soli. La stessa tabella di correlazioni si può raccontare con assi girati in modi diversi, tutti ugualmente precisi. Nel $1965$ John Horn propose di confrontare gli autovalori con quelli di dati senza legami: da quarant'anni gli studi di confronto la indicano fra le regole più affidabili, e i programmi spesso offrono come scelta predefinita la regola dell'uno, che ne tiene troppi.
+@ In $1904$ Charles Spearman noticed that children good at one school test tend to be good at the others, and proposed a common factor. Since then the question “how many factors?” has divided psychology: two, seven, eight. The delicate point is that the calculations do not decide it alone. The same table of correlations can be told with axes turned in different ways, all equally precise. In $1965$ John Horn proposed comparing the eigenvalues with those of data without ties: for forty years comparison studies have named it among the most reliable rules, and programs often offer as default the rule of one, which keeps too many.
+:::
+
+# dimostrazione
+**La somma vale $p$.** Sulla scala comune ogni misura ha varianza $1$, e la somma degli autovalori è la traccia della matrice delle correlazioni, cioè $p$. In media un autovalore vale $1$. $\square$
+@ **The sum is $p$.** On the common scale every measurement has variance $1$, and the sum of the eigenvalues is the trace of the correlation matrix, that is $p$. On average an eigenvalue is $1$. $\square$
+**Correlazione fra misura e componente.** Con $t_k=\sum_mz_mu_{mk}$ si ha $\operatorname{Cov}(z_j,t_k)=\sum_mR_{jm}u_{mk}=\lambda_ku_{jk}$. La deviazione di $t_k$ è $\sqrt{\lambda_k}$ e quella di $z_j$ è $1$, quindi la correlazione è $\sqrt{\lambda_k}u_{jk}$. Sommando i quadrati su tutte le $k$ si ottiene $\sum_k\lambda_ku_{jk}^2=R_{jj}=1$. $\square$
+@ **Correlation between measurement and component.** With $t_k=\sum_mz_mu_{mk}$ we have $\operatorname{Cov}(z_j,t_k)=\sum_mR_{jm}u_{mk}=\lambda_ku_{jk}$. The deviation of $t_k$ is $\sqrt{\lambda_k}$ and that of $z_j$ is $1$, so the correlation is $\sqrt{\lambda_k}u_{jk}$. Adding the squares over all $k$ we obtain $\sum_k\lambda_ku_{jk}^2=R_{jj}=1$. $\square$
+**Il caso allarga gli autovalori.** Con dati senza legami la matrice vera è l'identità, e ogni autovalore vero vale $1$. Quelli calcolati su $n$ righe si sparpagliano: per $n$ e $p$ grandi stanno fra $\big(1-\sqrt{p/n}\big)^2$ e $\big(1+\sqrt{p/n}\big)^2$, risultato di Marčenko e Pastur. Con $p=13$ e $n=178$ il limite alto è $1{,}61$: la regola dell'uno promuove molte componenti nate dalla sorte. Qui la dimostrazione è solo richiamata.
+@ **Chance spreads the eigenvalues.** With data without ties the true matrix is the identity, and every true eigenvalue is $1$. Those calculated on $n$ rows scatter: for large $n$ and $p$ they lie between $\big(1-\sqrt{p/n}\big)^2$ and $\big(1+\sqrt{p/n}\big)^2$, a result by Marčenko and Pastur. With $p=13$ and $n=178$ the upper limit is $1.61$: the rule of one promotes many components born from chance. Here the proof is only recalled.
+
+# esempi
+::: esempio Quanto racconta il primo asse ¦ How much the first axis tells
+Il primo autovalore è $4{,}71$, i pesi dei flavonoidi e delle ceneri sono $0{,}423$ e $-0{,}002$. Quanta varianza di ciascuna misura racconta il primo asse?
+@ The first eigenvalue is $4.71$, the weights of flavonoids and of ashes are $0.423$ and $-0.002$. How much of the variance of each measurement does the first axis tell?
+**I flavonoidi.** Correlazione $\sqrt{4{,}71}\cdot0{,}423\approx 0{,}92$, al quadrato $84\%$.
+@ **The flavonoids.** Correlation $\sqrt{4.71}\cdot0.423\approx 0.92$, squared $84\%$.
+**Le ceneri.** Quasi zero: per loro serve un altro asse.
+@ **The ashes.** Almost zero: for them another axis is needed.
+**La lettura.** Una componente riassume bene alcune misure e ne ignora altre. Guardare soltanto la quota totale lo nasconde.
+@ **The reading.** A component summarises some measurements well and ignores others. Looking only at the total share hides it.
+:::
+::: esempio I gruppi sulle componenti ¦ The groups on the components
+Con le tre medie i vini si dividono in tre gruppi. L'accordo con i vitigni è $0{,}37$ sui numeri grezzi, $0{,}90$ sulla scala comune con tutte le misure, $0{,}90$ con due sole componenti. Che cosa se ne ricava?
+@ With $3$-means the wines are divided into three groups. The agreement with the varieties is $0.37$ on the raw numbers, $0.90$ on the common scale with all the measurements, $0.90$ with two components only. What do we get from it?
+**La scala** conta moltissimo: senza, il metodo raggruppa per prolina.
+@ **The scale** matters a great deal: without it, the method groups by proline.
+**Le due componenti** bastano a ritrovare i vitigni quasi come tredici misure: sei vini su $178$ nel gruppo sbagliato contro sei.
+@ **The two components** are enough to find the varieties almost as well as thirteen measurements: six wines out of $178$ in the wrong group against six.
+**La lettura.** La parte scartata, il $45\%$ della varianza, parlava d'altro.
+@ **The reading.** The discarded part, $45\%$ of the variance, was talking about something else.
+:::
+::: esempio Tre regole, tre numeri ¦ Three rules, three numbers
+Un questionario con dieci domande e $100$ persone ha autovalori $3{,}1$; $1{,}6$; $1{,}15$; $1{,}02$; $0{,}8$ e poi minori. Quanti fattori?
+@ A questionnaire with ten questions and $100$ people has eigenvalues $3.1$, $1.6$, $1.15$, $1.02$, $0.8$ and then smaller. How many factors?
+**La regola dell'uno** dice quattro.
+@ **The rule of one** says four.
+**Il caso.** Il limite alto è $\big(1+\sqrt{0{,}1}\big)^2\approx 1{,}73$, e i successivi un po' meno: circa $1{,}5$ per il secondo e $1{,}35$ per il terzo. Restano due.
+@ **Chance.** The upper limit is $\big(1+\sqrt{0.1}\big)^2\approx 1.73$, and the following ones a little less: about $1.5$ for the second and $1.35$ for the third. Two remain.
+**La lettura.** Il terzo e il quarto fattore avrebbero avuto un nome e un capitolo, e sarebbero spariti con altre cento persone.
+@ **The reading.** The third and the fourth factor would have had a name and a chapter, and would have vanished with another hundred people.
+:::
+```python Mescolare le colonne ¦ Shuffling the columns
+from math import sqrt
+from random import Random
+
+⟦caso¦chance⟧ = Random(8)
+n, p = 80, 6
+X = []
+for _ in range(n):
+    a, b = ⟦caso¦chance⟧.gauss(0, 1), ⟦caso¦chance⟧.gauss(0, 1)
+    X.append([a, a, a, b, b, 0])
+X = [[v + ⟦caso¦chance⟧.gauss(0, 0.8) for v in r] for r in X]
+
+def ⟦autovalori¦eigenvalues⟧(X):
+    C = []
+    for c in zip(*X):
+        m = sum(c) / n
+        s = sqrt(sum((v - m) ** 2 for v in c) / (n - 1))
+        C.append([(v - m) / s for v in c])
+    S = [[sum(a * b for a, b in zip(c, d)) / (n - 1) for d in C] for c in C]
+    L = []
+    for _ in range(p):
+        v = [1 + 0.1 * j for j in range(p)]
+        for _ in range(200):
+            w = [sum(a * b for a, b in zip(r, v)) for r in S]
+            l = sqrt(sum(c * c for c in w))
+            v = [c / l for c in w]
+        L.append(l)
+        S = [[S[j][k] - l * v[j] * v[k] for k in range(p)] for j in range(p)]
+    return sorted(L, reverse=True)
+
+⟦veri¦real⟧ = ⟦autovalori¦eigenvalues⟧(X)
+⟦prove¦trials⟧ = []
+for _ in range(40):
+    C = [list(c) for c in zip(*X)]
+    for c in C:
+        ⟦caso¦chance⟧.shuffle(c)
+    ⟦prove¦trials⟧.append(⟦autovalori¦eigenvalues⟧(list(zip(*C))))
+for k in range(p):
+    ⟦soglia¦threshold⟧ = sorted(r[k] for r in ⟦prove¦trials⟧)[37]
+    print(k + 1, f"{⟦veri¦real⟧[k]:.2f} {⟦soglia¦threshold⟧:.2f}", "⟦tieni¦keep⟧" if ⟦veri¦real⟧[k] > ⟦soglia¦threshold⟧ else "-")
+>>> uscita
+⟦1 2.29 1.60 tieni¦1 2.29 1.60 keep⟧
+⟦2 1.54 1.31 tieni¦2 1.54 1.31 keep⟧
+3 0.99 1.11 -
+4 0.60 1.02 -
+5 0.34 0.89 -
+6 0.24 0.75 -
+```
+Sei misure, due cause nascoste. Il confronto con le colonne mescolate le trova entrambe. La regola dell'uno si sarebbe trovata in dubbio sulla terza.
+@ Six measurements, two hidden causes. The comparison with the shuffled columns finds both. The rule of one would have been in doubt about the third.
+
+# errori
+::: errore Cambiare scala per abitudine ¦ Changing the scale out of habit
+In un'immagine un quadretto quasi sempre bianco ha varianza minuscola. Portandolo a varianza uno, il suo rumore conta quanto il centro della figura.
+@ In an image a square that is almost always white has a tiny variance. Bringing it to variance one, its noise counts as much as the centre of the picture.
+:::
+::: errore Tenere l'ottanta per cento come una legge ¦ Taking eighty per cent as a law
+Con misure molto rumorose l'$80\%$ contiene soprattutto rumore. Con misure quasi gemelle una componente arriva al $95\%$ e la seconda può contenere la notizia.
+@ With very noisy measurements $80\%$ contains mostly noise. With almost twin measurements one component reaches $95\%$ and the second may contain the news.
+:::
+::: errore Interpretare la componente undici ¦ Interpreting component eleven
+Le ultime componenti hanno autovalori vicini, quindi assi instabili: con altri vini i loro pesi cambierebbero del tutto.
+@ The last components have close eigenvalues, so unstable axes: with other wines their weights would change completely.
+:::
+
+# esercizi
+::: esercizio Fermarsi in tre modi ¦ Stopping in three ways [base]
+Sulla scala comune otto misure danno autovalori $3{,}2$; $1{,}8$; $1{,}1$; $0{,}7$; $0{,}5$; $0{,}3$; $0{,}25$; $0{,}15$. Quante componenti tengono la regola dell'uno e quella dell'$80\%$?
+@ On the common scale eight measurements give eigenvalues $3.2$, $1.8$, $1.1$, $0.7$, $0.5$, $0.3$, $0.25$, $0.15$. How many components do the rule of one and that of $80\%$ keep?
+>>> soluzione
+**L'uno.** Tre.
+@ **The rule of one.** Three.
+---
+**L'ottanta.** La somma è $8$. Le quote raccolte: $40\%$, $62{,}5\%$, $76{,}3\%$, $85\%$. Quattro.
+@ **The eighty.** The sum is $8$. The gathered shares: $40\%$, $62.5\%$, $76.3\%$, $85\%$. Four.
+:::
+::: esercizio Due misure alla pari ¦ Two measurements on a par [base]
+Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autovalori e gli assi. Quanta varianza tiene il primo per $r=0{,}5$ e $r=0{,}9$?
+@ Two measurements with correlation $r$ are brought to the common scale. Find the eigenvalues and the axes. How much variance does the first keep for $r=0.5$ and $r=0.9$?
+>>> soluzione
+**Gli autovalori.** Di $\begin{pmatrix}1&r\\r&1\end{pmatrix}$ sono $1+r$ e $1-r$, con assi $\tfrac{(1,1)}{\sqrt2}$ e $\tfrac{(1,-1)}{\sqrt2}$.
+@ **The eigenvalues.** Of $\begin{pmatrix}1&r\\r&1\end{pmatrix}$ they are $1+r$ and $1-r$, with axes $\tfrac{(1,1)}{\sqrt2}$ and $\tfrac{(1,-1)}{\sqrt2}$.
+---
+**Le quote.** $\tfrac{1+r}2$: $75\%$ e $95\%$. L'asse è sempre a $45°$, qualunque siano le misure.
+@ **The shares.** $\tfrac{1+r}2$: $75\%$ and $95\%$. The axis is always at $45°$, whatever the measurements.
+:::
+::: esercizio Il limite della sorte ¦ The limit of chance [medio]
+Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=2000$. Quante righe servono perché sia sotto $1{,}2$? Che cosa dice sulla regola dell'uno?
+@ Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200$, $n=2000$. How many rows are needed for it to be below $1.2$? What does it say about the rule of one?
+>>> soluzione
+**I valori.** $(1+0{,}632)^2\approx 2{,}66$; $(1+0{,}316)^2\approx 1{,}73$; $(1{,}1)^2=1{,}21$.
+@ **The values.** $(1+0.632)^2\approx 2.66$; $(1+0.316)^2\approx 1.73$; $(1.1)^2=1.21$.
+---
+**Quante righe.** $\sqrt{p/n}<\sqrt{1{,}2}-1\approx 0{,}0954$: $n>\tfrac{20}{0{,}00911}\approx 2196$.
+@ **How many rows.** $\sqrt{p/n}<\sqrt{1.2}-1\approx 0.0954$: $n>\tfrac{20}{0.00911}\approx 2196$.
+---
+**La regola dell'uno** è ragionevole soltanto con moltissime righe per ogni misura.
+@ **The rule of one** is reasonable only with very many rows for every measurement.
+:::
+::: esercizio Componenti e regressione ¦ Components and regression [medio]
+Al posto di $p$ colonne correlate si usano le prime $q$ componenti come colonne di una regressione. Che cosa si guadagna nella stima dei coefficienti? Che cosa si rischia? Come si sceglie $q$?
+@ In place of $p$ correlated columns we use the first $q$ components as columns of a regression. What do we gain in estimating the coefficients? What do we risk? How do we choose $q$?
+>>> soluzione
+**Il guadagno.** Le colonne sono scorrelate, quindi ogni coefficiente si stima per conto suo. Si evitano le direzioni con varianza quasi nulla, dove l'errore standard esplode.
+@ **The gain.** The columns are uncorrelated, so every coefficient is estimated on its own. We avoid the directions with almost no variance, where the standard error explodes.
+---
+**Il rischio.** La direzione che serve alla risposta può essere fra quelle scartate.
+@ **The risk.** The direction the answer needs may be among those discarded.
+---
+**La scelta.** Con la validazione incrociata sull'errore di previsione, ricalcolando media, scala e assi in ogni piega.
+@ **The choice.** With cross-validation on the prediction error, recalculating mean, scale and axes in every fold.
+:::
+::: esercizio Il voto che manca ¦ The missing vote [avanzato]
+Sulla scala comune la somma $\sum_{k\le q}\lambda_ku_{jk}^2$ è la quota di varianza della misura $j$ raccontata dalle prime $q$ componenti. Mostra che la media di queste quote sulle misure è la quota totale di varianza tenuta. Per i vini, con due componenti, la quota totale è $55\%$: può esserci una misura raccontata al $90\%$ e una al $5\%$? Verificalo per i flavonoidi (pesi $0{,}423$ e $-0{,}003$) e il magnesio ($0{,}142$ e $0{,}300$).
+@ On the common scale the sum $\sum_{k\le q}\lambda_ku_{jk}^2$ is the share of the variance of measurement $j$ told by the first $q$ components. Show that the mean of these shares over the measurements is the total share of variance kept. For the wines, with two components, the total share is $55\%$: can there be a measurement told at $90\%$ and one at $5\%$? Check it for flavonoids (weights $0.423$ and $-0.003$) and magnesium ($0.142$ and $0.300$).
+>>> soluzione
+**La media.** $\tfrac1p\sum_j\sum_{k\le q}\lambda_ku_{jk}^2=\tfrac1p\sum_{k\le q}\lambda_k$, perché ogni asse ha lunghezza uno. È la quota totale, dato che $p=\sum_k\lambda_k$.
+@ **The mean.** $\tfrac1p\sum_j\sum_{k\le q}\lambda_ku_{jk}^2=\tfrac1p\sum_{k\le q}\lambda_k$, because every axis has length one. It is the total share, since $p=\sum_k\lambda_k$.
+---
+**I flavonoidi.** $4{,}71\cdot0{,}179+2{,}50\cdot0{,}00001\approx 0{,}84$.
+@ **The flavonoids.** $4.71\cdot0.179+2.50\cdot0.00001\approx 0.84$.
+---
+**Il magnesio.** $4{,}71\cdot0{,}0202+2{,}50\cdot0{,}09\approx 0{,}32$. Una media del $55\%$ può nascondere differenze grandi, quindi conviene guardare misura per misura.
+@ **The magnesium.** $4.71\cdot0.0202+2.50\cdot0.09\approx 0.32$. A mean of $55\%$ may hide large differences, so it pays to look measurement by measurement.
+:::
+
+# domande
+::: domanda Con o senza scala comune ¦ With or without a common scale
+Quattro sensori uguali misurano la stessa temperatura in quattro stanze, in gradi. Vuoi le componenti. Porti tutto sulla stessa scala?
+@ Four equal sensors measure temperature in four rooms, in degrees. You want the components. Do you bring everything to the same scale?
+(x) Probabilmente no: che una stanza vari più delle altre è un'informazione. | Se interessa soltanto chi varia insieme a chi, si può fare anche l'altra scelta, dicendolo.
+@ Probably not: that one room varies more than the others is information. | If we care only about which vary together, the other choice is possible too, provided we say so.
+( ) È indifferente: gli assi sono gli stessi. | Cambiano, a meno che le varianze siano già uguali.
+@ It makes no difference: the axes are the same. | They change, unless the variances are already equal.
+( ) Sì, sempre. | Con le stesse unità la scelta è aperta, e le differenze di varianza possono essere la notizia.
+@ Yes, always. | With the same units the choice is open, and the differences in variance may be the news.
+:::
+::: domanda Autovalori tutti vicini a uno ¦ Eigenvalues all close to one
+Su dodici misure in scala comune gli autovalori vanno da $1{,}25$ a $0{,}8$, con mille righe. Che cosa ne ricavi?
+@ On twelve measurements on a common scale the eigenvalues go from $1.25$ to $0.8$, with a thousand rows. What do you get from it?
+( ) Che le prime sei componenti bastano. | Terrebbero poco più della metà della varianza, senza alcuna struttura.
+@ That the first six components are enough. | They would keep little more than half the variance, without any structure.
+( ) Che c'è un errore di calcolo. | È ciò che ci si aspetta da misure senza legami: il limite della sorte è $1{,}23$.
+@ That there is a calculation error. | It is what we expect from measurements without ties: the limit of chance is $1.23$.
+(x) Che le misure sono quasi scorrelate, e c'è poco da riassumere. | Una nuvola quasi rotonda ha ombre tutte uguali.
+@ That the measurements are almost uncorrelated, and there is little to summarise. | An almost round cloud has shadows all alike.
+:::
+::: domanda Tre nuvole nel disegno ¦ Three clouds in the drawing
+Nel disegno delle prime due componenti dei vini compaiono tre nuvole, e nessuno ha dato i vitigni al metodo. Che cosa si può affermare?
+@ In the drawing of the first two components of the wines three clouds appear, and nobody gave the varieties to the method. What can be stated?
+( ) Che le altre undici componenti sono rumore. | Possono raccontare l'annata, la zona, la cantina.
+@ That the other eleven components are noise. | They may tell the vintage, the area, the cellar.
+(x) Che le direzioni in cui i vini variano di più sono anche quelle in cui i vitigni differiscono. | È una proprietà di questi dati, e poteva andare diversamente.
+@ That the directions in which the wines vary most are also those in which the varieties differ. | It is a property of these data, and it could have been otherwise.
+( ) Che le componenti principali trovano sempre i gruppi. | Cercano varianza. I gruppi compaiono quando ne sono una causa importante.
+@ That principal components always find the groups. | They look for variance. Groups appear when they are an important cause of it.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con unità diverse si porta ogni misura a varianza uno; altrimenti comanda chi ha i numeri più grandi.
+@ With different units every measurement is brought to variance one; otherwise whoever has the largest numbers rules.
+- Le componenti da tenere si scelgono secondo lo scopo; mescolando le colonne si vede che cosa farebbe la sorte.
+@ The components to keep are chosen according to the purpose; by shuffling the columns we see what chance would do.
+- I pesi, moltiplicati per $\sqrt{\lambda_k}$, sono correlazioni: servono a leggere gli assi.
+@ The weights, multiplied by $\sqrt{\lambda_k}$, are correlations: they serve to read the axes.
+- Una quota totale alta può lasciare fuori intere misure.
+@ A high total share may leave out whole measurements.
+:::
+**Dati**: M. Forina e altri, *Wine*, UCI Machine Learning Repository, licenza CC BY 4.0.
+@ **Data**: M. Forina and others, *Wine*, UCI Machine Learning Repository, CC BY 4.0 licence.
+**Prima di questa lezione**: [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2); [Quanti gruppi ci sono davvero](unit:raggruppamento-4).
+@ **Before this lesson**: [The axes of a cloud](unit:analisi-delle-componenti-principali-2); [How many groups there really are](unit:raggruppamento-4).
+**Dopo questa lezione**: [Mappe da molte dimensioni](unit:analisi-delle-componenti-principali-4).
+@ **After this lesson**: [Maps from many dimensions](unit:analisi-delle-componenti-principali-4).
+**Per approfondire**: J. L. Horn, «A Rationale and Test for the Number of Factors in Factor Analysis», *Psychometrika*, 1965; I. T. Jolliffe, *Principal Component Analysis*, 2002.
+@ **Further reading**: J. L. Horn, “A Rationale and Test for the Number of Factors in Factor Analysis”, *Psychometrika*, 1965; I. T. Jolliffe, *Principal Component Analysis*, 2002.

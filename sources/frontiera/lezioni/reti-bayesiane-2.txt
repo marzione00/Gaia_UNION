@@ -1,0 +1,301 @@
+unit: reti-bayesiane-2
+titolo: Chi sa qualcosa di chi ¦ Who knows something about whom
+sottotitolo: Cammini aperti e chiusi: leggere le indipendenze sulla mappa ¦ Open and closed paths: reading the independences on the map
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Attori belli e senza talento ¦ Handsome actors without talent
+Fra gli attori famosi, quelli molto belli sembrano recitare peggio. Bellezza e talento si escludono? Nella popolazione, per quanto ne sappiamo, sono privi di legame. Eppure fra i famosi il legame c'è, ed è negativo. Da dove viene?
+@ Among famous actors, the very handsome ones seem to act worse. Do beauty and talent exclude each other? In the population, as far as we know, they have no tie. Yet among the famous the tie is there, and it is negative. Where does it come from?
+:::
+Viene da come hai scelto chi guardare. Si diventa famosi con la bellezza **oppure** con il talento. Guardando soltanto i famosi, chi manca dell'una deve avere l'altro. Una mappa con le frecce permette di prevedere questi effetti senza calcolare un solo numero.
+@ It comes from how you chose whom to look at. One becomes famous through beauty **or** through talent. Looking only at the famous, whoever lacks one must have the other. A map with arrows lets us foresee these effects without calculating a single number.
+
+# idea
+::: idea Tubi e rubinetti ¦ Pipes and taps
+Immagina che le frecce siano tubi e che l'informazione sia acqua. Lungo una **catena** o a partire da una **fonte comune** l'acqua passa fino a quando il punto di mezzo è ignoto. Conoscerlo chiude il rubinetto. Dove due frecce **si scontrano** la regola è rovesciata: l'acqua è ferma, e il rubinetto si apre quando conosci il punto dello scontro, o qualcosa che ne discende.
+@ Imagine that the arrows are pipes and that information is water. Along a **chain** or from a **common source** the water flows, until you know what is in the middle: knowing it closes the tap. Where two arrows **collide** the rule is reversed: the water is still, and the tap opens when you know the point of the collision, or something that descends from it.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I tubi dicono se l'acqua **può** passare. Quanta ne passa dipende dai numeri delle tabelle, e può essere quasi nulla.
+@ The pipes say whether water **can** flow. How much flows depends on the numbers in the tables, and may be almost nothing.
+- L'acqua scorre in un verso. L'informazione va in entrambi, qualunque sia il verso delle frecce.
+@ Water flows one way. Information goes both ways, whatever the direction of the arrows.
+
+# esperimento
+::: previsione Due rubinetti insieme ¦ Two taps together
+Nel giardino, sapere se l'irrigatore era acceso dice qualcosa sulla **strada**? Ci sono due cammini: uno passa per l'erba, dove due frecce si scontrano; l'altro sale alle nuvole e scende per la pioggia. Conosci il cielo, e vedi l'erba bagnata. Allora…
+@ In the garden, does knowing whether the sprinkler was on say something about the **road**? There are two paths: one goes through the grass, where two arrows collide; the other goes up to the clouds and down through the rain. You know the sky, and see the wet grass. Then…
+( ) nessuna informazione passa: il cielo chiude tutto.
+@ no information passes: the sky closes everything.
+(x) passa dall'erba, che ora è aperta.
+@ it passes through the grass, which is now open.
+( ) passa dalle nuvole.
+@ it passes through the clouds.
+( ) passa da entrambe.
+@ it passes through both.
+>>> esito
+Il cielo noto chiude il cammino delle nuvole. L'erba nota apre quello dello scontro. Con il solo cielo i due fatti sarebbero indipendenti: un indizio in più ha **creato** un legame.
+@ The known sky closes the path of the clouds. The known grass opens that of the collision. With the sky alone the two facts would be independent: one more clue has **created** a tie.
+:::
+::: laboratorio indizi
+{"vista":"cammini"}
+---
+Scegli due nodi e tocca quelli da conoscere. Cerca il gruppo più piccolo di nodi che separa irrigatore e strada.
+@ Choose two nodes and tap those to be known. Look for the smallest group of nodes that separates sprinkler and road.
+:::
+
+# formalismo
+I pezzi con cui si costruisce ogni cammino sono tre.
+@ The pieces from which every path is built are three.
+| pezzo | disegno | senza sapere $B$ | sapendo $B$ |
+@ | piece | drawing | without knowing $B$ | knowing $B$ |
+|---|---|---|---|
+| catena | $A\to B\to C$ | aperto | chiuso |
+@ | chain | $A\to B\to C$ | open | closed |
+| fonte comune | $A\leftarrow B\to C$ | aperto | chiuso |
+@ | common source | $A\leftarrow B\to C$ | open | closed |
+| scontro | $A\to B\leftarrow C$ | chiuso | aperto |
+@ | collision | $A\to B\leftarrow C$ | closed | open |
+::: lettura Che cosa promette ogni pezzo ¦ What every piece promises
+{{fig:trepassaggi}}
+---
+Il nodo di mezzo decide se fra $A$ e $C$ passa qualcosa.
+@ The middle node decides whether anything passes between $A$ and $C$.
+$$\parte{d}{P(a,c\mid b)=P(a\mid b)\,P(c\mid b)}\qquad\parte{s}{P(a,c)=P(a)\,P(c)}$$
+[d] ⟦catena e fonte comune¦chain and common source⟧ : conoscere $B$ rende indipendenti $A$ e $C$
+@ knowing $B$ makes $A$ and $C$ independent
+[s] ⟦scontro¦collision⟧ : $A$ e $C$ sono indipendenti finché $B$ resta ignoto; conoscerlo li lega
+@ $A$ and $C$ are independent as long as $B$ stays unknown; knowing it ties them
+:::
+::: definizione Cammino aperto ¦ Open path
+Sia $Z$ l'insieme dei nodi conosciuti. Un cammino fra $X$ e $Y$, seguito senza badare al verso delle frecce, è **aperto** se
+@ Let $Z$ be the set of known nodes. A path between $X$ and $Y$, followed without regard for the direction of the arrows, is **open** if
+- ogni catena e ogni fonte comune lungo il cammino ha il nodo di mezzo **fuori** da $Z$;
+@ - every chain and every common source along the path has its middle node **outside** $Z$;
+- ogni scontro ha il nodo di mezzo, o un suo discendente, **dentro** $Z$.
+@ - every collision has its middle node, or a descendant of it, **inside** $Z$.
+:::
+::: legge Separati sulla mappa, indipendenti nei fatti ¦ Separated on the map, independent in fact
+Se tutti i cammini fra $X$ e $Y$ sono chiusi da $Z$, allora $X$ e $Y$ sono indipendenti dato $Z$, qualunque siano i numeri delle tabelle.
+@ If all the paths between $X$ and $Y$ are closed by $Z$, then $X$ and $Y$ are independent given $Z$, whatever the numbers in the tables.
+:::
+Il contrario vale quasi sempre: se un cammino è aperto, per quasi tutte le scelte dei numeri la dipendenza c'è. Due effetti possono annullarsi per una coincidenza esatta.
+@ The converse holds almost always: if a path is open, for almost all choices of the numbers the dependence is there. Two effects may cancel by an exact coincidence.
+**La coperta di un nodo.** Conoscendo i genitori, i figli, e gli altri genitori dei figli, un nodo è indipendente da tutto il resto della rete. Chi vuole prevederlo può ignorare gli altri.
+@ **The blanket of a node.** Knowing its parents, its children, and the other parents of its children, a node is independent of all the rest of the network. Whoever wants to predict it can ignore the others.
+**Mappe indistinguibili.** $A\to B\to C$, $A\leftarrow B\leftarrow C$ e $A\leftarrow B\to C$ promettono la stessa cosa, $A$ e $C$ indipendenti dato $B$. Nessun dato osservato le distingue. Due mappe sono equivalenti se hanno gli stessi collegamenti e gli stessi scontri fra nodi non uniti fra loro. È lo scontro a lasciare un'impronta.
+@ **Indistinguishable maps.** $A\to B\to C$, $A\leftarrow B\leftarrow C$ and $A\leftarrow B\to C$ promise the same thing, $A$ and $C$ independent given $B$. No observed data distinguish them. Two maps are equivalent if they have the same links and the same collisions between nodes not joined to each other. It is the collision that leaves a fingerprint.
+**Scegliere che cosa tenere fermo.** Per confrontare come in un esperimento si tiene ferma la fonte comune. Tenere fermo il punto di uno scontro fa il danno opposto: crea un legame che non c'era.
+@ **Choosing what to hold fixed.** To compare as in an experiment we hold the common source fixed. Holding fixed the point of a collision does the opposite harm: it creates a tie that was not there.
+::: approfondimento Il paradosso dell'ospedale ¦ The hospital paradox
+Nel $1946$ il medico e statistico Joseph Berkson osservò che, fra i **ricoverati**, due malattie senza legame appaiono legate. Si entra in ospedale per l'una o per l'altra, quindi chi è dentro senza la prima ha più probabilità di avere la seconda. Ogni studio fatto soltanto su chi è passato da un filtro corre lo stesso rischio: gli assunti di un'azienda, gli articoli pubblicati, chi risponde a un sondaggio. Il criterio per leggere le indipendenze sulla mappa arrivò quarant'anni dopo, con Judea Pearl, Dan Geiger e Thomas Verma.
+@ In $1946$ the doctor and statistician Joseph Berkson observed that, among **hospital patients**, two unrelated diseases appear related. One enters hospital for one or for the other, so whoever is inside without the first is more likely to have the second. Every study made only on those who have passed through a filter runs the same risk: the people hired by a company, the articles published, those who answer a survey. The criterion for reading the independences on the map arrived forty years later, with Judea Pearl, Dan Geiger and Thomas Verma.
+:::
+
+# dimostrazione
+**La catena.** $P(a,b,c)=P(a)P(b\mid a)P(c\mid b)$. Dividendo per $P(b)$: $P(a,c\mid b)=\tfrac{P(a)P(b\mid a)}{P(b)}P(c\mid b)=P(a\mid b)P(c\mid b)$. $\square$
+@ **The chain.** $P(a,b,c)=P(a)P(b\mid a)P(c\mid b)$. Dividing by $P(b)$: $P(a,c\mid b)=\tfrac{P(a)P(b\mid a)}{P(b)}P(c\mid b)=P(a\mid b)P(c\mid b)$. $\square$
+**La fonte comune.** $P(a,b,c)=P(b)P(a\mid b)P(c\mid b)$, e dividendo per $P(b)$ si ha subito il prodotto. $\square$
+@ **The common source.** $P(a,b,c)=P(b)P(a\mid b)P(c\mid b)$, and dividing by $P(b)$ we have the product at once. $\square$
+**Lo scontro.** $P(a,b,c)=P(a)P(c)P(b\mid a,c)$. Sommando su $b$ l'ultimo fattore dà $1$: $P(a,c)=P(a)P(c)$, indipendenti. Dato $b$ invece $P(a,c\mid b)=\tfrac{P(a)P(c)P(b\mid a,c)}{P(b)}$, che si scompone in un prodotto soltanto se lo fa $P(b\mid a,c)$. $\square$
+@ **The collision.** $P(a,b,c)=P(a)P(c)P(b\mid a,c)$. Summing over $b$ the last factor gives $1$: $P(a,c)=P(a)P(c)$, independent. Given $b$ instead $P(a,c\mid b)=\tfrac{P(a)P(c)P(b\mid a,c)}{P(b)}$, which splits into a product only if $P(b\mid a,c)$ does. $\square$
+La legge generale si ottiene componendo questi tre casi lungo i cammini; la dimostrazione completa è nel libro di Pearl citato in fondo.
+@ The general law is obtained by composing these three cases along the paths; the complete proof is in Pearl's book quoted at the end.
+
+# esempi
+::: esempio Irrigatore e strada ¦ Sprinkler and road
+Nella rete $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, quali nodi separano $I$ da $S$?
+@ In the network $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, which nodes separate $I$ from $S$?
+**I cammini.** $I\,E\,P\,S$, con uno scontro in $E$; $I\,N\,P\,S$, con una fonte in $N$ e una catena in $P$.
+@ **The paths.** $I\,E\,P\,S$, with a collision at $E$; $I\,N\,P\,S$, with a source at $N$ and a chain at $P$.
+**Le scelte.** Il primo è già chiuso, purché $E$ resti ignoto. Il secondo si chiude con $N$ oppure con $P$. Quindi bastano $\{N\}$ o $\{P\}$.
+@ **The choices.** The first is already closed, provided $E$ stays unknown. The second is closed with $N$ or with $P$. So $\{N\}$ or $\{P\}$ are enough.
+**Se si vede l'erba** il primo si apre, e serve $P$: lui sta su entrambi i cammini.
+@ **If the grass is seen** the first opens, and we need $P$: it lies on both paths.
+:::
+::: esempio Fama, bellezza, talento ¦ Fame, beauty, talent
+Bellezza e talento sono indipendenti, ciascuno presente nel $10\%$ delle persone. Si diventa famosi se si ha almeno uno dei due. Quanti famosi belli hanno talento? E fra i famosi non belli?
+@ Beauty and talent are independent, each present in $10\%$ of people. One becomes famous by having at least one of the two. How many famous handsome people have talent? And among the famous who are not handsome?
+**I famosi.** $0{,}1+0{,}1-0{,}01=19\%$. Fra loro il talento è al $\tfrac{0{,}10}{0{,}19}\approx 53\%$.
+@ **The famous.** $0.1+0.1-0.01=19\%$. Among them talent is at $\tfrac{0.10}{0.19}\approx 53\%$.
+**I belli:** $10\%$. **Gli altri:** $100\%$.
+@ **The handsome:** $10\%$. **The others:** $100\%$.
+**La lettura.** La fama è il punto dello scontro. Chi guarda soltanto i famosi ha già aperto il rubinetto.
+@ **The reading.** Fame is the point of the collision. Whoever looks only at the famous has already opened the tap.
+:::
+::: esempio Prevedere con poche misure ¦ Predicting with few measurements
+Vuoi prevedere se ha piovuto e puoi interrogare tutti gli altri nodi del giardino. Quali servono davvero?
+@ You want to predict whether it rained and may question all the other nodes of the garden. Which are really needed?
+**La coperta di $P$.** Genitore $N$, figli $E$ e $S$, altro genitore di $E$: $I$. Qui sono tutti.
+@ **The blanket of $P$.** Parent $N$, children $E$ and $S$, other parent of $E$: $I$. Here they are all.
+**La coperta di $S$.** Soltanto $P$: per la strada gli altri tre sono superflui.
+@ **The blanket of $S$.** Only $P$: for the road the other three are superfluous.
+**La lettura.** La stessa mappa risponde per ogni nodo, senza rifare un'analisi dei dati.
+@ **The reading.** The same map answers for every node, without redoing an analysis of the data.
+:::
+```python Aprire e chiudere cammini ¦ Opening and closing paths
+⟦genitori¦parents⟧ = {"N": "", "I": "N", "P": "N", "E": "IP", "S": "P"}
+⟦figli¦children⟧ = {n: [m for m in ⟦genitori¦parents⟧ if n in ⟦genitori¦parents⟧[m]] for n in ⟦genitori¦parents⟧}
+
+def ⟦discendenti¦descendants⟧(n):
+    return {n}.union(*(⟦discendenti¦descendants⟧(m) for m in ⟦figli¦children⟧[n]))
+
+def ⟦cammini¦paths⟧(a, b, ⟦via¦way⟧=()):
+    ⟦via¦way⟧ = ⟦via¦way⟧ + (a,)
+    if a == b:
+        yield ⟦via¦way⟧
+        return
+    for v in ⟦figli¦children⟧[a] + list(⟦genitori¦parents⟧[a]):
+        if v not in ⟦via¦way⟧:
+            yield from ⟦cammini¦paths⟧(v, b, ⟦via¦way⟧)
+
+def ⟦aperto¦is_open⟧(⟦via¦way⟧, ⟦noti¦known⟧):
+    for a, m, c in zip(⟦via¦way⟧, ⟦via¦way⟧[1:], ⟦via¦way⟧[2:]):
+        if a in ⟦genitori¦parents⟧[m] and c in ⟦genitori¦parents⟧[m]:
+            if not ⟦discendenti¦descendants⟧(m) & ⟦noti¦known⟧:
+                return False
+        elif m in ⟦noti¦known⟧:
+            return False
+    return True
+
+for a, b, ⟦noti¦known⟧ in (("I", "S", ""), ("I", "S", "N"), ("I", "S", "NE"), ("I", "S", "P"), ("I", "P", "N"), ("N", "E", "IP")):
+    ⟦aperti¦open_ones⟧ = ["".join(c) for c in ⟦cammini¦paths⟧(a, b) if ⟦aperto¦is_open⟧(c, set(⟦noti¦known⟧))]
+    print(a, b, f"| {⟦noti¦known⟧:3}", ⟦aperti¦open_ones⟧ or "⟦indipendenti¦independent⟧")
+>>> uscita
+I S |     ['INPS']
+⟦I S | N   indipendenti¦I S | N   independent⟧
+I S | NE  ['IEPS']
+⟦I S | P   indipendenti¦I S | P   independent⟧
+⟦I P | N   indipendenti¦I P | N   independent⟧
+⟦N E | IP  indipendenti¦N E | IP  independent⟧
+```
+Nessuna probabilità compare nel programma. Le indipendenze stanno tutte nel disegno, e valgono per ogni scelta dei numeri nelle tabelle.
+@ No probability appears in the program. The independences are all in the drawing, and hold for every choice of the numbers in the tables.
+
+# errori
+::: errore Credere che conoscere di più separi sempre ¦ Believing that knowing more always separates
+Un nodo in più può chiudere un cammino e aprirne un altro. Aggiungere colonne a un modello «per sicurezza» può creare il legame che si voleva evitare.
+@ One more node may close one path and open another. Adding columns to a model “to be safe” may create the tie we wanted to avoid.
+:::
+::: errore Dimenticare i discendenti ¦ Forgetting the descendants
+Per aprire uno scontro basta un indizio indiretto: una telefonata della vicina che ha sentito l'allarme lega l'intruso al temporale, anche se l'allarme non l'hai sentito tu.
+@ To open a collision an indirect clue is enough: a phone call from the neighbour who heard the alarm ties the intruder to the storm, even if you did not hear the alarm yourself.
+:::
+::: errore Tenere fermo il punto di arrivo ¦ Holding fixed the point of arrival
+Per studiare se una dieta fa bene al cuore, confrontare soltanto i sopravvissuti a dieci anni tiene fermo un effetto della dieta e di molte altre cause.
+@ To study whether a diet is good for the heart, comparing only the survivors after ten years holds fixed an effect of the diet and of many other causes.
+:::
+
+# esercizi
+::: esercizio Riconoscere i pezzi ¦ Recognising the pieces [base]
+Per ogni terna di' che pezzo è, e se conoscere il nodo di mezzo apre o chiude: fumo, catrame nei polmoni, tumore; caldo, gelati venduti e annegamenti (il caldo nel mezzo); gemello identico A, gene, gemello B; benzina finita, auto ferma, batteria scarica.
+@ For every triple say which piece it is, and whether knowing the middle node opens or closes: smoking, tar in the lungs, tumour; heat, ice creams sold and drownings (heat in the middle); identical twin A, gene, twin B; no petrol, car stopped, flat battery.
+>>> soluzione
+**Le prime tre.** Catena, chiude. Fonte comune, chiude. Fonte comune, chiude.
+@ **The first three.** Chain, closes. Common source, closes. Common source, closes.
+---
+**L'ultima.** Scontro, apre: se l'auto è ferma e c'è benzina, la batteria diventa sospetta.
+@ **The last.** Collision, opens: if the car is stopped and there is petrol, the battery becomes suspect.
+:::
+::: esercizio Leggere una mappa ¦ Reading a map [base]
+$A\to B\to D$, $A\to C\to D$, $D\to E$. $B$ e $C$ sono indipendenti senza sapere nulla? Dato $A$? Dati $A$ e $E$?
+@ $A\to B\to D$, $A\to C\to D$, $D\to E$. Are $B$ and $C$ independent knowing nothing? Given $A$? Given $A$ and $E$?
+>>> soluzione
+**Nulla.** No: il cammino per $A$ è aperto.
+@ **Nothing.** No: the path through $A$ is open.
+---
+**Dato $A$.** Sì: chiuso quello, e in $D$ c'è uno scontro.
+@ **Given $A$.** Yes: that one is closed, and at $D$ there is a collision.
+---
+**Dati $A$ ed $E$.** No: $E$ discende da $D$ e apre lo scontro.
+@ **Given $A$ and $E$.** No: $E$ descends from $D$ and opens the collision.
+:::
+::: esercizio Il filtro dell'università ¦ The university filter [medio]
+Matematica e lettere sono indipendenti, ciascuna con punteggio $0$ o $1$ in parti uguali. Un'università ammette chi ha somma almeno $1$. Trova, fra gli ammessi, la probabilità di essere bravi in lettere per chi è bravo in matematica e per chi non lo è. Quanto vale la correlazione?
+@ Mathematics and literature are independent, each with score $0$ or $1$ in equal parts. A university admits those with a sum of at least $1$. Find, among those admitted, the probability of being good at literature for those good at mathematics and for those who are not. What is the correlation?
+>>> soluzione
+**Gli ammessi.** $(1,0)$, $(0,1)$, $(1,1)$, un terzo ciascuno.
+@ **Those admitted.** $(1,0)$, $(0,1)$, $(1,1)$, one third each.
+---
+**Le probabilità.** Bravi in matematica: $\tfrac12$. Gli altri: $1$.
+@ **The probabilities.** Good at mathematics: $\tfrac12$. The others: $1$.
+---
+**La correlazione.** Media $\tfrac23$ per ciascuna, prodotto medio $\tfrac13$: covarianza $\tfrac13-\tfrac49=-\tfrac19$, varianze $\tfrac29$, correlazione $-\tfrac12$.
+@ **The correlation.** Mean $\tfrac23$ for each, mean product $\tfrac13$: covariance $\tfrac13-\tfrac49=-\tfrac19$, variances $\tfrac29$, correlation $-\tfrac12$.
+:::
+::: esercizio Mappe gemelle ¦ Twin maps [medio]
+Quali di queste mappe su tre nodi promettono le stesse indipendenze: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? Che cosa bisognerebbe osservare per riconoscere quella diversa?
+@ Which of these maps on three nodes promise the same independences: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? What should we observe to recognise the different one?
+>>> soluzione
+**Le tre uguali.** Prima, seconda e quarta: $A$ e $C$ indipendenti dato $B$, legate senza.
+@ **The three alike.** First, second and fourth: $A$ and $C$ independent given $B$, tied without it.
+---
+**La diversa.** Lo scontro: $A$ e $C$ indipendenti da sole, legate dato $B$. Bastano dati osservati, abbastanza numerosi.
+@ **The different one.** The collision: $A$ and $C$ independent on their own, tied given $B$. Observed data are enough, if there are enough of them.
+:::
+::: esercizio La coperta basta ¦ The blanket is enough [avanzato]
+Mostra, usando il prodotto delle tabelle, che la probabilità di un nodo $X$ dati **tutti** gli altri dipende soltanto da genitori, figli e altri genitori dei figli. Perché questo è prezioso per estrarre a sorte un nodo alla volta?
+@ Show, using the product of the tables, that the probability of a node $X$ given **all** the others depends only on parents, children and other parents of the children. Why is this precious for drawing one node at a time at random?
+>>> soluzione
+**Il prodotto.** $P(x\mid\text{resto})$ è proporzionale al prodotto di tutte le tabelle, visto come funzione di $x$. Le tabelle in cui $x$ non compare sono costanti e si cancellano.
+@ **The product.** $P(x\mid\text{rest})$ is proportional to the product of all the tables, seen as a function of $x$. The tables in which $x$ does not appear are constants and cancel.
+---
+**Chi resta.** La tabella di $X$, che contiene i suoi genitori, e quelle dei figli, che contengono i figli e i loro altri genitori.
+@ **Who remains.** The table of $X$, which contains its parents, and those of the children, which contain the children and their other parents.
+---
+**Il pregio.** Per riestrarre un nodo si guardano poche tabelle, anche in una rete con migliaia di nodi.
+@ **The merit.** To redraw a node we look at a few tables, even in a network with thousands of nodes.
+:::
+
+# domande
+::: domanda Aggiungere una colonna ¦ Adding a column
+Studi l'effetto dell'istruzione sul reddito. Hai anche il quartiere in cui la persona abita **oggi**, scelto in base al reddito e alla cultura. Lo tieni fermo nel confronto?
+@ You are studying the effect of education on income. You also have the neighbourhood where the person lives **today**, chosen according to income and culture. Do you hold it fixed in the comparison?
+( ) È indifferente. | Confrontare persone dello stesso quartiere cambia, e di molto, la risposta.
+@ It makes no difference. | Comparing people from the same neighbourhood changes the answer, and by a lot.
+(x) No: è un effetto di entrambi, e tenerlo fermo crea un legame artificiale. | È un punto di scontro.
+@ No: it is an effect of both, and holding it fixed creates an artificial tie. | It is a point of collision.
+( ) Sì: più cose si tengono ferme, meglio è. | Dipende da dove stanno sulla mappa.
+@ Yes: the more things are held fixed, the better. | It depends on where they are on the map.
+:::
+::: domanda Il cielo chiude ¦ The sky closes
+Conosci il cielo. Scoprire che l'irrigatore era spento cambia la tua opinione sulla pioggia?
+@ You know the sky. Does discovering that the sprinkler was off change your opinion about the rain?
+( ) Sì, la rende meno probabile. | Nessun cammino aperto porta quell'informazione.
+@ Yes, it makes it less probable. | No open path carries that information.
+(x) No, se non hai guardato l'erba. | La fonte comune è nota e lo scontro è chiuso.
+@ No, if you have not looked at the grass. | The common source is known and the collision is closed.
+( ) Sì, la rende più probabile. | Succede senza conoscere il cielo: irrigatore spento fa pensare alle nuvole.
+@ Yes, it makes it more probable. | It happens without knowing the sky: a sprinkler off suggests clouds.
+:::
+::: domanda Che cosa resta da dire ai numeri ¦ What is left for the numbers to say
+Sulla mappa un cammino fra due nodi è aperto. Che cosa si può concludere?
+@ On the map a path between two nodes is open. What can we conclude?
+( ) Che uno è causa dell'altro. | Il cammino può passare da una fonte comune.
+@ That one is the cause of the other. | The path may pass through a common source.
+( ) Che il legame è forte. | La mappa dice se può esserci, e quanto lo dicono le tabelle.
+@ That the tie is strong. | The map says whether it may be there, and the tables say how much.
+(x) Che un legame è possibile, e di solito c'è. | La garanzia piena vale nell'altro verso: tutti chiusi, quindi indipendenti.
+@ That a tie is possible, and usually there. | The full guarantee holds the other way: all closed, hence independent.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni cammino è fatto di catene, fonti comuni e scontri.
+@ Every path is made of chains, common sources and collisions.
+- Conoscere il nodo di mezzo chiude i primi due e apre il terzo.
+@ Knowing the middle node closes the first two and opens the third.
+- Se tutti i cammini sono chiusi c'è indipendenza, qualunque siano i numeri.
+@ If all the paths are closed there is independence, whatever the numbers.
+- Scegliere chi guardare può creare legami: ogni filtro è uno scontro osservato.
+@ Choosing whom to look at may create ties: every filter is an observed collision.
+:::
+**Prima di questa lezione**: [Una mappa di cause e indizi](unit:reti-bayesiane-1); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+@ **Before this lesson**: [A map of causes and clues](unit:reti-bayesiane-1); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Dopo questa lezione**: [Calcolare una risposta](unit:reti-bayesiane-3).
+@ **After this lesson**: [Calculating an answer](unit:reti-bayesiane-3).
+**Per approfondire**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016.
+@ **Further reading**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016.

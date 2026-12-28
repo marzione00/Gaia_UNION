@@ -1,0 +1,18 @@
+{
+ "Lente: quanto conta ogni misura": "Lens: how much each measurement matters",
+ "Rimescolare insieme le misure gemelle": "Shuffle the twin measurements together",
+ "le gemelle insieme": "the twins together",
+ "vini nuovi riconosciuti": "new wines recognised",
+ "{0} su {1}": "{0} out of {1}",
+ "misure usate dal modello": "measurements used by the model",
+ "risposte giuste perse rimescolando la misura": "right answers lost by shuffling the measurement",
+ "Rimescolate insieme, le misure gemelle pesano quanto una sola: il modello ne aveva bisogno.": "Shuffled together, the twin measurements weigh as much as a single one: the model did need them.",
+ "Le misure gemelle si coprono a vicenda: ognuna, tolta da sola, sembra quasi inutile.": "The twin measurements cover for each other: each one, removed on its own, seems almost useless.",
+ "Più la barra è lunga, più il modello si appoggia a quella misura.": "The longer the bar, the more the model leans on that measurement.",
+ "tacca sinistra": null,
+ "tacca destra": null,
+ "quota {0}": null,
+ "tre": null,
+ "due": null,
+ "uno": null
+}

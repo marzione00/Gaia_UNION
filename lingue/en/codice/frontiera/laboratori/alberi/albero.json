@@ -1,0 +1,18 @@
+{
+ "Alberi: una domanda dopo l’altra": "Trees: one question after another",
+ "domande in fila, al massimo": "questions in a row, at most",
+ "punti per foglia, almeno": "points per leaf, at least",
+ "prima classe": "first class",
+ "seconda classe": "second class",
+ "domande in fila": "questions in a row",
+ "errori sui punti visti": "errors on the points seen",
+ "errori su punti mai visti": "errors on points never seen",
+ "errori lasciandone fuori uno alla volta": "errors leaving out one at a time",
+ "dato forte": null,
+ "Il punto toccato finisce in una foglia con {0} «{1}» e {2} «{3}».": "The point tapped ends up in a leaf with {0} “{1}” and {2} “{3}”.",
+ "L’albero ha imparato a memoria: nessun errore sui punti visti, e rettangoli costruiti attorno a un punto solo.": "The tree has learned by heart: no error on the points seen, and rectangles built around a single point.",
+ "Ogni domanda taglia il piano con una linea dritta. Tocca un punto per seguirne la strada.": "Every question cuts the plane with a straight line. Tap a point to follow its path.",
+ "!foglie": "leaves",
+ "!lunghezza": "length",
+ "!larghezza": "width"
+}

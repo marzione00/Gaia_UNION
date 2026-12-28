@@ -1,0 +1,23 @@
+{
+ "Classificazione: dove mettere la soglia": "Classification: where to put the threshold",
+ "un caso mancato costa come": "a missed case costs as much as",
+ "1 falso allarme": "1 false alarm",
+ "{0} falsi allarmi": "{0} false alarms",
+ "Trova la soglia che costa meno": "Find the cheapest threshold",
+ "falsi allarmi fra i negativi": "false alarms among the negatives",
+ "costo per cento persone": "cost per hundred people",
+ "area sotto la curva": "area under the curve",
+ "lasciati stare": "left alone",
+ "in tutto": "in all",
+ "tacca sinistra": null,
+ "tacca destra": null,
+ "falsi allarmi": "false alarms",
+ "Con questi costi la soglia {0} è la più conveniente.": "With these costs the threshold {0} is the cheapest.",
+ "Di chi viene dichiarato, {0} lo merita. Restano fuori {1} casi su {2}.": "Of those declared, {0} deserve it. {1} cases out of {2} are left out.",
+ "!soglia": "threshold",
+ "!malati": "ill",
+ "!sani": "healthy",
+ "!precisione": "precision",
+ "!richiamo": "recall",
+ "!dichiarati": "declared"
+}

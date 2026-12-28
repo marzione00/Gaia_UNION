@@ -1,0 +1,293 @@
+unit: analisi-delle-componenti-principali-2
+titolo: Gli assi di una nuvola ¦ The axes of a cloud
+sottotitolo: Sessantaquattro quadretti, venti numeri: ricostruire con poche dosi ¦ Sixty-four squares, twenty numbers: rebuilding with few doses
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una cifra in venti numeri ¦ A digit in twenty numbers
+Una cifra scritta a mano è una griglia di otto per otto quadretti, quindi un punto in uno spazio con sessantaquattro dimensioni. Quasi tutto quello spazio è vuoto: una griglia di toni a caso non somiglia a nessuna cifra. Quanti numeri servono davvero per descriverne una?
+@ A handwritten digit is a grid of eight by eight squares, so a point in a space with sixty-four dimensions. Almost all that space is empty: a grid of random shades resembles no digit. How many numbers are really needed to describe one?
+:::
+Se le cifre stessero vicino a un piano, ne basterebbero due. Stanno vicino a qualcosa di più ricco, e molto più povero di sessantaquattro. Le componenti principali trovano gli assi di quel qualcosa, in ordine di importanza.
+@ If the digits lay near a plane, two would be enough. They lie near something richer, and much poorer than sixty-four. Principal components find the axes of that something, in order of importance.
+
+# idea
+::: idea Dipingere con poche tinte ¦ Painting with few hues
+Un pittore mescola migliaia di colori partendo da pochi tubetti. Per descrivere un colore basta dire le dosi: tre di rosso, una di bianco. Per le cifre i tubetti sono **figure**: una figura media, uguale per tutti, e poi delle correzioni, ognuna con zone da scurire e zone da schiarire. Una cifra diventa la ricetta delle sue dosi.
+@ A painter mixes thousands of colours starting from a few tubes. To describe a colour it is enough to give the doses: three of red, one of white. For digits the tubes are **pictures**: an average picture, the same for all, and then corrections, each with zones to darken and zones to lighten. A digit becomes the recipe of its doses.
+:::
+Le componenti sono i tubetti migliori: con le prime $k$ si ricostruisce ogni cifra meglio che con qualunque altra scelta di $k$ figure.
+@ The components are the best tubes: with the first $k$ every digit is rebuilt, on average, better than with any other choice of $k$ pictures.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le dosi possono essere negative: si toglie colore, oltre che aggiungerne.
+@ The doses may be negative: colour is taken away, as well as added.
+- I tubetti del pittore hanno un nome. Una componente è una macchia senza significato proprio: esiste perché conviene al conto.
+@ The painter's tubes have a name. A component is a blot without a meaning of its own: it exists because it suits the calculation.
+
+# esperimento
+::: previsione Riconoscere con dieci numeri ¦ Recognising with ten numbers
+Il metodo del vicino più simile, usando tutti i $64$ quadretti, riconosce $193$ cifre su $200$. Se si danno al metodo soltanto le prime dieci dosi di ogni cifra, quante ne riconosce?
+@ The nearest-neighbour method, using all $64$ squares, recognises $193$ digits out of $200$. If we give the method only the first ten doses of every digit, how many does it recognise?
+( ) Circa $30$, perché resta un sesto dei numeri.
+@ About $30$, because one sixth of the numbers is left.
+( ) Circa $100$.
+@ About $100$.
+(x) $193$.
+@ $193$.
+( ) Nessuna.
+@ None.
+>>> esito
+Con due dosi ne riconosce $111$, con cinque $173$, con dieci $193$, con venti $195$. Oltre un certo punto i numeri in più portano soprattutto le irregolarità della mano.
+@ With two doses it recognises $111$, with five $173$, with ten $193$, with twenty $195$. Beyond a certain point the extra numbers bring mostly the irregularities of the hand.
+:::
+::: laboratorio componenti
+{"vista":"cifre"}
+---
+Parti da zero dosi e aggiungine una alla volta. A quante riconosci la cifra a occhio? Quale componente fa la differenza?
+@ Start from zero doses and add one at a time. At how many do you recognise the digit by eye? Which component makes the difference?
+:::
+
+# formalismo
+Si mettono i dati in una tabella $X$, una riga per esempio e una colonna per misura, già centrata.
+@ We put the data in a table $X$, one row per example and one column per measurement, already centred.
+::: lettura Componenti e punteggi ¦ Components and scores
+{{fig:ricettadiuntre}}
+---
+Una cifra mai vista prima, rifatta con cinque e con venti dosi. Le barre sono le prime dieci, sopra e sotto lo zero.
+@ A digit never seen before, rebuilt with five and with twenty doses. The bars are the first ten, above and below zero.
+$$S=\frac{X^{\mathsf T}X}{n-1}=\sum_k\lambda_ku_ku_k^{\mathsf T},\qquad \parte{t}{t_{ik}=x_i\cdot u_k},\qquad \parte{r}{\hat x_i=\bar x+\sum_{k\le q}t_{ik}\,u_k}$$
+[t] ⟦punteggio, o dose¦score, or dose⟧ : quanto della componente $k$ c'è nell'esempio $i$
+@ how much of component $k$ there is in example $i$
+[r] ⟦ricostruzione¦reconstruction⟧ : la media più le prime $q$ dosi, ognuna per la sua figura
+@ the mean plus the first $q$ doses, each times its picture
+:::
+I punteggi di due componenti diverse sono **scorrelati**: ogni dose dice qualcosa che le altre non sanno, almeno in linea retta.
+@ The scores of two different components are **uncorrelated**: every dose says something the others do not know, at least along a straight line.
+::: legge Meglio di così non si può ¦ It cannot be done better
+Fra tutti i modi di scrivere gli esempi con $q$ figure e $q$ dosi, i primi $q$ autovettori danno l'errore quadratico medio più piccolo. Quell'errore è $\sum_{k>q}\lambda_k$, la varianza lasciata fuori.
+@ Among all the ways of writing the examples with $q$ pictures and $q$ doses, the first $q$ eigenvectors give the smallest mean squared error. That error is $\sum_{k>q}\lambda_k$, the variance left out.
+:::
+| dosi | varianza tenuta | errore per quadretto, cifre viste | cifre nuove |
+@ | doses | variance kept | error per square, digits seen | new digits |
+|---|---|---|---|
+| $0$ | nulla | $18{,}9$ | $18{,}8$ |
+@ | $0$ | none | $18.9$ | $18.8$ |
+= | $2$ | $⟦28{,}5¦28.5⟧\%$ | $⟦13{,}5¦13.5⟧$ | $⟦13{,}1¦13.1⟧$ |
+= | $5$ | $⟦54{,}5¦54.5⟧\%$ | $⟦8{,}6¦8.6⟧$ | $⟦8{,}6¦8.6⟧$ |
+= | $10$ | $⟦74{,}1¦74.1⟧\%$ | $⟦4{,}9¦4.9⟧$ | $⟦5{,}0¦5.0⟧$ |
+= | $20$ | $⟦90{,}2¦90.2⟧\%$ | $⟦1{,}9¦1.9⟧$ | $⟦2{,}1¦2.1⟧$ |
+= | $40$ | $⟦99{,}0¦99.0⟧\%$ | $⟦0{,}2¦0.2⟧$ | $⟦0{,}3¦0.3⟧$ |
+Le figure trovate su trecento cifre ricostruiscono quasi altrettanto bene duecento cifre mai viste. Sono figure delle cifre in generale.
+@ The pictures found on three hundred digits rebuild almost equally well two hundred digits never seen. They are pictures of digits in general.
+**Come si calcolano.** La decomposizione ai valori singolari $X=U\Sigma V^{\mathsf T}$, che ha una [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2), dà ogni cosa in un colpo: le colonne di $V$ sono gli assi, $U\Sigma$ i punteggi, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. È anche il modo più preciso, perché evita di elevare al quadrato i dati. Se servono poche componenti di una tabella enorme si usa il **metodo delle potenze**: si parte da un vettore qualunque e lo si moltiplica per $S$ molte volte, riportandolo a lunghezza uno.
+@ **How they are calculated.** The singular value decomposition $X=U\Sigma V^{\mathsf T}$, which has a [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2), gives everything at one stroke: the columns of $V$ are the axes, $U\Sigma$ the scores, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. It is also the most precise way, because it avoids squaring the data. If we need a few components of an enormous table we use the **power method**: we start from any vector and multiply it by $S$ many times, bringing it back to length one.
+**Quante al massimo.** Le componenti con varianza sono al più $\min(p,\,n-1)$. Per le cifre sette autovalori sono nulli: ci sono quadretti sempre bianchi.
+@ **How many at most.** The components with variance are at most $\min(p,\,n-1)$. For the digits seven eigenvalues are zero: there are squares that are always white.
+::: approfondimento Facce fatte di facce ¦ Faces made of faces
+Nel $1987$ Lawrence Sirovich e Michael Kirby mostrarono che una quarantina di numeri basta per ricostruire bene la fotografia di un volto; quattro anni dopo Matthew Turk e Alex Pentland usarono quelle dosi per riconoscere le persone. Le figure di base sembravano fantasmi, e furono chiamate *autovolti*. Il metodo mostrò presto un difetto istruttivo: le prime componenti descrivevano la **luce**, da destra o da sinistra, più che l'identità. La varianza maggiore era quella che interessava di meno.
+@ In $1987$ Lawrence Sirovich and Michael Kirby showed that about forty numbers are enough to rebuild well the photograph of a face; four years later Matthew Turk and Alex Pentland used those doses to recognise people. The basic pictures looked like ghosts, and were called *eigenfaces*. The method soon showed an instructive flaw: the first components described the **light**, from the right or from the left, more than the identity. The largest variance was the one that mattered least.
+:::
+
+# dimostrazione
+**L'errore è la varianza lasciata fuori.** Gli assi sono una base ortonormale: $x_i-\bar x=\sum_kt_{ik}u_k$. Togliendo le prime $q$ dosi resta $\sum_{k>q}t_{ik}u_k$, di lunghezza al quadrato $\sum_{k>q}t_{ik}^2$. Sommando sugli esempi e dividendo per $n-1$ si ha $\sum_{k>q}\lambda_k$. $\square$
+@ **The error is the variance left out.** The axes are an orthonormal basis: $x_i-\bar x=\sum_kt_{ik}u_k$. Taking away the first $q$ doses $\sum_{k>q}t_{ik}u_k$ remains, of squared length $\sum_{k>q}t_{ik}^2$. Adding over the examples and dividing by $n-1$ we have $\sum_{k>q}\lambda_k$. $\square$
+**Nessun altro sottospazio fa meglio.** Dato un sottospazio di dimensione $q$, la ricostruzione migliore è la proiezione, e la varianza che tiene è $\sum_k\lambda_kw_k$, dove $w_k$ è il quadrato della proiezione di $u_k$. Vale $0\le w_k\le1$ e $\sum_kw_k=q$: il massimo è $\lambda_1+\dots+\lambda_q$. $\square$
+@ **No other subspace does better.** Given a subspace of dimension $q$, the best reconstruction is the projection, and the variance it keeps is $\sum_k\lambda_kw_k$, where $w_k$ is the square of the projection of $u_k$. We have $0\le w_k\le1$ and $\sum_kw_k=q$: the maximum is $\lambda_1+\dots+\lambda_q$. $\square$
+**Le potenze trovano il primo asse.** Se $v=\sum_kc_ku_k$ con $c_1\ne0$, allora $S^mv=\sum_kc_k\lambda_k^mu_k=\lambda_1^m\Big(c_1u_1+\sum_{k>1}c_k\big(\tfrac{\lambda_k}{\lambda_1}\big)^mu_k\Big)$. Se $\lambda_2<\lambda_1$ la somma tra parentesi tende a $c_1u_1$, tanto più in fretta quanto più piccolo è $\tfrac{\lambda_2}{\lambda_1}$. $\square$
+@ **Powers find the first axis.** If $v=\sum_kc_ku_k$ with $c_1\ne0$, then $S^mv=\sum_kc_k\lambda_k^mu_k=\lambda_1^m\Big(c_1u_1+\sum_{k>1}c_k\big(\tfrac{\lambda_k}{\lambda_1}\big)^mu_k\Big)$. If $\lambda_2<\lambda_1$ the sum in brackets tends to $c_1u_1$, the faster the smaller $\tfrac{\lambda_2}{\lambda_1}$ is. $\square$
+
+# esempi
+::: esempio Tre misure, due assi ¦ Three measurements, two axes
+Una nuvola in tre dimensioni ha autovalori $5$, $2$, $0{,}2$. Quanta varianza tiene il piano migliore, e quanto si sbaglia in media ricostruendo?
+@ A cloud in three dimensions has eigenvalues $5$, $2$, $0.2$. How much variance does the best plane keep, and how much is the mean error when rebuilding?
+**La quota.** $\tfrac7{7{,}2}\approx 97{,}2\%$.
+@ **The share.** $\tfrac7{7.2}\approx 97.2\%$.
+**L'errore.** In media il quadrato della distanza dal piano è $0{,}2$: una distanza tipica di $\sqrt{0{,}2}\approx 0{,}45$, contro $\sqrt{7{,}2}\approx 2{,}7$ dal centro.
+@ **The error.** On average the squared distance from the plane is $0.2$: a typical distance of $\sqrt{0.2}\approx 0.45$, against $\sqrt{7.2}\approx 2.7$ from the centre.
+**La lettura.** La nuvola è quasi un foglio. Il terzo asse è il suo spessore.
+@ **The reading.** The cloud is almost a sheet. The third axis is its thickness.
+:::
+::: esempio Quanto si risparmia ¦ How much is saved
+Diecimila cifre da $64$ numeri. Quanti numeri si scrivono con venti componenti? Quanto pesano le figure?
+@ Ten thousand digits of $64$ numbers. How many numbers are written with twenty components? How much do the pictures weigh?
+**Prima.** $640\,000$.
+@ **Before.** $640\,000$.
+**Dopo.** $200\,000$ dosi, più $20\cdot64$ numeri per le figure e $64$ per la media: $201\,344$, meno di un terzo.
+@ **After.** $200\,000$ doses, plus $20\cdot64$ numbers for the pictures and $64$ for the mean: $201\,344$, less than one third.
+**La lettura.** Con cento cifre il risparmio ci sarebbe ancora, e più piccolo: $3344$ numeri invece di $6400$. Le figure si pagano una volta sola.
+@ **The reading.** With a hundred digits there would still be a saving, and a smaller one: $3344$ numbers instead of $6400$. The pictures are paid for once.
+:::
+::: esempio Trovare l'intruso ¦ Finding the intruder
+Come può aiutare una ricostruzione a scoprire che un'immagine **non** è una cifra?
+@ How can a reconstruction help to discover that an image is **not** a digit?
+**L'idea.** Le figure sono fatte per le cifre. Una cifra vera torna quasi uguale, con errore intorno a $2$ per quadretto usando venti dosi.
+@ **The idea.** The pictures are made for digits. A true digit comes back almost the same, with an error of about $2$ per square using twenty doses.
+**L'intruso.** Una lettera, o una macchia, ha pezzi estranei alle venti figure, e il suo errore è molto più alto.
+@ **The intruder.** A letter, or a blot, has pieces the twenty pictures cannot render: its error is much higher.
+**La lettura.** È il controllo che mancava alla softmax, costretta a scegliere sempre una delle dieci classi.
+@ **The reading.** It is the check that softmax lacked, forced always to choose one of the ten classes.
+:::
+```python Il metodo delle potenze ¦ The power method
+from math import sqrt
+from random import Random
+
+⟦caso¦chance⟧ = Random(6)
+X = []
+for _ in range(300):
+    a, b = ⟦caso¦chance⟧.gauss(0, 3), ⟦caso¦chance⟧.gauss(0, 1.2)
+    X.append([a + b, a - b, 0.5 * a, 2 * b])
+X = [[v + ⟦caso¦chance⟧.gauss(0, 0.3) for v in r] for r in X]
+p, n = 4, len(X)
+m = [sum(r[j] for r in X) / n for j in range(p)]
+S = [[sum((r[j] - m[j]) * (r[k] - m[k]) for r in X) / (n - 1) for k in range(p)] for j in range(p)]
+⟦totale¦total⟧ = sum(S[j][j] for j in range(p))
+
+⟦tenuta¦kept⟧ = 0
+for q in range(1, 5):
+    v = [1.0] * p
+    for ⟦giro¦step⟧ in range(1, 501):
+        w = [sum(S[j][k] * v[k] for k in range(p)) for j in range(p)]
+        l = sqrt(sum(c * c for c in w))
+        w = [c / l for c in w]
+        ⟦fermo¦still⟧ = sum(abs(a - b) for a, b in zip(v, w)) < 1e-10
+        v = w
+        if ⟦fermo¦still⟧:
+            break
+    ⟦tenuta¦kept⟧ += l
+    print(q, f"{l:7.3f} {⟦tenuta¦kept⟧ / ⟦totale¦total⟧:.4f}", [round(c, 2) for c in v], ⟦giro¦step⟧)
+    # ⟦si toglie l'asse trovato, e si ricomincia¦the axis found is removed, and we start again⟧
+    S = [[S[j][k] - l * v[j] * v[k] for k in range(p)] for j in range(p)]
+>>> uscita
+1  22.657 0.7382 [0.7, 0.62, 0.34, 0.09] 22
+2   7.868 0.9945 [0.34, -0.48, -0.03, 0.81] 7
+3   0.095 0.9976 [-0.2, 0.56, -0.71, 0.38] 104
+4   0.074 1.0000 [-0.6, 0.28, 0.62, 0.43] 2
+```
+Le quattro misure nascono da due numeri nascosti più un poco di rumore. Gli autovalori lo rivelano: due grandi, due vicini a $0{,}09$, la varianza del rumore. L'ultima colonna conta i giri. Il terzo asse ne chiede più di cento, perché il suo autovalore e il quarto sono quasi uguali, e il metodo fatica a scegliere fra due direzioni che valgono lo stesso.
+@ The four measurements are born from two hidden numbers plus a little noise. The eigenvalues reveal it: two large, two near $0.09$, the variance of the noise. The last column counts the rounds. The third axis asks for more than a hundred, because its eigenvalue and the fourth are almost equal, and the method struggles to choose between two directions worth the same.
+
+# errori
+::: errore Cercare le componenti anche sui dati di prova ¦ Finding the components on the test data too
+Gli assi si imparano. Se si calcolano su tutti i dati, la prova ha già visto le risposte in parte. Si calcolano sui dati per imparare, e si applicano agli altri.
+@ The axes are learned. If they are calculated on all the data, the test has partly been seen already. They are calculated on the learning data, and applied to the others.
+:::
+::: errore Credere che scorrelati voglia dire indipendenti ¦ Believing that uncorrelated means independent
+Punti su una circonferenza hanno componenti scorrelate, e ognuna determina l'altra a meno del segno. Le componenti principali vedono soltanto legami in linea retta.
+@ Points on a circle have uncorrelated components, and each determines the other up to sign. Principal components see only straight-line relations.
+:::
+::: errore Scambiare compressione e significato ¦ Mistaking compression for meaning
+Dieci dosi ricostruiscono bene la cifra. La terza dose, da sola, può non corrispondere a nulla che si sappia nominare.
+@ Ten doses rebuild the digit well. The third dose, alone, may correspond to nothing we can name.
+:::
+
+# esercizi
+::: esercizio Leggere gli autovalori ¦ Reading the eigenvalues [base]
+Gli autovalori sono $6$, $3$, $0{,}6$, $0{,}3$, $0{,}1$. Trova la quota di varianza di ciascuno, quella tenuta con due componenti e l'errore quadratico medio della ricostruzione.
+@ The eigenvalues are $6$, $3$, $0.6$, $0.3$, $0.1$. Find the share of variance of each, that kept with two components and the mean squared error of the reconstruction.
+>>> soluzione
+**Le quote.** La somma è $10$: $60\%$, $30\%$, $6\%$, $3\%$, $1\%$.
+@ **The shares.** The sum is $10$: $60\%$, $30\%$, $6\%$, $3\%$, $1\%$.
+---
+**Con due.** $90\%$, errore $0{,}6+0{,}3+0{,}1=1$.
+@ **With two.** $90\%$, error $0.6+0.3+0.1=1$.
+:::
+::: esercizio Dosi e ritorno ¦ Doses and back [base]
+Media $(2,1,0)$, assi $u_1=\tfrac13(2,2,1)$ e $u_2=\tfrac13(-2,1,2)$. Trova le dosi di $(5,4,3)$ e la ricostruzione con due assi. Quanto si sbaglia?
+@ Mean $(2,1,0)$, axes $u_1=\tfrac13(2,2,1)$ and $u_2=\tfrac13(-2,1,2)$. Find the doses of $(5,4,3)$ and the reconstruction with two axes. How large is the error?
+>>> soluzione
+**Le dosi.** Il punto centrato è $(3,3,3)$: $t_1=\tfrac{6+6+3}3=5$, $t_2=\tfrac{-6+3+6}3=1$.
+@ **The doses.** The centred point is $(3,3,3)$: $t_1=\tfrac{6+6+3}3=5$, $t_2=\tfrac{-6+3+6}3=1$.
+---
+**Il ritorno.** $5u_1+u_2=\tfrac13(8,11,7)$, quindi $(2+\tfrac83,1+\tfrac{11}3,\tfrac73)\approx(4{,}67;\,4{,}67;\,2{,}33)$.
+@ **The way back.** $5u_1+u_2=\tfrac13(8,11,7)$, so $(2+\tfrac83,1+\tfrac{11}3,\tfrac73)\approx(4.67,\,4.67,\,2.33)$.
+---
+**L'errore.** $27-25-1=1$, il quadrato della terza dose.
+@ **The error.** $27-25-1=1$, the square of the third dose.
+:::
+::: esercizio Più misure che dati ¦ More measurements than data [medio]
+Dieci pazienti con ventimila geni ciascuno. Quante componenti possono avere varianza? Come si trovano senza costruire una tabella di quattrocento milioni di numeri?
+@ Ten patients with twenty thousand genes each. How many components can have variance? How do we find them without building a table of four hundred million numbers?
+>>> soluzione
+**Quante.** Dieci punti centrati stanno in uno spazio di dimensione $9$.
+@ **How many.** Ten centred points lie in a space of dimension $9$.
+---
+**Come.** Si usa $XX^{\mathsf T}$, che è $10\times10$. Se $XX^{\mathsf T}a=\mu a$, allora $X^{\mathsf T}X(X^{\mathsf T}a)=\mu(X^{\mathsf T}a)$: gli assi sono i vettori $X^{\mathsf T}a$, riportati a lunghezza uno. È il trucco dei kernel.
+@ **How.** We use $XX^{\mathsf T}$, which is $10\times10$. If $XX^{\mathsf T}a=\mu a$, then $X^{\mathsf T}X(X^{\mathsf T}a)=\mu(X^{\mathsf T}a)$: the axes are the vectors $X^{\mathsf T}a$, brought to length one. It is the kernel trick.
+:::
+::: esercizio Quanti giri ¦ How many rounds [medio]
+Nel metodo delle potenze gli autovalori sono $10$ e $9$. Quanti giri servono perché la parte sbagliata si riduca di mille volte? E con $10$ e $2$?
+@ In the power method the eigenvalues are $10$ and $9$. How many rounds are needed for the wrong part to shrink a thousand times? And with $10$ and $2$?
+>>> soluzione
+**Vicini.** $0{,}9^m<10^{-3}$: $m\ge\tfrac{6{,}908}{0{,}1054}\approx 65{,}6$, sessantasei giri.
+@ **Close.** $0.9^m<10^{-3}$: $m\ge\tfrac{6.908}{0.1054}\approx 65.6$, sixty-six rounds.
+---
+**Lontani.** $0{,}2^m<10^{-3}$: $m\ge4{,}3$, cinque giri.
+@ **Far apart.** $0.2^m<10^{-3}$: $m\ge4.3$, five rounds.
+:::
+::: esercizio Il rumore nelle componenti ¦ The noise in the components [avanzato]
+I dati sono $x=As+e$: un segnale $s$ di dimensione $q$ con covarianza identità, e rumore $e$ di varianza $\tau^2$ uguale in ogni misura, indipendente dal segnale. Trova gli autovalori della covarianza di $x$. Quando le prime $q$ componenti ritrovano lo spazio del segnale? Che cosa cambia se una misura è molto più rumorosa delle altre?
+@ The data are $x=As+e$: a signal $s$ of dimension $q$ with identity covariance, and noise $e$ of variance $\tau^2$ equal in every measurement, independent of the signal. Find the eigenvalues of the covariance of $x$. When do the first $q$ components find the space of the signal? What changes if one measurement is much noisier than the others?
+>>> soluzione
+**La covarianza.** $AA^{\mathsf T}+\tau^2I$: gli autovettori sono quelli di $AA^{\mathsf T}$, gli autovalori $\mu_k+\tau^2$ per i primi $q$ e $\tau^2$ per gli altri.
+@ **The covariance.** $AA^{\mathsf T}+\tau^2I$: the eigenvectors are those of $AA^{\mathsf T}$, the eigenvalues $\mu_k+\tau^2$ for the first $q$ and $\tau^2$ for the others.
+---
+**Quando.** Se $A$ ha rango $q$, tutti i $\mu_k$ sono positivi, e le prime $q$ componenti generano esattamente lo spazio delle colonne di $A$.
+@ **When.** If $A$ has rank $q$, all the $\mu_k$ are positive, and the first $q$ components generate exactly the column space of $A$.
+---
+**Rumori diversi.** La covarianza diventa $AA^{\mathsf T}+D$ con $D$ diagonale: la misura rumorosa ha tanta varianza propria, e un asse si gira verso di lei. Il metodo adatto è l'analisi fattoriale, che stima $D$ a parte.
+@ **Different noises.** The covariance becomes $AA^{\mathsf T}+D$ with $D$ diagonal: the noisy measurement has a lot of variance of its own, and an axis turns towards it. The right method is factor analysis, which estimates $D$ separately.
+:::
+
+# domande
+::: domanda Una dose in più ¦ One more dose
+Passando da dieci a undici dosi, che cosa succede alle prime dieci?
+@ Going from ten to eleven doses, what happens to the first ten?
+(x) Restano uguali. | Gli assi sono perpendicolari: ogni dose si calcola senza le altre.
+@ They stay the same. | The axes are perpendicular: every dose is calculated without the others.
+( ) Diminuiscono, per fare posto alla nuova. | L'undicesima aggiunge una correzione, e lascia il resto com'era.
+@ They decrease, to make room for the new one. | The eleventh adds a correction, and leaves the rest as it was.
+( ) Si ricalcolano tutte. | Accadrebbe con figure che si sovrappongono, come in una regressione con colonne correlate.
+@ They are all recalculated. | It would happen with overlapping pictures, as in a regression with correlated columns.
+:::
+::: domanda Una fotografia di un gatto ¦ A photograph of a cat
+Riduci a $8\times8$ la foto di un gatto e la ricostruisci con le venti figure delle cifre. Che cosa ottieni?
+@ You reduce the photo of a cat to $8\times8$ and rebuild it with the twenty pictures of the digits. What do you get?
+( ) Un messaggio d'errore. | Le dosi si calcolano per qualunque griglia di sessantaquattro numeri.
+@ An error message. | The doses can be calculated for any grid of sixty-four numbers.
+( ) Il gatto, un po' sfocato. | Le figure sono state scelte per le cifre, e lo spazio dei gatti è un altro.
+@ The cat, slightly blurred. | The pictures were chosen for digits, and the space of cats is another.
+(x) Una specie di cifra confusa, con un errore alto. | È la proiezione del gatto sullo spazio delle cifre.
+@ A sort of confused digit, with a high error. | It is the projection of the cat on the space of digits.
+:::
+::: domanda Perché pochi numeri bastano ¦ Why few numbers are enough
+Venti dosi tengono il $90\%$ della varianza delle cifre. Che cosa rivela sui sessantaquattro quadretti?
+@ Twenty doses keep $90\%$ of the variance of the digits. What does it reveal about the sixty-four squares?
+(x) Che sono molto legati fra loro: quadretti vicini si scuriscono insieme. | Le covarianze permettono di raccontarne molti con pochi numeri.
+@ That they are strongly tied to each other: neighbouring squares darken together. | The covariances let us tell many of them with few numbers.
+( ) Che le cifre sono soltanto dieci. | Dieci classi, scritte in modi sempre diversi: le dosi raccontano anche quello.
+@ That there are only ten digits. | Ten classes, written in ever different ways: the doses tell that too.
+( ) Che quarantaquattro sono sempre bianchi. | Quelli sempre bianchi sono sette.
+@ That forty-four are always white. | Those always white are seven.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Ogni esempio è la media più una somma di figure, ognuna con la sua dose.
+@ Every example is the mean plus a sum of pictures, each with its own dose.
+- Gli autovettori della covarianza sono le figure migliori; l'errore è la somma degli autovalori scartati.
+@ The eigenvectors of the covariance are the best pictures; the error is the sum of the discarded eigenvalues.
+- Le dosi sono scorrelate e si aggiungono senza cambiare le altre.
+@ The doses are uncorrelated and are added without changing the others.
+- Dieci numeri riconoscono le cifre bene quanto sessantaquattro.
+@ Ten numbers recognise the digits as well as sixty-four.
+:::
+**Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
+@ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
+**Prima di questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1); [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3).
+@ **Before this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1); [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Dopo questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3).
+@ **After this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3).
+**Per approfondire**: M. Turk, A. Pentland, «Eigenfaces for Recognition», *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.
+@ **Further reading**: M. Turk, A. Pentland, “Eigenfaces for Recognition”, *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.

@@ -1,0 +1,18 @@
+{
+ "Generare: quanto insistere su una richiesta": "Generating: how much to insist on a request",
+ "insistenza sulla richiesta": "insistence on the request",
+ "Classe chiesta": "Class requested",
+ "!prima": "first",
+ "!seconda": "second",
+ "!terza": "third",
+ "punti che rispettano la richiesta": "points that meet the request",
+ "punti lontani da ogni esempio": "points far from every example",
+ "quanto sono sparsi": "how spread out they are",
+ "punti inventati": "invented points",
+ "La richiesta è ignorata: i punti nascono in tutte le classi.": "The request is ignored: the points are born in every class.",
+ "L’insistenza è forte: i punti si ammassano dal lato lontano dalle altre classi, dove gli esempi veri sono pochi.": "The insistence is strong: the points pile up on the side away from the other classes, where true examples are few.",
+ "I punti cadono quasi tutti dove è stato chiesto.": "Almost all the points fall where they were asked to.",
+ "dato {0} pallido": null,
+ "tacca sinistra nome-{0}": null,
+ "tacca sinistra nome-tappa": null
+}

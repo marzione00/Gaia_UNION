@@ -1,0 +1,23 @@
+{
+ "Attenzione: parole tagliate in pezzi": "Attention: words cut into pieces",
+ "!campionamento": "resampling",
+ "fusioni imparate": "merges learnt",
+ "Una parola a piacere": "Any word you like",
+ "pezzi di questa parola": "pieces of this word",
+ "pezzi diversi nel vocabolario": "different pieces in the vocabulary",
+ "pezzi per parola, in un testo nuovo": "pieces per word, in a new text",
+ "ultime fusioni, con quante volte la coppia compare": "latest merges, with how often the pair occurs",
+ "pezzi per parola nel testo nuovo": "pieces per word in the new text",
+ "Scrivi una parola: verrà tagliata con le fusioni imparate finora.": "Write a word: it will be cut with the merges learnt so far.",
+ "«{0}» si scrive con {1}. Il segno _ chiude la parola.": "“{0}” is written with {1}. The sign _ closes the word.",
+ "un pezzo solo": "a single piece",
+ "{0} pezzi": "{0} pieces",
+ "Senza fusioni ogni lettera è un pezzo, più il segno _ che chiude la parola.": "Without merges every letter is a piece, plus the sign _ that closes the word.",
+ "frammento {0}": null,
+ "tacca lettere": null,
+ "tacca sinistra": null,
+ "tacca sinistra nome-tappa": null,
+ "tacca destra": null,
+ "spezzata due": null,
+ "pari": null
+}

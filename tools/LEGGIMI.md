@@ -7,6 +7,7 @@ Strumenti che chiedono Python 3 o un browser. Il sito funziona e si costruisce s
 | `collaudo/` | Le prove nel browser. `tutto.mjs` le lancia (`npm run collaudo`), `comune.py` contiene ciò che condividono, `frontiera_parti/` le parti della più lunga |
 | `confronto/` | Il confronto fra due versioni del sito (`npm run confronta`) |
 | `lezioni/` | Scrivere, controllare e fotografare le lezioni della frontiera ([guida](lezioni/LEGGIMI.md)) |
+| `neurali/` | Addestrare le reti piccole dei laboratori sulle reti neurali: `addestra.py` ne scrive i pesi, `tensori.py` tiene le derivate, `testo.py` prepara il testo su cui si contano le parole |
 | `quiz/` | Le banche dei quesiti: `banche/` una per unità, `aggiunte/` i modelli arrivati dopo, in un formato breve; `banca.py` e `aggiunte.py` scrivono `content/quiz-modelli/` |
 | `figure/` | Le figure dei moduli e le larghezze dei caratteri del PDF |
 | `mondi/` | Le carte d'identità dei pianeti |

@@ -1,0 +1,14 @@
+{
+ "Raggruppamento: un miscuglio di campane": "Clustering: a mixture of bells",
+ "Giri": "Rounds",
+ "un dato da": "a datum of",
+ "campana {0}": "bell {0}",
+ "{0}, media {1}{2}, larga {3}": "{0}, mean {1}{2}, width {3}",
+ "logaritmo della verosimiglianza": "logarithm of the likelihood",
+ "un dato di {0}{1} appartiene alla prima": "a datum of {0}{1} belongs to the first",
+ "spezzata {0}": null,
+ "dato {0}": null,
+ "Si parte da campane messe a caso. Ogni dato si divide fra loro, secondo quanto ognuna lo rende probabile.": "We start from bells placed at random. Every datum is divided among them, according to how probable each makes it.",
+ "Dopo {0} giri nulla cambia più: le due campane e i dati vanno d’accordo.": "After {0} rounds nothing changes any more: the two bells and the data agree.",
+ "Giro {0}: le campane si sono spostate dove pesano i loro dati, e la verosimiglianza è salita a {1}.": "Round {0}: the bells have moved to where their data weigh, and the likelihood has risen to {1}."
+}

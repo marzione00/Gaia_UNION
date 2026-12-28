@@ -1,0 +1,19 @@
+{
+ "Validazione: distorsione, varianza, rumore": "Validation: bias, variance, noise",
+ "grado del polinomio": "degree of the polynomial",
+ "rumore delle misure": "noise of the measurements",
+ "punti per ogni prova": "points for every trial",
+ "quota {0}{1}": null,
+ "distorsione al quadrato": "squared bias",
+ "!varianza": "variance",
+ "!rumore": "noise",
+ "errore atteso su un dato nuovo": "expected error on a new datum",
+ "tacca sinistra nome-{0}": null,
+ "Grado {0}: qui la somma dei tre pezzi è la più piccola, {1}.": "Degree {0}: here the sum of the three pieces is the smallest, {1}.",
+ "Grado {0}: le curve si somigliano e mancano tutte il bersaglio allo stesso modo. Pesa la distorsione.": "Degree {0}: the curves resemble each other and all miss the target in the same way. The bias weighs.",
+ "Grado {0}: in media le curve sono giuste, ma ognuna insegue il proprio rumore. Pesa la varianza.": "Degree {0}: on average the curves are right, but each chases its own noise. The variance weighs.",
+ " lieve": null,
+ "!spento": null,
+ "!due": null,
+ "!uno": null
+}

@@ -1,3 +1,23 @@
+# 3.15.0: reti neurali
+
+- Cogitastra è completa: il terzo e ultimo settore, «Reti neurali», ha sei stazioni, dal singolo neurone ai limiti dei modelli, con ventiquattro lezioni in italiano e in inglese, 120 esercizi svolti a passi e 72 domande che spiegano ogni risposta. La galassia dei dati arriva così a venti stazioni e ottanta lezioni.
+- Sei laboratori nuovi, con ventiquattro strumenti. «Neuroni» addestra una rete davanti agli occhi e ne mostra le rette, fa tornare indietro le derivate un passo alla volta, scende una valle stretta con tre metodi, segue il segnale attraverso trenta strati. «Filtri» fa scorrere una finestra su un'immagine, conta pesi e zone viste, sposta una cifra e mette a confronto due reti, spegne le mappe una alla volta.
+- «Attenzione» taglia le parole in pezzi, mostra chi ascolta chi in una frase, apre una rete che riconosce un motivo appena visto, scrive un testo una parola alla volta. «Genera» disegna una cifra per ogni punto di un piano, imita due gobbe con una sola campana, porta un rumore fino a una forma, insiste su una richiesta.
+- «Agenti» tira leve dal premio ignoto, allarga il valore di un traguardo dentro un labirinto, impara una strada lungo un precipizio, tiene in piedi un'asta. «Lente» chiede a un modello quali misure usa, divide il merito di una risposta, inganna una rete con un ritocco che l'occhio perdona, prova una soglia su due gruppi diversi.
+- Le reti sono vere: cinque sono state addestrate con gli strumenti del progetto, pesano poche decine di migliaia di byte e lavorano nella pagina, senza chiamare nessuno. Le altre imparano sul momento.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta.
+
+# 3.14.0: apprendimento automatico
+
+- Cogitastra apre il suo secondo settore, «Apprendimento»: sette stazioni nuove, dalla validazione alle reti bayesiane, con ventotto lezioni in italiano e in inglese, 140 esercizi svolti a passi e 84 domande che spiegano ogni risposta.
+- Sette laboratori nuovi, con ventinove strumenti. «Validazione» piega una curva finché impara il rumore, divide l'errore in tre pezzi, lascia fuori una parte alla volta, mostra colonne a caso che sembrano prevedere tutto. «Classifica» interroga i vicini, cerca la curva più credibile, sposta una soglia fra falsi allarmi e casi mancati, riconosce duecento cifre scritte a mano e dice quanto crederci.
+- «Alberi» misura quanto vale una domanda, fa crescere un albero, lo mette ai voti con altri novantanove, corregge gli errori rimasti. «Margine» allarga la strada fra due gruppi, solleva i punti finché una riga basta, dà un prezzo agli sconfinamenti, prevede con la sua incertezza.
+- «Raggruppa» sposta i centri, separa due campane sovrapposte, fonde i vicini, segue le zone fitte, chiede al caso quanti gruppi ci sono. «Componenti» cerca l'ombra più lunga di una nuvola, disegna centosettantotto vini in due dimensioni, rifà una cifra con poche dosi, srotola una striscia. «Indizi» accende un fatto e guarda cambiare gli altri, apre e chiude i cammini, risponde estraendo a sorte, scopre un dado scambiato.
+- I dati sono in gran parte veri: i petali di cento iris, il Titanic, centosettantotto vini piemontesi, cinquecento cifre scritte a mano.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta.
+- Nelle formule da leggere un nome lungo va a capo, e sul telefono la spiegazione accanto tiene il suo spazio.
+- Correzione: nell'edizione inglese una decina di parole erano rimaste in italiano, fra cui «UA» nelle orbite. Ora la costruzione del sito si ferma anche davanti a una parola sola o a due valori uniti da «e».
+
 # 3.13.1: la frontiera in vista
 
 - Nell'ingresso del sito le cinque galassie della frontiera orbitano attorno a quella centrale: Logimachina in fondo, Numerantia e Cogitastra ai lati, Quantumbra e Vallarcana davanti. Sono fatte di stelle come la prima, stanno nello stesso spazio e sotto la stessa camera, e una scia di stelle segna l'orbita comune. Ognuna ha il suo nome e la sua materia; sotto il puntatore si accende.

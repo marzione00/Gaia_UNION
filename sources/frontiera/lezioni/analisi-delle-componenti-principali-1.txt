@@ -1,0 +1,282 @@
+unit: analisi-delle-componenti-principali-1
+titolo: L'ombra più lunga ¦ The longest shadow
+sottotitolo: Ridurre due numeri a uno perdendo il meno possibile ¦ Reducing two numbers to one while losing as little as possible
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un numero al posto di due ¦ One number in place of two
+Di cento petali hai lunghezza e larghezza. I due numeri vanno quasi sempre insieme: chi è lungo è anche largo. Puoi tenerne uno solo per fiore. Quale? La lunghezza butta via qualcosa, la larghezza pure. Forse conviene un numero **nuovo**, una mescolanza dei due.
+@ Of a hundred petals you have length and width. The two numbers almost always go together: whoever is long is also wide. You may keep only one per flower. Which? The length throws something away, so does the width. Perhaps a **new** number is better, a mixture of the two.
+:::
+Con tredici misure, o sessantaquattro, la domanda diventa pratica: non si può guardare una nuvola in sessantaquattro dimensioni. Trovare le due direzioni che ne mostrano di più è l'unico modo di farne un disegno.
+@ With thirteen measurements, or sixty-four, the question becomes practical: a cloud in sixty-four dimensions cannot be looked at. Finding the two directions that show most of it is the only way of making a drawing of it.
+
+# idea
+::: idea L'ombra di una matita ¦ The shadow of a pencil
+Tieni una matita vicino a una lampada. Girandola, la sua ombra sul muro è lunga oppure un puntino. L'ombra lunga ti fa capire che oggetto è. Il puntino quasi nulla. Una nuvola di dati allungata è come la matita: la direzione da cui guardarla è quella in cui la sua ombra è **più sparsa**.
+@ Hold a pencil near a lamp. As you turn it, its shadow on the wall is long, or a dot. The long shadow lets you understand what object it is. The dot tells almost nothing. An elongated cloud of data is like the pencil: the direction from which to look at it is the one in which its shadow is **most spread out**.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'ombra più lunga mostra dove i dati variano di più. Può darsi che ciò che cerchi stia nella direzione corta.
+@ The longest shadow shows where the data vary most. What you are looking for may lie in the short direction.
+- Se allunghi una misura cambiando unità, l'ombra gira con lei.
+@ If you stretch a measurement by changing its unit, the shadow turns with it.
+
+# esperimento
+::: previsione Sparse o vicine ¦ Spread or close
+Giri un asse intorno al centro della nuvola. A ogni angolo misuri due cose: quanto sono sparse le ombre dei punti sull'asse, e quanto i punti distano dall'asse. Quando le ombre sono più sparse, le distanze come sono?
+@ You turn an axis around the centre of the cloud. At every angle you measure two things: how spread out the shadows of the points on the axis are, and how far the points are from the axis. When the shadows are most spread out, how are the distances?
+( ) Anche loro massime.
+@ They too are largest.
+(x) Minime.
+@ Smallest.
+( ) Sono indipendenti.
+@ They are independent.
+( ) Dipende dalla nuvola.
+@ It depends on the cloud.
+>>> esito
+La varianza delle ombre e la distanza media al quadrato sommano sempre allo stesso numero, $0{,}862$ per i petali. Cercare l'ombra più lunga o la retta più vicina è lo stesso problema.
+@ The variance of the shadows and the mean squared distance always add up to the same number, $0.862$ for the petals. Looking for the longest shadow or for the nearest line is the same problem.
+:::
+::: laboratorio componenti
+{"vista":"ombra"}
+---
+Gira l'asse e cerca l'angolo con la varianza più alta. Poi confrontalo con quello trovato dal calcolo.
+@ Turn the axis and look for the angle with the highest variance. Then compare it with the one found by the calculation.
+:::
+Per i petali l'ombra più lunga è a $24{,}5°$: il numero nuovo è $0{,}91\,\ell+0{,}42\,w$, con lunghezza e larghezza misurate dalla media. Tiene il $94\%$ della varianza totale. La lunghezza da sola ne terrebbe il $79\%$.
+@ For the petals the longest shadow is at $24.5°$: the new number is $0.91\,\ell+0.42\,w$, with length and width measured from the mean. It keeps $94\%$ of the total variance. The length alone would keep $79\%$ of it.
+
+# formalismo
+Si centrano i dati, sottraendo a ogni misura la sua media. Una direzione è un vettore $u$ di lunghezza uno. L'ombra del punto $x_i$ è il numero $x_i\cdot u$.
+@ We centre the data, subtracting its mean from every measurement. A direction is a vector $u$ of length one. The shadow of the point $x_i$ is the number $x_i\cdot u$.
+::: lettura Prima componente principale ¦ First principal component
+{{fig:ombresullasse}}
+---
+Ogni punto getta la sua ombra sull'asse. L'ellisse disegna la matrice $S$, e il suo diametro più lungo è l'asse cercato.
+@ Every point casts its shadow on the axis. The ellipse draws the matrix $S$, and its longest diameter is the axis we look for.
+$$\parte{u}{u_1}=\arg\max_{\lVert u\rVert=1}\ \parte{v}{\frac1{n-1}\sum_i(x_i\cdot u)^2}=\arg\max_{\lVert u\rVert=1}\ u^{\mathsf T}\parte{s}{S}\,u$$
+[u] ⟦asse¦axis⟧ : la direzione dell'ombra più sparsa; i suoi numeri dicono quanto conta ogni misura
+@ the direction of the most spread-out shadow; its numbers say how much every measurement counts
+[v] ⟦varianza dell'ombra¦variance of the shadow⟧ : quanto sono sparsi i valori lungo la direzione
+@ how spread out the values are along the direction
+[s] ⟦matrice delle covarianze¦covariance matrix⟧ : le varianze sulla diagonale, le covarianze fuori
+@ the variances on the diagonal, the covariances off it
+:::
+::: legge Autovettori e varianze ¦ Eigenvectors and variances
+L'asse cercato è l'autovettore di $S$ con l'autovalore più grande, e quell'autovalore è la varianza dell'ombra. Il secondo asse è l'autovettore seguente, perpendicolare al primo, e così via. La somma degli autovalori è la varianza totale.
+@ The axis we look for is the eigenvector of $S$ with the largest eigenvalue, and that eigenvalue is the variance of the shadow. The second axis is the next eigenvector, perpendicular to the first, and so on. The sum of the eigenvalues is the total variance.
+:::
+Con due misure si fa a mano. Se $S=\begin{pmatrix}a&b\\b&c\end{pmatrix}$, l'ombra a un angolo $\theta$ ha varianza $a\cos^2\theta+2b\sin\theta\cos\theta+c\sin^2\theta$, massima per $\tan2\theta=\tfrac{2b}{a-c}$.
+@ With two measurements we do it by hand. If $S=\begin{pmatrix}a&b\\b&c\end{pmatrix}$, the shadow at an angle $\theta$ has variance $a\cos^2\theta+2b\sin\theta\cos\theta+c\sin^2\theta$, largest for $\tan2\theta=\tfrac{2b}{a-c}$.
+**Tornare indietro.** Dall'ombra $t_i=x_i\cdot u$ si ricostruisce il punto $\bar x+t_iu$: il punto dell'asse più vicino a quello vero. L'errore medio al quadrato è la varianza lasciata fuori.
+@ **Going back.** From the shadow $t_i=x_i\cdot u$ we rebuild the point $\bar x+t_iu$: the point of the axis nearest to the true one. The mean squared error is the variance left out.
+**Tre rette diverse.** La regressione di $y$ su $x$ rende minime le distanze **verticali**: tratta $x$ come nota e $y$ come da prevedere. Quella di $x$ su $y$ usa le orizzontali. La componente principale usa le distanze **perpendicolari**, e tratta le due misure alla pari. Per i petali le pendenze sono $0{,}42$, $0{,}62$ e $0{,}46$.
+@ **Three different lines.** The regression of $y$ on $x$ minimises the **vertical** distances: it treats $x$ as known and $y$ as to be predicted. That of $x$ on $y$ uses the horizontal ones. The principal component uses the **perpendicular** distances, and treats the two measurements as equals. For the petals the slopes are $0.42$, $0.62$ and $0.46$.
+**Quanto è incerto l'asse.** Cento fiori sono un campione, e con altri cento l'angolo sarebbe un po' diverso. Per dati quasi normali il suo errore standard è circa $\sqrt{\tfrac{\lambda_1\lambda_2}{n(\lambda_1-\lambda_2)^2}}$ radianti: per i petali $0{,}026$, cioè un grado e mezzo. La formula dice anche quando preoccuparsi. Se i due autovalori sono vicini il denominatore crolla, e l'asse può puntare quasi ovunque.
+@ **How uncertain the axis is.** A hundred flowers are a sample, and with another hundred the angle would be a little different. For almost normal data its standard error is about $\sqrt{\tfrac{\lambda_1\lambda_2}{n(\lambda_1-\lambda_2)^2}}$ radians: for the petals $0.026$, that is a degree and a half. The formula also says when to worry. If the two eigenvalues are close the denominator collapses, and the axis may point almost anywhere.
+**A che cosa serve il numero nuovo.** A ordinare i fiori per taglia, a disegnarli su una riga, a darli in pasto a un altro metodo con una colonna in meno. Serve anche a scoprire i casi strani: un fiore può avere una lunghezza normale e una larghezza normale, ed essere insolito nella combinazione. Lo rivela la **seconda** componente, che per quasi tutti i fiori vale poco e per lui vale molto. Con due misure il risparmio è modesto. Il guadagno vero arriva quando le misure sono decine e raccontano, in fondo, due o tre cose soltanto: è la situazione della prossima lezione, dove sessantaquattro quadretti si riducono a venti numeri.
+@ **What the new number is for.** To order the flowers by size, to draw them on a line, to feed them to another method with one column fewer. It is also useful to discover strange cases: a flower may have a normal length and a normal width, and be unusual in the combination. The **second** component reveals it, which for almost all the flowers is small and for that one is large. With two measurements the saving is modest. The real gain comes when there are dozens of measurements and they tell, in the end, only two or three things: it is the situation of the next lesson, where sixty-four squares are reduced to twenty numbers.
+::: approfondimento Carte geografiche dei geni ¦ Maps of genes
+Karl Pearson descrisse la retta più vicina a una nuvola nel $1901$; Harold Hotelling, nel $1933$, le diede il nome che usiamo, studiando prove scolastiche. Nel $1978$ Paolo Menozzi, Alberto Piazza e Luca Cavalli-Sforza riassunsero le frequenze di decine di geni in Europa con poche componenti, e le disegnarono su una carta. La prima sfumava dal Medio Oriente verso nord-ovest, come l'arrivo dell'agricoltura. Trent'anni dopo si mostrò che onde simili compaiono anche in dati simulati senza alcuna migrazione: basta che popoli vicini si somiglino. La componente era vera. La storia che raccontava andava dimostrata con altre prove, e in parte lo è stata con il DNA antico.
+@ Karl Pearson described the line nearest to a cloud in $1901$; Harold Hotelling, in $1933$, gave it the name we use, studying school tests. In $1978$ Paolo Menozzi, Alberto Piazza and Luca Cavalli-Sforza summarised the frequencies of dozens of genes in Europe with a few components, and drew them on a map. The first shaded from the Middle East towards the north-west, like the arrival of agriculture. Thirty years later it was shown that similar waves appear even in data simulated without any migration: it is enough that neighbouring peoples resemble each other. The component was real. The story it told had to be proved with other evidence, and in part it has been, with ancient DNA.
+:::
+
+# dimostrazione
+**Sparse o vicine.** Per un punto centrato $x$ e un versore $u$, Pitagora dà $\lVert x\rVert^2=(x\cdot u)^2+\lVert x-(x\cdot u)u\rVert^2$. Sommando sui dati il lato sinistro non dipende da $u$. Quindi rendere massima la prima somma equivale a rendere minima la seconda. $\square$
+@ **Spread or close.** For a centred point $x$ and a unit vector $u$, Pythagoras gives $\lVert x\rVert^2=(x\cdot u)^2+\lVert x-(x\cdot u)u\rVert^2$. Adding over the data the left-hand side does not depend on $u$. So making the first sum largest is equivalent to making the second smallest. $\square$
+**Perché gli autovettori.** $S$ è simmetrica: $S=\sum_k\lambda_ku_ku_k^{\mathsf T}$, con $u_k$ perpendicolari di lunghezza uno e $\lambda_1\ge\lambda_2\ge\dots\ge0$. Per un versore $u$ siano $c_k=u\cdot u_k$, con $\sum c_k^2=1$. Allora
+@ **Why the eigenvectors.** $S$ is symmetric: $S=\sum_k\lambda_ku_ku_k^{\mathsf T}$, with $u_k$ perpendicular of length one and $\lambda_1\ge\lambda_2\ge\dots\ge0$. For a unit vector $u$ let $c_k=u\cdot u_k$, with $\sum c_k^2=1$. Then
+= $$u^{\mathsf T}Su=\sum_k\lambda_kc_k^2\ \le\ \lambda_1,$$
+con uguaglianza per $u=u_1$. Chiedendo $u$ perpendicolare a $u_1$ si ha $c_1=0$, e il massimo diventa $\lambda_2$. $\square$
+@ with equality for $u=u_1$. Asking $u$ to be perpendicular to $u_1$ we have $c_1=0$, and the maximum becomes $\lambda_2$. $\square$
+
+# esempi
+::: esempio I petali, a mano ¦ The petals, by hand
+La matrice delle covarianze è $\begin{pmatrix}0{,}6816&0{,}2887\\0{,}2887&0{,}1804\end{pmatrix}$. Trova gli autovalori, l'angolo e la quota di varianza del primo asse.
+@ The covariance matrix is $\begin{pmatrix}0.6816&0.2887\\0.2887&0.1804\end{pmatrix}$. Find the eigenvalues, the angle and the share of variance of the first axis.
+**Gli autovalori.** Somma $0{,}8620$, prodotto $0{,}1230-0{,}0833\approx 0{,}0396$: $0{,}431\pm\sqrt{0{,}1858-0{,}0396}$, cioè $0{,}813$ e $0{,}049$.
+@ **The eigenvalues.** Sum $0.8620$, product $0.1230-0.0833\approx 0.0396$: $0.431\pm\sqrt{0.1858-0.0396}$, that is $0.813$ and $0.049$.
+**L'angolo.** $\tan2\theta=\tfrac{0{,}5774}{0{,}5012}\approx 1{,}152$: $\theta\approx 24{,}5°$.
+@ **The angle.** $\tan2\theta=\tfrac{0.5774}{0.5012}\approx 1.152$: $\theta\approx 24.5°$.
+**La quota.** $\tfrac{0{,}813}{0{,}862}\approx 94\%$.
+@ **The share.** $\tfrac{0.813}{0.862}\approx 94\%$.
+:::
+::: esempio Un fiore, un numero ¦ One flower, one number
+Le medie sono $4{,}906$ e $1{,}676$, l'asse $(0{,}910;\,0{,}415)$. Quale numero descrive il petalo $4{,}7\times1{,}4$? Che petalo si ricostruisce?
+@ The means are $4.906$ and $1.676$, the axis $(0.910,\,0.415)$. Which number describes the petal $4.7\times1.4$? Which petal is rebuilt?
+**L'ombra.** $-0{,}206\cdot0{,}910-0{,}276\cdot0{,}415\approx-0{,}302$.
+@ **The shadow.** $-0.206\cdot0.910-0.276\cdot0.415\approx-0.302$.
+**Il ritorno.** $4{,}906-0{,}302\cdot0{,}910=4{,}63$ e $1{,}676-0{,}302\cdot0{,}415=1{,}55$.
+@ **The way back.** $4.906-0.302\cdot0.910=4.63$ and $1.676-0.302\cdot0.415=1.55$.
+**La lettura.** Un petalo un po' stretto torna con la larghezza tipica della sua taglia. Ciò che si perde è proprio la sua particolarità.
+@ **The reading.** A slightly narrow petal comes back with the typical width of its size. What is lost is precisely its peculiarity.
+:::
+::: esempio Quando l'ombra lunga inganna ¦ When the long shadow deceives
+Due classi hanno la stessa forma allungata, $10$ di deviazione in orizzontale e $0{,}5$ in verticale, e centri separati di $4$ in verticale. Che cosa mostra la prima componente?
+@ Two classes have the same elongated shape, $10$ of deviation horizontally and $0.5$ vertically, and centres separated by $4$ vertically. What does the first component show?
+**Le varianze.** In orizzontale $100$. In verticale $0{,}25+2^2=4{,}25$.
+@ **The variances.** Horizontally $100$. Vertically $0.25+2^2=4.25$.
+**L'ombra.** L'asse è orizzontale, tiene il $96\%$ della varianza, e mescola del tutto le due classi. La direzione corta le separa a colpo d'occhio.
+@ **The shadow.** The axis is horizontal, keeps $96\%$ of the variance, and mixes the two classes completely. The short direction separates them at a glance.
+**La lettura.** Il metodo ignora le etichette. Varianza grande e informazione utile sono cose diverse.
+@ **The reading.** The method ignores the labels. Large variance and useful information are different things.
+:::
+```python Girare l'asse ¦ Turning the axis
+from math import atan2, cos, degrees, radians, sin
+
+P = [(1.0, 0.8), (2.1, 1.1), (2.9, 1.9), (4.2, 2.0), (5.0, 3.1), (6.1, 2.8), (7.0, 3.9), (7.7, 4.0)]
+n = len(P)
+mx, my = sum(x for x, _ in P) / n, sum(y for _, y in P) / n
+Q = [(x - mx, y - my) for x, y in P]
+
+for g in range(0, 180, 30):
+    u, v = cos(radians(g)), sin(radians(g))
+    ⟦ombre¦shadows⟧ = [x * u + y * v for x, y in Q]
+    ⟦varianza¦variance⟧ = sum(t * t for t in ⟦ombre¦shadows⟧) / (n - 1)
+    ⟦lontani¦away⟧ = sum((x - t * u) ** 2 + (y - t * v) ** 2 for (x, y), t in zip(Q, ⟦ombre¦shadows⟧)) / (n - 1)
+    print(f"{g:3} {⟦varianza¦variance⟧:6.3f} {⟦lontani¦away⟧:6.3f} {⟦varianza¦variance⟧ + ⟦lontani¦away⟧:6.3f}")
+
+a = sum(x * x for x, _ in Q) / (n - 1)
+b = sum(x * y for x, y in Q) / (n - 1)
+c = sum(y * y for _, y in Q) / (n - 1)
+t = atan2(2 * b, a - c) / 2
+print("⟦asse¦axis⟧", f"{degrees(t):.1f}", f"{a * cos(t) ** 2 + 2 * b * sin(t) * cos(t) + c * sin(t) ** 2:.3f}")
+>>> uscita
+  0  5.709  1.443  7.151
+ 30  7.055  0.097  7.151
+ 60  4.922  2.230  7.151
+ 90  1.443  5.709  7.151
+120  0.097  7.055  7.151
+150  2.230  4.922  7.151
+⟦asse 26.3 7.084¦axis 26.3 7.084⟧
+```
+La terza colonna è sempre uguale: ciò che un'ombra guadagna, le distanze lo perdono.
+@ The third column is always the same: what a shadow gains, the distances lose.
+
+# errori
+::: errore Dimenticare di centrare ¦ Forgetting to centre
+Senza sottrarre la media, l'asse punta dall'origine verso il centro della nuvola, e descrive dove stanno i dati invece di come variano.
+@ Without subtracting the mean, the axis points from the origin towards the centre of the cloud, and describes where the data are instead of how they vary.
+:::
+::: errore Usarla come una regressione ¦ Using it as a regression
+Per prevedere la larghezza dalla lunghezza serve la regressione. La componente principale distribuisce l'errore su entrambe, e le sue previsioni sono peggiori.
+@ To predict the width from the length we need regression. The principal component distributes the error over both, and its predictions are worse.
+:::
+::: errore Dare un nome all'asse troppo in fretta ¦ Naming the axis too quickly
+$0{,}91\,\ell+0{,}42\,w$ si può chiamare «taglia». Con tredici misure e segni misti il nome è un'interpretazione, e va presentato così.
+@ $0.91\,\ell+0.42\,w$ may be called “size”. With thirteen measurements and mixed signs the name is an interpretation, and should be presented as such.
+:::
+
+# esercizi
+::: esercizio Ombre semplici ¦ Simple shadows [base]
+Proietta $(3,4)$ sulle direzioni $(1,0)$, $(0{,}6;\,0{,}8)$ e $(0{,}8;\,-0{,}6)$. Trova ombra e distanza dall'asse in ogni caso, e controlla Pitagora.
+@ Project $(3,4)$ on the directions $(1,0)$, $(0.6,\,0.8)$ and $(0.8,\,-0.6)$. Find the shadow and the distance from the axis in every case, and check Pythagoras.
+>>> soluzione
+**Le ombre.** $3$; $5$; $0$.
+@ **The shadows.** $3$; $5$; $0$.
+---
+**Le distanze.** $4$; $0$; $5$. La somma dei quadrati è sempre $25$.
+@ **The distances.** $4$; $0$; $5$. The sum of the squares is always $25$.
+:::
+::: esercizio Varianza a trenta gradi ¦ Variance at thirty degrees [base]
+Con $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ trova la varianza dell'ombra a $0°$, $30°$, $90°$. Qual è la prima componente?
+@ With $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ find the variance of the shadow at $0°$, $30°$, $90°$. Which is the first component?
+>>> soluzione
+**I valori.** $4$; $4\cdot0{,}75+0{,}25=3{,}25$; $1$.
+@ **The values.** $4$; $4\cdot0.75+0.25=3.25$; $1$.
+---
+**La prima componente** è l'asse orizzontale, con l'$80\%$ della varianza.
+@ **The first component** is the horizontal axis, with $80\%$ of the variance.
+:::
+::: esercizio Una matrice completa ¦ A full matrix [medio]
+$S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Trova autovalori, assi, quota del primo, e la varianza dell'ombra a $45°$.
+@ $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Find eigenvalues, axes, share of the first, and the variance of the shadow at $45°$.
+>>> soluzione
+**Gli autovalori.** Somma $7$, prodotto $6$: $6$ e $1$.
+@ **The eigenvalues.** Sum $7$, product $6$: $6$ and $1$.
+---
+**Gli assi.** $\tfrac{(2,1)}{\sqrt5}$ e $\tfrac{(-1,2)}{\sqrt5}$. Quota $\tfrac67\approx 86\%$.
+@ **The axes.** $\tfrac{(2,1)}{\sqrt5}$ and $\tfrac{(-1,2)}{\sqrt5}$. Share $\tfrac67\approx 86\%$.
+---
+**A $45°$.** $\tfrac{5+4+2}2=5{,}5$, sotto il massimo $6$.
+@ **At $45°$.** $\tfrac{5+4+2}2=5.5$, below the maximum $6$.
+:::
+::: esercizio Tre rette ¦ Three lines [medio]
+Con varianze $a=0{,}682$, $c=0{,}180$ e covarianza $b=0{,}289$ trova le pendenze delle due regressioni e della componente principale. Mostra che la terza sta sempre fra le altre due, se $b>0$.
+@ With variances $a=0.682$, $c=0.180$ and covariance $b=0.289$ find the slopes of the two regressions and of the principal component. Show that the third always lies between the other two, if $b>0$.
+>>> soluzione
+**Le regressioni.** $\tfrac ba\approx 0{,}42$; quella di $x$ su $y$, disegnata nello stesso piano, ha pendenza $\tfrac cb\approx 0{,}62$.
+@ **The regressions.** $\tfrac ba\approx 0.42$; that of $x$ on $y$, drawn in the same plane, has slope $\tfrac cb\approx 0.62$.
+---
+**La componente.** $\tan24{,}5°\approx 0{,}46$.
+@ **The component.** $\tan24.5°\approx 0.46$.
+---
+**Sempre in mezzo.** Dalla prima riga di $Su=\lambda u$: $a+bm=\lambda$ con $m$ la pendenza, dalla seconda $b+cm=\lambda m$. Quindi $m=\tfrac{b+cm}{a+bm}$, che è una media pesata di $\tfrac ba$ e $\tfrac cb$ con pesi $a$ e $bm$.
+@ **Always in between.** From the first row of $Su=\lambda u$: $a+bm=\lambda$ with $m$ the slope, from the second $b+cm=\lambda m$. So $m=\tfrac{b+cm}{a+bm}$, which is a weighted mean of $\tfrac ba$ and $\tfrac cb$ with weights $a$ and $bm$.
+:::
+::: esercizio Il piano migliore ¦ The best plane [avanzato]
+Mostra che fra tutte le coppie di direzioni perpendicolari $u,v$ quella con la somma di varianze più grande è data dai primi due autovettori, e che la somma vale $\lambda_1+\lambda_2$.
+@ Show that among all the pairs of perpendicular directions $u,v$ the one with the largest sum of variances is given by the first two eigenvectors, and that the sum is $\lambda_1+\lambda_2$.
+>>> soluzione
+**I pesi.** Con $w_k=(u\cdot u_k)^2+(v\cdot u_k)^2$ la somma delle varianze è $\sum_k\lambda_kw_k$.
+@ **The weights.** With $w_k=(u\cdot u_k)^2+(v\cdot u_k)^2$ the sum of the variances is $\sum_k\lambda_kw_k$.
+---
+**I vincoli.** $w_k$ è il quadrato della lunghezza dell'ombra di $u_k$ sul piano, quindi $0\le w_k\le1$; e $\sum_kw_k=\lVert u\rVert^2+\lVert v\rVert^2=2$.
+@ **The constraints.** $w_k$ is the squared length of the shadow of $u_k$ on the plane, so $0\le w_k\le1$; and $\sum_kw_k=\lVert u\rVert^2+\lVert v\rVert^2=2$.
+---
+**Il massimo.** Conviene dare peso uno ai due autovalori più grandi. Lo realizza il piano dei primi due autovettori, comunque lo si giri dentro di sé.
+@ **The maximum.** It pays to give weight one to the two largest eigenvalues. The plane of the first two eigenvectors does it, however it is turned within itself.
+:::
+
+# domande
+::: domanda Una nuvola rotonda ¦ A round cloud
+La nuvola è perfettamente rotonda: gli autovalori sono uguali. Qual è la prima componente?
+@ The cloud is perfectly round: the eigenvalues are equal. Which is the first component?
+(x) Qualunque direzione: le ombre sono tutte ugualmente sparse. | Quando due autovalori sono quasi uguali, gli assi sono incerti.
+@ Any direction: the shadows are all equally spread out. | When two eigenvalues are almost equal, the axes are uncertain.
+( ) L'asse orizzontale, per convenzione. | Un programma ne restituisce uno, e un altro ne darebbe uno diverso.
+@ The horizontal axis, by convention. | A program returns one, and another would give a different one.
+( ) Nessuna direzione ha varianza. | Tutte ne hanno, e la stessa.
+@ No direction has variance. | All have some, and the same.
+:::
+::: domanda Millimetri per una sola misura ¦ Millimetres for one measurement only
+Scrivi la larghezza dei petali in millimetri e lasci la lunghezza in centimetri. Che cosa succede all'asse?
+@ You write the width of the petals in millimetres and leave the length in centimetres. What happens to the axis?
+( ) Si allunga e resta nella stessa direzione. | Si allunga in una direzione sola, quindi gira.
+@ It lengthens and stays in the same direction. | It lengthens in one direction only, so it turns.
+( ) Resta uguale: i fiori sono gli stessi. | Sono cambiati i numeri, e il metodo vede quelli.
+@ It stays the same: the flowers are the same. | The numbers have changed, and the method sees those.
+(x) Gira quasi del tutto verso la larghezza. | La sua varianza è diventata cento volte più grande.
+@ It turns almost entirely towards the width. | Its variance has become a hundred times larger.
+:::
+::: domanda Il segno dell'asse ¦ The sign of the axis
+Il tuo programma dà l'asse $(0{,}91;\,0{,}42)$, quello di un collega $(-0{,}91;\,-0{,}42)$. Chi ha ragione?
+@ Your program gives the axis $(0.91,\,0.42)$, a colleague's $(-0.91,\,-0.42)$. Who is right?
+(x) Entrambi: è la stessa retta, percorsa nei due versi. | I punteggi cambiano segno tutti insieme.
+@ Both: it is the same line, travelled in the two directions. | The scores all change sign together.
+( ) Nessuno: serve un terzo programma. | Il verso è una convenzione.
+@ Neither: a third program is needed. | The orientation is a convention.
+( ) Tu: le varianze sono positive. | La varianza dell'ombra è la stessa per i due versi.
+@ You: variances are positive. | The variance of the shadow is the same for the two orientations.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La prima componente è la direzione in cui l'ombra dei dati è più sparsa.
+@ The first component is the direction in which the shadow of the data is most spread out.
+- È anche la retta più vicina ai punti, misurando in perpendicolare.
+@ It is also the line nearest to the points, measuring perpendicularly.
+- È il primo autovettore della matrice delle covarianze, e l'autovalore è la varianza che mostra.
+@ It is the first eigenvector of the covariance matrix, and the eigenvalue is the variance it shows.
+- Dipende dalle unità di misura e ignora le etichette.
+@ It depends on the units of measurement and ignores the labels.
+:::
+**Prima di questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4); [Covarianza e indipendenza](unit:variabili-congiunte-2).
+@ **Before this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4); [Covariance and independence](unit:variabili-congiunte-2).
+**Dopo questa lezione**: [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+@ **After this lesson**: [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**Per approfondire**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, «Interpreting Principal Component Analyses of Spatial Population Genetic Variation», *Nature Genetics*, 2008.
+@ **Further reading**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, “Interpreting Principal Component Analyses of Spatial Population Genetic Variation”, *Nature Genetics*, 2008.

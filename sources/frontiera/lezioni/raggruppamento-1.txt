@@ -1,0 +1,292 @@
+unit: raggruppamento-1
+titolo: Gruppi che nessuno ha nominato ¦ Groups nobody has named
+sottotitolo: Imparare senza risposte: dividere una nuvola in parti compatte ¦ Learning without answers: dividing a cloud into compact parts
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Lampi di due specie ¦ Flashes of two kinds
+Negli anni novanta un satellite registrava ogni giorno un lampo di raggi gamma da un punto diverso del cielo. Nessuno sapeva che cosa fossero. Disponendo le durate su una riga comparvero due mucchi: i lampi brevi, sotto i due secondi, e i lunghi. Qualcuno li aveva divisi prima di sapere **che cosa** stava dividendo.
+@ In the nineties a satellite recorded every day a flash of gamma rays from a different point of the sky. Nobody knew what they were. Placing the durations on a line two heaps appeared: the short flashes, below two seconds, and the long ones. Somebody had divided them before knowing **what** they were dividing.
+:::
+Finora ogni dato aveva una risposta accanto: la specie, il prezzo, la cifra. Qui le risposte mancano, e si cerca una struttura. È l'apprendimento **senza supervisione**. La prima domanda è la più difficile: che cosa vuol dire «gruppo»?
+@ So far every datum had an answer beside it: the species, the price, the digit. Here the answers are missing, and we look for a structure. It is **unsupervised** learning. The first question is the hardest: what does “group” mean?
+
+# idea
+::: idea Tre fontane per una piazza ¦ Three fountains for a square
+In una piazza piena di gente vuoi mettere tre fontane. Ognuno andrà alla più vicina. Dove le metti, perché la strada fatta da tutti sia la più breve? Se la gente sta in tre capannelli, la risposta è ovvia: una fontana per capannello. Risolvendo il problema delle fontane hai trovato i gruppi, senza che nessuno te li abbia indicati.
+@ In a square full of people you want to place three fountains. Everyone will go to the nearest. Where do you put them, so that the way walked by all is shortest? If people stand in three huddles, the answer is obvious: one fountain per huddle. By solving the problem of the fountains you have found the groups, without anyone pointing them out.
+:::
+Un gruppo, in questa idea, è la clientela di una fontana.
+@ A group, in this idea, is the clientele of a fountain.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le fontane si trovano sempre, anche se la gente è sparsa in modo uniforme. Il metodo restituisce tre gruppi a chi ne chiede tre.
+@ Fountains can always be placed, even if people are spread evenly. The method returns three groups to whoever asks for three.
+- Due capannelli intrecciati, come due file che si incrociano, una fontana li divide male.
+@ Two intertwined huddles, like two queues that cross, are badly divided by a fountain.
+
+# esperimento
+::: previsione Una nuvola sola ¦ A single cloud
+Una nuvola di ottanta punti è nata da un solo centro. Chiedi al metodo tre gruppi. Che cosa risponde?
+@ A cloud of eighty points was born from a single centre. You ask the method for three groups. What does it answer?
+( ) Un messaggio d'errore: i gruppi mancano.
+@ An error message: there are no groups.
+( ) Un gruppo grande e due vuoti.
+@ One large group and two empty ones.
+(x) Tre fette di dimensioni simili, dai bordi netti.
+@ Three slices of similar size, with sharp edges.
+( ) Tre gruppi a caso, diversi a ogni prova.
+@ Three random groups, different at every trial.
+>>> esito
+Le tre fette sono ordinate, convincenti e prive di significato. La somma dei quadrati è scesa da $402$ a $166$: scenderebbe in qualunque nuvola. Se i gruppi esistono è un'altra domanda, quella della quarta lezione.
+@ The three slices are neat, convincing and meaningless. The sum of squares has fallen from $402$ to $166$: it would fall in any cloud. Whether the groups exist is another question, that of the fourth lesson.
+:::
+::: laboratorio raggruppa
+{"vista":"medie"}
+---
+Fai un passo alla volta: i punti scelgono la croce più vicina, poi ogni croce va al centro dei suoi punti. Poi prova la nuvola senza gruppi.
+@ Take one step at a time: the points choose the nearest cross, then every cross goes to the centre of its points. Then try the cloud without groups.
+:::
+
+# formalismo
+::: lettura k medie ¦ k-means
+{{fig:raggiecentri}}
+---
+Dati $n$ punti e un numero $k$, si cercano i centri $c_1,\dots,c_k$ e l'assegnazione $g(i)$ che rendono minima
+@ Given $n$ points and a number $k$, we look for the centres $c_1,\dots,c_k$ and the assignment $g(i)$ that minimise
+$$\parte{w}{W}=\sum_{i=1}^n\big\lVert x_i-\parte{c}{c_{g(i)}}\big\rVert^2$$
+Nel disegno $k=3$: tre gruppi di cinque punti, ognuno legato al proprio centro da un filo.
+@ In the drawing $k=3$: three groups of five points, each tied to its own centre by a thread.
+[w] ⟦inerzia¦inertia⟧ : la somma dei quadrati delle distanze dal proprio centro; piccola se i gruppi sono compatti
+@ the sum of the squared distances from one's own centre; small if the groups are compact
+[c] ⟦centro¦centre⟧ : la media dei punti del gruppo, che di solito non coincide con nessuno di loro
+@ the mean of the points of the group, which usually coincides with none of them
+:::
+Fissati i centri, ogni punto va al più vicino. Fissati i gruppi, il centro migliore è la loro **media**: è il numero che rende minima la somma dei quadrati, come nei minimi quadrati. Le due condizioni insieme danno il metodo della prossima lezione.
+@ With the centres fixed, every point goes to the nearest. With the groups fixed, the best centre is their **mean**: it is the value that minimises the sum of squares, as in least squares. The two conditions together give the method of the next lesson.
+::: legge Dentro e fra i gruppi ¦ Within and between the groups
+La dispersione totale si divide in due parti:
+@ The total dispersion divides into two parts:
+$$\sum_i\lVert x_i-\bar x\rVert^2=\sum_i\lVert x_i-c_{g(i)}\rVert^2+\sum_mn_m\lVert c_m-\bar x\rVert^2.$$
+Rendere compatti i gruppi equivale ad allontanare fra loro i centri.
+@ Making the groups compact is equivalent to moving the centres apart.
+:::
+È la stessa identità dell'analisi della varianza. Là i gruppi erano dati e si chiedeva se le medie differiscono. Qui sono scelti apposta perché differiscano, quindi quella prova applicata a gruppi trovati così darebbe sempre un risultato clamoroso, e sbagliato.
+@ It is the same identity as in the analysis of variance. There the groups were given and we asked whether the means differ. Here they are chosen on purpose so that they differ, so that test applied to groups found this way would always give a sensational, and wrong, result.
+**Che cosa si dà per scontato.** Gruppi rotondi, di larghezza simile, separati da confini dritti: il confine fra due centri è la retta a metà strada. E misure confrontabili, perché le distanze le mescolano.
+@ **What is taken for granted.** Round groups, of similar width, separated by straight borders: the border between two centres is the line halfway. And comparable measurements, because distances mix them.
+**A che cosa serve.** Tre usi molto diversi portano lo stesso nome. Si può cercare una struttura vera, come nei lampi. Si può riassumere: diecimila punti diventano venti centri, e si lavora su quelli. Si può preparare un altro metodo, per esempio cercando i vicini soltanto dentro il gruppo giusto. Nel primo caso i gruppi vanno difesi con altre prove, negli altri due basta che siano utili a chi li adopera.
+@ **What it is for.** Three very different uses bear the same name. We can look for a real structure, as in the flashes. We can summarise: ten thousand points become twenty centres, and we work on those. We can prepare another method, for example by looking for neighbours only inside the right group. In the first case the groups must be defended with other evidence, in the other two it is enough that they are useful to whoever employs them.
+| | Classificazione | Raggruppamento |
+@ | | Classification | Clustering |
+|---|---|---|
+| i dati | con la risposta | senza |
+@ | the data | with the answer | without |
+| si cerca | una regola | una struttura |
+@ | we look for | a rule | a structure |
+| si controlla | su casi nuovi | con l'accordo fra prove, e con chi conosce il campo |
+@ | we check | on new cases | with the agreement between trials, and with those who know the field |
+::: approfondimento Da dove venivano i lampi ¦ Where the flashes came from
+Nel $1993$ Chryssa Kouveliotou e i suoi colleghi mostrarono, su qualche centinaio di lampi, che le durate formano due famiglie divise intorno ai due secondi. Il gruppo venne prima della spiegazione. Pochi anni dopo i lampi lunghi furono associati al collasso di stelle massicce. Per i brevi si aspettò il $17$ agosto $2017$: un segnale di onde gravitazionali rivelò due stelle di neutroni che si fondevano, e meno di due secondi dopo arrivò un lampo breve. Un raggruppamento è un'ipotesi: vale quando qualcuno, con altre misure, la conferma.
+@ In $1993$ Chryssa Kouveliotou and her colleagues showed, on a few hundred flashes, that the durations form two families divided at about two seconds. The group came before the explanation. A few years later the long flashes were associated with the collapse of massive stars. For the short ones we waited until $17$ August $2017$: a signal of gravitational waves revealed two neutron stars merging, and less than two seconds later a short flash arrived. A clustering is a hypothesis: it holds when somebody, with other measurements, confirms it.
+:::
+
+# dimostrazione
+**La media è il centro migliore.** Per un gruppo di $m$ punti con media $\bar x$ e un punto qualunque $c$,
+@ **The mean is the best centre.** For a group of $m$ points with mean $\bar x$ and any point $c$,
+= $$\sum_i\lVert x_i-c\rVert^2=\sum_i\lVert x_i-\bar x\rVert^2+m\lVert\bar x-c\rVert^2,$$
+perché $\sum_i(x_i-\bar x)=0$ cancella il doppio prodotto. Il minimo è in $c=\bar x$. $\square$
+@ because $\sum_i(x_i-\bar x)=0$ cancels the cross term. The minimum is at $c=\bar x$. $\square$
+**La divisione della dispersione.** Si applica la stessa formula a ogni gruppo, con $c$ uguale alla media generale, e si somma sui gruppi. $\square$
+@ **The division of the dispersion.** We apply the same formula to every group, with $c$ equal to the overall mean, and add over the groups. $\square$
+**Confini dritti.** $\lVert x-a\rVert^2\le\lVert x-b\rVert^2$ equivale a $2(b-a)\cdot x\le\lVert b\rVert^2-\lVert a\rVert^2$: i termini $\lVert x\rVert^2$ si cancellano, e resta un semispazio. La regione di ogni centro è un'intersezione di semispazi, quindi convessa. $\square$
+@ **Straight borders.** $\lVert x-a\rVert^2\le\lVert x-b\rVert^2$ is equivalent to $2(b-a)\cdot x\le\lVert b\rVert^2-\lVert a\rVert^2$: the terms $\lVert x\rVert^2$ cancel, and a half-space remains. The region of every centre is an intersection of half-spaces, so it is convex. $\square$
+
+# esempi
+::: esempio Quattro numeri, due gruppi ¦ Four numbers, two groups
+Dividi $1$, $2$, $9$, $10$ in due gruppi con l'inerzia più bassa. Quanto vale la dispersione totale, e quanta ne spiegano i gruppi?
+@ Divide $1$, $2$, $9$, $10$ into two groups with the lowest inertia. What is the total dispersion, and how much of it do the groups explain?
+**I gruppi.** $\{1,2\}$ e $\{9,10\}$, centri $1{,}5$ e $9{,}5$: inerzia $4\cdot0{,}25=1$.
+@ **The groups.** $\{1,2\}$ and $\{9,10\}$, centres $1.5$ and $9.5$: inertia $4\cdot0.25=1$.
+**Il totale.** Media $5{,}5$: $20{,}25+12{,}25+12{,}25+20{,}25=65$. Fra i gruppi: $2\cdot16+2\cdot16=64$.
+@ **The total.** Mean $5.5$: $20.25+12.25+12.25+20.25=65$. Between the groups: $2\cdot16+2\cdot16=64$.
+**La lettura.** $65=1+64$: i gruppi raccontano il $98\%$ della dispersione.
+@ **The reading.** $65=1+64$: the groups tell $98\%$ of the dispersion.
+:::
+::: esempio Metri o centimetri ¦ Metres or centimetres
+Quattro persone: $(1{,}60\,\text{m};\,50\,\text{kg})$, $(1{,}90;\,52)$, $(1{,}61;\,70)$, $(1{,}89;\,71)$. Quali sono i due gruppi? E se l'altezza è in centimetri?
+@ Four people: $(1.60\,\text{m},\,50\,\text{kg})$, $(1.90,\,52)$, $(1.61,\,70)$, $(1.89,\,71)$. Which are the two groups? And if the height is in centimetres?
+**In metri.** Le altezze differiscono di $0{,}3$, i pesi di $20$: decide il peso. Gruppi: i primi due, gli ultimi due.
+@ **In metres.** The heights differ by $0.3$, the weights by $20$: weight decides. Groups: the first two, the last two.
+**In centimetri.** Differenze di $30$ contro $20$: decide l'altezza. Gruppi: bassi e alti.
+@ **In centimetres.** Differences of $30$ against $20$: height decides. Groups: short and tall.
+**La lettura.** I gruppi dipendono da una scelta di unità. Per questo si dividono le misure per il loro scarto quadratico, o si dice con chiarezza perché una conta di più.
+@ **The reading.** The groups depend on a choice of units. This is why measurements are divided by their standard deviation, or we say clearly why one counts more.
+:::
+::: esempio Sedici colori ¦ Sixteen colours
+Una fotografia usa tre byte per punto. Raggruppi i colori in $16$ e scrivi, per ogni punto, il numero del suo gruppo. Quanto si risparmia, con un milione di punti?
+@ A photograph uses three bytes per pixel. You group the colours into $16$ and write, for every pixel, the number of its group. How much is saved, with a million pixels?
+**Prima.** $24$ milioni di bit.
+@ **Before.** $24$ million bits.
+**Dopo.** Quattro bit per punto, $4$ milioni, più la tavolozza di $16\cdot24=384$ bit: un sesto.
+@ **After.** Four bits per pixel, $4$ million, plus the palette of $16\cdot24=384$ bits: one sixth.
+**La lettura.** Qui importa poco se i gruppi «esistono». L'inerzia è l'errore di colore, e i gruppi sono uno strumento.
+@ **The reading.** Here it matters little whether the groups “exist”. The inertia is the colour error, and the groups are a tool.
+:::
+```python Tutte le divisioni, e quella buona ¦ All the divisions, and the good one
+from itertools import combinations
+
+⟦punti¦points⟧ = [(1, 1), (2, 1), (1.5, 2), (6, 5), (7, 5.5), (6.5, 6.5), (7.5, 6)]
+
+def ⟦media¦mean⟧(⟦gruppo¦group⟧):
+    return tuple(sum(c) / len(⟦gruppo¦group⟧) for c in zip(*⟦gruppo¦group⟧))
+
+def ⟦inerzia¦inertia⟧(⟦gruppo¦group⟧):
+    m = ⟦media¦mean⟧(⟦gruppo¦group⟧)
+    return sum((x - m[0]) ** 2 + (y - m[1]) ** 2 for x, y in ⟦gruppo¦group⟧)
+
+⟦prove¦trials⟧ = []
+⟦primo, altri¦first, others⟧ = ⟦punti¦points⟧[0], ⟦punti¦points⟧[1:]
+for ⟦quanti¦how_many⟧ in range(len(⟦altri¦others⟧)):
+    for ⟦scelti¦chosen⟧ in combinations(⟦altri¦others⟧, ⟦quanti¦how_many⟧):
+        a = [⟦primo¦first⟧, *⟦scelti¦chosen⟧]
+        b = [p for p in ⟦altri¦others⟧ if p not in ⟦scelti¦chosen⟧]
+        ⟦prove¦trials⟧.append((⟦inerzia¦inertia⟧(a) + ⟦inerzia¦inertia⟧(b), a, b))
+⟦prove¦trials⟧.sort()
+print(len(⟦prove¦trials⟧), "⟦divisioni¦divisions⟧;", f"⟦totale¦total⟧ {⟦inerzia¦inertia⟧(⟦punti¦points⟧):.2f}")
+for w, a, b in ⟦prove¦trials⟧[:3]:
+    print(f"{w:6.2f}", len(a), len(b))
+a, b = ⟦prove¦trials⟧[0][1:]
+print("⟦centri¦centres⟧", *(tuple(round(v, 2) for v in ⟦media¦mean⟧(g)) for g in (a, b)))
+>>> uscita
+⟦63 divisioni; totale 84.36¦63 divisions; total 84.36⟧
+  3.67 3 4
+ 27.44 4 3
+ 36.30 2 5
+⟦centri (1.5, 1.33) (6.75, 5.75)¦centres (1.5, 1.33) (6.75, 5.75)⟧
+```
+Sette punti si dividono in due gruppi in $63$ modi, e si possono provare tutti. Con i settantotto punti del laboratorio e tre gruppi i modi sono circa $10^{36}$: serve un metodo che li eviti.
+@ Seven points can be divided into two groups in $63$ ways, and all can be tried. With the laboratory's seventy-eight points and three groups there are about $10^{36}$ ways: we need a method that avoids them.
+
+# errori
+::: errore Credere ai gruppi perché sono usciti ¦ Believing in the groups because they came out
+Il metodo ne restituisce sempre $k$. Prima di dare loro un nome si controlla se ricompaiono con altri dati, e se differiscono in misure che il metodo non ha visto.
+@ The method always returns $k$. Before giving them a name we check whether they reappear with other data, and whether they differ in measurements the method has not seen.
+:::
+::: errore Mescolare misure senza scala ¦ Mixing measurements without a scale
+Reddito in euro ed età in anni: i gruppi saranno fasce di reddito. Ogni misura entra con il peso che le danno le sue unità.
+@ Income in euros and age in years: the groups will be income bands. Every measurement enters with the weight its units give it.
+:::
+::: errore Trattare i codici come numeri ¦ Treating codes as numbers
+Se «rosso» è $1$, «verde» $2$ e «blu» $3$, la media fra rosso e blu è verde. Per le categorie servono distanze pensate apposta.
+@ If “red” is $1$, “green” $2$ and “blue” $3$, the mean of red and blue is green. Categories need distances designed for them.
+:::
+
+# esercizi
+::: esercizio Centro e inerzia ¦ Centre and inertia [base]
+Trova centro e inerzia del gruppo $\{2,4,9\}$ e del gruppo $\{(0,0),(4,0),(2,3)\}$.
+@ Find centre and inertia of the group $\{2,4,9\}$ and of the group $\{(0,0),(4,0),(2,3)\}$.
+>>> soluzione
+**Il primo.** Centro $5$; inerzia $9+1+16=26$.
+@ **The first.** Centre $5$; inertia $9+1+16=26$.
+---
+**Il secondo.** Centro $(2,1)$; distanze al quadrato $5$, $5$, $4$: inerzia $14$.
+@ **The second.** Centre $(2,1)$; squared distances $5$, $5$, $4$: inertia $14$.
+:::
+::: esercizio Chi va dove ¦ Who goes where [base]
+Con centri $(1,1)$ e $(5,3)$ assegna $(2,3)$, $(3,2)$, $(4,1)$. Trova l'equazione del confine.
+@ With centres $(1,1)$ and $(5,3)$ assign $(2,3)$, $(3,2)$, $(4,1)$. Find the equation of the border.
+>>> soluzione
+**Le distanze al quadrato.** $(2,3)$: $5$ e $9$, al primo. $(3,2)$: $5$ e $5$, sul confine. $(4,1)$: $9$ e $5$, al secondo.
+@ **The squared distances.** $(2,3)$: $5$ and $9$, to the first. $(3,2)$: $5$ and $5$, on the border. $(4,1)$: $9$ and $5$, to the second.
+---
+**Il confine.** $2(4,2)\cdot x=34-2$, cioè $2x+y=8$.
+@ **The border.** $2(4,2)\cdot x=34-2$, that is $2x+y=8$.
+:::
+::: esercizio Senza passare dal centro ¦ Without going through the centre [medio]
+Mostra che l'inerzia di un gruppo di $m$ punti è $\tfrac1m\sum_{i<j}\lVert x_i-x_j\rVert^2$. Verificalo su $\{2,4,9\}$. A che cosa serve?
+@ Show that the inertia of a group of $m$ points is $\tfrac1m\sum_{i<j}\lVert x_i-x_j\rVert^2$. Check it on $\{2,4,9\}$. What is it useful for?
+>>> soluzione
+**Il conto.** $\sum_{i,j}\lVert x_i-x_j\rVert^2=2m\sum_i\lVert x_i-\bar x\rVert^2$, perché sviluppando intorno a $\bar x$ i doppi prodotti si annullano. Le coppie ordinate sono il doppio di quelle con $i<j$.
+@ **The calculation.** $\sum_{i,j}\lVert x_i-x_j\rVert^2=2m\sum_i\lVert x_i-\bar x\rVert^2$, because expanding around $\bar x$ the cross terms vanish. The ordered pairs are twice those with $i<j$.
+---
+**La verifica.** $\tfrac{4+49+25}3=26$.
+@ **The check.** $\tfrac{4+49+25}3=26$.
+---
+**L'uso.** Bastano le distanze fra i dati: si può raggruppare con un kernel, senza coordinate.
+@ **The use.** The distances between the data are enough: we can cluster with a kernel, without coordinates.
+:::
+::: esercizio Quante divisioni ¦ How many divisions [medio]
+In quanti modi $n$ punti si dividono in due gruppi non vuoti? Quanti sono per $n=10$ e per $n=40$? A un miliardo di prove al secondo, quanto tempo serve nel secondo caso?
+@ In how many ways can $n$ points be divided into two non-empty groups? How many are there for $n=10$ and for $n=40$? At a billion trials per second, how long does the second case take?
+>>> soluzione
+**Il conto.** Ogni punto sceglie un lato, i due lati si possono scambiare, il lato vuoto si toglie: $2^{n-1}-1$.
+@ **The count.** Every point chooses a side, the two sides can be swapped, the empty side is removed: $2^{n-1}-1$.
+---
+**I numeri.** $511$; $2^{39}-1\approx5{,}5\cdot10^{11}$, circa nove minuti. Con $n=70$ servirebbero quasi ventimila anni.
+@ **The numbers.** $511$; $2^{39}-1\approx5.5\cdot10^{11}$, about nine minutes. With $n=70$ it would take almost twenty thousand years.
+:::
+::: esercizio Su una retta basta una soglia ¦ On a line a threshold is enough [avanzato]
+I dati sono numeri. Mostra che la divisione migliore in due gruppi è sempre «quelli sotto una soglia, quelli sopra». Quante prove bastano? Trova la divisione migliore di $1,2,3,8,20$.
+@ The data are numbers. Show that the best division into two groups is always “those below a threshold, those above”. How many trials are enough? Find the best division of $1,2,3,8,20$.
+>>> soluzione
+**Il motivo.** Nella divisione migliore ogni punto sta con il centro più vicino, altrimenti spostandolo l'inerzia calerebbe. Con due centri su una retta il confine è il loro punto medio.
+@ **The reason.** In the best division every point is with the nearest centre, otherwise moving it the inertia would fall. With two centres on a line the border is their midpoint.
+---
+**Le prove.** Ordinati i dati, ci sono $n-1$ soglie.
+@ **The trials.** With the data sorted, there are $n-1$ thresholds.
+---
+**L'esempio.** $\{1,2,3,8\}\,|\,\{20\}$: centro $3{,}5$, inerzia $6{,}25+2{,}25+0{,}25+20{,}25=29$. $\{1,2,3\}\,|\,\{8,20\}$: $2+72=74$. Vince la prima, con il $20$ da solo.
+@ **The example.** $\{1,2,3,8\}\,|\,\{20\}$: centre $3.5$, inertia $6.25+2.25+0.25+20.25=29$. $\{1,2,3\}\,|\,\{8,20\}$: $2+72=74$. The first wins, with $20$ alone.
+:::
+
+# domande
+::: domanda Una prova truccata ¦ A rigged test
+Dividi i clienti in due gruppi con le $k$ medie sulla spesa, poi con un test chiedi se la spesa media differisce fra i gruppi. Il test dice di sì, con probabilità $10^{-30}$. Che cosa hai imparato?
+@ You divide the customers into two groups with $k$-means on their spending, then with a test ask whether the mean spending differs between the groups. The test says yes, with probability $10^{-30}$. What have you learned?
+(x) Nulla: i gruppi sono stati scelti perché la spesa differisse. | Si controlla con una misura che il raggruppamento non ha usato.
+@ Nothing: the groups were chosen so that spending would differ. | We check with a measurement the clustering has not used.
+( ) Che i due gruppi esistono davvero. | Succederebbe anche dividendo in due una nuvola qualunque.
+@ That the two groups really exist. | It would happen by dividing any cloud in two.
+( ) Che servono più gruppi. | La prova tace anche su questo.
+@ That more groups are needed. | The test is silent on this too.
+:::
+::: domanda Due mezzelune ¦ Two crescents
+Due gruppi hanno la forma di due mezzelune incastrate. Che cosa fanno le $2$ medie?
+@ Two groups have the shape of two interlocking crescents. What do $2$-means do?
+( ) Le separano: sono due gruppi evidenti. | Per l'occhio. Il metodo conosce soltanto la distanza da due centri.
+@ They separate them: they are two obvious groups. | For the eye. The method knows only the distance from two centres.
+(x) Tagliano la figura con una retta, mescolando le due forme. | I confini sono sempre dritti e le regioni convesse.
+@ They cut the figure with a line, mixing the two shapes. | The borders are always straight and the regions convex.
+( ) Restituiscono un gruppo solo. | Con $k=2$ ne restituiscono due.
+@ They return a single group. | With $k=2$ they return two.
+:::
+::: domanda Il centro impossibile ¦ The impossible centre
+Raggruppando famiglie, un centro ha $1{,}7$ figli. C'è un errore?
+@ Clustering families, a centre has $1.7$ children. Is there an error?
+(x) No: il centro è una media, e riassume il gruppo senza farne parte. | Se serve un caso vero si sceglie il membro più centrale.
+@ No: the centre is a mean, and summarises the group without belonging to it. | If we need a real case we choose the most central member.
+( ) Sì, va arrotondato a ogni passo. | Così si perderebbe la garanzia che l'inerzia cali.
+@ Yes, it must be rounded at every step. | That way we would lose the guarantee that the inertia falls.
+( ) Sì, i figli sono numeri interi. | I dati sono interi, le loro medie possono non esserlo.
+@ Yes, children are whole numbers. | The data are whole, their means may not be.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Raggruppare è cercare una struttura quando le risposte mancano.
+@ Clustering is looking for a structure when the answers are missing.
+- Le $k$ medie rendono minima la somma dei quadrati delle distanze dal proprio centro.
+@ $k$-means minimises the sum of the squared distances from one's own centre.
+- Presuppongono gruppi rotondi, confini dritti, misure sulla stessa scala.
+@ It assumes round groups, straight borders, measurements on the same scale.
+- Restituiscono sempre $k$ gruppi: che esistano va mostrato con altre prove.
+@ It always returns $k$ groups: that they exist must be shown by other evidence.
+:::
+**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
+@ **Before this lesson**: [A border between two species](unit:classificazione-1); [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**Dopo questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
+@ **After this lesson**: [Two moves that repeat](unit:raggruppamento-2).
+**Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 12; C. Kouveliotou e altri, «Identification of Two Classes of Gamma-Ray Bursts», *Astrophysical Journal Letters*, 1993.
+@ **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 12; C. Kouveliotou and others, “Identification of Two Classes of Gamma-Ray Bursts”, *Astrophysical Journal Letters*, 1993.

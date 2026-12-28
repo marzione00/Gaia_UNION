@@ -1,0 +1,306 @@
+unit: apprendimento-per-rinforzo-1
+titolo: Imparare dalle conseguenze ¦ Learning from consequences
+sottotitolo: Provare, vincere, perdere, e decidere quando smettere di provare ¦ Trying, winning, losing, and deciding when to stop trying
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Il ristorante di sempre ¦ The usual restaurant
+In una città nuova hai mangiato bene al primo ristorante. Domani torni lì, o ne provi un altro? Se torni sempre, forse ti perdi il migliore della città, che sta dietro l'angolo. Se provi sempre, quando mangerai finalmente bene? Hai cento sere davanti a te.
+@ In a new city you ate well at the first restaurant. Tomorrow do you go back there, or try another? If you always go back, you may miss the best in the city, which is round the corner. If you always try, when will you finally eat well? You have a hundred evenings ahead.
+:::
+Nessuno ti dà la risposta giusta, come farebbe un'etichetta. Ricevi soltanto una **conseguenza**, e solo per la scelta che hai fatto: di tutte le altre non sai nulla. È un modo di imparare diverso da quelli visti finora, e somiglia a quello degli animali.
+@ Nobody gives you the right answer, as a label would. You receive only a **consequence**, and only for the choice you made: of all the others you know nothing. It is a way of learning different from those seen so far, and it resembles that of animals.
+
+# idea
+::: idea Le leve nella sala buia ¦ The levers in the dark room
+In una sala ci sono tre leve. Ognuna, quando la tiri, dà una moneta con una sua probabilità, scritta sul retro dove nessuno può leggerla. Hai un numero limitato di tiri. Ogni tiro fa due cose insieme: ti **paga**, forse, e ti **insegna** qualcosa su quella leva. Le due cose tirano in versi opposti. La leva che paga di più, per quanto ne sai, insegna poco; quella che insegna di più è spesso quella di cui sai poco.
+@ In a room there are three levers. Each, when you pull it, gives a coin with a probability of its own, written on the back where nobody can read it. You have a limited number of pulls. Every pull does two things at once: it **pays** you, perhaps, and it **teaches** you something about that lever. The two things pull in opposite directions. The lever that pays most, as far as you know, teaches little; the one that teaches most is often the one you know little about.
+:::
+**Sfruttare** ciò che si sa, oppure **esplorare**: ogni agente che impara dalle conseguenze deve dosare le due cose.
+@ **Exploiting** what is known, or **exploring**: every agent that learns from consequences must dose the two.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le leve restano uguali nel tempo. Un ristorante cambia cuoco, e allora smettere di esplorare è un errore per sempre.
+@ The levers stay the same over time. A restaurant changes its cook, and then ceasing to explore is an error for ever.
+- Tirare una leva lascia la sala com'era. Nella vita una scelta cambia le possibilità seguenti: è l'argomento della prossima lezione.
+@ Pulling a lever leaves the room as it was. In life a choice changes the possibilities that follow: it is the subject of the next lesson.
+
+# esperimento
+::: previsione Sempre la migliore finora ¦ Always the best so far
+Tre leve pagano con probabilità $0{,}3$, $0{,}5$ e $0{,}6$. Una persona prova ognuna una volta, e poi tira sempre quella con la media più alta fino a quel momento. In quante partite su cento, dopo $500$ tiri, sta ancora tirando una leva peggiore?
+@ Three levers pay with probability $0.3$, $0.5$ and $0.6$. A person tries each once, and then always pulls the one with the highest mean so far. In how many games out of a hundred, after $500$ pulls, are they still pulling a worse lever?
+( ) Quasi nessuna: con $500$ tiri le medie sono precise.
+@ Hardly any: with $500$ pulls the means are precise.
+( ) Circa dieci.
+@ About ten.
+(x) Circa quaranta.
+@ About forty.
+( ) Tutte.
+@ All of them.
+>>> esito
+Su mille partite, il $40\%$. Se la leva migliore comincia male, la sua media resta bassa e nessuno la tira più: il dato che la smentirebbe non arriverà mai. Le medie precise sono soltanto quelle delle leve tirate.
+@ Out of a thousand games, $40\%$. If the best lever starts badly, its mean stays low and nobody pulls it any more: the datum that would prove it wrong will never arrive. The precise means are only those of the levers pulled.
+:::
+::: laboratorio agenti
+{"vista":"leve","strategia":"mano","leve":[0.35,0.6,0.5,0.2]}
+---
+Gioca tu con quattro leve nuove. Dopo quaranta tiri scegli la migliore, poi scopri le probabilità vere. Quanti premi hai perso per imparare?
+@ Play yourself with four new levers. After forty pulls choose the best, then uncover the true probabilities. How many prizes did you lose to learn?
+:::
+::: laboratorio agenti
+{"vista":"leve","scelte":[{"nome":"⟦ogni tanto a caso¦at random now and then⟧","strategia":"epsilon","giro":0},{"nome":"⟦sempre la migliore finora¦always the best so far⟧","strategia":"avida","giro":0},{"nome":"⟦chi può sorprendere¦whoever may surprise⟧","strategia":"ottimista","giro":0},{"nome":"⟦a sorte secondo le credenze¦drawn from the beliefs⟧","strategia":"credenza","giro":0}]}
+---
+Confronta quattro strategie sulle stesse leve. Guarda soprattutto la forma delle curve: quali continuano a salire dritte, e quali si piegano?
+@ Compare four strategies on the same levers. Look above all at the shape of the curves: which keep rising straight, and which bend?
+:::
+Dopo $500$ tiri, in media, la prima strategia ha perso $18{,}7$ premi, la seconda $38{,}7$, la terza $29{,}4$, l'ultima $13{,}8$.
+@ After $500$ pulls, on average, the first strategy has lost $18.7$ prizes, the second $38.7$, the third $29.4$, the last $13.8$.
+
+# formalismo
+::: lettura Agente e ambiente ¦ Agent and environment
+{{fig:girodellagente}}
+---
+A ogni passo l'agente fa una mossa e l'ambiente risponde. L'obiettivo è la somma dei premi nel tempo.
+@ At every step the agent makes a move and the environment answers. The goal is the sum of the rewards over time.
+$$\parte{s}{s_t}\;\to\;\parte{a}{a_t}\;\to\;\parte{r}{r_t},\;\parte{s}{s_{t+1}}$$
+[a] ⟦mossa¦action⟧ : l'unica cosa che l'agente decide
+@ the only thing the agent decides
+[r] ⟦premio¦reward⟧ : un numero, anche negativo; dice quanto è andata bene, e tace su che cosa si sarebbe dovuto fare
+@ a number, possibly negative; it says how well it went, and is silent about what should have been done
+[s] ⟦stato¦state⟧ : ciò che l'agente vede dell'ambiente; con le leve è sempre lo stesso
+@ what the agent sees of the environment; with the levers it is always the same
+:::
+**Le medie, un tiro alla volta.** Se $Q_n$ è la media dei primi $n$ premi di una leva, il premio seguente la corregge così:
+@ **The means, one pull at a time.** If $Q_n$ is the mean of the first $n$ rewards of a lever, the next reward corrects it like this:
+= $$Q_{n+1}=Q_n+\frac1{n+1}\,\big(r_{n+1}-Q_n\big).$$
+Stima nuova uguale stima vecchia più un passo per la **sorpresa**. È la forma di quasi ogni regola di questo settore.
+@ New estimate equals old estimate plus a step times the **surprise**. It is the form of almost every rule in this field.
+**Il rimpianto** misura quanto si è perso, in attesa, rispetto a chi avesse conosciuto dall'inizio la leva migliore, di valore $\mu^*$:
+@ **Regret** measures how much has been lost, in expectation, compared with someone who had known from the start the best lever, of value $\mu^*$:
+= $$R_T=\sum_{t=1}^T\big(\mu^*-\mu_{a_t}\big).$$
+**Quattro strategie.**
+@ **Four strategies.**
+- **Sempre la migliore finora.** Semplice, e può restare bloccata per sempre.
+@ **Always the best so far.** Simple, and it may get stuck for ever.
+- **Ogni tanto a caso.** Con probabilità $\varepsilon$ si sceglie a sorte, altrimenti la migliore finora.
+@ **At random now and then.** With probability $\varepsilon$ we choose by lot, otherwise the best so far.
+- **Chi può sorprendere.** Si sceglie la leva con il valore **plausibile** più alto: media più un margine che cala con i tiri, $Q_a+\sqrt{\tfrac{2\ln t}{n_a}}$.
+@ **Whoever may surprise.** We choose the lever with the highest **plausible** value: mean plus a margin that shrinks with the pulls, $Q_a+\sqrt{\tfrac{2\ln t}{n_a}}$.
+- **A sorte secondo le credenze.** Per ogni leva si tiene una distribuzione dei valori possibili, con la regola di Bayes. Si estrae un valore da ciascuna e si tira la leva che ha estratto il più alto.
+@ **Drawn from the beliefs.** For each lever we keep a distribution of the possible values, with Bayes' rule. We draw a value from each and pull the lever that drew the highest.
+::: legge Quanto costa imparare ¦ What learning costs
+Con una quota fissa di mosse a caso il rimpianto cresce in proporzione al tempo. Le due strategie che guardano l'incertezza hanno un rimpianto che cresce come $\ln T$, e nessuna strategia sempre affidabile può fare molto meglio di così.
+@ With a fixed share of random moves regret grows in proportion to time. The two strategies that look at uncertainty have a regret that grows like $\ln T$, and no always reliable strategy can do much better than that.
+:::
+Sulle prime centinaia di tiri le costanti contano più della forma: qui la strategia del margine perde più di quella a caso. Il suo vantaggio arriva con il tempo.
+@ Over the first few hundred pulls the constants count more than the form: here the margin strategy loses more than the random one. Its advantage comes with time.
+::: approfondimento Una prova clinica che cambia strada ¦ A clinical trial that changes course
+L'ultima strategia è la più antica: la propose William Thompson nel $1933$ pensando ai malati. In una prova con due cure si assegna di solito metà dei pazienti a ciascuna fino alla fine. Se a metà strada una cura sembra migliore, continuare a dare l'altra a metà dei malati ha un costo umano. Estraendo secondo le credenze, sempre più pazienti ricevono la cura che si sta rivelando migliore. Il metodo rimase quasi ignorato per settant'anni. Oggi si usa nelle prove cliniche adattive, e molto di più nella scelta dei titoli e delle immagini che i siti mostrano.
+@ The last strategy is the oldest: William Thompson proposed it in $1933$ thinking of patients. In a trial with two treatments usually half the patients are assigned to each until the end. If halfway through one treatment seems better, continuing to give the other to half the patients has a human cost. By drawing from the beliefs, more and more patients receive the treatment that is proving better. The method remained almost ignored for seventy years. Today it is used in adaptive clinical trials, and much more in the choice of the headlines and images that sites display.
+:::
+
+# dimostrazione
+**La media corretta.** $Q_{n+1}=\tfrac{nQ_n+r_{n+1}}{n+1}=\tfrac{(n+1)Q_n+r_{n+1}-Q_n}{n+1}$, che è la formula. Basta ricordare due numeri per leva. $\square$
+@ **The corrected mean.** $Q_{n+1}=\tfrac{nQ_n+r_{n+1}}{n+1}=\tfrac{(n+1)Q_n+r_{n+1}-Q_n}{n+1}$, which is the formula. It is enough to remember two numbers per lever. $\square$
+**A caso una volta su dieci.** Con $K$ leve, anche quando la migliore è ormai nota, a ogni tiro si perde in media $\varepsilon\cdot\tfrac1K\sum_a(\mu^*-\mu_a)$. È una quantità fissa: il rimpianto cresce almeno come $T$ volte quel numero. $\square$
+@ **At random one time in ten.** With $K$ levers, even when the best is by now known, at every pull we lose on average $\varepsilon\cdot\tfrac1K\sum_a(\mu^*-\mu_a)$. It is a fixed quantity: regret grows at least like $T$ times that number. $\square$
+**Restare bloccati.** Con due leve, di valori $\mu_1>\mu_2>0$, la strategia della migliore finora prova ognuna una volta. Con probabilità $(1-\mu_1)\mu_2$ la prima dà zero e la seconda un premio. Da lì la media della prima è $0$, quella della seconda resta positiva per sempre, e la prima viene abbandonata. Una probabilità fissa di perdere $\mu_1-\mu_2$ a ogni tiro dà un rimpianto proporzionale a $T$. $\square$
+@ **Getting stuck.** With two levers, of values $\mu_1>\mu_2>0$, the best-so-far strategy tries each once. With probability $(1-\mu_1)\mu_2$ the first gives zero and the second a reward. From there the mean of the first is $0$, that of the second stays positive for ever, and the first is abandoned. A fixed probability of losing $\mu_1-\mu_2$ at every pull gives a regret proportional to $T$. $\square$
+**Da dove viene il margine.** Per premi fra $0$ e $1$ la disuguaglianza di Hoeffding dice che la media di $n$ tiri sta sotto il valore vero di più di $u$ con probabilità al massimo $e^{-2nu^2}$. Con $u=\sqrt{\tfrac{2\ln t}n}$ si ottiene $e^{-4\ln t}=t^{-4}$. Il valore vero supera quindi il limite plausibile soltanto in casi rarissimi. Se si tira una leva peggiore è perché il suo margine è ancora largo, e per restringerlo sotto la differenza $\Delta$ bastano $\tfrac{8\ln t}{\Delta^2}$ tiri. $\square$
+@ **Where the margin comes from.** For rewards between $0$ and $1$ Hoeffding's inequality says that the mean of $n$ pulls lies below the true value by more than $u$ with probability at most $e^{-2nu^2}$. With $u=\sqrt{\tfrac{2\ln t}n}$ we get $e^{-4\ln t}=t^{-4}$. So the true value exceeds the plausible limit only in very rare cases. If we pull a worse lever it is because its margin is still wide, and to narrow it below the difference $\Delta$ it takes only $\tfrac{8\ln t}{\Delta^2}$ pulls. $\square$
+
+# esempi
+::: esempio Aggiornare una media ¦ Updating a mean
+Una leva ha dato in media $0{,}40$ in $9$ tiri. Il decimo dà $1$. Quanto vale la media nuova? E se si usasse un passo fisso di $0{,}1$, dopo un milione di tiri?
+@ A lever has given $0.40$ on average in $9$ pulls. The tenth gives $1$. What is the new mean? And if we used a fixed step of $0.1$, after a million pulls?
+**La media.** $0{,}40+\tfrac1{10}(1-0{,}40)=0{,}46$.
+@ **The mean.** $0.40+\tfrac1{10}(1-0.40)=0.46$.
+**Il passo fisso** dà lo stesso $0{,}46$ anche dopo un milione di tiri: dimentica il passato lontano, e segue le leve che cambiano.
+@ **The fixed step** gives the same $0.46$ even after a million pulls: it forgets the distant past, and follows levers that change.
+**La lettura.** Se il mondo è fermo conviene la media, se si muove conviene dimenticare.
+@ **The reading.** If the world stands still the mean pays off, if it moves it pays to forget.
+:::
+::: esempio Chi può sorprendere ¦ Who may surprise
+Dopo $100$ tiri la leva A ha media $0{,}60$ in $80$ tiri, la leva B $0{,}45$ in $20$. Quale si tira con il margine $\sqrt{\tfrac{2\ln t}{n}}$?
+@ After $100$ pulls lever A has mean $0.60$ in $80$ pulls, lever B $0.45$ in $20$. Which is pulled with the margin $\sqrt{\tfrac{2\ln t}{n}}$?
+**I margini.** $2\ln100=9{,}21$. Per A $\sqrt{\tfrac{9{,}21}{80}}\approx 0{,}34$, per B $\sqrt{\tfrac{9{,}21}{20}}\approx 0{,}68$.
+@ **The margins.** $2\ln100=9.21$. For A $\sqrt{\tfrac{9.21}{80}}\approx 0.34$, for B $\sqrt{\tfrac{9.21}{20}}\approx 0.68$.
+**I limiti plausibili.** $0{,}94$ e $1{,}13$: si tira B.
+@ **The plausible limits.** $0.94$ and $1.13$: B is pulled.
+**La lettura.** B ha la media più bassa e viene scelta perché se ne sa poco. Se delude ancora, il margine si stringe e non verrà più scelta tanto spesso.
+@ **The reading.** B has the lower mean and is chosen because little is known about it. If it disappoints again, the margin narrows and it will no longer be chosen so often.
+:::
+::: esempio Il prezzo del caso ¦ The price of chance
+Con le leve $0{,}3$, $0{,}5$, $0{,}6$ e $\varepsilon=0{,}1$, quanto si perde a ogni tiro anche dopo aver capito tutto? E in $10\,000$ tiri?
+@ With levers $0.3$, $0.5$, $0.6$ and $\varepsilon=0.1$, how much is lost at every pull even after having understood everything? And in $10\,000$ pulls?
+**La perdita media di una mossa a caso.** $\tfrac{0{,}3+0{,}1+0}3\approx 0{,}133$.
+@ **The mean loss of a random move.** $\tfrac{0.3+0.1+0}3\approx 0.133$.
+**Per tiro.** $0{,}1\cdot0{,}133=0{,}0133$; in diecimila tiri $133$ premi.
+@ **Per pull.** $0.1\cdot0.133=0.0133$; in ten thousand pulls $133$ prizes.
+**La lettura.** Una dose che cala nel tempo costa molto meno: si esplora da giovani.
+@ **The reading.** A dose that falls over time costs much less: we explore when young.
+:::
+```python Tre strategie, mille tiri ¦ Three strategies, a thousand pulls
+from math import log, sqrt
+from random import Random
+
+⟦leve¦levers⟧ = [0.3, 0.5, 0.6]
+
+def ⟦gioca¦play⟧(⟦scegli¦choose⟧, ⟦seme¦seed⟧, T=1000):
+    r = Random(⟦seme¦seed⟧)
+    n, s, ⟦perso¦lost⟧ = [0] * 3, [0] * 3, 0
+    for t in range(1, T + 1):
+        a = ⟦scegli¦choose⟧(n, s, t, r)
+        n[a] += 1
+        s[a] += r.random() < ⟦leve¦levers⟧[a]
+        ⟦perso¦lost⟧ += max(⟦leve¦levers⟧) - ⟦leve¦levers⟧[a]
+    return ⟦perso¦lost⟧
+
+def ⟦migliore¦best⟧(v, r):
+    return max(range(3), key=lambda a: (v[a], r.random()))
+
+def ⟦finora¦greedy⟧(n, s, t, r):
+    return ⟦migliore¦best⟧([s[a] / n[a] if n[a] else 9 for a in range(3)], r)
+
+def ⟦a_caso¦random_now⟧(n, s, t, r):
+    return r.randrange(3) if r.random() < 0.1 else ⟦finora¦greedy⟧(n, s, t, r)
+
+def ⟦credenze¦beliefs⟧(n, s, t, r):
+    return ⟦migliore¦best⟧([r.betavariate(1 + s[a], 1 + n[a] - s[a]) for a in range(3)], r)
+
+for f in (⟦finora¦greedy⟧, ⟦a_caso¦random_now⟧, ⟦credenze¦beliefs⟧):
+    v = sorted(⟦gioca¦play⟧(f, k) for k in range(200))
+    print(f"{f.__name__:10} {sum(v) / 200:6.1f} {v[100]:6.1f} {v[190]:6.1f}")
+>>> uscita
+⟦finora       57.7    1.5  299.5¦greedy       57.7    1.5  299.5⟧
+⟦a_caso       26.9   16.8   99.8¦random_now   26.9   16.8   99.8⟧
+⟦credenze     18.0   14.9   40.0¦beliefs      18.0   14.9   40.0⟧
+```
+Per ogni strategia: rimpianto medio, mediano, e quello superato una volta su venti. La prima ha una mediana buona e una coda pessima: spesso va benissimo, e quando si blocca perde cento premi o più.
+@ For every strategy: mean regret, median, and the one exceeded one time in twenty. The first has a good median and a terrible tail: often it does very well, and when it gets stuck it loses a hundred prizes or more.
+
+# errori
+::: errore Giudicare una scelta dal risultato di una volta ¦ Judging a choice by a single result
+Tirare la leva migliore può dare zero, e tirare la peggiore un premio. Con premi incerti una buona decisione può andare male: si giudica la strategia su molte partite.
+@ Pulling the best lever may give zero, and pulling the worst a prize. With uncertain rewards a good decision may turn out badly: we judge the strategy over many games.
+:::
+::: errore Credere ai numeri di ciò che si prova poco ¦ Trusting the numbers of what is little tried
+Una media di $0{,}2$ su cinque tiri dice pochissimo. Confrontarla con una media di $0{,}5$ su cinquecento, come se valessero uguale, è il modo in cui si resta bloccati.
+@ A mean of $0.2$ over five pulls says very little. Comparing it with a mean of $0.5$ over five hundred, as if they were worth the same, is how we get stuck.
+:::
+::: errore Sperimentare su persone senza dirlo ¦ Experimenting on people without saying so
+Scegliere quale titolo mostrare è innocuo. Scegliere quale prezzo, quale notizia o quale cura dare a una persona per vedere che cosa succede è un esperimento su di lei: servono regole, consenso, e un limite a ciò che si può provare.
+@ Choosing which headline to show is harmless. Choosing which price, which news or which treatment to give a person to see what happens is an experiment on them: rules, consent, and a limit to what can be tried are needed.
+:::
+
+# esercizi
+::: esercizio Conti di leve ¦ Lever sums [base]
+In dieci tiri hai avuto: leva A, premi $1,0,1$; leva B, premi $0,0,1,1,0$; leva C, premi $1,1$. Quali sono le medie? Quale sceglie la strategia della migliore finora? Se i valori veri sono $0{,}4$, $0{,}7$, $0{,}5$, quanto rimpianto hai accumulato?
+@ In ten pulls you got: lever A, rewards $1,0,1$; lever B, rewards $0,0,1,1,0$; lever C, rewards $1,1$. What are the means? Which does the best-so-far strategy choose? If the true values are $0.4$, $0.7$, $0.5$, how much regret have you accumulated?
+>>> soluzione
+**Le medie.** $\tfrac23$, $\tfrac25$, $1$. Si sceglie C.
+@ **The means.** $\tfrac23$, $\tfrac25$, $1$. C is chosen.
+---
+**Il rimpianto.** $3\cdot0{,}3+5\cdot0+2\cdot0{,}2=1{,}3$: i premi ottenuti non c'entrano, contano le leve scelte.
+@ **The regret.** $3\cdot0.3+5\cdot0+2\cdot0.2=1.3$: the prizes obtained do not matter, the levers chosen do.
+:::
+::: esercizio Una mossa a caso ¦ A random move [base]
+Con quattro leve e $\varepsilon=0{,}2$, con quale probabilità si tira la leva che sembra migliore? E ognuna delle altre?
+@ With four levers and $\varepsilon=0.2$, with what probability is the lever that seems best pulled? And each of the others?
+>>> soluzione
+**La migliore.** $0{,}8+\tfrac{0{,}2}4=0{,}85$. **Le altre.** $0{,}05$ ciascuna.
+@ **The best.** $0.8+\tfrac{0.2}4=0.85$. **The others.** $0.05$ each.
+---
+**Controllo.** $0{,}85+3\cdot0{,}05=1$.
+@ **Check.** $0.85+3\cdot0.05=1$.
+:::
+::: esercizio Quando conviene provare ¦ When trying pays off [medio]
+Conosci una leva sicura che paga $0{,}6$. Una seconda, mai provata, vale $0{,}9$ con probabilità $0{,}3$ e $0{,}2$ con probabilità $0{,}7$; un solo tiro basta a sapere quale. Con $N$ tiri a disposizione, da quale $N$ conviene provarla?
+@ You know a safe lever that pays $0.6$. A second one, never tried, is worth $0.9$ with probability $0.3$ and $0.2$ with probability $0.7$; a single pull is enough to know which. With $N$ pulls available, from which $N$ does it pay to try it?
+>>> soluzione
+**Senza provare.** $0{,}6N$.
+@ **Without trying.** $0.6N$.
+---
+**Provando.** Il primo tiro vale $0{,}3\cdot0{,}9+0{,}7\cdot0{,}2=0{,}41$. Poi si sceglie: $(N-1)(0{,}3\cdot0{,}9+0{,}7\cdot0{,}6)=0{,}69(N-1)$.
+@ **Trying.** The first pull is worth $0.3\cdot0.9+0.7\cdot0.2=0.41$. Then we choose: $(N-1)(0.3\cdot0.9+0.7\cdot0.6)=0.69(N-1)$.
+---
+**Il confronto.** $0{,}41+0{,}69(N-1)>0{,}6N$ dà $0{,}09N>0{,}28$, cioè $N\ge4$. Con poco tempo davanti si sfrutta, con molto si esplora.
+@ **The comparison.** $0.41+0.69(N-1)>0.6N$ gives $0.09N>0.28$, that is $N\ge4$. With little time ahead we exploit, with much we explore.
+:::
+::: esercizio Credenze che si stringono ¦ Beliefs that narrow [medio]
+Le credenze su una leva sono una distribuzione $\text{Beta}(1+s,1+f)$, con $s$ successi e $f$ insuccessi. Trova media e deviazione per $s=3,f=1$ e per $s=30,f=10$. Quale delle due leve estrarrà più spesso un valore sopra $0{,}8$?
+@ The beliefs about a lever are a $\text{Beta}(1+s,1+f)$ distribution, with $s$ successes and $f$ failures. Find mean and deviation for $s=3,f=1$ and for $s=30,f=10$. Which of the two levers will more often draw a value above $0.8$?
+>>> soluzione
+**Le medie.** $\tfrac46\approx 0{,}667$ e $\tfrac{31}{42}\approx 0{,}738$.
+@ **The means.** $\tfrac46\approx 0.667$ and $\tfrac{31}{42}\approx 0.738$.
+---
+**Le deviazioni.** $\sqrt{\tfrac{4\cdot2}{36\cdot7}}\approx 0{,}178$ e $\sqrt{\tfrac{31\cdot11}{42^2\cdot43}}\approx 0{,}067$.
+@ **The deviations.** $\sqrt{\tfrac{4\cdot2}{36\cdot7}}\approx 0.178$ and $\sqrt{\tfrac{31\cdot11}{42^2\cdot43}}\approx 0.067$.
+---
+**Sopra $0{,}8$.** Per la prima $0{,}8$ sta a $0{,}75$ deviazioni, per la seconda a $0{,}93$: la prima lo supera un po' più spesso, pur avendo una media più bassa. È l'incertezza che la fa provare.
+@ **Above $0.8$.** For the first $0.8$ lies at $0.75$ deviations, for the second at $0.93$: the first exceeds it slightly more often, even with a lower mean. It is uncertainty that gets it tried.
+:::
+::: esercizio Prima esplorare, poi decidere ¦ First explore, then decide [avanzato]
+Due leve hanno valori che differiscono di $\Delta$. Provi ognuna $m$ volte, poi tiri sempre quella con la media più alta fino a $T$. Usando che si sceglie la sbagliata con probabilità al massimo $e^{-m\Delta^2}$, scrivi un limite per il rimpianto e trova l'$m$ che lo rende minimo. Che cosa serve sapere in anticipo?
+@ Two levers have values that differ by $\Delta$. You try each $m$ times, then always pull the one with the highest mean up to $T$. Using that the wrong one is chosen with probability at most $e^{-m\Delta^2}$, write a bound for the regret and find the $m$ that makes it smallest. What do we need to know in advance?
+>>> soluzione
+**Il limite.** $R\le m\Delta+T\Delta\,e^{-m\Delta^2}$: il prezzo di provare più quello di sbagliare.
+@ **The bound.** $R\le m\Delta+T\Delta\,e^{-m\Delta^2}$: the price of trying plus that of being wrong.
+---
+**Il minimo.** Derivando in $m$: $\Delta-T\Delta^3e^{-m\Delta^2}=0$, quindi $m=\tfrac{\ln(T\Delta^2)}{\Delta^2}$ e $R\approx\tfrac{\ln(T\Delta^2)+1}\Delta$.
+@ **The minimum.** Differentiating in $m$: $\Delta-T\Delta^3e^{-m\Delta^2}=0$, so $m=\tfrac{\ln(T\Delta^2)}{\Delta^2}$ and $R\approx\tfrac{\ln(T\Delta^2)+1}\Delta$.
+---
+**In anticipo** servono $T$ e $\Delta$, che di solito sono ignoti: è il difetto di questo piano. Le strategie basate sull'incertezza ottengono lo stesso logaritmo senza saperli.
+@ **In advance** we need $T$ and $\Delta$, which are usually unknown: it is the defect of this plan. The strategies based on uncertainty obtain the same logarithm without knowing them.
+:::
+
+# domande
+::: domanda Che cosa manca, rispetto alle etichette ¦ What is missing, compared with labels
+In che cosa una conseguenza dà meno informazione di un'etichetta?
+@ In what way does a consequence give less information than a label?
+(x) Riguarda solo la mossa fatta. | Un'etichetta dice qual era la risposta giusta; un premio dice quanto è valsa quella data.
+@ It concerns only the move made. | A label says which the right answer was; a reward says how much the one given was worth.
+( ) Arriva in ritardo. | Con le leve arriva subito, e il problema resta.
+@ It arrives late. | With the levers it arrives at once, and the problem remains.
+( ) È sempre rumorosa. | Può essere esatta; anche le etichette possono essere sbagliate.
+@ It is always noisy. | It may be exact; labels too may be wrong.
+:::
+::: domanda Più tempo davanti ¦ More time ahead
+Come cambia la quantità di esplorazione conveniente se il numero dei tiri raddoppia?
+@ How does the worthwhile amount of exploration change if the number of pulls doubles?
+( ) Raddoppia. | Dopo un po' si sa abbastanza, e continuare allo stesso ritmo è uno spreco.
+@ It doubles. | After a while we know enough, and going on at the same rate is a waste.
+(x) Cresce, molto meno del doppio. | Le strategie buone esplorano in proporzione al logaritmo del tempo.
+@ It grows, much less than twofold. | Good strategies explore in proportion to the logarithm of time.
+( ) Resta uguale. | Una scoperta si può sfruttare più a lungo, e vale di più.
+@ It stays the same. | A discovery can be exploited for longer, and is worth more.
+:::
+::: domanda La leva abbandonata ¦ The abandoned lever
+Una leva è stata tirata due volte senza premi, e da allora mai più. La sua media è zero. Che cosa ne sai?
+@ A lever was pulled twice without prizes, and never again since. Its mean is zero. What do you know about it?
+(x) Poco: valori medi sono ancora del tutto possibili. | Le credenze dopo due insuccessi hanno media $\tfrac14$ e sono molto larghe.
+@ Little: middling values are still entirely possible. | The beliefs after two failures have mean $\tfrac14$ and are very wide.
+( ) Nulla. | Un valore altissimo è diventato meno credibile.
+@ Nothing. | A very high value has become less credible.
+( ) Che non paga. | Con valore $0{,}5$ due insuccessi capitano una volta su quattro.
+@ That it does not pay. | With value $0.5$ two failures happen one time in four.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Chi impara dalle conseguenze conosce soltanto l'esito delle mosse che ha fatto.
+@ Whoever learns from consequences knows only the outcome of the moves they made.
+- Sfruttare ed esplorare si contendono ogni tiro; chi smette troppo presto può restare bloccato per sempre.
+@ Exploiting and exploring compete for every pull; whoever stops too early may be stuck for ever.
+- Il rimpianto misura il prezzo pagato per imparare.
+@ Regret measures the price paid for learning.
+- Le strategie migliori provano ciò che è ancora incerto, sempre più di rado.
+@ The best strategies try what is still uncertain, more and more rarely.
+:::
+**Prima di questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1).
+@ **Before this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1).
+**Dopo questa lezione**: [Il valore di uno stato](unit:apprendimento-per-rinforzo-2).
+@ **After this lesson**: [The value of a state](unit:apprendimento-per-rinforzo-2).
+**Per approfondire**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 1 e 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, «Finite-time Analysis of the Multiarmed Bandit Problem», 2002.
+@ **Further reading**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapters 1 and 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, “Finite-time Analysis of the Multiarmed Bandit Problem”, 2002.

@@ -1,0 +1,20 @@
+{
+ "Filtri: che cosa accende una rete": "Filters: what lights up a network",
+ "campione numero": "sample number",
+ "Strato": "Layer",
+ "primo, 8 mappe": "first, 8 maps",
+ "secondo, 12 mappe": "second, 12 maps",
+ "terzo, 20 mappe": "third, 20 maps",
+ "cifra vera": "true digit",
+ "risposta della rete": "answer of the network",
+ "mappa che spinge di più verso la risposta": "map that pushes most towards the answer",
+ "tono più alto dello strato": "highest tone of the layer",
+ "mappe spente nel terzo strato": "maps switched off in the third layer",
+ "Tocca una mappa per spegnerla e guarda se la risposta regge.": "Tap a map to switch it off and see whether the answer holds.",
+ "Le prime mappe segnano tratti: bordi in una direzione, tratti pieni, vuoti.": "The first maps mark strokes: edges in one direction, full strokes, gaps.",
+ "Le mappe del secondo strato combinano i tratti del primo in pezzi di figura.": "The maps of the second layer combine the strokes of the first into pieces of a figure.",
+ "tacca sinistra": null,
+ "spento": null,
+ "usato": null,
+ "{0}, sicurezza {1}": "{0}, {1} sure"
+}

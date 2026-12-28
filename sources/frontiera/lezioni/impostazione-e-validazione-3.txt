@@ -1,0 +1,290 @@
+unit: impostazione-e-validazione-3
+titolo: Esami a rotazione ¦ Exams in rotation
+sottotitolo: Ogni dato impara e ogni dato giudica, a turno ¦ Every data point learns and every data point judges, in turn
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Venti misure e basta ¦ Twenty measurements and no more
+Hai venti misure, costose, e vuoi scegliere il grado di una curva. Se ne metti cinque da parte, impari da quindici e giudichi con cinque: poco per entrambe le cose. C'è un modo di usare tutte e venti per imparare e tutte e venti per giudicare?
+@ You have twenty measurements, expensive ones, and want to choose the degree of a curve. If you set five aside, you learn from fifteen and judge with five: too little for both. Is there a way to use all twenty for learning and all twenty for judging?
+:::
+C'è, purché nessuna misura faccia le due cose nello stesso momento. Si divide il gruppo in parti e si fanno tanti esami quante sono le parti: ogni volta una resta fuori e giudica le altre.
+@ There is, provided no measurement does both things at the same moment. We divide the group into parts and hold as many exams as there are parts: each time one stays out and judges the others.
+
+# idea
+::: idea Il giro degli esaminatori ¦ The round of examiners
+In una classe divisa in cinque squadre, a turno una scrive le domande e le altre quattro studiano. Dopo cinque turni ogni squadra ha studiato quattro volte ed esaminato una volta, e la media dei cinque voti usa il lavoro di tutti.
+@ In a class divided into five teams, in turn one writes the questions and the other four study. After five turns every team has studied four times and examined once, and the mean of the five marks uses everyone's work.
+:::
+Il voto riguarda la **ricetta**, cioè il metodo con le sue manopole, più che una singola curva: in cinque turni le curve sono cinque. Quando la manopola è scelta, si impara un'ultima volta da tutti i dati.
+@ The mark concerns the **recipe**, that is the method with its knobs, more than a single curve: in five turns there are five curves. Once the knob is chosen, we learn one last time from all the data.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le squadre studiano per conto proprio. Qui due turni qualunque condividono la maggior parte dei dati, e i voti si somigliano più di quanto farebbero esami separati.
+@ The teams study on their own. Here any two turns share most of the data, and the marks resemble one another more than separate exams would.
+- Una classe si divide a caso senza danni. Dati raccolti nel tempo, o presi più volte dalla stessa persona, vanno divisi con criterio.
+@ A class can be divided at random without harm. Data collected over time, or taken several times from the same person, must be divided with care.
+
+# esperimento
+::: previsione Due parti o venti ¦ Two parts or twenty
+Con venti misure puoi fare due parti da dieci oppure venti parti da una. Che cosa cambia nella stima dell'errore?
+@ With twenty measurements you can make two parts of ten or twenty parts of one. What changes in the estimate of the error?
+(x) Con due parti si impara da soli dieci dati, e l'errore stimato è di solito troppo alto.
+@ With two parts we learn from only ten data, and the estimated error is usually too high.
+( ) Con due parti la stima è più precisa, perché ogni esame ha dieci domande.
+@ With two parts the estimate is more precise, because every exam has ten questions.
+( ) Con venti parti l'errore stimato è zero.
+@ With twenty parts the estimated error is zero.
+( ) Nulla, perché in entrambi i casi ogni misura giudica una volta.
+@ Nothing, because in both cases every measurement judges once.
+>>> esito
+Ogni misura giudica sempre una volta sola. Cambia da quante si impara: dieci nel primo caso, diciannove nel secondo. Una regola imparata da dieci dati è peggiore di quella che useremo alla fine, imparata da venti.
+@ Every measurement always judges only once. What changes is how many we learn from: ten in the first case, nineteen in the second. A rule learned from ten data is worse than the one we shall use in the end, learned from twenty.
+:::
+::: laboratorio validazione
+{"vista":"pieghe","curva":"onda","n":20,"rumore":0.35,"seme":2,"k":5,"manopola":"grado","valore":3}
+---
+Cambia la parte lasciata fuori e guarda la curva spostarsi. Poi porta le parti da $5$ a $2$: che cosa succede ai gradi alti? Infine passa alla manopola del freno.
+@ Change the part left out and watch the curve shift. Then bring the parts from $5$ to $2$: what happens to the high degrees? Finally switch to the knob of the brake.
+:::
+Con cinque parti il voto migliore va al grado $4$, con $0{,}161\pm0{,}037$. Il grado $3$ ha $0{,}197$: entro l'incertezza sono pari, e il più semplice dei due basta. Su duemila dati nuovi il grado $3$ sbaglia $0{,}163$ e il $4$ sbaglia $0{,}187$. Questa volta la prudenza ha avuto ragione.
+@ With five parts the best mark goes to degree $4$, with $0.161\pm0.037$. Degree $3$ has $0.197$: within the uncertainty they are level, and the simpler of the two is enough. On two thousand new data degree $3$ errs $0.163$ and degree $4$ errs $0.187$. This time caution was right.
+
+# formalismo
+::: lettura Validazione incrociata ¦ Cross-validation
+{{fig:cinquegiri}}
+---
+Si dividono gli indici in $k$ parti $I_1,\dots,I_k$ di grandezza quasi uguale. Sia $\hat f^{(-j)}$ la regola imparata senza la parte $j$. Il voto della ricetta è
+@ We divide the indices into $k$ parts $I_1,\dots,I_k$ of almost equal size. Let $\hat f^{(-j)}$ be the rule learned without part $j$. The mark of the recipe is
+$$\mathrm{CV}=\parte{m}{\frac1k\sum_{j=1}^k}\ \parte{e}{\frac1{|I_j|}\sum_{i\in I_j}}\,L\big(y_i,\parte{f}{\hat f^{(-j)}}(x_i)\big)$$
+[f] ⟦regola del giro¦rule of the round⟧ : imparata dalle parti vuote della riga, senza guardare quella piena
+@ learned from the empty parts of the row, without looking at the filled one
+[e] ⟦voto del giro, $E_j$¦mark of the round, $E_j$⟧ : l'errore medio sulla parte lasciata fuori, che giudica una volta sola
+@ the average error on the part left out, which judges only once
+[m] ⟦media dei giri¦mean of the rounds⟧ : alla fine ogni osservazione ha giudicato, e nessuna ha giudicato una regola che la conosceva
+@ in the end every observation has judged, and none has judged a rule that knew it
+:::
+La sua incertezza si stima con $\tfrac{s_E}{\sqrt k}$, dove $s_E$ è la deviazione dei $k$ voti.
+@ Its uncertainty is estimated by $\tfrac{s_E}{\sqrt k}$, where $s_E$ is the deviation of the $k$ marks.
+Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comune, e il conto li tratta come indipendenti.
+@ That uncertainty is an indication, a slightly optimistic one: the marks use data in common, and the calculation treats them as independent.
+| Parti | Si impara da | Pregio | Prezzo |
+@ | Parts | We learn from | Advantage | Price |
+|---|---|---|---|
+| $2$ | metà dei dati | due soli adattamenti | voto pessimista |
+@ | $2$ | half the data | only two fits | pessimistic mark |
+| $5$ o $10$ | l'$80\%$ o il $90\%$ | buon compromesso, il più usato | da cinque a dieci adattamenti |
+@ | $5$ or $10$ | $80\%$ or $90\%$ | good compromise, the most used | five to ten fits |
+| $n$ | tutti meno uno | nessuna sorte nella divisione | $n$ adattamenti, salvo scorciatoie |
+@ | $n$ | all but one | no chance in the division | $n$ fits, barring shortcuts |
+::: legge Una scorciatoia per i modelli lineari ¦ A shortcut for linear models
+Con i minimi quadrati, l'errore che si farebbe sull'osservazione $i$ imparando da tutte le altre è $\tfrac{e_i}{1-h_i}$, dove $e_i$ è il residuo solito e $h_i$ la sua leva. Un adattamento solo basta per tutti gli $n$ esami.
+@ With least squares, the error we would make on observation $i$ by learning from all the others is $\tfrac{e_i}{1-h_i}$, where $e_i$ is the usual residual and $h_i$ its leverage. A single fit is enough for all $n$ exams.
+:::
+**La regola della sobrietà.** Fra i voti quasi pari si sceglie la ricetta più semplice il cui voto sta entro un'incertezza dal migliore. È un'abitudine sana più che un teorema: il minimo esatto dipende dalla sorte della divisione.
+@ **The rule of sobriety.** Among nearly equal marks we choose the simplest recipe whose mark lies within one uncertainty of the best. It is a healthy habit more than a theorem: the exact minimum depends on the luck of the division.
+**Un giro dentro l'altro.** Il voto della ricetta vincente è generoso, perché è stato usato per sceglierla. Se manca una busta chiusa, si fa un giro esterno: ogni volta si lascia fuori una parte, sulle altre si rifà tutta la scelta con un giro interno, e si giudica sulla parte lasciata fuori.
+@ **One round inside another.** The mark of the winning recipe is generous, because it was used to choose it. If a sealed envelope is missing, we make an outer round: each time one part is left out, on the others the whole choice is made again with an inner round, and we judge on the part left out.
+**Dividere con criterio.**
+@ **Dividing with care.**
+- Categorie rare: ogni parte deve contenerne la stessa quota.
+@ Rare categories: every part must contain the same share of them.
+- Più misure della stessa persona, o dello stesso apparecchio: stanno tutte nella stessa parte.
+@ Several measurements of the same person, or the same device: they all go in the same part.
+- Dati nel tempo: si impara dal passato e si giudica su ciò che viene dopo.
+@ Data in time: we learn from the past and judge on what comes after.
+::: approfondimento Quando la potenza di calcolo era una persona ¦ When computing power was a person
+L'idea di lasciare fuori una parte dei dati è vecchia, e fino agli anni settanta restò poco praticata: ogni giro era un adattamento da fare a mano o su un calcolatore condiviso. Nel $1974$ Mervyn Stone e nel $1975$ Seymour Geisser, ognuno per conto suo, ne fecero un metodo generale per scegliere e giudicare previsioni. Le scorciatoie come quella della leva nacquero in quegli anni, per ottenere $n$ esami al prezzo di uno.
+@ The idea of leaving out part of the data is old, and until the seventies it was little practised: every round was a fit to be done by hand or on a shared computer. In $1974$ Mervyn Stone and in $1975$ Seymour Geisser, each on his own, made it a general method for choosing and judging predictions. Shortcuts like the one with leverage were born in those years, to obtain $n$ exams for the price of one.
+:::
+
+# dimostrazione
+**La scorciatoia.** Sia $b_{(i)}$ la stima senza l'osservazione $i$, e sostituiamo $y_i$ con $y_i^*=x_i^{\mathsf T}b_{(i)}$, cioè proprio con il valore previsto dalle altre. La stima su questi dati corretti è ancora $b_{(i)}$: le altre osservazioni hanno già lì il loro minimo, e la $i$ aggiunge un errore pari a zero.
+@ **The shortcut.** Let $b_{(i)}$ be the estimate without observation $i$, and let us replace $y_i$ with $y_i^*=x_i^{\mathsf T}b_{(i)}$, that is precisely with the value predicted by the others. The estimate on these corrected data is still $b_{(i)}$: the other observations already have their minimum there, and the $i$-th adds an error equal to zero.
+I valori adattati sono lineari nelle $y$, con coefficienti $h_{ij}$. Cambiando la sola $y_i$ il valore adattato in $i$ cambia di $h_i(y_i-y_i^*)$, quindi $\hat y_i-y_i^*=h_i(y_i-y_i^*)$. Sottraendo da $y_i-y_i^*$ si trova $e_i=(1-h_i)(y_i-y_i^*)$. $\square$
+@ The fitted values are linear in the $y$, with coefficients $h_{ij}$. Changing only $y_i$ the fitted value in $i$ changes by $h_i(y_i-y_i^*)$, so $\hat y_i-y_i^*=h_i(y_i-y_i^*)$. Subtracting from $y_i-y_i^*$ we find $e_i=(1-h_i)(y_i-y_i^*)$. $\square$
+**Che cosa stima il voto.** Ogni $E_j$ è un esame onesto per una regola imparata da $n-|I_j|$ dati: la sua media è il rischio medio della ricetta con quel numero di dati. Lo stesso vale per la media dei $k$ voti. La somiglianza fra i voti cambia la varianza, mai la media. $\square$
+@ **What the mark estimates.** Every $E_j$ is an honest exam for a rule learned from $n-|I_j|$ data: its mean is the average risk of the recipe with that number of data. The same holds for the mean of the $k$ marks. The resemblance between the marks changes the variance, never the mean. $\square$
+
+# esempi
+::: esempio Quattro esami per una retta ¦ Four exams for one line
+Per i punti $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ la retta è $0{,}9+0{,}9x$, con residui $0{,}1$, $0{,}2$, $-0{,}7$, $0{,}4$ e leve $0{,}7$, $0{,}3$, $0{,}3$, $0{,}7$. Quanto vale l'errore lasciando fuori un punto alla volta?
+@ For the points $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ the line is $0.9+0.9x$, with residuals $0.1$, $0.2$, $-0.7$, $0.4$ and leverages $0.7$, $0.3$, $0.3$, $0.7$. What is the error leaving out one point at a time?
+**Gli errori.** $\tfrac{0{,}1}{0{,}3}\approx 0{,}33$; $\tfrac{0{,}2}{0{,}7}\approx 0{,}29$; $\tfrac{-0{,}7}{0{,}7}=-1$; $\tfrac{0{,}4}{0{,}3}\approx 1{,}33$.
+@ **The errors.** $\tfrac{0.1}{0.3}\approx 0.33$; $\tfrac{0.2}{0.7}\approx 0.29$; $\tfrac{-0.7}{0.7}=-1$; $\tfrac{0.4}{0.3}\approx 1.33$.
+**La media dei quadrati.** Circa $0{,}74$, contro $0{,}175$ sui dati visti.
+@ **The mean of the squares.** About $0.74$, against $0.175$ on the data seen.
+**La lettura.** Con quattro punti e due coefficienti la retta insegue i dati da vicino. Il punto all'estremo pesa di più, e lasciarlo fuori costa caro.
+@ **The reading.** With four points and two coefficients the line follows the data closely. The point at the end weighs more, and leaving it out is costly.
+:::
+::: esempio Scegliere con sobrietà ¦ Choosing soberly
+Con dieci parti cinque ricette, dalla più semplice alla più libera, ricevono $0{,}31$, $0{,}24$, $0{,}21$, $0{,}20$, $0{,}23$. L'incertezza della migliore è $0{,}02$. Quale si sceglie?
+@ With ten parts five recipes, from the simplest to the freest, receive $0.31$, $0.24$, $0.21$, $0.20$, $0.23$. The uncertainty of the best is $0.02$. Which one do we choose?
+**La soglia.** $0{,}20+0{,}02=0{,}22$.
+@ **The threshold.** $0.20+0.02=0.22$.
+**La scelta.** La più semplice sotto la soglia è la terza, con $0{,}21$.
+@ **The choice.** The simplest one below the threshold is the third, with $0.21$.
+**La lettura.** Il vantaggio della quarta è metà dell'incertezza: rifacendo la divisione potrebbe sparire.
+@ **The reading.** The advantage of the fourth is half the uncertainty: with a new division it might vanish.
+:::
+::: esempio Quanti adattamenti ¦ How many fits
+Vuoi scegliere fra nove valori di una manopola con cinque parti, e giudicare onestamente il risultato con un giro esterno di cinque parti. Quante volte la macchina deve imparare?
+@ You want to choose among nine values of a knob with five parts, and to judge the result honestly with an outer round of five parts. How many times must the machine learn?
+**Il giro interno.** $9\cdot5=45$ volte, più una per rifare la regola scelta: $46$.
+@ **The inner round.** $9\cdot5=45$ times, plus one to refit the chosen rule: $46$.
+**Il giro esterno.** $5\cdot46=230$.
+@ **The outer round.** $5\cdot46=230$.
+**La lettura.** Per una retta è un istante. Per una macchina che impara in un giorno sono sette mesi e mezzo: lì si torna alle tre pile.
+@ **The reading.** For a line it is an instant. For a machine that takes a day to learn it is seven and a half months: there we go back to the three piles.
+:::
+```python La scorciatoia alla prova ¦ Testing the shortcut
+from statistics import fmean
+
+x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 14]
+y = [2.1, 2.9, 4.2, 4.8, 6.1, 6.9, 8.2, 8.8, 10.1, 13.0]
+
+def ⟦retta¦line⟧(x, y):
+    mx, my = fmean(x), fmean(y)
+    b = sum((u - mx) * (v - my) for u, v in zip(x, y)) / sum((u - mx) ** 2 for u in x)
+    return my - b * mx, b
+
+a, b = ⟦retta¦line⟧(x, y)
+mx, S = fmean(x), sum((u - fmean(x)) ** 2 for u in x)
+⟦visto¦seen⟧ = ⟦lungo¦long⟧ = ⟦corto¦short⟧ = 0
+for i in range(len(x)):
+    e = y[i] - a - b * x[i]
+    h = 1 / len(x) + (x[i] - mx) ** 2 / S
+    c, d = ⟦retta¦line⟧(x[:i] + x[i + 1:], y[:i] + y[i + 1:])
+    ⟦visto¦seen⟧ += e ** 2 / len(x)
+    ⟦lungo¦long⟧ += (y[i] - c - d * x[i]) ** 2 / len(x)
+    ⟦corto¦short⟧ += (e / (1 - h)) ** 2 / len(x)
+print("⟦sui dati visti¦on the data seen⟧", f"{⟦visto¦seen⟧:.4f}")
+print("⟦dieci rette¦ten lines⟧", f"{⟦lungo¦long⟧:.4f}")
+print("⟦una retta sola¦one line only⟧", f"{⟦corto¦short⟧:.4f}")
+>>> uscita
+⟦sui dati visti 0.1803¦on the data seen 0.1803⟧
+⟦dieci rette 0.5602¦ten lines 0.5602⟧
+⟦una retta sola 0.5602¦one line only 0.5602⟧
+```
+Le due strade danno lo stesso numero. La seconda adatta una retta sola.
+@ The two ways give the same number. The second fits a single line.
+
+# errori
+::: errore Usare il voto come esame finale ¦ Using the mark as the final exam
+Il voto della ricetta scelta è il più piccolo di molti, e una parte del merito è della sorte. Va dichiarato come voto di scelta, e l'esame si fa altrove.
+@ The mark of the chosen recipe is the smallest of many, and part of the credit goes to luck. It must be declared as a choosing mark, and the exam is held elsewhere.
+:::
+::: errore Dividere a caso misure della stessa persona ¦ Dividing at random measurements of the same person
+Se dieci battiti dello stesso cuore finiscono in parti diverse, la macchina impara a riconoscere quel cuore. Il voto promette una precisione che con una persona nuova sparisce.
+@ If ten beats of the same heart end up in different parts, the machine learns to recognise that heart. The mark promises a precision that vanishes with a new person.
+:::
+::: errore Tenere le regole di un turno ¦ Keeping the rules of one turn
+Finiti i turni, qualcuno conserva la regola con il voto migliore. Quel voto è alto anche perché la parte da giudicare era facile. Si impara di nuovo da tutti i dati, con la manopola scelta.
+@ When the turns are over, some people keep the rule with the best mark. That mark is good partly because the part to judge was easy. We learn again from all the data, with the chosen knob.
+:::
+
+# esercizi
+::: esercizio Contare i ruoli ¦ Counting the roles [base]
+Con $60$ dati e $6$ parti, da quanti dati si impara a ogni turno? Quante volte ogni dato giudica, e quante volte aiuta a imparare?
+@ With $60$ data and $6$ parts, how many data do we learn from at each turn? How many times does each point judge, and how many times does it help to learn?
+>>> soluzione
+**A ogni turno** si impara da $50$ dati e si giudica con $10$.
+@ **At each turn** we learn from $50$ data and judge with $10$.
+---
+**Ogni dato** giudica una volta e aiuta a imparare cinque volte.
+@ **Every point** judges once and helps to learn five times.
+:::
+::: esercizio Media e incertezza ¦ Mean and uncertainty [base]
+Cinque parti danno i voti $0{,}20$, $0{,}26$, $0{,}18$, $0{,}30$, $0{,}21$. Calcola il voto della ricetta e la sua incertezza.
+@ Five parts give the marks $0.20$, $0.26$, $0.18$, $0.30$, $0.21$. Calculate the mark of the recipe and its uncertainty.
+>>> soluzione
+**La media.** $\tfrac{1{,}15}5=0{,}23$.
+@ **The mean.** $\tfrac{1.15}5=0.23$.
+---
+**L'incertezza.** Gli scarti al quadrato sommano a $0{,}0096$: $s_E=\sqrt{\tfrac{0{,}0096}4}\approx 0{,}049$, e $\tfrac{0{,}049}{\sqrt5}\approx 0{,}022$.
+@ **The uncertainty.** The squared deviations add up to $0.0096$: $s_E=\sqrt{\tfrac{0.0096}4}\approx 0.049$, and $\tfrac{0.049}{\sqrt5}\approx 0.022$.
+:::
+::: esercizio La media, un punto alla volta ¦ The mean, one point at a time [medio]
+La regola è la media dei dati. Trova l'errore su $y_i$ quando lo si lascia fuori, in funzione dello scarto $y_i-\bar y$. Verifica con $1$, $2$, $6$.
+@ The rule is the mean of the data. Find the error on $y_i$ when it is left out, as a function of the deviation $y_i-\bar y$. Check with $1$, $2$, $6$.
+>>> soluzione
+**La formula.** Per il modello con la sola costante ogni leva vale $\tfrac1n$, quindi l'errore è $\tfrac{n}{n-1}(y_i-\bar y)$.
+@ **The formula.** For the model with the constant alone every leverage is $\tfrac1n$, so the error is $\tfrac{n}{n-1}(y_i-\bar y)$.
+---
+**La verifica.** $\bar y=3$ e $n=3$. Senza il $6$ la media è $1{,}5$ e l'errore $4{,}5=\tfrac32\cdot3$.
+@ **The check.** $\bar y=3$ and $n=3$. Without the $6$ the mean is $1.5$ and the error $4.5=\tfrac32\cdot3$.
+:::
+::: esercizio Il vicino che si toglie ¦ The neighbour that leaves [medio]
+Nella regola del vicino più vicino ogni dato è il vicino di se stesso. Di' quanto vale l'errore sui dati visti e come si ottengono gli $n$ esami senza imparare $n$ volte.
+@ In the nearest-neighbour rule every point is its own neighbour. Say what the error on the data seen is and how to obtain the $n$ exams without learning $n$ times.
+>>> soluzione
+**Sui dati visti.** Zero, se non ci sono due casi identici con risposte diverse.
+@ **On the data seen.** Zero, unless there are two identical cases with different answers.
+---
+**Gli esami.** Per ogni dato si cerca il vicino escludendo il dato stesso: è la stessa ricerca, con un confronto in meno.
+@ **The exams.** For every point we look for the neighbour excluding the point itself: it is the same search, with one comparison fewer.
+:::
+::: esercizio Quando un punto è indispensabile ¦ When a point is indispensable [avanzato]
+Che cosa succede alla scorciatoia se $h_i=1$? Trova un esempio con una retta e spiega che cosa significa per l'esame di quel punto.
+@ What happens to the shortcut if $h_i=1$? Find an example with a line and explain what it means for the exam of that point.
+>>> soluzione
+**La formula.** Anche $e_i=0$, e il rapporto $\tfrac00$ è privo di significato.
+@ **The formula.** Also $e_i=0$, and the ratio $\tfrac00$ is meaningless.
+---
+**Un esempio.** Quattro punti con $x=1$ e uno con $x=5$: il quinto decide da solo la pendenza, e la retta gli passa sopra.
+@ **An example.** Four points with $x=1$ and one with $x=5$: the fifth decides the slope on its own, and the line passes through it.
+---
+**Il significato.** Senza quel punto le $x$ sono tutte uguali e la pendenza resta indeterminata. L'esame è impossibile, perché nessun altro dato parla di ciò che accade lontano da $1$.
+@ **The meaning.** Without that point the $x$ are all equal and the slope is undetermined. The exam cannot be held: no other point speaks of what happens away from $1$.
+:::
+
+# domande
+::: domanda Che cosa si giudica ¦ What is being judged
+Il voto ottenuto con dieci parti riguarda
+@ The mark obtained with ten parts concerns
+( ) la regola imparata da tutti i dati. | Le regole giudicate sono dieci, imparate dal $90\%$ dei dati, e quella finale viene dopo.
+@ the rule learned from all the data. | That rule has never been examined: the rules judged are ten, learned from $90\%$ of the data.
+(x) la ricetta: metodo e manopola, con circa quel numero di dati. | È ciò che si vuole sapere prima di imparare un'ultima volta.
+@ the recipe: method and knob, with about that number of data. | It is what we want to know before learning one last time.
+( ) la migliore delle dieci regole. | Il voto è una media, e nessuna delle dieci viene premiata.
+@ the best of the ten rules. | The mark is a mean, and none of the ten is rewarded.
+:::
+::: domanda Previsioni per domani ¦ Predictions for tomorrow
+Hai tre anni di consumi giornalieri e vuoi prevedere il giorno dopo. Come dividi?
+@ You have three years of daily consumption and want to predict the next day. How do you divide?
+( ) Si tengono da parte tutti i lunedì. | I giorni vicini restano fra i dati visti, e il lunedì può avere consumi particolari.
+@ We set aside all the Mondays. | The neighbouring days stay among the data seen, and Mondays may have peculiar consumption.
+( ) In dieci parti a caso, così ognuna contiene tutte le stagioni. | Si imparerebbe dal futuro: il giorno prima e quello dopo stanno quasi sempre fra i dati visti.
+@ Into ten parts at random, so each contains every season. | We would learn from the future: the day before and the day after are almost always among the data seen.
+(x) Si impara fino a una data e si giudica sui giorni seguenti, spostando la data in avanti. | È la stessa situazione in cui la regola verrà usata.
+@ We learn up to a date and judge on the following days, moving the date forward. | It is the same situation in which the rule will be used.
+:::
+::: domanda Un voto che cambia ¦ A mark that changes
+Rifacendo la divisione in cinque parti, la ricetta migliore passa dal grado $4$ al grado $3$. Che cosa se ne conclude?
+@ Making the division into five parts again, the best recipe goes from degree $4$ to degree $3$. What do we conclude?
+( ) C'è un errore nei calcoli. | La divisione è a sorte, e un poco di variazione è normale.
+@ There is a mistake in the calculations. | The division is random, and a little variation is normal.
+(x) I due voti sono vicini rispetto alla loro incertezza, e si può scegliere il più semplice. | Ripetere la divisione più volte e fare la media rende il confronto più stabile.
+@ The two marks are close compared with their uncertainty, and we can choose the simpler. | Repeating the division several times and taking the mean makes the comparison steadier.
+( ) I dati sono da buttare. | Sono pochi per distinguere quei due gradi, e bastano per escludere il grado $1$ e il grado $8$.
+@ The data should be thrown away. | They are too few to tell those two degrees apart, and enough to rule out degree $1$ and degree $8$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- A turno ogni parte resta fuori e giudica: tutti i dati imparano, tutti giudicano, mai nello stesso momento.
+@ In turn every part stays out and judges: all the data learn, all judge, never at the same moment.
+- Il voto riguarda la ricetta. Dopo la scelta si impara ancora, da tutti i dati.
+@ The mark concerns the recipe. After the choice we learn again, from all the data.
+- Fra voti quasi pari vince la ricetta più semplice.
+@ Among nearly equal marks the simplest recipe wins.
+- Persone, luoghi e tempo decidono come dividere.
+@ People, places and time decide how to divide.
+:::
+**Prima di questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2); [Controllare un modello](unit:regressione-4).
+@ **Before this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2); [Checking a model](unit:regressione-4).
+**Dopo questa lezione**: [Dati che tradiscono](unit:impostazione-e-validazione-4).
+@ **After this lesson**: [Data that betray](unit:impostazione-e-validazione-4).
+**Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 5; M. Stone, «Cross-Validatory Choice and Assessment of Statistical Predictions», *Journal of the Royal Statistical Society B*, 1974.
+@ **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 5; M. Stone, “Cross-Validatory Choice and Assessment of Statistical Predictions”, *Journal of the Royal Statistical Society B*, 1974.

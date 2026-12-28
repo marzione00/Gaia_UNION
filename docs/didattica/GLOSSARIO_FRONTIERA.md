@@ -395,6 +395,85 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | origine mobile | rolling origin |
 | metodo ingenuo | naive method |
 
+## Apprendimento automatico
+
+| Italiano | Inglese |
+|---|---|
+| imparare dai dati, regola | to learn from data, rule |
+| dati visti, dati nuovi | data seen, new data |
+| rischio visto, rischio vero | seen risk, true risk |
+| perdita | loss |
+| sovradattamento, sottoadattamento | overfitting, underfitting |
+| distorsione, varianza, rumore | bias, variance, noise |
+| manopola, freno | knob, brake |
+| validazione incrociata, parti | cross-validation, parts |
+| fuga di informazione | information leak |
+| vicini | neighbours |
+| regressione logistica, punteggio | logistic regression, score |
+| quote | odds |
+| sorpresa media | mean surprise |
+| soglia, richiamo, precisione | threshold, recall, precision |
+| taratura, temperatura | calibration, temperature |
+| albero di decisione, foglia | decision tree, leaf |
+| disordine, guadagno | disorder, gain |
+| foresta casuale, fuori dal sacco | random forest, out of bag |
+| spinta, alberello | boosting, small tree |
+| margine, strada | margin, road |
+| vettori di supporto | support vectors |
+| kernel, somiglianza | kernel, likeness |
+| margine morbido, invasione | soft margin, intrusion |
+| processo gaussiano, fascia | Gaussian process, band |
+| raggruppamento | clustering |
+| $k$ medie, centro, inerzia | $k$-means, centre, inertia |
+| miscuglio di campane, appartenenza | mixture of bells, membership |
+| legame singolo, completo, medio | single, complete, average linkage |
+| zona fitta | dense zone |
+| sagoma | silhouette |
+| scarto dal caso | gap from chance |
+| componente principale, asse | principal component, axis |
+| dose, ricostruzione | dose, reconstruction |
+| analisi parallela | parallel analysis |
+| rete bayesiana, genitori | Bayesian network, parents |
+| catena, fonte comune, scontro | chain, common source, collision |
+| cammino aperto, chiuso | open path, closed path |
+| eliminazione | elimination |
+| indizio, sospetto | clue, suspicion |
+| stato nascosto | hidden state |
+| osservare, imporre | to observe, to impose |
+
+## Reti neurali
+
+| Italiano | Inglese |
+|---|---|
+| neurone, peso, soglia | neuron, weight, threshold |
+| attivazione, rampa | activation, ramp |
+| strato nascosto | hidden layer |
+| conto all'indietro, retropropagazione | backward calculation, backpropagation |
+| lotto | batch |
+| inerzia, memoria | momentum, memory |
+| scorciatoia | shortcut |
+| filtro, mappa, foglio | filter, map, sheet |
+| zona vista | area seen |
+| pezzo, fusione | token, merge |
+| domanda, chiave, valore | query, key, value |
+| testa, blocco | head, block |
+| perplessità | perplexity |
+| clessidra, strettoia, codice | hourglass, bottleneck, code |
+| disegnatore, giudice | decoder, judge |
+| alone | halo |
+| richiesta, insistenza | request, insistence |
+| impronta | fingerprint |
+| leva, premio, rimpianto | lever, reward, regret |
+| sfruttare, esplorare | to exploit, to explore |
+| stato, mossa, strategia | state, move or action, policy |
+| attore e critico | actor and critic |
+| premio preso alla lettera | reward taken literally |
+| importanza, colonna rimescolata | importance, shuffled column |
+| misure gemelle | twin measurements |
+| merito | credit |
+| ritocco nel verso peggiore | retouch in the worst direction |
+| falso allarme, quota di fatti trovati | false alarm, share of events found |
+
 ## Quantum
 
 | Italiano | Inglese |

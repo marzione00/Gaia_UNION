@@ -1,0 +1,17 @@
+{
+ "Validazione: una risposta che trapela": "Validation: an answer that leaks",
+ "colonne di numeri a caso": "columns of random numbers",
+ "colonne scelte": "columns chosen",
+ "Rifai otto volte": "Redo eight times",
+ "tacca sinistra nome-{0}": null,
+ "dato pallido {0}": null,
+ "scelta prima di dividere": "chosen before dividing",
+ "scelta dentro ogni giro": "chosen inside every round",
+ "valore vero di ogni regola": "true value of every rule",
+ "colonne scelte una volta, su tutti i dati": "columns chosen once, on all the data",
+ "colonne scelte di nuovo, senza la parte esclusa": "columns chosen again, without the excluded part",
+ "!due": null,
+ "!uno": null,
+ "Etichette tirate a sorte: nessuna regola può indovinare più di metà delle volte. Scegliendo prima dell’esame le colonne migliori, {0} su {1}, il risultato apparente è {2}.": "Labels drawn at random: no rule can guess more than half the time. Choosing the best columns before the exam, {0} out of {1}, the apparent result is {2}.",
+ "!esperimenti": "experiments"
+}

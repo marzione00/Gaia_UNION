@@ -1,0 +1,19 @@
+{
+ "Raggruppamento: quanti gruppi ci sono": "Clustering: how many groups there are",
+ "quanti centri": "how many centres",
+ "tacca sinistra nome-{0}": null,
+ "spezzata {0}": null,
+ "somma dei quadrati": "sum of squares",
+ "sagoma media": "mean silhouette",
+ "manca, con un gruppo solo": "missing, with a single group",
+ "distanza dal caso": "gap from chance",
+ "consiglio della sagoma": "advice of the silhouette",
+ "consiglio del confronto con il caso": "advice of the comparison with chance",
+ "Il confronto con il caso consiglia un gruppo solo: qui dividere in {0} taglia una nuvola unica. La sagoma, che parte da due, direbbe {1}.": "The comparison with chance advises a single group: here dividing into {0} cuts a single cloud. The silhouette, which starts from two, would say {1}.",
+ "Con {0} gruppi il calo supera quello di una nuvola senza gruppi, e uno in più non aggiunge nulla di sicuro.": "With {0} groups the fall exceeds that of a cloud without groups, and one more adds nothing certain.",
+ "La somma dei quadrati cala a ogni centro in più: da sola non dice dove fermarsi. Il confronto con il caso consiglia {0}.": "The sum of squares falls with every extra centre: alone it does not say where to stop. The comparison with chance advises {0}.",
+ "!uno": null,
+ "!due": null,
+ "!tre": null,
+ "!sagoma": "silhouette"
+}

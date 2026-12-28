@@ -1,0 +1,17 @@
+{
+ "Indizi e credenze: una rete": "Clues and beliefs: a network",
+ "Indizi": "Clues",
+ "Il prossimo valore lo fisso io, con le mie mani": "I set the next value myself, with my own hands",
+ "sì": "yes",
+ "numeri scritti nelle tabelle": "numbers written in the tables",
+ "numeri di una tabella unica": "numbers of a single table",
+ "cambia di più": "changes most",
+ "{0}: da {1} a {2}": "{0}: from {1} to {2}",
+ "Senza indizi ogni nodo mostra quanto è probabile in un giorno qualunque. Tocca un nodo: una volta è sì, due volte è no.": "Without clues every node shows how probable it is on any day. Tap a node: once is yes, twice is no.",
+ "Ciò che si fissa a mano perde le frecce che arrivano: {0} smette di dire qualcosa sulle proprie cause.": "What is set by hand loses the arrows that arrive: {0} stops saying anything about its own causes.",
+ "Con {0} «{1}» passa da {2} a {3}.": "With {0} “{1}” goes from {2} to {3}.",
+ "questo indizio": "this clue",
+ "questi indizi": "these clues",
+ "Con questi indizi nessuna delle altre probabilità si sposta in modo visibile.": "With these clues none of the other probabilities moves visibly.",
+ "!no": "no"
+}

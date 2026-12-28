@@ -1,0 +1,22 @@
+{
+ "Indizi e credenze: rispondere estraendo": "Clues and beliefs: answering by drawing",
+ "!scartare": "rejecting",
+ "!pesare": "weighting",
+ "cambiare un nodo alla volta": "changing one node at a time",
+ "risposta esatta": "exact answer",
+ "ancora nessun caso": "no case yet",
+ "{0}, da estrazioni legate fra loro": "{0}, from draws tied to each other",
+ "prodotti per la risposta esatta": "products for the exact answer",
+ "{0} eliminando, {1} elencando": "{0} by eliminating, {1} by listing",
+ "tacca sinistra": null,
+ "spezzata {0}": null,
+ "tacca destra": null,
+ "estrazioni, in scala di potenze": "draws, on a scale of powers",
+ "Dopo {0} estrazioni nessun caso è andato d’accordo con gli indizi: chi scarta non può ancora rispondere.": "After {0} draws no case has agreed with the clues: whoever rejects cannot answer yet.",
+ "!estrazioni": "draws",
+ "!cinque": null,
+ "!uno": null,
+ "!tre": null,
+ "{0}, casi buoni equivalenti: {1}": "{0}, equivalent good cases: {1}",
+ "«{0}» dati gli indizi: {1}. Casi tenuti da chi scarta: {2} su {3}; gli altri usano ogni estrazione.": "“{0}” given the clues: {1}. Cases kept by whoever rejects: {2} out of {3}; the others use every draw."
+}

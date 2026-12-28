@@ -1,0 +1,17 @@
+{
+ "Componenti principali: distendere una striscia": "Principal components: unrolling a strip",
+ "vicini uniti a ogni punto": "neighbours joined to every point",
+ "tacca sinistra": null,
+ "nuvola in pezzi": "cloud in pieces",
+ "fili fra vicini": "threads between neighbours",
+ "ordine ritrovato dall’ombra": "order found by the shadow",
+ "ordine ritrovato dalla strada": "order found by the way",
+ "manca un collegamento": "a link is missing",
+ "posto dato dall’ombra": "place given by the shadow",
+ "posto dato dalla strada": "place given by the way",
+ "tacca destra": null,
+ "posto vero sulla striscia": "true place on the strip",
+ "Con così pochi fili la nuvola resta in pezzi: fra un pezzo e l’altro manca una strada, e le distanze non si possono dire.": "With so few threads the cloud stays in pieces: between one piece and the next there is no way, and the distances cannot be told.",
+ "I fili seguono la striscia: la strada più corta fra due punti la percorre tutta, e la retta la ritrova in ordine.": "The threads follow the strip: the shortest way between two points travels along it, and the line finds it in order.",
+ "Troppi vicini aprono scorciatoie fra un giro e l’altro: la strada più corta le prende, e l’ordine si perde.": "Too many neighbours open shortcuts between one turn and the next: the shortest way takes them, and the order is lost."
+}

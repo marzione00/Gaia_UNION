@@ -1,0 +1,15 @@
+{
+ "Neuroni: le derivate tornano indietro": "Neurons: derivatives travel backwards",
+ "derivata rispetto a {0}": "derivative with respect to {0}",
+ "Da «{0}» a «{1}»: {2} per la derivata locale {3} fa {4}.": "From “{0}” to “{1}”: {2} times the local derivative {3} gives {4}.",
+ "Il risultato è pronto. La sua derivata rispetto a sé stesso vale 1: da qui si torna indietro.": "The result is ready. Its derivative with respect to itself is 1: from here we go backwards.",
+ "Avanti: «{0}» riceve {1} e dà {2}.": "Forwards: “{0}” receives {1} and gives {2}.",
+ "! e ": " and ",
+ "Prima i valori vanno avanti, da sinistra a destra. Poi le derivate tornano indietro.": "First the values go forwards, from left to right. Then the derivatives come back.",
+ "percorsa": null,
+ "viva": null,
+ "legame {0}": null,
+ "tappa {0} {1}": null,
+ "tacca nome-tappa": null,
+ "tacca derivata": null
+}

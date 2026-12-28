@@ -1,0 +1,296 @@
+unit: apprendimento-per-rinforzo-3
+titolo: Tentativi ed errori ¦ Trial and error
+sottotitolo: Imparare le mosse giuste senza conoscere le regole ¦ Learning the right moves without knowing the rules
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una città senza cartina ¦ A city without a map
+Nella lezione precedente il robot conosceva la mappa, la probabilità di scivolare, i premi. Adesso ignora tutto. Preme un tasto e vede che cosa succede. Può arrivare alle stesse frecce, camminando e basta? E mentre impara, quanto gli costano gli errori?
+@ In the previous lesson the robot knew the map, the probability of slipping, the rewards. Now it knows nothing at all. It presses a key and sees what happens. Can it arrive at the same arrows, just by walking? And while it learns, how much do its errors cost?
+:::
+È la situazione normale di chi impara a camminare, ad andare in bicicletta, a trattare con un cliente. Le regole del mondo esistono, e nessuno le consegna scritte.
+@ It is the normal situation of whoever learns to walk, to ride a bicycle, to deal with a customer. The rules of the world exist, and nobody hands them over in writing.
+
+# idea
+::: idea L'ora di arrivo che si corregge per strada ¦ The arrival time corrected along the way
+Esci dal lavoro e pensi: «sarò a casa fra trenta minuti». Arrivi in autostrada dopo dieci minuti, la trovi piena, e pensi: «da qui ne servono altri trentacinque». Non serve arrivare a casa per sapere che la prima previsione era sbagliata: bastano i dieci minuti passati più la previsione **nuova**. Domani, uscendo, dirai qualcosa di più vicino a quarantacinque.
+@ You leave work and think: “I will be home in thirty minutes”. You reach the motorway after ten minutes, find it full, and think: “from here it takes another thirty-five”. You do not need to get home to know that the first forecast was wrong: the ten minutes elapsed plus the **new** forecast are enough. Tomorrow, on leaving, you will say something closer to forty-five.
+:::
+Ogni passo corregge la stima del posto lasciato usando quella del posto raggiunto. È l'equazione di Bellman, con un esito vissuto al posto della media su tutti gli esiti.
+@ Every step corrects the estimate of the place left using that of the place reached. It is the Bellman equation, with one lived outcome in place of the mean over all outcomes.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La tua seconda previsione è già buona, perché conosci la strada. All'inizio l'agente corregge ipotesi a caso con altre ipotesi a caso, e solo le notizie dall'arrivo mettono ordine.
+@ Your second forecast is already good, because you know the road. At the beginning the agent corrects random guesses with other random guesses, and only the news from the finish brings order.
+- Tu osservi il traffico e basta. L'agente sceglie anche la strada, e deve provarne di nuove.
+@ You only observe the traffic. The agent also chooses the road, and must try new ones.
+
+# esperimento
+Un agente deve andare da un angolo all'altro. Fra i due c'è un precipizio: chi ci cade perde $100$ punti e ricomincia dalla partenza. Ogni passo costa $1$, e una mossa su dieci è a caso.
+@ An agent must go from one corner to the other. Between the two there is a cliff: whoever falls loses $100$ points and starts again from the beginning. Every step costs $1$, and one move in ten is random.
+::: previsione Due maestri, due strade ¦ Two teachers, two roads
+Due agenti usano regole quasi uguali. Il primo corregge le stime pensando alla mossa **migliore** del posto raggiunto, il secondo a quella che **farà davvero**, caso compreso. Chi raccoglie di più mentre impara?
+@ Two agents use almost identical rules. The first corrects its estimates by thinking of the **best** move of the place reached, the second of the one it **will really make**, chance included. Who collects more while learning?
+( ) Il primo, che mira al meglio.
+@ The first, which aims at the best.
+(x) Il secondo, che tiene conto dei propri passi falsi.
+@ The second, which takes its own false steps into account.
+( ) Uguale: le due regole imparano la stessa strada.
+@ Equal: the two rules learn the same road.
+>>> esito
+Il primo impara la strada più corta, $13$ passi sull'orlo, e ogni tanto una mossa a caso lo fa precipitare: circa $-47$ a partita, in media. Il secondo impara a tenersi al largo, $17$ passi, e perde circa $22$.
+@ The first learns the shortest road, $13$ steps along the edge, and now and then a random move sends it over: about $-47$ per game, on average. The second learns to keep clear, $17$ steps, and loses about $22$.
+:::
+::: laboratorio agenti
+{"vista":"tentativi","scelte":[{"nome":"⟦la mossa migliore¦the best move⟧","regola":"migliore","partite":100},{"nome":"⟦la mossa fatta¦the move made⟧","regola":"fatta","partite":100}]}
+---
+Confronta le due strade dopo $500$ partite. Poi porta a zero le mosse a caso: che cosa cambia nelle strade, e nel raccolto?
+@ Compare the two roads after $500$ games. Then bring the random moves to zero: what changes in the roads, and in the takings?
+:::
+Senza mosse a caso i due agenti imparano la stessa strada corta. La differenza nasce dal modo di trattare la propria imprevedibilità.
+@ Without random moves the two agents learn the same short road. The difference comes from how they treat their own unpredictability.
+
+# formalismo
+**Che cosa si impara.** Senza regole scritte il valore di uno stato non basta a scegliere, perché non si sa dove porta ogni mossa. Si tiene allora un numero per ogni coppia: $Q(s,a)$, quanto ci si aspetta facendo $a$ in $s$ e giocando bene dopo. Per scegliere basta guardare la riga di $s$ e prendere il massimo.
+@ **What is learned.** Without written rules the value of a state is not enough to choose, because we do not know where each move leads. So we keep a number for every pair: $Q(s,a)$, how much we expect by doing $a$ in $s$ and playing well afterwards. To choose it is enough to look at the row of $s$ and take the maximum.
+::: legge Correggere con ciò che si trova ¦ Correcting with what is found
+Dopo aver fatto $a$ in $s$, ricevuto $r$ e raggiunto $s'$,
+@ After doing $a$ in $s$, receiving $r$ and reaching $s'$,
+= $$Q(s,a)\leftarrow Q(s,a)+\alpha\,\big(\underbrace{r+\gamma\max_{a'}Q(s',a')}_{\text{⟦ciò che si è trovato¦what was found⟧}}-Q(s,a)\big).$$
+La parentesi è la sorpresa. Se è zero in media, la stima è giusta.
+@ The bracket is the surprise. If it is zero on average, the estimate is right.
+:::
+Questa regola si chiama **Q-learning**. L'altra, chiamata **SARSA** dalle iniziali di stato, azione, premio, stato, azione in inglese, usa la mossa che verrà fatta davvero:
+@ This rule is called **Q-learning**. The other, called **SARSA** from the initials of state, action, reward, state, action, uses the move that will really be made:
+= $$Q(s,a)\leftarrow Q(s,a)+\alpha\,\big(r+\gamma\,Q(s',a')-Q(s,a)\big).$$
+::: lettura Due strade per lo stesso traguardo ¦ Two roads to the same goal
+{{fig:duestradesullorlo}}
+---
+La stessa mappa, gli stessi premi, due idee di che cosa vuol dire «bene».
+@ The same map, the same rewards, two ideas of what “well” means.
+[m] ⟦sull'orlo¦along the edge⟧ : la strada migliore per chi da domani smetterà di fare mosse a caso
+@ the best road for someone who from tomorrow will stop making random moves
+[f] ⟦al largo¦keeping clear⟧ : una strada buona per chi continuerà a sbagliare una volta su dieci
+@ a good road for someone who will go on erring one time in ten
+:::
+**Imparare guardando altri.** Il Q-learning stima la strategia migliore qualunque sia quella seguita: può imparare da partite altrui, o da vecchi registri. SARSA valuta la strategia che sta usando, esplorazione compresa.
+@ **Learning by watching others.** Q-learning estimates the best policy whatever policy is followed: it can learn from other people's games, or from old records. SARSA evaluates the policy it is using, exploration included.
+**Da tabella a rete.** Con milioni di stati la tabella si sostituisce con una rete che riceve $s$ e dà un numero per mossa. Si addestra a ridurre il quadrato della sorpresa. Servono due accorgimenti:
+@ **From table to network.** With millions of states the table is replaced by a network that receives $s$ and gives one number per move. It is trained to reduce the square of the surprise. Two precautions are needed:
+- **ripescare**: si conservano le esperienze e se ne pescano a caso, perché quelle consecutive si somigliano troppo;
+@ **replaying**: experiences are kept and drawn at random, because consecutive ones are too similar;
+- **un bersaglio fermo**: il termine $\max Q(s',a')$ si calcola con una copia della rete aggiornata di rado, altrimenti si insegue una meta che scappa a ogni passo.
+@ **a still target**: the term $\max Q(s',a')$ is computed with a copy of the network updated rarely, otherwise we chase a goal that runs away at every step.
+::: approfondimento Quarantanove giochi ¦ Forty-nine games
+Nel $2015$ una rete con questi accorgimenti imparò $49$ giochi per una vecchia console, ricevendo soltanto i punti dello schermo e il punteggio. In più della metà superò tre quarti del risultato di un giocatore professionista. In uno, dove per il primo premio bisogna scendere scale, saltare e prendere una chiave, restò a zero: le mosse a caso non arrivano mai fino al primo premio, e senza premi non c'è sorpresa da cui imparare.
+@ In $2015$ a network with these precautions learned $49$ games for an old console, receiving only the dots of the screen and the score. In more than half it exceeded three quarters of a professional player's result. In one, where the first reward requires climbing down ladders, jumping and taking a key, it stayed at zero: random moves never get as far as the first reward, and without rewards there is no surprise to learn from.
+:::
+
+# dimostrazione
+**Dove si ferma la correzione.** Se $Q$ resta in media immobile, allora $\mathbb E\big[r+\gamma\max_{a'}Q(s',a')\big]=Q(s,a)$ per ogni coppia: è l'equazione di Bellman scritta per le coppie, che con $\gamma<1$ ha una soluzione sola. Con SARSA la media è sulla mossa che si farà, e la soluzione è il valore della strategia seguita. $\square$
+@ **Where the correction stops.** If $Q$ on average stays still, then $\mathbb E\big[r+\gamma\max_{a'}Q(s',a')\big]=Q(s,a)$ for every pair: it is the Bellman equation written for pairs, which with $\gamma<1$ has a single solution. With SARSA the mean is over the move that will be made, and the solution is the value of the policy followed. $\square$
+**Quando ci arriva.** Si dimostra che la tabella converge se ogni coppia viene provata infinite volte e i passi $\alpha_n$ calano in modo che $\sum\alpha_n=\infty$ e $\sum\alpha_n^2<\infty$. La prima condizione permette di arrivare ovunque da qualunque inizio, la seconda spegne il rumore. I passi $\tfrac1n$, cioè le medie, le soddisfano entrambe. Con $\alpha$ fisso si resta a tremare vicino alla soluzione. $\square$
+@ **When it gets there.** It can be proved that the table converges if every pair is tried infinitely often and the steps $\alpha_n$ fall so that $\sum\alpha_n=\infty$ and $\sum\alpha_n^2<\infty$. The first condition lets us arrive anywhere from any start, the second quenches the noise. The steps $\tfrac1n$, that is the means, satisfy both. With fixed $\alpha$ we keep trembling near the solution. $\square$
+**Il massimo di stime rumorose è troppo alto.** Se $\hat Q_1,\dots,\hat Q_K$ sono stime giuste in media, allora $\mathbb E[\max_k\hat Q_k]\ge\max_k\mathbb E[\hat Q_k]$, perché il massimo supera sempre ciascuna. Con quattro mosse ugualmente inutili e stime con deviazione $1$ il massimo vale in media circa $1{,}03$: l'agente crede di aver trovato qualcosa. Si rimedia con due tabelle: una sceglie la mossa, l'altra la valuta. $\square$
+@ **The maximum of noisy estimates is too high.** If $\hat Q_1,\dots,\hat Q_K$ are estimates right on average, then $\mathbb E[\max_k\hat Q_k]\ge\max_k\mathbb E[\hat Q_k]$, because the maximum always exceeds each. With four equally useless moves and estimates with deviation $1$ the maximum is on average about $1.03$: the agent believes it has found something. The remedy is two tables: one chooses the move, the other evaluates it. $\square$
+
+# esempi
+::: esempio Una correzione ¦ One correction
+$Q(s,a)=-4$. L'agente fa $a$, paga $1$, arriva in $s'$ dove le stime sono $-3$, $-2$, $-5$, $-6$. Con $\alpha=0{,}5$ e $\gamma=1$, quanto vale la stima nuova secondo le due regole, se la mossa seguente è la terza?
+@ $Q(s,a)=-4$. The agent does $a$, pays $1$, arrives in $s'$ where the estimates are $-3$, $-2$, $-5$, $-6$. With $\alpha=0.5$ and $\gamma=1$, what is the new estimate according to the two rules, if the next move is the third?
+**Q-learning.** Trovato $-1-2=-3$, sorpresa $+1$, stima $-3{,}5$.
+@ **Q-learning.** Found $-1-2=-3$, surprise $+1$, estimate $-3.5$.
+**SARSA.** Trovato $-1-5=-6$, sorpresa $-2$, stima $-5$.
+@ **SARSA.** Found $-1-5=-6$, surprise $-2$, estimate $-5$.
+**La lettura.** Lo stesso passo è una buona notizia per una regola e una cattiva per l'altra, che conta anche la mossa sbagliata appena scelta.
+@ **The reading.** The same step is good news for one rule and bad news for the other, which also counts the wrong move just chosen.
+:::
+::: esempio Quanto costa l'orlo ¦ What the edge costs
+Sull'orlo ci sono $10$ caselle da cui un passo falso porta giù. Con una mossa a caso su dieci, fra quattro possibili, quanto è probabile cadere almeno una volta in una traversata?
+@ Along the edge there are $10$ squares from which a false step leads down. With one random move in ten, among four possible ones, how likely is it to fall at least once in a crossing?
+**A ogni casella.** $\tfrac{0{,}1}4=0{,}025$.
+@ **At every square.** $\tfrac{0.1}4=0.025$.
+**Su dieci.** $1-0{,}975^{10}\approx 22\%$.
+@ **Over ten.** $1-0.975^{10}\approx 22\%$.
+**La lettura.** Risolvendo le equazioni, la strada corta rende $-51{,}8$ a partita e quella larga $-22{,}3$. Senza mosse a caso i due numeri diventano $-13$ e $-17$, e l'ordine si rovescia.
+@ **The reading.** Solving the equations, the short road yields $-51.8$ per game and the wide one $-22.3$. Without random moves the two numbers become $-13$ and $-17$, and the order is reversed.
+:::
+::: esempio La notizia che risale ¦ The news that climbs back
+Quattro stati in fila portano a un premio di $1$. Tutte le stime partono da zero, $\alpha=0{,}5$, $\gamma=1$. Dopo quante partite la prima stima smette di essere zero? Quanto vale allora?
+@ Four states in a row lead to a reward of $1$. All the estimates start from zero, $\alpha=0.5$, $\gamma=1$. After how many games does the first estimate stop being zero? How much is it then?
+**Partita 1.** Cambia solo l'ultima: $0{,}5$.
+@ **Game 1.** Only the last changes: $0.5$.
+**Partita 2.** La terza diventa $0{,}25$, l'ultima $0{,}75$. **Partita 3.** La seconda $0{,}125$. **Partita 4.** La prima $0{,}0625$.
+@ **Game 2.** The third becomes $0.25$, the last $0.75$. **Game 3.** The second $0.125$. **Game 4.** The first $0.0625$.
+**La lettura.** Con premi lontani si impara piano: ogni partita porta la notizia indietro di un passo. Rivedere le esperienze a ritroso, o correggere più passi insieme, accorcia l'attesa.
+@ **The reading.** With distant rewards we learn slowly: every game carries the news back one step. Reviewing the experiences backwards, or correcting several steps together, shortens the wait.
+:::
+```python Due regole sull'orlo ¦ Two rules on the edge
+from random import Random
+
+⟦mosse¦moves⟧ = [(-1, 0), (0, 1), (1, 0), (0, -1)]
+⟦partenza¦start⟧, ⟦arrivo¦goal⟧ = (3, 0), (3, 11)
+
+def ⟦passo¦step⟧(s, a):
+    y = min(max(s[0] + ⟦mosse¦moves⟧[a][0], 0), 3)
+    x = min(max(s[1] + ⟦mosse¦moves⟧[a][1], 0), 11)
+    if y == 3 and 0 < x < 11:
+        return ⟦partenza¦start⟧, -100
+    return (y, x), -1
+
+def ⟦impara¦learn⟧(⟦migliore¦best⟧, ⟦seme¦seed⟧, ⟦partite¦games⟧=500, alfa=0.2, eps=0.1):
+    r = Random(⟦seme¦seed⟧)
+    Q = {(y, x): [0.0] * 4 for y in range(4) for x in range(12)}
+
+    def ⟦scegli¦choose⟧(s):
+        if r.random() < eps:
+            return r.randrange(4)
+        return max(range(4), key=lambda a: (Q[s][a], r.random()))
+
+    ⟦raccolti¦takings⟧ = []
+    for _ in range(⟦partite¦games⟧):
+        s, ⟦totale¦total⟧ = ⟦partenza¦start⟧, 0
+        a = ⟦scegli¦choose⟧(s)
+        while s != ⟦arrivo¦goal⟧:
+            t, ⟦premio¦reward⟧ = ⟦passo¦step⟧(s, a)
+            b = ⟦scegli¦choose⟧(t)
+            ⟦futuro¦future⟧ = max(Q[t]) if ⟦migliore¦best⟧ else Q[t][b]
+            Q[s][a] += alfa * (⟦premio¦reward⟧ + ⟦futuro¦future⟧ - Q[s][a])
+            s, a, ⟦totale¦total⟧ = t, b, ⟦totale¦total⟧ + ⟦premio¦reward⟧
+        ⟦raccolti¦takings⟧.append(⟦totale¦total⟧)
+    s, ⟦strada¦road⟧ = ⟦partenza¦start⟧, 0
+    while s != ⟦arrivo¦goal⟧ and ⟦strada¦road⟧ < 99:
+        s, ⟦strada¦road⟧ = ⟦passo¦step⟧(s, Q[s].index(max(Q[s])))[0], ⟦strada¦road⟧ + 1
+    return ⟦strada¦road⟧, sum(⟦raccolti¦takings⟧[-200:]) / 200
+
+for ⟦nome¦name⟧, ⟦regola¦rule⟧ in (("Q-learning", True), ("SARSA", False)):
+    print(⟦nome¦name⟧, [⟦impara¦learn⟧(⟦regola¦rule⟧, k) for k in (1, 3, 4)])
+>>> uscita
+Q-learning [(13, -39.115), (13, -48.17), (13, -49.18)]
+SARSA [(17, -23.26), (17, -24.36), (15, -20.785)]
+```
+Per ogni regola, tre prove: passi della strada imparata e raccolto medio delle ultime $200$ partite.
+@ For every rule, three trials: steps of the road learned and mean takings of the last $200$ games.
+
+# errori
+::: errore Esplorare allo stesso modo per sempre ¦ Exploring in the same way for ever
+Le mosse a caso servono all'inizio. Chi le tiene fisse continua a cadere anche quando ha capito tutto. Di solito la dose cala con il tempo, e nell'uso vero si azzera.
+@ Random moves are needed at the beginning. Whoever keeps them fixed goes on falling even after having understood everything. Usually the dose falls over time, and in real use it is set to zero.
+:::
+::: errore Imparare in un posto pericoloso ¦ Learning in a dangerous place
+Nel programma si può precipitare mille volte. Un braccio robotico, una terapia, un'auto non possono. Si impara in un simulatore, con un limite alle mosse concesse, e si passa al mondo vero con cautela, perché il simulatore è sempre un po' diverso.
+@ In the program we may fall a thousand times. A robotic arm, a therapy, a car cannot. We learn in a simulator, with a limit on the moves allowed, and pass to the real world with caution, because the simulator is always a little different.
+:::
+::: errore Scambiare la mossa per la causa ¦ Mistaking the move for the cause
+L'agente accredita alla mossa ciò che viene dopo. Se il premio dipende da qualcosa di nascosto, che nello stato manca, impara superstizioni: un gesto inutile che per caso ha preceduto due vittorie.
+@ The agent credits the move with what comes after. If the reward depends on something hidden, missing from the state, it learns superstitions: a useless gesture that by chance preceded two victories.
+:::
+
+# esercizi
+::: esercizio Aggiornare una tabella ¦ Updating a table [base]
+Con $\alpha=0{,}1$ e $\gamma=0{,}9$, $Q(s,a)=2$. L'agente riceve $r=1$ e arriva in $s'$ dove le stime sono $3$ e $5$. Quanto vale la nuova $Q(s,a)$ con il Q-learning? E con SARSA, se la mossa seguente è la prima? E se $s'$ è finale?
+@ With $\alpha=0.1$ and $\gamma=0.9$, $Q(s,a)=2$. The agent receives $r=1$ and arrives in $s'$ where the estimates are $3$ and $5$. What is the new $Q(s,a)$ with Q-learning? And with SARSA, if the next move is the first? And if $s'$ is final?
+>>> soluzione
+**Q-learning.** $2+0{,}1(1+4{,}5-2)=2{,}35$.
+@ **Q-learning.** $2+0.1(1+4.5-2)=2.35$.
+---
+**SARSA.** $2+0{,}1(1+2{,}7-2)=2{,}17$. **Stato finale.** $2+0{,}1(1-2)=1{,}9$.
+@ **SARSA.** $2+0.1(1+2.7-2)=2.17$. **Final state.** $2+0.1(1-2)=1.9$.
+:::
+::: esercizio Il ritardo in autostrada ¦ The delay on the motorway [base]
+La stima per il tragitto da casa al lavoro è $30$ minuti. Oggi in autostrada, dopo $10$ minuti, la stima del tempo restante è $35$. Con $\alpha=0{,}4$ e $\gamma=1$, quanto diventa la prima stima? Se ogni giorno succedesse lo stesso, a che cosa tenderebbe?
+@ The estimate for the trip from home to work is $30$ minutes. Today on the motorway, after $10$ minutes, the estimate of the remaining time is $35$. With $\alpha=0.4$ and $\gamma=1$, what does the first estimate become? If the same happened every day, what would it tend to?
+>>> soluzione
+**La correzione.** $30+0{,}4(10+35-30)=36$.
+@ **The correction.** $30+0.4(10+35-30)=36$.
+---
+**A lungo andare** $45$: ogni giorno la distanza si riduce del $40\%$.
+@ **In the long run** $45$: every day the distance shrinks by $40\%$.
+:::
+::: esercizio Quando conviene il largo ¦ When keeping clear pays [medio]
+Semplifichiamo: la strada corta costa $13$, più $100$ per ogni caduta attesa; quella larga $17$ senza cadute. Con $10$ caselle a rischio e probabilità $\tfrac\varepsilon4$ di cadere in ognuna, per quali $\varepsilon$ conviene la corta? Perché il conto vero è ancora più severo?
+@ Let us simplify: the short road costs $13$, plus $100$ for every expected fall; the wide one $17$ without falls. With $10$ squares at risk and probability $\tfrac\varepsilon4$ of falling in each, for which $\varepsilon$ does the short one pay? Why is the true account even more severe?
+>>> soluzione
+**Le cadute attese.** Circa $10\cdot\tfrac\varepsilon4=2{,}5\,\varepsilon$, che costano $250\,\varepsilon$.
+@ **The expected falls.** About $10\cdot\tfrac\varepsilon4=2.5\,\varepsilon$, which cost $250\,\varepsilon$.
+---
+**Il confronto.** $13+250\varepsilon<17$ dà $\varepsilon<0{,}016$: meno di due mosse a caso su cento.
+@ **The comparison.** $13+250\varepsilon<17$ gives $\varepsilon<0.016$: fewer than two random moves in a hundred.
+---
+**Più severo**, perché dopo ogni caduta si riparte dall'inizio e si rischia di nuovo.
+@ **More severe**, because after every fall we start again from the beginning and take the risk again.
+:::
+::: esercizio Una tabella impossibile ¦ An impossible table [medio]
+Una vecchia console mostra $84\times84$ punti con $4$ grigi e si guardano $4$ schermi insieme, con $18$ mosse possibili. Quante righe avrebbe la tabella, come potenza di dieci? Perché una rete può cavarsela con un milione di pesi?
+@ An old console shows $84\times84$ dots with $4$ greys and we look at $4$ screens together, with $18$ possible moves. How many rows would the table have, as a power of ten? Why can a network manage with a million weights?
+>>> soluzione
+**Le righe.** $4^{84\cdot84\cdot4}=4^{28\,224}$, e $28\,224\cdot\log_{10}4\approx 16\,993$: un numero con quasi diciassettemila cifre.
+@ **The rows.** $4^{84\cdot84\cdot4}=4^{28\,224}$, and $28\,224\cdot\log_{10}4\approx 16\,993$: a number with almost seventeen thousand digits.
+---
+**La rete** riconosce palle, bordi, nemici, senza ricordare gli schermi uno per uno. Schermi mai visti ricevono così stime vicine a quelle di schermi che somigliano loro.
+@ **The network** recognises balls, edges, enemies, without remembering the screens one by one. Screens never seen thus receive estimates close to those of screens that resemble them.
+:::
+::: esercizio Troppo ottimismo ¦ Too much optimism [avanzato]
+In uno stato ci sono due mosse, entrambe di valore vero $0$. Le stime sono indipendenti e valgono $+1$ o $-1$ con probabilità $\tfrac12$. Quanto vale in media il massimo? Con due coppie di stime indipendenti, una per scegliere e una per valutare, che cosa cambia? E con $K$ mosse a che cosa tende il massimo?
+@ In a state there are two moves, both of true value $0$. The estimates are independent and are $+1$ or $-1$ with probability $\tfrac12$. What is the mean of the maximum? With two independent pairs of estimates, one to choose and one to evaluate, what changes? And with $K$ moves what does the maximum tend to?
+>>> soluzione
+**Il massimo** è $-1$ solo se entrambe lo sono: $\tfrac34\cdot1-\tfrac14\cdot1=0{,}5$.
+@ **The maximum** is $-1$ only if both are: $\tfrac34\cdot1-\tfrac14\cdot1=0.5$.
+---
+**Due coppie.** La prima indica una mossa. La seconda ignora quella scelta e la valuta in media $0$, il valore giusto.
+@ **Two pairs.** The first points to a move. The second is unaware of that choice and evaluates it on average $0$, the right value.
+---
+**Con $K$ mosse.** $1-2\cdot2^{-K}$, che tende a $1$: più mosse si confrontano, più l'illusione cresce. È lo stesso effetto dei confronti multipli in statistica.
+@ **With $K$ moves.** $1-2\cdot2^{-K}$, which tends to $1$: the more moves are compared, the more the illusion grows. It is the same effect as multiple comparisons in statistics.
+:::
+
+# domande
+::: domanda Perché una stima per coppia ¦ Why one estimate per pair
+Che cosa permette di fare $Q(s,a)$ che $V(s)$ da solo non permette?
+@ What does $Q(s,a)$ allow that $V(s)$ alone does not?
+( ) Contare anche i premi lontani. | Li contano entrambi.
+@ Counting distant rewards too. | Both count them.
+(x) Scegliere la mossa senza sapere dove porta. | Con $V$ bisogna conoscere le probabilità di arrivo di ogni mossa.
+@ Choosing the move without knowing where it leads. | With $V$ we need to know the arrival probabilities of every move.
+( ) Occupare meno memoria. | Occupa di più: un numero per ogni coppia.
+@ Taking less memory. | It takes more: one number for every pair.
+:::
+::: domanda Imparare da un registro ¦ Learning from a log
+Hai le partite registrate di un giocatore mediocre, e vuoi ricavarne la strategia migliore. Quale regola è adatta?
+@ You have the recorded games of a mediocre player, and want to obtain the best policy from them. Which rule is suitable?
+( ) Nessuna: bisogna giocare di persona. | Giocare aiuta a provare mosse mancanti, e le partite altrui insegnano già molto.
+@ Neither: one must play in person. | Playing helps to try missing moves, and other people's games already teach a lot.
+( ) SARSA. | Stimerebbe quanto vale giocare come quel giocatore.
+@ SARSA. | It would estimate how much it is worth to play like that player.
+(x) Il Q-learning, purché nel registro ci siano anche le mosse buone. | Valuta la mossa migliore di ogni posto, chiunque abbia giocato.
+@ Q-learning, provided the log also contains the good moves. | It evaluates the best move of every place, whoever played.
+:::
+::: domanda La curva che peggiora ¦ The curve that gets worse
+Un agente con Q-learning ha imparato la strada più corta, e il raccolto durante l'apprendimento resta basso. Che cosa succede se si azzerano le mosse a caso?
+@ An agent with Q-learning has learned the shortest road, and its takings during learning stay low. What happens if the random moves are set to zero?
+( ) Resta basso: la strada è sbagliata. | La strada è la migliore per chi non sbaglia.
+@ They stay low: the road is wrong. | The road is the best for someone who does not err.
+( ) Deve ricominciare a imparare. | La tabella resta quella, e cambia solo il modo di usarla.
+@ It must start learning again. | The table stays the same, and only the way of using it changes.
+(x) Sale subito a $-13$. | Le perdite venivano dai passi falsi sull'orlo.
+@ They rise at once to $-13$. | The losses came from the false steps along the edge.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Senza conoscere le regole si correggono le stime con ciò che ogni passo fa trovare.
+@ Without knowing the rules we correct the estimates with what every step turns up.
+- Si stima il valore delle coppie stato e mossa: scegliere diventa guardare una riga.
+@ We estimate the value of pairs of state and move: choosing becomes looking at a row.
+- Il Q-learning mira alla strategia migliore, SARSA valuta quella seguita, errori compresi.
+@ Q-learning aims at the best policy, SARSA evaluates the one followed, errors included.
+- Con molti stati la tabella diventa una rete, e il massimo di stime rumorose rende troppo ottimisti.
+@ With many states the table becomes a network, and the maximum of noisy estimates makes us too optimistic.
+:::
+**Prima di questa lezione**: [Il valore di uno stato](unit:apprendimento-per-rinforzo-2).
+@ **Before this lesson**: [The value of a state](unit:apprendimento-per-rinforzo-2).
+**Dopo questa lezione**: [Dai giochi ai robot](unit:apprendimento-per-rinforzo-4).
+@ **After this lesson**: [From games to robots](unit:apprendimento-per-rinforzo-4).
+**Per approfondire**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitolo 6; C. Watkins, P. Dayan, «Q-learning», 1992; V. Mnih e altri, «Human-level control through deep reinforcement learning», 2015.
+@ **Further reading**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapter 6; C. Watkins, P. Dayan, “Q-learning”, 1992; V. Mnih and others, “Human-level control through deep reinforcement learning”, 2015.

@@ -1,0 +1,285 @@
+unit: metodi-kernel-3
+titolo: Errori ammessi ¦ Errors allowed
+sottotitolo: Quando i gruppi si mescolano: il prezzo di ogni torto ¦ When the groups mix: the price of every wrong
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una strada impossibile ¦ An impossible road
+Fra le due specie di iris una strada senza fiori è impossibile, perché qualche *versicolor* ha il petalo di una *virginica*. Il metodo della strada più larga, con la sua regola di zero errori, si rifiuta di rispondere. E anche quando la strada esiste, un solo dato trascritto male può ridurla a un sentiero.
+@ Between the two species of iris the road without flowers does not exist: some *versicolor* have the petal of a *virginica*. The method of the widest road, with its rule of zero errors, refuses to answer. And even when the road exists, a single badly transcribed datum may reduce it to a path.
+:::
+Serve un compromesso: qualche casa può stare sulla strada, pagando. Quanto costa ogni metro di invasione è una scelta, e quella scelta decide che modello si ottiene.
+@ We need a compromise: some houses may stand on the road, by paying. How much every metre of intrusion costs is a choice, and that choice decides which model we get.
+
+# idea
+::: idea Una multa proporzionale ¦ A proportional fine
+Il sindaco vuole una strada larga e accetta qualche tettoia che sporge. Chi sporge paga una multa proporzionale ai metri occupati. Se la multa è altissima la strada torna strettissima, pur di evitare ogni tettoia. Se è bassa la strada si allarga e passa sopra molti giardini. Il livello della multa decide il carattere della città.
+@ The mayor wants a wide road and accepts a few canopies that stick out. Whoever sticks out pays a fine proportional to the metres occupied. If the fine is very high the road becomes very narrow again, so as to avoid every canopy. If it is low the road widens and passes over many gardens. The level of the fine decides the character of the town.
+:::
+Nel metodo la multa per unità si chiama $C$.
+@ In the method the fine per unit is called $C$.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La multa si paga anche stando dalla parte giusta, se si è troppo vicini alla mezzeria.
+@ The fine is paid even on the right side, if one is too close to the centre line.
+- Il sindaco conosce il valore di un giardino. Qui $C$ si sceglie provando, con la validazione.
+@ The mayor knows the value of a garden. Here $C$ is chosen by trying, with validation.
+
+# esperimento
+::: previsione Alzare la multa ¦ Raising the fine
+Sui petali si passa da $C=0{,}1$ a $C=100$. Che cosa succede alla strada e ai punti che la decidono?
+@ On the petals we go from $C=0.1$ to $C=100$. What happens to the road and to the points that decide it?
+( ) Si allarga, e i punti di supporto aumentano.
+@ It widens, and the support points increase.
+(x) Si stringe, e i punti di supporto diminuiscono.
+@ It narrows, and the support points decrease.
+( ) Resta uguale, cambiano gli errori.
+@ It stays the same, the errors change.
+( ) Gli errori scendono a zero.
+@ The errors fall to zero.
+>>> esito
+La larghezza passa da $1{,}31$ a $0{,}22$ centimetri e i punti di supporto da $50$ a $12$. Gli errori sui fiori visti sono $5$ nel primo caso e $6$ nel secondo: la multa conta i metri, e un modello può pagare di meno sbagliando un fiore in più.
+@ The width goes from $1.31$ to $0.22$ centimetres and the support points from $50$ to $12$. The errors on the flowers seen are $5$ in the first case and $6$ in the second: the fine counts metres, and a model may pay less by getting one more flower wrong.
+:::
+::: laboratorio margine
+{"vista":"morbido","dati":"lune","kernel":"gauss"}
+---
+Con il kernel a campana muovi $C$ e $\gamma$. Cerca la coppia che sbaglia di meno sui punti mai visti, e guarda che forma ha il confine.
+@ With the bell kernel move $C$ and $\gamma$. Look for the pair that errs least on the points never seen, and see what shape the border has.
+:::
+
+# formalismo
+::: lettura Margine morbido ¦ Soft margin
+{{fig:invasioni}}
+---
+Tre punti fuori posto. Misurate in mezze strade, le invasioni valgono $0{,}5$, $0{,}7$ e $1{,}4$: l'ultimo ha superato la metà, ed è dal lato sbagliato.
+@ Three points out of place. Measured in half roads, the intrusions are $0.5$, $0.7$ and $1.4$: the last has passed the middle, and is on the wrong side.
+$$\min_{w,b,\xi}\ \parte{w}{\tfrac12\lVert w\rVert^2}+\parte{c}{C}\sum_i\parte{x}{\xi_i}\qquad\text{⟦con¦with⟧}\quad y_i(w\cdot x_i+b)\ge1-\xi_i,\quad \xi_i\ge0$$
+[w] ⟦strada larga¦wide road⟧ : lo stesso termine di prima, che spinge ad allargare
+@ the same term as before, which pushes to widen
+[c] ⟦prezzo¦price⟧ : quanto costa un'unità di invasione; con $C\to\infty$ si torna alla strada senza errori
+@ how much one unit of intrusion costs; with $C\to\infty$ we are back to the road without errors
+[x] ⟦invasione¦intrusion⟧ : zero per chi sta al suo posto, fra $0$ e $1$ per chi è sulla strada dal lato giusto, oltre $1$ per chi è dal lato sbagliato
+@ zero for whoever is in place, between $0$ and $1$ for whoever is on the road on the right side, above $1$ for whoever is on the wrong side
+:::
+Nell'ottimo $\xi_i=\max(0,\,1-y_if(x_i))$. Quindi il problema si riscrive come una perdita più un freno:
+@ At the optimum $\xi_i=\max(0,\,1-y_if(x_i))$. So the problem can be rewritten as a loss plus a brake:
+= $$\min_{w,b}\ \sum_i\max\big(0,\,1-y_if(x_i)\big)+\frac1{2C}\lVert w\rVert^2.$$
+La perdita si chiama **cerniera**, per la forma del suo grafico. La logistica con il freno ha la stessa struttura, con $\ln(1+e^{-yf})$ al posto della cerniera. Un $C$ grande corrisponde a un freno leggero.
+@ The loss is called **hinge**, from the shape of its graph. The logistic with a brake has the same structure, with $\ln(1+e^{-yf})$ in place of the hinge. A large $C$ corresponds to a light brake.
+::: legge Tre specie di punti ¦ Three kinds of points
+Nella soluzione $w=\sum\alpha_iy_ix_i$ si ha $0\le\alpha_i\le C$, e
+@ In the solution $w=\sum\alpha_iy_ix_i$ we have $0\le\alpha_i\le C$, and
+- $\alpha_i=0$: il punto sta fuori dalla strada, dal lato giusto;
+@ - $\alpha_i=0$: the point lies off the road, on the right side;
+- $0<\alpha_i<C$: il punto sta esattamente sul bordo;
+@ - $0<\alpha_i<C$: the point lies exactly on the edge;
+- $\alpha_i=C$: il punto sta sulla strada o dal lato sbagliato.
+@ - $\alpha_i=C$: the point lies on the road or on the wrong side.
+:::
+Nessun punto può pesare più di $C$: un dato assurdo ha un'influenza limitata.
+@ No point can weigh more than $C$: an absurd datum has a limited influence.
+| $C$ | larghezza | punti di supporto | errori sui visti | lasciando fuori uno |
+@ | $C$ | width | support points | errors on those seen | leaving one out |
+|---|---|---|---|---|
+= | $⟦0{,}1¦0.1⟧$ | $⟦1{,}31¦1.31⟧$ | $50$ | $5$ | $7$ |
+= | $1$ | $⟦0{,}64¦0.64⟧$ | $24$ | $5$ | $5$ |
+= | $10$ | $⟦0{,}36¦0.36⟧$ | $15$ | $5$ | $6$ |
+= | $100$ | $⟦0{,}22¦0.22⟧$ | $12$ | $6$ | $7$ |
+**Con un kernel** le manopole sono due. La $\gamma$ della campana fissa la distanza oltre cui i punti si ignorano, $C$ quanto si è severi. Si provano insieme, su una griglia di potenze di dieci, con la validazione incrociata. Alcuni programmi usano come nome $\lambda=1/C$, altri dividono per il numero di dati: va controllato.
+@ **With a kernel** there are two knobs. The $\gamma$ of the bell fixes the distance beyond which points ignore each other, $C$ how strict we are. They are tried together, on a grid of powers of ten, with cross-validation. Some programs use as a name $\lambda=1/C$, others divide by the number of data: it must be checked.
+**Più di due classi.** Si addestra un confine per ogni coppia di classi, $\tfrac{K(K-1)}2$ in tutto, e si fanno votare. Con dieci cifre sono $45$ confini, ognuno su un quinto dei dati.
+@ **More than two classes.** We train one border for every pair of classes, $\tfrac{K(K-1)}2$ in all, and have them vote. With ten digits there are $45$ borders, each on one fifth of the data.
+::: approfondimento Una scommessa a cena ¦ A bet over dinner
+Nel $1995$ Corinna Cortes e Vladimir Vapnik pubblicarono il margine morbido, provandolo su cifre scritte a mano prese dalle buste postali. Lo stesso anno, ai laboratori Bell, Vapnik e il suo capo Larry Jackel firmarono due scommesse, con una cena in palio. Jackel sosteneva che entro il $2000$ si sarebbe capito perché le grandi reti neurali funzionano. Vapnik, che entro il $2005$ nessuno sano di mente avrebbe usato reti come quelle di allora. Testimone, Yann LeCun. Persero entrambi. Le macchine a vettori di supporto dominarono per quindici anni, e poi le reti tornarono.
+@ In $1995$ Corinna Cortes and Vladimir Vapnik published the soft margin, testing it on handwritten digits taken from postal envelopes. In the same year, at Bell Labs, Vapnik and his boss Larry Jackel signed two bets, with a dinner at stake. Jackel held that by $2000$ people would have understood why large neural networks work. Vapnik, that by $2005$ no one in their right mind would use networks like those of the time. The witness was Yann LeCun. Both lost. Support vector machines ruled for fifteen years, and then the networks came back.
+:::
+
+# dimostrazione
+**La cerniera.** Fissati $w$ e $b$, ogni $\xi_i$ deve essere almeno $0$ e almeno $1-y_if(x_i)$, e costa. Conviene il valore più piccolo, cioè il massimo fra i due. Sostituendo e dividendo per $C$ si trova la forma con la perdita. $\square$
+@ **The hinge.** With $w$ and $b$ fixed, every $\xi_i$ must be at least $0$ and at least $1-y_if(x_i)$, and it costs. The smallest value is best, that is the larger of the two. Substituting and dividing by $C$ we find the form with the loss. $\square$
+**Le tre specie.** Con moltiplicatori $\alpha_i$ per i margini e $\mu_i$ per $\xi_i\ge0$, la derivata rispetto a $\xi_i$ dà $C=\alpha_i+\mu_i$: quindi $0\le\alpha_i\le C$. Nell'ottimo $\alpha_i[y_if(x_i)-1+\xi_i]=0$ e $\mu_i\xi_i=0$.
+@ **The three kinds.** With multipliers $\alpha_i$ for the margins and $\mu_i$ for $\xi_i\ge0$, the derivative with respect to $\xi_i$ gives $C=\alpha_i+\mu_i$: so $0\le\alpha_i\le C$. At the optimum $\alpha_i[y_if(x_i)-1+\xi_i]=0$ and $\mu_i\xi_i=0$.
+Se $\xi_i>0$ allora $\mu_i=0$ e $\alpha_i=C$. Se $0<\alpha_i<C$ allora $\mu_i>0$, $\xi_i=0$ e $y_if(x_i)=1$. Se $\alpha_i=0$ allora $\xi_i=0$ e $y_if(x_i)\ge1$. $\square$
+@ If $\xi_i>0$ then $\mu_i=0$ and $\alpha_i=C$. If $0<\alpha_i<C$ then $\mu_i>0$, $\xi_i=0$ and $y_if(x_i)=1$. If $\alpha_i=0$ then $\xi_i=0$ and $y_if(x_i)\ge1$. $\square$
+**Un tetto agli errori.** Ogni punto sbagliato ha $\xi_i\ge1$, quindi la somma delle invasioni è un tetto al numero di errori. Renderla piccola tiene bassi gli errori, senza renderli minimi. $\square$
+@ **A ceiling on the errors.** Every wrong point has $\xi_i\ge1$, so the sum of the intrusions is a ceiling on the number of errors. Making it small keeps the errors low, without making them minimal. $\square$
+
+# esempi
+::: esempio Quanto paga ogni fiore ¦ How much every flower pays
+Con $C=1$ sui petali $f=-14{,}415+2{,}183\,\ell+2{,}254\,w$. Quanto pagano una *virginica* di $5{,}0\times1{,}7$ e una *versicolor* con le stesse misure? E una *versicolor* di $4{,}5\times1{,}5$?
+@ With $C=1$ on the petals $f=-14.415+2.183\,\ell+2.254\,w$. How much do a *virginica* of $5.0\times1.7$ and a *versicolor* with the same measurements pay? And a *versicolor* of $4.5\times1.5$?
+**Il primo punto.** $f\approx 0{,}33$. Se è *virginica*, $\xi=1-0{,}33=0{,}67$: dal lato giusto, sulla strada. Se è *versicolor*, $\xi=1{,}33$: dal lato sbagliato.
+@ **The first point.** $f\approx 0.33$. If it is *virginica*, $\xi=1-0.33=0.67$: on the right side, on the road. If it is *versicolor*, $\xi=1.33$: on the wrong side.
+**Il secondo.** $f\approx-1{,}21$: per una *versicolor* $y f=1{,}21\ge1$, niente da pagare.
+@ **The second.** $f\approx-1.21$: for a *versicolor* $yf=1.21\ge1$, nothing to pay.
+**La lettura.** Dei cento fiori, $25$ stanno sul bordo o oltre. Gli altri settantacinque potrebbero mancare.
+@ **The reading.** Of the hundred flowers, $25$ are on the edge or beyond. The other seventy-five could be missing.
+:::
+::: esempio Una griglia di prove ¦ A grid of trials
+Sui due archi del laboratorio, con dieci pieghe su cento punti, gli errori sono $15$ per $(\gamma=0{,}1,\,C=0{,}1)$, $8$ per $(1,1)$, $18$ per $(30;\,0{,}1)$, $18$ per $(30,100)$. Quale coppia tieni?
+@ On the laboratory's two arcs, with ten folds on a hundred points, the errors are $15$ for $(\gamma=0.1,\,C=0.1)$, $8$ for $(1,1)$, $18$ for $(30,\,0.1)$, $18$ for $(30,100)$. Which pair do you keep?
+**La scelta.** $(1,1)$. Sui mille punti nuovi quella coppia sbaglia il $10{,}2\%$, le altre $18{,}7\%$, $19{,}3\%$ e $15{,}6\%$.
+@ **The choice.** $(1,1)$. On the thousand new points that pair errs $10.2\%$ of the time, the others $18.7\%$, $19.3\%$ and $15.6\%$.
+**La lettura.** Ai due estremi si sbaglia per motivi opposti. Con $\gamma$ piccola il confine è quasi dritto; con $\gamma$ grande ogni punto ha il suo cerchietto.
+@ **The reading.** At the two extremes we err for opposite reasons. With a small $\gamma$ the border is almost straight; with a large $\gamma$ every point has its own little circle.
+:::
+::: esempio Dieci malati e novanta sani ¦ Ten ill and ninety healthy
+Con classi così diverse il modello può pagare le dieci multe e dichiarare tutti sani. Come si rimedia?
+@ With classes this different the model may pay the ten fines and declare everyone healthy. How do we remedy it?
+**Due prezzi.** Si usa $C_+$ per i malati e $C_-$ per i sani, per esempio $C_+=9C_-$: così i due gruppi pesano uguale.
+@ **Two prices.** We use $C_+$ for the ill and $C_-$ for the healthy, for example $C_+=9C_-$: this way the two groups weigh the same.
+**La lettura.** È come copiare nove volte ogni malato. Il rapporto fra i prezzi va poi deciso dai costi veri degli errori, come per la soglia.
+@ **The reading.** It is like copying every ill person nine times. The ratio between the prices should then be decided by the real costs of the errors, as for the threshold.
+:::
+```python Provare tutte le strade ¦ Trying all the roads
+x = [0, 1, 1, 2, 4, 5]
+y = [-1, -1, -1, 1, 1, 1]
+
+def ⟦spesa¦cost⟧(w, b, C):
+    return w * w / 2 + C * sum(max(0, 1 - s * (w * v + b)) for v, s in zip(x, y))
+
+for C in (0.3, 1, 1.5, 2, 10):
+    ⟦migliore¦best⟧ = None
+    for k in range(1, 3001):
+        w = k / 1000
+        # ⟦per ogni w, la b migliore mette un punto sul bordo¦for every w, the best b puts a point on the edge⟧
+        for v, s in zip(x, y):
+            b = s - w * v
+            c = ⟦spesa¦cost⟧(w, b, C)
+            if ⟦migliore¦best⟧ is None or c < ⟦migliore¦best⟧[0] - 1e-12:
+                ⟦migliore¦best⟧ = (c, w, b)
+    c, w, b = ⟦migliore¦best⟧
+    print(f"C={C:<4} ⟦larga¦width⟧ {2 / w:5.2f}  ⟦confine¦border⟧ {-b / w:5.2f}  f(2) = {w * 2 + b:5.2f}")
+>>> uscita
+⟦C=0.3  larga  3.00  confine  2.50  f(2) = -0.33¦C=0.3  width  3.00  border  2.50  f(2) = -0.33⟧
+⟦C=1    larga  2.00  confine  2.00  f(2) =  0.00¦C=1    width  2.00  border  2.00  f(2) =  0.00⟧
+⟦C=1.5  larga  1.33  confine  1.67  f(2) =  0.50¦C=1.5  width  1.33  border  1.67  f(2) =  0.50⟧
+⟦C=2    larga  1.00  confine  1.50  f(2) =  1.00¦C=2    width  1.00  border  1.50  f(2) =  1.00⟧
+⟦C=10   larga  1.00  confine  1.50  f(2) =  1.00¦C=10   width  1.00  border  1.50  f(2) =  1.00⟧
+```
+Il punto in $2$ è positivo, vicinissimo ai negativi. Con $C$ grande la strada gli si stringe accanto. Abbassando $C$ si allarga, e il punto finisce sul confine, poi oltre.
+@ The point at $2$ is positive, very close to the negatives. With a large $C$ the road squeezes in beside it. Lowering $C$ it widens, and the point ends up on the border, then beyond.
+
+# errori
+::: errore Lasciare i valori predefiniti ¦ Leaving the default values
+$C=1$ e $\gamma=1$ non hanno nulla di speciale. Cambiando l'unità di una misura, la stessa $\gamma$ diventa cento volte troppo grande o troppo piccola.
+@ $C=1$ and $\gamma=1$ are nothing special. Changing the unit of a measurement, the same $\gamma$ becomes a hundred times too large or too small.
+:::
+::: errore Scegliere con l'errore sui dati visti ¦ Choosing by the error on the data seen
+Con $\gamma$ grande scende sempre a zero. Un segnale d'allarme è il numero di punti di supporto: se sono quasi tutti, il modello è un elenco di dati.
+@ With a large $\gamma$ it always falls to zero. A warning sign is the number of support points: if they are almost all of them, the model is a list of data.
+:::
+::: errore Credere che più $C$ sia più severo con gli errori veri ¦ Believing that more $C$ is stricter with real errors
+Un $C$ alto è severo con i dati visti, compresi quelli trascritti male. Sui dati nuovi può sbagliare di più.
+@ A high $C$ is strict with the data seen, including the badly transcribed ones. On new data it may err more.
+:::
+
+# esercizi
+::: esercizio Contare le multe ¦ Counting the fines [base]
+Quattro punti hanno $y f=2$, $1$, $0{,}4$, $-0{,}5$. Trova le invasioni, quanti sono sbagliati, e la spesa totale con $C=2$ e $\lVert w\rVert=1$.
+@ Four points have $yf=2$, $1$, $0.4$, $-0.5$. Find the intrusions, how many are wrong, and the total cost with $C=2$ and $\lVert w\rVert=1$.
+>>> soluzione
+**Le invasioni.** $0$, $0$, $0{,}6$, $1{,}5$. È sbagliato soltanto l'ultimo.
+@ **The intrusions.** $0$, $0$, $0.6$, $1.5$. Only the last is wrong.
+---
+**La spesa.** $\tfrac12+2\cdot2{,}1=4{,}7$.
+@ **The cost.** $\tfrac12+2\cdot2.1=4.7$.
+:::
+::: esercizio Riconoscere i punti ¦ Recognising the points [base]
+Con $C=1$ tre punti hanno $\alpha=0$, $0{,}3$, $1$. Dove stanno rispetto alla strada? Quale, tolto, lascia tutto uguale?
+@ With $C=1$ three points have $\alpha=0$, $0.3$, $1$. Where do they lie with respect to the road? Which one, removed, leaves everything the same?
+>>> soluzione
+**I posti.** Fuori, dal lato giusto. Sul bordo. Sulla strada o oltre.
+@ **The places.** Off it, on the right side. On the edge. On the road or beyond.
+---
+**Quello inutile** è il primo.
+@ **The useless one** is the first.
+:::
+::: esercizio Il punto scomodo ¦ The awkward point [medio]
+Un negativo in $0$, due in $1$; positivi in $2$, $4$, $5$. Il bordo negativo passa per $1$. Scrivi la spesa in funzione di $w$ per $\tfrac23\le w\le2$, e trova la strada migliore per ogni $C$ fra $\tfrac23$ e $2$. Per quale $C$ il punto in $2$ sta sul confine?
+@ One negative at $0$, two at $1$; positives at $2$, $4$, $5$. The negative edge passes through $1$. Write the cost as a function of $w$ for $\tfrac23\le w\le2$, and find the best road for every $C$ between $\tfrac23$ and $2$. For which $C$ does the point at $2$ lie on the border?
+>>> soluzione
+**La spesa.** $f(x)=w(x-1)-1$, quindi $f(2)=w-1$ e $\xi=2-w$. Gli altri positivi stanno a posto se $3w-1\ge1$. La spesa è $\tfrac12w^2+C(2-w)$.
+@ **The cost.** $f(x)=w(x-1)-1$, so $f(2)=w-1$ and $\xi=2-w$. The other positives are in place if $3w-1\ge1$. The cost is $\tfrac12w^2+C(2-w)$.
+---
+**Il minimo.** La derivata $w-C$ si annulla in $w=C$: la strada è larga $\tfrac2C$. Da $C=2$ in poi si ha la strada senza errori, larga $1$.
+@ **The minimum.** The derivative $w-C$ vanishes at $w=C$: the road is $\tfrac2C$ wide. From $C=2$ on we have the road without errors, $1$ wide.
+---
+**Sul confine.** $f(2)=0$ per $w=1$, cioè $C=1$.
+@ **On the border.** $f(2)=0$ for $w=1$, that is $C=1$.
+:::
+::: esercizio Il limite delle molte classi ¦ The limit of many classes [medio]
+Con $K$ classi di $m$ casi ciascuna si addestra un confine per coppia. Il tempo di un addestramento cresce come il quadrato dei casi. Confronta il lavoro con quello di $K$ confini «una contro tutte».
+@ With $K$ classes of $m$ cases each we train one border per pair. The time of a training grows as the square of the cases. Compare the work with that of $K$ “one against all” borders.
+>>> soluzione
+**A coppie.** $\tfrac{K(K-1)}2\,(2m)^2\approx2K^2m^2$.
+@ **In pairs.** $\tfrac{K(K-1)}2\,(2m)^2\approx2K^2m^2$.
+---
+**Una contro tutte.** $K\,(Km)^2=K^3m^2$: con dieci classi circa cinque volte tanto. Tanti problemi piccoli costano meno di pochi grandi.
+@ **One against all.** $K\,(Km)^2=K^3m^2$: with ten classes about five times as much. Many small problems cost less than a few large ones.
+:::
+::: esercizio Che cosa stima ogni perdita ¦ What each loss estimates [avanzato]
+In un punto la classe $+1$ ha probabilità $p$. Trova la $f$ che rende minima la perdita media con la cerniera e con la logistica $\ln(1+e^{-yf})$. Quale delle due permette di risalire a $p$?
+@ At a point class $+1$ has probability $p$. Find the $f$ that makes the mean loss smallest with the hinge and with the logistic $\ln(1+e^{-yf})$. Which of the two lets us recover $p$?
+>>> soluzione
+**La cerniera.** Fra $-1$ e $1$ la media è $p(1-f)+(1-p)(1+f)=1+(1-2p)f$, una retta; fuori cresce. Il minimo è in $f=1$ se $p>\tfrac12$, in $f=-1$ se $p<\tfrac12$.
+@ **The hinge.** Between $-1$ and $1$ the mean is $p(1-f)+(1-p)(1+f)=1+(1-2p)f$, a line; outside it grows. The minimum is at $f=1$ if $p>\tfrac12$, at $f=-1$ if $p<\tfrac12$.
+---
+**La logistica.** Annullando $-p\,\sigma(-f)+(1-p)\,\sigma(f)$ si trova $f=\ln\tfrac p{1-p}$.
+@ **The logistic.** Setting $-p\,\sigma(-f)+(1-p)\,\sigma(f)$ to zero we find $f=\ln\tfrac p{1-p}$.
+---
+**La lettura.** La cerniera punta diritta alla decisione e dimentica la probabilità. Chi ne ha bisogno usa la logistica, o tara i punteggi dopo.
+@ **The reading.** The hinge aims straight at the decision and forgets the probability. Whoever needs it uses the logistic, or calibrates the scores afterwards.
+:::
+
+# domande
+::: domanda Una multa infinita ¦ An infinite fine
+Che cosa succede con $C\to\infty$ quando le classi sono mescolate?
+@ What happens with $C\to\infty$ when the classes are mixed?
+( ) Il modello dichiara sempre la classe più numerosa. | Succede semmai con $C$ piccolissimo.
+@ The model always declares the larger class. | If anything it happens with a very small $C$.
+(x) Conta soltanto la somma delle invasioni, e la larghezza smette di pesare. | Il freno sparisce, e con un kernel ricco il modello insegue ogni punto.
+@ Only the sum of the intrusions counts, and the width stops weighing. | The brake disappears, and with a rich kernel the model chases every point.
+( ) Si ottiene la strada più larga senza errori. | Con classi mescolate quella strada non esiste.
+@ We obtain the widest road without errors. | With mixed classes that road does not exist.
+:::
+::: domanda Novantasei punti di supporto su cento ¦ Ninety-six support points out of a hundred
+Un modello con kernel a campana ha zero errori sui dati visti e $96$ punti di supporto su $100$. Che cosa sospetti?
+@ A model with a bell kernel has zero errors on the data seen and $96$ support points out of $100$. What do you suspect?
+( ) Che $C$ sia troppo piccolo. | Con $C$ piccolo molti punti stanno sulla strada, e gli errori sui visti di solito compaiono.
+@ That $C$ is too small. | With a small $C$ many points are on the road, and errors on those seen usually appear.
+( ) Che i dati siano pochi e vadano bene così. | Il conto dei punti di supporto parla del modello.
+@ That the data are few and fine as they are. | The count of support points speaks about the model.
+(x) Che $\gamma$ sia troppo grande: ogni punto decide soltanto per sé. | Nel laboratorio, con $\gamma=100$, sui punti nuovi si sbaglia il $20\%$.
+@ That $\gamma$ is too large: every point decides only for itself. | In the laboratory, with $\gamma=100$, on new points the error is $20\%$.
+:::
+::: domanda Un dato lontanissimo ¦ A very distant datum
+Una *versicolor* è stata registrata con misure enormi, in piena zona *virginica*. Quale metodo ne risente di meno?
+@ A *versicolor* has been recorded with enormous measurements, deep in the *virginica* zone. Which method suffers least from it?
+(x) Il margine morbido con $C$ moderato. | Il suo $\alpha$ è al massimo $C$, per quanto sia lontana.
+@ The soft margin with a moderate $C$. | Its $\alpha$ is at most $C$, however far it is.
+( ) La strada senza errori. | Con quel dato la strada smette di esistere.
+@ The road without errors. | With that datum the road ceases to exist.
+( ) I minimi quadrati sulle classi $\pm1$. | Il quadrato di uno scarto enorme domina la somma.
+@ Least squares on the classes $\pm1$. | The square of an enormous deviation dominates the sum.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il margine morbido ammette invasioni e le fa pagare $C$ per unità.
+@ The soft margin allows intrusions and makes them pay $C$ per unit.
+- È una perdita a cerniera più un freno: $C$ grande vuol dire freno leggero.
+@ It is a hinge loss plus a brake: a large $C$ means a light brake.
+- Contano i punti sul bordo e oltre; nessuno pesa più di $C$.
+@ The points on the edge and beyond count; none weighs more than $C$.
+- Con la campana, $C$ e $\gamma$ si scelgono insieme, con la validazione incrociata.
+@ With the bell, $C$ and $\gamma$ are chosen together, with cross-validation.
+:::
+**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Esami a rotazione](unit:impostazione-e-validazione-3).
+@ **Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Exams in rotation](unit:impostazione-e-validazione-3).
+**Dopo questa lezione**: [Prevedere con un'incertezza](unit:metodi-kernel-4).
+@ **After this lesson**: [Predicting with an uncertainty](unit:metodi-kernel-4).
+**Per approfondire**: C. Cortes, V. Vapnik, «Support-Vector Networks», *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 9.
+@ **Further reading**: C. Cortes, V. Vapnik, “Support-Vector Networks”, *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 9.

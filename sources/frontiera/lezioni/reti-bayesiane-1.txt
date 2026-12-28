@@ -1,0 +1,303 @@
+unit: reti-bayesiane-1
+titolo: Una mappa di cause e indizi ¦ A map of causes and clues
+sottotitolo: Poche frecce e poche tabelle per ragionare su molte cose incerte ¦ A few arrows and a few tables to reason about many uncertain things
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema L'erba è bagnata ¦ The grass is wet
+Esci e trovi l'erba bagnata. Ha piovuto, o si è acceso l'irrigatore? Poi noti che anche la strada è bagnata, e la pioggia diventa quasi certa. E dell'irrigatore, che cosa pensi ora? Nessuno te ne ha parlato, eppure la tua opinione su di lui è cambiata.
+@ You go out and find the grass wet. Did it rain, or did the sprinkler come on? Then you notice that the road is wet too, and rain becomes almost certain. And what do you now think about the sprinkler? Nobody has mentioned it, yet your opinion about it has changed.
+:::
+Cinque fatti incerti, ognuno sì o no, hanno $32$ combinazioni. Scrivere la probabilità di ognuna è possibile. Con quaranta fatti sarebbero mille miliardi. Serve un modo di raccontare il mondo con pochi numeri, e di calcolare come un indizio si propaga.
+@ Five uncertain facts, each yes or no, have $32$ combinations. Writing the probability of each is possible. With forty facts there would be a trillion. We need a way of telling the world with few numbers, and of calculating how a clue spreads.
+
+# idea
+::: idea Chi ascolta chi ¦ Who listens to whom
+In un paese le voci girano così: il fornaio ascolta il postino, la farmacista ascolta il fornaio e il medico, e nessuno di loro ascolta altri. Per prevedere che cosa dirà la farmacista basta sapere che cosa dicono fornaio e medico: tutto il resto passa di lì. Se disegni una freccia da chi parla a chi ascolta, hai la mappa. Accanto a ogni persona scrivi soltanto come reagisce a chi ascolta.
+@ In a village rumours travel like this: the baker listens to the postman, the pharmacist listens to the baker and the doctor, and none of them listens to anyone else. To predict what the pharmacist will say it is enough to know what the baker and the doctor say: everything else passes through them. If you draw an arrow from whoever speaks to whoever listens, you have the map. Next to every person you write only how they react to those they listen to.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le voci viaggiano nel verso delle frecce. Le **informazioni** viaggiano in entrambi: dall'erba bagnata si risale alla pioggia.
+@ Rumours travel along the arrows. **Information** travels both ways: from the wet grass we go back up to the rain.
+- Una freccia dice da chi dipende una tabella. Che indichi anche una causa è un'affermazione in più, da difendere.
+@ An arrow says on whom a table depends. That it also points to a cause is a further claim, to be defended.
+
+# esperimento
+::: previsione Trovare il colpevole ¦ Finding the culprit
+L'erba è bagnata: la probabilità che abbia piovuto è salita dal $34\%$ al $58\%$. Ora qualcuno ti dice che l'irrigatore era acceso. La probabilità della pioggia…
+@ The grass is wet: the probability that it rained has risen from $34\%$ to $58\%$. Now somebody tells you that the sprinkler was on. The probability of rain…
+( ) resta al $58\%$: irrigatore e pioggia non si toccano.
+@ stays at $58\%$: sprinkler and rain do not touch.
+( ) sale ancora.
+@ rises further.
+(x) scende, molto sotto il $58\%$.
+@ falls, well below $58\%$.
+( ) diventa zero.
+@ becomes zero.
+>>> esito
+Scende al $20\%$. L'irrigatore basta a spiegare l'erba, e la pioggia perde il suo indizio. Si dice che una causa **spiega via** l'altra. Nessuna freccia le unisce: le unisce l'effetto comune che hai osservato.
+@ It falls to $20\%$. The sprinkler is enough to explain the grass, and rain loses its clue. We say that one cause **explains away** the other. No arrow joins them: what joins them is the common effect you have observed.
+:::
+::: laboratorio indizi
+{"vista":"rete"}
+---
+Tocca un fatto per dichiararlo vero, poi falso, poi ignoto. Guarda quali altri si muovono, e di quanto.
+@ Tap a fact to declare it true, then false, then unknown. See which others move, and by how much.
+:::
+
+# formalismo
+::: lettura Rete bayesiana ¦ Bayesian network
+{{fig:retedelgiardino}}
+---
+Un grafo di frecce senza cicli, con una variabile per nodo, e per ogni nodo la probabilità dei suoi valori **dati i genitori**. Insieme definiscono
+@ A graph of arrows without cycles, with one variable per node, and for every node the probability of its values **given its parents**. Together they define
+$$\parte{c}{P(x_1,\dots,x_n)}=\prod_{i=1}^n\parte{t}{P(x_i\mid\text{⟦genitori di ¦parents of ⟧}x_i)}$$
+Nel disegno la rete del giardino, con la tabella dell'erba accesa accanto ai suoi due genitori, irrigatore e pioggia.
+@ The drawing shows the garden network, with the table of the grass lit up beside its two parents, sprinkler and rain.
+[c] ⟦tabella completa¦full table⟧ : la probabilità di ogni combinazione, da cui si ricava qualunque risposta
+@ the probability of every combination, from which any answer follows
+[t] ⟦tabella locale¦local table⟧ : poche righe, una per ogni combinazione dei soli genitori
+@ a few rows, one for every combination of the parents alone
+:::
+Per il giardino: nuvole $N$, irrigatore $I$, pioggia $P$, erba bagnata $E$, strada bagnata $S$.
+@ For the garden: clouds $N$, sprinkler $I$, rain $P$, wet grass $E$, wet road $S$.
+= $$P(N,I,P,E,S)=P(N)\,P(I\mid N)\,P(P\mid N)\,P(E\mid I,P)\,P(S\mid P).$$
+| nodo | genitori | probabilità di sì |
+@ | node | parents | probability of yes |
+|---|---|---|
+| $N$, nuvole | nessuno | $0{,}40$ |
+@ | $N$, clouds | none | $0.40$ |
+| $I$, irrigatore | $N$ | sereno $0{,}45$; nuvole $0{,}10$ |
+@ | $I$, sprinkler | $N$ | clear $0.45$; clouds $0.10$ |
+| $P$, pioggia | $N$ | sereno $0{,}10$; nuvole $0{,}70$ |
+@ | $P$, rain | $N$ | clear $0.10$; clouds $0.70$ |
+| $E$, erba | $I$, $P$ | nessuno $0{,}02$; sola pioggia $0{,}90$; solo irrigatore $0{,}85$; entrambi $0{,}98$ |
+@ | $E$, grass | $I$, $P$ | neither $0.02$; rain only $0.90$; sprinkler only $0.85$; both $0.98$ |
+| $S$, strada | $P$ | asciutto $0{,}05$; pioggia $0{,}92$ |
+@ | $S$, road | $P$ | dry $0.05$; rain $0.92$ |
+**Quanto si risparmia.** Sono $11$ numeri al posto di $31$. Con $n$ variabili a due valori e al massimo $k$ genitori bastano $n\,2^k$ numeri invece di $2^n-1$: con quaranta variabili e tre genitori, $320$ invece di un milione di milioni.
+@ **How much is saved.** They are $11$ numbers instead of $31$. With $n$ two-valued variables and at most $k$ parents $n\,2^k$ numbers are enough instead of $2^n-1$: with forty variables and three parents, $320$ instead of a million million.
+::: legge Che cosa promettono le frecce ¦ What the arrows promise
+Dati i suoi genitori, ogni variabile è indipendente da tutte quelle che non discendono da lei.
+@ Given its parents, every variable is independent of all those that do not descend from it.
+:::
+Sono le frecce **assenti** a contenere l'informazione. Fra nuvole e strada manca la freccia, perché sapendo se ha piovuto il cielo tace sulla strada.
+@ It is the **absent** arrows that contain the information. Between clouds and road the arrow is missing, because knowing whether it rained the sky is silent about the road.
+**Rispondere a una domanda.** $P(P\mid E)=\tfrac{P(P,E)}{P(E)}$, e sopra e sotto si somma la tabella completa sulle variabili che la domanda non nomina.
+@ **Answering a question.** $P(P\mid E)=\tfrac{P(P,E)}{P(E)}$, and above and below we sum the full table over the variables the question does not mention.
+| sapendo che | pioggia | irrigatore |
+@ | knowing that | rain | sprinkler |
+|---|---|---|
+| nulla | $34\%$ | $31\%$ |
+@ | nothing | $34\%$ | $31\%$ |
+| l'erba è bagnata | $58\%$ | $51\%$ |
+@ | the grass is wet | $58\%$ | $51\%$ |
+| erba e strada sono bagnate | $96\%$ | $20\%$ |
+@ | grass and road are wet | $96\%$ | $20\%$ |
+| l'erba è bagnata e l'irrigatore era acceso | $20\%$ | certo |
+@ | the grass is wet and the sprinkler was on | $20\%$ | certain |
+**Da dove vengono le frecce e i numeri.** Le frecce si chiedono di solito a chi conosce il campo, partendo dalle cause e scendendo agli effetti. I numeri si stimano dai dati contando: fra i giorni con le nuvole, in quanti è piovuto. Se una combinazione non si è mai vista si aggiunge un caso immaginario per ogni risposta, così nessuna casella resta a zero. Esistono anche metodi che cercano le frecce nei dati, e trovano al più una famiglia di mappe equivalenti.
+@ **Where the arrows and the numbers come from.** The arrows are usually asked of those who know the field, starting from the causes and going down to the effects. The numbers are estimated from data by counting: among the days with clouds, on how many it rained. If a combination has never been seen we add one imaginary case for every answer, so that no box stays at zero. There are also methods that look for the arrows in the data, and find at most a family of equivalent maps.
+::: approfondimento Porcellini d'India e diagnosi ¦ Guinea pigs and diagnoses
+Nel $1920$ il genetista Sewall Wright disegnò frecce fra le cause delle macchie nel pelo dei porcellini d'India, e calcolò quanto passava lungo ciascuna. Gli statistici diffidarono delle frecce per mezzo secolo. Negli anni ottanta Judea Pearl cercava un modo di far ragionare i computer con fatti incerti: i programmi di allora usavano regole con «fattori di certezza» sommati a mano, che contavano due volte lo stesso indizio. Le sue reti, chiamate bayesiane nel $1985$, risolvevano il problema con la sola probabilità. Uno dei primi usi fu la diagnosi delle malattie dei linfonodi, al livello degli specialisti.
+@ In $1920$ the geneticist Sewall Wright drew arrows between the causes of the spots in the coat of guinea pigs, and calculated how much passed along each. Statisticians distrusted arrows for half a century. In the eighties Judea Pearl was looking for a way of making computers reason with uncertain facts: the programs of the time used rules with “certainty factors” added by hand, which counted the same clue twice. His networks, called Bayesian in $1985$, solved the problem with probability alone. One of the first uses was the diagnosis of diseases of the lymph nodes, at the level of specialists.
+:::
+
+# dimostrazione
+**Dalla promessa al prodotto.** Si ordinano le variabili in modo che i genitori vengano prima. Vale sempre $P(x_1,\dots,x_n)=\prod_iP(x_i\mid x_1,\dots,x_{i-1})$. Fra le variabili precedenti ci sono i genitori di $x_i$, e nessuna discende da lei. Per la promessa, dati i genitori, le altre si possono togliere. $\square$
+@ **From the promise to the product.** We order the variables so that parents come first. It is always true that $P(x_1,\dots,x_n)=\prod_iP(x_i\mid x_1,\dots,x_{i-1})$. Among the preceding variables there are the parents of $x_i$, and none descends from it. By the promise, given the parents, the others can be removed. $\square$
+**Dal prodotto si ha davvero una probabilità.** I fattori sono positivi. Sommando sull'ultima variabile, che non è genitore di nessuno, il suo fattore somma a $1$ e sparisce; si ripete con la penultima, fino alla prima. Il totale è $1$. $\square$
+@ **The product really is a probability.** The factors are positive. Summing over the last variable, which is a parent of none, its factor sums to $1$ and disappears; we repeat with the last but one, down to the first. The total is $1$. $\square$
+
+# esempi
+::: esempio Una giornata precisa ¦ A precise day
+Quanto è probabile: nuvole, irrigatore spento, pioggia, erba bagnata, strada bagnata?
+@ How probable is: clouds, sprinkler off, rain, wet grass, wet road?
+**Il prodotto.** $0{,}40\cdot0{,}90\cdot0{,}70\cdot0{,}90\cdot0{,}92\approx 0{,}209$.
+@ **The product.** $0.40\cdot0.90\cdot0.70\cdot0.90\cdot0.92\approx 0.209$.
+**La lettura.** Una riga su $32$ prende un quinto della probabilità. Ogni fattore viene da una tabella diversa, e si può discutere da solo.
+@ **The reading.** One row out of $32$ takes a fifth of the probability. Every factor comes from a different table, and can be discussed on its own.
+:::
+::: esempio Un ladro o un temporale ¦ A burglar or a storm
+Un allarme suona con probabilità $0{,}95$ se c'è un intruso, $0{,}20$ se c'è un temporale, $0{,}97$ con entrambi, $0{,}002$ senza. Intrusi: $2\%$ delle notti. Temporali: $10\%$. L'allarme suona. Quanto è probabile l'intruso? E se senti tuonare?
+@ An alarm rings with probability $0.95$ if there is an intruder, $0.20$ if there is a storm, $0.97$ with both, $0.002$ without. Intruders: $2\%$ of nights. Storms: $10\%$. The alarm rings. How probable is the intruder? And if you hear thunder?
+**Le quattro notti con l'allarme.** Entrambi: $0{,}02\cdot0{,}1\cdot0{,}97=0{,}00194$. Solo intruso: $0{,}01710$. Solo temporale: $0{,}01960$. Nessuno: $0{,}00176$. Totale $0{,}0404$.
+@ **The four nights with the alarm.** Both: $0.02\cdot0.1\cdot0.97=0.00194$. Intruder only: $0.01710$. Storm only: $0.01960$. Neither: $0.00176$. Total $0.0404$.
+**L'intruso.** $\tfrac{0{,}01904}{0{,}0404}\approx 47\%$.
+@ **The intruder.** $\tfrac{0.01904}{0.0404}\approx 47\%$.
+**Con il tuono.** $\tfrac{0{,}00194}{0{,}00194+0{,}0196}\approx 9\%$. Il temporale ha spiegato l'allarme.
+@ **With thunder.** $\tfrac{0.00194}{0.00194+0.0196}\approx 9\%$. The storm has explained the alarm.
+:::
+::: esempio Frecce girate ¦ Turned arrows
+La stessa storia dell'allarme, con le due telefonate dei vicini, si può disegnare partendo dagli effetti: prima le telefonate, poi l'allarme, poi intruso e temporale. Quanti numeri servono?
+@ The same story of the alarm, with the two phone calls from the neighbours, can be drawn starting from the effects: first the calls, then the alarm, then intruder and storm. How many numbers are needed?
+**Dalle cause.** Intruso $1$, temporale $1$, allarme $4$, due telefonate $2+2$: dieci.
+@ **From the causes.** Intruder $1$, storm $1$, alarm $4$, two calls $2+2$: ten.
+**Dagli effetti.** Prima telefonata $1$, seconda $2$, allarme $4$, intruso dato l'allarme $2$, temporale dati allarme e intruso $4$: tredici.
+@ **From the effects.** First call $1$, second $2$, alarm $4$, intruder given the alarm $2$, storm given alarm and intruder $4$: thirteen.
+**La lettura.** Le due mappe danno le stesse risposte. Seguendo le cause le frecce sono meno, e i numeri più facili da stimare.
+@ **The reading.** The two maps give the same answers. Following the causes the arrows are fewer, and the numbers easier to estimate.
+:::
+```python Sommare la tabella completa ¦ Summing the full table
+from itertools import product
+
+⟦rete¦network⟧ = [  # ⟦nodo, genitori, probabilità di sì¦node, parents, probability of yes⟧
+    ("N", "", {(): 0.4}),
+    ("I", "N", {(0,): 0.45, (1,): 0.1}),
+    ("P", "N", {(0,): 0.1, (1,): 0.7}),
+    ("E", "IP", {(0, 0): 0.02, (0, 1): 0.9, (1, 0): 0.85, (1, 1): 0.98}),
+    ("S", "P", {(0,): 0.05, (1,): 0.92}),
+]
+
+def ⟦congiunta¦joint⟧(v):
+    t = 1
+    for ⟦nodo, genitori, tabella¦node, parents, table⟧ in ⟦rete¦network⟧:
+        p = ⟦tabella¦table⟧[tuple(v[g] for g in ⟦genitori¦parents⟧)]
+        t *= p if v[⟦nodo¦node⟧] else 1 - p
+    return t
+
+def ⟦chiedi¦ask⟧(⟦nodo¦node⟧, **⟦indizi¦clues⟧):
+    ⟦si, tutto¦yes, total⟧ = 0, 0
+    for c in product((0, 1), repeat=5):
+        v = dict(zip("NIPES", c))
+        if all(v[k] == x for k, x in ⟦indizi¦clues⟧.items()):
+            t = ⟦congiunta¦joint⟧(v)
+            ⟦tutto¦total⟧ += t
+            ⟦si¦yes⟧ += t * v[⟦nodo¦node⟧]
+    return ⟦si¦yes⟧ / ⟦tutto¦total⟧
+
+for ⟦indizi¦clues⟧ in ({}, {"E": 1}, {"E": 1, "S": 1}, {"E": 1, "S": 0}, {"E": 1, "I": 1}):
+    print(f"{str(⟦indizi¦clues⟧):18}", *(f"{n} {⟦chiedi¦ask⟧(n, **⟦indizi¦clues⟧):.3f}" for n in "NIP"))
+>>> uscita
+{}                 N 0.400 I 0.310 P 0.340
+{'E': 1}           N 0.498 I 0.506 P 0.580
+{'E': 1, 'S': 1}   N 0.790 I 0.204 P 0.962
+{'E': 1, 'S': 0}   N 0.135 I 0.882 P 0.104
+{'E': 1, 'I': 1}   N 0.139 I 1.000 P 0.199
+```
+Ogni domanda si risponde sommando le righe della tabella completa. Funziona con cinque nodi. Con quaranta servono i metodi della terza lezione.
+@ Every question is answered by summing the rows of the full table. It works with five nodes. With forty we need the methods of the third lesson.
+
+# errori
+::: errore Moltiplicare probabilità come se fossero indipendenti ¦ Multiplying probabilities as if they were independent
+Erba e strada bagnate sono due indizi della stessa pioggia. Trattarli come estranei darebbe $0{,}54\cdot0{,}35\approx 0{,}19$ invece di $0{,}30$: insieme capitano molto più spesso.
+@ Wet grass and wet road are two clues of the same rain. Treating them as strangers would give $0.54\cdot0.35\approx 0.19$ instead of $0.30$: together they happen much more often.
+:::
+::: errore Leggere le frecce come sicure cause ¦ Reading the arrows as certain causes
+Una rete ricavata dai dati descrive dipendenze. Girando una freccia le risposte possono restare identiche. Per dire che cosa accadrebbe **intervenendo** serve sapere che le frecce sono cause.
+@ A network derived from data describes dependencies. Turning an arrow the answers may stay identical. To say what would happen by **intervening** we must know that the arrows are causes.
+:::
+::: errore Scrivere zero in una tabella ¦ Writing zero in a table
+Un $0$ dice «impossibile», e nessun indizio potrà mai farlo risalire. Se l'evento è soltanto molto raro si scrive un numero piccolo.
+@ A $0$ says “impossible”, and no clue will ever raise it. If the event is only very rare we write a small number.
+:::
+
+# esercizi
+::: esercizio Contare i numeri ¦ Counting the numbers [base]
+Una rete ha otto variabili a due valori: due senza genitori, quattro con un genitore, due con tre genitori. Quanti numeri servono? E per una tabella unica?
+@ A network has eight two-valued variables: two without parents, four with one parent, two with three parents. How many numbers are needed? And for a single table?
+>>> soluzione
+**La rete.** $2\cdot1+4\cdot2+2\cdot8=26$.
+@ **The network.** $2\cdot1+4\cdot2+2\cdot8=26$.
+---
+**La tabella unica.** $2^8-1=255$.
+@ **The single table.** $2^8-1=255$.
+:::
+::: esercizio Il cielo e l'irrigatore ¦ The sky and the sprinkler [base]
+Dalle tabelle del giardino calcola $P(I)$, $P(P)$ e $P(N\mid P)$.
+@ From the garden tables calculate $P(I)$, $P(P)$ and $P(N\mid P)$.
+>>> soluzione
+**Le prime due.** $0{,}6\cdot0{,}45+0{,}4\cdot0{,}1=0{,}31$; $0{,}6\cdot0{,}1+0{,}4\cdot0{,}7=0{,}34$.
+@ **The first two.** $0.6\cdot0.45+0.4\cdot0.1=0.31$; $0.6\cdot0.1+0.4\cdot0.7=0.34$.
+---
+**La terza.** $\tfrac{0{,}28}{0{,}34}\approx 0{,}82$.
+@ **The third.** $\tfrac{0.28}{0.34}\approx 0.82$.
+:::
+::: esercizio Dalla strada al cielo ¦ From the road to the sky [medio]
+La strada è bagnata. Calcola $P(P\mid S)$ e poi $P(N\mid S)$, usando il fatto che la strada dipende soltanto dalla pioggia.
+@ The road is wet. Calculate $P(P\mid S)$ and then $P(N\mid S)$, using the fact that the road depends only on the rain.
+>>> soluzione
+**La pioggia.** $P(S)=0{,}34\cdot0{,}92+0{,}66\cdot0{,}05=0{,}3458$, quindi $\tfrac{0{,}3128}{0{,}3458}\approx 0{,}905$.
+@ **The rain.** $P(S)=0.34\cdot0.92+0.66\cdot0.05=0.3458$, so $\tfrac{0.3128}{0.3458}\approx 0.905$.
+---
+**Il cielo.** Dato se ha piovuto, la strada diventa superflua: $0{,}905\cdot0{,}824+0{,}095\cdot P(N\mid\bar P)$, con $P(N\mid\bar P)=\tfrac{0{,}12}{0{,}66}\approx 0{,}182$. In tutto $0{,}762$.
+@ **The sky.** Given whether it rained, the road becomes superfluous: $0.905\cdot0.824+0.095\cdot P(N\mid\bar P)$, with $P(N\mid\bar P)=\tfrac{0.12}{0.66}\approx 0.182$. In all $0.762$.
+:::
+::: esercizio Due monete e un campanello ¦ Two coins and a bell [medio]
+Lanci due monete oneste. Un campanello suona se sono uguali. Disegna la rete, con le sue tabelle. Che cosa sai della prima moneta se senti il campanello? E se poi vedi la seconda?
+@ You toss two fair coins. A bell rings if they are equal. Draw the network, with its tables. What do you know about the first coin if you hear the bell? And if you then see the second?
+>>> soluzione
+**La rete.** Due nodi senza genitori, con $\tfrac12$, e il campanello con entrambi come genitori: suona con probabilità $1$ se uguali, $0$ altrimenti.
+@ **The network.** Two nodes without parents, with $\tfrac12$, and the bell with both as parents: it rings with probability $1$ if equal, $0$ otherwise.
+---
+**Il campanello** da solo lascia la prima com'era: ancora $\tfrac12$.
+@ **The bell** alone leaves the first as it was: still $\tfrac12$.
+---
+**Con la seconda** la prima è determinata. Due cause indipendenti diventano legate quando si conosce il loro effetto.
+@ **With the second** the first is determined. Two independent causes become tied when their effect is known.
+:::
+::: esercizio Spiegare via, sempre? ¦ Explaining away, always? [avanzato]
+Due cause indipendenti $A$ e $B$, con probabilità $a$ e $b$, e un effetto certo se almeno una è presente, impossibile altrimenti. Mostra che, osservato l'effetto, sapere $B$ riporta $A$ alla sua probabilità iniziale. Che cosa accade invece se l'effetto richiede entrambe?
+@ Two independent causes $A$ and $B$, with probabilities $a$ and $b$, and an effect certain if at least one is present, impossible otherwise. Show that, once the effect is observed, knowing $B$ brings $A$ back to its initial probability. What happens instead if the effect requires both?
+>>> soluzione
+**Osservato l'effetto.** $P(A\mid E)=\tfrac{a}{a+b-ab}>a$.
+@ **With the effect observed.** $P(A\mid E)=\tfrac{a}{a+b-ab}>a$.
+---
+**Sapendo anche $B$.** Con $B$ presente l'effetto è certo, quindi osservarlo è inutile: $P(A\mid E,B)=P(A\mid B)=a$. L'indizio è stato speso tutto.
+@ **Knowing $B$ too.** With $B$ present the effect is certain, so observing it is useless: $P(A\mid E,B)=P(A\mid B)=a$. The clue has been spent entirely.
+---
+**Se servono entrambe.** L'effetto implica $A$: la probabilità è $1$ prima e dopo. Spiegare via dipende da come le cause si combinano: con cause che si aiutano, trovarne una può perfino rafforzare l'altra.
+@ **If both are needed.** The effect implies $A$: the probability is $1$ before and after. Explaining away depends on how the causes combine: with causes that help each other, finding one may even strengthen the other.
+:::
+
+# domande
+::: domanda Una freccia che manca ¦ A missing arrow
+Nella mappa del giardino manca una freccia da «irrigatore» a «strada bagnata». Che cosa afferma chi l'ha disegnata?
+@ In the garden map there is no arrow from “sprinkler” to “wet road”. What does whoever drew it claim?
+( ) Che irrigatore e strada sono indipendenti. | Sono legati attraverso le nuvole: chi annaffia lo fa quando è sereno.
+@ That sprinkler and road are independent. | They are tied through the clouds: people water when it is clear.
+( ) Che nessuno ha ancora misurato il legame. | Un'assenza nella mappa è un'affermazione, e si può smentire con i dati.
+@ That nobody has measured the tie yet. | An absence in the map is a claim, and can be contradicted with data.
+(x) Che, sapendo se ha piovuto, l'irrigatore non dice nulla di nuovo sulla strada. | È la promessa: dati i genitori, il resto che non discende diventa superfluo.
+@ That, knowing whether it rained, the sprinkler says nothing new about the road. | It is the promise: given the parents, the rest that does not descend becomes superfluous.
+:::
+::: domanda Due sintomi, una malattia ¦ Two symptoms, one disease
+Febbre e tosse sono entrambe effetti dell'influenza, e nient'altro le lega. Sai già che il paziente ha l'influenza. Scopri che ha la febbre. La tosse diventa più probabile?
+@ Fever and cough are both effects of flu, and nothing else ties them. You already know the patient has flu. You discover they have a fever. Does the cough become more probable?
+( ) Sì, i sintomi vanno insieme. | Vanno insieme finché la malattia è ignota.
+@ Yes, symptoms go together. | They go together as long as the disease is unknown.
+( ) Sì, ma di poco. | In questa mappa di nulla.
+@ Yes, but slightly. | In this map by nothing.
+(x) No: la febbre parlava della tosse soltanto attraverso l'influenza. | Conoscendo la causa comune, il legame si interrompe.
+@ No: the fever spoke of the cough only through the flu. | Knowing the common cause, the tie is broken.
+:::
+::: domanda Il motivo del risparmio ¦ The reason for the saving
+Perché una rete può descrivere quaranta variabili con poche centinaia di numeri?
+@ Why can a network describe forty variables with a few hundred numbers?
+( ) Perché le combinazioni improbabili si buttano via. | Tutte le combinazioni hanno la loro probabilità, calcolata dal prodotto.
+@ Because the improbable combinations are thrown away. | All the combinations have their probability, calculated from the product.
+(x) Perché ognuna dipende direttamente da poche altre. | Se ognuna dipendesse da tutte, la tabella dell'ultima avrebbe $2^{39}$ righe.
+@ Because each depends directly on a few others. | If each depended on all, the table of the last would have $2^{39}$ rows.
+( ) Perché i numeri sono arrotondati. | L'arrotondamento non cambia quanti ne servono.
+@ Because the numbers are rounded. | Rounding does not change how many are needed.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una rete bayesiana è un grafo di frecce con una piccola tabella per nodo.
+@ A Bayesian network is a graph of arrows with a small table per node.
+- Il prodotto delle tabelle dà la probabilità di ogni combinazione, e da lì ogni risposta.
+@ The product of the tables gives the probability of every combination, and from there every answer.
+- Le frecce assenti promettono indipendenze; sono loro a far risparmiare numeri.
+@ The absent arrows promise independences; it is they that save numbers.
+- Osservato un effetto, una causa trovata toglie forza alle altre.
+@ Once an effect is observed, a cause found takes strength away from the others.
+:::
+**Prima di questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3); [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+@ **Before this lesson**: [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3); [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**Dopo questa lezione**: [Chi sa qualcosa di chi](unit:reti-bayesiane-2).
+@ **After this lesson**: [Who knows something about whom](unit:reti-bayesiane-2).
+**Per approfondire**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.
+@ **Further reading**: J. Pearl, *Probabilistic Reasoning in Intelligent Systems*, 1988; D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009.

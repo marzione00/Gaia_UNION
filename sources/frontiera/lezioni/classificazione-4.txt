@@ -1,0 +1,308 @@
+unit: classificazione-4
+titolo: Dieci classi, scritte a mano ¦ Ten classes, written by hand
+sottotitolo: Dai punteggi a dieci probabilità, e quanto crederci ¦ From the scores to ten probabilities, and how far to believe them
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un cinque o un nove? ¦ A five or a nine?
+Una cifra scritta a mano arriva come una griglia di otto per otto quadretti, ognuno con diciassette toni di grigio. Le risposte possibili sono dieci. Una sola logistica distingue due specie. Come si passa a dieci, e che cosa vuol dire «è un $5$ al $62\%$»?
+@ A handwritten digit arrives as a grid of eight by eight squares, each with seventeen shades of grey. The possible answers are ten. A single logistic tells two species apart. How do we move to ten, and what does “it is a $5$ at $62\%$” mean?
+:::
+Sono due domande. La prima è tecnica, e ha una soluzione elegante. La seconda riguarda la fiducia: un modello può indovinare spesso e dichiarare sicurezze sbagliate.
+@ These are two questions. The first is technical, and has an elegant solution. The second concerns trust: a model can often guess right and declare the wrong degrees of confidence.
+
+# idea
+::: idea Dieci giudici con una maschera ¦ Ten judges with a stencil
+Dieci giudici, uno per cifra. Ognuno ha una maschera trasparente sulla quale ha segnato dove si aspetta inchiostro e dove lo trova sospetto. La appoggia sul foglio e dà un voto. I dieci voti poi si trasformano in dieci quote che sommano a cento: chi stacca gli altri si prende quasi tutto, due voti vicini si dividono la torta.
+@ Ten judges, one for each digit. Each has a transparent stencil on which they have marked where they expect ink and where they find it suspicious. They lay it on the sheet and give a mark. The ten marks then turn into ten shares that add up to one hundred: whoever leaves the others behind takes almost everything, two marks close together split the cake.
+:::
+La maschera è l'elenco dei coefficienti di una classe, uno per quadretto. Il modello le impara tutte e dieci insieme.
+@ The stencil is the list of coefficients of one class, one per square. The model learns all ten together.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- I giudici non sono esperti di cifre. Un quadretto spostato di uno cambia tutti i voti, mentre per l'occhio la cifra è la stessa.
+@ The judges are not experts in digits. A drawing shifted by one square changes all the marks, while for the eye the digit is the same.
+- Le quote sommano a cento anche davanti a una macchia o a una lettera A: qualcuno vince comunque.
+@ The shares add up to one hundred even in front of a blot or a letter A: somebody wins anyway.
+
+# esperimento
+::: previsione Alzare la temperatura ¦ Raising the temperature
+Prima di trasformarli in quote, si dividono i dieci voti per $2$. Quante delle duecento risposte cambiano?
+@ Before turning them into shares, we divide the ten marks by $2$. How many of the two hundred answers change?
+( ) La metà.
+@ Half of them.
+( ) Quelle più incerte.
+@ The most uncertain ones.
+(x) Nessuna.
+@ None.
+( ) Tutte.
+@ All of them.
+>>> esito
+Il voto più alto resta il più alto. Cambia la sicurezza dichiarata, che in media scende dal $91\%$ al $70\%$: il numero di errori è lo stesso, undici, e la fiducia da dare a ogni risposta è un'altra.
+@ The highest mark stays the highest. What changes is the declared confidence, which on average falls from $91\%$ to $70\%$: the number of errors is the same, eleven, and the trust to give each answer is different.
+:::
+::: laboratorio classifica
+{"vista":"cifre"}
+---
+Guarda soltanto le cifre sbagliate: quante avresti sbagliato anche tu? Poi cerca la temperatura che rende minima la sorpresa media.
+@ Look only at the wrong digits: how many would you have got wrong too? Then look for the temperature that makes the mean surprise smallest.
+:::
+Il modello ha imparato su trecento cifre e ne riconosce $189$ su duecento nuove. Dichiara in media una sicurezza del $90{,}6\%$ e ha ragione il $94{,}5\%$ delle volte: è un po' troppo modesto. Dividendo i voti per $0{,}7$ la sorpresa media scende da $0{,}194$ a $0{,}179$.
+@ The model learned on three hundred digits and recognises $189$ out of two hundred new ones. It declares on average a confidence of $90.6\%$ and is right $94.5\%$ of the time: it is a little too modest. Dividing the marks by $0.7$ the mean surprise falls from $0.194$ to $0.179$.
+
+# formalismo
+::: lettura Da punteggi a probabilità ¦ From scores to probabilities
+{{fig:trequotedaipunti}}
+---
+I punteggi $2$, $1$ e $0$ diventano $7{,}39$, $2{,}72$ e $1$. Divisi per la loro somma danno le tre quote.
+@ The scores $2$, $1$ and $0$ become $7.39$, $2.72$ and $1$. Divided by their sum they give the three shares.
+$$z_k=b_k+w_k^{\mathsf T}x,\qquad \parte{p}{p_k}=\frac{\parte{e}{e^{z_k}}}{\parte{s}{\sum_je^{z_j}}}$$
+[p] ⟦probabilità della classe¦probability of the class⟧ : positiva, e le $K$ probabilità sommano a $1$
+@ positive, and the $K$ probabilities add up to $1$
+[e] ⟦peso¦weight⟧ : l'esponenziale del punteggio; un punto in più moltiplica la quota per $e$ rispetto alle altre
+@ the exponential of the score; one more point multiplies the share by $e$ with respect to the others
+[s] ⟦somma dei pesi¦sum of the weights⟧ : su tutte le classi, la torta da dividere
+@ over all the classes, the cake to divide
+:::
+La funzione si chiama **softmax**: è un massimo addolcito. Con due classi e un solo punteggio libero ridà la logistica. La perdita resta la sorpresa media $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, e il gradiente ha la forma già vista: per la classe $k$ è la media di $(p_k-[y=k])\,x$.
+@ The function is called **softmax**: it is a softened maximum. With two classes and a single free score it gives back the logistic. The loss is still the mean surprise $-\tfrac1n\sum_i\ln p_{y_i}(x_i)$, and the gradient has the form already seen: for class $k$ it is the mean of $(p_k-[y=k])\,x$.
+Per le cifre i coefficienti sono $10\times(64+1)=650$, con trecento esempi. Serve un freno, lo stesso della regressione.
+@ For the digits there are $10\times(64+1)=650$ coefficients, with three hundred examples. We need a brake, the same as in regression.
+::: legge Confini diritti ¦ Straight borders
+Il confine fra due classi è l'iperpiano $z_j=z_k$, e la regione di ogni classe è un poliedro convesso. Se due cifre $5$ sono riconosciute, ogni media pesata delle loro griglie lo è.
+@ The border between two classes is the hyperplane $z_j=z_k$, and the region of every class is a convex polyhedron. If two digits $5$ are recognised, every weighted mean of their grids is.
+:::
+**La tabella degli scambi.** Una riga per ogni cifra vera, una colonna per ogni cifra dichiarata. Sulla diagonale le risposte giuste. Fuori, gli scambi, che quasi mai sono simmetrici: qui tre $8$ sono presi per $1$ e due $5$ per $9$. Una quota d'errore sola nasconde tutto questo.
+@ **The confusion table.** One row for every true digit, one column for every declared digit. On the diagonal the right answers. Off it, the swaps, which are hardly ever symmetric: here three $8$s are taken for $1$ and two $5$s for $9$. A single share of errors hides all this.
+**La taratura.** Un modello è **tarato** se, fra i casi a cui dà il $70\%$, ha ragione circa il $70\%$ delle volte. Si raccolgono le previsioni in fasce di sicurezza, e in ogni fascia si confronta la sicurezza media con la quota di risposte giuste. La media degli scarti, pesata con i casi, è l'errore di taratura.
+@ **Calibration.** A model is **calibrated** if, among the cases to which it gives $70\%$, it is right about $70\%$ of the time. We gather the predictions in bands of confidence, and in every band we compare the mean confidence with the share of right answers. The mean of the gaps, weighted by the cases, is the calibration error.
+**La temperatura.** Al posto di $z$ si usa $z/T$, e $T$ si sceglie su dati tenuti da parte, rendendo minima la sorpresa. Con $T>1$ le probabilità si avvicinano fra loro, con $T<1$ si allontanano. L'ordine delle classi resta, quindi restano gli errori.
+@ **The temperature.** In place of $z$ we use $z/T$, and $T$ is chosen on data kept aside, making the surprise smallest. With $T>1$ the probabilities move closer to each other, with $T<1$ further apart. The order of the classes stays, so the errors stay.
+| temperatura | sicurezza media | sorpresa | errore di taratura | giuste |
+@ | temperature | mean confidence | surprise | calibration error | right |
+|---|---|---|---|---|
+= | $⟦0{,}5¦0.5⟧$ | $⟦96{,}5¦96.5⟧\%$ | $⟦0{,}202¦0.202⟧$ | $⟦2{,}0¦2.0⟧\%$ | $189$ |
+= | $1$ | $⟦90{,}6¦90.6⟧\%$ | $⟦0{,}194¦0.194⟧$ | $⟦3{,}9¦3.9⟧\%$ | $189$ |
+= | $2$ | $⟦69{,}9¦69.9⟧\%$ | $⟦0{,}434¦0.434⟧$ | $⟦24{,}6¦24.6⟧\%$ | $189$ |
+::: approfondimento Il nome viene dal calore ¦ The name comes from heat
+Nella fisica statistica un sistema a temperatura $T$ occupa uno stato di energia $E$ con probabilità proporzionale a $e^{-E/k_BT}$: è la legge di Boltzmann. Con $z=-E$ e unità in cui $k_B=1$, la formula è identica a quella di oggi. A temperatura alta tutti gli stati diventano ugualmente probabili, a temperatura vicina a zero resta soltanto quello di energia minima. Il nome *softmax* arrivò intorno al $1990$ con John Bridle, che cercava un modo di leggere come probabilità le uscite di una rete neurale.
+@ In statistical physics a system at temperature $T$ occupies a state of energy $E$ with probability proportional to $e^{-E/k_BT}$: it is Boltzmann's law. With $z=-E$ and units in which $k_B=1$, the formula is identical to today's. At high temperature all the states become equally probable, at a temperature near zero only the one of lowest energy remains. The name *softmax* arrived around $1990$ with John Bridle, who was looking for a way of reading the outputs of a neural network as probabilities.
+:::
+
+# dimostrazione
+**Il gradiente.** Per un caso di classe $y$ la perdita è $\ell=-z_y+\ln\sum_je^{z_j}$. Derivando rispetto a $z_k$ si ottiene
+@ **The gradient.** For a case of class $y$ the loss is $\ell=-z_y+\ln\sum_je^{z_j}$. Differentiating with respect to $z_k$ we get
+= $$-[y=k]+\frac{e^{z_k}}{\sum_je^{z_j}}=p_k-[y=k],$$
+e con $\tfrac{\partial z_k}{\partial w_k}=x$ segue la formula. $\square$
+@ and with $\tfrac{\partial z_k}{\partial w_k}=x$ the formula follows. $\square$
+**Due classi.** Con $K=2$ si ha $p_1=\tfrac{e^{z_1}}{e^{z_0}+e^{z_1}}=\sigma(z_1-z_0)$: conta la differenza dei punteggi, che è ancora una somma pesata delle misure. $\square$
+@ **Two classes.** With $K=2$ we have $p_1=\tfrac{e^{z_1}}{e^{z_0}+e^{z_1}}=\sigma(z_1-z_0)$: what counts is the difference of the scores, which is still a weighted sum of the measurements. $\square$
+**Le regioni convesse.** La classe $k$ vince dove $z_k-z_j\ge0$ per ogni $j$. Ogni condizione è un semispazio, e l'intersezione di semispazi è convessa. $\square$
+@ **The convex regions.** Class $k$ wins where $z_k-z_j\ge0$ for every $j$. Every condition is a half-space, and the intersection of half-spaces is convex. $\square$
+**La temperatura migliore.** Sia $\beta=\tfrac1T$. La sorpresa media è $\tfrac1n\sum_i\big[-\beta z_{y_i}+\ln\sum_je^{\beta z_j}\big]$, convessa in $\beta$, con derivata $\tfrac1n\sum_i\big[\sum_jp_jz_j-z_{y_i}\big]$. Nel minimo il punteggio che il modello si aspetta è uguale, in media, a quello della classe vera. $\square$
+@ **The best temperature.** Let $\beta=\tfrac1T$. The mean surprise is $\tfrac1n\sum_i\big[-\beta z_{y_i}+\ln\sum_je^{\beta z_j}\big]$, convex in $\beta$, with derivative $\tfrac1n\sum_i\big[\sum_jp_jz_j-z_{y_i}\big]$. At the minimum the score the model expects is equal, on average, to that of the true class. $\square$
+
+# esempi
+::: esempio Tre voti, tre quote ¦ Three marks, three shares
+I punteggi di tre classi sono $2$, $1$, $0$. Quali probabilità danno? E con $T=2$, e con $T=0{,}5$?
+@ The scores of three classes are $2$, $1$, $0$. What probabilities do they give? And with $T=2$, and with $T=0.5$?
+**Temperatura uno.** $e^2+e+1\approx 11{,}11$: $0{,}665$, $0{,}245$, $0{,}090$.
+@ **Temperature one.** $e^2+e+1\approx 11.11$: $0.665$, $0.245$, $0.090$.
+**Temperatura due.** $e+e^{0{,}5}+1\approx 5{,}37$: $0{,}506$, $0{,}307$, $0{,}186$.
+@ **Temperature two.** $e+e^{0.5}+1\approx 5.37$: $0.506$, $0.307$, $0.186$.
+**Temperatura un mezzo.** $e^4+e^2+1\approx 62{,}99$: $0{,}867$, $0{,}117$, $0{,}016$.
+@ **Temperature one half.** $e^4+e^2+1\approx 62.99$: $0.867$, $0.117$, $0.016$.
+**La lettura.** L'ordine è sempre lo stesso. Cambia quanto il primo stacca gli altri.
+@ **The reading.** The order is always the same. What changes is how far the first leaves the others behind.
+:::
+::: esempio Le stesse mani ¦ The same hands
+Le cinquecento cifre del laboratorio vengono da una raccolta scritta da tredici persone, mescolate fra imparare e provare. Il $94{,}5\%$ vale per la calligrafia di chiunque?
+@ The laboratory's five hundred digits come from a collection written by thirteen people, mixed between learning and testing. Does $94.5\%$ hold for anyone's handwriting?
+**Il conto della sorte.** Con duecento casi l'errore standard è $\sqrt{\tfrac{0{,}945\cdot0{,}055}{200}}\approx 1{,}6\%$.
+@ **The part of chance.** With two hundred cases the standard error is $\sqrt{\tfrac{0.945\cdot0.055}{200}}\approx 1.6\%$.
+**Il conto delle persone.** Ogni mano compare in entrambi i gruppi: il modello ha già visto come quella persona scrive il $7$. Per una mano nuova ci si aspetta di meno.
+@ **The part of people.** Every hand appears in both groups: the model has already seen how that person writes a $7$. For a new hand we expect less.
+**La lettura.** Chi raccolse i dati lo sapeva, e tenne separate le persone: trenta per imparare e altre tredici per provare.
+@ **The reading.** Those who collected the data knew it, and kept the people apart: thirty for learning and thirteen others for testing.
+:::
+::: esempio Una fascia alla volta ¦ One band at a time
+Un modello dà a $40$ casi una sicurezza media del $95\%$ e ne indovina $36$; ad altri $60$ una del $65\%$ e ne indovina $42$. Quanto vale l'errore di taratura?
+@ A model gives $40$ cases a mean confidence of $95\%$ and gets $36$ right; it gives another $60$ one of $65\%$ and gets $42$ right. What is the calibration error?
+**Le fasce.** $\tfrac{36}{40}=90\%$, scarto $5$ punti. $\tfrac{42}{60}=70\%$, scarto $5$ punti.
+@ **The bands.** $\tfrac{36}{40}=90\%$, a gap of $5$ points. $\tfrac{42}{60}=70\%$, a gap of $5$ points.
+**La media.** $0{,}4\cdot5+0{,}6\cdot5=5$ punti.
+@ **The mean.** $0.4\cdot5+0.6\cdot5=5$ points.
+**La lettura.** In media la sicurezza è $77\%$ e le risposte giuste sono il $78\%$: guardando soltanto le medie il modello sembra perfetto.
+@ **The reading.** On average the confidence is $77\%$ and the right answers are $78\%$: looking only at the means the model seems perfect.
+:::
+```python Tre classi, mille passi ¦ Three classes, a thousand steps
+from math import exp, log
+from random import Random
+
+⟦caso¦chance⟧ = Random(2)
+⟦centri¦centres⟧ = [(0, 0), (3, 0), (1.5, 2.2)]
+def ⟦nuvola¦cloud⟧(n):
+    return [((⟦caso¦chance⟧.gauss(a, 1), ⟦caso¦chance⟧.gauss(b, 1), 1), k)
+            for k, (a, b) in enumerate(⟦centri¦centres⟧) for _ in range(n)]
+
+def ⟦quote¦shares⟧(W, x):
+    z = [sum(w * v for w, v in zip(r, x)) for r in W]
+    e = [exp(v - max(z)) for v in z]
+    return [v / sum(e) for v in e]
+
+⟦dati¦data⟧, ⟦nuovi¦new⟧ = ⟦nuvola¦cloud⟧(60), ⟦nuvola¦cloud⟧(200)
+W = [[0.0] * 3 for _ in range(3)]
+for ⟦giro¦step⟧ in range(1001):
+    P = [⟦quote¦shares⟧(W, x) for x, _ in ⟦dati¦data⟧]
+    if ⟦giro¦step⟧ in (0, 10, 100, 1000):
+        s = -sum(log(p[k]) for p, (_, k) in zip(P, ⟦dati¦data⟧)) / len(⟦dati¦data⟧)
+        print(f"{⟦giro¦step⟧:4} {s:.4f}")
+    for k in range(3):
+        for j in range(3):
+            g = sum((p[k] - (c == k)) * x[j] for p, (x, c) in zip(P, ⟦dati¦data⟧))
+            W[k][j] -= 0.5 * g / len(⟦dati¦data⟧)
+T = [[0] * 3 for _ in range(3)]
+for x, c in ⟦nuovi¦new⟧:
+    p = ⟦quote¦shares⟧(W, x)
+    T[c][p.index(max(p))] += 1
+for ⟦riga¦row⟧ in T:
+    print(⟦riga¦row⟧)
+>>> uscita
+   0 1.0986
+  10 0.5071
+ 100 0.3607
+1000 0.3542
+[167, 13, 20]
+[11, 174, 15]
+[10, 17, 173]
+```
+Al passo zero tutte le quote sono un terzo, e la sorpresa è $\ln3\approx 1{,}0986$: è il punto di partenza di qualunque modello con tre classi alla pari.
+@ At step zero all the shares are one third, and the surprise is $\ln3\approx 1.0986$: it is the starting point of any model with three balanced classes.
+
+# errori
+::: errore Chiamare probabilità qualunque uscita ¦ Calling any output a probability
+Dieci numeri positivi che sommano a uno hanno la forma di probabilità. Che lo siano davvero si controlla sui dati, con la taratura. Una rete grande, addestrata a lungo, è spesso troppo sicura di sé.
+@ Ten positive numbers that add up to one have the form of probabilities. Whether they really are is checked on the data, with calibration. A large network, trained for a long time, is often too sure of itself.
+:::
+::: errore Credere che la sicurezza segnali l'ignoto ¦ Believing that confidence flags the unknown
+Davanti a una lettera, il modello delle cifre può dichiarare «$7$, al $98\%$». Le quote confrontano le dieci classi fra loro. Nessuna di esse vuol dire «nessuna delle dieci».
+@ In front of a letter, the digit model may declare “$7$, at $98\%$”. The shares compare the ten classes with each other. None of them means “none of the ten”.
+:::
+::: errore Calcolare gli esponenziali così come sono ¦ Calculating the exponentials as they are
+Con punteggi intorno a $1000$, $e^{1000}$ supera ogni numero rappresentabile. Si sottrae prima il massimo: le probabilità restano uguali, e l'esponente più grande diventa zero.
+@ With scores around $1000$, $e^{1000}$ exceeds every representable number. We first subtract the maximum: the probabilities stay the same, and the largest exponent becomes zero.
+:::
+
+# esercizi
+::: esercizio Quote esatte ¦ Exact shares [base]
+I punteggi sono $0$, $\ln2$, $\ln5$. Trova le tre probabilità e la sorpresa se la classe vera è la seconda.
+@ The scores are $0$, $\ln2$, $\ln5$. Find the three probabilities and the surprise if the true class is the second.
+>>> soluzione
+**Le quote.** $1$, $2$, $5$ su $8$: $0{,}125$, $0{,}25$, $0{,}625$.
+@ **The shares.** $1$, $2$, $5$ out of $8$: $0.125$, $0.25$, $0.625$.
+---
+**La sorpresa.** $-\ln0{,}25\approx 1{,}39$.
+@ **The surprise.** $-\ln0.25\approx 1.39$.
+:::
+::: esercizio Leggere gli scambi ¦ Reading the swaps [base]
+Righe vere, colonne dichiarate: gatto $(40,8,2)$, volpe $(5,30,5)$, lupo $(0,4,6)$. Trova la quota di risposte giuste, il richiamo di ogni classe e la precisione di «lupo».
+@ True rows, declared columns: cat $(40,8,2)$, fox $(5,30,5)$, wolf $(0,4,6)$. Find the share of right answers, the recall of every class and the precision of “wolf”.
+>>> soluzione
+**In tutto.** $\tfrac{40+30+6}{100}=76\%$. **Richiami.** $\tfrac{40}{50}=80\%$, $\tfrac{30}{40}=75\%$, $\tfrac6{10}=60\%$.
+@ **In all.** $\tfrac{40+30+6}{100}=76\%$. **Recalls.** $\tfrac{40}{50}=80\%$, $\tfrac{30}{40}=75\%$, $\tfrac6{10}=60\%$.
+---
+**La precisione di «lupo».** $\tfrac6{2+5+6}\approx 46\%$: più di metà dei lupi annunciati è altro.
+@ **The precision of “wolf”.** $\tfrac6{2+5+6}\approx 46\%$: more than half the wolves announced are something else.
+:::
+::: esercizio Una maschera di troppo ¦ One stencil too many [medio]
+Mostra che aggiungere lo stesso vettore a tutte le maschere $w_k$ lascia uguali le probabilità. Quanti coefficienti bastano davvero per $K$ classi e $p$ misure? Che cosa fa il freno, in questo caso?
+@ Show that adding the same vector to all the stencils $w_k$ leaves the probabilities the same. How many coefficients are really enough for $K$ classes and $p$ measurements? What does the brake do, in this case?
+>>> soluzione
+**Il conto.** Ogni punteggio cresce della stessa quantità $c=v^{\mathsf T}x$, e $\tfrac{e^{z_k+c}}{\sum e^{z_j+c}}=\tfrac{e^{z_k}}{\sum e^{z_j}}$.
+@ **The calculation.** Every score grows by the same amount $c=v^{\mathsf T}x$, and $\tfrac{e^{z_k+c}}{\sum e^{z_j+c}}=\tfrac{e^{z_k}}{\sum e^{z_j}}$.
+---
+**Quanti.** Si può azzerare una maschera: bastano $(K-1)(p+1)$ coefficienti, $585$ per le cifre.
+@ **How many.** We can set one stencil to zero: $(K-1)(p+1)$ coefficients are enough, $585$ for the digits.
+---
+**Il freno** sceglie, fra le infinite soluzioni equivalenti, quella con i coefficienti più piccoli: la somma delle maschere è zero.
+@ **The brake** chooses, among the infinitely many equivalent solutions, the one with the smallest coefficients: the sum of the stencils is zero.
+:::
+::: esercizio Uno contro tutti ¦ One against all [medio]
+Tre logistiche separate rispondono «è un gatto?» $0{,}6$, «è una volpe?» $0{,}5$, «è un lupo?» $0{,}1$. Che cosa non torna se le si legge come una distribuzione? Che risposta dai? Quando tre domande separate sono la scelta giusta?
+@ Three separate logistics answer “is it a cat?” $0.6$, “is it a fox?” $0.5$, “is it a wolf?” $0.1$. What is wrong if we read them as a distribution? What answer do you give? When are three separate questions the right choice?
+>>> soluzione
+**La somma** è $1{,}2$. Ogni modello è stato adattato per conto suo, e nessuno sapeva degli altri.
+@ **The sum** is $1.2$. Every model was fitted on its own, and none knew about the others.
+---
+**La risposta.** Il punteggio più alto: gatto. Per avere quote si può dividere per la somma, oppure adattare insieme le tre classi.
+@ **The answer.** The highest score: cat. To have shares we can divide by the sum, or fit the three classes together.
+---
+**Separate** vanno bene quando le etichette possono valere insieme, come «c'è un albero» e «c'è una casa» nella stessa foto.
+@ **Separate** ones are fine when the labels can hold together, such as “there is a tree” and “there is a house” in the same photo.
+:::
+::: esercizio Il modello che indovina sempre ¦ The model that is always right [avanzato]
+Sui dati di scelta un modello mette sempre al primo posto la classe vera. Quale temperatura rende minima la sorpresa? E se sbaglia un caso su mille? Che cosa insegna sul modo di tarare?
+@ On the choosing data a model always puts the true class first. Which temperature makes the surprise smallest? And if it gets one case in a thousand wrong? What does it teach about how to calibrate?
+>>> soluzione
+**Sempre giusto.** La derivata rispetto a $\beta$ è la media di $\sum_jp_jz_j-z_y$. Se $z_y$ è sempre il massimo, ogni termine è negativo: conviene $\beta\to\infty$, cioè $T\to0$. La sicurezza dichiarata va al $100\%$.
+@ **Always right.** The derivative with respect to $\beta$ is the mean of $\sum_jp_jz_j-z_y$. If $z_y$ is always the maximum, every term is negative: it pays to take $\beta\to\infty$, that is $T\to0$. The declared confidence goes to $100\%$.
+---
+**Un errore su mille.** Per quel caso $z_y$ sta sotto il massimo, e con $\beta$ grande il suo termine tende a $\max z-z_y>0$, mentre gli altri vanno a zero: esiste un minimo con $T>0$.
+@ **One error in a thousand.** For that case $z_y$ is below the maximum, and with large $\beta$ its term tends to $\max z-z_y>0$, while the others go to zero: there is a minimum with $T>0$.
+---
+**La lezione.** Tarare sui dati con cui si è imparato, dove il modello indovina quasi sempre, spinge verso una sicurezza eccessiva. La temperatura si sceglie su casi nuovi.
+@ **The lesson.** Calibrating on the data learned from, where the model is almost always right, pushes towards excessive confidence. The temperature is chosen on new cases.
+:::
+
+# domande
+::: domanda Sessanta per cento ¦ Sixty per cent
+Un modello ben tarato dichiara il $60\%$ per cento casi diversi. Quanti ne sbaglia, circa?
+@ A well-calibrated model declares $60\%$ for a hundred different cases. How many does it get wrong, roughly?
+( ) Dipende dal numero delle classi. | La promessa riguarda la risposta dichiarata, comunque siano divise le altre quote.
+@ It depends on the number of classes. | The promise concerns the declared answer, however the other shares are divided.
+(x) Quaranta. | È ciò che la taratura promette: ha ragione sei volte su dieci.
+@ Forty. | It is what calibration promises: it is right six times out of ten.
+( ) Nessuno: il $60\%$ basta per vincere sulle altre classi. | Vincere sulle altre classi decide la risposta, e la risposta può essere sbagliata.
+@ None: $60\%$ is enough to win over the other classes. | Winning over the other classes decides the answer, and the answer may be wrong.
+:::
+::: domanda Che cosa sposta la temperatura ¦ What temperature moves
+Un modello ha troppi errori e dichiara sicurezze troppo alte. Con la temperatura che cosa si può correggere?
+@ A model has too many errors and declares confidences that are too high. What can we correct with the temperature?
+( ) Gli errori. | Per quelli servono altre misure, altri dati o un altro modello.
+@ The errors. | For those we need other measurements, other data or another model.
+(x) Le sicurezze. | L'ordine dei punteggi resta, e con lui le risposte.
+@ The confidences. | The order of the scores stays, and the answers with it.
+( ) Entrambi. | Dividere tutti i punteggi per lo stesso numero lascia davanti chi era davanti.
+@ Both. | Dividing all the scores by the same number leaves ahead whoever was ahead.
+:::
+::: domanda Una classe in più ¦ One more class
+Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di lettere. Davanti a un disegno di un gatto sei al sicuro?
+@ You add to the digit model an eleventh class, “other”, with examples of letters. In front of a drawing of a cat are you safe?
+( ) Sì, purché la sicurezza sia alta. | Lontano dagli esempi un modello lineare è spesso ancora più sicuro.
+@ Yes, provided the confidence is high. | Far from the examples a linear model is often even more confident.
+( ) Sì: tutto ciò che è estraneo finisce in «altro». | «Altro» ha imparato le lettere, e un gatto può cadere ovunque.
+@ Yes: everything foreign ends up in “other”. | “Other” has learned letters, and a cat may fall anywhere.
+(x) No: il modello conosce soltanto gli estranei che ha visto. | Aiuta con le lettere. Per il resto serve un controllo di quanto il caso somiglia ai dati.
+@ No: the model knows only the strangers it has seen. | It helps with letters. For the rest we need a check of how much the case resembles the data.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con molte classi si dà un punteggio a ognuna, e la softmax lo trasforma in quote che sommano a uno.
+@ With many classes we give each one a score, and softmax turns it into shares that add up to one.
+- La tabella degli scambi dice quali classi si confondono, e in quale verso.
+@ The confusion table says which classes are confused, and in which direction.
+- Un modello è tarato se la sicurezza che dichiara coincide con la frequenza con cui ha ragione.
+@ A model is calibrated if the confidence it declares matches the frequency with which it is right.
+- La temperatura corregge la sicurezza e lascia uguali le risposte.
+@ The temperature corrects the confidence and leaves the answers the same.
+:::
+**Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
+@ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
+**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Dati che tradiscono](unit:impostazione-e-validazione-4).
+@ **Before this lesson**: [From the line to probability](unit:classificazione-2); [Data that betray](unit:impostazione-e-validazione-4).
+**Dopo questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+@ **After this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 4; C. Guo e altri, «On Calibration of Modern Neural Networks», *ICML*, 2017.
+@ **Further reading**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 4; C. Guo and others, “On Calibration of Modern Neural Networks”, *ICML*, 2017.

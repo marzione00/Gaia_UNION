@@ -1,0 +1,295 @@
+unit: modelli-generativi-4
+titolo: Immagini, testi, impronte ¦ Images, texts, fingerprints
+sottotitolo: Seguire una richiesta, riconoscere un'invenzione, sapere da dove viene ¦ Following a request, recognising an invention, knowing where it comes from
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Una volpe che legge il giornale ¦ A fox reading the newspaper
+Scrivi «una volpe che legge il giornale, acquerello», e dopo qualche secondo l'acquerello c'è. Nessuno lo aveva dipinto. Come fa una frase a guidare un generatore che sa soltanto togliere rumore? E quando domani vedrai una foto del sindaco che stringe la mano a un ladro, come farai a sapere se è accaduto?
+@ You write “a fox reading the newspaper, watercolour”, and a few seconds later the watercolour is there. Nobody had painted it. How does a sentence guide a generator that only knows how to remove noise? And when tomorrow you see a photo of the mayor shaking hands with a thief, how will you know whether it happened?
+:::
+La prima domanda ha una risposta tecnica elegante. La seconda ha risposte parziali, e riguarda tutti: chi genera, chi pubblica, chi guarda.
+@ The first question has an elegant technical answer. The second has partial answers, and concerns everyone: those who generate, those who publish, those who look.
+
+# idea
+::: idea La guida che indica con il braccio ¦ The guide who points with their arm
+Cammini nella nebbia verso un villaggio qualunque, seguendo la discesa. Una guida ti accompagna: a ogni passo tu dici dove andresti da solo, lei dice dove andresti sapendo che vuoi il villaggio **con il campanile**. La differenza fra le due direzioni è l'informazione della richiesta. Se segui la sua direzione ci arrivi quasi sempre. Se esageri la differenza ci arrivi di sicuro, e sempre dalla stessa strada.
+@ You are walking in the fog towards some village or other, following the slope. A guide comes with you: at every step you say where you would go on your own, they say where you would go knowing that you want the village **with the bell tower**. The difference between the two directions is the information in the request. If you follow their direction you almost always get there. If you exaggerate the difference you get there for certain, and always by the same road.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La guida conosce il territorio. Qui sono le due risposte della **stessa** rete, interrogata una volta con la richiesta e una volta senza.
+@ The guide knows the territory. Here they are the two answers of the **same** network, questioned once with the request and once without.
+- Un villaggio con il campanile esiste. Una richiesta può descrivere una cosa impossibile, e il generatore produce comunque qualcosa.
+@ A village with a bell tower exists. A request may describe something impossible, and the generator produces something all the same.
+
+# esperimento
+::: previsione Insistere di più ¦ Insisting more
+Si chiedono punti della seconda classe, e con insistenza $1$ il $96{,}9\%$ rispetta la richiesta. Alzando l'insistenza a $6$, che cosa succede ai $160$ punti inventati?
+@ We ask for points of the second class, and with insistence $1$ $96.9\%$ meet the request. Raising the insistence to $6$, what happens to the $160$ invented points?
+( ) Diventano perfetti: tutti giusti e vari come gli esempi veri.
+@ They become perfect: all right and as varied as the true examples.
+(x) Tutti rispettano la richiesta, e si ammassano in una zona ristretta.
+@ They all meet the request, and pile up in a narrow area.
+( ) Si spargono ovunque.
+@ They scatter everywhere.
+( ) Restano uguali.
+@ They stay the same.
+>>> esito
+La richiesta è rispettata nel $100\%$ dei casi, e la dispersione scende da $0{,}75$ a $0{,}34$. Quasi un punto su dieci cade lontano da ogni esempio, dal lato opposto alle altre classi: l'insistenza premia ciò che è **tipicamente** della seconda classe, fino alla caricatura.
+@ The request is met in $100\%$ of cases, and the spread falls from $0.75$ to $0.34$. Almost one point in ten falls far from every example, on the side opposite to the other classes: insistence rewards what is **typically** of the second class, to the point of caricature.
+:::
+::: laboratorio genera
+{"vista":"guida","classe":1,"guida":1}
+---
+Porta l'insistenza a zero, poi falla salire piano. Cerca il valore più basso che basta a rispettare la richiesta, e guarda quanta varietà resta.
+@ Bring the insistence to zero, then raise it slowly. Look for the lowest value that is enough to meet the request, and see how much variety is left.
+:::
+Con insistenza $0$ il generatore ignora la richiesta e un punto su tre finisce nella classe chiesta, come ci si aspetta con tre classi alla pari.
+@ With insistence $0$ the generator ignores the request and one point in three ends up in the class requested, as expected with three equal classes.
+
+# formalismo
+**Dal testo ai numeri.** La frase passa per un transformer senza maschera, che la trasforma in una riga di numeri per pezzo. Durante la pulizia, a ogni passo, i posti dell'immagine fanno le domande e i pezzi della frase danno chiavi e valori: è l'attenzione fra due testi diversi, usata fra un'immagine e un testo.
+@ **From text to numbers.** The sentence goes through a transformer without a mask, which turns it into one row of numbers per token. During the cleaning, at every step, the places of the image ask the queries and the tokens of the sentence give keys and values: it is the attention between two different texts, used between an image and a text.
+Perché le parole e le figure parlino la stessa lingua si addestrano due reti su centinaia di milioni di coppie immagine e didascalia. Per ogni immagine di un lotto si chiede che la sua riga sia vicina a quella della **sua** didascalia e lontana da tutte le altre.
+@ For words and pictures to speak the same language, two networks are trained on hundreds of millions of pairs of image and caption. For every image of a batch we ask that its row be close to that of **its own** caption and far from all the others.
+::: lettura Esagerare la differenza ¦ Exaggerating the difference
+{{fig:oltrelarichiesta}}
+---
+Dal punto $x$ la rete stima il rumore due volte, senza richiesta e con la richiesta $c$. Il passo si fa con
+@ From point $x$ the network estimates the noise twice, without the request and with request $c$. The step is taken with
+$$\parte{g}{\hat\epsilon}=\parte{u}{\epsilon(x)}+w\,\big(\parte{c}{\epsilon(x,c)}-\parte{u}{\epsilon(x)}\big)$$
+[u] ⟦senza richiesta¦without request⟧ : dove si andrebbe verso un'immagine qualunque; la rete lo impara perché ogni tanto le si nasconde la frase
+@ where we would go towards any image; the network learns it because now and then the sentence is hidden from it
+[c] ⟦con la richiesta¦with request⟧ : dove si andrebbe verso un'immagine descritta da $c$
+@ where we would go towards an image described by $c$
+[g] ⟦insistendo¦insisting⟧ : con $w=0$ si ignora la frase, con $w=1$ la si segue, con $w>1$ la si esagera
+@ with $w=0$ the sentence is ignored, with $w=1$ followed, with $w>1$ exaggerated
+:::
+I programmi più diffusi usano valori di $w$ fra $3$ e $10$. Costa due stime a ogni passo.
+@ The most widespread programs use values of $w$ between $3$ and $10$. It costs two estimates at every step.
+**Lavorare in piccolo.** Pulire $512\times512$ punti a tre colori è pesante. Una clessidra comprime prima l'immagine in un foglio più piccolo, per esempio $64\times64$ con quattro canali; si genera lì, e alla fine il disegnatore lo riapre.
+@ **Working small.** Cleaning $512\times512$ dots in three colours is heavy. An hourglass first compresses the image into a smaller sheet, for example $64\times64$ with four channels; we generate there, and at the end the decoder opens it up again.
+**Lasciare un'impronta.** Un testo generato può portare un segno invisibile. A ogni passo una chiave segreta divide il vocabolario in due metà, «verde» e «rossa», secondo la parola precedente, e il modello sceglie un po' più spesso dalla verde. Chi ha la chiave conta le verdi: su $n$ parole, $v$ verdi danno
+@ **Leaving a fingerprint.** A generated text can carry an invisible mark. At every step a secret key divides the vocabulary into two halves, “green” and “red”, according to the previous word, and the model chooses a little more often from the green. Whoever has the key counts the greens: over $n$ words, $v$ greens give
+= $$z=\frac{v-n/2}{\sqrt{n/4}}.$$
+In un testo umano $z$ resta quasi sempre fra $-2$ e $2$. Il segno resiste a qualche correzione e sparisce se il testo viene riscritto da capo.
+@ In a human text $z$ almost always stays between $-2$ and $2$. The mark survives a few corrections and vanishes if the text is rewritten from scratch.
+::: legge Riconoscere senza chiave è un'inferenza ¦ Recognising without a key is an inference
+Senza un'impronta, dire «questo lo ha scritto una macchina» è una diagnosi, con falsi allarmi e casi mancati. Quanto valga un risultato positivo dipende anche da quanto sono frequenti i testi generati fra quelli esaminati.
+@ Without a fingerprint, saying “a machine wrote this” is a diagnosis, with false alarms and missed cases. How much a positive result is worth also depends on how frequent generated texts are among those examined.
+:::
+**Le domande che restano.** Un generatore impara da opere di persone.
+@ **The questions that remain.** A generator learns from people's works.
+- **Copia.** Un'immagine ripetuta molte volte nei dati può uscire quasi identica. Togliere i doppioni riduce il rischio.
+@ **Copying.** An image repeated many times in the data may come out almost identical. Removing duplicates reduces the risk.
+- **Diritti.** Se addestrare su opere protette richieda un permesso, e di chi sia un'opera generata, dipende dal paese, e le regole stanno cambiando.
+@ **Rights.** Whether training on protected works requires permission, and who owns a generated work, depends on the country, and the rules are changing.
+- **Persone.** Mettere un volto vero in una scena mai avvenuta può distruggere una reputazione in un'ora. In molti luoghi è vietato, e ovunque è un danno.
+@ **People.** Putting a real face into a scene that never happened can destroy a reputation in an hour. In many places it is forbidden, and everywhere it does harm.
+- **Specchio.** «Un medico», «una persona che pulisce»: senza altre indicazioni il generatore restituisce ciò che era più frequente nei dati, stereotipi compresi, e con l'insistenza li esagera.
+@ **Mirror.** “A doctor”, “a person cleaning”: without other indications the generator gives back what was most frequent in the data, stereotypes included, and with insistence exaggerates them.
+::: approfondimento Firmare l'origine ¦ Signing the origin
+Invece di cercare i falsi si può certificare il vero. Una fotocamera può firmare ogni scatto con una chiave crittografica, e ogni programma che lo modifica può aggiungere una riga firmata: ritaglio, luminosità, elemento generato. Chi guarda legge la storia dell'immagine. Uno standard aperto per queste storie è stato pubblicato nel $2022$ da un gruppo di aziende ed emittenti. Una foto senza storia resta possibile: significa soltanto che nessuno la garantisce.
+@ Instead of looking for fakes we can certify what is true. A camera can sign every shot with a cryptographic key, and every program that modifies it can add a signed line: crop, brightness, generated element. Whoever looks reads the story of the image. An open standard for these stories was published in $2022$ by a group of companies and broadcasters. A photo without a story remains possible: it only means that nobody vouches for it.
+:::
+
+# dimostrazione
+**Che cosa vuol dire insistere.** Il rumore stimato è legato alla direzione in cui la probabilità cresce: $\epsilon(x)=-s\,\nabla\ln p(x)$, con lo stesso $s$ per entrambe le stime. Per la regola di Bayes $\ln p(x\mid c)=\ln p(x)+\ln p(c\mid x)-\ln p(c)$, quindi $\epsilon(x,c)-\epsilon(x)=-s\,\nabla\ln p(c\mid x)$. Sostituendo,
+@ **What insisting means.** The estimated noise is linked to the direction in which probability grows: $\epsilon(x)=-s\,\nabla\ln p(x)$, with the same $s$ for both estimates. By Bayes' rule $\ln p(x\mid c)=\ln p(x)+\ln p(c\mid x)-\ln p(c)$, so $\epsilon(x,c)-\epsilon(x)=-s\,\nabla\ln p(c\mid x)$. Substituting,
+= $$\hat\epsilon=-s\,\nabla\ln\big(p(x)\,p(c\mid x)^w\big).$$
+A ogni passo si sale verso le immagini per cui $p(x)\,p(c\mid x)^w$ è grande. Con $w>1$ contano di più quelle che **chiunque** etichetterebbe con $c$: le tipiche, a scapito delle rare. $\square$
+@ At every step we climb towards the images for which $p(x)\,p(c\mid x)^w$ is large. With $w>1$ those that **anyone** would label with $c$ count more: the typical ones, at the expense of the rare. $\square$
+**L'impronta è un test.** Senza impronta ogni parola è verde con probabilità $\tfrac12$, qualunque sia il testo, perché la divisione dipende da una chiave che l'autore ignora. Il numero delle verdi ha media $\tfrac n2$ e varianza $\tfrac n4$, e $z$ è quasi normale. Con probabilità $\tfrac12+\delta$ di scegliere verde, $z$ cresce in media come $2\delta\sqrt n$: quattro volte le parole, il doppio dell'evidenza. $\square$
+@ **The fingerprint is a test.** Without a fingerprint every word is green with probability $\tfrac12$, whatever the text, because the division depends on a key that the author ignores. The number of greens has mean $\tfrac n2$ and variance $\tfrac n4$, and $z$ is almost normal. With probability $\tfrac12+\delta$ of choosing green, $z$ grows on average like $2\delta\sqrt n$: four times the words, twice the evidence. $\square$
+**Un rivelatore senza chiave ha un limite.** Se il modello imita sempre meglio la distribuzione umana, la risposta del giudice migliore tende a $\tfrac12$ ovunque. Un rivelatore vive dei difetti del generatore, e ogni difetto corretto gli toglie qualcosa. $\square$
+@ **A detector without a key has a limit.** If the model imitates the human distribution better and better, the answer of the best judge tends to $\tfrac12$ everywhere. A detector lives on the defects of the generator, and every defect corrected takes something away from it. $\square$
+
+# esempi
+::: esempio Quanto si risparmia in piccolo ¦ How much is saved by working small
+Un'immagine è $512\times512$ con tre colori. La clessidra la riduce a $64\times64$ con quattro canali. Quante volte meno numeri? Se il costo dell'attenzione cresce con il quadrato dei posti, quanto si risparmia lì, contando un posto per ogni quadretto?
+@ An image is $512\times512$ with three colours. The hourglass reduces it to $64\times64$ with four channels. How many times fewer numbers? If the cost of attention grows with the square of the places, how much is saved there, counting one place per square?
+**I numeri.** $786\,432$ contro $16\,384$: $48$ volte meno.
+@ **The numbers.** $786\,432$ against $16\,384$: $48$ times fewer.
+**L'attenzione.** I posti passano da $262\,144$ a $4096$, $64$ volte meno; i confronti $64^2=4096$ volte meno.
+@ **Attention.** The places go from $262\,144$ to $4096$, $64$ times fewer; the comparisons $64^2=4096$ times fewer.
+**La lettura.** È il motivo per cui questi programmi funzionano anche su un calcolatore di casa.
+@ **The reading.** It is the reason why these programs work even on a home computer.
+:::
+::: esempio Contare le verdi ¦ Counting the greens
+Un testo di $200$ parole ne contiene $130$ verdi. È un caso? E $58$ su $100$?
+@ A text of $200$ words contains $130$ green ones. Is it chance? And $58$ out of $100$?
+**Il primo.** $z=\tfrac{130-100}{\sqrt{50}}\approx 4{,}24$: a caso succede circa una volta su centomila.
+@ **The first.** $z=\tfrac{130-100}{\sqrt{50}}\approx 4.24$: by chance it happens about once in a hundred thousand times.
+**Il secondo.** $z=\tfrac{58-50}{5}=1{,}6$: a caso succede più di cinque volte su cento.
+@ **The second.** $z=\tfrac{58-50}{5}=1.6$: by chance it happens more than five times in a hundred.
+**La lettura.** La quota di verdi è simile, $65\%$ e $58\%$. La differenza la fa la lunghezza: su un messaggio breve l'impronta è muta.
+@ **The reading.** The share of greens is similar, $65\%$ and $58\%$. The length makes the difference: on a short message the fingerprint is silent.
+:::
+::: esempio L'accusa ingiusta ¦ The unjust accusation
+Un rivelatore senza chiave riconosce il $90\%$ dei temi scritti da una macchina e accusa per errore il $2\%$ di quelli scritti da studenti. In una scuola il $5\%$ dei temi è generato. Un tema viene segnalato: con quale probabilità è davvero generato?
+@ A detector without a key recognises $90\%$ of the essays written by a machine and wrongly accuses $2\%$ of those written by students. In a school $5\%$ of the essays are generated. An essay is flagged: with what probability is it really generated?
+**Le segnalazioni.** $0{,}05\cdot0{,}9=0{,}045$ giuste e $0{,}95\cdot0{,}02=0{,}019$ sbagliate.
+@ **The flags.** $0.05\cdot0.9=0.045$ right and $0.95\cdot0.02=0.019$ wrong.
+**La probabilità.** $\tfrac{0{,}045}{0{,}064}\approx 70\%$.
+@ **The probability.** $\tfrac{0.045}{0.064}\approx 70\%$.
+**La lettura.** Tre studenti segnalati su dieci sono innocenti. E chi scrive in una lingua che sta imparando, con frasi semplici, viene accusato più spesso degli altri. Una segnalazione apre un colloquio, e da sola non prova nulla.
+@ **The reading.** Three flagged students in ten are innocent. And those who write in a language they are learning, with simple sentences, are accused more often than the others. A flag opens a conversation, and on its own proves nothing.
+:::
+```python Scrivere con l'impronta ¦ Writing with the fingerprint
+from math import sqrt
+from random import Random
+
+⟦vocabolario¦vocabulary⟧ = [f"w{i}" for i in range(500)]
+
+def ⟦verdi¦greens⟧(⟦prima¦before⟧, ⟦chiave¦key⟧):
+    r = Random(f"{⟦chiave¦key⟧}-{⟦prima¦before⟧}")
+    return set(r.sample(⟦vocabolario¦vocabulary⟧, 250))
+
+def ⟦scrivi¦write⟧(n, ⟦spinta¦push⟧, r, ⟦chiave¦key⟧="gaia"):
+    ⟦testo¦text⟧ = ["w0"]
+    while len(⟦testo¦text⟧) <= n:
+        w = r.choice(⟦vocabolario¦vocabulary⟧)
+        if w in ⟦verdi¦greens⟧(⟦testo¦text⟧[-1], ⟦chiave¦key⟧) or r.random() > ⟦spinta¦push⟧:
+            ⟦testo¦text⟧.append(w)
+    return ⟦testo¦text⟧
+
+def z(⟦testo¦text⟧, ⟦chiave¦key⟧="gaia"):
+    v = sum(b in ⟦verdi¦greens⟧(a, ⟦chiave¦key⟧) for a, b in zip(⟦testo¦text⟧, ⟦testo¦text⟧[1:]))
+    n = len(⟦testo¦text⟧) - 1
+    return (v - n / 2) / sqrt(n / 4)
+
+r = Random(8)
+⟦umano¦human⟧, ⟦segnato¦marked⟧ = ⟦scrivi¦write⟧(400, 0, r), ⟦scrivi¦write⟧(400, 0.6, r)
+⟦ritoccato¦edited⟧ = [r.choice(⟦vocabolario¦vocabulary⟧) if r.random() < 0.3 else w for w in ⟦segnato¦marked⟧]
+print(f"{z(⟦umano¦human⟧):.1f} {z(⟦segnato¦marked⟧):.1f} {z(⟦ritoccato¦edited⟧):.1f} {z(⟦segnato¦marked⟧, '⟦altra¦other⟧'):.1f}")
+print([round(z(⟦segnato¦marked⟧[:n + 1]), 1) for n in (25, 50, 100, 200)])
+>>> uscita
+⟦-1.4 8.2 3.3 1.4¦-1.4 8.2 3.3 0.6⟧
+[0.6, 1.4, 3.0, 4.7]
+```
+Nell'ordine: un testo senza impronta, uno con, lo stesso con il $30\%$ delle parole cambiate, e l'impronta cercata con una chiave sbagliata. La seconda riga mostra come l'evidenza cresce con la lunghezza.
+@ In order: a text without a fingerprint, one with it, the same with $30\%$ of the words changed, and the fingerprint sought with a wrong key. The second line shows how the evidence grows with the length.
+
+# errori
+::: errore Alzare l'insistenza per avere più qualità ¦ Raising the insistence to get more quality
+Fino a un certo punto le immagini migliorano, perché quelle fuori tema spariscono. Oltre, i colori si saturano, i soggetti diventano tutti uguali, e gli stereotipi si accentuano.
+@ Up to a point the images improve, because the off-topic ones vanish. Beyond it, colours saturate, subjects all become alike, and stereotypes are accentuated.
+:::
+::: errore Fidarsi dell'occhio ¦ Trusting the eye
+Le mani con sei dita erano un difetto di una certa epoca. I segni di oggi saranno corretti domani. Per una foto importante si cerca la fonte: chi l'ha scattata, dove, chi altro era presente, dove è uscita per la prima volta.
+@ Hands with six fingers were a defect of a certain era. Today's signs will be corrected tomorrow. For an important photo we look for the source: who took it, where, who else was present, where it first appeared.
+:::
+::: errore Pensare che un'impronta provi tutto ¦ Thinking that a fingerprint proves everything
+L'impronta c'è se chi genera la mette. La sua assenza dice poco: il testo può venire da una persona, da un altro modello, o essere stato riscritto.
+@ The fingerprint is there if whoever generates puts it there. Its absence says little: the text may come from a person, from another model, or have been rewritten.
+:::
+
+# esercizi
+::: esercizio Un passo guidato ¦ A guided step [base]
+Senza richiesta la rete stima $\epsilon=(0{,}2;-0{,}4)$, con la richiesta $(0{,}5;-0{,}1)$. Calcola $\hat\epsilon$ con $w=0$, $w=1$ e $w=4$.
+@ Without the request the network estimates $\epsilon=(0.2;-0.4)$, with the request $(0.5;-0.1)$. Calculate $\hat\epsilon$ with $w=0$, $w=1$ and $w=4$.
+>>> soluzione
+**La differenza** è $(0{,}3;0{,}3)$.
+@ **The difference** is $(0.3;0.3)$.
+---
+**I tre casi.** $(0{,}2;-0{,}4)$; $(0{,}5;-0{,}1)$; $(0{,}2+1{,}2;-0{,}4+1{,}2)=(1{,}4;0{,}8)$.
+@ **The three cases.** $(0.2;-0.4)$; $(0.5;-0.1)$; $(0.2+1.2;-0.4+1.2)=(1.4;0.8)$.
+:::
+::: esercizio Cercare l'impronta ¦ Looking for the fingerprint [base]
+Quante parole verdi servono, su $400$, per arrivare a $z=4$? E su $100$? Che percentuali sono?
+@ How many green words are needed, out of $400$, to reach $z=4$? And out of $100$? What percentages are they?
+>>> soluzione
+**Su $400$.** $200+4\cdot10=240$, il $60\%$.
+@ **Out of $400$.** $200+4\cdot10=240$, $60\%$.
+---
+**Su $100$.** $50+4\cdot5=70$, il $70\%$.
+@ **Out of $100$.** $50+4\cdot5=70$, $70\%$.
+:::
+::: esercizio Didascalie e immagini ¦ Captions and images [medio]
+In un lotto di quattro coppie, le somiglianze fra la prima immagine e le quattro didascalie sono $5$, $2$, $1$, $1$. Con una softmax, quale probabilità riceve la didascalia giusta, la prima? Quale perdita? Perché lotti più grandi rendono il compito più istruttivo?
+@ In a batch of four pairs, the similarities between the first image and the four captions are $5$, $2$, $1$, $1$. With a softmax, what probability does the right caption, the first, receive? What loss? Why do larger batches make the task more instructive?
+>>> soluzione
+**Gli esponenziali.** $148{,}4$; $7{,}39$; $2{,}72$; $2{,}72$, somma $161{,}2$.
+@ **The exponentials.** $148.4$; $7.39$; $2.72$; $2.72$, sum $161.2$.
+---
+**La probabilità.** $\tfrac{148{,}4}{161{,}2}\approx 0{,}92$, perdita $-\ln0{,}92\approx 0{,}083$.
+@ **The probability.** $\tfrac{148.4}{161.2}\approx 0.92$, loss $-\ln0.92\approx 0.083$.
+---
+**I lotti grandi** contengono didascalie quasi giuste: per distinguere «volpe che dorme» da «volpe che legge» la rete deve guardare i dettagli.
+@ **Large batches** contain almost right captions: to tell “fox sleeping” from “fox reading” the network must look at the details.
+:::
+::: esercizio Quando vale la pena segnalare ¦ When it is worth flagging [medio]
+Con il rivelatore dell'esempio, quanto deve essere la quota di temi generati perché una segnalazione sia giusta nel $95\%$ dei casi? E, restando al $5\%$ di generati, quanto deve scendere la quota di accuse sbagliate?
+@ With the detector of the example, what must the share of generated essays be for a flag to be right in $95\%$ of cases? And, staying at $5\%$ generated, how low must the share of wrong accusations fall?
+>>> soluzione
+**La quota.** Serve $\tfrac{0{,}9q}{0{,}02(1-q)}=19$, cioè $\tfrac q{1-q}=0{,}422$ e $q\approx 30\%$.
+@ **The share.** We need $\tfrac{0.9q}{0.02(1-q)}=19$, that is $\tfrac q{1-q}=0.422$ and $q\approx 30\%$.
+---
+**Le accuse.** $\tfrac{0{,}045}{0{,}95f}=19$ dà $f\approx 0{,}25\%$: otto volte più severo.
+@ **The accusations.** $\tfrac{0.045}{0.95f}=19$ gives $f\approx 0.25\%$: eight times stricter.
+:::
+::: esercizio Mescolare due richieste ¦ Mixing two requests [avanzato]
+Vuoi immagini descritte **insieme** da $c_1$ e da $c_2$, e hai una rete che stima il rumore con una richiesta alla volta. Supponendo che, data l'immagine, le due etichette siano indipendenti, scrivi la stima da usare. Come cambia se vuoi $c_1$ e **mai** $c_2$? Quale rischio vedi?
+@ You want images described **together** by $c_1$ and by $c_2$, and you have a network that estimates the noise with one request at a time. Assuming that, given the image, the two labels are independent, write the estimate to use. How does it change if you want $c_1$ and **never** $c_2$? What risk do you see?
+>>> soluzione
+**Insieme.** $p(x)\,p(c_1\mid x)\,p(c_2\mid x)$ dà $\hat\epsilon=\epsilon(x)+w_1\big(\epsilon(x,c_1)-\epsilon(x)\big)+w_2\big(\epsilon(x,c_2)-\epsilon(x)\big)$.
+@ **Together.** $p(x)\,p(c_1\mid x)\,p(c_2\mid x)$ gives $\hat\epsilon=\epsilon(x)+w_1\big(\epsilon(x,c_1)-\epsilon(x)\big)+w_2\big(\epsilon(x,c_2)-\epsilon(x)\big)$.
+---
+**Mai $c_2$.** Si prende $w_2<0$: ci si allontana da ciò che $c_2$ descrive.
+@ **Never $c_2$.** We take $w_2<0$: we move away from what $c_2$ describes.
+---
+**Il rischio.** Allontanarsi porta in zone dove $p(c_2\mid x)$ è piccola, anche se sono immagini improbabili o strane: la dose va tenuta bassa. E se nei dati $c_1$ e $c_2$ compaiono quasi sempre insieme, togliere l'una indebolisce anche l'altra.
+@ **The risk.** Moving away leads to areas where $p(c_2\mid x)$ is small, even if they are improbable or strange images: the dose must be kept low. And if in the data $c_1$ and $c_2$ almost always appear together, removing one weakens the other too.
+:::
+
+# domande
+::: domanda Che cosa fa la richiesta ¦ What the request does
+In un generatore dal rumore la frase dell'utente entra…
+@ In a generator from noise the user's sentence enters…
+( ) alla fine, per scartare le immagini fuori tema. | Si può fare anche questo, ed è un controllo in più.
+@ at the end, to discard off-topic images. | That can be done too, and it is an extra check.
+(x) a ogni passo, e sposta la stima del rumore. | La stessa rete stima con e senza la frase, e la differenza guida il passo.
+@ at every step, and shifts the estimate of the noise. | The same network estimates with and without the sentence, and the difference guides the step.
+( ) una volta sola, per scegliere un'immagine da un archivio. | Nessun archivio viene consultato: l'immagine si forma dal rumore.
+@ only once, to choose an image from an archive. | No archive is consulted: the image forms from the noise.
+:::
+::: domanda Un volto noto ¦ A known face
+Ricevi la foto di un politico in una situazione imbarazzante. Qual è la verifica più solida?
+@ You receive the photo of a politician in an embarrassing situation. What is the most solid check?
+(x) Risalire a chi l'ha pubblicata per primo e cercare conferme indipendenti. | La provenienza resta un buon criterio anche quando i falsi diventano perfetti.
+@ Trace who published it first and look for independent confirmation. | Provenance remains a good criterion even when fakes become perfect.
+( ) Passarla in un rivelatore automatico. | Dà una probabilità, con falsi allarmi in entrambi i versi.
+@ Pass it through an automatic detector. | It gives a probability, with false alarms in both directions.
+( ) Ingrandirla e cercare dita o ombre sbagliate. | Oggi può aiutare, domani no, e una foto vera può avere difetti.
+@ Enlarge it and look for wrong fingers or shadows. | Today it may help, tomorrow it will not, and a true photo may have defects.
+:::
+::: domanda Un segno che manca ¦ A missing mark
+Cerchi l'impronta di un certo modello in un articolo, e $z=0{,}3$. Che cosa concludi?
+@ You look for the fingerprint of a certain model in an article, and $z=0.3$. What do you conclude?
+( ) Lo ha scritto una persona. | Potrebbe venire da un altro modello, o essere stato riscritto.
+@ A person wrote it. | It could come from another model, or have been rewritten.
+( ) Lo ha scritto quel modello, con poca insistenza. | Un valore così è quello tipico di qualunque testo.
+@ That model wrote it, with little insistence. | Such a value is typical of any text.
+(x) Manca la prova che venga, così com'è, da quel modello. | È tutto ciò che il test può dire.
+@ There is no evidence that it comes, as it stands, from that model. | It is all the test can say.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La richiesta guida ogni passo: la differenza fra la stima con e senza la frase si può seguire o esagerare.
+@ The request guides every step: the difference between the estimate with and without the sentence can be followed or exaggerated.
+- Più insistenza dà più aderenza e meno varietà, con stereotipi più marcati.
+@ More insistence gives more adherence and less variety, with more marked stereotypes.
+- Un'impronta messa da chi genera si verifica con un test; senza impronta si fanno diagnosi incerte.
+@ A fingerprint put in by whoever generates is verified with a test; without a fingerprint we make uncertain diagnoses.
+- Per le cose importanti si cerca la provenienza.
+@ For important things we look for the provenance.
+:::
+**Prima di questa lezione**: [Dal rumore alla forma](unit:modelli-generativi-3); [Scegliere la soglia](unit:classificazione-3).
+@ **Before this lesson**: [From noise to shape](unit:modelli-generativi-3); [Choosing the threshold](unit:classificazione-3).
+**Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
+@ **After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
+**Per approfondire**: J. Ho, T. Salimans, «Classifier-Free Diffusion Guidance», 2022; R. Rombach e altri, «High-Resolution Image Synthesis with Latent Diffusion Models», 2022; J. Kirchenbauer e altri, «A Watermark for Large Language Models», 2023.
+@ **Further reading**: J. Ho, T. Salimans, “Classifier-Free Diffusion Guidance”, 2022; R. Rombach and others, “High-Resolution Image Synthesis with Latent Diffusion Models”, 2022; J. Kirchenbauer and others, “A Watermark for Large Language Models”, 2023.

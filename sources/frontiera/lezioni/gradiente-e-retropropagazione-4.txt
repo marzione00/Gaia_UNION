@@ -1,0 +1,300 @@
+unit: gradiente-e-retropropagazione-4
+titolo: Andare in profondità ¦ Going deep
+sottotitolo: Perché trenta strati smettono di imparare, e tre rimedi che hanno cambiato tutto ¦ Why thirty layers stop learning, and three remedies that changed everything
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Più grande e più stupida ¦ Larger and more stupid
+Prendi una rete di $20$ strati che riconosce bene le immagini, e aggiungine altri $36$. La rete più profonda può fare tutto ciò che faceva la prima: basta che gli strati nuovi copino il loro ingresso. Eppure nel $2015$, a parità di metodo, la rete di $56$ strati sbagliava di più, anche sulle immagini **già viste**. Com'è possibile?
+@ Take a network of $20$ layers that recognises images well, and add another $36$. The deeper network can do everything the first one did: the new layers only have to copy their input. Yet in $2015$, with the same method, the $56$-layer network got more wrong, even on images **already seen**. How is that possible?
+:::
+Se sbaglia sui dati visti, il guaio sta nell'addestramento: i pesi giusti esistono e la discesa manca il bersaglio. Bisogna guardare che cosa succede al segnale mentre attraversa gli strati, e al gradiente mentre torna.
+@ If it gets the data seen wrong, the trouble lies in the training: the right weights exist and the descent misses the target. We must look at what happens to the signal as it crosses the layers, and to the gradient as it comes back.
+
+# idea
+::: idea Il telefono senza fili ¦ The telephone game
+Trenta persone in fila si passano una frase a voce. Se ognuna parla appena più piano di chi l'ha preceduta, l'ultima sente il silenzio. Se ognuna parla appena più forte, l'ultima sente urla incomprensibili. Per arrivare in fondo ogni passaggio deve conservare il volume quasi esattamente. Oppure serve un foglietto che passa di mano in mano con la frase originale, a cui ognuno aggiunge una parola.
+@ Thirty people in a row pass a sentence on by voice. If each speaks slightly more softly than the one before, the last hears silence. If each speaks slightly louder, the last hears incomprehensible shouting. To reach the end every passage must keep the volume almost exactly. Or we need a slip of paper passed from hand to hand with the original sentence, to which each adds a word.
+:::
+Il volume si conserva scegliendo bene i pesi di partenza e correggendolo a ogni strato. Il foglietto è la **scorciatoia**: l'ingresso di ogni strato passa accanto allo strato e si somma alla sua uscita.
+@ The volume is kept by choosing the starting weights well and by correcting it at every layer. The slip of paper is the **shortcut**: the input of every layer passes beside the layer and is added to its output.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Nella rete il messaggio corre in due versi. Il volume deve conservarsi all'andata e anche al ritorno, dove viaggiano le derivate.
+@ In the network the message runs both ways. The volume must be kept on the way out and also on the way back, where the derivatives travel.
+- Le persone storpiano a caso. Gli strati trasformano il segnale con uno scopo, e i pesi cambiano mentre la rete impara.
+@ People garble at random. Layers transform the signal for a purpose, and the weights change while the network learns.
+
+# esperimento
+::: previsione Un quinto in meno ¦ One fifth less
+Trenta strati con $\tanh$ ricevono pesi iniziali della larghezza giusta, e al primo strato arriva un gradiente di ampiezza $0{,}16$. Si ricomincia con pesi più stretti del $20\%$. Quanto vale ora il gradiente al primo strato?
+@ Thirty layers with $\tanh$ receive starting weights of the right spread, and a gradient of size $0.16$ reaches the first layer. We start again with weights $20\%$ narrower. What is the gradient at the first layer now?
+( ) Circa $0{,}13$, il $20\%$ in meno.
+@ About $0.13$, $20\%$ less.
+( ) Circa $0{,}08$, la metà.
+@ About $0.08$, half.
+(x) Meno di un centesimo di prima.
+@ Less than a hundredth of what it was.
+( ) Lo stesso: la $\tanh$ corregge da sola.
+@ The same: the $\tanh$ corrects by itself.
+>>> esito
+Scende a $0{,}0007$, più di duecento volte meno. Il $20\%$ si perde a **ogni** strato, e $0{,}8^{30}\approx 0{,}001$. Con pesi dimezzati si arriva a $8\cdot10^{-10}$: il primo strato resta fermo per sempre.
+@ It falls to $0.0007$, more than two hundred times less. The $20\%$ is lost at **every** layer, and $0.8^{30}\approx 0.001$. With halved weights we reach $8\cdot10^{-10}$: the first layer stays still for ever.
+:::
+::: laboratorio neuroni
+{"vista":"profonda","scelte":[{"nome":"⟦tangente iperbolica¦hyperbolic tangent⟧","attivazione":"tanh","scala":1},{"nome":"⟦rampa¦ramp⟧","attivazione":"relu","scala":1.4},{"nome":"⟦logistica¦logistic⟧","attivazione":"sigmoide","scala":1}]}
+---
+Per ogni attivazione cerca la larghezza che tiene le due curve nella fascia chiara. Poi accendi le scorciatoie e ripeti con una larghezza sbagliata.
+@ For every activation look for the spread that keeps the two curves in the light band. Then switch on the shortcuts and repeat with a wrong spread.
+:::
+Con la logistica nessuna larghezza ragionevole salva il gradiente: al primo strato arriva $10^{-19}$. Con le scorciatoie tutte e tre le attivazioni funzionano, anche con pesi stretti.
+@ With the logistic no reasonable spread saves the gradient: $10^{-19}$ reaches the first layer. With the shortcuts all three activations work, even with narrow weights.
+
+# formalismo
+**Il prodotto che decide.** Il gradiente al primo strato è un prodotto con un fattore per strato: pesi e pendenze dell'attivazione. Se i fattori valgono in media $\rho$, dopo $L$ strati si ha $\rho^L$. Con $\rho<1$ il gradiente **svanisce**, con $\rho>1$ **esplode**.
+@ **The product that decides.** The gradient at the first layer is a product with one factor per layer: weights and slopes of the activation. If the factors are worth $\rho$ on average, after $L$ layers we have $\rho^L$. With $\rho<1$ the gradient **vanishes**, with $\rho>1$ it **explodes**.
+**La partenza giusta.** Uno strato riceve $n$ ingressi con pesi casuali indipendenti, di media zero e varianza $\sigma^2$. Allora
+@ **The right start.** A layer receives $n$ inputs with independent random weights, of mean zero and variance $\sigma^2$. Then
+= $$\mathbb E[z^2]=n\sigma^2\,\mathbb E[a^2].$$
+Per attivazioni che vicino a zero sono quasi la retta $a=z$, come $\tanh$, si sceglie $\sigma^2=\tfrac1n$. Per la rampa, che spegne metà dei valori, $\sigma^2=\tfrac2n$.
+@ For activations that near zero are almost the line $a=z$, such as $\tanh$, we choose $\sigma^2=\tfrac1n$. For the ramp, which switches off half the values, $\sigma^2=\tfrac2n$.
+::: lettura La scorciatoia ¦ The shortcut
+{{fig:bloccoconscorciatoia}}
+---
+Un blocco calcola una **correzione** e la somma al suo ingresso.
+@ A block calculates a **correction** and adds it to its input.
+$$\parte{s}{a^{(k+1)}}=\parte{i}{a^{(k)}}+\parte{f}{F_k\big(a^{(k)}\big)}$$
+[i] ⟦ingresso¦input⟧ : passa intatto; per questa strada il gradiente torna moltiplicato per $1$
+@ it passes intact; along this path the gradient comes back multiplied by $1$
+[f] ⟦correzione¦correction⟧ : ciò che il blocco ha imparato ad aggiungere; se vale zero il blocco copia
+@ what the block has learned to add; if it is zero the block copies
+[s] ⟦uscita¦output⟧ : ha le stesse misure dell'ingresso, e può entrare nel blocco seguente
+@ it has the same size as the input, and can enter the next block
+:::
+Derivando si trova $\tfrac{\partial a^{(k+1)}}{\partial a^{(k)}}=I+F_k'$: anche se $F_k'$ è piccolissima, il fattore resta vicino a $1$. Copiare l'ingresso, che per uno strato normale è un compito difficile, diventa il punto di partenza.
+@ Differentiating we find $\tfrac{\partial a^{(k+1)}}{\partial a^{(k)}}=I+F_k'$: even if $F_k'$ is tiny, the factor stays close to $1$. Copying the input, which for an ordinary layer is a hard task, becomes the starting point.
+**La normalizzazione.** Si può correggere il volume a ogni strato mentre la rete impara. La **normalizzazione di strato** prende i valori $z_1,\dots,z_n$ di uno strato per **un** esempio, toglie la media $\mu$, divide per la deviazione $s$, e poi lascia che la rete scelga scala e quota:
+@ **Normalisation.** The volume can be corrected at every layer while the network learns. **Layer normalisation** takes the values $z_1,\dots,z_n$ of a layer for **one** example, removes the mean $\mu$, divides by the deviation $s$, and then lets the network choose scale and offset:
+= $$\hat z_i=\gamma_i\,\frac{z_i-\mu}{s}+\beta_i.$$
+La **normalizzazione di lotto** fa lo stesso conto per ogni neurone, sugli esempi del lotto. Funziona molto bene con le immagini; dipende però da chi capita nello stesso lotto.
+@ **Batch normalisation** does the same calculation for every neuron, over the examples of the batch. It works very well with images; it depends, however, on who happens to be in the same batch.
+**Spegnere a caso.** Una rete grande può ricordare a memoria. Il **dropout** spegne ogni neurone con probabilità $p$ a ogni passo di addestramento, e divide gli altri per $1-p$. Nessun neurone può contare sulla presenza di un altro. Nell'uso normale restano tutti accesi.
+@ **Switching off at random.** A large network can learn by heart. **Dropout** switches off every neuron with probability $p$ at every training step, and divides the others by $1-p$. No neuron can count on the presence of another. In normal use they are all left on.
+| rimedio | che cosa conserva | quando agisce |
+@ | remedy | what it preserves | when it acts |
+|---|---|---|
+| pesi di partenza | il volume, all'inizio | una volta |
+@ | starting weights | the volume, at the start | once |
+| rampa | la pendenza, che vale $1$ da un lato | sempre |
+@ | ramp | the slope, which is $1$ on one side | always |
+| normalizzazione | il volume, strato per strato | a ogni passo |
+@ | normalisation | the volume, layer by layer | at every step |
+| scorciatoia | una strada diretta per segnale e gradiente | sempre |
+@ | shortcut | a direct path for signal and gradient | always |
+::: approfondimento Il $2015$ delle immagini ¦ The $2015$ of images
+La rete di $56$ strati peggiore di quella da $20$ apre l'articolo di Kaiming He, Xiangyu Zhang, Shaoqing Ren e Jian Sun che introdusse le scorciatoie. Con loro la profondità tornò a essere un vantaggio: una rete di $152$ strati vinse quell'anno la gara di riconoscimento ImageNet, con un errore del $3{,}57\%$ sulle prime cinque risposte. La normalizzazione di lotto è dello stesso anno, di Sergey Ioffe e Christian Szegedy. La stessa somma di ingresso e correzione si ritrova oggi in ogni rete che scrive testi.
+@ The $56$-layer network worse than the $20$-layer one opens the paper by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun that introduced shortcuts. With them depth became an advantage again: a network of $152$ layers won that year's ImageNet recognition contest, with an error of $3.57\%$ on the top five answers. Batch normalisation is from the same year, by Sergey Ioffe and Christian Szegedy. The same sum of input and correction is found today in every network that writes texts.
+:::
+
+# dimostrazione
+**Il volume di uno strato.** Sia $z=\sum_iw_ia_i$, con pesi indipendenti fra loro e dagli ingressi, di media zero. Nel quadrato i termini misti $w_iw_ja_ia_j$ hanno media zero. Restano $\sum_i\mathbb E[w_i^2]\,\mathbb E[a_i^2]=n\sigma^2\,\mathbb E[a^2]$. $\square$
+@ **The volume of a layer.** Let $z=\sum_iw_ia_i$, with weights independent of each other and of the inputs, of mean zero. In the square the mixed terms $w_iw_ja_ia_j$ have mean zero. What remains is $\sum_i\mathbb E[w_i^2]\,\mathbb E[a_i^2]=n\sigma^2\,\mathbb E[a^2]$. $\square$
+**Il due della rampa.** La distribuzione di $z$ è simmetrica, perché lo è quella dei pesi. Quindi metà del quadrato medio viene dai valori positivi: $\mathbb E[\max(0,z)^2]=\tfrac12\mathbb E[z^2]$. Passando da uno strato al seguente il quadrato medio si moltiplica per $\tfrac{n\sigma^2}2$, che vale $1$ se $\sigma^2=\tfrac2n$. $\square$
+@ **The two of the ramp.** The distribution of $z$ is symmetric, because that of the weights is. So half the mean square comes from the positive values: $\mathbb E[\max(0,z)^2]=\tfrac12\mathbb E[z^2]$. Going from one layer to the next the mean square is multiplied by $\tfrac{n\sigma^2}2$, which is $1$ if $\sigma^2=\tfrac2n$. $\square$
+**La logistica perde sempre.** $\sigma'(z)=p(1-p)\le\tfrac14$, con uguaglianza per $p=\tfrac12$. Con pesi di volume $1$ ogni strato toglie almeno tre quarti dell'ampiezza: dopo trenta strati resta al massimo $4^{-30}\approx 9\cdot10^{-19}$. $\square$
+@ **The logistic always loses.** $\sigma'(z)=p(1-p)\le\tfrac14$, with equality for $p=\tfrac12$. With weights of volume $1$ every layer removes at least three quarters of the size: after thirty layers at most $4^{-30}\approx 9\cdot10^{-19}$ is left. $\square$
+**Le strade di una rete con scorciatoie.** In una dimensione, con $f_k=F_k'$,
+@ **The paths of a network with shortcuts.** In one dimension, with $f_k=F_k'$,
+= $$\prod_{k=1}^L(1+f_k)=1+\sum_kf_k+\sum_{j<k}f_jf_k+\dots$$
+Sono $2^L$ termini, uno per ogni scelta di blocchi attraversati. Il primo vale $1$ comunque: è la strada che salta tutto. Se le $f_k$ sono indipendenti con media zero e varianza $s^2$, il quadrato medio del prodotto è $(1+s^2)^L$. Senza scorciatoie sarebbe $s^{2L}$. $\square$
+@ There are $2^L$ terms, one for every choice of blocks crossed. The first is $1$ in any case: it is the path that skips everything. If the $f_k$ are independent with mean zero and variance $s^2$, the mean square of the product is $(1+s^2)^L$. Without shortcuts it would be $s^{2L}$. $\square$
+**Spegnere senza spostare la media.** Con probabilità $1-p$ il neurone trasmette $\tfrac a{1-p}$, altrimenti $0$: in media $(1-p)\tfrac a{1-p}=a$. $\square$
+@ **Switching off without shifting the mean.** With probability $1-p$ the neuron passes on $\tfrac a{1-p}$, otherwise $0$: on average $(1-p)\tfrac a{1-p}=a$. $\square$
+
+# esempi
+::: esempio La larghezza dei primi pesi ¦ The spread of the first weights
+Uno strato ha $256$ ingressi e la rampa. Con quale deviazione si estraggono i pesi? Che cosa succede dopo $20$ strati se si usa invece $\tfrac1{16}$?
+@ A layer has $256$ inputs and the ramp. With what deviation do we draw the weights? What happens after $20$ layers if we use $\tfrac1{16}$ instead?
+**La scelta giusta.** $\sqrt{\tfrac2{256}}\approx 0{,}088$.
+@ **The right choice.** $\sqrt{\tfrac2{256}}\approx 0.088$.
+**Con $\tfrac1{16}$** si ha $n\sigma^2=\tfrac{256}{256}=1$: il quadrato medio si dimezza a ogni strato, e dopo venti è $2^{-20}$. L'ampiezza è $2^{-10}\approx 0{,}001$.
+@ **With $\tfrac1{16}$** we have $n\sigma^2=\tfrac{256}{256}=1$: the mean square is halved at every layer, and after twenty it is $2^{-20}$. The size is $2^{-10}\approx 0.001$.
+**La lettura.** Fra $0{,}088$ e $0{,}0625$ c'è una differenza che a occhio sembra innocua. Moltiplicata per venti strati vale un fattore mille.
+@ **The reading.** Between $0.088$ and $0.0625$ there is a difference that looks harmless. Multiplied over twenty layers it is worth a factor of a thousand.
+:::
+::: esempio Normalizzare quattro valori ¦ Normalising four values
+Uno strato produce $2$, $4$, $6$, $8$. Che cosa ne fa la normalizzazione di strato, con $\gamma=1$ e $\beta=0$? E se tutti i valori fossero dieci volte più grandi?
+@ A layer produces $2$, $4$, $6$, $8$. What does layer normalisation make of them, with $\gamma=1$ and $\beta=0$? And if all the values were ten times larger?
+**Media e deviazione.** $\mu=5$, $s=\sqrt{\tfrac{9+1+1+9}4}=\sqrt5\approx 2{,}236$.
+@ **Mean and deviation.** $\mu=5$, $s=\sqrt{\tfrac{9+1+1+9}4}=\sqrt5\approx 2.236$.
+**I valori nuovi.** $-1{,}342$, $-0{,}447$, $0{,}447$, $1{,}342$.
+@ **The new values.** $-1.342$, $-0.447$, $0.447$, $1.342$.
+**Dieci volte tanto.** Media e deviazione crescono di dieci volte e il risultato è identico: il volume dell'ingresso è cancellato.
+@ **Ten times as much.** Mean and deviation grow ten times and the result is identical: the volume of the input is erased.
+:::
+::: esempio Togliere un blocco ¦ Removing a block
+Una rete con scorciatoie ha $10$ blocchi. Quante strade ha dall'ingresso all'uscita? Quante ne restano se, a rete addestrata, si toglie un blocco? E in una rete senza scorciatoie?
+@ A network with shortcuts has $10$ blocks. How many paths does it have from input to output? How many are left if, once trained, we remove one block? And in a network without shortcuts?
+**Le strade.** Ogni blocco si attraversa oppure si salta: $2^{10}=1024$.
+@ **The paths.** Every block is either crossed or skipped: $2^{10}=1024$.
+**Senza un blocco** restano le strade che lo saltavano, $2^9=512$. Senza scorciatoie la strada è una, e interrompendola si perde tutto.
+@ **Without one block** the paths that skipped it remain, $2^9=512$. Without shortcuts there is one path, and breaking it loses everything.
+**La lettura.** Una rete con scorciatoie somiglia a un gruppo di molte reti di profondità diverse, che votano insieme.
+@ **The reading.** A network with shortcuts resembles a group of many networks of different depths, voting together.
+:::
+```python Il volume, strato dopo strato ¦ The volume, layer after layer
+from math import sqrt, tanh
+from random import Random
+
+def ⟦attraversa¦cross⟧(f, ⟦scala¦spread⟧, ⟦scorciatoia¦shortcut⟧=False, n=60, L=40):
+    r = Random(5)
+    a = [r.gauss(0, 1) for _ in range(n)]
+    ⟦storia¦story⟧ = []
+    for k in range(1, L + 1):
+        s = ⟦scala¦spread⟧ / sqrt(n)
+        z = [f(sum(r.gauss(0, s) * v for v in a)) for _ in range(n)]
+        a = [u + v / sqrt(L) for u, v in zip(a, z)] if ⟦scorciatoia¦shortcut⟧ else z
+        if k % 10 == 0:
+            ⟦storia¦story⟧.append(sqrt(sum(v * v for v in a) / n))
+    return " ".join(f"{v:8.1e}" for v in ⟦storia¦story⟧)
+
+def ⟦rampa¦ramp⟧(z):
+    return max(0.0, z)
+
+print(⟦attraversa¦cross⟧(tanh, 0.7))
+print(⟦attraversa¦cross⟧(tanh, 1.0))
+print(⟦attraversa¦cross⟧(⟦rampa¦ramp⟧, 1.0))
+print(⟦attraversa¦cross⟧(⟦rampa¦ramp⟧, sqrt(2)))
+print(⟦attraversa¦cross⟧(tanh, 0.7, True))
+>>> uscita
+ 1.5e-02  3.7e-04  1.2e-05  4.0e-07
+ 2.3e-01  1.5e-01  1.4e-01  1.4e-01
+ 3.5e-02  5.5e-04  3.7e-05  1.0e-06
+ 1.1e+00  5.6e-01  1.2e+00  1.0e+00
+ 1.1e+00  1.2e+00  1.2e+00  1.2e+00
+```
+Ogni riga dà l'ampiezza del segnale dopo $10$, $20$, $30$ e $40$ strati. La prima e la terza si spengono, la seconda e la quarta reggono, l'ultima usa la stessa larghezza della prima e le scorciatoie la tengono in vita.
+@ Every row gives the size of the signal after $10$, $20$, $30$ and $40$ layers. The first and third die out, the second and fourth hold, the last uses the same spread as the first and the shortcuts keep it alive.
+
+# errori
+::: errore Scambiare il gradiente nullo per un minimo ¦ Mistaking a null gradient for a minimum
+Una perdita ferma può voler dire che i primi strati ricevono un gradiente di $10^{-15}$. Si guarda l'ampiezza del gradiente **strato per strato**, prima di concludere che la rete ha imparato tutto.
+@ A loss that stands still may mean that the first layers receive a gradient of $10^{-15}$. We look at the size of the gradient **layer by layer**, before concluding that the network has learned everything.
+:::
+::: errore Lasciare acceso il dropout quando si usa la rete ¦ Leaving dropout on when using the network
+Lo spegnimento casuale serve a imparare. Se resta acceso dopo, la stessa domanda riceve ogni volta una risposta diversa. Vale anche per la normalizzazione di lotto, che nell'uso si serve di medie già fissate.
+@ Random switching off serves for learning. If it stays on afterwards, the same question gets a different answer each time. The same holds for batch normalisation, which in use relies on means already fixed.
+:::
+::: errore Sommare misure diverse ¦ Adding different sizes
+La scorciatoia somma ingresso e uscita del blocco: devono avere la stessa forma. Quando un blocco cambia il numero dei valori, anche la scorciatoia ha bisogno di una piccola matrice che la adatti.
+@ The shortcut adds the input and output of the block: they must have the same shape. When a block changes the number of values, the shortcut too needs a small matrix to adapt it.
+:::
+
+# esercizi
+::: esercizio Quasi uno ¦ Almost one [base]
+Ogni strato moltiplica il gradiente per $0{,}9$. Quanto resta dopo $50$ strati? E se il fattore è $1{,}1$?
+@ Every layer multiplies the gradient by $0.9$. How much is left after $50$ layers? And if the factor is $1.1$?
+>>> soluzione
+**Con $0{,}9$.** $0{,}9^{50}\approx 0{,}0052$.
+@ **With $0.9$.** $0.9^{50}\approx 0.0052$.
+---
+**Con $1{,}1$.** $1{,}1^{50}\approx 117$. Fra i due casi c'è un rapporto di oltre ventimila.
+@ **With $1.1$.** $1.1^{50}\approx 117$. Between the two cases the ratio is over twenty thousand.
+:::
+::: esercizio Neuroni spenti ¦ Neurons switched off [base]
+Uno strato trasmette $(2,4,6)$ e si usa il dropout con $p=0{,}5$. Che cosa esce se si spegne soltanto il secondo? Quanto vale in media la somma delle tre uscite?
+@ A layer passes on $(2,4,6)$ and dropout is used with $p=0.5$. What comes out if only the second is switched off? What is the mean of the sum of the three outputs?
+>>> soluzione
+**Le uscite.** Chi resta si divide per $0{,}5$: $(4,0,12)$.
+@ **The outputs.** Those that remain are divided by $0.5$: $(4,0,12)$.
+---
+**In media** ogni uscita conserva il suo valore, quindi la somma vale $12$, come senza spegnere nulla.
+@ **On average** every output keeps its value, so the sum is $12$, as without switching anything off.
+:::
+::: esercizio Quanti strati per sparire ¦ How many layers to vanish [medio]
+Con la rampa e $\sigma^2=\tfrac1n$, dopo quanti strati l'ampiezza si riduce di mille volte? E con la logistica, contando un quarto per strato?
+@ With the ramp and $\sigma^2=\tfrac1n$, after how many layers is the size reduced a thousand times? And with the logistic, counting one quarter per layer?
+>>> soluzione
+**La rampa.** Il quadrato medio si dimezza, quindi l'ampiezza si divide per $\sqrt2$: servono $\tfrac{\ln1000}{\ln\sqrt2}\approx 20$ strati.
+@ **The ramp.** The mean square is halved, so the size is divided by $\sqrt2$: it takes $\tfrac{\ln1000}{\ln\sqrt2}\approx 20$ layers.
+---
+**La logistica.** $\tfrac{\ln1000}{\ln4}\approx 5$ strati. Ecco perché le reti profonde l'hanno abbandonata negli strati nascosti.
+@ **The logistic.** $\tfrac{\ln1000}{\ln4}\approx 5$ layers. That is why deep networks have given it up in the hidden layers.
+:::
+::: esercizio Media e deviazione che spariscono ¦ Mean and deviation that vanish [medio]
+Mostra che la normalizzazione di strato dà lo stesso risultato per $z$ e per $cz+d$, con $c>0$. Che cosa significa per i pesi dello strato che precede? E perché allora si aggiungono $\gamma$ e $\beta$?
+@ Show that layer normalisation gives the same result for $z$ and for $cz+d$, with $c>0$. What does it mean for the weights of the preceding layer? And why then do we add $\gamma$ and $\beta$?
+>>> soluzione
+**Il conto.** La media diventa $c\mu+d$ e la deviazione $cs$: $\tfrac{cz_i+d-c\mu-d}{cs}=\tfrac{z_i-\mu}s$.
+@ **The calculation.** The mean becomes $c\mu+d$ and the deviation $cs$: $\tfrac{cz_i+d-c\mu-d}{cs}=\tfrac{z_i-\mu}s$.
+---
+**I pesi.** Moltiplicare per $c$ tutti i pesi e le soglie dello strato lascia uguale l'uscita: conta la direzione, la lunghezza è libera.
+@ **The weights.** Multiplying all the weights and thresholds of the layer by $c$ leaves the output the same: the direction counts, the length is free.
+---
+**Scala e quota.** Senza di loro ogni strato avrebbe per forza media $0$ e deviazione $1$. Così la rete può ritrovare la scala che le serve, con due numeri per neurone facili da imparare.
+@ **Scale and offset.** Without them every layer would be forced to have mean $0$ and deviation $1$. This way the network can recover the scale it needs, with two numbers per neuron that are easy to learn.
+:::
+::: esercizio La dose della correzione ¦ The dose of the correction [avanzato]
+In una rete con $L$ blocchi a scorciatoia ogni correzione viene moltiplicata per $\tfrac1{\sqrt L}$ prima della somma. Se le derivate delle correzioni hanno media zero e varianza $1$, quanto può crescere l'ampiezza del gradiente, qualunque sia $L$? E senza quella dose?
+@ In a network with $L$ shortcut blocks every correction is multiplied by $\tfrac1{\sqrt L}$ before the sum. If the derivatives of the corrections have mean zero and variance $1$, how much can the size of the gradient grow, whatever $L$ is? And without that dose?
+>>> soluzione
+**Con la dose** la varianza di ogni fattore è $\tfrac1L$, e il quadrato medio è $\big(1+\tfrac1L\big)^L$.
+@ **With the dose** the variance of every factor is $\tfrac1L$, and the mean square is $\big(1+\tfrac1L\big)^L$.
+---
+**Il limite.** Quella successione cresce verso $e$: l'ampiezza resta sotto $\sqrt e\approx 1{,}65$ con qualunque profondità.
+@ **The limit.** That sequence grows towards $e$: the size stays below $\sqrt e\approx 1.65$ at any depth.
+---
+**Senza la dose** il quadrato medio è $2^L$. Con trenta blocchi l'ampiezza cresce di $2^{15}\approx 33\,000$ volte: per questo le scorciatoie si accompagnano sempre a una normalizzazione o a una dose piccola.
+@ **Without the dose** the mean square is $2^L$. With thirty blocks the size grows $2^{15}\approx 33\,000$ times: that is why shortcuts always come with a normalisation or a small dose.
+:::
+
+# domande
+::: domanda La rete più profonda peggiora ¦ The deeper network gets worse
+Aggiungi venti strati e l'errore cresce **sui dati di addestramento**. Qual è la diagnosi giusta?
+@ You add twenty layers and the error grows **on the training data**. What is the right diagnosis?
+(x) La discesa trova con fatica i pesi buoni. | Una soluzione buona almeno quanto la precedente esiste: basta che gli strati nuovi copino.
+@ The descent struggles to find good weights. | A solution at least as good as the previous one exists: the new layers only have to copy.
+( ) Servono più dati. | Più dati aiutano sui casi nuovi, qui il problema è già sui visti.
+@ More data are needed. | More data help on new cases, here the problem is already on those seen.
+( ) La rete ricorda a memoria. | In quel caso l'errore sui dati visti scenderebbe.
+@ The network is learning by heart. | In that case the error on the data seen would fall.
+:::
+::: domanda Perché la scorciatoia aiuta ¦ Why the shortcut helps
+Che cosa garantisce la somma $a+F(a)$ quando i pesi di $F$ sono quasi nulli?
+@ What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost zero?
+( ) Il blocco smette di imparare. | Il gradiente arriva, e i pesi di $F$ possono crescere se serve.
+@ The block stops learning. | The gradient arrives, and the weights of $F$ can grow if needed.
+( ) Il blocco produce zero. | Produce il suo ingresso: copiare è diverso da tacere.
+@ The block produces zero. | It produces its input: copying is different from being silent.
+(x) Segnale e gradiente passano quasi intatti. | Il fattore del ritorno è $1+F'$, vicino a uno.
+@ Signal and gradient pass almost intact. | The factor of the way back is $1+F'$, close to one.
+:::
+::: domanda La larghezza di partenza ¦ The starting spread
+Raddoppi il numero di neuroni di ogni strato e lasci uguale la deviazione dei pesi iniziali. Che cosa succede al segnale, con molti strati?
+@ You double the number of neurons in every layer and leave the deviation of the starting weights the same. What happens to the signal, with many layers?
+( ) Nulla: ogni neurone lavora per conto suo. | Ogni neurone somma tutti quelli dello strato prima, e ora sono il doppio.
+@ Nothing: every neuron works on its own. | Every neuron adds up all those of the layer before, and now there are twice as many.
+(x) Cresce a ogni strato, fino a esplodere o a saturare. | Il quadrato medio si moltiplica per $n\sigma^2$, che è raddoppiato: la deviazione va ridotta di $\sqrt2$.
+@ It grows at every layer, until it explodes or saturates. | The mean square is multiplied by $n\sigma^2$, which has doubled: the deviation must be reduced by $\sqrt2$.
+( ) Si spegne. | La somma ha più termini, quindi il volume sale.
+@ It dies out. | The sum has more terms, so the volume rises.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Attraversando molti strati segnale e gradiente si moltiplicano per un fattore a ogni passaggio, e un fattore appena diverso da uno basta a cancellarli o a farli esplodere.
+@ Crossing many layers, signal and gradient are multiplied by a factor at every passage, and a factor slightly different from one is enough to wipe them out or blow them up.
+- I pesi di partenza hanno varianza $\tfrac1n$ con la $\tanh$ e $\tfrac2n$ con la rampa.
+@ The starting weights have variance $\tfrac1n$ with $\tanh$ and $\tfrac2n$ with the ramp.
+- La normalizzazione rimette il volume a posto a ogni strato; la scorciatoia lascia passare l'ingresso accanto al blocco.
+@ Normalisation puts the volume right at every layer; the shortcut lets the input pass beside the block.
+- Se l'errore cresce sui dati visti, il problema è l'addestramento.
+@ If the error grows on the data seen, the problem is the training.
+:::
+**Prima di questa lezione**: [Addestrare una rete](unit:gradiente-e-retropropagazione-3).
+@ **Before this lesson**: [Training a network](unit:gradiente-e-retropropagazione-3).
+**Dopo questa lezione**: [Una finestra che scorre](unit:reti-convoluzionali-1); [Un blocco, molte volte](unit:transformer-3).
+@ **After this lesson**: [A sliding window](unit:reti-convoluzionali-1); [One block, many times](unit:transformer-3).
+**Per approfondire**: K. He, X. Zhang, S. Ren, J. Sun, «Deep Residual Learning for Image Recognition», 2015; X. Glorot, Y. Bengio, «Understanding the difficulty of training deep feedforward neural networks», 2010; N. Srivastava e altri, «Dropout», *JMLR*, 2014.
+@ **Further reading**: K. He, X. Zhang, S. Ren, J. Sun, “Deep Residual Learning for Image Recognition”, 2015; X. Glorot, Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks”, 2010; N. Srivastava and others, “Dropout”, *JMLR*, 2014.

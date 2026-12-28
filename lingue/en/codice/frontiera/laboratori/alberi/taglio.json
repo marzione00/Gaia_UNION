@@ -1,0 +1,23 @@
+{
+ "Alberi: quanto vale una domanda": "Trees: what a question is worth",
+ "indice di Gini": "Gini index",
+ "entropia, in bit": "entropy, in bits",
+ "quota di errori": "share of errors",
+ "Domanda su": "Question on",
+ "Disordine": "Disorder",
+ "Trova il taglio migliore": "Find the best cut",
+ "da una parte": "on one side",
+ "!dall’altra": "on the other",
+ "disordine prima": "disorder before",
+ "disordine dopo": "disorder after",
+ "prima classe": "first class",
+ "seconda classe": "second class",
+ "tacca sinistra": null,
+ "guadagno di ogni soglia su {0}": "gain of every threshold on {0}",
+ "spezzata tre": null,
+ "È la domanda migliore fra tutte: guadagno {0}.": "It is the best question of all: gain {0}.",
+ "«{0}» fino a {1}? La risposta toglie {2} di disordine; il massimo possibile, con una domanda sola, è {3}.": "“{0}” up to {1}? The answer removes {2} of disorder; the most possible, with a single question, is {3}.",
+ "!soglia": "threshold",
+ "!guadagno": "gain",
+ "{0} e {1}": "{0} and {1}"
+}

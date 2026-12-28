@@ -1,0 +1,23 @@
+{
+ "Filtri: una cifra spostata": "Filters: a shifted digit",
+ "campione numero": "sample number",
+ "spostata a destra di": "shifted right by",
+ "spostata in basso di": "shifted down by",
+ "rete densa, su questa cifra": "dense network, on this digit",
+ "rete a filtri, su questa cifra": "filter network, on this digit",
+ "rete densa, su 200 cifre spostate così": "dense network, on 200 digits shifted like this",
+ "rete a filtri, su 200 cifre spostate così": "filter network, on 200 digits shifted like this",
+ "rete densa": "dense network",
+ "rete a filtri": "filter network",
+ "Questa cifra spostata resta leggibile per tutte e due. Le percentuali dicono quanto è raro.": "This shifted digit stays readable for both. The percentages say how rare that is.",
+ "La rete densa cerca l’inchiostro nei posti in cui lo ha visto. I filtri lo cercano ovunque.": "The dense network looks for ink in the places where it has seen it. The filters look for it everywhere.",
+ "Con questo spostamento sbagliano tutte e due.": "With this shift both are wrong.",
+ "Al centro, dove hanno imparato, le due reti si equivalgono.": "At the centre, where they learnt, the two networks are equivalent.",
+ "tacca sinistra": null,
+ "tacca destra": null,
+ "quota {0}": null,
+ "tre": null,
+ "cinque": null,
+ "spento": null,
+ "{0}, sicurezza {1}": "{0}, {1} sure"
+}

@@ -1,0 +1,307 @@
+unit: transformer-3
+titolo: Un blocco, molte volte ¦ One block, many times
+sottotitolo: Più teste, uno strato denso, due scorciatoie, e poi da capo ¦ Several heads, a dense layer, two shortcuts, and then again
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Indovina il prossimo ¦ Guess the next one
+$7\;2\;5\;9\;1\;7\;2$ … Che numero viene? Quasi tutti rispondono $5$. Eppure nessuno ti ha dato una regola: hai notato che $7\,2$ era già passato, e hai ripreso ciò che veniva dopo. Una sola testa di attenzione può fare lo stesso ragionamento?
+@ $7\;2\;5\;9\;1\;7\;2$ … Which number comes next? Almost everyone answers $5$. Yet nobody gave you a rule: you noticed that $7\,2$ had already gone by, and you picked up what came after it. Can a single attention head do the same reasoning?
+:::
+Il ragionamento ha due passi: **trovare** il $2$ di prima, e **leggere** chi lo seguiva. Il secondo passo ha bisogno del risultato del primo. È il motivo per cui l'attenzione si ripete, uno strato sopra l'altro.
+@ The reasoning has two steps: **finding** the earlier $2$, and **reading** who followed it. The second step needs the result of the first. It is the reason why attention is repeated, one layer on top of another.
+
+# idea
+::: idea Il fascicolo che passa di tavolo in tavolo ¦ The file that goes from desk to desk
+Ogni parola del testo ha un fascicolo. A ogni tavolo due impiegati lo aprono. Il primo consulta i fascicoli **degli altri** e aggiunge un appunto: «prima di te c'è un aggettivo». Il secondo legge soltanto **questo** fascicolo, appunti nuovi compresi, e ne trae una conclusione: «allora sei un nome». Nessuno cancella: tutti aggiungono. Dopo dodici tavoli il fascicolo di una parola di due lettere racconta mezza pagina di contesto.
+@ Every word of the text has a file. At every desk two clerks open it. The first consults the files **of the others** and adds a note: “before you there is an adjective”. The second reads only **this** file, new notes included, and draws a conclusion: “then you are a noun”. Nobody erases: everyone adds. After twelve desks the file of a two-letter word tells half a page of context.
+:::
+Il primo impiegato è l'attenzione, il secondo è uno strato denso, il fascicolo che nessuno cancella è la scorciatoia.
+@ The first clerk is attention, the second is a dense layer, the file that nobody erases is the shortcut.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il fascicolo ha una grandezza fissa, qualche centinaio o migliaio di numeri. Gli appunti si sovrappongono, e la rete impara a scriverli in modo che si possano ancora distinguere.
+@ The file has a fixed size, a few hundred or thousand numbers. The notes overlap, and the network learns to write them so that they can still be told apart.
+- Gli impiegati hanno mansioni scritte. In una rete addestrata scoprire che cosa fa una testa è un lavoro di ricerca, e spesso una testa ne fa più d'una.
+@ The clerks have written duties. In a trained network finding out what a head does is research work, and often one head does more than one thing.
+
+# esperimento
+::: previsione Un motivo mai visto ¦ A pattern never seen
+La rete del laboratorio ha due strati di sola attenzione e $9600$ pesi. È stata addestrata su sequenze casuali di dieci simboli, in cui un pezzo si ripete. Le si mostra un motivo nuovo di sette simboli, tutti diversi, che poi ricomincia. Alla seconda passata, quante volte indovina il simbolo seguente?
+@ The laboratory's network has two layers of attention only and $9600$ weights. It was trained on random sequences of ten symbols, in which a piece repeats. We show it a new pattern of seven symbols, all different, which then starts again. On the second pass, how often does it guess the next symbol?
+( ) Una volta su dieci: il motivo è casuale.
+@ One time in ten: the pattern is random.
+( ) Circa la metà delle volte.
+@ About half the time.
+(x) Sempre.
+@ Always.
+( ) Soltanto dalla terza passata.
+@ Only from the third pass.
+>>> esito
+Su duecento motivi per ogni lunghezza da cinque a dieci, alla seconda passata indovina **ogni** simbolo. Durante la prima passata scommette quasi sempre che il motivo stia per ricominciare, e ha ragione solo all'ultimo simbolo.
+@ On two hundred patterns for every length from five to ten, on the second pass it guesses **every** symbol. During the first pass it almost always bets that the pattern is about to start again, and it is right only at the last symbol.
+:::
+::: laboratorio attenzione
+{"vista":"motivo","lungo":7,"posto":10,"strato":1}
+---
+Con il primo strato guarda la diagonale: ogni posto osserva quello prima. Passa al secondo: dove cade il quadretto acceso, rispetto alla volta precedente dello stesso simbolo?
+@ With the first layer look at the diagonal: every place watches the one before. Move to the second: where does the lit square fall, compared with the previous time of the same symbol?
+:::
+Nel secondo strato un posto che contiene $2$ guarda il posto **subito dopo** il $2$ precedente. Nessuno lo ha programmato: è la soluzione che l'addestramento ha trovato.
+@ In the second layer a place containing $2$ looks at the place **right after** the previous $2$. Nobody programmed it: it is the solution that training found.
+
+# formalismo
+**Più teste.** Una testa sola fa un tipo di domanda. Se ne mettono $h$ in parallelo, ognuna con chiavi e valori lunghi $\tfrac dh$; i risultati si affiancano e una matrice $W_O$ li rimescola:
+@ **Several heads.** A single head asks one kind of question. We put $h$ of them in parallel, each with keys and values of length $\tfrac dh$; the results are placed side by side and a matrix $W_O$ mixes them:
+= $$\text{⟦Teste¦Heads⟧}(X)=\big[Y^{(1)}\;\cdots\;Y^{(h)}\big]\,W_O.$$
+Il lavoro complessivo è quello di una testa grande, le domande sono $h$.
+@ The overall work is that of one large head, the questions are $h$.
+::: lettura Il blocco ¦ The block
+{{fig:unbloccoditrasformatore}}
+---
+$N$ è la normalizzazione di strato, $F$ uno strato denso che lavora su un posto alla volta.
+@ $N$ is layer normalisation, $F$ a dense layer that works on one place at a time.
+$$H=\parte{i}{X}+\parte{a}{\text{⟦Teste¦Heads⟧}\big(N(X)\big)},\qquad X'=\parte{i}{H}+\parte{d}{F\big(N(H)\big)}$$
+[i] ⟦scorciatoia¦shortcut⟧ : la riga di ogni posto passa intatta, e ogni parte aggiunge una correzione
+@ the row of every place passes intact, and every part adds a correction
+[a] ⟦attenzione¦attention⟧ : l'unico momento in cui i posti si scambiano notizie
+@ the only moment when the places exchange news
+[d] ⟦strato denso¦dense layer⟧ : lavora su un posto alla volta, e di solito allarga la riga a $4d$ prima di richiuderla
+@ works on one place at a time, and usually widens the row to $4d$ before closing it again
+:::
+Lo strato denso ha due tabelle con un'attivazione in mezzo, le stesse in ogni posto:
+@ The dense layer has two tables with an activation in between, the same at every place:
+= $$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
+**La rete intera.** Pezzi e posti danno la prima tabella $n\times d$. Poi $L$ blocchi uguali per forma e diversi per pesi. Alla fine una matrice trasforma ogni riga in $V$ punteggi, uno per pezzo del vocabolario, e la softmax ne fa le quote del pezzo seguente.
+@ **The whole network.** Tokens and places give the first $n\times d$ table. Then $L$ blocks equal in shape and different in weights. At the end a matrix turns every row into $V$ scores, one per token of the vocabulary, and softmax makes them the shares of the next token.
+**I pesi di un blocco**, soglie comprese:
+@ **The weights of a block**, thresholds included:
+| parte | pesi | con $d=768$ |
+@ | part | weights | with $d=768$ |
+|---|---|---|
+| teste e $W_O$ | $4d(d+1)$ | $2\,362\,368$ |
+@ | heads and $W_O$ | $4d(d+1)$ | $2\,362\,368$ |
+| strato denso | $8d^2+5d$ | $4\,722\,432$ |
+@ | dense layer | $8d^2+5d$ | $4\,722\,432$ |
+| normalizzazioni | $4d$ | $3072$ |
+@ | normalisations | $4d$ | $3072$ |
+Il numero delle teste non cambia il conto. Due terzi dei pesi stanno negli strati densi: lì una rete grande conserva gran parte di ciò che ha imparato sul mondo.
+@ The number of heads does not change the count. Two thirds of the weights sit in the dense layers: there a large network keeps much of what it has learned about the world.
+::: legge Un solo strato non basta ¦ A single layer is not enough
+In uno strato solo di attenzione, l'ascolto che il posto $i$ dà al posto $j$ dipende dal pezzo e dal posto di $i$ e di $j$. Quale pezzo stia **prima** di $j$ non può influire. Per riprendere un motivo servono almeno due strati.
+@ In a single attention layer, the attention that place $i$ gives to place $j$ depends on the token and the place of $i$ and of $j$. Which token sits **before** $j$ cannot matter. To pick up a pattern at least two layers are needed.
+:::
+**Come fanno due strati.** Il primo scrive nel fascicolo di ogni posto: «prima di me c'era il simbolo $s$». Il secondo, dal posto che contiene $s$, chiede: «chi ha scritto che prima di lui c'era $s$?». Risponde il posto giusto, e consegna il proprio simbolo.
+@ **How two layers do it.** The first writes in the file of every place: “before me there was symbol $s$”. The second, from the place that contains $s$, asks: “who wrote that before them there was $s$?”. The right place answers, and delivers its own symbol.
+**Due usi dello stesso blocco.** Con la maschera la rete prevede il pezzo seguente e può scrivere. Senza maschera ogni posto vede tutta la frase: va bene per capire, classificare, cercare. Per tradurre si uniscono le due: una legge, l'altra scrive e consulta la prima con un'attenzione in cui domande e chiavi vengono da testi diversi.
+@ **Two uses of the same block.** With the mask the network predicts the next token and can write. Without the mask every place sees the whole sentence: that is good for understanding, classifying, searching. For translation the two are joined: one reads, the other writes and consults the first with an attention in which queries and keys come from different texts.
+::: approfondimento Imparare leggendo la richiesta ¦ Learning by reading the request
+Il meccanismo a due strati è stato riconosciuto nel $2022$ da Catherine Olsson e colleghi in molte reti addestrate su testi veri. Compare all'improvviso, in un breve tratto dell'addestramento, e nello stesso momento la rete diventa capace di sfruttare gli esempi scritti nella richiesta: le si danno tre parole con la traduzione, e traduce la quarta, senza che un solo peso cambi. La teoria dice che due strati bastano per riprendere un motivo. Quanto di ciò che fanno le reti grandi si spieghi così è una domanda ancora aperta.
+@ The two-layer mechanism was recognised in $2022$ by Catherine Olsson and colleagues in many networks trained on real texts. It appears suddenly, in a short stretch of training, and at the same moment the network becomes able to exploit the examples written in the request: we give it three words with their translation, and it translates the fourth, without a single weight changing. Theory says that two layers are enough to pick up a pattern. How much of what large networks do is explained this way is still an open question.
+:::
+
+# dimostrazione
+**Il limite di uno strato.** All'ingresso la riga del posto $j$ è $E_{t_j}+P_j$: dipende solo dal suo pezzo e dal suo posto. Il confronto $q_i\cdot k_j$ è funzione delle righe $i$ e $j$. Prendiamo due testi che finiscono con lo stesso pezzo $s$ e differiscono soltanto nell'ordine di due pezzi precedenti: $\dots s\,a\dots$ e $\dots$ altrove $a\dots$. Le quote date ai due posti che contengono $a$ dipendono da $a$, da $s$ e dai posti, e ignorano se accanto ad $a$ ci sia $s$. $\square$
+@ **The limit of one layer.** At the input the row of place $j$ is $E_{t_j}+P_j$: it depends only on its token and its place. The comparison $q_i\cdot k_j$ is a function of rows $i$ and $j$. Take two texts that end with the same token $s$ and differ only in the order of two earlier tokens: $\dots s\,a\dots$ and $\dots$ elsewhere $a\dots$. The shares given to the two places containing $a$ depend on $a$, on $s$ and on the places, and ignore whether $s$ sits next to $a$. $\square$
+**La costruzione con due strati.** Usiamo righe divise in due metà: la prima contiene il simbolo, la seconda è vuota. Primo strato: domanda «posto $i-1$», chiave «posto $j$», valore «il mio simbolo», scritto nella seconda metà. Ora la riga $j$ contiene $(t_j,t_{j-1})$. Secondo strato: domanda la prima metà della propria riga, chiave la **seconda** metà delle altre, valore la prima metà. Il posto $i$ trova i $j$ con $t_{j-1}=t_i$ e riceve $t_j$, cioè il simbolo che era venuto dopo. Con domande abbastanza forti le quote si concentrano quanto si vuole. $\square$
+@ **The construction with two layers.** We use rows divided into two halves: the first contains the symbol, the second is empty. First layer: query “place $i-1$”, key “place $j$”, value “my symbol”, written in the second half. Now row $j$ contains $(t_j,t_{j-1})$. Second layer: query the first half of its own row, key the **second** half of the others, value the first half. Place $i$ finds the $j$ with $t_{j-1}=t_i$ and receives $t_j$, that is the symbol that had come next. With strong enough queries the shares concentrate as much as we like. $\square$
+**Le teste si dividono il lavoro.** Ogni testa ha tre matrici $d\times\tfrac dh$, con $\tfrac dh$ soglie ciascuna: in tutto $h\cdot3\cdot\big(\tfrac{d^2}h+\tfrac dh\big)=3d^2+3d$. Con $W_O$, che ha $d^2+d$ pesi, si arriva a $4d(d+1)$, senza $h$. $\square$
+@ **Heads share the work.** Every head has three matrices $d\times\tfrac dh$, with $\tfrac dh$ thresholds each: in all $h\cdot3\cdot\big(\tfrac{d^2}h+\tfrac dh\big)=3d^2+3d$. With $W_O$, which has $d^2+d$ weights, we reach $4d(d+1)$, without $h$. $\square$
+
+# esempi
+::: esempio Tutti i pesi di un modello ¦ All the weights of a model
+Il GPT-2 più piccolo ha $12$ blocchi con $d=768$, un vocabolario di $50\,257$ pezzi e testi fino a $1024$. Quanti pesi ha? L'uscita riusa la tabella dei pezzi.
+@ The smallest GPT-2 has $12$ blocks with $d=768$, a vocabulary of $50\,257$ tokens and texts up to $1024$. How many weights does it have? The output reuses the table of tokens.
+**I blocchi.** $12\cdot7\,087\,872=85\,054\,464$.
+@ **The blocks.** $12\cdot7\,087\,872=85\,054\,464$.
+**Le tabelle.** $38\,597\,376$ per i pezzi e $786\,432$ per i posti.
+@ **The tables.** $38\,597\,376$ for the tokens and $786\,432$ for the places.
+**In tutto**, con un'ultima normalizzazione da $1536$: $124\,439\,808$.
+@ **In all**, with a last normalisation of $1536$: $124\,439\,808$.
+**La lettura.** È il numero dichiarato dagli autori, $124$ milioni. Un modello si pesa con carta e penna.
+@ **The reading.** It is the number declared by the authors, $124$ million. A model can be weighed with pen and paper.
+:::
+::: esempio Il motivo, passo per passo ¦ The pattern, step by step
+Segui i due strati sulla sequenza A B C A. Che cosa contiene il fascicolo di ogni posto dopo il primo strato? Che cosa trova l'ultimo posto nel secondo?
+@ Follow the two layers on the sequence A B C A. What does the file of every place contain after the first layer? What does the last place find in the second?
+**Dopo il primo**: A con niente prima; B dopo A; C dopo B; A dopo C.
+@ **After the first**: A with nothing before; B after A; C after B; A after C.
+**Nel secondo** l'ultimo posto contiene A e chiede «chi viene dopo A?». Risponde il secondo posto, e consegna B.
+@ **In the second** the last place contains A and asks “who comes after A?”. The second place answers, and delivers B.
+**La lettura.** Se A fosse comparso due volte con seguiti diversi, le risposte sarebbero due, e l'uscita una via di mezzo: è ciò che si chiede a un modello che scrive.
+@ **The reading.** If A had appeared twice with different continuations, there would be two answers, and the output would be a middle way: it is what we ask of a model that writes.
+:::
+::: esempio Otto teste, otto domande ¦ Eight heads, eight questions
+Una rete ha $d=512$ e $8$ teste. Quanto è lunga ogni chiave? Con un testo di $100$ pezzi, quanti confronti fa uno strato?
+@ A network has $d=512$ and $8$ heads. How long is every key? With a text of $100$ tokens, how many comparisons does one layer do?
+**La lunghezza.** $\tfrac{512}8=64$.
+@ **The length.** $\tfrac{512}8=64$.
+**I confronti.** $8\cdot100^2=80\,000$, ognuno con $64$ prodotti: gli stessi $5{,}12$ milioni di prodotti di una testa sola lunga $512$.
+@ **The comparisons.** $8\cdot100^2=80\,000$, each with $64$ products: the same $5.12$ million products as a single head $512$ long.
+**La lettura.** Con la stessa spesa, una testa può seguire i verbi, una i pronomi, una il posto precedente.
+@ **The reading.** For the same expense, one head can follow the verbs, one the pronouns, one the previous place.
+:::
+```python Due strati scritti a mano ¦ Two layers written by hand
+from math import exp
+
+⟦simboli¦symbols⟧ = "ABCDE^"
+def ⟦uno¦onehot⟧(k, n):
+    return [float(i == k) for i in range(n)]
+
+def ⟦testa¦head⟧(Q, K, V, ⟦forza¦strength⟧=12):
+    ⟦esce¦out⟧ = []
+    for i, q in enumerate(Q):
+        z = [⟦forza¦strength⟧ * sum(a * b for a, b in zip(q, K[j])) for j in range(i + 1)]
+        e = [exp(v - max(z)) for v in z]
+        ⟦esce¦out⟧.append([sum(p * V[j][c] for j, p in enumerate(e)) / sum(e) for c in range(len(V[0]))])
+    return ⟦esce¦out⟧
+
+def ⟦continua¦carry_on⟧(⟦testo¦text⟧):
+    ⟦testo¦text⟧ = "^" + ⟦testo¦text⟧  # ⟦un segno di inizio¦a start sign⟧
+    n = len(⟦testo¦text⟧)
+    ⟦pezzi¦tokens⟧ = [⟦uno¦onehot⟧(⟦simboli¦symbols⟧.index(s), 6) for s in ⟦testo¦text⟧]
+    ⟦posti¦places⟧ = [⟦uno¦onehot⟧(i, n) for i in range(n)]
+    ⟦prima¦before⟧ = [[0.0] * n] + ⟦posti¦places⟧[:-1]
+    ⟦appunti¦notes⟧ = ⟦testa¦head⟧(⟦prima¦before⟧, ⟦posti¦places⟧, ⟦pezzi¦tokens⟧)
+    return ⟦testa¦head⟧(⟦pezzi¦tokens⟧, ⟦appunti¦notes⟧, ⟦pezzi¦tokens⟧)[-1]
+
+for ⟦testo¦text⟧ in ("ABCDA", "ABCDAB", "EDCBAEDC", "ABACA"):
+    p = ⟦continua¦carry_on⟧(⟦testo¦text⟧)
+    print(⟦testo¦text⟧, " ".join(f"{s}:{v:.2f}" for s, v in zip(⟦simboli¦symbols⟧, p)))
+>>> uscita
+ABCDA A:0.00 B:1.00 C:0.00 D:0.00 E:0.00 ^:0.00
+ABCDAB A:0.00 B:0.00 C:1.00 D:0.00 E:0.00 ^:0.00
+EDCBAEDC A:0.00 B:1.00 C:0.00 D:0.00 E:0.00 ^:0.00
+ABACA A:0.00 B:0.50 C:0.50 D:0.00 E:0.00 ^:0.00
+```
+Il segno ^ apre ogni testo, così anche il primo simbolo ha qualcuno prima di sé. Il primo strato scrive gli appunti, il secondo li consulta. Nell'ultimo testo A è stato seguito una volta da B e una volta da C, e la risposta si divide a metà.
+@ The sign ^ opens every text, so that the first symbol too has something before it. The first layer writes the notes, the second consults them. In the last text A was followed once by B and once by C, and the answer splits in half.
+
+# errori
+::: errore Pensare che più teste vogliano dire più pesi ¦ Thinking that more heads mean more weights
+A parità di $d$ il numero dei pesi è lo stesso con una testa o con sedici. Cambia quanto è lunga ogni chiave, e teste troppo corte distinguono male.
+@ For the same $d$ the number of weights is the same with one head or with sixteen. What changes is how long each key is, and heads that are too short distinguish badly.
+:::
+::: errore Dimenticare gli strati densi ¦ Forgetting the dense layers
+L'attenzione ha dato il nome alla famiglia, e fa soltanto medie di valori. Le trasformazioni dentro ogni posto, e la maggior parte dei pesi, stanno negli strati densi.
+@ Attention gave the family its name, and it only takes means of values. The transformations inside each place, and most of the weights, sit in the dense layers.
+:::
+::: errore Dare a una testa un mestiere troppo umano ¦ Giving a head too human a trade
+«Questa è la testa dei pronomi» è un'ipotesi. La si prova spegnendo la testa, e cercando i casi in cui fa altro. Molte teste si possono spegnere una alla volta senza danni visibili.
+@ “This is the pronoun head” is a hypothesis. We test it by switching the head off, and looking for the cases in which it does something else. Many heads can be switched off one at a time without visible damage.
+:::
+
+# esercizi
+::: esercizio Pesare un blocco ¦ Weighing a block [base]
+Un blocco ha $d=512$ e uno strato di mezzo largo $2048$. Quanti pesi ha ogni parte, soglie comprese? E in tutto?
+@ A block has $d=512$ and a middle layer $2048$ wide. How many weights does each part have, thresholds included? And in all?
+>>> soluzione
+**Le teste.** $4\cdot512\cdot513=1\,050\,624$.
+@ **The heads.** $4\cdot512\cdot513=1\,050\,624$.
+---
+**Lo strato denso.** $2\cdot512\cdot2048+2048+512=2\,099\,712$. **Le normalizzazioni.** $4\cdot512=2048$.
+@ **The dense layer.** $2\cdot512\cdot2048+2048+512=2\,099\,712$. **The normalisations.** $4\cdot512=2048$.
+---
+**In tutto** $3\,152\,384$.
+@ **In all** $3\,152\,384$.
+:::
+::: esercizio Che cosa consegna il secondo strato ¦ What the second layer delivers [base]
+Con la costruzione a due strati, che cosa prevede la rete dopo K M K P K? E dopo K M P?
+@ With the two-layer construction, what does the network predict after K M K P K? And after K M P?
+>>> soluzione
+**Dopo K M K P K.** K è stato seguito da M e da P: metà e metà.
+@ **After K M K P K.** K was followed by M and by P: half and half.
+---
+**Dopo K M P.** P compare per la prima volta: nessuna chiave corrisponde, e le quote si distribuiscono su tutti. Una rete addestrata ha imparato una scommessa di riserva.
+@ **After K M P.** P appears for the first time: no key matches, and the shares spread over all of them. A trained network has learned a fallback bet.
+:::
+::: esercizio Il peso del vocabolario ¦ The weight of the vocabulary [medio]
+Un modello ha $V=32\,000$, $d=4096$ e $32$ blocchi con uno strato di mezzo largo $4d$. Stima i pesi dei blocchi con $12d^2$ ciascuno e quelli della tabella dei pezzi. Che quota ha la tabella? Per quale numero di blocchi peserebbe la metà del totale?
+@ A model has $V=32\,000$, $d=4096$ and $32$ blocks with a middle layer $4d$ wide. Estimate the weights of the blocks with $12d^2$ each and those of the table of tokens. What share does the table have? For what number of blocks would it weigh half the total?
+>>> soluzione
+**I blocchi.** $12\cdot4096^2\approx 2{,}01\cdot10^8$ ciascuno; $32$ blocchi: $6{,}44\cdot10^9$.
+@ **The blocks.** $12\cdot4096^2\approx 2.01\cdot10^8$ each; $32$ blocks: $6.44\cdot10^9$.
+---
+**La tabella.** $32\,000\cdot4096\approx 1{,}31\cdot10^8$: il $2\%$ del totale.
+@ **The table.** $32\,000\cdot4096\approx 1.31\cdot10^8$: $2\%$ of the total.
+---
+**La metà.** Servirebbe $L\cdot12d^2=Vd$, cioè $L=\tfrac{V}{12d}\approx 0{,}65$: con questa larghezza nemmeno un blocco. Nel piccolo GPT-2 il rapporto è $\tfrac{50\,257}{12\cdot768}\approx 5{,}5$ blocchi.
+@ **Half.** We would need $L\cdot12d^2=Vd$, that is $L=\tfrac{V}{12d}\approx 0.65$: at this width not even one block. In the small GPT-2 the ratio is $\tfrac{50\,257}{12\cdot768}\approx 5.5$ blocks.
+:::
+::: esercizio Conservare le chiavi ¦ Keeping the keys [medio]
+Un modello con maschera scrive un pezzo alla volta dopo una richiesta di $n$ pezzi. Perché le chiavi e i valori dei pezzi già scritti si possono conservare? Quanti confronti fa una testa per scrivere $m$ pezzi con e senza questa memoria? Calcola con $n=1000$ e $m=500$.
+@ A model with a mask writes one token at a time after a request of $n$ tokens. Why can the keys and values of the tokens already written be kept? How many comparisons does a head do to write $m$ tokens with and without this memory? Calculate with $n=1000$ and $m=500$.
+>>> soluzione
+**Si possono conservare** perché con la maschera la riga di un posto dipende solo da ciò che viene prima, e resta uguale quando il testo si allunga.
+@ **They can be kept** because with the mask the row of a place depends only on what comes before, and stays the same when the text grows.
+---
+**Con la memoria** ogni pezzo nuovo si confronta con tutti i precedenti: circa $nm+\tfrac{m^2}2=500\,000+125\,000=625\,000$, più i $\tfrac{n^2}2$ della richiesta.
+@ **With the memory** every new token is compared with all the previous ones: about $nm+\tfrac{m^2}2=500\,000+125\,000=625\,000$, plus the $\tfrac{n^2}2$ of the request.
+---
+**Senza** si rifà ogni volta mezza tabella: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3{,}96\cdot10^8$. Seicento volte di più.
+@ **Without** we redo half a table every time: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3.96\cdot10^8$. Six hundred times more.
+:::
+::: esercizio Sola attenzione ¦ Attention only [avanzato]
+Togli da una rete tutti gli strati densi e le normalizzazioni, e tieni fisse le quote di ascolto. Mostra che l'uscita è una funzione lineare dell'ingresso, e scrivi quella di due strati come somma di strade. Quale termine corrisponde al meccanismo del motivo?
+@ Remove from a network all the dense layers and the normalisations, and keep the shares of attention fixed. Show that the output is a linear function of the input, and write that of two layers as a sum of paths. Which term corresponds to the pattern mechanism?
+>>> soluzione
+**Uno strato.** $X'=X+\alpha XW_VW_O$: con $\alpha$ fissa è lineare in $X$.
+@ **One layer.** $X'=X+\alpha XW_VW_O$: with $\alpha$ fixed it is linear in $X$.
+---
+**Due strati**, con $M_k=W_V^{(k)}W_O^{(k)}$: $X''=X+\alpha_1XM_1+\alpha_2XM_2+\alpha_2\alpha_1XM_1M_2$. Quattro strade: diretta, solo il primo, solo il secondo, entrambi in fila.
+@ **Two layers**, with $M_k=W_V^{(k)}W_O^{(k)}$: $X''=X+\alpha_1XM_1+\alpha_2XM_2+\alpha_2\alpha_1XM_1M_2$. Four paths: direct, only the first, only the second, both in a row.
+---
+**Il motivo.** Il simbolo consegnato viaggia per la strada «solo il secondo», $\alpha_2XM_2$. Il primo strato entra altrove: ha scritto gli appunti da cui dipendono le **chiavi**, cioè la tabella $\alpha_2$. Le quote sono la parte non lineare della rete, ed è lì che i due strati si parlano.
+@ **The pattern.** The delivered symbol travels along the path “only the second”, $\alpha_2XM_2$. The first layer enters elsewhere: it wrote the notes on which the **keys** depend, that is the table $\alpha_2$. The shares are the nonlinear part of the network, and that is where the two layers talk to each other.
+:::
+
+# domande
+::: domanda Chi parla con chi ¦ Who talks to whom
+In un blocco, quale parte porta informazioni da una parola all'altra?
+@ In a block, which part carries information from one word to another?
+( ) Lo strato denso. | Lavora su una riga alla volta, con gli stessi pesi per tutte.
+@ The dense layer. | It works on one row at a time, with the same weights for all.
+( ) La normalizzazione. | Media e deviazione si calcolano dentro la riga di un solo posto.
+@ Normalisation. | Mean and deviation are calculated inside the row of a single place.
+(x) L'attenzione. | È l'unica che combina righe di posti diversi.
+@ Attention. | It is the only one that combines rows of different places.
+:::
+::: domanda Riprendere un motivo ¦ Picking up a pattern
+Perché per continuare un motivo appena visto servono due strati?
+@ Why are two layers needed to continue a pattern just seen?
+(x) Perché il secondo cerca un appunto scritto dal primo. | L'appunto dice quale simbolo stava prima di ogni posto.
+@ Because the second looks for a note written by the first. | The note says which symbol sat before every place.
+( ) Perché uno strato solo ha troppo pochi pesi. | Con qualunque numero di pesi un solo strato ignora chi sta accanto a chi.
+@ Because a single layer has too few weights. | With any number of weights a single layer ignores who sits next to whom.
+( ) Perché il motivo compare due volte. | Il numero delle comparse è indifferente al numero degli strati.
+@ Because the pattern appears twice. | The number of appearances has nothing to do with the number of layers.
+:::
+::: domanda Togliere le scorciatoie ¦ Removing the shortcuts
+Che cosa succederebbe a un transformer di dodici blocchi senza scorciatoie?
+@ What would happen to a transformer of twelve blocks without shortcuts?
+( ) Nulla: l'attenzione guarda già ovunque. | Guarda ovunque dentro il suo strato, e il gradiente deve attraversarli tutti.
+@ Nothing: attention already looks everywhere. | It looks everywhere inside its own layer, and the gradient must cross them all.
+( ) Diventerebbe una rete a filtri. | I filtri nascono dal guardare vicino con pesi fissi, le scorciatoie non c'entrano.
+@ It would become a filter network. | Filters come from looking nearby with fixed weights, shortcuts have nothing to do with it.
+(x) Ogni strato riscriverebbe tutto, e il gradiente arriverebbe a fatica ai primi. | Si perderebbero sia gli appunti accumulati sia la strada diretta per il ritorno.
+@ Every layer would rewrite everything, and the gradient would struggle to reach the first ones. | Both the accumulated notes and the direct way back would be lost.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un blocco ha due parti: l'attenzione fra posti diversi e uno strato denso dentro ogni posto, tutte e due con la loro scorciatoia.
+@ A block has two parts: attention between different places and a dense layer inside each place, both with their own shortcut.
+- Più teste pongono più domande con gli stessi pesi.
+@ More heads ask more questions with the same weights.
+- Uno strato usa gli appunti dei precedenti: con due si riprende un motivo appena visto.
+@ A layer uses the notes of the previous ones: with two we pick up a pattern just seen.
+- Un modello intero si pesa con poche moltiplicazioni: circa $12d^2$ per blocco, più la tabella dei pezzi.
+@ A whole model is weighed with a few multiplications: about $12d^2$ per block, plus the table of tokens.
+:::
+**Prima di questa lezione**: [L'attenzione](unit:transformer-2); [Andare in profondità](unit:gradiente-e-retropropagazione-4).
+@ **Before this lesson**: [Attention](unit:transformer-2); [Going deep](unit:gradiente-e-retropropagazione-4).
+**Dopo questa lezione**: [Modelli che scrivono](unit:transformer-4).
+@ **After this lesson**: [Models that write](unit:transformer-4).
+**Per approfondire**: A. Vaswani e altri, «Attention Is All You Need», 2017; A. Radford e altri, «Language Models are Unsupervised Multitask Learners», 2019; C. Olsson e altri, «In-context Learning and Induction Heads», 2022.
+@ **Further reading**: A. Vaswani and others, “Attention Is All You Need”, 2017; A. Radford and others, “Language Models are Unsupervised Multitask Learners”, 2019; C. Olsson and others, “In-context Learning and Induction Heads”, 2022.
