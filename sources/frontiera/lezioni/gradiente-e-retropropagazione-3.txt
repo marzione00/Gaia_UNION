@@ -28,8 +28,8 @@ L'analogia ha due limiti.
 
 # esperimento
 ::: previsione Aggiungere la memoria ¦ Adding the memory
-In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
-@ In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
+In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo e ci resti. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
+@ In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth and stay there. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
 ( ) Circa $180$: si risparmia un quinto.
 @ About $180$: we save a fifth.
 (x) Meno di $50$.

@@ -30,7 +30,7 @@ The analogy has two limits.
 ## The guided experiment {#esperimento}
 
 ::: previsione Adding the memory
-In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
+In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth and stay there. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
 ( ) About $180$: we save a fifth.
 (x) Fewer than $50$.
 ( ) More: the ball overshoots the bottom and has to come back.

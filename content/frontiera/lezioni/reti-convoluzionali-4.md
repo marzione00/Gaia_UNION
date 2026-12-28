@@ -34,7 +34,7 @@ La rete a filtri del laboratorio riconosce $189$ cifre su duecento. Il suo ultim
 ( ) $189$: una mappa sola non cambia nulla.
 ( ) Quasi zero, perché le mappe lavorano insieme.
 >>> esito
-Senza la numero $2$ si scende a $125$. Senza la numero $12$ si sale a $191$: su queste duecento cifre dava un po' di fastidio. Spegnendo insieme le cinque più importanti ne restano riconosciute $23$, poco più di una su dieci.
+Senza la numero $2$ si scende a $125$. Senza la numero $12$ si sale a $191$: su queste duecento cifre dava un po' di fastidio. Spegnendone cinque, scelte una dopo l'altra in modo da fare ogni volta il danno maggiore, ne restano riconosciute $23$, poco più di una su dieci.
 :::
 
 ::: laboratorio filtri

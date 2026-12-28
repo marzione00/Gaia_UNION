@@ -34,7 +34,7 @@ The laboratory's filter network recognises $189$ digits out of two hundred. Its 
 ( ) $189$: a single map changes nothing.
 ( ) Almost zero, because the maps work together.
 >>> esito
-Without number $2$ we fall to $125$. Without number $12$ we rise to $191$: on these two hundred digits it was a slight nuisance. Switching off the five most important together, only $23$ stay recognised, little more than one in ten.
+Without number $2$ we fall to $125$. Without number $12$ we rise to $191$: on these two hundred digits it was a slight nuisance. Switching off five, chosen one after the other so as to do the greatest damage each time, only $23$ stay recognised, little more than one in ten.
 :::
 
 ::: laboratorio filtri

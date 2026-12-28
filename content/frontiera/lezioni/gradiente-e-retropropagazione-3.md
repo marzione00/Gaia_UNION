@@ -30,7 +30,7 @@ L'analogia ha due limiti.
 ## L'esperimento guidato {#esperimento}
 
 ::: previsione Aggiungere la memoria
-In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
+In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo e ci resti. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
 ( ) Circa $180$: si risparmia un quinto.
 (x) Meno di $50$.
 ( ) Di più: la palla oltrepassa il fondo e deve tornare.

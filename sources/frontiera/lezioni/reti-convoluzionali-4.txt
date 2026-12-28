@@ -37,8 +37,8 @@ La rete a filtri del laboratorio riconosce $189$ cifre su duecento. Il suo ultim
 ( ) Quasi zero, perché le mappe lavorano insieme.
 @ Almost zero, because the maps work together.
 >>> esito
-Senza la numero $2$ si scende a $125$. Senza la numero $12$ si sale a $191$: su queste duecento cifre dava un po' di fastidio. Spegnendo insieme le cinque più importanti ne restano riconosciute $23$, poco più di una su dieci.
-@ Without number $2$ we fall to $125$. Without number $12$ we rise to $191$: on these two hundred digits it was a slight nuisance. Switching off the five most important together, only $23$ stay recognised, little more than one in ten.
+Senza la numero $2$ si scende a $125$. Senza la numero $12$ si sale a $191$: su queste duecento cifre dava un po' di fastidio. Spegnendone cinque, scelte una dopo l'altra in modo da fare ogni volta il danno maggiore, ne restano riconosciute $23$, poco più di una su dieci.
+@ Without number $2$ we fall to $125$. Without number $12$ we rise to $191$: on these two hundred digits it was a slight nuisance. Switching off five, chosen one after the other so as to do the greatest damage each time, only $23$ stay recognised, little more than one in ten.
 :::
 ::: laboratorio filtri
 {"vista":"mappe","quale":0,"strato":1}
