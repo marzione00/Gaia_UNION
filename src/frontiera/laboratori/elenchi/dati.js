@@ -181,5 +181,18 @@ export const DATI = {
             ['Stati nascosti', 'reti-bayesiane-4']
         ],
         apri: () => import('../indizi.js')
+    },
+    neuroni: {
+        nome: 'Neuroni',
+        galassia: 'dati',
+        stazione: 'gradiente-e-retropropagazione',
+        testo: 'Allena una rete su un confine curvo, fai tornare indietro le derivate di un conto, scendi una valle stretta, attraversa trenta strati.',
+        banco: [
+            ['Una rete', 'gradiente-e-retropropagazione-1'],
+            ['Il conto all’indietro', 'gradiente-e-retropropagazione-2'],
+            ['La discesa', 'gradiente-e-retropropagazione-3'],
+            ['Molti strati', 'gradiente-e-retropropagazione-4']
+        ],
+        apri: () => import('../neuroni.js')
     }
 };

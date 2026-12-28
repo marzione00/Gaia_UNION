@@ -66,6 +66,32 @@ export const RACCOLTE = {
             [-2.3, 2.3]
         ]
     }),
+    /** Quattro nuvole agli angoli, con le classi alternate come le caselle di una scacchiera. */
+    scacchi: () => {
+        const quattro = (quanti, seme) => {
+            const [a, b, c, d] = macchie(
+                [
+                    [-1, -1],
+                    [1, 1],
+                    [-1, 1],
+                    [1, -1]
+                ].map(centro => ({ centro, larga: [0.38, 0.38], quanti })),
+                seme
+            );
+            return unisci([
+                [...a, ...b],
+                [...c, ...d]
+            ]);
+        };
+        return {
+            ...quattro(22, 3),
+            nuovi: quattro(250, 96),
+            finestra: [
+                [-2.4, 2.4],
+                [-2.2, 2.2]
+            ]
+        };
+    },
     macchie: () => {
         const due = [
             { centro: [-0.9, -0.4], larga: [0.8, 0.8] },

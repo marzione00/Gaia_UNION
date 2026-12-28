@@ -1,0 +1,43 @@
+/* I laboratori sulle reti neurali (3.15.0). Punti, quote e zone sono quelli di statistica.css e apprendimento.css; qui ci sono
+ * i neuroni, i filtri, le mappe di attenzione, i labirinti. */
+.lab-piano .retta-neurone {
+    stroke: #eef2f8;
+    stroke-width: 1.4;
+    stroke-dasharray: 6 4;
+    opacity: 0.7;
+}
+.lab-piano .tappa rect {
+    fill: #17233b;
+    stroke: #5d759f;
+    stroke-width: 1.4;
+}
+.lab-piano .tappa.foglia rect {
+    fill: #101a2e;
+    stroke: var(--t-uno);
+}
+.lab-piano .tappa.viva rect {
+    stroke: var(--t-tre);
+    stroke-width: 2.8;
+}
+.lab-piano .tappa text.nome-tappa {
+    fill: #eef2f8;
+    font-weight: 600;
+}
+.lab-piano .tappa text.derivata {
+    fill: var(--t-due);
+    font-weight: 600;
+}
+.lab-piano .legame.percorsa line {
+    stroke: var(--t-due);
+}
+.lab-piano .legame.percorsa path {
+    fill: var(--t-due);
+}
+.lab-piano .livello-valle {
+    fill: none;
+    stroke: #3c5077;
+    stroke-width: 1.2;
+}
+.lab-piano .fascia-sana {
+    fill: #9fe0bf1f;
+}
