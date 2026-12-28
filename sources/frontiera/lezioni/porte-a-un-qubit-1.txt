@@ -1,0 +1,295 @@
+unit: porte-a-un-qubit-1
+titolo: La radice di NOT ¦ The square root of NOT
+sottotitolo: Le operazioni che si possono disfare, su un bit e su un qubit ¦ Operations that can be undone, on a bit and on a qubit
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Un'operazione da fare due volte ¦ An operation to do twice
+Cerca un'operazione su un solo bit che, eseguita una volta, faccia qualcosa, e che eseguita due volte di seguito faccia esattamente NOT: lo $0$ diventa $1$ e l'$1$ diventa $0$. Quante ne trovi?
+@ Look for an operation on a single bit that, done once, does something, and that done twice in a row does exactly NOT: $0$ becomes $1$ and $1$ becomes $0$. How many do you find?
+:::
+Le funzioni da un bit a un bit sono quattro, e si provano tutte in un minuto. Nessuna funziona. Nemmeno un aiuto dal caso basta: chi lancia una moneta al primo passo ha perso il bit, e al secondo passo nessuna regola lo restituisce.
+@ The functions from one bit to one bit are four, and all of them can be tried in a minute. None works. Not even some help from chance is enough: whoever tosses a coin at the first step has lost the bit, and at the second step no rule gives it back.
+Su un qubit quell'operazione esiste, si costruisce in laboratorio, ed è una delle istruzioni di base di molti calcolatori quantistici. Si chiama **radice di NOT**. Capire perché esiste significa capire che cosa può fare una porta.
+@ On a qubit that operation exists, it is built in the laboratory, and it is one of the basic instructions of many quantum computers. It is called the **square root of NOT**. To understand why it exists is to understand what a gate can do.
+
+# idea
+::: idea Mezzo giro in due tempi ¦ Half a turn in two stages
+Un interruttore ha due posizioni, e fra l'una e l'altra non c'è nulla. Una manopola gira. Se passare da $0$ a $1$ vuol dire girarla di mezzo giro, allora la si può girare prima di un quarto, fermarsi, e poi di un altro quarto. Le porte di un qubit sono **giri**: ogni giro si può fare a metà, in tre parti, in mille parti.
+@ A switch has two positions, and between them there is nothing. A knob turns. If going from $0$ to $1$ means turning it by half a turn, then it can first be turned by a quarter, stopped, and then by another quarter. The gates of a qubit are **turns**: every turn can be done by halves, in three parts, in a thousand parts.
+:::
+Gli stati di un qubit sono i punti di una sfera, con $\ket0$ al polo nord e $\ket1$ al polo sud. Una porta prende la sfera intera e la gira attorno a un asse, senza deformarla. NOT, che qui si chiama $X$, è mezzo giro attorno all'asse orizzontale $x$.
+@ The states of a qubit are the points of a sphere, with $\ket0$ at the north pole and $\ket1$ at the south pole. A gate takes the whole sphere and turns it about an axis, without deforming it. NOT, here called $X$, is half a turn about the horizontal axis $x$.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una manopola si guarda, e si vede a che punto è arrivata. Leggere un qubit a metà del giro lo porta su uno dei due poli, a caso.
+@ A knob can be looked at, and one sees how far it has got. Reading a qubit halfway through the turn takes it to one of the two poles, at random.
+- Una manopola gira attorno al suo perno. Una sfera ha infiniti assi, e ognuno dà porte diverse.
+@ A knob turns about its pin. A sphere has infinitely many axes, and each gives different gates.
+
+# esperimento
+Nel laboratorio la porta è $\sqrt X$, un quarto di giro attorno a $x$. Si parte da $\ket0$.
+@ In the laboratory the gate is $\sqrt X$, a quarter turn about $x$. The start is $\ket0$.
+::: previsione Due volte la metà ¦ Twice a half
+Dopo la prima $\sqrt X$ una lettura darebbe $0$ o $1$ con probabilità $\tfrac12$. Si applica la seconda $\sqrt X$ senza leggere. Che cosa si trova adesso?
+@ After the first $\sqrt X$ a reading would give $0$ or $1$ with probability $\tfrac12$. The second $\sqrt X$ is applied without reading. What is found now?
+( ) Ancora metà e metà: il caso si aggiunge al caso.
+@ Still half and half: chance adds to chance.
+( ) $0$ tre volte su quattro.
+@ $0$ three times out of four.
+(x) $1$, sempre.
+@ $1$, always.
+( ) $0$, sempre: la seconda disfa la prima.
+@ $0$, always: the second undoes the first.
+>>> esito
+Il punto è sceso dal polo nord all'equatore, e il secondo quarto di giro lo porta al polo sud. Per disfare la prima servirebbe un quarto di giro nel verso opposto. Ciò che a metà strada sembrava caso era uno stato preciso, che una lettura avrebbe distrutto.
+@ The point went down from the north pole to the equator, and the second quarter turn takes it to the south pole. To undo the first a quarter turn the opposite way would be needed. What looked like chance halfway was a definite state, which a reading would have destroyed.
+:::
+::: laboratorio giri
+{"vista":"porta","porta":"SX","stato":[0,0]}
+---
+Applica la porta due volte, poi altre due: dopo quante sei tornato alla partenza? Ricomincia e alterna $\sqrt X$ e $Z$: la strada cambia? Infine prova $H$ due volte.
+@ Apply the gate twice, then twice more: after how many are you back at the start? Start again and alternate $\sqrt X$ and $Z$: does the path change? Finally try $H$ twice.
+:::
+Quattro quarti di giro riportano al punto di partenza. Con $Z$ in mezzo il conto cambia, perché la sfera gira prima attorno a un asse e poi attorno a un altro. Una fila di porte è una fila di giri, e l'ordine conta.
+@ Four quarter turns lead back to the starting point. With $Z$ in between the count changes, because the sphere turns first about one axis and then about another. A row of gates is a row of turns, and the order matters.
+
+# formalismo
+Cominciamo dal bit. Le quattro funzioni si dividono in due gruppi.
+@ Let us start from the bit. The four functions fall into two groups.
+= | ⟦Funzione¦Function⟧ | $0\to$ | $1\to$ | ⟦Si può disfare?¦Can it be undone?⟧ |
+= |---|---|---|---|
+= | ⟦niente¦nothing⟧ | $0$ | $1$ | ⟦sì¦yes⟧ |
+= | NOT | $1$ | $0$ | ⟦sì¦yes⟧ |
+= | ⟦scrivi $0$¦write $0$⟧ | $0$ | $0$ | no |
+= | ⟦scrivi $1$¦write $1$⟧ | $1$ | $1$ | no |
+Le ultime due cancellano: chi vede il risultato ignora da dove si è partiti. Un calcolatore quantistico, finché calcola, usa soltanto operazioni che si possono disfare, dette **reversibili**. Su un bit ne restano due.
+@ The last two erase: whoever sees the result does not know where one started from. A quantum computer, as long as it computes, uses only operations that can be undone, called **reversible**. On a bit two are left.
+::: definizione Porta a un qubit ¦ One-qubit gate
+Una **porta** $U$ trasforma ogni stato in uno stato, e rispetta tre condizioni. È **lineare**: $U(\alpha\ket0+\beta\ket1)=\alpha\,U\ket0+\beta\,U\ket1$. Conserva la lunghezza dei vettori, e quindi il totale delle probabilità. Si può disfare: esiste una porta $U^\dagger$ tale che $U^\dagger U=I$.
+@ A **gate** $U$ turns every state into a state, and obeys three conditions. It is **linear**: $U(\alpha\ket0+\beta\ket1)=\alpha\,U\ket0+\beta\,U\ket1$. It preserves the length of vectors, and so the total of probabilities. It can be undone: there is a gate $U^\dagger$ such that $U^\dagger U=I$.
+:::
+La linearità ha una conseguenza pratica: basta sapere dove vanno $\ket0$ e $\ket1$ per sapere dove va ogni altro stato. Le due risposte, scritte in colonna, formano la matrice della porta.
+@ Linearity has a practical consequence: it is enough to know where $\ket0$ and $\ket1$ go to know where every other state goes. The two answers, written as columns, form the matrix of the gate.
+::: lettura Le colonne dicono dove si arriva ¦ The columns say where one arrives
+{{fig:colonnediunaporta}}
+---
+$$\sqrt X=\frac12\begin{pmatrix}\parte{u}{1+i}&\parte{d}{1-i}\\\parte{u}{1-i}&\parte{d}{1+i}\end{pmatrix}$$
+[u] $\sqrt X\ket0$ : la prima colonna, cioè lo stato in cui si trova chi è partito da $\ket0$
+@ the first column, that is the state reached by whoever started from $\ket0$
+[d] $\sqrt X\ket1$ : la seconda colonna, per chi è partito da $\ket1$
+@ the second column, for whoever started from $\ket1$
+[q] $\tfrac12$ : ogni numero della matrice ha modulo $\tfrac1{\sqrt2}$, quindi ogni lettura è metà e metà
+@ every number of the matrix has modulus $\tfrac1{\sqrt2}$, so every reading is half and half
+:::
+Moltiplicando la matrice per se stessa si trova $\begin{pmatrix}0&1\\1&0\end{pmatrix}=X$. Per esempio, il primo numero è $\tfrac14\bigl[(1+i)^2+(1-i)^2\bigr]=\tfrac14(2i-2i)=0$. Le due strade che riportano a $\ket0$ hanno ampiezze opposte e si cancellano. È l'interferenza della [doppia fenditura](unit:doppia-fenditura-e-ampiezze-2), dentro una porta.
+@ Multiplying the matrix by itself gives $\begin{pmatrix}0&1\\1&0\end{pmatrix}=X$. For example, the first number is $\tfrac14\bigl[(1+i)^2+(1-i)^2\bigr]=\tfrac14(2i-2i)=0$. The two paths that lead back to $\ket0$ have opposite amplitudes and cancel. It is the interference of the [double slit](unit:doppia-fenditura-e-ampiezze-2), inside a gate.
+Ecco le porte che si incontrano più spesso, lette come giri della [sfera](unit:qubit-2).
+@ Here are the gates met most often, read as turns of the [sphere](unit:qubit-2).
+= | ⟦Porta¦Gate⟧ | ⟦Asse¦Axis⟧ | ⟦Angolo¦Angle⟧ | ⟦Due volte di seguito¦Twice in a row⟧ |
+= |---|---|---|---|
+= | $X$ | $x$ | $180°$ | ⟦niente¦nothing⟧ |
+= | $\sqrt X$ | $x$ | $90°$ | $X$ |
+= | $Z$ | $z$ | $180°$ | ⟦niente¦nothing⟧ |
+= | $S$ | $z$ | $90°$ | $Z$ |
+= | $T$ | $z$ | $45°$ | $S$ |
+= | $H$ | ⟦fra $x$ e $z$¦between $x$ and $z$⟧ | $180°$ | ⟦niente¦nothing⟧ |
+$S$ è una radice di $Z$, e $T$ una radice di $S$. Sul bit classico queste porte sembrano inutili: lasciano $0$ e $1$ dove sono. Sull'equatore spostano ogni punto, e da lì nasce il loro effetto.
+@ $S$ is a square root of $Z$, and $T$ a square root of $S$. On the classical bit these gates look useless: they leave $0$ and $1$ where they are. On the equator they move every point, and that is where their effect comes from.
+::: approfondimento La lista delle istruzioni ¦ The list of instructions
+Una macchina offre poche porte vere, e le altre si ottengono componendole. In molti processori a circuiti superconduttori le porte a un qubit sono $\sqrt X$, $X$ e i giri attorno a $z$ di un angolo qualunque. $\sqrt X$ è un impulso di microonde di una certa durata e altezza; $X$ è lo stesso impulso, alto il doppio. Perché bastino queste tre lo spiega la [terza lezione](unit:porte-a-un-qubit-3).
+@ A machine offers a few real gates, and the others are obtained by composing them. In many processors with superconducting circuits the one-qubit gates are $\sqrt X$, $X$ and the turns about $z$ by any angle. $\sqrt X$ is a microwave pulse of a certain duration and height; $X$ is the same pulse, twice as high. Why these three are enough is explained in the [third lesson](unit:porte-a-un-qubit-3).
+:::
+
+# dimostrazione
+**Su un bit la radice di NOT manca, anche con l'aiuto del caso.** Una macchina che usa monete si descrive con due numeri: $a$, la probabilità di lasciare $0$ a $0$, e $b$, la probabilità di lasciare $1$ a $1$. La sua tabella è
+@ **On a bit the square root of NOT is missing, even with the help of chance.** A machine that uses coins is described by two numbers: $a$, the probability of leaving $0$ at $0$, and $b$, the probability of leaving $1$ at $1$. Its table is
+= $$M=\begin{pmatrix}a&1-b\\1-a&b\end{pmatrix}.$$
+Dopo due passi chi parte da $0$ si trova in $0$ con probabilità $a^2+(1-b)(1-a)$. Sono due termini positivi o nulli, e la loro somma deve essere zero. Il primo dà $a=0$, il secondo diventa allora $1-b=0$, cioè $b=1$. Con questi valori la macchina porta tutto in $1$ e ci resta: chi parte da $1$ è ancora in $1$. Quindi $M^2$ è diversa da NOT. $\square$
+@ After two steps whoever starts from $0$ is in $0$ with probability $a^2+(1-b)(1-a)$. These are two terms that are positive or zero, and their sum must be zero. The first gives $a=0$, the second then becomes $1-b=0$, that is $b=1$. With these values the machine takes everything to $1$ and stays there: whoever starts from $1$ is still in $1$. So $M^2$ differs from NOT. $\square$
+**Dove cede la dimostrazione per un qubit.** Lo stesso conto con le ampiezze dà $u_{00}^2+u_{01}u_{10}=0$. Le ampiezze hanno un segno, anzi una fase, e la somma può annullarsi senza che si annullino i termini. Il caso ha soltanto probabilità positive, e per questo può sommarsi e mai cancellarsi.
+@ **Where the proof gives way for a qubit.** The same calculation with amplitudes gives $u_{00}^2+u_{01}u_{10}=0$. Amplitudes have a sign, indeed a phase, and the sum can vanish without the terms vanishing. Chance has only positive probabilities, and for this reason it can add up and never cancel.
+**Ogni porta ha una radice.** Una porta è un giro di un certo angolo attorno a un asse. Il giro di metà angolo attorno allo stesso asse, ripetuto due volte, dà la porta. Lo stesso vale per la terza parte dell'angolo, e per qualunque altra. $\square$
+@ **Every gate has a square root.** A gate is a turn by a certain angle about an axis. The turn by half the angle about the same axis, repeated twice, gives the gate. The same holds for a third of the angle, and for any other part. $\square$
+
+# esempi
+::: esempio Dove si trova il qubit a metà strada? ¦ Where is the qubit halfway?
+Calcola lo stato $\sqrt X\ket0$, le probabilità di una lettura e il punto della sfera.
+@ Compute the state $\sqrt X\ket0$, the probabilities of a reading and the point of the sphere.
+**La colonna.** $\sqrt X\ket0=\tfrac{1+i}2\ket0+\tfrac{1-i}2\ket1$.
+@ **The column.** $\sqrt X\ket0=\tfrac{1+i}2\ket0+\tfrac{1-i}2\ket1$.
+**Le probabilità.** $\bigl|\tfrac{1+i}2\bigr|^2=\tfrac{1+1}4=\tfrac12$, e lo stesso per l'altra.
+@ **The probabilities.** $\bigl|\tfrac{1+i}2\bigr|^2=\tfrac{1+1}4=\tfrac12$, and the same for the other.
+**Il punto.** La fase di $1+i$ è $45°$, quella di $1-i$ è $-45°$. La fase relativa è $-90°$: lo stato è $\ket{-i}$, sull'equatore dalla parte opposta a $\ket i$.
+@ **The point.** The phase of $1+i$ is $45°$, that of $1-i$ is $-45°$. The relative phase is $-90°$: the state is $\ket{-i}$, on the equator on the side opposite to $\ket i$.
+**La lettura.** Uno stato con tutte e due le probabilità uguali a $\tfrac12$ ha comunque una posizione precisa. La seconda porta parte da quella posizione.
+@ **The reading.** A state with both probabilities equal to $\tfrac12$ still has a definite position. The second gate starts from that position.
+:::
+::: esempio Che cosa rimane di un lancio di moneta ¦ What is left of a coin toss
+Due laboratori lavorano su un bit a $0$. Il primo applica due volte $\sqrt X$. Il secondo, due volte, lancia una moneta e scrive l'esito al posto del bit. Confronta le letture.
+@ Two laboratories work on a bit at $0$. The first applies $\sqrt X$ twice. The second, twice, tosses a coin and writes the outcome in place of the bit. Compare the readings.
+**Dopo un passo.** Entrambi trovano $1$ nel $50\%$ dei casi. Da questi dati nessuno li distingue.
+@ **After one step.** Both find $1$ in $50\%$ of cases. From these data nobody can tell them apart.
+**Dopo due passi.** Il primo trova $1$ nel $100\%$ dei casi, il secondo ancora nel $50\%$.
+@ **After two steps.** The first finds $1$ in $100\%$ of cases, the second still in $50\%$.
+**La lettura.** Per riconoscere una porta da una moneta serve un secondo passo. Una statistica raccolta in una sola posizione lascia ignoto ciò che è successo prima.
+@ **The reading.** To tell a gate from a coin a second step is needed. A statistic gathered in a single position leaves unknown what happened before.
+:::
+::: esempio Che cosa fa H a un giro ¦ What H does to a turn
+Si applica $H$, poi $X$, poi ancora $H$. Quale porta si ottiene?
+@ We apply $H$, then $X$, then $H$ again. Which gate do we get?
+**Con la sfera.** $H$ è mezzo giro attorno alla direzione a metà fra $x$ e $z$, e scambia questi due assi. Il giro attorno a $x$, visto dopo lo scambio, è un giro attorno a $z$.
+@ **With the sphere.** $H$ is half a turn about the direction halfway between $x$ and $z$, and it swaps these two axes. The turn about $x$, seen after the swap, is a turn about $z$.
+**Con le matrici.** $\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+@ **With matrices.** $\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+**La lettura.** $HXH=Z$, e allo stesso modo $HZH=X$. Chi ha $H$ e una sola delle due possiede anche l'altra.
+@ **The reading.** $HXH=Z$, and in the same way $HZH=X$. Whoever has $H$ and just one of the two also has the other.
+:::
+```python Una porta e una moneta, passo dopo passo ¦ A gate and a coin, step by step
+⟦radice¦root⟧ = [[(1 + 1j) / 2, (1 - 1j) / 2], [(1 - 1j) / 2, (1 + 1j) / 2]]
+⟦moneta¦coin⟧ = [[0.5, 0.5], [0.5, 0.5]]
+
+def ⟦applica¦apply⟧(m, v):
+    return [m[0][0] * v[0] + m[0][1] * v[1], m[1][0] * v[0] + m[1][1] * v[1]]
+
+⟦stato¦state⟧, ⟦quote¦shares⟧ = [1, 0], [1, 0]
+print("⟦passi  porta  moneta¦steps   gate    coin⟧")
+for k in range(5):
+    print(f"{k:5} {abs(⟦stato¦state⟧[1]) ** 2:6.2f} {⟦quote¦shares⟧[1]:7.2f}")
+    ⟦stato¦state⟧ = ⟦applica¦apply⟧(⟦radice¦root⟧, ⟦stato¦state⟧)
+    ⟦quote¦shares⟧ = ⟦applica¦apply⟧(⟦moneta¦coin⟧, ⟦quote¦shares⟧)
+>>> uscita
+⟦passi  porta  moneta¦steps   gate    coin⟧
+    0   0.00    0.00
+    1   0.50    0.50
+    2   1.00    0.50
+    3   0.50    0.50
+    4   0.00    0.50
+```
+La colonna «porta» è la probabilità di leggere $1$: sale, arriva a $1$, ridiscende. La colonna «moneta» si ferma a metà per sempre. Il programma usa la stessa funzione per entrambe; cambia ciò che si moltiplica, ampiezze da una parte e probabilità dall'altra.
+@ The column “gate” is the probability of reading $1$: it rises, reaches $1$, comes down again. The column “coin” stops halfway for ever. The program uses the same function for both; what changes is what gets multiplied, amplitudes on one side and probabilities on the other.
+
+# errori
+::: errore Prendere la radice di X per una moneta ¦ Taking the square root of X for a coin
+Dopo una $\sqrt X$ la lettura è a caso, e viene spontaneo dire che la porta ha reso casuale il bit. Se fosse così la seconda porta troverebbe un bit già estratto a sorte, e il risultato resterebbe casuale. Il caso entra con la lettura.
+@ After one $\sqrt X$ the reading is random, and it comes naturally to say that the gate has made the bit random. If that were so the second gate would find a bit already drawn by lot, and the result would stay random. Chance enters with the reading.
+:::
+::: errore Cercare fra le porte «rimetti a zero» ¦ Looking for “reset to zero” among the gates
+Portare a $\ket0$ qualunque stato cancella la partenza, e nessun giro può farlo: due punti diversi della sfera restano diversi. Le macchine rimettono a zero un qubit misurandolo, e girandolo se l'esito è $1$.
+@ Taking any state to $\ket0$ erases the start, and no turn can do it: two different points of the sphere stay different. Machines reset a qubit by measuring it, and turning it if the outcome is $1$.
+:::
+::: errore Credere che Z e S non servano ¦ Believing that Z and S are useless
+Chi prova $Z$ su $\ket0$ e su $\ket1$ conclude che non fa nulla di visibile. Su $\ket+$ la stessa porta produce $\ket-$, che è lo stato opposto. Una porta si giudica su tutta la sfera.
+@ Whoever tries $Z$ on $\ket0$ and on $\ket1$ concludes that it does nothing visible. On $\ket+$ the same gate produces $\ket-$, which is the opposite state. A gate is judged on the whole sphere.
+:::
+
+# esercizi
+::: esercizio Quante si possono disfare? ¦ How many can be undone? [base]
+Una funzione trasforma due bit in due bit. Quante funzioni di questo tipo esistono? Quante si possono disfare?
+@ A function turns two bits into two bits. How many functions of this kind are there? How many can be undone?
+>>> soluzione
+**Tutte.** Le configurazioni di partenza sono $4$, e per ognuna l'arrivo si sceglie fra $4$: $4^4=256$.
+@ **All of them.** The starting configurations are $4$, and for each the arrival is chosen among $4$: $4^4=256$.
+---
+**Le reversibili.** Due partenze diverse devono arrivare in posti diversi: si tratta di riordinare quattro oggetti, e i modi sono $4!=24$.
+@ **The reversible ones.** Two different starts must arrive at different places: this is reordering four objects, and the ways are $4!=24$.
+:::
+::: esercizio Tre volte ¦ Three times [base]
+Si applica $\sqrt X$ tre volte a $\ket0$. Qual è la probabilità di leggere $1$? Quante altre volte bisogna applicarla per tornare a $\ket0$?
+@ We apply $\sqrt X$ three times to $\ket0$. What is the probability of reading $1$? How many more times must it be applied to return to $\ket0$?
+>>> soluzione
+**Il punto.** Tre quarti di giro: il punto è di nuovo sull'equatore, e la probabilità è $\tfrac12$.
+@ **The point.** Three quarters of a turn: the point is on the equator again, and the probability is $\tfrac12$.
+---
+**Il ritorno.** Manca un quarto di giro: una volta sola. Tre applicazioni di $\sqrt X$ disfano quindi una $\sqrt X$.
+@ **The return.** A quarter turn is missing: just once. So three applications of $\sqrt X$ undo one $\sqrt X$.
+:::
+::: esercizio Una terza parte ¦ A third part [medio]
+Costruisci una porta che, applicata tre volte, dia $X$. Partendo da $\ket0$, qual è la probabilità di leggere $1$ dopo una, due e tre applicazioni?
+@ Build a gate that, applied three times, gives $X$. Starting from $\ket0$, what is the probability of reading $1$ after one, two and three applications?
+>>> soluzione
+**La porta.** Un giro di $60°$ attorno a $x$.
+@ **The gate.** A turn of $60°$ about $x$.
+---
+**Le probabilità.** Dopo un giro di angolo $\theta$ dal polo nord la probabilità di leggere $1$ è $\sin^2\tfrac\theta2$. Con $60°$, $120°$ e $180°$ si ha $25\%$, $75\%$ e $100\%$.
+@ **The probabilities.** After a turn by an angle $\theta$ from the north pole the probability of reading $1$ is $\sin^2\tfrac\theta2$. With $60°$, $120°$ and $180°$ we get $25\%$, $75\%$ and $100\%$.
+---
+**L'osservazione.** La probabilità cresce in modo irregolare, l'angolo in modo uniforme. Chi guarda le sole probabilità perde la regolarità del movimento.
+@ **The remark.** The probability grows irregularly, the angle uniformly. Whoever looks only at probabilities misses the regularity of the motion.
+:::
+::: esercizio Riconoscere una porta ¦ Recognizing a gate [medio]
+Una scatola contiene $Z$, oppure la porta che non fa nulla. Puoi usare la scatola una volta sola, e mettere altre porte prima e dopo. Come scopri con certezza che cosa contiene?
+@ A box contains $Z$, or the gate that does nothing. You may use the box just once, and put other gates before and after. How do you find out with certainty what it contains?
+>>> soluzione
+**L'idea.** Su $\ket0$ e $\ket1$ le due porte si comportano allo stesso modo. Serve uno stato dell'equatore.
+@ **The idea.** On $\ket0$ and $\ket1$ the two gates behave in the same way. A state of the equator is needed.
+---
+**Il circuito.** $H$, la scatola, $H$, e poi si legge. Se la scatola non fa nulla si ha $HH=I$, e si legge $0$. Se contiene $Z$ si ha $HZH=X$, e si legge $1$.
+@ **The circuit.** $H$, the box, $H$, and then we read. If the box does nothing we have $HH=I$, and we read $0$. If it contains $Z$ we have $HZH=X$, and we read $1$.
+:::
+::: esercizio Quante radici ha NOT? ¦ How many square roots does NOT have? [avanzato]
+Le porte sono giri della sfera, e la fase comune non conta. Quanti giri, ripetuti due volte, danno mezzo giro attorno a $x$? E quanti, ripetuti due volte, riportano tutto al suo posto?
+@ Gates are turns of the sphere, and the common phase does not matter. How many turns, repeated twice, give half a turn about $x$? And how many, repeated twice, put everything back in its place?
+>>> soluzione
+**L'asse.** Un giro ripetuto conserva il proprio asse. Se il doppio gira attorno a $x$, anche il giro di partenza gira attorno a $x$.
+@ **The axis.** A repeated turn keeps its own axis. If the double turns about $x$, the original turn is about $x$ too.
+---
+**L'angolo.** Il doppio dell'angolo deve valere $180°$, oppure $180°+360°$. Gli angoli sono $90°$ e $270°$, cioè un quarto di giro nei due versi: due radici.
+@ **The angle.** Twice the angle must be $180°$, or $180°+360°$. The angles are $90°$ and $270°$, that is a quarter turn in the two directions: two square roots.
+---
+**Il secondo caso.** Il doppio dell'angolo deve essere $360°$: ogni mezzo giro va bene, attorno a qualunque asse. Sono infiniti, e fra loro ci sono $X$, $Z$ e $H$.
+@ **The second case.** Twice the angle must be $360°$: every half turn works, about any axis. They are infinitely many, and among them are $X$, $Z$ and $H$.
+:::
+
+# domande
+::: domanda Quattro porte uguali ¦ Four equal gates
+Si applica $\sqrt X$ quattro volte di seguito a $\ket1$, senza leggere nel mezzo. Che cosa dà la lettura finale?
+@ We apply $\sqrt X$ four times in a row to $\ket1$, without reading in between. What does the final reading give?
+(x) $1$, sempre. | Quattro quarti di giro riportano ogni punto al suo posto.
+@ $1$, always. | Four quarter turns put every point back in its place.
+( ) $0$ o $1$ con probabilità uguali. | Succede dopo un numero dispari di porte.
+@ $0$ or $1$ with equal probabilities. | This happens after an odd number of gates.
+( ) $0$, sempre. | Servirebbe mezzo giro, cioè due porte oppure sei.
+@ $0$, always. | Half a turn would be needed, that is two gates or six.
+:::
+::: domanda Una porta impossibile ¦ An impossible gate
+Quale di queste operazioni non può essere una porta?
+@ Which of these operations cannot be a gate?
+(x) Quella che porta sia $\ket0$ sia $\ket1$ in $\ket+$. | Due stati opposti finirebbero nello stesso punto, e nessun giro lo fa.
+@ The one that takes both $\ket0$ and $\ket1$ to $\ket+$. | Two opposite states would end at the same point, and no turn does that.
+( ) Quella che gira la sfera di un angolo di $1°$ attorno a $z$. | Un giro piccolo è una porta come le altre.
+@ The one that turns the sphere by an angle of $1°$ about $z$. | A small turn is a gate like the others.
+( ) Quella che scambia $\ket+$ e $\ket-$ e lascia fermo $\ket0$. | È $Z$, mezzo giro attorno all'asse verticale.
+@ The one that swaps $\ket+$ and $\ket-$ and leaves $\ket0$ fixed. | It is $Z$, half a turn about the vertical axis.
+:::
+::: domanda Perché proprio le ampiezze ¦ Why amplitudes in particular
+Che cosa permette a $\sqrt X$ di esistere su un qubit, quando nessuna macchina con le monete può imitarla?
+@ What allows $\sqrt X$ to exist on a qubit, when no machine with coins can imitate it?
+( ) Il qubit è più veloce della moneta. | Il tempo di esecuzione non entra nel ragionamento.
+@ The qubit is faster than the coin. | The running time plays no part in the argument.
+(x) Le ampiezze di due strade possono avere segni opposti e cancellarsi. | Le probabilità sono positive, e sommandosi crescono soltanto.
+@ The amplitudes of two paths can have opposite signs and cancel. | Probabilities are positive, and when added they only grow.
+( ) Il qubit contiene insieme $0$ e $1$ con le loro probabilità. | Anche la moneta coperta ha due probabilità, e la radice le manca.
+@ The qubit contains both $0$ and $1$ with their probabilities. | A covered coin has two probabilities too, and the square root is missing.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Finché calcola, un calcolatore quantistico usa operazioni che si possono disfare.
+@ As long as it computes, a quantum computer uses operations that can be undone.
+- Una porta a un qubit è un giro della sfera: ha un asse e un angolo.
+@ A one-qubit gate is a turn of the sphere: it has an axis and an angle.
+- La matrice di una porta ha come colonne gli stati in cui finiscono $\ket0$ e $\ket1$.
+@ The matrix of a gate has as columns the states where $\ket0$ and $\ket1$ end up.
+- Ogni giro si può dividere: $\sqrt X$ due volte fa $X$, $T$ due volte fa $S$, $S$ due volte fa $Z$.
+@ Every turn can be divided: $\sqrt X$ twice makes $X$, $T$ twice makes $S$, $S$ twice makes $Z$.
+- Le probabilità si sommano soltanto. Le ampiezze si possono anche cancellare, e questa è la differenza.
+@ Probabilities only add up. Amplitudes can also cancel, and this is the difference.
+:::
+**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2); [La porta che risponde](unit:misura-e-regola-di-born-1), per la differenza fra porte e misure.
+@ **Before this lesson**: [The sphere of states](unit:qubit-2); [The gate that answers](unit:misura-e-regola-di-born-1), for the difference between gates and measurements.
+**Dopo questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2).
+@ **After this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2).
+**Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.6; D. Deutsch, A. Ekert, R. Lupacchini, «Machines, Logic and Quantum Physics», 2000.
+@ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.6; D. Deutsch, A. Ekert, R. Lupacchini, “Machines, Logic and Quantum Physics”, 2000.

@@ -7,6 +7,7 @@ from . import (  # noqa: F401
     algoritmi,
     analisi,
     apprendimento,
+    circuiti,
     discreta,
     neurali,
     piu_variabili,

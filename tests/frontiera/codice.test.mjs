@@ -1,5 +1,5 @@
 // Il codice delle lezioni di frontiera (3.3.0) si esegue davvero, nelle due lingue: Python e C++ con i loro strumenti, SQL con
-// SQLite, assembly con il motore del laboratorio e con il processore della macchina. Ciò che stampa è ciò che la lezione scrive
+// SQLite, assembly con il motore del laboratorio e con il processore della macchina, Qiskit e Q# con i loro simulatori. Ciò che stampa è ciò che la lezione scrive
 // sotto «Uscita».
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +18,9 @@ const programmi = cartelle.flatMap(c =>
         .filter(f => f.endsWith('.md'))
         .flatMap(f =>
             [
-                ...fs.readFileSync(new URL(f, c), 'utf8').matchAll(/^```(python|cpp|asm|sql)[^\n]*\n([\s\S]*?)^```$/gm)
+                ...fs
+                    .readFileSync(new URL(f, c), 'utf8')
+                    .matchAll(/^```(python|qiskit|qsharp|cpp|asm|sql)[^\n]*\n([\s\S]*?)^```$/gm)
             ].map((m, i) => {
                 const [codice, uscita] = m[2].split(/^>>> uscita\s*\n/m);
                 return {
@@ -35,15 +37,30 @@ const programmi = cartelle.flatMap(c =>
 );
 const c = (nome, ...args) => spawnSync(nome, args, { encoding: 'utf8', timeout: 60000 }),
     haPython = c('python3', '--version').status === 0,
-    haCpp = c('g++', '--version').status === 0;
+    haCpp = c('g++', '--version').status === 0,
+    haQiskit = c('python3', '-c', 'import qiskit').status === 0,
+    haQsharp = c('python3', '-c', 'import qdk').status === 0;
 const righe = s => s.replace(/[ \t]+$/gm, '').trimEnd();
-test('ogni programma in Python stampa ciò che la lezione dichiara', { skip: !haPython }, () => {
-    for (const p of programmi.filter(p => p.lingua === 'python')) {
+function provaPython(lingua) {
+    for (const p of programmi.filter(p => p.lingua === lingua)) {
         assert.ok(p.uscita, p.nome + ': manca l’uscita');
         const r = spawnSync('python3', ['-I', '-'], { input: p.codice, encoding: 'utf8', timeout: 60000 });
         assert.equal(r.status, 0, p.nome + '\n' + r.stderr);
         assert.equal(righe(r.stdout), righe(p.uscita), p.nome);
     }
+}
+test('ogni programma in Python stampa ciò che la lezione dichiara', { skip: !haPython }, () => provaPython('python'));
+test('ogni programma con Qiskit stampa ciò che la lezione dichiara', { skip: !haQiskit }, () => provaPython('qiskit'));
+test('ogni programma in Q# scrive ciò che la lezione dichiara', { skip: !haQsharp }, () => {
+    const miei = programmi.filter(p => p.lingua === 'qsharp'),
+        r = spawnSync('python3', ['tools/lezioni/esegui_qsharp.py'], {
+            input: JSON.stringify(miei.map(p => p.codice)),
+            encoding: 'utf8',
+            timeout: 120000,
+            cwd: new URL('../../', import.meta.url)
+        });
+    assert.equal(r.status, 0, r.stderr);
+    JSON.parse(r.stdout).forEach((uscita, k) => assert.equal(righe(uscita), righe(miei[k].uscita ?? ''), miei[k].nome));
 });
 test('ogni programma in C++ si compila senza avvisi e stampa ciò che la lezione dichiara', { skip: !haCpp }, () => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gaia-cpp-'));

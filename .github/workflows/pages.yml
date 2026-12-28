@@ -19,6 +19,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # The lessons on Qiskit and Q# print what these two packages compute: without them those programs are skipped.
+      - run: python3 -m pip install qiskit==2.6.3 qdk==1.35.0
       - run: npm test
       - run: npm run check
       - run: npm run build

@@ -106,7 +106,9 @@ def controlla(sorgente):
     return not diverse and not avvisi
 
 
-PROGRAMMA = re.compile(r'(```(python|cpp|asm|sql) [^\n]*\n)((?:(?!```).)*?)>>> uscita\n(?:(?!```).)*?```', re.S)
+PROGRAMMA = re.compile(
+    r'(```(python|qiskit|qsharp|cpp|asm|sql) [^\n]*\n)((?:(?!```).)*?)>>> uscita\n(?:(?!```).)*?```', re.S
+)
 
 
 def compila(programma):
@@ -125,22 +127,24 @@ def compila(programma):
 
 def stampe(lingua, programmi):
     """Ciò che stampano i programmi di una lezione in un linguaggio; quelli in SQL lavorano sulla stessa base."""
-    if lingua == 'python':
+    if lingua in ('python', 'qiskit'):
         comandi = [([sys.executable, '-c', p], None) for p in programmi]
     elif lingua == 'cpp':
         return [compila(p) for p in programmi]
     else:
         qui = Path(__file__).parent
-        comando = (
-            ['node', str(qui / 'esegui_asm.mjs')] if lingua == 'asm' else [sys.executable, str(qui / 'esegui_sql.py')]
-        )
+        comando = {
+            'asm': ['node', str(qui / 'esegui_asm.mjs')],
+            'sql': [sys.executable, str(qui / 'esegui_sql.py')],
+            'qsharp': [sys.executable, str(qui / 'esegui_qsharp.py')],
+        }[lingua]
         comandi = [(comando, json.dumps(programmi))]
     fuori = []
     for comando, entra in comandi:
         esito = subprocess.run(comando, input=entra, capture_output=True, text=True)
         if esito.returncode:
             sys.exit(esito.stderr)
-        fuori += [esito.stdout] if lingua == 'python' else json.loads(esito.stdout)
+        fuori += [esito.stdout] if lingua in ('python', 'qiskit') else json.loads(esito.stdout)
     return fuori
 
 

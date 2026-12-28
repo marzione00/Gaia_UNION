@@ -69,6 +69,16 @@ const LINGUAGGI = {
         commento: '#',
         parole: 'def return if elif else for while in not and or True False None import from as print len range lambda yield class with is'
     },
+    qiskit: {
+        nome: 'Python con Qiskit',
+        commento: '#',
+        parole: 'def return if elif else for while in not and or True False None import from as print len range lambda yield class with is'
+    },
+    qsharp: {
+        nome: 'Q#',
+        commento: '//',
+        parole: 'operation function use let mutable set return for in while repeat until fixup within apply if elif else and or not is Adj Ctl Adjoint Controlled Unit Qubit Result Int Double Bool String Zero One true false import internal borrow fail'
+    },
     cpp: {
         nome: 'C++',
         commento: '//',
