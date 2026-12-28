@@ -235,13 +235,13 @@ A source sends, with equal probability, three states at $0°$, $120°$ and $240�
 :::
 
 ::: esercizio The distance rule [avanzato]
-You receive with equal probability $\rho$ or $\sigma$, with points $\vers r$ and $\vers s$. You measure along a direction $\vers n$ of length $1$ and answer $\rho$ if $+$ comes out. Prove that the best probability of guessing right is $\tfrac12\bigl(1+\tfrac{|\vers r-\vers s|}2\bigr)$.
+You receive with equal probability $\rho$ or $\sigma$, with points $\vect r$ and $\vect s$. You measure along a direction $\vers n$ of length $1$ and answer $\rho$ if $+$ comes out. Prove that the best probability of guessing right is $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
 >>> soluzione
-**The two readings.** With $\rho$, $+$ comes out with probability $\tfrac{1+\vers n\cdot\vers r}2$, with $\sigma$, $-$ comes out with probability $\tfrac{1-\vers n\cdot\vers s}2$.
+**The two readings.** With $\rho$, $+$ comes out with probability $\tfrac{1+\vers n\cdot\vect r}2$, with $\sigma$, $-$ comes out with probability $\tfrac{1-\vers n\cdot\vect s}2$.
 ---
-**The average.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vers r}2+\tfrac{1-\vers n\cdot\vers s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vers r-\vers s)}2\Bigr)$.
+**The average.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vect r}2+\tfrac{1-\vers n\cdot\vect s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vect r-\vect s)}2\Bigr)$.
 ---
-**The best direction.** The scalar product is largest when $\vers n$ is aligned with $\vers r-\vers s$, and equals $|\vers r-\vers s|$. If the two points coincide, every direction gives $\tfrac12$. $\square$
+**The best direction.** The scalar product is largest when $\vers n$ is aligned with $\vect r-\vect s$, and equals $|\vect r-\vect s|$. If the two points coincide, every direction gives $\tfrac12$. $\square$
 :::
 
 ## Did you get it? {#domande}

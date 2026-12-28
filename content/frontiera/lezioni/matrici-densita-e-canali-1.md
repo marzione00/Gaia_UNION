@@ -235,13 +235,13 @@ Una sorgente manda, con uguale probabilità, tre stati a $0°$, $120°$ e $240°
 :::
 
 ::: esercizio La regola della distanza [avanzato]
-Ricevi con uguale probabilità $\rho$ o $\sigma$, con punti $\vers r$ e $\vers s$. Misuri lungo una direzione $\vers n$ di lunghezza $1$ e rispondi $\rho$ se esce $+$. Dimostra che la probabilità migliore di indovinare è $\tfrac12\bigl(1+\tfrac{|\vers r-\vers s|}2\bigr)$.
+Ricevi con uguale probabilità $\rho$ o $\sigma$, con punti $\vect r$ e $\vect s$. Misuri lungo una direzione $\vers n$ di lunghezza $1$ e rispondi $\rho$ se esce $+$. Dimostra che la probabilità migliore di indovinare è $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
 >>> soluzione
-**Le due letture.** Con $\rho$ esce $+$ con probabilità $\tfrac{1+\vers n\cdot\vers r}2$, con $\sigma$ esce $-$ con probabilità $\tfrac{1-\vers n\cdot\vers s}2$.
+**Le due letture.** Con $\rho$ esce $+$ con probabilità $\tfrac{1+\vers n\cdot\vect r}2$, con $\sigma$ esce $-$ con probabilità $\tfrac{1-\vers n\cdot\vect s}2$.
 ---
-**La media.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vers r}2+\tfrac{1-\vers n\cdot\vers s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vers r-\vers s)}2\Bigr)$.
+**La media.** $\tfrac12\Bigl(\tfrac{1+\vers n\cdot\vect r}2+\tfrac{1-\vers n\cdot\vect s}2\Bigr)=\tfrac12\Bigl(1+\tfrac{\vers n\cdot(\vect r-\vect s)}2\Bigr)$.
 ---
-**La direzione migliore.** Il prodotto scalare è massimo quando $\vers n$ è allineato con $\vers r-\vers s$, e vale $|\vers r-\vers s|$. Se i due punti coincidono, ogni direzione dà $\tfrac12$. $\square$
+**La direzione migliore.** Il prodotto scalare è massimo quando $\vers n$ è allineato con $\vect r-\vect s$, e vale $|\vect r-\vect s|$. Se i due punti coincidono, ogni direzione dà $\tfrac12$. $\square$
 :::
 
 ## Hai capito? {#domande}
