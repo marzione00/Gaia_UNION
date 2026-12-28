@@ -99,7 +99,7 @@ Un codice con cinque qubit esiste, e riempie lo spazio esattamente. I nove di Sh
 :::
 
 ::: approfondimento Un articolo di quattro pagine
-Nel $1995$ l'algoritmo di Shor aveva un anno, e molti lo consideravano un esercizio elegante: il rumore avrebbe distrutto ogni calcolo prima della fine. Rolf Landauer proponeva di aggiungere agli articoli sull'argomento un'avvertenza: l'apparato aveva poche speranze di funzionare. Lo stesso Shor rispose con lo schema dei nove qubit. L'anno dopo Andrew Steane ne trovò uno con sette, e altri due gruppi quello con cinque. In diciotto mesi una fisica ritenuta fragile era diventata, almeno sulla carta, riparabile.
+Nel $1995$ l'algoritmo di Shor aveva un anno, e molti lo consideravano un esercizio elegante: il rumore avrebbe distrutto ogni calcolo prima della fine. Rolf Landauer proponeva di aggiungere agli articoli sull'argomento un'avvertenza: l'apparato aveva poche speranze di funzionare. Lo stesso Shor rispose con lo schema dei nove qubit. L'anno dopo Andrew Steane ne trovò uno con sette, e altri due gruppi quello con cinque. In meno di un anno una fisica ritenuta fragile era diventata, almeno sulla carta, riparabile.
 :::
 
 ## Le dimostrazioni {#dimostrazione}

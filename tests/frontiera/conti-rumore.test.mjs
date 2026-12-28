@@ -475,5 +475,5 @@ test('correzione 3 e 4: sette qubit, superfici, distanze', () => {
     assert.deepEqual([passi(1430, 2.14), passi(1430, 4), passi(1.43e-3 / 6.93e-13, 4)], [10, 6, 16]);
     assert.deepEqual([Q.distanzaPer(1e-6), Q.distanzaPer(1e-6, { passo: 4 })], [27, 19]);
     assert.deepEqual([27, 19, 39, 9].map(Q.qubitSuperficie), [1457, 721, 3041, 161]);
-    vicini([(6200 * 1457) / 1e6, 5.5e-4 / 3.8e-5, 3.8e-5 / 5e-6, 12 * (2 * 12 ** 2 - 1)], [9, 14.5, 7.6, 3444], 0.05);
+    vicini([(6200 * 1457) / 1e6, 5.5e-4 / 3.8e-5, 3.8e-5 / 5e-6], [9, 14.5, 7.6], 0.05);
 });

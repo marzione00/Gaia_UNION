@@ -99,7 +99,7 @@ A code with five qubits exists, and fills the space exactly. Shor's nine are mor
 :::
 
 ::: approfondimento A four-page article
-In $1995$ Shor's algorithm was a year old, and many considered it an elegant exercise: noise would destroy any computation before the end. Rolf Landauer suggested that articles on the subject carry a warning: the apparatus had little hope of working. Shor himself answered with the scheme of nine qubits. The next year Andrew Steane found one with seven, and two other groups the one with five. In eighteen months a physics thought fragile had become, at least on paper, repairable.
+In $1995$ Shor's algorithm was a year old, and many considered it an elegant exercise: noise would destroy any computation before the end. Rolf Landauer suggested that articles on the subject carry a warning: the apparatus had little hope of working. Shor himself answered with the scheme of nine qubits. The next year Andrew Steane found one with seven, and two other groups the one with five. In less than a year a physics thought fragile had become, at least on paper, repairable.
 :::
 
 ## The proofs {#dimostrazione}

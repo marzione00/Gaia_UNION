@@ -90,7 +90,7 @@ The exponent is the minimum number of errors that deceive the code. Below the th
 ::: approfondimento From paper to the laboratories
 At the end of $2024$ the Google group showed three surfaces on the same type of circuit, with distance $3$, $5$ and $7$: the error fell each time by $2.14$. The largest, with $101$ qubits, erred in $0.14\%$ of the rounds, and the data lived $2.4$ times longer than the best of its components. In the same series a line of qubits protected from flips only, $29$ long, met about once an hour a collective failure, which no model of independent errors foresees. It is a reminder: the theory assumes scattered errors, and nature at times sends them in groups.
 
-Other codes save qubits by asking for longer connections. In $2024$ an IBM group described a **low-density** code that hosts twelve logical qubits, at distance $12$, in $288$ physical qubits: with surfaces more than three thousand would be needed. Each question stays short, six qubits, and some of them are far away. Atoms and ions, which can be moved, are natural candidates.
+Other codes save qubits by asking for longer connections. In $2024$ an IBM group described a **low-density** code that hosts twelve logical qubits, at distance $12$, in $288$ physical qubits: with surfaces, for equal protection, nearly three thousand would be needed. Each question stays short, six qubits, and some of them are far away. Atoms and ions, which can be moved, are natural candidates.
 :::
 
 ## The proofs {#dimostrazione}

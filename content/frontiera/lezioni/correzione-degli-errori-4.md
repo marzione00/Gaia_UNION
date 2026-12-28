@@ -90,7 +90,7 @@ L'esponente è il numero minimo di errori che ingannano il codice. Sotto la sogl
 ::: approfondimento Dalla carta ai laboratori
 Alla fine del $2024$ il gruppo di Google mostrò tre superfici sullo stesso tipo di circuito, con distanza $3$, $5$ e $7$: l'errore calava ogni volta di $2{,}14$. La più grande, con $101$ qubit, sbagliava lo $0{,}14\%$ dei giri, e il dato viveva $2{,}4$ volte più a lungo del migliore dei suoi componenti. Nella stessa serie una fila di qubit protetta dai soli scambi, lunga $29$, incontrava ogni ora circa un guasto collettivo, che nessun modello di errori indipendenti prevede. È un promemoria: la teoria suppone errori sparsi, e la natura a volte li manda in gruppo.
 
-Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un gruppo di IBM descrisse un codice a **bassa densità** che ospita dodici qubit logici, a distanza $12$, in $288$ qubit fisici: con le superfici ne servirebbero più di tremila. Ogni domanda resta corta, sei qubit, e alcuni sono lontani. Atomi e ioni, che si possono spostare, sono candidati naturali.
+Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un gruppo di IBM descrisse un codice a **bassa densità** che ospita dodici qubit logici, a distanza $12$, in $288$ qubit fisici: con le superfici, a parità di protezione, ne servirebbero quasi tremila. Ogni domanda resta corta, sei qubit, e alcuni sono lontani. Atomi e ioni, che si possono spostare, sono candidati naturali.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
