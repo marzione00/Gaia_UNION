@@ -31,7 +31,8 @@ LARGO = f"""() => {{
 # Ciò che si legge e ciò che un lettore di schermo pronuncia, formule escluse.
 TESTO = f"""() => {{
     const copia = {PAGINA}.cloneNode(true);
-    copia.querySelectorAll('mjx-container,script,style').forEach(x => x.remove());
+    // i titoli delle opere scritte in una lingua sola restano come sono: il riquadro dichiara la lingua
+    copia.querySelectorAll('mjx-container,script,style,.artes [lang]').forEach(x => x.remove());
     // uno spazio in fondo a ogni pezzo di testo: la fine di uno e l'inizio del seguente non formano parole nuove
     copia.querySelectorAll('a,span,text,li,p,td,th,dt,dd,div,label,button,option,h1,h2,h3,h4').forEach(x => x.append(' '));
     const nomi = [...copia.querySelectorAll('[aria-label]')].map(x => x.getAttribute('aria-label'));

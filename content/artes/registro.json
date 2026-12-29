@@ -1,0 +1,2103 @@
+{
+ "opere": [
+  {
+   "id": "programmandi",
+   "nome": "Ars Programmandi",
+   "testo": "Sei linguaggi, dall’assembly a R, da imparare ed eseguire nel browser seguendo il programma un passo alla volta.",
+   "indirizzo": "https://marzione00.github.io/Ars_Programmandi/",
+   "lingua": "it-en",
+   "galassia": "informatica"
+  },
+  {
+   "id": "quantica",
+   "nome": "Ars Computandi Quantica",
+   "testo": "Manuale di calcolo quantistico e crittografia post-quantistica: le origini, l’algebra, la meccanica e un laboratorio per circuiti in OpenQASM 3.",
+   "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/",
+   "lingua": "it-en",
+   "galassia": "quantum"
+  },
+  {
+   "id": "lectiones",
+   "nome": "Ars Computandi Quantica · Lectiones",
+   "testo": "Il corso universitario di quantum e post-quantum computing: slide, letture, verifiche ed esperimenti di ogni modulo.",
+   "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/",
+   "lingua": "it-en",
+   "galassia": "quantum"
+  },
+  {
+   "id": "custodiendi",
+   "nome": "Ars Cyberspatii Custodiendi",
+   "testo": "La sicurezza informatica dalle origini alle norme, con un laboratorio in cui i protocolli si scrivono, si seguono e si mettono alla prova.",
+   "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/",
+   "lingua": "it-en",
+   "galassia": "cybersecurity"
+  },
+  {
+   "id": "inferendi",
+   "nome": "Ars Inferendi",
+   "testo": "Teoria dell’informazione, inferenza e apprendimento automatico, narrati attraverso l’archivio orbitale di una piccola luna.",
+   "indirizzo": "https://marzione00.github.io/Ars_Inferendi/",
+   "lingua": "it-en",
+   "galassia": "dati"
+  },
+  {
+   "id": "cybernetica",
+   "nome": "Ars Cybernetica",
+   "testo": "I sistemi che si regolano: macchine, difese immunitarie, virus informatici, popolazioni e biosfera, osservati su un’isola vulcanica.",
+   "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/",
+   "lingua": "it-en",
+   "galassia": "gaia"
+  },
+  {
+   "id": "modellandi",
+   "nome": "Ars Modellandi Mathematica · Lectiones",
+   "testo": "Equazioni differenziali e modelli matematici: il corso universitario, con slide, note e laboratori numerici.",
+   "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/",
+   "lingua": "en",
+   "galassia": "matematica"
+  },
+  {
+   "id": "fabulandi",
+   "nome": "Ars Fabulandi et Philosophandi",
+   "testo": "I miti narrati di nuovo dalle fonti e le filosofie a confronto; nove dialoghi accostano un passo antico a un problema delle scienze.",
+   "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/",
+   "lingua": "it-en",
+   "galassia": null
+  },
+  {
+   "id": "sistemi",
+   "nome": "SistemiLab",
+   "testo": "L’architettura dei calcolatori, dal bit alla memoria virtuale, per unità costruite attorno a un esperimento.",
+   "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/",
+   "lingua": "it",
+   "galassia": "informatica"
+  },
+  {
+   "id": "geostat",
+   "nome": "GeoStat Lab",
+   "testo": "Statistica e programmazione in R per le scienze della Terra, con esperimenti su dati simulati e misurati.",
+   "indirizzo": "https://marzione00.github.io/Lab_Geo/",
+   "lingua": "it",
+   "galassia": "dati"
+  }
+ ],
+ "rimandi": {
+  "numeri-reali-e-complessi": [
+   {
+    "opera": "quantica",
+    "titolo": "I numeri complessi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=01-complessi"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Complex numbers and iteration",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/01/"
+   }
+  ],
+  "formula-di-taylor": [
+   {
+    "opera": "modellandi",
+    "titolo": "Euler’s method, error and stability",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/"
+   }
+  ],
+  "integrali-propri-e-impropri": [
+   {
+    "opera": "modellandi",
+    "titolo": "Laplace transforms",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/"
+   }
+  ],
+  "serie-di-potenze-e-di-fourier": [
+   {
+    "opera": "quantica",
+    "titolo": "Analisi di Fourier",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=04-fourier"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Onde viaggianti e modi della corda vibrante",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=02-onde"
+   }
+  ],
+  "equazioni-differenziali": [
+   {
+    "opera": "modellandi",
+    "titolo": "Initial values and first-order methods",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Riccati equations and oscillations",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Linear systems and the phase plane",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "I limiti della crescita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/popolazioni/"
+   }
+  ],
+  "ottimizzazione-libera-e-vincolata": [
+   {
+    "opera": "inferendi",
+    "titolo": "Imparare dagli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/apprendimento/"
+   }
+  ],
+  "sistemi-lineari": [
+   {
+    "opera": "quantica",
+    "titolo": "Algebra lineare sui bit",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=12-bit"
+   }
+  ],
+  "matrici-e-determinanti": [
+   {
+    "opera": "programmandi",
+    "titolo": "Calcolo con NumPy",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=09-numpy.md"
+   }
+  ],
+  "spazi-basi-e-dimensione": [
+   {
+    "opera": "quantica",
+    "titolo": "Spazi vettoriali e basi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=02-spazi-basi"
+   }
+  ],
+  "applicazioni-lineari": [
+   {
+    "opera": "quantica",
+    "titolo": "Applicazioni lineari e commutatori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=05-applicazioni"
+   }
+  ],
+  "autovalori": [
+   {
+    "opera": "quantica",
+    "titolo": "Autovalori e teorema spettrale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=07-autovalori"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Linear systems and the phase plane",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/"
+   }
+  ],
+  "ortogonalita-e-minimi-quadrati": [
+   {
+    "opera": "quantica",
+    "titolo": "Prodotto scalare e proiezioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=03-proiezioni"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Relazioni tra variabili e regressione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M07"
+   }
+  ],
+  "teorema-spettrale-e-forme-quadratiche": [
+   {
+    "opera": "quantica",
+    "titolo": "Autovalori e teorema spettrale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=07-autovalori"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Autovalori e osservabili",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=03-osservabili"
+   }
+  ],
+  "decomposizione-ai-valori-singolari": [
+   {
+    "opera": "inferendi",
+    "titolo": "Proiezioni e miscele",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/proiezioni/"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Prodotto tensoriale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=09-tensori"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Analisi multivariata dei campioni",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M08"
+   }
+  ],
+  "spazi-complessi-e-prodotto-tensoriale": [
+   {
+    "opera": "quantica",
+    "titolo": "Prodotto tensoriale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=09-tensori"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Prodotto tensoriale ed entanglement",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=05-tensore"
+   }
+  ],
+  "logica": [
+   {
+    "opera": "quantica",
+    "titolo": "Circuiti booleani, energia e reversibilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=03-circuiti"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Circuiti booleani e calcolo a livello di bit",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.5"
+   }
+  ],
+  "induzione-e-ricorrenze": [
+   {
+    "opera": "fabulandi",
+    "titolo": "Piṅgala, Hemacandra e i numeri della poesia",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-metrica"
+   }
+  ],
+  "combinatoria": [
+   {
+    "opera": "fabulandi",
+    "titolo": "Piṅgala, Hemacandra e i numeri della poesia",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-metrica"
+   }
+  ],
+  "aritmetica-modulare": [
+   {
+    "opera": "quantica",
+    "titolo": "Gruppi e aritmetica modulare",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=11-gruppi"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Lo scambio di chiavi e il logaritmo discreto",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=05-logaritmo"
+   }
+  ],
+  "gruppi-anelli-e-campi-finiti": [
+   {
+    "opera": "quantica",
+    "titolo": "Gruppi e aritmetica modulare",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=11-gruppi"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Algebra lineare sui bit",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=12-bit"
+   }
+  ],
+  "grafi-e-alberi": [
+   {
+    "opera": "fabulandi",
+    "titolo": "Un nome, più referenti. Il grafo degli āsana",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-nomi"
+   }
+  ],
+  "probabilita-e-teorema-di-bayes": [
+   {
+    "opera": "inferendi",
+    "titolo": "Indizi, cause e probabilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/inferenza/"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La frequenza di base",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=02-frequenza"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Inferenza bayesiana",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M21"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Probabilità, variabilità e simulazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M04"
+   }
+  ],
+  "variabili-discrete": [
+   {
+    "opera": "geostat",
+    "titolo": "Probabilità, variabilità e simulazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M04"
+   }
+  ],
+  "variabili-continue": [
+   {
+    "opera": "geostat",
+    "titolo": "Probabilità, variabilità e simulazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M04"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Estremi, pericolosità e rischio",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M14"
+   }
+  ],
+  "variabili-congiunte": [
+   {
+    "opera": "geostat",
+    "titolo": "Relazioni tra variabili e regressione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M07"
+   }
+  ],
+  "teoremi-limite": [
+   {
+    "opera": "geostat",
+    "titolo": "Campionamento, stima e incertezza",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M05"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Misure e valori medi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=04-misura"
+   }
+  ],
+  "entropia-e-informazione": [
+   {
+    "opera": "inferendi",
+    "titolo": "Informazione, sorpresa ed entropia",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/informazione/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Prevedere per comprimere",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/compressione/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Il segnale e il rumore",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/comunicazione/"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Informazione e segretezza",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=05-informazione"
+   }
+  ],
+  "aritmetica-di-macchina": [
+   {
+    "opera": "programmandi",
+    "titolo": "Numeri e testi in bit",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/03-numeri-e-testi.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Numeri frazionari e virgola mobile IEEE 754",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.6"
+   }
+  ],
+  "integrazione-ed-equazioni-differenziali-al-calcolatore": [
+   {
+    "opera": "modellandi",
+    "titolo": "Euler’s method, error and stability",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/"
+   }
+  ],
+  "sistemi-lineari-al-calcolatore": [
+   {
+    "opera": "programmandi",
+    "titolo": "Calcolo con NumPy",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=09-numpy.md"
+   }
+  ],
+  "ottimizzazione-convessa": [
+   {
+    "opera": "inferendi",
+    "titolo": "Imparare dagli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/apprendimento/"
+   }
+  ],
+  "metodi-monte-carlo": [
+   {
+    "opera": "geostat",
+    "titolo": "Probabilità, variabilità e simulazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M04"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Inferenza bayesiana",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M21"
+   }
+  ],
+  "rappresentazione-dellinformazione": [
+   {
+    "opera": "programmandi",
+    "titolo": "Numeri e testi in bit",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/03-numeri-e-testi.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Rappresentazione binaria ed esadecimale",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.2"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Codificare testo, immagini e suoni",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.3"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Interi con segno e complemento a due",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.4"
+   }
+  ],
+  "logica-digitale": [
+   {
+    "opera": "programmandi",
+    "titolo": "Dalle porte logiche alla ALU",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/08-porte-logiche.md"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Circuiti booleani, energia e reversibilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=03-circuiti"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Logica combinatoria: dalle tabelle di verità all’ALU",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/3.1"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Logica sequenziale: stato, registri e memoria",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/3.2"
+   }
+  ],
+  "istruzioni-e-assembly": [
+   {
+    "opera": "programmandi",
+    "titolo": "Registri e istruzioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly&lezione=01-registri.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Due famiglie di processori",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/15-due-famiglie-di-processori.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Stato della macchina, registri e memoria",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/2.1"
+   }
+  ],
+  "memoria-e-cache": [
+   {
+    "opera": "programmandi",
+    "titolo": "I livelli della memoria",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/05-livelli-della-memoria.md"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La cache",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=3&lezione=03-cache"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Gerarchie di memoria e località",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/6.1"
+   }
+  ],
+  "sistemi-operativi": [
+   {
+    "opera": "programmandi",
+    "titolo": "Il sistema operativo",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/06-sistema-operativo.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Processi e memoria virtuale",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/10-processi-e-memoria-virtuale.md"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Processi, contenitori e macchine virtuali",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=03-isolamento"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Processi, stati e cambi di contesto",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/5.1"
+   }
+  ],
+  "reti": [
+   {
+    "opera": "programmandi",
+    "titolo": "Un messaggio in rete",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/16-un-messaggio-in-rete.md"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Nomi e instradamento",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=4&lezione=01-nomi"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Il protocollo TLS 1.3",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=1&lezione=06-tls"
+   }
+  ],
+  "basi-di-dati": [
+   {
+    "opera": "programmandi",
+    "titolo": "Quando un dato diventa un comando",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/04-quando-un-dato-diventa-un-comando.md"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Il modello di Clark e Wilson",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=modelli&lezione=04-clark-e-wilson"
+   }
+  ],
+  "fondamenti-di-programmazione": [
+   {
+    "opera": "programmandi",
+    "titolo": "Primi passi",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=01-primi-passi.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Struttura di un programma",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=cpp&lezione=01-struttura.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Struttura di un programma",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=java&lezione=01-struttura.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Primi passi",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=r&lezione=01-primi-passi.md"
+   }
+  ],
+  "ricorsione": [
+   {
+    "opera": "programmandi",
+    "titolo": "Funzioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=06-funzioni.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Funzioni e stack",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly&lezione=06-funzioni-e-stack.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Procedure, flusso di controllo e analisi del codice macchina",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/2.6"
+   }
+  ],
+  "strutture-dati": [
+   {
+    "opera": "programmandi",
+    "titolo": "La memoria di un programma",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/04-memoria.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Libreria standard",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=cpp&lezione=09-libreria-standard.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Raccolte ed eccezioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=java&lezione=09-raccolte-ed-eccezioni.md"
+   }
+  ],
+  "ordinamento-e-ricerca": [
+   {
+    "opera": "programmandi",
+    "titolo": "Il costo di un programma",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/07-costo.md"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La ricerca senza struttura",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=6&lezione=01-quattro"
+   }
+  ],
+  "costo-degli-algoritmi": [
+   {
+    "opera": "programmandi",
+    "titolo": "Il costo di un programma",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/07-costo.md"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La complessità del calcolo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=04-complessita"
+   }
+  ],
+  "progettazione-di-algoritmi": [
+   {
+    "opera": "inferendi",
+    "titolo": "Una catena nascosta",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/catena/"
+   }
+  ],
+  "automi": [
+   {
+    "opera": "quantica",
+    "titolo": "Automi, linguaggi e modelli di calcolo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=02-automi"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Il gioco della vita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/vita/"
+   }
+  ],
+  "grammatiche-e-analizzatori": [
+   {
+    "opera": "quantica",
+    "titolo": "Automi, linguaggi e modelli di calcolo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=02-automi"
+   },
+   {
+    "opera": "fabulandi",
+    "titolo": "La grammatica di Pāṇini e le regole formali",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-panini"
+   }
+  ],
+  "macchine-di-turing": [
+   {
+    "opera": "quantica",
+    "titolo": "Il calcolo come problema matematico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=01-decisione"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Il gioco della vita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/vita/"
+   }
+  ],
+  "indecidibilita-e-riduzioni": [
+   {
+    "opera": "quantica",
+    "titolo": "Il calcolo come problema matematico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=01-decisione"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La matrice degli accessi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=modelli&lezione=01-matrice-degli-accessi"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Da Wiener a Gibson, la parola ciberspazio",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=06-ciberspazio"
+   }
+  ],
+  "p-np-e-np-completezza": [
+   {
+    "opera": "quantica",
+    "titolo": "La complessità del calcolo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=04-complessita"
+   }
+  ],
+  "spazio-casualita-e-bqp": [
+   {
+    "opera": "quantica",
+    "titolo": "Oracoli, interrogazioni e complessità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=4&lezione=01-oracoli"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Calcolabilità ed efficienza nella tesi di Church–Turing",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=8&lezione=04-conclusione"
+   }
+  ],
+  "lambda-calcolo-tipi-e-correttezza": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Il flusso dell’informazione nei programmi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=modelli&lezione=06-flusso-nei-programmi"
+   }
+  ],
+  "oggetti-e-funzioni": [
+   {
+    "opera": "programmandi",
+    "titolo": "Classi e oggetti",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=java&lezione=07-classi.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Interfacce e polimorfismo",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=java&lezione=08-interfacce.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Strutture e classi",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=cpp&lezione=08-classi.md"
+   }
+  ],
+  "concorrenza": [
+   {
+    "opera": "programmandi",
+    "titolo": "Più lavori insieme",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/11-piu-lavori-insieme.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Fra il controllo e l’uso",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/07-fra-il-controllo-e-l-uso.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Stato condiviso, sezioni critiche e semafori",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/5.5"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Deadlock, starvation e livelock",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/5.7"
+   }
+  ],
+  "compilatori": [
+   {
+    "opera": "programmandi",
+    "titolo": "Dal sorgente all’eseguibile",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/14-dal-sorgente-all-eseguibile.md"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Di chi ci si fida",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=0&lezione=04-di-chi-ci-si-fida"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Il calcolatore e la vita di un programma",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/1.1"
+   }
+  ],
+  "test-versioni-e-progettazione": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Le catene di fornitura",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=7&lezione=01-forniture"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Riproducibilità e progetto di analisi",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M15"
+   }
+  ],
+  "statistica-descrittiva": [
+   {
+    "opera": "geostat",
+    "titolo": "Descrivere e visualizzare i dati",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M03"
+   }
+  ],
+  "stima": [
+   {
+    "opera": "geostat",
+    "titolo": "Campionamento, stima e incertezza",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M05"
+   }
+  ],
+  "intervalli-di-confidenza": [
+   {
+    "opera": "geostat",
+    "titolo": "Campionamento, stima e incertezza",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M05"
+   }
+  ],
+  "test-di-ipotesi": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La scelta della soglia",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=03-soglia"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Confrontare gruppi e valutare ipotesi",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M06"
+   }
+  ],
+  "regressione": [
+   {
+    "opera": "geostat",
+    "titolo": "Relazioni tra variabili e regressione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M07"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Modelli lineari generalizzati",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M20"
+   }
+  ],
+  "anova-e-test-non-parametrici": [
+   {
+    "opera": "geostat",
+    "titolo": "Confrontare gruppi e valutare ipotesi",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M06"
+   }
+  ],
+  "serie-temporali": [
+   {
+    "opera": "inferendi",
+    "titolo": "Il passato di una misura",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/serie/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Seguire una rotta",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/rotta/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Serie temporali ambientali",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M09"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Previsione e progetto statistico",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M10"
+   }
+  ],
+  "impostazione-e-validazione": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Dati contaminati e validazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=05-validazione"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Apprendimento statistico e decisione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/17"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Classificazione e validazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M16"
+   }
+  ],
+  "classificazione": [
+   {
+    "opera": "inferendi",
+    "titolo": "Margini, foreste e correzioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/confini/"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La scelta della soglia",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=03-soglia"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Classificazione e validazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M16"
+   }
+  ],
+  "alberi-ed-ensemble": [
+   {
+    "opera": "inferendi",
+    "titolo": "Margini, foreste e correzioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/confini/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Dividere e raggruppare",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/strutture/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Classificazione e validazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M16"
+   }
+  ],
+  "metodi-kernel": [
+   {
+    "opera": "inferendi",
+    "titolo": "Margini, foreste e correzioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/confini/"
+   }
+  ],
+  "raggruppamento": [
+   {
+    "opera": "inferendi",
+    "titolo": "Dividere e raggruppare",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/strutture/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Proiezioni e miscele",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/proiezioni/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Analisi multivariata dei campioni",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M08"
+   }
+  ],
+  "analisi-delle-componenti-principali": [
+   {
+    "opera": "inferendi",
+    "titolo": "Proiezioni e miscele",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/proiezioni/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Analisi multivariata dei campioni",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M08"
+   }
+  ],
+  "reti-bayesiane": [
+   {
+    "opera": "inferendi",
+    "titolo": "Indizi, cause e probabilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/inferenza/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Una catena nascosta",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/catena/"
+   },
+   {
+    "opera": "fabulandi",
+    "titolo": "Origine dipendente e grafi causali",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-condizioni"
+   }
+  ],
+  "gradiente-e-retropropagazione": [
+   {
+    "opera": "inferendi",
+    "titolo": "Imparare dagli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/apprendimento/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Strati e rappresentazioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/strati/"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Physics-informed neural networks",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/07/"
+   }
+  ],
+  "reti-convoluzionali": [
+   {
+    "opera": "inferendi",
+    "titolo": "Come vede una rete",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/visione/"
+   }
+  ],
+  "transformer": [
+   {
+    "opera": "inferendi",
+    "titolo": "Dentro il Transformer",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/transformer/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Un piccolo GPT in italiano",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/gpt/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Dal testo alla previsione",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/testo/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Alla scala degli LLM",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/scala/"
+   }
+  ],
+  "modelli-generativi": [
+   {
+    "opera": "inferendi",
+    "titolo": "Imparare a generare",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/sintesi/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Un piccolo GPT in italiano",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/gpt/"
+   }
+  ],
+  "apprendimento-per-rinforzo": [
+   {
+    "opera": "inferendi",
+    "titolo": "Imparare a scegliere",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/azioni/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Agire per sapere",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/curiosita/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Dal testo all’assistente",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/assistente/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Cercare senza conoscere",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/omeostato/"
+   }
+  ],
+  "spiegabilita-e-limiti": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La spiegazione delle decisioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=04-spiegazione"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Dal testo all’assistente",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/assistente/"
+   }
+  ],
+  "doppia-fenditura-e-ampiezze": [
+   {
+    "opera": "quantica",
+    "titolo": "Dai quanti all’ampiezza di probabilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=01-cammini"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’ambiente e la decoerenza",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=04-ambiente"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Fenomeni e simulazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/1"
+   }
+  ],
+  "qubit": [
+   {
+    "opera": "quantica",
+    "titolo": "Il qubit e la sfera di Bloch",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=02-qubit"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Lo spin",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=10-spin"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Quantum computing from first principles",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/09/"
+   }
+  ],
+  "misura-e-regola-di-born": [
+   {
+    "opera": "quantica",
+    "titolo": "Vettori di stato e basi di misura",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=01-vettori"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "I postulati della meccanica quantistica e la misura",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=09-postulati"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Il problema della misura nelle interpretazioni della meccanica quantistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=09-interpretazioni"
+   }
+  ],
+  "osservabili-e-autovalori": [
+   {
+    "opera": "quantica",
+    "titolo": "Autovalori e osservabili",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=03-osservabili"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Misure e valori medi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=04-misura"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Particella libera e indeterminazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=05-indeterminazione"
+   }
+  ],
+  "sistemi-composti-ed-entanglement": [
+   {
+    "opera": "quantica",
+    "titolo": "Prodotto tensoriale ed entanglement",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=05-tensore"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Completezza della teoria quantistica e criterio di realtà",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=08-realta"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Entanglement come risorsa",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/13"
+   }
+  ],
+  "porte-a-un-qubit": [
+   {
+    "opera": "quantica",
+    "titolo": "Operatori unitari",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=2&lezione=02-porte"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Operatori unitari ed esponenziale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=08-esponenziale"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Circuiti quantistici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/3"
+   }
+  ],
+  "porte-a-piu-qubit": [
+   {
+    "opera": "quantica",
+    "titolo": "Il calcolo reversibile nei circuiti quantistici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3&lezione=02-reversibile"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Il modello a circuiti",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3&lezione=01-leggere"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Circuiti quantistici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/3"
+   }
+  ],
+  "universalita-e-compilazione": [
+   {
+    "opera": "quantica",
+    "titolo": "Il modello a circuiti",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3&lezione=01-leggere"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Operatori unitari ed esponenziale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=08-esponenziale"
+   }
+  ],
+  "programmazione-in-qiskit-e-q": [
+   {
+    "opera": "quantica",
+    "titolo": "Il modello a circuiti",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3&lezione=01-leggere"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Circuiti quantistici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/3"
+   }
+  ],
+  "deutsch-jozsa-e-bernstein-vazirani": [
+   {
+    "opera": "quantica",
+    "titolo": "Gli algoritmi di Deutsch e di Deutsch–Jozsa",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3&lezione=03-deutsch"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’algoritmo di Bernstein–Vazirani",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=4&lezione=02-bernstein"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’algoritmo di Simon",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=4&lezione=03-simon"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Bernstein–Vazirani e Simon",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/4"
+   }
+  ],
+  "algoritmo-di-grover": [
+   {
+    "opera": "quantica",
+    "titolo": "La ricerca senza struttura",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=6&lezione=01-quattro"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Geometria e limiti della ricerca quantistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=6&lezione=02-rotazione"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’amplificazione di ampiezza",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=6&lezione=03-amplificazione"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Ricerca di Grover",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/6"
+   }
+  ],
+  "trasformata-di-fourier-quantistica": [
+   {
+    "opera": "quantica",
+    "titolo": "La trasformata di Fourier quantistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=01-fourier"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Shor e richiami matematici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/5"
+   }
+  ],
+  "stima-di-fase": [
+   {
+    "opera": "quantica",
+    "titolo": "La trasformata di Fourier quantistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=01-fourier"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La ricerca del periodo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=02-periodo"
+   }
+  ],
+  "algoritmo-di-shor": [
+   {
+    "opera": "quantica",
+    "titolo": "La ricerca del periodo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=02-periodo"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Frazioni continue",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=03-frazioni"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Fattorizzazione e RSA",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=04-rsa"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Shor e richiami matematici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/5"
+   }
+  ],
+  "matrici-densita-e-canali": [
+   {
+    "opera": "quantica",
+    "titolo": "Matrici densità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=10-densita"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’ambiente e la decoerenza",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=04-ambiente"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Canali quantistici, ambiente e purificazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/10"
+   }
+  ],
+  "piattaforme-fisiche": [
+   {
+    "opera": "quantica",
+    "titolo": "La realizzazione fisica dei qubit",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=03-realizzazione"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’oscillatore armonico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=08-oscillatore"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Lo spin",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=10-spin"
+   }
+  ],
+  "correzione-degli-errori": [
+   {
+    "opera": "quantica",
+    "titolo": "La correzione degli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=7&lezione=04-sindrome"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Codici per errori arbitrari",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=7&lezione=05-codici"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Rumore e correzione degli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/8"
+   }
+  ],
+  "simulazione-quantistica": [
+   {
+    "opera": "quantica",
+    "titolo": "Operatori unitari ed esponenziale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=08-esponenziale"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’equazione di Schrödinger",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=04-schroedinger"
+   }
+  ],
+  "metodi-variazionali-vqe-e-qaoa": [
+   {
+    "opera": "modellandi",
+    "titolo": "A circuit for the logistic curve",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/10/"
+   }
+  ],
+  "apprendimento-automatico-quantistico": [
+   {
+    "opera": "modellandi",
+    "titolo": "A circuit for the logistic curve",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/10/"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Rappresentazione dei dati e algebra lineare",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/18"
+   }
+  ],
+  "teletrasporto-e-codifica-superdensa": [
+   {
+    "opera": "quantica",
+    "titolo": "Il teletrasporto quantistico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=7&lezione=03-teletrasporto"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La codifica superdensa",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=7&lezione=02-superdensa"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Protocolli e correzione degli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/7"
+   }
+  ],
+  "distribuzione-di-chiavi-bb84": [
+   {
+    "opera": "quantica",
+    "titolo": "La distribuzione quantistica delle chiavi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=7&lezione=01-bb84"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Protocolli e correzione degli errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/7"
+   }
+  ],
+  "crittografia-su-reticoli": [
+   {
+    "opera": "quantica",
+    "titolo": "I reticoli",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=8&lezione=02-reticoli"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Equazioni con errori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=8&lezione=03-equazioni"
+   }
+  ],
+  "standard-e-migrazione-post-quantum": [
+   {
+    "opera": "quantica",
+    "titolo": "Gli effetti del calcolo quantistico sulla crittografia",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=8&lezione=01-minaccia"
+   }
+  ],
+  "modelli-di-minaccia-e-rischio": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Che cosa significa che un sistema è sicuro",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=0&lezione=01-che-cosa-significa-sicuro"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "I principi di Saltzer e Schroeder",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=0&lezione=02-saltzer-e-schroeder"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Il rischio e i suoi limiti",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=0&lezione=03-il-rischio"
+   }
+  ],
+  "autenticazione-e-accessi": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Identità e autenticazione delle persone",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=01-autenticazione"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Liste di accesso e capacità",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=02-capacita"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La matrice degli accessi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=modelli&lezione=01-matrice-degli-accessi"
+   }
+  ],
+  "fattore-umano": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Identità e autenticazione delle persone",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=01-autenticazione"
+   }
+  ],
+  "cifrari-simmetrici": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Cifrari e indistinguibilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=01-indistinguibilita"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Kerckhoffs e la separazione fra metodo e chiave",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=01-kerckhoffs"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Shannon e il segreto",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=02-shannon"
+   }
+  ],
+  "hash-e-codici-di-autenticazione": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Funzioni di impronta",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=02-impronte"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Autenticazione dei messaggi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=03-autenticazione"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Password e impronte",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/05-password-e-impronte.md"
+   }
+  ],
+  "rsa-e-scambio-di-chiavi": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La chiave pubblica",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=04-chiave-pubblica"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Lo scambio di Diffie e Hellman",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=1&lezione=05-diffie-e-hellman"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Firme digitali",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=04-firme"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Fattorizzazione e RSA",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=5&lezione=04-rsa"
+   }
+  ],
+  "curve-ellittiche": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Lo scambio di chiavi e il logaritmo discreto",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=crittografia&lezione=05-logaritmo"
+   }
+  ],
+  "tls-e-certificati": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Il protocollo TLS 1.3",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=1&lezione=06-tls"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Certificati",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=4&lezione=03-certificati"
+   }
+  ],
+  "errori-di-memoria": [
+   {
+    "opera": "programmandi",
+    "titolo": "Oltre il confine di un array",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/02-oltre-il-confine.md"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Numeri che traboccano",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/03-numeri-che-traboccano.md"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Frame della pila, sicurezza della memoria e riuso del flusso di controllo",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/2.7"
+   }
+  ],
+  "sicurezza-dei-sistemi-operativi": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Processi, contenitori e macchine virtuali",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=03-isolamento"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Il monitor di riferimento nel sistema reale",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=2&lezione=04-controllo"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Multics e il rapporto Anderson",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=03-multics"
+   },
+   {
+    "opera": "sistemi",
+    "titolo": "Protezione, cifratura e audit",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/6.7"
+   }
+  ],
+  "sicurezza-web": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La stessa origine",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=5&lezione=01-origine"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Sessioni e richieste falsificate",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=5&lezione=02-sessioni"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Quando un dato diventa un comando",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=sicurezza/04-quando-un-dato-diventa-un-comando.md"
+   }
+  ],
+  "analisi-del-malware": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Il verme di Morris",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=05-morris"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Tracce di esecuzione e chiamate di sistema",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=01-tracce"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "La soglia del contagio",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/contagio/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Correre per restare fermi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/coevoluzione/"
+   }
+  ],
+  "reverse-engineering": [
+   {
+    "opera": "sistemi",
+    "titolo": "Procedure, flusso di controllo e analisi del codice macchina",
+    "indirizzo": "https://marzione00.github.io/Archittetura_PUB_/#/c/2.6"
+   },
+   {
+    "opera": "programmandi",
+    "titolo": "Dal testo all’esecuzione",
+    "indirizzo": "https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python&lezione=calcolatore/02-dal-testo-all-esecuzione.md"
+   }
+  ],
+  "attacchi-di-rete-e-firewall": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Filtri e reti private",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=4&lezione=02-filtri"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La negazione del servizio",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=4&lezione=04-negazione"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Nomi e instradamento",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=4&lezione=01-nomi"
+   }
+  ],
+  "rilevamento-delle-intrusioni": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Tracce di esecuzione e chiamate di sistema",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=01-tracce"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La frequenza di base",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=02-frequenza"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "La scelta della soglia",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=03-soglia"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Un’immunità costruita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/artificiale/"
+   }
+  ],
+  "risposta-agli-incidenti": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Il verme di Morris",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=origini&lezione=05-morris"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "La difesa che ferisce",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/autoimmunita/"
+   }
+  ],
+  "analisi-forense": [
+   {
+    "opera": "custodiendi",
+    "titolo": "L’attribuzione",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=7&lezione=02-attribuzione"
+   }
+  ],
+  "tracciamento-e-cookie": [
+   {
+    "opera": "custodiendi",
+    "titolo": "Tracciamento e consenso",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=5&lezione=03-tracciamento"
+   }
+  ],
+  "gdpr-anonimizzazione-e-nis2": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La riservatezza differenziale",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=5&lezione=04-riservatezza"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Tracciamento e consenso",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=5&lezione=03-tracciamento"
+   }
+  ],
+  "ia-per-il-rilevamento-e-attacchi-ai-modelli": [
+   {
+    "opera": "custodiendi",
+    "titolo": "La spiegazione delle decisioni",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=04-spiegazione"
+   },
+   {
+    "opera": "custodiendi",
+    "titolo": "Dati contaminati e validazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/lab.html?modulo=6&lezione=05-validazione"
+   }
+  ],
+  "math-c06": [
+   {
+    "opera": "cybernetica",
+    "titolo": "I limiti della crescita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/popolazioni/"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Initial values and first-order methods",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/"
+   }
+  ],
+  "math-c10": [
+   {
+    "opera": "inferendi",
+    "titolo": "Indizi, cause e probabilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/inferenza/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Probabilità, variabilità e simulazione",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M04"
+   }
+  ],
+  "math-p01": [
+   {
+    "opera": "fabulandi",
+    "titolo": "Piṅgala, Hemacandra e i numeri della poesia",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-metrica"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Il calcolo come problema matematico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=01-decisione"
+   }
+  ],
+  "math-p02": [
+   {
+    "opera": "quantica",
+    "titolo": "Spazi vettoriali e basi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=02-spazi-basi"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Applicazioni lineari e commutatori",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=05-applicazioni"
+   }
+  ],
+  "math-p03": [
+   {
+    "opera": "quantica",
+    "titolo": "I numeri complessi",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=01-complessi"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Complex numbers and iteration",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/01/"
+   }
+  ],
+  "math-p06": [
+   {
+    "opera": "quantica",
+    "titolo": "Gruppi e aritmetica modulare",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=11-gruppi"
+   },
+   {
+    "opera": "fabulandi",
+    "titolo": "La danza di Śiva e la simmetria di un cerchio",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-siva"
+   }
+  ],
+  "math-p07": [
+   {
+    "opera": "inferendi",
+    "titolo": "Informazione, sorpresa ed entropia",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/informazione/"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Probabilità ed entropia nella meccanica statistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=03-probabilita"
+   }
+  ],
+  "math-p08": [
+   {
+    "opera": "modellandi",
+    "titolo": "Euler’s method, error and stability",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Complex numbers and iteration",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/01/"
+   }
+  ],
+  "math-p09": [
+   {
+    "opera": "quantica",
+    "titolo": "Analisi di Fourier",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=algebra&lezione=04-fourier"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "Onde viaggianti e modi della corda vibrante",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=02-onde"
+   }
+  ],
+  "math-p12": [
+   {
+    "opera": "quantica",
+    "titolo": "L’oscillatore armonico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=08-oscillatore"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La buca e i livelli di energia",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=07-buca"
+   }
+  ],
+  "physics-01": [
+   {
+    "opera": "geostat",
+    "titolo": "Campionamento, stima e incertezza",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M05"
+   }
+  ],
+  "physics-16": [
+   {
+    "opera": "quantica",
+    "titolo": "Stato e hamiltoniana",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=01-stato"
+   },
+   {
+    "opera": "modellandi",
+    "titolo": "Riccati equations and oscillations",
+    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/"
+   }
+  ],
+  "physics-17": [
+   {
+    "opera": "quantica",
+    "titolo": "Onde viaggianti e modi della corda vibrante",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=02-onde"
+   }
+  ],
+  "physics-20": [
+   {
+    "opera": "quantica",
+    "titolo": "Probabilità ed entropia nella meccanica statistica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=03-probabilita"
+   }
+  ],
+  "physics-25": [
+   {
+    "opera": "quantica",
+    "titolo": "Quanti di luce e modelli atomici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=05-quanti"
+   }
+  ],
+  "physics-26": [
+   {
+    "opera": "quantica",
+    "titolo": "Propagazione della luce e campo elettromagnetico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=02-campo"
+   }
+  ],
+  "physics-27": [
+   {
+    "opera": "quantica",
+    "titolo": "Ottica e meccanica",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=03-ottica"
+   }
+  ],
+  "physics-28": [
+   {
+    "opera": "quantica",
+    "titolo": "Dai quanti all’ampiezza di probabilità",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=01-cammini"
+   }
+  ],
+  "physics-30": [
+   {
+    "opera": "quantica",
+    "titolo": "Il corpo nero e la costante di Planck",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=04-corpo-nero"
+   }
+  ],
+  "physics-35": [
+   {
+    "opera": "quantica",
+    "titolo": "Propagazione della luce e campo elettromagnetico",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=02-campo"
+   }
+  ],
+  "physics-37": [
+   {
+    "opera": "quantica",
+    "titolo": "Meccanica delle matrici e meccanica ondulatoria",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=06-matrici-onde"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "L’equazione di Schrödinger",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=04-schroedinger"
+   },
+   {
+    "opera": "quantica",
+    "titolo": "La buca e i livelli di energia",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=meccanica&lezione=07-buca"
+   }
+  ],
+  "physics-38": [
+   {
+    "opera": "geostat",
+    "titolo": "Datazione radiometrica",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M19"
+   }
+  ],
+  "physics-40": [
+   {
+    "opera": "fabulandi",
+    "titolo": "Il giorno di Brahmā e le cosmologie cicliche",
+    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-yuga"
+   }
+  ],
+  "chemistry-02": [
+   {
+    "opera": "geostat",
+    "titolo": "Datazione radiometrica",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M19"
+   }
+  ],
+  "chemistry-04": [
+   {
+    "opera": "quantica",
+    "titolo": "Quanti di luce e modelli atomici",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=fisica&lezione=05-quanti"
+   }
+  ],
+  "biology-01": [
+   {
+    "opera": "cybernetica",
+    "titolo": "Il gioco della vita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/vita/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "L’ordine senza selezione",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/ordine/"
+   }
+  ],
+  "biology-10": [
+   {
+    "opera": "cybernetica",
+    "titolo": "La vita in comune",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/simbiosi/"
+   }
+  ],
+  "biology-12": [
+   {
+    "opera": "inferendi",
+    "titolo": "Popolazioni che imparano",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/selezione/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "La vita in comune",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/simbiosi/"
+   }
+  ],
+  "biology-13": [
+   {
+    "opera": "cybernetica",
+    "titolo": "L’ordine senza selezione",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/ordine/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Correre per restare fermi",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/coevoluzione/"
+   },
+   {
+    "opera": "inferendi",
+    "titolo": "Popolazioni che imparano",
+    "indirizzo": "https://marzione00.github.io/Ars_Inferendi/selezione/"
+   }
+  ],
+  "biology-16": [
+   {
+    "opera": "geostat",
+    "titolo": "Cronologie e archivi sedimentari",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M13"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "Datazione radiometrica",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-M19"
+   }
+  ],
+  "biology-17": [
+   {
+    "opera": "cybernetica",
+    "titolo": "La vita in comune",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/simbiosi/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "I cicli della Terra",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/cicli/"
+   }
+  ],
+  "biology-21": [
+   {
+    "opera": "cybernetica",
+    "titolo": "I limiti della crescita",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/popolazioni/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "La soglia del contagio",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/contagio/"
+   }
+  ],
+  "biology-22": [
+   {
+    "opera": "cybernetica",
+    "titolo": "I cicli della Terra",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/cicli/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Laboratorio planetario",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/pianeta.html"
+   }
+  ],
+  "biology-23": [
+   {
+    "opera": "cybernetica",
+    "titolo": "Le soglie del clima",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/instabilita/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "I cicli della Terra",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/cicli/"
+   },
+   {
+    "opera": "geostat",
+    "titolo": "CO₂: tendenza e calendario stagionale",
+    "indirizzo": "https://marzione00.github.io/Lab_Geo/#lezione-P05"
+   }
+  ],
+  "biology-25": [
+   {
+    "opera": "cybernetica",
+    "titolo": "Il mondo delle margherite",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/daisyworld/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Le definizioni di Gaia",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/gaia/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Regolatori a confronto",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/regolatori/"
+   },
+   {
+    "opera": "cybernetica",
+    "titolo": "Laboratorio planetario",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/pianeta.html"
+   }
+  ],
+  "biology-33": [
+   {
+    "opera": "cybernetica",
+    "titolo": "Le definizioni di Gaia",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/gaia/"
+   }
+  ]
+ }
+}

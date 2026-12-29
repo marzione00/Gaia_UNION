@@ -1,3 +1,13 @@
+# 3.23.0: i rimandi alle Artes
+
+- GAIA conosce le altre opere dell'autore. Ogni stazione dell'informatica, dei dati, del quantum e della cybersecurity, trentadue delle quaranta di matematica e trentasei unità della prima galassia indicano la pagina da cui l'argomento continua: 341 rimandi a 228 pagine di dieci siti, nella lingua di chi legge.
+- Il riquadro «Continua nelle Artes» sta alla fine di ogni lezione e di ogni capitolo collegato, e nel pannello della stazione. Un'opera scritta in una lingua sola lo dichiara.
+- Le stazioni in allestimento, comprese le venti di Vallarcana, si aprono anche dal pannello e dicono dove studiare nel frattempo.
+- In fondo a «Elenco e laboratori» ci sono tutte le opere, ciascuna con la sua descrizione. La pagina delle fonti le nomina.
+- I collegamenti delle lezioni ad Ars Programmandi aprono il laboratorio del linguaggio usato, e dall'edizione inglese portano alle pagine inglesi. Prima portavano tutti all'ingresso italiano.
+- La prima lezione su Qiskit indicava Ars Programmandi per provare i circuiti, che lì non si possono eseguire. Ora indica il laboratorio di Ars Computandi Quantica.
+- Gli indirizzi nascono da un indice delle pagine letto nei repository delle opere, e un programma li apre tutti in un browser e controlla che compaia la lezione annunciata.
+
 # 3.22.0: applicazioni quantistiche
 
 - Quantumbra completa il suo quinto settore, «Applicazioni»: tre stazioni nuove, su simulazione quantistica, metodi variazionali e apprendimento automatico quantistico. Sono dodici lezioni in italiano e in inglese, con 60 esercizi svolti a passi e 36 domande che spiegano ogni risposta.

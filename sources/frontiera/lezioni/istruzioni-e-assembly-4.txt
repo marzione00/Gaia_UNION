@@ -274,6 +274,6 @@ Perché un programma non scrive a video da solo, con una serie di `mov`?
 **Prima di questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
 @ **Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 **Dopo questa lezione**: [Principio di località](unit:memoria-e-cache-1). Per provare altri programmi: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
-@ **After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+@ **After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=assembly).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitoli 4 e 5; H. Warren, *Hacker's Delight*.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapters 4 and 5; H. Warren, *Hacker's Delight*.

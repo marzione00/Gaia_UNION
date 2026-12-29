@@ -255,6 +255,6 @@ Che cosa fa `lea rax, [rbx + 4*rcx]`?
 **Prima di questa lezione**: [Macchine a stati finiti](unit:logica-digitale-4), [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2).
 @ **Before this lesson**: [Finite-state machines](unit:logica-digitale-4), [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
 **Dopo questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2). Per scrivere programmi più lunghi c'è il laboratorio di assembly di [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
-@ **After this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2). To write longer programs there is the assembly laboratory of [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+@ **After this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2). To write longer programs there is the assembly laboratory of [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=assembly).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3.

@@ -28,11 +28,11 @@ Chiedono Python 3 e Playwright (`python3 -m pip install playwright`, poi `python
 | `inglese` | L'edizione inglese: viste, avvisi, cambio di lingua |
 | `console` | Una prova scritta, svolta, consegnata e corretta; il risultato in PDF |
 | `atlas` | La mappa della galassia, la ricerca, le schede, il tocco, ciò che resta dopo una ricarica |
-| `frontiera` | Galassie, laboratori e tutte le lezioni, nelle due lingue |
+| `frontiera` | Galassie, laboratori, rimandi alle altre opere e tutte le lezioni, nelle due lingue |
 
 Le attese si scrivono con `attendi()` di `tools/collaudo/comune.py`: `wait_for_function` di Playwright valuta testo dentro la pagina, e la politica di sicurezza lo ferma.
 
-A parte, `tools/collaudo/webkit.py` prova il motore di Safari con WebKitGTK e `tools/collaudo/libro.py` apre tutti i capitoli.
+A parte, `tools/artes/apri.py` apre ogni indirizzo dei rimandi alle Artes, `tools/collaudo/webkit.py` prova il motore di Safari con WebKitGTK e `tools/collaudo/libro.py` apre tutti i capitoli.
 
 ## Il confronto fra due versioni
 

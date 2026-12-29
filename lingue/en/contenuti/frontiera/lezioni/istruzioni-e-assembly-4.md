@@ -239,6 +239,6 @@ Why does a program not write on the screen by itself, with a series of `mov`?
 
 **Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 
-**After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+**After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=assembly).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapters 4 and 5; H. Warren, *Hacker's Delight*.

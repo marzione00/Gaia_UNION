@@ -322,6 +322,6 @@ L'analizzatore dell'esempio legge `12.5.3`. Come lo divide?
 
 **Altrove nell'ammasso**: gli alberi delle espressioni, che cominciano dove finisce l'analisi lessicale, sono in [Strutture e linguaggi ricorsivi](unit:ricorsione-4).
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python).
 
 **Per approfondire**: D. Knuth, J. Morris e V. Pratt, *Fast Pattern Matching in Strings* (1977); A. Aho, M. Lam, R. Sethi e J. Ullman, *Compilatori: principi, tecniche e strumenti*, il capitolo sull'analisi lessicale.

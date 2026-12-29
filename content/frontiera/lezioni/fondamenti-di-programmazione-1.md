@@ -248,6 +248,6 @@ Un programma trova il massimo di una lista. Quale prova dice di più, dopo avern
 
 **Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), per chi vuole sapere che cosa c'è sotto.
 
-**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python).
 
 **Per approfondire**: C. Böhm e G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, primi capitoli.

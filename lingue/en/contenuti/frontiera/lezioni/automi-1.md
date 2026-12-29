@@ -298,6 +298,6 @@ The parity automaton reads $0000$. What is the answer?
 
 **After this lesson**: [Formal definition and nondeterminism](unit:automi-2), with the complete definition and the automata that explore several roads at once.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, the first chapter.

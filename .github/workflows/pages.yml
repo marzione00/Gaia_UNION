@@ -41,7 +41,7 @@ jobs:
         include:
           - share: site
             suites: atlas leggera inglese frontiera
-            parts: sito,ammasso
+            parts: artes,sito,ammasso
           - share: labs-1
             suites: frontiera
             parts: giri

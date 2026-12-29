@@ -1,0 +1,2094 @@
+{
+ "programmandi": {
+  "repo": "Ars_Programmandi",
+  "letto": "2c21278 2026-12-26",
+  "pagine": {
+   "arm/01-registri": [
+    "Registri e istruzioni",
+    "lab.html?linguaggio=arm&lezione=01-registri.md",
+    "Registers and instructions",
+    "en/lab.html?language=arm&lesson=01-registri.md"
+   ],
+   "arm/02-memoria": [
+    "Dati e memoria",
+    "lab.html?linguaggio=arm&lezione=02-memoria.md",
+    "Data and memory",
+    "en/lab.html?language=arm&lesson=02-memoria.md"
+   ],
+   "arm/03-aritmetica": [
+    "Aritmetica e flag",
+    "lab.html?linguaggio=arm&lezione=03-aritmetica.md",
+    "Arithmetic and flags",
+    "en/lab.html?language=arm&lesson=03-aritmetica.md"
+   ],
+   "arm/04-salti": [
+    "Confronti e salti",
+    "lab.html?linguaggio=arm&lezione=04-salti.md",
+    "Comparisons and jumps",
+    "en/lab.html?language=arm&lesson=04-salti.md"
+   ],
+   "arm/05-cicli-e-array": [
+    "Cicli e array",
+    "lab.html?linguaggio=arm&lezione=05-cicli-e-array.md",
+    "Loops and arrays",
+    "en/lab.html?language=arm&lesson=05-cicli-e-array.md"
+   ],
+   "arm/06-funzioni-e-stack": [
+    "Funzioni e stack",
+    "lab.html?linguaggio=arm&lezione=06-funzioni-e-stack.md",
+    "Functions and stack",
+    "en/lab.html?language=arm&lesson=06-funzioni-e-stack.md"
+   ],
+   "arm/07-ingresso-e-uscita": [
+    "Ingresso e uscita",
+    "lab.html?linguaggio=arm&lezione=07-ingresso-e-uscita.md",
+    "Input and output",
+    "en/lab.html?language=arm&lesson=07-ingresso-e-uscita.md"
+   ],
+   "arm/08-bit": [
+    "Bit e maschere",
+    "lab.html?linguaggio=arm&lezione=08-bit.md",
+    "Bits and masks",
+    "en/lab.html?language=arm&lesson=08-bit.md"
+   ],
+   "assembly/01-registri": [
+    "Registri e istruzioni",
+    "lab.html?linguaggio=assembly&lezione=01-registri.md",
+    "Registers and instructions",
+    "en/lab.html?language=assembly&lesson=01-registri.md"
+   ],
+   "assembly/02-memoria": [
+    "Dati e memoria",
+    "lab.html?linguaggio=assembly&lezione=02-memoria.md",
+    "Data and memory",
+    "en/lab.html?language=assembly&lesson=02-memoria.md"
+   ],
+   "assembly/03-aritmetica": [
+    "Aritmetica e flag",
+    "lab.html?linguaggio=assembly&lezione=03-aritmetica.md",
+    "Arithmetic and flags",
+    "en/lab.html?language=assembly&lesson=03-aritmetica.md"
+   ],
+   "assembly/04-salti": [
+    "Confronti e salti",
+    "lab.html?linguaggio=assembly&lezione=04-salti.md",
+    "Comparisons and jumps",
+    "en/lab.html?language=assembly&lesson=04-salti.md"
+   ],
+   "assembly/05-cicli-e-array": [
+    "Cicli e array",
+    "lab.html?linguaggio=assembly&lezione=05-cicli-e-array.md",
+    "Loops and arrays",
+    "en/lab.html?language=assembly&lesson=05-cicli-e-array.md"
+   ],
+   "assembly/06-funzioni-e-stack": [
+    "Funzioni e stack",
+    "lab.html?linguaggio=assembly&lezione=06-funzioni-e-stack.md",
+    "Functions and stack",
+    "en/lab.html?language=assembly&lesson=06-funzioni-e-stack.md"
+   ],
+   "assembly/07-ingresso-e-uscita": [
+    "Ingresso e uscita",
+    "lab.html?linguaggio=assembly&lezione=07-ingresso-e-uscita.md",
+    "Input and output",
+    "en/lab.html?language=assembly&lesson=07-ingresso-e-uscita.md"
+   ],
+   "assembly/08-bit": [
+    "Bit e maschere",
+    "lab.html?linguaggio=assembly&lezione=08-bit.md",
+    "Bits and masks",
+    "en/lab.html?language=assembly&lesson=08-bit.md"
+   ],
+   "calcolatore/01-macchina": [
+    "Le parti e il ciclo",
+    "lab.html?linguaggio=python&lezione=calcolatore/01-macchina.md",
+    "The parts and the cycle",
+    "en/lab.html?language=python&lesson=calcolatore/01-macchina.md"
+   ],
+   "calcolatore/02-dal-testo-all-esecuzione": [
+    "Dal testo all’esecuzione",
+    "lab.html?linguaggio=python&lezione=calcolatore/02-dal-testo-all-esecuzione.md",
+    "From text to execution",
+    "en/lab.html?language=python&lesson=calcolatore/02-dal-testo-all-esecuzione.md"
+   ],
+   "calcolatore/03-numeri-e-testi": [
+    "Numeri e testi in bit",
+    "lab.html?linguaggio=python&lezione=calcolatore/03-numeri-e-testi.md",
+    "Numbers and texts in bits",
+    "en/lab.html?language=python&lesson=calcolatore/03-numeri-e-testi.md"
+   ],
+   "calcolatore/04-memoria": [
+    "La memoria di un programma",
+    "lab.html?linguaggio=python&lezione=calcolatore/04-memoria.md",
+    "The memory of a program",
+    "en/lab.html?language=python&lesson=calcolatore/04-memoria.md"
+   ],
+   "calcolatore/05-livelli-della-memoria": [
+    "I livelli della memoria",
+    "lab.html?linguaggio=python&lezione=calcolatore/05-livelli-della-memoria.md",
+    "The levels of memory",
+    "en/lab.html?language=python&lesson=calcolatore/05-livelli-della-memoria.md"
+   ],
+   "calcolatore/06-sistema-operativo": [
+    "Il sistema operativo",
+    "lab.html?linguaggio=python&lezione=calcolatore/06-sistema-operativo.md",
+    "The operating system",
+    "en/lab.html?language=python&lesson=calcolatore/06-sistema-operativo.md"
+   ],
+   "calcolatore/07-costo": [
+    "Il costo di un programma",
+    "lab.html?linguaggio=python&lezione=calcolatore/07-costo.md",
+    "The cost of a program",
+    "en/lab.html?language=python&lesson=calcolatore/07-costo.md"
+   ],
+   "calcolatore/08-porte-logiche": [
+    "Dalle porte logiche alla ALU",
+    "lab.html?linguaggio=python&lezione=calcolatore/08-porte-logiche.md",
+    "From logic gates to the ALU",
+    "en/lab.html?language=python&lesson=calcolatore/08-porte-logiche.md"
+   ],
+   "calcolatore/09-molte-istruzioni-insieme": [
+    "Molte istruzioni insieme",
+    "lab.html?linguaggio=python&lezione=calcolatore/09-molte-istruzioni-insieme.md",
+    "Many instructions together",
+    "en/lab.html?language=python&lesson=calcolatore/09-molte-istruzioni-insieme.md"
+   ],
+   "calcolatore/10-processi-e-memoria-virtuale": [
+    "Processi e memoria virtuale",
+    "lab.html?linguaggio=python&lezione=calcolatore/10-processi-e-memoria-virtuale.md",
+    "Processes and virtual memory",
+    "en/lab.html?language=python&lesson=calcolatore/10-processi-e-memoria-virtuale.md"
+   ],
+   "calcolatore/11-piu-lavori-insieme": [
+    "Più lavori insieme",
+    "lab.html?linguaggio=python&lezione=calcolatore/11-piu-lavori-insieme.md",
+    "Several jobs together",
+    "en/lab.html?language=python&lesson=calcolatore/11-piu-lavori-insieme.md"
+   ],
+   "calcolatore/12-dischi-e-file": [
+    "Dischi e file system",
+    "lab.html?linguaggio=python&lezione=calcolatore/12-dischi-e-file.md",
+    "Disks and file systems",
+    "en/lab.html?language=python&lesson=calcolatore/12-dischi-e-file.md"
+   ],
+   "calcolatore/13-dall-accensione-al-programma": [
+    "Dall’accensione al programma",
+    "lab.html?linguaggio=python&lezione=calcolatore/13-dall-accensione-al-programma.md",
+    "From power-on to the program",
+    "en/lab.html?language=python&lesson=calcolatore/13-dall-accensione-al-programma.md"
+   ],
+   "calcolatore/14-dal-sorgente-all-eseguibile": [
+    "Dal sorgente all’eseguibile",
+    "lab.html?linguaggio=python&lezione=calcolatore/14-dal-sorgente-all-eseguibile.md",
+    "From source to executable",
+    "en/lab.html?language=python&lesson=calcolatore/14-dal-sorgente-all-eseguibile.md"
+   ],
+   "calcolatore/15-due-famiglie-di-processori": [
+    "Due famiglie di processori",
+    "lab.html?linguaggio=python&lezione=calcolatore/15-due-famiglie-di-processori.md",
+    "Two families of processors",
+    "en/lab.html?language=python&lesson=calcolatore/15-due-famiglie-di-processori.md"
+   ],
+   "calcolatore/16-un-messaggio-in-rete": [
+    "Un messaggio in rete",
+    "lab.html?linguaggio=python&lezione=calcolatore/16-un-messaggio-in-rete.md",
+    "A message on the network",
+    "en/lab.html?language=python&lesson=calcolatore/16-un-messaggio-in-rete.md"
+   ],
+   "calcolatore/17-la-scheda-madre": [
+    "La scheda madre e le sue strade",
+    "lab.html?linguaggio=python&lezione=calcolatore/17-la-scheda-madre.md",
+    "The motherboard and its roads",
+    "en/lab.html?language=python&lesson=calcolatore/17-la-scheda-madre.md"
+   ],
+   "calcolatore/18-dentro-la-ram": [
+    "Dentro la RAM",
+    "lab.html?linguaggio=python&lezione=calcolatore/18-dentro-la-ram.md",
+    "Inside RAM",
+    "en/lab.html?language=python&lesson=calcolatore/18-dentro-la-ram.md"
+   ],
+   "calcolatore/19-dentro-un-disco": [
+    "Dentro un disco",
+    "lab.html?linguaggio=python&lezione=calcolatore/19-dentro-un-disco.md",
+    "Inside a disk",
+    "en/lab.html?language=python&lesson=calcolatore/19-dentro-un-disco.md"
+   ],
+   "calcolatore/20-dai-numeri-ai-punti": [
+    "Dai numeri ai punti dello schermo",
+    "lab.html?linguaggio=python&lezione=calcolatore/20-dai-numeri-ai-punti.md",
+    "From numbers to the points on the screen",
+    "en/lab.html?language=python&lesson=calcolatore/20-dai-numeri-ai-punti.md"
+   ],
+   "calcolatore/21-corrente-e-calore": [
+    "Corrente e calore",
+    "lab.html?linguaggio=python&lezione=calcolatore/21-corrente-e-calore.md",
+    "Power and heat",
+    "en/lab.html?language=python&lesson=calcolatore/21-corrente-e-calore.md"
+   ],
+   "cpp/01-struttura": [
+    "Struttura di un programma",
+    "lab.html?linguaggio=cpp&lezione=01-struttura.md",
+    "Structure of a program",
+    "en/lab.html?language=cpp&lesson=01-struttura.md"
+   ],
+   "cpp/02-tipi-e-ingresso": [
+    "Tipi e ingresso",
+    "lab.html?linguaggio=cpp&lezione=02-tipi-e-ingresso.md",
+    "Types and input",
+    "en/lab.html?language=cpp&lesson=02-tipi-e-ingresso.md"
+   ],
+   "cpp/03-decisioni": [
+    "Prendere decisioni",
+    "lab.html?linguaggio=cpp&lezione=03-decisioni.md",
+    "Making decisions",
+    "en/lab.html?language=cpp&lesson=03-decisioni.md"
+   ],
+   "cpp/04-cicli": [
+    "Ripetere",
+    "lab.html?linguaggio=cpp&lezione=04-cicli.md",
+    "Repeating",
+    "en/lab.html?language=cpp&lesson=04-cicli.md"
+   ],
+   "cpp/05-vettori-e-stringhe": [
+    "Vettori e stringhe",
+    "lab.html?linguaggio=cpp&lezione=05-vettori-e-stringhe.md",
+    "Vectors and strings",
+    "en/lab.html?language=cpp&lesson=05-vettori-e-stringhe.md"
+   ],
+   "cpp/06-funzioni": [
+    "Funzioni e riferimenti",
+    "lab.html?linguaggio=cpp&lezione=06-funzioni.md",
+    "Functions and references",
+    "en/lab.html?language=cpp&lesson=06-funzioni.md"
+   ],
+   "cpp/07-puntatori": [
+    "Puntatori e memoria",
+    "lab.html?linguaggio=cpp&lezione=07-puntatori.md",
+    "Pointers and memory",
+    "en/lab.html?language=cpp&lesson=07-puntatori.md"
+   ],
+   "cpp/08-classi": [
+    "Strutture e classi",
+    "lab.html?linguaggio=cpp&lezione=08-classi.md",
+    "Structures and classes",
+    "en/lab.html?language=cpp&lesson=08-classi.md"
+   ],
+   "cpp/09-libreria-standard": [
+    "Libreria standard",
+    "lab.html?linguaggio=cpp&lezione=09-libreria-standard.md",
+    "Standard library",
+    "en/lab.html?language=cpp&lesson=09-libreria-standard.md"
+   ],
+   "java/01-struttura": [
+    "Struttura di un programma",
+    "lab.html?linguaggio=java&lezione=01-struttura.md",
+    "Structure of a program",
+    "en/lab.html?language=java&lesson=01-struttura.md"
+   ],
+   "java/02-tipi-e-ingresso": [
+    "Tipi e ingresso",
+    "lab.html?linguaggio=java&lezione=02-tipi-e-ingresso.md",
+    "Types and input",
+    "en/lab.html?language=java&lesson=02-tipi-e-ingresso.md"
+   ],
+   "java/03-decisioni": [
+    "Prendere decisioni",
+    "lab.html?linguaggio=java&lezione=03-decisioni.md",
+    "Making decisions",
+    "en/lab.html?language=java&lesson=03-decisioni.md"
+   ],
+   "java/04-cicli": [
+    "Ripetere",
+    "lab.html?linguaggio=java&lezione=04-cicli.md",
+    "Repeating",
+    "en/lab.html?language=java&lesson=04-cicli.md"
+   ],
+   "java/05-array-e-liste": [
+    "Array e liste",
+    "lab.html?linguaggio=java&lezione=05-array-e-liste.md",
+    "Arrays and lists",
+    "en/lab.html?language=java&lesson=05-array-e-liste.md"
+   ],
+   "java/06-metodi": [
+    "Metodi",
+    "lab.html?linguaggio=java&lezione=06-metodi.md",
+    "Methods",
+    "en/lab.html?language=java&lesson=06-metodi.md"
+   ],
+   "java/07-classi": [
+    "Classi e oggetti",
+    "lab.html?linguaggio=java&lezione=07-classi.md",
+    "Classes and objects",
+    "en/lab.html?language=java&lesson=07-classi.md"
+   ],
+   "java/08-interfacce": [
+    "Interfacce e polimorfismo",
+    "lab.html?linguaggio=java&lezione=08-interfacce.md",
+    "Interfaces and polymorphism",
+    "en/lab.html?language=java&lesson=08-interfacce.md"
+   ],
+   "java/09-raccolte-ed-eccezioni": [
+    "Raccolte ed eccezioni",
+    "lab.html?linguaggio=java&lezione=09-raccolte-ed-eccezioni.md",
+    "Collections and exceptions",
+    "en/lab.html?language=java&lesson=09-raccolte-ed-eccezioni.md"
+   ],
+   "python/01-primi-passi": [
+    "Primi passi",
+    "lab.html?linguaggio=python&lezione=01-primi-passi.md",
+    "First steps",
+    "en/lab.html?language=python&lesson=01-primi-passi.md"
+   ],
+   "python/02-variabili": [
+    "Variabili e valori",
+    "lab.html?linguaggio=python&lezione=02-variabili.md",
+    "Variables and values",
+    "en/lab.html?language=python&lesson=02-variabili.md"
+   ],
+   "python/03-decisioni": [
+    "Prendere decisioni",
+    "lab.html?linguaggio=python&lezione=03-decisioni.md",
+    "Making decisions",
+    "en/lab.html?language=python&lesson=03-decisioni.md"
+   ],
+   "python/04-cicli": [
+    "Ripetere",
+    "lab.html?linguaggio=python&lezione=04-cicli.md",
+    "Repeating",
+    "en/lab.html?language=python&lesson=04-cicli.md"
+   ],
+   "python/05-liste": [
+    "Liste",
+    "lab.html?linguaggio=python&lezione=05-liste.md",
+    "Lists",
+    "en/lab.html?language=python&lesson=05-liste.md"
+   ],
+   "python/06-funzioni": [
+    "Funzioni",
+    "lab.html?linguaggio=python&lezione=06-funzioni.md",
+    "Functions",
+    "en/lab.html?language=python&lesson=06-funzioni.md"
+   ],
+   "python/07-testi-e-dizionari": [
+    "Testi e dizionari",
+    "lab.html?linguaggio=python&lezione=07-testi-e-dizionari.md",
+    "Texts and dictionaries",
+    "en/lab.html?language=python&lesson=07-testi-e-dizionari.md"
+   ],
+   "python/08-file-ed-errori": [
+    "File ed errori",
+    "lab.html?linguaggio=python&lezione=08-file-ed-errori.md",
+    "Files and errors",
+    "en/lab.html?language=python&lesson=08-file-ed-errori.md"
+   ],
+   "python/09-numpy": [
+    "Calcolo con NumPy",
+    "lab.html?linguaggio=python&lezione=09-numpy.md",
+    "Computing with NumPy",
+    "en/lab.html?language=python&lesson=09-numpy.md"
+   ],
+   "r/01-primi-passi": [
+    "Primi passi",
+    "lab.html?linguaggio=r&lezione=01-primi-passi.md",
+    "First steps",
+    "en/lab.html?language=r&lesson=01-primi-passi.md"
+   ],
+   "r/02-nomi-e-valori": [
+    "Nomi e valori",
+    "lab.html?linguaggio=r&lezione=02-nomi-e-valori.md",
+    "Names and values",
+    "en/lab.html?language=r&lesson=02-nomi-e-valori.md"
+   ],
+   "r/03-vettori": [
+    "Vettori",
+    "lab.html?linguaggio=r&lezione=03-vettori.md",
+    "Vectors",
+    "en/lab.html?language=r&lesson=03-vettori.md"
+   ],
+   "r/04-decisioni": [
+    "Prendere decisioni",
+    "lab.html?linguaggio=r&lezione=04-decisioni.md",
+    "Making decisions",
+    "en/lab.html?language=r&lesson=04-decisioni.md"
+   ],
+   "r/05-cicli": [
+    "Ripetere",
+    "lab.html?linguaggio=r&lezione=05-cicli.md",
+    "Repeating",
+    "en/lab.html?language=r&lesson=05-cicli.md"
+   ],
+   "r/06-funzioni": [
+    "Funzioni",
+    "lab.html?linguaggio=r&lezione=06-funzioni.md",
+    "Functions",
+    "en/lab.html?language=r&lesson=06-funzioni.md"
+   ],
+   "r/07-tabelle": [
+    "Tabelle",
+    "lab.html?linguaggio=r&lezione=07-tabelle.md",
+    "Tables",
+    "en/lab.html?language=r&lesson=07-tabelle.md"
+   ],
+   "r/08-testi-e-liste": [
+    "Testi, liste e categorie",
+    "lab.html?linguaggio=r&lezione=08-testi-e-liste.md",
+    "Texts, lists and categories",
+    "en/lab.html?language=r&lesson=08-testi-e-liste.md"
+   ],
+   "r/09-file-e-dati-mancanti": [
+    "File e dati mancanti",
+    "lab.html?linguaggio=r&lezione=09-file-e-dati-mancanti.md",
+    "Files and missing data",
+    "en/lab.html?language=r&lesson=09-file-e-dati-mancanti.md"
+   ],
+   "r/10-grafici-e-modelli": [
+    "Grafici e modelli",
+    "lab.html?linguaggio=r&lezione=10-grafici-e-modelli.md",
+    "Plots and models",
+    "en/lab.html?language=r&lesson=10-grafici-e-modelli.md"
+   ],
+   "sicurezza/01-di-chi-ci-si-fida": [
+    "Di chi ci si fida",
+    "lab.html?linguaggio=python&lezione=sicurezza/01-di-chi-ci-si-fida.md",
+    "Whom to trust",
+    "en/lab.html?language=python&lesson=sicurezza/01-di-chi-ci-si-fida.md"
+   ],
+   "sicurezza/02-oltre-il-confine": [
+    "Oltre il confine di un array",
+    "lab.html?linguaggio=python&lezione=sicurezza/02-oltre-il-confine.md",
+    "Beyond the boundary of an array",
+    "en/lab.html?language=python&lesson=sicurezza/02-oltre-il-confine.md"
+   ],
+   "sicurezza/03-numeri-che-traboccano": [
+    "Numeri che traboccano",
+    "lab.html?linguaggio=python&lezione=sicurezza/03-numeri-che-traboccano.md",
+    "Numbers that overflow",
+    "en/lab.html?language=python&lesson=sicurezza/03-numeri-che-traboccano.md"
+   ],
+   "sicurezza/04-quando-un-dato-diventa-un-comando": [
+    "Quando un dato diventa un comando",
+    "lab.html?linguaggio=python&lezione=sicurezza/04-quando-un-dato-diventa-un-comando.md",
+    "When a piece of data becomes a command",
+    "en/lab.html?language=python&lesson=sicurezza/04-quando-un-dato-diventa-un-comando.md"
+   ],
+   "sicurezza/05-password-e-impronte": [
+    "Password e impronte",
+    "lab.html?linguaggio=python&lezione=sicurezza/05-password-e-impronte.md",
+    "Passwords and fingerprints",
+    "en/lab.html?language=python&lesson=sicurezza/05-password-e-impronte.md"
+   ],
+   "sicurezza/06-caso-e-cifratura": [
+    "Il caso e la cifratura",
+    "lab.html?linguaggio=python&lezione=sicurezza/06-caso-e-cifratura.md",
+    "Chance and encryption",
+    "en/lab.html?language=python&lesson=sicurezza/06-caso-e-cifratura.md"
+   ],
+   "sicurezza/07-fra-il-controllo-e-l-uso": [
+    "Fra il controllo e l’uso",
+    "lab.html?linguaggio=python&lezione=sicurezza/07-fra-il-controllo-e-l-uso.md",
+    "Between the check and the use",
+    "en/lab.html?language=python&lesson=sicurezza/07-fra-il-controllo-e-l-uso.md"
+   ],
+   "sicurezza/08-quando-qualcosa-va-storto": [
+    "Quando qualcosa va storto",
+    "lab.html?linguaggio=python&lezione=sicurezza/08-quando-qualcosa-va-storto.md",
+    "When something goes wrong",
+    "en/lab.html?language=python&lesson=sicurezza/08-quando-qualcosa-va-storto.md"
+   ]
+  }
+ },
+ "quantica": {
+  "repo": "Ars_Computandi_Quantica",
+  "letto": "54926b3 2026-12-29",
+  "pagine": {
+   "0/01-decisione": [
+    "Il calcolo come problema matematico",
+    "lab.html?modulo=0&lezione=01-decisione",
+    "Computation as a mathematical problem",
+    "en/lab.html?module=0&lesson=01-decisione"
+   ],
+   "0/02-automi": [
+    "Automi, linguaggi e modelli di calcolo",
+    "lab.html?modulo=0&lezione=02-automi",
+    "Automata, languages and models of computation",
+    "en/lab.html?module=0&lesson=02-automi"
+   ],
+   "0/03-circuiti": [
+    "Circuiti booleani, energia e reversibilità",
+    "lab.html?modulo=0&lezione=03-circuiti",
+    "Boolean circuits, energy and reversibility",
+    "en/lab.html?module=0&lesson=03-circuiti"
+   ],
+   "0/04-complessita": [
+    "La complessità del calcolo",
+    "lab.html?modulo=0&lezione=04-complessita",
+    "The complexity of computation",
+    "en/lab.html?module=0&lesson=04-complessita"
+   ],
+   "0/05-informazione": [
+    "Informazione e segretezza",
+    "lab.html?modulo=0&lezione=05-informazione",
+    "Information and secrecy",
+    "en/lab.html?module=0&lesson=05-informazione"
+   ],
+   "1/01-cammini": [
+    "Dai quanti all’ampiezza di probabilità",
+    "lab.html?modulo=1&lezione=01-cammini",
+    "From quanta to probability amplitudes",
+    "en/lab.html?module=1&lesson=01-cammini"
+   ],
+   "1/02-qubit": [
+    "Il qubit e la sfera di Bloch",
+    "lab.html?modulo=1&lezione=02-qubit",
+    "The qubit and the Bloch sphere",
+    "en/lab.html?module=1&lesson=02-qubit"
+   ],
+   "1/03-realizzazione": [
+    "La realizzazione fisica dei qubit",
+    "lab.html?modulo=1&lezione=03-realizzazione",
+    "The physical realisation of qubits",
+    "en/lab.html?module=1&lesson=03-realizzazione"
+   ],
+   "1/04-ambiente": [
+    "L’ambiente e la decoerenza",
+    "lab.html?modulo=1&lezione=04-ambiente",
+    "The environment and decoherence",
+    "en/lab.html?module=1&lesson=04-ambiente"
+   ],
+   "2/01-vettori": [
+    "Vettori di stato e basi di misura",
+    "lab.html?modulo=2&lezione=01-vettori",
+    "States and vectors",
+    "en/lab.html?module=2&lesson=01-vettori"
+   ],
+   "2/02-porte": [
+    "Operatori unitari",
+    "lab.html?modulo=2&lezione=02-porte",
+    "Unitary operators",
+    "en/lab.html?module=2&lesson=02-porte"
+   ],
+   "2/03-osservabili": [
+    "Autovalori e osservabili",
+    "lab.html?modulo=2&lezione=03-osservabili",
+    "Eigenvalues and observables",
+    "en/lab.html?module=2&lesson=03-osservabili"
+   ],
+   "2/04-misura": [
+    "Misure e valori medi",
+    "lab.html?modulo=2&lezione=04-misura",
+    "Measurements and expected values",
+    "en/lab.html?module=2&lesson=04-misura"
+   ],
+   "2/05-tensore": [
+    "Prodotto tensoriale ed entanglement",
+    "lab.html?modulo=2&lezione=05-tensore",
+    "Tensor product and entanglement",
+    "en/lab.html?module=2&lesson=05-tensore"
+   ],
+   "3/01-leggere": [
+    "Il modello a circuiti",
+    "lab.html?modulo=3&lezione=01-leggere",
+    "The circuit model",
+    "en/lab.html?module=3&lesson=01-leggere"
+   ],
+   "3/02-reversibile": [
+    "Il calcolo reversibile nei circuiti quantistici",
+    "lab.html?modulo=3&lezione=02-reversibile",
+    "Reversible computation in quantum circuits",
+    "en/lab.html?module=3&lesson=02-reversibile"
+   ],
+   "3/03-deutsch": [
+    "Gli algoritmi di Deutsch e di Deutsch–Jozsa",
+    "lab.html?modulo=3&lezione=03-deutsch",
+    "The algorithms of Deutsch and of Deutsch–Jozsa",
+    "en/lab.html?module=3&lesson=03-deutsch"
+   ],
+   "4/01-oracoli": [
+    "Oracoli, interrogazioni e complessità",
+    "lab.html?modulo=4&lezione=01-oracoli",
+    "Oracles, queries and complexity",
+    "en/lab.html?module=4&lesson=01-oracoli"
+   ],
+   "4/02-bernstein": [
+    "L’algoritmo di Bernstein–Vazirani",
+    "lab.html?modulo=4&lezione=02-bernstein",
+    "The Bernstein–Vazirani algorithm",
+    "en/lab.html?module=4&lesson=02-bernstein"
+   ],
+   "4/03-simon": [
+    "L’algoritmo di Simon",
+    "lab.html?modulo=4&lezione=03-simon",
+    "Simon’s algorithm",
+    "en/lab.html?module=4&lesson=03-simon"
+   ],
+   "5/01-fourier": [
+    "La trasformata di Fourier quantistica",
+    "lab.html?modulo=5&lezione=01-fourier",
+    "The quantum Fourier transform",
+    "en/lab.html?module=5&lesson=01-fourier"
+   ],
+   "5/02-periodo": [
+    "La ricerca del periodo",
+    "lab.html?modulo=5&lezione=02-periodo",
+    "Finding the period",
+    "en/lab.html?module=5&lesson=02-periodo"
+   ],
+   "5/03-frazioni": [
+    "Frazioni continue",
+    "lab.html?modulo=5&lezione=03-frazioni",
+    "Continued fractions",
+    "en/lab.html?module=5&lesson=03-frazioni"
+   ],
+   "5/04-rsa": [
+    "Fattorizzazione e RSA",
+    "lab.html?modulo=5&lezione=04-rsa",
+    "Factoring and RSA",
+    "en/lab.html?module=5&lesson=04-rsa"
+   ],
+   "6/01-quattro": [
+    "La ricerca senza struttura",
+    "lab.html?modulo=6&lezione=01-quattro",
+    "Search without structure",
+    "en/lab.html?module=6&lesson=01-quattro"
+   ],
+   "6/02-rotazione": [
+    "Geometria e limiti della ricerca quantistica",
+    "lab.html?modulo=6&lezione=02-rotazione",
+    "Geometry and limits of quantum search",
+    "en/lab.html?module=6&lesson=02-rotazione"
+   ],
+   "6/03-amplificazione": [
+    "L’amplificazione di ampiezza",
+    "lab.html?modulo=6&lezione=03-amplificazione",
+    "Amplitude amplification",
+    "en/lab.html?module=6&lesson=03-amplificazione"
+   ],
+   "7/01-bb84": [
+    "La distribuzione quantistica delle chiavi",
+    "lab.html?modulo=7&lezione=01-bb84",
+    "Quantum key distribution",
+    "en/lab.html?module=7&lesson=01-bb84"
+   ],
+   "7/02-superdensa": [
+    "La codifica superdensa",
+    "lab.html?modulo=7&lezione=02-superdensa",
+    "Dense coding",
+    "en/lab.html?module=7&lesson=02-superdensa"
+   ],
+   "7/03-teletrasporto": [
+    "Il teletrasporto quantistico",
+    "lab.html?modulo=7&lezione=03-teletrasporto",
+    "Quantum teleportation",
+    "en/lab.html?module=7&lesson=03-teletrasporto"
+   ],
+   "7/04-sindrome": [
+    "La correzione degli errori",
+    "lab.html?modulo=7&lezione=04-sindrome",
+    "Error correction",
+    "en/lab.html?module=7&lesson=04-sindrome"
+   ],
+   "7/05-codici": [
+    "Codici per errori arbitrari",
+    "lab.html?modulo=7&lezione=05-codici",
+    "Codes for arbitrary errors",
+    "en/lab.html?module=7&lesson=05-codici"
+   ],
+   "8/01-minaccia": [
+    "Gli effetti del calcolo quantistico sulla crittografia",
+    "lab.html?modulo=8&lezione=01-minaccia",
+    "The effects of quantum computing on cryptography",
+    "en/lab.html?module=8&lesson=01-minaccia"
+   ],
+   "8/02-reticoli": [
+    "I reticoli",
+    "lab.html?modulo=8&lezione=02-reticoli",
+    "Lattices",
+    "en/lab.html?module=8&lesson=02-reticoli"
+   ],
+   "8/03-equazioni": [
+    "Equazioni con errori",
+    "lab.html?modulo=8&lezione=03-equazioni",
+    "Equations with errors",
+    "en/lab.html?module=8&lesson=03-equazioni"
+   ],
+   "8/04-conclusione": [
+    "Calcolabilità ed efficienza nella tesi di Church–Turing",
+    "lab.html?modulo=8&lezione=04-conclusione",
+    "Computability and efficiency in the Church–Turing thesis",
+    "en/lab.html?module=8&lesson=04-conclusione"
+   ],
+   "algebra/01-complessi": [
+    "I numeri complessi",
+    "lab.html?modulo=algebra&lezione=01-complessi",
+    "Complex numbers",
+    "en/lab.html?module=algebra&lesson=01-complessi"
+   ],
+   "algebra/02-spazi-basi": [
+    "Spazi vettoriali e basi",
+    "lab.html?modulo=algebra&lezione=02-spazi-basi",
+    "Vector spaces and bases",
+    "en/lab.html?module=algebra&lesson=02-spazi-basi"
+   ],
+   "algebra/03-proiezioni": [
+    "Prodotto scalare e proiezioni",
+    "lab.html?modulo=algebra&lezione=03-proiezioni",
+    "Inner product and projections",
+    "en/lab.html?module=algebra&lesson=03-proiezioni"
+   ],
+   "algebra/04-fourier": [
+    "Analisi di Fourier",
+    "lab.html?modulo=algebra&lezione=04-fourier",
+    "Fourier analysis",
+    "en/lab.html?module=algebra&lesson=04-fourier"
+   ],
+   "algebra/05-applicazioni": [
+    "Applicazioni lineari e commutatori",
+    "lab.html?modulo=algebra&lezione=05-applicazioni",
+    "Linear maps and commutators",
+    "en/lab.html?module=algebra&lesson=05-applicazioni"
+   ],
+   "algebra/06-funzioni": [
+    "Spazi di funzioni",
+    "lab.html?modulo=algebra&lezione=06-funzioni",
+    "Spaces of functions",
+    "en/lab.html?module=algebra&lesson=06-funzioni"
+   ],
+   "algebra/07-autovalori": [
+    "Autovalori e teorema spettrale",
+    "lab.html?modulo=algebra&lezione=07-autovalori",
+    "Eigenvalues and the spectral theorem",
+    "en/lab.html?module=algebra&lesson=07-autovalori"
+   ],
+   "algebra/08-esponenziale": [
+    "Operatori unitari ed esponenziale",
+    "lab.html?modulo=algebra&lezione=08-esponenziale",
+    "Unitary operators and the exponential",
+    "en/lab.html?module=algebra&lesson=08-esponenziale"
+   ],
+   "algebra/09-tensori": [
+    "Prodotto tensoriale",
+    "lab.html?modulo=algebra&lezione=09-tensori",
+    "The tensor product",
+    "en/lab.html?module=algebra&lesson=09-tensori"
+   ],
+   "algebra/10-densita": [
+    "Matrici densità",
+    "lab.html?modulo=algebra&lezione=10-densita",
+    "Density matrices",
+    "en/lab.html?module=algebra&lesson=10-densita"
+   ],
+   "algebra/11-gruppi": [
+    "Gruppi e aritmetica modulare",
+    "lab.html?modulo=algebra&lezione=11-gruppi",
+    "Groups and modular arithmetic",
+    "en/lab.html?module=algebra&lesson=11-gruppi"
+   ],
+   "algebra/12-bit": [
+    "Algebra lineare sui bit",
+    "lab.html?modulo=algebra&lezione=12-bit",
+    "Linear algebra on bits",
+    "en/lab.html?module=algebra&lesson=12-bit"
+   ],
+   "fisica/01-stato": [
+    "Stato ed evoluzione nella meccanica classica",
+    "lab.html?modulo=fisica&lezione=01-stato",
+    "The state and the law",
+    "en/lab.html?module=fisica&lesson=01-stato"
+   ],
+   "fisica/02-campo": [
+    "Propagazione della luce e campo elettromagnetico",
+    "lab.html?modulo=fisica&lezione=02-campo",
+    "The field and the wave",
+    "en/lab.html?module=fisica&lesson=02-campo"
+   ],
+   "fisica/03-probabilita": [
+    "Probabilità ed entropia nella meccanica statistica",
+    "lab.html?modulo=fisica&lezione=03-probabilita",
+    "Probability as ignorance",
+    "en/lab.html?module=fisica&lesson=03-probabilita"
+   ],
+   "fisica/04-corpo-nero": [
+    "Il corpo nero e la costante di Planck",
+    "lab.html?modulo=fisica&lezione=04-corpo-nero",
+    "The black body and Planck’s constant",
+    "en/lab.html?module=fisica&lesson=04-corpo-nero"
+   ],
+   "fisica/05-quanti": [
+    "Quanti di luce e modelli atomici",
+    "lab.html?modulo=fisica&lezione=05-quanti",
+    "Light quanta and atomic models",
+    "en/lab.html?module=fisica&lesson=05-quanti"
+   ],
+   "fisica/06-matrici-onde": [
+    "Meccanica delle matrici e meccanica ondulatoria",
+    "lab.html?modulo=fisica&lezione=06-matrici-onde",
+    "Matrices and waves",
+    "en/lab.html?module=fisica&lesson=06-matrici-onde"
+   ],
+   "fisica/07-indeterminazione": [
+    "Indeterminazione e complementarità",
+    "lab.html?modulo=fisica&lezione=07-indeterminazione",
+    "Uncertainty and complementarity",
+    "en/lab.html?module=fisica&lesson=07-indeterminazione"
+   ],
+   "fisica/08-realta": [
+    "Completezza della teoria quantistica e criterio di realtà",
+    "lab.html?modulo=fisica&lezione=08-realta",
+    "Completeness and reality",
+    "en/lab.html?module=fisica&lesson=08-realta"
+   ],
+   "fisica/09-interpretazioni": [
+    "Il problema della misura nelle interpretazioni della meccanica quantistica",
+    "lab.html?modulo=fisica&lezione=09-interpretazioni",
+    "The interpretations compared",
+    "en/lab.html?module=fisica&lesson=09-interpretazioni"
+   ],
+   "fisica/10-ritorno": [
+    "Il limite classico e le applicazioni della teoria quantistica",
+    "lab.html?modulo=fisica&lezione=10-ritorno",
+    "From the classical limit to the quantum resource",
+    "en/lab.html?module=fisica&lesson=10-ritorno"
+   ],
+   "meccanica/01-stato": [
+    "Stato e hamiltoniana",
+    "lab.html?modulo=meccanica&lezione=01-stato",
+    "State and Hamiltonian",
+    "en/lab.html?module=meccanica&lesson=01-stato"
+   ],
+   "meccanica/02-onde": [
+    "Onde viaggianti e modi della corda vibrante",
+    "lab.html?modulo=meccanica&lezione=02-onde",
+    "Waves and modes",
+    "en/lab.html?module=meccanica&lesson=02-onde"
+   ],
+   "meccanica/03-ottica": [
+    "Ottica e meccanica",
+    "lab.html?modulo=meccanica&lezione=03-ottica",
+    "Optics and mechanics",
+    "en/lab.html?module=meccanica&lesson=03-ottica"
+   ],
+   "meccanica/04-schroedinger": [
+    "L’equazione di Schrödinger",
+    "lab.html?modulo=meccanica&lezione=04-schroedinger",
+    "Schrödinger’s equation",
+    "en/lab.html?module=meccanica&lesson=04-schroedinger"
+   ],
+   "meccanica/05-indeterminazione": [
+    "Particella libera e indeterminazione",
+    "lab.html?modulo=meccanica&lezione=05-indeterminazione",
+    "The free particle and uncertainty",
+    "en/lab.html?module=meccanica&lesson=05-indeterminazione"
+   ],
+   "meccanica/06-barriera": [
+    "Gradino di potenziale ed effetto tunnel",
+    "lab.html?modulo=meccanica&lezione=06-barriera",
+    "Step and barrier",
+    "en/lab.html?module=meccanica&lesson=06-barriera"
+   ],
+   "meccanica/07-buca": [
+    "La buca e i livelli di energia",
+    "lab.html?modulo=meccanica&lezione=07-buca",
+    "The well and the energy levels",
+    "en/lab.html?module=meccanica&lesson=07-buca"
+   ],
+   "meccanica/08-oscillatore": [
+    "L’oscillatore armonico",
+    "lab.html?modulo=meccanica&lezione=08-oscillatore",
+    "The harmonic oscillator",
+    "en/lab.html?module=meccanica&lesson=08-oscillatore"
+   ],
+   "meccanica/09-postulati": [
+    "I postulati della meccanica quantistica e la misura",
+    "lab.html?modulo=meccanica&lezione=09-postulati",
+    "The postulates",
+    "en/lab.html?module=meccanica&lesson=09-postulati"
+   ],
+   "meccanica/10-spin": [
+    "Lo spin",
+    "lab.html?modulo=meccanica&lezione=10-spin",
+    "Spin",
+    "en/lab.html?module=meccanica&lesson=10-spin"
+   ]
+  }
+ },
+ "custodiendi": {
+  "repo": "Ars_Cyberspatii_Custodiendi",
+  "letto": "a2ddbde 2026-12-29",
+  "pagine": {
+   "0/01-che-cosa-significa-sicuro": [
+    "Che cosa significa che un sistema è sicuro",
+    "lab.html?modulo=0&lezione=01-che-cosa-significa-sicuro",
+    "What it means for a system to be secure",
+    "en/lab.html?module=0&lesson=01-che-cosa-significa-sicuro"
+   ],
+   "0/02-saltzer-e-schroeder": [
+    "I principi di Saltzer e Schroeder",
+    "lab.html?modulo=0&lezione=02-saltzer-e-schroeder",
+    "The principles of Saltzer and Schroeder",
+    "en/lab.html?module=0&lesson=02-saltzer-e-schroeder"
+   ],
+   "0/03-il-rischio": [
+    "Il rischio e i suoi limiti",
+    "lab.html?modulo=0&lezione=03-il-rischio",
+    "Risk and its limits",
+    "en/lab.html?module=0&lesson=03-il-rischio"
+   ],
+   "0/04-di-chi-ci-si-fida": [
+    "Di chi ci si fida",
+    "lab.html?modulo=0&lezione=04-di-chi-ci-si-fida",
+    "Whom one trusts",
+    "en/lab.html?module=0&lesson=04-di-chi-ci-si-fida"
+   ],
+   "1/01-needham-schroeder": [
+    "Il protocollo di Needham e Schroeder",
+    "lab.html?modulo=1&lezione=01-needham-schroeder",
+    "The Needham–Schroeder protocol",
+    "en/lab.html?module=1&lesson=01-needham-schroeder"
+   ],
+   "1/02-domanda-e-risposta": [
+    "Domanda e risposta",
+    "lab.html?modulo=1&lezione=02-domanda-e-risposta",
+    "Challenge and response",
+    "en/lab.html?module=1&lesson=02-domanda-e-risposta"
+   ],
+   "1/03-server-fidati": [
+    "Server fidati e Kerberos",
+    "lab.html?modulo=1&lezione=03-server-fidati",
+    "Trusted servers and Kerberos",
+    "en/lab.html?module=1&lesson=03-server-fidati"
+   ],
+   "1/04-woo-e-lam": [
+    "Messaggi che non si possono aprire",
+    "lab.html?modulo=1&lezione=04-woo-e-lam",
+    "Messages that cannot be opened",
+    "en/lab.html?module=1&lesson=04-woo-e-lam"
+   ],
+   "1/05-diffie-e-hellman": [
+    "Lo scambio di Diffie e Hellman",
+    "lab.html?modulo=1&lezione=05-diffie-e-hellman",
+    "The exchange of Diffie and Hellman",
+    "en/lab.html?module=1&lesson=05-diffie-e-hellman"
+   ],
+   "1/06-tls": [
+    "Il protocollo TLS 1.3",
+    "lab.html?modulo=1&lezione=06-tls",
+    "The TLS 1.3 protocol",
+    "en/lab.html?module=1&lesson=06-tls"
+   ],
+   "2/01-autenticazione": [
+    "Identità e autenticazione delle persone",
+    "lab.html?modulo=2&lezione=01-autenticazione",
+    "Identity and authentication of people",
+    "en/lab.html?module=2&lesson=01-autenticazione"
+   ],
+   "2/02-capacita": [
+    "Liste di accesso e capacità",
+    "lab.html?modulo=2&lezione=02-capacita",
+    "Access control lists and capabilities",
+    "en/lab.html?module=2&lesson=02-capacita"
+   ],
+   "2/03-isolamento": [
+    "Processi, contenitori e macchine virtuali",
+    "lab.html?modulo=2&lezione=03-isolamento",
+    "Processes, containers and virtual machines",
+    "en/lab.html?module=2&lesson=03-isolamento"
+   ],
+   "2/04-controllo": [
+    "Il monitor di riferimento nel sistema reale",
+    "lab.html?modulo=2&lezione=04-controllo",
+    "The reference monitor in the real system",
+    "en/lab.html?module=2&lesson=04-controllo"
+   ],
+   "3/01-confinamento": [
+    "Il confinamento di Lampson",
+    "lab.html?modulo=3&lezione=01-confinamento",
+    "Lampson’s confinement",
+    "en/lab.html?module=3&lesson=01-confinamento"
+   ],
+   "3/02-tempo": [
+    "Il tempo di calcolo",
+    "lab.html?modulo=3&lezione=02-tempo",
+    "Computation time",
+    "en/lab.html?module=3&lesson=02-tempo"
+   ],
+   "3/03-cache": [
+    "La cache",
+    "lab.html?modulo=3&lezione=03-cache",
+    "The cache",
+    "en/lab.html?module=3&lesson=03-cache"
+   ],
+   "3/04-speculazione": [
+    "L’esecuzione speculativa",
+    "lab.html?modulo=3&lezione=04-speculazione",
+    "Speculative execution",
+    "en/lab.html?module=3&lesson=04-speculazione"
+   ],
+   "3/05-tempo-costante": [
+    "Il tempo costante",
+    "lab.html?modulo=3&lezione=05-tempo-costante",
+    "Constant time",
+    "en/lab.html?module=3&lesson=05-tempo-costante"
+   ],
+   "4/01-nomi": [
+    "Nomi e instradamento",
+    "lab.html?modulo=4&lezione=01-nomi",
+    "Names and routing",
+    "en/lab.html?module=4&lesson=01-nomi"
+   ],
+   "4/02-filtri": [
+    "Filtri e reti private",
+    "lab.html?modulo=4&lezione=02-filtri",
+    "Filters and private networks",
+    "en/lab.html?module=4&lesson=02-filtri"
+   ],
+   "4/03-certificati": [
+    "Certificati",
+    "lab.html?modulo=4&lezione=03-certificati",
+    "Certificates",
+    "en/lab.html?module=4&lesson=03-certificati"
+   ],
+   "4/04-negazione": [
+    "La negazione del servizio",
+    "lab.html?modulo=4&lezione=04-negazione",
+    "Denial of service",
+    "en/lab.html?module=4&lesson=04-negazione"
+   ],
+   "5/01-origine": [
+    "La stessa origine",
+    "lab.html?modulo=5&lezione=01-origine",
+    "The same origin",
+    "en/lab.html?module=5&lesson=01-origine"
+   ],
+   "5/02-sessioni": [
+    "Sessioni e richieste falsificate",
+    "lab.html?modulo=5&lezione=02-sessioni",
+    "Sessions and forged requests",
+    "en/lab.html?module=5&lesson=02-sessioni"
+   ],
+   "5/03-tracciamento": [
+    "Tracciamento e consenso",
+    "lab.html?modulo=5&lezione=03-tracciamento",
+    "Tracking and consent",
+    "en/lab.html?module=5&lesson=03-tracciamento"
+   ],
+   "5/04-riservatezza": [
+    "La riservatezza differenziale",
+    "lab.html?modulo=5&lezione=04-riservatezza",
+    "Differential privacy",
+    "en/lab.html?module=5&lesson=04-riservatezza"
+   ],
+   "6/01-tracce": [
+    "Tracce di esecuzione e chiamate di sistema",
+    "lab.html?modulo=6&lezione=01-tracce",
+    "Execution traces and system calls",
+    "en/lab.html?module=6&lesson=01-tracce"
+   ],
+   "6/02-frequenza": [
+    "La frequenza di base",
+    "lab.html?modulo=6&lezione=02-frequenza",
+    "The base rate",
+    "en/lab.html?module=6&lesson=02-frequenza"
+   ],
+   "6/03-soglia": [
+    "La scelta della soglia",
+    "lab.html?modulo=6&lezione=03-soglia",
+    "The choice of the threshold",
+    "en/lab.html?module=6&lesson=03-soglia"
+   ],
+   "6/04-spiegazione": [
+    "La spiegazione delle decisioni",
+    "lab.html?modulo=6&lezione=04-spiegazione",
+    "The explanation of decisions",
+    "en/lab.html?module=6&lesson=04-spiegazione"
+   ],
+   "6/05-validazione": [
+    "Dati contaminati e validazione",
+    "lab.html?modulo=6&lezione=05-validazione",
+    "Contaminated data and validation",
+    "en/lab.html?module=6&lesson=05-validazione"
+   ],
+   "7/01-forniture": [
+    "Le catene di fornitura",
+    "lab.html?modulo=7&lezione=01-forniture",
+    "Supply chains",
+    "en/lab.html?module=7&lesson=01-forniture"
+   ],
+   "7/02-attribuzione": [
+    "L’attribuzione",
+    "lab.html?modulo=7&lezione=02-attribuzione",
+    "Attribution",
+    "en/lab.html?module=7&lesson=02-attribuzione"
+   ],
+   "7/03-norme": [
+    "Le norme",
+    "lab.html?modulo=7&lezione=03-norme",
+    "Norms",
+    "en/lab.html?module=7&lesson=03-norme"
+   ],
+   "7/04-conflitto": [
+    "La natura del conflitto nel ciberspazio",
+    "lab.html?modulo=7&lezione=04-conflitto",
+    "The nature of conflict in cyberspace",
+    "en/lab.html?module=7&lesson=04-conflitto"
+   ],
+   "crittografia/01-indistinguibilita": [
+    "Cifrari e indistinguibilità",
+    "lab.html?modulo=crittografia&lezione=01-indistinguibilita",
+    "Ciphers and indistinguishability",
+    "en/lab.html?module=crittografia&lesson=01-indistinguibilita"
+   ],
+   "crittografia/02-impronte": [
+    "Funzioni di impronta",
+    "lab.html?modulo=crittografia&lezione=02-impronte",
+    "Hash functions",
+    "en/lab.html?module=crittografia&lesson=02-impronte"
+   ],
+   "crittografia/03-autenticazione": [
+    "Autenticazione dei messaggi",
+    "lab.html?modulo=crittografia&lezione=03-autenticazione",
+    "Message authentication",
+    "en/lab.html?module=crittografia&lesson=03-autenticazione"
+   ],
+   "crittografia/04-firme": [
+    "Firme digitali",
+    "lab.html?modulo=crittografia&lezione=04-firme",
+    "Digital signatures",
+    "en/lab.html?module=crittografia&lesson=04-firme"
+   ],
+   "crittografia/05-logaritmo": [
+    "Lo scambio di chiavi e il logaritmo discreto",
+    "lab.html?modulo=crittografia&lezione=05-logaritmo",
+    "Key exchange and the discrete logarithm",
+    "en/lab.html?module=crittografia&lesson=05-logaritmo"
+   ],
+   "crittografia/06-riduzioni": [
+    "Dimostrazioni per riduzione",
+    "lab.html?modulo=crittografia&lezione=06-riduzioni",
+    "Proofs by reduction",
+    "en/lab.html?module=crittografia&lesson=06-riduzioni"
+   ],
+   "crittografia/07-modelli": [
+    "Modello simbolico e modello computazionale",
+    "lab.html?modulo=crittografia&lezione=07-modelli",
+    "Symbolic model and computational model",
+    "en/lab.html?module=crittografia&lesson=07-modelli"
+   ],
+   "modelli/01-matrice-degli-accessi": [
+    "La matrice degli accessi",
+    "lab.html?modulo=modelli&lezione=01-matrice-degli-accessi",
+    "The access matrix",
+    "en/lab.html?module=modelli&lesson=01-matrice-degli-accessi"
+   ],
+   "modelli/02-bell-e-lapadula": [
+    "Il modello di Bell e LaPadula",
+    "lab.html?modulo=modelli&lezione=02-bell-e-lapadula",
+    "The model of Bell and LaPadula",
+    "en/lab.html?module=modelli&lesson=02-bell-e-lapadula"
+   ],
+   "modelli/03-biba": [
+    "Il modello di Biba",
+    "lab.html?modulo=modelli&lezione=03-biba",
+    "The model of Biba",
+    "en/lab.html?module=modelli&lesson=03-biba"
+   ],
+   "modelli/04-clark-e-wilson": [
+    "Il modello di Clark e Wilson",
+    "lab.html?modulo=modelli&lezione=04-clark-e-wilson",
+    "The model of Clark and Wilson",
+    "en/lab.html?module=modelli&lesson=04-clark-e-wilson"
+   ],
+   "modelli/05-non-interferenza": [
+    "La non interferenza",
+    "lab.html?modulo=modelli&lezione=05-non-interferenza",
+    "Non-interference",
+    "en/lab.html?module=modelli&lesson=05-non-interferenza"
+   ],
+   "modelli/06-flusso-nei-programmi": [
+    "Il flusso dell’informazione nei programmi",
+    "lab.html?modulo=modelli&lezione=06-flusso-nei-programmi",
+    "The flow of information in programs",
+    "en/lab.html?module=modelli&lesson=06-flusso-nei-programmi"
+   ],
+   "origini/01-kerckhoffs": [
+    "Kerckhoffs e la separazione fra metodo e chiave",
+    "lab.html?modulo=origini&lezione=01-kerckhoffs",
+    "Kerckhoffs and the separation of method and key",
+    "en/lab.html?module=origini&lesson=01-kerckhoffs"
+   ],
+   "origini/02-shannon": [
+    "Shannon e il segreto",
+    "lab.html?modulo=origini&lezione=02-shannon",
+    "Shannon and secrecy",
+    "en/lab.html?module=origini&lesson=02-shannon"
+   ],
+   "origini/03-multics": [
+    "Multics e il rapporto Anderson",
+    "lab.html?modulo=origini&lezione=03-multics",
+    "Multics and the Anderson report",
+    "en/lab.html?module=origini&lesson=03-multics"
+   ],
+   "origini/04-chiave-pubblica": [
+    "La chiave pubblica",
+    "lab.html?modulo=origini&lezione=04-chiave-pubblica",
+    "The public key",
+    "en/lab.html?module=origini&lesson=04-chiave-pubblica"
+   ],
+   "origini/05-morris": [
+    "Il verme di Morris",
+    "lab.html?modulo=origini&lezione=05-morris",
+    "The Morris worm",
+    "en/lab.html?module=origini&lesson=05-morris"
+   ],
+   "origini/06-ciberspazio": [
+    "Da Wiener a Gibson, la parola ciberspazio",
+    "lab.html?modulo=origini&lezione=06-ciberspazio",
+    "From Wiener to Gibson, the word cyberspace",
+    "en/lab.html?module=origini&lesson=06-ciberspazio"
+   ]
+  }
+ },
+ "inferendi": {
+  "repo": "Ars_Inferendi",
+  "letto": "c8d25b5 2026-12-27",
+  "pagine": {
+   "apprendimento": [
+    "Imparare dagli errori",
+    "apprendimento/",
+    "Learning from mistakes",
+    "en/apprendimento/"
+   ],
+   "assistente": [
+    "Dal testo all’assistente",
+    "assistente/",
+    "From text to assistant",
+    "en/assistente/"
+   ],
+   "catena": [
+    "Una catena nascosta",
+    "catena/",
+    "A hidden chain",
+    "en/catena/"
+   ],
+   "compressione": [
+    "Prevedere per comprimere",
+    "compressione/",
+    "Prediction and compression",
+    "en/compressione/"
+   ],
+   "comunicazione": [
+    "Il segnale e il rumore",
+    "comunicazione/",
+    "Signal and noise",
+    "en/comunicazione/"
+   ],
+   "curiosita": [
+    "Agire per sapere",
+    "curiosita/",
+    "Acting to know",
+    "en/curiosita/"
+   ],
+   "generazione": [
+    "Dai neuroni alle sequenze",
+    "generazione/",
+    "From neurons to sequences",
+    "en/generazione/"
+   ],
+   "gpt": [
+    "Un piccolo GPT in italiano",
+    "gpt/",
+    "A tiny GPT in Italian",
+    "en/gpt/"
+   ],
+   "inferenza": [
+    "Indizi, cause e probabilità",
+    "inferenza/",
+    "Clues, causes and probability",
+    "en/inferenza/"
+   ],
+   "informazione": [
+    "Informazione, sorpresa ed entropia",
+    "informazione/",
+    "Information, surprise and entropy",
+    "en/informazione/"
+   ],
+   "memoria": [
+    "La memoria di una sequenza",
+    "memoria/",
+    "Memory in a sequence",
+    "en/memoria/"
+   ],
+   "rotta": [
+    "Seguire una rotta",
+    "rotta/",
+    "Following a course",
+    "en/rotta/"
+   ],
+   "scala": [
+    "Alla scala degli LLM",
+    "scala/",
+    "At the scale of LLMs",
+    "en/scala/"
+   ],
+   "serie": [
+    "Il passato di una misura",
+    "serie/",
+    "The past of a measurement",
+    "en/serie/"
+   ],
+   "strati": [
+    "Strati e rappresentazioni",
+    "strati/",
+    "Layers and representations",
+    "en/strati/"
+   ],
+   "strutture": [
+    "Dividere e raggruppare",
+    "strutture/",
+    "Splitting and clustering",
+    "en/strutture/"
+   ],
+   "testo": [
+    "Dal testo alla previsione",
+    "testo/",
+    "From text to prediction",
+    "en/testo/"
+   ],
+   "transformer": [
+    "Dentro il Transformer",
+    "transformer/",
+    "Inside the Transformer",
+    "en/transformer/"
+   ],
+   "azioni": [
+    "Imparare a scegliere",
+    "azioni/",
+    "Learning to choose",
+    "en/azioni/"
+   ],
+   "confini": [
+    "Margini, foreste e correzioni",
+    "confini/",
+    "Margins, forests and corrections",
+    "en/confini/"
+   ],
+   "proiezioni": [
+    "Proiezioni e miscele",
+    "proiezioni/",
+    "Projections and mixtures",
+    "en/proiezioni/"
+   ],
+   "selezione": [
+    "Popolazioni che imparano",
+    "selezione/",
+    "Populations that learn",
+    "en/selezione/"
+   ],
+   "sintesi": [
+    "Imparare a generare",
+    "sintesi/",
+    "Learning to generate",
+    "en/sintesi/"
+   ],
+   "visione": [
+    "Come vede una rete",
+    "visione/",
+    "How a network sees",
+    "en/visione/"
+   ]
+  }
+ },
+ "cybernetica": {
+  "repo": "Ars_Cybernetica",
+  "letto": "ad2bffb 2026-12-29",
+  "pagine": {
+   "artificiale": [
+    "Un’immunità costruita",
+    "artificiale/",
+    "An immunity that is built",
+    "en/artificiale/"
+   ],
+   "autoimmunita": [
+    "La difesa che ferisce",
+    "autoimmunita/",
+    "The defence that wounds",
+    "en/autoimmunita/"
+   ],
+   "cicli": [
+    "I cicli della Terra",
+    "cicli/",
+    "The cycles of the Earth",
+    "en/cicli/"
+   ],
+   "coevoluzione": [
+    "Correre per restare fermi",
+    "coevoluzione/",
+    "Running to stay in place",
+    "en/coevoluzione/"
+   ],
+   "comunita": [
+    "La formazione delle comunità",
+    "comunita/",
+    "The formation of communities",
+    "en/comunita/"
+   ],
+   "contagio": [
+    "La soglia del contagio",
+    "contagio/",
+    "The threshold of contagion",
+    "en/contagio/"
+   ],
+   "daisyworld": [
+    "Il mondo delle margherite",
+    "daisyworld/",
+    "The world of daisies",
+    "en/daisyworld/"
+   ],
+   "gaia": [
+    "Le definizioni di Gaia",
+    "gaia/",
+    "The definitions of Gaia",
+    "en/gaia/"
+   ],
+   "instabilita": [
+    "Le soglie del clima",
+    "instabilita/",
+    "The thresholds of climate",
+    "en/instabilita/"
+   ],
+   "omeostato": [
+    "Cercare senza conoscere",
+    "omeostato/",
+    "Searching without knowing",
+    "en/omeostato/"
+   ],
+   "ordine": [
+    "L’ordine senza selezione",
+    "ordine/",
+    "Order without selection",
+    "en/ordine/"
+   ],
+   "popolazioni": [
+    "I limiti della crescita",
+    "popolazioni/",
+    "The limits of growth",
+    "en/popolazioni/"
+   ],
+   "predazione": [
+    "Predazione e competizione",
+    "predazione/",
+    "Predation and competition",
+    "en/predazione/"
+   ],
+   "proprio": [
+    "Proprio ed estraneo",
+    "proprio/",
+    "Self and nonself",
+    "en/proprio/"
+   ],
+   "regolatori": [
+    "Regolatori a confronto",
+    "regolatori/",
+    "Regulators compared",
+    "en/regolatori/"
+   ],
+   "retroazione": [
+    "Correggere dopo l’errore",
+    "retroazione/",
+    "Correcting after the error",
+    "en/retroazione/"
+   ],
+   "simbiosi": [
+    "La vita in comune",
+    "simbiosi/",
+    "Living together",
+    "en/simbiosi/"
+   ],
+   "vita": [
+    "Il gioco della vita",
+    "vita/",
+    "The game of life",
+    "en/vita/"
+   ],
+   "pianeta": [
+    "Laboratorio planetario",
+    "pianeta.html",
+    "Planetary laboratory",
+    "en/planet.html"
+   ],
+   "gioco-della-vita": [
+    "Ludus Vitae",
+    "gioco-della-vita.html",
+    "Ludus Vitae",
+    "en/game-of-life.html"
+   ],
+   "lampade": [
+    "Le lampade di Kauffman",
+    "lampade.html",
+    "Kauffman’s lamps",
+    "en/lamps.html"
+   ],
+   "atlante-delle-regole": [
+    "Atlante delle regole",
+    "atlante-delle-regole.html",
+    "Atlas of the rules",
+    "en/atlas-of-rules.html"
+   ],
+   "gioco": [
+    "Coabitanti",
+    "gioco.html",
+    "Cohabitants",
+    "en/game.html"
+   ],
+   "isola": [
+    "Insula Nova",
+    "isola.html",
+    "Insula Nova",
+    "en/island.html"
+   ]
+  }
+ },
+ "modellandi": {
+  "repo": "Ars_Modellandi_Mathematica_Lectiones",
+  "letto": "7b505d5 2026-12-29",
+  "pagine": {
+   "m01": [
+    "Complex numbers and iteration",
+    "Corso/01/"
+   ],
+   "m02": [
+    "Initial values and first-order methods",
+    "Corso/02/"
+   ],
+   "m03": [
+    "Riccati equations and oscillations",
+    "Corso/03/"
+   ],
+   "m04": [
+    "Linear systems and the phase plane",
+    "Corso/04/"
+   ],
+   "m05": [
+    "Laplace transforms",
+    "Corso/05/"
+   ],
+   "m06": [
+    "Euler’s method, error and stability",
+    "Corso/06/"
+   ],
+   "m07": [
+    "Physics-informed neural networks",
+    "Corso/07/"
+   ],
+   "m08": [
+    "Forward and inverse problems",
+    "Corso/08/"
+   ],
+   "m09": [
+    "Quantum computing from first principles",
+    "Corso/09/"
+   ],
+   "m10": [
+    "A circuit for the logistic curve",
+    "Corso/10/"
+   ]
+  }
+ },
+ "lectiones": {
+  "repo": "Ars_Computandi_Quantica_Lectiones",
+  "letto": "62da441 2026-12-29",
+  "pagine": {
+   "m1": [
+    "Fenomeni e simulazione",
+    "#modulo/1",
+    "Phenomena and simulation",
+    "Slide/Modulo_01/Modulo_01_en.pdf"
+   ],
+   "m2": [
+    "Fondamenti matematici",
+    "#modulo/2",
+    "Mathematical foundations",
+    "Slide/Modulo_02/Modulo_02_en.pdf"
+   ],
+   "m3": [
+    "Circuiti quantistici",
+    "#modulo/3",
+    "Quantum circuits",
+    "Slide/Modulo_03/Modulo_03_en.pdf"
+   ],
+   "m4": [
+    "Bernstein–Vazirani e Simon",
+    "#modulo/4",
+    "Bernstein–Vazirani and Simon",
+    "Slide/Modulo_04/Modulo_04_en.pdf"
+   ],
+   "m5": [
+    "Shor e richiami matematici",
+    "#modulo/5",
+    "Shor’s algorithm",
+    "Slide/Modulo_05/Modulo_05_en.pdf"
+   ],
+   "m6": [
+    "Ricerca di Grover",
+    "#modulo/6",
+    "Grover’s algorithm",
+    "Slide/Modulo_06/Modulo_06_en.pdf"
+   ],
+   "m7": [
+    "Protocolli e correzione degli errori",
+    "#modulo/7",
+    "Quantum protocols",
+    "Slide/Modulo_07/Modulo_07_en.pdf"
+   ],
+   "m8": [
+    "Rumore e correzione degli errori",
+    "#modulo/8",
+    "Noise and error correction",
+    "Slide/Modulo_08/Modulo_08_en.pdf"
+   ],
+   "m9": [
+    "Distinguibilità e misure quantistiche",
+    "#modulo/9",
+    "State discrimination and quantum measurements",
+    "Slide/Modulo_09/Modulo_09_en.pdf"
+   ],
+   "m10": [
+    "Canali quantistici, ambiente e purificazione",
+    "#modulo/10",
+    "Quantum channels, environment, and purification",
+    "Slide/Modulo_10/Modulo_10_en.pdf"
+   ],
+   "m11": [
+    "Entropia, correlazioni e recupero",
+    "#modulo/11",
+    "Entropy, correlations, and recovery",
+    "Slide/Modulo_11/Modulo_11_en.pdf"
+   ],
+   "m12": [
+    "Tipicità e compressione di Schumacher",
+    "#modulo/12",
+    "Typicality and Schumacher compression",
+    "Slide/Modulo_12/Modulo_12_en.pdf"
+   ],
+   "m13": [
+    "Entanglement come risorsa",
+    "#modulo/13",
+    "Entanglement as a resource",
+    "Slide/Modulo_13/Modulo_13_en.pdf"
+   ],
+   "m14": [
+    "Messaggi classici su canali quantistici",
+    "#modulo/14",
+    "Classical messages over quantum channels",
+    "Slide/Modulo_14/Modulo_14_en.pdf"
+   ],
+   "m15": [
+    "Comunicazione privata e quantistica",
+    "#modulo/15",
+    "Private and quantum communication",
+    "Slide/Modulo_15/Modulo_15_en.pdf"
+   ],
+   "m16": [
+    "Scambi fra risorse di comunicazione",
+    "#modulo/16",
+    "Communication resource trade-offs",
+    "Slide/Modulo_16/Modulo_16_en.pdf"
+   ],
+   "m17": [
+    "Apprendimento statistico e decisione",
+    "#modulo/17",
+    "Statistical learning and decision making",
+    "Slide/Modulo_17/Modulo_17_en.pdf"
+   ],
+   "m18": [
+    "Rappresentazione dei dati e algebra lineare",
+    "#modulo/18",
+    "Data representation and linear algebra",
+    "Slide/Modulo_18/Modulo_18_en.pdf"
+   ]
+  }
+ },
+ "fabulandi": {
+  "repo": "Ars_Fabulandi_et_Philosophandi",
+  "letto": "ee6557e 2026-12-29",
+  "pagine": {
+   "panini": [
+    "La grammatica di Pāṇini e le regole formali",
+    "#dialogo-panini",
+    "Pāṇini’s grammar and formal rules",
+    "en/#dialogo-panini"
+   ],
+   "metrica": [
+    "Piṅgala, Hemacandra e i numeri della poesia",
+    "#dialogo-metrica",
+    "Piṅgala, Hemacandra and the numbers of poetry",
+    "en/#dialogo-metrica"
+   ],
+   "nomi": [
+    "Un nome, più referenti. Il grafo degli āsana",
+    "#dialogo-nomi",
+    "One name, several referents. A graph of āsanas",
+    "en/#dialogo-nomi"
+   ],
+   "guna": [
+    "I tre guṇa e il cambiamento di un sistema",
+    "#dialogo-guna",
+    "The three guṇas and change in a system",
+    "en/#dialogo-guna"
+   ],
+   "memoria": [
+    "Citta, vṛtti e la memoria di una parola",
+    "#dialogo-memoria",
+    "Citta, vṛtti and the memory of a word",
+    "en/#dialogo-memoria"
+   ],
+   "maya": [
+    "Māyā, la corda e il serpente",
+    "#dialogo-maya",
+    "Māyā, the rope and the snake",
+    "en/#dialogo-maya"
+   ],
+   "condizioni": [
+    "Origine dipendente e grafi causali",
+    "#dialogo-condizioni",
+    "Dependent origination and causal graphs",
+    "en/#dialogo-condizioni"
+   ],
+   "yuga": [
+    "Il giorno di Brahmā e le cosmologie cicliche",
+    "#dialogo-yuga",
+    "Brahmā’s day and cyclic cosmologies",
+    "en/#dialogo-yuga"
+   ],
+   "siva": [
+    "La danza di Śiva e la simmetria di un cerchio",
+    "#dialogo-siva",
+    "Śiva’s dance and the symmetry of a circle",
+    "en/#dialogo-siva"
+   ]
+  }
+ },
+ "sistemi": {
+  "repo": "Archittetura_PUB_",
+  "letto": "2ba6e08 2026-11-24",
+  "pagine": {
+   "0.1": [
+    "Struttura di un calcolatore",
+    "#/u/0.1"
+   ],
+   "0.2": [
+    "Programmi e dati",
+    "#/u/0.2"
+   ],
+   "0.3": [
+    "Cifre e posizioni",
+    "#/u/0.3"
+   ],
+   "0.4": [
+    "Uso del laboratorio",
+    "#/u/0.4"
+   ],
+   "1.1": [
+    "Il calcolatore e la vita di un programma",
+    "#/c/1.1"
+   ],
+   "1.2": [
+    "Rappresentazione binaria ed esadecimale",
+    "#/c/1.2"
+   ],
+   "1.3": [
+    "Codificare testo, immagini e suoni",
+    "#/c/1.3"
+   ],
+   "1.4": [
+    "Interi con segno e complemento a due",
+    "#/c/1.4"
+   ],
+   "1.5": [
+    "Circuiti booleani e calcolo a livello di bit",
+    "#/c/1.5"
+   ],
+   "1.6": [
+    "Numeri frazionari e virgola mobile IEEE 754",
+    "#/c/1.6"
+   ],
+   "1.7": [
+    "Casi integrati: dai byte al comportamento",
+    "#/c/1.7"
+   ],
+   "2.1": [
+    "Stato della macchina, registri e memoria",
+    "#/c/2.1"
+   ],
+   "2.2": [
+    "Aritmetica intera e flag di condizione",
+    "#/c/2.2"
+   ],
+   "2.3": [
+    "Indirizzi, array e disposizione dei dati",
+    "#/c/2.3"
+   ],
+   "2.4": [
+    "Operazioni bit a bit, scorrimenti e maschere",
+    "#/c/2.4"
+   ],
+   "2.5": [
+    "Chiamate di sistema Linux e confine tra utente e kernel",
+    "#/c/2.5"
+   ],
+   "2.6": [
+    "Procedure, flusso di controllo e analisi del codice macchina",
+    "#/c/2.6"
+   ],
+   "2.7": [
+    "Frame della pila, sicurezza della memoria e riuso del flusso di controllo",
+    "#/c/2.7"
+   ],
+   "3.1": [
+    "Logica combinatoria: dalle tabelle di verità all’ALU",
+    "#/c/3.1"
+   ],
+   "3.2": [
+    "Logica sequenziale: stato, registri e memoria",
+    "#/c/3.2"
+   ],
+   "3.3": [
+    "Il repertorio Y86-64 e le fasi di esecuzione",
+    "#/c/3.3"
+   ],
+   "3.4": [
+    "Il processore sequenziale",
+    "#/c/3.4"
+   ],
+   "3.5": [
+    "Pipeline: sovrapposizione, throughput e conflitti",
+    "#/c/3.5"
+   ],
+   "3.6": [
+    "Il processore in pipeline a cinque stadi",
+    "#/c/3.6"
+   ],
+   "4.1": [
+    "Flusso di controllo eccezionale e ingresso protetto",
+    "#/c/4.1"
+   ],
+   "4.2": [
+    "Chiamate di sistema e ingresso controllato nel kernel",
+    "#/c/4.2"
+   ],
+   "4.3": [
+    "Controller dei dispositivi, polling e interrupt",
+    "#/c/4.3"
+   ],
+   "4.4": [
+    "Bus, transazioni e interconnessioni",
+    "#/c/4.4"
+   ],
+   "4.5": [
+    "Memoria magnetica e analisi dei tempi di accesso",
+    "#/c/4.5"
+   ],
+   "4.6": [
+    "RAID e memoria a stato solido",
+    "#/c/4.6"
+   ],
+   "4.7": [
+    "Classi di dispositivi e accesso diretto alla memoria",
+    "#/c/4.7"
+   ],
+   "5.1": [
+    "Processi, stati e cambi di contesto",
+    "#/c/5.1"
+   ],
+   "5.2": [
+    "Creazione dei processi, sostituzione del programma e terminazione",
+    "#/c/5.2"
+   ],
+   "5.3": [
+    "Scheduling della CPU e condivisione del tempo",
+    "#/c/5.3"
+   ],
+   "5.4": [
+    "Thread, concorrenza ed esecuzione parallela",
+    "#/c/5.4"
+   ],
+   "5.5": [
+    "Stato condiviso, sezioni critiche e semafori",
+    "#/c/5.5"
+   ],
+   "5.6": [
+    "Semafori contatori e problemi classici di sincronizzazione",
+    "#/c/5.6"
+   ],
+   "5.7": [
+    "Deadlock, starvation e livelock",
+    "#/c/5.7"
+   ],
+   "6.1": [
+    "Gerarchie di memoria e località",
+    "#/c/6.1"
+   ],
+   "6.2": [
+    "Memoria virtuale e paginazione su richiesta",
+    "#/c/6.2"
+   ],
+   "6.3": [
+    "Traduzione degli indirizzi in codice",
+    "#/c/6.3"
+   ],
+   "6.4": [
+    "TLB e tabelle delle pagine multilivello",
+    "#/c/6.4"
+   ],
+   "6.5": [
+    "File, nomi e allocazione",
+    "#/c/6.5"
+   ],
+   "6.6": [
+    "Consistenza e recupero dopo un arresto",
+    "#/c/6.6"
+   ],
+   "6.7": [
+    "Protezione, cifratura e audit",
+    "#/c/6.7"
+   ]
+  }
+ },
+ "geostat": {
+  "repo": "Lab_Geo",
+  "letto": "d2cc502 2026-11-29",
+  "pagine": {
+   "M01": [
+    "Introduzione a R e all’analisi dei dati",
+    "#lezione-M01"
+   ],
+   "M02": [
+    "R e gestione dei dati",
+    "#lezione-M02"
+   ],
+   "M03": [
+    "Descrivere e visualizzare i dati",
+    "#lezione-M03"
+   ],
+   "M04": [
+    "Probabilità, variabilità e simulazione",
+    "#lezione-M04"
+   ],
+   "M05": [
+    "Campionamento, stima e incertezza",
+    "#lezione-M05"
+   ],
+   "M06": [
+    "Confrontare gruppi e valutare ipotesi",
+    "#lezione-M06"
+   ],
+   "M07": [
+    "Relazioni tra variabili e regressione",
+    "#lezione-M07"
+   ],
+   "M08": [
+    "Analisi multivariata dei campioni",
+    "#lezione-M08"
+   ],
+   "M09": [
+    "Serie temporali ambientali",
+    "#lezione-M09"
+   ],
+   "M10": [
+    "Previsione e progetto statistico",
+    "#lezione-M10"
+   ],
+   "M11": [
+    "Statistica spaziale",
+    "#lezione-M11"
+   ],
+   "M12": [
+    "Raster, telerilevamento e morfometria",
+    "#lezione-M12"
+   ],
+   "M13": [
+    "Cronologie e archivi sedimentari",
+    "#lezione-M13"
+   ],
+   "M14": [
+    "Estremi, pericolosità e rischio",
+    "#lezione-M14"
+   ],
+   "M15": [
+    "Riproducibilità e progetto di analisi",
+    "#lezione-M15"
+   ],
+   "M16": [
+    "Classificazione e validazione",
+    "#lezione-M16"
+   ],
+   "M17": [
+    "Dati composizionali",
+    "#lezione-M17"
+   ],
+   "M18": [
+    "Dati direzionali",
+    "#lezione-M18"
+   ],
+   "M19": [
+    "Datazione radiometrica",
+    "#lezione-M19"
+   ],
+   "M20": [
+    "Modelli lineari generalizzati",
+    "#lezione-M20"
+   ],
+   "M21": [
+    "Inferenza bayesiana",
+    "#lezione-M21"
+   ],
+   "P01": [
+    "Geometria dei pori e permeabilità",
+    "#lezione-P01"
+   ],
+   "P02": [
+    "Foraminiferi, coppe e campagne",
+    "#lezione-P02"
+   ],
+   "P03": [
+    "Il Nilo: livelli e dipendenza temporale",
+    "#lezione-P03"
+   ],
+   "P04": [
+    "Un geyser: associazione e previsione",
+    "#lezione-P04"
+   ],
+   "P05": [
+    "CO₂: tendenza e calendario stagionale",
+    "#lezione-P05"
+   ],
+   "P06": [
+    "Dai campioni alla validazione spaziale",
+    "#lezione-P06"
+   ],
+   "P07": [
+    "Terreno, pendenze e sintesi territoriali",
+    "#lezione-P07"
+   ],
+   "P08": [
+    "Collocare nel tempo il massimo di un proxy",
+    "#lezione-P08"
+   ],
+   "P09": [
+    "Un livello raro e la sua incertezza",
+    "#lezione-P09"
+   ],
+   "P10": [
+    "Un’analisi ricostruibile e verificabile",
+    "#lezione-P10"
+   ],
+   "P11": [
+    "Classificare nuove stazioni sintetiche",
+    "#lezione-P11"
+   ],
+   "T00": [
+    "Programmazione scientifica in R e Python",
+    "#lezione-T00"
+   ]
+  }
+ }
+}

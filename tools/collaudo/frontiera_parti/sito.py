@@ -37,6 +37,7 @@ async def giro(browser, lingua):
     await pg.wait_for_selector('.libro[data-formule=pronte]', timeout=120000)
     await pg.wait_for_timeout(600)
     v.check('la lezione si apre ed entra in «Riprendi»', await pg.evaluate(ULTIMA_LETTURA) == 'autovalori-1')
+    v.check('la lezione rimanda alle Artes', await pg.locator('.libro:not([hidden]) .artes a').count() > 0)
     await pg.keyboard.press('Escape')
     await pg.wait_for_selector('.fr-galassie li')
     await pg.keyboard.press('Escape')

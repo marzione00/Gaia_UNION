@@ -2385,9 +2385,21 @@
     flex: none;
 }
 .fr-stazioni .spenta {
-    padding: 4px 0 4px 14px;
-    color: #93a5c4;
     border-left: 1px solid #273754;
+}
+.fr-stazioni .spenta button,
+.libro .fr-pannello .fr-stazioni .spenta button {
+    margin: 0;
+    padding: 6px 13px;
+    background: none;
+    border-color: transparent;
+    font-weight: 400;
+    color: #aeb9cb;
+}
+.fr-stazioni .spenta button:hover,
+.libro .fr-pannello .fr-stazioni .spenta button:hover {
+    border-color: var(--c);
+    color: #eef2f8;
 }
 .fr-allestimento {
     margin-top: 20px;

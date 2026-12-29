@@ -8,6 +8,10 @@ Dalla 3.2.0 il sito passa da una galassia a molte. La prima resta quella del cat
 
 Indirizzi, uguali nel sito 3D e nella versione leggera: `#/frontiera` (l'ammasso; nella versione leggera l'elenco), `#/frontiera?vista=elenco`, `#/frontiera?galassia=quantum&stazione=qubit`, `#/frontiera?lab=circuiti`, `#/frontiera?lezione=autovalori-1&s=esercizi`. `luogo()` in `ammasso.js` dice quale voce vince quando ce n'è più d'una.
 
+## I rimandi alle Artes
+
+Una stazione indica le pagine delle altre opere dell'autore in cui il suo argomento continua; il riquadro compare nel pannello della stazione e alla fine di ciascuna delle sue lezioni. Una stazione in allestimento lo mostra subito, così chi cerca un tema di Vallarcana trova già da dove cominciare. I rimandi si scrivono in `sources/artes/rimandi.txt`, una riga per stazione o per unità; il procedimento è nella [guida delle Artes](../../tools/artes/LEGGIMI.md).
+
 ## L'ammasso e le mappe
 
 Il sito 3D mostra sei galassie insieme, la prima e le cinque della frontiera, e una mappa per ciascuna delle cinque. Un solo codice le genera: `src/frontiera/forme.js` ha una funzione per forma (`stelle`), una per i posti delle stazioni (`posti`), una per la disposizione delle galassie sullo schermo (`griglia`) e una per la mappa piana (`mappa`). Una galassia nuova chiede una voce in ciascuna delle prime due. La forma di una stazione dice il suo stato: un anello acceso con quattro bracci, uno per lezione, che si riempiono con la lettura; un cerchio spento finché la stazione è in allestimento, cioè finché nel registro il suo elenco `lezioni` è vuoto.

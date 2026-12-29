@@ -4,6 +4,7 @@ Strumenti che chiedono Python 3 o un browser. Il sito funziona e si costruisce s
 
 | Cartella | Contenuto |
 |---|---|
+| `artes/` | I rimandi alle altre opere dell'autore: indice delle loro pagine, registro, controllo degli indirizzi ([guida](artes/LEGGIMI.md)) |
 | `collaudo/` | Le prove nel browser. `tutto.mjs` le lancia (`npm run collaudo`), `comune.py` contiene ciò che condividono, `frontiera_parti/` le parti della più lunga |
 | `confronto/` | Il confronto fra due versioni del sito (`npm run confronta`) |
 | `lezioni/` | Scrivere, controllare e fotografare le lezioni della frontiera ([guida](lezioni/LEGGIMI.md)) |

@@ -248,6 +248,6 @@ A program finds the maximum of a list. Which test says more, after one with rand
 
 **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), for those who want to know what lies underneath.
 
-**After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: C. Böhm and G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, first chapters.

@@ -1,0 +1,72 @@
+{
+    "programmandi": {
+        "nome": "Ars Programmandi",
+        "lingua": "it-en",
+        "galassia": "informatica",
+        "it": "Sei linguaggi, dall’assembly a R, da imparare ed eseguire nel browser seguendo il programma un passo alla volta.",
+        "en": "Six languages, from assembly to R, to learn and run in the browser while following the program one step at a time."
+    },
+    "quantica": {
+        "nome": "Ars Computandi Quantica",
+        "lingua": "it-en",
+        "galassia": "quantum",
+        "it": "Manuale di calcolo quantistico e crittografia post-quantistica: le origini, l’algebra, la meccanica e un laboratorio per circuiti in OpenQASM 3.",
+        "en": "A textbook on quantum computing and post-quantum cryptography: origins, algebra, mechanics and a laboratory for circuits in OpenQASM 3."
+    },
+    "lectiones": {
+        "nome": "Ars Computandi Quantica · Lectiones",
+        "lingua": "it-en",
+        "galassia": "quantum",
+        "it": "Il corso universitario di quantum e post-quantum computing: slide, letture, verifiche ed esperimenti di ogni modulo.",
+        "en": "The university course on quantum and post-quantum computing: English slides of every module; the study pages are in Italian."
+    },
+    "custodiendi": {
+        "nome": "Ars Cyberspatii Custodiendi",
+        "lingua": "it-en",
+        "galassia": "cybersecurity",
+        "it": "La sicurezza informatica dalle origini alle norme, con un laboratorio in cui i protocolli si scrivono, si seguono e si mettono alla prova.",
+        "en": "Computer security from its origins to its rules, with a laboratory in which protocols are written, followed and put to the test."
+    },
+    "inferendi": {
+        "nome": "Ars Inferendi",
+        "lingua": "it-en",
+        "galassia": "dati",
+        "it": "Teoria dell’informazione, inferenza e apprendimento automatico, narrati attraverso l’archivio orbitale di una piccola luna.",
+        "en": "Information theory, inference and machine learning, told through the orbital archive of a small moon."
+    },
+    "cybernetica": {
+        "nome": "Ars Cybernetica",
+        "lingua": "it-en",
+        "galassia": "gaia",
+        "it": "I sistemi che si regolano: macchine, difese immunitarie, virus informatici, popolazioni e biosfera, osservati su un’isola vulcanica.",
+        "en": "Systems that regulate themselves: machines, immune defences, computer viruses, populations and the biosphere, observed on a volcanic island."
+    },
+    "modellandi": {
+        "nome": "Ars Modellandi Mathematica · Lectiones",
+        "lingua": "en",
+        "galassia": "matematica",
+        "it": "Equazioni differenziali e modelli matematici: il corso universitario, con slide, note e laboratori numerici.",
+        "en": "Differential equations and mathematical modelling: the university course, with slides, notes and numerical laboratories."
+    },
+    "fabulandi": {
+        "nome": "Ars Fabulandi et Philosophandi",
+        "lingua": "it-en",
+        "galassia": null,
+        "it": "I miti narrati di nuovo dalle fonti e le filosofie a confronto; nove dialoghi accostano un passo antico a un problema delle scienze.",
+        "en": "Myths told anew from their sources and philosophies compared; nine dialogues set an ancient passage beside a problem of the sciences."
+    },
+    "sistemi": {
+        "nome": "SistemiLab",
+        "lingua": "it",
+        "galassia": "informatica",
+        "it": "L’architettura dei calcolatori, dal bit alla memoria virtuale, per unità costruite attorno a un esperimento.",
+        "en": "Computer architecture, from the bit to virtual memory, in units built around an experiment."
+    },
+    "geostat": {
+        "nome": "GeoStat Lab",
+        "lingua": "it",
+        "galassia": "dati",
+        "it": "Statistica e programmazione in R per le scienze della Terra, con esperimenti su dati simulati e misurati.",
+        "en": "Statistics and programming in R for the Earth sciences, with experiments on simulated and measured data."
+    }
+}

@@ -29,6 +29,10 @@ function sourceRows() {
                 ' nuclei guidati: 25 di matematica, 40 di fisica, 25 di chimica e 35 di biologia, orientata all’astrobiologia, con modelli ed esercizi specifici. Non sono manuali integrali: revisione scientifico-didattica umana da completare.'
         ],
         [
+            'LE ARTES',
+            'Le altre opere dell’autore: Ars Programmandi, Ars Computandi Quantica, Ars Cyberspatii Custodiendi, Ars Inferendi, Ars Cybernetica, Ars Modellandi Mathematica, Ars Fabulandi et Philosophandi, SistemiLab e GeoStat Lab. Stazioni e capitoli indicano la pagina da cui continuare; l’elenco con i collegamenti chiude la pagina «Elenco e laboratori» della frontiera.'
+        ],
+        [
             'RENDERING',
             'Tutti i pixel visibili del sito sono composti in WebGL 2. Testi matematici e pagine originali sono texture tipografiche su superfici GPU. Il livello semantico non visibile supporta tastiera e lettura assistita.'
         ]

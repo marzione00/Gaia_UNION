@@ -276,7 +276,7 @@ Un programma trova il massimo di una lista. Quale prova dice di più, dopo avern
 :::
 **Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), per chi vuole sapere che cosa c'è sotto.
 @ **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), for those who want to know what lies underneath.
-**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
-@ **After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python).
+@ **After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 **Per approfondire**: C. Böhm e G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, primi capitoli.
 @ **Further reading**: C. Böhm and G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, first chapters.

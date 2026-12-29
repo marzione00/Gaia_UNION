@@ -1,4 +1,5 @@
 /** Moduli, capitoli e frontiera nella versione leggera. */
+import { caricaArtes, posto } from '../artes.js';
 import { BookReader } from '../book/reader.js';
 import { creaAmmasso, indirizzo as indirizzoFrontiera } from '../frontiera/ammasso.js';
 import { setReview, touchRecent } from '../moduli/biblioteca.js';
@@ -85,6 +86,10 @@ export function apriCapitolo(unit, sezione) {
             if (setSolved(diario.data, u, x, v)) diario.save();
         },
         isSolved: (u, x) => diario.data.solved.includes(solvedKey(u, x)),
+        after: u => {
+            caricaArtes(json);
+            return posto('luogo', u);
+        },
         unitInfo: u => ({ title: titoloDi(u), area: '' }),
         top: alto,
         labels: { close: 'Elenco delle unità', closeShort: 'Unità' }
