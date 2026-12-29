@@ -100,6 +100,7 @@ async function caricaFrontiera() {
         scena: true,
         fetchText: path => text(path, 'Lezione mancante: '),
         vai: apriFrontiera,
+        chiesto: () => state.frontiera || {},
         esci: leaveFrontiera,
         unita: (unit, anchor) => openChapter(unit, anchor),
         top: barHeight,

@@ -62,7 +62,7 @@ Eseguiti il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parti `sito` e `ammasso` | 48 verifiche |
+| … frontiera, parti `sito` e `ammasso` | 50 verifiche |
 | … frontiera, parte `lezioni`, tutte le 380 lezioni nelle due lingue | 1157 verifiche |
 | … frontiera, parte `giri`, tutti gli 85 laboratori | 3746 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |

@@ -329,6 +329,26 @@ test('si risale di un livello alla volta, e una lezione si chiude dove è nata',
             F.mostra({ galassia: 'andromeda' });
             assert.deepEqual(F.qui, {});
         }
+        // Due Esc prima che la pagina si ridisegni salgono di due livelli, e il terzo esce.
+        let chiesto = { galassia: 'quantum', stazione: 'qubit' },
+            fuori = 0;
+        const lenta = new Frontiera({
+            ammasso: A,
+            scena: true,
+            fetchText: async () => '',
+            vai: d => (chiesto = d),
+            chiesto: () => chiesto,
+            esci: () => fuori++
+        });
+        lenta.mostra(chiesto);
+        lenta.sali();
+        lenta.sali();
+        assert.deepEqual([lenta.qui, chiesto, fuori], [{ galassia: 'quantum', stazione: 'qubit' }, {}, 0]);
+        assert.equal(lenta.sali(), false);
+        assert.equal(fuori, 1);
+        // La rotella parte invece dal luogo disegnato: una spinta lunga vale un livello solo.
+        lenta.sali(lenta.qui);
+        assert.deepEqual([chiesto, fuori], [{ galassia: 'quantum' }, 1]);
         // Ogni laboratorio sta in una stazione della sua galassia.
         const { LABORATORI } = await import('../../src/frontiera/laboratori/indice.js');
         for (const [k, L] of Object.entries(LABORATORI)) assert.equal(A.stazione(L.stazione)?.galassia, L.galassia, k);
