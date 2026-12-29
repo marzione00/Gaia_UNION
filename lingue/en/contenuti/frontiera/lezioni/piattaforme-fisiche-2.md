@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-2
-titolo: An atom made of metal
+titolo: The transmon qubit
 sottotitolo: An electrical circuit with energy levels, and the trick that isolates two of them
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ You have a perfect generator, capable of very short pulses. Why do you not use a
 - The anharmonicity sets the speed of the gates: a few times $\tfrac1{|\alpha|}$, that is some twenty nanoseconds.
 :::
 
-**Before this lesson**: [Two levels in a warm world](unit:piattaforme-fisiche-1); [Energy, time, pushes](unit:osservabili-e-autovalori-4).
+**Before this lesson**: [Temperature and state preparation](unit:piattaforme-fisiche-1); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4).
 
-**After this lesson**: [Atoms, ions and a laser](unit:piattaforme-fisiche-3).
+**After this lesson**: [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3).
 
 **Further reading**: J. Koch and others, “Charge-insensitive qubit design derived from the Cooper pair box”, 2007; Y. Nakamura, Y. A. Pashkin, J. S. Tsai, “Coherent control of macroscopic quantum states in a single-Cooper-pair box”, 1999; F. Motzoi and others, “Simple pulses for elimination of leakage in weakly nonlinear qubits”, 2009; Royal Swedish Academy of Sciences, *The Nobel Prize in Physics 2025*.

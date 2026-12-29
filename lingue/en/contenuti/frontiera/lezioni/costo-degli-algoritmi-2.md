@@ -245,7 +245,7 @@ Which change of base changes the growth?
 - Amortised cost is a guaranteed total; a single operation can be expensive.
 :::
 
-**Before this lesson**: [How much it grows](unit:costo-degli-algoritmi-1), [Where to put things](unit:strutture-dati-1).
+**Before this lesson**: [Order of growth](unit:costo-degli-algoritmi-1), [Arrays, lists, stacks and queues](unit:strutture-dati-1).
 
 **After this lesson**: [Recurrences and the master theorem](unit:costo-degli-algoritmi-3).
 

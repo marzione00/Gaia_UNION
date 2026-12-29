@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-3
-titolo: Scrivere un analizzatore
+titolo: Analizzatori per grammatiche LL(1)
 sottotitolo: Una funzione per ogni variabile, un simbolo guardato in anticipo, e l'albero si costruisce leggendo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -281,8 +281,8 @@ Su `2+*3` la calcolatrice protesta al secondo segno. Perché proprio lì?
 - La discesa ricorsiva dà a ogni variabile una funzione.
 :::
 
-**Prima di questa lezione**: [Due alberi, due significati](unit:grammatiche-e-analizzatori-2), [Dove mettere le cose](unit:strutture-dati-1).
+**Prima di questa lezione**: [Ambiguità delle grammatiche](unit:grammatiche-e-analizzatori-2), [Array, liste, pile e code](unit:strutture-dati-1).
 
-**Dopo questa lezione**: [Una pila, e i suoi confini](unit:grammatiche-e-analizzatori-4).
+**Dopo questa lezione**: [Automi a pila e lemma di iterazione](unit:grammatiche-e-analizzatori-4).
 
 **Per approfondire**: R. Nystrom, *Crafting Interpreters*, 2021, la prima parte; A. V. Aho e altri, *Compilers: Principles, Techniques, and Tools*, capitolo 4.

@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-4
-titolo: Una superficie di qubit
+titolo: Codici di superficie
 sottotitolo: Domande corte fra vicini, un detective che indovina, e una soglia sotto la quale crescere conviene
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -299,6 +299,6 @@ Per ridurre i qubit fisici di un calcolo, quale di questi progressi aiuta meno?
 - Un qubit logico affidabile costa oggi da centinaia a migliaia di qubit fisici, $2d^2-1$ per le superfici.
 :::
 
-**Prima di questa lezione**: [Le tre carte del mago](unit:correzione-degli-errori-3); [Leggere un annuncio](unit:piattaforme-fisiche-4).
+**Prima di questa lezione**: [Codice di Steane e stabilizzatori](unit:correzione-degli-errori-3); [Metriche di prestazione](unit:piattaforme-fisiche-4).
 
 **Per approfondire**: A. Yu. Kitaev, «Fault-tolerant quantum computation by anyons», 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, «Topological quantum memory», 2002; Google Quantum AI, «Quantum error correction below the surface code threshold», 2025; S. Bravyi e altri, «High-threshold and low-overhead fault-tolerant quantum memory», 2024.

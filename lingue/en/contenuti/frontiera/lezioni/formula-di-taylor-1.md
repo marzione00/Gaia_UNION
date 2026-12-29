@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-1
-titolo: Copying a function with a polynomial
+titolo: The Taylor polynomial
 sottotitolo: Value, slope, curvature: every extra detail is one more degree
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Why are odd powers missing from the polynomial of the cosine at zero?
 - The error resembles the first term left out.
 :::
 
-**Before this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Before this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
 
-**After this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**After this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
 
 **Further reading**: S. Strogatz, *Infinite Powers*; G. G. Joseph, *The Crest of the Peacock*.

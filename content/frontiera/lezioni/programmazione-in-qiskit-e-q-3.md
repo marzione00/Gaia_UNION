@@ -1,6 +1,6 @@
 ---
 unit: programmazione-in-qiskit-e-q-3
-titolo: Quante volte eseguirlo
+titolo: Numero di esecuzioni e incertezza
 sottotitolo: Dalle letture alle probabilità, con la loro incertezza, e che cosa succede al circuito prima di partire
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -94,7 +94,7 @@ Attenzione quando i confronti sono molti: guardando cento esiti diversi, cinque 
 
 **Quando basta poco.** Molti algoritmi cercano una risposta che si può **controllare**, come un divisore di un numero. Lì contare è inutile: si ripete finché una risposta supera il controllo. Se ogni esecuzione riesce con probabilità $p$, dopo $k$ tentativi si è fallito sempre con probabilità $(1-p)^k$, che scende in fretta.
 
-**Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Lo stesso con meno porte](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
+**Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
 
 ::: approfondimento Contare in modo quantistico
 La legge $\tfrac1{\sqrt N}$ vale quando ogni esecuzione è separata dalle altre. Se invece si ripete il circuito $N$ volte **prima** di misurare, le ampiezze si accumulano, e l'errore può scendere come $\tfrac1N$. È la stima di ampiezza, parente stretta della ricerca di Grover, che si incontrerà fra gli algoritmi. Il prezzo è un circuito $N$ volte più lungo, e quindi più esposto ai guasti.
@@ -288,8 +288,8 @@ Un algoritmo restituisce un fattore di un numero con probabilità $\tfrac13$ a o
 - Prima dell'esecuzione il circuito viene tradotto: il numero di porte doppie dopo la traduzione è quello che conta.
 :::
 
-**Prima di questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2); per le incertezze, [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
+**Prima di questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2); per le incertezze, [Interpretazione del margine d'errore](unit:intervalli-di-confidenza-4).
 
-**Dopo questa lezione**: [Un esperimento intero](unit:programmazione-in-qiskit-e-q-4).
+**Dopo questa lezione**: [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, capitolo 1; la documentazione di Qiskit, *Transpiler stages*.

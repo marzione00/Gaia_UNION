@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-1
-titolo: Leggi scritte come pendenze
+titolo: Equazioni differenziali e problema di Cauchy
 sottotitolo: Quando si conosce il ritmo di una grandezza e si cerca la grandezza
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ $y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
 - Un bilancio fra entrate e uscite è il modo più sicuro di scriverne una.
 :::
 
-**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+**Prima di questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
 
-**Dopo questa lezione**: [Una soluzione, una sola](unit:equazioni-differenziali-2).
+**Dopo questa lezione**: [Esistenza e unicità della soluzione](unit:equazioni-differenziali-2).
 
 **Per approfondire**: S. H. Strogatz, *Nonlinear Dynamics and Chaos*, i capitoli 2 e 3; V. I. Arnold, *Equazioni differenziali ordinarie*, il primo capitolo.

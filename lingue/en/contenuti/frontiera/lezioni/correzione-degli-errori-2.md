@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-2
-titolo: Every error is made of two
+titolo: The Shor code
 sottotitolo: Whoever repairs flips and signs repairs anything, and nine qubits are enough
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -283,8 +283,8 @@ The code with nine qubits has a final error of about $16p^2$. When does it make 
 - The minimum number of qubits for repairing any one error is five.
 :::
 
-**Before this lesson**: [Three qubits for one](unit:correzione-degli-errori-1); [Noise has a shape](unit:matrici-densita-e-canali-3).
+**Before this lesson**: [The repetition code](unit:correzione-degli-errori-1); [Quantum channels](unit:matrici-densita-e-canali-3).
 
-**After this lesson**: [The magician's three cards](unit:correzione-degli-errori-3).
+**After this lesson**: [The Steane code and stabilizers](unit:correzione-degli-errori-3).
 
 **Further reading**: P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, 1995; R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, “Perfect quantum error correcting code”, 1996; E. Knill, R. Laflamme, “Theory of quantum error-correcting codes”, 1997; N. D. Mermin, *Quantum Computer Science*, chapter 5.

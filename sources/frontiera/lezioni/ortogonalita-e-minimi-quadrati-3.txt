@@ -1,6 +1,6 @@
 unit: ortogonalita-e-minimi-quadrati-3
-titolo: Raddrizzare una base, risolvere i minimi quadrati ¦ Straightening a basis, solving least squares
-sottotitolo: Gram e Schmidt, la fattorizzazione QR, le equazioni normali ¦ Gram-Schmidt, the QR factorisation, the normal equations
+titolo: Procedimento di Gram-Schmidt e minimi quadrati ¦ The Gram-Schmidt process and least squares
+sottotitolo: Raddrizzare una base, la fattorizzazione QR, le equazioni normali ¦ Straightening a basis, the QR factorisation, the normal equations
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -314,9 +314,9 @@ Per quale modello si possono scrivere direttamente le equazioni normali nelle in
 - Il modello può avere curve di ogni tipo, purché sia lineare nelle incognite.
 @ The model can contain curves of every kind, as long as it is linear in the unknowns.
 :::
-**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) e [L'eliminazione, una mossa alla volta](unit:sistemi-lineari-3).
-@ **Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) and [Elimination, one move at a time](unit:sistemi-lineari-3).
-**Dopo questa lezione**: [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
-@ **After this lesson**: [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Prima di questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2) e [Algoritmo di eliminazione di Gauss](unit:sistemi-lineari-3).
+@ **Before this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2) and [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
+**Dopo questa lezione**: [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
+@ **After this lesson**: [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 **Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni su QR e minimi quadrati; Å. Björck, *Numerical Methods for Least Squares Problems*.
 @ **Further reading**: L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, the lectures on QR and least squares; Å. Björck, *Numerical Methods for Least Squares Problems*.

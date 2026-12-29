@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-4
-titolo: Addestrare, dosare, progettare
+titolo: Discesa del gradiente e condizionamento
 sottotitolo: Perché le valli strette rallentano, come si accelera, che cosa si sta davvero ottimizzando
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Un algoritmo di consegne minimizza i chilometri e trova un piano in cui un autis
 - La funzione da minimizzare è una scelta: ciò che dimentica viene sacrificato.
 :::
 
-**Prima di questa lezione**: [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3). Per la retropropagazione: [Errori, reti, temperature](unit:funzioni-di-piu-variabili-4).
+**Prima di questa lezione**: [Moltiplicatori di Lagrange](unit:ottimizzazione-libera-e-vincolata-3). Per la retropropagazione: [Propagazione delle incertezze e retropropagazione](unit:funzioni-di-piu-variabili-4).
 
-**Dopo questa lezione**: [Volumi a fette](unit:integrali-multipli-1).
+**Dopo questa lezione**: [Integrale doppio e teorema di Fubini](unit:integrali-multipli-1).
 
 **Per approfondire**: I. Goodfellow, Y. Bengio e A. Courville, *Deep Learning*, il capitolo 8; G. Goh, *Why Momentum Really Works*, Distill, 2017.

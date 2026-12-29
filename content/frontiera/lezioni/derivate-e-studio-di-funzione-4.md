@@ -1,7 +1,7 @@
 ---
 unit: derivate-e-studio-di-funzione-4
-titolo: Scegliere il meglio
-sottotitolo: Problemi di ottimo, errori che si propagano, e due metodi con cui un programma usa la derivata per cercare
+titolo: Problemi di ottimo e propagazione degli errori
+sottotitolo: Ricerca del valore migliore, misure inesatte, e due metodi con cui un programma usa la derivata per cercare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -241,8 +241,8 @@ La discesa del gradiente con passi piccoli si ferma in un punto. Quel punto è d
 - Newton raddoppia le cifre, e vuole una buona partenza. La discesa vuole il passo giusto.
 :::
 
-**Prima di questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
+**Prima di questa lezione**: [Studio di funzione](unit:derivate-e-studio-di-funzione-3).
 
-**Dopo questa lezione**: [Copiare una funzione con un polinomio](unit:formula-di-taylor-1).
+**Dopo questa lezione**: [Polinomio di Taylor](unit:formula-di-taylor-1).
 
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 1 e 9; A. Quarteroni, R. Sacco, F. Saleri e P. Gervasio, *Matematica numerica*, il capitolo 6.

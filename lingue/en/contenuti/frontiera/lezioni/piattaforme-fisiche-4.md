@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-4
-titolo: Reading an announcement
+titolo: Performance metrics
 sottotitolo: How many qubits, how precise, for how many gates: the numbers that decide and those that distract
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -290,8 +290,8 @@ On a circuit the expected errors are $0.3$ for single gates, $1.3$ for pairs, $0
 - Repeating and cleaning up afterwards costs exponentially: for long programs errors must be corrected during the computation.
 :::
 
-**Before this lesson**: [Atoms, ions and a laser](unit:piattaforme-fisiche-3); [A whole experiment](unit:programmazione-in-qiskit-e-q-4).
+**Before this lesson**: [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3); [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4).
 
-**After this lesson**: [Three qubits for one](unit:correzione-degli-errori-1).
+**After this lesson**: [The repetition code](unit:correzione-degli-errori-1).
 
 **Further reading**: E. Magesan, J. M. Gambetta, J. Emerson, “Scalable and robust randomized benchmarking of quantum processes”, 2011; A. W. Cross and others, “Validating quantum computers using randomized model circuits”, 2019; Google Quantum AI, *Willow Spec Sheet*, 2024; A. Ransford and others, “A 98-qubit trapped-ion quantum computer with all-to-all connectivity”, 2026.

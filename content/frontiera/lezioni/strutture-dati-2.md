@@ -1,7 +1,7 @@
 ---
 unit: strutture-dati-2
-titolo: La casella si calcola
-sottotitolo: Trovare un nome fra dieci milioni senza cercarlo: la tabella hash, le sue collisioni e il loro prezzo esatto
+titolo: Tabelle hash
+sottotitolo: Trovare un nome fra dieci milioni senza cercarlo, e il prezzo esatto delle collisioni
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -249,8 +249,8 @@ Rispetto a un elenco ordinato, che cosa una tabella hash fa **peggio**?
 - Si perde l'ordine: per gli intervalli serve un'altra struttura.
 :::
 
-**Prima di questa lezione**: [Dove mettere le cose](unit:strutture-dati-1), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1). Il conto dei compleanni è in [Code, copie, collisioni](unit:variabili-discrete-4).
+**Prima di questa lezione**: [Array, liste, pile e code](unit:strutture-dati-1), [Aritmetica delle classi di resto](unit:aritmetica-modulare-1). Il conto dei compleanni è in [Occupazioni, tentativi, collisioni](unit:variabili-discrete-4).
 
-**Dopo questa lezione**: [Alberi che restano bassi](unit:strutture-dati-3).
+**Dopo questa lezione**: [Alberi di ricerca bilanciati](unit:strutture-dati-3).
 
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, il capitolo sull'hashing; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sulle tabelle hash.

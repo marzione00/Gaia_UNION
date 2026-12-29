@@ -1,6 +1,6 @@
 unit: doppia-fenditura-e-ampiezze-3
-titolo: Due specchi e un fotone ¦ Two mirrors and a photon
-sottotitolo: Gli interferometri, e il prezzo di sapere la strada ¦ Interferometers, and the price of knowing the path
+titolo: Interferometro di Mach-Zehnder ¦ The Mach-Zehnder interferometer
+sottotitolo: Due strade per un fotone, e il prezzo di sapere quale ¦ Two paths for a photon, and the price of knowing which
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 Un fotone alla volta entra in una scatola con due specchi semiriflettenti, due specchi normali e due contatori. Il contatore $B$ tace da ore: scatta sempre $A$. Allora metti una mano su una delle due strade. Metà dei fotoni si ferma sulla mano, com'è ovvio. E $B$ comincia a scattare. Come può un ostacolo far arrivare luce dove prima non arrivava?
 @ One photon at a time enters a box with two half-silvered mirrors, two ordinary mirrors and two counters. Counter $B$ has been silent for hours: it is always $A$ that clicks. Then you put a hand on one of the two paths. Half of the photons stop on the hand, as is obvious. And $B$ starts clicking. How can an obstacle make light arrive where none arrived before?
 :::
-Le due fenditure sono belle da vedere, ma scomode: strade infinite, uno schermo intero, frange da contare. Un **interferometro** riduce tutto all'osso. Due strade, due finali, una fase da regolare. È il modo migliore di vedere all'opera le tre regole, ed è lo strumento con cui si misurano le distanze più piccole mai misurate.
-@ The two slits are beautiful to look at and awkward to use: infinitely many paths, a whole screen, fringes to count. An **interferometer** strips everything to the bone. Two paths, two endings, one phase to adjust. It is the best way to see the three rules at work, and it is the instrument with which the smallest distances ever measured are measured.
+Le due fenditure sono belle da vedere, ma scomode: strade infinite, uno schermo intero, frange da contare. Un **interferometro** riduce tutto all'osso. Due strade, due finali, una fase da regolare. È il modo migliore di vedere all'opera le tre regole, ed è lo strumento con cui si misurano le distanze più piccole mai misurate. Questo schema porta i nomi di Ludwig Mach e Ludwig Zehnder.
+@ The two slits are beautiful to look at and awkward to use: infinitely many paths, a whole screen, fringes to count. An **interferometer** strips everything to the bone. Two paths, two endings, one phase to adjust. It is the best way to see the three rules at work, and it is the instrument with which the smallest distances ever measured are measured. This layout bears the names of Ludwig Mach and Ludwig Zehnder.
 
 # idea
 ::: idea Un bivio e una riunione ¦ A fork and a reunion
@@ -97,8 +97,8 @@ Un raggio molto debole contiene in media meno di un fotone, ma ogni tanto due in
 = $$P_A=\tfrac14\bigl(1+1+2\,\mathrm{Re}\,e^{i\varphi}\braket{m_0}{m_1}\bigr).$$
 Se $\braket{m_0}{m_1}=V e^{i\gamma}$, si ottiene $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. La nitidezza è $V$, e un eventuale $\gamma$ sposta soltanto le frange. $\square$
 @ If $\braket{m_0}{m_1}=V e^{i\gamma}$, we get $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. The sharpness is $V$, and any $\gamma$ merely shifts the fringes. $\square$
-**La conoscenza.** Due vettori unitari che formano un angolo $\vartheta$ hanno prodotto interno $\cos\vartheta$. Il modo migliore di distinguerli sbaglia con probabilità $\tfrac{1-\sin\vartheta}2$: lo dimostreremo in [Distinguere due stati](unit:misura-e-regola-di-born-3). Quindi $K=\sin\vartheta$, $V=\cos\vartheta$, e la somma dei quadrati è $1$ per Pitagora. $\square$
-@ **The knowledge.** Two unit vectors forming an angle $\vartheta$ have inner product $\cos\vartheta$. The best way of telling them apart errs with probability $\tfrac{1-\sin\vartheta}2$: we shall prove it in [Telling two states apart](unit:misura-e-regola-di-born-3). So $K=\sin\vartheta$, $V=\cos\vartheta$, and the sum of the squares is $1$ by Pythagoras. $\square$
+**La conoscenza.** Due vettori unitari che formano un angolo $\vartheta$ hanno prodotto interno $\cos\vartheta$. Il modo migliore di distinguerli sbaglia con probabilità $\tfrac{1-\sin\vartheta}2$: lo dimostreremo in [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3). Quindi $K=\sin\vartheta$, $V=\cos\vartheta$, e la somma dei quadrati è $1$ per Pitagora. $\square$
+@ **The knowledge.** Two unit vectors forming an angle $\vartheta$ have inner product $\cos\vartheta$. The best way of telling them apart errs with probability $\tfrac{1-\sin\vartheta}2$: we shall prove it in [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3). So $K=\sin\vartheta$, $V=\cos\vartheta$, and the sum of the squares is $1$ by Pythagoras. $\square$
 **Perché le due uscite sono opposte.** Le ampiezze verso $A$ e verso $B$ formano una matrice che conserva la lunghezza di ogni vettore, perché un fotone che entra deve uscire. Le sue righe sono allora perpendicolari: se la prima è $\tfrac1{\sqrt2}(1,1)$, la seconda è $\tfrac1{\sqrt2}(1,-1)$ a meno di una fase. Il segno meno è obbligato. $\square$
 @ **Why the two exits are opposite.** The amplitudes towards $A$ and towards $B$ form a matrix that preserves the length of every vector, because a photon that enters must come out. Its rows are then perpendicular: if the first is $\tfrac1{\sqrt2}(1,1)$, the second is $\tfrac1{\sqrt2}(1,-1)$ up to a phase. The minus sign is forced. $\square$
 
@@ -120,8 +120,8 @@ Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chil
 @ **The lengthening.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metres, two hundred times less than the radius of a proton.
 **La fase.** Trecento passaggi lo portano a $1{,}2\cdot10^{-15}$ metri: $\varphi=2\pi\cdot\tfrac{1{,}2\cdot10^{-15}}{1{,}064\cdot10^{-6}}\approx 7{,}1\cdot10^{-9}$ radianti.
 @ **The phase.** Three hundred passages bring it to $1.2\cdot10^{-15}$ metres: $\varphi=2\pi\cdot\tfrac{1.2\cdot10^{-15}}{1.064\cdot10^{-6}}\approx 7.1\cdot10^{-9}$ radians.
-**I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Dalla fase alla misura](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
-@ **The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [From phase to measurement](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
+**I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Interferometria di fase](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
+@ **The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [Phase interferometry](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
 :::
 ::: esempio Metà informazione, quasi tutte le frange ¦ Half the information, almost all the fringes
 Un filtro sulla strada bassa ruota la polarizzazione di $30°$. Quanto restano nitide le frange, e quanto bene si può indovinare la strada?
@@ -276,9 +276,9 @@ Un inventore propone uno specchio semiriflettente che somma le due strade in ent
 - Tante tracce deboli cancellano le frange come una forte.
 @ Many weak traces wipe out the fringes as one strong trace does.
 :::
-**Prima di questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
-@ **Before this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
-**Dopo questa lezione**: [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4); [Dalla fase alla misura](unit:qubit-4).
-@ **After this lesson**: [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4); [From phase to measurement](unit:qubit-4).
+**Prima di questa lezione**: [Somma delle ampiezze](unit:doppia-fenditura-e-ampiezze-2); [Ampiezze e interferenza](unit:qubit-1).
+@ **Before this lesson**: [Sum of amplitudes](unit:doppia-fenditura-e-ampiezze-2); [Amplitudes and interference](unit:qubit-1).
+**Dopo questa lezione**: [Misura senza interazione](unit:doppia-fenditura-e-ampiezze-4); [Interferometria di fase](unit:qubit-4).
+@ **After this lesson**: [Interaction-free measurement](unit:doppia-fenditura-e-ampiezze-4); [Phase interferometry](unit:qubit-4).
 **Per approfondire**: P. Grangier, G. Roger, A. Aspect, «Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter», 1986; B.-G. Englert, «Fringe Visibility and Which-Way Information: An Inequality», 1996; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, capitolo 7.
 @ **Further reading**: P. Grangier, G. Roger, A. Aspect, “Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter”, 1986; B.-G. Englert, “Fringe Visibility and Which-Way Information: An Inequality”, 1996; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, chapter 7.

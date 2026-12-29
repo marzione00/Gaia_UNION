@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-1
-titolo: Contare le caselle
+titolo: Complessità in spazio
 sottotitolo: Il tempo passa una volta sola, la memoria si cancella e si riusa. Per questo vale molto di più
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Una macchina deterministica passa due volte per la stessa situazione: stesso sta
 - Dire chi vince un gioco con scelte alternate è il problema tipico di PSPACE.
 :::
 
-**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Connettivi e quantificatori](unit:logica-2).
+**Prima di questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3), [Connettivi e quantificatori](unit:logica-2).
 
-**Dopo questa lezione**: [Tirare una moneta](unit:spazio-casualita-e-bqp-2).
+**Dopo questa lezione**: [Algoritmi probabilistici e classe BPP](unit:spazio-casualita-e-bqp-2).
 
 **Per approfondire**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.

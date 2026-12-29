@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-4
-titolo: Somme al lavoro
+titolo: Somme notevoli e teorema delle contrazioni
 sottotitolo: Mutui, memorie che crescono, algoritmi che si dividono, calcoli che si correggono da soli
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Una lista cresce di mille posti ogni volta che è piena. Per un milione di eleme
 - L'errore si stima dall'ultimo passo, moltiplicato per $\tfrac q{1-q}$.
 :::
 
-**Prima di questa lezione**: [Riconoscere una serie che converge](unit:successioni-e-serie-numeriche-3).
+**Prima di questa lezione**: [Criteri di convergenza](unit:successioni-e-serie-numeriche-3).
 
-**Dopo questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1).
+**Dopo questa lezione**: [Nozione di limite e di continuità](unit:limiti-e-continuita-1).
 
 **Per approfondire**: T. H. Cormen, C. E. Leiserson, R. L. Rivest e C. Stein, *Introduzione agli algoritmi e strutture dati*, i capitoli sulle ricorrenze e sull'analisi ammortizzata; R. L. Graham, D. E. Knuth e O. Patashnik, *Matematica concreta*, il capitolo 2.

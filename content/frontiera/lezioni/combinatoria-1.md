@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-1
-titolo: Contare senza elencare
+titolo: Principi del conteggio
 sottotitolo: Quante targhe, quanti percorsi, quante strette di mano: arrivare al numero senza scrivere l'elenco
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -250,7 +250,7 @@ Un conto per quoziente dà $\tfrac{25}2$. Che cosa significa?
 - Su casi piccoli si elenca, e il confronto scopre gli errori.
 :::
 
-**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1).
+**Prima di questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1).
 
 **Dopo questa lezione**: [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
 

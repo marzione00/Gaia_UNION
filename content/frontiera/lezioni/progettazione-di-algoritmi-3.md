@@ -275,8 +275,8 @@ In quale caso una sola passata sugli archi dà le distanze giuste?
 - Per arrivarci bisogna poter rimandare indietro ciò che si è già mandato.
 :::
 
-**Prima di questa lezione**: [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+**Prima di questa lezione**: [Programmazione dinamica](unit:progettazione-di-algoritmi-2), [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
 
-**Dopo questa lezione**: [Quando l'ottimo costa troppo](unit:progettazione-di-algoritmi-4).
+**Dopo questa lezione**: [Algoritmi di approssimazione](unit:progettazione-di-algoritmi-4).
 
 **Per approfondire**: L. R. Ford e D. R. Fulkerson, *Flows in Networks*, 1962; A. Schrijver, *On the History of the Transportation and Maximum Flow Problems*, 2002.

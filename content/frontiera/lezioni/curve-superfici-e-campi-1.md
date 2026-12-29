@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-1
-titolo: Il moto lungo una curva
+titolo: Curve parametriche e curvatura
 sottotitolo: Velocità, strada percorsa e quanto si piega il cammino
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ In un certo tratto l'accelerazione è sempre perpendicolare alla velocità. Allo
 - L'accelerazione si divide in una parte lungo la strada e una di traverso, $\tfrac{v^2}R$.
 :::
 
-**Prima di questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
+**Prima di questa lezione**: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2).
 
-**Dopo questa lezione**: [Superfici e frecce](unit:curve-superfici-e-campi-2).
+**Dopo questa lezione**: [Superfici e flusso di un campo](unit:curve-superfici-e-campi-2).
 
 **Per approfondire**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, il capitolo 1; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*.

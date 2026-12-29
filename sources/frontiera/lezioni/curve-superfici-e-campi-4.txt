@@ -1,5 +1,5 @@
 unit: curve-superfici-e-campi-4
-titolo: Vortici e sorgenti ¦ Vortices and sources
+titolo: Divergenza, rotore, teorema di Stokes ¦ Divergence, curl, Stokes' theorem
 sottotitolo: Due numeri in ogni punto di un campo, e le leggi della fisica che si scrivono con loro ¦ Two numbers at every point of a field, and the laws of physics written with them
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -269,9 +269,9 @@ Qualcuno afferma di avere un campo $\mathbf F=\nabla U$, con $U$ liscia, e circo
 - Bilanci di massa, calore e carica diventano equazioni in ogni punto.
 @ Balances of mass, heat and charge become equations at every point.
 :::
-**Prima di questa lezione**: [Il lavoro lungo una strada](unit:curve-superfici-e-campi-3).
-@ **Before this lesson**: [Work along a road](unit:curve-superfici-e-campi-3).
-**Dopo questa lezione**: il settore di analisi è completo. Un buon passo successivo è [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4), dove l'equazione del calore spegne le armoniche una per una.
-@ **After this lesson**: the sector on analysis is complete. A good next step is [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4), where the heat equation puts out the harmonics one by one.
+**Prima di questa lezione**: [Lavoro e campi conservativi](unit:curve-superfici-e-campi-3).
+@ **Before this lesson**: [Work and conservative fields](unit:curve-superfici-e-campi-3).
+**Dopo questa lezione**: il settore di analisi è completo. Un buon passo successivo è [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4), dove l'equazione del calore spegne le armoniche una per una.
+@ **After this lesson**: the sector on analysis is complete. A good next step is [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4), where the heat equation puts out the harmonics one by one.
 **Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton e M. Sands, *La fisica di Feynman*, volume 2, i capitoli 2 e 3.
 @ **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, volume 2, chapters 2 and 3.

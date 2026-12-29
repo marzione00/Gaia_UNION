@@ -1,6 +1,6 @@
 ---
 unit: costo-degli-algoritmi-4
-titolo: Misurare davvero
+titolo: Misura sperimentale delle prestazioni
 sottotitolo: Dal cronometro all'esponente: esperimenti che raddoppiano, quadrati nascosti, e il punto in cui conviene fermarsi
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ Una parte che occupa il $20\%$ del tempo diventa istantanea. Il programma accele
 - Prima un programma giusto e chiaro, poi le misure, poi le modifiche.
 :::
 
-**Prima di questa lezione**: [Ricorrenze e teorema principale](unit:costo-degli-algoritmi-3), [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+**Prima di questa lezione**: [Ricorrenze e teorema principale](unit:costo-degli-algoritmi-3), [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
 
-**Dopo questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1). L'effetto della memoria è misurato in [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Algoritmi golosi](unit:progettazione-di-algoritmi-1). L'effetto della memoria è misurato in [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
 
 **Per approfondire**: T0ST, *How I cut GTA Online loading times by 70%*, 2021; R. Sedgewick e K. Wayne, *Algorithms*, la sezione sull'analisi degli algoritmi.

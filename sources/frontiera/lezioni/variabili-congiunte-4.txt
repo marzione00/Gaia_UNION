@@ -1,5 +1,5 @@
 unit: variabili-congiunte-4
-titolo: Correlazione, causa, confusione ¦ Correlation, cause, confusion
+titolo: Correlazione, causalità, confondimento ¦ Correlation, causation, confounding
 sottotitolo: Come due numeri possono andare insieme per la ragione sbagliata ¦ How two numbers can go together for the wrong reason
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -287,9 +287,9 @@ Uno strumento rumoroso misura $X$. Rispetto alla correlazione vera, in media que
 - La correlazione è un indizio da interpretare con un'idea di come i dati sono nati.
 @ Correlation is a clue to be interpreted with an idea of how the data came about.
 :::
-**Prima di questa lezione**: [Sommare, prevedere, condizionare](unit:variabili-congiunte-3).
-@ **Before this lesson**: [Adding, predicting, conditioning](unit:variabili-congiunte-3).
-**Dopo questa lezione**: [La media che si ferma](unit:teoremi-limite-1).
-@ **After this lesson**: [The mean that settles](unit:teoremi-limite-1).
+**Prima di questa lezione**: [Somme, previsione, media condizionata](unit:variabili-congiunte-3).
+@ **Before this lesson**: [Sums, prediction, conditional mean](unit:variabili-congiunte-3).
+**Dopo questa lezione**: [Stabilità della media campionaria](unit:teoremi-limite-1).
+@ **After this lesson**: [Stability of the sample mean](unit:teoremi-limite-1).
 **Per approfondire**: J. Pearl e D. Mackenzie, *The Book of Why*; C. R. Charig e altri, «Comparison of treatment of renal calculi», *British Medical Journal*, 1986, da cui vengono i dati sui calcoli.
 @ **Further reading**: J. Pearl and D. Mackenzie, *The Book of Why*; C. R. Charig and others, “Comparison of treatment of renal calculi”, *British Medical Journal*, 1986, the source of the data on kidney stones.

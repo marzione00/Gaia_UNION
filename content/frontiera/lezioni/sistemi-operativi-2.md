@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-2
-titolo: Ogni programma a casa sua
+titolo: Memoria virtuale
 sottotitolo: Gli indirizzi che un programma usa sono finti, e una tabella li trasforma in quelli veri: così nessuno può entrare in casa d'altri
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Perché la tabella delle pagine è divisa in livelli?
 - I livelli risparmiano spazio, il TLB risparmia tempo.
 :::
 
-**Prima di questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1), [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
+**Prima di questa lezione**: [Processi e cambio di contesto](unit:sistemi-operativi-1), [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
 
-**Dopo questa lezione**: [Memoria a pagine](unit:sistemi-operativi-3).
+**Dopo questa lezione**: [Regole di sostituzione delle pagine](unit:sistemi-operativi-3).
 
 **Per approfondire**: R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, i capitoli sulla memoria virtuale.

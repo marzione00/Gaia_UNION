@@ -1,7 +1,7 @@
 ---
 unit: induzione-e-ricorrenze-2
-titolo: Il principio e le sue forme
-sottotitolo: Induzione forte, a più passi, sul caso più piccolo che fallisce: quando appoggiarsi al solo precedente è insufficiente
+titolo: Induzione forte e principio del minimo
+sottotitolo: Quando appoggiarsi al solo caso precedente è insufficiente
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -253,8 +253,8 @@ Sia $m$ il più piccolo numero per cui una frase fallisce. Che cosa si sa di $m-
 - Un invariante, con l'induzione sulle mosse, dà conclusioni valide per ogni strategia.
 :::
 
-**Prima di questa lezione**: [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
+**Prima di questa lezione**: [Principio di induzione](unit:induzione-e-ricorrenze-1).
 
-**Dopo questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3), [Congruenze e inversi](unit:aritmetica-modulare-2).
+**Dopo questa lezione**: [Ricorrenze lineari](unit:induzione-e-ricorrenze-3), [Congruenze e inversi](unit:aritmetica-modulare-2).
 
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*; A. Engel, *Problem-Solving Strategies*, il capitolo sugli invarianti.

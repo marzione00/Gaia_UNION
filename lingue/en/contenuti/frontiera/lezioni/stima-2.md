@@ -239,8 +239,8 @@ The measurements of an instrument are usually precise, and one time in ten give 
 - Mean, median and midpoint are the right estimates for three different laws.
 :::
 
-**Before this lesson**: [Guessing a parameter](unit:stima-1).
+**Before this lesson**: [Estimators and mean squared error](unit:stima-1).
 
-**After this lesson**: [The most credible value](unit:stima-3).
+**After this lesson**: [Maximum likelihood estimation](unit:stima-3).
 
 **Further reading**: R. A. Fisher, “On the Mathematical Foundations of Theoretical Statistics”, *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, chapters 1 and 2.

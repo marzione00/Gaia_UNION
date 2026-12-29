@@ -1,6 +1,6 @@
 ---
 unit: serie-di-potenze-e-di-fourier-3
-titolo: Scomporre un'onda
+titolo: Serie di Fourier
 sottotitolo: Quanto c'è di ogni frequenza in un segnale, e come lo si misura con un integrale
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -253,6 +253,6 @@ Si vuole approssimare $f$ con $\alpha+\beta\sin x$ rendendo minimo lo scarto qua
 
 **Prima di questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2). Per le proiezioni: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
 
-**Dopo questa lezione**: [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
+**Dopo questa lezione**: [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4).
 
 **Per approfondire**: T. W. Körner, *Fourier Analysis*; E. M. Stein e R. Shakarchi, *Fourier Analysis: An Introduction*, i capitoli 1 e 2.

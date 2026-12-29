@@ -1,6 +1,6 @@
 ---
 unit: raggruppamento-4
-titolo: How many groups there really are
+titolo: Choice of the number of clusters
 sottotitolo: Comparing with chance, with oneself and with those who know the field
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Three criteria advise four groups. What is missing to maintain that the groups e
 - A clustering is a hypothesis: confirmation comes from measurements it has not used.
 :::
 
-**Before this lesson**: [Trees and density](unit:raggruppamento-3); [Exams in rotation](unit:impostazione-e-validazione-3).
+**Before this lesson**: [Hierarchical and density-based methods](unit:raggruppamento-3); [Cross-validation](unit:impostazione-e-validazione-3).
 
-**After this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1).
+**After this lesson**: [Direction of maximum variance](unit:analisi-delle-componenti-principali-1).
 
 **Further reading**: R. Tibshirani, G. Walther, T. Hastie, “Estimating the Number of Clusters in a Data Set via the Gap Statistic”, *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, “Silhouettes”, *Journal of Computational and Applied Mathematics*, 1987.

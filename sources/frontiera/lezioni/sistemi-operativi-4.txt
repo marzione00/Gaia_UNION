@@ -1,5 +1,5 @@
 unit: sistemi-operativi-4
-titolo: Dal comando al programma ¦ From the command to the program
+titolo: Creazione dei processi e scrittura sicura dei file ¦ Process creation and safe file writing
 sottotitolo: Che cosa succede fra il tasto invio e il primo risultato, e come un file sopravvive a un'interruzione di corrente ¦ What happens between the enter key and the first result, and how a file survives a power cut
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -276,9 +276,9 @@ Con il salvataggio per rinomina la corrente manca mentre si scrive il file provv
 - File provvisorio, `fsync`, rinomina: un salvataggio che regge a ogni interruzione.
 @ Temporary file, `fsync`, rename: a save that withstands any interruption.
 :::
-**Prima di questa lezione**: [Memoria a pagine](unit:sistemi-operativi-3), [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
-@ **Before this lesson**: [Memory in pages](unit:sistemi-operativi-3), [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
-**Dopo questa lezione**: [Buste dentro buste](unit:reti-1). Il giornale torna in [Transazioni](unit:basi-di-dati-4).
-@ **After this lesson**: [Envelopes inside envelopes](unit:reti-1). The journal comes back in [Transactions](unit:basi-di-dati-4).
+**Prima di questa lezione**: [Regole di sostituzione delle pagine](unit:sistemi-operativi-3), [Analisi del codice compilato](unit:istruzioni-e-assembly-4).
+@ **Before this lesson**: [Page replacement policies](unit:sistemi-operativi-3), [Analysis of compiled code](unit:istruzioni-e-assembly-4).
+**Dopo questa lezione**: [Protocolli a strati e commutazione di pacchetto](unit:reti-1). Il giornale torna in [Transazioni](unit:basi-di-dati-4).
+@ **After this lesson**: [Layered protocols and packet switching](unit:reti-1). The journal comes back in [Transactions](unit:basi-di-dati-4).
 **Per approfondire**: W. Stevens e S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, la parte sulla persistenza.
 @ **Further reading**: W. Stevens and S. Rago, *Advanced Programming in the UNIX Environment*; R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the part on persistence.

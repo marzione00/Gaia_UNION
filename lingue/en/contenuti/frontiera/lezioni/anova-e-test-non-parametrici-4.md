@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-4
-titolo: Only the order
+titolo: Rank-based tests
 sottotitolo: What remains of a test when of the numbers we keep only the place in the queue
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ The logarithm of all the data, positive, is taken. What happens to $U$ and to St
 - The share of pairs won says how large the effect is.
 :::
 
-**Before this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3); [Quantiles, deviations, shapes](unit:statistica-descrittiva-2).
+**Before this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3); [Quantiles, deviations, skewness](unit:statistica-descrittiva-2).
 
-**After this lesson**: [Data in a row](unit:serie-temporali-1).
+**After this lesson**: [Decomposition of a series](unit:serie-temporali-1).
 
 **Further reading**: F. Wilcoxon, “Individual Comparisons by Ranking Methods”, *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe and E. Chicken, *Nonparametric Statistical Methods*, chapters 3 and 4.

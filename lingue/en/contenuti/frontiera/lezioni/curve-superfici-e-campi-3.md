@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-3
-titolo: Work along a road
+titolo: Work and conservative fields
 sottotitolo: When the path counts, when only the end points count, and what a border knows about its interior
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Going anticlockwise round a boundary we find $\oint x\,dy-y\,dx=600$ m². The ar
 - The turn along the border is the sum of what turns inside: Green's theorem.
 :::
 
-**Before this lesson**: [Surfaces and arrows](unit:curve-superfici-e-campi-2). For the gradient: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**Before this lesson**: [Surfaces and the flux of a field](unit:curve-superfici-e-campi-2). For the gradient: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2).
 
-**After this lesson**: [Vortices and sources](unit:curve-superfici-e-campi-4).
+**After this lesson**: [Divergence, curl, Stokes' theorem](unit:curve-superfici-e-campi-4).
 
 **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*; D. M. Cannell, *George Green, Mathematician and Physicist*.

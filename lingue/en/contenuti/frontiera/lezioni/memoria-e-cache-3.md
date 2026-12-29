@@ -1,6 +1,6 @@
 ---
 unit: memoria-e-cache-3
-titolo: Cache-friendly programs
+titolo: Optimisation of memory accesses
 sottotitolo: Changing the order of the loops, working by tiles, arranging the data: three moves that leave the result the same and change the time
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -252,6 +252,6 @@ A program opens one customer at a time, chosen by the user, and shows all their 
 
 **Before this lesson**: [Blocks, sets, tags](unit:memoria-e-cache-2).
 
-**After this lesson**: [When memory sets the pace](unit:memoria-e-cache-4).
+**After this lesson**: [Memory and performance limits](unit:memoria-e-cache-4).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 6; U. Drepper, *What Every Programmer Should Know About Memory*, 2007.

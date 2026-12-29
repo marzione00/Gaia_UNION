@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-3
-titolo: Riconoscere una serie che converge
+titolo: Criteri di convergenza
 sottotitolo: Quattro prove da fare nell'ordine giusto, e la stima di ciò che resta fuori
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ Quando si può riordinare liberamente una serie senza cambiarne la somma?
 - Convergenza assoluta: l'ordine è indifferente. Semplice: l'ordine conta.
 :::
 
-**Prima di questa lezione**: [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+**Prima di questa lezione**: [Limite di una successione](unit:successioni-e-serie-numeriche-2).
 
-**Dopo questa lezione**: [Somme al lavoro](unit:successioni-e-serie-numeriche-4).
+**Dopo questa lezione**: [Somme notevoli e teorema delle contrazioni](unit:successioni-e-serie-numeriche-4).
 
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 23; G. H. Hardy, *A Course of Pure Mathematics*, il capitolo VIII.

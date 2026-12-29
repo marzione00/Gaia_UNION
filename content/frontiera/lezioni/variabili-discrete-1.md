@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-1
-titolo: Un numero deciso dal caso
+titolo: Variabili aleatorie e valore atteso
 sottotitolo: Pesi su un'asta, un punto di equilibrio, e quanto vale davvero un biglietto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -216,6 +216,6 @@ Un gioco costa $1$ euro e ne paga $500$ con probabilità $\tfrac1{400}$. A chi c
 
 **Prima di questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
 
-**Dopo questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
 **Per approfondire**: F. Mosteller, *Fifty Challenging Problems in Probability*; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo sul valore atteso.

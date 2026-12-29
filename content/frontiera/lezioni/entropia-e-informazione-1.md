@@ -1,6 +1,6 @@
 ---
 unit: entropia-e-informazione-1
-titolo: Quante domande servono
+titolo: Sorpresa ed entropia
 sottotitolo: Misurare la sorpresa, e scoprire che si misura in domande da sì o no
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -231,7 +231,7 @@ Due persone aspettano lo stesso risultato. Una conosce i dati dell'ultimo mese, 
 - Descrive la conoscenza di chi osserva, e ignora il significato.
 :::
 
-**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Prima di questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
 **Dopo questa lezione**: [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 

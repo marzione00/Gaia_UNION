@@ -1,5 +1,5 @@
 unit: serie-di-potenze-e-di-fourier-3
-titolo: Scomporre un'onda ¦ Taking a wave apart
+titolo: Serie di Fourier ¦ Fourier series
 sottotitolo: Quanto c'è di ogni frequenza in un segnale, e come lo si misura con un integrale ¦ How much of each frequency there is in a signal, and how an integral measures it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,7 +285,7 @@ Si vuole approssimare $f$ con $\alpha+\beta\sin x$ rendendo minimo lo scarto qua
 :::
 **Prima di questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2). Per le proiezioni: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
 @ **Before this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2). For projections: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
-**Dopo questa lezione**: [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
-@ **After this lesson**: [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**Dopo questa lezione**: [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4).
+@ **After this lesson**: [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4).
 **Per approfondire**: T. W. Körner, *Fourier Analysis*; E. M. Stein e R. Shakarchi, *Fourier Analysis: An Introduction*, i capitoli 1 e 2.
 @ **Further reading**: T. W. Körner, *Fourier Analysis*; E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*, chapters 1 and 2.

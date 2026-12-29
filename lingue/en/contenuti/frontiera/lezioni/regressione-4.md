@@ -1,6 +1,6 @@
 ---
 unit: regressione-4
-titolo: Checking a model
+titolo: Model diagnostics
 sottotitolo: What the residuals tell, and how much a single point counts
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -245,8 +245,8 @@ Why, in the case of the Challenger, was it important to show the flights that we
 - An influential point is investigated and declared; removing it in silence is falsifying.
 :::
 
-**Before this lesson**: [Several causes together](unit:regressione-3).
+**Before this lesson**: [Multiple regression](unit:regressione-3).
 
-**After this lesson**: [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
+**After this lesson**: [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
 
 **Further reading**: S. R. Dalal, E. B. Fowlkes and B. Hoadley, “Risk Analysis of the Space Shuttle”, *Journal of the American Statistical Association*, 1989; J. Fox, *Applied Regression Analysis and Generalized Linear Models*, chapters 11 and 12.

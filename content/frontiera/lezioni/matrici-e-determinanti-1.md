@@ -1,6 +1,6 @@
 ---
 unit: matrici-e-determinanti-1
-titolo: Fare una cosa, poi un'altra
+titolo: Composizione di trasformazioni
 sottotitolo: Le matrici come azioni, il prodotto come sequenza, il determinante come area
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -250,7 +250,7 @@ Si applicano due riflessioni una dopo l'altra. Che cosa si può dire del risulta
 - $\det(BA)=\det B\,\det A$.
 :::
 
-**Prima di questa lezione**: i vettori nel piano e [Un punto che accontenta tutti](unit:sistemi-lineari-1).
+**Prima di questa lezione**: i vettori nel piano e [Equazioni lineari e insieme delle soluzioni](unit:sistemi-lineari-1).
 
 **Dopo questa lezione**: [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2), con matrici di ogni dimensione.
 

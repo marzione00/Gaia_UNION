@@ -1,6 +1,6 @@
 ---
 unit: universalita-e-compilazione-1
-titolo: An alphabet of two letters
+titolo: Universal gate sets
 sottotitolo: How to get close to every gate with H and T
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -285,8 +285,8 @@ A program replaces a turn of $20°$ with a word at distance $10^{-6}$. By how mu
 - A precision $\varepsilon$ costs about $3\log_2\tfrac1\varepsilon$ letters $T$ per turn.
 :::
 
-**Before this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2); [Three turns are enough](unit:porte-a-un-qubit-3); [Switches that decide](unit:logica-digitale-1), for the universality of NAND.
+**Before this lesson**: [Gates as rotations of the sphere](unit:porte-a-un-qubit-2); [Decomposition into Euler angles](unit:porte-a-un-qubit-3); [Logic gates](unit:logica-digitale-1), for the universality of NAND.
 
-**After this lesson**: [Taking a gate apart](unit:universalita-e-compilazione-2).
+**After this lesson**: [Decomposition of controlled gates](unit:universalita-e-compilazione-2).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 4.5; N. J. Ross and P. Selinger, “Optimal ancilla-free Clifford+T approximation of z-rotations”, 2016; K. Matsumoto and K. Amano, “Representation of Quantum Circuits with Clifford and π/8 Gates”, 2008.

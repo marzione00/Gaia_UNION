@@ -1,5 +1,5 @@
 unit: oggetti-e-funzioni-4
-titolo: Due modi di crescere ¦ Two ways to grow
+titolo: Estensibilità dei programmi ¦ Extensibility of programs
 sottotitolo: Perché una scelta fatta il primo giorno rende facili certe novità e faticose altre ¦ Why a choice made on the first day makes some novelties easy and others laborious
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -263,9 +263,9 @@ Due versioni di un albero immutabile hanno quasi tutti i nodi in comune. Perché
 - Con dati immutabili una versione nuova costa pochi nodi e la vecchia resta intatta.
 @ With immutable data a new version costs few nodes and the old one stays intact.
 :::
-**Prima di questa lezione**: [Funzioni che ricordano](unit:oggetti-e-funzioni-3), [Alberi che restano bassi](unit:strutture-dati-3).
-@ **Before this lesson**: [Functions that remember](unit:oggetti-e-funzioni-3), [Trees that stay low](unit:strutture-dati-3).
-**Dopo questa lezione**: [Due mani sullo stesso foglio](unit:concorrenza-1).
-@ **After this lesson**: [Two hands on the same sheet](unit:concorrenza-1).
+**Prima di questa lezione**: [Chiusure e funzioni pure](unit:oggetti-e-funzioni-3), [Alberi di ricerca bilanciati](unit:strutture-dati-3).
+@ **Before this lesson**: [Closures and pure functions](unit:oggetti-e-funzioni-3), [Balanced search trees](unit:strutture-dati-3).
+**Dopo questa lezione**: [Corse critiche](unit:concorrenza-1).
+@ **After this lesson**: [Race conditions](unit:concorrenza-1).
 **Per approfondire**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.
 @ **Further reading**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.

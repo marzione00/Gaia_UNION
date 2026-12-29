@@ -1,6 +1,6 @@
 ---
 unit: progettazione-di-algoritmi-4
-titolo: Quando l'ottimo costa troppo
+titolo: Algoritmi di approssimazione
 sottotitolo: Il giro del commesso viaggiatore e l'arte di rinunciare a qualcosa sapendo esattamente a che cosa
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ Quando la ricerca esatta può abbandonare un gruppo di giri senza esaminarli?
 - La potatura resta esatta e guarda una piccola parte dei casi.
 :::
 
-**Prima di questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+**Prima di questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3), [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
 
-**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1) mostra i minimi locali nel continuo.
+**Dopo questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1) mostra i minimi locali nel continuo.
 
 **Per approfondire**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, i primi capitoli.

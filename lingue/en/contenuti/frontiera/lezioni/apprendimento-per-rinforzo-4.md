@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-4
-titolo: From games to robots
+titolo: Policy gradient and learned rewards
 sottotitolo: Pushing the moves that went well, and choosing what to reward
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ The reward model gives higher and higher scores to an assistant, and readers fin
 - A reward is always a hint of what is wanted: whoever optimises the hint too much loses the thing.
 :::
 
-**Before this lesson**: [Trial and error](unit:apprendimento-per-rinforzo-3); [Models that write](unit:transformer-4).
+**Before this lesson**: [Q-learning and SARSA](unit:apprendimento-per-rinforzo-3); [Generative language models](unit:transformer-4).
 
-**After this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1).
+**After this lesson**: [Variable importance and explanations](unit:spiegabilita-e-limiti-1).
 
 **Further reading**: R. Williams, “Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning”, 1992; D. Silver and others, “Mastering the game of Go without human knowledge”, 2017; P. Christiano and others, “Deep Reinforcement Learning from Human Preferences”, 2017.

@@ -1,6 +1,6 @@
 ---
 unit: istruzioni-e-assembly-3
-titolo: Calling a function
+titolo: The stack and calling conventions
 sottotitolo: The stack remembers where to return, and an agreement says to whom the registers belong
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -246,8 +246,8 @@ A function uses `rbx` without saving it, and its results are right. Who notices?
 - A call at the bottom of the function can become a jump.
 :::
 
-**Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2), [A function that calls itself](unit:ricorsione-1).
+**Before this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2), [Recursive definition of a function](unit:ricorsione-1).
 
-**After this lesson**: [Reading the work of a compiler](unit:istruzioni-e-assembly-4).
+**After this lesson**: [Analysis of compiled code](unit:istruzioni-e-assembly-4).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3.

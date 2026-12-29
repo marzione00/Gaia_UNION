@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-2
-titolo: Regole di calcolo e valor medio
+titolo: Regole di derivazione e teorema del valor medio
 sottotitolo: Derivare qualunque formula con quattro regole, e dedurre il comportamento intero da quello locale
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ $f'=g'$ su un intervallo. Allora:
 - Su un intervallo, il segno di $f'$ decide se $f$ sale o scende.
 :::
 
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
 
-**Dopo questa lezione**: [Studiare una funzione](unit:derivate-e-studio-di-funzione-3).
+**Dopo questa lezione**: [Studio di funzione](unit:derivate-e-studio-di-funzione-3).
 
 **Per approfondire**: M. Spivak, *Calculus*, i capitoli 10 e 11; A. Griewank e A. Walther, *Evaluating Derivatives*.

@@ -253,8 +253,8 @@ A signal is the sum of two pure notes. In which basis does it have the fewest no
 - More values than necessary make it possible to discover errors.
 :::
 
-**Before this lesson**: [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
+**Before this lesson**: [Construction and change of basis](unit:spazi-basi-e-dimensione-3).
 
-**After this lesson**: [What a matrix does](unit:applicazioni-lineari-1); [The magician's three cards](unit:correzione-degli-errori-3), where the same code protects a qubit.
+**After this lesson**: [Linear maps and matrices](unit:applicazioni-lineari-1); [The Steane code and stabilizers](unit:correzione-degli-errori-3), where the same code protects a qubit.
 
 **Further reading**: R. W. Hamming, “Error Detecting and Error Correcting Codes”, *Bell System Technical Journal*, 1950; D. MacKay, *Information Theory, Inference, and Learning Algorithms*, the first chapter.

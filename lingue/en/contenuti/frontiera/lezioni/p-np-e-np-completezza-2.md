@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-2
-titolo: Fast reductions
+titolo: Polynomial reductions
 sottotitolo: Three problems on the same graph turn into one another, and some carry all the others inside them
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ Your boss asks you for a fast and exact method for a problem, and you prove that
 - Solving one of them quickly would mean $P=NP$.
 :::
 
-**Before this lesson**: [Easy to check](unit:p-np-e-np-completezza-1), [Transporting an impossibility](unit:indecidibilita-e-riduzioni-3).
+**Before this lesson**: [The classes P and NP](unit:p-np-e-np-completezza-1), [Reductions and Rice's theorem](unit:indecidibilita-e-riduzioni-3).
 
-**After this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
+**After this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3).
 
 **Further reading**: M. R. Garey, D. S. Johnson, *Computers and Intractability*, 1979; R. M. Karp, *Reducibility among Combinatorial Problems*, 1972.

@@ -1,5 +1,5 @@
 unit: ordinamento-e-ricerca-2
-titolo: Il minimo dei confronti ¦ The minimum of comparisons
+titolo: Limite inferiore dei confronti ¦ The lower bound on comparisons
 sottotitolo: Perché nessuno, mai, ordinerà un elenco qualunque con meno di log₂ n! domande ¦ Why nobody will ever sort an arbitrary list with fewer than log₂ n! questions
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -286,9 +286,9 @@ Un elenco è ordinato per data. Lo si riordina per cliente con un metodo stabile
 - Un ordinamento stabile conserva l'ordine degli uguali.
 @ A stable sort preserves the order of equal elements.
 :::
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Quante domande servono](unit:entropia-e-informazione-1).
-@ **Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [How many questions are needed](unit:entropia-e-informazione-1).
-**Dopo questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3).
-@ **After this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Sorpresa ed entropia](unit:entropia-e-informazione-1).
+@ **Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Surprise and entropy](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Ordinamento rapido e ordinamento per conteggio](unit:ordinamento-e-ricerca-3).
+@ **After this lesson**: [Quicksort and counting sort](unit:ordinamento-e-ricerca-3).
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, la sezione sull'ordinamento con il minimo numero di confronti; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo sull'ordinamento in tempo lineare.
 @ **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the section on minimum-comparison sorting; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on sorting in linear time.

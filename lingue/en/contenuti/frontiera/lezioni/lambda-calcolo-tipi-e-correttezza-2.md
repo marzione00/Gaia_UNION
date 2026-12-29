@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-2
-titolo: Reducing with care
+titolo: Substitution, reduction, normal form
 sottotitolo: Names that clash, orders that finish and orders that run forever, and a term that calls itself
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ What does the term $Y$ make it possible to do?
 - $Y$ builds recursion out of nothing.
 :::
 
-**Before this lesson**: [Only functions](unit:lambda-calcolo-tipi-e-correttezza-1).
+**Before this lesson**: [Terms and Church numerals](unit:lambda-calcolo-tipi-e-correttezza-1).
 
-**After this lesson**: [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3).
+**After this lesson**: [Type systems](unit:lambda-calcolo-tipi-e-correttezza-3).
 
 **Further reading**: A. Church, J. B. Rosser, *Some Properties of Conversion*, 1936; B. C. Pierce, *Types and Programming Languages*, 2002.

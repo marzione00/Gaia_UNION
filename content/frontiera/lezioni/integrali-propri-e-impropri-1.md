@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-1
-titolo: Sommare strisce sottili
+titolo: Integrale definito
 sottotitolo: Un'area con il bordo curvo come limite di somme di rettangoli
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -236,8 +236,8 @@ $\int_{-1}^1f(x)\,dx=0$. Che cosa si può concludere con certezza?
 - La regola conta: altezza a sinistra ordine $1$, centro e trapezi ordine $2$, Simpson ordine $4$.
 :::
 
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
 
-**Dopo questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+**Dopo questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
 
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 8; R. Netz e W. Noel, *Il codice perduto di Archimede*.

@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-1
-titolo: Motion along a curve
+titolo: Parametric curves and curvature
 sottotitolo: Velocity, distance travelled and how much the path bends
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ Along a certain stretch the acceleration is always perpendicular to the velocity
 - Acceleration splits into a part along the road and one across it, $\tfrac{v^2}R$.
 :::
 
-**Before this lesson**: [A plane touching the surface](unit:funzioni-di-piu-variabili-2).
+**Before this lesson**: [Differentiability and the tangent plane](unit:funzioni-di-piu-variabili-2).
 
-**After this lesson**: [Surfaces and arrows](unit:curve-superfici-e-campi-2).
+**After this lesson**: [Surfaces and the flux of a field](unit:curve-superfici-e-campi-2).
 
 **Further reading**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, chapter 1; M. Bramanti, C. D. Pagani and S. Salsa, *Analisi matematica 2*.

@@ -5,6 +5,7 @@ import json
 import re
 
 from comune import RADICE, SCATTI, URL, check
+from playwright.async_api import TimeoutError as TempoScaduto
 
 REGISTRO = json.loads((RADICE / 'content/frontiera/index.json').read_text('utf8'))
 PRONTE = [s['id'] for g in REGISTRO['galassie'] for k in g['settori'] for s in k['stazioni'] if s['lezioni']]
@@ -91,7 +92,13 @@ class Visita:
         return check(f'{self.nome}: {nome}', valore, dettaglio)
 
     async def scatto(self, nome):
-        await self.pg.screenshot(path=SCATTI / f'frontiera-{self.nome}-{nome}.png'.replace(' ', '-'))
+        """Un'immagine da guardare. Le verifiche non la usano: se la macchina è lenta e tarda, si va avanti senza."""
+        try:
+            await self.pg.screenshot(
+                path=SCATTI / f'frontiera-{self.nome}-{nome}.png'.replace(' ', '-'), timeout=90_000
+            )
+        except TempoScaduto:
+            print(f'  immagine saltata: {self.nome}, {nome}')
 
     async def comune(self, cosa):
         """Ciò che vale per ogni pagina: niente scorrimento di lato, ogni comando ha un nome."""

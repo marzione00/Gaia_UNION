@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-4
-titolo: Vivere con i problemi difficili
+titolo: Strategie per problemi intrattabili
 sottotitolo: Il tuo computer risolve ogni giorno problemi NP-completi con migliaia di variabili: ecco come ci riesce
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perch
 - Fra le formule a caso i casi più faticosi stanno vicino alla soglia fra «quasi sempre sì» e «quasi sempre no».
 :::
 
-**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Quando l'ottimo costa troppo](unit:progettazione-di-algoritmi-4).
+**Prima di questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3), [Algoritmi di approssimazione](unit:progettazione-di-algoritmi-4).
 
-**Dopo questa lezione**: [Contare le caselle](unit:spazio-casualita-e-bqp-1).
+**Dopo questa lezione**: [Complessità in spazio](unit:spazio-casualita-e-bqp-1).
 
 **Per approfondire**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

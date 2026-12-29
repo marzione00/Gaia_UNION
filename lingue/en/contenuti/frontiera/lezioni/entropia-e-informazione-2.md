@@ -245,8 +245,8 @@ On the same data model A has cross-entropy $1.9$ bits, model B $1.6$. The true e
 - Everything follows from $D\ge 0$.
 :::
 
-**Before this lesson**: [How many questions are needed](unit:entropia-e-informazione-1); [Two numbers together](unit:variabili-congiunte-1).
+**Before this lesson**: [Surprise and entropy](unit:entropia-e-informazione-1); [Joint and conditional distributions](unit:variabili-congiunte-1).
 
-**After this lesson**: [Writing with fewer bits](unit:entropia-e-informazione-3).
+**After this lesson**: [Lossless coding](unit:entropia-e-informazione-3).
 
 **Further reading**: T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapter 2; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 2 and 8.

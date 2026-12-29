@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-3
-titolo: Functions that remember
+titolo: Closures and pure functions
 sottotitolo: Handing one function to another, composing transformations, computing only what is needed
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -234,8 +234,8 @@ From all the integers, one at a time, we filter the perfect squares and take fiv
 - A lazy computation works on one element at a time and stops when the result is ready.
 :::
 
-**Before this lesson**: [Who answers the call](unit:oggetti-e-funzioni-2), [Breaking up a problem](unit:fondamenti-di-programmazione-3).
+**Before this lesson**: [Polymorphism and the substitution principle](unit:oggetti-e-funzioni-2), [Functions and problem decomposition](unit:fondamenti-di-programmazione-3).
 
-**After this lesson**: [Two ways to grow](unit:oggetti-e-funzioni-4).
+**After this lesson**: [Extensibility of programs](unit:oggetti-e-funzioni-4).
 
 **Further reading**: H. Abelson, G. J. Sussman, *Structure and Interpretation of Computer Programs*, 1996; J. Hughes, *Why Functional Programming Matters*, 1989.

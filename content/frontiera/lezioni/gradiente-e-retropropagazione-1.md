@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-1
-titolo: Un neurone, poi molti
+titolo: Neurone artificiale e approssimazione universale
 sottotitolo: Rette sfumate che si combinano in un confine curvo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ Un neurone a rampa ha pesi negativi e soglia negativa, e tutti i suoi ingressi s
 - Uno strato basta in teoria; più strati possono fare lo stesso con molti meno neuroni.
 :::
 
-**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [La strada più larga](unit:metodi-kernel-1).
+**Prima di questa lezione**: [Regressione logistica](unit:classificazione-2); [Classificatori a massimo margine](unit:metodi-kernel-1).
 
-**Dopo questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2).
+**Dopo questa lezione**: [Algoritmo di retropropagazione](unit:gradiente-e-retropropagazione-2).
 
 **Per approfondire**: I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, capitolo 6; M. Minsky, S. Papert, *Perceptrons*, 1969; M. Telgarsky, «Benefits of depth in neural networks», 2016.

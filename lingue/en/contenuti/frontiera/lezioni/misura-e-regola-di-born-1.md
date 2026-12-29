@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-1
-titolo: The gate that answers
+titolo: The measurement gate
 sottotitolo: Measuring just one qubit, and what is left of the others
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -121,7 +121,7 @@ The state is $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqr
 
 **The state of the other.** In both cases it is $\tfrac{\ket0+\ket1}{\sqrt2}$.
 
-**The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1) deals with that.
+**The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [States of two qubits](unit:sistemi-composti-ed-entanglement-1) deals with that.
 :::
 
 ::: esempio A sign that survives
@@ -258,7 +258,7 @@ Two people hold one qubit each of the same register and measure whenever they li
 - Measurement is the only irreversible gate, and it also serves to prepare states.
 :::
 
-**Before this lesson**: [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); [Measuring along an axis](unit:qubit-3).
+**Before this lesson**: [Qubit registers and the Hadamard gate](unit:spazi-complessi-e-prodotto-tensoriale-4); [Measurement along an axis](unit:qubit-3).
 
 **After this lesson**: [The Born rule](unit:misura-e-regola-di-born-2).
 

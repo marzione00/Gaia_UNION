@@ -1,5 +1,5 @@
 unit: sistemi-operativi-2
-titolo: Ogni programma a casa sua ¦ Every program in its own home
+titolo: Memoria virtuale ¦ Virtual memory
 sottotitolo: Gli indirizzi che un programma usa sono finti, e una tabella li trasforma in quelli veri: così nessuno può entrare in casa d'altri ¦ The addresses a program uses are fictitious, and a table turns them into the real ones: so nobody can enter somebody else's home
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,9 +271,9 @@ Perché la tabella delle pagine è divisa in livelli?
 - I livelli risparmiano spazio, il TLB risparmia tempo.
 @ The levels save space, the TLB saves time.
 :::
-**Prima di questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1), [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
-@ **Before this lesson**: [One processor, many processes](unit:sistemi-operativi-1), [Blocks, sets, tags](unit:memoria-e-cache-2).
-**Dopo questa lezione**: [Memoria a pagine](unit:sistemi-operativi-3).
-@ **After this lesson**: [Memory in pages](unit:sistemi-operativi-3).
+**Prima di questa lezione**: [Processi e cambio di contesto](unit:sistemi-operativi-1), [Blocchi, insiemi, etichette](unit:memoria-e-cache-2).
+@ **Before this lesson**: [Processes and context switching](unit:sistemi-operativi-1), [Blocks, sets, tags](unit:memoria-e-cache-2).
+**Dopo questa lezione**: [Regole di sostituzione delle pagine](unit:sistemi-operativi-3).
+@ **After this lesson**: [Page replacement policies](unit:sistemi-operativi-3).
 **Per approfondire**: R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, i capitoli sulla memoria virtuale.
 @ **Further reading**: R. Arpaci-Dusseau and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, the chapters on virtual memory.

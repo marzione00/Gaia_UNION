@@ -1,5 +1,5 @@
 unit: ottimizzazione-libera-e-vincolata-2
-titolo: Riconoscere un minimo ¦ Recognising a minimum
+titolo: Condizioni sufficienti e convessità ¦ Sufficient conditions and convexity
 sottotitolo: La prova delle derivate seconde, i casi in cui un minimo esiste di sicuro, le funzioni che ne hanno uno solo ¦ The second derivative test, the cases in which a minimum surely exists, the functions that have only one
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -293,9 +293,9 @@ Quale funzione continua ha di sicuro un minimo globale?
 - In una funzione convessa ogni minimo locale è globale.
 @ In a convex function every local minimum is global.
 :::
-**Prima di questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1). Per gli autovalori di una forma: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
-@ **Before this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1). For the eigenvalues of a form: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
-**Dopo questa lezione**: [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3).
-@ **After this lesson**: [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3).
+**Prima di questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1). Per gli autovalori di una forma: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+@ **Before this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1). For the eigenvalues of a form: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Dopo questa lezione**: [Moltiplicatori di Lagrange](unit:ottimizzazione-libera-e-vincolata-3).
+@ **After this lesson**: [Lagrange multipliers](unit:ottimizzazione-libera-e-vincolata-3).
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 2 e 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.
 @ **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 2 and 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.

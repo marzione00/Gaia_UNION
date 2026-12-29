@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-2
-titolo: Chi risponde alla chiamata
+titolo: Polimorfismo e principio di sostituzione
 sottotitolo: Lo stesso messaggio, tante risposte: come un programma sceglie il metodo giusto mentre è in esecuzione
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Dodici funzioni chiamano `f.area()` su figure qualunque. Si aggiunge la classe E
 - «È un» suggerisce di discendere, «ha un» di contenere; per riusare codice conviene contenere.
 :::
 
-**Prima di questa lezione**: [Oggetti che mantengono una promessa](unit:oggetti-e-funzioni-1).
+**Prima di questa lezione**: [Incapsulamento e invarianti](unit:oggetti-e-funzioni-1).
 
-**Dopo questa lezione**: [Funzioni che ricordano](unit:oggetti-e-funzioni-3).
+**Dopo questa lezione**: [Chiusure e funzioni pure](unit:oggetti-e-funzioni-3).
 
 **Per approfondire**: B. Liskov, J. Wing, *A Behavioral Notion of Subtyping*, 1994; J. Bloch, *Effective Java*, 2018.

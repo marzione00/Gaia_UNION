@@ -1,6 +1,6 @@
 unit: applicazioni-lineari-4
-titolo: Muovere immagini e robot ¦ Moving images and robots
-sottotitolo: Coordinate omogenee, catene di trasformazioni, filtri ¦ Homogeneous coordinates, chains of transformations, filters
+titolo: Coordinate omogenee, immagini, robotica ¦ Homogeneous coordinates, images, robotics
+sottotitolo: Traslazioni scritte come matrici, catene di trasformazioni, filtri ¦ Translations written as matrices, chains of transformations, filters
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -301,9 +301,9 @@ La traslazione del piano di $(3,0)$, senza coordinate omogenee, è un'applicazio
 - Anche sfumare un'immagine o cercarne i bordi sono applicazioni lineari.
 @ Blurring an image or looking for its edges are linear maps too.
 :::
-**Prima di questa lezione**: [Dalla trasformazione alla matrice](unit:applicazioni-lineari-3).
-@ **Before this lesson**: [From the transformation to the matrix](unit:applicazioni-lineari-3).
-**Dopo questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), dove entrano in gioco angoli e distanze.
-@ **After this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1), where angles and distances come into play.
+**Prima di questa lezione**: [Matrice associata e cambiamento di base](unit:applicazioni-lineari-3).
+@ **Before this lesson**: [Associated matrix and change of basis](unit:applicazioni-lineari-3).
+**Dopo questa lezione**: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1), dove entrano in gioco angoli e distanze.
+@ **After this lesson**: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1), where angles and distances come into play.
 **Per approfondire**: J. Hughes e altri, *Computer Graphics: Principles and Practice*, i capitoli sulle trasformazioni; J. Craig, *Introduction to Robotics*, sulla cinematica dei bracci.
 @ **Further reading**: J. Hughes et al., *Computer Graphics: Principles and Practice*, the chapters on transformations; J. Craig, *Introduction to Robotics*, on the kinematics of arms.

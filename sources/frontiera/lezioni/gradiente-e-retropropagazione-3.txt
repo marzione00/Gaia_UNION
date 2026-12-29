@@ -1,5 +1,5 @@
 unit: gradiente-e-retropropagazione-3
-titolo: Addestrare una rete ¦ Training a network
+titolo: Algoritmi di addestramento ¦ Training algorithms
 sottotitolo: Pochi esempi alla volta, un po' di memoria, un passo su misura per ogni peso ¦ A few examples at a time, a little memory, a step made to measure for every weight
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ In quale situazione l'inerzia porta il vantaggio più grande?
 - Il passo si accorcia col tempo, e ci si ferma guardando dati mai usati per imparare.
 @ The step is shortened over time, and we stop by looking at data never used for learning.
 :::
-**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Addestrare, dosare, progettare](unit:ottimizzazione-libera-e-vincolata-4).
-@ **Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Training, dosing, designing](unit:ottimizzazione-libera-e-vincolata-4).
-**Dopo questa lezione**: [Andare in profondità](unit:gradiente-e-retropropagazione-4).
-@ **After this lesson**: [Going deep](unit:gradiente-e-retropropagazione-4).
+**Prima di questa lezione**: [Algoritmo di retropropagazione](unit:gradiente-e-retropropagazione-2); [Discesa del gradiente e condizionamento](unit:ottimizzazione-libera-e-vincolata-4).
+@ **Before this lesson**: [The backpropagation algorithm](unit:gradiente-e-retropropagazione-2); [Gradient descent and conditioning](unit:ottimizzazione-libera-e-vincolata-4).
+**Dopo questa lezione**: [Reti profonde e stabilità del gradiente](unit:gradiente-e-retropropagazione-4).
+@ **After this lesson**: [Deep networks and gradient stability](unit:gradiente-e-retropropagazione-4).
 **Per approfondire**: L. Bottou, F. Curtis, J. Nocedal, «Optimization Methods for Large-Scale Machine Learning», *SIAM Review*, 2018; D. Kingma, J. Ba, «Adam: A Method for Stochastic Optimization», 2014.
 @ **Further reading**: L. Bottou, F. Curtis, J. Nocedal, “Optimization Methods for Large-Scale Machine Learning”, *SIAM Review*, 2018; D. Kingma, J. Ba, “Adam: A Method for Stochastic Optimization”, 2014.

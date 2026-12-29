@@ -1,6 +1,6 @@
 ---
 unit: analisi-delle-componenti-principali-4
-titolo: Mappe da molte dimensioni
+titolo: Riduzione non lineare della dimensione
 sottotitolo: Distendere ciò che è arrotolato, e che cosa una mappa può inventare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -274,8 +274,8 @@ Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t
 - Una forma che sparisce cambiando i parametri apparteneva alla mappa.
 :::
 
-**Prima di questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3); [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+**Prima di questa lezione**: [Scelta del numero di componenti](unit:analisi-delle-componenti-principali-3); [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
 
-**Dopo questa lezione**: [Una mappa di cause e indizi](unit:reti-bayesiane-1).
+**Dopo questa lezione**: [Struttura di una rete bayesiana](unit:reti-bayesiane-1).
 
 **Per approfondire**: J. B. Tenenbaum, V. de Silva, J. C. Langford, «A Global Geometric Framework for Nonlinear Dimensionality Reduction», *Science*, 2000; L. van der Maaten, G. Hinton, «Visualizing Data Using t-SNE», *Journal of Machine Learning Research*, 2008.

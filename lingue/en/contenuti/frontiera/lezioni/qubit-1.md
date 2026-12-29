@@ -1,7 +1,7 @@
 ---
 unit: qubit-1
-titolo: The coin that interferes
-sottotitolo: Amplitudes, signs and probabilities, before vectors
+titolo: Amplitudes and interference
+sottotitolo: Signs and probabilities, before the vectors
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,8 +283,8 @@ We receive a single qubit in an unknown state and measure it: $0$ comes out. Wha
 - A measurement returns a single bit and changes the state.
 :::
 
-**Before this lesson**: for amplitudes seen at work, [One electron at a time](unit:doppia-fenditura-e-ampiezze-1); for bits written as vectors, [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4); for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
+**Before this lesson**: for amplitudes seen at work, [Interference of single electrons](unit:doppia-fenditura-e-ampiezze-1); for bits written as vectors, [Qubit registers and the Hadamard gate](unit:spazi-complessi-e-prodotto-tensoriale-4); for complex numbers, [Complex numbers, arithmetic and polynomials](unit:math-p03); for waves that cancel, [Interference and interferometers](unit:physics-28).
 
-**After this lesson**: [The sphere of states](unit:qubit-2), where every state of a qubit becomes a point.
+**After this lesson**: [The Bloch sphere](unit:qubit-2), where every state of a qubit becomes a point.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 1.2; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1.

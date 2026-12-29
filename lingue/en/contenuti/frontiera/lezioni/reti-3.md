@@ -1,6 +1,6 @@
 ---
 unit: reti-3
-titolo: Guaranteed delivery
+titolo: Reliable transmission
 sottotitolo: Building a reliable channel on top of one that loses, with acknowledgements, numbers and a little patience
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ On a line almost free of losses does "resend everything from there" or "resend t
 - Mutual certainty is impossible: we design operations that can be repeated.
 :::
 
-**Before this lesson**: [The route of a packet](unit:reti-2).
+**Before this lesson**: [Addressing and routing](unit:reti-2).
 
-**After this lesson**: [Sharing a channel](unit:reti-4). The division between polynomials, on which the stricter checks rest, is in [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3).
+**After this lesson**: [Congestion control](unit:reti-4). The division between polynomials, on which the stricter checks rest, is in [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3).
 
 **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, the chapter on the transport layer.

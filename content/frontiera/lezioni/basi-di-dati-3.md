@@ -68,7 +68,7 @@ $$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\math
 Se ogni nodo interno ha almeno $b$ figli, un albero con $h$ piani e $N$ chiavi soddisfa $h\le1+\log_b\!\big(\tfrac N2\big)$ circa. Con $b=200$, quattro piani bastano per oltre un miliardo di chiavi.
 :::
 
-**Quando un indice conviene.** Trovare le righe è economico, andarle a prendere no: sono sparse nella tabella, e ognuna può costare un viaggio. Se la domanda ne riguarda poche l'indice vince. Se ne riguarda il $10\%$, leggere tutta la tabella in fila è più rapido, come si è visto in [Quando la memoria decide il tempo](unit:memoria-e-cache-4). La frazione di righe scelte si chiama **selettività**. E ogni indice rallenta gli inserimenti, perché va aggiornato.
+**Quando un indice conviene.** Trovare le righe è economico, andarle a prendere no: sono sparse nella tabella, e ognuna può costare un viaggio. Se la domanda ne riguarda poche l'indice vince. Se ne riguarda il $10\%$, leggere tutta la tabella in fila è più rapido, come si è visto in [Memoria e limiti di prestazione](unit:memoria-e-cache-4). La frazione di righe scelte si chiama **selettività**. E ogni indice rallenta gli inserimenti, perché va aggiornato.
 
 **Unire due tabelle.** La giunzione è l'operazione più costosa, e ha tre realizzazioni classiche. Con $R$ e $S$ righe nelle due tabelle:
 
@@ -268,7 +268,7 @@ Due domande equivalenti impiegano tempi molto diversi. Che cosa conviene guardar
 - La macchina stima, confronta piani equivalenti e sceglie; `EXPLAIN` lo mostra.
 :::
 
-**Prima di questa lezione**: [Progettare le tabelle](unit:basi-di-dati-2), [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+**Prima di questa lezione**: [Dipendenze funzionali e forme normali](unit:basi-di-dati-2), [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
 
 **Dopo questa lezione**: [Transazioni](unit:basi-di-dati-4).
 

@@ -1,6 +1,6 @@
 unit: intervalli-di-confidenza-1
-titolo: Una rete per un numero fisso ¦ A net for a fixed number
-sottotitolo: Che cosa promette davvero un intervallo di confidenza al 95% ¦ What a 95% confidence interval really promises
+titolo: Significato di un intervallo di confidenza ¦ Meaning of a confidence interval
+sottotitolo: Che cosa promette davvero il 95% ¦ What the 95% really promises
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -252,9 +252,9 @@ Perché nessuno usa intervalli per la media al $100\%$?
 - Più confidenza allarga; quadruplicare i dati dimezza.
 @ More confidence widens; quadrupling the data halves.
 :::
-**Prima di questa lezione**: [Stime al lavoro](unit:stima-4); [Quanti dati servono](unit:teoremi-limite-3).
-@ **Before this lesson**: [Estimates at work](unit:stima-4); [How much data is needed](unit:teoremi-limite-3).
-**Dopo questa lezione**: [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
-@ **After this lesson**: [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**Prima di questa lezione**: [Stima bayesiana e limite di Cramér e Rao](unit:stima-4); [Numerosità del campione](unit:teoremi-limite-3).
+@ **Before this lesson**: [Bayesian estimation and the Cramér-Rao bound](unit:stima-4); [Sample size](unit:teoremi-limite-3).
+**Dopo questa lezione**: [Distribuzione t di Student](unit:intervalli-di-confidenza-2).
+@ **After this lesson**: [Student's t distribution](unit:intervalli-di-confidenza-2).
 **Per approfondire**: J. Neyman, «On the Two Different Aspects of the Representative Method», *Journal of the Royal Statistical Society*, 1934; L. Wasserman, *All of Statistics*, il capitolo 6.
 @ **Further reading**: J. Neyman, “On the Two Different Aspects of the Representative Method”, *Journal of the Royal Statistical Society*, 1934; L. Wasserman, *All of Statistics*, chapter 6.

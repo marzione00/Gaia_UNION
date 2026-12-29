@@ -1,6 +1,6 @@
 ---
 unit: reti-4
-titolo: Dividersi un canale
+titolo: Controllo della congestione
 sottotitolo: Milioni di programmi rallentano da soli quando la rete è piena, senza un capo che lo ordini, e una pagina arriva sullo schermo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -17,7 +17,7 @@ Un vigile centrale sarebbe impossibile: nessuno conosce la mappa delle conversaz
 ## L'idea in parole {#idea}
 
 ::: idea Alzare la voce piano, abbassarla di colpo
-In una sala piena di gente che conversa ciascuno alza un po' la voce per farsi sentire meglio. Quando il rumore diventa insopportabile tutti si accorgono di non capire più nulla, e tutti abbassano **molto** la voce. Poi ricominciano ad alzarla piano. Chi parlava forte ha rinunciato a molto, chi parlava piano a poco. Dopo qualche giro le voci si somigliano.
+In una sala piena di gente che conversa ciascuno alza un po' la voce per farsi sentire meglio. Quando il rumore diventa insopportabile tutti si accorgono di non capire più nulla, e tutti abbassano **molto** la voce. Poi ricominciano ad alzarla piano. Chi parlava forte ha rinunciato a molto, chi parlava piano a poco. Dopo qualche giro le voci si somigliano. Nelle reti questo equilibrio si chiama **controllo della congestione**.
 :::
 
 Nella rete la voce è la finestra: quanti pacchetti si tengono in volo. Il rumore insopportabile è un pacchetto perso, segno che da qualche parte un nodo è pieno. La regola è: aggiungi uno a ogni giro, dimezza a ogni perdita.
@@ -248,8 +248,8 @@ Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che co
 - Una pagina piccola costa andate e ritorno: contano la distanza e il numero di passi.
 :::
 
-**Prima di questa lezione**: [Consegna garantita](unit:reti-3).
+**Prima di questa lezione**: [Trasmissione affidabile](unit:reti-3).
 
-**Dopo questa lezione**: [Interrogare una tabella](unit:basi-di-dati-1).
+**Dopo questa lezione**: [Interrogazioni in SQL](unit:basi-di-dati-1).
 
 **Per approfondire**: V. Jacobson e M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu e R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.

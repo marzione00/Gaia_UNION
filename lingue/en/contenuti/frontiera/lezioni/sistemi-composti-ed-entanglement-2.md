@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-2
-titolo: Separable or entangled
+titolo: Separable and entangled states
 sottotitolo: Recognizing a bond, measuring it, undoing it
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ A pair has four amplitudes all different from zero. Can it be written with only 
 - Creating a bond requires a meeting; to break it a measurement is enough.
 :::
 
-**Before this lesson**: [Two qubits, four amplitudes](unit:sistemi-composti-ed-entanglement-1); [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
+**Before this lesson**: [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2).
 
-**After this lesson**: [Distant instruments](unit:sistemi-composti-ed-entanglement-3); [How many questions are needed](unit:entropia-e-informazione-1); [Half of a pair](unit:matrici-densita-e-canali-2).
+**After this lesson**: [Correlations at a distance and Bell's inequality](unit:sistemi-composti-ed-entanglement-3); [Surprise and entropy](unit:entropia-e-informazione-1); [Partial trace and reduced states](unit:matrici-densita-e-canali-2).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.5; W. K. Wootters, “Entanglement of Formation of an Arbitrary State of Two Qubits”, 1998; R. Horodecki and others, “Quantum entanglement”, 2009.

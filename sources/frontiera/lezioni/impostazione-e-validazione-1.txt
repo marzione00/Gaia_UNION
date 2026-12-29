@@ -1,5 +1,5 @@
 unit: impostazione-e-validazione-1
-titolo: A memoria o per davvero ¦ By heart or for real
+titolo: Generalizzazione e sovradattamento ¦ Generalisation and overfitting
 sottotitolo: Come si riconosce una macchina che ha imparato ¦ How to recognise a machine that has learned
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -297,8 +297,8 @@ Una regola sbaglia il $30\%$ sui dati visti e il $31\%$ sui nuovi. Hai la possib
 - Il primo avversario di ogni regola è la risposta fissa, quella che ignora il caso.
 @ The first opponent of every rule is the fixed answer, the one that ignores the case.
 :::
-**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
-@ **Before this lesson**: [The linear model](unit:regressione-2); [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4).
+**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
+@ **Before this lesson**: [The linear model](unit:regressione-2); [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4).
 **Dopo questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2).
 @ **After this lesson**: [Bias, variance, noise](unit:impostazione-e-validazione-2).
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 2; S. Shalev-Shwartz, S. Ben-David, *Understanding Machine Learning*, capitoli da 2 a 6.

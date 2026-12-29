@@ -1,5 +1,5 @@
 unit: serie-temporali-3
-titolo: Prevedere il prossimo valore ¦ Predicting the next value
+titolo: Previsione e lisciamento esponenziale ¦ Forecasting and exponential smoothing
 sottotitolo: Metodi semplici, prove oneste sul passato e fasce che si allargano ¦ Simple methods, honest tests on the past and bands that widen
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -263,9 +263,9 @@ Per una serie stazionaria la fascia di previsione smette di allargarsi. Perché?
 - La fascia di una serie con memoria si ferma, quella di una passeggiata cresce come $\sqrt h$.
 @ The band of a series with memory stops, that of a walk grows like $\sqrt h$.
 :::
-**Prima di questa lezione**: [La memoria di una serie](unit:serie-temporali-2).
-@ **Before this lesson**: [The memory of a series](unit:serie-temporali-2).
-**Dopo questa lezione**: [Correlazioni di fantasia](unit:serie-temporali-4).
-@ **After this lesson**: [Imaginary correlations](unit:serie-temporali-4).
+**Prima di questa lezione**: [Autocorrelazione e modelli autoregressivi](unit:serie-temporali-2).
+@ **Before this lesson**: [Autocorrelation and autoregressive models](unit:serie-temporali-2).
+**Dopo questa lezione**: [Correlazioni spurie](unit:serie-temporali-4).
+@ **After this lesson**: [Spurious correlations](unit:serie-temporali-4).
 **Per approfondire**: S. Makridakis e altri, «The Accuracy of Extrapolation (Time Series) Methods: Results of a Forecasting Competition», *Journal of Forecasting*, 1982; R. J. Hyndman e G. Athanasopoulos, *Forecasting: Principles and Practice*, i capitoli 5 e 8.
 @ **Further reading**: S. Makridakis and others, “The Accuracy of Extrapolation (Time Series) Methods: Results of a Forecasting Competition”, *Journal of Forecasting*, 1982; R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, chapters 5 and 8.

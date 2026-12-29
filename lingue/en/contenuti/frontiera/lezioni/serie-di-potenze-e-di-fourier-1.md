@@ -1,6 +1,6 @@
 ---
 unit: serie-di-potenze-e-di-fourier-1
-titolo: Functions made of powers
+titolo: Power series
 sottotitolo: A polynomial that goes on without end, and the zone in which it makes sense
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -264,7 +264,7 @@ Inside the radius of convergence a power series can be differentiated term by te
 - The closer the point is to the centre, the fewer terms are needed.
 :::
 
-**Before this lesson**: [How large the remainder is](unit:formula-di-taylor-2).
+**Before this lesson**: [The Lagrange remainder](unit:formula-di-taylor-2).
 
 **After this lesson**: [The radius of convergence](unit:serie-di-potenze-e-di-fourier-2).
 

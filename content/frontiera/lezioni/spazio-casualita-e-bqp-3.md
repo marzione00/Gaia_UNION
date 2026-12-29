@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-3
-titolo: La mappa delle classi
+titolo: Gerarchia delle classi di complessità
 sottotitolo: Quali confini fra i problemi sono dimostrati, quali soltanto sospettati, e il trucco per tracciarne uno
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ Perché il metodo di Savitch usa poca memoria?
 - La diagonale da sola è incapace di separare P da NP.
 :::
 
-**Prima di questa lezione**: [Tirare una moneta](unit:spazio-casualita-e-bqp-2), [La diagonale](unit:indecidibilita-e-riduzioni-2).
+**Prima di questa lezione**: [Algoritmi probabilistici e classe BPP](unit:spazio-casualita-e-bqp-2), [Argomento diagonale e incompletezza](unit:indecidibilita-e-riduzioni-2).
 
-**Dopo questa lezione**: [Sommare ampiezze](unit:spazio-casualita-e-bqp-4).
+**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4).
 
 **Per approfondire**: J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965; W. J. Savitch, *Relationships between Nondeterministic and Deterministic Tape Complexities*, 1970.

@@ -1,7 +1,7 @@
 ---
 unit: statistica-descrittiva-3
-titolo: Drawing a distribution
-sottotitolo: Histograms, density curves, cumulative curves: the shape and who draws it
+titolo: Histograms and density estimation
+sottotitolo: The shape of a distribution, and who draws it
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -249,8 +249,8 @@ The forty waits of the geyser are drawn with a box with whiskers. What is lost?
 - The empirical distribution function is the only drawing without choices, and quantiles are read from it.
 :::
 
-**Before this lesson**: [Quantiles, deviations, shapes](unit:statistica-descrittiva-2); [Probability as area](unit:variabili-continue-1).
+**Before this lesson**: [Quantiles, deviations, skewness](unit:statistica-descrittiva-2); [Probability density](unit:variabili-continue-1).
 
-**After this lesson**: [Charts that tell, charts that deceive](unit:statistica-descrittiva-4).
+**After this lesson**: [Graphical representation of data](unit:statistica-descrittiva-4).
 
 **Further reading**: A. Azzalini and A. W. Bowman, “A look at some data on the Old Faithful geyser”, *Applied Statistics*, 1990, from which the data come; B. W. Silverman, *Density Estimation for Statistics and Data Analysis*.

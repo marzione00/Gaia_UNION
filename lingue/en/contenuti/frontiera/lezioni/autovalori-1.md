@@ -1,7 +1,7 @@
 ---
 unit: autovalori-1
-titolo: The direction that stays
-sottotitolo: Eigenvectors and eigenvalues before the formulas
+titolo: Eigenvectors and eigenvalues
+sottotitolo: The directions a transformation preserves, before the formulas
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

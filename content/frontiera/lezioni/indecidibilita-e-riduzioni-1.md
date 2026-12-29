@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-1
-titolo: Un programma che giudica gli altri
+titolo: Il problema dell'arresto
 sottotitolo: Dire se un programma si fermerà: la domanda più utile che nessun programma sa risolvere sempre
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Un giudice esegue $P$ e risponde «si ferma» appena $P$ si ferma. Perché è so
 - Per singoli programmi una dimostrazione si può cercare, e spesso trovare.
 :::
 
-**Prima di questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
+**Prima di questa lezione**: [Macchina universale e tesi di Church-Turing](unit:macchine-di-turing-3), [Cardinalità degli insiemi infiniti](unit:insiemi-e-relazioni-3).
 
-**Dopo questa lezione**: [La diagonale](unit:indecidibilita-e-riduzioni-2).
+**Dopo questa lezione**: [Argomento diagonale e incompletezza](unit:indecidibilita-e-riduzioni-2).
 
 **Per approfondire**: C. Strachey, *An Impossible Program*, 1965; D. Harel, *Computers Ltd.: What They Really Can't Do*, 2000.

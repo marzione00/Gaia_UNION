@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-4
-titolo: Vedere per capire
+titolo: Interpretazione delle mappe e trasferimento
 sottotitolo: Che cosa accende una rete, come riusarla, e quando guarda la cosa sbagliata
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ Una rete distingue foto di mucche e di cammelli con il $99\%$ di successo. Le mo
 - Una rete sfrutta ogni regolarità dei dati, comprese quelle che non c'entrano.
 :::
 
-**Prima di questa lezione**: [Strati su strati](unit:reti-convoluzionali-3); [Dati che tradiscono](unit:impostazione-e-validazione-4).
+**Prima di questa lezione**: [Architetture convoluzionali](unit:reti-convoluzionali-3); [Fuga di informazione e cambi di distribuzione](unit:impostazione-e-validazione-4).
 
-**Dopo questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1); [Parole in numeri](unit:transformer-1).
+**Dopo questa lezione**: [Importanza delle variabili e spiegazioni](unit:spiegabilita-e-limiti-1); [Token e vettori delle parole](unit:transformer-1).
 
 **Per approfondire**: M. Zeiler, R. Fergus, «Visualizing and Understanding Convolutional Networks», 2013; J. Zech e altri, «Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs», *PLOS Medicine*, 2018; R. Geirhos e altri, «ImageNet-trained CNNs are biased towards texture», 2019.

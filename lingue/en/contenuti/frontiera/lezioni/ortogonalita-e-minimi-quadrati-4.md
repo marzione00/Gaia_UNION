@@ -1,6 +1,6 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-4
-titolo: Predicting, calibrating, doubting
+titolo: Regression, calibration, uncertainty
 sottotitolo: The regression line at work, and the ways in which it can deceive
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ The residuals of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ val
 - A model is judged on data it has not seen.
 :::
 
-**Before this lesson**: [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Before this lesson**: [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
 
-**After this lesson**: [Hills, valleys and saddles](unit:teorema-spettrale-e-forme-quadratiche-1).
+**After this lesson**: [Quadratic forms in two variables](unit:teorema-spettrale-e-forme-quadratiche-1).
 
 **Further reading**: F. J. Anscombe, “Graphs in Statistical Analysis”, *The American Statistician*, 1973, four data sets with the same line and very different shapes; G. James et al., *An Introduction to Statistical Learning*, the chapter on regression.

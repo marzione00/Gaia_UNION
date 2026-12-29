@@ -1,7 +1,7 @@
 ---
 unit: rappresentazione-dellinformazione-2
-titolo: Integers with a sign
-sottotitolo: Two's complement, one addition that suits everybody, and the moment when the counter jumps
+titolo: Signed integers and two's complement
+sottotitolo: One addition that suits everybody, and the moment when the counter jumps
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -235,8 +235,8 @@ A signed byte is worth $-3$. With which eight boxes must it be lengthened, on th
 - Overflow happens when two addends of the same sign give the opposite sign.
 :::
 
-**Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [Clock arithmetic](unit:aritmetica-modulare-1).
+**Before this lesson**: [Binary notation](unit:rappresentazione-dellinformazione-1), [Arithmetic of residue classes](unit:aritmetica-modulare-1).
 
-**After this lesson**: [The point that moves](unit:rappresentazione-dellinformazione-3); the circuit that adds is in [From tables to circuits](unit:logica-digitale-2).
+**After this lesson**: [Floating-point numbers](unit:rappresentazione-dellinformazione-3); the circuit that adds is in [Truth tables and circuit synthesis](unit:logica-digitale-2).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 2; the report of the inquiry board on flight Ariane 501, 1996.

@@ -1,5 +1,5 @@
 unit: ordinamento-e-ricerca-4
-titolo: Cercare fra miliardi di pagine ¦ Searching among billions of pages
+titolo: Motori di ricerca e indice inverso ¦ Search engines and the inverted index
 sottotitolo: Come fa un motore di ricerca a rispondere prima che tu abbia finito di aspettare ¦ How a search engine answers before you have finished waiting
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -306,9 +306,9 @@ Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si pu�
 - Per i migliori $k$ basta un mucchio di $k$ posti.
 @ For the best $k$ a heap of $k$ places is enough.
 :::
-**Prima di questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3), [Una struttura per ogni lavoro](unit:strutture-dati-4).
-@ **Before this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3), [A structure for every job](unit:strutture-dati-4).
-**Dopo questa lezione**: [Quanto cresce](unit:costo-degli-algoritmi-1). Come si dà un voto a una pagina guardando chi la cita è in [Mappe, reti, pagine](unit:grafi-e-alberi-4).
-@ **After this lesson**: [How much it grows](unit:costo-degli-algoritmi-1). How a page is marked by looking at who cites it is in [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Prima di questa lezione**: [Ordinamento rapido e ordinamento per conteggio](unit:ordinamento-e-ricerca-3), [Mucchi e strutture unisci e trova](unit:strutture-dati-4).
+@ **Before this lesson**: [Quicksort and counting sort](unit:ordinamento-e-ricerca-3), [Heaps and union-find structures](unit:strutture-dati-4).
+**Dopo questa lezione**: [Ordine di crescita](unit:costo-degli-algoritmi-1). Come si dà un voto a una pagina guardando chi la cita è in [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
+@ **After this lesson**: [Order of growth](unit:costo-degli-algoritmi-1). How a page is marked by looking at who cites it is in [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 **Per approfondire**: C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, i primi capitoli; S. Brin e L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.
 @ **Further reading**: C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, the first chapters; S. Brin and L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.

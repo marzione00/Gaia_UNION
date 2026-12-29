@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-2
-titolo: La tavola della varianza
+titolo: Tavola della varianza e legge F
 sottotitolo: Leggere una tavola, conoscere la legge F, sapere quando fidarsi
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -238,7 +238,7 @@ Un gruppo di quattro osservazioni è molto più disperso degli altri due, da tre
 - Il pericolo sta nei gruppi piccoli e molto dispersi.
 :::
 
-**Prima di questa lezione**: [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
+**Prima di questa lezione**: [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
 
 **Dopo questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3).
 

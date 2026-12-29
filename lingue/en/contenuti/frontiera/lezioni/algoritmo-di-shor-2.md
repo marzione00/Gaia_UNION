@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-shor-2
-titolo: The period in a state
+titolo: Preparation of the periodic state
 sottotitolo: Two registers, a reading that leaves a comb, and the transform that listens to it
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ In two runs the second register gives different values, and the first gives $85$
 - The speed comes from the constants $a^{2^k}$, computed beforehand: the gates grow as the cube of the bits.
 :::
 
-**Before this lesson**: [Factoring by looking for a period](unit:algoritmo-di-shor-1); [Binary digits of a phase](unit:stima-di-fase-2).
+**Before this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1); [The phase estimation algorithm](unit:stima-di-fase-2).
 
-**After this lesson**: [From the reading to the period](unit:algoritmo-di-shor-3).
+**After this lesson**: [Continued fractions and period extraction](unit:algoritmo-di-shor-3).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.4, 3.7 and 3.8; S. Beauregard, “Circuit for Shor's algorithm using 2n+3 qubits”, 2003.

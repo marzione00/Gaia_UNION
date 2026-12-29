@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-3
-titolo: The best, with a constraint
+titolo: Lagrange multipliers
 sottotitolo: Looking for the highest point while staying on a road, and the meaning of the multiplier
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ We look for the minimum of a function of $5$ variables with $2$ equality constra
 - An inequality constraint is active, or has zero price.
 :::
 
-**Before this lesson**: [Recognising a minimum](unit:ottimizzazione-libera-e-vincolata-2).
+**Before this lesson**: [Sufficient conditions and convexity](unit:ottimizzazione-libera-e-vincolata-2).
 
-**After this lesson**: [Training, dosing, designing](unit:ottimizzazione-libera-e-vincolata-4).
+**After this lesson**: [Gradient descent and conditioning](unit:ottimizzazione-libera-e-vincolata-4).
 
 **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapter 5; E. T. Jaynes, *Information Theory and Statistical Mechanics*, 1957.

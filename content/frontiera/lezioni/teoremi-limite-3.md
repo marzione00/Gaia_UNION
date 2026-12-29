@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-3
-titolo: Quanti dati servono
+titolo: Numerosità del campione
 sottotitolo: Intervalli, approssimazioni e garanzie da calcolare prima di cominciare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Su $50\,000$ persone si osservano $4$ casi di una malattia. Perché la formula c
 - Con meno di una decina di eventi attesi si lascia la campana e si usa la legge esatta.
 :::
 
-**Prima di questa lezione**: [Due teoremi e le loro ipotesi](unit:teoremi-limite-2).
+**Prima di questa lezione**: [Legge dei grandi numeri e limite centrale](unit:teoremi-limite-2).
 
-**Dopo questa lezione**: [Simulare, sondare, diffidare](unit:teoremi-limite-4).
+**Dopo questa lezione**: [Metodo Monte Carlo e distorsione dei campioni](unit:teoremi-limite-4).
 
 **Per approfondire**: L. Wasserman, *All of Statistics*, i capitoli 4, 5 e 6; D. Freedman, R. Pisani e R. Purves, *Statistica*, i capitoli sugli intervalli di confidenza.

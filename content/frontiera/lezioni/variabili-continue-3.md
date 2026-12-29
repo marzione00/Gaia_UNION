@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-3
-titolo: Trasformare e generare
+titolo: Trasformazione e generazione di variabili
 sottotitolo: Come cambia una densità quando si cambia variabile, e come ottenere qualunque legge da un numero a caso
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ $X$ è positiva e varia. Rispetto a $\tfrac1{E(X)}$, il valore di $E\!\left(\tfr
 - La media di una funzione curva è diversa dalla funzione della media.
 :::
 
-**Prima di questa lezione**: [Attese e campane](unit:variabili-continue-2).
+**Prima di questa lezione**: [Legge esponenziale e legge normale](unit:variabili-continue-2).
 
-**Dopo questa lezione**: [Misure, guasti, code](unit:variabili-continue-4).
+**Dopo questa lezione**: [Misure, affidabilità, code](unit:variabili-continue-4).
 
 **Per approfondire**: L. Devroye, *Non-Uniform Random Variate Generation*, il capitolo 2; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 8.

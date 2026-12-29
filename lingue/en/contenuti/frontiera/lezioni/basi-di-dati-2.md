@@ -1,6 +1,6 @@
 ---
 unit: basi-di-dati-2
-titolo: Designing the tables
+titolo: Functional dependencies and normal forms
 sottotitolo: Every fact written once only: how a repetition is discovered, and how a table is split without losing anything
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -271,7 +271,7 @@ An actor plays in many films, a film has many actors. Where is the name of the c
 - We split following a dependency: in this way putting together gives back the exact table.
 :::
 
-**Before this lesson**: [Querying a table](unit:basi-di-dati-1), [Relations, functions, classes](unit:insiemi-e-relazioni-2).
+**Before this lesson**: [Queries in SQL](unit:basi-di-dati-1), [Relations, functions, classes](unit:insiemi-e-relazioni-2).
 
 **After this lesson**: [Indexes and query plans](unit:basi-di-dati-3).
 

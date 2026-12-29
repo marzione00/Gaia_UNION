@@ -1,6 +1,6 @@
 ---
 unit: formula-di-taylor-3
-titolo: Calcolare con gli sviluppi
+titolo: Calcolo con gli sviluppi
 sottotitolo: Sommare, moltiplicare e comporre polinomi per risolvere limiti e riconoscere forme
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Attorno a zero $f(x)=3-2x^5+o(x^5)$. In zero $f$ ha:
 - La prima potenza che sopravvive dice la forma: pari un estremo, dispari un flesso.
 :::
 
-**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
+**Prima di questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
 
-**Dopo questa lezione**: [Taylor al lavoro](unit:formula-di-taylor-4).
+**Dopo questa lezione**: [Derivate numeriche ed errori di arrotondamento](unit:formula-di-taylor-4).
 
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sulla formula di Taylor; V. I. Arnold, *Huygens and Barrow, Newton and Hooke*, dove compare, insieme alle funzioni inverse, il confronto di apertura.

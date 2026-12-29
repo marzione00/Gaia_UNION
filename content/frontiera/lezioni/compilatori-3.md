@@ -1,6 +1,6 @@
 ---
 unit: compilatori-3
-titolo: Migliorare senza cambiare
+titolo: Ottimizzazione del codice
 sottotitolo: Come un compilatore toglie il lavoro inutile, e perché deve prima dimostrare che è inutile
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Perché aggiungere una stampa ha fatto ricomparire il tempo di calcolo?
 - Il compilatore perfetto è impossibile, quello buono ripete finché conviene.
 :::
 
-**Prima di questa lezione**: [Tradurre un albero](unit:compilatori-2), [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
+**Prima di questa lezione**: [Generazione del codice](unit:compilatori-2), [Analisi del codice compilato](unit:istruzioni-e-assembly-4).
 
-**Dopo questa lezione**: [Registri, interpreti e memoria](unit:compilatori-4); per i circuiti quantistici, [Lo stesso con meno porte](unit:universalita-e-compilazione-3).
+**Dopo questa lezione**: [Assegnazione dei registri e traduzione al volo](unit:compilatori-4); per i circuiti quantistici, [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3).
 
 **Per approfondire**: F. E. Allen, *Control Flow Analysis*, 1970; K. D. Cooper, L. Torczon, *Engineering a Compiler*, 2022.

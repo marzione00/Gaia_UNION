@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-1
-titolo: The mean that settles
+titolo: Stability of the sample mean
 sottotitolo: Why a thousand people are enough to describe millions, and why halving the error costs four times as much
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -220,8 +220,8 @@ The schools with the highest mean results in a region are almost all small. So a
 - Errors common to all the observations stay in the mean.
 :::
 
-**Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Before this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
-**After this lesson**: [Two theorems and their assumptions](unit:teoremi-limite-2).
+**After this lesson**: [The law of large numbers and the central limit](unit:teoremi-limite-2).
 
 **Further reading**: D. Spiegelhalter, *The Art of Statistics*; L. Mlodinow, *The Drunkard's Walk*.

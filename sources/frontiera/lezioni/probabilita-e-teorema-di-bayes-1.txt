@@ -1,5 +1,5 @@
 unit: probabilita-e-teorema-di-bayes-1
-titolo: Quanto vale un indizio ¦ What a clue is worth
+titolo: Probabilità condizionata e teorema di Bayes ¦ Conditional probability and Bayes' theorem
 sottotitolo: Un esame quasi perfetto, una malattia rara e una fiducia da ricalcolare ¦ An almost perfect test, a rare disease and a confidence to recalculate
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

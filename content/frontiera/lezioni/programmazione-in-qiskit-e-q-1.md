@@ -1,7 +1,7 @@
 ---
 unit: programmazione-in-qiskit-e-q-1
-titolo: Un programma che scrive un circuito
-sottotitolo: Costruire, contare e rovesciare circuiti con Python e Qiskit
+titolo: Costruzione di circuiti in Qiskit
+sottotitolo: Comporre, contare e rovesciare circuiti con un programma
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,7 +283,7 @@ Il circuito `qc.compose(qc.inverse())` riporta sempre a $0\cdots0$. Che cosa dim
 - Prima si collaudano i casi piccoli, con la risposta nota.
 :::
 
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); per cicli e funzioni, [Una riga alla volta](unit:fondamenti-di-programmazione-1).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); per cicli e funzioni, [Stato, assegnamento, strutture di controllo](unit:fondamenti-di-programmazione-1).
 
 **Dopo questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2).
 

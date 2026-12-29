@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-1
-titolo: Numbers written on the instrument
+titolo: Observables and measured values
 sottotitolo: Two possible values, and a mean that nobody ever reads
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ A thousand copies all give the same reading $-1$. What is concluded about the st
 - The error of the mean of $n$ readings is $\tfrac{\Delta A}{\sqrt n}$.
 :::
 
-**Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
-**After this lesson**: [Matrices that contain questions](unit:osservabili-e-autovalori-2).
+**After this lesson**: [Matrices associated with observables](unit:osservabili-e-autovalori-2).
 
 **Further reading**: J. J. Sakurai, *Modern Quantum Mechanics*, section 1.1; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 5; B. Friedrich, D. Herschbach, “Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics”, 2003.

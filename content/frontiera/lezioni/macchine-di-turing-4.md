@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-4
-titolo: Macchine dove meno te le aspetti
+titolo: Automi cellulari e castoro operoso
 sottotitolo: Cinque stati che lavorano per quarantasette milioni di passi, e otto regole che sanno calcolare tutto
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Perché $BB$ supera, da un certo punto in poi, ogni funzione calcolabile?
 - Regole piccole possono nascondere comportamenti che si conoscono soltanto eseguendole.
 :::
 
-**Prima di questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3), [Quanto cresce](unit:costo-degli-algoritmi-1).
+**Prima di questa lezione**: [Macchina universale e tesi di Church-Turing](unit:macchine-di-turing-3), [Ordine di crescita](unit:costo-degli-algoritmi-1).
 
-**Dopo questa lezione**: [Un programma che giudica gli altri](unit:indecidibilita-e-riduzioni-1).
+**Dopo questa lezione**: [Il problema dell'arresto](unit:indecidibilita-e-riduzioni-1).
 
 **Per approfondire**: S. Aaronson, *The Busy Beaver Frontier*, 2020; S. Wolfram, *A New Kind of Science*, 2002; M. Cook, *Universality in Elementary Cellular Automata*, 2004.

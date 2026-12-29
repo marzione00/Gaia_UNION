@@ -1,6 +1,6 @@
 ---
 unit: qubit-4
-titolo: Dalla fase alla misura
+titolo: Interferometria di fase
 sottotitolo: Orologi atomici, polarizzazione, numeri casuali e ricostruzione di uno stato
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -263,9 +263,9 @@ Si preparano tremila copie di uno stato sconosciuto. Come conviene usarle per ri
 - L'imprevedibilità di una misura quantistica è di principio; quella di un simulatore dipende dal seme.
 :::
 
-**Prima di questa lezione**: [Misurare lungo un asse](unit:qubit-3).
+**Prima di questa lezione**: [Misura lungo un asse](unit:qubit-3).
 
-**Dopo questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1), dove cominciano i circuiti; [Quanto dura un qubit](unit:matrici-densita-e-canali-4), quando le frange svaniscono.
+**Dopo questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1), dove cominciano i circuiti; [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4), quando le frange svaniscono.
 
 **Altrove nella prima galassia**: le stesse frange, ottenute con la luce, sono in [Interferenza e interferometri](unit:physics-28).
 

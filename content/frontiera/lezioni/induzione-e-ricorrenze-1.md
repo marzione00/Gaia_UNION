@@ -1,6 +1,6 @@
 ---
 unit: induzione-e-ricorrenze-1
-titolo: Uno strato alla volta
+titolo: Principio di induzione
 sottotitolo: Dimostrare infiniti casi con due controlli: il primo, e il passaggio da ciascuno al successivo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Quale insegnamento dà la successione $1,2,4,8,16,31$?
 - L'induzione dimostra. A trovare la formula servono esempi, disegni e prudenza.
 :::
 
-**Prima di questa lezione**: [Dimostrare](unit:logica-3).
+**Prima di questa lezione**: [Tecniche di dimostrazione](unit:logica-3).
 
-**Dopo questa lezione**: [Il principio e le sue forme](unit:induzione-e-ricorrenze-2); per i programmi, [Ricorsione e induzione](unit:ricorsione-2).
+**Dopo questa lezione**: [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2); per i programmi, [Ricorsione e induzione](unit:ricorsione-2).
 
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 1; G. Pólya, *La scoperta matematica*.

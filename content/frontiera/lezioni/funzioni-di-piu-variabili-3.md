@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-3
-titolo: Catene e seconde derivate
+titolo: Regola della catena e derivate seconde
 sottotitolo: Derivare funzioni composte, curve nascoste in un'equazione, superfici che si piegano
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Per la curva $F(x,y)=0$, in un punto $F_y=0$ e $F_x\neq0$. Allora:
 - Al secondo ordine una funzione è un numero, un gradiente e una forma quadratica.
 :::
 
-**Prima di questa lezione**: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2). Per le forme quadratiche: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1).
+**Prima di questa lezione**: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2). Per le forme quadratiche: [Forme quadratiche in due variabili](unit:teorema-spettrale-e-forme-quadratiche-1).
 
-**Dopo questa lezione**: [Errori, reti, temperature](unit:funzioni-di-piu-variabili-4).
+**Dopo questa lezione**: [Propagazione delle incertezze e retropropagazione](unit:funzioni-di-piu-variabili-4).
 
 **Per approfondire**: J. H. Hubbard e B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, i capitoli 1 e 2; H. B. Callen, *Thermodynamics*, sulle relazioni di Maxwell.

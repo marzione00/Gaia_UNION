@@ -1,5 +1,5 @@
 unit: spazi-complessi-e-prodotto-tensoriale-3
-titolo: Calcolare con i prodotti tensoriali ¦ Calculating with tensor products
+titolo: Fattorizzazione e decomposizione di Schmidt ¦ Factorisation and the Schmidt decomposition
 sottotitolo: Dalla lista alla tabella e ritorno, e come riconoscere un prodotto ¦ From the list to the table and back, and how to recognise a product
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -306,9 +306,9 @@ Nella tabella di uno stato la seconda riga è $i$ volte la prima, che è diversa
 - Azioni separate sui due sistemi lasciano invariato il legame.
 @ Separate actions on the two systems leave the link unchanged.
 :::
-**Prima di questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2) e [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
-@ **Before this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2) and [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2).
-**Dopo questa lezione**: [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4).
-@ **After this lesson**: [Towards qubits](unit:spazi-complessi-e-prodotto-tensoriale-4).
+**Prima di questa lezione**: [Prodotto hermitiano e matrici unitarie](unit:spazi-complessi-e-prodotto-tensoriale-2) e [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2).
+@ **Before this lesson**: [Hermitian product and unitary matrices](unit:spazi-complessi-e-prodotto-tensoriale-2) and [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2).
+**Dopo questa lezione**: [Registri di qubit e porta di Hadamard](unit:spazi-complessi-e-prodotto-tensoriale-4).
+@ **After this lesson**: [Qubit registers and the Hadamard gate](unit:spazi-complessi-e-prodotto-tensoriale-4).
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, la sezione sulla decomposizione di Schmidt; G. Golub e C. Van Loan, *Matrix Computations*, sul prodotto di Kronecker.
 @ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, the section on the Schmidt decomposition; G. Golub and C. Van Loan, *Matrix Computations*, on the Kronecker product.

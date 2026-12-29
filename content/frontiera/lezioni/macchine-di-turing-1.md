@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-1
-titolo: Un nastro e una tabella
+titolo: Definizione di macchina di Turing
 sottotitolo: Leggere un quadretto, scriverne uno, spostarsi di uno: basta per ogni calcolo che sappiamo immaginare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Una macchina legge una parola. Quali sono gli esiti possibili?
 - Gli esiti sono tre, e uno è continuare per sempre.
 :::
 
-**Prima di questa lezione**: [Macchine con poca memoria](unit:automi-1), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+**Prima di questa lezione**: [Automi finiti deterministici](unit:automi-1), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
 
-**Dopo questa lezione**: [Decidere, oppure soltanto riconoscere](unit:macchine-di-turing-2).
+**Dopo questa lezione**: [Decidibilità e riconoscibilità](unit:macchine-di-turing-2).
 
 **Per approfondire**: A. M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936; C. Petzold, *The Annotated Turing*, 2008.

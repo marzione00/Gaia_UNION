@@ -1,5 +1,5 @@
 unit: grafi-e-alberi-1
-titolo: Ponti, amicizie, percorsi ¦ Bridges, friendships, routes
+titolo: Grafi e cammini euleriani ¦ Graphs and Eulerian paths
 sottotitolo: Disegnare soltanto chi è collegato con chi, e scoprire che basta contare i collegamenti di ciascuno ¦ Drawing only who is connected to whom, and finding that it is enough to count each one's connections
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -294,8 +294,8 @@ Perché in media gli amici di una persona hanno più amici di lei?
 - Contare per nodi e contare per amicizie dà medie diverse.
 @ Counting by nodes and counting by friendships gives different means.
 :::
-**Prima di questa lezione**: [Raccogliere e confrontare](unit:insiemi-e-relazioni-1), [Contare due volte](unit:combinatoria-3).
-@ **Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1), [Counting twice](unit:combinatoria-3).
+**Prima di questa lezione**: [Insiemi e operazioni](unit:insiemi-e-relazioni-1), [Inclusione ed esclusione](unit:combinatoria-3).
+@ **Before this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1), [Inclusion and exclusion](unit:combinatoria-3).
 **Dopo questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
 @ **After this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2).
 **Per approfondire**: R. Trudeau, *Introduction to Graph Theory*; A.-L. Barabási, *Link. La scienza delle reti*.

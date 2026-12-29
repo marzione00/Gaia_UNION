@@ -1,5 +1,5 @@
 unit: trasformata-di-fourier-quantistica-3
-titolo: Costruirla con poche porte ¦ Building it with few gates
+titolo: Realizzazione circuitale ¦ Circuit implementation
 sottotitolo: Una H e qualche rotazione controllata per ogni qubit, e quali rotazioni si possono buttare via ¦ One H and a few controlled rotations for each qubit, and which rotations can be thrown away
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -293,9 +293,9 @@ La trasformata è l'ultima operazione prima di leggere. Che cosa permette di tog
 - Prima di una misura i controlli diventano decisioni ordinarie.
 @ Before a measurement the controls become ordinary decisions.
 :::
-**Prima di questa lezione**: [La matrice delle radici](unit:trasformata-di-fourier-quantistica-2); [Una porta che decide](unit:porte-a-piu-qubit-1).
-@ **Before this lesson**: [The matrix of the roots](unit:trasformata-di-fourier-quantistica-2); [A gate that decides](unit:porte-a-piu-qubit-1).
-**Dopo questa lezione**: [Periodi, spostamenti, somme](unit:trasformata-di-fourier-quantistica-4).
-@ **After this lesson**: [Periods, shifts, sums](unit:trasformata-di-fourier-quantistica-4).
+**Prima di questa lezione**: [Matrice e forma a prodotto](unit:trasformata-di-fourier-quantistica-2); [La porta CNOT](unit:porte-a-piu-qubit-1).
+@ **Before this lesson**: [Matrix and product form](unit:trasformata-di-fourier-quantistica-2); [The CNOT gate](unit:porte-a-piu-qubit-1).
+**Dopo questa lezione**: [Periodi, traslazioni, addizione](unit:trasformata-di-fourier-quantistica-4).
+@ **After this lesson**: [Periods, shifts, addition](unit:trasformata-di-fourier-quantistica-4).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.5, 3.6 e 3.9; D. Coppersmith, «An approximate Fourier transform useful in quantum factoring», 1994; R. B. Griffiths, C.-S. Niu, «Semiclassical Fourier transform for quantum computation», 1996.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.5, 3.6 and 3.9; D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, 1994; R. B. Griffiths, C.-S. Niu, “Semiclassical Fourier transform for quantum computation”, 1996.

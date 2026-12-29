@@ -1,5 +1,5 @@
 unit: stima-3
-titolo: Il valore più credibile ¦ The most credible value
+titolo: Stima di massima verosimiglianza ¦ Maximum likelihood estimation
 sottotitolo: Cercare il massimo della verosimiglianza e leggere quanto è appuntito ¦ Finding the maximum of the likelihood and reading how sharp it is
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -281,7 +281,7 @@ La stima di massima verosimiglianza di un'area è $\hat A=49$ metri quadri. Qual
 :::
 **Prima di questa lezione**: [Distorsione, varianza, verosimiglianza](unit:stima-2).
 @ **Before this lesson**: [Bias, variance, likelihood](unit:stima-2).
-**Dopo questa lezione**: [Stime al lavoro](unit:stima-4).
-@ **After this lesson**: [Estimates at work](unit:stima-4).
+**Dopo questa lezione**: [Stima bayesiana e limite di Cramér e Rao](unit:stima-4).
+@ **After this lesson**: [Bayesian estimation and the Cramér-Rao bound](unit:stima-4).
 **Per approfondire**: M. Mangel e F. J. Samaniego, «Abraham Wald's Work on Aircraft Survivability», *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, i capitoli 2 e 11.
 @ **Further reading**: M. Mangel and F. J. Samaniego, “Abraham Wald's Work on Aircraft Survivability”, *Journal of the American Statistical Association*, 1984; Y. Pawitan, *In All Likelihood*, chapters 2 and 11.

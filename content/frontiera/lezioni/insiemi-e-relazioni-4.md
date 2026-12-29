@@ -259,8 +259,8 @@ Che cosa insegna il paradosso di Russell sulla parola «insieme»?
 - Una proprietà ritaglia un insieme da un altro. Usata senza limiti porta al paradosso di Russell.
 :::
 
-**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Quanti sono gli infiniti](unit:insiemi-e-relazioni-3).
+**Prima di questa lezione**: [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2), [Cardinalità degli insiemi infiniti](unit:insiemi-e-relazioni-3).
 
-**Dopo questa lezione**: [Uno strato alla volta](unit:induzione-e-ricorrenze-1), [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
+**Dopo questa lezione**: [Principio di induzione](unit:induzione-e-ricorrenze-1), [Gradi, cammini, alberi](unit:grafi-e-alberi-2).
 
 **Per approfondire**: B. Russell, *Introduzione alla filosofia matematica*; R. Ramakrishnan e J. Gehrke, *Sistemi di basi di dati*.

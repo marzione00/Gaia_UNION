@@ -1,5 +1,5 @@
 unit: aritmetica-modulare-1
-titolo: L'aritmetica dell'orologio ¦ Clock arithmetic
+titolo: Aritmetica delle classi di resto ¦ Arithmetic of residue classes
 sottotitolo: Contare in tondo: sommare e moltiplicare badando soltanto al resto ¦ Counting in circles: adding and multiplying while watching only the remainder
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

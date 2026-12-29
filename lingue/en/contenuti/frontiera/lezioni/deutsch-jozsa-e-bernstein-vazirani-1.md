@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-1
-titolo: A single question
-sottotitolo: Deutsch's algorithm: knowing whether two answers are equal without knowing them
+titolo: Deutsch's algorithm
+sottotitolo: Knowing whether two answers are equal without knowing them
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -261,8 +261,8 @@ Why do we count the questions to the box instead of the gates?
 - The cost is measured in questions, because in this way limits can be proved.
 :::
 
-**Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [All the values, one answer](unit:porte-a-piu-qubit-4).
+**Before this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2); [Quantum parallelism](unit:porte-a-piu-qubit-4).
 
-**After this lesson**: [Constant or split in half](unit:deutsch-jozsa-e-bernstein-vazirani-2).
+**After this lesson**: [The Deutsch-Jozsa algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.2; D. Deutsch, “Quantum theory, the Church-Turing principle and the universal quantum computer”, 1985; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998.

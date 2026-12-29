@@ -1,6 +1,6 @@
 ---
 unit: basi-di-dati-1
-titolo: Querying a table
+titolo: Queries in SQL
 sottotitolo: We describe what we want, and the machine finds how to get it: the language of questions to data
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -255,6 +255,6 @@ Ten people, two without a recorded age. `WHERE age <> 30` returns six rows. How 
 
 **Before this lesson**: [Databases, orders, paradoxes](unit:insiemi-e-relazioni-4), [Connectives and quantifiers](unit:logica-2).
 
-**After this lesson**: [Designing the tables](unit:basi-di-dati-2).
+**After this lesson**: [Functional dependencies and normal forms](unit:basi-di-dati-2).
 
 **Further reading**: E. Codd, *A Relational Model of Data for Large Shared Data Banks*, 1970; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-1
-titolo: Due livelli in un mondo caldo
+titolo: Temperatura e preparazione dello stato
 sottotitolo: Che cosa serve perché un pezzo di materia faccia da qubit, a cominciare dal freddo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -112,7 +112,7 @@ Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, s
 
 **Tutti insieme.** $0{,}9918^{100}\approx0{,}44$: più di una volta su due almeno uno è già sbagliato.
 
-**Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione su [energia, tempo, spinte](unit:osservabili-e-autovalori-4), il problema sparirebbe.
+**Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione sulle [oscillazioni di Rabi](unit:osservabili-e-autovalori-4), il problema sparirebbe.
 :::
 
 ::: esempio Preparare un atomo con la luce
@@ -268,8 +268,8 @@ Perché un qubit perfettamente isolato sarebbe inutile?
 - Isolare e comandare sono esigenze opposte, e ogni macchina sceglie un compromesso.
 :::
 
-**Prima di questa lezione**: [Quanto dura un qubit](unit:matrici-densita-e-canali-4); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4).
+**Prima di questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4).
 
-**Dopo questa lezione**: [Un atomo fatto di metallo](unit:piattaforme-fisiche-2).
+**Dopo questa lezione**: [Il qubit transmon](unit:piattaforme-fisiche-2).
 
 **Per approfondire**: D. P. DiVincenzo, «The physical implementation of quantum computation», 2000; T. D. Ladd e altri, «Quantum computers», 2010; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, capitolo 7.

@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-1
-titolo: A number decided by chance
+titolo: Random variables and expected value
 sottotitolo: Weights on a rod, a point of balance, and what a ticket is really worth
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -216,6 +216,6 @@ A game costs $1$ euro and pays $500$ with probability $\tfrac1{400}$. Whom does 
 
 **Before this lesson**: [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
 
-**After this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**After this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
 **Further reading**: F. Mosteller, *Fifty Challenging Problems in Probability*; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, the chapter on expectation.

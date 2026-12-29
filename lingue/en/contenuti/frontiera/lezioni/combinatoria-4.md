@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-4
-titolo: Passwords, card hands, networks
+titolo: Probability, security, testing
 sottotitolo: Counting at work: how rare a hand is, how much a rule costs, how to test ten options with six trials
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ With eight trials the construction of the lesson covers the pairs among at most:
 - To cover all the pairs few trials are enough: they grow like a logarithm.
 :::
 
-**Before this lesson**: [Counting twice](unit:combinatoria-3).
+**Before this lesson**: [Inclusion and exclusion](unit:combinatoria-3).
 
-**After this lesson**: [Queues, copies, collisions](unit:variabili-discrete-4), [Passwords, models, channels](unit:entropia-e-informazione-4).
+**After this lesson**: [Occupancy, attempts, collisions](unit:variabili-discrete-4), [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
 
 **Further reading**: D. R. Kuhn, R. Kacker and Y. Lei, *Introduction to Combinatorial Testing*; D. Bayer and P. Diaconis, *Trailing the Dovetail Shuffle to its Lair*.

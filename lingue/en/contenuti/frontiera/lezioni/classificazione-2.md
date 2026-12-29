@@ -1,7 +1,7 @@
 ---
 unit: classificazione-2
-titolo: From the line to probability
-sottotitolo: Logistic regression, and surprise as error
+titolo: Logistic regression
+sottotitolo: A curve that turns a score into a probability, and surprise as error
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -255,8 +255,8 @@ One class lies inside a circle, the other outside. A logistic regression on $x_1
 - The minimum is unique and is reached by steps, unless the classes are completely separate.
 :::
 
-**Before this lesson**: [A border between two species](unit:classificazione-1); [The most credible value](unit:stima-3).
+**Before this lesson**: [The Bayes rule and nearest neighbours](unit:classificazione-1); [Maximum likelihood estimation](unit:stima-3).
 
-**After this lesson**: [Choosing the threshold](unit:classificazione-3).
+**After this lesson**: [Choice of the threshold and the ROC curve](unit:classificazione-3).
 
 **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 4; J. S. Cramer, *The Origins of Logistic Regression*, Tinbergen Institute, 2002.

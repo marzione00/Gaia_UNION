@@ -1,6 +1,6 @@
 ---
 unit: entropia-e-informazione-3
-titolo: Scrivere con meno bit
+titolo: Codifica senza perdite
 sottotitolo: Dai codici che si leggono da soli al limite che nessuna compressione può superare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -265,6 +265,6 @@ Perché comprimere di nuovo un archivio già compresso serve a poco?
 
 **Prima di questa lezione**: [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 
-**Dopo questa lezione**: [Password, modelli, canali](unit:entropia-e-informazione-4).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
 
 **Per approfondire**: T. M. Cover e J. A. Thomas, *Elements of Information Theory*, i capitoli 3 e 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli da 4 a 6.

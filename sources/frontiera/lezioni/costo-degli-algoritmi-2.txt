@@ -274,8 +274,8 @@ Quale cambio di base modifica la crescita?
 - Il costo ammortizzato è un totale garantito; una singola operazione può essere cara.
 @ Amortised cost is a guaranteed total; a single operation can be expensive.
 :::
-**Prima di questa lezione**: [Quanto cresce](unit:costo-degli-algoritmi-1), [Dove mettere le cose](unit:strutture-dati-1).
-@ **Before this lesson**: [How much it grows](unit:costo-degli-algoritmi-1), [Where to put things](unit:strutture-dati-1).
+**Prima di questa lezione**: [Ordine di crescita](unit:costo-degli-algoritmi-1), [Array, liste, pile e code](unit:strutture-dati-1).
+@ **Before this lesson**: [Order of growth](unit:costo-degli-algoritmi-1), [Arrays, lists, stacks and queues](unit:strutture-dati-1).
 **Dopo questa lezione**: [Ricorrenze e teorema principale](unit:costo-degli-algoritmi-3).
 @ **After this lesson**: [Recurrences and the master theorem](unit:costo-degli-algoritmi-3).
 **Per approfondire**: D. E. Knuth, *Big Omicron and Big Omega and Big Theta*, 1976; T. H. Cormen e altri, *Introduction to Algorithms*, i capitoli sulla crescita delle funzioni e sull'analisi ammortizzata.

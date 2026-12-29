@@ -276,8 +276,8 @@ Quando compare un logaritmo nella soluzione?
 - Un piccolo risparmio ripetuto a ogni piano cambia l'esponente.
 :::
 
-**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Progettare con la ricorsione](unit:ricorsione-3).
+**Prima di questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2), [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
 
-**Dopo questa lezione**: [Misurare davvero](unit:costo-degli-algoritmi-4). Le ricorrenze in cui si scende di uno sono in [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
+**Dopo questa lezione**: [Misura sperimentale delle prestazioni](unit:costo-degli-algoritmi-4). Le ricorrenze in cui si scende di uno sono in [Ricorrenze lineari](unit:induzione-e-ricorrenze-3).
 
 **Per approfondire**: V. Strassen, *Gaussian Elimination is not Optimal*, 1969; T. H. Cormen e altri, *Introduction to Algorithms*, il capitolo su divide et impera.

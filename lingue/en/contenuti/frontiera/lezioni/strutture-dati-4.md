@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-4
-titolo: A structure for every job
+titolo: Heaps and union-find structures
 sottotitolo: The most urgent, the group one belongs to, the last used, the prefix: four questions and four made-to-measure shapes
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ In the memory of the last pages, what happens if we remove the hash table and ke
 - First one writes the list of the frequent operations, then one chooses.
 :::
 
-**Before this lesson**: [Where to put things](unit:strutture-dati-1), [Trees that stay low](unit:strutture-dati-3).
+**Before this lesson**: [Arrays, lists, stacks and queues](unit:strutture-dati-1), [Balanced search trees](unit:strutture-dati-3).
 
-**After this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1). The groups serve Kruskal's algorithm, in [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**After this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1). The groups serve Kruskal's algorithm, in [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
 
 **Further reading**: R. Sedgewick and K. Wayne, *Algorithms*, the sections on priority queues and union-find; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on disjoint sets.

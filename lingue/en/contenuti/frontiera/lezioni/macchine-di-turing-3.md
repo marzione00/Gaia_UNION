@@ -1,6 +1,6 @@
 ---
 unit: macchine-di-turing-3
-titolo: The machine that runs them all
+titolo: The universal machine and the Church-Turing thesis
 sottotitolo: A table is a text, a text fits on a tape, and a single machine can read those of the others
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Which discovery would put the Church-Turing thesis in trouble?
 - The Church-Turing thesis says that this definition captures every procedure; a program can also receive itself.
 :::
 
-**Before this lesson**: [Deciding, or only recognising](unit:macchine-di-turing-2), [Building a machine](unit:logica-digitale-4).
+**Before this lesson**: [Decidability and recognisability](unit:macchine-di-turing-2), [Finite-state machines](unit:logica-digitale-4).
 
-**After this lesson**: [Machines where you least expect them](unit:macchine-di-turing-4), [A program that judges the others](unit:indecidibilita-e-riduzioni-1).
+**After this lesson**: [Cellular automata and the busy beaver](unit:macchine-di-turing-4), [The halting problem](unit:indecidibilita-e-riduzioni-1).
 
 **Further reading**: M. Davis, *The Universal Computer: The Road from Leibniz to Turing*, 2000; A. M. Turing, *On Computable Numbers*, 1936, sections 6 and 7.

@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-2
-titolo: Pesi condivisi
+titolo: Condivisione dei pesi
 sottotitolo: Riconoscere una cosa ovunque si trovi, dopo averla vista in un posto solo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ Per riconoscere le cifre aggiungi alle immagini di addestramento le loro version
 
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [Una finestra che scorre](unit:reti-convoluzionali-1); [Dieci classi, scritte a mano](unit:classificazione-4).
+**Prima di questa lezione**: [Convoluzione discreta](unit:reti-convoluzionali-1); [Classificazione a più classi](unit:classificazione-4).
 
-**Dopo questa lezione**: [Strati su strati](unit:reti-convoluzionali-3).
+**Dopo questa lezione**: [Architetture convoluzionali](unit:reti-convoluzionali-3).
 
 **Per approfondire**: Y. LeCun e altri, «Backpropagation Applied to Handwritten Zip Code Recognition», *Neural Computation*, 1989; T. Cohen, M. Welling, «Group Equivariant Convolutional Networks», 2016.

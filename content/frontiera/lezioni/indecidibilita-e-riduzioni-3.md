@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-3
-titolo: Trasportare un'impossibilità
+titolo: Riduzioni e teorema di Rice
 sottotitolo: Se sapessi risolvere questo, saprei risolvere anche quello: il ragionamento che collega fra loro i problemi impossibili
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -258,8 +258,8 @@ Un programma prova tutte le file fino a cento tessere e non trova soluzioni. Che
 - Anche problemi senza programmi, come le tessere o le grammatiche ambigue, cadono con lo stesso metodo.
 :::
 
-**Prima di questa lezione**: [La diagonale](unit:indecidibilita-e-riduzioni-2), [Due alberi, due significati](unit:grammatiche-e-analizzatori-2).
+**Prima di questa lezione**: [Argomento diagonale e incompletezza](unit:indecidibilita-e-riduzioni-2), [Ambiguità delle grammatiche](unit:grammatiche-e-analizzatori-2).
 
-**Dopo questa lezione**: [Convivere con l'impossibile](unit:indecidibilita-e-riduzioni-4), [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
+**Dopo questa lezione**: [Correttezza e completezza degli analizzatori](unit:indecidibilita-e-riduzioni-4), [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3).
 
 **Per approfondire**: E. L. Post, *A Variant of a Recursively Unsolvable Problem*, 1946; M. Sipser, *Introduction to the Theory of Computation*, capitolo 5.

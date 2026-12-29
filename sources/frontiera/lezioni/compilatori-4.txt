@@ -1,5 +1,5 @@
 unit: compilatori-4
-titolo: Registri, interpreti e memoria ¦ Registers, interpreters and memory
+titolo: Assegnazione dei registri e traduzione al volo ¦ Register assignment and just-in-time translation
 sottotitolo: Pochi posti veloci per molti nomi, quando conviene tradurre mentre si esegue, e chi raccoglie ciò che nessuno usa più ¦ Few fast places for many names, when it pays to translate while running, and who collects what nobody uses any more
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,9 +267,9 @@ Un oggetto è raggiungibile da un nome vivo, e il programma non lo userà mai pi
 - Il raccoglitore tiene ciò che si può raggiungere dai nomi vivi e libera il resto.
 @ The collector keeps what can be reached from the live names and frees the rest.
 :::
-**Prima di questa lezione**: [Migliorare senza cambiare](unit:compilatori-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
-@ **Before this lesson**: [Improving without changing](unit:compilatori-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
-**Dopo questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1).
-@ **After this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1).
+**Prima di questa lezione**: [Ottimizzazione del codice](unit:compilatori-3), [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [Code optimisation](unit:compilatori-3), [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Progettazione dei test e copertura](unit:test-versioni-e-progettazione-1).
+@ **After this lesson**: [Test design and coverage](unit:test-versioni-e-progettazione-1).
 **Per approfondire**: G. J. Chaitin e altri, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.
 @ **Further reading**: G. J. Chaitin and others, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.

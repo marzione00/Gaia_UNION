@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-2
-titolo: Tests that write themselves
+titolo: Property-based testing
 sottotitolo: Saying what must always hold, letting chance look for a counterexample, and shrinking it until the defect shows
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ A thousand random cases without errors. Which conclusion is correct?
 - By halving the history the guilty version is found among a thousand in ten tests.
 :::
 
-**Before this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1), [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
+**Before this lesson**: [Test design and coverage](unit:test-versioni-e-progettazione-1), [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
 
-**After this lesson**: [The history of a project](unit:test-versioni-e-progettazione-3).
+**After this lesson**: [Version control](unit:test-versioni-e-progettazione-3).
 
 **Further reading**: K. Claessen, J. Hughes, *QuickCheck*, 2000; A. Zeller, *Why Programs Fail*, 2009.

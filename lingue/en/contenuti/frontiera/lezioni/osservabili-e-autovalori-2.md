@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-2
-titolo: Matrices that contain questions
+titolo: Matrices associated with observables
 sottotitolo: A basis and its values, written in a single table
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -282,8 +282,8 @@ You want only the mean of a quantity on a known state, with a $1000\times1000$ m
 - $A\ket\psi$ is a calculation, the measurement is a projection.
 :::
 
-**Before this lesson**: [Numbers written on the instrument](unit:osservabili-e-autovalori-1); [The equation that finds the eigenvalues](unit:autovalori-2); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Before this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1); [Characteristic polynomial and eigenspaces](unit:autovalori-2); [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**After this lesson**: [Questions that disturb each other](unit:osservabili-e-autovalori-3).
+**After this lesson**: [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 2.1 and 2.2; J. J. Sakurai, *Modern Quantum Mechanics*, chapter 1; W. Heisenberg, *Physics and Beyond*.

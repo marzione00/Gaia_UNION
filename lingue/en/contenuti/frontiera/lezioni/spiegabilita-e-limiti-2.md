@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-2
-titolo: Sharing the credit
+titolo: Shapley values
 sottotitolo: How much each measurement counted in the answer for one person
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Why not choose a single order, for example from the most important measurement t
 - The numbers depend on the comparison group, hide the combined effects and speak about the model.
 :::
 
-**Before this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1).
+**Before this lesson**: [Variable importance and explanations](unit:spiegabilita-e-limiti-1).
 
-**After this lesson**: [Looking for the weak spot](unit:spiegabilita-e-limiti-3).
+**After this lesson**: [Adversarial examples](unit:spiegabilita-e-limiti-3).
 
 **Further reading**: L. Shapley, “A Value for n-Person Games”, 1953; S. Lundberg, S.-I. Lee, “A Unified Approach to Interpreting Model Predictions”, 2017; M. Ribeiro, S. Singh, C. Guestrin, “Why Should I Trust You?”, 2016.

@@ -1,6 +1,6 @@
 ---
 unit: qubit-2
-titolo: La sfera degli stati
+titolo: Sfera di Bloch
 sottotitolo: Vettori, fasi e due angoli per descrivere ogni qubit
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -290,8 +290,8 @@ Quale coppia di stati si può distinguere con certezza con una sola misura?
 - Punti opposti sono stati ortogonali. Le porte di fase ruotano la sfera attorno all'asse verticale.
 :::
 
-**Prima di questa lezione**: [La moneta che interferisce](unit:qubit-1).
+**Prima di questa lezione**: [Ampiezze e interferenza](unit:qubit-1).
 
-**Dopo questa lezione**: [Misurare lungo un asse](unit:qubit-3).
+**Dopo questa lezione**: [Misura lungo un asse](unit:qubit-3).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezioni 1.2 e 2.1.

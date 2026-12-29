@@ -1,6 +1,6 @@
 ---
 unit: progettazione-di-algoritmi-4
-titolo: When the optimum costs too much
+titolo: Approximation algorithms
 sottotitolo: The travelling salesman's tour and the art of giving something up knowing exactly what
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ When can the exact search abandon a group of tours without examining them?
 - Pruning stays exact and looks at a small part of the cases.
 :::
 
-**Before this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Before this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3), [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
 
-**After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1) shows local minima in the continuous case.
+**After this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1) shows local minima in the continuous case.
 
 **Further reading**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, the first chapters.

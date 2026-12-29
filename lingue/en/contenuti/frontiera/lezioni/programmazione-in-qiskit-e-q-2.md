@@ -208,7 +208,7 @@ states that arrived intact: 200 out of 200
 Q# list: [One, Zero, Zero]
 ```
 
-The OpenQASM text also explains what the gate `cs` is, with two CNOTs and three gates among $T$ and $T^\dagger$: it is the construction seen in [Taking a gate apart](unit:universalita-e-compilazione-2). In the second program the state of `data` passes to a distant qubit, with no contact between the two, and two classical bits take care of the rest.
+The OpenQASM text also explains what the gate `cs` is, with two CNOTs and three gates among $T$ and $T^\dagger$: it is the construction seen in [Decomposition of controlled gates](unit:universalita-e-compilazione-2). In the second program the state of `data` passes to a distant qubit, with no contact between the two, and two classical bits take care of the rest.
 
 ## Common mistakes {#errori}
 
@@ -303,8 +303,8 @@ You have written in Q# an operation `Prepare` of twenty lines, made only of gate
 - `Adjoint` and `Controlled` turn an operation into its inverse and its controlled version.
 :::
 
-**Before this lesson**: [A program that writes a circuit](unit:programmazione-in-qiskit-e-q-1); [The Born rule](unit:misura-e-regola-di-born-2).
+**Before this lesson**: [Construction of circuits in Qiskit](unit:programmazione-in-qiskit-e-q-1); [The Born rule](unit:misura-e-regola-di-born-2).
 
-**After this lesson**: [How many times to run it](unit:programmazione-in-qiskit-e-q-3).
+**After this lesson**: [Number of shots and uncertainty](unit:programmazione-in-qiskit-e-q-3).
 
 **Further reading**: the Q# documentation, *The Q# language guide*; A. Cross and others, “OpenQASM 3: a broader and deeper quantum assembly language”, 2022.

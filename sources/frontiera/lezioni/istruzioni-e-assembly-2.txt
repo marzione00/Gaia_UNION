@@ -82,8 +82,8 @@ Quanti byte si leggono lo dice il registro: `rax` ne chiede $8$, `eax` $4$, `ax`
 @ | jump if $a<b$, if $a\le b$ | `jl`, `jle` | `jb`, `jbe` |
 | salta se $a>b$, se $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
 @ | jump if $a>b$, if $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
-La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con il segno](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
-@ The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Integers with a sign](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
+La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
+@ The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
 ::: legge Scelte e cicli con i salti ¦ Choices and loops with jumps
 - Una **scelta** salta le righe da evitare: confronto, salto con la condizione **contraria**, righe del caso vero, etichetta di uscita.
 @ A **choice** jumps over the lines to be avoided: comparison, jump with the **opposite** condition, lines of the true case, exit label.
@@ -264,9 +264,9 @@ Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qual
 - Un invariante e una quantità che cala dimostrano che un ciclo è corretto.
 @ An invariant and a decreasing quantity prove that a loop is correct.
 :::
-**Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
-@ **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
-**Dopo questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3).
-@ **After this lesson**: [Calling a function](unit:istruzioni-e-assembly-3).
+**Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
+@ **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
+**Dopo questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
+@ **After this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza dei programmi.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3; J. Bentley, *Programming Pearls*, the chapter on the correctness of programs.

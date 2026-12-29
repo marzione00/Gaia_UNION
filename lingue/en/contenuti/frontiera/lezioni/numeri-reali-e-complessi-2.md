@@ -1,7 +1,7 @@
 ---
 unit: numeri-reali-e-complessi-2
-titolo: The smallest of the upper bounds
-sottotitolo: The axiom of completeness, and four consequences used every day
+titolo: Least upper bound and completeness axiom
+sottotitolo: What tells the real numbers from fractions, and four consequences used every day
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -251,7 +251,7 @@ Is there a positive real number smaller than $\tfrac1n$ for every integer $n$?
 - From here come Archimedes, roots, bisection.
 :::
 
-**Before this lesson**: [A line without holes](unit:numeri-reali-e-complessi-1).
+**Before this lesson**: [Completeness of the real numbers](unit:numeri-reali-e-complessi-1).
 
 **After this lesson**: [Powers, roots, complex exponentials](unit:numeri-reali-e-complessi-3).
 

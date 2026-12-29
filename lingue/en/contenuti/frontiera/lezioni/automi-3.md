@@ -1,7 +1,7 @@
 ---
 unit: automi-3
-titolo: Designing and knowing the limits
-sottotitolo: Regular expressions, minimal automata and languages out of reach
+titolo: Regular expressions and the limits of automata
+sottotitolo: Minimal automata and languages out of reach
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Two non-final states of a deterministic automaton have the same transitions for 
 - The pigeonhole principle turns this observation into a proof.
 :::
 
-**Before this lesson**: [Five ingredients](unit:automi-2).
+**Before this lesson**: [Formal definition and nondeterminism](unit:automi-2).
 
-**After this lesson**: [Automata at work in texts](unit:automi-4).
+**After this lesson**: [Automata for text search](unit:automi-4).
 
 **To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

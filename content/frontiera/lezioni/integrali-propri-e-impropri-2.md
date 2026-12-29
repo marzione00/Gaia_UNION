@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-2
-titolo: Il teorema fondamentale
+titolo: Teorema fondamentale del calcolo
 sottotitolo: Accumulare e misurare la velocità sono operazioni inverse
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Una popolazione cresce al ritmo $r(t)$ individui all'anno. Che cosa rappresenta 
 - La continuità su tutto l'intervallo è una condizione da verificare.
 :::
 
-**Prima di questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1).
+**Prima di questa lezione**: [Integrale definito](unit:integrali-propri-e-impropri-1).
 
-**Dopo questa lezione**: [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
+**Dopo questa lezione**: [Ricerca delle primitive](unit:integrali-propri-e-impropri-3).
 
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 14; E. Hairer e G. Wanner, *Analysis by Its History*, il capitolo II.

@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-3
-titolo: Studying a function
+titolo: Analysis of a function
 sottotitolo: Rebuilding the whole graph from a few signs: growth, stationary points, curvature, behaviour far away
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -250,8 +250,8 @@ Why are convex functions sought in optimisation?
 - Convex: a local minimum is absolute.
 :::
 
-**Before this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**Before this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
 
-**After this lesson**: [Choosing the best](unit:derivate-e-studio-di-funzione-4).
+**After this lesson**: [Optimisation problems and error propagation](unit:derivate-e-studio-di-funzione-4).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 11 and its appendix; J. Stewart, *Calculus*, chapter 4.

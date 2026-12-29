@@ -270,9 +270,9 @@ Le misure di uno strumento sono di solito precise, e una volta su dieci danno un
 - Media, mediana e punto di mezzo sono le stime giuste per tre leggi diverse.
 @ Mean, median and midpoint are the right estimates for three different laws.
 :::
-**Prima di questa lezione**: [Indovinare un parametro](unit:stima-1).
-@ **Before this lesson**: [Guessing a parameter](unit:stima-1).
-**Dopo questa lezione**: [Il valore più credibile](unit:stima-3).
-@ **After this lesson**: [The most credible value](unit:stima-3).
+**Prima di questa lezione**: [Stimatori ed errore quadratico medio](unit:stima-1).
+@ **Before this lesson**: [Estimators and mean squared error](unit:stima-1).
+**Dopo questa lezione**: [Stima di massima verosimiglianza](unit:stima-3).
+@ **After this lesson**: [Maximum likelihood estimation](unit:stima-3).
 **Per approfondire**: R. A. Fisher, «On the Mathematical Foundations of Theoretical Statistics», *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, i capitoli 1 e 2.
 @ **Further reading**: R. A. Fisher, “On the Mathematical Foundations of Theoretical Statistics”, *Philosophical Transactions of the Royal Society A*, 1922; Y. Pawitan, *In All Likelihood*, chapters 1 and 2.

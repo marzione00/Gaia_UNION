@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-4
-titolo: Cercare fra miliardi di pagine
+titolo: Motori di ricerca e indice inverso
 sottotitolo: Come fa un motore di ricerca a rispondere prima che tu abbia finito di aspettare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -275,8 +275,8 @@ Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si pu�
 - Per i migliori $k$ basta un mucchio di $k$ posti.
 :::
 
-**Prima di questa lezione**: [Attorno a un perno](unit:ordinamento-e-ricerca-3), [Una struttura per ogni lavoro](unit:strutture-dati-4).
+**Prima di questa lezione**: [Ordinamento rapido e ordinamento per conteggio](unit:ordinamento-e-ricerca-3), [Mucchi e strutture unisci e trova](unit:strutture-dati-4).
 
-**Dopo questa lezione**: [Quanto cresce](unit:costo-degli-algoritmi-1). Come si dà un voto a una pagina guardando chi la cita è in [Mappe, reti, pagine](unit:grafi-e-alberi-4).
+**Dopo questa lezione**: [Ordine di crescita](unit:costo-degli-algoritmi-1). Come si dà un voto a una pagina guardando chi la cita è in [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
 
 **Per approfondire**: C. D. Manning, P. Raghavan e H. Schütze, *Introduction to Information Retrieval*, i primi capitoli; S. Brin e L. Page, *The Anatomy of a Large-Scale Hypertextual Web Search Engine*, 1998.

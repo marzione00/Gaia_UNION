@@ -1,6 +1,6 @@
 ---
 unit: impostazione-e-validazione-1
-titolo: A memoria o per davvero
+titolo: Generalizzazione e sovradattamento
 sottotitolo: Come si riconosce una macchina che ha imparato
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -265,7 +265,7 @@ Una regola sbaglia il $30\%$ sui dati visti e il $31\%$ sui nuovi. Hai la possib
 - Il primo avversario di ogni regola è la risposta fissa, quella che ignora il caso.
 :::
 
-**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+**Prima di questa lezione**: [Il modello lineare](unit:regressione-2); [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
 
 **Dopo questa lezione**: [Distorsione, varianza, rumore](unit:impostazione-e-validazione-2).
 

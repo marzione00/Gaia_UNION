@@ -1,5 +1,5 @@
 unit: intervalli-di-confidenza-2
-titolo: Student e la deviazione sconosciuta ¦ Student and the unknown standard deviation
+titolo: Distribuzione t di Student ¦ Student's t distribution
 sottotitolo: Quando anche la larghezza della rete va indovinata ¦ When the width of the net must be guessed too
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,8 +275,8 @@ Con $12$ redditi, molto asimmetrici, si calcola un intervallo di Student al $95\
 - L'intervallo per la media si stringe con i dati; quello di previsione si ferma alla varietà dei singoli.
 @ The interval for the mean narrows with the data; the prediction interval stops at the variety of the individuals.
 :::
-**Prima di questa lezione**: [Una rete per un numero fisso](unit:intervalli-di-confidenza-1).
-@ **Before this lesson**: [A net for a fixed number](unit:intervalli-di-confidenza-1).
+**Prima di questa lezione**: [Significato di un intervallo di confidenza](unit:intervalli-di-confidenza-1).
+@ **Before this lesson**: [Meaning of a confidence interval](unit:intervalli-di-confidenza-1).
 **Dopo questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 @ **After this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
 **Per approfondire**: Student, «The Probable Error of a Mean», *Biometrika*, 1908; S. T. Ziliak, «Retrospectives: Guinnessometrics», *Journal of Economic Perspectives*, 2008.

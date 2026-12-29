@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-4
-titolo: Proved programs
+titolo: Weakest precondition and formal verification
 sottotitolo: Starting from the result and climbing back line by line, until only a little algebra is left to check
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 A function receives two $64$-bit integers. The possible pairs are $2^{128}$, more than three hundred billion billion billion billion. Trying a billion per second since the beginning of the universe, a negligible part would have been seen. Tests can **show** a mistake. To know that there is none we need a reasoning valid for all the pairs together. Can that reasoning be done by a machine?
 :::
 
-In the lesson [What a program promises](unit:fondamenti-di-programmazione-2) we wrote contracts and found invariants by hand. Here the reasoning becomes a **calculation**, mechanical enough to be handed to a program.
+In the lesson [Specification and correctness of a program](unit:fondamenti-di-programmazione-2) we wrote contracts and found invariants by hand. Here the reasoning becomes a **calculation**, mechanical enough to be handed to a program.
 
 ## The idea in words {#idea}
 
@@ -262,8 +262,8 @@ A program has been proved correct. What can still go wrong?
 - A proof is worth as much as the contract it proves.
 :::
 
-**Before this lesson**: [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3), [What a program promises](unit:fondamenti-di-programmazione-2).
+**Before this lesson**: [Type systems](unit:lambda-calcolo-tipi-e-correttezza-3), [Specification and correctness of a program](unit:fondamenti-di-programmazione-2).
 
-**After this lesson**: [The coin that interferes](unit:qubit-1).
+**After this lesson**: [Amplitudes and interference](unit:qubit-1).
 
 **Further reading**: E. W. Dijkstra, *A Discipline of Programming*, 1976; X. Leroy, *Formal Verification of a Realistic Compiler*, 2009; X. Yang, Y. Chen, E. Eide, J. Regehr, *Finding and Understanding Bugs in C Compilers*, 2011.

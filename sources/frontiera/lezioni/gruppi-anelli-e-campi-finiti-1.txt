@@ -1,5 +1,5 @@
 unit: gruppi-anelli-e-campi-finiti-1
-titolo: Simmetrie che si compongono ¦ Symmetries that combine
+titolo: Gruppi di simmetria ¦ Symmetry groups
 sottotitolo: Girare un quadrato, capovolgere un materasso, scambiare tre oggetti: mosse diverse con la stessa grammatica ¦ Turning a square, flipping a mattress, swapping three objects: different moves with the same grammar
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,8 +284,8 @@ Si applica prima $a$, poi $b$, poi $c$. Quale sequenza riporta all'inizio?
 - Per disfare una sequenza si parte dall'ultima mossa: $(ab)^{-1}=b^{-1}a^{-1}$.
 @ To undo a sequence start from the last move: $(ab)^{-1}=b^{-1}a^{-1}$.
 :::
-**Prima di questa lezione**: [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
-@ **Before this lesson**: [Clock arithmetic](unit:aritmetica-modulare-1).
+**Prima di questa lezione**: [Aritmetica delle classi di resto](unit:aritmetica-modulare-1).
+@ **Before this lesson**: [Arithmetic of residue classes](unit:aritmetica-modulare-1).
 **Dopo questa lezione**: [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
 @ **After this lesson**: [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
 **Per approfondire**: M. Livio, *L'equazione impossibile*; N. Carter, *Visual Group Theory*.

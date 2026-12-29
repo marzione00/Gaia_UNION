@@ -1,5 +1,5 @@
 unit: spazi-complessi-e-prodotto-tensoriale-1
-titolo: Frecce che girano, sistemi che si uniscono ¦ Arrows that turn, systems that join
+titolo: Numeri complessi e prodotto tensoriale ¦ Complex numbers and the tensor product
 sottotitolo: Numeri con una direzione, e il modo di descrivere due cose insieme ¦ Numbers with a direction, and the way to describe two things together
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -265,9 +265,9 @@ Due coppie di monete hanno le stesse probabilità per ogni singola moneta. Le du
 - Quasi tutti i vettori del sistema composto sfuggono ai prodotti; per due sistemi a due stati decide $c_{11}c_{22}=c_{12}c_{21}$.
 @ Almost all the vectors of the composite system escape the products; for two two-state systems $c_{11}c_{22}=c_{12}c_{21}$ decides.
 :::
-**Prima di questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
-@ **Before this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1) and [What a matrix does](unit:applicazioni-lineari-1).
-**Dopo questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2).
-@ **After this lesson**: [Angles and unions in complex spaces](unit:spazi-complessi-e-prodotto-tensoriale-2).
+**Prima di questa lezione**: [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
+@ **Before this lesson**: [Linear combinations and independence](unit:spazi-basi-e-dimensione-1) and [Linear maps and matrices](unit:applicazioni-lineari-1).
+**Dopo questa lezione**: [Prodotto hermitiano e matrici unitarie](unit:spazi-complessi-e-prodotto-tensoriale-2).
+@ **After this lesson**: [Hermitian product and unitary matrices](unit:spazi-complessi-e-prodotto-tensoriale-2).
 **Per approfondire**: T. Needham, *Visual Complex Analysis*, il primo capitolo; R. Feynman, *QED: la strana teoria della luce e della materia*, dove le ampiezze sono raccontate come lancette.
 @ **Further reading**: T. Needham, *Visual Complex Analysis*, the first chapter; R. Feynman, *QED: The Strange Theory of Light and Matter*, where amplitudes are told as clock hands.

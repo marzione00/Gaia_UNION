@@ -1,5 +1,5 @@
 unit: concorrenza-4
-titolo: Fare insieme per davvero ¦ Really doing it together
+titolo: Parallelismo e limiti di accelerazione ¦ Parallelism and limits of speed-up
 sottotitolo: Quanto si guadagna con più processori, e perché una piccola parte di lavoro in fila decide per tutti ¦ How much is gained with more processors, and why a small part of work in line decides for everyone
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -260,9 +260,9 @@ Un programma con due fili è più lento che con uno. Quale spiegazione è plausi
 - A tempo fisso si può fare molto più lavoro: è un'altra domanda, con un'altra risposta.
 @ In a fixed time much more work can be done: it is another question, with another answer.
 :::
-**Prima di questa lezione**: [Scambiarsi messaggi](unit:concorrenza-3), [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
-@ **Before this lesson**: [Exchanging messages](unit:concorrenza-3), [When memory sets the pace](unit:memoria-e-cache-4).
-**Dopo questa lezione**: [Dal testo all'albero](unit:compilatori-1).
-@ **After this lesson**: [From text to tree](unit:compilatori-1).
+**Prima di questa lezione**: [Passaggio di messaggi](unit:concorrenza-3), [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
+@ **Before this lesson**: [Message passing](unit:concorrenza-3), [Memory and performance limits](unit:memoria-e-cache-4).
+**Dopo questa lezione**: [Fasi della compilazione](unit:compilatori-1).
+@ **After this lesson**: [Phases of compilation](unit:compilatori-1).
 **Per approfondire**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.
 @ **Further reading**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.

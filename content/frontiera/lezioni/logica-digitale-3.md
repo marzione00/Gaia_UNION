@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-3
-titolo: Circuiti che ricordano
+titolo: Memorie sincrone e segnale di orologio
 sottotitolo: Un filo che torna indietro trattiene un bit, e un orologio decide quando può cambiare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo
 - Un registro è un gruppo di memorie con lo stesso orologio.
 :::
 
-**Prima di questa lezione**: [Dalle tavole ai circuiti](unit:logica-digitale-2).
+**Prima di questa lezione**: [Tavole di verità e sintesi dei circuiti](unit:logica-digitale-2).
 
-**Dopo questa lezione**: [Costruire una macchina](unit:logica-digitale-4).
+**Dopo questa lezione**: [Macchine a stati finiti](unit:logica-digitale-4).
 
 **Per approfondire**: D. Harris e S. Harris, *Digital Design and Computer Architecture*, capitolo 3.

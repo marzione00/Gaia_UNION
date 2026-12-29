@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-1
-titolo: Inventare un esempio nuovo
+titolo: Modelli generativi e classificatori
 sottotitolo: Comprimere una cifra in due numeri, e poi scegliere i numeri a piacere
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ Un modello distingue perfettamente fotografie di gatti e di cani. Se ne può ric
 
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+**Prima di questa lezione**: [Neurone artificiale e approssimazione universale](unit:gradiente-e-retropropagazione-1); [Componenti principali e autovettori](unit:analisi-delle-componenti-principali-2).
 
-**Dopo questa lezione**: [Imparare una distribuzione](unit:modelli-generativi-2).
+**Dopo questa lezione**: [Apprendimento di una distribuzione](unit:modelli-generativi-2).
 
 **Per approfondire**: D. Kingma, M. Welling, «Auto-Encoding Variational Bayes», 2013; G. Hinton, R. Salakhutdinov, «Reducing the Dimensionality of Data with Neural Networks», *Science*, 2006; S. Prince, *Understanding Deep Learning*, capitoli 14 e 17.

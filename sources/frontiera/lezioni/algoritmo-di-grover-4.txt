@@ -1,5 +1,5 @@
 unit: algoritmo-di-grover-4
-titolo: Dove conviene ¦ Where it pays
+titolo: Ottimalità e punto di pareggio ¦ Optimality and break-even point
 sottotitolo: Il limite che nessuno può superare, e il conto fra domande in meno e porte più lente ¦ The limit nobody can cross, and the balance between fewer questions and slower gates
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -289,9 +289,9 @@ In quale situazione la ricerca di Grover ha le migliori possibilità di servire?
 - Prima si usa la struttura del problema, poi si cerca su ciò che resta.
 @ First the structure of the problem is used, then we search over what is left.
 :::
-**Prima di questa lezione**: [Costruire la scatola](unit:algoritmo-di-grover-3); [Il prezzo della T](unit:universalita-e-compilazione-4).
-@ **Before this lesson**: [Building the box](unit:algoritmo-di-grover-3); [The price of T](unit:universalita-e-compilazione-4).
-**Dopo questa lezione**: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1), dove la struttura torna al centro.
-@ **After this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
+**Prima di questa lezione**: [Costruzione dell'oracolo](unit:algoritmo-di-grover-3); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
+@ **Before this lesson**: [Construction of the oracle](unit:algoritmo-di-grover-3); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
+**Dopo questa lezione**: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1), dove la struttura torna al centro.
+@ **After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
 **Per approfondire**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, «Strengths and weaknesses of quantum computing», 1997; C. Zalka, «Grover's quantum searching algorithm is optimal», 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, «Quantum amplitude amplification and estimation», 2002; R. Babbush e altri, «Focus beyond quadratic speedups for error-corrected quantum advantage», 2021.
 @ **Further reading**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, “Strengths and weaknesses of quantum computing”, 1997; C. Zalka, “Grover's quantum searching algorithm is optimal”, 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, “Quantum amplitude amplification and estimation”, 2002; R. Babbush and others, “Focus beyond quadratic speedups for error-corrected quantum advantage”, 2021.

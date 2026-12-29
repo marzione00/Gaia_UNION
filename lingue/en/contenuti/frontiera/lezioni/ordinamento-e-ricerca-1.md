@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-1
-titolo: Putting in order
+titolo: Elementary sorts and inversions
 sottotitolo: Two methods that everybody knows, and the number that measures how disordered a list is
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ Why is a method that exchanges only neighbouring elements slow on random data?
 - To go faster one must move far.
 :::
 
-**Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2), [Arrangements, combinations, coefficients](unit:combinatoria-2).
+**Before this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2), [Arrangements, combinations, coefficients](unit:combinatoria-2).
 
-**After this lesson**: [The minimum of comparisons](unit:ordinamento-e-ricerca-2). Merge sort is in [Designing with recursion](unit:ricorsione-3).
+**After this lesson**: [The lower bound on comparisons](unit:ordinamento-e-ricerca-2). Merge sort is in [Recursive design of algorithms](unit:ricorsione-3).
 
 **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the first sections on sorting; S. de Gouw and others, *OpenJDK's java.utils.Collection.sort() Is Broken*, 2015.

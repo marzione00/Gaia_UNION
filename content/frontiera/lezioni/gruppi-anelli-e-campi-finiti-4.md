@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-4
-titolo: Correggere errori, scambiare chiavi
+titolo: Codici di Reed-Solomon e scambio di chiavi
 sottotitolo: Due usi dei campi finiti: ricostruire dati perduti con i polinomi, e accordarsi su un segreto parlando ad alta voce
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -270,8 +270,8 @@ Un messaggio di $3$ simboli è inviato come valori di un polinomio di grado al p
 - Diffie e Hellman: $\left(g^a\right)^b=\left(g^b\right)^a$, facile per chi conosce un esponente.
 :::
 
-**Prima di questa lezione**: [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
+**Prima di questa lezione**: [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
 
-**Dopo questa lezione**: [Password, modelli, canali](unit:entropia-e-informazione-4), [Ponti, amicizie, percorsi](unit:grafi-e-alberi-1).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1).
 
 **Per approfondire**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *Codici e segreti*.

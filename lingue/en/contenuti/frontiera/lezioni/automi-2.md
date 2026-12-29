@@ -1,7 +1,7 @@
 ---
 unit: automi-2
-titolo: Five ingredients
-sottotitolo: The formal definition, non-determinism and the subset construction
+titolo: Formal definition and nondeterminism
+sottotitolo: Five ingredients, and the subset construction
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -279,9 +279,9 @@ A non-deterministic automaton has $10$ states. What can be said of the smallest 
 - In practice the non-deterministic automaton can be simulated by keeping the set of active states.
 :::
 
-**Before this lesson**: [Machines with little memory](unit:automi-1).
+**Before this lesson**: [Deterministic finite automata](unit:automi-1).
 
-**After this lesson**: [Designing and knowing the limits](unit:automi-3), with regular expressions and the languages that no finite automaton recognises.
+**After this lesson**: [Regular expressions and the limits of automata](unit:automi-3), with regular expressions and the languages that no finite automaton recognises.
 
 **To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

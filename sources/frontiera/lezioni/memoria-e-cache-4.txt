@@ -1,5 +1,5 @@
 unit: memoria-e-cache-4
-titolo: Quando la memoria decide il tempo ¦ When memory sets the pace
+titolo: Memoria e limiti di prestazione ¦ Memory and performance limits
 sottotitolo: Elenchi, ricerche e ordinamenti misurati in viaggi, dalla cache fino ai dischi con migliaia di miliardi di byte ¦ Lists, searches and sorts measured in journeys, from the cache to disks with trillions of bytes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,9 +283,9 @@ Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 - Corse e fusioni ordinano dati enormi leggendoli due volte.
 @ Runs and merging sort enormous data reading them twice.
 :::
-**Prima di questa lezione**: [Programmi amici della cache](unit:memoria-e-cache-3).
-@ **Before this lesson**: [Cache-friendly programs](unit:memoria-e-cache-3).
-**Dopo questa lezione**: [Un processore, molti processi](unit:sistemi-operativi-1). L'indice ad albero si costruisce in [Indici e piani di esecuzione](unit:basi-di-dati-3).
-@ **After this lesson**: [One processor, many processes](unit:sistemi-operativi-1). The tree index is built in [Indexes and query plans](unit:basi-di-dati-3).
+**Prima di questa lezione**: [Ottimizzazione degli accessi alla memoria](unit:memoria-e-cache-3).
+@ **Before this lesson**: [Optimisation of memory accesses](unit:memoria-e-cache-3).
+**Dopo questa lezione**: [Processi e cambio di contesto](unit:sistemi-operativi-1). L'indice ad albero si costruisce in [Indici e piani di esecuzione](unit:basi-di-dati-3).
+@ **After this lesson**: [Processes and context switching](unit:sistemi-operativi-1). The tree index is built in [Indexes and query plans](unit:basi-di-dati-3).
 **Per approfondire**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal e J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.
 @ **Further reading**: M. Horowitz, *Computing's Energy Problem (and what we can do about it)*, 2014; A. Aggarwal and J. Vitter, *The Input/Output Complexity of Sorting and Related Problems*, 1988.

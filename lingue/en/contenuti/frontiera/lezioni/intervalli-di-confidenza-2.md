@@ -1,6 +1,6 @@
 ---
 unit: intervalli-di-confidenza-2
-titolo: Student and the unknown standard deviation
+titolo: Student's t distribution
 sottotitolo: When the width of the net must be guessed too
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ With $12$ incomes, very asymmetric, a Student interval at $95\%$ is calculated. 
 - The interval for the mean narrows with the data; the prediction interval stops at the variety of the individuals.
 :::
 
-**Before this lesson**: [A net for a fixed number](unit:intervalli-di-confidenza-1).
+**Before this lesson**: [Meaning of a confidence interval](unit:intervalli-di-confidenza-1).
 
 **After this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
 

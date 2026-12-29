@@ -1,6 +1,6 @@
 ---
 unit: automi-1
-titolo: Machines with little memory
+titolo: Deterministic finite automata
 sottotitolo: States, transitions and accepted words, starting from a turnstile
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -296,7 +296,7 @@ The parity automaton reads $0000$. What is the answer?
 
 **Before this lesson**: [Recursion and induction](unit:ricorsione-2), for the scheme of the proof.
 
-**After this lesson**: [Five ingredients](unit:automi-2), with the complete definition and the automata that explore several roads at once.
+**After this lesson**: [Formal definition and nondeterminism](unit:automi-2), with the complete definition and the automata that explore several roads at once.
 
 **To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

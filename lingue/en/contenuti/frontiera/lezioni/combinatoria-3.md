@@ -1,6 +1,6 @@
 ---
 unit: combinatoria-3
-titolo: Counting twice
+titolo: Inclusion and exclusion
 sottotitolo: The same set counted in two ways gives an identity; overlapping sets require taking away and putting back
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -249,6 +249,6 @@ $\binom n0+\binom n1+\dots+\binom nn=2^n$ because:
 
 **Before this lesson**: [Arrangements, combinations, coefficients](unit:combinatoria-2).
 
-**After this lesson**: [Passwords, card hands, networks](unit:combinatoria-4), [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**After this lesson**: [Probability, security, testing](unit:combinatoria-4), [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 
 **Further reading**: A. Benjamin and J. Quinn, *Proofs that Really Count*; M. Aigner and G. Ziegler, *Proofs from THE BOOK*.

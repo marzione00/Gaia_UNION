@@ -1,6 +1,6 @@
 ---
 unit: serie-di-potenze-e-di-fourier-1
-titolo: Funzioni fatte di potenze
+titolo: Serie di potenze
 sottotitolo: Un polinomio che continua senza fine, e la zona in cui ha senso
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -264,7 +264,7 @@ Dentro il raggio di convergenza una serie di potenze si può derivare termine pe
 - Più il punto è vicino al centro, meno termini servono.
 :::
 
-**Prima di questa lezione**: [Quanto vale il resto](unit:formula-di-taylor-2).
+**Prima di questa lezione**: [Resto di Lagrange](unit:formula-di-taylor-2).
 
 **Dopo questa lezione**: [Il raggio di convergenza](unit:serie-di-potenze-e-di-fourier-2).
 

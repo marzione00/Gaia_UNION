@@ -1,6 +1,6 @@
 ---
 unit: reti-2
-titolo: The route of a packet
+titolo: Addressing and routing
 sottotitolo: Nobody knows the whole route: every node chooses only the next step, with a table of a few rows
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -73,7 +73,7 @@ $$\parte{z}{/0}\supset\parte{o}{/8}\supset\parte{s}{/16}\supset\parte{v}{/20}\ni
 
 The rule makes the tables **short**: a hundred networks that lie on the same side are announced with a single prefix. And it allows exceptions: a branch that has moved elsewhere gets a more precise row, which wins over the general rule.
 
-**Who fills the tables.** Within an organisation the routers exchange information and derive the shortest paths from it. In one method every router tells everybody the state of **its own** lines; each rebuilds the whole map and applies Dijkstra's algorithm, seen in [Maps, networks, pages](unit:grafi-e-alberi-4). In another each tells its **neighbours** how far it is from every destination, and nobody owns the map.
+**Who fills the tables.** Within an organisation the routers exchange information and derive the shortest paths from it. In one method every router tells everybody the state of **its own** lines; each rebuilds the whole map and applies Dijkstra's algorithm, seen in [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4). In another each tells its **neighbours** how far it is from every destination, and nobody owns the map.
 
 ::: legge The distance told by the neighbours
 Let $c(x,v)$ be the cost of the line between $x$ and its neighbour $v$, and $D_v(y)$ the distance from $v$ to $y$ that $v$ declares. Router $x$ updates $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ and notes the neighbour that gives the minimum. With stable lines the distances become correct in a finite number of exchanges.
@@ -244,8 +244,8 @@ Every router takes one from a counter in the envelope, and at zero throws the pa
 - A counter in the envelope prevents infinite loops.
 :::
 
-**Before this lesson**: [Envelopes inside envelopes](unit:reti-1), [Maps, networks, pages](unit:grafi-e-alberi-4).
+**Before this lesson**: [Layered protocols and packet switching](unit:reti-1), [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 
-**After this lesson**: [Guaranteed delivery](unit:reti-3).
+**After this lesson**: [Reliable transmission](unit:reti-3).
 
 **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, the chapters on the network layer.

@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-4
-titolo: Correcting errors, exchanging keys
+titolo: Reed-Solomon codes and key exchange
 sottotitolo: Two uses of finite fields: rebuilding lost data with polynomials, and agreeing on a secret while speaking aloud
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -270,8 +270,8 @@ A message of $3$ symbols is sent as values of a polynomial of degree at most $2$
 - Diffie and Hellman: $\left(g^a\right)^b=\left(g^b\right)^a$, easy for whoever knows an exponent.
 :::
 
-**Before this lesson**: [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
+**Before this lesson**: [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
 
-**After this lesson**: [Passwords, models, channels](unit:entropia-e-informazione-4), [Bridges, friendships, routes](unit:grafi-e-alberi-1).
+**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1).
 
 **Further reading**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *The Code Book*.

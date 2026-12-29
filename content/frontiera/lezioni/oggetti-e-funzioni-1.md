@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-1
-titolo: Oggetti che mantengono una promessa
+titolo: Incapsulamento e invarianti
 sottotitolo: Chiudere i dati dietro pochi metodi, perché ciò che è vero all'inizio resti vero per sempre
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -23,7 +23,7 @@ Un distributore di bevande tiene insieme due conti, le monete nella cassetta e l
 L'analogia ha due limiti.
 
 - Un vetro è solido. In alcuni linguaggi, come Java, i campi privati sono protetti davvero; in Python un nome che comincia con `_` è un cartello con scritto «vietato entrare», e chi vuole passa.
-- Un distributore serve un cliente per volta. Un oggetto chiamato da due parti di programma nello stesso momento può essere sorpreso con il lavoro a metà: se ne parla in [Due mani sullo stesso foglio](unit:concorrenza-1).
+- Un distributore serve un cliente per volta. Un oggetto chiamato da due parti di programma nello stesso momento può essere sorpreso con il lavoro a metà: se ne parla in [Corse critiche](unit:concorrenza-1).
 
 ## L'esperimento guidato {#esperimento}
 
@@ -240,8 +240,8 @@ Un metodo restituisce la lista interna dell'oggetto. Qual è il rischio?
 - Due nomi possono portare allo stesso oggetto: chi consegna l'interno consegna anche il diritto di cambiarlo.
 :::
 
-**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2), [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Prima di questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2), [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
 
-**Dopo questa lezione**: [Chi risponde alla chiamata](unit:oggetti-e-funzioni-2).
+**Dopo questa lezione**: [Polimorfismo e principio di sostituzione](unit:oggetti-e-funzioni-2).
 
 **Per approfondire**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; B. Liskov, J. Guttag, *Program Development in Java*, 2000.

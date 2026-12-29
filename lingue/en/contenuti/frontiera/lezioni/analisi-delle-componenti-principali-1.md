@@ -1,6 +1,6 @@
 ---
 unit: analisi-delle-componenti-principali-1
-titolo: The longest shadow
+titolo: Direction of maximum variance
 sottotitolo: Reducing two numbers to one while losing as little as possible
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ Your program gives the axis $(0.91,\,0.42)$, a colleague's $(-0.91,\,-0.42)$. Wh
 - It depends on the units of measurement and ignores the labels.
 :::
 
-**Before this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4); [Covariance and independence](unit:variabili-congiunte-2).
+**Before this lesson**: [Normal modes, inertia, covariance](unit:teorema-spettrale-e-forme-quadratiche-4); [Covariance and independence](unit:variabili-congiunte-2).
 
-**After this lesson**: [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**After this lesson**: [Principal components and eigenvectors](unit:analisi-delle-componenti-principali-2).
 
 **Further reading**: I. T. Jolliffe, *Principal Component Analysis*, 2002; J. Novembre, M. Stephens, “Interpreting Principal Component Analyses of Spatial Population Genetic Variation”, *Nature Genetics*, 2008.

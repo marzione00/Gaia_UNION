@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-3
-titolo: Recognising the distribution
+titolo: Choice of the probability model
 sottotitolo: Breaking a count into yes or no questions
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ A single sticker out of six is missing. Ten useless packets have already been bo
 - Completing a collection of $n$ objects takes $n\left(1+\tfrac12+\dots+\tfrac1n\right)$ trials on average.
 :::
 
-**Before this lesson**: [Mean, variance and three distributions](unit:variabili-discrete-2).
+**Before this lesson**: [Variance and the main discrete distributions](unit:variabili-discrete-2).
 
-**After this lesson**: [Queues, copies, collisions](unit:variabili-discrete-4).
+**After this lesson**: [Occupancy, attempts, collisions](unit:variabili-discrete-4).
 
 **Further reading**: M. Mitzenmacher and E. Upfal, *Probability and Computing*, chapter 2; R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, the chapter on discrete probability.

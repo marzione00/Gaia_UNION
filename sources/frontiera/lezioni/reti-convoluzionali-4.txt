@@ -1,5 +1,5 @@
 unit: reti-convoluzionali-4
-titolo: Vedere per capire ¦ Seeing to understand
+titolo: Interpretazione delle mappe e trasferimento ¦ Interpretation of maps and transfer learning
 sottotitolo: Che cosa accende una rete, come riusarla, e quando guarda la cosa sbagliata ¦ What lights up a network, how to reuse it, and when it looks at the wrong thing
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -293,9 +293,9 @@ Una rete distingue foto di mucche e di cammelli con il $99\%$ di successo. Le mo
 - Una rete sfrutta ogni regolarità dei dati, comprese quelle che non c'entrano.
 @ A network exploits every regularity in the data, including the irrelevant ones.
 :::
-**Prima di questa lezione**: [Strati su strati](unit:reti-convoluzionali-3); [Dati che tradiscono](unit:impostazione-e-validazione-4).
-@ **Before this lesson**: [Layers upon layers](unit:reti-convoluzionali-3); [Data that betray](unit:impostazione-e-validazione-4).
-**Dopo questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1); [Parole in numeri](unit:transformer-1).
-@ **After this lesson**: [Why did you decide that?](unit:spiegabilita-e-limiti-1); [Words into numbers](unit:transformer-1).
+**Prima di questa lezione**: [Architetture convoluzionali](unit:reti-convoluzionali-3); [Fuga di informazione e cambi di distribuzione](unit:impostazione-e-validazione-4).
+@ **Before this lesson**: [Convolutional architectures](unit:reti-convoluzionali-3); [Data leakage and distribution shift](unit:impostazione-e-validazione-4).
+**Dopo questa lezione**: [Importanza delle variabili e spiegazioni](unit:spiegabilita-e-limiti-1); [Token e vettori delle parole](unit:transformer-1).
+@ **After this lesson**: [Variable importance and explanations](unit:spiegabilita-e-limiti-1); [Tokens and word vectors](unit:transformer-1).
 **Per approfondire**: M. Zeiler, R. Fergus, «Visualizing and Understanding Convolutional Networks», 2013; J. Zech e altri, «Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs», *PLOS Medicine*, 2018; R. Geirhos e altri, «ImageNet-trained CNNs are biased towards texture», 2019.
 @ **Further reading**: M. Zeiler, R. Fergus, “Visualizing and Understanding Convolutional Networks”, 2013; J. Zech and others, “Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs”, *PLOS Medicine*, 2018; R. Geirhos and others, “ImageNet-trained CNNs are biased towards texture”, 2019.

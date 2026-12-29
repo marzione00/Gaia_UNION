@@ -1,6 +1,6 @@
 unit: progettazione-di-algoritmi-2
-titolo: Ricordare i sottoproblemi ¦ Remembering the subproblems
-sottotitolo: La programmazione dinamica: una tabella in cui ogni casella si calcola una volta sola, e l'ultima è la risposta ¦ Dynamic programming: a table in which every box is calculated only once, and the last is the answer
+titolo: Programmazione dinamica ¦ Dynamic programming
+sottotitolo: Una tabella in cui ogni casella si calcola una volta sola, e l'ultima è la risposta ¦ A table in which every box is calculated only once, and the last is the answer
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -308,8 +308,8 @@ Che cosa dice il principio di ottimalità?
 - Risalendo la tabella si ricostruiscono le scelte.
 @ Climbing back up the table we rebuild the choices.
 :::
-**Prima di questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1), [Progettare con la ricorsione](unit:ricorsione-3).
-@ **Before this lesson**: [Choosing the best, one step at a time](unit:progettazione-di-algoritmi-1), [Designing with recursion](unit:ricorsione-3).
+**Prima di questa lezione**: [Algoritmi golosi](unit:progettazione-di-algoritmi-1), [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
+@ **Before this lesson**: [Greedy algorithms](unit:progettazione-di-algoritmi-1), [Recursive design of algorithms](unit:ricorsione-3).
 **Dopo questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3).
 @ **After this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3).
 **Per approfondire**: R. Bellman, *Dynamic Programming*, 1957; J. Kleinberg e É. Tardos, *Algorithm Design*, il capitolo sulla programmazione dinamica.

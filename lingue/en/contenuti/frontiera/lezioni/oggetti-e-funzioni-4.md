@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-4
-titolo: Two ways to grow
+titolo: Extensibility of programs
 sottotitolo: Why a choice made on the first day makes some novelties easy and others laborious
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ Two versions of an immutable tree have almost all their nodes in common. Why is 
 - With immutable data a new version costs few nodes and the old one stays intact.
 :::
 
-**Before this lesson**: [Functions that remember](unit:oggetti-e-funzioni-3), [Trees that stay low](unit:strutture-dati-3).
+**Before this lesson**: [Closures and pure functions](unit:oggetti-e-funzioni-3), [Balanced search trees](unit:strutture-dati-3).
 
-**After this lesson**: [Two hands on the same sheet](unit:concorrenza-1).
+**After this lesson**: [Race conditions](unit:concorrenza-1).
 
 **Further reading**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.

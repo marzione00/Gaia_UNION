@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-4
-titolo: When not to trust
+titolo: Fairness and reliability of models
 sottotitolo: Different groups, cases never seen, decisions that change the data
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ A bank trains the model only on the customers to whom it has already granted a l
 - Before using it: on whom it was tested, what it measures, when it abstains, who can challenge it.
 :::
 
-**Before this lesson**: [Looking for the weak spot](unit:spiegabilita-e-limiti-3); [Choosing the threshold](unit:classificazione-3).
+**Before this lesson**: [Adversarial examples](unit:spiegabilita-e-limiti-3); [Choice of the threshold and the ROC curve](unit:classificazione-3).
 
-**After this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
+**After this lesson**: [Test design and coverage](unit:test-versioni-e-progettazione-1); [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
 
 **Further reading**: A. Chouldechova, “Fair prediction with disparate impact”, 2017; J. Kleinberg, S. Mullainathan, M. Raghavan, “Inherent Trade-Offs in the Fair Determination of Risk Scores”, 2017; M. Mitchell and others, “Model Cards for Model Reporting”, 2019; S. Barocas, M. Hardt, A. Narayanan, *Fairness and Machine Learning*.

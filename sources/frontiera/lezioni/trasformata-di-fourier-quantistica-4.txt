@@ -1,5 +1,5 @@
 unit: trasformata-di-fourier-quantistica-4
-titolo: Periodi, spostamenti, somme ¦ Periods, shifts, sums
+titolo: Periodi, traslazioni, addizione ¦ Periods, shifts, addition
 sottotitolo: Che cosa si riesce a fare con le fasi, e che cosa resta illeggibile ¦ What can be done with phases, and what stays unreadable
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Un collega vuole usare la $\mathrm{QFT}$ per calcolare più in fretta lo spettro
 - Lo spettro intero resta nello stato: si riceve una frequenza per lettura.
 @ The whole spectrum stays in the state: we receive one frequency per reading.
 :::
-**Prima di questa lezione**: [Costruirla con poche porte](unit:trasformata-di-fourier-quantistica-3); [Un segreto in un colpo solo](unit:deutsch-jozsa-e-bernstein-vazirani-3).
-@ **Before this lesson**: [Building it with few gates](unit:trasformata-di-fourier-quantistica-3); [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3).
-**Dopo questa lezione**: [Leggere un angolo che gira](unit:stima-di-fase-1).
-@ **After this lesson**: [Reading a turning angle](unit:stima-di-fase-1).
+**Prima di questa lezione**: [Realizzazione circuitale](unit:trasformata-di-fourier-quantistica-3); [Algoritmo di Bernstein-Vazirani](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+@ **Before this lesson**: [Circuit implementation](unit:trasformata-di-fourier-quantistica-3); [The Bernstein-Vazirani algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**Dopo questa lezione**: [Prova di Hadamard](unit:stima-di-fase-1).
+@ **After this lesson**: [The Hadamard test](unit:stima-di-fase-1).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 3.7; T. G. Draper, «Addition on a quantum computer», 2000; W. van Dam, S. Hallgren, L. Ip, «Quantum algorithms for some hidden shift problems», 2006.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 3.7; T. G. Draper, “Addition on a quantum computer”, 2000; W. van Dam, S. Hallgren, L. Ip, “Quantum algorithms for some hidden shift problems”, 2006.

@@ -1,6 +1,6 @@
 ---
 unit: stima-1
-titolo: Guessing a parameter
+titolo: Estimators and mean squared error
 sottotitolo: From a few serial numbers to how many there are
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -246,7 +246,7 @@ Laboratory A is centred with standard deviation $3$. Laboratory B has bias $1$ a
 - For serial numbers we take the largest seen and add one mean stretch.
 :::
 
-**Before this lesson**: [A heap of numbers](unit:statistica-descrittiva-1); [The mean that settles](unit:teoremi-limite-1).
+**Before this lesson**: [Measures of location and spread](unit:statistica-descrittiva-1); [Stability of the sample mean](unit:teoremi-limite-1).
 
 **After this lesson**: [Bias, variance, likelihood](unit:stima-2).
 

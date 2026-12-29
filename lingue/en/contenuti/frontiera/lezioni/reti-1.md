@@ -1,6 +1,6 @@
 ---
 unit: reti-1
-titolo: Envelopes inside envelopes
+titolo: Layered protocols and packet switching
 sottotitolo: A message is broken up, wrapped four times and travels together with those of millions of strangers
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ A network replaces its cables with a radio. Which programs must be rewritten?
 - For a long file the slowest hop counts.
 :::
 
-**Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [From the command to the program](unit:sistemi-operativi-4).
+**Before this lesson**: [Binary notation](unit:rappresentazione-dellinformazione-1), [Process creation and safe file writing](unit:sistemi-operativi-4).
 
-**After this lesson**: [The route of a packet](unit:reti-2).
+**After this lesson**: [Addressing and routing](unit:reti-2).
 
 **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, chapter 1.

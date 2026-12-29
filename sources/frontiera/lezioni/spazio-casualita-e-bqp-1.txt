@@ -1,5 +1,5 @@
 unit: spazio-casualita-e-bqp-1
-titolo: Contare le caselle ¦ Counting the cells
+titolo: Complessità in spazio ¦ Space complexity
 sottotitolo: Il tempo passa una volta sola, la memoria si cancella e si riusa. Per questo vale molto di più ¦ Time goes by only once, memory is wiped and reused. This is why it is worth much more
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -273,9 +273,9 @@ Una macchina deterministica passa due volte per la stessa situazione: stesso sta
 - Dire chi vince un gioco con scelte alternate è il problema tipico di PSPACE.
 @ Saying who wins a game with alternating choices is the typical problem of PSPACE.
 :::
-**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Connettivi e quantificatori](unit:logica-2).
-@ **Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [Connectives and quantifiers](unit:logica-2).
-**Dopo questa lezione**: [Tirare una moneta](unit:spazio-casualita-e-bqp-2).
-@ **After this lesson**: [Tossing a coin](unit:spazio-casualita-e-bqp-2).
+**Prima di questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3), [Connettivi e quantificatori](unit:logica-2).
+@ **Before this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3), [Connectives and quantifiers](unit:logica-2).
+**Dopo questa lezione**: [Algoritmi probabilistici e classe BPP](unit:spazio-casualita-e-bqp-2).
+@ **After this lesson**: [Probabilistic algorithms and the class BPP](unit:spazio-casualita-e-bqp-2).
 **Per approfondire**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.
 @ **Further reading**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.

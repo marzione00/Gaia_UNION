@@ -1,7 +1,7 @@
 ---
 unit: teoremi-limite-2
-titolo: Due teoremi e le loro ipotesi
-sottotitolo: Che cosa affermano la legge dei grandi numeri e il teorema del limite centrale, e quando tacciono
+titolo: Legge dei grandi numeri e limite centrale
+sottotitolo: Che cosa affermano, sotto quali ipotesi, e quando tacciono
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -226,8 +226,8 @@ Per una legge sconosciuta si vuole una garanzia sulla probabilità di allontanar
 - La velocità dipende dall'asimmetria di partenza, e le code sono le ultime ad adeguarsi.
 :::
 
-**Prima di questa lezione**: [La media che si ferma](unit:teoremi-limite-1).
+**Prima di questa lezione**: [Stabilità della media campionaria](unit:teoremi-limite-1).
 
-**Dopo questa lezione**: [Quanti dati servono](unit:teoremi-limite-3).
+**Dopo questa lezione**: [Numerosità del campione](unit:teoremi-limite-3).
 
 **Per approfondire**: G. Grimmett e D. Stirzaker, *Probability and Random Processes*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, i capitoli VII e X.

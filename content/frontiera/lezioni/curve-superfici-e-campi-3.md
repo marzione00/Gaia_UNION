@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-3
-titolo: Il lavoro lungo una strada
+titolo: Lavoro e campi conservativi
 sottotitolo: Quando il percorso conta, quando contano soltanto gli estremi, e che cosa sa un bordo del suo interno
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Percorrendo un confine in senso antiorario si trova $\oint x\,dy-y\,dx=600$ m².
 - Il giro lungo il bordo è la somma di ciò che gira dentro: teorema di Green.
 :::
 
-**Prima di questa lezione**: [Superfici e frecce](unit:curve-superfici-e-campi-2). Per il gradiente: [Un piano che tocca la superficie](unit:funzioni-di-piu-variabili-2).
+**Prima di questa lezione**: [Superfici e flusso di un campo](unit:curve-superfici-e-campi-2). Per il gradiente: [Differenziabilità e piano tangente](unit:funzioni-di-piu-variabili-2).
 
-**Dopo questa lezione**: [Vortici e sorgenti](unit:curve-superfici-e-campi-4).
+**Dopo questa lezione**: [Divergenza, rotore, teorema di Stokes](unit:curve-superfici-e-campi-4).
 
 **Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*; D. M. Cannell, *George Green, Mathematician and Physicist*.

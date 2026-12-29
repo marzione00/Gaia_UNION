@@ -272,7 +272,7 @@ Una transazione ha modificato tre righe e alla quarta incontra un errore. Che co
 - Lucchetti in due fasi o versioni per l'isolamento, un giornale per la durata.
 :::
 
-**Prima di questa lezione**: [Indici e piani di esecuzione](unit:basi-di-dati-3), [Dal comando al programma](unit:sistemi-operativi-4).
+**Prima di questa lezione**: [Indici e piani di esecuzione](unit:basi-di-dati-3), [Creazione dei processi e scrittura sicura dei file](unit:sistemi-operativi-4).
 
 **Dopo questa lezione**: [Gradi, cammini, alberi](unit:grafi-e-alberi-2) per i grafi senza cicli, [Basi di dati, ordini, paradossi](unit:insiemi-e-relazioni-4) per metterli in ordine.
 

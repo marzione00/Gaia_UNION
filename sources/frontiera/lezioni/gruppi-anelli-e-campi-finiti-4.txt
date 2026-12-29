@@ -1,5 +1,5 @@
 unit: gruppi-anelli-e-campi-finiti-4
-titolo: Correggere errori, scambiare chiavi ¦ Correcting errors, exchanging keys
+titolo: Codici di Reed-Solomon e scambio di chiavi ¦ Reed-Solomon codes and key exchange
 sottotitolo: Due usi dei campi finiti: ricostruire dati perduti con i polinomi, e accordarsi su un segreto parlando ad alta voce ¦ Two uses of finite fields: rebuilding lost data with polynomials, and agreeing on a secret while speaking aloud
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -304,9 +304,9 @@ Un messaggio di $3$ simboli è inviato come valori di un polinomio di grado al p
 - Diffie e Hellman: $\left(g^a\right)^b=\left(g^b\right)^a$, facile per chi conosce un esponente.
 @ Diffie and Hellman: $\left(g^a\right)^b=\left(g^b\right)^a$, easy for whoever knows an exponent.
 :::
-**Prima di questa lezione**: [Costruire un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
-@ **Before this lesson**: [Building a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
-**Dopo questa lezione**: [Password, modelli, canali](unit:entropia-e-informazione-4), [Ponti, amicizie, percorsi](unit:grafi-e-alberi-1).
-@ **After this lesson**: [Passwords, models, channels](unit:entropia-e-informazione-4), [Bridges, friendships, routes](unit:grafi-e-alberi-1).
+**Prima di questa lezione**: [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
+@ **Before this lesson**: [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1).
+@ **After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1).
 **Per approfondire**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *Codici e segreti*.
 @ **Further reading**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *The Code Book*.

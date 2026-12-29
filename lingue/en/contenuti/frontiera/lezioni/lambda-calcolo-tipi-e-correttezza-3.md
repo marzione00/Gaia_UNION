@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-3
-titolo: The type of everything
+titolo: Type systems
 sottotitolo: A label on every piece of a program, deduced automatically, that stops the wrong plug from going in
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -265,8 +265,8 @@ In the logical reading of types, what corresponds to a program of type $A\to B$?
 - A type can be read as a statement, and a program as its proof.
 :::
 
-**Before this lesson**: [Reducing with care](unit:lambda-calcolo-tipi-e-correttezza-2), [Connectives and quantifiers](unit:logica-2).
+**Before this lesson**: [Substitution, reduction, normal form](unit:lambda-calcolo-tipi-e-correttezza-2), [Connectives and quantifiers](unit:logica-2).
 
-**After this lesson**: [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**After this lesson**: [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 
 **Further reading**: B. C. Pierce, *Types and Programming Languages*, 2002; P. Wadler, *Propositions as Types*, 2015.

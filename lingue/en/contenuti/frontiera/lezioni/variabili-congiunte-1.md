@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-1
-titolo: Two numbers together
+titolo: Joint and conditional distributions
 sottotitolo: Fathers and sons, rain and delays: what one number says about another
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -218,7 +218,7 @@ In a joint table all the rows, divided by their own margin, are identical. What 
 - The mean of $Y$ is the weighted mean of the conditional means.
 :::
 
-**Before this lesson**: [A number decided by chance](unit:variabili-discrete-1).
+**Before this lesson**: [Random variables and expected value](unit:variabili-discrete-1).
 
 **After this lesson**: [Covariance and independence](unit:variabili-congiunte-2).
 

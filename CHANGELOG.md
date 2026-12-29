@@ -1,3 +1,12 @@
+# 3.20.0: titoli accademici
+
+- Le lezioni della frontiera hanno titoli che nominano l'argomento come i libri universitari: 342 su 380 sono cambiati, in italiano e in inglese. «Chi comanda chi» diventa «Rinculo di fase», «Quanto dura un qubit» diventa «Rilassamento e decoerenza», «La direzione che resta» diventa «Autovettori e autovalori».
+- I sottotitoli restano la spiegazione con parole comuni. Quaranta sono riscritti, perché ripetevano il titolo nuovo.
+- Tutti i collegamenti fra lezioni portano i titoli nuovi. Gli indirizzi delle pagine sono gli stessi, quindi segnalibri e progressi restano validi.
+- Nove lezioni dicono ora il nome tecnico che mancava: controllo della congestione, correlazioni spurie, esempi avversari, interferometro di Mach e Zehnder, teorema di non clonazione, angoli di Eulero, sigla CHSH, oracolo, decoerenza.
+- Una prova nuova controlla che ogni titolo sia unico, stia in 55 caratteri e cominci con il nome dell'argomento.
+- Un'immagine di controllo che tarda a salvarsi non ferma più la pubblicazione.
+
 # 3.19.0: rumore e hardware
 
 - Quantumbra completa il suo quarto settore, «Rumore e hardware»: tre stazioni nuove, dalle matrici densità alla correzione degli errori, passando per le macchine vere. Sono dodici lezioni in italiano e in inglese, con 60 esercizi svolti a passi e 36 domande che spiegano ogni risposta.

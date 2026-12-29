@@ -1,7 +1,7 @@
 ---
 unit: applicazioni-lineari-4
-titolo: Muovere immagini e robot
-sottotitolo: Coordinate omogenee, catene di trasformazioni, filtri
+titolo: Coordinate omogenee, immagini, robotica
+sottotitolo: Traslazioni scritte come matrici, catene di trasformazioni, filtri
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,8 +267,8 @@ La traslazione del piano di $(3,0)$, senza coordinate omogenee, è un'applicazio
 - Anche sfumare un'immagine o cercarne i bordi sono applicazioni lineari.
 :::
 
-**Prima di questa lezione**: [Dalla trasformazione alla matrice](unit:applicazioni-lineari-3).
+**Prima di questa lezione**: [Matrice associata e cambiamento di base](unit:applicazioni-lineari-3).
 
-**Dopo questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1), dove entrano in gioco angoli e distanze.
+**Dopo questa lezione**: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1), dove entrano in gioco angoli e distanze.
 
 **Per approfondire**: J. Hughes e altri, *Computer Graphics: Principles and Practice*, i capitoli sulle trasformazioni; J. Craig, *Introduction to Robotics*, sulla cinematica dei bracci.

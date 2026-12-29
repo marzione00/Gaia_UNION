@@ -1,6 +1,6 @@
 ---
 unit: metodi-kernel-3
-titolo: Errori ammessi
+titolo: Margine morbido
 sottotitolo: Quando i gruppi si mescolano: il prezzo di ogni torto
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ Una *versicolor* è stata registrata con misure enormi, in piena zona *virginica
 - Con la campana, $C$ e $\gamma$ si scelgono insieme, con la validazione incrociata.
 :::
 
-**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Esami a rotazione](unit:impostazione-e-validazione-3).
+**Prima di questa lezione**: [Il trucco del kernel](unit:metodi-kernel-2); [Validazione incrociata](unit:impostazione-e-validazione-3).
 
-**Dopo questa lezione**: [Prevedere con un'incertezza](unit:metodi-kernel-4).
+**Dopo questa lezione**: [Processi gaussiani](unit:metodi-kernel-4).
 
 **Per approfondire**: C. Cortes, V. Vapnik, «Support-Vector Networks», *Machine Learning*, 1995; G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 9.

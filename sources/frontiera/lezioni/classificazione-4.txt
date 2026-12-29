@@ -1,5 +1,5 @@
 unit: classificazione-4
-titolo: Dieci classi, scritte a mano ¦ Ten classes, written by hand
+titolo: Classificazione a più classi ¦ Multiclass classification
 sottotitolo: Dai punteggi a dieci probabilità, e quanto crederci ¦ From the scores to ten probabilities, and how far to believe them
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -300,9 +300,9 @@ Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di l
 :::
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 @ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
-**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Dati che tradiscono](unit:impostazione-e-validazione-4).
-@ **Before this lesson**: [From the line to probability](unit:classificazione-2); [Data that betray](unit:impostazione-e-validazione-4).
-**Dopo questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
-@ **After this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [The axes of a cloud](unit:analisi-delle-componenti-principali-2).
+**Prima di questa lezione**: [Regressione logistica](unit:classificazione-2); [Fuga di informazione e cambi di distribuzione](unit:impostazione-e-validazione-4).
+@ **Before this lesson**: [Logistic regression](unit:classificazione-2); [Data leakage and distribution shift](unit:impostazione-e-validazione-4).
+**Dopo questa lezione**: [Alberi di decisione](unit:alberi-ed-ensemble-1); [Componenti principali e autovettori](unit:analisi-delle-componenti-principali-2).
+@ **After this lesson**: [Decision trees](unit:alberi-ed-ensemble-1); [Principal components and eigenvectors](unit:analisi-delle-componenti-principali-2).
 **Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 4; C. Guo e altri, «On Calibration of Modern Neural Networks», *ICML*, 2017.
 @ **Further reading**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 4; C. Guo and others, “On Calibration of Modern Neural Networks”, *ICML*, 2017.

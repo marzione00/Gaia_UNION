@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-2
-titolo: Null space, image and what is lost
+titolo: Null space, image and the rank theorem
 sottotitolo: The theorem that balances information kept and information lost
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ $A$ is $4\times 4$ and $A\vect{x}=\vect{b}$ has a solution for every $\vect{b}$.
 - Between spaces of equal finite dimension, injective and surjective coincide.
 :::
 
-**Before this lesson**: [What a matrix does](unit:applicazioni-lineari-1) and [Finding a basis and changing it](unit:spazi-basi-e-dimensione-3).
+**Before this lesson**: [Linear maps and matrices](unit:applicazioni-lineari-1) and [Construction and change of basis](unit:spazi-basi-e-dimensione-3).
 
-**After this lesson**: [From the transformation to the matrix](unit:applicazioni-lineari-3).
+**After this lesson**: [Associated matrix and change of basis](unit:applicazioni-lineari-3).
 
 **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on linear maps; G. Strang, *Introduction to Linear Algebra*.

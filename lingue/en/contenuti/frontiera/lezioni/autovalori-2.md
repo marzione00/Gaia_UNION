@@ -1,7 +1,7 @@
 ---
 unit: autovalori-2
-titolo: The equation that finds the eigenvalues
-sottotitolo: Characteristic polynomial, eigenspaces, multiplicity
+titolo: Characteristic polynomial and eigenspaces
+sottotitolo: From the determinant to the roots, and how many directions go with each
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,8 +274,8 @@ An eigenvalue has algebraic multiplicity $2$ and geometric multiplicity $1$. Wha
 - Distinct eigenvalues give independent eigenvectors. With a repeated eigenvalue the directions have to be counted.
 :::
 
-**Before this lesson**: [The direction that stays](unit:autovalori-1), determinants and linear systems.
+**Before this lesson**: [Eigenvectors and eigenvalues](unit:autovalori-1), determinants and linear systems.
 
-**After this lesson**: [Diagonalising, step by step](unit:autovalori-3), where the basis of eigenvectors becomes a tool for calculation.
+**After this lesson**: [The diagonalisation procedure](unit:autovalori-3), where the basis of eigenvectors becomes a tool for calculation.
 
 **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapter on eigenvalues; S. Axler, *Linear Algebra Done Right*, for an approach that reaches eigenvalues without determinants.

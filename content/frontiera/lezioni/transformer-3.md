@@ -1,6 +1,6 @@
 ---
 unit: transformer-3
-titolo: Un blocco, molte volte
+titolo: Architettura a blocchi
 sottotitolo: Più teste, uno strato denso, due scorciatoie, e poi da capo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Che cosa succederebbe a un transformer di dodici blocchi senza scorciatoie?
 - Un modello intero si pesa con poche moltiplicazioni: circa $12d^2$ per blocco, più la tabella dei pezzi.
 :::
 
-**Prima di questa lezione**: [L'attenzione](unit:transformer-2); [Andare in profondità](unit:gradiente-e-retropropagazione-4).
+**Prima di questa lezione**: [Meccanismo di attenzione](unit:transformer-2); [Reti profonde e stabilità del gradiente](unit:gradiente-e-retropropagazione-4).
 
-**Dopo questa lezione**: [Modelli che scrivono](unit:transformer-4).
+**Dopo questa lezione**: [Modelli linguistici generativi](unit:transformer-4).
 
 **Per approfondire**: A. Vaswani e altri, «Attention Is All You Need», 2017; A. Radford e altri, «Language Models are Unsupervised Multitask Learners», 2019; C. Olsson e altri, «In-context Learning and Induction Heads», 2022.

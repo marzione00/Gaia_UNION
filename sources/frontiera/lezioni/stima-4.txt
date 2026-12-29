@@ -1,5 +1,5 @@
 unit: stima-4
-titolo: Stime al lavoro ¦ Estimates at work
+titolo: Stima bayesiana e limite di Cramér e Rao ¦ Bayesian estimation and the Cramér-Rao bound
 sottotitolo: Contare ciò che si nasconde e usare ciò che già si sapeva ¦ Counting what hides and using what was already known
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -261,9 +261,9 @@ Nel lago un terzo dei segni si è staccato prima della seconda cattura. La stima
 - Per contare una popolazione nascosta si confrontano due catture indipendenti.
 @ To count a hidden population we compare two independent catches.
 :::
-**Prima di questa lezione**: [Il valore più credibile](unit:stima-3); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
-@ **Before this lesson**: [The most credible value](unit:stima-3); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
-**Dopo questa lezione**: [Una rete per un numero fisso](unit:intervalli-di-confidenza-1).
-@ **After this lesson**: [A net for a fixed number](unit:intervalli-di-confidenza-1).
+**Prima di questa lezione**: [Stima di massima verosimiglianza](unit:stima-3); [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
+@ **Before this lesson**: [Maximum likelihood estimation](unit:stima-3); [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Significato di un intervallo di confidenza](unit:intervalli-di-confidenza-1).
+@ **After this lesson**: [Meaning of a confidence interval](unit:intervalli-di-confidenza-1).
 **Per approfondire**: B. Efron e C. Morris, «Stein's Paradox in Statistics», *Scientific American*, 1977; C. R. Rao, «Information and the Accuracy Attainable in the Estimation of Statistical Parameters», *Bulletin of the Calcutta Mathematical Society*, 1945.
 @ **Further reading**: B. Efron and C. Morris, “Stein's Paradox in Statistics”, *Scientific American*, 1977; C. R. Rao, “Information and the Accuracy Attainable in the Estimation of Statistical Parameters”, *Bulletin of the Calcutta Mathematical Society*, 1945.

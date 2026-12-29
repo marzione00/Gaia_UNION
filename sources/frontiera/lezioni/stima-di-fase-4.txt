@@ -1,5 +1,5 @@
 unit: stima-di-fase-4
-titolo: Energie, orologi, conteggi ¦ Energies, clocks, counts
+titolo: Spettri di energia e conteggio quantistico ¦ Energy spectra and quantum counting
 sottotitolo: Che cosa si legge quando lo stato di partenza mescola più fasi, e tre modi di usarlo ¦ What is read when the starting state mixes several phases, and three ways of using it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -298,9 +298,9 @@ Vuoi dimezzare l'errore su un'energia. Che cosa deve raddoppiare?
 - Serve una buona partenza: il livello cercato deve avere un peso decente.
 @ A good start is needed: the level sought must have a decent weight.
 :::
-**Prima di questa lezione**: [Quando la fase cade fra due posti](unit:stima-di-fase-3); [Una rotazione alla volta](unit:algoritmo-di-grover-2).
-@ **Before this lesson**: [When the phase falls between two places](unit:stima-di-fase-3); [One rotation at a time](unit:algoritmo-di-grover-2).
-**Dopo questa lezione**: [Fattorizzare cercando un periodo](unit:algoritmo-di-shor-1).
-@ **After this lesson**: [Factoring by looking for a period](unit:algoritmo-di-shor-1).
+**Prima di questa lezione**: [Precisione della stima](unit:stima-di-fase-3); [Interpretazione geometrica](unit:algoritmo-di-grover-2).
+@ **Before this lesson**: [Precision of the estimate](unit:stima-di-fase-3); [Geometric interpretation](unit:algoritmo-di-grover-2).
+**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1).
+@ **After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1).
 **Per approfondire**: D. S. Abrams, S. Lloyd, «Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors», 1999; G. Brassard, P. Høyer, A. Tapp, «Quantum counting», 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, «Simulated quantum computation of molecular energies», 2005.
 @ **Further reading**: D. S. Abrams, S. Lloyd, “Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors”, 1999; G. Brassard, P. Høyer, A. Tapp, “Quantum counting”, 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, “Simulated quantum computation of molecular energies”, 2005.

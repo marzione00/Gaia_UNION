@@ -1,6 +1,6 @@
 ---
 unit: lambda-calcolo-tipi-e-correttezza-4
-titolo: Programmi dimostrati
+titolo: Condizione più debole e verifica formale
 sottotitolo: Partire dal risultato e risalire riga per riga, finché resta soltanto un po' di algebra da controllare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Una funzione riceve due numeri interi da $64$ bit. Le coppie possibili sono $2^{128}$, più di trecento miliardi di miliardi di miliardi di miliardi. Provandone un miliardo al secondo dall'inizio dell'universo, se ne sarebbe vista una parte trascurabile. Le prove possono **mostrare** un errore. Per sapere che manca serve un ragionamento che valga per tutte le coppie insieme. Si può far fare quel ragionamento a una macchina?
 :::
 
-Nella lezione [Che cosa promette un programma](unit:fondamenti-di-programmazione-2) abbiamo scritto contratti e trovato invarianti a mano. Qui il ragionamento diventa un **calcolo**, abbastanza meccanico da affidarlo a un programma.
+Nella lezione [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2) abbiamo scritto contratti e trovato invarianti a mano. Qui il ragionamento diventa un **calcolo**, abbastanza meccanico da affidarlo a un programma.
 
 ## L'idea in parole {#idea}
 
@@ -262,8 +262,8 @@ Un programma è stato dimostrato corretto. Che cosa può ancora andare storto?
 - Una dimostrazione vale quanto il contratto che dimostra.
 :::
 
-**Prima di questa lezione**: [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+**Prima di questa lezione**: [Sistemi di tipi](unit:lambda-calcolo-tipi-e-correttezza-3), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
 
-**Dopo questa lezione**: [La moneta che interferisce](unit:qubit-1).
+**Dopo questa lezione**: [Ampiezze e interferenza](unit:qubit-1).
 
 **Per approfondire**: E. W. Dijkstra, *A Discipline of Programming*, 1976; X. Leroy, *Formal Verification of a Realistic Compiler*, 2009; X. Yang, Y. Chen, E. Eide, J. Regehr, *Finding and Understanding Bugs in C Compilers*, 2011.

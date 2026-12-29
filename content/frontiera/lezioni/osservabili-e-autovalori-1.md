@@ -1,6 +1,6 @@
 ---
 unit: osservabili-e-autovalori-1
-titolo: Numeri scritti sullo strumento
+titolo: Grandezze e valori misurati
 sottotitolo: Due valori possibili, e una media che nessuno legge mai
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Mille copie danno tutte la stessa lettura $-1$. Che cosa si conclude sullo stato
 - L'errore della media di $n$ letture è $\tfrac{\Delta A}{\sqrt n}$.
 :::
 
-**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Prima di questa lezione**: [La regola di Born](unit:misura-e-regola-di-born-2); [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
-**Dopo questa lezione**: [Matrici che contengono domande](unit:osservabili-e-autovalori-2).
+**Dopo questa lezione**: [Matrici associate alle grandezze](unit:osservabili-e-autovalori-2).
 
 **Per approfondire**: J. J. Sakurai, *Meccanica quantistica moderna*, sezione 1.1; R. Feynman, *La fisica di Feynman*, volume III, capitolo 5; B. Friedrich, D. Herschbach, «Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics», 2003.

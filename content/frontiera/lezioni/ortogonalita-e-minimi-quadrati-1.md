@@ -1,6 +1,6 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-1
-titolo: Il punto più vicino
+titolo: Proiezione ortogonale
 sottotitolo: Angoli retti, distanze minime e che cosa fare quando un sistema è impossibile
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -234,7 +234,7 @@ In che senso la media di $n$ numeri è la scelta migliore?
 - Un sistema impossibile ha comunque una risposta migliore delle altre.
 :::
 
-**Prima di questa lezione**: [Un punto che accontenta tutti](unit:sistemi-lineari-1) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+**Prima di questa lezione**: [Equazioni lineari e insieme delle soluzioni](unit:sistemi-lineari-1) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
 
 **Dopo questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
 

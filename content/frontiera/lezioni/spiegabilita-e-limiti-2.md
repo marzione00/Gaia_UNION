@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-2
-titolo: Dividere il merito
+titolo: Valori di Shapley
 sottotitolo: Quanto ha pesato ogni misura nella risposta per una persona
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ Perché non scegliere un ordine solo, per esempio dalla misura più importante a
 - I numeri dipendono dal gruppo di confronto, nascondono gli effetti combinati e parlano del modello.
 :::
 
-**Prima di questa lezione**: [Perché hai deciso così?](unit:spiegabilita-e-limiti-1).
+**Prima di questa lezione**: [Importanza delle variabili e spiegazioni](unit:spiegabilita-e-limiti-1).
 
-**Dopo questa lezione**: [Cercare il punto debole](unit:spiegabilita-e-limiti-3).
+**Dopo questa lezione**: [Esempi avversari](unit:spiegabilita-e-limiti-3).
 
 **Per approfondire**: L. Shapley, «A Value for n-Person Games», 1953; S. Lundberg, S.-I. Lee, «A Unified Approach to Interpreting Model Predictions», 2017; M. Ribeiro, S. Singh, C. Guestrin, «Why Should I Trust You?», 2016.

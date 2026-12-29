@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-1
-titolo: One electron at a time
+titolo: Interference of single electrons
 sottotitolo: Every arrival is a dot, the pattern belongs to them all
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -273,6 +273,6 @@ Near one slit a gas is hit only by the electrons passing there. Nobody checks th
 
 **Before this lesson**: [Interference and interferometers](unit:physics-28); [Complex numbers, arithmetic and polynomials](unit:math-p03).
 
-**After this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
+**After this lesson**: [Sum of amplitudes](unit:doppia-fenditura-e-ampiezze-2); [Amplitudes and interference](unit:qubit-1).
 
 **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 1; P. G. Merli, G. F. Missiroli, G. Pozzi, “On the statistical aspect of electron interference phenomena”, 1976; R. Bach and others, “Controlled double-slit electron diffraction”, 2013.

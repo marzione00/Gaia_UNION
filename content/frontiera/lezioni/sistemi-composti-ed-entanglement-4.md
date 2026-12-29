@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-4
-titolo: Il gioco delle due domande
+titolo: Disuguaglianza CHSH
 sottotitolo: Un punteggio che nessun accordo raggiunge, e tre luci impossibili
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -65,7 +65,7 @@ Gli angoli sono quelli degli strumenti sulla sfera, per la coppia $\tfrac{\ket{0
 [g] $135°$ : fra $a_1$ e $b_1$, che devono dare risposte diverse
 :::
 
-I fisici usano la stessa quantità scritta con le correlazioni. Nel $1969$ John Clauser, Michael Horne, Abner Shimony e Richard Holt definirono
+I fisici usano la stessa quantità scritta con le correlazioni. Nel $1969$ John Clauser, Michael Horne, Abner Shimony e Richard Holt, da cui la sigla **CHSH**, definirono
 
 $$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)=8P-4.$$
 
@@ -264,8 +264,8 @@ Che cosa aggiunge l'esperimento con tre qubit rispetto al gioco con due?
 - Un punteggio sopra il $75\%$ certifica l'intreccio, senza fidarsi di chi ha costruito l'apparecchio.
 :::
 
-**Prima di questa lezione**: [Strumenti lontani](unit:sistemi-composti-ed-entanglement-3); [Domande che si disturbano](unit:osservabili-e-autovalori-3).
+**Prima di questa lezione**: [Correlazioni a distanza e disuguaglianza di Bell](unit:sistemi-composti-ed-entanglement-3); [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3).
 
-**Dopo questa lezione**: [Una porta che decide](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Un esperimento intero](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Quanto è strano](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 6; N. D. Mermin, «Quantum mysteries revisited», 1990; J. F. Clauser e altri, «Proposed Experiment to Test Local Hidden-Variable Theories», 1969; B. Hensen e altri, «Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres», 2015.

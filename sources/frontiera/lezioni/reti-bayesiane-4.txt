@@ -1,5 +1,5 @@
 unit: reti-bayesiane-4
-titolo: Sequenze nascoste e interventi ¦ Hidden sequences and interventions
+titolo: Modelli di Markov nascosti e interventi causali ¦ Hidden Markov models and causal interventions
 sottotitolo: La stessa mappa nel tempo, e la differenza fra vedere e fare ¦ The same map in time, and the difference between seeing and doing
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -302,7 +302,7 @@ Conosci età, gravità, e la pressione misurata **dopo** la cura. Vuoi l'effetto
 - Con la mappa causale e le variabili giuste si calcola l'effetto di un'azione mai compiuta.
 @ With the causal map and the right variables we calculate the effect of an action never performed.
 :::
-**Prima di questa lezione**: [Calcolare una risposta](unit:reti-bayesiane-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
-@ **Before this lesson**: [Calculating an answer](unit:reti-bayesiane-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Calcolo esatto ed estrazioni casuali](unit:reti-bayesiane-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
+@ **Before this lesson**: [Exact calculation and random sampling](unit:reti-bayesiane-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 **Per approfondire**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, «A Tutorial on Hidden Markov Models», *Proceedings of the IEEE*, 1989.
 @ **Further reading**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, “A Tutorial on Hidden Markov Models”, *Proceedings of the IEEE*, 1989.

@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-2
-titolo: Nucleo, immagine e ciò che si perde
+titolo: Nucleo, immagine e teorema del rango
 sottotitolo: Il teorema che bilancia informazione conservata e informazione perduta
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ $A$ è $4\times 4$ e $A\vect{x}=\vect{b}$ ha soluzione per ogni $\vect{b}$. Che 
 - Fra spazi di uguale dimensione finita, iniettiva e suriettiva coincidono.
 :::
 
-**Prima di questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1) e [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
+**Prima di questa lezione**: [Applicazioni lineari e matrici](unit:applicazioni-lineari-1) e [Costruzione e cambiamento di base](unit:spazi-basi-e-dimensione-3).
 
-**Dopo questa lezione**: [Dalla trasformazione alla matrice](unit:applicazioni-lineari-3).
+**Dopo questa lezione**: [Matrice associata e cambiamento di base](unit:applicazioni-lineari-3).
 
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sulle applicazioni lineari; G. Strang, *Introduction to Linear Algebra*.

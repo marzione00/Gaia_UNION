@@ -1,6 +1,6 @@
 ---
 unit: universalita-e-compilazione-3
-titolo: The same with fewer gates
+titolo: Circuit optimisation and routing
 sottotitolo: The rules to shorten a circuit and to bring it onto a real machine
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -93,7 +93,7 @@ With few qubits one compares the outputs on all configurations, phases included.
 
 ## The proofs {#dimostrazione}
 
-**What passes through a CNOT.** In the lesson on [who controls whom](unit:porte-a-piu-qubit-2) the CNOT is written as $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. It contains only $Z_1$ and $X_0$. A gate $R_z$ on qubit $1$ is a combination of $I$ and $Z_1$, which commutes with every term; an $R_x$ on qubit $0$ is a combination of $I$ and $X_0$, and commutes too. $\square$
+**What passes through a CNOT.** In the lesson on [phase kickback](unit:porte-a-piu-qubit-2) the CNOT is written as $\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$. It contains only $Z_1$ and $X_0$. A gate $R_z$ on qubit $1$ is a combination of $I$ and $Z_1$, which commutes with every term; an $R_x$ on qubit $0$ is a combination of $I$ and $X_0$, and commutes too. $\square$
 
 **What happens to an X on the control.** $X_1$ commutes with $X_0$ and changes the sign of $Z_1$: $\mathrm{CNOT}\,X_1=X_1\cdot\tfrac12\bigl(I-Z_1+X_0+Z_1X_0\bigr)$. The bracket equals $X_0\cdot\tfrac12\bigl(I+Z_1+X_0-Z_1X_0\bigr)$, because $X_0^2=I$. So $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$: the gate passes, and carries a second one with it. $\square$
 
@@ -289,8 +289,8 @@ A program for a machine in a line has ten CNOTs between distant qubits. Where is
 - The initial arrangement of the qubits is often the most important choice.
 :::
 
-**Before this lesson**: [Taking a gate apart](unit:universalita-e-compilazione-2); [Who controls whom](unit:porte-a-piu-qubit-2); for ordinary compilers, [Improving without changing](unit:compilatori-3).
+**Before this lesson**: [Decomposition of controlled gates](unit:universalita-e-compilazione-2); [Phase kickback](unit:porte-a-piu-qubit-2); for ordinary compilers, [Code optimisation](unit:compilatori-3).
 
-**After this lesson**: [The price of T](unit:universalita-e-compilazione-4); [How many times to run it](unit:programmazione-in-qiskit-e-q-3), where a program does this work by itself.
+**After this lesson**: [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4); [Number of shots and uncertainty](unit:programmazione-in-qiskit-e-q-3), where a program does this work by itself.
 
 **Further reading**: D. Maslov, G. Dueck, D. M. Miller, C. Negrevergne, “Quantum circuit simplification and level compaction”, 2008; G. Li, Y. Ding, Y. Xie, “Tackling the qubit mapping problem for NISQ-era quantum devices”, 2019.

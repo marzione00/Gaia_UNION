@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-2
-titolo: A plane touching the surface
+titolo: Differentiability and the tangent plane
 sottotitolo: When partial derivatives are enough to describe a function from close up
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ The period of a pendulum is $T=2\pi\sqrt{\tfrac\ell g}$. An error of $1\%$ on $\
 - The differential $f_x\,\Delta x+f_y\,\Delta y$ estimates errors and says which measurement counts more.
 :::
 
-**Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
+**Before this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
 
-**After this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3).
+**After this lesson**: [The chain rule and second derivatives](unit:funzioni-di-piu-variabili-3).
 
 **Further reading**: J. H. Hubbard and B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, chapter 1; T. M. Apostol, *Calculus*, volume 2.

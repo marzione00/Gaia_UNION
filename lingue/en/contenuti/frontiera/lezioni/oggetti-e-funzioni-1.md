@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-1
-titolo: Objects that keep a promise
+titolo: Encapsulation and invariants
 sottotitolo: Closing the data behind a few methods, so that what is true at the start stays true forever
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -23,7 +23,7 @@ A drinks vending machine keeps two accounts together, the coins in the box and t
 The analogy has two limits.
 
 - Glass is solid. In some languages, such as Java, private fields are really protected; in Python a name starting with `_` is a sign saying "no entry", and whoever wants to walks past it.
-- A vending machine serves one customer at a time. An object called by two parts of a program at the same moment can be caught with the job half done: this is discussed in [Two hands on the same sheet](unit:concorrenza-1).
+- A vending machine serves one customer at a time. An object called by two parts of a program at the same moment can be caught with the job half done: this is discussed in [Race conditions](unit:concorrenza-1).
 
 ## The guided experiment {#esperimento}
 
@@ -240,8 +240,8 @@ A method returns the internal list of the object. What is the risk?
 - Two names can lead to the same object: whoever hands over the inside also hands over the right to change it.
 :::
 
-**Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2), [Proved programs](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Before this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2), [Weakest precondition and formal verification](unit:lambda-calcolo-tipi-e-correttezza-4).
 
-**After this lesson**: [Who answers the call](unit:oggetti-e-funzioni-2).
+**After this lesson**: [Polymorphism and the substitution principle](unit:oggetti-e-funzioni-2).
 
 **Further reading**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; B. Liskov, J. Guttag, *Program Development in Java*, 2000.

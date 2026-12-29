@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-3
-titolo: Dalla trasformazione alla matrice
+titolo: Matrice associata e cambiamento di base
 sottotitolo: Un procedimento per ogni base di partenza e di arrivo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -246,8 +246,8 @@ Conosci $M$, la matrice semplice nella base delle colonne di $P$. Come ottieni l
 - Si controlla sempre applicando la matrice a un vettore di cui si conosce la sorte.
 :::
 
-**Prima di questa lezione**: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2) e [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
+**Prima di questa lezione**: [Nucleo, immagine e teorema del rango](unit:applicazioni-lineari-2) e [Costruzione e cambiamento di base](unit:spazi-basi-e-dimensione-3).
 
-**Dopo questa lezione**: [Muovere immagini e robot](unit:applicazioni-lineari-4). Per le basi che rendono diagonale una matrice: [Diagonalizzare, passo per passo](unit:autovalori-3).
+**Dopo questa lezione**: [Coordinate omogenee, immagini, robotica](unit:applicazioni-lineari-4). Per le basi che rendono diagonale una matrice: [Procedimento di diagonalizzazione](unit:autovalori-3).
 
 **Per approfondire**: S. Lang, *Algebra lineare*, il capitolo su matrici e applicazioni lineari; S. Axler, *Linear Algebra Done Right*.

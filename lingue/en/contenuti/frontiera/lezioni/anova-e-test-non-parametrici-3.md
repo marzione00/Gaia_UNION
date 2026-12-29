@@ -231,8 +231,8 @@ In the experiment on the teeth, what can be recommended?
 - Parallel broken lines: the effects add up. Otherwise we tell every level.
 :::
 
-**Before this lesson**: [The table of variance](unit:anova-e-test-non-parametrici-2); [Many tests, many traps](unit:test-di-ipotesi-4).
+**Before this lesson**: [The analysis of variance table and the F distribution](unit:anova-e-test-non-parametrici-2); [Multiple comparisons](unit:test-di-ipotesi-4).
 
-**After this lesson**: [Only the order](unit:anova-e-test-non-parametrici-4).
+**After this lesson**: [Rank-based tests](unit:anova-e-test-non-parametrici-4).
 
 **Further reading**: R. A. Fisher, “The Arrangement of Field Experiments”, *Journal of the Ministry of Agriculture*, 1926; G. E. P. Box, J. S. Hunter and W. G. Hunter, *Statistics for Experimenters*, chapters 4 and 5. The data on the teeth come from C. I. Bliss, 1952.

@@ -1,7 +1,7 @@
 ---
 unit: doppia-fenditura-e-ampiezze-3
-titolo: Two mirrors and a photon
-sottotitolo: Interferometers, and the price of knowing the path
+titolo: The Mach-Zehnder interferometer
+sottotitolo: Two paths for a photon, and the price of knowing which
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 One photon at a time enters a box with two half-silvered mirrors, two ordinary mirrors and two counters. Counter $B$ has been silent for hours: it is always $A$ that clicks. Then you put a hand on one of the two paths. Half of the photons stop on the hand, as is obvious. And $B$ starts clicking. How can an obstacle make light arrive where none arrived before?
 :::
 
-The two slits are beautiful to look at and awkward to use: infinitely many paths, a whole screen, fringes to count. An **interferometer** strips everything to the bone. Two paths, two endings, one phase to adjust. It is the best way to see the three rules at work, and it is the instrument with which the smallest distances ever measured are measured.
+The two slits are beautiful to look at and awkward to use: infinitely many paths, a whole screen, fringes to count. An **interferometer** strips everything to the bone. Two paths, two endings, one phase to adjust. It is the best way to see the three rules at work, and it is the instrument with which the smallest distances ever measured are measured. This layout bears the names of Ludwig Mach and Ludwig Zehnder.
 
 ## The idea in words {#idea}
 
@@ -94,7 +94,7 @@ $$P_A=\tfrac14\bigl(1+1+2\,\mathrm{Re}\,e^{i\varphi}\braket{m_0}{m_1}\bigr).$$
 
 If $\braket{m_0}{m_1}=V e^{i\gamma}$, we get $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. The sharpness is $V$, and any $\gamma$ merely shifts the fringes. $\square$
 
-**The knowledge.** Two unit vectors forming an angle $\vartheta$ have inner product $\cos\vartheta$. The best way of telling them apart errs with probability $\tfrac{1-\sin\vartheta}2$: we shall prove it in [Telling two states apart](unit:misura-e-regola-di-born-3). So $K=\sin\vartheta$, $V=\cos\vartheta$, and the sum of the squares is $1$ by Pythagoras. $\square$
+**The knowledge.** Two unit vectors forming an angle $\vartheta$ have inner product $\cos\vartheta$. The best way of telling them apart errs with probability $\tfrac{1-\sin\vartheta}2$: we shall prove it in [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3). So $K=\sin\vartheta$, $V=\cos\vartheta$, and the sum of the squares is $1$ by Pythagoras. $\square$
 
 **Why the two exits are opposite.** The amplitudes towards $A$ and towards $B$ form a matrix that preserves the length of every vector, because a photon that enters must come out. Its rows are then perpendicular: if the first is $\tfrac1{\sqrt2}(1,1)$, the second is $\tfrac1{\sqrt2}(1,-1)$ up to a phase. The minus sign is forced. $\square$
 
@@ -117,7 +117,7 @@ A gravitational-wave detector is an interferometer with arms $4$ kilometres long
 
 **The phase.** Three hundred passages bring it to $1.2\cdot10^{-15}$ metres: $\varphi=2\pi\cdot\tfrac{1.2\cdot10^{-15}}{1.064\cdot10^{-6}}\approx 7.1\cdot10^{-9}$ radians.
 
-**The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [From phase to measurement](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
+**The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [Phase interferometry](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
 :::
 
 ::: esempio Half the information, almost all the fringes
@@ -249,8 +249,8 @@ An inventor proposes a half-silvered mirror that adds the two paths at both exit
 - Many weak traces wipe out the fringes as one strong trace does.
 :::
 
-**Before this lesson**: [Adding before squaring](unit:doppia-fenditura-e-ampiezze-2); [The coin that interferes](unit:qubit-1).
+**Before this lesson**: [Sum of amplitudes](unit:doppia-fenditura-e-ampiezze-2); [Amplitudes and interference](unit:qubit-1).
 
-**After this lesson**: [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4); [From phase to measurement](unit:qubit-4).
+**After this lesson**: [Interaction-free measurement](unit:doppia-fenditura-e-ampiezze-4); [Phase interferometry](unit:qubit-4).
 
 **Further reading**: P. Grangier, G. Roger, A. Aspect, “Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter”, 1986; B.-G. Englert, “Fringe Visibility and Which-Way Information: An Inequality”, 1996; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, chapter 7.

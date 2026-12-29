@@ -231,8 +231,8 @@ For an integral in $12$ variables we prefer Monte Carlo to a grid because:
 - In many dimensions we choose at random, and the error falls like $\tfrac1{\sqrt N}$.
 :::
 
-**Before this lesson**: [Made-to-measure coordinates](unit:integrali-multipli-3). For densities: [Probability as area](unit:variabili-continue-1).
+**Before this lesson**: [Change of variables](unit:integrali-multipli-3). For densities: [Probability density](unit:variabili-continue-1).
 
-**After this lesson**: [Motion along a curve](unit:curve-superfici-e-campi-1).
+**After this lesson**: [Parametric curves and curvature](unit:curve-superfici-e-campi-1).
 
 **Further reading**: N. Metropolis and S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.

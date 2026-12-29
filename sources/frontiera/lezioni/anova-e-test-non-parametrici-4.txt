@@ -1,5 +1,5 @@
 unit: anova-e-test-non-parametrici-4
-titolo: Soltanto l'ordine ¦ Only the order
+titolo: Test basati sui ranghi ¦ Rank-based tests
 sottotitolo: Che cosa resta di un test quando dei numeri si conserva solo il posto in fila ¦ What remains of a test when of the numbers we keep only the place in the queue
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,9 +267,9 @@ Si prende il logaritmo di tutti i dati, positivi. Che cosa succede a $U$ e al $t
 - La quota di coppie vinte dice quanto è grande l'effetto.
 @ The share of pairs won says how large the effect is.
 :::
-**Prima di questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3); [Quantili, scarti, forme](unit:statistica-descrittiva-2).
-@ **Before this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3); [Quantiles, deviations, shapes](unit:statistica-descrittiva-2).
-**Dopo questa lezione**: [Dati in fila](unit:serie-temporali-1).
-@ **After this lesson**: [Data in a row](unit:serie-temporali-1).
+**Prima di questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3); [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2).
+@ **Before this lesson**: [Comparisons, blocks, interactions](unit:anova-e-test-non-parametrici-3); [Quantiles, deviations, skewness](unit:statistica-descrittiva-2).
+**Dopo questa lezione**: [Scomposizione di una serie](unit:serie-temporali-1).
+@ **After this lesson**: [Decomposition of a series](unit:serie-temporali-1).
 **Per approfondire**: F. Wilcoxon, «Individual Comparisons by Ranking Methods», *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe ed E. Chicken, *Nonparametric Statistical Methods*, i capitoli 3 e 4.
 @ **Further reading**: F. Wilcoxon, “Individual Comparisons by Ranking Methods”, *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe and E. Chicken, *Nonparametric Statistical Methods*, chapters 3 and 4.

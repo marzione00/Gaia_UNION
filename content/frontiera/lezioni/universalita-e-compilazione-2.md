@@ -1,7 +1,7 @@
 ---
 unit: universalita-e-compilazione-2
-titolo: Smontare una porta
-sottotitolo: Porte controllate con due CNOT, la Toffoli con sei, e quante porte serve avere
+titolo: Decomposizione delle porte controllate
+sottotitolo: Due CNOT per una porta controllata, sei per la Toffoli, e quante porte serve avere
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,8 +283,8 @@ Qualcuno propone di realizzare una porta scelta a caso su $20$ qubit. Qual è l'
 - Le distanze fra porte vere e ideali al più si sommano.
 :::
 
-**Prima di questa lezione**: [Un alfabeto di due lettere](unit:universalita-e-compilazione-1); [Tre giri bastano](unit:porte-a-un-qubit-3); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+**Prima di questa lezione**: [Insiemi universali di porte](unit:universalita-e-compilazione-1); [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
 
-**Dopo questa lezione**: [Lo stesso con meno porte](unit:universalita-e-compilazione-3).
+**Dopo questa lezione**: [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3).
 
 **Per approfondire**: A. Barenco e altri, «Elementary gates for quantum computation», 1995; N. D. Mermin, *Quantum Computer Science*, sezione 2.6; V. Shende e I. Markov, «On the CNOT-cost of TOFFOLI gates», 2009.

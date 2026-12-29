@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-3
-titolo: Adding, predicting, conditioning
+titolo: Sums, prediction, conditional mean
 sottotitolo: Three tools for calculating when there is more than one variable
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -255,6 +255,6 @@ The shop moves to appointments: the customers are exactly $40$ every day, with t
 
 **Before this lesson**: [Covariance and independence](unit:variabili-congiunte-2).
 
-**After this lesson**: [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**After this lesson**: [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
 **Further reading**: J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 9; S. Ross, *Introduction to Probability Models*, the chapter on conditioning.

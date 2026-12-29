@@ -1,5 +1,5 @@
 unit: numeri-reali-e-complessi-1
-titolo: Una retta senza buchi ¦ A line without holes
+titolo: Completezza dei numeri reali ¦ Completeness of the real numbers
 sottotitolo: Perché le frazioni non bastano a misurare, e che cosa si aggiunge per passare ai numeri reali ¦ Why fractions are not enough for measuring, and what is added to reach the real numbers
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,7 +271,7 @@ $|x-2|<0{,}1$ e $|y-2|<0{,}1$. Quanto possono distare al massimo $x$ e $y$?
 - $|x-a|<\varepsilon$ è la fascia attorno ad $a$, il mattone di tutta l'analisi.
 @ $|x-a|<\varepsilon$ is the band around $a$, the brick of the whole of analysis.
 :::
-**Dopo questa lezione**: [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
-@ **After this lesson**: [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**Dopo questa lezione**: [Estremo superiore e assioma di completezza](unit:numeri-reali-e-complessi-2).
+@ **After this lesson**: [Least upper bound and completeness axiom](unit:numeri-reali-e-complessi-2).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 2; T. Dantzig, *Il numero, linguaggio della scienza*.
 @ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 2; T. Dantzig, *Number: The Language of Science*.

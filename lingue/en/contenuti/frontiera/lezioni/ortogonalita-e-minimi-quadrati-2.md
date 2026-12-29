@@ -246,8 +246,8 @@ $Q$ is orthogonal. Which statement is false?
 - Adding an orthogonal direction leaves the coefficients already found intact.
 :::
 
-**Before this lesson**: [The nearest point](unit:ortogonalita-e-minimi-quadrati-1).
+**Before this lesson**: [Orthogonal projection](unit:ortogonalita-e-minimi-quadrati-1).
 
-**After this lesson**: [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**After this lesson**: [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
 
 **Further reading**: S. Axler, *Linear Algebra Done Right*, the chapter on inner product spaces; M. Steele, *The Cauchy-Schwarz Master Class*.

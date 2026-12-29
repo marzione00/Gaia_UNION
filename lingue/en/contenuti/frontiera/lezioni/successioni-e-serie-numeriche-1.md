@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-1
-titolo: Drawing near without arriving
+titolo: Series and partial sums
 sottotitolo: Infinite lists that aim at a number, and infinite sums that sometimes give a result
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -239,8 +239,8 @@ Which geometric series has sum $4$, with first term $1$?
 - The terms must tend to zero, and fast enough: the harmonic series diverges.
 :::
 
-**Before this lesson**: [A line without holes](unit:numeri-reali-e-complessi-1).
+**Before this lesson**: [Completeness of the real numbers](unit:numeri-reali-e-complessi-1).
 
-**After this lesson**: [Epsilon, N and the rules of limits](unit:successioni-e-serie-numeriche-2).
+**After this lesson**: [Limit of a sequence](unit:successioni-e-serie-numeriche-2).
 
 **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 6; W. Dunham, *Journey through Genius*.

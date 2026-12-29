@@ -1,6 +1,6 @@
 ---
 unit: ortogonalita-e-minimi-quadrati-4
-titolo: Prevedere, tarare, dubitare
+titolo: Regressione, taratura, incertezza
 sottotitolo: La retta di regressione al lavoro, e i modi in cui può ingannare
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ Gli scarti di una retta sono $+3,0,-1,-2,-2,-1,0,+3$, nell'ordine delle $x$. Che
 - Un modello si giudica su dati che non ha visto.
 :::
 
-**Prima di questa lezione**: [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+**Prima di questa lezione**: [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
 
-**Dopo questa lezione**: [Colline, valli e selle](unit:teorema-spettrale-e-forme-quadratiche-1).
+**Dopo questa lezione**: [Forme quadratiche in due variabili](unit:teorema-spettrale-e-forme-quadratiche-1).
 
 **Per approfondire**: F. J. Anscombe, «Graphs in Statistical Analysis», *The American Statistician*, 1973, quattro gruppi di dati con la stessa retta e forme diversissime; G. James e altri, *An Introduction to Statistical Learning*, il capitolo sulla regressione.

@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-2
-titolo: Il conto all'indietro
+titolo: Algoritmo di retropropagazione
 sottotitolo: Una passata avanti, una indietro, e ogni peso conosce la sua parte di colpa
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ Per un certo esempio la derivata rispetto a tutti i pesi di un neurone a rampa �
 - Il controllo più semplice è spostare qualche peso di poco e confrontare.
 :::
 
-**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1); [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
+**Prima di questa lezione**: [Neurone artificiale e approssimazione universale](unit:gradiente-e-retropropagazione-1); [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
 
-**Dopo questa lezione**: [Addestrare una rete](unit:gradiente-e-retropropagazione-3).
+**Dopo questa lezione**: [Algoritmi di addestramento](unit:gradiente-e-retropropagazione-3).
 
 **Per approfondire**: D. E. Rumelhart, G. E. Hinton, R. J. Williams, «Learning representations by back-propagating errors», *Nature*, 1986; A. Griewank, A. Walther, *Evaluating Derivatives*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, capitolo 6.

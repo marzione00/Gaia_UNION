@@ -1,6 +1,6 @@
 ---
 unit: stima-1
-titolo: Indovinare un parametro
+titolo: Stimatori ed errore quadratico medio
 sottotitolo: Da pochi numeri di serie a quanti ne esistono
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -246,7 +246,7 @@ Il laboratorio A è centrato con deviazione $3$. Il laboratorio B ha distorsione
 - Per i numeri di serie si prende il più grande visto e si aggiunge un tratto medio.
 :::
 
-**Prima di questa lezione**: [Un mucchio di numeri](unit:statistica-descrittiva-1); [La media che si ferma](unit:teoremi-limite-1).
+**Prima di questa lezione**: [Indici di posizione e di dispersione](unit:statistica-descrittiva-1); [Stabilità della media campionaria](unit:teoremi-limite-1).
 
 **Dopo questa lezione**: [Distorsione, varianza, verosimiglianza](unit:stima-2).
 

@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-shor-1
-titolo: Fattorizzare cercando un periodo
+titolo: Fattorizzazione e ricerca del periodo
 sottotitolo: Il pezzo di matematica ordinaria che trasforma un problema difficile nella ricerca di un ritmo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Hai trovato $r=10$, e $a^5\equiv-1\pmod n$. Che cosa fai?
 - Il solo passo lento è trovare $r$. Con il periodo del testo cifrato si legge un messaggio RSA anche senza i fattori.
 :::
 
-**Prima di questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3); [Codici, chiavi, calendari](unit:aritmetica-modulare-4).
+**Prima di questa lezione**: [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3); [Codici di controllo e sistema RSA](unit:aritmetica-modulare-4).
 
-**Dopo questa lezione**: [Il periodo in uno stato](unit:algoritmo-di-shor-2).
+**Dopo questa lezione**: [Preparazione dello stato periodico](unit:algoritmo-di-shor-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.1, 3.2, 3.3 e 3.10; P. W. Shor, «Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer», 1997; G. L. Miller, «Riemann's hypothesis and tests for primality», 1976.

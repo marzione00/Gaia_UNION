@@ -1,6 +1,6 @@
 ---
 unit: impostazione-e-validazione-4
-titolo: Dati che tradiscono
+titolo: Fuga di informazione e cambi di distribuzione
 sottotitolo: Risposte che trapelano, mondi che cambiano
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -254,8 +254,8 @@ La frequenza dei positivi scende da metà a un decimo, e il resto è uguale. Che
 - Un risultato troppo bello è un invito a cercare la fuga.
 :::
 
-**Prima di questa lezione**: [Esami a rotazione](unit:impostazione-e-validazione-3); [Molti test, molte trappole](unit:test-di-ipotesi-4).
+**Prima di questa lezione**: [Validazione incrociata](unit:impostazione-e-validazione-3); [Confronti multipli](unit:test-di-ipotesi-4).
 
-**Dopo questa lezione**: [Un confine fra due specie](unit:classificazione-1).
+**Dopo questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1).
 
 **Per approfondire**: S. Kapoor, A. Narayanan, «Leakage and the Reproducibility Crisis in Machine-Learning-Based Science», *Patterns*, 2023; J. R. Zech e altri, «Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs», *PLOS Medicine*, 2018.

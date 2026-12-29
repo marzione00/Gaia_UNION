@@ -1,7 +1,7 @@
 ---
 unit: autovalori-2
-titolo: L'equazione che trova gli autovalori
-sottotitolo: Polinomio caratteristico, autospazi, molteplicità
+titolo: Polinomio caratteristico e autospazi
+sottotitolo: Dal determinante alle radici, e quante direzioni accompagnano ciascuna
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,8 +274,8 @@ Un autovalore ha molteplicità algebrica $2$ e geometrica $1$. Che cosa se ne ri
 - Autovalori distinti danno autovettori indipendenti. Con un autovalore ripetuto bisogna contare le direzioni.
 :::
 
-**Prima di questa lezione**: [La direzione che resta](unit:autovalori-1), il determinante e i sistemi lineari.
+**Prima di questa lezione**: [Autovettori e autovalori](unit:autovalori-1), il determinante e i sistemi lineari.
 
-**Dopo questa lezione**: [Diagonalizzare, passo per passo](unit:autovalori-3), dove la base di autovettori diventa uno strumento di calcolo.
+**Dopo questa lezione**: [Procedimento di diagonalizzazione](unit:autovalori-3), dove la base di autovettori diventa uno strumento di calcolo.
 
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, capitolo sugli autovalori; S. Axler, *Linear Algebra Done Right*, per un'impostazione che arriva agli autovalori senza determinanti.

@@ -1,5 +1,5 @@
 unit: spiegabilita-e-limiti-1
-titolo: Perché hai deciso così? ¦ Why did you decide that?
+titolo: Importanza delle variabili e spiegazioni ¦ Variable importance and explanations
 sottotitolo: Interrogare un modello che nessuno riesce a leggere ¦ Questioning a model that nobody can read
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Una persona a cui è stato negato un prestito chiede perché. Quale risposta le 
 - Dove la posta è alta, un modello che si legge è la prima scelta da provare.
 @ Where the stakes are high, a model that can be read is the first choice to try.
 :::
-**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Più cause insieme](unit:regressione-3).
-@ **Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [Several causes together](unit:regressione-3).
-**Dopo questa lezione**: [Dividere il merito](unit:spiegabilita-e-limiti-2).
-@ **After this lesson**: [Sharing the credit](unit:spiegabilita-e-limiti-2).
+**Prima di questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3); [Regressione multipla](unit:regressione-3).
+@ **Before this lesson**: [Random forests](unit:alberi-ed-ensemble-3); [Multiple regression](unit:regressione-3).
+**Dopo questa lezione**: [Valori di Shapley](unit:spiegabilita-e-limiti-2).
+@ **After this lesson**: [Shapley values](unit:spiegabilita-e-limiti-2).
 **Per approfondire**: C. Molnar, *Interpretable Machine Learning*; R. Caruana e altri, «Intelligible Models for HealthCare», 2015; S. Wachter, B. Mittelstadt, C. Russell, «Counterfactual Explanations without Opening the Black Box», 2017; C. Rudin, «Stop Explaining Black Box Machine Learning Models for High Stakes Decisions», 2019.
 @ **Further reading**: C. Molnar, *Interpretable Machine Learning*; R. Caruana and others, “Intelligible Models for HealthCare”, 2015; S. Wachter, B. Mittelstadt, C. Russell, “Counterfactual Explanations without Opening the Black Box”, 2017; C. Rudin, “Stop Explaining Black Box Machine Learning Models for High Stakes Decisions”, 2019.

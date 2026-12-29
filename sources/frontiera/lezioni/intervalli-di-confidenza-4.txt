@@ -1,5 +1,5 @@
 unit: intervalli-di-confidenza-4
-titolo: Leggere un margine d'errore ¦ Reading a margin of error
+titolo: Interpretazione del margine d'errore ¦ Interpretation of the margin of error
 sottotitolo: Sondaggi, barrette che si accavallano e molti studi sulla stessa domanda ¦ Polls, overlapping bars and many studies on the same question
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,9 +267,9 @@ Otto studi danno $Q=41$ con sette gradi di libertà. Che cosa conviene fare?
 - Più studi si uniscono pesando con l'inverso della varianza, dopo aver guardato quanto si contraddicono.
 @ Several studies are joined by weighting with the inverse of the variance, after looking at how much they contradict one another.
 :::
-**Prima di questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3); [Simulare, sondare, diffidare](unit:teoremi-limite-4).
-@ **Before this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3); [Simulating, surveying, distrusting](unit:teoremi-limite-4).
-**Dopo questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
-@ **After this lesson**: [How strange it is](unit:test-di-ipotesi-1).
+**Prima di questa lezione**: [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3); [Metodo Monte Carlo e distorsione dei campioni](unit:teoremi-limite-4).
+@ **Before this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3); [The Monte Carlo method and sample bias](unit:teoremi-limite-4).
+**Dopo questa lezione**: [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
+@ **After this lesson**: [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
 **Per approfondire**: W. J. Youden, «Enduring Values», *Technometrics*, 1972; G. Cumming, *Understanding the New Statistics*, i capitoli 2 e 6.
 @ **Further reading**: W. J. Youden, “Enduring Values”, *Technometrics*, 1972; G. Cumming, *Understanding the New Statistics*, chapters 2 and 6.

@@ -258,8 +258,8 @@ From $5x\equiv5y\pmod{12}$ can we conclude $x\equiv y\pmod{12}$?
 - $ax\equiv b\pmod n$ has $d$ solutions if $d=\gcd(a,n)$ divides $b$, otherwise none.
 :::
 
-**Before this lesson**: [Clock arithmetic](unit:aritmetica-modulare-1); for the algorithm as a program, [Recursion and induction](unit:ricorsione-2).
+**Before this lesson**: [Arithmetic of residue classes](unit:aritmetica-modulare-1); for the algorithm as a program, [Recursion and induction](unit:ricorsione-2).
 
-**After this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**After this lesson**: [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 
 **Further reading**: H. Davenport, *The Higher Arithmetic*, chapters 1 and 2; D. Knuth, *The Art of Computer Programming*, volume 2.

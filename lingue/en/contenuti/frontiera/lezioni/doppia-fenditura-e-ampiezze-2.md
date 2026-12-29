@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-2
-titolo: Adding before squaring
+titolo: Sum of amplitudes
 sottotitolo: Three rules for any number of paths
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Why do two light bulbs on the same wall make no stripes?
 - Adding over the intermediate stations is doing a product of matrices.
 :::
 
-**Before this lesson**: [One electron at a time](unit:doppia-fenditura-e-ampiezze-1); [The coin that interferes](unit:qubit-1).
+**Before this lesson**: [Interference of single electrons](unit:doppia-fenditura-e-ampiezze-1); [Amplitudes and interference](unit:qubit-1).
 
-**After this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3).
+**After this lesson**: [The Mach-Zehnder interferometer](unit:doppia-fenditura-e-ampiezze-3).
 
 **Further reading**: R. Feynman, *QED: The Strange Theory of Light and Matter*; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapter 3.

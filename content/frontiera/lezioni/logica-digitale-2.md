@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-2
-titolo: Dalle tavole ai circuiti
+titolo: Tavole di verità e sintesi dei circuiti
 sottotitolo: Un metodo per passare da ciò che si vuole a un disegno di porte, e un circuito che sa sommare
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -256,8 +256,8 @@ Per calcolare $a-b$ con un sommatore si ribaltano i bit di $b$ e si mette a $1$ 
 - A catena la profondità cresce come $n$, a torneo come $\log n$.
 :::
 
-**Prima di questa lezione**: [Interruttori che decidono](unit:logica-digitale-1), [Interi con il segno](unit:rappresentazione-dellinformazione-2).
+**Prima di questa lezione**: [Porte logiche](unit:logica-digitale-1), [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2).
 
-**Dopo questa lezione**: [Circuiti che ricordano](unit:logica-digitale-3).
+**Dopo questa lezione**: [Memorie sincrone e segnale di orologio](unit:logica-digitale-3).
 
 **Per approfondire**: D. Harris e S. Harris, *Digital Design and Computer Architecture*, capitoli 2 e 5.

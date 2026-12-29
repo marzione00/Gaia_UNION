@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-4
-titolo: Living with hard problems
+titolo: Strategies for intractable problems
 sottotitolo: Your computer solves NP-complete problems with thousands of variables every day: here is how it manages
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ With eight clauses per variable almost no random formula has a solution. Why doe
 - Among random formulas the most laborious cases lie near the threshold between "almost always yes" and "almost always no".
 :::
 
-**Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [When the optimum costs too much](unit:progettazione-di-algoritmi-4).
+**Before this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3), [Approximation algorithms](unit:progettazione-di-algoritmi-4).
 
-**After this lesson**: [Counting the cells](unit:spazio-casualita-e-bqp-1).
+**After this lesson**: [Space complexity](unit:spazio-casualita-e-bqp-1).
 
 **Further reading**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

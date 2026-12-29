@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-2
-titolo: Superfici e frecce
+titolo: Superfici e flusso di un campo
 sottotitolo: L'area di un foglio curvo, e quanto di un flusso lo attraversa
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -245,8 +245,8 @@ Da una sfera di raggio $10$ si tagliano una calotta alta $2$ e una fascia equato
 - Una carta piana della sfera deforma sempre qualcosa.
 :::
 
-**Prima di questa lezione**: [Il moto lungo una curva](unit:curve-superfici-e-campi-1), [Coordinate su misura](unit:integrali-multipli-3).
+**Prima di questa lezione**: [Curve parametriche e curvatura](unit:curve-superfici-e-campi-1), [Cambio di variabili](unit:integrali-multipli-3).
 
-**Dopo questa lezione**: [Il lavoro lungo una strada](unit:curve-superfici-e-campi-3).
+**Dopo questa lezione**: [Lavoro e campi conservativi](unit:curve-superfici-e-campi-3).
 
 **Per approfondire**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, il capitolo 2; H. M. Schey, *Div, Grad, Curl, and All That*.

@@ -1,5 +1,5 @@
 unit: fondamenti-di-programmazione-2
-titolo: Che cosa promette un programma ¦ What a program promises
+titolo: Specifica e correttezza di un programma ¦ Specification and correctness of a program
 sottotitolo: Condizioni prima e dopo, una frase vera a ogni giro, una quantità che cala: dimostrare che un ciclo è giusto ¦ Conditions before and after, a sentence true at every round, a quantity that decreases: proving that a loop is right
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -276,9 +276,9 @@ Di un ciclo si è dimostrato che conserva $I$ e che $I\wedge\lnot c$ dà il risu
 - Partire dalla frase che deve restare vera aiuta a **scrivere** il ciclo.
 @ Starting from the sentence that must stay true helps to **write** the loop.
 :::
-**Prima di questa lezione**: [Una riga alla volta](unit:fondamenti-di-programmazione-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
-@ **Before this lesson**: [One line at a time](unit:fondamenti-di-programmazione-1), [The principle and its forms](unit:induzione-e-ricorrenze-2).
-**Dopo questa lezione**: [Spezzare un problema](unit:fondamenti-di-programmazione-3).
-@ **After this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3).
+**Prima di questa lezione**: [Stato, assegnamento, strutture di controllo](unit:fondamenti-di-programmazione-1), [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
+@ **Before this lesson**: [State, assignment, control structures](unit:fondamenti-di-programmazione-1), [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
+**Dopo questa lezione**: [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3).
+@ **After this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3).
 **Per approfondire**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.
 @ **Further reading**: C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, 1969; J. Bentley, *Programming Pearls*, the chapter on correctness; J. Bloch, *Nearly All Binary Searches and Mergesorts Are Broken*, 2006.

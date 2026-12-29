@@ -91,7 +91,7 @@ A processor of today contains several computing cores, each with its own L1. If 
 
 **With LRU a larger fully associative cache never does worse.** After every read a fully associative cache of $k$ blocks contains the $k$ different blocks used most recently. The one of $k+1$ contains those same ones and one more. Hence every hit in the first is also a hit in the second. $\square$
 
-It seems obvious, and for other rules it is false: with "the oldest leaves" a larger memory can miss more, as will be seen in [Memory in pages](unit:sistemi-operativi-3).
+It seems obvious, and for other rules it is false: with "the oldest leaves" a larger memory can miss more, as will be seen in [Page replacement policies](unit:sistemi-operativi-3).
 
 **When conflicts are impossible.** If a program uses at most $E$ blocks per set, after the first visit none of them leaves any more, because the set contains them all. In particular $S\cdot E$ **consecutive** blocks in memory fill the cache exactly, $E$ per set. $\square$
 
@@ -259,8 +259,8 @@ A cache has $128$ sets. Which one does block number $1000$ go to?
 - A step that is a multiple of $S\cdot B$ uses a single set.
 :::
 
-**Before this lesson**: [Near and far](unit:memoria-e-cache-1), [A row of zeros and ones](unit:rappresentazione-dellinformazione-1).
+**Before this lesson**: [The principle of locality](unit:memoria-e-cache-1), [Binary notation](unit:rappresentazione-dellinformazione-1).
 
-**After this lesson**: [Cache-friendly programs](unit:memoria-e-cache-3).
+**After this lesson**: [Optimisation of memory accesses](unit:memoria-e-cache-3).
 
 **Further reading**: J. Hennessy and D. Patterson, *Computer Architecture: A Quantitative Approach*, chapter 2.

@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-1
-titolo: The slope at a point
+titolo: The derivative at a point
 sottotitolo: Magnifying a curve until it becomes a line, and reading how steep it is
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ $T(h)$ is the temperature in degrees at altitude $h$ in metres. $T'(1000)=-0.006
 - The unit of measurement is that of $f$ divided by that of $x$.
 :::
 
-**Before this lesson**: [Looking near a point](unit:limiti-e-continuita-1); [Calculating limits](unit:limiti-e-continuita-3).
+**Before this lesson**: [The notions of limit and continuity](unit:limiti-e-continuita-1); [Calculation of limits](unit:limiti-e-continuita-3).
 
-**After this lesson**: [Rules of calculation and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
+**After this lesson**: [Differentiation rules and the mean value theorem](unit:derivate-e-studio-di-funzione-2).
 
 **Further reading**: S. Strogatz, *Infinite Powers*; M. Spivak, *Calculus*, chapter 9.

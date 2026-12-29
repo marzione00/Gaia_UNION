@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-2
-titolo: Surfaces and arrows
+titolo: Surfaces and the flux of a field
 sottotitolo: The area of a curved sheet, and how much of a flow crosses it
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -245,8 +245,8 @@ From a sphere of radius $10$ we cut a cap $2$ high and an equatorial band $2$ hi
 - A flat map of the sphere always distorts something.
 :::
 
-**Before this lesson**: [Motion along a curve](unit:curve-superfici-e-campi-1), [Made-to-measure coordinates](unit:integrali-multipli-3).
+**Before this lesson**: [Parametric curves and curvature](unit:curve-superfici-e-campi-1), [Change of variables](unit:integrali-multipli-3).
 
-**After this lesson**: [Work along a road](unit:curve-superfici-e-campi-3).
+**After this lesson**: [Work and conservative fields](unit:curve-superfici-e-campi-3).
 
 **Further reading**: M. do Carmo, *Differential Geometry of Curves and Surfaces*, chapter 2; H. M. Schey, *Div, Grad, Curl, and All That*.

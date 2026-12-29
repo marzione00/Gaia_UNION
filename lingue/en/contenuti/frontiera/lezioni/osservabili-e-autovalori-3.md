@@ -1,7 +1,7 @@
 ---
 unit: osservabili-e-autovalori-3
-titolo: Questions that disturb each other
-sottotitolo: When the order matters, and the uncertainty principle
+titolo: Commutators and uncertainty
+sottotitolo: When the order of measurements matters
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -265,8 +265,8 @@ Two quantities commute. Which statement is true?
 - The limit concerns what a state can possess, before any disturbance.
 :::
 
-**Before this lesson**: [Matrices that contain questions](unit:osservabili-e-autovalori-2); [Measuring along an axis](unit:qubit-3).
+**Before this lesson**: [Matrices associated with observables](unit:osservabili-e-autovalori-2); [Measurement along an axis](unit:qubit-3).
 
-**After this lesson**: [Energy, time, pushes](unit:osservabili-e-autovalori-4); [Separable or entangled](unit:sistemi-composti-ed-entanglement-2).
+**After this lesson**: [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4); [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
 
 **Further reading**: J. J. Sakurai, *Modern Quantum Mechanics*, sections 1.4 and 1.6; R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 2 and 5; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2.

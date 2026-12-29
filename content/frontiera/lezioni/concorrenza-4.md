@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-4
-titolo: Fare insieme per davvero
+titolo: Parallelismo e limiti di accelerazione
 sottotitolo: Quanto si guadagna con più processori, e perché una piccola parte di lavoro in fila decide per tutti
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Un programma con due fili è più lento che con uno. Quale spiegazione è plausi
 - A tempo fisso si può fare molto più lavoro: è un'altra domanda, con un'altra risposta.
 :::
 
-**Prima di questa lezione**: [Scambiarsi messaggi](unit:concorrenza-3), [Quando la memoria decide il tempo](unit:memoria-e-cache-4).
+**Prima di questa lezione**: [Passaggio di messaggi](unit:concorrenza-3), [Memoria e limiti di prestazione](unit:memoria-e-cache-4).
 
-**Dopo questa lezione**: [Dal testo all'albero](unit:compilatori-1).
+**Dopo questa lezione**: [Fasi della compilazione](unit:compilatori-1).
 
 **Per approfondire**: G. M. Amdahl, *Validity of the Single Processor Approach*, 1967; J. L. Gustafson, *Reevaluating Amdahl's Law*, 1988.

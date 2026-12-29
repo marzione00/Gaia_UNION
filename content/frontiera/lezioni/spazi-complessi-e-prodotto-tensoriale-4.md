@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-4
-titolo: Verso i qubit
+titolo: Registri di qubit e porta di Hadamard
 sottotitolo: Bit scritti come vettori, porte scritte come matrici, e una numerazione da fissare una volta
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -286,8 +286,8 @@ Quale operazione su un registro è possibile con i qubit e impossibile con i bit
 - $H^{\otimes n}$ e la matrice di Fourier sono i due mescolatori fondamentali.
 :::
 
-**Prima di questa lezione**: [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Prima di questa lezione**: [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**Dopo questa lezione**: la galassia Quantumbra, a partire da [La moneta che interferisce](unit:qubit-1).
+**Dopo questa lezione**: la galassia Quantumbra, a partire da [Ampiezze e interferenza](unit:qubit-1).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, il primo capitolo; N. D. Mermin, «From Cbits to Qbits: Teaching Computer Scientists Quantum Mechanics», *American Journal of Physics*, 2003.

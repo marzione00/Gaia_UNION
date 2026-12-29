@@ -1,5 +1,5 @@
 unit: combinatoria-3
-titolo: Contare due volte ¦ Counting twice
+titolo: Inclusione ed esclusione ¦ Inclusion and exclusion
 sottotitolo: Lo stesso insieme contato in due modi dà un'identità; insiemi che si sovrappongono chiedono di togliere e rimettere ¦ The same set counted in two ways gives an identity; overlapping sets require taking away and putting back
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,7 +285,7 @@ $\binom n0+\binom n1+\dots+\binom nn=2^n$ perché:
 :::
 **Prima di questa lezione**: [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
 @ **Before this lesson**: [Arrangements, combinations, coefficients](unit:combinatoria-2).
-**Dopo questa lezione**: [Password, mani di carte, reti](unit:combinatoria-4), [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
-@ **After this lesson**: [Passwords, card hands, networks](unit:combinatoria-4), [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Dopo questa lezione**: [Probabilità, sicurezza, collaudo](unit:combinatoria-4), [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
+@ **After this lesson**: [Probability, security, testing](unit:combinatoria-4), [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 **Per approfondire**: A. Benjamin e J. Quinn, *Proofs that Really Count*; M. Aigner e G. Ziegler, *Proofs from THE BOOK*.
 @ **Further reading**: A. Benjamin and J. Quinn, *Proofs that Really Count*; M. Aigner and G. Ziegler, *Proofs from THE BOOK*.

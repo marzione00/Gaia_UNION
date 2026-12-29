@@ -1,6 +1,6 @@
 unit: variabili-discrete-4
-titolo: Code, copie, collisioni ¦ Queues, copies, collisions
-sottotitolo: Quanto spazio, quanti tentativi e quanta fortuna servono a un calcolatore ¦ How much space, how many attempts and how much luck a computer needs
+titolo: Occupazioni, tentativi, collisioni ¦ Occupancy, attempts, collisions
+sottotitolo: Quanto spazio e quanta fortuna servono a un calcolatore ¦ How much space and how much luck a computer needs
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -280,9 +280,9 @@ Con una media di tre chiamate al minuto e tre linee, quanto spesso il traffico d
 - Si progetta sulla coda della distribuzione, dopo aver controllato che gli eventi siano davvero indipendenti.
 @ We design on the tail of the distribution, after checking that the events really are independent.
 :::
-**Prima di questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
-@ **Before this lesson**: [Recognising the distribution](unit:variabili-discrete-3).
-**Dopo questa lezione**: [La probabilità come area](unit:variabili-continue-1).
-@ **After this lesson**: [Probability as area](unit:variabili-continue-1).
+**Prima di questa lezione**: [Scelta del modello probabilistico](unit:variabili-discrete-3).
+@ **Before this lesson**: [Choice of the probability model](unit:variabili-discrete-3).
+**Dopo questa lezione**: [Densità di probabilità](unit:variabili-continue-1).
+@ **After this lesson**: [Probability density](unit:variabili-continue-1).
 **Per approfondire**: M. Mitzenmacher ed E. Upfal, *Probability and Computing*, il capitolo 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, il capitolo VI.
 @ **Further reading**: M. Mitzenmacher and E. Upfal, *Probability and Computing*, chapter 5; W. Feller, *An Introduction to Probability Theory and Its Applications*, volume 1, chapter VI.

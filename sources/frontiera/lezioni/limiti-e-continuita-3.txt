@@ -1,5 +1,5 @@
 unit: limiti-e-continuita-3
-titolo: Calcolare i limiti ¦ Calculating limits
+titolo: Calcolo dei limiti ¦ Calculation of limits
 sottotitolo: Semplificare, confrontare le velocità, sostituire con qualcosa di più semplice ¦ Simplify, compare speeds, replace with something simpler
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -302,7 +302,7 @@ Quanto vale $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 :::
 **Prima di questa lezione**: [Epsilon, delta e continuità](unit:limiti-e-continuita-2).
 @ **Before this lesson**: [Epsilon, delta and continuity](unit:limiti-e-continuita-2).
-**Dopo questa lezione**: [Soluzioni garantite e salti pericolosi](unit:limiti-e-continuita-4).
-@ **After this lesson**: [Guaranteed solutions and dangerous jumps](unit:limiti-e-continuita-4).
+**Dopo questa lezione**: [Teorema degli zeri e teorema di Weierstrass](unit:limiti-e-continuita-4).
+@ **After this lesson**: [The intermediate value and Weierstrass theorems](unit:limiti-e-continuita-4).
 **Per approfondire**: G. H. Hardy, *A Course of Pure Mathematics*, il capitolo IV; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*.
 @ **Further reading**: G. H. Hardy, *A Course of Pure Mathematics*, chapter IV; J. Stewart, *Calculus*, chapter 2.

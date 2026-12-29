@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-1
-titolo: What a clue is worth
+titolo: Conditional probability and Bayes' theorem
 sottotitolo: An almost perfect test, a rare disease and a confidence to recalculate
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi

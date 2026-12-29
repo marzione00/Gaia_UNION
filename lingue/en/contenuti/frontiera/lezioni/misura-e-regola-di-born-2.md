@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 The light coming out of a screen is polarized vertically, and you would like it horizontal. You have only polarizing filters, which can do just one thing: take light away. A horizontal filter takes it all away. With a filter at $45°$ in front a quarter gets through. How many filters are needed to rotate it by $90°$ losing less than ten per cent?
 :::
 
-The trick of the two filters already appears in [From phase to measurement](unit:qubit-4). Here we take it seriously: every filter asks a question, and whatever passes is no longer what it was. The rule that says how much passes and in what state is the same for photons, for spins and for registers of qubits.
+The trick of the two filters already appears in [Phase interferometry](unit:qubit-4). Here we take it seriously: every filter asks a question, and whatever passes is no longer what it was. The rule that says how much passes and in what state is the same for photons, for spins and for registers of qubits.
 
 ## The idea in words {#idea}
 
@@ -47,7 +47,7 @@ Each step is $30°$ and $\cos^230°=75\%$ of the photons pass it. Three steps: $
 Remove the middle filter: does the outgoing light rise or fall? Remove the first two. Then look, with three filters, for the arrangement that lets the most through without changing the last one.
 :::
 
-The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Seeing without touching](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
+The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Interaction-free measurement](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
 
 ## The formalism {#formalismo}
 
@@ -262,8 +262,8 @@ A projector has rank $2$ on a space of dimension $4$. If that is the answer, wha
 - Partial questions, with projectors of higher rank, disturb less.
 :::
 
-**Before this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
+**Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
 
-**After this lesson**: [Telling two states apart](unit:misura-e-regola-di-born-3).
+**After this lesson**: [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2; J. J. Sakurai, *Modern Quantum Mechanics*, chapter 1; M. Born, “Zur Quantenmechanik der Stoßvorgänge”, 1926.

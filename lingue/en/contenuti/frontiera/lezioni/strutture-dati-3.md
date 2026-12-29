@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-3
-titolo: Trees that stay low
+titolo: Balanced search trees
 sottotitolo: Searching, inserting and keeping in order, all in a few steps: search trees and the rotations that save them
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ An electronic diary must add appointments and show those between two dates. What
 - An AVL tree never exceeds $1.44\log_2(n+2)$ levels.
 :::
 
-**Before this lesson**: [The box is calculated](unit:strutture-dati-2), [Degrees, paths, trees](unit:grafi-e-alberi-2). Fibonacci numbers are in [Solving a recurrence](unit:induzione-e-ricorrenze-3).
+**Before this lesson**: [Hash tables](unit:strutture-dati-2), [Degrees, paths, trees](unit:grafi-e-alberi-2). Fibonacci numbers are in [Linear recurrences](unit:induzione-e-ricorrenze-3).
 
-**After this lesson**: [A structure for every job](unit:strutture-dati-4). Wide trees, made for disks, are in [Indexes and query plans](unit:basi-di-dati-3).
+**After this lesson**: [Heaps and union-find structures](unit:strutture-dati-4). Wide trees, made for disks, are in [Indexes and query plans](unit:basi-di-dati-3).
 
 **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the section on balanced trees; R. Sedgewick and K. Wayne, *Algorithms*, the chapter on searching.

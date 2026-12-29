@@ -1,5 +1,5 @@
 unit: test-di-ipotesi-4
-titolo: Molti test, molte trappole ¦ Many tests, many traps
+titolo: Confronti multipli ¦ Multiple comparisons
 sottotitolo: Perché tante scoperte pubblicate svaniscono, e come difendersi ¦ Why so many published discoveries vanish, and how to defend ourselves
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ Un collega dice: «A $60$ osservazioni $p$ era $0{,}08$, ne ho aggiunte $20$ ed 
 - Analisi, soglie e momento di fermarsi si decidono prima di guardare.
 @ Analyses, thresholds and the moment to stop are decided before looking.
 :::
-**Prima di questa lezione**: [Quale test per quali dati](unit:test-di-ipotesi-3); [Quanto vale un indizio](unit:probabilita-e-teorema-di-bayes-1).
-@ **Before this lesson**: [Which test for which data](unit:test-di-ipotesi-3); [What a clue is worth](unit:probabilita-e-teorema-di-bayes-1).
-**Dopo questa lezione**: [Una retta con il suo dubbio](unit:regressione-1).
-@ **After this lesson**: [A line with its doubt](unit:regressione-1).
+**Prima di questa lezione**: [Scelta del test](unit:test-di-ipotesi-3); [Probabilità condizionata e teorema di Bayes](unit:probabilita-e-teorema-di-bayes-1).
+@ **Before this lesson**: [Choice of the test](unit:test-di-ipotesi-3); [Conditional probability and Bayes' theorem](unit:probabilita-e-teorema-di-bayes-1).
+**Dopo questa lezione**: [Regressione lineare semplice](unit:regressione-1).
+@ **After this lesson**: [Simple linear regression](unit:regressione-1).
 **Per approfondire**: Y. Benjamini e Y. Hochberg, «Controlling the False Discovery Rate», *Journal of the Royal Statistical Society B*, 1995; J. P. A. Ioannidis, «Why Most Published Research Findings Are False», *PLoS Medicine*, 2005.
 @ **Further reading**: Y. Benjamini and Y. Hochberg, “Controlling the False Discovery Rate”, *Journal of the Royal Statistical Society B*, 1995; J. P. A. Ioannidis, “Why Most Published Research Findings Are False”, *PLoS Medicine*, 2005.

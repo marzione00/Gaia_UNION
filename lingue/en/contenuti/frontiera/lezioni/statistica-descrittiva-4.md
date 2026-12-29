@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-4
-titolo: Charts that tell, charts that deceive
+titolo: Graphical representation of data
 sottotitolo: Axes, areas, rates and fair comparisons
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ In a ranking of a thousand schools by average mark, the top twenty are almost al
 - At the extremes of a ranking of rates lie the small groups, even when the risk is the same for all.
 :::
 
-**Before this lesson**: [Drawing a distribution](unit:statistica-descrittiva-3); [Correlation, cause, confusion](unit:variabili-congiunte-4).
+**Before this lesson**: [Histograms and density estimation](unit:statistica-descrittiva-3); [Correlation, causation, confounding](unit:variabili-congiunte-4).
 
-**After this lesson**: [Guessing a parameter](unit:stima-1).
+**After this lesson**: [Estimators and mean squared error](unit:stima-1).
 
 **Further reading**: E. R. Tufte, *The Visual Display of Quantitative Information*; F. J. Anscombe, “Graphs in Statistical Analysis”, *The American Statistician*, 1973; H. Wainer, “The Most Dangerous Equation”, *American Scientist*, 2007.

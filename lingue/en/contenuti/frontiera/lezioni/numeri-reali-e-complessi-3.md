@@ -260,8 +260,8 @@ What is $i^{2026}$?
 - The whole of trigonometry lies in $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
 :::
 
-**Before this lesson**: [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**Before this lesson**: [Least upper bound and completeness axiom](unit:numeri-reali-e-complessi-2).
 
-**After this lesson**: [Machine numbers, turning signals](unit:numeri-reali-e-complessi-4); [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**After this lesson**: [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4); [Complex numbers and the tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1).
 
 **Further reading**: T. Needham, *Visual Complex Analysis*, chapter 1; R. Courant and H. Robbins, *What Is Mathematics?*, chapter 2.

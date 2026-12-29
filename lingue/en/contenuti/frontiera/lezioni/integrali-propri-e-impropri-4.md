@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-4
-titolo: Endless areas
+titolo: Improper integrals
 sottotitolo: Infinite regions with finite area, from the escape of a rocket to the mean life of an atom
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Knowing that $\int_2^\infty\tfrac{dx}{x\ln x}$ diverges, what do we conclude abo
 - Before calculating we look for the bad points, inside the interval too.
 :::
 
-**Before this lesson**: [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
+**Before this lesson**: [Determination of antiderivatives](unit:integrali-propri-e-impropri-3).
 
-**After this lesson**: [Functions made of powers](unit:serie-di-potenze-e-di-fourier-1).
+**After this lesson**: [Power series](unit:serie-di-potenze-e-di-fourier-1).
 
 **Further reading**: P. Mancosu, *Philosophy of Mathematics and Mathematical Practice in the Seventeenth Century*, on Torricelli's trumpet; M. Spivak, *Calculus*, chapter 19.

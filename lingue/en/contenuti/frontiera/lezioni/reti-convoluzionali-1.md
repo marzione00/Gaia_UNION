@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-1
-titolo: A sliding window
+titolo: Discrete convolution
 sottotitolo: Only nine weights, applied at every point of an image
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Why does an edge finder need negative weights?
 - If the image shifts, the map shifts with it.
 :::
 
-**Before this lesson**: [One neuron, then many](unit:gradiente-e-retropropagazione-1).
+**Before this lesson**: [The artificial neuron and universal approximation](unit:gradiente-e-retropropagazione-1).
 
-**After this lesson**: [Shared weights](unit:reti-convoluzionali-2).
+**After this lesson**: [Weight sharing](unit:reti-convoluzionali-2).
 
 **Further reading**: V. Dumoulin, F. Visin, “A guide to convolution arithmetic for deep learning”, 2016; R. Gonzalez, R. Woods, *Digital Image Processing*; I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning*, chapter 9.

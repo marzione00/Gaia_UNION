@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-2
-titolo: Prove che si scrivono da sole
+titolo: Test basati su proprietà
 sottotitolo: Dire che cosa deve valere sempre, lasciare che il caso cerchi un controesempio, e rimpicciolirlo finché il difetto si vede
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Mille casi a sorte senza errori. Quale conclusione è corretta?
 - Dimezzando la storia si trova in dieci prove la versione colpevole fra mille.
 :::
 
-**Prima di questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1), [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
+**Prima di questa lezione**: [Progettazione dei test e copertura](unit:test-versioni-e-progettazione-1), [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
 
-**Dopo questa lezione**: [La storia di un progetto](unit:test-versioni-e-progettazione-3).
+**Dopo questa lezione**: [Controllo di versione](unit:test-versioni-e-progettazione-3).
 
 **Per approfondire**: K. Claessen, J. Hughes, *QuickCheck*, 2000; A. Zeller, *Why Programs Fail*, 2009.

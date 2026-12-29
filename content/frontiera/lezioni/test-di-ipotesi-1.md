@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-1
-titolo: Quanto è strano
+titolo: Ipotesi nulla e valore p
 sottotitolo: Una tazza di tè, una supposizione da mettere in difficoltà e il significato di p
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ Un quotidiano scrive: «Risultato significativo: la probabilità che sia dovuto 
 - Significativo vuol dire difficile da attribuire al caso; quanto conti lo dice l'intervallo.
 :::
 
-**Prima di questa lezione**: [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
+**Prima di questa lezione**: [Interpretazione del margine d'errore](unit:intervalli-di-confidenza-4).
 
-**Dopo questa lezione**: [Errori di due specie](unit:test-di-ipotesi-2).
+**Dopo questa lezione**: [Errori di prima e di seconda specie](unit:test-di-ipotesi-2).
 
 **Per approfondire**: R. A. Fisher, *The Design of Experiments*, il capitolo 2; R. L. Wasserstein e N. A. Lazar, «The ASA Statement on p-Values», *The American Statistician*, 2016.

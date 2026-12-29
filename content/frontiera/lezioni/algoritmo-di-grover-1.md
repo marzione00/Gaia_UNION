@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-grover-1
-titolo: Cercare senza indizi
+titolo: Ricerca non strutturata
 sottotitolo: Un segno meno e un ribaltamento, ripetuti, fanno emergere la soluzione
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -258,8 +258,8 @@ Per quale compito la ricerca di Grover è adatta?
 - Oltre il massimo la probabilità scende: ci si ferma al passo calcolato.
 :::
 
-**Prima di questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
+**Prima di questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
 
-**Dopo questa lezione**: [Una rotazione alla volta](unit:algoritmo-di-grover-2).
+**Dopo questa lezione**: [Interpretazione geometrica](unit:algoritmo-di-grover-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 4.1 e 4.2; L. K. Grover, «Quantum mechanics helps in searching for a needle in a haystack», 1997.

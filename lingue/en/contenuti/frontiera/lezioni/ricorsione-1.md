@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-1
-titolo: A function that calls itself
+titolo: Recursive definition of a function
 sottotitolo: Delegating a smaller problem of the same kind
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi

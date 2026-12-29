@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-2
-titolo: Una soluzione, una sola
+titolo: Esistenza e unicità della soluzione
 sottotitolo: Quando il futuro è determinato, quando si biforca, quando finisce prima del tempo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ Per quale equazione la somma di due soluzioni è ancora una soluzione?
 - Nelle lineari la soluzione generale è una particolare più lo spazio delle omogenee.
 :::
 
-**Prima di questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per la struttura lineare: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
+**Prima di questa lezione**: [Equazioni differenziali e problema di Cauchy](unit:equazioni-differenziali-1). Per la struttura lineare: [Nucleo, immagine e teorema del rango](unit:applicazioni-lineari-2).
 
-**Dopo questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
+**Dopo questa lezione**: [Metodi risolutivi](unit:equazioni-differenziali-3).
 
 **Per approfondire**: M. W. Hirsch, S. Smale e R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, il capitolo 7; J. Gleick, *Caos*.

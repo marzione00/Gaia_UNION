@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-1
-titolo: Un punto che accontenta tutti
+titolo: Equazioni lineari e insieme delle soluzioni
 sottotitolo: Rette, combinazioni e i tre esiti possibili
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -237,6 +237,6 @@ A una riga si aggiunge un multiplo di un'altra. Quale effetto ha sul sistema?
 
 **Prima di questa lezione**: le equazioni di primo grado e la retta nel piano, nella prima galassia.
 
-**Dopo questa lezione**: [Gradini, rango e parametri liberi](unit:sistemi-lineari-2), dove la tabella prende una forma che dice da sola quante sono le soluzioni.
+**Dopo questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2), dove la tabella prende una forma che dice da sola quante sono le soluzioni.
 
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo iniziale sulla lettura per righe e per colonne.

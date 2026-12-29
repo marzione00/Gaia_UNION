@@ -1,6 +1,6 @@
 ---
 unit: costo-degli-algoritmi-1
-titolo: Quanto cresce
+titolo: Ordine di crescita
 sottotitolo: Che cosa succede al tempo quando i dati raddoppiano: la domanda che separa i programmi che reggono da quelli che si fermano
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -247,7 +247,7 @@ Su assi logaritmici le misure di un programma stanno su una retta di pendenza $3
 - I giri si contano sommando, senza fidarsi dell'aspetto del codice.
 :::
 
-**Prima di questa lezione**: [Mettere in ordine](unit:ordinamento-e-ricerca-1), [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+**Prima di questa lezione**: [Ordinamenti elementari e inversioni](unit:ordinamento-e-ricerca-1), [Limite di una successione](unit:successioni-e-serie-numeriche-2).
 
 **Dopo questa lezione**: [O, Omega, Theta](unit:costo-degli-algoritmi-2).
 

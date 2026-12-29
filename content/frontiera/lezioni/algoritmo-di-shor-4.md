@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-shor-4
-titolo: Quanto costa rompere una chiave
+titolo: Stima delle risorse per RSA
 sottotitolo: Dal circuito sulla carta alla macchina che servirebbe, e che cosa si fa nel frattempo
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate 
 - Conta la somma fra durata del segreto e durata del cambio; gli standard nuovi esistono dal 2024.
 :::
 
-**Prima di questa lezione**: [Dalla lettura al periodo](unit:algoritmo-di-shor-3); [Il prezzo della T](unit:universalita-e-compilazione-4).
+**Prima di questa lezione**: [Frazioni continue ed estrazione del periodo](unit:algoritmo-di-shor-3); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [Sommare ampiezze](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Una superficie di qubit](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti.
+**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Codici di superficie](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti.
 
 **Per approfondire**: C. Gidney, M. Ekerå, «How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits», 2021; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025; R. Babbush e altri, «Securing elliptic curve cryptocurrencies against quantum vulnerabilities», 2026; J. A. Smolin, G. Smith, A. Vargo, «Oversimplifying quantum factoring», 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

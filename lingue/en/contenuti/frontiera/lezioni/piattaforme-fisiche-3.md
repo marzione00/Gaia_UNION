@@ -1,6 +1,6 @@
 ---
 unit: piattaforme-fisiche-3
-titolo: Atoms, ions and a laser
+titolo: Trapped ions and neutral atoms
 sottotitolo: Qubits identical by nature, and two ways of making them talk to each other
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -279,8 +279,8 @@ You increase $\Omega$ by $64$ times to get faster gates. What happens to the blo
 - They can be moved: every pair can meet, at the price of time.
 :::
 
-**Before this lesson**: [An atom made of metal](unit:piattaforme-fisiche-2); [Who controls whom](unit:porte-a-piu-qubit-2).
+**Before this lesson**: [The transmon qubit](unit:piattaforme-fisiche-2); [Phase kickback](unit:porte-a-piu-qubit-2).
 
-**After this lesson**: [Reading an announcement](unit:piattaforme-fisiche-4).
+**After this lesson**: [Performance metrics](unit:piattaforme-fisiche-4).
 
 **Further reading**: J. I. Cirac, P. Zoller, “Quantum computations with cold trapped ions”, 1995; D. Jaksch and others, “Fast quantum gates for neutral atoms”, 2000; M. Saffman, T. G. Walker, K. Mølmer, “Quantum information with Rydberg atoms”, 2010; A. Ransford and others, “A 98-qubit trapped-ion quantum computer with all-to-all connectivity”, 2026; S. J. Evered and others, “High-fidelity entangling gates and nonlocal circuits with neutral atoms”, 2026.

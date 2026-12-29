@@ -1,5 +1,5 @@
 unit: funzioni-di-piu-variabili-2
-titolo: Un piano che tocca la superficie ¦ A plane touching the surface
+titolo: Differenziabilità e piano tangente ¦ Differentiability and the tangent plane
 sottotitolo: Quando le derivate parziali bastano a descrivere una funzione da vicino ¦ When partial derivatives are enough to describe a function from close up
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Il periodo di un pendolo è $T=2\pi\sqrt{\tfrac\ell g}$. Un errore dell'$1\%$ su
 - Il differenziale $f_x\,\Delta x+f_y\,\Delta y$ stima gli errori e dice quale misura conta di più.
 @ The differential $f_x\,\Delta x+f_y\,\Delta y$ estimates errors and says which measurement counts more.
 :::
-**Prima di questa lezione**: [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
-@ **Before this lesson**: [A landscape to read](unit:funzioni-di-piu-variabili-1).
-**Dopo questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3).
-@ **After this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3).
+**Prima di questa lezione**: [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
+@ **Before this lesson**: [Partial derivatives and gradient](unit:funzioni-di-piu-variabili-1).
+**Dopo questa lezione**: [Regola della catena e derivate seconde](unit:funzioni-di-piu-variabili-3).
+@ **After this lesson**: [The chain rule and second derivatives](unit:funzioni-di-piu-variabili-3).
 **Per approfondire**: J. H. Hubbard e B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, il capitolo 1; N. Fusco, P. Marcellini e C. Sbordone, *Lezioni di analisi matematica due*.
 @ **Further reading**: J. H. Hubbard and B. B. Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, chapter 1; T. M. Apostol, *Calculus*, volume 2.

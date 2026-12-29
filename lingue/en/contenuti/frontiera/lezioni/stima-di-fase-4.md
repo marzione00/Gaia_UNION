@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-4
-titolo: Energies, clocks, counts
+titolo: Energy spectra and quantum counting
 sottotitolo: What is read when the starting state mixes several phases, and three ways of using it
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -272,8 +272,8 @@ You want to halve the error on an energy. What must double?
 - A good start is needed: the level sought must have a decent weight.
 :::
 
-**Before this lesson**: [When the phase falls between two places](unit:stima-di-fase-3); [One rotation at a time](unit:algoritmo-di-grover-2).
+**Before this lesson**: [Precision of the estimate](unit:stima-di-fase-3); [Geometric interpretation](unit:algoritmo-di-grover-2).
 
-**After this lesson**: [Factoring by looking for a period](unit:algoritmo-di-shor-1).
+**After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1).
 
 **Further reading**: D. S. Abrams, S. Lloyd, “Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors”, 1999; G. Brassard, P. Høyer, A. Tapp, “Quantum counting”, 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, “Simulated quantum computation of molecular energies”, 2005.

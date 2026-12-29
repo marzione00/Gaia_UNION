@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-4
-titolo: Una pila, e i suoi confini
+titolo: Automi a pila e lemma di iterazione
 sottotitolo: La macchina che riconosce le grammatiche, un algoritmo che le legge tutte, e tre cose da contare che sono troppe
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Nel lemma di iterazione i due pezzi $v$ e $y$ si ripetono insieme. Da dove viene
 - Oltre le grammatiche libere dal contesto c'è una scala che finisce nelle macchine di Turing.
 :::
 
-**Prima di questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3), [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
+**Prima di questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3), [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
 
-**Dopo questa lezione**: [Un nastro e una tabella](unit:macchine-di-turing-1).
+**Dopo questa lezione**: [Definizione di macchina di Turing](unit:macchine-di-turing-1).
 
 **Per approfondire**: J. E. Hopcroft, R. Motwani, J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*, capitoli 6 e 7.

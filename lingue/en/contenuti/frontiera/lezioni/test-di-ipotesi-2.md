@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-2
-titolo: Errors of two kinds
+titolo: Type I and type II errors
 sottotitolo: False alarms, missed effects and how many data are needed to see
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ When should the power of a study be calculated?
 - With little power the declared effects are inflated.
 :::
 
-**Before this lesson**: [How strange it is](unit:test-di-ipotesi-1).
+**Before this lesson**: [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
 
-**After this lesson**: [Which test for which data](unit:test-di-ipotesi-3).
+**After this lesson**: [Choice of the test](unit:test-di-ipotesi-3).
 
 **Further reading**: K. S. Button and others, “Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience”, *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, chapters 1 and 2.

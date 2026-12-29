@@ -1,5 +1,5 @@
 unit: progettazione-di-algoritmi-4
-titolo: Quando l'ottimo costa troppo ¦ When the optimum costs too much
+titolo: Algoritmi di approssimazione ¦ Approximation algorithms
 sottotitolo: Il giro del commesso viaggiatore e l'arte di rinunciare a qualcosa sapendo esattamente a che cosa ¦ The travelling salesman's tour and the art of giving something up knowing exactly what
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -318,9 +318,9 @@ Quando la ricerca esatta può abbandonare un gruppo di giri senza esaminarli?
 - La potatura resta esatta e guarda una piccola parte dei casi.
 @ Pruning stays exact and looks at a small part of the cases.
 :::
-**Prima di questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
-@ **Before this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
-**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1) mostra i minimi locali nel continuo.
-@ **After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1) shows local minima in the continuous case.
+**Prima di questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3), [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
+@ **Before this lesson**: [Paths, orders, flows](unit:progettazione-di-algoritmi-3), [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
+**Dopo questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1) mostra i minimi locali nel continuo.
+@ **After this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1) shows local minima in the continuous case.
 **Per approfondire**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, i primi capitoli.
 @ **Further reading**: W. J. Cook, *In Pursuit of the Traveling Salesman*, 2012; V. V. Vazirani, *Approximation Algorithms*, the first chapters.

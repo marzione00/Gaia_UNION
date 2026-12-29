@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-3
-titolo: Layers upon layers
+titolo: Convolutional architectures
 sottotitolo: Seeing far by lining up short glances
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ What is a $1\times1$ filter for?
 - The maps shrink and multiply: less “where”, more “what”.
 :::
 
-**Before this lesson**: [Shared weights](unit:reti-convoluzionali-2).
+**Before this lesson**: [Weight sharing](unit:reti-convoluzionali-2).
 
-**After this lesson**: [Seeing to understand](unit:reti-convoluzionali-4).
+**After this lesson**: [Interpretation of maps and transfer learning](unit:reti-convoluzionali-4).
 
 **Further reading**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, “Gradient-based learning applied to document recognition”, *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, “Very Deep Convolutional Networks for Large-Scale Image Recognition”, 2014; W. Luo and others, “Understanding the Effective Receptive Field”, 2016.

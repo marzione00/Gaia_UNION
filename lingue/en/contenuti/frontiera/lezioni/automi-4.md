@@ -1,6 +1,6 @@
 ---
 unit: automi-4
-titolo: Automata at work in texts
+titolo: Automata for text search
 sottotitolo: Searching, splitting into pieces, validating, checking a protocol
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -318,9 +318,9 @@ The analyser of the example reads `12.5.3`. How does it split it?
 - The same language can be described by expressions of very different cost: it pays to avoid repetitions inside repetitions.
 :::
 
-**Before this lesson**: [Designing and knowing the limits](unit:automi-3).
+**Before this lesson**: [Regular expressions and the limits of automata](unit:automi-3).
 
-**Elsewhere in the cluster**: the trees of expressions, which begin where lexical analysis ends, are in [Recursion at work](unit:ricorsione-4).
+**Elsewhere in the cluster**: the trees of expressions, which begin where lexical analysis ends, are in [Recursive structures and languages](unit:ricorsione-4).
 
 **To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

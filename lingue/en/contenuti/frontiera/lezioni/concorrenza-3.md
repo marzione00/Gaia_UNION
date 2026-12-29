@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-3
-titolo: Exchanging messages
+titolo: Message passing
 sottotitolo: Instead of sharing a piece of data, handing it over: queues with a number of places, and a single thread waiting for many things at once
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -230,8 +230,8 @@ A thread puts a list in the queue. What may it do with it afterwards?
 - Queues too can form a loop of waits.
 :::
 
-**Before this lesson**: [Waiting one's turn](unit:concorrenza-2), [Functions that remember](unit:oggetti-e-funzioni-3).
+**Before this lesson**: [Mutual exclusion and deadlock](unit:concorrenza-2), [Closures and pure functions](unit:oggetti-e-funzioni-3).
 
-**After this lesson**: [Really doing it together](unit:concorrenza-4).
+**After this lesson**: [Parallelism and limits of speed-up](unit:concorrenza-4).
 
 **Further reading**: C. A. R. Hoare, *Communicating Sequential Processes*, 1978; J. Armstrong, *Programming Erlang*, 2013.

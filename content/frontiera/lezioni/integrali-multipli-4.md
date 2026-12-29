@@ -231,8 +231,8 @@ Per un integrale in $12$ variabili si preferisce Monte Carlo a una griglia perch
 - In molte dimensioni si sceglie a caso, e l'errore cala come $\tfrac1{\sqrt N}$.
 :::
 
-**Prima di questa lezione**: [Coordinate su misura](unit:integrali-multipli-3). Per le densità: [La probabilità come area](unit:variabili-continue-1).
+**Prima di questa lezione**: [Cambio di variabili](unit:integrali-multipli-3). Per le densità: [Densità di probabilità](unit:variabili-continue-1).
 
-**Dopo questa lezione**: [Il moto lungo una curva](unit:curve-superfici-e-campi-1).
+**Dopo questa lezione**: [Curve parametriche e curvatura](unit:curve-superfici-e-campi-1).
 
 **Per approfondire**: N. Metropolis e S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.

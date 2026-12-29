@@ -231,8 +231,8 @@ Nell'esperimento sui denti, che cosa si può raccomandare?
 - Spezzate parallele: gli effetti si sommano. Altrimenti si racconta ogni livello.
 :::
 
-**Prima di questa lezione**: [La tavola della varianza](unit:anova-e-test-non-parametrici-2); [Molti test, molte trappole](unit:test-di-ipotesi-4).
+**Prima di questa lezione**: [Tavola della varianza e legge F](unit:anova-e-test-non-parametrici-2); [Confronti multipli](unit:test-di-ipotesi-4).
 
-**Dopo questa lezione**: [Soltanto l'ordine](unit:anova-e-test-non-parametrici-4).
+**Dopo questa lezione**: [Test basati sui ranghi](unit:anova-e-test-non-parametrici-4).
 
 **Per approfondire**: R. A. Fisher, «The Arrangement of Field Experiments», *Journal of the Ministry of Agriculture*, 1926; G. E. P. Box, J. S. Hunter e W. G. Hunter, *Statistics for Experimenters*, i capitoli 4 e 5. I dati sui denti vengono da C. I. Bliss, 1952.

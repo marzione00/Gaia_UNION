@@ -1,5 +1,5 @@
 unit: integrali-propri-e-impropri-1
-titolo: Sommare strisce sottili ¦ Adding thin strips
+titolo: Integrale definito ¦ The definite integral
 sottotitolo: Un'area con il bordo curvo come limite di somme di rettangoli ¦ An area with a curved edge as the limit of sums of rectangles
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -265,9 +265,9 @@ $\int_{-1}^1f(x)\,dx=0$. Che cosa si può concludere con certezza?
 - La regola conta: altezza a sinistra ordine $1$, centro e trapezi ordine $2$, Simpson ordine $4$.
 @ The rule matters: height on the left order $1$, midpoint and trapezoids order $2$, Simpson order $4$.
 :::
-**Prima di questa lezione**: [La pendenza in un punto](unit:derivate-e-studio-di-funzione-1).
-@ **Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
-**Dopo questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
-@ **After this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**Prima di questa lezione**: [Derivata in un punto](unit:derivate-e-studio-di-funzione-1).
+@ **Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
+**Dopo questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
+@ **After this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 8; R. Netz e W. Noel, *Il codice perduto di Archimede*.
 @ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 8; R. Netz and W. Noel, *The Archimedes Codex*.

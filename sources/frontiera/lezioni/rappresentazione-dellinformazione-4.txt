@@ -1,5 +1,5 @@
 unit: rappresentazione-dellinformazione-4
-titolo: Testi, immagini, suoni ¦ Texts, images, sounds
+titolo: Codifica di testi, immagini, suoni ¦ Encoding of texts, images, sounds
 sottotitolo: Come un carattere, una fotografia e una canzone diventano file di byte, e perché a volte tornano indietro storpiati ¦ How a character, a photograph and a song become rows of bytes, and why at times they come back mangled
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -91,8 +91,8 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 ::: legge Quanto occupano senza compressione ¦ How much they take without compression
 $$⟦\text{immagine}=m\cdot n\cdot3\ \text{byte}¦\text{image}=m\cdot n\cdot3\ \text{bytes}⟧\qquad⟦\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}¦\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}⟧$$
 :::
-Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4) e di [Scrivere con meno bit](unit:entropia-e-informazione-3).
-@ How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4) and of [Writing with fewer bits](unit:entropia-e-informazione-3).
+Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4) e di [Codifica senza perdite](unit:entropia-e-informazione-3).
+@ How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4) and of [Lossless coding](unit:entropia-e-informazione-3).
 ::: approfondimento Una tovaglietta di carta ¦ A paper placemat
 All'inizio degli anni Novanta Unicode esisteva già, e il modo proposto per scriverlo creava problemi: usava byte che nei sistemi Unix avevano un significato speciale, come lo zero e la barra. Nel settembre del 1992 Ken Thompson e Rob Pike ne discussero a cena in una tavola calda del New Jersey. Thompson disegnò lo schema dei byte su una tovaglietta di carta, e in pochi giorni l'intero loro sistema operativo lo usava. L'idea decisiva è che nei caratteri lunghi ogni byte ha il primo bit acceso: un programma vecchio che cerca una barra o uno spazio è al riparo dal trovarne di falsi in mezzo a un ideogramma. Una convenzione nuova ha avuto successo perché rispettava quelle precedenti.
 @ At the beginning of the Nineties Unicode already existed, and the proposed way of writing it created problems: it used bytes that in Unix systems had a special meaning, such as zero and the slash. In September 1992 Ken Thompson and Rob Pike discussed it over dinner in a New Jersey diner. Thompson drew the scheme of the bytes on a paper placemat, and within a few days their whole operating system was using it. The decisive idea is that in long characters every byte has the first bit on: an old program, looking for a slash or a space, runs no risk of finding a false one inside an ideogram. A new convention succeeded because it respected the previous ones.
@@ -276,9 +276,9 @@ Un'immagine senza compressione viene ridotta alla metà in larghezza e alla met�
 - Immagini e suoni sono misure: la dimensione è quante misure per quanti bit.
 @ Images and sounds are measurements: the size is how many measurements times how many bits.
 :::
-**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [La virgola che si sposta](unit:rappresentazione-dellinformazione-3).
-@ **Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [The point that moves](unit:rappresentazione-dellinformazione-3).
-**Dopo questa lezione**: [Interruttori che decidono](unit:logica-digitale-1), [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
-@ **After this lesson**: [Switches that decide](unit:logica-digitale-1), [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**Prima di questa lezione**: [Numerazione binaria](unit:rappresentazione-dellinformazione-1), [Numeri in virgola mobile](unit:rappresentazione-dellinformazione-3).
+@ **Before this lesson**: [Binary notation](unit:rappresentazione-dellinformazione-1), [Floating-point numbers](unit:rappresentazione-dellinformazione-3).
+**Dopo questa lezione**: [Porte logiche](unit:logica-digitale-1), [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4).
+@ **After this lesson**: [Logic gates](unit:logica-digitale-1), [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4).
 **Per approfondire**: The Unicode Consortium, *The Unicode Standard*, capitolo 2; C. Petzold, *Code*.
 @ **Further reading**: The Unicode Consortium, *The Unicode Standard*, chapter 2; C. Petzold, *Code*.

@@ -1,5 +1,5 @@
 unit: decomposizione-ai-valori-singolari-4
-titolo: Comprimere, consigliare, diffidare ¦ Compressing, recommending, distrusting
+titolo: Compressione, raccomandazione, condizionamento ¦ Compression, recommendation, conditioning
 sottotitolo: Immagini, gusti nascosti e sistemi che ingigantiscono gli errori ¦ Images, hidden tastes and systems that magnify errors
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -324,9 +324,9 @@ In un sistema di raccomandazione il terzo fattore latente ha valori alti per fil
 - Troncare e regolarizzare rinunciano a ciò che i dati non sanno dire.
 @ Truncating and regularising give up what the data cannot tell.
 :::
-**Prima di questa lezione**: [Calcolare la decomposizione, invertire l'impossibile](unit:decomposizione-ai-valori-singolari-3).
-@ **Before this lesson**: [Calculating the decomposition, inverting the impossible](unit:decomposizione-ai-valori-singolari-3).
-**Dopo questa lezione**: [Frecce che girano, sistemi che si uniscono](unit:spazi-complessi-e-prodotto-tensoriale-1).
-@ **After this lesson**: [Arrows that turn, systems that join](unit:spazi-complessi-e-prodotto-tensoriale-1).
+**Prima di questa lezione**: [Calcolo della decomposizione e pseudoinversa](unit:decomposizione-ai-valori-singolari-3).
+@ **Before this lesson**: [Computation of the decomposition and pseudoinverse](unit:decomposizione-ai-valori-singolari-3).
+**Dopo questa lezione**: [Numeri complessi e prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1).
+@ **After this lesson**: [Complex numbers and the tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1).
 **Per approfondire**: Y. Koren, R. Bell e C. Volinsky, «Matrix Factorization Techniques for Recommender Systems», *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.
 @ **Further reading**: Y. Koren, R. Bell and C. Volinsky, “Matrix Factorization Techniques for Recommender Systems”, *Computer*, 2009; P. C. Hansen, *Discrete Inverse Problems*.

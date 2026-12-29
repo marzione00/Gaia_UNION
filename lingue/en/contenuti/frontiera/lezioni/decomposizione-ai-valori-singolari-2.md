@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-2
-titolo: The factorisation of every matrix
+titolo: Factorisation and low-rank approximation
 sottotitolo: Three factors, many layers, and the best approximation with few pieces
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -225,8 +225,8 @@ The singular values of a matrix are $10.2;\;10.1;\;9.9;\;9.8$. What can we say a
 - The smallest singular value measures the distance from the matrices without an inverse.
 :::
 
-**Before this lesson**: [From circle to ellipse](unit:decomposizione-ai-valori-singolari-1).
+**Before this lesson**: [Singular values and vectors](unit:decomposizione-ai-valori-singolari-1).
 
-**After this lesson**: [Calculating the decomposition, inverting the impossible](unit:decomposizione-ai-valori-singolari-3).
+**After this lesson**: [Computation of the decomposition and pseudoinverse](unit:decomposizione-ai-valori-singolari-3).
 
 **Further reading**: G. W. Stewart, “On the Early History of the Singular Value Decomposition”, *SIAM Review*, 1993; C. Eckart and G. Young, “The Approximation of One Matrix by Another of Lower Rank”, *Psychometrika*, 1936.

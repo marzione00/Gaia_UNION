@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-3
-titolo: Circuits that remember
+titolo: Synchronous memories and the clock signal
 sottotitolo: A wire that goes back holds a bit, and a clock decides when it may change
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ The speed of an adder that is **not** on the longest path is doubled. By how muc
 - A register is a group of flip-flops with the same clock.
 :::
 
-**Before this lesson**: [From tables to circuits](unit:logica-digitale-2).
+**Before this lesson**: [Truth tables and circuit synthesis](unit:logica-digitale-2).
 
-**After this lesson**: [Building a machine](unit:logica-digitale-4).
+**After this lesson**: [Finite-state machines](unit:logica-digitale-4).
 
 **Further reading**: D. Harris and S. Harris, *Digital Design and Computer Architecture*, chapter 3.

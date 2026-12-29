@@ -224,8 +224,8 @@ Un bersaglio si colpisce con probabilità $0{,}2$ a ogni tiro, indipendentemente
 - La formula della probabilità totale divide un problema in casi e li pesa.
 :::
 
-**Prima di questa lezione**: [Quanto vale un indizio](unit:probabilita-e-teorema-di-bayes-1).
+**Prima di questa lezione**: [Probabilità condizionata e teorema di Bayes](unit:probabilita-e-teorema-di-bayes-1).
 
-**Dopo questa lezione**: [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+**Dopo questa lezione**: [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
 
 **Per approfondire**: P. Baldi, *Calcolo delle probabilità*, il primo capitolo; G. Grimmett e D. Stirzaker, *Probability and Random Processes*, il capitolo iniziale.

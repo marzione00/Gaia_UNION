@@ -1,5 +1,5 @@
 unit: alberi-ed-ensemble-2
-titolo: Quanto vale una domanda ¦ What a question is worth
+titolo: Criteri di suddivisione ¦ Splitting criteria
 sottotitolo: Misurare il disordine, e scegliere il taglio che lo riduce di più ¦ Measuring disorder, and choosing the cut that reduces it most
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -304,9 +304,9 @@ La prima domanda dell'albero è il sesso. Che cosa si può concludere?
 :::
 **Dati**: R. J. Dawson, «The “Unusual Episode” Data Revisited», *Journal of Statistics Education*, 1995.
 @ **Data**: R. J. Dawson, “The ‘Unusual Episode' Data Revisited”, *Journal of Statistics Education*, 1995.
-**Prima di questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Quante domande servono](unit:entropia-e-informazione-1).
-@ **Before this lesson**: [Twenty questions to the data](unit:alberi-ed-ensemble-1); [How many questions are needed](unit:entropia-e-informazione-1).
-**Dopo questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3).
-@ **After this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3).
+**Prima di questa lezione**: [Alberi di decisione](unit:alberi-ed-ensemble-1); [Sorpresa ed entropia](unit:entropia-e-informazione-1).
+@ **Before this lesson**: [Decision trees](unit:alberi-ed-ensemble-1); [Surprise and entropy](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3).
+@ **After this lesson**: [Random forests](unit:alberi-ed-ensemble-3).
 **Per approfondire**: J. R. Quinlan, «Induction of Decision Trees», *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 9.
 @ **Further reading**: J. R. Quinlan, “Induction of Decision Trees”, *Machine Learning*, 1986; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 9.

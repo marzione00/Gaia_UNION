@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-4
-titolo: Texts, images, sounds
+titolo: Encoding of texts, images, sounds
 sottotitolo: How a character, a photograph and a song become rows of bytes, and why at times they come back mangled
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -83,7 +83,7 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 $$\text{image}=m\cdot n\cdot3\ \text{bytes}\qquad\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}$$
 :::
 
-How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4) and of [Writing with fewer bits](unit:entropia-e-informazione-3).
+How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4) and of [Lossless coding](unit:entropia-e-informazione-3).
 
 ::: approfondimento A paper placemat
 At the beginning of the Nineties Unicode already existed, and the proposed way of writing it created problems: it used bytes that in Unix systems had a special meaning, such as zero and the slash. In September 1992 Ken Thompson and Rob Pike discussed it over dinner in a New Jersey diner. Thompson drew the scheme of the bytes on a paper placemat, and within a few days their whole operating system was using it. The decisive idea is that in long characters every byte has the first bit on: an old program, looking for a slash or a space, runs no risk of finding a false one inside an ideogram. A new convention succeeded because it respected the previous ones.
@@ -244,8 +244,8 @@ An uncompressed image is reduced to half its width and half its height. How do t
 - Images and sounds are measurements: the size is how many measurements times how many bits.
 :::
 
-**Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [The point that moves](unit:rappresentazione-dellinformazione-3).
+**Before this lesson**: [Binary notation](unit:rappresentazione-dellinformazione-1), [Floating-point numbers](unit:rappresentazione-dellinformazione-3).
 
-**After this lesson**: [Switches that decide](unit:logica-digitale-1), [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4).
+**After this lesson**: [Logic gates](unit:logica-digitale-1), [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4).
 
 **Further reading**: The Unicode Consortium, *The Unicode Standard*, chapter 2; C. Petzold, *Code*.

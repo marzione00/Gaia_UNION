@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-3
-titolo: From noise to shape
+titolo: Diffusion models
 sottotitolo: Learning to clean a little, and doing it many times
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ You use the version without added chance and start twice from the same noise. Wh
 - A perfect estimator copies the examples; new images come from a regular imprecision.
 :::
 
-**Before this lesson**: [Learning a distribution](unit:modelli-generativi-2); [Attention](unit:transformer-2).
+**Before this lesson**: [Learning of a distribution](unit:modelli-generativi-2); [The attention mechanism](unit:transformer-2).
 
-**After this lesson**: [Images, texts, fingerprints](unit:modelli-generativi-4).
+**After this lesson**: [Guided generation and text fingerprints](unit:modelli-generativi-4).
 
 **Further reading**: J. Ho, A. Jain, P. Abbeel, “Denoising Diffusion Probabilistic Models”, 2020; J. Song, C. Meng, S. Ermon, “Denoising Diffusion Implicit Models”, 2020; S. Prince, *Understanding Deep Learning*, chapter 18.

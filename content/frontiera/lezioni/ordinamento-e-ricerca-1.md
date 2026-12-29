@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-1
-titolo: Mettere in ordine
+titolo: Ordinamenti elementari e inversioni
 sottotitolo: Due metodi che tutti conoscono, e il numero che misura quanto un elenco è disordinato
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ Perché un metodo che scambia soltanto elementi vicini è lento su dati a caso?
 - Per andare più veloci bisogna spostare lontano.
 :::
 
-**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2), [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
+**Prima di questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2), [Disposizioni, combinazioni, coefficienti](unit:combinatoria-2).
 
-**Dopo questa lezione**: [Il minimo dei confronti](unit:ordinamento-e-ricerca-2). L'ordinamento per fusione è in [Progettare con la ricorsione](unit:ricorsione-3).
+**Dopo questa lezione**: [Limite inferiore dei confronti](unit:ordinamento-e-ricerca-2). L'ordinamento per fusione è in [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
 
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, le prime sezioni sull'ordinamento; S. de Gouw e altri, *OpenJDK's java.utils.Collection.sort() Is Broken*, 2015.

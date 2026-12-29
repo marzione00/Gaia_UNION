@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-3
-titolo: Strati su strati
+titolo: Architetture convoluzionali
 sottotitolo: Vedere lontano mettendo in fila sguardi brevi
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ A che cosa serve un filtro $1\times1$?
 - Le mappe si restringono e si moltiplicano: meno «dove», più «che cosa».
 :::
 
-**Prima di questa lezione**: [Pesi condivisi](unit:reti-convoluzionali-2).
+**Prima di questa lezione**: [Condivisione dei pesi](unit:reti-convoluzionali-2).
 
-**Dopo questa lezione**: [Vedere per capire](unit:reti-convoluzionali-4).
+**Dopo questa lezione**: [Interpretazione delle mappe e trasferimento](unit:reti-convoluzionali-4).
 
 **Per approfondire**: Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, «Gradient-based learning applied to document recognition», *Proceedings of the IEEE*, 1998; K. Simonyan, A. Zisserman, «Very Deep Convolutional Networks for Large-Scale Image Recognition», 2014; W. Luo e altri, «Understanding the Effective Receptive Field», 2016.

@@ -1,6 +1,6 @@
 ---
 unit: variabili-congiunte-4
-titolo: Correlation, cause, confusion
+titolo: Correlation, causation, confounding
 sottotitolo: How two numbers can go together for the wrong reason
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ A noisy instrument measures $X$. Compared with the true correlation, on average 
 - Correlation is a clue to be interpreted with an idea of how the data came about.
 :::
 
-**Before this lesson**: [Adding, predicting, conditioning](unit:variabili-congiunte-3).
+**Before this lesson**: [Sums, prediction, conditional mean](unit:variabili-congiunte-3).
 
-**After this lesson**: [The mean that settles](unit:teoremi-limite-1).
+**After this lesson**: [Stability of the sample mean](unit:teoremi-limite-1).
 
 **Further reading**: J. Pearl and D. Mackenzie, *The Book of Why*; C. R. Charig and others, “Comparison of treatment of renal calculi”, *British Medical Journal*, 1986, the source of the data on kidney stones.

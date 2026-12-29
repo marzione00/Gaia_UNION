@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-4
-titolo: Many tests, many traps
+titolo: Multiple comparisons
 sottotitolo: Why so many published discoveries vanish, and how to defend ourselves
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -249,8 +249,8 @@ A colleague says: “At $60$ observations $p$ was $0.08$, I added $20$ and it be
 - Analyses, thresholds and the moment to stop are decided before looking.
 :::
 
-**Before this lesson**: [Which test for which data](unit:test-di-ipotesi-3); [What a clue is worth](unit:probabilita-e-teorema-di-bayes-1).
+**Before this lesson**: [Choice of the test](unit:test-di-ipotesi-3); [Conditional probability and Bayes' theorem](unit:probabilita-e-teorema-di-bayes-1).
 
-**After this lesson**: [A line with its doubt](unit:regressione-1).
+**After this lesson**: [Simple linear regression](unit:regressione-1).
 
 **Further reading**: Y. Benjamini and Y. Hochberg, “Controlling the False Discovery Rate”, *Journal of the Royal Statistical Society B*, 1995; J. P. A. Ioannidis, “Why Most Published Research Findings Are False”, *PLoS Medicine*, 2005.

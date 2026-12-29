@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-4
-titolo: Misure, guasti, code
+titolo: Misure, affidabilità, code
 sottotitolo: Perché l'autobus sembra sempre in ritardo e una catena si rompe prima dei suoi anelli
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Uno strumento ha deviazione standard $3$. Con la media di nove misure indipenden
 - Le misure si combinano con pesi inversi alle varianze.
 :::
 
-**Prima di questa lezione**: [Trasformare e generare](unit:variabili-continue-3).
+**Prima di questa lezione**: [Trasformazione e generazione di variabili](unit:variabili-continue-3).
 
-**Dopo questa lezione**: [Due numeri insieme](unit:variabili-congiunte-1).
+**Dopo questa lezione**: [Leggi congiunte e condizionate](unit:variabili-congiunte-1).
 
 **Per approfondire**: A. B. Downey, *Probably Overthinking It*, sul paradosso dell'ispezione; J. R. Taylor, *Introduzione all'analisi degli errori*, sulle medie pesate.

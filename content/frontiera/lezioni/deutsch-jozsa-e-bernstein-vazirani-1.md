@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-1
-titolo: Una sola domanda
-sottotitolo: L'algoritmo di Deutsch: sapere se due risposte sono uguali senza conoscerle
+titolo: Algoritmo di Deutsch
+sottotitolo: Sapere se due risposte sono uguali senza conoscerle
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -261,8 +261,8 @@ Perché si contano le domande alla scatola invece delle porte?
 - Il costo si misura in domande, perché così si possono dimostrare i limiti.
 :::
 
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); [Parallelismo quantistico](unit:porte-a-piu-qubit-4).
 
-**Dopo questa lezione**: [Costante o divisa a metà](unit:deutsch-jozsa-e-bernstein-vazirani-2).
+**Dopo questa lezione**: [Algoritmo di Deutsch-Jozsa](unit:deutsch-jozsa-e-bernstein-vazirani-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezione 2.2; D. Deutsch, «Quantum theory, the Church-Turing principle and the universal quantum computer», 1985; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998.

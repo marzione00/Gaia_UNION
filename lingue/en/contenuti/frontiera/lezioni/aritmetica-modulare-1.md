@@ -1,6 +1,6 @@
 ---
 unit: aritmetica-modulare-1
-titolo: Clock arithmetic
+titolo: Arithmetic of residue classes
 sottotitolo: Counting in circles: adding and multiplying while watching only the remainder
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi

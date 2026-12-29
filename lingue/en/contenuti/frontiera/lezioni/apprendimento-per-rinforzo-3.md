@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-3
-titolo: Trial and error
+titolo: Q-learning and SARSA
 sottotitolo: Learning the right moves without knowing the rules
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ An agent with Q-learning has learned the shortest road, and its takings during l
 - With many states the table becomes a network, and the maximum of noisy estimates makes us too optimistic.
 :::
 
-**Before this lesson**: [The value of a state](unit:apprendimento-per-rinforzo-2).
+**Before this lesson**: [The value function and Bellman's equation](unit:apprendimento-per-rinforzo-2).
 
-**After this lesson**: [From games to robots](unit:apprendimento-per-rinforzo-4).
+**After this lesson**: [Policy gradient and learned rewards](unit:apprendimento-per-rinforzo-4).
 
 **Further reading**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, chapter 6; C. Watkins, P. Dayan, “Q-learning”, 1992; V. Mnih and others, “Human-level control through deep reinforcement learning”, 2015.

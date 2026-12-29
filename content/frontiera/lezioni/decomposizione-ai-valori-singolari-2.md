@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-2
-titolo: La fattorizzazione di ogni matrice
+titolo: Fattorizzazione e approssimazione di rango ridotto
 sottotitolo: Tre fattori, molti strati, e la migliore approssimazione con pochi pezzi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -225,8 +225,8 @@ I valori singolari di una matrice sono $10{,}2;\;10{,}1;\;9{,}9;\;9{,}8$. Che co
 - Il più piccolo valore singolare misura la distanza dalle matrici senza inversa.
 :::
 
-**Prima di questa lezione**: [Dal cerchio all'ellisse](unit:decomposizione-ai-valori-singolari-1).
+**Prima di questa lezione**: [Valori e vettori singolari](unit:decomposizione-ai-valori-singolari-1).
 
-**Dopo questa lezione**: [Calcolare la decomposizione, invertire l'impossibile](unit:decomposizione-ai-valori-singolari-3).
+**Dopo questa lezione**: [Calcolo della decomposizione e pseudoinversa](unit:decomposizione-ai-valori-singolari-3).
 
 **Per approfondire**: G. W. Stewart, «On the Early History of the Singular Value Decomposition», *SIAM Review*, 1993; C. Eckart e G. Young, «The Approximation of One Matrix by Another of Lower Rank», *Psychometrika*, 1936.

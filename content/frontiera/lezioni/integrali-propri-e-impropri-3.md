@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-3
-titolo: Trovare una primitiva
+titolo: Ricerca delle primitive
 sottotitolo: Leggere al contrario le regole di derivazione, e sapere quando fermarsi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ Serve $\int_0^1\cos(x^2)\,dx$. Che cosa conviene fare?
 - Una primitiva si verifica derivandola; se manca, il calcolo numerico basta.
 :::
 
-**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
+**Prima di questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
 
-**Dopo questa lezione**: [Aree senza fine](unit:integrali-propri-e-impropri-4).
+**Dopo questa lezione**: [Integrali impropri](unit:integrali-propri-e-impropri-4).
 
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sul calcolo integrale; P. J. Nahin, *Inside Interesting Integrals*.

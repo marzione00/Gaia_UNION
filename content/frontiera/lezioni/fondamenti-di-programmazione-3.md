@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-3
-titolo: Spezzare un problema
+titolo: Funzioni e scomposizione dei problemi
 sottotitolo: Funzioni con un compito solo, nomi che indicano oggetti, e una caccia agli errori che si dimezza a ogni passo
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Quale descrizione indica un pezzo tagliato bene?
 - Un errore si cerca dimezzando fra un punto giusto e uno sbagliato.
 :::
 
-**Prima di questa lezione**: [Che cosa promette un programma](unit:fondamenti-di-programmazione-2). Sotto il cofano, una chiamata è spiegata in [Chiamare una funzione](unit:istruzioni-e-assembly-3).
+**Prima di questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Sotto il cofano, una chiamata è spiegata in [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
 
-**Dopo questa lezione**: [Programmi che leggono il mondo](unit:fondamenti-di-programmazione-4), [Una funzione che chiama sé stessa](unit:ricorsione-1).
+**Dopo questa lezione**: [Interpretazione e convalida dei dati](unit:fondamenti-di-programmazione-4), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
 
 **Per approfondire**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; H. Abelson e G. J. Sussman, *Structure and Interpretation of Computer Programs*, primo capitolo.

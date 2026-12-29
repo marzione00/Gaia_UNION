@@ -245,8 +245,8 @@ A sequence of continuous functions converges at every point to a function with a
 - On smaller discs the convergence is uniform, and this authorises derivatives and integrals term by term.
 :::
 
-**Before this lesson**: [Functions made of powers](unit:serie-di-potenze-e-di-fourier-1).
+**Before this lesson**: [Power series](unit:serie-di-potenze-e-di-fourier-1).
 
-**After this lesson**: [Taking a wave apart](unit:serie-di-potenze-e-di-fourier-3).
+**After this lesson**: [Fourier series](unit:serie-di-potenze-e-di-fourier-3).
 
 **Further reading**: T. Needham, *Visual Complex Analysis*, chapter 2; M. Spivak, *Calculus*, chapter 24.

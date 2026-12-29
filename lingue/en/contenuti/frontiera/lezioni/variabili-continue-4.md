@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-4
-titolo: Measurements, failures, queues
+titolo: Measurements, reliability, queues
 sottotitolo: Why the bus always seems late and a chain breaks before its links
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ An instrument has standard deviation $3$. With the mean of nine independent meas
 - Measurements are combined with weights inverse to the variances.
 :::
 
-**Before this lesson**: [Transforming and generating](unit:variabili-continue-3).
+**Before this lesson**: [Transformation and generation of variables](unit:variabili-continue-3).
 
-**After this lesson**: [Two numbers together](unit:variabili-congiunte-1).
+**After this lesson**: [Joint and conditional distributions](unit:variabili-congiunte-1).
 
 **Further reading**: A. B. Downey, *Probably Overthinking It*, on the inspection paradox; J. R. Taylor, *An Introduction to Error Analysis*, on weighted means.

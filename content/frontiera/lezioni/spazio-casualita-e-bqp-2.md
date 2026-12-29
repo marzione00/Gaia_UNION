@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-2
-titolo: Tirare una moneta
+titolo: Algoritmi probabilistici e classe BPP
 sottotitolo: Un algoritmo che ogni tanto sbaglia, e che conviene lo stesso: basta chiedergli la stessa cosa due volte
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Nella definizione si sostituisce $\tfrac23$ con $0{,}51$. Che cosa succede alla 
 - Si pensa che $P=BPP$, e nessuno lo ha dimostrato.
 :::
 
-**Prima di questa lezione**: [Contare le caselle](unit:spazio-casualita-e-bqp-1), [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Prima di questa lezione**: [Complessità in spazio](unit:spazio-casualita-e-bqp-1), [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
-**Dopo questa lezione**: [La mappa delle classi](unit:spazio-casualita-e-bqp-3).
+**Dopo questa lezione**: [Gerarchia delle classi di complessità](unit:spazio-casualita-e-bqp-3).
 
 **Per approfondire**: M. Mitzenmacher, E. Upfal, *Probability and Computing*, 2017; M. O. Rabin, *Probabilistic Algorithm for Testing Primality*, 1980.

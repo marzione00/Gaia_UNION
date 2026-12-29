@@ -45,14 +45,14 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.19.0
+## Risultati della 3.20.0
 
-Eseguiti il 28 dicembre 2026 con Node.js 22, prima della richiesta di unione.
+Eseguiti fra il 28 e il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
 | `npm run lint` | 936 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1408 test |
+| `npm test` | 1409 test |
 | `npm run check` | 6130 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
 | `npm run test:http` | 6996 indirizzi su 10338 file |
@@ -62,9 +62,9 @@ Eseguiti il 28 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parte `giri`, tutti i laboratori | 3752 verifiche |
 | … frontiera, parti `sito` e `ammasso` | 48 verifiche |
-| … frontiera, parte `lezioni`, le tre stazioni su rumore e hardware | 41 verifiche |
+| … frontiera, parte `lezioni`, tutte le 380 lezioni nelle due lingue | 1157 verifiche |
+| … frontiera, parte `giri`, tutti i laboratori, nella prova di GitHub | passata |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
 
-Il libro è quello della 3.18.0, già provato per intero. Nelle lezioni degli altri settori sono cambiati nove collegamenti, tre legende e due numeri dell'edizione inglese.
+Il libro e il codice dei laboratori sono quelli della 3.19.0, già provati per intero.

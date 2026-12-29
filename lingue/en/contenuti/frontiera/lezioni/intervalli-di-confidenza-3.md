@@ -242,8 +242,8 @@ With eight data and $B=1000$ the resampled standard error is $3.1$. With $B=1\,0
 - Resampling from the sample measures the error of almost any statistic; the information stays that of the data.
 :::
 
-**Before this lesson**: [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**Before this lesson**: [Student's t distribution](unit:intervalli-di-confidenza-2).
 
-**After this lesson**: [Reading a margin of error](unit:intervalli-di-confidenza-4).
+**After this lesson**: [Interpretation of the margin of error](unit:intervalli-di-confidenza-4).
 
 **Further reading**: B. Efron, “Bootstrap Methods: Another Look at the Jackknife”, *The Annals of Statistics*, 1979; L. D. Brown, T. T. Cai and A. DasGupta, “Interval Estimation for a Binomial Proportion”, *Statistical Science*, 2001.

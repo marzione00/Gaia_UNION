@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-2
-titolo: The memory of a series
+titolo: Autocorrelation and autoregressive models
 sottotitolo: How much today resembles yesterday, and why a hundred data may be worth ten
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ The correlogram of a monthly series has a peak of $0.7$ at lag $12$ and values c
 - Before looking at the memory we remove trend and season.
 :::
 
-**Before this lesson**: [Data in a row](unit:serie-temporali-1).
+**Before this lesson**: [Decomposition of a series](unit:serie-temporali-1).
 
-**After this lesson**: [Predicting the next value](unit:serie-temporali-3).
+**After this lesson**: [Forecasting and exponential smoothing](unit:serie-temporali-3).
 
 **Further reading**: G. U. Yule, “On a Method of Investigating Periodicities in Disturbed Series”, *Philosophical Transactions of the Royal Society A*, 1927; C. Chatfield, *The Analysis of Time Series*, chapters 2 to 4.

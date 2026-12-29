@@ -1,6 +1,6 @@
 ---
 unit: intervalli-di-confidenza-4
-titolo: Reading a margin of error
+titolo: Interpretation of the margin of error
 sottotitolo: Polls, overlapping bars and many studies on the same question
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ Eight studies give $Q=41$ with seven degrees of freedom. What is best to do?
 - Several studies are joined by weighting with the inverse of the variance, after looking at how much they contradict one another.
 :::
 
-**Before this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3); [Simulating, surveying, distrusting](unit:teoremi-limite-4).
+**Before this lesson**: [Proportions, differences, resampling](unit:intervalli-di-confidenza-3); [The Monte Carlo method and sample bias](unit:teoremi-limite-4).
 
-**After this lesson**: [How strange it is](unit:test-di-ipotesi-1).
+**After this lesson**: [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
 
 **Further reading**: W. J. Youden, “Enduring Values”, *Technometrics*, 1972; G. Cumming, *Understanding the New Statistics*, chapters 2 and 6.

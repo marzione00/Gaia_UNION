@@ -1,6 +1,6 @@
 ---
 unit: classificazione-4
-titolo: Dieci classi, scritte a mano
+titolo: Classificazione a più classi
 sottotitolo: Dai punteggi a dieci probabilità, e quanto crederci
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -273,8 +273,8 @@ Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di l
 
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 
-**Prima di questa lezione**: [Dalla retta alla probabilità](unit:classificazione-2); [Dati che tradiscono](unit:impostazione-e-validazione-4).
+**Prima di questa lezione**: [Regressione logistica](unit:classificazione-2); [Fuga di informazione e cambi di distribuzione](unit:impostazione-e-validazione-4).
 
-**Dopo questa lezione**: [Venti domande ai dati](unit:alberi-ed-ensemble-1); [Gli assi di una nuvola](unit:analisi-delle-componenti-principali-2).
+**Dopo questa lezione**: [Alberi di decisione](unit:alberi-ed-ensemble-1); [Componenti principali e autovettori](unit:analisi-delle-componenti-principali-2).
 
 **Per approfondire**: T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 4; C. Guo e altri, «On Calibration of Modern Neural Networks», *ICML*, 2017.

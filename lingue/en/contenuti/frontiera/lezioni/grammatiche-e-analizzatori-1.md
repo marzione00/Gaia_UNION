@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-1
-titolo: Rules that generate sentences
+titolo: Context-free grammars
 sottotitolo: A few lines are enough to describe infinitely many nested words, the ones a finite automaton lets slip
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Which of these checks requires a grammar, because a finite automaton fails?
 - Regular languages are a special case; $a^nb^n$ and parentheses lie outside those and inside these.
 :::
 
-**Before this lesson**: [Designing and knowing the limits](unit:automi-3), [Recursion and induction](unit:ricorsione-2).
+**Before this lesson**: [Regular expressions and the limits of automata](unit:automi-3), [Recursion and induction](unit:ricorsione-2).
 
-**After this lesson**: [Two trees, two meanings](unit:grammatiche-e-analizzatori-2).
+**After this lesson**: [Ambiguity of grammars](unit:grammatiche-e-analizzatori-2).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, chapter 2; N. Chomsky, *Three Models for the Description of Language*, 1956.

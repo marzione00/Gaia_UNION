@@ -1,7 +1,7 @@
 ---
 unit: derivate-e-studio-di-funzione-4
-titolo: Choosing the best
-sottotitolo: Optimisation problems, errors that propagate, and two methods by which a program uses the derivative to search
+titolo: Optimisation problems and error propagation
+sottotitolo: Search for the best value, inexact measurements, and two methods by which a program uses the derivative to search
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -241,8 +241,8 @@ Gradient descent with small steps stops at a point. That point is certainly:
 - Newton doubles the digits, and wants a good start. Descent wants the right step.
 :::
 
-**Before this lesson**: [Studying a function](unit:derivate-e-studio-di-funzione-3).
+**Before this lesson**: [Analysis of a function](unit:derivate-e-studio-di-funzione-3).
 
-**After this lesson**: [Copying a function with a polynomial](unit:formula-di-taylor-1).
+**After this lesson**: [The Taylor polynomial](unit:formula-di-taylor-1).
 
 **Further reading**: S. Boyd and L. Vandenberghe, *Convex Optimization*, chapters 1 and 9; A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, chapter 6.

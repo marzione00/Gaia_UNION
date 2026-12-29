@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-1
-titolo: Imparare dalle conseguenze
+titolo: Esplorazione e sfruttamento
 sottotitolo: Provare, vincere, perdere, e decidere quando smettere di provare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Una leva è stata tirata due volte senza premi, e da allora mai più. La sua med
 - Le strategie migliori provano ciò che è ancora incerto, sempre più di rado.
 :::
 
-**Prima di questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1).
+**Prima di questa lezione**: [Algoritmi golosi](unit:progettazione-di-algoritmi-1).
 
-**Dopo questa lezione**: [Il valore di uno stato](unit:apprendimento-per-rinforzo-2).
+**Dopo questa lezione**: [Funzione valore ed equazione di Bellman](unit:apprendimento-per-rinforzo-2).
 
 **Per approfondire**: R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 1 e 2; T. Lattimore, C. Szepesvári, *Bandit Algorithms*; P. Auer, N. Cesa-Bianchi, P. Fischer, «Finite-time Analysis of the Multiarmed Bandit Problem», 2002.

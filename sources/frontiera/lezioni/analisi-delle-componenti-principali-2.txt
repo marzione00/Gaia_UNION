@@ -1,5 +1,5 @@
 unit: analisi-delle-componenti-principali-2
-titolo: Gli assi di una nuvola ¦ The axes of a cloud
+titolo: Componenti principali e autovettori ¦ Principal components and eigenvectors
 sottotitolo: Sessantaquattro quadretti, venti numeri: ricostruire con poche dosi ¦ Sixty-four squares, twenty numbers: rebuilding with few doses
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -81,8 +81,8 @@ Fra tutti i modi di scrivere gli esempi con $q$ figure e $q$ dosi, i primi $q$ a
 = | $40$ | $⟦99{,}0¦99.0⟧\%$ | $⟦0{,}2¦0.2⟧$ | $⟦0{,}3¦0.3⟧$ |
 Le figure trovate su trecento cifre ricostruiscono quasi altrettanto bene duecento cifre mai viste. Sono figure delle cifre in generale.
 @ The pictures found on three hundred digits rebuild almost equally well two hundred digits never seen. They are pictures of digits in general.
-**Come si calcolano.** La decomposizione ai valori singolari $X=U\Sigma V^{\mathsf T}$, che ha una [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2), dà ogni cosa in un colpo: le colonne di $V$ sono gli assi, $U\Sigma$ i punteggi, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. È anche il modo più preciso, perché evita di elevare al quadrato i dati. Se servono poche componenti di una tabella enorme si usa il **metodo delle potenze**: si parte da un vettore qualunque e lo si moltiplica per $S$ molte volte, riportandolo a lunghezza uno.
-@ **How they are calculated.** The singular value decomposition $X=U\Sigma V^{\mathsf T}$, which has a [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2), gives everything at one stroke: the columns of $V$ are the axes, $U\Sigma$ the scores, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. It is also the most precise way, because it avoids squaring the data. If we need a few components of an enormous table we use the **power method**: we start from any vector and multiply it by $S$ many times, bringing it back to length one.
+**Come si calcolano.** La decomposizione ai valori singolari $X=U\Sigma V^{\mathsf T}$, che ha una [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2), dà ogni cosa in un colpo: le colonne di $V$ sono gli assi, $U\Sigma$ i punteggi, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. È anche il modo più preciso, perché evita di elevare al quadrato i dati. Se servono poche componenti di una tabella enorme si usa il **metodo delle potenze**: si parte da un vettore qualunque e lo si moltiplica per $S$ molte volte, riportandolo a lunghezza uno.
+@ **How they are calculated.** The singular value decomposition $X=U\Sigma V^{\mathsf T}$, which has a [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2), gives everything at one stroke: the columns of $V$ are the axes, $U\Sigma$ the scores, $\lambda_k=\tfrac{\sigma_k^2}{n-1}$. It is also the most precise way, because it avoids squaring the data. If we need a few components of an enormous table we use the **power method**: we start from any vector and multiply it by $S$ many times, bringing it back to length one.
 **Quante al massimo.** Le componenti con varianza sono al più $\min(p,\,n-1)$. Per le cifre sette autovalori sono nulli: ci sono quadretti sempre bianchi.
 @ **How many at most.** The components with variance are at most $\min(p,\,n-1)$. For the digits seven eigenvalues are zero: there are squares that are always white.
 ::: approfondimento Facce fatte di facce ¦ Faces made of faces
@@ -285,9 +285,9 @@ Venti dosi tengono il $90\%$ della varianza delle cifre. Che cosa rivela sui ses
 :::
 **Dati**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, licenza CC BY 4.0.
 @ **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
-**Prima di questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1); [Trovare gli assi](unit:teorema-spettrale-e-forme-quadratiche-3).
-@ **Before this lesson**: [The longest shadow](unit:analisi-delle-componenti-principali-1); [Finding the axes](unit:teorema-spettrale-e-forme-quadratiche-3).
-**Dopo questa lezione**: [Quante componenti tenere](unit:analisi-delle-componenti-principali-3).
-@ **After this lesson**: [How many components to keep](unit:analisi-delle-componenti-principali-3).
+**Prima di questa lezione**: [Direzione di massima varianza](unit:analisi-delle-componenti-principali-1); [Assi principali, inerzia, criterio di Sylvester](unit:teorema-spettrale-e-forme-quadratiche-3).
+@ **Before this lesson**: [Direction of maximum variance](unit:analisi-delle-componenti-principali-1); [Principal axes, inertia, Sylvester's criterion](unit:teorema-spettrale-e-forme-quadratiche-3).
+**Dopo questa lezione**: [Scelta del numero di componenti](unit:analisi-delle-componenti-principali-3).
+@ **After this lesson**: [Choice of the number of components](unit:analisi-delle-componenti-principali-3).
 **Per approfondire**: M. Turk, A. Pentland, «Eigenfaces for Recognition», *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, capitolo 14.
 @ **Further reading**: M. Turk, A. Pentland, “Eigenfaces for Recognition”, *Journal of Cognitive Neuroscience*, 1991; T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, chapter 14.

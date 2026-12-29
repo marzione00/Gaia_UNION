@@ -1,6 +1,6 @@
 ---
 unit: programmazione-in-qiskit-e-q-3
-titolo: How many times to run it
+titolo: Number of shots and uncertainty
 sottotitolo: From readings to probabilities, with their uncertainty, and what happens to the circuit before it starts
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -94,7 +94,7 @@ Care is needed when the comparisons are many: looking at a hundred different out
 
 **When little is enough.** Many algorithms look for an answer that can be **checked**, such as a divisor of a number. There counting is useless: one repeats until an answer passes the check. If every run succeeds with probability $p$, after $k$ attempts one has always failed with probability $(1-p)^k$, which falls quickly.
 
-**Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [The same with fewer gates](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
+**Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [Circuit optimisation and routing](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
 
 ::: approfondimento Counting in a quantum way
 The law $\tfrac1{\sqrt N}$ holds when every run is separate from the others. If instead the circuit is repeated $N$ times **before** measuring, the amplitudes accumulate, and the error can fall as $\tfrac1N$. It is amplitude estimation, a close relative of Grover's search, which will be met among the algorithms. The price is a circuit $N$ times longer, and so more exposed to faults.
@@ -288,8 +288,8 @@ An algorithm returns a factor of a number with probability $\tfrac13$ at each ru
 - Before running the circuit is translated: the number of two-qubit gates after the translation is the one that counts.
 :::
 
-**Before this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2); for uncertainties, [Reading a margin of error](unit:intervalli-di-confidenza-4).
+**Before this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2); for uncertainties, [Interpretation of the margin of error](unit:intervalli-di-confidenza-4).
 
-**After this lesson**: [A whole experiment](unit:programmazione-in-qiskit-e-q-4).
+**After this lesson**: [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, chapter 1; the Qiskit documentation, *Transpiler stages*.

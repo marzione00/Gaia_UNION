@@ -1,6 +1,6 @@
 ---
 unit: istruzioni-e-assembly-3
-titolo: Chiamare una funzione
+titolo: Pila e convenzioni di chiamata
 sottotitolo: La pila ricorda dove tornare, e un accordo dice a chi appartengono i registri
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -246,8 +246,8 @@ Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne
 - Una chiamata in fondo alla funzione può diventare un salto.
 :::
 
-**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2), [Una funzione che chiama sé stessa](unit:ricorsione-1).
+**Prima di questa lezione**: [Memoria, confronti, cicli](unit:istruzioni-e-assembly-2), [Definizione ricorsiva di una funzione](unit:ricorsione-1).
 
-**Dopo questa lezione**: [Leggere il lavoro di un compilatore](unit:istruzioni-e-assembly-4).
+**Dopo questa lezione**: [Analisi del codice compilato](unit:istruzioni-e-assembly-4).
 
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3.

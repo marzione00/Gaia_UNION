@@ -1,6 +1,6 @@
 ---
 unit: trasformata-di-fourier-quantistica-2
-titolo: The matrix of the roots
+titolo: Matrix and product form
 sottotitolo: A table of phases with a surprise: each of its columns is made of independent qubits
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ To $\mathrm{QFT}\ket5$, on four qubits, you apply the QFT again instead of the i
 - The inverse turns the hands the other way; two transforms give $x\to-x$.
 :::
 
-**Before this lesson**: [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1); [The sphere of states](unit:qubit-2).
+**Before this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1); [The Bloch sphere](unit:qubit-2).
 
-**After this lesson**: [Building it with few gates](unit:trasformata-di-fourier-quantistica-3).
+**After this lesson**: [Circuit implementation](unit:trasformata-di-fourier-quantistica-3).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, “Quantum algorithms revisited”, 1998.

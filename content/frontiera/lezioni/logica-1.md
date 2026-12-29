@@ -1,6 +1,6 @@
 ---
 unit: logica-1
-titolo: Che cosa segue da che cosa
+titolo: Proposizioni condizionali e conseguenza logica
 sottotitolo: Quattro carte da voltare, e la differenza fra una frase vera e un ragionamento valido
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi

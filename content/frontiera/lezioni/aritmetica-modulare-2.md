@@ -258,8 +258,8 @@ Da $5x\equiv5y\pmod{12}$ si può concludere $x\equiv y\pmod{12}$?
 - $ax\equiv b\pmod n$ ha $d$ soluzioni se $d=\operatorname{MCD}(a,n)$ divide $b$, altrimenti nessuna.
 :::
 
-**Prima di questa lezione**: [L'aritmetica dell'orologio](unit:aritmetica-modulare-1); per l'algoritmo come programma, [Ricorsione e induzione](unit:ricorsione-2).
+**Prima di questa lezione**: [Aritmetica delle classi di resto](unit:aritmetica-modulare-1); per l'algoritmo come programma, [Ricorsione e induzione](unit:ricorsione-2).
 
-**Dopo questa lezione**: [Calcolare con numeri enormi](unit:aritmetica-modulare-3).
+**Dopo questa lezione**: [Potenze modulari e teorema cinese dei resti](unit:aritmetica-modulare-3).
 
 **Per approfondire**: H. Davenport, *Aritmetica superiore*, i capitoli 1 e 2; D. Knuth, *The Art of Computer Programming*, volume 2.

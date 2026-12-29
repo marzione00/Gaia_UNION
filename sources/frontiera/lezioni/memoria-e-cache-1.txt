@@ -1,5 +1,5 @@
 unit: memoria-e-cache-1
-titolo: Vicino e lontano ¦ Near and far
+titolo: Principio di località ¦ The principle of locality
 sottotitolo: Un processore passa buona parte del tempo ad aspettare la memoria, e tenere vicino ciò che servirà è metà del suo mestiere ¦ A processor spends much of its time waiting for memory, and keeping close what will be needed is half of its job
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione

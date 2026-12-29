@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-3
-titolo: Funzioni che ricordano
+titolo: Chiusure e funzioni pure
 sottotitolo: Consegnare una funzione a un'altra, comporre trasformazioni, calcolare soltanto ciò che serve
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -234,8 +234,8 @@ Da tutti gli interi, uno per volta, si filtrano i quadrati perfetti e se ne pren
 - Un calcolo pigro lavora un elemento per volta e si ferma quando il risultato è pronto.
 :::
 
-**Prima di questa lezione**: [Chi risponde alla chiamata](unit:oggetti-e-funzioni-2), [Spezzare un problema](unit:fondamenti-di-programmazione-3).
+**Prima di questa lezione**: [Polimorfismo e principio di sostituzione](unit:oggetti-e-funzioni-2), [Funzioni e scomposizione dei problemi](unit:fondamenti-di-programmazione-3).
 
-**Dopo questa lezione**: [Due modi di crescere](unit:oggetti-e-funzioni-4).
+**Dopo questa lezione**: [Estensibilità dei programmi](unit:oggetti-e-funzioni-4).
 
 **Per approfondire**: H. Abelson, G. J. Sussman, *Structure and Interpretation of Computer Programs*, 1996; J. Hughes, *Why Functional Programming Matters*, 1989.

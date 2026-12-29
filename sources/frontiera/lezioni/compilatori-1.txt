@@ -1,6 +1,6 @@
 unit: compilatori-1
-titolo: Dal testo all'albero ¦ From text to tree
-sottotitolo: Le fasi di una traduzione, e chi si accorge di quale errore ¦ The phases of a translation, and who notices which mistake
+titolo: Fasi della compilazione ¦ Phases of compilation
+sottotitolo: Chi si accorge di quale errore, e quando ¦ Who notices which mistake, and when
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -269,9 +269,9 @@ Un programma supera tutte le fasi. Che cosa si sa?
 - Una lingua di mezzo trasforma $M\cdot N$ traduttori in $M+N$ metà.
 @ A middle language turns $M\cdot N$ translators into $M+N$ halves.
 :::
-**Prima di questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3), [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3).
-@ **Before this lesson**: [Writing a parser](unit:grammatiche-e-analizzatori-3), [The type of everything](unit:lambda-calcolo-tipi-e-correttezza-3).
-**Dopo questa lezione**: [Tradurre un albero](unit:compilatori-2).
-@ **After this lesson**: [Translating a tree](unit:compilatori-2).
+**Prima di questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3), [Sistemi di tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
+@ **Before this lesson**: [Parsers for LL(1) grammars](unit:grammatiche-e-analizzatori-3), [Type systems](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Dopo questa lezione**: [Generazione del codice](unit:compilatori-2).
+@ **After this lesson**: [Code generation](unit:compilatori-2).
 **Per approfondire**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, 2007; C. Lattner, V. Adve, *LLVM*, 2004.
 @ **Further reading**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, 2007; C. Lattner, V. Adve, *LLVM*, 2004.

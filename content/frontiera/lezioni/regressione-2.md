@@ -247,8 +247,8 @@ Per gli animali si trova $\ln(\text{consumo})=b_0+0{,}75\,\ln(\text{massa})$. Se
 - $R^2$ cresce con ogni colonna: da solo è un cattivo giudice.
 :::
 
-**Prima di questa lezione**: [Una retta con il suo dubbio](unit:regressione-1); [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4).
+**Prima di questa lezione**: [Regressione lineare semplice](unit:regressione-1); [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4).
 
-**Dopo questa lezione**: [Più cause insieme](unit:regressione-3).
+**Dopo questa lezione**: [Regressione multipla](unit:regressione-3).
 
 **Per approfondire**: J. J. Faraway, *Linear Models with R*, i capitoli da 2 a 4; F. Dyson, «A Meeting with Enrico Fermi», *Nature*, 2004.

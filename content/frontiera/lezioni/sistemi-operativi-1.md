@@ -1,6 +1,6 @@
 ---
 unit: sistemi-operativi-1
-titolo: Un processore, molti processi
+titolo: Processi e cambio di contesto
 sottotitolo: Come una macchina che fa una cosa alla volta dà l'impressione di farne cento, e chi decide a chi tocca
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ Un processo ha chiesto un file dal disco, che arriverà fra un millisecondo. In 
 - La regola giusta dipende da quale misura interessa.
 :::
 
-**Prima di questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3), [Vicino e lontano](unit:memoria-e-cache-1).
+**Prima di questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3), [Principio di località](unit:memoria-e-cache-1).
 
-**Dopo questa lezione**: [Ogni programma a casa sua](unit:sistemi-operativi-2).
+**Dopo questa lezione**: [Memoria virtuale](unit:sistemi-operativi-2).
 
 **Per approfondire**: R. Arpaci-Dusseau e A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, i capitoli sulla pianificazione.

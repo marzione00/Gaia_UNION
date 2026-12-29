@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-4
-titolo: Testi, immagini, suoni
+titolo: Codifica di testi, immagini, suoni
 sottotitolo: Come un carattere, una fotografia e una canzone diventano file di byte, e perché a volte tornano indietro storpiati
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -83,7 +83,7 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 $$\text{immagine}=m\cdot n\cdot3\ \text{byte}\qquad\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}$$
 :::
 
-Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4) e di [Scrivere con meno bit](unit:entropia-e-informazione-3).
+Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4) e di [Codifica senza perdite](unit:entropia-e-informazione-3).
 
 ::: approfondimento Una tovaglietta di carta
 All'inizio degli anni Novanta Unicode esisteva già, e il modo proposto per scriverlo creava problemi: usava byte che nei sistemi Unix avevano un significato speciale, come lo zero e la barra. Nel settembre del 1992 Ken Thompson e Rob Pike ne discussero a cena in una tavola calda del New Jersey. Thompson disegnò lo schema dei byte su una tovaglietta di carta, e in pochi giorni l'intero loro sistema operativo lo usava. L'idea decisiva è che nei caratteri lunghi ogni byte ha il primo bit acceso: un programma vecchio che cerca una barra o uno spazio è al riparo dal trovarne di falsi in mezzo a un ideogramma. Una convenzione nuova ha avuto successo perché rispettava quelle precedenti.
@@ -244,8 +244,8 @@ Un'immagine senza compressione viene ridotta alla metà in larghezza e alla met�
 - Immagini e suoni sono misure: la dimensione è quante misure per quanti bit.
 :::
 
-**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [La virgola che si sposta](unit:rappresentazione-dellinformazione-3).
+**Prima di questa lezione**: [Numerazione binaria](unit:rappresentazione-dellinformazione-1), [Numeri in virgola mobile](unit:rappresentazione-dellinformazione-3).
 
-**Dopo questa lezione**: [Interruttori che decidono](unit:logica-digitale-1), [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4).
+**Dopo questa lezione**: [Porte logiche](unit:logica-digitale-1), [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4).
 
 **Per approfondire**: The Unicode Consortium, *The Unicode Standard*, capitolo 2; C. Petzold, *Code*.

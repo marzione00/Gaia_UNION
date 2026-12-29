@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-4
-titolo: Vortices and sources
+titolo: Divergence, curl, Stokes' theorem
 sottotitolo: Two numbers at every point of a field, and the laws of physics written with them
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Somebody claims to have a field $\mathbf F=\nabla U$, with $U$ smooth, and circu
 - Balances of mass, heat and charge become equations at every point.
 :::
 
-**Before this lesson**: [Work along a road](unit:curve-superfici-e-campi-3).
+**Before this lesson**: [Work and conservative fields](unit:curve-superfici-e-campi-3).
 
-**After this lesson**: the sector on analysis is complete. A good next step is [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4), where the heat equation puts out the harmonics one by one.
+**After this lesson**: the sector on analysis is complete. A good next step is [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4), where the heat equation puts out the harmonics one by one.
 
 **Further reading**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton and M. Sands, *The Feynman Lectures on Physics*, volume 2, chapters 2 and 3.

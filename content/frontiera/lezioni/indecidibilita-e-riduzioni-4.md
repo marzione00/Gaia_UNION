@@ -1,6 +1,6 @@
 ---
 unit: indecidibilita-e-riduzioni-4
-titolo: Convivere con l'impossibile
+titolo: Correttezza e completezza degli analizzatori
 sottotitolo: Come lavorano gli strumenti veri: tacere nel dubbio, sbagliare da una parte sola, mettere una scadenza
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Perché per certi compiti si usano linguaggi in cui ogni programma si ferma?
 - Controllare una dimostrazione è decidibile: chi scrive il programma può aiutare la macchina.
 :::
 
-**Prima di questa lezione**: [Trasportare un'impossibilità](unit:indecidibilita-e-riduzioni-3), [Che cosa promette un programma](unit:fondamenti-di-programmazione-2).
+**Prima di questa lezione**: [Riduzioni e teorema di Rice](unit:indecidibilita-e-riduzioni-3), [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2).
 
-**Dopo questa lezione**: [Facile da controllare](unit:p-np-e-np-completezza-1), [Programmi dimostrati](unit:lambda-calcolo-tipi-e-correttezza-4).
+**Dopo questa lezione**: [Le classi P e NP](unit:p-np-e-np-completezza-1), [Condizione più debole e verifica formale](unit:lambda-calcolo-tipi-e-correttezza-4).
 
 **Per approfondire**: F. Nielson, H. R. Nielson, C. Hankin, *Principles of Program Analysis*, 1999; F. Cohen, *Computer Viruses: Theory and Experiments*, 1984.

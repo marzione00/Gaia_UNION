@@ -1,6 +1,6 @@
 unit: statistica-descrittiva-3
-titolo: Disegnare una distribuzione ¦ Drawing a distribution
-sottotitolo: Istogrammi, curve di densità, ripartizioni: la forma e chi la disegna ¦ Histograms, density curves, cumulative curves: the shape and who draws it
+titolo: Istogrammi e stima della densità ¦ Histograms and density estimation
+sottotitolo: La forma di una distribuzione, e chi la disegna ¦ The shape of a distribution, and who draws it
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -283,9 +283,9 @@ Le quaranta attese del geyser vengono disegnate con una scatola con i baffi. Che
 - La ripartizione empirica è l'unico disegno senza scelte, e da lei si leggono i quantili.
 @ The empirical distribution function is the only drawing without choices, and quantiles are read from it.
 :::
-**Prima di questa lezione**: [Quantili, scarti, forme](unit:statistica-descrittiva-2); [La probabilità come area](unit:variabili-continue-1).
-@ **Before this lesson**: [Quantiles, deviations, shapes](unit:statistica-descrittiva-2); [Probability as area](unit:variabili-continue-1).
-**Dopo questa lezione**: [Grafici che dicono, grafici che ingannano](unit:statistica-descrittiva-4).
-@ **After this lesson**: [Charts that tell, charts that deceive](unit:statistica-descrittiva-4).
+**Prima di questa lezione**: [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2); [Densità di probabilità](unit:variabili-continue-1).
+@ **Before this lesson**: [Quantiles, deviations, skewness](unit:statistica-descrittiva-2); [Probability density](unit:variabili-continue-1).
+**Dopo questa lezione**: [Rappresentazione grafica dei dati](unit:statistica-descrittiva-4).
+@ **After this lesson**: [Graphical representation of data](unit:statistica-descrittiva-4).
 **Per approfondire**: A. Azzalini e A. W. Bowman, «A look at some data on the Old Faithful geyser», *Applied Statistics*, 1990, da cui vengono i dati; B. W. Silverman, *Density Estimation for Statistics and Data Analysis*.
 @ **Further reading**: A. Azzalini and A. W. Bowman, “A look at some data on the Old Faithful geyser”, *Applied Statistics*, 1990, from which the data come; B. W. Silverman, *Density Estimation for Statistics and Data Analysis*.

@@ -1,6 +1,6 @@
 unit: induzione-e-ricorrenze-2
-titolo: Il principio e le sue forme ¦ The principle and its forms
-sottotitolo: Induzione forte, a più passi, sul caso più piccolo che fallisce: quando appoggiarsi al solo precedente è insufficiente ¦ Strong induction, several steps back, the smallest failing case: when leaning on the previous one alone is not enough
+titolo: Induzione forte e principio del minimo ¦ Strong induction and the least element principle
+sottotitolo: Quando appoggiarsi al solo caso precedente è insufficiente ¦ When leaning on the previous case alone is not enough
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -287,9 +287,9 @@ Sia $m$ il più piccolo numero per cui una frase fallisce. Che cosa si sa di $m-
 - Un invariante, con l'induzione sulle mosse, dà conclusioni valide per ogni strategia.
 @ An invariant, with induction on the moves, gives conclusions valid for every strategy.
 :::
-**Prima di questa lezione**: [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
-@ **Before this lesson**: [One layer at a time](unit:induzione-e-ricorrenze-1).
-**Dopo questa lezione**: [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3), [Congruenze e inversi](unit:aritmetica-modulare-2).
-@ **After this lesson**: [Solving a recurrence](unit:induzione-e-ricorrenze-3), [Congruences and inverses](unit:aritmetica-modulare-2).
+**Prima di questa lezione**: [Principio di induzione](unit:induzione-e-ricorrenze-1).
+@ **Before this lesson**: [The principle of induction](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Ricorrenze lineari](unit:induzione-e-ricorrenze-3), [Congruenze e inversi](unit:aritmetica-modulare-2).
+@ **After this lesson**: [Linear recurrences](unit:induzione-e-ricorrenze-3), [Congruences and inverses](unit:aritmetica-modulare-2).
 **Per approfondire**: R. Graham, D. Knuth e O. Patashnik, *Matematica discreta*; A. Engel, *Problem-Solving Strategies*, il capitolo sugli invarianti.
 @ **Further reading**: R. Graham, D. Knuth and O. Patashnik, *Concrete Mathematics*; A. Engel, *Problem-Solving Strategies*, the chapter on invariants.

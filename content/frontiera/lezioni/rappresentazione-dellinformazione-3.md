@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-3
-titolo: La virgola che si sposta
+titolo: Numeri in virgola mobile
 sottotitolo: Come si scrive un numero con la virgola in poche caselle, e quali numeri restano fuori
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -85,7 +85,7 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 - **Ritocco.** Se $f$ è arrivato a $2^m$, si mette $f=0$ e l'esponente sale di uno.
 :::
 
-L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
+L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
 
 ::: approfondimento Sedici bit per imparare
 Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Con la mezza precisione la memoria si dimezza rispetto a trentadue bit, e i valori sopra $65\,504$ diventano infiniti: durante l'apprendimento capita. Un formato alternativo, chiamato bfloat16, taglia semplicemente a metà la singola precisione: tiene il segno, tutti gli otto bit di esponente e sette di frazione. Ha lo stesso intervallo della singola precisione, fino a $10^{38}$, e meno di tre cifre decimali. La scelta è fra ampiezza e finezza, e chi progetta un formato sposta il confine fra i due gruppi di caselle. Oggi si usano anche formati a otto bit, molto simili a quello di questa lezione.
@@ -247,8 +247,8 @@ In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$.
 - Esponente tutto spento: subnormali e zero. Tutto acceso: infinito e NaN.
 :::
 
-**Prima di questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2).
+**Prima di questa lezione**: [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2).
 
-**Dopo questa lezione**: [Testi, immagini, suoni](unit:rappresentazione-dellinformazione-4), [Numeri in macchina, segnali che girano](unit:numeri-reali-e-complessi-4).
+**Dopo questa lezione**: [Codifica di testi, immagini, suoni](unit:rappresentazione-dellinformazione-4), [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4).
 
 **Per approfondire**: D. Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys, 1991.

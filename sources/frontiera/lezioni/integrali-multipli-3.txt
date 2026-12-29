@@ -1,5 +1,5 @@
 unit: integrali-multipli-3
-titolo: Coordinate su misura ¦ Made-to-measure coordinates
+titolo: Cambio di variabili ¦ Change of variables
 sottotitolo: Quanto vale una cella quando la griglia si piega, e l'area della campana ¦ What a cell is worth when the grid bends, and the area under the bell
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,8 +280,8 @@ Il volume sotto $e^{-x^2-y^2}$ su tutto il piano è $\pi$. L'area sotto $e^{-x^2
 - $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, passando per il piano.
 @ $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$, going through the plane.
 :::
-**Prima di questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
-@ **Before this lesson**: [Any region](unit:integrali-multipli-2).
+**Prima di questa lezione**: [Integrazione su regioni generali](unit:integrali-multipli-2).
+@ **Before this lesson**: [Integration over general regions](unit:integrali-multipli-2).
 **Dopo questa lezione**: [Masse, baricentri, probabilità](unit:integrali-multipli-4).
 @ **After this lesson**: [Masses, centroids, probabilities](unit:integrali-multipli-4).
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*; J. C. Maxwell, *Illustrations of the Dynamical Theory of Gases*, 1860.

@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-4
-titolo: Sommare ampiezze
+titolo: La classe BQP
 sottotitolo: Che cosa può fare davvero un calcolatore quantistico, e perché «prova tutto insieme» è una spiegazione sbagliata
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Un articolo di giornale spiega: «un calcolatore quantistico con quaranta qubit prova mille miliardi di soluzioni **contemporaneamente**». Se fosse così, basterebbe scrivere tutti i certificati possibili, controllarli insieme e leggere quello buono: ogni problema di NP sarebbe risolto. Eppure chi li progetta dice il contrario. Dov'è l'errore?
 :::
 
-Nella lezione [La moneta che interferisce](unit:qubit-1) abbiamo visto che un qubit ha **ampiezze**, numeri con un segno, e che la misura dà un risultato con probabilità uguale al quadrato del modulo. Qui guardiamo un intero calcolo come una somma di cammini.
+Nella lezione [Ampiezze e interferenza](unit:qubit-1) abbiamo visto che un qubit ha **ampiezze**, numeri con un segno, e che la misura dà un risultato con probabilità uguale al quadrato del modulo. Qui guardiamo un intero calcolo come una somma di cammini.
 
 ## L'idea in parole {#idea}
 
@@ -242,8 +242,8 @@ Perché le probabilità di una moneta non danno mai interferenza distruttiva?
 - Per i problemi NP-completi nessun vantaggio esponenziale è noto.
 :::
 
-**Prima di questa lezione**: [La mappa delle classi](unit:spazio-casualita-e-bqp-3), [La moneta che interferisce](unit:qubit-1).
+**Prima di questa lezione**: [Gerarchia delle classi di complessità](unit:spazio-casualita-e-bqp-3), [Ampiezze e interferenza](unit:qubit-1).
 
-**Dopo questa lezione**: [Soltanto funzioni](unit:lambda-calcolo-tipi-e-correttezza-1). Per i circuiti che sfruttano le interferenze: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1).
+**Dopo questa lezione**: [Termini e numeri di Church](unit:lambda-calcolo-tipi-e-correttezza-1). Per i circuiti che sfruttano le interferenze: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1).
 
 **Per approfondire**: S. Aaronson, *Quantum Computing since Democritus*, 2013; N. D. Mermin, *Quantum Computer Science: An Introduction*, 2007.

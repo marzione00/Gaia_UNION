@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-1
-titolo: Reading a turning angle
+titolo: The Hadamard test
 sottotitolo: An invisible phase becomes a probability, when compared with one who stayed still
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -261,8 +261,8 @@ With $U^8$ the test says that $8\varphi$ has fractional part $0.4$. What is $\va
 - High powers see the details and forget the whole turns.
 :::
 
-**Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); [The direction that stays](unit:autovalori-1).
+**Before this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2); [Eigenvectors and eigenvalues](unit:autovalori-1).
 
-**After this lesson**: [Binary digits of a phase](unit:stima-di-fase-2).
+**After this lesson**: [The phase estimation algorithm](unit:stima-di-fase-2).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 5.2; N. F. Ramsey, “A molecular beam resonance method with separated oscillating fields”, 1950; E. Knill, R. Laflamme, “Power of one bit of quantum information”, 1998.

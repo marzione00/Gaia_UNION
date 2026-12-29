@@ -1,6 +1,6 @@
 ---
 unit: basi-di-dati-2
-titolo: Progettare le tabelle
+titolo: Dipendenze funzionali e forme normali
 sottotitolo: Ogni fatto scritto una volta sola: come si scopre una ripetizione, e come si divide una tabella senza perdere nulla
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -271,7 +271,7 @@ Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome 
 - Si divide seguendo una dipendenza: così riunendo si riottiene la tabella esatta.
 :::
 
-**Prima di questa lezione**: [Interrogare una tabella](unit:basi-di-dati-1), [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2).
+**Prima di questa lezione**: [Interrogazioni in SQL](unit:basi-di-dati-1), [Relazioni, funzioni, classi](unit:insiemi-e-relazioni-2).
 
 **Dopo questa lezione**: [Indici e piani di esecuzione](unit:basi-di-dati-3).
 

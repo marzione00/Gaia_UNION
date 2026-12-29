@@ -1,6 +1,6 @@
 ---
 unit: transformer-3
-titolo: One block, many times
+titolo: Block architecture
 sottotitolo: Several heads, a dense layer, two shortcuts, and then again
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ What would happen to a transformer of twelve blocks without shortcuts?
 - A whole model is weighed with a few multiplications: about $12d^2$ per block, plus the table of tokens.
 :::
 
-**Before this lesson**: [Attention](unit:transformer-2); [Going deep](unit:gradiente-e-retropropagazione-4).
+**Before this lesson**: [The attention mechanism](unit:transformer-2); [Deep networks and gradient stability](unit:gradiente-e-retropropagazione-4).
 
-**After this lesson**: [Models that write](unit:transformer-4).
+**After this lesson**: [Generative language models](unit:transformer-4).
 
 **Further reading**: A. Vaswani and others, “Attention Is All You Need”, 2017; A. Radford and others, “Language Models are Unsupervised Multitask Learners”, 2019; C. Olsson and others, “In-context Learning and Induction Heads”, 2022.

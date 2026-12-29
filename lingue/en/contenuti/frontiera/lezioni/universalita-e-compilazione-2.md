@@ -1,7 +1,7 @@
 ---
 unit: universalita-e-compilazione-2
-titolo: Taking a gate apart
-sottotitolo: Controlled gates with two CNOTs, the Toffoli with six, and how many gates are needed
+titolo: Decomposition of controlled gates
+sottotitolo: Two CNOTs for a controlled gate, six for the Toffoli, and how many gates one needs to have
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,8 +283,8 @@ Someone proposes to realise a gate chosen at random on $20$ qubits. What is the 
 - The distances between real and ideal gates at most add up.
 :::
 
-**Before this lesson**: [An alphabet of two letters](unit:universalita-e-compilazione-1); [Three turns are enough](unit:porte-a-un-qubit-3); [Compute, then undo](unit:porte-a-piu-qubit-3).
+**Before this lesson**: [Universal gate sets](unit:universalita-e-compilazione-1); [Decomposition into Euler angles](unit:porte-a-un-qubit-3); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
 
-**After this lesson**: [The same with fewer gates](unit:universalita-e-compilazione-3).
+**After this lesson**: [Circuit optimisation and routing](unit:universalita-e-compilazione-3).
 
 **Further reading**: A. Barenco and others, “Elementary gates for quantum computation”, 1995; N. D. Mermin, *Quantum Computer Science*, section 2.6; V. Shende and I. Markov, “On the CNOT-cost of TOFFOLI gates”, 2009.

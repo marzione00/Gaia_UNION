@@ -1,5 +1,5 @@
 unit: spiegabilita-e-limiti-3
-titolo: Cercare il punto debole ¦ Looking for the weak spot
+titolo: Esempi avversari ¦ Adversarial examples
 sottotitolo: Quanto poco basta per ingannare una rete, e come renderla più solida ¦ How little it takes to deceive a network, and how to make it sturdier
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 Un cartello di stop ha due strisce di nastro adesivo sopra. Tu lo riconosci senza pensarci. Il sistema di un'auto legge un limite di velocità. Eppure sulle foto di prova aveva un'accuratezza altissima. Che cosa misurava quell'accuratezza, e che cosa dimenticava?
 @ A stop sign has two strips of tape on it. You recognise it without thinking. A car's system reads a speed limit. And yet on the test photos its accuracy was very high. What did that accuracy measure, and what did it forget?
 :::
-Una prova su casi presi a sorte dice come va **di solito**. Qualcuno che vuole farti sbagliare sceglie invece il caso peggiore. Sono due domande lontane, e una rete può essere eccellente nella prima e fragilissima nella seconda.
-@ A test on cases taken at random says how it goes **usually**. Someone who wants to make you err chooses the worst case instead. They are two distant questions, and a network may be excellent at the first and very fragile at the second.
+Una prova su casi presi a sorte dice come va **di solito**. Qualcuno che vuole farti sbagliare sceglie invece il caso peggiore. Sono due domande lontane, e una rete può essere eccellente nella prima e fragilissima nella seconda. I casi costruiti apposta per ingannare una rete si chiamano **esempi avversari**.
+@ A test on cases taken at random says how it goes **usually**. Someone who wants to make you err chooses the worst case instead. They are two distant questions, and a network may be excellent at the first and very fragile at the second. Cases built on purpose to deceive a network are called **adversarial examples**.
 
 # idea
 ::: idea Mille spinte leggere ¦ A thousand light pushes
@@ -303,9 +303,9 @@ Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è 
 - Ci si difende addestrandosi sul caso peggiore, controllando i dati, e lasciando a una persona le decisioni gravi.
 @ We defend ourselves by training on the worst case, checking the data, and leaving serious decisions to a person.
 :::
-**Prima di questa lezione**: [Il conto all'indietro](unit:gradiente-e-retropropagazione-2); [Dividere il merito](unit:spiegabilita-e-limiti-2).
-@ **Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
-**Dopo questa lezione**: [Quando non fidarsi](unit:spiegabilita-e-limiti-4).
-@ **After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
+**Prima di questa lezione**: [Algoritmo di retropropagazione](unit:gradiente-e-retropropagazione-2); [Valori di Shapley](unit:spiegabilita-e-limiti-2).
+@ **Before this lesson**: [The backpropagation algorithm](unit:gradiente-e-retropropagazione-2); [Shapley values](unit:spiegabilita-e-limiti-2).
+**Dopo questa lezione**: [Equità e affidabilità dei modelli](unit:spiegabilita-e-limiti-4).
+@ **After this lesson**: [Fairness and reliability of models](unit:spiegabilita-e-limiti-4).
 **Per approfondire**: I. Goodfellow, J. Shlens, C. Szegedy, «Explaining and Harnessing Adversarial Examples», 2015; A. Madry e altri, «Towards Deep Learning Models Resistant to Adversarial Attacks», 2018; N. Carlini e altri, «On Evaluating Adversarial Robustness», 2019.
 @ **Further reading**: I. Goodfellow, J. Shlens, C. Szegedy, “Explaining and Harnessing Adversarial Examples”, 2015; A. Madry and others, “Towards Deep Learning Models Resistant to Adversarial Attacks”, 2018; N. Carlini and others, “On Evaluating Adversarial Robustness”, 2019.

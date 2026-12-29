@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-2
-titolo: Regioni qualunque
+titolo: Integrazione su regioni generali
 sottotitolo: Fette che cambiano lunghezza, e l'ordine giusto per non restare bloccati
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ $\iint_D1\,dA$ con $D$ il disco di raggio $3$ vale:
 - La scelta dell'ordine può trasformare un integrale impossibile in uno facile.
 :::
 
-**Prima di questa lezione**: [Volumi a fette](unit:integrali-multipli-1).
+**Prima di questa lezione**: [Integrale doppio e teorema di Fubini](unit:integrali-multipli-1).
 
-**Dopo questa lezione**: [Coordinate su misura](unit:integrali-multipli-3).
+**Dopo questa lezione**: [Cambio di variabili](unit:integrali-multipli-3).
 
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*, il capitolo sugli integrali multipli; W. Rudin, *Real and Complex Analysis*, il capitolo 8.

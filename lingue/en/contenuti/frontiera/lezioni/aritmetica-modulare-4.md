@@ -1,6 +1,6 @@
 ---
 unit: aritmetica-modulare-4
-titolo: Codes, keys, calendars
+titolo: Check codes and the RSA system
 sottotitolo: Remainders that discover typing errors, remainders that hide messages, remainders that tell the day of the week
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ A person was born on a Wednesday. On turning $28$, with no century years in betw
 - The day of the week moves forward by $1$ per year, by $2$ if a $29$ February is crossed.
 :::
 
-**Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3).
+**Before this lesson**: [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3).
 
-**After this lesson**: [Symmetries that combine](unit:gruppi-anelli-e-campi-finiti-1), [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4). For the way a quantum machine would attack RSA: [Factoring by looking for a period](unit:algoritmo-di-shor-1).
+**After this lesson**: [Symmetry groups](unit:gruppi-anelli-e-campi-finiti-1), [Reed-Solomon codes and key exchange](unit:gruppi-anelli-e-campi-finiti-4). For the way a quantum machine would attack RSA: [Factoring and period finding](unit:algoritmo-di-shor-1).
 
 **Further reading**: S. Singh, *The Code Book*; E. Reingold and N. Dershowitz, *Calendrical Calculations*.

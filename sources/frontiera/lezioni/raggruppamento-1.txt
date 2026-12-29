@@ -1,5 +1,5 @@
 unit: raggruppamento-1
-titolo: Gruppi che nessuno ha nominato ¦ Groups nobody has named
+titolo: Variabilità interna ed esterna ai gruppi ¦ Variability within and between clusters
 sottotitolo: Imparare senza risposte: dividere una nuvola in parti compatte ¦ Learning without answers: dividing a cloud into compact parts
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,9 +284,9 @@ Raggruppando famiglie, un centro ha $1{,}7$ figli. C'è un errore?
 - Restituiscono sempre $k$ gruppi: che esistano va mostrato con altre prove.
 @ It always returns $k$ groups: that they exist must be shown by other evidence.
 :::
-**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
-@ **Before this lesson**: [A border between two species](unit:classificazione-1); [Between the groups and within the groups](unit:anova-e-test-non-parametrici-1).
-**Dopo questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
-@ **After this lesson**: [Two moves that repeat](unit:raggruppamento-2).
+**Prima di questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1); [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
+@ **Before this lesson**: [The Bayes rule and nearest neighbours](unit:classificazione-1); [Variability between and within groups](unit:anova-e-test-non-parametrici-1).
+**Dopo questa lezione**: [Algoritmo delle k medie e modelli a miscuglio](unit:raggruppamento-2).
+@ **After this lesson**: [The k-means algorithm and mixture models](unit:raggruppamento-2).
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 12; C. Kouveliotou e altri, «Identification of Two Classes of Gamma-Ray Bursts», *Astrophysical Journal Letters*, 1993.
 @ **Further reading**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, chapter 12; C. Kouveliotou and others, “Identification of Two Classes of Gamma-Ray Bursts”, *Astrophysical Journal Letters*, 1993.

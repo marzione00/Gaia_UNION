@@ -1,7 +1,7 @@
 ---
 unit: porte-a-piu-qubit-3
-titolo: Calcolare e poi disfare
-sottotitolo: Toffoli, qubit di servizio e scarti da rimettere a zero
+titolo: Calcolo reversibile e qubit di servizio
+sottotitolo: La porta di Toffoli, e gli scarti da rimettere a zero
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -262,8 +262,8 @@ Che cosa si perde saltando l'ultimo tempo, $V^\dagger$, in un programma che misu
 - Una prova completa controlla il risultato e la pulizia.
 :::
 
-**Prima di questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2); [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3).
+**Prima di questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2); [Interferometro di Mach-Zehnder](unit:doppia-fenditura-e-ampiezze-3).
 
-**Dopo questa lezione**: [Tutti i valori, una risposta](unit:porte-a-piu-qubit-4); [Metà di una coppia](unit:matrici-densita-e-canali-2), dove lo scarto diventa una matrice.
+**Dopo questa lezione**: [Parallelismo quantistico](unit:porte-a-piu-qubit-4); [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2), dove lo scarto diventa una matrice.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 2.1 e 2.3; C. H. Bennett, «Logical reversibility of computation», 1973; R. Landauer, «Irreversibility and heat generation in the computing process», 1961.

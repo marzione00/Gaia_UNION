@@ -1,5 +1,5 @@
 unit: variabili-continue-4
-titolo: Misure, guasti, code ¦ Measurements, failures, queues
+titolo: Misure, affidabilità, code ¦ Measurements, reliability, queues
 sottotitolo: Perché l'autobus sembra sempre in ritardo e una catena si rompe prima dei suoi anelli ¦ Why the bus always seems late and a chain breaks before its links
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Uno strumento ha deviazione standard $3$. Con la media di nove misure indipenden
 - Le misure si combinano con pesi inversi alle varianze.
 @ Measurements are combined with weights inverse to the variances.
 :::
-**Prima di questa lezione**: [Trasformare e generare](unit:variabili-continue-3).
-@ **Before this lesson**: [Transforming and generating](unit:variabili-continue-3).
-**Dopo questa lezione**: [Due numeri insieme](unit:variabili-congiunte-1).
-@ **After this lesson**: [Two numbers together](unit:variabili-congiunte-1).
+**Prima di questa lezione**: [Trasformazione e generazione di variabili](unit:variabili-continue-3).
+@ **Before this lesson**: [Transformation and generation of variables](unit:variabili-continue-3).
+**Dopo questa lezione**: [Leggi congiunte e condizionate](unit:variabili-congiunte-1).
+@ **After this lesson**: [Joint and conditional distributions](unit:variabili-congiunte-1).
 **Per approfondire**: A. B. Downey, *Probably Overthinking It*, sul paradosso dell'ispezione; J. R. Taylor, *Introduzione all'analisi degli errori*, sulle medie pesate.
 @ **Further reading**: A. B. Downey, *Probably Overthinking It*, on the inspection paradox; J. R. Taylor, *An Introduction to Error Analysis*, on weighted means.

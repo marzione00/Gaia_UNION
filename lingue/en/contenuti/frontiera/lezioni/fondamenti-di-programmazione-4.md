@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-4
-titolo: Programs that read the world
+titolo: Parsing and validation of data
 sottotitolo: Texts to interpret, customs posts to man, faults to announce: code that meets real data
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -248,8 +248,8 @@ Why does a function that receives an unreadable amount raise an exception?
 - A dictionary associates a value with every key, and serves to count and to group.
 :::
 
-**Before this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3). Why $0.1$ is approximated is explained by [The point that moves](unit:rappresentazione-dellinformazione-3).
+**Before this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3). Why $0.1$ is approximated is explained by [Floating-point numbers](unit:rappresentazione-dellinformazione-3).
 
-**After this lesson**: [Where to put things](unit:strutture-dati-1), [The box is calculated](unit:strutture-dati-2).
+**After this lesson**: [Arrays, lists, stacks and queues](unit:strutture-dati-1), [Hash tables](unit:strutture-dati-2).
 
 **Further reading**: Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, 1999; A. Hunt and D. Thomas, *The Pragmatic Programmer*, the chapters on contracts and on errors.

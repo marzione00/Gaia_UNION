@@ -1,6 +1,6 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-4
-titolo: Simon's hidden period
+titolo: Simon's algorithm
 sottotitolo: A few readings and a system of equations, where an ordinary machine gets lost
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ You have solved the system and found $a$. How do you verify the result?
 - The quantum machine gives clues, the ordinary one puts them together and checks.
 :::
 
-**Before this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3); [Elimination, one move at a time](unit:sistemi-lineari-3).
+**Before this lesson**: [The Bernstein-Vazirani algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-3); [The Gaussian elimination algorithm](unit:sistemi-lineari-3).
 
-**After this lesson**: [Searching without clues](unit:algoritmo-di-grover-1), for the case without structure; [Listening to a rhythm](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
+**After this lesson**: [Unstructured search](unit:algoritmo-di-grover-1), for the case without structure; [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), for periods among integers.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 2.5; D. R. Simon, “On the power of quantum computation”, 1997; M. Kaplan, G. Leurent, A. Leverrier, M. Naya-Plasencia, “Breaking symmetric cryptosystems using quantum period finding”, 2016.

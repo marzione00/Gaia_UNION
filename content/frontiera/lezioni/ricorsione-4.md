@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-4
-titolo: La ricorsione al lavoro
+titolo: Strutture e linguaggi ricorsivi
 sottotitolo: Espressioni, potenze, regine sulla scacchiera, curve che si ripetono
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -318,7 +318,7 @@ Nel problema delle regine, perché il programma apre soltanto $2057$ chiamate in
 - La profondità della ricorsione va tenuta d'occhio: le sequenze lunghe si scorrono con un ciclo.
 :::
 
-**Prima di questa lezione**: [Progettare con la ricorsione](unit:ricorsione-3).
+**Prima di questa lezione**: [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
 
 **Altrove nell'ammasso**: un analizzatore costruisce l'albero di un'espressione a partire dal testo, e la stazione *Grammatiche e analizzatori* spiega come. Il primo passo di quel lavoro, riconoscere numeri e simboli, si affida agli [automi finiti](unit:automi-1).
 

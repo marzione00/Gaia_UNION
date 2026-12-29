@@ -1,5 +1,5 @@
 unit: doppia-fenditura-e-ampiezze-4
-titolo: Vedere senza toccare ¦ Seeing without touching
+titolo: Misura senza interazione ¦ Interaction-free measurement
 sottotitolo: Una bomba da provare, una traccia da cancellare, molecole che fanno frange ¦ A bomb to test, a trace to erase, molecules that make fringes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,9 +285,9 @@ Raddoppiando i giri si raddoppiano anche le occasioni di toccare l'oggetto. Perc
 - Finora nessuna dimensione ha fermato l'interferenza; la ferma l'ambiente.
 @ So far no size has stopped interference; the environment stops it.
 :::
-**Prima di questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
-@ **Before this lesson**: [Two mirrors and a photon](unit:doppia-fenditura-e-ampiezze-3); [Filters, faults, courtrooms](unit:probabilita-e-teorema-di-bayes-4).
-**Dopo questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1).
-@ **After this lesson**: [The gate that answers](unit:misura-e-regola-di-born-1).
+**Prima di questa lezione**: [Interferometro di Mach-Zehnder](unit:doppia-fenditura-e-ampiezze-3); [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
+@ **Before this lesson**: [The Mach-Zehnder interferometer](unit:doppia-fenditura-e-ampiezze-3); [Bayesian classification and decision thresholds](unit:probabilita-e-teorema-di-bayes-4).
+**Dopo questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1).
+@ **After this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1).
 **Per approfondire**: A. Elitzur, L. Vaidman, «Quantum mechanical interaction-free measurements», 1993; P. Kwiat e altri, «High-efficiency quantum interrogation measurements via the quantum Zeno effect», 1999; Y. Fein e altri, «Quantum superposition of molecules beyond 25 kDa», 2019.
 @ **Further reading**: A. Elitzur, L. Vaidman, “Quantum mechanical interaction-free measurements”, 1993; P. Kwiat and others, “High-efficiency quantum interrogation measurements via the quantum Zeno effect”, 1999; Y. Fein and others, “Quantum superposition of molecules beyond 25 kDa”, 2019.

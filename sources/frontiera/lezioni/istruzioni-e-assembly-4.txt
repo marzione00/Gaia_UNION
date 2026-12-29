@@ -1,5 +1,5 @@
 unit: istruzioni-e-assembly-4
-titolo: Leggere il lavoro di un compilatore ¦ Reading the work of a compiler
+titolo: Analisi del codice compilato ¦ Analysis of compiled code
 sottotitolo: Divisioni che spariscono, cicli che diventano formule, scelte senza salti: che cosa accade fra il programma e il processore ¦ Divisions that disappear, loops that become formulas, choices without jumps: what happens between the program and the processor
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -64,8 +64,8 @@ Il terzo è ciò che un compilatore scrive al posto di un ciclo che somma $1+2+\
 - **Scelte senza salti.** `cmovl`, `sete` e simili calcolano entrambe le possibilità e ne tengono una.
 @ **Choices without jumps.** `cmovl`, `sete` and the like calculate both possibilities and keep one.
 :::
-**La catena di montaggio.** Eseguire un'istruzione richiede più fasi: leggerla, decifrarla, eseguirla, scriverne il risultato. Con quattro squadre al lavoro su quattro istruzioni diverse ne finisce una per colpo di orologio, anche se ciascuna ne impiega quattro. È lo stesso principio del cammino spezzato in tratti di [Circuiti che ricordano](unit:logica-digitale-3).
-@ **The assembly line.** Executing an instruction requires several stages: fetching it, decoding it, executing it, writing its result. With four teams at work on four different instructions one finishes at every clock tick, even though each takes four. It is the same principle as the path split into stretches of [Circuits that remember](unit:logica-digitale-3).
+**La catena di montaggio.** Eseguire un'istruzione richiede più fasi: leggerla, decifrarla, eseguirla, scriverne il risultato. Con quattro squadre al lavoro su quattro istruzioni diverse ne finisce una per colpo di orologio, anche se ciascuna ne impiega quattro. È lo stesso principio del cammino spezzato in tratti di [Memorie sincrone e segnale di orologio](unit:logica-digitale-3).
+@ **The assembly line.** Executing an instruction requires several stages: fetching it, decoding it, executing it, writing its result. With four teams at work on four different instructions one finishes at every clock tick, even though each takes four. It is the same principle as the path split into stretches of [Synchronous memories and the clock signal](unit:logica-digitale-3).
 ::: lettura Una scommessa persa ¦ A lost bet
 {{fig:condotta}}
 ---
@@ -271,9 +271,9 @@ Perché un programma non scrive a video da solo, con una serie di `mov`?
 - Tutto ciò che esce dalla memoria del programma passa da una richiesta al sistema.
 @ Everything that leaves the memory of the program goes through a request to the system.
 :::
-**Prima di questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3).
-@ **Before this lesson**: [Calling a function](unit:istruzioni-e-assembly-3).
-**Dopo questa lezione**: [Vicino e lontano](unit:memoria-e-cache-1). Per provare altri programmi: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
-@ **After this lesson**: [Near and far](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+**Prima di questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
+@ **Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
+**Dopo questa lezione**: [Principio di località](unit:memoria-e-cache-1). Per provare altri programmi: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+@ **After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitoli 4 e 5; H. Warren, *Hacker's Delight*.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapters 4 and 5; H. Warren, *Hacker's Delight*.

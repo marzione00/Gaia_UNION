@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-2
-titolo: One solution, only one
+titolo: Existence and uniqueness of the solution
 sottotitolo: When the future is determined, when it forks, when it ends ahead of time
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ For which equation is the sum of two solutions still a solution?
 - In linear ones the general solution is a particular one plus the space of the homogeneous ones.
 :::
 
-**Before this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the linear structure: [Null space, image and what is lost](unit:applicazioni-lineari-2).
+**Before this lesson**: [Differential equations and the initial value problem](unit:equazioni-differenziali-1). For the linear structure: [Null space, image and the rank theorem](unit:applicazioni-lineari-2).
 
-**After this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
+**After this lesson**: [Solution methods](unit:equazioni-differenziali-3).
 
 **Further reading**: M. W. Hirsch, S. Smale and R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, chapter 7; J. Gleick, *Chaos*.

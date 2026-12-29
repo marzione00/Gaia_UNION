@@ -1,6 +1,6 @@
 ---
 unit: funzioni-di-piu-variabili-4
-titolo: Errors, networks, temperatures
+titolo: Propagation of uncertainties and backpropagation
 sottotitolo: The gradient in measurement laboratories, in neural networks and in the equations of physics
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -252,8 +252,8 @@ Backpropagation is better than the forward chain when:
 - A gradient written by hand is always checked with finite differences.
 :::
 
-**Before this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3). For uncertainties: [Covariance and independence](unit:variabili-congiunte-2).
+**Before this lesson**: [The chain rule and second derivatives](unit:funzioni-di-piu-variabili-3). For uncertainties: [Covariance and independence](unit:variabili-congiunte-2).
 
-**After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
+**After this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1).
 
 **Further reading**: J. R. Taylor, *An Introduction to Error Analysis*; D. E. Rumelhart, G. E. Hinton and R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.

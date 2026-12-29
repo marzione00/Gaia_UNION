@@ -1,6 +1,6 @@
 ---
 unit: gruppi-anelli-e-campi-finiti-1
-titolo: Simmetrie che si compongono
+titolo: Gruppi di simmetria
 sottotitolo: Girare un quadrato, capovolgere un materasso, scambiare tre oggetti: mosse diverse con la stessa grammatica
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -251,7 +251,7 @@ Si applica prima $a$, poi $b$, poi $c$. Quale sequenza riporta all'inizio?
 - Per disfare una sequenza si parte dall'ultima mossa: $(ab)^{-1}=b^{-1}a^{-1}$.
 :::
 
-**Prima di questa lezione**: [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
+**Prima di questa lezione**: [Aritmetica delle classi di resto](unit:aritmetica-modulare-1).
 
 **Dopo questa lezione**: [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
 

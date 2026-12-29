@@ -1,5 +1,5 @@
 unit: matrici-e-determinanti-1
-titolo: Fare una cosa, poi un'altra ¦ Doing one thing, then another
+titolo: Composizione di trasformazioni ¦ Composition of transformations
 sottotitolo: Le matrici come azioni, il prodotto come sequenza, il determinante come area ¦ Matrices as actions, the product as a sequence, the determinant as an area
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,8 +285,8 @@ Si applicano due riflessioni una dopo l'altra. Che cosa si può dire del risulta
 - $\det(BA)=\det B\,\det A$.
 @ $\det(BA)=\det B\,\det A$.
 :::
-**Prima di questa lezione**: i vettori nel piano e [Un punto che accontenta tutti](unit:sistemi-lineari-1).
-@ **Before this lesson**: vectors in the plane and [One point that satisfies everyone](unit:sistemi-lineari-1).
+**Prima di questa lezione**: i vettori nel piano e [Equazioni lineari e insieme delle soluzioni](unit:sistemi-lineari-1).
+@ **Before this lesson**: vectors in the plane and [Linear equations and their solution set](unit:sistemi-lineari-1).
 **Dopo questa lezione**: [Prodotto, inversa, determinante](unit:matrici-e-determinanti-2), con matrici di ogni dimensione.
 @ **After this lesson**: [Product, inverse, determinant](unit:matrici-e-determinanti-2), with matrices of every size.
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, i capitoli sul prodotto e sui determinanti; la serie video *Essence of Linear Algebra* di 3Blue1Brown.

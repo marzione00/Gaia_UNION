@@ -1,5 +1,5 @@
 unit: teoremi-limite-3
-titolo: Quanti dati servono ¦ How much data is needed
+titolo: Numerosità del campione ¦ Sample size
 sottotitolo: Intervalli, approssimazioni e garanzie da calcolare prima di cominciare ¦ Intervals, approximations and guarantees to calculate before starting
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,9 +275,9 @@ Su $50\,000$ persone si osservano $4$ casi di una malattia. Perché la formula c
 - Con meno di una decina di eventi attesi si lascia la campana e si usa la legge esatta.
 @ With fewer than about ten expected events we leave the bell and use the exact distribution.
 :::
-**Prima di questa lezione**: [Due teoremi e le loro ipotesi](unit:teoremi-limite-2).
-@ **Before this lesson**: [Two theorems and their assumptions](unit:teoremi-limite-2).
-**Dopo questa lezione**: [Simulare, sondare, diffidare](unit:teoremi-limite-4).
-@ **After this lesson**: [Simulating, surveying, distrusting](unit:teoremi-limite-4).
+**Prima di questa lezione**: [Legge dei grandi numeri e limite centrale](unit:teoremi-limite-2).
+@ **Before this lesson**: [The law of large numbers and the central limit](unit:teoremi-limite-2).
+**Dopo questa lezione**: [Metodo Monte Carlo e distorsione dei campioni](unit:teoremi-limite-4).
+@ **After this lesson**: [The Monte Carlo method and sample bias](unit:teoremi-limite-4).
 **Per approfondire**: L. Wasserman, *All of Statistics*, i capitoli 4, 5 e 6; D. Freedman, R. Pisani e R. Purves, *Statistica*, i capitoli sugli intervalli di confidenza.
 @ **Further reading**: L. Wasserman, *All of Statistics*, chapters 4, 5 and 6; D. Freedman, R. Pisani and R. Purves, *Statistics*, the chapters on confidence intervals.

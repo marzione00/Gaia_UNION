@@ -1,7 +1,7 @@
 ---
 unit: porte-a-piu-qubit-1
-titolo: Una porta che decide
-sottotitolo: Il CNOT, le configurazioni che si scambiano di posto, i circuiti che si possono disfare
+titolo: La porta CNOT
+sottotitolo: Le configurazioni che si scambiano di posto, i circuiti che si possono disfare
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -255,8 +255,8 @@ Con $X$ e CNOT, su tre bit, quale di questi compiti è impossibile?
 - Con $X$ e CNOT si fanno tutte e sole le somme senza riporto. Per i prodotti serve la Toffoli.
 :::
 
-**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Due qubit, quattro ampiezze](unit:sistemi-composti-ed-entanglement-1); per le porte classiche, [logica digitale](unit:logica-digitale-1).
+**Prima di questa lezione**: [La radice di NOT](unit:porte-a-un-qubit-1); [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); per le porte classiche, [logica digitale](unit:logica-digitale-1).
 
-**Dopo questa lezione**: [Chi comanda chi](unit:porte-a-piu-qubit-2).
+**Dopo questa lezione**: [Rinculo di fase](unit:porte-a-piu-qubit-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.4; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 1.3.

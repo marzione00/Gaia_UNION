@@ -1,6 +1,6 @@
 ---
 unit: porte-a-un-qubit-2
-titolo: An axis and an angle
+titolo: Gates as rotations of the sphere
 sottotitolo: Reading a turn inside a matrix, and writing the matrix of a turn
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -274,8 +274,8 @@ A gate leaves $\ket+$ and $\ket-$ still, and takes $\ket0$ to $\ket{-i}$. Which 
 - A turn of $360°$ equals $-I$: $720°$ are needed to return to $I$.
 :::
 
-**Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Matrices that contain questions](unit:osservabili-e-autovalori-2); for complex eigenvectors, [eigenvalues and diagonalisation](unit:autovalori-2).
+**Before this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1); [Matrices associated with observables](unit:osservabili-e-autovalori-2); for complex eigenvectors, [eigenvalues and diagonalisation](unit:autovalori-2).
 
-**After this lesson**: [Three turns are enough](unit:porte-a-un-qubit-3).
+**After this lesson**: [Decomposition into Euler angles](unit:porte-a-un-qubit-3).
 
 **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 4.2; H. Rauch and others, “Verification of coherent spinor rotation of fermions”, 1975; S. Werner and others, “Observation of the phase shift of a neutron due to precession in a magnetic field”, 1975.

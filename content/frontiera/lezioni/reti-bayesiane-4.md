@@ -1,6 +1,6 @@
 ---
 unit: reti-bayesiane-4
-titolo: Sequenze nascoste e interventi
+titolo: Modelli di Markov nascosti e interventi causali
 sottotitolo: La stessa mappa nel tempo, e la differenza fra vedere e fare
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -275,6 +275,6 @@ Conosci età, gravità, e la pressione misurata **dopo** la cura. Vuoi l'effetto
 - Con la mappa causale e le variabili giuste si calcola l'effetto di un'azione mai compiuta.
 :::
 
-**Prima di questa lezione**: [Calcolare una risposta](unit:reti-bayesiane-3); [Correlazione, causa, confusione](unit:variabili-congiunte-4).
+**Prima di questa lezione**: [Calcolo esatto ed estrazioni casuali](unit:reti-bayesiane-3); [Correlazione, causalità, confondimento](unit:variabili-congiunte-4).
 
 **Per approfondire**: J. Pearl, M. Glymour, N. P. Jewell, *Causal Inference in Statistics: A Primer*, 2016; L. R. Rabiner, «A Tutorial on Hidden Markov Models», *Proceedings of the IEEE*, 1989.

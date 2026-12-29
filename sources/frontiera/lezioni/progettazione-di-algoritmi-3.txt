@@ -303,9 +303,9 @@ In quale caso una sola passata sugli archi dà le distanze giuste?
 - Per arrivarci bisogna poter rimandare indietro ciò che si è già mandato.
 @ To get there one must be able to send back what has already been sent.
 :::
-**Prima di questa lezione**: [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2), [Mappe, reti, pagine](unit:grafi-e-alberi-4).
-@ **Before this lesson**: [Remembering the subproblems](unit:progettazione-di-algoritmi-2), [Maps, networks, pages](unit:grafi-e-alberi-4).
-**Dopo questa lezione**: [Quando l'ottimo costa troppo](unit:progettazione-di-algoritmi-4).
-@ **After this lesson**: [When the optimum costs too much](unit:progettazione-di-algoritmi-4).
+**Prima di questa lezione**: [Programmazione dinamica](unit:progettazione-di-algoritmi-2), [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4).
+@ **Before this lesson**: [Dynamic programming](unit:progettazione-di-algoritmi-2), [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
+**Dopo questa lezione**: [Algoritmi di approssimazione](unit:progettazione-di-algoritmi-4).
+@ **After this lesson**: [Approximation algorithms](unit:progettazione-di-algoritmi-4).
 **Per approfondire**: L. R. Ford e D. R. Fulkerson, *Flows in Networks*, 1962; A. Schrijver, *On the History of the Transportation and Maximum Flow Problems*, 2002.
 @ **Further reading**: L. R. Ford and D. R. Fulkerson, *Flows in Networks*, 1962; A. Schrijver, *On the History of the Transportation and Maximum Flow Problems*, 2002.

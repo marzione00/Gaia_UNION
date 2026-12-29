@@ -1,6 +1,6 @@
 ---
 unit: rappresentazione-dellinformazione-1
-titolo: A row of zeros and ones
+titolo: Binary notation
 sottotitolo: Four boxes on or off can be a number, a word, a colour: everything depends on how they are read
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Two programs read the same bytes and show different results, neither reporting a
 - The meaning of a row of bits lies in the convention by which it is read.
 :::
 
-**Before this lesson**: powers of two, logarithms, and the way of adding them with [One layer at a time](unit:induzione-e-ricorrenze-1).
+**Before this lesson**: powers of two, logarithms, and the way of adding them with [The principle of induction](unit:induzione-e-ricorrenze-1).
 
-**After this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2). How much a message can be shortened is explained by [How many questions are needed](unit:entropia-e-informazione-1).
+**After this lesson**: [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2). How much a message can be shortened is explained by [Surprise and entropy](unit:entropia-e-informazione-1).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 2.

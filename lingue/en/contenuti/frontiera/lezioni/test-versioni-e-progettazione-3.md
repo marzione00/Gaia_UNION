@@ -1,6 +1,6 @@
 ---
 unit: test-versioni-e-progettazione-3
-titolo: The history of a project
+titolo: Version control
 sottotitolo: Snapshots tied to one another, two roads that come back together, and a name that changes if a single character changes
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ Someone changes a comma in the first of a hundred versions. How many names chang
 - The name of a version is a fingerprint of its whole past.
 :::
 
-**Before this lesson**: [Tests that write themselves](unit:test-versioni-e-progettazione-2), [Remembering the subproblems](unit:progettazione-di-algoritmi-2).
+**Before this lesson**: [Property-based testing](unit:test-versioni-e-progettazione-2), [Dynamic programming](unit:progettazione-di-algoritmi-2).
 
-**After this lesson**: [Parts that can be changed](unit:test-versioni-e-progettazione-4).
+**After this lesson**: [Cohesion, coupling, dependencies](unit:test-versioni-e-progettazione-4).
 
 **Further reading**: S. Chacon, B. Straub, *Pro Git*, 2014; S. Khanna, K. Kunal, B. C. Pierce, *A Formal Investigation of Diff3*, 2007.

@@ -1,6 +1,6 @@
 ---
 unit: qubit-2
-titolo: The sphere of states
+titolo: The Bloch sphere
 sottotitolo: Vectors, phases and two angles to describe every qubit
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -290,8 +290,8 @@ Which pair of states can be told apart with certainty by a single measurement?
 - Opposite points are orthogonal states. Phase gates rotate the sphere around the vertical axis.
 :::
 
-**Before this lesson**: [The coin that interferes](unit:qubit-1).
+**Before this lesson**: [Amplitudes and interference](unit:qubit-1).
 
-**After this lesson**: [Measuring along an axis](unit:qubit-3).
+**After this lesson**: [Measurement along an axis](unit:qubit-3).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, sections 1.2 and 2.1.

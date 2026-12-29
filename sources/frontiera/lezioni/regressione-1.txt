@@ -1,5 +1,5 @@
 unit: regressione-1
-titolo: Una retta con il suo dubbio ¦ A line with its doubt
+titolo: Regressione lineare semplice ¦ Simple linear regression
 sottotitolo: Quanto è incerta una pendenza, e fin dove si può prevedere ¦ How uncertain a slope is, and how far we can predict
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -259,8 +259,8 @@ Perché la fascia della media è più stretta sopra $\bar x$?
 - Oltre i dati le formule continuano a dare numeri, e il modello smette di garantirli.
 @ Beyond the data the formulas go on giving numbers, and the model stops guaranteeing them.
 :::
-**Prima di questa lezione**: [Prevedere, tarare, dubitare](unit:ortogonalita-e-minimi-quadrati-4); [Student e la deviazione sconosciuta](unit:intervalli-di-confidenza-2).
-@ **Before this lesson**: [Predicting, calibrating, doubting](unit:ortogonalita-e-minimi-quadrati-4); [Student and the unknown standard deviation](unit:intervalli-di-confidenza-2).
+**Prima di questa lezione**: [Regressione, taratura, incertezza](unit:ortogonalita-e-minimi-quadrati-4); [Distribuzione t di Student](unit:intervalli-di-confidenza-2).
+@ **Before this lesson**: [Regression, calibration, uncertainty](unit:ortogonalita-e-minimi-quadrati-4); [Student's t distribution](unit:intervalli-di-confidenza-2).
 **Dopo questa lezione**: [Il modello lineare](unit:regressione-2).
 @ **After this lesson**: [The linear model](unit:regressione-2).
 **Per approfondire**: D. A. Freedman, R. Pisani e R. Purves, *Statistics*, i capitoli da 10 a 12; A. Azzalini e A. W. Bowman, «A Look at Some Data on the Old Faithful Geyser», *Applied Statistics*, 1990.

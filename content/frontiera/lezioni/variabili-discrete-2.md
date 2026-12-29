@@ -1,6 +1,6 @@
 ---
 unit: variabili-discrete-2
-titolo: Media, varianza e tre leggi
+titolo: Varianza e principali leggi discrete
 sottotitolo: Contare i successi, aspettare il primo, contare gli arrivi
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ In cento minuti le chiamate hanno media $4$ e varianza $12$. Che cosa suggerisce
 - Molte occasioni rare portano alla legge di Poisson, con varianza uguale alla media.
 :::
 
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1).
 
-**Dopo questa lezione**: [Riconoscere la legge](unit:variabili-discrete-3).
+**Dopo questa lezione**: [Scelta del modello probabilistico](unit:variabili-discrete-3).
 
 **Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili discrete; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, i capitoli 3 e 4.

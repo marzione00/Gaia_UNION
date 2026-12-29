@@ -1,7 +1,7 @@
 ---
 unit: algoritmo-di-shor-3
-titolo: From the reading to the period
-sottotitolo: Continued fractions recognise a hidden denominator, and the algorithm is complete
+titolo: Continued fractions and period extraction
+sottotitolo: How a hidden denominator is recognised, and how the algorithm closes
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -284,8 +284,8 @@ In the complete algorithm, which part requires the quantum machine?
 - If the fraction has been simplified we try the multiples, or combine two readings; then we always check.
 :::
 
-**Before this lesson**: [The period in a state](unit:algoritmo-di-shor-2); [Congruences and inverses](unit:aritmetica-modulare-2).
+**Before this lesson**: [Preparation of the periodic state](unit:algoritmo-di-shor-2); [Congruences and inverses](unit:aritmetica-modulare-2).
 
-**After this lesson**: [How much it costs to break a key](unit:algoritmo-di-shor-4).
+**After this lesson**: [Resource estimates for RSA](unit:algoritmo-di-shor-4).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, section 3.7 and appendix K; G. H. Hardy, E. M. Wright, *An Introduction to the Theory of Numbers*, chapter X; M. Ekerå, “On completely factoring any integer efficiently in a single run of an order-finding algorithm”, 2021.

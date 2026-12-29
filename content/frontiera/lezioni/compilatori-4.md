@@ -1,6 +1,6 @@
 ---
 unit: compilatori-4
-titolo: Registri, interpreti e memoria
+titolo: Assegnazione dei registri e traduzione al volo
 sottotitolo: Pochi posti veloci per molti nomi, quando conviene tradurre mentre si esegue, e chi raccoglie ciò che nessuno usa più
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Un oggetto è raggiungibile da un nome vivo, e il programma non lo userà mai pi
 - Il raccoglitore tiene ciò che si può raggiungere dai nomi vivi e libera il resto.
 :::
 
-**Prima di questa lezione**: [Migliorare senza cambiare](unit:compilatori-3), [Visitare, collegare, colorare](unit:grafi-e-alberi-3).
+**Prima di questa lezione**: [Ottimizzazione del codice](unit:compilatori-3), [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3).
 
-**Dopo questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1).
+**Dopo questa lezione**: [Progettazione dei test e copertura](unit:test-versioni-e-progettazione-1).
 
 **Per approfondire**: G. J. Chaitin e altri, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.

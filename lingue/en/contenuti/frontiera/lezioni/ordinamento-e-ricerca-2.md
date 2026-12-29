@@ -1,6 +1,6 @@
 ---
 unit: ordinamento-e-ricerca-2
-titolo: The minimum of comparisons
+titolo: The lower bound on comparisons
 sottotitolo: Why nobody will ever sort an arbitrary list with fewer than log₂ n! questions
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -259,8 +259,8 @@ A list is sorted by date. It is sorted again by customer with a stable method. W
 - A stable sort preserves the order of equal elements.
 :::
 
-**Before this lesson**: [Putting in order](unit:ordinamento-e-ricerca-1), [How many questions are needed](unit:entropia-e-informazione-1).
+**Before this lesson**: [Elementary sorts and inversions](unit:ordinamento-e-ricerca-1), [Surprise and entropy](unit:entropia-e-informazione-1).
 
-**After this lesson**: [Around a pivot](unit:ordinamento-e-ricerca-3).
+**After this lesson**: [Quicksort and counting sort](unit:ordinamento-e-ricerca-3).
 
 **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 3, the section on minimum-comparison sorting; T. H. Cormen and others, *Introduction to Algorithms*, the chapter on sorting in linear time.

@@ -1,7 +1,7 @@
 ---
 unit: rappresentazione-dellinformazione-2
-titolo: Interi con il segno
-sottotitolo: Il complemento a due, una somma che va bene per tutti, e il momento in cui il contatore salta
+titolo: Interi con segno e complemento a due
+sottotitolo: Una somma che va bene per tutti, e il momento in cui il contatore salta
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -235,8 +235,8 @@ Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra,
 - Si trabocca quando due addendi dello stesso segno danno il segno opposto.
 :::
 
-**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [L'aritmetica dell'orologio](unit:aritmetica-modulare-1).
+**Prima di questa lezione**: [Numerazione binaria](unit:rappresentazione-dellinformazione-1), [Aritmetica delle classi di resto](unit:aritmetica-modulare-1).
 
-**Dopo questa lezione**: [La virgola che si sposta](unit:rappresentazione-dellinformazione-3); il circuito che somma è in [Dalle tavole ai circuiti](unit:logica-digitale-2).
+**Dopo questa lezione**: [Numeri in virgola mobile](unit:rappresentazione-dellinformazione-3); il circuito che somma è in [Tavole di verità e sintesi dei circuiti](unit:logica-digitale-2).
 
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 2; il rapporto della commissione d'inchiesta sul volo Ariane 501, 1996.

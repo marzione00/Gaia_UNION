@@ -1,6 +1,6 @@
 ---
 unit: doppia-fenditura-e-ampiezze-2
-titolo: Sommare prima di elevare
+titolo: Somma delle ampiezze
 sottotitolo: Tre regole per qualunque numero di strade
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Perché due lampadine sullo stesso muro non fanno strisce?
 - Sommare sulle stazioni intermedie è fare un prodotto di matrici.
 :::
 
-**Prima di questa lezione**: [Un elettrone alla volta](unit:doppia-fenditura-e-ampiezze-1); [La moneta che interferisce](unit:qubit-1).
+**Prima di questa lezione**: [Interferenza di singoli elettroni](unit:doppia-fenditura-e-ampiezze-1); [Ampiezze e interferenza](unit:qubit-1).
 
-**Dopo questa lezione**: [Due specchi e un fotone](unit:doppia-fenditura-e-ampiezze-3).
+**Dopo questa lezione**: [Interferometro di Mach-Zehnder](unit:doppia-fenditura-e-ampiezze-3).
 
 **Per approfondire**: R. Feynman, *QED. La strana teoria della luce e della materia*; R. Feynman, *La fisica di Feynman*, volume III, capitolo 3.

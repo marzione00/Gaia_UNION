@@ -1,7 +1,7 @@
 ---
 unit: osservabili-e-autovalori-3
-titolo: Domande che si disturbano
-sottotitolo: Quando l'ordine conta, e il principio di indeterminazione
+titolo: Commutatori e indeterminazione
+sottotitolo: Quando l'ordine delle misure conta
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -265,8 +265,8 @@ Due grandezze commutano. Quale frase è vera?
 - Il limite riguarda ciò che uno stato può possedere, prima ancora di qualunque disturbo.
 :::
 
-**Prima di questa lezione**: [Matrici che contengono domande](unit:osservabili-e-autovalori-2); [Misurare lungo un asse](unit:qubit-3).
+**Prima di questa lezione**: [Matrici associate alle grandezze](unit:osservabili-e-autovalori-2); [Misura lungo un asse](unit:qubit-3).
 
-**Dopo questa lezione**: [Energia, tempo, spinte](unit:osservabili-e-autovalori-4); [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4); [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
 
 **Per approfondire**: J. J. Sakurai, *Meccanica quantistica moderna*, sezioni 1.4 e 1.6; R. Feynman, *La fisica di Feynman*, volume III, capitoli 2 e 5; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, sezione 2.2.

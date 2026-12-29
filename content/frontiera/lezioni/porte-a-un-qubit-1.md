@@ -262,8 +262,8 @@ Che cosa permette a $\sqrt X$ di esistere su un qubit, quando nessuna macchina c
 - Le probabilità si sommano soltanto. Le ampiezze si possono anche cancellare, e questa è la differenza.
 :::
 
-**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2); [La porta che risponde](unit:misura-e-regola-di-born-1), per la differenza fra porte e misure.
+**Prima di questa lezione**: [Sfera di Bloch](unit:qubit-2); [La porta di misura](unit:misura-e-regola-di-born-1), per la differenza fra porte e misure.
 
-**Dopo questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2).
+**Dopo questa lezione**: [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.6; D. Deutsch, A. Ekert, R. Lupacchini, «Machines, Logic and Quantum Physics», 2000.

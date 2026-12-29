@@ -1,6 +1,6 @@
 ---
 unit: logica-digitale-2
-titolo: From tables to circuits
+titolo: Truth tables and circuit synthesis
 sottotitolo: A method for going from what we want to a drawing of gates, and a circuit that can add
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -256,8 +256,8 @@ To calculate $a-b$ with an adder the bits of $b$ are flipped and the first carry
 - As a chain the depth grows like $n$, as a tournament like $\log n$.
 :::
 
-**Before this lesson**: [Switches that decide](unit:logica-digitale-1), [Integers with a sign](unit:rappresentazione-dellinformazione-2).
+**Before this lesson**: [Logic gates](unit:logica-digitale-1), [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
 
-**After this lesson**: [Circuits that remember](unit:logica-digitale-3).
+**After this lesson**: [Synchronous memories and the clock signal](unit:logica-digitale-3).
 
 **Further reading**: D. Harris and S. Harris, *Digital Design and Computer Architecture*, chapters 2 and 5.

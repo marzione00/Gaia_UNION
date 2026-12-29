@@ -1,7 +1,7 @@
 ---
 unit: aritmetica-modulare-3
-titolo: Calculating with huge numbers
-sottotitolo: Powers by squaring, the theorems of Fermat and Euler, the Chinese remainder theorem
+titolo: Modular powers and the Chinese remainder theorem
+sottotitolo: Powers by squaring, the theorems of Fermat and Euler
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,6 +268,6 @@ We know the remainders of a number modulo $4$ and modulo $6$. Does the Chinese t
 
 **Before this lesson**: [Congruences and inverses](unit:aritmetica-modulare-2).
 
-**After this lesson**: [Codes, keys, calendars](unit:aritmetica-modulare-4), [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
+**After this lesson**: [Check codes and the RSA system](unit:aritmetica-modulare-4), [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
 
 **Further reading**: H. Davenport, *The Higher Arithmetic*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.

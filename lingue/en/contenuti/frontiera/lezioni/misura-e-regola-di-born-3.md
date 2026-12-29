@@ -1,6 +1,6 @@
 ---
 unit: misura-e-regola-di-born-3
-titolo: Telling two states apart
+titolo: State distinguishability and the Helstrom bound
 sottotitolo: How little one can err, and what it costs to be certain
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -266,8 +266,8 @@ With two states at $60°$, on $1000$ photons the three-answer instrument gives $
 - No gate, and no detector, can move two states further apart.
 :::
 
-**Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Trees, tables, ratios](unit:probabilita-e-teorema-di-bayes-3).
+**Before this lesson**: [The Born rule](unit:misura-e-regola-di-born-2); [Trees, tables, likelihood ratios](unit:probabilita-e-teorema-di-bayes-3).
 
-**After this lesson**: [Copies, trials, banknotes](unit:misura-e-regola-di-born-4); [Choosing the threshold](unit:classificazione-3).
+**After this lesson**: [The no-cloning theorem](unit:misura-e-regola-di-born-4); [Choice of the threshold and the ROC curve](unit:classificazione-3).
 
 **Further reading**: C. W. Helstrom, *Quantum Detection and Estimation Theory*, 1976; S. M. Barnett, S. Croke, “Quantum state discrimination”, 2009; M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, section 2.2.

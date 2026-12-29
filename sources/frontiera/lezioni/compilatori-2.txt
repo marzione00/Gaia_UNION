@@ -1,5 +1,5 @@
 unit: compilatori-2
-titolo: Tradurre un albero ¦ Translating a tree
+titolo: Generazione del codice ¦ Code generation
 sottotitolo: Da un'espressione a una fila di istruzioni, con una pila di valori e la prova che il risultato è lo stesso ¦ From an expression to a row of instructions, with a stack of values and the proof that the result is the same
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ Mentre si traduce un ciclo, perché il primo salto resta per un po' senza destin
 - Che la traduzione conservi il valore si dimostra per induzione sull'albero.
 @ That the translation preserves the value is proved by induction on the tree.
 :::
-**Prima di questa lezione**: [Dal testo all'albero](unit:compilatori-1), [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1).
-@ **Before this lesson**: [From text to tree](unit:compilatori-1), [From the program to the instructions](unit:istruzioni-e-assembly-1).
-**Dopo questa lezione**: [Migliorare senza cambiare](unit:compilatori-3).
-@ **After this lesson**: [Improving without changing](unit:compilatori-3).
+**Prima di questa lezione**: [Fasi della compilazione](unit:compilatori-1), [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1).
+@ **Before this lesson**: [Phases of compilation](unit:compilatori-1), [From the program to the instructions](unit:istruzioni-e-assembly-1).
+**Dopo questa lezione**: [Ottimizzazione del codice](unit:compilatori-3).
+@ **After this lesson**: [Code optimisation](unit:compilatori-3).
 **Per approfondire**: R. Nystrom, *Crafting Interpreters*, 2021; J. McCarthy, J. Painter, *Correctness of a Compiler for Arithmetic Expressions*, 1967.
 @ **Further reading**: R. Nystrom, *Crafting Interpreters*, 2021; J. McCarthy, J. Painter, *Correctness of a Compiler for Arithmetic Expressions*, 1967.

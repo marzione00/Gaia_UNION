@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-2
-titolo: Who answers the call
+titolo: Polymorphism and the substitution principle
 sottotitolo: The same message, many answers: how a program chooses the right method while it is running
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Twelve functions call `f.area()` on arbitrary shapes. The class Hexagon is added
 - "Is a" suggests descending, "has a" suggests containing; to reuse code it pays to contain.
 :::
 
-**Before this lesson**: [Objects that keep a promise](unit:oggetti-e-funzioni-1).
+**Before this lesson**: [Encapsulation and invariants](unit:oggetti-e-funzioni-1).
 
-**After this lesson**: [Functions that remember](unit:oggetti-e-funzioni-3).
+**After this lesson**: [Closures and pure functions](unit:oggetti-e-funzioni-3).
 
 **Further reading**: B. Liskov, J. Wing, *A Behavioral Notion of Subtyping*, 1994; J. Bloch, *Effective Java*, 2018.

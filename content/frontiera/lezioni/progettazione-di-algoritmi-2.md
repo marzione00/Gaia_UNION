@@ -1,7 +1,7 @@
 ---
 unit: progettazione-di-algoritmi-2
-titolo: Ricordare i sottoproblemi
-sottotitolo: La programmazione dinamica: una tabella in cui ogni casella si calcola una volta sola, e l'ultima è la risposta
+titolo: Programmazione dinamica
+sottotitolo: Una tabella in cui ogni casella si calcola una volta sola, e l'ultima è la risposta
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -275,7 +275,7 @@ Che cosa dice il principio di ottimalità?
 - Risalendo la tabella si ricostruiscono le scelte.
 :::
 
-**Prima di questa lezione**: [Scegliere il meglio, un passo alla volta](unit:progettazione-di-algoritmi-1), [Progettare con la ricorsione](unit:ricorsione-3).
+**Prima di questa lezione**: [Algoritmi golosi](unit:progettazione-di-algoritmi-1), [Progettazione ricorsiva degli algoritmi](unit:ricorsione-3).
 
 **Dopo questa lezione**: [Cammini, ordini, flussi](unit:progettazione-di-algoritmi-3).
 

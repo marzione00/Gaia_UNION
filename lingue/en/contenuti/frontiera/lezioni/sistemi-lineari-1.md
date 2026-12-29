@@ -1,6 +1,6 @@
 ---
 unit: sistemi-lineari-1
-titolo: One point that satisfies everyone
+titolo: Linear equations and their solution set
 sottotitolo: Lines, combinations and the three possible outcomes
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -237,6 +237,6 @@ A multiple of another row is added to a row. What is the effect on the system?
 
 **Before this lesson**: first-degree equations and lines in the plane, in the first galaxy.
 
-**After this lesson**: [Steps, rank and free parameters](unit:sistemi-lineari-2), where the table takes a shape that tells by itself how many solutions there are.
+**After this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2), where the table takes a shape that tells by itself how many solutions there are.
 
 **Further reading**: G. Strang, *Introduction to Linear Algebra*, the opening chapter on the row picture and the column picture.

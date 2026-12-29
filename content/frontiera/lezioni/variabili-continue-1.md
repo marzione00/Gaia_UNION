@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-1
-titolo: La probabilità come area
+titolo: Densità di probabilità
 sottotitolo: Quando i valori possibili sono infiniti, ogni punto pesa zero e un tratto pesa qualcosa
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ La curva $F$ è molto ripida attorno a $x=5$. Che cosa significa?
 - La densità ha un'unità di misura, e può superare uno.
 :::
 
-**Prima di questa lezione**: [Un numero deciso dal caso](unit:variabili-discrete-1).
+**Prima di questa lezione**: [Variabili aleatorie e valore atteso](unit:variabili-discrete-1).
 
-**Dopo questa lezione**: [Attese e campane](unit:variabili-continue-2).
+**Dopo questa lezione**: [Legge esponenziale e legge normale](unit:variabili-continue-2).
 
 **Per approfondire**: S. Ross, *Calcolo delle probabilità*, il capitolo sulle variabili continue; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5.

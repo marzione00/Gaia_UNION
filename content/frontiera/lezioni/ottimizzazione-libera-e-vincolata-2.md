@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-2
-titolo: Riconoscere un minimo
+titolo: Condizioni sufficienti e convessità
 sottotitolo: La prova delle derivate seconde, i casi in cui un minimo esiste di sicuro, le funzioni che ne hanno uno solo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -263,8 +263,8 @@ Quale funzione continua ha di sicuro un minimo globale?
 - In una funzione convessa ogni minimo locale è globale.
 :::
 
-**Prima di questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1). Per gli autovalori di una forma: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
+**Prima di questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1). Per gli autovalori di una forma: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2).
 
-**Dopo questa lezione**: [Il meglio, con un vincolo](unit:ottimizzazione-libera-e-vincolata-3).
+**Dopo questa lezione**: [Moltiplicatori di Lagrange](unit:ottimizzazione-libera-e-vincolata-3).
 
 **Per approfondire**: S. Boyd e L. Vandenberghe, *Convex Optimization*, i capitoli 2 e 3; C. Isenberg, *The Science of Soap Films and Soap Bubbles*.

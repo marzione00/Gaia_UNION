@@ -1,6 +1,6 @@
 ---
 unit: stima-4
-titolo: Stime al lavoro
+titolo: Stima bayesiana e limite di Cramér e Rao
 sottotitolo: Contare ciò che si nasconde e usare ciò che già si sapeva
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -236,8 +236,8 @@ Nel lago un terzo dei segni si è staccato prima della seconda cattura. La stima
 - Per contare una popolazione nascosta si confrontano due catture indipendenti.
 :::
 
-**Prima di questa lezione**: [Il valore più credibile](unit:stima-3); [Alberi, tabelle, rapporti](unit:probabilita-e-teorema-di-bayes-3).
+**Prima di questa lezione**: [Stima di massima verosimiglianza](unit:stima-3); [Alberi, tabelle, rapporti di verosimiglianza](unit:probabilita-e-teorema-di-bayes-3).
 
-**Dopo questa lezione**: [Una rete per un numero fisso](unit:intervalli-di-confidenza-1).
+**Dopo questa lezione**: [Significato di un intervallo di confidenza](unit:intervalli-di-confidenza-1).
 
 **Per approfondire**: B. Efron e C. Morris, «Stein's Paradox in Statistics», *Scientific American*, 1977; C. R. Rao, «Information and the Accuracy Attainable in the Estimation of Statistical Parameters», *Bulletin of the Calcutta Mathematical Society*, 1945.

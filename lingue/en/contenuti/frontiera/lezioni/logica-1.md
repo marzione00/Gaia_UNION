@@ -1,6 +1,6 @@
 ---
 unit: logica-1
-titolo: What follows from what
+titolo: Conditional statements and logical consequence
 sottotitolo: Four cards to turn over, and the difference between a true sentence and a valid argument
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi

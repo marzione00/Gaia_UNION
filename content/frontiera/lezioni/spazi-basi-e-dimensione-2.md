@@ -248,8 +248,8 @@ In $\mathcal{P}_3$ si considerano i polinomi con $p(0)=0$ e $p(1)=0$. Che dimens
 - Ogni condizione lineare indipendente abbassa la dimensione di uno.
 :::
 
-**Prima di questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1).
+**Prima di questa lezione**: [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1).
 
-**Dopo questa lezione**: [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3), con i procedimenti per ogni caso.
+**Dopo questa lezione**: [Costruzione e cambiamento di base](unit:spazi-basi-e-dimensione-3), con i procedimenti per ogni caso.
 
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, i primi due capitoli; P. Halmos, *Finite-Dimensional Vector Spaces*.

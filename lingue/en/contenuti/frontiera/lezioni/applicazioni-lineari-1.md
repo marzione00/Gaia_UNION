@@ -1,6 +1,6 @@
 ---
 unit: applicazioni-lineari-1
-titolo: What a matrix does
+titolo: Linear maps and matrices
 sottotitolo: From the table of numbers to the movement of the plane
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -240,8 +240,8 @@ A linear map takes vectors with five components to vectors with two. What is the
 - An $m\times n$ matrix takes $n$ numbers and returns $m$.
 :::
 
-**Before this lesson**: [Doing one thing, then another](unit:matrici-e-determinanti-1) and [How many directions are needed](unit:spazi-basi-e-dimensione-1).
+**Before this lesson**: [Composition of transformations](unit:matrici-e-determinanti-1) and [Linear combinations and independence](unit:spazi-basi-e-dimensione-1).
 
-**After this lesson**: [Null space, image and what is lost](unit:applicazioni-lineari-2).
+**After this lesson**: [Null space, image and the rank theorem](unit:applicazioni-lineari-2).
 
 **Further reading**: S. Lang, *Linear Algebra*, the chapter on linear maps; T. Needham, *Visual Complex Analysis*, for the geometric view of the transformations of the plane.

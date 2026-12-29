@@ -1,5 +1,5 @@
 unit: reti-4
-titolo: Dividersi un canale ¦ Sharing a channel
+titolo: Controllo della congestione ¦ Congestion control
 sottotitolo: Milioni di programmi rallentano da soli quando la rete è piena, senza un capo che lo ordini, e una pagina arriva sullo schermo ¦ Millions of programs slow down by themselves when the network is full, with no chief to order it, and a page reaches the screen
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -14,8 +14,8 @@ Un vigile centrale sarebbe impossibile: nessuno conosce la mappa delle conversaz
 
 # idea
 ::: idea Alzare la voce piano, abbassarla di colpo ¦ Raising the voice slowly, lowering it at once
-In una sala piena di gente che conversa ciascuno alza un po' la voce per farsi sentire meglio. Quando il rumore diventa insopportabile tutti si accorgono di non capire più nulla, e tutti abbassano **molto** la voce. Poi ricominciano ad alzarla piano. Chi parlava forte ha rinunciato a molto, chi parlava piano a poco. Dopo qualche giro le voci si somigliano.
-@ In a room full of people talking each raises their voice a little to be heard better. When the noise becomes unbearable everybody realises they no longer understand anything, and everybody lowers their voice **a lot**. Then they start raising it slowly again. Whoever was speaking loudly has given up a lot, whoever was speaking softly a little. After a few rounds the voices are alike.
+In una sala piena di gente che conversa ciascuno alza un po' la voce per farsi sentire meglio. Quando il rumore diventa insopportabile tutti si accorgono di non capire più nulla, e tutti abbassano **molto** la voce. Poi ricominciano ad alzarla piano. Chi parlava forte ha rinunciato a molto, chi parlava piano a poco. Dopo qualche giro le voci si somigliano. Nelle reti questo equilibrio si chiama **controllo della congestione**.
+@ In a room full of people talking each raises their voice a little to be heard better. When the noise becomes unbearable everybody realises they no longer understand anything, and everybody lowers their voice **a lot**. Then they start raising it slowly again. Whoever was speaking loudly has given up a lot, whoever was speaking softly a little. After a few rounds the voices are alike. In networks this balance is called **congestion control**.
 :::
 Nella rete la voce è la finestra: quanti pacchetti si tengono in volo. Il rumore insopportabile è un pacchetto perso, segno che da qualche parte un nodo è pieno. La regola è: aggiungi uno a ogni giro, dimezza a ogni perdita.
 @ In the network the voice is the window: how many packets are kept in flight. The unbearable noise is a lost packet, a sign that somewhere a node is full. The rule is: add one at every round, halve at every loss.
@@ -281,9 +281,9 @@ Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che co
 - Una pagina piccola costa andate e ritorno: contano la distanza e il numero di passi.
 @ A small page costs round trips: distance and number of steps count.
 :::
-**Prima di questa lezione**: [Consegna garantita](unit:reti-3).
-@ **Before this lesson**: [Guaranteed delivery](unit:reti-3).
-**Dopo questa lezione**: [Interrogare una tabella](unit:basi-di-dati-1).
-@ **After this lesson**: [Querying a table](unit:basi-di-dati-1).
+**Prima di questa lezione**: [Trasmissione affidabile](unit:reti-3).
+@ **Before this lesson**: [Reliable transmission](unit:reti-3).
+**Dopo questa lezione**: [Interrogazioni in SQL](unit:basi-di-dati-1).
+@ **After this lesson**: [Queries in SQL](unit:basi-di-dati-1).
 **Per approfondire**: V. Jacobson e M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu e R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.
 @ **Further reading**: V. Jacobson and M. Karels, *Congestion Avoidance and Control*, 1988; D. Chiu and R. Jain, *Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks*, 1989.

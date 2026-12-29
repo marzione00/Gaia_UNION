@@ -55,7 +55,7 @@ We use the processors of the **x86-64** family, those of almost all laptops and 
 The state consists of sixteen **registers** of $64$ bits, called `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` and from `r8` to `r15`; of the register `rip`, which contains the address of the next instruction; of a few bits called **flags**; and of the **memory**, a row of numbered bytes. An **instruction** is a function that turns one state into another.
 :::
 
-The processor repeats the same cycle for ever. It **reads** the bytes at address `rip`. It **deciphers** them: which operation, on which registers. It **executes**. It takes `rip` to the next instruction. The cycle is a state machine, like those of [Building a machine](unit:logica-digitale-4).
+The processor repeats the same cycle for ever. It **reads** the bytes at address `rip`. It **deciphers** them: which operation, on which registers. It **executes**. It takes `rip` to the next instruction. The cycle is a state machine, like those of [Finite-state machines](unit:logica-digitale-4).
 
 | Instruction | Effect |
 |---|---|
@@ -220,7 +220,7 @@ What does `lea rax, [rbx + 4*rcx]` do?
 - The architecture is the contract between the bytes of a program and whoever executes them.
 :::
 
-**Before this lesson**: [Building a machine](unit:logica-digitale-4), [Integers with a sign](unit:rappresentazione-dellinformazione-2).
+**Before this lesson**: [Finite-state machines](unit:logica-digitale-4), [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
 
 **After this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2). To write longer programs there is the assembly laboratory of [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
 

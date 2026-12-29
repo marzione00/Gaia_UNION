@@ -1,6 +1,6 @@
 ---
 unit: algoritmo-di-shor-1
-titolo: Factoring by looking for a period
+titolo: Factoring and period finding
 sottotitolo: The piece of ordinary mathematics that turns a hard problem into the search for a rhythm
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ You have found $r=10$, and $a^5\equiv-1\pmod n$. What do you do?
 - The only slow step is finding $r$. With the period of the encrypted text one reads an RSA message even without the factors.
 :::
 
-**Before this lesson**: [Calculating with huge numbers](unit:aritmetica-modulare-3); [Codes, keys, calendars](unit:aritmetica-modulare-4).
+**Before this lesson**: [Modular powers and the Chinese remainder theorem](unit:aritmetica-modulare-3); [Check codes and the RSA system](unit:aritmetica-modulare-4).
 
-**After this lesson**: [The period in a state](unit:algoritmo-di-shor-2).
+**After this lesson**: [Preparation of the periodic state](unit:algoritmo-di-shor-2).
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.1, 3.2, 3.3 and 3.10; P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer”, 1997; G. L. Miller, “Riemann's hypothesis and tests for primality”, 1976.

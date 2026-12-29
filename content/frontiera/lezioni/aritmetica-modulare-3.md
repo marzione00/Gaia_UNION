@@ -1,7 +1,7 @@
 ---
 unit: aritmetica-modulare-3
-titolo: Calcolare con numeri enormi
-sottotitolo: Potenze per quadrati, i teoremi di Fermat e di Eulero, il teorema cinese dei resti
+titolo: Potenze modulari e teorema cinese dei resti
+sottotitolo: Potenze per quadrati, i teoremi di Fermat e di Eulero
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,6 +268,6 @@ Di un numero si conoscono i resti modulo $4$ e modulo $6$. Il teorema cinese gar
 
 **Prima di questa lezione**: [Congruenze e inversi](unit:aritmetica-modulare-2).
 
-**Dopo questa lezione**: [Codici, chiavi, calendari](unit:aritmetica-modulare-4), [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
+**Dopo questa lezione**: [Codici di controllo e sistema RSA](unit:aritmetica-modulare-4), [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
 
 **Per approfondire**: H. Davenport, *Aritmetica superiore*; V. Shoup, *A Computational Introduction to Number Theory and Algebra*.

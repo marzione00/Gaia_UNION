@@ -1,6 +1,6 @@
 ---
 unit: entropia-e-informazione-4
-titolo: Password, modelli, canali
+titolo: Password, modelli, canali di trasmissione
 sottotitolo: La stessa unità di misura per chi difende un segreto, chi addestra una rete e chi parla nel rumore
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -234,6 +234,6 @@ Una linea ha capacità $0{,}5$. Un ingegnere vuole trasmettere a velocità $0{,}
 - Sotto la capacità gli errori si possono rendere rari quanto si vuole.
 :::
 
-**Prima di questa lezione**: [Scrivere con meno bit](unit:entropia-e-informazione-3).
+**Prima di questa lezione**: [Codifica senza perdite](unit:entropia-e-informazione-3).
 
 **Per approfondire**: D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli 1, 9 e 10; T. M. Cover e J. A. Thomas, *Elements of Information Theory*, il capitolo 7.

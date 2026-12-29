@@ -1,5 +1,5 @@
 unit: test-versioni-e-progettazione-2
-titolo: Prove che si scrivono da sole ¦ Tests that write themselves
+titolo: Test basati su proprietà ¦ Property-based testing
 sottotitolo: Dire che cosa deve valere sempre, lasciare che il caso cerchi un controesempio, e rimpicciolirlo finché il difetto si vede ¦ Saying what must always hold, letting chance look for a counterexample, and shrinking it until the defect shows
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,9 +274,9 @@ Mille casi a sorte senza errori. Quale conclusione è corretta?
 - Dimezzando la storia si trova in dieci prove la versione colpevole fra mille.
 @ By halving the history the guilty version is found among a thousand in ten tests.
 :::
-**Prima di questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1), [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
-@ **Before this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1), [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
-**Dopo questa lezione**: [La storia di un progetto](unit:test-versioni-e-progettazione-3).
-@ **After this lesson**: [The history of a project](unit:test-versioni-e-progettazione-3).
+**Prima di questa lezione**: [Progettazione dei test e copertura](unit:test-versioni-e-progettazione-1), [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
+@ **Before this lesson**: [Test design and coverage](unit:test-versioni-e-progettazione-1), [Events, rules, independence](unit:probabilita-e-teorema-di-bayes-2).
+**Dopo questa lezione**: [Controllo di versione](unit:test-versioni-e-progettazione-3).
+@ **After this lesson**: [Version control](unit:test-versioni-e-progettazione-3).
 **Per approfondire**: K. Claessen, J. Hughes, *QuickCheck*, 2000; A. Zeller, *Why Programs Fail*, 2009.
 @ **Further reading**: K. Claessen, J. Hughes, *QuickCheck*, 2000; A. Zeller, *Why Programs Fail*, 2009.

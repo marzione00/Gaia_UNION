@@ -1,6 +1,6 @@
 ---
 unit: probabilita-e-teorema-di-bayes-3
-titolo: Alberi, tabelle, rapporti
+titolo: Alberi, tabelle, rapporti di verosimiglianza
 sottotitolo: Tre modi di scrivere lo stesso conto, e uno che si fa a mente
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -251,6 +251,6 @@ Due testimoni raccontano la stessa versione. Quando è lecito moltiplicare i lor
 
 **Prima di questa lezione**: [Eventi, regole, indipendenza](unit:probabilita-e-teorema-di-bayes-2).
 
-**Dopo questa lezione**: [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+**Dopo questa lezione**: [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
 
 **Per approfondire**: S. B. McGrayne, *The Theory That Would Not Die*, la storia del teorema; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, il capitolo 3.

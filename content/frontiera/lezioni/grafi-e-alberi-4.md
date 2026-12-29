@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-4
-titolo: Mappe, reti, pagine
+titolo: Cammini minimi, reti, PageRank
 sottotitolo: La strada più veloce, i collegamenti da cui dipende tutto, e come si misura l'importanza di una pagina
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -285,8 +285,8 @@ Una pagina riceve un rimando da $P$, importanza $0{,}10$ e due rimandi in uscita
 - Prima si sceglie che cosa minimizzare, poi l'algoritmo.
 :::
 
-**Prima di questa lezione**: [Visitare, collegare, colorare](unit:grafi-e-alberi-3), [Circuiti, programmi, rompicapi](unit:logica-4).
+**Prima di questa lezione**: [Visite, alberi di copertura, colorazioni](unit:grafi-e-alberi-3), [Circuiti, vincoli e soddisfacibilità](unit:logica-4).
 
-**Dopo questa lezione**: [Vibrazioni, inerzia, nuvole di dati](unit:teorema-spettrale-e-forme-quadratiche-4), [Password, mani di carte, reti](unit:combinatoria-4).
+**Dopo questa lezione**: [Modi normali, inerzia, covarianza](unit:teorema-spettrale-e-forme-quadratiche-4), [Probabilità, sicurezza, collaudo](unit:combinatoria-4).
 
 **Per approfondire**: J. Kleinberg e É. Tardos, *Algorithm Design*; A. Langville e C. Meyer, *Google's PageRank and Beyond*.

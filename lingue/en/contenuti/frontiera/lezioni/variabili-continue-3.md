@@ -1,6 +1,6 @@
 ---
 unit: variabili-continue-3
-titolo: Transforming and generating
+titolo: Transformation and generation of variables
 sottotitolo: How a density changes when the variable changes, and how to obtain any distribution from one random number
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ $X$ is positive and varies. Compared with $\tfrac1{E(X)}$, the value of $E\!\lef
 - The mean of a curved function differs from the function of the mean.
 :::
 
-**Before this lesson**: [Waits and bells](unit:variabili-continue-2).
+**Before this lesson**: [Exponential and normal distributions](unit:variabili-continue-2).
 
-**After this lesson**: [Measurements, failures, queues](unit:variabili-continue-4).
+**After this lesson**: [Measurements, reliability, queues](unit:variabili-continue-4).
 
 **Further reading**: L. Devroye, *Non-Uniform Random Variate Generation*, chapter 2; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 8.

@@ -1,6 +1,6 @@
 ---
 unit: transformer-1
-titolo: Parole in numeri
+titolo: Token e vettori delle parole
 sottotitolo: Pezzi di parola, righe di una tabella, e un segno per ogni posto
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ Dopo l'addestramento le righe di «lunedì» e «martedì» sono quasi uguali. C
 - La rete vede numeri di riga: lettere e pregiudizi le arrivano solo attraverso i testi.
 :::
 
-**Prima di questa lezione**: [Un neurone, poi molti](unit:gradiente-e-retropropagazione-1); [Scrivere con meno bit](unit:entropia-e-informazione-3).
+**Prima di questa lezione**: [Neurone artificiale e approssimazione universale](unit:gradiente-e-retropropagazione-1); [Codifica senza perdite](unit:entropia-e-informazione-3).
 
-**Dopo questa lezione**: [L'attenzione](unit:transformer-2).
+**Dopo questa lezione**: [Meccanismo di attenzione](unit:transformer-2).
 
 **Per approfondire**: R. Sennrich, B. Haddow, A. Birch, «Neural Machine Translation of Rare Words with Subword Units», 2015; T. Mikolov e altri, «Efficient Estimation of Word Representations in Vector Space», 2013; D. Jurafsky, J. Martin, *Speech and Language Processing*, capitoli 2 e 6.

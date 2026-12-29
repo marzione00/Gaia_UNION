@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-3
-titolo: Looking for the weak spot
+titolo: Adversarial examples
 sottotitolo: How little it takes to deceive a network, and how to make it sturdier
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 A stop sign has two strips of tape on it. You recognise it without thinking. A car's system reads a speed limit. And yet on the test photos its accuracy was very high. What did that accuracy measure, and what did it forget?
 :::
 
-A test on cases taken at random says how it goes **usually**. Someone who wants to make you err chooses the worst case instead. They are two distant questions, and a network may be excellent at the first and very fragile at the second.
+A test on cases taken at random says how it goes **usually**. Someone who wants to make you err chooses the worst case instead. They are two distant questions, and a network may be excellent at the first and very fragile at the second. Cases built on purpose to deceive a network are called **adversarial examples**.
 
 ## The idea in words {#idea}
 
@@ -270,8 +270,8 @@ A company keeps the weights of its network secret, and feels protected. Why is i
 - We defend ourselves by training on the worst case, checking the data, and leaving serious decisions to a person.
 :::
 
-**Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Sharing the credit](unit:spiegabilita-e-limiti-2).
+**Before this lesson**: [The backpropagation algorithm](unit:gradiente-e-retropropagazione-2); [Shapley values](unit:spiegabilita-e-limiti-2).
 
-**After this lesson**: [When not to trust](unit:spiegabilita-e-limiti-4).
+**After this lesson**: [Fairness and reliability of models](unit:spiegabilita-e-limiti-4).
 
 **Further reading**: I. Goodfellow, J. Shlens, C. Szegedy, “Explaining and Harnessing Adversarial Examples”, 2015; A. Madry and others, “Towards Deep Learning Models Resistant to Adversarial Attacks”, 2018; N. Carlini and others, “On Evaluating Adversarial Robustness”, 2019.

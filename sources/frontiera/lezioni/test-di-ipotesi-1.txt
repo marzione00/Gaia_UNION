@@ -1,5 +1,5 @@
 unit: test-di-ipotesi-1
-titolo: Quanto è strano ¦ How strange it is
+titolo: Ipotesi nulla e valore p ¦ The null hypothesis and the p-value
 sottotitolo: Una tazza di tè, una supposizione da mettere in difficoltà e il significato di p ¦ A cup of tea, a supposition to put in difficulty and the meaning of p
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -260,9 +260,9 @@ Un quotidiano scrive: «Risultato significativo: la probabilità che sia dovuto 
 - Significativo vuol dire difficile da attribuire al caso; quanto conti lo dice l'intervallo.
 @ Significant means hard to attribute to chance; how much it matters is told by the interval.
 :::
-**Prima di questa lezione**: [Leggere un margine d'errore](unit:intervalli-di-confidenza-4).
-@ **Before this lesson**: [Reading a margin of error](unit:intervalli-di-confidenza-4).
-**Dopo questa lezione**: [Errori di due specie](unit:test-di-ipotesi-2).
-@ **After this lesson**: [Errors of two kinds](unit:test-di-ipotesi-2).
+**Prima di questa lezione**: [Interpretazione del margine d'errore](unit:intervalli-di-confidenza-4).
+@ **Before this lesson**: [Interpretation of the margin of error](unit:intervalli-di-confidenza-4).
+**Dopo questa lezione**: [Errori di prima e di seconda specie](unit:test-di-ipotesi-2).
+@ **After this lesson**: [Type I and type II errors](unit:test-di-ipotesi-2).
 **Per approfondire**: R. A. Fisher, *The Design of Experiments*, il capitolo 2; R. L. Wasserstein e N. A. Lazar, «The ASA Statement on p-Values», *The American Statistician*, 2016.
 @ **Further reading**: R. A. Fisher, *The Design of Experiments*, chapter 2; R. L. Wasserstein and N. A. Lazar, “The ASA Statement on p-Values”, *The American Statistician*, 2016.

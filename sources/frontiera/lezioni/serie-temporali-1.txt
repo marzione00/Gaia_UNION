@@ -1,5 +1,5 @@
 unit: serie-temporali-1
-titolo: Dati in fila ¦ Data in a row
+titolo: Scomposizione di una serie ¦ Decomposition of a series
 sottotitolo: Separare ciò che cresce, ciò che torna e ciò che resta ¦ Separating what grows, what returns and what is left
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -266,9 +266,9 @@ Che cosa resta uguale se i trentadue trimestri vengono rimescolati a caso?
 - Onde che crescono con il livello chiedono i logaritmi.
 @ Waves that grow with the level call for logarithms.
 :::
-**Prima di questa lezione**: [Controllare un modello](unit:regressione-4); [Il modello lineare](unit:regressione-2).
-@ **Before this lesson**: [Checking a model](unit:regressione-4); [The linear model](unit:regressione-2).
-**Dopo questa lezione**: [La memoria di una serie](unit:serie-temporali-2).
-@ **After this lesson**: [The memory of a series](unit:serie-temporali-2).
+**Prima di questa lezione**: [Diagnostica del modello](unit:regressione-4); [Il modello lineare](unit:regressione-2).
+@ **Before this lesson**: [Model diagnostics](unit:regressione-4); [The linear model](unit:regressione-2).
+**Dopo questa lezione**: [Autocorrelazione e modelli autoregressivi](unit:serie-temporali-2).
+@ **After this lesson**: [Autocorrelation and autoregressive models](unit:serie-temporali-2).
 **Per approfondire**: R. J. Hyndman e G. Athanasopoulos, *Forecasting: Principles and Practice*, il capitolo 3; J. Durbin e S. J. Koopman, *Time Series Analysis by State Space Methods*, da cui vengono i dati sul gas.
 @ **Further reading**: R. J. Hyndman and G. Athanasopoulos, *Forecasting: Principles and Practice*, chapter 3; J. Durbin and S. J. Koopman, *Time Series Analysis by State Space Methods*, from which the gas data come.

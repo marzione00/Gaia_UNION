@@ -1,5 +1,5 @@
 unit: gruppi-anelli-e-campi-finiti-3
-titolo: Costruire un campo finito ¦ Building a finite field
+titolo: Costruzione di un campo finito ¦ Construction of a finite field
 sottotitolo: Polinomi al posto dei numeri, un polinomio irriducibile al posto di un primo: così ogni byte si può dividere per un altro ¦ Polynomials in place of numbers, an irreducible polynomial in place of a prime: this is how any byte can be divided by another
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -303,7 +303,7 @@ Perché il polinomio $f$ deve essere irriducibile?
 :::
 **Prima di questa lezione**: [Gruppi, anelli, campi](unit:gruppi-anelli-e-campi-finiti-2).
 @ **Before this lesson**: [Groups, rings, fields](unit:gruppi-anelli-e-campi-finiti-2).
-**Dopo questa lezione**: [Correggere errori, scambiare chiavi](unit:gruppi-anelli-e-campi-finiti-4).
-@ **After this lesson**: [Correcting errors, exchanging keys](unit:gruppi-anelli-e-campi-finiti-4).
+**Dopo questa lezione**: [Codici di Reed-Solomon e scambio di chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+@ **After this lesson**: [Reed-Solomon codes and key exchange](unit:gruppi-anelli-e-campi-finiti-4).
 **Per approfondire**: R. Lidl e H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen e V. Rijmen, *The Design of Rijndael*.
 @ **Further reading**: R. Lidl and H. Niederreiter, *Introduction to Finite Fields and their Applications*; J. Daemen and V. Rijmen, *The Design of Rijndael*.

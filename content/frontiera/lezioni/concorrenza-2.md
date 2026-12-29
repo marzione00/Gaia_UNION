@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-2
-titolo: Aspettare il proprio turno
+titolo: Mutua esclusione e stallo
 sottotitolo: Una serratura mette in fila chi vuole passare; due serrature prese nell'ordine sbagliato fermano tutti
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -237,8 +237,8 @@ Un programma smette di rispondere, con il processore allo zero per cento. Che co
 - Una sezione critica breve vale più di molti fili.
 :::
 
-**Prima di questa lezione**: [Due mani sullo stesso foglio](unit:concorrenza-1), [Transazioni](unit:basi-di-dati-4).
+**Prima di questa lezione**: [Corse critiche](unit:concorrenza-1), [Transazioni](unit:basi-di-dati-4).
 
-**Dopo questa lezione**: [Scambiarsi messaggi](unit:concorrenza-3).
+**Dopo questa lezione**: [Passaggio di messaggi](unit:concorrenza-3).
 
 **Per approfondire**: E. W. Dijkstra, *Cooperating Sequential Processes*, 1965; E. G. Coffman, M. J. Elphick, A. Shoshani, *System Deadlocks*, 1971.

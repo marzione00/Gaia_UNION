@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-1
-titolo: Frecce che girano, sistemi che si uniscono
+titolo: Numeri complessi e prodotto tensoriale
 sottotitolo: Numeri con una direzione, e il modo di descrivere due cose insieme
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -229,8 +229,8 @@ Due coppie di monete hanno le stesse probabilità per ogni singola moneta. Le du
 - Quasi tutti i vettori del sistema composto sfuggono ai prodotti; per due sistemi a due stati decide $c_{11}c_{22}=c_{12}c_{21}$.
 :::
 
-**Prima di questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+**Prima di questa lezione**: [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
 
-**Dopo questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2).
+**Dopo questa lezione**: [Prodotto hermitiano e matrici unitarie](unit:spazi-complessi-e-prodotto-tensoriale-2).
 
 **Per approfondire**: T. Needham, *Visual Complex Analysis*, il primo capitolo; R. Feynman, *QED: la strana teoria della luce e della materia*, dove le ampiezze sono raccontate come lancette.

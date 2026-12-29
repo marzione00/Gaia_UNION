@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-3
-titolo: Quale test per quali dati
+titolo: Scelta del test
 sottotitolo: Misure, coppie e conteggi: la domanda sceglie il calcolo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -233,8 +233,8 @@ Quaranta persone si pesano prima e dopo un mese di camminate. Un collega usa il 
 - Con conteggi attesi piccoli si usa il calcolo esatto.
 :::
 
-**Prima di questa lezione**: [Errori di due specie](unit:test-di-ipotesi-2).
+**Prima di questa lezione**: [Errori di prima e di seconda specie](unit:test-di-ipotesi-2).
 
-**Dopo questa lezione**: [Molti test, molte trappole](unit:test-di-ipotesi-4).
+**Dopo questa lezione**: [Confronti multipli](unit:test-di-ipotesi-4).
 
 **Per approfondire**: R. A. Fisher, «Has Mendel's Work Been Rediscovered?», *Annals of Science*, 1936; R. J. M. Dawson, «The “Unusual Episode” Data Revisited», *Journal of Statistics Education*, 1995.

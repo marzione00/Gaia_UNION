@@ -1,5 +1,5 @@
 unit: funzioni-di-piu-variabili-4
-titolo: Errori, reti, temperature ¦ Errors, networks, temperatures
+titolo: Propagazione delle incertezze e retropropagazione ¦ Propagation of uncertainties and backpropagation
 sottotitolo: Il gradiente nei laboratori di misura, nelle reti neurali e nelle equazioni della fisica ¦ The gradient in measurement laboratories, in neural networks and in the equations of physics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ La retropropagazione conviene rispetto alla catena in avanti quando:
 - Un gradiente scritto a mano si controlla sempre con le differenze finite.
 @ A gradient written by hand is always checked with finite differences.
 :::
-**Prima di questa lezione**: [Catene e seconde derivate](unit:funzioni-di-piu-variabili-3). Per le incertezze: [Covarianza e indipendenza](unit:variabili-congiunte-2).
-@ **Before this lesson**: [Chains and second derivatives](unit:funzioni-di-piu-variabili-3). For uncertainties: [Covariance and independence](unit:variabili-congiunte-2).
-**Dopo questa lezione**: [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
-@ **After this lesson**: [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
+**Prima di questa lezione**: [Regola della catena e derivate seconde](unit:funzioni-di-piu-variabili-3). Per le incertezze: [Covarianza e indipendenza](unit:variabili-congiunte-2).
+@ **Before this lesson**: [The chain rule and second derivatives](unit:funzioni-di-piu-variabili-3). For uncertainties: [Covariance and independence](unit:variabili-congiunte-2).
+**Dopo questa lezione**: [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1).
+@ **After this lesson**: [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1).
 **Per approfondire**: J. R. Taylor, *Introduzione all'analisi degli errori*; D. E. Rumelhart, G. E. Hinton e R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.
 @ **Further reading**: J. R. Taylor, *An Introduction to Error Analysis*; D. E. Rumelhart, G. E. Hinton and R. J. Williams, *Learning representations by back-propagating errors*, Nature, 1986.

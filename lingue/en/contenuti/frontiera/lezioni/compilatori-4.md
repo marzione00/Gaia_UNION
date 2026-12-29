@@ -1,6 +1,6 @@
 ---
 unit: compilatori-4
-titolo: Registers, interpreters and memory
+titolo: Register assignment and just-in-time translation
 sottotitolo: Few fast places for many names, when it pays to translate while running, and who collects what nobody uses any more
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ An object is reachable from a live name, and the program will never use it again
 - The collector keeps what can be reached from the live names and frees the rest.
 :::
 
-**Before this lesson**: [Improving without changing](unit:compilatori-3), [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**Before this lesson**: [Code optimisation](unit:compilatori-3), [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
 
-**After this lesson**: [Testing to find errors](unit:test-versioni-e-progettazione-1).
+**After this lesson**: [Test design and coverage](unit:test-versioni-e-progettazione-1).
 
 **Further reading**: G. J. Chaitin and others, *Register Allocation via Coloring*, 1981; K. Thompson, *Reflections on Trusting Trust*, 1984.

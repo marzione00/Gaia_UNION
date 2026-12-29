@@ -1,6 +1,6 @@
 ---
 unit: curve-superfici-e-campi-4
-titolo: Vortici e sorgenti
+titolo: Divergenza, rotore, teorema di Stokes
 sottotitolo: Due numeri in ogni punto di un campo, e le leggi della fisica che si scrivono con loro
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Qualcuno afferma di avere un campo $\mathbf F=\nabla U$, con $U$ liscia, e circo
 - Bilanci di massa, calore e carica diventano equazioni in ogni punto.
 :::
 
-**Prima di questa lezione**: [Il lavoro lungo una strada](unit:curve-superfici-e-campi-3).
+**Prima di questa lezione**: [Lavoro e campi conservativi](unit:curve-superfici-e-campi-3).
 
-**Dopo questa lezione**: il settore di analisi è completo. Un buon passo successivo è [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4), dove l'equazione del calore spegne le armoniche una per una.
+**Dopo questa lezione**: il settore di analisi è completo. Un buon passo successivo è [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4), dove l'equazione del calore spegne le armoniche una per una.
 
 **Per approfondire**: H. M. Schey, *Div, Grad, Curl, and All That*; R. P. Feynman, R. B. Leighton e M. Sands, *La fisica di Feynman*, volume 2, i capitoli 2 e 3.

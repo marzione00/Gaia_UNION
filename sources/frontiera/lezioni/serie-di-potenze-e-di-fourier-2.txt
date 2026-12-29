@@ -274,9 +274,9 @@ Una successione di funzioni continue converge in ogni punto a una funzione con u
 - Su dischi più piccoli la convergenza è uniforme, e questo autorizza derivate e integrali termine per termine.
 @ On smaller discs the convergence is uniform, and this authorises derivatives and integrals term by term.
 :::
-**Prima di questa lezione**: [Funzioni fatte di potenze](unit:serie-di-potenze-e-di-fourier-1).
-@ **Before this lesson**: [Functions made of powers](unit:serie-di-potenze-e-di-fourier-1).
-**Dopo questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
-@ **After this lesson**: [Taking a wave apart](unit:serie-di-potenze-e-di-fourier-3).
+**Prima di questa lezione**: [Serie di potenze](unit:serie-di-potenze-e-di-fourier-1).
+@ **Before this lesson**: [Power series](unit:serie-di-potenze-e-di-fourier-1).
+**Dopo questa lezione**: [Serie di Fourier](unit:serie-di-potenze-e-di-fourier-3).
+@ **After this lesson**: [Fourier series](unit:serie-di-potenze-e-di-fourier-3).
 **Per approfondire**: T. Needham, *Visual Complex Analysis*, il capitolo 2; M. Spivak, *Calculus*, il capitolo 24.
 @ **Further reading**: T. Needham, *Visual Complex Analysis*, chapter 2; M. Spivak, *Calculus*, chapter 24.

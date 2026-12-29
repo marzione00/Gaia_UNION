@@ -1,6 +1,6 @@
 ---
 unit: raggruppamento-4
-titolo: Quanti gruppi ci sono davvero
+titolo: Scelta del numero di gruppi
 sottotitolo: Confrontarsi con il caso, con sé stessi e con chi conosce il campo
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -260,8 +260,8 @@ Tre criteri consigliano quattro gruppi. Che cosa manca per sostenere che i grupp
 - Un raggruppamento è un'ipotesi: la conferma viene da misure che non ha usato.
 :::
 
-**Prima di questa lezione**: [Alberi e densità](unit:raggruppamento-3); [Esami a rotazione](unit:impostazione-e-validazione-3).
+**Prima di questa lezione**: [Metodi gerarchici e metodi di densità](unit:raggruppamento-3); [Validazione incrociata](unit:impostazione-e-validazione-3).
 
-**Dopo questa lezione**: [L'ombra più lunga](unit:analisi-delle-componenti-principali-1).
+**Dopo questa lezione**: [Direzione di massima varianza](unit:analisi-delle-componenti-principali-1).
 
 **Per approfondire**: R. Tibshirani, G. Walther, T. Hastie, «Estimating the Number of Clusters in a Data Set via the Gap Statistic», *Journal of the Royal Statistical Society B*, 2001; P. J. Rousseeuw, «Silhouettes», *Journal of Computational and Applied Mathematics*, 1987.

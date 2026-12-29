@@ -1,6 +1,6 @@
 ---
 unit: anova-e-test-non-parametrici-4
-titolo: Soltanto l'ordine
+titolo: Test basati sui ranghi
 sottotitolo: Che cosa resta di un test quando dei numeri si conserva solo il posto in fila
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Si prende il logaritmo di tutti i dati, positivi. Che cosa succede a $U$ e al $t
 - La quota di coppie vinte dice quanto è grande l'effetto.
 :::
 
-**Prima di questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3); [Quantili, scarti, forme](unit:statistica-descrittiva-2).
+**Prima di questa lezione**: [Confronti, blocchi, interazioni](unit:anova-e-test-non-parametrici-3); [Quantili, scarti, asimmetria](unit:statistica-descrittiva-2).
 
-**Dopo questa lezione**: [Dati in fila](unit:serie-temporali-1).
+**Dopo questa lezione**: [Scomposizione di una serie](unit:serie-temporali-1).
 
 **Per approfondire**: F. Wilcoxon, «Individual Comparisons by Ranking Methods», *Biometrics Bulletin*, 1945; M. Hollander, D. A. Wolfe ed E. Chicken, *Nonparametric Statistical Methods*, i capitoli 3 e 4.

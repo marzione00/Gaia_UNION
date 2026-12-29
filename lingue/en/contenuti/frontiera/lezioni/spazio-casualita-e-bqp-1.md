@@ -1,6 +1,6 @@
 ---
 unit: spazio-casualita-e-bqp-1
-titolo: Counting the cells
+titolo: Space complexity
 sottotitolo: Time goes by only once, memory is wiped and reused. This is why it is worth much more
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -247,8 +247,8 @@ A deterministic machine passes twice through the same situation: same state, sam
 - Saying who wins a game with alternating choices is the typical problem of PSPACE.
 :::
 
-**Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [Connectives and quantifiers](unit:logica-2).
+**Before this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3), [Connectives and quantifiers](unit:logica-2).
 
-**After this lesson**: [Tossing a coin](unit:spazio-casualita-e-bqp-2).
+**After this lesson**: [Probabilistic algorithms and the class BPP](unit:spazio-casualita-e-bqp-2).
 
 **Further reading**: S. Arora, B. Barak, *Computational Complexity: A Modern Approach*, 2009; R. Williams, *Simulating Time With Square-Root Space*, 2025.

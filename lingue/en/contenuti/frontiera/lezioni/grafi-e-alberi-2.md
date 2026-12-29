@@ -269,8 +269,8 @@ A graph has $50$ nodes and $49$ edges. What can be concluded?
 - Bipartite is equivalent to "no odd cycle".
 :::
 
-**Before this lesson**: [Bridges, friendships, routes](unit:grafi-e-alberi-1), [Product, inverse, determinant](unit:matrici-e-determinanti-2).
+**Before this lesson**: [Graphs and Eulerian paths](unit:grafi-e-alberi-1), [Product, inverse, determinant](unit:matrici-e-determinanti-2).
 
-**After this lesson**: [Visiting, connecting, colouring](unit:grafi-e-alberi-3).
+**After this lesson**: [Traversals, spanning trees, colourings](unit:grafi-e-alberi-3).
 
 **Further reading**: R. Diestel, *Graph Theory*, chapter 1; M. Aigner and G. Ziegler, *Proofs from THE BOOK*, the four proofs of Cayley's formula.

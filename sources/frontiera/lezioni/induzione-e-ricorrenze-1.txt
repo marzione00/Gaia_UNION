@@ -1,5 +1,5 @@
 unit: induzione-e-ricorrenze-1
-titolo: Uno strato alla volta ¦ One layer at a time
+titolo: Principio di induzione ¦ The principle of induction
 sottotitolo: Dimostrare infiniti casi con due controlli: il primo, e il passaggio da ciascuno al successivo ¦ Proving infinitely many cases with two checks: the first one, and the passage from each to the next
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -288,9 +288,9 @@ Quale insegnamento dà la successione $1,2,4,8,16,31$?
 - L'induzione dimostra. A trovare la formula servono esempi, disegni e prudenza.
 @ Induction proves. To find the formula we need examples, drawings and prudence.
 :::
-**Prima di questa lezione**: [Dimostrare](unit:logica-3).
-@ **Before this lesson**: [Proving](unit:logica-3).
-**Dopo questa lezione**: [Il principio e le sue forme](unit:induzione-e-ricorrenze-2); per i programmi, [Ricorsione e induzione](unit:ricorsione-2).
-@ **After this lesson**: [The principle and its forms](unit:induzione-e-ricorrenze-2); for programs, [Recursion and induction](unit:ricorsione-2).
+**Prima di questa lezione**: [Tecniche di dimostrazione](unit:logica-3).
+@ **Before this lesson**: [Proof techniques](unit:logica-3).
+**Dopo questa lezione**: [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2); per i programmi, [Ricorsione e induzione](unit:ricorsione-2).
+@ **After this lesson**: [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2); for programs, [Recursion and induction](unit:ricorsione-2).
 **Per approfondire**: R. Courant e H. Robbins, *Che cos'è la matematica?*, il capitolo 1; G. Pólya, *La scoperta matematica*.
 @ **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 1; G. Pólya, *Mathematical Discovery*.

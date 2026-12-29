@@ -1,6 +1,6 @@
 ---
 unit: stima-di-fase-3
-titolo: Quando la fase cade fra due posti
+titolo: Precisione della stima
 sottotitolo: Le letture si addensano attorno al valore vero, e pochi qubit in più bastano a fidarsene
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -271,8 +271,8 @@ Passi da $t$ a $t+1$ controlli. Come cambia la probabilità di cadere in uno dei
 - La mediana di più letture corte costa meno di una lettura lunga.
 :::
 
-**Prima di questa lezione**: [Cifre binarie di una fase](unit:stima-di-fase-2); [Periodi, spostamenti, somme](unit:trasformata-di-fourier-quantistica-4).
+**Prima di questa lezione**: [Algoritmo di stima di fase](unit:stima-di-fase-2); [Periodi, traslazioni, addizione](unit:trasformata-di-fourier-quantistica-4).
 
-**Dopo questa lezione**: [Energie, orologi, conteggi](unit:stima-di-fase-4).
+**Dopo questa lezione**: [Spettri di energia e conteggio quantistico](unit:stima-di-fase-4).
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 5.2.1; R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, «Quantum algorithms revisited», 1998; R. Babbush e altri, «Encoding electronic spectra in quantum circuits with linear T complexity», 2018.

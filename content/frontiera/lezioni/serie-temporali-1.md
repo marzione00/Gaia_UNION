@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-1
-titolo: Dati in fila
+titolo: Scomposizione di una serie
 sottotitolo: Separare ciò che cresce, ciò che torna e ciò che resta
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ Che cosa resta uguale se i trentadue trimestri vengono rimescolati a caso?
 - Onde che crescono con il livello chiedono i logaritmi.
 :::
 
-**Prima di questa lezione**: [Controllare un modello](unit:regressione-4); [Il modello lineare](unit:regressione-2).
+**Prima di questa lezione**: [Diagnostica del modello](unit:regressione-4); [Il modello lineare](unit:regressione-2).
 
-**Dopo questa lezione**: [La memoria di una serie](unit:serie-temporali-2).
+**Dopo questa lezione**: [Autocorrelazione e modelli autoregressivi](unit:serie-temporali-2).
 
 **Per approfondire**: R. J. Hyndman e G. Athanasopoulos, *Forecasting: Principles and Practice*, il capitolo 3; J. Durbin e S. J. Koopman, *Time Series Analysis by State Space Methods*, da cui vengono i dati sul gas.

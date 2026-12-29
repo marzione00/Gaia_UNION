@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-1
-titolo: Regole che generano frasi
+titolo: Grammatiche libere dal contesto
 sottotitolo: Poche righe bastano a descrivere infinite parole annidate, quelle che un automa finito lascia sfuggire
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Quale di questi controlli chiede una grammatica, perché un automa finito fallis
 - I linguaggi regolari sono un caso particolare; $a^nb^n$ e le parentesi stanno fuori da quelli e dentro questi.
 :::
 
-**Prima di questa lezione**: [Progettare e conoscere i limiti](unit:automi-3), [Ricorsione e induzione](unit:ricorsione-2).
+**Prima di questa lezione**: [Espressioni regolari e limiti degli automi](unit:automi-3), [Ricorsione e induzione](unit:ricorsione-2).
 
-**Dopo questa lezione**: [Due alberi, due significati](unit:grammatiche-e-analizzatori-2).
+**Dopo questa lezione**: [Ambiguità delle grammatiche](unit:grammatiche-e-analizzatori-2).
 
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, capitolo 2; N. Chomsky, *Three Models for the Description of Language*, 1956.

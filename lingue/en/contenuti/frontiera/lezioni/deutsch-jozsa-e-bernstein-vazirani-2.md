@@ -1,7 +1,7 @@
 ---
 unit: deutsch-jozsa-e-bernstein-vazirani-2
-titolo: Constant or split in half
-sottotitolo: What many H do together, and the algorithm of Deutsch and Jozsa
+titolo: The Deutsch-Jozsa algorithm
+sottotitolo: What many H gates do together, and certainty from a single question
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -258,8 +258,8 @@ Two functions on three bits are $1$ at four inputs, but in different places. Wha
 - Each reading $y$ measures the resemblance between $f$ and the parity $x\cdot y$.
 :::
 
-**Before this lesson**: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1); [All the values, one answer](unit:porte-a-piu-qubit-4).
+**Before this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Quantum parallelism](unit:porte-a-piu-qubit-4).
 
-**After this lesson**: [A secret at one stroke](unit:deutsch-jozsa-e-bernstein-vazirani-3).
+**After this lesson**: [The Bernstein-Vazirani algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-3).
 
 **Further reading**: D. Deutsch, R. Jozsa, “Rapid solution of problems by quantum computation”, 1992; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 1.4.

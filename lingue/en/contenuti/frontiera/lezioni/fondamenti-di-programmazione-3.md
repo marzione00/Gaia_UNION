@@ -1,6 +1,6 @@
 ---
 unit: fondamenti-di-programmazione-3
-titolo: Breaking up a problem
+titolo: Functions and problem decomposition
 sottotitolo: Functions with a single task, names that point to objects, and a hunt for mistakes that is halved at every step
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -242,8 +242,8 @@ Which description indicates a well-cut piece?
 - A mistake is looked for by halving between a right point and a wrong one.
 :::
 
-**Before this lesson**: [What a program promises](unit:fondamenti-di-programmazione-2). Under the bonnet, a call is explained in [Calling a function](unit:istruzioni-e-assembly-3).
+**Before this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). Under the bonnet, a call is explained in [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 
-**After this lesson**: [Programs that read the world](unit:fondamenti-di-programmazione-4), [A function that calls itself](unit:ricorsione-1).
+**After this lesson**: [Parsing and validation of data](unit:fondamenti-di-programmazione-4), [Recursive definition of a function](unit:ricorsione-1).
 
 **Further reading**: D. L. Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules*, 1972; H. Abelson and G. J. Sussman, *Structure and Interpretation of Computer Programs*, first chapter.

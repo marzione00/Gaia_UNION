@@ -1,5 +1,5 @@
 unit: variabili-continue-3
-titolo: Trasformare e generare ¦ Transforming and generating
+titolo: Trasformazione e generazione di variabili ¦ Transformation and generation of variables
 sottotitolo: Come cambia una densità quando si cambia variabile, e come ottenere qualunque legge da un numero a caso ¦ How a density changes when the variable changes, and how to obtain any distribution from one random number
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -281,9 +281,9 @@ $X$ è positiva e varia. Rispetto a $\tfrac1{E(X)}$, il valore di $E\!\left(\tfr
 - La media di una funzione curva è diversa dalla funzione della media.
 @ The mean of a curved function differs from the function of the mean.
 :::
-**Prima di questa lezione**: [Attese e campane](unit:variabili-continue-2).
-@ **Before this lesson**: [Waits and bells](unit:variabili-continue-2).
-**Dopo questa lezione**: [Misure, guasti, code](unit:variabili-continue-4).
-@ **After this lesson**: [Measurements, failures, queues](unit:variabili-continue-4).
+**Prima di questa lezione**: [Legge esponenziale e legge normale](unit:variabili-continue-2).
+@ **Before this lesson**: [Exponential and normal distributions](unit:variabili-continue-2).
+**Dopo questa lezione**: [Misure, affidabilità, code](unit:variabili-continue-4).
+@ **After this lesson**: [Measurements, reliability, queues](unit:variabili-continue-4).
 **Per approfondire**: L. Devroye, *Non-Uniform Random Variate Generation*, il capitolo 2; J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 8.
 @ **Further reading**: L. Devroye, *Non-Uniform Random Variate Generation*, chapter 2; J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 8.

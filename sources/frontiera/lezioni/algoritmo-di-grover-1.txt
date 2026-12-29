@@ -1,5 +1,5 @@
 unit: algoritmo-di-grover-1
-titolo: Cercare senza indizi ¦ Searching without clues
+titolo: Ricerca non strutturata ¦ Unstructured search
 sottotitolo: Un segno meno e un ribaltamento, ripetuti, fanno emergere la soluzione ¦ A minus sign and a flip, repeated, bring out the solution
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Per quale compito la ricerca di Grover è adatta?
 - Oltre il massimo la probabilità scende: ci si ferma al passo calcolato.
 @ Beyond the maximum the probability falls: we stop at the computed step.
 :::
-**Prima di questa lezione**: [Una sola domanda](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
-@ **Before this lesson**: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Compute, then undo](unit:porte-a-piu-qubit-3).
-**Dopo questa lezione**: [Una rotazione alla volta](unit:algoritmo-di-grover-2).
-@ **After this lesson**: [One rotation at a time](unit:algoritmo-di-grover-2).
+**Prima di questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
+@ **Before this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Interpretazione geometrica](unit:algoritmo-di-grover-2).
+@ **After this lesson**: [Geometric interpretation](unit:algoritmo-di-grover-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 4.1 e 4.2; L. K. Grover, «Quantum mechanics helps in searching for a needle in a haystack», 1997.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 4.1 and 4.2; L. K. Grover, “Quantum mechanics helps in searching for a needle in a haystack”, 1997.

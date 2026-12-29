@@ -1,5 +1,5 @@
 unit: anova-e-test-non-parametrici-1
-titolo: Fra i gruppi e dentro i gruppi ¦ Between the groups and within the groups
+titolo: Variabilità fra i gruppi ed entro i gruppi ¦ Variability between and within groups
 sottotitolo: Come un confronto fra varianze decide se le medie sono diverse ¦ How a comparison of variances decides whether means are different
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -268,9 +268,9 @@ Quale violazione rovina di più l'analisi?
 - $F$ dice se c'è una differenza; quali gruppi e quanto vanno cercati dopo.
 @ $F$ says whether there is a difference; which groups and how much must be sought afterwards.
 :::
-**Prima di questa lezione**: [Controllare un modello](unit:regressione-4); [Quale test per quali dati](unit:test-di-ipotesi-3).
-@ **Before this lesson**: [Checking a model](unit:regressione-4); [Which test for which data](unit:test-di-ipotesi-3).
-**Dopo questa lezione**: [La tavola della varianza](unit:anova-e-test-non-parametrici-2).
-@ **After this lesson**: [The table of variance](unit:anova-e-test-non-parametrici-2).
+**Prima di questa lezione**: [Diagnostica del modello](unit:regressione-4); [Scelta del test](unit:test-di-ipotesi-3).
+@ **Before this lesson**: [Model diagnostics](unit:regressione-4); [Choice of the test](unit:test-di-ipotesi-3).
+**Dopo questa lezione**: [Tavola della varianza e legge F](unit:anova-e-test-non-parametrici-2).
+@ **After this lesson**: [The analysis of variance table and the F distribution](unit:anova-e-test-non-parametrici-2).
 **Per approfondire**: R. A. Fisher, *Statistical Methods for Research Workers*, il capitolo 7; A. J. Dobson e A. G. Barnett, *An Introduction to Generalized Linear Models*, da cui vengono i pesi delle piante.
 @ **Further reading**: R. A. Fisher, *Statistical Methods for Research Workers*, chapter 7; A. J. Dobson and A. G. Barnett, *An Introduction to Generalized Linear Models*, from which the weights of the plants come.

@@ -1,5 +1,5 @@
 unit: trasformata-di-fourier-quantistica-1
-titolo: Ascoltare un ritmo ¦ Listening to a rhythm
+titolo: Periodicità e trasformata di Fourier ¦ Periodicity and the Fourier transform
 sottotitolo: Uno stato che si ripete a intervalli fissi, e la porta che ne trova il passo ¦ A state that repeats at fixed intervals, and the gate that finds its step
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -288,9 +288,9 @@ In che senso la trasformata quantistica è più veloce di quella ordinaria?
 - Le ampiezze trasformate restano nello stato, e ogni lettura ne consegna una frequenza sola.
 @ The transformed amplitudes stay in the state, and each reading delivers a single frequency.
 :::
-**Prima di questa lezione**: [Il periodo nascosto di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Segnali, suoni, immagini](unit:serie-di-potenze-e-di-fourier-4), per la trasformata sui numeri.
-@ **Before this lesson**: [Simon's hidden period](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Signals, sounds, images](unit:serie-di-potenze-e-di-fourier-4), for the transform on numbers.
-**Dopo questa lezione**: [La matrice delle radici](unit:trasformata-di-fourier-quantistica-2).
-@ **After this lesson**: [The matrix of the roots](unit:trasformata-di-fourier-quantistica-2).
+**Prima di questa lezione**: [Algoritmo di Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4), per la trasformata sui numeri.
+@ **Before this lesson**: [Simon's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-4); [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4), for the transform on numbers.
+**Dopo questa lezione**: [Matrice e forma a prodotto](unit:trasformata-di-fourier-quantistica-2).
+@ **After this lesson**: [Matrix and product form](unit:trasformata-di-fourier-quantistica-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 3.4 e 3.5; D. Coppersmith, «An approximate Fourier transform useful in quantum factoring», 1994.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 3.4 and 3.5; D. Coppersmith, “An approximate Fourier transform useful in quantum factoring”, 1994.

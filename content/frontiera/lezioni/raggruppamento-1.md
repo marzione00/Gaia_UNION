@@ -1,6 +1,6 @@
 ---
 unit: raggruppamento-1
-titolo: Gruppi che nessuno ha nominato
+titolo: Variabilità interna ed esterna ai gruppi
 sottotitolo: Imparare senza risposte: dividere una nuvola in parti compatte
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -256,8 +256,8 @@ Raggruppando famiglie, un centro ha $1{,}7$ figli. C'è un errore?
 - Restituiscono sempre $k$ gruppi: che esistano va mostrato con altre prove.
 :::
 
-**Prima di questa lezione**: [Un confine fra due specie](unit:classificazione-1); [Fra i gruppi e dentro i gruppi](unit:anova-e-test-non-parametrici-1).
+**Prima di questa lezione**: [Regola di Bayes e vicini più prossimi](unit:classificazione-1); [Variabilità fra i gruppi ed entro i gruppi](unit:anova-e-test-non-parametrici-1).
 
-**Dopo questa lezione**: [Due mosse che si ripetono](unit:raggruppamento-2).
+**Dopo questa lezione**: [Algoritmo delle k medie e modelli a miscuglio](unit:raggruppamento-2).
 
 **Per approfondire**: G. James, D. Witten, T. Hastie, R. Tibshirani, *An Introduction to Statistical Learning*, capitolo 12; C. Kouveliotou e altri, «Identification of Two Classes of Gamma-Ray Bursts», *Astrophysical Journal Letters*, 1993.

@@ -1,5 +1,5 @@
 unit: piattaforme-fisiche-1
-titolo: Due livelli in un mondo caldo ¦ Two levels in a warm world
+titolo: Temperatura e preparazione dello stato ¦ Temperature and state preparation
 sottotitolo: Che cosa serve perché un pezzo di materia faccia da qubit, a cominciare dal freddo ¦ What it takes for a piece of matter to act as a qubit, starting with the cold
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -117,8 +117,8 @@ Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, s
 @ **The ratio.** $48\cdot\tfrac5{50}=4.8$: $p\approx0.82\%$.
 **Tutti insieme.** $0{,}9918^{100}\approx0{,}44$: più di una volta su due almeno uno è già sbagliato.
 @ **All together.** $0.9918^{100}\approx0.44$: more than half the time at least one is already wrong.
-**Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione su [energia, tempo, spinte](unit:osservabili-e-autovalori-4), il problema sparirebbe.
-@ **The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [energy, time, pushes](unit:osservabili-e-autovalori-4), the problem would vanish.
+**Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione sulle [oscillazioni di Rabi](unit:osservabili-e-autovalori-4), il problema sparirebbe.
+@ **The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [Rabi oscillations](unit:osservabili-e-autovalori-4), the problem would vanish.
 :::
 ::: esempio Preparare un atomo con la luce ¦ Preparing an atom with light
 Un atomo parte a caso fra $\ket0$ e $\ket1$. A ogni ciclo di pompaggio chi è in $\ket1$ arriva in $\ket0$ una volta su tre. Quanti cicli servono per sbagliare meno di una volta su centomila?
@@ -297,9 +297,9 @@ Perché un qubit perfettamente isolato sarebbe inutile?
 - Isolare e comandare sono esigenze opposte, e ogni macchina sceglie un compromesso.
 @ Isolating and commanding are opposite needs, and every machine chooses a compromise.
 :::
-**Prima di questa lezione**: [Quanto dura un qubit](unit:matrici-densita-e-canali-4); [Energia, tempo, spinte](unit:osservabili-e-autovalori-4).
-@ **Before this lesson**: [How long a qubit lasts](unit:matrici-densita-e-canali-4); [Energy, time, pushes](unit:osservabili-e-autovalori-4).
-**Dopo questa lezione**: [Un atomo fatto di metallo](unit:piattaforme-fisiche-2).
-@ **After this lesson**: [An atom made of metal](unit:piattaforme-fisiche-2).
+**Prima di questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4); [Evoluzione temporale e oscillazioni di Rabi](unit:osservabili-e-autovalori-4).
+@ **Before this lesson**: [Relaxation and decoherence](unit:matrici-densita-e-canali-4); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4).
+**Dopo questa lezione**: [Il qubit transmon](unit:piattaforme-fisiche-2).
+@ **After this lesson**: [The transmon qubit](unit:piattaforme-fisiche-2).
 **Per approfondire**: D. P. DiVincenzo, «The physical implementation of quantum computation», 2000; T. D. Ladd e altri, «Quantum computers», 2010; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, capitolo 7.
 @ **Further reading**: D. P. DiVincenzo, “The physical implementation of quantum computation”, 2000; T. D. Ladd and others, “Quantum computers”, 2010; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, chapter 7.

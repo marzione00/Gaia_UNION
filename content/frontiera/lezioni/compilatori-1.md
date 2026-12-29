@@ -1,7 +1,7 @@
 ---
 unit: compilatori-1
-titolo: Dal testo all'albero
-sottotitolo: Le fasi di una traduzione, e chi si accorge di quale errore
+titolo: Fasi della compilazione
+sottotitolo: Chi si accorge di quale errore, e quando
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -241,8 +241,8 @@ Un programma supera tutte le fasi. Che cosa si sa?
 - Una lingua di mezzo trasforma $M\cdot N$ traduttori in $M+N$ metà.
 :::
 
-**Prima di questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3), [Il tipo di ogni cosa](unit:lambda-calcolo-tipi-e-correttezza-3).
+**Prima di questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3), [Sistemi di tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
 
-**Dopo questa lezione**: [Tradurre un albero](unit:compilatori-2).
+**Dopo questa lezione**: [Generazione del codice](unit:compilatori-2).
 
 **Per approfondire**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, 2007; C. Lattner, V. Adve, *LLVM*, 2004.

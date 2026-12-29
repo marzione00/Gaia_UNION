@@ -1,6 +1,6 @@
 ---
 unit: sistemi-composti-ed-entanglement-1
-titolo: Due qubit, quattro ampiezze
+titolo: Stati di due qubit
 sottotitolo: Una tabella che dice tutto della coppia
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada
 - Descrivere $n$ qubit intrecciati costa $2^n$ ampiezze, un prodotto ne costa $2n$.
 :::
 
-**Prima di questa lezione**: [La porta che risponde](unit:misura-e-regola-di-born-1); [Calcolare con i prodotti tensoriali](unit:spazi-complessi-e-prodotto-tensoriale-3).
+**Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**Dopo questa lezione**: [Separabile o intrecciato](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; A. Einstein, B. Podolsky, N. Rosen, «Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?», 1935; E. Schrödinger, «Discussion of Probability Relations between Separated Systems», 1935.

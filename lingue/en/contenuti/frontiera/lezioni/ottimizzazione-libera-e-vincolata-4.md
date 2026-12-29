@@ -1,6 +1,6 @@
 ---
 unit: ottimizzazione-libera-e-vincolata-4
-titolo: Training, dosing, designing
+titolo: Gradient descent and conditioning
 sottotitolo: Why narrow valleys slow us down, how to speed up, what is really being optimised
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -235,8 +235,8 @@ A delivery algorithm minimises kilometres and finds a plan in which one driver w
 - The function to minimise is a choice: what it forgets is sacrificed.
 :::
 
-**Before this lesson**: [The best, with a constraint](unit:ottimizzazione-libera-e-vincolata-3). For backpropagation: [Errors, networks, temperatures](unit:funzioni-di-piu-variabili-4).
+**Before this lesson**: [Lagrange multipliers](unit:ottimizzazione-libera-e-vincolata-3). For backpropagation: [Propagation of uncertainties and backpropagation](unit:funzioni-di-piu-variabili-4).
 
-**After this lesson**: [Volumes in slices](unit:integrali-multipli-1).
+**After this lesson**: [The double integral and Fubini's theorem](unit:integrali-multipli-1).
 
 **Further reading**: I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, chapter 8; G. Goh, *Why Momentum Really Works*, Distill, 2017.

@@ -1,5 +1,5 @@
 unit: reti-1
-titolo: Buste dentro buste ¦ Envelopes inside envelopes
+titolo: Protocolli a strati e commutazione di pacchetto ¦ Layered protocols and packet switching
 sottotitolo: Un messaggio si spezza, si avvolge quattro volte e viaggia insieme a quelli di milioni di sconosciuti ¦ A message is broken up, wrapped four times and travels together with those of millions of strangers
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -282,9 +282,9 @@ Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 - Per un file lungo conta il tratto più lento.
 @ For a long file the slowest hop counts.
 :::
-**Prima di questa lezione**: [Una fila di zeri e uno](unit:rappresentazione-dellinformazione-1), [Dal comando al programma](unit:sistemi-operativi-4).
-@ **Before this lesson**: [A row of zeros and ones](unit:rappresentazione-dellinformazione-1), [From the command to the program](unit:sistemi-operativi-4).
-**Dopo questa lezione**: [La strada di un pacchetto](unit:reti-2).
-@ **After this lesson**: [The route of a packet](unit:reti-2).
+**Prima di questa lezione**: [Numerazione binaria](unit:rappresentazione-dellinformazione-1), [Creazione dei processi e scrittura sicura dei file](unit:sistemi-operativi-4).
+@ **Before this lesson**: [Binary notation](unit:rappresentazione-dellinformazione-1), [Process creation and safe file writing](unit:sistemi-operativi-4).
+**Dopo questa lezione**: [Indirizzamento e instradamento](unit:reti-2).
+@ **After this lesson**: [Addressing and routing](unit:reti-2).
 **Per approfondire**: J. Kurose e K. Ross, *Reti di calcolatori e Internet*, capitolo 1.
 @ **Further reading**: J. Kurose and K. Ross, *Computer Networking: A Top-Down Approach*, chapter 1.

@@ -1,6 +1,6 @@
 ---
 unit: qubit-4
-titolo: From phase to measurement
+titolo: Phase interferometry
 sottotitolo: Atomic clocks, polarisation, random numbers and the reconstruction of a state
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -263,9 +263,9 @@ Three thousand copies of an unknown state are prepared. How is it best to use th
 - The unpredictability of a quantum measurement is one of principle; that of a simulator depends on the seed.
 :::
 
-**Before this lesson**: [Measuring along an axis](unit:qubit-3).
+**Before this lesson**: [Measurement along an axis](unit:qubit-3).
 
-**After this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1), where circuits begin; [How long a qubit lasts](unit:matrici-densita-e-canali-4), when the fringes fade.
+**After this lesson**: [The square root of NOT](unit:porte-a-un-qubit-1), where circuits begin; [Relaxation and decoherence](unit:matrici-densita-e-canali-4), when the fringes fade.
 
 **Elsewhere in the first galaxy**: the same fringes, obtained with light, are in [Interference and interferometers](unit:physics-28).
 

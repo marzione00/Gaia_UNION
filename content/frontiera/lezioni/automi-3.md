@@ -1,7 +1,7 @@
 ---
 unit: automi-3
-titolo: Progettare e conoscere i limiti
-sottotitolo: Espressioni regolari, automi minimi e linguaggi fuori portata
+titolo: Espressioni regolari e limiti degli automi
+sottotitolo: Automi minimi e linguaggi fuori portata
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Due stati non finali di un automa deterministico hanno, per ogni simbolo, le ste
 - Il principio dei cassetti trasforma questa osservazione in una dimostrazione.
 :::
 
-**Prima di questa lezione**: [Cinque ingredienti](unit:automi-2).
+**Prima di questa lezione**: [Definizione formale e non determinismo](unit:automi-2).
 
-**Dopo questa lezione**: [Automi al lavoro nei testi](unit:automi-4).
+**Dopo questa lezione**: [Automi per la ricerca nei testi](unit:automi-4).
 
 **Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

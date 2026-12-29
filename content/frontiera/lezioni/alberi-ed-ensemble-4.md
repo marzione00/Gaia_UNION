@@ -1,6 +1,6 @@
 ---
 unit: alberi-ed-ensemble-4
-titolo: Imparare dagli errori
+titolo: Boosting del gradiente
 sottotitolo: Alberi piccoli in fila, ognuno sugli sbagli rimasti
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -272,8 +272,8 @@ Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore su
 - La foresta riduce la varianza, la spinta la distorsione: e la spinta può imparare il rumore.
 :::
 
-**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
+**Prima di questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3); [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1).
 
-**Dopo questa lezione**: [La strada più larga](unit:metodi-kernel-1).
+**Dopo questa lezione**: [Classificatori a massimo margine](unit:metodi-kernel-1).
 
 **Per approfondire**: J. H. Friedman, «Greedy Function Approximation: A Gradient Boosting Machine», *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

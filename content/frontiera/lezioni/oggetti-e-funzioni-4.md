@@ -1,6 +1,6 @@
 ---
 unit: oggetti-e-funzioni-4
-titolo: Due modi di crescere
+titolo: Estensibilità dei programmi
 sottotitolo: Perché una scelta fatta il primo giorno rende facili certe novità e faticose altre
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ Due versioni di un albero immutabile hanno quasi tutti i nodi in comune. Perché
 - Con dati immutabili una versione nuova costa pochi nodi e la vecchia resta intatta.
 :::
 
-**Prima di questa lezione**: [Funzioni che ricordano](unit:oggetti-e-funzioni-3), [Alberi che restano bassi](unit:strutture-dati-3).
+**Prima di questa lezione**: [Chiusure e funzioni pure](unit:oggetti-e-funzioni-3), [Alberi di ricerca bilanciati](unit:strutture-dati-3).
 
-**Dopo questa lezione**: [Due mani sullo stesso foglio](unit:concorrenza-1).
+**Dopo questa lezione**: [Corse critiche](unit:concorrenza-1).
 
 **Per approfondire**: E. Gamma, R. Helm, R. Johnson, J. Vlissides, *Design Patterns*, 1994; C. Okasaki, *Purely Functional Data Structures*, 1998.

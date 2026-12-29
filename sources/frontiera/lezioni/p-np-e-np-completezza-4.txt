@@ -1,5 +1,5 @@
 unit: p-np-e-np-completezza-4
-titolo: Vivere con i problemi difficili ¦ Living with hard problems
+titolo: Strategie per problemi intrattabili ¦ Strategies for intractable problems
 sottotitolo: Il tuo computer risolve ogni giorno problemi NP-completi con migliaia di variabili: ecco come ci riesce ¦ Your computer solves NP-complete problems with thousands of variables every day: here is how it manages
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -280,9 +280,9 @@ Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perch
 - Fra le formule a caso i casi più faticosi stanno vicino alla soglia fra «quasi sempre sì» e «quasi sempre no».
 @ Among random formulas the most laborious cases lie near the threshold between "almost always yes" and "almost always no".
 :::
-**Prima di questa lezione**: [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3), [Quando l'ottimo costa troppo](unit:progettazione-di-algoritmi-4).
-@ **Before this lesson**: [From 3-SAT to graphs](unit:p-np-e-np-completezza-3), [When the optimum costs too much](unit:progettazione-di-algoritmi-4).
-**Dopo questa lezione**: [Contare le caselle](unit:spazio-casualita-e-bqp-1).
-@ **After this lesson**: [Counting the cells](unit:spazio-casualita-e-bqp-1).
+**Prima di questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3), [Algoritmi di approssimazione](unit:progettazione-di-algoritmi-4).
+@ **Before this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3), [Approximation algorithms](unit:progettazione-di-algoritmi-4).
+**Dopo questa lezione**: [Complessità in spazio](unit:spazio-casualita-e-bqp-1).
+@ **After this lesson**: [Space complexity](unit:spazio-casualita-e-bqp-1).
 **Per approfondire**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.
 @ **Further reading**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

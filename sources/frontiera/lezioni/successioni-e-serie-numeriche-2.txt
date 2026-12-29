@@ -1,5 +1,5 @@
 unit: successioni-e-serie-numeriche-2
-titolo: Epsilon, N e le regole del limite ¦ Epsilon, N and the rules of limits
+titolo: Limite di una successione ¦ Limit of a sequence
 sottotitolo: La definizione che toglie ogni ambiguità, e i teoremi che permettono di usarla poco ¦ The definition that removes all ambiguity, and the theorems that let us use it rarely
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -285,9 +285,9 @@ Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 - Nelle successioni definite da se stesse, prima l'esistenza, poi l'equazione.
 @ In sequences defined by themselves, existence first, then the equation.
 :::
-**Prima di questa lezione**: [Avvicinarsi senza arrivare](unit:successioni-e-serie-numeriche-1); [Il più piccolo dei maggioranti](unit:numeri-reali-e-complessi-2).
-@ **Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1); [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
-**Dopo questa lezione**: [Riconoscere una serie che converge](unit:successioni-e-serie-numeriche-3).
-@ **After this lesson**: [Recognising a convergent series](unit:successioni-e-serie-numeriche-3).
+**Prima di questa lezione**: [Serie e somme parziali](unit:successioni-e-serie-numeriche-1); [Estremo superiore e assioma di completezza](unit:numeri-reali-e-complessi-2).
+@ **Before this lesson**: [Series and partial sums](unit:successioni-e-serie-numeriche-1); [Least upper bound and completeness axiom](unit:numeri-reali-e-complessi-2).
+**Dopo questa lezione**: [Criteri di convergenza](unit:successioni-e-serie-numeriche-3).
+@ **After this lesson**: [Convergence tests](unit:successioni-e-serie-numeriche-3).
 **Per approfondire**: M. Spivak, *Calculus*, il capitolo 22; W. Rudin, *Principi di analisi matematica*, il capitolo 3.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 22; W. Rudin, *Principles of Mathematical Analysis*, chapter 3.

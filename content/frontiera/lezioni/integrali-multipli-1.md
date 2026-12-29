@@ -1,6 +1,6 @@
 ---
 unit: integrali-multipli-1
-titolo: Volumi a fette
+titolo: Integrale doppio e teorema di Fubini
 sottotitolo: Dalle strisce alle colonne, e dalle colonne alle sezioni
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -255,8 +255,8 @@ Se $f=5$ è costante e si raddoppiano entrambi i lati del rettangolo, l'integral
 - Diviso per l'area della base, l'integrale è la media.
 :::
 
-**Prima di questa lezione**: [Sommare strisce sottili](unit:integrali-propri-e-impropri-1), [Un paesaggio da leggere](unit:funzioni-di-piu-variabili-1).
+**Prima di questa lezione**: [Integrale definito](unit:integrali-propri-e-impropri-1), [Derivate parziali e gradiente](unit:funzioni-di-piu-variabili-1).
 
-**Dopo questa lezione**: [Regioni qualunque](unit:integrali-multipli-2).
+**Dopo questa lezione**: [Integrazione su regioni generali](unit:integrali-multipli-2).
 
 **Per approfondire**: Archimede, *Il metodo*; M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 2*, il capitolo sugli integrali multipli.

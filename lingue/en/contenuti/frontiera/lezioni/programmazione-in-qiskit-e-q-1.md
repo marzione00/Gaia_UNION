@@ -1,7 +1,7 @@
 ---
 unit: programmazione-in-qiskit-e-q-1
-titolo: A program that writes a circuit
-sottotitolo: Building, counting and reversing circuits with Python and Qiskit
+titolo: Construction of circuits in Qiskit
+sottotitolo: Composing, counting and reversing circuits with a program
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -283,7 +283,7 @@ The circuit `qc.compose(qc.inverse())` always returns to $0\cdots0$. What does i
 - First one tests small cases, with a known answer.
 :::
 
-**Before this lesson**: [Who controls whom](unit:porte-a-piu-qubit-2); for loops and functions, [One line at a time](unit:fondamenti-di-programmazione-1).
+**Before this lesson**: [Phase kickback](unit:porte-a-piu-qubit-2); for loops and functions, [State, assignment, control structures](unit:fondamenti-di-programmazione-1).
 
 **After this lesson**: [Qubits, bits, instructions](unit:programmazione-in-qiskit-e-q-2).
 

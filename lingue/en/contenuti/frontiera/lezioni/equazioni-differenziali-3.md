@@ -1,6 +1,6 @@
 ---
 unit: equazioni-differenziali-3
-titolo: Methods for solving
+titolo: Solution methods
 sottotitolo: Separating, multiplying by the right factor, trying an exponential, calculating by steps
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -271,7 +271,7 @@ For $y''+4y=\sin2x$ which form should we try?
 - The others: Runge and Kutta, with two different steps to estimate the error.
 :::
 
-**Before this lesson**: [One solution, only one](unit:equazioni-differenziali-2) and [Finding an antiderivative](unit:integrali-propri-e-impropri-3).
+**Before this lesson**: [Existence and uniqueness of the solution](unit:equazioni-differenziali-2) and [Determination of antiderivatives](unit:integrali-propri-e-impropri-3).
 
 **After this lesson**: [Oscillations, epidemics, circuits](unit:equazioni-differenziali-4).
 

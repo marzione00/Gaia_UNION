@@ -1,6 +1,6 @@
 ---
 unit: matrici-densita-e-canali-3
-titolo: Noise has a shape
+titolo: Quantum channels
 sottotitolo: Every fault deforms the ball of states, and the shape says what is lost
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -289,8 +289,8 @@ The cable applies $X$ with probability $100\%$. How noisy is it?
 - The average fidelity, $\tfrac12+\tfrac{k_x+k_y+k_z}6$, summarizes and hides the direction.
 :::
 
-**Before this lesson**: [Half of a pair](unit:matrici-densita-e-canali-2); [An axis and an angle](unit:porte-a-un-qubit-2).
+**Before this lesson**: [Partial trace and reduced states](unit:matrici-densita-e-canali-2); [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
 
-**After this lesson**: [How long a qubit lasts](unit:matrici-densita-e-canali-4).
+**After this lesson**: [Relaxation and decoherence](unit:matrici-densita-e-canali-4).
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 8.2 and 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, “Optimal manipulations with qubits: universal-NOT gate”, 1999.

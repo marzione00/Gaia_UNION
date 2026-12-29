@@ -1,6 +1,6 @@
 ---
 unit: modelli-generativi-2
-titolo: Learning a distribution
+titolo: Learning of a distribution
 sottotitolo: Covering everything or choosing the best: two ways of being wrong
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -243,8 +243,8 @@ If the contest reaches its equilibrium, what does the judge answer?
 - Fidelity and variety are measured separately.
 :::
 
-**Before this lesson**: [Inventing a new example](unit:modelli-generativi-1); [Entropy, divergence, information](unit:entropia-e-informazione-2).
+**Before this lesson**: [Generative models and classifiers](unit:modelli-generativi-1); [Entropy, divergence, information](unit:entropia-e-informazione-2).
 
-**After this lesson**: [From noise to shape](unit:modelli-generativi-3).
+**After this lesson**: [Diffusion models](unit:modelli-generativi-3).
 
 **Further reading**: I. Goodfellow and others, “Generative Adversarial Nets”, 2014; C. Bishop, *Pattern Recognition and Machine Learning*, chapter 10; S. Prince, *Understanding Deep Learning*, chapters 14 and 15.

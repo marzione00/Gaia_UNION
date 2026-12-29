@@ -1,5 +1,5 @@
 unit: ordinamento-e-ricerca-3
-titolo: Attorno a un perno ¦ Around a pivot
+titolo: Ordinamento rapido e ordinamento per conteggio ¦ Quicksort and counting sort
 sottotitolo: Dividere con una scelta a caso, trovare la mediana senza ordinare, ordinare senza confrontare ¦ Dividing with a random choice, finding the median without sorting, sorting without comparing
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -292,9 +292,9 @@ Quale elenco conviene ordinare per conteggio?
 - Con chiavi piccole si conta, senza confronti.
 @ With small keys we count, without comparisons.
 :::
-**Prima di questa lezione**: [Il minimo dei confronti](unit:ordinamento-e-ricerca-2), [Media, varianza e tre leggi](unit:variabili-discrete-2). Lo stesso conto compare negli alberi a caso di [Alberi che restano bassi](unit:strutture-dati-3).
-@ **Before this lesson**: [The minimum of comparisons](unit:ordinamento-e-ricerca-2), [Mean, variance and three distributions](unit:variabili-discrete-2). The same calculation appears in the random trees of [Trees that stay low](unit:strutture-dati-3).
-**Dopo questa lezione**: [Cercare fra miliardi di pagine](unit:ordinamento-e-ricerca-4).
-@ **After this lesson**: [Searching among billions of pages](unit:ordinamento-e-ricerca-4).
+**Prima di questa lezione**: [Limite inferiore dei confronti](unit:ordinamento-e-ricerca-2), [Varianza e principali leggi discrete](unit:variabili-discrete-2). Lo stesso conto compare negli alberi a caso di [Alberi di ricerca bilanciati](unit:strutture-dati-3).
+@ **Before this lesson**: [The lower bound on comparisons](unit:ordinamento-e-ricerca-2), [Variance and the main discrete distributions](unit:variabili-discrete-2). The same calculation appears in the random trees of [Balanced search trees](unit:strutture-dati-3).
+**Dopo questa lezione**: [Motori di ricerca e indice inverso](unit:ordinamento-e-ricerca-4).
+@ **After this lesson**: [Search engines and the inverted index](unit:ordinamento-e-ricerca-4).
 **Per approfondire**: C. A. R. Hoare, *Quicksort*, 1962; R. Sedgewick e K. Wayne, *Algorithms*, le sezioni sull'ordinamento rapido e sulle cifre.
 @ **Further reading**: C. A. R. Hoare, *Quicksort*, 1962; R. Sedgewick and K. Wayne, *Algorithms*, the sections on quicksort and on radix sort.

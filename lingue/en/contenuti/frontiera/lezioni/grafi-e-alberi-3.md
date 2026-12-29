@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-3
-titolo: Visiting, connecting, colouring
+titolo: Traversals, spanning trees, colourings
 sottotitolo: Two ways of exploring a network, one of connecting it at the lowest cost, one of dividing it without conflicts
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -297,8 +297,8 @@ The greedy procedure colours a graph with $6$ colours. What do we know about the
 - Greedy colouring guarantees $\Delta+1$ colours; the minimum may be much lower.
 :::
 
-**Before this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2), [The principle and its forms](unit:induzione-e-ricorrenze-2).
+**Before this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2), [Strong induction and the least element principle](unit:induzione-e-ricorrenze-2).
 
-**After this lesson**: [Maps, networks, pages](unit:grafi-e-alberi-4).
+**After this lesson**: [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4).
 
 **Further reading**: T. Cormen, C. Leiserson, R. Rivest and C. Stein, *Introduction to Algorithms*, the part on graphs; R. Wilson, *Four Colors Suffice*.

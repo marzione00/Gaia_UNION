@@ -1,6 +1,6 @@
 ---
 unit: apprendimento-per-rinforzo-2
-titolo: Il valore di uno stato
+titolo: Funzione valore ed equazione di Bellman
 sottotitolo: Stimare un posto da ciò che promettono i vicini
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -262,8 +262,8 @@ Un agente addestrato bene si butta nella trappola appena può. Da dove conviene 
 - L'agente ottimizza ciò che gli si chiede: costi, premi e pazienza ne decidono il carattere.
 :::
 
-**Prima di questa lezione**: [Imparare dalle conseguenze](unit:apprendimento-per-rinforzo-1); [Ricordare i sottoproblemi](unit:progettazione-di-algoritmi-2).
+**Prima di questa lezione**: [Esplorazione e sfruttamento](unit:apprendimento-per-rinforzo-1); [Programmazione dinamica](unit:progettazione-di-algoritmi-2).
 
-**Dopo questa lezione**: [Tentativi ed errori](unit:apprendimento-per-rinforzo-3).
+**Dopo questa lezione**: [Q-learning e SARSA](unit:apprendimento-per-rinforzo-3).
 
 **Per approfondire**: R. Bellman, *Dynamic Programming*, 1957; R. Sutton, A. Barto, *Reinforcement Learning: An Introduction*, capitoli 3 e 4; S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, capitolo sulle decisioni in sequenza.

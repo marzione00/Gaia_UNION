@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-1
-titolo: Dal cerchio all'ellisse
+titolo: Valori e vettori singolari
 sottotitolo: Ogni matrice allunga lungo direzioni perpendicolari e poi ruota
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -226,8 +226,8 @@ Come sono i valori singolari di $A^{\mathsf T}$ rispetto a quelli di $A$?
 - Gli autovalori parlano del lungo periodo, i valori singolari di un passo solo.
 :::
 
-**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
+**Prima di questa lezione**: [Il teorema spettrale](unit:teorema-spettrale-e-forme-quadratiche-2) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
 
-**Dopo questa lezione**: [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+**Dopo questa lezione**: [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2).
 
 **Per approfondire**: L. N. Trefethen e D. Bau, *Numerical Linear Algebra*, le lezioni 4 e 5; G. Strang, *Introduction to Linear Algebra*, il capitolo sui valori singolari.

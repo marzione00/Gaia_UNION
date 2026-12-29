@@ -1,5 +1,5 @@
 unit: alberi-ed-ensemble-4
-titolo: Imparare dagli errori ¦ Learning from errors
+titolo: Boosting del gradiente ¦ Gradient boosting
 sottotitolo: Alberi piccoli in fila, ognuno sugli sbagli rimasti ¦ Small trees in a row, each on the errors left
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -305,9 +305,9 @@ Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore su
 - La foresta riduce la varianza, la spinta la distorsione: e la spinta può imparare il rumore.
 @ The forest reduces the variance, boosting the bias: and boosting can learn the noise.
 :::
-**Prima di questa lezione**: [Il parere di molti](unit:alberi-ed-ensemble-3); [Il punto più basso](unit:ottimizzazione-libera-e-vincolata-1).
-@ **Before this lesson**: [The opinion of many](unit:alberi-ed-ensemble-3); [The lowest point](unit:ottimizzazione-libera-e-vincolata-1).
-**Dopo questa lezione**: [La strada più larga](unit:metodi-kernel-1).
-@ **After this lesson**: [The widest road](unit:metodi-kernel-1).
+**Prima di questa lezione**: [Foreste casuali](unit:alberi-ed-ensemble-3); [Minimi e punti critici](unit:ottimizzazione-libera-e-vincolata-1).
+@ **Before this lesson**: [Random forests](unit:alberi-ed-ensemble-3); [Minima and critical points](unit:ottimizzazione-libera-e-vincolata-1).
+**Dopo questa lezione**: [Classificatori a massimo margine](unit:metodi-kernel-1).
+@ **After this lesson**: [Maximum-margin classifiers](unit:metodi-kernel-1).
 **Per approfondire**: J. H. Friedman, «Greedy Function Approximation: A Gradient Boosting Machine», *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.
 @ **Further reading**: J. H. Friedman, “Greedy Function Approximation: A Gradient Boosting Machine”, *Annals of Statistics*, 2001; R. E. Schapire, Y. Freund, *Boosting: Foundations and Algorithms*, 2012.

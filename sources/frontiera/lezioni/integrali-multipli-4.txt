@@ -261,9 +261,9 @@ Per un integrale in $12$ variabili si preferisce Monte Carlo a una griglia perch
 - In molte dimensioni si sceglie a caso, e l'errore cala come $\tfrac1{\sqrt N}$.
 @ In many dimensions we choose at random, and the error falls like $\tfrac1{\sqrt N}$.
 :::
-**Prima di questa lezione**: [Coordinate su misura](unit:integrali-multipli-3). Per le densità: [La probabilità come area](unit:variabili-continue-1).
-@ **Before this lesson**: [Made-to-measure coordinates](unit:integrali-multipli-3). For densities: [Probability as area](unit:variabili-continue-1).
-**Dopo questa lezione**: [Il moto lungo una curva](unit:curve-superfici-e-campi-1).
-@ **After this lesson**: [Motion along a curve](unit:curve-superfici-e-campi-1).
+**Prima di questa lezione**: [Cambio di variabili](unit:integrali-multipli-3). Per le densità: [Densità di probabilità](unit:variabili-continue-1).
+@ **Before this lesson**: [Change of variables](unit:integrali-multipli-3). For densities: [Probability density](unit:variabili-continue-1).
+**Dopo questa lezione**: [Curve parametriche e curvatura](unit:curve-superfici-e-campi-1).
+@ **After this lesson**: [Parametric curves and curvature](unit:curve-superfici-e-campi-1).
 **Per approfondire**: N. Metropolis e S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.
 @ **Further reading**: N. Metropolis and S. Ulam, *The Monte Carlo Method*, 1949; G. Pólya, *Mathematics and Plausible Reasoning*, volume 1.

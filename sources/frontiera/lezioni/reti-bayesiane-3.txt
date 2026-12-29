@@ -1,5 +1,5 @@
 unit: reti-bayesiane-3
-titolo: Calcolare una risposta ¦ Calculating an answer
+titolo: Calcolo esatto ed estrazioni casuali ¦ Exact calculation and random sampling
 sottotitolo: Sommare nell'ordine giusto, oppure estrarre a sorte ¦ Summing in the right order, or drawing at random
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -297,9 +297,9 @@ Due esecuzioni del metodo di Gibbs, da partenze diverse, danno $0{,}15$ e $0{,}8
 - Accanto a ogni stima va detto quanti casi contano davvero.
 @ Next to every estimate we must say how many cases really count.
 :::
-**Prima di questa lezione**: [Chi sa qualcosa di chi](unit:reti-bayesiane-2); [Dal 3-SAT ai grafi](unit:p-np-e-np-completezza-3).
-@ **Before this lesson**: [Who knows something about whom](unit:reti-bayesiane-2); [From 3-SAT to graphs](unit:p-np-e-np-completezza-3).
-**Dopo questa lezione**: [Sequenze nascoste e interventi](unit:reti-bayesiane-4).
-@ **After this lesson**: [Hidden sequences and interventions](unit:reti-bayesiane-4).
+**Prima di questa lezione**: [Cammini aperti e indipendenza](unit:reti-bayesiane-2); [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3).
+@ **Before this lesson**: [Open paths and independence](unit:reti-bayesiane-2); [The Cook-Levin theorem](unit:p-np-e-np-completezza-3).
+**Dopo questa lezione**: [Modelli di Markov nascosti e interventi causali](unit:reti-bayesiane-4).
+@ **After this lesson**: [Hidden Markov models and causal interventions](unit:reti-bayesiane-4).
 **Per approfondire**: D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009, capitoli 9 e 12; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, 2003, disponibile in rete.
 @ **Further reading**: D. Koller, N. Friedman, *Probabilistic Graphical Models*, 2009, chapters 9 and 12; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, 2003, available online.

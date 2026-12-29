@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-3
-titolo: Training a network
+titolo: Training algorithms
 sottotitolo: A few examples at a time, a little memory, a step made to measure for every weight
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ In which situation does momentum bring the greatest advantage?
 - The step is shortened over time, and we stop by looking at data never used for learning.
 :::
 
-**Before this lesson**: [The computation backwards](unit:gradiente-e-retropropagazione-2); [Training, dosing, designing](unit:ottimizzazione-libera-e-vincolata-4).
+**Before this lesson**: [The backpropagation algorithm](unit:gradiente-e-retropropagazione-2); [Gradient descent and conditioning](unit:ottimizzazione-libera-e-vincolata-4).
 
-**After this lesson**: [Going deep](unit:gradiente-e-retropropagazione-4).
+**After this lesson**: [Deep networks and gradient stability](unit:gradiente-e-retropropagazione-4).
 
 **Further reading**: L. Bottou, F. Curtis, J. Nocedal, “Optimization Methods for Large-Scale Machine Learning”, *SIAM Review*, 2018; D. Kingma, J. Ba, “Adam: A Method for Stochastic Optimization”, 2014.

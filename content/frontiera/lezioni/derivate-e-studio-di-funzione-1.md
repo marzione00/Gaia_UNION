@@ -1,6 +1,6 @@
 ---
 unit: derivate-e-studio-di-funzione-1
-titolo: La pendenza in un punto
+titolo: Derivata in un punto
 sottotitolo: Ingrandire una curva finché diventa una retta, e leggere quanto è inclinata
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ $T(h)$ è la temperatura in gradi alla quota $h$ in metri. $T'(1000)=-0{,}0065$ 
 - L'unità di misura è quella di $f$ divisa per quella di $x$.
 :::
 
-**Prima di questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1); [Calcolare i limiti](unit:limiti-e-continuita-3).
+**Prima di questa lezione**: [Nozione di limite e di continuità](unit:limiti-e-continuita-1); [Calcolo dei limiti](unit:limiti-e-continuita-3).
 
-**Dopo questa lezione**: [Regole di calcolo e valor medio](unit:derivate-e-studio-di-funzione-2).
+**Dopo questa lezione**: [Regole di derivazione e teorema del valor medio](unit:derivate-e-studio-di-funzione-2).
 
 **Per approfondire**: S. Strogatz, *Infinite Powers*; M. Spivak, *Calculus*, il capitolo 9.

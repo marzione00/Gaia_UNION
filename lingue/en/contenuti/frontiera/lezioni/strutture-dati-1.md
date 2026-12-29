@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-1
-titolo: Where to put things
+titolo: Arrays, lists, stacks and queues
 sottotitolo: The same content, arranged in different ways, makes one operation instantaneous and another very slow
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -238,8 +238,8 @@ A queue uses $8$ boxes, the head is at $6$ and there are $3$ elements. Where doe
 - An array used in a circle makes a queue without moving anybody.
 :::
 
-**Before this lesson**: [Breaking up a problem](unit:fondamenti-di-programmazione-3). The price of jumps in memory is measured in [When memory sets the pace](unit:memoria-e-cache-4).
+**Before this lesson**: [Functions and problem decomposition](unit:fondamenti-di-programmazione-3). The price of jumps in memory is measured in [Memory and performance limits](unit:memoria-e-cache-4).
 
-**After this lesson**: [The box is calculated](unit:strutture-dati-2).
+**After this lesson**: [Hash tables](unit:strutture-dati-2).
 
 **Further reading**: D. E. Knuth, *The Art of Computer Programming*, volume 1, the chapter on information structures; R. Sedgewick and K. Wayne, *Algorithms*, the sections on stacks and queues.

@@ -245,8 +245,8 @@ Una successione di funzioni continue converge in ogni punto a una funzione con u
 - Su dischi più piccoli la convergenza è uniforme, e questo autorizza derivate e integrali termine per termine.
 :::
 
-**Prima di questa lezione**: [Funzioni fatte di potenze](unit:serie-di-potenze-e-di-fourier-1).
+**Prima di questa lezione**: [Serie di potenze](unit:serie-di-potenze-e-di-fourier-1).
 
-**Dopo questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
+**Dopo questa lezione**: [Serie di Fourier](unit:serie-di-potenze-e-di-fourier-3).
 
 **Per approfondire**: T. Needham, *Visual Complex Analysis*, il capitolo 2; M. Spivak, *Calculus*, il capitolo 24.

@@ -1,7 +1,7 @@
 ---
 unit: teorema-spettrale-e-forme-quadratiche-3
-titolo: Finding the axes
-sottotitolo: Orthogonal diagonalisation, conics, Sylvester's criterion
+titolo: Principal axes, inertia, Sylvester's criterion
+sottotitolo: Orthogonal diagonalisation and classification of conics
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -266,8 +266,8 @@ An ellipse $\vect{x}^{\mathsf T}A\vect{x}=1$ has eigenvalues $\tfrac1{25}$ and $
 - All the determinants $\Delta_k$ positive: positive definite form.
 :::
 
-**Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Before this lesson**: [The spectral theorem](unit:teorema-spettrale-e-forme-quadratiche-2) and [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
 
-**After this lesson**: [Vibrations, inertia, clouds of data](unit:teorema-spettrale-e-forme-quadratiche-4).
+**After this lesson**: [Normal modes, inertia, covariance](unit:teorema-spettrale-e-forme-quadratiche-4).
 
 **Further reading**: C. Meyer, *Matrix Analysis and Applied Linear Algebra*, the chapter on eigenvalues and quadratic forms; G. Golub and C. Van Loan, *Matrix Computations*, on the Jacobi method.

@@ -1,6 +1,6 @@
 ---
 unit: autovalori-3
-titolo: Diagonalising, step by step
+titolo: The diagonalisation procedure
 sottotitolo: Changing basis to make a matrix easy
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -264,9 +264,9 @@ A $2\times 2$ matrix is written $PDP^{-1}$ with $D=\begin{pmatrix}1&0\\0&\tfrac1
 - The check to make every time is $AP=PD$.
 :::
 
-**Before this lesson**: [The equation that finds the eigenvalues](unit:autovalori-2).
+**Before this lesson**: [Characteristic polynomial and eigenspaces](unit:autovalori-2).
 
-**After this lesson**: [Where eigenvalues lead](unit:autovalori-4), with populations, web pages, sequences and oscillations.
+**After this lesson**: [Dynamical systems and stochastic matrices](unit:autovalori-4), with populations, web pages, sequences and oscillations.
 
 **Elsewhere in the cluster**: when the matrix is symmetric the eigenvectors can be chosen perpendicular to one another and of length $1$, and $P^{-1}$ is obtained by exchanging rows and columns. This is the spectral theorem, which has a station of its own.
 

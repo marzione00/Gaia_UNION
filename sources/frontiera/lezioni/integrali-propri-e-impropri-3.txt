@@ -1,5 +1,5 @@
 unit: integrali-propri-e-impropri-3
-titolo: Trovare una primitiva ¦ Finding an antiderivative
+titolo: Ricerca delle primitive ¦ Determination of antiderivatives
 sottotitolo: Leggere al contrario le regole di derivazione, e sapere quando fermarsi ¦ Reading the rules of differentiation backwards, and knowing when to stop
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -303,9 +303,9 @@ Serve $\int_0^1\cos(x^2)\,dx$. Che cosa conviene fare?
 - Una primitiva si verifica derivandola; se manca, il calcolo numerico basta.
 @ An antiderivative is checked by differentiating it; if there is none, numerical calculation is enough.
 :::
-**Prima di questa lezione**: [Il teorema fondamentale](unit:integrali-propri-e-impropri-2).
-@ **Before this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
-**Dopo questa lezione**: [Aree senza fine](unit:integrali-propri-e-impropri-4).
-@ **After this lesson**: [Endless areas](unit:integrali-propri-e-impropri-4).
+**Prima di questa lezione**: [Teorema fondamentale del calcolo](unit:integrali-propri-e-impropri-2).
+@ **Before this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
+**Dopo questa lezione**: [Integrali impropri](unit:integrali-propri-e-impropri-4).
+@ **After this lesson**: [Improper integrals](unit:integrali-propri-e-impropri-4).
 **Per approfondire**: M. Bramanti, C. D. Pagani e S. Salsa, *Analisi matematica 1*, il capitolo sul calcolo integrale; P. J. Nahin, *Inside Interesting Integrals*.
 @ **Further reading**: M. Spivak, *Calculus*, chapter 19; P. J. Nahin, *Inside Interesting Integrals*.

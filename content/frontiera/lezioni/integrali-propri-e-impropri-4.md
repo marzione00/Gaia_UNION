@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-4
-titolo: Aree senza fine
+titolo: Integrali impropri
 sottotitolo: Regioni infinite con area finita, dalla fuga di un razzo alla vita media di un atomo
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Sapendo che $\int_2^\infty\tfrac{dx}{x\ln x}$ diverge, che cosa si conclude su $
 - Prima di calcolare si cercano i punti cattivi, anche dentro l'intervallo.
 :::
 
-**Prima di questa lezione**: [Trovare una primitiva](unit:integrali-propri-e-impropri-3).
+**Prima di questa lezione**: [Ricerca delle primitive](unit:integrali-propri-e-impropri-3).
 
-**Dopo questa lezione**: [Funzioni fatte di potenze](unit:serie-di-potenze-e-di-fourier-1).
+**Dopo questa lezione**: [Serie di potenze](unit:serie-di-potenze-e-di-fourier-1).
 
 **Per approfondire**: P. Mancosu, *Philosophy of Mathematics and Mathematical Practice in the Seventeenth Century*, sulla tromba di Torricelli; M. Spivak, *Calculus*, il capitolo 19.

@@ -1,5 +1,5 @@
 unit: rappresentazione-dellinformazione-1
-titolo: Una fila di zeri e uno ¦ A row of zeros and ones
+titolo: Numerazione binaria ¦ Binary notation
 sottotitolo: Quattro caselle accese o spente possono essere un numero, una parola, un colore: tutto dipende da come si leggono ¦ Four boxes on or off can be a number, a word, a colour: everything depends on how they are read
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -267,9 +267,9 @@ Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi sen
 - Il significato di una fila di bit sta nella convenzione con cui la si legge.
 @ The meaning of a row of bits lies in the convention by which it is read.
 :::
-**Prima di questa lezione**: potenze di due, logaritmi, e il modo di sommarle con [Uno strato alla volta](unit:induzione-e-ricorrenze-1).
-@ **Before this lesson**: powers of two, logarithms, and the way of adding them with [One layer at a time](unit:induzione-e-ricorrenze-1).
-**Dopo questa lezione**: [Interi con il segno](unit:rappresentazione-dellinformazione-2). Quanto si può accorciare un messaggio lo spiega [Quante domande servono](unit:entropia-e-informazione-1).
-@ **After this lesson**: [Integers with a sign](unit:rappresentazione-dellinformazione-2). How much a message can be shortened is explained by [How many questions are needed](unit:entropia-e-informazione-1).
+**Prima di questa lezione**: potenze di due, logaritmi, e il modo di sommarle con [Principio di induzione](unit:induzione-e-ricorrenze-1).
+@ **Before this lesson**: powers of two, logarithms, and the way of adding them with [The principle of induction](unit:induzione-e-ricorrenze-1).
+**Dopo questa lezione**: [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2). Quanto si può accorciare un messaggio lo spiega [Sorpresa ed entropia](unit:entropia-e-informazione-1).
+@ **After this lesson**: [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2). How much a message can be shortened is explained by [Surprise and entropy](unit:entropia-e-informazione-1).
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 2.
 @ **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 2.

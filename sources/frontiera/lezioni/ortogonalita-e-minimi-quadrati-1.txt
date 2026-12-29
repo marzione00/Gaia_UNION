@@ -1,5 +1,5 @@
 unit: ortogonalita-e-minimi-quadrati-1
-titolo: Il punto più vicino ¦ The nearest point
+titolo: Proiezione ortogonale ¦ Orthogonal projection
 sottotitolo: Angoli retti, distanze minime e che cosa fare quando un sistema è impossibile ¦ Right angles, minimum distances and what to do when a system is impossible
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -271,8 +271,8 @@ In che senso la media di $n$ numeri è la scelta migliore?
 - Un sistema impossibile ha comunque una risposta migliore delle altre.
 @ An impossible system still has an answer that is better than the others.
 :::
-**Prima di questa lezione**: [Un punto che accontenta tutti](unit:sistemi-lineari-1) e [Che cosa fa una matrice](unit:applicazioni-lineari-1).
-@ **Before this lesson**: [One point that satisfies everyone](unit:sistemi-lineari-1) and [What a matrix does](unit:applicazioni-lineari-1).
+**Prima di questa lezione**: [Equazioni lineari e insieme delle soluzioni](unit:sistemi-lineari-1) e [Applicazioni lineari e matrici](unit:applicazioni-lineari-1).
+@ **Before this lesson**: [Linear equations and their solution set](unit:sistemi-lineari-1) and [Linear maps and matrices](unit:applicazioni-lineari-1).
 **Dopo questa lezione**: [Prodotto scalare, basi ortonormali, proiezioni](unit:ortogonalita-e-minimi-quadrati-2).
 @ **After this lesson**: [Dot product, orthonormal bases, projections](unit:ortogonalita-e-minimi-quadrati-2).
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sull'ortogonalità; S. Stigler, *The History of Statistics*, sulla nascita dei minimi quadrati.

@@ -1,5 +1,5 @@
 unit: algoritmo-di-grover-3
-titolo: Costruire la scatola ¦ Building the box
+titolo: Costruzione dell'oracolo ¦ Construction of the oracle
 sottotitolo: Dalle condizioni scritte a parole al segno meno, e che cosa fare se le soluzioni sono in numero ignoto ¦ From conditions written in words to the minus sign, and what to do when the number of solutions is unknown
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -9,8 +9,8 @@ approfondisci: dimostrazione
 Anna, Bruno e Carla decidono chi viene alla riunione. Deve esserci almeno uno fra Anna e Bruno. Se viene Anna deve venire anche Carla. Bruno e Carla insieme litigano, e quindi al più uno dei due. Chi può venire? E come si spiega tutto questo a una porta quantistica?
 @ Anna, Bruno and Carla decide who comes to the meeting. There must be at least one of Anna and Bruno. If Anna comes Carla must come too. Bruno and Carla quarrel when together, so at most one of the two. Who can come? And how is all this explained to a quantum gate?
 :::
-Finora la scatola era data: riconosceva le soluzioni e basta. In un caso vero la scatola va costruita, porta per porta, a partire dalle condizioni. È il pezzo più lungo del circuito, e di solito decide quanto costa l'intera ricerca.
-@ So far the box was given: it recognised the solutions and that was all. In a real case the box must be built, gate by gate, from the conditions. It is the longest piece of the circuit, and usually it decides how much the whole search costs.
+Finora la scatola era data: riconosceva le soluzioni e basta. In un caso vero la scatola va costruita, porta per porta, a partire dalle condizioni. È il pezzo più lungo del circuito, e di solito decide quanto costa l'intera ricerca. Nei libri la scatola si chiama **oracolo**.
+@ So far the box was given: it recognised the solutions and that was all. In a real case the box must be built, gate by gate, from the conditions. It is the longest piece of the circuit, and usually it decides how much the whole search costs. In books the box is called an **oracle**.
 Resta poi una domanda che la [formula del numero di passi](unit:algoritmo-di-grover-2) lascia aperta: di solito nessuno sa in anticipo quante siano le soluzioni.
 @ There remains then a question that the [formula for the number of steps](unit:algoritmo-di-grover-2) leaves open: usually nobody knows in advance how many solutions there are.
 
@@ -297,9 +297,9 @@ Raddoppi il numero di clausole e lasci uguali le lettere e le soluzioni. Che cos
 - Se $M$ è ignoto si tira a sorte il numero di passi sotto un tetto crescente, e si controlla ogni lettura.
 @ If $M$ is unknown we draw lots for the number of steps below a growing ceiling, and check every reading.
 :::
-**Prima di questa lezione**: [Una rotazione alla volta](unit:algoritmo-di-grover-2); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
-@ **Before this lesson**: [One rotation at a time](unit:algoritmo-di-grover-2); [Compute, then undo](unit:porte-a-piu-qubit-3).
-**Dopo questa lezione**: [Dove conviene](unit:algoritmo-di-grover-4).
-@ **After this lesson**: [Where it pays](unit:algoritmo-di-grover-4).
+**Prima di questa lezione**: [Interpretazione geometrica](unit:algoritmo-di-grover-2); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
+@ **Before this lesson**: [Geometric interpretation](unit:algoritmo-di-grover-2); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Ottimalità e punto di pareggio](unit:algoritmo-di-grover-4).
+@ **After this lesson**: [Optimality and break-even point](unit:algoritmo-di-grover-4).
 **Per approfondire**: M. Boyer, G. Brassard, P. Høyer, A. Tapp, «Tight bounds on quantum searching», 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 6.1 e 6.4.
 @ **Further reading**: M. Boyer, G. Brassard, P. Høyer, A. Tapp, “Tight bounds on quantum searching”, 1998; M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 6.1 and 6.4.

@@ -287,9 +287,9 @@ Che cosa permette a $\sqrt X$ di esistere su un qubit, quando nessuna macchina c
 - Le probabilità si sommano soltanto. Le ampiezze si possono anche cancellare, e questa è la differenza.
 @ Probabilities only add up. Amplitudes can also cancel, and this is the difference.
 :::
-**Prima di questa lezione**: [La sfera degli stati](unit:qubit-2); [La porta che risponde](unit:misura-e-regola-di-born-1), per la differenza fra porte e misure.
-@ **Before this lesson**: [The sphere of states](unit:qubit-2); [The gate that answers](unit:misura-e-regola-di-born-1), for the difference between gates and measurements.
-**Dopo questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2).
-@ **After this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2).
+**Prima di questa lezione**: [Sfera di Bloch](unit:qubit-2); [La porta di misura](unit:misura-e-regola-di-born-1), per la differenza fra porte e misure.
+@ **Before this lesson**: [The Bloch sphere](unit:qubit-2); [The measurement gate](unit:misura-e-regola-di-born-1), for the difference between gates and measurements.
+**Dopo questa lezione**: [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
+@ **After this lesson**: [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, sezioni 1.3 e 1.6; D. Deutsch, A. Ekert, R. Lupacchini, «Machines, Logic and Quantum Physics», 2000.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, sections 1.3 and 1.6; D. Deutsch, A. Ekert, R. Lupacchini, “Machines, Logic and Quantum Physics”, 2000.

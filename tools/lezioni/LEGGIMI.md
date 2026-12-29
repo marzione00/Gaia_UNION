@@ -23,8 +23,8 @@ I sorgenti sono in `sources/frontiera/lezioni/`, uno per lezione. In testa il no
 
 ```text
 unit: sistemi-lineari-3
-titolo: L'eliminazione, una mossa alla volta ¦ Elimination, one move at a time
-sottotitolo: L'algoritmo di Gauss e il suo costo ¦ Gauss's algorithm and its cost
+titolo: Algoritmo di eliminazione di Gauss ¦ The Gaussian elimination algorithm
+sottotitolo: La sostituzione all'indietro, i pivot e il costo ¦ Back substitution, pivots and cost
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -37,6 +37,7 @@ Con due equazioni si trova a occhio la combinazione che elimina un'incognita, pe
 {{fig:gradini}}
 ```
 
+- Il titolo nomina l'argomento con il termine in uso nei libri universitari, in non più di 55 caratteri, e quel termine compare anche nel testo. Il sottotitolo lo spiega con parole comuni, senza ripeterlo.
 - La riga che comincia con `@` è l'inglese di quella che la precede.
 - La riga che comincia con `=` vale per entrambe; le parole diverse stanno fra `⟦italiano¦inglese⟧`.
 - Formule, tabelle di soli numeri e righe JSON valgono da sole per le due lingue. Nelle formule la virgola decimale diventa un punto in inglese.

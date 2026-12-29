@@ -1,6 +1,6 @@
 ---
 unit: integrali-propri-e-impropri-1
-titolo: Adding thin strips
+titolo: The definite integral
 sottotitolo: An area with a curved edge as the limit of sums of rectangles
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -236,8 +236,8 @@ $\int_{-1}^1f(x)\,dx=0$. What can be concluded with certainty?
 - The rule matters: height on the left order $1$, midpoint and trapezoids order $2$, Simpson order $4$.
 :::
 
-**Before this lesson**: [The slope at a point](unit:derivate-e-studio-di-funzione-1).
+**Before this lesson**: [The derivative at a point](unit:derivate-e-studio-di-funzione-1).
 
-**After this lesson**: [The fundamental theorem](unit:integrali-propri-e-impropri-2).
+**After this lesson**: [The fundamental theorem of calculus](unit:integrali-propri-e-impropri-2).
 
 **Further reading**: R. Courant and H. Robbins, *What Is Mathematics?*, chapter 8; R. Netz and W. Noel, *The Archimedes Codex*.

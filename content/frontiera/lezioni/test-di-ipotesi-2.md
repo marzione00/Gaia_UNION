@@ -1,6 +1,6 @@
 ---
 unit: test-di-ipotesi-2
-titolo: Errori di due specie
+titolo: Errori di prima e di seconda specie
 sottotitolo: Falsi allarmi, effetti mancati e quanti dati servono per vedere
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -244,8 +244,8 @@ Quando va calcolata la potenza di uno studio?
 - Con poca potenza gli effetti dichiarati sono gonfiati.
 :::
 
-**Prima di questa lezione**: [Quanto è strano](unit:test-di-ipotesi-1).
+**Prima di questa lezione**: [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
 
-**Dopo questa lezione**: [Quale test per quali dati](unit:test-di-ipotesi-3).
+**Dopo questa lezione**: [Scelta del test](unit:test-di-ipotesi-3).
 
 **Per approfondire**: K. S. Button e altri, «Power Failure: Why Small Sample Size Undermines the Reliability of Neuroscience», *Nature Reviews Neuroscience*, 2013; J. Cohen, *Statistical Power Analysis for the Behavioral Sciences*, i capitoli 1 e 2.

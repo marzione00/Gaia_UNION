@@ -1,6 +1,6 @@
 ---
 unit: ricorsione-4
-titolo: Recursion at work
+titolo: Recursive structures and languages
 sottotitolo: Expressions, powers, queens on the chessboard, curves that repeat
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -318,7 +318,7 @@ In the queens problem, why does the program open only $2057$ calls instead of th
 - The depth of the recursion deserves attention: long sequences are gone through with a loop.
 :::
 
-**Before this lesson**: [Designing with recursion](unit:ricorsione-3).
+**Before this lesson**: [Recursive design of algorithms](unit:ricorsione-3).
 
 **Elsewhere in the cluster**: a parser builds the tree of an expression starting from the text, and the station *Grammars and parsers* explains how. The first step of that work, recognising numbers and symbols, is entrusted to [finite automata](unit:automi-1).
 

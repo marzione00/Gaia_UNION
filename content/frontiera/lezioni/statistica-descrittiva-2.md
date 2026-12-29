@@ -1,6 +1,6 @@
 ---
 unit: statistica-descrittiva-2
-titolo: Quantili, scarti, forme
+titolo: Quantili, scarti, asimmetria
 sottotitolo: Descrivere una distribuzione intera con pochi numeri che resistono
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -232,8 +232,8 @@ Un sensore dà ogni tanto valori assurdi, al massimo in un caso su dieci. Quale 
 - Per grandezze che nascono da moltiplicazioni si usano logaritmi e media geometrica.
 :::
 
-**Prima di questa lezione**: [Un mucchio di numeri](unit:statistica-descrittiva-1).
+**Prima di questa lezione**: [Indici di posizione e di dispersione](unit:statistica-descrittiva-1).
 
-**Dopo questa lezione**: [Disegnare una distribuzione](unit:statistica-descrittiva-3).
+**Dopo questa lezione**: [Istogrammi e stima della densità](unit:statistica-descrittiva-3).
 
 **Per approfondire**: J. W. Tukey, *Exploratory Data Analysis*; R. A. Maronna, R. D. Martin e V. J. Yohai, *Robust Statistics*, il capitolo introduttivo.

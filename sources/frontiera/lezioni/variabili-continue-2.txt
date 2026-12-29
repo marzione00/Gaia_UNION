@@ -1,6 +1,6 @@
 unit: variabili-continue-2
-titolo: Attese e campane ¦ Waits and bells
-sottotitolo: La legge esponenziale, la legge normale e perché compaiono ovunque ¦ The exponential distribution, the normal distribution and why they turn up everywhere
+titolo: Legge esponenziale e legge normale ¦ Exponential and normal distributions
+sottotitolo: Perché due curve, una per le attese e una per le somme, compaiono ovunque ¦ Why two curves, one for waits and one for sums, turn up everywhere
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -261,9 +261,9 @@ Quale parte delle attese esponenziali è più breve della media?
 - Si standardizza: $z=\tfrac{x-\mu}\sigma$ rende confrontabili grandezze diverse.
 @ We standardise: $z=\tfrac{x-\mu}\sigma$ makes different quantities comparable.
 :::
-**Prima di questa lezione**: [La probabilità come area](unit:variabili-continue-1).
-@ **Before this lesson**: [Probability as area](unit:variabili-continue-1).
-**Dopo questa lezione**: [Trasformare e generare](unit:variabili-continue-3).
-@ **After this lesson**: [Transforming and generating](unit:variabili-continue-3).
+**Prima di questa lezione**: [Densità di probabilità](unit:variabili-continue-1).
+@ **Before this lesson**: [Probability density](unit:variabili-continue-1).
+**Dopo questa lezione**: [Trasformazione e generazione di variabili](unit:variabili-continue-3).
+@ **After this lesson**: [Transformation and generation of variables](unit:variabili-continue-3).
 **Per approfondire**: J. K. Blitzstein e J. Hwang, *Introduction to Probability*, il capitolo 5; S. M. Stigler, *The History of Statistics*, sulla nascita della curva normale.
 @ **Further reading**: J. K. Blitzstein and J. Hwang, *Introduction to Probability*, chapter 5; S. M. Stigler, *The History of Statistics*, on the birth of the normal curve.

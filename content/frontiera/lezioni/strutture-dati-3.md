@@ -1,6 +1,6 @@
 ---
 unit: strutture-dati-3
-titolo: Alberi che restano bassi
+titolo: Alberi di ricerca bilanciati
 sottotitolo: Cercare, inserire e tenere in ordine, tutto in pochi passi: gli alberi di ricerca e le rotazioni che li salvano
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ Un'agenda elettronica deve aggiungere appuntamenti e mostrare quelli compresi fr
 - Un albero AVL non supera $1{,}44\log_2(n+2)$ piani.
 :::
 
-**Prima di questa lezione**: [La casella si calcola](unit:strutture-dati-2), [Gradi, cammini, alberi](unit:grafi-e-alberi-2). I numeri di Fibonacci sono in [Risolvere una ricorrenza](unit:induzione-e-ricorrenze-3).
+**Prima di questa lezione**: [Tabelle hash](unit:strutture-dati-2), [Gradi, cammini, alberi](unit:grafi-e-alberi-2). I numeri di Fibonacci sono in [Ricorrenze lineari](unit:induzione-e-ricorrenze-3).
 
-**Dopo questa lezione**: [Una struttura per ogni lavoro](unit:strutture-dati-4). Gli alberi larghi, fatti per i dischi, sono in [Indici e piani di esecuzione](unit:basi-di-dati-3).
+**Dopo questa lezione**: [Mucchi e strutture unisci e trova](unit:strutture-dati-4). Gli alberi larghi, fatti per i dischi, sono in [Indici e piani di esecuzione](unit:basi-di-dati-3).
 
 **Per approfondire**: D. E. Knuth, *The Art of Computer Programming*, volume 3, la sezione sugli alberi bilanciati; R. Sedgewick e K. Wayne, *Algorithms*, il capitolo sulla ricerca.

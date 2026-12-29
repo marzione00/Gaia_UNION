@@ -433,3 +433,18 @@ test('riga per riga, l’inglese riporta gli stessi numeri con la virgola e le s
     }
     assert.ok(righe > 5000, `soltanto ${righe} numeri confrontati`);
 });
+
+test('i titoli delle lezioni nominano l’argomento, sono brevi e tutti diversi', () => {
+    const leggi = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8')),
+        inglesi = leggi('lingue/en/contenuti/frontiera/frontiera.json'),
+        titoli = leggi('content/frontiera/index.json')
+            .galassie.flatMap(g => g.settori.flatMap(s => s.stazioni))
+            .flatMap(s => s.lezioni.map(l => l.titolo));
+    for (const [elenco, domanda] of [
+        [titoli, /^(quant[oiae]|chi|che cosa|come|dove|quando|quale|perché)\b|[?!]/i],
+        [titoli.map(t => inglesi[t]), /^(how|who|what|where|when|which|why)\b|[?!]/i]
+    ]) {
+        assert.equal(new Set(elenco).size, titoli.length, 'due lezioni con lo stesso titolo');
+        for (const t of elenco) assert.ok(t && t.length <= 55 && !domanda.test(t), `titolo da rivedere: ${t}`);
+    }
+});

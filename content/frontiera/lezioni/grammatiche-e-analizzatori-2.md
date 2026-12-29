@@ -1,6 +1,6 @@
 ---
 unit: grammatiche-e-analizzatori-2
-titolo: Due alberi, due significati
+titolo: Ambiguità delle grammatiche
 sottotitolo: Quando la stessa parola ha due letture, e come si scrivono regole che ne lasciano una sola
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
@@ -241,8 +241,8 @@ Per la sottrazione si usa $E\to E-T\mid T$. Che cosa cambierebbe con $E\to T-E\m
 - Certi linguaggi sono ambigui per natura, e nessun programma riconosce l'ambiguità in generale.
 :::
 
-**Prima di questa lezione**: [Regole che generano frasi](unit:grammatiche-e-analizzatori-1), [La ricorsione al lavoro](unit:ricorsione-4).
+**Prima di questa lezione**: [Grammatiche libere dal contesto](unit:grammatiche-e-analizzatori-1), [Strutture e linguaggi ricorsivi](unit:ricorsione-4).
 
-**Dopo questa lezione**: [Scrivere un analizzatore](unit:grammatiche-e-analizzatori-3).
+**Dopo questa lezione**: [Analizzatori per grammatiche LL(1)](unit:grammatiche-e-analizzatori-3).
 
 **Per approfondire**: A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, *Compilers: Principles, Techniques, and Tools*, capitolo 4.

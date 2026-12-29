@@ -1,5 +1,5 @@
 unit: macchine-di-turing-2
-titolo: Decidere, oppure soltanto riconoscere ¦ Deciding, or only recognising
+titolo: Decidibilità e riconoscibilità ¦ Decidability and recognisability
 sottotitolo: Una macchina che risponde sempre e una che a volte tace, due nastri al posto di uno, tante strade insieme ¦ A machine that always answers and one that at times stays silent, two tapes instead of one, many roads together
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -273,9 +273,9 @@ Per imitare una macchina non deterministica si visita l'albero delle scelte per 
 - Imitare il non determinismo costa, per quanto si sa, un tempo esponenziale.
 @ Imitating non-determinism costs, as far as we know, an exponential time.
 :::
-**Prima di questa lezione**: [Un nastro e una tabella](unit:macchine-di-turing-1), [Cinque ingredienti](unit:automi-2).
-@ **Before this lesson**: [A tape and a table](unit:macchine-di-turing-1), [Five ingredients](unit:automi-2).
-**Dopo questa lezione**: [La macchina che le esegue tutte](unit:macchine-di-turing-3).
-@ **After this lesson**: [The machine that runs them all](unit:macchine-di-turing-3).
+**Prima di questa lezione**: [Definizione di macchina di Turing](unit:macchine-di-turing-1), [Definizione formale e non determinismo](unit:automi-2).
+@ **Before this lesson**: [Definition of a Turing machine](unit:macchine-di-turing-1), [Formal definition and nondeterminism](unit:automi-2).
+**Dopo questa lezione**: [Macchina universale e tesi di Church-Turing](unit:macchine-di-turing-3).
+@ **After this lesson**: [The universal machine and the Church-Turing thesis](unit:macchine-di-turing-3).
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, capitolo 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.
 @ **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, chapter 3; J. Hartmanis, R. E. Stearns, *On the Computational Complexity of Algorithms*, 1965.

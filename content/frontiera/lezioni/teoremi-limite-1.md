@@ -1,6 +1,6 @@
 ---
 unit: teoremi-limite-1
-titolo: La media che si ferma
+titolo: Stabilità della media campionaria
 sottotitolo: Perché mille persone bastano a raccontarne milioni, e perché dimezzare l'errore costa quattro volte tanto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -220,8 +220,8 @@ Le scuole con i risultati medi più alti di una regione sono quasi tutte piccole
 - Gli errori comuni a tutte le osservazioni restano nella media.
 :::
 
-**Prima di questa lezione**: [Media, varianza e tre leggi](unit:variabili-discrete-2).
+**Prima di questa lezione**: [Varianza e principali leggi discrete](unit:variabili-discrete-2).
 
-**Dopo questa lezione**: [Due teoremi e le loro ipotesi](unit:teoremi-limite-2).
+**Dopo questa lezione**: [Legge dei grandi numeri e limite centrale](unit:teoremi-limite-2).
 
 **Per approfondire**: D. Spiegelhalter, *L'arte della statistica*; L. Mlodinow, *La passeggiata dell'ubriaco*.

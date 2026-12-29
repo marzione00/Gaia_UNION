@@ -1,5 +1,5 @@
 unit: equazioni-differenziali-2
-titolo: Una soluzione, una sola ¦ One solution, only one
+titolo: Esistenza e unicità della soluzione ¦ Existence and uniqueness of the solution
 sottotitolo: Quando il futuro è determinato, quando si biforca, quando finisce prima del tempo ¦ When the future is determined, when it forks, when it ends ahead of time
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -274,9 +274,9 @@ Per quale equazione la somma di due soluzioni è ancora una soluzione?
 - Nelle lineari la soluzione generale è una particolare più lo spazio delle omogenee.
 @ In linear ones the general solution is a particular one plus the space of the homogeneous ones.
 :::
-**Prima di questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per la struttura lineare: [Nucleo, immagine e ciò che si perde](unit:applicazioni-lineari-2).
-@ **Before this lesson**: [Laws written as slopes](unit:equazioni-differenziali-1). For the linear structure: [Null space, image and what is lost](unit:applicazioni-lineari-2).
-**Dopo questa lezione**: [Metodi per risolvere](unit:equazioni-differenziali-3).
-@ **After this lesson**: [Methods for solving](unit:equazioni-differenziali-3).
+**Prima di questa lezione**: [Equazioni differenziali e problema di Cauchy](unit:equazioni-differenziali-1). Per la struttura lineare: [Nucleo, immagine e teorema del rango](unit:applicazioni-lineari-2).
+@ **Before this lesson**: [Differential equations and the initial value problem](unit:equazioni-differenziali-1). For the linear structure: [Null space, image and the rank theorem](unit:applicazioni-lineari-2).
+**Dopo questa lezione**: [Metodi risolutivi](unit:equazioni-differenziali-3).
+@ **After this lesson**: [Solution methods](unit:equazioni-differenziali-3).
 **Per approfondire**: M. W. Hirsch, S. Smale e R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, il capitolo 7; J. Gleick, *Caos*.
 @ **Further reading**: M. W. Hirsch, S. Smale and R. L. Devaney, *Differential Equations, Dynamical Systems, and an Introduction to Chaos*, chapter 7; J. Gleick, *Chaos*.

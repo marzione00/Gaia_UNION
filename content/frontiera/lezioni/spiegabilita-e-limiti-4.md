@@ -1,6 +1,6 @@
 ---
 unit: spiegabilita-e-limiti-4
-titolo: Quando non fidarsi
+titolo: Equità e affidabilità dei modelli
 sottotitolo: Gruppi diversi, casi mai visti, decisioni che cambiano i dati
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -251,8 +251,8 @@ Una banca addestra il modello solo sui clienti a cui ha già concesso un prestit
 - Prima di usarlo: su chi è stato provato, che cosa misura, quando si astiene, chi può contestarlo.
 :::
 
-**Prima di questa lezione**: [Cercare il punto debole](unit:spiegabilita-e-limiti-3); [Scegliere la soglia](unit:classificazione-3).
+**Prima di questa lezione**: [Esempi avversari](unit:spiegabilita-e-limiti-3); [Scelta della soglia e curva ROC](unit:classificazione-3).
 
-**Dopo questa lezione**: [Provare per trovare errori](unit:test-versioni-e-progettazione-1); [Filtri, guasti, tribunali](unit:probabilita-e-teorema-di-bayes-4).
+**Dopo questa lezione**: [Progettazione dei test e copertura](unit:test-versioni-e-progettazione-1); [Classificazione bayesiana e soglie di decisione](unit:probabilita-e-teorema-di-bayes-4).
 
 **Per approfondire**: A. Chouldechova, «Fair prediction with disparate impact», 2017; J. Kleinberg, S. Mullainathan, M. Raghavan, «Inherent Trade-Offs in the Fair Determination of Risk Scores», 2017; M. Mitchell e altri, «Model Cards for Model Reporting», 2019; S. Barocas, M. Hardt, A. Narayanan, *Fairness and Machine Learning*.

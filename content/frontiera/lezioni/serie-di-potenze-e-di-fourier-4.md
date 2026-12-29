@@ -1,6 +1,6 @@
 ---
 unit: serie-di-potenze-e-di-fourier-4
-titolo: Segnali, suoni, immagini
+titolo: Identità di Parseval e campionamento
 sottotitolo: Energia, campioni, compressione: la ricetta di un'onda messa al lavoro
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -238,8 +238,8 @@ Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di tes
 - Nella descrizione a frequenze derivare è moltiplicare: molte equazioni si separano.
 :::
 
-**Prima di questa lezione**: [Scomporre un'onda](unit:serie-di-potenze-e-di-fourier-3).
+**Prima di questa lezione**: [Serie di Fourier](unit:serie-di-potenze-e-di-fourier-3).
 
-**Dopo questa lezione**: [Leggi scritte come pendenze](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Comprimere, consigliare, diffidare](unit:decomposizione-ai-valori-singolari-4). Per la stessa trasformata eseguita sulle ampiezze di uno stato: [Ascoltare un ritmo](unit:trasformata-di-fourier-quantistica-1).
+**Dopo questa lezione**: [Equazioni differenziali e problema di Cauchy](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Compressione, raccomandazione, condizionamento](unit:decomposizione-ai-valori-singolari-4). Per la stessa trasformata eseguita sulle ampiezze di uno stato: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1).
 
 **Per approfondire**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, i primi venti capitoli.

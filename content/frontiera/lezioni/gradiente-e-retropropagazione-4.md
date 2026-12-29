@@ -1,6 +1,6 @@
 ---
 unit: gradiente-e-retropropagazione-4
-titolo: Andare in profondità
+titolo: Reti profonde e stabilità del gradiente
 sottotitolo: Perché trenta strati smettono di imparare, e tre rimedi che hanno cambiato tutto
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -264,8 +264,8 @@ Raddoppi il numero di neuroni di ogni strato e lasci uguale la deviazione dei pe
 - Se l'errore cresce sui dati visti, il problema è l'addestramento.
 :::
 
-**Prima di questa lezione**: [Addestrare una rete](unit:gradiente-e-retropropagazione-3).
+**Prima di questa lezione**: [Algoritmi di addestramento](unit:gradiente-e-retropropagazione-3).
 
-**Dopo questa lezione**: [Una finestra che scorre](unit:reti-convoluzionali-1); [Un blocco, molte volte](unit:transformer-3).
+**Dopo questa lezione**: [Convoluzione discreta](unit:reti-convoluzionali-1); [Architettura a blocchi](unit:transformer-3).
 
 **Per approfondire**: K. He, X. Zhang, S. Ren, J. Sun, «Deep Residual Learning for Image Recognition», 2015; X. Glorot, Y. Bengio, «Understanding the difficulty of training deep feedforward neural networks», 2010; N. Srivastava e altri, «Dropout», *JMLR*, 2014.

@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-3
-titolo: Le tre carte del mago
+titolo: Codice di Steane e stabilizzatori
 sottotitolo: Sette qubit, sei domande che vanno d'accordo, e le porte che si possono fare restando protetti
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ Nel codice di Steane $H$, $S$ e CNOT si fanno qubit per qubit. Perché non si ce
 - Le porte trasversali calcolano senza spogliare il dato, e la $T$ resta sempre fuori.
 :::
 
-**Prima di questa lezione**: [Ogni errore è fatto di due](unit:correzione-degli-errori-2); [Il prezzo della T](unit:universalita-e-compilazione-4).
+**Prima di questa lezione**: [Codice di Shor](unit:correzione-degli-errori-2); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [Una superficie di qubit](unit:correzione-degli-errori-4).
+**Dopo questa lezione**: [Codici di superficie](unit:correzione-degli-errori-4).
 
 **Per approfondire**: A. M. Steane, «Error correcting codes in quantum theory», 1996; D. Gottesman, *Stabilizer Codes and Quantum Error Correction*, 1997; B. Eastin, E. Knill, «Restrictions on transversal encoded quantum gate sets», 2009; Quantinuum, «Quantum error correction well below the color code threshold», 2026.

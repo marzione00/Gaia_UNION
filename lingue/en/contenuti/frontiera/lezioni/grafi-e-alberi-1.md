@@ -1,6 +1,6 @@
 ---
 unit: grafi-e-alberi-1
-titolo: Bridges, friendships, routes
+titolo: Graphs and Eulerian paths
 sottotitolo: Drawing only who is connected to whom, and finding that it is enough to count each one's connections
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -263,7 +263,7 @@ Why do a person's friends have on average more friends than that person?
 - Counting by nodes and counting by friendships gives different means.
 :::
 
-**Before this lesson**: [Gathering and comparing](unit:insiemi-e-relazioni-1), [Counting twice](unit:combinatoria-3).
+**Before this lesson**: [Sets and operations](unit:insiemi-e-relazioni-1), [Inclusion and exclusion](unit:combinatoria-3).
 
 **After this lesson**: [Degrees, paths, trees](unit:grafi-e-alberi-2).
 

@@ -1,5 +1,5 @@
 unit: matrici-e-determinanti-4
-titolo: Aree, orientamento e messaggi cifrati ¦ Areas, orientation and secret messages
+titolo: Aree, orientamento e cifrario di Hill ¦ Areas, orientation and the Hill cipher
 sottotitolo: Il determinante al lavoro nella geometria, nella grafica e nella crittografia ¦ The determinant at work in geometry, graphics and cryptography
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -288,9 +288,9 @@ Una matrice intera ha determinante $2$. Quale affermazione è corretta?
 - Un cifrario lineare si rompe risolvendo un sistema lineare.
 @ A linear cipher is broken by solving a linear system.
 :::
-**Prima di questa lezione**: [Calcolare un determinante e un'inversa](unit:matrici-e-determinanti-3).
-@ **Before this lesson**: [Calculating a determinant and an inverse](unit:matrici-e-determinanti-3).
-**Dopo questa lezione**: [Quante direzioni servono](unit:spazi-basi-e-dimensione-1), sulle direzioni che bastano per raggiungere ogni punto.
-@ **After this lesson**: [How many directions are needed](unit:spazi-basi-e-dimensione-1), on the directions that are enough to reach every point.
+**Prima di questa lezione**: [Calcolo di determinanti e inverse](unit:matrici-e-determinanti-3).
+@ **Before this lesson**: [Calculation of determinants and inverses](unit:matrici-e-determinanti-3).
+**Dopo questa lezione**: [Combinazioni lineari e indipendenza](unit:spazi-basi-e-dimensione-1), sulle direzioni che bastano per raggiungere ogni punto.
+@ **After this lesson**: [Linear combinations and independence](unit:spazi-basi-e-dimensione-1), on the directions that are enough to reach every point.
 **Per approfondire**: L. S. Hill, «Cryptography in an Algebraic Alphabet», *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, il primo capitolo.
 @ **Further reading**: L. S. Hill, “Cryptography in an Algebraic Alphabet”, *The American Mathematical Monthly*, 1929; J. O'Rourke, *Computational Geometry in C*, the first chapter.

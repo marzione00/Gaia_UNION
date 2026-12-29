@@ -74,7 +74,7 @@ Quanti byte si leggono lo dice il registro: `rax` ne chiede $8$, `eax` $4$, `ax`
 | salta se $a<b$, se $a\le b$ | `jl`, `jle` | `jb`, `jbe` |
 | salta se $a>b$, se $a\ge b$ | `jg`, `jge` | `ja`, `jae` |
 
-La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con il segno](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
+La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
 
 ::: legge Scelte e cicli con i salti
 - Una **scelta** salta le righe da evitare: confronto, salto con la condizione **contraria**, righe del caso vero, etichetta di uscita.
@@ -231,8 +231,8 @@ Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qual
 - Un invariante e una quantità che cala dimostrano che un ciclo è corretto.
 :::
 
-**Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), [Il principio e le sue forme](unit:induzione-e-ricorrenze-2).
+**Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), [Induzione forte e principio del minimo](unit:induzione-e-ricorrenze-2).
 
-**Dopo questa lezione**: [Chiamare una funzione](unit:istruzioni-e-assembly-3).
+**Dopo questa lezione**: [Pila e convenzioni di chiamata](unit:istruzioni-e-assembly-3).
 
 **Per approfondire**: R. Bryant e D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, capitolo 3; J. Bentley, *Programming Pearls*, il capitolo sulla correttezza dei programmi.

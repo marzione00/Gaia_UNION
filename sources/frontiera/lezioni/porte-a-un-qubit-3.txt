@@ -1,5 +1,5 @@
 unit: porte-a-un-qubit-3
-titolo: Tre giri bastano ¦ Three turns are enough
+titolo: Decomposizione in angoli di Eulero ¦ Decomposition into Euler angles
 sottotitolo: Comporre due giri, e raggiungere qualunque porta con due assi ¦ Composing two turns, and reaching any gate with two axes
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -72,8 +72,8 @@ Ogni porta a un qubit si scrive, a meno di una fase comune, come
 con $\theta$ fra $0°$ e $180°$. Lo stesso vale per qualunque altra coppia di assi perpendicolari.
 @ with $\theta$ between $0°$ and $180°$. The same holds for any other pair of perpendicular axes.
 :::
-Moltiplicando le tre matrici e scegliendo la fase in modo che il primo numero sia positivo si ottiene una forma da cui gli angoli si leggono a occhio.
-@ Multiplying the three matrices and choosing the phase so that the first number is positive gives a form from which the angles are read at a glance.
+I tre angoli si chiamano **angoli di Eulero**. Moltiplicando le tre matrici e scegliendo la fase in modo che il primo numero sia positivo si ottiene una forma da cui gli angoli si leggono a occhio.
+@ The three angles are called **Euler angles**. Multiplying the three matrices and choosing the phase so that the first number is positive gives a form from which the angles are read at a glance.
 ::: lettura Quale angolo sta in quale posto ¦ Which angle sits in which place
 {{fig:trepassidelmappamondo}}
 ---
@@ -307,9 +307,9 @@ Nella ricetta con $\sqrt X$ l'angolo $\theta$ può essere qualunque, eppure gli 
 - Per girare attorno a un altro asse: si porta l'asse al posto giusto, si gira, si torna indietro.
 @ To turn about another axis: bring the axis to the right place, turn, go back.
 :::
-**Prima di questa lezione**: [Un asse e un angolo](unit:porte-a-un-qubit-2).
-@ **Before this lesson**: [An axis and an angle](unit:porte-a-un-qubit-2).
-**Dopo questa lezione**: [Errori che si annullano](unit:porte-a-un-qubit-4); [Smontare una porta](unit:universalita-e-compilazione-2), che usa questi tre angoli per le porte controllate.
-@ **After this lesson**: [Errors that cancel](unit:porte-a-un-qubit-4); [Taking a gate apart](unit:universalita-e-compilazione-2), which uses these three angles for controlled gates.
+**Prima di questa lezione**: [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
+@ **Before this lesson**: [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
+**Dopo questa lezione**: [Impulsi composti](unit:porte-a-un-qubit-4); [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2), che usa questi tre angoli per le porte controllate.
+@ **After this lesson**: [Composite pulses](unit:porte-a-un-qubit-4); [Decomposition of controlled gates](unit:universalita-e-compilazione-2), which uses these three angles for controlled gates.
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, teorema 4.1; D. McKay e altri, «Efficient Z gates for quantum computing», 2017.
 @ **Further reading**: M. Nielsen and I. Chuang, *Quantum Computation and Quantum Information*, theorem 4.1; D. McKay and others, “Efficient Z gates for quantum computing”, 2017.

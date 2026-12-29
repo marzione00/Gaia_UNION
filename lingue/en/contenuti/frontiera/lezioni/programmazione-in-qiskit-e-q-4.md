@@ -1,6 +1,6 @@
 ---
 unit: programmazione-in-qiskit-e-q-4
-titolo: A whole experiment
+titolo: A Bell experiment with faults and uncertainties
 sottotitolo: The game of the two questions on a machine with its faults: plan, calculations, conclusions
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -280,8 +280,8 @@ A machine with two qubits very close together gives $S=2.6\pm0.01$. Which statem
 - The conclusion says what is ruled out, and also what remains possible.
 :::
 
-**Before this lesson**: [The game of the two questions](unit:sistemi-composti-ed-entanglement-4); [How many times to run it](unit:programmazione-in-qiskit-e-q-3).
+**Before this lesson**: [The CHSH inequality](unit:sistemi-composti-ed-entanglement-4); [Number of shots and uncertainty](unit:programmazione-in-qiskit-e-q-3).
 
-**After this lesson**: [A single question](unit:deutsch-jozsa-e-bernstein-vazirani-1), where the same tools serve to solve problems; [Reading an announcement](unit:piattaforme-fisiche-4), for the errors of the machines.
+**After this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1), where the same tools serve to solve problems; [Performance metrics](unit:piattaforme-fisiche-4), for the errors of the machines.
 
 **Further reading**: J. Clauser, M. Horne, A. Shimony, R. Holt, “Proposed experiment to test local hidden-variable theories”, 1969; S. Storz and others, “Loophole-free Bell inequality violation with superconducting circuits”, 2023.

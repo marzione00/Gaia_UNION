@@ -248,8 +248,8 @@ Una funzione ha pendenza enorme in un punto. È discontinua?
 - La costante di Lipschitz dice quanto un errore viene amplificato.
 :::
 
-**Prima di questa lezione**: [Guardare vicino a un punto](unit:limiti-e-continuita-1); [Epsilon, N e le regole del limite](unit:successioni-e-serie-numeriche-2).
+**Prima di questa lezione**: [Nozione di limite e di continuità](unit:limiti-e-continuita-1); [Limite di una successione](unit:successioni-e-serie-numeriche-2).
 
-**Dopo questa lezione**: [Calcolare i limiti](unit:limiti-e-continuita-3).
+**Dopo questa lezione**: [Calcolo dei limiti](unit:limiti-e-continuita-3), con quattro limiti da ricordare.
 
 **Per approfondire**: M. Spivak, *Calculus*, i capitoli 5 e 6; W. Rudin, *Principi di analisi matematica*, il capitolo 4.

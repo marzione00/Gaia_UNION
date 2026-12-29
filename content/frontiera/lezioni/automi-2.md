@@ -1,7 +1,7 @@
 ---
 unit: automi-2
-titolo: Cinque ingredienti
-sottotitolo: La definizione formale, il non determinismo e la costruzione dei sottoinsiemi
+titolo: Definizione formale e non determinismo
+sottotitolo: Cinque ingredienti, e la costruzione dei sottoinsiemi
 volume: Logimachina, galassia dell'informatica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -279,9 +279,9 @@ Un automa non deterministico ha $10$ stati. Che cosa si può dire dell'automa de
 - In pratica si può simulare l'automa non deterministico tenendo l'insieme degli stati attivi.
 :::
 
-**Prima di questa lezione**: [Macchine con poca memoria](unit:automi-1).
+**Prima di questa lezione**: [Automi finiti deterministici](unit:automi-1).
 
-**Dopo questa lezione**: [Progettare e conoscere i limiti](unit:automi-3), con le espressioni regolari e i linguaggi che nessun automa finito riconosce.
+**Dopo questa lezione**: [Espressioni regolari e limiti degli automi](unit:automi-3), con le espressioni regolari e i linguaggi che nessun automa finito riconosce.
 
 **Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
 

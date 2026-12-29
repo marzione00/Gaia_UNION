@@ -1,6 +1,6 @@
 ---
 unit: spazi-complessi-e-prodotto-tensoriale-3
-titolo: Calcolare con i prodotti tensoriali
+titolo: Fattorizzazione e decomposizione di Schmidt
 sottotitolo: Dalla lista alla tabella e ritorno, e come riconoscere un prodotto
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
@@ -269,8 +269,8 @@ Nella tabella di uno stato la seconda riga è $i$ volte la prima, che è diversa
 - Azioni separate sui due sistemi lasciano invariato il legame.
 :::
 
-**Prima di questa lezione**: [Angoli e unioni negli spazi complessi](unit:spazi-complessi-e-prodotto-tensoriale-2) e [La fattorizzazione di ogni matrice](unit:decomposizione-ai-valori-singolari-2).
+**Prima di questa lezione**: [Prodotto hermitiano e matrici unitarie](unit:spazi-complessi-e-prodotto-tensoriale-2) e [Fattorizzazione e approssimazione di rango ridotto](unit:decomposizione-ai-valori-singolari-2).
 
-**Dopo questa lezione**: [Verso i qubit](unit:spazi-complessi-e-prodotto-tensoriale-4).
+**Dopo questa lezione**: [Registri di qubit e porta di Hadamard](unit:spazi-complessi-e-prodotto-tensoriale-4).
 
 **Per approfondire**: M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, la sezione sulla decomposizione di Schmidt; G. Golub e C. Van Loan, *Matrix Computations*, sul prodotto di Kronecker.

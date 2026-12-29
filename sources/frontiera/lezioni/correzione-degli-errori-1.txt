@@ -1,5 +1,5 @@
 unit: correzione-degli-errori-1
-titolo: Tre qubit per uno ¦ Three qubits for one
+titolo: Codice a ripetizione ¦ The repetition code
 sottotitolo: Scoprire un errore senza guardare il dato che ha colpito ¦ Discovering an error without looking at the data it hit
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -300,9 +300,9 @@ Un qubit è girato di un grado attorno a $x$. Come lo corregge il codice?
 - La misura trasforma gli errori continui in errori interi.
 @ The measurement turns continuous errors into whole ones.
 :::
-**Prima di questa lezione**: [Leggere un annuncio](unit:piattaforme-fisiche-4); [Calcolare e poi disfare](unit:porte-a-piu-qubit-3).
-@ **Before this lesson**: [Reading an announcement](unit:piattaforme-fisiche-4); [Compute, then undo](unit:porte-a-piu-qubit-3).
-**Dopo questa lezione**: [Ogni errore è fatto di due](unit:correzione-degli-errori-2).
-@ **After this lesson**: [Every error is made of two](unit:correzione-degli-errori-2).
+**Prima di questa lezione**: [Metriche di prestazione](unit:piattaforme-fisiche-4); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
+@ **Before this lesson**: [Performance metrics](unit:piattaforme-fisiche-4); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Codice di Shor](unit:correzione-degli-errori-2).
+@ **After this lesson**: [The Shor code](unit:correzione-degli-errori-2).
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science*, capitolo 5; P. W. Shor, «Scheme for reducing decoherence in quantum computer memory», 1995; S. J. Devitt, W. J. Munro, K. Nemoto, «Quantum error correction for beginners», 2013.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science*, chapter 5; P. W. Shor, “Scheme for reducing decoherence in quantum computer memory”, 1995; S. J. Devitt, W. J. Munro, K. Nemoto, “Quantum error correction for beginners”, 2013.

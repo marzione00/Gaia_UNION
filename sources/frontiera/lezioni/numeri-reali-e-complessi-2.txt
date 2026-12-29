@@ -1,6 +1,6 @@
 unit: numeri-reali-e-complessi-2
-titolo: Il più piccolo dei maggioranti ¦ The smallest of the upper bounds
-sottotitolo: L'assioma di completezza, e quattro conseguenze che si usano ogni giorno ¦ The axiom of completeness, and four consequences used every day
+titolo: Estremo superiore e assioma di completezza ¦ Least upper bound and completeness axiom
+sottotitolo: Che cosa distingue i reali dalle frazioni, e quattro conseguenze che si usano ogni giorno ¦ What tells the real numbers from fractions, and four consequences used every day
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
@@ -286,8 +286,8 @@ Esiste un numero reale positivo minore di $\tfrac1n$ per ogni intero $n$?
 - Da qui vengono Archimede, le radici, la bisezione.
 @ From here come Archimedes, roots, bisection.
 :::
-**Prima di questa lezione**: [Una retta senza buchi](unit:numeri-reali-e-complessi-1).
-@ **Before this lesson**: [A line without holes](unit:numeri-reali-e-complessi-1).
+**Prima di questa lezione**: [Completezza dei numeri reali](unit:numeri-reali-e-complessi-1).
+@ **Before this lesson**: [Completeness of the real numbers](unit:numeri-reali-e-complessi-1).
 **Dopo questa lezione**: [Potenze, radici, esponenziali complessi](unit:numeri-reali-e-complessi-3).
 @ **After this lesson**: [Powers, roots, complex exponentials](unit:numeri-reali-e-complessi-3).
 **Per approfondire**: W. Rudin, *Principi di analisi matematica*, il capitolo 1; M. Spivak, *Calculus*, il capitolo 8.

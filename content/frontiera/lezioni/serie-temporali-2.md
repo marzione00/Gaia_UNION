@@ -1,6 +1,6 @@
 ---
 unit: serie-temporali-2
-titolo: La memoria di una serie
+titolo: Autocorrelazione e modelli autoregressivi
 sottotitolo: Quanto oggi somiglia a ieri, e perché cento dati possono valerne dieci
 volume: Cogitastra, galassia dei dati e dell'IA
 applica: formalismo esempi esercizi
@@ -257,8 +257,8 @@ Il correlogramma di una serie mensile ha un picco di $0{,}7$ a ritardo $12$ e va
 - Prima di guardare la memoria si tolgono tendenza e stagione.
 :::
 
-**Prima di questa lezione**: [Dati in fila](unit:serie-temporali-1).
+**Prima di questa lezione**: [Scomposizione di una serie](unit:serie-temporali-1).
 
-**Dopo questa lezione**: [Prevedere il prossimo valore](unit:serie-temporali-3).
+**Dopo questa lezione**: [Previsione e lisciamento esponenziale](unit:serie-temporali-3).
 
 **Per approfondire**: G. U. Yule, «On a Method of Investigating Periodicities in Disturbed Series», *Philosophical Transactions of the Royal Society A*, 1927; C. Chatfield, *The Analysis of Time Series*, i capitoli da 2 a 4.

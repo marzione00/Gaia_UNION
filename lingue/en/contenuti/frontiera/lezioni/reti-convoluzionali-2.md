@@ -1,6 +1,6 @@
 ---
 unit: reti-convoluzionali-2
-titolo: Shared weights
+titolo: Weight sharing
 sottotitolo: Recognising a thing wherever it is, after seeing it in one place only
 volume: Cogitastra, galaxy of data and AI
 applica: formalismo esempi esercizi
@@ -268,8 +268,8 @@ To recognise digits you add to the training images their mirror reflections, wit
 
 **Data**: E. Alpaydin, C. Kaynak, *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository, CC BY 4.0 licence.
 
-**Before this lesson**: [A sliding window](unit:reti-convoluzionali-1); [Ten classes, written by hand](unit:classificazione-4).
+**Before this lesson**: [Discrete convolution](unit:reti-convoluzionali-1); [Multiclass classification](unit:classificazione-4).
 
-**After this lesson**: [Layers upon layers](unit:reti-convoluzionali-3).
+**After this lesson**: [Convolutional architectures](unit:reti-convoluzionali-3).
 
 **Further reading**: Y. LeCun and others, “Backpropagation Applied to Handwritten Zip Code Recognition”, *Neural Computation*, 1989; T. Cohen, M. Welling, “Group Equivariant Convolutional Networks”, 2016.

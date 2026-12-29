@@ -1,6 +1,6 @@
 ---
 unit: porte-a-un-qubit-4
-titolo: Errors that cancel
+titolo: Composite pulses
 sottotitolo: Faulty pushes, composite pulses and echoes
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -267,8 +267,8 @@ A qubit drifts at a constant speed for the first half of the wait; during the ce
 - Long rows of equal gates measure errors that a single gate hides.
 :::
 
-**Before this lesson**: [Three turns are enough](unit:porte-a-un-qubit-3); [Energy, time, pushes](unit:osservabili-e-autovalori-4), for what a pulse does.
+**Before this lesson**: [Decomposition into Euler angles](unit:porte-a-un-qubit-3); [Time evolution and Rabi oscillations](unit:osservabili-e-autovalori-4), for what a pulse does.
 
-**After this lesson**: [A gate that decides](unit:porte-a-piu-qubit-1).
+**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1).
 
 **Further reading**: M. H. Levitt and R. Freeman, “NMR population inversion using a composite pulse”, 1979; E. L. Hahn, “Spin Echoes”, 1950; L. M. K. Vandersypen and I. L. Chuang, “NMR techniques for quantum control and computation”, 2004.

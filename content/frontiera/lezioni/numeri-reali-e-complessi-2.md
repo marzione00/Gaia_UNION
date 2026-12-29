@@ -1,7 +1,7 @@
 ---
 unit: numeri-reali-e-complessi-2
-titolo: Il più piccolo dei maggioranti
-sottotitolo: L'assioma di completezza, e quattro conseguenze che si usano ogni giorno
+titolo: Estremo superiore e assioma di completezza
+sottotitolo: Che cosa distingue i reali dalle frazioni, e quattro conseguenze che si usano ogni giorno
 volume: Numerantia, galassia della matematica
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -251,7 +251,7 @@ Esiste un numero reale positivo minore di $\tfrac1n$ per ogni intero $n$?
 - Da qui vengono Archimede, le radici, la bisezione.
 :::
 
-**Prima di questa lezione**: [Una retta senza buchi](unit:numeri-reali-e-complessi-1).
+**Prima di questa lezione**: [Completezza dei numeri reali](unit:numeri-reali-e-complessi-1).
 
 **Dopo questa lezione**: [Potenze, radici, esponenziali complessi](unit:numeri-reali-e-complessi-3).
 

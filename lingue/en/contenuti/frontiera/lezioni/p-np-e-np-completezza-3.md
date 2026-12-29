@@ -1,6 +1,6 @@
 ---
 unit: p-np-e-np-completezza-3
-titolo: From 3-SAT to graphs
+titolo: The Cook-Levin theorem
 sottotitolo: A drawing made of triangles that thinks like a formula, and the first problem to which all the others reduce
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ A colleague reduces her timetable problem to SAT in polynomial time. What has sh
 - With two literals per clause the problem is easy, with three it is as hard as all of NP.
 :::
 
-**Before this lesson**: [Fast reductions](unit:p-np-e-np-completezza-2), [Circuits, programs, puzzles](unit:logica-4), [A tape and a table](unit:macchine-di-turing-1).
+**Before this lesson**: [Polynomial reductions](unit:p-np-e-np-completezza-2), [Circuits, constraints and satisfiability](unit:logica-4), [Definition of a Turing machine](unit:macchine-di-turing-1).
 
-**After this lesson**: [Living with hard problems](unit:p-np-e-np-completezza-4).
+**After this lesson**: [Strategies for intractable problems](unit:p-np-e-np-completezza-4).
 
 **Further reading**: S. A. Cook, *The Complexity of Theorem-Proving Procedures*, 1971; L. A. Levin, *Universal Search Problems*, 1973.

@@ -1,7 +1,7 @@
 ---
 unit: doppia-fenditura-e-ampiezze-3
-titolo: Due specchi e un fotone
-sottotitolo: Gli interferometri, e il prezzo di sapere la strada
+titolo: Interferometro di Mach-Zehnder
+sottotitolo: Due strade per un fotone, e il prezzo di sapere quale
 volume: Quantumbra, galassia del quantum
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Un fotone alla volta entra in una scatola con due specchi semiriflettenti, due specchi normali e due contatori. Il contatore $B$ tace da ore: scatta sempre $A$. Allora metti una mano su una delle due strade. Metà dei fotoni si ferma sulla mano, com'è ovvio. E $B$ comincia a scattare. Come può un ostacolo far arrivare luce dove prima non arrivava?
 :::
 
-Le due fenditure sono belle da vedere, ma scomode: strade infinite, uno schermo intero, frange da contare. Un **interferometro** riduce tutto all'osso. Due strade, due finali, una fase da regolare. È il modo migliore di vedere all'opera le tre regole, ed è lo strumento con cui si misurano le distanze più piccole mai misurate.
+Le due fenditure sono belle da vedere, ma scomode: strade infinite, uno schermo intero, frange da contare. Un **interferometro** riduce tutto all'osso. Due strade, due finali, una fase da regolare. È il modo migliore di vedere all'opera le tre regole, ed è lo strumento con cui si misurano le distanze più piccole mai misurate. Questo schema porta i nomi di Ludwig Mach e Ludwig Zehnder.
 
 ## L'idea in parole {#idea}
 
@@ -94,7 +94,7 @@ $$P_A=\tfrac14\bigl(1+1+2\,\mathrm{Re}\,e^{i\varphi}\braket{m_0}{m_1}\bigr).$$
 
 Se $\braket{m_0}{m_1}=V e^{i\gamma}$, si ottiene $P_A=\tfrac{1+V\cos(\varphi+\gamma)}2$. La nitidezza è $V$, e un eventuale $\gamma$ sposta soltanto le frange. $\square$
 
-**La conoscenza.** Due vettori unitari che formano un angolo $\vartheta$ hanno prodotto interno $\cos\vartheta$. Il modo migliore di distinguerli sbaglia con probabilità $\tfrac{1-\sin\vartheta}2$: lo dimostreremo in [Distinguere due stati](unit:misura-e-regola-di-born-3). Quindi $K=\sin\vartheta$, $V=\cos\vartheta$, e la somma dei quadrati è $1$ per Pitagora. $\square$
+**La conoscenza.** Due vettori unitari che formano un angolo $\vartheta$ hanno prodotto interno $\cos\vartheta$. Il modo migliore di distinguerli sbaglia con probabilità $\tfrac{1-\sin\vartheta}2$: lo dimostreremo in [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3). Quindi $K=\sin\vartheta$, $V=\cos\vartheta$, e la somma dei quadrati è $1$ per Pitagora. $\square$
 
 **Perché le due uscite sono opposte.** Le ampiezze verso $A$ e verso $B$ formano una matrice che conserva la lunghezza di ogni vettore, perché un fotone che entra deve uscire. Le sue righe sono allora perpendicolari: se la prima è $\tfrac1{\sqrt2}(1,1)$, la seconda è $\tfrac1{\sqrt2}(1,-1)$ a meno di una fase. Il segno meno è obbligato. $\square$
 
@@ -117,7 +117,7 @@ Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chil
 
 **La fase.** Trecento passaggi lo portano a $1{,}2\cdot10^{-15}$ metri: $\varphi=2\pi\cdot\tfrac{1{,}2\cdot10^{-15}}{1{,}064\cdot10^{-6}}\approx 7{,}1\cdot10^{-9}$ radianti.
 
-**I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Dalla fase alla misura](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
+**I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Interferometria di fase](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
 :::
 
 ::: esempio Metà informazione, quasi tutte le frange
@@ -249,8 +249,8 @@ Un inventore propone uno specchio semiriflettente che somma le due strade in ent
 - Tante tracce deboli cancellano le frange come una forte.
 :::
 
-**Prima di questa lezione**: [Sommare prima di elevare](unit:doppia-fenditura-e-ampiezze-2); [La moneta che interferisce](unit:qubit-1).
+**Prima di questa lezione**: [Somma delle ampiezze](unit:doppia-fenditura-e-ampiezze-2); [Ampiezze e interferenza](unit:qubit-1).
 
-**Dopo questa lezione**: [Vedere senza toccare](unit:doppia-fenditura-e-ampiezze-4); [Dalla fase alla misura](unit:qubit-4).
+**Dopo questa lezione**: [Misura senza interazione](unit:doppia-fenditura-e-ampiezze-4); [Interferometria di fase](unit:qubit-4).
 
 **Per approfondire**: P. Grangier, G. Roger, A. Aspect, «Experimental Evidence for a Photon Anticorrelation Effect on a Beam Splitter», 1986; B.-G. Englert, «Fringe Visibility and Which-Way Information: An Inequality», 1996; M. Nielsen e I. Chuang, *Quantum Computation and Quantum Information*, capitolo 7.

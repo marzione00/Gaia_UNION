@@ -1,6 +1,6 @@
 ---
 unit: correzione-degli-errori-4
-titolo: A surface of qubits
+titolo: Surface codes
 sottotitolo: Short questions between neighbours, a detective who guesses, and a threshold below which growing pays
 volume: Quantumbra, galaxy of quantum
 applica: formalismo esempi esercizi
@@ -299,6 +299,6 @@ To reduce the physical qubits of a computation, which of these advances helps le
 - A reliable logical qubit costs today from hundreds to thousands of physical qubits, $2d^2-1$ for surfaces.
 :::
 
-**Before this lesson**: [The magician's three cards](unit:correzione-degli-errori-3); [Reading an announcement](unit:piattaforme-fisiche-4).
+**Before this lesson**: [The Steane code and stabilizers](unit:correzione-degli-errori-3); [Performance metrics](unit:piattaforme-fisiche-4).
 
 **Further reading**: A. Yu. Kitaev, “Fault-tolerant quantum computation by anyons”, 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, “Topological quantum memory”, 2002; Google Quantum AI, “Quantum error correction below the surface code threshold”, 2025; S. Bravyi and others, “High-threshold and low-overhead fault-tolerant quantum memory”, 2024.

@@ -1,6 +1,6 @@
 ---
 unit: successioni-e-serie-numeriche-2
-titolo: Epsilon, N and the rules of limits
+titolo: Limit of a sequence
 sottotitolo: The definition that removes all ambiguity, and the theorems that let us use it rarely
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -253,8 +253,8 @@ A sequence increases and stays below $10$. What can be stated?
 - In sequences defined by themselves, existence first, then the equation.
 :::
 
-**Before this lesson**: [Drawing near without arriving](unit:successioni-e-serie-numeriche-1); [The smallest of the upper bounds](unit:numeri-reali-e-complessi-2).
+**Before this lesson**: [Series and partial sums](unit:successioni-e-serie-numeriche-1); [Least upper bound and completeness axiom](unit:numeri-reali-e-complessi-2).
 
-**After this lesson**: [Recognising a convergent series](unit:successioni-e-serie-numeriche-3).
+**After this lesson**: [Convergence tests](unit:successioni-e-serie-numeriche-3).
 
 **Further reading**: M. Spivak, *Calculus*, chapter 22; W. Rudin, *Principles of Mathematical Analysis*, chapter 3.

@@ -1,6 +1,6 @@
 ---
 unit: decomposizione-ai-valori-singolari-3
-titolo: Calculating the decomposition, inverting the impossible
+titolo: Computation of the decomposition and pseudoinverse
 sottotitolo: The procedure by hand, the pseudoinverse, the shortest solution
 volume: Numerantia, galaxy of mathematics
 applica: formalismo esempi esercizi
@@ -287,8 +287,8 @@ $A$ is $2\times 100$. Which is best to diagonalise?
 - With real data a threshold is needed to decide which values are zero.
 :::
 
-**Before this lesson**: [The factorisation of every matrix](unit:decomposizione-ai-valori-singolari-2) and [Straightening a basis, solving least squares](unit:ortogonalita-e-minimi-quadrati-3).
+**Before this lesson**: [Factorisation and low-rank approximation](unit:decomposizione-ai-valori-singolari-2) and [The Gram-Schmidt process and least squares](unit:ortogonalita-e-minimi-quadrati-3).
 
-**After this lesson**: [Compressing, recommending, distrusting](unit:decomposizione-ai-valori-singolari-4).
+**After this lesson**: [Compression, recommendation, conditioning](unit:decomposizione-ai-valori-singolari-4).
 
 **Further reading**: R. Penrose, “A Generalized Inverse for Matrices”, *Mathematical Proceedings of the Cambridge Philosophical Society*, 1955; G. Golub and C. Van Loan, *Matrix Computations*.

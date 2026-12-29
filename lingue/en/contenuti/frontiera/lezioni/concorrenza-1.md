@@ -1,6 +1,6 @@
 ---
 unit: concorrenza-1
-titolo: Two hands on the same sheet
+titolo: Race conditions
 sottotitolo: When two parts of a program move forward together, the result may depend on who gets there first
 volume: Logimachina, galaxy of computer science
 applica: formalismo esempi esercizi
@@ -230,8 +230,8 @@ Two customers buy the last ticket together, and the program checks `if seats > 0
 - Tests look at few of them: a race is ruled out by reasoning.
 :::
 
-**Before this lesson**: [One processor, many processes](unit:sistemi-operativi-1), [Objects that keep a promise](unit:oggetti-e-funzioni-1).
+**Before this lesson**: [Processes and context switching](unit:sistemi-operativi-1), [Encapsulation and invariants](unit:oggetti-e-funzioni-1).
 
-**After this lesson**: [Waiting one's turn](unit:concorrenza-2).
+**After this lesson**: [Mutual exclusion and deadlock](unit:concorrenza-2).
 
 **Further reading**: M. Ben-Ari, *Principles of Concurrent and Distributed Programming*, 2006; M. Herlihy, N. Shavit, *The Art of Multiprocessor Programming*, 2020.

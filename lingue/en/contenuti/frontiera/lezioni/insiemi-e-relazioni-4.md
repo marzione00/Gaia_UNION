@@ -259,8 +259,8 @@ What does Russell's paradox teach about the word "set"?
 - A property carves a set out of another. Used without limits it leads to Russell's paradox.
 :::
 
-**Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [How many infinities](unit:insiemi-e-relazioni-3).
+**Before this lesson**: [Relations, functions, classes](unit:insiemi-e-relazioni-2), [Cardinality of infinite sets](unit:insiemi-e-relazioni-3).
 
-**After this lesson**: [One layer at a time](unit:induzione-e-ricorrenze-1), [Degrees, paths, trees](unit:grafi-e-alberi-2).
+**After this lesson**: [The principle of induction](unit:induzione-e-ricorrenze-1), [Degrees, paths, trees](unit:grafi-e-alberi-2).
 
 **Further reading**: B. Russell, *Introduction to Mathematical Philosophy*; R. Ramakrishnan and J. Gehrke, *Database Management Systems*.

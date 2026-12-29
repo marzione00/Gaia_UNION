@@ -1,5 +1,5 @@
 unit: test-versioni-e-progettazione-4
-titolo: Parti che si possono cambiare ¦ Parts that can be changed
+titolo: Coesione, accoppiamento, dipendenze ¦ Cohesion, coupling, dependencies
 sottotitolo: Dividere un progetto perché un cambiamento resti piccolo, e misurare quanto lontano arriva ¦ Dividing a project so that a change stays small, and measuring how far it reaches
 applica: formalismo esempi esercizi
 approfondisci: dimostrazione
@@ -264,7 +264,7 @@ La libreria che usi passa da $2.9.4$ a $3.0.0$. Che cosa ti dice?
 - Tre numeri dicono che cosa è successo alle promesse, e unire spesso tiene piccoli i cambiamenti.
 @ Three numbers say what has happened to the promises, and merging often keeps the changes small.
 :::
-**Prima di questa lezione**: [La storia di un progetto](unit:test-versioni-e-progettazione-3), [Oggetti che mantengono una promessa](unit:oggetti-e-funzioni-1).
-@ **Before this lesson**: [The history of a project](unit:test-versioni-e-progettazione-3), [Objects that keep a promise](unit:oggetti-e-funzioni-1).
+**Prima di questa lezione**: [Controllo di versione](unit:test-versioni-e-progettazione-3), [Incapsulamento e invarianti](unit:oggetti-e-funzioni-1).
+@ **Before this lesson**: [Version control](unit:test-versioni-e-progettazione-3), [Encapsulation and invariants](unit:oggetti-e-funzioni-1).
 **Per approfondire**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.
 @ **Further reading**: J. Ousterhout, *A Philosophy of Software Design*, 2018; F. P. Brooks, *The Mythical Man-Month*, 1975.

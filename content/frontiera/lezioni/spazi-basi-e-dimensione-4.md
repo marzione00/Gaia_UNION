@@ -253,8 +253,8 @@ Un segnale è la somma di due note pure. In quale base ha meno coordinate divers
 - Più valori del necessario permettono di scoprire gli errori.
 :::
 
-**Prima di questa lezione**: [Trovare una base e cambiarla](unit:spazi-basi-e-dimensione-3).
+**Prima di questa lezione**: [Costruzione e cambiamento di base](unit:spazi-basi-e-dimensione-3).
 
-**Dopo questa lezione**: [Che cosa fa una matrice](unit:applicazioni-lineari-1); [Le tre carte del mago](unit:correzione-degli-errori-3), dove lo stesso codice protegge un qubit.
+**Dopo questa lezione**: [Applicazioni lineari e matrici](unit:applicazioni-lineari-1); [Codice di Steane e stabilizzatori](unit:correzione-degli-errori-3), dove lo stesso codice protegge un qubit.
 
 **Per approfondire**: R. W. Hamming, «Error Detecting and Error Correcting Codes», *Bell System Technical Journal*, 1950; D. MacKay, *Information Theory, Inference, and Learning Algorithms*, il primo capitolo.

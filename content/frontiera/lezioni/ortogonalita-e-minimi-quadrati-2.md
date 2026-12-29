@@ -246,8 +246,8 @@ $Q$ è ortogonale. Quale affermazione è falsa?
 - Aggiungere una direzione ortogonale lascia intatti i coefficienti già trovati.
 :::
 
-**Prima di questa lezione**: [Il punto più vicino](unit:ortogonalita-e-minimi-quadrati-1).
+**Prima di questa lezione**: [Proiezione ortogonale](unit:ortogonalita-e-minimi-quadrati-1).
 
-**Dopo questa lezione**: [Raddrizzare una base, risolvere i minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
+**Dopo questa lezione**: [Procedimento di Gram-Schmidt e minimi quadrati](unit:ortogonalita-e-minimi-quadrati-3).
 
 **Per approfondire**: S. Axler, *Linear Algebra Done Right*, il capitolo sugli spazi con prodotto interno; M. Steele, *The Cauchy-Schwarz Master Class*.
