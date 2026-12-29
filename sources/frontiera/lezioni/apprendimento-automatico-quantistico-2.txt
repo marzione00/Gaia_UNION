@@ -263,7 +263,7 @@ Mostra che il kernel di un solo qubit, $\cos^2\tfrac{w(x-y)}2$, è il prodotto s
 :::
 
 # domande
-::: domanda Che cosa misura il circuito ¦ What the circuit measures
+::: domanda Significato della frequenza misurata ¦ Meaning of the measured frequency
 Si esegue $S(\vect x)$, poi $S^\dagger(\vect y)$, e si legge $00\dots0$ nel $30\%$ dei casi. Che cosa si conclude?
 @ $S(\vect x)$ is run, then $S^\dagger(\vect y)$, and $00\dots0$ is read in $30\%$ of cases. What is concluded?
 (x) Il kernel della coppia vale circa $0{,}30$. | È la probabilità di tornare allo stato iniziale.

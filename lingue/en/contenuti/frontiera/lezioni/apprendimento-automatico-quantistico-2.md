@@ -249,7 +249,7 @@ Show that the kernel of a single qubit, $\cos^2\tfrac{w(x-y)}2$, is the dot prod
 
 ## Did you get it? {#domande}
 
-::: domanda What the circuit measures
+::: domanda Meaning of the measured frequency
 $S(\vect x)$ is run, then $S^\dagger(\vect y)$, and $00\dots0$ is read in $30\%$ of cases. What is concluded?
 (x) The kernel of the pair is about $0.30$. | It is the probability of returning to the initial state.
 ( ) The two data belong to different classes. | The class depends on the labels, which the circuit ignores.

@@ -103,7 +103,7 @@ Many algorithms of the years between $2009$ and $2017$ assumed a memory able to 
 
 ## Worked examples {#esempi}
 
-::: esempio Four numbers in two qubits
+::: esempio Encoding of four numbers in two qubits
 Write the vector $(1,2,4,2)$ in the amplitudes of two qubits with three turns.
 
 **The length.** $\sqrt{1+4+16+4}=5$: the amplitudes of $\ket{00},\ket{01},\ket{10},\ket{11}$ are $\tfrac15,\tfrac25,\tfrac45,\tfrac25$.

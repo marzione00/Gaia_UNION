@@ -176,7 +176,7 @@ Con una tabella identità l'errore di addestramento è zero e quello sui dati nu
 Le prove negative riguardano certi modelli su dati ordinari. Restano i teoremi su dati quantistici e i problemi costruiti dove il vantaggio esiste. La conclusione corretta è circoscritta.
 :::
 
-::: errore Più esecuzioni contro la concentrazione
+::: errore Concentrazione e numero di esecuzioni
 Raddoppiare le esecuzioni compensa **un** qubit in più. Contro una crescita esponenziale occorre cambiare modello: scala, costo locale, struttura.
 :::
 
@@ -235,7 +235,7 @@ Una tabella di somiglianze ha $1$ sulla diagonale e valori sotto $0{,}001$ altro
 ( ) Un errore circa doppio. | Il classificatore è privo di informazioni sui punti nuovi.
 :::
 
-::: domanda Dove il vantaggio è dimostrato
+::: domanda Casi di vantaggio dimostrato
 In quale situazione esiste una dimostrazione di vantaggio per l'apprendimento quantistico?
 ( ) Classificare immagini con un kernel a molti qubit. | Per dati ordinari mancano sia prove sia esempi convincenti.
 ( ) Addestrare reti di neuroni con meno energia. | Nessun teorema lo afferma.

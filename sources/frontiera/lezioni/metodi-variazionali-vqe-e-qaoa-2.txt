@@ -77,7 +77,7 @@ Nelle stesse condizioni
 in modo esatto. Se lo stesso angolo comanda più porte, si sposta una porta alla volta e si sommano i contributi.
 @ exactly. If the same angle controls several gates, one gate at a time is shifted and the contributions are added.
 :::
-::: lettura Due valori lontani, una pendenza ¦ Two distant values, one slope
+::: lettura Pendenza da due valori distanti ¦ Slope from two distant values
 {{fig:duespostamenti}}
 ---
 $$\parte{t}{E'(\theta)}=\tfrac12\Bigl(\parte{s}{E(\theta+\tfrac\pi2)-E(\theta-\tfrac\pi2)}\Bigr)$$

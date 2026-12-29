@@ -105,7 +105,7 @@ Una strada recente rovescia i compiti. La macchina quantistica serve soltanto a 
 @ **Cancellation.** The noise is $\Lambda(\rho)=(1-p)\rho+p\,X\rho X$. We look for a combination $\alpha\rho+\delta X\rho X$ that inverts it: applying it gives $[\alpha(1-p)+\delta p]\rho+[\alpha p+\delta(1-p)]X\rho X$. Imposing $1$ and $0$: $\alpha=\tfrac{1-p}{1-2p}$, $\delta=-\tfrac p{1-2p}$. The negative coefficient prevents it from being carried out as a physical operation. One proceeds by drawing: with probability $p$ an $X$ is inserted and the sign of the result is changed, and at the end everything is multiplied by $|\alpha|+|\delta|=\tfrac1{1-2p}$. With $m$ gates the factors multiply, and the variance grows with their square. $\square$
 
 # esempi
-::: esempio Tre curve per gli stessi dati ¦ Three curves for the same data
+::: esempio Confronto fra tre curve di estrapolazione ¦ Comparison of three extrapolation curves
 I valori misurati sono $0{,}592$, $0{,}438$, $0{,}325$ con rumore naturale, doppio e triplo. Calcola la stima a rumore zero con la retta ai minimi quadrati, con la parabola e con l'esponenziale. Il vero è $0{,}80$.
 @ The measured values are $0.592$, $0.438$, $0.325$ with natural noise, twice and three times as much. Compute the zero-noise estimate with the least-squares line, with the parabola and with the exponential. The true value is $0.80$.
 **La retta.** I pesi sono $\tfrac43,\tfrac13,-\tfrac23$: $0{,}789+0{,}146-0{,}217=0{,}719$.

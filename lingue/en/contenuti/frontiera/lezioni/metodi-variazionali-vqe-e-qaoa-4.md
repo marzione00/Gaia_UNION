@@ -106,7 +106,7 @@ A recent route reverses the tasks. The quantum machine serves only to **suggest*
 
 ## Worked examples {#esempi}
 
-::: esempio Three curves for the same data
+::: esempio Comparison of three extrapolation curves
 The measured values are $0.592$, $0.438$, $0.325$ with natural noise, twice and three times as much. Compute the zero-noise estimate with the least-squares line, with the parabola and with the exponential. The true value is $0.80$.
 
 **The line.** The weights are $\tfrac43,\tfrac13,-\tfrac23$: $0.789+0.146-0.217=0.719$.

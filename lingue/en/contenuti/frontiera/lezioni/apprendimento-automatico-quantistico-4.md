@@ -176,7 +176,7 @@ With an identity table the training error is zero and that on new data equals ch
 The negative evidence concerns certain models on ordinary data. The theorems on quantum data and the constructed problems where the advantage exists remain. The correct conclusion is limited in scope.
 :::
 
-::: errore More runs against concentration
+::: errore Concentration and number of runs
 Doubling the runs compensates for **one** more qubit. Against an exponential growth the model must be changed: scale, local cost, structure.
 :::
 
@@ -235,7 +235,7 @@ A table of similarities has $1$ on the diagonal and values below $0.001$ elsewhe
 ( ) About twice the error. | The classifier has no information on new points.
 :::
 
-::: domanda Where the advantage is proven
+::: domanda Cases of proven advantage
 In which situation is there a proof of advantage for quantum learning?
 ( ) Classifying images with a many-qubit kernel. | For ordinary data both proofs and convincing examples are missing.
 ( ) Training neural networks with less energy. | No theorem states it.

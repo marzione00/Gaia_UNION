@@ -105,7 +105,7 @@ Molti algoritmi degli anni fra il $2009$ e il $2017$ supponevano una memoria cap
 @ **The cost of the amplitudes.** The real vectors of length $1$ with $2^n$ components form a sphere of dimension $2^n-1$: that is how many independent numbers are needed to indicate one. A circuit with $p$ angles produces a family with $p$ parameters, and a smooth function from $p$ numbers to a sphere of larger dimension covers only a part of zero measure. So $p\ge2^n-1$. $\square$
 
 # esempi
-::: esempio Quattro numeri in due qubit ¦ Four numbers in two qubits
+::: esempio Codifica di quattro numeri in due qubit ¦ Encoding of four numbers in two qubits
 Scrivi il vettore $(1,2,4,2)$ nelle ampiezze di due qubit con tre giri.
 @ Write the vector $(1,2,4,2)$ in the amplitudes of two qubits with three turns.
 **La lunghezza.** $\sqrt{1+4+16+4}=5$: le ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$ sono $\tfrac15,\tfrac25,\tfrac45,\tfrac25$.

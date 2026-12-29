@@ -170,7 +170,7 @@ Moltiplicare i giri fra due ricariche dà più parametri e le stesse frequenze: 
 Una serie di Fourier è periodica. Con dati fra $0$ e $10$ e scala $1$ la curva imparata si ripete dopo $6{,}28$, che lo si voglia o no. I dati vanno riportati in un intervallo più corto del periodo.
 :::
 
-::: errore Più frequenze a ogni costo
+::: errore Eccesso di frequenze
 Con dieci dati e scale $1,3,9,27$ il circuito passa per tutti i punti e oscilla fra l'uno e l'altro. La [validazione](unit:impostazione-e-validazione-3) sceglie il numero delle ricariche.
 :::
 
@@ -218,7 +218,7 @@ Il dato entra una volta sola, su $n$ qubit insieme: $S(x)=\bigotimes_qR_x(x)$, f
 
 ## Hai capito? {#domande}
 
-::: domanda Errore che resta fermo
+::: domanda Errore residuo dopo l'addestramento
 Un circuito con due ricariche si ferma a un errore di $0{,}21$, qualunque sia il punto di partenza e la durata dell'addestramento. Quale modifica ha senso provare?
 ( ) Ridurre il passo dell'addestramento. | Aiuta se la discesa oscilla; qui il minimo è già raggiunto.
 ( ) Aggiungere dieci giri regolabili dopo l'ultima ricarica. | Equivalgono a uno: le frequenze restano due.

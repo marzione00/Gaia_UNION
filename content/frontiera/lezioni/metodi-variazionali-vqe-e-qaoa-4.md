@@ -106,7 +106,7 @@ Una strada recente rovescia i compiti. La macchina quantistica serve soltanto a 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre curve per gli stessi dati
+::: esempio Confronto fra tre curve di estrapolazione
 I valori misurati sono $0{,}592$, $0{,}438$, $0{,}325$ con rumore naturale, doppio e triplo. Calcola la stima a rumore zero con la retta ai minimi quadrati, con la parabola e con l'esponenziale. Il vero è $0{,}80$.
 
 **La retta.** I pesi sono $\tfrac43,\tfrac13,-\tfrac23$: $0{,}789+0{,}146-0{,}217=0{,}719$.

@@ -181,7 +181,7 @@ Con una tabella identità l'errore di addestramento è zero e quello sui dati nu
 Le prove negative riguardano certi modelli su dati ordinari. Restano i teoremi su dati quantistici e i problemi costruiti dove il vantaggio esiste. La conclusione corretta è circoscritta.
 @ The negative evidence concerns certain models on ordinary data. The theorems on quantum data and the constructed problems where the advantage exists remain. The correct conclusion is limited in scope.
 :::
-::: errore Più esecuzioni contro la concentrazione ¦ More runs against concentration
+::: errore Concentrazione e numero di esecuzioni ¦ Concentration and number of runs
 Raddoppiare le esecuzioni compensa **un** qubit in più. Contro una crescita esponenziale occorre cambiare modello: scala, costo locale, struttura.
 @ Doubling the runs compensates for **one** more qubit. Against an exponential growth the model must be changed: scale, local cost, structure.
 :::
@@ -255,7 +255,7 @@ Una tabella di somiglianze ha $1$ sulla diagonale e valori sotto $0{,}001$ altro
 ( ) Un errore circa doppio. | Il classificatore è privo di informazioni sui punti nuovi.
 @ About twice the error. | The classifier has no information on new points.
 :::
-::: domanda Dove il vantaggio è dimostrato ¦ Where the advantage is proven
+::: domanda Casi di vantaggio dimostrato ¦ Cases of proven advantage
 In quale situazione esiste una dimostrazione di vantaggio per l'apprendimento quantistico?
 @ In which situation is there a proof of advantage for quantum learning?
 ( ) Classificare immagini con un kernel a molti qubit. | Per dati ordinari mancano sia prove sia esempi convincenti.

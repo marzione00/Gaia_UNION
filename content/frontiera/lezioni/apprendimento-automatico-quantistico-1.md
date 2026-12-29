@@ -103,7 +103,7 @@ Molti algoritmi degli anni fra il $2009$ e il $2017$ supponevano una memoria cap
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro numeri in due qubit
+::: esempio Codifica di quattro numeri in due qubit
 Scrivi il vettore $(1,2,4,2)$ nelle ampiezze di due qubit con tre giri.
 
 **La lunghezza.** $\sqrt{1+4+16+4}=5$: le ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$ sono $\tfrac15,\tfrac25,\tfrac45,\tfrac25$.

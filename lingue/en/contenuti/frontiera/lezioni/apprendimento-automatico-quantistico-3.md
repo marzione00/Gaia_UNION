@@ -170,7 +170,7 @@ Multiplying the turns between two uploads gives more parameters and the same fre
 A Fourier series is periodic. With data between $0$ and $10$ and scale $1$ the learned curve repeats after $6.28$, whether one likes it or not. The data must be brought into an interval shorter than the period.
 :::
 
-::: errore More frequencies at any cost
+::: errore Excess of frequencies
 With ten data and scales $1,3,9,27$ the circuit passes through all the points and oscillates between them. [Validation](unit:impostazione-e-validazione-3) chooses the number of uploads.
 :::
 
@@ -218,7 +218,7 @@ The datum enters only once, on $n$ qubits together: $S(x)=\bigotimes_qR_x(x)$, b
 
 ## Did you get it? {#domande}
 
-::: domanda Error that stays still
+::: domanda Residual error after training
 A circuit with two uploads stops at an error of $0.21$, whatever the starting point and the duration of the training. Which change makes sense to try?
 ( ) Reducing the training step. | It helps if the descent oscillates; here the minimum has already been reached.
 ( ) Adding ten adjustable turns after the last upload. | They are equivalent to one: the frequencies stay two.
