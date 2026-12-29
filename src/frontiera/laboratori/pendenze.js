@@ -1,4 +1,4 @@
-/** Laboratorio «Campi di pendenze» (3.7.0): un'equazione differenziale come disegno. Una vista mostra il campo di
+/** Laboratorio «Equazioni differenziali» (3.7.0): un'equazione differenziale come disegno. Una vista mostra il campo di
  * y' = f(x, y), la soluzione che passa per un punto e i passi di Eulero; l'altra l'oscillatore, libero, smorzato o spinto. */
 import { funzione, leggi } from '../analisi.js';
 import { quadro } from './quadro.js';

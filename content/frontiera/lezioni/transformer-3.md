@@ -83,7 +83,7 @@ $$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
 
 Il numero delle teste non cambia il conto. Due terzi dei pesi stanno negli strati densi: lì una rete grande conserva gran parte di ciò che ha imparato sul mondo.
 
-::: legge Un solo strato non basta
+::: legge Limite di un singolo strato
 In uno strato solo di attenzione, l'ascolto che il posto $i$ dà al posto $j$ dipende dal pezzo e dal posto di $i$ e di $j$. Quale pezzo stia **prima** di $j$ non può influire. Per riprendere un motivo servono almeno due strati.
 :::
 

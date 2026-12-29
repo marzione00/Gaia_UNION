@@ -1,5 +1,4 @@
 {
- "Ricerca: quando conviene": "Search: when it pays",
  "domande al secondo, macchina ordinaria": "questions per second, ordinary machine",
  "domande al secondo, macchina quantistica": "questions per second, quantum machine",
  "casi oltre i quali conviene": "cases beyond which it pays",
@@ -20,5 +19,6 @@
  "tacca sinistra": null,
  "tacca sinistra nome-uno": null,
  "tacca sinistra nome-due": null,
- "!un’ora": "one hour"
+ "!un’ora": "one hour",
+ "Ricerca quantistica e ordinaria: tempi a confronto": "Quantum and ordinary search: times compared"
 }

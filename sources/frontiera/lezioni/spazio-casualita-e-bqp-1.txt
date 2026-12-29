@@ -50,13 +50,13 @@ Avanza un passo alla volta e guarda i due contatori: i finali visti crescono, i 
 # formalismo
 La **memoria** usata da una macchina è il numero di caselle in cui scrive. L'ingresso si può rileggere quante volte si vuole, e le sue caselle restano fuori dal conto.
 @ The **memory** used by a machine is the number of cells in which it writes. The input can be read again as often as we like, and its cells stay out of the count.
-::: definizione PSPACE e L ¦ PSPACE and L
+::: definizione Classi PSPACE e L ¦ Classes PSPACE and L
 **PSPACE** raccoglie i problemi che si decidono con una memoria limitata da un polinomio in $n$, senza limiti di tempo. **L** raccoglie quelli per cui bastano $c\log n$ caselle.
 @ **PSPACE** gathers the problems decided with a memory limited by a polynomial in $n$, with no limit on time. **L** gathers those for which $c\log n$ cells are enough.
 :::
 Con $c\log n$ caselle si tiene un numero fisso di **posizioni** nell'ingresso: alcuni segnalibri, e nient'altro.
 @ With $c\log n$ cells we keep a fixed number of **positions** in the input: a few bookmarks, and nothing else.
-::: legge Tempo e spazio ¦ Time and space
+::: legge Relazioni fra tempo e spazio ¦ Relations between time and space
 In $t$ passi si scrivono al più $t$ caselle. Con $s\ge\log n$ caselle, un calcolo che si ferma dura al più $2^{cs}$ passi. Quindi
 @ In $t$ steps at most $t$ cells are written. With $s\ge\log n$ cells, a computation that halts lasts at most $2^{cs}$ steps. Hence
 $$L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP.$$
@@ -76,7 +76,7 @@ $$\text{⟦situazioni¦situations⟧}=\parte{q}{|Q|}\cdot\parte{p}{s}\cdot\parte
 Una formula come $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, senza variabili libere, è vera o falsa. Il problema **TQBF** chiede quale dei due casi vale.
 @ A formula such as $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, with no free variables, is true or false. The **TQBF** problem asks which of the two cases holds.
 :::
-::: legge Il gioco completo ¦ The complete game
+::: legge Completezza di TQBF ¦ Completeness of TQBF
 TQBF è **PSPACE-completo**: sta in PSPACE, e ogni problema di PSPACE vi si riduce in tempo polinomiale.
 @ TQBF is **PSPACE-complete**: it is in PSPACE, and every problem of PSPACE reduces to it in polynomial time.
 :::

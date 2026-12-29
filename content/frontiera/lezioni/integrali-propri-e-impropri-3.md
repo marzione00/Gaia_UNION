@@ -53,11 +53,11 @@ I valori esatti sono $\tfrac12(1-e^{-4})=0{,}4908$, $\pi=3{,}1416$, $1$ e $\ln\t
 
 ## Il formalismo {#formalismo}
 
-::: legge Sostituzione
+::: legge Integrazione per sostituzione
 Se $u=g(x)$ ha derivata continua, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. Cambiano la variabile, il differenziale e gli estremi: tutti e tre insieme.
 :::
 
-::: legge Per parti
+::: legge Integrazione per parti
 Se $u$ e $v$ hanno derivata continua, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
 :::
 
@@ -103,7 +103,7 @@ Nel 1835 Joseph Liouville dimostrò che le primitive di $e^{-x^2}$, di $\tfrac{\
 
 **La sostituzione.** Sia $F$ una primitiva di $f$. Per la regola della catena $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Quindi l'integrale di sinistra è $F(g(b))-F(g(a))$, che è anche il valore di quello di destra. $\square$
 
-**Per parti.** $(uv)'=u'v+uv'$. Integrando fra $a$ e $b$ il primo membro dà $\big[uv\big]_a^b$; si porta a destra $\int u'v$. $\square$
+**Integrazione per parti.** $(uv)'=u'v+uv'$. Integrando fra $a$ e $b$ il primo membro dà $\big[uv\big]_a^b$; si porta a destra $\int u'v$. $\square$
 
 ## Esempi svolti {#esempi}
 

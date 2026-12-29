@@ -3,7 +3,7 @@ import { mancate, sostituisci } from '../../sistemi.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Quale pagina esce';
+export const titolo = 'Sostituzione delle pagine';
 export const predefiniti = {
     richieste: [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5],
     quadri: 3,

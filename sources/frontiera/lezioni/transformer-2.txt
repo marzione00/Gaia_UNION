@@ -78,9 +78,9 @@ $QK^{\mathsf T}$ è una tabella $n\times n$ con un confronto per ogni coppia di 
 @ **Why divide by $\sqrt d$.** With numbers of ordinary size a product between two rows of length $d$ has typical values around $\sqrt d$. Without the division, with long rows softmax would give almost everything to a single place, and its gradient would die out.
 **Guardare soltanto indietro.** Un modello che scrive prevede la parola seguente, e le parole dopo sono la risposta: vederle sarebbe barare. Prima della softmax si mette $-\infty$ in tutte le caselle con $j>i$, e le loro quote diventano zero. È la **maschera**.
 @ **Looking only backwards.** A model that writes predicts the next word, and the words after it are the answer: seeing them would be cheating. Before softmax we put $-\infty$ in all the cells with $j>i$, and their shares become zero. This is the **mask**.
-::: legge L'ordine è un'informazione da aggiungere ¦ Order is information to be added
-Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scambiano le stesse due righe del risultato, e tutto il resto rimane uguale.
-@ Without a mask and without the mark of the place, if we swap two rows of $X$ the same two rows of the result are swapped, and everything else stays the same.
+::: legge Equivarianza per permutazioni ¦ Permutation equivariance
+Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scambiano le stesse due righe del risultato, e tutto il resto rimane uguale. Si dice che l'attenzione è **equivariante per permutazioni**.
+@ Without a mask and without the mark of the place, if we swap two rows of $X$ the same two rows of the result are swapped, and everything else stays the same. Attention is said to be **permutation equivariant**.
 :::
 **Che cosa costa.** I confronti sono $n^2$: raddoppiare il testo quadruplica il lavoro. In cambio due parole qualsiasi distano **un** passo solo, e tutti i conti si possono fare insieme, senza aspettare la parola precedente.
 @ **What it costs.** The comparisons are $n^2$: doubling the text quadruples the work. In exchange any two words are only **one** step apart, and all the calculations can be done together, without waiting for the previous word.

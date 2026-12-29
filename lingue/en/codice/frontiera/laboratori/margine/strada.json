@@ -1,5 +1,4 @@
 {
- "Margine: la strada più larga": "Margin: the widest road",
  "direzione, in gradi": "direction, in degrees",
  "Trova la strada più larga": "Find the widest road",
  "larghezza della strada": "width of the road",
@@ -10,5 +9,6 @@
  "La retta divide i gruppi, con {0} di spazio per lato. Si può fare di meglio.": "The line divides the groups, with {0} of room on each side. It can be done better.",
  "!spostamento": "shift",
  "!nessuna": "none",
- " votante": null
+ " votante": null,
+ "Margine massimo fra due gruppi": "Maximum margin between two groups"
 }

@@ -112,7 +112,7 @@ The word $10010$ is $18$ in base ten. Follow the remainders at each step, then t
 
 ## The proof {#dimostrazione}
 
-::: legge The state is the remainder
+::: legge Correctness of the remainder automaton
 After reading a binary word, the three-state automaton is in state $r$ if and only if the number read has remainder $r$ on division by $3$.
 :::
 

@@ -75,7 +75,7 @@ $$\parte{s}{n-i\ \text{moves}}\qquad\qquad\parte{r}{2\ \text{arrows}}$$
 
 $$(t+q)\bmod m,\qquad q<m.$$
 
-::: legge Brackets close in reverse order
+::: legge Recognition of balanced brackets
 A text has well-nested brackets if and only if, reading it from the left, every opening bracket is pushed on a stack, every closing one finds its companion on top and pops it, and at the end the stack is empty.
 :::
 

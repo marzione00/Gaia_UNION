@@ -70,7 +70,7 @@ $$a^x=\prod_{k=0}^{t-1}\bigl(a^{2^k}\bigr)^{x_k}.$$
 
 Qubit $k$ of the first register commands a multiplication by the number $a^{2^k}\bmod n$. These $t$ numbers are computed beforehand, on an ordinary computer, squaring the previous one each time. The quantum machine thus performs $t$ controlled multiplications, each by a known constant.
 
-::: legge The heart of Shor's algorithm
+::: legge Distribution of the readings
 With $Q\ge n^2$ a reading of the first register is, with probability at least $40\%$, the integer nearest to $k\tfrac Qr$ for some $k$ between $0$ and $r-1$, all equally likely or almost. The gates grow as the cube of the number of bits of $n$, with elementary arithmetic.
 :::
 

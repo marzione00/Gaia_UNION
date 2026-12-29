@@ -77,7 +77,7 @@ $$\rho_A=\begin{pmatrix}\parte{u}{a^2+b^2}&\parte{m}{ac+bd}\\\parte{m}{ac+bd}&\p
 
 (The amplitudes in the figure are real; with complex ones the second row must be conjugated.)
 
-::: legge Whoever is far away goes unheard
+::: legge Absence of signals at a distance
 Ada's probabilities depend only on $\rho_A$. Whatever gate or measurement Bruno applies to his own qubit, as long as he does not communicate the result $\rho_A$ stays the same.
 :::
 
@@ -85,7 +85,7 @@ Entanglement therefore **does not carry messages**. The bond is seen only by com
 
 **How much Ada is missing.** For a pair in a pure state the length $\ell$ of Ada's point and the [bond](unit:sistemi-composti-ed-entanglement-2) $C$ satisfy $\ell^2+C^2=1$. The eigenvalues of $\rho_A$ are the weights $\tfrac{1\pm\ell}2$ of the Schmidt form, and those of $\rho_B$ are the same.
 
-::: legge Equal ignorance
+::: legge Equality of the entropies
 If the pair is in a pure state, the two halves have the same entropy: $S(\rho_A)=S(\rho_B)$. It is one bit for a Bell pair, zero for a product.
 :::
 
@@ -93,7 +93,7 @@ With ordinary coins the opposite happens: whoever knows everything about the pai
 
 **The reverse path.** Every density matrix can be read as half of a larger pure state. If $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, the pair $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$ is enough. We say it has been **purified**. A faulty source and half of a pair are, for whoever receives them, the same thing: often the defect is precisely this, a bond with something nobody is looking at.
 
-::: metodo Finding the state of a part
+::: metodo Calculation of the reduced state
 1. Put the amplitudes in a table, with the part of interest on the rows.
 2. Multiply each row by each row, conjugating the second: these are the elements of $\rho$.
 3. Check that the diagonal adds up to $1$.

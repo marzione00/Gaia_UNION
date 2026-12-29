@@ -20,7 +20,6 @@
  "allarmi su cento guasti": "alarms in a hundred faults",
  "allarmi su cento giorni normali": "alarms in a hundred normal days",
  "Su 1000 giorni l’allarme suona {0} volte: {1} con un guasto vero.": "In 1000 days the alarm sounds {0} times: {1} with a real fault.",
- "Un segnale e la sua causa": "A signal and its cause",
  "lab-piano lab-folla": "lab-piano lab-folla",
  "Dopo il segnale la fiducia passa da {0} a {1}.": "After the signal, confidence goes from {0} to {1}.",
  "Con questi numeri il segnale non arriva mai.": "With these numbers the signal never comes.",
@@ -38,5 +37,6 @@
  "!positivi": "positive",
  "!negativi": "negative",
  "!indesiderati": "unwanted",
- "!buoni": "good"
+ "!buoni": "good",
+ "Teorema di Bayes: frequenze su mille casi": "Bayes’ theorem: frequencies over a thousand cases"
 }

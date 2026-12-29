@@ -79,7 +79,7 @@ In three dimensions the role of area passes to volume. Three vectors $\vect{u},\
 
 Messages too are transformed with matrices. In the **Hill cipher**, proposed in 1929, letters become numbers from $0$ to $25$, the text is divided into pairs, and each pair is multiplied by a secret matrix $K$. The results are brought back between $0$ and $25$ by taking the remainder of division by $26$.
 
-::: legge When deciphering is possible
+::: legge Invertibility modulo $26$
 The matrix $K$ with whole elements has an inverse modulo $26$ exactly when $\det K$ and $26$ are coprime, that is when $\det K$ is odd and is not a multiple of $13$. In that case $K^{-1}\equiv d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$, where $d$ is the inverse of $\det K$ modulo $26$.
 :::
 

@@ -4,7 +4,7 @@ import { alContrario, cicli, piani, propagazione, raggiunge } from '../../softwa
 import { freccia, pulsante, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Chi risente di un cambiamento';
+export const titolo = 'Grafo delle dipendenze: propagazione di un cambiamento';
 export const predefiniti = {
     moduli: { schermo: [50, 6], ordini: [20, 38], clienti: [80, 38], prezzi: [20, 72], archivio: [80, 72] },
     usa: {

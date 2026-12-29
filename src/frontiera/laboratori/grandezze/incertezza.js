@@ -7,7 +7,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, quote } from '../punti.js';
 
-export const titolo = 'Grandezze: due domande in disaccordo';
+export const titolo = 'Relazione di indeterminazione per un qubit';
 export const predefiniti = { coppia: 'xy', teta: 60, fi: 30 };
 const G = {
     x: { nome: 'X', A: { m: 0, r: [1, 0, 0] } },

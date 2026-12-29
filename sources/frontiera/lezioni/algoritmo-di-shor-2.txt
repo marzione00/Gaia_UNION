@@ -74,7 +74,7 @@ $$\begin{aligned}\parte{h}{\ket0\ket0}&\to\frac1{\sqrt Q}\sum_x\ket x\parte{u}{\
 = $$a^x=\prod_{k=0}^{t-1}\bigl(a^{2^k}\bigr)^{x_k}.$$
 Il qubit $k$ del primo registro comanda una moltiplicazione per il numero $a^{2^k}\bmod n$. Questi $t$ numeri si calcolano prima, su un calcolatore ordinario, elevando ogni volta al quadrato il precedente. La macchina quantistica esegue quindi $t$ moltiplicazioni controllate, ciascuna per una costante nota.
 @ Qubit $k$ of the first register commands a multiplication by the number $a^{2^k}\bmod n$. These $t$ numbers are computed beforehand, on an ordinary computer, squaring the previous one each time. The quantum machine thus performs $t$ controlled multiplications, each by a known constant.
-::: legge Il cuore dell'algoritmo di Shor ¦ The heart of Shor's algorithm
+::: legge Distribuzione delle letture ¦ Distribution of the readings
 Con $Q\ge n^2$ una lettura del primo registro è, con probabilità almeno del $40\%$, l'intero più vicino a $k\tfrac Qr$ per qualche $k$ fra $0$ e $r-1$, tutti ugualmente probabili o quasi. Le porte crescono come il cubo del numero di bit di $n$, con l'aritmetica elementare.
 @ With $Q\ge n^2$ a reading of the first register is, with probability at least $40\%$, the integer nearest to $k\tfrac Qr$ for some $k$ between $0$ and $r-1$, all equally likely or almost. The gates grow as the cube of the number of bits of $n$, with elementary arithmetic.
 :::

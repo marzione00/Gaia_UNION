@@ -51,7 +51,7 @@ Basta allargare i gruppi del $21\%$ perché $F$ scenda sotto $3{,}35$, la soglia
 
 Siano $k$ gruppi, con $n_i$ dati nel gruppo $i$ ed $N$ in tutto. Si indicano con $\bar y_i$ la media del gruppo e con $\bar y$ quella di tutti.
 
-::: legge La scomposizione
+::: legge Scomposizione della dispersione
 La dispersione totale è la somma di due pezzi:
 
 $$\sum_{i,j}(y_{ij}-\bar y)^2=\sum_in_i(\bar y_i-\bar y)^2+\sum_{i,j}(y_{ij}-\bar y_i)^2.$$
@@ -79,7 +79,7 @@ Il metodo nacque in campagna. Nel $1919$ la stazione agricola di Rothamsted, vic
 
 ## Le dimostrazioni {#dimostrazione}
 
-**La scomposizione.** Si scrive $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ e si eleva al quadrato. Sommando su $j$ il doppio prodotto è $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, perché gli scarti di un gruppo dalla propria media hanno somma zero. $\square$
+**Scomposizione della dispersione.** Si scrive $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ e si eleva al quadrato. Sommando su $j$ il doppio prodotto è $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, perché gli scarti di un gruppo dalla propria media hanno somma zero. $\square$
 
 **Che cosa stimano i due pezzi.** Dentro: ogni gruppo dà $(n_i-1)\sigma^2$ in media, in tutto $(N-k)\sigma^2$. Fra: sia $\bar y_i=\mu_i+\bar\varepsilon_i$, con $\operatorname{Var}(\bar\varepsilon_i)=\tfrac{\sigma^2}{n_i}$, e sia $\mu$ la media pesata dei $\mu_i$. Il valore atteso è
 

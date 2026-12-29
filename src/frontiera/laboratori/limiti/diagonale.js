@@ -3,7 +3,7 @@ import { contraria, doveDifferisce } from '../../teorica.js';
 import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'La riga che manca';
+export const titolo = 'Argomento diagonale: tabella delle risposte';
 export const predefiniti = {
     righe: ['10110010', '01011100', '11101010', '00010111', '10010110', '01110001', '11001101', '00101011'],
     /** Che cosa dice una casella accesa e una spenta. */

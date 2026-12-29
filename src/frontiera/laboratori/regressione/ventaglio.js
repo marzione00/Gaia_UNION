@@ -6,7 +6,7 @@ import { pulsante } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino } from '../punti.js';
 
-export const titolo = 'Regressione: un ventaglio di rette';
+export const titolo = 'Variabilità della pendenza fra campioni';
 export const predefiniti = { intercetta: 2, pendenza: 0.8, rumore: 1.5, n: 10, ampiezza: 1, y: [-2, 14] };
 
 const QUANTE = 400,

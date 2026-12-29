@@ -1,5 +1,4 @@
 {
- "Alberi: correggere gli errori rimasti": "Trees: correcting the errors left",
  "alberelli sommati": "small trees added",
  "quota di ogni correzione": "share of every correction",
  "domande in ogni alberello": "questions in every small tree",
@@ -12,5 +11,6 @@
  "punti nuovi": "new points",
  "Al passo {0} resta ancora qualcosa da imparare.": "At step {0} there is still something to learn.",
  "Al passo {0} l’errore sui punti nuovi tocca il minimo: è il momento di fermarsi.": "At step {0} the error on the new points reaches its minimum: it is time to stop.",
- "Al passo {0} gli alberelli inseguono il rumore: il minimo era a {1}.": "At step {0} the small trees chase the noise: the minimum was at {1}."
+ "Al passo {0} gli alberelli inseguono il rumore: il minimo era a {1}.": "At step {0} the small trees chase the noise: the minimum was at {1}.",
+ "Boosting del gradiente: correzioni successive": "Gradient boosting: successive corrections"
 }

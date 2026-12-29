@@ -66,7 +66,7 @@ $$\parte{m}{M}\cdot\parte{n}{N}\qquad\longrightarrow\qquad\parte{m}{M}+\parte{n}
 [n] $N$ : le **macchine**, ciascuna con una metà di dietro
 @ the **machines**, each with a back half
 :::
-::: legge Che cosa vede ogni fase ¦ What each phase sees
+::: legge Errori rilevati da ciascuna fase ¦ Errors detected by each phase
 | fase | guarda | si accorge di |
 @ | phase | looks at | notices |
 |---|---|---|

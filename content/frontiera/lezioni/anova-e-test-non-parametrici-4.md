@@ -47,7 +47,7 @@ Allontana il valore più grande e confronta i due $p$. Poi riportalo indietro fi
 
 Il **rango** di un dato è il suo posto nella fila di tutti i dati, dal più piccolo; chi è alla pari riceve la media dei posti occupati.
 
-::: definizione Il test di Mann e Whitney
+::: definizione Test di Mann e Whitney
 Dati due gruppi di $n$ e $m$ osservazioni, $U$ è il numero di coppie, una per gruppo, in cui vince il primo; le parità valgono mezzo. Con $R$ la somma dei ranghi del primo gruppo, $U=R-\tfrac{n(n+1)}2$. Se le due popolazioni sono uguali, tutte le $\binom{n+m}n$ disposizioni dei posti sono equiprobabili.
 :::
 

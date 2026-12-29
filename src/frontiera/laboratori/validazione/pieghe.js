@@ -6,7 +6,7 @@ import { pulsante, scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 
-export const titolo = 'Validazione: un esame per ogni parte';
+export const titolo = 'Validazione incrociata: scelta di un parametro';
 export const predefiniti = { curva: 'onda', n: 20, rumore: 0.35, seme: 2, k: 5, manopola: 'grado', valore: 3, giro: 0 };
 /** Le due manopole, con i valori da provare e il modello che ne esce. */
 const MANOPOLE = {

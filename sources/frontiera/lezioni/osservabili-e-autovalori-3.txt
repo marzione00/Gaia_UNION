@@ -60,7 +60,7 @@ Cerca uno stato in cui $X$ è sicura: che cosa fa $Y$? Poi porta $\theta$ a zero
 # formalismo
 Il **commutatore** di due matrici è $[A,B]=AB-BA$. È zero quando l'ordine è indifferente.
 @ The **commutator** of two matrices is $[A,B]=AB-BA$. It is zero when the order does not matter.
-::: legge Domande compatibili ¦ Compatible questions
+::: legge Grandezze compatibili ¦ Compatible quantities
 Due grandezze hanno una base di autovettori in comune se e solo se $[A,B]=0$. In quel caso si possono conoscere insieme: misurare l'una lascia certa la risposta già ottenuta dall'altra.
 @ Two quantities have a common basis of eigenvectors if and only if $[A,B]=0$. In that case they can be known together: measuring one leaves certain the answer already obtained from the other.
 :::
@@ -80,7 +80,7 @@ $$P(\text{⟦la terza smentisce la prima¦the third contradicts the first⟧})=\
 [c] $A$ : interroga uno stato che di $A$ ricorda poco, o nulla se $\theta=90°$
 @ it questions a state that remembers little of $A$, or nothing if $\theta=90°$
 :::
-::: legge La relazione di indeterminazione ¦ The uncertainty relation
+::: legge Relazione di indeterminazione ¦ Uncertainty relation
 Per ogni stato e ogni coppia di grandezze
 @ For every state and every pair of quantities
 = $$\Delta A\;\Delta B\ \ge\ \tfrac12\,\bigl|\langle[A,B]\rangle\bigr|.$$

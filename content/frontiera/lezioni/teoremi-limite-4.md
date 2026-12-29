@@ -65,7 +65,7 @@ $$\hat\pi=\parte{q}{4}\cdot\frac{\parte{d}{\text{dentro}}}{\parte{n}{n}}$$
 [q] $4$ : il quarto di cerchio ha area $\tfrac\pi4$
 :::
 
-::: legge Ridurre la varianza
+::: legge Riduzione della varianza
 Se due variabili hanno lo stesso valore atteso $I$, conviene quella di varianza minore: per lo stesso errore il numero di estrazioni è proporzionale alla varianza.
 :::
 

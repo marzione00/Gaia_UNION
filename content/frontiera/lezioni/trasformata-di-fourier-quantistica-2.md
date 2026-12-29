@@ -76,7 +76,7 @@ $$\mathrm{QFT}\ket3=\tfrac14\bigl(\ket0+\parte{d}{e^{2\pi i\cdot\frac12}}\ket1\b
 [d] $\tfrac12$ : qubit $3$: $\tfrac32$ giri, cioè mezzo giro; resta l'ultimo bit, $0{,}1_2$
 :::
 
-::: legge La forma a prodotto
+::: legge Forma a prodotto
 Per ogni $x$ lo stato $\mathrm{QFT}\ket x$ è un prodotto di $n$ qubit. Il qubit $k$ è in
 
 $$\frac{\ket0+e^{2\pi i\,x\,2^k/2^n}\ket1}{\sqrt2}.$$
@@ -94,7 +94,7 @@ Applicando la trasformata due volte si ottiene $\ket x\to\ket{-x}$, dove $-x$ è
 
 **Le colonne sono perpendicolari.** Il prodotto interno delle colonne $x$ e $z$ è $\tfrac1N\sum_y\omega^{(z-x)y}$. Sono $N$ lancette, ciascuna avanzata di $\tfrac{z-x}N$ rispetto alla precedente. Se $z=x$ valgono tutte $1$ e la media è $1$. Se $z\neq x$ l'avanzamento è una frazione di giro, e dopo $N$ passi si sono fatti $z-x$ giri interi: la [somma geometrica](unit:trasformata-di-fourier-quantistica-1) è zero. $\square$
 
-**La forma a prodotto.** Scriviamo $y=\sum_ky_k2^k$, con $y_k$ uguale a $0$ o $1$. La fase di un termine si spezza:
+**Forma a prodotto.** Scriviamo $y=\sum_ky_k2^k$, con $y_k$ uguale a $0$ o $1$. La fase di un termine si spezza:
 
 $$e^{2\pi i\,xy/2^n}=\prod_{k=0}^{n-1}e^{2\pi i\,x\,y_k2^k/2^n}.$$
 

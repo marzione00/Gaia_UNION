@@ -75,7 +75,7 @@ $$\parte{s}{n-i\ \text{spostamenti}}\qquad\qquad\parte{r}{2\ \text{frecce}}$$
 
 $$(t+q)\bmod m,\qquad q<m.$$
 
-::: legge Le parentesi si chiudono in ordine inverso
+::: legge Riconoscimento delle parentesi bilanciate
 Un testo ha le parentesi ben annidate se e solo se, leggendolo da sinistra, ogni parentesi aperta si mette in una pila, ogni chiusa trova in cima la sua compagna e la toglie, e alla fine la pila è vuota.
 :::
 

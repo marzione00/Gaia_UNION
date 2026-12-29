@@ -3,7 +3,7 @@ import { frecce } from '../../discreta.js';
 import { caselle } from './caselle.js';
 import { insiemi } from './due.js';
 
-export const titolo = 'Una freccia per ciascuno';
+export const titolo = 'Funzioni: iniettività e suriettività';
 export const predefiniti = { righe: ['100', '001', '001'], x: ['a', 'b', 'c'], y: ['1', '2', '3'] };
 
 export function apri(q) {

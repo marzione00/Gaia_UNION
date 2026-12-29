@@ -53,7 +53,7 @@ The curve has marked dips: around group $40$ the agent plays worse than at $30$.
 
 **The policy as a function.** A network, or four weights, receives the state and gives a **probability** to every move: $\pi_\theta(a\mid s)$. Chance serves to try variants, and makes the result a smooth function of the weights.
 
-::: legge The push of the moves that worked
+::: legge Policy gradient
 To make the mean takings $J(\theta)$ grow we follow
 
 $$\nabla J(\theta)=\mathbb E\Big[\sum_t\nabla\ln\pi_\theta(a_t\mid s_t)\,(G_t-b)\Big],$$

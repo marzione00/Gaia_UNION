@@ -74,7 +74,7 @@ $$\parte{v}{V(s)}=\max_a\sum_{s'}\parte{p}{P(s'\mid s,a)}\,\big(r+\gamma V(s')\b
 
 È l'**equazione di Bellman**. Un problema lungo quanto una vita si riduce a uno di un passo solo, purché si conosca il valore di ciò che viene dopo.
 
-::: legge Dai valori alle mosse
+::: legge Valore ottimo e strategia ottima
 Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gamma<1$. Chi lo conosce gioca in modo ottimo senza pianificare: in ogni stato sceglie la mossa che rende massima la media di $r+\gamma V^*(s')$.
 :::
 

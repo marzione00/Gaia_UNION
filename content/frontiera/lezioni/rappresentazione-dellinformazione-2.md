@@ -66,11 +66,11 @@ $$\parte{p}{0,\dots,7}\qquad\parte{n}{-8,\dots,-1}\qquad\parte{u}{x\mapsto x+1}\
 [s] $7+1\to-8$ : il confine fra i due mondi: chi lo attraversa trabocca
 :::
 
-::: legge Cambiare segno
+::: legge Opposto in complemento a due
 L'opposto di $x$ si ottiene ribaltando tutte le caselle e aggiungendo uno: $-x=\bar x+1$, dove $\bar x$ è la fila con zeri e uno scambiati.
 :::
 
-::: legge Una somma per due letture
+::: legge Addizione modulo $2^n$
 Sommando due file di $n$ bit e buttando il riporto che esce, il risultato è giusto a meno di multipli di $2^n$, sia senza segno sia con il segno. La lettura con il segno è sbagliata esattamente quando i due addendi hanno lo stesso primo bit e la somma ha l'altro: è il **traboccamento**.
 :::
 

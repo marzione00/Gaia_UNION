@@ -1,4 +1,4 @@
-/** Laboratorio «Un piccolo compilatore» (3.12.0): le fasi della traduzione, la macchina a pila, le passate che accorciano il
+/** Laboratorio «Compilatore» (3.12.0): le fasi della traduzione, la macchina a pila, le passate che accorciano il
  * codice, i nomi divisi fra i registri. */
 import * as fasi from './compilatore/fasi.js';
 import * as passate from './compilatore/passate.js';

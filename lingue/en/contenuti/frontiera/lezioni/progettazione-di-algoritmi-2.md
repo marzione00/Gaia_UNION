@@ -49,7 +49,7 @@ Every box of the words looks at three neighbours: on the left, above, diagonally
 
 ## The formalism {#formalismo}
 
-::: metodo Four steps
+::: metodo Scheme of dynamic programming
 1. **The subproblems.** A family of questions with few parameters, which includes the initial one.
 2. **The recurrence.** The last decision has few possibilities; each leads to a smaller subproblem.
 3. **The order.** The table is filled so that every box finds ready those it needs.
@@ -70,7 +70,7 @@ $$D(i,j)=\min\begin{cases}\parte{t}{D(i-1,j)+1}\\\parte{m}{D(i,j-1)+1}\\\parte{c
 
 $D(i,j)$ is the distance between the first $i$ letters of $x$ and the first $j$ of $y$. At the borders, $D(i,0)=i$ and $D(0,j)=j$. For words of $m$ and $n$ letters the boxes are $(m+1)(n+1)$: with ten letters, $121$ in place of eight million roads.
 
-::: definizione Knapsack
+::: definizione Knapsack problem
 With objects of weight $p_i$ and value $v_i$ and capacity $C$, let $V(i,c)$ be the best value using the first $i$ objects and at most $c$ kilos. Object $i$ is left or taken:
 
 $$V(i,c)=\max\bigl\{V(i-1,c),\;V(i-1,c-p_i)+v_i\bigr\},$$

@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi } from '../punti.js';
 
-export const titolo = 'Generare: una campana che ne imita due';
+export const titolo = 'Divergenza nei due versi: copertura e selezione';
 export const predefiniti = {
     campane: [
         [0.5, -2, 0.6],

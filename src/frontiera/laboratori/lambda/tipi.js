@@ -3,7 +3,7 @@
 import { CON_TIPO, deduci, leggiTermine, scriviTipo, tipoPulito } from '../../teorica.js';
 import { el } from '../comune.js';
 
-export const titolo = 'Il tipo si scopre da solo';
+export const titolo = 'Inferenza dei tipi';
 export const predefiniti = { termine: '\\f x. f (f x)', passo: 0 };
 
 export function apri(q) {

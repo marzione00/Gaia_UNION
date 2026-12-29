@@ -63,7 +63,7 @@ $$\parte{p}{\text{⟦piano¦layer⟧}(m)=1+\max_{m\to k}\text{⟦piano¦layer⟧
 [g] $m\to\dots\to m$ : in un **giro** nessuno viene prima, e si capiscono, si provano e si cambiano tutti insieme
 @ in a **loop** nobody comes first, and they are understood, tested and changed all together
 :::
-::: legge Rovesciare una freccia ¦ Turning an arrow round
+::: legge Inversione di una dipendenza ¦ Inversion of a dependency
 Se $A$ usa $B$ e la freccia chiude un giro, si può scrivere un'interfaccia $I$ dalla parte di $A$, con ciò di cui $A$ ha bisogno: ora $A$ usa $I$, e $B$ la realizza, quindi **anche $B$ dipende da $I$**. La freccia fra $A$ e $B$ è sparita, e chi costruisce il programma consegna $B$ ad $A$.
 @ If $A$ uses $B$ and the arrow closes a loop, we can write an interface $I$ on $A$'s side, with what $A$ needs: now $A$ uses $I$, and $B$ implements it, so **$B$ too depends on $I$**. The arrow between $A$ and $B$ has vanished, and whoever builds the program hands $B$ to $A$.
 :::

@@ -85,7 +85,7 @@ Lo schermo è molto più lontano di quanto la figura possa mostrare: $L$ vale qu
 
 Con i numeri del laboratorio $s=\tfrac{50\ \text{pm}\cdot0{,}24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, meno dello spessore di un capello. Un'onda più lunga o due fenditure più vicine allargano la figura.
 
-::: legge Se la strada resta scritta
+::: legge Informazione sulla strada e interferenza
 Se qualcosa, dentro o fuori dall'apparato, conserva una traccia completa di quale fenditura è stata attraversata, le strisce spariscono e la probabilità torna a essere $P_1(x)+P_2(x)$. Una traccia incompleta le sbiadisce in proporzione.
 :::
 

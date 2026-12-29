@@ -51,7 +51,7 @@ With many paths a small phase is enough to cancel everything. Eight paths are da
 
 ## The formalism {#formalismo}
 
-::: legge Three rules for paths
+::: legge Rules for composing amplitudes
 **First.** Along a path made of stages, the amplitudes of the stages are **multiplied**.
 
 **Second.** If several paths lead to the same ending, and nothing records which was taken, their amplitudes are **added**, and the probability is the squared modulus of the sum.

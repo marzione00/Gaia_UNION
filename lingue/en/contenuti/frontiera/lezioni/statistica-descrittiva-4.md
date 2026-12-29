@@ -49,7 +49,7 @@ The numbers are the same and the drawings tell four stories. In the third group,
 
 ## The formalism {#formalismo}
 
-::: definizione The lie factor
+::: definizione Lie factor
 For a drawing that compares two values we define, following Edward Tufte, the ratio
 
 $$\text{exaggeration}=\frac{\text{relative change in the drawing}}{\text{relative change in the data}}.$$

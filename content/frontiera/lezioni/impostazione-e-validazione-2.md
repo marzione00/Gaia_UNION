@@ -71,7 +71,7 @@ $$\sum_i(y_i-x_i^{\mathsf T}b)^2+\lambda\sum_jb_j^2,\qquad b_\lambda=(X^{\mathsf
 
 Con $\lambda=0$ si ritrovano i minimi quadrati, con $\lambda$ molto grande i coefficienti si spengono. Il nome inglese è *ridge*; mettendo $\sum|b_j|$ al posto dei quadrati si ha il *lasso*, che porta molti coefficienti esattamente a zero. La costante si lascia libera, e le colonne si portano prima alla stessa scala.
 
-::: legge Un poco di freno conviene sempre
+::: legge Vantaggio della contrazione
 Sia $t$ una stima centrata di $\theta\ne0$, con varianza $v$. Moltiplicandola per $c$, l'errore quadratico medio è $(1-c)^2\theta^2+c^2v$, minimo per $c=\tfrac{\theta^2}{\theta^2+v}<1$. Il valore minimo è $\tfrac{\theta^2v}{\theta^2+v}<v$.
 :::
 

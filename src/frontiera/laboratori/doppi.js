@@ -1,4 +1,4 @@
-/** Laboratorio «Volumi e regioni» (3.7.0): un volume fatto di colonne, lo stesso volume affettato in due direzioni, le
+/** Laboratorio «Integrali doppi» (3.7.0): un volume fatto di colonne, lo stesso volume affettato in due direzioni, le
  * celle che un cambio di variabili allarga e piega. */
 import { funzione, leggi } from '../analisi.js';
 import * as cambio from './doppi/cambio.js';

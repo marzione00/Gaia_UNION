@@ -54,13 +54,13 @@ $D$ è diversa da ogni riga, eppure l'elenco conteneva **tutti** i programmi. L'
 @ $D$ differs from every row, and yet the list contained **all** the programs. The only way out is that $D$ is missing from the list because it is not a program. Something, in its construction, is impossible, and that something is the judge.
 
 # formalismo
-::: definizione Il problema dell'arresto ¦ The halting problem
+::: definizione Problema dell'arresto ¦ Halting problem
 Dati un programma $P$ e un ingresso $x$, dire se $P$ si ferma su $x$. Come linguaggio: $H=\{\langle P,x\rangle: P\text{ si ferma su }x\}$.
 @ Given a program $P$ and an input $x$, say whether $P$ halts on $x$. As a language: $H=\{\langle P,x\rangle: P\text{ halts on }x\}$.
 :::
 «Programma» vuol dire [macchina di Turing](unit:macchine-di-turing-1), oppure un testo in un linguaggio di programmazione con memoria senza limite: è lo stesso.
 @ "Program" means [Turing machine](unit:macchine-di-turing-1), or a text in a programming language with unlimited memory: it is the same.
-::: legge Il giudice è impossibile (Turing, 1936) ¦ The judge is impossible (Turing, 1936)
+::: legge Indecidibilità dell'arresto (Turing, 1936) ¦ Undecidability of halting (Turing, 1936)
 Nessun programma decide $H$: ogni presunto giudice, su almeno un caso, sbaglia oppure non risponde.
 @ No program decides $H$: every alleged judge, on at least one case, is wrong or does not answer.
 :::

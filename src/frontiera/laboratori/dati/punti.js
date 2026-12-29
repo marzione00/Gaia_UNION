@@ -5,7 +5,7 @@ import { deviazione, media, mediana, ordinati, quantileDi, scartoMediano } from 
 import { sv } from '../comune.js';
 import { assi, disegnaScatola, fila, impila, pallino } from '../punti.js';
 
-export const titolo = 'Dati: il centro e la dispersione';
+export const titolo = 'Centro e dispersione: media e mediana';
 export const predefiniti = { valori: [12, 14, 15, 15, 16, 18, 19, 21, 22, 25], x: [0, 60], passo: 1, unita: '' };
 
 export function apri(q) {

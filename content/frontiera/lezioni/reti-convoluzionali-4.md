@@ -80,7 +80,7 @@ $$\mathrm{IoU}=\frac{|A\cap B|}{|A\cup B|}.$$
 
 Vale $1$ se coincidono, $0$ se si ignorano. Di solito un oggetto si considera trovato da $0{,}5$ in su.
 
-::: legge Una scorciatoia vale quanto un indizio
+::: legge Apprendimento di regolarità accidentali
 Una rete usa **qualunque** regolarità che nei dati di addestramento accompagni l'etichetta. Se i funghi velenosi sono stati fotografati tutti nel bosco e quelli buoni tutti in cucina, impara a distinguere il bosco dalla cucina.
 :::
 

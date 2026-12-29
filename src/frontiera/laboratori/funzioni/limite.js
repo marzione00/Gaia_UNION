@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { el, numerico, PER_POTENZE } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Limiti: le due fasce';
+export const titolo = 'Limite di una funzione: verifica della definizione';
 export const predefiniti = { f: 'sin(x)/x', x: [-6, 6], y: [-0.5, 1.5], c: 0, L: 1, eps: 0.3 };
 
 export function apri(q) {

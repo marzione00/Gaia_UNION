@@ -8,7 +8,7 @@ import { TINTE } from '../punti.js';
 import { dipingi, nuvola } from '../zone.js';
 import { FINESTRA, NUVOLE } from './nuvole.js';
 
-export const titolo = 'Raggruppamento: centri che si spostano';
+export const titolo = 'Algoritmo delle k medie: assegnazione e aggiornamento';
 export const predefiniti = { dati: 'tre', k: 3, seme: 1, inizio: 'caso' };
 
 /** Un centro: una croce dentro un cerchio, che si distingue dai punti. */

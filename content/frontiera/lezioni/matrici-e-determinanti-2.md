@@ -99,7 +99,7 @@ Dalle tre proprietà discendono tutte le altre. Le più usate dicono come si com
 Dalle tre proprietà si ricava anche una formula esplicita. Per una matrice $3\times 3$ è una somma di sei prodotti, ciascuno con un elemento per riga e uno per colonna: tre con il segno più e tre con il segno meno, secondo il numero di scambi che servono per rimettere in ordine le colonne. Per $n$ righe gli addendi sono $n!$, uno per ogni permutazione. Con $n=4$ sono $24$, con $n=10$ già più di tre milioni. La formula è utile per ragionare: mostra che il determinante dipende con continuità dagli elementi, e che una matrice di numeri interi ha determinante intero. Per calcolare si usano le mosse sulle righe.
 :::
 
-::: legge Quando una matrice è invertibile
+::: legge Condizioni di invertibilità
 Per una matrice $A$ quadrata $n\times n$ sono equivalenti: $A$ è invertibile; $\det A\neq 0$; $\operatorname{rg}A=n$; il sistema $A\vect{x}=\vect{0}$ ha la sola soluzione nulla.
 :::
 

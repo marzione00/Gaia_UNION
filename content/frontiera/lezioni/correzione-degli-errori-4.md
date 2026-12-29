@@ -69,7 +69,7 @@ $$\parte{l}{s_k}=\Bigl(\parte{x}{\textstyle\sum_{q\in k}e_q}\Bigr)\bmod2\qquad\p
 
 **Il decodificatore.** Le luci accese si abbinano a due a due, oppure con il bordo, in modo che il totale dei passi sia minimo. È un problema sui [grafi](unit:grafi-e-alberi-2), e Jack Edmonds ne trovò nel $1965$ una soluzione efficiente. Il programma deve rispondere in fretta: su una macchina superconduttrice arriva un giro di risposte ogni milionesimo di secondo.
 
-::: legge Sotto la soglia crescere conviene
+::: legge Legge di scala sotto la soglia
 Se $p$ è l'errore dei qubit e $p_s$ la soglia, l'errore del dato è circa
 
 $$\varepsilon_d\simeq A\Bigl(\frac p{p_s}\Bigr)^{(d+1)/2},\qquad\Lambda=\frac{\varepsilon_d}{\varepsilon_{d+2}}\simeq\frac{p_s}p.$$
@@ -81,7 +81,7 @@ L'esponente è il numero minimo di errori che ingannano il codice. Sotto la sogl
 
 **La soglia vera.** Il $10\%$ del laboratorio vale quando le domande dicono sempre il vero. Con porte e misure imperfette le risposte sbagliano, si ripetono i giri, e gli abbinamenti si fanno nello spazio e nel tempo. La soglia scende attorno all'$1\%$, e per avere un $\Lambda$ utile servono operazioni ben al di sotto.
 
-::: metodo Quanto costa un qubit affidabile
+::: metodo Stima dei qubit fisici
 1. Prendi un valore misurato, $\varepsilon$ alla distanza $d_0$, e il suo $\Lambda$.
 2. Dividi per $\Lambda$ finché non scendi sotto l'errore voluto. Ogni divisione costa due unità di distanza.
 3. I qubit fisici sono $2d^2-1$. Moltiplica per i qubit logici del calcolo.

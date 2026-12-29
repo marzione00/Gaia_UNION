@@ -1,5 +1,4 @@
 {
- "Il più piccolo sempre in cima": "The smallest always at the top",
  "Confronti e scambi": "Comparisons and exchanges",
  "Il mucchio è di nuovo in regola: in cima sta il più piccolo di quelli rimasti.": "The heap is in order again: at the top is the smallest of those left.",
  "Ogni padre è al più quanto i suoi figli: il mucchio è in regola.": "Every parent is at most as large as its children: the heap is in order.",
@@ -14,5 +13,6 @@
  "girato": null,
  "trovato": null,
  "nuovo": null,
- "Il mucchio è vuoto.": "The heap is empty."
+ "Il mucchio è vuoto.": "The heap is empty.",
+ "Mucchio: inserimento ed estrazione del minimo": "Heap: insertion and extraction of the minimum"
 }

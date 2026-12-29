@@ -62,11 +62,11 @@ $$\text{ampiezza di }0=\frac{\parte{p}{6}-\parte{m}{2}}{4}=1\qquad\qquad\text{am
 [m] $2,\;4$ : i cammini di peso negativo, frecce in giù
 :::
 
-::: definizione BQP
+::: definizione Classe BQP
 La classe dei problemi che un circuito quantistico con un numero **polinomiale** di porte, scelte da un elenco fisso, risolve sbagliando su ogni ingresso con probabilità al più $\tfrac13$. Il circuito deve essere descritto da un algoritmo ordinario veloce.
 :::
 
-::: legge Il posto di BQP
+::: legge Inclusioni di BQP
 $$P\subseteq BPP\subseteq BQP\subseteq PSPACE.$$
 :::
 

@@ -60,7 +60,7 @@ The last row deserves a definition.
 A problem with a parameter $k$ is **fixed-parameter tractable** if it is solved in time $f(k)\cdot n^c$, with $c$ independent of $k$. The explosion stays shut inside $f(k)$.
 :::
 
-::: legge Cover with few nodes
+::: legge Fixed-parameter vertex cover
 In a graph with $m$ edges we decide whether there is a [cover](unit:p-np-e-np-completezza-2) with at most $k$ nodes in a number of steps proportional to $2^k\,m$.
 :::
 
@@ -74,7 +74,7 @@ $$\text{steps}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{m}$$
 [m] $m$ : at every fork we look for an edge still uncovered
 :::
 
-::: legge Too many requests
+::: legge Mean number of solutions
 In a random formula with $n$ variables and $m$ clauses of three literals, the mean number of solutions is $2^n\left(\tfrac78\right)^m$. If $\tfrac mn>5.2$, as $n$ grows the probability that a solution exists tends to zero.
 :::
 
@@ -84,9 +84,9 @@ Can the integers be coloured with two colours so that no triple like $3,4,5$, wi
 
 ## The proofs {#dimostrazione}
 
-**Cover with few nodes.** If all the edges are covered, the answer is yes. Otherwise take an uncovered edge $ab$: every cover contains $a$ or $b$. If there are nodes left to spend, we try with $a$ in the cover and then with $b$, each time with one node fewer available; if they have run out, the branch fails. The tree of trials has two branches per fork and depth at most $k$, hence at most $2^{k+1}$ nodes, and in each we run through the $m$ edges. $\square$
+**Fixed-parameter vertex cover.** If all the edges are covered, the answer is yes. Otherwise take an uncovered edge $ab$: every cover contains $a$ or $b$. If there are nodes left to spend, we try with $a$ in the cover and then with $b$, each time with one node fewer available; if they have run out, the branch fails. The tree of trials has two branches per fork and depth at most $k$, hence at most $2^{k+1}$ nodes, and in each we run through the $m$ edges. $\square$
 
-**Too many requests.** Fix a choice of the values. A random clause with three different variables is false only if all three signs are wrong, with probability $\tfrac18$. The $m$ clauses are independent, so the choice satisfies them all with probability $\left(\tfrac78\right)^m$. The choices are $2^n$, and by the [linearity of the mean](unit:variabili-discrete-2) the mean number of solutions is
+**Mean number of solutions.** Fix a choice of the values. A random clause with three different variables is false only if all three signs are wrong, with probability $\tfrac18$. The $m$ clauses are independent, so the choice satisfies them all with probability $\left(\tfrac78\right)^m$. The choices are $2^n$, and by the [linearity of the mean](unit:variabili-discrete-2) the mean number of solutions is
 
 $$2^n\left(\tfrac78\right)^m=\left(2\left(\tfrac78\right)^{m/n}\right)^{n}.$$
 

@@ -79,7 +79,7 @@ $$C_{10}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad C
 
 Due famiglie di matrici tornano in quasi tutti gli algoritmi.
 
-::: legge Hadamard e Fourier
+::: legge Trasformate di Hadamard e di Fourier
 Per $n$ cifre, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{x\cdot y}\ket{y}_n$, dove $x\cdot y=x_0y_0\oplus x_1y_1\oplus\dots\oplus x_{n-1}y_{n-1}$. La **matrice di Fourier** di ordine $N$ ha elementi $F_{jk}=\dfrac1{\sqrt N}\,e^{2\pi ijk/N}$, con $j,k=0,\dots,N-1$. Entrambe sono unitarie, e per $N=2$ coincidono.
 :::
 

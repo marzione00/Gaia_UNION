@@ -263,11 +263,11 @@ export function crea(
     } = {}
 ) {
     const TITOLI = {
-        griglia: 'Trasformazioni del piano: la griglia e l’area',
-        composizione: 'Trasformazioni del piano: due in fila',
-        base: 'Coordinate in un’altra base',
-        assi: 'Dal cerchio all’ellisse: i valori singolari',
-        forma: 'Forme quadratiche: i livelli e gli assi'
+        griglia: 'Trasformazioni lineari: griglia e determinante',
+        composizione: 'Trasformazioni lineari: composizione',
+        base: 'Cambiamento di base',
+        assi: 'Valori singolari: immagine del cerchio',
+        forma: 'Forme quadratiche: curve di livello e assi principali'
     };
     const L = cornice(radice, TITOLI[vista], 'lab-trasforma'),
         A = matrice.map(r => r.slice()),

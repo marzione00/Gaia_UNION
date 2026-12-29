@@ -77,8 +77,8 @@ $$P_{i,2k}=\sin\frac{i}{10000^{2k/d}},\qquad P_{i,2k+1}=\cos\frac{i}{10000^{2k/d
 
 The first columns oscillate quickly and tell neighbouring places apart, the last vary slowly and say which part of the text we are in: like the hands of a clock.
 
-::: legge A word from the company it keeps
-The meaning of a word can largely be recovered from the words around it. It is the hypothesis on which all tables learned from texts rest.
+::: legge Distributional hypothesis
+The meaning of a word can largely be recovered from the words around it. It is the **distributional hypothesis**, on which all tables learned from texts rest.
 :::
 
 ::: approfondimento From a compression to a vocabulary

@@ -65,7 +65,7 @@ $$\int_a^bf(x)\,dx=\lim_{n\to\infty}\parte{s}{\sum_{k=1}^n}\parte{f}{f(x_k)}\,\p
 [s] $\sum$ : si sommano tutte: la lettera S allungata $\int$ è un ricordo di questa somma
 :::
 
-::: legge Quali funzioni si integrano
+::: legge Classi di funzioni integrabili
 Ogni funzione continua su $[a,b]$ è integrabile. Lo è anche ogni funzione monotona, e ogni funzione limitata con un numero finito di salti.
 :::
 

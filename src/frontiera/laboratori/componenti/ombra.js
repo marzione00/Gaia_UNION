@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, pallino, percento } from '../punti.js';
 
-export const titolo = 'Componenti principali: l’ombra più lunga';
+export const titolo = 'Direzione di massima varianza';
 export const predefiniti = { dati: 'petali', gradi: 90 };
 
 const centra = P => {

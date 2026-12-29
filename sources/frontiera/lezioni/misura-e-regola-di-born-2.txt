@@ -51,11 +51,11 @@ Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quo
 @ The maximum is reached by dividing the angle into equal parts. With $n$ filters the share $\left(\cos^2\tfrac{90°}n\right)^n$ passes: it is the calculation of [Interaction-free measurement](unit:doppia-fenditura-e-ampiezze-4), and $90\%$ is reached with $24$ filters.
 
 # formalismo
-::: definizione Una domanda è una base ¦ A question is a basis
+::: definizione Misura come scelta di una base ¦ Measurement as the choice of a basis
 Una misura completa su un sistema con $N$ stati di base si descrive con $N$ vettori $\ket{b_1},\dots,\ket{b_N}$ di lunghezza $1$ e perpendicolari a due a due. Ogni vettore è una risposta possibile.
 @ A complete measurement on a system with $N$ basis states is described by $N$ vectors $\ket{b_1},\dots,\ket{b_N}$ of length $1$ and pairwise perpendicular. Each vector is a possible answer.
 :::
-::: legge La regola di Born ¦ The Born rule
+::: legge Regola di Born ¦ Born rule
 Se il sistema è nello stato $\ket\psi$, la risposta $k$ esce con probabilità
 @ If the system is in the state $\ket\psi$, the answer $k$ comes out with probability
 = $$p_k=|\braket{b_k}{\psi}|^2,$$
@@ -75,7 +75,7 @@ $$\parte{v}{\ket\psi}=\parte{b}{\braket{b_0}{\psi}}\,\ket{b_0}+\parte{c}{\braket
 :::
 Con la base $\ket0,\ket1$ si ritrova la porta di misura della lezione precedente. Con un'altra base serve uno strumento diverso, oppure lo stesso strumento e una porta prima.
 @ With the basis $\ket0,\ket1$ we recover the measurement gate of the previous lesson. With another basis a different instrument is needed, or the same instrument and a gate before it.
-::: metodo Misurare in una base qualunque ¦ Measuring in any basis
+::: metodo Misura in una base arbitraria ¦ Measurement in an arbitrary basis
 1. Trova la porta unitaria $U$ che manda $\ket{b_k}$ in $\ket k$. Le sue righe sono i vettori $\bra{b_k}$.
 @ Find the unitary gate $U$ that sends $\ket{b_k}$ to $\ket k$. Its rows are the vectors $\bra{b_k}$.
 2. Applica $U$ allo stato.

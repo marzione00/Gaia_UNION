@@ -59,11 +59,11 @@ Una domanda del tipo «il programma può fare una cosa cattiva?» ammette quattr
 @ | **the defect is there** | right | missed alarm |
 | **il difetto manca** | falso allarme | giusto |
 @ | **there is no defect** | false alarm | right |
-::: definizione Corretta e completa ¦ Sound and complete
+::: definizione Analisi corretta e analisi completa ¦ Sound analysis and complete analysis
 Un'analisi è **corretta** se è senza mancati allarmi: il silenzio garantisce. È **completa** se è senza falsi allarmi: ogni segnalazione è un difetto vero.
 @ An analysis is **sound** if it has no missed alarms: silence guarantees. It is **complete** if it has no false alarms: every report is a real defect.
 :::
-::: legge Se ne sceglie una ¦ We choose one
+::: legge Incompatibilità di correttezza e completezza ¦ Incompatibility of soundness and completeness
 Per una proprietà di ciò che il programma fa, vera per qualche programma e falsa per qualche altro, nessuna analisi che si ferma sempre è insieme corretta e completa.
 @ For a property of what the program does, true for some program and false for some other, no analysis that always halts is both sound and complete.
 :::
@@ -100,9 +100,9 @@ Nel $1984$ Fred Cohen, studente all'università della California meridionale, st
 :::
 
 # dimostrazione
-**Se ne sceglie una.** Un'analisi che si ferma sempre, corretta e completa, suonerebbe se e solo se il difetto c'è: sarebbe un giudice per quella proprietà. Per il teorema di Rice è impossibile. $\square$
-@ **We choose one.** An analysis that always halts, sound and complete, would ring if and only if the defect is there: it would be a judge for that property. By Rice's theorem it is impossible. $\square$
-::: legge Gli intervalli non perdono nulla ¦ Intervals lose nothing
+**Incompatibilità di correttezza e completezza.** Un'analisi che si ferma sempre, corretta e completa, suonerebbe se e solo se il difetto c'è: sarebbe un giudice per quella proprietà. Per il teorema di Rice è impossibile. $\square$
+@ **Incompatibility of soundness and completeness.** An analysis that always halts, sound and complete, would ring if and only if the defect is there: it would be a judge for that property. By Rice's theorem it is impossible. $\square$
+::: legge Correttezza dell'analisi per intervalli ¦ Soundness of interval analysis
 Se prima di un'istruzione ogni variabile sta nel suo intervallo, dopo l'istruzione ogni variabile sta nell'intervallo calcolato.
 @ If before an instruction every variable lies in its interval, after the instruction every variable lies in the calculated interval.
 :::

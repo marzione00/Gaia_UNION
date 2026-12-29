@@ -6,7 +6,7 @@ import { freccia, pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote as altezze } from '../punti.js';
 
-export const titolo = 'Misura: due stati troppo vicini';
+export const titolo = 'Discriminazione di due stati: errore minimo';
 export const predefiniti = { apertura: 45, asse: 0, quota: 0.5 };
 const [CX, CY, R] = [124, 196, 104];
 

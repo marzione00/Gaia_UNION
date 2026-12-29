@@ -63,7 +63,7 @@ $$\begin{pmatrix}\parte{L}{l_{11}}&\parte{L}{l_{12}}&\parte{t}{t_1}\\\parte{L}{l
 [u] $1$ : il gancio: moltiplica $\vect{t}$ e resta $1$ dopo ogni passaggio
 :::
 
-::: legge Comporre e invertire movimenti
+::: legge Composizione e inversione di trasformazioni affini
 Se $M_1$ ha parti $L_1,\vect{t}_1$ e $M_2$ ha parti $L_2,\vect{t}_2$, il prodotto $M_2M_1$ ha parti $L_2L_1$ e $L_2\vect{t}_1+\vect{t}_2$. Se $L$ è invertibile, l'inversa di $M$ ha parti $L^{-1}$ e $-L^{-1}\vect{t}$.
 :::
 

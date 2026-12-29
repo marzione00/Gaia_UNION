@@ -52,7 +52,7 @@ Ogni divisione per dieci costa circa ventidue termini, sempre gli stessi: $\tfra
 @ Every division by ten costs about twenty-two terms, always the same: $\tfrac{\ln10}{-\ln0.9}\approx21.9$. An error that shrinks by a fixed factor at every step is called **linear convergence**, because the number of correct digits grows in proportion to the steps. It is the pace of most iterative methods.
 
 # formalismo
-::: legge Tre somme da avere sotto mano ¦ Three sums to keep at hand
+::: legge Somme notevoli ¦ Standard sums
 $1+2+\dots+n=\dfrac{n(n+1)}2$; $\quad1+q+\dots+q^{n-1}=\dfrac{1-q^n}{1-q}$; $\quad1+\tfrac12+\dots+\tfrac1n\approx\ln n+0{,}577$.
 @ $1+2+\dots+n=\dfrac{n(n+1)}2$; $\quad1+q+\dots+q^{n-1}=\dfrac{1-q^n}{1-q}$; $\quad1+\tfrac12+\dots+\tfrac1n\approx\ln n+0.577$.
 :::

@@ -8,7 +8,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino, percento } from '../punti.js';
 
-export const titolo = 'Classificazione: dieci cifre scritte a mano';
+export const titolo = 'Classificazione di cifre scritte a mano';
 export const predefiniti = { quale: 0, temperatura: 1, errori: false };
 
 const scala = c => c.toni.map(t => t / 16);

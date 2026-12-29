@@ -65,11 +65,11 @@ $$\int_1^\infty\frac{dx}{x^2}=\parte{a}{1-\frac1b}+\parte{c}{\frac1b}\qquad\part
 [b] $b$ : the moving boundary: shifting it makes the tail vanish
 :::
 
-::: legge Powers as a yardstick
+::: legge Integrals of powers
 $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converges for $p>1$, with value $\tfrac1{p-1}$, and diverges for $p\le1$. $\displaystyle\int_0^1\frac{dx}{x^p}$ converges for $p<1$, with value $\tfrac1{1-p}$, and diverges for $p\ge1$.
 :::
 
-The two halves mirror each other. Far away it is necessary to fall fast, near zero to rise slowly. The function $\tfrac1x$ fails in both.
+The two halves mirror each other. Far away it is necessary to fall fast, near zero to rise slowly. The function $\tfrac1x$ sits exactly on the boundary and fails in both.
 
 Almost all other integrals are judged by comparison, without calculating them. With $f$ and $g$ positive:
 

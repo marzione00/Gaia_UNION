@@ -72,7 +72,7 @@ I pesi dipendono dal prodotto dei canali, le moltiplicazioni anche dalla superfi
 @ **Small filters in a row.** Three $3\times3$ layers see $7\times7$, like a single $7\times7$ layer. With $c$ channels in and out they cost $27c^2$ weights against $49c^2$, and between them there are two more activations.
 **Filtri di lato uno.** Un filtro $1\times1$ guarda un quadretto solo e tutti i suoi canali: li mescola in combinazioni nuove. Serve a ridurre o ad aumentare il numero delle mappe spendendo poco.
 @ **Filters of side one.** A $1\times1$ filter looks at a single square and all its channels: it mixes them into new combinations. It serves to reduce or increase the number of maps at little cost.
-::: legge Una rete classica ¦ A classic network
+::: legge Struttura di una rete convoluzionale classica ¦ Structure of a classic convolutional network
 La rete con cui nel $1998$ si leggevano gli assegni, su immagini $32\times32$ a un canale:
 @ The network used in $1998$ to read cheques, on $32\times32$ images with one channel:
 | strato | uscita | pesi | vede |

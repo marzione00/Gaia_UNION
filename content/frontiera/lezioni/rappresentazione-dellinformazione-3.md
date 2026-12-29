@@ -51,7 +51,7 @@ La stessa casella vale di più o di meno secondo la fascia. Ai due estremi la re
 
 Un numero in **virgola mobile** ha tre gruppi di caselle: un bit di segno $s$, un esponente di $k$ bit, che letto senza segno vale $e$, e una frazione di $m$ bit, che letta senza segno vale $f$. Il **centro** è $c=2^{k-1}-1$, e serve ad avere esponenti negativi senza un altro segno.
 
-::: definizione Il valore, in tre casi
+::: definizione Valore di un numero in virgola mobile
 - Esponente misto, $0<e<2^k-1$: il numero è $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. L'uno davanti alla virgola è sottinteso.
 - Esponente tutto spento, $e=0$: il numero è $(-1)^s\,\dfrac f{2^m}\,2^{1-c}$. Sono i **subnormali**, e fra loro c'è lo zero.
 - Esponente tutto acceso, $e=2^k-1$: con $f=0$ è $\pm\infty$; con $f\neq0$ è **NaN**, «nessun numero», il risultato di operazioni come $0/0$.
@@ -78,7 +78,7 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 | singola precisione | $1,8,23$ | $127$ | $3{,}4\cdot10^{38}$ | circa $7$ |
 | doppia precisione | $1,11,52$ | $1023$ | $1{,}8\cdot10^{308}$ | circa $16$ |
 
-::: legge Da numero a caselle, in quattro mosse
+::: legge Procedimento di conversione
 - **Segno.** Si annota e si lavora con $|x|$.
 - **Fascia.** Si divide o si moltiplica per due finché il numero sta fra $1$ e $2$, contando i passi: è l'esponente vero $E$, e si scrive $e=E+c$.
 - **Punto.** Si toglie l'uno, si moltiplica per $2^m$ e si arrotonda all'intero più vicino; in caso di parità, all'intero pari. È $f$.

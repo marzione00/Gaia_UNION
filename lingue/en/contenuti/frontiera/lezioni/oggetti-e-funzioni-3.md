@@ -60,7 +60,7 @@ $$\parte{s}{\text{map}\,f\,(\text{map}\,g\;v)}=\parte{u}{\text{map}\,(f\circ g)\
 [u] $f\circ g$ : **one at a time**, an element goes through $g$ and immediately afterwards $f$
 :::
 
-::: legge Laws of the chain
+::: legge Composition laws
 If the functions are pure:
 
 - two transformations in a row merge into one: $\text{map}\,f\circ\text{map}\,g=\text{map}\,(f\circ g)$;

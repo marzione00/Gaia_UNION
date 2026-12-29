@@ -1,5 +1,4 @@
 {
- "Grandezze: la stessa domanda due volte": "Quantities: the same question twice",
  "direzione dello stato": "direction of the state",
  "asse dello strumento di mezzo": "axis of the middle instrument",
  "--spesso:{0}px;--vivo:{1}": null,
@@ -14,5 +13,6 @@
  "B disturba A: in una parte dei casi la terza risposta smentisce la prima.": "B disturbs A: in some cases the third answer contradicts the first.",
  "seconda": null,
  " smentita": null,
- " spento": null
+ " spento": null,
+ "Misure in successione di grandezze incompatibili": "Measurements in succession of incompatible quantities"
 }

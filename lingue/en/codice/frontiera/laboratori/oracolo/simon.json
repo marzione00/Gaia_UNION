@@ -1,5 +1,4 @@
 {
- "Oracolo: un periodo nascosto": "Oracle: a hidden period",
  "Una lettura quantistica": "One quantum reading",
  "Ricomincia": "Start again",
  "valori chiesti uno alla volta": "values asked one at a time",
@@ -17,5 +16,6 @@
  "tacca segno-q": null,
  "tacca sinistra cifre-q {0}": null,
  "trovata": null,
- "spente": null
+ "spente": null,
+ "Algoritmo di Simon": "Simon’s algorithm"
 }

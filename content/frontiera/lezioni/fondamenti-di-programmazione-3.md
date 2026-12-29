@@ -68,7 +68,7 @@ Assegnare a un nome **sposta la sua freccia**; modificare un oggetto cambia ciò
 
 Una funzione è **pura** se il risultato dipende soltanto dagli argomenti e se fuori lascia tutto com'era. Una funzione pura si prova con una tabella di domande e risposte, senza preparare nulla.
 
-::: legge Sostituire un pezzo
+::: legge Sostituibilità delle funzioni
 Se due funzioni rispettano lo stesso contratto, una può prendere il posto dell'altra in ogni programma che si affida soltanto al contratto, e il programma resta corretto.
 :::
 

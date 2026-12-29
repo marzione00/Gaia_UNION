@@ -4,7 +4,7 @@ import { circuito, daTesto, etichetta } from '../../circuiti.js';
 import { destini, tragitti } from '../../quantistica.js';
 import { el, pulsante, sv } from '../comune.js';
 
-export const titolo = 'Registro: dove va ogni configurazione';
+export const titolo = 'Permutazione delle configurazioni con X e CNOT';
 export const predefiniti = {
     qubit: 2,
     porte: '',

@@ -50,7 +50,7 @@ Risolvi le equazioni una alla volta. Nel quarto caso ne compare una impossibile:
 # formalismo
 I **tipi** si costruiscono da alcuni tipi di base, come Num e Bool, e dalla freccia: $A\to B$ è il tipo delle funzioni da $A$ a $B$. La freccia si raggruppa a **destra**: $A\to B\to C$ vuol dire $A\to(B\to C)$, la funzione che riceve un $A$ e aspetta un $B$.
 @ **Types** are built from some base types, such as Num and Bool, and from the arrow: $A\to B$ is the type of the functions from $A$ to $B$. The arrow groups to the **right**: $A\to B\to C$ means $A\to(B\to C)$, the function that receives an $A$ and waits for a $B$.
-::: definizione Tre regole ¦ Three rules
+::: definizione Regole di assegnazione dei tipi ¦ Typing rules
 - **Variabile.** $x$ ha il tipo che le è stato assegnato.
 @ **Variable.** $x$ has the type assigned to it.
 - **Funzione.** Se, supponendo $x:A$, il corpo ha tipo $B$, allora $\lambda x.\,t:A\to B$.
@@ -67,9 +67,9 @@ $$\frac{t:\parte{a}{A}\to\parte{b}{B}\qquad u:\parte{a}{A}}{t\;u:\parte{b}{B}}$$
 [b] $B$ : ciò che esce dall'applicazione
 @ what comes out of the application
 :::
-Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione per ogni applicazione, «ciò che accetta uguale a ciò che riceve», e si risolve il sistema per sostituzione. Se due forme diverse devono coincidere, come Num e Bool, il termine è rifiutato.
-@ To **deduce** a type we give an unknown to every piece, write an equation for every application, "what it accepts equals what it receives", and solve the system by substitution. If two different shapes must coincide, like Num and Bool, the term is rejected.
-::: legge Che cosa promette un tipo ¦ What a type promises
+Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione per ogni applicazione, «ciò che accetta uguale a ciò che riceve», e si risolve il sistema per sostituzione. Se due forme diverse devono coincidere, come Num e Bool, il termine è rifiutato. Il procedimento si chiama **inferenza dei tipi**.
+@ To **deduce** a type we give an unknown to every piece, write an equation for every application, "what it accepts equals what it receives", and solve the system by substitution. If two different shapes must coincide, like Num and Bool, the term is rejected. The procedure is called **type inference**.
+::: legge Proprietà dei termini con tipo ¦ Properties of typed terms
 - **Si conserva.** Se $t:A$ e $t$ si riduce a $t'$, allora $t':A$.
 @ **It is preserved.** If $t:A$ and $t$ reduces to $t'$, then $t':A$.
 - **Si arriva.** Un termine con un tipo, ridotto in qualunque ordine, raggiunge sempre una forma normale.

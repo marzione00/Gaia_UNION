@@ -1,5 +1,4 @@
 {
- "Chi risente di un cambiamento": "Who feels a change",
  "Cambia le frecce": "Change the arrows",
  "Tocca chi usa, poi chi viene usato: la freccia compare, oppure scompare se c’era già.": "Tap the one that uses, then the one that is used: the arrow appears, or disappears if it was already there.",
  "Da capo": "Start over",
@@ -20,5 +19,6 @@
  "scelto": null,
  "!cicli": "cycles",
  "!piani": "layers",
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Grafo delle dipendenze: propagazione di un cambiamento": "Dependency graph: propagation of a change"
 }

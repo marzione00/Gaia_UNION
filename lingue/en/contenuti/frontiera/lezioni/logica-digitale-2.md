@@ -49,7 +49,7 @@ The first circuit is a **half adder**: the sum is an $\oplus$, the carry an "and
 
 ## The formalism {#formalismo}
 
-::: legge From the table to the circuit
+::: legge Synthesis procedure
 - **Table.** List all the combinations of the inputs with the desired output.
 - **Recognisers.** For every row with output $1$ write the "and" of the inputs, negating those that are $0$ there.
 - **Union.** Join them with an "or".

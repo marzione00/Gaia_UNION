@@ -1,5 +1,4 @@
 {
- "Trasformata: sedici lancette, o quattro": "Transform: sixteen hands, or four",
  "{0}, cioè {1}": "{0}, that is {1}",
  "numero x nel registro": "number x in the register",
  "termine y da controllare": "term y to check",
@@ -17,5 +16,6 @@
  "tacca sinistra": null,
  "tacca {0}": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Forma a prodotto della trasformata": "Product form of the transform"
 }

@@ -69,7 +69,7 @@ $$\parte{c}{0,1,2}\quad\parte{f}{[\;}\parte{v}{3,4,5}\;\;\parte{p}{6,7}\parte{f}
 [b] $8,9,10$ : fermi finché arriva la conferma del $3$ e la finestra avanza
 :::
 
-::: legge Quanto canale si usa
+::: legge Utilizzo del canale
 Se trasmettere un pacchetto dura $1$ e il viaggio di andata e ritorno $R$, con finestra $W$ e senza perdite la quota di canale usata è $\min\!\Big(1,\;\dfrac W{1+R}\Big)$. La finestra che riempie il canale contiene i dati in volo: velocità della linea per tempo di andata e ritorno.
 :::
 

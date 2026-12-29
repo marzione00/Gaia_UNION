@@ -66,7 +66,7 @@ $$\parte{b}{10110110_2}=\parte{v}{182}=\parte{h}{\text{B6}_{16}}\qquad\parte{p}{
 [h] $\text{B6}_{16}$ : four bits per digit: the first group is worth $11$, the second $6$, and $11\cdot16+6=182$
 :::
 
-::: legge How many things $n$ bits tell apart
+::: legge Values representable with $n$ bits
 With $n$ bits $2^n$ different rows can be formed. Read as whole numbers, they give all the values from $0$ to $2^n-1$, each exactly once. To tell $N$ objects apart at least $\lceil\log_2N\rceil$ bits are needed.
 :::
 

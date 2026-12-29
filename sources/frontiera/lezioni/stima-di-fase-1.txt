@@ -72,7 +72,7 @@ $$\parte{h}{H}\,\cdot\,\parte{u}{\text{⟦controllata¦controlled⟧-}U}\,\cdot\
 [p] $P(0)$ : $1$ se la porta è ferma, $0$ se la fase è mezzo giro
 @ $1$ if the gate is still, $0$ if the phase is half a turn
 :::
-::: legge La prova di Hadamard ¦ The Hadamard test
+::: legge Prova di Hadamard ¦ Hadamard test
 Per uno stato qualunque $\ket\psi$, il controllo fra due $H$ dà $0$ con probabilità $\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr)$. Se prima dell'ultima $H$ si aggiunge una $S^\dagger$, la probabilità è $\tfrac12\bigl(1+\operatorname{Im}\langle\psi|U|\psi\rangle\bigr)$. Per uno stato proprio sono $\tfrac12(1+\cos2\pi\varphi)$ e $\tfrac12(1+\sin2\pi\varphi)$.
 @ For any state $\ket\psi$, the control between two $H$ gives $0$ with probability $\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr)$. If an $S^\dagger$ is added before the last $H$, the probability is $\tfrac12\bigl(1+\operatorname{Im}\langle\psi|U|\psi\rangle\bigr)$. For an eigenstate they are $\tfrac12(1+\cos2\pi\varphi)$ and $\tfrac12(1+\sin2\pi\varphi)$.
 :::
@@ -91,8 +91,8 @@ Un orologio al cesio funziona così. Un impulso mette ogni atomo in una sovrappo
 :::
 
 # dimostrazione
-**La prova di Hadamard.** Dopo la prima $H$ e la porta controllata lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. L'ultima $H$ mette in $\ket0$ la parte $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. Il quadrato della sua lunghezza è
-@ **The Hadamard test.** After the first $H$ and the controlled gate the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. The last $H$ puts in $\ket0$ the part $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. The square of its length is
+**Prova di Hadamard.** Dopo la prima $H$ e la porta controllata lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. L'ultima $H$ mette in $\ket0$ la parte $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. Il quadrato della sua lunghezza è
+@ **Hadamard test.** After the first $H$ and the controlled gate the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. The last $H$ puts in $\ket0$ the part $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. The square of its length is
 = $$\tfrac14\bigl(1+1+\langle\psi|U|\psi\rangle+\langle\psi|U^\dagger|\psi\rangle\bigr)=\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr),$$
 perché i due ultimi termini sono coniugati. Con $S^\dagger$ prima dell'ultima $H$ il ramo $\ket1$ riceve un fattore $-i$, e la parte reale di $-iz$ è la parte immaginaria di $z$. $\square$
 @ because the last two terms are conjugates. With $S^\dagger$ before the last $H$ the branch $\ket1$ receives a factor $-i$, and the real part of $-iz$ is the imaginary part of $z$. $\square$

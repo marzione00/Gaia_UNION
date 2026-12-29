@@ -1,5 +1,4 @@
 {
- "Sopra come sotto": "Above as below",
  "lettera-post tinta-{0} {1}": null,
  "Togli l’ultima": "Remove the last",
  "Ricomincia": "Start again",
@@ -15,5 +14,6 @@
  "Al posto {0} le due file sono diverse: da qui non si rimedia, togli l’ultima.": "At place {0} the two rows differ: nothing can repair it, remove the last tile.",
  "stacca": null,
  "sopra": "above",
- "sotto": "below"
+ "sotto": "below",
+ "Problema della corrispondenza di Post": "Post correspondence problem"
 }

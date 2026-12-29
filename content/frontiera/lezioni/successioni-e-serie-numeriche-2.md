@@ -66,13 +66,13 @@ $$|\parte{a}{a_n}-\parte{l}{L}|<\parte{e}{\varepsilon}\qquad\text{per ogni }n\ge
 
 La definizione si usa di rado in modo diretto. Con essa si dimostrano alcune regole, e poi si usano le regole.
 
-::: legge Le regole di calcolo
+::: legge Algebra dei limiti
 Se $a_n\to a$ e $b_n\to b$: $a_n+b_n\to a+b$; $a_nb_n\to ab$; $\tfrac{a_n}{b_n}\to\tfrac ab$ se $b\neq0$. Se $a_n\le c_n\le b_n$ e $a=b$, allora $c_n\to a$: è il **teorema del confronto**.
 :::
 
 Le regole tacciono sulle **forme indeterminate**, $\tfrac00$, $\tfrac\infty\infty$, $\infty-\infty$, $0\cdot\infty$, $1^\infty$: lì il risultato dipende dal caso, e bisogna trasformare l'espressione.
 
-::: legge Monotona e limitata converge
+::: legge Convergenza delle successioni monotone
 Una successione crescente e limitata superiormente converge, e il suo limite è l'estremo superiore dei valori.
 :::
 

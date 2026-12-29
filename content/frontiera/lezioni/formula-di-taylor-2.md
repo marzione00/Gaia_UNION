@@ -49,7 +49,7 @@ A ogni dimezzamento lo scarto si divide per circa $32$, come promette la quinta 
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il resto
+::: definizione Resto di uno sviluppo
 Il **resto** di grado $n$ è ciò che manca al polinomio per arrivare alla funzione: $R_n(x)=f(x)-P_n(x)$.
 :::
 

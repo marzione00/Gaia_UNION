@@ -53,7 +53,7 @@ Gli ioni reggono quindici strati. I circuiti, usati tutti insieme, partono già 
 
 ## Il formalismo {#formalismo}
 
-::: legge Il conto degli errori
+::: legge Probabilità di un'esecuzione corretta
 Se le operazioni sbagliano in modo indipendente con probabilità $\varepsilon_1,\varepsilon_2,\dots$ tutte piccole, la quota di esecuzioni senza guasti è
 
 $$P=\prod_k(1-\varepsilon_k)\approx e^{-(\varepsilon_1+\varepsilon_2+\cdots)}.$$
@@ -73,7 +73,7 @@ $$P(m)=\tfrac12+\parte{l}{A}\,(1-2r)^m,\qquad\parte{a}{r=0{,}0008},\quad\parte{b
 [l] $A$ : preparazione e lettura spostano la partenza, e lasciano intatto il ritmo della discesa
 :::
 
-::: legge Porte a caso, un numero solo
+::: legge Prova con porte casuali
 Qualunque [forma](unit:matrici-densita-e-canali-3) abbia il rumore, la media su porte estratte a caso lo rende uguale in tutte le direzioni. Il ritorno a $\ket0$ scende come $(1-2r)^m$, dove $r$ è l'errore medio per porta, uno meno la fedeltà media.
 :::
 
@@ -89,7 +89,7 @@ Qualunque [forma](unit:matrici-densita-e-canali-3) abbia il rumore, la media su 
 
 La tabella invecchierà in fretta. Il modo di leggerla resta: larghezza, errore, collegamenti, e i tempi, che qui mancano.
 
-::: metodo Sei domande a un annuncio
+::: metodo Criteri di lettura di un annuncio
 1. L'errore è una **media** o il valore della coppia migliore?
 2. È misurato con una porta alla volta o con tutte insieme?
 3. Quanto sbagliano preparazione e lettura?

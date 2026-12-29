@@ -49,7 +49,7 @@ The third is what a compiler writes in place of a loop that adds $1+2+\dots+n$. 
 
 ## The formalism {#formalismo}
 
-::: legge The most frequent transformations
+::: legge Compiler transformations
 - **Variables in registers.** The values used often stay in registers, and memory is touched when needed.
 - **Cheaper operations.** $31x$ becomes $32x-x$, a shift and a subtraction; the remainder by $8$ becomes `and` with $7$; division by a constant becomes a multiplication.
 - **Work out of the loop.** What gives the same value at every round is calculated once, before.

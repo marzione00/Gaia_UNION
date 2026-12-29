@@ -51,11 +51,11 @@ Move the last box down until the broken lines become parallel: what does the $F$
 
 **The comparisons after the analysis.** For two groups with $n$ data each the standard error of the difference uses the common variance: $\sqrt{\tfrac{2\,QM_d}n}$, with the degrees of all the groups. The $p$-values of the pairs are corrected, for example with Holm's rule.
 
-::: definizione Blocks
+::: definizione Block design
 In every block all the treatments appear, in an order drawn by lot. The model is $y_{ij}=\mu+\alpha_j+\beta_i+\varepsilon_{ij}$, with $\alpha_j$ the effect of the treatment and $\beta_i$ that of the block. The spread due to the blocks is removed from the rest.
 :::
 
-::: definizione Two factors
+::: definizione Two-factor model
 With $a$ levels of the first, $b$ of the second and $n$ data in each box, $y_{ijl}=\mu+\alpha_i+\beta_j+\gamma_{ij}+\varepsilon_{ijl}$. The **interaction** $\gamma_{ij}$ is what remains of a box after the sum of the two effects: $\bar y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y$. It has $(a-1)(b-1)$ degrees.
 :::
 

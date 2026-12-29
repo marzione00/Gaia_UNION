@@ -75,7 +75,7 @@ $$\parte{p}{z}=f(a,b)+\parte{x}{f_x}\,(x-a)+\parte{y}{f_y}\,(y-b)$$
 [z] $f(x,y)$ : the surface, which from close up merges with the plane
 :::
 
-::: legge How to recognise it
+::: legge Sufficient condition for differentiability
 If $f_x$ and $f_y$ exist near $(a,b)$ and are continuous there, $f$ is differentiable at $(a,b)$. A differentiable function is continuous, and $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ holds in every direction.
 :::
 

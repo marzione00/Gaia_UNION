@@ -67,7 +67,7 @@ $$\parte{m}{q_{t+1}}=\parte{l}{\delta}\big(\parte{m}{q_t},\parte{i}{x_t}\big)\qq
 [k] $t\to t+1$ : l'orologio trasforma il futuro calcolato nel nuovo presente
 :::
 
-::: legge Progettare in cinque passi
+::: legge Procedimento di progetto
 - Si elencano gli stati, chiedendosi che cosa il circuito deve **ricordare**.
 - Si scrive la tavola: stato, ingressi, stato successivo.
 - Si danno numeri in base due agli stati, con almeno $\lceil\log_2(\text{stati})\rceil$ memorie.

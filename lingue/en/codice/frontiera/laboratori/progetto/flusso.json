@@ -1,5 +1,4 @@
 {
- "Quanto passa in una rete": "How much gets through a network",
  "Cammini trovati": "Paths found",
  "!passa": "flow",
  "posto libero sul cammino": "free room on the path",
@@ -11,5 +10,6 @@
  "indietro": null,
  "scelto": null,
  "preso": null,
- "fatto": null
+ "fatto": null,
+ "Flusso massimo e taglio minimo": "Maximum flow and minimum cut"
 }

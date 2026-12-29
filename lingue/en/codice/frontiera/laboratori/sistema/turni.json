@@ -1,5 +1,4 @@
 {
- "Un processore, molti processi": "One processor, many processes",
  "Regola": "Rule",
  "chi arriva prima": "first come",
  "il più breve": "the shortest",
@@ -20,5 +19,6 @@
  "!lavoro": "work",
  "!attesa": "waiting",
  "!risposta": "response",
- "!totale": "total"
+ "!totale": "total",
+ "Pianificazione dei processi": "Process scheduling"
 }

@@ -1,5 +1,4 @@
 {
- "Senza staccare la matita": "Without lifting the pencil",
  "nodi con un numero dispari di archi": "nodes with an odd number of edges",
  "archi usati": "edges used",
  "{0} su {1}": "{0} of {1}",
@@ -13,5 +12,6 @@
  "qui": null,
  "attesa": null,
  "scelto": null,
- "preso": null
+ "preso": null,
+ "Cammino euleriano di un grafo": "Eulerian path of a graph"
 }

@@ -4,7 +4,7 @@ import { catena } from '../../software.js';
 import { casella, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Tutti insieme o uno per volta';
+export const titolo = 'Composizione di trasformazioni: ordini di esecuzione';
 export const predefiniti = {
     valori: [3, 8, 5, 12, 7, 10, 4, 9],
     stadi: [

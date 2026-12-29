@@ -98,7 +98,7 @@ Two details change everything. Subtracting one and halving lead to costs that ar
 
 ## The proof {#dimostrazione}
 
-::: legge The minimum number of moves
+::: legge Minimum number of moves
 The recursive method moves $n$ discs in $2^n-1$ moves, and no other method uses fewer.
 :::
 

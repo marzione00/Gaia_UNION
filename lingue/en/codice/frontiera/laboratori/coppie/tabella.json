@@ -1,5 +1,4 @@
 {
- "Coppie: una tabella di quattro ampiezze": "Pairs: a table of four amplitudes",
  "ampiezza di |{0}⟩, prima di normalizzare": "amplitude of |{0}⟩, before normalizing",
  "serve almeno un’ampiezza diversa da zero": "at least one amplitude must differ from zero",
  "Quattro zeri non sono uno stato.": "Four zeros are not a state.",
@@ -19,5 +18,6 @@
  "I due qubit sono intrecciati: nessuna coppia di stati separati produce questa tabella.": "The two qubits are entangled: no pair of separate states produces this table.",
  " meno": null,
  "!legame": "bond",
- "Legame massimo: la freccia di ogni qubit, preso da solo, si è ridotta a zero.": "Maximum bond: the arrow of each qubit, taken alone, has shrunk to zero."
+ "Legame massimo: la freccia di ogni qubit, preso da solo, si è ridotta a zero.": "Maximum bond: the arrow of each qubit, taken alone, has shrunk to zero.",
+ "Stato di due qubit: tabella delle ampiezze": "State of two qubits: table of the amplitudes"
 }

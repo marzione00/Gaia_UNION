@@ -109,7 +109,7 @@ Ogni chiamata riceve un proprio spazio di memoria, il **record di attivazione**,
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge La funzione calcola davvero il fattoriale
+::: legge Correttezza della funzione fattoriale
 Per ogni intero $n\ge 0$ la chiamata `fattoriale(n)` termina, restituisce $n!$ e apre in tutto $n+1$ chiamate.
 :::
 

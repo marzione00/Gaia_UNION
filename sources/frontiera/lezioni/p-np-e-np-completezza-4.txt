@@ -67,7 +67,7 @@ L'ultima riga merita una definizione.
 Un problema con un parametro $k$ è **trattabile a parametro fissato** se si risolve in tempo $f(k)\cdot n^c$, con $c$ indipendente da $k$. L'esplosione resta chiusa dentro $f(k)$.
 @ A problem with a parameter $k$ is **fixed-parameter tractable** if it is solved in time $f(k)\cdot n^c$, with $c$ independent of $k$. The explosion stays shut inside $f(k)$.
 :::
-::: legge Copertura con pochi nodi ¦ Cover with few nodes
+::: legge Copertura a parametro fissato ¦ Fixed-parameter vertex cover
 In un grafo con $m$ archi si decide se esiste una [copertura](unit:p-np-e-np-completezza-2) con al più $k$ nodi in un numero di passi proporzionale a $2^k\,m$.
 @ In a graph with $m$ edges we decide whether there is a [cover](unit:p-np-e-np-completezza-2) with at most $k$ nodes in a number of steps proportional to $2^k\,m$.
 :::
@@ -82,7 +82,7 @@ $$\text{⟦passi¦steps⟧}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{
 [m] $m$ : a ogni bivio si cerca un arco ancora scoperto
 @ at every fork we look for an edge still uncovered
 :::
-::: legge Troppe richieste ¦ Too many requests
+::: legge Numero medio di soluzioni ¦ Mean number of solutions
 In una formula a caso con $n$ variabili e $m$ clausole da tre letterali, il numero medio di soluzioni è $2^n\left(\tfrac78\right)^m$. Se $\tfrac mn>5{,}2$, al crescere di $n$ la probabilità che esista una soluzione tende a zero.
 @ In a random formula with $n$ variables and $m$ clauses of three literals, the mean number of solutions is $2^n\left(\tfrac78\right)^m$. If $\tfrac mn>5.2$, as $n$ grows the probability that a solution exists tends to zero.
 :::
@@ -92,10 +92,10 @@ Si possono colorare i numeri interi con due colori in modo che nessuna terna com
 :::
 
 # dimostrazione
-**Copertura con pochi nodi.** Se tutti gli archi sono coperti, la risposta è sì. Altrimenti si prende un arco scoperto $ab$: ogni copertura contiene $a$ oppure $b$. Se restano nodi da spendere, si prova con $a$ nella copertura e poi con $b$, ciascuna volta con un nodo in meno a disposizione; se sono finiti, il ramo fallisce. L'albero delle prove ha due rami per bivio e profondità al più $k$, quindi al più $2^{k+1}$ nodi, e in ciascuno si scorrono gli $m$ archi. $\square$
-@ **Cover with few nodes.** If all the edges are covered, the answer is yes. Otherwise take an uncovered edge $ab$: every cover contains $a$ or $b$. If there are nodes left to spend, we try with $a$ in the cover and then with $b$, each time with one node fewer available; if they have run out, the branch fails. The tree of trials has two branches per fork and depth at most $k$, hence at most $2^{k+1}$ nodes, and in each we run through the $m$ edges. $\square$
-**Troppe richieste.** Fissiamo una scelta dei valori. Una clausola a caso con tre variabili diverse è falsa soltanto se tutti e tre i segni sono sbagliati, con probabilità $\tfrac18$. Le $m$ clausole sono indipendenti, quindi la scelta le soddisfa tutte con probabilità $\left(\tfrac78\right)^m$. Le scelte sono $2^n$, e per la [linearità della media](unit:variabili-discrete-2) il numero medio di soluzioni è
-@ **Too many requests.** Fix a choice of the values. A random clause with three different variables is false only if all three signs are wrong, with probability $\tfrac18$. The $m$ clauses are independent, so the choice satisfies them all with probability $\left(\tfrac78\right)^m$. The choices are $2^n$, and by the [linearity of the mean](unit:variabili-discrete-2) the mean number of solutions is
+**Copertura a parametro fissato.** Se tutti gli archi sono coperti, la risposta è sì. Altrimenti si prende un arco scoperto $ab$: ogni copertura contiene $a$ oppure $b$. Se restano nodi da spendere, si prova con $a$ nella copertura e poi con $b$, ciascuna volta con un nodo in meno a disposizione; se sono finiti, il ramo fallisce. L'albero delle prove ha due rami per bivio e profondità al più $k$, quindi al più $2^{k+1}$ nodi, e in ciascuno si scorrono gli $m$ archi. $\square$
+@ **Fixed-parameter vertex cover.** If all the edges are covered, the answer is yes. Otherwise take an uncovered edge $ab$: every cover contains $a$ or $b$. If there are nodes left to spend, we try with $a$ in the cover and then with $b$, each time with one node fewer available; if they have run out, the branch fails. The tree of trials has two branches per fork and depth at most $k$, hence at most $2^{k+1}$ nodes, and in each we run through the $m$ edges. $\square$
+**Numero medio di soluzioni.** Fissiamo una scelta dei valori. Una clausola a caso con tre variabili diverse è falsa soltanto se tutti e tre i segni sono sbagliati, con probabilità $\tfrac18$. Le $m$ clausole sono indipendenti, quindi la scelta le soddisfa tutte con probabilità $\left(\tfrac78\right)^m$. Le scelte sono $2^n$, e per la [linearità della media](unit:variabili-discrete-2) il numero medio di soluzioni è
+@ **Mean number of solutions.** Fix a choice of the values. A random clause with three different variables is false only if all three signs are wrong, with probability $\tfrac18$. The $m$ clauses are independent, so the choice satisfies them all with probability $\left(\tfrac78\right)^m$. The choices are $2^n$, and by the [linearity of the mean](unit:variabili-discrete-2) the mean number of solutions is
 $$2^n\left(\tfrac78\right)^m=\left(2\left(\tfrac78\right)^{m/n}\right)^{n}.$$
 La probabilità che ce ne sia almeno una è al più questa media. La parentesi è minore di $1$ quando $\tfrac mn>\frac{\log2}{\log(8/7)}\approx5{,}19$, e allora la potenza tende a zero. $\square$
 @ The probability that there is at least one is at most this mean. The bracket is less than $1$ when $\tfrac mn>\frac{\log2}{\log(8/7)}\approx5.19$, and then the power tends to zero. $\square$

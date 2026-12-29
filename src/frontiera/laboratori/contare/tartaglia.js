@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Percorsi in un triangolo';
+export const titolo = 'Triangolo di Tartaglia: percorsi e resti';
 /** `modulo` 0 mostra i numeri; da 2 in su colora le caselle secondo il resto. */
 export const predefiniti = { righe: 9, n: 6, k: 2, modulo: 0 };
 

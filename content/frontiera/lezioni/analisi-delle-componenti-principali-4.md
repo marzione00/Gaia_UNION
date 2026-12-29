@@ -49,7 +49,7 @@ Aumenta il numero dei vicini un passo alla volta e cerca il filo che rovina la m
 
 **Dalle distanze alle posizioni.** Spesso si conoscono soltanto le distanze: fra città, fra profili genetici, fra opinioni. Si possono ricostruire le posizioni, a meno di spostare, girare o riflettere tutto.
 
-::: legge Dalle distanze ai prodotti scalari
+::: legge Distanze e prodotti scalari
 Sia $d_{ij}$ la distanza fra i punti $i$ e $j$, e i punti siano centrati. Allora
 
 $$b_{ij}=x_i\cdot x_j=-\tfrac12\Big(d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot\cdot}^2}\Big),$$

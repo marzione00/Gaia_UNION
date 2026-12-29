@@ -65,7 +65,7 @@ $$\parte{a}{\text{tree}}\;\le\;OPT\;\le\;\parte{g}{\text{tour}}\;\le\;\parte{d}{
 [g] $\text{tour}$ : we jump straight to the next city never seen: a shortcut is always shorter
 :::
 
-::: legge At most twice
+::: legge Factor-two approximation
 If the distances respect the **triangle inequality**, $d(a,c)\le d(a,b)+d(b,c)$, the tour obtained by visiting the tree of minimum cost depth-first and skipping the cities already seen is at most $2\,OPT$ long.
 :::
 

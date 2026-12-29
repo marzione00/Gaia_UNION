@@ -3,7 +3,7 @@ import { profondita, unisci } from '../../algoritmi.js';
 import { casella, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Chi sta con chi';
+export const titolo = 'Struttura unisci e trova: gruppi disgiunti';
 export const predefiniti = {
     nomi: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
     legami: ['AB', 'CD', 'AC', 'EF', 'GH', 'EG', 'AE'],

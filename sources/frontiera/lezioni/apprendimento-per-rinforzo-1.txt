@@ -89,7 +89,7 @@ Stima nuova uguale stima vecchia più un passo per la **sorpresa**. È la forma 
 @ **Whoever may surprise.** We choose the lever with the highest **plausible** value: mean plus a margin that shrinks with the pulls, $Q_a+\sqrt{\tfrac{2\ln t}{n_a}}$.
 - **A sorte secondo le credenze.** Per ogni leva si tiene una distribuzione dei valori possibili, con la regola di Bayes. Si estrae un valore da ciascuna e si tira la leva che ha estratto il più alto.
 @ **Drawn from the beliefs.** For each lever we keep a distribution of the possible values, with Bayes' rule. We draw a value from each and pull the lever that drew the highest.
-::: legge Quanto costa imparare ¦ What learning costs
+::: legge Crescita del rimpianto ¦ Growth of regret
 Con una quota fissa di mosse a caso il rimpianto cresce in proporzione al tempo. Le due strategie che guardano l'incertezza hanno un rimpianto che cresce come $\ln T$, e nessuna strategia sempre affidabile può fare molto meglio di così.
 @ With a fixed share of random moves regret grows in proportion to time. The two strategies that look at uncertainty have a regret that grows like $\ln T$, and no always reliable strategy can do much better than that.
 :::

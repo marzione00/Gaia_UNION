@@ -75,7 +75,7 @@ $$v_f=\max_{r,c}M^{(f)}_{r,c},\qquad \text{punteggi}=Wv+b.$$
 
 La rete del laboratorio ha tre strati, con $8$, $12$ e $20$ filtri $3\times3$, e poi questo massimo. In tutto $3346$ pesi, contro i $3730$ della rete densa.
 
-::: legge La struttura è un'ipotesi
+::: legge Convoluzione e simmetria per traslazioni
 Una trasformazione lineare che commuta con tutti gli spostamenti è un filtro. Scegliere i filtri significa dichiarare, prima di vedere i dati, che un oggetto resta lo stesso quando cambia posto.
 :::
 

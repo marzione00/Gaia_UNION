@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { casella } from '../comune.js';
 import { Spazio } from '../spazio.js';
 
-export const titolo = 'Un volume fatto di colonne';
+export const titolo = 'Integrale doppio: approssimazione con colonne';
 /** `sotto` e `sopra` chiudono la regione quando è diversa dal rettangolo. */
 export const predefiniti = {
     f: '4-x^2-y^2',

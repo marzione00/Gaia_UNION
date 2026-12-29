@@ -47,13 +47,13 @@ Touch every region and read the last line. How many of the borders drawn here ar
 
 ## The formalism {#formalismo}
 
-::: legge More time, more problems
+::: legge Time hierarchy
 There are problems decided in time $n^3$ and by no algorithm in time $n^2$. In general, a sufficiently larger time solves new problems. In particular
 
 $$P\subsetneq EXP.$$
 :::
 
-::: legge More memory, more problems
+::: legge Space hierarchy
 The same holds for space. In particular
 
 $$L\subsetneq PSPACE.$$
@@ -61,7 +61,7 @@ $$L\subsetneq PSPACE.$$
 
 For memory there is also a surprise: guessing helps little.
 
-::: legge Savitch
+::: legge Savitch's theorem
 What a machine able to [guess](unit:macchine-di-turing-2) decides with $s\ge\log n$ cells, an ordinary machine decides with a number of cells proportional to $s^2$. So with polynomial memory guessing is useless: $NPSPACE=PSPACE$.
 :::
 
@@ -100,7 +100,7 @@ One can try to use the diagonal. In $1975$ Theodore Baker, John Gill and Robert 
 
 $D$ takes exponential time, so its problem is in EXP. Suppose it is also in P: a program $M$ decides it in $n^k$ steps. Simulating it costs at most a polynomial, say $n^{c}$. Adding zeros to the code of $M$ we obtain an input $x$ long enough that $n^{c}<2^n$. On that input the simulation finishes, and $D$ answers the opposite of $M$. But $M$ was supposed to decide precisely the problem of $D$: contradiction. $\square$
 
-**Savitch.** The situations of a machine with $s$ cells are at most $2^{cs}$, and accepting means being able to go from the initial situation to one that accepts, in at most $2^{cs}$ steps. We define $\text{goes}(a,b,k)$: "from $a$ we reach $b$ in at most $2^k$ steps". For $k=0$ we look at the table. Otherwise we try all the half-way points $m$, one at a time, asking $\text{goes}(a,m,k-1)$ and then, reusing the memory, $\text{goes}(m,b,k-1)$. The depth is $cs$, and at every level we remember three situations, each about $s$ long: in all a number of cells proportional to $s^2$. $\square$
+**Teorema di Savitch.** The situations of a machine with $s$ cells are at most $2^{cs}$, and accepting means being able to go from the initial situation to one that accepts, in at most $2^{cs}$ steps. We define $\text{goes}(a,b,k)$: "from $a$ we reach $b$ in at most $2^k$ steps". For $k=0$ we look at the table. Otherwise we try all the half-way points $m$, one at a time, asking $\text{goes}(a,m,k-1)$ and then, reusing the memory, $\text{goes}(m,b,k-1)$. The depth is $cs$, and at every level we remember three situations, each about $s$ long: in all a number of cells proportional to $s^2$. $\square$
 
 ## Worked examples {#esempi}
 

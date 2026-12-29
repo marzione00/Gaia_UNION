@@ -1,5 +1,4 @@
 {
- "Agenti: quale leva tirare": "Agents: which lever to pull",
  "sempre la migliore finora": "always the best so far",
  "ogni tanto a caso": "at random now and then",
  "chi può sorprendere": "whoever may surprise",
@@ -25,5 +24,6 @@
  "quota uno": null,
  "spezzata {0} {1}": null,
  "tacca sinistra nome-{0}": null,
- "pallida": null
+ "pallida": null,
+ "Esplorazione e sfruttamento: scelta fra più leve": "Exploration and exploitation: choice among several levers"
 }

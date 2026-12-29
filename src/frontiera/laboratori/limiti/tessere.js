@@ -3,7 +3,7 @@ import { accosta, cercaTessere } from '../../teorica.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Sopra come sotto';
+export const titolo = 'Problema della corrispondenza di Post';
 export const predefiniti = {
     tessere: [
         ['b', 'ca'],

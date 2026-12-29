@@ -6,7 +6,7 @@ import { freccia, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Ricerca: una freccia che gira';
+export const titolo = 'Algoritmo di Grover: rotazione nel piano';
 export const predefiniti = { qubit: 6, buoni: 1, passi: 2 };
 const [CX, CY, R] = [128, 156, 108];
 

@@ -51,7 +51,7 @@ After $H$ the table is $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\1&0\end{pmatrix}$, a 
 
 We count the states from zero. If the first system has $m$ states and the second $n$, cell $(i,j)$ of the table occupies place $k=i\cdot n+j$ in the list. Conversely, $i$ and $j$ are the quotient and the remainder of the division of $k$ by $n$.
 
-::: legge Acting on the table
+::: legge Action on the table of coefficients
 Let $C$ be the $m\times n$ table of the list $\vect{c}$. The table of $(A\otimes B)\vect{c}$ is $A\,C\,B^{\mathsf T}$.
 :::
 

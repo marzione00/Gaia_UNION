@@ -84,7 +84,7 @@ La differenza sta tutta nel risultato di $\delta$: uno stato nel primo caso, un 
 
 La **costruzione dei sottoinsiemi** trasforma un automa non deterministico $N$ in uno deterministico $D$ che riconosce lo stesso linguaggio.
 
-::: metodo Rendere deterministico un automa
+::: metodo Costruzione dei sottoinsiemi
 1. Lo stato iniziale di $D$ è l'insieme degli stati raggiungibili da $q_0$ con sole frecce $\varepsilon$, compreso $q_0$.
 2. Dall'insieme $S$, leggendo $a$, si va nell'insieme di tutti gli stati raggiungibili da qualche elemento di $S$ con una freccia $a$, seguita da eventuali frecce $\varepsilon$.
 3. Si ripete per ogni insieme nuovo, finché non ne compaiono altri. L'insieme vuoto, se compare, è un pozzo.
@@ -93,7 +93,7 @@ La **costruzione dei sottoinsiemi** trasforma un automa non deterministico $N$ i
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Equivalenza
+::: legge Equivalenza fra automi
 Ogni automa finito non deterministico con $n$ stati è equivalente a un automa deterministico con al massimo $2^n$ stati.
 :::
 

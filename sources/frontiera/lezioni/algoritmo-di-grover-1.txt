@@ -29,8 +29,8 @@ L'analogia ha due limiti.
 @ The swing stops by itself because of friction. The amplitude, after the maximum, falls and then rises again, endlessly.
 
 # esperimento
-Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata.
-@ The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line.
+Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata. Il secondo tempo si chiama **inversione rispetto alla media**.
+@ The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line. The second time is called **inversion about the mean**.
 ::: previsione Troppi passi ¦ Too many steps
 Con sedici casi e una soluzione, dopo tre passi si legge la soluzione con probabilità $96\%$. Che cosa accade facendone altri tre?
 @ With sixteen cases and one solution, after three steps we read the solution with probability $96\%$. What happens if we do three more?
@@ -74,7 +74,7 @@ $$\begin{aligned}\parte{b}{a_s}&\;\to\;-a_s\;\to\;2\parte{m}{m}+a_s\\\parte{r}{a
 :::
 Finché la soluzione è piccola la media vale circa $\tfrac1{\sqrt N}$, e ogni passo aggiunge circa $\tfrac2{\sqrt N}$ alla sua ampiezza. Per portarla vicino a $1$ servono dunque un numero di passi dell'ordine di $\sqrt N$. Il conto esatto è nella [prossima lezione](unit:algoritmo-di-grover-2).
 @ As long as the solution is small the average is about $\tfrac1{\sqrt N}$, and each step adds about $\tfrac2{\sqrt N}$ to its amplitude. To bring it close to $1$ a number of steps of the order of $\sqrt N$ is thus needed. The exact calculation is in the [next lesson](unit:algoritmo-di-grover-2).
-::: legge L'algoritmo di Grover ¦ Grover's algorithm
+::: legge Algoritmo di Grover ¦ Grover's algorithm
 Una sola soluzione fra $N$ casi. Si parte da $H^{\otimes n}\ket{0\cdots0}$ e si ripetono circa $\tfrac\pi4\sqrt N$ passi, ciascuno formato dalla scatola e dal ribaltamento. La lettura dà la soluzione con probabilità almeno $1-\tfrac1N$.
 @ A single solution among $N$ cases. We start from $H^{\otimes n}\ket{0\cdots0}$ and repeat about $\tfrac\pi4\sqrt N$ steps, each made of the box and the flip. The reading gives the solution with probability at least $1-\tfrac1N$.
 :::

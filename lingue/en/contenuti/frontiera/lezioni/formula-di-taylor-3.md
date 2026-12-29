@@ -63,7 +63,7 @@ $$\parte{a}{x}\;\gg\;\parte{b}{x^2}\;\gg\;\parte{c}{x^3}\qquad(x\to0^+)$$
 [c] $x^3$ : at $0.1$ it is one thousandth: in the drawing it is already the axis
 :::
 
-::: legge The rules of the calculation
+::: legge Algebra of expansions
 If $f$ and $g$ have an expansion of order $n$, so do their sum and product: we operate on the polynomials and discard the powers beyond $x^n$. If $g(0)=0$, the expansion of $f(g(x))$ is obtained by putting that of $g$ inside that of $f$. The expansion of a given order is unique.
 :::
 

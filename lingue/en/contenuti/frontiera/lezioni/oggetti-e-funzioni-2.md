@@ -43,9 +43,9 @@ Predict who answers before each step. Then tick "Choice made before running" and
 
 ## The formalism {#formalismo}
 
-Several classes can offer the same **interface**, that is the same method names with the same promises. Whoever uses them writes `f.area()` and accepts any object that keeps it: the code is said to be **polymorphic**, capable of many forms. A class can **descend** from another: it inherits its methods, adds some, and can **override** those it wants different.
+Several classes can offer the same **interface**, that is the same method names with the same promises. Whoever uses them writes `f.area()` and accepts any object that keeps it: the code is said to be **polymorphic**, capable of many forms. A class can **descend** from another: it inherits its methods, adds some, and can **override** those it wants different. This link is called **inheritance**.
 
-::: definizione The search for a method
+::: definizione Method lookup
 When an object of class $C$ receives the call $m$, the first class that has $m$, climbing from $C$, answers:
 
 $$\text{who}(C,m)=\begin{cases}C&\text{if }C\text{ has }m\\[2pt]\text{who}(\text{parent of }C,\;m)&\text{otherwise}\end{cases}$$
@@ -64,7 +64,7 @@ $$\text{who}(\parte{o}{\text{Square}},\;\text{area})=\parte{t}{\text{Rectangle}}
 
 Inside a method, `self.area()` starts again from the bottom, while `super().area()` goes on from the class above the one in which it is written: it is for those who want to **add** something to the inherited version instead of replacing it.
 
-::: legge Being able to stand in for another
+::: legge Substitution principle
 A class $S$ can replace $T$ when every program that relies on the promises of $T$ stays correct with an object of $S$. For every method:
 
 $$\text{asks}_T\Rightarrow\text{asks}_S\qquad\qquad\text{guarantees}_S\Rightarrow\text{guarantees}_T$$

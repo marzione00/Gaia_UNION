@@ -51,7 +51,7 @@ Con le macchie, un vicino solo sbaglia il $16{,}9\%$ dei mille punti nuovi, quin
 
 Un caso ha misure $x$ e una classe $y$ fra $1,\dots,K$. Una regola di classificazione assegna a ogni $x$ una classe $f(x)$, e il suo rischio è la probabilità di sbagliare, $P(f(x)\ne y)$.
 
-::: legge La regola migliore possibile
+::: legge Ottimalità della regola di Bayes
 Se si conoscessero le probabilità $p_c(x)=P(y=c\mid x)$, la regola che in ogni punto sceglie la classe più probabile avrebbe il rischio più piccolo di tutte: $R^*=1-E\big[\max_c\,p_c(x)\big]$. Si chiama regola di **Bayes**.
 :::
 
@@ -72,7 +72,7 @@ $$\hat p_c(x)=\parte{q}{\frac1k\sum_{i\in N_k(x)}}\parte{u}{[y_i=c]},\qquad \hat
 
 La manopola è $k$. Pochi vicini: molta varianza, confine frastagliato. Molti vicini: molta distorsione, confine liscio e in parte cancellato. Con due classi conviene un $k$ dispari, che evita i pareggi.
 
-::: legge Un vicino solo vale già mezza verità
+::: legge Rischio del vicino più prossimo
 Quando gli esempi diventano infiniti, il rischio della regola con un vicino solo tende a un valore $R_1$ con $R^*\le R_1\le 2R^*(1-R^*)$ nel caso di due classi.
 :::
 

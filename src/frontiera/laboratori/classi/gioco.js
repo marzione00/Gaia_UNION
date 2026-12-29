@@ -5,7 +5,7 @@ import { gioco } from '../../teorica.js';
 import { el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Chi vince, con poca memoria';
+export const titolo = 'Formule con quantificatori: valutazione in poca memoria';
 export const predefiniti = {
     formula: '(x | y) & (!x | z) & (y | !z)',
     ordine: [

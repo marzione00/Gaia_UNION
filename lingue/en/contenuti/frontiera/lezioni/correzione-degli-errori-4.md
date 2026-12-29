@@ -69,7 +69,7 @@ $$\parte{l}{s_k}=\Bigl(\parte{x}{\textstyle\sum_{q\in k}e_q}\Bigr)\bmod2\qquad\p
 
 **The decoder.** The lit lights are paired two by two, or with the edge, so that the total number of steps is smallest. It is a problem on [graphs](unit:grafi-e-alberi-2), and Jack Edmonds found an efficient solution to it in $1965$. The program must answer quickly: on a superconducting machine a round of answers arrives every millionth of a second.
 
-::: legge Below the threshold growing pays
+::: legge Scaling law below the threshold
 If $p$ is the error of the qubits and $p_s$ the threshold, the error of the data is about
 
 $$\varepsilon_d\simeq A\Bigl(\frac p{p_s}\Bigr)^{(d+1)/2},\qquad\Lambda=\frac{\varepsilon_d}{\varepsilon_{d+2}}\simeq\frac{p_s}p.$$
@@ -81,7 +81,7 @@ The exponent is the minimum number of errors that deceive the code. Below the th
 
 **The true threshold.** The $10\%$ of the laboratory holds when the questions always tell the truth. With imperfect gates and measurements the answers err, the rounds are repeated, and the pairings are made in space and time. The threshold falls to around $1\%$, and for a useful $\Lambda$ operations well below it are needed.
 
-::: metodo What a reliable qubit costs
+::: metodo Estimate of the physical qubits
 1. Take a measured value, $\varepsilon$ at distance $d_0$, and its $\Lambda$.
 2. Divide by $\Lambda$ until you fall below the wanted error. Each division costs two units of distance.
 3. The physical qubits are $2d^2-1$. Multiply by the logical qubits of the computation.

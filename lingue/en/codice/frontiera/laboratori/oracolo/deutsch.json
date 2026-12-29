@@ -1,5 +1,4 @@
 {
- "Oracolo: due risposte, una domanda": "Oracle: two answers, one question",
  "Tempi": "Times",
  "domande alla scatola": "questions to the box",
  "probabilità di leggere 1 sul qubit 1": "probability of reading 1 on qubit 1",
@@ -15,5 +14,6 @@
  "tacca cifre-q": null,
  "dopo": null,
  "ritocco": null,
- "qui": null
+ "qui": null,
+ "Algoritmo di Deutsch": "Deutsch’s algorithm"
 }

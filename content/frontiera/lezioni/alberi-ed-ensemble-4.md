@@ -71,7 +71,7 @@ Nel disegno i dati valgono $1$, $2$, $6$, $7$ e la quota è $\tfrac12$: la previ
 
 Il rumore dei dati è $0{,}25^2=0{,}0625$: nessun modello scenderebbe sotto quel pavimento.
 
-::: legge Una discesa nello spazio delle funzioni
+::: legge Discesa del gradiente nello spazio delle funzioni
 Per una perdita $L(y,F)$ si adatta ogni albero a $-\tfrac{\partial L}{\partial F}$, calcolata su ogni dato. Con i minimi quadrati è il residuo. Con la sorpresa della logistica è $y-p$.
 :::
 

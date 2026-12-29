@@ -60,7 +60,7 @@ In un grafo $G$ con $n$ nodi:
 @ a **clique** is a group of nodes all connected to one another.
 I tre problemi chiedono: ce n'è uno con almeno $k$ nodi (al più $k$, per la copertura)?
 @ The three problems ask: is there one with at least $k$ nodes (at most $k$, for the cover)?
-::: legge Tre facce ¦ Three faces
+::: legge Equivalenza di tre problemi sui grafi ¦ Equivalence of three graph problems
 Sono equivalenti, per un gruppo $S$ di nodi: $S$ è indipendente in $G$; i nodi fuori da $S$ sono una copertura di $G$; $S$ è una cricca nel grafo rovesciato $\overline G$, che ha un arco proprio dove $G$ non ne ha.
 @ For a group $S$ of nodes these are equivalent: $S$ is independent in $G$; the nodes outside $S$ are a cover of $G$; $S$ is a clique in the reversed graph $\overline G$, which has an edge exactly where $G$ has none.
 :::
@@ -83,7 +83,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{⟦NP-completi¦NP-co
 [c] $\text{⟦NP-completi¦NP-complete⟧}$ : i più difficili di NP: ogni altro problema $A$ vi si riduce
 @ the hardest of NP: every other problem $A$ reduces to them
 :::
-::: legge Uno per tutti ¦ One for all
+::: legge Conseguenze della completezza ¦ Consequences of completeness
 - Se $A\le_pB$ e $B\in P$, allora $A\in P$.
 @ If $A\le_pB$ and $B\in P$, then $A\in P$.
 - Se un problema NP-completo sta in $P$, allora $P=NP$.
@@ -99,8 +99,8 @@ Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con 
 :::
 
 # dimostrazione
-**Tre facce.** $S$ è indipendente quando nessun arco ha entrambi gli estremi in $S$, cioè quando ogni arco ha almeno un estremo fuori da $S$: è la definizione di copertura per i nodi fuori. Inoltre «fra $a$ e $b$ manca un arco in $G$» vuol dire «c'è un arco in $\overline G$»: $S$ è indipendente in $G$ quando ogni sua coppia è collegata in $\overline G$. $\square$
-@ **Three faces.** $S$ is independent when no edge has both ends in $S$, that is when every edge has at least one end outside $S$: it is the definition of cover for the nodes outside. Moreover "between $a$ and $b$ an edge is missing in $G$" means "there is an edge in $\overline G$": $S$ is independent in $G$ when every pair of it is connected in $\overline G$. $\square$
+**Equivalenza di tre problemi sui grafi.** $S$ è indipendente quando nessun arco ha entrambi gli estremi in $S$, cioè quando ogni arco ha almeno un estremo fuori da $S$: è la definizione di copertura per i nodi fuori. Inoltre «fra $a$ e $b$ manca un arco in $G$» vuol dire «c'è un arco in $\overline G$»: $S$ è indipendente in $G$ quando ogni sua coppia è collegata in $\overline G$. $\square$
+@ **Equivalence of three graph problems.** $S$ is independent when no edge has both ends in $S$, that is when every edge has at least one end outside $S$: it is the definition of cover for the nodes outside. Moreover "between $a$ and $b$ an edge is missing in $G$" means "there is an edge in $\overline G$": $S$ is independent in $G$ when every pair of it is connected in $\overline G$. $\square$
 **Uno per tutti, prima riga.** Sia $f$ la riduzione, calcolata in tempo $p(n)$, e $D$ l'algoritmo per $B$, che impiega $q(m)$ passi su ingressi lunghi $m$. Il testo di $f(x)$ è lungo al più $p(n)$, perché in $p(n)$ passi non se ne scrive di più. Il programma «calcola $f(x)$, poi usa $D$» impiega al più $p(n)+q(p(n))$ passi: un polinomio. $\square$
 @ **One for all, first line.** Let $f$ be the reduction, computed in time $p(n)$, and $D$ the algorithm for $B$, which takes $q(m)$ steps on inputs $m$ long. The text of $f(x)$ is at most $p(n)$ long, because in $p(n)$ steps no more can be written. The program "compute $f(x)$, then use $D$" takes at most $p(n)+q(p(n))$ steps: a polynomial. $\square$
 **Seconda riga.** Se $B$ è NP-completo e sta in P, ogni $A\in NP$ ha $A\le_pB$, quindi $A\in P$ per la prima riga. $\square$

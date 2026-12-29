@@ -1,5 +1,4 @@
 {
- "Percorrere una curva": "Travelling along a curve",
  "parametro t": "parameter t",
  "!posizione": "position",
  "velocità": "velocity",
@@ -14,5 +13,6 @@
  "infinito": "infinite",
  "\\mathbf r(t)=\\left({0}\\right)": null,
  "!assente": "none",
- "Qui la velocità è zero: il punto è fermo per un istante, e la strada può avere una punta.": "Here the velocity is zero: the point is at rest for an instant, and the road may have a cusp."
+ "Qui la velocità è zero: il punto è fermo per un istante, e la strada può avere una punta.": "Here the velocity is zero: the point is at rest for an instant, and the road may have a cusp.",
+ "Curve parametriche: velocità e curvatura": "Parametric curves: velocity and curvature"
 }

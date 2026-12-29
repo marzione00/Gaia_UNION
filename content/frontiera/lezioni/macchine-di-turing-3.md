@@ -47,7 +47,7 @@ Hai appena usato una macchina universale: il laboratorio è un programma solo, e
 
 **Codificare.** Una macchina è una tabella finita. Si numerano stati e simboli, e ogni riga $\delta(q_i,a_j)=(q_k,a_l,m)$ diventa una parola su un alfabeto fissato una volta per tutte. Mettendo le righe in fila si ottiene la **codifica** $\langle M\rangle$. Con $\langle M,w\rangle$ si indica la coppia formata dalla codifica di $M$ e da un ingresso $w$.
 
-::: legge La macchina universale
+::: legge Macchina universale
 Esiste una macchina $U$ che, ricevuta $\langle M,w\rangle$, si comporta come $M$ su $w$: accetta se $M$ accetta, rifiuta se $M$ rifiuta, lavora per sempre se $M$ lavora per sempre.
 :::
 
@@ -63,7 +63,7 @@ $$U\bigl(\langle\parte{m}{M},\parte{w}{w}\rangle\bigr)=\parte{m}{M}(\parte{w}{w}
 
 Il linguaggio $A=\{\langle M,w\rangle: M\text{ accetta }w\}$ è quindi [riconoscibile](unit:macchine-di-turing-2): lo riconosce $U$. Se sia decidibile è un'altra storia, che comincia nella [prossima stazione](unit:indecidibilita-e-riduzioni-1).
 
-::: definizione La tesi di Church e Turing
+::: definizione Tesi di Church e Turing
 Tutto ciò che si può calcolare seguendo un procedimento preciso, passo dopo passo, si può calcolare con una macchina di Turing.
 :::
 

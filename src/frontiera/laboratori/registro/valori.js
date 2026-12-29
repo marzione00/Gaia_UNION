@@ -6,7 +6,7 @@ import { tuttiIValori } from '../../quantistica.js';
 import { pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Registro: tutti i valori, una risposta';
+export const titolo = 'Parallelismo quantistico: calcolo e misura';
 export const predefiniti = { valori: [0, 1, 1, 0, 1, 0, 0, 1], seme: 1 };
 const LARGA = 48,
     [X0, Y0] = [46, 62];

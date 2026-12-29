@@ -81,7 +81,7 @@ Le radici possono essere complesse, $x=r(\cos\theta\pm i\sin\theta)$. La soluzio
 @ The roots may be complex, $x=r(\cos\theta\pm i\sin\theta)$. The real solution is then $a_n=r^n(A\cos n\theta+B\sin n\theta)$: it oscillates, and grows or dies down according to $r$. Those who have studied the damped oscillator find here the same three situations, with time advancing in jumps.
 Spesso c'è anche un termine fisso. La ricorrenza $a_n=q\,a_{n-1}+c$, con $q\neq1$, ha una soluzione costante, il **punto fisso** $a^*=\tfrac c{1-q}$. Lo scarto da esso si comporta in modo semplicissimo.
 @ Often there is a constant term too. The recurrence $a_n=q\,a_{n-1}+c$, with $q\neq1$, has a constant solution, the **fixed point** $a^*=\tfrac c{1-q}$. The deviation from it behaves in an extremely simple way.
-::: legge Primo ordine con termine fisso ¦ First order with a constant term
+::: legge Ricorrenza del primo ordine ¦ First-order recurrence
 $a_n=a^*+(a_0-a^*)\,q^n$, con $a^*=\dfrac c{1-q}$. Se $|q|<1$ la successione tende ad $a^*$, qualunque sia l'inizio.
 @ $a_n=a^*+(a_0-a^*)\,q^n$, with $a^*=\dfrac c{1-q}$. If $|q|<1$ the sequence tends to $a^*$, whatever the start.
 :::

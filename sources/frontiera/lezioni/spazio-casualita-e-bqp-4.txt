@@ -65,11 +65,11 @@ $$\text{⟦ampiezza di¦amplitude of⟧ }0=\frac{\parte{p}{6}-\parte{m}{2}}{4}=1
 [m] $2,\;4$ : i cammini di peso negativo, frecce in giù
 @ the paths of negative weight, arrows down
 :::
-::: definizione BQP ¦ BQP
+::: definizione Classe BQP ¦ Class BQP
 La classe dei problemi che un circuito quantistico con un numero **polinomiale** di porte, scelte da un elenco fisso, risolve sbagliando su ogni ingresso con probabilità al più $\tfrac13$. Il circuito deve essere descritto da un algoritmo ordinario veloce.
 @ The class of the problems that a quantum circuit with a **polynomial** number of gates, chosen from a fixed list, solves being wrong on every input with probability at most $\tfrac13$. The circuit must be described by a fast ordinary algorithm.
 :::
-::: legge Il posto di BQP ¦ The place of BQP
+::: legge Inclusioni di BQP ¦ Inclusions of BQP
 $$P\subseteq BPP\subseteq BQP\subseteq PSPACE.$$
 :::
 L'ultima inclusione ha una conseguenza importante: ciò che è [indecidibile](unit:indecidibilita-e-riduzioni-2) resta indecidibile. Un calcolatore quantistico si simula con uno ordinario, con poca memoria e moltissimo tempo.

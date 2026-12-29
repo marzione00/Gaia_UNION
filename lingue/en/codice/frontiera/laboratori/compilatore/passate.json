@@ -1,5 +1,4 @@
 {
- "Migliorare senza cambiare il risultato": "Improving without changing the result",
  "ora = 60 * 60": null,
  "a = x * ora": null,
  "b = ora * x": null,
@@ -28,5 +27,6 @@
  "!adesso": "now",
  "!all’inizio": "at the start",
  "!righe": "lines",
- "!operazioni": "operations"
+ "!operazioni": "operations",
+ "Ottimizzazione del codice: passate successive": "Code optimisation: successive passes"
 }

@@ -1,5 +1,4 @@
 {
- "Il tipo si scopre da solo": "The type finds itself",
  "Equazioni risolte": "Equations solved",
  "Termine": "Term",
  "lab-righe stretta tabella-tipi": null,
@@ -17,5 +16,6 @@
  "qui": null,
  "!parte": "part",
  "!tipo": "type",
- "!nessuna": "none"
+ "!nessuna": "none",
+ "Inferenza dei tipi": "Type inference"
 }

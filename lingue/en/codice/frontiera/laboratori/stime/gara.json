@@ -1,5 +1,4 @@
 {
- "Stime: una gara fra stimatori": "Estimates: a contest of estimators",
  "il più grande": "the largest",
  "il doppio della media, meno uno": "twice the mean, minus one",
  "il più grande, allargato": "the largest, stretched",
@@ -17,5 +16,6 @@
  "Con {0} dati sbaglia meno, nel complesso, {1}: errore tipico {2}. La linea tratteggiata è il valore vero, il triangolo la media delle stime.": "With {0} data the smallest overall error belongs to {1}: typical error {2}. The dashed line is the true value, the triangle the mean of the estimates.",
  "!stimatore": "estimator",
  "!distorsione": "bias",
- "!deviazione": "standard deviation"
+ "!deviazione": "standard deviation",
+ "Confronto fra stimatori: distorsione e varianza": "Comparison of estimators: bias and variance"
 }

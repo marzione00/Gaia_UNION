@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 import { aDieci, durata } from '../periodo/misure.js';
 
-export const titolo = 'Ricerca: quando conviene';
+export const titolo = 'Ricerca quantistica e ordinaria: tempi a confronto';
 export const predefiniti = { classiche: 9, quantistiche: 4 };
 
 export function apri(q) {

@@ -1,5 +1,4 @@
 {
- "Più impegni possibile": "As many engagements as possible",
  "chi finisce prima": "the one that ends first",
  "chi comincia prima": "the one that starts first",
  "chi dura meno": "the shortest one",
@@ -16,5 +15,6 @@
  "preso": null,
  "scartato": null,
  "ora": null,
- "contro": null
+ "contro": null,
+ "Selezione di intervalli: regole golose": "Interval selection: greedy rules"
 }

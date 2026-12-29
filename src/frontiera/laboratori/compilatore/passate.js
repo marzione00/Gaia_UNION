@@ -5,7 +5,7 @@ import { eseguiTratto, finoInFondo, operazioni, passata, scriviRiga, treIndirizz
 import { el, pulsante } from '../comune.js';
 import { scritto } from './scritto.js';
 
-export const titolo = 'Migliorare senza cambiare il risultato';
+export const titolo = 'Ottimizzazione del codice: passate successive';
 export const predefiniti = {
     codice: ['ora = 60 * 60', 'a = x * ora', 'b = ora * x', 'c = b * 2 + 0', 'prova = a - b', 'y = a + c'],
     valori: { x: 3 },

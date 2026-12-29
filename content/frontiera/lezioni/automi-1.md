@@ -112,7 +112,7 @@ La parola $10010$ vale $18$ in base dieci. Segui i resti a ogni passo, poi prova
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Lo stato è il resto
+::: legge Correttezza dell’automa dei resti
 Dopo aver letto una parola binaria, l'automa a tre stati si trova nello stato $r$ se e solo se il numero letto ha resto $r$ nella divisione per $3$.
 :::
 

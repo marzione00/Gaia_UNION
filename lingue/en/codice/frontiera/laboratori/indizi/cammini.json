@@ -1,5 +1,4 @@
 {
- "Indizi e credenze: chi sa qualcosa di chi": "Clues and beliefs: who knows something about whom",
  "Nodi conosciuti": "Known nodes",
  "Da": "From",
  "conosco: {0}": "I know: {0}",
@@ -14,5 +13,6 @@
  "!aperto": "open",
  "!nulla": "nothing",
  "!capo": null,
- "!conosciuto": null
+ "!conosciuto": null,
+ "Cammini aperti e chiusi fra due nodi": "Open and closed paths between two nodes"
 }

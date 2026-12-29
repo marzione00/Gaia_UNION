@@ -55,7 +55,7 @@ Un indirizzo **IPv4** è un numero di $32$ bit, scritto come quattro numeri da $
 
 Due prefissi sono annidati oppure disgiunti: una sovrapposizione a metà è impossibile. Le righe che contengono un certo indirizzo formano quindi una catena, dalla più larga alla più stretta.
 
-::: legge Vince il prefisso più lungo
+::: legge Regola del prefisso più lungo
 Fra le righe della tabella che contengono l'indirizzo di destinazione si sceglie quella con $L$ più grande.
 :::
 
@@ -75,7 +75,7 @@ La regola rende le tabelle **corte**: cento reti che stanno dalla stessa parte s
 
 **Chi riempie le tabelle.** Dentro un'organizzazione i router si scambiano informazioni e ne ricavano i cammini più corti. In un metodo ogni router racconta a tutti lo stato delle **proprie** linee; ciascuno ricostruisce la mappa intera e applica l'algoritmo di Dijkstra, visto in [Cammini minimi, reti, PageRank](unit:grafi-e-alberi-4). In un altro ognuno dice ai **vicini** quanto dista da ogni meta, e nessuno possiede la mappa.
 
-::: legge La distanza raccontata dai vicini
+::: legge Algoritmo del vettore delle distanze
 Sia $c(x,v)$ il costo della linea fra $x$ e il vicino $v$, e $D_v(y)$ la distanza da $v$ a $y$ che $v$ dichiara. Il router $x$ aggiorna $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ e annota il vicino che dà il minimo. Con linee stabili le distanze diventano corrette in un numero finito di scambi.
 :::
 

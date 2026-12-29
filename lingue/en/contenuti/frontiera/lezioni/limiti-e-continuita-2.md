@@ -66,7 +66,7 @@ $$0<|x-\parte{c}{c}|<\parte{d}{\delta}\;\;\Longrightarrow\;\;|f(x)-\parte{l}{L}|
 
 For continuity at $c$ we set $L=f(c)$ and the point may come back in: for every $\varepsilon$ there is $\delta$ such that $|x-c|<\delta$ implies $|f(x)-f(c)|<\varepsilon$.
 
-::: legge The bridge to sequences
+::: legge Sequential characterisation
 $\lim_{x\to c}f(x)=L$ if and only if $f(x_n)\to L$ for **every** sequence $x_n\to c$ with $x_n\neq c$.
 :::
 

@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, fila, finestraDi, impila, pallino, scriviP } from '../punti.js';
 
-export const titolo = 'Verifica: rimescolare le etichette';
+export const titolo = 'Test di permutazione: differenza fra due gruppi';
 export const predefiniti = {
     gruppi: [
         [12, 15, 17, 18, 21],

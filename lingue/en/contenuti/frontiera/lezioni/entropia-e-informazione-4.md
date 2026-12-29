@@ -49,7 +49,7 @@ We start from $1.280$ bits and can go down to $1.157$, the true entropy: below t
 
 ## The formalism {#formalismo}
 
-::: definizione Three uses of the same bits
+::: definizione Secrecy, perplexity, capacity
 - **Secret.** A uniform choice among $N$ possibilities, repeated $n$ times, has $n\log_2N$ bits, and is found on average after half of the $N^n$ attempts.
 - **Model.** On $m$ examples, where the model assigns probability $q_k$ to the right answer, the loss is $\dfrac1m\sum_k\log_2\dfrac1{q_k}$.
 - **Channel.** The **capacity** is the maximum of $I(X;Y)$ as the distribution of $X$ varies: how many useful bits each use carries at most.

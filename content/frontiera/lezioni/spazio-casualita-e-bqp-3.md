@@ -47,13 +47,13 @@ Tocca ogni regione e leggi l'ultima riga. Quanti dei confini disegnati qui sono 
 
 ## Il formalismo {#formalismo}
 
-::: legge Più tempo, più problemi
+::: legge Gerarchia in tempo
 Esistono problemi che si decidono in tempo $n^3$ e per nessun algoritmo in tempo $n^2$. In generale, un tempo abbastanza più grande risolve problemi nuovi. In particolare
 
 $$P\subsetneq EXP.$$
 :::
 
-::: legge Più memoria, più problemi
+::: legge Gerarchia in spazio
 Lo stesso vale per lo spazio. In particolare
 
 $$L\subsetneq PSPACE.$$
@@ -61,7 +61,7 @@ $$L\subsetneq PSPACE.$$
 
 Per la memoria c'è anche una sorpresa: indovinare aiuta poco.
 
-::: legge Savitch
+::: legge Teorema di Savitch
 Ciò che una macchina capace di [indovinare](unit:macchine-di-turing-2) decide con $s\ge\log n$ caselle, una macchina ordinaria lo decide con un numero di caselle proporzionale a $s^2$. Quindi con memoria polinomiale indovinare è inutile: $NPSPACE=PSPACE$.
 :::
 
@@ -100,7 +100,7 @@ Si può provare a usare la diagonale. Nel $1975$ Theodore Baker, John Gill e Rob
 
 $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo che stia anche in P: un programma $M$ lo decide in $n^k$ passi. Simularlo costa al più un polinomio, diciamo $n^{c}$. Aggiungendo zeri al codice di $M$ si ottiene un ingresso $x$ abbastanza lungo perché $n^{c}<2^n$. Su quell'ingresso la simulazione finisce, e $D$ risponde l'opposto di $M$. Ma $M$ doveva decidere proprio il problema di $D$: contraddizione. $\square$
 
-**Savitch.** Le situazioni di una macchina con $s$ caselle sono al più $2^{cs}$, e accettare vuol dire poter andare dalla situazione iniziale a una che accetta, in al più $2^{cs}$ passi. Definiamo $\text{va}(a,b,k)$: «da $a$ si arriva a $b$ in al più $2^k$ passi». Per $k=0$ si guarda la tabella. Altrimenti si provano tutti i punti di mezzo $m$, uno alla volta, chiedendo $\text{va}(a,m,k-1)$ e poi, riusando la memoria, $\text{va}(m,b,k-1)$. La profondità è $cs$, e a ogni livello si ricordano tre situazioni, ciascuna lunga circa $s$: in tutto un numero di caselle proporzionale a $s^2$. $\square$
+**Teorema di Savitch.** Le situazioni di una macchina con $s$ caselle sono al più $2^{cs}$, e accettare vuol dire poter andare dalla situazione iniziale a una che accetta, in al più $2^{cs}$ passi. Definiamo $\text{va}(a,b,k)$: «da $a$ si arriva a $b$ in al più $2^k$ passi». Per $k=0$ si guarda la tabella. Altrimenti si provano tutti i punti di mezzo $m$, uno alla volta, chiedendo $\text{va}(a,m,k-1)$ e poi, riusando la memoria, $\text{va}(m,b,k-1)$. La profondità è $cs$, e a ogni livello si ricordano tre situazioni, ciascuna lunga circa $s$: in tutto un numero di caselle proporzionale a $s^2$. $\square$
 
 ## Esempi svolti {#esempi}
 

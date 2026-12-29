@@ -6,7 +6,7 @@ import { el, pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
 
-export const titolo = 'Esecuzioni: un programma che scrive un circuito';
+export const titolo = 'Costruzione di un circuito con un programma';
 export const predefiniti = {
     codice: ['qc = QuantumCircuit(2)', 'qc.h(1)', 'qc.cx(1, 0)', 'qc.measure_all()'],
     colpi: 1000

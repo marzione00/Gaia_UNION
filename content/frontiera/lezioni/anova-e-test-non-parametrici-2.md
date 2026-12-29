@@ -55,7 +55,7 @@ Con due gruppi il numeratore è un solo scarto al quadrato, e gli scarti vicini 
 
 Per le trenta piante della lezione precedente: $3{,}77$ con $2$ gradi, $10{,}49$ con $27$, $14{,}26$ con $29$.
 
-::: definizione La legge F
+::: definizione Legge F
 Se $U$ e $V$ sono chi quadro indipendenti con $a$ e $b$ gradi, $\dfrac{U/a}{V/b}$ segue la legge **$F$ con $a$ e $b$ gradi**. Ha media $\tfrac b{b-2}$, vicina a uno. Per dati normali con uguale varianza e medie vere uguali, il rapporto della tavola segue la legge $F$ con $k-1$ e $N-k$ gradi.
 :::
 

@@ -76,7 +76,7 @@ $$\mathrm{QFT}\ket3=\tfrac14\bigl(\ket0+\parte{d}{e^{2\pi i\cdot\frac12}}\ket1\b
 [d] $\tfrac12$ : qubit $3$: $\tfrac32$ turns, that is half a turn; only the last bit is left, $0.1_2$
 :::
 
-::: legge The product form
+::: legge Product form
 For every $x$ the state $\mathrm{QFT}\ket x$ is a product of $n$ qubits. Qubit $k$ is in
 
 $$\frac{\ket0+e^{2\pi i\,x\,2^k/2^n}\ket1}{\sqrt2}.$$
@@ -94,7 +94,7 @@ Applying the transform twice gives $\ket x\to\ket{-x}$, where $-x$ is $N-x$ and 
 
 **The columns are perpendicular.** The inner product of columns $x$ and $z$ is $\tfrac1N\sum_y\omega^{(z-x)y}$. They are $N$ hands, each advanced by $\tfrac{z-x}N$ with respect to the previous one. If $z=x$ they are all $1$ and the average is $1$. If $z\neq x$ the advance is a fraction of a turn, and after $N$ steps $z-x$ whole turns have been made: the [geometric sum](unit:trasformata-di-fourier-quantistica-1) is zero. $\square$
 
-**The product form.** We write $y=\sum_ky_k2^k$, with $y_k$ equal to $0$ or $1$. The phase of a term splits:
+**Product form.** We write $y=\sum_ky_k2^k$, with $y_k$ equal to $0$ or $1$. The phase of a term splits:
 
 $$e^{2\pi i\,xy/2^n}=\prod_{k=0}^{n-1}e^{2\pi i\,x\,y_k2^k/2^n}.$$
 

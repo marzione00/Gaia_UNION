@@ -1,4 +1,4 @@
-/** Laboratorio «Funzioni da vicino» (3.7.0): la stessa curva guardata con sei strumenti. Il limite con le due fasce, la
+/** Laboratorio «Funzioni di una variabile» (3.7.0): la stessa curva guardata con sei strumenti. Il limite con le due fasce, la
  * secante che diventa tangente, lo studio con la derivata, i polinomi di Taylor, le strisce di un'area, l'area senza fine.
  * Ogni strumento è un modulo di src/frontiera/laboratori/funzioni/, con la forma descritta in quadro.js. */
 import { funzione, inTeX, leggi } from '../analisi.js';

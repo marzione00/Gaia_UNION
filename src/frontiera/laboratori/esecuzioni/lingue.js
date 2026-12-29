@@ -4,7 +4,7 @@ import { qasm, qsharp } from '../../quantistica.js';
 import { el, scelta } from '../comune.js';
 import { altezzaSchema, nomeDi, schema } from '../registro/schema.js';
 
-export const titolo = 'Esecuzioni: un circuito, tre linguaggi';
+export const titolo = 'Circuito tradotto in Qiskit, Q# e OpenQASM';
 export const predefiniti = { qubit: 2, porte: 'H 1; CNOT 1 0; Sdg 0; CP(pi/4) 1 0', lingua: 'qiskit', passo: 1 };
 /** Come si scrive il programma, e a quale riga comincia la prima porta. */
 const LINGUE = {

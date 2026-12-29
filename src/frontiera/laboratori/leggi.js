@@ -40,7 +40,7 @@ export function crea(
     radice,
     { legge, intervallo, cumulata = false, scelte = legge ? [legge] : Object.keys(NOMI), ...dati } = {}
 ) {
-    const L = cornice(radice, 'Leggi di probabilità: valori, pesi, equilibrio', 'lab-leggi');
+    const L = cornice(radice, 'Leggi di probabilità: parametri, intervalli, valore atteso', 'lab-leggi');
     let nome = legge || scelte[0],
         q = { ...LEGGI[nome].parametri, ...dati },
         somma = cumulata,

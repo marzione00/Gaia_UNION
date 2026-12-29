@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { assi, percento, quote } from '../punti.js';
 import { disegnaMondo } from './valori.js';
 
-export const titolo = 'Agenti: imparare lungo un precipizio';
+export const titolo = 'Q-learning e SARSA lungo un precipizio';
 export const predefiniti = { regola: 'migliore', alfa: 0.2, epsilon: 0.1, seme: 1, partite: 0 };
 export const PRECIPIZIO = () =>
     mondo(['............', '............', '............', 'P----------+'], {

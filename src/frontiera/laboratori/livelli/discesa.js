@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { PER_POTENZE } from '../comune.js';
 import { mappa, pianoUguale } from './mappa.js';
 
-export const titolo = 'Scendere lungo il gradiente';
+export const titolo = 'Discesa del gradiente: scelta del passo';
 export const predefiniti = { f: 'x^2+4*y^2', x: [-3, 3], cy: 0, x0: -2.5, y0: 1.5, eta: 0.1, passi: 20 };
 
 const n3 = x => numero(x, 3),

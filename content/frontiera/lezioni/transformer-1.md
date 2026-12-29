@@ -77,8 +77,8 @@ $$P_{i,2k}=\sin\frac{i}{10000^{2k/d}},\qquad P_{i,2k+1}=\cos\frac{i}{10000^{2k/d
 
 Le prime colonne oscillano in fretta e distinguono posti vicini, le ultime variano lentamente e dicono in che parte del testo ci si trova: come le lancette di un orologio.
 
-::: legge Una parola dalle sue compagnie
-Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'ipotesi su cui poggiano tutte le tabelle imparate dai testi.
+::: legge Ipotesi distribuzionale
+Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'**ipotesi distribuzionale**, su cui poggiano tutte le tabelle imparate dai testi.
 :::
 
 ::: approfondimento Da una compressione a un vocabolario

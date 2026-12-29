@@ -75,7 +75,7 @@ $$\parte{a}{a_t(j)}\ \propto\ \parte{m}{P(x_t\mid z_t=j)}\ \parte{p}{\sum_ia_{t-
 @ It is the elimination of one variable at a time, in the order of time: with $K$ states and $T$ signs $TK^2$ multiplications are enough, instead of $K^T$ stories. A backward pass adds the future signs. If we look for the most probable **whole story**, in place of the sum we put the maximum: it is the Viterbi algorithm.
 **Vedere e fare.** Osservare $X=x$ significa scegliere, fra tutti i casi, quelli in cui è successo. Imporre $X=x$ significa cambiare il meccanismo che decide $X$: si scrive $\operatorname{do}(X=x)$.
 @ **Seeing and doing.** Observing $X=x$ means choosing, among all the cases, those in which it happened. Imposing $X=x$ means changing the mechanism that decides $X$: we write $\operatorname{do}(X=x)$.
-::: legge Tagliare le frecce ¦ Cutting the arrows
+::: legge Effetto di un intervento ¦ Effect of an intervention
 Se le frecce sono causali, l'effetto di $\operatorname{do}(X=x)$ si calcola togliendo le frecce che **entrano** in $X$, fissando $X=x$, e lasciando uguali tutte le altre tabelle.
 @ If the arrows are causal, the effect of $\operatorname{do}(X=x)$ is calculated by removing the arrows that **enter** $X$, fixing $X=x$, and leaving all the other tables the same.
 :::

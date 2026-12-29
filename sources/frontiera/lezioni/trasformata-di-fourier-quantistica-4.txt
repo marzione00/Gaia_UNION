@@ -72,7 +72,7 @@ $$\parte{x}{\mathrm{QFT}\ket x}\;\xrightarrow{\ \parte{b}{P\bigl(2\pi\tfrac{b\,2
 [s] $\mathrm{QFT}\ket{x+b}$ : le lancette di $11$
 @ the hands of $11$
 :::
-::: legge L'addizionatore di Draper ¦ Draper's adder
+::: legge Addizionatore di Draper ¦ Draper's adder
 Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm{QFT}$, $n$ porte $P$ e la $\mathrm{QFT}$ inversa, senza qubit di servizio. Se $b$ è in un secondo registro, le porte $P$ diventano controllate dai suoi qubit.
 @ To add a known number $b$ to a register of $n$ qubits the $\mathrm{QFT}$, $n$ gates $P$ and the inverse $\mathrm{QFT}$ are enough, with no service qubits. If $b$ is in a second register, the gates $P$ become controlled by its qubits.
 :::
@@ -80,7 +80,7 @@ Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm
 @ **Finding a period that does not divide.** A rhythm of step $r$ in a register of $N$ places gives peaks near $k\tfrac Nr$. If $\tfrac Nr$ is fractional, the nearest whole place comes out with probability at least $\tfrac4{\pi^2}\cdot\tfrac1r$, about $\tfrac{0.405}r$. Adding over the $r$ peaks, more than four readings in ten are the best possible. The reading $y$ gives a fraction $\tfrac yN$ at most $\tfrac1{2N}$ away from $\tfrac kr$. To recognise $\tfrac kr$ among all the nearby fractions we need a register twice as long as the digits of $r$: with $N\ge r^2$ the fraction is only one.
 **Trovare uno spostamento.** Due scatole $f$ e $g$ hanno gli stessi valori spostati: $g(x)=f(x+s)$. Per certe funzioni $f$, piatte in frequenza, lo spostamento compare come fase su tutte le frequenze insieme, e una sola domanda a $g$ lo rivela. È il meccanismo di Bernstein e Vazirani con i numeri interi al posto delle stringhe di bit.
 @ **Finding a shift.** Two boxes $f$ and $g$ have the same values shifted: $g(x)=f(x+s)$. For certain functions $f$, flat in frequency, the shift appears as a phase on all the frequencies together, and a single question to $g$ reveals it. It is the mechanism of Bernstein and Vazirani with integers in place of strings of bits.
-::: legge Che cosa resta illeggibile ¦ What stays unreadable
+::: legge Limiti della lettura ¦ Limits of the reading
 Una lettura dopo la trasformata dà una frequenza $y$ con probabilità $|\hat a_y|^2$. Le ampiezze $\hat a_y$, le loro fasi e l'elenco completo delle frequenze restano nello stato. Per stimare una sola probabilità con errore $\varepsilon$ servono circa $\tfrac1{\varepsilon^2}$ preparazioni.
 @ A reading after the transform gives a frequency $y$ with probability $|\hat a_y|^2$. The amplitudes $\hat a_y$, their phases and the complete list of frequencies stay in the state. To estimate a single probability with error $\varepsilon$ about $\tfrac1{\varepsilon^2}$ preparations are needed.
 :::

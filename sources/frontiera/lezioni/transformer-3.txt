@@ -88,7 +88,7 @@ Lo strato denso ha due tabelle con un'attivazione in mezzo, le stesse in ogni po
 @ | normalisations | $4d$ | $3072$ |
 Il numero delle teste non cambia il conto. Due terzi dei pesi stanno negli strati densi: lì una rete grande conserva gran parte di ciò che ha imparato sul mondo.
 @ The number of heads does not change the count. Two thirds of the weights sit in the dense layers: there a large network keeps much of what it has learned about the world.
-::: legge Un solo strato non basta ¦ A single layer is not enough
+::: legge Limite di un singolo strato ¦ Limitation of a single layer
 In uno strato solo di attenzione, l'ascolto che il posto $i$ dà al posto $j$ dipende dal pezzo e dal posto di $i$ e di $j$. Quale pezzo stia **prima** di $j$ non può influire. Per riprendere un motivo servono almeno due strati.
 @ In a single attention layer, the attention that place $i$ gives to place $j$ depends on the token and the place of $i$ and of $j$. Which token sits **before** $j$ cannot matter. To pick up a pattern at least two layers are needed.
 :::

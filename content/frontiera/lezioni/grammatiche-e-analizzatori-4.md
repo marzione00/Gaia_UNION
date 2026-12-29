@@ -47,7 +47,7 @@ Un tratto lungo si compone di due tratti più corti già risolti. È la [program
 
 ## Il formalismo {#formalismo}
 
-::: definizione Macchina con la pila
+::: definizione Automa a pila
 Un automa con stati $Q$ e una pila di simboli. Una mossa dipende dallo stato, dal simbolo letto (o da nessuno, $\varepsilon$) e dalla cima della pila; cambia stato e sostituisce la cima con una fila di simboli, anche vuota. Accetta se una sequenza di mosse finisce la parola in uno stato finale.
 :::
 
@@ -61,7 +61,7 @@ $$(\,q,\;\parte{l}{b},\;\parte{c}{A}\,)\;\to\;\parte{r}{(\,r,\;\varepsilon\,)}$$
 [r] $(r,\varepsilon)$ : nuovo stato, e niente al posto di $A$: la pila si accorcia
 :::
 
-::: legge Grammatiche e pile dicono la stessa cosa
+::: legge Equivalenza fra grammatiche e automi a pila
 Un linguaggio ha una grammatica libera dal contesto se e solo se una macchina con la pila, anche non deterministica, lo riconosce.
 :::
 
@@ -69,7 +69,7 @@ Un verso lo conosci già: la macchina mette sulla pila i simboli attesi e li svi
 
 **Riconoscere con qualunque grammatica.** Ogni grammatica si può riscrivere in **forma di Chomsky**, dove le regole sono soltanto $A\to BC$ e $A\to a$. Allora vale:
 
-::: metodo Il triangolo di Cocke, Younger e Kasami
+::: metodo Algoritmo di Cocke, Younger e Kasami
 1. Per ogni simbolo della parola, le variabili $A$ con una regola $A\to a$.
 2. Per ogni tratto più lungo, dai corti ai lunghi, e per ogni modo di tagliarlo in due: se $B$ ricava il pezzo sinistro, $C$ il destro, e c'è $A\to BC$, allora $A$ ricava il tratto.
 3. La parola appartiene al linguaggio se $S$ sta nella casella in cima.
@@ -90,7 +90,7 @@ Una richiesta a un sito passa spesso da due programmi: un guardiano che la contr
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Il lemma di iterazione per le grammatiche
+::: legge Lemma di iterazione per linguaggi liberi dal contesto
 Se $L$ è libero dal contesto esiste un numero $p$ tale che ogni $w\in L$ lunga almeno $p$ si divide in $w=uvxyz$ con: $vy\ne\varepsilon$, $\lvert vxy\rvert\le p$, e $uv^kxy^kz\in L$ per ogni $k\ge0$.
 :::
 

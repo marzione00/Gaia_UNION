@@ -1,5 +1,4 @@
 {
- "La casella si calcola": "The box is calculated",
  "Chiavi inserite": "Keys inserted",
  "Se è occupata": "If it is taken",
  "ci si mette in coda": "join the queue",
@@ -18,5 +17,6 @@
  "forte": null,
  "arrivo": null,
  "provata": null,
- "nuova": null
+ "nuova": null,
+ "Tabella hash: inserimento e collisioni": "Hash table: insertion and collisions"
 }

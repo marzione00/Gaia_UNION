@@ -48,7 +48,7 @@ Nel secondo esempio di' in anticipo dove finirà ogni riga. Perché la condizion
 
 ## Il formalismo {#formalismo}
 
-::: definizione Interpretare e convalidare
+::: definizione Interpretazione e convalida
 **Interpretare** un testo significa trasformarlo in un dato con una struttura, oppure dichiarare che la struttura manca. **Convalidare** un dato significa controllare che appartenga all'insieme dei valori ammessi. Sia $T$ l'insieme dei testi e $D$ quello dei dati ammessi: la dogana è una funzione
 
 $$d:T\to D\cup E$$
@@ -71,7 +71,7 @@ $$T\;\parte{d}{\xrightarrow{\;d\;}}\;\parte{n}{D\xrightarrow{\;f\;}R}\;\parte{u}
 
 Si cattura un'eccezione dove si sa **che cosa fare**: una riga illeggibile si annota e si prosegue; un file inesistente si segnala a chi usa il programma. In ogni altro punto conviene lasciarla passare.
 
-::: legge Fallire presto
+::: legge Segnalazione precoce degli errori
 Se un dato è sbagliato, più vicino al suo ingresso compare l'errore, meno righe bisogna rileggere per spiegarlo. Un errore alla dogana indica la riga del file; lo stesso errore mille istruzioni dopo indica soltanto dove il programma è inciampato.
 :::
 

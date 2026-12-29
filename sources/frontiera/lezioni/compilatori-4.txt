@@ -48,7 +48,7 @@ Prima di partire conta le barre che si sovrappongono: il numero più grande è q
 # formalismo
 Dalla [lezione precedente](unit:compilatori-3) si sa quali nomi sono vivi in ogni punto. Due nomi **interferiscono** se in qualche punto sono vivi insieme: non possono dividere un registro. Si disegna un [grafo](unit:grafi-e-alberi-3) con un nodo per nome e un arco per ogni interferenza.
 @ From the [previous lesson](unit:compilatori-3) we know which names are alive at every point. Two names **interfere** if at some point they are alive together: they cannot share a register. We draw a [graph](unit:grafi-e-alberi-3) with a node per name and an edge for every interference.
-::: definizione Assegnare è colorare ¦ Assigning is colouring
+::: definizione Assegnazione come colorazione ¦ Assignment as colouring
 Assegnare $k$ registri senza usare la memoria vuol dire colorare il grafo delle interferenze con $k$ colori, in modo che due nodi uniti da un arco abbiano colori diversi.
 @ Assigning $k$ registers without using the memory means colouring the interference graph with $k$ colours, so that two nodes joined by an edge have different colours.
 :::
@@ -63,7 +63,7 @@ Se i colori sono troppo pochi, qualcuno va in memoria: si sceglie chi ha molti v
 @ If the colours are too few, someone goes to memory: we choose one that has many neighbours and is seldom used, and the registers are enough again for the others.
 **Interprete, compilatore, tutti e due.** Un **interprete** legge un'istruzione, capisce qual è, la esegue, e ricomincia da capo a ogni giro di ogni ciclo. Un compilatore capisce una volta sola e scrive istruzioni di macchina, e tradurre costa. Un traduttore **al volo** (in inglese *just in time*) comincia interpretando, conta quante volte passa da ogni punto, e traduce soltanto i punti caldi.
 @ **Interpreter, compiler, both.** An **interpreter** reads an instruction, understands which one it is, executes it, and starts all over again at every turn of every loop. A compiler understands only once and writes machine instructions, and translating costs. A **just-in-time** translator starts by interpreting, counts how many times it passes through each point, and translates only the hot spots.
-::: legge Quando conviene tradurre ¦ When it pays to translate
+::: legge Soglia di convenienza della traduzione ¦ Break-even point of translation
 Se interpretare costa $i$ a esecuzione, il codice tradotto $m<i$, e la traduzione $C$ una volta sola, tradurre conviene quando il numero di esecuzioni supera
 @ If interpreting costs $i$ per execution, the translated code $m<i$, and the translation $C$ once only, translating pays when the number of executions exceeds
 $$n^*=\frac{C}{i-m}.$$

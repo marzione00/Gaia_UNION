@@ -56,11 +56,11 @@ I valori esatti sono $\tfrac12(1-e^{-4})=0{,}4908$, $\pi=3{,}1416$, $1$ e $\ln\t
 @ The exact values are $\tfrac12(1-e^{-4})=0.4908$, $\pi=3.1416$, $1$ and $\ln\tfrac43=0.2877$. The first comes from a substitution, the second and third from an integration by parts, the fourth from a fraction split in two.
 
 # formalismo
-::: legge Sostituzione ¦ Substitution
+::: legge Integrazione per sostituzione ¦ Integration by substitution
 Se $u=g(x)$ ha derivata continua, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. Cambiano la variabile, il differenziale e gli estremi: tutti e tre insieme.
 @ If $u=g(x)$ has a continuous derivative, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. The variable, the differential and the limits change: all three together.
 :::
-::: legge Per parti ¦ By parts
+::: legge Integrazione per parti ¦ Integration by parts
 Se $u$ e $v$ hanno derivata continua, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
 @ If $u$ and $v$ have continuous derivatives, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
 :::
@@ -115,9 +115,9 @@ Nel 1835 Joseph Liouville dimostrò che le primitive di $e^{-x^2}$, di $\tfrac{\
 
 # dimostrazione
 **La sostituzione.** Sia $F$ una primitiva di $f$. Per la regola della catena $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Quindi l'integrale di sinistra è $F(g(b))-F(g(a))$, che è anche il valore di quello di destra. $\square$
-@ **Substitution.** Let $F$ be an antiderivative of $f$. By the chain rule $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Hence the integral on the left is $F(g(b))-F(g(a))$, which is also the value of the one on the right. $\square$
-**Per parti.** $(uv)'=u'v+uv'$. Integrando fra $a$ e $b$ il primo membro dà $\big[uv\big]_a^b$; si porta a destra $\int u'v$. $\square$
-@ **By parts.** $(uv)'=u'v+uv'$. Integrating between $a$ and $b$ the left-hand side gives $\big[uv\big]_a^b$; we move $\int u'v$ to the right. $\square$
+@ **Integration by substitution.** Let $F$ be an antiderivative of $f$. By the chain rule $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Hence the integral on the left is $F(g(b))-F(g(a))$, which is also the value of the one on the right. $\square$
+**Integrazione per parti.** $(uv)'=u'v+uv'$. Integrando fra $a$ e $b$ il primo membro dà $\big[uv\big]_a^b$; si porta a destra $\int u'v$. $\square$
+@ **Integration by parts.** $(uv)'=u'v+uv'$. Integrating between $a$ and $b$ the left-hand side gives $\big[uv\big]_a^b$; we move $\int u'v$ to the right. $\square$
 
 # esempi
 ::: esempio Un cambio di unità con gli estremi ¦ A change of unit with the limits

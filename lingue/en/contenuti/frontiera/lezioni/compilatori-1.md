@@ -64,7 +64,7 @@ $$\parte{m}{M}\cdot\parte{n}{N}\qquad\longrightarrow\qquad\parte{m}{M}+\parte{n}
 [n] $N$ : the **machines**, each with a back half
 :::
 
-::: legge What each phase sees
+::: legge Errors detected by each phase
 | phase | looks at | notices |
 |---|---|---|
 | lexical | characters | foreign signs, texts left open |

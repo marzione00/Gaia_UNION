@@ -1,3 +1,12 @@
+# 3.21.0: titoli accademici per definizioni, leggi e strumenti
+
+- Dopo le lezioni, anche i riquadri di definizioni, leggi e metodi portano il nome dell'argomento: 419 su 778 sono cambiati, in italiano e in inglese. «Quanto si può guadagnare» diventa «Legge di Amdahl», «Ignoranza alla pari» diventa «Uguaglianza delle entropie», «Il ponte con le successioni» diventa «Caratterizzazione per successioni».
+- I laboratori hanno il nome della materia che trattano, 56 su 85, e i loro strumenti il nome della tecnica: «Strade» diventa «Interferenza», «Indizi e credenze» diventa «Reti bayesiane», «La spinta» diventa «Oscillazioni di Rabi».
+- «Idea in parole», problemi, esempi, errori comuni ed esercizi restano come erano, con parole di tutti i giorni.
+- Trenta lezioni dicono ora il nome tecnico che mancava: fra gli altri legge di Amdahl, somma di sottoinsieme, ereditarietà, copertura di un intervallo, test di permutazione, proprietà di Markov locale, ipotesi distribuzionale, effetto Zenone quantistico, limite di Hamming quantistico, stato GHZ.
+- Una prova nuova controlla che questi titoli siano brevi, diversi fra loro, senza domande e senza articolo iniziale, nelle due lingue.
+- Il controllo del tasto Esc nella frontiera aspetta che la pagina cambi, invece di contare i secondi: una macchina lenta non ferma più la pubblicazione.
+
 # 3.20.0: titoli accademici
 
 - Le lezioni della frontiera hanno titoli che nominano l'argomento come i libri universitari: 342 su 380 sono cambiati, in italiano e in inglese. «Chi comanda chi» diventa «Rinculo di fase», «Quanto dura un qubit» diventa «Rilassamento e decoerenza», «La direzione che resta» diventa «Autovettori e autovalori».

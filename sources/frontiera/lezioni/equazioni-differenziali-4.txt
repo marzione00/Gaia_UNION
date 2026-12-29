@@ -59,7 +59,7 @@ $$A=\frac F{\sqrt{(\omega^2-\Omega^2)^2+4\gamma^2\Omega^2}}.$$
 :::
 La frequenza della risposta è quella della spinta, sempre. L'oscillatore decide quanto rispondere e con quale ritardo. In un circuito con induttanza $L$, resistenza $R$ e capacità $C$ la carica obbedisce alla stessa equazione, con $\omega=\tfrac1{\sqrt{LC}}$ e $2\gamma=\tfrac RL$: girare la manopola della radio cambia $C$ e porta la risonanza sulla stazione scelta.
 @ The frequency of the response is always that of the push. The oscillator decides how much to respond and with what delay. In a circuit with inductance $L$, resistance $R$ and capacitance $C$ the charge obeys the same equation, with $\omega=\tfrac1{\sqrt{LC}}$ and $2\gamma=\tfrac RL$: turning the knob of the radio changes $C$ and brings the resonance onto the chosen station.
-::: definizione Il modello SIR ¦ The SIR model
+::: definizione Modello SIR ¦ SIR model
 Una popolazione si divide in frazioni: $S$ chi può ammalarsi, $I$ chi è contagioso, $R$ chi è guarito e immune. Con contagio $\beta$ e guarigione $g$:
 @ A population is divided into fractions: $S$ those who can fall ill, $I$ those who are contagious, $R$ those who have recovered and are immune. With contagion $\beta$ and recovery $g$:
 $$S'=-\beta SI,\qquad I'=\beta SI-gI,\qquad R'=gI.$$

@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { inPiano, piatto } from './piatto.js';
 
-export const titolo = 'Grandezze: la stessa domanda due volte';
+export const titolo = 'Misure in successione di grandezze incompatibili';
 export const predefiniti = { stato: 60, mezzo: 90 };
 
 export function apri(q) {

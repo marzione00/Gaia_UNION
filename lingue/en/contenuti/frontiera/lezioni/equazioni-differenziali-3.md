@@ -48,15 +48,15 @@ The oscillations disappear exactly when $\gamma$ reaches $\omega$. With little d
 
 ## The formalism {#formalismo}
 
-::: legge Separable variables
+::: legge Separable equations
 If $y'=g(x)\,h(y)$, where $h(y)\neq0$ we write $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ and solve for $y$. The zeros of $h$ give the constant solutions, to be listed separately.
 :::
 
-::: legge First order linear
+::: legge First-order linear equation
 For $y'+p(x)\,y=q(x)$ take $P(x)=\int p$ and multiply everything by $e^{P}$. The left-hand side becomes $\big(e^{P}y\big)'$, and hence $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
 :::
 
-::: legge Second order with constant coefficients
+::: legge Second-order equation with constant coefficients
 For $y''+by'+cy=0$ try $y=e^{rx}$ and find the **characteristic equation** $r^2+br+c=0$. With roots $r_1,r_2$:
 :::
 

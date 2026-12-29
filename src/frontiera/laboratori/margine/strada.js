@@ -6,7 +6,7 @@ import { pulsante } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino, TINTE } from '../punti.js';
 
-export const titolo = 'Margine: la strada più larga';
+export const titolo = 'Margine massimo fra due gruppi';
 export const predefiniti = {
     punti: [
         [

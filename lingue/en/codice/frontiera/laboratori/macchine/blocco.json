@@ -1,5 +1,4 @@
 {
- "Macchine: due atomi che si bloccano": "Machines: two atoms that block each other",
  "distanza fra i due atomi": "distance between the two atoms",
  "forza del laser": "strength of the laser",
  "{0} MHz": "{0} MHz",
@@ -18,5 +17,6 @@
  "spezzata due": null,
  "tacca sinistra nome-uno": null,
  "tacca sinistra nome-due": null,
- "dentro": null
+ "dentro": null,
+ "Blocco di Rydberg fra due atomi neutri": "Rydberg blockade between two neutral atoms"
 }

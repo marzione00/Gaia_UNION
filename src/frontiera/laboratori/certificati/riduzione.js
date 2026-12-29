@@ -4,7 +4,7 @@ import { contrari, grafoDiClausole, inConflitto, nomiDi, soddisfatte } from '../
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Dalla formula al grafo';
+export const titolo = 'Riduzione da 3-SAT a insieme indipendente';
 export const predefiniti = {
     clausole: [
         ['x', 'y', 'z'],

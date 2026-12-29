@@ -1,4 +1,4 @@
-/** Laboratorio «Trasformata» (3.18.0): la trasformata di Fourier quantistica. Un ritmo che diventa un pettine, le lancette dei qubit,
+/** Laboratorio «Trasformata di Fourier quantistica» (3.18.0): la trasformata di Fourier quantistica. Un ritmo che diventa un pettine, le lancette dei qubit,
  * il circuito una porta alla volta, una somma fatta con le fasi. */
 import { quadro } from './quadro.js';
 import * as circuito from './trasformata/circuito.js';

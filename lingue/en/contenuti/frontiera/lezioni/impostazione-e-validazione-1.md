@@ -64,7 +64,7 @@ $$R(f)=\parte{v}{E_P\,[L(y,f(x))]}\qquad \hat R(f)=\parte{s}{\frac1n\sum_{i=1}^n
 
 Choosing the rule with the smallest seen risk seems natural. It is also what least squares do. The trouble is that the rule chosen and the yardstick that measures it are made with the same numbers.
 
-::: legge Unused data give an honest measure
+::: legge Estimate of the risk on new data
 If $f$ was chosen without looking at the $m$ examples in the sealed envelope, its seen risk on them has mean $R(f)$ and variance $\tfrac{\operatorname{Var}(L)}m$. For a classification with a share of errors $e$, the standard error of the measurement is $\sqrt{\tfrac{e(1-e)}m}$.
 :::
 
@@ -79,7 +79,7 @@ The gap between the two risks is called **overfitting** when the rule does much 
 
 **The price of choosing.** The second pile wears out too. Whoever tries a hundred rules and keeps the best on the choosing pile receives too generous a score: luck won as well. This is why the third pile is opened only once.
 
-::: legge How much the choice among many rules can deceive
+::: legge Uniform bound over a finite set of rules
 If we compare $M$ rules decided in advance, with losses between $0$ and $1$, on $n$ examples, then with probability at least $1-\delta$ for all of them together $R(f)\le\hat R(f)+\sqrt{\tfrac{\ln(M/\delta)}{2n}}$.
 :::
 

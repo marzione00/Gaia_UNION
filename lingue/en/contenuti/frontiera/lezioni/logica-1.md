@@ -51,11 +51,11 @@ Two arguments hold and two fall, always because of the same world: wet road with
 
 A **proposition** is a sentence that is either true or false: "$7$ is prime", "$7$ is even". A question, an order, a matter of taste stay out. Propositions are denoted by letters, $p,q,r$. From the sentence $p\to q$, read "if $p$, then $q$", three others are obtained.
 
-::: definizione The four forms of an "if"
+::: definizione Direct, converse, inverse, contrapositive
 Given the **direct** form $p\to q$, the **converse** is $q\to p$, the **inverse** is $\lnot p\to\lnot q$, the **contrapositive** is $\lnot q\to\lnot p$. The sign $\lnot$ is read "not".
 :::
 
-::: legge Which ones say the same thing
+::: legge Equivalence of the contrapositive
 The direct form and the contrapositive are true in the same worlds. The converse and the inverse are true in the same worlds as each other, which in general are different ones.
 :::
 

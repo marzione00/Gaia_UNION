@@ -1,4 +1,4 @@
-/** Laboratorio «Classi» (3.11.0): un gioco esplorato con poca memoria, i testimoni che un numero è composto, la mappa delle
+/** Laboratorio «Classi di complessità» (3.11.0): un gioco esplorato con poca memoria, i testimoni che un numero è composto, la mappa delle
  * classi, cammini che si sommano e cammini che si annullano. */
 import * as cammini from './classi/cammini.js';
 import * as gioco from './classi/gioco.js';

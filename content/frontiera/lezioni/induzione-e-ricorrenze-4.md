@@ -51,7 +51,7 @@ Nel corridoio l'ultimo tratto è una tessera in piedi, che lascia $n-1$, oppure 
 
 Il debito. Sia $D_n$ il debito dopo $n$ rate, $i$ il tasso mensile, $R$ la rata.
 
-::: legge La rata costante
+::: legge Ammortamento a rata costante
 $D_n=(1+i)D_{n-1}-R$, quindi $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imponendo $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
 :::
 

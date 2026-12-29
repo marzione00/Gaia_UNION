@@ -1,5 +1,4 @@
 {
- "Ricerca: una formula dentro la scatola": "Search: a formula inside the box",
  "Tempi della scatola": "Times of the box",
  "passi di ricerca": "search steps",
  "{0} su {1}": "{0} out of {1}",
@@ -17,5 +16,6 @@
  "ritocco": null,
  "qui": null,
  "uno": null,
- "zero": null
+ "zero": null,
+ "Oracolo di una formula booleana": "Oracle of a Boolean formula"
 }

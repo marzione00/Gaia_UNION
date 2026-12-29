@@ -77,7 +77,7 @@ Le radici possono essere complesse, $x=r(\cos\theta\pm i\sin\theta)$. La soluzio
 
 Spesso c'è anche un termine fisso. La ricorrenza $a_n=q\,a_{n-1}+c$, con $q\neq1$, ha una soluzione costante, il **punto fisso** $a^*=\tfrac c{1-q}$. Lo scarto da esso si comporta in modo semplicissimo.
 
-::: legge Primo ordine con termine fisso
+::: legge Ricorrenza del primo ordine
 $a_n=a^*+(a_0-a^*)\,q^n$, con $a^*=\dfrac c{1-q}$. Se $|q|<1$ la successione tende ad $a^*$, qualunque sia l'inizio.
 :::
 

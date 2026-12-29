@@ -1,5 +1,4 @@
 {
- "Neuroni: scendere una valle stretta": "Neurons: going down a narrow valley",
  "!passo": "step",
  "disturbo del gradiente": "noise in the gradient",
  "altezza di partenza": "height at the start",
@@ -20,5 +19,6 @@
  "spezzata due": null,
  "due": null,
  "forte": null,
- "memoria dell’inerzia": "memory of the momentum"
+ "memoria dell’inerzia": "memory of the momentum",
+ "Algoritmi di discesa: passo semplice, inerzia, Adam": "Descent algorithms: plain step, momentum, Adam"
 }

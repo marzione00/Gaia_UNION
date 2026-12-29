@@ -84,7 +84,7 @@ Riconoscere quali quantità sono incognite è spesso il passo decisivo: un probl
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Il polinomio per $n+1$ punti è uno solo
+::: legge Unicità del polinomio interpolatore
 Dati $n+1$ punti con ascisse tutte diverse, esiste uno e un solo polinomio di grado al massimo $n$ che passa per tutti.
 :::
 

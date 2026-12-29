@@ -5,7 +5,7 @@ import { el, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { NOMI } from './passi.js';
 
-export const titolo = 'Sei algoritmi, la stessa fila';
+export const titolo = 'Confronto fra sei algoritmi di ordinamento';
 export const predefiniti = { quanti: 64, disposizione: 'caso', perno: 'primo' };
 const DISPOSIZIONI = [
         ['caso', 'a caso'],

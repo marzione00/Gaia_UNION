@@ -52,7 +52,7 @@ Il peso deve essere invertibile: modulo $10$ vanno bene $1,3,7,9$, modulo $11$ t
 @ The weight must be invertible: modulo $10$ the good ones are $1,3,7,9$, modulo $11$ all those from $1$ to $10$. For swaps to be seen too, the **difference** between neighbouring weights must be invertible. Modulo $10$ the good weights are odd, their difference is even, and the two requirements contradict each other. With a prime modulus the conflict disappears, and this is the reason for $11$ and $97$.
 
 # formalismo
-::: legge Che cosa vede un codice di controllo ¦ What a check code sees
+::: legge Errori rilevati da un codice di controllo ¦ Errors detected by a check code
 Sia $\sum w_ix_i\equiv c\pmod n$. Un errore $x_i\to x_i'$ si vede sempre se $w_i(x_i-x_i')\not\equiv0$ per ogni coppia di cifre diverse. Uno scambio di $x_i$ e $x_j$ si vede se $(w_i-w_j)(x_i-x_j)\not\equiv0$.
 @ Let $\sum w_ix_i\equiv c\pmod n$. An error $x_i\to x_i'$ is always seen if $w_i(x_i-x_i')\not\equiv0$ for every pair of different digits. A swap of $x_i$ and $x_j$ is seen if $(w_i-w_j)(x_i-x_j)\not\equiv0$.
 :::
@@ -69,7 +69,7 @@ Il vecchio ISBN pagava la sua forza con una stranezza: il resto poteva valere $1
 @ The old ISBN paid for its strength with an oddity: the remainder could be $10$, and it was written with the letter X.
 **Chiavi pubbliche.** Nel 1977 Ron Rivest, Adi Shamir e Leonard Adleman trovarono un modo di cifrare in cui la chiave per chiudere è diversa da quella per aprire, e la prima si può pubblicare.
 @ **Public keys.** In 1977 Ron Rivest, Adi Shamir and Leonard Adleman found a way of encrypting in which the key for locking is different from the one for unlocking, and the first can be published.
-::: legge Il sistema RSA ¦ The RSA system
+::: legge Sistema crittografico RSA ¦ RSA cryptosystem
 Si scelgono due primi $p,q$ e si pone $n=pq$, $\varphi=(p-1)(q-1)$. Si sceglie $e$ primo con $\varphi$, e si calcola $d\equiv e^{-1}\pmod\varphi$. La coppia $(n,e)$ è pubblica, $d$ è segreto. Per $0\le m<n$: si cifra con $c\equiv m^e$, si decifra con $m\equiv c^d\pmod n$.
 @ Choose two primes $p,q$ and set $n=pq$, $\varphi=(p-1)(q-1)$. Choose $e$ coprime to $\varphi$, and calculate $d\equiv e^{-1}\pmod\varphi$. The pair $(n,e)$ is public, $d$ is secret. For $0\le m<n$: encrypt with $c\equiv m^e$, decrypt with $m\equiv c^d\pmod n$.
 :::

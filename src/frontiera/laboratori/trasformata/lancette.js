@@ -5,7 +5,7 @@ import { faseTermine, lancetta } from '../../quantistica.js';
 import { sv } from '../comune.js';
 import { frazioneDiGiro, quadrante } from './quadrante.js';
 
-export const titolo = 'Trasformata: sedici lancette, o quattro';
+export const titolo = 'Forma a prodotto della trasformata';
 export const predefiniti = { qubit: 4, x: 3, y: 5 };
 
 export function apri(q) {

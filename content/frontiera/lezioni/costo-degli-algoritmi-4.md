@@ -48,7 +48,7 @@ Nel terzo programma ogni riga gira otto volte o poco più, e il conteggio sembra
 
 ## Il formalismo {#formalismo}
 
-::: metodo L'esperimento del raddoppio
+::: metodo Esperimento del raddoppio
 1. Si prepara un generatore di dati di dimensione $n$, del tipo che il programma incontrerà davvero.
 2. Si misura per $n,2n,4n,\dots$, più volte ciascuno, e si tiene il **minimo**: il rumore può soltanto allungare.
 3. Si calcola $\log_2\tfrac{T(2n)}{T(n)}$ e si guarda dove si assesta.
@@ -73,10 +73,12 @@ Con molte misure si cerca la retta che le segue meglio, cioè si fa una **regres
 Con gli assi logaritmici la curva di $n\log n$ sembra una retta. In che cosa differisce da quella di $n$? Fino a quale $n$ si arriva, con ciascuna, entro i passi indicati?
 :::
 
-::: legge Quanto si può guadagnare
+::: legge Legge di Amdahl
 Se una parte del programma occupa la frazione $q$ del tempo e la si rende $s$ volte più veloce, il programma intero accelera di
 
 $$\frac1{(1-q)+\tfrac qs}\;<\;\frac1{1-q}.$$
+
+È la **legge di Amdahl**, enunciata da Gene Amdahl nel $1967$.
 :::
 
 Con $q=0{,}1$ nemmeno una velocità infinita guadagna più dell'$11\%$. Con $q=0{,}7$ si può arrivare a $3{,}3$ volte. Prima si misura $q$, poi si decide se vale la pena. Uno strumento che misura il tempo di ogni funzione si chiama **profilatore**, e quasi ogni linguaggio ne ha uno.

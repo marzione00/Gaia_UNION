@@ -1,5 +1,4 @@
 {
- "La riga più precisa vince": "The most precise row wins",
  "verso Internet": "to the Internet",
  "Indirizzo di destinazione": "Destination address",
  "Servono quattro numeri da 0 a 255, divisi da punti.": "Four numbers from 0 to 255 are needed, separated by dots.",
@@ -25,5 +24,6 @@
  "!laboratori": "laboratories",
  "!aule": "classrooms",
  "!ospiti": "guests",
- "{0} righe contengono {1}. Vince quella con più bit fissati, {2}.": "{0} rows contain {1}. The one with most fixed bits wins, {2}."
+ "{0} righe contengono {1}. Vince quella con più bit fissati, {2}.": "{0} rows contain {1}. The one with most fixed bits wins, {2}.",
+ "Instradamento: prefisso più lungo": "Routing: longest prefix"
 }

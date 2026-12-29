@@ -54,7 +54,7 @@ Nessun filo si perde e nessuno si divide. Un circuito fatto di queste porte rime
 @ No thread is lost and none splits. A circuit made of these gates shuffles the configurations like a deck of cards, and every shuffle can be done in reverse.
 
 # formalismo
-::: definizione CNOT ¦ CNOT
+::: definizione Porta CNOT ¦ CNOT gate
 La porta $\mathrm{CNOT}_{ij}$, con controllo $i$ e bersaglio $j$, agisce sulle configurazioni così: il bit $i$ resta $x$, il bit $j$ passa da $y$ a $y\oplus x$, dove $\oplus$ è la somma senza riporto ($1\oplus1=0$). Sugli altri stati agisce per linearità.
 @ The gate $\mathrm{CNOT}_{ij}$, with control $i$ and target $j$, acts on configurations like this: bit $i$ stays $x$, bit $j$ goes from $y$ to $y\oplus x$, where $\oplus$ is addition without carry ($1\oplus1=0$). On the other states it acts by linearity.
 :::

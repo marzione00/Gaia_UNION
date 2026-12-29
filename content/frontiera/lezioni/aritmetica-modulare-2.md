@@ -79,7 +79,7 @@ $$\parte{r}{1}=\parte{x}{2}\cdot43\;\parte{y}{-\,5}\cdot17\qquad\Longrightarrow\
 Un **inverso** di $a$ modulo $n$ è un numero $x$ con $ax\equiv1\pmod n$. Si scrive $a^{-1}$.
 :::
 
-::: legge Quando si può dividere
+::: legge Condizione di invertibilità
 $a$ ha un inverso modulo $n$ se e solo se $\operatorname{MCD}(a,n)=1$, e l'inverso è unico modulo $n$. In quel caso da $ax\equiv ay$ segue $x\equiv y$, e $ax\equiv b$ ha la sola soluzione $x\equiv a^{-1}b$.
 :::
 

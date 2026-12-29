@@ -69,7 +69,7 @@ $$\max_{\parte{e}{|\delta_i|\le\varepsilon}}L(x+\delta),\qquad\parte{g}{\delta=\
 
 La derivata è la stessa dell'addestramento, calcolata rispetto all'**entrata** invece che ai pesi. Ripetere in piccoli passi, rientrando ogni volta nel riquadro, trova casi ancora peggiori.
 
-::: legge Il disaccordo cresce con la radice, l'accordo con il numero
+::: legge Effetto della dimensione
 Per una risposta lineare $w\cdot x$ con $n$ entrate, un ritocco di grandezza $\varepsilon$ con segni a caso la sposta di circa $\varepsilon\lVert w\rVert$, quello peggiore di $\varepsilon\sum_i|w_i|$. Il rapporto cresce come $\sqrt n$: più entrate ci sono, più il caso peggiore si allontana dal caso medio.
 :::
 

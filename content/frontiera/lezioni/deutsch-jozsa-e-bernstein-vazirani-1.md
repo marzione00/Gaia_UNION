@@ -55,8 +55,8 @@ Subito dopo la scatola le quattro probabilità sono tutte uguali a $\tfrac14$, q
 
 Le funzioni da un bit a un bit sono quattro: due **costanti**, $f=0$ e $f=1$, e due **bilanciate**, $f(x)=x$ e $f(x)=1-x$. La scatola è la porta reversibile $U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}$, dove $\oplus$ è la somma senza riporto.
 
-::: definizione Una domanda alla scatola
-Un algoritmo che riceve $f$ come scatola chiusa può soltanto eseguire $U_f$. Ogni esecuzione è una **domanda**, e il costo dell'algoritmo è il numero di domande. Le altre porte si contano a parte.
+::: definizione Complessità di interrogazione
+Un algoritmo che riceve $f$ come scatola chiusa può soltanto eseguire $U_f$. Ogni esecuzione è una **domanda**, e il costo dell'algoritmo è il numero di domande, cioè la sua **complessità di interrogazione**. Le altre porte si contano a parte.
 :::
 
 L'uscita si prepara in $\ket-$. Se $f(x)=0$ la scatola lascia $\ket-$ com'è, se $f(x)=1$ ci applica una $X$ e lo cambia di segno. Per il [rinculo della fase](unit:porte-a-piu-qubit-2) il segno si attribuisce all'ingresso:
@@ -75,7 +75,7 @@ $$\ket0\;\parte{h}{\xrightarrow{\;H\;}}\;\ket{+}\;\parte{u}{\xrightarrow{\;U_f\;
 [l] $\ket{f(0)\oplus f(1)}$ : $0$ se le due risposte sono uguali, $1$ se sono diverse
 :::
 
-::: legge L'algoritmo di Deutsch
+::: legge Algoritmo di Deutsch
 Una sola domanda alla scatola determina con certezza $f(0)\oplus f(1)$. Una macchina ordinaria, anche se può tirare monete, dopo una sola domanda ha probabilità $\tfrac12$ di indovinare quando le quattro funzioni sono ugualmente probabili.
 :::
 

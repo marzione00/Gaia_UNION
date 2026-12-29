@@ -5,7 +5,7 @@ import { el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { scriviPasso } from './scritto.js';
 
-export const titolo = 'Dal testo alle istruzioni';
+export const titolo = 'Fasi della compilazione';
 export const predefiniti = { codice: 'y = a * 3 + b', noti: ['a', 'b'], passo: 0 };
 
 const FASI = [

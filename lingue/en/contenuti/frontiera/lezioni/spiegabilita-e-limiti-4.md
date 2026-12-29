@@ -66,7 +66,7 @@ The sum of the two coloured areas is the share of people chosen. The blue part i
 - **The errors are shared equally**: same false alarms, same missed cases.
 - **The same share of people chosen** in every group.
 
-::: legge We cannot have everything
+::: legge Incompatibility of fairness criteria
 If the frequency $p$ of the event differs in the two groups and the score sometimes errs, precision $V$, share of events found $T$ and false alarms $F$ cannot all three be equal, because in every group
 
 $$F=\frac p{1-p}\cdot\frac{1-V}V\cdot T.$$

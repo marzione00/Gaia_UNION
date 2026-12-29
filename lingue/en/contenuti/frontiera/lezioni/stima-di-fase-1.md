@@ -69,7 +69,7 @@ $$\parte{h}{H}\,\cdot\,\parte{u}{\text{controlled-}U}\,\cdot\,\parte{h}{H}:\qqua
 [p] $P(0)$ : $1$ if the gate is still, $0$ if the phase is half a turn
 :::
 
-::: legge The Hadamard test
+::: legge Hadamard test
 For any state $\ket\psi$, the control between two $H$ gives $0$ with probability $\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr)$. If an $S^\dagger$ is added before the last $H$, the probability is $\tfrac12\bigl(1+\operatorname{Im}\langle\psi|U|\psi\rangle\bigr)$. For an eigenstate they are $\tfrac12(1+\cos2\pi\varphi)$ and $\tfrac12(1+\sin2\pi\varphi)$.
 :::
 
@@ -89,7 +89,7 @@ A caesium clock works like this. A pulse puts each atom in a superposition of tw
 
 ## The proofs {#dimostrazione}
 
-**The Hadamard test.** After the first $H$ and the controlled gate the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. The last $H$ puts in $\ket0$ the part $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. The square of its length is
+**Hadamard test.** After the first $H$ and the controlled gate the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. The last $H$ puts in $\ket0$ the part $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. The square of its length is
 
 $$\tfrac14\bigl(1+1+\langle\psi|U|\psi\rangle+\langle\psi|U^\dagger|\psi\rangle\bigr)=\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr),$$
 

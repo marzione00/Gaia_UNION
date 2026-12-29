@@ -6,7 +6,7 @@ import { casella } from '../comune.js';
 import { Piano } from '../piano.js';
 import { aggiungiOTogli, finestraDi, mediaDi, pallino } from '../punti.js';
 
-export const titolo = 'Dati: coppie di misure';
+export const titolo = 'Correlazione e retta dei minimi quadrati';
 export const predefiniti = {
     coppie: [
         [1, 2],

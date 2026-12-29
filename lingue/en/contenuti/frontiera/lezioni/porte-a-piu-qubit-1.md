@@ -51,7 +51,7 @@ No thread is lost and none splits. A circuit made of these gates shuffles the co
 
 ## The formalism {#formalismo}
 
-::: definizione CNOT
+::: definizione CNOT gate
 The gate $\mathrm{CNOT}_{ij}$, with control $i$ and target $j$, acts on configurations like this: bit $i$ stays $x$, bit $j$ goes from $y$ to $y\oplus x$, where $\oplus$ is addition without carry ($1\oplus1=0$). On the other states it acts by linearity.
 :::
 

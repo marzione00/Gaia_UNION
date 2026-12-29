@@ -57,7 +57,7 @@ $$\mathrm{CNOT}_{10}\,\ket x\ket-=(-1)^x\ket x\ket-.$$
 
 Il segno è un numero, e un numero davanti a un prodotto si può attribuire all'uno o all'altro fattore. Conviene attribuirlo a $\ket x$: su una sovrapposizione $\alpha\ket0+\beta\ket1$ diventa $\alpha\ket0-\beta\ket1$, cioè una porta $Z$ sul controllo.
 
-::: legge Il rinculo della fase
+::: legge Rinculo di fase
 Una porta $U$ è controllata da un qubit, e il bersaglio è in uno stato $\ket u$ con $U\ket u=e^{i\varphi}\ket u$. Allora il bersaglio resta in $\ket u$ e il controllo riceve la porta $P(\varphi)$: $\alpha\ket0+\beta\ket1$ diventa $\alpha\ket0+e^{i\varphi}\beta\ket1$.
 :::
 

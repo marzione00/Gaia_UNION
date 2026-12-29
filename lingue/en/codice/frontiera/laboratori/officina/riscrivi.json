@@ -1,5 +1,4 @@
 {
- "Officina: lo stesso circuito con meno porte": "Workshop: the same circuit with fewer gates",
  "H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1": null,
  "{0}: fra due H una X diventa Z, e una Z diventa X.": "{0}: between two H an X becomes Z, and a Z becomes X.",
  "Le porte in mezzo si lasciano scavalcare, perché agiscono lungo lo stesso asse: ": "The gates in between can be passed, because they act along the same axis: ",
@@ -17,5 +16,6 @@
  "profondità": "depth",
  "Nessuna regola si applica più. Il circuito fa la stessa cosa con {0} invece di {1}.": "No rule applies any more. The circuit does the same thing with {0} instead of {1}.",
  "una porta sola": "a single gate",
- "{0} porte": "{0} gates"
+ "{0} porte": "{0} gates",
+ "Semplificazione di un circuito con regole di riscrittura": "Simplification of a circuit with rewriting rules"
 }

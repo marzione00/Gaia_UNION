@@ -84,7 +84,7 @@ Quanto grande può essere $n$, facendo un miliardo di operazioni al secondo?
 
 Le ultime due righe spiegano perché certi problemi restano fuori portata: mille volte più tempo aggiunge dieci oggetti, o due.
 
-::: legge Prima o poi vince chi cresce meno
+::: legge Confronto asintotico dei costi
 Se $\tfrac{f(n)}{g(n)}\to0$, allora per ogni fattore $c$ esiste un $n_0$ oltre il quale $c\,f(n)<g(n)$.
 :::
 

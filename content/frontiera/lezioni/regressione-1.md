@@ -49,7 +49,7 @@ La fascia stretta ha la vita sottile sopra la media delle durate, $3{,}3$ minuti
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il modello
+::: definizione Modello lineare semplice
 $y_i=\beta_0+\beta_1x_i+\varepsilon_i$, con scarti $\varepsilon_i$ indipendenti, di media zero e uguale deviazione $\sigma$. Per gli intervalli si suppone anche che siano normali. $\beta_0$, $\beta_1$ e $\sigma$ sono ignoti; $b_0$, $b_1$ e $s$ li stimano, con
 
 $$b_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{S_{xx}},\qquad s^2=\frac{\sum e_i^2}{n-2},\qquad S_{xx}=\sum(x_i-\bar x)^2.$$

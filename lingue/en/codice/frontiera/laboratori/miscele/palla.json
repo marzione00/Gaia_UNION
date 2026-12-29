@@ -1,5 +1,4 @@
 {
- "Miscele: un rumore deforma la palla": "Mixtures: a noise deforms the ball",
  "Lo scambio fra 0 e 1 schiaccia la palla verso l’asse orizzontale: |+⟩ e |−⟩ passano indenni.": "The flip between 0 and 1 squashes the ball towards the horizontal axis: |+⟩ and |−⟩ pass unharmed.",
  "Il rovescio del segno schiaccia la palla verso l’asse verticale: 0 e 1 passano, l’accordo fra loro svanisce.": "The reversal of the sign squashes the ball towards the vertical axis: 0 and 1 pass, the agreement between them vanishes.",
  "Chi perde lo stato rimpicciolisce tutto allo stesso modo, verso il centro.": "Losing the state shrinks everything in the same way, towards the centre.",
@@ -19,5 +18,6 @@
  "lancetta-q ombra": null,
  "tacca sinistra nome-due": null,
  "lancetta-q due": null,
- "tacca sinistra nome-tre": null
+ "tacca sinistra nome-tre": null,
+ "Canali quantistici: deformazione della sfera": "Quantum channels: deformation of the sphere"
 }

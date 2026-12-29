@@ -1,4 +1,4 @@
-/** Laboratorio «Orologi» (3.8.0): sommare e moltiplicare su un quadrante, le potenze di un numero, l'algoritmo di Euclide
+/** Laboratorio «Aritmetica modulare» (3.8.0): sommare e moltiplicare su un quadrante, le potenze di un numero, l'algoritmo di Euclide
  * con i quadrati. */
 import * as euclide from './orologio/euclide.js';
 import * as giri from './orologio/giri.js';

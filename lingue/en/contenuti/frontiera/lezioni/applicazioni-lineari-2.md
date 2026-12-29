@@ -77,7 +77,7 @@ A function is **injective** when different elements have different images, **sur
 | surjective | $\dim\operatorname{Im}T=\dim W$ | at least one solution for every $\vect{b}$ |
 | bijective | both, hence $\dim V=\dim W$ | exactly one solution for every $\vect{b}$ |
 
-::: legge When start and arrival have the same dimension
+::: legge Injectivity and surjectivity in equal dimension
 If $\dim V=\dim W$ is finite, a linear map is injective exactly when it is surjective.
 :::
 

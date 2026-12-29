@@ -55,7 +55,7 @@ $$\frac1n\Big(1+2\sum_{h\ge1}\rho_h\,\rho'_h\Big),\qquad n_{\text{eff}}=n\,\frac
 
 where the second formula concerns two autoregressions. If one of the two is pure noise, the product is zero and the usual formula is fine: to create imaginary correlations **two** memories are needed.
 
-::: legge The changes
+::: legge Correlation of the changes
 Let $x_t$ and $y_t$ be two independent walks. The correlation between $\Delta x_t=x_t-x_{t-1}$ and $\Delta y_t=y_t-y_{t-1}$ tends to zero as $n$ grows. That between $x_t$ and $y_t$ has no limit: it stays scattered between $-1$ and $1$, however long the series.
 :::
 
@@ -101,7 +101,7 @@ $x$ is $10,12,15,19$ and $z$ is $50,55,59,62$. Calculate the correlation of the 
 
 **The values.** Deviations $-4,-2,1,5$ and $-6.5;\,-1.5;\ 2.5;\ 5.5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0.97$.
 
-**The changes.** $2,3,4$ and $5,4,3$: $r=-1$.
+**Correlation of the changes.** $2,3,4$ and $5,4,3$: $r=-1$.
 
 **The reading.** When $x$ accelerates $z$ slows down. The two correlations answer different questions, and both are right.
 :::
@@ -210,7 +210,7 @@ $w_t$ is a random walk, $x_t=w_t+u_t$ and $y_t=2w_t+v_t$, with $u$ and $v$ indep
 ---
 **The combination.** $y_t-2x_t=v_t-2u_t$: the walk has disappeared and stationary noise remains. It is the rope.
 ---
-**The changes.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ and $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ share only $\varepsilon_t$: if the noises are large compared with $\varepsilon$ the correlation is small, although the two series stay close for ever. Granger called these series **cointegrated**.
+**Correlation of the changes.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ and $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ share only $\varepsilon_t$: if the noises are large compared with $\varepsilon$ the correlation is small, although the two series stay close for ever. Granger called these series **cointegrated**.
 :::
 
 ## Did you get it? {#domande}

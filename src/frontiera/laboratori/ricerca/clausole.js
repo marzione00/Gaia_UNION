@@ -12,7 +12,7 @@ import { colonneQ, nomiSotto, postiPer } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
 
-export const titolo = 'Ricerca: una formula dentro la scatola';
+export const titolo = 'Oracolo di una formula booleana';
 export const predefiniti = { lettere: 3, clausole: ['a b', '¬a c', '¬b ¬c'], passi: 1, passo: 0 };
 const PASSO = 25;
 

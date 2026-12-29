@@ -1,4 +1,4 @@
-/** Laboratorio «Agenti» (3.15.0): leve dai premi sconosciuti, il valore di ogni casella di un labirinto, un sentiero lungo un
+/** Laboratorio «Apprendimento per rinforzo» (3.15.0): leve dai premi sconosciuti, il valore di ogni casella di un labirinto, un sentiero lungo un
  * precipizio imparato cadendo, un'asta tenuta in equilibrio da quattro pesi. */
 import * as asta from './agenti/asta.js';
 import * as leve from './agenti/leve.js';

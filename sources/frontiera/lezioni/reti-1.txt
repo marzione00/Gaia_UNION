@@ -69,8 +69,8 @@ Le buste di Internet sono organizzate così.
 @ | **network**, IP | the journey to the right **computer** | the addresses of the two ends |
 | **collegamento**, Ethernet o Wi-Fi | il passaggio al **vicino** | gli indirizzi delle due schede e un controllo |
 @ | **link**, Ethernet or Wi-Fi | the handing over to the **neighbour** | the addresses of the two cards and a check |
-Ogni strato usa quello di sotto senza sapere come funziona, e offre un servizio a quello di sopra. Una pagina web viaggia uguale su una fibra e su una radio, perché cambia soltanto l'ultima busta.
-@ Every layer uses the one below without knowing how it works, and offers a service to the one above. A web page travels in the same way on a fibre and on a radio, because only the last envelope changes.
+Ogni strato usa quello di sotto senza sapere come funziona, e offre un servizio a quello di sopra. L'aggiunta di un'intestazione a ogni passaggio si chiama **incapsulamento**. Una pagina web viaggia uguale su una fibra e su una radio, perché cambia soltanto l'ultima busta.
+@ Every layer uses the one below without knowing how it works, and offers a service to the one above. Adding a header at every step is called **encapsulation**. A web page travels in the same way on a fibre and on a radio, because only the last envelope changes.
 ::: lettura Quattro buste ¦ Four envelopes
 {{fig:matrioska}}
 ---
@@ -86,7 +86,7 @@ $$\parte{c}{14}+\parte{r}{20}+\parte{t}{20}+\parte{m}{1000}+\parte{c}{4}=1058\;\
 :::
 **Quanto dura un viaggio.** Su ogni tratto un pacchetto paga due tempi diversi. Il tempo di **trasmissione**, $L/R$, serve a spingere gli $L$ bit sulla linea che ne porta $R$ al secondo. Il tempo di **propagazione**, $d/v$, serve al primo bit per percorrere la distanza $d$ alla velocità $v$, che nella fibra è circa $200\,000$ km al secondo. A questi si aggiungono le code nei nodi affollati.
 @ **How long a journey lasts.** On every hop a packet pays two different times. The **transmission** time, $L/R$, serves to push the $L$ bits onto the line that carries $R$ of them per second. The **propagation** time, $d/v$, serves the first bit to travel the distance $d$ at speed $v$, which in fibre is about $200\,000$ km per second. To these are added the queues in crowded nodes.
-::: legge Pacchetti attraverso più tratti ¦ Packets across several hops
+::: legge Tempo di consegna su più tratti ¦ Delivery time over several hops
 Un messaggio diviso in $k$ pacchetti da $L$ bit attraversa $n$ tratti uguali, ciascuno con velocità $R$, ritardo $p$ e nessuna coda, in un tempo
 @ A message divided into $k$ packets of $L$ bits crosses $n$ equal hops, each with rate $R$, delay $p$ and no queue, in a time
 $$T=(n+k-1)\,\frac LR+n\,p.$$

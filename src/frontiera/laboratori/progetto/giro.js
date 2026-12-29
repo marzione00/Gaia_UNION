@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Un giro che passa da tutte';
+export const titolo = 'Commesso viaggiatore: soluzioni approssimate';
 export const predefiniti = {
     citta: [
         [50, 50],

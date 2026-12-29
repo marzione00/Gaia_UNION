@@ -74,7 +74,7 @@ Quasi tutte le serie utili discendono da tre.
 
 Dalle tre si ottengono le altre con operazioni permesse dentro il raggio.
 
-::: legge Derivare e integrare termine per termine
+::: legge Derivazione e integrazione termine a termine
 Se $f(x)=\sum a_nx^n$ ha raggio $R$, dentro il raggio $f$ è derivabile e
 
 $$f'(x)=\sum_{n\ge1}n\,a_nx^{n-1},\qquad\int_0^xf(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}.$$

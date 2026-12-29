@@ -1,5 +1,4 @@
 {
- "La mappa delle classi": "The map of the classes",
  "EXP": null,
  "PSPACE": null,
  "NP": null,
@@ -31,5 +30,6 @@
  "testata {0}": null,
  "qui": null,
  "forte": null,
- "!classe": "class"
+ "!classe": "class",
+ "Mappa delle classi di complessità": "Map of the complexity classes"
 }

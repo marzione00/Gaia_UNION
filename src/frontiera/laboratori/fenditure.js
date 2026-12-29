@@ -1,4 +1,4 @@
-/** Laboratorio «Strade» (3.16.0): due fenditure un arrivo alla volta, frecce che si sommano, un interferometro, un oggetto da
+/** Laboratorio «Interferenza» (3.16.0): due fenditure un arrivo alla volta, frecce che si sommano, un interferometro, un oggetto da
  * trovare senza toccarlo. */
 import * as bomba from './fenditure/bomba.js';
 import * as frecce from './fenditure/frecce.js';

@@ -1,5 +1,4 @@
 {
- "Ricorsione: la pila e l’albero": "Recursion: the stack and the tree",
  "Codice": "Code",
  "Pila delle chiamate": "Call stack",
  "Esecuzione passo per passo": "Step-by-step execution",
@@ -17,5 +16,6 @@
  "nodo": null,
  " qui": null,
  " chiuso": null,
- "px": null
+ "px": null,
+ "Ricorsione: pila e albero delle chiamate": "Recursion: call stack and call tree"
 }

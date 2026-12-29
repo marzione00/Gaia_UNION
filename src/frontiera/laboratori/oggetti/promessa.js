@@ -4,7 +4,7 @@ import { leggiOggetto, raggiunti } from '../../software.js';
 import { casella, el, pulsante, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Una promessa mantenuta dai metodi';
+export const titolo = 'Invariante di un oggetto: stati ammessi';
 export const predefiniti = {
     classe: 'Coppia',
     campi: { a: 2, b: 5 },

@@ -6,7 +6,7 @@ import { casella, pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 
-export const titolo = 'Validazione: quanto può piegarsi una curva';
+export const titolo = 'Errore visto ed errore vero al variare del grado';
 export const predefiniti = { curva: 'onda', n: 12, rumore: 0.25, seme: 2, grado: 1, vera: false };
 const MASSIMO = 11;
 

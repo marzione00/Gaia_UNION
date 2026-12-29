@@ -77,7 +77,7 @@ The **anharmonicity** is $\alpha=f_{12}-f_{01}$, the difference between the seco
 
 **The choice of the ratio.** With $E_J$ similar to $E_C$ the anharmonicity is huge, and the jump depends very strongly on $n_g$, that is on every passing electron. The first charge qubits lived a few nanoseconds for this reason. As the ratio increases the dependence on $n_g$ collapses, while the anharmonicity decreases calmly.
 
-::: legge The transmon's compromise
+::: legge Transmon trade-off
 As $\tfrac{E_J}{E_C}$ grows the disturbance of the charges falls **exponentially**, as $e^{-\sqrt{8E_J/E_C}}$. The anharmonicity, measured relative to $f_{01}$, falls only as a root, $\sqrt{\tfrac{E_C}{8E_J}}$.
 :::
 
@@ -93,7 +93,7 @@ A circuit with a ratio between $30$ and $100$ is called a **transmon**. It was p
 
 (All with $E_C=0.25$ GHz. The values come from the calculation of the levels, without approximations.)
 
-::: legge How fast a gate can be
+::: legge Minimum duration of a gate
 A pulse of length $\tau$ contains frequencies spread over about $\tfrac1\tau$. To leave the level $\ket2$ in peace $\tau$ must be a few times $\tfrac1{|\alpha|}$.
 :::
 

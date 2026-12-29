@@ -63,7 +63,7 @@ Sia $E$ la forma ridotta di $A$, con $r$ pivot. Una base di ciascuno si legge co
 | $\operatorname{Rig}A$ | le righe di $E$ diverse da zero | $r$ |
 | $\operatorname{Ker}A$ | una soluzione per ogni incognita libera, posta a $1$ con le altre libere a $0$ | $n-r$ |
 
-::: legge Righe e colonne hanno la stessa dimensione
+::: legge Uguaglianza del rango per righe e per colonne
 Per ogni matrice $\dim\operatorname{Col}A=\dim\operatorname{Rig}A=\operatorname{rg}A$, quindi $\operatorname{rg}A=\operatorname{rg}A^{\mathsf T}$.
 :::
 

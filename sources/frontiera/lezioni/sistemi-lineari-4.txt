@@ -54,7 +54,7 @@ Moltiplicando di nuovo per $50$ si trova $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+
 @ Multiplying by $50$ again we find $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$. A single sensor, on any street, is enough to know the other three. Knowing also that flows are positive, we can already conclude that at least $450$ cars travel along the third street: even an incomplete solution can give certain information.
 
 # formalismo
-::: definizione Legge dei nodi ¦ The node law
+::: definizione Legge dei nodi ¦ Node law
 In una rete a regime, per ogni nodo la somma dei flussi entranti è uguale alla somma dei flussi uscenti. Con $n$ nodi e $m$ collegamenti si ottiene un sistema di $n$ equazioni in $m$ incognite, i cui coefficienti sono $1$, $-1$ e $0$.
 @ In a network at steady state, at every node the sum of the incoming flows equals the sum of the outgoing flows. With $n$ nodes and $m$ links we obtain a system of $n$ equations in $m$ unknowns, whose coefficients are $1$, $-1$ and $0$.
 :::
@@ -91,7 +91,7 @@ Riconoscere quali quantità sono incognite è spesso il passo decisivo: un probl
 @ Recognising which quantities are unknown is often the decisive step: a problem can be complicated in its data and linear in what we are looking for.
 
 # dimostrazione
-::: legge Il polinomio per $n+1$ punti è uno solo ¦ The polynomial through $n+1$ points is unique
+::: legge Unicità del polinomio interpolatore ¦ Uniqueness of the interpolating polynomial
 Dati $n+1$ punti con ascisse tutte diverse, esiste uno e un solo polinomio di grado al massimo $n$ che passa per tutti.
 @ Given $n+1$ points with all different x-coordinates, there is one and only one polynomial of degree at most $n$ passing through all of them.
 :::

@@ -1,5 +1,4 @@
 {
- "Lente: ingannare una rete con poco": "Lens: fooling a network with very little",
  "un passo nel verso peggiore": "one step in the worst direction",
  "dieci passi": "ten steps",
  "ritocco a caso": "random touch",
@@ -21,5 +20,6 @@
  "spezzata {0} {1}": null,
  "tacca sinistra nome-{0}": null,
  "pallida": null,
- "{0}, sicurezza {1}": "{0}, {1} sure"
+ "{0}, sicurezza {1}": "{0}, {1} sure",
+ "Esempi avversari: perturbazione di un’immagine": "Adversarial examples: perturbation of an image"
 }

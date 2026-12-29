@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { casella } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Derivata: la secante che si avvicina';
+export const titolo = 'Derivata: limite delle rette secanti';
 export const predefiniti = { f: 'x^2', x: [-3, 3], c: 1, h: 1.5 };
 
 const n4 = x => numero(x, 4),

@@ -53,7 +53,7 @@ A whole side, for example $1,3,2$, leaves everything off: each area contains two
 
 **When two questions get along.** $X$ and $Z$ on the same qubit anticommute: swapping them costs a minus sign. A product of $X$ and a product of $Z$ accumulate one for each qubit in common.
 
-::: legge The rule of evens
+::: legge Commutation criterion
 A product of $X$ on the set $A$ and a product of $Z$ on the set $B$ commute if and only if $A$ and $B$ have an **even** number of qubits in common.
 :::
 
@@ -83,7 +83,7 @@ Shor's and Steane's codes have distance three. One writes $[[n,k,d]]$: $[[9,1,3]
 
 **Computing while staying protected.** Applying $H$ to all seven qubits swaps each question of $Z$ with its twin of $X$: the list stays the same, and on the data an $H$ takes place. A CNOT between two blocks is made by pairing the qubits with the same number, seven CNOTs in parallel.
 
-::: legge Gates one by one
+::: legge Transversal gates
 A **transversal** gate acts separately on each place. If one of its parts fails, in each block at most one qubit is spoiled, and the next correction repairs it.
 :::
 
@@ -95,7 +95,7 @@ The triangle of seven qubits is the smallest of a family, the **colour codes**: 
 
 ## The proofs {#dimostrazione}
 
-**The rule of evens.** To bring the product of $Z$ in front of that of $X$ we swap $X$ and $Z$ on each common qubit, and each swap gives $-1$. With an even number of swaps the sign is $+1$. $\square$
+**Commutation criterion.** To bring the product of $Z$ in front of that of $X$ we swap $X$ and $Z$ on each common qubit, and each swap gives $-1$. With an even number of swaps the sign is $+1$. $\square$
 
 **The distance is three.** An $X$ on the set $A$ escapes the questions if the binary sum of the numbers in $A$ is zero. A single number is different from zero; two different numbers have a sum different from zero; three can make it, like $1,2,3$. The sets with sum zero and four elements are products of the cards, which the state does not feel; those with three flip the data. $\square$
 

@@ -78,7 +78,7 @@ Una dimostrazione per induzione si scrive sempre con le stesse quattro mosse.
 
 La stessa tecnica dimostra le somme che si incontrano più spesso. In ognuna il passo consiste nell'aggiungere un addendo ai due membri e nel raccogliere: se la formula è giusta, il raccoglimento riesce sempre.
 
-::: legge Tre somme da ricordare
+::: legge Somme notevoli
 $1+2+\dots+n=\dfrac{n(n+1)}2,\qquad 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6,\qquad 1+2+4+\dots+2^{n}=2^{n+1}-1$
 :::
 

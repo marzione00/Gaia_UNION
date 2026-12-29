@@ -46,9 +46,9 @@ Prevedi chi risponde prima di ogni passo. Poi spunta «Scelta fatta prima di ese
 :::
 
 # formalismo
-Più classi possono offrire la stessa **interfaccia**, cioè gli stessi nomi di metodi con le stesse promesse. Chi le usa scrive `f.area()` e accetta qualunque oggetto la mantenga: si dice che il codice è **polimorfo**, capace di molte forme. Una classe può **discendere** da un'altra: ne eredita i metodi, ne aggiunge, e può **riscrivere** quelli che vuole diversi.
-@ Several classes can offer the same **interface**, that is the same method names with the same promises. Whoever uses them writes `f.area()` and accepts any object that keeps it: the code is said to be **polymorphic**, capable of many forms. A class can **descend** from another: it inherits its methods, adds some, and can **override** those it wants different.
-::: definizione La ricerca di un metodo ¦ The search for a method
+Più classi possono offrire la stessa **interfaccia**, cioè gli stessi nomi di metodi con le stesse promesse. Chi le usa scrive `f.area()` e accetta qualunque oggetto la mantenga: si dice che il codice è **polimorfo**, capace di molte forme. Una classe può **discendere** da un'altra: ne eredita i metodi, ne aggiunge, e può **riscrivere** quelli che vuole diversi. Questo legame si chiama **ereditarietà**.
+@ Several classes can offer the same **interface**, that is the same method names with the same promises. Whoever uses them writes `f.area()` and accepts any object that keeps it: the code is said to be **polymorphic**, capable of many forms. A class can **descend** from another: it inherits its methods, adds some, and can **override** those it wants different. This link is called **inheritance**.
+::: definizione Selezione del metodo ¦ Method lookup
 Quando un oggetto di classe $C$ riceve la chiamata $m$, risponde la prima classe che ha $m$ salendo da $C$:
 @ When an object of class $C$ receives the call $m$, the first class that has $m$, climbing from $C$, answers:
 $$\text{⟦chi¦who⟧}(C,m)=\begin{cases}C&\text{⟦se¦if⟧ }C\text{ ⟦ha¦has⟧ }m\\[2pt]\text{⟦chi¦who⟧}(\text{⟦padre di¦parent of⟧ }C,\;m)&\text{⟦altrimenti¦otherwise⟧}\end{cases}$$
@@ -66,7 +66,7 @@ $$\text{⟦chi¦who⟧}(\parte{o}{\text{⟦Quadrato¦Square⟧}},\;\text{area})=
 :::
 Dentro un metodo, `self.area()` riparte dal basso, mentre `super().area()` prosegue dalla classe sopra quella in cui è scritto: serve a chi vuole **aggiungere** qualcosa alla versione ereditata invece di sostituirla.
 @ Inside a method, `self.area()` starts again from the bottom, while `super().area()` goes on from the class above the one in which it is written: it is for those who want to **add** something to the inherited version instead of replacing it.
-::: legge Poter stare al posto di un altro ¦ Being able to stand in for another
+::: legge Principio di sostituzione ¦ Substitution principle
 Una classe $S$ può sostituire $T$ quando ogni programma che si fida delle promesse di $T$ resta corretto con un oggetto di $S$. Per ogni metodo:
 @ A class $S$ can replace $T$ when every program that relies on the promises of $T$ stays correct with an object of $S$. For every method:
 $$\text{⟦chiede¦asks⟧}_T\Rightarrow\text{⟦chiede¦asks⟧}_S\qquad\qquad\text{⟦garantisce¦guarantees⟧}_S\Rightarrow\text{⟦garantisce¦guarantees⟧}_T$$

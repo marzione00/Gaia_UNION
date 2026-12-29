@@ -52,7 +52,7 @@ Si parte da $1{,}280$ bit e si può scendere fino a $1{,}157$, l'entropia vera: 
 @ We start from $1.280$ bits and can go down to $1.157$, the true entropy: below that level lies the uncertainty of the phenomenon itself, and no model removes it. To lower it we need different data, that is new variables that say something about the category.
 
 # formalismo
-::: definizione Tre usi degli stessi bit ¦ Three uses of the same bits
+::: definizione Segretezza, perplessità, capacità ¦ Secrecy, perplexity, capacity
 - **Segreto.** Una scelta uniforme fra $N$ possibilità, ripetuta $n$ volte, ha $n\log_2N$ bit, e si trova in media dopo metà delle $N^n$ prove.
 @ - **Secret.** A uniform choice among $N$ possibilities, repeated $n$ times, has $n\log_2N$ bits, and is found on average after half of the $N^n$ attempts.
 - **Modello.** Su $m$ esempi, dove il modello assegna probabilità $q_k$ alla risposta giusta, la perdita è $\dfrac1m\sum_k\log_2\dfrac1{q_k}$.

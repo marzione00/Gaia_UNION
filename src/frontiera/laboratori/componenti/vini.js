@@ -8,7 +8,7 @@ import { Piano } from '../piano.js';
 import { assi, finestraDi, pallino, percento, TINTE } from '../punti.js';
 import { legenda } from '../zone.js';
 
-export const titolo = 'Componenti principali: quante tenerne';
+export const titolo = 'Scelta del numero di componenti: quota di varianza';
 export const predefiniti = { tenute: 2, asse: 1, pari: true };
 
 const pronti = new Map(),

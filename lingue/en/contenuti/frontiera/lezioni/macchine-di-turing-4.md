@@ -84,7 +84,7 @@ $$110=\parte{a}{0}\,\parte{b}{1}\,\parte{b}{1}\,\parte{a}{0}\,\parte{b}{1}\,\par
 [b] $1$ : five cases in which it is on at the next step: $110$, $101$, $011$, $010$, $001$
 :::
 
-::: legge Eight rules are enough
+::: legge Universality of rule $110$
 Rule $110$ is **universal**: with a well-chosen starting row it can imitate any Turing machine.
 :::
 
@@ -96,7 +96,7 @@ The problem of the five states was closed by a community born on the Internet in
 
 ## The proofs {#dimostrazione}
 
-::: legge The beaver runs faster than every program
+::: legge Growth of the busy beaver
 No machine computes $BB(n)$. What is more: for every computable function $f$ we have $BB(n)>f(n)$ from a certain $n$ onwards.
 :::
 

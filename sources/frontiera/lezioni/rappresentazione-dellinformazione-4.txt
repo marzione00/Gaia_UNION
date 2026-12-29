@@ -54,7 +54,7 @@ Il primo byte annuncia quanti ne seguono: $110$ per due, $1110$ per tre, $11110$
 # formalismo
 **I testi.** L'elenco si chiama **Unicode**, e il numero di un carattere è il suo **punto di codice**, scritto in esadecimale dopo `U+`. La «A» è `U+0041`, la «è» `U+00E8`, la tazzina `U+2615`.
 @ **Texts.** The list is called **Unicode**, and the number of a character is its **code point**, written in hexadecimal after `U+`. "A" is `U+0041`, "è" is `U+00E8`, the cup `U+2615`.
-::: definizione La scrittura UTF-8 ¦ The UTF-8 encoding
+::: definizione Codifica UTF-8 ¦ UTF-8 encoding
 Il punto di codice si scrive in base due e le sue cifre riempiono i posti $x$, da destra, nella prima forma abbastanza lunga.
 @ The code point is written in base two and its digits fill the places $x$, from the right, in the first form that is long enough.
 | Numeri | Byte | Cifre utili |
@@ -88,7 +88,7 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 @ **Long numbers.** A four-byte integer goes into four consecutive places, and the order is another convention. With the order called **big-endian** the most significant byte comes first, as when we write by hand. With **little-endian** it comes last. The most widespread processors use the second, network protocols the first.
 **Le immagini e i suoni.** Una fotografia è una griglia di $m\times n$ punti, i **pixel**. Di solito ognuno ha tre byte, uno per il rosso, uno per il verde e uno per il blu, da $0$ a $255$. Un suono si misura $f$ volte al secondo, la **frequenza di campionamento**, e ogni misura si arrotonda a $b$ bit.
 @ **Images and sounds.** A photograph is a grid of $m\times n$ points, the **pixels**. Usually each has three bytes, one for red, one for green and one for blue, from $0$ to $255$. A sound is measured $f$ times per second, the **sampling rate**, and every measurement is rounded to $b$ bits.
-::: legge Quanto occupano senza compressione ¦ How much they take without compression
+::: legge Dimensione dei dati senza compressione ¦ Size of uncompressed data
 $$⟦\text{immagine}=m\cdot n\cdot3\ \text{byte}¦\text{image}=m\cdot n\cdot3\ \text{bytes}⟧\qquad⟦\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}¦\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}⟧$$
 :::
 Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4) e di [Codifica senza perdite](unit:entropia-e-informazione-3).

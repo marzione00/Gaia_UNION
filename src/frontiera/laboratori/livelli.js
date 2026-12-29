@@ -1,4 +1,4 @@
-/** Laboratorio «Mappe di livello» (3.7.0): una funzione di due variabili vista dall'alto. Il gradiente e il profilo lungo
+/** Laboratorio «Funzioni di due variabili» (3.7.0): una funzione di due variabili vista dall'alto. Il gradiente e il profilo lungo
  * una direzione, la discesa a passi, un massimo cercato su un vincolo. */
 import { funzione, leggi } from '../analisi.js';
 import * as discesa from './livelli/discesa.js';

@@ -62,7 +62,7 @@ $$S=\frac{X^{\mathsf T}X}{n-1}=\sum_k\lambda_ku_ku_k^{\mathsf T},\qquad \parte{t
 
 The scores of two different components are **uncorrelated**: every dose says something the others do not know, at least along a straight line.
 
-::: legge It cannot be done better
+::: legge Optimality of the principal components
 Among all the ways of writing the examples with $q$ pictures and $q$ doses, the first $q$ eigenvectors give the smallest mean squared error. That error is $\sum_{k>q}\lambda_k$, the variance left out.
 :::
 

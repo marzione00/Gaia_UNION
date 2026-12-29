@@ -1,5 +1,4 @@
 {
- "Le proprietà di una relazione": "The properties of a relation",
  "Aggiungi ciò che manca per renderla": "Add what is missing to make it",
  "elemento pieno tinta-{0}": null,
  "no: manca {0}": "no: {0} is missing",
@@ -16,5 +15,6 @@
  "!simmetrica": "symmetric",
  "!antisimmetrica": "antisymmetric",
  "!transitiva": "transitive",
- "vivo": null
+ "vivo": null,
+ "Proprietà di una relazione": "Properties of a relation"
 }

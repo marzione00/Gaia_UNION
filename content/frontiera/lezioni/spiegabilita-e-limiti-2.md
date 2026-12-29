@@ -67,7 +67,7 @@ Il **valore di Shapley** è la media dei gradini su tutti gli ordini. Raccoglien
 
 $$\phi_j=\sum_{S\not\ni j}\frac{|S|!\,(n-|S|-1)!}{n!}\,\big(v(S\cup\{j\})-v(S)\big).$$
 
-::: legge L'unica divisione con queste regole
+::: legge Unicità dei valori di Shapley
 C'è un solo modo di dividere $v(\text{tutte})-v(\varnothing)$ che rispetti insieme quattro richieste: la somma torna; chi contribuisce allo stesso modo riceve lo stesso; chi non aggiunge mai nulla riceve zero; sommando due giochi si sommano i meriti.
 :::
 

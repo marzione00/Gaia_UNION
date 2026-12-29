@@ -8,7 +8,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino, percento } from '../punti.js';
 
-export const titolo = 'Generare: dal rumore alla forma';
+export const titolo = 'Modelli di diffusione: aggiunta e rimozione del rumore';
 export const predefiniti = { esempi: 'lune', alone: 0.1, passi: 40, seme: 1, passo: 0 };
 /** Gli esempi da cui si impara, spostati attorno all'origine. */
 export const ESEMPI = {

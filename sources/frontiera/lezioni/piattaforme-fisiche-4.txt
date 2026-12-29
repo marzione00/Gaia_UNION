@@ -52,7 +52,7 @@ Gli ioni reggono quindici strati. I circuiti, usati tutti insieme, partono già 
 @ The ions hold fifteen layers. The circuits, all used together, start already below one half: the readings alone are enough to fall to $44\%$. Improving a single item helps as long as it is the worst.
 
 # formalismo
-::: legge Il conto degli errori ¦ The count of errors
+::: legge Probabilità di un'esecuzione corretta ¦ Probability of a correct run
 Se le operazioni sbagliano in modo indipendente con probabilità $\varepsilon_1,\varepsilon_2,\dots$ tutte piccole, la quota di esecuzioni senza guasti è
 @ If the operations fail independently with probabilities $\varepsilon_1,\varepsilon_2,\dots$ all small, the share of runs without faults is
 = $$P=\prod_k(1-\varepsilon_k)\approx e^{-(\varepsilon_1+\varepsilon_2+\cdots)}.$$
@@ -72,7 +72,7 @@ $$P(m)=\tfrac12+\parte{l}{A}\,(1-2r)^m,\qquad\parte{a}{r=0{,}0008},\quad\parte{b
 [l] $A$ : preparazione e lettura spostano la partenza, e lasciano intatto il ritmo della discesa
 @ preparation and reading shift the start, and leave the rhythm of the descent intact
 :::
-::: legge Porte a caso, un numero solo ¦ Random gates, a single number
+::: legge Prova con porte casuali ¦ Randomised benchmarking
 Qualunque [forma](unit:matrici-densita-e-canali-3) abbia il rumore, la media su porte estratte a caso lo rende uguale in tutte le direzioni. Il ritorno a $\ket0$ scende come $(1-2r)^m$, dove $r$ è l'errore medio per porta, uno meno la fedeltà media.
 @ Whatever [shape](unit:matrici-densita-e-canali-3) the noise has, the average over gates drawn at random makes it equal in all directions. The return to $\ket0$ falls as $(1-2r)^m$, where $r$ is the average error per gate, one minus the average fidelity.
 :::
@@ -87,7 +87,7 @@ Qualunque [forma](unit:matrici-densita-e-canali-3) abbia il rumore, la media su 
 = | ⟦fotoni, 2025¦photons, 2025⟧ | ⟦pochi¦few⟧ | $0{,}8\%$, ⟦perdite escluse¦losses excluded⟧ | ⟦fibre ottiche¦optical fibres⟧ |
 La tabella invecchierà in fretta. Il modo di leggerla resta: larghezza, errore, collegamenti, e i tempi, che qui mancano.
 @ The table will age quickly. The way of reading it stays: width, error, connections, and the times, which are missing here.
-::: metodo Sei domande a un annuncio ¦ Six questions for an announcement
+::: metodo Criteri di lettura di un annuncio ¦ Criteria for reading an announcement
 1. L'errore è una **media** o il valore della coppia migliore?
 @ Is the error an **average** or the value of the best pair?
 2. È misurato con una porta alla volta o con tutte insieme?

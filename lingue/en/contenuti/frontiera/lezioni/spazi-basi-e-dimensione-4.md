@@ -53,7 +53,7 @@ The result is $a=2$, $b=-1$, $c=2$, that is $y=2-x+2x^2$: indeed $2-1+2=3$ and $
 
 $$\ell_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j},\qquad \ell_i(x_i)=1,\quad \ell_i(x_j)=0\ \text{for}\ j\neq i.$$
 
-::: legge The basis of the values
+::: legge Lagrange basis
 The polynomials $\ell_0,\dots,\ell_n$ are a basis of $\mathcal P_n$, and the coordinates of a polynomial $p$ with respect to it are its values: $p(x)=p(x_0)\ell_0(x)+\dots+p(x_n)\ell_n(x)$.
 :::
 
@@ -77,7 +77,7 @@ $$H=\begin{pmatrix}0&0&0&\parte{c}{1}&1&1&1\\0&1&1&\parte{c}{0}&0&1&1\\1&0&1&\pa
 [c] $4=100_2$ : the fourth column: if the fourth bit flips, the syndrome is $100$, that is $4$
 :::
 
-::: legge How many errors are corrected
+::: legge Distance and correction capability
 A code with distance $d$ recognises up to $d-1$ errors and corrects up to $\lfloor (d-1)/2\rfloor$. The Hamming code $(7,4)$ has distance $3$: it corrects any single error.
 :::
 

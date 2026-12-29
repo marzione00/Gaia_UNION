@@ -1,5 +1,4 @@
 {
- "Una regola alla volta": "One rule at a time",
  "Indietro": "Back",
  "Ricomincia": "Start again",
  "Il simbolo acceso è quello da sviluppare: toccane un altro per cambiarlo.": "The lit symbol is the one to expand: tap another to change it.",
@@ -11,5 +10,6 @@
  "È del linguaggio, però serviva un’altra: torna indietro.": "It is in the language, though another was needed: go back.",
  "Il simbolo {0} si può sviluppare in {1} modi.": "The symbol {0} can be expanded in {1} ways.",
  "nuovo": null,
- "!fila": "string"
+ "!fila": "string",
+ "Derivazione di una parola": "Derivation of a word"
 }

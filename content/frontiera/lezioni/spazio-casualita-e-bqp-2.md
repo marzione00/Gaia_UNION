@@ -47,13 +47,13 @@ Estrai qualche base. Con $97$ nessuna parlerà mai: è primo. Con $9$ i testimon
 
 ## Il formalismo {#formalismo}
 
-::: definizione BPP
+::: definizione Classe BPP
 La classe dei problemi per cui esiste un algoritmo che lavora in tempo polinomiale, può tirare monete, e su **ogni** ingresso dà la risposta giusta con probabilità almeno $\tfrac23$.
 :::
 
 Il numero $\tfrac23$ è comodo, e un altro qualunque sopra $\tfrac12$ darebbe la stessa classe, grazie alla legge seguente.
 
-::: legge La maggioranza sbaglia di rado
+::: legge Amplificazione per maggioranza
 Se una prova sbaglia con probabilità $p<\tfrac12$, la maggioranza di $k$ prove indipendenti ($k$ dispari) sbaglia con probabilità al più $\bigl(4p(1-p)\bigr)^{k/2}$, che cala esponenzialmente con $k$.
 :::
 
@@ -69,7 +69,7 @@ $$P(\text{errore})=\parte{e}{\sum_{j>k/2}}\binom kj\parte{p}{p}^{j}(1-p)^{k-j}\l
 
 Se l'errore sta **da un lato solo**, come per i testimoni, la maggioranza è superflua: basta che parli **uno**, e $k$ silenzi ingannevoli di fila hanno probabilità al più $p^k$.
 
-::: legge L'impronta di un archivio
+::: legge Impronta polinomiale di un archivio
 Siano $a_0,\dots,a_{n-1}$ e $b_0,\dots,b_{n-1}$ due archivi diversi, con simboli minori del numero primo $p$. Se $r$ è estratto a caso fra $0$ e $p-1$,
 
 $$P\Bigl(\sum_i a_i r^i\equiv\sum_i b_i r^i\pmod p\Bigr)\le\frac{n-1}{p}.$$

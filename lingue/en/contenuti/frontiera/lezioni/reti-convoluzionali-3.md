@@ -71,7 +71,7 @@ The weights depend on the product of the channels, the multiplications also on t
 
 **Filters of side one.** A $1\times1$ filter looks at a single square and all its channels: it mixes them into new combinations. It serves to reduce or increase the number of maps at little cost.
 
-::: legge A classic network
+::: legge Structure of a classic convolutional network
 The network used in $1998$ to read cheques, on $32\times32$ images with one channel:
 
 | layer | output | weights | sees |

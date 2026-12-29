@@ -68,7 +68,7 @@ $$\parte{i}{I(v)}=\#\{\,\parte{p}{j<k}\ :\ \parte{x}{v_j>v_k}\,\}$$
 | selection | $\tfrac{n(n-1)}2$, always | at most $n-1$ exchanges | no advantage |
 | insertion | between $I$ and $I+n-1$ | $I$ boxes | $n-1$ comparisons |
 
-::: legge The work of insertion
+::: legge Cost of insertion sort
 Insertion sort moves the elements by $I(v)$ boxes in all, and makes between $I(v)$ and $I(v)+n-1$ comparisons. Any method that exchanges only **neighbouring** elements needs at least $I(v)$ exchanges.
 :::
 

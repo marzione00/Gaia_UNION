@@ -4,7 +4,7 @@ import { proiezioni } from '../../quantistica.js';
 import { casella, el, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Misura: filtri in fila';
+export const titolo = 'Misure successive con filtri polarizzatori';
 export const predefiniti = { stato: 0, filtri: [45, 90], tolti: [] };
 const NOMI = ['primo filtro', 'secondo filtro', 'terzo filtro'],
     MASSIMO = NOMI.length;

@@ -1,4 +1,4 @@
-/** Laboratorio «Grandezze» (3.16.0): i due numeri che uno strumento può scrivere, strumenti in fila, due grandezze in disaccordo,
+/** Laboratorio «Osservabili» (3.16.0): i due numeri che uno strumento può scrivere, strumenti in fila, due grandezze in disaccordo,
  * un qubit spinto da un'onda. */
 import * as fila from './grandezze/fila.js';
 import * as incertezza from './grandezze/incertezza.js';

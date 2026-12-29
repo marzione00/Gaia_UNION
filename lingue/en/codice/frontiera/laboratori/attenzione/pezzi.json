@@ -1,5 +1,4 @@
 {
- "Attenzione: parole tagliate in pezzi": "Attention: words cut into pieces",
  "!campionamento": "resampling",
  "fusioni imparate": "merges learnt",
  "Una parola a piacere": "Any word you like",
@@ -19,5 +18,6 @@
  "tacca sinistra nome-tappa": null,
  "tacca destra": null,
  "spezzata due": null,
- "pari": null
+ "pari": null,
+ "Scomposizione in token: fusioni successive": "Decomposition into tokens: successive merges"
 }

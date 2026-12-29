@@ -49,7 +49,7 @@ Ogni casella delle parole guarda tre vicine: a sinistra, sopra, in diagonale. Og
 
 ## Il formalismo {#formalismo}
 
-::: metodo Quattro passi
+::: metodo Schema della programmazione dinamica
 1. **I sottoproblemi.** Una famiglia di domande con pochi parametri, che comprenda quella iniziale.
 2. **La ricorrenza.** L'ultima decisione ha poche possibilità; ciascuna porta a un sottoproblema più piccolo.
 3. **L'ordine.** Si riempie la tabella in modo che ogni casella trovi pronte quelle di cui ha bisogno.
@@ -70,7 +70,7 @@ $$D(i,j)=\min\begin{cases}\parte{t}{D(i-1,j)+1}\\\parte{m}{D(i,j-1)+1}\\\parte{c
 
 $D(i,j)$ è la distanza fra le prime $i$ lettere di $x$ e le prime $j$ di $y$. Ai bordi, $D(i,0)=i$ e $D(0,j)=j$. Per parole di $m$ e $n$ lettere le caselle sono $(m+1)(n+1)$: con dieci lettere, $121$ al posto di otto milioni di strade.
 
-::: definizione Zaino
+::: definizione Problema dello zaino
 Con oggetti di peso $p_i$ e valore $v_i$ e capienza $C$, sia $V(i,c)$ il miglior valore usando i primi $i$ oggetti e al più $c$ chili. L'oggetto $i$ si lascia o si prende:
 
 $$V(i,c)=\max\bigl\{V(i-1,c),\;V(i-1,c-p_i)+v_i\bigr\},$$

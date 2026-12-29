@@ -84,7 +84,7 @@ $$R_T=\sum_{t=1}^T\big(\mu^*-\mu_{a_t}\big).$$
 - **Chi può sorprendere.** Si sceglie la leva con il valore **plausibile** più alto: media più un margine che cala con i tiri, $Q_a+\sqrt{\tfrac{2\ln t}{n_a}}$.
 - **A sorte secondo le credenze.** Per ogni leva si tiene una distribuzione dei valori possibili, con la regola di Bayes. Si estrae un valore da ciascuna e si tira la leva che ha estratto il più alto.
 
-::: legge Quanto costa imparare
+::: legge Crescita del rimpianto
 Con una quota fissa di mosse a caso il rimpianto cresce in proporzione al tempo. Le due strategie che guardano l'incertezza hanno un rimpianto che cresce come $\ln T$, e nessuna strategia sempre affidabile può fare molto meglio di così.
 :::
 

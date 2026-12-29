@@ -65,11 +65,11 @@ $$\int_1^\infty\frac{dx}{x^2}=\parte{a}{1-\frac1b}+\parte{c}{\frac1b}\qquad\part
 [b] $b$ : il confine mobile: spostandolo la coda svanisce
 :::
 
-::: legge Le potenze come metro
+::: legge Integrali delle potenze
 $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converge per $p>1$, con valore $\tfrac1{p-1}$, e diverge per $p\le1$. $\displaystyle\int_0^1\frac{dx}{x^p}$ converge per $p<1$, con valore $\tfrac1{1-p}$, e diverge per $p\ge1$.
 :::
 
-Le due metà si rispecchiano. Lontano serve scendere in fretta, vicino a zero serve salire piano. La funzione $\tfrac1x$ fallisce in entrambe.
+Le due metà si rispecchiano. Lontano serve scendere in fretta, vicino a zero serve salire piano. La funzione $\tfrac1x$ sta proprio sul confine e fallisce in entrambe.
 
 Quasi tutti gli altri integrali si giudicano per confronto, senza calcolarli. Con $f$ e $g$ positive:
 

@@ -52,7 +52,7 @@ Le reti che mancano sono quasi sempre strette: campioni con dati ravvicinati, ch
 @ The nets that miss are almost always narrow: samples with data close together, which give an impression of precision. With very skewed data not even Student keeps the promise in full: with ten data it succeeds $90$ times out of a hundred, with thirty $93$, with a hundred $94$.
 
 # formalismo
-::: definizione La legge di Student ¦ Student's law
+::: definizione Distribuzione t di Student ¦ Student's t distribution
 Se $X_1,\dots,X_n$ sono normali, la quantità $T=\dfrac{\bar X-\mu}{s/\sqrt n}$ ha una legge che dipende soltanto da $n$. Si chiama **legge di Student** con $n-1$ **gradi di libertà**. È simmetrica, ha code più pesanti della campana e si confonde con lei quando $n$ cresce.
 @ If $X_1,\dots,X_n$ are normal, the quantity $T=\dfrac{\bar X-\mu}{s/\sqrt n}$ has a law that depends only on $n$. It is called **Student's law** with $n-1$ **degrees of freedom**. It is symmetric, has heavier tails than the bell and merges with it as $n$ grows.
 :::
@@ -82,7 +82,7 @@ $$P\Big(|\parte{s}{T}|>\parte{z}{1{,}96}\Big)\approx\parte{o}{0{,}145}\qquad P\B
 | $100$ | $1{,}98$ | $95\%$ |
 Con gli stessi dati si rispondono altre due domande.
 @ With the same data two more questions are answered.
-::: definizione Deviazione e prossimo dato ¦ Standard deviation and next datum
+::: definizione Intervalli per la deviazione e di previsione ¦ Intervals for the standard deviation and for prediction
 Per dati normali $\dfrac{(n-1)s^2}{\sigma^2}$ segue la legge **chi quadro** con $n-1$ gradi di libertà: isolando $\sigma$ si ha un intervallo per la deviazione. Un'osservazione nuova cade con probabilità $95\%$ in $\bar x\pm t_{n-1}\,s\sqrt{1+\tfrac1n}$, l'**intervallo di previsione**.
 @ For normal data $\dfrac{(n-1)s^2}{\sigma^2}$ follows the **chi-square** law with $n-1$ degrees of freedom: isolating $\sigma$ we have an interval for the standard deviation. A new observation falls with probability $95\%$ in $\bar x\pm t_{n-1}\,s\sqrt{1+\tfrac1n}$, the **prediction interval**.
 :::

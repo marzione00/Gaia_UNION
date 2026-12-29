@@ -1,5 +1,4 @@
 {
- "Spedire senza perdere": "Sending without losing",
  "Dopo una perdita": "After a loss",
  "si rimanda tutto da lì": "resend everything from there",
  "si rimanda il mancante": "resend the missing one",
@@ -21,5 +20,6 @@
  "!scaduto": "timeout",
  "Dopo la perdita chi riceve scarta ciò che arriva fuori posto, e si rimanda tutto da lì. Spedizioni in più: {0}.": "After the loss the receiver discards what arrives out of place, and everything is resent from there. Extra transmissions: {0}.",
  "Chi riceve tiene ciò che arriva fuori posto, e si rimanda soltanto ciò che manca. Spedizioni in più: {0}.": "The receiver keeps what arrives out of place, and only what is missing is resent. Extra transmissions: {0}.",
- "canale usato senza perdite, a lungo andare": "channel used without losses, in the long run"
+ "canale usato senza perdite, a lungo andare": "channel used without losses, in the long run",
+ "Trasmissione affidabile: finestra e conferme": "Reliable transmission: window and acknowledgements"
 }

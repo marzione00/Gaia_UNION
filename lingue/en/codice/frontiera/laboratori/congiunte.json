@@ -1,5 +1,4 @@
 {
- "Due variabili: la tabella e i suoi margini": "Two variables: the table and its margins",
  "Condiziona a X uguale a ": "Condition on X equal to ",
  "Condiziona a Y uguale a ": "Condition on Y equal to ",
  "Y quando X vale {0}": "Y when X equals {0}",
@@ -17,7 +16,6 @@
  "Ricomincia": "Start again",
  "Cambia i pesi delle caselle": "Change the weights of the cells",
  "Conta il rapporto fra i pesi: la tabella li divide per la loro somma.": "What counts is the ratio between the weights: the table divides them by their sum.",
- "Due variabili: la nuvola e la sua retta": "Two variables: the cloud and its line",
  "lab-piano lab-punti lab-nuvola": "lab-piano lab-punti lab-nuvola",
  "valore di X": "value of X",
  "nube viva": "nube viva",
@@ -34,5 +32,7 @@
  "asse": null,
  "nube": null,
  "!covarianza": "covariance",
- "!correlazione": "correlation"
+ "!correlazione": "correlation",
+ "Variabili congiunte: leggi marginali e condizionate": "Joint variables: marginal and conditional distributions",
+ "Variabili congiunte: correlazione e retta di regressione": "Joint variables: correlation and regression line"
 }

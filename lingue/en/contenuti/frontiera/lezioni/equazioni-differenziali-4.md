@@ -58,7 +58,7 @@ $$A=\frac F{\sqrt{(\omega^2-\Omega^2)^2+4\gamma^2\Omega^2}}.$$
 
 The frequency of the response is always that of the push. The oscillator decides how much to respond and with what delay. In a circuit with inductance $L$, resistance $R$ and capacitance $C$ the charge obeys the same equation, with $\omega=\tfrac1{\sqrt{LC}}$ and $2\gamma=\tfrac RL$: turning the knob of the radio changes $C$ and brings the resonance onto the chosen station.
 
-::: definizione The SIR model
+::: definizione SIR model
 A population is divided into fractions: $S$ those who can fall ill, $I$ those who are contagious, $R$ those who have recovered and are immune. With contagion $\beta$ and recovery $g$:
 
 $$S'=-\beta SI,\qquad I'=\beta SI-gI,\qquad R'=gI.$$

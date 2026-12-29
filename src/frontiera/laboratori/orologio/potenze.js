@@ -2,7 +2,7 @@
 import { mcd, ordine, potenza } from '../../discreta.js';
 import { Piano } from '../piano.js';
 
-export const titolo = 'Le potenze su un orologio';
+export const titolo = 'Potenze modulari: periodo';
 export const predefiniti = { a: 5, n: 23 };
 
 export function apri(q) {

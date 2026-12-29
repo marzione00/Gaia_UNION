@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { percento } from '../punti.js';
 import { inPiano, piatto } from './piatto.js';
 
-export const titolo = 'Grandezze: due valori, una media';
+export const titolo = 'Osservabile di un qubit: letture e valore medio';
 export const predefiniti = { m: 0, scarto: 1, asse: 0, stato: 60, quante: 200, unita: '' };
 
 export function apri(q) {

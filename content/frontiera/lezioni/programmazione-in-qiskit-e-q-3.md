@@ -53,7 +53,7 @@ Un gruppo su tre finisce fuori dalla fascia senza avere sbagliato nulla. Un nume
 
 Un esito ha probabilità $p$ e compare $k$ volte in $N$ esecuzioni. La stima è la **frequenza** $f=\tfrac kN$.
 
-::: legge L'incertezza di una frequenza
+::: legge Incertezza di una frequenza
 $$\sigma=\sqrt{\frac{p(1-p)}N}\,,\qquad N=\frac{p(1-p)}{\sigma^2}\,.$$
 
 Circa due volte su tre $f$ dista da $p$ meno di $\sigma$, e circa $95$ volte su cento meno di $2\sigma$.

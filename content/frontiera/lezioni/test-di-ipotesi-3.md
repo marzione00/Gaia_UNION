@@ -49,7 +49,7 @@ Quasi metà della distanza totale, $91{,}5$ su $190{,}4$, viene da una sola case
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il test chi quadro
+::: definizione Test chi quadro
 In una tabella con $r$ righe e $c$ colonne, sia $O$ il conteggio visto in una casella ed $E=\tfrac{\text{totale riga}\,\times\,\text{totale colonna}}{\text{totale}}$ quello atteso se righe e colonne sono indipendenti. La statistica è $\chi^2=\sum\tfrac{(O-E)^2}E$. Con attesi abbastanza grandi, almeno $5$ quasi ovunque, segue la legge chi quadro con $(r-1)(c-1)$ gradi di libertà.
 :::
 

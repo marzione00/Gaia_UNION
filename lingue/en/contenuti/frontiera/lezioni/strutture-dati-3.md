@@ -69,7 +69,7 @@ $$\parte{a}{A}<\parte{x}{x}<\parte{b}{B}<\parte{y}{y}<\parte{c}{C}$$
 
 If the branch that is too long is the middle one, $B$, a single rotation leaves it as it was. First we rotate inside the child, then at the node: two rotations. After an insertion it is enough to correct a single point, the lowest one out of balance.
 
-::: legge An AVL tree is low
+::: legge Height of an AVL tree
 An AVL tree with $n$ keys has height
 
 $$h<1.4405\,\log_2(n+2).$$

@@ -73,7 +73,7 @@ $$\parte{m}{q_{t+1}}=\parte{l}{\delta}\big(\parte{m}{q_t},\parte{i}{x_t}\big)\qq
 [k] $t\to t+1$ : l'orologio trasforma il futuro calcolato nel nuovo presente
 @ the clock turns the calculated future into the new present
 :::
-::: legge Progettare in cinque passi ¦ Designing in five steps
+::: legge Procedimento di progetto ¦ Design procedure
 - Si elencano gli stati, chiedendosi che cosa il circuito deve **ricordare**.
 @ List the states, asking what the circuit must **remember**.
 - Si scrive la tavola: stato, ingressi, stato successivo.

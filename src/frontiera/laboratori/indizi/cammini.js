@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { el, pulsante, scelta } from '../comune.js';
 import { disegnaRete, RETI, sottoIlDito } from './reti.js';
 
-export const titolo = 'Indizi e credenze: chi sa qualcosa di chi';
+export const titolo = 'Cammini aperti e chiusi fra due nodi';
 export const predefiniti = { rete: 'giardino', da: 'I', a: 'S', noti: [] };
 
 export function apri(q) {

@@ -52,7 +52,7 @@ Queste sono le larghezze di cento petali, senza il nome della specie. Fai avanza
 
 Ci si ferma quando nessun punto cambia gruppo.
 
-::: legge Scende sempre, e si ferma
+::: legge Convergenza dell'algoritmo
 Ogni mossa abbassa l'inerzia o la lascia uguale. L'algoritmo finisce dopo un numero finito di passi, in un punto dove nessuna delle due mosse migliora più. Quel punto può essere lontano dal migliore.
 :::
 

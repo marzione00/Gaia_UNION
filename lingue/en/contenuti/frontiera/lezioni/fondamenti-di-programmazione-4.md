@@ -48,7 +48,7 @@ In the second example say in advance where each line will end up. Why does the c
 
 ## The formalism {#formalismo}
 
-::: definizione Parsing and validating
+::: definizione Parsing and validation
 **Parsing** a text means turning it into a datum with a structure, or declaring that the structure is missing. **Validating** a datum means checking that it belongs to the set of admitted values. Let $T$ be the set of texts and $D$ that of the admitted data: the customs post is a function
 
 $$d:T\to D\cup E$$
@@ -71,7 +71,7 @@ $$T\;\parte{d}{\xrightarrow{\;d\;}}\;\parte{n}{D\xrightarrow{\;f\;}R}\;\parte{u}
 
 An exception is caught where one knows **what to do**: an unreadable line is noted and we go on; a missing file is reported to the user of the program. At every other point it is better to let it pass.
 
-::: legge Failing early
+::: legge Early reporting of errors
 If a datum is wrong, the closer to its entrance the error appears, the fewer lines must be reread to explain it. An error at the customs post indicates the line of the file; the same error a thousand instructions later indicates only where the program stumbled.
 :::
 

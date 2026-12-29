@@ -1,5 +1,4 @@
 {
- "Officina: un circuito sulla mappa di una macchina": "Workshop: a circuit on the map of a machine",
  "H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1": null,
  "in linea": "in a line",
  "ad anello": "in a ring",
@@ -26,5 +25,6 @@
  "scelto": null,
  "qui": null,
  "dopo": null,
- "profondità": "depth"
+ "profondità": "depth",
+ "Collegamenti fra qubit: aggiunta di porte SWAP": "Connections between qubits: addition of SWAP gates"
 }

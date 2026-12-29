@@ -3,7 +3,7 @@
 import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'La mappa delle classi';
+export const titolo = 'Mappa delle classi di complessità';
 export const predefiniti = { classe: 'P' };
 
 /** Dalla più grande alla più piccola: `r` è un rettangolo x, y, larghezza, altezza; `o` un ovale cx, cy, rx, ry. */

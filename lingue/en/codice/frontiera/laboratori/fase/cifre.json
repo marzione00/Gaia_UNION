@@ -1,5 +1,4 @@
 {
- "Fase: una cifra alla volta, dall’ultima": "Phase: one digit at a time, from the last",
  "Cifre lette": "Digits read",
  "fase, in giri": "phase, in turns",
  "Ripeti le letture": "Repeat the readings",
@@ -21,5 +20,6 @@
  "tacca cifra-q {0}": null,
  "due": null,
  "uno": null,
- "spenta": null
+ "spenta": null,
+ "Stima iterativa: una cifra per esecuzione": "Iterative estimation: one digit per round"
 }

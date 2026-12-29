@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 import { aDieci, durata, quanto } from './misure.js';
 
-export const titolo = 'Periodo: quanto costa una chiave';
+export const titolo = 'Risorse per una chiave RSA: metodi a confronto';
 export const predefiniti = { bit: 2048, ritmo: 5 };
 /** Gli anni di un singolo processore spesi per la chiave di 829 bit scomposta nel 2020. */
 const ANNI_829 = 2700,

@@ -1,5 +1,4 @@
 {
- "Generare: quanto insistere su una richiesta": "Generating: how much to insist on a request",
  "insistenza sulla richiesta": "insistence on the request",
  "Classe chiesta": "Class requested",
  "!prima": "first",
@@ -14,5 +13,6 @@
  "I punti cadono quasi tutti dove è stato chiesto.": "Almost all the points fall where they were asked to.",
  "dato {0} pallido": null,
  "tacca sinistra nome-{0}": null,
- "tacca sinistra nome-tappa": null
+ "tacca sinistra nome-tappa": null,
+ "Generazione guidata: fedeltà e varietà": "Guided generation: fidelity and variety"
 }

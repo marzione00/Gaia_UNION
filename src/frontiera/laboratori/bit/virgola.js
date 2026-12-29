@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { fila, ribalta, tocco } from './fila.js';
 
-export const titolo = 'Numeri con la virgola mobile';
+export const titolo = 'Virgola mobile: segno, esponente, frazione';
 export const predefiniti = { formato: 'mini', numero: 2.5, bit: undefined, fino: 4 };
 const Y = 50;
 

@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { assi, percento, tabellina } from '../punti.js';
 import { numero } from '../../calcolo.js';
 
-export const titolo = 'Lente: due gruppi e una soglia';
+export const titolo = 'Criteri di equità: due gruppi e una soglia';
 export const predefiniti = { a: [2, 6], b: [3, 4], sogliaA: 0.4, sogliaB: 0.4 };
 const RIGHE = [
     ['persone in cui il fatto accade', 'base'],

@@ -71,7 +71,7 @@ I pesi dipendono dal prodotto dei canali, le moltiplicazioni anche dalla superfi
 
 **Filtri di lato uno.** Un filtro $1\times1$ guarda un quadretto solo e tutti i suoi canali: li mescola in combinazioni nuove. Serve a ridurre o ad aumentare il numero delle mappe spendendo poco.
 
-::: legge Una rete classica
+::: legge Struttura di una rete convoluzionale classica
 La rete con cui nel $1998$ si leggevano gli assegni, su immagini $32\times32$ a un canale:
 
 | strato | uscita | pesi | vede |

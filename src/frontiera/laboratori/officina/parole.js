@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { assi, percento, quote } from '../punti.js';
 import { Palla } from '../giri/palla.js';
 
-export const titolo = 'Officina: parole di H e T';
+export const titolo = 'Approssimazione di una porta con H, S e T';
 export const predefiniti = { asse: [0, 0, 1], angolo: 30, lettere: 4 };
 const MASSIMO = 12,
     /** Oltre questo numero di lettere i punti sulla sfera sarebbero troppi per distinguersi. */

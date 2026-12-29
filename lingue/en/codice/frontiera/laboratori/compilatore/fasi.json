@@ -1,5 +1,4 @@
 {
- "Dal testo alle istruzioni": "From text to instructions",
  "Il testo è una fila di caratteri, spazi compresi.": "The text is a row of characters, spaces included.",
  "La fila di caratteri diventa una fila di pezzi: nomi, numeri, segni. Gli spazi hanno finito il loro lavoro.": "The row of characters becomes a row of tokens: names, numbers, signs. The spaces have done their job.",
  "I pezzi si raccolgono in un albero: chi sta più in basso si calcola prima.": "The tokens gather into a tree: whoever sits lower is computed first.",
@@ -22,5 +21,6 @@
  "!segno": "sign",
  "!numero": "number",
  "!fase": "phase",
- "!istruzioni": "instructions"
+ "!istruzioni": "instructions",
+ "Fasi della compilazione": "Phases of compilation"
 }

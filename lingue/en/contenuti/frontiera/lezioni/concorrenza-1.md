@@ -61,7 +61,7 @@ $$\parte{a}{17\to18}\qquad\parte{b}{17\to18}\qquad\Longrightarrow\qquad\parte{x}
 [x] $x$ : the **shared cell** grows by one instead of two
 :::
 
-::: legge How many interleavings
+::: legge Number of interleavings
 A thread of $n$ actions and one of $m$ alternate in $\binom{n+m}{n}$ ways. With $k$ threads of $n$ actions each they are $\dfrac{(kn)!}{(n!)^k}$.
 :::
 

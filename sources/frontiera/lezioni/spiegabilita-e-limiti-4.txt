@@ -74,7 +74,7 @@ La somma delle due zone colorate è la quota di persone scelte. La parte azzurra
 @ **The errors are shared equally**: same false alarms, same missed cases.
 - **La stessa quota di scelti** in ogni gruppo.
 @ **The same share of people chosen** in every group.
-::: legge Non si può avere tutto ¦ We cannot have everything
+::: legge Incompatibilità dei criteri di equità ¦ Incompatibility of fairness criteria
 Se la frequenza $p$ del fatto è diversa nei due gruppi e il punteggio sbaglia qualche volta, precisione $V$, quota di fatti trovati $T$ e falsi allarmi $F$ non possono essere uguali tutti e tre, perché in ogni gruppo
 @ If the frequency $p$ of the event differs in the two groups and the score sometimes errs, precision $V$, share of events found $T$ and false alarms $F$ cannot all three be equal, because in every group
 = $$F=\frac p{1-p}\cdot\frac{1-V}V\cdot T.$$

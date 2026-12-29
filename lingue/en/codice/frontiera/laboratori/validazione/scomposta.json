@@ -1,5 +1,4 @@
 {
- "Validazione: distorsione, varianza, rumore": "Validation: bias, variance, noise",
  "grado del polinomio": "degree of the polynomial",
  "rumore delle misure": "noise of the measurements",
  "punti per ogni prova": "points for every trial",
@@ -15,5 +14,6 @@
  " lieve": null,
  "!spento": null,
  "!due": null,
- "!uno": null
+ "!uno": null,
+ "Scomposizione dell’errore: distorsione e varianza": "Decomposition of the error: bias and variance"
 }

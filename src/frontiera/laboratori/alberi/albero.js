@@ -6,7 +6,7 @@ import { nomiAssi, percento } from '../punti.js';
 import { dipingi, legenda, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 import { disegnaAlbero } from './disegno.js';
 
-export const titolo = 'Alberi: una domanda dopo l’altra';
+export const titolo = 'Albero di decisione: regioni e profondità';
 export const predefiniti = { dati: 'petali', profondita: 1, minimo: 1, punto: null };
 
 /** L'errore lasciando fuori un punto alla volta, quando mancano dati nuovi. */

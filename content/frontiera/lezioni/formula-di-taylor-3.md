@@ -63,7 +63,7 @@ $$\parte{a}{x}\;\gg\;\parte{b}{x^2}\;\gg\;\parte{c}{x^3}\qquad(x\to0^+)$$
 [c] $x^3$ : in $0{,}1$ vale un millesimo: sul disegno è già l'asse
 :::
 
-::: legge Le regole del calcolo
+::: legge Algebra degli sviluppi
 Se $f$ e $g$ hanno uno sviluppo di ordine $n$, lo hanno anche somma e prodotto: si opera sui polinomi e si scartano le potenze oltre $x^n$. Se $g(0)=0$, lo sviluppo di $f(g(x))$ si ottiene mettendo quello di $g$ dentro quello di $f$. Lo sviluppo di un dato ordine è unico.
 :::
 

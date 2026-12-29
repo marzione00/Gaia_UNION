@@ -81,7 +81,7 @@ $$\bar f_j(v)=\frac1n\sum_{i=1}^nf\big(x_{i1},\dots,v,\dots,x_{ip}\big).$$
 
 The resulting curve says whether the risk rises, falls or has a threshold.
 
-::: legge An explanation is another model
+::: legge Faithfulness and audience of an explanation
 An importance, an average curve, a sentence summarise millions of operations in a few words. Something is always lost. Of every explanation it is worth asking: how **faithful** is it to the model, and for **whom** was it made?
 :::
 

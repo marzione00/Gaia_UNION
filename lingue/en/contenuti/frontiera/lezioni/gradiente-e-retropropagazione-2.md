@@ -69,7 +69,7 @@ The sign $\odot$ is the element-by-element product. It reads like this: the erro
 
 **The last layer.** With the logistic and the surprise as the loss, or with softmax, we have $\delta^{(L)}=p-y$, declared probability minus true answer: the slopes of the activation cancel out.
 
-::: legge What it costs
+::: legge Cost of backpropagation
 For a computation made of sums, products and functions of one variable, calculating **all** the derivatives of the single result costs at most a small multiple of the computation itself, whatever the number of inputs.
 :::
 

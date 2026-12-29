@@ -115,7 +115,12 @@ async def ritorno(v):
     luoghi = [v.luogo()]
     for _ in range(4):
         await pg.keyboard.press('Escape')
-        await pg.wait_for_timeout(1500)
+        # Dove il disegno è lento il tasto arriva con ritardo: si aspetta che il luogo cambi, al massimo venti secondi.
+        for _ in range(80):
+            await pg.wait_for_timeout(250)
+            if v.luogo() != luoghi[-1]:
+                break
+        await pg.wait_for_timeout(750)
         luoghi.append(v.luogo())
     attesi = [
         '/frontiera?lezione=qubit-1',

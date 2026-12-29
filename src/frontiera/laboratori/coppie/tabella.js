@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { fattori, legame } from '../../quantistica.js';
 import { sv } from '../comune.js';
 
-export const titolo = 'Coppie: una tabella di quattro ampiezze';
+export const titolo = 'Stato di due qubit: tabella delle ampiezze';
 export const predefiniti = { ampiezze: [1, 1, 1, 1] };
 const NOMI = ['00', '01', '10', '11'],
     LATO = 78,

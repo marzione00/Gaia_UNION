@@ -1,5 +1,4 @@
 {
- "Periodo: potenze che si ripetono": "Period: powers that repeat",
  "base a": "base a",
  "Numero da scomporre": "Number to factor",
  "a e {0} hanno in comune {1}": "a and {0} have {1} in common",
@@ -21,5 +20,6 @@
  "spezzata uno": null,
  "tacca destra": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Periodo delle potenze e fattori": "Period of the powers and factors"
 }

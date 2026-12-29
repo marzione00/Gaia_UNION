@@ -32,7 +32,7 @@ const via = l =>
     arco = (n, f) => Array.from({ length: n + 1 }, (_, k) => f(k / n));
 
 export function crea(radice, { theta = 60, phi = 45, porte = true, misure = true } = {}) {
-    const L = cornice(radice, 'La sfera di Bloch: un qubit, due angoli', 'lab-bloch');
+    const L = cornice(radice, 'Sfera di Bloch: stato e misura di un qubit', 'lab-bloch');
     let v = vettore(theta * gradi, phi * gradi),
         traccia = null,
         prima = null,

@@ -64,7 +64,7 @@ $$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\math
 [l] $\to$ : i collegamenti fra foglie: per «da $12$ a $28$» si scende una volta e poi si prosegue in fila
 :::
 
-::: legge L'altezza
+::: legge Altezza dell'albero
 Se ogni nodo interno ha almeno $b$ figli, un albero con $h$ piani e $N$ chiavi soddisfa $h\le1+\log_b\!\big(\tfrac N2\big)$ circa. Con $b=200$, quattro piani bastano per oltre un miliardo di chiavi.
 :::
 
@@ -88,7 +88,7 @@ Nel 1970 Rudolf Bayer ed Edward McCreight lavoravano ai laboratori di ricerca de
 
 **Le foglie restano alla stessa profondità.** All'inizio c'è un nodo solo. Un inserimento aggiunge una chiave a una foglia esistente, oppure divide un nodo in due **affiancati**, allo stesso piano. L'unico modo di aggiungere un piano è dividere la radice, e in quel caso ogni foglia scende di uno. Se le profondità erano uguali prima, lo sono dopo. $\square$
 
-**L'altezza.** La radice ha almeno $2$ figli, ogni altro nodo interno almeno $b$. Al piano $h$, quello delle foglie, i nodi sono almeno $2b^{h-2}$, e ogni foglia ha almeno $b$ chiavi se $b\approx\tfrac m2$. Quindi $N\ge2b^{h-1}$, da cui $h\le1+\log_b\tfrac N2$. $\square$
+**Altezza dell'albero.** La radice ha almeno $2$ figli, ogni altro nodo interno almeno $b$. Al piano $h$, quello delle foglie, i nodi sono almeno $2b^{h-2}$, e ogni foglia ha almeno $b$ chiavi se $b\approx\tfrac m2$. Quindi $N\ge2b^{h-1}$, da cui $h\le1+\log_b\tfrac N2$. $\square$
 
 **La giunzione a dizionario è corretta.** Due righe si uniscono se hanno lo stesso valore $v$ nella colonna comune. La riga della tabella piccola è nel dizionario sotto $v$, e quando si arriva alla riga della grande con lo stesso $v$ la si trova. Ogni coppia compare una volta, quando si scorre la sua seconda metà. Il metodo richiede un'**uguaglianza**: per una condizione come $a<b$ il dizionario è inutile. $\square$
 

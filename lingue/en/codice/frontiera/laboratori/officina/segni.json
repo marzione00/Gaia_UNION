@@ -1,5 +1,4 @@
 {
- "Officina: poche righe al posto di tante ampiezze": "Workshop: a few rows in place of many amplitudes",
  "H 2; CNOT 2 1; CNOT 1 0; S 0; H 0": null,
  "Porte eseguite": "Gates run",
  "ampiezze dello stato": "amplitudes of the state",
@@ -18,5 +17,6 @@
  "tacca nome-due": null,
  "qui": null,
  "dopo": null,
- "Dopo {0} le righe restano com’erano: questa porta gira attorno a un asse che lo stato ha già.": "After {0} the rows stay as they were: this gate turns about an axis that the state already has."
+ "Dopo {0} le righe restano com’erano: questa porta gira attorno a un asse che lo stato ha già.": "After {0} the rows stay as they were: this gate turns about an axis that the state already has.",
+ "Formalismo degli stabilizzatori: righe di segni": "Stabilizer formalism: rows of signs"
 }

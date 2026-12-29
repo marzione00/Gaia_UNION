@@ -80,8 +80,8 @@ Lo spazio di un sistema composto contiene tutti questi prodotti e anche le loro 
 | tre sistemi a due stati | $6$ | $8$ |
 | cinquanta sistemi a due stati | $100$ | più di un milione di miliardi |
 
-::: legge Quando la tabella si spiega con due liste
-Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{b}$ esattamente quando $c_{11}c_{22}=c_{12}c_{21}$.
+::: legge Criterio di separabilità
+Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{b}$ esattamente quando $c_{11}c_{22}=c_{12}c_{21}$. Un vettore di questo tipo si dice **separabile**.
 :::
 
 La condizione è un determinante nullo: la tabella $2\times 2$ dei $c_{ij}$ ha rango al massimo $1$.

@@ -1,5 +1,4 @@
 {
- "Sei algoritmi, la stessa fila": "Six algorithms, the same row",
  "a caso": "at random",
  "già in ordine": "already in order",
  "quasi in ordine": "almost in order",
@@ -17,5 +16,6 @@
  "tacca sinistra": null,
  "Il lavoro più piccolo con {0} elementi: {1}. Cambia la fila, e guarda chi crolla.": "The least work with {0} elements: {1}. Change the row, and see who collapses.",
  "elementi": "elements",
- "vince": null
+ "vince": null,
+ "Confronto fra sei algoritmi di ordinamento": "Comparison of six sorting algorithms"
 }

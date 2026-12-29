@@ -6,7 +6,7 @@ import { fraEstremi, scelta } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 import { mappa, pianoUguale } from '../livelli/mappa.js';
 
-export const titolo = 'Affettare una regione';
+export const titolo = 'Regioni semplici: integrazione per fette';
 /** La regione detta due volte: fra due curve in funzione di x, e in `altra` fra due curve in funzione di y. */
 export const predefiniti = {
     f: 'x*y',

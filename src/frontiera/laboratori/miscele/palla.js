@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { Sezione } from './sezione.js';
 
-export const titolo = 'Miscele: un rumore deforma la palla';
+export const titolo = 'Canali quantistici: deformazione della sfera';
 export const predefiniti = { rumore: 'scambio', p: 0.1, volte: 1, stato: 60 };
 const S = new Sezione(136, 160, 106),
     FRASI = {

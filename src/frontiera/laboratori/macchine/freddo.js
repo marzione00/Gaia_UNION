@@ -7,7 +7,7 @@ import { aDieci } from '../periodo/misure.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Macchine: quanto freddo serve';
+export const titolo = 'Occupazione termica di un qubit';
 export const predefiniti = { frequenza: 5, temperatura: 20 };
 const LIVELLO = 214,
     gradi = T => (T < 1000 ? `${numero(T, T < 10 ? 1 : 0)} mK` : `${numero(T / 1000, T < 1e4 ? 1 : 0)} K`),

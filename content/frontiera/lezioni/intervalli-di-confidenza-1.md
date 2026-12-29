@@ -50,7 +50,7 @@ La confidenza si paga in larghezza. Passare dal $95\%$ al $99\%$ allarga la rete
 ## Il formalismo {#formalismo}
 
 ::: definizione Intervallo di confidenza
-Un intervallo $[A,B]$, con $A$ e $B$ calcolati dai dati, ha **livello di confidenza** $1-\alpha$ se $P(A\le\theta\le B)=1-\alpha$ qualunque sia $\theta$. La probabilità riguarda $A$ e $B$, che cambiano da un campione all'altro; $\theta$ è fisso.
+Un intervallo $[A,B]$, con $A$ e $B$ calcolati dai dati, ha **livello di confidenza** $1-\alpha$ se $P(A\le\theta\le B)=1-\alpha$ qualunque sia $\theta$. La probabilità riguarda $A$ e $B$, che cambiano da un campione all'altro; $\theta$ è fisso. La quota di campioni per cui l'intervallo contiene $\theta$ si chiama **copertura**.
 :::
 
 Per costruirlo serve una quantità che contenga il parametro e abbia una legge nota, uguale per ogni valore del parametro: si chiama **pivot**. Per la media di dati a campana con deviazione $\sigma$ nota è $Z=\tfrac{\bar X-\mu}{\sigma/\sqrt n}$. Da $P(-1{,}96\le Z\le 1{,}96)=0{,}95$ si isola $\mu$:

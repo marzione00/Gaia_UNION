@@ -3,7 +3,7 @@ import { mucchio } from '../../algoritmi.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Il più piccolo sempre in cima';
+export const titolo = 'Mucchio: inserimento ed estrazione del minimo';
 export const predefiniti = { mosse: [9, 5, 7, 2, 8, 3, 'togli'], passo: 0 };
 
 export function apri(q) {

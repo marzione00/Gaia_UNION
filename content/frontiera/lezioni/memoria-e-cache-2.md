@@ -71,7 +71,7 @@ Se $E=1$ ogni blocco ha un posto obbligato, e la cache si dice **a posto unico**
 
 Quando un insieme è pieno qualcuno deve uscire. La regola più comune manda via il blocco usato **meno di recente**, in inglese *least recently used*, LRU.
 
-::: legge Tre ragioni per mancare
+::: legge Classificazione dei mancati
 - **Prima visita.** Il blocco entra per la prima volta: nessuna cache lo può evitare.
 - **Poco spazio.** Il blocco mancherebbe anche in una cache libera della stessa grandezza.
 - **Posto conteso.** In una cache libera ci sarebbe ancora: lo ha scacciato un compagno dello stesso insieme.

@@ -51,7 +51,7 @@ La stessa fila di cinque porte fa due cose diverse a seconda di un bit che nessu
 
 ## Il formalismo {#formalismo}
 
-::: legge Tre pezzi e due CNOT
+::: legge Decomposizione di una porta controllata
 Per ogni porta a un qubit $U$ esistono tre porte $A$, $B$, $C$ e una fase $\alpha$ con
 
 $$ABC=I\qquad\text{e}\qquad e^{i\alpha}\,A\,X\,B\,X\,C=U.$$

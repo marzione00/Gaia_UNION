@@ -71,7 +71,7 @@ $$\parte{h}{H^{\otimes(n+1)}}\;\parte{c}{\Bigl(\prod_{k:\,a_k=1}\mathrm{CNOT}_{k
 [r] $\mathrm{CNOT}_{u,\,k}$ : the output controls: if it is $1$, the wires $k$ with $a_k=1$ switch on
 :::
 
-::: legge The algorithm of Bernstein and Vazirani
+::: legge Bernstein-Vazirani algorithm
 If $f(x)=a\cdot x$, the circuit $H^{\otimes n}$, $U_f$ with the output in $\ket-$, $H^{\otimes n}$ gives $a$ with certainty, with a single question. An ordinary machine must ask $n$.
 :::
 

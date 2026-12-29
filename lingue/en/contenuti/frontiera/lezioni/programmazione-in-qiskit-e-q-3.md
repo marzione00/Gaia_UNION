@@ -53,7 +53,7 @@ One group in three ends outside the band without having made any mistake. A numb
 
 An outcome has probability $p$ and appears $k$ times in $N$ runs. The estimate is the **frequency** $f=\tfrac kN$.
 
-::: legge The uncertainty of a frequency
+::: legge Uncertainty of a frequency
 $$\sigma=\sqrt{\frac{p(1-p)}N}\,,\qquad N=\frac{p(1-p)}{\sigma^2}\,.$$
 
 About two times out of three $f$ is within $\sigma$ of $p$, and about $95$ times out of a hundred within $2\sigma$.

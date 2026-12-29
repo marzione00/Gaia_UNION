@@ -3,7 +3,7 @@ import { chiusa, ricorri } from '../../discreta.js';
 import { numero } from '../../calcolo.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Ogni termine dai due precedenti';
+export const titolo = 'Ricorrenze lineari del secondo ordine';
 export const predefiniti = { p: 1, q: 1, inizio: [0, 1], quanti: 12 };
 
 const n3 = x => numero(x, 3),

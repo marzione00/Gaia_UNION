@@ -50,15 +50,15 @@ Le oscillazioni spariscono esattamente quando $\gamma$ raggiunge $\omega$. Con p
 @ The oscillations disappear exactly when $\gamma$ reaches $\omega$. With little damping the period changes too, by very little. Three behaviours so different come out of a single equation: shortly we shall read them in the sign of a discriminant.
 
 # formalismo
-::: legge Variabili separabili ¦ Separable variables
+::: legge Equazioni a variabili separabili ¦ Separable equations
 Se $y'=g(x)\,h(y)$, dove $h(y)\neq0$ si scrive $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ e si ricava $y$. Gli zeri di $h$ danno le soluzioni costanti, da elencare a parte.
 @ If $y'=g(x)\,h(y)$, where $h(y)\neq0$ we write $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ and solve for $y$. The zeros of $h$ give the constant solutions, to be listed separately.
 :::
-::: legge Lineare del primo ordine ¦ First order linear
+::: legge Equazione lineare del primo ordine ¦ First-order linear equation
 Per $y'+p(x)\,y=q(x)$ si prende $P(x)=\int p$ e si moltiplica tutto per $e^{P}$. Il primo membro diventa $\big(e^{P}y\big)'$, e quindi $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
 @ For $y'+p(x)\,y=q(x)$ take $P(x)=\int p$ and multiply everything by $e^{P}$. The left-hand side becomes $\big(e^{P}y\big)'$, and hence $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
 :::
-::: legge Secondo ordine a coefficienti costanti ¦ Second order with constant coefficients
+::: legge Equazione del secondo ordine a coefficienti costanti ¦ Second-order equation with constant coefficients
 Per $y''+by'+cy=0$ si prova $y=e^{rx}$ e si trova l'**equazione caratteristica** $r^2+br+c=0$. Con radici $r_1,r_2$:
 @ For $y''+by'+cy=0$ try $y=e^{rx}$ and find the **characteristic equation** $r^2+br+c=0$. With roots $r_1,r_2$:
 :::

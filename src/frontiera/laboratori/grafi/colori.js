@@ -2,7 +2,7 @@
 import { colora, gradi, numeroCromatico } from '../../discreta.js';
 import { scelta } from '../comune.js';
 
-export const titolo = 'Vicini di colore diverso';
+export const titolo = 'Colorazione golosa dei nodi';
 export const predefiniti = { ordine: 'nome' };
 
 export function comandi(q, rifai) {

@@ -1,5 +1,4 @@
 {
- "Filtri: che cosa accende una rete": "Filters: what lights up a network",
  "campione numero": "sample number",
  "Strato": "Layer",
  "primo, 8 mappe": "first, 8 maps",
@@ -16,5 +15,6 @@
  "tacca sinistra": null,
  "spento": null,
  "usato": null,
- "{0}, sicurezza {1}": "{0}, {1} sure"
+ "{0}, sicurezza {1}": "{0}, {1} sure",
+ "Mappe di una rete addestrata: attivazione e risposta": "Maps of a trained network: activation and answer"
 }

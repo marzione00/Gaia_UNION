@@ -3,7 +3,7 @@ import { inTeX, polinomio, taylor } from '../../analisi.js';
 import { numero, numeroTeX } from '../../calcolo.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Polinomi di Taylor';
+export const titolo = 'Polinomi di Taylor: grado ed errore';
 export const predefiniti = { f: 'sin(x)', x: [-7, 7], y: [-2.5, 2.5], c: 0, grado: 1, punto: 1.5 };
 
 /** Scarto sotto il quale funzione e polinomio, nel disegno, si confondono. */

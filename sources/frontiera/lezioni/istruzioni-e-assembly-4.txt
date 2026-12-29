@@ -52,7 +52,7 @@ Il terzo è ciò che un compilatore scrive al posto di un ciclo che somma $1+2+\
 @ The third is what a compiler writes in place of a loop that adds $1+2+\dots+n$. It has recognised the structure of the loop and has replaced it with its closed formula, $\tfrac{(n-1)(n-2)}2+2n-1=\tfrac{n(n+1)}2$.
 
 # formalismo
-::: legge Le trasformazioni più frequenti ¦ The most frequent transformations
+::: legge Trasformazioni del compilatore ¦ Compiler transformations
 - **Variabili nei registri.** I valori usati spesso restano nei registri, e la memoria si tocca quando serve.
 @ **Variables in registers.** The values used often stay in registers, and memory is touched when needed.
 - **Operazioni più economiche.** $31x$ diventa $32x-x$, uno spostamento e una sottrazione; il resto per $8$ diventa `and` con $7$; la divisione per una costante diventa una moltiplicazione.

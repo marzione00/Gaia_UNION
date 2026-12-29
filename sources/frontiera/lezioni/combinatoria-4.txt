@@ -52,7 +52,7 @@ Le password scartate sono $2368$, quelle ammesse $1728$: la regola elimina più 
 @ The discarded passwords are $2368$, the accepted ones $1728$: the rule eliminates more than half of the possibilities. The centre is empty because a password without lower case, upper case and digits would have no symbols. With longer passwords and real alphabets the price of the rule falls, and shortly we calculate it.
 
 # formalismo
-::: legge Le mani di cinque carte ¦ The hands of five cards
+::: legge Numero delle mani di cinque carte ¦ Number of five-card hands
 Le mani possibili sono $\binom{52}5=2\,598\,960$, tutte ugualmente probabili. Ogni tipo si costruisce scegliendo prima i valori, poi i semi.
 @ The possible hands are $\binom{52}5=2\,598\,960$, all equally probable. Every type is built by choosing first the values, then the suits.
 :::

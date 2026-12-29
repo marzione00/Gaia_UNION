@@ -61,7 +61,7 @@ Segui la discesa fino ai singoli elementi e poi la risalita. L'albero ha quattro
 
 ## Il formalismo {#formalismo}
 
-::: metodo Le quattro domande
+::: metodo Schema di progettazione
 1. **Qual è il problema, detto con precisione?** Si scrive che cosa riceve la funzione e che cosa restituisce, in una frase valida per ogni dimensione.
 2. **Quali casi si risolvono subito?** Sono i casi base. Conviene partire dal più piccolo in assoluto: elenco vuoto, numero zero, importo zero.
 3. **Quale decisione riduce il problema?** Si cercano problemi dello stesso tipo e strettamente più piccoli, che insieme coprano tutte le possibilità senza ripetizioni.

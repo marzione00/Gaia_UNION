@@ -1,5 +1,4 @@
 {
- "Un confronto alla volta": "One comparison at a time",
  "per selezione": "by selection",
  "per inserimento": "by insertion",
  "per fusione": "by merging",
@@ -24,5 +23,6 @@
  "!confronti": "comparisons",
  "!spostamenti": "moves",
  "fermo": null,
- "zona": null
+ "zona": null,
+ "Ordinamento: confronti e spostamenti": "Sorting: comparisons and moves"
 }

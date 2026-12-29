@@ -55,7 +55,7 @@ Let $p$ be prime. The polynomials with coefficients in $\mathbb Z_p$ are added, 
 A polynomial of degree $k\ge1$ is **irreducible** over $\mathbb Z_p$ if it is impossible to write it as a product of two polynomials of degree less than $k$, with coefficients in $\mathbb Z_p$.
 :::
 
-::: legge The field with $p^k$ elements
+::: legge Field with $p^k$ elements
 Let $f$ be irreducible of degree $k$ over $\mathbb Z_p$. The polynomials of degree less than $k$, with sum and product calculated modulo $f$, form a field with $p^k$ elements, denoted $\mathbb F_{p^k}$. For every prime power such a field exists, and there is only one up to names. Its multiplicative group is cyclic.
 :::
 

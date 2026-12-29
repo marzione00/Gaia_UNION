@@ -49,7 +49,7 @@ The discarded passwords are $2368$, the accepted ones $1728$: the rule eliminate
 
 ## The formalism {#formalismo}
 
-::: legge The hands of five cards
+::: legge Number of five-card hands
 The possible hands are $\binom{52}5=2\,598\,960$, all equally probable. Every type is built by choosing first the values, then the suits.
 :::
 

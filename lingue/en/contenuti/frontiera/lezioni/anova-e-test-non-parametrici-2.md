@@ -55,7 +55,7 @@ With two groups the numerator is a single squared deviation, and deviations clos
 
 For the thirty plants of the previous lesson: $3.77$ with $2$ degrees, $10.49$ with $27$, $14.26$ with $29$.
 
-::: definizione The F law
+::: definizione F distribution
 If $U$ and $V$ are independent chi-squares with $a$ and $b$ degrees, $\dfrac{U/a}{V/b}$ follows the **$F$ law with $a$ and $b$ degrees**. It has mean $\tfrac b{b-2}$, close to one. For normal data with equal variance and equal true means, the ratio of the table follows the $F$ law with $k-1$ and $N-k$ degrees.
 :::
 

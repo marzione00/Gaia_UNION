@@ -67,7 +67,7 @@ $$R(f)=\parte{v}{E_P\,[L(y,f(x))]}\qquad \hat R(f)=\parte{s}{\frac1n\sum_{i=1}^n
 :::
 Scegliere la regola con il rischio visto più piccolo sembra naturale. È anche ciò che fanno i minimi quadrati. Il guaio è che la regola scelta e il metro con cui la si misura sono fatti con gli stessi numeri.
 @ Choosing the rule with the smallest seen risk seems natural. It is also what least squares do. The trouble is that the rule chosen and the yardstick that measures it are made with the same numbers.
-::: legge Dati mai usati danno una misura onesta ¦ Unused data give an honest measure
+::: legge Stima del rischio su dati nuovi ¦ Estimate of the risk on new data
 Se $f$ è stata scelta senza guardare gli $m$ esempi della busta chiusa, il suo rischio visto su di loro ha media $R(f)$ e varianza $\tfrac{\operatorname{Var}(L)}m$. Per una classificazione con quota di errori $e$, l'errore standard della misura è $\sqrt{\tfrac{e(1-e)}m}$.
 @ If $f$ was chosen without looking at the $m$ examples in the sealed envelope, its seen risk on them has mean $R(f)$ and variance $\tfrac{\operatorname{Var}(L)}m$. For a classification with a share of errors $e$, the standard error of the measurement is $\sqrt{\tfrac{e(1-e)}m}$.
 :::
@@ -86,7 +86,7 @@ Lo scarto fra i due rischi si chiama **sovradattamento** quando la regola va mol
 @ | badly | well | usually chance, or a mistake in the calculations | check everything again |
 **Il prezzo della scelta.** Anche la seconda pila si consuma. Chi prova cento regole e tiene la migliore sulla pila di scelta riceve un punteggio troppo generoso: ha vinto anche la fortuna. Per questo la terza pila si apre una volta sola.
 @ **The price of choosing.** The second pile wears out too. Whoever tries a hundred rules and keeps the best on the choosing pile receives too generous a score: luck won as well. This is why the third pile is opened only once.
-::: legge Quanto può ingannare la scelta fra molte regole ¦ How much the choice among many rules can deceive
+::: legge Limite uniforme su un insieme finito di regole ¦ Uniform bound over a finite set of rules
 Se si confrontano $M$ regole decise in anticipo, con perdite fra $0$ e $1$, su $n$ esempi, allora con probabilità almeno $1-\delta$ per tutte insieme vale $R(f)\le\hat R(f)+\sqrt{\tfrac{\ln(M/\delta)}{2n}}$.
 @ If we compare $M$ rules decided in advance, with losses between $0$ and $1$, on $n$ examples, then with probability at least $1-\delta$ for all of them together $R(f)\le\hat R(f)+\sqrt{\tfrac{\ln(M/\delta)}{2n}}$.
 :::

@@ -83,7 +83,7 @@ $$\parte{a}{\tfrac12\ket{a}\bra{a}+\tfrac12\ket{b}\bra{b}}=\parte{b}{\tfrac34\ke
 [r] the point : it lies at $z=\tfrac12$, and no measurement tells which chord was used
 :::
 
-::: legge The point inside the sphere
+::: legge Representation in the Bloch sphere
 Every density matrix of a qubit is written in one way only as
 
 $$\rho=\tfrac12\bigl(I+xX+yY+zZ\bigr),\qquad x^2+y^2+z^2\le1.$$
@@ -93,7 +93,7 @@ The three numbers are the means of $X$, $Y$, $Z$, and the point of a recipe is t
 
 The [sphere of states](unit:qubit-2) thus becomes a solid ball: on the surface the pure states, inside the mixtures, at the centre complete chance.
 
-::: metodo Using a density matrix
+::: metodo Calculation with the density matrix
 1. The probability of reading $\ket m$ is $\bra m\rho\ket m$.
 2. The mean of a quantity $A$ is $\operatorname{Tr}(\rho A)$, the sum of the elements on the diagonal of the product.
 3. A gate $U$ transforms $\rho$ into $U\rho U^\dagger$.

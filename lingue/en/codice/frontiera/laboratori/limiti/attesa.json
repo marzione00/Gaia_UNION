@@ -1,5 +1,4 @@
 {
- "Finito, o non ancora": "Finished, or not yet",
  "passi concessi": "steps allowed",
  "ancora in corsa": "still running",
  "partenza {0} {1}": null,
@@ -10,5 +9,6 @@
  "corre": null,
  "ferma": null,
  "qui": null,
- "!finiti": "finished"
+ "!finiti": "finished",
+ "Congettura di Collatz: esecuzione a tempo limitato": "Collatz conjecture: execution with a time limit"
 }

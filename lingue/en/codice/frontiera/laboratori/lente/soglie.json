@@ -1,5 +1,4 @@
 {
- "Lente: due gruppi e una soglia": "Lens: two groups and a threshold",
  "persone in cui il fatto accade": "people for whom the event happens",
  "persone scelte": "people selected",
  "scelte giuste fra le scelte": "right selections among the selected",
@@ -21,5 +20,6 @@
  "spezzata {0}": null,
  "tacca destra nome-{0}": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Criteri di equità: due gruppi e una soglia": "Fairness criteria: two groups and one threshold"
 }

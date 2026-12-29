@@ -54,7 +54,7 @@ Nella valle stretta nessun passo soddisfa entrambe le direzioni. Riscalando $y$ 
 Per una funzione con hessiana $H$ ad autovalori fra $m>0$ e $M$, il **numero di condizionamento** è $\kappa=\tfrac Mm$: quante volte la direzione più ripida è più curva di quella più dolce.
 :::
 
-::: legge Quanto corre la discesa
+::: legge Velocità di convergenza della discesa
 Su una funzione quadratica la discesa converge se e solo se $0<\eta<\tfrac2M$. Il passo migliore è $\eta=\tfrac2{m+M}$, e ogni passo moltiplica l'errore per al massimo $\dfrac{\kappa-1}{\kappa+1}$.
 :::
 

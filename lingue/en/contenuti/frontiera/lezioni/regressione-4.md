@@ -57,7 +57,7 @@ The **leverage** $h_i$ is the place $i$ on the diagonal of $H$: how much $\hat y
 
 As a practical rule we look closely at leverages beyond $\tfrac{2p}n$, standardised residuals beyond $2$ or $3$, Cook's distances close to or above $1$. The sixth point has leverage $0.89$ and distance $16$.
 
-::: legge Removing a datum without redoing the calculation
+::: legge Leave-one-out residual
 The prediction of $y_i$ made without datum $i$ is wrong by $\dfrac{e_i}{1-h_i}$.
 :::
 

@@ -47,7 +47,7 @@ A long stretch is made of two shorter stretches already solved. It is [dynamic p
 
 ## The formalism {#formalismo}
 
-::: definizione Pushdown machine
+::: definizione Pushdown automaton
 An automaton with states $Q$ and a stack of symbols. A move depends on the state, on the symbol read (or on none, $\varepsilon$) and on the top of the stack; it changes state and replaces the top with a row of symbols, even an empty one. It accepts if a sequence of moves finishes the word in a final state.
 :::
 
@@ -61,7 +61,7 @@ $$(\,q,\;\parte{l}{b},\;\parte{c}{A}\,)\;\to\;\parte{r}{(\,r,\;\varepsilon\,)}$$
 [r] $(r,\varepsilon)$ : new state, and nothing in place of $A$: the stack gets shorter
 :::
 
-::: legge Grammars and stacks say the same thing
+::: legge Equivalence of grammars and pushdown automata
 A language has a context-free grammar if and only if a pushdown machine, possibly non-deterministic, recognises it.
 :::
 
@@ -69,7 +69,7 @@ One direction you already know: the machine puts on the stack the expected symbo
 
 **Recognising with any grammar.** Every grammar can be rewritten in **Chomsky form**, where the rules are only $A\to BC$ and $A\to a$. Then this holds:
 
-::: metodo The triangle of Cocke, Younger and Kasami
+::: metodo Cocke-Younger-Kasami algorithm
 1. For every symbol of the word, the variables $A$ with a rule $A\to a$.
 2. For every longer stretch, from short to long, and for every way of cutting it in two: if $B$ derives the left piece, $C$ the right one, and there is $A\to BC$, then $A$ derives the stretch.
 3. The word belongs to the language if $S$ is in the cell at the top.
@@ -90,7 +90,7 @@ A request to a website often passes through two programs: a guard that checks it
 
 ## The proofs {#dimostrazione}
 
-::: legge The pumping lemma for grammars
+::: legge Pumping lemma for context-free languages
 If $L$ is context-free there is a number $p$ such that every $w\in L$ at least $p$ long is divided into $w=uvxyz$ with: $vy\ne\varepsilon$, $\lvert vxy\rvert\le p$, and $uv^kxy^kz\in L$ for every $k\ge0$.
 :::
 

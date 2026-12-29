@@ -88,7 +88,7 @@ Un secondo schema riguarda le ricerche in cui si procede per tentativi. Nel **ba
 
 Sulle strutture ricorsive si ragiona con l'**induzione strutturale**: si dimostra l'affermazione per i casi più semplici, poi si mostra che, se vale per i componenti, vale per il tutto.
 
-::: legge Numeri e operazioni
+::: legge Numero di operazioni in un’espressione
 Un'espressione con $n$ numeri contiene esattamente $n-1$ operazioni, qualunque sia la disposizione delle parentesi.
 :::
 
@@ -96,7 +96,7 @@ Un'espressione con $n$ numeri contiene esattamente $n-1$ operazioni, qualunque s
 
 *Passo.* Un'espressione composta è un'operazione fra due espressioni più semplici, con $a$ e $b$ numeri. Per ipotesi induttiva le due contengono $a-1$ e $b-1$ operazioni. L'intera espressione contiene $a+b$ numeri e $(a-1)+(b-1)+1=(a+b)-1$ operazioni. $\square$
 
-::: legge Nodi e altezza
+::: legge Numero di nodi e altezza
 Un albero binario di altezza $h$, contata in livelli di nodi, ha al massimo $2^h-1$ nodi.
 :::
 

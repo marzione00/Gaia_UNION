@@ -1,4 +1,4 @@
-/** Laboratorio «Stime» (3.13.0): più modi di indovinare un valore messi alla prova su migliaia di campioni, la
+/** Laboratorio «Stima dei parametri» (3.13.0): più modi di indovinare un valore messi alla prova su migliaia di campioni, la
  * verosimiglianza di un parametro, un'opinione che cambia con i dati. */
 import { quadro } from './quadro.js';
 import * as aggiorna from './stime/aggiorna.js';

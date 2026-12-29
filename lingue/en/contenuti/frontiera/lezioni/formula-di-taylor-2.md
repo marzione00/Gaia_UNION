@@ -49,7 +49,7 @@ At every halving the error is divided by about $32$, as the fifth power promises
 
 ## The formalism {#formalismo}
 
-::: definizione The remainder
+::: definizione Remainder of an expansion
 The **remainder** of degree $n$ is what the polynomial lacks to reach the function: $R_n(x)=f(x)-P_n(x)$.
 :::
 

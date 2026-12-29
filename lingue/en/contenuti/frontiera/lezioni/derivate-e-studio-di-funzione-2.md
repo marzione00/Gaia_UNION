@@ -49,7 +49,7 @@ In $\sin(x^2)$ the inner wheel $x^2$ turns ever faster, at rate $2x$, and the de
 
 ## The formalism {#formalismo}
 
-::: legge Four rules
+::: legge Differentiation rules
 $(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
 :::
 

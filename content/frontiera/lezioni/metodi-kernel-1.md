@@ -64,7 +64,7 @@ $$\min_{w,b}\ \parte{w}{\tfrac12\lVert w\rVert^2}\qquad\text{con}\qquad\parte{v}
 
 È un problema convesso con vincoli lineari: la soluzione è unica, se una strada esiste.
 
-::: legge Decidono pochi punti
+::: legge Vettori di supporto
 La soluzione ha la forma
 
 $$w=\sum_i\alpha_iy_ix_i,\qquad \alpha_i\ge0,\qquad \sum_i\alpha_iy_i=0,$$

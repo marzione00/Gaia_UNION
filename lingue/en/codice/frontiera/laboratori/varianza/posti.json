@@ -1,5 +1,4 @@
 {
- "Varianza: soltanto l’ordine": "Variance: only the order",
  "dato più grande": "largest datum",
  "posti medi": "mean ranks",
  "«{0}» supera «{1}»": "“{0}” exceeds “{1}”",
@@ -12,5 +11,6 @@
  "Sui posti p vale {0}, sui valori {1}. Spostando il dato più grande cambia soltanto il secondo, finché l’ordine resta uguale.": "On the ranks p is {0}, on the values {1}. Moving the largest datum changes only the second, as long as the order stays the same.",
  "uno": null,
  "due": null,
- "!medie": "means"
+ "!medie": "means",
+ "Test sui ranghi: dai valori ai posti": "Rank tests: from values to ranks"
 }

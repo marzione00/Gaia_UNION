@@ -1,5 +1,4 @@
 {
- "Derivata: la secante che si avvicina": "Derivative: the secant drawing near",
  "punto x": "point x",
  "distanza h": "distance h",
  "Retta tangente": "Tangent line",
@@ -10,5 +9,6 @@
  "Fra x = {0} e x = {1} la funzione cambia di {2}: la secante ha pendenza {3}.": "Between x = {0} and x = {1} the function changes by {2}: the secant has slope {3}.",
  " La derivata vale {0}.": " The derivative is {0}.",
  " In questo punto la derivata manca.": " At this point there is no derivative.",
- "!assente": "none"
+ "!assente": "none",
+ "Derivata: limite delle rette secanti": "Derivative: limit of the secant lines"
 }

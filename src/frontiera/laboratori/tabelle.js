@@ -1,4 +1,4 @@
-/** Laboratorio «Tabelle» (3.9.0): un'interrogazione clausola per clausola, dipendenze e chiavi, un indice ad albero, le
+/** Laboratorio «Basi di dati» (3.9.0): un'interrogazione clausola per clausola, dipendenze e chiavi, un indice ad albero, le
  * transazioni che si incrociano. */
 import * as albero from './tabelle/albero.js';
 import * as dipendenze from './tabelle/dipendenze.js';

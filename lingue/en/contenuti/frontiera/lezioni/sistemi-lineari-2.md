@@ -76,7 +76,7 @@ $$\parte{p}{x_1}+2\,\parte{l}{x_2}+2\,\parte{l}{x_4}=\parte{b}{3},\qquad \parte{
 [z] $0=0$ : the row that was a repetition of the others
 :::
 
-::: legge The Rouché-Capelli theorem
+::: legge Rouché-Capelli theorem
 The system $A\vect{x}=\vect{b}$ in $n$ unknowns has solutions if and only if $\operatorname{rg}A=\operatorname{rg}(A\mid\vect{b})$. In that case the solutions depend on $n-\operatorname{rg}A$ free parameters.
 :::
 

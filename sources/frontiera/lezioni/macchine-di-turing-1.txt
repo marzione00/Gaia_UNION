@@ -75,7 +75,7 @@ $$\delta(\,\parte{q}{\text{⟦riporto¦carry⟧}},\;\parte{a}{1}\,)=(\,\parte{q}
 :::
 Una **computazione** è una successione di configurazioni, ognuna ricavata dalla precedente con la tabella. Ne sono possibili tre: si ferma nel sì, si ferma nel no, oppure **non si ferma mai**. La terza possibilità mancava negli automi finiti, e sarà la protagonista delle prossime lezioni.
 @ A **computation** is a succession of configurations, each obtained from the previous one with the table. Three are possible: it halts in yes, it halts in no, or it **never halts**. The third possibility was missing in finite automata, and will be the protagonist of the next lessons.
-::: metodo Progettare una macchina ¦ Designing a machine
+::: metodo Progetto di una macchina ¦ Design of a machine
 1. Descrivi a parole le fasi: «scorri fino in fondo», «torna al segno», «controlla». Ogni fase è uno stato.
 @ Describe the phases in words: "scan to the end", "go back to the mark", "check". Every phase is a state.
 2. Ciò che va ricordato in **poche** varianti sta nello stato: «ho visto una $a$».
@@ -93,7 +93,7 @@ Turing arrivò al problema seguendo un corso a Cambridge, in cui il docente doma
 # dimostrazione
 Anche una macchina così piccola si può dimostrare corretta, con un invariante per ogni stato.
 @ Even such a small machine can be proved correct, with an invariant for every state.
-::: legge La macchina aggiunge uno ¦ The machine adds one
+::: legge Correttezza della macchina del successore ¦ Correctness of the successor machine
 Partendo dalla scrittura binaria di $n$, la macchina a due stati si ferma con la scrittura binaria di $n+1$.
 @ Starting from the binary writing of $n$, the two-state machine halts with the binary writing of $n+1$.
 :::

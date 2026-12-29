@@ -1,4 +1,4 @@
-/** Laboratorio «Bit» (3.9.0): la stessa fila di zeri e uno letta come intero, come numero con il segno, come numero con la
+/** Laboratorio «Rappresentazione dei dati» (3.9.0): la stessa fila di zeri e uno letta come intero, come numero con il segno, come numero con la
  * virgola, come carattere. */
 import * as interi from './bit/interi.js';
 import * as somma from './bit/somma.js';

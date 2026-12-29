@@ -7,7 +7,6 @@
  "Riflessione": "Reflection",
  "Rotazione di 90°": "Rotation by 90°",
  "Ingrandimento": "Scaling",
- "Autovettori: la direzione che resta": "Eigenvectors: the direction that stays",
  "Direzione del vettore v: usa le frecce per ruotarlo": "Direction of the vector v: use the arrow keys to rotate it",
  "{0} gradi": "{0} degrees",
  "Ogni direzione resta ferma: tutti i vettori sono autovettori, con λ = {0}.": "Every direction stays put: all vectors are eigenvectors, with λ = {0}.",
@@ -35,5 +34,6 @@
  " si": null,
  "applicata una volta": "applied once",
  "applicata {0} volte": "applied {0} times",
- "Metti v dove sta Av": "Put v where Av is"
+ "Metti v dove sta Av": "Put v where Av is",
+ "Autovettori: ricerca nel piano": "Eigenvectors: search in the plane"
 }

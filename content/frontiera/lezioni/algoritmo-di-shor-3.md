@@ -70,7 +70,7 @@ $$\frac{p_m}{q_m}=\frac{c_m\,p_{m-1}+p_{m-2}}{c_m\,q_{m-1}+q_{m-2}},\qquad\parte
 [a] $\tfrac j6$ : le altre frazioni possibili, a distanza $\tfrac16$
 :::
 
-::: legge Quando la frazione è una ridotta
+::: legge Criterio delle ridotte
 Se $\Bigl|\dfrac yQ-\dfrac kr\Bigr|<\dfrac1{2r^2}$, allora $\dfrac kr$, ridotta ai minimi termini, è una delle ridotte di $\dfrac yQ$.
 :::
 
@@ -84,7 +84,7 @@ Una lettura vicina a un picco dista da $k\tfrac Qr$ al più mezzo posto, quindi 
 - fare un'altra lettura, e prendere il minimo comune multiplo dei due denominatori;
 - cambiare base, se il numero è piccolo e il tentativo costa poco.
 
-::: legge L'algoritmo di Shor, per intero
+::: legge Algoritmo di Shor
 Per scomporre $n$, dispari e con almeno due fattori primi diversi: si sceglie $a$ a caso e si controlla $\operatorname{MCD}(a,n)=1$; si eseguono una o più letture quantistiche; le frazioni continue danno $r$; se $r$ è pari e $a^{r/2}\not\equiv-1$, i fattori sono $\operatorname{MCD}(a^{r/2}\pm1,n)$. Altrimenti si ricomincia. In media bastano pochi giri, e il risultato si verifica con una moltiplicazione.
 :::
 

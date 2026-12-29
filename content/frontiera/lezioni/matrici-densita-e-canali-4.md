@@ -55,13 +55,13 @@ Una caduta con probabilità piccola $\gamma$ a ogni istante, ripetuta senza sost
 
 $$x(t)=x\,e^{-t/T_2},\qquad y(t)=y\,e^{-t/T_2},\qquad z(t)=1-(1-z)\,e^{-t/T_1}.$$
 
-::: definizione I due tempi
+::: definizione Tempi di rilassamento e di coerenza
 $T_1$ è il tempo di **rilassamento**: quanto dura l'energia di $\ket1$ prima di finire nell'ambiente. $T_2$ è il tempo di **coerenza**: quanto dura l'accordo fra $\ket0$ e $\ket1$ in una sovrapposizione. La perdita di quest'accordo si chiama **decoerenza**.
 :::
 
 Dopo un tempo $T$ resta il $37\%$, dopo $3T$ il $5\%$. (La formula di $z$ suppone un ambiente freddo, che porta ogni cosa in $\ket0$.)
 
-::: legge I due tempi non sono indipendenti
+::: legge Relazione fra i due tempi
 Se i soli disturbi del segno agiscono con un tempo $T_\varphi$,
 
 $$\frac1{T_2}=\frac1{2T_1}+\frac1{T_\varphi},\qquad\text{quindi}\quad T_2\le2T_1.$$
@@ -83,7 +83,7 @@ $$\parte{a}{\delta\,\tfrac t2}\;\longrightarrow\;\parte{p}{-\delta\,\tfrac t2}\;
 
 L'eco fu scoperta da Erwin Hahn nel $1950$, sui nuclei degli atomi, ed è rimasta uno strumento di base della risonanza magnetica. Negli annunci compaiono infatti due valori: $T_2^*$, misurato senza eco, e $T_2$, misurato con uno o più impulsi. Il secondo è di solito più grande, e un confronto onesto li tiene distinti.
 
-::: legge Quanto costa aspettare
+::: legge Errore dovuto all'attesa
 Un'attesa breve $t$ abbassa la fedeltà media di circa
 
 $$1-F\approx\frac t{6T_1}+\frac t{3T_2}.$$
@@ -91,7 +91,7 @@ $$1-F\approx\frac t{6T_1}+\frac t{3T_2}.$$
 Nessuna porta può sbagliare meno di così, perché anche la porta migliore dura un certo tempo.
 :::
 
-::: metodo Leggere i tempi di una macchina
+::: metodo Interpretazione dei tempi di una macchina
 1. Dividi $T_1$ e $T_2$ per la durata di una porta: conta il rapporto, più dei microsecondi.
 2. Controlla che $T_2\le2T_1$. Se è molto più piccolo, il problema è il segno.
 3. Confronta $T_2^*$ e $T_2$: una grande differenza indica disturbi lenti, che l'eco cancella.

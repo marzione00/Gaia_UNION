@@ -3,7 +3,7 @@ import { derivata } from '../../analisi.js';
 import { numero } from '../../calcolo.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Una curva e la sua derivata';
+export const titolo = 'Studio di funzione: segno della derivata';
 export const predefiniti = { f: 'x^3-3*x', x: [-2.5, 2.5], c: -1.5 };
 
 const CURVATURA_ZERO = 1e-6;

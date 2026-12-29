@@ -83,7 +83,7 @@ $$\text{⟦numero¦number⟧}=\parte{a}{q_0}+2\,\parte{b}{q_1}+4\,\parte{c}{q_2}
 = | OpenQASM | `if (c[0]) x q[2];` |
 La riga di Qiskit aggiunge al circuito un blocco con una condizione, che la macchina valuterà da sola. In Q# è un `if` qualunque, perché il programma intero descrive ciò che accade durante l'esecuzione.
 @ The Qiskit line adds to the circuit a block with a condition, which the machine will evaluate by itself. In Q# it is an `if` like any other, because the whole program describes what happens during the run.
-::: legge Una misura si può rimandare ¦ A measurement can be postponed
+::: legge Principio della misura differita ¦ Principle of deferred measurement
 Misurare un qubit e poi applicare $U$ a un altro se l'esito è $1$ dà le stesse probabilità finali di una $U$ controllata dal primo qubit, seguita dalla sua misura.
 @ Measuring a qubit and then applying $U$ to another one if the outcome is $1$ gives the same final probabilities as a $U$ controlled by the first qubit, followed by its measurement.
 :::

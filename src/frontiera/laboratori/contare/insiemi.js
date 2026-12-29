@@ -3,7 +3,7 @@ import { mcd, zone } from '../../discreta.js';
 import { numero } from '../../calcolo.js';
 import { sv } from '../comune.js';
 
-export const titolo = 'Tre insiemi che si sovrappongono';
+export const titolo = 'Inclusione ed esclusione su tre insiemi';
 /** I multipli di tre numeri fra 1 e `n`; con `quanti`, invece, i sette conteggi di un'indagine già fatta. */
 export const predefiniti = { n: 100, divisori: [2, 3, 5], quanti: undefined, nomi: undefined };
 

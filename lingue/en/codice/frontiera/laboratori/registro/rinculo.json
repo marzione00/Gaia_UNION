@@ -1,5 +1,4 @@
 {
- "Registro: chi cambia sotto un CNOT": "Register: who changes under a CNOT",
  "CNOT": null,
  "CZ": null,
  "Qubit 1, controllo": "Qubit 1, control",
@@ -18,5 +17,6 @@
  "tacca nome-tappa": null,
  "tacca cifre-q": null,
  "!prima": "before",
- "!dopo": "after"
+ "!dopo": "after",
+ "Rinculo di fase in un CNOT": "Phase kickback in a CNOT"
 }

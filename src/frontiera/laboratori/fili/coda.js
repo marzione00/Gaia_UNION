@@ -4,7 +4,7 @@ import { coda } from '../../software.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Quanti posti in coda?';
+export const titolo = 'Produttore e consumatore: coda limitata';
 export const predefiniti = {
     produce: [1, 1, 1, 1, 6, 1, 1, 1, 1, 4],
     consuma: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2],

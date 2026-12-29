@@ -45,7 +45,7 @@ Nel primo esempio scrivi le prove che mancano finché tutti gli errori sono scop
 
 Una **prova** è un ingresso insieme all'esito che ci si aspetta. L'esito atteso viene da ciò che il programma **deve** fare: copiarlo da ciò che fa vuol dire promuovere l'errore a regola.
 
-::: definizione Classi, confini, copertura
+::: definizione Classi di equivalenza, confini, copertura
 Una **classe di equivalenza** è un insieme di ingressi che il programma dovrebbe trattare allo stesso modo. Un **confine** è una coppia di ingressi vicini in classi diverse. La **copertura** dice quale parte delle righe, o delle uscite di ogni scelta, è stata eseguita da almeno una prova.
 :::
 

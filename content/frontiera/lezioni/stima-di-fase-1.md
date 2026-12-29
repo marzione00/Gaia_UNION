@@ -69,7 +69,7 @@ $$\parte{h}{H}\,\cdot\,\parte{u}{\text{controllata-}U}\,\cdot\,\parte{h}{H}:\qqu
 [p] $P(0)$ : $1$ se la porta è ferma, $0$ se la fase è mezzo giro
 :::
 
-::: legge La prova di Hadamard
+::: legge Prova di Hadamard
 Per uno stato qualunque $\ket\psi$, il controllo fra due $H$ dà $0$ con probabilità $\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr)$. Se prima dell'ultima $H$ si aggiunge una $S^\dagger$, la probabilità è $\tfrac12\bigl(1+\operatorname{Im}\langle\psi|U|\psi\rangle\bigr)$. Per uno stato proprio sono $\tfrac12(1+\cos2\pi\varphi)$ e $\tfrac12(1+\sin2\pi\varphi)$.
 :::
 
@@ -89,7 +89,7 @@ Un orologio al cesio funziona così. Un impulso mette ogni atomo in una sovrappo
 
 ## Le dimostrazioni {#dimostrazione}
 
-**La prova di Hadamard.** Dopo la prima $H$ e la porta controllata lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. L'ultima $H$ mette in $\ket0$ la parte $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. Il quadrato della sua lunghezza è
+**Prova di Hadamard.** Dopo la prima $H$ e la porta controllata lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket\psi+\ket1U\ket\psi\bigr)$. L'ultima $H$ mette in $\ket0$ la parte $\tfrac12\bigl(\ket\psi+U\ket\psi\bigr)$. Il quadrato della sua lunghezza è
 
 $$\tfrac14\bigl(1+1+\langle\psi|U|\psi\rangle+\langle\psi|U^\dagger|\psi\rangle\bigr)=\tfrac12\bigl(1+\operatorname{Re}\langle\psi|U|\psi\rangle\bigr),$$
 

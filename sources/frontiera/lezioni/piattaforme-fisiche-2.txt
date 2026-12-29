@@ -80,7 +80,7 @@ L'**anarmonia** è $\alpha=f_{12}-f_{01}$, la differenza fra il secondo gradino 
 :::
 **La scelta del rapporto.** Con $E_J$ simile a $E_C$ l'anarmonia è enorme, e il salto dipende moltissimo da $n_g$, cioè da ogni elettrone di passaggio. I primi qubit a carica vivevano pochi nanosecondi per questo. Aumentando il rapporto la dipendenza da $n_g$ crolla, mentre l'anarmonia si riduce con calma.
 @ **The choice of the ratio.** With $E_J$ similar to $E_C$ the anharmonicity is huge, and the jump depends very strongly on $n_g$, that is on every passing electron. The first charge qubits lived a few nanoseconds for this reason. As the ratio increases the dependence on $n_g$ collapses, while the anharmonicity decreases calmly.
-::: legge Il compromesso del transmon ¦ The transmon's compromise
+::: legge Compromesso del transmon ¦ Transmon trade-off
 Al crescere di $\tfrac{E_J}{E_C}$ il disturbo delle cariche cala **esponenzialmente**, come $e^{-\sqrt{8E_J/E_C}}$. L'anarmonia, misurata in confronto a $f_{01}$, cala soltanto come una radice, $\sqrt{\tfrac{E_C}{8E_J}}$.
 @ As $\tfrac{E_J}{E_C}$ grows the disturbance of the charges falls **exponentially**, as $e^{-\sqrt{8E_J/E_C}}$. The anharmonicity, measured relative to $f_{01}$, falls only as a root, $\sqrt{\tfrac{E_C}{8E_J}}$.
 :::
@@ -95,7 +95,7 @@ Un circuito con rapporto fra $30$ e $100$ si chiama **transmon**. Fu proposto a 
 = | $100$ | $6{,}81$ | $-274$ | $6$ Hz |
 (Tutti con $E_C=0{,}25$ GHz. I valori vengono dal calcolo dei livelli, senza approssimazioni.)
 @ (All with $E_C=0.25$ GHz. The values come from the calculation of the levels, without approximations.)
-::: legge Quanto può essere veloce una porta ¦ How fast a gate can be
+::: legge Durata minima di una porta ¦ Minimum duration of a gate
 Un impulso lungo $\tau$ contiene frequenze sparse per circa $\tfrac1\tau$. Per lasciare in pace il livello $\ket2$ serve $\tau$ di qualche volta $\tfrac1{|\alpha|}$.
 @ A pulse of length $\tau$ contains frequencies spread over about $\tfrac1\tau$. To leave the level $\ket2$ in peace $\tau$ must be a few times $\tfrac1{|\alpha|}$.
 :::

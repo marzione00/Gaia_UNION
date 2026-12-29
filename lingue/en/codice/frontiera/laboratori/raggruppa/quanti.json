@@ -1,5 +1,4 @@
 {
- "Raggruppamento: quanti gruppi ci sono": "Clustering: how many groups there are",
  "quanti centri": "how many centres",
  "tacca sinistra nome-{0}": null,
  "spezzata {0}": null,
@@ -15,5 +14,6 @@
  "!uno": null,
  "!due": null,
  "!tre": null,
- "!sagoma": "silhouette"
+ "!sagoma": "silhouette",
+ "Scelta del numero di gruppi: tre criteri": "Choice of the number of clusters: three criteria"
 }

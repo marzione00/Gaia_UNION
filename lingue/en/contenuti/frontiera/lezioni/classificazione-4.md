@@ -65,7 +65,7 @@ The function is called **softmax**: it is a softened maximum. With two classes a
 
 For the digits there are $10\times(64+1)=650$ coefficients, with three hundred examples. We need a brake, the same as in regression.
 
-::: legge Straight borders
+::: legge Geometry of the decision regions
 The border between two classes is the hyperplane $z_j=z_k$, and the region of every class is a convex polyhedron. If two digits $5$ are recognised, every weighted mean of their grids is.
 :::
 

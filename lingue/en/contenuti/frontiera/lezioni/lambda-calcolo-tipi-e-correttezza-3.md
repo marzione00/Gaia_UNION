@@ -47,7 +47,7 @@ Solve the equations one at a time. In the fourth case an impossible one appears:
 
 **Types** are built from some base types, such as Num and Bool, and from the arrow: $A\to B$ is the type of the functions from $A$ to $B$. The arrow groups to the **right**: $A\to B\to C$ means $A\to(B\to C)$, the function that receives an $A$ and waits for a $B$.
 
-::: definizione Three rules
+::: definizione Typing rules
 - **Variable.** $x$ has the type assigned to it.
 - **Function.** If, assuming $x:A$, the body has type $B$, then $\lambda x.\,t:A\to B$.
 - **Application.** If $t:A\to B$ and $u:A$, then $t\;u:B$.
@@ -62,9 +62,9 @@ $$\frac{t:\parte{a}{A}\to\parte{b}{B}\qquad u:\parte{a}{A}}{t\;u:\parte{b}{B}}$$
 [b] $B$ : what comes out of the application
 :::
 
-To **deduce** a type we give an unknown to every piece, write an equation for every application, "what it accepts equals what it receives", and solve the system by substitution. If two different shapes must coincide, like Num and Bool, the term is rejected.
+To **deduce** a type we give an unknown to every piece, write an equation for every application, "what it accepts equals what it receives", and solve the system by substitution. If two different shapes must coincide, like Num and Bool, the term is rejected. The procedure is called **type inference**.
 
-::: legge What a type promises
+::: legge Properties of typed terms
 - **It is preserved.** If $t:A$ and $t$ reduces to $t'$, then $t':A$.
 - **It arrives.** A term with a type, reduced in any order, always reaches a normal form.
 - **It is found.** An algorithm says whether a term has a type, and gives the most general one.

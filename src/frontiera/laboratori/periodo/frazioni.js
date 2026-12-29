@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino, tabellina } from '../punti.js';
 import { aDieci } from './misure.js';
 
-export const titolo = 'Periodo: dalla lettura al denominatore';
+export const titolo = 'Frazioni continue: dalla lettura al periodo';
 export const predefiniti = { n: 21, base: 2, qubit: 9, lettura: 427, seme: 1 };
 
 export function apri(q) {

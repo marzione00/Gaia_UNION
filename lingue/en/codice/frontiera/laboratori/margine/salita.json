@@ -1,5 +1,4 @@
 {
- "Kernel: sollevare i punti": "Kernels: raising the points",
  "prodotto: xy": "product: xy",
  "quadrato: (xy + 1)²": "square: (xy + 1)²",
  "campana: exp(−γ(x − y)²)": "bell: exp(−γ(x − y)²)",
@@ -18,5 +17,6 @@
  "!cinque": null,
  "!tre": null,
  " segnata": null,
- "{0} e {1}": "{0} and {1}"
+ "{0} e {1}": "{0} and {1}",
+ "Trasformazione dei dati e tabella del kernel": "Transformation of the data and kernel table"
 }

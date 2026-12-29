@@ -56,7 +56,7 @@ La prima ha un minimo in $-1$ e un massimo in $1$. La seconda ha due minimi e un
 $c$ è un **massimo locale** se $f(c)\ge f(x)$ per tutti gli $x$ abbastanza vicini. $f$ è **convessa** su un intervallo se il segmento fra due punti del grafico sta sempre sopra la curva, **concava** se sta sotto. Un **flesso** è un punto in cui si passa dall'una all'altra.
 @ $c$ is a **local maximum** if $f(c)\ge f(x)$ for all $x$ close enough. $f$ is **convex** on an interval if the segment between two points of the graph always lies above the curve, **concave** if it lies below. An **inflection point** is a point where we pass from one to the other.
 :::
-::: legge I segni che contano ¦ The signs that matter
+::: legge Segno delle derivate e andamento ¦ Sign of the derivatives and behaviour
 Su un intervallo: $f'>0$, cresce; $f'<0$, decresce; $f''>0$, convessa; $f''<0$, concava. In un punto stazionario $c$: se $f''(c)>0$ è un minimo locale, se $f''(c)<0$ un massimo locale, se $f''(c)=0$ il criterio tace.
 @ On an interval: $f'>0$, it increases; $f'<0$, it decreases; $f''>0$, convex; $f''<0$, concave. At a stationary point $c$: if $f''(c)>0$ it is a local minimum, if $f''(c)<0$ a local maximum, if $f''(c)=0$ the test is silent.
 :::

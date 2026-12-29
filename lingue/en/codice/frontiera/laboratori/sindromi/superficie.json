@@ -1,5 +1,4 @@
 {
- "Sindromi: una superficie di qubit": "Syndromes: a surface of qubits",
  "probabilità di una X su ogni qubit": "probability of an X on each qubit",
  "Errori a caso": "Random errors",
  "Duemila prove": "Two thousand trials",
@@ -14,5 +13,6 @@
  "Errori e rimedio, insieme, formano una fila che attraversa la superficie da un bordo all’altro: il dato è cambiato.": "Errors and remedy together form a chain that crosses the surface from one edge to the other: the data has changed.",
  "distanza": "distance",
  "rimedio": "remedy",
- "tacca sinistra": null
+ "tacca sinistra": null,
+ "Codice di superficie: decodifica delle sindromi": "Surface code: decoding of the syndromes"
 }

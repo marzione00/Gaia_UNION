@@ -61,7 +61,7 @@ $$\parte{a}{I(s_0)}\qquad\quad\parte{b}{I(s)\;\Rightarrow\;I(m(s))}\qquad\quad\p
 [c] $s$ : the **fields**, behind the glass, change only at the hand of the methods
 :::
 
-::: legge The promise stays
+::: legge Preservation of the invariant
 If the promise holds at construction, if every method preserves it and if nobody else writes into the fields, then it holds after any sequence of calls, however long.
 :::
 
@@ -75,7 +75,7 @@ In the nineteen-sixties, in Oslo, Ole-Johan Dahl and Kristen Nygaard were writin
 
 ## The proofs {#dimostrazione}
 
-**The promise stays.** We proceed by induction on the number $n$ of calls. With $n=0$ the state is $s_0$, and $I(s_0)$ holds by the first obligation. Suppose that after $n$ calls the state $s_n$ respects the promise. Between one call and the next nobody writes into the fields, so call $n+1$ still finds $s_n$; the method $m$ produces $s_{n+1}=m(s_n)$, and by the second obligation $I(s_{n+1})$ is true. $\square$
+**Preservation of the invariant.** We proceed by induction on the number $n$ of calls. With $n=0$ the state is $s_0$, and $I(s_0)$ holds by the first obligation. Suppose that after $n$ calls the state $s_n$ respects the promise. Between one call and the next nobody writes into the fields, so call $n+1$ still finds $s_n$; the method $m$ produces $s_{n+1}=m(s_n)$, and by the second obligation $I(s_{n+1})$ is true. $\square$
 
 **Where the glass is needed.** In the proof there is a short sentence, "between one call and the next nobody writes into the fields". If any line of the program can do so, the induction breaks there. With the glass, to check an object with $k$ methods $k+1$ verifications are enough. Without it, we must look at every line of the program that touches those fields, and look again every time one is added. $\square$
 

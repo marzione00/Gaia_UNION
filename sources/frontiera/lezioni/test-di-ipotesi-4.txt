@@ -54,7 +54,7 @@ Con zero ipotesi vere la soglia semplice continua a dichiarare cinque scoperte s
 # formalismo
 Con $m$ test indipendenti senza alcun effetto, la probabilità di almeno un falso allarme è $1-(1-\alpha)^m$: $64\%$ con $m=20$, $99{,}4\%$ con $m=100$.
 @ With $m$ independent tests without any effect, the probability of at least one false alarm is $1-(1-\alpha)^m$: $64\%$ with $m=20$, $99.4\%$ with $m=100$.
-::: definizione Due garanzie ¦ Two guarantees
+::: definizione Errore di famiglia e quota di false scoperte ¦ Family-wise error and false discovery rate
 **Errore di famiglia**: la probabilità di anche un solo falso allarme fra gli $m$ test. **Quota di false scoperte**: il valore atteso del rapporto fra falsi allarmi e ipotesi dichiarate.
 @ **Family-wise error**: the probability of even a single false alarm among the $m$ tests. **False discovery rate**: the expected value of the ratio between false alarms and declared hypotheses.
 :::

@@ -70,7 +70,7 @@ $$\text{qubit }k:\quad\parte{h}{H}\ \text{then}\ \ \parte{p}{P\bigl(\tfrac\pi2\b
 [s] $\mathrm{SWAP}$ : $\lfloor n/2\rfloor$ swaps: they put the qubits back in the right order
 :::
 
-::: legge How much the transform costs
+::: legge Cost of the transform
 On $n$ qubits $n$ gates $H$, $\tfrac{n(n-1)}2$ controlled rotations and $\lfloor\tfrac n2\rfloor$ swaps are enough. In all $\tfrac{n(n+1)}2$ gates, not counting the swaps.
 :::
 
@@ -78,7 +78,7 @@ The inverse transform is the same circuit read from right to left, with the angl
 
 **Cutting the small rotations.** At distance $d$ the angle is $\tfrac\pi{2^d}$: for $d=20$ it is three millionths of a radian, much less than the error with which a machine runs any gate. Keeping only the distances smaller than $c$ about $nc$ gates are left. The overall error is under control: removing a gate $P(\varphi)$ moves the state by at most $\varphi$, and the shifts at most add up.
 
-::: legge The approximate transform
+::: legge Approximate transform
 Keeping the rotations at distance smaller than $c$, the final state is at most $\tfrac{2\pi n}{2^c}$ away from the exact one. For a fixed error $\varepsilon$ $c\approx\log_2\tfrac{2\pi n}\varepsilon$ is enough, and the gates are of the order of $n\log n$ instead of $n^2$.
 :::
 

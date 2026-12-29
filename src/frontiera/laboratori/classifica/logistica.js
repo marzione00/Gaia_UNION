@@ -6,7 +6,7 @@ import { pulsante } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, nomiAssi, pallino, percento } from '../punti.js';
 
-export const titolo = 'Classificazione: una probabilità che sale';
+export const titolo = 'Regressione logistica in una variabile';
 export const predefiniti = {
     x: PETALI.flat().map(p => p[1]),
     y: PETALI.flatMap((g, k) => g.map(() => k)),

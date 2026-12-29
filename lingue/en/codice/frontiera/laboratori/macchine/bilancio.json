@@ -1,5 +1,4 @@
 {
- "Macchine: il conto degli errori": "Machines: the count of errors",
  "porte su un qubit": "gates on one qubit",
  "porte su due qubit": "gates on two qubits",
  "qubit usati": "qubits used",
@@ -17,5 +16,6 @@
  "tacca sinistra": null,
  "spezzata uno": null,
  "tacca destra": null,
- "!letture": "readings"
+ "!letture": "readings",
+ "Bilancio degli errori di un circuito": "Error budget of a circuit"
 }

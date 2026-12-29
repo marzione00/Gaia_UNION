@@ -99,7 +99,7 @@ All the others follow from these three. The most used say how the determinant be
 The three properties also yield an explicit formula. For a $3\times 3$ matrix it is a sum of six products, each with one element per row and one per column: three with a plus sign and three with a minus sign, according to the number of swaps needed to put the columns back in order. For $n$ rows the terms are $n!$, one for each permutation. With $n=4$ there are $24$, with $n=10$ already more than three million. The formula is useful for reasoning: it shows that the determinant depends continuously on the elements, and that a matrix of whole numbers has a whole determinant. For calculation the moves on rows are used.
 :::
 
-::: legge When a matrix is invertible
+::: legge Conditions for invertibility
 For a square $n\times n$ matrix $A$ the following are equivalent: $A$ is invertible; $\det A\neq 0$; $\operatorname{rg}A=n$; the system $A\vect{x}=\vect{0}$ has only the zero solution.
 :::
 

@@ -1,4 +1,4 @@
-/** Laboratorio «Contare senza elencare» (3.8.0): il triangolo di Tartaglia come mappa di percorsi, e tre insiemi che si
+/** Laboratorio «Calcolo combinatorio» (3.8.0): il triangolo di Tartaglia come mappa di percorsi, e tre insiemi che si
  * sovrappongono. */
 import * as insiemi from './contare/insiemi.js';
 import * as tartaglia from './contare/tartaglia.js';

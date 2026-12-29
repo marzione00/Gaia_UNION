@@ -55,7 +55,7 @@ The denser the rhythm, the sparser the peaks. The product of the step of the rhy
 
 A register of $n$ qubits has $N=2^n$ configurations, which here we read as the numbers from $0$ to $N-1$.
 
-::: definizione The quantum Fourier transform
+::: definizione Quantum Fourier transform
 It is the transformation, denoted by $\mathrm{QFT}$, that takes each $\ket x$ to a sum of all the terms, with equal amplitudes and phases that turn at speed $x$:
 
 $$\mathrm{QFT}\,\ket x=\frac1{\sqrt N}\sum_{y=0}^{N-1}e^{2\pi i\,xy/N}\,\ket y.$$
@@ -75,7 +75,7 @@ $$\sqrt{\frac rN}\,\sum_{j}\parte{r}{\ket{x_0+jr}}\;\parte{f}{\xrightarrow{\;\ma
 [p] $k\,\tfrac Nr$ : the peaks: multiples of $\tfrac Nr$, all with probability $\tfrac1r$
 :::
 
-::: legge The comb becomes a comb
+::: legge Transform of a periodic state
 If $r$ divides $N$, a state with equal amplitudes at the places $x_0,x_0+r,x_0+2r,\dots$ gives after the transform only readings of the form $k\tfrac Nr$, each with probability $\tfrac1r$. The start $x_0$ appears in the phases and in no probability.
 :::
 

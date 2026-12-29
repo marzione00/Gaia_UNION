@@ -75,7 +75,7 @@ $$\parte{c}{0,1,2}\quad\parte{f}{[\;}\parte{v}{3,4,5}\;\;\parte{p}{6,7}\parte{f}
 [b] $8,9,10$ : fermi finché arriva la conferma del $3$ e la finestra avanza
 @ held until the acknowledgement of $3$ arrives and the window moves on
 :::
-::: legge Quanto canale si usa ¦ How much of the channel is used
+::: legge Utilizzo del canale ¦ Channel utilisation
 Se trasmettere un pacchetto dura $1$ e il viaggio di andata e ritorno $R$, con finestra $W$ e senza perdite la quota di canale usata è $\min\!\Big(1,\;\dfrac W{1+R}\Big)$. La finestra che riempie il canale contiene i dati in volo: velocità della linea per tempo di andata e ritorno.
 @ If transmitting a packet lasts $1$ and the round trip $R$, with window $W$ and without losses the share of the channel used is $\min\!\Big(1,\;\dfrac W{1+R}\Big)$. The window that fills the channel contains the data in flight: rate of the line times round-trip time.
 :::

@@ -1,5 +1,4 @@
 {
- "Dati: coppie di misure": "Data: pairs of measurements",
  "Mostra il disegno": "Show the drawing",
  "quante coppie": "number of pairs",
  "media di x": "mean of x",
@@ -9,5 +8,6 @@
  "Correlazione {0}. Tocca il piano per aggiungere un punto, tocca un punto per toglierlo.": "Correlation {0}. Tap the plane to add a point, tap a point to remove it.",
  "Il disegno è nascosto. Prova a immaginarlo a partire dai numeri.": "The drawing is hidden. Try to imagine it starting from the numbers.",
  "!correlazione": "correlation",
- "retta dei minimi quadrati": "least squares line"
+ "retta dei minimi quadrati": "least squares line",
+ "Correlazione e retta dei minimi quadrati": "Correlation and least squares line"
 }

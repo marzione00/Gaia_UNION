@@ -58,7 +58,7 @@ $E_1$ ed $E_2$ sono **indipendenti dato** $H$ se $P(E_1\cap E_2\mid H)=P(E_1\mid
 :::
 Due parole tipiche degli indesiderati compaiono spesso insieme nella casella intera, quindi sono dipendenti; dentro il gruppo degli indesiderati possono ignorarsi. Il **classificatore bayesiano ingenuo** suppone che accada sempre così.
 @ Two words typical of unwanted messages often appear together in the whole mailbox, so they are dependent; within the group of the unwanted they may ignore each other. The **naive Bayes classifier** assumes that this is always so.
-::: legge Somma dei pesi ¦ Sum of the weights
+::: legge Additività dei pesi ¦ Additivity of the weights
 Se i segnali $w_1,\dots,w_n$ sono indipendenti dato $H$ e dato $H^c$, il logaritmo della quota finale è $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
 @ If the signals $w_1,\dots,w_n$ are independent given $H$ and given $H^c$, the logarithm of the final odds is $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
 :::
@@ -75,7 +75,7 @@ $$\parte{t}{\ln\tfrac{40}{60}}+\parte{g}{\ln\tfrac{30}{2}}+\parte{r}{\ln\tfrac{1
 :::
 Le probabilità $P(w\mid H)$ si stimano contando in un archivio di messaggi già classificati. Una parola mai vista fra i buoni avrebbe frequenza zero e un peso infinito, capace di annullare tutti gli altri voti. Si corregge aggiungendo un'osservazione finta per parte: con $k$ presenze su $n$ messaggi si usa $\tfrac{k+1}{n+2}$.
 @ The probabilities $P(w\mid H)$ are estimated by counting in an archive of already classified messages. A word never seen among the good ones would have frequency zero and an infinite weight, capable of cancelling all the other votes. This is corrected by adding one imaginary observation on each side: with $k$ occurrences in $n$ messages we use $\tfrac{k+1}{n+2}$.
-::: legge La soglia dai costi ¦ The threshold from the costs
+::: legge Soglia ottima di decisione ¦ Optimal decision threshold
 Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un indesiderato, conviene nascondere quando la quota finale supera $c$, cioè quando la probabilità supera $\tfrac{c}{1+c}$.
 @ If hiding a good message costs $c$ times as much as letting an unwanted one through, it is best to hide it when the final odds exceed $c$, that is when the probability exceeds $\tfrac{c}{1+c}$.
 :::

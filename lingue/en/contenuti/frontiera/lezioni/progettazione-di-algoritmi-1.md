@@ -65,7 +65,7 @@ $$\parte{o}{\{o_1,o_2,\dots,o_k\}}\;\longrightarrow\;\{\parte{g}{g_1},\parte{r}{
 [r] $o_2,\dots$ : they begin after the end of $o_1$, so also after that of $g_1$: the exchange is allowed, and the number stays $k$
 :::
 
-::: legge The rule of the end is optimal
+::: legge Optimality of the greedy rule
 Choosing each time, among the engagements compatible with those already taken, the one that ends first, we obtain the maximum number of engagements.
 :::
 

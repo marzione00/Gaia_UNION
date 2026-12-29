@@ -52,7 +52,7 @@ Gli intervalli più corti della media sono il $63\%$, quelli oltre i venti minut
 @ The intervals shorter than the mean are $63\%$, those beyond twenty minutes only $13.5\%$. In hours occupied the parts are reversed: the short intervals cover $26\%$ of the day, those beyond twenty minutes $41\%$. Whoever arrives at random ends up two times in five in a very long interval, and the interval they experience lasts twenty minutes on average. Half of twenty is ten: the passenger's sum is right.
 
 # formalismo
-::: legge Attesa di chi arriva a caso ¦ Wait of someone arriving at random
+::: legge Attesa media e paradosso dell'ispezione ¦ Mean wait and the inspection paradox
 Se gli intervalli $T$ fra due passaggi sono indipendenti con media $E(T)$, l'attesa media di chi arriva in un istante a caso è $\dfrac{E(T^2)}{2E(T)}=\dfrac{E(T)}2+\dfrac{\operatorname{Var}(T)}{2E(T)}$.
 @ If the intervals $T$ between two passages are independent with mean $E(T)$, the mean wait of someone arriving at a random instant is $\dfrac{E(T^2)}{2E(T)}=\dfrac{E(T)}2+\dfrac{\operatorname{Var}(T)}{2E(T)}$.
 :::

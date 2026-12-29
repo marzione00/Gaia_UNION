@@ -53,7 +53,7 @@ Una spinta lunga e debole è più selettiva: la gobba centrale si stringe, e i q
 
 **Senza spinte.** L'energia è una grandezza come le altre, con la sua matrice, che per tradizione si chiama $H$, da Hamilton. Attenzione: è la stessa lettera della porta di Hadamard, e il contesto le distingue. I suoi autovettori sono i **livelli**, i suoi autovalori le energie $E_0$ ed $E_1$.
 
-::: legge L'energia comanda il tempo
+::: legge Evoluzione degli stati di energia certa
 Uno stato di energia certa $E$ acquista soltanto una fase: dopo un tempo $t$ è moltiplicato per $e^{-iEt/\hbar}$. Per linearità
 
 $$\alpha\ket0+\beta\ket1\ \longrightarrow\ \alpha\,e^{-iE_0t/\hbar}\ket0+\beta\,e^{-iE_1t/\hbar}\ket1.$$
@@ -79,7 +79,7 @@ $$P_1(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\ \sin^2\!\Bigl(\pi\sqrt{\Omega^2+\De
 [x] $t=\tfrac1{2\Omega}$ : la spinta che realizza la porta $X$
 :::
 
-::: metodo Fabbricare una porta
+::: metodo Realizzazione di una porta
 1. Misura la frequenza del qubit e accorda l'onda, in modo che $\Delta=0$.
 2. Scegli la forza $\Omega$. Una spinta di durata $t$ ruota lo stato di un angolo $360°\cdot\Omega t$ sulla sfera.
 3. Per una $X$ servono $180°$: $t=\tfrac1{2\Omega}$. Per una sovrapposizione alla pari $90°$: $t=\tfrac1{4\Omega}$.

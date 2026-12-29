@@ -76,7 +76,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ per ogni arco }vw\qquad\parte{t}{n-1=7}$$
 [x] $vw$ : gli altri archi, che restano dentro uno strato o uniscono due strati consecutivi
 :::
 
-::: legge Che cosa garantisce una visita
+::: legge Correttezza delle visite
 - Le due visite toccano tutti e soli i nodi raggiungibili da $s$, con un lavoro proporzionale a $n+m$.
 - Nella visita in ampiezza $d(v)$ è la distanza di $v$ da $s$, e risalendo i «da chi sono arrivato» si legge un cammino più corto.
 :::
@@ -87,7 +87,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ per ogni arco }vw\qquad\parte{t}{n-1=7}$$
 Una **colorazione** assegna un colore a ogni nodo in modo che due nodi vicini abbiano colori diversi. Il minor numero di colori possibile è il **numero cromatico** $\chi(G)$.
 :::
 
-::: legge Due garanzie
+::: legge Alberi di copertura e colorazione golosa
 - L'algoritmo di Kruskal trova un albero di copertura di costo minimo.
 - Colorando i nodi in un ordine qualsiasi, ognuno con il primo colore libero, bastano $\Delta+1$ colori, dove $\Delta$ è il grado massimo.
 :::

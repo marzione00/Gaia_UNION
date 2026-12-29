@@ -1,4 +1,4 @@
-/** Laboratorio «Filtri» (3.15.0): una finestra che scorre su un'immagine, i conti di una fila di strati, una cifra spostata
+/** Laboratorio «Reti convoluzionali» (3.15.0): una finestra che scorre su un'immagine, i conti di una fila di strati, una cifra spostata
  * davanti a due reti, le mappe che una rete addestrata si costruisce. */
 import * as mappe from './filtri/mappe.js';
 import * as scorri from './filtri/scorri.js';

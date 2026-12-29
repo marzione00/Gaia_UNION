@@ -75,7 +75,7 @@ Se $E=1$ ogni blocco ha un posto obbligato, e la cache si dice **a posto unico**
 @ If $E=1$ every block has a forced place, and the cache is called **direct-mapped**. If $S=1$ every block can go anywhere, and it is called **fully associative**: all the tags are compared, and for this reason it is used only when small.
 Quando un insieme è pieno qualcuno deve uscire. La regola più comune manda via il blocco usato **meno di recente**, in inglese *least recently used*, LRU.
 @ When a set is full somebody must leave. The most common rule sends away the block **least recently used**, LRU.
-::: legge Tre ragioni per mancare ¦ Three reasons to miss
+::: legge Classificazione dei mancati ¦ Classification of misses
 - **Prima visita.** Il blocco entra per la prima volta: nessuna cache lo può evitare.
 @ **First visit.** The block enters for the first time: no cache can avoid it.
 - **Poco spazio.** Il blocco mancherebbe anche in una cache libera della stessa grandezza.

@@ -54,7 +54,7 @@ Ogni istruzione cambia un registro o due, e lascia tutti gli altri come stavano.
 # formalismo
 Usiamo i processori della famiglia **x86-64**, quelli di quasi tutti i portatili e dei server, e la notazione detta Intel. I telefoni usano la famiglia ARM: altri nomi, stesse idee.
 @ We use the processors of the **x86-64** family, those of almost all laptops and servers, and the notation called Intel. Phones use the ARM family: other names, same ideas.
-::: definizione Lo stato della macchina ¦ The state of the machine
+::: definizione Stato della macchina ¦ State of the machine
 Lo stato è formato da sedici **registri** di $64$ bit, chiamati `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` e da `r8` a `r15`; dal registro `rip`, che contiene l'indirizzo della prossima istruzione; da alcuni bit detti **segnalatori**; e dalla **memoria**, una fila di byte numerati. Un'**istruzione** è una funzione che trasforma uno stato in un altro.
 @ The state consists of sixteen **registers** of $64$ bits, called `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` and from `r8` to `r15`; of the register `rip`, which contains the address of the next instruction; of a few bits called **flags**; and of the **memory**, a row of numbered bytes. An **instruction** is a function that turns one state into another.
 :::

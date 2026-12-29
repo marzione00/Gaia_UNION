@@ -53,7 +53,7 @@ La prima ha un minimo in $-1$ e un massimo in $1$. La seconda ha due minimi e un
 $c$ è un **massimo locale** se $f(c)\ge f(x)$ per tutti gli $x$ abbastanza vicini. $f$ è **convessa** su un intervallo se il segmento fra due punti del grafico sta sempre sopra la curva, **concava** se sta sotto. Un **flesso** è un punto in cui si passa dall'una all'altra.
 :::
 
-::: legge I segni che contano
+::: legge Segno delle derivate e andamento
 Su un intervallo: $f'>0$, cresce; $f'<0$, decresce; $f''>0$, convessa; $f''<0$, concava. In un punto stazionario $c$: se $f''(c)>0$ è un minimo locale, se $f''(c)<0$ un massimo locale, se $f''(c)=0$ il criterio tace.
 :::
 

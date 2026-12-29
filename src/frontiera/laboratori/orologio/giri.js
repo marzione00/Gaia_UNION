@@ -3,7 +3,7 @@ import { cicli, inverso, mcd, ordine } from '../../discreta.js';
 import { freccia, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Una mossa ripetuta su un orologio';
+export const titolo = 'Somme e prodotti modulari: struttura dei cicli';
 export const predefiniti = { n: 12, a: 5, operazione: 'piu' };
 
 const CX = LARGO / 2,

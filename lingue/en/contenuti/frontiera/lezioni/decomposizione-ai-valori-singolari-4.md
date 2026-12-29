@@ -59,7 +59,7 @@ The values are about $5.05$ and $0.05$, with ratio $102$. The two lines of the s
 The **condition number** of an invertible matrix is $\kappa(A)=\dfrac{\sigma_1}{\sigma_n}=\lVert A\rVert\,\lVert A^{-1}\rVert$. We always have $\kappa\ge 1$, with equality for multiples of orthogonal matrices.
 :::
 
-::: legge How much the relative error grows
+::: legge Amplification of the relative error
 If $A\vect{x}=\vect{b}$ and $A(\vect{x}+\vect{\delta})=\vect{b}+\vect{\beta}$, then $\dfrac{\lVert\vect{\delta}\rVert}{\lVert\vect{x}\rVert}\le\kappa(A)\,\dfrac{\lVert\vect{\beta}\rVert}{\lVert\vect{b}\rVert}$.
 :::
 

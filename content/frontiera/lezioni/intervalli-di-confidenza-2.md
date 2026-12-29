@@ -49,7 +49,7 @@ Le reti che mancano sono quasi sempre strette: campioni con dati ravvicinati, ch
 
 ## Il formalismo {#formalismo}
 
-::: definizione La legge di Student
+::: definizione Distribuzione t di Student
 Se $X_1,\dots,X_n$ sono normali, la quantità $T=\dfrac{\bar X-\mu}{s/\sqrt n}$ ha una legge che dipende soltanto da $n$. Si chiama **legge di Student** con $n-1$ **gradi di libertà**. È simmetrica, ha code più pesanti della campana e si confonde con lei quando $n$ cresce.
 :::
 
@@ -78,7 +78,7 @@ $$P\Big(|\parte{s}{T}|>\parte{z}{1{,}96}\Big)\approx\parte{o}{0{,}145}\qquad P\B
 
 Con gli stessi dati si rispondono altre due domande.
 
-::: definizione Deviazione e prossimo dato
+::: definizione Intervalli per la deviazione e di previsione
 Per dati normali $\dfrac{(n-1)s^2}{\sigma^2}$ segue la legge **chi quadro** con $n-1$ gradi di libertà: isolando $\sigma$ si ha un intervallo per la deviazione. Un'osservazione nuova cade con probabilità $95\%$ in $\bar x\pm t_{n-1}\,s\sqrt{1+\tfrac1n}$, l'**intervallo di previsione**.
 :::
 

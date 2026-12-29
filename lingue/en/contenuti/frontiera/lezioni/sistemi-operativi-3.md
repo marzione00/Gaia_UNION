@@ -51,7 +51,7 @@ With four frames: the oldest $10$, the least recently used $8$, seeing the futur
 
 When a process touches an absent page the system: looks for a free frame; if there is none, chooses a page to send out and, if it has been modified, writes it to disk; loads the requested page; updates the tables; has the instruction that had stopped repeated. In the meantime the processor works for others.
 
-::: definizione Four rules for leaving
+::: definizione Replacement policies
 - **The oldest** (FIFO): whoever entered longest ago leaves.
 - **The least recently used** (LRU): whoever was requested furthest back in time leaves.
 - **The clock**: a hand goes round the frames; it erases the mark "used recently" from whoever has it and moves on; it sends away the first without one.
@@ -71,7 +71,7 @@ $$\parte{l}{\text{hand}}:\;\parte{p}{3}\to\parte{p}{7}\to\parte{x}{1}\qquad\part
 [p] $3,7,9,4,6$ : if at the next round $3$ is still without a mark, its turn will come
 :::
 
-::: legge How much a fault weighs
+::: legge Effective access time
 If memory answers in $t$, a page from disk costs $D$ and a fraction $p$ of the accesses misses, the mean time is $t+p\,D$. With $t=100$ ns and $D=100\,000$ ns, to stay within $10\%$ $p\le10^{-4}$ is needed: one fault every ten thousand accesses.
 :::
 

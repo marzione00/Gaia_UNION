@@ -1,5 +1,4 @@
 {
- "Regressione: quanto pesa un punto": "Regression: how much a point weighs",
  "i dati e la retta": "the data and the line",
  "gli scarti dalla retta": "the deviations from the line",
  "le leve e gli scarti": "the leverages and the deviations",
@@ -14,5 +13,6 @@
  "Togliendo questo punto la pendenza passa da {0} a {1}. I cerchi più grandi sono i punti che contano di più.": "Removing this point the slope goes from {0} to {1}. The larger circles are the points that count the most.",
  "forte": null,
  "due": null,
- "!leva": "leverage"
+ "!leva": "leverage",
+ "Punti influenti: leva e distanza di Cook": "Influential points: leverage and Cook’s distance"
 }

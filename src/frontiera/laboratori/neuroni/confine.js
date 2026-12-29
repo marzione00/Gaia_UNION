@@ -7,7 +7,7 @@ import { percento } from '../punti.js';
 import { errori } from '../validazione/gradi.js';
 import { dipingi, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 
-export const titolo = 'Neuroni: una rete che impara un confine';
+export const titolo = 'Addestramento di una rete: confine di decisione';
 export const predefiniti = {
     dati: 'anelli',
     neuroni: 3,

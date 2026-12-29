@@ -69,7 +69,7 @@ Il segno $\odot$ è il prodotto elemento per elemento. Si legge così: l'errore 
 
 **L'ultimo strato.** Con la logistica e la sorpresa come perdita, oppure con la softmax, si ha $\delta^{(L)}=p-y$, probabilità dichiarata meno risposta vera: le pendenze dell'attivazione si semplificano.
 
-::: legge Quanto costa
+::: legge Costo della retropropagazione
 Per un conto fatto di somme, prodotti e funzioni di una variabile, calcolare **tutte** le derivate dell'unico risultato costa al massimo un piccolo multiplo del conto stesso, qualunque sia il numero degli ingressi.
 :::
 

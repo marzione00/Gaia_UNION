@@ -1,5 +1,4 @@
 {
- "Attenzione: ogni parola interroga le altre": "Attention: every word questions the others",
  "la gatta vide una mela e la mangiò": "the cat saw an apple and ate it",
  "altro animale azione altro cosa altro rimando azione": "altro animale azione altro cosa altro azione rimando",
  "è un animale": "is an animal",
@@ -23,5 +22,6 @@
  "quota {0}": null,
  "chiuso": null,
  "tre": null,
- "spento": null
+ "spento": null,
+ "Meccanismo di attenzione: domande, chiavi, pesi": "Attention mechanism: queries, keys, weights"
 }

@@ -73,7 +73,7 @@ $$\parte{a}{L_{\text{sea}}}\cap\parte{b}{L_{\text{wind}}}=\parte{x}{\{5,12,19\}}
 
 **By jumps.** From the position reached we try $1$, $2$, $4$, $8$ places further on, until the number sought is passed; then we halve in the last stretch. To advance by $g$ places about $2\log_2g$ comparisons are enough: few if the next is near, few even if it is far.
 
-::: definizione What a word weighs
+::: definizione Weight of a word and score
 The **weight** of a word is $p_w=\log_2\tfrac N{n_w}$. The **score** of a document for a question is the sum of the weights of the words of the question it contains, corrected by other signals.
 :::
 

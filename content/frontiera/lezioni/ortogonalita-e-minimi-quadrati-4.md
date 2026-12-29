@@ -51,7 +51,7 @@ Spostando il punto centrale la retta sale o scende tutta insieme, e la pendenza 
 
 Indichiamo con $\bar x$ e $\bar y$ le medie dei dati, e misuriamo tutto a partire da esse.
 
-::: legge La retta di regressione
+::: legge Retta di regressione
 La retta dei minimi quadrati è $y=\bar y+m(x-\bar x)$, con $m=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$.
 :::
 
@@ -72,7 +72,7 @@ Siano $S_{\text{tot}}=\sum(y_i-\bar y)^2$ e $S_{\text{res}}=\sum r_i^2$. Il **co
 
 $R^2$ vicino a $1$ dice che la retta riproduce bene i valori osservati. Tace su tre cose: se la relazione sia davvero una retta, se $x$ sia la causa di $y$, se la previsione valga lontano dai dati.
 
-::: legge Quanto è incerta la pendenza
+::: legge Varianza della pendenza
 Se i valori $y_i$ hanno errori indipendenti con la stessa varianza $\sigma^2$, la varianza della pendenza è $\dfrac{\sigma^2}{\sum(x_i-\bar x)^2}$.
 :::
 

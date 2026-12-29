@@ -1,5 +1,4 @@
 {
- "Quale pagina esce": "Which page leaves",
  "Richieste di pagine": "Page requests",
  "Esce": "What leaves",
  "la più vecchia": "the oldest",
@@ -23,5 +22,6 @@
  "dopo": null,
  "vuoto": null,
  "conflitto": null,
- "preso": null
+ "preso": null,
+ "Sostituzione delle pagine": "Page replacement"
 }

@@ -7,7 +7,7 @@ import { pulsante, sv } from '../comune.js';
 import { colonneQ, nomiSotto, postiPer } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 
-export const titolo = 'Fase: più livelli in uno stato';
+export const titolo = 'Stima di fase su una sovrapposizione di stati propri';
 export const predefiniti = {
     qubit: 6,
     livelli: [

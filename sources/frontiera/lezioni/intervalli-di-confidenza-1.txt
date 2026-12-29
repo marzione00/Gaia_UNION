@@ -53,8 +53,8 @@ La confidenza si paga in larghezza. Passare dal $95\%$ al $99\%$ allarga la rete
 
 # formalismo
 ::: definizione Intervallo di confidenza ¦ Confidence interval
-Un intervallo $[A,B]$, con $A$ e $B$ calcolati dai dati, ha **livello di confidenza** $1-\alpha$ se $P(A\le\theta\le B)=1-\alpha$ qualunque sia $\theta$. La probabilità riguarda $A$ e $B$, che cambiano da un campione all'altro; $\theta$ è fisso.
-@ An interval $[A,B]$, with $A$ and $B$ calculated from the data, has **confidence level** $1-\alpha$ if $P(A\le\theta\le B)=1-\alpha$ whatever $\theta$ is. The probability concerns $A$ and $B$, which change from one sample to another; $\theta$ is fixed.
+Un intervallo $[A,B]$, con $A$ e $B$ calcolati dai dati, ha **livello di confidenza** $1-\alpha$ se $P(A\le\theta\le B)=1-\alpha$ qualunque sia $\theta$. La probabilità riguarda $A$ e $B$, che cambiano da un campione all'altro; $\theta$ è fisso. La quota di campioni per cui l'intervallo contiene $\theta$ si chiama **copertura**.
+@ An interval $[A,B]$, with $A$ and $B$ calculated from the data, has **confidence level** $1-\alpha$ if $P(A\le\theta\le B)=1-\alpha$ whatever $\theta$ is. The probability concerns $A$ and $B$, which change from one sample to another; $\theta$ is fixed. The share of samples for which the interval contains $\theta$ is called **coverage**.
 :::
 Per costruirlo serve una quantità che contenga il parametro e abbia una legge nota, uguale per ogni valore del parametro: si chiama **pivot**. Per la media di dati a campana con deviazione $\sigma$ nota è $Z=\tfrac{\bar X-\mu}{\sigma/\sqrt n}$. Da $P(-1{,}96\le Z\le 1{,}96)=0{,}95$ si isola $\mu$:
 @ To build it we need a quantity that contains the parameter and has a known law, the same for every value of the parameter: it is called a **pivot**. For the mean of bell-shaped data with known standard deviation $\sigma$ it is $Z=\tfrac{\bar X-\mu}{\sigma/\sqrt n}$. From $P(-1.96\le Z\le 1.96)=0.95$ we isolate $\mu$:

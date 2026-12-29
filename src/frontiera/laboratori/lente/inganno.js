@@ -7,7 +7,7 @@ import { cifra, foglio, righe } from '../filtri/foglio.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Lente: ingannare una rete con poco';
+export const titolo = 'Esempi avversari: perturbazione di un’immagine';
 export const predefiniti = { quale: 0, forza: 0.1, modo: 'gradiente' };
 /** Quante delle duecento cifre nuove restano riconosciute, per ritocchi da 0 a 0,3 a passi di 0,02. */
 export const RESTANO = {

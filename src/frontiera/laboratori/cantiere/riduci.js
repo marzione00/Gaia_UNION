@@ -5,7 +5,7 @@ import { codice } from '../codice.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Il caso più piccolo che fallisce';
+export const titolo = 'Riduzione di un controesempio';
 export const predefiniti = {
     codice: [
         'def massimo(v):',

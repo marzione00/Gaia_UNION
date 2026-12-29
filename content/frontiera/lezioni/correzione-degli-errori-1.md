@@ -51,7 +51,7 @@ Due errori danno la stessa sindrome di uno solo, quello sul terzo qubit. Il rime
 
 ## Il formalismo {#formalismo}
 
-::: definizione Scrivere su tre qubit
+::: definizione Codice a ripetizione
 Il **codice a ripetizione** scrive
 
 $$\alpha\ket0+\beta\ket1\ \longmapsto\ \alpha\ket{000}+\beta\ket{111}.$$
@@ -81,7 +81,7 @@ Nei due termini $\ket{010}$ e $\ket{101}$ i vicini sono diversi **allo stesso mo
 | $X_1$ | $1$ | $1$ | $X_1$ |
 | $X_0$ | $0$ | $1$ | $X_0$ |
 
-::: legge Quando conviene
+::: legge Errore residuo e soglia
 Se ogni qubit si rovescia con probabilità $p$, dopo la correzione il dato è sbagliato con probabilità
 
 $$p_3=3p^2-2p^3,$$
@@ -93,8 +93,8 @@ Per $p$ piccolo conta il quadrato: con $p=1\%$ si scende allo $0{,}03\%$. Con ci
 
 **E gli errori piccoli?** Supponi che il qubit $1$ giri di un piccolo angolo $\theta$ attorno all'asse $x$: $\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,X_1$. Lo stato diventa una sovrapposizione di «nessun errore» e «scambio completo». Le domande misurano proprio quale dei due: con probabilità $\cos^2\tfrac\theta2$ rispondono $00$ e l'errore è **sparito**; altrimenti rispondono $11$ e l'errore è diventato una $X$ intera, che si ripara.
 
-::: legge La domanda costringe l'errore
-Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei pochi errori che il codice sa distinguere.
+::: legge Discretizzazione degli errori
+Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei pochi errori che il codice sa distinguere. È la **discretizzazione degli errori**.
 :::
 
 La misura, che sembrava il terzo ostacolo, è diventata lo strumento.

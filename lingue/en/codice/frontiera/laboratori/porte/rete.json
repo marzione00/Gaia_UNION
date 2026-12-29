@@ -1,5 +1,4 @@
 {
- "Porte e fili": "Gates and wires",
  "Il segnale s è acceso: passa b, e a resta fuori.": "Signal s is on: b passes, and a stays out.",
  "Il segnale s è spento: passa a, e b resta fuori.": "Signal s is off: a passes, and b stays out.",
  "{0} + {1} fa {2}: in base due {3}{4}.": "{0} + {1} makes {2}: in base two {3}{4}.",
@@ -25,5 +24,6 @@
  "!porte": "gates",
  "!somma": "sum",
  "!riporto": "carry",
- "porte in fila, al massimo": "gates in a row, at most"
+ "porte in fila, al massimo": "gates in a row, at most",
+ "Reti combinatorie: propagazione dei segnali": "Combinational networks: propagation of signals"
 }

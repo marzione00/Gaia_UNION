@@ -52,7 +52,7 @@ In $\sin(x^2)$ la ruota interna $x^2$ gira sempre più in fretta, con rapidità 
 @ In $\sin(x^2)$ the inner wheel $x^2$ turns ever faster, at rate $2x$, and the derivative is $2x\cos(x^2)$: the waves become dense and steep. In $x\,e^{-x}$ one factor grows and the other falls: the derivative $(1-x)e^{-x}$ vanishes at $x=1$, where the two effects balance. It is the shape of many phenomena that rise and then die out, for example the concentration of a medicine in the blood.
 
 # formalismo
-::: legge Quattro regole ¦ Four rules
+::: legge Regole di derivazione ¦ Differentiation rules
 $(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
 @ $(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
 :::

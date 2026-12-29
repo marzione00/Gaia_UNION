@@ -51,7 +51,7 @@ With five harmonics the triangular wave is already almost perfect, the square on
 
 ## The formalism {#formalismo}
 
-::: legge The harmonics are perpendicular
+::: legge Orthogonality of the harmonics
 For positive integers $m,n$, over a period:
 
 $$\int_{-\pi}^\pi\sin mx\,\sin nx\,dx=\int_{-\pi}^\pi\cos mx\,\cos nx\,dx=\begin{cases}\pi&m=n\\0&m\neq n\end{cases}\qquad\int_{-\pi}^\pi\sin mx\,\cos nx\,dx=0.$$

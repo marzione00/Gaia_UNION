@@ -51,7 +51,7 @@ In $\ket+$ the mean is again $2$: half the sum of **all** the entries of the mat
 
 ## The formalism {#formalismo}
 
-::: definizione The matrix of a quantity
+::: definizione Matrix of a quantity
 To a quantity with basis $\ket{b_k}$ and values $a_k$ we associate the matrix
 
 $$A=\sum_ka_k\,\ket{b_k}\bra{b_k}.$$
@@ -59,7 +59,7 @@ $$A=\sum_ka_k\,\ket{b_k}\bra{b_k}.$$
 It is **Hermitian**: equal to its conjugate transpose, $A=A^\dagger$. Conversely, every Hermitian matrix can be written like this, with its eigenvectors $\ket{b_k}$ and eigenvalues $a_k$.
 :::
 
-::: legge The mean in one go
+::: legge Formula for the mean value
 $$\langle A\rangle=\bra\psi A\ket\psi.$$
 :::
 
@@ -90,7 +90,7 @@ The last three entries are the coordinates of the state on the Bloch sphere.
 
 $X$, $Y$ and $Z$ are also gates, that is unitary. It is a happy coincidence of these three matrices: as gates they **transform** the state, as quantities they **question** it.
 
-::: legge Every quantity of a qubit
+::: legge Decomposition into Pauli matrices
 Every Hermitian $2\times2$ matrix can be written in just one way as
 
 $$A=m\,I+r_xX+r_yY+r_zZ.$$
@@ -98,7 +98,7 @@ $$A=m\,I+r_xX+r_yY+r_zZ.$$
 Its eigenvalues are $m\pm|\vers r|$, and the axis of the question is the direction of $\vers r=(r_x,r_y,r_z)$. On a state with point $\vers n$ on the sphere, $\langle A\rangle=m+\vers r\cdot\vers n$.
 :::
 
-::: metodo From a matrix to the predictions
+::: metodo Predictions from the matrix
 1. If $A=\begin{pmatrix}a&b-ic\\b+ic&d\end{pmatrix}$, compute $m=\tfrac{a+d}2$ and $\vers r=\bigl(b,\,c,\,\tfrac{a-d}2\bigr)$.
 2. The possible values are $m\pm|\vers r|$.
 3. The mean is $m+\vers r\cdot\vers n$, or $\bra\psi A\ket\psi$.

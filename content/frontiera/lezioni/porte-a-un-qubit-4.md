@@ -53,7 +53,7 @@ La seconda probabilità è il **quadrato** della prima. Un fallimento su cento d
 
 Chiamiamo $\epsilon$ la frazione di giro in eccesso: $0{,}05$ per il problema iniziale. Un mezzo giro diventa un giro di $180°(1+\epsilon)$.
 
-::: legge Errori in fila
+::: legge Accumulo degli errori
 Sia $\delta$ l'angolo in eccesso di ogni porta, piccolo. Dopo $N$ porte la probabilità di sbagliare è circa
 
 - $\Bigl(\dfrac{N\delta}2\Bigr)^2$ se l'eccesso è sempre lo stesso, attorno allo stesso asse;

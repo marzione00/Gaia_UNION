@@ -71,7 +71,7 @@ Tagliando l'albero a un'altezza $h$ si ottengono i gruppi. Il numero di gruppi s
 
 **Le zone fitte.** Si fissano un raggio $\varepsilon$ e un numero $m$. Un punto è **interno** se entro $\varepsilon$ ci sono almeno $m$ punti, lui compreso. Due interni a distanza al più $\varepsilon$ stanno nello stesso gruppo, e così di vicino in vicino. Chi è vicino a un interno senza esserlo sta al **bordo**. Tutti gli altri sono **rumore**.
 
-::: legge Due viste della stessa cosa
+::: legge Legame singolo e parti connesse
 I gruppi del legame singolo tagliato ad altezza $\varepsilon$ sono le parti connesse del grafo che unisce i punti a distanza al più $\varepsilon$. Il metodo della densità con $m=2$ dà gli stessi gruppi, con i punti soli chiamati rumore.
 :::
 

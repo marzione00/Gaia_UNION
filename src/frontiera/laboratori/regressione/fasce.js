@@ -5,7 +5,7 @@ import { adatta, colonneDi, fascia } from '../../statistica.js';
 import { Piano } from '../piano.js';
 import { aggiungiOTogli, banda, finestraDi, nomiAssi, pallino, scriviP } from '../punti.js';
 
-export const titolo = 'Regressione: la retta e le sue fasce';
+export const titolo = 'Retta di regressione: fasce di incertezza';
 export const predefiniti = {
     coppie: [
         [1, 3.1],

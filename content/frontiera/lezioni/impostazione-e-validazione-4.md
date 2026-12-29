@@ -75,7 +75,7 @@ $$\parte{t}{P_m}=1-(1-\parte{u}{0{,}05})^m$$
 
 **Il mondo cambia.** Una regola senza fughe vale per la popolazione da cui viene. Se quella d'uso è diversa, tre cose possono essere cambiate: la distribuzione delle $x$, la frequenza delle risposte, oppure il legame fra $x$ e $y$. Al secondo caso c'è un rimedio esatto.
 
-::: legge Correggere una frequenza cambiata
+::: legge Correzione per un cambio di frequenza
 Se cambia la sola quota di casi positivi, da $\pi$ a $\pi'$, e la legge di $x$ dentro ogni gruppo resta uguale, allora le probabilità giuste si ottengono da quelle imparate moltiplicando le quote $\tfrac{p}{1-p}$ per $\tfrac{\pi'/(1-\pi')}{\pi/(1-\pi)}$.
 :::
 

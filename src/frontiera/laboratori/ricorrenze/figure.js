@@ -3,7 +3,7 @@ import { numero } from '../../calcolo.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Una somma che cresce a strati';
+export const titolo = 'Somme notevoli: passo induttivo in figura';
 /** `figura`: `dispari` (1 + 3 + 5 + …) oppure `triangolari` (1 + 2 + 3 + …). */
 export const predefiniti = { figura: 'dispari', n: 5 };
 

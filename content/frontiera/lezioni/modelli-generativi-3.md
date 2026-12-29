@@ -72,7 +72,7 @@ $$\hat x_0=\frac{x_t-\sqrt{1-\alpha_t}\,\hat\epsilon}{\sqrt{\alpha_t}},\qquad x_
 
 Si toglie il rumore stimato e se ne rimette un po' meno. Alcune versioni aggiungono a ogni passo una piccola dose di caso nuovo.
 
-::: legge La stima migliore è una media
+::: legge Ottimalità della media condizionata
 Fra tutte le funzioni di $x_t$, quella che rende minimo l'errore quadratico è la media delle immagini pulite compatibili con ciò che si vede:
 
 $$\hat x_0(x_t)=\mathbb E[x_0\mid x_t].$$

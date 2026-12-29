@@ -45,7 +45,7 @@ Prima di partire conta le barre che si sovrappongono: il numero più grande è q
 
 Dalla [lezione precedente](unit:compilatori-3) si sa quali nomi sono vivi in ogni punto. Due nomi **interferiscono** se in qualche punto sono vivi insieme: non possono dividere un registro. Si disegna un [grafo](unit:grafi-e-alberi-3) con un nodo per nome e un arco per ogni interferenza.
 
-::: definizione Assegnare è colorare
+::: definizione Assegnazione come colorazione
 Assegnare $k$ registri senza usare la memoria vuol dire colorare il grafo delle interferenze con $k$ colori, in modo che due nodi uniti da un arco abbiano colori diversi.
 :::
 
@@ -61,7 +61,7 @@ Se i colori sono troppo pochi, qualcuno va in memoria: si sceglie chi ha molti v
 
 **Interprete, compilatore, tutti e due.** Un **interprete** legge un'istruzione, capisce qual è, la esegue, e ricomincia da capo a ogni giro di ogni ciclo. Un compilatore capisce una volta sola e scrive istruzioni di macchina, e tradurre costa. Un traduttore **al volo** (in inglese *just in time*) comincia interpretando, conta quante volte passa da ogni punto, e traduce soltanto i punti caldi.
 
-::: legge Quando conviene tradurre
+::: legge Soglia di convenienza della traduzione
 Se interpretare costa $i$ a esecuzione, il codice tradotto $m<i$, e la traduzione $C$ una volta sola, tradurre conviene quando il numero di esecuzioni supera
 
 $$n^*=\frac{C}{i-m}.$$

@@ -1,5 +1,4 @@
 {
- "Ricerca: una freccia che gira": "Search: a turning arrow",
  "casi possibili": "possible cases",
  "angolo di partenza": "starting angle",
  "ogni passo gira di": "each step turns by",
@@ -17,5 +16,6 @@
  "giro-q fatto": null,
  "freccia-q totale": null,
  "tacca destra": null,
- "spezzata uno": null
+ "spezzata uno": null,
+ "Algoritmo di Grover: rotazione nel piano": "Grover’s algorithm: rotation in the plane"
 }

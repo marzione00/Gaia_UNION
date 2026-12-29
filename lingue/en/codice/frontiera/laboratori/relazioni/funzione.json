@@ -1,5 +1,4 @@
 {
- "Una freccia per ciascuno": "One arrow each",
  "sì": "yes",
  "nessuna funzione": "not a function",
  "no: {0} è senza freccia": "no: {0} has no arrow",
@@ -13,5 +12,6 @@
  "Due frecce si incontrano e a destra avanza qualcuno: né iniettiva né suriettiva.": "Two arrows meet and someone on the right is left out: neither injective nor surjective.",
  "!funzione": "function",
  "!iniettiva": "injective",
- "!suriettiva": "surjective"
+ "!suriettiva": "surjective",
+ "Funzioni: iniettività e suriettività": "Functions: injectivity and surjectivity"
 }

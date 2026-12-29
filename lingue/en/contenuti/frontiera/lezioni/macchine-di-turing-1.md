@@ -70,7 +70,7 @@ It is the complete snapshot of an instant: what is written on the tape, where th
 
 A **computation** is a succession of configurations, each obtained from the previous one with the table. Three are possible: it halts in yes, it halts in no, or it **never halts**. The third possibility was missing in finite automata, and will be the protagonist of the next lessons.
 
-::: metodo Designing a machine
+::: metodo Design of a machine
 1. Describe the phases in words: "scan to the end", "go back to the mark", "check". Every phase is a state.
 2. What must be remembered in **few** variants goes in the state: "I have seen an $a$".
 3. What grows with the input goes on the tape, even with extra symbols: an $X$ over the $a$ already counted.
@@ -85,7 +85,7 @@ Turing came to the problem by attending a course in Cambridge, in which the lect
 
 Even such a small machine can be proved correct, with an invariant for every state.
 
-::: legge The machine adds one
+::: legge Correctness of the successor machine
 Starting from the binary writing of $n$, the two-state machine halts with the binary writing of $n+1$.
 :::
 

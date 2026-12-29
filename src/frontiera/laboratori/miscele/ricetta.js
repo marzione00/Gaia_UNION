@@ -8,7 +8,7 @@ import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { Sezione } from './sezione.js';
 
-export const titolo = 'Miscele: una ricetta, un punto';
+export const titolo = 'Miscela di due stati nella sfera di Bloch';
 export const predefiniti = { primo: 0, secondo: 180, peso: 0.5 };
 const S = new Sezione(136, 160, 106);
 

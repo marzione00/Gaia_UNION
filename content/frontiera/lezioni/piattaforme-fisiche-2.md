@@ -77,7 +77,7 @@ L'**anarmonia** è $\alpha=f_{12}-f_{01}$, la differenza fra il secondo gradino 
 
 **La scelta del rapporto.** Con $E_J$ simile a $E_C$ l'anarmonia è enorme, e il salto dipende moltissimo da $n_g$, cioè da ogni elettrone di passaggio. I primi qubit a carica vivevano pochi nanosecondi per questo. Aumentando il rapporto la dipendenza da $n_g$ crolla, mentre l'anarmonia si riduce con calma.
 
-::: legge Il compromesso del transmon
+::: legge Compromesso del transmon
 Al crescere di $\tfrac{E_J}{E_C}$ il disturbo delle cariche cala **esponenzialmente**, come $e^{-\sqrt{8E_J/E_C}}$. L'anarmonia, misurata in confronto a $f_{01}$, cala soltanto come una radice, $\sqrt{\tfrac{E_C}{8E_J}}$.
 :::
 
@@ -93,7 +93,7 @@ Un circuito con rapporto fra $30$ e $100$ si chiama **transmon**. Fu proposto a 
 
 (Tutti con $E_C=0{,}25$ GHz. I valori vengono dal calcolo dei livelli, senza approssimazioni.)
 
-::: legge Quanto può essere veloce una porta
+::: legge Durata minima di una porta
 Un impulso lungo $\tau$ contiene frequenze sparse per circa $\tfrac1\tau$. Per lasciare in pace il livello $\ket2$ serve $\tau$ di qualche volta $\tfrac1{|\alpha|}$.
 :::
 

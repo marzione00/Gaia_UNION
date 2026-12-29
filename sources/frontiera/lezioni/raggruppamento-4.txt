@@ -65,7 +65,7 @@ $$s_i=\frac{\parte{b}{b_i}-\parte{a}{a_i}}{\max(a_i,b_i)}$$
 :::
 $s_i$ sta fra $-1$ e $1$. Vicino a $1$ il punto è ben collocato, vicino a $0$ è di confine, sotto zero starebbe meglio altrove. Si sceglie il $k$ con la sagoma media più alta. Con un gruppo solo la sagoma è indefinita, quindi questo metodo consiglia sempre almeno due gruppi.
 @ $s_i$ lies between $-1$ and $1$. Near $1$ the point is well placed, near $0$ it is on a border, below zero it would be better elsewhere. We choose the $k$ with the highest mean silhouette. With a single group the silhouette does not exist, so this method always advises at least two groups.
-::: definizione Lo scarto dal caso ¦ The gap from chance
+::: definizione Statistica dello scarto ¦ Gap statistic
 Si spargono molte nuvole di $n$ punti uniformi nello stesso rettangolo dei dati, e per ognuna si calcola l'inerzia migliore. Lo scarto è
 @ We scatter many clouds of $n$ uniform points in the same rectangle as the data, and for each we calculate the best inertia. The gap is
 $$G_k=\overline{\ln W_k^{\,\text{⟦caso¦chance⟧}}}-\ln W_k.$$

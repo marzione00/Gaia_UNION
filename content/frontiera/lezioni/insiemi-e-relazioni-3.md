@@ -55,7 +55,7 @@ Due insiemi hanno la **stessa cardinalità**, $|A|=|B|$, se esiste una funzione 
 
 Per gli insiemi finiti si ritrova il numero di elementi. Un insieme è infinito, in questo linguaggio, quando ha la stessa cardinalità di una sua parte propria: l'albergo pieno che trova posto è la definizione stessa di infinito. Un teorema rassicurante, di Cantor, Bernstein e Schröder, dice che da $|A|\le|B|$ e $|B|\le|A|$ segue $|A|=|B|$; spesso trovare due funzioni iniettive è più facile che trovarne una biunivoca.
 
-::: definizione Numerabile
+::: definizione Insieme numerabile
 Un insieme è **numerabile** se è finito oppure ha la cardinalità di $\mathbb N$, indicata con $\aleph_0$ («alef zero»). In pratica: se i suoi elementi si possono mettere in una fila $a_0,a_1,a_2,\dots$ in cui ciascuno compare, prima o poi.
 :::
 

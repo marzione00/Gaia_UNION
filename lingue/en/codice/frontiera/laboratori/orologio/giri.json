@@ -1,5 +1,4 @@
 {
- "Una mossa ripetuta su un orologio": "One move repeated on a clock",
  "ore sul quadrante": "hours on the dial",
  "numero della mossa": "number in the move",
  "Mossa": "Move",
@@ -20,5 +19,6 @@
  "!moltiplica": "multiply",
  "!cicli": "cycles",
  "coda": null,
- "piccolo": null
+ "piccolo": null,
+ "Somme e prodotti modulari: struttura dei cicli": "Modular sums and products: structure of the cycles"
 }

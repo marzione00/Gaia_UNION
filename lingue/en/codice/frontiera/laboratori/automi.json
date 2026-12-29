@@ -7,7 +7,6 @@
  "Finisce con 01, non deterministico": "Ends in 01, non-deterministic",
  "Contiene aba": "Contains aba",
  "Da costruire": "To be built",
- "Automi finiti: leggere una parola": "Finite automata: reading a word",
  "Lettura della parola": "Reading the word",
  "Automa con {0} stati; attivi: {1}": "Automaton with {0} states; active: {1}",
  "parola vuota": "empty word",
@@ -50,5 +49,6 @@
  "letto": null,
  "qui": null,
  " si": null,
- " no": null
+ " no": null,
+ "Automi finiti: riconoscimento di una parola": "Finite automata: recognition of a word"
 }

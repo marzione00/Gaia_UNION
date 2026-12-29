@@ -72,7 +72,7 @@ Le forme si classificano secondo i segni che possono assumere.
 | indefinita | assume entrambi i segni | sella | iperboli |
 | semidefinita positiva | $q(\vect{x})\ge 0$, con qualche zero | canale | rette parallele |
 
-::: legge Il criterio per due variabili
+::: legge Criterio per due variabili
 Sia $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$. La forma è definita positiva se $a>0$ e $\det A>0$; definita negativa se $a<0$ e $\det A>0$; indefinita se $\det A<0$; semidefinita se $\det A=0$.
 :::
 

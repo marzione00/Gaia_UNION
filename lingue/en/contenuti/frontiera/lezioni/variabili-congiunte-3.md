@@ -53,7 +53,7 @@ The centre of the strip is at $-0.6\,x$: with $x=1.5$ the predicted consumption 
 $E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, or $\int y\,f(y\mid x)\,dy$. As $x$ varies it is a function; evaluated at $X$ it is a new random variable, $E(Y\mid X)$.
 :::
 
-::: legge Mean and variance in stages
+::: legge Total expectation and variance
 $E(Y)=E\big(E(Y\mid X)\big)$ and $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
 :::
 
@@ -70,7 +70,7 @@ $$\operatorname{Var}(S)=\parte{d}{E(N)\,\sigma^2}+\parte{f}{\operatorname{Var}(N
 
 The two formulas hold for any pair, discrete or continuous, linked in any way. The practical gain lies in the choice of the variable to fix: we take the one which, once known, makes the rest of the problem ordinary. In the shop it is the number of customers, in a queue the number of people ahead, in a game the outcome of the first move.
 
-::: legge The line that predicts best
+::: legge Line of minimum mean squared error
 Among all lines, the one that minimises the mean squared error $E\big((Y-a-bX)^2\big)$ is $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, with error $\sigma_Y^2(1-\rho^2)$. If the pair is normal, it is also the best among all functions.
 :::
 

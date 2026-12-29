@@ -4,7 +4,7 @@ import { leggiEspressione } from '../../algoritmi.js';
 import { controesempio, risaliProgramma, scriviEspressione } from '../../teorica.js';
 import { el, pulsante } from '../comune.js';
 
-export const titolo = 'Dalla fine all’inizio';
+export const titolo = 'Condizione più debole di un programma';
 export const predefiniti = {
     codice: ['x = x + 1', 'y = 2 * x'],
     fine: 'y > 6',

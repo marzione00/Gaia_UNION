@@ -1,5 +1,4 @@
 {
- "Coppie: il gioco delle due domande": "Pairs: the game of the two questions",
  "Ada, domanda 0": "Ada, question 0",
  "Ada, domanda 1": "Ada, question 1",
  "Bruno, domanda 0": "Bruno, question 0",
@@ -33,5 +32,6 @@
  "zero": null,
  "due": null,
  "con la coppia": "with the pair",
- "con l’accordo": "with the agreement"
+ "con l’accordo": "with the agreement",
+ "Gioco CHSH: strategie classiche e quantistiche": "CHSH game: classical and quantum strategies"
 }

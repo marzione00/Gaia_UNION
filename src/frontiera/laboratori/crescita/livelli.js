@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Il lavoro di ogni livello';
+export const titolo = 'Ricorrenze: lavoro per livello';
 export const predefiniti = { a: 2, b: 2, p: 1, n: 64 };
 const RISPOSTE = {
     pari: 'Ogni livello costa uguale: il totale è il lavoro di un livello per il numero dei livelli.',

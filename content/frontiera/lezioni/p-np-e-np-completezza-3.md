@@ -47,15 +47,15 @@ Scegli un nodo per gruppo e leggi i valori che la scelta impone. Nel terzo caso,
 
 Dalla [logica](unit:logica-4) riprendiamo i **letterali**, le **clausole** e la forma normale congiuntiva. Una formula è un «e» di clausole, ogni clausola è un «oppure» di letterali, e il problema **SAT** chiede se esistono valori che la rendono vera.
 
-::: definizione 3-SAT
+::: definizione Problema 3-SAT
 È il problema SAT limitato alle formule in cui ogni clausola ha al più **tre** letterali.
 :::
 
-::: legge Cook e Levin
+::: legge Teorema di Cook e Levin
 SAT è NP-completo, e lo è anche 3-SAT.
 :::
 
-::: legge Da 3-SAT a insieme indipendente
+::: legge Riduzione da 3-SAT a insieme indipendente
 Alla formula $\varphi$ con $m$ clausole si associa il grafo $G_\varphi$ con un nodo per ogni letterale di ogni clausola, un arco fra i nodi di una stessa clausola e un arco fra ogni letterale e il suo contrario. Allora
 
 $$\varphi\text{ si soddisfa}\iff G_\varphi\text{ ha un insieme indipendente di }m\text{ nodi}.$$

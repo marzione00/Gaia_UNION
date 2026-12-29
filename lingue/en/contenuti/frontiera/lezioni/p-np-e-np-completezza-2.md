@@ -55,7 +55,7 @@ In a graph $G$ with $n$ nodes:
 
 The three problems ask: is there one with at least $k$ nodes (at most $k$, for the cover)?
 
-::: legge Three faces
+::: legge Equivalence of three graph problems
 For a group $S$ of nodes these are equivalent: $S$ is independent in $G$; the nodes outside $S$ are a cover of $G$; $S$ is a clique in the reversed graph $\overline G$, which has an edge exactly where $G$ has none.
 :::
 
@@ -77,7 +77,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{NP-complete}}\subsete
 [c] $\text{NP-complete}$ : the hardest of NP: every other problem $A$ reduces to them
 :::
 
-::: legge One for all
+::: legge Consequences of completeness
 - If $A\le_pB$ and $B\in P$, then $A\in P$.
 - If one NP-complete problem is in $P$, then $P=NP$.
 - If $B$ is NP-hard and $B\le_pC$, $C$ too is NP-hard.
@@ -91,7 +91,7 @@ In $1972$ Richard Karp took Cook's result on formulas and showed, with a chain o
 
 ## The proofs {#dimostrazione}
 
-**Three faces.** $S$ is independent when no edge has both ends in $S$, that is when every edge has at least one end outside $S$: it is the definition of cover for the nodes outside. Moreover "between $a$ and $b$ an edge is missing in $G$" means "there is an edge in $\overline G$": $S$ is independent in $G$ when every pair of it is connected in $\overline G$. $\square$
+**Equivalence of three graph problems.** $S$ is independent when no edge has both ends in $S$, that is when every edge has at least one end outside $S$: it is the definition of cover for the nodes outside. Moreover "between $a$ and $b$ an edge is missing in $G$" means "there is an edge in $\overline G$": $S$ is independent in $G$ when every pair of it is connected in $\overline G$. $\square$
 
 **One for all, first line.** Let $f$ be the reduction, computed in time $p(n)$, and $D$ the algorithm for $B$, which takes $q(m)$ steps on inputs $m$ long. The text of $f(x)$ is at most $p(n)$ long, because in $p(n)$ steps no more can be written. The program "compute $f(x)$, then use $D$" takes at most $p(n)+q(p(n))$ steps: a polynomial. $\square$
 

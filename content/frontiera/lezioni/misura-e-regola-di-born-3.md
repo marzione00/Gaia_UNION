@@ -53,7 +53,7 @@ La posizione migliore è simmetrica: ogni braccio sta a $22{,}5°$ dal suo stato
 
 Chiamiamo $\ket{\psi_1}$ e $\ket{\psi_2}$ i due stati possibili, e $c=|\braket{\psi_1}{\psi_2}|=\cos\vartheta$ il loro **ricoprimento**, dove $\vartheta$ è l'angolo fra i due vettori.
 
-::: legge Il limite di Helstrom
+::: legge Limite di Helstrom
 Se i due stati arrivano con probabilità $q_1$ e $q_2$, l'errore più piccolo possibile è
 
 $$E=\frac{1-\sqrt{1-4q_1q_2\,c^2}}2.$$
@@ -74,7 +74,7 @@ $$E=\frac{1-\sin\parte{t}{\vartheta}}2=\sin^2\!\Bigl(45°-\frac{\parte{t}{\varth
 
 **Rispondere «non so».** Chi preferisce tacere invece di sbagliare può usare uno strumento con **tre** risposte: «primo», «secondo», «non so». Le prime due sono sempre vere. Il prezzo è la frequenza della terza.
 
-::: legge Certezza, qualche volta
+::: legge Discriminazione senza errore
 Con stati ugualmente probabili, la quota più alta di risposte sicure è $1-c$. Il «non so» capita con frequenza $c=\cos\vartheta$.
 :::
 

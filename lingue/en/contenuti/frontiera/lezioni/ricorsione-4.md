@@ -88,7 +88,7 @@ A second scheme concerns searches that proceed by trial. In **backtracking** a s
 
 Recursive structures are reasoned about with **structural induction**: we prove the statement for the simplest cases, then show that, if it holds for the components, it holds for the whole.
 
-::: legge Numbers and operations
+::: legge Number of operations in an expression
 An expression with $n$ numbers contains exactly $n-1$ operations, whatever the arrangement of the brackets.
 :::
 
@@ -96,7 +96,7 @@ An expression with $n$ numbers contains exactly $n-1$ operations, whatever the a
 
 *Step.* A compound expression is an operation between two simpler expressions, with $a$ and $b$ numbers. By the induction hypothesis the two contain $a-1$ and $b-1$ operations. The whole expression contains $a+b$ numbers and $(a-1)+(b-1)+1=(a+b)-1$ operations. $\square$
 
-::: legge Nodes and height
+::: legge Number of nodes and height
 A binary tree of height $h$, counted in levels of nodes, has at most $2^h-1$ nodes.
 :::
 

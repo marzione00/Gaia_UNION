@@ -1,5 +1,4 @@
 {
- "Registro: dove va ogni configurazione": "Register: where each configuration goes",
  "CNOT 1 0": null,
  "CNOT 0 1": null,
  "SWAP 1 0": null,
@@ -19,5 +18,6 @@
  "tacca nome-tappa": null,
  "tacca destra cifre-q": null,
  "tacca sinistra": null,
- "scelto": null
+ "scelto": null,
+ "Permutazione delle configurazioni con X e CNOT": "Permutation of the configurations with X and CNOT"
 }

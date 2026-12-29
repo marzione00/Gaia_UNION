@@ -63,7 +63,7 @@ I vettori $\vect{v}_1,\dots,\vect{v}_k$ sono **linearmente indipendenti** se l'u
 
 La definizione tratta tutti i vettori allo stesso modo, senza chiedere quale sia di troppo. Il legame con l'idea di ingrediente superfluo è una piccola legge, dimostrata più avanti.
 
-::: legge Dipendenti significa che uno è di troppo
+::: legge Caratterizzazione della dipendenza
 I vettori $\vect{v}_1,\dots,\vect{v}_k$, con $k\ge 2$, sono dipendenti esattamente quando almeno uno di loro è combinazione lineare degli altri.
 :::
 

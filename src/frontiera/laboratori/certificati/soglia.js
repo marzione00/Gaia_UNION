@@ -5,7 +5,7 @@ import { soglia } from '../../teorica.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO, Piano } from '../piano.js';
 
-export const titolo = 'La soglia delle formule a caso';
+export const titolo = 'Formule 3-SAT casuali: soglia di soddisfacibilità';
 export const predefiniti = { variabili: 20, prove: 40, rapporto: 4.3 };
 const RAPPORTI = [1, 2, 3, 3.5, 4, 4.3, 4.6, 5, 5.5, 6, 7, 8];
 

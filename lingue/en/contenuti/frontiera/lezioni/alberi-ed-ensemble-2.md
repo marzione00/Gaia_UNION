@@ -63,7 +63,7 @@ $$\parte{g}{G=1-\sum_kp_k^2}\qquad \parte{h}{H=-\sum_kp_k\log_2p_k}\qquad \parte
 
 All three are zero in a pure group and largest when the classes are in equal parts. With two classes the maxima are $\tfrac12$, $1$ and $\tfrac12$.
 
-::: definizione Gain of a question
+::: definizione Gain of a split
 A question divides a group of $n$ cases into two, of $n_S$ and $n_D$ cases. Its gain is
 
 $$\Delta=D(\text{group})-\frac{n_S}n\,D(\text{left})-\frac{n_D}n\,D(\text{right}),$$
@@ -75,7 +75,7 @@ If $D$ is the entropy, $\Delta$ is the **information** the answer gives about th
 
 **How a tree grows.** For every measurement we sort the data and try every threshold halfway between two neighbouring values. We keep the question with the highest gain, divide the group, repeat in the two pieces. It is a **greedy** strategy: it chooses the best now, without looking ahead. Finding the smallest tree of all would require trying too many.
 
-::: legge A question never does harm
+::: legge Sign of the gain
 With Gini and with entropy the gain is always $\ge0$, and it is zero only if the two pieces have the same shares as the group.
 :::
 

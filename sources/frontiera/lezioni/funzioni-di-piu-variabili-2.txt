@@ -78,7 +78,7 @@ $$\parte{p}{z}=f(a,b)+\parte{x}{f_x}\,(x-a)+\parte{y}{f_y}\,(y-b)$$
 [z] $f(x,y)$ : la superficie, che da vicino si confonde con il piano
 @ the surface, which from close up merges with the plane
 :::
-::: legge Come riconoscerla ¦ How to recognise it
+::: legge Condizione sufficiente di differenziabilità ¦ Sufficient condition for differentiability
 Se $f_x$ e $f_y$ esistono vicino ad $(a,b)$ e sono continue lì, $f$ è differenziabile in $(a,b)$. Una funzione differenziabile è continua, e vale $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ in ogni direzione.
 @ If $f_x$ and $f_y$ exist near $(a,b)$ and are continuous there, $f$ is differentiable at $(a,b)$. A differentiable function is continuous, and $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ holds in every direction.
 :::

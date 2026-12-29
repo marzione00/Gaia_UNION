@@ -69,7 +69,7 @@ $$\parte{o}{\{o_1,o_2,\dots,o_k\}}\;\longrightarrow\;\{\parte{g}{g_1},\parte{r}{
 [r] $o_2,\dots$ : cominciano dopo la fine di $o_1$, quindi anche dopo quella di $g_1$: lo scambio è permesso, e il numero resta $k$
 @ they begin after the end of $o_1$, so also after that of $g_1$: the exchange is allowed, and the number stays $k$
 :::
-::: legge La regola della fine è ottima ¦ The rule of the end is optimal
+::: legge Ottimalità della regola golosa ¦ Optimality of the greedy rule
 Scegliendo ogni volta, fra gli impegni compatibili con quelli già presi, quello che finisce prima, si ottiene il massimo numero di impegni.
 @ Choosing each time, among the engagements compatible with those already taken, the one that ends first, we obtain the maximum number of engagements.
 :::

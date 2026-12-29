@@ -124,7 +124,7 @@ Il primo passaggio usa la linearità del prodotto, il secondo la definizione, il
 
 Il laboratorio ha mostrato matrici che conservano nessuna, una, due oppure tutte le direzioni. Manca il caso di tre, e l'assenza ha una ragione precisa.
 
-::: legge Direzioni proprie nel piano
+::: legge Autovettori nel piano
 Sia $A$ una matrice $2\times 2$. Se $A$ conserva tre direzioni diverse, allora $A=\lambda I$ e le conserva tutte.
 :::
 

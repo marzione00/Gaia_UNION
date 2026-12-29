@@ -60,7 +60,7 @@ $$\parte{s}{\text{map}\,f\,(\text{map}\,g\;v)}=\parte{u}{\text{map}\,(f\circ g)\
 [u] $f\circ g$ : **uno per volta**, un elemento attraversa $g$ e subito dopo $f$
 :::
 
-::: legge Leggi della catena
+::: legge Leggi di composizione
 Se le funzioni sono pure:
 
 - due trasformazioni di fila si fondono in una: $\text{map}\,f\circ\text{map}\,g=\text{map}\,(f\circ g)$;

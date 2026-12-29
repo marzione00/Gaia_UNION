@@ -1,5 +1,4 @@
 {
- "Registro: uno scarto dimenticato": "Register: forgotten garbage",
  "i due bit sono diversi": "the two bits are different",
  "i due bit sono entrambi 1": "the two bits are both 1",
  "il bit di sinistra": "the left bit",
@@ -12,5 +11,6 @@
  "tacca cifre-q": null,
  "barra-q uno": null,
  "qui": null,
- "ritocco": null
+ "ritocco": null,
+ "Annullamento del calcolo sul qubit di servizio": "Uncomputation of the service qubit"
 }

@@ -1,5 +1,4 @@
 {
- "Strade: trovare un oggetto senza toccarlo": "Paths: finding an object without touching it",
  "giri del fotone": "rounds of the photon",
  "L’oggetto c’è": "The object is there",
  "rotazione a ogni giro": "rotation at each round",
@@ -16,5 +15,6 @@
  "A ogni giro l’oggetto interroga il fotone, e quasi sempre lo trova dal lato libero.": "At each round the object questions the photon, and almost always finds it on the free side.",
  " fatto": null,
  "!libero": "free",
- "tacca destra": null
+ "tacca destra": null,
+ "Misura senza interazione": "Interaction-free measurement"
 }

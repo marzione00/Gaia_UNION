@@ -3,7 +3,6 @@
  "Dente di sega": "Sawtooth",
  "Onda triangolare": "Triangle wave",
  "Impulso ripetuto": "Repeated pulse",
- "Armoniche: un’onda fatta di seni": "Harmonics: a wave made of sines",
  "lab-piano lab-legge": "lab-piano lab-legge",
  "numero di armoniche": "number of harmonics",
  "curva pallida": "curva pallida",
@@ -21,5 +20,6 @@
  "Onda": "Wave",
  "Mostra le prime armoniche una per una": "Show the first harmonics one by one",
  "colonna": null,
- "colonna scelta": null
+ "colonna scelta": null,
+ "Serie di Fourier: ampiezza ed energia delle armoniche": "Fourier series: amplitude and energy of the harmonics"
 }

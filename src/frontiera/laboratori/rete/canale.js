@@ -3,7 +3,7 @@ import { dividi } from '../../sistemi.js';
 import { numero } from '../../calcolo.js';
 import { Piano } from '../piano.js';
 
-export const titolo = 'Dividere un canale senza accordarsi';
+export const titolo = 'Controllo della congestione: equità fra due trasmissioni';
 export const predefiniti = { partenze: [2, 20], capienza: 30, giri: 60 };
 
 export function apri(q) {

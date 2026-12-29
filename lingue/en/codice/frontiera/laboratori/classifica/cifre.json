@@ -1,5 +1,4 @@
 {
- "Classificazione: dieci cifre scritte a mano": "Classification: ten handwritten digits",
  "quale cifra": "which digit",
  "Soltanto quelle sbagliate": "Only the wrong ones",
  "{0} su {1}": "{0} of {1}",
@@ -20,5 +19,6 @@
  "!riconosciute": "recognised",
  "!tre": null,
  "!cinque": null,
- "!spento": null
+ "!spento": null,
+ "Classificazione di cifre scritte a mano": "Classification of handwritten digits"
 }

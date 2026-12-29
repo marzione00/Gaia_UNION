@@ -80,7 +80,7 @@ It remains to share out the registers. A function written in one language must b
 
 There is also an alignment rule: at the moment of every `call` the number in `rsp` must be a multiple of $16$. In our examples we neglect it, because none of the functions uses instructions that require it; in a real program it must be respected.
 
-::: legge How a function is written
+::: legge Structure of a function
 - **Entry.** `push` the registers to be returned that you want to use, and make room for the local variables.
 - **Body.** Before calling another function put in a safe place the values needed afterwards: in a register to be returned, or on the stack.
 - **Exit.** The result goes into `rax`, the local room is removed, the registers are taken back in **reverse** order, then `ret`.

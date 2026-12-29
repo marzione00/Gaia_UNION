@@ -54,7 +54,7 @@ Qualunque cosa ci sia nella tabella, $D$ resta fuori. Il linguaggio disegnato da
 # formalismo
 Fissiamo un elenco di tutte le macchine, $M_1,M_2,\dots$, e chiamiamo $\langle M_i\rangle$ il testo della numero $i$.
 @ Let us fix a list of all the machines, $M_1,M_2,\dots$, and call $\langle M_i\rangle$ the text of number $i$.
-::: definizione Il linguaggio diagonale ¦ The diagonal language
+::: definizione Linguaggio diagonale ¦ Diagonal language
 È $L_d=\{\langle M_i\rangle: M_i\text{ non accetta }\langle M_i\rangle\}$. Contiene le macchine che non accettano il proprio testo.
 @ It is $L_d=\{\langle M_i\rangle: M_i\text{ does not accept }\langle M_i\rangle\}$. It contains the machines that do not accept their own text.
 :::
@@ -69,7 +69,7 @@ $$\parte{c}{D(j)}=1-\parte{r}{T}(\parte{g}{j,j})\quad\Rightarrow\quad\parte{c}{D
 [c] $D$ : il contrario della diagonale: con la riga $i$ è in disaccordo al posto $i$
 @ the opposite of the diagonal: it disagrees with row $i$ at place $i$
 :::
-::: legge Tre piani ¦ Three floors
+::: legge Classificazione dei linguaggi ¦ Classification of languages
 - $L_d$ è **irriconoscibile**: nessuna macchina accetta esattamente le sue parole.
 @ $L_d$ is **unrecognisable**: no machine accepts exactly its words.
 - $H$, il problema dell'arresto, è **riconoscibile** e indecidibile.

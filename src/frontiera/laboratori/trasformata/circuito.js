@@ -7,7 +7,7 @@ import { sv } from '../comune.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
 import { frazioneDiGiro, quadrante } from './quadrante.js';
 
-export const titolo = 'Trasformata: il circuito, una porta alla volta';
+export const titolo = 'Circuito della trasformata di Fourier';
 export const predefiniti = { qubit: 4, x: 11, taglio: 4, passo: 0 };
 
 export function apri(q) {

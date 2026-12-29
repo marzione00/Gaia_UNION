@@ -6,7 +6,7 @@ import { scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento } from '../punti.js';
 
-export const titolo = 'Periodo: potenze che si ripetono';
+export const titolo = 'Periodo delle potenze e fattori';
 export const predefiniti = { n: 15, base: 7 };
 const NUMERI = [15, 21, 33, 35, 39, 51, 55, 77, 91];
 

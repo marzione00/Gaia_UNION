@@ -73,7 +73,7 @@ $$\parte{r}{\sum_{j}a_{3j}=\deg(3)=3}\qquad\parte{s}{a_{ij}=a_{ji}}$$
 [n] $1,\dots,5$ : i nodi, nell'ordine scelto per righe e colonne
 :::
 
-::: legge Contare passeggiate con un prodotto
+::: legge Potenze della matrice di adiacenza
 La casella $(i,j)$ di $A^k$ è il numero di passeggiate di lunghezza $k$ da $i$ a $j$.
 :::
 
@@ -83,7 +83,7 @@ La casella $(i,j)$ di $A^k$ è il numero di passeggiate di lunghezza $k$ da $i$ 
 Un **albero** è un grafo connesso senza cicli. I nodi di grado $1$ si chiamano **foglie**.
 :::
 
-::: legge Quattro modi di dire albero
+::: legge Caratterizzazioni degli alberi
 Per un grafo con $n$ nodi le frasi seguenti sono equivalenti.
 
 - È connesso e senza cicli.

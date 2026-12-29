@@ -79,7 +79,7 @@ In tre dimensioni il ruolo dell'area passa al volume. Tre vettori $\vect{u},\vec
 
 Anche i messaggi si trasformano con le matrici. Nel **cifrario di Hill**, proposto nel 1929, le lettere diventano numeri da $0$ a $25$, il testo si divide in coppie, e ogni coppia si moltiplica per una matrice segreta $K$. I risultati si riportano fra $0$ e $25$ prendendo il resto della divisione per $26$.
 
-::: legge Quando si può decifrare
+::: legge Invertibilità modulo $26$
 La matrice $K$ a elementi interi ha un'inversa modulo $26$ esattamente quando $\det K$ e $26$ sono primi fra loro, cioè quando $\det K$ è dispari e non è multiplo di $13$. In quel caso $K^{-1}\equiv d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$, dove $d$ è l'inverso di $\det K$ modulo $26$.
 :::
 

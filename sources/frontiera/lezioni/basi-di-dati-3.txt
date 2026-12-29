@@ -69,7 +69,7 @@ $$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\math
 [l] $\to$ : i collegamenti fra foglie: per «da $12$ a $28$» si scende una volta e poi si prosegue in fila
 @ the links between leaves: for "from $12$ to $28$" we go down once and then go on in a row
 :::
-::: legge L'altezza ¦ The height
+::: legge Altezza dell'albero ¦ Height of the tree
 Se ogni nodo interno ha almeno $b$ figli, un albero con $h$ piani e $N$ chiavi soddisfa $h\le1+\log_b\!\big(\tfrac N2\big)$ circa. Con $b=200$, quattro piani bastano per oltre un miliardo di chiavi.
 @ If every internal node has at least $b$ children, a tree with $h$ levels and $N$ keys satisfies about $h\le1+\log_b\!\big(\tfrac N2\big)$. With $b=200$, four levels are enough for over a billion keys.
 :::
@@ -96,8 +96,8 @@ Nel 1970 Rudolf Bayer ed Edward McCreight lavoravano ai laboratori di ricerca de
 # dimostrazione
 **Le foglie restano alla stessa profondità.** All'inizio c'è un nodo solo. Un inserimento aggiunge una chiave a una foglia esistente, oppure divide un nodo in due **affiancati**, allo stesso piano. L'unico modo di aggiungere un piano è dividere la radice, e in quel caso ogni foglia scende di uno. Se le profondità erano uguali prima, lo sono dopo. $\square$
 @ **The leaves stay at the same depth.** At the beginning there is one node only. An insertion adds a key to an existing leaf, or divides a node into two **side by side**, at the same level. The only way of adding a level is dividing the root, and in that case every leaf goes down by one. If the depths were equal before, they are equal after. $\square$
-**L'altezza.** La radice ha almeno $2$ figli, ogni altro nodo interno almeno $b$. Al piano $h$, quello delle foglie, i nodi sono almeno $2b^{h-2}$, e ogni foglia ha almeno $b$ chiavi se $b\approx\tfrac m2$. Quindi $N\ge2b^{h-1}$, da cui $h\le1+\log_b\tfrac N2$. $\square$
-@ **The height.** The root has at least $2$ children, every other internal node at least $b$. At level $h$, that of the leaves, the nodes are at least $2b^{h-2}$, and every leaf has at least $b$ keys if $b\approx\tfrac m2$. Hence $N\ge2b^{h-1}$, from which $h\le1+\log_b\tfrac N2$. $\square$
+**Altezza dell'albero.** La radice ha almeno $2$ figli, ogni altro nodo interno almeno $b$. Al piano $h$, quello delle foglie, i nodi sono almeno $2b^{h-2}$, e ogni foglia ha almeno $b$ chiavi se $b\approx\tfrac m2$. Quindi $N\ge2b^{h-1}$, da cui $h\le1+\log_b\tfrac N2$. $\square$
+@ **Height of the tree.** The root has at least $2$ children, every other internal node at least $b$. At level $h$, that of the leaves, the nodes are at least $2b^{h-2}$, and every leaf has at least $b$ keys if $b\approx\tfrac m2$. Hence $N\ge2b^{h-1}$, from which $h\le1+\log_b\tfrac N2$. $\square$
 **La giunzione a dizionario è corretta.** Due righe si uniscono se hanno lo stesso valore $v$ nella colonna comune. La riga della tabella piccola è nel dizionario sotto $v$, e quando si arriva alla riga della grande con lo stesso $v$ la si trova. Ogni coppia compare una volta, quando si scorre la sua seconda metà. Il metodo richiede un'**uguaglianza**: per una condizione come $a<b$ il dizionario è inutile. $\square$
 @ **The join with a dictionary is correct.** Two rows are joined if they have the same value $v$ in the common column. The row of the small table is in the dictionary under $v$, and when we reach the row of the large one with the same $v$ we find it. Every pair appears once, when its second half is run through. The method requires an **equality**: for a condition such as $a<b$ the dictionary is useless. $\square$
 

@@ -68,7 +68,7 @@ $$\parte{c}{\{\dots,-3,\,2,\,7,\,12,\dots\}}\qquad \parte{a}{12}\equiv\parte{b}{
 
 Congruence is an equivalence, and splits the integers into $n$ classes. The set of classes is denoted $\mathbb Z_n$. We can calculate with them, because the operations **respect** the congruence.
 
-::: legge We may reduce whenever we like
+::: legge Compatibility with the operations
 If $a\equiv a'$ and $b\equiv b'\pmod n$, then $a+b\equiv a'+b'$, $a-b\equiv a'-b'$, $ab\equiv a'b'$ and $a^k\equiv a'^k$ for every $k\ge0$.
 :::
 

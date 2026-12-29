@@ -54,7 +54,7 @@ Senza mosse a caso i due agenti imparano la stessa strada corta. La differenza n
 # formalismo
 **Che cosa si impara.** Senza regole scritte il valore di uno stato non basta a scegliere, perché non si sa dove porta ogni mossa. Si tiene allora un numero per ogni coppia: $Q(s,a)$, quanto ci si aspetta facendo $a$ in $s$ e giocando bene dopo. Per scegliere basta guardare la riga di $s$ e prendere il massimo.
 @ **What is learned.** Without written rules the value of a state is not enough to choose, because we do not know where each move leads. So we keep a number for every pair: $Q(s,a)$, how much we expect by doing $a$ in $s$ and playing well afterwards. To choose it is enough to look at the row of $s$ and take the maximum.
-::: legge Correggere con ciò che si trova ¦ Correcting with what is found
+::: legge Regola di aggiornamento ¦ Update rule
 Dopo aver fatto $a$ in $s$, ricevuto $r$ e raggiunto $s'$,
 @ After doing $a$ in $s$, receiving $r$ and reaching $s'$,
 = $$Q(s,a)\leftarrow Q(s,a)+\alpha\,\big(\underbrace{r+\gamma\max_{a'}Q(s',a')}_{\text{⟦ciò che si è trovato¦what was found⟧}}-Q(s,a)\big).$$

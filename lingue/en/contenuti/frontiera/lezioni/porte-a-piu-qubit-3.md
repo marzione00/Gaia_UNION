@@ -20,7 +20,7 @@ Yes. A forgotten sheet of rough paper does not bother an ordinary computer. In a
 You cook in someone else's house. You take pans and knives, prepare the dish, and at the end put everything back clean in its place. A single difference remains in the house: the dish on the table. Whoever comes in later cannot tell from the pans what you cooked.
 :::
 
-The service qubits are the pans: they arrive at $\ket0$ and must return to $\ket0$. The result is the dish, and it sits on a qubit of its own. “Cleaning” means undoing the calculation, gate by gate, from the last to the first.
+The service qubits are the pans: they arrive at $\ket0$ and must return to $\ket0$. The result is the dish, and it sits on a qubit of its own. “Cleaning” means undoing the calculation, gate by gate, from the last to the first. The operation is called **uncomputation**.
 
 The analogy has two limits.
 
@@ -57,7 +57,7 @@ $$\ket{a}\ket{b}\ket{y}\to\ket a\ket b\ket{y\oplus ab}.$$
 
 With the target at $0$ it computes AND. With the target at $1$ it computes NAND, and from NAND [every classical circuit](unit:logica-digitale-1) is built. So a reversible circuit can compute everything an ordinary machine computes, provided it has service qubits.
 
-::: definizione The standard form of a function
+::: definizione Standard form of a function
 A function $f$ from $n$ bits to $m$ bits is realised by a gate $U_f$ on two registers, input and output:
 
 $$U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}.$$

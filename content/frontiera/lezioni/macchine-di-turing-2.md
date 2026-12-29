@@ -53,7 +53,7 @@ Un linguaggio $L$ è **riconoscibile** se una macchina accetta esattamente le su
 
 Ogni problema con risposta sì o no è un linguaggio: l'insieme delle domande, scritte come parole, a cui si risponde sì.
 
-::: legge Due sentinelle fanno un giudice
+::: legge Riconoscibilità del complemento
 $L$ è decidibile se e solo se $L$ e il suo complemento $\overline L$ sono entrambi riconoscibili.
 :::
 
@@ -66,13 +66,13 @@ $$\parte{t}{t}\ \text{passi con due nastri}\;\longrightarrow\;\parte{s}{O(t)}\cd
 [s] $O(t)$ : per imitarne uno, la macchina a un nastro percorre tutta la parte scritta cercando le due testine segnate
 :::
 
-::: legge Più nastri, stessi problemi
+::: legge Simulazione di più nastri
 Ogni macchina con $k$ nastri ne ha una con un nastro solo che accetta le stesse parole. Se la prima fa $t$ passi, la seconda ne fa al più dell'ordine di $t^2$.
 :::
 
 Una macchina **non deterministica** ha, per ogni coppia (stato, simbolo), un elenco di mosse possibili, e accetta se **almeno una** successione di scelte arriva al sì. Le sue computazioni formano un albero.
 
-::: legge Provare tutte le strade
+::: legge Simulazione del non determinismo
 Ogni macchina non deterministica ne ha una deterministica che accetta le stesse parole. Se la prima accetta entro $t$ passi, con al più $b$ scelte per passo, alla seconda ne bastano circa $b^t$ volte tanti.
 :::
 
@@ -91,11 +91,11 @@ Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un pr
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Due sentinelle fanno un giudice.** Se $L$ è decidibile, la macchina che lo decide riconosce $L$; scambiando sì e no riconosce $\overline L$. Viceversa siano $M_1$ e $M_2$ le due macchine che riconoscono $L$ e $\overline L$. Data una parola $w$, si esegue un passo di $M_1$, uno di $M_2$, uno di $M_1$, e così via, tenendo le due configurazioni su due nastri. $w$ sta in $L$ o in $\overline L$, quindi una delle due accetta dopo un numero finito di passi. Se è $M_1$ si risponde sì, se è $M_2$ no. La nuova macchina si ferma sempre. $\square$
+**Riconoscibilità del complemento.** Se $L$ è decidibile, la macchina che lo decide riconosce $L$; scambiando sì e no riconosce $\overline L$. Viceversa siano $M_1$ e $M_2$ le due macchine che riconoscono $L$ e $\overline L$. Data una parola $w$, si esegue un passo di $M_1$, uno di $M_2$, uno di $M_1$, e così via, tenendo le due configurazioni su due nastri. $w$ sta in $L$ o in $\overline L$, quindi una delle due accetta dopo un numero finito di passi. Se è $M_1$ si risponde sì, se è $M_2$ no. La nuova macchina si ferma sempre. $\square$
 
 **Due nastri dentro uno.** Sul nastro unico si scrivono i due contenuti uno dopo l'altro, separati da un segno $\#$. La casella sotto ciascuna testina porta una versione segnata del simbolo, per esempio $\dot a$. Per imitare un passo la macchina percorre tutta la parte scritta e raccoglie nello **stato** i due simboli segnati: sono in numero finito, quindi ci stanno. Poi ripassa, riscrive i due simboli e sposta i segni. Se una testina ha bisogno di una casella oltre il suo $\#$, tutto ciò che sta a destra si sposta di uno. Dopo $t$ passi ogni nastro contiene al più $n+t$ simboli: un passo imitato costa $O(n+t)$, e tutti insieme $O(t\,(n+t))$, che per $t\ge n$ è $O(t^2)$. $\square$
 
-**Provare tutte le strade.** L'albero delle scelte si visita **per livelli**: tutte le successioni di una scelta, poi di due, poi di tre. Scendere in profondità sarebbe un errore, perché un ramo può essere infinito e nascondere per sempre un sì che sta accanto. I rami lunghi al più $t$ sono al più $1+b+\dots+b^t$, e rifarli da capo costa ogni volta al più $t$ passi. $\square$
+**Simulazione del non determinismo.** L'albero delle scelte si visita **per livelli**: tutte le successioni di una scelta, poi di due, poi di tre. Scendere in profondità sarebbe un errore, perché un ramo può essere infinito e nascondere per sempre un sì che sta accanto. I rami lunghi al più $t$ sono al più $1+b+\dots+b^t$, e rifarli da capo costa ogni volta al più $t$ passi. $\square$
 
 ## Esempi svolti {#esempi}
 

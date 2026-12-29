@@ -52,7 +52,7 @@ Dimezzando si salta lontano, e un blocco nuovo serve a ogni passo; soltanto gli 
 @ Halving we jump far, and a new block is needed at every step; only the last comparisons fall in the same block. From the scattered chain no arrangement of the cache can save us: they are all first visits.
 
 # formalismo
-::: definizione Il modello a due piani ¦ The two-level model
+::: definizione Modello di memoria a due livelli ¦ Two-level memory model
 Una memoria interna contiene $M$ elementi, una esterna quanti se ne vuole. I dati passano dall'una all'altra a blocchi di $B$ elementi. Il **costo** di un algoritmo è il numero di blocchi trasferiti; i calcoli in memoria interna sono gratuiti.
 @ An internal memory contains $M$ elements, an external one as many as we like. Data pass from one to the other in blocks of $B$ elements. The **cost** of an algorithm is the number of blocks transferred; calculations in internal memory are free.
 :::

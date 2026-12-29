@@ -49,7 +49,7 @@ The narrow band has a thin waist above the mean of the lengths, $3.3$ minutes, a
 
 ## The formalism {#formalismo}
 
-::: definizione The model
+::: definizione Simple linear model
 $y_i=\beta_0+\beta_1x_i+\varepsilon_i$, with independent deviations $\varepsilon_i$, of mean zero and equal standard deviation $\sigma$. For the intervals we also suppose that they are normal. $\beta_0$, $\beta_1$ and $\sigma$ are unknown; $b_0$, $b_1$ and $s$ estimate them, with
 
 $$b_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{S_{xx}},\qquad s^2=\frac{\sum e_i^2}{n-2},\qquad S_{xx}=\sum(x_i-\bar x)^2.$$

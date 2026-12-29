@@ -1,5 +1,4 @@
 {
- "Coppie: due strumenti lontani": "Pairs: two distant instruments",
  "strumento di Ada": "Ada’s instrument",
  "strumento di Bruno": "Bruno’s instrument",
  "Altre mille coppie": "Another thousand pairs",
@@ -21,5 +20,6 @@
  "Girando uno strumento cambia l’accordo; le quote di Ada e di Bruno presi da soli restano ferme.": "Turning one instrument changes the agreement; the shares of Ada and of Bruno taken alone stay where they were.",
  "!correlazione": "correlation",
  "zero": null,
- "uno": null
+ "uno": null,
+ "Correlazioni di una coppia di Bell": "Correlations of a Bell pair"
 }

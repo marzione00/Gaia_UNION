@@ -49,7 +49,7 @@ Every division by ten costs about twenty-two terms, always the same: $\tfrac{\ln
 
 ## The formalism {#formalismo}
 
-::: legge Three sums to keep at hand
+::: legge Standard sums
 $1+2+\dots+n=\dfrac{n(n+1)}2$; $\quad1+q+\dots+q^{n-1}=\dfrac{1-q^n}{1-q}$; $\quad1+\tfrac12+\dots+\tfrac1n\approx\ln n+0.577$.
 :::
 

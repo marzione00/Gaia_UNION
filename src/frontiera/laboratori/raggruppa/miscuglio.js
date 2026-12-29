@@ -7,7 +7,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, finestraDi, percento, TINTE } from '../punti.js';
 
-export const titolo = 'Raggruppamento: un miscuglio di campane';
+export const titolo = 'Modelli a miscuglio: appartenenze e parametri';
 export const predefiniti = {
     valori: [1, 1.2, 0.8, 1.1, 5, 5.3, 4.8, 5.1, 5.2, 4.6],
     largo: 0.5,

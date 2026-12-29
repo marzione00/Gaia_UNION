@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 You have eight receipts in your pocket: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euros. You must choose some that make **exactly** $150$. Try: it takes a while. Now someone tells you "$14+23+45+68$". You do the sum: $150$. Two seconds. With eight receipts the search too ends soon. With sixty, checking an answer still takes a few seconds. And finding it?
 :::
 
-The previous lessons separated what can be [decided](unit:macchine-di-turing-2) from what is impossible. Here everything is decidable: it is enough to try every choice. The question becomes **how much time** it takes.
+The previous lessons separated what can be [decided](unit:macchine-di-turing-2) from what is impossible. Here everything is decidable: it is enough to try every choice. The problem of the receipts is called **subset sum**. The question becomes **how much time** it takes.
 
 ## The idea in words {#idea}
 
@@ -51,11 +51,11 @@ In the third case all the numbers are multiples of $6$, unlike $100$. It is a on
 
 A problem is a question with a yes or no answer, on inputs of any length $n$. "Quickly" means in **polynomial** time: at most $c\,n^k$ steps, with $c$ and $k$ fixed.
 
-::: definizione P
+::: definizione Class P
 The class of the problems that an algorithm **decides** in polynomial time.
 :::
 
-::: definizione NP
+::: definizione Class NP
 The class of the problems for which there is a **verifier** $V$, working in polynomial time, such that
 
 - if the answer on $x$ is yes, there is a certificate $c$, at most a polynomial in $\lvert x\rvert$ long, with $V(x,c)=\text{yes}$;
@@ -83,7 +83,7 @@ The abbreviation NP stands for "non-deterministic polynomial time". A [machine a
 | Is a [tour](unit:progettazione-di-algoritmi-4) among $n$ cities at most $k$ long? | the tour | nobody knows |
 | Can a formula be true? | the values | nobody knows |
 
-::: legge What is certain
+::: legge Known inclusions
 $$P\subseteq NP\subseteq EXP,$$
 
 where $EXP$ gathers the problems decided in time $2^{p(n)}$, with $p$ a polynomial. Whether the first inclusion is an equality is unknown.

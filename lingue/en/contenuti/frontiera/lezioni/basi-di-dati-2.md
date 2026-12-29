@@ -61,7 +61,7 @@ A group $X$ is a **superkey** if $X^+$ contains all the columns, and is a **key*
 
 In words: every column says something about the key, the whole key, and nothing else. When an arrow starts from elsewhere, the fact it describes is repeated in every row with the same starting point.
 
-::: legge Splitting a table
+::: legge Decomposition into normal form
 If $X\to Y$ violates the normal form, split the table $R$ into two: one with the columns $X\cup Y$, the other with all except those of $Y$ outside $X$. Repeat on each, until no arrow violates the rule.
 :::
 

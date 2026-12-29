@@ -1,5 +1,4 @@
 {
- "Dati: le classi di un istogramma": "Data: the classes of a histogram",
  "larghezza delle classi": "width of the classes",
  "inizio spostato di": "start shifted by",
  "{0} classi": "{0} classes",
@@ -10,5 +9,6 @@
  "Classi larghe {0}: {1}. I trattini in basso sono i dati, e restano gli stessi.": "Classes of width {0}: {1}. The ticks at the bottom are the data, and they stay the same.",
  "si vede un solo picco": "a single peak is seen",
  "si vedono {0} picchi": "{0} peaks are seen",
- "!classi": "classes"
+ "!classi": "classes",
+ "Istogramma e densità: ampiezza delle classi": "Histogram and density: class width"
 }

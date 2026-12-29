@@ -49,7 +49,7 @@ In una casella si entra soltanto dalle due che la sovrastano, e i percorsi dei d
 
 ## Il formalismo {#formalismo}
 
-::: legge Le quattro regole del contare
+::: legge Regole fondamentali del conteggio
 - **Prodotto.** Se una costruzione ha $k$ scelte successive, con $n_1,n_2,\dots,n_k$ possibilità, gli esiti sono $n_1n_2\cdots n_k$.
 - **Somma.** Se gli oggetti si dividono in gruppi disgiunti, si sommano i gruppi.
 - **Complementare.** Gli oggetti con una proprietà sono tutti meno quelli che ne sono privi.

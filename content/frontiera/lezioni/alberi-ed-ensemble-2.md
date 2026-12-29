@@ -63,7 +63,7 @@ $$\parte{g}{G=1-\sum_kp_k^2}\qquad \parte{h}{H=-\sum_kp_k\log_2p_k}\qquad \parte
 
 Tutte e tre valgono zero in un gruppo puro e sono massime quando le classi sono in parti uguali. Con due classi i massimi sono $\tfrac12$, $1$ e $\tfrac12$.
 
-::: definizione Guadagno di una domanda
+::: definizione Guadagno di una suddivisione
 Una domanda divide un gruppo di $n$ casi in due, di $n_S$ e $n_D$ casi. Il suo guadagno è
 
 $$\Delta=D(\text{gruppo})-\frac{n_S}n\,D(\text{sinistra})-\frac{n_D}n\,D(\text{destra}),$$
@@ -75,7 +75,7 @@ Se $D$ è l'entropia, $\Delta$ è l'**informazione** che la risposta dà sulla c
 
 **Come cresce un albero.** Per ogni misura si ordinano i dati e si prova ogni soglia a metà fra due valori vicini. Si tiene la domanda con il guadagno più alto, si divide il gruppo, si ripete nei due pezzi. È una strategia **golosa**: sceglie il meglio adesso, senza guardare avanti. Trovare l'albero più piccolo in assoluto richiederebbe di provarne troppi.
 
-::: legge Una domanda non fa mai danno
+::: legge Segno del guadagno
 Con Gini e con l'entropia il guadagno è sempre $\ge0$, ed è zero soltanto se i due pezzi hanno le stesse quote del gruppo.
 :::
 

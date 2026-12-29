@@ -79,7 +79,7 @@ $$\parte{r}{\sum_{j}a_{3j}=\deg(3)=3}\qquad\parte{s}{a_{ij}=a_{ji}}$$
 [n] $1,\dots,5$ : i nodi, nell'ordine scelto per righe e colonne
 @ the nodes, in the order chosen for rows and columns
 :::
-::: legge Contare passeggiate con un prodotto ¦ Counting walks with a product
+::: legge Potenze della matrice di adiacenza ¦ Powers of the adjacency matrix
 La casella $(i,j)$ di $A^k$ è il numero di passeggiate di lunghezza $k$ da $i$ a $j$.
 @ Entry $(i,j)$ of $A^k$ is the number of walks of length $k$ from $i$ to $j$.
 :::
@@ -89,7 +89,7 @@ La casella $(i,j)$ di $A^k$ è il numero di passeggiate di lunghezza $k$ da $i$ 
 Un **albero** è un grafo connesso senza cicli. I nodi di grado $1$ si chiamano **foglie**.
 @ A **tree** is a connected graph without cycles. The nodes of degree $1$ are called **leaves**.
 :::
-::: legge Quattro modi di dire albero ¦ Four ways of saying tree
+::: legge Caratterizzazioni degli alberi ¦ Characterisations of trees
 Per un grafo con $n$ nodi le frasi seguenti sono equivalenti.
 @ For a graph with $n$ nodes the following statements are equivalent.
 - È connesso e senza cicli.

@@ -60,7 +60,7 @@ Nel primo circuito accendi $s$ e rispegnilo: che cosa è rimasto? Fai lo stesso 
 Il secondo circuito è il **chiavistello**: con $k=1$ l'uscita segue $d$, con $k=0$ la tiene ferma. Ha un difetto: finché il cancello è aperto il valore attraversa, e in una catena di chiavistelli passerebbe da tutti.
 
 ::: definizione Memoria sincrona
-Una **memoria sincrona**, in inglese *flip-flop*, guarda il suo ingresso $d$ soltanto nell'istante in cui l'orologio passa da $0$ a $1$. L'uscita $q$ assume quel valore e lo conserva fino al fronte successivo. Un **registro** di $n$ bit è un gruppo di $n$ memorie con lo stesso orologio.
+Una **memoria sincrona**, in inglese *flip-flop*, guarda il suo ingresso $d$ soltanto nell'istante in cui l'orologio passa da $0$ a $1$. L'uscita $q$ assume quel valore e lo conserva fino al fronte successivo. Un **registro** di $n$ bit è un gruppo di $n$ memorie con lo stesso orologio. Una rete che contiene memorie si dice **sequenziale**: la sua uscita dipende anche dal passato.
 :::
 
 Si costruisce con due chiavistelli in fila e cancelli opposti, come una chiusa: quando si apre il secondo il primo è già chiuso, e il valore avanza di un passo soltanto.
@@ -76,7 +76,7 @@ $$\parte{q}{q_{\text{dopo}}}=\parte{d}{d_{\text{sul fronte}}}\qquad\parte{t}{t_{
 [q] $q$ : l'uscita copia ciò che $d$ valeva sul fronte, e ignora il buco fra il primo e il secondo
 :::
 
-::: legge Quanto veloce può battere l'orologio
+::: legge Frequenza massima dell'orologio
 Fra due fronti il segnale deve uscire da un registro, attraversare le porte e arrivare al registro seguente in tempo. Se $t_q$ è il ritardo del registro, $t_p$ quello del cammino più lungo fra le porte e $t_s$ l'anticipo richiesto, il periodo deve soddisfare $T\ge t_q+t_p+t_s$.
 :::
 

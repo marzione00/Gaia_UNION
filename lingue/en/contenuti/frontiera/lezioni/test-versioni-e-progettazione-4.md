@@ -60,7 +60,7 @@ $$\parte{p}{\text{layer}(m)=1+\max_{m\to k}\text{layer}(k)}\qquad\qquad\parte{g}
 [g] $m\to\dots\to m$ : in a **loop** nobody comes first, and they are understood, tested and changed all together
 :::
 
-::: legge Turning an arrow round
+::: legge Inversion of a dependency
 If $A$ uses $B$ and the arrow closes a loop, we can write an interface $I$ on $A$'s side, with what $A$ needs: now $A$ uses $I$, and $B$ implements it, so **$B$ too depends on $I$**. The arrow between $A$ and $B$ has vanished, and whoever builds the program hands $B$ to $A$.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Margine: quanti errori ammettere": "Margin: how many errors to allow",
  "confine dritto": "straight border",
  "!quadrato": "square",
  "!campana": "bell",
@@ -16,5 +15,6 @@
  "La campana è strettissima: ogni punto conosce soltanto se stesso, e il confine lo circonda.": "The bell is very narrow: every point knows only itself, and the border surrounds it.",
  "Gli errori costano poco: la strada è larghissima e quasi tutti i punti ci stanno dentro.": "Errors cost little: the road is very wide and almost all the points lie inside it.",
  "Il confine dipende da {0} punti, quelli cerchiati. Gli altri si potrebbero cancellare.": "The border depends on {0} points, the circled ones. The others could be erased.",
- "!votante": null
+ "!votante": null,
+ "Margine morbido: costo degli errori": "Soft margin: cost of the errors"
 }

@@ -71,7 +71,7 @@ $$\parte{u}{0\mapsto4,\;1\mapsto1}\qquad\parte{d}{0\mapsto0,\;1\mapsto5}\qquad\p
 
 Si usa una tabella di tabelle. I $36$ bit si dividono in quattro gruppi da $9$. Il primo sceglie una riga della tabella più alta, che dice dov'è la tabella del secondo livello, e così via. Le tabelle di cui nessuna riga serve non si costruiscono affatto. Ogni tabella ha $512$ righe da $8$ byte: esattamente una pagina.
 
-::: legge Il costo e il suo rimedio
+::: legge Costo della traduzione degli indirizzi
 Con quattro livelli ogni accesso ne richiederebbe altri quattro per la traduzione. Il processore conserva le traduzioni recenti in una piccola cache apposita, il **TLB**. Se copre una parte $h$ degli accessi, il tempo medio è $t_m+(1-h)\cdot4\,t_m$, dove $t_m$ è il tempo di un accesso alla memoria.
 :::
 

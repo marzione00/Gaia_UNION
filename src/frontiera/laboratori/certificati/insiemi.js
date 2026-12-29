@@ -4,7 +4,7 @@ import { inConflitto, indipendenteMassimo, scoperti } from '../../teorica.js';
 import { el, pulsante, scelta, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Tre domande, un grafo';
+export const titolo = 'Insieme indipendente, copertura, cricca';
 export const predefiniti = {
     nodi: { A: [50, 6], B: [90, 34], C: [76, 84], D: [24, 84], E: [10, 34], F: [50, 46] },
     archi: ['AB', 'BC', 'CD', 'DE', 'EA', 'FA', 'FC', 'FD'],

@@ -49,7 +49,7 @@ With the opinion “eight out of ten” the first shop goes down from $1$ to $0.
 
 ## The formalism {#formalismo}
 
-::: definizione Before and after
+::: definizione Prior and posterior distributions
 The **prior** law $\pi(\theta)$ describes what was believed about $\theta$ before the data. The **posterior** law is $\pi(\theta\mid x)\propto L(\theta)\,\pi(\theta)$: likelihood times starting opinion, divided by the constant that makes the area equal to one.
 :::
 

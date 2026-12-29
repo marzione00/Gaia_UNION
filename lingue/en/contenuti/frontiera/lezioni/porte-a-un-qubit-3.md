@@ -53,7 +53,7 @@ Two points in their place fix the whole sphere, as two pins fix a sheet of paper
 
 **Composing two turns.** First we turn by $\alpha$ about $\hat a$, then by $\beta$ about $\hat b$. The result is a single turn, by an angle $\gamma$ found by multiplying the two formulas.
 
-::: legge The angle of two turns in a row
+::: legge Composition of two rotations
 $$\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2-\sin\tfrac\alpha2\sin\tfrac\beta2\;\hat a\cdot\hat b.$$
 
 If the axes coincide, $\hat a\cdot\hat b=1$ and the angles add. If they are perpendicular, what remains is $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
@@ -63,7 +63,7 @@ Swapping the order leaves the angle equal, and changes the axis. A quarter turn 
 
 **Reaching a gate.** The recipe of the globe, written in formulas, is a factorization.
 
-::: legge Three turns about two axes
+::: legge Decomposition into three rotations
 Every one-qubit gate can be written, up to a common phase, as
 
 $$U=R_z(\varphi)\,R_y(\theta)\,R_z(\lambda),$$

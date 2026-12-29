@@ -1,5 +1,4 @@
 {
- "Una macchina con una pila": "A machine with a stack",
  "area = (a + b) * h // 2": null,
  "Istruzioni eseguite": "Instructions executed",
  "Programma": "Program",
@@ -26,5 +25,6 @@
  "!pila": "stack",
  "!nomi": "names",
  "!eseguite": "executed",
- "!vuota": "empty"
+ "!vuota": "empty",
+ "Macchina a pila: esecuzione delle istruzioni": "Stack machine: execution of the instructions"
 }

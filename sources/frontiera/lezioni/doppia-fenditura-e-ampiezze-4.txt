@@ -75,9 +75,9 @@ $$P_{\text{⟦intatto¦intact⟧}}=\Bigl(\parte{v}{\cos^2\parte{r}{\tfrac{90°}n
 :::
 Senza oggetto le rotazioni si sommano: dopo $n$ giri il fotone è passato dall'altra parte. Con l'oggetto ogni giro ricomincia da capo, e alla fine il fotone è ancora al suo posto. Basta guardare da che lato esce.
 @ With no object the rotations add up: after $n$ rounds the photon has moved to the other side. With the object every round starts afresh, and in the end the photon is still in its place. It is enough to see on which side it comes out.
-::: legge Interrogare spesso, disturbare poco ¦ Question often, disturb little
-Con $n$ giri l'oggetto viene trovato intatto con probabilità almeno $1-\tfrac{\pi^2}{4n}$. Il rischio diventa piccolo quanto si vuole.
-@ With $n$ rounds the object is found intact with probability at least $1-\tfrac{\pi^2}{4n}$. The risk becomes as small as desired.
+::: legge Effetto Zenone quantistico ¦ Quantum Zeno effect
+Con $n$ giri l'oggetto viene trovato intatto con probabilità almeno $1-\tfrac{\pi^2}{4n}$. Il rischio diventa piccolo quanto si vuole. Il fenomeno si chiama **effetto Zenone quantistico**.
+@ With $n$ rounds the object is found intact with probability at least $1-\tfrac{\pi^2}{4n}$. The risk becomes as small as desired. The phenomenon is called the **quantum Zeno effect**.
 :::
 **Cancellare una traccia.** Torniamo alle due strade con due segni perpendicolari $\ket{m_0}$ e $\ket{m_1}$: niente frange. Si può misurare il segno in due modi.
 @ **Erasing a trace.** Let us go back to the two paths with two perpendicular marks $\ket{m_0}$ and $\ket{m_1}$: no fringes. The mark can be measured in two ways.

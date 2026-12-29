@@ -1,5 +1,4 @@
 {
- "Validazione: quanto può piegarsi una curva": "Validation: how much a curve can bend",
  "tacca destra": null,
  "spezzata {0}": null,
  "tacca sinistra nome-{0}": null,
@@ -21,5 +20,6 @@
  "!uno": null,
  "!due": null,
  "!tre": null,
- "!coefficienti": "coefficients"
+ "!coefficienti": "coefficients",
+ "Errore visto ed errore vero al variare del grado": "Seen error and true error as the degree varies"
 }

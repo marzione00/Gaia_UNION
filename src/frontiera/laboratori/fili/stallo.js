@@ -4,7 +4,7 @@ import { griglia, leggiFili } from '../../software.js';
 import { pulsante, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'La mappa delle attese';
+export const titolo = 'Stallo: diagramma dei due fili';
 export const predefiniti = {
     fili: [
         ['prendi A', 'prendi B', 'lascia B', 'lascia A'],

@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { colonneQ, nomiSotto, postiPer } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 
-export const titolo = 'Fase: letture attorno al valore vero';
+export const titolo = 'Distribuzione delle letture attorno alla fase';
 export const predefiniti = { qubit: 4, fase: 0.3 };
 
 export function apri(q) {

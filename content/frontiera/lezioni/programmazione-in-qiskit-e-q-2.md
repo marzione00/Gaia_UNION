@@ -84,7 +84,7 @@ $$\text{numero}=\parte{a}{q_0}+2\,\parte{b}{q_1}+4\,\parte{c}{q_2}$$
 
 La riga di Qiskit aggiunge al circuito un blocco con una condizione, che la macchina valuterà da sola. In Q# è un `if` qualunque, perché il programma intero descrive ciò che accade durante l'esecuzione.
 
-::: legge Una misura si può rimandare
+::: legge Principio della misura differita
 Misurare un qubit e poi applicare $U$ a un altro se l'esito è $1$ dà le stesse probabilità finali di una $U$ controllata dal primo qubit, seguita dalla sua misura.
 :::
 

@@ -49,7 +49,7 @@ A **bounded queue** with $k$ places has two actions. `put` waits if the queue is
 Several threads **exchange messages** when each keeps its own data to itself and communicates only through queues. A piece of data belongs to one thread at a time: whoever puts it in the queue gives it up, whoever takes it becomes its owner.
 :::
 
-The slowing down that a full queue imposes on the producer is called **backpressure**. It is the part that was missing from the photograph program: with a hundred places, the reading thread would have stopped, and the network would have waited with it.
+Two threads separated by a queue are a **producer** and a **consumer**. The slowing down that a full queue imposes on the producer is called **backpressure**. It is the part that was missing from the photograph program: with a hundred places, the reading thread would have stopped, and the network would have waited with it.
 
 When can item $i$ be put in? When it is ready and when item $i-k$ has left, freeing a place. And when can it be taken? When it has entered and when the consumer has finished the previous one:
 

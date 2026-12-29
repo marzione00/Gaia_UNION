@@ -80,7 +80,7 @@ $$\mathrm{IoU}=\frac{|A\cap B|}{|A\cup B|}.$$
 
 It is $1$ if they coincide, $0$ if they ignore each other. Usually an object is considered found from $0.5$ upwards.
 
-::: legge A shortcut is worth as much as a clue
+::: legge Learning of accidental regularities
 A network uses **any** regularity that accompanies the label in the training data. If the poisonous mushrooms were all photographed in the wood and the good ones all in the kitchen, it learns to tell the wood from the kitchen.
 :::
 

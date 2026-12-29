@@ -1,5 +1,4 @@
 {
- "Strade: un interferometro, un fotone alla volta": "Paths: an interferometer, one photon at a time",
  "quella in alto": "the upper one",
  "quella in basso": "the lower one",
  "fase in più sulla strada in basso": "extra phase on the lower path",
@@ -21,5 +20,6 @@
  "Al contatore A le due strade si annullano: resta muto.": "At counter A the two paths cancel out: it stays silent.",
  "Le due strade si sommano in parte: la differenza fra A e B vale il coseno della fase, {0}.": "The two paths add up in part: the difference between A and B is the cosine of the phase, {0}.",
  " spento": null,
- "nessuna delle due": "neither"
+ "nessuna delle due": "neither",
+ "Interferometro di Mach-Zehnder": "Mach-Zehnder interferometer"
 }

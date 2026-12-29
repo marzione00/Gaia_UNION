@@ -1,5 +1,4 @@
 {
- "Quali colonne bastano": "Which columns are enough",
  "matricola -> nome": "id -> name",
  "corso -> aula": "course -> room",
  "matricola, corso -> voto": "id, course -> grade",
@@ -24,5 +23,6 @@
  "ricavata": null,
  "!ricavate": "derived",
  "!forma": "form",
- "!nessuna": "none"
+ "!nessuna": "none",
+ "Dipendenze funzionali: chiusura e chiavi": "Functional dependencies: closure and keys"
 }

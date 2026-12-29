@@ -1,5 +1,4 @@
 {
- "Varianza: la legge del rapporto F": "Variance: the law of the F ratio",
  "dati per gruppo": "data per group",
  "rapporto visto": "observed ratio",
  "gradi di libertà": "degrees of freedom",
@@ -8,5 +7,6 @@
  "curva seconda": null,
  "{0} supera la soglia {1}: con gruppi uguali un rapporto simile esce meno di una volta su venti.": "{0} exceeds the threshold {1}: with equal groups such a ratio comes out less than once in twenty times.",
  "{0} resta sotto la soglia {1}: rapporti simili escono spesso anche con gruppi uguali.": "{0} stays below the threshold {1}: such ratios often come out even with equal groups.",
- "gruppi": "groups"
+ "gruppi": "groups",
+ "Legge F: soglia e valore p": "F distribution: threshold and p-value"
 }

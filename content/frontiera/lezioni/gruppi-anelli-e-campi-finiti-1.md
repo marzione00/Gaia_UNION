@@ -57,7 +57,7 @@ Un **gruppo** è un insieme $G$ con un'operazione $\cdot$ che a due elementi ne 
 
 Nella definizione manca di proposito la richiesta $ab=ba$. Quando vale per ogni coppia il gruppo si dice **commutativo**, o abeliano. Le ore dell'orologio con la somma formano un gruppo commutativo; le simmetrie del quadrato, come si è visto, no.
 
-::: legge Le simmetrie di un poligono regolare
+::: legge Gruppo delle simmetrie di un poligono regolare
 Il poligono regolare di $n$ lati ha $2n$ simmetrie: $1,r,\dots,r^{n-1}$ e $s,sr,\dots,sr^{n-1}$. Le regole di calcolo sono $r^n=1$, $s^2=1$ e $rs=sr^{-1}$. Il gruppo si chiama **diedrale** e si indica con $D_n$.
 :::
 

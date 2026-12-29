@@ -54,11 +54,11 @@ Una domanda del tipo «il programma può fare una cosa cattiva?» ammette quattr
 | **il difetto c'è** | giusto | mancato allarme |
 | **il difetto manca** | falso allarme | giusto |
 
-::: definizione Corretta e completa
+::: definizione Analisi corretta e analisi completa
 Un'analisi è **corretta** se è senza mancati allarmi: il silenzio garantisce. È **completa** se è senza falsi allarmi: ogni segnalazione è un difetto vero.
 :::
 
-::: legge Se ne sceglie una
+::: legge Incompatibilità di correttezza e completezza
 Per una proprietà di ciò che il programma fa, vera per qualche programma e falsa per qualche altro, nessuna analisi che si ferma sempre è insieme corretta e completa.
 :::
 
@@ -90,9 +90,9 @@ Nel $1984$ Fred Cohen, studente all'università della California meridionale, st
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Se ne sceglie una.** Un'analisi che si ferma sempre, corretta e completa, suonerebbe se e solo se il difetto c'è: sarebbe un giudice per quella proprietà. Per il teorema di Rice è impossibile. $\square$
+**Incompatibilità di correttezza e completezza.** Un'analisi che si ferma sempre, corretta e completa, suonerebbe se e solo se il difetto c'è: sarebbe un giudice per quella proprietà. Per il teorema di Rice è impossibile. $\square$
 
-::: legge Gli intervalli non perdono nulla
+::: legge Correttezza dell'analisi per intervalli
 Se prima di un'istruzione ogni variabile sta nel suo intervallo, dopo l'istruzione ogni variabile sta nell'intervallo calcolato.
 :::
 

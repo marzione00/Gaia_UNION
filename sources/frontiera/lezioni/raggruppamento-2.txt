@@ -56,7 +56,7 @@ Queste sono le larghezze di cento petali, senza il nome della specie. Fai avanza
 @ 2. **move**: every centre goes to the mean of its points.
 Ci si ferma quando nessun punto cambia gruppo.
 @ We stop when no point changes group.
-::: legge Scende sempre, e si ferma ¦ It always falls, and stops
+::: legge Convergenza dell'algoritmo ¦ Convergence of the algorithm
 Ogni mossa abbassa l'inerzia o la lascia uguale. L'algoritmo finisce dopo un numero finito di passi, in un punto dove nessuna delle due mosse migliora più. Quel punto può essere lontano dal migliore.
 @ Every move lowers the inertia or leaves it equal. The algorithm ends after a finite number of steps, at a point where neither move improves any more. That point may be far from the best.
 :::

@@ -1,7 +1,4 @@
 {
- "Una formula e le sue righe": "A formula and its rows",
- "Due formule a confronto": "Two formulas compared",
- "Premesse e conclusione": "Premises and conclusion",
  "Vera in ogni riga: è una tautologia, e lo resta qualunque cosa significhino le lettere.": "True in every row: it is a tautology, and stays one whatever the letters mean.",
  "Falsa in ogni riga: è una contraddizione.": "False in every row: it is a contradiction.",
  "Righe in cui è vera: {0} su {1}. Dipende dal valore delle lettere.": "Rows where it is true: {0} of {1}. It depends on the value of the letters.",
@@ -18,5 +15,8 @@
  "al massimo quattro lettere": "at most four letters",
  "Formula da rivedere, {0}.": "Check the formula: {0}.",
  "Per scrivere: ! non, & e, | o, -> se… allora, <-> se e solo se.": "To type: ! not, & and, | or, -> if… then, <-> if and only if.",
- "Esempio": "Example"
+ "Esempio": "Example",
+ "Tavola di verità di una formula": "Truth table of a formula",
+ "Equivalenza logica di due formule": "Logical equivalence of two formulas",
+ "Conseguenza logica: premesse e conclusione": "Logical consequence: premises and conclusion"
 }

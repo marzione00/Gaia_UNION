@@ -57,7 +57,7 @@ A **group** is a set $G$ with an operation $\cdot$ that to two elements associat
 
 The definition deliberately omits the requirement $ab=ba$. When it holds for every pair the group is called **commutative**, or abelian. The hours of the clock with addition form a commutative group; the symmetries of the square, as we have seen, do not.
 
-::: legge The symmetries of a regular polygon
+::: legge Symmetry group of a regular polygon
 The regular polygon with $n$ sides has $2n$ symmetries: $1,r,\dots,r^{n-1}$ and $s,sr,\dots,sr^{n-1}$. The rules of calculation are $r^n=1$, $s^2=1$ and $rs=sr^{-1}$. The group is called **dihedral** and denoted $D_n$.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Esecuzioni: un esperimento con i suoi guasti": "Runs: an experiment with its faults",
  "coppie arrivate intatte": "pairs that arrived intact",
  "errore di ogni lettura": "error of each reading",
  "esecuzioni per ognuno dei quattro circuiti": "runs for each of the four circuits",
@@ -26,5 +25,6 @@
  "dato tre": null,
  "tacca nome-tappa": null,
  "uno": null,
- "zero": null
+ "zero": null,
+ "Gioco CHSH su una macchina con guasti": "CHSH game on a machine with faults"
 }

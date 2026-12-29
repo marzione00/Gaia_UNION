@@ -9,7 +9,7 @@ import { nuvola } from '../zone.js';
 import { croce } from './medie.js';
 import { FINESTRA, NUVOLE } from './nuvole.js';
 
-export const titolo = 'Raggruppamento: quanti gruppi ci sono';
+export const titolo = 'Scelta del numero di gruppi: tre criteri';
 export const predefiniti = { dati: 'tre', k: 2, massimo: 7 };
 
 export function apri(q) {

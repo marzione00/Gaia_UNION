@@ -1,5 +1,4 @@
 {
- "Serie: tendenza, stagione, resto": "Series: trend, season, remainder",
  "lunghezza del ciclo": "length of the cycle",
  "tacca sinistra": null,
  "ampiezza del ciclo": "amplitude of the cycle",
@@ -10,5 +9,6 @@
  "corsa terza": null,
  "corsa quinta": null,
  "Con un ciclo di {0} il resto ha deviazione {1}. Il ciclo giusto lascia un resto piccolo e senza disegni riconoscibili.": "With a cycle of {0} the remainder has standard deviation {1}. The right cycle leaves a small remainder without recognisable patterns.",
- "!resto": "remainder"
+ "!resto": "remainder",
+ "Scomposizione: tendenza, stagione, resto": "Decomposition: trend, season, remainder"
 }

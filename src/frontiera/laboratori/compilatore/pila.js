@@ -6,7 +6,7 @@ import { codice } from '../codice.js';
 import { el } from '../comune.js';
 import { scritto, scriviPasso, segno } from './scritto.js';
 
-export const titolo = 'Una macchina con una pila';
+export const titolo = 'Macchina a pila: esecuzione delle istruzioni';
 export const predefiniti = { codice: ['area = (a + b) * h // 2'], valori: { a: 3, b: 5, h: 4 }, passo: 0 };
 
 export function apri(q) {

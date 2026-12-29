@@ -64,7 +64,7 @@ $$\min_{w,b}\ \parte{w}{\tfrac12\lVert w\rVert^2}\qquad\text{with}\qquad\parte{v
 
 It is a convex problem with linear constraints: the solution is unique, if a road exists.
 
-::: legge A few points decide
+::: legge Support vectors
 The solution has the form
 
 $$w=\sum_i\alpha_iy_ix_i,\qquad \alpha_i\ge0,\qquad \sum_i\alpha_iy_i=0,$$

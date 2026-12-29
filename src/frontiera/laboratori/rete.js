@@ -1,4 +1,4 @@
-/** Laboratorio «Pacchetti» (3.9.0): buste dentro buste, la strada di un pacchetto, una spedizione che perde pezzi, un canale
+/** Laboratorio «Reti di calcolatori» (3.9.0): buste dentro buste, la strada di un pacchetto, una spedizione che perde pezzi, un canale
  * da dividere in due. */
 import * as buste from './rete/buste.js';
 import * as canale from './rete/canale.js';

@@ -1,5 +1,4 @@
 {
- "Misura: un qubit alla volta": "Measurement: one qubit at a time",
  "RY(pi/3) 1; H 0": null,
  "Qubit da misurare": "Qubit to measure",
  "Misura": "Measure",
@@ -18,5 +17,6 @@
  "uno": null,
  "zero": null,
  "!nessuna": "none",
- "!adesso": "now"
+ "!adesso": "now",
+ "Misura di un qubit in un registro": "Measurement of one qubit in a register"
 }

@@ -45,13 +45,13 @@ Risali fino in cima e leggi gli obblighi. Nel quarto caso il programma è giusto
 
 ## Il formalismo {#formalismo}
 
-::: definizione La condizione più debole
+::: definizione Condizione più debole
 $\text{wp}(S,Q)$ è la condizione **più debole** sullo stato iniziale per cui, eseguito $S$, alla fine vale $Q$. Ogni altra condizione che basti la implica. Quindi il contratto $\{P\}\;S\;\{Q\}$ equivale a una sola implicazione:
 
 $$P\;\Rightarrow\;\text{wp}(S,Q).$$
 :::
 
-::: legge Risalire
+::: legge Calcolo all'indietro della condizione
 $$\begin{aligned}\text{wp}(x=e,\;Q)&=Q[x:=e]\\\text{wp}(S;T,\;Q)&=\text{wp}(S,\;\text{wp}(T,Q))\end{aligned}$$
 
 $$\begin{gathered}\text{wp}(\texttt{if}\;c:S\;\texttt{else}:T,\;Q)=\\(c\land\text{wp}(S,Q))\lor(\lnot c\land\text{wp}(T,Q))\end{gathered}$$

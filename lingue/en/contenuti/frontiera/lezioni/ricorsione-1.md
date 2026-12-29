@@ -109,7 +109,7 @@ Each call receives its own memory space, the **activation record**, with the arg
 
 ## The proof {#dimostrazione}
 
-::: legge The function really computes the factorial
+::: legge Correctness of the factorial function
 For every integer $n\ge 0$ the call `factorial(n)` terminates, returns $n!$ and opens $n+1$ calls in all.
 :::
 

@@ -1,4 +1,4 @@
-/** Laboratorio «Automi» (3.2.0): si costruisce un automa finito, gli si dà una parola e la si legge un simbolo alla volta. */
+/** Laboratorio «Automi finiti» (3.2.0): si costruisce un automa finito, gli si dà una parola e la si legge un simbolo alla volta. */
 import { automa, leggi, accetta, determinizza, minimizza, deterministico } from '../automi.js';
 import { el, sv, pulsante, scelta, cornice, passi } from './comune.js';
 
@@ -222,7 +222,7 @@ export function crea(
     radice,
     { esempio = 'parita', parola = null, modifica = true, automa: scritto = null, esempi = !scritto } = {}
 ) {
-    const L = cornice(radice, 'Automi finiti: leggere una parola', 'lab-automi');
+    const L = cornice(radice, 'Automi finiti: riconoscimento di una parola', 'lab-automi');
     let E = copia(scritto ? daLezione(scritto) : ESEMPI[esempio]),
         A = automa(E),
         p = parola ?? (scritto ? '' : ESEMPI[esempio].parola),

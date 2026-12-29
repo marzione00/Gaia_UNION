@@ -51,7 +51,7 @@ With the blobs, a single neighbour gets $16.9\%$ of the thousand new points wron
 
 A case has measurements $x$ and a class $y$ among $1,\dots,K$. A classification rule assigns to every $x$ a class $f(x)$, and its risk is the probability of being wrong, $P(f(x)\ne y)$.
 
-::: legge The best possible rule
+::: legge Optimality of the Bayes rule
 If we knew the probabilities $p_c(x)=P(y=c\mid x)$, the rule that at every point chooses the most likely class would have the smallest risk of all: $R^*=1-E\big[\max_c\,p_c(x)\big]$. It is called the **Bayes** rule.
 :::
 
@@ -72,7 +72,7 @@ $$\hat p_c(x)=\parte{q}{\frac1k\sum_{i\in N_k(x)}}\parte{u}{[y_i=c]},\qquad \hat
 
 The knob is $k$. Few neighbours: high variance, jagged border. Many neighbours: high bias, a border that is smooth and partly erased. With two classes an odd $k$ is convenient, because it avoids ties.
 
-::: legge A single neighbour is already worth half the truth
+::: legge Risk of the nearest neighbour
 When the examples become infinitely many, the risk of the rule with a single neighbour tends to a value $R_1$ with $R^*\le R_1\le 2R^*(1-R^*)$ in the case of two classes.
 :::
 

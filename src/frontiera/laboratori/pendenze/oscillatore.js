@@ -3,7 +3,7 @@ import { aRegime, oscillatore, traiettoria } from '../../analisi.js';
 import { numero, numeroTeX } from '../../calcolo.js';
 import { Piano } from '../piano.js';
 
-export const titolo = 'Un oscillatore, dalla corda alla risonanza';
+export const titolo = 'Oscillatore: smorzamento e risonanza';
 /** Con `forza` diversa da zero compare il cursore della frequenza della spinta. */
 export const predefiniti = { omega: 1, gamma: 0.1, forza: 0, frequenza: 1, t: 40, x0: 1, v0: 0 };
 

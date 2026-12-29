@@ -1,4 +1,4 @@
-/** Laboratorio «Più fili insieme» (3.12.0): le alternanze di due programmi, le serrature che si bloccano, una coda fra chi produce
+/** Laboratorio «Concorrenza» (3.12.0): le alternanze di due programmi, le serrature che si bloccano, una coda fra chi produce
  * e chi consuma, lavori con precedenze divisi fra più mani. */
 import * as coda from './fili/coda.js';
 import * as intrecci from './fili/intrecci.js';

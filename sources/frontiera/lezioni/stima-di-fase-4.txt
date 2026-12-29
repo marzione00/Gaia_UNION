@@ -61,7 +61,7 @@ Scriviamo lo stato di partenza come somma di stati propri, $\ket\psi=\sum_ka_k\k
 = $$\ket{0\cdots0}\ket\psi\;\to\;\sum_ka_k\ket{\widetilde\varphi_k}\ket{u_k},$$
 dove $\ket{\widetilde\varphi_k}$ è il registro concentrato attorno a $2^t\varphi_k$.
 @ where $\ket{\widetilde\varphi_k}$ is the register concentrated around $2^t\varphi_k$.
-::: legge La lettura sceglie un livello ¦ The reading chooses a level
+::: legge Proiezione su un livello ¦ Projection onto a level
 Se le fasi sono abbastanza distanti da non confondersi, la lettura cade nel gruppo di $\varphi_k$ con probabilità $|a_k|^2$, e il bersaglio resta in $\ket{u_k}$.
 @ If the phases are far enough apart not to be confused, the reading falls in the group of $\varphi_k$ with probability $|a_k|^2$, and the target is left in $\ket{u_k}$.
 :::
@@ -84,7 +84,7 @@ $$\varphi=\parte{p}{+\frac\theta\pi}\ \text{⟦oppure¦or⟧}\ \parte{m}{-\frac\
 :::
 Lo stato uniforme da cui parte la ricerca contiene i due stati propri con pesi uguali, ed è già la preparazione giusta.
 @ The uniform state from which the search starts contains the two eigenstates with equal weights, and is already the right preparation.
-::: legge Il conteggio quantistico ¦ Quantum counting
+::: legge Conteggio quantistico ¦ Quantum counting
 Con $t$ controlli si usa la scatola $2^t-1$ volte. Con probabilità almeno $\tfrac8{\pi^2}$ il numero stimato dista da quello vero al più $\dfrac{2\pi\sqrt{M(N-M)}}{2^t}+\dfrac{\pi^2N}{2^{2t}}$.
 @ With $t$ controls the box is used $2^t-1$ times. With probability at least $\tfrac8{\pi^2}$ the estimated number is at most $\dfrac{2\pi\sqrt{M(N-M)}}{2^t}+\dfrac{\pi^2N}{2^{2t}}$ away from the true one.
 :::

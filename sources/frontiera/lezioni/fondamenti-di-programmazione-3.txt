@@ -73,7 +73,7 @@ Assegnare a un nome **sposta la sua freccia**; modificare un oggetto cambia ciò
 @ Assigning to a name **moves its arrow**; modifying an object changes what lies at the end of the arrow. The whole difference between the two examples of the laboratory is here.
 Una funzione è **pura** se il risultato dipende soltanto dagli argomenti e se fuori lascia tutto com'era. Una funzione pura si prova con una tabella di domande e risposte, senza preparare nulla.
 @ A function is **pure** if the result depends only on the arguments and if it leaves everything outside as it was. A pure function is tested with a table of questions and answers, without preparing anything.
-::: legge Sostituire un pezzo ¦ Replacing a piece
+::: legge Sostituibilità delle funzioni ¦ Substitutability of functions
 Se due funzioni rispettano lo stesso contratto, una può prendere il posto dell'altra in ogni programma che si affida soltanto al contratto, e il programma resta corretto.
 @ If two functions respect the same contract, one can take the place of the other in every program that relies only on the contract, and the program stays correct.
 :::

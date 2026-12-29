@@ -1,5 +1,4 @@
 {
- "Giri: una spinta sbagliata": "Turns: a wrong push",
  "errore della spinta": "error of the push",
  "un colpo: il qubit resta in 0": "one pulse: the qubit stays in 0",
  "tre colpi: il qubit resta in 0": "three pulses: the qubit stays in 0",
@@ -17,5 +16,6 @@
  "tacca sinistra nome-due": null,
  "tacca sinistra": null,
  "spezzata uno": null,
- "spezzata due": null
+ "spezzata due": null,
+ "Impulsi composti: compensazione dell’errore": "Composite pulses: compensation of the error"
 }

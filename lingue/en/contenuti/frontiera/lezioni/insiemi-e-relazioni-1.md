@@ -74,13 +74,13 @@ $$\parte{a}{A}\cap\big(\parte{b}{B}\cup\parte{c}{C}\big)=(A\cap B)\cup(A\cap C)$
 [c] $C$ : the bottom circle: third digit. The equality says that the two sides cover zones $110$, $101$ and $111$
 :::
 
-::: legge Rules of calculation
+::: legge Algebra of sets
 Union and intersection behave like $\lor$ and $\land$: they are commutative and associative, each distributes over the other, and De Morgan's laws hold, $(A\cup B)^c=A^c\cap B^c$ and $(A\cap B)^c=A^c\cup B^c$.
 :::
 
 From given sets larger ones are built in two ways. The **power set** $\mathcal P(A)$ gathers all the subsets of $A$: for $A=\{1,2\}$ it is $\{\varnothing,\{1\},\{2\},\{1,2\}\}$. The **Cartesian product** $A\times B$ gathers all the ordered pairs $(a,b)$ with $a\in A$ and $b\in B$. In a pair the order counts: $(1,2)\neq(2,1)$, whereas $\{1,2\}=\{2,1\}$. The Cartesian plane is $\mathbb R\times\mathbb R$, and this is where the name comes from.
 
-::: legge How many elements
+::: legge Cardinality of finite sets
 If $A$ has $m$ elements and $B$ has $n$, then $|A\times B|=m\cdot n$ and $|\mathcal P(A)|=2^m$. If $A$ and $B$ are **disjoint**, that is $A\cap B=\varnothing$, then $|A\cup B|=m+n$.
 :::
 

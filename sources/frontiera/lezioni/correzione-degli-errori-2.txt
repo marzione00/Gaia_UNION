@@ -72,7 +72,7 @@ $$\parte{i}{Z_8Z_7,\ Z_7Z_6,\ Z_5Z_4,\ Z_4Z_3,\ Z_2Z_1,\ Z_1Z_0}\qquad\parte{f}{
 :::
 $X_8X_7X_6$ scambia $\ket{000}$ e $\ket{111}$: vale $+1$ sul blocco con il più, $-1$ su quello con il meno. Il prodotto su due blocchi è $+1$ se i segni sono uguali, e tace su quale sia: di nuovo, una domanda sull'errore che ignora il dato.
 @ $X_8X_7X_6$ swaps $\ket{000}$ and $\ket{111}$: it is $+1$ on the block with the plus, $-1$ on the one with the minus. The product over two blocks is $+1$ if the signs are equal, and is silent about which it is: again, a question about the error that ignores the data.
-::: legge Due errori bastano ¦ Two errors are enough
+::: legge Sufficienza degli errori $X$ e $Z$ ¦ Sufficiency of $X$ and $Z$ errors
 Qualunque operazione su un qubit si scrive come
 @ Any operation on a qubit is written as
 = $$E=a\,I+b\,X+c\,Y+d\,Z,\qquad Y=iXZ.$$
@@ -83,16 +83,16 @@ Il motivo è lo stesso delle rotazioni della lezione precedente. Dopo $E$ lo sta
 @ The reason is the same as for the rotations of the previous lesson. After $E$ the state is a superposition of four cases, with four different syndromes. The measurement chooses one, and from that moment the error **is** $I$, $X$, $Y$ or $Z$. The numbers $a,b,c,d$ decide only with what probability.
 **Quanti qubit servono, al minimo.** Con $n$ qubit gli errori da distinguere sono $1+3n$: nessuno, oppure uno dei tre tipi su uno degli $n$. Ognuno ha bisogno di uno spazio suo, di due dimensioni, per ospitare il dato.
 @ **How many qubits are needed, at least.** With $n$ qubits the errors to be told apart are $1+3n$: none, or one of the three types on one of the $n$. Each needs a space of its own, of two dimensions, to host the data.
-::: legge Il minimo è cinque ¦ The minimum is five
+::: legge Limite di Hamming quantistico ¦ Quantum Hamming bound
 Se a ogni errore corrisponde una sindrome diversa, serve
 @ If a different syndrome corresponds to each error, we need
 = $$2\,(1+3n)\le2^n,$$
-che è falso fino a $n=4$ e diventa un'uguaglianza a $n=5$.
-@ which is false up to $n=4$ and becomes an equality at $n=5$.
+che è falso fino a $n=4$ e diventa un'uguaglianza a $n=5$. La condizione si chiama **limite di Hamming quantistico**.
+@ which is false up to $n=4$ and becomes an equality at $n=5$. The condition is called the **quantum Hamming bound**.
 :::
 Un codice con cinque qubit esiste, e riempie lo spazio esattamente. I nove di Shor sono più del necessario, e in cambio hanno domande semplici. Quelli della prossima lezione sono sette.
 @ A code with five qubits exists, and fills the space exactly. Shor's nine are more than necessary, and in exchange have simple questions. Those of the next lesson are seven.
-::: metodo Correggere con i nove qubit ¦ Correcting with the nine qubits
+::: metodo Procedimento di correzione ¦ Correction procedure
 1. Leggi le due domande di ogni blocco: $10$, $11$, $01$ indicano il primo, il secondo, il terzo qubit. Applica $X$.
 @ Read the two questions of each block: $10$, $11$, $01$ point to the first, second, third qubit. Apply $X$.
 2. Leggi le due domande fra i blocchi: con la stessa regola indicano un blocco. Applica $Z$ su un suo qubit qualunque.

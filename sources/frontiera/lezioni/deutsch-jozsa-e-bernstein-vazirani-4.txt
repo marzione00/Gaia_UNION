@@ -56,7 +56,7 @@ Con sedici ingressi i due metodi si equivalgono. La differenza nasce crescendo: 
 @ With sixteen inputs the two methods are equivalent. The difference appears with growth: each extra bit multiplies the ordinary questions by about $1.4$, and adds one reading to the quantum ones.
 
 # formalismo
-::: definizione Il problema di Simon ¦ Simon's problem
+::: definizione Problema di Simon ¦ Simon's problem
 $f$ va da $n$ bit a $m\ge n-1$ bit. Esiste una stringa $a\neq0$ tale che $f(x)=f(z)$ se e solo se $z=x$ oppure $z=x\oplus a$. Si chiede $a$, usando $f$ come scatola chiusa.
 @ $f$ goes from $n$ bits to $m\ge n-1$ bits. There is a string $a\neq0$ such that $f(x)=f(z)$ if and only if $z=x$ or $z=x\oplus a$. We ask for $a$, using $f$ as a closed box.
 :::
@@ -76,7 +76,7 @@ $$H^{\otimes n}\,\frac{\ket{x_0}+\ket{x_0\oplus a}}{\sqrt2}=\frac1{\sqrt{2^{n+1}
 [a] $1+(-1)^{a\cdot y}$ : vale $2$ se $a\cdot y=0$, e $0$ se $a\cdot y=1$: escono soltanto le $y$ del primo tipo
 @ it is $2$ if $a\cdot y=0$, and $0$ if $a\cdot y=1$: only the $y$ of the first type come out
 :::
-::: legge L'algoritmo di Simon ¦ Simon's algorithm
+::: legge Algoritmo di Simon ¦ Simon's algorithm
 Ogni esecuzione dà una stringa $y$ scelta a caso, in modo uniforme, fra le $2^{n-1}$ con $a\cdot y=0$. Con $n-1$ letture indipendenti il sistema $y_1\cdot a=0,\dots,y_{n-1}\cdot a=0$ ha una sola soluzione diversa da zero, ed è il periodo. In media bastano meno di $n+1$ esecuzioni.
 @ Each run gives a string $y$ chosen at random, uniformly, among the $2^{n-1}$ with $a\cdot y=0$. With $n-1$ independent readings the system $y_1\cdot a=0,\dots,y_{n-1}\cdot a=0$ has only one nonzero solution, and it is the period. On average fewer than $n+1$ runs suffice.
 :::

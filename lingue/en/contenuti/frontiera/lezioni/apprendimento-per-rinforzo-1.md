@@ -84,7 +84,7 @@ $$R_T=\sum_{t=1}^T\big(\mu^*-\mu_{a_t}\big).$$
 - **Whoever may surprise.** We choose the lever with the highest **plausible** value: mean plus a margin that shrinks with the pulls, $Q_a+\sqrt{\tfrac{2\ln t}{n_a}}$.
 - **Drawn from the beliefs.** For each lever we keep a distribution of the possible values, with Bayes' rule. We draw a value from each and pull the lever that drew the highest.
 
-::: legge What learning costs
+::: legge Growth of regret
 With a fixed share of random moves regret grows in proportion to time. The two strategies that look at uncertainty have a regret that grows like $\ln T$, and no always reliable strategy can do much better than that.
 :::
 

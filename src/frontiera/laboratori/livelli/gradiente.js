@@ -5,7 +5,7 @@ import { fraEstremi, freccia } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 import { livello, mappa, pianoUguale } from './mappa.js';
 
-export const titolo = 'Il gradiente sulla mappa';
+export const titolo = 'Gradiente e curve di livello';
 /** `angolo` è la direzione del profilo in gradi; `libera: false` toglie il profilo e il suo cursore. */
 export const predefiniti = { f: 'x^2+y^2', x: [-3, 3], cy: 0, x0: 1.5, y0: 1, angolo: 0, libera: true };
 

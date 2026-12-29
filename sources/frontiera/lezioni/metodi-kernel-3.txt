@@ -68,7 +68,7 @@ Nell'ottimo $\xi_i=\max(0,\,1-y_if(x_i))$. Quindi il problema si riscrive come u
 = $$\min_{w,b}\ \sum_i\max\big(0,\,1-y_if(x_i)\big)+\frac1{2C}\lVert w\rVert^2.$$
 La perdita si chiama **cerniera**, per la forma del suo grafico. La logistica con il freno ha la stessa struttura, con $\ln(1+e^{-yf})$ al posto della cerniera. Un $C$ grande corrisponde a un freno leggero.
 @ The loss is called **hinge**, from the shape of its graph. The logistic with a brake has the same structure, with $\ln(1+e^{-yf})$ in place of the hinge. A large $C$ corresponds to a light brake.
-::: legge Tre specie di punti ¦ Three kinds of points
+::: legge Coefficienti e posizione dei punti ¦ Coefficients and position of the points
 Nella soluzione $w=\sum\alpha_iy_ix_i$ si ha $0\le\alpha_i\le C$, e
 @ In the solution $w=\sum\alpha_iy_ix_i$ we have $0\le\alpha_i\le C$, and
 - $\alpha_i=0$: il punto sta fuori dalla strada, dal lato giusto;

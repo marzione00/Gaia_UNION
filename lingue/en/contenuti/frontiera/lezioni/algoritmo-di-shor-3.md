@@ -70,7 +70,7 @@ $$\frac{p_m}{q_m}=\frac{c_m\,p_{m-1}+p_{m-2}}{c_m\,q_{m-1}+q_{m-2}},\qquad\parte
 [a] $\tfrac j6$ : the other possible fractions, at distance $\tfrac16$
 :::
 
-::: legge When the fraction is a convergent
+::: legge Convergent criterion
 If $\Bigl|\dfrac yQ-\dfrac kr\Bigr|<\dfrac1{2r^2}$, then $\dfrac kr$, in lowest terms, is one of the convergents of $\dfrac yQ$.
 :::
 
@@ -84,7 +84,7 @@ A reading close to a peak is at most half a place away from $k\tfrac Qr$, so $\t
 - make another reading, and take the least common multiple of the two denominators;
 - change base, if the number is small and the attempt costs little.
 
-::: legge Shor's algorithm, in full
+::: legge Shor's algorithm
 To factor $n$, odd and with at least two different prime factors: choose $a$ at random and check $\gcd(a,n)=1$; make one or more quantum readings; the continued fractions give $r$; if $r$ is even and $a^{r/2}\not\equiv-1$, the factors are $\gcd(a^{r/2}\pm1,n)$. Otherwise start again. On average a few rounds are enough, and the result is verified with a multiplication.
 :::
 

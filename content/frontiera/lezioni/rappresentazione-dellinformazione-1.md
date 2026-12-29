@@ -66,7 +66,7 @@ $$\parte{b}{10110110_2}=\parte{v}{182}=\parte{h}{\text{B6}_{16}}\qquad\parte{p}{
 [h] $\text{B6}_{16}$ : quattro bit per cifra: il primo gruppo vale $11$, il secondo $6$, e $11\cdot16+6=182$
 :::
 
-::: legge Quante cose distinguono $n$ bit
+::: legge Valori rappresentabili con $n$ bit
 Con $n$ bit si formano $2^n$ file diverse. Letti come numeri interi, danno tutti i valori da $0$ a $2^n-1$, ciascuno una volta sola. Per distinguere $N$ oggetti servono almeno $\lceil\log_2N\rceil$ bit.
 :::
 

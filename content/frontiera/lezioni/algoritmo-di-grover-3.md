@@ -69,7 +69,7 @@ $$\ket x\ket{0\cdots0}\;\parte{v}{\xrightarrow{\;V\;}}\;\ket x\ket{c(x)}\;\parte
 [w] $V^\dagger$ : le porte di $V$ al contrario: i servizi tornano a $0$
 :::
 
-::: legge Quanto costa la scatola
+::: legge Costo dell'oracolo
 Una formula con $m$ clausole di $k$ lettere si segna con $m$ qubit di servizio, $2m$ porte $X$ con $k$ controlli e una $Z$ con $m-1$ controlli. Il costo cresce in proporzione alla lunghezza della formula, qualunque sia il numero $2^n$ dei casi.
 :::
 
@@ -77,7 +77,7 @@ Lo stesso schema vale per ogni programma che controlla una soluzione: si riscriv
 
 **Se il numero di soluzioni è ignoto.** Senza $M$ il numero giusto di passi non si può calcolare. Il rimedio è tirare a sorte anche quello. Si fissa un tetto, si sceglie a caso un numero di passi sotto il tetto, si cerca e si **controlla** la lettura con una domanda ordinaria. Se è sbagliata, si alza il tetto del $20\%$ e si riprova.
 
-::: legge Cercare senza sapere quante sono
+::: legge Ricerca con numero ignoto di soluzioni
 Con il tetto che cresce di un quinto ogni volta, fino a $\sqrt N$, una soluzione si trova in media con meno di $\tfrac9{2\sin2\theta}$ passi, se $M$ è diverso da zero e al più $\tfrac34N$. Per $M$ piccolo sono circa $\tfrac94\sqrt{\tfrac NM}$.
 :::
 

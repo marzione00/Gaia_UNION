@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata.
+Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata. Il secondo tempo si chiama **inversione rispetto alla media**.
 
 ::: previsione Troppi passi
 Con sedici casi e una soluzione, dopo tre passi si legge la soluzione con probabilità $96\%$. Che cosa accade facendone altri tre?
@@ -71,7 +71,7 @@ $$\begin{aligned}\parte{b}{a_s}&\;\to\;-a_s\;\to\;2\parte{m}{m}+a_s\\\parte{r}{a
 
 Finché la soluzione è piccola la media vale circa $\tfrac1{\sqrt N}$, e ogni passo aggiunge circa $\tfrac2{\sqrt N}$ alla sua ampiezza. Per portarla vicino a $1$ servono dunque un numero di passi dell'ordine di $\sqrt N$. Il conto esatto è nella [prossima lezione](unit:algoritmo-di-grover-2).
 
-::: legge L'algoritmo di Grover
+::: legge Algoritmo di Grover
 Una sola soluzione fra $N$ casi. Si parte da $H^{\otimes n}\ket{0\cdots0}$ e si ripetono circa $\tfrac\pi4\sqrt N$ passi, ciascuno formato dalla scatola e dal ribaltamento. La lettura dà la soluzione con probabilità almeno $1-\tfrac1N$.
 :::
 

@@ -52,7 +52,7 @@ Il primo circuito è un **semisommatore**: la somma è un $\oplus$, il riporto u
 @ The first circuit is a **half adder**: the sum is an $\oplus$, the carry an "and". The second is a **full adder**, and puts two half adders together. The carry meets two gates arriving from $c$ and three arriving from $a$: the longer route is travelled once only.
 
 # formalismo
-::: legge Dalla tavola al circuito ¦ From the table to the circuit
+::: legge Procedimento di sintesi ¦ Synthesis procedure
 - **Tavola.** Si elencano tutte le combinazioni degli ingressi con l'uscita desiderata.
 @ **Table.** List all the combinations of the inputs with the desired output.
 - **Riconoscitori.** Per ogni riga con uscita $1$ si scrive la «e» degli ingressi, negando quelli che lì valgono $0$.

@@ -1,5 +1,4 @@
 {
- "Trasformata: un ritmo diventa un pettine": "Transform: a rhythm becomes a comb",
  "passo del ritmo": "step of the rhythm",
  "prima battuta": "first beat",
  "battute nel registro": "beats in the register",
@@ -12,5 +11,6 @@
  "Si leggono soltanto i multipli di {0}. Spostare la prima battuta non cambia nessuna probabilità.": "Only the multiples of {0} are read. Moving the first beat changes no probability.",
  "Il passo {0} non divide {1}: i picchi cadono fra due colonne, e quelle vicine se li dividono.": "The step {0} does not divide {1}: the peaks fall between two columns, and the neighbouring ones share them.",
  "tacca sinistra nome-uno": null,
- "tacca sinistra nome-due": null
+ "tacca sinistra nome-due": null,
+ "Trasformata di uno stato periodico": "Transform of a periodic state"
 }

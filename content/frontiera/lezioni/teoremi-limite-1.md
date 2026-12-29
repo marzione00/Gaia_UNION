@@ -55,7 +55,7 @@ Siano $X_1,X_2,\dots$ osservazioni indipendenti, tutte con la stessa legge, di m
 $E(\bar X_n)=\mu$ e la deviazione standard di $\bar X_n$ è $\dfrac{\sigma}{\sqrt n}$.
 :::
 
-::: legge I due teoremi, a parole
+::: legge Enunciati dei due teoremi
 **Legge dei grandi numeri**: al crescere di $n$ la probabilità che $\bar X_n$ disti da $\mu$ più di una quantità fissata, per quanto piccola, tende a zero. **Teorema del limite centrale**: se $\sigma$ è finita, per $n$ grande $\bar X_n$ è circa normale con media $\mu$ e deviazione $\tfrac{\sigma}{\sqrt n}$, qualunque sia la legge di partenza.
 :::
 

@@ -78,7 +78,7 @@ $$\parte{s}{n-i\ \text{⟦spostamenti¦moves⟧}}\qquad\qquad\parte{r}{2\ \text{
 **La pila** si fa con un array: si mette e si toglie in fondo. **La coda** con un array fisso di $m$ caselle, usato in tondo: la testa sta in $t$, gli elementi sono $q$, il prossimo posto libero è
 @ **The stack** is made with an array: one pushes and pops at the end. **The queue** with a fixed array of $m$ boxes, used in a circle: the head is at $t$, the elements are $q$, the next free place is
 $$(t+q)\bmod m,\qquad q<m.$$
-::: legge Le parentesi si chiudono in ordine inverso ¦ Brackets close in reverse order
+::: legge Riconoscimento delle parentesi bilanciate ¦ Recognition of balanced brackets
 Un testo ha le parentesi ben annidate se e solo se, leggendolo da sinistra, ogni parentesi aperta si mette in una pila, ogni chiusa trova in cima la sua compagna e la toglie, e alla fine la pila è vuota.
 @ A text has well-nested brackets if and only if, reading it from the left, every opening bracket is pushed on a stack, every closing one finds its companion on top and pops it, and at the end the stack is empty.
 :::

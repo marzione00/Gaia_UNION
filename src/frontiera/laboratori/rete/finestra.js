@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Spedire senza perdere';
+export const titolo = 'Trasmissione affidabile: finestra e conferme';
 export const predefiniti = { pacchetti: 8, finestra: 4, ritardo: 3, perde: [], modo: 'indietro' };
 const XA = 74,
     XB = LARGO - 74,

@@ -48,7 +48,7 @@ In $x^4+y^4$ l'origine è un minimo evidente, e tutte le derivate seconde sono z
 
 ## Il formalismo {#formalismo}
 
-::: legge Prova delle derivate seconde
+::: legge Criterio delle derivate seconde
 Sia $P$ un punto critico di $f$ con derivate seconde continue, e $D=f_{xx}f_{yy}-f_{xy}^2$ in $P$.
 
 - $D>0$ e $f_{xx}>0$: minimo locale. $D>0$ e $f_{xx}<0$: massimo locale.
@@ -80,7 +80,7 @@ $$\parte{t}{f(\mathbf p)+\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)}\;\le\;\p
 [t] tangente : in ogni punto è un pavimento per tutta la funzione
 :::
 
-::: legge Perché la convessità è preziosa
+::: legge Convessità e minimi globali
 Se $f$ è convessa e differenziabile, ogni punto critico è un minimo globale. Se ha derivate seconde, è convessa quando l'hessiana ha autovalori maggiori o uguali a zero in **ogni** punto.
 :::
 

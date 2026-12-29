@@ -68,7 +68,7 @@ $$S(b)=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big].$$
 
 È la massima verosimiglianza, con il segno cambiato. Si chiama anche **entropia incrociata**.
 
-::: legge La forma della salita
+::: legge Convessità della perdita
 Il gradiente è $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, e la matrice delle derivate seconde è $\tfrac1nX^{\mathsf T}WX$ con $W$ diagonale di elementi $p_i(1-p_i)$. Quindi $S$ è convessa: un solo fondo, e scendendo lo si trova.
 :::
 

@@ -55,13 +55,13 @@ A decay with small probability $\gamma$ at each instant, repeated without pause,
 
 $$x(t)=x\,e^{-t/T_2},\qquad y(t)=y\,e^{-t/T_2},\qquad z(t)=1-(1-z)\,e^{-t/T_1}.$$
 
-::: definizione The two times
+::: definizione Relaxation and coherence times
 $T_1$ is the **relaxation** time: how long the energy of $\ket1$ lasts before ending up in the environment. $T_2$ is the **coherence** time: how long the agreement between $\ket0$ and $\ket1$ lasts in a superposition. The loss of this agreement is called **decoherence**.
 :::
 
 After a time $T$ $37\%$ remains, after $3T$ $5\%$. (The formula for $z$ assumes a cold environment, which takes everything to $\ket0$.)
 
-::: legge The two times are not independent
+::: legge Relation between the two times
 If the disturbances of the sign alone act with a time $T_\varphi$,
 
 $$\frac1{T_2}=\frac1{2T_1}+\frac1{T_\varphi},\qquad\text{hence}\quad T_2\le2T_1.$$
@@ -83,7 +83,7 @@ $$\parte{a}{\delta\,\tfrac t2}\;\longrightarrow\;\parte{p}{-\delta\,\tfrac t2}\;
 
 The echo was discovered by Erwin Hahn in $1950$, on atomic nuclei, and has remained a basic tool of magnetic resonance. Announcements in fact give two values: $T_2^*$, measured without an echo, and $T_2$, measured with one or more pulses. The second is usually larger, and an honest comparison keeps them distinct.
 
-::: legge How much waiting costs
+::: legge Error due to waiting
 A short wait $t$ lowers the average fidelity by about
 
 $$1-F\approx\frac t{6T_1}+\frac t{3T_2}.$$
@@ -91,7 +91,7 @@ $$1-F\approx\frac t{6T_1}+\frac t{3T_2}.$$
 No gate can err less than this, because even the best gate takes some time.
 :::
 
-::: metodo Reading the times of a machine
+::: metodo Interpretation of the times of a machine
 1. Divide $T_1$ and $T_2$ by the duration of a gate: what counts is the ratio, more than the microseconds.
 2. Check that $T_2\le2T_1$. If it is much smaller, the problem is the sign.
 3. Compare $T_2^*$ and $T_2$: a large difference points to slow disturbances, which the echo cancels.

@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { luce, qubit, vicinoAlDito } from './posti.js';
 
-export const titolo = 'Sindromi: una superficie di qubit';
+export const titolo = 'Codice di superficie: decodifica delle sindromi';
 export const predefiniti = { distanza: 5, errori: [], p: 0.05, seme: 1 };
 const DISTANZE = [3, 5, 7],
     PROVE = 2000,

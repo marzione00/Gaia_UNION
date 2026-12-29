@@ -1,5 +1,4 @@
 {
- "Unire due versioni": "Merging two versions",
  "farina 300": "flour 300",
  "acqua 200": "water 200",
  "sale 5": "salt 5",
@@ -28,5 +27,6 @@
  "Ogni tratto è cambiato da una parte sola: l’unione è automatica. Prova a cambiare la stessa riga in tutte e due.": "Every stretch changed on one side only: the merge is automatic. Try changing the same line in both.",
  "Le tre versioni sono uguali: cambia qualche riga nella prima o nella seconda.": "The three versions are equal: change some line in the first or in the second.",
  "!conflitti": "conflicts",
- "righe tolte": "lines removed"
+ "righe tolte": "lines removed",
+ "Unione a tre di due versioni": "Three-way merge of two versions"
 }

@@ -51,7 +51,7 @@ The season is worth $+45$ in winter, $+11$ in spring, $-43$ in summer, $-13$ in 
 
 Let $y_1,\dots,y_n$ be the values in order and $s$ the **period**, the number of observations in a cycle: $4$ for quarters, $12$ for months, $7$ for the days of the week.
 
-::: definizione Decomposition
+::: definizione Decomposition models
 **Additive**: $y_t=T_t+S_t+R_t$. The trend $T_t$ is the **moving average** centred on one period. The season $S_t$ is the mean of the deviations $y_t-T_t$ in the same place of the cycle, corrected so that its $s$ values add up to zero. The remainder is what is left over.
 :::
 

@@ -64,7 +64,7 @@ $$R(f)=\parte{v}{E_P\,[L(y,f(x))]}\qquad \hat R(f)=\parte{s}{\frac1n\sum_{i=1}^n
 
 Scegliere la regola con il rischio visto più piccolo sembra naturale. È anche ciò che fanno i minimi quadrati. Il guaio è che la regola scelta e il metro con cui la si misura sono fatti con gli stessi numeri.
 
-::: legge Dati mai usati danno una misura onesta
+::: legge Stima del rischio su dati nuovi
 Se $f$ è stata scelta senza guardare gli $m$ esempi della busta chiusa, il suo rischio visto su di loro ha media $R(f)$ e varianza $\tfrac{\operatorname{Var}(L)}m$. Per una classificazione con quota di errori $e$, l'errore standard della misura è $\sqrt{\tfrac{e(1-e)}m}$.
 :::
 
@@ -79,7 +79,7 @@ Lo scarto fra i due rischi si chiama **sovradattamento** quando la regola va mol
 
 **Il prezzo della scelta.** Anche la seconda pila si consuma. Chi prova cento regole e tiene la migliore sulla pila di scelta riceve un punteggio troppo generoso: ha vinto anche la fortuna. Per questo la terza pila si apre una volta sola.
 
-::: legge Quanto può ingannare la scelta fra molte regole
+::: legge Limite uniforme su un insieme finito di regole
 Se si confrontano $M$ regole decise in anticipo, con perdite fra $0$ e $1$, su $n$ esempi, allora con probabilità almeno $1-\delta$ per tutte insieme vale $R(f)\le\hat R(f)+\sqrt{\tfrac{\ln(M/\delta)}{2n}}$.
 :::
 

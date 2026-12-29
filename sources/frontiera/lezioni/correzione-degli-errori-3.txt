@@ -56,7 +56,7 @@ Un lato intero, per esempio $1,3,2$, lascia tutto spento: ogni zona ne contiene 
 # formalismo
 **Quando due domande vanno d'accordo.** $X$ e $Z$ sullo stesso qubit anticommutano: scambiarle costa un segno meno. Un prodotto di $X$ e un prodotto di $Z$ ne accumulano uno per ogni qubit in comune.
 @ **When two questions get along.** $X$ and $Z$ on the same qubit anticommute: swapping them costs a minus sign. A product of $X$ and a product of $Z$ accumulate one for each qubit in common.
-::: legge La regola dei pari ¦ The rule of evens
+::: legge Criterio di commutazione ¦ Commutation criterion
 Un prodotto di $X$ sull'insieme $A$ e un prodotto di $Z$ sull'insieme $B$ commutano se e solo se $A$ e $B$ hanno in comune un numero **pari** di qubit.
 @ A product of $X$ on the set $A$ and a product of $Z$ on the set $B$ commute if and only if $A$ and $B$ have an **even** number of qubits in common.
 :::
@@ -87,7 +87,7 @@ I codici di Shor e di Steane hanno distanza tre. Si scrive $[[n,k,d]]$: $[[9,1,3
 @ Shor's and Steane's codes have distance three. One writes $[[n,k,d]]$: $[[9,1,3]]$ and $[[7,1,3]]$.
 **Calcolare restando protetti.** Applicare $H$ a tutti e sette i qubit scambia ogni domanda di $Z$ con la gemella di $X$: l'elenco resta lo stesso, e sul dato avviene una $H$. Un CNOT fra due blocchi si fa accoppiando i qubit con lo stesso numero, sette CNOT in parallelo.
 @ **Computing while staying protected.** Applying $H$ to all seven qubits swaps each question of $Z$ with its twin of $X$: the list stays the same, and on the data an $H$ takes place. A CNOT between two blocks is made by pairing the qubits with the same number, seven CNOTs in parallel.
-::: legge Porte una per una ¦ Gates one by one
+::: legge Porte trasversali ¦ Transversal gates
 Una porta **trasversale** agisce separatamente su ogni posto. Se una delle sue parti si guasta, in ogni blocco si rovina al più un qubit, e la correzione successiva lo ripara.
 @ A **transversal** gate acts separately on each place. If one of its parts fails, in each block at most one qubit is spoiled, and the next correction repairs it.
 :::
@@ -99,8 +99,8 @@ Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a col
 :::
 
 # dimostrazione
-**La regola dei pari.** Per portare il prodotto di $Z$ davanti a quello di $X$ si scambiano $X$ e $Z$ su ogni qubit comune, e ogni scambio dà $-1$. Con un numero pari di scambi il segno è $+1$. $\square$
-@ **The rule of evens.** To bring the product of $Z$ in front of that of $X$ we swap $X$ and $Z$ on each common qubit, and each swap gives $-1$. With an even number of swaps the sign is $+1$. $\square$
+**Criterio di commutazione.** Per portare il prodotto di $Z$ davanti a quello di $X$ si scambiano $X$ e $Z$ su ogni qubit comune, e ogni scambio dà $-1$. Con un numero pari di scambi il segno è $+1$. $\square$
+@ **Commutation criterion.** To bring the product of $Z$ in front of that of $X$ we swap $X$ and $Z$ on each common qubit, and each swap gives $-1$. With an even number of swaps the sign is $+1$. $\square$
 **La distanza è tre.** Una $X$ sull'insieme $A$ sfugge alle domande se la somma binaria dei numeri in $A$ è zero. Un numero solo è diverso da zero; due numeri diversi hanno somma diversa da zero; tre possono farcela, come $1,2,3$. Gli insiemi con somma zero e quattro elementi sono prodotti delle carte, che lo stato non sente; quelli con tre scambiano il dato. $\square$
 @ **The distance is three.** An $X$ on the set $A$ escapes the questions if the binary sum of the numbers in $A$ is zero. A single number is different from zero; two different numbers have a sum different from zero; three can make it, like $1,2,3$. The sets with sum zero and four elements are products of the cards, which the state does not feel; those with three flip the data. $\square$
 **$H$ su tutti.** $HXH=Z$ e $HZH=X$: $H^{\otimes7}$ trasforma l'elenco delle domande in sé stesso, quindi porta stati protetti in stati protetti. I comandi sul dato, $\bar X=X^{\otimes7}$ e $\bar Z=Z^{\otimes7}$, si scambiano fra loro: è ciò che fa una $H$. $\square$

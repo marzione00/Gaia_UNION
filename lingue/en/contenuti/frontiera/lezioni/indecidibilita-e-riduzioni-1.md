@@ -51,13 +51,13 @@ $D$ differs from every row, and yet the list contained **all** the programs. The
 
 ## The formalism {#formalismo}
 
-::: definizione The halting problem
+::: definizione Halting problem
 Given a program $P$ and an input $x$, say whether $P$ halts on $x$. As a language: $H=\{\langle P,x\rangle: P\text{ halts on }x\}$.
 :::
 
 "Program" means [Turing machine](unit:macchine-di-turing-1), or a text in a programming language with unlimited memory: it is the same.
 
-::: legge The judge is impossible (Turing, 1936)
+::: legge Undecidability of halting (Turing, 1936)
 No program decides $H$: every alleged judge, on at least one case, is wrong or does not answer.
 :::
 

@@ -49,7 +49,7 @@ La risposta del sistema arriva in `rax`: quanti byte sono stati scritti davvero.
 
 ## Il formalismo {#formalismo}
 
-::: definizione Quattro chiamate per far nascere un programma
+::: definizione Chiamate di sistema per i processi
 - `fork` crea una copia del processo. Al genitore restituisce il numero del figlio, al figlio restituisce $0$: è così che ciascuno sa chi è.
 - `exec` sostituisce il programma dentro il processo: stessa casa, arredamento nuovo. Se riesce, il programma di prima è finito.
 - `exit` termina il processo e lascia un numero, $0$ se tutto è andato bene.
@@ -74,8 +74,8 @@ Fra `fork` ed `exec` la copia può preparare l'ambiente: per esempio aprire un f
 
 La scheda contiene pochi indirizzi di blocchi, abbastanza per i file piccoli. Per quelli grandi contiene l'indirizzo di un blocco pieno di indirizzi, e poi di un blocco di blocchi di indirizzi. È la stessa idea delle tabelle di pagine: un albero che cresce soltanto dove serve.
 
-::: legge Sostituire un file senza rischi
-Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente.
+::: legge Sostituzione atomica di un file
+Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente. Un'operazione di questo tipo si dice **atomica**.
 :::
 
 ::: approfondimento Contenitori

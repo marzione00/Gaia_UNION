@@ -53,7 +53,7 @@ Con tre figurine mancanti la media è di due pacchi, e in tre casi su quattro du
 L'**indicatrice** di un evento $A$ è la variabile $\mathbf 1_A$ che vale $1$ se $A$ accade e $0$ altrimenti. Vale $E(\mathbf 1_A)=P(A)$.
 :::
 
-::: legge Media di un conteggio
+::: legge Valore atteso di un conteggio
 Se $N$ è il numero di eventi che accadono fra $A_1,\dots,A_n$, allora $E(N)=P(A_1)+\dots+P(A_n)$, qualunque sia la dipendenza fra gli eventi.
 :::
 

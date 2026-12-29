@@ -1,5 +1,4 @@
 {
- "Dalla formula al grafo": "From the formula to the graph",
  "Svuota": "Clear",
  "nodi scelti": "chosen nodes",
  "{0} su {1}": "{0} of {1}",
@@ -15,5 +14,6 @@
  "girato": null,
  "trovato": null,
  "soddisfatta": null,
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Riduzione da 3-SAT a insieme indipendente": "Reduction from 3-SAT to independent set"
 }

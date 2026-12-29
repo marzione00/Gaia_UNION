@@ -49,7 +49,7 @@ In $\sin(x^2)$ la ruota interna $x^2$ gira sempre più in fretta, con rapidità 
 
 ## Il formalismo {#formalismo}
 
-::: legge Quattro regole
+::: legge Regole di derivazione
 $(af+bg)'=af'+bg'$; $\quad(fg)'=f'g+fg'$; $\quad\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$; $\quad\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$.
 :::
 

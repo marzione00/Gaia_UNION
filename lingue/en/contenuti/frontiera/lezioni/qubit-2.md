@@ -101,7 +101,7 @@ Its eigenvectors are $\ket{0}$ and $\ket{1}$, with eigenvalues $1$ and $e^{i\var
 
 ## The proof {#dimostrazione}
 
-::: legge Every state is a point
+::: legge Representation on the Bloch sphere
 The global phase is unobservable. Up to it every state of a qubit is written $\cos\tfrac{\theta}{2}\ket{0}+e^{i\varphi}\sin\tfrac{\theta}{2}\ket{1}$, with $0\le\theta\le\pi$ and $0\le\varphi<2\pi$. The angles are unique, except $\varphi$ at the two poles.
 :::
 

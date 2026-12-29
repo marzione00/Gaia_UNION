@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Quando la lista è piena';
+export const titolo = 'Costo ammortizzato di una lista dinamica';
 export const predefiniti = { quanti: 33, crescita: 'doppio' };
 
 export function apri(q) {

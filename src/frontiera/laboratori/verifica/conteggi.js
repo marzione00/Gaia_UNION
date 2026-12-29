@@ -5,7 +5,7 @@ import { tabella } from '../../statistica.js';
 import { scelta, sv } from '../comune.js';
 import { percento, scriviP, tabellina, TINTE } from '../punti.js';
 
-export const titolo = 'Verifica: una tabella di conteggi';
+export const titolo = 'Test chi quadro su una tabella di conteggi';
 export const predefiniti = {
     righe: ['A', 'B'],
     colonne: ['sì', 'no'],

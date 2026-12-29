@@ -5,7 +5,7 @@ import { mondo, MOSSE, mosseMigliori, valori } from '../../neurali.js';
 import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Agenti: quanto vale ogni casella';
+export const titolo = 'Valore degli stati in un labirinto';
 export const predefiniti = {
     mappa: ['...+', '.#.-', 'P...'],
     scivola: 0.2,

@@ -51,7 +51,7 @@ It is enough to widen the groups by $21\%$ for $F$ to fall below $3.35$, the thr
 
 Let there be $k$ groups, with $n_i$ data in group $i$ and $N$ in all. We denote by $\bar y_i$ the mean of the group and by $\bar y$ that of all.
 
-::: legge The decomposition
+::: legge Decomposition of the dispersion
 The total spread is the sum of two pieces:
 
 $$\sum_{i,j}(y_{ij}-\bar y)^2=\sum_in_i(\bar y_i-\bar y)^2+\sum_{i,j}(y_{ij}-\bar y_i)^2.$$
@@ -79,7 +79,7 @@ The method was born in the countryside. In $1919$ the agricultural station of Ro
 
 ## The proofs {#dimostrazione}
 
-**The decomposition.** We write $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ and square. Adding over $j$ the double product is $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, because the deviations of a group from its own mean add up to zero. $\square$
+**Decomposition of the dispersion.** We write $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ and square. Adding over $j$ the double product is $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, because the deviations of a group from its own mean add up to zero. $\square$
 
 **What the two pieces estimate.** Within: each group gives $(n_i-1)\sigma^2$ on average, in all $(N-k)\sigma^2$. Between: let $\bar y_i=\mu_i+\bar\varepsilon_i$, with $\operatorname{Var}(\bar\varepsilon_i)=\tfrac{\sigma^2}{n_i}$, and let $\mu$ be the weighted mean of the $\mu_i$. The expected value is
 

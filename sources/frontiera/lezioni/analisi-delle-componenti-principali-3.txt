@@ -56,7 +56,7 @@ Con la scala comune le prime due componenti tengono il $55\%$ della varianza, e 
 @ **The common scale.** Every measurement becomes $z_{ij}=\tfrac{x_{ij}-\bar x_j}{s_j}$. The covariances of the $z$ are the **correlations** of the measurements, and the total variance is $p$, the number of measurements.
 Quando conviene? Se le unità sono diverse, quasi sempre. Se sono le stesse e le differenze di varianza hanno un significato, è meglio lasciarle.
 @ When is it worth it? If the units are different, almost always. If they are the same and the differences in variance have a meaning, it is better to leave them.
-::: definizione Tre regole per fermarsi ¦ Three rules for stopping
+::: definizione Criteri di arresto ¦ Stopping criteria
 Con autovalori $\lambda_1\ge\lambda_2\ge\dots$ si tengono
 @ With eigenvalues $\lambda_1\ge\lambda_2\ge\dots$ we keep
 1. abbastanza componenti da arrivare a una quota fissata, per esempio l'$80\%$;
@@ -89,7 +89,7 @@ $$\parte{l}{\lambda_k}>\parte{c}{\lambda_k^{\text{⟦caso¦chance⟧}}}$$
 = | $5$ | $⟦0{,}85¦0.85⟧$ | $⟦1{,}17¦1.17⟧$ | $80\%$ |
 Le ultime due regole dicono tre. La prima, con l'$80\%$, ne vuole cinque. Quale seguire dipende dallo scopo. Per un disegno bastano due; per dire quante cose diverse raccontano i dati si usa la terza; per preparare un altro modello si sceglie con la validazione incrociata, come ogni manopola.
 @ The last two rules say three. The first, with $80\%$, wants five. Which to follow depends on the purpose. For a drawing two are enough; to say how many different things the data tell we use the third; to prepare another model we choose with cross-validation, like every knob.
-::: legge Leggere un asse ¦ Reading an axis
+::: legge Interpretazione di una componente ¦ Interpretation of a component
 Sulla scala comune la correlazione fra la misura $j$ e la componente $k$ è $\sqrt{\lambda_k}\,u_{jk}$. Il suo quadrato è la quota della varianza di quella misura raccontata da quella componente.
 @ On the common scale the correlation between measurement $j$ and component $k$ is $\sqrt{\lambda_k}\,u_{jk}$. Its square is the share of the variance of that measurement told by that component.
 :::

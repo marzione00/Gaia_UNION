@@ -47,13 +47,13 @@ Draw a few bases. With $97$ none will ever speak: it is prime. With $9$ the witn
 
 ## The formalism {#formalismo}
 
-::: definizione BPP
+::: definizione Class BPP
 The class of the problems for which there is an algorithm that works in polynomial time, can toss coins, and on **every** input gives the right answer with probability at least $\tfrac23$.
 :::
 
 The number $\tfrac23$ is convenient, and any other above $\tfrac12$ would give the same class, thanks to the following law.
 
-::: legge The majority is rarely wrong
+::: legge Amplification by majority
 If one trial is wrong with probability $p<\tfrac12$, the majority of $k$ independent trials ($k$ odd) is wrong with probability at most $\bigl(4p(1-p)\bigr)^{k/2}$, which falls exponentially with $k$.
 :::
 
@@ -69,7 +69,7 @@ $$P(\text{error})=\parte{e}{\sum_{j>k/2}}\binom kj\parte{p}{p}^{j}(1-p)^{k-j}\le
 
 If the error is **on one side only**, as with the witnesses, the majority is superfluous: it is enough that **one** speaks, and $k$ deceptive silences in a row have probability at most $p^k$.
 
-::: legge The fingerprint of an archive
+::: legge Polynomial fingerprint of an archive
 Let $a_0,\dots,a_{n-1}$ and $b_0,\dots,b_{n-1}$ be two different archives, with symbols less than the prime number $p$. If $r$ is drawn at random between $0$ and $p-1$,
 
 $$P\Bigl(\sum_i a_i r^i\equiv\sum_i b_i r^i\pmod p\Bigr)\le\frac{n-1}{p}.$$

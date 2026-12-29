@@ -49,7 +49,7 @@ With $n$ prime the number of steps always divides $n-1$: modulo $7$ we find $6$ 
 
 ## The formalism {#formalismo}
 
-::: legge Power by squaring
+::: legge Exponentiation by squaring
 If $e=\sum_je_j2^j$ is the binary notation of the exponent, $a^e=\prod_{e_j=1}a^{2^j}$. $\lfloor\log_2e\rfloor$ squares are needed and, at most, as many products.
 :::
 

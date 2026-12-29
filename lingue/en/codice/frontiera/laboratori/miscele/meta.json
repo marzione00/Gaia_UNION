@@ -1,5 +1,4 @@
 {
- "Miscele: metà di una coppia": "Mixtures: half of a pair",
  "quanto i due qubit sono legati": "how closely the two qubits are bound",
  "direzione scelta da Bruno": "direction chosen by Bruno",
  "Ada legge 0": "Ada reads 0",
@@ -20,5 +19,6 @@
  "tacca sinistra nome-tre": null,
  "totale": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Stato ridotto di una coppia di Bell": "Reduced state of a Bell pair"
 }

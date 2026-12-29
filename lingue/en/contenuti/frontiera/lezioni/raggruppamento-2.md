@@ -52,7 +52,7 @@ These are the widths of a hundred petals, without the name of the species. Advan
 
 We stop when no point changes group.
 
-::: legge It always falls, and stops
+::: legge Convergence of the algorithm
 Every move lowers the inertia or leaves it equal. The algorithm ends after a finite number of steps, at a point where neither move improves any more. That point may be far from the best.
 :::
 

@@ -86,7 +86,7 @@ $$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{⟦nome¦name⟧}}
 :::
 **Il vuoto.** `NULL` significa «valore ignoto». Un confronto con l'ignoto dà un terzo risultato, né vero né falso, e `WHERE` tiene soltanto ciò che è **vero**. Per cercare i vuoti si scrive `IS NULL`. Le funzioni di riassunto, `COUNT(colonna)`, `SUM`, `AVG`, li saltano; `COUNT(*)` conta le righe comunque.
 @ **The blank.** `NULL` means "unknown value". A comparison with the unknown gives a third result, neither true nor false, and `WHERE` keeps only what is **true**. To look for blanks we write `IS NULL`. The summary functions, `COUNT(column)`, `SUM`, `AVG`, skip them; `COUNT(*)` counts the rows anyway.
-::: legge Tre valori di verità ¦ Three truth values
+::: legge Logica a tre valori ¦ Three-valued logic
 Con $V$ vero, $F$ falso e $?$ ignoto: $V\land{?}={?}$, $\;F\land{?}=F$, $\;V\lor{?}=V$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. Il risultato è certo soltanto quando sarebbe lo stesso con qualunque valore al posto del vuoto.
 @ With $T$ true, $F$ false and $?$ unknown: $T\land{?}={?}$, $\;F\land{?}=F$, $\;T\lor{?}=T$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. The result is certain only when it would be the same with any value in place of the blank.
 :::

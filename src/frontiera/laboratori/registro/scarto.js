@@ -6,7 +6,7 @@ import { casella, scelta, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { schema } from './schema.js';
 
-export const titolo = 'Registro: uno scarto dimenticato';
+export const titolo = 'Annullamento del calcolo sul qubit di servizio';
 export const predefiniti = { funzione: 'parita', disfa: false };
 const FUNZIONI = [
     ['parita', 'i due bit sono diversi'],

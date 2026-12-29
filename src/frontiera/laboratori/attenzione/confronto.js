@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { toccato } from '../piano.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Attenzione: ogni parola interroga le altre';
+export const titolo = 'Meccanismo di attenzione: domande, chiavi, pesi';
 export const predefiniti = { testa: 'oggetto', chi: 'rimando', forza: 1, cieca: false };
 export const FRASE = 'la gatta vide una mela e la mangiò';
 /** Che parte fa ogni parola della frase, nello stesso ordine. */

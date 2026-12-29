@@ -79,7 +79,7 @@ $$\parte{r}{1}=\parte{x}{2}\cdot43\;\parte{y}{-\,5}\cdot17\qquad\Longrightarrow\
 An **inverse** of $a$ modulo $n$ is a number $x$ with $ax\equiv1\pmod n$. It is written $a^{-1}$.
 :::
 
-::: legge When division is possible
+::: legge Invertibility condition
 $a$ has an inverse modulo $n$ if and only if $\gcd(a,n)=1$, and the inverse is unique modulo $n$. In that case from $ax\equiv ay$ follows $x\equiv y$, and $ax\equiv b$ has the single solution $x\equiv a^{-1}b$.
 :::
 

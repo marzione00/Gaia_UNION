@@ -73,7 +73,7 @@ $$\min_\theta\;\mathbb E_{x_0,t,\epsilon}\;\big\lVert\epsilon-\parte{r}{\epsilon
 = $$\hat x_0=\frac{x_t-\sqrt{1-\alpha_t}\,\hat\epsilon}{\sqrt{\alpha_t}},\qquad x_{t-1}=\sqrt{\alpha_{t-1}}\,\hat x_0+\sqrt{1-\alpha_{t-1}}\,\hat\epsilon.$$
 Si toglie il rumore stimato e se ne rimette un po' meno. Alcune versioni aggiungono a ogni passo una piccola dose di caso nuovo.
 @ We remove the estimated noise and put back a little less. Some versions add a small dose of new chance at every step.
-::: legge La stima migliore è una media ¦ The best estimate is a mean
+::: legge Ottimalità della media condizionata ¦ Optimality of the conditional mean
 Fra tutte le funzioni di $x_t$, quella che rende minimo l'errore quadratico è la media delle immagini pulite compatibili con ciò che si vede:
 @ Among all functions of $x_t$, the one that makes the squared error smallest is the mean of the clean images compatible with what we see:
 = $$\hat x_0(x_t)=\mathbb E[x_0\mid x_t].$$

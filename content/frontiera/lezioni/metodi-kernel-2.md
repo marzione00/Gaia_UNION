@@ -74,7 +74,7 @@ $$f(x)=\sum_i\alpha_iy_i\,K(x_i,x)+b.$$
 
 Il kernel gaussiano vale $1$ fra un punto e se stesso e cala con la distanza. Il parametro $\gamma$ dice quanto in fretta: è l'inverso di una distanza al quadrato, oltre la quale due punti si ignorano.
 
-::: legge Quali somiglianze sono lecite
+::: legge Caratterizzazione dei kernel ammissibili
 Una funzione simmetrica $K$ è un prodotto scalare in qualche spazio se e solo se, per ogni scelta di punti, la tabella $K_{ij}=K(x_i,x_j)$ soddisfa $\sum_{i,j}c_ic_jK_{ij}\ge0$ per tutti i numeri $c_i$.
 :::
 

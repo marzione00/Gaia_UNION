@@ -56,7 +56,7 @@ export function crea(
         storia: conStoria = false
     } = {}
 ) {
-    const L = cornice(radice, 'Macchina di Turing: il nastro e le regole', 'lab-turing'),
+    const L = cornice(radice, 'Macchina di Turing: nastro e regole', 'lab-turing'),
         /** La macchina scritta nella configurazione o dallo studente: vive accanto a quelle pronte. */
         SCRITTA = {
             nome: 'Scritta qui',

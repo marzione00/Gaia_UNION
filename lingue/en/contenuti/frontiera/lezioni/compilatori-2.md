@@ -45,7 +45,7 @@ In the third example find the two jumps: which one serves to avoid the wrong bra
 
 The machine has a stack of values, a list of names and six instructions: `put` a number on top, `load` a name and put its value on top, `store` the top into a name, `do` an operation between the two top values, `jump to` an instruction, `if false jump to`, which removes the top and decides.
 
-::: definizione The translation of an expression
+::: definizione Translation of an expression
 We write $C(e)$ for the instructions that compute $e$, and define it by travelling the tree:
 
 $$C(n)=\text{put }n\qquad C(x)=\text{load }x\qquad C(a\circ b)=C(a)\;\,C(b)\;\,\text{do }\circ$$
@@ -75,7 +75,7 @@ It is the visit of the tree in which every node comes after its children. The re
 
 The address of "end" is unknown when the first jump is written: the place is left empty and filled in later.
 
-::: legge The translation preserves the value
+::: legge Correctness of the translation
 Running $C(e)$ starting from a stack $s$ ends with the stack $s$ and the value of $e$ on top; the names stay as they were.
 :::
 

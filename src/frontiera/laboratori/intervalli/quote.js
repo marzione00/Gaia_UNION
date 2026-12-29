@@ -5,7 +5,7 @@ import { scelta } from '../comune.js';
 import { Piano } from '../piano.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Intervalli: una promessa messa alla prova';
+export const titolo = 'Intervalli per una proporzione: copertura effettiva';
 export const predefiniti = { n: 20, metodo: 'semplice', quota: 0.1 };
 
 const METODI = [

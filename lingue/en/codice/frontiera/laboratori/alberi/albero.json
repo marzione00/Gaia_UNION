@@ -1,5 +1,4 @@
 {
- "Alberi: una domanda dopo l’altra": "Trees: one question after another",
  "domande in fila, al massimo": "questions in a row, at most",
  "punti per foglia, almeno": "points per leaf, at least",
  "prima classe": "first class",
@@ -14,5 +13,6 @@
  "Ogni domanda taglia il piano con una linea dritta. Tocca un punto per seguirne la strada.": "Every question cuts the plane with a straight line. Tap a point to follow its path.",
  "!foglie": "leaves",
  "!lunghezza": "length",
- "!larghezza": "width"
+ "!larghezza": "width",
+ "Albero di decisione: regioni e profondità": "Decision tree: regions and depth"
 }

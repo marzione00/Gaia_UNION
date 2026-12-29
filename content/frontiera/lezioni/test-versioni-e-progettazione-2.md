@@ -54,7 +54,7 @@ Trovare la frase è il lavoro creativo, e quattro forme tornano spesso:
 - **due strade**: il metodo veloce dà il risultato di quello lento e sicuro;
 - **un ingresso cambiato in modo noto**: raddoppiando tutti i prezzi il totale raddoppia.
 
-::: legge Quanto dice il silenzio
+::: legge Probabilità di rilevare un errore
 Se una frazione $p$ degli ingressi rivela l'errore, la probabilità di trovarlo in $n$ casi indipendenti è $1-(1-p)^n$. Se $n$ casi sono andati tutti bene, con fiducia del $95$ per cento
 
 $$p<\frac3n.$$

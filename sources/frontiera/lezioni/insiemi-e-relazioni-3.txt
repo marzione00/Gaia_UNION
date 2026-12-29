@@ -58,7 +58,7 @@ Due insiemi hanno la **stessa cardinalità**, $|A|=|B|$, se esiste una funzione 
 :::
 Per gli insiemi finiti si ritrova il numero di elementi. Un insieme è infinito, in questo linguaggio, quando ha la stessa cardinalità di una sua parte propria: l'albergo pieno che trova posto è la definizione stessa di infinito. Un teorema rassicurante, di Cantor, Bernstein e Schröder, dice che da $|A|\le|B|$ e $|B|\le|A|$ segue $|A|=|B|$; spesso trovare due funzioni iniettive è più facile che trovarne una biunivoca.
 @ For finite sets we recover the number of elements. A set is infinite, in this language, when it has the same cardinality as a proper part of itself: the full hotel that finds room is the very definition of infinite. A reassuring theorem, by Cantor, Bernstein and Schröder, says that from $|A|\le|B|$ and $|B|\le|A|$ follows $|A|=|B|$; finding two injective functions is often easier than finding a bijective one.
-::: definizione Numerabile ¦ Countable
+::: definizione Insieme numerabile ¦ Countable set
 Un insieme è **numerabile** se è finito oppure ha la cardinalità di $\mathbb N$, indicata con $\aleph_0$ («alef zero»). In pratica: se i suoi elementi si possono mettere in una fila $a_0,a_1,a_2,\dots$ in cui ciascuno compare, prima o poi.
 @ A set is **countable** if it is finite or has the cardinality of $\mathbb N$, denoted $\aleph_0$ ("aleph zero"). In practice: if its elements can be put in a line $a_0,a_1,a_2,\dots$ in which each one appears, sooner or later.
 :::

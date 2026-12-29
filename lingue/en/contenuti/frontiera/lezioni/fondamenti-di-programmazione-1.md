@@ -69,7 +69,7 @@ Following a program with a pencil means filling this table: one column per name,
 
 **The loop over a list.** `for x in data` makes one round for every element, and at every round writes the element next to `x`. `range(n)` is the list $0,1,\dots,n-1$: it starts from zero and stops **before** $n$, hence it makes $n$ rounds.
 
-::: legge Three ingredients are enough
+::: legge Structured program theorem
 Every procedure described with jumps from one line to another, however tangled, can be rewritten with sequence, choice and the `while` loop, adding at most a few more names.
 :::
 

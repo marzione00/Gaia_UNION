@@ -64,7 +64,7 @@ $$\hat f_j=\frac{n_j}{n\,h}\qquad\parte{s}{\frac{12}{40\cdot 10}=0{,}030}\qquad\
 [g] $h=25$ : la colonna da $75$ a $100$, con diciannove attese; la valle è finita dentro una classe
 :::
 
-::: legge Quanto larghe le classi
+::: legge Ampiezza delle classi
 La regola di Freedman e Diaconis propone $h=\dfrac{2\,(Q_3-Q_1)}{\sqrt[3]{n}}$. È un punto di partenza: su dati con più gobbe tende a dare classi troppo larghe.
 :::
 

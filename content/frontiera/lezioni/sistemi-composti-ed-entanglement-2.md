@@ -51,7 +51,7 @@ La seconda coppia è $\tfrac{\ket0-\ket1}{\sqrt2}$ per $\tfrac{2\ket0+\ket1}{\sq
 
 ## Il formalismo {#formalismo}
 
-::: legge La prova del determinante
+::: legge Criterio del determinante
 Lo stato $a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11}$ è separabile se e solo se
 
 $$ad-bc=0.$$
@@ -78,7 +78,7 @@ $$\ell^2+C^2=1.$$
 
 È un modo pratico di scoprire l'intreccio senza guardare la coppia: se un qubit preparato con cura risponde a caso in **ogni** direzione, il resto della sua informazione è legato a qualcos'altro.
 
-::: legge La forma di Schmidt
+::: legge Forma di Schmidt
 Ogni stato di una coppia si scrive, scegliendo una base adatta per ciascun qubit, con **due** soli termini:
 
 $$\ket\Psi=\sqrt{p}\,\ket{e_0}\ket{f_0}+\sqrt{1-p}\,\ket{e_1}\ket{f_1},\qquad p=\frac{1+\ell}2.$$
@@ -86,7 +86,7 @@ $$\ket\Psi=\sqrt{p}\,\ket{e_0}\ket{f_0}+\sqrt{1-p}\,\ket{e_1}\ket{f_1},\qquad p=
 
 Il numero di termini è il **rango** della tabella: uno per i prodotti, due per gli intrecciati. È la scomposizione ai valori singolari, applicata a una tabella di ampiezze. E dice come fabbricare qualunque coppia: si parte da $\sqrt p\,\ket{00}+\sqrt{1-p}\,\ket{11}$, che chiede **una** porta controllata, e poi ognuno gira il proprio qubit.
 
-::: metodo Esaminare una coppia
+::: metodo Analisi di una coppia
 1. Scrivi la tabella e calcola $ad-bc$.
 2. Se è zero, una riga non nulla dà il qubit $0$, e i coefficienti che la moltiplicano danno il qubit $1$.
 3. Se è diverso da zero, calcola $C$, poi $\ell=\sqrt{1-C^2}$, poi i pesi $\tfrac{1\pm\ell}2$.

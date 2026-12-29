@@ -49,7 +49,7 @@ Con le rette parallele $s$ scende da $2{,}1$ a $0{,}14$. Lasciandole libere rest
 
 ## Il formalismo {#formalismo}
 
-Un gruppo entra nel modello con una colonna **indicatrice**: $1$ se l'osservazione vi appartiene, $0$ altrimenti.
+Le grandezze da cui dipende $y$ si chiamano **variabili esplicative**. Un gruppo entra nel modello con una colonna **indicatrice**: $1$ se l'osservazione vi appartiene, $0$ altrimenti.
 
 ::: lettura Due rette parallele
 {"w":430,"h":222,"items":[{"t":"line","p":[28,196,404,196],"c":"muted","w":1.6},{"t":"line","p":[28,18,28,196],"c":"muted","w":1.6},{"t":"line","p":[43.2,61.6,392.8,135.6],"c":"accent","w":2.4,"dash":true,"parte":"s"},{"t":"line","p":[43.2,92.6,256,29.1],"c":"force","w":3,"parte":"c"},{"t":"line","p":[180,168.1,392.8,104.6],"c":"force2","w":3,"parte":"c"},{"t":"arrow","p":[199.0,48.4,199.0,159.1],"c":"force3","w":2.4,"parte":"g"},{"t":"text","p":[191.0,134.8],"s":"−6,46","size":15,"c":"force3","a":"end","parte":"g"},{"t":"text","p":[259.8,32.2],"s":"campo ricco","size":15,"c":"force","a":"start","parte":"c"},{"t":"text","p":[396.6,161.8],"s":"campo povero","size":15,"c":"force2","a":"end","parte":"c"},{"t":"text","p":[396.6,82.6],"s":"tutti insieme","size":15,"c":"accent","a":"end","parte":"s"},{"t":"text","p":[216,214],"s":"concime","size":14,"c":"muted"},{"t":"text","p":[34,14],"s":"raccolto","size":14,"c":"muted","a":"start"},{"t":"circle","p":[66,86.2,5],"c":"force"},{"t":"circle","p":[104,71.8,5],"c":"force"},{"t":"circle","p":[142,66.4,5],"c":"force"},{"t":"circle","p":[180,50.2,5],"c":"force"},{"t":"circle","p":[218,41.2,5],"c":"force"},{"t":"circle","p":[218,156.4,5],"c":"force2"},{"t":"circle","p":[256,147.4,5],"c":"force2"},{"t":"circle","p":[294,131.2,5],"c":"force2"},{"t":"circle","p":[332,125.8,5],"c":"force2"},{"t":"circle","p":[370,109.6,5],"c":"force2"}]}
@@ -65,7 +65,7 @@ Con $k$ gruppi servono $k-1$ indicatrici: quello senza colonna fa da riferimento
 
 **Interazione.** Se l'effetto di $x$ cambia da un gruppo all'altro si aggiunge la colonna prodotto $gx$. Con $y=b_0+b_1x+b_2g+b_3gx$ la pendenza è $b_1$ nel gruppo di riferimento e $b_1+b_3$ nell'altro.
 
-::: legge Variabile dimenticata
+::: legge Distorsione da variabile omessa
 Se il modello giusto è $y=b_0+b_1x+b_2z$ e si omette $z$, la pendenza che si trova è $b_1+b_2\,d$, dove $d$ è la pendenza della retta di $z$ su $x$.
 :::
 

@@ -84,7 +84,7 @@ $$\text{number}=\parte{a}{q_0}+2\,\parte{b}{q_1}+4\,\parte{c}{q_2}$$
 
 The Qiskit line adds to the circuit a block with a condition, which the machine will evaluate by itself. In Q# it is an `if` like any other, because the whole program describes what happens during the run.
 
-::: legge A measurement can be postponed
+::: legge Principle of deferred measurement
 Measuring a qubit and then applying $U$ to another one if the outcome is $1$ gives the same final probabilities as a $U$ controlled by the first qubit, followed by its measurement.
 :::
 

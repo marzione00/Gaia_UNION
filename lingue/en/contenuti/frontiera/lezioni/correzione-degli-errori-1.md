@@ -51,7 +51,7 @@ Two errors give the same syndrome as a single one, that on the third qubit. The 
 
 ## The formalism {#formalismo}
 
-::: definizione Writing on three qubits
+::: definizione Repetition code
 The **repetition code** writes
 
 $$\alpha\ket0+\beta\ket1\ \longmapsto\ \alpha\ket{000}+\beta\ket{111}.$$
@@ -81,7 +81,7 @@ In the two terms $\ket{010}$ and $\ket{101}$ the neighbours differ **in the same
 | $X_1$ | $1$ | $1$ | $X_1$ |
 | $X_0$ | $0$ | $1$ | $X_0$ |
 
-::: legge When it pays
+::: legge Residual error and threshold
 If each qubit is flipped with probability $p$, after the correction the data is wrong with probability
 
 $$p_3=3p^2-2p^3,$$
@@ -93,8 +93,8 @@ For small $p$ it is the square that counts: with $p=1\%$ one falls to $0.03\%$. 
 
 **What about small errors?** Suppose qubit $1$ turns by a small angle $\theta$ about the $x$ axis: $\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,X_1$. The state becomes a superposition of “no error” and “complete flip”. The questions measure precisely which of the two: with probability $\cos^2\tfrac\theta2$ they answer $00$ and the error has **disappeared**; otherwise they answer $11$ and the error has become a whole $X$, which is repaired.
 
-::: legge The question forces the error
-Measuring the syndrome turns any error, even a continuous one, into one of the few errors the code can tell apart.
+::: legge Discretisation of errors
+Measuring the syndrome turns any error, even a continuous one, into one of the few errors the code can tell apart. This is the **discretisation of errors**.
 :::
 
 Measurement, which looked like the third obstacle, has become the tool.

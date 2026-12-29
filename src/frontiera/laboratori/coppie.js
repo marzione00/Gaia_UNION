@@ -1,4 +1,4 @@
-/** Laboratorio «Coppie» (3.16.0): la tabella di quattro ampiezze e il suo legame, due strumenti lontani, il gioco delle due
+/** Laboratorio «Entanglement» (3.16.0): la tabella di quattro ampiezze e il suo legame, due strumenti lontani, il gioco delle due
  * domande, tre risposte che nessun accordo può spiegare. */
 import * as gioco from './coppie/gioco.js';
 import * as lontani from './coppie/lontani.js';

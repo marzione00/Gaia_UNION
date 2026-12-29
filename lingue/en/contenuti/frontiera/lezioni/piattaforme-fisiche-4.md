@@ -53,7 +53,7 @@ The ions hold fifteen layers. The circuits, all used together, start already bel
 
 ## The formalism {#formalismo}
 
-::: legge The count of errors
+::: legge Probability of a correct run
 If the operations fail independently with probabilities $\varepsilon_1,\varepsilon_2,\dots$ all small, the share of runs without faults is
 
 $$P=\prod_k(1-\varepsilon_k)\approx e^{-(\varepsilon_1+\varepsilon_2+\cdots)}.$$
@@ -73,7 +73,7 @@ $$P(m)=\tfrac12+\parte{l}{A}\,(1-2r)^m,\qquad\parte{a}{r=0.0008},\quad\parte{b}{
 [l] $A$ : preparation and reading shift the start, and leave the rhythm of the descent intact
 :::
 
-::: legge Random gates, a single number
+::: legge Randomised benchmarking
 Whatever [shape](unit:matrici-densita-e-canali-3) the noise has, the average over gates drawn at random makes it equal in all directions. The return to $\ket0$ falls as $(1-2r)^m$, where $r$ is the average error per gate, one minus the average fidelity.
 :::
 
@@ -89,7 +89,7 @@ Whatever [shape](unit:matrici-densita-e-canali-3) the noise has, the average ove
 
 The table will age quickly. The way of reading it stays: width, error, connections, and the times, which are missing here.
 
-::: metodo Six questions for an announcement
+::: metodo Criteria for reading an announcement
 1. Is the error an **average** or the value of the best pair?
 2. Is it measured with one gate at a time or with all together?
 3. How much do preparation and reading err?

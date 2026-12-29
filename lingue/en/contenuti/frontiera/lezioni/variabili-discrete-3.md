@@ -53,7 +53,7 @@ With three stickers missing the mean is two packets, and in three cases out of f
 The **indicator** of an event $A$ is the variable $\mathbf 1_A$ that equals $1$ if $A$ happens and $0$ otherwise. We have $E(\mathbf 1_A)=P(A)$.
 :::
 
-::: legge Mean of a count
+::: legge Expected value of a count
 If $N$ is the number of events that happen among $A_1,\dots,A_n$, then $E(N)=P(A_1)+\dots+P(A_n)$, whatever the dependence between the events.
 :::
 

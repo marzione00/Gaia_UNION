@@ -71,7 +71,7 @@ $$\parte{h}{H^{\otimes(n+1)}}\;\parte{c}{\Bigl(\prod_{k:\,a_k=1}\mathrm{CNOT}_{k
 [r] $\mathrm{CNOT}_{u,\,k}$ : comanda l'uscita: se vale $1$, si accendono i fili $k$ con $a_k=1$
 :::
 
-::: legge L'algoritmo di Bernstein e Vazirani
+::: legge Algoritmo di Bernstein-Vazirani
 Se $f(x)=a\cdot x$, il circuito $H^{\otimes n}$, $U_f$ con l'uscita in $\ket-$, $H^{\otimes n}$ dà $a$ con certezza, con una sola domanda. Una macchina ordinaria ne deve fare $n$.
 :::
 

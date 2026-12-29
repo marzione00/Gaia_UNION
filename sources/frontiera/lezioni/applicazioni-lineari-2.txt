@@ -84,7 +84,7 @@ Una funzione è **iniettiva** quando elementi diversi hanno immagini diverse, **
 @ | surjective | $\dim\operatorname{Im}T=\dim W$ | at least one solution for every $\vect{b}$ |
 | biunivoca | entrambe, quindi $\dim V=\dim W$ | esattamente una soluzione per ogni $\vect{b}$ |
 @ | bijective | both, hence $\dim V=\dim W$ | exactly one solution for every $\vect{b}$ |
-::: legge Quando partenza e arrivo hanno la stessa dimensione ¦ When start and arrival have the same dimension
+::: legge Iniettività e suriettività a pari dimensione ¦ Injectivity and surjectivity in equal dimension
 Se $\dim V=\dim W$ è finita, un'applicazione lineare è iniettiva esattamente quando è suriettiva.
 @ If $\dim V=\dim W$ is finite, a linear map is injective exactly when it is surjective.
 :::

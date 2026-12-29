@@ -54,7 +54,7 @@ La stessa casella vale di più o di meno secondo la fascia. Ai due estremi la re
 # formalismo
 Un numero in **virgola mobile** ha tre gruppi di caselle: un bit di segno $s$, un esponente di $k$ bit, che letto senza segno vale $e$, e una frazione di $m$ bit, che letta senza segno vale $f$. Il **centro** è $c=2^{k-1}-1$, e serve ad avere esponenti negativi senza un altro segno.
 @ A **floating-point** number has three groups of boxes: a sign bit $s$, an exponent of $k$ bits, which read without a sign is worth $e$, and a fraction of $m$ bits, which read without a sign is worth $f$. The **bias** is $c=2^{k-1}-1$, and serves to have negative exponents without another sign.
-::: definizione Il valore, in tre casi ¦ The value, in three cases
+::: definizione Valore di un numero in virgola mobile ¦ Value of a floating-point number
 - Esponente misto, $0<e<2^k-1$: il numero è $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. L'uno davanti alla virgola è sottinteso.
 @ Mixed exponent, $0<e<2^k-1$: the number is $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. The one before the point is implied.
 - Esponente tutto spento, $e=0$: il numero è $(-1)^s\,\dfrac f{2^m}\,2^{1-c}$. Sono i **subnormali**, e fra loro c'è lo zero.
@@ -88,7 +88,7 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 @ | single precision | $1,8,23$ | $127$ | $3.4\cdot10^{38}$ | about $7$ |
 | doppia precisione | $1,11,52$ | $1023$ | $1{,}8\cdot10^{308}$ | circa $16$ |
 @ | double precision | $1,11,52$ | $1023$ | $1.8\cdot10^{308}$ | about $16$ |
-::: legge Da numero a caselle, in quattro mosse ¦ From number to boxes, in four moves
+::: legge Procedimento di conversione ¦ Conversion procedure
 - **Segno.** Si annota e si lavora con $|x|$.
 @ **Sign.** Note it down and work with $|x|$.
 - **Fascia.** Si divide o si moltiplica per due finché il numero sta fra $1$ e $2$, contando i passi: è l'esponente vero $E$, e si scrive $e=E+c$.

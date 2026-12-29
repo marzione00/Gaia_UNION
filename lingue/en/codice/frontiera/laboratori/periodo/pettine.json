@@ -1,5 +1,4 @@
 {
- "Periodo: dal pettine ai picchi": "Period: from the comb to the peaks",
  "qubit del primo registro": "qubits of the first register",
  "Leggi il secondo registro": "Read the second register",
  "Trasforma e leggi il primo": "Transform and read the first",
@@ -17,5 +16,6 @@
  "tacca sinistra nome-due": null,
  "limite-q vera": null,
  "terzo": null,
- "uno": null
+ "uno": null,
+ "Trasformata di uno stato periodico: posizione dei picchi": "Transform of a periodic state: position of the peaks"
 }

@@ -84,7 +84,7 @@ $$110=\parte{a}{0}\,\parte{b}{1}\,\parte{b}{1}\,\parte{a}{0}\,\parte{b}{1}\,\par
 [b] $1$ : cinque casi in cui è accesa al passo dopo: $110$, $101$, $011$, $010$, $001$
 :::
 
-::: legge Otto regole bastano
+::: legge Universalità della regola $110$
 La regola $110$ è **universale**: scegliendo bene la riga di partenza può imitare qualunque macchina di Turing.
 :::
 
@@ -96,7 +96,7 @@ Il problema dei cinque stati fu chiuso da una comunità nata su Internet nel $20
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Il castoro corre più di ogni programma
+::: legge Crescita del castoro operoso
 Nessuna macchina calcola $BB(n)$. Anzi: per ogni funzione calcolabile $f$ si ha $BB(n)>f(n)$ da un certo $n$ in poi.
 :::
 

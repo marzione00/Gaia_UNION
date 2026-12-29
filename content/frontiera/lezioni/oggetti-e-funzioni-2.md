@@ -43,9 +43,9 @@ Prevedi chi risponde prima di ogni passo. Poi spunta «Scelta fatta prima di ese
 
 ## Il formalismo {#formalismo}
 
-Più classi possono offrire la stessa **interfaccia**, cioè gli stessi nomi di metodi con le stesse promesse. Chi le usa scrive `f.area()` e accetta qualunque oggetto la mantenga: si dice che il codice è **polimorfo**, capace di molte forme. Una classe può **discendere** da un'altra: ne eredita i metodi, ne aggiunge, e può **riscrivere** quelli che vuole diversi.
+Più classi possono offrire la stessa **interfaccia**, cioè gli stessi nomi di metodi con le stesse promesse. Chi le usa scrive `f.area()` e accetta qualunque oggetto la mantenga: si dice che il codice è **polimorfo**, capace di molte forme. Una classe può **discendere** da un'altra: ne eredita i metodi, ne aggiunge, e può **riscrivere** quelli che vuole diversi. Questo legame si chiama **ereditarietà**.
 
-::: definizione La ricerca di un metodo
+::: definizione Selezione del metodo
 Quando un oggetto di classe $C$ riceve la chiamata $m$, risponde la prima classe che ha $m$ salendo da $C$:
 
 $$\text{chi}(C,m)=\begin{cases}C&\text{se }C\text{ ha }m\\[2pt]\text{chi}(\text{padre di }C,\;m)&\text{altrimenti}\end{cases}$$
@@ -64,7 +64,7 @@ $$\text{chi}(\parte{o}{\text{Quadrato}},\;\text{area})=\parte{t}{\text{Rettangol
 
 Dentro un metodo, `self.area()` riparte dal basso, mentre `super().area()` prosegue dalla classe sopra quella in cui è scritto: serve a chi vuole **aggiungere** qualcosa alla versione ereditata invece di sostituirla.
 
-::: legge Poter stare al posto di un altro
+::: legge Principio di sostituzione
 Una classe $S$ può sostituire $T$ quando ogni programma che si fida delle promesse di $T$ resta corretto con un oggetto di $S$. Per ogni metodo:
 
 $$\text{chiede}_T\Rightarrow\text{chiede}_S\qquad\qquad\text{garantisce}_S\Rightarrow\text{garantisce}_T$$

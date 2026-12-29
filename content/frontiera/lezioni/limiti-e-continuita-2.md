@@ -66,7 +66,7 @@ $$0<|x-\parte{c}{c}|<\parte{d}{\delta}\;\;\Longrightarrow\;\;|f(x)-\parte{l}{L}|
 
 Per la continuità in $c$ si mette $L=f(c)$ e il punto può rientrare: per ogni $\varepsilon$ esiste $\delta$ tale che $|x-c|<\delta$ implica $|f(x)-f(c)|<\varepsilon$.
 
-::: legge Il ponte con le successioni
+::: legge Caratterizzazione per successioni
 $\lim_{x\to c}f(x)=L$ se e soltanto se $f(x_n)\to L$ per **ogni** successione $x_n\to c$ con $x_n\neq c$.
 :::
 

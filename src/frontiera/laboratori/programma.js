@@ -1,4 +1,4 @@
-/** Laboratorio «Programma» (3.10.0): un piccolo Python eseguito una riga alla volta. Si vedono i nomi, gli oggetti a cui
+/** Laboratorio «Esecuzione di un programma» (3.10.0): un piccolo Python eseguito una riga alla volta. Si vedono i nomi, gli oggetti a cui
  * puntano, le funzioni aperte, quante volte agisce ogni riga e, se promessa, una proprietà del ciclo. Il codice si riscrive. */
 import { eseguiPassi } from '../algoritmi.js';
 import { el, pulsante } from './comune.js';
@@ -8,7 +8,7 @@ import { quadro } from './quadro.js';
 
 const SOMMA = ['dati = [4, 7, 1]', 'somma = 0', 'for x in dati:', '    somma = somma + x', 'print(somma)'];
 const strumento = {
-    titolo: 'Una riga alla volta',
+    titolo: 'Esecuzione di un programma, riga per riga',
     predefiniti: { codice: SOMMA, invariante: null, visite: false, passo: 0 },
     apri(q) {
         let corsa = null,

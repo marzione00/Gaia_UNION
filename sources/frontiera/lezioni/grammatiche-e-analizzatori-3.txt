@@ -98,7 +98,7 @@ All'inizio degli anni Cinquanta Grace Hopper, matematica e ufficiale della marin
 :::
 
 # dimostrazione
-::: legge Una scelta obbligata, un albero solo ¦ A forced choice, a single tree
+::: legge Unicità dell'analisi LL(1) ¦ Uniqueness of LL(1) parsing
 Una grammatica LL(1) è non ambigua, e l'analizzatore accetta una parola se e solo se appartiene al linguaggio.
 @ An LL(1) grammar is unambiguous, and the parser accepts a word if and only if it belongs to the language.
 :::

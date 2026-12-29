@@ -55,7 +55,7 @@ La **quota** di un'ipotesi $H$ è $\dfrac{P(H)}{P(H^c)}$. Il **rapporto di veros
 
 Dalla quota $q$ si torna alla probabilità con $\tfrac{q}{1+q}$: a $3:1$ corrisponde $\tfrac34$, a $1:4$ corrisponde $\tfrac15$.
 
-::: legge Bayes con le quote
+::: legge Teorema di Bayes in forma di quote
 $\dfrac{P(H\mid E)}{P(H^c\mid E)}=\dfrac{P(H)}{P(H^c)}\cdot\dfrac{P(E\mid H)}{P(E\mid H^c)}$. Se $E_1,\dots,E_n$ sono indipendenti sia dato $H$ sia dato $H^c$, i loro rapporti si moltiplicano.
 :::
 

@@ -45,7 +45,7 @@ If the fertiliser is useless every plant would have grown the same with or witho
 Increase the shuffles one at a time and see where the differences fall. Then show them all: is the observed difference in the heap or in a tail? Count the extreme divisions in the two tails.
 :::
 
-Shuffling uses one thing only: that the labels were assigned at random. No bells, no standard deviations. It is also the reason why in experiments we draw lots: the draw authorises the calculation.
+The method is called a **permutation test**. Shuffling uses one thing only: that the labels were assigned at random. No bells, no standard deviations. It is also the reason why in experiments we draw lots: the draw authorises the calculation.
 
 ## The formalism {#formalismo}
 

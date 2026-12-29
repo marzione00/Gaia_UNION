@@ -90,7 +90,7 @@ Un linguaggio è riconosciuto da un automa finito se e solo se è descritto da u
 
 Un verso si vede facilmente: per ogni operazione si sa costruire l'automa. L'unione si ottiene con uno stato iniziale nuovo e due frecce $\varepsilon$; la concatenazione collegando gli stati finali del primo automa allo stato iniziale del secondo; la stella riportando gli stati finali all'inizio. Il verso opposto si ottiene eliminando gli stati uno alla volta e scrivendo sulle frecce espressioni sempre più ricche.
 
-::: metodo Ridurre un automa deterministico al minimo
+::: metodo Minimizzazione di un automa deterministico
 1. Si eliminano gli stati irraggiungibili.
 2. Si dividono gli altri in due gruppi: finali e non finali.
 3. Si guarda ogni gruppo: se due stati, leggendo lo stesso simbolo, finiscono in gruppi diversi, si separano.
@@ -101,7 +101,7 @@ Un verso si vede facilmente: per ogni operazione si sa costruire l'automa. L'uni
 
 La seconda richiesta del problema riguarda le parole con tante $a$ quante $b$. Cominciamo da un caso più semplice: le $a$ stanno tutte all'inizio.
 
-::: legge Un linguaggio che nessun automa finito riconosce
+::: legge Esempio di linguaggio irregolare
 Il linguaggio $L=\{a^nb^n : n\ge 0\}$, cioè $\varepsilon$, $ab$, $aabb$, $aaabbb$ e così via, è irregolare.
 :::
 

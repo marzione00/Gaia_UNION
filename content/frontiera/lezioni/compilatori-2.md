@@ -45,7 +45,7 @@ Nel terzo esempio trova i due salti: quale serve a evitare il ramo sbagliato e q
 
 La macchina ha una pila di valori, un elenco di nomi e sei istruzioni: `metti` un numero in cima, `leggi` un nome e mettine il valore in cima, `scrivi` la cima in un nome, `fai` un'operazione fra i due valori in cima, `salta a` un'istruzione, `se falso salta a`, che toglie la cima e decide.
 
-::: definizione La traduzione di un'espressione
+::: definizione Traduzione di un'espressione
 Si scrive $C(e)$ per le istruzioni che calcolano $e$, e si definisce percorrendo l'albero:
 
 $$C(n)=\text{metti }n\qquad C(x)=\text{leggi }x\qquad C(a\circ b)=C(a)\;\,C(b)\;\,\text{fai }\circ$$
@@ -75,7 +75,7 @@ $$C\big(\parte{a}{(a+b)}\parte{o}{\times}\parte{b}{c}\big)=\parte{a}{C(a+b)}\;\;
 
 L'indirizzo di «fine» è ignoto quando si scrive il primo salto: si lascia il posto vuoto e lo si riempie dopo.
 
-::: legge La traduzione conserva il valore
+::: legge Correttezza della traduzione
 Eseguire $C(e)$ partendo da una pila $s$ termina con la pila $s$ e in cima il valore di $e$; i nomi restano com'erano.
 :::
 

@@ -98,7 +98,7 @@ Due particolari cambiano tutto. Sottrarre uno e dimezzare portano a costi lontan
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Il numero minimo di mosse
+::: legge Numero minimo di mosse
 Il metodo ricorsivo sposta $n$ dischi in $2^n-1$ mosse, e nessun altro metodo ne usa di meno.
 :::
 

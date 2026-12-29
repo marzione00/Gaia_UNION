@@ -76,8 +76,8 @@ $$P_{\text{intact}}=\Bigl(\parte{v}{\cos^2\parte{r}{\tfrac{90°}n}}\Bigr)^n,\qqu
 
 With no object the rotations add up: after $n$ rounds the photon has moved to the other side. With the object every round starts afresh, and in the end the photon is still in its place. It is enough to see on which side it comes out.
 
-::: legge Question often, disturb little
-With $n$ rounds the object is found intact with probability at least $1-\tfrac{\pi^2}{4n}$. The risk becomes as small as desired.
+::: legge Quantum Zeno effect
+With $n$ rounds the object is found intact with probability at least $1-\tfrac{\pi^2}{4n}$. The risk becomes as small as desired. The phenomenon is called the **quantum Zeno effect**.
 :::
 
 **Erasing a trace.** Let us go back to the two paths with two perpendicular marks $\ket{m_0}$ and $\ket{m_1}$: no fringes. The mark can be measured in two ways.

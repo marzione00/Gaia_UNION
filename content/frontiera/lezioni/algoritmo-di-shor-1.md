@@ -55,7 +55,7 @@ Il disegno è irregolare dentro un periodo e perfettamente regolare da un period
 
 Sia $n$ il numero da scomporre e $a$ una base senza fattori in comune con $n$. Le potenze $1,a,a^2,\dots$ modulo $n$ sono in numero finito e prima o poi tornano a $1$.
 
-::: definizione Il periodo di una base
+::: definizione Periodo di una base
 Il **periodo**, o ordine, di $a$ modulo $n$ è il più piccolo $r>0$ con $a^r\equiv1\pmod n$. La funzione $f(x)=a^x\bmod n$ soddisfa $f(x+r)=f(x)$, e assume valori tutti diversi dentro un periodo.
 :::
 
@@ -76,7 +76,7 @@ $$\parte{u}{7^4\equiv1}\pmod{15},\qquad\parte{m}{b=7^2\equiv4},\qquad\parte{f}{\
 [f] $\operatorname{MCD}(b\pm1,15)$ : $3$ e $5$ dividono uno $b-1$ e l'altro $b+1$
 :::
 
-::: legge Dal periodo ai fattori
+::: legge Fattori ricavati dal periodo
 Se $r$ è pari e $a^{r/2}\not\equiv-1\pmod n$, i numeri $\operatorname{MCD}\bigl(a^{r/2}-1,n\bigr)$ e $\operatorname{MCD}\bigl(a^{r/2}+1,n\bigr)$ sono divisori propri di $n$. Se $n$ è dispari e ha almeno due fattori primi diversi, almeno metà delle basi soddisfa le due condizioni.
 :::
 

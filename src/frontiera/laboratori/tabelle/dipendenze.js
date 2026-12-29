@@ -3,7 +3,7 @@ import { chiavi, chiusura, leggiDipendenza, violazioni } from '../../sistemi.js'
 import { el, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Quali colonne bastano';
+export const titolo = 'Dipendenze funzionali: chiusura e chiavi';
 export const predefiniti = {
     colonne: ['matricola', 'nome', 'corso', 'aula', 'voto'],
     dipendenze: ['matricola -> nome', 'corso -> aula', 'matricola, corso -> voto'],

@@ -51,7 +51,7 @@ La prima oscilla attorno al limite, e l'errore è sempre minore del primo termin
 
 Una serie di riferimento serve più di tutte: $\sum\tfrac1{n^p}$ converge se $p>1$ e diverge se $p\le1$.
 
-::: legge Quattro criteri
+::: legge Criteri per le serie numeriche
 - **Termine.** Se $a_n$ non tende a zero, la serie diverge.
 - **Confronto asintotico.** Se $a_n,b_n>0$ e $\tfrac{a_n}{b_n}\to c$ con $0<c<\infty$, le due serie hanno lo stesso comportamento.
 - **Rapporto.** Se $\left|\tfrac{a_{n+1}}{a_n}\right|\to r$: converge per $r<1$, diverge per $r>1$, è muto per $r=1$.

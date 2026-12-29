@@ -65,7 +65,7 @@ $$\parte{a}{\text{albero}}\;\le\;OPT\;\le\;\parte{g}{\text{giro}}\;\le\;\parte{d
 [g] $\text{giro}$ : si salta dritti alla prossima città mai vista: una scorciatoia è sempre più corta
 :::
 
-::: legge Al più il doppio
+::: legge Approssimazione con fattore due
 Se le distanze rispettano la **disuguaglianza triangolare**, $d(a,c)\le d(a,b)+d(b,c)$, il giro ottenuto visitando l'albero di costo minimo in profondità e saltando le città già viste è lungo al più $2\,OPT$.
 :::
 

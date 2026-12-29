@@ -75,7 +75,7 @@ $$\text{attesa media:}\quad\parte{a}{7}\qquad\parte{r}{2{,}75}\qquad\parte{g}{5}
 [g] $5$ : a turni di due secondi: tutti cominciano presto, e la fine arriva più tardi
 :::
 
-::: legge Turni e costo del cambio
+::: legge Tempo di risposta e costo del cambio
 Con $n$ processi pronti, turni di durata $q$ e un cambio che costa $c$:
 
 - ciascuno riceve il processore entro $(n-1)(q+c)$;

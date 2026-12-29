@@ -49,7 +49,7 @@ The system's answer arrives in `rax`: how many bytes were really written. A care
 
 ## The formalism {#formalismo}
 
-::: definizione Four calls to give birth to a program
+::: definizione System calls for processes
 - `fork` creates a copy of the process. To the parent it returns the child's number, to the child it returns $0$: this is how each knows who it is.
 - `exec` replaces the program inside the process: same home, new furniture. If it succeeds, the previous program is over.
 - `exit` ends the process and leaves a number, $0$ if all went well.
@@ -74,8 +74,8 @@ Between `fork` and `exec` the copy can prepare the environment: for example open
 
 The card contains few block addresses, enough for small files. For large ones it contains the address of a block full of addresses, and then of a block of blocks of addresses. It is the same idea as page tables: a tree that grows only where needed.
 
-::: legge Replacing a file without risk
-To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all.
+::: legge Atomic replacement of a file
+To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all. An operation of this kind is called **atomic**.
 :::
 
 ::: approfondimento Containers

@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, finestraDi } from '../punti.js';
 
-export const titolo = 'Dati: le classi di un istogramma';
+export const titolo = 'Istogramma e densità: ampiezza delle classi';
 export const predefiniti = {
     valori: [2, 3, 3, 4, 4, 4, 5, 5, 6, 7, 11, 12, 12, 13, 13, 14],
     larghezze: [0.5, 1, 2, 3, 4, 6, 8],

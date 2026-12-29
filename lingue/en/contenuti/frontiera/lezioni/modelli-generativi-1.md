@@ -20,7 +20,7 @@ The possible grids are $17^{64}$, about $10^{78}$. The digits occupy a tiny and 
 You must get a friend to draw a digit over the phone, and you may tell them only **two numbers**. You agree beforehand, practising on hundreds of digits: you learn which two numbers to say, they learn what to draw when they hear them. With only two numbers you are forced to say the essential: “tall or short, open or closed”. When the agreement works, they can do without you: it is enough to choose two numbers at random and draw.
 :::
 
-Your part is called the **encoder**, theirs the **decoder**. The two numbers are the **code**.
+Your part is called the **encoder**, theirs the **decoder**. The two numbers are the **code**, and the plane of the codes is also called the **latent space**.
 
 The analogy has two limits.
 
@@ -71,7 +71,7 @@ $$\lVert x-g(z)\rVert^2+\beta\,\sum_j\tfrac12\big(\mu_j^2+\sigma_j^2-1-\ln\sigma
 
 The fine is the divergence between two bells. The first term wants well-separated codes, the second squeezes them around the origin: what comes out is a plane without holes, in which nearby points give similar drawings. To invent we draw $z$ from the standard bell and calculate $g(z)$.
 
-::: legge Two ways of having a model of the data
+::: legge Discriminative models and generative models
 A model that **discriminates** learns $P(y\mid x)$: given the image, the class. A model that **generates** learns $P(x)$, or $P(x\mid y)$: which images exist, and how often. With the second and Bayes' rule we obtain the first as well.
 :::
 

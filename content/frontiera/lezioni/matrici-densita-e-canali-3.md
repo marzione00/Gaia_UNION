@@ -77,7 +77,7 @@ $$\parte{x}{(x,\ qy,\ qz)},\qquad\parte{z}{(qx,\ qy,\ z)},\qquad\parte{c}{(\sqrt
 
 Il quarto rumore del laboratorio, la **perdita dello stato**, sostituisce il qubit con uno a caso con probabilità $p$: ogni direzione si accorcia di $1-p$. Nei libri si chiama *depolarizzazione*, e si usa quando di un guasto si sa poco.
 
-::: legge Il rumore è un legame dimenticato
+::: legge Realizzazione di un canale con un sistema esterno
 Ogni canale si ottiene così: il qubit incontra un sistema esterno, una porta li lega, e poi il sistema esterno esce di scena. Gli operatori di Kraus sono ciò che la porta fa al qubit per ogni stato finale dell'esterno.
 :::
 
@@ -89,7 +89,7 @@ $$F=\frac12+\frac{k_x+k_y+k_z}6.$$
 
 Lo scambio al $10\%$ ha $F\approx93{,}3\%$. Anche una perdita al $13{,}3\%$ ha la stessa fedeltà, e un effetto del tutto diverso su $\ket+$.
 
-::: metodo Disegnare un rumore
+::: metodo Rappresentazione geometrica di un canale
 1. Applica il canale al centro, $\tfrac12I$: l'immagine è il centro dell'ellissoide.
 2. Applicalo a $\ket0$, $\ket+$ e allo stato lungo $y$: danno la lunghezza dei tre semiassi.
 3. Se il rumore agisce $n$ volte, i fattori si elevano a $n$.

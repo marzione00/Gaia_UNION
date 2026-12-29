@@ -102,7 +102,7 @@ When the amplitudes are complex the sign becomes a **phase**: a number of modulu
 
 ## The proof {#dimostrazione}
 
-::: legge No coin can imitate H
+::: legge Limit of random procedures
 A random procedure that acts on the values $0$ and $1$, and that starting from $0$ gives half and half, applied twice leaves the result $0$ with probability at most $\tfrac34$.
 :::
 

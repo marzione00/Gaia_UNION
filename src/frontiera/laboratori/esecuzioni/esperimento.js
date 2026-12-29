@@ -5,7 +5,7 @@ import { esperimento } from '../../quantistica.js';
 import { PER_POTENZE, pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Esecuzioni: un esperimento con i suoi guasti';
+export const titolo = 'Gioco CHSH su una macchina con guasti';
 export const predefiniti = { angoli: [0, 90, 45, -45], intatte: 0.95, lettura: 0.02, colpi: 200, seme: 10 };
 
 export function apri(q) {

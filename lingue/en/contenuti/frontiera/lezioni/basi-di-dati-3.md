@@ -64,7 +64,7 @@ $$\parte{r}{[12,20,30]}\;\to\;\parte{v}{20\le28<30}\;\to\;\parte{v}{[20,25,\math
 [l] $\to$ : the links between leaves: for "from $12$ to $28$" we go down once and then go on in a row
 :::
 
-::: legge The height
+::: legge Height of the tree
 If every internal node has at least $b$ children, a tree with $h$ levels and $N$ keys satisfies about $h\le1+\log_b\!\big(\tfrac N2\big)$. With $b=200$, four levels are enough for over a billion keys.
 :::
 
@@ -88,7 +88,7 @@ In 1970 Rudolf Bayer and Edward McCreight were working at the Boeing research la
 
 **The leaves stay at the same depth.** At the beginning there is one node only. An insertion adds a key to an existing leaf, or divides a node into two **side by side**, at the same level. The only way of adding a level is dividing the root, and in that case every leaf goes down by one. If the depths were equal before, they are equal after. $\square$
 
-**The height.** The root has at least $2$ children, every other internal node at least $b$. At level $h$, that of the leaves, the nodes are at least $2b^{h-2}$, and every leaf has at least $b$ keys if $b\approx\tfrac m2$. Hence $N\ge2b^{h-1}$, from which $h\le1+\log_b\tfrac N2$. $\square$
+**Height of the tree.** The root has at least $2$ children, every other internal node at least $b$. At level $h$, that of the leaves, the nodes are at least $2b^{h-2}$, and every leaf has at least $b$ keys if $b\approx\tfrac m2$. Hence $N\ge2b^{h-1}$, from which $h\le1+\log_b\tfrac N2$. $\square$
 
 **The join with a dictionary is correct.** Two rows are joined if they have the same value $v$ in the common column. The row of the small table is in the dictionary under $v$, and when we reach the row of the large one with the same $v$ we find it. Every pair appears once, when its second half is run through. The method requires an **equality**: for a condition such as $a<b$ the dictionary is useless. $\square$
 

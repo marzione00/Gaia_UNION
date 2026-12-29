@@ -53,7 +53,7 @@ A long, weak push is more selective: the central hump shrinks, and qubits with a
 
 **Without pushes.** Energy is a quantity like the others, with its matrix, which by tradition is called $H$, from Hamilton. Beware: it is the same letter as the Hadamard gate, and the context tells them apart. Its eigenvectors are the **levels**, its eigenvalues the energies $E_0$ and $E_1$.
 
-::: legge Energy commands time
+::: legge Evolution of states of definite energy
 A state of definite energy $E$ acquires only a phase: after a time $t$ it is multiplied by $e^{-iEt/\hbar}$. By linearity
 
 $$\alpha\ket0+\beta\ket1\ \longrightarrow\ \alpha\,e^{-iE_0t/\hbar}\ket0+\beta\,e^{-iE_1t/\hbar}\ket1.$$
@@ -79,7 +79,7 @@ $$P_1(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\ \sin^2\!\Bigl(\pi\sqrt{\Omega^2+\De
 [x] $t=\tfrac1{2\Omega}$ : the push that produces the gate $X$
 :::
 
-::: metodo Building a gate
+::: metodo Implementation of a gate
 1. Measure the frequency of the qubit and tune the wave, so that $\Delta=0$.
 2. Choose the strength $\Omega$. A push of length $t$ rotates the state by an angle $360°\cdot\Omega t$ on the sphere.
 3. For an $X$ $180°$ are needed: $t=\tfrac1{2\Omega}$. For an even superposition $90°$: $t=\tfrac1{4\Omega}$.

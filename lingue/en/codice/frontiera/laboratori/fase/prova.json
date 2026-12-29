@@ -1,5 +1,4 @@
 {
- "Fase: un angolo diventa una probabilità": "Phase: an angle becomes a probability",
  "fase della porta, in giri": "phase of the gate, in turns",
  "volte che si ripete la porta": "times the gate is repeated",
  "gira prima di un quarto indietro": "first turn back by a quarter",
@@ -13,5 +12,6 @@
  "La stessa probabilità viene da due fasi diverse, una per ogni verso di rotazione.": "The same probability comes from two different phases, one for each direction of rotation.",
  "Con {0} porte una piccola differenza di fase si vede {1} volte meglio, ma le fasi compatibili si moltiplicano.": "With {0} gates a small difference of phase is seen {1} times better, but the compatible phases multiply.",
  "tacca destra": null,
- "spezzata uno": null
+ "spezzata uno": null,
+ "Prova di Hadamard: dalla fase alla probabilità": "Hadamard test: from phase to probability"
 }

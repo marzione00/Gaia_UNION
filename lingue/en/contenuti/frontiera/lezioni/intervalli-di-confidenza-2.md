@@ -49,7 +49,7 @@ The nets that miss are almost always narrow: samples with data close together, w
 
 ## The formalism {#formalismo}
 
-::: definizione Student's law
+::: definizione Student's t distribution
 If $X_1,\dots,X_n$ are normal, the quantity $T=\dfrac{\bar X-\mu}{s/\sqrt n}$ has a law that depends only on $n$. It is called **Student's law** with $n-1$ **degrees of freedom**. It is symmetric, has heavier tails than the bell and merges with it as $n$ grows.
 :::
 
@@ -78,7 +78,7 @@ $$P\Big(|\parte{s}{T}|>\parte{z}{1.96}\Big)\approx\parte{o}{0.145}\qquad P\Big(|
 
 With the same data two more questions are answered.
 
-::: definizione Standard deviation and next datum
+::: definizione Intervals for the standard deviation and for prediction
 For normal data $\dfrac{(n-1)s^2}{\sigma^2}$ follows the **chi-square** law with $n-1$ degrees of freedom: isolating $\sigma$ we have an interval for the standard deviation. A new observation falls with probability $95\%$ in $\bar x\pm t_{n-1}\,s\sqrt{1+\tfrac1n}$, the **prediction interval**.
 :::
 

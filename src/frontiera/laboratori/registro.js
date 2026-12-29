@@ -1,4 +1,4 @@
-/** Laboratorio «Registro» (3.17.0): che cosa fanno le porte a più qubit. Le configurazioni che si scambiano di posto, il
+/** Laboratorio «Porte a più qubit» (3.17.0): che cosa fanno le porte a più qubit. Le configurazioni che si scambiano di posto, il
  * controllo che cambia al posto del bersaglio, uno scarto da disfare, tutti i valori di una funzione in uno stato. */
 import { quadro } from './quadro.js';
 import * as rinculo from './registro/rinculo.js';

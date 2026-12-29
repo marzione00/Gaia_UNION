@@ -1,5 +1,4 @@
 {
- "Officina: parole di H e T": "Workshop: words of H and T",
  "angolo della porta voluta": "angle of the wanted gate",
  "lettere T, al massimo": "letters T, at most",
  "porte diverse a disposizione": "different gates available",
@@ -18,5 +17,6 @@
  "punta-q due": null,
  "tacca sinistra": null,
  "spezzata uno": null,
- "dato due": null
+ "dato due": null,
+ "Approssimazione di una porta con H, S e T": "Approximation of a gate with H, S and T"
 }

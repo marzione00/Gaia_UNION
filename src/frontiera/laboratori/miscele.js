@@ -1,4 +1,4 @@
-/** Laboratorio «Miscele» (3.19.0): stati di cui si sa una parte sola. Una ricetta e il suo punto, metà di una coppia, un rumore che
+/** Laboratorio «Matrici densità» (3.19.0): stati di cui si sa una parte sola. Una ricetta e il suo punto, metà di una coppia, un rumore che
  * deforma la palla, quanto dura un qubit. */
 import * as meta from './miscele/meta.js';
 import * as palla from './miscele/palla.js';

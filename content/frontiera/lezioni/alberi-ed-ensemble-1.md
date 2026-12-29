@@ -62,7 +62,7 @@ Ogni nodo interno chiede «$x_j\le s$?». Una domanda così taglia lo spazio con
 
 **Quanto è grande.** Con $d$ domande in fila le foglie sono al massimo $2^d$. Per isolare $M$ oggetti ne servono almeno $\log_2M$: venti domande bastano per $2^{20}=1\,048\,576$. Un albero su dati veri è di solito sbilanciato, con rami lunghi dove le classi si mescolano.
 
-::: legge Conta l'ordine dei valori
+::: legge Invarianza per trasformazioni crescenti
 Se si sostituisce una misura $x_j$ con $g(x_j)$, dove $g$ è crescente, l'albero che si ottiene divide i dati nello stesso modo. Centimetri o pollici, valori o logaritmi danno lo stesso albero.
 :::
 

@@ -64,13 +64,13 @@ Si leggono «non», «e», «o», «o l'uno o l'altro», «se… allora», «se 
 Una formula vera in ogni riga è una **tautologia**, una falsa in ogni riga è una **contraddizione**. Due formule con la stessa colonna sono **equivalenti**, e si scrive $\varphi\equiv\psi$: in qualunque frase l'una può prendere il posto dell'altra.
 :::
 
-::: legge Le equivalenze che servono
+::: legge Equivalenze notevoli
 $\lnot(p\land q)\equiv\lnot p\lor\lnot q$ e $\lnot(p\lor q)\equiv\lnot p\land\lnot q$ (leggi di De Morgan). $p\to q\equiv\lnot p\lor q$ e $\lnot(p\to q)\equiv p\land\lnot q$. $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$, e lo stesso scambiando $\land$ con $\lor$.
 :::
 
 Una frase come «$x$ è pari» diventa vera o falsa quando si dice chi è $x$. Si chiama **predicato**, e si scrive $P(x)$. Il quantificatore $\forall x\,P(x)$ afferma $P$ di ogni elemento, $\exists x\,P(x)$ di almeno uno.
 
-::: legge Negare un quantificatore
+::: legge Negazione dei quantificatori
 $\lnot\,\forall x\,P(x)\equiv\exists x\,\lnot P(x)$ e $\lnot\,\exists x\,P(x)\equiv\forall x\,\lnot P(x)$. Con più quantificatori la negazione li attraversa uno alla volta, scambiandoli.
 :::
 

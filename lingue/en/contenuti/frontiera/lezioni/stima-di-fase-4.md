@@ -59,7 +59,7 @@ $$\ket{0\cdots0}\ket\psi\;\to\;\sum_ka_k\ket{\widetilde\varphi_k}\ket{u_k},$$
 
 where $\ket{\widetilde\varphi_k}$ is the register concentrated around $2^t\varphi_k$.
 
-::: legge The reading chooses a level
+::: legge Projection onto a level
 If the phases are far enough apart not to be confused, the reading falls in the group of $\varphi_k$ with probability $|a_k|^2$, and the target is left in $\ket{u_k}$.
 :::
 

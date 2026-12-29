@@ -51,7 +51,7 @@ Dopo $H$ la tabella è $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\1&0\end{pmatrix}$, un
 
 Contiamo gli stati da zero. Se il primo sistema ha $m$ stati e il secondo $n$, la casella $(i,j)$ della tabella occupa nella lista il posto $k=i\cdot n+j$. Al contrario, $i$ e $j$ sono il quoziente e il resto della divisione di $k$ per $n$.
 
-::: legge Agire sulla tabella
+::: legge Azione sulla tabella dei coefficienti
 Sia $C$ la tabella $m\times n$ della lista $\vect{c}$. La tabella di $(A\otimes B)\vect{c}$ è $A\,C\,B^{\mathsf T}$.
 :::
 

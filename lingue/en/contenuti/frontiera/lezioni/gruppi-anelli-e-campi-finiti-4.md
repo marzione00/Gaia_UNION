@@ -59,7 +59,7 @@ The data $(a_0,\dots,a_{k-1})$ are the coefficients of $f(x)=a_0+a_1x+\dots+a_{k
 
 The **distance** between two words is the number of places in which they differ, as in the Hamming code, and a code of minimum distance $d$ repairs $\lfloor(d-1)/2\rfloor$ errors.
 
-::: legge What a polynomial repairs
+::: legge Minimum distance and correction
 The code has minimum distance $d=n-k+1$, the largest possible for those values of $n$ and $k$. It rebuilds up to $n-k$ **erased** symbols, that is lost in known places, or corrects up to $\left\lfloor\tfrac{n-k}2\right\rfloor$ **wrong** symbols in unknown places.
 :::
 

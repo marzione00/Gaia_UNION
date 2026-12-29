@@ -78,7 +78,7 @@ $$v\leftarrow\parte{b}{\beta}\,v+g,\qquad w\leftarrow w-\parte{h}{\eta}\,v$$
 = $$w\leftarrow w-\eta\,\frac{\hat m}{\sqrt{\hat q}+\varepsilon},\qquad \hat m=\frac{m}{1-\beta_1^t},\quad \hat q=\frac{q}{1-\beta_2^t}.$$
 Così ogni peso si muove di circa $\eta$ a ogni passo, che i suoi gradienti siano enormi o minuscoli. I valori abituali sono $\beta_1=0{,}9$, $\beta_2=0{,}999$ ed $\varepsilon=10^{-8}$; le due divisioni finali correggono la partenza da zero.
 @ In this way every weight moves by about $\eta$ at every step, whether its gradients are huge or tiny. The usual values are $\beta_1=0.9$, $\beta_2=0.999$ and $\varepsilon=10^{-8}$; the two final divisions correct for starting from zero.
-::: legge Valli quadratiche ¦ Quadratic valleys
+::: legge Convergenza su funzioni quadratiche ¦ Convergence on quadratic functions
 Sia $f$ quadratica con curvature fra $\lambda$ e $\kappa\lambda$. Con il passo semplice migliore la distanza dal minimo si moltiplica a ogni passo per $\tfrac{\kappa-1}{\kappa+1}$. Con l'inerzia migliore il fattore diventa, alla lunga, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
 @ Let $f$ be quadratic with curvatures between $\lambda$ and $\kappa\lambda$. With the best plain step the distance from the minimum is multiplied at every step by $\tfrac{\kappa-1}{\kappa+1}$. With the best momentum the factor becomes, in the long run, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
 :::

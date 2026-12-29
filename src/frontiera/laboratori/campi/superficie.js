@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { fraEstremi, freccia } from '../comune.js';
 import { Spazio } from '../spazio.js';
 
-export const titolo = 'Un foglio piegato nello spazio';
+export const titolo = 'Superfici parametriche: area e vettore normale';
 /** `maglie` dice in quante parti si divide il foglio; `scatola` la parte di spazio che si vede, e
  * `quote` l'altezza quando è diversa. */
 export const predefiniti = {

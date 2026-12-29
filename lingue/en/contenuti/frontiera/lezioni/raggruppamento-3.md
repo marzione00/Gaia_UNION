@@ -71,7 +71,7 @@ Cutting the tree at a height $h$ we obtain the groups. The number of groups is c
 
 **The dense zones.** We fix a radius $\varepsilon$ and a number $m$. A point is **internal** if within $\varepsilon$ there are at least $m$ points, itself included. Two internal points at distance at most $\varepsilon$ are in the same group, and so on from neighbour to neighbour. Whoever is near an internal point without being one lies on the **edge**. All the others are **noise**.
 
-::: legge Two views of the same thing
+::: legge Single linkage and connected parts
 The groups of single linkage cut at height $\varepsilon$ are the connected parts of the graph that joins the points at distance at most $\varepsilon$. The density method with $m=2$ gives the same groups, with the lonely points called noise.
 :::
 

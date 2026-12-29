@@ -6,7 +6,7 @@ import { PER_POTENZE, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 
-export const titolo = 'Neuroni: scendere una valle stretta';
+export const titolo = 'Algoritmi di discesa: passo semplice, inerzia, Adam';
 export const predefiniti = {
     moto: 'semplice',
     passo: 0.02,

@@ -51,7 +51,7 @@ Con cinque armoniche la triangolare è già quasi perfetta, la quadra ondeggia a
 
 ## Il formalismo {#formalismo}
 
-::: legge Le armoniche sono perpendicolari
+::: legge Ortogonalità delle armoniche
 Per $m,n$ interi positivi, su un periodo:
 
 $$\int_{-\pi}^\pi\sin mx\,\sin nx\,dx=\int_{-\pi}^\pi\cos mx\,\cos nx\,dx=\begin{cases}\pi&m=n\\0&m\neq n\end{cases}\qquad\int_{-\pi}^\pi\sin mx\,\cos nx\,dx=0.$$

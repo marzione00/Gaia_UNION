@@ -4,7 +4,7 @@ import { flussoMassimo } from '../../algoritmi.js';
 import { leggiGrafo } from '../../discreta.js';
 import { disegno } from '../grafi/disegno.js';
 
-export const titolo = 'Quanto passa in una rete';
+export const titolo = 'Flusso massimo e taglio minimo';
 export const predefiniti = {
     nodi: { S: [0, 50], A: [35, 5], B: [35, 95], C: [68, 5], D: [68, 95], T: [100, 50] },
     archi: [

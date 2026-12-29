@@ -48,15 +48,15 @@ Le oscillazioni spariscono esattamente quando $\gamma$ raggiunge $\omega$. Con p
 
 ## Il formalismo {#formalismo}
 
-::: legge Variabili separabili
+::: legge Equazioni a variabili separabili
 Se $y'=g(x)\,h(y)$, dove $h(y)\neq0$ si scrive $\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx+C$ e si ricava $y$. Gli zeri di $h$ danno le soluzioni costanti, da elencare a parte.
 :::
 
-::: legge Lineare del primo ordine
+::: legge Equazione lineare del primo ordine
 Per $y'+p(x)\,y=q(x)$ si prende $P(x)=\int p$ e si moltiplica tutto per $e^{P}$. Il primo membro diventa $\big(e^{P}y\big)'$, e quindi $\displaystyle y=e^{-P(x)}\left(\int e^{P(x)}q(x)\,dx+C\right)$.
 :::
 
-::: legge Secondo ordine a coefficienti costanti
+::: legge Equazione del secondo ordine a coefficienti costanti
 Per $y''+by'+cy=0$ si prova $y=e^{rx}$ e si trova l'**equazione caratteristica** $r^2+br+c=0$. Con radici $r_1,r_2$:
 :::
 

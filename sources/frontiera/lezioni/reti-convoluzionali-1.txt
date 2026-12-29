@@ -74,12 +74,12 @@ Con $k$ dispari, $p=\tfrac{k-1}2$ e $s=1$ la mappa ha le stesse misure dell'imma
 @ With $k$ odd, $p=\tfrac{k-1}2$ and $s=1$ the map has the same size as the image.
 **Più canali.** Un'immagine a colori ha tre fogli sovrapposti: rosso, verde, blu. Un filtro allora ha $3$ strati di pesi, uno per foglio, e somma su tutti: $k\cdot k\cdot3$ pesi e una mappa sola. Uno strato della rete usa molti filtri insieme e produce altrettante mappe, che diventano i canali dello strato seguente.
 @ **More channels.** A colour image has three sheets on top of each other: red, green, blue. A filter then has $3$ layers of weights, one per sheet, and sums over all of them: $k\cdot k\cdot3$ weights and a single map. One layer of the network uses many filters together and produces as many maps, which become the channels of the next layer.
-::: legge Sposta e filtra, filtra e sposta ¦ Shift and filter, filter and shift
+::: legge Equivarianza per traslazioni ¦ Translation equivariance
 Lontano dai margini, se l'immagine si sposta di qualche quadretto la mappa si sposta degli stessi quadretti e i suoi valori restano uguali.
 @ Away from the margins, if the image shifts by some squares the map shifts by the same squares and its values stay the same.
 :::
-Questa proprietà si chiama **equivarianza** per spostamenti: ciò che un filtro impara a riconoscere in un angolo, lo riconosce ovunque.
-@ This property is called **equivariance** under shifts: what a filter learns to recognise in one corner, it recognises everywhere.
+Questa proprietà si chiama **equivarianza** per traslazioni: ciò che un filtro impara a riconoscere in un angolo, lo riconosce ovunque.
+@ This property is called **equivariance** under translations: what a filter learns to recognise in one corner, it recognises everywhere.
 **Filtri famosi.** Nove pesi uguali a $\tfrac19$ fanno la media dei vicini e sfumano l'immagine. Il filtro con $8$ al centro e $-1$ attorno risponde a ogni variazione, in qualunque direzione. Quello dell'esperimento prende il nome di Irwin Sobel. In tutti e due i cercatori di bordi la somma dei pesi è zero: su un tono uniforme tacciono.
 @ **Famous filters.** Nine weights equal to $\tfrac19$ average the neighbours and blur the image. The filter with $8$ in the centre and $-1$ around it responds to every change, in any direction. The one in the experiment is named after Irwin Sobel. In both edge finders the sum of the weights is zero: on a uniform tone they are silent.
 ::: approfondimento Perché si chiama convoluzione ¦ Why it is called convolution

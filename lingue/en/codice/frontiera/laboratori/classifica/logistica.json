@@ -1,5 +1,4 @@
 {
- "Classificazione: una probabilità che sale": "Classification: a probability that rises",
  "larghezza del petalo (cm)": "petal width (cm)",
  "dove vale metà": "where it is one half",
  "Trova la curva migliore": "Find the best curve",
@@ -14,5 +13,6 @@
  "!ripidezza": "steepness",
  "!due": null,
  "!uno": null,
- "!coefficienti": "coefficients"
+ "!coefficienti": "coefficients",
+ "Regressione logistica in una variabile": "Logistic regression in one variable"
 }

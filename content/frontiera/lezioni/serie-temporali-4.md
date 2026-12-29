@@ -55,7 +55,7 @@ $$\frac1n\Big(1+2\sum_{h\ge1}\rho_h\,\rho'_h\Big),\qquad n_{\text{eff}}=n\,\frac
 
 dove la seconda formula riguarda due autoregressioni. Se una delle due è puro rumore, il prodotto è zero e la formula solita va bene: per creare correlazioni di fantasia servono **due** memorie.
 
-::: legge Le variazioni
+::: legge Correlazione delle variazioni
 Siano $x_t$ e $y_t$ due passeggiate indipendenti. La correlazione fra $\Delta x_t=x_t-x_{t-1}$ e $\Delta y_t=y_t-y_{t-1}$ tende a zero al crescere di $n$. Quella fra $x_t$ e $y_t$ è priva di limite: resta sparsa fra $-1$ e $1$, per quanto lunga sia la serie.
 :::
 
@@ -101,7 +101,7 @@ $x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei v
 
 **I valori.** Scarti $-4,-2,1,5$ e $-6{,}5;\,-1{,}5;\ 2{,}5;\ 5{,}5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0{,}97$.
 
-**Le variazioni.** $2,3,4$ e $5,4,3$: $r=-1$.
+**Correlazione delle variazioni.** $2,3,4$ e $5,4,3$: $r=-1$.
 
 **La lettura.** Quando $x$ accelera $z$ rallenta. Le due correlazioni rispondono a domande diverse, ed entrambe sono giuste.
 :::
@@ -210,7 +210,7 @@ $w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ r
 ---
 **La combinazione.** $y_t-2x_t=v_t-2u_t$: la passeggiata è sparita e resta rumore stazionario. È la corda.
 ---
-**Le variazioni.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ e $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ condividono soltanto $\varepsilon_t$: se i rumori sono grandi rispetto a $\varepsilon$ la correlazione è piccola, benché le due serie restino vicine per sempre. Granger chiamò queste serie **cointegrate**.
+**Correlazione delle variazioni.** $\Delta x_t=\varepsilon_t+u_t-u_{t-1}$ e $\Delta y_t=2\varepsilon_t+v_t-v_{t-1}$ condividono soltanto $\varepsilon_t$: se i rumori sono grandi rispetto a $\varepsilon$ la correlazione è piccola, benché le due serie restino vicine per sempre. Granger chiamò queste serie **cointegrate**.
 :::
 
 ## Hai capito? {#domande}

@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 import { campoParola, elencoRegole } from './disegno.js';
 
-export const titolo = 'Ogni tratto, una volta sola';
+export const titolo = 'Algoritmo di Cocke, Younger e Kasami';
 export const predefiniti = {
     regole: ['S -> A B | A C | S S', 'C -> S B', 'A -> (', 'B -> )'],
     parola: '(())()',

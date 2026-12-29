@@ -58,7 +58,7 @@ Sia $p$ primo. I polinomi a coefficienti in $\mathbb Z_p$ si sommano, si moltipl
 Un polinomio di grado $k\ge1$ è **irriducibile** su $\mathbb Z_p$ se è impossibile scriverlo come prodotto di due polinomi di grado minore di $k$, con coefficienti in $\mathbb Z_p$.
 @ A polynomial of degree $k\ge1$ is **irreducible** over $\mathbb Z_p$ if it is impossible to write it as a product of two polynomials of degree less than $k$, with coefficients in $\mathbb Z_p$.
 :::
-::: legge Il campo con $p^k$ elementi ¦ The field with $p^k$ elements
+::: legge Campo con $p^k$ elementi ¦ Field with $p^k$ elements
 Sia $f$ irriducibile di grado $k$ su $\mathbb Z_p$. I polinomi di grado minore di $k$, con somma e prodotto calcolati modulo $f$, formano un campo con $p^k$ elementi, che si indica $\mathbb F_{p^k}$. Per ogni potenza di primo un campo così esiste, ed è uno solo a meno dei nomi. Il suo gruppo moltiplicativo è ciclico.
 @ Let $f$ be irreducible of degree $k$ over $\mathbb Z_p$. The polynomials of degree less than $k$, with sum and product calculated modulo $f$, form a field with $p^k$ elements, denoted $\mathbb F_{p^k}$. For every prime power such a field exists, and there is only one up to names. Its multiplicative group is cyclic.
 :::

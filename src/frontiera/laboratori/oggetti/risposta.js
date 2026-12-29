@@ -4,7 +4,7 @@ import { chiamate } from '../../software.js';
 import { casella, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Chi risponde alla chiamata';
+export const titolo = 'Selezione del metodo ed ereditarietà';
 export const predefiniti = {
     classi: [
         { nome: 'Figura', padre: null, metodi: { descrivi: ['area'], area: [] } },

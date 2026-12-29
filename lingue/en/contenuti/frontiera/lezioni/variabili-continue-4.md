@@ -49,7 +49,7 @@ The intervals shorter than the mean are $63\%$, those beyond twenty minutes only
 
 ## The formalism {#formalismo}
 
-::: legge Wait of someone arriving at random
+::: legge Mean wait and the inspection paradox
 If the intervals $T$ between two passages are independent with mean $E(T)$, the mean wait of someone arriving at a random instant is $\dfrac{E(T^2)}{2E(T)}=\dfrac{E(T)}2+\dfrac{\operatorname{Var}(T)}{2E(T)}$.
 :::
 

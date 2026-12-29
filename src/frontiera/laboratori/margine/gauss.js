@@ -6,7 +6,7 @@ import { pulsante } from '../comune.js';
 import { Piano } from '../piano.js';
 import { aggiungiOTogli, banda, pallino } from '../punti.js';
 
-export const titolo = 'Kernel: prevedere con un’incertezza';
+export const titolo = 'Processi gaussiani: previsione e incertezza';
 export const predefiniti = {
     punti: [
         [1, -0.6],

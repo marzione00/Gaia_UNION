@@ -85,7 +85,7 @@ The screen is much further away than the figure can show: $L$ is almost a millio
 
 With the laboratory's numbers $s=\tfrac{50\ \text{pm}\cdot0.24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, less than the thickness of a hair. A longer wave or two closer slits widen the pattern.
 
-::: legge If the path is written down
+::: legge Path information and interference
 If anything, inside or outside the apparatus, keeps a complete trace of which slit was crossed, the stripes disappear and the probability goes back to being $P_1(x)+P_2(x)$. An incomplete trace makes them fade in proportion.
 :::
 

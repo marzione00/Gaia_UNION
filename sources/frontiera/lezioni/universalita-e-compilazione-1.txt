@@ -64,7 +64,7 @@ Una distanza piccola garantisce risultati quasi uguali: la probabilità di qualu
 Un insieme di porte è **universale** se, per ogni porta $U$ e ogni $\varepsilon>0$, un circuito fatto con quelle porte ha distanza da $U$ minore di $\varepsilon$.
 @ A set of gates is **universal** if, for every gate $U$ and every $\varepsilon>0$, a circuit made with those gates has distance from $U$ smaller than $\varepsilon$.
 :::
-::: legge Due lettere per un qubit, tre per tutti ¦ Two letters for one qubit, three for all
+::: legge Universalità di $H$, $T$ e CNOT ¦ Universality of $H$, $T$ and CNOT
 $\{H,T\}$ è universale per le porte a un qubit. $\{H,T,\mathrm{CNOT}\}$ è universale per le porte su qualunque numero di qubit.
 @ $\{H,T\}$ is universal for one-qubit gates. $\{H,T,\mathrm{CNOT}\}$ is universal for gates on any number of qubits.
 :::

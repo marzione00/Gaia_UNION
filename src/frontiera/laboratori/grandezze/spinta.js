@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Grandezze: spingere un qubit al ritmo giusto';
+export const titolo = 'Oscillazioni di Rabi e risonanza';
 export const predefiniti = { spinta: 1, scarto: 0, tempo: 0.5 };
 const DURA = 3;
 

@@ -1,5 +1,4 @@
 {
- "Pochi registri per molti nomi": "Few registers for many names",
  "Registri": "Registers",
  "Passi della colorazione": "Steps of the colouring",
  "Righe da sistemare": "Lines to arrange",
@@ -22,5 +21,6 @@
  "registro": "register",
  "registri": "registers",
  "!nomi": "names",
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Assegnazione dei registri: colorazione del grafo": "Register assignment: colouring of the graph"
 }

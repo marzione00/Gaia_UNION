@@ -4,7 +4,7 @@ import { avanza, esplora, finito, inizioDi, leggiFili, pronto } from '../../soft
 import { codice } from '../codice.js';
 import { el, pulsante } from '../comune.js';
 
-export const titolo = 'Chi va avanti adesso?';
+export const titolo = 'Alternanze di fili: esiti possibili';
 export const predefiniti = {
     comuni: { x: 0 },
     fili: [

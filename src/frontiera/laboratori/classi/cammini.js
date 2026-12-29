@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { el, pulsante, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Cammini che si sommano, cammini che si annullano';
+export const titolo = 'Somma sui cammini: probabilità e ampiezze';
 export const predefiniti = { tipo: 'qubit', mosse: ['H', 'H'] };
 const MOSSE = { moneta: ['lancia', 'gira'], qubit: ['H', 'X', 'Z'] },
     /** Le mosse della moneta hanno un nome da leggere, quelle del qubit restano lettere. */

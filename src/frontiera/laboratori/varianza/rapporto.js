@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, scriviP, sottoLaCurva } from '../punti.js';
 
-export const titolo = 'Varianza: la legge del rapporto F';
+export const titolo = 'Legge F: soglia e valore p';
 export const predefiniti = { gruppi: 3, dati: 5, F: 4.2 };
 
 export function apri(q) {

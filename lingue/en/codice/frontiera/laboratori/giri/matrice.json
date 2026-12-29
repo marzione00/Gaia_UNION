@@ -1,5 +1,4 @@
 {
- "Giri: un asse, un angolo, una matrice": "Turns: an axis, an angle, a matrix",
  "asse: angolo dal polo nord": "axis: angle from the north pole",
  "asse: angolo attorno alla verticale": "axis: angle about the vertical",
  "quanto si gira": "how far to turn",
@@ -20,5 +19,6 @@
  "freccia-q totale": null,
  "tacca sinistra nome-uno": null,
  "tacca sinistra": null,
- "tacca sinistra nome-due": null
+ "tacca sinistra nome-due": null,
+ "Rotazione: asse, angolo, matrice": "Rotation: axis, angle, matrix"
 }

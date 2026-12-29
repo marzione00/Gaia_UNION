@@ -51,7 +51,7 @@ With zero true hypotheses the simple threshold goes on declaring five discoverie
 
 With $m$ independent tests without any effect, the probability of at least one false alarm is $1-(1-\alpha)^m$: $64\%$ with $m=20$, $99.4\%$ with $m=100$.
 
-::: definizione Two guarantees
+::: definizione Family-wise error and false discovery rate
 **Family-wise error**: the probability of even a single false alarm among the $m$ tests. **False discovery rate**: the expected value of the ratio between false alarms and declared hypotheses.
 :::
 

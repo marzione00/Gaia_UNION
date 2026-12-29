@@ -1,5 +1,4 @@
 {
- "Miscele: quanto dura un qubit": "Mixtures: how long a qubit lasts",
  "tempo trascorso": "time elapsed",
  "tempo dell’energia, T₁": "time of the energy, T₁",
  "quanto le frequenze sono sparse": "how spread the frequencies are",
@@ -23,5 +22,6 @@
  "tacca sinistra": null,
  "spezzata due": null,
  "limite-q vera": null,
- "spezzata tre": null
+ "spezzata tre": null,
+ "Rilassamento, decoerenza, eco di spin": "Relaxation, decoherence, spin echo"
 }

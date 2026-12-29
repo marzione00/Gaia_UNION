@@ -7,7 +7,7 @@ import { aDieci, quanto } from '../periodo/misure.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Macchine: il conto degli errori';
+export const titolo = 'Bilancio degli errori di un circuito';
 export const predefiniti = { qubit: 98, strati: 15, uno: 2.5e-5, due: 7.9e-4, lettura: 4.8e-4 };
 /** Le quote pubblicate, a disposizione delle lezioni. */
 export { MACCHINE };

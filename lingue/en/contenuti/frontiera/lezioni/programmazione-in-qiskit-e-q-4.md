@@ -64,7 +64,7 @@ $$\parte{s}{S}=E(0°,45°)+E(0°,-45°)+E(90°,45°)-E(90°,-45°)$$
 [s] $S\pm2\sigma$ : the verdict is clear if the whole bar lies above $2$
 :::
 
-::: legge The sum of a machine with faults
+::: legge Expected value in the presence of faults
 If a share $w$ of the pairs is intact, the others answer at random and every reading errs with probability $r$, then
 
 $$E(a,b)=w\,(1-2r)^2\cos(a-b)\,,\qquad S=2\sqrt2\;w\,(1-2r)^2 .$$

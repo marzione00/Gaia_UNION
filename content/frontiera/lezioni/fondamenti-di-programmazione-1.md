@@ -69,7 +69,7 @@ Seguire un programma con la matita vuol dire riempire questa tabella: una colonn
 
 **Il ciclo su un elenco.** `for x in dati` fa un giro per ogni elemento, e a ogni giro scrive l'elemento accanto a `x`. `range(n)` è l'elenco $0,1,\dots,n-1$: comincia da zero e si ferma **prima** di $n$, quindi fa $n$ giri.
 
-::: legge Tre ingredienti bastano
+::: legge Teorema della programmazione strutturata
 Ogni procedura descritta con salti da una riga a un'altra, comunque intricati, si può riscrivere con sequenza, scelta e ciclo `while`, aggiungendo al più qualche nome in più.
 :::
 

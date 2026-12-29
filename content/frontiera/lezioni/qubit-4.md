@@ -82,7 +82,7 @@ Una quarta applicazione, la distribuzione di chiavi segrete, sfrutta il fatto ch
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge La precisione sulla fase
+::: legge Incertezza sulla fase
 Se $\varphi$ si ricava dalla frequenza del risultato $0$ su $N$ prove indipendenti, l'errore tipico è $\Delta\varphi=\tfrac{1}{\sqrt N}$ radianti, qualunque sia $\varphi$ diverso da un multiplo di $\pi$, purché $N$ sia grande.
 :::
 

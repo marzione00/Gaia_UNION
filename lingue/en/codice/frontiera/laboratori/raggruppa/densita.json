@@ -1,5 +1,4 @@
 {
- "Raggruppamento: seguire le zone fitte": "Clustering: following the dense zones",
  "raggio del vicinato": "radius of the neighbourhood",
  "vicini necessari, sé compreso": "neighbours needed, itself included",
  "Mostra i gruppi trovati con i centri": "Show the groups found with the centres",
@@ -10,5 +9,6 @@
  "Il raggio è troppo piccolo: nessun punto ha abbastanza vicini, e tutti restano fuori.": "The radius is too small: no point has enough neighbours, and all are left out.",
  "Un gruppo solo: con questo raggio le zone fitte si toccano. Restano fuori {0} punti.": "A single group: with this radius the dense zones touch. {0} points are left out.",
  "{0} zone fitte, e {1} punti lasciati fuori. Il cerchio mostra il vicinato di un punto.": "{0} dense zones, and {1} points left out. The circle shows the neighbourhood of a point.",
- "!pallido": null
+ "!pallido": null,
+ "Raggruppamento per densità": "Density-based clustering"
 }

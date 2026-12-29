@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, finestraDi } from '../punti.js';
 
-export const titolo = 'Serie: tendenza, stagione, resto';
+export const titolo = 'Scomposizione: tendenza, stagione, resto';
 export const predefiniti = {
     valori: [12, 15, 21, 18, 14, 17, 24, 20, 15, 20, 26, 22, 18, 21, 29, 24],
     periodo: 4,

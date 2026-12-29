@@ -89,7 +89,7 @@ La ragione è nella lezione precedente. Una porta conserva i prodotti interni fr
 
 **Misurare lungo $x$ con uno strumento che misura lungo $z$.** Molti dispositivi sanno distinguere soltanto $\ket{0}$ da $\ket{1}$. Il rimedio consiste nel ruotare lo stato prima della misura, in modo che l'asse desiderato finisca su $z$. La porta $H$ scambia $x$ con $z$: applicare $H$ e misurare lungo $z$ equivale a misurare lungo $x$, dove $0$ significa $\ket{+}$ e $1$ significa $\ket{-}$.
 
-::: metodo Prevedere il risultato di un circuito su un qubit
+::: metodo Calcolo del risultato di un circuito a un qubit
 1. Si scrive il punto di partenza, di solito $(0,0,1)$.
 2. Si applicano le porte nell'ordine del circuito, da sinistra a destra, aggiornando le coordinate.
 3. Si sceglie l'asse della misura e si legge la proiezione.
@@ -100,7 +100,7 @@ Una previsione si controlla con le frequenze. Ripetendo la prova $N$ volte su qu
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge La regola della proiezione
+::: legge Regola della proiezione
 Se lo stato ha punto $\vers{n}$ e si misura lungo $\vers{m}$, la probabilità del risultato «più» è $\tfrac12(1+\vers{n}\cdot\vers{m})$.
 :::
 

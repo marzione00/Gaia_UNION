@@ -55,7 +55,7 @@ Un problema di ottimo si imposta in quattro passi: scegliere la variabile; scriv
 Se $y=f(x)$ e $x$ ha un errore piccolo $\Delta x$, allora $\Delta y\approx f'(x)\,\Delta x$. In termini relativi $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. Per $y=x^n$ l'errore relativo si moltiplica per $n$.
 :::
 
-::: definizione Due metodi di ricerca
+::: definizione Metodo di Newton e discesa del gradiente
 **Metodo di Newton** per $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Discesa del gradiente** per il minimo di $f$: $x_{n+1}=x_n-\eta f'(x_n)$, con $\eta>0$ il passo.
 :::
 

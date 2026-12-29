@@ -1,5 +1,4 @@
 {
- "Grandezze: due domande in disaccordo": "Quantities: two questions that disagree",
  "θ, dal polo |0⟩": "θ, from the pole |0⟩",
  "φ, attorno all’asse": "φ, around the axis",
  "scarto di {0}": "spread of {0}",
@@ -16,5 +15,6 @@
  "Il prodotto tocca il limite: per questo stato non si può chiedere di meglio.": "The product touches the limit: for this state nothing better can be asked.",
  "Il prodotto degli scarti resta sopra il limite, come per ogni stato.": "The product of the spreads stays above the limit, as for every state.",
  "!prodotto": "product",
- "!limite": "limit"
+ "!limite": "limit",
+ "Relazione di indeterminazione per un qubit": "Uncertainty relation for a qubit"
 }

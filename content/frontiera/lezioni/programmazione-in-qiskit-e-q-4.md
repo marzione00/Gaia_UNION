@@ -64,7 +64,7 @@ $$\parte{s}{S}=E(0°,45°)+E(0°,-45°)+E(90°,45°)-E(90°,-45°)$$
 [s] $S\pm2\sigma$ : il verdetto è chiaro se tutta la barra sta sopra $2$
 :::
 
-::: legge La somma di una macchina con guasti
+::: legge Valore atteso in presenza di guasti
 Se una quota $w$ delle coppie è intatta, le altre rispondono a caso e ogni lettura sbaglia con probabilità $r$, allora
 
 $$E(a,b)=w\,(1-2r)^2\cos(a-b)\,,\qquad S=2\sqrt2\;w\,(1-2r)^2 .$$

@@ -1,5 +1,4 @@
 {
- "Due modi di crescere": "Two ways to grow",
  "Un file per ogni": "One file for each",
  "tipo (classi)": "type (classes)",
  "operazione (funzioni)": "operation (functions)",
@@ -28,5 +27,6 @@
  "!sposta": "move",
  "!salva": "save",
  "!stampa": "print",
- "!ruota": "rotate"
+ "!ruota": "rotate",
+ "Costo di un’estensione: tipi e operazioni": "Cost of an extension: types and operations"
 }

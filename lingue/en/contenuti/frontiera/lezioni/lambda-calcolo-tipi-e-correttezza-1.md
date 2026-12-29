@@ -82,7 +82,7 @@ $$0=\lambda f\,x.\,x,\qquad1=\lambda f\,x.\,f\,x,\qquad2=\lambda f\,x.\,f\,(f\,x
 
 The first argument, $f$, is the action; the second, $x$, is the starting point. Zero ignores the action and returns the starting point untouched. The successor of $n$ does what $n$ does, and then acts once more. To add, we start from the point the other number has reached.
 
-::: legge Arithmetic without numbers
+::: legge Arithmetic operations
 $$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{PLUS}=\lambda m\,n\,f\,x.\,m\,f\,(n\,f\,x),\qquad\text{TIMES}=\lambda m\,n\,f.\,m\,(n\,f).$$
 :::
 

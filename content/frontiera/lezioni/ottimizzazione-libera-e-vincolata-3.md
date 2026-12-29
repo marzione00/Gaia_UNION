@@ -76,7 +76,7 @@ La procedura è breve.
 3. Risolvere insieme al vincolo. Aggiungere i punti con $\nabla g=\mathbf0$ e gli eventuali estremi della curva.
 4. Confrontare i valori di $f$. Se l'insieme $g=0$ è chiuso e limitato, Weierstrass garantisce che il più grande è il massimo.
 
-::: legge Il prezzo di un vincolo
+::: legge Interpretazione del moltiplicatore
 Se il vincolo è $g(x,y)=c$ e $V(c)$ è il valore ottimo, allora $V'(c)=\lambda$: allentando il vincolo di un'unità il risultato migliora di circa $\lambda$.
 :::
 

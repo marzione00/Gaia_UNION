@@ -54,7 +54,7 @@ Un qubit su cento a circa $52$ millikelvin. Lo ione è a metà e metà: il fredd
 @ One qubit in a hundred at about $52$ millikelvin. The ion is half and half: cold would not help it, and it is prepared with a laser. Light has steps so high that the room is already cold.
 
 # formalismo
-::: legge Il calore e due livelli ¦ Heat and two levels
+::: legge Occupazione termica di due livelli ¦ Thermal occupation of two levels
 Un sistema a due livelli separati da $hf$, in equilibrio alla temperatura $T$, si trova in $\ket1$ con probabilità
 @ A system with two levels separated by $hf$, in equilibrium at temperature $T$, is found in $\ket1$ with probability
 = $$p=\frac1{1+e^{hf/kT}}.$$
@@ -72,7 +72,7 @@ $$p=\frac1{1+e^{\,\parte{s}{hf}/\parte{k}{kT}}}$$
 :::
 **Tre modi di dire «zero».** Il primo è **aspettare al freddo**: se $kT$ è molto minore di $hf$, dopo qualche $T_1$ il qubit è in $\ket0$ da solo. Il secondo è **misurare e correggere**: si legge il qubit e, se è uscito $1$, si applica una $X$. È più rapido, e l'errore che resta è quello della lettura. Il terzo è il **pompaggio ottico**, il metodo degli atomi. Un laser eccita soltanto chi è in $\ket1$; l'atomo ricade a caso in $\ket0$ o in $\ket1$; chi arriva in $\ket0$ non vede più il laser e ci resta.
 @ **Three ways of saying “zero”.** The first is **waiting in the cold**: if $kT$ is much smaller than $hf$, after a few $T_1$ the qubit is in $\ket0$ by itself. The second is **measuring and correcting**: the qubit is read and, if $1$ came out, an $X$ is applied. It is quicker, and the error that remains is that of the reading. The third is **optical pumping**, the method of atoms. A laser excites only what is in $\ket1$; the atom falls back at random to $\ket0$ or to $\ket1$; whatever arrives in $\ket0$ no longer sees the laser and stays there.
-::: legge Il pompaggio svuota in fretta ¦ Pumping empties quickly
+::: legge Efficienza del pompaggio ¦ Efficiency of pumping
 Se a ogni ciclo si arriva in $\ket0$ con probabilità $q$, dopo $n$ cicli in $\ket1$ resta $(1-q)^n$ della quota iniziale.
 @ If at each cycle $\ket0$ is reached with probability $q$, after $n$ cycles $(1-q)^n$ of the initial share remains in $\ket1$.
 :::

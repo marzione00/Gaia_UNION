@@ -8,7 +8,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, quote } from '../punti.js';
 
-export const titolo = 'Agenti: tenere un’asta in equilibrio';
+export const titolo = 'Gradiente della strategia: equilibrio di un’asta';
 export const predefiniti = { seme: 1, gruppo: 0, massimo: 500 };
 const allenate = new Map();
 /** L'allenamento con un certo seme, fatto una volta sola. */

@@ -52,8 +52,8 @@ Con le rette parallele $s$ scende da $2{,}1$ a $0{,}14$. Lasciandole libere rest
 @ With the parallel lines $s$ falls from $2.1$ to $0.14$. Leaving them free it stays $0.15$, and the difference between the two slopes is $0.02\pm 0.17$: no reason to complicate the model.
 
 # formalismo
-Un gruppo entra nel modello con una colonna **indicatrice**: $1$ se l'osservazione vi appartiene, $0$ altrimenti.
-@ A group enters the model with an **indicator** column: $1$ if the observation belongs to it, $0$ otherwise.
+Le grandezze da cui dipende $y$ si chiamano **variabili esplicative**. Un gruppo entra nel modello con una colonna **indicatrice**: $1$ se l'osservazione vi appartiene, $0$ altrimenti.
+@ The quantities on which $y$ depends are called **explanatory variables**. A group enters the model with an **indicator** column: $1$ if the observation belongs to it, $0$ otherwise.
 ::: lettura Due rette parallele ¦ Two parallel lines
 {{fig:parallele}}
 ---
@@ -69,7 +69,7 @@ Con $k$ gruppi servono $k-1$ indicatrici: quello senza colonna fa da riferimento
 @ With $k$ groups $k-1$ indicators are needed: the one without a column acts as reference. One more column would be the difference between the column of ones and the others, and $X^{\mathsf T}X$ would lose its inverse.
 **Interazione.** Se l'effetto di $x$ cambia da un gruppo all'altro si aggiunge la colonna prodotto $gx$. Con $y=b_0+b_1x+b_2g+b_3gx$ la pendenza è $b_1$ nel gruppo di riferimento e $b_1+b_3$ nell'altro.
 @ **Interaction.** If the effect of $x$ changes from one group to another we add the product column $gx$. With $y=b_0+b_1x+b_2g+b_3gx$ the slope is $b_1$ in the reference group and $b_1+b_3$ in the other.
-::: legge Variabile dimenticata ¦ Omitted variable
+::: legge Distorsione da variabile omessa ¦ Omitted-variable bias
 Se il modello giusto è $y=b_0+b_1x+b_2z$ e si omette $z$, la pendenza che si trova è $b_1+b_2\,d$, dove $d$ è la pendenza della retta di $z$ su $x$.
 @ If the right model is $y=b_0+b_1x+b_2z$ and $z$ is omitted, the slope found is $b_1+b_2\,d$, where $d$ is the slope of the line of $z$ on $x$.
 :::

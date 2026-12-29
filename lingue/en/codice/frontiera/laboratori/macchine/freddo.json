@@ -1,5 +1,4 @@
 {
- "Macchine: quanto freddo serve": "Machines: how much cold is needed",
  "{0} GHz": "{0} GHz",
  "{0} THz": "{0} THz",
  "frequenza del salto": "frequency of the jump",
@@ -20,5 +19,6 @@
  "tacca sinistra": null,
  "spezzata uno": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Occupazione termica di un qubit": "Thermal occupation of a qubit"
 }

@@ -1,5 +1,4 @@
 {
- "Una somma da raggiungere": "A sum to reach",
  "Svuota": "Clear",
  "Prova tutte le scelte": "Try all the choices",
  "{0} su {1}": "{0} of {1}",
@@ -13,5 +12,6 @@
  "Tocca i numeri per sceglierli: la somma deve fare {0}.": "Tap the numbers to choose them: the sum must make {0}.",
  "preso": null,
  "troppo": null,
- "!somma": "sum"
+ "!somma": "sum",
+ "Somma di sottoinsieme: ricerca e verifica": "Subset sum: search and verification"
 }

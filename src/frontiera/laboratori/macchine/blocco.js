@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, percento, quote } from '../punti.js';
 
-export const titolo = 'Macchine: due atomi che si bloccano';
+export const titolo = 'Blocco di Rydberg fra due atomi neutri';
 export const predefiniti = { distanza: 5, forza: 2 };
 const SCALA = 13,
     [AX, AY] = [170, 78];

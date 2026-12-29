@@ -1,5 +1,4 @@
 {
- "La sfera di Bloch: un qubit, due angoli": "The Bloch sphere: one qubit, two angles",
  "lab-sfera grande": null,
  "Angolo θ, dal polo nord": "Angle θ, from the north pole",
  "Angolo φ, attorno all’asse verticale": "Angle φ, around the vertical axis",
@@ -24,5 +23,6 @@
  "Porta ": "Gate ",
  "Probabilità": "Probabilities",
  "Misure": "Measurements",
- "Sposta i due cursori oppure applica una porta.": "Move the two sliders or apply a gate."
+ "Sposta i due cursori oppure applica una porta.": "Move the two sliders or apply a gate.",
+ "Sfera di Bloch: stato e misura di un qubit": "Bloch sphere: state and measurement of a qubit"
 }

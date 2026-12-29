@@ -1,5 +1,4 @@
 {
- "Il lavoro di ogni livello": "The work of every level",
  "Ogni livello costa uguale: il totale è il lavoro di un livello per il numero dei livelli.": "Every level costs the same: the total is the work of one level times the number of levels.",
  "Il lavoro cresce scendendo: vincono le foglie, e contano quante sono.": "The work grows going down: the leaves win, and what counts is how many they are.",
  "Il lavoro cala scendendo: vince la radice, e il resto aggiunge al più un fattore fisso.": "The work decreases going down: the root wins, and the rest adds at most a fixed factor.",
@@ -14,5 +13,6 @@
  "pezzi × grandezza": "pieces × size",
  "lavoro del livello": "work of the level",
  "livello {0}": null,
- "massimo": null
+ "massimo": null,
+ "Ricorrenze: lavoro per livello": "Recurrences: work per level"
 }

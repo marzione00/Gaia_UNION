@@ -102,7 +102,7 @@ Quando le ampiezze sono complesse il segno diventa una **fase**: un numero di mo
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Nessuna moneta può imitare H
+::: legge Limite dei procedimenti casuali
 Un procedimento casuale che agisce sui valori $0$ e $1$, e che partendo da $0$ dà metà e metà, applicato due volte lascia il risultato $0$ con probabilità al massimo $\tfrac34$.
 :::
 

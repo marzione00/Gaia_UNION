@@ -6,7 +6,7 @@ import { media } from '../../statistica.js';
 import { PER_POTENZE, pulsante, sv } from '../comune.js';
 import { fila, percento, assi } from '../punti.js';
 
-export const titolo = 'Validazione: una risposta che trapela';
+export const titolo = 'Fuga di informazione nella scelta delle colonne';
 export const predefiniti = { n: 50, colonne: 1000, tenute: 20, k: 5, volte: 8 };
 
 export function apri(q) {

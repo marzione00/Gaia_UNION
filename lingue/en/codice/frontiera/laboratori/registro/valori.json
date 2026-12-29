@@ -1,5 +1,4 @@
 {
- "Registro: tutti i valori, una risposta": "Register: all the values, one answer",
  "Prepara e misura": "Prepare and measure",
  "Prepara soltanto": "Only prepare",
  "configurazioni presenti nello stato": "configurations present in the state",
@@ -12,5 +11,6 @@
  "Nello stato ci sono tutti gli otto valori, ognuno con probabilità un ottavo.": "In the state there are all eight values, each with probability one eighth.",
  "È uscito x = {0}, con f(x) = {1}. Gli altri sette valori sono spariti dallo stato.": "What came out is x = {0}, with f(x) = {1}. The other seven values have disappeared from the state.",
  "tacca sinistra": null,
- "tacca destra": null
+ "tacca destra": null,
+ "Parallelismo quantistico: calcolo e misura": "Quantum parallelism: computation and measurement"
 }

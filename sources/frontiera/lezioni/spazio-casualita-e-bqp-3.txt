@@ -50,19 +50,19 @@ Tocca ogni regione e leggi l'ultima riga. Quanti dei confini disegnati qui sono 
 :::
 
 # formalismo
-::: legge Più tempo, più problemi ¦ More time, more problems
+::: legge Gerarchia in tempo ¦ Time hierarchy
 Esistono problemi che si decidono in tempo $n^3$ e per nessun algoritmo in tempo $n^2$. In generale, un tempo abbastanza più grande risolve problemi nuovi. In particolare
 @ There are problems decided in time $n^3$ and by no algorithm in time $n^2$. In general, a sufficiently larger time solves new problems. In particular
 $$P\subsetneq EXP.$$
 :::
-::: legge Più memoria, più problemi ¦ More memory, more problems
+::: legge Gerarchia in spazio ¦ Space hierarchy
 Lo stesso vale per lo spazio. In particolare
 @ The same holds for space. In particular
 $$L\subsetneq PSPACE.$$
 :::
 Per la memoria c'è anche una sorpresa: indovinare aiuta poco.
 @ For memory there is also a surprise: guessing helps little.
-::: legge Savitch ¦ Savitch
+::: legge Teorema di Savitch ¦ Savitch's theorem
 Ciò che una macchina capace di [indovinare](unit:macchine-di-turing-2) decide con $s\ge\log n$ caselle, una macchina ordinaria lo decide con un numero di caselle proporzionale a $s^2$. Quindi con memoria polinomiale indovinare è inutile: $NPSPACE=PSPACE$.
 @ What a machine able to [guess](unit:macchine-di-turing-2) decides with $s\ge\log n$ cells, an ordinary machine decides with a number of cells proportional to $s^2$. So with polynomial memory guessing is useless: $NPSPACE=PSPACE$.
 :::
@@ -110,8 +110,8 @@ Si può provare a usare la diagonale. Nel $1975$ Theodore Baker, John Gill e Rob
 @ If time runs out, $D$ answers no.
 $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo che stia anche in P: un programma $M$ lo decide in $n^k$ passi. Simularlo costa al più un polinomio, diciamo $n^{c}$. Aggiungendo zeri al codice di $M$ si ottiene un ingresso $x$ abbastanza lungo perché $n^{c}<2^n$. Su quell'ingresso la simulazione finisce, e $D$ risponde l'opposto di $M$. Ma $M$ doveva decidere proprio il problema di $D$: contraddizione. $\square$
 @ $D$ takes exponential time, so its problem is in EXP. Suppose it is also in P: a program $M$ decides it in $n^k$ steps. Simulating it costs at most a polynomial, say $n^{c}$. Adding zeros to the code of $M$ we obtain an input $x$ long enough that $n^{c}<2^n$. On that input the simulation finishes, and $D$ answers the opposite of $M$. But $M$ was supposed to decide precisely the problem of $D$: contradiction. $\square$
-**Savitch.** Le situazioni di una macchina con $s$ caselle sono al più $2^{cs}$, e accettare vuol dire poter andare dalla situazione iniziale a una che accetta, in al più $2^{cs}$ passi. Definiamo $\text{va}(a,b,k)$: «da $a$ si arriva a $b$ in al più $2^k$ passi». Per $k=0$ si guarda la tabella. Altrimenti si provano tutti i punti di mezzo $m$, uno alla volta, chiedendo $\text{va}(a,m,k-1)$ e poi, riusando la memoria, $\text{va}(m,b,k-1)$. La profondità è $cs$, e a ogni livello si ricordano tre situazioni, ciascuna lunga circa $s$: in tutto un numero di caselle proporzionale a $s^2$. $\square$
-@ **Savitch.** The situations of a machine with $s$ cells are at most $2^{cs}$, and accepting means being able to go from the initial situation to one that accepts, in at most $2^{cs}$ steps. We define $\text{goes}(a,b,k)$: "from $a$ we reach $b$ in at most $2^k$ steps". For $k=0$ we look at the table. Otherwise we try all the half-way points $m$, one at a time, asking $\text{goes}(a,m,k-1)$ and then, reusing the memory, $\text{goes}(m,b,k-1)$. The depth is $cs$, and at every level we remember three situations, each about $s$ long: in all a number of cells proportional to $s^2$. $\square$
+**Teorema di Savitch.** Le situazioni di una macchina con $s$ caselle sono al più $2^{cs}$, e accettare vuol dire poter andare dalla situazione iniziale a una che accetta, in al più $2^{cs}$ passi. Definiamo $\text{va}(a,b,k)$: «da $a$ si arriva a $b$ in al più $2^k$ passi». Per $k=0$ si guarda la tabella. Altrimenti si provano tutti i punti di mezzo $m$, uno alla volta, chiedendo $\text{va}(a,m,k-1)$ e poi, riusando la memoria, $\text{va}(m,b,k-1)$. La profondità è $cs$, e a ogni livello si ricordano tre situazioni, ciascuna lunga circa $s$: in tutto un numero di caselle proporzionale a $s^2$. $\square$
+@ **Teorema di Savitch.** The situations of a machine with $s$ cells are at most $2^{cs}$, and accepting means being able to go from the initial situation to one that accepts, in at most $2^{cs}$ steps. We define $\text{goes}(a,b,k)$: "from $a$ we reach $b$ in at most $2^k$ steps". For $k=0$ we look at the table. Otherwise we try all the half-way points $m$, one at a time, asking $\text{goes}(a,m,k-1)$ and then, reusing the memory, $\text{goes}(m,b,k-1)$. The depth is $cs$, and at every level we remember three situations, each about $s$ long: in all a number of cells proportional to $s^2$. $\square$
 
 # esempi
 ::: esempio Dedurre un salto ¦ Deducing a jump

@@ -71,7 +71,7 @@ In the drawing the data are $1$, $2$, $6$, $7$ and the share is $\tfrac12$: the 
 
 The noise in the data is $0.25^2=0.0625$: no model would go below that floor.
 
-::: legge A descent in the space of functions
+::: legge Gradient descent in function space
 For a loss $L(y,F)$ every tree is fitted to $-\tfrac{\partial L}{\partial F}$, calculated at every datum. With least squares it is the residual. With the surprise of the logistic it is $y-p$.
 :::
 

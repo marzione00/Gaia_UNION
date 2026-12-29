@@ -49,13 +49,13 @@ A limit wrong by one tenth holds out as long as $\varepsilon$ exceeds $0.1$. The
 
 ## The formalism {#formalismo}
 
-::: legge Four limits to remember
+::: legge Standard limits
 For $x\to0$: $\dfrac{\sin x}x\to1$; $\;\dfrac{1-\cos x}{x^2}\to\dfrac12$; $\;\dfrac{e^x-1}x\to1$; $\;\dfrac{\ln(1+x)}x\to1$. Moreover $\left(1+\tfrac1x\right)^x\to e$ for $x\to+\infty$.
 :::
 
 The first, the third and the fourth say the same thing about three different curves: at the origin $\sin x$, $e^x-1$ and $\ln(1+x)$ all have slope $1$, and near zero they merge with the line $y=x$. The number $e$ is chosen precisely so that this happens: with $2^x-1$ the slope would be $\ln2\approx0.69$. Radians are chosen for the same reason. In analysis the natural units are those that make the starting slope equal to one, and all the formulas that follow become shorter. The second limit describes a curve that is horizontal at the origin, and measures how fast it moves away from there.
 
-::: definizione Equivalent and negligible
+::: definizione Asymptotic equivalence and little o
 $f\sim g$ for $x\to c$ if $\tfrac{f(x)}{g(x)}\to1$: the two functions are **asymptotically equivalent**. $f=o(g)$, read “little-o of $g$”, if $\tfrac{f(x)}{g(x)}\to0$: $f$ is negligible compared with $g$.
 :::
 
@@ -73,7 +73,7 @@ $$\frac{\parte{a}{\sin3x}\cdot\parte{b}{(e^{2x}-1)}}{\parte{c}{1-\cos x}}\;\sim\
 [c] $1-\cos x\sim\tfrac{x^2}2$ : here the curve resembles a parabola
 :::
 
-::: legge The scale of speeds
+::: legge Hierarchy of growth rates
 For $x\to+\infty$, with $p>0$ and $a>1$: $\ln x=o(x^p)$ and $x^p=o(a^x)$. For $x\to0^+$: $x^p\ln x\to0$.
 :::
 

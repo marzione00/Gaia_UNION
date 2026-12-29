@@ -54,7 +54,7 @@ Nel corridoio l'ultimo tratto è una tessera in piedi, che lascia $n-1$, oppure 
 # formalismo
 Il debito. Sia $D_n$ il debito dopo $n$ rate, $i$ il tasso mensile, $R$ la rata.
 @ The debt. Let $D_n$ be the debt after $n$ instalments, $i$ the monthly rate, $R$ the instalment.
-::: legge La rata costante ¦ The constant instalment
+::: legge Ammortamento a rata costante ¦ Repayment in constant instalments
 $D_n=(1+i)D_{n-1}-R$, quindi $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imponendo $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
 @ $D_n=(1+i)D_{n-1}-R$, hence $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imposing $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
 :::

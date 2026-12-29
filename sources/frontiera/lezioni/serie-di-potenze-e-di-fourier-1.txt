@@ -80,7 +80,7 @@ Quasi tutte le serie utili discendono da tre.
 @ | $(1+x)^\alpha$ | $1+\alpha x+\tfrac{\alpha(\alpha-1)}{2!}x^2+\dots$ | $1$, if $\alpha$ is not a positive integer |
 Dalle tre si ottengono le altre con operazioni permesse dentro il raggio.
 @ From the three we obtain the others with operations allowed inside the radius.
-::: legge Derivare e integrare termine per termine ¦ Differentiating and integrating term by term
+::: legge Derivazione e integrazione termine a termine ¦ Term-by-term differentiation and integration
 Se $f(x)=\sum a_nx^n$ ha raggio $R$, dentro il raggio $f$ è derivabile e
 @ If $f(x)=\sum a_nx^n$ has radius $R$, inside the radius $f$ is differentiable and
 $$f'(x)=\sum_{n\ge1}n\,a_nx^{n-1},\qquad\int_0^xf(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}.$$

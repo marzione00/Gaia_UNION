@@ -75,7 +75,7 @@ Poche derivate vanno sapute a memoria, e quasi tutte le altre si ricavano da que
 | $\sin x$ | $\cos x$ | ripida dove attraversa lo zero |
 | $\cos x$ | $-\sin x$ | parte in piano e scende |
 
-::: legge Derivabile implica continua
+::: legge Continuità delle funzioni derivabili
 Se $f$ ha derivata in $c$, è continua in $c$. Il contrario è falso: $|x|$ è continua in $0$ e lì la derivata manca.
 :::
 
@@ -95,7 +95,7 @@ Newton scriveva $\dot x$ e pensava a grandezze che scorrono nel tempo. Leibniz s
 
 **Il seno.** $\dfrac{\sin(x+h)-\sin x}h=\sin x\,\dfrac{\cos h-1}h+\cos x\,\dfrac{\sin h}h\to\cos x$, perché $\tfrac{\cos h-1}h\to0$. $\square$
 
-**Derivabile implica continua.** $f(c+h)-f(c)=\dfrac{f(c+h)-f(c)}h\cdot h\to f'(c)\cdot0=0$. $\square$
+**Continuità delle funzioni derivabili.** $f(c+h)-f(c)=\dfrac{f(c+h)-f(c)}h\cdot h\to f'(c)\cdot0=0$. $\square$
 
 ## Esempi svolti {#esempi}
 

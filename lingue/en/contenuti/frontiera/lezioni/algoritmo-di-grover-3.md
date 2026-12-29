@@ -69,7 +69,7 @@ $$\ket x\ket{0\cdots0}\;\parte{v}{\xrightarrow{\;V\;}}\;\ket x\ket{c(x)}\;\parte
 [w] $V^\dagger$ : the gates of $V$ in reverse: the service qubits go back to $0$
 :::
 
-::: legge How much the box costs
+::: legge Cost of the oracle
 A formula with $m$ clauses of $k$ letters is marked with $m$ service qubits, $2m$ gates $X$ with $k$ controls and one $Z$ with $m-1$ controls. The cost grows in proportion to the length of the formula, whatever the number $2^n$ of cases.
 :::
 
@@ -77,7 +77,7 @@ The same scheme holds for every program that checks a solution: it is rewritten 
 
 **If the number of solutions is unknown.** Without $M$ the right number of steps cannot be computed. The remedy is to draw lots for that too. We set a ceiling, choose at random a number of steps below the ceiling, search and **check** the reading with an ordinary question. If it is wrong, we raise the ceiling by $20\%$ and try again.
 
-::: legge Searching without knowing how many there are
+::: legge Search with an unknown number of solutions
 With the ceiling growing by a fifth each time, up to $\sqrt N$, a solution is found on average with fewer than $\tfrac9{2\sin2\theta}$ steps, if $M$ is nonzero and at most $\tfrac34N$. For small $M$ they are about $\tfrac94\sqrt{\tfrac NM}$.
 :::
 

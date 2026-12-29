@@ -52,7 +52,7 @@ Senza mosse a caso i due agenti imparano la stessa strada corta. La differenza n
 
 **Che cosa si impara.** Senza regole scritte il valore di uno stato non basta a scegliere, perché non si sa dove porta ogni mossa. Si tiene allora un numero per ogni coppia: $Q(s,a)$, quanto ci si aspetta facendo $a$ in $s$ e giocando bene dopo. Per scegliere basta guardare la riga di $s$ e prendere il massimo.
 
-::: legge Correggere con ciò che si trova
+::: legge Regola di aggiornamento
 Dopo aver fatto $a$ in $s$, ricevuto $r$ e raggiunto $s'$,
 
 $$Q(s,a)\leftarrow Q(s,a)+\alpha\,\big(\underbrace{r+\gamma\max_{a'}Q(s',a')}_{\text{ciò che si è trovato}}-Q(s,a)\big).$$

@@ -4,8 +4,6 @@
  "Attesa esponenziale di media 1": "Exponential wait with mean 1",
  "Evento raro: 1 con probabilità 5%": "Rare event: 1 with probability 5%",
  "Coda pesante, senza media": "Heavy tail, without a mean",
- "Medie di molti: cinque corse che si assestano": "Means of many: five runs settling down",
- "Medie di molti: la forma che appare": "Means of many: the shape that appears",
  "lab-piano lab-legge": "lab-piano lab-legge",
  "Quante estrazioni": "How many draws",
  "Quante estrazioni in ogni media": "How many draws in each mean",
@@ -32,5 +30,7 @@
  "Estrai di nuovo": "Draw again",
  "corsa ": null,
  "!assente": "none",
- "!instabile": "unstable"
+ "!instabile": "unstable",
+ "Legge dei grandi numeri: convergenza della media": "Law of large numbers: convergence of the mean",
+ "Teorema del limite centrale: distribuzione della media": "Central limit theorem: distribution of the mean"
 }

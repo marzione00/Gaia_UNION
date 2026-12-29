@@ -4,7 +4,7 @@ import { el, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 import { filo, nodo, simbolo, uscitaDi } from './simboli.js';
 
-export const titolo = 'Porte e fili';
+export const titolo = 'Reti combinatorie: propagazione dei segnali';
 export const predefiniti = { rete: 'sommatore', valori: undefined, ritardi: false };
 
 const ALTO = 300,

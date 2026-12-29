@@ -65,7 +65,7 @@ Nel disegno $k=3$: tre gruppi di cinque punti, ognuno legato al proprio centro d
 :::
 Fissati i centri, ogni punto va al più vicino. Fissati i gruppi, il centro migliore è la loro **media**: è il numero che rende minima la somma dei quadrati, come nei minimi quadrati. Le due condizioni insieme danno il metodo della prossima lezione.
 @ With the centres fixed, every point goes to the nearest. With the groups fixed, the best centre is their **mean**: it is the value that minimises the sum of squares, as in least squares. The two conditions together give the method of the next lesson.
-::: legge Dentro e fra i gruppi ¦ Within and between the groups
+::: legge Scomposizione della dispersione totale ¦ Decomposition of the total dispersion
 La dispersione totale si divide in due parti:
 @ The total dispersion divides into two parts:
 $$\sum_i\lVert x_i-\bar x\rVert^2=\sum_i\lVert x_i-c_{g(i)}\rVert^2+\sum_mn_m\lVert c_m-\bar x\rVert^2.$$

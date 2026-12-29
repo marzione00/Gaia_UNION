@@ -60,7 +60,7 @@ L'ultima riga merita una definizione.
 Un problema con un parametro $k$ è **trattabile a parametro fissato** se si risolve in tempo $f(k)\cdot n^c$, con $c$ indipendente da $k$. L'esplosione resta chiusa dentro $f(k)$.
 :::
 
-::: legge Copertura con pochi nodi
+::: legge Copertura a parametro fissato
 In un grafo con $m$ archi si decide se esiste una [copertura](unit:p-np-e-np-completezza-2) con al più $k$ nodi in un numero di passi proporzionale a $2^k\,m$.
 :::
 
@@ -74,7 +74,7 @@ $$\text{passi}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{m}$$
 [m] $m$ : a ogni bivio si cerca un arco ancora scoperto
 :::
 
-::: legge Troppe richieste
+::: legge Numero medio di soluzioni
 In una formula a caso con $n$ variabili e $m$ clausole da tre letterali, il numero medio di soluzioni è $2^n\left(\tfrac78\right)^m$. Se $\tfrac mn>5{,}2$, al crescere di $n$ la probabilità che esista una soluzione tende a zero.
 :::
 
@@ -84,9 +84,9 @@ Si possono colorare i numeri interi con due colori in modo che nessuna terna com
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Copertura con pochi nodi.** Se tutti gli archi sono coperti, la risposta è sì. Altrimenti si prende un arco scoperto $ab$: ogni copertura contiene $a$ oppure $b$. Se restano nodi da spendere, si prova con $a$ nella copertura e poi con $b$, ciascuna volta con un nodo in meno a disposizione; se sono finiti, il ramo fallisce. L'albero delle prove ha due rami per bivio e profondità al più $k$, quindi al più $2^{k+1}$ nodi, e in ciascuno si scorrono gli $m$ archi. $\square$
+**Copertura a parametro fissato.** Se tutti gli archi sono coperti, la risposta è sì. Altrimenti si prende un arco scoperto $ab$: ogni copertura contiene $a$ oppure $b$. Se restano nodi da spendere, si prova con $a$ nella copertura e poi con $b$, ciascuna volta con un nodo in meno a disposizione; se sono finiti, il ramo fallisce. L'albero delle prove ha due rami per bivio e profondità al più $k$, quindi al più $2^{k+1}$ nodi, e in ciascuno si scorrono gli $m$ archi. $\square$
 
-**Troppe richieste.** Fissiamo una scelta dei valori. Una clausola a caso con tre variabili diverse è falsa soltanto se tutti e tre i segni sono sbagliati, con probabilità $\tfrac18$. Le $m$ clausole sono indipendenti, quindi la scelta le soddisfa tutte con probabilità $\left(\tfrac78\right)^m$. Le scelte sono $2^n$, e per la [linearità della media](unit:variabili-discrete-2) il numero medio di soluzioni è
+**Numero medio di soluzioni.** Fissiamo una scelta dei valori. Una clausola a caso con tre variabili diverse è falsa soltanto se tutti e tre i segni sono sbagliati, con probabilità $\tfrac18$. Le $m$ clausole sono indipendenti, quindi la scelta le soddisfa tutte con probabilità $\left(\tfrac78\right)^m$. Le scelte sono $2^n$, e per la [linearità della media](unit:variabili-discrete-2) il numero medio di soluzioni è
 
 $$2^n\left(\tfrac78\right)^m=\left(2\left(\tfrac78\right)^{m/n}\right)^{n}.$$
 

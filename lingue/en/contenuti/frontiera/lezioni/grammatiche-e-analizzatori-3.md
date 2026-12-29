@@ -93,7 +93,7 @@ In the early nineteen-fifties Grace Hopper, a mathematician and an officer of th
 
 ## The proofs {#dimostrazione}
 
-::: legge A forced choice, a single tree
+::: legge Uniqueness of LL(1) parsing
 An LL(1) grammar is unambiguous, and the parser accepts a word if and only if it belongs to the language.
 :::
 

@@ -2,7 +2,7 @@
 import { cammino, dijkstra } from '../../discreta.js';
 import { partenza } from './esecuzione.js';
 
-export const titolo = 'Il cammino più breve';
+export const titolo = 'Cammini minimi: algoritmo di Dijkstra';
 export const predefiniti = { da: 'A', a: undefined };
 export const parte = true;
 

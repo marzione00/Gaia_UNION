@@ -58,7 +58,7 @@ $$A=\frac F{\sqrt{(\omega^2-\Omega^2)^2+4\gamma^2\Omega^2}}.$$
 
 La frequenza della risposta è quella della spinta, sempre. L'oscillatore decide quanto rispondere e con quale ritardo. In un circuito con induttanza $L$, resistenza $R$ e capacità $C$ la carica obbedisce alla stessa equazione, con $\omega=\tfrac1{\sqrt{LC}}$ e $2\gamma=\tfrac RL$: girare la manopola della radio cambia $C$ e porta la risonanza sulla stazione scelta.
 
-::: definizione Il modello SIR
+::: definizione Modello SIR
 Una popolazione si divide in frazioni: $S$ chi può ammalarsi, $I$ chi è contagioso, $R$ chi è guarito e immune. Con contagio $\beta$ e guarigione $g$:
 
 $$S'=-\beta SI,\qquad I'=\beta SI-gI,\qquad R'=gI.$$

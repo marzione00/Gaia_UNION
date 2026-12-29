@@ -52,7 +52,7 @@ I numeri sono uguali e i disegni raccontano quattro storie. Nel terzo gruppo, to
 @ The numbers are the same and the drawings tell four stories. In the third group, with one point removed, the correlation becomes $1$ and the slope falls from $0.5$ to $0.35$. In the fourth, with the far point removed, the line ceases to exist. The four groups were built by Francis Anscombe in $1973$ against the idea that “numerical calculations are exact, but graphs are rough”.
 
 # formalismo
-::: definizione Il fattore di esagerazione ¦ The lie factor
+::: definizione Fattore di esagerazione ¦ Lie factor
 Per un disegno che confronta due valori si definisce, con Edward Tufte, il rapporto
 @ For a drawing that compares two values we define, following Edward Tufte, the ratio
 = $$\text{⟦esagerazione¦exaggeration⟧}=\frac{\text{⟦variazione relativa nel disegno¦relative change in the drawing⟧}}{\text{⟦variazione relativa nei dati¦relative change in the data⟧}}.$$

@@ -73,7 +73,7 @@ $$\parte{r}{\sum_{j}a_{3j}=\deg(3)=3}\qquad\parte{s}{a_{ij}=a_{ji}}$$
 [n] $1,\dots,5$ : the nodes, in the order chosen for rows and columns
 :::
 
-::: legge Counting walks with a product
+::: legge Powers of the adjacency matrix
 Entry $(i,j)$ of $A^k$ is the number of walks of length $k$ from $i$ to $j$.
 :::
 
@@ -83,7 +83,7 @@ It is a surprising law: the product of matrices, born to compose transformations
 A **tree** is a connected graph without cycles. The nodes of degree $1$ are called **leaves**.
 :::
 
-::: legge Four ways of saying tree
+::: legge Characterisations of trees
 For a graph with $n$ nodes the following statements are equivalent.
 
 - It is connected and without cycles.

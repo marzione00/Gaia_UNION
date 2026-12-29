@@ -5,7 +5,7 @@ import { casella, el, pulsante } from '../comune.js';
 import { percento } from '../punti.js';
 import { disegnaRete, RETI, sottoIlDito } from './reti.js';
 
-export const titolo = 'Indizi e credenze: una rete';
+export const titolo = 'Rete bayesiana: aggiornamento delle probabilità';
 export const predefiniti = { rete: 'giardino', noti: {}, aMano: [], mani: false, guarda: null };
 
 export function apri(q) {

@@ -8,7 +8,7 @@ import { el, scelta, sv } from '../comune.js';
 import { Palla } from '../giri/palla.js';
 import { schema } from '../registro/schema.js';
 
-export const titolo = 'Officina: una porta controllata in tre pezzi';
+export const titolo = 'Decomposizione di una porta controllata';
 export const predefiniti = { porta: 'RY', acceso: true, stato: [60, 50], passo: 0 };
 const PORTE = {
         SX: ['√X', () => nota('SX')],

@@ -87,7 +87,7 @@ $$110=\parte{a}{0}\,\parte{b}{1}\,\parte{b}{1}\,\parte{a}{0}\,\parte{b}{1}\,\par
 [b] $1$ : cinque casi in cui è accesa al passo dopo: $110$, $101$, $011$, $010$, $001$
 @ five cases in which it is on at the next step: $110$, $101$, $011$, $010$, $001$
 :::
-::: legge Otto regole bastano ¦ Eight rules are enough
+::: legge Universalità della regola $110$ ¦ Universality of rule $110$
 La regola $110$ è **universale**: scegliendo bene la riga di partenza può imitare qualunque macchina di Turing.
 @ Rule $110$ is **universal**: with a well-chosen starting row it can imitate any Turing machine.
 :::
@@ -99,7 +99,7 @@ Il problema dei cinque stati fu chiuso da una comunità nata su Internet nel $20
 :::
 
 # dimostrazione
-::: legge Il castoro corre più di ogni programma ¦ The beaver runs faster than every program
+::: legge Crescita del castoro operoso ¦ Growth of the busy beaver
 Nessuna macchina calcola $BB(n)$. Anzi: per ogni funzione calcolabile $f$ si ha $BB(n)>f(n)$ da un certo $n$ in poi.
 @ No machine computes $BB(n)$. What is more: for every computable function $f$ we have $BB(n)>f(n)$ from a certain $n$ onwards.
 :::

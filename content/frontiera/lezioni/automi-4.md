@@ -84,7 +84,7 @@ Il secondo uso importante è l'**analisi lessicale**, il primo passo di ogni com
 | numero | `[0-9]+(\.[0-9]+)?` | `27`, `3.14` |
 | simbolo | `[=+*()-]` | `=`, `+` |
 
-::: metodo La regola del pezzo più lungo
+::: metodo Regola della corrispondenza più lunga
 1. Dalla posizione corrente si legge finché l'automa può proseguire.
 2. Si ricorda l'ultima posizione in cui lo stato era finale.
 3. Il pezzo termina lì, anche se la lettura era andata oltre.
@@ -95,7 +95,7 @@ Grazie a questa regola `27` è un numero solo, e `x1` è un nome solo.
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge L'automa di ricerca è corretto
+::: legge Correttezza dell’automa di ricerca
 Dopo aver letto un testo $t$, l'automa si trova nello stato $\sigma(t)$. In particolare è nello stato $m$ se e solo se $t$ termina con la sequenza cercata.
 :::
 

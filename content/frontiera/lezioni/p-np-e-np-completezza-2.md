@@ -55,7 +55,7 @@ In un grafo $G$ con $n$ nodi:
 
 I tre problemi chiedono: ce n'è uno con almeno $k$ nodi (al più $k$, per la copertura)?
 
-::: legge Tre facce
+::: legge Equivalenza di tre problemi sui grafi
 Sono equivalenti, per un gruppo $S$ di nodi: $S$ è indipendente in $G$; i nodi fuori da $S$ sono una copertura di $G$; $S$ è una cricca nel grafo rovesciato $\overline G$, che ha un arco proprio dove $G$ non ne ha.
 :::
 
@@ -77,7 +77,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{NP-completi}}\subsete
 [c] $\text{NP-completi}$ : i più difficili di NP: ogni altro problema $A$ vi si riduce
 :::
 
-::: legge Uno per tutti
+::: legge Conseguenze della completezza
 - Se $A\le_pB$ e $B\in P$, allora $A\in P$.
 - Se un problema NP-completo sta in $P$, allora $P=NP$.
 - Se $B$ è NP-arduo e $B\le_pC$, anche $C$ è NP-arduo.
@@ -91,7 +91,7 @@ Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con 
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Tre facce.** $S$ è indipendente quando nessun arco ha entrambi gli estremi in $S$, cioè quando ogni arco ha almeno un estremo fuori da $S$: è la definizione di copertura per i nodi fuori. Inoltre «fra $a$ e $b$ manca un arco in $G$» vuol dire «c'è un arco in $\overline G$»: $S$ è indipendente in $G$ quando ogni sua coppia è collegata in $\overline G$. $\square$
+**Equivalenza di tre problemi sui grafi.** $S$ è indipendente quando nessun arco ha entrambi gli estremi in $S$, cioè quando ogni arco ha almeno un estremo fuori da $S$: è la definizione di copertura per i nodi fuori. Inoltre «fra $a$ e $b$ manca un arco in $G$» vuol dire «c'è un arco in $\overline G$»: $S$ è indipendente in $G$ quando ogni sua coppia è collegata in $\overline G$. $\square$
 
 **Uno per tutti, prima riga.** Sia $f$ la riduzione, calcolata in tempo $p(n)$, e $D$ l'algoritmo per $B$, che impiega $q(m)$ passi su ingressi lunghi $m$. Il testo di $f(x)$ è lungo al più $p(n)$, perché in $p(n)$ passi non se ne scrive di più. Il programma «calcola $f(x)$, poi usa $D$» impiega al più $p(n)+q(p(n))$ passi: un polinomio. $\square$
 

@@ -63,7 +63,7 @@ $$\parte{w}{w}\;\xrightarrow{\;\parte{f}{f}\;}\;f(w)\;\xrightarrow{\;\parte{b}{\
 [b] $B$ : whoever can answer about $B$ also answers about $A$: the whole box is a judge of $A$
 :::
 
-::: legge How impossibility travels
+::: legge Transfer of undecidability
 If $A\le_mB$ and $B$ is decidable, so is $A$. Hence, if $A\le_mB$ and $A$ is **undecidable**, so is $B$. The same holds with "recognisable" in place of "decidable".
 :::
 
@@ -89,7 +89,7 @@ Emil Post found the main ideas of this theory in the nineteen-twenties, before e
 
 ## The proofs {#dimostrazione}
 
-**How impossibility travels.** If $G$ decides $B$ and $f$ reduces $A$ to $B$, the program "compute $f(w)$, then answer like $G$" decides $A$: it halts, because both parts halt, and the answer is the right one by the definition of reduction. $\square$
+**Transfer of undecidability.** If $G$ decides $B$ and $f$ reduces $A$ to $B$, the program "compute $f(w)$, then answer like $G$" decides $A$: it halts, because both parts halt, and the answer is the right one by the definition of reduction. $\square$
 
 **Rice's theorem.** Let $V$ be the program that runs for ever on every input. Suppose that $V$ is **without** the property $\mathcal P$ (otherwise we argue with the opposite property), and let $S$ be a program that has it. Let us reduce $H$ to $\mathcal P$. Given a pair $\langle P,x\rangle$ we write the program $Q$:
 
@@ -100,7 +100,7 @@ $$\begin{gathered}Q(y):\;\text{run }P\text{ on }x\text{, showing nothing;}\\\tex
 
 So $\langle P,x\rangle\in H$ if and only if $Q$ has the property. The text of $Q$ is written at once, without running $P$: it is a reduction. $\square$
 
-::: legge No program recognises ambiguous grammars
+::: legge Undecidability of ambiguity
 The problem of the tiles reduces to "is this [grammar ambiguous](unit:grammatiche-e-analizzatori-2)?".
 :::
 

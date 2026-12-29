@@ -54,11 +54,11 @@ Sposta l'ultima casella verso il basso finché le spezzate diventano parallele: 
 # formalismo
 **I confronti dopo l'analisi.** Per due gruppi con $n$ dati ciascuno l'errore standard della differenza usa la varianza comune: $\sqrt{\tfrac{2\,QM_d}n}$, con i gradi di tutti i gruppi. I valori $p$ delle coppie si correggono, per esempio con la regola di Holm.
 @ **The comparisons after the analysis.** For two groups with $n$ data each the standard error of the difference uses the common variance: $\sqrt{\tfrac{2\,QM_d}n}$, with the degrees of all the groups. The $p$-values of the pairs are corrected, for example with Holm's rule.
-::: definizione Blocchi ¦ Blocks
+::: definizione Disegno a blocchi ¦ Block design
 In ogni blocco compaiono tutti i trattamenti, in ordine sorteggiato. Il modello è $y_{ij}=\mu+\alpha_j+\beta_i+\varepsilon_{ij}$, con $\alpha_j$ effetto del trattamento e $\beta_i$ del blocco. La dispersione dovuta ai blocchi si toglie dal resto.
 @ In every block all the treatments appear, in an order drawn by lot. The model is $y_{ij}=\mu+\alpha_j+\beta_i+\varepsilon_{ij}$, with $\alpha_j$ the effect of the treatment and $\beta_i$ that of the block. The spread due to the blocks is removed from the rest.
 :::
-::: definizione Due fattori ¦ Two factors
+::: definizione Modello a due fattori ¦ Two-factor model
 Con $a$ livelli del primo, $b$ del secondo e $n$ dati in ogni casella, $y_{ijl}=\mu+\alpha_i+\beta_j+\gamma_{ij}+\varepsilon_{ijl}$. L'**interazione** $\gamma_{ij}$ è ciò che resta di una casella dopo la somma dei due effetti: $\bar y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y$. Ha $(a-1)(b-1)$ gradi.
 @ With $a$ levels of the first, $b$ of the second and $n$ data in each box, $y_{ijl}=\mu+\alpha_i+\beta_j+\gamma_{ij}+\varepsilon_{ijl}$. The **interaction** $\gamma_{ij}$ is what remains of a box after the sum of the two effects: $\bar y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y$. It has $(a-1)(b-1)$ degrees.
 :::

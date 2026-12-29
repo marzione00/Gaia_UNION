@@ -65,7 +65,7 @@ $$\hat\pi=\parte{q}{4}\cdot\frac{\parte{d}{\text{inside}}}{\parte{n}{n}}$$
 [q] $4$ : the quarter circle has area $\tfrac\pi4$
 :::
 
-::: legge Reducing the variance
+::: legge Variance reduction
 If two variables have the same expected value $I$, the one with the smaller variance is better: for the same error the number of draws is proportional to the variance.
 :::
 

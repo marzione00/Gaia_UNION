@@ -71,7 +71,7 @@ $$\parte{e}{a\land b}\qquad\qquad\parte{o}{a\lor b}\qquad\qquad a=1,\;b=0$$
 [o] $a\lor b$ : side by side: one closed switch is enough for the current to pass
 :::
 
-::: legge One piece for everything
+::: legge Universality of the NAND gate
 With the NAND gate alone all the others are obtained:
 
 $$\bar a=\overline{a\land a}\qquad a\land b=\overline{\overline{a\land b}}\qquad a\lor b=\overline{\bar a\land\bar b}$$

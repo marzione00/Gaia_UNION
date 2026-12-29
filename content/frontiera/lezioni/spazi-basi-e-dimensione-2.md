@@ -67,7 +67,7 @@ Una **base** di $V$ è un gruppo ordinato di vettori indipendenti che genera $V$
 
 Perché la definizione di dimensione abbia senso, tutte le basi devono avere lo stesso numero di elementi. È la legge centrale della lezione.
 
-::: legge Tutte le basi hanno lo stesso numero di elementi
+::: legge Invarianza della dimensione
 Se $V$ è generato da $n$ vettori, ogni gruppo di più di $n$ vettori di $V$ è dipendente. Di conseguenza due basi di $V$ hanno lo stesso numero di elementi.
 :::
 

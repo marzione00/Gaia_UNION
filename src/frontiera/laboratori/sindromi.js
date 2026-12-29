@@ -1,4 +1,4 @@
-/** Laboratorio «Sindromi» (3.19.0): i codici che correggono gli errori quantistici, dalle tre copie alla superficie. Si colpiscono i
+/** Laboratorio «Correzione degli errori» (3.19.0): i codici che correggono gli errori quantistici, dalle tre copie alla superficie. Si colpiscono i
  * qubit, si leggono le domande, si guarda che cosa fa il rimedio. */
 import { quadro } from './quadro.js';
 import * as nove from './sindromi/nove.js';
