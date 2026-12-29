@@ -124,7 +124,7 @@ Due ricariche usano le scale $1$ e $3$. Quali frequenze compaiono? Quante ne dan
 **Scale uguali.** $0,1,2$. Il confronto è fra nove coefficienti e cinque, con lo stesso numero di porte e di angoli.
 :::
 
-```python Spettro di circuiti con parametri a caso
+```qiskit Spettro di circuiti con parametri a caso
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp, Statevector

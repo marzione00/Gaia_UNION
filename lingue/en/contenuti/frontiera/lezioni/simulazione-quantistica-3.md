@@ -122,7 +122,7 @@ Apply $e^{-i\theta\,XXX/2}$ to $\ket{000}$. For which $\theta$ is a state with t
 **The angle.** $\tfrac\theta2=45°$, that is $\theta=90°$. An entangled state of three is born, with four CNOTs.
 :::
 
-```python Checking the ladder against the exponential
+```qiskit Checking the ladder against the exponential
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import PauliEvolutionGate
 from qiskit.quantum_info import Operator, Pauli

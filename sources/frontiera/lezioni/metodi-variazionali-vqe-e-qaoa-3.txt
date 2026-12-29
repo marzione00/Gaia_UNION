@@ -133,7 +133,7 @@ Sull'anello di sei nodi uno strato dà il taglio massimo nel $28{,}5\%$ delle le
 **A caso.** Le divisioni ottime sono due su $64$: $\left(\tfrac{62}{64}\right)^k\le0{,}01$ dà $146$. La media dice poco: conta quanto spesso compare la lettura migliore.
 @ **At random.** The optimal divisions are two out of $64$: $\left(\tfrac{62}{64}\right)^k\le0.01$ gives $146$. The mean says little: what counts is how often the best reading appears.
 :::
-```python QAOA a uno strato su due grafi ¦ One-layer QAOA on two graphs
+```qiskit QAOA a uno strato su due grafi ¦ One-layer QAOA on two graphs
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

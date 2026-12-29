@@ -131,7 +131,7 @@ Una molecola con due elettroni è scritta su quattro qubit, uno per posto. L'$88
 **Ciò che sfugge.** Due rovesciamenti opposti lasciano il numero uguale, e gli errori di fase sono invisibili a questo controllo.
 @ **What escapes.** Two opposite flips leave the number unchanged, and phase errors are invisible to this check.
 :::
-```python Estrapolazione su un circuito rumoroso ¦ Extrapolation on a noisy circuit
+```qiskit Estrapolazione su un circuito rumoroso ¦ Extrapolation on a noisy circuit
 import numpy as np
 from itertools import product
 from qiskit import QuantumCircuit

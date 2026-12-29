@@ -147,7 +147,7 @@ Un ansatz su otto qubit ha quattro strati, ognuno con un giro $R_y$ e un giro $R
 **Le esecuzioni.** $64\cdot2\cdot2\cdot1000=256\,000$. A diecimila esecuzioni al secondo sono ventisei secondi; duecento passi di discesa durano un'ora e mezza.
 :::
 
-```python Ampiezza dello spostamento e incertezza
+```qiskit Ampiezza dello spostamento e incertezza
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

@@ -129,7 +129,7 @@ On the ring of six nodes one layer gives the maximum cut in $28.5\%$ of the read
 **At random.** The optimal divisions are two out of $64$: $\left(\tfrac{62}{64}\right)^k\le0.01$ gives $146$. The mean says little: what counts is how often the best reading appears.
 :::
 
-```python One-layer QAOA on two graphs
+```qiskit One-layer QAOA on two graphs
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

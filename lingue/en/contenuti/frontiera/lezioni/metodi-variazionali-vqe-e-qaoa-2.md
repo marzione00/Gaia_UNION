@@ -147,7 +147,7 @@ An ansatz on eight qubits has four layers, each with one $R_y$ turn and one $R_z
 **The runs.** $64\cdot2\cdot2\cdot1000=256\,000$. At ten thousand runs per second they are twenty-six seconds; two hundred steps of descent last an hour and a half.
 :::
 
-```python Size of the shift and uncertainty
+```qiskit Size of the shift and uncertainty
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

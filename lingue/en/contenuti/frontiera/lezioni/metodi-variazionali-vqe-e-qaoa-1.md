@@ -142,7 +142,7 @@ The minimum of the true curve is $-1.1373$ hartrees, at $0.735$ Å. Two separate
 **The measurement.** Experiment gives about $4.7$. The gap comes from the basis being too small: no quantum machine, solving this model, would do better.
 :::
 
-```python VQE for the hydrogen molecule
+```qiskit VQE for the hydrogen molecule
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp, Statevector

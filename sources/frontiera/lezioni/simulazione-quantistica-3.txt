@@ -129,7 +129,7 @@ Applica $e^{-i\theta\,XXX/2}$ a $\ket{000}$. Per quale $\theta$ si ottiene uno s
 **L'angolo.** $\tfrac\theta2=45°$, cioè $\theta=90°$. Nasce uno stato intrecciato a tre, con quattro CNOT.
 @ **The angle.** $\tfrac\theta2=45°$, that is $\theta=90°$. An entangled state of three is born, with four CNOTs.
 :::
-```python Verifica della scala con l'esponenziale ¦ Checking the ladder against the exponential
+```qiskit Verifica della scala con l'esponenziale ¦ Checking the ladder against the exponential
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import PauliEvolutionGate
 from qiskit.quantum_info import Operator, Pauli

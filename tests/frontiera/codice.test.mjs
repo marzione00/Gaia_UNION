@@ -41,22 +41,38 @@ const c = (nome, ...args) => spawnSync(nome, args, { encoding: 'utf8', timeout: 
     // si guarda se il pacchetto c'è, senza caricarlo
     ha = nome =>
         c('python3', '-c', `import sys, importlib.util as u; sys.exit(u.find_spec("${nome}") is None)`).status === 0,
+    haNumpy = ha('numpy'),
     haQiskit = ha('qiskit'),
     haQsharp = ha('qdk');
 const righe = s => s.replace(/[ \t]+$/gm, '').trimEnd();
-/** I programmi in Python girano isolati. Quelli con Qiskit vedono anche i pacchetti installati per un utente solo, dove pip
- * li mette quando la cartella di sistema è protetta. */
-function provaPython(lingua) {
-    const come = lingua === 'qiskit' ? ['-E', '-P', '-'] : ['-I', '-'];
-    for (const p of programmi.filter(p => p.lingua === lingua)) {
+const conNumpy = p => /^(import|from) numpy\b/m.test(p.codice);
+/** I programmi in Python girano isolati, con la sola libreria di base. Quelli con numpy e con Qiskit vedono anche i pacchetti
+ * installati per un utente solo, dove pip li mette quando la cartella di sistema è protetta. */
+function provaPython(scelti, pacchetti = false) {
+    const come = pacchetti ? ['-E', '-P', '-'] : ['-I', '-'];
+    for (const p of programmi.filter(scelti)) {
         assert.ok(p.uscita, p.nome + ': manca l’uscita');
         const r = spawnSync('python3', come, { input: p.codice, encoding: 'utf8', timeout: 60000 });
         assert.equal(r.status, 0, p.nome + '\n' + r.stderr);
         assert.equal(righe(r.stdout), righe(p.uscita), p.nome);
     }
 }
-test('ogni programma in Python stampa ciò che la lezione dichiara', { skip: !haPython }, () => provaPython('python'));
-test('ogni programma con Qiskit stampa ciò che la lezione dichiara', { skip: !haQiskit }, () => provaPython('qiskit'));
+test('ogni programma in Python stampa ciò che la lezione dichiara', { skip: !haPython }, () =>
+    provaPython(p => p.lingua === 'python' && !conNumpy(p))
+);
+test('ogni programma con numpy stampa ciò che la lezione dichiara', { skip: !haNumpy }, () =>
+    provaPython(p => p.lingua === 'python' && conNumpy(p), true)
+);
+test('ogni programma con Qiskit stampa ciò che la lezione dichiara', { skip: !haQiskit }, () =>
+    provaPython(p => p.lingua === 'qiskit', true)
+);
+test('chi carica Qiskit lo dice nel nome del linguaggio', () => {
+    const muti = programmi.filter(p => p.lingua === 'python' && /^(import|from) qiskit\b/m.test(p.codice));
+    assert.deepEqual(
+        muti.map(p => p.nome),
+        []
+    );
+});
 test('ogni programma in Q# scrive ciò che la lezione dichiara', { skip: !haQsharp }, () => {
     const miei = programmi.filter(p => p.lingua === 'qsharp'),
         r = spawnSync('python3', ['tools/lezioni/esegui_qsharp.py'], {

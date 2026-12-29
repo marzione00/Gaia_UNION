@@ -133,7 +133,7 @@ Confronta $\cos^2\tfrac u2$ ed $e^{-u^2/4}$ per $u=0{,}5$, $u=1$ e $u=2$.
 **La lettura.** Finché i dati vicini distano meno di un radiante i due kernel sono quasi la stessa cosa. La differenza sta lontano: la campana muore, il coseno torna.
 :::
 
-```python Due anelli e tre kernel
+```qiskit Due anelli e tre kernel
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

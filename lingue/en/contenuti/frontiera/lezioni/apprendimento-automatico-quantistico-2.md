@@ -133,7 +133,7 @@ Compare $\cos^2\tfrac u2$ and $e^{-u^2/4}$ for $u=0.5$, $u=1$ and $u=2$.
 **The reading.** As long as neighbouring data are less than a radian apart the two kernels are almost the same thing. The difference lies far away: the bell dies out, the cosine comes back.
 :::
 
-```python Two rings and three kernels
+```qiskit Two rings and three kernels
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

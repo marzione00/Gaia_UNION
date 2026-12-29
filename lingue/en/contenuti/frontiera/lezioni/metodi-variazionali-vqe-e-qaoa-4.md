@@ -132,7 +132,7 @@ A molecule with two electrons is written on four qubits, one per place. $88\%$ o
 **What escapes.** Two opposite flips leave the number unchanged, and phase errors are invisible to this check.
 :::
 
-```python Extrapolation on a noisy circuit
+```qiskit Extrapolation on a noisy circuit
 import numpy as np
 from itertools import product
 from qiskit import QuantumCircuit

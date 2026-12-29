@@ -124,7 +124,7 @@ Two uploads use the scales $1$ and $3$. Which frequencies appear? How many do tw
 **Equal scales.** $0,1,2$. The comparison is between nine coefficients and five, with the same number of gates and angles.
 :::
 
-```python Spectrum of circuits with random parameters
+```qiskit Spectrum of circuits with random parameters
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp, Statevector

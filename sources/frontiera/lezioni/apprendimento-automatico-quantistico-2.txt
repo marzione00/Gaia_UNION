@@ -136,7 +136,7 @@ Confronta $\cos^2\tfrac u2$ ed $e^{-u^2/4}$ per $u=0{,}5$, $u=1$ e $u=2$.
 **La lettura.** Finché i dati vicini distano meno di un radiante i due kernel sono quasi la stessa cosa. La differenza sta lontano: la campana muore, il coseno torna.
 @ **The reading.** As long as neighbouring data are less than a radian apart the two kernels are almost the same thing. The difference lies far away: the bell dies out, the cosine comes back.
 :::
-```python Due anelli e tre kernel ¦ Two rings and three kernels
+```qiskit Due anelli e tre kernel ¦ Two rings and three kernels
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector

@@ -142,7 +142,7 @@ Il minimo della curva vera è $-1{,}1373$ hartree, a $0{,}735$ Å. Due atomi sep
 **La misura.** L'esperimento dà circa $4{,}7$. Lo scarto viene dalla base troppo piccola: nessuna macchina quantistica, risolvendo questo modello, farebbe meglio.
 :::
 
-```python VQE per la molecola di idrogeno
+```qiskit VQE per la molecola di idrogeno
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp, Statevector
