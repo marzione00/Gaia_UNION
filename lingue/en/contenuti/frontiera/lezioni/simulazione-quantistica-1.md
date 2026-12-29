@@ -44,7 +44,7 @@ The gap is halved for every magnet added, and four halvings make one sixteenth. 
 :::
 
 ::: laboratorio catene
-{"vista":"livelli","qubit":4,"campo":0.5}
+{"vista":"livelli","qubit":4,"campo":0.5,"scelte":[{"nome":"four spins","qubit":4,"campo":0.5},{"nome":"eight spins","qubit":8,"campo":0.5},{"nome":"twelve spins","qubit":12,"campo":1}]}
 ---
 Take the spins to eight and check the prediction. Then slide the field from $0$ to $2$: where does the orange line leave the blue one? Look at the mean of $X$: does it grow suddenly or gently? Repeat with twelve spins.
 :::
@@ -96,7 +96,7 @@ The trace is zero and the determinant is $-(J^2+4h^2)$: the eigenvalues are oppo
 
 **The ground state.** The matrix is $-(J\,Z+2h\,X)$ in the basis $\ket s,\ket t$: a quantity of a single qubit, with its axis in the direction $(2h,0,J)$. Its lowest state points along that axis, which makes with the vertical an angle $2\varphi$ of tangent $\tfrac{2h}J$. $\square$
 
-**The mean is a sum.** For every state $\braket{\psi|H|\psi}=\sum_ka_k\braket{\psi|P_k|\psi}$, because the inner product is linear. It holds even when the strings disagree with one another: means add up, single readings do not. $\square$
+**The mean is a sum.** For every state $\bra{\psi}H\ket{\psi}=\sum_ka_k\bra{\psi}P_k\ket{\psi}$, because the inner product is linear. It holds even when the strings disagree with one another: means add up, single readings do not. $\square$
 
 ## Worked examples {#esempi}
 

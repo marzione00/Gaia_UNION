@@ -42,7 +42,7 @@ Four and a half, three quarters. Every edge is judged by looking only at the nod
 :::
 
 ::: laboratorio variazioni
-{"vista":"taglio","grafo":"anello","strati":1,"gamma":0.3,"beta":0.2}
+{"vista":"taglio","grafo":"anello","strati":1,"gamma":0.3,"beta":0.2,"scelte":[{"nome":"ring of six","grafo":"anello"},{"nome":"ring of five","grafo":"dispari"},{"nome":"square with roof","grafo":"casa"},{"nome":"cube","grafo":"cubo"}]}
 ---
 Look for the best angles by hand, then ask the laboratory for them. Add layers one at a time. Repeat with the odd ring and with the cube: on which graph does a single layer give less?
 :::
@@ -70,7 +70,7 @@ For every edge the phase is a two-qubit gate, $R_{zz}(-\gamma)$, that is two CNO
 
 ::: metodo QAOA, quantum approximate optimisation
 1. Translate the problem into a cost $C$ made of $Z$s and products of $Z$s.
-2. Choose the number of layers $p$ and look for the angles that make $\braket{\gamma,\beta|C|\gamma,\beta}$ largest.
+2. Choose the number of layers $p$ and look for the angles that make $\bra{\gamma,\beta}C\ket{\gamma,\beta}$ largest.
 3. With those angles run the circuit many times and count the cuts of every reading.
 4. Keep the best reading: counting the cuts of a division is immediate.
 :::
@@ -93,13 +93,13 @@ The most studied case so far is a row of $n$ signs $\pm1$ that resembles itself 
 
 ## The proofs {#dimostrazione}
 
-**The mixing seen from an edge.** One needs $\braket{Z_aZ_b}$ at the end. From $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, with $c=\cos2\beta$ and $s=\sin2\beta$,
+**The mixing seen from an edge.** One needs $\langle Z_aZ_b\rangle$ at the end. From $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, with $c=\cos2\beta$ and $s=\sin2\beta$,
 
 $$Z_aZ_b\;\to\;c^2Z_aZ_b+cs\,(Z_aY_b+Y_aZ_b)+s^2Y_aY_b.$$
 
 **The phase seen from an edge.** The phases are $e^{i\gamma Z_uZ_v/2}$, one per edge, up to a common factor. Those that do not touch qubit $b$ commute with $Z_aY_b$ and disappear. Every edge $(b,v)$ changes $Y_b$ into $Y_b(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ instead. On the state $\ket{+\cdots+}$ only the strings of $X$ matter. In $Z_aY_b\prod_v(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ a single one arises: the sine is taken from the edge $(b,a)$, which cancels $Z_a$, and the cosine from the other $d-1$. Since $iY_bZ_b=-X_b$, the result is $-\sin\gamma\cos^{d-1}\gamma$. The same holds for $Y_aZ_b$.
 
-**The other two terms.** $Z_aZ_b$ commutes with the phases and on $\ket{+\cdots+}$ is worth zero. $Y_aY_b$ would give a string of $X$ only with a neighbour shared by $a$ and $b$, that is with a triangle. What remains is $\braket{Z_aZ_b}=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, and the probability of the cut is $\tfrac{1-\braket{Z_aZ_b}}2$. $\square$
+**The other two terms.** $Z_aZ_b$ commutes with the phases and on $\ket{+\cdots+}$ is worth zero. $Y_aY_b$ would give a string of $X$ only with a neighbour shared by $a$ and $b$, that is with a triangle. What remains is $\langle Z_aZ_b\rangle=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, and the probability of the cut is $\tfrac{1-\langle Z_aZ_b\rangle}2$. $\square$
 
 ## Worked examples {#esempi}
 

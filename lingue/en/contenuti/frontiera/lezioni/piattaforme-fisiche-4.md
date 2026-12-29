@@ -292,6 +292,6 @@ On a circuit the expected errors are $0.3$ for single gates, $1.3$ for pairs, $0
 
 **Before this lesson**: [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3); [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4).
 
-**After this lesson**: [The repetition code](unit:correzione-degli-errori-1).
+**After this lesson**: [The repetition code](unit:correzione-degli-errori-1); [Analogue and digital simulators](unit:simulazione-quantistica-4); [Error mitigation and limits](unit:metodi-variazionali-vqe-e-qaoa-4).
 
 **Further reading**: E. Magesan, J. M. Gambetta, J. Emerson, “Scalable and robust randomized benchmarking of quantum processes”, 2011; A. W. Cross and others, “Validating quantum computers using randomized model circuits”, 2019; Google Quantum AI, *Willow Spec Sheet*, 2024; A. Ransford and others, “A 98-qubit trapped-ion quantum computer with all-to-all connectivity”, 2026.

@@ -47,7 +47,7 @@ La **distanza** fra i due stati si dimezza, e la somiglianza è un quadrato: la 
 @ The **distance** between the two states is halved, and the resemblance is a square: the shortfall falls to about a quarter, here even a little more. The last answer would hold on a noisy machine, and the laboratory simulates a perfect one.
 :::
 ::: laboratorio catene
-{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1}
+{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1,"scelte":[{"nome":"⟦otto passi¦eight steps⟧","passi":8,"ordine":1},{"nome":"⟦sedici passi¦sixteen steps⟧","passi":16,"ordine":1},{"nome":"⟦secondo ordine¦second order⟧","passi":8,"ordine":2}]}
 ---
 Aumenta i passi finché i punti cadono sulla curva. Poi torna a otto e scegli il secondo ordine: quanti passi del primo ordine servono per fare altrettanto? Infine porta il campo a zero, e spiega perché ne basta uno.
 @ Increase the steps until the points fall on the curve. Then go back to eight and choose the second order: how many first-order steps are needed to do as well? Finally take the field to zero, and explain why one is enough.

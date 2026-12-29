@@ -42,7 +42,7 @@ A hundred million, a thousand times as many. The mean similarity is halved for e
 :::
 
 ::: laboratorio codifiche
-{"vista":"concentra","qubit":4,"guarda":"somiglianze"}
+{"vista":"concentra","qubit":4,"guarda":"somiglianze","scelte":[{"nome":"four qubits","qubit":4},{"nome":"ten qubits","qubit":10},{"nome":"twenty qubits","qubit":20}]}
 ---
 Read the mean with $4$, $10$ and $20$ qubits. Compare the fluctuation with the mean: which falls faster? Switch to the slopes: from which number of qubits does the cost that looks at one qubit at a time become the easiest to train?
 :::
@@ -79,7 +79,7 @@ If $k(\vect x_i,\vect x_j)=0$ for every pair of different data, a kernel classif
 **What the comparisons say.** In $2024$ Joseph Bowles, Shahnawaz Ahmed and Maria Schuld tested twelve quantum models on six problems and $160$ data sets, with the same care reserved for the opponents. The ordinary models, taken without adjustments, won overall. Removing entanglement from the quantum models the result often stayed the same or improved. These are tests on small problems and ordinary data, and on those the judgement is clear.
 
 ::: legge Advantage in learning from two copies
-Let $\rho$ be an unknown state of $n$ qubits. To estimate $|\braket P|$ on **all** the Pauli strings, joint measurements on pairs of copies are enough, in a number proportional to $n$. Measuring one copy at a time the number of copies grows exponentially with $n$, whatever the subsequent processing.
+Let $\rho$ be an unknown state of $n$ qubits. To estimate $|\langle P\rangle|$ on **all** the Pauli strings, with a fixed precision, joint measurements on pairs of copies are enough, in a number proportional to $n$. Measuring one copy at a time the number of copies grows exponentially with $n$, whatever the subsequent processing.
 :::
 
 Here the advantage is a theorem, and concerns **how many experiments** are needed, regardless of computing power. In $2022$ a group led by Hsin-Yuan Huang showed it on a Google processor, with experiments of up to $40$ qubits and $1300$ gates. The condition is that the data are quantum states, supplied by a sensor or by another machine, and kept in a quantum memory.
@@ -102,7 +102,7 @@ Three routes remain alive. The first uses quantum machines to learn from **quant
 
 **The identity table.** The classifier is $f(\vect x)=\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$. On a training datum a single term remains, $f(\vect x_j)=\alpha_jy_j+b$, and with $\alpha_j$ large enough the sign is that of $y_j$. On a new datum all the $k$s are zero, and $f(\vect x)=b$. $\square$
 
-**Why two copies are enough.** Two strings $P$ and $Q$ either commute or change sign: $PQ=\pm QP$. On the pairs the sign appears twice: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. So the quantities $P\otimes P$ **all** commute with each other, and a single measurement on the pair reads them together. The mean value is $\braket{P\otimes P}_{\rho\otimes\rho}=\braket P_\rho^2$, from which $|\braket P|$. With $N$ pairs the error on each square is about $\tfrac1{\sqrt N}$, and for it to hold together for all the $4^n$ strings it is enough that $N$ is proportional to $\log4^n$, that is to $n$. $\square$
+**Why two copies are enough.** Two strings $P$ and $Q$ either commute or change sign: $PQ=\pm QP$. On the pairs the sign appears twice: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. So the quantities $P\otimes P$ **all** commute with each other, and a single measurement on the pair reads them together. The mean value is $\langle P\otimes P\rangle_{\rho\otimes\rho}=\langle P\rangle_\rho^2$, from which $|\langle P\rangle|$. With $N$ pairs the error on each square is about $\tfrac1{\sqrt N}$, and for it to hold together for all the $4^n$ strings it is enough that $N$ is proportional to $\log4^n$, that is to $n$. $\square$
 
 ## Worked examples {#esempi}
 
@@ -123,9 +123,9 @@ With $n=20$ measurements, each with typical difference $1$, compare the similari
 :::
 
 ::: esempio Three strings read together
-An unknown qubit has $\braket X$, $\braket Y$, $\braket Z$. On one copy the three measurements exclude each other. Which quantities are read together on two copies? What is lost?
+An unknown qubit has $\langle X\rangle$, $\langle Y\rangle$, $\langle Z\rangle$. On one copy the three measurements exclude each other. Which quantities are read together on two copies? What is lost?
 
-**The quantities.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ commute: the measurement in the [Bell basis](unit:sistemi-composti-ed-entanglement-2) gives all three, and the means are $\braket X^2$, $\braket Y^2$, $\braket Z^2$.
+**The quantities.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ commute: the measurement in the [Bell basis](unit:sistemi-composti-ed-entanglement-2) gives all three, and the means are $\langle X\rangle^2$, $\langle Y\rangle^2$, $\langle Z\rangle^2$.
 
 **The loss.** The signs. They are recovered with other measurements, still in a number proportional to $n$.
 :::

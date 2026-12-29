@@ -42,7 +42,7 @@ I legami aumentano di un quarto, e servono un po' più passi per tenere fermo l'
 :::
 
 ::: laboratorio catene
-{"vista":"costi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001}
+{"vista":"costi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001,"scelte":[{"nome":"una macchina di oggi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001},{"nome":"qubit corretti","qubit":60,"tempo":10,"errore":0.01,"guasto":1e-08},{"nome":"tempo breve","qubit":50,"tempo":1,"errore":0.1,"guasto":0.001}]}
 ---
 Trova il numero di spin a cui la memoria supera la linea. Con un errore di uno su mille per porta, quante esecuzioni finiscono senza guasti? Abbassa l'errore finché diventano più della metà: a che valore sei arrivato? Quali macchine ci riescono?
 :::
@@ -98,7 +98,7 @@ Alcuni batteri trasformano l'azoto dell'aria in ammoniaca a temperatura ambiente
 
 **Il numero delle porte.** Nel secondo ordine l'errore è al più $\tfrac{t^3}{r^2}\bigl(\tfrac{16(n-1)}{12}+\tfrac{16(n-2)+8}{24}\bigr)$ con $J=h=1$. Per $n$ grande la parentesi vale circa $\tfrac{16n}{12}+\tfrac{16n}{24}=2n$. Imponendo $\tfrac{2nt^3}{r^2}=\varepsilon$ si ha $r=\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}$. I CNOT sono $2(n-1)r\approx2n\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}=2\sqrt2\,\tfrac{(nt)^{3/2}}{\sqrt\varepsilon}$. $\square$
 
-**L'energia si conserva.** Nell'evoluzione esatta $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, e $H$ si scambia con $e^{-iHt}$, che è una serie di sue potenze. Quindi $\braket{\psi(t)|H|\psi(t)}=\braket{\psi(0)|e^{iHt}He^{-iHt}|\psi(0)}=\braket{\psi(0)|H|\psi(0)}$. Se una macchina mostra un'energia media che cambia, sta sbagliando: per il rumore, o per passi troppo lunghi. $\square$
+**L'energia si conserva.** Nell'evoluzione esatta $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, e $H$ si scambia con $e^{-iHt}$, che è una serie di sue potenze. Quindi $\bra{\psi(t)}H\ket{\psi(t)}=\bra{\psi(0)}e^{iHt}He^{-iHt}\ket{\psi(0)}=\bra{\psi(0)}H\ket{\psi(0)}$. Se una macchina mostra un'energia media che cambia, sta sbagliando: per il rumore, o per passi troppo lunghi. $\square$
 
 **Poco intreccio, pochi numeri.** Si tagli la catena in due metà. Per la [decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3) lo stato è una somma di $\chi$ prodotti. Se $\chi$ resta piccolo a ogni taglio, bastano circa $2n\chi^2$ numeri al posto di $2^n$: ogni spin porta una tabella con $\chi$ righe, $\chi$ colonne e due strati. Con $n=100$ e $\chi=100$ sono due milioni. Per uno stato molto intrecciato però $\chi$ arriva a $2^{n/2}$, e il vantaggio sparisce. $\square$
 

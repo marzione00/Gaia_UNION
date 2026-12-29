@@ -42,7 +42,7 @@ Cento milioni, mille volte tante. La somiglianza media si dimezza a ogni qubit, 
 :::
 
 ::: laboratorio codifiche
-{"vista":"concentra","qubit":4,"guarda":"somiglianze"}
+{"vista":"concentra","qubit":4,"guarda":"somiglianze","scelte":[{"nome":"quattro qubit","qubit":4},{"nome":"dieci qubit","qubit":10},{"nome":"venti qubit","qubit":20}]}
 ---
 Leggi la media con $4$, $10$ e $20$ qubit. Confronta l'oscillazione con la media: quale cala più in fretta? Passa alle pendenze: da quale numero di qubit il costo che guarda un qubit alla volta diventa il più facile da addestrare?
 :::
@@ -79,7 +79,7 @@ Se $k(\vect x_i,\vect x_j)=0$ per ogni coppia di dati diversi, un classificatore
 **Che cosa dicono i confronti.** Nel $2024$ Joseph Bowles, Shahnawaz Ahmed e Maria Schuld hanno provato dodici modelli quantistici su sei problemi e $160$ insiemi di dati, con la stessa cura riservata agli avversari. I modelli ordinari, presi senza ritocchi, hanno vinto nel complesso. Togliendo l'intreccio dai modelli quantistici il risultato spesso restava uguale o migliorava. Sono prove su problemi piccoli e dati ordinari, e su quelli il giudizio è netto.
 
 ::: legge Vantaggio nell'apprendimento da due copie
-Sia $\rho$ uno stato ignoto di $n$ qubit. Per stimare $|\braket P|$ su **tutte** le stringhe di Pauli bastano misure congiunte su coppie di copie, in numero proporzionale a $n$. Misurando una copia alla volta il numero delle copie cresce in modo esponenziale con $n$, qualunque sia l'elaborazione successiva.
+Sia $\rho$ uno stato ignoto di $n$ qubit. Per stimare $|\langle P\rangle|$ su **tutte** le stringhe di Pauli con una precisione fissata bastano misure congiunte su coppie di copie, in numero proporzionale a $n$. Misurando una copia alla volta il numero delle copie cresce in modo esponenziale con $n$, qualunque sia l'elaborazione successiva.
 :::
 
 Qui il vantaggio è un teorema, e riguarda **quanti esperimenti** servono, a prescindere dalla potenza di calcolo. Nel $2022$ un gruppo guidato da Hsin-Yuan Huang lo ha mostrato su un processore di Google, con esperimenti fino a $40$ qubit e $1300$ porte. La condizione è che i dati siano stati quantistici, forniti da un sensore o da un'altra macchina, e conservati in una memoria quantistica.
@@ -102,7 +102,7 @@ Tre strade restano vive. La prima usa macchine quantistiche per imparare da **si
 
 **La tabella identità.** Il classificatore è $f(\vect x)=\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$. Su un dato di addestramento resta un termine solo, $f(\vect x_j)=\alpha_jy_j+b$, e con $\alpha_j$ abbastanza grande il segno è quello di $y_j$. Su un dato nuovo tutti i $k$ sono zero, e $f(\vect x)=b$. $\square$
 
-**Perché due copie bastano.** Due stringhe $P$ e $Q$ si scambiano oppure cambiano segno: $PQ=\pm QP$. Sulle coppie il segno si presenta due volte: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. Quindi le grandezze $P\otimes P$ si scambiano **tutte** fra loro, e una sola misura sulla coppia le legge insieme. Il valore medio è $\braket{P\otimes P}_{\rho\otimes\rho}=\braket P_\rho^2$, da cui $|\braket P|$. Con $N$ coppie l'errore su ciascun quadrato è circa $\tfrac1{\sqrt N}$, e perché valga insieme per tutte le $4^n$ stringhe basta $N$ proporzionale a $\log4^n$, cioè a $n$. $\square$
+**Perché due copie bastano.** Due stringhe $P$ e $Q$ si scambiano oppure cambiano segno: $PQ=\pm QP$. Sulle coppie il segno si presenta due volte: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. Quindi le grandezze $P\otimes P$ si scambiano **tutte** fra loro, e una sola misura sulla coppia le legge insieme. Il valore medio è $\langle P\otimes P\rangle_{\rho\otimes\rho}=\langle P\rangle_\rho^2$, da cui $|\langle P\rangle|$. Con $N$ coppie l'errore su ciascun quadrato è circa $\tfrac1{\sqrt N}$, e perché valga insieme per tutte le $4^n$ stringhe basta $N$ proporzionale a $\log4^n$, cioè a $n$. $\square$
 
 ## Esempi svolti {#esempi}
 
@@ -123,9 +123,9 @@ Con $n=20$ misure, ciascuna con differenza tipica $1$, confronta la somiglianza 
 :::
 
 ::: esempio Tre stringhe lette insieme
-Un qubit ignoto ha $\braket X$, $\braket Y$, $\braket Z$. Su una copia le tre misure si escludono. Quali grandezze si leggono insieme su due copie? Che cosa si perde?
+Un qubit ignoto ha $\langle X\rangle$, $\langle Y\rangle$, $\langle Z\rangle$. Su una copia le tre misure si escludono. Quali grandezze si leggono insieme su due copie? Che cosa si perde?
 
-**Le grandezze.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ si scambiano: la misura nella [base di Bell](unit:sistemi-composti-ed-entanglement-2) le dà tutte e tre, e le medie sono $\braket X^2$, $\braket Y^2$, $\braket Z^2$.
+**Le grandezze.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ si scambiano: la misura nella [base di Bell](unit:sistemi-composti-ed-entanglement-2) le dà tutte e tre, e le medie sono $\langle X\rangle^2$, $\langle Y\rangle^2$, $\langle Z\rangle^2$.
 
 **La perdita.** I segni. Si recuperano con altre misure, in numero ancora proporzionale a $n$.
 :::

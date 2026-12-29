@@ -250,6 +250,6 @@ With eight clauses per variable almost no random formula has a solution. Why doe
 
 **Before this lesson**: [The Cook-Levin theorem](unit:p-np-e-np-completezza-3), [Approximation algorithms](unit:progettazione-di-algoritmi-4).
 
-**After this lesson**: [Space complexity](unit:spazio-casualita-e-bqp-1).
+**After this lesson**: [Space complexity](unit:spazio-casualita-e-bqp-1); [QAOA and maximum cut](unit:metodi-variazionali-vqe-e-qaoa-3).
 
 **Further reading**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

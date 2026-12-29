@@ -292,6 +292,6 @@ Su un circuito gli errori attesi sono $0{,}3$ per le porte singole, $1{,}3$ per 
 
 **Prima di questa lezione**: [Ioni intrappolati e atomi neutri](unit:piattaforme-fisiche-3); [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4).
 
-**Dopo questa lezione**: [Codice a ripetizione](unit:correzione-degli-errori-1).
+**Dopo questa lezione**: [Codice a ripetizione](unit:correzione-degli-errori-1); [Simulatori analogici e digitali](unit:simulazione-quantistica-4); [Mitigazione del rumore e limiti](unit:metodi-variazionali-vqe-e-qaoa-4).
 
 **Per approfondire**: E. Magesan, J. M. Gambetta, J. Emerson, «Scalable and robust randomized benchmarking of quantum processes», 2011; A. W. Cross e altri, «Validating quantum computers using randomized model circuits», 2019; Google Quantum AI, *Willow Spec Sheet*, 2024; A. Ransford e altri, «A 98-qubit trapped-ion quantum computer with all-to-all connectivity», 2026.

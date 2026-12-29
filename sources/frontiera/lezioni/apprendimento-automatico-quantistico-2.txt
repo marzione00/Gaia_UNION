@@ -45,7 +45,7 @@ Lo stesso. Un prodotto di coseni quadrati, vicino al suo centro, è quasi una ca
 @ The same. A product of squared cosines, near its centre, is almost a bell: for small distances $\cos^2\tfrac u2\approx e^{-u^2/4}$. On these data the quantum machine computes a similarity that a laptop obtains in a microsecond.
 :::
 ::: laboratorio codifiche
-{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1}
+{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1,"scelte":[{"nome":"⟦due anelli¦two rings⟧","dati":"anelli"},{"nome":"⟦due lune¦two moons⟧","dati":"lune"},{"nome":"⟦scacchiera¦chessboard⟧","dati":"scacchi"}]}
 ---
 Porta la scala a $4$ e guarda la tabella: che cosa succede ai due riquadri blu, e agli errori sui punti nuovi? Poi scegli le fasi incrociate e cerca la scala migliore. Quale delle tre codifiche tollera meglio una scala sbagliata?
 @ Take the scale to $4$ and look at the table: what happens to the two blue squares, and to the errors on new points? Then choose the crossed phases and look for the best scale. Which of the three encodings best tolerates a wrong scale?
@@ -57,7 +57,7 @@ Con scala $4$ i dati si avvolgono più volte attorno alla sfera, punti lontani r
 ::: definizione Kernel quantistico ¦ Quantum kernel
 Data una [mappa di codifica](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, il **kernel quantistico** è
 @ Given an [encoding map](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, the **quantum kernel** is
-= $$k(\vect x,\vect y)=|\braket{\phi(\vect x)|\phi(\vect y)}|^2.$$
+= $$k(\vect x,\vect y)=|\braket{\phi(\vect x)}{\phi(\vect y)}|^2.$$
 Vale $1$ per lo stesso dato, $0$ per stati ortogonali.
 @ It is $1$ for the same datum, $0$ for orthogonal states.
 :::
@@ -98,10 +98,10 @@ Nel $2021$ Yunchao Liu, Srinivasan Arunachalam e Kristan Temme hanno costruito u
 :::
 
 # dimostrazione
-**Il circuito misura il kernel.** Dopo andata e ritorno lo stato è $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. La probabilità di leggere tutti zeri è $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. Il vettore riga $\bra{0\dots0}S^\dagger(\vect y)$ è $\bra{\phi(\vect y)}$, quindi la probabilità è $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
-@ **The circuit measures the kernel.** After there and back the state is $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. The probability of reading all zeros is $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. The row vector $\bra{0\dots0}S^\dagger(\vect y)$ is $\bra{\phi(\vect y)}$, so the probability is $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
-**L'ammissibilità.** Con $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ si ha $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, un prodotto scalare fra matrici hermitiane. Per ogni scelta di numeri reali $c_i$
-@ **Admissibility.** With $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ we have $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, a dot product between Hermitian matrices. For every choice of real numbers $c_i$
+**Il circuito misura il kernel.** Dopo andata e ritorno lo stato è $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. La probabilità di leggere tutti zeri è $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. Il vettore riga $\bra{0\dots0}S^\dagger(\vect y)$ è $\bra{\phi(\vect y)}$, quindi la probabilità è $|\braket{\phi(\vect y)}{\phi(\vect x)}|^2$. $\square$
+@ **The circuit measures the kernel.** After there and back the state is $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. The probability of reading all zeros is $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. The row vector $\bra{0\dots0}S^\dagger(\vect y)$ is $\bra{\phi(\vect y)}$, so the probability is $|\braket{\phi(\vect y)}{\phi(\vect x)}|^2$. $\square$
+**L'ammissibilità.** Con $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ si ha $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, un prodotto scalare fra matrici hermitiane. Per ogni scelta di numeri reali $c_i$
+@ **Admissibility.** With $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ we have $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, a dot product between Hermitian matrices. For every choice of real numbers $c_i$
 = $$\sum_{i,j}c_ic_jk(\vect x_i,\vect x_j)=\text{tr}\Bigl(\sum_ic_i\rho(\vect x_i)\Bigr)^2\ge0,$$
 perché il quadrato di una matrice hermitiana ha autovalori non negativi. $\square$
 @ because the square of a Hermitian matrix has non-negative eigenvalues. $\square$
@@ -229,8 +229,8 @@ Quante coppie ha una tabella per $200$ dati? Quanto dura a cento microsecondi pe
 Mostra che con la codifica nelle ampiezze $k(\vect x,\vect y)$ è il quadrato del coseno dell'angolo fra i due vettori. Calcolalo per $(1,2)$ e $(2,1)$. Quale kernel ordinario gli corrisponde?
 @ Show that with amplitude encoding $k(\vect x,\vect y)$ is the square of the cosine of the angle between the two vectors. Compute it for $(1,2)$ and $(2,1)$. Which ordinary kernel corresponds to it?
 >>> soluzione
-**La formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, e il kernel ne è il quadrato.
-@ **The formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, and the kernel is its square.
+**La formula.** $\braket{\phi(\vect x)}{\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, e il kernel ne è il quadrato.
+@ **The formula.** $\braket{\phi(\vect x)}{\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, and the kernel is its square.
 ---
 **Il valore.** $\bigl(\tfrac45\bigr)^2=0{,}64$.
 @ **The value.** $\bigl(\tfrac45\bigr)^2=0.64$.
@@ -296,8 +296,8 @@ Una tabella di somiglianze misurata con $100$ esecuzioni per coppia ha un autova
 
 # sintesi
 ::: sintesi Che cosa portare con sé ¦ What to take away
-- Il kernel quantistico è $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, e si legge come frequenza degli zeri dopo andata e ritorno.
-@ The quantum kernel is $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, and is read as the frequency of zeros after there and back.
+- Il kernel quantistico è $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2$, e si legge come frequenza degli zeri dopo andata e ritorno.
+@ The quantum kernel is $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2$, and is read as the frequency of zeros after there and back.
 - È sempre ammissibile, e il classificatore che lo usa risolve un problema convesso.
 @ It is always admissible, and the classifier that uses it solves a convex problem.
 - Le coppie crescono con il quadrato dei dati, e ogni stima ha la sua incertezza.

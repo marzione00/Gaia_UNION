@@ -301,4 +301,6 @@ To reduce the physical qubits of a computation, which of these advances helps le
 
 **Before this lesson**: [The Steane code and stabilizers](unit:correzione-degli-errori-3); [Performance metrics](unit:piattaforme-fisiche-4).
 
+**After this lesson**: [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Analogue and digital simulators](unit:simulazione-quantistica-4).
+
 **Further reading**: A. Yu. Kitaev, “Fault-tolerant quantum computation by anyons”, 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, “Topological quantum memory”, 2002; Google Quantum AI, “Quantum error correction below the surface code threshold”, 2025; S. Bravyi and others, “High-threshold and low-overhead fault-tolerant quantum memory”, 2024.

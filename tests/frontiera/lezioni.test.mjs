@@ -305,6 +305,31 @@ test('i blocchi difettosi si fermano, e il dialetto del libro resta quello che e
     assert.ok(!parseChapter(testo).html.includes('fr-svolgimento'));
     assert.equal((leggiLezione(testo).html.match(/<li hidden>/g) || []).length, 1);
 });
+test('il segno \\braket ha sempre i suoi due argomenti', () => {
+    // con un argomento solo la macro si prende il carattere che segue, e la formula cambia senza dare errore
+    const gruppo = (s, i) => {
+        if (s[i] !== '{') return i + (s.slice(i).match(/^\\[a-zA-Z]+|^./)?.[0].length ?? 0);
+        let n = 0;
+        do n += s[i] === '{' ? 1 : s[i] === '}' ? -1 : 0;
+        while (++i < s.length && n);
+        return i;
+    };
+    for (const c of ['content/frontiera/lezioni/', 'lingue/en/contenuti/frontiera/lezioni/'])
+        for (const f of fs.readdirSync(new URL('../../' + c, import.meta.url)).filter(f => f.endsWith('.md'))) {
+            const s = leggi(c + f);
+            for (const { index } of s.matchAll(/\\braket/g)) {
+                const fine = gruppo(s, index + 7),
+                    primo = s
+                        .slice(index + 7, fine)
+                        .replace(/\\?\{[^{}]*\}/g, m => (m.includes('|') && !m.startsWith('\\') ? '|' : ''));
+                assert.ok(
+                    !primo.includes('|') && /^ ?[{\\\w]/.test(s.slice(fine)),
+                    `${c}${f}: ${s.slice(index, index + 40)}`
+                );
+            }
+        }
+});
+
 test('i conti della prima lezione tornano', () => {
     const M = [
             [2, 1],

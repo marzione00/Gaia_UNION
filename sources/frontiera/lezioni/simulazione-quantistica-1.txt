@@ -47,7 +47,7 @@ Il salto si divide per due a ogni magnete aggiunto, e quattro dimezzamenti fanno
 @ The gap is halved for every magnet added, and four halvings make one sixteenth. To go from "all up" to "all down" the field must flip them one after another, and every extra magnet is an extra obstacle. With $h=1.5$ the opposite happens: the gap stays close to $1$ however long the chain grows.
 :::
 ::: laboratorio catene
-{"vista":"livelli","qubit":4,"campo":0.5}
+{"vista":"livelli","qubit":4,"campo":0.5,"scelte":[{"nome":"⟦quattro spin¦four spins⟧","qubit":4,"campo":0.5},{"nome":"⟦otto spin¦eight spins⟧","qubit":8,"campo":0.5},{"nome":"⟦dodici spin¦twelve spins⟧","qubit":12,"campo":1}]}
 ---
 Porta gli spin a otto e controlla la previsione. Poi fai scorrere il campo da $0$ a $2$: dove la linea arancio si stacca dalla blu? Guarda la media di $X$: cresce di colpo o con calma? Ripeti con dodici spin.
 @ Take the spins to eight and check the prediction. Then slide the field from $0$ to $2$: where does the orange line leave the blue one? Look at the mean of $X$: does it grow suddenly or gently? Repeat with twelve spins.
@@ -97,8 +97,8 @@ La traccia è zero e il determinante è $-(J^2+4h^2)$: gli autovalori sono oppos
 @ The trace is zero and the determinant is $-(J^2+4h^2)$: the eigenvalues are opposite, with product $-(J^2+4h^2)$, that is $\pm\sqrt{J^2+4h^2}$. $\square$
 **Lo stato fondamentale.** La matrice è $-(J\,Z+2h\,X)$ nella base $\ket s,\ket t$: una grandezza di un qubit solo, con asse nella direzione $(2h,0,J)$. Il suo stato più basso punta lungo quell'asse, che forma con la verticale un angolo $2\varphi$ di tangente $\tfrac{2h}J$. $\square$
 @ **The ground state.** The matrix is $-(J\,Z+2h\,X)$ in the basis $\ket s,\ket t$: a quantity of a single qubit, with its axis in the direction $(2h,0,J)$. Its lowest state points along that axis, which makes with the vertical an angle $2\varphi$ of tangent $\tfrac{2h}J$. $\square$
-**La media è una somma.** Per ogni stato $\braket{\psi|H|\psi}=\sum_ka_k\braket{\psi|P_k|\psi}$, perché il prodotto interno è lineare. Vale anche quando le stringhe sono in disaccordo fra loro: le medie si sommano, le letture singole no. $\square$
-@ **The mean is a sum.** For every state $\braket{\psi|H|\psi}=\sum_ka_k\braket{\psi|P_k|\psi}$, because the inner product is linear. It holds even when the strings disagree with one another: means add up, single readings do not. $\square$
+**La media è una somma.** Per ogni stato $\bra{\psi}H\ket{\psi}=\sum_ka_k\bra{\psi}P_k\ket{\psi}$, perché il prodotto interno è lineare. Vale anche quando le stringhe sono in disaccordo fra loro: le medie si sommano, le letture singole no. $\square$
+@ **The mean is a sum.** For every state $\bra{\psi}H\ket{\psi}=\sum_ka_k\bra{\psi}P_k\ket{\psi}$, because the inner product is linear. It holds even when the strings disagree with one another: means add up, single readings do not. $\square$
 
 # esempi
 ::: esempio Livelli di tre spin in assenza di campo ¦ Levels of three spins without a field

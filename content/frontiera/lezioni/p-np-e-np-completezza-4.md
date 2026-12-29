@@ -250,6 +250,6 @@ Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perch
 
 **Prima di questa lezione**: [Teorema di Cook e Levin](unit:p-np-e-np-completezza-3), [Algoritmi di approssimazione](unit:progettazione-di-algoritmi-4).
 
-**Dopo questa lezione**: [Complessità in spazio](unit:spazio-casualita-e-bqp-1).
+**Dopo questa lezione**: [Complessità in spazio](unit:spazio-casualita-e-bqp-1); [QAOA e taglio massimo](unit:metodi-variazionali-vqe-e-qaoa-3).
 
 **Per approfondire**: M. J. H. Heule, O. Kullmann, V. W. Marek, *Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer*, 2016; R. G. Downey, M. R. Fellows, *Fundamentals of Parameterized Complexity*, 2013.

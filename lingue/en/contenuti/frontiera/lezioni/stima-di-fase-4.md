@@ -274,6 +274,6 @@ You want to halve the error on an energy. What must double?
 
 **Before this lesson**: [Precision of the estimate](unit:stima-di-fase-3); [Geometric interpretation](unit:algoritmo-di-grover-2).
 
-**After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1).
+**After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1); [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Further reading**: D. S. Abrams, S. Lloyd, “Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors”, 1999; G. Brassard, P. Høyer, A. Tapp, “Quantum counting”, 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, “Simulated quantum computation of molecular energies”, 2005.

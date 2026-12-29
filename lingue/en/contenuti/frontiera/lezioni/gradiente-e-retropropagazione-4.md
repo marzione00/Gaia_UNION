@@ -266,6 +266,6 @@ You double the number of neurons in every layer and leave the deviation of the s
 
 **Before this lesson**: [Training algorithms](unit:gradiente-e-retropropagazione-3).
 
-**After this lesson**: [Discrete convolution](unit:reti-convoluzionali-1); [Block architecture](unit:transformer-3).
+**After this lesson**: [Discrete convolution](unit:reti-convoluzionali-1); [Block architecture](unit:transformer-3); [Ansatz and parameter-shift rule](unit:metodi-variazionali-vqe-e-qaoa-2).
 
 **Further reading**: K. He, X. Zhang, S. Ren, J. Sun, “Deep Residual Learning for Image Recognition”, 2015; X. Glorot, Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks”, 2010; N. Srivastava and others, “Dropout”, *JMLR*, 2014.

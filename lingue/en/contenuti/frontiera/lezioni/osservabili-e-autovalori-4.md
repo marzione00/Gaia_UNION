@@ -261,6 +261,6 @@ A wave has a frequency wrong by $2$ megahertz. With what strength does it distur
 
 **Before this lesson**: [Commutators and uncertainty](unit:osservabili-e-autovalori-3); [Phase interferometry](unit:qubit-4).
 
-**After this lesson**: [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Composite pulses](unit:porte-a-un-qubit-4), for wrong pushes; [Temperature and state preparation](unit:piattaforme-fisiche-1), for real machines.
+**After this lesson**: [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Composite pulses](unit:porte-a-un-qubit-4), for wrong pushes; [Temperature and state preparation](unit:piattaforme-fisiche-1), for real machines; [Hamiltonian and energy levels](unit:simulazione-quantistica-1).
 
 **Further reading**: R. Feynman, *The Feynman Lectures on Physics*, volume III, chapters 8 and 9; J. J. Sakurai, *Modern Quantum Mechanics*, sections 2.1 and 5.5; P. Krantz and others, “A quantum engineer's guide to superconducting qubits”, 2019.

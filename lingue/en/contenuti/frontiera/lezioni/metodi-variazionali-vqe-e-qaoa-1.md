@@ -42,7 +42,7 @@ It is wrong by $278$ thousandths. At a large distance the two atoms are separate
 :::
 
 ::: laboratorio variazioni
-{"vista":"molecola","distanza":0.75,"gradi":0}
+{"vista":"molecola","distanza":0.75,"gradi":0,"scelte":[{"nome":"molecule at equilibrium","distanza":0.75,"gradi":0},{"nome":"nuclei moved apart","distanza":2,"gradi":-13},{"nome":"atoms almost separate","distanza":3,"gradi":0}]}
 ---
 Move the angle until the sentence at the bottom announces chemical precision. Try to go below the dashed line: do you manage? Then take the distance to $2$ Å without touching the angle, and look for the minimum again.
 :::
@@ -52,13 +52,13 @@ The orange point slides along the curve and touches the dashed line at a single 
 ## The formalism {#formalismo}
 
 ::: definizione Trial state and ansatz
-A circuit $U(\theta)$ with parameters $\theta=(\theta_1,\dots,\theta_p)$ prepares the **trial state** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. The form chosen for the circuit is called an **ansatz**, a German word that means "initial set-up". Its mean energy is $E(\theta)=\braket{\psi(\theta)|H|\psi(\theta)}$.
+A circuit $U(\theta)$ with parameters $\theta=(\theta_1,\dots,\theta_p)$ prepares the **trial state** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. The form chosen for the circuit is called an **ansatz**, a German word that means "initial set-up". Its mean energy is $E(\theta)=\bra{\psi(\theta)}H\ket{\psi(\theta)}$.
 :::
 
 ::: legge Variational principle
 If $E_0$ is the smallest eigenvalue of $H$, every state $\ket\psi$ has mean energy
 
-$$\braket{\psi|H|\psi}\ge E_0,$$
+$$\bra{\psi}H\ket{\psi}\ge E_0,$$
 
 and equality holds only if $\ket\psi$ is a ground state.
 :::
@@ -87,9 +87,9 @@ $$H=-0.3387\,I-0.7775\,Z+0.1818\,X.$$
 The $Z$ distinguishes the two configurations, the $X$ mixes them. With $\ket{\psi(\theta)}=R_y(\theta)\ket0$ we have $\langle Z\rangle=\cos\theta$ and $\langle X\rangle=\sin\theta$, so $E(\theta)=-0.3387-0.7775\cos\theta+0.1818\sin\theta$.
 
 ::: legge Second-order error
-Let $F=|\braket{e_0|\psi}|^2$ be the [fidelity](unit:matrici-densita-e-canali-3) of $\ket\psi$ with the ground state $\ket{e_0}$, $\Delta$ the gap between $E_0$ and the next level, $E_{\max}$ the highest level. Then
+Let $F=|\braket{e_0}{\psi}|^2$ be the [fidelity](unit:matrici-densita-e-canali-3) of $\ket\psi$ with the ground state $\ket{e_0}$, $\Delta$ the gap between $E_0$ and the next level, $E_{\max}$ the highest level. Then
 
-$$(1-F)\,\Delta\;\le\;\braket{\psi|H|\psi}-E_0\;\le\;(1-F)\,(E_{\max}-E_0).$$
+$$(1-F)\,\Delta\;\le\;\bra{\psi}H\ket{\psi}-E_0\;\le\;(1-F)\,(E_{\max}-E_0).$$
 :::
 
 If the amplitudes are wrong by $\epsilon$, $1-F$ is worth about $\epsilon^2$, and so is the error of the energy. It can also be read in reverse: an energy close to $E_0$ guarantees a close state, provided the gap is large.
@@ -104,13 +104,13 @@ Every orbital is a sum of three Gaussian bells centred on a nucleus, a choice fr
 
 **The principle.** Let $E_0\le E_1\le\dots$ be the levels and $\ket{e_j}$ the eigenstates, which form an [orthonormal basis](unit:osservabili-e-autovalori-2). Write $\ket\psi=\sum_jc_j\ket{e_j}$ with $\sum_j|c_j|^2=1$. Then
 
-$$\braket{\psi|H|\psi}=\sum_j|c_j|^2E_j\;\ge\;\sum_j|c_j|^2E_0=E_0.$$
+$$\bra{\psi}H\ket{\psi}=\sum_j|c_j|^2E_j\;\ge\;\sum_j|c_j|^2E_0=E_0.$$
 
 The mean energy is a weighted mean of the levels, and a mean stays above the smallest. Equality requires $c_j=0$ whenever $E_j>E_0$. $\square$
 
-**The second-order error.** With a single ground state $F=|c_0|^2$. So $\braket{\psi|H|\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Every difference lies between $\Delta$ and $E_{\max}-E_0$, and the weights add up to $1-F$. $\square$
+**The second-order error.** With a single ground state $F=|c_0|^2$. So $\bra{\psi}H\ket{\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Every difference lies between $\Delta$ and $E_{\max}-E_0$, and the weights add up to $1-F$. $\square$
 
-**It also holds with noise.** A mixed state is a mixture of states $\ket{\psi_i}$ with probabilities $p_i$, and its mean energy is $\sum_ip_i\braket{\psi_i|H|\psi_i}\ge E_0$. Noise leaves the mean energy of any state at or above $E_0$. $\square$
+**It also holds with noise.** A mixed state is a mixture of states $\ket{\psi_i}$ with probabilities $p_i$, and its mean energy is $\sum_ip_i\bra{\psi_i}H\ket{\psi_i}\ge E_0$. Noise shifts the mean energy, and in any case leaves it at $E_0$ or above. $\square$
 
 ## Worked examples {#esempi}
 
@@ -244,11 +244,11 @@ A trial state gives $-1.1200$, with no uncertainty. The gap of the model is $\De
 ::: esercizio First excited level [avanzato]
 You have found the ground state $\ket{e_0}$, unique, and want $E_1$ with the same method. Show that $H'=H+\beta\ket{e_0}\!\bra{e_0}$ has $E_1$ as its lowest level, if $\beta$ exceeds the gap. What must be measured in addition?
 >>> soluzione
-**The new levels.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, and for $j\ge1$ we have $H'\ket{e_j}=E_j\ket{e_j}$, because $\braket{e_0|e_j}=0$. The eigenstates are the same.
+**The new levels.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, and for $j\ge1$ we have $H'\ket{e_j}=E_j\ket{e_j}$, because $\braket{e_0}{e_j}=0$. The eigenstates are the same.
 ---
 **The lowest.** If $\beta>E_1-E_0$, the old level rises above $E_1$, and the minimum becomes $E_1$.
 ---
-**The extra measurement.** $\braket{\psi|H'|\psi}=\braket{\psi|H|\psi}+\beta\,|\braket{e_0|\psi}|^2$: the similarity with the state already found is needed. It is obtained by running one circuit and then the other in reverse, and counting the zeros. $\square$
+**The extra measurement.** $\bra{\psi}H'\ket{\psi}=\bra{\psi}H\ket{\psi}+\beta\,|\braket{e_0}{\psi}|^2$: the similarity with the state already found is needed. It is obtained by running one circuit and then the other in reverse, and counting the zeros. $\square$
 :::
 
 ## Did you get it? {#domande}

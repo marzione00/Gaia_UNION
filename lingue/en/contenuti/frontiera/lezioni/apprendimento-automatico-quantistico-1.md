@@ -42,7 +42,7 @@ The reading is a wave, $\cos(wx-\varphi)$, and changes sign every $\tfrac\pi w$.
 :::
 
 ::: laboratorio codifiche
-{"vista":"angoli","dati":"alterni","scala":0.5,"giro":0}
+{"vista":"angoli","dati":"alterni","scala":0.5,"giro":0,"scelte":[{"nome":"alternating classes","dati":"alterni"},{"nome":"two sides","dati":"lati"},{"nome":"centre and edges","dati":"centro"}]}
 ---
 Increase the scale a tenth at a time: how many data are well classified at $0.5$, at $1$, at $2.4$, at $5$? Move the turn as well. For which interval of scales are all ten in place?
 :::
@@ -66,7 +66,7 @@ The first serves when the circuit must **compute** on the data, like [Shor's mod
 ::: legge Similarity in angle encoding
 Two data encoded with the same scale $w$ have similarity
 
-$$|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\prod_j\cos^2\frac{w(x_j-y_j)}2.$$
+$$|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\prod_j\cos^2\frac{w(x_j-y_j)}2.$$
 
 It depends only on the differences, and two values $\tfrac{2\pi}w$ apart give the same state.
 :::
@@ -74,10 +74,10 @@ It depends only on the differences, and two values $\tfrac{2\pi}w$ apart give th
 ::: lettura Data on the sphere and reading
 {"w":436,"h":212,"items":[{"t":"line","p":[24,108,212,108],"c":"muted","w":1.8},{"t":"circle","p":[36.400000000000006,108,6],"c":"force","parte":"a"},{"t":"circle","p":[273.8,156.2,6],"c":"force","parte":"a"},{"t":"circle","p":[77.2,108,6],"c":"force","parte":"a"},{"t":"circle","p":[262.8,77.1,6],"c":"force","parte":"a"},{"t":"circle","p":[124.8,108,6],"c":"accent","parte":"b"},{"t":"circle","p":[344.0,35.3,6],"c":"accent","parte":"b"},{"t":"circle","p":[155.4,108,6],"c":"accent","parte":"b"},{"t":"circle","p":[394.0,70.9,6],"c":"accent","parte":"b"},{"t":"circle","p":[203.0,108,6],"c":"force","parte":"a"},{"t":"circle","p":[381.3,161.3,6],"c":"force","parte":"a"},{"t":"poly","pts":[[404.0,108.0],[403.6,115.7],[402.4,123.4],[400.4,130.9],[397.6,138.1],[394.1,145.0],[389.9,151.5],[385.0,157.5],[379.5,163.0],[373.5,167.9],[367.0,172.1],[360.1,175.6],[352.9,178.4],[345.4,180.4],[337.7,181.6],[330.0,182.0],[322.3,181.6],[314.6,180.4],[307.1,178.4],[299.9,175.6],[293.0,172.1],[286.5,167.9],[280.5,163.0],[275.0,157.5],[270.1,151.5],[265.9,145.0],[262.4,138.1],[259.6,130.9],[257.6,123.4],[256.4,115.7],[256.0,108.0],[256.4,100.3],[257.6,92.6],[259.6,85.1],[262.4,77.9],[265.9,71.0],[270.1,64.5],[275.0,58.5],[280.5,53.0],[286.5,48.1],[293.0,43.9],[299.9,40.4],[307.1,37.6],[314.6,35.6],[322.3,34.4],[330.0,34.0],[337.7,34.4],[345.4,35.6],[352.9,37.6],[360.1,40.4],[367.0,43.9],[373.5,48.1],[379.5,53.0],[385.0,58.5],[389.9,64.5],[394.1,71.0],[397.6,77.9],[400.4,85.1],[402.4,92.6],[403.6,100.3],[404.0,108.0]],"c":"muted","w":1.8},{"t":"line","p":[244,108,416,108],"c":"force2","w":2,"dash":"6 5","parte":"l"},{"t":"arrow","p":[222,84,246,84],"c":"muted","w":2.2},{"t":"text","p":[118,144],"s":"the data, on a line","size":14.5,"c":"muted"},{"t":"text","p":[330,24],"s":"|0⟩","size":15,"c":"muted"},{"t":"text","p":[330,204],"s":"|1⟩","size":15,"c":"muted"},{"t":"text","p":[234,72],"s":"w x","size":15,"c":"ax","i":true}]}
 ---
-$$\braket{Z}=\cos(wx-\varphi)\quad\begin{cases}\parte{a}{>0}\\\parte{b}{<0}\end{cases}\qquad\parte{l}{wx-\varphi=\pm\tfrac\pi2}$$
+$$\langle Z\rangle=\cos(wx-\varphi)\quad\begin{cases}\parte{a}{>0}\\\parte{b}{<0}\end{cases}\qquad\parte{l}{wx-\varphi=\pm\tfrac\pi2}$$
 
-[a] $\braket{Z}>0$ : the data in the upper half of the sphere receive the first class
-[b] $\braket{Z}<0$ : those in the lower half receive the second
+[a] $\langle Z\rangle>0$ : the data in the upper half of the sphere receive the first class
+[b] $\langle Z\rangle<0$ : those in the lower half receive the second
 [l] $wx-\varphi=\pm\tfrac\pi2$ : the boundary: the angle $\varphi$ rotates it, the scale $w$ decides how many times the data cross it
 :::
 
@@ -97,7 +97,7 @@ Many algorithms of the years between $2009$ and $2017$ assumed a memory able to 
 
 **The similarity.** For one qubit $R_y(a)\ket0=\cos\tfrac a2\ket0+\sin\tfrac a2\ket1$. The dot product between the turns $wx$ and $wy$ is $\cos\tfrac{wx}2\cos\tfrac{wy}2+\sin\tfrac{wx}2\sin\tfrac{wy}2=\cos\tfrac{w(x-y)}2$. For several qubits the dot products multiply, as in every [tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1). With $x-y=\tfrac{2\pi}w$ the cosine is $-1$ and the similarity $1$. $\square$
 
-**The reading.** The final turn $R_y(-\varphi)$ brings the angle to $wx-\varphi$, and $\braket Z=\cos^2-\sin^2$ of half that angle, that is $\cos(wx-\varphi)$. $\square$
+**The reading.** The final turn $R_y(-\varphi)$ brings the angle to $wx-\varphi$, and $\langle Z\rangle=\cos^2-\sin^2$ of half that angle, that is $\cos(wx-\varphi)$. $\square$
 
 **The cost of the amplitudes.** The real vectors of length $1$ with $2^n$ components form a sphere of dimension $2^n-1$: that is how many independent numbers are needed to indicate one. A circuit with $p$ angles produces a family with $p$ parameters, and a smooth function from $p$ numbers to a sphere of larger dimension covers only a part of zero measure. So $p\ge2^n-1$. $\square$
 

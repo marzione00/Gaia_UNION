@@ -42,7 +42,7 @@ Quattro e mezzo, i tre quarti. Ogni arco viene giudicato guardando soltanto i no
 :::
 
 ::: laboratorio variazioni
-{"vista":"taglio","grafo":"anello","strati":1,"gamma":0.3,"beta":0.2}
+{"vista":"taglio","grafo":"anello","strati":1,"gamma":0.3,"beta":0.2,"scelte":[{"nome":"anello di sei","grafo":"anello"},{"nome":"anello di cinque","grafo":"dispari"},{"nome":"quadrato con tetto","grafo":"casa"},{"nome":"cubo","grafo":"cubo"}]}
 ---
 Cerca a mano gli angoli migliori, poi chiedili al laboratorio. Aggiungi strati uno alla volta. Ripeti con l'anello dispari e con il cubo: su quale grafo un solo strato rende meno?
 :::
@@ -70,7 +70,7 @@ Per ogni arco la fase è una porta a due qubit, $R_{zz}(-\gamma)$, cioè due CNO
 
 ::: metodo QAOA, ottimizzazione quantistica approssimata
 1. Si traduce il problema in un costo $C$ fatto di $Z$ e di prodotti di $Z$.
-2. Si sceglie il numero degli strati $p$ e si cercano gli angoli che rendono massima $\braket{\gamma,\beta|C|\gamma,\beta}$.
+2. Si sceglie il numero degli strati $p$ e si cercano gli angoli che rendono massima $\bra{\gamma,\beta}C\ket{\gamma,\beta}$.
 3. Con quegli angoli si esegue il circuito molte volte e si contano i tagli di ogni lettura.
 4. Si tiene la lettura migliore: contare i tagli di una divisione è immediato.
 :::
@@ -93,13 +93,13 @@ Il caso più studiato finora è una fila di $n$ segni $\pm1$ che somigli il meno
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Il mescolamento visto da un arco.** Serve $\braket{Z_aZ_b}$ alla fine. Da $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, con $c=\cos2\beta$ e $s=\sin2\beta$,
+**Il mescolamento visto da un arco.** Serve $\langle Z_aZ_b\rangle$ alla fine. Da $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, con $c=\cos2\beta$ e $s=\sin2\beta$,
 
 $$Z_aZ_b\;\to\;c^2Z_aZ_b+cs\,(Z_aY_b+Y_aZ_b)+s^2Y_aY_b.$$
 
 **La fase vista da un arco.** Le fasi sono $e^{i\gamma Z_uZ_v/2}$, una per arco, a meno di un fattore comune. Quelle che non toccano il qubit $b$ si scambiano con $Z_aY_b$ e spariscono. Ogni arco $(b,v)$ trasforma invece $Y_b$ in $Y_b(\cos\gamma+i\sin\gamma\,Z_bZ_v)$. Sullo stato $\ket{+\cdots+}$ contano soltanto le stringhe di $X$. In $Z_aY_b\prod_v(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ ne nasce una sola: si prende il seno dall'arco $(b,a)$, che cancella $Z_a$, e il coseno dagli altri $d-1$. Poiché $iY_bZ_b=-X_b$, il risultato è $-\sin\gamma\cos^{d-1}\gamma$. Lo stesso vale per $Y_aZ_b$.
 
-**Gli altri due termini.** $Z_aZ_b$ si scambia con le fasi e su $\ket{+\cdots+}$ vale zero. $Y_aY_b$ darebbe una stringa di $X$ soltanto con un vicino in comune fra $a$ e $b$, cioè con un triangolo. Resta $\braket{Z_aZ_b}=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, e la probabilità del taglio è $\tfrac{1-\braket{Z_aZ_b}}2$. $\square$
+**Gli altri due termini.** $Z_aZ_b$ si scambia con le fasi e su $\ket{+\cdots+}$ vale zero. $Y_aY_b$ darebbe una stringa di $X$ soltanto con un vicino in comune fra $a$ e $b$, cioè con un triangolo. Resta $\langle Z_aZ_b\rangle=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, e la probabilità del taglio è $\tfrac{1-\langle Z_aZ_b\rangle}2$. $\square$
 
 ## Esempi svolti {#esempi}
 

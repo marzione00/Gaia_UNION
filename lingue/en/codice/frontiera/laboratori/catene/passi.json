@@ -20,7 +20,7 @@
  "I punti stanno sulla curva: con questi passi le due parti dell’energia si possono alternare.": "The points lie on the curve: with these steps the two parts of the energy can be alternated.",
  "I punti seguono la curva e poi se ne staccano: ogni passo aggiunge un piccolo errore.": "The points follow the curve and then leave it: every step adds a small error.",
  "Passi troppo lunghi: legami e campo non si scambiano, e alternarli porta altrove.": "Steps too long: bonds and field do not commute, and alternating them leads elsewhere.",
- "passi": "!steps",
- "tempo": "!time",
- "esatta": "!exact"
+ "!passi": "steps",
+ "!tempo": "time",
+ "!esatta": "exact"
 }

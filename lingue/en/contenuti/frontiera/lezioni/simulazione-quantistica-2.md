@@ -44,7 +44,7 @@ The **distance** between the two states is halved, and the resemblance is a squa
 :::
 
 ::: laboratorio catene
-{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1}
+{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1,"scelte":[{"nome":"eight steps","passi":8,"ordine":1},{"nome":"sixteen steps","passi":16,"ordine":1},{"nome":"second order","passi":8,"ordine":2}]}
 ---
 Increase the steps until the points fall on the curve. Then go back to eight and choose the second order: how many first-order steps are needed to do as well? Finally take the field to zero, and explain why one is enough.
 :::

@@ -41,7 +41,7 @@ La retta. La parabola combina i tre punti con i pesi $3$, $-3$, $1$, che triplic
 :::
 
 ::: laboratorio variazioni
-{"vista":"rumore","vero":0.8,"guasto":0.005,"porte":60,"colpi":1000,"modo":"retta","seme":1}
+{"vista":"rumore","vero":0.8,"guasto":0.005,"porte":60,"colpi":1000,"modo":"retta","seme":1,"scelte":[{"nome":"sessanta porte","porte":60,"colpi":1000},{"nome":"un milione di esecuzioni","porte":60,"colpi":1000000},{"nome":"duecento porte","porte":200,"colpi":1000}]}
 ---
 Premi più volte «Altre misure» con la retta, poi con la parabola: quale stima salta di più? Porta le esecuzioni a un milione e ripeti. Poi aumenta le porte fino a $200$: che cosa accade ai tre punti?
 :::

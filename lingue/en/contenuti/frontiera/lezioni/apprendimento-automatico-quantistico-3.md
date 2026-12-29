@@ -42,7 +42,7 @@ It stays $0.283$. Frequency $2$ has amplitude $0.4$, the circuit cannot produce 
 :::
 
 ::: laboratorio codifiche
-{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300}
+{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300,"scelte":[{"nome":"frequencies 1 and 2","bersaglio":"doppia"},{"nome":"step","bersaglio":"gradino"},{"nome":"frequencies 1 and 3","bersaglio":"tripla"}]}
 ---
 Add an upload and look at the columns. Then choose the step: how many uploads would it need for an error below $0.05$? Go back in the training rounds and observe which frequencies form first.
 :::
@@ -54,7 +54,7 @@ The step contains all the odd frequencies, weaker and weaker: every odd upload a
 ::: definizione Circuit with data re-uploading
 A **circuit with data re-uploading** alternates $L$ times a gate $S(x)=e^{-ixG}$, which loads the datum, and a gate $W(\theta_l)$, which contains the parameters. The model is the mean of a quantity $M$:
 
-$$f_\theta(x)=\braket{0|U^\dagger(x)\,M\,U(x)|0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
+$$f_\theta(x)=\bra{0}U^\dagger(x)\,M\,U(x)\ket{0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
 :::
 
 ::: legge Spectrum of a circuit with re-uploading

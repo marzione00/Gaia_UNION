@@ -11,18 +11,18 @@ export const titolo = 'Costo classico e quantistico di una simulazione';
 export const predefiniti = { qubit: 40, tempo: 10, errore: 0.01, guasto: 0.001 };
 const [DA, A] = [10, 100],
     UNITA = [
-        [1e24, 'yottabyte'],
-        [1e21, 'zettabyte'],
-        [1e18, 'exabyte'],
-        [1e15, 'petabyte'],
-        [1e12, 'terabyte'],
-        [1e9, 'gigabyte'],
-        [1e6, 'megabyte'],
-        [1e3, 'kilobyte']
+        [1e24, 'YB'],
+        [1e21, 'ZB'],
+        [1e18, 'EB'],
+        [1e15, 'PB'],
+        [1e12, 'TB'],
+        [1e9, 'GB'],
+        [1e6, 'MB'],
+        [1e3, 'kB']
     ];
-/** Una quantità di memoria con la sua unità: 17 592 186 044 416 byte diventano «17,6 terabyte». */
+/** Una quantità di memoria con la sua unità: 17 592 186 044 416 byte diventano «17,6 TB». */
 export function scriviMemoria(b) {
-    const [u, nome] = UNITA.find(([v]) => b >= v) ?? [1, 'byte'];
+    const [u, nome] = UNITA.find(([v]) => b >= v) ?? [1, 'B'];
     return `${numero(b / u, b / u >= 100 ? 0 : 1)} ${nome}`;
 }
 
@@ -72,7 +72,7 @@ export function apri(q) {
                     ),
                     // la memoria delle macchine più grandi, una decina di petabyte
                     M.orizzontale(16, 'limite-q vera'),
-                    sv('text', { x: 440, y: M.Y(16) - 6, class: 'tacca destra' }, 'il più grande calcolatore'),
+                    sv('text', { x: 52, y: M.Y(16) - 6, class: 'tacca sinistra' }, 'il più grande calcolatore'),
                     pallino({ x: M.X(qubit), y: M.Y(Math.log10(memoriaStato(qubit))), r: 5 }, 'due'),
                     sv('text', { x: 14, y: 168, class: 'tacca sinistra' }, 'porte a due qubit, in potenze di dieci'),
                     ...quote(G, [2, 4, 6, 8], aDieci),

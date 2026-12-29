@@ -42,7 +42,7 @@ L'energia arriva entro l'uno per cento del minimo, $-1{,}7205$. Gli errori di un
 :::
 
 ::: laboratorio variazioni
-{"vista":"paesaggio","a":2.4,"b":0.4,"passo":0.2,"colpi":0,"campo":0.7}
+{"vista":"paesaggio","a":2.4,"b":0.4,"passo":0.2,"colpi":0,"campo":0.7,"scelte":[{"nome":"misure ideali","colpi":0,"passo":0.2},{"nome":"dieci esecuzioni","colpi":10,"passo":0.2},{"nome":"passo lungo","colpi":0,"passo":1.5}]}
 ---
 Fai avanzare la discesa con misure ideali, poi con dieci esecuzioni. Porta il passo a $1$: arriva prima? E sopra $1$? Tocca il piano per partire da una zona arancio: quante valli trovi, e hanno tutte la stessa energia?
 :::
@@ -113,7 +113,7 @@ Si parte da angoli vicini a una soluzione semplice, si aggiungono strati poco al
 
 **L'energia è un'onda sola.** Si scrive il circuito come $W\,e^{-i\theta P/2}\,V$. Sia $\ket\phi=V\ket{0\dots0}$ e $K=W^\dagger HW$. Con $e^{-i\theta P/2}=cI-isP$, $c=\cos\tfrac\theta2$, $s=\sin\tfrac\theta2$,
 
-$$E(\theta)=\braket{\phi|(cI+isP)K(cI-isP)|\phi}=c^2\braket{K}+s^2\braket{PKP}+cs\,\braket{i(PK-KP)}.$$
+$$E(\theta)=\bra{\phi}(cI+isP)K(cI-isP)\ket{\phi}=c^2\langle K\rangle+s^2\langle PKP\rangle+cs\,\langle i(PK-KP)\rangle.$$
 
 Le identità $c^2=\tfrac{1+\cos\theta}2$, $s^2=\tfrac{1-\cos\theta}2$, $cs=\tfrac{\sin\theta}2$ danno la forma $A+B\cos\theta+C\sin\theta$. $\square$
 

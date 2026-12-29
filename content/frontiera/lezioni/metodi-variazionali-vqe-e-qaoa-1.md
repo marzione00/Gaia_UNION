@@ -42,7 +42,7 @@ Sbaglia di $278$ millesimi. A grande distanza i due atomi sono separati, e ogni 
 :::
 
 ::: laboratorio variazioni
-{"vista":"molecola","distanza":0.75,"gradi":0}
+{"vista":"molecola","distanza":0.75,"gradi":0,"scelte":[{"nome":"molecola in equilibrio","distanza":0.75,"gradi":0},{"nome":"nuclei allontanati","distanza":2,"gradi":-13},{"nome":"atomi quasi separati","distanza":3,"gradi":0}]}
 ---
 Muovi l'angolo finché la frase in basso annuncia la precisione chimica. Prova a scendere sotto la linea tratteggiata: ci riesci? Poi porta la distanza a $2$ Å senza toccare l'angolo, e cerca di nuovo il minimo.
 :::
@@ -52,13 +52,13 @@ Il punto arancio scivola sulla curva e tocca la linea tratteggiata in un punto s
 ## Il formalismo {#formalismo}
 
 ::: definizione Stato di prova e ansatz
-Un circuito $U(\theta)$ con parametri $\theta=(\theta_1,\dots,\theta_p)$ prepara lo **stato di prova** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. La forma scelta per il circuito si chiama **ansatz**, parola tedesca che significa «impostazione di partenza». La sua energia media è $E(\theta)=\braket{\psi(\theta)|H|\psi(\theta)}$.
+Un circuito $U(\theta)$ con parametri $\theta=(\theta_1,\dots,\theta_p)$ prepara lo **stato di prova** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. La forma scelta per il circuito si chiama **ansatz**, parola tedesca che significa «impostazione di partenza». La sua energia media è $E(\theta)=\bra{\psi(\theta)}H\ket{\psi(\theta)}$.
 :::
 
 ::: legge Principio variazionale
 Se $E_0$ è l'autovalore più piccolo di $H$, ogni stato $\ket\psi$ ha energia media
 
-$$\braket{\psi|H|\psi}\ge E_0,$$
+$$\bra{\psi}H\ket{\psi}\ge E_0,$$
 
 e l'uguaglianza vale soltanto se $\ket\psi$ è uno stato fondamentale.
 :::
@@ -87,9 +87,9 @@ $$H=-0{,}3387\,I-0{,}7775\,Z+0{,}1818\,X.$$
 La $Z$ distingue le due configurazioni, la $X$ le mescola. Con $\ket{\psi(\theta)}=R_y(\theta)\ket0$ si ha $\langle Z\rangle=\cos\theta$ e $\langle X\rangle=\sin\theta$, quindi $E(\theta)=-0{,}3387-0{,}7775\cos\theta+0{,}1818\sin\theta$.
 
 ::: legge Errore del secondo ordine
-Sia $F=|\braket{e_0|\psi}|^2$ la [fedeltà](unit:matrici-densita-e-canali-3) di $\ket\psi$ con lo stato fondamentale $\ket{e_0}$, $\Delta$ il salto fra $E_0$ e il livello successivo, $E_{\max}$ il livello più alto. Allora
+Sia $F=|\braket{e_0}{\psi}|^2$ la [fedeltà](unit:matrici-densita-e-canali-3) di $\ket\psi$ con lo stato fondamentale $\ket{e_0}$, $\Delta$ il salto fra $E_0$ e il livello successivo, $E_{\max}$ il livello più alto. Allora
 
-$$(1-F)\,\Delta\;\le\;\braket{\psi|H|\psi}-E_0\;\le\;(1-F)\,(E_{\max}-E_0).$$
+$$(1-F)\,\Delta\;\le\;\bra{\psi}H\ket{\psi}-E_0\;\le\;(1-F)\,(E_{\max}-E_0).$$
 :::
 
 Se le ampiezze sono sbagliate di $\epsilon$, $1-F$ vale circa $\epsilon^2$, e così l'errore dell'energia. Si legge anche al contrario: un'energia vicina a $E_0$ garantisce uno stato vicino, purché il salto sia grande.
@@ -104,13 +104,13 @@ Ogni orbitale è una somma di tre campane di Gauss centrate su un nucleo, una sc
 
 **Il principio.** Siano $E_0\le E_1\le\dots$ i livelli e $\ket{e_j}$ gli stati propri, che formano una [base ortonormale](unit:osservabili-e-autovalori-2). Si scrive $\ket\psi=\sum_jc_j\ket{e_j}$ con $\sum_j|c_j|^2=1$. Allora
 
-$$\braket{\psi|H|\psi}=\sum_j|c_j|^2E_j\;\ge\;\sum_j|c_j|^2E_0=E_0.$$
+$$\bra{\psi}H\ket{\psi}=\sum_j|c_j|^2E_j\;\ge\;\sum_j|c_j|^2E_0=E_0.$$
 
 L'energia media è una media pesata dei livelli, e una media sta sopra il più piccolo. L'uguaglianza chiede $c_j=0$ ogni volta che $E_j>E_0$. $\square$
 
-**L'errore del secondo ordine.** Con un solo stato fondamentale $F=|c_0|^2$. Quindi $\braket{\psi|H|\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Ogni differenza sta fra $\Delta$ ed $E_{\max}-E_0$, e i pesi sommano a $1-F$. $\square$
+**L'errore del secondo ordine.** Con un solo stato fondamentale $F=|c_0|^2$. Quindi $\bra{\psi}H\ket{\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Ogni differenza sta fra $\Delta$ ed $E_{\max}-E_0$, e i pesi sommano a $1-F$. $\square$
 
-**Vale anche con il rumore.** Uno stato misto è una miscela di stati $\ket{\psi_i}$ con probabilità $p_i$, e la sua energia media è $\sum_ip_i\braket{\psi_i|H|\psi_i}\ge E_0$. Il rumore **alza** l'energia o la lascia dov'è, mai il contrario. $\square$
+**Vale anche con il rumore.** Uno stato misto è una miscela di stati $\ket{\psi_i}$ con probabilità $p_i$, e la sua energia media è $\sum_ip_i\bra{\psi_i}H\ket{\psi_i}\ge E_0$. Il rumore sposta l'energia media, e la lascia in ogni caso a $E_0$ o sopra. $\square$
 
 ## Esempi svolti {#esempi}
 
@@ -244,11 +244,11 @@ Uno stato di prova dà $-1{,}1200$, senza incertezza. Il salto del modello è $\
 ::: esercizio Primo livello eccitato [avanzato]
 Hai trovato lo stato fondamentale $\ket{e_0}$, unico, e vuoi $E_1$ con lo stesso metodo. Mostra che $H'=H+\beta\ket{e_0}\!\bra{e_0}$ ha $E_1$ come livello più basso, se $\beta$ supera il salto. Che cosa va misurato in più?
 >>> soluzione
-**I livelli nuovi.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, e per $j\ge1$ si ha $H'\ket{e_j}=E_j\ket{e_j}$, perché $\braket{e_0|e_j}=0$. Gli stati propri sono gli stessi.
+**I livelli nuovi.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, e per $j\ge1$ si ha $H'\ket{e_j}=E_j\ket{e_j}$, perché $\braket{e_0}{e_j}=0$. Gli stati propri sono gli stessi.
 ---
 **Il più basso.** Se $\beta>E_1-E_0$, il livello vecchio sale sopra $E_1$, e il minimo diventa $E_1$.
 ---
-**La misura in più.** $\braket{\psi|H'|\psi}=\braket{\psi|H|\psi}+\beta\,|\braket{e_0|\psi}|^2$: serve la somiglianza con lo stato già trovato. Si ottiene eseguendo un circuito e poi l'altro al contrario, e contando gli zeri. $\square$
+**La misura in più.** $\bra{\psi}H'\ket{\psi}=\bra{\psi}H\ket{\psi}+\beta\,|\braket{e_0}{\psi}|^2$: serve la somiglianza con lo stato già trovato. Si ottiene eseguendo un circuito e poi l'altro al contrario, e contando gli zeri. $\square$
 :::
 
 ## Hai capito? {#domande}

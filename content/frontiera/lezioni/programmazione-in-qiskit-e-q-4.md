@@ -282,6 +282,6 @@ Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazion
 
 **Prima di questa lezione**: [Disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4); [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3).
 
-**Dopo questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Metriche di prestazione](unit:piattaforme-fisiche-4), per gli errori delle macchine.
+**Dopo questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Metriche di prestazione](unit:piattaforme-fisiche-4), per gli errori delle macchine; [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Per approfondire**: J. Clauser, M. Horne, A. Shimony, R. Holt, «Proposed experiment to test local hidden-variable theories», 1969; S. Storz e altri, «Loophole-free Bell inequality violation with superconducting circuits», 2023.

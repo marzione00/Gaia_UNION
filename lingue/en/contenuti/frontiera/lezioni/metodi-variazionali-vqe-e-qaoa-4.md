@@ -41,7 +41,7 @@ The line. The parabola combines the three points with the weights $3$, $-3$, $1$
 :::
 
 ::: laboratorio variazioni
-{"vista":"rumore","vero":0.8,"guasto":0.005,"porte":60,"colpi":1000,"modo":"retta","seme":1}
+{"vista":"rumore","vero":0.8,"guasto":0.005,"porte":60,"colpi":1000,"modo":"retta","seme":1,"scelte":[{"nome":"sixty gates","porte":60,"colpi":1000},{"nome":"a million runs","porte":60,"colpi":1000000},{"nome":"two hundred gates","porte":200,"colpi":1000}]}
 ---
 Press "More measurements" several times with the line, then with the parabola: which estimate jumps more? Take the runs to a million and repeat. Then increase the gates to $200$: what happens to the three points?
 :::

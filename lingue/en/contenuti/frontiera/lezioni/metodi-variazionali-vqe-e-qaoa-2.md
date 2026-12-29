@@ -42,7 +42,7 @@ The energy arrives within one per cent of the minimum, $-1.7205$. The errors of 
 :::
 
 ::: laboratorio variazioni
-{"vista":"paesaggio","a":2.4,"b":0.4,"passo":0.2,"colpi":0,"campo":0.7}
+{"vista":"paesaggio","a":2.4,"b":0.4,"passo":0.2,"colpi":0,"campo":0.7,"scelte":[{"nome":"ideal measurements","colpi":0,"passo":0.2},{"nome":"ten runs","colpi":10,"passo":0.2},{"nome":"long step","colpi":0,"passo":1.5}]}
 ---
 Run the descent with ideal measurements, then with ten runs. Take the step to $1$: does it arrive sooner? And above $1$? Touch the plane to start from an orange area: how many valleys do you find, and do they all have the same energy?
 :::
@@ -113,7 +113,7 @@ One starts from angles close to a simple solution, layers are added a little at 
 
 **The energy is a single wave.** Write the circuit as $W\,e^{-i\theta P/2}\,V$. Let $\ket\phi=V\ket{0\dots0}$ and $K=W^\dagger HW$. With $e^{-i\theta P/2}=cI-isP$, $c=\cos\tfrac\theta2$, $s=\sin\tfrac\theta2$,
 
-$$E(\theta)=\braket{\phi|(cI+isP)K(cI-isP)|\phi}=c^2\braket{K}+s^2\braket{PKP}+cs\,\braket{i(PK-KP)}.$$
+$$E(\theta)=\bra{\phi}(cI+isP)K(cI-isP)\ket{\phi}=c^2\langle K\rangle+s^2\langle PKP\rangle+cs\,\langle i(PK-KP)\rangle.$$
 
 The identities $c^2=\tfrac{1+\cos\theta}2$, $s^2=\tfrac{1-\cos\theta}2$, $cs=\tfrac{\sin\theta}2$ give the form $A+B\cos\theta+C\sin\theta$. $\square$
 

@@ -301,4 +301,6 @@ Per ridurre i qubit fisici di un calcolo, quale di questi progressi aiuta meno?
 
 **Prima di questa lezione**: [Codice di Steane e stabilizzatori](unit:correzione-degli-errori-3); [Metriche di prestazione](unit:piattaforme-fisiche-4).
 
+**Dopo questa lezione**: [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1); [Simulatori analogici e digitali](unit:simulazione-quantistica-4).
+
 **Per approfondire**: A. Yu. Kitaev, «Fault-tolerant quantum computation by anyons», 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, «Topological quantum memory», 2002; Google Quantum AI, «Quantum error correction below the surface code threshold», 2025; S. Bravyi e altri, «High-threshold and low-overhead fault-tolerant quantum memory», 2024.

@@ -300,7 +300,7 @@ Vuoi dimezzare l'errore su un'energia. Che cosa deve raddoppiare?
 :::
 **Prima di questa lezione**: [Precisione della stima](unit:stima-di-fase-3); [Interpretazione geometrica](unit:algoritmo-di-grover-2).
 @ **Before this lesson**: [Precision of the estimate](unit:stima-di-fase-3); [Geometric interpretation](unit:algoritmo-di-grover-2).
-**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1).
-@ **After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1).
+**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1); [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1); [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
+@ **After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1); [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 **Per approfondire**: D. S. Abrams, S. Lloyd, «Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors», 1999; G. Brassard, P. Høyer, A. Tapp, «Quantum counting», 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, «Simulated quantum computation of molecular energies», 2005.
 @ **Further reading**: D. S. Abrams, S. Lloyd, “Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors”, 1999; G. Brassard, P. Høyer, A. Tapp, “Quantum counting”, 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, “Simulated quantum computation of molecular energies”, 2005.

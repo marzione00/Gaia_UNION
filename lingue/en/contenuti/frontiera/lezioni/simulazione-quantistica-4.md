@@ -42,7 +42,7 @@ The bonds increase by a quarter, and slightly more steps are needed to keep the 
 :::
 
 ::: laboratorio catene
-{"vista":"costi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001}
+{"vista":"costi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001,"scelte":[{"nome":"a machine of today","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001},{"nome":"corrected qubits","qubit":60,"tempo":10,"errore":0.01,"guasto":1e-08},{"nome":"short time","qubit":50,"tempo":1,"errore":0.1,"guasto":0.001}]}
 ---
 Find the number of spins at which the memory crosses the line. With an error of one in a thousand per gate, how many runs end without faults? Lower the error until they become more than half: what value have you reached? Which machines can do it?
 :::
@@ -98,7 +98,7 @@ Some bacteria turn the nitrogen of the air into ammonia at room temperature. Ind
 
 **The number of gates.** In the second order the error is at most $\tfrac{t^3}{r^2}\bigl(\tfrac{16(n-1)}{12}+\tfrac{16(n-2)+8}{24}\bigr)$ with $J=h=1$. For large $n$ the bracket is worth about $\tfrac{16n}{12}+\tfrac{16n}{24}=2n$. Imposing $\tfrac{2nt^3}{r^2}=\varepsilon$ we have $r=\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}$. The CNOTs are $2(n-1)r\approx2n\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}=2\sqrt2\,\tfrac{(nt)^{3/2}}{\sqrt\varepsilon}$. $\square$
 
-**Energy is conserved.** In the exact evolution $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, and $H$ commutes with $e^{-iHt}$, which is a series of its powers. So $\braket{\psi(t)|H|\psi(t)}=\braket{\psi(0)|e^{iHt}He^{-iHt}|\psi(0)}=\braket{\psi(0)|H|\psi(0)}$. If a machine shows a mean energy that changes, it is erring: because of noise, or of steps that are too long. $\square$
+**Energy is conserved.** In the exact evolution $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, and $H$ commutes with $e^{-iHt}$, which is a series of its powers. So $\bra{\psi(t)}H\ket{\psi(t)}=\bra{\psi(0)}e^{iHt}He^{-iHt}\ket{\psi(0)}=\bra{\psi(0)}H\ket{\psi(0)}$. If a machine shows a mean energy that changes, it is erring: because of noise, or of steps that are too long. $\square$
 
 **Little entanglement, few numbers.** Cut the chain into two halves. By the [Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3) the state is a sum of $\chi$ products. If $\chi$ stays small at every cut, about $2n\chi^2$ numbers are enough in place of $2^n$: each spin carries a table with $\chi$ rows, $\chi$ columns and two layers. With $n=100$ and $\chi=100$ they are two million. For a highly entangled state, however, $\chi$ reaches $2^{n/2}$, and the advantage disappears. $\square$
 

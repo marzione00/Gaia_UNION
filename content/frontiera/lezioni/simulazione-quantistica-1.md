@@ -44,7 +44,7 @@ Il salto si divide per due a ogni magnete aggiunto, e quattro dimezzamenti fanno
 :::
 
 ::: laboratorio catene
-{"vista":"livelli","qubit":4,"campo":0.5}
+{"vista":"livelli","qubit":4,"campo":0.5,"scelte":[{"nome":"quattro spin","qubit":4,"campo":0.5},{"nome":"otto spin","qubit":8,"campo":0.5},{"nome":"dodici spin","qubit":12,"campo":1}]}
 ---
 Porta gli spin a otto e controlla la previsione. Poi fai scorrere il campo da $0$ a $2$: dove la linea arancio si stacca dalla blu? Guarda la media di $X$: cresce di colpo o con calma? Ripeti con dodici spin.
 :::
@@ -96,7 +96,7 @@ La traccia è zero e il determinante è $-(J^2+4h^2)$: gli autovalori sono oppos
 
 **Lo stato fondamentale.** La matrice è $-(J\,Z+2h\,X)$ nella base $\ket s,\ket t$: una grandezza di un qubit solo, con asse nella direzione $(2h,0,J)$. Il suo stato più basso punta lungo quell'asse, che forma con la verticale un angolo $2\varphi$ di tangente $\tfrac{2h}J$. $\square$
 
-**La media è una somma.** Per ogni stato $\braket{\psi|H|\psi}=\sum_ka_k\braket{\psi|P_k|\psi}$, perché il prodotto interno è lineare. Vale anche quando le stringhe sono in disaccordo fra loro: le medie si sommano, le letture singole no. $\square$
+**La media è una somma.** Per ogni stato $\bra{\psi}H\ket{\psi}=\sum_ka_k\bra{\psi}P_k\ket{\psi}$, perché il prodotto interno è lineare. Vale anche quando le stringhe sono in disaccordo fra loro: le medie si sommano, le letture singole no. $\square$
 
 ## Esempi svolti {#esempi}
 

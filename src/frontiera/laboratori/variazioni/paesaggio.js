@@ -31,7 +31,7 @@ export function apri(q) {
     rifai();
     const cp = q.corsa('lunghezza del passo η', passo, {
             min: -1.5,
-            max: 0,
+            max: 0.3,
             passo: 0.1,
             ...PER_POTENZE,
             scritto: v => numero(v, 2),

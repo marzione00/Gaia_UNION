@@ -261,6 +261,6 @@ Un'onda sbaglia frequenza di $2$ megahertz. Con quale forza disturba di più un 
 
 **Prima di questa lezione**: [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3); [Interferometria di fase](unit:qubit-4).
 
-**Dopo questa lezione**: [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Impulsi composti](unit:porte-a-un-qubit-4), per le spinte sbagliate; [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1), per le macchine vere.
+**Dopo questa lezione**: [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Impulsi composti](unit:porte-a-un-qubit-4), per le spinte sbagliate; [Temperatura e preparazione dello stato](unit:piattaforme-fisiche-1), per le macchine vere; [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1).
 
 **Per approfondire**: R. Feynman, *La fisica di Feynman*, volume III, capitoli 8 e 9; J. J. Sakurai, *Meccanica quantistica moderna*, sezioni 2.1 e 5.5; P. Krantz e altri, «A quantum engineer's guide to superconducting qubits», 2019.

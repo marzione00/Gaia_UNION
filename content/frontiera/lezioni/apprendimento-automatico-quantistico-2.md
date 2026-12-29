@@ -42,7 +42,7 @@ Lo stesso. Un prodotto di coseni quadrati, vicino al suo centro, è quasi una ca
 :::
 
 ::: laboratorio codifiche
-{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1}
+{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1,"scelte":[{"nome":"due anelli","dati":"anelli"},{"nome":"due lune","dati":"lune"},{"nome":"scacchiera","dati":"scacchi"}]}
 ---
 Porta la scala a $4$ e guarda la tabella: che cosa succede ai due riquadri blu, e agli errori sui punti nuovi? Poi scegli le fasi incrociate e cerca la scala migliore. Quale delle tre codifiche tollera meglio una scala sbagliata?
 :::
@@ -54,7 +54,7 @@ Con scala $4$ i dati si avvolgono più volte attorno alla sfera, punti lontani r
 ::: definizione Kernel quantistico
 Data una [mappa di codifica](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, il **kernel quantistico** è
 
-$$k(\vect x,\vect y)=|\braket{\phi(\vect x)|\phi(\vect y)}|^2.$$
+$$k(\vect x,\vect y)=|\braket{\phi(\vect x)}{\phi(\vect y)}|^2.$$
 
 Vale $1$ per lo stesso dato, $0$ per stati ortogonali.
 :::
@@ -93,9 +93,9 @@ Nel $2021$ Yunchao Liu, Srinivasan Arunachalam e Kristan Temme hanno costruito u
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Il circuito misura il kernel.** Dopo andata e ritorno lo stato è $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. La probabilità di leggere tutti zeri è $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. Il vettore riga $\bra{0\dots0}S^\dagger(\vect y)$ è $\bra{\phi(\vect y)}$, quindi la probabilità è $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
+**Il circuito misura il kernel.** Dopo andata e ritorno lo stato è $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. La probabilità di leggere tutti zeri è $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. Il vettore riga $\bra{0\dots0}S^\dagger(\vect y)$ è $\bra{\phi(\vect y)}$, quindi la probabilità è $|\braket{\phi(\vect y)}{\phi(\vect x)}|^2$. $\square$
 
-**L'ammissibilità.** Con $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ si ha $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, un prodotto scalare fra matrici hermitiane. Per ogni scelta di numeri reali $c_i$
+**L'ammissibilità.** Con $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ si ha $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, un prodotto scalare fra matrici hermitiane. Per ogni scelta di numeri reali $c_i$
 
 $$\sum_{i,j}c_ic_jk(\vect x_i,\vect x_j)=\text{tr}\Bigl(\sum_ic_i\rho(\vect x_i)\Bigr)^2\ge0,$$
 
@@ -222,7 +222,7 @@ Quante coppie ha una tabella per $200$ dati? Quanto dura a cento microsecondi pe
 ::: esercizio Kernel della codifica nelle ampiezze [medio]
 Mostra che con la codifica nelle ampiezze $k(\vect x,\vect y)$ è il quadrato del coseno dell'angolo fra i due vettori. Calcolalo per $(1,2)$ e $(2,1)$. Quale kernel ordinario gli corrisponde?
 >>> soluzione
-**La formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, e il kernel ne è il quadrato.
+**La formula.** $\braket{\phi(\vect x)}{\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, e il kernel ne è il quadrato.
 ---
 **Il valore.** $\bigl(\tfrac45\bigr)^2=0{,}64$.
 ---
@@ -273,7 +273,7 @@ Una tabella di somiglianze misurata con $100$ esecuzioni per coppia ha un autova
 ## Sintesi e legami {#sintesi}
 
 ::: sintesi Che cosa portare con sé
-- Il kernel quantistico è $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, e si legge come frequenza degli zeri dopo andata e ritorno.
+- Il kernel quantistico è $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2$, e si legge come frequenza degli zeri dopo andata e ritorno.
 - È sempre ammissibile, e il classificatore che lo usa risolve un problema convesso.
 - Le coppie crescono con il quadrato dei dati, e ogni stima ha la sua incertezza.
 - Con stati prodotto si calcola a mano; un vantaggio chiede un kernel difficile da simulare e adatto ai dati.

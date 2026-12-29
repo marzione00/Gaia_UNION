@@ -13,7 +13,7 @@ export function crea(radice, configurazione = {}) {
         { chiudi, stato } = quadro(radice, STRUMENTI[vista], configurazione, {
             classe: 'lab-statistica lab-apprendimento lab-quantistica',
             alto: 300,
-            scelte: { molecola: 'Distanza', paesaggio: 'Partenza', taglio: 'Grafo', rumore: 'Macchina' }[vista]
+            scelte: { molecola: 'Distanza', paesaggio: 'Prova', taglio: 'Grafo', rumore: 'Circuito' }[vista]
         });
     return { chiudi, stato: () => ({ vista, ...stato() }) };
 }

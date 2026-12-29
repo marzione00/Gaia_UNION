@@ -45,7 +45,7 @@ La lettura è un'onda, $\cos(wx-\varphi)$, e cambia segno ogni $\tfrac\pi w$. I 
 @ The reading is a wave, $\cos(wx-\varphi)$, and changes sign every $\tfrac\pi w$. The groups repeat every $2.6$ units, so $w\approx\tfrac{2\pi}{2.6}\approx2.4$ is needed. The boundary is unique on the sphere, and on the line of the data it comes back many times: the scale decides.
 :::
 ::: laboratorio codifiche
-{"vista":"angoli","dati":"alterni","scala":0.5,"giro":0}
+{"vista":"angoli","dati":"alterni","scala":0.5,"giro":0,"scelte":[{"nome":"⟦classi alternate¦alternating classes⟧","dati":"alterni"},{"nome":"⟦due lati¦two sides⟧","dati":"lati"},{"nome":"⟦centro e bordi¦centre and edges⟧","dati":"centro"}]}
 ---
 Aumenta la scala un decimo alla volta: quanti dati sono classificati bene a $0{,}5$, a $1$, a $2{,}4$, a $5$? Muovi anche il giro. Per quale intervallo di scale tutti e dieci sono al loro posto?
 @ Increase the scale a tenth at a time: how many data are well classified at $0.5$, at $1$, at $2.4$, at $5$? Move the turn as well. For which interval of scales are all ten in place?
@@ -68,17 +68,17 @@ La prima serve quando il circuito deve **calcolare** sui dati, come l'[aritmetic
 ::: legge Somiglianza nella codifica in angoli ¦ Similarity in angle encoding
 Due dati codificati con la stessa scala $w$ hanno somiglianza
 @ Two data encoded with the same scale $w$ have similarity
-= $$|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\prod_j\cos^2\frac{w(x_j-y_j)}2.$$
+= $$|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\prod_j\cos^2\frac{w(x_j-y_j)}2.$$
 Dipende soltanto dalle differenze, e due valori lontani $\tfrac{2\pi}w$ danno lo stesso stato.
 @ It depends only on the differences, and two values $\tfrac{2\pi}w$ apart give the same state.
 :::
 ::: lettura Dati sulla sfera e lettura ¦ Data on the sphere and reading
 {{fig:datointornoalqubit}}
 ---
-$$\braket{Z}=\cos(wx-\varphi)\quad\begin{cases}\parte{a}{>0}\\\parte{b}{<0}\end{cases}\qquad\parte{l}{wx-\varphi=\pm\tfrac\pi2}$$
-[a] $\braket{Z}>0$ : i dati nella metà alta della sfera ricevono la prima classe
+$$\langle Z\rangle=\cos(wx-\varphi)\quad\begin{cases}\parte{a}{>0}\\\parte{b}{<0}\end{cases}\qquad\parte{l}{wx-\varphi=\pm\tfrac\pi2}$$
+[a] $\langle Z\rangle>0$ : i dati nella metà alta della sfera ricevono la prima classe
 @ the data in the upper half of the sphere receive the first class
-[b] $\braket{Z}<0$ : quelli nella metà bassa ricevono la seconda
+[b] $\langle Z\rangle<0$ : quelli nella metà bassa ricevono la seconda
 @ those in the lower half receive the second
 [l] $wx-\varphi=\pm\tfrac\pi2$ : il confine: l'angolo $\varphi$ lo ruota, la scala $w$ decide quante volte i dati lo attraversano
 @ the boundary: the angle $\varphi$ rotates it, the scale $w$ decides how many times the data cross it
@@ -99,8 +99,8 @@ Molti algoritmi degli anni fra il $2009$ e il $2017$ supponevano una memoria cap
 # dimostrazione
 **La somiglianza.** Per un qubit $R_y(a)\ket0=\cos\tfrac a2\ket0+\sin\tfrac a2\ket1$. Il prodotto scalare fra i giri $wx$ e $wy$ è $\cos\tfrac{wx}2\cos\tfrac{wy}2+\sin\tfrac{wx}2\sin\tfrac{wy}2=\cos\tfrac{w(x-y)}2$. Per più qubit i prodotti scalari si moltiplicano, come in ogni [prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1). Con $x-y=\tfrac{2\pi}w$ il coseno vale $-1$ e la somiglianza $1$. $\square$
 @ **The similarity.** For one qubit $R_y(a)\ket0=\cos\tfrac a2\ket0+\sin\tfrac a2\ket1$. The dot product between the turns $wx$ and $wy$ is $\cos\tfrac{wx}2\cos\tfrac{wy}2+\sin\tfrac{wx}2\sin\tfrac{wy}2=\cos\tfrac{w(x-y)}2$. For several qubits the dot products multiply, as in every [tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1). With $x-y=\tfrac{2\pi}w$ the cosine is $-1$ and the similarity $1$. $\square$
-**La lettura.** Il giro finale $R_y(-\varphi)$ porta l'angolo a $wx-\varphi$, e $\braket Z=\cos^2-\sin^2$ della metà di quell'angolo, cioè $\cos(wx-\varphi)$. $\square$
-@ **The reading.** The final turn $R_y(-\varphi)$ brings the angle to $wx-\varphi$, and $\braket Z=\cos^2-\sin^2$ of half that angle, that is $\cos(wx-\varphi)$. $\square$
+**La lettura.** Il giro finale $R_y(-\varphi)$ porta l'angolo a $wx-\varphi$, e $\langle Z\rangle=\cos^2-\sin^2$ della metà di quell'angolo, cioè $\cos(wx-\varphi)$. $\square$
+@ **The reading.** The final turn $R_y(-\varphi)$ brings the angle to $wx-\varphi$, and $\langle Z\rangle=\cos^2-\sin^2$ of half that angle, that is $\cos(wx-\varphi)$. $\square$
 **Il costo delle ampiezze.** I vettori reali di lunghezza $1$ con $2^n$ componenti formano una sfera di dimensione $2^n-1$: tanti sono i numeri indipendenti per indicarne uno. Un circuito con $p$ angoli ne produce una famiglia a $p$ parametri, e una funzione liscia da $p$ numeri a una sfera di dimensione maggiore ne copre soltanto una parte di misura nulla. Quindi $p\ge2^n-1$. $\square$
 @ **The cost of the amplitudes.** The real vectors of length $1$ with $2^n$ components form a sphere of dimension $2^n-1$: that is how many independent numbers are needed to indicate one. A circuit with $p$ angles produces a family with $p$ parameters, and a smooth function from $p$ numbers to a sphere of larger dimension covers only a part of zero measure. So $p\ge2^n-1$. $\square$
 

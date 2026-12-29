@@ -19,5 +19,5 @@
  "L’addestramento è appena cominciato: la curva si sta ancora muovendo.": "Training has just begun: the curve is still moving.",
  "Alla curva voluta serve una frequenza più alta di {0}: allenare di più è inutile, ci vuole un’altra ricarica.": "The wanted curve needs a frequency higher than {0}: training longer is useless, another upload is required.",
  "Le frequenze ci sono, gli angoli giusti ancora no: l’addestramento si è fermato prima.": "The frequencies are there, the right angles not yet: training stopped earlier.",
- "nessuno": "!none"
+ "!nessuno": "none"
 }

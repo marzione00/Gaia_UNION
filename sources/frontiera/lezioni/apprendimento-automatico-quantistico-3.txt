@@ -45,7 +45,7 @@ Resta $0{,}283$. La frequenza $2$ ha ampiezza $0{,}4$, il circuito non può prod
 @ It stays $0.283$. Frequency $2$ has amplitude $0.4$, the circuit cannot produce it, and an ignored wave of amplitude $0.4$ leaves a root mean square error of $\tfrac{0.4}{\sqrt2}\approx0.283$. With one more upload the error falls to zero.
 :::
 ::: laboratorio codifiche
-{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300}
+{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300,"scelte":[{"nome":"⟦frequenze 1 e 2¦frequencies 1 and 2⟧","bersaglio":"doppia"},{"nome":"⟦gradino¦step⟧","bersaglio":"gradino"},{"nome":"⟦frequenze 1 e 3¦frequencies 1 and 3⟧","bersaglio":"tripla"}]}
 ---
 Aggiungi una ricarica e guarda le colonne. Poi scegli il gradino: di quante ricariche avrebbe bisogno per un errore sotto $0{,}05$? Torna indietro nei giri di addestramento e osserva quali frequenze si formano per prime.
 @ Add an upload and look at the columns. Then choose the step: how many uploads would it need for an error below $0.05$? Go back in the training rounds and observe which frequencies form first.
@@ -57,7 +57,7 @@ Il gradino contiene tutte le frequenze dispari, sempre più deboli: ogni ricaric
 ::: definizione Circuito con ricarica dei dati ¦ Circuit with data re-uploading
 Un **circuito con ricarica dei dati** alterna $L$ volte una porta $S(x)=e^{-ixG}$, che carica il dato, e una porta $W(\theta_l)$, che contiene i parametri. Il modello è la media di una grandezza $M$:
 @ A **circuit with data re-uploading** alternates $L$ times a gate $S(x)=e^{-ixG}$, which loads the datum, and a gate $W(\theta_l)$, which contains the parameters. The model is the mean of a quantity $M$:
-= $$f_\theta(x)=\braket{0|U^\dagger(x)\,M\,U(x)|0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
+= $$f_\theta(x)=\bra{0}U^\dagger(x)\,M\,U(x)\ket{0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
 :::
 ::: legge Spettro di un circuito con ricarica ¦ Spectrum of a circuit with re-uploading
 Se $S(x)=R_x(x)$ su un qubit e il dato entra $L$ volte, per qualunque scelta dei parametri

@@ -42,7 +42,7 @@ The same. A product of squared cosines, near its centre, is almost a bell: for s
 :::
 
 ::: laboratorio codifiche
-{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1}
+{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1,"scelte":[{"nome":"two rings","dati":"anelli"},{"nome":"two moons","dati":"lune"},{"nome":"chessboard","dati":"scacchi"}]}
 ---
 Take the scale to $4$ and look at the table: what happens to the two blue squares, and to the errors on new points? Then choose the crossed phases and look for the best scale. Which of the three encodings best tolerates a wrong scale?
 :::
@@ -54,7 +54,7 @@ With scale $4$ the data wrap several times around the sphere, distant points tur
 ::: definizione Quantum kernel
 Given an [encoding map](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, the **quantum kernel** is
 
-$$k(\vect x,\vect y)=|\braket{\phi(\vect x)|\phi(\vect y)}|^2.$$
+$$k(\vect x,\vect y)=|\braket{\phi(\vect x)}{\phi(\vect y)}|^2.$$
 
 It is $1$ for the same datum, $0$ for orthogonal states.
 :::
@@ -93,9 +93,9 @@ In $2021$ Yunchao Liu, Srinivasan Arunachalam and Kristan Temme built a data set
 
 ## The proofs {#dimostrazione}
 
-**The circuit measures the kernel.** After there and back the state is $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. The probability of reading all zeros is $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. The row vector $\bra{0\dots0}S^\dagger(\vect y)$ is $\bra{\phi(\vect y)}$, so the probability is $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
+**The circuit measures the kernel.** After there and back the state is $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. The probability of reading all zeros is $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. The row vector $\bra{0\dots0}S^\dagger(\vect y)$ is $\bra{\phi(\vect y)}$, so the probability is $|\braket{\phi(\vect y)}{\phi(\vect x)}|^2$. $\square$
 
-**Admissibility.** With $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ we have $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, a dot product between Hermitian matrices. For every choice of real numbers $c_i$
+**Admissibility.** With $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ we have $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, a dot product between Hermitian matrices. For every choice of real numbers $c_i$
 
 $$\sum_{i,j}c_ic_jk(\vect x_i,\vect x_j)=\text{tr}\Bigl(\sum_ic_i\rho(\vect x_i)\Bigr)^2\ge0,$$
 
@@ -222,7 +222,7 @@ How many pairs does a table for $200$ data have? How long does it last at a hund
 ::: esercizio Kernel of amplitude encoding [medio]
 Show that with amplitude encoding $k(\vect x,\vect y)$ is the square of the cosine of the angle between the two vectors. Compute it for $(1,2)$ and $(2,1)$. Which ordinary kernel corresponds to it?
 >>> soluzione
-**The formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, and the kernel is its square.
+**The formula.** $\braket{\phi(\vect x)}{\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, and the kernel is its square.
 ---
 **The value.** $\bigl(\tfrac45\bigr)^2=0.64$.
 ---
@@ -273,7 +273,7 @@ A table of similarities measured with $100$ runs per pair has an eigenvalue $-0.
 ## Summary and links {#sintesi}
 
 ::: sintesi What to take away
-- The quantum kernel is $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, and is read as the frequency of zeros after there and back.
+- The quantum kernel is $|\braket{\phi(\vect x)}{\phi(\vect y)}|^2$, and is read as the frequency of zeros after there and back.
 - It is always admissible, and the classifier that uses it solves a convex problem.
 - The pairs grow with the square of the data, and every estimate has its uncertainty.
 - With product states it is computed by hand; an advantage requires a kernel that is hard to simulate and suited to the data.

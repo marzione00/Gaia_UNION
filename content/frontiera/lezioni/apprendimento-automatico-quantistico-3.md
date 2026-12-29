@@ -42,7 +42,7 @@ Resta $0{,}283$. La frequenza $2$ ha ampiezza $0{,}4$, il circuito non può prod
 :::
 
 ::: laboratorio codifiche
-{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300}
+{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300,"scelte":[{"nome":"frequenze 1 e 2","bersaglio":"doppia"},{"nome":"gradino","bersaglio":"gradino"},{"nome":"frequenze 1 e 3","bersaglio":"tripla"}]}
 ---
 Aggiungi una ricarica e guarda le colonne. Poi scegli il gradino: di quante ricariche avrebbe bisogno per un errore sotto $0{,}05$? Torna indietro nei giri di addestramento e osserva quali frequenze si formano per prime.
 :::
@@ -54,7 +54,7 @@ Il gradino contiene tutte le frequenze dispari, sempre più deboli: ogni ricaric
 ::: definizione Circuito con ricarica dei dati
 Un **circuito con ricarica dei dati** alterna $L$ volte una porta $S(x)=e^{-ixG}$, che carica il dato, e una porta $W(\theta_l)$, che contiene i parametri. Il modello è la media di una grandezza $M$:
 
-$$f_\theta(x)=\braket{0|U^\dagger(x)\,M\,U(x)|0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
+$$f_\theta(x)=\bra{0}U^\dagger(x)\,M\,U(x)\ket{0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
 :::
 
 ::: legge Spettro di un circuito con ricarica

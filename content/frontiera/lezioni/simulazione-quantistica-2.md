@@ -44,7 +44,7 @@ La **distanza** fra i due stati si dimezza, e la somiglianza è un quadrato: la 
 :::
 
 ::: laboratorio catene
-{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1}
+{"vista":"passi","qubit":4,"campo":0.7,"tempo":4,"passi":8,"ordine":1,"scelte":[{"nome":"otto passi","passi":8,"ordine":1},{"nome":"sedici passi","passi":16,"ordine":1},{"nome":"secondo ordine","passi":8,"ordine":2}]}
 ---
 Aumenta i passi finché i punti cadono sulla curva. Poi torna a otto e scegli il secondo ordine: quanti passi del primo ordine servono per fare altrettanto? Infine porta il campo a zero, e spiega perché ne basta uno.
 :::

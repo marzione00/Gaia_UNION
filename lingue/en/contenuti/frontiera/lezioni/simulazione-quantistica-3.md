@@ -42,7 +42,7 @@ The real letters are three. The ladder has two rungs, is run twice, and makes fo
 :::
 
 ::: laboratorio catene
-{"vista":"circuito","parola":"IXZZ","giro":0.25}
+{"vista":"circuito","parola":"IXZZ","giro":0.25,"scelte":[{"nome":"IXZZ","parola":"IXZZ"},{"nome":"ZIIZ","parola":"ZIIZ"},{"nome":"XXXX","parola":"XXXX"},{"nome":"IIYX","parola":"IIYX"}]}
 ---
 Build $ZZZZ$ and then $XXXX$: what changes in the circuit, and what in the probabilities? With $XXXX$ take the angle to half a turn. Which configurations appear, and why only two?
 :::

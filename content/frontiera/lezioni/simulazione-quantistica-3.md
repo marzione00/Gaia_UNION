@@ -42,7 +42,7 @@ Le lettere vere sono tre. La scala ha due gradini, si percorre due volte, e fa q
 :::
 
 ::: laboratorio catene
-{"vista":"circuito","parola":"IXZZ","giro":0.25}
+{"vista":"circuito","parola":"IXZZ","giro":0.25,"scelte":[{"nome":"IXZZ","parola":"IXZZ"},{"nome":"ZIIZ","parola":"ZIIZ"},{"nome":"XXXX","parola":"XXXX"},{"nome":"IIYX","parola":"IIYX"}]}
 ---
 Costruisci $ZZZZ$ e poi $XXXX$: che cosa cambia nel circuito, e che cosa nelle probabilità? Con $XXXX$ porta l'angolo a mezzo giro. Quali configurazioni compaiono, e perché soltanto due?
 :::

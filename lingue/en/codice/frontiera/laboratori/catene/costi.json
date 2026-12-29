@@ -19,5 +19,12 @@
  "spezzata uno": null,
  "Un calcolatore ordinario può ancora scrivere tutte le ampiezze: la macchina quantistica serve come controllo.": "An ordinary computer can still write all the amplitudes: the quantum machine serves as a check.",
  "Le ampiezze superano ogni memoria, e le porte reggono: è la zona in cui la simulazione quantistica conviene.": "The amplitudes exceed any memory, and the gates hold: this is the region where quantum simulation pays.",
- "Le ampiezze superano ogni memoria, ma le porte sono troppe per questo errore: servono qubit corretti.": "The amplitudes exceed any memory, but the gates are too many for this error: corrected qubits are needed."
+ "Le ampiezze superano ogni memoria, ma le porte sono troppe per questo errore: servono qubit corretti.": "The amplitudes exceed any memory, but the gates are too many for this error: corrected qubits are needed.",
+ "YB": null,
+ "ZB": null,
+ "EB": null,
+ "PB": null,
+ "TB": null,
+ "GB": null,
+ "MB": null
 }
