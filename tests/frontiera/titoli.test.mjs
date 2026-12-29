@@ -65,7 +65,7 @@ test('laboratori e strumenti portano il nome dell’argomento, e nessun laborato
         const strumenti = banco.map(([strumento]) => strumento);
         assert.equal(new Set(strumenti).size, strumenti.length, `${id}: due strumenti con lo stesso nome`);
         for (const t of [nome, ...strumenti]) {
-            controlla(t, 'it', id, { massimo: 40 });
+            controlla(t, 'it', id, { massimo: 36 });
             controlla(tradotto[t], 'en', id, { massimo: 45 });
         }
         if (!fs.existsSync(new URL(`${cartella}${id}`, RADICE))) continue;

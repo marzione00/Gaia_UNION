@@ -161,7 +161,7 @@ export const INFORMATICA = {
             ['Derivazione', 'grammatiche-e-analizzatori-1'],
             ['Ambiguità', 'grammatiche-e-analizzatori-2'],
             ['Analisi LL(1)', 'grammatiche-e-analizzatori-3'],
-            ['Algoritmo di Cocke, Younger e Kasami', 'grammatiche-e-analizzatori-4']
+            ['Algoritmo di Cocke-Younger-Kasami', 'grammatiche-e-analizzatori-4']
         ],
         apri: () => import('../grammatiche.js')
     },
@@ -192,7 +192,7 @@ export const INFORMATICA = {
         testo: 'Una somma da raggiungere, insiemi di nodi, una formula che diventa un grafo, la soglia delle formule a caso.',
         banco: [
             ['Somma di sottoinsieme', 'p-np-e-np-completezza-1'],
-            ['Insieme indipendente, copertura, cricca', 'p-np-e-np-completezza-2'],
+            ['Copertura e insieme indipendente', 'p-np-e-np-completezza-2'],
             ['Riduzione da 3-SAT', 'p-np-e-np-completezza-3'],
             ['Soglia di 3-SAT', 'p-np-e-np-completezza-4']
         ],

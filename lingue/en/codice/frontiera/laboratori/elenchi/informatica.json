@@ -80,14 +80,12 @@
  "Derivazione": "Derivation",
  "Ambiguità": "Ambiguity",
  "Analisi LL(1)": "LL(1) parsing",
- "Algoritmo di Cocke, Younger e Kasami": "Cocke-Younger-Kasami algorithm",
  "Argomento diagonale": "Diagonal argument",
  "Corrispondenza di Post": "Post correspondence",
  "Congettura di Collatz": "Collatz conjecture",
  "Automi cellulari": "Cellular automata",
  "Problemi in NP": "Problems in NP",
  "Somma di sottoinsieme": "Subset sum",
- "Insieme indipendente, copertura, cricca": "Independent set, cover, clique",
  "Riduzione da 3-SAT": "Reduction from 3-SAT",
  "Soglia di 3-SAT": "3-SAT threshold",
  "Formule con quantificatori": "Formulas with quantifiers",
@@ -115,5 +113,7 @@
  "Test, versioni, dipendenze": "Tests, versions, dependencies",
  "Riduzione di un controesempio": "Reduction of a counterexample",
  "Unione a tre": "Three-way merge",
- "Grafo delle dipendenze": "Dependency graph"
+ "Grafo delle dipendenze": "Dependency graph",
+ "Algoritmo di Cocke-Younger-Kasami": "Cocke-Younger-Kasami algorithm",
+ "Copertura e insieme indipendente": "Vertex cover and independent set"
 }
