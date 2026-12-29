@@ -135,6 +135,15 @@ async def ritorno(v):
     await v.premi('atlas-welcome-frontier')
     await v.ferma()
     v.check('la frontiera riapre l’ultima galassia visitata', pg.url.endswith('galassia=quantum'), pg.url)
+    # Due Esc nello stesso istante, prima che la pagina si ridisegni: succede su una macchina lenta, e sono due livelli.
+    await pg.evaluate("""() => {
+        for (let k = 0; k < 2; k++) dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }""")
+    await attendi(pg, "!location.hash.startsWith('#/frontiera')", timeout=20000)
+    v.check('due Esc nello stesso istante salgono di due livelli', v.luogo() == '/galaxy', v.luogo())
+    await pg.evaluate("GAIA.atlas.open('welcome')")
+    await v.premi('atlas-welcome-frontier')
+    await v.ferma()
     await pg.locator('.fr-elenco').click()
     await pg.wait_for_selector('.fr-galassie li')
     v.check('ingresso, elenco, lezione: tre tocchi', await pg.locator('[data-va^="lezione:"]').count() == LEZIONI)

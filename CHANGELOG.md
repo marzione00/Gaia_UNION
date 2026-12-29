@@ -17,7 +17,7 @@
 - «Idea in parole», problemi, esempi, errori comuni ed esercizi restano come erano, con parole di tutti i giorni.
 - Trenta lezioni dicono ora il nome tecnico che mancava: fra gli altri legge di Amdahl, somma di sottoinsieme, ereditarietà, copertura di un intervallo, test di permutazione, proprietà di Markov locale, ipotesi distribuzionale, effetto Zenone quantistico, limite di Hamming quantistico, stato GHZ.
 - Una prova nuova controlla che questi titoli siano brevi, diversi fra loro, senza domande e senza articolo iniziale, nelle due lingue.
-- Il controllo del tasto Esc nella frontiera aspetta che la pagina cambi, invece di contare i secondi: una macchina lenta non ferma più la pubblicazione.
+- Correzione: due tocchi ravvicinati di Esc nella frontiera salgono di due livelli anche su una macchina lenta. Prima il secondo andava perso se la pagina non si era ancora ridisegnata. Lo ha trovato la prova automatica, che ora aspetta che la pagina cambi invece di contare i secondi.
 
 # 3.20.0: titoli accademici
 

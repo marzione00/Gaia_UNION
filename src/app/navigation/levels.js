@@ -83,7 +83,8 @@ export function changeZoom(factor) {
     }
     // The cluster and the maps of the frontier (3.4.0) have a camera of their own; far enough, a galaxy gives way to the cluster.
     if (mappaFrontiera()) {
-        if (scenaFrontiera.avvicina(factor)) frontiera.sali();
+        // una spinta della rotella vale un livello: si parte dal luogo disegnato, anche se se ne è già chiesto un altro
+        if (scenaFrontiera.avvicina(factor)) frontiera.sali(frontiera.qui || {});
         hover.clear();
         return;
     }
