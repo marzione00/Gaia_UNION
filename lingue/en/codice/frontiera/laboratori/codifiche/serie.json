@@ -1,0 +1,23 @@
+{
+ "Ricarica dei dati: serie di Fourier del circuito": "Data re-uploading: Fourier series of the circuit",
+ "ricariche del dato": "uploads of the datum",
+ "giri di addestramento": "training rounds",
+ "errore tipico": "typical error",
+ "errore che resta sempre": "error that always remains",
+ "almeno {0}": "at least {0}",
+ "frequenze disponibili": "available frequencies",
+ "da 0 a {0}": "from 0 to {0}",
+ "tacca sinistra nome-due": null,
+ "curva voluta": "wanted curve",
+ "tacca sinistra nome-uno": null,
+ "curva del circuito": "curve of the circuit",
+ "spezzata due": null,
+ "spezzata uno": null,
+ "tacca sinistra": null,
+ "quanto pesa ogni frequenza": "weight of every frequency",
+ "Il circuito ha tutte le frequenze che servono, e l’addestramento le ha trovate.": "The circuit has all the frequencies it needs, and training has found them.",
+ "L’addestramento è appena cominciato: la curva si sta ancora muovendo.": "Training has just begun: the curve is still moving.",
+ "Alla curva voluta serve una frequenza più alta di {0}: allenare di più è inutile, ci vuole un’altra ricarica.": "The wanted curve needs a frequency higher than {0}: training longer is useless, another upload is required.",
+ "Le frequenze ci sono, gli angoli giusti ancora no: l’addestramento si è fermato prima.": "The frequencies are there, the right angles not yet: training stopped earlier.",
+ "nessuno": "!none"
+}

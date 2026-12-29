@@ -1,0 +1,288 @@
+unit: metodi-variazionali-vqe-e-qaoa-3
+titolo: QAOA e taglio massimo ¦ QAOA and maximum cut
+sottotitolo: Dividere una rete in due gruppi con il maggior numero di legami spezzati, usando fasi e mescolamenti alternati ¦ Dividing a network into two groups with the largest number of broken links, using alternating phases and mixings
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Taglio massimo di un grafo ¦ Maximum cut of a graph
+Otto antenne si disturbano a coppie quando trasmettono sulla stessa frequenza, e le frequenze sono due. Come si assegnano perché le coppie disturbate siano il meno possibile? Le antenne sono i nodi di un [grafo](unit:grafi-e-alberi-1), i disturbi gli archi. Ogni assegnazione divide i nodi in due gruppi e **taglia** gli archi fra un gruppo e l'altro: si vuole tagliarne il più possibile.
+@ Eight antennas disturb each other in pairs when they transmit on the same frequency, and there are two frequencies. How are they assigned so that the disturbed pairs are as few as possible? The antennas are the nodes of a [graph](unit:grafi-e-alberi-1), the disturbances the edges. Every assignment divides the nodes into two groups and **cuts** the edges between one group and the other: one wants to cut as many as possible.
+:::
+Le divisioni di $n$ nodi sono $2^n$, e trovare la migliore è un problema [NP-completo](unit:p-np-e-np-completezza-3) nella sua versione con soglia. Nel $2014$ Edward Farhi, Jeffrey Goldstone e Sam Gutmann proposero un circuito che prepara tutte le divisioni insieme e poi favorisce quelle con molti tagli: il **QAOA**, algoritmo quantistico di ottimizzazione approssimata.
+@ The divisions of $n$ nodes are $2^n$, and finding the best is an [NP-complete](unit:p-np-e-np-completezza-3) problem in its threshold version. In $2014$ Edward Farhi, Jeffrey Goldstone and Sam Gutmann proposed a circuit that prepares all the divisions together and then favours those with many cuts: **QAOA**, the quantum approximate optimisation algorithm.
+
+# idea
+::: idea Orologi e scambi fra vicini ¦ Clocks and exchanges between neighbours
+Ogni divisione possiede un orologio con una sola lancetta, e all'inizio tutte segnano la stessa ora. A ogni turno accadono due cose. Prima ciascun orologio avanza di un tratto **proporzionale ai tagli** della sua divisione. Poi ogni divisione mescola la propria lancetta con quelle delle vicine, cioè delle divisioni che differiscono per un nodo solo. Dove le lancette arrivano d'accordo si sommano, dove arrivano contrarie si cancellano. Se le durate dei due momenti sono scelte bene, l'accordo si forma sulle divisioni migliori.
+@ Every division owns a clock with a single hand, and at the start they all show the same time. In every turn two things happen. First each clock moves forward by an amount **proportional to the cuts** of its division. Then every division blends its own hand with those of its neighbours, that is of the divisions that differ by a single node. Where the hands arrive in agreement they add up, where they arrive opposite they cancel. If the durations of the two moments are well chosen, the agreement forms on the best divisions.
+:::
+Le lancette sono le ampiezze, l'avanzamento è una fase, il mescolamento è un giro di ogni qubit.
+@ The hands are the amplitudes, the advance is a phase, the mixing is a turn of every qubit.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Gli orologi si potrebbero guardare tutti. Una misura mostra una divisione sola, e le lancette si deducono da molte ripetizioni.
+@ The clocks could all be looked at. A measurement shows a single division, and the hands are deduced from many repetitions.
+- L'accordo perfetto sulla migliore non è garantito. Con pochi turni si ottiene una preferenza, e quanto sia forte dipende dal grafo.
+@ Perfect agreement on the best is not guaranteed. With few turns a preference is obtained, and how strong it is depends on the graph.
+
+# esperimento
+Il laboratorio disegna un grafo e, accanto, la probabilità di ogni numero di archi tagliati. Le colonne grigie descrivono la scelta a caso, quelle colorate il circuito.
+@ The laboratory draws a graph and, beside it, the probability of every number of cut edges. The grey columns describe the random choice, the coloured ones the circuit.
+::: previsione Un solo strato su un anello ¦ A single layer on a ring
+Sei nodi in cerchio, sei archi. Alternando i gruppi si tagliano tutti. A caso se ne tagliano in media tre. Quanti ne taglia in media il circuito con un solo strato e gli angoli migliori?
+@ Six nodes in a circle, six edges. Alternating the groups all are cut. At random three are cut on average. How many does the circuit with a single layer and the best angles cut on average?
+( ) Tre: uno strato solo non basta a imparare qualcosa.
+@ Three: a single layer is not enough to learn anything.
+(x) Quattro e mezzo.
+@ Four and a half.
+( ) Cinque.
+@ Five.
+( ) Sei: il problema è facile.
+@ Six: the problem is easy.
+>>> esito
+Quattro e mezzo, i tre quarti. Ogni arco viene giudicato guardando soltanto i nodi accanto, e da così vicino nessuno sa se il cerchio si chiude in modo regolare. Con due strati la media sale a cinque, con tre arriva a sei: lo sguardo si allarga di un nodo per strato, finché abbraccia tutto l'anello.
+@ Four and a half, three quarters. Every edge is judged by looking only at the nodes next to it, and from so close nobody knows whether the circle closes regularly. With two layers the mean rises to five, with three it reaches six: the view widens by one node per layer, until it embraces the whole ring.
+:::
+::: laboratorio variazioni
+{"vista":"taglio","grafo":"anello","strati":1,"gamma":0.3,"beta":0.2}
+---
+Cerca a mano gli angoli migliori, poi chiedili al laboratorio. Aggiungi strati uno alla volta. Ripeti con l'anello dispari e con il cubo: su quale grafo un solo strato rende meno?
+@ Look for the best angles by hand, then ask the laboratory for them. Add layers one at a time. Repeat with the odd ring and with the cube: on which graph does a single layer give less?
+:::
+Sull'anello il migliore angolo del taglio è $\gamma=45°$, quello del mescolamento $\beta=22{,}5°$, con sei nodi come con sei milioni. È un fatto utile: gli angoli si possono cercare su un grafo piccolo e riusare su uno grande dello stesso tipo.
+@ On the ring the best cut angle is $\gamma=45°$, that of the mixing $\beta=22.5°$, with six nodes as with six million. It is a useful fact: the angles can be sought on a small graph and reused on a large one of the same kind.
+
+# formalismo
+Un nodo è un qubit, e il suo valore dice in quale gruppo sta. Un arco fra $a$ e $b$ è tagliato quando $x_a\neq x_b$, cioè quando $Z_aZ_b$ vale $-1$.
+@ A node is a qubit, and its value says in which group it is. An edge between $a$ and $b$ is cut when $x_a\neq x_b$, that is when $Z_aZ_b$ is worth $-1$.
+::: definizione Operatore di costo e operatore di mescolamento ¦ Cost operator and mixing operator
+Il numero degli archi tagliati è la grandezza $C=\sum_{(a,b)}\tfrac{1-Z_aZ_b}2$, l'**operatore di costo**. L'**operatore di mescolamento** è $B=\sum_qX_q$: sposta ogni divisione verso quelle che differiscono per un nodo.
+@ The number of cut edges is the quantity $C=\sum_{(a,b)}\tfrac{1-Z_aZ_b}2$, the **cost operator**. The **mixing operator** is $B=\sum_qX_q$: it moves every division towards those that differ by one node.
+:::
+::: lettura Strati alternati di fase e mescolamento ¦ Alternating layers of phase and mixing
+{{fig:stratidiqaoa}}
+---
+$$\ket{\gamma,\beta}=\parte{g}{e^{-i\beta_pB}}\,\parte{t}{e^{-i\gamma_pC}}\cdots\parte{g}{e^{-i\beta_1B}}\,\parte{t}{e^{-i\gamma_1C}}\,\ket{+\cdots+}$$
+[t] $e^{-i\gamma C}$ : ogni divisione riceve la fase $e^{-i\gamma\cdot\text{tagli}}$: le probabilità restano ferme
+@ every division receives the phase $e^{-i\gamma\cdot\text{cuts}}$: the probabilities stay still
+[g] $e^{-i\beta B}$ : un giro $R_x(2\beta)$ su ogni qubit: le fasi diventano differenze di probabilità
+@ a turn $R_x(2\beta)$ on every qubit: the phases become differences in probability
+:::
+Per ogni arco la fase è una porta a due qubit, $R_{zz}(-\gamma)$, cioè due CNOT con un giro in mezzo, come nella [lezione sui circuiti](unit:simulazione-quantistica-3). Un grafo con $m$ archi e $p$ strati costa $2mp$ CNOT e ha $2p$ parametri soltanto.
+@ For every edge the phase is a two-qubit gate, $R_{zz}(-\gamma)$, that is two CNOTs with a turn in the middle, as in the [lesson on circuits](unit:simulazione-quantistica-3). A graph with $m$ edges and $p$ layers costs $2mp$ CNOTs and has only $2p$ parameters.
+::: metodo QAOA, ottimizzazione quantistica approssimata ¦ QAOA, quantum approximate optimisation
+1. Si traduce il problema in un costo $C$ fatto di $Z$ e di prodotti di $Z$.
+@ 1. Translate the problem into a cost $C$ made of $Z$s and products of $Z$s.
+2. Si sceglie il numero degli strati $p$ e si cercano gli angoli che rendono massima $\braket{\gamma,\beta|C|\gamma,\beta}$.
+@ 2. Choose the number of layers $p$ and look for the angles that make $\braket{\gamma,\beta|C|\gamma,\beta}$ largest.
+3. Con quegli angoli si esegue il circuito molte volte e si contano i tagli di ogni lettura.
+@ 3. With those angles run the circuit many times and count the cuts of every reading.
+4. Si tiene la lettura migliore: contare i tagli di una divisione è immediato.
+@ 4. Keep the best reading: counting the cuts of a division is immediate.
+:::
+::: legge Taglio medio con un solo strato ¦ Mean cut with a single layer
+In un grafo senza triangoli, dove ogni nodo ha $d$ vicini, un arco è tagliato con probabilità
+@ In a graph without triangles, where every node has $d$ neighbours, an edge is cut with probability
+= $$\frac12+\frac12\,\sin4\beta\,\sin\gamma\,\cos^{d-1}\gamma.$$
+Il massimo è $\tfrac34$ per $d=2$ e $\tfrac12+\tfrac1{3\sqrt3}\approx0{,}692$ per $d=3$.
+@ The maximum is $\tfrac34$ for $d=2$ and $\tfrac12+\tfrac1{3\sqrt3}\approx0.692$ for $d=3$.
+:::
+**Più strati.** Con $p$ strati il destino di un arco dipende soltanto dai nodi a distanza al più $p$. Sugli anelli la frazione tagliata arriva a $\tfrac{2p+1}{2p+2}$, finché l'anello ha almeno $2p+2$ nodi. Per $p$ infinito il metodo raggiunge sempre il massimo, e quanto debba essere grande $p$ in pratica resta da scoprire caso per caso.
+@ **More layers.** With $p$ layers the fate of an edge depends only on the nodes at distance at most $p$. On rings the cut fraction reaches $\tfrac{2p+1}{2p+2}$, as long as the ring has at least $2p+2$ nodes. For infinite $p$ the method always reaches the maximum, and how large $p$ must be in practice remains to be discovered case by case.
+**Il confronto con i metodi ordinari.** Scegliere a caso taglia la metà degli archi. L'algoritmo di Michel Goemans e David Williamson, del $1995$, garantisce in tempo polinomiale almeno lo $0{,}878$ del massimo, su qualunque grafo. Sui grafi con tre vicini per nodo un solo strato di QAOA garantisce lo $0{,}692$. Il vantaggio, se c'è, va cercato con più strati e su problemi scelti, e si misura con esperimenti: una dimostrazione generale manca.
+@ **The comparison with ordinary methods.** Choosing at random cuts half of the edges. The algorithm of Michel Goemans and David Williamson, from $1995$, guarantees in polynomial time at least $0.878$ of the maximum, on any graph. On graphs with three neighbours per node a single layer of QAOA guarantees $0.692$. The advantage, if there is one, must be sought with more layers and on chosen problems, and is measured with experiments: a general proof is missing.
+::: approfondimento Sequenze a bassa autocorrelazione ¦ Low-autocorrelation sequences
+Il caso più studiato finora è una fila di $n$ segni $\pm1$ che somigli il meno possibile a sé stessa quando la si fa scorrere: serve ai radar, ed è difficilissima da trovare. Nel $2024$ un gruppo guidato da Ruslan Shaydulin ha misurato, con simulazioni fino a $40$ qubit, che il QAOA con angoli fissi trova la soluzione in un tempo che cresce come $1{,}46^n$. Unito alla [ricerca di Grover](unit:algoritmo-di-grover-3) scende a $1{,}21^n$, contro $1{,}34^n$ del miglior metodo ordinario noto. Sono crescite ricavate da casi piccoli e prolungate: indicano una promessa, e richiedono macchine con la correzione degli errori.
+@ The most studied case so far is a row of $n$ signs $\pm1$ that resembles itself as little as possible when it is slid along: radars need it, and it is extremely hard to find. In $2024$ a group led by Ruslan Shaydulin measured, with simulations up to $40$ qubits, that QAOA with fixed angles finds the solution in a time that grows as $1.46^n$. Combined with [Grover search](unit:algoritmo-di-grover-3) it falls to $1.21^n$, against $1.34^n$ of the best ordinary method known. They are growth rates derived from small cases and extended: they indicate a promise, and require machines with error correction.
+:::
+
+# dimostrazione
+**Il mescolamento visto da un arco.** Serve $\braket{Z_aZ_b}$ alla fine. Da $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, con $c=\cos2\beta$ e $s=\sin2\beta$,
+@ **The mixing seen from an edge.** One needs $\braket{Z_aZ_b}$ at the end. From $e^{i\beta X}Ze^{-i\beta X}=\cos2\beta\,Z+\sin2\beta\,Y$, with $c=\cos2\beta$ and $s=\sin2\beta$,
+= $$Z_aZ_b\;\to\;c^2Z_aZ_b+cs\,(Z_aY_b+Y_aZ_b)+s^2Y_aY_b.$$
+**La fase vista da un arco.** Le fasi sono $e^{i\gamma Z_uZ_v/2}$, una per arco, a meno di un fattore comune. Quelle che non toccano il qubit $b$ si scambiano con $Z_aY_b$ e spariscono. Ogni arco $(b,v)$ trasforma invece $Y_b$ in $Y_b(\cos\gamma+i\sin\gamma\,Z_bZ_v)$. Sullo stato $\ket{+\cdots+}$ contano soltanto le stringhe di $X$. In $Z_aY_b\prod_v(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ ne nasce una sola: si prende il seno dall'arco $(b,a)$, che cancella $Z_a$, e il coseno dagli altri $d-1$. Poiché $iY_bZ_b=-X_b$, il risultato è $-\sin\gamma\cos^{d-1}\gamma$. Lo stesso vale per $Y_aZ_b$.
+@ **The phase seen from an edge.** The phases are $e^{i\gamma Z_uZ_v/2}$, one per edge, up to a common factor. Those that do not touch qubit $b$ commute with $Z_aY_b$ and disappear. Every edge $(b,v)$ changes $Y_b$ into $Y_b(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ instead. On the state $\ket{+\cdots+}$ only the strings of $X$ matter. In $Z_aY_b\prod_v(\cos\gamma+i\sin\gamma\,Z_bZ_v)$ a single one arises: the sine is taken from the edge $(b,a)$, which cancels $Z_a$, and the cosine from the other $d-1$. Since $iY_bZ_b=-X_b$, the result is $-\sin\gamma\cos^{d-1}\gamma$. The same holds for $Y_aZ_b$.
+**Gli altri due termini.** $Z_aZ_b$ si scambia con le fasi e su $\ket{+\cdots+}$ vale zero. $Y_aY_b$ darebbe una stringa di $X$ soltanto con un vicino in comune fra $a$ e $b$, cioè con un triangolo. Resta $\braket{Z_aZ_b}=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, e la probabilità del taglio è $\tfrac{1-\braket{Z_aZ_b}}2$. $\square$
+@ **The other two terms.** $Z_aZ_b$ commutes with the phases and on $\ket{+\cdots+}$ is worth zero. $Y_aY_b$ would give a string of $X$ only with a neighbour shared by $a$ and $b$, that is with a triangle. What remains is $\braket{Z_aZ_b}=-2cs\,\sin\gamma\cos^{d-1}\gamma=-\sin4\beta\,\sin\gamma\cos^{d-1}\gamma$, and the probability of the cut is $\tfrac{1-\braket{Z_aZ_b}}2$. $\square$
+
+# esempi
+::: esempio Taglio massimo di un grafo con un triangolo ¦ Maximum cut of a graph with a triangle
+Cinque nodi e sei archi: $01$, $12$, $23$, $30$ formano un quadrato, $24$ e $34$ un tetto. Quanti archi taglia la divisione $x_4x_3x_2x_1x_0=00101$? È la migliore?
+@ Five nodes and six edges: $01$, $12$, $23$, $30$ form a square, $24$ and $34$ a roof. How many edges does the division $x_4x_3x_2x_1x_0=00101$ cut? Is it the best?
+**Il conto.** Nel gruppo $1$ stanno i nodi $0$ e $2$. Sono tagliati $01$, $12$, $23$, $30$ e $24$: cinque archi. Resta intero $34$.
+@ **The count.** Nodes $0$ and $2$ are in group $1$. The edges cut are $01$, $12$, $23$, $30$ and $24$: five. Edge $34$ stays whole.
+**Il massimo.** I nodi $2$, $3$, $4$ formano un triangolo: con due gruppi, due di loro stanno insieme. Almeno un arco resta intero, e cinque è il massimo.
+@ **The maximum.** Nodes $2$, $3$, $4$ form a triangle: with two groups, two of them stay together. At least one edge stays whole, and five is the maximum.
+:::
+::: esempio Angoli migliori per tre vicini ¦ Best angles for three neighbours
+Ricava il massimo di $\tfrac12+\tfrac12\sin4\beta\sin\gamma\cos^2\gamma$.
+@ Derive the maximum of $\tfrac12+\tfrac12\sin4\beta\sin\gamma\cos^2\gamma$.
+**Il mescolamento.** $\sin4\beta=1$ con $\beta=22{,}5°$.
+@ **The mixing.** $\sin4\beta=1$ with $\beta=22.5°$.
+**La fase.** La derivata di $\sin\gamma\cos^2\gamma$ è $\cos\gamma\,(\cos^2\gamma-2\sin^2\gamma)$: si annulla per $\tan\gamma=\tfrac1{\sqrt2}$, cioè $\gamma\approx35{,}3°$. Lì $\sin\gamma=\tfrac1{\sqrt3}$, $\cos^2\gamma=\tfrac23$, e il valore è $\tfrac12+\tfrac1{3\sqrt3}\approx0{,}692$.
+@ **The phase.** The derivative of $\sin\gamma\cos^2\gamma$ is $\cos\gamma\,(\cos^2\gamma-2\sin^2\gamma)$: it vanishes for $\tan\gamma=\tfrac1{\sqrt2}$, that is $\gamma\approx35.3°$. There $\sin\gamma=\tfrac1{\sqrt3}$, $\cos^2\gamma=\tfrac23$, and the value is $\tfrac12+\tfrac1{3\sqrt3}\approx0.692$.
+**Sul cubo.** Dodici archi: in media ne taglia $8{,}31$, mentre la divisione a scacchi li taglia tutti.
+@ **On the cube.** Twelve edges: on average it cuts $8.31$, while the chessboard division cuts them all.
+:::
+::: esempio Dalla media alla migliore lettura ¦ From the mean to the best reading
+Sull'anello di sei nodi uno strato dà il taglio massimo nel $28{,}5\%$ delle letture. Quante letture servono per vederlo almeno una volta con probabilità del $99\%$? E scegliendo a caso?
+@ On the ring of six nodes one layer gives the maximum cut in $28.5\%$ of the readings. How many readings are needed to see it at least once with probability $99\%$? And choosing at random?
+**Con il circuito.** $0{,}715^k\le0{,}01$ dà $k\ge13{,}7$: quattordici.
+@ **With the circuit.** $0.715^k\le0.01$ gives $k\ge13.7$: fourteen.
+**A caso.** Le divisioni ottime sono due su $64$: $\left(\tfrac{62}{64}\right)^k\le0{,}01$ dà $146$. La media dice poco: conta quanto spesso compare la lettura migliore.
+@ **At random.** The optimal divisions are two out of $64$: $\left(\tfrac{62}{64}\right)^k\le0.01$ gives $146$. The mean says little: what counts is how often the best reading appears.
+:::
+```python QAOA a uno strato su due grafi ¦ One-layer QAOA on two graphs
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+⟦anello¦ring⟧ = [(k, (k + 1) % 6) for k in range(6)]
+⟦cubo¦cube⟧ = [(a, a ^ (1 << b)) for a in range(8) for b in range(3) if a < a ^ (1 << b)]
+
+def ⟦tagli¦cuts⟧(n, ⟦archi¦edges⟧):
+    x = np.arange(2**n)
+    return sum(((x >> a) ^ (x >> b)) & 1 for a, b in ⟦archi¦edges⟧)
+
+def qaoa(n, ⟦archi¦edges⟧, gamma, beta):
+    qc = QuantumCircuit(n)
+    qc.h(range(n))
+    for g, b in zip(gamma, beta):
+        for u, v in ⟦archi¦edges⟧:
+            qc.rzz(-g, u, v)          # ⟦una fase e^(-iγ) se l'arco è tagliato¦a phase e^(-iγ) if the edge is cut⟧
+        qc.rx(2 * b, range(n))
+    return Statevector(qc).probabilities()
+
+⟦griglia¦grid⟧ = np.radians(np.arange(2.5, 90, 2.5))
+for ⟦nome¦name⟧, n, ⟦archi¦edges⟧ in (("⟦anello¦ring⟧", 6, ⟦anello¦ring⟧), ("⟦cubo¦cube⟧", 8, ⟦cubo¦cube⟧)):
+    T = ⟦tagli¦cuts⟧(n, ⟦archi¦edges⟧)
+    ⟦media¦mean⟧, g, b = max((qaoa(n, ⟦archi¦edges⟧, [g], [b]) @ T, g, b) for g in ⟦griglia¦grid⟧ for b in ⟦griglia¦grid⟧[:17])
+    p = qaoa(n, ⟦archi¦edges⟧, [g], [b])
+    print(f"{⟦nome¦name⟧}: ⟦a caso¦at random⟧ {T.mean():.1f}, QAOA {⟦media¦mean⟧:.3f} ⟦su¦of⟧ {T.max()}, "
+          f"γ = {np.degrees(g):.1f}°, β = {np.degrees(b):.1f}°, ⟦massimo nel¦maximum in⟧ {100 * p[T == T.max()].sum():.1f}%")
+>>> uscita
+⟦anello: a caso 3.0, QAOA 4.500 su 6, γ = 45.0°, β = 22.5°, massimo nel 28.5%¦ring: at random 3.0, QAOA 4.500 of 6, γ = 45.0°, β = 22.5°, maximum in 28.5%⟧
+⟦cubo: a caso 6.0, QAOA 8.309 su 12, γ = 35.0°, β = 22.5°, massimo nel 18.6%¦cube: at random 6.0, QAOA 8.309 of 12, γ = 35.0°, β = 22.5°, maximum in 18.6%⟧
+```
+La ricerca sulla griglia ritrova gli angoli della formula. Sul cubo il massimo a caso esce in due letture su $256$, con uno strato in quasi una su cinque.
+@ The search on the grid finds the angles of the formula again. On the cube the maximum comes out at random in two readings out of $256$, with one layer in almost one out of five.
+
+# errori
+::: errore Fase scambiata per selezione ¦ Phase mistaken for selection
+$e^{-i\gamma C}$ da solo moltiplica ogni ampiezza per un numero di modulo $1$, e lascia ferme tutte le probabilità. La preferenza nasce soltanto dopo il mescolamento.
+@ $e^{-i\gamma C}$ alone multiplies every amplitude by a number of modulus $1$, and leaves all the probabilities still. The preference arises only after the mixing.
+:::
+::: errore Media confusa con il risultato ¦ Mean confused with the result
+Il risultato del QAOA è la **migliore** divisione letta. Una media di $8{,}31$ su dodici è compatibile con letture che tagliano dodici archi una volta su cinque.
+@ The result of QAOA is the **best** division read. A mean of $8.31$ out of twelve is compatible with readings that cut twelve edges one time out of five.
+:::
+::: errore Confronto con il solo caso ¦ Comparison with chance alone
+Battere la scelta a caso è facile. Un confronto onesto usa l'algoritmo di Goemans e Williamson, o una buona ricerca locale, con lo stesso tempo a disposizione.
+@ Beating the random choice is easy. An honest comparison uses the Goemans-Williamson algorithm, or a good local search, with the same time available.
+:::
+
+# esercizi
+::: esercizio Porte per il cubo ¦ Gates for the cube [base]
+Il cubo ha otto nodi e dodici archi. Quanti CNOT, quanti giri $R_z$ e quanti giri $R_x$ usa il QAOA con tre strati? Quanti parametri si regolano?
+@ The cube has eight nodes and twelve edges. How many CNOTs, how many $R_z$ turns and how many $R_x$ turns does QAOA with three layers use? How many parameters are tuned?
+>>> soluzione
+**Le porte.** Per strato $24$ CNOT, $12$ giri $R_z$, $8$ giri $R_x$. In tre strati $72$, $36$ e $24$.
+@ **The gates.** Per layer $24$ CNOTs, $12$ $R_z$ turns, $8$ $R_x$ turns. In three layers $72$, $36$ and $24$.
+---
+**I parametri.** Sei: tre $\gamma$ e tre $\beta$. Aggiungendo nodi restano sei.
+@ **The parameters.** Six: three $\gamma$ and three $\beta$. Adding nodes they stay six.
+:::
+::: esercizio Costo di una coppia di nodi ¦ Cost of a pair of nodes [base]
+Un grafo ha due nodi e un arco. Con $d=1$ la formula dà $\tfrac12+\tfrac12\sin4\beta\sin\gamma$. Per quali angoli il taglio è sicuro? Quale stato si ottiene?
+@ A graph has two nodes and one edge. With $d=1$ the formula gives $\tfrac12+\tfrac12\sin4\beta\sin\gamma$. For which angles is the cut certain? Which state is obtained?
+>>> soluzione
+**Gli angoli.** $\gamma=90°$ e $\beta=22{,}5°$: la probabilità è $1$.
+@ **The angles.** $\gamma=90°$ and $\beta=22.5°$: the probability is $1$.
+---
+**Lo stato.** Le letture possibili sono $01$ e $10$. Scambiando i due valori il problema resta uguale, e così lo stato: è $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$, a meno di una fase globale.
+@ **The state.** The possible readings are $01$ and $10$. Swapping the two values the problem stays the same, and so does the state: it is $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$, up to a global phase.
+:::
+::: esercizio Strati e guasti ¦ Layers and faults [medio]
+Sul cubo il taglio massimo esce nel $18{,}6\%$ dei casi con uno strato e nell'$87{,}2\%$ con tre. Ogni CNOT sbaglia una volta su duecento, e un'esecuzione guasta vale quanto una a caso. Quale numero di strati rende di più?
+@ On the cube the maximum cut comes out in $18.6\%$ of cases with one layer and in $87.2\%$ with three. Every CNOT errs once in two hundred, and a faulty run is worth as much as a random one. Which number of layers gives more?
+>>> soluzione
+**Esecuzioni intatte.** $0{,}995^{24}\approx0{,}887$ e $0{,}995^{72}\approx0{,}697$.
+@ **Intact runs.** $0.995^{24}\approx0.887$ and $0.995^{72}\approx0.697$.
+---
+**Il rendimento.** A caso si vince $\tfrac2{256}=0{,}8\%$. Uno strato: $0{,}887\cdot0{,}186+0{,}113\cdot0{,}008\approx16{,}6\%$. Tre strati: $0{,}697\cdot0{,}872+0{,}303\cdot0{,}008\approx61\%$.
+@ **The yield.** At random one wins $\tfrac2{256}=0.8\%$. One layer: $0.887\cdot0.186+0.113\cdot0.008\approx16.6\%$. Three layers: $0.697\cdot0.872+0.303\cdot0.008\approx61\%$.
+---
+**La conclusione.** Qui conviene andare in profondità. Con un errore dieci volte peggiore i tre strati terminano intatti nel $2{,}5\%$ dei casi, e vince lo strato solo.
+@ **The conclusion.** Here it pays to go deeper. With an error ten times worse the three layers end intact in $2.5\%$ of cases, and the single layer wins.
+:::
+::: esercizio Un problema con pesi ¦ A problem with weights [medio]
+Gli archi hanno pesi $w_{ab}$ e si vuole tagliare il peso più grande. Come cambiano $C$ e il circuito? Con pesi $1$ e $\sqrt2$, la probabilità è ancora periodica in $\gamma$?
+@ The edges have weights $w_{ab}$ and one wants to cut the largest weight. How do $C$ and the circuit change? With weights $1$ and $\sqrt2$, is the probability still periodic in $\gamma$?
+>>> soluzione
+**Costo e circuito.** $C=\sum w_{ab}\tfrac{1-Z_aZ_b}2$, e ogni arco riceve $R_{zz}(-w_{ab}\gamma)$. Il numero delle porte è lo stesso.
+@ **Cost and circuit.** $C=\sum w_{ab}\tfrac{1-Z_aZ_b}2$, and every edge receives $R_{zz}(-w_{ab}\gamma)$. The number of gates is the same.
+---
+**La periodicità.** Con pesi interi le fasi tornano dopo un giro. Con $1$ e $\sqrt2$ i due periodi sono incommensurabili e la probabilità smette di ripetersi. La ricerca di $\gamma$ va fatta su un intervallo più ampio.
+@ **Periodicity.** With integer weights the phases come back after a turn. With $1$ and $\sqrt2$ the two periods are incommensurable and the probability stops repeating. The search for $\gamma$ must be made on a wider interval.
+:::
+::: esercizio Limite dovuto alla distanza ¦ Bound due to distance [avanzato]
+Con $p$ strati la probabilità di tagliare un arco dipende soltanto dai nodi a distanza al più $p$. Mostra che su un anello con un numero **pari** e grande di nodi la frazione tagliata non supera $\tfrac{2p+2}{2p+3}$.
+@ With $p$ layers the probability of cutting an edge depends only on the nodes at distance at most $p$. Show that on a ring with an **even** and large number of nodes the cut fraction does not exceed $\tfrac{2p+2}{2p+3}$.
+>>> soluzione
+**Lo stesso paesaggio.** Intorno a un arco si vedono $2p+2$ nodi in fila. In ogni anello con almeno $2p+2$ nodi quella fila è la stessa, quindi la probabilità $q$ del taglio è la stessa per ogni arco e per ogni anello di quel tipo.
+@ **The same surroundings.** Around an edge $2p+2$ nodes in a row are seen. In every ring with at least $2p+2$ nodes that row is the same, so the probability $q$ of the cut is the same for every edge and every ring of that kind.
+---
+**Un anello dispari.** Con $2p+3$ nodi, numero dispari, almeno un arco resta intero: il taglio medio $q(2p+3)$ è al più $2p+2$. Quindi $q\le\tfrac{2p+2}{2p+3}$, anche sugli anelli pari. Per $p=1$ dà $0{,}8$, e il valore raggiunto è $0{,}75$. $\square$
+@ **An odd ring.** With $2p+3$ nodes, an odd number, at least one edge stays whole: the mean cut $q(2p+3)$ is at most $2p+2$. So $q\le\tfrac{2p+2}{2p+3}$, on even rings too. For $p=1$ it gives $0.8$, and the value reached is $0.75$. $\square$
+:::
+
+# domande
+::: domanda Effetto della sola fase ¦ Effect of the phase alone
+Si prepara $\ket{+\cdots+}$, si applica $e^{-i\gamma C}$ e si misura subito. Che cosa si osserva?
+@ $\ket{+\cdots+}$ is prepared, $e^{-i\gamma C}$ is applied and the measurement is made at once. What is observed?
+( ) Esce sempre la divisione migliore, se $\gamma$ è scelto bene. | Nessun $\gamma$ cambia i moduli delle ampiezze.
+@ The best division always comes out, if $\gamma$ is well chosen. | No $\gamma$ changes the moduli of the amplitudes.
+(x) Tutte le divisioni escono con la stessa probabilità. | Una fase cambia la direzione delle ampiezze e lascia i moduli.
+@ All the divisions come out with the same probability. | A phase changes the direction of the amplitudes and leaves the moduli.
+( ) Le divisioni con molti tagli escono più spesso. | Occorre prima il mescolamento, che trasforma le fasi in probabilità.
+@ The divisions with many cuts come out more often. | The mixing is needed first, which turns phases into probabilities.
+:::
+::: domanda Garanzie note ¦ Known guarantees
+Un articolo riporta che il QAOA con un solo strato, sui grafi con tre vicini per nodo, garantisce lo $0{,}692$ del massimo. Come si confronta con i metodi ordinari?
+@ An article reports that QAOA with a single layer, on graphs with three neighbours per node, guarantees $0.692$ of the maximum. How does it compare with ordinary methods?
+( ) È il risultato migliore dimostrato finora. | Goemans e Williamson garantiscono di più, dal 1995.
+@ It is the best result proved so far. | Goemans and Williamson guarantee more, since 1995.
+(x) Un algoritmo ordinario garantisce lo $0{,}878$ in tempo polinomiale. | Un vantaggio va cercato con più strati e su problemi particolari.
+@ An ordinary algorithm guarantees $0.878$ in polynomial time. | An advantage must be sought with more layers and on particular problems.
+( ) Il confronto è impossibile: uno è quantistico e gli altri no. | Tutti producono una divisione, e i tagli si contano.
+@ The comparison is impossible: one is quantum and the others are not. | They all produce a division, and the cuts can be counted.
+:::
+::: domanda Trasferimento degli angoli ¦ Transfer of the angles
+Gli angoli migliori per un anello di $10$ nodi, con due strati, si usano su un anello di $1000$ nodi. Che cosa succede?
+@ The best angles for a ring of $10$ nodes, with two layers, are used on a ring of $1000$ nodes. What happens?
+( ) Vanno divisi per cento. | L'angolo riguarda ogni singolo arco, e il loro numero è irrilevante.
+@ They must be divided by a hundred. | The angle concerns every single edge, and their number is irrelevant.
+( ) Rendono cento volte meno. | La frazione per arco resta la stessa: cresce il numero degli archi.
+@ They give a hundred times less. | The fraction per edge stays the same: the number of edges grows.
+(x) Rendono la stessa frazione di archi tagliati. | Ogni arco vede soltanto i nodi vicini, e quelli sono uguali.
+@ They give the same fraction of cut edges. | Every edge sees only the nearby nodes, and those are the same.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il costo è una somma di $\tfrac{1-Z_aZ_b}2$: un arco tagliato vale uno.
+@ The cost is a sum of $\tfrac{1-Z_aZ_b}2$: a cut edge is worth one.
+- Uno strato dà una fase secondo i tagli e poi mescola le divisioni vicine.
+@ A layer gives a phase according to the cuts and then mixes neighbouring divisions.
+- Con uno strato e senza triangoli: $\tfrac12+\tfrac12\sin4\beta\sin\gamma\cos^{d-1}\gamma$.
+@ With one layer and without triangles: $\tfrac12+\tfrac12\sin4\beta\sin\gamma\cos^{d-1}\gamma$.
+- Con $p$ strati un arco vede a distanza $p$; il confronto va fatto con i migliori metodi ordinari.
+@ With $p$ layers an edge sees up to distance $p$; the comparison must be made with the best ordinary methods.
+:::
+**Prima di questa lezione**: [Ansatz e regola dello spostamento](unit:metodi-variazionali-vqe-e-qaoa-2); [Circuiti per l'evoluzione temporale](unit:simulazione-quantistica-3); [Grafi e cammini euleriani](unit:grafi-e-alberi-1).
+@ **Before this lesson**: [Ansatz and parameter-shift rule](unit:metodi-variazionali-vqe-e-qaoa-2); [Circuits for time evolution](unit:simulazione-quantistica-3); [Graphs and Eulerian paths](unit:grafi-e-alberi-1).
+**Dopo questa lezione**: [Mitigazione del rumore e limiti](unit:metodi-variazionali-vqe-e-qaoa-4).
+@ **After this lesson**: [Error mitigation and limits](unit:metodi-variazionali-vqe-e-qaoa-4).
+**Per approfondire**: E. Farhi, J. Goldstone, S. Gutmann, «A quantum approximate optimization algorithm», arXiv:1411.4028, 2014; M. X. Goemans, D. P. Williamson, «Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming», *Journal of the ACM*, 1995; R. Shaydulin e altri, «Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem», *Science Advances*, 2024.
+@ **Further reading**: E. Farhi, J. Goldstone, S. Gutmann, “A quantum approximate optimization algorithm”, arXiv:1411.4028, 2014; M. X. Goemans, D. P. Williamson, “Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming”, *Journal of the ACM*, 1995; R. Shaydulin and others, “Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem”, *Science Advances*, 2024.

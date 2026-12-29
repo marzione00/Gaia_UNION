@@ -1,0 +1,23 @@
+{
+ "Costo classico e quantistico di una simulazione": "Classical and quantum cost of a simulation",
+ "spin da simulare": "spins to simulate",
+ "durata, in unità di 1/J": "duration, in units of 1/J",
+ "errore ammesso": "allowed error",
+ "errore di una porta a due qubit": "error of a two-qubit gate",
+ "memoria per tutte le ampiezze": "memory for all the amplitudes",
+ "passi della formula del secondo ordine": "steps of the second-order formula",
+ "porte a due qubit": "two-qubit gates",
+ "esecuzioni senza guasti": "runs without faults",
+ "meno di una su mille": "less than one in a thousand",
+ "tacca sinistra": null,
+ "byte di memoria, in potenze di dieci": "bytes of memory, in powers of ten",
+ "spezzata due": null,
+ "limite-q vera": null,
+ "tacca destra": null,
+ "il più grande calcolatore": "the largest computer",
+ "porte a due qubit, in potenze di dieci": "two-qubit gates, in powers of ten",
+ "spezzata uno": null,
+ "Un calcolatore ordinario può ancora scrivere tutte le ampiezze: la macchina quantistica serve come controllo.": "An ordinary computer can still write all the amplitudes: the quantum machine serves as a check.",
+ "Le ampiezze superano ogni memoria, e le porte reggono: è la zona in cui la simulazione quantistica conviene.": "The amplitudes exceed any memory, and the gates hold: this is the region where quantum simulation pays.",
+ "Le ampiezze superano ogni memoria, ma le porte sono troppe per questo errore: servono qubit corretti.": "The amplitudes exceed any memory, but the gates are too many for this error: corrected qubits are needed."
+}

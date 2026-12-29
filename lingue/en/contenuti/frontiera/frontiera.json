@@ -548,5 +548,17 @@
  "Varianza e principali leggi discrete": "Variance and the main discrete distributions",
  "Scelta del modello probabilistico": "Choice of the probability model",
  "Occupazioni, tentativi, collisioni": "Occupancy, attempts, collisions",
- "Prodotto hermitiano e matrici unitarie": "Hermitian product and unitary matrices"
+ "Prodotto hermitiano e matrici unitarie": "Hermitian product and unitary matrices",
+ "Hamiltoniana e livelli di energia": "Hamiltonian and energy levels",
+ "Formula di Trotter": "The Trotter formula",
+ "Circuiti per l’evoluzione temporale": "Circuits for time evolution",
+ "Simulatori analogici e digitali": "Analogue and digital simulators",
+ "Principio variazionale e VQE": "Variational principle and VQE",
+ "Ansatz e regola dello spostamento": "Ansatz and parameter-shift rule",
+ "QAOA e taglio massimo": "QAOA and maximum cut",
+ "Mitigazione del rumore e limiti": "Error mitigation and limits",
+ "Codifica dei dati": "Data encoding",
+ "Kernel quantistici": "Quantum kernels",
+ "Ricarica dei dati e serie di Fourier": "Data re-uploading and Fourier series",
+ "Concentrazione e vantaggio quantistico": "Concentration and quantum advantage"
 }

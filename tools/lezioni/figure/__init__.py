@@ -6,6 +6,7 @@ from . import (  # noqa: F401
     algebra,
     algoritmi,
     analisi,
+    applicazioni,
     apprendimento,
     circuiti,
     discreta,

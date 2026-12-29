@@ -1,0 +1,20 @@
+{
+ "Discesa del gradiente su un circuito a due angoli": "Gradient descent on a two-angle circuit",
+ "Passi della discesa": "Steps of the descent",
+ "lunghezza del passo η": "step length η",
+ "Esecuzioni per misura": "Runs per measurement",
+ "energia vera del punto": "true energy of the point",
+ "energia più bassa possibile": "lowest possible energy",
+ "circuiti eseguiti fin qui": "circuits run so far",
+ "misure ideali": "ideal measurements",
+ "tacca sinistra": null,
+ "energia: blu bassa, arancio alta": "energy: blue low, orange high",
+ "spezzata grigia": null,
+ "energia a ogni passo": "energy at every step",
+ "limite-q vera": null,
+ "spezzata uno": null,
+ "Arrivati in fondo alla valle: l’energia è entro l’uno per cento della più bassa.": "Arrived at the bottom of the valley: the energy is within one per cent of the lowest.",
+ "Tocca il piano per scegliere la partenza, poi fai avanzare la discesa.": "Touch the plane to choose the start, then let the descent advance.",
+ "La discesa si è fermata altrove: una valle minore, un passo troppo corto o misure troppo incerte.": "The descent stopped elsewhere: a minor valley, a step too short or measurements too uncertain.",
+ "Ogni passo segue la pendenza misurata nel punto in cui ci si trova.": "Every step follows the slope measured at the current point."
+}

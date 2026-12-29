@@ -222,5 +222,44 @@ export const QUANTUM = {
             ['Codice di superficie', 'correzione-degli-errori-4']
         ],
         apri: () => import('../sindromi.js')
+    },
+    catene: {
+        nome: 'Simulazione quantistica',
+        galassia: 'quantum',
+        stazione: 'simulazione-quantistica',
+        testo: 'Segui i livelli di una catena di spin mentre cresce il campo, falla evolvere a piccoli passi, smonta una stringa di Pauli in porte, confronta la memoria di un calcolatore ordinario con le porte di uno quantistico.',
+        banco: [
+            ['Livelli di energia', 'simulazione-quantistica-1'],
+            ['Formula di Trotter', 'simulazione-quantistica-2'],
+            ['Circuito di una stringa di Pauli', 'simulazione-quantistica-3'],
+            ['Costo di una simulazione', 'simulazione-quantistica-4']
+        ],
+        apri: () => import('../catene.js')
+    },
+    variazioni: {
+        nome: 'Metodi variazionali',
+        galassia: 'quantum',
+        stazione: 'metodi-variazionali-vqe-e-qaoa',
+        testo: 'Cerca l’energia di una molecola di idrogeno girando un angolo solo, scendi su un paesaggio con misure incerte, dividi un grafo in due, ricava il valore senza rumore aumentando il rumore.',
+        banco: [
+            ['Molecola di idrogeno', 'metodi-variazionali-vqe-e-qaoa-1'],
+            ['Discesa del gradiente', 'metodi-variazionali-vqe-e-qaoa-2'],
+            ['Taglio massimo con QAOA', 'metodi-variazionali-vqe-e-qaoa-3'],
+            ['Estrapolazione a rumore zero', 'metodi-variazionali-vqe-e-qaoa-4']
+        ],
+        apri: () => import('../variazioni.js')
+    },
+    codifiche: {
+        nome: 'Apprendimento quantistico',
+        galassia: 'quantum',
+        stazione: 'apprendimento-automatico-quantistico',
+        testo: 'Avvolgi i dati attorno a un qubit, separa due classi con le somiglianze fra stati, insegna una curva a un circuito, guarda le somiglianze svanire quando i qubit sono tanti.',
+        banco: [
+            ['Codifica in un angolo', 'apprendimento-automatico-quantistico-1'],
+            ['Kernel quantistico', 'apprendimento-automatico-quantistico-2'],
+            ['Circuito con ricarica dei dati', 'apprendimento-automatico-quantistico-3'],
+            ['Concentrazione', 'apprendimento-automatico-quantistico-4']
+        ],
+        apri: () => import('../codifiche.js')
     }
 };

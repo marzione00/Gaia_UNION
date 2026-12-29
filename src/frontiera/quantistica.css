@@ -75,6 +75,10 @@
 .lab-quantistica text.tacca.nome-quattro {
     fill: var(--t-quattro);
 }
+.lab-piano .spezzata.grigia {
+    stroke: #7f8ba3;
+    stroke-width: 1.7;
+}
 .lab-piano .spezzata.quattro {
     stroke: var(--t-quattro);
     stroke-dasharray: 6 4;
@@ -92,6 +96,9 @@
 }
 .lab-piano .barra-q.terzo {
     fill: var(--t-tre);
+}
+.lab-piano .barra-q.caso {
+    fill: #3a4a6e;
 }
 .lab-piano .barra-q.quarto {
     fill: var(--t-quattro);

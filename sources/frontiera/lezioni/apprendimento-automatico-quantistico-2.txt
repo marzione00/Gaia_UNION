@@ -1,0 +1,313 @@
+unit: apprendimento-automatico-quantistico-2
+titolo: Kernel quantistici ¦ Quantum kernels
+sottotitolo: Misurare quanto si somigliano due stati, classificare con quelle sole somiglianze e confrontare con un kernel ordinario ¦ Measuring how similar two states are, classifying with those similarities alone and comparing with an ordinary kernel
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Classificazione tramite somiglianze ¦ Classification by similarities
+Una [macchina a vettori di supporto](unit:metodi-kernel-1) impara a dividere due classi senza mai guardare le coordinate dei dati: le basta sapere quanto si somiglia ogni coppia. Si può allora scegliere una somiglianza qualunque, purché rispetti una condizione. Un calcolatore quantistico ne offre una naturale, la probabilità che lo stato di un dato venga scambiato per quello di un altro. Conviene?
+@ A [support vector machine](unit:metodi-kernel-1) learns to divide two classes without ever looking at the coordinates of the data: it is enough to know how similar each pair is. One can then choose any similarity, provided it respects a condition. A quantum computer offers a natural one, the probability that the state of a datum is mistaken for that of another. Is it worthwhile?
+:::
+L'attrattiva è evidente: lo stato di trenta qubit vive in uno spazio con un miliardo di dimensioni, e la somiglianza si misura con un circuito corto. La risposta è più cauta. Uno spazio grande è facile da ottenere anche senza qubit, e ciò che conta è se la somiglianza rispecchia il problema.
+@ The attraction is evident: the state of thirty qubits lives in a space with a billion dimensions, and the similarity is measured with a short circuit. The answer is more cautious. A large space is easy to obtain without qubits too, and what counts is whether the similarity reflects the problem.
+
+# idea
+::: idea Andata con una mappa, ritorno con l'altra ¦ Out with one map, back with the other
+Due persone hanno descritto ciascuna una passeggiata che parte dalla stessa piazza. Per sapere se le due passeggiate sono uguali si segue la prima descrizione, e poi la seconda **al contrario**. Se ci si ritrova in piazza, erano la stessa. Se si finisce lontano, erano diverse. Nessuno ha dovuto disegnare le due strade sulla carta.
+@ Two people have each described a walk that starts from the same square. To know whether the two walks are the same, one follows the first description, and then the second **in reverse**. If one is back in the square, they were the same. If one ends up far away, they were different. Nobody had to draw the two routes on paper.
+:::
+La piazza è lo stato $\ket{0\dots0}$, le descrizioni sono i circuiti che codificano i due dati, e «ritrovarsi in piazza» significa leggere tutti zeri.
+@ The square is the state $\ket{0\dots0}$, the descriptions are the circuits that encode the two data, and "being back in the square" means reading all zeros.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Chi cammina sa dove si trova. Una misura risponde soltanto «in piazza» o «altrove», e la somiglianza è la **frequenza** dei ritorni.
+@ A walker knows where they are. A measurement answers only "in the square" or "elsewhere", and the similarity is the **frequency** of the returns.
+- Due passeggiate diverse finiscono in punti separati. Due stati diversi si sovrappongono in parte, e qualche ritorno accade comunque.
+@ Two different walks end at separate points. Two different states overlap in part, and some returns happen anyway.
+
+# esperimento
+Il laboratorio prende quaranta dati, calcola la tabella delle somiglianze e ne ricava il confine fra le classi. Si possono confrontare tre somiglianze: un angolo per qubit, un circuito con fasi incrociate, e la campana di Gauss, che di qubit non ne usa.
+@ The laboratory takes forty data, computes the table of similarities and derives the boundary between the classes from it. Three similarities can be compared: one angle per qubit, a circuit with crossed phases, and the Gaussian bell, which uses no qubits at all.
+::: previsione Confronto con la campana di Gauss ¦ Comparison with the Gaussian bell
+Due anelli concentrici, uno per classe. Il kernel con un angolo per qubit, a scala $1$, sbaglia l'$1{,}6\%$ dei punti nuovi. Quanto sbaglia la campana ordinaria, con la stessa scala?
+@ Two concentric rings, one per class. The kernel with one angle per qubit, at scale $1$, gets $1.6\%$ of the new points wrong. How much does the ordinary bell err, with the same scale?
+( ) Circa il $50\%$: senza qubit gli anelli si confondono.
+@ About $50\%$: without qubits the rings are confused.
+( ) Circa il $20\%$.
+@ About $20\%$.
+(x) L'$1{,}6\%$, lo stesso.
+@ $1.6\%$, the same.
+( ) Lo $0\%$: la campana è perfetta sugli anelli.
+@ $0\%$: the bell is perfect on rings.
+>>> esito
+Lo stesso. Un prodotto di coseni quadrati, vicino al suo centro, è quasi una campana: per distanze piccole $\cos^2\tfrac u2\approx e^{-u^2/4}$. Su questi dati la macchina quantistica calcola una somiglianza che un portatile ottiene in un microsecondo.
+@ The same. A product of squared cosines, near its centre, is almost a bell: for small distances $\cos^2\tfrac u2\approx e^{-u^2/4}$. On these data the quantum machine computes a similarity that a laptop obtains in a microsecond.
+:::
+::: laboratorio codifiche
+{"vista":"nucleo","dati":"anelli","nucleo":"angoli","scala":1}
+---
+Porta la scala a $4$ e guarda la tabella: che cosa succede ai due riquadri blu, e agli errori sui punti nuovi? Poi scegli le fasi incrociate e cerca la scala migliore. Quale delle tre codifiche tollera meglio una scala sbagliata?
+@ Take the scale to $4$ and look at the table: what happens to the two blue squares, and to the errors on new points? Then choose the crossed phases and look for the best scale. Which of the three encodings best tolerates a wrong scale?
+:::
+Con scala $4$ i dati si avvolgono più volte attorno alla sfera, punti lontani risultano simili per caso, e il confine indovina la metà delle volte. Il circuito incrociato lavora bene soltanto con una scala vicina a $0{,}5$.
+@ With scale $4$ the data wrap several times around the sphere, distant points turn out similar by chance, and the boundary guesses right half of the time. The crossed circuit works well only with a scale close to $0.5$.
+
+# formalismo
+::: definizione Kernel quantistico ¦ Quantum kernel
+Data una [mappa di codifica](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, il **kernel quantistico** è
+@ Given an [encoding map](unit:apprendimento-automatico-quantistico-1) $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, the **quantum kernel** is
+= $$k(\vect x,\vect y)=|\braket{\phi(\vect x)|\phi(\vect y)}|^2.$$
+Vale $1$ per lo stesso dato, $0$ per stati ortogonali.
+@ It is $1$ for the same datum, $0$ for orthogonal states.
+:::
+::: lettura Circuito di andata e ritorno ¦ There-and-back circuit
+{{fig:andataperunritornoperlaltro}}
+---
+$$k(\vect x,\vect y)=\bigl|\bra{0\dots0}\,\parte{r}{S^\dagger(\vect y)}\,\parte{a}{S(\vect x)}\,\ket{0\dots0}\bigr|^2$$
+[a] $S(\vect x)$ : il circuito che scrive il primo dato
+@ the circuit that writes the first datum
+[r] $S^\dagger(\vect y)$ : quello del secondo, eseguito al contrario: se i dati sono uguali tutto torna a zero
+@ that of the second, run in reverse: if the data are equal everything returns to zero
+:::
+::: legge Ammissibilità del kernel quantistico ¦ Admissibility of the quantum kernel
+Per ogni mappa di codifica $k(\vect x,\vect y)$ è un [kernel ammissibile](unit:metodi-kernel-2): le sue tabelle sono simmetriche e hanno autovalori maggiori o uguali a zero. Le sue coordinate nascoste sono gli elementi della matrice $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$, $4^n$ numeri per $n$ qubit.
+@ For every encoding map $k(\vect x,\vect y)$ is an [admissible kernel](unit:metodi-kernel-2): its tables are symmetric and have eigenvalues greater than or equal to zero. Its hidden coordinates are the elements of the matrix $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$, $4^n$ numbers for $n$ qubits.
+:::
+::: metodo Classificazione con un kernel quantistico ¦ Classification with a quantum kernel
+1. Si riportano i dati alla stessa ampiezza e si sceglie una codifica con una scala.
+@ 1. Bring the data to the same size and choose an encoding with a scale.
+2. Per ogni coppia di dati di addestramento si esegue il circuito di andata e ritorno e si conta la frequenza degli zeri.
+@ 2. For every pair of training data run the there-and-back circuit and count the frequency of the zeros.
+3. Un calcolatore ordinario trova i coefficienti $\alpha_i$ della [macchina a margine morbido](unit:metodi-kernel-3).
+@ 3. An ordinary computer finds the coefficients $\alpha_i$ of the [soft-margin machine](unit:metodi-kernel-3).
+4. Un dato nuovo si confronta con i soli vettori di supporto; la classe è il segno di $\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$.
+@ 4. A new datum is compared with the support vectors only; the class is the sign of $\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$.
+:::
+Il problema al passo $3$ è convesso: ha un solo minimo e si risolve con certezza. È il pregio maggiore di questa strada rispetto ai [circuiti con parametri](unit:metodi-variazionali-vqe-e-qaoa-2), che possono arenarsi su un altopiano. Il difetto è il numero delle coppie, che cresce con il quadrato dei dati.
+@ The problem at step $3$ is convex: it has a single minimum and is solved with certainty. It is the main merit of this route compared with [circuits with parameters](unit:metodi-variazionali-vqe-e-qaoa-2), which can run aground on a plateau. The defect is the number of pairs, which grows with the square of the data.
+::: legge Incertezza di una somiglianza ¦ Uncertainty of a similarity
+Con $N$ esecuzioni la stima di $k$ ha deviazione standard $\sqrt{\tfrac{k(1-k)}N}$. Una tabella per $M$ dati richiede $\tfrac{M(M-1)}2$ stime.
+@ With $N$ runs the estimate of $k$ has standard deviation $\sqrt{\tfrac{k(1-k)}N}$. A table for $M$ data requires $\tfrac{M(M-1)}2$ estimates.
+:::
+**Quando serve davvero una macchina quantistica.** Se la codifica produce stati prodotto, il kernel è un prodotto di $n$ numeri e si calcola a mano. Occorrono circuiti che intreccino i qubit in modo difficile da simulare, come quello proposto nel $2019$ da un gruppo di IBM, che alterna $H$ su ogni qubit e fasi $e^{i\varphi(\vect x)Z_aZ_b}$ sulle coppie. La difficoltà di calcolo è una condizione necessaria. La sufficienza dipende dai dati: un kernel difficile da calcolare e privo di legami con il problema classifica male.
+@ **When a quantum machine is really needed.** If the encoding produces product states, the kernel is a product of $n$ numbers and is computed by hand. Circuits are needed that entangle the qubits in a way that is hard to simulate, like the one proposed in $2019$ by a group at IBM, which alternates $H$ on every qubit and phases $e^{i\varphi(\vect x)Z_aZ_b}$ on the pairs. The difficulty of computation is a necessary condition. Whether it suffices depends on the data: a kernel that is hard to compute and unrelated to the problem classifies badly.
+::: approfondimento Un vantaggio dimostrato ¦ A proven advantage
+Nel $2021$ Yunchao Liu, Srinivasan Arunachalam e Kristan Temme hanno costruito un insieme di dati in cui il kernel quantistico vince con certezza matematica. Le classi dipendono dal [logaritmo discreto](unit:algoritmo-di-shor-4): un numero $x$ appartiene alla prima se il suo logaritmo sta in una metà dell'intervallo. Per chi non sa calcolare quel logaritmo le etichette sembrano tirate a sorte, mentre una codifica quantistica le rende ordinate. Il risultato prova che il vantaggio **può** esistere. I dati sono costruiti apposta, e nessuno ha ancora trovato un problema naturale con la stessa proprietà.
+@ In $2021$ Yunchao Liu, Srinivasan Arunachalam and Kristan Temme built a data set on which the quantum kernel wins with mathematical certainty. The classes depend on the [discrete logarithm](unit:algoritmo-di-shor-4): a number $x$ belongs to the first if its logarithm lies in one half of the interval. To those who cannot compute that logarithm the labels seem drawn by lot, while a quantum encoding makes them ordered. The result proves that an advantage **can** exist. The data are built on purpose, and nobody has yet found a natural problem with the same property.
+:::
+
+# dimostrazione
+**Il circuito misura il kernel.** Dopo andata e ritorno lo stato è $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. La probabilità di leggere tutti zeri è $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. Il vettore riga $\bra{0\dots0}S^\dagger(\vect y)$ è $\bra{\phi(\vect y)}$, quindi la probabilità è $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
+@ **The circuit measures the kernel.** After there and back the state is $S^\dagger(\vect y)S(\vect x)\ket{0\dots0}$. The probability of reading all zeros is $|\bra{0\dots0}S^\dagger(\vect y)S(\vect x)\ket{0\dots0}|^2$. The row vector $\bra{0\dots0}S^\dagger(\vect y)$ is $\bra{\phi(\vect y)}$, so the probability is $|\braket{\phi(\vect y)|\phi(\vect x)}|^2$. $\square$
+**L'ammissibilità.** Con $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ si ha $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, un prodotto scalare fra matrici hermitiane. Per ogni scelta di numeri reali $c_i$
+@ **Admissibility.** With $\rho(\vect x)=\ket{\phi(\vect x)}\!\bra{\phi(\vect x)}$ we have $|\braket{\phi(\vect x)|\phi(\vect y)}|^2=\text{tr}\,\rho(\vect x)\rho(\vect y)$, a dot product between Hermitian matrices. For every choice of real numbers $c_i$
+= $$\sum_{i,j}c_ic_jk(\vect x_i,\vect x_j)=\text{tr}\Bigl(\sum_ic_i\rho(\vect x_i)\Bigr)^2\ge0,$$
+perché il quadrato di una matrice hermitiana ha autovalori non negativi. $\square$
+@ because the square of a Hermitian matrix has non-negative eigenvalues. $\square$
+**L'incertezza.** Ogni esecuzione dà «tutti zeri» con probabilità $k$: la frequenza su $N$ prove è una [media di Bernoulli](unit:variabili-discrete-2), con varianza $\tfrac{k(1-k)}N$. $\square$
+@ **The uncertainty.** Every run gives "all zeros" with probability $k$: the frequency over $N$ trials is a [Bernoulli mean](unit:variabili-discrete-2), with variance $\tfrac{k(1-k)}N$. $\square$
+
+# esempi
+::: esempio Tabella per tre dati ¦ Table for three data
+Un qubit codifica $x$ come $R_y(x)\ket0$. Scrivi la tabella delle somiglianze per $0$, $\tfrac\pi3$, $\pi$ e verifica che i suoi autovalori sono positivi.
+@ A qubit encodes $x$ as $R_y(x)\ket0$. Write the table of similarities for $0$, $\tfrac\pi3$, $\pi$ and check that its eigenvalues are positive.
+**Le somiglianze.** $\cos^2\tfrac{x-y}2$ dà $\cos^230°=0{,}75$, $\cos^290°=0$, $\cos^260°=0{,}25$.
+@ **The similarities.** $\cos^2\tfrac{x-y}2$ gives $\cos^230°=0.75$, $\cos^290°=0$, $\cos^260°=0.25$.
+**La tabella.**
+@ **The table.**
+= $$K=\begin{pmatrix}1&0{,}75&0\\0{,}75&1&0{,}25\\0&0{,}25&1\end{pmatrix}.$$
+**Il controllo.** I minori principali sono $1$, $1-0{,}5625=0{,}4375$ e $0{,}9375-0{,}5625=0{,}375$: tutti positivi, quindi gli autovalori sono positivi.
+@ **The check.** The leading minors are $1$, $1-0.5625=0.4375$ and $0.9375-0.5625=0.375$: all positive, so the eigenvalues are positive.
+:::
+::: esempio Esecuzioni per una tabella ¦ Runs for a table
+Quaranta dati di addestramento, $1000$ esecuzioni per coppia. Quante esecuzioni in tutto? E per classificare un dato nuovo, con dodici vettori di supporto?
+@ Forty training data, $1000$ runs per pair. How many runs in all? And to classify a new datum, with twelve support vectors?
+**La tabella.** $\tfrac{40\cdot39}2=780$ coppie: $780\,000$ esecuzioni.
+@ **The table.** $\tfrac{40\cdot39}2=780$ pairs: $780\,000$ runs.
+**Un dato nuovo.** $12\,000$. Con $40\,000$ dati di addestramento le coppie diventano $800$ milioni: a diecimila esecuzioni al secondo servirebbero più di due anni.
+@ **A new datum.** $12\,000$. With $40\,000$ training data the pairs become $800$ million: at ten thousand runs per second more than two years would be needed.
+:::
+::: esempio Kernel e campana a piccole distanze ¦ Kernel and bell at small distances
+Confronta $\cos^2\tfrac u2$ ed $e^{-u^2/4}$ per $u=0{,}5$, $u=1$ e $u=2$.
+@ Compare $\cos^2\tfrac u2$ and $e^{-u^2/4}$ for $u=0.5$, $u=1$ and $u=2$.
+**I valori.** $0{,}9388$ e $0{,}9394$; $0{,}7702$ e $0{,}7788$; $0{,}2919$ e $0{,}3679$.
+@ **The values.** $0.9388$ and $0.9394$; $0.7702$ and $0.7788$; $0.2919$ and $0.3679$.
+**La lettura.** Finché i dati vicini distano meno di un radiante i due kernel sono quasi la stessa cosa. La differenza sta lontano: la campana muore, il coseno torna.
+@ **The reading.** As long as neighbouring data are less than a radian apart the two kernels are almost the same thing. The difference lies far away: the bell dies out, the cosine comes back.
+:::
+```python Due anelli e tre kernel ¦ Two rings and three kernels
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+rng = np.random.default_rng(2)
+
+def ⟦anelli¦rings⟧(m):
+    r = np.r_[0.7 + 0.18 * rng.standard_normal(m), 1.9 + 0.18 * rng.standard_normal(m)]
+    t = rng.uniform(0, 2 * np.pi, 2 * m)
+    return np.c_[r * np.cos(t), r * np.sin(t)], np.r_[-np.ones(m), np.ones(m)]
+
+def ⟦incrociato¦crossed⟧(p):
+    qc = QuantumCircuit(2)
+    for _ in range(2):
+        qc.h([0, 1])
+        qc.p(2 * p[0], 0)
+        qc.p(2 * p[1], 1)
+        qc.cx(0, 1)
+        qc.p(2 * (np.pi - p[0]) * (np.pi - p[1]), 1)
+        qc.cx(0, 1)
+    return qc
+
+def ⟦angoli¦angles⟧(p):
+    qc = QuantumCircuit(2)
+    qc.ry(p[0], 0)
+    qc.ry(p[1], 1)
+    return qc
+
+def ⟦quantistico¦quantum⟧(⟦circuito¦circuit⟧):
+    ⟦stati¦states⟧ = lambda A, w: np.array([Statevector(⟦circuito¦circuit⟧(w * p)).data for p in A])
+    return lambda A, B, w: abs(⟦stati¦states⟧(A, w).conj() @ ⟦stati¦states⟧(B, w).T) ** 2
+
+def gauss(A, B, w):
+    return np.exp(-w * ((A[:, None] - B[None]) ** 2).sum(axis=2))
+
+X, y = ⟦anelli¦rings⟧(20)
+⟦nuovi¦new⟧, ⟦veri¦truth⟧ = ⟦anelli¦rings⟧(500)
+print("⟦errori sui punti nuovi, per scala¦errors on new points, by scale⟧   0.2     0.5     1.0     2.0     4.0")
+for ⟦nome¦name⟧, k in (("⟦angoli¦angles⟧", ⟦quantistico¦quantum⟧(⟦angoli¦angles⟧)), ("⟦incrociato¦crossed⟧", ⟦quantistico¦quantum⟧(⟦incrociato¦crossed⟧)), ("gauss", gauss)):
+    ⟦riga¦row⟧ = []
+    for w in (0.2, 0.5, 1.0, 2.0, 4.0):
+        ⟦pesi¦weights⟧ = np.linalg.solve(k(X, X, w) + 0.01 * np.eye(len(y)), y)   # ⟦minimi quadrati con penalità¦penalised least squares⟧
+        ⟦riga¦row⟧.append(np.mean(np.sign(k(⟦nuovi¦new⟧, X, w) @ ⟦pesi¦weights⟧) != ⟦veri¦truth⟧))
+    print(f"{⟦nome¦name⟧:32} " + " ".join(f"{100 * e:6.1f}%" for e in ⟦riga¦row⟧))
+>>> uscita
+⟦errori sui punti nuovi, per scala   0.2     0.5     1.0     2.0     4.0¦errors on new points, by scale   0.2     0.5     1.0     2.0     4.0⟧
+⟦angoli                             10.7%    0.4%    0.1%    3.2%   40.5%¦angles                             10.7%    0.4%    0.1%    3.2%   40.5%⟧
+⟦incrociato                         11.8%    5.5%   43.0%   46.2%   47.1%¦crossed                            11.8%    5.5%   43.0%   46.2%   47.1%⟧
+gauss                               0.6%    1.4%    1.5%    2.5%    2.9%
+```
+Gli angoli e la campana si equivalgono, ciascuno alla sua scala migliore. Il circuito più complicato è il più fragile: su questi dati la sua ricchezza è fuori posto.
+@ The angles and the bell are equivalent, each at its best scale. The most complicated circuit is the most fragile: on these data its richness is out of place.
+
+# errori
+::: errore Dimensione scambiata per vantaggio ¦ Dimension mistaken for advantage
+La campana di Gauss lavora in uno spazio di dimensione **infinita** e si calcola con un esponenziale. Avere $2^{30}$ dimensioni è la norma per un kernel, e da solo non garantisce risultati migliori.
+@ The Gaussian bell works in a space of **infinite** dimension and is computed with one exponential. Having $2^{30}$ dimensions is the norm for a kernel, and alone does not guarantee better results.
+:::
+::: errore Confronto con un avversario debole ¦ Comparison with a weak opponent
+Un kernel quantistico con la scala regolata a lungo batte facilmente una campana lasciata al valore di partenza. Il confronto vale quando entrambi hanno avuto la stessa cura.
+@ A quantum kernel whose scale has been tuned at length easily beats a bell left at its starting value. The comparison counts when both have received the same care.
+:::
+::: errore Tabella stimata trattata come esatta ¦ Estimated table treated as exact
+Le oscillazioni statistiche possono dare a $K$ qualche autovalore negativo, e il problema smette di essere convesso. Si rimedia azzerando quegli autovalori, o aggiungendo una piccola costante alla diagonale.
+@ Statistical fluctuations can give $K$ some negative eigenvalues, and the problem stops being convex. The remedy is setting those eigenvalues to zero, or adding a small constant to the diagonal.
+:::
+
+# esercizi
+::: esercizio Somiglianza di due dati con due misure ¦ Similarity of two data with two measurements [base]
+Con un angolo per qubit e $w=1$, calcola $k(\vect x,\vect y)$ per $\vect x=(0,\tfrac\pi2)$ e $\vect y=(\tfrac\pi2,\pi)$.
+@ With one angle per qubit and $w=1$, compute $k(\vect x,\vect y)$ for $\vect x=(0,\tfrac\pi2)$ and $\vect y=(\tfrac\pi2,\pi)$.
+>>> soluzione
+**Le differenze.** Tutte e due valgono $\tfrac\pi2$: ogni fattore è $\cos^245°=\tfrac12$.
+@ **The differences.** Both are $\tfrac\pi2$: every factor is $\cos^245°=\tfrac12$.
+---
+**Il prodotto.** $\tfrac14$. Con trenta misure tutte a quella distanza sarebbe $2^{-30}$: le somiglianze si spengono in fretta, ed è il tema della [quarta lezione](unit:apprendimento-automatico-quantistico-4).
+@ **The product.** $\tfrac14$. With thirty measurements all at that distance it would be $2^{-30}$: similarities fade quickly, and that is the subject of the [fourth lesson](unit:apprendimento-automatico-quantistico-4).
+:::
+::: esercizio Numero delle coppie ¦ Number of pairs [base]
+Quante coppie ha una tabella per $200$ dati? Quanto dura a cento microsecondi per esecuzione, con $500$ esecuzioni per coppia?
+@ How many pairs does a table for $200$ data have? How long does it last at a hundred microseconds per run, with $500$ runs per pair?
+>>> soluzione
+**Le coppie.** $\tfrac{200\cdot199}2=19\,900$.
+@ **The pairs.** $\tfrac{200\cdot199}2=19\,900$.
+---
+**Il tempo.** $19\,900\cdot500\cdot10^{-4}\approx995$ secondi, poco più di un quarto d'ora.
+@ **The time.** $19\,900\cdot500\cdot10^{-4}\approx995$ seconds, a little over a quarter of an hour.
+:::
+::: esercizio Kernel della codifica nelle ampiezze ¦ Kernel of amplitude encoding [medio]
+Mostra che con la codifica nelle ampiezze $k(\vect x,\vect y)$ è il quadrato del coseno dell'angolo fra i due vettori. Calcolalo per $(1,2)$ e $(2,1)$. Quale kernel ordinario gli corrisponde?
+@ Show that with amplitude encoding $k(\vect x,\vect y)$ is the square of the cosine of the angle between the two vectors. Compute it for $(1,2)$ and $(2,1)$. Which ordinary kernel corresponds to it?
+>>> soluzione
+**La formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, e il kernel ne è il quadrato.
+@ **The formula.** $\braket{\phi(\vect x)|\phi(\vect y)}=\tfrac{\vect x\cdot\vect y}{\Vert\vect x\Vert\,\Vert\vect y\Vert}$, and the kernel is its square.
+---
+**Il valore.** $\bigl(\tfrac45\bigr)^2=0{,}64$.
+@ **The value.** $\bigl(\tfrac45\bigr)^2=0.64$.
+---
+**La corrispondenza.** È il kernel polinomiale $(\vect x\cdot\vect y)^2$ calcolato su vettori normalizzati: sei operazioni aritmetiche per due componenti, nessun qubit.
+@ **The correspondence.** It is the polynomial kernel $(\vect x\cdot\vect y)^2$ computed on normalised vectors: a few arithmetic operations for two components, no qubit.
+:::
+::: esercizio Distinzione di due somiglianze ¦ Telling two similarities apart [medio]
+Due coppie hanno $k=0{,}50$ e $k=0{,}48$. Quante esecuzioni ciascuna servono perché la differenza superi tre volte la sua incertezza?
+@ Two pairs have $k=0.50$ and $k=0.48$. How many runs each are needed for the difference to exceed three times its uncertainty?
+>>> soluzione
+**L'incertezza della differenza.** Ogni varianza è circa $\tfrac{0{,}25}N$: la differenza ha deviazione standard $\sqrt{\tfrac{0{,}5}N}$.
+@ **The uncertainty of the difference.** Every variance is about $\tfrac{0.25}N$: the difference has standard deviation $\sqrt{\tfrac{0.5}N}$.
+---
+**Il numero.** $3\sqrt{\tfrac{0{,}5}N}\le0{,}02$ dà $N\ge\tfrac{9\cdot0{,}5}{0{,}0004}=11\,250$.
+@ **The number.** $3\sqrt{\tfrac{0.5}N}\le0.02$ gives $N\ge\tfrac{9\cdot0.5}{0.0004}=11\,250$.
+:::
+::: esercizio Coordinate nascoste di un angolo ¦ Hidden coordinates of an angle [avanzato]
+Mostra che il kernel di un solo qubit, $\cos^2\tfrac{w(x-y)}2$, è il prodotto scalare di vettori con **tre** componenti. Quale forma ha allora ogni funzione $f(x)=\sum_i\alpha_iy_ik(x_i,x)+b$? E con $n$ qubit quante sono le componenti?
+@ Show that the kernel of a single qubit, $\cos^2\tfrac{w(x-y)}2$, is the dot product of vectors with **three** components. Which form does every function $f(x)=\sum_i\alpha_iy_ik(x_i,x)+b$ then have? And with $n$ qubits how many components are there?
+>>> soluzione
+**I tre numeri.** $\cos^2\tfrac{u}2=\tfrac{1+\cos u}2$ e $\cos w(x-y)=\cos wx\cos wy+\sin wx\sin wy$. Quindi $k(x,y)=\vect v(x)\cdot\vect v(y)$ con $\vect v(x)=\tfrac1{\sqrt2}(1,\cos wx,\sin wx)$.
+@ **The three numbers.** $\cos^2\tfrac{u}2=\tfrac{1+\cos u}2$ and $\cos w(x-y)=\cos wx\cos wy+\sin wx\sin wy$. So $k(x,y)=\vect v(x)\cdot\vect v(y)$ with $\vect v(x)=\tfrac1{\sqrt2}(1,\cos wx,\sin wx)$.
+---
+**Le funzioni.** $f(x)=A+B\cos wx+C\sin wx$: un'onda sola, qualunque sia il numero dei dati. È lo stesso limite dell'energia lungo un angolo.
+@ **The functions.** $f(x)=A+B\cos wx+C\sin wx$: a single wave, whatever the number of data. It is the same limit as the energy along an angle.
+---
+**Più qubit.** I kernel si moltiplicano e le componenti pure: $3^n$ prodotti di uno, coseni e seni. $\square$
+@ **More qubits.** The kernels multiply and so do the components: $3^n$ products of one, cosines and sines. $\square$
+:::
+
+# domande
+::: domanda Che cosa misura il circuito ¦ What the circuit measures
+Si esegue $S(\vect x)$, poi $S^\dagger(\vect y)$, e si legge $00\dots0$ nel $30\%$ dei casi. Che cosa si conclude?
+@ $S(\vect x)$ is run, then $S^\dagger(\vect y)$, and $00\dots0$ is read in $30\%$ of cases. What is concluded?
+(x) Il kernel della coppia vale circa $0{,}30$. | È la probabilità di tornare allo stato iniziale.
+@ The kernel of the pair is about $0.30$. | It is the probability of returning to the initial state.
+( ) I due dati appartengono a classi diverse. | La classe dipende dalle etichette, che il circuito ignora.
+@ The two data belong to different classes. | The class depends on the labels, which the circuit ignores.
+( ) Il $30\%$ delle misure dei due dati coincide. | La somiglianza riguarda gli stati interi.
+@ $30\%$ of the measurements of the two data coincide. | The similarity concerns the whole states.
+:::
+::: domanda Codifica in stati prodotto ¦ Encoding in product states
+Un kernel usa cinquanta qubit, ognuno con il giro di una misura, senza porte a due qubit. Quale giudizio è corretto?
+@ A kernel uses fifty qubits, each with the turn of one measurement, without two-qubit gates. Which judgement is correct?
+(x) Un calcolatore ordinario lo ottiene con cinquanta moltiplicazioni. | Può essere un buon kernel, e la macchina quantistica è superflua.
+@ An ordinary computer obtains it with fifty multiplications. | It may be a good kernel, and the quantum machine is superfluous.
+( ) Offre un vantaggio, perché $2^{50}$ ampiezze sono impossibili da memorizzare. | Le ampiezze sono prodotti: bastano cinquanta coseni.
+@ It offers an advantage, because $2^{50}$ amplitudes are impossible to store. | The amplitudes are products: fifty cosines are enough.
+( ) È inammissibile come kernel. | Ogni codifica dà un kernel ammissibile.
+@ It is inadmissible as a kernel. | Every encoding gives an admissible kernel.
+:::
+::: domanda Autovalori negativi ¦ Negative eigenvalues
+Una tabella di somiglianze misurata con $100$ esecuzioni per coppia ha un autovalore $-0{,}08$. Qual è la causa più probabile?
+@ A table of similarities measured with $100$ runs per pair has an eigenvalue $-0.08$. What is the most likely cause?
+( ) Due dati hanno la stessa posizione. | Darebbe un autovalore zero.
+@ Two data have the same position. | It would give a zero eigenvalue.
+(x) Le oscillazioni statistiche delle stime. | La tabella esatta ha autovalori maggiori o uguali a zero.
+@ The statistical fluctuations of the estimates. | The exact table has eigenvalues greater than or equal to zero.
+( ) La codifica scelta è inammissibile. | Il teorema vale per qualunque codifica.
+@ The chosen encoding is inadmissible. | The theorem holds for any encoding.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il kernel quantistico è $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, e si legge come frequenza degli zeri dopo andata e ritorno.
+@ The quantum kernel is $|\braket{\phi(\vect x)|\phi(\vect y)}|^2$, and is read as the frequency of zeros after there and back.
+- È sempre ammissibile, e il classificatore che lo usa risolve un problema convesso.
+@ It is always admissible, and the classifier that uses it solves a convex problem.
+- Le coppie crescono con il quadrato dei dati, e ogni stima ha la sua incertezza.
+@ The pairs grow with the square of the data, and every estimate has its uncertainty.
+- Con stati prodotto si calcola a mano; un vantaggio chiede un kernel difficile da simulare e adatto ai dati.
+@ With product states it is computed by hand; an advantage requires a kernel that is hard to simulate and suited to the data.
+:::
+**Prima di questa lezione**: [Codifica dei dati](unit:apprendimento-automatico-quantistico-1); [Il trucco del kernel](unit:metodi-kernel-2); [Margine morbido](unit:metodi-kernel-3).
+@ **Before this lesson**: [Data encoding](unit:apprendimento-automatico-quantistico-1); [The kernel trick](unit:metodi-kernel-2); [Soft margin](unit:metodi-kernel-3).
+**Dopo questa lezione**: [Ricarica dei dati e serie di Fourier](unit:apprendimento-automatico-quantistico-3).
+@ **After this lesson**: [Data re-uploading and Fourier series](unit:apprendimento-automatico-quantistico-3).
+**Per approfondire**: V. Havlíček e altri, «Supervised learning with quantum-enhanced feature spaces», *Nature*, 2019; M. Schuld, N. Killoran, «Quantum machine learning in feature Hilbert spaces», *Physical Review Letters*, 2019; Y. Liu, S. Arunachalam, K. Temme, «A rigorous and robust quantum speed-up in supervised machine learning», *Nature Physics*, 2021.
+@ **Further reading**: V. Havlíček and others, “Supervised learning with quantum-enhanced feature spaces”, *Nature*, 2019; M. Schuld, N. Killoran, “Quantum machine learning in feature Hilbert spaces”, *Physical Review Letters*, 2019; Y. Liu, S. Arunachalam, K. Temme, “A rigorous and robust quantum speed-up in supervised machine learning”, *Nature Physics*, 2021.

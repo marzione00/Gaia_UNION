@@ -1,0 +1,23 @@
+{
+ "Codifica in un angolo: scala e periodo": "Encoding in an angle: scale and period",
+ "scala della codifica, w": "scale of the encoding, w",
+ "giro prima della lettura, φ": "turn before the reading, φ",
+ "dati classificati bene": "well classified data",
+ "{0} su {1}": "{0} of {1}",
+ "la lettura si ripete ogni": "the reading repeats every",
+ "giri coperti dai dati": "turns covered by the data",
+ "tacca sinistra": null,
+ "i dati sulla sfera": "the data on the sphere",
+ "zona due": null,
+ "limite-q vera": null,
+ "tacca cifre-q": null,
+ "media di Z, secondo il dato": "mean of Z, by datum",
+ "spezzata grigia": null,
+ "tacca destra": null,
+ "sopra la linea: classe arancio": "above the line: orange class",
+ "Tutti i dati arancio stanno sopra e tutti i blu sotto: la lettura li separa.": "All the orange data lie above and all the blue ones below: the reading separates them.",
+ "La scala è grande: i dati fanno più di due giri e quelli lontani finiscono accanto.": "The scale is large: the data make more than two turns and distant ones end up side by side.",
+ "Cambia la scala e il giro: la sfera resta la stessa, i dati vi si avvolgono in modo diverso.": "Change the scale and the turn: the sphere stays the same, the data wrap around it differently.",
+ "due": null,
+ "uno": null
+}

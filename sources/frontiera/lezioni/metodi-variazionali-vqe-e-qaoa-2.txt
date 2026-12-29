@@ -1,0 +1,312 @@
+unit: metodi-variazionali-vqe-e-qaoa-2
+titolo: Ansatz e regola dello spostamento ¦ Ansatz and parameter-shift rule
+sottotitolo: Come si sceglie un circuito con parametri, come se ne misura la pendenza senza approssimazioni e quando la pendenza sparisce ¦ How a circuit with parameters is chosen, how its slope is measured without approximations and when the slope vanishes
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Derivata di un circuito quantistico ¦ Derivative of a quantum circuit
+Un circuito ha cento angoli, e l'energia che ne esce è una funzione di cento variabili. Per farla scendere occorre la pendenza lungo ciascuna. In una rete di neuroni la calcola la [retropropagazione](unit:gradiente-e-retropropagazione-2), che conserva tutti i valori intermedi. In un circuito quantistico i valori intermedi sono ampiezze: guardarle le distrugge. Da dove si ricava la derivata?
+@ A circuit has a hundred angles, and the energy that comes out is a function of a hundred variables. To make it go down one needs the slope along each. In a neural network [backpropagation](unit:gradiente-e-retropropagazione-2) computes it, keeping all the intermediate values. In a quantum circuit the intermediate values are amplitudes: looking at them destroys them. Where does the derivative come from?
+:::
+Si ricava da due esecuzioni dello stesso circuito, con l'angolo spostato di un quarto di giro in avanti e poi all'indietro. Il risultato è esatto, benché lo spostamento sia enorme. La ragione sta nella forma semplicissima che l'energia ha lungo ogni singolo angolo.
+@ It comes from two runs of the same circuit, with the angle shifted by a quarter turn forwards and then backwards. The result is exact, although the shift is enormous. The reason lies in the very simple form that the energy has along every single angle.
+
+# idea
+::: idea Pendenza di un'onda nota ¦ Slope of a known wave
+Una boa sale e scende su un'onda perfettamente regolare, di cui si conosce soltanto la lunghezza. Si vuole la pendenza dell'acqua in un punto. Si può confrontare l'altezza in due punti vicinissimi, e allora un piccolo errore di lettura rovina tutto. Oppure si misura un quarto di lunghezza d'onda prima e un quarto dopo: su un'onda regolare la differenza fra quelle due altezze è **proporzionale** alla pendenza nel mezzo, e i due valori sono lontani fra loro, quindi facili da distinguere.
+@ A buoy rises and falls on a perfectly regular wave, of which only the length is known. One wants the slope of the water at a point. One can compare the height at two very close points, and then a small reading error ruins everything. Or one measures a quarter of a wavelength before and a quarter after: on a regular wave the difference between those two heights is **proportional** to the slope in the middle, and the two values are far apart, hence easy to tell from each other.
+:::
+L'onda è l'energia in funzione di un angolo, con gli altri fermi. La sua lunghezza è un giro intero, per ogni porta di rotazione.
+@ The wave is the energy as a function of one angle, with the others fixed. Its length is a full turn, for every rotation gate.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'onda regolare descrive **un** angolo alla volta. Tutti insieme gli angoli formano un paesaggio con molte valli.
+@ The regular wave describes **one** angle at a time. All together the angles form a landscape with many valleys.
+- La boa si legge una volta. Ogni altezza del circuito è una media di molte esecuzioni, e la pendenza eredita la loro incertezza.
+@ The buoy is read once. Every height of the circuit is a mean of many runs, and the slope inherits their uncertainty.
+
+# esperimento
+Il laboratorio mostra il paesaggio di un circuito a due angoli, costruito per una catena di due spin con $J=1$ e $h=0{,}7$. Le zone blu hanno energia bassa. La discesa segue la pendenza misurata, quaranta passi in tutto.
+@ The laboratory shows the landscape of a circuit with two angles, built for a chain of two spins with $J=1$ and $h=0.7$. The blue areas have low energy. The descent follows the measured slope, forty steps in all.
+::: previsione Discesa con poche esecuzioni ¦ Descent with few runs
+Ogni media viene stimata con dieci esecuzioni soltanto, quindi ogni pendenza è molto incerta. Dove arriva la discesa dopo quaranta passi?
+@ Every mean is estimated with only ten runs, so every slope is very uncertain. Where does the descent arrive after forty steps?
+( ) Si perde: passi sbagliati portano lontano.
+@ It gets lost: wrong steps lead far away.
+( ) Resta ferma: il rumore copre la pendenza.
+@ It stays still: noise covers the slope.
+(x) Quasi nello stesso fondo delle misure ideali.
+@ Almost at the same bottom as with ideal measurements.
+( ) Scende più in basso del minimo.
+@ It goes lower than the minimum.
+>>> esito
+L'energia arriva entro l'uno per cento del minimo, $-1{,}7205$. Gli errori di un passo puntano a caso, e quaranta passi li mediano. È lo stesso fenomeno che fa funzionare l'[addestramento a piccoli lotti](unit:gradiente-e-retropropagazione-3): si spende poco per ogni passo, e se ne fanno molti.
+@ The energy arrives within one per cent of the minimum, $-1.7205$. The errors of a step point at random, and forty steps average them out. It is the same phenomenon that makes [training with small batches](unit:gradiente-e-retropropagazione-3) work: little is spent on every step, and many are taken.
+:::
+::: laboratorio variazioni
+{"vista":"paesaggio","a":2.4,"b":0.4,"passo":0.2,"colpi":0,"campo":0.7}
+---
+Fai avanzare la discesa con misure ideali, poi con dieci esecuzioni. Porta il passo a $1$: arriva prima? E sopra $1$? Tocca il piano per partire da una zona arancio: quante valli trovi, e hanno tutte la stessa energia?
+@ Run the descent with ideal measurements, then with ten runs. Take the step to $1$: does it arrive sooner? And above $1$? Touch the plane to start from an orange area: how many valleys do you find, and do they all have the same energy?
+:::
+Con il passo $1$ bastano pochi passi. Con $1{,}5$ la discesa rimbalza da un versante all'altro e può finire altrove: è la stessa condizione sul passo della [discesa ordinaria](unit:derivate-e-studio-di-funzione-4).
+@ With step $1$ a few steps are enough. With $1.5$ the descent bounces from one side to the other and can end elsewhere: it is the same condition on the step as in [ordinary descent](unit:derivate-e-studio-di-funzione-4).
+
+# formalismo
+**La scelta del circuito.** Un ansatz è un compromesso fra tre richieste: raggiungere lo stato cercato, essere corto, essere facile da regolare. Se ne usano tre famiglie.
+@ **The choice of the circuit.** An ansatz is a compromise between three requirements: reaching the wanted state, being short, being easy to tune. Three families are used.
+= | ⟦famiglia¦family⟧ | ⟦come si costruisce¦how it is built⟧ | ⟦pregio¦strength⟧ | ⟦difetto¦weakness⟧ |
+= |---|---|---|---|
+= | ⟦adatta alla macchina¦hardware-efficient⟧ | ⟦strati di giri e di porte native¦layers of turns and native gates⟧ | ⟦corta¦short⟧ | ⟦ignora il problema¦ignores the problem⟧ |
+= | ⟦ispirata alla chimica¦inspired by chemistry⟧ | ⟦spostamenti di uno o due elettroni¦moves of one or two electrons⟧ | ⟦raggiunge gli stati giusti¦reaches the right states⟧ | ⟦molto lunga¦very long⟧ |
+= | ⟦ispirata a $H$¦inspired by $H$⟧ | ⟦passi di Trotter con angoli liberi¦Trotter steps with free angles⟧ | ⟦pochi angoli¦few angles⟧ | ⟦richiede più strati¦requires more layers⟧ |
+**Due regole di costruzione.** Senza porte a due qubit l'ansatz produce soltanto prodotti, e uno stato fondamentale intrecciato resta irraggiungibile. E un angolo che agisce subito prima di una misura della sua stessa lettera è sprecato: $R_z$ seguita da una misura di $Z$ non cambia nulla.
+@ **Two rules of construction.** Without two-qubit gates the ansatz produces only products, and an entangled ground state stays unreachable. And an angle that acts just before a measurement of its own letter is wasted: $R_z$ followed by a measurement of $Z$ changes nothing.
+::: legge Energia lungo un solo angolo ¦ Energy along a single angle
+Se l'angolo $\theta$ compare in una sola porta $e^{-i\theta P/2}$, con $P$ stringa di Pauli, l'energia media è un'onda sola:
+@ If the angle $\theta$ appears in a single gate $e^{-i\theta P/2}$, with $P$ a Pauli string, the mean energy is a single wave:
+= $$E(\theta)=A+B\cos\theta+C\sin\theta,$$
+dove $A$, $B$, $C$ dipendono dagli altri angoli.
+@ where $A$, $B$, $C$ depend on the other angles.
+:::
+::: legge Regola dello spostamento del parametro ¦ Parameter-shift rule
+Nelle stesse condizioni
+@ Under the same conditions
+= $$E'(\theta)=\frac{E(\theta+\tfrac\pi2)-E(\theta-\tfrac\pi2)}2$$
+in modo esatto. Se lo stesso angolo comanda più porte, si sposta una porta alla volta e si sommano i contributi.
+@ exactly. If the same angle controls several gates, one gate at a time is shifted and the contributions are added.
+:::
+::: lettura Due valori lontani, una pendenza ¦ Two distant values, one slope
+{{fig:duespostamenti}}
+---
+$$\parte{t}{E'(\theta)}=\tfrac12\Bigl(\parte{s}{E(\theta+\tfrac\pi2)-E(\theta-\tfrac\pi2)}\Bigr)$$
+[t] $E'(\theta)$ : la pendenza nel punto, che nessuno misura direttamente
+@ the slope at the point, which nobody measures directly
+[s] $E(\theta\pm\tfrac\pi2)$ : due energie medie dello stesso circuito, con un solo angolo cambiato
+@ two mean energies of the same circuit, with a single angle changed
+:::
+::: metodo Gradiente di un circuito ¦ Gradient of a circuit
+1. Per ogni porta con un parametro si preparano due copie del circuito, con quell'angolo spostato di $+90°$ e di $-90°$.
+@ 1. For every gate with a parameter two copies of the circuit are prepared, with that angle shifted by $+90°$ and by $-90°$.
+2. Di ciascuna si stima l'energia media, con le letture nelle basi che servono.
+@ 2. For each the mean energy is estimated, with the readings in the bases that are needed.
+3. Metà della differenza è il contributo di quella porta; si sommano le porte con lo stesso angolo.
+@ 3. Half of the difference is the contribution of that gate; the gates with the same angle are added.
+4. Si aggiorna $\theta\leftarrow\theta-\eta\,\nabla E$.
+@ 4. Update $\theta\leftarrow\theta-\eta\,\nabla E$.
+:::
+**Il costo.** Con $p$ porte e $b$ basi di misura un gradiente chiede $2pb$ circuiti, ognuno ripetuto molte volte. La retropropagazione costa invece quanto due valutazioni, qualunque sia $p$. Con mille parametri la differenza è di un fattore mille, e limita la grandezza dei circuiti che si possono addestrare.
+@ **The cost.** With $p$ gates and $b$ measurement bases a gradient requires $2pb$ circuits, each repeated many times. Backpropagation costs instead as much as two evaluations, whatever $p$ is. With a thousand parameters the difference is a factor of a thousand, and it limits the size of the circuits that can be trained.
+::: definizione Altopiano sterile ¦ Barren plateau
+Un paesaggio ha un **altopiano sterile** se, scegliendo gli angoli a caso, la varianza di ogni derivata cala in modo esponenziale con il numero $n$ dei qubit.
+@ A landscape has a **barren plateau** if, choosing the angles at random, the variance of every derivative falls exponentially with the number $n$ of qubits.
+:::
+::: legge Varianza della derivata e costo globale ¦ Variance of the derivative and global cost
+Su $\ket{0\dots0}$ si applica un giro $R_x(\theta_j)$ a ogni qubit, con angoli a caso. Se il costo è $1-\text{Pr}(\text{tutti zero})$, la varianza di ogni derivata è $\tfrac18\bigl(\tfrac38\bigr)^{n-1}$. Se è la media dei costi dei singoli qubit, $1-\tfrac1n\sum_j\text{Pr}(x_j=0)$, è $\tfrac1{8n^2}$.
+@ On $\ket{0\dots0}$ a turn $R_x(\theta_j)$ is applied to every qubit, with random angles. If the cost is $1-\text{Pr}(\text{all zero})$, the variance of every derivative is $\tfrac18\bigl(\tfrac38\bigr)^{n-1}$. If it is the mean of the costs of the single qubits, $1-\tfrac1n\sum_j\text{Pr}(x_j=0)$, it is $\tfrac1{8n^2}$.
+:::
+Una derivata tipica grande $\sigma$ si distingue dal rumore con circa $\tfrac1{\sigma^2}$ esecuzioni. Con venti qubit il costo globale ne chiede un miliardo, quello locale tremila. Lo stesso accade ai circuiti profondi senza struttura, qualunque sia il costo: a furia di mescolare, ogni punto assomiglia alla media.
+@ A typical derivative of size $\sigma$ is told apart from noise with about $\tfrac1{\sigma^2}$ runs. With twenty qubits the global cost requires a billion of them, the local one three thousand. The same happens to deep circuits without structure, whatever the cost: by dint of mixing, every point resembles the mean.
+::: approfondimento Rimedi e loro prezzo ¦ Remedies and their price
+Si parte da angoli vicini a una soluzione semplice, si aggiungono strati poco alla volta, si usano circuiti poco profondi con costi locali, o circuiti costretti da una simmetria. Un articolo del $2025$ su *Nature Communications* osserva però una coincidenza: in quasi tutti i casi in cui si è **dimostrato** che l'altopiano manca, si è trovato anche un metodo ordinario che simula il circuito. La struttura che rende il paesaggio percorribile è spesso la stessa che lo rende calcolabile. Restano fuori le partenze ben scelte e i problemi in cui i dati nascono già quantistici.
+@ One starts from angles close to a simple solution, layers are added a little at a time, shallow circuits with local costs are used, or circuits constrained by a symmetry. An article of $2025$ in *Nature Communications* observes a coincidence, however: in almost all the cases in which the absence of the plateau has been **proved**, an ordinary method that simulates the circuit has also been found. The structure that makes the landscape walkable is often the same that makes it computable. Well-chosen starting points and problems in which the data are born quantum remain outside.
+:::
+
+# dimostrazione
+**L'energia è un'onda sola.** Si scrive il circuito come $W\,e^{-i\theta P/2}\,V$. Sia $\ket\phi=V\ket{0\dots0}$ e $K=W^\dagger HW$. Con $e^{-i\theta P/2}=cI-isP$, $c=\cos\tfrac\theta2$, $s=\sin\tfrac\theta2$,
+@ **The energy is a single wave.** Write the circuit as $W\,e^{-i\theta P/2}\,V$. Let $\ket\phi=V\ket{0\dots0}$ and $K=W^\dagger HW$. With $e^{-i\theta P/2}=cI-isP$, $c=\cos\tfrac\theta2$, $s=\sin\tfrac\theta2$,
+= $$E(\theta)=\braket{\phi|(cI+isP)K(cI-isP)|\phi}=c^2\braket{K}+s^2\braket{PKP}+cs\,\braket{i(PK-KP)}.$$
+Le identità $c^2=\tfrac{1+\cos\theta}2$, $s^2=\tfrac{1-\cos\theta}2$, $cs=\tfrac{\sin\theta}2$ danno la forma $A+B\cos\theta+C\sin\theta$. $\square$
+@ The identities $c^2=\tfrac{1+\cos\theta}2$, $s^2=\tfrac{1-\cos\theta}2$, $cs=\tfrac{\sin\theta}2$ give the form $A+B\cos\theta+C\sin\theta$. $\square$
+**La regola.** Un quarto di giro trasforma $\cos\theta$ in $\mp\sin\theta$ e $\sin\theta$ in $\pm\cos\theta$. Quindi $E(\theta\pm\tfrac\pi2)=A\mp B\sin\theta\pm C\cos\theta$, e metà della differenza è $-B\sin\theta+C\cos\theta=E'(\theta)$. $\square$
+@ **The rule.** A quarter turn changes $\cos\theta$ into $\mp\sin\theta$ and $\sin\theta$ into $\pm\cos\theta$. So $E(\theta\pm\tfrac\pi2)=A\mp B\sin\theta\pm C\cos\theta$, and half the difference is $-B\sin\theta+C\cos\theta=E'(\theta)$. $\square$
+**Le due varianze.** $R_x(\theta)\ket0$ dà $0$ con probabilità $\cos^2\tfrac\theta2$. Il costo globale è $1-\prod_j\cos^2\tfrac{\theta_j}2$, e la sua derivata rispetto a $\theta_1$ è $\tfrac12\sin\theta_1\prod_{j\ge2}\cos^2\tfrac{\theta_j}2$, con media zero. La varianza è il prodotto delle medie dei quadrati: $\tfrac14\cdot\tfrac12$ per il primo fattore e $\overline{\cos^4}=\tfrac38$ per ognuno degli altri $n-1$. Nel costo locale la derivata è $\tfrac1{2n}\sin\theta_1$, con varianza $\tfrac1{4n^2}\cdot\tfrac12$. $\square$
+@ **The two variances.** $R_x(\theta)\ket0$ gives $0$ with probability $\cos^2\tfrac\theta2$. The global cost is $1-\prod_j\cos^2\tfrac{\theta_j}2$, and its derivative with respect to $\theta_1$ is $\tfrac12\sin\theta_1\prod_{j\ge2}\cos^2\tfrac{\theta_j}2$, with zero mean. The variance is the product of the means of the squares: $\tfrac14\cdot\tfrac12$ for the first factor and $\overline{\cos^4}=\tfrac38$ for each of the other $n-1$. In the local cost the derivative is $\tfrac1{2n}\sin\theta_1$, with variance $\tfrac1{4n^2}\cdot\tfrac12$. $\square$
+
+# esempi
+::: esempio Gradiente nel punto di partenza ¦ Gradient at the starting point
+Per la catena di due spin con $h=0{,}7$ il circuito dà $E(a,b)=-\cos^2b-\sin a\,\sin^2b-1{,}4\cos a\,\sin b$. Calcola la pendenza lungo $a$ in $(2{,}4;\,0{,}4)$ con la regola, sapendo che $E(2{,}4+\tfrac\pi2;\,0{,}4)=-0{,}3683$ ed $E(2{,}4-\tfrac\pi2;\,0{,}4)=-1{,}3284$.
+@ For the chain of two spins with $h=0.7$ the circuit gives $E(a,b)=-\cos^2b-\sin a\,\sin^2b-1.4\cos a\,\sin b$. Compute the slope along $a$ at $(2.4;\,0.4)$ with the rule, knowing that $E(2.4+\tfrac\pi2;\,0.4)=-0.3683$ and $E(2.4-\tfrac\pi2;\,0.4)=-1.3284$.
+**La regola.** $\tfrac{-0{,}3683+1{,}3284}2=0{,}4801$.
+@ **The rule.** $\tfrac{-0.3683+1.3284}2=0.4801$.
+**Il controllo.** $\partial_aE=-\cos a\sin^2b+1{,}4\sin a\sin b=0{,}1118+0{,}3683=0{,}4801$. I due valori coincidono in tutte le cifre.
+@ **The check.** $\partial_aE=-\cos a\sin^2b+1.4\sin a\sin b=0.1118+0.3683=0.4801$. The two values agree in all the digits.
+:::
+::: esempio Un parametro su due porte ¦ One parameter on two gates
+Due qubit partono da $\ket{00}$ e ricevono lo stesso giro $R_y(b)$. Vale $\langle ZZ\rangle=\cos^2b$. Ricava la derivata spostando una porta alla volta, poi tutte e due insieme.
+@ Two qubits start from $\ket{00}$ and receive the same turn $R_y(b)$. We have $\langle ZZ\rangle=\cos^2b$. Derive the derivative by shifting one gate at a time, then both together.
+**Una alla volta.** Con angoli diversi $\langle ZZ\rangle=\cos b_1\cos b_0$. Spostando $b_1$: $\tfrac{-\sin b\cos b-\sin b\cos b}2=-\sin b\cos b$. Lo stesso per $b_0$. La somma è $-2\sin b\cos b=-\sin2b$, la derivata giusta.
+@ **One at a time.** With different angles $\langle ZZ\rangle=\cos b_1\cos b_0$. Shifting $b_1$: $\tfrac{-\sin b\cos b-\sin b\cos b}2=-\sin b\cos b$. The same for $b_0$. The sum is $-2\sin b\cos b=-\sin2b$, the right derivative.
+**Tutte e due.** $\tfrac{\sin^2b-\sin^2b}2=0$. Il metodo fallisce: l'angolo comune produce un'onda di frequenza doppia, e un quarto di giro ne salta metà.
+@ **Both together.** $\tfrac{\sin^2b-\sin^2b}2=0$. The method fails: the shared angle produces a wave of double frequency, and a quarter turn skips half of it.
+:::
+::: esempio Esecuzioni per un gradiente ¦ Runs for a gradient
+Un ansatz su otto qubit ha quattro strati, ognuno con un giro $R_y$ e un giro $R_z$ per qubit. L'energia si misura in due basi, con $1000$ esecuzioni ciascuna. Quanto costa un gradiente?
+@ An ansatz on eight qubits has four layers, each with one $R_y$ turn and one $R_z$ turn per qubit. The energy is measured in two bases, with $1000$ runs each. What does a gradient cost?
+**I parametri.** $8\cdot2\cdot4=64$.
+@ **The parameters.** $8\cdot2\cdot4=64$.
+**Le esecuzioni.** $64\cdot2\cdot2\cdot1000=256\,000$. A diecimila esecuzioni al secondo sono ventisei secondi; duecento passi di discesa durano un'ora e mezza.
+@ **The runs.** $64\cdot2\cdot2\cdot1000=256\,000$. At ten thousand runs per second they are twenty-six seconds; two hundred steps of descent last an hour and a half.
+:::
+```python Ampiezza dello spostamento e incertezza ¦ Size of the shift and uncertainty
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+rng = np.random.default_rng(3)
+J, h, a, b = 1.0, 0.7, 2.4, 0.4
+
+def ⟦probabilità¦probabilities⟧(a, b, base):
+    qc = QuantumCircuit(2)
+    qc.ry(a, 0)
+    qc.cx(0, 1)
+    qc.ry(b, [0, 1])
+    if base == "X":
+        qc.h([0, 1])
+    return Statevector(qc).probabilities()
+
+⟦segni¦signs⟧ = {"Z": -J * np.array([1, -1, -1, 1]), "X": -h * np.array([2, 0, 0, -2])}   # ⟦valori di 00, 01, 10, 11¦values of 00, 01, 10, 11⟧
+
+def ⟦energia¦energy⟧(a, b, ⟦letture¦readings⟧, ⟦volte¦times⟧):
+    ⟦totale¦total⟧ = 0
+    for base in "ZX":
+        ⟦conti¦counts⟧ = rng.multinomial(⟦letture¦readings⟧, ⟦probabilità¦probabilities⟧(a, b, base), size=⟦volte¦times⟧)
+        ⟦totale¦total⟧ = ⟦totale¦total⟧ + ⟦conti¦counts⟧ @ ⟦segni¦signs⟧[base] / ⟦letture¦readings⟧
+    return ⟦totale¦total⟧
+
+⟦vera¦true⟧ = -np.cos(a) * np.sin(b) ** 2 + 2 * h * np.sin(a) * np.sin(b)
+print(f"⟦pendenza vera¦true slope⟧ {⟦vera¦true⟧:.4f}")
+print("⟦spostamento   stima media   incertezza¦shift         mean estimate uncertainty⟧")
+for s in (0.01, 0.1, 0.5, np.pi / 2):
+    d = (⟦energia¦energy⟧(a + s, b, 1000, 4000) - ⟦energia¦energy⟧(a - s, b, 1000, 4000)) / (2 * np.sin(s))
+    print(f"{s:8.2f}      {d.mean():8.4f}      {d.std():8.4f}")
+>>> uscita
+⟦pendenza vera 0.4801¦true slope 0.4801⟧
+⟦spostamento   stima media   incertezza¦shift         mean estimate uncertainty⟧
+    0.01        0.5184        2.8078
+    0.10        0.4741        0.2891
+    0.50        0.4794        0.0571
+    1.57        0.4796        0.0253
+```
+Tutte le stime sono giuste in media, perché si divide per $2\sin s$. L'incertezza invece è cento volte minore con il quarto di giro: conviene spostarsi il più possibile.
+@ All the estimates are right on average, because one divides by $2\sin s$. The uncertainty, instead, is a hundred times smaller with the quarter turn: it pays to shift as much as possible.
+
+# errori
+::: errore Derivata numerica con spostamenti piccoli ¦ Numerical derivative with small shifts
+Il rapporto incrementale con $s=0{,}01$ divide per $0{,}02$ una differenza fatta quasi soltanto di rumore. Con letture casuali più piccolo è lo spostamento, peggiore è la stima.
+@ The difference quotient with $s=0.01$ divides by $0.02$ a difference made almost only of noise. With random readings the smaller the shift, the worse the estimate.
+:::
+::: errore Spostamento simultaneo di più porte ¦ Simultaneous shift of several gates
+La regola vale per una porta alla volta. Un parametro ripetuto chiede tanti spostamenti quante sono le porte che comanda.
+@ The rule holds for one gate at a time. A repeated parameter requires as many shifts as the gates it controls.
+:::
+::: errore Profondità scambiata per qualità ¦ Depth mistaken for quality
+Aggiungere strati allarga gli stati raggiungibili, e insieme aggiunge rumore, parametri e rischio di altopiano. Spesso un ansatz più corto, costruito sul problema, trova un'energia più bassa.
+@ Adding layers widens the reachable states, and at the same time adds noise, parameters and risk of a plateau. Often a shorter ansatz, built on the problem, finds a lower energy.
+:::
+
+# esercizi
+::: esercizio Verifica della regola su un'onda ¦ Check of the rule on a wave [base]
+Sia $E(\theta)=3+2\cos\theta$. Applica la regola dello spostamento in $\theta=30°$ e confronta con la derivata.
+@ Let $E(\theta)=3+2\cos\theta$. Apply the shift rule at $\theta=30°$ and compare with the derivative.
+>>> soluzione
+**I due valori.** $E(120°)=3-1=2$ ed $E(-60°)=3+1=4$.
+@ **The two values.** $E(120°)=3-1=2$ and $E(-60°)=3+1=4$.
+---
+**La regola.** $\tfrac{2-4}2=-1$. La derivata è $-2\sin30°=-1$.
+@ **The rule.** $\tfrac{2-4}2=-1$. The derivative is $-2\sin30°=-1$.
+:::
+::: esercizio Riconoscimento di un angolo inutile ¦ Recognising a useless angle [base]
+Un qubit riceve $R_y(\theta_1)$, poi $R_z(\theta_2)$, e si misura $Z$. Quale dei due parametri ha derivata nulla ovunque? E se si misura $X$?
+@ A qubit receives $R_y(\theta_1)$, then $R_z(\theta_2)$, and $Z$ is measured. Which of the two parameters has zero derivative everywhere? And if $X$ is measured?
+>>> soluzione
+**Misura di Z.** $\langle Z\rangle=\cos\theta_1$: $R_z$ cambia soltanto le fasi, e $\theta_2$ è inutile.
+@ **Measuring Z.** $\langle Z\rangle=\cos\theta_1$: $R_z$ changes only the phases, and $\theta_2$ is useless.
+---
+**Misura di X.** $\langle X\rangle=\sin\theta_1\cos\theta_2$: contano tutti e due.
+@ **Measuring X.** $\langle X\rangle=\sin\theta_1\cos\theta_2$: both matter.
+:::
+::: esercizio Costo globale e costo locale ¦ Global cost and local cost [medio]
+Con le formule delle due varianze, quante esecuzioni ($\approx1/\sigma^2$) servono per vedere una derivata tipica con $n=5$ e con $n=10$, nei due casi? Da quale numero di qubit il costo locale conviene?
+@ With the formulas of the two variances, how many runs ($\approx1/\sigma^2$) are needed to see a typical derivative with $n=5$ and with $n=10$, in the two cases? From which number of qubits is the local cost better?
+>>> soluzione
+**Globale.** $8\cdot(8/3)^{n-1}$: circa $405$ e $55\,000$.
+@ **Global.** $8\cdot(8/3)^{n-1}$: about $405$ and $55\,000$.
+---
+**Locale.** $8n^2$: $200$ e $800$.
+@ **Local.** $8n^2$: $200$ and $800$.
+---
+**Il confronto.** Con $n=2,3,4$ il globale chiede circa $21$, $57$, $152$, il locale $32$, $72$, $128$. Il locale conviene da $n=4$.
+@ **The comparison.** With $n=2,3,4$ the global one requires about $21$, $57$, $152$, the local one $32$, $72$, $128$. The local one is better from $n=4$.
+:::
+::: esercizio Minimo di un'onda da tre misure ¦ Minimum of a wave from three measurements [medio]
+Lungo un angolo si misura $E(0)=1$, $E(90°)=-2$, $E(180°)=-3$. Trova $A$, $B$, $C$ e il valore minimo senza alcuna discesa.
+@ Along an angle one measures $E(0)=1$, $E(90°)=-2$, $E(180°)=-3$. Find $A$, $B$, $C$ and the minimum value without any descent.
+>>> soluzione
+**I coefficienti.** $A+B=1$ e $A-B=-3$ danno $A=-1$, $B=2$. Da $A+C=-2$ si ha $C=-1$.
+@ **The coefficients.** $A+B=1$ and $A-B=-3$ give $A=-1$, $B=2$. From $A+C=-2$ we have $C=-1$.
+---
+**Il minimo.** $A-\sqrt{B^2+C^2}=-1-\sqrt5\approx-3{,}24$. Tre misure bastano per saltare direttamente al minimo lungo quell'angolo: ripetendo per ogni angolo a turno si ottiene un metodo che fa a meno del passo $\eta$.
+@ **The minimum.** $A-\sqrt{B^2+C^2}=-1-\sqrt5\approx-3.24$. Three measurements are enough to jump directly to the minimum along that angle: repeating for every angle in turn gives a method that does without the step $\eta$.
+:::
+::: esercizio Spostamento qualunque ¦ Arbitrary shift [avanzato]
+Mostra che per ogni $s$ con $\sin s\neq0$ vale $E'(\theta)=\tfrac{E(\theta+s)-E(\theta-s)}{2\sin s}$. Se ogni energia ha la stessa incertezza $\sigma_E$, quale $s$ rende minima quella della derivata?
+@ Show that for every $s$ with $\sin s\neq0$ we have $E'(\theta)=\tfrac{E(\theta+s)-E(\theta-s)}{2\sin s}$. If every energy has the same uncertainty $\sigma_E$, which $s$ makes that of the derivative smallest?
+>>> soluzione
+**La formula.** $\cos(\theta+s)-\cos(\theta-s)=-2\sin\theta\sin s$ e $\sin(\theta+s)-\sin(\theta-s)=2\cos\theta\sin s$. Quindi $E(\theta+s)-E(\theta-s)=2\sin s\,(-B\sin\theta+C\cos\theta)$.
+@ **The formula.** $\cos(\theta+s)-\cos(\theta-s)=-2\sin\theta\sin s$ and $\sin(\theta+s)-\sin(\theta-s)=2\cos\theta\sin s$. So $E(\theta+s)-E(\theta-s)=2\sin s\,(-B\sin\theta+C\cos\theta)$.
+---
+**L'incertezza.** La differenza ha incertezza $\sqrt2\,\sigma_E$, la derivata $\tfrac{\sigma_E}{\sqrt2\,|\sin s|}$. È minima quando $|\sin s|=1$, cioè $s=\tfrac\pi2$, e vale $\tfrac{\sigma_E}{\sqrt2}$. $\square$
+@ **The uncertainty.** The difference has uncertainty $\sqrt2\,\sigma_E$, the derivative $\tfrac{\sigma_E}{\sqrt2\,|\sin s|}$. It is smallest when $|\sin s|=1$, that is $s=\tfrac\pi2$, and is worth $\tfrac{\sigma_E}{\sqrt2}$. $\square$
+:::
+
+# domande
+::: domanda Esattezza della regola ¦ Exactness of the rule
+Uno spostamento di $90°$ è molto grande. Per quale ragione la derivata risulta esatta?
+@ A shift of $90°$ is very large. For which reason is the derivative exact?
+( ) Perché tutte le funzioni si comportano così per angoli grandi. | Con una porta ripetuta la stessa formula fallisce.
+@ Because all functions behave like this for large angles. | With a repeated gate the same formula fails.
+(x) Perché lungo un angolo l'energia è un'onda sola, di periodo noto. | Due valori opportuni la determinano quanto serve.
+@ Because along an angle the energy is a single wave, of known period. | Two suitable values determine it as far as needed.
+( ) Perché le misure quantistiche sono esatte. | Hanno un'incertezza, che passa alla derivata.
+@ Because quantum measurements are exact. | They have an uncertainty, which passes to the derivative.
+:::
+::: domanda Rimedio contro un altopiano ¦ Remedy against a plateau
+Con venti qubit la discesa non si muove dal valore iniziale, qualunque partenza a caso si provi. Quale rimedio agisce sulla causa?
+@ With twenty qubits the descent does not move from the initial value, whichever random start is tried. Which remedy acts on the cause?
+( ) Un passo $\eta$ più lungo. | Moltiplica anche il rumore, e la direzione resta casuale.
+@ A longer step $\eta$. | It multiplies the noise too, and the direction stays random.
+(x) Un circuito meno profondo, con una partenza ragionata e un costo locale. | Così la varianza della derivata cala come una potenza di $n$.
+@ A shallower circuit, with a reasoned start and a local cost. | This way the variance of the derivative falls like a power of $n$.
+( ) Un metodo che confronta soltanto i valori, senza derivate. | Su un altopiano anche le differenze fra i valori sono esponenzialmente piccole.
+@ A method that compares only the values, without derivatives. | On a plateau the differences between the values are exponentially small too.
+:::
+::: domanda Stati raggiungibili da un ansatz ¦ States reachable by an ansatz
+Un ansatz ha soltanto giri a un qubit, in cinquanta strati. Lo stato fondamentale cercato è intrecciato. Che cosa si trova?
+@ An ansatz has only one-qubit turns, in fifty layers. The ground state sought is entangled. What is found?
+(x) La migliore energia fra gli stati prodotto, sopra quella vera. | Senza porte a due qubit l'intreccio manca.
+@ The best energy among the product states, above the true one. | Without two-qubit gates there is no entanglement.
+( ) Un'energia sotto quella vera. | Il principio variazionale lo vieta.
+@ An energy below the true one. | The variational principle forbids it.
+( ) Il minimo vero, perché gli strati sono molti. | Cinquanta giri sullo stesso qubit equivalgono a uno.
+@ The true minimum, because the layers are many. | Fifty turns on the same qubit are equivalent to one.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Lungo ogni angolo l'energia è $A+B\cos\theta+C\sin\theta$.
+@ Along every angle the energy is $A+B\cos\theta+C\sin\theta$.
+- La derivata esatta è metà della differenza fra i valori a $+90°$ e $-90°$, una porta alla volta.
+@ The exact derivative is half the difference between the values at $+90°$ and $-90°$, one gate at a time.
+- Un gradiente costa due circuiti per porta e per base, molto più della retropropagazione.
+@ A gradient costs two circuits per gate and per basis, much more than backpropagation.
+- Costi globali e circuiti profondi senza struttura producono altopiani: la pendenza cala in modo esponenziale con i qubit.
+@ Global costs and deep circuits without structure produce plateaus: the slope falls exponentially with the qubits.
+:::
+**Prima di questa lezione**: [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1); [Algoritmi di addestramento](unit:gradiente-e-retropropagazione-3); [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3).
+@ **Before this lesson**: [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1); [Training algorithms](unit:gradiente-e-retropropagazione-3); [Decomposition into Euler angles](unit:porte-a-un-qubit-3).
+**Dopo questa lezione**: [QAOA e taglio massimo](unit:metodi-variazionali-vqe-e-qaoa-3).
+@ **After this lesson**: [QAOA and maximum cut](unit:metodi-variazionali-vqe-e-qaoa-3).
+**Per approfondire**: K. Mitarai, M. Negoro, M. Kitagawa, K. Fujii, «Quantum circuit learning», *Physical Review A*, 2018; M. Schuld e altri, «Evaluating analytic gradients on quantum hardware», *Physical Review A*, 2019; J. R. McClean e altri, «Barren plateaus in quantum neural network training landscapes», *Nature Communications*, 2018; M. Cerezo e altri, «Cost function dependent barren plateaus in shallow parametrized quantum circuits», *Nature Communications*, 2021; M. Cerezo e altri, «Does provable absence of barren plateaus imply classical simulability?», *Nature Communications*, 2025.
+@ **Further reading**: K. Mitarai, M. Negoro, M. Kitagawa, K. Fujii, “Quantum circuit learning”, *Physical Review A*, 2018; M. Schuld and others, “Evaluating analytic gradients on quantum hardware”, *Physical Review A*, 2019; J. R. McClean and others, “Barren plateaus in quantum neural network training landscapes”, *Nature Communications*, 2018; M. Cerezo and others, “Cost function dependent barren plateaus in shallow parametrized quantum circuits”, *Nature Communications*, 2021; M. Cerezo and others, “Does provable absence of barren plateaus imply classical simulability?”, *Nature Communications*, 2025.

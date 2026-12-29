@@ -1,0 +1,23 @@
+{
+ "Kernel quantistico: tabella e confine": "Quantum kernel: table and boundary",
+ "un angolo per qubit": "one angle per qubit",
+ "fasi incrociate": "crossed phases",
+ "campana, senza qubit": "bell, without qubits",
+ "scala dei dati nella codifica": "scale of the data in the encoding",
+ "Codifica": "Encoding",
+ "errori sui punti visti": "errors on seen points",
+ "errori su punti mai visti": "errors on unseen points",
+ "somiglianza media nella stessa classe": "mean similarity within a class",
+ "somiglianza media fra le due classi": "mean similarity between the classes",
+ "tacca sinistra": null,
+ "somiglianze, una per coppia": "similarities, one per pair",
+ "zona {0}": null,
+ "il confine": "the boundary",
+ "blu: stessa classe; arancio: classi diverse": "blue: same class; orange: different classes",
+ "I dati si somigliano pochissimo: la tabella è quasi vuota e il confine impara a memoria.": "The data barely resemble each other: the table is almost empty and the boundary learns by heart.",
+ "Dentro la stessa classe le somiglianze sono più alte: il confine funziona anche sui punti nuovi.": "Within a class the similarities are higher: the boundary also works on new points.",
+ "Il confine commette ancora errori: prova un’altra scala o un’altra codifica.": "The boundary still makes errors: try another scale or another encoding.",
+ "uno": null,
+ "due": null,
+ "votante": null
+}

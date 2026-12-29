@@ -1,0 +1,316 @@
+unit: metodi-variazionali-vqe-e-qaoa-1
+titolo: Principio variazionale e VQE ¦ Variational principle and VQE
+sottotitolo: Un circuito con una manopola, un'energia media che sta sempre sopra quella vera e un calcolatore ordinario che gira la manopola ¦ A circuit with a knob, a mean energy that always stays above the true one and an ordinary computer that turns the knob
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Energia di legame dell'idrogeno ¦ Bond energy of hydrogen
+Due protoni e due elettroni: la molecola di idrogeno. Quanta energia serve per spezzarla? La risposta è la differenza fra due energie minime, quella della molecola e quella dei due atomi lontani. La [stima di fase](unit:stima-di-fase-4) saprebbe trovarle, con un circuito lungo e quasi senza errori. Hai una macchina che sbaglia una volta su mille e si spegne dopo qualche centinaio di porte. Che cosa puoi chiederle?
+@ Two protons and two electrons: the hydrogen molecule. How much energy is needed to break it? The answer is the difference between two minimum energies, that of the molecule and that of the two distant atoms. [Phase estimation](unit:stima-di-fase-4) would know how to find them, with a circuit that is long and almost without errors. You have a machine that errs once in a thousand and fades after a few hundred gates. What can you ask of it?
+:::
+Le si può chiedere poco alla volta: preparare uno stato con un circuito corto, misurarne l'energia media, ricominciare. A decidere quale stato provare la volta dopo ci pensa un calcolatore ordinario. L'idea è del $2014$, e la garanzia che la regge è molto più vecchia: nessuno stato ha un'energia media sotto la più bassa.
+@ One can ask it a little at a time: preparing a state with a short circuit, measuring its mean energy, starting again. An ordinary computer takes care of deciding which state to try next. The idea dates from $2014$, and the guarantee that supports it is much older: no state has a mean energy below the lowest one.
+
+# idea
+::: idea Il pavimento sotto la nebbia ¦ The floor under the fog
+Sei in una valle coperta di nebbia e vuoi sapere a che altezza sta il punto più basso. Vedi soltanto l'altimetro che hai in mano. Ogni luogo in cui ti fermi ti dà un'altezza vera, quindi un numero che sta **sopra** il fondo, o al massimo alla pari. Più luoghi provi, più la stima scende, e il fondo non la lascia mai passare sotto. Se la tua ultima lettura è di duecento metri, il fondo è a duecento o meno.
+@ You are in a valley covered with fog and want to know the height of the lowest point. You see only the altimeter in your hand. Every place where you stop gives you a true height, hence a number that lies **above** the bottom, or at most level with it. The more places you try, the more the estimate comes down, and the bottom never lets it pass below. If your last reading is two hundred metres, the bottom is at two hundred or less.
+:::
+La valle è l'insieme degli stati, l'altezza è l'energia media, il fondo è l'energia dello stato fondamentale.
+@ The valley is the set of states, the height is the mean energy, the bottom is the energy of the ground state.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'altimetro dà un numero solo. L'energia media di uno stato è una media di molte letture casuali, e ha una sua incertezza: una stima sfortunata può finire un poco sotto il fondo.
+@ The altimeter gives a single number. The mean energy of a state is an average of many random readings, and has its own uncertainty: an unlucky estimate can end up slightly below the bottom.
+- In una valle si può andare ovunque. Un circuito con poche manopole raggiunge soltanto alcuni stati, e il fondo può stare altrove.
+@ In a valley one can go anywhere. A circuit with few knobs reaches only some states, and the bottom may lie elsewhere.
+
+# esperimento
+Il laboratorio calcola la molecola di idrogeno in un modello con due orbitali. Per simmetria restano due configurazioni degli elettroni, cioè un qubit: $\ket0$ mette i due elettroni insieme nell'orbitale che lega, $\ket1$ in quello che allontana. Lo stato di prova è un giro solo, $R_y(\theta)\ket0$.
+@ The laboratory computes the hydrogen molecule in a model with two orbitals. By symmetry two configurations of the electrons remain, that is one qubit: $\ket0$ puts the two electrons together in the orbital that binds, $\ket1$ in the one that pushes apart. The trial state is a single turn, $R_y(\theta)\ket0$.
+::: previsione Dissociazione della molecola ¦ Dissociation of the molecule
+Con i nuclei a $0{,}75$ Å lo stato $\ket0$, senza alcun giro, sbaglia l'energia di $21$ millesimi di hartree. Allontana i nuclei fino a $3$ Å. Di quanto sbaglia ora?
+@ With the nuclei at $0.75$ Å the state $\ket0$, without any turn, gets the energy wrong by $21$ thousandths of a hartree. Move the nuclei apart to $3$ Å. By how much is it wrong now?
+( ) Di meno: gli atomi lontani si disturbano appena.
+@ By less: distant atoms barely disturb each other.
+( ) Più o meno come prima.
+@ About as before.
+(x) Più di dieci volte tanto.
+@ More than ten times as much.
+( ) È impossibile dirlo senza una macchina quantistica.
+@ It is impossible to tell without a quantum machine.
+>>> esito
+Sbaglia di $278$ millesimi. A grande distanza i due atomi sono separati, e ogni elettrone sta con il suo: un accordo che richiede tutte e due le configurazioni, quasi in parti uguali. Metterli insieme nello stesso orbitale costa moltissimo. Il giro migliore passa da $-13°$ a $-86°$.
+@ It is wrong by $278$ thousandths. At a large distance the two atoms are separate, and each electron stays with its own: an agreement that requires both configurations, almost in equal parts. Putting them together in the same orbital costs a great deal. The best turn goes from $-13°$ to $-86°$.
+:::
+::: laboratorio variazioni
+{"vista":"molecola","distanza":0.75,"gradi":0}
+---
+Muovi l'angolo finché la frase in basso annuncia la precisione chimica. Prova a scendere sotto la linea tratteggiata: ci riesci? Poi porta la distanza a $2$ Å senza toccare l'angolo, e cerca di nuovo il minimo.
+@ Move the angle until the sentence at the bottom announces chemical precision. Try to go below the dashed line: do you manage? Then take the distance to $2$ Å without touching the angle, and look for the minimum again.
+:::
+Il punto arancio scivola sulla curva e tocca la linea tratteggiata in un punto solo. Vicino al minimo la curva è piatta: un errore di un grado nell'angolo costa un decimo di millesimo, uno di cinque gradi tre millesimi. È una fortuna, perché i circuiti veri hanno sempre angoli un poco sbagliati.
+@ The orange point slides along the curve and touches the dashed line at a single point. Near the minimum the curve is flat: an error of one degree in the angle costs a tenth of a thousandth, one of five degrees three thousandths. This is fortunate, because real circuits always have slightly wrong angles.
+
+# formalismo
+::: definizione Stato di prova e ansatz ¦ Trial state and ansatz
+Un circuito $U(\theta)$ con parametri $\theta=(\theta_1,\dots,\theta_p)$ prepara lo **stato di prova** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. La forma scelta per il circuito si chiama **ansatz**, parola tedesca che significa «impostazione di partenza». La sua energia media è $E(\theta)=\braket{\psi(\theta)|H|\psi(\theta)}$.
+@ A circuit $U(\theta)$ with parameters $\theta=(\theta_1,\dots,\theta_p)$ prepares the **trial state** $\ket{\psi(\theta)}=U(\theta)\ket{0\dots0}$. The form chosen for the circuit is called an **ansatz**, a German word that means "initial set-up". Its mean energy is $E(\theta)=\braket{\psi(\theta)|H|\psi(\theta)}$.
+:::
+::: legge Principio variazionale ¦ Variational principle
+Se $E_0$ è l'autovalore più piccolo di $H$, ogni stato $\ket\psi$ ha energia media
+@ If $E_0$ is the smallest eigenvalue of $H$, every state $\ket\psi$ has mean energy
+= $$\braket{\psi|H|\psi}\ge E_0,$$
+e l'uguaglianza vale soltanto se $\ket\psi$ è uno stato fondamentale.
+@ and equality holds only if $\ket\psi$ is a ground state.
+:::
+::: lettura Energia media e livello fondamentale ¦ Mean energy and ground level
+{{fig:sopralafondo}}
+---
+$$\parte{m}{E(\theta)}\;\ge\;\parte{b}{\min_\theta E(\theta)}\;\ge\;\parte{v}{E_0}$$
+[m] $E(\theta)$ : l'energia media dello stato di prova, una curva che si può misurare punto per punto
+@ the mean energy of the trial state, a curve that can be measured point by point
+[b] $\min_\theta E(\theta)$ : il meglio che quel circuito sa fare: è la risposta del metodo
+@ the best that circuit can do: it is the answer of the method
+[v] $E_0$ : il livello più basso vero: resta sotto se il circuito è troppo povero per raggiungerlo
+@ the true lowest level: it stays below if the circuit is too poor to reach it
+:::
+::: metodo VQE, autosolutore quantistico variazionale ¦ VQE, variational quantum eigensolver
+1. Si scrive $H=\sum_ka_kP_k$ come somma di stringhe di Pauli e si sceglie un ansatz.
+@ 1. Write $H=\sum_ka_kP_k$ as a sum of Pauli strings and choose an ansatz.
+2. La macchina quantistica prepara $\ket{\psi(\theta)}$ e misura ogni $\langle P_k\rangle$, molte volte.
+@ 2. The quantum machine prepares $\ket{\psi(\theta)}$ and measures every $\langle P_k\rangle$, many times.
+3. Un calcolatore ordinario somma $E(\theta)=\sum_ka_k\langle P_k\rangle$ e propone un nuovo $\theta$.
+@ 3. An ordinary computer sums $E(\theta)=\sum_ka_k\langle P_k\rangle$ and proposes a new $\theta$.
+4. Si ripete finché $E$ smette di scendere.
+@ 4. Repeat until $E$ stops going down.
+:::
+**La molecola in una riga.** Per l'idrogeno a $0{,}75$ Å il modello dà, in hartree,
+@ **The molecule in one line.** For hydrogen at $0.75$ Å the model gives, in hartrees,
+= $$H=-0{,}3387\,I-0{,}7775\,Z+0{,}1818\,X.$$
+La $Z$ distingue le due configurazioni, la $X$ le mescola. Con $\ket{\psi(\theta)}=R_y(\theta)\ket0$ si ha $\langle Z\rangle=\cos\theta$ e $\langle X\rangle=\sin\theta$, quindi $E(\theta)=-0{,}3387-0{,}7775\cos\theta+0{,}1818\sin\theta$.
+@ The $Z$ distinguishes the two configurations, the $X$ mixes them. With $\ket{\psi(\theta)}=R_y(\theta)\ket0$ we have $\langle Z\rangle=\cos\theta$ and $\langle X\rangle=\sin\theta$, so $E(\theta)=-0.3387-0.7775\cos\theta+0.1818\sin\theta$.
+::: legge Errore del secondo ordine ¦ Second-order error
+Sia $F=|\braket{e_0|\psi}|^2$ la [fedeltà](unit:matrici-densita-e-canali-3) di $\ket\psi$ con lo stato fondamentale $\ket{e_0}$, $\Delta$ il salto fra $E_0$ e il livello successivo, $E_{\max}$ il livello più alto. Allora
+@ Let $F=|\braket{e_0|\psi}|^2$ be the [fidelity](unit:matrici-densita-e-canali-3) of $\ket\psi$ with the ground state $\ket{e_0}$, $\Delta$ the gap between $E_0$ and the next level, $E_{\max}$ the highest level. Then
+= $$(1-F)\,\Delta\;\le\;\braket{\psi|H|\psi}-E_0\;\le\;(1-F)\,(E_{\max}-E_0).$$
+:::
+Se le ampiezze sono sbagliate di $\epsilon$, $1-F$ vale circa $\epsilon^2$, e così l'errore dell'energia. Si legge anche al contrario: un'energia vicina a $E_0$ garantisce uno stato vicino, purché il salto sia grande.
+@ If the amplitudes are wrong by $\epsilon$, $1-F$ is worth about $\epsilon^2$, and so is the error of the energy. It can also be read in reverse: an energy close to $E_0$ guarantees a close state, provided the gap is large.
+**Quanto costa la precisione.** I chimici chiedono errori sotto $1{,}6$ millesimi di hartree, una chilocaloria per mole: è la **precisione chimica**, sufficiente a prevedere la velocità di una reazione entro un ordine di grandezza. Con $N$ letture l'incertezza cala come $\tfrac1{\sqrt N}$. Per l'idrogeno servono già cinquantamila letture. Una molecola con $n$ orbitali ha un numero di stringhe che cresce come $n^4$, ed è qui che il metodo diventa pesante.
+@ **What precision costs.** Chemists ask for errors below $1.6$ thousandths of a hartree, one kilocalorie per mole: it is **chemical precision**, enough to predict the speed of a reaction within an order of magnitude. With $N$ readings the uncertainty falls as $\tfrac1{\sqrt N}$. For hydrogen fifty thousand readings are already needed. A molecule with $n$ orbitals has a number of strings that grows as $n^4$, and it is here that the method becomes heavy.
+::: approfondimento Origine dei coefficienti della molecola ¦ Origin of the coefficients of the molecule
+Ogni orbitale è una somma di tre campane di Gauss centrate su un nucleo, una scelta del $1969$ che i chimici chiamano STO-3G. Con quelle si calcolano a mano, su un calcolatore qualunque, le energie di attrazione e di repulsione. Due orbitali e due elettroni danno quattro qubit con la traduzione di Jordan e Wigner; il numero degli elettroni, lo spin e la simmetria destra-sinistra ne tolgono tre. Una base così piccola sbaglia l'energia vera dell'idrogeno di qualche centesimo di hartree: il VQE trova il minimo **del modello**, e il modello va scelto con la stessa cura.
+@ Every orbital is a sum of three Gaussian bells centred on a nucleus, a choice from $1969$ that chemists call STO-3G. With these the energies of attraction and repulsion are computed on any ordinary computer. Two orbitals and two electrons give four qubits with the translation of Jordan and Wigner; the number of electrons, the spin and the left-right symmetry remove three. So small a basis gets the true energy of hydrogen wrong by a few hundredths of a hartree: VQE finds the minimum **of the model**, and the model must be chosen with the same care.
+:::
+
+# dimostrazione
+**Il principio.** Siano $E_0\le E_1\le\dots$ i livelli e $\ket{e_j}$ gli stati propri, che formano una [base ortonormale](unit:osservabili-e-autovalori-2). Si scrive $\ket\psi=\sum_jc_j\ket{e_j}$ con $\sum_j|c_j|^2=1$. Allora
+@ **The principle.** Let $E_0\le E_1\le\dots$ be the levels and $\ket{e_j}$ the eigenstates, which form an [orthonormal basis](unit:osservabili-e-autovalori-2). Write $\ket\psi=\sum_jc_j\ket{e_j}$ with $\sum_j|c_j|^2=1$. Then
+= $$\braket{\psi|H|\psi}=\sum_j|c_j|^2E_j\;\ge\;\sum_j|c_j|^2E_0=E_0.$$
+L'energia media è una media pesata dei livelli, e una media sta sopra il più piccolo. L'uguaglianza chiede $c_j=0$ ogni volta che $E_j>E_0$. $\square$
+@ The mean energy is a weighted mean of the levels, and a mean stays above the smallest. Equality requires $c_j=0$ whenever $E_j>E_0$. $\square$
+**L'errore del secondo ordine.** Con un solo stato fondamentale $F=|c_0|^2$. Quindi $\braket{\psi|H|\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Ogni differenza sta fra $\Delta$ ed $E_{\max}-E_0$, e i pesi sommano a $1-F$. $\square$
+@ **The second-order error.** With a single ground state $F=|c_0|^2$. So $\braket{\psi|H|\psi}-E_0=\sum_{j\ge1}|c_j|^2(E_j-E_0)$. Every difference lies between $\Delta$ and $E_{\max}-E_0$, and the weights add up to $1-F$. $\square$
+**Vale anche con il rumore.** Uno stato misto è una miscela di stati $\ket{\psi_i}$ con probabilità $p_i$, e la sua energia media è $\sum_ip_i\braket{\psi_i|H|\psi_i}\ge E_0$. Il rumore **alza** l'energia o la lascia dov'è, mai il contrario. $\square$
+@ **It also holds with noise.** A mixed state is a mixture of states $\ket{\psi_i}$ with probabilities $p_i$, and its mean energy is $\sum_ip_i\braket{\psi_i|H|\psi_i}\ge E_0$. Noise leaves the mean energy of any state at or above $E_0$. $\square$
+
+# esempi
+::: esempio Minimo dell'energia per via trigonometrica ¦ Minimum of the energy by trigonometry
+Trova il minimo di $E(\theta)=-0{,}3387-0{,}7775\cos\theta+0{,}1818\sin\theta$ e confrontalo con l'autovalore più piccolo di $H$.
+@ Find the minimum of $E(\theta)=-0.3387-0.7775\cos\theta+0.1818\sin\theta$ and compare it with the smallest eigenvalue of $H$.
+**La parte che gira.** $-0{,}7775\cos\theta+0{,}1818\sin\theta$ è un'onda di ampiezza $\sqrt{0{,}7775^2+0{,}1818^2}=0{,}7985$. Il suo minimo è $-0{,}7985$.
+@ **The part that turns.** $-0.7775\cos\theta+0.1818\sin\theta$ is a wave of amplitude $\sqrt{0.7775^2+0.1818^2}=0.7985$. Its minimum is $-0.7985$.
+**L'angolo.** $\tan\theta=-\tfrac{0{,}1818}{0{,}7775}$, cioè $\theta\approx-13{,}2°$.
+@ **The angle.** $\tan\theta=-\tfrac{0.1818}{0.7775}$, that is $\theta\approx-13.2°$.
+**Il confronto.** $E=-0{,}3387-0{,}7985=-1{,}1372$. Gli autovalori di $aZ+bX$ sono $\pm\sqrt{a^2+b^2}$: è proprio il livello più basso. Con un qubit un giro solo raggiunge il fondo.
+@ **The comparison.** $E=-0.3387-0.7985=-1.1372$. The eigenvalues of $aZ+bX$ are $\pm\sqrt{a^2+b^2}$: it is precisely the lowest level. With one qubit a single turn reaches the bottom.
+:::
+::: esempio Numero di letture per la precisione chimica ¦ Number of readings for chemical precision
+Quante letture servono, all'angolo migliore, perché l'incertezza dell'energia scenda a $1{,}6$ millesimi?
+@ How many readings are needed, at the best angle, for the uncertainty of the energy to fall to $1.6$ thousandths?
+**Una lettura.** $Z$ e $X$ danno $\pm1$: le varianze sono $1-\cos^2\theta=0{,}0518$ e $1-\sin^2\theta=0{,}9482$. Moltiplicate per il quadrato dei pesi danno $0{,}0313$ e $0{,}0313$.
+@ **One reading.** $Z$ and $X$ give $\pm1$: the variances are $1-\cos^2\theta=0.0518$ and $1-\sin^2\theta=0.9482$. Multiplied by the square of the weights they give $0.0313$ and $0.0313$.
+**Tutte le letture.** Con $\tfrac N2$ letture per lettera la varianza della somma è $\tfrac{2\,(0{,}0313+0{,}0313)}{N}=\tfrac{0{,}125}N$.
+@ **All the readings.** With $\tfrac N2$ readings per letter the variance of the sum is $\tfrac{2\,(0.0313+0.0313)}{N}=\tfrac{0.125}N$.
+**Il numero.** $N=\tfrac{0{,}125}{0{,}0016^2}\approx49\,000$, per un punto solo della curva.
+@ **The number.** $N=\tfrac{0.125}{0.0016^2}\approx49\,000$, for a single point of the curve.
+:::
+::: esempio Energia di dissociazione ¦ Dissociation energy
+Il minimo della curva vera è $-1{,}1373$ hartree, a $0{,}735$ Å. Due atomi separati, nello stesso modello, hanno $-0{,}9332$. Quanto costa spezzare la molecola?
+@ The minimum of the true curve is $-1.1373$ hartrees, at $0.735$ Å. Two separate atoms, in the same model, have $-0.9332$. How much does breaking the molecule cost?
+**La differenza.** $0{,}2041$ hartree, cioè $0{,}2041\cdot27{,}21\approx5{,}6$ elettronvolt.
+@ **The difference.** $0.2041$ hartrees, that is $0.2041\cdot27.21\approx5.6$ electronvolts.
+**La misura.** L'esperimento dà circa $4{,}7$. Lo scarto viene dalla base troppo piccola: nessuna macchina quantistica, risolvendo questo modello, farebbe meglio.
+@ **The measurement.** Experiment gives about $4.7$. The gap comes from the basis being too small: no quantum machine, solving this model, would do better.
+:::
+```python VQE per la molecola di idrogeno ¦ VQE for the hydrogen molecule
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp, Statevector
+
+# ⟦distanza in ångström: pesi di I, Z, X in hartree (STO-3G)¦distance in ångström: weights of I, Z, X in hartrees (STO-3G)⟧
+MODEL = {0.75: (-0.3387, -0.7775, 0.1818), 1.5: (-0.6527, -0.2582, 0.2295), 2.5: (-0.6487, -0.0543, 0.2822)}
+
+def ⟦stato¦state⟧(theta):
+    qc = QuantumCircuit(1)
+    qc.ry(theta, 0)
+    return Statevector(qc)
+
+def ⟦scendi¦descend⟧(⟦energia¦energy⟧, theta=0.0, ⟦passo¦step⟧=0.5):
+    while ⟦passo¦step⟧ > 1e-4:                     # ⟦guarda a sinistra e a destra; se è fermo, accorcia¦look left and right; if stuck, shorten⟧
+        ⟦nuovo¦new⟧ = min((theta, theta - ⟦passo¦step⟧, theta + ⟦passo¦step⟧), key=⟦energia¦energy⟧)
+        if ⟦nuovo¦new⟧ == theta:
+            ⟦passo¦step⟧ /= 2
+        theta = ⟦nuovo¦new⟧
+    return theta
+
+def ⟦misura¦measure⟧(⟦pesi¦weights⟧, theta, ⟦letture¦readings⟧):
+    m, z, x = ⟦pesi¦weights⟧
+    psi = ⟦stato¦state⟧(theta)
+    ⟦totale¦total⟧ = m
+    for ⟦peso¦weight⟧, ⟦porta¦gate⟧ in ((z, None), (x, "h")):
+        qc = QuantumCircuit(1)
+        if ⟦porta¦gate⟧:
+            qc.h(0)
+        phi = psi.evolve(qc)
+        phi.seed(7)
+        ⟦conti¦counts⟧ = phi.sample_counts(⟦letture¦readings⟧ // 2)
+        ⟦totale¦total⟧ += ⟦peso¦weight⟧ * (⟦conti¦counts⟧.get("0", 0) - ⟦conti¦counts⟧.get("1", 0)) / (⟦letture¦readings⟧ // 2)
+    return ⟦totale¦total⟧
+
+print("⟦distanza  vera      θ=0      VQE      angolo   50000 letture¦distance  true      θ=0      VQE      angle    50000 readings⟧")
+for d, ⟦pesi¦weights⟧ in MODEL.items():
+    H = SparsePauliOp.from_list(list(zip("IZX", ⟦pesi¦weights⟧)))
+    E = lambda t: ⟦stato¦state⟧(t).expectation_value(H).real
+    t = ⟦scendi¦descend⟧(E)
+    ⟦vera¦true⟧ = np.linalg.eigvalsh(H.to_matrix())[0]
+    print(f"{d:5.2f}   {⟦vera¦true⟧:.4f}  {E(0):.4f}  {E(t):.4f}  {np.degrees(t):6.1f}°   {⟦misura¦measure⟧(⟦pesi¦weights⟧, t, 50000):.4f}")
+>>> uscita
+⟦distanza  vera      θ=0      VQE      angolo   50000 letture¦distance  true      θ=0      VQE      angle    50000 readings⟧
+ 0.75   -1.1372  -1.1162  -1.1372   -13.2°   -1.1374
+ 1.50   -0.9982  -0.9109  -0.9982   -41.6°   -0.9974
+ 2.50   -0.9361  -0.7030  -0.9361   -79.1°   -0.9362
+```
+La quarta colonna coincide con la seconda. L'ultima oscilla attorno, di circa un millesimo e mezzo: è il caso delle letture, e una stima può anche cadere sotto il valore vero.
+@ The fourth column coincides with the second. The last one oscillates around it, by about a thousandth and a half: it is the randomness of the readings, and an estimate may even fall below the true value.
+
+# errori
+::: errore Minimo dell'ansatz e minimo assoluto ¦ Minimum of the ansatz and absolute minimum
+Se l'ansatz è troppo povero, $\min_\theta E(\theta)$ resta sopra $E_0$, e la macchina non lo segnala. Un tetto non dice quanto è alto il pavimento.
+@ If the ansatz is too poor, $\min_\theta E(\theta)$ stays above $E_0$, and the machine does not report it. A ceiling does not say how high the floor is.
+:::
+::: errore Assenza di garanzie sulla velocità ¦ Absence of guarantees on speed
+Nessun teorema lo promette. È un metodo a tentativi, come la [discesa del gradiente](unit:gradiente-e-retropropagazione-3): può fermarsi in una valle sbagliata, e si giudica con le prove.
+@ No theorem promises it. It is a method of trial and error, like [gradient descent](unit:gradiente-e-retropropagazione-3): it can stop in a wrong valley, and is judged by tests.
+:::
+::: errore Media e singola lettura ¦ Mean and single reading
+Nessuna singola lettura vale $-1{,}137$. Ogni colpo dà $\pm1$ per una lettera, e il numero nasce dalla somma pesata di molte medie.
+@ No single reading is worth $-1.137$. Every shot gives $\pm1$ for one letter, and the number is born from the weighted sum of many means.
+:::
+
+# esercizi
+::: esercizio Minimo di Z + X ¦ Minimum of Z + X [base]
+Sia $H=Z+X$ e $\ket{\psi(\theta)}=R_y(\theta)\ket0$. Calcola $E(0)$, $E(90°)$ ed $E(180°)$. Quale limite dà il migliore dei tre? Qual è il minimo vero?
+@ Let $H=Z+X$ and $\ket{\psi(\theta)}=R_y(\theta)\ket0$. Compute $E(0)$, $E(90°)$ and $E(180°)$. Which bound does the best of the three give? What is the true minimum?
+>>> soluzione
+**I tre valori.** $E(\theta)=\cos\theta+\sin\theta$ dà $1$, $1$ e $-1$. Il migliore garantisce $E_0\le-1$.
+@ **The three values.** $E(\theta)=\cos\theta+\sin\theta$ gives $1$, $1$ and $-1$. The best guarantees $E_0\le-1$.
+---
+**Il minimo.** $\cos\theta+\sin\theta=\sqrt2\cos(\theta-45°)$, minimo in $\theta=225°$: $E_0=-\sqrt2\approx-1{,}414$.
+@ **The minimum.** $\cos\theta+\sin\theta=\sqrt2\cos(\theta-45°)$, minimal at $\theta=225°$: $E_0=-\sqrt2\approx-1.414$.
+:::
+::: esercizio Valori compatibili con il principio variazionale ¦ Values compatible with the variational principle [base]
+Per l'idrogeno a $0{,}75$ Å il modello ha $E_0=-1{,}1371$. Un laboratorio misura $-1{,}1290\pm0{,}0005$, un altro $-1{,}1410\pm0{,}0005$. Quale dei due ha sicuramente un difetto?
+@ For hydrogen at $0.75$ Å the model has $E_0=-1.1371$. One laboratory measures $-1.1290\pm0.0005$, another $-1.1410\pm0.0005$. Which of the two certainly has a defect?
+>>> soluzione
+**Il primo.** Sta sopra di $8{,}1$ millesimi: uno stato imperfetto, o del rumore. È possibile.
+@ **The first.** It lies above by $8.1$ thousandths: an imperfect state, or some noise. It is possible.
+---
+**Il secondo.** Sta sotto di $3{,}9$ millesimi, quasi otto volte la sua incertezza. Nessuno stato, puro o misto, può farlo: c'è un errore nella lettura o nella correzione dei dati.
+@ **The second.** It lies below by $3.9$ thousandths, almost eight times its uncertainty. No state, pure or mixed, can do it: there is an error in the readout or in the correction of the data.
+:::
+::: esercizio Letture e durata della ricerca ¦ Readings and duration of the search [medio]
+Con quante letture l'incertezza dell'esempio scende a mezzo millesimo? Se ogni lettura dura $100$ microsecondi, quanto si aspetta per un punto? E per una ricerca con cento punti?
+@ With how many readings does the uncertainty of the example fall to half a thousandth? If every reading lasts $100$ microseconds, how long is the wait for one point? And for a search with a hundred points?
+>>> soluzione
+**Le letture.** $\tfrac{0{,}125}{0{,}0005^2}=500\,000$: dieci volte quelle di prima, per un'incertezza circa tre volte minore.
+@ **The readings.** $\tfrac{0.125}{0.0005^2}=500\,000$: ten times those of before, for an uncertainty about three times smaller.
+---
+**Il tempo.** $50$ secondi per punto, un'ora e venti minuti per cento punti. E la molecola è la più piccola che esista.
+@ **The time.** $50$ seconds per point, an hour and twenty minutes for a hundred points. And the molecule is the smallest there is.
+:::
+::: esercizio Limite sulla fedeltà ¦ Bound on the fidelity [medio]
+Uno stato di prova dà $-1{,}1200$, senza incertezza. Il salto del modello è $\Delta=1{,}597$. Quanto vale almeno la fedeltà con lo stato fondamentale?
+@ A trial state gives $-1.1200$, with no uncertainty. The gap of the model is $\Delta=1.597$. What is the fidelity with the ground state at least?
+>>> soluzione
+**La disuguaglianza.** $(1-F)\Delta\le-1{,}1200+1{,}1371=0{,}0171$.
+@ **The inequality.** $(1-F)\Delta\le-1.1200+1.1371=0.0171$.
+---
+**La stima.** $1-F\le\tfrac{0{,}0171}{1{,}597}\approx0{,}0107$, quindi $F\ge98{,}9\%$. Con due soli livelli $\Delta=E_{\max}-E_0$, e la stima è un'uguaglianza.
+@ **The estimate.** $1-F\le\tfrac{0.0171}{1.597}\approx0.0107$, so $F\ge98.9\%$. With only two levels $\Delta=E_{\max}-E_0$, and the estimate is an equality.
+:::
+::: esercizio Primo livello eccitato ¦ First excited level [avanzato]
+Hai trovato lo stato fondamentale $\ket{e_0}$, unico, e vuoi $E_1$ con lo stesso metodo. Mostra che $H'=H+\beta\ket{e_0}\!\bra{e_0}$ ha $E_1$ come livello più basso, se $\beta$ supera il salto. Che cosa va misurato in più?
+@ You have found the ground state $\ket{e_0}$, unique, and want $E_1$ with the same method. Show that $H'=H+\beta\ket{e_0}\!\bra{e_0}$ has $E_1$ as its lowest level, if $\beta$ exceeds the gap. What must be measured in addition?
+>>> soluzione
+**I livelli nuovi.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, e per $j\ge1$ si ha $H'\ket{e_j}=E_j\ket{e_j}$, perché $\braket{e_0|e_j}=0$. Gli stati propri sono gli stessi.
+@ **The new levels.** $H'\ket{e_0}=(E_0+\beta)\ket{e_0}$, and for $j\ge1$ we have $H'\ket{e_j}=E_j\ket{e_j}$, because $\braket{e_0|e_j}=0$. The eigenstates are the same.
+---
+**Il più basso.** Se $\beta>E_1-E_0$, il livello vecchio sale sopra $E_1$, e il minimo diventa $E_1$.
+@ **The lowest.** If $\beta>E_1-E_0$, the old level rises above $E_1$, and the minimum becomes $E_1$.
+---
+**La misura in più.** $\braket{\psi|H'|\psi}=\braket{\psi|H|\psi}+\beta\,|\braket{e_0|\psi}|^2$: serve la somiglianza con lo stato già trovato. Si ottiene eseguendo un circuito e poi l'altro al contrario, e contando gli zeri. $\square$
+@ **The extra measurement.** $\braket{\psi|H'|\psi}=\braket{\psi|H|\psi}+\beta\,|\braket{e_0|\psi}|^2$: the similarity with the state already found is needed. It is obtained by running one circuit and then the other in reverse, and counting the zeros. $\square$
+:::
+
+# domande
+::: domanda Portata del principio variazionale ¦ Scope of the variational principle
+Un VQE senza rumore e con moltissime letture dà $-7{,}86$. Che cosa si può affermare?
+@ A VQE without noise and with very many readings gives $-7.86$. What can be stated?
+(x) L'energia più bassa è $-7{,}86$ o meno. | Ogni stato di prova dà un limite dall'alto.
+@ The lowest energy is $-7.86$ or less. | Every trial state gives a bound from above.
+( ) L'energia più bassa è $-7{,}86$. | Lo sarebbe se l'ansatz contenesse lo stato fondamentale, e nessuno lo garantisce.
+@ The lowest energy is $-7.86$. | It would be if the ansatz contained the ground state, and nobody guarantees that.
+( ) L'energia più bassa è $-7{,}86$ o più. | Vorrebbe dire che uno stato è sceso sotto il minimo.
+@ The lowest energy is $-7.86$ or more. | That would mean that a state had gone below the minimum.
+:::
+::: domanda Ripartizione dei compiti nel VQE ¦ Division of tasks in VQE
+Quale parte del VQE viene affidata alla macchina quantistica?
+@ Which part of VQE is entrusted to the quantum machine?
+(x) La preparazione dello stato e le misure. | È la parte che richiederebbe $2^n$ ampiezze.
+@ The preparation of the state and the measurements. | It is the part that would require $2^n$ amplitudes.
+( ) Il calcolo degli integrali degli orbitali. | Si fa prima, con metodi ordinari.
+@ The computation of the orbital integrals. | It is done beforehand, with ordinary methods.
+( ) La scelta dei nuovi angoli. | È il lavoro del calcolatore ordinario, che vede soltanto i numeri.
+@ The choice of the new angles. | It is the job of the ordinary computer, which sees only the numbers.
+:::
+::: domanda Andamento quadratico vicino al minimo ¦ Quadratic behaviour near the minimum
+All'angolo migliore si sbaglia di un grado e l'energia peggiora di $0{,}12$ millesimi. Di quanto peggiora, circa, con due gradi?
+@ At the best angle one errs by one degree and the energy worsens by $0.12$ thousandths. By how much does it worsen, roughly, with two degrees?
+( ) $0{,}12$ millesimi: la curva è piatta. | È piatta soltanto nel punto esatto.
+@ $0.12$ thousandths: the curve is flat. | It is flat only at the exact point.
+(x) $0{,}49$ millesimi. | Vicino al minimo l'errore cresce con il quadrato dell'angolo.
+@ $0.49$ thousandths. | Near the minimum the error grows with the square of the angle.
+( ) $0{,}24$ millesimi. | Sarebbe una crescita in linea retta, come lontano dal minimo.
+@ $0.24$ thousandths. | It would be a straight-line growth, as far from the minimum.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'energia media di qualunque stato è una media pesata dei livelli, e sta sopra il più basso.
+@ The mean energy of any state is a weighted mean of the levels, and stays above the lowest.
+- Il VQE alterna: la macchina quantistica prepara e misura, quella ordinaria sceglie gli angoli.
+@ VQE alternates: the quantum machine prepares and measures, the ordinary one chooses the angles.
+- Un errore $\epsilon$ nello stato costa circa $\epsilon^2$ nell'energia.
+@ An error $\epsilon$ in the state costs about $\epsilon^2$ in the energy.
+- La precisione si paga con il quadrato delle letture, e il minimo trovato è quello dell'ansatz e del modello.
+@ Precision is paid for with the square of the readings, and the minimum found is that of the ansatz and of the model.
+:::
+**Prima di questa lezione**: [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1); [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3); [Matrici associate alle grandezze](unit:osservabili-e-autovalori-2).
+@ **Before this lesson**: [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Commutators and uncertainty](unit:osservabili-e-autovalori-3); [Matrices associated with observables](unit:osservabili-e-autovalori-2).
+**Dopo questa lezione**: [Ansatz e regola dello spostamento](unit:metodi-variazionali-vqe-e-qaoa-2).
+@ **After this lesson**: [Ansatz and parameter-shift rule](unit:metodi-variazionali-vqe-e-qaoa-2).
+**Per approfondire**: A. Peruzzo e altri, «A variational eigenvalue solver on a photonic quantum processor», *Nature Communications*, 2014; J. R. McClean, J. Romero, R. Babbush, A. Aspuru-Guzik, «The theory of variational hybrid quantum-classical algorithms», *New Journal of Physics*, 2016; A. Szabo, N. S. Ostlund, *Modern Quantum Chemistry*, capitoli 1 e 3.
+@ **Further reading**: A. Peruzzo and others, “A variational eigenvalue solver on a photonic quantum processor”, *Nature Communications*, 2014; J. R. McClean, J. Romero, R. Babbush, A. Aspuru-Guzik, “The theory of variational hybrid quantum-classical algorithms”, *New Journal of Physics*, 2016; A. Szabo, N. S. Ostlund, *Modern Quantum Chemistry*, chapters 1 and 3.
