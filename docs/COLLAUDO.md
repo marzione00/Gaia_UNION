@@ -45,17 +45,17 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.21.0
+## Risultati della 3.22.0
 
 Eseguiti il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 936 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1411 test |
-| `npm run check` | 6130 controlli, nessun errore |
+| `npm run lint` | 955 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1433 test |
+| `npm run check` | 6168 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6996 indirizzi su 10338 file |
+| `npm run test:http` | 7026 indirizzi su 10368 file |
 | `npm run collaudo`, leggera | 87 verifiche |
 | … ingresso | 94 verifiche |
 | … coerenza | 44 verifiche |
@@ -63,6 +63,6 @@ Eseguiti il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
 | … frontiera, parti `sito` e `ammasso` | 50 verifiche |
-| … frontiera, parte `lezioni`, tutte le 380 lezioni nelle due lingue | 1157 verifiche |
-| … frontiera, parte `giri`, tutti gli 85 laboratori | 3746 verifiche |
+| … frontiera, parte `lezioni`, tutte le 392 lezioni nelle due lingue | 1193 verifiche |
+| … frontiera, parte `giri`, tutti gli 88 laboratori | 3926 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
