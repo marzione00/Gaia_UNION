@@ -234,6 +234,6 @@ Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali son
 
 **Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
 
-**Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi.
+**Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi; [Reticoli e basi](unit:crittografia-su-reticoli-1), dove i coefficienti devono essere interi.
 
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sugli spazi vettoriali; S. Lang, *Algebra lineare*.

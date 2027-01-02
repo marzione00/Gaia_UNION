@@ -7,6 +7,9 @@ import { LARGO } from '../piano.js';
 export const titolo = 'Algoritmo di Euclide: costruzione geometrica';
 export const predefiniti = { a: 30, b: 21 };
 
+/** Il nome del massimo comune divisore nelle formule, diverso nelle due lingue. */
+const SIGLA = 'MCD';
+
 export function apri(q) {
     const { conf } = q;
     let { a, b } = conf;
@@ -67,7 +70,7 @@ export function apri(q) {
             corsaA.scrivi(a);
             corsaB.scrivi(b);
         },
-        scritta: () => `\\operatorname{MCD}(${a},${b})=${euclide(a, b).d}`,
+        scritta: () => `\\operatorname{${SIGLA}}(${a},${b})=${euclide(a, b).d}`,
         stato: () => ({ a, b, ...euclide(a, b), quadrati: quadrati().length })
     };
 }

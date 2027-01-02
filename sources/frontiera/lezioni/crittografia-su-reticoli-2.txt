@@ -1,0 +1,315 @@
+unit: crittografia-su-reticoli-2
+titolo: Apprendimento con errori ¦ Learning with errors
+sottotitolo: Un sistema di equazioni lineari che si risolve a scuola, e che un disturbo di un'unità rende intrattabile ¦ A system of linear equations that is solved at school, and that a disturbance of one unit makes intractable
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Equazioni vere a meno di uno ¦ Equations true up to one
+Due numeri segreti, $x$ e $y$, compresi fra $0$ e $16$. Si conoscono tre relazioni, calcolate come su un quadrante di $17$ ore, e ciascuna può essere sbagliata di un'unità in più o in meno:
+@ Two secret numbers, $x$ and $y$, between $0$ and $16$. Three relations are known, computed as on a dial of $17$ hours, and each may be wrong by one unit more or less:
+= $$12x+5y\approx2,\qquad14x+10y\approx3,\qquad13x+y\approx8\pmod{17}.$$
+Quanto valgono $x$ e $y$? E se i numeri segreti fossero cinquecento, con mille relazioni?
+@ What are $x$ and $y$? And if the secret numbers were five hundred, with a thousand relations?
+:::
+Senza errori basterebbe l'[eliminazione di Gauss](unit:sistemi-lineari-2), e cinquecento incognite si risolverebbero in meno di un secondo. Con gli errori, il caso da due incognite si affronta provandole tutte, e quello da cinquecento resiste a ogni calcolatore conosciuto. Nel $2005$ Oded Regev chiamò questo problema **apprendimento con errori**. Oggi protegge una buona parte del traffico della rete.
+@ Without errors [Gaussian elimination](unit:sistemi-lineari-2) would be enough, and five hundred unknowns would be solved in less than a second. With the errors, the case of two unknowns is tackled by trying them all, and that of five hundred resists every known computer. In $2005$ Oded Regev called this problem **learning with errors**. Today it protects a good part of the traffic of the network.
+
+# idea
+::: idea Un orologio con la sola lancetta dei minuti ¦ A clock with the minute hand only
+Due lavori durano ciascuno un numero ignoto di minuti. Per conoscerli si fanno alcune prove: dodici volte il primo e cinque volte il secondo, di fila, e alla fine si guarda l'orologio. All'orologio manca la lancetta delle ore, e la vista sbaglia di un minuto. Ogni prova dà dunque un numero fra $0$ e $59$, privo del totale delle ore trascorse, e un poco incerto.
+@ Two jobs each last an unknown number of minutes. To find out, a few trials are made: twelve times the first and five times the second, in a row, and at the end one looks at the clock. The clock lacks the hour hand, and eyesight errs by a minute. So every trial gives a number between $0$ and $59$, without the total of the hours elapsed, and slightly uncertain.
+:::
+Se ci fosse la lancetta delle ore l'incertezza sarebbe innocua: dividendo per dodici si ridurrebbe a cinque secondi. Se la vista fosse perfetta basterebbero due prove. Il difetto nasce dall'unione delle due cose. Per isolare il primo lavoro bisogna moltiplicare e sottrarre le letture, e ogni moltiplicazione ingrandisce l'errore di un minuto finché copre tutto il quadrante.
+@ If the hour hand were there the uncertainty would be harmless: dividing by twelve it would shrink to five seconds. If eyesight were perfect two trials would be enough. The trouble comes from the union of the two things. To isolate the first job one must multiply and subtract the readings, and every multiplication enlarges the error of one minute until it covers the whole dial.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Con due lavori le possibilità sono $3600$, e si provano tutte. Con cinquecento sono $60^{500}$.
+@ With two jobs the possibilities are $3600$, and all of them are tried. With five hundred they are $60^{500}$.
+- Chi guarda l'orologio sbaglia suo malgrado. Nella crittografia l'errore è aggiunto apposta, e chi lo ha scelto lo conosce.
+@ Whoever looks at the clock errs in spite of themselves. In cryptography the error is added on purpose, and whoever chose it knows it.
+
+# esperimento
+Ogni casella è una coppia $(x,y)$ possibile: $289$ in tutto. Una casella resta verde finché tutte le equazioni conosciute tornano a meno di un'unità. Il contorno giallo è la soluzione che si trova risolvendo le prime due come se fossero esatte.
+@ Every cell is a possible pair $(x,y)$: $289$ in all. A cell stays green as long as all the known equations hold up to one unit. The yellow outline is the solution found by solving the first two as if they were exact.
+::: previsione Equazioni sufficienti ¦ Sufficient equations
+Con gli errori, quante equazioni servono, di solito, perché resti verde una casella sola?
+@ With the errors, how many equations are usually needed for a single cell to stay green?
+( ) Due, quante le incognite.
+@ Two, as many as the unknowns.
+(x) Circa quattro.
+@ About four.
+( ) Circa diciassette.
+@ About seventeen.
+( ) Nessun numero basta: l'incertezza resta.
+@ No number is enough: the uncertainty remains.
+>>> esito
+Circa quattro. Ogni equazione lascia in piedi tre valori su diciassette, e $289\cdot\bigl(\tfrac3{17}\bigr)^4\approx0{,}3$: gli intrusi spariscono. L'informazione per trovare il segreto arriva presto. Ciò che manca, in grande, è un modo veloce di usarla.
+@ About four. Every equation leaves standing three values out of seventeen, and $289\cdot\bigl(\tfrac3{17}\bigr)^4\approx0.3$: the intruders disappear. The information for finding the secret arrives early. What is missing, on a large scale, is a fast way of using it.
+:::
+::: laboratorio reticoli
+{"vista":"errori","equazioni":1,"seme":2,"scelte":[{"nome":"(5, 12)","segreto":[5,12]},{"nome":"(11, 3)","segreto":[11,3]}]}
+---
+Aggiungi un'equazione alla volta e conta le caselle verdi. Dove sta il contorno giallo rispetto al segreto? Togli gli errori e confronta. Poi tocca una casella spenta: la colonna a destra dice di quanto sbaglia ogni equazione.
+@ Add one equation at a time and count the green cells. Where is the yellow outline relative to the secret? Remove the errors and compare. Then touch a dark cell: the column on the right tells by how much each equation is off.
+:::
+Senza errori il giallo cade sul segreto già con due equazioni. Con gli errori cade lontano, in una casella qualunque, anche se ogni equazione sbaglia di un'unità al più.
+@ Without errors the yellow falls on the secret already with two equations. With the errors it falls far away, in any cell, even if every equation is off by one unit at most.
+
+# formalismo
+I calcoli si fanno [modulo](unit:aritmetica-modulare-1) un intero $q$. «Piccolo» significa vicino a $0$ sul quadrante, in un verso o nell'altro: modulo $17$ il numero $16$ è piccolo, perché vale $-1$.
+@ Computations are made [modulo](unit:aritmetica-modulare-1) an integer $q$. "Small" means near $0$ on the dial, in either direction: modulo $17$ the number $16$ is small, because it is $-1$.
+::: definizione Problema dell'apprendimento con errori ¦ Learning with errors problem
+Sia $\vect s$ un segreto, un vettore di $n$ numeri modulo $q$. Si conoscono $m$ righe $\vect a_i$ scelte a sorte e i numeri
+@ Let $\vect s$ be a secret, a vector of $n$ numbers modulo $q$. One knows $m$ rows $\vect a_i$ chosen by lot and the numbers
+= $$b_i=\vect a_i\cdot\vect s+e_i\pmod q,$$
+dove gli $e_i$ sono errori piccoli, scelti a sorte e taciuti.
+@ where the $e_i$ are small errors, chosen by lot and kept silent.
+- **Ricerca**: trovare $\vect s$.
+@ **Search**: find $\vect s$.
+- **Decisione**: distinguere le coppie $(\vect a_i,b_i)$ da coppie del tutto casuali.
+@ **Decision**: tell the pairs $(\vect a_i,b_i)$ from entirely random pairs.
+:::
+In forma compatta $\vect b=A\vect s+\vect e$, con $A$ una tabella $m\times n$. Le misure usate oggi sono $q=3329$, $n$ da $512$ a $1024$, errori fra $-3$ e $3$.
+@ In compact form $\vect b=A\vect s+\vect e$, with $A$ an $m\times n$ table. The sizes used today are $q=3329$, $n$ from $512$ to $1024$, errors between $-3$ and $3$.
+::: lettura Equazioni come strisce ¦ Equations as strips
+{{fig:equazionicondisturbo}}
+---
+$$\bigl|\,b_i-\parte{a}{\vect a_i\cdot\vect s}\,\bigr|\le\eta\quad\text{⟦per ogni¦for every⟧ }i,\qquad\parte{s}{\vect s}\in\mathbb Z_q^n$$
+[a] $\vect a_i\cdot\vect s$ : un'equazione esatta sarebbe una retta; con l'errore diventa una striscia larga $2\eta+1$
+@ an exact equation would be a line; with the error it becomes a strip $2\eta+1$ wide
+[s] $\vect s$ : il segreto, nell'intersezione di tutte
+@ the secret, in the intersection of all of them
+:::
+::: legge Unicità del segreto ¦ Uniqueness of the secret
+Con errori fra $-\eta$ e $\eta$, il numero medio di segreti sbagliati compatibili con $m$ equazioni è circa
+@ With errors between $-\eta$ and $\eta$, the mean number of wrong secrets compatible with $m$ equations is about
+= $$q^n\Bigl(\frac{2\eta+1}q\Bigr)^m.$$
+Diventa minore di uno quando $m>n\,\dfrac{\ln q}{\ln\frac q{2\eta+1}}$.
+@ It becomes less than one when $m>n\,\dfrac{\ln q}{\ln\frac q{2\eta+1}}$.
+:::
+Per $q=3329$, $n=512$ e $\eta=3$ bastano $674$ equazioni: poche più delle incognite. Il segreto è determinato, e nessuno sa calcolarlo.
+@ For $q=3329$, $n=512$ and $\eta=3$, $674$ equations are enough: a few more than the unknowns. The secret is determined, and nobody knows how to compute it.
+**Perché Gauss fallisce.** Per eliminare un'incognita si sottrae da un'equazione un multiplo di un'altra. Il moltiplicatore è un numero qualunque modulo $q$, e moltiplica anche l'errore. Dopo il primo passo un errore di un'unità vale tipicamente un quarto di $q$; dopo il secondo è uniforme, e l'equazione ha smesso di dire alcunché.
+@ **Why Gauss fails.** To eliminate an unknown one subtracts from an equation a multiple of another. The multiplier is any number modulo $q$, and multiplies the error too. After the first step an error of one unit is typically worth a quarter of $q$; after the second it is uniform, and the equation has stopped saying anything.
+::: legge Errori e reticoli ¦ Errors and lattices
+I punti $A\vect x\bmod q$, al variare di $\vect x$, insieme a tutti i multipli di $q$, formano un [reticolo](unit:crittografia-su-reticoli-1) in $m$ dimensioni. Il vettore $\vect b=A\vect s+\vect e$ è un punto del reticolo spostato di $\vect e$: trovare $\vect s$ significa trovare il punto più vicino a $\vect b$.
+@ The points $A\vect x\bmod q$, as $\vect x$ varies, together with all the multiples of $q$, form a [lattice](unit:crittografia-su-reticoli-1) in $m$ dimensions. The vector $\vect b=A\vect s+\vect e$ is a lattice point shifted by $\vect e$: finding $\vect s$ means finding the point nearest to $\vect b$.
+:::
+La tabella $A$ è una base cattiva di quel reticolo, scelta a sorte. Chi pubblica $A$ e $\vect b$ pubblica un bersaglio vicinissimo a un punto, e tiene per sé quale.
+@ The table $A$ is a bad basis of that lattice, chosen by lot. Whoever publishes $A$ and $\vect b$ publishes a target extremely near to a point, and keeps to themselves which.
+::: legge Dal caso medio al caso peggiore ¦ From the average case to the worst case
+Chi sapesse risolvere l'apprendimento con errori su esemplari scelti a sorte, con errori abbastanza ampi rispetto a $\sqrt n$, saprebbe trovare vettori quasi minimi in **qualunque** reticolo di dimensione $n$.
+@ Whoever could solve learning with errors on specimens chosen by lot, with errors wide enough relative to $\sqrt n$, could find almost minimal vectors in **any** lattice of dimension $n$.
+:::
+::: approfondimento Una dimostrazione quantistica per una difesa dai quanti ¦ A quantum proof for a defence against the quantum
+Il teorema di Regev ha un dettaglio curioso: la sua dimostrazione usa un calcolatore quantistico. Dice che **se** qualcuno sapesse risolvere le equazioni con errori, allora una macchina quantistica, chiamando in aiuto quella soluzione, risolverebbe i reticoli peggiori. La macchina resta sulla carta, e compare dentro il ragionamento, come un numero immaginario in un calcolo che finisce con un numero reale. Lo strumento più temuto dai cifrari di ieri serve a dare fiducia a quelli di oggi. Il lavoro ricevette il premio Gödel nel $2018$.
+@ Regev's theorem has a curious detail: its proof uses a quantum computer. It says that **if** someone could solve equations with errors, then a quantum machine, calling that solution to its aid, would solve the worst lattices. The machine stays on paper, and appears inside the reasoning, like an imaginary number in a computation that ends with a real number. The instrument most feared by yesterday's ciphers serves to give confidence to today's. The work received the Gödel prize in $2018$.
+:::
+
+# dimostrazione
+**Il conto dei segreti compatibili.** Fissiamo un segreto sbagliato $\vect s'\ne\vect s$. Per $q$ primo la differenza $\vect a_i\cdot(\vect s-\vect s')$ è un numero uniforme modulo $q$, perché almeno una componente di $\vect s-\vect s'$ è invertibile e il coefficiente corrispondente è a sorte. Quindi lo scarto $b_i-\vect a_i\cdot\vect s'$ è uniforme, e cade fra $-\eta$ e $\eta$ con probabilità $\tfrac{2\eta+1}q$. Le $m$ equazioni sono indipendenti, e i segreti sbagliati sono $q^n-1$. $\square$
+@ **The count of compatible secrets.** Fix a wrong secret $\vect s'\ne\vect s$. For $q$ prime the difference $\vect a_i\cdot(\vect s-\vect s')$ is a uniform number modulo $q$, because at least one component of $\vect s-\vect s'$ is invertible and the corresponding coefficient is random. So the discrepancy $b_i-\vect a_i\cdot\vect s'$ is uniform, and falls between $-\eta$ and $\eta$ with probability $\tfrac{2\eta+1}q$. The $m$ equations are independent, and the wrong secrets are $q^n-1$. $\square$
+**Gli errori dopo un'eliminazione.** Da $\vect a_1$ e $\vect a_2$ si elimina la prima incognita con il moltiplicatore $k=a_{21}a_{11}^{-1}$: l'errore diventa $e_2-k\,e_1$. Il numero $k$ è uniforme modulo $q$. Se $e_1=\pm1$ anche $k\,e_1$ è uniforme: una sola sottrazione basta a cancellare ogni notizia, salvo quando $e_1=0$. $\square$
+@ **The errors after an elimination.** From $\vect a_1$ and $\vect a_2$ the first unknown is eliminated with the multiplier $k=a_{21}a_{11}^{-1}$: the error becomes $e_2-k\,e_1$. The number $k$ is uniform modulo $q$. If $e_1=\pm1$ then $k\,e_1$ is uniform too: a single subtraction is enough to erase all news, except when $e_1=0$. $\square$
+**Il reticolo.** La somma di due punti della forma $A\vect x+q\vect z$, con $\vect x$ e $\vect z$ interi, ha la stessa forma, e così l'opposto di uno di essi: sono le combinazioni intere delle colonne di $A$ e dei vettori $q\,\vect u_i$, con $\vect u_i$ i vettori della base canonica. Il vettore $\vect b$ dista $|\vect e|$ dal punto $A\vect s+q\vect z$ giusto. $\square$
+@ **The lattice.** The sum of two points of the form $A\vect x+q\vect z$, with $\vect x$ and $\vect z$ integer, has the same form, and so does the opposite of one of them: they are the integer combinations of the columns of $A$ and of the vectors $q\,\vect u_i$, with $\vect u_i$ the vectors of the canonical basis. The vector $\vect b$ is at distance $|\vect e|$ from the right point $A\vect s+q\vect z$. $\square$
+
+# esempi
+::: esempio Le tre equazioni iniziali ¦ The three initial equations
+Il segreto è $(5,12)$. Controlla le tre equazioni, e risolvi le prime due come se fossero esatte.
+@ The secret is $(5,12)$. Check the three equations, and solve the first two as if they were exact.
+**Gli scarti.** $12\cdot5+5\cdot12=120\equiv1$, scritto $2$: errore $+1$. $14\cdot5+10\cdot12=190\equiv3$: errore $0$. $13\cdot5+12=77\equiv9$, scritto $8$: errore $-1$.
+@ **The discrepancies.** $12\cdot5+5\cdot12=120\equiv1$, written $2$: error $+1$. $14\cdot5+10\cdot12=190\equiv3$: error $0$. $13\cdot5+12=77\equiv9$, written $8$: error $-1$.
+**La soluzione esatta.** $12x+5y=2$ e $14x+10y=3$ danno $(12,9)$: infatti $144+45=189\equiv2$ e $168+90=258\equiv3$.
+@ **The exact solution.** $12x+5y=2$ and $14x+10y=3$ give $(12,9)$: indeed $144+45=189\equiv2$ and $168+90=258\equiv3$.
+**La lettura.** Un errore di un'unità in una sola equazione ha spostato la risposta da $(5,12)$ a $(12,9)$. Nessuna delle due cifre si è salvata.
+@ **The reading.** An error of one unit in a single equation has moved the answer from $(5,12)$ to $(12,9)$. Neither of the two digits has survived.
+:::
+::: esempio Ultimo candidato ¦ Last candidate
+Con le tre equazioni restano compatibili $(5,12)$ e $(0,7)$. La quarta è $7x+14y\approx15$. Chi resta?
+@ With the three equations $(5,12)$ and $(0,7)$ remain compatible. The fourth is $7x+14y\approx15$. Who is left?
+**Il primo.** $35+168=203\equiv16$: scarto $-1$. Passa.
+@ **The first.** $35+168=203\equiv16$: discrepancy $-1$. It passes.
+**Il secondo.** $98\equiv13$: scarto $+2$. Cade.
+@ **The second.** $98\equiv13$: discrepancy $+2$. It falls.
+:::
+::: esempio Equazioni per un sistema reale ¦ Equations for a real system
+Con $q=3329$, $n=512$ ed errori fra $-3$ e $3$, quante equazioni determinano il segreto?
+@ With $q=3329$, $n=512$ and errors between $-3$ and $3$, how many equations determine the secret?
+**Il conto.** $m>512\cdot\tfrac{\ln3329}{\ln(3329/7)}=512\cdot\tfrac{8{,}110}{6{,}164}=673{,}6$.
+@ **The computation.** $m>512\cdot\tfrac{\ln3329}{\ln(3329/7)}=512\cdot\tfrac{8.110}{6.164}=673.6$.
+**La lettura.** Un cifrario ne pubblica $512$ o poche più, e già così un solo segreto è davvero plausibile. La protezione è tutta nel costo del calcolo.
+@ **The reading.** A cipher publishes $512$ of them or a few more, and even so very few secrets are plausible. The protection lies entirely in the cost of the computation.
+:::
+```python Eliminazione di Gauss con e senza errori ¦ Gaussian elimination with and without errors
+import numpy as np
+
+q = 3329
+
+def ⟦risolvi¦solve⟧(A, b):
+    """⟦Eliminazione di Gauss modulo q; None se la tabella è degenere.¦Gaussian elimination modulo q; None if the table is degenerate.⟧"""
+    A, b = A.copy(), b.copy()
+    for c in range(len(b)):
+        p = next((r for r in range(c, len(b)) if A[r, c] % q), None)
+        if p is None:
+            return None
+        A[[c, p]], b[[c, p]] = A[[p, c]], b[[p, c]]
+        k = pow(int(A[c, c]), -1, q)
+        A[c], b[c] = A[c] * k % q, b[c] * k % q
+        for r in range(len(b)):
+            if r != c:
+                b[r] = (b[r] - A[r, c] * b[c]) % q
+                A[r] = (A[r] - A[r, c] * A[c]) % q
+    return b
+
+rng = np.random.default_rng(1)
+print("⟦incognite   cifre giuste: senza errori   con errori fra -3 e 3¦unknowns    right digits: without errors   with errors between -3 and 3⟧")
+for n in (1, 2, 4, 8, 16, 32):
+    ⟦giuste¦right⟧ = np.zeros(2)
+    for _ in range(200):
+        A, s = rng.integers(0, q, (n, n)), rng.integers(0, q, n)
+        e = rng.integers(0, 2, (n, 3)).sum(1) - rng.integers(0, 2, (n, 3)).sum(1)
+        for j, b in enumerate((A @ s % q, (A @ s + e) % q)):
+            x = ⟦risolvi¦solve⟧(A, b)
+            if x is not None:
+                ⟦giuste¦right⟧[j] += (x == s).mean() / 2
+    print(f"{n:6} {⟦giuste¦right⟧[0]:25.0f}% {⟦giuste¦right⟧[1]:22.1f}%")
+>>> uscita
+⟦incognite   cifre giuste: senza errori   con errori fra -3 e 3¦unknowns    right digits: without errors   with errors between -3 and 3⟧
+     1                       100%                   35.0%
+     2                       100%                    9.0%
+     4                       100%                    0.5%
+     8                       100%                    0.0%
+    16                       100%                    0.0%
+    32                       100%                    0.0%
+```
+Con una sola incognita ci si salva quando l'errore è zero, una volta su tre. Da quattro in su il metodo è cieco.
+@ With a single unknown one is saved when the error is zero, one time in three. From four upwards the method is blind.
+
+# errori
+::: errore Media di molte equazioni ¦ Average of many equations
+Nei problemi di [regressione](unit:regressione-1) gli errori si smorzano raccogliendo più dati e minimizzando la somma dei quadrati. Modulo $q$ la strada è chiusa: una differenza di $16$ e una di $-1$ sono la stessa cosa, la somma dei quadrati ha minimi ovunque, e scendere lungo la pendenza non porta a nulla.
+@ In [regression](unit:regressione-1) problems errors are damped by collecting more data and minimising the sum of the squares. Modulo $q$ the road is closed: a difference of $16$ and one of $-1$ are the same thing, the sum of the squares has minima everywhere, and going down the slope leads nowhere.
+:::
+::: errore Errori più grandi per più sicurezza ¦ Larger errors for more security
+Errori ampi rendono il problema più duro, e oltre un certo limite anche insolubile per chi possiede il segreto: $b$ diventa un numero qualunque. Il cifrario vive in un corridoio, che la [prossima lezione](unit:crittografia-su-reticoli-3) misura.
+@ Wide errors make the problem harder, and beyond a certain limit insoluble even for whoever owns the secret: $b$ becomes any number. The cipher lives in a corridor, which the [next lesson](unit:crittografia-su-reticoli-3) measures.
+:::
+::: errore Sicurezza attribuita alla casualità di A ¦ Security attributed to the randomness of A
+La tabella $A$ è pubblica, e chiunque può vederla. Deve essere scelta **senza trucchi**: qualcuno potrebbe costruirla insieme a una base corta del suo reticolo, e leggere tutto. Per questo nei sistemi reali $A$ si ricava da un breve seme, con una funzione che chiunque può ricalcolare.
+@ The table $A$ is public, and anyone can see it. It must be chosen **without tricks**: someone might build it together with a short basis of its lattice, and read everything. This is why in real systems $A$ is derived from a short seed, with a function that anyone can recompute.
+:::
+
+# esercizi
+::: esercizio Controllo di due candidati ¦ Check of two candidates [base]
+Modulo $17$, con errori fra $-1$ e $1$: $3x+8y\approx4$, $11x+2y\approx9$, $6x+5y\approx12$. Quale fra $(2,4)$ e $(5,3)$ è compatibile?
+@ Modulo $17$, with errors between $-1$ and $1$: $3x+8y\approx4$, $11x+2y\approx9$, $6x+5y\approx12$. Which of $(2,4)$ and $(5,3)$ is compatible?
+>>> soluzione
+**Il primo.** $6+32=38\equiv4$, scarto $0$; $22+8=30\equiv13$, scarto $-4$: cade.
+@ **The first.** $6+32=38\equiv4$, discrepancy $0$; $22+8=30\equiv13$, discrepancy $-4$: it falls.
+---
+**Il secondo.** $15+24=39\equiv5$, $55+6=61\equiv10$, $30+15=45\equiv11$: scarti $-1$, $-1$, $+1$. È compatibile.
+@ **The second.** $15+24=39\equiv5$, $55+6=61\equiv10$, $30+15=45\equiv11$: discrepancies $-1$, $-1$, $+1$. It is compatible.
+:::
+::: esercizio Numero di equazioni ¦ Number of equations [base]
+Con $q=97$, $n=4$ ed errori fra $-2$ e $2$, quante equazioni servono perché il segreto sia unico, in media? Quanti segreti bisognerebbe provare a forza?
+@ With $q=97$, $n=4$ and errors between $-2$ and $2$, how many equations are needed for the secret to be unique, on average? How many secrets would have to be tried by force?
+>>> soluzione
+**Le equazioni.** $m>4\cdot\tfrac{\ln97}{\ln19{,}4}=4\cdot\tfrac{4{,}575}{2{,}965}=6{,}2$: sette.
+@ **The equations.** $m>4\cdot\tfrac{\ln97}{\ln19.4}=4\cdot\tfrac{4.575}{2.965}=6.2$: seven.
+---
+**I segreti.** $97^4\approx8{,}9\cdot10^7$: pochi secondi. Con $n=40$ sarebbero $10^{79}$.
+@ **The secrets.** $97^4\approx8.9\cdot10^7$: a few seconds. With $n=40$ they would be $10^{79}$.
+:::
+::: esercizio Somme e prodotti di errori ¦ Sums and products of errors [medio]
+Ogni errore vale $-1$, $0$ o $1$ con probabilità $\tfrac14,\tfrac12,\tfrac14$. Quanto vale tipicamente la somma di cento errori? E il prodotto di un errore per un numero a caso modulo $3329$? Quale operazione può fare chi cifra?
+@ Every error is $-1$, $0$ or $1$ with probability $\tfrac14,\tfrac12,\tfrac14$. What is the typical size of the sum of a hundred errors? And of the product of an error by a random number modulo $3329$? Which operation can whoever encrypts perform?
+>>> soluzione
+**La somma.** La varianza di ciascuno è $\tfrac12$, quella della somma $50$: circa $7$, in un senso o nell'altro.
+@ **The sum.** The variance of each is $\tfrac12$, that of the sum $50$: about $7$, in one direction or the other.
+---
+**Il prodotto.** Uniforme su tutto il quadrante, appena l'errore è diverso da zero.
+@ **The product.** Uniform over the whole dial, as soon as the error is different from zero.
+---
+**La regola.** Sommare equazioni è innocuo, moltiplicarle per numeri grandi è rovinoso. Il cifrario userà soltanto somme; chi attacca è costretto ai prodotti.
+@ **The rule.** Adding equations is harmless, multiplying them by large numbers is ruinous. The cipher will use only sums; whoever attacks is forced into products.
+:::
+::: esercizio Segreto sostituito dagli errori ¦ Secret replaced by the errors [medio]
+Siano $A_0$ e $\vect b_0$ le prime $n$ equazioni, con $A_0$ invertibile. Mostra che le altre si possono riscrivere con $\vect e_0$ come incognita al posto di $\vect s$. Che vantaggio dà?
+@ Let $A_0$ and $\vect b_0$ be the first $n$ equations, with $A_0$ invertible. Show that the others can be rewritten with $\vect e_0$ as the unknown instead of $\vect s$. What advantage does it give?
+>>> soluzione
+**La sostituzione.** $\vect s=A_0^{-1}(\vect b_0-\vect e_0)$. Un'altra equazione $b=\vect a\cdot\vect s+e$ diventa $b-\vect a A_0^{-1}\vect b_0=-\vect aA_0^{-1}\vect e_0+e$.
+@ **The substitution.** $\vect s=A_0^{-1}(\vect b_0-\vect e_0)$. Another equation $b=\vect a\cdot\vect s+e$ becomes $b-\vect a A_0^{-1}\vect b_0=-\vect aA_0^{-1}\vect e_0+e$.
+---
+**La forma.** È di nuovo un'equazione con errori: coefficienti $-\vect aA_0^{-1}$, ancora casuali, e segreto $\vect e_0$.
+@ **The form.** It is again an equation with errors: coefficients $-\vect aA_0^{-1}$, still random, and secret $\vect e_0$.
+---
+**Il vantaggio.** Il nuovo segreto è **piccolo**. Scegliere segreti piccoli fin dall'inizio lascia il problema duro quanto prima, e permette chiavi più corte: i cifrari reali fanno così.
+@ **The advantage.** The new secret is **small**. Choosing small secrets from the start leaves the problem as hard as before, and allows shorter keys: real ciphers do so.
+:::
+::: esercizio Dalla decisione alla ricerca ¦ From decision to search [avanzato]
+Un oracolo distingue le coppie con errori dalle coppie casuali, con $q$ primo e non troppo grande. Usalo per trovare la prima componente $s_1$ del segreto.
+@ An oracle tells pairs with errors from random pairs, with $q$ prime and not too large. Use it to find the first component $s_1$ of the secret.
+>>> soluzione
+**Il tentativo.** Si suppone $s_1=k$. A ogni coppia $(\vect a,b)$ si aggiunge un numero a caso $r$: la prima componente di $\vect a$ diventa $a_1+r$, e $b$ diventa $b+r\,k$.
+@ **The attempt.** Suppose $s_1=k$. To every pair $(\vect a,b)$ a random number $r$ is added: the first component of $\vect a$ becomes $a_1+r$, and $b$ becomes $b+r\,k$.
+---
+**Se $k$ è giusto.** $b+rk=(\vect a+r\vect u_1)\cdot\vect s+e$: le coppie nuove hanno la stessa forma, e l'oracolo le riconosce.
+@ **If $k$ is right.** $b+rk=(\vect a+r\vect u_1)\cdot\vect s+e$: the new pairs have the same form, and the oracle recognises them.
+---
+**Se $k$ è sbagliato.** Resta un termine $r(k-s_1)$, uniforme perché $k-s_1$ è invertibile: le coppie sono casuali, e l'oracolo lo dice. Bastano al più $q$ tentativi per componente. Distinguere è difficile quanto trovare. $\square$
+@ **If $k$ is wrong.** A term $r(k-s_1)$ is left, uniform because $k-s_1$ is invertible: the pairs are random, and the oracle says so. At most $q$ attempts per component are enough. Distinguishing is as hard as finding. $\square$
+:::
+
+# domande
+::: domanda Origine della difficoltà ¦ Origin of the hardness
+Perché il metodo di Gauss fallisce con errori di un'unità?
+@ Why does Gauss's method fail with errors of one unit?
+( ) I calcolatori arrotondano i numeri interi. | I calcoli modulo $q$ sono esatti.
+@ Computers round integers. | Computations modulo $q$ are exact.
+(x) Eliminare un'incognita moltiplica l'errore per numeri grandi, e modulo $q$ diventa uniforme. | Un solo passo cancella quasi ogni notizia.
+@ Eliminating an unknown multiplies the error by large numbers, and modulo $q$ it becomes uniform. | A single step erases almost all news.
+( ) Le equazioni con errori sono incompatibili fra loro. | Un segreto compatibile c'è sempre, quello vero.
+@ Equations with errors are mutually incompatible. | A compatible secret always exists, the true one.
+:::
+::: domanda Informazione e calcolo ¦ Information and computation
+Ottocento equazioni determinano un solo segreto di $512$ componenti. Che cosa si conclude?
+@ Eight hundred equations determine a single secret of $512$ components. What is concluded?
+( ) Le equazioni sono troppe, e il cifrario è insicuro. | Il costo degli attacchi noti resta enorme.
+@ There are too many equations, and the cipher is insecure. | The cost of the known attacks stays enormous.
+( ) Il segreto è quindi pubblico. | Nessuno sa trovarlo in tempo utile.
+@ The secret is therefore public. | Nobody knows how to find it in useful time.
+(x) L'informazione c'è tutta, e la protezione sta nel costo del calcolo. | È la differenza rispetto al cifrario a uso unico.
+@ The information is all there, and the protection lies in the cost of the computation. | It is the difference from the one-time pad.
+:::
+::: domanda Senso della riduzione di Regev ¦ Sense of Regev's reduction
+Che cosa garantisce il teorema sul caso peggiore?
+@ What does the theorem on the worst case guarantee?
+( ) Serve una macchina quantistica per cifrare. | Compare soltanto nella dimostrazione.
+@ A quantum machine is needed to encrypt. | It appears only in the proof.
+(x) Scegliere esemplari a sorte dà problemi difficili quanto i reticoli peggiori. | Mancano chiavi deboli dovute alla cattiva sorte.
+@ Choosing specimens by lot gives problems as hard as the worst lattices. | There are no weak keys due to bad luck.
+( ) Nessun algoritmo risolverà mai i reticoli. | Il teorema collega due problemi, senza dire quanto siano difficili.
+@ No algorithm will ever solve lattices. | The theorem connects two problems, without saying how hard they are.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'apprendimento con errori chiede di trovare $\vect s$ da $\vect b=A\vect s+\vect e\pmod q$, con $\vect e$ piccolo e ignoto.
+@ Learning with errors asks to find $\vect s$ from $\vect b=A\vect s+\vect e\pmod q$, with $\vect e$ small and unknown.
+- Poche equazioni più delle incognite determinano il segreto; nessuno sa calcolarlo in grande.
+@ A few equations more than the unknowns determine the secret; nobody knows how to compute it on a large scale.
+- Eliminare incognite moltiplica gli errori e li rende uniformi; sommare equazioni li lascia piccoli.
+@ Eliminating unknowns multiplies the errors and makes them uniform; adding equations leaves them small.
+- È un problema del punto più vicino in un reticolo dato da una base cattiva.
+@ It is a closest-point problem in a lattice given by a bad basis.
+- Esemplari a sorte sono difficili quanto i reticoli peggiori.
+@ Random specimens are as hard as the worst lattices.
+:::
+**Prima di questa lezione**: [Reticoli e basi](unit:crittografia-su-reticoli-1); [Aritmetica delle classi di resto](unit:aritmetica-modulare-1).
+@ **Before this lesson**: [Lattices and bases](unit:crittografia-su-reticoli-1); [Arithmetic of residue classes](unit:aritmetica-modulare-1).
+**Dopo questa lezione**: [Cifrario di Regev](unit:crittografia-su-reticoli-3).
+@ **After this lesson**: [Regev's cipher](unit:crittografia-su-reticoli-3).
+**Per approfondire**: O. Regev, «On lattices, learning with errors, random linear codes, and cryptography», *Journal of the ACM*, 2009; O. Regev, «The learning with errors problem», *IEEE Conference on Computational Complexity*, 2010; C. Peikert, «A decade of lattice cryptography», *Foundations and Trends in Theoretical Computer Science*, 2016.
+@ **Further reading**: O. Regev, “On lattices, learning with errors, random linear codes, and cryptography”, *Journal of the ACM*, 2009; O. Regev, “The learning with errors problem”, *IEEE Conference on Computational Complexity*, 2010; C. Peikert, “A decade of lattice cryptography”, *Foundations and Trends in Theoretical Computer Science*, 2016.

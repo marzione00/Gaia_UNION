@@ -1,0 +1,23 @@
+{
+ "Categorie di sicurezza e profondità dei circuiti": "Security categories and circuit depth",
+ "porte in fila, al massimo": "gates in a row, at most",
+ "durata di una porta": "duration of a gate",
+ "quanto lavora ogni macchina": "how long each machine works",
+ "{0} anni": "{0} years",
+ "macchine quantistiche per AES-128": "quantum machines for AES-128",
+ "porte in tutto per AES-128": "gates in all for AES-128",
+ "un attacco ordinario ad AES-128": "an ordinary attack on AES-128",
+ "tacca sinistra": null,
+ "porte per riuscire, in potenze di due": "gates to succeed, in powers of two",
+ "categoria {0}": "category {0}",
+ "tacca sinistra nome-uno": null,
+ "tacca sinistra nome-due": null,
+ "quantistico, con Grover": "quantum, with Grover",
+ "tacca destra": null,
+ "grigio: ML-KEM, ordinario": "grey: ML-KEM, ordinary",
+ "Con macchine che lavorano così poco in fila, la ricerca quantistica costa quanto quella ordinaria.": "With machines that work so little in a row, quantum search costs as much as the ordinary one.",
+ "Sulla carta la macchina quantistica vince. Dovrebbe però lavorare senza sosta per più di mille anni.": "On paper the quantum machine wins. But it would have to work without pause for more than a thousand years.",
+ "La macchina quantistica fa meno porte: ognuna costa però molto più di una porta ordinaria.": "The quantum machine performs fewer gates: each costs far more than an ordinary gate, though.",
+ "una": "one",
+ "ordinario": "ordinary"
+}

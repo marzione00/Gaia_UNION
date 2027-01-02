@@ -291,6 +291,6 @@ Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
 
 **Prima di questa lezione**: [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2); [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
 
-**Dopo questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4).
+**Dopo questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4); [Fedeltà e distillazione](unit:teletrasporto-e-codifica-superdensa-3), per misurare quanto vale una coppia rovinata.
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 8.2 e 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, «Optimal manipulations with qubits: universal-NOT gate», 1999.

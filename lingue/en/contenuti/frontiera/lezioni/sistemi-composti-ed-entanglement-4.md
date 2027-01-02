@@ -266,6 +266,6 @@ What does the experiment with three qubits add to the game with two?
 
 **Before this lesson**: [Correlations at a distance and Bell's inequality](unit:sistemi-composti-ed-entanglement-3); [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 
-**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
+**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [The null hypothesis and the p-value](unit:test-di-ipotesi-1); [Weak pulses, losses and decoy states](unit:distribuzione-di-chiavi-bb84-4), where the violation of the inequality guarantees a key.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 6; N. D. Mermin, “Quantum mysteries revisited”, 1990; J. F. Clauser and others, “Proposed Experiment to Test Local Hidden-Variable Theories”, 1969; B. Hensen and others, “Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres”, 2015.

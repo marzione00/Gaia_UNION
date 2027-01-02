@@ -9,5 +9,6 @@
  "!base": "width",
  "!altezza": "height",
  "!finito": "done",
- "Algoritmo di Euclide: costruzione geometrica": "Euclid’s algorithm: geometric construction"
+ "Algoritmo di Euclide: costruzione geometrica": "Euclid’s algorithm: geometric construction",
+ "MCD": "gcd"
 }

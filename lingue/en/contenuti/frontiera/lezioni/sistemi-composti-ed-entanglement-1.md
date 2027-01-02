@@ -213,7 +213,7 @@ Which circuit takes $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ to $\ket{00}$? What does
 ---
 **The others.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 ---
-**The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of teleportation and of superdense coding.
+**The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of [teleportation](unit:teletrasporto-e-codifica-superdensa-2) and of [superdense coding](unit:teletrasporto-e-codifica-superdensa-1).
 :::
 
 ::: esercizio Sending two bits with one qubit [medio]
@@ -271,6 +271,6 @@ On the sheet is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. What can Ada predict with c
 
 **Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
+**After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2); [Superdense coding](unit:teletrasporto-e-codifica-superdensa-1), the first use of the four Bell states.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; A. Einstein, B. Podolsky, N. Rosen, “Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?”, 1935; E. Schrödinger, “Discussion of Probability Relations between Separated Systems”, 1935.

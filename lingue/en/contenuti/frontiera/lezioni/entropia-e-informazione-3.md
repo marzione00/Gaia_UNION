@@ -265,6 +265,6 @@ Why is it of little use to compress an already compressed archive again?
 
 **Before this lesson**: [Entropy, divergence, information](unit:entropia-e-informazione-2).
 
-**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
+**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4); [Reconciliation and privacy amplification](unit:distribuzione-di-chiavi-bb84-3), where entropy counts the digits to erase.
 
 **Further reading**: T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapters 3 and 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 4 to 6.

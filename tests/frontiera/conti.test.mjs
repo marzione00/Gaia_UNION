@@ -38,6 +38,7 @@ import { DI_QUANTISTICA } from './aiuti-quantistica.mjs';
 import { DI_CIRCUITI } from './aiuti-circuiti.mjs';
 import { DI_ALGORITMI_QUANTISTICI } from './aiuti-algoritmi-quantistici.mjs';
 import { DI_APPLICAZIONI } from './aiuti-applicazioni.mjs';
+import { DI_COMUNICAZIONE } from './aiuti-comunicazione.mjs';
 import { DI_RUMORE } from './aiuti-rumore.mjs';
 import { DI_STATISTICA } from './aiuti-statistica.mjs';
 import { DI_TEORICA } from './aiuti-teorica.mjs';
@@ -164,7 +165,8 @@ test('ogni laboratorio di una lezione si apre con la sua configurazione', () => 
                         ...DI_CIRCUITI,
                         ...DI_ALGORITMI_QUANTISTICI,
                         ...DI_RUMORE,
-                        ...DI_APPLICAZIONI
+                        ...DI_APPLICAZIONI,
+                        ...DI_COMUNICAZIONE
                     ].includes(id),
                     `${f}: laboratorio ${id}`
                 );

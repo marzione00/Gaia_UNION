@@ -1,0 +1,319 @@
+unit: distribuzione-di-chiavi-bb84-2
+titolo: Intercettazione e tasso di errore ¦ Interception and error rate
+sottotitolo: Chi misura i fotoni lascia errori, e contandoli si stabilisce quanto può avere saputo ¦ Whoever measures the photons leaves errors, and counting them establishes how much they may have learnt
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Errori nella chiave vagliata ¦ Errors in the sifted key
+Ada e Bruno hanno seguito il [protocollo BB84](unit:distribuzione-di-chiavi-bb84-1) e confrontano in pubblico cento cifre della chiave vagliata. Undici sono diverse. Su una linea ideale sarebbero tutte uguali. È stata la fibra, che ruota un poco la polarizzazione, oppure qualcuno che ascolta? E quanto sa, nel caso peggiore?
+@ Ada and Bruno have followed the [BB84 protocol](unit:distribuzione-di-chiavi-bb84-1) and compare in public a hundred digits of the sifted key. Eleven are different. On an ideal line they would all be equal. Was it the fibre, which rotates the polarisation a little, or someone listening? And how much do they know, in the worst case?
+:::
+Alla prima domanda è impossibile rispondere, e poco importa. La forza del metodo sta nella seconda: gli errori pongono un **tetto** a ciò che un intruso ha potuto sapere, chiunque sia e qualunque apparecchio possieda.
+@ The first question cannot be answered, and it does not matter. The strength of the method lies in the second: the errors set a **ceiling** on what an intruder may have learnt, whoever they are and whatever device they own.
+
+# idea
+::: idea Un prato di neve fresca ¦ A field of fresh snow
+Un tesoro sta al centro di un prato coperto di neve. Chi ci arriva lascia orme, e più si carica più affonda. Al mattino il padrone guarda la neve. Ci sono segni di lepri, rami caduti, solchi del vento. Invece di indagare sull'origine di ciascuno, li attribuisce **tutti** al ladro, calcola quanto avrebbe potuto portare via chi avesse lasciato tutte quelle tracce, e si comporta come se fosse sparito.
+@ A treasure stands in the middle of a field covered with snow. Whoever reaches it leaves footprints, and the more they carry the deeper they sink. In the morning the owner looks at the snow. There are tracks of hares, fallen branches, furrows of the wind. Instead of investigating the origin of each, he attributes them **all** to the thief, computes how much someone who had left all those marks could have carried away, and behaves as if it were gone.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sulla neve ogni orma si vede. Gli errori di una chiave si scoprono soltanto nelle posizioni confrontate, e su quelle si fa una [stima](unit:intervalli-di-confidenza-1).
+@ On snow every footprint is visible. The errors of a key are discovered only in the compared positions, and from those one makes an [estimate](unit:intervalli-di-confidenza-1).
+- Un ladro leggerissimo lascerebbe orme quasi invisibili. Per i fotoni il legame fra sapere e disturbare è una legge: a tracce nulle corrisponde conoscenza nulla.
+@ A very light thief would leave almost invisible footprints. For photons the tie between knowing and disturbing is a law: to no traces corresponds no knowledge.
+
+# esperimento
+Eva ferma i fotoni, li misura con un filtro a un certo angolo, e spedisce a Bruno ciò che ha letto. Con il filtro a $0°$ interroga la base $+$, a $45°$ la base $\times$. Le curve azzurra e gialla dicono quanti errori lascia nelle due basi, quella verde quante volte indovina la cifra di Ada.
+@ Eve stops the photons, measures them with a filter at a certain angle, and sends Bruno what she has read. With the filter at $0°$ she questions the basis $+$, at $45°$ the basis $\times$. The blue and yellow curves tell how many errors she leaves in the two bases, the green one how often she guesses Ada's digit.
+::: previsione Angolo più discreto ¦ The most discreet angle
+Eva misura tutti i fotoni. A quale angolo del filtro lascia meno errori, in media fra le due basi?
+@ Eve measures all the photons. At which angle of the filter does she leave fewest errors, on average between the two bases?
+( ) A $0°$ o a $45°$: almeno una base resta intatta.
+@ At $0°$ or at $45°$: at least one basis stays intact.
+( ) A $22{,}5°$, a metà strada.
+@ At $22.5°$, halfway.
+(x) È indifferente: sempre un quarto.
+@ It makes no difference: always a quarter.
+( ) A $0°$ e $45°$ alternati, perché gli errori si compensano.
+@ At $0°$ and $45°$ alternately, because the errors compensate.
+>>> esito
+Sempre un quarto. Gli errori sono $\tfrac12\sin^22t$ in una base e $\tfrac12\cos^22t$ nell'altra, e la loro media è $\tfrac14$ per qualunque angolo $t$. Cambia ciò che Eva ricava, e a metà strada indovina più spesso: l'$85\%$ delle volte contro il $75\%$.
+@ Always a quarter. The errors are $\tfrac12\sin^22t$ in one basis and $\tfrac12\cos^22t$ in the other, and their mean is $\tfrac14$ for any angle $t$. What changes is what Eve obtains, and halfway she guesses more often: $85\%$ of the time against $75\%$.
+:::
+::: laboratorio chiavi
+{"vista":"intruso","confronti":20,"scelte":[{"nome":"⟦una delle due basi¦one of the two bases⟧","angolo":0,"quota":1},{"nome":"⟦a metà strada¦halfway⟧","angolo":22.5,"quota":1},{"nome":"⟦un fotone su dieci¦one photon in ten⟧","angolo":0,"quota":0.1}]}
+---
+Muovi l'angolo e segui il tratteggio. Poi abbassa la quota dei fotoni fermati al $10\%$: quante cifre bisogna confrontare perché la barra in basso superi il $99\%$? E quanti bit ha ricavato Eva per ogni cifra?
+@ Move the angle and follow the dashed line. Then lower the share of stopped photons to $10\%$: how many digits must be compared for the bar at the bottom to exceed $99\%$? And how many bits has Eve obtained per digit?
+:::
+Con un fotone su dieci servono circa $180$ confronti, ed Eva conosce un ventesimo di bit per cifra. Chi si accontenta di poco viene scoperto tardi, e possiede poco.
+@ With one photon in ten about $180$ comparisons are needed, and Eve knows a twentieth of a bit per digit. Whoever is content with little is discovered late, and owns little.
+
+# formalismo
+::: definizione Tasso di errore quantistico ¦ Quantum bit error rate
+Il **tasso di errore** $Q$ è la probabilità che Ada e Bruno abbiano cifre diverse in una posizione in cui le basi coincidono. Si stima confrontandone in pubblico un campione scelto a sorte, che poi si butta.
+@ The **error rate** $Q$ is the probability that Ada and Bruno have different digits in a position where the bases coincide. It is estimated by comparing in public a sample chosen by lot, which is then thrown away.
+:::
+L'attacco più semplice si chiama **intercetta e rispedisci**. Eva sceglie una delle due basi a sorte, misura, e prepara un fotone nuovo nello stato che ha letto.
+@ The simplest attack is called **intercept and resend**. Eve chooses one of the two bases by lot, measures, and prepares a new photon in the state she has read.
+::: lettura Origine di un errore ¦ Origin of an error
+{{fig:unquartodierrori}}
+---
+$$Q=\parte{e}{\tfrac12}\cdot\parte{q}{\tfrac12}=\tfrac14$$
+[e] $\tfrac12$ : Eva sceglie la base sbagliata, e il fotone che rispedisce è obliquo
+@ Eve chooses the wrong basis, and the photon she sends on is oblique
+[q] $\tfrac12$ : Bruno, con la base di Ada, lo legge a sorte
+@ Bruno, with Ada's basis, reads it by chance
+:::
+::: legge Errore prodotto da un intercettatore ¦ Error produced by an interceptor
+Se Eva misura una quota $f$ dei fotoni, con un filtro a un angolo qualunque, e rispedisce ciò che ha letto, la media degli errori nelle due basi è
+@ If Eve measures a share $f$ of the photons, with a filter at any angle, and sends on what she has read, the mean of the errors in the two bases is
+= $$Q=\frac f4.$$
+Confrontando $k$ cifre, sfugge con probabilità $(1-Q)^k$.
+@ When $k$ digits are compared, she escapes with probability $(1-Q)^k$.
+:::
+Se misura tutto, venti confronti la lasciano passare tre volte su mille, settantadue una volta su un miliardo.
+@ If she measures everything, twenty comparisons let her through three times in a thousand, seventy-two once in a billion.
+**Che cosa ottiene in cambio.** Dopo la telefonata Eva conosce le basi. Conta allora quanti bit di informazione possiede, in media, su ogni cifra tenuta.
+@ **What she gets in return.** After the phone call Eve knows the bases. So let us count how many bits of information she holds, on average, about each kept digit.
+= | ⟦Strategia¦Strategy⟧ | ⟦Errori¦Errors⟧ | ⟦Indovina¦Guesses⟧ | ⟦Bit per cifra¦Bits per digit⟧ |
+= |---|---|---|---|
+= | ⟦una delle due basi¦one of the two bases⟧ | $25\%$ | $75\%$ | $⟦0{,}50¦0.50⟧$ |
+= | ⟦filtro a metà strada¦filter halfway⟧ | $25\%$ | $85\%$ | $⟦0{,}40¦0.40⟧$ |
+= | ⟦attacco ottimo, fotone per fotone¦optimal attack, photon by photon⟧ | $25\%$ | $93\%$ | $⟦0{,}65¦0.65⟧$ |
+= | ⟦attacco ottimo, leggero¦optimal attack, light⟧ | $5\%$ | $72\%$ | $⟦0{,}14¦0.14⟧$ |
+L'attacco ottimo lega a ogni fotone un qubit di Eva con una porta debole, e lo misura dopo la telefonata. È la migliore strategia che tratti i fotoni uno alla volta, e fu trovata nel $1997$.
+@ The optimal attack ties one of Eve's qubits to every photon with a weak gate, and measures it after the phone call. It is the best strategy that treats photons one at a time, and was found in $1997$.
+::: legge Informazione e disturbo ¦ Information and disturbance
+Un'interazione che lascia intatti tutti e quattro gli stati di BB84 non dà alcuna informazione. In generale, se il tasso di errore è $Q$ in entrambe le basi, l'informazione di un intruso su ogni cifra è al più
+@ An interaction that leaves all four BB84 states intact gives no information. In general, if the error rate is $Q$ in both bases, an intruder's information about each digit is at most
+= $$h(Q)=-Q\log_2Q-(1-Q)\log_2(1-Q),$$
+l'[entropia](unit:entropia-e-informazione-1) di una moneta che cade su un lato con probabilità $Q$.
+@ the [entropy](unit:entropia-e-informazione-1) of a coin that falls on one side with probability $Q$.
+:::
+Questo tetto vale per **qualunque** attacco che la fisica ammetta: anche se Eva conserva i suoi qubit in una memoria perfetta e li misura tutti insieme, mesi dopo. È la base del calcolo della [prossima lezione](unit:distribuzione-di-chiavi-bb84-3). Con $Q=1\%$ il tetto è $0{,}081$ bit per cifra, con $Q=5\%$ è $0{,}286$.
+@ This ceiling holds for **any** attack that physics allows: even if Eve keeps her qubits in a perfect memory and measures them all together, months later. It is the basis of the computation of the [next lesson](unit:distribuzione-di-chiavi-bb84-3). With $Q=1\%$ the ceiling is $0.081$ bits per digit, with $Q=5\%$ it is $0.286$.
+::: metodo Controllo della linea ¦ Check of the line
+1. Si scelgono a sorte $k$ posizioni della chiave vagliata, dopo che tutti i fotoni sono arrivati.
+@ 1. Choose by lot $k$ positions of the sifted key, after all the photons have arrived.
+2. Si confrontano le cifre in pubblico e si contano gli errori, separatamente nelle due basi.
+@ 2. Compare the digits in public and count the errors, separately in the two bases.
+3. Si calcola un limite superiore prudente per $Q$: la quota osservata più alcune volte $\sqrt{\tfrac{Q(1-Q)}k}$.
+@ 3. Compute a prudent upper limit for $Q$: the observed share plus a few times $\sqrt{\tfrac{Q(1-Q)}k}$.
+4. Tutti gli errori si attribuiscono a Eva. Se il limite supera l'$11\%$, la chiave si butta.
+@ 4. All the errors are attributed to Eve. If the limit exceeds $11\%$, the key is thrown away.
+:::
+::: approfondimento La fibra migliore ¦ The better fibre
+Perché attribuire a Eva anche gli errori della fibra? Perché Eva potrebbe averla sostituita. Immaginiamo una linea che sbaglia da sola il $3\%$ delle cifre, e lo ha sempre fatto. Di notte qualcuno la cambia con una perfetta, e usa quel $3\%$ per ascoltare. Ada e Bruno vedono gli stessi errori di ieri. La sola difesa è una regola che ignori la storia della linea: conta ciò che si osserva, e si suppone il peggio compatibile con l'osservazione.
+@ Why attribute to Eve even the errors of the fibre? Because Eve might have replaced it. Imagine a line that gets $3\%$ of the digits wrong by itself, and always has. At night someone swaps it for a perfect one, and uses that $3\%$ to listen. Ada and Bruno see the same errors as yesterday. The only defence is a rule that ignores the history of the line: what is observed is what counts, and one supposes the worst compatible with the observation.
+:::
+
+# dimostrazione
+**La media è un quarto.** Ada spedisce un fotone polarizzato a $0°$, Eva ha il filtro ad angolo $t$. Con probabilità $p=\cos^2t$ il fotone passa, e quello rispedito è polarizzato ad angolo $t$: Bruno legge giusto con probabilità $p$. Con probabilità $1-p$ è assorbito, e quello rispedito è perpendicolare al filtro: Bruno legge giusto con probabilità $1-p$. L'errore è
+@ **The mean is a quarter.** Ada sends a photon polarised at $0°$, Eve has the filter at angle $t$. With probability $p=\cos^2t$ the photon passes, and the one sent on is polarised at angle $t$: Bruno reads right with probability $p$. With probability $1-p$ it is absorbed, and the one sent on is perpendicular to the filter: Bruno reads right with probability $1-p$. The error is
+= $$1-p^2-(1-p)^2=2p(1-p)=\tfrac12\sin^22t.$$
+Per l'altra cifra il conto è identico. Nella base $\times$ l'angolo fra fotone e filtro è $45°-t$, e l'errore diventa $\tfrac12\cos^22t$. La media è $\tfrac14(\sin^22t+\cos^22t)=\tfrac14$. $\square$
+@ For the other digit the computation is identical. In the basis $\times$ the angle between photon and filter is $45°-t$, and the error becomes $\tfrac12\cos^22t$. The mean is $\tfrac14(\sin^22t+\cos^22t)=\tfrac14$. $\square$
+**Nessun disturbo, nessuna informazione.** Eva affianca al fotone un suo apparecchio nello stato $\ket E$ e applica una trasformazione unitaria qualunque. Supponiamo che lasci intatti $\ket0$ e $\ket+$:
+@ **No disturbance, no information.** Eve places beside the photon a device of hers in the state $\ket E$ and applies any unitary transformation. Suppose it leaves $\ket0$ and $\ket+$ intact:
+= $$U\ket0\ket E=\ket0\ket{E_0},\qquad U\ket+\ket E=\ket+\ket{E_+}.$$
+Una trasformazione unitaria conserva i prodotti scalari: $\braket{0}{+}=\braket{0}{+}\braket{E_0}{E_+}$. Poiché $\braket{0}{+}\ne0$, deve essere $\braket{E_0}{E_+}=1$, cioè $\ket{E_0}=\ket{E_+}$. Lo stesso argomento, ripetuto per le altre coppie di stati non ortogonali, porta l'apparecchio nello stesso stato in tutti e quattro i casi: guardandolo Eva non impara nulla. $\square$
+@ A unitary transformation preserves inner products: $\braket{0}{+}=\braket{0}{+}\braket{E_0}{E_+}$. Since $\braket{0}{+}\ne0$, we must have $\braket{E_0}{E_+}=1$, that is $\ket{E_0}=\ket{E_+}$. The same argument, repeated for the other pairs of non-orthogonal states, leaves the device in the same state in all four cases: by looking at it Eve learns nothing. $\square$
+È lo stesso ragionamento del [teorema di non clonazione](unit:misura-e-regola-di-born-4), spinto un passo più in là: oltre a copiare, è vietato anche sbirciare.
+@ It is the same reasoning as the [no-cloning theorem](unit:misura-e-regola-di-born-4), pushed one step further: besides copying, peeking is forbidden too.
+
+# esempi
+::: esempio Lettura di undici errori su cento ¦ Reading of eleven errors in a hundred
+Torna alla domanda iniziale. Quale quota di fotoni spiegherebbe l'osservazione, se fosse tutta colpa di Eva? Quanto è precisa la stima?
+@ Go back to the initial question. Which share of photons would explain the observation, if it were all Eve's fault? How precise is the estimate?
+**La quota.** $f=4\cdot0{,}11=0{,}44$.
+@ **The share.** $f=4\cdot0.11=0.44$.
+**La precisione.** La deviazione standard è $\sqrt{\tfrac{0{,}11\cdot0{,}89}{100}}=0{,}031$: il tasso vero sta ragionevolmente fra il $5\%$ e il $17\%$. Una parte di quell'intervallo sta oltre la soglia dell'$11\%$, e la chiave si butta.
+@ **The precision.** The standard deviation is $\sqrt{\tfrac{0.11\cdot0.89}{100}}=0.031$: the true rate reasonably lies between $5\%$ and $17\%$. Part of that interval lies beyond the threshold of $11\%$, and the key is thrown away.
+:::
+::: esempio Intercettatore prudente ¦ Cautious interceptor
+Eva ferma un fotone su cinque. Quale tasso di errore produce? Con quale probabilità sfugge a cento confronti? Quanti bit conosce su mille cifre tenute?
+@ Eve stops one photon in five. Which error rate does she produce? With which probability does she escape a hundred comparisons? How many bits does she know out of a thousand kept digits?
+**Il tasso.** $Q=\tfrac{0{,}2}4=5\%$.
+@ **The rate.** $Q=\tfrac{0.2}4=5\%$.
+**La fuga.** $0{,}95^{100}=0{,}6\%$.
+@ **The escape.** $0.95^{100}=0.6\%$.
+**I bit.** Mezzo bit sui fotoni fermati: $1000\cdot0{,}2\cdot0{,}5=100$.
+@ **The bits.** Half a bit on the stopped photons: $1000\cdot0.2\cdot0.5=100$.
+:::
+::: esempio Dimensione del controllo ¦ Size of the check
+Quante cifre bisogna confrontare perché un'Eva che misura tutto sfugga meno di una volta su un milione?
+@ How many digits must be compared for an Eve who measures everything to escape less than once in a million?
+**Il conto.** $0{,}75^k<10^{-6}$ dà $k>\tfrac{6}{\log_{10}\frac43}=48{,}02$: quarantanove cifre.
+@ **The computation.** $0.75^k<10^{-6}$ gives $k>\tfrac{6}{\log_{10}\frac43}=48.02$: forty-nine digits.
+:::
+```python Tre strategie di ascolto ¦ Three listening strategies
+import random
+from math import cos, pi
+
+def ⟦legge_uno¦reads_one⟧(⟦fotone¦photon⟧, ⟦filtro¦filter_⟧, rng):
+    """⟦1 se il fotone, polarizzato in gradi, risulta perpendicolare al filtro.¦1 if the photon, polarised in degrees, turns out perpendicular to the filter.⟧"""
+    return int(rng.random() > cos((⟦fotone¦photon⟧ - ⟦filtro¦filter_⟧) * pi / 180) ** 2)
+
+def ⟦scambio¦exchange⟧(⟦scegli¦choose⟧, f, n=200_000, ⟦seme¦seed⟧=7):
+    rng = random.Random(⟦seme¦seed⟧)
+    ⟦tenute¦kept⟧, ⟦errori¦errors⟧, ⟦indovinate¦guessed⟧ = [0, 0], [0, 0], 0
+    for _ in range(n):
+        ⟦cifra¦digit⟧, base = rng.getrandbits(1), rng.getrandbits(1)
+        ⟦fotone¦photon⟧ = 45 * base + 90 * ⟦cifra¦digit⟧
+        if rng.random() < f:
+            ⟦filtro¦filter_⟧ = ⟦scegli¦choose⟧(rng)
+            e = ⟦legge_uno¦reads_one⟧(⟦fotone¦photon⟧, ⟦filtro¦filter_⟧, rng)
+            ⟦fotone¦photon⟧ = ⟦filtro¦filter_⟧ + 90 * e
+        else:
+            e = rng.getrandbits(1)                      # ⟦Eva tira a indovinare¦Eve just guesses⟧
+        if rng.getrandbits(1) == base:                  # ⟦Bruno ha scelto la stessa base¦Bruno chose the same basis⟧
+            ⟦tenute¦kept⟧[base] += 1
+            ⟦errori¦errors⟧[base] += ⟦legge_uno¦reads_one⟧(⟦fotone¦photon⟧, 45 * base, rng) != ⟦cifra¦digit⟧
+            ⟦indovinate¦guessed⟧ += e == ⟦cifra¦digit⟧
+    return *(100 * ⟦errori¦errors⟧[b] / ⟦tenute¦kept⟧[b] for b in (0, 1)), 100 * ⟦indovinate¦guessed⟧ / sum(⟦tenute¦kept⟧)
+
+print("                      ⟦errori +   errori x   Eva indovina¦errors +   errors x   Eve guesses⟧")
+for ⟦nome¦name⟧, ⟦scegli¦choose⟧, f in (
+    ("⟦base a sorte¦random basis⟧", lambda r: r.choice((0, 45)), 1),
+    ("⟦filtro a metà¦halfway filter⟧", lambda r: 22.5, 1),
+    ("⟦sempre base +¦always basis +⟧", lambda r: 0, 1),
+    ("⟦uno su cinque¦one in five⟧", lambda r: r.choice((0, 45)), 0.2),
+):
+    a, b, c = ⟦scambio¦exchange⟧(⟦scegli¦choose⟧, f)
+    print(f"{⟦nome¦name⟧:18} {a:10.1f}% {b:9.1f}% {c:13.1f}%")
+>>> uscita
+⟦                      errori +   errori x   Eva indovina¦                      errors +   errors x   Eve guesses⟧
+⟦base a sorte             25.0%      25.4%          74.7%¦random basis             25.0%      25.4%          74.7%⟧
+⟦filtro a metà            24.8%      25.1%          85.4%¦halfway filter           24.8%      25.1%          85.4%⟧
+⟦sempre base +             0.0%      50.0%          75.0%¦always basis +            0.0%      50.0%          75.0%⟧
+⟦uno su cinque             5.0%       5.2%          54.8%¦one in five               5.0%       5.2%          54.8%⟧
+```
+Chi usa sempre la stessa base lascia intatta quella e distrugge l'altra. Per questo il controllo si fa separatamente nelle due.
+@ Whoever always uses the same basis leaves that one intact and destroys the other. This is why the check is made separately in the two.
+
+# errori
+::: errore Ricerca del colpevole ¦ Search for the culprit
+«Gli errori sono pochi e vengono dalla fibra, quindi la chiave è sicura.» Nessuna osservazione può provare l'innocenza della fibra. Anche un $2\%$ di errori chiede di accorciare la chiave.
+@ "The errors are few and come from the fibre, so the key is secure." No observation can prove the innocence of the fibre. Even $2\%$ of errors requires shortening the key.
+:::
+::: errore Zero errori su venti confronti ¦ Zero errors in twenty comparisons
+Un campione pulito esclude l'Eva che misura tutto. Una che ferma un fotone su venti lascia $Q=1{,}25\%$, e passa venti confronti quasi otto volte su dieci. La quantità di confronti decide quali intrusi si possono escludere.
+@ A clean sample excludes the Eve who measures everything. One who stops one photon in twenty leaves $Q=1.25\%$, and passes twenty comparisons almost eight times in ten. The number of comparisons decides which intruders can be excluded.
+:::
+::: errore Impedire l'ascolto ¦ Preventing the listening
+Il protocollo lascia che chiunque ascolti, e permette di accorgersene. Un intruso testardo può bloccare la linea per sempre, tagliando la fibra: la riservatezza regge, la comunicazione si ferma.
+@ The protocol lets anyone listen, and makes it possible to notice. A stubborn intruder can block the line for ever, by cutting the fibre: confidentiality holds, communication stops.
+:::
+
+# esercizi
+::: esercizio Quota e probabilità di scoperta ¦ Share and probability of discovery [base]
+Eva ferma il $40\%$ dei fotoni. Quale tasso di errore produce? Con quale probabilità cinquanta confronti la scoprono?
+@ Eve stops $40\%$ of the photons. Which error rate does she produce? With which probability do fifty comparisons uncover her?
+>>> soluzione
+**Il tasso.** $Q=0{,}10$.
+@ **The rate.** $Q=0.10$.
+---
+**La scoperta.** $1-0{,}9^{50}=99{,}5\%$.
+@ **The discovery.** $1-0.9^{50}=99.5\%$.
+:::
+::: esercizio Nove errori su trecento ¦ Nine errors in three hundred [base]
+Nel controllo si contano $9$ errori su $300$ cifre. Stima $Q$ e la sua incertezza. Se fosse tutta opera di un'Eva che usa le due basi a sorte, quanti fotoni avrebbe fermato, e quanti bit per cifra avrebbe?
+@ In the check $9$ errors are counted over $300$ digits. Estimate $Q$ and its uncertainty. If it were all the work of an Eve using the two bases by lot, how many photons would she have stopped, and how many bits per digit would she have?
+>>> soluzione
+**La stima.** $Q=3\%$, con deviazione standard $\sqrt{\tfrac{0{,}03\cdot0{,}97}{300}}=1\%$.
+@ **The estimate.** $Q=3\%$, with standard deviation $\sqrt{\tfrac{0.03\cdot0.97}{300}}=1\%$.
+---
+**Eva.** $f=12\%$, e $0{,}06$ bit per cifra. Il tetto $h(0{,}03)=0{,}194$ è tre volte più alto: la regola prudente guarda a quello.
+@ **Eve.** $f=12\%$, and $0.06$ bits per digit. The ceiling $h(0.03)=0.194$ is three times higher: the prudent rule looks at that.
+:::
+::: esercizio Sostituzione dei fotoni ¦ Substitution of the photons [medio]
+Eva trattiene tutti i fotoni in una memoria perfetta e spedisce a Bruno fotoni preparati a sorte. Dopo la telefonata misura i suoi nella base giusta. Quanto sa? Quale tasso di errore lascia?
+@ Eve keeps all the photons in a perfect memory and sends Bruno photons prepared at random. After the phone call she measures hers in the right basis. How much does she know? Which error rate does she leave?
+>>> soluzione
+**La conoscenza.** Tutto: ogni cifra di Ada, con certezza.
+@ **The knowledge.** Everything: every digit of Ada's, with certainty.
+---
+**Gli errori.** Le letture di Bruno sono monete: $Q=50\%$. In realtà Bruno non ha nessuna chiave in comune con Ada, e dieci confronti bastano ad accorgersene.
+@ **The errors.** Bruno's readings are coins: $Q=50\%$. In fact Bruno has no key in common with Ada, and ten comparisons are enough to notice.
+:::
+::: esercizio Filtro a metà strada ¦ Filter halfway [medio]
+Con il filtro a $22{,}5°$ Eva indovina l'$85{,}4\%$ delle cifre, contro il $75\%$ di chi sceglie una base. Eppure ricava meno informazione, $0{,}40$ bit contro $0{,}50$. Verifica i due numeri e spiega la differenza.
+@ With the filter at $22.5°$ Eve guesses $85.4\%$ of the digits, against $75\%$ for whoever chooses a basis. Yet she obtains less information, $0.40$ bits against $0.50$. Check the two numbers and explain the difference.
+>>> soluzione
+**A metà strada.** Ogni lettura è giusta con probabilità $0{,}854$: l'informazione è $1-h(0{,}146)=1-0{,}601=0{,}399$.
+@ **Halfway.** Every reading is right with probability $0.854$: the information is $1-h(0.146)=1-0.601=0.399$.
+---
+**Con una base.** Metà delle volte la lettura è certa, un bit, e metà è rumore, zero bit: in media $0{,}5$.
+@ **With one basis.** Half of the time the reading is certain, one bit, and half it is noise, zero bits: on average $0.5$.
+---
+**La differenza.** Dopo la telefonata il secondo intruso **sa quali** letture valgono. Il primo ha soltanto cifre probabili, tutte ugualmente dubbie. Sapere dove si è certi è informazione anch'esso.
+@ **The difference.** After the phone call the second intruder **knows which** readings count. The first has only probable digits, all equally doubtful. Knowing where one is certain is information too.
+:::
+::: esercizio Porta CNOT al posto del filtro ¦ CNOT gate instead of the filter [avanzato]
+Eva applica una CNOT con il fotone come controllo e un suo qubit, in $\ket0$, come bersaglio. Conserva il qubit e lo legge dopo la telefonata. Calcola gli errori nelle due basi e l'informazione. Ha guadagnato qualcosa rispetto a una misura nella base $+$?
+@ Eve applies a CNOT with the photon as control and one of her qubits, in $\ket0$, as target. She keeps the qubit and reads it after the phone call. Compute the errors in the two bases and the information. Has she gained anything compared with a measurement in the basis $+$?
+>>> soluzione
+**La base $+$.** $\ket0\ket0\to\ket0\ket0$ e $\ket1\ket0\to\ket1\ket1$: nessun errore, e una copia perfetta della cifra.
+@ **The basis $+$.** $\ket0\ket0\to\ket0\ket0$ and $\ket1\ket0\to\ket1\ket1$: no error, and a perfect copy of the digit.
+---
+**La base $\times$.** $\ket+\ket0\to\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: il fotone da solo è in $\tfrac12I$, e Bruno sbaglia una volta su due. Il qubit di Eva, per $\ket+$ e per $\ket-$, è in $\tfrac12I$: nessuna informazione.
+@ **The basis $\times$.** $\ket+\ket0\to\tfrac{\ket{00}+\ket{11}}{\sqrt2}$: the photon alone is in $\tfrac12I$, and Bruno errs one time in two. Eve's qubit, for $\ket+$ and for $\ket-$, is in $\tfrac12I$: no information.
+---
+**Il confronto.** In media errori $25\%$ e $0{,}5$ bit: identico alla misura nella base $+$. Legare un qubit e guardarlo più tardi equivale a misurare subito. Per fare meglio servono porte **deboli**, che leghino poco. $\square$
+@ **The comparison.** On average errors $25\%$ and $0.5$ bits: identical to the measurement in the basis $+$. Tying a qubit and looking at it later is equivalent to measuring at once. To do better one needs **weak** gates, which tie a little. $\square$
+:::
+
+# domande
+::: domanda Origine degli errori ¦ Origin of the errors
+Una linea installata da anni mostra da sempre il $3\%$ di errori. Come va trattata oggi la stessa quota?
+@ A line installed years ago has always shown $3\%$ of errors. How must the same share be treated today?
+(x) Come opera di Eva, per intero. | Potrebbe avere sostituito la fibra con una migliore.
+@ As Eve's work, entirely. | She might have replaced the fibre with a better one.
+( ) Come rumore noto, da sottrarre. | La storia della linea si può imitare.
+@ As known noise, to be subtracted. | The history of the line can be imitated.
+( ) Come prova che nessuno ascolta. | Nessun tasso di errore lo prova, tranne zero.
+@ As proof that nobody is listening. | No error rate proves it, except zero.
+:::
+::: domanda Dimezzare i fotoni fermati ¦ Halving the stopped photons
+Eva passa dal fermare tutti i fotoni a fermarne la metà. Che cosa cambia?
+@ Eve goes from stopping all the photons to stopping half. What changes?
+(x) Si dimezzano sia gli errori sia i bit che ricava. | Le due grandezze sono legate.
+@ Both the errors and the bits she obtains are halved. | The two quantities are tied together.
+( ) Diventa invisibile. | Lascia il $12{,}5\%$ di errori, ben visibili.
+@ She becomes invisible. | She leaves $12.5\%$ of errors, clearly visible.
+( ) Gli errori restano al $25\%$. | I fotoni lasciati passare non ne portano.
+@ The errors stay at $25\%$. | The photons let through carry none.
+:::
+::: domanda Misura rimandata ¦ Postponed measurement
+Eva possiede una memoria quantistica e misura i suoi qubit un anno dopo lo scambio. Il tetto $h(Q)$ vale ancora?
+@ Eve owns a quantum memory and measures her qubits a year after the exchange. Does the ceiling $h(Q)$ still hold?
+(x) Sì: riguarda qualunque operazione permessa dalla fisica, in qualunque momento. | È la differenza rispetto a un problema di calcolo difficile.
+@ Yes: it concerns any operation allowed by physics, at any moment. | It is the difference from a hard computational problem.
+( ) No, fra un anno avrà apparecchi migliori. | Il tetto dipende dagli errori già osservati, qualunque apparecchio usi poi.
+@ No, in a year she will have better devices. | The ceiling depends on the errors already observed, whatever device she uses later.
+( ) Sì, purché non conosca le basi. | Le basi sono pubbliche dal giorno dello scambio.
+@ Yes, provided she does not know the bases. | The bases have been public since the day of the exchange.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Chi misura e rispedisce una quota $f$ dei fotoni lascia in media $\tfrac f4$ di errori, a qualunque angolo.
+@ Whoever measures and sends on a share $f$ of the photons leaves on average $\tfrac f4$ of errors, at any angle.
+- $k$ confronti la scoprono con probabilità $1-(1-Q)^k$.
+@ $k$ comparisons uncover her with probability $1-(1-Q)^k$.
+- Conoscere senza disturbare è vietato dalla stessa legge che vieta di copiare.
+@ Knowing without disturbing is forbidden by the same law that forbids copying.
+- Con tasso di errore $Q$ un intruso sa al più $h(Q)$ bit per cifra, con qualunque attacco.
+@ With error rate $Q$ an intruder knows at most $h(Q)$ bits per digit, with any attack.
+- Tutti gli errori si attribuiscono a Eva, compresi quelli della fibra.
+@ All the errors are attributed to Eve, including those of the fibre.
+:::
+**Prima di questa lezione**: [Protocollo BB84](unit:distribuzione-di-chiavi-bb84-1); [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3); [Sorpresa ed entropia](unit:entropia-e-informazione-1).
+@ **Before this lesson**: [The BB84 protocol](unit:distribuzione-di-chiavi-bb84-1); [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3); [Surprise and entropy](unit:entropia-e-informazione-1).
+**Dopo questa lezione**: [Riconciliazione e amplificazione della riservatezza](unit:distribuzione-di-chiavi-bb84-3).
+@ **After this lesson**: [Reconciliation and privacy amplification](unit:distribuzione-di-chiavi-bb84-3).
+**Per approfondire**: C. A. Fuchs, N. Gisin, R. B. Griffiths, C.-S. Niu, A. Peres, «Optimal eavesdropping in quantum cryptography. I», *Physical Review A*, 1997; N. Gisin, G. Ribordy, W. Tittel, H. Zbinden, «Quantum cryptography», *Reviews of Modern Physics*, 2002.
+@ **Further reading**: C. A. Fuchs, N. Gisin, R. B. Griffiths, C.-S. Niu, A. Peres, “Optimal eavesdropping in quantum cryptography. I”, *Physical Review A*, 1997; N. Gisin, G. Ribordy, W. Tittel, H. Zbinden, “Quantum cryptography”, *Reviews of Modern Physics*, 2002.

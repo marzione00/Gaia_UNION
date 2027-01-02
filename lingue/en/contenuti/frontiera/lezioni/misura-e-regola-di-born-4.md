@@ -69,7 +69,7 @@ The prohibition concerns **unknown** states. It pays to separate three situation
 
 - **A state whose recipe is known** can be prepared as many times as desired. The thousand runs of a circuit are a thousand preparations.
 - **Ordinary bits** can be copied, because $\ket0$ and $\ket1$ are perpendicular. The photocopier of everyday life is safe.
-- **An unknown state can be moved**, from one qubit to another, provided the original is destroyed. Teleportation will do it.
+- **An unknown state can be moved**, from one qubit to another, provided the original is destroyed. [Teleportation](unit:teletrasporto-e-codifica-superdensa-2) will do it.
 
 **Counting the trials.** Without copies, a probability can be known only by repeating preparation and measurement.
 
@@ -264,6 +264,6 @@ To estimate a probability you used $10\,000$ trials. How many are needed to halv
 
 **Before this lesson**: [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3); [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
 
-**After this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1).
+**After this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1); [Teleportation of a state](unit:teletrasporto-e-codifica-superdensa-2), where the state moves without copies; [The BB84 protocol](unit:distribuzione-di-chiavi-bb84-1), which makes a protection of it.
 
 **Further reading**: W. K. Wootters, W. H. Zurek, “A single quantum cannot be cloned”, 1982; S. Wiesner, “Conjugate coding”, 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, chapters 1 and 6.

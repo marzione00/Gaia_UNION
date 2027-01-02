@@ -86,7 +86,7 @@ If data must stay secret for $s$ years, changing the systems takes $m$ years, an
 :::
 
 ::: approfondimento The new locks
-Secret-key ciphers hold, because against them only [the search](unit:algoritmo-di-grover-4) is left. Public-key ones must be replaced with problems in which nobody has found a hidden period, such as certain lattices of points in many dimensions. In August 2024 NIST published the first three standards, one for exchanging keys and two for signing. In October 2026 it set the calendar: RSA and elliptic curves discouraged after 2030, forbidden in its standards after 2035. The new systems run on today's computers, without any quantum machine.
+Secret-key ciphers hold, because against them only [the search](unit:algoritmo-di-grover-4) is left. Public-key ones must be replaced with problems in which nobody has found a hidden period, such as certain [lattices of points](unit:crittografia-su-reticoli-1) in many dimensions. In August 2024 NIST published the first three standards, one for exchanging keys and two for signing. On 30 December 2026 it brought the calendar forward: the most common elliptic curves forbidden in its standards after 2027, RSA discouraged after 2028, every vulnerable system to be abandoned by 2032. A [later lesson](unit:standard-e-migrazione-post-quantum-1) explains how these reckonings are made. The new systems run on today's computers, without any quantum machine.
 :::
 
 ## The proofs {#dimostrazione}
@@ -264,6 +264,6 @@ A $256$-bit elliptic-curve key and a $3072$-bit RSA key are considered equivalen
 
 **Before this lesson**: [Continued fractions and period extraction](unit:algoritmo-di-shor-3); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [The class BQP](unit:spazio-casualita-e-bqp-4), for the place of factoring in the map of the classes; [Surface codes](unit:correzione-degli-errori-4), for the machine that corrects its own faults.
+**After this lesson**: [The class BQP](unit:spazio-casualita-e-bqp-4), for the place of factoring in the map of the classes; [Surface codes](unit:correzione-degli-errori-4), for the machine that corrects its own faults; [Lattices and bases](unit:crittografia-su-reticoli-1), for the locks that take the place of RSA.
 
 **Further reading**: C. Gidney, M. Ekerå, “How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits”, 2021; C. Gidney, “How to factor 2048 bit RSA integers with less than a million noisy qubits”, 2025; R. Babbush and others, “Securing elliptic curve cryptocurrencies against quantum vulnerabilities”, 2026; J. A. Smolin, G. Smith, A. Vargo, “Oversimplifying quantum factoring”, 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

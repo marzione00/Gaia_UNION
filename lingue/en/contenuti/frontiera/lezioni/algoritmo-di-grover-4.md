@@ -265,6 +265,6 @@ In which situation does Grover's search have the best chance of being useful?
 
 **Before this lesson**: [Construction of the oracle](unit:algoritmo-di-grover-3); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
+**After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre; [Security levels and cost of the attacks](unit:standard-e-migrazione-post-quantum-2), for the cost of an attack with a deadline.
 
 **Further reading**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, “Strengths and weaknesses of quantum computing”, 1997; C. Zalka, “Grover's quantum searching algorithm is optimal”, 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, “Quantum amplitude amplification and estimation”, 2002; R. Babbush and others, “Focus beyond quadratic speedups for error-corrected quantum advantage”, 2021.

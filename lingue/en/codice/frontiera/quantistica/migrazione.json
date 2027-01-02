@@ -1,0 +1,17 @@
+{
+ "AES-128": null,
+ "SHA3-256": null,
+ "AES-192": null,
+ "SHA3-384": null,
+ "AES-256": null,
+ "SLH-DSA-128s": null,
+ "SLH-DSA-128f": null,
+ "SLH-DSA-192s": null,
+ "SLH-DSA-192f": null,
+ "SLH-DSA-256s": null,
+ "SLH-DSA-256f": null,
+ "ECDSA P-256": null,
+ "RSA-2048": null,
+ "ML-DSA-44": null,
+ "ML-DSA-65": null
+}

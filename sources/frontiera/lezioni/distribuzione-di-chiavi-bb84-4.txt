@@ -1,0 +1,312 @@
+unit: distribuzione-di-chiavi-bb84-4
+titolo: Impulsi deboli, perdite e stati esca ¦ Weak pulses, losses and decoy states
+sottotitolo: La distribuzione di chiavi con i laser e le fibre che esistono, e i limiti che ne seguono ¦ Key distribution with the lasers and fibres that exist, and the limits that follow
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Impulsi con un fotone di troppo ¦ Pulses with one photon too many
+Il [protocollo BB84](unit:distribuzione-di-chiavi-bb84-1) chiede un fotone alla volta. Le sorgenti commerciali usano un laser attenuato fino a mezzo fotone per impulso, in media. In media, appunto: molti impulsi sono vuoti, alcuni portano un fotone, qualcuno ne porta due, **uguali**. Eva può tenersene uno e lasciare passare l'altro. Aspetta la telefonata, misura il suo nella base giusta, senza lasciare un solo errore. La sicurezza dimostrata nelle lezioni precedenti è svanita?
+@ The [BB84 protocol](unit:distribuzione-di-chiavi-bb84-1) requires one photon at a time. Commercial sources use a laser attenuated down to half a photon per pulse, on average. On average, precisely: many pulses are empty, some carry one photon, a few carry two, **equal**. Eve can keep one and let the other pass. She waits for the phone call, measures hers in the right basis, without leaving a single error. Has the security proved in the previous lessons vanished?
+:::
+Fra il $2000$ e il $2003$ si pensò che il danno fosse quasi irreparabile: le distanze sicure si riducevano a poche decine di chilometri. Il rimedio arrivò nel giro di due anni, e costò una riga di programma.
+@ Between $2000$ and $2003$ the damage was thought almost beyond repair: the safe distances shrank to a few tens of kilometres. The remedy came within two years, and cost one line of program.
+
+# idea
+::: idea Il corriere dei gioielli ¦ The jewel courier
+Un gioielliere spedisce pacchi sigillati. Molti contengono una gemma, qualcuno ne contiene due. Il corriere pesa i pacchi, ruba una gemma da quelli doppi, butta via i semplici e dà la colpa alle strade. Il gioielliere vede arrivare una quota plausibile di pacchi, tutti con una gemma dentro.
+@ A jeweller sends sealed parcels. Many contain one gem, some contain two. The courier weighs the parcels, steals a gem from the double ones, throws away the single ones and blames the roads. The jeweller sees a plausible share of parcels arrive, all with a gem inside.
+:::
+Allora il gioielliere mescola alle spedizioni normali alcune spedizioni **esca**, in cui i pacchi doppi sono rarissimi. Il corriere distingue un pacco doppio da uno semplice, e ignora da quale spedizione provenga. Se la colpa fosse delle strade, normali ed esche si perderebbero nella stessa misura. Se ruba, le esche arrivano molto meno.
+@ So the jeweller mixes with the normal shipments some **decoy** shipments, in which double parcels are very rare. The courier tells a double parcel from a single one, and does not know which shipment it comes from. If the roads were to blame, normal parcels and decoys would be lost in the same measure. If he steals, the decoys arrive much less often.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il gioielliere sa quante gemme mette in ogni pacco. Ada regola soltanto l'intensità media del laser, e il numero di fotoni di ciascun impulso le resta ignoto.
+@ The jeweller knows how many gems go into each parcel. Ada adjusts only the mean intensity of the laser, and the number of photons of each pulse stays unknown to her.
+- Una gemma rubata si può fotografare. Un fotone trattenuto va conservato intatto fino alla telefonata, in una memoria quantistica: una difficoltà per Eva, che la prudenza suppone risolta.
+@ A stolen gem can be photographed. A photon kept back must be stored intact until the phone call, in a quantum memory: a difficulty for Eve, which prudence supposes solved.
+
+# esperimento
+Il laboratorio calcola la resa di una linea realistica: fibra da $0{,}2$ decibel per chilometro, rivelatori che colgono un fotone su cinque e ogni tanto scattano al buio. La curva azzurra usa gli stati esca, la gialla no. La grigia è il massimo consentito a qualunque collegamento diretto.
+@ The laboratory computes the yield of a realistic line: fibre at $0.2$ decibels per kilometre, detectors that catch one photon in five and now and then click in the dark. The blue curve uses decoy states, the yellow one does not. The grey one is the maximum allowed to any direct link.
+::: previsione Impulsi doppi ¦ Double pulses
+Un laser attenuato emette in media mezzo fotone per impulso. Fra gli impulsi **non vuoti**, quanti contengono più di un fotone?
+@ An attenuated laser emits on average half a photon per pulse. Among the **non-empty** pulses, how many contain more than one photon?
+( ) Nessuno: la media è minore di uno.
+@ None: the mean is less than one.
+( ) Circa uno su cinquanta.
+@ About one in fifty.
+(x) Circa uno su quattro.
+@ About one in four.
+( ) Circa la metà.
+@ About half.
+>>> esito
+Il $23\%$. I fotoni di un laser escono indipendenti, e il loro numero segue la [legge di Poisson](unit:variabili-discrete-2): vuoti il $61\%$ degli impulsi, con un fotone il $30\%$, con due o più il $9\%$.
+@ $23\%$. The photons of a laser come out independently, and their number follows the [Poisson law](unit:variabili-discrete-2): $61\%$ of the pulses are empty, $30\%$ have one photon, $9\%$ have two or more.
+:::
+::: laboratorio chiavi
+{"vista":"fibra","km":50,"scelte":[{"nome":"⟦a diodo, a temperatura ambiente¦diode, at room temperature⟧","buio":0.000001},{"nome":"⟦superconduttori¦superconducting⟧","buio":0.0000000001}]}
+---
+A $50$ chilometri leggi di quante volte gli stati esca migliorano la resa. Poi allontanati: a quale distanza la curva gialla muore, e a quale l'azzurra? Cambia i rivelatori: quale delle due curve ci guadagna di più? Quanto tempo serve per una chiave di $256$ cifre a $300$ chilometri?
+@ At $50$ kilometres read by how many times decoy states improve the yield. Then move away: at which distance does the yellow curve die, and at which the blue one? Change the detectors: which of the two curves gains more? How long does a key of $256$ digits take at $300$ kilometres?
+:::
+Con rivelatori comuni la gialla si ferma vicino a $88$ chilometri, l'azzurra a $207$. I rivelatori superconduttori, quasi muti al buio, portano la seconda oltre i $400$.
+@ With common detectors the yellow one stops near $88$ kilometres, the blue one at $207$. Superconducting detectors, almost silent in the dark, take the second beyond $400$.
+
+# formalismo
+::: definizione Impulso debole ¦ Weak pulse
+Un impulso laser attenuato di **intensità** $\mu$ contiene $n$ fotoni con probabilità
+@ An attenuated laser pulse of **intensity** $\mu$ contains $n$ photons with probability
+= $$P_n=e^{-\mu}\frac{\mu^n}{n!}.$$
+La **resa** $Y_n$ è la probabilità che Bruno riveli qualcosa quando l'impulso contiene $n$ fotoni.
+@ The **yield** $Y_n$ is the probability that Bruno detects something when the pulse contains $n$ photons.
+:::
+Su una linea onesta con trasmissione $\eta$, comprensiva dei rivelatori, $Y_n=1-(1-\eta)^n$. Se in mezzo c'è Eva le $Y_n$ le decide lei, perché sa contare i fotoni senza toccarne la polarizzazione.
+@ On an honest line with transmission $\eta$, detectors included, $Y_n=1-(1-\eta)^n$. If Eve is in the middle the $Y_n$ are decided by her, because she can count the photons without touching their polarisation.
+::: legge Attacco per separazione dei fotoni ¦ Photon-number-splitting attack
+Da ogni impulso con due o più fotoni Eva trattiene una copia, e dopo la telefonata ne legge la cifra senza errori. Ogni posizione nata da un impulso multiplo è interamente nota a Eva.
+@ From every pulse with two or more photons Eve keeps one copy, and after the phone call reads its digit without errors. Every position born from a multiple pulse is entirely known to Eve.
+:::
+Soltanto gli impulsi da un fotone producono segreto. Ada e Bruno devono sapere **quanti** dei segnali rivelati vengono da loro. Senza altre informazioni suppongono il peggio: tutti gli impulsi multipli sono arrivati, e le perdite hanno colpito solo i singoli. Per restare al sicuro devono abbassare $\mu$ fin quasi a $\eta$, e la resa cala come $\eta^2$.
+@ Only the single-photon pulses produce secrecy. Ada and Bruno must know **how many** of the detected signals come from them. Without other information they suppose the worst: all the multiple pulses have arrived, and the losses have hit only the single ones. To stay safe they must lower $\mu$ almost down to $\eta$, and the yield falls like $\eta^2$.
+::: metodo Stati esca ¦ Decoy states
+1. Per ogni impulso Ada sceglie a sorte l'intensità: segnale $\mu$, esca più debole $\nu$, oppure nessuna luce.
+@ 1. For every pulse Ada chooses the intensity by lot: signal $\mu$, weaker decoy $\nu$, or no light.
+2. A trasmissione finita annuncia quali impulsi erano esche.
+@ 2. When the transmission is over she announces which pulses were decoys.
+3. Bruno dice quale quota $Q_\mu$, $Q_\nu$, $Y_0$ ha rivelato in ciascun gruppo.
+@ 3. Bruno tells which share $Q_\mu$, $Q_\nu$, $Y_0$ he detected in each group.
+4. Dalle tre quote si ricava un limite inferiore a $Y_1$, la resa dei fotoni soli.
+@ 4. From the three shares one obtains a lower limit for $Y_1$, the yield of single photons.
+:::
+Eva vede un impulso con due fotoni e ignora se appartenga al segnale o a un'esca: deve trattarli allo stesso modo. Le $Y_n$ sono dunque comuni ai gruppi, e cambiano soltanto i pesi $P_n$.
+@ Eve sees a pulse with two photons and does not know whether it belongs to the signal or to a decoy: she must treat them in the same way. So the $Y_n$ are common to the groups, and only the weights $P_n$ change.
+::: legge Resa dei fotoni soli ¦ Yield of single photons
+Con intensità $\mu>\nu$ e resa a vuoto $Y_0$ trascurabile,
+@ With intensities $\mu>\nu$ and negligible empty yield $Y_0$,
+= $$Y_1\ge\frac{\mu}{\mu\nu-\nu^2}\Bigl(Q_\nu e^\nu-Q_\mu e^\mu\,\frac{\nu^2}{\mu^2}\Bigr).$$
+La resa in cifre segrete per impulso è
+@ The yield in secret digits per pulse is
+= $$r=\tfrac12\Bigl\{P_1Y_1\bigl[1-h(e_1)\bigr]-f\,Q_\mu\,h(E_\mu)\Bigr\},$$
+con $E_\mu$ il tasso di errore osservato, $e_1$ quello dei fotoni soli, $f$ il costo della [correzione](unit:distribuzione-di-chiavi-bb84-3) rispetto al minimo.
+@ with $E_\mu$ the observed error rate, $e_1$ that of the single photons, $f$ the cost of the [correction](unit:distribuzione-di-chiavi-bb84-3) relative to the minimum.
+:::
+Ora $\mu$ può restare vicina a $0{,}5$ a ogni distanza, e la resa cala come $\eta$ invece che come $\eta^2$.
+@ Now $\mu$ can stay near $0.5$ at every distance, and the yield falls like $\eta$ instead of like $\eta^2$.
+::: lettura Tre rese a confronto ¦ Three yields compared
+{{fig:treresidistanza}}
+---
+$$\parte{s}{r\sim\eta^2},\qquad\parte{e}{r\sim\eta},\qquad\parte{m}{r\le-\log_2(1-\eta)\approx1{,}44\,\eta}$$
+[s] ⟦senza esche¦without decoys⟧ : il sospetto costa quanto la luce perduta, al quadrato
+@ suspicion costs as much as the lost light, squared
+[e] ⟦con le esche¦with decoys⟧ : stessa pendenza del limite, finché i rivelatori restano silenziosi
+@ same slope as the limit, as long as the detectors stay silent
+[m] ⟦limite¦limit⟧ : il massimo di un collegamento diretto, qualunque protocollo si usi
+@ the maximum of a direct link, whatever protocol is used
+:::
+::: legge Limite di un collegamento senza ripetitori ¦ Limit of a link without repeaters
+Su una linea con trasmissione $\eta$, nessun protocollo fra due soli estremi supera $-\log_2(1-\eta)$ cifre segrete per impulso.
+@ On a line with transmission $\eta$, no protocol between two ends alone exceeds $-\log_2(1-\eta)$ secret digits per pulse.
+:::
+Lo dimostrarono nel $2017$ Stefano Pirandola e colleghi. A cinquecento chilometri, con un miliardo di impulsi al secondo, il tetto è una cifra ogni sette secondi.
+@ Stefano Pirandola and colleagues proved it in $2017$. At five hundred kilometres, with a billion pulses per second, the ceiling is one digit every seven seconds.
+**Oltre il limite.** Serve qualcosa a metà strada. I [ripetitori](unit:teletrasporto-e-codifica-superdensa-4) lo faranno, un giorno. Dal $2018$ esiste uno schema più semplice, a **campi gemelli**: Ada e Bruno spediscono entrambi luce verso una stazione centrale, che la fa interferire e annuncia l'esito senza conoscere le cifre. Ogni fotone percorre metà della strada, e la resa cala come $\sqrt\eta$. Così si sono superati gli $800$ chilometri di fibra nel $2022$ e i $1000$ nel $2023$, con rivelatori quasi a zero assoluto e rese di laboratorio.
+@ **Beyond the limit.** Something halfway is needed. [Repeaters](unit:teletrasporto-e-codifica-superdensa-4) will do it, one day. Since $2018$ there has been a simpler scheme, with **twin fields**: Ada and Bruno both send light to a central station, which makes it interfere and announces the outcome without knowing the digits. Every photon travels half of the way, and the yield falls like $\sqrt\eta$. In this way $800$ kilometres of fibre were exceeded in $2022$ and $1000$ in $2023$, with detectors almost at absolute zero and laboratory yields.
+::: approfondimento Apparecchi da credere sulla parola ¦ Devices to be taken at their word
+Una dimostrazione riguarda un modello. Nel $2010$ il gruppo di Vadim Makarov abbagliò con una luce intensa i rivelatori di due sistemi in commercio, e li fece scattare a comando: la chiave passava intera nelle sue mani, senza errori. La falla fu chiusa, e ne restò una domanda: come fidarsi di una scatola? Esiste una risposta estrema, in cui la sicurezza si legge dalla violazione della [disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4) e gli apparecchi possono essere stati costruiti da Eva. All'inizio del $2026$ un gruppo cinese l'ha realizzata con singoli atomi legati da fibre, fino a cento chilometri in condizioni ideali di conteggio. Per l'uso quotidiano, le agenzie di sicurezza francese, tedesca, olandese e svedese raccomandavano nel $2024$ di dare la precedenza alla [crittografia post-quantum](unit:crittografia-su-reticoli-1), che gira sulle reti esistenti: la distribuzione quantistica richiede linee dedicate, stazioni intermedie fidate, e un modo di autenticare la telefonata.
+@ A proof concerns a model. In $2010$ Vadim Makarov's group dazzled with bright light the detectors of two systems on the market, and made them click on command: the whole key passed into their hands, without errors. The flaw was closed, and a question remained: how can one trust a box? There is an extreme answer, in which security is read from the violation of the [CHSH inequality](unit:sistemi-composti-ed-entanglement-4) and the devices may have been built by Eve. At the beginning of $2026$ a Chinese group realised it with single atoms linked by fibres, up to a hundred kilometres in ideal counting conditions. For everyday use, the French, German, Dutch and Swedish security agencies recommended in $2024$ giving precedence to [post-quantum cryptography](unit:crittografia-su-reticoli-1), which runs on existing networks: quantum distribution requires dedicated lines, trusted intermediate stations, and a way of authenticating the phone call.
+:::
+
+# dimostrazione
+**Il limite inferiore a $Y_1$.** Le quote rivelate sono $Q_\mu e^\mu=\sum_nY_n\tfrac{\mu^n}{n!}$, e la stessa con $\nu$. Trascuriamo $Y_0$. Moltiplichiamo la prima per $\tfrac{\nu^2}{\mu^2}$ e sottraiamola dalla seconda:
+@ **The lower limit for $Y_1$.** The detected shares are $Q_\mu e^\mu=\sum_nY_n\tfrac{\mu^n}{n!}$, and the same with $\nu$. Neglect $Y_0$. Multiply the first by $\tfrac{\nu^2}{\mu^2}$ and subtract it from the second:
+= $$Q_\nu e^\nu-\tfrac{\nu^2}{\mu^2}Q_\mu e^\mu=Y_1\Bigl(\nu-\tfrac{\nu^2}\mu\Bigr)+\sum_{n\ge2}\frac{Y_n}{n!}\Bigl(\nu^n-\nu^2\mu^{n-2}\Bigr).$$
+Per $n=2$ la parentesi è zero, per $n>2$ è negativa perché $\nu<\mu$. Quindi il primo termine a destra è maggiore o uguale a tutto il lato sinistro, e dividendo per $\nu-\tfrac{\nu^2}\mu=\tfrac{\mu\nu-\nu^2}\mu$ si ha la formula. $\square$
+@ For $n=2$ the bracket is zero, for $n>2$ it is negative because $\nu<\mu$. So the first term on the right is greater than or equal to the whole left side, and dividing by $\nu-\tfrac{\nu^2}\mu=\tfrac{\mu\nu-\nu^2}\mu$ one gets the formula. $\square$
+**Perché senza esche la resa va come $\eta^2$.** Bruno rivela una quota $Q_\mu\approx\eta\mu$. Gli impulsi multipli emessi sono circa $\tfrac{\mu^2}2$, e nel caso peggiore sono tutti fra i rivelati. Di sicuro vengono da un fotone solo $\eta\mu-\tfrac{\mu^2}2$. Il massimo si ha per $\mu=\eta$ e vale $\tfrac{\eta^2}2$. $\square$
+@ **Why without decoys the yield goes like $\eta^2$.** Bruno detects a share $Q_\mu\approx\eta\mu$. The multiple pulses emitted are about $\tfrac{\mu^2}2$, and in the worst case they are all among the detected ones. What surely comes from a single photon is $\eta\mu-\tfrac{\mu^2}2$. The maximum is reached for $\mu=\eta$ and is $\tfrac{\eta^2}2$. $\square$
+
+# esempi
+::: esempio Esche su una linea onesta ¦ Decoys on an honest line
+Cinquanta chilometri e rivelatori al $20\%$: $\eta=0{,}1\cdot0{,}2=0{,}02$. Con $\mu=0{,}5$ e $\nu=0{,}1$, quali quote rivela Bruno? Quale limite si ricava per $Y_1$?
+@ Fifty kilometres and detectors at $20\%$: $\eta=0.1\cdot0.2=0.02$. With $\mu=0.5$ and $\nu=0.1$, which shares does Bruno detect? Which limit is obtained for $Y_1$?
+**Le quote.** $Q_\mu=1-e^{-0{,}01}=0{,}00995$ e $Q_\nu=1-e^{-0{,}002}=0{,}00200$.
+@ **The shares.** $Q_\mu=1-e^{-0.01}=0.00995$ and $Q_\nu=1-e^{-0.002}=0.00200$.
+**Il limite.** $12{,}5\,(0{,}002208-0{,}000656)=0{,}0194$. Il valore vero è $0{,}0200$: il limite ne perde il $3\%$.
+@ **The limit.** $12.5\,(0.002208-0.000656)=0.0194$. The true value is $0.0200$: the limit loses $3\%$ of it.
+:::
+::: esempio Esche su una linea con Eva ¦ Decoys on a line with Eve
+Eva blocca tutti gli impulsi con un fotone e lascia passare gli altri, nella misura che mantiene $Q_\mu=0{,}00995$. Che cosa succede alle esche?
+@ Eve blocks all the single-photon pulses and lets the others pass, in the measure that keeps $Q_\mu=0.00995$. What happens to the decoys?
+**La resa dei multipli.** Con $\mu=0{,}5$ sono $0{,}0902$: ne lascia passare $\tfrac{0{,}00995}{0{,}0902}=11\%$.
+@ **The yield of the multiples.** With $\mu=0.5$ they are $0.0902$: she lets $\tfrac{0.00995}{0.0902}=11\%$ of them pass.
+**Le esche.** Con $\nu=0{,}1$ gli impulsi multipli sono $0{,}00468$, e ne arrivano $0{,}00052$ invece di $0{,}00200$: quasi quattro volte meno. Il limite per $Y_1$ diventa negativo, cioè nessun segreto.
+@ **The decoys.** With $\nu=0.1$ the multiple pulses are $0.00468$, and $0.00052$ of them arrive instead of $0.00200$: almost four times fewer. The limit for $Y_1$ becomes negative, that is no secret.
+:::
+::: esempio Cifre al secondo a cento chilometri ¦ Digits per second at a hundred kilometres
+Con le esche la resa a cento chilometri è $2{,}5\cdot10^{-4}$ cifre per impulso. Quanto dura la produzione di un megabyte di chiave, con un miliardo di impulsi al secondo?
+@ With decoys the yield at a hundred kilometres is $2.5\cdot10^{-4}$ digits per pulse. How long does the production of a megabyte of key take, with a billion pulses per second?
+**Il ritmo.** $2{,}5\cdot10^5$ cifre al secondo.
+@ **The rate.** $2.5\cdot10^5$ digits per second.
+**La durata.** $\tfrac{8\cdot10^6}{2{,}5\cdot10^5}=32$ secondi. Un disco da un terabyte ne chiederebbe un anno.
+@ **The duration.** $\tfrac{8\cdot10^6}{2.5\cdot10^5}=32$ seconds. A terabyte disk would take a year.
+:::
+```python Le esche smascherano il corriere ¦ The decoys unmask the courier
+from math import exp, factorial
+
+def ⟦quota¦share⟧(mu, Y):
+    """⟦Quota di impulsi rivelati, se quelli con n fotoni sono rivelati con probabilità Y(n).¦Share of detected pulses, if those with n photons are detected with probability Y(n).⟧"""
+    return sum(exp(-mu) * mu**n / factorial(n) * Y(n) for n in range(30))
+
+def ⟦limite_y1¦limit_y1⟧(mu, nu, Qm, Qn):
+    return mu / (mu * nu - nu**2) * (Qn * exp(nu) - Qm * exp(mu) * nu**2 / mu**2)
+
+mu, nu = 0.5, 0.1
+print("   km    ⟦linea     segnale     esche     Y1 almeno   da fotoni soli¦line      signal      decoys    Y1 at least   from single photons⟧")
+for km in (25, 50, 100):
+    eta = 10 ** (-0.02 * km) * 0.2
+    ⟦onesta¦honest⟧ = lambda n: 1 - (1 - eta) ** n
+    Q = ⟦quota¦share⟧(mu, ⟦onesta¦honest⟧)
+    ⟦multipli¦multiples⟧ = ⟦quota¦share⟧(mu, lambda n: n >= 2)
+    for ⟦nome¦name⟧, Y in (("⟦onesta¦honest⟧", ⟦onesta¦honest⟧), ("Eva", lambda n: (n >= 2) * Q / ⟦multipli¦multiples⟧)):
+        Qm, Qn = ⟦quota¦share⟧(mu, Y), ⟦quota¦share⟧(nu, Y)
+        y1 = max(0, ⟦limite_y1¦limit_y1⟧(mu, nu, Qm, Qn))
+        print(f"  {km:3}    {⟦nome¦name⟧:6}   {Qm:.6f}   {Qn:.6f}    {y1:.5f}       {mu * exp(-mu) * y1 / Qm:6.1%}")
+>>> uscita
+⟦   km    linea     segnale     esche     Y1 almeno   da fotoni soli¦   km    line      signal      decoys    Y1 at least   from single photons⟧
+⟦   25    onesta   0.031128   0.006305    0.06144        59.9%¦   25    honest   0.031128   0.006305    0.06144        59.9%⟧
+   25    Eva      0.031128   0.001615    0.00000         0.0%
+⟦   50    onesta   0.009950   0.001998    0.01940        59.1%¦   50    honest   0.009950   0.001998    0.01940        59.1%⟧
+   50    Eva      0.009950   0.000516    0.00000         0.0%
+⟦  100    onesta   0.001000   0.000200    0.00194        58.8%¦  100    honest   0.001000   0.000200    0.00194        58.8%⟧
+  100    Eva      0.001000   0.000052    0.00000         0.0%
+```
+Le colonne del segnale sono identiche, per costruzione: guardando solo quelle l'attacco è invisibile. Le esche lo tradiscono.
+@ The signal columns are identical, by construction: looking only at those the attack is invisible. The decoys give it away.
+
+# errori
+::: errore Errori nulli scambiati per sicurezza ¦ Zero errors mistaken for security
+Le lezioni precedenti legano sapere e disturbare. Quel legame vale per un fotone solo: se ne viaggiano due copie, leggerne una lascia l'altra intatta. Il tasso di errore va accompagnato dal conteggio dei fotoni soli.
+@ The previous lessons tie knowing to disturbing. That tie holds for a single photon: if two copies travel, reading one leaves the other intact. The error rate must be accompanied by the count of single photons.
+:::
+::: errore Fotoni perduti considerati sospetti ¦ Lost photons considered suspicious
+Un fotone che non arriva non entra nella chiave, chiunque l'abbia preso. Le perdite rallentano, e diventano pericolose soltanto quando possono nascondere una **scelta**: quella degli impulsi da lasciar passare.
+@ A photon that does not arrive does not enter the key, whoever took it. Losses slow things down, and become dangerous only when they can hide a **choice**: that of which pulses to let pass.
+:::
+::: errore Stazioni intermedie ritenute innocue ¦ Intermediate stations considered harmless
+Le reti quantistiche posate finora, lunghe migliaia di chilometri, sono catene di tratti brevi. A ogni nodo la chiave viene decifrata e cifrata di nuovo: chi controlla un nodo la legge. La sicurezza da un capo all'altro aspetta i ripetitori veri.
+@ The quantum networks laid so far, thousands of kilometres long, are chains of short stretches. At every node the key is decrypted and encrypted again: whoever controls a node reads it. End-to-end security is waiting for true repeaters.
+:::
+
+# esercizi
+::: esercizio Laser molto attenuato ¦ Strongly attenuated laser [base]
+Con $\mu=0{,}1$, quali sono le probabilità di zero, uno e più fotoni? Fra gli impulsi non vuoti, quanti sono multipli?
+@ With $\mu=0.1$, what are the probabilities of zero, one and more photons? Among the non-empty pulses, how many are multiple?
+>>> soluzione
+**Le probabilità.** $e^{-0{,}1}=0{,}9048$, $0{,}1\,e^{-0{,}1}=0{,}0905$, e il resto $0{,}0047$.
+@ **The probabilities.** $e^{-0.1}=0.9048$, $0.1\,e^{-0.1}=0.0905$, and the remainder $0.0047$.
+---
+**La quota.** $\tfrac{0{,}0047}{0{,}0952}=4{,}9\%$: circa $\tfrac\mu2$. Attenuare ancora la riduce in proporzione, e svuota quasi tutti gli impulsi.
+@ **The share.** $\tfrac{0.0047}{0.0952}=4.9\%$: about $\tfrac\mu2$. Attenuating further reduces it in proportion, and empties almost all the pulses.
+:::
+::: esercizio Rivelazioni al secondo ¦ Detections per second [base]
+Ottanta chilometri di fibra, rivelatori al $20\%$, $\mu=0{,}5$, un miliardo di impulsi al secondo. Quante rivelazioni al secondo registra Bruno? Quante posizioni vagliate?
+@ Eighty kilometres of fibre, detectors at $20\%$, $\mu=0.5$, a billion pulses per second. How many detections per second does Bruno record? How many sifted positions?
+>>> soluzione
+**La fibra.** $10^{-1{,}6}=0{,}0251$.
+@ **The fibre.** $10^{-1.6}=0.0251$.
+---
+**Le rivelazioni.** $10^9\cdot0{,}5\cdot0{,}0251\cdot0{,}2=2{,}5\cdot10^6$ al secondo, e metà restano dopo il confronto delle basi: $1{,}26\cdot10^6$.
+@ **The detections.** $10^9\cdot0.5\cdot0.0251\cdot0.2=2.5\cdot10^6$ per second, and half are left after the comparison of the bases: $1.26\cdot10^6$.
+:::
+::: esercizio Distanza massima per il buio ¦ Maximum distance because of the dark [medio]
+Un rivelatore scatta al buio una volta su un milione di impulsi, e quello scatto è giusto metà delle volte. Con $\mu=0{,}5$ e rivelatori al $20\%$, a quale distanza il buio da solo porta gli errori all'$11\%$?
+@ A detector clicks in the dark once in a million pulses, and that click is right half of the time. With $\mu=0.5$ and detectors at $20\%$, at which distance does the dark alone take the errors to $11\%$?
+>>> soluzione
+**La condizione.** Con segnale $s$ e buio $d=10^{-6}$ l'errore è $\tfrac{d/2}{d+s}$. Vale $0{,}11$ quando $s=3{,}55\,d$.
+@ **The condition.** With signal $s$ and dark $d=10^{-6}$ the error is $\tfrac{d/2}{d+s}$. It is $0.11$ when $s=3.55\,d$.
+---
+**La distanza.** $s=0{,}1\cdot10^{-0{,}02L}=3{,}55\cdot10^{-6}$ dà $L=\tfrac{4{,}45}{0{,}02}\approx222$ chilometri. Gli altri difetti la accorciano a $207$.
+@ **The distance.** $s=0.1\cdot10^{-0.02L}=3.55\cdot10^{-6}$ gives $L=\tfrac{4.45}{0.02}\approx222$ kilometres. The other defects shorten it to $207$.
+---
+**Il rimedio.** Un buio diecimila volte più raro aggiunge $\tfrac4{0{,}02}=200$ chilometri.
+@ **The remedy.** Ten thousand times rarer dark clicks add $\tfrac4{0.02}=200$ kilometres.
+:::
+::: esercizio Vantaggio delle esche ¦ Advantage of the decoys [medio]
+Con $\eta=0{,}02$ confronta la parte di segnale che viene di sicuro da fotoni soli nei due casi: senza esche, scegliendo $\mu$ nel modo migliore, e con esche ideali. Trascura errori e buio.
+@ With $\eta=0.02$ compare the part of the signal that surely comes from single photons in the two cases: without decoys, choosing $\mu$ in the best way, and with ideal decoys. Neglect errors and dark clicks.
+>>> soluzione
+**Senza.** $\mu=\eta$, e resta $\tfrac{\eta^2}2=2\cdot10^{-4}$.
+@ **Without.** $\mu=\eta$, and $\tfrac{\eta^2}2=2\cdot10^{-4}$ is left.
+---
+**Con.** $P_1Y_1=\mu e^{-\mu}\eta$, massimo per $\mu=1$: $0{,}368\cdot0{,}02=7{,}4\cdot10^{-3}$.
+@ **With.** $P_1Y_1=\mu e^{-\mu}\eta$, maximum for $\mu=1$: $0.368\cdot0.02=7.4\cdot10^{-3}$.
+---
+**Il rapporto.** $37$, e cresce con la distanza come $\tfrac1\eta$.
+@ **The ratio.** $37$, and it grows with the distance like $\tfrac1\eta$.
+:::
+::: esercizio Limite a cinquecento chilometri ¦ Limit at five hundred kilometres [avanzato]
+A $500$ chilometri, con un miliardo di impulsi al secondo e rivelatori perfetti, quanto dura al minimo la produzione di $256$ cifre segrete su un collegamento diretto? E con i campi gemelli, se la resa è $0{,}01\sqrt\eta$? Perché il limite non è violato?
+@ At $500$ kilometres, with a billion pulses per second and perfect detectors, how long does the production of $256$ secret digits take at least on a direct link? And with twin fields, if the yield is $0.01\sqrt\eta$? Why is the limit not violated?
+>>> soluzione
+**Diretto.** $\eta=10^{-10}$, al più $1{,}44\cdot10^{-10}$ cifre per impulso: $0{,}144$ al secondo, e $256$ cifre in $1775$ secondi, mezz'ora.
+@ **Direct.** $\eta=10^{-10}$, at most $1.44\cdot10^{-10}$ digits per pulse: $0.144$ per second, and $256$ digits in $1775$ seconds, half an hour.
+---
+**Campi gemelli.** $0{,}01\cdot10^{-5}=10^{-7}$ per impulso: cento cifre al secondo, meno di tre secondi.
+@ **Twin fields.** $0.01\cdot10^{-5}=10^{-7}$ per pulse: a hundred digits per second, less than three seconds.
+---
+**Il motivo.** Il limite riguarda due estremi soltanto. Qui c'è una stazione a metà, e ogni ramo ha trasmissione $\sqrt\eta$: il limite di ciascun ramo è rispettato. $\square$
+@ **The reason.** The limit concerns two ends only. Here there is a station halfway, and each branch has transmission $\sqrt\eta$: the limit of each branch is respected. $\square$
+:::
+
+# domande
+::: domanda Silenzio dell'attacco ¦ Silence of the attack
+Perché l'attacco sugli impulsi doppi non lascia errori?
+@ Why does the attack on double pulses leave no errors?
+( ) Eva misura nella base giusta prima di rispedire. | Al momento della spedizione la base è segreta.
+@ Eve measures in the right basis before sending on. | At the moment of sending the basis is secret.
+(x) Il fotone che arriva a Bruno non è mai stato toccato. | Eva ha tenuto l'altra copia.
+@ The photon that reaches Bruno has never been touched. | Eve has kept the other copy.
+( ) Gli errori ci sono, troppo piccoli per vederli. | Sono esattamente zero.
+@ There are errors, too small to be seen. | They are exactly zero.
+:::
+::: domanda Forza delle esche ¦ Strength of the decoys
+Che cosa impedisce a Eva di trattare le esche in modo diverso dai segnali?
+@ What prevents Eve from treating the decoys differently from the signals?
+( ) Le esche sono sempre vuote. | Sarebbero inutili per contare i fotoni soli.
+@ The decoys are always empty. | They would be useless for counting single photons.
+(x) Un impulso con due fotoni è identico nei due gruppi, e l'annuncio arriva dopo. | Cambiano soltanto le frequenze.
+@ A pulse with two photons is identical in the two groups, and the announcement comes later. | Only the frequencies change.
+( ) Le esche hanno una polarizzazione speciale. | Hanno le stesse quattro polarizzazioni.
+@ The decoys have a special polarisation. | They have the same four polarisations.
+:::
+::: domanda Raddoppio della distanza ¦ Doubling the distance
+Una linea con stati esca passa da $100$ a $200$ chilometri, con rivelatori silenziosi. Come cambia la resa?
+@ A line with decoy states goes from $100$ to $200$ kilometres, with silent detectors. How does the yield change?
+(x) Diventa cento volte più piccola. | Cento chilometri in più sono venti decibel in più.
+@ It becomes a hundred times smaller. | A hundred kilometres more are twenty decibels more.
+( ) Diventa quattro volte più piccola. | Varrebbe per la luce che si allarga nel vuoto.
+@ It becomes four times smaller. | That would hold for light spreading out in vacuum.
+( ) Si dimezza. | La fibra perde in modo esponenziale.
+@ It halves. | Fibre loses exponentially.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un laser attenuato emette a volte due fotoni uguali, e uno basta a Eva per leggere la cifra senza errori.
+@ An attenuated laser sometimes emits two equal photons, and one is enough for Eve to read the digit without errors.
+- Gli stati esca variano l'intensità a sorte, e misurano quanti segnali vengono da fotoni soli.
+@ Decoy states vary the intensity by lot, and measure how many signals come from single photons.
+- Con le esche la resa cala come la luce, senza di esse come il suo quadrato.
+@ With decoys the yield falls like the light, without them like its square.
+- Un collegamento diretto non supera $1{,}44\,\eta$ cifre per impulso; oltre servono stazioni a metà strada.
+@ A direct link does not exceed $1.44\,\eta$ digits per pulse; beyond that, stations halfway are needed.
+- Restano fuori dalla dimostrazione gli apparecchi veri, le stazioni intermedie e l'autenticità della telefonata.
+@ Real devices, intermediate stations and the authenticity of the phone call stay outside the proof.
+:::
+**Prima di questa lezione**: [Riconciliazione e amplificazione della riservatezza](unit:distribuzione-di-chiavi-bb84-3); [Scambio di entanglement e ripetitori](unit:teletrasporto-e-codifica-superdensa-4).
+@ **Before this lesson**: [Reconciliation and privacy amplification](unit:distribuzione-di-chiavi-bb84-3); [Entanglement swapping and repeaters](unit:teletrasporto-e-codifica-superdensa-4).
+**Dopo questa lezione**: [Reticoli e basi](unit:crittografia-su-reticoli-1).
+@ **After this lesson**: [Lattices and bases](unit:crittografia-su-reticoli-1).
+**Per approfondire**: H.-K. Lo, X. Ma, K. Chen, «Decoy state quantum key distribution», *Physical Review Letters*, 2005; S. Pirandola e altri, «Fundamental limits of repeaterless quantum communications», *Nature Communications*, 2017; M. Lucamarini e altri, «Overcoming the rate–distance limit of quantum key distribution without quantum repeaters», *Nature*, 2018; L. Lydersen e altri, «Hacking commercial quantum cryptography systems by tailored bright illumination», *Nature Photonics*, 2010.
+@ **Further reading**: H.-K. Lo, X. Ma, K. Chen, “Decoy state quantum key distribution”, *Physical Review Letters*, 2005; S. Pirandola and others, “Fundamental limits of repeaterless quantum communications”, *Nature Communications*, 2017; M. Lucamarini and others, “Overcoming the rate–distance limit of quantum key distribution without quantum repeaters”, *Nature*, 2018; L. Lydersen and others, “Hacking commercial quantum cryptography systems by tailored bright illumination”, *Nature Photonics*, 2010.

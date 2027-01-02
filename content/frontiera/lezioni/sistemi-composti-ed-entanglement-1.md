@@ -213,7 +213,7 @@ Quale circuito porta $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ in $\ket{00}$? Che cosa
 ---
 **Gli altri.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 ---
-**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del teletrasporto e della codifica superdensa.
+**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2) e della [codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1).
 :::
 
 ::: esercizio Mandare due bit con un qubit [medio]
@@ -271,6 +271,6 @@ Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada
 
 **Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2); [Codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1), il primo uso dei quattro stati di Bell.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; A. Einstein, B. Podolsky, N. Rosen, «Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?», 1935; E. Schrödinger, «Discussion of Probability Relations between Separated Systems», 1935.

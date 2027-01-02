@@ -234,6 +234,6 @@ With respect to the arrows $(1,0)$ and $(0,1)$ a point has coordinates $(4,2)$. 
 
 **Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
 
-**After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages.
+**After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages; [Lattices and bases](unit:crittografia-su-reticoli-1), where the coefficients must be integers.
 
 **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapter on vector spaces; S. Lang, *Linear Algebra*.

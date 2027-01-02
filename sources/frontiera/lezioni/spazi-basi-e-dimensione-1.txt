@@ -270,7 +270,7 @@ Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali son
 :::
 **Prima di questa lezione**: [Riduzione a gradini, rango e parametri liberi](unit:sistemi-lineari-2).
 @ **Before this lesson**: [Echelon form, rank and free parameters](unit:sistemi-lineari-2).
-**Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi.
-@ **After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages.
+**Dopo questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2), dove le stesse idee valgono per polinomi, segnali e messaggi; [Reticoli e basi](unit:crittografia-su-reticoli-1), dove i coefficienti devono essere interi.
+@ **After this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2), where the same ideas hold for polynomials, signals and messages; [Lattices and bases](unit:crittografia-su-reticoli-1), where the coefficients must be integers.
 **Per approfondire**: G. Strang, *Introduction to Linear Algebra*, il capitolo sugli spazi vettoriali; S. Lang, *Algebra lineare*.
 @ **Further reading**: G. Strang, *Introduction to Linear Algebra*, the chapter on vector spaces; S. Lang, *Linear Algebra*.
