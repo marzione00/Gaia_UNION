@@ -73,10 +73,7 @@ async def elenco(v):
         await attendi(
             pg, "g => document.querySelector('.fr-schede [aria-current]')?.dataset.va === 'galassia:' + g", arg=galassia
         )
-        trovati = [
-            await pg.evaluate(conta, s)
-            for s in ('.fr-carta svg a', '.fr-carta svg text', '.fr-allestimento li,.fr-stazioni button')
-        ]
+        trovati = [await pg.evaluate(conta, s) for s in ('.fr-carta svg a', '.fr-carta svg text', '.fr-stazioni li')]
         v.check(
             f'la mappa di {galassia} ha {stazioni} stazioni e {settori} settori, e il pannello le elenca',
             trovati == [stazioni, settori, stazioni],
