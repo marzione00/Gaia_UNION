@@ -140,7 +140,8 @@ async def main():
                 await page.wait_for_timeout(500)
                 return True
 
-            async def attesa(condizione, ms=15000):
+            # Senza scheda grafica un volo di pochi fotogrammi può durare venti secondi.
+            async def attesa(condizione, ms=60000):
                 try:
                     await attendi(page, condizione, timeout=ms)
                     return True
