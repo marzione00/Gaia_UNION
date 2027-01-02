@@ -116,7 +116,7 @@ export function apri(Q) {
             };
         },
         scritta: () =>
-            `v-\\mathbf u\\cdot\\mathbf s=${bit ? '\\lfloor q/2\\rfloor+' : ''}\\text{errore}\\pmod{${conf.q}}`,
+            `v-\\mathbf u\\cdot\\mathbf s=\\textstyle\\sum e_i${bit ? '+\\lfloor q/2\\rfloor' : ''}\\pmod{${conf.q}}`,
         riparti() {
             ({ m, eta, bit, seme } = conf);
             cm.scrivi(m);

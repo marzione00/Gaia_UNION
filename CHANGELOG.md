@@ -1,3 +1,15 @@
+# 3.24.0: comunicazione e sicurezza, Quantumbra completa
+
+- Quantumbra è completa. Il suo ultimo settore, «Comunicazione e sicurezza», ha quattro stazioni: teletrasporto e codifica superdensa, distribuzione di chiavi, crittografia su reticoli, standard e migrazione post-quantum. Sono sedici lezioni in italiano e in inglese, con 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta.
+- Quattro laboratori nuovi, con sedici strumenti. «Teletrasporto» spedisce due cifre con un qubit, porta uno stato da un capo all'altro con due letture, misura quanto rovina una coppia imperfetta e quante coppie costa rimetterla a posto, confronta una linea intera con una catena di ripetitori.
+- «Distribuzione di chiavi» mostra lo scambio BB84 fotone per fotone, con o senza un'intrusa, trova e corregge le cifre diverse di due chiavi a colpi di parità, calcola quante cifre segrete passano in una fibra di trecento chilometri.
+- «Reticoli» raddrizza una base storta e mostra perché con quella cattiva si sbaglia punto, nasconde un segreto dietro equazioni appena disturbate, cifra un bit alla maniera di Regev, mostra come otto numeri bastino per una matrice intera, e quanti byte risparmia così ML-KEM.
+- «Migrazione post-quantum» calcola la parte dei dati già esposta a chi registra oggi per leggere domani, paragona gli attacchi quantistici e ordinari ad AES e a ML-KEM, lascia provare a falsificare una firma fatta di impronte, conta i byte e i viaggi di una connessione web con le firme nuove.
+- Le date della migrazione sono aggiornate al calendario pubblicato dal NIST il 30 dicembre 2026, anche nella lezione sull'algoritmo di Shor che riportava quello precedente.
+- Nove lezioni già pubblicate, dalla regola di Born all'entropia, portano ora a quelle nuove.
+- Correzione: nel laboratorio dell'algoritmo di Euclide l'edizione inglese scriveva la sigla italiana del massimo comune divisore. Una prova nuova cerca le parole rimaste dentro le formule.
+- I conti scritti nelle lezioni si rifanno a ogni prova con una strada diversa: la distillazione su un circuito con quattro qubit, il punto più vicino di un reticolo con una ricerca a forza, lo scambio di ML-KEM in miniatura termine per termine.
+
 # 3.23.0: i rimandi alle Artes
 
 - GAIA conosce le altre opere dell'autore. Ogni stazione dell'informatica, dei dati, del quantum e della cybersecurity, trentadue delle quaranta di matematica e trentasei unità della prima galassia indicano la pagina da cui l'argomento continua: 345 rimandi a 232 pagine di dieci siti, nella lingua di chi legge.

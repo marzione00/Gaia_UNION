@@ -1,7 +1,5 @@
-/** Il passaggio alla crittografia post-quantum (3.24.0): quanto resta esposto se la macchina arriva prima, quante macchine
- * chiede una ricerca con una scadenza, le firme fatte con catene di impronte, i byte di una stretta di mano. */
-
-const ANNO = 365.25 * 86400;
+/** Il passaggio alla crittografia post-quantum (3.24.0): quanto resta esposto se la macchina arriva prima, il
+ * lavoro di una ricerca con una scadenza, le firme fatte con catene di impronte, i byte di una stretta di mano. */
 
 /** La probabilità supposta che la macchina esista entro un anno dato: una curva a S con una mediana e una larghezza. */
 export const entro = (anno, mediana, larghezza) => 1 / (1 + Math.exp(-(anno - mediana) / larghezza));
@@ -19,13 +17,6 @@ export function esposti({ oggi, migra, segreto, mediana, larghezza }) {
     return { quota: letti / tutti, ultimo: oggi + migra, scade: oggi + migra + segreto };
 }
 
-/** La ricerca di Grover su una chiave di `bit` bit, con una scadenza: quanti giri fa una macchina sola in quel tempo, e quante
- * macchine servono se ognuna cerca in una parte delle chiavi. */
-export function ricercaConScadenza({ bit, secondi, anni }) {
-    const giri = (anni * ANNO) / secondi,
-        soli = (Math.PI / 4) * 2 ** (bit / 2);
-    return { giri, soli, anniSola: (soli * secondi) / ANNO, macchine: Math.max(1, (soli / giri) ** 2) };
-}
 /** Le cinque categorie di sicurezza del NIST, con il lavoro di riferimento: porte di un attacco ordinario in base due e, per i
  * cifrari, il prodotto fra porte quantistiche e profondità di un attacco con Grover. `mlkem` è la stima delle porte ordinarie per
  * attaccare ML-KEM nella stessa categoria, dalla documentazione di chi lo ha progettato. */
