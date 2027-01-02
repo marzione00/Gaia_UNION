@@ -499,7 +499,7 @@
  },
  "quantica": {
   "repo": "Ars_Computandi_Quantica",
-  "letto": "54926b3 2026-12-29",
+  "letto": "114d4bf 2026-12-31",
   "pagine": {
    "0/01-decisione": [
     "Il calcolo come problema matematico",
@@ -520,7 +520,7 @@
     "en/lab.html?module=0&lesson=03-circuiti"
    ],
    "0/04-complessita": [
-    "La complessità del calcolo",
+    "Tempo di calcolo e classi di complessità",
     "lab.html?modulo=0&lezione=04-complessita",
     "The complexity of computation",
     "en/lab.html?module=0&lesson=04-complessita"
@@ -532,7 +532,7 @@
     "en/lab.html?module=0&lesson=05-informazione"
    ],
    "1/01-cammini": [
-    "Dai quanti all’ampiezza di probabilità",
+    "Interferenza e ampiezze di probabilità",
     "lab.html?modulo=1&lezione=01-cammini",
     "From quanta to probability amplitudes",
     "en/lab.html?module=1&lesson=01-cammini"
@@ -913,7 +913,7 @@
  },
  "custodiendi": {
   "repo": "Ars_Cyberspatii_Custodiendi",
-  "letto": "a2ddbde 2026-12-29",
+  "letto": "8e298ba 2026-12-29",
   "pagine": {
    "0/01-che-cosa-significa-sicuro": [
     "Che cosa significa che un sistema è sicuro",
@@ -1249,7 +1249,7 @@
  },
  "inferendi": {
   "repo": "Ars_Inferendi",
-  "letto": "c8d25b5 2026-12-27",
+  "letto": "46e7ddf 2027-01-01",
   "pagine": {
    "apprendimento": [
     "Imparare dagli errori",
@@ -1549,7 +1549,7 @@
  },
  "modellandi": {
   "repo": "Ars_Modellandi_Mathematica_Lectiones",
-  "letto": "7b505d5 2026-12-29",
+  "letto": "6cbe48c 2027-01-01",
   "pagine": {
    "m01": [
     "Complex numbers and iteration",
@@ -1595,7 +1595,7 @@
  },
  "lectiones": {
   "repo": "Ars_Computandi_Quantica_Lectiones",
-  "letto": "62da441 2026-12-29",
+  "letto": "84cb73c 2026-12-30",
   "pagine": {
    "m1": [
     "Fenomeni e simulazione",
@@ -1704,12 +1704,48 @@
     "#modulo/18",
     "Data representation and linear algebra",
     "Slide/Modulo_18/Modulo_18_en.pdf"
+   ],
+   "m19": [
+    "Kernel quantistici e apprendimento non supervisionato",
+    "#modulo/19",
+    "Quantum kernels and unsupervised learning",
+    "Slide/Modulo_19/Modulo_19_en.pdf"
+   ],
+   "m20": [
+    "Reti neurali quantistiche e apprendimento per rinforzo",
+    "#modulo/20",
+    "Quantum neural networks and reinforcement learning",
+    "Slide/Modulo_20/Modulo_20_en.pdf"
+   ],
+   "m21": [
+    "Addestrabilità e generalizzazione",
+    "#modulo/21",
+    "Trainability and generalization",
+    "Slide/Modulo_21/Modulo_21_en.pdf"
+   ],
+   "m22": [
+    "Modelli generativi quantistici",
+    "#modulo/22",
+    "Quantum generative models",
+    "Slide/Modulo_22/Modulo_22_en.pdf"
+   ],
+   "m23": [
+    "Apprendimento da stati quantistici",
+    "#modulo/23",
+    "Learning from quantum states",
+    "Slide/Modulo_23/Modulo_23_en.pdf"
+   ],
+   "m24": [
+    "Processi quantistici e vantaggio computazionale",
+    "#modulo/24",
+    "Quantum processes and computational advantage",
+    "Slide/Modulo_24/Modulo_24_en.pdf"
    ]
   }
  },
  "fabulandi": {
   "repo": "Ars_Fabulandi_et_Philosophandi",
-  "letto": "ee6557e 2026-12-29",
+  "letto": "9a9cd0f 2027-01-02",
   "pagine": {
    "panini": [
     "La grammatica di Pāṇini e le regole formali",
@@ -1769,7 +1805,7 @@
  },
  "sistemi": {
   "repo": "Archittetura_PUB_",
-  "letto": "2ba6e08 2026-11-24",
+  "letto": "bcc2f8b 2027-01-01",
   "pagine": {
    "0.1": [
     "Struttura di un calcolatore",

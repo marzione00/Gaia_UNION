@@ -294,9 +294,9 @@
   ],
   "grafi-e-alberi": [
    {
-    "opera": "fabulandi",
-    "titolo": "Un nome, più referenti. Il grafo degli āsana",
-    "indirizzo": "https://marzione00.github.io/Ars_Fabulandi_et_Philosophandi/#dialogo-nomi"
+    "opera": "cybernetica",
+    "titolo": "Le lampade di Kauffman",
+    "indirizzo": "https://marzione00.github.io/Ars_Cybernetica/lampade.html"
    }
   ],
   "probabilita-e-teorema-di-bayes": [
@@ -631,7 +631,7 @@
    },
    {
     "opera": "quantica",
-    "titolo": "La complessità del calcolo",
+    "titolo": "Tempo di calcolo e classi di complessità",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=04-complessita"
    }
   ],
@@ -698,7 +698,7 @@
   "p-np-e-np-completezza": [
    {
     "opera": "quantica",
-    "titolo": "La complessità del calcolo",
+    "titolo": "Tempo di calcolo e classi di complessità",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=0&lezione=04-complessita"
    }
   ],
@@ -1062,7 +1062,7 @@
   "doppia-fenditura-e-ampiezze": [
    {
     "opera": "quantica",
-    "titolo": "Dai quanti all’ampiezza di probabilità",
+    "titolo": "Interferenza e ampiezze di probabilità",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=01-cammini"
    },
    {
@@ -1307,6 +1307,11 @@
     "opera": "lectiones",
     "titolo": "Canali quantistici, ambiente e purificazione",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/10"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Processi quantistici e vantaggio computazionale",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/24"
    }
   ],
   "piattaforme-fisiche": [
@@ -1360,18 +1365,33 @@
     "opera": "modellandi",
     "titolo": "A circuit for the logistic curve",
     "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/10/"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Addestrabilità e generalizzazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/21"
    }
   ],
   "apprendimento-automatico-quantistico": [
    {
-    "opera": "modellandi",
-    "titolo": "A circuit for the logistic curve",
-    "indirizzo": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/10/"
-   },
-   {
     "opera": "lectiones",
     "titolo": "Rappresentazione dei dati e algebra lineare",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/18"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Kernel quantistici e apprendimento non supervisionato",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/19"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Reti neurali quantistiche e apprendimento per rinforzo",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/20"
+   },
+   {
+    "opera": "lectiones",
+    "titolo": "Addestrabilità e generalizzazione",
+    "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/21"
    }
   ],
   "teletrasporto-e-codifica-superdensa": [
@@ -1894,7 +1914,7 @@
   "physics-28": [
    {
     "opera": "quantica",
-    "titolo": "Dai quanti all’ampiezza di probabilità",
+    "titolo": "Interferenza e ampiezze di probabilità",
     "indirizzo": "https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=1&lezione=01-cammini"
    }
   ],

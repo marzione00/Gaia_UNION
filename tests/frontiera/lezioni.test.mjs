@@ -11,6 +11,7 @@ import { resolveRoute } from '../../src/routing.js';
 import { cleanLast, cleanState, fresh } from '../../src/store.js';
 import { setSolved, cleanSolved } from '../../src/navigation/expeditions.js';
 import { mat, autovalori2 } from '../../src/frontiera/calcolo.js';
+import { inItaliano } from './aiuti-artes.mjs';
 const leggi = p => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'),
     json = p => JSON.parse(leggi(p));
 const registro = json('content/frontiera/index.json'),
@@ -258,7 +259,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
                         `${l.id}: ${r}`
                     );
             }
-        assert.deepEqual(en.links, it.links, `${l.id}: rimandi`);
+        assert.deepEqual(en.links.map(inItaliano), it.links, `${l.id}: rimandi`);
         for (const m of it.html.matchAll(/data-laboratorio="(\w+)" data-configurazione="([^"]*)"/g)) {
             assert.ok(LABORATORI[m[1]]);
             JSON.parse(m[2].replaceAll('&quot;', '"'));

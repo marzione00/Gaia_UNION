@@ -23,7 +23,7 @@ induzione-e-ricorrenze: fabulandi/metrica
 combinatoria: fabulandi/metrica
 aritmetica-modulare: quantica/algebra/11-gruppi, custodiendi/crittografia/05-logaritmo
 gruppi-anelli-e-campi-finiti: quantica/algebra/11-gruppi, quantica/algebra/12-bit
-grafi-e-alberi: fabulandi/nomi
+grafi-e-alberi: cybernetica/lampade
 probabilita-e-teorema-di-bayes: inferendi/inferenza, custodiendi/6/02-frequenza, geostat/M21, geostat/M04
 variabili-discrete: geostat/M04
 variabili-continue: geostat/M04, geostat/M14
@@ -99,12 +99,12 @@ algoritmo-di-grover: quantica/6/01-quattro, quantica/6/02-rotazione, quantica/6/
 trasformata-di-fourier-quantistica: quantica/5/01-fourier, lectiones/m5
 stima-di-fase: quantica/5/01-fourier, quantica/5/02-periodo
 algoritmo-di-shor: quantica/5/02-periodo, quantica/5/03-frazioni, quantica/5/04-rsa, lectiones/m5
-matrici-densita-e-canali: quantica/algebra/10-densita, quantica/1/04-ambiente, lectiones/m10
+matrici-densita-e-canali: quantica/algebra/10-densita, quantica/1/04-ambiente, lectiones/m10, lectiones/m24
 piattaforme-fisiche: quantica/1/03-realizzazione, quantica/meccanica/08-oscillatore, quantica/meccanica/10-spin
 correzione-degli-errori: quantica/7/04-sindrome, quantica/7/05-codici, lectiones/m8
 simulazione-quantistica: quantica/algebra/08-esponenziale, quantica/meccanica/04-schroedinger
-metodi-variazionali-vqe-e-qaoa: modellandi/m10
-apprendimento-automatico-quantistico: modellandi/m10, lectiones/m18
+metodi-variazionali-vqe-e-qaoa: modellandi/m10, lectiones/m21
+apprendimento-automatico-quantistico: lectiones/m18, lectiones/m19, lectiones/m20, lectiones/m21
 teletrasporto-e-codifica-superdensa: quantica/7/03-teletrasporto, quantica/7/02-superdensa, lectiones/m7
 distribuzione-di-chiavi-bb84: quantica/7/01-bb84, lectiones/m7
 crittografia-su-reticoli: quantica/8/02-reticoli, quantica/8/03-equazioni

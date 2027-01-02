@@ -37,12 +37,6 @@ def nudo(testo):
 def mostrato(pagina, indirizzo, titolo):
     """Il titolo atteso compare entro cinque secondi; altrimenti ciò che la pagina mostra al suo posto."""
     risposta = pagina.goto(indirizzo, wait_until='load')
-    # Ars Fabulandi chiede di accettare un'avvertenza prima di entrare.
-    for casella in pagina.locator('input[type=checkbox][required]:visible').all():
-        casella.check()
-    entra = pagina.locator('form button[type=submit]:visible')
-    if 'Fabulandi' in indirizzo and entra.count():
-        entra.first.click()
     testo = ''
     for _ in range(25):
         testo = pagina.evaluate(TITOLI)

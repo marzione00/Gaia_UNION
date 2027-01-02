@@ -1,6 +1,6 @@
 # 3.23.0: i rimandi alle Artes
 
-- GAIA conosce le altre opere dell'autore. Ogni stazione dell'informatica, dei dati, del quantum e della cybersecurity, trentadue delle quaranta di matematica e trentasei unità della prima galassia indicano la pagina da cui l'argomento continua: 341 rimandi a 228 pagine di dieci siti, nella lingua di chi legge.
+- GAIA conosce le altre opere dell'autore. Ogni stazione dell'informatica, dei dati, del quantum e della cybersecurity, trentadue delle quaranta di matematica e trentasei unità della prima galassia indicano la pagina da cui l'argomento continua: 345 rimandi a 232 pagine di dieci siti, nella lingua di chi legge.
 - Il riquadro «Continua nelle Artes» sta alla fine di ogni lezione e di ogni capitolo collegato, e nel pannello della stazione. Un'opera scritta in una lingua sola lo dichiara.
 - Le stazioni in allestimento, comprese le venti di Vallarcana, si aprono anche dal pannello e dicono dove studiare nel frattempo.
 - In fondo a «Elenco e laboratori» ci sono tutte le opere, ciascuna con la sua descrizione. La pagina delle fonti le nomina.
